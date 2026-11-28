@@ -114,7 +114,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 1,
     description:
-      "All five elements and the iris move 9.85 mm toward the subject to focus from infinity to 1 m. The patent gives the infinity prescription. The near position is calculated from the film plane.",
+      "All five elements and the iris move 9.85 mm toward the subject to focus from infinity to 1 m. The patent gives the infinity prescription. The 1 m is taken as measured from the film, and the near position is a paraxial calculation.",
   },
   gaps: { "10": { label: "BF", values: [[60.659, 70.508]] } },
   aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },

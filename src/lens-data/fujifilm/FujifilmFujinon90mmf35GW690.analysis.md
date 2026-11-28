@@ -11,12 +11,12 @@
 
 Fujifilm dates the original Fujica GW690 Professional to November 1978 and identifies its fixed lens as a five-element, five-group EBC Fujinon 90mm f/3.5. The patent describes a 90 mm f/3.5 lens with a 58° field for a 56 × 84 mm frame. Fuji’s brochure gives the same focal length, aperture, field and 6×9 format. All three patent examples have five air-spaced elements, so the element count alone cannot distinguish them. [Fujifilm corporate history](https://www.fujifilm.co.jp/corporate/aboutus/history/ayumi/dai4-09.html) · [Fuji brochure OP1-251E, p. 2](https://www.pacificrimcamera.com/rl/01323/01323.pdf#page=2)
 
-The first surface distinguishes Table 3. Its 36.4 mm radius compares with about 35 mm in the service drawing and 38–41 mm in the brochure drawing. At the same scale, Tables 1 and 2 give about 104 and 76 mm. The positions of all ten surface vertices give a second comparison. The table gives their root-mean-square axial differences in each drawing after fitting one scale and origin. [GW690 service manual, PDF p. 11](https://phsc.ca/repair/Fuji/fujica_camera_690-617.pdf#page=11) · [Fuji brochure, optical sections](https://www.pacificrimcamera.com/rl/01323/01323.pdf#page=2)
+The first surface distinguishes Table 3. Its 36.4 mm radius compares with about 35 mm in the service drawing and 38–41 mm in the brochure drawing. At the same scale, Tables 1 and 2 give about 104 and 76 mm. The positions of all ten surface vertices give a second comparison. The table gives their root-mean-square axial differences in each drawing after fitting one scale and origin, expressed at the model's scale (the ten vertices span 46.48 mm). [GW690 service manual, PDF p. 11](https://phsc.ca/repair/Fuji/fujica_camera_690-617.pdf#page=11) · [Fuji brochure, optical sections](https://www.pacificrimcamera.com/rl/01323/01323.pdf#page=2)
 
 | Maker drawing  | Table 1 | Table 2 | Table 3 |
 | -------------- | ------: | ------: | ------: |
-| Brochure       | 12.9 px | 12.8 px |  6.2 px |
-| Service manual | 29.8 px | 29.7 px | 13.6 px |
+| Brochure       | 1.25 mm | 1.25 mm | 0.61 mm |
+| Service manual | 1.20 mm | 1.20 mm | 0.55 mm |
 
 Both drawings strongly favor Table 3. The main discrepancy is the thickness of the first meniscus. Its center thickness is 0.67 times that of the second in the patent, versus 1.03 in the brochure and 1.08 in the service drawing. The drawings establish the form of the production lens more securely than its exact dimensions.
 
@@ -38,7 +38,7 @@ nd = 1.734, νd = 51.3, glass unmatched, f = +103.24 mm. The convex first face b
 
 ### L2 — second positive meniscus
 
-nd = 1.744, νd = 44.9, Hoya LAF2 equivalent, f = +86.01 mm. L2 adds positive power ahead of L3. The patent relates its choice of a high index here to reducing the curvature needed for field correction.
+nd = 1.744, νd = 44.9, Hoya LAF2 equivalent, f = +86.01 mm. L2 adds positive power ahead of L3. The patent's condition N2 > 1.65 keeps the Petzval sum small for field correction and lets L2 use weaker curvatures, reducing spherical-aberration flare.
 
 ### L3 — negative meniscus in front of the iris
 
@@ -54,11 +54,11 @@ nd = 1.5891, νd = 61.2, Sumita SK5 equivalent, f = +57.35 mm. L5 has the strong
 
 ## Glass Identification
 
-The patent lists N and ν. It gives no trade names or reference wavelength for these columns, so the model assumes the helium d line. The catalog equivalents for L2–L5 agree with the printed pairs within 0.00003 in nd and 0.02 in νd. The nearest candidate for L1, Ohara S-LAL59, has νd = 51.47 against the printed 51.3. The production suppliers and melts remain unknown.
+The patent lists N and ν. It gives no trade names and names no reference line for these columns; its aberration figures are plotted for the d and g lines, so the model takes the indices at the helium d line. The catalog equivalents for L2–L5 agree with the printed pairs within 0.00003 in nd and 0.02 in νd. The nearest candidate for L1, Ohara S-LAL59, has νd = 51.47 against the printed 51.3. The production suppliers and melts remain unknown.
 
 ## Focus Mechanism
 
-The service section shows the front and rear cells in a common focusing assembly. The model moves all five elements and the iris together toward the subject. The calculated rear gap is 60.659 mm at infinity. Reaching the brochure’s 1 m minimum, measured from the film, extends the lens by 9.849 mm to a rear gap of 70.508 mm. The calculated image magnification there is 0.109× in magnitude. The brochure gives no taking-lens magnification at that distance. [GW690 service manual, lens assembly](https://phsc.ca/repair/Fuji/fujica_camera_690-617.pdf#page=11) · [Fuji brochure, GW690 specifications](https://www.pacificrimcamera.com/rl/01323/01323.pdf#page=2)
+The service section shows the front and rear cells in a common focusing assembly. The model moves all five elements and the iris together toward the subject. The calculated rear gap is 60.659 mm at infinity. Taking the brochure’s 1 m minimum as measured from the film, reaching it extends the lens by 9.849 mm to a rear gap of 70.508 mm; the near position is a paraxial calculation. The calculated image magnification there is 0.109× in magnitude. The brochure gives no taking-lens magnification at that distance. [GW690 service manual, lens assembly](https://phsc.ca/repair/Fuji/fujica_camera_690-617.pdf#page=11) · [Fuji brochure, GW690 specifications](https://www.pacificrimcamera.com/rl/01323/01323.pdf#page=2)
 
 The patent gives only the infinity spacings. Figure 3 of the later publication plots aberrations at 1:20 magnification for the Figure 1 design. That plot supplies neither a film-to-subject distance nor a set of lens spacings. [JP S57-16327 B2, Figures 1–3](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S57-016327/12/ja)
 

@@ -25,16 +25,16 @@ The model’s effective focal length rounds to 1.015 in the original units. At f
 
 ## Values Not Printed in the Patent
 
-- **Clear rims.** Figure 1 of B2 spans 46.481 mm between the first and last vertices, giving 24.34 pixels/mm in the measured drawing. From surfaces 1 to 10, the clear semi-diameters are 21.6, 21.6, 19.0, 19.0, 17.3, 11.0, 9.6, 14.0, 16.5 and 16.5 mm. On surfaces 6 and 7 the curves end at 11.0 and 9.6 mm. Their flat lands extend to 17.3 and 14.0 mm respectively.
+- **Clear rims.** Figure 1 of B2 was scaled so that its first-to-last vertex span equals the model's 46.481 mm. From surfaces 1 to 10, the clear semi-diameters are 21.6, 21.6, 19.0, 19.0, 17.3, 11.0, 9.6, 14.0, 16.5 and 16.5 mm. On surfaces 6 and 7 the curves end at 11.0 and 9.6 mm. Their flat lands extend to 17.3 and 14.0 mm respectively.
 - **Iris.** The drawn iris lies about 59% of the way through d6, 10.86 mm behind surface 6 and 7.54 mm ahead of surface 7. Its drawn opening has a radius of about 7.8 mm. The f/3.5 entrance pupil requires an 8.394 mm iris radius at this position.
 - **Film position and focus.** Paraxial focus gives an infinity rear gap of 60.6587 mm. The corresponding gap for a subject 1 m from the film is 70.5078 mm with all five lenses moving together. With the gaps rounded to 60.659 and 70.508 mm, the film lies 0.00034 and 0.00016 mm behind the respective paraxial images. B2 Figure 3 shows the Figure 1 design at 1:20 magnification. Neither publication gives a finite-focus spacing.
-- **Glass.** The N and ν columns have no reference line or supplier names. The model uses the d line. Equivalent catalog pairs are Hoya LAF2 (1.74400 / 44.90), Hoya FD110 (1.78472 / 25.72), Schott SF5 (1.67270 / 32.21) and Sumita SK5 (1.58913 / 61.20) for L2–L5. L1 remains unmatched at 1.734 / 51.3.
+- **Glass.** The N and ν columns name no reference line or supplier. The aberration figures are plotted for the d and g lines, and the model uses the d line. Equivalent catalog pairs are Hoya LAF2 (1.74400 / 44.90), Hoya FD110 (1.78472 / 25.72), Schott SF5 (1.67270 / 32.21) and Sumita SK5 (1.58913 / 61.20) for L2–L5. L1 remains unmatched at 1.734 / 51.3.
 
 ## Product Identification
 
 Fujifilm identifies the November 1978 GW690 Professional as a fixed-lens camera with a five-element, five-group 90 mm f/3.5. Brochure OP1-251E lists a 58° field on 6×9 film, a 1 m minimum focus and f/32. The brochure and service sections show five air-spaced menisci and the same opposed inner concavities as Table 3. [Fujifilm corporate history](https://www.fujifilm.co.jp/corporate/aboutus/history/ayumi/dai4-09.html) · [Fuji brochure, p. 2](https://www.pacificrimcamera.com/rl/01323/01323.pdf#page=2) · [Fuji service manual, PDF p. 11](https://phsc.ca/repair/Fuji/fujica_camera_690-617.pdf#page=11)
 
-The front radius is 36.4 mm in Table 3, about 35 mm in the service drawing and 38–41 mm in the brochure. Tables 1 and 2 have substantially flatter front surfaces. After fitting one scale and origin, Table 3 has the smallest RMS difference in surface vertex positions in both drawings, with 6.2 px in the brochure and 13.6 px in the service manual. The other two examples give 12.8–12.9 and 29.7–29.8 px respectively. This supports a strong identification, with a visible difference in the relative center thicknesses of L1 and L2.
+The front radius is 36.4 mm in Table 3, about 35 mm in the service drawing and 38–41 mm in the brochure. Tables 1 and 2 have substantially flatter front surfaces. After fitting one scale and origin, Table 3 has the smallest RMS difference in surface vertex positions in both drawings, with 0.61 mm in the brochure and 0.55 mm in the service manual at the model's scale. The other two examples give about 1.25 and 1.20 mm respectively. This supports a strong identification, with a visible difference in the relative center thicknesses of L1 and L2.
 
 ## Corrections
 
