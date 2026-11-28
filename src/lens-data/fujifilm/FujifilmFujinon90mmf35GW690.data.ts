@@ -1,3 +1,131 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
-const DATA={"schema":2,"key":"fujifilm-ebc-fujinon-90mm-f35-gw690-1978","maker":"Fujifilm","name":"FUJIFILM EBC FUJINON 90mm f/3.5 (Fujica GW690 Professional, 1978)","visible":false,"subtitle":"Original GW690 fixed lens; production-correlated A Table 3/Claim 2 reconstruction","catalog":{"lensMounts":["fixed-lens-camera"],"imageFormat":"6x9","elementCount":5,"groupCount":5,"focalLengthMm":{"marketing":90,"design":89.99071147265849},"fNumber":{"marketing":3.5,"design":3.5},"specs":["Original November1978 GW690; excludes G690/GL690, GSW690 and II/III","Five air-spaced singlets; source scale90/1.015 applied once","A Table3 and Claim2: positive d8; d6=.2075; later B2 variants excluded","Derived infinity image plane, not a printed BFL","Iris at midpoint of d6 and clear caps estimated; no factory illumination claim","Infinity only; retail1m is metadata, not a modeled finite state"]},"source":{"patentNumber":"JP S54-104335 A","example":{"label":"Table 3","id":"3"},"patentYear":1979,"authors":["Ryoichi Doi","Yutaka Sakai","Kazunori Ono"],"assignees":["Fuji Photo Optical Co., Ltd."],"sdSource":"heuristic"},"elements":[{"id":1,"name":"L1","label":"Singlet 1","type":"Positive Meniscus","nd":1.734,"vd":51.3,"indexReference":"d"},{"id":2,"name":"L2","label":"Singlet 2","type":"Positive Meniscus","nd":1.744,"vd":44.9,"indexReference":"d"},{"id":3,"name":"L3","label":"Singlet 3","type":"Negative Meniscus","nd":1.7847,"vd":25.7,"indexReference":"d"},{"id":4,"name":"L4","label":"Singlet 4","type":"Negative Meniscus","nd":1.6727,"vd":32.2,"indexReference":"d"},{"id":5,"name":"L5","label":"Singlet 5","type":"Positive Meniscus","nd":1.5891,"vd":61.2,"indexReference":"d"}],"surfaces":[{"label":"1","R":36.416748768472914,"d":5.435467980295567,"sd":17,"medium":1},{"label":"2","R":65.67783251231528,"d":0.1950738916256158,"sd":17},{"label":"3","R":30.644334975369464,"d":8.157635467980297,"sd":15.5,"medium":2},{"label":"4","R":52.129064039408874,"d":1.7201970443349757,"sd":15.5},{"label":"5","R":41.92315270935961,"d":1.808866995073892,"sd":12.5,"medium":3},{"label":"6","R":18.727093596059117,"d":9.199507389162562,"sd":12.5},{"label":"STO","R":"flat","d":9.199507389162562},{"label":"7","R":-15.659113300492614,"d":3.635467980295567,"sd":12.5,"medium":4},{"label":"8","R":-21.555665024630546,"d":0.1950738916256158,"sd":12.5},{"label":"9","R":-117.29261083743845,"d":6.933990147783253,"sd":18,"medium":5},{"label":"10","R":-26.80492610837439,"d":60.65865899431537,"sd":18}],"focus":{"closeFocusM":1,"description":"Only static infinity is authored. The retail1m specification and patent1:20 plots do not supply finite spacings."},"aperture":{"nominalFNumber":3.5,"fStops":[3.5,4,5.6,8,11,16,22,32],"maxFNumber":32},"projection":{"kind":"rectilinear","maxTraceFieldDeg":20},"layout":{"yScFill":0.4},"rays":{"offAxisFieldFrac":0.8}} satisfies LensDataV2Input;
-export default DATA;
+
+/**
+ * JP S54-104335 A, Embodiment 3, Table 3 and Claim 2. The table gives ten
+ * spherical radii, nine spacings and five index and Abbe-number pairs.
+ * Each tabulated length is multiplied by 90/1.015 to give millimetres.
+ * The spectral reference is assumed to be the d line.
+ * The clear rims and two flat lands are measured from Figure 1 of
+ * JP S57-16327 B2. The iris lies about 59% of the way from surface 6 to 7.
+ * The iris radius follows from f/3.5. Paraxial focus sets the rear gap
+ * at infinity and the unit extension for a subject 1 m from the film.
+ */
+
+const LENS_DATA = {
+  schema: 2,
+  key: "fujifilm-fujinon-90f35-gw690",
+  maker: "Fujifilm",
+  name: "FUJIFILM EBC FUJINON 90mm f/3.5 (Fujica GW690 Professional)",
+  visible: true,
+  subtitle: "JP S54-104335 A, Embodiment 3 — Fuji Photo Optical / Doi, Sakai & Ohno",
+  catalog: {
+    lensMounts: ["fixed-lens-camera"],
+    imageFormat: "6x9",
+    elementCount: 5,
+    groupCount: 5,
+    focalLengthMm: { marketing: 90, design: 89.99 },
+    fNumber: { marketing: 3.5, design: 3.5 },
+    closeFocusM: { marketing: 1 },
+    specs: ["5 ELEMENTS / 5 GROUPS", "ALL SPHERICAL", "DESIGN f = 89.99 mm", "UNIT FOCUS"],
+  },
+  source: {
+    patentNumber: "JP S54-104335 A",
+    example: { label: "Embodiment 3", id: "3" },
+    patentYear: 1979,
+    authors: ["Ryoichi Doi", "Yutaka Sakai", "Kazunori Ohno"],
+    assignees: ["Fuji Photo Optical Co., Ltd."],
+    sdSource: "figure-measured",
+  },
+  elements: [
+    {
+      id: 1,
+      name: "L1",
+      label: "Element 1",
+      type: "Positive Meniscus",
+      nd: 1.734,
+      vd: 51.3,
+      indexReference: "d",
+      focalLengthMm: 103.24,
+      glass: "Unmatched (nd 1.734 / νd 51.3)",
+      role: "Collects light ahead of the closely spaced second positive meniscus.",
+    },
+    {
+      id: 2,
+      name: "L2",
+      label: "Element 2",
+      type: "Positive Meniscus",
+      nd: 1.744,
+      vd: 44.9,
+      indexReference: "d",
+      focalLengthMm: 86.01,
+      glass: "LAF2 (HOYA)",
+      role: "Adds convergence before the negative meniscus in front of the iris.",
+    },
+    {
+      id: 3,
+      name: "L3",
+      label: "Element 3",
+      type: "Negative Meniscus",
+      nd: 1.7847,
+      vd: 25.7,
+      indexReference: "d",
+      focalLengthMm: -44.66,
+      glass: "FD110 (HOYA)",
+      role: "Diverges the beam at its strongly curved rear face before the iris.",
+    },
+    {
+      id: 4,
+      name: "L4",
+      label: "Element 4",
+      type: "Negative Meniscus",
+      nd: 1.6727,
+      vd: 32.2,
+      indexReference: "d",
+      focalLengthMm: -113.15,
+      glass: "SF5 (SCHOTT)",
+      role: "Supplies negative power immediately behind the iris.",
+    },
+    {
+      id: 5,
+      name: "L5",
+      label: "Element 5",
+      type: "Positive Meniscus",
+      nd: 1.5891,
+      vd: 61.2,
+      indexReference: "d",
+      focalLengthMm: 57.35,
+      glass: "SK5 (SUMITA)",
+      role: "Provides the strongest positive power and directs the beam onto the film.",
+    },
+  ],
+  surfaces: [
+    { label: "1", R: 36.41674877, d: 5.43546798, sd: 21.6, medium: 1 },
+    { label: "2", R: 65.67783251, d: 0.19507389, sd: 21.6 },
+    { label: "3", R: 30.64433498, d: 8.15763547, sd: 19, medium: 2 },
+    { label: "4", R: 52.12906404, d: 1.72019704, sd: 19 },
+    { label: "5", R: 41.92315271, d: 1.808867, sd: 17.3, medium: 3 },
+    { label: "6", R: 18.7270936, d: 10.85541872, sd: 11, rimExtensionSd: 17.3 },
+    { label: "STO", R: "flat", d: 7.54359606 },
+    { label: "7", R: -15.6591133, d: 3.63546798, sd: 9.6, rimExtensionSd: 14, medium: 4 },
+    { label: "8", R: -21.55566502, d: 0.19507389, sd: 14 },
+    { label: "9", R: -117.29261084, d: 6.93399015, sd: 16.5, medium: 5 },
+    { label: "10", R: -26.80492611, sd: 16.5 },
+  ],
+  focus: {
+    closeFocusM: 1,
+    description:
+      "All five elements and the iris move 9.85 mm toward the subject to focus from infinity to 1 m. The patent gives the infinity prescription. The near position is calculated from the film plane.",
+  },
+  gaps: { "10": { label: "BF", values: [[60.659, 70.508]] } },
+  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
+  groups: [
+    { text: "G1", fromSurface: "1", toSurface: "2" },
+    { text: "G2", fromSurface: "3", toSurface: "4" },
+    { text: "G3", fromSurface: "5", toSurface: "6" },
+    { text: "G4", fromSurface: "7", toSurface: "8" },
+    { text: "G5", fromSurface: "9", toSurface: "10" },
+  ],
+  layout: { yScFill: 0.4 },
+} satisfies LensDataV2Input;
+
+export default LENS_DATA;
