@@ -53,7 +53,7 @@ nd = 1.6935, νd = 51.7. Glass unidentified. f = +48.29 mm. The first element of
 
 ### L8 — Positive meniscus
 
-nd = 1.6587, νd = 57.1. Glass unidentified. f = +50.65 mm. Its strongly curved front face adds to the positive power of L7. Together the two precede the strongest negative element in the lens.
+nd = 1.6587, νd = 57.1. No catalog glass matches the printed pair. Sumita K-LaK11 (1.6583, 57.3) supplies its dispersion within the site’s spectral-proxy tolerance. f = +50.65 mm. Its strongly curved front face adds to the positive power of L7. Together the two precede the strongest negative element in the lens.
 
 ### L9 — Biconcave negative
 
@@ -73,7 +73,7 @@ nd = 1.6910, νd = 54.8. Sumita K-LaK9 equivalent. f = +46.24 mm. Its front face
 
 ## Glass Identification
 
-Table 1 lists ten distinct index and Abbe-number pairs across the twelve elements. It names neither the reference wavelength nor the glasses. The pairs are consistent with helium d-line catalog values. L1 and L6 share the same dense flint, used at opposite powers. L2 and L3 share a lower-dispersion crown. Seven elements have catalog equivalents within 0.00005 in nd and 0.12 in νd. The other five retain their printed coordinates. The patent gives no partial-dispersion figures or supplier identities. [Patent, Table 1](https://patents.google.com/patent/US4231636A/en)
+Table 1 lists ten distinct index and Abbe-number pairs across the twelve elements. It names neither the reference wavelength nor the glasses. The pairs are consistent with helium d-line catalog values. L1 and L6 share the same dense flint, used at opposite powers. L2 and L3 share a lower-dispersion crown. Eight elements have catalog equivalents within 0.00005 in nd and 0.12 in νd. L8 borrows the dispersion of Sumita K-LaK11, 0.0004 lower in nd and 0.2 higher in νd. L4, L7 and L11 retain their printed coordinates without a catalog glass. The patent gives no partial-dispersion figures or supplier identities. [Patent, Table 1](https://patents.google.com/patent/US4231636A/en)
 
 ## Focus Mechanism
 

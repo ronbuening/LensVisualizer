@@ -142,7 +142,7 @@ const LENS_DATA = {
       type: "Positive Meniscus",
       nd: 1.6587,
       vd: 57.1,
-      glass: "Unmatched (nd 1.6587 / νd 57.1)",
+      glass: "K-LaK11 (spectral proxy; patent nd 1.6587 / νd 57.1; supplier and melt unspecified)",
       indexReference: "d",
       role: "Adds positive power ahead of the biconcave element in group III.",
       focalLengthMm: 50.65,
