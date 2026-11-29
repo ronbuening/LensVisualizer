@@ -33,12 +33,12 @@ The focal lengths below are calculated for each element in air. Surface **ra** i
 
 ### L1 and L2 — Front focusing doublet
 
-- **L1, negative meniscus.** nd = 1.80518, νd = 25.4, Schott SF6 equivalent, f = −186.01 mm. The high-dispersion front member pairs with the lower-dispersion crown behind it.
-- **L2, biconvex positive.** nd = 1.58913, νd = 61.1, Sumita SK5 equivalent, f = +125.13 mm. Its stronger positive power makes the cemented pair convergent, with a combined focal length of +381.15 mm.
+- **L1, negative meniscus.** nd = 1.80518, νd = 25.4, Ohara PBH6 equivalent, f = −186.01 mm. The high-dispersion front member pairs with the lower-dispersion crown behind it.
+- **L2, biconvex positive.** nd = 1.58913, νd = 61.1, Ohara S-BAL35 equivalent, f = +125.13 mm. Its stronger positive power makes the cemented pair convergent, with a combined focal length of +381.15 mm.
 
 ### L3 — Positive meniscus
 
-nd = 1.58913, νd = 61.1, Sumita SK5 equivalent, f = +158.08 mm. An air space of just 0.10 mm separates L3 from the doublet. Its rear face has a long radius of 1521.034 mm. The three elements focus together as G1.
+nd = 1.58913, νd = 61.1, Ohara S-BAL35 equivalent, f = +158.08 mm. An air space of just 0.10 mm separates L3 from the doublet. Its rear face has a long radius of 1521.034 mm. The three elements focus together as G1.
 
 ### L4 — Biconcave negative
 
@@ -47,12 +47,12 @@ nd = 1.71300, νd = 53.9, Hoya LAC8 equivalent, f = −66.15 mm. L4 leads the va
 ### L5 and L6 — Variator doublet
 
 - **L5, biconcave negative.** nd = 1.71300, νd = 53.9, Hoya LAC8 equivalent, f = −36.45 mm. This is the stronger of the variator's two negative elements. The typed U.S. table resolves the Japanese correction on its front face as r8 = −75.382 mm. [U.S. Example 3](https://patents.google.com/patent/US4094586A/en)
-- **L6, positive meniscus.** nd = 1.80518, νd = 25.4, Schott SF6 equivalent, f = +55.39 mm. The high-dispersion positive member partly offsets L5. The doublet retains a focal length of −106.80 mm.
+- **L6, positive meniscus.** nd = 1.80518, νd = 25.4, Ohara PBH6 equivalent, f = +55.39 mm. The high-dispersion positive member partly offsets L5. The doublet retains a focal length of −106.80 mm.
 
 ### L7 and L8 — Compensator doublet
 
-- **L7, negative meniscus.** nd = 1.64769, νd = 33.8, Schott SF2 equivalent, f = −87.84 mm. Its steep cemented face meets L8 at r12.
-- **L8, biconvex positive.** nd = 1.58913, νd = 61.1, Sumita SK5 equivalent, f = +49.09 mm. Its positive power makes the doublet a +110.22 mm compensator. The complete pair reverses direction as the variator travels toward the image.
+- **L7, negative meniscus.** nd = 1.64769, νd = 33.8, Ohara PBM22 equivalent, f = −87.84 mm. Its steep cemented face meets L8 at r12.
+- **L8, biconvex positive.** nd = 1.58913, νd = 61.1, Ohara S-BAL35 equivalent, f = +49.09 mm. Its positive power makes the doublet a +110.22 mm compensator. The complete pair reverses direction as the variator travels toward the image.
 
 ### L9 — Positive meniscus
 
@@ -60,7 +60,7 @@ nd = 1.51633, νd = 64.1, Ohara S-BSL7 equivalent, f = +86.84 mm. L9 is the firs
 
 ### L10 and L11 — Fixed relay doublet
 
-- **L10, negative meniscus.** nd = 1.64769, νd = 33.8, Schott SF2 equivalent, f = −114.54 mm. Its rear face is the applicant's inserted surface ra, with radius +31.252 mm.
+- **L10, negative meniscus.** nd = 1.64769, νd = 33.8, Ohara PBM22 equivalent, f = −114.54 mm. Its rear face is the applicant's inserted surface ra, with radius +31.252 mm.
 - **L11, positive meniscus.** nd = 1.54739, νd = 53.6, Schott N-BALF5 equivalent, f = +71.96 mm. L11 closes the doublet at r17. Together L9 and this doublet have a focal length of +61.42 mm, a quantity tabulated separately in the patent.
 
 ### L12 — Biconcave negative
@@ -73,7 +73,7 @@ nd = 1.60729, νd = 49.3, Hoya BAF5 equivalent, f = +126.80 mm. L13 opens G5 aft
 
 ### L14 — Negative meniscus
 
-nd = 1.62280, νd = 57.0, Schott N-SK10 equivalent, f = −68.75 mm. Its strongly concave front face opposes the positive power of its two neighbours.
+nd = 1.62280, νd = 57.0, Ohara S-BSM10 equivalent, f = −68.75 mm. Its strongly concave front face opposes the positive power of its two neighbours.
 
 ### L15 — Positive meniscus
 
@@ -81,19 +81,21 @@ nd = 1.54739, νd = 53.6, Schott N-BALF5 equivalent, f = +148.73 mm. This final 
 
 ## Glass Identification
 
-The patent gives helium d-line indices and Abbe numbers. The nine catalog equivalents supply approximate dispersion curves. The factory suppliers and melts remain unknown.
+The patent gives helium d-line indices and Abbe numbers. The nine catalog equivalents supply approximate dispersion curves. Eight come from the Ohara and Hoya catalogs, and Schott N-BALF5 stands in for L11 and L15. The factory suppliers and melts remain unknown.
 
 | Catalog equivalent | nd / νd in Example 3 | Elements   |
 | ------------------ | -------------------- | ---------- |
-| Schott SF6         | 1.80518 / 25.4       | L1, L6     |
-| Sumita SK5         | 1.58913 / 61.1       | L2, L3, L8 |
+| Ohara PBH6         | 1.80518 / 25.4       | L1, L6     |
+| Ohara S-BAL35      | 1.58913 / 61.1       | L2, L3, L8 |
 | Hoya LAC8          | 1.71300 / 53.9       | L4, L5     |
-| Schott SF2         | 1.64769 / 33.8       | L7, L10    |
+| Ohara PBM22        | 1.64769 / 33.8       | L7, L10    |
 | Ohara S-BSL7       | 1.51633 / 64.1       | L9         |
 | Schott N-BALF5     | 1.54739 / 53.6       | L11, L15   |
 | Ohara S-LAH53      | 1.80610 / 40.9       | L12        |
 | Hoya BAF5          | 1.60729 / 49.3       | L13        |
-| Schott N-SK10      | 1.62280 / 57.0       | L14        |
+| Ohara S-BSM10      | 1.62280 / 57.0       | L14        |
+
+Figure 5 plots spherical aberration in the d and g lines. The calculated d-line curves follow it within about 0.03 mm at all three settings, and the g-line curve at 194.46 mm within about 0.02 mm. At 81.01 and 126.01 mm, parts of the calculated g-line curve lie up to about 0.1 mm farther behind the d-line focus than plotted. The model's distortion at the 21.6 mm image height is −2.95%, +0.57% and +1.93% at the three settings, against about −2.8%, +0.6% and +1.9% in Figure 5. [Japanese patent, Figure 5](https://www.nocsensei.com/wp-content/uploads/2025/09/M_Cavina_VM_Canon_FD_80-200_02.jpg)
 
 ## Focus Mechanism
 
