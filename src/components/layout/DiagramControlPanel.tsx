@@ -80,6 +80,7 @@ interface DiagramControlPanelProps extends Omit<InteractionSignal, "interacting"
   chromG: boolean;
   chromB: boolean;
   chromV: boolean;
+  chromaticSpreadStale?: boolean;
   chromaticRayFanSpread: ChromaticRayFanSpread | null;
   chromaticRayFanSpreads?: ChromaticRayFanSpreadByAxis;
   rayTracksF: boolean;
@@ -141,6 +142,7 @@ export default function DiagramControlPanel({
   chromG,
   chromB,
   chromV,
+  chromaticSpreadStale,
   chromaticRayFanSpread,
   chromaticRayFanSpreads,
   rayTracksF,
@@ -251,6 +253,7 @@ export default function DiagramControlPanel({
             chromG={chromG}
             chromB={chromB}
             chromV={chromV}
+            chromaticSpreadStale={chromaticSpreadStale}
             chromaticRayFanSpread={showChromaticReadouts ? chromaticRayFanSpread : null}
             chromaticRayFanSpreads={showChromaticReadouts ? chromaticRayFanSpreads : undefined}
             rayTracksF={rayTracksF}

@@ -3,9 +3,9 @@ import { AnalysisSectionUnavailableError, type AnalysisSectionId } from "../../o
 import { canonicalLensFromRuntime } from "../../optics/buildLens.js";
 import type { PerspectiveTraceContext } from "../../optics/perspective.js";
 import type { RuntimeLens } from "../../types/optics.js";
-import type { AnalysisMethod, AnalysisResult } from "./analysisTransport.js";
+import type { AnalysisMethod, AnalysisResult, AnalysisWorkerMethod, DiagramLocaState } from "./analysisTransport.js";
 
-export type { AnalysisMethod, AnalysisResult } from "./analysisTransport.js";
+export type { AnalysisMethod, AnalysisResult, AnalysisWorkerMethod } from "./analysisTransport.js";
 
 export interface AnalysisControls {
   focusT: number;
@@ -53,7 +53,7 @@ export function analysisJobState(inputs: AnalysisControls, context: PerspectiveT
  * @param state - controls for a single canonical lens
  * @returns a lens-local context key
  */
-export function analysisJobKey(state: AnalysisJobState): string {
+export function analysisJobKey(state: AnalysisJobState | DiagramLocaState): string {
   return JSON.stringify(state, (_key, value: unknown) => {
     if (typeof value !== "number") return value;
     if (Object.is(value, -0)) return "-0";
@@ -61,17 +61,31 @@ export function analysisJobKey(state: AnalysisJobState): string {
   });
 }
 
-export type AnalysisComputeMessage = { type: "compute"; id: number; method: AnalysisMethod; state: AnalysisJobState };
+export type WorkerJobStates = Record<AnalysisMethod, AnalysisJobState> & { computeDiagramLocaSpread: DiagramLocaState };
+export type AnalysisInvocation<M extends AnalysisWorkerMethod = AnalysisWorkerMethod> = {
+  [K in M]: { method: K; state: WorkerJobStates[K] };
+}[M];
+export type AnalysisComputeMessage<M extends AnalysisWorkerMethod = AnalysisWorkerMethod> = {
+  type: "compute";
+  id: number;
+} & AnalysisInvocation<M>;
 export type AnalysisWorkerRequest =
   | { type: "init"; input: ReturnType<typeof canonicalLensFromRuntime> }
   | AnalysisComputeMessage
-  | { type: "cancel"; method: AnalysisMethod; id: number };
+  | { type: "cancel"; method: AnalysisWorkerMethod; id: number };
 export type AnalysisWorkerReply =
   | { type: "unavailable" }
-  | { type: "result"; id: number; method: AnalysisMethod; data: AnalysisResult<AnalysisMethod> }
-  | { type: "error"; id: number; method: AnalysisMethod; name: string; message: string; section?: AnalysisSectionId };
+  | { type: "result"; id: number; method: AnalysisWorkerMethod; data: AnalysisResult<AnalysisWorkerMethod> }
+  | {
+      type: "error";
+      id: number;
+      method: AnalysisWorkerMethod;
+      name: string;
+      message: string;
+      section?: AnalysisSectionId;
+    };
 
-export interface AnalysisJobDelivery<M extends AnalysisMethod> {
+export interface AnalysisJobDelivery<M extends AnalysisWorkerMethod> {
   key: string;
   outcome: { data: AnalysisResult<M> } | { error: Error };
 }
@@ -83,7 +97,7 @@ export class AnalysisWorkerClient {
   private serial = 0;
   private listeners = new Set<() => void>();
   private slots = new Map<
-    AnalysisMethod,
+    AnalysisWorkerMethod,
     {
       id: number;
       keys: Map<number, string>;
@@ -129,9 +143,9 @@ export class AnalysisWorkerClient {
    * @param key - exact state key, reusable across the drawer's accessors
    * @returns cleanup for the section when it stops using this accessor
    */
-  compute<M extends AnalysisMethod>(
+  compute<M extends AnalysisWorkerMethod>(
     method: M,
-    state: AnalysisJobState,
+    state: WorkerJobStates[M],
     receive: (delivery: AnalysisJobDelivery<M>) => void,
     key = analysisJobKey(state),
   ): () => void {
@@ -182,7 +196,7 @@ export class AnalysisWorkerClient {
           input: canonicalLensFromRuntime(this.lens),
         } satisfies AnalysisWorkerRequest);
       }
-      this.worker.postMessage({ type: "compute", id, method, state } satisfies AnalysisWorkerRequest);
+      this.worker.postMessage({ type: "compute", id, method, state } satisfies AnalysisComputeMessage<M>);
       this.notify();
     } catch {
       this.unavailable();

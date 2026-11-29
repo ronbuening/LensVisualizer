@@ -25,6 +25,7 @@ import { useAnalysisJob } from "../../../../../src/components/hooks/useAnalysisJ
 import {
   analysisJobState,
   type AnalysisMethod,
+  type AnalysisWorkerMethod,
   type AnalysisResult,
 } from "../../../../../src/components/hooks/analysisWorkerClient.js";
 
@@ -133,7 +134,7 @@ describe("analysis worker request reconstruction", () => {
   it("submits every visible aberration section immediately and switches field methods with the pose", () => {
     const L = buildLens(LENS_CATALOG["nikon-pc-nikkor-19mm-f4e-ed"]);
     const preparedState = prepareRuntimeState(L, 0, 0);
-    const compute = vi.fn((_method: AnalysisMethod) => () => {});
+    const compute = vi.fn((_method: AnalysisWorkerMethod) => () => {});
     const props = {
       L,
       activeTab: "aberrations" as const,

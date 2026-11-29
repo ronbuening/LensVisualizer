@@ -1,5 +1,55 @@
-/** Drawer reply shapes shared by the worker and the synchronous analysis tabs. */
-import type { AnalysisComputationContext } from "../../optics/analysis.js";
+/** Panel readouts shared by the analysis worker and the synchronous fallback. */
+import {
+  createAnalysisRequest,
+  computeLongitudinalChromaticFocus,
+  MARGINAL_PUPIL_FRACTIONS,
+  type AnalysisComputationContext,
+} from "../../optics/analysis.js";
+import { obstructionAwareRayFractionsForDensity, prepareRuntimeState, stateWithZ } from "../../optics/optics.js";
+import type { ChromaticChannel, RuntimeLens } from "../../types/optics.js";
+
+export interface DiagramLocaState {
+  focusT: number;
+  zoomT: number;
+  aberrationT: number;
+  currentEPSD: number;
+  currentPhysStopSD: number;
+  zPos: readonly number[];
+  channels: readonly ChromaticChannel[];
+}
+
+// The inset also searches authored and obstruction-aware zones that the default analysis fractions can miss.
+function longitudinalFractionsForDisplay(L: RuntimeLens, currentEPSD: number): number[] {
+  const fractions: number[] = [...MARGINAL_PUPIL_FRACTIONS];
+  for (const fraction of obstructionAwareRayFractionsForDensity(L, L.rayFractions, "normal", currentEPSD)) {
+    const absolute = Math.abs(fraction);
+    if (absolute > 1e-12 && !fractions.some((value) => Math.abs(value - absolute) < 1e-12)) {
+      fractions.push(absolute);
+    }
+  }
+  return fractions.sort((a, b) => b - a);
+}
+
+/**
+ * Reproduce the inset's intrinsic axial solve in the diagram's anchored coordinates.
+ * @param L - runtime for this panel, rebuilt from the canonical lens in the worker
+ * @param state - selected channels, slider geometry and aperture radii in mm
+ * @returns the displayed spread at the common marginal zone, if available
+ */
+export function computeDiagramLocaSpread(L: RuntimeLens, state: DiagramLocaState) {
+  const { focusT, zoomT, aberrationT, zPos, currentEPSD, currentPhysStopSD, channels } = state;
+  return (
+    computeLongitudinalChromaticFocus(
+      createAnalysisRequest({
+        preparedState: stateWithZ(prepareRuntimeState(L, focusT, zoomT, aberrationT), zPos),
+        dynamicEFL: 0,
+        currentEPSD,
+        currentPhysStopSD,
+      }),
+      { channels, longitudinalFractions: longitudinalFractionsForDisplay(L, currentEPSD) },
+    )?.spread ?? null
+  );
+}
 
 export type AnalysisMethod = Extract<keyof AnalysisComputationContext, `compute${string}`>;
 type FullResults = { [M in AnalysisMethod]: ReturnType<AnalysisComputationContext[M]> };
@@ -196,9 +246,11 @@ const replyFields = {
 } as const satisfies { [M in AnalysisMethod]?: Fields<FullResults[M]> };
 
 type ReplyFields = typeof replyFields;
-export type AnalysisResult<M extends AnalysisMethod> = {
+type WorkerResults = {
   [K in AnalysisMethod]: K extends keyof ReplyFields ? Selected<FullResults[K], ReplyFields[K]> : FullResults[K];
-}[M];
+} & { computeDiagramLocaSpread: ReturnType<typeof computeDiagramLocaSpread> };
+export type AnalysisWorkerMethod = keyof WorkerResults;
+export type AnalysisResult<M extends AnalysisWorkerMethod> = WorkerResults[M];
 
 export type BokehPreviewPair = AnalysisResult<"computeBokehPreviewPair">;
 export type BokehPreviewResult = NonNullable<BokehPreviewPair["infinity"]>;

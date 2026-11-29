@@ -8,10 +8,17 @@ import {
   type AnalysisMethod,
   type AnalysisWorkerReply,
 } from "../../../../src/components/hooks/analysisWorkerClient.js";
+import { buildCanonicalLens, canonicalLensFromRuntime } from "../../../../src/optics/buildLens.js";
+import {
+  createAnalysisRequest,
+  computeLongitudinalChromaticFocus,
+  MARGINAL_PUPIL_FRACTIONS,
+} from "../../../../src/optics/analysis.js";
+import { prepareRuntimeState, stateWithZ } from "../../../../src/optics/optics.js";
 import * as fieldGeometry from "../../../../src/optics/fieldGeometry.js";
 import { buildSimplePositiveElementLens } from "../../optics/testLensFixtures.js";
 
-function job(id: number, method: AnalysisMethod, focusT: number): AnalysisComputeMessage {
+function job(id: number, method: AnalysisMethod, focusT: number): AnalysisComputeMessage<AnalysisMethod> {
   return {
     type: "compute",
     id,
@@ -67,6 +74,35 @@ describe("AnalysisWorkerClient", () => {
 describe("analysis worker scheduler", () => {
   afterEach(() => vi.restoreAllMocks());
 
+  it("reproduces the selected-channel axial spread in diagram coordinates without a drawer field solve", () => {
+    const lens = buildSimplePositiveElementLens();
+    const prepared = prepareRuntimeState(lens, 0.3, 0, 0.25);
+    const state = {
+      focusT: 0.3,
+      zoomT: 0,
+      aberrationT: 0.25,
+      currentEPSD: 2,
+      currentPhysStopSD: 2,
+      zPos: prepared.z.map((z) => z - 1.25),
+      channels: ["R", "B"] as const,
+    };
+    const field = vi.spyOn(fieldGeometry, "computeAnalysisFieldGeometryAtState");
+    const handle = createAnalysisJobHandler(buildCanonicalLens(structuredClone(canonicalLensFromRuntime(lens))));
+    const spread = handle({ method: "computeDiagramLocaSpread", state: structuredClone(state) });
+    const expected = computeLongitudinalChromaticFocus(
+      createAnalysisRequest({ preparedState: stateWithZ(prepared, state.zPos), dynamicEFL: 0, ...state }),
+      {
+        channels: state.channels,
+        longitudinalFractions: [...new Set([...MARGINAL_PUPIL_FRACTIONS, ...lens.rayFractions.map(Math.abs)])]
+          .filter((f) => f > 0)
+          .sort((a, b) => b - a),
+      },
+    );
+    expect(expected?.spread.channels).toEqual(["R", "B"]);
+    expect(structuredClone(spread)).toStrictEqual(expected!.spread);
+    expect(field).not.toHaveBeenCalled();
+  });
+
   it("finishes the newest state's batch from one context before selecting waiting states by recency", () => {
     const geometry = vi.spyOn(fieldGeometry, "computeAnalysisFieldGeometryAtState");
     const handle = createAnalysisJobHandler(buildSimplePositiveElementLens());
@@ -91,6 +127,31 @@ describe("analysis worker scheduler", () => {
     while (turns.length) turns.shift()!();
     expect(run.mock.calls.map(([message]) => message.id)).toEqual([2, 4, 6, 7, 3, 1]);
     expect(geometry.mock.calls.map(([focusT]) => focusT)).toEqual([0, 0.75, -0, 0.125]);
+  });
+
+  it("keeps both the diagram spread and the newest drawer batch live across successive slider ticks", () => {
+    const turns: Array<() => void> = [];
+    const run = vi.fn<(message: AnalysisComputeMessage) => void>();
+    const scheduler = createAnalysisScheduler(run, (next) => turns.push(next));
+    const tick = (id: number) => {
+      const drawer = job(id, "computeSAProfile", id / 10);
+      scheduler.enqueue(drawer);
+      const { focusT, zoomT, aberrationT, currentEPSD, currentPhysStopSD } = drawer.state;
+      scheduler.enqueue({
+        type: "compute",
+        id: id + 1,
+        method: "computeDiagramLocaSpread",
+        state: { focusT, zoomT, aberrationT, currentEPSD, currentPhysStopSD, channels: ["R", "G"], zPos: [0, 1] },
+      });
+    };
+    tick(1);
+    turns.shift()!();
+    tick(3);
+    turns.shift()!();
+    expect(run.mock.calls.map(([m]) => m.id)).toEqual([1, 2]);
+    tick(5);
+    while (turns.length) turns.shift()!();
+    expect(run.mock.calls.map(([m]) => m.id)).toEqual([1, 2, 5, 6]);
   });
 
   it("cancels a waiting batch member by id while keeping its queued replacement", () => {

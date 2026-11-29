@@ -120,6 +120,7 @@ function baseProps(overrides: Partial<LensDiagramLoadedStateProps> = {}): LensDi
       foldedHitOrderLabels: [],
     },
     rayData: {
+      chromaticSpreadStale: false,
       chromaticRayFanSpread: null,
       chromaticRayFanSpreads: { onAxis: null, offAxis: null },
       rays: [],

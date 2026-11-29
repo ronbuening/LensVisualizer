@@ -416,7 +416,17 @@ function DiagramPanelContent({
   const effectiveRayDensity = sliderInteracting && heavyRayWork ? "normal" : rayDensity;
 
   /* ── Ray tracing (on-axis, off-axis, chromatic) ── */
-  const { rays, offAxisRays, chromaticRays, chromaticRayFanSpread, chromaticRayFanSpreads, rayError } = useRayTracing({
+  const {
+    rays,
+    offAxisRays,
+    chromaticRays,
+    chromaticRayFanSpread,
+    chromaticRayFanSpreads,
+    chromaticSpreadStale,
+    rayError,
+  } = useRayTracing({
+    analysisClient,
+    sliderInteracting,
     L,
     zPos,
     IMG_MM,
@@ -525,6 +535,7 @@ function DiagramPanelContent({
           rayData={{
             chromaticRayFanSpread: chromaticRayFanSpread ?? null,
             chromaticRayFanSpreads,
+            chromaticSpreadStale,
             rays,
             offAxisRays,
             chromaticRays,

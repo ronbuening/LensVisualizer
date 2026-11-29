@@ -16,8 +16,11 @@ import type { ChromaticRaySegment } from "./useChromaticRays.js";
 import type { RuntimeLens, ChromaticRayFanSpread, ChromaticRayFanSpreadByAxis } from "../../types/optics.js";
 import type { OffAxisMode, RayDensity } from "../../types/state.js";
 import type { PerspectiveTraceContext } from "../../optics/perspective.js";
+import type { AnalysisClient } from "./analysisWorkerClient.js";
 
 interface UseRayTracingParams {
+  analysisClient?: AnalysisClient | null;
+  sliderInteracting?: boolean;
   L: RuntimeLens | undefined;
   zPos: number[];
   IMG_MM: number;
@@ -43,6 +46,7 @@ interface UseRayTracingParams {
 }
 
 interface UseRayTracingResult {
+  chromaticSpreadStale: boolean;
   focusK: number;
   rays: RaySegment[];
   offAxisRays: RaySegment[];
@@ -54,6 +58,8 @@ interface UseRayTracingResult {
 }
 
 export default function useRayTracing({
+  analysisClient,
+  sliderInteracting,
   L,
   zPos,
   IMG_MM,
@@ -133,8 +139,11 @@ export default function useRayTracing({
     chromaticRays,
     chromaticRayFanSpread,
     chromaticRayFanSpreads,
+    chromaticSpreadStale,
     error: chromaticError,
   } = useChromaticRays({
+    analysisClient,
+    sliderInteracting,
     L,
     zPos,
     IMG_MM,
@@ -162,5 +171,14 @@ export default function useRayTracing({
 
   const rayError = onAxisError ?? offAxisError ?? chromaticError ?? null;
 
-  return { focusK, rays, offAxisRays, chromaticRays, chromaticRayFanSpread, chromaticRayFanSpreads, rayError };
+  return {
+    focusK,
+    rays,
+    offAxisRays,
+    chromaticRays,
+    chromaticRayFanSpread,
+    chromaticRayFanSpreads,
+    chromaticSpreadStale,
+    rayError,
+  };
 }

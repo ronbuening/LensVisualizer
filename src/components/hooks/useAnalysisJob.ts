@@ -13,6 +13,8 @@ import {
   type AnalysisJobDelivery,
   type AnalysisJobState,
   type AnalysisMethod,
+  type AnalysisWorkerMethod,
+  type WorkerJobStates,
   type AnalysisResult,
 } from "./analysisWorkerClient.js";
 
@@ -51,12 +53,35 @@ export function useAnalysisJob<M extends AnalysisMethod>(
   const source = useContext(AnalysisJobContext);
   const client = context ? source?.client : undefined;
   const lensSelection = source?.lensSelection;
-  const section = useMemo(() => ({ client, lensSelection, method }), [client, lensSelection, method]);
   const job = useMemo(() => {
     if (!source || comaDetailFieldFraction === undefined) return source;
     const state = { ...source.state, comaDetailFieldFraction };
     return { state, key: analysisJobKey(state) };
   }, [source, comaDetailFieldFraction]);
+  const remote = useAnalysisWorkerJob(client, lensSelection, method, job);
+  const local = useMemo(() => {
+    if (source || !context) return undefined;
+    const fallback = "preparedGeometry" in context ? createAnalysisComputationContext(context) : context;
+    return probe(method, () => computeAnalysisResult(fallback, method));
+  }, [source, context, method]);
+  return client ? remote : { data: local, pending: false };
+}
+
+/**
+ * Keep advancing replies subscribed across ticks, scoped to one lens and readout selection.
+ * @param client - panel worker when the caller can run this job remotely
+ * @param lensSelection - identity shared only by results the readout can retain together
+ * @param method - independent worker replacement slot
+ * @param job - cloneable inputs and their exact optical key
+ * @returns the last usable result for the selection and whether the live key is pending
+ */
+export function useAnalysisWorkerJob<M extends AnalysisWorkerMethod>(
+  client: AnalysisClient | null | undefined,
+  lensSelection: object | null | undefined,
+  method: M,
+  job: { state: WorkerJobStates[M]; key: string } | null | undefined,
+): { data: AnalysisResult<M> | undefined; pending: boolean } {
+  const section = useMemo(() => ({ client, lensSelection, method }), [client, lensSelection, method]);
   const key = job?.key;
   const [last, setLast] = useState<AnalysisJobDelivery<M> & { section: typeof section; data?: AnalysisResult<M> }>();
   const receive = useCallback(
@@ -86,12 +111,7 @@ export function useAnalysisJob<M extends AnalysisMethod>(
     request();
   }, [receive, key]);
 
-  const local = useMemo(() => {
-    if (source || !context) return undefined;
-    const fallback = "preparedGeometry" in context ? createAnalysisComputationContext(context) : context;
-    return probe(method, () => computeAnalysisResult(fallback, method));
-  }, [source, context, method]);
-  if (!client) return { data: local, pending: false };
+  if (!client) return { data: undefined, pending: false };
   const previous = last?.section === section ? last : undefined;
   const current = previous && previous.key === key;
   if (current && "error" in previous.outcome) throw previous.outcome.error;

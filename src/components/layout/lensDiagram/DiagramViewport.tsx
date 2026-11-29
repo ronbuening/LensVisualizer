@@ -94,6 +94,7 @@ export default function DiagramViewport({
   offAxisRays,
   chromaticRays,
   chromaticRayFanSpread,
+  chromaticSpreadStale,
   chromaticRayFanSpreads,
   showOnAxis,
   showOffAxis,
@@ -164,7 +165,6 @@ export default function DiagramViewport({
      Cheap to recompute on every render — walks indexByIdx once. */
   const dispersionQuality = useMemo(() => summarizeDispersionQuality(L), [L]);
   const onAxisChromSpread = chromaticRayFanSpreads ? chromaticRayFanSpreads.onAxis : chromaticRayFanSpread;
-  const overlayChromSpread = chromaticRayFanSpreads ? chromaticRayFanSpreads.onAxis : chromaticRayFanSpread;
   const drawerId = useId();
   const closeDrawer = useCallback(() => onAnalysisDrawerToggle(false), [onAnalysisDrawerToggle]);
   const showPillControls = analysisControls === "pill";
@@ -251,6 +251,7 @@ export default function DiagramViewport({
       rays={rays}
       offAxisRays={offAxisRays}
       chromaticRays={chromaticRays}
+      chromaticSpreadStale={chromaticSpreadStale}
       chromaticRayFanSpread={onAxisChromSpread}
       dispersionQuality={dispersionQuality}
       showOnAxis={showOnAxis}
@@ -320,10 +321,11 @@ export default function DiagramViewport({
       {minDiagramHeight ? <div style={{ position: "absolute", inset: 0 }}>{diagram}</div> : diagram}
 
       {/* Overlays — hidden in zoom/pan mode */}
-      {!zoomPanActive && showChromaticOverlay && showChromatic && overlayChromSpread ? (
+      {!zoomPanActive && showChromaticOverlay && showChromatic && (onAxisChromSpread || chromaticSpreadStale) ? (
         <PanelOverlay onClose={onCloseChromaticOverlay} theme={t} ariaLabel="Chromatic aberration detail">
           <ChromaticOverlayContent
-            chromaticRayFanSpread={overlayChromSpread}
+            chromaticSpreadStale={chromaticSpreadStale}
+            chromaticRayFanSpread={onAxisChromSpread}
             chromaticRayFanSpreads={chromaticRayFanSpreads}
             effectiveSC={effectiveSC}
             IMG_MM={IMG_MM}

@@ -66,6 +66,7 @@ export interface PanelComputedModel {
 }
 
 export interface PanelRayDataModel {
+  chromaticSpreadStale: boolean;
   chromaticRayFanSpread: ChromaticRayFanSpread | null;
   chromaticRayFanSpreads: ChromaticRayFanSpreadByAxis;
   rays: RaySegment[];

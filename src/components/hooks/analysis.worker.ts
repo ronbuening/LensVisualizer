@@ -10,11 +10,12 @@ import { computeAnalysisFieldGeometryAtState } from "../../optics/fieldGeometry.
 import { prepareRuntimeState } from "../../optics/optics.js";
 import { createPerspectiveTraceContext } from "../../optics/perspective.js";
 import type { RuntimeLens } from "../../types/optics.js";
-import { computeAnalysisResult } from "./analysisTransport.js";
+import { computeAnalysisResult, computeDiagramLocaSpread } from "./analysisTransport.js";
 import {
   analysisJobKey,
   type AnalysisComputeMessage,
-  type AnalysisMethod,
+  type AnalysisInvocation,
+  type AnalysisWorkerMethod,
   type AnalysisWorkerRequest,
   type AnalysisWorkerReply,
 } from "./analysisWorkerClient.js";
@@ -26,7 +27,8 @@ import {
  */
 export function createAnalysisJobHandler(lens: RuntimeLens) {
   const contexts = new Map<string, AnalysisComputationContext>();
-  return <M extends AnalysisMethod>({ method, state }: { method: M; state: AnalysisComputeMessage["state"] }) => {
+  return ({ method, state }: AnalysisInvocation) => {
+    if (method === "computeDiagramLocaSpread") return computeDiagramLocaSpread(lens, state);
     const key = analysisJobKey(state);
     let context = contexts.get(key);
     if (!context) {
@@ -62,14 +64,15 @@ export function createAnalysisJobHandler(lens: RuntimeLens) {
  * @returns the worker's lens-local queue
  */
 export function createAnalysisScheduler(run: (job: AnalysisComputeMessage) => void, defer: (next: () => void) => void) {
-  const queued = new Map<AnalysisMethod, { key: string; job: AnalysisComputeMessage }>();
-  const batch = new Map<AnalysisMethod, AnalysisComputeMessage>();
+  const queued = new Map<AnalysisWorkerMethod, { key: string; job: AnalysisComputeMessage }>();
+  const batch = new Map<AnalysisWorkerMethod, AnalysisComputeMessage>();
   let scheduled = false;
   function next() {
     if (!batch.size && queued.size) {
-      const newest = Array.from(queued.values()).at(-1)!;
+      // LoCA has its own optical key. Admit it alongside the newest drawer batch so both advance during a drag.
+      const newestDrawer = Array.from(queued.values()).findLast(({ job }) => job.method !== "computeDiagramLocaSpread");
       for (const [method, { key, job }] of queued) {
-        if (key === newest.key) {
+        if (method === "computeDiagramLocaSpread" || key === newestDrawer?.key) {
           batch.set(method, job);
           queued.delete(method);
         }
@@ -93,7 +96,7 @@ export function createAnalysisScheduler(run: (job: AnalysisComputeMessage) => vo
         defer(next);
       }
     },
-    cancel(method: AnalysisMethod, id: number) {
+    cancel(method: AnalysisWorkerMethod, id: number) {
       if (queued.get(method)?.job.id === id) queued.delete(method);
       if (batch.get(method)?.id === id) batch.delete(method);
     },

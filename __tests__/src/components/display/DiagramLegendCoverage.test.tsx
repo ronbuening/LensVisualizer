@@ -48,6 +48,7 @@ function renderLegend({
   chromB = true,
   chromV = false,
   rayTracksF = true,
+  chromaticSpreadStale = false,
   chromaticRayFanSpread = defaultAxialSpread,
   chromaticRayFanSpreads = chromaticRayFanSpread
     ? {
@@ -73,6 +74,7 @@ function renderLegend({
         chromG={chromG}
         chromB={chromB}
         chromV={chromV}
+        chromaticSpreadStale={chromaticSpreadStale}
         chromaticRayFanSpread={chromaticRayFanSpread}
         chromaticRayFanSpreads={chromaticRayFanSpreads}
         rayTracksF={rayTracksF}
@@ -131,6 +133,7 @@ describe("DiagramLegend", () => {
 
   it("keeps LoCA and off-axis fan-spread readouts on their own axis spreads", () => {
     renderLegend({
+      chromaticSpreadStale: true,
       chromaticRayFanSpread: {
         axialInterceptSpreadMm: 0.099,
         imagePlaneHeightSpreadMm: 0.088,
@@ -155,8 +158,13 @@ describe("DiagramLegend", () => {
 
     expect(screen.getByText("LoCA / Axial color")).toBeTruthy();
     expect(screen.getByText("Off-axis fan spread")).toBeTruthy();
-    expect(screen.getAllByText("1 µm").length).toBeGreaterThan(0);
-    expect(screen.getByText("0.4 µm")).toBeTruthy();
+    for (const value of [screen.getByText("1 µm"), screen.getByText(/LoCA 1 µm/)]) {
+      expect(value.getAttribute("aria-busy")).toBe("true");
+      expect(value.style.opacity).toBe("0.65");
+    }
+    for (const value of [screen.getByText("0.4 µm"), screen.getByText(/off-axis fan spread 0.4 µm/)]) {
+      expect(value.closest("[aria-busy], [style*='opacity']")).toBeNull();
+    }
     expect(screen.queryByText("99 µm")).toBeNull();
     expect(screen.queryByText("88 µm")).toBeNull();
   });

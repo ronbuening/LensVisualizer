@@ -68,7 +68,8 @@ export default function LensDiagramLoadedState({
     cardinalElements,
     foldedHitOrderLabels,
   } = computed;
-  const { chromaticRayFanSpread, chromaticRayFanSpreads, rays, offAxisRays, chromaticRays } = rayData;
+  const { chromaticSpreadStale, chromaticRayFanSpread, chromaticRayFanSpreads, rays, offAxisRays, chromaticRays } =
+    rayData;
   const {
     theme: t,
     dark,
@@ -175,6 +176,7 @@ export default function LensDiagramLoadedState({
             offAxisRays={offAxisRays}
             chromaticRays={chromaticRays}
             chromaticRayFanSpread={chromaticRayFanSpread ?? null}
+            chromaticSpreadStale={chromaticSpreadStale}
             chromaticRayFanSpreads={chromaticRayFanSpreads}
             showOnAxis={showOnAxis}
             showOffAxis={showOffAxis}
@@ -298,6 +300,7 @@ export default function LensDiagramLoadedState({
               chromB={chromB}
               chromV={chromV}
               chromaticRayFanSpread={chromaticRayFanSpread ?? null}
+              chromaticSpreadStale={chromaticSpreadStale}
               chromaticRayFanSpreads={chromaticRayFanSpreads}
               rayTracksF={rayTracksF}
               onOpenAbbeDiagram={overlays.openAbbeDiagram}
