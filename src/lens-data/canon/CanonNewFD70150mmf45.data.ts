@@ -1,14 +1,13 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * US 4,232,942, Example 2. Keiji Ikemori gives 21 spherical radii, the glass
- * indices and Abbe numbers, and three sets of zoom gaps at infinity in millimetres.
- * Groups I and III move together between the printed positions. The image plane
- * is fixed at the calculated telephoto back focus of 82.7436 mm.
- * The clear radii and diaphragm position are estimated from Figure 4. The iris
- * is 3.84 mm ahead of R14, splitting the printed gap l3.
- * R5 and R6 use a 12.02 mm clear radius to pass the axial beam without contact.
- * The fixed iris radius is calculated from the wide setting at f/4.5.
+ * In US 4,232,942, Example 2, Keiji Ikemori gives 21 spherical radii, the glass
+ * indices and Abbe numbers, and three sets of infinity zoom gaps. Lengths are in mm.
+ * Groups I and III move together. Paraxial focus shifts slightly about the fixed
+ * image plane at the calculated telephoto back focus of 82.744 mm.
+ * Figure 4 supplies the clear radii and places the diaphragm 3.84 mm ahead of R14
+ * within gap l3. The wide setting at f/4.5 determines the fixed iris radius.
+ * A 12.02 mm clear radius at R5 and R6 admits the axial beam with 7 µm between the rims.
  */
 const LENS_DATA = {
   schema: 2,
@@ -30,7 +29,7 @@ const LENS_DATA = {
       marketing: 4.5,
       design: 4.5,
     },
-    specs: ["12 ELEMENTS / 9 GROUPS", "DESIGN f = 72.01–145.15 mm", "ALL SPHERICAL", "OPTICAL ZOOM COMPENSATION"],
+    specs: ["12 ELEMENTS / 9 GROUPS", "DESIGN f = 72–145.1 mm", "ALL SPHERICAL", "OPTICAL ZOOM COMPENSATION"],
     closeFocusM: {
       marketing: 1.5,
     },
