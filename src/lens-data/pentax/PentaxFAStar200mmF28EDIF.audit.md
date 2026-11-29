@@ -53,7 +53,7 @@ Figure 12's 21.6 mm field height gives the catalog image circle of 43.2 mm. The 
 
 ## Product Identification
 
-Ricoh's 35 mm K-mount FA* 200 mm has nine elements in eight groups, a 12.5° full field, two ED elements and inner focus. The catalog gives f/2.8–32, 1.2 m, 0.20×, a 77 mm filter and a mass of 785 g. The K-Mount Page gives nine diaphragm blades. [Ricoh lens specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [The K-Mount Page](https://kmp.pentaxians.eu/lenses/tele/fa200f2-8/)
+Ricoh's 35 mm K-mount FA* 200 mm has nine elements in eight groups, a 12.5° full field, two ED elements and inner focus. The catalog gives f/2.8–32, 1.2 m, 0.20×, a 77 mm filter and a mass of 785 g. AllPhotoLenses gives nine diaphragm blades. [Ricoh lens specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [AllPhotoLenses](https://allphotolenses.com/lenses/item/c_1624.html)
 
 The ED positions and sole cemented pair agree with the three patent examples. The rear air space distinguishes them. Ricoh's section gives about 5.3 mm between R15 and R16, close to Example 3's 5.67 mm. Examples 1 and 2 have gaps of 3.18 and 3.27 mm. The drawing strongly supports Example 3 at infinity. The 1.2 m production setting lies beyond the patent's two tabulated positions. [Ricoh optical section](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/t-fa200f28.jpg) · [Patent, Tables 1, 3 and 5](https://patents.google.com/patent/US5325234A/en)
 

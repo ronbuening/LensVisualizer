@@ -183,7 +183,7 @@ const LENS_DATA = {
         objectDistanceMm: 1400,
         distanceReference: "image-plane",
         source:
-          "US 5,325,234 A, Example 3, Fig. 11 gives 1.4 m and Table 6 gives the close spacings. They focus 1.399 m from the film, identifying the distance reference.",
+          "US 5,325,234 A, Example 3: the description of Fig. 11 gives 1.4 m and Table 6 gives the close spacings. They focus 1.399 m from the film, identifying the distance reference.",
       },
     ],
     description:

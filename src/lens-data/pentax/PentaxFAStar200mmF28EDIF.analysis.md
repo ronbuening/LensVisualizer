@@ -104,4 +104,4 @@ G1 provides the principal converging power, while G2 must be strong enough to fo
 
 - Shuji Yoneyama, *Telephoto Lens System*, US 5,325,234 A. Example 3 supplies the prescription, focus spacings and aberration plots. [Grant and figures](https://patents.google.com/patent/US5325234A/en)
 - Ricoh Imaging lists the 35 mm FA* lens, its retail specifications and compatible rear converters. Its optical section identifies the ED elements and shows the iris. [Lens specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [Construction drawing](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/t-fa200f28.jpg)
-- The K-Mount Page lists the diaphragm's nine blades and f/2.8–32 aperture range. [FA* 200 mm lens specifications](https://kmp.pentaxians.eu/lenses/tele/fa200f2-8/)
+- AllPhotoLenses lists the diaphragm's nine blades. [FA* 200 mm lens specifications](https://allphotolenses.com/lenses/item/c_1624.html)
