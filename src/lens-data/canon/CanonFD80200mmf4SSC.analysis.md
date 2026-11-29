@@ -11,9 +11,11 @@
 
 Canon's dealer sheet for the October 1976 FD 80–200 mm f/4 S.S.C. shows the lens in section at the telephoto end. Its 15 elements form 11 air-spaced components. Four cemented interfaces lie in the same positions as in Example 3. The most distinctive is just behind the iris in G4, followed by a thin biconcave singlet. Example 1 has 14 elements and starts at 71.4 mm. Example 2's telephoto focal length, 194.44 mm, is within 0.02 mm of Example 3's, but Example 2 also has 14 elements. Its corresponding G4 singlet is 9.79 mm thick, against 2.39 mm in Example 3. Together the element count, rear-group shapes and telephoto spacings strongly identify Example 3 with the 1976 S.S.C. lens. Canon's section gives no production radii. [Canon dealer sheet, p. 21](https://www.pacificrimcamera.com/rl/00015/00015.pdf#page=21) · [Canon Camera Museum](https://global.canon/en/c-museum/product/fd190.html) · [Patent family, Examples 1–3](https://patents.google.com/patent/US4094586A/en)
 
+The S.S.C. lens has Super Spectra coating, a built-in hood and a 55 mm filter thread. It weighs 750 g. Canon's June 1979 New FD 80–200 mm f/4 has a 58 mm filter thread and weighs 765 g. [Canon dealer sheet, p. 21](https://www.pacificrimcamera.com/rl/00015/00015.pdf#page=21) · [Canon Camera Museum, New FD version](https://global.canon/en/c-museum/product/nfd252.html)
+
 ## Optical Architecture
 
-Figure 2 divides the 11 components into five groups by function. G1 is the positive focusing group. At infinity it stays in place while the negative variator G2 moves 36.30 mm toward the image from wide to tele. The positive compensator G3 first approaches the iris, then retreats. G4 and G5 form the fixed rear relay, with a combined focal length of 123.75 mm. All surfaces are spherical. Neither the patent nor Canon's section designates an ED element. [Japanese patent, Figures 2 and 5](https://patents.google.com/patent/JPS5256946A/en) · [Canon dealer sheet, p. 21](https://www.pacificrimcamera.com/rl/00015/00015.pdf#page=21)
+Figure 2 divides the 11 components into five groups by function. G1 is the positive focusing group. At infinity it stays in place while the negative variator G2 moves 36.30 mm toward the image from wide to tele. The positive compensator G3 first approaches the iris, then retreats. G4 and G5 form the fixed rear relay, with a combined focal length of 123.75 mm. All surfaces are spherical. [Example 3, optical section and prescription](https://www.nocsensei.com/wp-content/uploads/2025/09/M_Cavina_VM_Canon_FD_80-200_02.jpg)
 
 The three printed infinity positions give the following air spaces. The last column is measured from r13 to r14 and includes the diaphragm. Figure 2 places it about 2 mm in front of r14.
 
@@ -23,7 +25,7 @@ The three printed infinity positions give the following air spaces. The last col
 |           126.01 mm |    26.143 mm |     22.925 mm |      4.065 mm |
 |           194.46 mm |    40.223 mm |      1.196 mm |     11.714 mm |
 
-The marketed range is 80–200 mm. The prescription gives 81.009, 126.012 and 194.462 mm at the three printed positions. The fixed image plane lies 198.978 mm behind r1, at telephoto paraxial focus. At twenty-one intermediate positions the spacing d5 sets the variator position, and d10 and d13 place the compensator to bring infinity into focus at constant track. The factory cam profile is unknown. Linear travel between adjacent calculated positions can displace the image by 0.01995 mm.
+The 80–200 mm production zoom corresponds to 81.009, 126.012 and 194.462 mm at the three printed positions. The model has 24 positions in all. At the 21 intermediate positions, d5 sets the variator position and the calculated gaps d10 and d13 bring infinity into focus on the fixed film plane, 198.978 mm behind r1. The telephoto paraxial focus sets this distance. Linear travel between adjacent positions displaces focus by at most 0.01995 mm. The factory cam profile is unknown.
 
 ## Element-by-Element Analysis
 
@@ -44,7 +46,7 @@ nd = 1.71300, νd = 53.9, Hoya LAC8 equivalent, f = −66.15 mm. L4 leads the va
 
 ### L5 and L6 — Variator doublet
 
-- **L5, biconcave negative.** nd = 1.71300, νd = 53.9, Hoya LAC8 equivalent, f = −36.45 mm. This is the stronger of the variator's two negative elements.
+- **L5, biconcave negative.** nd = 1.71300, νd = 53.9, Hoya LAC8 equivalent, f = −36.45 mm. This is the stronger of the variator's two negative elements. The typed U.S. table resolves the Japanese correction on its front face as r8 = −75.382 mm. [U.S. Example 3](https://patents.google.com/patent/US4094586A/en)
 - **L6, positive meniscus.** nd = 1.80518, νd = 25.4, Schott SF6 equivalent, f = +55.39 mm. The high-dispersion positive member partly offsets L5. The doublet retains a focal length of −106.80 mm.
 
 ### L7 and L8 — Compensator doublet
@@ -79,7 +81,7 @@ nd = 1.54739, νd = 53.6, Schott N-BALF5 equivalent, f = +148.73 mm. This final 
 
 ## Glass Identification
 
-The patent gives helium d-line indices and Abbe numbers. All nine distinct pairs have close catalog equivalents. The names describe dispersion curves suitable for these data. The factory glass suppliers and melts remain unknown.
+The patent gives helium d-line indices and Abbe numbers. The nine catalog equivalents supply approximate dispersion curves. Canon's dealer sheet describes high-index, low-dispersion glass without naming individual elements or an ED grade. The factory suppliers and melts remain unknown. [Canon dealer sheet, p. 21](https://www.pacificrimcamera.com/rl/00015/00015.pdf#page=21)
 
 | Catalog equivalent | nd / νd in Example 3 | Elements   |
 | ------------------ | -------------------- | ---------- |
@@ -95,17 +97,20 @@ The patent gives helium d-line indices and Abbe numbers. All nine distinct pairs
 
 ## Focus Mechanism
 
-The patent assigns focusing to the complete front group, L1–L3. Its three spacing rows describe zooming at infinity. It gives no finite-focus travel or reproduction ratio. Canon specifies a closest focus of 1 m and a maximum magnification of 0.29× for the production lens. The model shows infinity focus throughout the zoom. [U.S. patent, claim 1](https://patents.google.com/patent/US4094586A/en#claims) · [Canon Camera Museum](https://global.canon/en/c-museum/product/fd190.html)
+The complete front group, L1–L3, moves for focus. The patent gives only infinity spacings, so the model stays at infinity throughout the zoom. Canon lists a 1 m closest focus, measured from the film plane, and 0.29× maximum magnification for the production lens. The patent gives neither front-group travel nor magnification at that distance. [U.S. patent, claim 1](https://patents.google.com/patent/US4094586A/en#claims) · [Canon Camera Museum](https://global.canon/en/c-museum/product/fd190.html) · [Canon AE-1 instructions, Film Plane Indicator](https://www.canonclassics.com/pdf/Canon-AE1-Instructions-part2-en.pdf)
 
 ## Aperture and Image Field
 
-Canon specifies an eight-blade diaphragm marked from f/4 to f/32. Example 3 likewise states f/4 across the zoom. Its calculated paraxial iris radius is 15.47 mm. At 194.46 mm the f/4 axial ray needs 14.44 mm of clear radius at r7 and 14.43 mm at r8. The two spherical faces meet at 13.89 mm. A clear radius of 13.6 mm leaves 0.126 mm between them and admits about f/4.24 at this position. This is a geometric result for the patent surfaces. [Canon Camera Museum](https://global.canon/en/c-museum/product/fd190.html) · [U.S. Example 3](https://patents.google.com/patent/US4094586A/en)
+Canon's museum lists eight blades and an f/4–32 aperture range. The dealer sheet prints f/22 as the minimum. The model follows the museum specification. [Canon Camera Museum](https://global.canon/en/c-museum/product/fd190.html) · [Canon dealer sheet, p. 21](https://www.pacificrimcamera.com/rl/00015/00015.pdf#page=21)
 
-Figure 5 plots aberrations to an image height of 21.6 mm, giving a 43.2 mm field diameter. At the 21.63 mm corner of a 36 × 24 mm frame, the chief ray clears every rim at all three printed settings. The corresponding half-field angles are 15.39°, 9.69° and 6.23°. Off-axis bundles lose some marginal rays even where the chief ray passes. [Japanese patent, Figure 5](https://patents.google.com/patent/JPS5256946A/en)
+Example 3 specifies f/4 across the zoom, which gives a calculated iris radius of 15.47 mm. The clear radii are estimated from Figure 2. At 194.46 mm the f/4 axial ray needs 14.44 mm at r7 and 14.43 mm at r8, beyond the 13.89 mm radius where the spherical faces meet. A 13.6 mm clear radius leaves 0.126 mm of air between them and limits the axial beam to f/4.24. [Example 3 drawing](https://www.nocsensei.com/wp-content/uploads/2025/09/M_Cavina_VM_Canon_FD_80-200_02.jpg) · [U.S. prescription](https://patents.google.com/patent/US4094586A/en)
+
+Figure 5 plots aberrations to an image height of 21.6 mm, giving a 43.2 mm field diameter. The chief ray clears every rim at the 21.63 mm corner of a 36 × 24 mm frame at all 24 zoom positions. The corner half-fields at the three printed settings are 15.4°, 9.7° and 6.2°. Off-axis bundles lose some marginal rays even where the chief ray passes. [Japanese patent, Figure 5](https://www.nocsensei.com/wp-content/uploads/2025/09/M_Cavina_VM_Canon_FD_80-200_02.jpg)
 
 ## Sources
 
-- Japanese application S50-133320, including the corrections on p. 5, the section on p. 6 and the aberration plots on p. 7. [JP S52-56946 A](https://patents.google.com/patent/JPS5256946A/en)
+- Japanese application S50-133320, with the applicant's corrections on p. 5, the section on p. 6 and the aberration plots on p. 7. [Publication record](https://patents.google.com/patent/JPS5256946A/en) · [Example 3 and figures reproduced by Marco Cavina](https://www.nocsensei.com/wp-content/uploads/2025/09/M_Cavina_VM_Canon_FD_80-200_02.jpg)
 - U.S. family publication with the typed Example 3 prescription and the description of front-group focusing. [US 4,094,586](https://patents.google.com/patent/US4094586A/en)
 - Canon USA dealer sheet SG2-A21, p. 21, with the S.S.C. optical section. [Canon dealer catalog](https://www.pacificrimcamera.com/rl/00015/00015.pdf#page=21)
-- Canon's product record gives the October 1976 introduction, FD mount, optical count, aperture and focusing specifications, 55 mm filter thread and 750 g weight. [Canon Camera Museum](https://global.canon/en/c-museum/product/fd190.html)
+- Canon's product records give the introduction dates and specifications for the two versions. [October 1976 FD S.S.C.](https://global.canon/en/c-museum/product/fd190.html) · [June 1979 New FD](https://global.canon/en/c-museum/product/nfd252.html)
+- Canon's AE-1 instructions describe the film-plane reference for lens distance scales. [Film Plane Indicator](https://www.canonclassics.com/pdf/Canon-AE1-Instructions-part2-en.pdf)

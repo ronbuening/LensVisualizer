@@ -1,15 +1,15 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * Canon's JP S52-56946 A, Example 3, gives the spherical prescription in millimetres
- * and the infinity spacings at 81.01, 126.01 and 194.46 mm. The U.S. family table
- * confirms r8 = −75.382 mm and the applicant's inserted cemented surface ra.
- * Figure 2 supplies the rim outlines and places the iris about 2 mm ahead of r14.
- * The opposing faces r7 and r8 meet at 13.89 mm. Their 13.6 mm clear radii
- * leave 0.126 mm of air. The iris radius follows from f/4. The fixed image plane is at the
- * telephoto paraxial focus. At the 21 intermediate zoom positions, d5 steps
- * through the variator travel and d10 and d13 are calculated for infinity focus
- * at constant track. The glass names are catalog equivalents.
+ * Canon's JP S52-56946 A, Example 3, gives spherical radii and infinity spacings in
+ * millimetres at 81.01, 126.01 and 194.46 mm. The U.S. table confirms r8 = −75.382 mm
+ * and the applicant's inserted cemented interface ra. Figure 2 supplies the rim outlines
+ * and places the iris about 2 mm ahead of r14. Its opening is calculated for f/4.
+ * The r7 and r8 faces meet at a radius of 13.89 mm. The 13.6 mm rims leave 0.126 mm
+ * of air between the faces and limit the axial beam to f/4.24 at the telephoto end.
+ * For the other 21 of 24 zoom positions, d5 sets the variator position and the calculated
+ * d10 and d13 keep infinity in focus at constant track. The film is fixed at the
+ * telephoto paraxial focus. Glass names identify catalog equivalents.
  */
 const LENS_DATA = {
   schema: 2,
@@ -172,7 +172,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "SF2 (Schott)",
       focalLengthMm: -114.54,
-      role: "Negative flint cemented to L11 at the interface marked ra.",
+      role: "Negative flint that reduces the positive power of L11 in the fixed relay doublet.",
       cemented: "C4",
     },
     {
@@ -518,7 +518,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 1e15,
     description:
-      "Infinity focus only. G1 moves for focusing, but Canon gives the zoom spacings only at infinity. The production lens focuses to 1 m.",
+      "The front group (L1–L3) moves together for focus. The model uses the patent’s infinity spacings. Canon specifies 1 m from the film plane for the production lens.",
   },
   gaps: {
     "5": {
