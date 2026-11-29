@@ -47,7 +47,7 @@ Fujifilm dates the original fixed-lens Fujica GW690 Professional to November 197
 
 Table 3 strongly matches both factory drawings. All five menisci are air-spaced, with the two inner concave faces turned toward the iris. The front radius is 36.4 mm in Table 3, about 35 mm in the service drawing and 38–41 mm in the brochure. Tables 1 and 2 give about 104 and 76 mm. With one scale and origin fitted to each section, the ten vertex positions in Table 3 differ from the drawings by 0.55 mm RMS in the service manual and 0.61 mm in the brochure. The other tables give about 1.20 and 1.25 mm respectively. L1 is 0.67 times as thick at its center as L2 in Table 3, versus 1.08 in the service section and 1.03 in the brochure. [GW690 service manual, p. 9](https://phsc.ca/repair/Fuji/fujica_camera_690-617.pdf#page=11) · [Fuji brochure, p. 2](https://www.pacificrimcamera.com/rl/01323/01323.pdf#page=2)
 
-Fuji marks all five GW690 II elements as shared with the original. The GW690 III likewise lists the original part numbers for G1 through G5. The comparison with Table 3 uses the drawings of the 1978 camera. [GW690 II parts list, pp. 141, 143](https://ianbfoto.com/downloads/Repairs/Fuji-690II-Service.pdf) · [GW690 III parts list, pp. 91, 93](https://uscamera.com/wp-content/uploads/woocommerce_uploads/2017/04/fuji690III-sm.pdf)
+Fuji’s GW690 II parts list marks all five lens elements, G1 through G5, as commonly used with the original GW690. The comparison with Table 3 uses the drawings of the 1978 camera. [GW690 II parts list, pp. 141, 143](https://ianbfoto.com/downloads/Repairs/Fuji-690II-Service.pdf)
 
 ## Corrections, 2026-11-28
 
@@ -71,4 +71,5 @@ The resulting EFL is 89.9907 mm at f/3.500, with a paraxial back focus of 60.658
 
 - The factory drawings do not dimension the clear apertures or explain why L1 appears thicker relative to L2 than in Table 3. The exact production radii, spacings, rim dimensions, iris position, focus travel and image-circle diameter remain undocumented.
 - The identity of L1 and the production glass suppliers and melts remain unknown.
+- No accessible Fuji document confirms whether the GW690 III kept the original five elements.
 - The original brochure gives the aperture endpoints. The intermediate ring engravings and the number and shape of the diaphragm blades remain unconfirmed.

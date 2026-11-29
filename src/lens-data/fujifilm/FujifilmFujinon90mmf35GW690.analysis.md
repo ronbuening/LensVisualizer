@@ -20,7 +20,7 @@ The first surface distinguishes Table 3. Its 36.4 mm radius compares with about 
 
 Both drawings strongly favor Table 3. The main discrepancy is the thickness of the first meniscus. Its center thickness is 0.67 times that of the second in the patent, versus 1.03 in the brochure and 1.08 in the service drawing. The drawings establish the form of the production lens more securely than its exact dimensions.
 
-The GW690 II and III retained the original five-element, five-group lens. Fuji’s GW690 II parts list marks all five elements as shared with the original GW690. The GW690 III parts list gives the same five part numbers. [Fuji GW690 II service manual, pp. 141, 143](https://ianbfoto.com/downloads/Repairs/Fuji-690II-Service.pdf) · [Fuji GW690 III service manual, pp. 91, 93](https://uscamera.com/wp-content/uploads/woocommerce_uploads/2017/04/fuji690III-sm.pdf)
+The GW690 II retained the original five-element, five-group lens. Its parts list marks all five elements, G1 to G5, as commonly used with the original GW690. [Fuji GW690 II service manual, pp. 141, 143](https://ianbfoto.com/downloads/Repairs/Fuji-690II-Service.pdf)
 
 ## Optical Architecture
 
@@ -28,7 +28,7 @@ Embodiment 3 is a modified Gauss design. Three menisci face convex toward the su
 
 Table 3 gives the ten radii, nine axial spacings and five pairs of refractive index and Abbe number. Multiplying each printed length by 90/1.015 converts the table to millimetres. The resulting effective focal length is 89.991 mm and the glass spans 46.481 mm from first to last vertex. Both the patent and the camera specify f/3.5.
 
-The application text refers Embodiment 3 to Figure 6. Figure 1 shows its strongly curved front lens. The examined JP S57-16327 B2 renumbers the prescription as Table 1 and prints d8 = −0.0022 there. Its Claim 2 gives d6 = 0.2076. The model follows the application’s Table 3 and Claim 2, which both give d8 = +0.0022 and d6 = 0.2075.
+The application text assigns Figure 6 to Embodiment 3, but Figure 1 shows Table 3’s strongly curved front lens. The examined JP S57-16327 B2 renumbers the prescription as Table 1 and prints d8 = −0.0022 there. Its Claim 2 gives d6 = 0.2076. The model follows the application’s Table 3 and Claim 2, which both give d8 = +0.0022 and d6 = 0.2075.
 
 ## Element-by-Element Analysis
 
@@ -73,8 +73,8 @@ At infinity the chief ray reaches the 50.50 mm frame corner at 29.19° off axis.
 ## Sources
 
 - Japan Patent Office, JP S54-104335 A, Claim 2 (pp. 201–202), Table 3 (p. 204) and Figures 1 and 6. [Application bibliography and abstract](https://patents.google.com/patent/JPS54104335A/en)
-- Japan Patent Office, JP S57-16327 B2, April 5, 1982. Claim 2 (pp. 29–30), Table 1 (p. 33) and Figures 1–3.
+- Japan Patent Office, JP S57-16327 B2, April 5, 1982. Claim 2 (pp. 29–30), Table 1 (p. 33) and Figures 1–3. [Publication bibliography](https://patents.google.com/patent/JPS5716327B2/en)
 - Camera introduction and identification of the fixed 90 mm lens. [Fujifilm corporate history](https://www.fujifilm.co.jp/corporate/aboutus/history/ayumi/dai4-09.html)
 - Production specifications and optical section. [Fuji Photo Film, Fujica GW690/GSW690 Professional, OP1-251E, p. 2](https://www.pacificrimcamera.com/rl/01323/01323.pdf#page=2)
 - Cross-section of the GW690 3.5/90 mm lens assembly. [Fuji service manual, printed p. 9, PDF p. 11](https://phsc.ca/repair/Fuji/fujica_camera_690-617.pdf#page=11)
-- Parts lists for the five lens elements in the later cameras. [Fuji GW690 II service manual, pp. 141, 143](https://ianbfoto.com/downloads/Repairs/Fuji-690II-Service.pdf) · [Fuji GW690 III service manual, pp. 91, 93](https://uscamera.com/wp-content/uploads/woocommerce_uploads/2017/04/fuji690III-sm.pdf)
+- Parts list for the five lens elements of the GW690 II. [Fuji GW690 II service manual, pp. 141, 143](https://ianbfoto.com/downloads/Repairs/Fuji-690II-Service.pdf)
