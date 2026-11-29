@@ -43,7 +43,7 @@ The patent labels d- and g-line spherical aberration in Figure 2a. The glass tab
 
 ## Focus Mechanism
 
-The production lens focuses manually to 0.35 m. Ponder & Best gives the rounded imperial distance of 14 inches. The patent gives only the infinity spacing. For close focus, the model moves the whole optical assembly 5.9418 mm toward the object. The rear gap increases from 26.5124 to 32.4542 mm, placing an object 350.00 mm from the film plane in paraxial focus at a magnification of −0.1478 (about 1:6.77). Neither the patent nor the catalog sheet gives a close-focus reproduction ratio. [Olympus catalog, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6) · [John Riley’s examination of the lens](https://www.ephotozine.com/article/olympus-pen-f-40mm-f-1-4-vintage-review-33812/introduction)
+The production lens focuses manually to 0.35 m. Ponder & Best gives the rounded imperial distance of 14 inches. The patent gives only the infinity spacing. For close focus, the model moves the whole optical assembly 5.9418 mm toward the object. The rear gap increases from 26.5124 to 32.4542 mm, placing an object 350.00 mm from the film plane in paraxial focus at a magnification of −0.1478 (about 1:6.77). Neither the patent nor the catalog sheet gives a close-focus reproduction ratio. [Olympus catalog, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6) · [Olympus Pen F lens table](https://en.wikipedia.org/wiki/Olympus_Pen_F#Lenses_manufactured_for_the_Olympus_Pen_F_System)
 
 ## Aperture and Field
 
