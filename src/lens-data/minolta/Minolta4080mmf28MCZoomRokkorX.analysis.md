@@ -21,7 +21,7 @@ Table 1 gives the radii, axial spacings and glass coordinates at the two ends of
 
 ## Element-by-Element Analysis
 
-Focal lengths below are calculated for each thick element in air. The named glasses are catalog equivalents of the printed index and Abbe number.
+Focal lengths below are calculated for each thick element in air. The named glasses are catalog equivalents of the printed index and Abbe number, except L8's explicitly identified spectral proxy. These names do not identify the production suppliers or melts.
 
 ### L1 — Negative meniscus
 
