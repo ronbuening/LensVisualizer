@@ -57,10 +57,11 @@ Key responsibilities:
   authored movement extreme while the lens is centered.
 - Supports folded mirror runtime lenses by consuming `L.imagePlane`, `L.isFoldedOptics`, generalized ray endpoints, and
   obstruction-aware ray sampling instead of assuming the final surface's right-hand BFD is the only imaging plane.
-- Creates one `AnalysisWorkerClient` per built lens and passes it to the analysis drawer. Analysis field geometry is
+- Creates one `AnalysisWorkerClient` per built lens and passes it to the analysis drawer and to the ray hooks, which
+  use it for the diagram's longitudinal-colour readout. Analysis field geometry is
   solved in the worker (or in the drawer's fallback path), never on the diagram tick.
 - Owns `useInteractionSignal`, hands its handlers straight to the sliders, and ORs in the shared comparison bar's flag.
-  The result clamps heavy-lens ray density and tells the drawer a drag is in progress.
+  The result clamps heavy-lens ray density and tells the drawer and the colour readout a drag is in progress.
 - Surfaces build, shape, ray, and render errors through the panel error tiers.
 
 ## Computation Hooks
@@ -74,7 +75,7 @@ Hooks live in `src/components/hooks/`. The ones with non-obvious contracts:
 | `useOnAxisRays.ts` | Density-derived on-axis ray fan segments, solving through the moved stop when PC movement is active and using obstruction-aware sampling for folded mirror systems. |
 | `useOffAxisRays.ts` / `offAxisRayUtils.ts` | Density-derived visible off-axis rays using camera-space scene directions, state-aware field geometry, and folded image-plane termination; the utils share tracing geometry and optional edge-projection endpoints with the chromatic fans. |
 | `useChromaticRays.ts` | Density-derived axial and off-axis chromatic R/G/B tracing plus axial LoCA and off-axis fan spread. Active PC movement solves and traces each channel through the moved stop rather than reusing a centered or green chief ray. |
-| `analysis.worker.ts` / `analysisWorkerClient.ts` / `useAnalysisJob.ts` / `analysisTransport.ts` | Per-panel analysis worker. The client sends the canonical lens once and slider state per job; the worker rebuilds the lens, runs the zero-argument `AnalysisComputationContext` accessors for the newest state in one batch, and replies with typed projections that carry only the fields views read. `useAnalysisJob(method, context)` returns `{ data, pending }` and applies the same projection on the synchronous fallback path. |
+| `analysis.worker.ts` / `analysisWorkerClient.ts` / `useAnalysisJob.ts` / `analysisTransport.ts` | Per-panel analysis worker. The client sends the canonical lens once and slider state per job; the worker rebuilds the lens, runs the zero-argument `AnalysisComputationContext` accessors for the newest state in one batch (plus the diagram's `computeDiagramLocaSpread` job, which has its own key), and replies with typed projections that carry only the fields views read. `useAnalysisJob(method, context)` returns `{ data, pending }` and applies the same projection on the synchronous fallback path. |
 | `useOverlayState.ts` | Aspheric-compare modal state with lens-key reset (`asphCompareElementId`, `openAsphCompare(eid)`, `closeAsphCompare`). Abbe/glass-map, chromatic, Petzval, bokeh, and analysis-drawer state are reducer-backed so they can be encoded in shareable URLs. |
 | `useViewBoxZoom.ts` | SVG viewBox zoom/pan with wheel, drag, pinch, and keyboard support. |
 

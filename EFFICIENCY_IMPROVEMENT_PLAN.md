@@ -185,12 +185,6 @@ PR 3 moves the MTF lattice onto the same launch, both tabs build an aimed field 
   the settled vignetting curve on the XC 13-33 and RF 14 is measured back to back against the current branch.
 - **Out of scope** — a coarser lattice, fewer fields, or a different pupil convention.
 
-### P11. Interactive latency measurement
-
-- [x] Interactive feel regressed (2026-11-29): `npm run benchmark:slider-drag` measures browser drag latency
-  (`agent_docs/benchmarks/README.md`, Slider Drag Benchmark). The measured costs and the fixes are in
-  `SLIDER_RESPONSIVENESS_PLAN.md`. It stays report-only with identical ray/sampling workloads.
-
 ### B2. Bundle & load follow-ups
 
 Baseline after B1 (gzip, measured 2026-07-07): every page ships ~87 KB (entry + react + router +

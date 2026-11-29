@@ -2275,8 +2275,9 @@ the current folded focus plane.
 
 `ChromaticTab` reuses one request/context for its centered summary, fans and the chromatic field-focus bundle owned by
 `analysis/aberration/fieldCurvature.ts`. The context's intrinsic LoCA also takes that request and caches null explicitly.
-The diagram's `useChromaticRays` builds a request from supplied z positions and the current controls/apertures, keeping
-its obstruction-aware marginal fractions. Perspective chromatic and the tab's moved intrinsic LoCA retain their existing
+The diagram's on-axis spread comes from `computeDiagramLocaSpread` in `src/components/hooks/analysisTransport.ts`, shared by
+the analysis worker and the synchronous fallback: it builds a request from supplied z positions and the current
+controls/apertures, keeping the obstruction-aware marginal fractions. Perspective chromatic and the tab's moved intrinsic LoCA retain their existing
 movement wiring.
 
 `analysis/chromatic/rayFanScaling.ts` is the sole bar-scaling implementation. The LoCA inset uses the fixed 0.15-mm
