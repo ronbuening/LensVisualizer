@@ -9,7 +9,7 @@
 **Published:** September 18, 1968\
 **Example details:** Table I gives the sole prescription. Table II gives its Seidel coefficients. Figure 1 shows the section.
 
-Olympus Optical made the 20 mm f/3.5 for the Pen F bayonet on its 18 × 24 mm half-frame SLRs. The Pen FT manual lists seven elements in six groups and a 73° field, equivalent to a 28 mm lens on 24 × 36 mm film. Sheet B-6 of Ponder & Best's May 1968 dealer catalog shows all six components for the Pen F, FT and FV. Their outlines match Figure 1, particularly the wide negative front meniscus, the thick second component and the nearly flat front of the thin sixth element. The patent shows the curved cement line inside the second component and gives a 74° field. These details strongly identify Taira's sole example with the production lens. Neither product document names the patent. [Olympus Pen FT manual, p. 27](https://35mm-compact.com/pdf/olympus-penft-en.pdf#page=28) · [Ponder & Best, sheet B-6](https://device.report/m/cd930ee0191e1f251b1249300eaa6ac9e91b709004a2fe1495c0dff6629ed12f)
+Olympus Optical made the G.Zuiko Auto-W 20 mm f/3.5 for the Pen F bayonet on its 18 × 24 mm half-frame SLRs. The Pen FT manual lists seven elements in six groups and a 73° field, equivalent to a 28 mm lens on 24 × 36 mm film. Sheet B-6 of Ponder & Best's May 1968 dealer catalog lists the lens for the Pen F, FT and FV and draws all six components. Their outlines match Figure 1, particularly the wide negative front meniscus, the thick second component and the nearly flat front of the thin sixth element. The patent shows the curved cement line inside the second component and gives a 74° field. These details strongly identify Taira's sole example with the production lens. Neither product document names the patent. [Olympus Pen FT manual, p. 27](https://35mm-compact.com/pdf/olympus-penft-en.pdf#page=28) · [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
 
 ## Optical Architecture
 
@@ -39,7 +39,7 @@ The published glass coordinates have close catalog equivalents in Sumita K-BK7 f
 
 ## Focus Mechanism
 
-The lens focuses manually to 20 cm. Olympus describes its distance scale as camera to subject. Ponder & Best gives the rounded distance of 8 inches. The patent gives only the infinity spacing, and the dealer drawing shows no focusing movement. Taking the 20 cm from the film plane, the model moves all seven elements and the iris toward the subject together. The rear air gap grows from 26.459 to 29.286 mm. This 2.827 mm extension gives a paraxial magnification of −0.1413 (about 1:7.1). Neither the patent nor the dealer sheet gives a measured travel or reproduction ratio. [Olympus Pen FT manual, pp. 14, 27](https://35mm-compact.com/pdf/olympus-penft-en.pdf) · [Ponder & Best, sheet B-6](https://device.report/m/cd930ee0191e1f251b1249300eaa6ac9e91b709004a2fe1495c0dff6629ed12f)
+The lens focuses manually to 20 cm. Olympus describes its distance scale as camera to subject. Ponder & Best gives the rounded distance of 8 inches. The patent gives only the infinity spacing, and the dealer drawing shows no focusing movement. Taking the 20 cm from the film plane, the model moves all seven elements and the iris toward the subject together. The rear air gap grows from 26.459 to 29.286 mm. This 2.827 mm extension gives a paraxial magnification of −0.1413 (about 1:7.1). Neither the patent nor the dealer sheet gives a measured travel or reproduction ratio. [Olympus Pen FT manual, pp. 14, 27](https://35mm-compact.com/pdf/olympus-penft-en.pdf) · [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
 
 ## Aperture and Field
 
@@ -47,11 +47,11 @@ Figure 1 omits the iris. Placing it halfway between L4 and L5 preserves the 1.03
 
 At infinity the chief ray reaches the 15.00 mm frame corner at a half-angle of 37.4°. The assumed iris and rims transmit about 26.5% of the axial pupil area there at full aperture.
 
-The production lens stops down to f/16. The Pen FT manual lists through-the-lens meter numbers 0–4, a 43 mm filter and a weight of 145 g. Kamerastore lists five diaphragm blades for the 20 mm G.Zuiko Auto-W. [Olympus Pen FT manual, p. 27](https://35mm-compact.com/pdf/olympus-penft-en.pdf#page=28) · [AllPhotoLenses, aperture range](https://allphotolenses.com/lenses/item/c_4326.html) · [Kamerastore lens specifications](https://kamerastore.com/en-fi/products/olympus-20mm-f3-5-g-zuiko-auto-w-olympus-pen-f)
+The production lens stops down to f/16. The Pen FT manual lists through-the-lens meter numbers 0–4, a 43 mm filter and a weight of 145 g. [Olympus Pen FT manual, p. 27](https://35mm-compact.com/pdf/olympus-penft-en.pdf#page=28) · [AllPhotoLenses, aperture range](https://allphotolenses.com/lenses/item/c_4326.html)
 
 ## Sources
 
 - Akio Taira, 逆望遠型広角レンズ (Retrofocus wide-angle lens), JP S43-21770 B. Tables I and II, p. 2, claim 1, p. 3, and Figure 1, p. 4.
-- Ponder & Best, May 1968. Sheet B-6 illustrates the 20 mm G.Zuiko Auto-W, stock 18-9109, and gives its field, minimum focus and screw-in filter size. [Dealer catalog](https://device.report/m/cd930ee0191e1f251b1249300eaa6ac9e91b709004a2fe1495c0dff6629ed12f)
-- Olympus Optical Co., Ltd. The Pen FT manual describes the distance scale on p. 14 and lists the 20 mm lens's construction and specifications on p. 27. [Instruction manual](https://35mm-compact.com/pdf/olympus-penft-en.pdf)
-- Aperture range and blade count. [AllPhotoLenses, 20 mm G.Zuiko Auto-W](https://allphotolenses.com/lenses/item/c_4326.html) · [Kamerastore's 20 mm lens specifications](https://kamerastore.com/en-fi/products/olympus-20mm-f3-5-g-zuiko-auto-w-olympus-pen-f)
+- Ponder & Best. _Olympus Automatic and Preset Lenses for Pen F, FT & FV_, dealer catalog sheet B-6, May 1968. Stock 18-9109 is the G.Zuiko Auto-W 20 mm f/3.5. The sheet draws its construction and gives its field, minimum focus and 43 mm screw-in filter. [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
+- Olympus Optical Co., Ltd. _Olympus Pen FT instruction manual_. Page 14 describes the distance scale, and the p. 27 lens table gives the 20 mm lens's construction and specifications. [Olympus Pen FT instruction manual](https://35mm-compact.com/pdf/olympus-penft-en.pdf)
+- Aperture range. [AllPhotoLenses, 20 mm G.Zuiko Auto-W](https://allphotolenses.com/lenses/item/c_4326.html)

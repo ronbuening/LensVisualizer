@@ -9,7 +9,7 @@
 **Published:** 29 September 1966\
 **Example details:** The sole example gives an infinity prescription on page 2. Figure 1 shows the section and Figure 2 gives the aberration curves.
 
-Olympus Optical made the G.Zuiko Auto-S 40mm f/1.4 for the Pen F bayonet and an 18 × 24 mm frame on 35 mm film. The Pen FT manual lists seven elements in six groups and a 41° field, equivalent to a 58 mm lens on a 24 × 36 mm frame. [Olympus Pen FT instruction manual, pp. 7, 27](https://35mm-compact.com/pdf/olympus-penft-en.pdf)
+Olympus Optical made the G.Zuiko Auto-S 40mm f/1.4 for the Pen F bayonet on its 18 × 24 mm half-frame SLRs. The Pen FT manual lists seven elements in six groups and a 41° field, equivalent to a 58 mm lens on a 24 × 36 mm frame. [Olympus Pen FT instruction manual, pp. 7, 27](https://35mm-compact.com/pdf/olympus-penft-en.pdf)
 
 Ponder & Best’s May 1968 dealer catalog illustrates the lens on sheet B-6 for the Pen F, FT and FV. Its section and Figure 1 of the patent share a stepped rim on the third meniscus, a chamfered front face on the cemented fourth group, and two positive rear singlets, the last biconvex. These details strongly identify Sakamoto’s sole example with the catalog lens. Neither drawing shows a separately moving focus group or identifies an ED glass. [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
 
@@ -51,13 +51,13 @@ Olympus describes a manually operated helicoid and lists 0.35 m as the minimum c
 
 Figure 1 shows the glass outlines. Several drawn rims would restrict the axial aperture to f/1.47, so the model enlarges them enough to clear f/1.4 and keeps the square edges on the singlets. The assumed iris lies halfway across the 9.60 mm central air gap, where f/1.4 requires a calculated radius of 9.40 mm.
 
-AllPhotoLenses lists five diaphragm blades. John Riley observed full-stop clicks from f/1.4 to f/16 and a conventional single coating on the lens he examined. The Pen FT manual gives the automatic diaphragm’s meter numbers as 0–6, the filter thread as 43 mm and the lens weight as 165 g. [AllPhotoLenses](https://allphotolenses.com/lenses/item/c_1888.html) · [Riley’s lens examination](https://www.ephotozine.com/article/olympus-pen-f-40mm-f-1-4-vintage-review-33812) · [Olympus Pen FT instruction manual, pp. 7, 13, 27](https://35mm-compact.com/pdf/olympus-penft-en.pdf)
+AllPhotoLenses lists five diaphragm blades and an f/1.4–16 aperture range. The Pen FT manual describes the aperture ring’s f-numbers from f/1.4 to f/16 and gives the automatic diaphragm’s meter numbers as 0–6, the filter thread as 43 mm and the lens weight as 165 g. [AllPhotoLenses](https://allphotolenses.com/lenses/item/c_1888.html) · [Olympus Pen FT instruction manual, pp. 7, 13, 27](https://35mm-compact.com/pdf/olympus-penft-en.pdf)
 
 At infinity the chief ray reaches 14.795 mm at the patent’s 20.5° half-field. This is about 1.6% barrel distortion, consistent with Figure 2c. The 15.00 mm corner of an 18 × 24 mm Pen F frame lies slightly farther out, at 20.8°. At f/1.4 the estimated rims admit the full axial beam and about 34.9% of the pupil area at that corner.
 
 ## Sources
 
 - Japan Patent Office. JP S41-17176 B, _Large-aperture photographic lens_, 29 September 1966. Page 2 gives the prescription, pages 2–3 the Seidel coefficients, and page 4 the section and aberration plots.
-- Olympus Optical Co., Ltd. The Pen FT manual describes the bayonet and focusing mechanism and lists the interchangeable lenses on p. 27. [Instruction manual](https://35mm-compact.com/pdf/olympus-penft-en.pdf)
-- Ponder & Best. The May 1968 dealer catalog illustrates stock 18-9017 on sheet B-6. [Dealer catalog, p. 6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
-- AllPhotoLenses gives the blade count. John Riley describes the aperture ring and coating of a production lens. [AllPhotoLenses](https://allphotolenses.com/lenses/item/c_1888.html) · [ePHOTOzine, 2019](https://www.ephotozine.com/article/olympus-pen-f-40mm-f-1-4-vintage-review-33812)
+- Olympus Optical Co., Ltd. _Olympus Pen FT instruction manual_. Page 7 describes the bayonet and helicoid focusing, p. 13 the aperture ring, and the p. 27 lens table gives the 40 mm lens’s construction and specifications. [Olympus Pen FT instruction manual](https://35mm-compact.com/pdf/olympus-penft-en.pdf)
+- Ponder & Best. _Olympus Automatic and Preset Lenses for Pen F, FT & FV_, dealer catalog sheet B-6, May 1968. Stock 18-9017 is the G.Zuiko Auto-S 40 mm f/1.4. The sheet draws its construction and gives its field, minimum focus and 43 mm screw-in filter. [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
+- AllPhotoLenses gives the blade count and aperture range. [AllPhotoLenses](https://allphotolenses.com/lenses/item/c_1888.html)

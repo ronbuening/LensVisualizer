@@ -6,8 +6,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * f = 100 and gives 99.927 units by paraxial trace. Scaling every radius and
  * axial interval by 0.420307 mm per unit gives the marketed 42 mm focal length.
  * Figure 1 supplies the clear radii, with small increases where the f/1.2
- * axial beam needs clearance. The Olympus mechanical section places the iris
- * in the central air gap. Its assumed midpoint gives an 11.49 mm stop radius.
+ * axial beam needs clearance. A mechanical section of the production lens
+ * places the iris in the central air gap. Its assumed midpoint gives an
+ * 11.49 mm stop radius.
  * The rear gap is the paraxial back focus at infinity. Its value at 0.35 m
  * is calculated by moving all eight elements together toward the object.
  */

@@ -33,7 +33,7 @@ All four conditions in the claim hold. The front-element focal length is 1.94 ti
 ## Values Not Printed in the Patent
 
 - **Length scale.** Dividing 42 mm by the traced 99.927 units gives about 0.420307 mm per unit. All radii and axial intervals share this factor. The added rear gap places the film at paraxial focus at infinity.
-- **Diaphragm.** The mechanical section shows the diaphragm between r5 and r6. The midpoint estimate places it 6.305 mm from each vertex. At that position an 11.490 mm paraxial iris radius gives the 17.50 mm entrance-pupil radius for f/1.2. [Olympus mechanical section](https://allphotolenses.com/public/files/optical/a6d804da6138c9f827d3f3b3b7fb9728.jpg)
+- **Diaphragm.** The mechanical section shows the diaphragm between r5 and r6. The midpoint estimate places it 6.305 mm from each vertex. At that position an 11.490 mm paraxial iris radius gives the 17.50 mm entrance-pupil radius for f/1.2. [Mechanical section](https://allphotolenses.com/public/files/optical/a6d804da6138c9f827d3f3b3b7fb9728.jpg)
 - **Clear radii.** Scaling Figure 1 to the 42.451 mm glass span gives 17.36 mm at r1 and 10.71 mm at r5. The drawing exaggerates the axial thickness of the rear singlets. The r5 reading alone would limit the lens to about f/1.32. The radii below allow the full axial opening at infinity, with equal rims retained where the drawing shows a common edge. The two concave faces beside the iris keep their smaller clear apertures.
 - **Focus.** All glass and the iris move as one unit. Solving the paraxial conjugates for 350 mm from subject to film gives a 33.8213 mm rear gap. The film lies within 0.00005 mm of paraxial focus at both infinity and 0.35 m. The corner chief ray at 0.35 m crosses r14 at 9.30 mm. These distances describe a calculated near position.
 - **Glass dispersion.** The patent gives refractive indices and Abbe numbers without trade names. Six catalog equivalents supply dispersion estimates. The glass table gives the differences between each catalog dispersion curve and the printed patent values.
@@ -49,20 +49,20 @@ All four conditions in the claim hold. The front-element focal length is 1.94 ti
 | r11, r12 |                      14.15 |                     14.15 |
 | r13, r14 |                      13.62 |                     13.62 |
 
-| Element | Catalog equivalent |         Δnd |    Δνd |
-| ------- | ------------------ | ----------: | -----: |
-| L2      | Sumita LASFN14     |  +0.0000054 | −0.001 |
-| L3      | Schott SF56A       |  +0.0000011 | −0.023 |
-| L4      | Ohara S-TIM35      |   +0.000047 | +0.028 |
-| L5      | Ohara S-LAM54      |  −0.0000021 | +0.123 |
-| L6      | Hoya LAC8          | −0.00000018 | −0.061 |
-| L7      | Hoya LAF3          | +0.00000003 | −0.019 |
+| Element | Catalog equivalent |       Δnd |    Δνd |
+| ------- | ------------------ | --------: | -----: |
+| L2      | Sumita LASFN14     | +0.000005 | −0.001 |
+| L3      | Schott SF56A       | +0.000001 | −0.023 |
+| L4      | Ohara S-TIM35      | +0.000047 | +0.028 |
+| L5      | Ohara S-LAM54      | −0.000002 | +0.123 |
+| L6      | Hoya LAC8          |         0 | −0.061 |
+| L7      | Hoya LAF3          |         0 | −0.019 |
 
 Hikari J-LASF010, Ohara S-LAH60 and Hoya NBFD10 also match L2’s index to the printed precision and differ by −0.02, −0.04 and about +0.14 in Abbe number. Sumita tabulates LASFN14 at 1.8340/37.2, exactly the printed patent pair. Its dispersion curve gives the small differences above. For L1, Ohara S-LAH51 falls 0.000104 below the printed 1.7860. L1 and L8 (1.72/54) have no assigned catalog equivalent.
 
 ## Product Identification
 
-The 42 mm f/1.2 lens on sheet B-6 matches all eight element shapes. Two cemented pairs flank the central air space. Two air-spaced, weakly curved menisci precede the last biconvex element. Relative to the full glass span, the lengths of the front assembly, the central gap and the rear assembly agree to about 1%. The diaphragm position is visible in the mechanical section. The catalog and the Pen FT manual both give eight elements in six groups. These details strongly identify the sole patent example with the production lens. [Dealer sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf) · [Optical section](https://allphotolenses.com/public/files/optical/c9bee80236db5e3f9dd99ca2c76e8721.jpg) · [Mechanical section](https://allphotolenses.com/public/files/optical/a6d804da6138c9f827d3f3b3b7fb9728.jpg)
+The 42 mm f/1.2 lens on sheet B-6 matches all eight element shapes. Two cemented pairs flank the central air space. Two air-spaced, weakly curved menisci precede the last biconvex element. Relative to the full glass span, the lengths of the front assembly, the central gap and the rear assembly agree to about 1%. The diaphragm position is visible in the mechanical section. The catalog and the Pen FT manual both give eight elements in six groups. These details strongly identify the sole patent example with the production lens. [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6) · [Optical section](https://allphotolenses.com/public/files/optical/c9bee80236db5e3f9dd99ca2c76e8721.jpg) · [Mechanical section](https://allphotolenses.com/public/files/optical/a6d804da6138c9f827d3f3b3b7fb9728.jpg)
 
 Olympus specifies the Pen F bayonet, an 18 × 24 mm half-frame image on 35 mm film, a 35 cm minimum focus and a direct-advancing helicoid. Its lens table gives a weight of 255 g and the same angle of view as a 60 mm lens on 24 × 36 mm film. The C-147 repair drawing shows the helicoid and optical assembly. The automatic diaphragm has a reversible ring with f-numbers on one side and exposure-meter numbers on the other. AllPhotoLenses lists eight blades and a smallest aperture of f/16. [Olympus Pen FT manual](https://35mm-compact.com/pdf/olympus-penft-en.pdf) · [Olympus C-147 repair manual](https://allphotolenses.com/public/files/pdfs/5f010731a9736b11679003e4dc757e65.pdf) · [AllPhotoLenses specifications](https://allphotolenses.com/lenses/item/c_1889.html)
 
