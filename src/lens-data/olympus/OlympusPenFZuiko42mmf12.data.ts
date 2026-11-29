@@ -3,8 +3,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * JP S42-5581 B, sole example. Sakamoto gives fourteen spherical radii,
  * thirteen axial intervals and eight d-line glass pairs. The table states
- * f = 100 and traces to 99.92704. All lengths use a uniform scale of
- * 42 / 99.92704 = 0.4203067 mm per unit.
+ * f = 100 and gives 99.927 units by paraxial trace. Scaling every radius and
+ * axial interval by 0.420307 mm per unit gives the marketed 42 mm focal length.
  * Figure 1 supplies the clear radii, with small increases where the f/1.2
  * axial beam needs clearance. The Olympus mechanical section places the iris
  * in the central air gap. Its assumed midpoint gives an 11.49 mm stop radius.
@@ -249,7 +249,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 0.35,
     description:
-      "The whole lens moves 6.51 mm toward the object at 0.35 m. The patent gives the infinity spacing. The close position is calculated for the minimum distance in the Olympus Pen FT manual.",
+      "The patent gives the infinity spacing. Taking the Olympus Pen FT manual’s 0.35 m minimum from subject to film plane, the calculated close position moves all eight elements and the iris 6.51 mm toward the subject.",
   },
   gaps: {
     "14": {
@@ -259,7 +259,7 @@ const LENS_DATA = {
   },
   aperture: {
     nominalFNumber: 1.2,
-    fStops: [1.2, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16],
+    fStops: [1.2, 2, 2.8, 4, 5.6, 8, 11, 16],
     maxFNumber: 16,
     blades: 8,
   },
