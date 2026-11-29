@@ -6,7 +6,7 @@ Keiji Ikemori's _Optically Compensated Zoom Lens_ was filed on May 16, 1978, wit
 
 ## Transcription Check
 
-All 21 signed radii, 17 fixed thicknesses and air spaces, 12 glass index and Abbe-number pairs, and nine variable-gap values agree with Example 2 and Claim 10. The three cemented surfaces are R2, R7 and R12. The prescription uses the printed lengths in millimetres.
+All 21 radii, with their signs, 17 fixed thicknesses and air spaces, 12 glass index and Abbe-number pairs, and nine variable-gap values agree with Example 2 and Claim 10. The three cemented surfaces are R2, R7 and R12. The prescription uses the printed lengths in millimetres.
 
 The patent calls its reference the “spectral d line of sodium” and gives no wavelength. All 12 index and Abbe-number pairs match helium-d catalog entries to the printed precision. The model uses helium d (587.56 nm) on that evidence. Across the seven catalog equivalents the largest differences are 0.000004 in index and 0.04 in Abbe number.
 
@@ -37,7 +37,7 @@ At f/4.5 the axial marginal ray and the chief ray to the 21.63 mm frame corner c
 
 ## Product Identification
 
-Canon's June 1979 New FD 70–150 mm f/4.5 has 12 elements in nine groups, a six-blade diaphragm stopping to f/32, and a 1.5 m close-focus limit at a maximum magnification of 0.13×. Canon's product sheet describes optical zoom compensation. The wide-position section published by MIR shows the strongly curved front cemented interface and weak rear curvature of group I seen in Examples 2 and 3. Example 1 has the opposite interface curvature. Example 3 opens to f/3.5. These features identify Example 2 as the closest of the three. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd249.html) · [Canon lens sheet SG2-A32](https://www.pacificrimcamera.com/rl/01152/01152.pdf) · [MIR illustrated specifications](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/fdzooms/70150.htm)
+Canon's June 1979 New FD 70–150 mm f/4.5 has 12 elements in nine groups, a six-blade diaphragm stopping to f/32, and a 1.5 m close-focus limit at a maximum magnification of 0.13×. Canon's product sheet describes optical zoom compensation. The wide-position section published by MIR shows the strongly curved front cemented interface and weak rear curvature of group I seen in Examples 2 and 3. Example 1 has the opposite interface curvature. Example 3 opens to f/3.5. These features identify Example 2 as the closest of the three. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd249.html) · [MIR illustrated specifications](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/fdzooms/70150.htm)
 
 ## Corrections, 2026-11-29
 
