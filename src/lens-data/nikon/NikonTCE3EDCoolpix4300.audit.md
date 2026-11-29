@@ -6,7 +6,7 @@ Kenzaburo Suzuki’s US 6,563,644 B2, assigned to Nikon Corporation, was granted
 
 ## Transcription Check
 
-Converter surfaces A1–A9 agree with all nine signed radii and eight internal spacings in US Table 1, column 19. All six d-line indices, g-line indices and Abbe numbers agree with the printed table. Table 3 repeats the converter dimensions to five decimal places. Both sources use millimetres without scaling. Figure 1 identifies the cemented front doublet (A1–A3), the air-spaced singlet (A4–A5) and the cemented rear triplet (A6–A9).
+Converter surfaces A1–A9 agree with all nine radii, with their signs and eight internal spacings in US Table 1, column 19. All six d-line indices, g-line indices and Abbe numbers agree with the printed table. Table 3 repeats the converter dimensions to five decimal places. Both sources use millimetres without scaling. Figure 1 identifies the cemented front doublet (A1–A3), the air-spaced singlet (A4–A5) and the cemented rear triplet (A6–A9).
 
 The camera lens retains the Japanese example’s radii, glass data, thicknesses, asphere and stop position at telephoto. L6 and L7 share surface H13. At the asphere H10A, the patent’s factor 1.6443 equals one plus the standard conic constant of 0.6443. The two air spaces adjoining G3 differ by equal and opposite amounts from the bare camera lens’s infinity values.
 
@@ -18,7 +18,7 @@ Hoya FCD1 matches E2 and E3 in nd and νd at the printed precision. The other co
 | --- | --- | --- |
 | Converter angular magnification | 2.980× | 2.98029× |
 | Converter GF focal length | +87.148 mm | +87.148 mm |
-| Converter GR focal length | +28.092 mm in Table 1 | −29.092 mm |
+| Converter GR focal length | 28.092 mm (printed without sign) in Table 1 | −29.092 mm |
 | Converter with the US patent’s camera lens | 68.433 mm, f/4.22 in Figure 2 | 68.434 mm focal length |
 | Back focus from the US patent’s final filter | 1.3280 mm | 1.3279 mm |
 | Bare Japanese camera lens at telephoto | 23.30 mm, f/5.20 | 23.300 mm focal length |
@@ -44,7 +44,7 @@ The Japanese example and the production camera share nine elements in eight grou
 
 ## Corrections, 2026-11-29
 
-US Table 1 prints the rear group focal length fR as +28.092 mm. Its triplet radii and indices give −29.09154 mm, and Table 3 gives −29.092 mm for the same triplet as the vibration-reduction group. The corrected focal length gives 1.954 for the front diameter divided by the magnitude of fR, against 2.023 in Table 1. The error concerns the summary quantities. All converter surface values are reproduced as printed. [US patent, Tables 1 and 3](https://patents.google.com/patent/US6563644B2/en)
+US Table 1 prints the rear group focal length fR as 28.092 mm (printed without sign). Its triplet radii and indices give −29.09154 mm, and Table 3 gives −29.092 mm for the same triplet as the vibration-reduction group. The corrected focal length gives 1.954 for the front diameter divided by the magnitude of fR, against 2.023 in Table 1. The error concerns the summary quantities. All converter surface values are reproduced as printed. [US patent, Tables 1 and 3](https://patents.google.com/patent/US6563644B2/en)
 
 Table 1 gives a relative partial dispersion of 1.232 for each positive front glass. The tabulated indices and Abbe number give 1.2332 using equation (b). The model uses the printed glass values.
 
