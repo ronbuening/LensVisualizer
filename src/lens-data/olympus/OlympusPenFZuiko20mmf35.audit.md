@@ -6,7 +6,7 @@ Akio Taira, Olympus Optical Co., Ltd., JP S43-21770 B, filed October 24, 1964 an
 
 ## Transcription Check
 
-All 13 signed radii, 12 axial spacings, seven d-line indices and seven Abbe numbers agree with Table I at printed precision. All lengths use a uniform scale of ×0.2 from f = 100 to 20 mm. The patent prints back focus separately above the surface rows. The two halves of the r7–r8 air space sum to the printed spacing. The r4 surface is common to L2 and L3.
+All 13 radii with their signs, 12 axial spacings, seven d-line indices and seven Abbe numbers agree with Table I at printed precision. All lengths use a uniform scale of ×0.2 from f = 100 to 20 mm. The patent prints back focus separately above the surface rows. The two halves of the r7–r8 air space sum to the printed spacing. The r4 surface is common to L2 and L3.
 
 ## First-Order Check
 
