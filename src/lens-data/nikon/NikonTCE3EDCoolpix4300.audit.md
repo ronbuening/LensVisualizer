@@ -56,6 +56,10 @@ The Japanese example and the production camera share nine elements in eight grou
 
 At infinity the pair gives 66.826 mm at f/5.095, with 5.948 mm paraxial back focus from L9 and a 3.2811 mm stop radius. The model extends to a half-field of 4.56°. The nominal sensor corner lies at 3.8°.
 
+2026-11-29 rim review:
+
+- The rims were compared again with Fig. 1 and the maker’s drawing; none changed. The A1-to-A9 vertex span and the deep A4 arc give the same Figure 1 scale within 2 %, and the two sides of the axis agree within 0.1 mm. Figure 1 draws no lands or bevels. At the cemented junctions A2, A7 and A8 the larger element continues past its partner in a small step. A cemented face carries no land, so the larger element’s edge slopes from its outer rim to the junction instead, by at most 0.8 mm. Nikon’s Figure 5 draws the converter elements 11–19 % taller than Figure 1 at the same length, in the same order of size, and draws E4 and E5 equally tall; Figure 1 governs. The sensor corner keeps 93.9 % of the axial illumination. [US patent, Figure 1](https://patents.google.com/patent/US6563644B2/en) · [Nikon, Tale 24, Figure 5](https://imaging.nikon.com/imaging/information/story/0024/img/img3.jpg)
+
 ## Remaining Questions
 
-The installed A9-to-H1 spacing, the corresponding production G3 position and the pair’s minimum object-to-image distance and close-up reproduction ratio are undocumented in the cited sources. Factory rim dimensions, transmission at the frame corner, diaphragm blade count and glass melts also remain unknown.
+The installed A9-to-H1 spacing, the corresponding production G3 position and the pair’s minimum object-to-image distance and close-up reproduction ratio are undocumented in the cited sources. Factory rim dimensions (Nikon’s Figure 5 draws the converter elements taller than US Figure 1), transmission at the frame corner, diaphragm blade count and glass melts also remain unknown.
