@@ -53,11 +53,11 @@ Canon lists an April 1981 introduction, nine elements in six groups, f/4–32, 1
 | Elements | Catalog glass | Δnd | Δνd |
 | --- | --- | ---: | ---: |
 | L1, L3, L5, L7 | Ohara S-FSL5 | −0.00000007 | +0.14 |
-| L2 | Sumita SF15 | +0.0000009 | −0.05 |
-| L4 | Sumita BASF8 | +0.0000017 | −0.03 |
+| L2 | Ohara S-TIM35 | −0.0000032 | +0.03 |
+| L4 | Hoya BAFD8 | −0.0000032 | −0.01 |
 | L6 | Ohara S-LAH60 | −0.0000002 | −0.04 |
-| L8 | Schott SF6 | +0.0000021 | +0.03 |
-| L9 | Hikari J-LAK14 | +0.00000001 | +0.02 |
+| L8 | Ohara PBH6 | −0.0000031 | +0.04 |
+| L9 | Ohara S-LAL14 | −0.0000031 | +0.03 |
 
 At infinity the model gives 200.030 mm effective focal length, f/4.00, 115.813 mm back focus from R15 and a 14.83 mm iris radius. The limiting chief-ray half-field is 8.8°.
 
@@ -65,7 +65,15 @@ At infinity the model gives 200.030 mm effective focal length, f/4.00, 115.813 m
 
 - The rims were compared again with Fig. 1A and the maker's drawing; none changed.
 
+2026-11-29 diagram review:
+
+- The page at infinity, at a quarter, half, 0.75 and 0.9 of the focus travel and at life size was compared with Figs. 1A, 1B, 17 and 18 and with the production section reproduced by MIR. No clear radius changed. On the 109.554 mm vertex span of Fig. 1A the drawn rims read 28.7, 27.9, 22.4, 17.45, 16.7 and 15.2 mm, within 0.1 mm of the file, and every component is drawn square at one height. Arc fits to R1, R6 and R7 put the vertical scale of the figure within 4% of its horizontal scale. The lens has no lands or cuts, and the 6.2° corner keeps 59.7% of the axial light at infinity.
+- Four glass labels moved to Ohara and Hoya rows of equal precision: L2 Sumita SF15 to Ohara S-TIM35, L4 Sumita BASF8 to Hoya BAFD8, L8 Schott SF6 to Ohara PBH6 and L9 Hikari J-LAK14 to Ohara S-LAL14. Each new row matches the printed index within 0.000004 and the Abbe number within 0.04. The patent prints no C, F or g curves. Paraxial C and F focus move by 0.005 and 0.012 mm, and g focus by under 0.001 mm.
+- Group I moves steadily toward the subject, from 0 to 38.58 mm, and group II toward the film, from 0 to 38.57 mm, as the arrows of Fig. 1B show. Group III and the film stay fixed. Between neighbouring focus intervals the travel rate of either group changes by at most 5.6%, with no reversal. At a quarter, half, 0.9 and full travel the focus readout gives 2.34 m, 1.17 m, 65 cm and 58 cm, the 584.24 mm close distance divided by the slider fraction. The life-size button shows 58 cm from the printed β = −1.0.
+- With the iris 2.584 mm ahead of R13 at the patent's f = 100 scale, the ratio of the printed coma and spherical aberration coefficients matches the calculated ratio of chief-ray and marginal-ray incidence within 0.2% at all 11 surfaces whose spherical aberration term exceeds 0.1. The former position, 4 mm behind R7 at that scale, misses them by factors of up to 13 and reverses the sign at four surfaces.
+- Group captions I, II and III and the cemented pairs C1 to C3 match the figure. Each element type agrees with its radius signs, each listed focal length matches the element calculated in air, and no element carries a dispersion tag, as neither the patent nor the production section marks one. All surfaces are spherical.
+
 ## Remaining Questions
 
 - The factory glass types, clear-aperture dimensions, blade curvature and precise iris offset remain undocumented. The extent of corner vignetting depends on the actual rims.
-- The shape of the production focusing cam between the two printed positions remains unknown.
+- The shape of the production focusing cam between the two printed positions remains unknown. The patent's four-method table moves groups I and II by equal amounts, and the claim 11 spacings give 38.58 and 38.57 mm of travel. An equal-travel cam would place each group at most 0.6 mm nearer the film than the calculated positions near half life size, at the same magnification.

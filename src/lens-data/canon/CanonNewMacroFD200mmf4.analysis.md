@@ -31,11 +31,11 @@ L1 has nd = 1.48749, νd = 70.10 and f = +185.53 mm (Ohara S-FSL5). Its front fa
 
 ### L2 and L3 — Front Cemented Doublet
 
-L2 is a negative meniscus with nd = 1.69895, νd = 30.10 and f = −162.95 mm (Sumita SF15). L3 is a positive meniscus with nd = 1.48749, νd = 70.10 and f = +103.80 mm (Ohara S-FSL5). The high-dispersion negative element offsets part of the positive element's chromatic power. Together they form a weak positive doublet of +310.74 mm.
+L2 is a negative meniscus with nd = 1.69895, νd = 30.10 and f = −162.95 mm (Ohara S-TIM35). L3 is a positive meniscus with nd = 1.48749, νd = 70.10 and f = +103.80 mm (Ohara S-FSL5). The high-dispersion negative element offsets part of the positive element's chromatic power. Together they form a weak positive doublet of +310.74 mm.
 
 ### L4 — Negative Meniscus
 
-L4 has nd = 1.72342, νd = 38.00 and f = −982.54 mm (Sumita BASF8). Its two strongly curved faces give little net power. The patent singles out this forward-convex meniscus at the back of group I for limiting the change in aberrations during focusing.
+L4 has nd = 1.72342, νd = 38.00 and f = −982.54 mm (Hoya BAFD8). Its two strongly curved faces give little net power. The patent singles out this forward-convex meniscus at the back of group I for limiting the change in aberrations during focusing.
 
 ### L5 — Biconcave Negative
 
@@ -47,7 +47,7 @@ L6 is a positive meniscus with nd = 1.83400, νd = 37.20 and f = +114.35 mm (Oha
 
 ### L8 and L9 — Rear Cemented Doublet
 
-L8 is a negative meniscus with nd = 1.80518, νd = 25.40 and f = −232.87 mm (Schott SF6). L9 is biconvex with nd = 1.69680, νd = 55.50 and f = +89.55 mm (Hikari J-LAK14). L8 provides the more dispersive member and L9 supplies most of the convergence. Their +145.52 mm doublet forms the entire fixed rear group.
+L8 is a negative meniscus with nd = 1.80518, νd = 25.40 and f = −232.87 mm (Ohara PBH6). L9 is biconvex with nd = 1.69680, νd = 55.50 and f = +89.55 mm (Ohara S-LAL14). L8 provides the more dispersive member and L9 supplies most of the convergence. Their +145.52 mm doublet forms the entire fixed rear group.
 
 ## Glass Selection
 
