@@ -3,9 +3,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * Yoshiyuki Shimizu's sole example in JP S54-16853 B2 gives the radii and
  * spacings on the 300 mm scale, d-line glass data and a 77.3 mm back focus
- * at infinity. The clear radii are measured from Nikon's optical drawing.
- * The model places the iris 3 mm behind surface 7 in the 115 mm air space.
- * Its radius follows from the printed f/4.5 aperture.
+ * at infinity. The film plane follows that printed back focus, 0.119 mm
+ * behind the calculated paraxial focus. The clear radii come from Nikon's
+ * dimensioned drawing. The iris position, 3 mm behind surface 7 in the
+ * 115 mm air space, is an estimate. Its radius follows from f/4.5.
  */
 const LENS_DATA = {
   schema: 2,
@@ -18,7 +19,7 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["nikon-f"],
     imageFormat: "135-full-frame",
-    specs: ["6 ELEMENTS / 4 GROUPS", "ALL SPHERICAL", "2 ED ELEMENTS", "DESIGN f = 299.76 mm", "UNIT FOCUS"],
+    specs: ["6 ELEMENTS / 4 GROUPS", "ALL SPHERICAL", "2 ED ELEMENTS", "UNIT FOCUS"],
     elementCount: 6,
     groupCount: 4,
     focalLengthMm: {
