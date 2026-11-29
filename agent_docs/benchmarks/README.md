@@ -73,6 +73,32 @@ shape, including schema-1 `total` compatibility. Session records add raw `sample
 entry references, subset `config.cells` / `caseSet`, or `memory.head` and `config.memorySession`. The `head` memory key
 is retained as the single session's serialized name. Records contain no base side, bootstrap or regression verdict.
 
+## Slider Drag Benchmark
+
+```bash
+npm run benchmark:slider-drag
+npm run benchmark:slider-drag -- --throttle=4
+npm run benchmark:slider-drag -- --only=compare --out=drag.json
+npm run benchmark:slider-drag -- --url=http://localhost:4173 --dry-run
+```
+
+The Node benchmarks above time computation only. This one measures what a slider tick costs in a browser: it builds
+the client without minification, serves it, and in headless Chromium drags every slider of ten fixed views (three
+lenses and one comparison pair, at default and heaviest display settings and with the analysis drawer open). A drag
+is 40 `input` events on the real range input, each followed by two animation frames; the first eight ticks are
+measured but left out of the medians.
+
+Per case and slider it prints the median and maximum time inside the event dispatch (React render and commit), the
+script time per tick including deferred work, style-recalculation and paint totals, the most CSS animations running
+at once, how far a glass outline's painted path trailed its `d` attribute, and every task over 50 ms. An outline lag
+above zero means element paths are being animated and will separate from their markers during a drag.
+
+It is report-only: nothing is written unless `--out` names a file, and no record is committed by default. `--url`
+measures a server that is already running, `--throttle` sets Chromium's CPU slowdown, `--only` filters case ids by
+substring. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` when the installed Chromium is not the build Playwright expects.
+Headless Chromium does not rasterize to a display, so GPU and raster cost are outside these figures. Compare a
+baseline checkout and a branch in one sitting on an otherwise idle machine; absolute times drift between sessions.
+
 ## MTF Benchmark
 
 ```bash

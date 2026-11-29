@@ -187,8 +187,9 @@ PR 3 moves the MTF lattice onto the same launch, both tabs build an aimed field 
 
 ### P11. Interactive latency measurement
 
-- [ ] Interactive feel regressed (2026-11-29): the benchmark is item R0 of `SLIDER_RESPONSIVENESS_PLAN.md`, which also
-  holds the measured drag costs and the fixes. Keep it report-only and retain identical ray/sampling workloads.
+- [x] Interactive feel regressed (2026-11-29): `npm run benchmark:slider-drag` measures browser drag latency
+  (`agent_docs/benchmarks/README.md`, Slider Drag Benchmark). The measured costs and the fixes are in
+  `SLIDER_RESPONSIVENESS_PLAN.md`. It stays report-only with identical ray/sampling workloads.
 
 ### B2. Bundle & load follow-ups
 
