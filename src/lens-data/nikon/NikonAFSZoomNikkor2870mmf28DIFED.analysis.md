@@ -63,7 +63,7 @@ For close focus, G2A carries L4 and the cemented L5/L6 pair toward the image, na
 
 The production lens uses a Silent Wave Motor for internal focusing. Measured from the film plane, normal focus reaches 0.70 m with a maximum reproduction ratio of 1:8.6 (0.12×). The macro range reaches 0.50 m throughout the zoom, giving about 1:13 at 28 mm and 1:5.6 at 70 mm. [Nikon instruction manual, pp. 12–13](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/AF/AF-S_28-70mm.pdf) · [Nikon Japan specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af-s_zoom_nikkor_ed_28-70mm_f28d_if/) · [Nikon glossary, “Flange-Back Distance”](https://www.nikonusa.com/learn-and-explore/photography-glossary)
 
-The model has 23 zoom positions. Table 1 gives three at infinity. At the other 20, the three intergroup gaps follow straight lines between the printed positions, and paraxial back focus sets the rear group’s distance from the fixed film plane. Linear interpolation between adjacent positions gives a maximum longitudinal defocus of about 0.0183 mm. The production cam path is unpublished.
+The model has 26 zoom positions. Table 1 gives three at infinity. At the other 23, the gaps behind G2 and the rear group’s distance from the fixed film plane follow straight lines between the printed positions, so G2, G3, G4 and the iris each move steadily in one direction. The front air space is calculated to hold infinity focus, so G1 moves toward the film to about 52 mm and then forward again. Linear interpolation between adjacent positions gives a maximum longitudinal defocus of about 0.0185 mm. The production cam path is unpublished.
 
 ## Aspherical Surface and Aperture
 
