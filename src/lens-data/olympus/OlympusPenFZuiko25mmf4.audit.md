@@ -2,7 +2,9 @@
 
 ## Source
 
-Olympus Optical Co., Ltd. filed Koichi Yuda’s _Wide-angle photographic lens_ (広角写真レンズ) on December 7, 1962. JP S42-987 B was published on January 19, 1967. Page 2 gives a single infinity prescription. The Seidel table spans pages 2–3. The claim, optical section and aberration plots are on page 3. The model scales every radius and axial spacing by 0.25 from the stated 100 mm focal length. [J-PlatPat application S37-55536](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S42-000987/12/ja)
+Olympus Optical Co., Ltd. filed Koichi Yuda’s _Wide-angle photographic lens_ (広角写真レンズ), Japanese application S37-55536, on December 7, 1962. The Japan Patent Office published JP S42-987 B on January 19, 1967. Page 2 gives the sole infinity prescription at f = 100 mm. The Seidel table spans pages 2–3. Page 3 gives the claim, optical section and aberration plots.
+
+The Olympus Pen FT instruction manual gives the half-frame system specifications, optical construction and metric focusing distance. Ponder & Best’s May 1968 dealer catalog shows a larger section of the 25 mm f/4 alongside its production specifications. [Olympus Pen FT manual](https://35mm-compact.com/pdf/olympus-penft-en.pdf) · [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
 
 ## Transcription Check
 
@@ -12,32 +14,41 @@ The ten radius entries, nine axial thicknesses and separations, and five index a
 
 | Quantity at infinity       |         Patent at 25 mm nominal |                           Model |
 | -------------------------- | ------------------------------: | ------------------------------: |
-| Effective focal length     |                           25 mm |                      25.0376 mm |
+| Effective focal length     |                           25 mm |                        25.04 mm |
 | Maximum aperture           |                             f/4 |                          f/4.00 |
 | First to last glass vertex | 24.75 mm from the nine spacings |                        24.75 mm |
-| Last vertex to image       |             27.00 mm from 1.08f |                      26.9886 mm |
-| First vertex to image      |             51.50 mm from 2.06f |                      51.7386 mm |
-| Full diagonal field        |   About 60°, with plots to ±30° | 62.64° at 15.00 mm image height |
+| Last vertex to image       |             27.00 mm from 1.08f |                        26.99 mm |
+| First vertex to image      |             51.50 mm from 2.06f |                        51.74 mm |
+| Full diagonal field        |   About 60°, with plots to ±30° |  62.6° at 15.00 mm image height |
 
-The f/4 axial marginal ray clears all ten refracting surfaces. The 15.00 mm corner chief ray passes R1 at 6.90 mm and R10 at 3.49 mm, within their 9.78 and 4.07 mm rims. The estimated rims transmit about 44% of the corner pupil area at infinity. The dealer drawing gives a larger estimate of about 52%, illustrating the sensitivity to the outlines. Measured film illumination remains unknown.
+The f/4 axial marginal ray clears all ten refracting surfaces. The 15.00 mm corner chief ray passes R1 at 6.90 mm and R10 at 3.49 mm, within their 9.78 and 4.07 mm rims. At infinity, the rims from Figure 1 transmit 43.8% of the corner pupil area. Rims taken from the dealer drawing transmit 51.7%. Measured film illumination remains unknown.
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** Figure 1 is scaled to the 24.75 mm span between its first and last vertices. The R1–R10 semi-diameters are 9.78, 8.80, 5.69, 5.69, 4.13, 4.13, 3.63, 3.20, 3.36 and 4.07 mm. R2 rounds from 8.83 mm at the bevel. The chamfer at R9 reads 3.14 mm. The axial f/4 ray reaches 3.34 mm there, so the model uses 3.36 mm. The patent gives the largest lens diameter as about 0.9f, which is 22.5 mm at this scale. That matches L1 in the catalog section (about 22.6 mm) and exceeds L1 in Figure 1 (19.6 mm); the model follows Figure 1 at R1.
+- **Clear radii.** Figure 1 is scaled to the 24.75 mm span between its first and last vertices. The R1–R10 semi-diameters are 9.78, 8.80, 5.69, 5.69, 4.13, 4.13, 3.63, 3.20, 3.36 and 4.07 mm. R2 reads 8.83 mm at the bevel, rounded to 8.8 mm. The chamfer at R9 reads 3.14 mm. The patent gives the largest outside diameter as about 0.9f, or 22.5 mm at this scale. That agrees with L1 in the catalog drawing (about 22.6 mm). The 19.6 mm diameter at R1 follows Figure 1.
 - **Diaphragm.** Figure 1 omits the iris. Placing it midway between L3 and L4 gives a calculated wide-open radius of 3.312 mm. Shifting the pupil in the Seidel calculation gives a coma sum of −0.002 at mid-t6 against −0.087 at mid-t8, with astigmatism also near its minimum at mid-t6.
-- **Image plane and focus.** The infinity rear gap is the paraxial back focus. With all internal spacings fixed, a 30.2998 mm rear gap images an object 194.95 mm ahead of the first surface onto a film plane 250.00 mm from the object. The image-plane residuals are −0.000048 mm at infinity and +0.000005 mm at 0.25 m. An axial ray from the near object through the edge of the iris also clears R9, reaching 3.329 mm there. A chief ray still reaches the 15 mm image corner at the near spacing.
-- **Glass.** The catalog equivalents for L2 through L5 are Hoya NBFD13, Ohara LAL7, Sumita SF15 and Hoya BACD4. Their tabulated differences from the patent in (nd, νd) are (0, +0.03), (−0.000003, +0.02), (−0.00005, −0.10) and (+0.00002, −0.02), respectively. Ohara S-FSL5 is about 0.24 above L1’s printed Abbe number, so L1 has no assigned catalog glass.
+- **Image plane and focus.** The infinity rear gap is the paraxial back focus. With internal spacings fixed, a 30.30 mm rear gap images an object 194.95 mm ahead of the first vertex onto a film plane 250.00 mm from the object. The image-plane residuals are −0.048 µm at infinity and +0.005 µm at 0.25 m. The near axial ray through the iris edge clears R9 at a height of 3.329 mm, and a chief ray still reaches the 15 mm image corner.
+- **Glass.** The patent identifies the glasses only by their index and Abbe number. The four catalog equivalents supply approximate dispersion curves. Ohara S-FSL5 is 0.24 above L1’s printed Abbe number, so L1 has no assigned glass.
 
 ## Product Identification
 
-Ponder & Best’s May 1968 Olympus catalog lists stock 18-9110 as the Pen F E.Zuiko Auto-W 25 mm f/4, with five elements in five groups, a 62° field, a 10 in minimum focus and a 43 mm filter. The pictured aperture ring carries f/4 through f/16. Its section and Figure 1 agree on the deep front meniscus, the long gap to L2 and the shapes of the three air-spaced rear members, including L5’s nearly flat front face. The catalog’s 25 mm f/2.8 has seven elements. This makes the sole patent example a strong match to the f/4 lens. [Dealer catalog and section, p. B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6) · [Pen F lens specifications](https://en.wikipedia.org/wiki/Olympus_Pen_F#Lenses_manufactured_for_the_Olympus_Pen_F_System)
+Olympus Optical sold the E.Zuiko Auto-W 25 mm f/4 for its 18 × 24 mm Pen F SLR system. Lens Database dates it to 1963. Olympus’s early brochure illustrates it among four automatic-diaphragm lenses. The Pen FT manual gives five elements in five groups, a 62° angle of view, a 25 cm minimum distance, a 43 mm filter and a weight of 120 g. [Lens Database](https://lens-database.com/lens/179255-olympus-ezuiko-auto-w-25mm-f4) · [Olympus Pen F brochure](https://cjo.info/assets-content/classic-analogue-cameras/olympus-pen-f-literature-archive/docs/brochure--olympus-pen-f--very-early-4-lenses.pdf#page=10) · [Olympus Pen FT manual](https://35mm-compact.com/pdf/olympus-penft-en.pdf)
+
+Ponder & Best lists the f/4 lens under stock 18-9110, with a 10 in minimum focus. Its aperture ring shows f/4, 5.6, 8, 11 and 16. The section matches Figure 1 at the front meniscus, the long gap to L2 and all three rear singlets, down to the shallow curvature of L5’s front face. The catalog shows seven elements in five groups for the 25 mm f/2.8. The five-singlet section strongly identifies Yuda’s sole example with the f/4 lens. [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
 
 ## Corrections, 2026-11-29
 
-Page 2 prints R9 = −128.0, giving −32.0 mm at product scale. That curvature yields f = 168.15 at the original scale against the stated 100, back focus of 1.108f against 1.08f, and a first-vertex-to-image distance of 1.70f against 2.06f. It gives |f₁|/f = 0.96 and t₂/f = 0.25, below the claimed ranges of 1.5–1.7 and 0.3–0.5.
+- All radii and axial spacings use one quarter of the dimensions at f = 100 mm. Figure 1 identifies L1–L2 as the front attachment and L3–L5 as the rear triplet. The catalog’s five-singlet section identifies the product and its Pen F mount.
+- At f = 100 mm, the printed R9 of −128.0 gives f = 168.15 mm, back focus of 1.108f and a first-vertex-to-image distance of 1.70f. The patent states 100 mm, 1.08f and 2.06f. The printed radius gives |f₁|/f = 0.96 and t₂/f = 0.25, below the claimed ranges of 1.5–1.7 and 0.3–0.5. Reading R9 as −1280.0 gives 100.15 mm, 1.078f and 2.066f, with the two ratios at 1.614 and 0.424. The other conditions also hold. At product scale, f₂ = 24.08 mm is below the system focal length, and n₂ = 1.8061 exceeds 1.78.
+- At the patent’s nominal focal length, the printed radius gives a surface-9 Petzval coefficient of −0.29681. The corrected radius gives −0.02968, close to the table’s −0.0296. The corrected Petzval sum is 0.1794. Page 3 gives 0.1784 in the table and 0.179 in the text. Figure 1 also shows the nearly flat face. At product scale the correction is −32.0 to −320.0 mm.
+- Figure 1 supplies the clear radii in place of the larger estimates. At R9 the axial f/4 ray reaches 3.34 mm, so its clear radius is 3.36 mm, 0.22 mm beyond the drawn chamfer. The 31° field limit clipped the last 0.3° of the frame diagonal. At f/4 the model now reaches the full 15 mm corner at 31.3°.
+- The 0.25 m near limit follows Olympus’s metric specification. Converting the dealer’s 10 in gives 0.254 m. From the patent’s infinity position, calculated unit focus extends the complete lens 3.31 mm to reach 0.25 m at −0.132×. The aperture ring spans f/4–16. Kamerastore lists five diaphragm blades for this lens. [Olympus Pen FT lens table](https://35mm-compact.com/pdf/olympus-penft-en.pdf#page=28) · [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6) · [Kamerastore](https://kamerastore.com/products/olympus-25mm-f4-e-zuiko-auto-w-olympus-pen-f)
+- Using the glassmakers’ tabulated values, the differences from the patent in (nd, νd) are (0, +0.03) for Hoya NBFD13 at L2, (−0.000003, +0.02) for Ohara LAL7 at L3, (−0.00005, −0.10) for Sumita SF15 at L4 and (+0.00002, −0.02) for Hoya BACD4 at L5. L1 retains the printed index pair alone.
 
-Reading R9 as −1280.0 gives −320.0 mm in the 25 mm lens. The original-scale focal length is then 100.15, the back focus is 1.078f and the first vertex to image is 2.066f. The two ratios become 1.614 and 0.424. The other two conditions also hold, with f₂ = 24.08 mm below the system focal length and n₂ = 1.8061 above 1.78. With the patent’s nominal focal length used to normalize the Seidel coefficients, the printed radius gives P9 = −0.29681 and the corrected radius gives −0.02968. The table gives −0.0296. Figure 1 also draws this face nearly flat. [Patent, pp. 2–3](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S42-000987/12/ja)
+At infinity the model gives 25.04 mm effective focal length at f/4.00, a 26.99 mm back focus from R10 and a 3.312 mm iris radius. The 31.3° frame corner falls within the calculated 35.1° limiting half-field.
 
 ## Remaining Questions
 
-The factory clear apertures, iris location, blade count and blade curvature remain undocumented in the cited literature. The patent names no glass suppliers. The near-focus extension and magnification follow from unit focus, and a mechanical section or measured magnification would independently establish the production motion.
+- Factory clear apertures, the iris position, blade curvature and measured corner illumination remain unknown.
+- The patent names no glass suppliers. L1’s trade name and partial dispersion are unknown.
+- The production focusing motion, extension and close-focus magnification remain unconfirmed. Unit focus gives the travel and magnification quoted above.

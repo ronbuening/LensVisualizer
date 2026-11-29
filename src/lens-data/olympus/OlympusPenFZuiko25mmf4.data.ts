@@ -43,7 +43,7 @@ const LENS_DATA = {
     focalLengthMm: { marketing: 25, design: 25.04 },
     fNumber: { marketing: 4, design: 4 },
     closeFocusM: { marketing: 0.25 },
-    specs: ["5 ELEMENTS / 5 GROUPS", "DESIGN f = 25.04 mm", "RETROFOCUS"],
+    specs: ["5 ELEMENTS / 5 GROUPS", "ALL SPHERICAL", "RETROFOCUS"],
   },
   elements: [
     {
@@ -80,7 +80,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 29.36,
       glass: "LAL7 (OHARA equivalent)",
-      role: "Positive front member of the rear triplet",
+      role: "Converges the beam at the front of the rear triplet",
     },
     {
       id: 4,
@@ -123,10 +123,10 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 0.25,
     description:
-      "All five elements move together toward the object. The calculated extension from infinity to 0.25 m is 3.31 mm.",
+      "The model moves all five elements together toward the subject. Reaching 0.25 m from the film plane requires 3.31 mm of extension from infinity.",
   },
   gaps: { "10": { label: "BF", values: [[26.9886, 30.2998]] } },
-  aperture: { nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16], maxFNumber: 16 },
+  aperture: { nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16], maxFNumber: 16, blades: 5 },
   groups: [
     { text: "Front attachment", fromSurface: "1", toSurface: "4" },
     { text: "Rear triplet", fromSurface: "5", toSurface: "10" },

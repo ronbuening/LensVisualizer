@@ -9,11 +9,13 @@
 **Published:** January 19, 1967\
 **Example details:** The sole example gives the infinity prescription on page 2. All radii and axial spacings are scaled by 0.25 from the stated 100 mm focal length to the nominal 25 mm lens.
 
-The strongest evidence for identifying Yuda’s example with the Pen F 25 mm f/4 is the shape and spacing of its five singlets. Figure 1 and the May 1968 Ponder & Best section both show a large negative meniscus, a long air space, a biconvex element and a smaller rear triplet. Even the nearly flat front face of the last lens is visible in both drawings. The catalog lists five elements in five groups, marks the lens f/4 and gives a 62° diagonal field. Its other 25 mm lens, the f/2.8, has seven elements in five groups. There is only one patent example to compare. The drawings closely identify the optical design, though neither gives production tolerances. [Patent record](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S42-000987/12/ja) · [Ponder & Best, p. B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
+Olympus Optical made the E.Zuiko Auto-W for its Pen F half-frame SLR system (18 × 24 mm on 35 mm film). Its early Pen F brochure shows the 25 mm f/4 as one of four interchangeable lenses with automatic diaphragms. Lens Database dates the lens to 1963. [Olympus Pen F brochure, “Interchangeable Lenses”](https://cjo.info/assets-content/classic-analogue-cameras/olympus-pen-f-literature-archive/docs/brochure--olympus-pen-f--very-early-4-lenses.pdf#page=10) · [Olympus Pen FT instruction manual](https://35mm-compact.com/pdf/olympus-penft-en.pdf) · [Lens Database](https://lens-database.com/lens/179255-olympus-ezuiko-auto-w-25mm-f4)
+
+The Olympus Pen FT manual lists five elements in five groups and a 62° field. The strongest evidence for the match is the shape and spacing of those elements. Figure 1 of Yuda’s patent and sheet B-6 of Ponder & Best’s May 1968 dealer catalog both show a large negative meniscus, a long gap, a biconvex singlet and a smaller rear triplet. Even L5’s nearly flat front face is visible in both. The catalog’s other 25 mm lens, the f/2.8, has seven elements in five groups. Together these details strongly identify the sole example with the f/4 lens. Neither drawing gives production tolerances. [Olympus Pen FT lens table](https://35mm-compact.com/pdf/olympus-penft-en.pdf#page=28) · [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
 
 ## Optical Architecture
 
-Yuda divides the lens into a two-element front attachment and a positive–negative–positive rear triplet. The front meniscus diverges the beam across a 10.625 mm air gap. The high-index second element turns it back toward the axis and shares the converging power with the triplet. This retrofocus arrangement leaves 26.99 mm from the last glass vertex to the film, nearly 2 mm more than the 25.04 mm effective focal length. All ten faces are spherical and all five elements are air-spaced. The patent and the product section identify no ED element. [Patent, pp. 1–3](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S42-000987/12/ja) · [Ponder & Best, p. B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
+Yuda divides the lens into a two-element front attachment and a positive–negative–positive rear triplet. The front meniscus diverges the beam across a 10.625 mm air gap. The high-index second element turns it back toward the axis and shares the converging power with the triplet. This retrofocus arrangement leaves 26.99 mm from the last glass vertex to the film, nearly 2 mm more than the 25.04 mm effective focal length. All ten faces are spherical and all five elements are air-spaced. Neither the patent nor the product section identifies an ED element. [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
 
 ## Element-by-Element Analysis
 
@@ -23,11 +25,11 @@ nd = 1.4875, νd = 70.0. Glass unidentified. Focal length in air −40.42 mm. Th
 
 ### L2 — Biconvex positive
 
-nd = 1.8061, νd = 40.7. Hoya NBFD13 equivalent. Focal length in air +24.08 mm. This is the highest-index glass in the lens. Yuda calls for an index above 1.78 here to reduce the Petzval sum while L2 takes on part of the triplet’s converging power. [Patent, p. 2](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S42-000987/12/ja)
+nd = 1.8061, νd = 40.7. Hoya NBFD13 equivalent. Focal length in air +24.08 mm. This is the highest-index glass in the lens. On page 2, Yuda calls for an index above 1.78 here to reduce the Petzval sum while L2 takes on part of the triplet’s converging power.
 
 ### L3 — Positive meniscus
 
-nd = 1.6516, νd = 58.5. Ohara LAL7 equivalent. Focal length in air +29.36 mm. Its convex front face provides most of the first triplet member’s converging power. Its shallower rear face borders the air space where the model places the iris; Figure 1 draws no diaphragm.
+nd = 1.6516, νd = 58.5. Ohara LAL7 equivalent. Focal length in air +29.36 mm. Its convex front face provides most of the first triplet member’s converging power. Figure 1 omits the diaphragm. The model places it midway across the air space behind L3, where a 3.31 mm iris radius gives f/4.
 
 ### L4 — Biconcave negative
 
@@ -39,20 +41,22 @@ nd = 1.6127, νd = 58.6. Hoya BACD4 equivalent. Focal length in air +17.49 mm. I
 
 ## Glass Identification
 
-The patent gives refractive indices at 588 nm, the helium d line to the stated precision, and an Abbe number for each lens. It gives no glass trade names. The four catalog equivalents supply approximate dispersion curves. L1 has the least dispersion of the five, but even the nearest FK5-type glass, Ohara S-FSL5, has νd = 70.24 against the printed 70.0. Its partial dispersion and the original suppliers remain unknown. [Patent, p. 2](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S42-000987/12/ja)
+Page 2 gives refractive indices at 588 nm, the helium d line to the stated precision, and an Abbe number for each lens. It gives no glass trade names. The four catalog equivalents supply approximate dispersion curves. L1 has the least dispersion of the five, but even the nearest FK5-type glass, Ohara S-FSL5, has νd = 70.24 against the printed 70.0. Its partial dispersion and the original suppliers remain unknown.
 
 ## Focus Mechanism
 
-The patent describes infinity focus. The dealer catalog lists a minimum distance of 10 in, given as 0.25 m in the metric Pen F lens table. For that distance from object to film, calculated unit focus moves the front attachment and rear triplet together 3.31 mm toward the subject. The final air gap grows from 26.9886 to 30.2998 mm. The resulting magnification is −0.132×, approximately 1:7.6. The patent and catalog section give neither a moving-group diagram nor a measured close-focus magnification. [Ponder & Best, p. B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6) · [Pen F lens table](https://en.wikipedia.org/wiki/Olympus_Pen_F#Lenses_manufactured_for_the_Olympus_Pen_F_System)
+The patent gives only the infinity prescription. Olympus lists a 25 cm minimum on the focusing scale, and Ponder & Best gives 10 in. Taking 25 cm from subject to film, the model moves the front attachment, iris and rear triplet together 3.31 mm toward the subject. The rear gap increases from 26.99 to 30.30 mm, giving a calculated magnification of −0.132× (about 1:7.6). The published sections show no near-focus movement or measured magnification. [Olympus Pen FT instruction manual, focusing scale and lens table](https://35mm-compact.com/pdf/olympus-penft-en.pdf) · [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
 
 ## Back Focus and Field Coverage
 
-Page 2 prints −128.0 for R9. Taken literally, that radius gives a 42.04 mm lens at product scale and 46.56 mm of back focus. Reading it as −1280.0 gives 25.04 mm at f/4 and 26.99 mm of back focus, consistent with the stated 1.08 focal lengths. The corrected curvature also reproduces the surface-9 Petzval coefficient within 0.0001. [Patent, pp. 2–3](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S42-000987/12/ja)
+Page 2 prints −128.0 for R9 at f = 100 mm. Taken literally, that radius gives a 42.04 mm lens at product scale and 46.56 mm of back focus. Reading it as −1280.0 (−320 mm at product scale) gives 25.04 mm at f/4 and 26.99 mm of back focus, consistent with the stated 1.08 focal lengths. This reading satisfies all four claim limits and gives a surface-9 Petzval coefficient of −0.02968 against the −0.0296 printed on page 3.
 
-Figure 2 plots aberrations to a 30° half-field. The 15 mm corner of the 18 × 24 mm frame lies at 31.32° in the model. The clear radii come from Figure 1, with 0.22 mm added at the front of L5 to pass the axial f/4 beam. The off-axis chief ray clears all five elements, but the rear singlets clip part of the corner pupil. The amount of clipping depends on the estimated iris position and the drawn rims. [Patent, Fig. 1–2](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S42-000987/12/ja)
+Figure 2 plots aberrations to a 30° half-field. The 15 mm corner of the 18 × 24 mm frame lies at 31.3° in the model. The clear radii come from Figure 1, with 0.22 mm added at the front of L5 to pass the axial f/4 beam. The corner chief ray clears all five elements, but the rear singlets clip part of the corner pupil. The amount of clipping depends on the estimated iris position and the drawn rims.
 
 ## Sources
 
-- Japan Patent Office. JP S42-987 B, pp. 1–3. The prescription, Seidel coefficients, claim, section and aberration plots appear in the original gazette. [J-PlatPat](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S42-000987/12/ja)
+- Japan Patent Office. Koichi Yuda, _Wide-angle photographic lens_, JP S42-987 B, January 19, 1967. Page 2 gives the prescription, pp. 2–3 the Seidel coefficients and p. 3 the claim and Figures 1–2.
 - Ponder & Best. _Olympus Automatic and Preset Lenses for Pen F, FT & FV_, May 1968, p. B-6. Stock 18-9110 is the E.Zuiko Auto-W 25 mm f/4. The sheet shows the construction and marked stops and lists a 43 mm screw-in filter. [Catalog page and optical section](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
-- The Olympus Pen F system lens table gives the metric minimum focus, aperture range, field, construction and mount. [Olympus Pen F](https://en.wikipedia.org/wiki/Olympus_Pen_F#Lenses_manufactured_for_the_Olympus_Pen_F_System)
+- Olympus Optical Co., Ltd. The early Pen F brochure illustrates the four lenses and their automatic diaphragms. Lens Database lists the introduction year for the 25 mm f/4. [Olympus Pen F brochure, “Interchangeable Lenses”](https://cjo.info/assets-content/classic-analogue-cameras/olympus-pen-f-literature-archive/docs/brochure--olympus-pen-f--very-early-4-lenses.pdf#page=10) · [Lens Database, E.Zuiko Auto-W 25 mm f/4](https://lens-database.com/lens/179255-olympus-ezuiko-auto-w-25mm-f4)
+- Olympus Optical Co., Ltd. The Pen FT manual lists the Pen bayonet, 18 × 24 mm frame and 25 cm minimum focus. Its lens table gives a weight of 120 g and exposure numbers 0–4 for the 25 mm f/4. [Olympus Pen FT instruction manual](https://35mm-compact.com/pdf/olympus-penft-en.pdf)
+- Kamerastore lists five diaphragm blades for the E.Zuiko Auto-W 25 mm f/4. [Kamerastore lens specifications](https://kamerastore.com/products/olympus-25mm-f4-e-zuiko-auto-w-olympus-pen-f)
