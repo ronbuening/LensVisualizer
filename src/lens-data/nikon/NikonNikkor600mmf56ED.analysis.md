@@ -5,13 +5,13 @@
 **Patent:** JP S54-16854 B2, _Achromatic Objective Lens_ (色消対物レンズ)\
 **Inventors:** Yoshiyuki Shimizu\
 **Assignee:** Nippon Kogaku K.K.\
-**Filed:** 14 October 1974, Japanese application S49-117053\
-**Published:** 26 June 1979, following JP S51-43918 A on 15 April 1976\
+**Filed:** October 14, 1974, as Japanese application S49-117053\
+**Published:** April 15, 1976 (JP S51-43918 A) and June 26, 1979 (examined publication JP S54-16854 B2)\
 **Example details:** Claim 1 and the description on page 2 give the same infinity prescription. Figure 1 shows the optical section.
 
 Nikon introduced the interchangeable 600 mm f/5.6 ED head in July 1975. Its brochure lists the ED-Nikkor as product No. 1292 alongside the non-ED Auto-Nikkor and specifies Nikon’s multilayer coating (NIC). The later 600 mm f/5.6 IF-ED had internal focusing in its own barrel. [Nikon brochure](https://www.nocsensei.com/wp-content/uploads/2026/07/M_Cavina_Origine_Vetro_Nikon_ED_22.jpg) · [Nikon, Tale 98, on the 1975 ED lenses](https://imaging.nikon.com/imaging/information/story/0098/) · [Cavina’s history of the ED heads](https://www.nocsensei.com/camera/tecnica/marco-cavina/marcocavina/origine-del-vetro-nikon-ed-seconda-parte/)
 
-Nikon sheet 108-04-141 shows three front singlets and a cemented rear pair spanning 300 mm. Shimizu’s US 3,774,991 Example II has the same outline. It belongs to an earlier patent family, filed in the US on 20 December 1971 with Japanese priority 45-125634 of 25 December 1970. The focal and principal planes distinguish the two designs. F, H and H′ below are measured from the first glass vertex, positive toward the film. Back focus is measured from the last glass vertex. [Nikon’s optical and mechanical drawings](https://www.nocsensei.com/wp-content/uploads/2026/07/M_Cavina_Origine_Vetro_Nikon_ED_21.jpg) · [US 3,774,991](https://patents.google.com/patent/US3774991A/en)
+Nikon sheet 108-04-141 shows three front singlets and a cemented rear pair spanning 300 mm. Shimizu’s US 3,774,991 Example II has the same outline. It belongs to an earlier patent family, filed in the US on December 20, 1971 with Japanese priority 45-125634 of December 25, 1970. The focal and principal planes distinguish the two designs. F, H and H′ below are measured from the first glass vertex, positive toward the film. Back focus is measured from the last glass vertex. [Nikon’s optical and mechanical drawings](https://www.nocsensei.com/wp-content/uploads/2026/07/M_Cavina_Origine_Vetro_Nikon_ED_21.jpg) · [US 3,774,991](https://patents.google.com/patent/US3774991A/en)
 
 | Quantity (mm)                     | Nikon optical drawing | JP sole example | US Example II |
 | --------------------------------- | --------------------: | --------------: | ------------: |
@@ -21,7 +21,7 @@ Nikon sheet 108-04-141 shows three front singlets and a cemented rear pair spann
 | Principal-plane separation H′ − H |                  83.3 |           83.20 |         84.53 |
 | Paraxial back focus               |                 248.3 |          248.13 |        246.87 |
 
-Across these five dimensions the root-mean-square difference is 0.17 mm for the Japanese prescription and 1.98 mm for US Example II. Nikon’s mechanical drawing also gives 248.2 mm from rear glass to film, exactly the Japanese table’s back focus. Its front-glass pair, 1.50032/81.9, recurs in Shimizu’s Japanese 300, 800 and 1200 mm prescriptions. US Example II gives 1.48606/81.5. Together these dimensions and glass data strongly identify the Japanese example with the production head. [Nikon sheet 108-04-141](https://www.nocsensei.com/wp-content/uploads/2026/07/M_Cavina_Origine_Vetro_Nikon_ED_21.jpg) · [Japanese application, claim and figures](https://www.nocsensei.com/wp-content/uploads/2026/07/M_Cavina_Origine_Vetro_Nikon_ED_23.jpg)
+Across these five dimensions the root-mean-square difference is 0.17 mm for the Japanese prescription and 1.98 mm for US Example II. Nikon’s mechanical drawing also gives 248.2 mm from rear glass to film, exactly the Japanese table’s back focus. The Japanese front-glass pair, 1.50032/81.9, recurs in Shimizu’s Japanese 300, 800 and 1200 mm prescriptions. US Example II gives 1.48606/81.5. Together these dimensions and glass data strongly identify the Japanese example with the production head. [Nikon sheet 108-04-141](https://www.nocsensei.com/wp-content/uploads/2026/07/M_Cavina_Origine_Vetro_Nikon_ED_21.jpg) · [Japanese application, claim and figures](https://www.nocsensei.com/wp-content/uploads/2026/07/M_Cavina_Origine_Vetro_Nikon_ED_23.jpg)
 
 ## Optical Architecture
 
