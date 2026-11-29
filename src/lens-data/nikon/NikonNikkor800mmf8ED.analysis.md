@@ -5,8 +5,8 @@
 **Patent:** JP S54-16855 B2, _Achromatic Objective Lens_ (色消対物レンズ)\
 **Inventors:** Yoshiyuki Shimizu\
 **Assignee:** Nippon Kogaku K.K.\
-**Filed:** October 14, 1974 (Japanese application S49-117054)\
-**Published:** June 26, 1979\
+**Filed:** October 14, 1974, as Japanese application S49-117054\
+**Published:** April 15, 1976 (JP S51-43919 A) and June 26, 1979 (examined publication JP S54-16855 B2)\
 **Example details:** Claim 1 and the description give the same 800 mm prescription. Figure 1 shows the section, and page 2 gives the Seidel coefficients for its nine surfaces.
 
 Nikon’s May 1976 drawing shows three air-spaced singlets and a small cemented rear doublet spanning 481.3 mm from first to last vertex. Shimizu’s Japanese prescription and Example III of his earlier US 3,774,991 both fit that outline. The curvatures are too similar to distinguish by eye, but the Japanese prescription comes closer on all five dimensions below. The agreement strongly supports its identification with the production head. [Nikon sheet 108-04-142](https://i0.wp.com/www.nocsensei.com/wp-content/uploads/2026/07/M_Cavina_Origine_Vetro_Nikon_ED_24.jpg) · [US 3,774,991, Example III](https://patents.google.com/patent/US3774991A/en)
@@ -35,13 +35,13 @@ The focal lengths below are for each element in air. Figure 1 labels the complet
 
 ### L1 — Biconvex positive
 
-nd = 1.50032, νd = 81.9. Glass unmatched, inferred Nikon ED. f = +363.87 mm.
+nd = 1.50032, νd = 81.9. Unmatched glass, inferred Nikon ED. f = +363.87 mm.
 
 L1 has the strongest positive power in the front section and the highest Abbe number of the five elements. Placing low-dispersion glass here reduces the colour spread introduced as the full entrance beam begins to converge.
 
 ### L2 — Biconcave negative
 
-nd = 1.61266, νd = 44.3. Glass unmatched. f = −281.46 mm.
+nd = 1.61266, νd = 44.3. Unmatched glass. f = −281.46 mm.
 
 This is the most dispersive glass in the head. Its negative power between the two positive singlets helps balance their longitudinal colour.
 
@@ -53,14 +53,14 @@ The front surface supplies most of L3’s power. Its much flatter rear surface f
 
 ### L4 and L5 — Cemented rear doublet
 
-- **L4, plano-concave negative.** nd = 1.51885, νd = 59.0. Glass unmatched. f = −289.10 mm. Its concave front face supplies the negative power of the doublet.
-- **L5, plano-convex positive.** nd = 1.62399, νd = 47.0. Glass unmatched. f = +374.53 mm. Its convex rear face partly offsets L4’s divergence.
+- **L4, plano-concave negative.** nd = 1.51885, νd = 59.0. Unmatched glass. f = −289.10 mm. Its concave front face supplies the negative power of the doublet.
+- **L5, plano-convex positive.** nd = 1.62399, νd = 47.0. Unmatched glass. f = +374.53 mm. Its convex rear face partly offsets L4’s divergence.
 
 The shared plane has zero paraxial surface power. The assembled doublet has a focal length of −1336.26 mm.
 
 ## Glass Identification and Chromatic Correction
 
-Shimizu describes an objective designed to reduce secondary spectrum without fluorite. Figure 2 gives aberration curves, and the prescription gives a helium d-line index and an Abbe number for each glass. Nikon identifies the head as ED. L1 alone has an ED-class Abbe number, and its index pair also appears in the front element of Shimizu’s 600 mm design. These facts support the ED identification for L1. Its partial dispersion is unknown. [Nikon sheet 108-04-142](https://i0.wp.com/www.nocsensei.com/wp-content/uploads/2026/07/M_Cavina_Origine_Vetro_Nikon_ED_24.jpg) · [600 mm patent, JP S54-16854 B2](https://patents.google.com/patent/JPS5416854B2/en)
+Shimizu describes an objective designed to reduce secondary spectrum without fluorite. Figure 2 gives aberration curves, and the prescription gives a helium d-line index and an Abbe number for each glass. Nikon identifies the head as ED. L1 alone has an ED-class Abbe number, and its index pair also appears in the front element of Shimizu’s 600 mm design. These facts support the ED identification for L1. Its partial dispersion is unknown. [Nikon sheet 108-04-142](https://i0.wp.com/www.nocsensei.com/wp-content/uploads/2026/07/M_Cavina_Origine_Vetro_Nikon_ED_24.jpg) · [600 mm application, claim and table, reproduced by Cavina](https://www.nocsensei.com/wp-content/uploads/2026/07/M_Cavina_Origine_Vetro_Nikon_ED_23.jpg)
 
 CDGM H-BaF2 supplies a dispersion curve for L3. Its catalog index of 1.56970 and Abbe number of 49.45 differ from the printed values by +0.00005 and −0.05. The patent gives no trade names or melt data. The other four elements retain their printed index and Abbe number alone, which leaves the secondary spectrum uncertain. [CDGM H-BaF2 data sheet](https://www.cdgmgd.com/webapp/pdf/H-BaF2.pdf)
 
@@ -76,7 +76,7 @@ The head’s manual diaphragm has settings of f/8, 11, 16, 22, 32, 45 and 64. Th
 - Yoshiyuki Shimizu, 600 mm companion prescription, claim 1. [JP S54-16854 B2](https://patents.google.com/patent/JPS5416854B2/en)
 - Yoshiyuki Shimizu, _Achromatic Telephoto Objective Lens_, Example III and Figure 3A. [US 3,774,991](https://patents.google.com/patent/US3774991A/en)
 - Nikon, _800mm f/8 ED-Nikkor_, May 1976, and the lens’s depth-of-field table. [Sheet 108-04-142 and construction drawing](https://i0.wp.com/www.nocsensei.com/wp-content/uploads/2026/07/M_Cavina_Origine_Vetro_Nikon_ED_24.jpg) · [Depth-of-field table](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/preAI70/800mmf8opt.htm) · [MIR, distance scales by focusing unit](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/preAI70/800mmf8ed.htm)
-- Nikon, _The Thousand and One Nights_, on Yoshiyuki Shimizu, unit focusing and the 1975 ED series. [Tale 50](https://imaging.nikon.com/imaging/information/story/0050/) · [Tale 66](https://imaging.nikon.com/imaging/information/story/0066/)
+- Nikon, _NIKKOR – The Thousand and One Nights_, on Yoshiyuki Shimizu, unit focusing and the 1975 ED series. [Tale 50](https://imaging.nikon.com/imaging/information/story/0050/) · [Tale 66](https://imaging.nikon.com/imaging/information/story/0066/)
 - Nikon, _Nikon System Sales Manual_, Section III, PDF pp. 17 and 27, including the ED head under product number 1294. [Sales manual](https://www.pacificrimcamera.com/rl/01037/01037.pdf)
 - Nikon, _F2SB Photomic Instruction Manual_, film-plane indicator and camera specifications. [Instruction manual](https://www.cameramanuals.org/nikon_pdf/nikon_f2sb.pdf)
 - Roland Vink, production dates, optical construction and diaphragm blades by version. [Nikon lens specifications](https://johnmeister.com/tech/NIKON/www.photosynthesis.co.nz/nikon/lenses.html#800)
