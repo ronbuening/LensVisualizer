@@ -49,7 +49,7 @@ Olympus describes a manually operated helicoid and lists 0.35 m as the minimum c
 
 ## Aperture and Field
 
-Figure 1 shows the glass outlines. Several drawn rims would restrict the axial aperture to f/1.47, so the model enlarges them enough to clear f/1.4 and keeps the square edges on the singlets. Figure 1 chamfers the front corner of L4 out to the flat outer edge it shares with L5. The model draws that edge with a flat land on the concave front face, from 9.24 to 11.23 mm, outside the clear aperture. The assumed iris lies halfway across the 9.60 mm central air gap, where f/1.4 requires a calculated radius of 9.40 mm.
+Figure 1 shows the glass outlines. Several drawn rims would restrict the axial aperture to f/1.47, so the model enlarges them enough to clear f/1.4 and keeps square edges on L1, L2, L6 and L7. L3 keeps a sloping edge from its front rim to its smaller rear rim, close to the chamfer Figure 1 draws there. Figure 1 chamfers the front corner of L4 out to the flat outer edge it shares with L5. The model draws that edge with a flat land on the concave front face, from 9.24 to 11.23 mm, outside the clear aperture. The assumed iris lies halfway across the 9.60 mm central air gap, where f/1.4 requires a calculated radius of 9.40 mm.
 
 AllPhotoLenses lists five diaphragm blades and an f/1.4–16 aperture range. The Pen FT manual describes the aperture ring’s f-numbers from f/1.4 to f/16 and gives the automatic diaphragm’s meter numbers as 0–6, the filter thread as 43 mm and the lens weight as 165 g. [AllPhotoLenses](https://allphotolenses.com/lenses/item/c_1888.html) · [Olympus Pen FT instruction manual, pp. 7, 13, 27](https://35mm-compact.com/pdf/olympus-penft-en.pdf)
 

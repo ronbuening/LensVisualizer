@@ -78,6 +78,15 @@ At infinity the model gives 40.21 mm effective focal length, f/1.40, 26.512 mm b
 - r7 gains a flat land from its 9.24 mm curve end to 11.23 mm. Figure 1 and the dealer drawing both give the cemented group one flat outer edge, reached from r7 by a chamfer; the land draws that edge as a square step. Corner illumination is 34.9% at 20.8° at infinity and 43.3% at 18.9° at 0.35 m, before and after.
 - The edge of L3 keeps its straight line from the r5 rim to the r6 rim, which follows the chamfer in Figure 1 within about 0.8 mm. The dealer drawing adds a foot behind r6 that the patent figure does not show.
 
+2026-11-29 diagram review:
+
+- The page was compared with Figure 1 and the dealer drawing, and nothing in the prescription, rims, labels or movement changed. Figure 1 was measured again at its 352 dpi scan resolution and scaled by the 35.08 mm vertex span. The r1–r7, r6–r7 and r7–r9 spans then agree with the table within 0.5%. The figure gives 14.87 mm at L1, 12.47 mm at L2, 11.32 mm at the front of L3, 11.07 mm at the cemented group, 11.12 mm at L6 and 11.90 mm at L7. The model's rims for these elements lie within about 2% of the readings except at L2, whose 13.03 mm rim sits 0.19 mm above the 12.84 mm axial f/1.4 beam at r3. Figure 1 ends the r6 curve below the 9.33 mm height of that beam in both halves of the drawing, so r6 keeps 9.50 mm.
+- Lands and cuts: no face lies below the earlier rims, and the r7 land costs nothing. Corner light at infinity is 34.9% at 20.8° with and without it, so the worst loss is 0.0 points. The land stays because it draws the cemented group’s flat outer edge. Without it, the edge would run as one long slope from the 9.24 mm r7 rim to the 11.23 mm r8 rim, further from the chamfer and flat edge in Figure 1.
+- The captions I to VI and the C1 bracket over r7–r9 match the Roman numerals and the single cemented joint in Figure 1. The element types agree with the signs of the radii. Each element shows its focal length: +59.20, +46.34, −23.61, −16.51, +21.38, +95.45 and +52.16 mm. The iris sits in the d6 space between L3 and L4. Neither the patent nor the dealer drawing marks a special glass, and no element carries one.
+- At 0.35 m all seven elements and the iris move 5.94 mm toward the subject while the image plane stays fixed. The rear gap grows from 26.51 to 32.45 mm, and the focus scale reads infinity and 35 cm at its ends.
+- All seven glass equivalents match the printed index within 0.0001 and the printed Abbe number within 0.15. Figure 2a puts the g focus about 0.09 behind the d focus near the axis and about 0.20 behind it at full aperture, in the units of the 100-unit table. The model gives 0.12 and 0.16. These differences are at most 0.02 mm at the 40 mm scale. They are smaller than the 0.13-unit gap between the figure’s d curve and the traced d focus at full aperture, so the colour agrees within the accuracy of the plot.
+- AllPhotoLenses still lists five blades and an f/1.4–16 range.
+
 ## Remaining Questions
 
 - The production clear apertures, especially the rear edge of L3, and the iris position and blade curvature are undocumented.
