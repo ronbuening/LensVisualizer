@@ -650,8 +650,8 @@ ultrawides like the Carl Zeiss Hologon 15 mm f/8 where the paraxial chief-ray bi
 published 120° coverage. The override only changes `halfField`; `tracingHalfField` still uses the bisected
 value so rendered ray bundles stay safely within what real surfaces can carry.
 
-**Analysis half-field.** `computeFieldGeometryAtState()` recomputes that same paraxial-seeded estimate for the current
-focus/zoom state; the diagram's off-axis fan uses it, so it must stay in step with `L.halfField`. Analysis tabs and the
+**Analysis half-field.** `computeFieldGeometryAtState()` computes that same paraxial-seeded estimate once per prepared
+state (a frozen result in a `WeakMap`) and shares it with the diagram's off-axis fan, so it must stay in step with `L.halfField`. Analysis tabs and the
 Summary field of view instead use `computeAnalysisFieldGeometryAtState()`, which follows the real chief ray, solved
 through the stop centre, out to the format corner (`imageCircleMm`, else the `imageFormat` diagonal, full-frame when
 missing) and ends where a clear aperture first clips it. It searches both ways from the raw estimate, because pupil
@@ -2006,8 +2006,9 @@ can continue using its request/context. `cacheKey` remains a lazy diagnostic des
 is never read by the memo. Benchmark jobs explicitly copy the frozen request to obtain a fresh context, so they
 continue timing actual work rather than cached answers.
 
-`AnalysisDrawerContent` memoizes the request from its deferred optical snapshot, then memoizes the context on that
-request. `usePreparedAnalysisState` gets stable geometry from the prepared-state cache; `useLensComputation` keeps
+With a worker, `AnalysisDrawerContent` builds no main-thread context: the worker keeps one context per slider state
+(two most recent) and tabs read its accessors through `useAnalysisJob`. Without a worker the drawer memoizes the
+request from its held optical snapshot, then memoizes the context on that request. `usePreparedAnalysisState` gets stable geometry from the prepared-state cache; `useLensComputation` keeps
 field and perspective objects stable with `useMemo`. The small request history also absorbs equivalent scalar or
 field snapshots when React rebuilds the drawer's inputs. A new perspective trace identity intentionally creates a
 new request, since its trace functions and solve cache belong to that object even if its diagnostic key matches.
@@ -2032,7 +2033,7 @@ sensor-locked reference uses the physical format band, while scene-locked channe
 request-facing leaves can use it without a cycle. The unchanged equal-area disk quadrature lives in
 `perspective/analysis/shared.ts`, re-exported by vignetting for existing callers. Explicit standalone quadrature
 retains its existing defaults.
-The moved Bokeh, Coma, Aberrations, Chromatic, Distortion, Vignetting and Pupil panels memoize on the deferred request,
+The moved Bokeh, Coma, Aberrations, Chromatic, Distortion, Vignetting and Pupil panels key their jobs on the live request,
 including pose/pivot, focus and aperture; Summary uses the same request/context for fixed-sensor focus. Moved Chromatic also
 uses that request for the separately labelled intrinsic lens-axis LoCA. No moved section falls back to centered results.
 The sensor-solve cache remains owned by the original perspective context and shared across families.
@@ -2051,7 +2052,7 @@ comparison sliders and published-station eligibility; only profile computation t
 
 The request-facing spherical family lives in `analysis/aberration/spherical.ts`, with weighted best focus in
 `analysis/aberration/bestFocus.ts`. Public entries are exposed through `analysis.ts`. The SA tab hook creates/reuses one request and lazy context from the
-supplied deferred state and both apertures. Its standalone path preserves supplied surface coordinates with
+supplied state and both apertures. Its standalone path preserves supplied surface coordinates with
 `stateWithZ`; a supplied prepared state or context remains authoritative. Blur character reuses the context's SA
 result. Null-result cache behavior, ghost/clipping rules and ordered profile fractions are unchanged.
 
@@ -2133,8 +2134,8 @@ The per-field pupil correction sample count halves on heavy lenses via `isHeavyL
 read optional precomputed field geometry from the request; the reference helper is private. The job-table keys and
 context accessors remain unchanged. The context forwards request sampling to the curve, but deliberately uses default
 grid sampling even when quality or custom sampling overrides are present. Direct grid requests retain their sampling
-overrides. `DistortionTab` reuses the deferred context request or memoizes a request from its prepared state and all
-used controls, then reads both results through the lazy context. Its separate moved-content component continues to
+overrides. `DistortionTab` requests both results through `useAnalysisJob`; standalone it memoizes a request from its
+prepared state and all used controls. Its separate moved-content component continues to
 use perspective analysis.
 
 ## Vignetting
@@ -2192,8 +2193,8 @@ cross-checker can restate Rimmer's sum from a field's cells.
   `mtfSequentialRefractivePath` / `mtfAxialImagePlane` refuse and curves with a bounding-sphere field have no curve.
   Each carries its reason, and the chart breaks its curve at a field without a figure.
 
-The job table and lazy context accessor dispatch the request directly. `VignettingTab` reuses the deferred context request or memoizes one from the
-prepared geometry, both aperture radii and field geometry, then reads the lazy context. Dynamic EFL is unused by
+The job table and lazy context accessor dispatch the request directly. `VignettingTab` requests its curve through `useAnalysisJob`; standalone it memoizes a request from the
+prepared geometry, both aperture radii and field geometry. Dynamic EFL is unused by
 this family. The separate moved-content component still uses perspective analysis; movement/folded guards remain.
 
 ## Pupil Aberration
@@ -2207,8 +2208,8 @@ from the request, retaining the 17-sample default.
 Exit-pupil back-projection uses vector chief rays when available; entrance-pupil correction ratios remain tied
 to finite slope launches and fall back to neutral correction when no scalar reference exists.
 
-The job table and lazy context accessor dispatch the request directly. `PupilAberrationTab` reuses the deferred context request or memoizes a request from prepared geometry
-and field geometry, then reads the paired result through the lazy context. Its standalone request leaves sampling
+The job table and lazy context accessor dispatch the request directly. `PupilAberrationTab` requests the paired result through `useAnalysisJob`; standalone it memoizes a request from prepared geometry
+and field geometry. Its standalone request leaves sampling
 unset and uses zero for the unused dynamic EFL and aperture radii; context requests retain supplied quality sampling.
 The kernels still reconstruct their own full layout, preserving pupil baselines independently of camera-anchored
 request coordinates. The separate moved-content component stays on perspective analysis, with movement/folded
