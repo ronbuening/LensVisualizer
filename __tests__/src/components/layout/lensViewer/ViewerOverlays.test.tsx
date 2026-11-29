@@ -139,7 +139,11 @@ describe("LensViewer slider rendering", () => {
         spy.mockClear();
       }
       fireEvent.change(slider, { target: { value: "0.4" } });
-      expect(new Set(panel.mock.calls.map(([props]) => props.panelId))).toEqual(new Set([comparing ? "a" : "main"]));
+      /* Single view reads slider values from context below the panel's layout wrapper, so the wrapper itself need
+         not run. Comparison passes resolved values as props, so only the affected pane's wrapper runs. */
+      const affected = comparing ? "a" : "main";
+      expect(panel.mock.calls.every(([props]) => props.panelId === affected)).toBe(true);
+      if (comparing) expect(panel).toHaveBeenCalled();
       expect((slider as HTMLInputElement).value).toBe("0.4");
       for (const spy of [chrome, top, breadcrumb, overlays, content]) expect(spy).not.toHaveBeenCalled();
     } finally {
