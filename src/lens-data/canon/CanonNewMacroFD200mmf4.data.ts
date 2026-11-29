@@ -34,7 +34,7 @@ const LENS_DATA = {
     closeFocusM: {
       marketing: 0.58,
     },
-    specs: ["9 ELEMENTS / 6 GROUPS", "DESIGN f = 200.03 mm", "ALL SPHERICAL", "1:1 MACRO"],
+    specs: ["9 ELEMENTS / 6 GROUPS", "ALL SPHERICAL", "1:1 MACRO"],
   },
   source: {
     patentNumber: "US 4,508,433",
@@ -96,7 +96,7 @@ const LENS_DATA = {
       glass: "BASF8 (SUMITA)",
       indexReference: "d",
       focalLengthMm: -982.54,
-      role: "Weak negative meniscus at the rear of the first group, where the patent uses its bending to limit aberration changes with focus.",
+      role: "Its meniscus shape limits changes in aberration as the first group moves.",
     },
     {
       id: 5,
@@ -204,7 +204,7 @@ const LENS_DATA = {
       },
     ],
     description:
-      "To reach life size, group I moves 38.58 mm toward the subject and group II moves 38.57 mm toward the film. Group III stays fixed. Claim 11 gives the spacings at infinity and life size. Intermediate spacings are calculated.",
+      "To reach life size, group I moves 38.58 mm toward the subject and group II moves 38.57 mm toward the film. Group III stays fixed. Claim 11 gives the spacings at infinity and life size. The 54 intermediate positions are calculated.",
   },
   gaps: {
     "7": {
