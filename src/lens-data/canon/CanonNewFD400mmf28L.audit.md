@@ -6,7 +6,7 @@ US 4,348,084, _Tele-photographic lens of large aperture ratio_, was granted to C
 
 ## Transcription Check
 
-All 14 signed radii, 13 intervening axial distances, eight d-line index and Abbe-number pairs, and the back focus agree with Claim 9. R5 is the only differing radius in the Example 5 table. The printed R8–R9 separation is 25.08 mm at lens scale, divided into 18.00 and 7.08 mm around the estimated iris. Figure 9 confirms the biconvex faces of L1, L2 and L8, the biconcave faces of L3 and L6 and the cemented joins at R10 and R13. There are no aspherical terms.
+All 14 radii, with their signs, 13 intervening axial distances, eight d-line index and Abbe-number pairs, and the back focus agree with Claim 9. R5 is the only differing radius in the Example 5 table. The printed R8–R9 separation is 25.08 mm at lens scale, divided into 18.00 and 7.08 mm around the estimated iris. Figure 9 confirms the biconvex faces of L1, L2 and L8, the biconcave faces of L3 and L6 and the cemented joins at R10 and R13. There are no aspherical terms.
 
 The body table also prints the total length and four partial-dispersion ratios absent from Claim 9. The ratios for L5–L8 are 1.3156, 1.2626, 1.2502 and 1.2480. They reproduce the two θ/ν difference ratios in the condition table. The source gives no spectral-line definition that would allow the four θ values to be used as g–F partial dispersions.
 

@@ -11,7 +11,7 @@
 
 Canon introduced the New FD 400 mm f/2.8 L in September 1981. Its optical section shows two front protective glasses, followed by two positive UD elements, a biconcave element, a meniscus and two rear doublets. Figure 9 matches the powered elements in that order, including the cemented interfaces at R10 and R13. Canon’s ten elements in eight groups include the two protective glasses. The model contains the eight powered elements in six groups. The patent gives no prescription for the protective glasses or the separate 48 mm rear drop-in filter, so all three are omitted. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd230.html) · [MIR specifications and optical section](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/400mm.htm)
 
-Of the seven patent examples, only 5 and 6 have the 6.18° diagonal field of the 400 mm designs. Examples 1–4 and 7 cover 8.24°, corresponding to 300 mm on 35 mm film. Both 400 mm designs share the same element shapes, UD positions and rear focusing arrangement. Marco Cavina identifies Example 5 as the production lens and Example 6 as a prototype. The retail section supports that identification, although its detail is insufficient to distinguish the two prescriptions with certainty. [Patent figures and tables](https://patents.google.com/patent/US4348084A/en) · [Cavina’s comparison](https://www.marcocavina.com/articoli_fotografici/Canon_FD_300_400_500_L/00_pag.htm)
+Of the seven patent examples, only 5 and 6 have the 6.18° diagonal field of the 400 mm designs. Examples 1–4 and 7 cover 8.24°, corresponding to 300 mm on 35 mm film. Both 400 mm designs share the same element shapes, UD positions and rear focusing arrangement. Marco Cavina identifies Example 5 as the production lens and Example 6 as a prototype. The retail section is consistent with both 400 mm examples and cannot distinguish them. [Patent figures and tables](https://patents.google.com/patent/US4348084A/en) · [Cavina’s comparison](https://www.marcocavina.com/articoli_fotografici/Canon_FD_300_400_500_L/00_pag.htm)
 
 ## Optical Architecture
 
@@ -27,7 +27,7 @@ Focal lengths below are for the individual elements in air. Glass names identify
 
 nd = 1.497, νd = 81.6. Hoya FCD1 equivalent. f = +282.58 mm.
 
-The front element collects the f/2.8 beam at its greatest diameter. Canon’s drawing marks this element and L2 as UD. Giving both front positives low dispersion limits the color they introduce at these large ray heights.
+The front element collects the f/2.8 beam at its greatest diameter. MIR’s drawing marks this element and L2 as UD. Giving both front positives low dispersion limits the color they introduce at these large ray heights.
 
 ### L2 — Biconvex Positive
 
@@ -91,6 +91,7 @@ The patent limits the power of groups I–III to keep the lens short and the cha
 
 - The prescription, conditions, construction drawing and infinity aberrations appear in Example 5 and Figures 9–10. Claim 9 repeats the prescription. [US 4,348,084](https://patents.google.com/patent/US4348084A/en)
 - Canon gives the September 1981 release, construction, diaphragm, rear focusing and reproduction ratio. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd230.html)
-- Canon’s FD lens guide gives the 6°10′ field and 48 mm drop-in filter and lists the 400 mm f/2.8 L for the Extender FD 1.4× Type A. [Canon FD lens guide](https://www.galimbertipaolo.it/CanonFD/FDLensGuide1.pdf)
+- MIR’s 400 mm page gives the 6°10′ field and the 48 mm drop-in filter. [MIR, Canon FD 400 mm](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/400mm.htm)
+- Canon’s FD lens instructions describe the Extender FD 2× A and 1.4× A for 300 mm and longer telephotos. [Canon FD lens manual, accessories](https://www.manualslib.com/manual/457639/Canon-Fd-Lens.html?page=44)
 - The retail section locates the two front protective glasses and the UD pair. [MIR construction drawing](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/400f28optic.jpg)
 - Cavina labels the two patent drawings separately. [Example 5, production lens](https://www.marcocavina.com/articoli_fotografici/Canon_FD_300_400_500_L/13.gif) · [Example 6, prototype](https://www.marcocavina.com/articoli_fotografici/Canon_FD_300_400_500_L/14.gif)

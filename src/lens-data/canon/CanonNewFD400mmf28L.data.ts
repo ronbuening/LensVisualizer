@@ -34,7 +34,7 @@ const LENS_DATA = {
     closeFocusM: {
       marketing: 4,
     },
-    specs: ["8 ELEMENTS / 6 GROUPS", "ALL SPHERICAL", "2 UD ELEMENTS", "DESIGN f = 399.57 mm", "REAR FOCUS"],
+    specs: ["8 ELEMENTS / 6 GROUPS (CANON 10/8 INCL. 2 FRONT PROTECTORS)", "ALL SPHERICAL", "2 UD ELEMENTS", "DESIGN f = 399.57 mm", "REAR FOCUS"],
     acceptsTeleconverters: true,
   },
   source: {
@@ -73,7 +73,7 @@ const LENS_DATA = {
       role: "Front collector of group I. Its low dispersion limits the color introduced at the largest ray heights.",
       apd: "inferred",
       apdNote:
-        "Canon’s optical section places the first UD element here, consistent with the patent’s nd = 1.497 and νd = 81.6.",
+        "MIR’s optical section places the first UD element here, consistent with the patent’s nd = 1.497 and νd = 81.6.",
     },
     {
       id: 2,
@@ -88,7 +88,7 @@ const LENS_DATA = {
       role: "Second converging element of group I. It shares the positive power with L1 ahead of the negative L3.",
       apd: "inferred",
       apdNote:
-        "Canon’s optical section places the second UD element here, consistent with the patent’s nd = 1.497 and νd = 81.6.",
+        "MIR’s optical section places the second UD element here, consistent with the patent’s nd = 1.497 and νd = 81.6.",
     },
     {
       id: 3,
