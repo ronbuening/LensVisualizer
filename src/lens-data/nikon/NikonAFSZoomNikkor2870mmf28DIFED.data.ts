@@ -47,7 +47,7 @@ const LENS_DATA = {
       "DESIGN F/2.9"
     ],
     closeFocusM: {
-      marketing: 0.7
+      marketing: 0.5
     },
     imageCircleMm: 43.2
   },
@@ -75,7 +75,7 @@ const LENS_DATA = {
       vd: 61.09,
       indexReference: "d",
       glass: "S-BAL35",
-      role: "Aspherical front element of the negative first group.",
+      role: "The molded asphere on this negative meniscus shapes the wide-angle beam.",
       focalLengthMm: -97.59
     },
     {
@@ -544,7 +544,7 @@ const LENS_DATA = {
   },
   focus: {
     closeFocusM: 1e15,
-    description: "Infinity focus. For closer subjects G2A moves toward G2B. The patent gives the direction of travel and lists spacings only at infinity."
+    description: "The model is focused at infinity. For closer subjects, G2A moves toward the film and narrows the 7.198 mm gap to G2B. The patent gives no near-focus spacings."
   },
   gaps: {
     "6": {
