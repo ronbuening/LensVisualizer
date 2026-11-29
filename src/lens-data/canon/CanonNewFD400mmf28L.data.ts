@@ -34,7 +34,7 @@ const LENS_DATA = {
     closeFocusM: {
       marketing: 4,
     },
-    specs: ["8 ELEMENTS / 6 GROUPS (CANON 10/8 INCL. 2 FRONT PROTECTORS)", "ALL SPHERICAL", "2 UD ELEMENTS", "DESIGN f = 399.57 mm", "REAR FOCUS"],
+    specs: ["8 ELEMENTS / 6 GROUPS (CANON 10/8 INCL. 2 FRONT PROTECTORS)", "ALL SPHERICAL", "2 UD ELEMENTS", "REAR FOCUS"],
     acceptsTeleconverters: true,
   },
   source: {
@@ -269,7 +269,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 1e15,
     description:
-      "Infinity focus only. Group III moves toward the film for closer subjects. Canon lists a 4 m minimum focus distance.",
+      "Group III moves toward the film for closer subjects. The patent gives its position only at infinity. The production lens focuses to 4 m from the film plane.",
   },
   aperture: {
     nominalFNumber: 2.8,
