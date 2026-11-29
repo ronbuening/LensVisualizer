@@ -34,7 +34,7 @@ All four conditions in the claim hold. The front-element focal length is 1.94 ti
 
 - **Length scale.** Dividing 42 mm by the traced 99.927 units gives about 0.420307 mm per unit. All radii and axial intervals share this factor. The added rear gap places the film at paraxial focus at infinity.
 - **Diaphragm.** The mechanical section shows the diaphragm between r5 and r6. The midpoint estimate places it 6.305 mm from each vertex. At that position an 11.490 mm paraxial iris radius gives the 17.50 mm entrance-pupil radius for f/1.2. [Mechanical section](https://allphotolenses.com/public/files/optical/a6d804da6138c9f827d3f3b3b7fb9728.jpg)
-- **Clear radii.** Scaling Figure 1 to the 42.451 mm glass span gives 17.36 mm at r1 and 10.71 mm at r5. The drawing exaggerates the axial thickness of the rear singlets. The r5 reading alone would limit the lens to about f/1.32. The radii below allow the full axial opening at infinity, with equal rims retained where the drawing shows a common edge. The two concave faces beside the iris keep their smaller clear apertures.
+- **Clear radii.** Scaling Figure 1 to the 42.451 mm glass span gives 17.36 mm at r1 and 10.71 mm at r5. The drawing exaggerates the axial thickness of the rear singlets. The r5 reading alone would limit the lens to about f/1.32. The radii below allow the full axial opening at infinity, with equal rims retained where the drawing shows a common edge. The two concave faces beside the iris keep their smaller clear apertures. Beyond r5's clear radius Figure 1 draws a flat step on L3's rear face; an opaque land continues r5 to 14.70 mm, keeping the step's drawn share (0.91) of the doublet's edge. The land adds no clear aperture.
 - **Focus.** All glass and the iris move as one unit. Solving the paraxial conjugates for 350 mm from subject to film gives a 33.8213 mm rear gap. The film lies within 0.00005 mm of paraxial focus at both infinity and 0.35 m. The corner chief ray at 0.35 m crosses r14 at 9.30 mm. These distances describe a calculated near position.
 - **Glass dispersion.** The patent gives refractive indices and Abbe numbers without trade names. Six catalog equivalents supply dispersion estimates. The glass table gives the differences between each catalog dispersion curve and the printed patent values.
 
@@ -43,6 +43,7 @@ All four conditions in the claim hold. The front-element focal length is 1.94 ti
 | r1, r2   |                      17.36 |                     17.96 |
 | r3, r4   |                      15.45 |                     16.10 |
 | r5       |                      10.71 |                     11.53 |
+| r5 land  |                      14.06 |                     14.70 |
 | r6       |                      10.61 |                     11.26 |
 | r7, r8   |                      14.13 |                     14.29 |
 | r9, r10  |                      14.10 |                     14.30 |
@@ -68,7 +69,7 @@ Olympus specifies the Pen F bayonet, an 18 × 24 mm half-frame image on 35 mm fi
 
 ## Corrections, 2026-11-29
 
-- L2’s Abbe number is 37.2. The earlier reading of 27.2 missed the lower curve of the 3 and placed the g-line focus outside the range of Figure 2. The printed focal length of 100 exceeds the traced value by 0.073 unit. Scaling the traced focal length to 42 mm preserves the printed proportions.
+- L2’s Abbe number is 37.2. Read as 27.2, the damaged digit would place the g-line focus outside the range of Figure 2. The printed focal length of 100 exceeds the traced value by 0.073 unit. Scaling the traced focal length to 42 mm preserves the printed proportions.
 - The clear radii now follow Figure 1. The front singlet’s 21.35 mm estimated radius gave way to 17.96 mm, close to the dealer drawing’s 17.7 mm. The rim table gives the increases over Figure 1 at r1–r10 needed for the f/1.2 axial beam and common glass edges. The two rearmost singlets follow their drawn rims. The central iris stays halfway across the undivided r5–r6 air gap.
 - Removing the former 20° half-field limit admits the 15.00 mm half-frame corner at 20.13°. Sakamoto gives a 40° full field. The dealer lists the production lens at 39°. The match rests on the eight element shapes, cemented pairs and axial spacings. [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
 - The infinity image lies at the calculated back focus. A second, calculated position moves the whole lens 6.51 mm to reach Olympus’s 350 mm minimum from subject to film. Taking the dealer’s rounded 14 inches literally would give 355.6 mm and a 33.69 mm rear gap. [Olympus Pen FT lens table](https://35mm-compact.com/pdf/olympus-penft-en.pdf#page=28) · [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
@@ -76,6 +77,12 @@ Olympus specifies the Pen F bayonet, an 18 × 24 mm half-frame image on 35 mm fi
 - Six catalog glasses supply approximate dispersions at L2–L7. The glass table above gives each catalog-minus-patent difference in index and Abbe number. Neither L1 nor L8 has a sufficiently close catalog equivalent. The calculations retain all eight printed glass pairs.
 
 At infinity the effective focal length is 42.00 mm at f/1.20, the back focus from r14 is 27.315 mm and the iris radius is 11.49 mm. The calculated limiting half-field is 23.6°. The frame corner lies at 20.1°.
+
+2026-11-29 rim review:
+
+- r5: an opaque land now runs from the 11.53 mm clear radius to 14.70 mm. Figure 1 draws this flat step behind L3's concave face, ending at 0.91 of the doublet's edge before a short bevel. The land adds no clear aperture. Corner illumination stays at 33% at infinity (20.1°) and 39% at 0.35 m (18.7°). The dealer drawing bevels this corner without a step; the patent figure governs.
+- Scale: the drawn curvatures of r1, r3, r5, r6, r9 and r13 agree within about 4% with the front group's vertex spacing. That radial scale is about 5% coarser than the full vertex span, because the rear singlets are drawn axially stretched. On it Figure 1 draws L1 at 18.4 mm, L2–L3 at 16.4 mm, r5 and r6 at 11.6 and 11.2 mm, L4–L5, L6 and L7 at about 15.0 mm and L8 at 14.4 mm. Every adopted rim lies within 6% of these readings, so no other rim changed.
+- L4's front face ends in a drawn chamfer rather than a step, so it carries no land.
 
 ## Remaining Questions
 

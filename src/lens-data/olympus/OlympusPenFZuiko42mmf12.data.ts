@@ -6,9 +6,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * f = 100 and gives 99.927 units by paraxial trace. Scaling every radius and
  * axial interval by 0.420307 mm per unit gives the marketed 42 mm focal length.
  * Figure 1 supplies the clear radii, with small increases where the f/1.2
- * axial beam needs clearance. A mechanical section of the production lens
- * places the iris in the central air gap. Its assumed midpoint gives an
- * 11.49 mm stop radius.
+ * axial beam needs clearance. Behind L3's concave face Figure 1 draws a flat
+ * step; a land carries r5 from its 11.53 mm clear radius out to 14.7 mm,
+ * 0.91 of the doublet's edge as drawn. A mechanical section of the
+ * production lens places the iris in the central air gap. Its assumed
+ * midpoint gives an 11.49 mm stop radius.
  * The rear gap is the paraxial back focus at infinity. Its value at 0.35 m
  * is calculated by moving all eight elements together toward the object.
  */
@@ -182,6 +184,7 @@ const LENS_DATA = {
       R: 13.954180781,
       d: 6.3045997504,
       sd: 11.53,
+      rimExtensionSd: 14.7,
     },
     {
       label: "STO",
