@@ -37,8 +37,8 @@ The focal lengths are for each thick element by itself in air. A cemented pair s
 | L2      | 1.603001 / 65.42 | S-PHM53            |            −55.60 | Biconcave element providing most of G1’s negative power.                                  |
 | L3      | 1.860741 / 23.01 | J-SFH2             |           +125.58 | Dispersive positive meniscus completing G1.                                               |
 | L4      | 1.713000 / 53.93 | LAC8               |           +132.55 | Positive meniscus at the front of the focusing subgroup G2A.                              |
-| L5      | 1.805182 / 25.35 | N-SF6              |            −48.98 | Dispersive negative meniscus cemented to L6.                                              |
-| L6      | 1.617200 / 54.01 | K-SSK1             |            +39.73 | Biconvex member giving the focusing doublet its positive power.                           |
+| L5      | 1.805182 / 25.35 | J-SF6              |            −48.98 | Dispersive negative meniscus cemented to L6.                                              |
+| L6      | 1.617200 / 54.01 | BACED1             |            +39.73 | Biconvex member giving the focusing doublet its positive power.                           |
 | L7      | 1.748099 / 52.30 | E-LAKH1            |            +68.95 | Positive meniscus forming the rear subgroup G2B.                                          |
 | L8      | 1.796310 / 40.90 | Unmatched          |           +125.47 | Positive meniscus immediately behind the diaphragm.                                       |
 | L9      | 1.582670 / 46.42 | S-BAM3             |            −39.53 | Biconcave rear member giving the first doublet in G3 its negative power.                  |
@@ -53,7 +53,7 @@ Paragraph 0025 describes both doublets in G3 as negative. The prescription gives
 
 ## Glass Identification and Selection
 
-Table 1 gives refractive indices at the 587.6 nm d line and Abbe numbers. The largest differences between the catalog equivalents and the patent are about 0.0000032 in index and 0.13 in Abbe number. Several glasses share these values. Their dispersion curves approximate the patent glasses. The production suppliers and melts remain unknown, and L8 has no matching catalog glass.
+Table 1 gives refractive indices at the 587.6 nm d line and Abbe numbers. The largest differences between the catalog equivalents and the patent are about 0.0000032 in index and 0.13 in Abbe number. Several glasses share these values. Their dispersion curves approximate the patent glasses. Traced with them, the paraxial g-line image lies 0.08 mm beyond the d-line image at both zoom ends and the C-line image 0.04–0.07 mm beyond it, as in the spherical-aberration plots of Figures 2 and 3. The production suppliers and melts remain unknown, and L8 has no matching catalog glass.
 
 G2A combines a low-Abbe negative lens with a higher-Abbe positive lens. The patent credits this cemented pair with limiting the change in chromatic aberration as the group moves to focus. In G4, two positive elements of νd 82.52 flank the narrow air gap behind L12. Nikon explicitly identifies the thirteenth and fourteenth production elements as ED glass. Their positions support the same identification in Example 1. [Patent, ¶0020 and Table 1](https://patents.google.com/patent/JP2000221399A/en) · [Nikon Japan specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af-s_zoom_nikkor_ed_28-70mm_f28d_if/)
 

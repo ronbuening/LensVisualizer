@@ -124,7 +124,7 @@ const LENS_DATA = {
       nd: 1.805182,
       vd: 25.35,
       indexReference: "d",
-      glass: "N-SF6",
+      glass: "J-SF6",
       role: "Dispersive negative member of the focusing doublet.",
       focalLengthMm: -48.98,
       cemented: "C1"
@@ -137,7 +137,7 @@ const LENS_DATA = {
       nd: 1.6172,
       vd: 54.01,
       indexReference: "d",
-      glass: "K-SSK1",
+      glass: "BACED1",
       role: "Positive member of the focusing doublet.",
       focalLengthMm: 39.73,
       cemented: "C1"

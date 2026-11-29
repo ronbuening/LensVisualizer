@@ -52,8 +52,8 @@ Nikon’s repair manual, sheet F1, shows the wide and tele sections with 40.0 an
 | L2 | S-PHM53 | −0.09 | +0.02 |
 | L3, L15 | J-SFH2 | −0.96 | +0.07 |
 | L4 | LAC8 | −0.18 | +0.01 |
-| L5 | N-SF6 | −1.8 | +0.01 |
-| L6 | K-SSK1 | +2.6 | +0.06 |
+| L5 | J-SF6 | −2.0 | +0.10 |
+| L6 | BACED1 | +3.1 | −0.06 |
 | L7 | E-LAKH1 | −0.16 | 0.00 |
 | L9 | S-BAM3 | +3.2 | 0.00 |
 | L10 | J-BK7A | +0.01 | +0.03 |
@@ -69,6 +69,14 @@ At the three printed positions the model gives focal lengths of 28.904, 49.999 a
 - R4: a land from the 20.4 mm clear radius to 23.8 mm gives L2 the stepped rear edge drawn in Figure 1. Nikon’s section ends this face nearer 21.5 mm with a bevel. The patent figure is followed.
 - R16 and R17: lands to 13.0 and 13.25 mm give the two G3 doublets the square edges Figure 1 draws. Their clear radii stay at 11.93 and 11.94 mm, short of the 12.47 mm intersection of the printed surfaces.
 - No clear radius changed. The lands pass no light, so corner illumination at the 21.63 mm frame corner stays 49.3 %, 64.9 % and 56.1 % at 28.9, 50 and 68 mm, and no zoom position loses light. The field and the f/2.9 aperture are unchanged.
+
+2026-11-29 diagram review:
+
+- The drawn section at 28.9, 50 and 68 mm was compared with Figure 1 and Nikon’s repair-manual section. With the figure scaled from the 141.929 mm vertex span and checked against the 40.001 mm back focus, every clear radius agrees within about 1 % except L2’s rear face, which Figure 1 ends near 21.1 mm against 20.4 mm. That 3 % difference is within the reading error, so no clear radius changed. The four lands pass no light at any of the 23 positions or between them, and they stay where Figure 1 draws them.
+- L5 N-SF6 → J-SF6 and L6 K-SSK1 → BACED1. Schott and Sumita are unlikely suppliers for a 1999 Nikon design, and Hikari J-SF6 (Δnd −0.000002, Δνd +0.10) and Hoya BACED1 (Δnd +0.000003, Δνd −0.06) also match the printed pairs. With the former curves the paraxial g-line image lay 0.108 and 0.134 mm beyond the d-line image at 28.9 and 68 mm. Figures 2 and 3 plot about 0.082 mm at both ends, and the new curves give 0.081 and 0.080 mm. The C line moves from 0.039/0.062 to 0.043/0.068 mm against plotted values of about 0.045/0.063 mm.
+- L8 remains unmatched. The patent prints only its index and Abbe number, and the pair does not recur in Example 2. Hoya NBFD2 lies inside the site’s spectral-proxy tolerance (Δnd +0.00089, Δνd +0.24) but moves the g-line image 7–11 µm farther from Figures 2 and 3.
+- Element names and shapes, the cemented brackets C1–C4, the groups G1, G2A, G2B, G3 and G4, the stop between G2B and G3, the aspherical mark on the glass-molded first surface and the inferred ED tags on elements 13 and 14 agree with ¶¶0024–0026, Figure 1 and Nikon’s specifications. The focus control shows the infinity state alone.
+- The 23 zoom positions ascend from 28.9 to 68 mm. G2 advances 27.25 mm toward the object and G4 17.85 mm. G1 first moves 16.39 mm toward the film, reaching its closest point near 53.8 mm, and then returns 3.24 mm, as Table 1’s three positions require. G3 and the stop end 5.62 mm forward. The straight-line spacings with calculated back focus first carry them 2.33 mm toward the film between 28.9 and 36.5 mm and 0.03 mm just past 50 mm, and they carry G4 0.02 mm toward the film at 30.4 mm. Table 1 places G3 1.41 mm farther forward at 50 mm than at 28.9 mm and does not show these turns.
 
 ## Remaining Questions
 
