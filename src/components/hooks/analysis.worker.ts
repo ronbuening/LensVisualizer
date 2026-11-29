@@ -10,6 +10,7 @@ import { computeAnalysisFieldGeometryAtState } from "../../optics/fieldGeometry.
 import { prepareRuntimeState } from "../../optics/optics.js";
 import { createPerspectiveTraceContext } from "../../optics/perspective.js";
 import type { RuntimeLens } from "../../types/optics.js";
+import { computeAnalysisResult } from "./analysisTransport.js";
 import {
   analysisJobKey,
   type AnalysisComputeMessage,
@@ -25,7 +26,7 @@ import {
  */
 export function createAnalysisJobHandler(lens: RuntimeLens) {
   const contexts = new Map<string, AnalysisComputationContext>();
-  return ({ method, state }: Pick<AnalysisComputeMessage, "method" | "state">) => {
+  return <M extends AnalysisMethod>({ method, state }: { method: M; state: AnalysisComputeMessage["state"] }) => {
     const key = analysisJobKey(state);
     let context = contexts.get(key);
     if (!context) {
@@ -50,7 +51,7 @@ export function createAnalysisJobHandler(lens: RuntimeLens) {
     contexts.set(key, context);
     // Adjacent ticks share jobs without retaining a slider sweep's ray bundles.
     if (contexts.size > 2) contexts.delete(contexts.keys().next().value!);
-    return context[method]();
+    return computeAnalysisResult(context, method);
   };
 }
 

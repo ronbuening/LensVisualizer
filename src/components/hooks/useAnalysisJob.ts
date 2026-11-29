@@ -6,6 +6,7 @@ import {
   type AnalysisRequest,
 } from "../../optics/analysis.js";
 import { probe } from "../../utils/perfProbe.js";
+import { computeAnalysisResult } from "./analysisTransport.js";
 import {
   analysisJobKey,
   type AnalysisClient,
@@ -88,7 +89,7 @@ export function useAnalysisJob<M extends AnalysisMethod>(
   const local = useMemo(() => {
     if (source || !context) return undefined;
     const fallback = "preparedGeometry" in context ? createAnalysisComputationContext(context) : context;
-    return probe(method, () => fallback[method]()) as AnalysisResult<M>;
+    return probe(method, () => computeAnalysisResult(fallback, method));
   }, [source, context, method]);
   if (!client) return { data: local, pending: false };
   const previous = last?.section === section ? last : undefined;

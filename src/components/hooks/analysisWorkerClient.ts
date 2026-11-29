@@ -1,15 +1,12 @@
-/** Per-panel worker transport. Only the canonical prescription and physical controls cross threads. */
-import {
-  AnalysisSectionUnavailableError,
-  type AnalysisComputationContext,
-  type AnalysisSectionId,
-} from "../../optics/analysis.js";
+/** Pairs each panel's worker replies with the controls that requested them. */
+import { AnalysisSectionUnavailableError, type AnalysisSectionId } from "../../optics/analysis.js";
 import { canonicalLensFromRuntime } from "../../optics/buildLens.js";
 import type { PerspectiveTraceContext } from "../../optics/perspective.js";
 import type { RuntimeLens } from "../../types/optics.js";
+import type { AnalysisMethod, AnalysisResult } from "./analysisTransport.js";
 
-export type AnalysisMethod = Extract<keyof AnalysisComputationContext, `compute${string}`>;
-export type AnalysisResult<M extends AnalysisMethod> = ReturnType<AnalysisComputationContext[M]>;
+export type { AnalysisMethod, AnalysisResult } from "./analysisTransport.js";
+
 export interface AnalysisControls {
   focusT: number;
   zoomT: number;

@@ -3,7 +3,7 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { render } from "@testing-library/react";
+import { render, renderHook } from "@testing-library/react";
 import AnalysisDrawerContent from "../../../../../src/components/layout/lensDiagram/AnalysisDrawerContent.js";
 import { ANALYSIS_TABS } from "../../../../../src/components/layout/lensDiagram/analysisTabs.js";
 import { buildFixtureLens as buildLens } from "../../../optics/constructionFixtures.js";
@@ -21,7 +21,25 @@ import { buildCanonicalLens, canonicalLensFromRuntime } from "../../../../../src
 import { createAnalysisComputationContext } from "../../../../../src/optics/analysis.js";
 import { computeAnalysisFieldGeometryAtState } from "../../../../../src/optics/fieldGeometry.js";
 import { createAnalysisJobHandler } from "../../../../../src/components/hooks/analysis.worker.js";
-import { analysisJobState, type AnalysisMethod } from "../../../../../src/components/hooks/analysisWorkerClient.js";
+import { useAnalysisJob } from "../../../../../src/components/hooks/useAnalysisJob.js";
+import {
+  analysisJobState,
+  type AnalysisMethod,
+  type AnalysisResult,
+} from "../../../../../src/components/hooks/analysisWorkerClient.js";
+
+// Compare against the optical objects with only the audited fields removed.
+type Omissions = Record<string, string>;
+function withoutFields(value: unknown, omissions: Omissions, path = ""): unknown {
+  if (Array.isArray(value)) return value.map((item: unknown) => withoutFields(item, omissions, path));
+  if (value === null || typeof value !== "object") return value;
+  const skip = omissions[path]?.split(" ") ?? [];
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([key]) => !skip.includes(key))
+      .map(([key, child]) => [key, withoutFields(child, omissions, path ? `${path}.${key}` : key)]),
+  );
+}
 
 const EXPECTED_TAB_CONTENT = {
   summary: ["Current Perspective Pose", "First Order — Intrinsic / Lens-local"],
@@ -186,9 +204,172 @@ describe("analysis worker request reconstruction", () => {
     const summary = compute({ method: "computeOpticalSummary", state });
     expect(structuredClone(summary)).toEqual(context.computeOpticalSummary());
     expect(compute({ method: "computeOpticalSummary", state })).toBe(summary);
+    function checkReply<M extends AnalysisMethod>(
+      method: M,
+      omissions: Omissions,
+      unread: (data: AnalysisResult<M>) => unknown,
+    ) {
+      const expected = withoutFields(context[method](), omissions);
+      const reply = structuredClone(compute({ method, state }));
+      expect(reply).toEqual(expected);
+      const fallback = renderHook(() => useAnalysisJob(method, context));
+      expect(fallback.result.current).toStrictEqual({ data: expected, pending: false });
+      expect(unread(fallback.result.current.data!)).toBeUndefined();
+      fallback.unmount();
+    }
+    if (zoomT > 0) {
+      const gridTotals = "label usableFieldCount";
+      const blurDiagnostics =
+        "totalRays passedRays blockedRays points centroidSagittal centroidTangential rmsRadiusMm maxRadiusMm";
+      const pupilGeometry = "transmission spanSagittal spanTangential catEyeAspect";
+      const polarCoordinates = "pupilRadius pupilAzimuth";
+      const profileAverages = "centerDensity rimDensity";
+      const binMetrics = "radiusFraction energyFraction";
+      const fanMetrics =
+        "clippedSampleCount unaimedSampleCount blockedSampleCount centerIntercept minIntercept maxIntercept spanMm signedOuterDeltaMm lowerIntercept upperIntercept lowerRelativeIntercept upperRelativeIntercept";
+      checkReply(
+        "computeBokehPreviewPair",
+        {
+          infinity: gridTotals,
+          "infinity.fields": blurDiagnostics,
+          "infinity.fields.pupilFootprint": pupilGeometry,
+          "infinity.fields.pupilFootprint.samples": polarCoordinates,
+          "infinity.fields.radialProfile": profileAverages,
+          "infinity.fields.radialProfile.bins": binMetrics,
+          nearFocus: gridTotals,
+          "nearFocus.fields": blurDiagnostics,
+          "nearFocus.fields.pupilFootprint": pupilGeometry,
+          "nearFocus.fields.pupilFootprint.samples": polarCoordinates,
+          "nearFocus.fields.radialProfile": profileAverages,
+          "nearFocus.fields.radialProfile.bins": binMetrics,
+        },
+        // @ts-expect-error The drawer cannot access this optical diagnostic.
+        (data) => data.infinity!.fields[0].points,
+      );
+      checkReply(
+        "computeComaAnalysis",
+        {
+          meridionalComa: fanMetrics,
+          "meridionalComa.samples": "launchHeight unaimedReason",
+          sagittalComa: fanMetrics,
+          "sagittalComa.samples": "launchX unaimedReason",
+          pointCloudPreview: "fieldFractions sharedTangentialHalfRangeMm sharedSagittalHalfRangeMm",
+          "pointCloudPreview.fields":
+            "sampleCount validSampleCount clippedSampleCount unaimedSampleCount blockedSampleCount chiefIntercept tangentialSpanMm sagittalSpanMm centroidOffsetMm centroidOffsetUm",
+          "pointCloudPreview.fields.points": "sourceSampleIndex",
+        },
+        // @ts-expect-error The drawer cannot access this optical diagnostic.
+        (data) => data.pointCloudPreview!.fields[0].points[0].sourceSampleIndex,
+      );
+    }
     if (moved) {
-      const field = compute({ method: "computePerspectiveFieldAberrations", state });
-      expect(structuredClone(field)).toEqual(context.computePerspectiveFieldAberrations());
+      const offVertical = "uMm normalMm magnitudeMm";
+      const summaryField =
+        "requestedSensorUv status sceneDirectionCamera zeroPoseIdeal poseIdeal actual compositionDisplacement totalDisplacement fieldSample";
+      const directionalFan = "axis sampleCount usableSampleCount rays";
+      const focusMetrics = "usedRayCount usedWeight centroidUMm centroidVMm rmsMm maxRadiusMm";
+      const pupilFit =
+        "centerLens axialPlaneZMm semiDiameterMm rmsRadiusMm usedRayCount usedWeight centerCamera axialShiftFromIntrinsicMm displacementFromSensorCenter";
+      checkReply(
+        "computePerspectiveChromaticAnalysis",
+        {
+          "": "contextCacheKey stopSemiDiameterMm pupilSemiDiameterMm pupilFractions",
+          samples:
+            "sensorPoint sceneDirectionCamera referenceChannel referenceSensorPoint validChannelCount transverseUSpanMm transverseVSpanMm referenceLock",
+          "samples.channels": "fieldSample",
+          "samples.channels.rayFan": "sagittalSpanMm tangentialSpanMm",
+          "samples.channels.rayFan.samples":
+            "sensorPoint sensorUMm sensorVMm sagittalOffsetMm mechanicalWeight photometricWeight transmission trace",
+          "samples.channels.transverseToReference": "normalMm magnitudeMm",
+          "samples.channels.sensorRelativeFocus":
+            "normalOffsetMm usedRayCount usedWeight centroidUMm centroidVMm rmsMm maxRadiusMm",
+        },
+        // @ts-expect-error The drawer cannot access this optical diagnostic.
+        (data) => data.samples[0].channels[0].fieldSample,
+      );
+      checkReply(
+        "computePerspectiveDistortionAnalysis",
+        {
+          "": "contextCacheKey",
+          vertical: "sceneDirectionCamera zeroPoseIdeal poseIdeal actual totalDisplacement fieldSample",
+          "vertical.requestedSensorUv": "u",
+          "vertical.compositionDisplacement": offVertical,
+          "vertical.opticalResidual": offVertical,
+          grid: "vCoordinates",
+          "grid.rows": "sceneDirectionCamera compositionDisplacement opticalResidual totalDisplacement fieldSample",
+          summary: "composition total",
+          "summary.top": summaryField,
+          "summary.top.opticalResidual": offVertical,
+          "summary.bottom": summaryField,
+          "summary.bottom.opticalResidual": offVertical,
+          "summary.opticalResidual": "usableCount",
+        },
+        // @ts-expect-error The drawer cannot access this optical diagnostic.
+        (data) => data.grid.rows[0][0].fieldSample,
+      );
+      checkReply(
+        "computePerspectiveFieldAberrations",
+        {
+          "": "contextCacheKey pupilSemiDiameterMm",
+          fieldCurvature: "contextCacheKey",
+          "fieldCurvature.samples": "sensorPoint fieldAngleDeg fieldSample",
+          "fieldCurvature.samples.tangential": directionalFan,
+          "fieldCurvature.samples.tangential.bestFocus": focusMetrics,
+          "fieldCurvature.samples.sagittal": directionalFan,
+          "fieldCurvature.samples.sagittal.bestFocus": focusMetrics,
+          coma: "contextCacheKey",
+          "coma.samples": "sensorPoint chiefSensorPoint fieldSample",
+          "coma.samples.rays": "sensorPoint transmission",
+        },
+        // @ts-expect-error The drawer cannot access this optical diagnostic.
+        (data) => data.fieldCurvature.samples[0].tangential.rays,
+      );
+      checkReply(
+        "computePerspectiveFocusAnalysis",
+        {
+          "": "contextCacheKey stopSemiDiameterMm pupilSemiDiameterMm pupilPoints",
+          samples: "sensorPoint rays fieldSample",
+          "samples.sensorBlur":
+            "normalOffsetMm usedRayCount usedWeight centroidUMm centroidVMm maxRadiusMm spanUMm spanVMm",
+          "samples.bestFocus": focusMetrics,
+          "samples.bokeh":
+            "totalRays passedRays rmsRadiusMm maxRadiusMm transmittedWeight pupilFootprint radialProfile centerToRimRatio",
+          "samples.bokeh.points": "pupilRadius pupilAzimuth",
+        },
+        // @ts-expect-error The drawer cannot access this optical diagnostic.
+        (data) => data.samples[0].rays,
+      );
+      checkReply(
+        "computePerspectivePupilAnalysis",
+        {
+          "": "contextCacheKey",
+          intrinsic: "stopSemiDiameterMm yRatio b",
+          "intrinsic.entrance": "centerLens posedCenterCamera",
+          "intrinsic.exit": "centerLens posedCenterCamera",
+          samples: "fieldSample",
+          "samples.entrance": pupilFit,
+          "samples.entrance.displacementFromPosedIntrinsic": offVertical,
+          "samples.exit": pupilFit,
+          "samples.exit.displacementFromPosedIntrinsic": offVertical,
+        },
+        // @ts-expect-error The drawer cannot access this optical diagnostic.
+        (data) => data.samples[0].fieldSample,
+      );
+      checkReply(
+        "computePerspectiveVignettingAnalysis",
+        {
+          "": "contextCacheKey stopSemiDiameterMm pupilSemiDiameterMm pupilPoints",
+          zeroMovementCenterReference: "cacheKey status",
+          "zeroMovementCenterReference.throughput":
+            "sampleCount usableCount unaimedCount totalWeight usableWeight absoluteGeometricTransmission absoluteGeometricFactor absoluteTransmittedGeometricFactor",
+          samples: "geometricFactorNormalizedToZeroCenter fieldSample",
+          "samples.throughput":
+            "sampleCount usableCount unaimedCount totalWeight usableWeight absoluteGeometricFactor absoluteTransmittedGeometricFactor",
+          "samples.activeToZeroRatio": "geometricTransmission transmittedFlux geometricFactor",
+        },
+        // @ts-expect-error The drawer cannot access this optical diagnostic.
+        (data) => data.samples[0].fieldSample,
+      );
       expect(() => compute({ method: "computeDistortionCurve", state })).toThrow(
         "suppressed while tilt or shift is active",
       );
