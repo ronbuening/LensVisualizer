@@ -65,7 +65,7 @@ nd 1.84666, νd 23.78, dense-flint class 847238, f = +26.88 mm. L4 completes the
 
 ### L5 · Biconvex aspherical element
 
-nd 1.60602, νd 57.44, Hoya BACD2 comparison glass, f = +17.50 mm. Its aspherical front surface receives light from the stop and begins the positive second group.
+nd 1.60602, νd 57.44, no catalog equivalent, f = +17.50 mm. Its aspherical front surface receives light from the stop and begins the positive second group.
 
 ### L6–L7 · Camera doublet
 
@@ -84,7 +84,7 @@ nd 1.48749, νd 70.45, FC5-class glass, f = +24.49 mm. This biconvex singlet for
 
 Suzuki gives d-line and g-line indices and Abbe numbers for all six converter glasses. The catalog equivalents reproduce the d-line indices within 0.000004 and the Abbe numbers within 0.007. Hoya FCD1 matches E2 and E3 at the printed precision in nd and νd. Its g-line index is about 0.000002 above the printed 1.50451. Suzuki calls for low-dispersion glass of νd 80 or more with anomalous dispersion in the positive lenses of GF, and Table 1 gives a relative partial dispersion of 1.232 for both E2 and E3. Nikon names two ED elements. The production glass suppliers and melts are unknown. [Converter patent, column 8, Table 1 and equation (b)](https://patents.google.com/patent/US6563644B2/en) · [Nikon, Tale 24](https://imaging.nikon.com/imaging/information/story/0024/)
 
-The camera patent supplies nd and νd. The named camera glasses indicate catalog equivalents or families. BACD2 differs from L5 by about +0.00136 in nd and −0.73 in νd. The model keeps L5’s printed d-line index and estimates its wavelength dependence from BACD2; the printed Abbe number remains in the prescription. [Camera patent, Table 1](https://patents.google.com/patent/JP2003177313A/en)
+The camera patent supplies nd and νd. The named camera glasses indicate catalog equivalents or families. No catalog glass lies within the site’s spectral-proxy tolerance of L5’s 1.60602 / 57.44; the nearest, Hoya BACD2, differs by +0.00136 in nd and −0.73 in νd. L5’s dispersion is therefore estimated from its printed index and Abbe number. That estimate reproduces, within 0.0001, the g-line index of 1.61910 that Suzuki’s converter patent prints for the same glass. [Camera patent, Table 1](https://patents.google.com/patent/JP2003177313A/en)
 
 ## Focus Mechanism
 

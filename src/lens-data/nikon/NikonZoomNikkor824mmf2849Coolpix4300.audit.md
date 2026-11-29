@@ -25,3 +25,9 @@ The source/analysis notes retain static-focus, rounded-prescription and pupil-co
 ### Diagram and travel review
 
 The local wide/tele diagrams retain Example 1’s published effective radii and Fig. 1’s group ordering. Element diagram labels now explicitly use the patent’s L1–L9 identifiers rather than generic ordinal numbers. G2 moves objectward relative to fixed G3 as d8 decreases and d16 increases; G1’s smaller imageward shift follows their combined change. Focus remains disabled without numerical G3 focus rows. The L6/L7 cemented pair, aspheric surface 10A, and nine compatible glass curves are retained.
+
+## 2026-11-29
+
+### Glass
+
+L5: HOYA BACD2 → Unmatched (nd 1.60602 / νd 57.44). BACD2's Abbe number is 0.72 below the printed value, outside the site's spectral-proxy tolerance of 0.25. Nikon's TC-E3ED patent, US 6,563,644 B2 (Table 1, surface 28), uses the same 1.60602 / 57.44 glass and prints its g-line index as 1.61910. The printed pair gives 1.61915 and BACD2 1.61936. Visible catalog coverage is now 8/9. The combined TC-E3ED page carries the same change.
