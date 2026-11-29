@@ -5,7 +5,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * f = 100. Multiplying every length by 0.2 gives the 20 mm design. Table II
  * gives its Seidel coefficients. The printed back focus corresponds to 26.46 mm.
  * Figure 1 supplies the clear radii except at r7 and r11, where the axial beam
- * requires more of the drawn glass edge. The undrawn iris sits halfway through
+ * requires more of the drawn glass edge. Its vertical lands behind r2 and r5
+ * reach 8.9 and 5.6 mm. The undrawn iris sits halfway through
  * d7 in the model, with its radius calculated for f/3.5. The model calculates
  * the rear air gap at infinity and for unit focus at 0.2 m from the film plane.
  */
@@ -145,6 +146,7 @@ const LENS_DATA = {
       R: 11.1148,
       d: 4.6,
       sd: 8.15,
+      rimExtensionSd: 8.9,
     },
     {
       label: "3",
@@ -165,6 +167,7 @@ const LENS_DATA = {
       R: 10.4892,
       d: 5.66,
       sd: 5,
+      rimExtensionSd: 5.6,
     },
     {
       label: "6",

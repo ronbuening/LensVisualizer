@@ -43,7 +43,7 @@ The lens focuses manually to 20 cm. Olympus describes its distance scale as came
 
 ## Aperture and Field
 
-Figure 1 omits the iris. Placing it halfway between L4 and L5 preserves the 1.032 mm air space. At that position, f/3.5 gives a 4.17 mm paraxial iris radius. The clear radii follow the drawn optical edges, with two allowances inside the drawn glass for the wide-open axial beam. The clear radii are 4.30 mm at r7 and 3.60 mm at r11.
+Figure 1 omits the iris. Placing it halfway between L4 and L5 preserves the 1.032 mm air space. At that position, f/3.5 gives a 4.17 mm paraxial iris radius. The clear radii follow the drawn optical edges, with two allowances inside the drawn glass for the wide-open axial beam. The clear radii are 4.30 mm at r7 and 3.60 mm at r11. As in Figure 1, flat lands continue the rear rims of L1 and L3 from 8.15 to 8.9 mm and from 5.0 to 5.6 mm.
 
 At infinity the chief ray reaches the 15.00 mm frame corner at a half-angle of 37.4°. The assumed iris and rims transmit about 26.5% of the axial pupil area there at full aperture.
 

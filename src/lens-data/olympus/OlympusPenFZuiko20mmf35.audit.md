@@ -25,7 +25,7 @@ The 15.00 mm corner chief ray clears every surface at infinity. The glass edges 
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** The first-to-last vertex span of 32.468 mm sets the scale for Figure 1. In order from r1 through r13, the adopted radii in millimetres are 10.67, 8.15, 7.90, 7.90, 5.00, 4.42, 4.30, 4.50, 4.13, 4.07, 3.60, 5.71 and 5.73. At r5 the optical face ends near 5.0 mm and the bevel continues to about 5.6 mm. At r7 and r11 the values include allowances beyond the inner ends of the drawn bevels, at 3.70 and 3.50 mm respectively. Both allowances keep the full on-axis beam within the glass outlines.
+- **Clear radii.** The first-to-last vertex span of 32.468 mm sets the scale for Figure 1. In order from r1 through r13, the adopted radii in millimetres are 10.67, 8.15, 7.90, 7.90, 5.00, 4.42, 4.30, 4.50, 4.13, 4.07, 3.60, 5.71 and 5.73. The drawn arcs of r1, r2, r5 and r13 agree with this scale across the axis to within about 3%. Behind r2 and r5 Figure 1 draws flat lands from the ends of the optical faces at 8.15 and 5.0 mm out to 8.9 and 5.6 mm, and the model draws them there. At r7 and r11 the values include allowances beyond the inner ends of the drawn bevels, at 3.70 and 3.50 mm respectively. Both allowances keep the full on-axis beam within the glass outlines.
 - **Iris.** Figure 1 shows no diaphragm. The model places it 0.516 mm behind r7 and 0.516 mm ahead of r8. For the resulting entrance pupil, the paraxial iris radius is 4.174 mm at f/3.5.
 - **Focus.** The infinity film plane lies at paraxial focus. Holding the internal spacings fixed and placing the object 200 mm from the film gives 29.286 mm from r13 to film, 2.827 mm of forward travel and a magnification of −0.1413. The calculated image lies within 0.00002 mm of the film plane at both endpoints.
 - **Glass.** Table I gives the d-line index and Abbe number for each element. The catalog glasses listed under Corrections supply estimates of dispersion at other wavelengths.
@@ -44,6 +44,12 @@ Olympus Optical made the G.Zuiko Auto-W 20 mm f/3.5 for the Pen F bayonet on its
 - The tabulated catalog values of nd and νd match Table I exactly for Sumita K-BK7 at L1 and L5 and Hikari J-KF6 at L3. The differences (catalog minus patent, Δnd and Δνd) are −0.00002 and −0.03 for CDGM H-BaF8 at L2, −0.000004 and +0.075 for Ohara S-BAL42 at L4, and 0 and +0.02 for Hoya E-FD10 at L6. The printed glass values are preserved for all seven elements.
 
 At infinity the model gives 20.002 mm effective focal length, f/3.50, 26.459 mm back focus from r13 and a 4.174 mm iris radius. The default diagram half-field is 34.7°.
+
+2026-11-29 rim review:
+
+- r2: a flat land now continues L1's rear rim from 8.15 to 8.9 mm. Figure 1 draws this vertical stroke between the end of the r2 curve and the bevel, at 9.0 mm above the axis and 8.9 mm below it. The Olympus drawing gives L1 a square rear corner and a wider land, from about 9.3 to 10.6 mm; the patent figure is followed.
+- r5: a flat land now continues L3's rear rim from 5.0 to 5.6 mm. Figure 1 draws it at 5.6 mm on both sides of the axis, and the Olympus drawing ends L3's bevel at about 5.3 to 5.6 mm.
+- All 13 clear radii were measured again from Figure 1. The eleven read directly from it agree within 3%, and r7 and r11 keep their allowances for the f/3.5 beam; none changed. The lands block no rays, so corner illumination stays 26.5% at infinity, and the 0.2 m state is unchanged.
 
 ## Remaining Questions
 
