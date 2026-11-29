@@ -185,11 +185,6 @@ PR 3 moves the MTF lattice onto the same launch, both tabs build an aimed field 
   the settled vignetting curve on the XC 13-33 and RF 14 is measured back to back against the current branch.
 - **Out of scope** — a coarser lattice, fewer fields, or a different pupil convention.
 
-### P11. Interactive latency measurement
-
-- [ ] Add a browser drag/settle benchmark only if interactive feel regresses; Node timings do not cover that latency.
-  Keep it report-only and retain identical ray/sampling workloads.
-
 ### B2. Bundle & load follow-ups
 
 Baseline after B1 (gzip, measured 2026-07-07): every page ships ~87 KB (entry + react + router +

@@ -7,20 +7,19 @@
  */
 
 import { useMemo } from "react";
-import { createAnalysisRequest, createAnalysisComputationContext } from "../../../optics/analysis.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
+import { createAnalysisRequest } from "../../../optics/analysis.js";
 import type {
-  AnalysisRequest,
   RelativeIlluminationUnavailableReason,
   VignettingCurveUnavailableReason,
   VignettingFieldUnavailableReason,
 } from "../../../optics/analysis.js";
 import HelpTooltipButton from "../../controls/HelpTooltipButton.js";
-import { probe } from "../../../utils/perfProbe.js";
 import VignettingChart from "./VignettingChart.js";
-import { AnalysisMetricRow } from "./analysisUi.js";
+import { AnalysisPending, AnalysisMetricRow } from "./analysisUi.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
-import type { AnalysisComputationContext } from "../../../optics/analysis.js";
+import type { AnalysisComputationContext, AnalysisRequest } from "../../../optics/analysis.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
@@ -53,7 +52,7 @@ export default function VignettingTab({
   analysisContext,
 }: VignettingTabProps) {
   const preparedState = usePreparedAnalysisState({ L, focusT, zoomT, aberrationT, preparedState: preparedStateProp });
-  const perspectiveRequest = analysisContext?.request;
+  const perspectiveRequest = useTabAnalysisRequest(analysisContext);
   if (perspectiveRequest?.pose?.active) {
     return <MovedVignettingContent request={perspectiveRequest} t={t} />;
   }
@@ -70,10 +69,8 @@ export default function VignettingTab({
 }
 
 function MovedVignettingContent({ request, t }: { request: AnalysisRequest; t: Theme }) {
-  const analysis = useMemo(
-    () => createAnalysisComputationContext(request).computePerspectiveVignettingAnalysis(),
-    [request],
-  );
+  const { data: analysis } = useAnalysisJob("computePerspectiveVignettingAnalysis", request);
+  if (analysis === undefined) return <AnalysisPending t={t} />;
   return <PerspectiveVignettingView analysis={analysis} t={t} />;
 }
 
@@ -94,9 +91,10 @@ function CenteredVignettingContent({
   preparedState,
   analysisContext,
 }: CenteredVignettingContentProps) {
+  const sharedRequest = useTabAnalysisRequest(analysisContext);
   const request = useMemo(
     () =>
-      analysisContext?.request ??
+      sharedRequest ??
       createAnalysisRequest({
         preparedState,
         dynamicEFL: 0,
@@ -104,10 +102,10 @@ function CenteredVignettingContent({
         currentPhysStopSD,
         fieldGeometry,
       }),
-    [analysisContext, preparedState, currentEPSD, currentPhysStopSD, fieldGeometry],
+    [sharedRequest, preparedState, currentEPSD, currentPhysStopSD, fieldGeometry],
   );
-  const context = useMemo(() => createAnalysisComputationContext(request), [request]);
-  const curve = useMemo(() => probe("computeVignettingCurve", () => context.computeVignettingCurve()), [context]);
+  const { data: curve } = useAnalysisJob("computeVignettingCurve", request);
+  if (!curve) return <AnalysisPending t={t} />;
 
   if (!curve.available || curve.samples.length < 2) {
     return (

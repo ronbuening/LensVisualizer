@@ -23,7 +23,9 @@ overlay state.
 
 `LensViewer` provides:
 
-- `LensStateContext` - state, active theme, and layout breakpoint information.
+- `LensStateContext` - slider-independent viewer state, active theme, and layout breakpoint information.
+- `SliderStateContext` - single-view slider values, read through `useSliderCtx`, so a slider tick re-renders the
+  diagram panel and not the page chrome.
 - `LensDispatchContext` - stable dispatch reference.
 - `PanelStateContext` - `state.panels` directly. The reducer keeps this object stable across slider dispatches.
 
@@ -47,15 +49,19 @@ Key responsibilities:
   for the prescription actually shown; a converter the lens cannot take is never passed down.
 - Wires computation hooks for layout, density-controlled rays, chromatic spread, overlays, and slider feedback.
 - Builds one `PerspectiveTraceContext` for supported perspective-control lenses from the camera-anchored layout,
-  clamped movement, fixed sensor, and authored tilt pivot. The same context drives the diagram rays and analysis drawer
-  so a shift- or tilt-only change invalidates both together.
+  clamped movement, fixed sensor, and authored tilt pivot. The diagram rays use that context; the analysis
+  worker rebuilds an equivalent one from the same anchoring, movement, sensor, and pivot, so a shift- or tilt-only
+  change invalidates both together.
 - Keeps centered perspective-control lenses at the ordinary lens scale. Active movement expands the coordinate bounds
   only for the currently posed glass envelope, reducing scale as needed to prevent clipping without reserving every
   authored movement extreme while the lens is centered.
 - Supports folded mirror runtime lenses by consuming `L.imagePlane`, `L.isFoldedOptics`, generalized ray endpoints, and
   obstruction-aware ray sampling instead of assuming the final surface's right-hand BFD is the only imaging plane.
-- Passes memoized field geometry into analysis drawer tabs.
-- Tracks slider interaction so heavy analysis can defer/freeze inputs while the user drags.
+- Creates one `AnalysisWorkerClient` per built lens and passes it to the analysis drawer and to the ray hooks, which
+  use it for the diagram's longitudinal-colour readout. Analysis field geometry is
+  solved in the worker (or in the drawer's fallback path), never on the diagram tick.
+- Owns `useInteractionSignal`, hands its handlers straight to the sliders, and ORs in the shared comparison bar's flag.
+  The result clamps heavy-lens ray density and tells the drawer and the colour readout a drag is in progress.
 - Surfaces build, shape, ray, and render errors through the panel error tiers.
 
 ## Computation Hooks
@@ -65,10 +71,11 @@ Hooks live in `src/components/hooks/`. The ones with non-obvious contracts:
 | Hook | Behavior |
 | --- | --- |
 | `useLensComputation.ts` | Lens building/reuse, camera-anchored layout, rigid lens pose, element shapes, aperture, current-state field geometry, and the shared fixed-sensor `PerspectiveTraceContext`. It imports stable optics modules directly; there is no old-vs-new selector. Stabilizes `zPos` by element-wise comparison. With `snapToPublishedStations` it first resolves the requested sliders to the nearest published station (wide open, aberration control neutral) and returns the resolved `focusT` / `zoomT` / `aberrationT` / `stopdownT`; `LensDiagramPanel` renders everything with those. |
-| `useRayTracing.ts` | Orchestrates on-axis, off-axis, and chromatic ray hooks, applies ray density, and reports the first ray error. With active PC movement, its children trace through the physically posed lens and project the exiting rays onto the fixed sensor. Folded systems receive generalized trace results terminating on `L.imagePlane`; missed surfaces stop tracing while preserving preceding display hits. |
+| `useRayTracing.ts` | Traces enabled fans at the selected density, computes the Tracks Focus correction for centered fans that use it, and reports the first error from a traced fan. A fan that is not drawn is not traced. With active PC movement, its children trace through the physically posed lens and project the exiting rays onto the fixed sensor. Folded systems receive generalized trace results terminating on `L.imagePlane`; missed surfaces stop tracing while preserving preceding display hits. |
 | `useOnAxisRays.ts` | Density-derived on-axis ray fan segments, solving through the moved stop when PC movement is active and using obstruction-aware sampling for folded mirror systems. |
 | `useOffAxisRays.ts` / `offAxisRayUtils.ts` | Density-derived visible off-axis rays using camera-space scene directions, state-aware field geometry, and folded image-plane termination; the utils share tracing geometry and optional edge-projection endpoints with the chromatic fans. |
 | `useChromaticRays.ts` | Density-derived axial and off-axis chromatic R/G/B tracing plus axial LoCA and off-axis fan spread. Active PC movement solves and traces each channel through the moved stop rather than reusing a centered or green chief ray. |
+| `analysis.worker.ts` / `analysisWorkerClient.ts` / `useAnalysisJob.ts` / `analysisTransport.ts` | Per-panel analysis worker. The client sends the canonical lens once and slider state per job; the worker rebuilds the lens, runs the zero-argument `AnalysisComputationContext` accessors for the newest state in one batch (plus the diagram's `computeDiagramLocaSpread` job, which has its own key), and replies with typed projections that carry only the fields views read. `useAnalysisJob(method, context)` returns `{ data, pending }` and applies the same projection on the synchronous fallback path. |
 | `useOverlayState.ts` | Aspheric-compare modal state with lens-key reset (`asphCompareElementId`, `openAsphCompare(eid)`, `closeAsphCompare`). Abbe/glass-map, chromatic, Petzval, bokeh, and analysis-drawer state are reducer-backed so they can be encoded in shareable URLs. |
 | `useViewBoxZoom.ts` | SVG viewBox zoom/pan with wheel, drag, pinch, and keyboard support. |
 
@@ -79,7 +86,7 @@ Hooks live in `src/components/hooks/`. The ones with non-obvious contracts:
 | `LensDiagramLoadedState.tsx` | Loaded panel composition after build/layout succeeds. |
 | `LensDiagramErrorState.tsx` | Build/shape/ray error presentation. |
 | `DiagramViewport.tsx` | SVG viewport wrapper with chromatic/Petzval/group-movement overlay gating, zoom/pan toggle, and keyboard shortcut handling. |
-| `AnalysisDrawerContent.tsx` | Prepares/defer-freezes slider-derived analysis inputs and the perspective trace context, owns global notices, and delegates tab rendering through `analysisTabRenderers.tsx`. Active movement routes ray-based sections to fixed-sensor adapters, labels intrinsic-only results, and suppresses any unsupported section instead of showing centered-lens output. Folded systems likewise gate tabs that still assume sequential front-to-rear paraxial math. |
+| `AnalysisDrawerContent.tsx` | Supplies live worker jobs (`AnalysisJobContext`) keyed to the current slider state, owns global notices, and delegates tab rendering through `analysisTabRenderers.tsx`. A tab keeps its last result, marked `aria-busy`, until the reply for the live state arrives. Without a worker the drawer computes on the main thread and holds its snapshot while a slider moves. MTF stays on its own worker. Active movement routes ray-based sections to fixed-sensor adapters, labels intrinsic-only results, and suppresses any unsupported section instead of showing centered-lens output. Folded systems likewise gate tabs that still assume sequential front-to-rear paraxial math. |
 
 ## SVG Diagram Components
 

@@ -1,9 +1,13 @@
 // @vitest-environment jsdom
 import { constructionFixtureData } from "../../optics/constructionFixtures.js";
 
-import { describe, it, expect, vi } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { renderHook } from "@testing-library/react";
 import useLensComputation from "../../../../src/components/hooks/useLensComputation.js";
+import * as analysis from "../../../../src/optics/analysis.js";
+import * as field from "../../../../src/optics/fieldGeometry.js";
+import * as optics from "../../../../src/optics/optics.js";
+import { computeCardinalElementsWithLayout } from "../../../../src/optics/first-order/cardinals.js";
 import { fNumberRuleStopSemiDiameter, wideOpenStopAtZoom } from "../../../../src/optics/state/apertureStop.js";
 import { prepareRuntimeState } from "../../../../src/optics/state/runtimeAdapters.js";
 import { imageSpaceFNumber } from "../../../../src/optics/first-order/fNumber.js";
@@ -19,6 +23,8 @@ describe("useLensComputation", () => {
   const baseLensKey = "sonnar-50f15";
   const focusLensKey = "sony-fe-14mm-f18-gm";
   const perspectiveLensKey = "canon-tse-50f28l-macro";
+
+  afterEach(() => vi.restoreAllMocks());
 
   it("returns a valid RuntimeLens and geometry for a known lens key", () => {
     const { result } = renderHook(() =>
@@ -42,27 +48,26 @@ describe("useLensComputation", () => {
     expect(r.CX).toBeGreaterThan(0);
     expect(r.IX).toBeGreaterThan(0);
     expect(r.effectiveSC).toBeGreaterThan(0);
-    expect(r.fieldGeometry?.halfFieldDeg).toBeGreaterThan(0);
   });
 
-  it("renders through the stable optics imports without changing hook props", () => {
-    const { result } = renderHook(() =>
-      useLensComputation({
-        lensKey: baseLensKey,
-        focusT: 0,
-        zoomT: 0,
-        stopdownT: 0,
-        scaleRatio: null,
-        panelId: "test",
-      }),
-    );
-
-    expect(result.current.L).toBeDefined();
-    expect(result.current.buildError).toBeUndefined();
-    expect(result.current.zPos.length).toBe(result.current.L!.N);
-    expect(result.current.shapes.length).toBeGreaterThan(0);
-    expect(result.current.fieldGeometry?.halfFieldDeg).toBeGreaterThan(0);
-  });
+  it.each(["nikkor-z-70-200f28", "reference-spherical-primary-mirror"])(
+    "preserves both pupil sizes without solving the analysis field for %s",
+    (lensKey) => {
+      const solve = vi.spyOn(field, "computeAnalysisFieldGeometryAtState");
+      const { result, rerender } = renderHook(
+        ({ focusT, zoomT }) =>
+          useLensComputation({ lensKey, focusT, zoomT, stopdownT: 0.5, scaleRatio: null, panelId: "test" }),
+        { initialProps: { focusT: 0, zoomT: 0 } },
+      );
+      rerender({ focusT: 0.75, zoomT: 0.5 });
+      expect(solve).not.toHaveBeenCalled();
+      const { L, focusT, zoomT, aberrationT, baseEPSD, currentEPSD, currentPhysStopSD } = result.current;
+      const geometry = field.computeAnalysisFieldGeometryAtState(focusT, zoomT, L!, aberrationT);
+      const pupil = (stop: number) => field.entrancePupilAtState(stop, focusT, zoomT, L!, geometry, aberrationT).epSD;
+      expect(baseEPSD).toBe(pupil(wideOpenStopAtZoom(zoomT, L!)));
+      expect(currentEPSD).toBe(pupil(currentPhysStopSD));
+    },
+  );
 
   it("uses a supplied runtime lens instead of rebuilding from the catalog", () => {
     const runtimeLens = buildLens(LENS_CATALOG[baseLensKey]);
@@ -165,6 +170,7 @@ describe("useLensComputation", () => {
     const { result } = renderHook(() =>
       useLensComputation({
         lensKey: "reference-newtonian-side-focus",
+        showCardinalElements: true,
         focusT: 0,
         zoomT: 0,
         stopdownT: 0,
@@ -178,18 +184,30 @@ describe("useLensComputation", () => {
   });
 
   it("computes cardinal elements for axial folded mirror fixtures", () => {
-    const { result } = renderHook(() =>
-      useLensComputation({
-        lensKey: "reference-spherical-primary-mirror",
-        focusT: 0,
-        zoomT: 0,
-        stopdownT: 0,
-        scaleRatio: null,
-        panelId: "test",
-      }),
+    const solve = vi.spyOn(analysis, "computeCardinalElements");
+    const { result, rerender } = renderHook(
+      (showCardinalElements: boolean) =>
+        useLensComputation({
+          lensKey: "reference-spherical-primary-mirror",
+          showCardinalElements,
+          focusT: 0,
+          zoomT: 0,
+          stopdownT: 0,
+          scaleRatio: null,
+          panelId: "test",
+        }),
+      { initialProps: false },
     );
 
+    expect(result.current.cardinalElements).toBeNull();
+    expect(solve).not.toHaveBeenCalled();
+    rerender(true);
+    expect(solve).toHaveBeenCalledTimes(1);
     expect(result.current.L?.isFoldedOptics).toBe(true);
+    const { L, zPos, IMG_MM } = result.current;
+    expect(result.current.cardinalElements).toEqual(
+      computeCardinalElementsWithLayout(prepareRuntimeState(L!, 0, 0), zPos, IMG_MM),
+    );
     expect(result.current.cardinalElements).not.toBeNull();
     expect(result.current.cardinalElements?.points.rearFocal.z).toBeCloseTo(result.current.L!.imagePlane.z, 8);
   });
@@ -321,23 +339,30 @@ describe("useLensComputation", () => {
     expect(result.current.dynamicEFL).toBeGreaterThan(0);
   });
 
-  it("computes the paraxial working f-number", () => {
-    const { result } = renderHook(() =>
-      useLensComputation({
-        lensKey: baseLensKey,
-        focusT: 0,
-        zoomT: 0,
-        stopdownT: 0,
-        scaleRatio: null,
-        panelId: "test",
-      }),
+  it("computes the paraxial working f-number only for its readout", () => {
+    const solve = vi.spyOn(optics, "paraxialWorkingFNumberForRuntimeLens");
+    const { result, rerender } = renderHook(
+      (showWorkingFNumber: boolean) =>
+        useLensComputation({
+          lensKey: baseLensKey,
+          showWorkingFNumber,
+          focusT: 0,
+          zoomT: 0,
+          stopdownT: 0,
+          scaleRatio: null,
+          panelId: "test",
+        }),
+      { initialProps: false },
     );
+    expect(solve).not.toHaveBeenCalled();
+    rerender(true);
+    expect(solve).toHaveBeenCalledExactlyOnceWith(result.current.currentPhysStopSD, 0, 0, result.current.L, 0);
     const working = result.current.paraxialWorkingFNum;
+    expect(working).toBe(solve.mock.results[0].value);
     if (working.status !== "computed") throw new Error(`paraxial working f-number ${working.reason}`);
     // At infinity focus the paraxial working f-number is EFL / (2 n′ × pupil radius), the marked one in air.
     expect(working.value).toBeCloseTo(result.current.fNumber, 0);
   });
-
   it("generates a filterId from panelId", () => {
     const { result } = renderHook(() =>
       useLensComputation({

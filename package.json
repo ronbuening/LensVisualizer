@@ -43,6 +43,7 @@
     "audit:surface": "node --import ./scripts/ts-js-specifier-hook-register.mjs scripts/audit-surface-probe.mjs",
     "audit:rim-cut-probe": "node --import ./scripts/ts-js-specifier-hook-register.mjs scripts/audit-rim-cut-probe.mjs",
     "benchmark:optics-rendering": "node scripts/benchmark-optics-rendering.mjs",
+    "benchmark:slider-drag": "node scripts/generate-build-metadata.mjs && node scripts/benchmark-slider-drag.mjs",
     "pretypecheck": "node scripts/generate-build-metadata.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
