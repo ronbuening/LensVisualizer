@@ -35,7 +35,7 @@ The focal lengths below are for each element in air. L2 and L3 share their r4 su
 
 The patent gives d-line indices and Abbe numbers. Claim 1 calls for L3's Abbe number to exceed L2's by at least 10 and for L7's to be at least 50. The example gives a difference of 13.1 in the doublet and an Abbe number of 62.7 for L7.
 
-The published glass coordinates have close catalog equivalents in Sumita K-BK7 for L1 and L5, CDGM H-BaF8 for L2, Hikari J-KF6 for L3, Ohara S-BAL42 for L4 and Hoya E-FD10 for L6. These equivalents supply dispersion estimates. The production glass suppliers are unknown. L7 has no catalog match within 0.0001 in index and 0.15 in Abbe number.
+The published glass coordinates have close catalog equivalents in Sumita K-BK7 for L1 and L5, CDGM H-BaF8 for L2, Hoya E-CF6 for L3, Ohara S-BAL42 for L4 and Hoya E-FD10 for L6. These equivalents supply dispersion estimates. The production glass suppliers are unknown. L7 has no catalog match within 0.0001 in index and 0.15 in Abbe number. Its dispersion is estimated from Ohara S-PHM51, whose index is 0.0003 lower and Abbe number 0.1 higher, within the site's spectral-proxy tolerance. The model keeps the printed d-line index and takes only the change of index with wavelength from that glass.
 
 ## Focus Mechanism
 
@@ -43,7 +43,7 @@ The lens focuses manually to 20 cm. Olympus describes its distance scale as came
 
 ## Aperture and Field
 
-Figure 1 omits the iris. Placing it halfway between L4 and L5 preserves the 1.032 mm air space. At that position, f/3.5 gives a 4.17 mm paraxial iris radius. The clear radii follow the drawn optical edges, with two allowances inside the drawn glass for the wide-open axial beam. The clear radii are 4.30 mm at r7 and 3.60 mm at r11. As in Figure 1, flat lands continue the rear rims of L1 and L3 from 8.15 to 8.9 mm and from 5.0 to 5.6 mm.
+Figure 1 omits the iris. Placing it halfway between L4 and L5 preserves the 1.032 mm air space. At that position, f/3.5 gives a 4.17 mm paraxial iris radius. The clear radii follow the drawn optical edges except at r7 and r11. There the radii of 4.30 and 3.60 mm extend past the drawn bevels, which end near 3.7 and 3.5 mm, to pass the wide-open axial beam. As in Figure 1, flat lands continue the rear rims of L1 and L3 from 8.15 to 8.9 mm and from 5.0 to 5.6 mm.
 
 At infinity the chief ray reaches the 15.00 mm frame corner at a half-angle of 37.4°. The assumed iris and rims transmit about 26.5% of the axial pupil area there at full aperture.
 

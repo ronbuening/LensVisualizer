@@ -51,9 +51,21 @@ At infinity the model gives 20.002 mm effective focal length, f/3.50, 26.459 mm 
 - r5: a flat land now continues L3's rear rim from 5.0 to 5.6 mm. Figure 1 draws it at 5.6 mm on both sides of the axis, and the Olympus drawing ends L3's bevel at about 5.3 to 5.6 mm.
 - All 13 clear radii were measured again from Figure 1. The eleven read directly from it agree within 3%, and r7 and r11 keep their allowances for the f/3.5 beam; none changed. The lands block no rays, so corner illumination stays 26.5% at infinity, and the 0.2 m state is unchanged.
 
+2026-11-29 diagram review:
+
+- The page was compared with Figure 1 and the Ponder & Best drawing, and no rim, label or movement changed. Figure 1 was measured again at its 347 dpi scan resolution and scaled by the 32.468 mm r1–r13 vertex span. The other vertices then agree with Table I within about 1%, except that L1 is drawn about 0.35 mm thinner than printed. The r13 arc gives the same scale across the axis within 1%. The figure gives 10.6 mm at r1, 8.0 and 8.9 mm at the end of the r2 face and the outer edge of its land, 7.9 mm along the doublet's flat edge, 4.75 and 5.65 mm at the end of the r5 face and its land, 4.4 mm at L4, 4.45 mm at L5, about 4.0 mm at r9 and L6, and 5.67 mm at L7. The rims lie within 5% of these readings. At r7 and r11 they keep the allowances that pass the f/3.5 axial beam, 4.27 mm high at r7. Figure 1 continues the doublet's flat edge about 1.8 mm past the cemented joint before its bevel and gives L1 a short flat edge before its bevel. The diagram joins the two rims of each element with one straight edge, so these steps are not drawn.
+- Lands and cuts: no face lies below the earlier rims. The r2 and r5 lands sit outside the clear radii and cost nothing. Corner light at infinity is 26.5% at 37.4° with and without them, so the worst loss is 0.0 points. Both stay because Figure 1 draws them.
+- The captions I (−) and II (+) cover r1–r5 and r6–r13 as in Figure 1 and claim 1, and the C1 bracket covers the single cemented joint at r4. The element types agree with the signs of the radii. Each element shows its focal length: −37.43, +19.19, −12.55, +24.43, +29.96, −16.11 and +18.57 mm. The iris sits in the r7–r8 space between L4 and L5. Neither the patent nor the dealer drawing marks a special glass, and no element carries one.
+- At 0.2 m all seven elements and the iris move 2.827 mm toward the subject while the film plane stays fixed. The rear gap grows from 26.459 to 29.286 mm, steadily through 27.87 mm at mid-travel, and the focus scale reads infinity and 20 cm at its ends.
+- L3: Hikari J-KF6 → Hoya E-CF6. Hoya is one of the period's Japanese glass makers, while Hikari is Nikon's. E-CF6 matches the printed index exactly and the printed Abbe number within 0.05.
+- L7: unmatched → Ohara S-PHM51 as a spectral proxy. Its index is 0.0003 lower and its Abbe number 0.10 higher than printed, within the site's spectral-proxy tolerance.
+- L2 keeps CDGM H-BaF8, because no Ohara, Hoya, Sumita or Schott glass in the site's catalog matches it. Sumita BASF1 (1.62606/39.10) and Hoya BAFD1 (1.62606/39.09), both discontinued, match it in the makers' published catalogs. The two relabels move the paraxial C, F and g foci by at most 0.002 mm. The patent prints no colour curves: Figures 2 to 4 show spherical aberration with the sine condition, astigmatism and distortion.
+- Figure 4 reads −0.32%, −1.01%, −1.48%, −1.84% and −2.04% distortion at 10°, 20°, 25°, 30° and 37°. The model gives −0.28%, −1.03%, −1.48%, −1.86% and −1.86%.
+- AllPhotoLenses gives f/3.5–16, 0.20 m, 43 mm and 145 g, but no blade count.
+
 ## Remaining Questions
 
 - Factory clear diameters, axial iris position, blade curvature and measured corner illumination remain unknown. The Olympus specifications give no blade count, and the retail listings disagree (five or six).
-- Production glass identities are unknown. L7, with nd 1.61729 and νd 62.7, lacks a close catalog equivalent.
+- Production glass identities are unknown. L7, with nd 1.61729 and νd 62.7, has no exact catalog equivalent.
 - The lens's mechanical focus travel and measured magnification at 0.2 m remain undocumented in the cited product literature.
 - The May 1968 dealer catalog establishes that the lens was on sale by then. Its release year remains unconfirmed.
