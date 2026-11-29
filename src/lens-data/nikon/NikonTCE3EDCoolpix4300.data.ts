@@ -1,450 +1,307 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
+/**
+ * The site's converter feature covers rear converters, so the TC-E3ED front converter
+ * and the COOLPIX 4300 lens are modelled together at the telephoto setting.
+ * Kenzaburo Suzuki's US 6,563,644 B2, Embodiment 1, Table 1 gives the converter
+ * radii, internal spacings and glass data. The camera lens follows JP 2003-177313 A,
+ * Example 1, by Kouichi Ohshita and Mami Muratani. Both tables give lengths in mm.
+ * Converter rims follow Figure 1. Camera lens rims are half the printed effective
+ * diameters. The stop lies 0.7 mm ahead of the camera asphere. Its wide-open radius
+ * of 3.2811 mm comes from the camera lens's telephoto design aperture of f/5.20.
+ * The 5 mm gap to the camera lens is estimated. The converter patent gives 4 mm
+ * to its own protective plate F1. At the estimated spacing, the calculated shift
+ * of camera group G3 is 0.621397 mm toward the object for infinity at the fixed sensor.
+ */
+
 const LENS_DATA = {
-  "schema": 2,
-  "key": "nikon-coolpix-4300-tce3ed-modeled-tele-pair",
-  "maker": "Nikon",
-  "name": "NIKON COOLPIX 4300 + TC-E3ED (modeled tele pairing)",
-  "subtitle": "Estimated 5 mm interface / calculated infinity G3 shift; fixed host sensor; mounting geometry unmeasured",
-  "visible": false,
-  "catalog": {
-    "lensMounts": [
-      "fixed-lens-camera"
-    ],
-    "imageFormat": "1-1.8-inch-type",
-    "elementCount": 15,
-    "groupCount": 11,
-    "specs": [
-      "SUPPORTED RETAIL PAIR / MODELED OPTICAL INTERFACE",
-      "One telephoto infinity state; no zoom/macro/AF model",
-      "5 mm estimated interface; G3 -0.621397 mm derived shift",
-      "Host iris retained; estimated converter clear radii",
-      "Not an exact production mechanical prescription"
-    ],
-    "focalLengthMm": {
-      "design": 66.82593138514646
-    },
-    "fNumber": {
-      "design": 5.095163147168124
-    }
+  schema: 2,
+  key: "nikon-tc-e3ed-coolpix-4300",
+  maker: "Nikon",
+  name: "NIKON TC-E3ED 72mm f/4.9 (Nikon COOLPIX 4300)",
+  subtitle: "US 6,563,644 B2, Embodiment 1 — Nikon / Suzuki",
+  visible: true,
+  catalog: {
+    lensMounts: ["fixed-lens-camera"],
+    imageFormat: "1-1.8-inch-type",
+    elementCount: 15,
+    groupCount: 11,
+    specs: ["15 ELEMENTS / 11 GROUPS", "1 ASPHERICAL ELEMENT", "2 ED ELEMENTS", "DESIGN f = 66.83 mm", "DESIGN F/5.10"],
+    focalLengthMm: { marketing: 72, design: 66.83 },
+    fNumber: { marketing: 4.9, design: 5.095163 },
   },
-  "source": {
-    "patentNumber": "US 6,563,644 B2",
-    "example": {
-      "label": "Embodiment 1",
-      "id": "1"
-    },
-    "patentYear": 2003,
-    "authors": [
-      "Kenzaburo Suzuki"
-    ],
-    "assignees": [
-      "Nikon Corporation"
-    ]
+  source: {
+    patentNumber: "US 6,563,644 B2",
+    example: { label: "Embodiment 1", id: "1" },
+    patentYear: 2003,
+    authors: ["Kenzaburo Suzuki"],
+    assignees: ["Nikon Corporation"],
   },
-  "elements": [
+  elements: [
     {
-      "id": 1,
-      "name": "TC1",
-      "label": "TC element 1",
-      "type": "Source spherical element",
-      "nd": 1.80518,
-      "vd": 25.43,
-      "ng": 1.84729,
-      "glass": "Source nd/Vd only; production melt unknown",
-      "role": "Signed optical medium; no foundry identification"
+      id: 1,
+      name: "E1",
+      label: "Converter E1",
+      type: "Negative Meniscus",
+      nd: 1.80518,
+      vd: 25.43,
+      ng: 1.84729,
+      indexReference: "d",
+      focalLengthMm: -221.68,
+      glass: "S-TIH6",
+      role: "Negative front member of the converter doublet, cemented to the first ED element.",
+      cemented: "C1",
     },
     {
-      "id": 2,
-      "name": "TC2",
-      "label": "TC element 2",
-      "type": "Source spherical element",
-      "nd": 1.497,
-      "vd": 81.61,
-      "ng": 1.50451,
-      "glass": "Source nd/Vd only; production melt unknown",
-      "role": "ED element, OEM two-ED topology corroboration"
+      id: 2,
+      name: "E2",
+      label: "Converter E2",
+      type: "Biconvex Positive",
+      nd: 1.497,
+      vd: 81.61,
+      ng: 1.50451,
+      indexReference: "d",
+      focalLengthMm: 122.64,
+      glass: "FCD1",
+      apd: "inferred",
+      apdNote:
+        "Nikon specifies two ED elements in the TC-E3ED. This is one of the two positive elements with νd 81.61 in Table 1.",
+      role: "Positive ED member of the front doublet, paired with the more dispersive negative meniscus.",
+      cemented: "C1",
     },
     {
-      "id": 3,
-      "name": "TC3",
-      "label": "TC element 3",
-      "type": "Source spherical element",
-      "nd": 1.497,
-      "vd": 81.61,
-      "ng": 1.50451,
-      "glass": "Source nd/Vd only; production melt unknown",
-      "role": "ED element, OEM two-ED topology corroboration"
+      id: 3,
+      name: "E3",
+      label: "Converter E3",
+      type: "Positive Meniscus",
+      nd: 1.497,
+      vd: 81.61,
+      ng: 1.50451,
+      indexReference: "d",
+      focalLengthMm: 124.26,
+      glass: "FCD1",
+      apd: "inferred",
+      apdNote:
+        "Nikon specifies two ED elements in the TC-E3ED. This is one of the two positive elements with νd 81.61 in Table 1.",
+      role: "Second ED element, an air-spaced meniscus that adds positive power to the front group.",
     },
     {
-      "id": 4,
-      "name": "TC4",
-      "label": "TC element 4",
-      "type": "Source spherical element",
-      "nd": 1.68893,
-      "vd": 31.07,
-      "ng": 1.71797,
-      "glass": "Source nd/Vd only; production melt unknown",
-      "role": "Signed optical medium; no foundry identification"
+      id: 4,
+      name: "E4",
+      label: "Converter E4",
+      type: "Positive Meniscus",
+      nd: 1.68893,
+      vd: 31.07,
+      ng: 1.71797,
+      indexReference: "d",
+      focalLengthMm: 44.16,
+      glass: "S-TIM28",
+      role: "Positive front member of the rear triplet, with its concave face toward the object.",
+      cemented: "C2",
     },
     {
-      "id": 5,
-      "name": "TC5",
-      "label": "TC element 5",
-      "type": "Source spherical element",
-      "nd": 1.83481,
-      "vd": 42.72,
-      "ng": 1.85953,
-      "glass": "Source nd/Vd only; production melt unknown",
-      "role": "Signed optical medium; no foundry identification"
+      id: 5,
+      name: "E5",
+      label: "Converter E5",
+      type: "Biconcave Negative",
+      nd: 1.83481,
+      vd: 42.72,
+      ng: 1.85953,
+      indexReference: "d",
+      focalLengthMm: -10,
+      glass: "S-LAH55",
+      role: "Strong negative center of the rear triplet, cemented on both sides.",
+      cemented: "C2",
     },
     {
-      "id": 6,
-      "name": "TC6",
-      "label": "TC element 6",
-      "type": "Source spherical element",
-      "nd": 1.72151,
-      "vd": 29.23,
-      "ng": 1.75399,
-      "glass": "Source nd/Vd only; production melt unknown",
-      "role": "Signed optical medium; no foundry identification"
+      id: 6,
+      name: "E6",
+      label: "Converter E6",
+      type: "Positive Meniscus",
+      nd: 1.72151,
+      vd: 29.23,
+      ng: 1.75399,
+      indexReference: "d",
+      focalLengthMm: 22.73,
+      glass: "S-TIH18",
+      role: "Positive rear member of the triplet, facing the camera lens.",
+      cemented: "C2",
     },
     {
-      "id": 7,
-      "name": "H1",
-      "label": "Host Element 1",
-      "type": "Biconvex Positive",
-      "nd": 1.64,
-      "vd": 60.21,
-      "indexReference": "d",
-      "focalLengthMm": 67.8712,
-      "glass": "640602 class",
-      "role": "Positive lead component of functional group G1.",
-      "diagramLabel": "L1"
+      id: 7,
+      name: "L1",
+      label: "Element 1",
+      type: "Biconvex Positive",
+      nd: 1.64,
+      vd: 60.21,
+      indexReference: "d",
+      focalLengthMm: 67.8712,
+      glass: "640602 class",
+      role: "Positive front element of the camera lens.",
+      diagramLabel: "L1",
     },
     {
-      "id": 8,
-      "name": "H2",
-      "label": "Host Element 2",
-      "type": "Negative Meniscus",
-      "nd": 1.835,
-      "vd": 42.97,
-      "indexReference": "d",
-      "focalLengthMm": -11.727,
-      "glass": "TAFD5 — coordinate-compatible spectral proxy (supplier unresolved)",
-      "role": "Strong negative component of functional group G1.",
-      "diagramLabel": "L2"
+      id: 8,
+      name: "L2",
+      label: "Element 2",
+      type: "Negative Meniscus",
+      nd: 1.835,
+      vd: 42.97,
+      indexReference: "d",
+      focalLengthMm: -11.727,
+      glass: "TAFD5 — coordinate-compatible spectral proxy (supplier unresolved)",
+      role: "Strong negative meniscus in the first zoom group.",
+      diagramLabel: "L2",
     },
     {
-      "id": 9,
-      "name": "H3",
-      "label": "Host Element 3",
-      "type": "Biconcave Negative",
-      "nd": 1.5168,
-      "vd": 64.2,
-      "indexReference": "d",
-      "focalLengthMm": -39.999168,
-      "glass": "517642 class (BK7 family)",
-      "role": "Negative component of functional group G1.",
-      "diagramLabel": "L3"
+      id: 9,
+      name: "L3",
+      label: "Element 3",
+      type: "Biconcave Negative",
+      nd: 1.5168,
+      vd: 64.2,
+      indexReference: "d",
+      focalLengthMm: -39.999168,
+      glass: "517642 class (BK7 family)",
+      role: "Adds negative power behind the first meniscus.",
+      diagramLabel: "L3",
     },
     {
-      "id": 10,
-      "name": "H4",
-      "label": "Host Element 4",
-      "type": "Positive Meniscus",
-      "nd": 1.84666,
-      "vd": 23.78,
-      "indexReference": "d",
-      "focalLengthMm": 26.881268,
-      "glass": "847238 class (SF57 / S-TIH53 / FDS90 / H-ZF52 family)",
-      "role": "Positive rear component of functional group G1.",
-      "diagramLabel": "L4"
+      id: 10,
+      name: "L4",
+      label: "Element 4",
+      type: "Positive Meniscus",
+      nd: 1.84666,
+      vd: 23.78,
+      indexReference: "d",
+      focalLengthMm: 26.881268,
+      glass: "847238 class (SF57 / S-TIH53 / FDS90 / H-ZF52 family)",
+      role: "Positive meniscus at the rear of the first zoom group, ahead of the stop.",
+      diagramLabel: "L4",
     },
     {
-      "id": 11,
-      "name": "H5",
-      "label": "Host Element 5",
-      "type": "Biconvex Positive (1x Asph)",
-      "nd": 1.60602,
-      "vd": 57.44,
-      "indexReference": "d",
-      "focalLengthMm": 17.495567,
-      "glass": "BACD2 — coordinate-compatible spectral proxy (supplier unresolved)",
-      "role": "Aspherical positive lead component of functional group G2.",
-      "diagramLabel": "L5"
+      id: 11,
+      name: "L5",
+      label: "Element 5",
+      type: "Biconvex Positive (1x Asph)",
+      nd: 1.60602,
+      vd: 57.44,
+      indexReference: "d",
+      focalLengthMm: 17.495567,
+      glass: "BACD2 — coordinate-compatible spectral proxy (supplier unresolved)",
+      role: "Positive lead element of the second zoom group, with an aspherical face toward the stop.",
+      diagramLabel: "L5",
     },
     {
-      "id": 12,
-      "name": "H6",
-      "label": "Host Element 6",
-      "type": "Positive Meniscus",
-      "nd": 1.6779,
-      "vd": 55.52,
-      "indexReference": "d",
-      "focalLengthMm": 16.051973,
-      "glass": "678555 class",
-      "role": "Positive member of the L6/L7 cemented pair in G2.",
-      "diagramLabel": "L6",
-      "cemented": "D1"
+      id: 12,
+      name: "L6",
+      label: "Element 6",
+      type: "Positive Meniscus",
+      nd: 1.6779,
+      vd: 55.52,
+      indexReference: "d",
+      focalLengthMm: 16.051973,
+      glass: "678555 class",
+      role: "Positive front member of the camera lens’s cemented doublet.",
+      diagramLabel: "L6",
+      cemented: "C3",
     },
     {
-      "id": 13,
-      "name": "H7",
-      "label": "Host Element 7",
-      "type": "Negative Meniscus",
-      "nd": 1.84666,
-      "vd": 23.78,
-      "indexReference": "d",
-      "focalLengthMm": -9.138246,
-      "glass": "847238 class (SF57 / S-TIH53 / FDS90 / H-ZF52 family)",
-      "role": "Negative member of the L6/L7 cemented pair in G2.",
-      "diagramLabel": "L7",
-      "cemented": "D1"
+      id: 13,
+      name: "L7",
+      label: "Element 7",
+      type: "Negative Meniscus",
+      nd: 1.84666,
+      vd: 23.78,
+      indexReference: "d",
+      focalLengthMm: -9.138246,
+      glass: "847238 class (SF57 / S-TIH53 / FDS90 / H-ZF52 family)",
+      role: "Negative rear member of the doublet in the second zoom group.",
+      diagramLabel: "L7",
+      cemented: "C3",
     },
     {
-      "id": 14,
-      "name": "H8",
-      "label": "Host Element 8",
-      "type": "Weak Biconvex Positive",
-      "nd": 1.64,
-      "vd": 60.21,
-      "indexReference": "d",
-      "focalLengthMm": 56.527424,
-      "glass": "640602 class",
-      "role": "Weak positive rear component of functional group G2.",
-      "diagramLabel": "L8"
+      id: 14,
+      name: "L8",
+      label: "Element 8",
+      type: "Weak Biconvex Positive",
+      nd: 1.64,
+      vd: 60.21,
+      indexReference: "d",
+      focalLengthMm: 56.527424,
+      glass: "640602 class",
+      role: "Weak positive element at the rear of the second zoom group.",
+      diagramLabel: "L8",
     },
     {
-      "id": 15,
-      "name": "H9",
-      "label": "Host Element 9",
-      "type": "Biconvex Positive",
-      "nd": 1.48749,
-      "vd": 70.45,
-      "indexReference": "d",
-      "focalLengthMm": 24.493885,
-      "glass": "487705 / FC5-class",
-      "role": "Single positive element of functional group G3.",
-      "diagramLabel": "L9"
-    }
+      id: 15,
+      name: "L9",
+      label: "Element 9",
+      type: "Biconvex Positive",
+      nd: 1.48749,
+      vd: 70.45,
+      indexReference: "d",
+      focalLengthMm: 24.493885,
+      glass: "487705 / FC5-class",
+      role: "Rear focusing element. Its axial position sets focus at the fixed sensor.",
+      diagramLabel: "L9",
+    },
   ],
-  "surfaces": [
+  surfaces: [
+    { label: "A1", R: 108.5252, d: 2.7, medium: 1, sd: 29.55 },
+    { label: "A2", R: 66.741, d: 10.3, medium: 2, sd: 28.78 },
+    { label: "A3", R: -666.9212, d: 0.3, sd: 28.78 },
+    { label: "A4", R: 41.1762, d: 10.3, medium: 3, sd: 26.7 },
+    { label: "A5", R: 113.2884, d: 42.6851, sd: 26.7 },
+    { label: "A6", R: -275.5622, d: 2.7, medium: 4, sd: 7.55 },
+    { label: "A7", R: -27.508, d: 1.5, medium: 5, sd: 7.12 },
+    { label: "A8", R: 12.2878, d: 3.2, medium: 6, sd: 6.46 },
+    { label: "A9", R: 43.636, d: 5, sd: 6.46 },
+    { label: "H1", R: 115.9747, d: 2, sd: 8.25, medium: 7 },
+    { label: "H2", R: -68.982, d: 0.1, sd: 7.7 },
+    { label: "H3", R: 100.0798, d: 1, sd: 7.05, medium: 8 },
+    { label: "H4", R: 8.8788, d: 3.2, sd: 5.8 },
+    { label: "H5", R: -99.6193, d: 1, sd: 5.7, medium: 9 },
+    { label: "H6", R: 26.1734, d: 0.6, sd: 5.6 },
+    { label: "H7", R: 14.2994, d: 2, sd: 5.75, medium: 10 },
+    { label: "H8", R: 36.0022, sd: 5.55, d: 2.42097 },
+    { label: "STO", R: "flat", d: 0.7 },
     {
-      "label": "A1",
-      "R": 108.5252,
-      "d": 2.7,
-      "medium": 1,
-      "sd": 28.42
+      label: "H10A",
+      R: 15.6122,
+      d: 1.8,
+      sd: 3.5,
+      medium: 11,
+      asphere: { K: 0.6443, A4: -0.0001043, A6: 3.2666e-7, A8: -6.3441e-8, A10: 1.0256e-9, A12: 0, A14: 0 },
     },
-    {
-      "label": "A2",
-      "R": 66.741,
-      "d": 10.3,
-      "medium": 2,
-      "sd": 28.42
-    },
-    {
-      "label": "A3",
-      "R": -666.9212,
-      "d": 0.3,
-      "sd": 28.42
-    },
-    {
-      "label": "A4",
-      "R": 41.1762,
-      "d": 10.3,
-      "medium": 3,
-      "sd": 28.42
-    },
-    {
-      "label": "A5",
-      "R": 113.2884,
-      "d": 42.6851,
-      "sd": 28.42
-    },
-    {
-      "label": "A6",
-      "R": -275.5622,
-      "d": 2.7,
-      "medium": 4,
-      "sd": 7.04
-    },
-    {
-      "label": "A7",
-      "R": -27.508,
-      "d": 1.5,
-      "medium": 5,
-      "sd": 7.04
-    },
-    {
-      "label": "A8",
-      "R": 12.2878,
-      "d": 3.2,
-      "medium": 6,
-      "sd": 7.04
-    },
-    {
-      "label": "A9",
-      "R": 43.636,
-      "d": 5,
-      "sd": 7.04
-    },
-    {
-      "label": "H1",
-      "R": 115.9747,
-      "d": 2,
-      "sd": 8.25,
-      "medium": 7
-    },
-    {
-      "label": "H2",
-      "R": -68.982,
-      "d": 0.1,
-      "sd": 7.7
-    },
-    {
-      "label": "H3",
-      "R": 100.0798,
-      "d": 1,
-      "sd": 7.05,
-      "medium": 8
-    },
-    {
-      "label": "H4",
-      "R": 8.8788,
-      "d": 3.2,
-      "sd": 5.8
-    },
-    {
-      "label": "H5",
-      "R": -99.6193,
-      "d": 1,
-      "sd": 5.7,
-      "medium": 9
-    },
-    {
-      "label": "H6",
-      "R": 26.1734,
-      "d": 0.6,
-      "sd": 5.6
-    },
-    {
-      "label": "H7",
-      "R": 14.2994,
-      "d": 2,
-      "sd": 5.75,
-      "medium": 10
-    },
-    {
-      "label": "H8",
-      "R": 36.0022,
-      "sd": 5.55,
-      "d": 2.42097
-    },
-    {
-      "label": "STO",
-      "R": "flat",
-      "d": 0.7
-    },
-    {
-      "label": "H10A",
-      "R": 15.6122,
-      "d": 1.8,
-      "sd": 3.5,
-      "medium": 11,
-      "asphere": {
-        "K": 0.6443,
-        "A4": -0.0001043,
-        "A6": 3.2666e-7,
-        "A8": -6.3441e-8,
-        "A10": 1.0256e-9,
-        "A12": 0,
-        "A14": 0
-      }
-    },
-    {
-      "label": "H11",
-      "R": -31.6056,
-      "d": 0.1,
-      "sd": 3.45
-    },
-    {
-      "label": "H12",
-      "R": 6.5431,
-      "d": 3,
-      "sd": 3.35,
-      "medium": 12
-    },
-    {
-      "label": "H13",
-      "R": 13.371,
-      "d": 0.9,
-      "sd": 2.95,
-      "medium": 13
-    },
-    {
-      "label": "H14",
-      "R": 4.7498,
-      "d": 1.1,
-      "sd": 2.75
-    },
-    {
-      "label": "H15",
-      "R": 579.5187,
-      "d": 1.3,
-      "sd": 2.8,
-      "medium": 14
-    },
-    {
-      "label": "H16",
-      "R": -38.5526,
-      "sd": 3,
-      "d": 22.33485339071173
-    },
-    {
-      "label": "H17",
-      "R": 24.722,
-      "d": 2.6,
-      "sd": 5.75,
-      "medium": 15
-    },
-    {
-      "label": "H18",
-      "R": -22.2994,
-      "d": 5.948046609288271,
-      "sd": 5.75
-    }
+    { label: "H11", R: -31.6056, d: 0.1, sd: 3.45 },
+    { label: "H12", R: 6.5431, d: 3, sd: 3.35, medium: 12 },
+    { label: "H13", R: 13.371, d: 0.9, sd: 2.95, medium: 13 },
+    { label: "H14", R: 4.7498, d: 1.1, sd: 2.75 },
+    { label: "H15", R: 579.5187, d: 1.3, sd: 2.8, medium: 14 },
+    { label: "H16", R: -38.5526, sd: 3, d: 22.334853 },
+    { label: "H17", R: 24.722, d: 2.6, sd: 5.75, medium: 15 },
+    { label: "H18", R: -22.2994, d: 5.948047, sd: 5.75 },
   ],
-  "focus": {
-    "closeFocusM": 1000000000000000,
-    "description": "Single modeled infinity-input state with G3 refocused at the fixed host sensor. Mount spacing, G3 displacement and converter clear apertures are estimates; no zoom, macro or autofocus travel is modeled."
+  focus: {
+    closeFocusM: 1e15,
+    description:
+      "Infinity at the telephoto setting. With an estimated 5 mm gap behind the converter, the camera’s rear element moves 0.6214 mm toward the subject to focus on the fixed sensor.",
   },
-  "aperture": {
-    "nominalFNumber": 5.095163147168124,
-    "fStops": [
-      5.095163147168124,
-      5.6,
-      8,
-      11
-    ],
-    "maxFNumber": 11
-  },
-  "groups": [
-    {
-      "text": "TC-E3ED",
-      "fromSurface": "A1",
-      "toSurface": "A9"
-    },
-    {
-      "text": "4300 TELE",
-      "fromSurface": "H1",
-      "toSurface": "H18"
-    }
+  aperture: { nominalFNumber: 5.095163, fStops: [5.095163], maxFNumber: 5.095163 },
+  groups: [
+    { text: "GF", fromSurface: "A1", toSurface: "A5" },
+    { text: "GR", fromSurface: "A6", toSurface: "A9" },
+    { text: "G1", fromSurface: "H1", toSurface: "H8" },
+    { text: "G2", fromSurface: "H10A", toSurface: "H16" },
+    { text: "G3", fromSurface: "H17", toSurface: "H18" },
   ],
-  "layout": {
-    "yScFill": 0.4
-  }
+  layout: { yScFill: 0.4 },
+  doublets: [
+    { text: "C1", fromSurface: "A1", toSurface: "A3" },
+    { text: "C2", fromSurface: "A6", toSurface: "A9" },
+    { text: "C3", fromSurface: "H12", toSurface: "H14" },
+  ],
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;

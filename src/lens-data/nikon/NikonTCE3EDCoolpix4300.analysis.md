@@ -1,76 +1,100 @@
-# COOLPIX 4300 + TC-E3ED — scoped modeled tele pairing
+# NIKON TC-E3ED 72mm f/4.9 (Nikon COOLPIX 4300)
 
-**Scoped native PASS for the stated estimated pairing; not an exact production mechanical prescription.** This private next-batch candidate implements Ron's November 28 instruction to refine the supported pair after disclosure of unknown mounting spacing and calculated focus. It has one modeled infinity tele state. No zoom interval, macro, finite focus, AF travel or VR is modeled. No public integration is authorized. The previous unrefocused preview and standalone attachment HOLD remain unchanged.
+## Patent Reference and Design Identification
 
-## Source, estimate and calculation boundaries
+**Patent:** US 6,563,644 B2 (converter) and JP 2003-177313 A (camera lens)\
+**Inventors:** Kenzaburo Suzuki (converter), Kouichi Ohshita and Mami Muratani (camera lens)\
+**Assignee:** Nikon Corporation\
+**Published:** May 13, 2003 (US grant) and June 27, 2003 (Japanese application)\
+**Example details:** US Embodiment 1, Table 1 and Figure 1. Japanese Example 1, Table 1 and Figure 1, at telephoto.
 
-Nikon [Tale 24](https://imaging.nikon.com/imaging/information/story/0024/) explicitly identifies TC-E3ED with COOLPIX 4300 at the long end, nominally 345 mm equivalent. Nikon's [accessory catalog](https://cdn-10.nikon-cdn.com/pdf/coolpixaccessories.pdf) confirms UR-E4. [Tale 22](https://imaging.nikon.com/imaging/information/story/0022/) documents the host architecture and G3 focusing. The [TC-E3ED instructions](https://cdn-10.nikon-cdn.com/pdf/manuals/tnirp/Coolpix_Accessories/Coolpix_Converter_lenses/TCE3ED.pdf) warn that indicated infinity/manual distances differ from actual distances with the converter fitted; they do not prescribe the calculated shift here.
+Nikon lists the TC-E3ED and UR-E4 adapter ring for the COOLPIX 4300. At the long end of the camera’s 8–24 mm zoom, the 3× converter gives a nominal 72 mm at f/4.9. Nikon describes the resulting field as equivalent to a 345 mm lens on 35 mm film. The converter appeared in Nikon’s Japanese COOLPIX 990 announcement on February 23, 2000. [Nikon’s accessory chart](https://cdn-10.nikon-cdn.com/pdf/coolpixaccessories.pdf) · [Nikon, Tale 24](https://imaging.nikon.com/imaging/information/story/0024/) · [COOLPIX 4300 manual, pp. 144–145](https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP4300man.pdf#page=73) · [Contemporary report of the announcement](https://pc.watch.impress.co.jp/docs/article/20000223/nikon.htm)
 
-The source inputs are the previously validated literal US6563644B2 Embodiment 1 attachment R1–R9, and existing `NikonZoomNikkor824mmf2849Coolpix4300` JP2003177313A Example 1 at the signed tele endpoint, on reference pin `08f845fcc8a8b1aa2150f52be51b88cdb75c931e`. Native host production attribution is strong correlation, not authenticated factory numerical prescription. Source glass indices, dispersion, radii, asphere and all glass thicknesses are retained exactly; unknown factory melts remain unknown. Both source records are included. No patent-host F1, host iris, VR or image plane is borrowed from the converter patent.
+Figure 5 in Nikon’s Tale 24 shows a large front doublet, a slightly smaller positive singlet and a much smaller rear triplet. The contours, spacings and six-element, three-group construction agree closely with US Embodiment 1. Its two positive front glasses have νd 81.61, consistent with Nikon’s two ED elements. Embodiment 2 gives 3.993× and a much wider gap between groups. Embodiment 3 repeats the first converter’s radii at higher precision and describes lateral movement for vibration reduction. Embodiment 1 is a strong match to the production converter. The patent leaves the product unnamed. [Nikon’s optical sections, TC-E3ED at right](https://imaging.nikon.com/imaging/information/story/0024/img/img3.jpg) · [Suzuki, Tables 1–3](https://patents.google.com/patent/US6563644B2/en)
 
-The prior exact dedup found the standalone 4300 host but no combined recipe in main/live catalog. The older private queue row `Primes:1102` was combination intake without a completed package. This is its explicitly authorized refined continuation, not a second catalog copy. Inaccessible archives are not claimed exhaustively inspected.
+The Japanese example likewise matches Nikon’s camera-lens section in its nine elements, eight air-separated groups, central cemented pair and single rear focusing element. Its long-end specification is 23.30 mm at f/5.20. Neither patent gives the installed distance between the TC-E3ED and the COOLPIX 4300. [Camera patent, ¶0034–0038](https://patents.google.com/patent/JP2003177313A/en) · [Nikon, Tale 22, Figure 1](https://imaging.nikon.com/imaging/information/story/0022/)
 
-No independently measured installed converter-R9 to host-R1 vertex gap was recovered. **5.000 mm remains an engineering nominal, not a measurement.** Its basis is continuity with the disclosed preview, positive default geometry, aperture-bound sensitivity and favorable nominal field tracing. It was not solved from 345 mm marketing equivalence. The 2/5/10/20/30 mm alternatives are exploratory sensitivities, not verified UR-E4 bounds. The separate 4 mm in the converter's original illustrative patent assembly is not used. Exact mounting geometry would require a specimen or dimensioned assembly tying both optical vertices to seating datums.
+## Optical Architecture
 
-Converter clear semi-diameters are the same estimates as the preview: [28.42,28.42,28.42,28.42,28.42,7.04,7.04,7.04,7.04] mm. These extend source effective aperture markers across the front/rear components; they are not measured hardware bores. Host source effective caps are retained. Additional converter-only 90%, 95% and 105% radius cases test sensitivity; the delivered file uses 100%, without cap optimization, trim, baffles or geometry overrides.
+The site’s converter feature covers rear converters, so this front converter and the camera lens are modelled as one system. Together they contain 15 elements in 11 air-separated groups. The converter works as a nearly afocal Galilean telescope. Its positive front group GF has a focal length of +87.15 mm. Across a 42.6851 mm air space, the negative triplet GR intercepts the converging light and sends it into the camera lens. The calculated angular magnification is 2.9803×.
 
-## Fixed sensor and calculated G3 state
+The camera forms the image on its 1/1.8-inch-type CCD. G1 has negative power, G2 has positive power and the stop sits 0.7 mm ahead of G2. G3 is a single positive element. The converter and refocused camera lens together give 66.83 mm at f/5.10, or 2.87× the focal length of the bare 23.30 mm design. The 2.87× ratio includes the change in camera focus. [Camera patent, Table 1](https://patents.google.com/patent/JP2003177313A/en) · [COOLPIX 4300 manual, p. 144](https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP4300man.pdf#page=73)
 
-Use host R1 = 0 as the common mechanical reference. The sensor stays at **52.103870 mm** for every case. At 5 mm nominal gap the converter front is -78.6851 mm. The native first-surface origin is therefore translated so its image coordinate is 130.788970 mm; this is the same mechanical sensor, not a refocus by sensor translation.
+## Element-by-Element Analysis
 
-The source tele G3 gap D2 is 22.956250 mm and source trailing distance is 5.326650 mm. The calculated G3 translation is **-0.621396609288 mm**, toward the object. D2 becomes **22.334853390712 mm** and the trailing distance becomes **5.948046609288 mm**, with equal and opposite change. H17–H18 move rigidly, their glass and 2.6 mm thickness unchanged; every other optical coordinate is unchanged. The previous source pose is retained in the reference files. This is a solved infinity pose, not printed motion, a measured actual camera pose or proof of available AF travel.
+Focal lengths below are for individual thick elements in air. A cemented component takes its power from all of its refracting surfaces.
 
-| Assumed interface mm | Calculated G3 translation mm | EFL mm | Calibrated native f-number | Gaussian residual mm |
-|---:|---:|---:|---:|---:|
-| 2 | -0.622343261 | 66.931798 | 5.095008 | <1e-12 |
-| 5 | -0.621396609 | 66.825931 | 5.095163 | <1e-12 |
-| 10 | -0.619825250 | 66.650230 | 5.095421 | <1e-12 |
-| 20 | -0.616706287 | 66.301587 | 5.095932 | <1e-12 |
-| 30 | -0.613618600 | 65.956578 | 5.096439 | <1e-12 |
+### E1–E2 · Converter front doublet
 
-The attachment's own angular multiplier is still 2.980288461, retaining its small residual power. After refocusing, the nominal combined EFL multiplication relative to the unchanged host's 23.299954482 mm infinity EFL is **2.868071328**. This is focus breathing in the calculated state, not a correction to marketing 3x or evidence for selecting another host or spacing. No normalization to 345 mm is performed.
+- **E1, negative meniscus.** nd 1.80518, νd 25.43, Ohara S-TIH6 equivalent, f = −221.68 mm. Its more dispersive glass supplies negative power at the front of the doublet.
+- **E2, biconvex positive.** nd 1.49700, νd 81.61, Hoya FCD1 equivalent, f = +122.64 mm. The first ED element supplies the converging power of the doublet. The pair gives +279.70 mm in air.
 
-## Iris and aperture convention
+### E3 · Converter positive meniscus
 
-The original host iris is retained at the same physical plane with **3.281120032105 mm wide-open radius**, as inferred by the existing host's signed tele f/5.2 rule. It is not a new measured factory iris. No converter iris exists. The integrated native nominal control **5.095163147168** ensures the native paraxial f-number rule produces that same radius rather than resizing the stop after composition.
+nd 1.49700, νd 81.61, Hoya FCD1 equivalent, f = +124.26 mm. This second ED element supplies positive power across a 0.30 mm air gap behind E2. Its smaller rim is visible in both Nikon drawings.
 
-For an axial real marginal ray, the entrance height at wide-open stop is **6.492090976 mm**. Thus EFL/(2 entrance height) is **5.14671865**; the corresponding image-side 1/(2 NA) is **5.14268702**. The difference from the native paraxial control is explicitly reported. Retail host f/4.9, signed host f/5.2, calibrated combined control and real marginal estimates are distinct. Additional 5.6/8/11 controls are modeled stopped-down tests, not a recovered camera exposure program. No factory transmission, T-stop or broadband performance is inferred.
+### E4–E6 · Converter rear triplet
 
-## Field, passage and limitations
+- **E4, positive meniscus.** nd 1.68893, νd 31.07, Ohara S-TIM28 equivalent, f = +44.16 mm. Its concave face receives the beam from GF.
+- **E5, biconcave negative.** nd 1.83481, νd 42.72, Ohara S-LAH55 equivalent, f = −10.00 mm. Cemented on both sides, E5 gives the triplet its net negative power.
+- **E6, positive meniscus.** nd 1.72151, νd 29.23, Ohara S-TIH18 equivalent, f = +22.73 mm. It completes the triplet on the camera side. The three elements together give −29.09 mm.
 
-The format uses the app's nominal 1/1.8-inch-type dimensions **7.176 x 5.319 mm** (not an authenticated active CCD measurement), corner radius **4.466171095 mm**. The actual modeled corner field is solved from a stop-centered mathematical chief ray on the unchanged signed optical profiles, not arctan(image-height/EFL). Caps are disregarded only while defining this optical coordinate. Every subsequent throughput/spot ray enforces all modeled caps; a blocked chief is never called transmitted. Native entry/aim failures remain explicit.
+### L1 · Camera front biconvex element
 
-At nominal 5 mm, vertical/horizontal/corner half-fields are **2.272633690 / 3.058062763 / 3.795087367 degrees**. Both signs and radial/skew pupil rays are tested, including +/-4 degrees beyond the nominal frame corner.
+nd 1.64000, νd 60.21, glass class 640602, f = +67.87 mm. L1 adds weak convergence ahead of the two negative members of G1.
 
-Nominal 5 mm results at the fixed sensor, with 256 equal-area interior stop samples and 64 zero-weight rim probes:
+### L2 · Negative meniscus
 
-| Native aperture control | Axis D80 um | Corner retained interior stop-area weight | Corner passing rim probes | Corner D80 um |
-|---:|---:|---:|---:|---:|
-| 5.095163 | 0.844 | 94.53125% | 33/64 | 17.536 |
-| 5.6 | 0.774 | 100% | 55/64 | 11.873 |
-| 8 | 0.830 | 100% | 64/64 | 5.735 |
-| 11 | 0.814 | 100% | 64/64 | 3.335 |
+nd 1.83500, νd 42.97, Hoya TAFD5 equivalent, f = −11.73 mm. Its strongly curved rear face gives G1 most of its negative power.
 
-The nominal wide-open losses are at host H10A/H11/H12. Unapplied best-RMS axial sensor shift is approximately +4.67 um at wide open; the delivered model retains its Gaussian sensor fit and does not secretly optimize it to this RMS plane. D80 is d-line geometric spot diameter, not diffraction-aware or factory MTF.
+### L3 · Biconcave element
 
-Gap sensitivity at each separately solved refocused frame corner, wide open:
+nd 1.51680, νd 64.20, BK7-family glass, f = −40.00 mm. L3 adds negative power with considerably less dispersion than L2.
 
-| Assumed gap mm | Corner angle deg | Retained sampled interior stop-area weight | Interpretation |
-|---:|---:|---:|---|
-| 2 | 3.788367 | 94.53125% | Similar conditional passage to nominal |
-| 5 | 3.795087 | 94.53125% | Delivered nominal |
-| 10 | 3.804901 | 93.359375% | Additional converter-front clipping |
-| 20 | 3.823452 | 45.3125% | Severe modeled front clipping / native aim-limit sensitivity |
-| 30 | 3.850810 | 0.78125% | Corner nearly lost; at f/8 and f/11 no sampled corner transmission |
+### L4 · Positive meniscus
 
-Large-gap native `noBracket` failures are retained separately from direct clipping. These are failed/blocked native aims, not calibrated physical transmission fractions. The table reports accepted sample weight only. It does not establish exact UR-E4 spacing from the optical outcome or claim the entire 2–30 mm interval is usable. The final model exposes only 5 mm; no gap slider, zoom interpolation or solved alternative focus positions are included as production states.
+nd 1.84666, νd 23.78, dense-flint class 847238, f = +26.88 mm. L4 completes the negative first group immediately ahead of the stop.
 
-At 5 mm and converter caps scaled to 90%, wide-open corner retained weight is 93.359375%; at 95% and 105% it is 94.53125%. All these cap cases pass native/default geometry and the independent co-radial clearance checks. f/8 passes all sampled corner interior/rim rays across these nominal-gap cap bounds. These tests make the cap dependence visible; actual mechanical vignetting, Fresnel/coating transmission and illumination remain unknown. Stop-area sample weight is not calibrated incident-pupil energy.
+### L5 · Biconvex aspherical element
 
-## Native verification and custody
+nd 1.60602, νd 57.44, Hoya BACD2 comparison glass, f = +17.50 mm. Its aspherical front surface receives light from the stop and begins the positive second group.
 
-`verify.mjs` exercises actual `validateDraft`, `importJson`, `exportJson`, `exportDataTs`, storage restore/reopen, `prepareRuntimeState`, `solveChiefRay`, `prepareAimedPupilLaunchForState` and `prepareAimedPupilTrace`. Strict TS checking passes. Reopen preserves the model; unsupported focus/zoom controls leave the same coordinates. The required `closeFocusM=1e15` is an unused infinity-only compatibility scalar, not a finite distance claim.
+### L6–L7 · Camera doublet
 
-Across **107,520 pupil samples**, independent Newton/asphere/Snell tracing agrees with native success/failure admission and image coordinates for transmitted rays to **1.185e-12 mm**. Native failure reasons and independent clipping details are logged separately. Independent near-axis Snell finite differences reproduce ABCD for every tested gap/cap case. Default geometry validation passes, minimum independent co-radial separation **0.100 mm**, no override or trimming. Both literal source matrices and solved states remain replayable.
+- **L6, positive meniscus.** nd 1.67790, νd 55.52, glass class 678555, f = +16.05 mm. This is the lower-dispersion positive member.
+- **L7, negative meniscus.** nd 1.84666, νd 23.78, dense-flint class 847238, f = −9.14 mm. Its strongly curved rear surface leaves the cemented pair with a focal length of −46.62 mm.
 
-This is a source-pinned native data/import/trace qualification, not browser desktop/mobile GUI QA or a public catalog integration. Ron authorized the modeled interface/focus estimates for the next batch. It is eligible as this **scoped modeled pairing**, with the limitations visible in title/subtitle/specs/focus description and this analysis. It must not be relabeled exact production registration, calibrated illumination, AF travel or a full camera range. No PR/push, deployment, public upload or direct delivery to Ron occurred.
+### L8 · Weak biconvex element
+
+nd 1.64000, νd 60.21, glass class 640602, f = +56.53 mm. The nearly flat front face and convex rear face provide the last positive contribution in G2.
+
+### L9 · Rear focusing element
+
+nd 1.48749, νd 70.45, FC5-class glass, f = +24.49 mm. This biconvex singlet forms G3. Its position determines the final conjugate at the sensor.
+
+## Glass Identification and Selection
+
+Suzuki gives d-line and g-line indices and Abbe numbers for all six converter glasses. The catalog equivalents above reproduce the published d-line indices within 0.000004 and the Abbe numbers within 0.007. Hoya FCD1 matches both printed coordinates of E2 and E3 and gives ng 1.504512 against the printed 1.504510. The two ED designations follow their position, dispersion and Nikon’s account of the chromatic correction. The production glass suppliers and melts are unknown. [Converter patent, Table 1 and equation (b)](https://patents.google.com/patent/US6563644B2/en) · [Nikon, Tale 24](https://imaging.nikon.com/imaging/information/story/0024/)
+
+The camera patent supplies nd and νd. The named camera glasses indicate catalog equivalents or families. In particular, BACD2 differs from L5 by about +0.00136 in nd and −0.72 in νd. The asphere retains L5’s printed refractive index and Abbe number. [Camera patent, Table 1](https://patents.google.com/patent/JP2003177313A/en)
+
+## Focus Mechanism
+
+Nikon describes a stepping motor moving G3 for focus. With the estimated 5.0 mm converter-to-camera spacing, G3 must move 0.621397 mm toward the subject to bring infinity to the fixed sensor. The air gap ahead of L9 decreases from 22.95625 to 22.33485 mm. Its rear gap increases from 5.32665 to 5.94805 mm. This establishes one calculated infinity position. Nikon gives neither the closest object-to-image distance nor a close-up reproduction ratio for this combination in the cited sources. [Nikon, Tale 22, section V](https://imaging.nikon.com/imaging/information/story/0022/) · [Nikon, Tale 24](https://imaging.nikon.com/imaging/information/story/0024/)
+
+## Aspherical Surfaces
+
+The converter has spherical surfaces throughout. Camera surface H10A is the object-side face of L5. The Japanese patent’s conic factor of 1.6443 corresponds to a standard conic constant of +0.6443. For radial height in millimetres, its even-order coefficients are A4 = −1.0430 × 10⁻⁴, A6 = +3.2666 × 10⁻⁷, A8 = −6.3441 × 10⁻⁸ and A10 = +1.0256 × 10⁻⁹. At the 3.50 mm rim the surface lies about 0.013 mm shallower than a sphere of the same vertex radius. [Camera patent, ¶0036 and Table 1](https://patents.google.com/patent/JP2003177313A/en)
+
+## Aperture and Field
+
+The camera’s telephoto design gives a wide-open stop radius of 3.2811 mm. With this opening, the chief ray reaches the nominal sensor corner at an image height of 4.466 mm and a half-field angle of 3.80°. The converter rims follow its Figure 1 outline. The camera rims use half its patent’s effective diameters. All pass the axial bundle and the corner chief ray. Some outer corner rays meet rims within G2.
+
+Nikon documents two exposure settings and specifies a filter at the smaller setting. The manual gives the two numerical settings only at wide angle. The optical model therefore shows the wide-open aperture at telephoto. [COOLPIX 4300 manual, pp. 107 and 145](https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP4300man.pdf#page=54)
+
+## Sources
+
+- Converter prescription, group powers and comparative examples. [US 6,563,644 B2](https://patents.google.com/patent/US6563644B2/en)
+- Camera prescription, effective diameters, asphere and telephoto spacings. [JP 2003-177313 A](https://patents.google.com/patent/JP2003177313A/en)
+- Nikon’s optical sections and accounts of the production lenses. [TC-E3ED, Figure 5 at right](https://imaging.nikon.com/imaging/information/story/0024/img/img3.jpg) · [Tale 24, converter lenses](https://imaging.nikon.com/imaging/information/story/0024/) · [Tale 22, COOLPIX 4300](https://imaging.nikon.com/imaging/information/story/0022/)
+- Camera and accessory specifications. [COOLPIX 4300 manual](https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP4300man.pdf) · [Nikon accessory chart](https://cdn-10.nikon-cdn.com/pdf/coolpixaccessories.pdf)
