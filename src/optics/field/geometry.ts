@@ -27,6 +27,7 @@ import { traceToStopViaGeneralized } from "../trace/stopTrace.js";
 import type { TraceOptions } from "../trace/types.js";
 
 const CONJUGATE_REFERENCE_PUPIL_FRACTION = 0.1;
+const FIELD_GEOMETRY_BY_STATE = new WeakMap<PreparedGeometry, Readonly<FieldGeometryState>>();
 
 /** Entrance-pupil geometry for current focus/zoom state. */
 export interface EntrancePupilState {
@@ -43,9 +44,17 @@ export interface EntrancePupilState {
  * used to seed chief-ray solving for the current focus/zoom/aberration state.
  *
  * @param state - prepared geometry for the current controls
- * @returns field half-angle and entrance-pupil ratios for this state
+ * @returns immutable field half-angle and entrance-pupil ratios shared by callers of this state
  */
-export function computeFieldGeometry(state: PreparedGeometry): FieldGeometryState {
+export function computeFieldGeometry(state: PreparedGeometry): Readonly<FieldGeometryState> {
+  const cached = FIELD_GEOMETRY_BY_STATE.get(state);
+  if (cached) return cached;
+  const geometry = Object.freeze(solveFieldGeometry(state));
+  FIELD_GEOMETRY_BY_STATE.set(state, geometry);
+  return geometry;
+}
+
+function solveFieldGeometry(state: PreparedGeometry): FieldGeometryState {
   const stopIndex = state.lens.stop.surfaceIndex;
   const delta = 1e-4;
 

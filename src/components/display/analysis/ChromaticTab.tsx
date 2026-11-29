@@ -1,21 +1,17 @@
 /** Chromatic tab shares request identity for intrinsic LoCA and moved sensor metrics. */
 import { useMemo } from "react";
-import {
-  createAnalysisRequest,
-  createAnalysisComputationContext,
-  summarizeChromaticFieldFocus,
-} from "../../../optics/analysis.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
+import { createAnalysisRequest } from "../../../optics/analysis.js";
 import {
   CHROMATIC_CHANNEL_ORDER,
   chromaticChannelLineList,
   chromaticChannelWavelengthLabel,
   lensChromaticReference,
 } from "../../../optics/chromatic.js";
-import { probe } from "../../../utils/perfProbe.js";
 import ChromaticFieldCurvaturePlot from "./ChromaticFieldCurvaturePlot.js";
 import LateralColorChart from "./LateralColorChart.js";
 import LongitudinalChromaticFocusChart from "./LongitudinalChromaticFocusChart.js";
-import { AnalysisEmptyState, AnalysisMetricRow } from "./analysisUi.js";
+import { AnalysisPending, AnalysisEmptyState, AnalysisMetricRow } from "./analysisUi.js";
 import {
   formatChromaticZone,
   formatOmittedChannels,
@@ -101,23 +97,13 @@ function partialLateralFieldsNote(lateral: LateralColorCurveResult): string {
 
 export default function ChromaticTab(props: ChromaticTabProps) {
   const { analysisContext, t } = props;
-  const perspectiveRequest = analysisContext?.request;
-  const perspectiveAnalysis = useMemo(
-    () =>
-      perspectiveRequest?.pose?.active
-        ? createAnalysisComputationContext(perspectiveRequest).computePerspectiveChromaticAnalysis()
-        : null,
-    [perspectiveRequest],
-  );
-  const intrinsicLongitudinal = useMemo(
-    () =>
-      perspectiveRequest?.pose?.active
-        ? createAnalysisComputationContext(perspectiveRequest).computeIntrinsicLongitudinalChromaticFocus()
-        : null,
-    [perspectiveRequest],
-  );
+  const perspectiveRequest = useTabAnalysisRequest(analysisContext);
+  const movedRequest = perspectiveRequest?.pose?.active ? perspectiveRequest : undefined;
+  const { data: perspectiveAnalysis } = useAnalysisJob("computePerspectiveChromaticAnalysis", movedRequest);
+  const { data: intrinsicLongitudinal } = useAnalysisJob("computeIntrinsicLongitudinalChromaticFocus", movedRequest);
 
-  if (perspectiveRequest?.pose?.active) {
+  if (movedRequest) {
+    if (perspectiveAnalysis === undefined || intrinsicLongitudinal === undefined) return <AnalysisPending t={t} />;
     return (
       <div style={{ padding: "8px 0" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 16, fontSize: 9.5 }}>
@@ -173,9 +159,10 @@ function CenteredChromaticTab({
   analysisContext,
 }: ChromaticTabProps) {
   const preparedState = usePreparedAnalysisState({ L, focusT, zoomT, aberrationT, preparedState: preparedStateProp });
+  const sharedRequest = useTabAnalysisRequest(analysisContext);
   const fieldRequest = useMemo(
     () =>
-      analysisContext?.request ??
+      sharedRequest ??
       createAnalysisRequest({
         preparedState,
         dynamicEFL: L.EFL,
@@ -183,30 +170,14 @@ function CenteredChromaticTab({
         currentPhysStopSD,
         fieldGeometry,
       }),
-    [analysisContext, preparedState, L, currentEPSD, currentPhysStopSD, fieldGeometry],
+    [sharedRequest, preparedState, L, currentEPSD, currentPhysStopSD, fieldGeometry],
   );
-  const fieldContext = useMemo(
-    () => analysisContext ?? createAnalysisComputationContext(fieldRequest),
-    [analysisContext, fieldRequest],
-  );
+  const fieldContext = analysisContext ?? fieldRequest;
   const channelReference = lensChromaticReference(L.elements);
-  const analysis = useMemo(
-    () => probe("computeChromaticAnalysis", () => fieldContext.computeChromaticAnalysis()),
-    [fieldContext],
-  );
-  const fieldFocus = useMemo(
-    () =>
-      probe("computeChromaticFieldFocusSummary", () => {
-        const bundle = fieldContext.computeFieldCurvatureBundle();
-        const result = bundle.chromaticFieldCurvature;
-        return { result, summary: summarizeChromaticFieldFocus(result) };
-      }),
-    [fieldContext],
-  );
-  const rayTraceAnalysis = useMemo(
-    () => probe("computeChromaticRayFanAnalysis", () => fieldContext.computeChromaticRayFanAnalysis()),
-    [fieldContext],
-  );
+  const { data: analysis } = useAnalysisJob("computeChromaticAnalysis", fieldContext);
+  const { data: fieldFocus } = useAnalysisJob("computeChromaticFieldFocusSummary", fieldContext);
+  const { data: rayTraceAnalysis } = useAnalysisJob("computeChromaticRayFanAnalysis", fieldContext);
+  if (!analysis || !fieldFocus || !rayTraceAnalysis) return <AnalysisPending t={t} />;
 
   const longitudinal = analysis.longitudinalFocus;
   const lateral = analysis.lateralColor;

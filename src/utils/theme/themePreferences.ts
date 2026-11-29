@@ -67,6 +67,8 @@ function isLightVariant(variant: ThemeVariant): boolean {
   return variant === "light" || variant === "lightHC";
 }
 
+const holidayVariants = new WeakMap<HolidayTheme, Partial<Record<ThemeVariant, Theme>>>();
+
 /**
  * Build a holiday-tinted Theme by merging the holiday's accent overrides onto the
  * resolved base variant. The base Theme already carries every color token
@@ -75,12 +77,17 @@ function isLightVariant(variant: ThemeVariant): boolean {
  */
 export function buildHolidayTheme(dark: boolean, highContrast: boolean, holiday: HolidayTheme): Theme {
   const variant = resolveThemeVariant(dark, highContrast);
+  const variants = holidayVariants.get(holiday) ?? {};
+  if (variants[variant]) return variants[variant];
   const base = themes[variant];
-  return createTheme({
+  const theme = createTheme({
     ...base,
     ...holiday.overrides.base,
     ...(isLightVariant(variant) ? holiday.overrides.light : {}),
   });
+  variants[variant] = theme;
+  holidayVariants.set(holiday, variants);
+  return theme;
 }
 
 /**

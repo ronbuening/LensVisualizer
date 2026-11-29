@@ -1,4 +1,4 @@
-import type { PerspectiveVignettingAnalysis } from "../../../../optics/perspective.js";
+import type { PerspectiveVignettingAnalysis } from "../../../hooks/analysisTransport.js";
 import type { Theme } from "../../../../types/theme.js";
 import { AnalysisMetricRow } from "../analysisUi.js";
 import PerspectiveSignedChart from "./PerspectiveSignedChart.js";

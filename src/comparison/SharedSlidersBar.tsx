@@ -28,6 +28,7 @@
  * @param {boolean}  props.isWide                  — true when viewport is desktop-width
  */
 
+import { useCallback, useEffect } from "react";
 import { formatSharedFocusDist, sharedFNumber } from "./comparisonSliders.js";
 import type { FocusPairResult, AperturePairResult, ZoomPairResult, MovementPairResult } from "./comparisonSliders.js";
 import {
@@ -48,6 +49,7 @@ import type { GroupMovementMode } from "../types/groupMovement.js";
 import SharedSliderSection from "./SharedSliderSection.js";
 import SharedFStopQuickSelect from "./SharedFStopQuickSelect.js";
 import SliderResetButton from "../components/controls/SliderResetButton.js";
+import useInteractionSignal from "../components/hooks/useInteractionSignal.js";
 import { textRun } from "../utils/text.js";
 
 interface SharedSlidersBarProps {
@@ -66,6 +68,7 @@ interface SharedSlidersBarProps {
   onFocusPointerDown: (value?: number) => void;
   onAperturePointerDown: (value?: number) => void;
   onSliderPointerUp?: () => void;
+  onInteractionChange?: (interacting: boolean) => void;
   focusPair: FocusPairResult;
   aperturePair: AperturePairResult;
   zoomPair: ZoomPairResult | null;
@@ -99,6 +102,7 @@ export default function SharedSlidersBar({
   onFocusPointerDown,
   onAperturePointerDown,
   onSliderPointerUp,
+  onInteractionChange,
   focusPair,
   aperturePair,
   zoomPair,
@@ -115,6 +119,17 @@ export default function SharedSlidersBar({
   theme: t,
   isWide,
 }: SharedSlidersBarProps) {
+  const { interacting, beginInteraction, endInteraction, onChangeActivity } = useInteractionSignal();
+  useEffect(() => {
+    onInteractionChange?.(interacting);
+  }, [interacting, onInteractionChange]);
+
+  const handlePointerUp = useCallback(() => {
+    endInteraction();
+    onSliderPointerUp?.();
+  }, [endInteraction, onSliderPointerUp]);
+  const sliderEvents = { onPointerDown: beginInteraction, onChangeActivity, onPointerUp: handlePointerUp };
+
   const { commonPoint: focusCP, minCloseFocus } = focusPair;
   const { commonPoint: apertureCP, widerFOPEN, sharedMaxFstop, fNumberA, fNumberB } = aperturePair;
   const fNum = sharedFNumber(sharedStopdownT, widerFOPEN, sharedMaxFstop);
@@ -175,7 +190,7 @@ export default function SharedSlidersBar({
   const quickStopSelect = (value: number) => {
     const stopT = Math.log(value / widerFOPEN) / Math.log(sharedMaxFstop / widerFOPEN);
     onSharedStopdownChange(Math.max(0, Math.min(1, stopT)), true);
-    onSliderPointerUp?.();
+    handlePointerUp();
   };
   const handleSharedShiftChange = (value: number) => {
     onSharedShiftChange(snapToZeroStop(value, movementPair?.shiftStepMm ?? 0));
@@ -185,11 +200,11 @@ export default function SharedSlidersBar({
   };
   const handleSharedShiftReset = () => {
     handleSharedShiftChange(0);
-    onSliderPointerUp?.();
+    handlePointerUp();
   };
   const handleSharedTiltReset = () => {
     handleSharedTiltChange(0);
-    onSliderPointerUp?.();
+    handlePointerUp();
   };
   const signed = (value: number, digits: number, unit: string) =>
     `${value > 0 ? "+" : ""}${value.toFixed(digits)} ${unit}`;
@@ -241,7 +256,7 @@ export default function SharedSlidersBar({
             maxLabel={zoomMaxLabel}
             sliderValue={sharedZoomT}
             onSliderChange={onSharedZoomChange}
-            onPointerUp={onSliderPointerUp}
+            {...sliderEvents}
             markerPositions={zoomMarkerPositions}
             action={movementAvailabilityA.zoom || movementAvailabilityB.zoom ? motionButton("zoom", "zoom") : undefined}
             readouts={
@@ -288,7 +303,7 @@ export default function SharedSlidersBar({
             sliderMax={movementPair.shiftRangeMm[1]}
             sliderStep={movementPair.shiftStepMm}
             onSliderChange={handleSharedShiftChange}
-            onPointerUp={onSliderPointerUp}
+            {...sliderEvents}
             action={
               <SliderResetButton axisLabel="shift" value={sharedShiftMm} onReset={handleSharedShiftReset} t={t} />
             }
@@ -327,7 +342,7 @@ export default function SharedSlidersBar({
             sliderMax={movementPair.tiltRangeDeg[1]}
             sliderStep={movementPair.tiltStepDeg}
             onSliderChange={handleSharedTiltChange}
-            onPointerUp={onSliderPointerUp}
+            {...sliderEvents}
             action={<SliderResetButton axisLabel="tilt" value={sharedTiltDeg} onReset={handleSharedTiltReset} t={t} />}
             readouts={
               <>
@@ -364,8 +379,8 @@ export default function SharedSlidersBar({
           disabledReason="No modeled focus travel data"
           onSliderChange={onSharedFocusChange}
           onDirectChange={(value) => onSharedFocusChange(value, true)}
-          onPointerDown={() => onFocusPointerDown(sharedFocusT)}
-          onPointerUp={onSliderPointerUp}
+          onDetentStart={onFocusPointerDown}
+          {...sliderEvents}
           markerPositions={showFocusCP ? [focusCP] : []}
           action={
             movementAvailabilityA.focus || movementAvailabilityB.focus ? motionButton("focus", "focus") : undefined
@@ -408,8 +423,8 @@ export default function SharedSlidersBar({
           sliderValue={sharedStopdownT}
           onSliderChange={onSharedStopdownChange}
           onDirectChange={(value) => onSharedStopdownChange(value, true)}
-          onPointerDown={() => onAperturePointerDown(sharedStopdownT)}
-          onPointerUp={onSliderPointerUp}
+          onDetentStart={onAperturePointerDown}
+          {...sliderEvents}
           markerPositions={showApertureCP ? [apertureCP] : []}
           readouts={
             <div>
