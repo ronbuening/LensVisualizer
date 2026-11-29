@@ -27,7 +27,7 @@ const LENS_DATA = {
     focalLengthMm: { marketing: 200, design: 194.96 },
     fNumber: { marketing: 2.8, design: 2.8 },
     closeFocusM: { marketing: 1.2 },
-    specs: ["9 ELEMENTS / 8 GROUPS", "DESIGN f = 194.96 mm", "ALL SPHERICAL", "2 ED ELEMENTS"],
+    specs: ["9 ELEMENTS / 8 GROUPS", "DESIGN f = 194.99 mm", "ALL SPHERICAL", "2 ED ELEMENTS", "INNER FOCUS"],
   },
   source: {
     patentNumber: "US 5,325,234 A",
@@ -61,7 +61,7 @@ const LENS_DATA = {
       focalLengthMm: 144.28,
       apd: "inferred",
       apdNote: "Ricoh identifies L2 as ED glass in its optical section.",
-      role: "First of two low-dispersion menisci that share the positive power of G1a.",
+      role: "Stronger of the two ED menisci that share the positive power of G1a.",
     },
     {
       id: 3,
@@ -187,7 +187,7 @@ const LENS_DATA = {
       },
     ],
     description:
-      "PUBLISHED inner focus. The cemented L6/L7 doublet moves 12.92 mm toward the film from infinity to the patent's 1.4 m setting. Intermediate positions are calculated. The production lens focuses to 1.2 m.",
+      "PUBLISHED inner focus. The cemented L6/L7 doublet moves 12.92 mm toward the film from infinity to 1.4 m. Ten intermediate positions are calculated for the fixed film plane. The production lens focuses to 1.2 m from the film.",
   },
   gaps: {
     STO: {
