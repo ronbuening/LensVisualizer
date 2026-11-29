@@ -51,7 +51,7 @@ Canon's June 1979 New FD 70–150 mm f/4.5 has 12 elements in nine groups, a six
   | -------------- | ------------------ | -------: | ----: |
   | L1, L5, L8     | Ohara S-TIH4       | −1.2×10⁻⁶ | +0.01 |
   | L2             | Ohara S-BAH11      | −2.1×10⁻⁶ | +0.03 |
-  | L3, L4, L6, L7 | Hikari J-SK14      | +1.1×10⁻⁸ | −0.01 |
+  | L3, L4, L6, L7 | Hoya BACD14        | +8.2×10⁻⁷ | −0.01 |
   | L9             | Ohara S-BAL12      | −4.1×10⁻⁶ | −0.04 |
   | L10            | Hikari J-BASF6     | +1.6×10⁻⁸ | −0.03 |
   | L11            | Ohara S-TIM27      | −1.2×10⁻⁶ | −0.03 |
@@ -63,6 +63,15 @@ At wide, middle and telephoto the model gives focal lengths of 72.012, 108.073 a
 
 - R5 and R6: flat lands from the 12.02 mm clear radius out to 12.9 mm, the square edge Figure 4 draws for all three elements of group II. The faces themselves meet 12.038 mm from the axis, so the drawn outline is a square rim rather than a continuation of the curves. The clear radius is unchanged, so corner pupil transmission stays at 56%, 50% and 39% at wide, middle and telephoto.
 - The other rims were compared again with Figure 4 at its proven scale: the 104.442 mm span from R1 to R21 at the middle setting, which also reproduces the drawn sags of R2, R4 and R21 within about 0.3 mm. None changed. MIR's coarser wide-position section also draws group II square, and draws the group IV elements 1–2 mm larger; Figure 4 governs there.
+
+2026-11-29 diagram review:
+
+- The section at the middle setting was laid over Figure 4. The vertex crossings fix the scale at 104.44 mm from R1 to R21 and reproduce l1, l2 and l3 within 0.05 mm; the drawn axis tilts about 0.3°. The drawn edges, averaged above and below the axis, give 25.30 mm for group I, 12.86 mm for group II, 13.47 mm for L6, 13.55 mm for L7–L8, 10.55 and 10.54 mm for L9 and L10, 9.49 mm for L11 and 11.23 mm for L12. Each lies within 0.7% of the clear radius used. The diaphragm marks sit 3.81 mm ahead of R14 with an opening of about 10.27 mm. No rim changed.
+- The R5 and R6 lands cost no light at any field angle at the three printed settings or at six settings between them. Figure 4 draws the square group II edge that they form, so they stay. Corner transmission remains 56%, 50% and 39%.
+- L3, L4, L6 and L7: Hikari J-SK14 → Hoya BACD14. Both rows give 1.60311 and 60.7 at the printed precision, and Hoya was a Japanese glass supplier of the period. At wide the C, F and g paraxial foci move by about 1 µm. Figures 5 and 6 plot spherical aberration with the sine condition, astigmatism and distortion, with no curves for other wavelengths, so no chromatic comparison is possible. L10 keeps Hikari J-BASF6, the only listed row that gives 1.66755 and 41.9.
+- The air space from R13 to the diaphragm was labelled l3, but it holds only the part of the printed l3 in front of the diaphragm, 1.56 of 5.40 mm at wide. Its label is now "l3 to STO".
+- From wide to telephoto, groups I and III move 26.585 mm toward the subject, together and without reversal through every intermediate setting. l1 + l2 stays 32.497 mm and l2 + l3 stays 34.514 mm. Groups II and IV, the diaphragm and the film plane stay fixed. Paraxial focus ranges from −0.147 mm near 87 mm to +0.164 mm near 128 mm, inside the patent's allowance of 0.038 times the f-number, 0.171 mm. For the 1.5 m plots, Figure 6 gives object heights of 356, 256 and 165 mm. For the 21.6 mm image height of Figure 5, these correspond to about 0.061×, 0.084× and 0.131×, in line with Canon's 0.06× and 0.13×.
+- Element names, shapes against the radius signs, roles, focal lengths, the cemented brackets C1–C3, the group captions I–IV, the diaphragm position and the infinity-only focus text agree with the patent. No element carries a special-dispersion tag. Canon lists none, MIR's section marks none, and the patent states that all elements use commonly available glass.
 
 ## Remaining Questions
 

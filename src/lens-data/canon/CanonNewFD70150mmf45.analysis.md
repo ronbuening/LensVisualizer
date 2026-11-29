@@ -34,20 +34,20 @@ The focal lengths below are for individual thick elements in air. The three ceme
 
 ### L3 · Biconcave singlet
 
-nd = 1.60311, νd = 60.7, Hikari J-SK14 equivalent, f = −70.30 mm. L3 opens the beam in group II. Its stronger rear curve faces the next negative element across a 2.44 mm axial gap.
+nd = 1.60311, νd = 60.7, Hoya BACD14 equivalent, f = −70.30 mm. L3 opens the beam in group II. Its stronger rear curve faces the next negative element across a 2.44 mm axial gap.
 
 ### L4–L5 · Negative doublet C2
 
-- **L4, biconcave.** nd = 1.60311, νd = 60.7, Hikari J-SK14 equivalent, f = −46.79 mm. Its negative power exceeds the positive contribution of L5.
+- **L4, biconcave.** nd = 1.60311, νd = 60.7, Hoya BACD14 equivalent, f = −46.79 mm. Its negative power exceeds the positive contribution of L5.
 - **L5, biconvex.** nd = 1.7552, νd = 27.5, Ohara S-TIH4 equivalent, f = +67.31 mm. The higher-index flint gives the cemented face R7 converging power. The doublet as a whole diverges, with f = −156.64 mm.
 
 ### L6 · Biconvex singlet
 
-nd = 1.60311, νd = 60.7, Hikari J-SK14 equivalent, f = +88.86 mm. L6 begins the moving third group. Most of its refraction takes place at the rear face, followed by a 0.15 mm air gap.
+nd = 1.60311, νd = 60.7, Hoya BACD14 equivalent, f = +88.86 mm. L6 begins the moving third group. Most of its refraction takes place at the rear face, followed by a 0.15 mm air gap.
 
 ### L7–L8 · Positive doublet C3
 
-- **L7, biconvex.** nd = 1.60311, νd = 60.7, Hikari J-SK14 equivalent, f = +54.50 mm. It supplies the converging power of the doublet.
+- **L7, biconvex.** nd = 1.60311, νd = 60.7, Hoya BACD14 equivalent, f = +54.50 mm. It supplies the converging power of the doublet.
 - **L8, negative meniscus.** nd = 1.7552, νd = 27.5, Ohara S-TIH4 equivalent, f = −76.71 mm. It bends the beam at the cemented face R12 and has a nearly flat rear face. R12 curves in the opposite direction to R2. Ikemori associates this arrangement with control of distortion and astigmatism through the zoom range.
 
 ### L9 · Biconcave relay entrance
