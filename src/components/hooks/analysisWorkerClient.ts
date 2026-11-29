@@ -74,7 +74,10 @@ export type AnalysisWorkerReply =
   | { type: "result"; id: number; method: AnalysisMethod; data: AnalysisResult<AnalysisMethod> }
   | { type: "error"; id: number; method: AnalysisMethod; name: string; message: string; section?: AnalysisSectionId };
 
-type Outcome<T> = { data: T } | { error: Error };
+export interface AnalysisJobDelivery<M extends AnalysisMethod> {
+  key: string;
+  outcome: { data: AnalysisResult<M> } | { error: Error };
+}
 type WorkerStatus = "ready" | "pending" | "unavailable";
 
 export class AnalysisWorkerClient {
@@ -84,7 +87,11 @@ export class AnalysisWorkerClient {
   private listeners = new Set<() => void>();
   private slots = new Map<
     AnalysisMethod,
-    { id: number; deliver: (reply: Exclude<AnalysisWorkerReply, { type: "unavailable" }>) => void }
+    {
+      id: number;
+      keys: Map<number, string>;
+      deliver: (key: string, reply: Exclude<AnalysisWorkerReply, { type: "unavailable" }>) => void;
+    }
   >();
 
   constructor(
@@ -118,31 +125,36 @@ export class AnalysisWorkerClient {
   };
 
   /**
-   * Subscribe to the latest invocation of one accessor on this panel.
+   * Run one accessor and forward advancing results to its current subscriber.
    * @param method - independent replacement slot
    * @param state - exact inputs for rebuilding the analysis request
-   * @param receive - called only for the currently subscribed invocation
-   * @returns cleanup for a superseded state or hidden section
+   * @param receive - receives each result with the key of the state that produced it
+   * @param key - exact state key, reusable across the drawer's accessors
+   * @returns cleanup for the section when it stops using this accessor
    */
   compute<M extends AnalysisMethod>(
     method: M,
     state: AnalysisJobState,
-    receive: (outcome: Outcome<AnalysisResult<M>>) => void,
+    receive: (delivery: AnalysisJobDelivery<M>) => void,
+    key = analysisJobKey(state),
   ): () => void {
     if (this.failed) return () => {};
     const id = ++this.serial;
+    const keys = this.slots.get(method)?.keys ?? new Map<number, string>();
+    keys.set(id, key);
     this.slots.set(method, {
       id,
-      deliver: (reply) => {
+      keys,
+      deliver: (resultKey, reply) => {
         if (reply.type === "result") {
           // Method and invocation id are checked together before dispatch.
-          receive({ data: reply.data as AnalysisResult<M> });
+          receive({ key: resultKey, outcome: { data: reply.data as AnalysisResult<M> } });
         } else {
           const error = reply.section
             ? new AnalysisSectionUnavailableError(reply.section, reply.message)
             : new Error(reply.message);
           error.name = reply.name;
-          receive({ error });
+          receive({ key: resultKey, outcome: { error } });
         }
       },
     });
@@ -154,9 +166,15 @@ export class AnalysisWorkerClient {
           if (worker !== this.worker) return;
           if (data.type === "unavailable") return this.unavailable();
           const slot = this.slots.get(data.method);
-          if (slot?.id !== data.id) return;
-          this.slots.delete(data.method);
-          slot.deliver(data);
+          const resultKey = slot?.keys.get(data.id);
+          if (!slot || resultKey === undefined) return;
+          // IDs increase in insertion order. A newer reply retires skipped and late jobs too.
+          for (const pendingId of slot.keys.keys()) {
+            if (pendingId > data.id) break;
+            slot.keys.delete(pendingId);
+          }
+          if (!slot.keys.size) this.slots.delete(data.method);
+          slot.deliver(resultKey, data);
           this.notify();
         };
         worker.onerror = worker.onmessageerror = () => {
@@ -175,11 +193,9 @@ export class AnalysisWorkerClient {
     return () => {
       if (this.slots.get(method)?.id !== id) return;
       this.slots.delete(method);
-      // A replacement in the same effect flush keeps its place in the worker's queue.
-      queueMicrotask(() => {
-        if (!this.slots.has(method))
-          this.worker?.postMessage({ type: "cancel", method, id } satisfies AnalysisWorkerRequest);
-      });
+      for (const pendingId of keys.keys()) {
+        this.worker?.postMessage({ type: "cancel", method, id: pendingId } satisfies AnalysisWorkerRequest);
+      }
       this.notify();
     };
   }

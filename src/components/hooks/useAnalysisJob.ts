@@ -1,12 +1,19 @@
 /** Selects the live panel worker or the synchronous context used by standalone and prerendered tabs. */
-import { createContext, useContext, useEffect, useEffectEvent, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import {
   createAnalysisComputationContext,
   type AnalysisComputationContext,
   type AnalysisRequest,
 } from "../../optics/analysis.js";
 import { probe } from "../../utils/perfProbe.js";
-import type { AnalysisClient, AnalysisJobState, AnalysisMethod, AnalysisResult } from "./analysisWorkerClient.js";
+import {
+  analysisJobKey,
+  type AnalysisClient,
+  type AnalysisJobDelivery,
+  type AnalysisJobState,
+  type AnalysisMethod,
+  type AnalysisResult,
+} from "./analysisWorkerClient.js";
 
 interface AnalysisJobSource {
   client: AnalysisClient;
@@ -42,32 +49,41 @@ export function useAnalysisJob<M extends AnalysisMethod>(
 ): { data: AnalysisResult<M> | undefined; pending: boolean } {
   const source = useContext(AnalysisJobContext);
   const client = context ? source?.client : undefined;
-  const key = source?.key;
   const lensSelection = source?.lensSelection;
-  const [last, setLast] = useState<{
-    method: M;
-    lensSelection: object;
-    key: string;
-    comaDetailFieldFraction?: number;
-    outcome: { data: AnalysisResult<M> } | { error: Error };
-  }>();
+  const section = useMemo(() => ({ client, lensSelection, method }), [client, lensSelection, method]);
+  const job = useMemo(() => {
+    if (!source || comaDetailFieldFraction === undefined) return source;
+    const state = { ...source.state, comaDetailFieldFraction };
+    return { state, key: analysisJobKey(state) };
+  }, [source, comaDetailFieldFraction]);
+  const key = job?.key;
+  const [last, setLast] = useState<AnalysisJobDelivery<M> & { section: typeof section; data?: AnalysisResult<M> }>();
+  const receive = useCallback(
+    (delivery: AnalysisJobDelivery<M>) => {
+      setLast((previous) => {
+        // An error from a passing slider state should leave the last usable chart visible.
+        const priorData = previous?.section === section ? previous.data : undefined;
+        return { ...delivery, section, data: "data" in delivery.outcome ? delivery.outcome.data : priorData };
+      });
+    },
+    [section],
+  );
+  const cancel = useRef<() => void>(undefined);
+  // A key change keeps the running batch subscribed. Only leaving this section releases it.
+  useEffect(
+    () => () => {
+      cancel.current?.();
+      cancel.current = undefined;
+    },
+    [receive],
+  );
   // Equivalent camera layouts can have fresh array identities. Only the exact optical key starts a job.
-  const subscribe = useEffectEvent(() => {
-    if (!source) return;
-    const state = comaDetailFieldFraction === undefined ? source.state : { ...source.state, comaDetailFieldFraction };
-    let live = true;
-    const cancel = source.client.compute(method, state, (outcome) => {
-      if (live)
-        setLast({ method, lensSelection: source.lensSelection, key: source.key, comaDetailFieldFraction, outcome });
-    });
-    return () => {
-      live = false;
-      cancel();
-    };
+  const request = useEffectEvent(() => {
+    if (client && job) cancel.current = client.compute(method, job.state, receive, job.key);
   });
   useEffect(() => {
-    if (client) return subscribe();
-  }, [client, lensSelection, key, method, comaDetailFieldFraction]);
+    request();
+  }, [receive, key]);
 
   const local = useMemo(() => {
     if (source || !context) return undefined;
@@ -75,8 +91,8 @@ export function useAnalysisJob<M extends AnalysisMethod>(
     return probe(method, () => fallback[method]()) as AnalysisResult<M>;
   }, [source, context, method]);
   if (!client) return { data: local, pending: false };
-  const previous = last?.lensSelection === lensSelection && last?.method === method ? last : undefined;
-  const current = previous && previous.key === key && previous.comaDetailFieldFraction === comaDetailFieldFraction;
+  const previous = last?.section === section ? last : undefined;
+  const current = previous && previous.key === key;
   if (current && "error" in previous.outcome) throw previous.outcome.error;
-  return { data: previous && "data" in previous.outcome ? previous.outcome.data : undefined, pending: !current };
+  return { data: previous?.data, pending: !current };
 }

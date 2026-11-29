@@ -55,35 +55,51 @@ export function createAnalysisJobHandler(lens: RuntimeLens) {
 }
 
 /**
- * Keep FIFO order across methods while replacing the waiting state for each method.
+ * Finish the newest state's waiting accessors together so they share one optical context.
  * @param run - one uninterrupted accessor call
  * @param defer - schedules the next job after yielding to incoming messages
  * @returns the worker's lens-local queue
  */
 export function createAnalysisScheduler(run: (job: AnalysisComputeMessage) => void, defer: (next: () => void) => void) {
-  const jobs = new Map<AnalysisMethod, AnalysisComputeMessage>();
+  const queued = new Map<AnalysisMethod, { key: string; job: AnalysisComputeMessage }>();
+  const batch = new Map<AnalysisMethod, AnalysisComputeMessage>();
   let scheduled = false;
   function next() {
-    const job = jobs.values().next().value;
+    if (!batch.size && queued.size) {
+      const newest = Array.from(queued.values()).at(-1)!;
+      for (const [method, { key, job }] of queued) {
+        if (key === newest.key) {
+          batch.set(method, job);
+          queued.delete(method);
+        }
+      }
+    }
+    const job = batch.values().next().value;
     if (job) {
-      jobs.delete(job.method);
+      batch.delete(job.method);
       run(job);
     }
-    scheduled = jobs.size > 0;
+    scheduled = batch.size > 0 || queued.size > 0;
     if (scheduled) defer(next);
   }
   return {
     enqueue(job: AnalysisComputeMessage) {
-      jobs.set(job.method, job);
+      // Reinsertion keeps recency even when the same method replaces a waiting job.
+      queued.delete(job.method);
+      queued.set(job.method, { key: analysisJobKey(job.state), job });
       if (!scheduled) {
         scheduled = true;
         defer(next);
       }
     },
     cancel(method: AnalysisMethod, id: number) {
-      if (jobs.get(method)?.id === id) jobs.delete(method);
+      if (queued.get(method)?.job.id === id) queued.delete(method);
+      if (batch.get(method)?.id === id) batch.delete(method);
     },
-    clear: () => jobs.clear(),
+    clear() {
+      queued.clear();
+      batch.clear();
+    },
   };
 }
 
@@ -93,7 +109,9 @@ function post(message: AnalysisWorkerReply) {
 
 function queueForLens(lens: RuntimeLens) {
   const handle = createAnalysisJobHandler(lens);
-  return createAnalysisScheduler(
+  // Port messages yield to incoming controls without the delay of nested timers.
+  const channel = new MessageChannel();
+  const scheduler = createAnalysisScheduler(
     (job) => {
       const { id, method } = job;
       try {
@@ -110,8 +128,19 @@ function queueForLens(lens: RuntimeLens) {
         });
       }
     },
-    (next) => setTimeout(next, 0),
+    (next) => {
+      channel.port1.onmessage = next;
+      channel.port2.postMessage(null);
+    },
   );
+  return {
+    ...scheduler,
+    clear() {
+      scheduler.clear();
+      channel.port1.close();
+      channel.port2.close();
+    },
+  };
 }
 
 if (typeof self !== "undefined" && typeof document === "undefined") {
