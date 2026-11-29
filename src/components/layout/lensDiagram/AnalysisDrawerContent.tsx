@@ -1,9 +1,7 @@
-import { useDeferredValue, useMemo, type ReactNode } from "react";
+import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
 import { ANALYSIS_TAB_RENDERERS } from "./analysisTabRenderers.js";
 import usePreparedAnalysisState from "../../display/analysis/usePreparedAnalysisState.js";
 import { createAnalysisComputationContext, createAnalysisRequest } from "../../../optics/analysis.js";
-import { analysisSamplingForQuality } from "../../../optics/analysis.js";
-import type { AnalysisQuality } from "../../../optics/analysis.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
@@ -66,24 +64,17 @@ export default function AnalysisDrawerContent({
   aberrationsExpanded,
   onAberrationsExpandedChange,
 }: AnalysisDrawerContentProps) {
-  // Defer the lens and all slider-derived inputs so analysis tabs only recompute when React
-  // has idle time, keeping the main viewport responsive during drag.
+  // Returning to the same lens before a deferred render finishes is a new selection too.
+  const lensSelection = useMemo(() => ({ L: currentL }), [currentL]);
   const currentAnalysisSnapshot = useMemo(
     () => ({
-      L: currentL,
+      lensSelection,
       zPos: currentZPos,
-      focusT,
-      zoomT,
-      aberrationT,
-      currentEPSD,
-      currentPhysStopSD,
-      dynamicEFL,
-      fNumber,
-      fieldGeometry,
       perspectiveTraceContext,
+      inputs: { focusT, zoomT, aberrationT, currentEPSD, currentPhysStopSD, dynamicEFL, fNumber, fieldGeometry },
     }),
     [
-      currentL,
+      lensSelection,
       currentZPos,
       focusT,
       zoomT,
@@ -96,17 +87,22 @@ export default function AnalysisDrawerContent({
       perspectiveTraceContext,
     ],
   );
-  // Defer one immutable snapshot so the lens, scalar controls and the prepared perspective
-  // context can never transiently describe different lenses or slider states. The lens is part
-  // of it because a converter or optical-configuration switch replaces it without a remount.
-  const analysisSnapshot = useDeferredValue(currentAnalysisSnapshot);
-  const { L, zPos, perspectiveTraceContext: deferredPerspectiveTraceContext } = analysisSnapshot;
-  const analysisInputs = useMemo(() => {
-    const { L: _L, zPos: _zPos, perspectiveTraceContext: _perspectiveTraceContext, ...inputs } = analysisSnapshot;
-    return inputs;
-  }, [analysisSnapshot]);
-  const analysisQuality: AnalysisQuality = sliderInteracting ? "interactive" : "settled";
-  const analysisSampling = useMemo(() => analysisSamplingForQuality(analysisQuality), [analysisQuality]);
+  // A deferred analysis pass can still block the next slider tick once it starts.
+  const [heldSnapshot, setHeldSnapshot] = useState(currentAnalysisSnapshot);
+  const releasedSnapshot =
+    sliderInteracting && heldSnapshot.lensSelection === lensSelection ? heldSnapshot : currentAnalysisSnapshot;
+  if (releasedSnapshot !== heldSnapshot) setHeldSnapshot(releasedSnapshot);
+
+  const deferredSnapshot = useDeferredValue(releasedSnapshot);
+  // An in-place converter or configuration switch needs its own controls and pose immediately.
+  const analysisSnapshot = deferredSnapshot.lensSelection === lensSelection ? deferredSnapshot : releasedSnapshot;
+  const analysisBusy = sliderInteracting || analysisSnapshot !== currentAnalysisSnapshot;
+  const {
+    lensSelection: { L },
+    zPos,
+    perspectiveTraceContext: deferredPerspectiveTraceContext,
+    inputs: analysisInputs,
+  } = analysisSnapshot;
   const preparedState = usePreparedAnalysisState({
     L,
     focusT: analysisInputs.focusT,
@@ -121,11 +117,10 @@ export default function AnalysisDrawerContent({
         currentEPSD: analysisInputs.currentEPSD,
         currentPhysStopSD: analysisInputs.currentPhysStopSD,
         fieldGeometry: analysisInputs.fieldGeometry,
-        analysisQuality,
-        sampling: analysisSampling,
+        analysisQuality: "settled",
         perspectiveTraceContext: deferredPerspectiveTraceContext,
       }),
-    [preparedState, analysisInputs, analysisQuality, analysisSampling, deferredPerspectiveTraceContext],
+    [preparedState, analysisInputs, deferredPerspectiveTraceContext],
   );
   const analysisContext = useMemo(() => createAnalysisComputationContext(analysisRequest), [analysisRequest]);
   const projection = L.projection ?? { kind: "rectilinear" };
@@ -203,7 +198,10 @@ export default function AnalysisDrawerContent({
       {fisheyeProjectionText && <div style={noticeStyle}>{fisheyeProjectionText}</div>}
       {foldedOpticsText && <div style={noticeStyle}>{foldedOpticsText}</div>}
       {foldedTraceDiagnosticsText && <div style={noticeStyle}>{foldedTraceDiagnosticsText}</div>}
-      {content}
+      {analysisBusy && <div style={noticeStyle}>Updates when the slider stops.</div>}
+      <div aria-busy={analysisBusy} style={{ opacity: analysisBusy ? 0.65 : 1 }}>
+        {content}
+      </div>
     </>
   );
 

@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi, beforeEach } from "vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { flushSync } from "react-dom";
 import AnalysisDrawerContent from "../../../../../src/components/layout/lensDiagram/AnalysisDrawerContent.js";
 import { ANALYSIS_TAB_RENDERERS } from "../../../../../src/components/layout/lensDiagram/analysisTabRenderers.js";
 import { ANALYSIS_TABS } from "../../../../../src/components/layout/lensDiagram/analysisTabs.js";
@@ -234,29 +235,54 @@ describe("AnalysisDrawerContent", () => {
     expect(context.sectionAvailability("distortion")).toMatchObject({ available: true, mode: "perspective" });
   });
 
-  it("uses interactive perspective quality only while a slider is moving", () => {
-    const moved = perspectiveContext("perspective:shift=3:tilt=2", true);
-    const { rerender } = render(
-      <AnalysisDrawerContent {...baseProps} activeTab="distortion" perspectiveTraceContext={moved} sliderInteracting />,
-    );
+  it("holds the settled analysis during a drag and releases the final inputs once", () => {
+    const props = {
+      ...baseProps,
+      activeTab: "distortion" as const,
+      perspectiveTraceContext: perspectiveContextAt("pose:0", 0),
+    };
+    const { rerender } = render(<AnalysisDrawerContent {...props} />);
+    const initial = mockDistortionTab.mock.calls[0][0].analysisContext as AnalysisComputationContext;
+    expect(initial.analysisQuality).toBe("settled");
+    expect(initial.sampling).toEqual({});
+    mockPrepareRuntimeState.mockImplementation((_lens, focusT: number) => preparedStateAt(focusT));
 
-    const interactiveContext = mockDistortionTab.mock.calls.at(-1)?.[0].analysisContext as AnalysisComputationContext;
-    expect(interactiveContext.analysisQuality).toBe("interactive");
-    expect(interactiveContext.sampling).toMatchObject({ distortionCurveSampleCount: 9 });
-
+    rerender(<AnalysisDrawerContent {...props} sliderInteracting />);
     rerender(
       <AnalysisDrawerContent
-        {...baseProps}
-        activeTab="distortion"
-        perspectiveTraceContext={moved}
-        sliderInteracting={false}
+        {...props}
+        focusT={0.25}
+        perspectiveTraceContext={perspectiveContextAt("pose:0.25", 0.25)}
+        sliderInteracting
       />,
     );
+    const finalProps = { ...props, focusT: 0.75, perspectiveTraceContext: perspectiveContextAt("pose:0.75", 0.75) };
+    rerender(<AnalysisDrawerContent {...finalProps} sliderInteracting />);
 
-    const settledContext = mockDistortionTab.mock.calls.at(-1)?.[0].analysisContext as AnalysisComputationContext;
-    expect(settledContext.analysisQuality).toBe("settled");
-    expect(settledContext.sampling).toEqual({});
-    expect(settledContext.cacheKey).not.toBe(interactiveContext.cacheKey);
+    for (const [tab] of mockDistortionTab.mock.calls) {
+      expect(tab.focusT).toBe(0);
+      expect(tab.analysisContext).toBe(initial);
+    }
+    expect(screen.getByText("Updates when the slider stops.")).toBeTruthy();
+    expect(screen.getByText("Distortion").closest('[aria-busy="true"]')).toBeTruthy();
+    expect(mockPrepareRuntimeState).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      // Inspect the release before React flushes the deferred analysis.
+      flushSync(() => rerender(<AnalysisDrawerContent {...finalProps} sliderInteracting={false} />));
+      expect(screen.getByText("Updates when the slider stops.")).toBeTruthy();
+      expect(screen.getByText("Distortion").closest('[aria-busy="true"]')).toBeTruthy();
+    });
+
+    const updatedTabs = mockDistortionTab.mock.calls.filter(([tab]) => tab.analysisContext !== initial);
+    expect(updatedTabs).toHaveLength(1);
+    expect(updatedTabs[0][0].focusT).toBe(finalProps.focusT);
+    const updated = updatedTabs[0][0].analysisContext as AnalysisComputationContext;
+    expect(updated.analysisQuality).toBe("settled");
+    expect(updated.perspectiveTraceContext).toBe(finalProps.perspectiveTraceContext);
+    expect(mockPrepareRuntimeState).toHaveBeenCalledTimes(2);
+    expect(screen.queryByText("Updates when the slider stops.")).toBeNull();
+    expect(screen.getByText("Distortion").closest('[aria-busy="false"]')).toBeTruthy();
   });
 
   it("retains the analysis context cache across unrelated rerenders", () => {
@@ -362,42 +388,53 @@ describe("AnalysisDrawerContent", () => {
     });
   });
 
-  it("defers a lens replaced in place together with its perspective context", async () => {
-    // A converter or optical-configuration switch swaps L without remounting the drawer. Pairing the new lens
-    // with the previous lens's deferred perspective context throws in createAnalysisComputationContext.
+  it("immediately adopts each replacement lens with its own sliders and perspective context during a drag", () => {
     const lensA = baseProps.L;
     const lensB = { ...baseProps.L } as RuntimeLens;
-    const stateFor = (lens: RuntimeLens) => {
+    const stateFor = (lens: RuntimeLens, focusT: number) => {
       const key = lens === lensB ? "lens-b" : "lens-a";
-      return { ...mockPreparedState, cacheKey: `${key}:0:0:0`, lens: { key } };
+      return { ...mockPreparedState, focusT, cacheKey: `${key}:${focusT}:0:0`, lens: { key } };
     };
-    const contextFor = (lens: RuntimeLens) =>
-      ({ cacheKey: "centered", pose: { active: false }, state: stateFor(lens) }) as unknown as PerspectiveTraceContext;
-    mockPrepareRuntimeState.mockImplementation((lens: RuntimeLens) => stateFor(lens));
-    const { rerender } = render(
-      <AnalysisDrawerContent
-        {...baseProps}
-        activeTab="summary"
-        L={lensA}
-        perspectiveTraceContext={contextFor(lensA)}
-      />,
-    );
+    const drawer = (L: RuntimeLens, focusT: number) => {
+      const perspectiveTraceContext = {
+        cacheKey: "centered",
+        pose: { active: false },
+        state: stateFor(L, focusT),
+      } as unknown as PerspectiveTraceContext;
+      return (
+        <AnalysisDrawerContent
+          {...baseProps}
+          activeTab="summary"
+          L={L}
+          focusT={focusT}
+          perspectiveTraceContext={perspectiveTraceContext}
+          sliderInteracting
+        />
+      );
+    };
+    mockPrepareRuntimeState.mockImplementation(stateFor);
+    const { rerender } = render(drawer(lensA, 0));
 
-    rerender(
-      <AnalysisDrawerContent
-        {...baseProps}
-        activeTab="summary"
-        L={lensB}
-        perspectiveTraceContext={contextFor(lensB)}
-      />,
-    );
-
-    await waitFor(() => expect(mockOpticalSummaryTab.mock.calls.at(-1)?.[0].L).toBe(lensB));
-    for (const [props] of mockOpticalSummaryTab.mock.calls) {
-      const context = props.analysisContext as AnalysisComputationContext;
-      expect(context.perspectiveTraceContext?.state.lens.key).toBe(context.preparedState.lens.key);
-      expect(context.preparedState.lens.key).toBe(props.L === lensB ? "lens-b" : "lens-a");
-    }
+    act(() => {
+      // Both switches can commit before the deferred value catches up to the first.
+      for (const [lens, focusT] of [
+        [lensB, 0.5],
+        [lensA, 0.75],
+      ] as const) {
+        mockOpticalSummaryTab.mockClear();
+        flushSync(() => rerender(drawer(lens, focusT)));
+        expect(mockOpticalSummaryTab).toHaveBeenCalled();
+        for (const [tab] of mockOpticalSummaryTab.mock.calls) {
+          expect(tab.L).toBe(lens);
+          expect(tab.focusT).toBe(focusT);
+          const context = tab.analysisContext as AnalysisComputationContext;
+          expect(context.preparedState).toEqual(stateFor(lens, focusT));
+          expect(context.perspectiveTraceContext?.state).toEqual(context.preparedState);
+        }
+      }
+    });
+    rerender(drawer(lensA, 1));
+    expect(mockOpticalSummaryTab.mock.calls.at(-1)?.[0].focusT).toBe(0.75);
   });
 
   it("has exactly one renderer for every registered analysis tab and maps each tab to its component", () => {
