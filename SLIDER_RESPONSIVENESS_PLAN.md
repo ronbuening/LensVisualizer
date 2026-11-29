@@ -132,10 +132,10 @@ From `agent_docs/decisions.md`; none of the items below may break these:
 | Stage | Items | Outcome |
 | --- | --- | --- |
 | 0 | R0 | A repeatable browser measurement; replaces P11 |
-| 1 | R1, R2, R3 | The visual bug is gone; the drawer and comparison stop blocking drags |
+| 1 | R1, R2, R3, R12 | The visual bug is gone; analysis runs off the main thread and stays live during a drag |
 | 2 | R4, R5, R6 | The diagram path computes only what is drawn |
 | 3 | R7, R8, R9 | Slider ticks re-render only the panels; shared geometry is computed once |
-| 4 | R10, R11, R12 | Structural follow-ups, each only if Stage 0 numbers still miss a target |
+| 4 | R10, R11 | Structural follow-ups, each only if Stage 0 numbers still miss a target |
 
 Stages 1 and 2 are independent of each other and each item is one small PR. Stage 3 touches state plumbing and should
 follow Stage 2 so its effect is measurable on its own. Every item ends with
@@ -208,8 +208,8 @@ the pointer still down already ends the interaction (`useInteractionSignal`), so
 - **Gotchas** — `agent_docs/decisions.md` 2026-10-05: a new `L` must never pair with stale sliders in the snapshot.
 - **Verification** — R0 with `ad=1`: no long task during the drag on any case; script per tick within 1 ms of the
   drawer-closed figure; exactly one analysis pass after release.
-- **Open decision for the maintainer** — whether tabs should stay live during a drag. Live updates need R12 (worker or
-  time-slicing) first; this item is the cheap fix and does not block that.
+- **Maintainer decision (2026-11-29)** — tabs should update live during a drag. The hold is therefore the fallback
+  for a section that still computes on the main thread; R12 moves each section to a worker, where it runs live.
 - **Out of scope** — making the settled pass itself faster (R12, P8, P12). **Rollback** — revert the branch.
 
 ### R3. Signal drags from the shared comparison sliders
@@ -371,20 +371,40 @@ not change. Cache them in the exact `PerspectiveTraceContext`, keyed by directio
 Files: `src/optics/perspective/fieldSampling.ts`, `src/optics/perspective/trace.ts`. Constraint: the 2026-10-20
 warm-start decision; a hit must be the cold solve's own result.
 
-### R12. Take settled analysis off the main thread
+### R12. Analysis worker (Stage 1, after R2 and R3)
 
-- [ ] Effort: L · Risk: medium to high · Makes release non-blocking and allows live tabs during a drag
+- [ ] Effort: L · Risk: medium to high · Live tabs during a drag with no main-thread analysis cost
 
-After R2 the settled pass still blocks for 100–230 ms on the Aberrations tab and for seconds on vignetting (P12).
-Move the heavy tabs' computation to a worker, starting with field curvature and perspective field aberrations.
+Moved up from Stage 4 on the maintainer's decision that tabs stay live. One analysis worker per diagram panel takes
+the heavy sections' computation. The panel posts the current state on every tick; the worker computes the latest
+request and drops superseded ones, so tabs refresh at the worker's pace (a 30–60 ms pass gives 15–30 updates per
+second) while the diagram keeps its frame rate. Sections move one at a time, in order of measured cost: field
+curvature, spherical aberration and perspective field aberrations (the default Aberrations tab) first, then the
+longitudinal-colour spread of R5, then vignetting (P12), coma, distortion, bokeh, pupils and summary. A section not
+yet moved keeps R2's hold.
 
-- **Reference to mimic** — `src/components/hooks/mtf.worker.ts` and `mtfWorkerClient.ts`, including cancellation of a
-  superseded request.
-- **Gotchas** — worker inputs must be serializable prepared-state descriptions, not `RuntimeLens` closures; results
-  must match the main-thread pass bit for bit.
-- **Verification** — no task over 50 ms at release in R0 with `ad=1`; analysis values identical to the main-thread
-  path on the benchmark lenses.
-- **Out of scope** — changing analysis sampling.
+Which work belongs in a worker:
+
+| Work | Worker? | Why |
+| --- | --- | --- |
+| Analysis tab sections | Yes | 30–61 ms per tick today; results are readouts and charts that may arrive a frame or two late |
+| Longitudinal-colour inset and chromatic overlay numbers | Yes, same worker | 2.6 ms per tick; a readout beside the drawing, not part of it |
+| Field-limit search (R4a) | Yes, with the drawer's sections | Only analysis reads it |
+| Second pane in comparison | Yes, its own worker | Two panes compute in parallel |
+| Splitting one pass across several workers | Later, with P12 | Fields are independent; worth it only for multi-second passes such as vignetting |
+| Element outlines, rays, stop, pupils on the diagram | No | They must land in the same frame as each other, or they separate the way outlines and markers did; they cost 1–3 ms after Stage 2 |
+| React render and commit | No | Cannot leave the main thread; Stage 3 shrinks it |
+
+- **Reference to mimic** — `src/components/hooks/mtf.worker.ts` and `mtfWorkerClient.ts`: the client sends
+  `canonicalLensFromRuntime(lens)` once, the worker rebuilds it with `buildCanonicalLens`, and each job carries only
+  slider state; a superseded request is cancelled.
+- **Gotchas** — worker inputs and results must be structured-cloneable (no `RuntimeLens`, no functions); results must
+  match the main-thread pass bit for bit; prerender and tests have no worker, so the main-thread path stays as the
+  fallback.
+- **Verification** — R0 with `ad=1`: no task over 50 ms during a drag or at release; script per tick on the main
+  thread within 1 ms of the drawer-closed figure; tab values after release identical to the main-thread path on the
+  benchmark lenses; a tab visibly updates during a drag.
+- **Out of scope** — changing analysis sampling; moving diagram geometry or rays off the main thread.
 
 ## Not Planned
 
