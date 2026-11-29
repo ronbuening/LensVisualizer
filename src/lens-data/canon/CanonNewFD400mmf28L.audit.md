@@ -60,6 +60,10 @@ Examples 5 and 6 both give a 6.18° field. The other five examples give 8.24°, 
 
 At infinity the model gives 399.565 mm effective focal length, f/2.80 and 154.265 mm paraxial back focus. The estimated iris position gives a 35.25 mm radius at full aperture.
 
+2026-11-29 rim review:
+
+- The rims were compared again with Figure 9 and the production drawing; none changed. Both sides of the axis in Figure 9 agree with every stored radius within about 1%, each element keeps the single rim height the figure draws for both faces, and the figure draws no lands. Corner transmission stays at 86.1%.
+
 ## Remaining Questions
 
 Factory clear apertures, iris position and blade curvature remain undocumented. The corner illumination estimate depends on the clear apertures and iris geometry. The optical thicknesses, glass types and exact axial positions of the two protectors and the filter remain unknown, as do the production glass melts and the close-focus travel. A factory prescription would distinguish Example 5 from Example 6 definitively.
