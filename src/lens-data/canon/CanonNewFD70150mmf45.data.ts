@@ -1,11 +1,285 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
-export const R=[93.85,45.873,-841.936,-162.312,57.573,-62.644,51.763,-2739.5,1057.55,-56.3805,75.392,-57,-3578.3,-45.952,1540.6,37.454,-297.024,-109.144,33.671,239.68,-46.332];
-export const DS=[2.5,9.1,3.383,1.35,2.44,1.35,3.5,29.114,3.47,0.15,4.39,1.4,5.4,1.2,0.15,3.31,5.74,1.1,6.61,3.23];
-export const ND=[1.7552,1.66672,1.60311,1.60311,1.7552,1.60311,1.60311,1.7552,1.53996,1.66755,1.6398,1.6935];
-export const VD=[27.5,48.3,60.7,60.7,27.5,60.7,60.7,27.5,59.5,41.9,34.5,53.2];
-export const MEDIA=[1,2,0,3,0,4,5,0,6,0,7,8,0,9,0,10,0,11,0,12,0];
-export const TRIPLETS=[[3.383,29.114,5.4],[18.938,13.559,20.955],[29.968,2.529,31.985]];
-export const CAPS=[24,24,24,12.2,11.4,11.4,12.55,12.7,16.5,16.5,16.3,16.3,16.3,13,13,13,13,13,13,13,13];
-const S: LensDataV2Input["surfaces"]=[];for(let i=0;i<21;i++){const p: LensDataV2Input["surfaces"][number]={label:String(i+1),R:R[i],sd:CAPS[i]};if(MEDIA[i])p.medium=MEDIA[i];if(![2,7,12].includes(i))p.d=i===20?82.74358969397996:DS[i];S.push(p);if(i===12)S.push({label:"STO",R:"flat",d:2.5});}
-const DATA={"schema":2,"key":"canon-new-fd-70-150mm-f45","maker":"Canon","name":"CANON New FD 70-150mm f/4.5","visible":false,"subtitle":"US4232942 Example2; production-correlated optically compensated infinity reconstruction","catalog":{"lensMounts":["canon-fd"],"imageFormat":"135-full-frame","elementCount":12,"groupCount":9,"focalLengthMm":{"marketing":[70,150],"design":[72.01161492106326,145.15258753306247]},"fNumber":{"marketing":4.5,"design":4.5},"specs":["June1979 manual New FD; not other makers or zoom families","Literal source72-145.1mm retained; no endpoint scaling","G2/G4 fixed in camera frame; G1/G3 linked","One fixed derived tele-reference image plane; compensation residual retained","Estimated iris2.5mm ahead of R14; caps and physical opening estimated","Only infinity is modeled; retail1.5m and close plots are not native focus data"]},"source":{"patentNumber":"US 4,232,942","example":{"label":"Example 2","id":"2"},"patentYear":1980,"authors":["Keiji Ikemori"],"assignees":["Canon Inc."],"sdSource":"heuristic"},elements:ND.map((nd,i)=>({id:i+1,name:`L${i+1}`,label:`Element ${i+1}`,type:["Negative Meniscus","Biconvex Positive","Biconcave Negative","Biconcave Negative","Biconvex Positive","Biconvex Positive","Biconvex Positive","Negative Meniscus","Biconcave Negative","Biconvex Positive","Biconcave Negative","Biconvex Positive"][i],nd,vd:VD[i],indexReference:"d" as const})),surfaces:S,"zoom":{"stations":[{"focalLengthMm":72.01161492106326,"label":"Wide source72","published":true},{"focalLengthMm":108.07295085074922,"label":"Middle source108","published":true},{"focalLengthMm":145.15258753306247,"label":"Tele source145.1","published":true}],"apertureModel":"fixed-iris","step":0.004},"focus":{"closeFocusM":1.5,"description":"Infinity only. Patent shows G1-only forward close focusing and1.5m plots, but no signed close spacings; no finite travel authored."},"gaps":{"3":{"label":"D3","values":[[3.383,3.383],[18.938,18.938],[29.968,29.968]]},"8":{"label":"D8","values":[[29.114,29.114],[13.559,13.559],[2.529,2.529]]},"13":{"label":"D13 to estimated iris","values":[[2.9000000000000004,2.9000000000000004],[18.455,18.455],[29.485,29.485]]}},"aperture":{"nominalFNumber":4.5,"fStops":[4.5,5.6,8,11,16,22,32],"maxFNumber":32},"groups":[{"text":"G1 linked mover","fromSurface":"1","toSurface":"3"},{"text":"G2 stationary","fromSurface":"4","toSurface":"8"},{"text":"G3 linked mover","fromSurface":"9","toSurface":"13"},{"text":"G4 stationary","fromSurface":"14","toSurface":"21"}],"doublets":[{"text":"D1","fromSurface":"1","toSurface":"3"},{"text":"D2","fromSurface":"6","toSurface":"8"},{"text":"D3","fromSurface":"11","toSurface":"13"}],"projection":{"kind":"rectilinear","maxTraceFieldDeg":17},"layout":{"yScFill":0.4},"rays":{"offAxisFieldFrac":0.7}} satisfies LensDataV2Input;
-export default DATA;
+
+/**
+ * US 4,232,942, Example 2. Keiji Ikemori gives 21 spherical radii, the glass
+ * indices and Abbe numbers, and three sets of zoom gaps at infinity in millimetres.
+ * Groups I and III move together between the printed positions. The image plane
+ * is fixed at the calculated telephoto back focus of 82.7436 mm.
+ * The clear radii and diaphragm position are estimated from Figure 4. The iris
+ * is 3.84 mm ahead of R14, splitting the printed gap l3.
+ * R5 and R6 use a 12.02 mm clear radius to pass the axial beam without contact.
+ * The fixed iris radius is calculated from the wide setting at f/4.5.
+ */
+const LENS_DATA = {
+  schema: 2,
+  key: "canon-new-fd-70-150mm-f45",
+  maker: "Canon",
+  name: "CANON NEW FD 70-150mm f/4.5",
+  visible: true,
+  subtitle: "US 4,232,942, Example 2 — Canon / Ikemori",
+  catalog: {
+    lensMounts: ["canon-fd"],
+    imageFormat: "135-full-frame",
+    elementCount: 12,
+    groupCount: 9,
+    focalLengthMm: {
+      marketing: [70, 150],
+      design: [72.01, 145.15],
+    },
+    fNumber: {
+      marketing: 4.5,
+      design: 4.5,
+    },
+    specs: ["12 ELEMENTS / 9 GROUPS", "DESIGN f = 72.01–145.15 mm", "ALL SPHERICAL", "OPTICAL ZOOM COMPENSATION"],
+    closeFocusM: {
+      marketing: 1.5,
+    },
+  },
+  source: {
+    patentNumber: "US 4,232,942",
+    example: { label: "Example 2", id: "2" },
+    patentYear: 1980,
+    authors: ["Keiji Ikemori"],
+    assignees: ["Canon Inc."],
+  },
+  elements: [
+    {
+      id: 1,
+      name: "L1",
+      label: "Element 1",
+      type: "Negative Meniscus",
+      nd: 1.7552,
+      vd: 27.5,
+      indexReference: "d",
+      glass: "S-TIH4 (Ohara equivalent)",
+      focalLengthMm: -121.55,
+      role: "Diverging front meniscus of the focusing doublet.",
+      cemented: "C1",
+    },
+    {
+      id: 2,
+      name: "L2",
+      label: "Element 2",
+      type: "Biconvex Positive",
+      nd: 1.66672,
+      vd: 48.3,
+      indexReference: "d",
+      glass: "S-BAH11 (Ohara equivalent)",
+      focalLengthMm: 65.52,
+      role: "Supplies the positive power of the front doublet.",
+      cemented: "C1",
+    },
+    {
+      id: 3,
+      name: "L3",
+      label: "Element 3",
+      type: "Biconcave Negative",
+      nd: 1.60311,
+      vd: 60.7,
+      indexReference: "d",
+      glass: "J-SK14 (Hikari equivalent)",
+      focalLengthMm: -70.3,
+      role: "Diverging singlet at the front of stationary group II.",
+    },
+    {
+      id: 4,
+      name: "L4",
+      label: "Element 4",
+      type: "Biconcave Negative",
+      nd: 1.60311,
+      vd: 60.7,
+      indexReference: "d",
+      glass: "J-SK14 (Hikari equivalent)",
+      focalLengthMm: -46.79,
+      role: "Supplies most of the negative power of the group II doublet.",
+      cemented: "C2",
+    },
+    {
+      id: 5,
+      name: "L5",
+      label: "Element 5",
+      type: "Biconvex Positive",
+      nd: 1.7552,
+      vd: 27.5,
+      indexReference: "d",
+      glass: "S-TIH4 (Ohara equivalent)",
+      focalLengthMm: 67.31,
+      role: "Positive flint element cemented to L4 in the negative doublet.",
+      cemented: "C2",
+    },
+    {
+      id: 6,
+      name: "L6",
+      label: "Element 6",
+      type: "Biconvex Positive",
+      nd: 1.60311,
+      vd: 60.7,
+      indexReference: "d",
+      glass: "J-SK14 (Hikari equivalent)",
+      focalLengthMm: 88.86,
+      role: "Converging singlet at the front of moving group III.",
+    },
+    {
+      id: 7,
+      name: "L7",
+      label: "Element 7",
+      type: "Biconvex Positive",
+      nd: 1.60311,
+      vd: 60.7,
+      indexReference: "d",
+      glass: "J-SK14 (Hikari equivalent)",
+      focalLengthMm: 54.5,
+      role: "Converging crown element of the group III doublet.",
+      cemented: "C3",
+    },
+    {
+      id: 8,
+      name: "L8",
+      label: "Element 8",
+      type: "Negative Meniscus",
+      nd: 1.7552,
+      vd: 27.5,
+      indexReference: "d",
+      glass: "S-TIH4 (Ohara equivalent)",
+      focalLengthMm: -76.71,
+      role: "Negative meniscus cemented to L7 at the rear of group III.",
+      cemented: "C3",
+    },
+    {
+      id: 9,
+      name: "L9",
+      label: "Element 9",
+      type: "Biconcave Negative",
+      nd: 1.53996,
+      vd: 59.5,
+      indexReference: "d",
+      glass: "S-BAL12 (Ohara equivalent)",
+      focalLengthMm: -82.62,
+      role: "First relay element. Its concave front face helps correct coma.",
+    },
+    {
+      id: 10,
+      name: "L10",
+      label: "Element 10",
+      type: "Biconvex Positive",
+      nd: 1.66755,
+      vd: 41.9,
+      indexReference: "d",
+      glass: "J-BASF6 (Hikari equivalent)",
+      focalLengthMm: 50.02,
+      role: "Converging relay element whose front surface helps balance coma from the zoom groups.",
+    },
+    {
+      id: 11,
+      name: "L11",
+      label: "Element 11",
+      type: "Biconcave Negative",
+      nd: 1.6398,
+      vd: 34.5,
+      indexReference: "d",
+      glass: "S-TIM27 (Ohara equivalent)",
+      focalLengthMm: -40.1,
+      role: "Strongest diverging element of the rear relay.",
+    },
+    {
+      id: 12,
+      name: "L12",
+      label: "Element 12",
+      type: "Biconvex Positive",
+      nd: 1.6935,
+      vd: 53.2,
+      indexReference: "d",
+      glass: "S-LAL13 (Ohara equivalent)",
+      focalLengthMm: 56.25,
+      role: "Final converging element of the relay, behind the negative L11.",
+    },
+  ],
+  surfaces: [
+    { label: "1", R: 93.85, sd: 25.3, medium: 1, d: 2.5 },
+    { label: "2", R: 45.873, sd: 25.3, medium: 2, d: 9.1 },
+    { label: "3", R: -841.936, sd: 25.3 },
+    { label: "4", R: -162.312, sd: 12.9, medium: 3, d: 1.35 },
+    { label: "5", R: 57.573, sd: 12.02, d: 2.44 },
+    { label: "6", R: -62.644, sd: 12.02, medium: 4, d: 1.35 },
+    { label: "7", R: 51.763, sd: 12.9, medium: 5, d: 3.5 },
+    { label: "8", R: -2739.5, sd: 12.9 },
+    { label: "9", R: 1057.55, sd: 13.55, medium: 6, d: 3.47 },
+    { label: "10", R: -56.3805, sd: 13.55, d: 0.15 },
+    { label: "11", R: 75.392, sd: 13.6, medium: 7, d: 4.39 },
+    { label: "12", R: -57, sd: 13.6, medium: 8, d: 1.4 },
+    { label: "13", R: -3578.3, sd: 13.6 },
+    { label: "STO", R: "flat", d: 3.84 },
+    { label: "14", R: -45.952, sd: 10.55, medium: 9, d: 1.2 },
+    { label: "15", R: 1540.6, sd: 10.55, d: 0.15 },
+    { label: "16", R: 37.454, sd: 10.55, medium: 10, d: 3.31 },
+    { label: "17", R: -297.024, sd: 10.55, d: 5.74 },
+    { label: "18", R: -109.144, sd: 9.45, medium: 11, d: 1.1 },
+    { label: "19", R: 33.671, sd: 9.45, d: 6.61 },
+    { label: "20", R: 239.68, sd: 11.2, medium: 12, d: 3.23 },
+    { label: "21", R: -46.332, sd: 11.2, d: 82.7436 },
+  ],
+  zoom: {
+    stations: [
+      { focalLengthMm: 72, label: "Wide", published: true },
+      { focalLengthMm: 108, label: "Middle", published: true },
+      { focalLengthMm: 145.1, label: "Telephoto", published: true },
+    ],
+    apertureModel: "fixed-iris",
+  },
+  focus: {
+    closeFocusM: 1e15,
+    description:
+      "Infinity focus only. Group I moves toward the subject for closer focus. The patent plots aberrations at 1.5 m and gives group separations only at infinity.",
+  },
+  gaps: {
+    "3": {
+      label: "l1",
+      values: [
+        [3.383, 3.383],
+        [18.938, 18.938],
+        [29.968, 29.968],
+      ],
+    },
+    "8": {
+      label: "l2",
+      values: [
+        [29.114, 29.114],
+        [13.559, 13.559],
+        [2.529, 2.529],
+      ],
+    },
+    "13": {
+      label: "l3",
+      values: [
+        [1.56, 1.56],
+        [17.115, 17.115],
+        [28.145, 28.145],
+      ],
+    },
+  },
+  aperture: {
+    nominalFNumber: 4.5,
+    fStops: [4.5, 5.6, 8, 11, 16, 22, 32],
+    maxFNumber: 32,
+    blades: 6,
+  },
+  groups: [
+    { text: "I", fromSurface: "1", toSurface: "3" },
+    { text: "II", fromSurface: "4", toSurface: "8" },
+    { text: "III", fromSurface: "9", toSurface: "13" },
+    { text: "IV", fromSurface: "14", toSurface: "21" },
+  ],
+  doublets: [
+    { text: "C1", fromSurface: "1", toSurface: "3" },
+    { text: "C2", fromSurface: "6", toSurface: "8" },
+    { text: "C3", fromSurface: "11", toSurface: "13" },
+  ],
+  layout: {
+    yScFill: 0.4,
+  },
+  checks: {
+    gapSagFrac: 0.998,
+  },
+} satisfies LensDataV2Input;
+
+export default LENS_DATA;
