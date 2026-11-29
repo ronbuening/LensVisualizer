@@ -86,9 +86,11 @@ At infinity the model gives 40.21 mm effective focal length, f/1.40, 26.512 mm b
 - At 0.35 m all seven elements and the iris move 5.94 mm toward the subject while the image plane stays fixed. The rear gap grows from 26.51 to 32.45 mm, and the focus scale reads infinity and 35 cm at its ends.
 - All seven glass equivalents match the printed index within 0.0001 and the printed Abbe number within 0.15. Figure 2a puts the g focus about 0.09 behind the d focus near the axis and about 0.20 behind it at full aperture, in the units of the 100-unit table. The model gives 0.12 and 0.16. These differences are at most 0.02 mm at the 40 mm scale. They are smaller than the 0.13-unit gap between the figure’s d curve and the traced d focus at full aperture, so the colour agrees within the accuracy of the plot.
 - AllPhotoLenses still lists five blades and an f/1.4–16 range.
+- At 0.35 m, a finite subject gives 91.4% transmission across the axial stop area and 43.0% at the 15 mm image corner, with and without the r7 land. The 43.3% figure above uses parallel incident rays at the near spacing. The worst land loss remains 0.0 points. The axial clipping occurs at the estimated rims of r7 and r9–r11; it is not caused by the land.
 
 ## Remaining Questions
 
 - The production clear apertures, especially the rear edge of L3, and the iris position and blade curvature are undocumented.
 - The production glass melts and their partial dispersions are unknown.
+- The production lens’s axial and corner illumination at close focus have no corresponding measurement in the cited sources.
 - The patent and dealer sheet give no measured helicoid extension or close-focus magnification. The lens’s release date is also unconfirmed.

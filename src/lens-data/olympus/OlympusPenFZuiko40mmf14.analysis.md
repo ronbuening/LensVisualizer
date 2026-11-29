@@ -55,6 +55,8 @@ AllPhotoLenses lists five diaphragm blades and an f/1.4–16 aperture range. The
 
 At infinity the chief ray reaches 14.795 mm at the patent’s 20.5° half-field. This is about 1.6% barrel distortion, consistent with Figure 2c. The 15.00 mm corner of an 18 × 24 mm Pen F frame lies slightly farther out, at 20.8°. At f/1.4 the estimated rims admit the full axial beam and about 34.9% of the pupil area at that corner.
 
+At the calculated 0.35 m position, rays from the finite subject transmit through about 91.4% of the axial stop area and 43.0% at the 15 mm image corner. The estimated rear rims clip the outer axial rays. These are geometric estimates; the production lens’s near-focus illumination is unmeasured in the cited sources.
+
 ## Sources
 
 - Japan Patent Office. Satoru Sakamoto, _Large-aperture photographic lens_, JP S41-17176 B, September 29, 1966. Page 2 gives the prescription, pages 2–3 the Seidel coefficients, and page 4 the section and aberration plots.
