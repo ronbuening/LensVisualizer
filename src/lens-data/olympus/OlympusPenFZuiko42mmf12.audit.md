@@ -8,7 +8,7 @@ Ponder & Best’s May 1968 sheet B-6 shows the production cross-section and list
 
 ## Transcription Check
 
-All fourteen signed radii, thirteen axial intervals, eight refractive indices and eight Abbe numbers agree with the printed table. The two cement lines are r4 and r7. The first digit of L2’s Abbe number has lost ink on its lower right. The middle stroke and lower curve identify a 3, giving **37.2** in place of the earlier reading of **27.2**.
+All fourteen signed radii, thirteen axial intervals, eight refractive indices and eight Abbe numbers agree with the printed table. The two cement lines are r4 and r7. The first digit of L2’s Abbe number has lost ink on its lower right. The middle stroke and lower curve identify a 3, giving **37.2**; the damaged glyph can be misread as 2.
 
 Two further observations support that reading. Sumita LASFN14 has the printed 1.8340/37.2 index and dispersion. With approximate catalog dispersions, the two readings give g-minus-d paraxial focus shifts of −0.07 and −1.22 units respectively at the patent scale. Figure 2 places the g intercept near −0.10 on a scale extending only to ±0.5.
 

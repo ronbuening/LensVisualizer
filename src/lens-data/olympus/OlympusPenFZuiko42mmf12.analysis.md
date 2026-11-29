@@ -62,7 +62,7 @@ The Pen FT manual describes a direct-advancing helicoid. All six groups move tow
 
 ## Aperture and Field
 
-The production diaphragm has eight blades and closes to f/16. Figure 1 gives the outlines of the glass without clear diameters. Its rear singlets appear thicker than their tabulated spacings imply. Using the measured optical rims and allowing clearance for the axial f/1.2 beam preserves the two smaller clear apertures facing the iris. At infinity the axial marginal ray passes surface 5 at 11.30 mm, inside its 11.53 mm rim. [Production specifications](https://allphotolenses.com/lenses/item/c_1889.html) · [Production optical section](https://allphotolenses.com/public/files/optical/c9bee80236db5e3f9dd99ca2c76e8721.jpg)
+AllPhotoLenses lists an eight-blade diaphragm closing to f/16. Figure 1 gives the outlines of the glass without clear diameters. Its rear singlets appear thicker than their tabulated spacings imply. Using the measured optical rims and allowing clearance for the axial f/1.2 beam preserves the two smaller clear apertures facing the iris. At infinity the axial marginal ray passes surface 5 at 11.30 mm, inside its 11.53 mm rim. [Production specifications](https://allphotolenses.com/lenses/item/c_1889.html) · [Production optical section](https://allphotolenses.com/public/files/optical/c9bee80236db5e3f9dd99ca2c76e8721.jpg)
 
 At infinity a chief ray reaches the 15.00 mm half-frame corner at 20.13° to the axis. About 33% of the sampled pupil area transmits there at full aperture. At the calculated close position the corner chief ray still passes, while the estimated rear rims restrict the outer axial rays. Olympus gives no near-focus pupil measurement.
 
