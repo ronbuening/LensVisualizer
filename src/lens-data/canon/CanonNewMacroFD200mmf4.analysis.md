@@ -1,27 +1,79 @@
-# Canon New Macro FD 200mm f/4 — Claim11 revision and bounded source comparison
+# CANON NEW MACRO FD 200mm f/4
 
-Separate private scoped candidate for parent acceptance. Prior HOLD/native checkpoint and diagnostic ZIPs remain immutable. This revision replaces the derived infinity surrogate with actual printed Claim11 gaps. It does not improve, conceal or refocus the large source-prescribed near spherical aberration. No image-quality threshold is used to relabel expected source behavior as a transcription failure. This is not full factory-performance certification.
+## Patent Reference and Design Identification
 
-## Primary source correction
+**Patent:** US 4,508,433, _Telephoto Objective_\
+**Inventors:** Nozomu Kitagishi and Sadahiko Tsuji\
+**Assignee:** Canon Inc.\
+**Filed:** May 2, 1983, as a continuation of the April 14, 1980 application, with Japanese priority of April 20, 1979\
+**Published:** April 2, 1985\
+**Example details:** Figures 1A and 1B show the infinity and life-size positions. Example 1 gives the prescription, and claim 11 gives both sets of group separations.
 
-Parent directly inspected US4508433 physical p22,col11: normalized infinity D7=5.208,D12=24.009; near43.7838,4.7219. This is signed data omitted from the Example1 HTML, not missing from the grant. Native-family extracted DE3015057A1 claim text corroborates it. US source https://patentimages.storage.googleapis.com/ac/65/8d/e6da0d754d66c2/US4508433.pdf ; primary text https://patents.justia.com/patent/4508433 ; family https://patents.google.com/patent/DE3015057A1/de . Original pixels/production overlay remain with parent; local scan custody is not claimed.
+Example 1 is a strong match for the New Macro FD 200mm f/4, introduced in April 1981. The production section shows the same front singlet, front doublet and meniscus, followed by a smaller singlet and doublet, then an isolated rear doublet. This accounts for all nine elements in six air-separated groups. There are no aspheres in the example, and the production drawing identifies no ED element. Examples 2 and 3 differ in construction (eight elements in six groups and nine in eight, respectively) and reach only half life size. [Patent, Figures 1, 6 and 10](https://patents.google.com/patent/US4508433A/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd225.html) · [Production section reproduced by MIR](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/fdmacro/200mmacroptic.jpg)
 
-All source R,glass/thickness,near air gaps and a single length scale×2 are preserved. Both infinity and near endpoint gap pairs are now printed, not derived. Gaussian infinity image space115.813251324mm is matrix-derived, not a printed last gap. Fixed relative to stationary rear G3, it gives EFL200.030096171mm at infinity, near EFL137.189857736mm, m−0.999695268, object320.297862782mm ahead of first vertex, film-to-object584.242514106mm. Native object rounds320.30mm per source-conjugate convention, Gaussian defocus−2.136µm, finite audit consistent. Printed m−1 and retail0.58m remain separate rounded references. Front travel38.5774mm follows the literal gap endpoint sums. No radius/material/image plane tuning was applied.
+The motion provides a second identification. MIR gives 38.6 mm of front-barrel extension at 1:1 and describes the first two groups moving. The two patent spacings independently give 38.58 mm of front-group extension while the rear doublet stays fixed. These dimensions support the identification down to the particular example. Canon does not publish production radii or glass melts. [MIR focusing description and extension table](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/fdmacro/200macro.htm)
 
-81focus rows retain both printed endpoints exactly.79interior positions are calculated: front-cell travel proportional target magnification, solve G2 gap and conjugate at the fixed rear-cell film plane. These are an inferred implementation, not measured factory cam or additional printed poses. Dense201-state infinity/finite/geometry validation gives worst intended conjugate residual13.6004µm, no collisions; all intermediate claims are limited to this tested rule. Do not describe it as a factory focus schedule or extend beyond the signed near station.
+## Optical Architecture
 
-## Expected near aberration versus incorrect setup
+The model multiplies all lengths in the patent's f = 100 prescription by 2 to represent the 200 mm lens. At infinity it gives 200.03 mm at f/4.00, with 115.813 mm from the last vertex to paraxial focus. The 36 × 24 mm frame subtends 12.35° diagonally in first-order optics, matching the patent's 12.35° and MIR's rounded 12°. Canon lists the FD lens at 200 mm f/4, with a minimum aperture of f/32 and a 58 mm filter thread. Canon Classics records eight diaphragm blades. [Example 1](https://patents.google.com/patent/US4508433A/en) · [Canon specifications](https://global.canon/en/c-museum/product/nfd225.html) · [MIR specifications](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/fdmacro/200macro.htm) · [Canon Classics specifications](https://www.canonclassics.com/canon-nfd-200mm-f4-macro/10-86/)
 
-Parent verified Fig5A at1:1: solid SA curve minimum approximately−.86 to−.88 and marginal about−.71 in normalized f100 units; dashed sine condition is not SA. Fig5G axial lateral extrema about+.058/−.059. At×2 those imply about−1.72..−1.76mm minimum,−1.42mm marginal and232..236µm full lateral width. Source curves therefore show a substantial near wide-open residual; comparing only a generic quality threshold was insufficient.
+The inventors divide the six optical components into three groups by their motion. Group I (L1–L4) has positive power and moves toward the subject. Group II (L5–L7) has negative power and moves toward the film. Group III (L8/L9) has positive power and stays fixed. As the two moving groups separate, the focal length falls to 137.19 mm at life size. This is how the lens reaches 1:1 with less than 40 mm of front extension.
 
-Independent/native dense1000-ray axial fan at a clearance-limited estimated near iris radius14.330799698mm gives, for native rounded object320.30mm: minimum−.861051 normalized (−1.722103mm) at stop fraction.857; marginal−.724541 (−1.449082mm); peak lateral magnitude.058769 (0.117538mm) at stop fraction.927; symmetric full fan width235.0765µm. All2000samples across rounded/exact conjugates pass, native/direct image parity2.612e−13mm. Exact unrounded conjugate gives minimum−.860008 and marginal−.723499. Minimum/fan peak agree with communicated approximate source readings; marginal differs by~.0145 normalized (~.029mm physical) from the rough−.71 reading. No adjustment was made to fit these features.
+## Element-by-Element Analysis
 
-This is a three-landmark/source-scale comparison, not a full digitized pointwise curve proof. PLOT_COMPARISON.json exports the complete trace with stop fraction, front-surface marginal-height fraction and object-space sinU fraction. Actual source plot pupil ordinate has not been independently identified here. Thus full curve agreement is explicitly false, with manual source-pick uncertainty unresolved. Interior monotonic pupil reparameterization does not change the minimum, marginal endpoint or lateral extremum. The earlier228µm D80 is a percentile blur diameter, not the235µm full ray-fan width; they must not be equated.
+The focal lengths below are for the individual elements in air. The glass names are catalog equivalents for the printed d-line index and Abbe number.
 
-## Iris, rays, engine scope
+### L1 — Biconvex Positive
 
-The diagram/body supports an iris between moving cells, but no physical offset/opening/focus-linked schedule is numerically supplied. Native iris is estimated8mm behind R7 at infinity, stationary relative to film; opening nominalf4 is calibrated by the native paraxial entrance pupil. Clear radii[27,27,24,24,24,24,24,18,18,18,18,18,17,17,17]mm are heuristic, not measured factory rims. No baffles/trim/geometry override. Near full native opening includes blocked front-cell pupil area; the plot diagnostic uses the independently found admitted axial circle, not an aperture chosen for good spot size. That inferred near opening corresponds to working marginalf/6.588 and infinity control~f/4.767, not proof of a factory f-stop schedule. Full native opening, clipping losses and large near residual remain exposed in VALIDATION.json. Unknown focus-linked iris closure remains an integration estimate, not an exact factory behavior claim.
+L1 has nd = 1.48749, νd = 70.10 and f = +185.53 mm (Ohara S-FSL5). Its front face provides most of its convergence. Only 0.202 mm of air separates its much flatter rear face from the first doublet.
 
-Default native geometry, positive co-radial clearance, strict typecheck, Builder import/export/persistence/reopen, native aimed rays, independent Snell parity and strict native finite conjugate audit pass.38400pupil samples across source and intermediate states record real losses. Reference d-line MTF at fixed design plane was checked at infinityf8 and nearf16 only; no full-aperture macro MTF or factory MTF is claimed. Real-ray best focus differs markedly from Gaussian focus (strict audit also reports it); do not silently apply that diagnostic shift to the authored film plane.
+### L2 and L3 — Front Cemented Doublet
 
-Canon https://global.canon/en/c-museum/product/nfd225.html verifies April1981,9/6,1×,0.58m,f32. Parent production association:12manual axial group-edge picks MIR infinityRMS0.87px vs near22.34px, with visual contour comparison; this is not a whole-contour fit. Model retail identity remains production-correlated, not measured factory Rx. Browser smoke deferred; native data entry points exercised. No release/publication/PR/push or user delivery. Parent may accept this bounded source-consistent reconstruction; full curve digitization, true aperture schedule/rims and measured factory illumination remain unverified.
+L2 is a negative meniscus with nd = 1.69895, νd = 30.10 and f = −162.95 mm (Sumita SF15). L3 is a positive meniscus with nd = 1.48749, νd = 70.10 and f = +103.80 mm (Ohara S-FSL5). The high-dispersion negative element offsets part of the positive element's chromatic power. Together they form a weak positive doublet of +310.74 mm.
+
+### L4 — Negative Meniscus
+
+L4 has nd = 1.72342, νd = 38.00 and f = −982.54 mm (Sumita BASF8). Its two strongly curved faces give little net power. The patent singles out this forward-convex meniscus at the back of group I for limiting the change in aberrations during focusing.
+
+### L5 — Biconcave Negative
+
+L5 has nd = 1.48749, νd = 70.10 and f = −123.04 mm (Ohara S-FSL5). It supplies the strongest negative power of the two air-separated components in group II. The second component is the weaker negative doublet immediately behind it.
+
+### L6 and L7 — Middle Cemented Doublet
+
+L6 is a positive meniscus with nd = 1.83400, νd = 37.20 and f = +114.35 mm (Ohara S-LAH60). L7 is biconcave with nd = 1.48749, νd = 70.10 and f = −84.25 mm (Ohara S-FSL5). The positive element has the highest index in the lens. Joined at R11, the pair has a focal length of −318.01 mm.
+
+### L8 and L9 — Rear Cemented Doublet
+
+L8 is a negative meniscus with nd = 1.80518, νd = 25.40 and f = −232.87 mm (Schott SF6). L9 is biconvex with nd = 1.69680, νd = 55.50 and f = +89.55 mm (Hikari J-LAK14). L8 provides the more dispersive member and L9 supplies most of the convergence. Their +145.52 mm doublet forms the entire fixed rear group.
+
+## Glass Selection
+
+One low-index, low-dispersion glass recurs in four positions. It serves as a positive crown in L1 and L3, then as a negative element in L5 and L7. The L6/L7 doublet reverses the distribution of dispersion seen in L2/L3 and L8/L9. In the middle doublet, the positive element is the more dispersive member. The six catalog equivalents supply estimated wavelength dependence. The patent prints only nd and νd for each element.
+
+## Focus Mechanism
+
+| Quantity                   |  Infinity |  Life size |
+| -------------------------- | --------: | ---------: |
+| Group I to group II, D7    | 10.416 mm | 87.5676 mm |
+| Group II to group III, D12 | 48.018 mm |  9.4438 mm |
+| First vertex to film       | 225.37 mm |  263.94 mm |
+| Effective focal length     | 200.03 mm |  137.19 mm |
+| Calculated magnification   |         0 |  −0.99970× |
+
+Group I travels 38.5774 mm forward and group II travels 38.5742 mm rearward. Claim 11 prints the endpoint spacings and Example 1 gives a limiting magnification of −1.0×. At the near endpoint the subject lies 320.30 mm ahead of the first glass vertex, or 584.24 mm from the film. The model stops there. Canon gives 0.58 m and 1.0× for the production lens. [Claim 11](https://patents.google.com/patent/US4508433A/en#claims) · [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd225.html)
+
+The patent describes front-group travel as approximately proportional to magnification. Eleven intermediate positions use that relationship and place group II where the paraxial image falls on the fixed film plane. The patent plots aberrations at 0.1× and 0.5× but does not give those spacings. Between the calculated positions, linear interpolation of the gaps can move the paraxial image about 0.53 mm from the film at the indicated subject distance.
+
+## Diaphragm and Close-Focus Aberrations
+
+Claim 9 and Figures 17–18 place the diaphragm between groups II and III. The third-order aberration table locates it about 5.168 mm ahead of R13. Its calculated clear radius is 14.83 mm at infinity. Figure 1A supplies the glass outlines from which the six clear radii are estimated.
+
+At life size the extended front group limits the axial beam. Figure 18 describes a focus-coupled diaphragm mechanism M that closes the iris to that smaller beam. The model holds the iris opening fixed because the patent gives no aperture schedule. Figure 5A also shows appreciable spherical aberration at life size. The outer zones focus ahead of the paraxial image, and the largest longitudinal departure occurs inside the rim. The film plane stays at the paraxial reference. [Patent, Figures 5 and 17–18](https://patents.google.com/patent/US4508433A/en)
+
+## Sources
+
+- The original patent pages give the surface tables, signed radii, both focus spacings, aberration plots and optical sections. [US 4,508,433, original pages](https://patentimages.storage.googleapis.com/ac/65/8d/e6da0d754d66c2/US4508433.pdf)
+- Canon records the sales date, construction, aperture range, minimum focus, maximum magnification and dimensions. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd225.html)
+- MIR reproduces the production drawing and gives the moving groups, 38.6 mm extension and angle of view. [MIR lens description](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/fdmacro/200macro.htm) · [Optical section](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/fdmacro/200mmacroptic.jpg)
+- The production blade count comes from the entry for the macro version. [Canon Classics](https://www.canonclassics.com/canon-nfd-200mm-f4-macro/10-86/)
