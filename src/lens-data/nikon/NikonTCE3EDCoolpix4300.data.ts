@@ -3,15 +3,14 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * The site's converter feature covers rear converters, so the TC-E3ED front converter
  * and the COOLPIX 4300 lens are modelled together at the telephoto setting.
- * Kenzaburo Suzuki's US 6,563,644 B2, Embodiment 1, Table 1 gives the converter
- * radii, internal spacings and glass data. The camera lens follows JP 2003-177313 A,
- * Example 1, by Kouichi Ohshita and Mami Muratani. Both tables give lengths in mm.
- * Converter rims follow Figure 1. Camera lens rims are half the printed effective
- * diameters. The stop lies 0.7 mm ahead of the camera asphere. Its wide-open radius
- * of 3.2811 mm comes from the camera lens's telephoto design aperture of f/5.20.
- * The 5 mm gap to the camera lens is estimated. The converter patent gives 4 mm
- * to its own protective plate F1. At the estimated spacing, the calculated shift
- * of camera group G3 is 0.621397 mm toward the object for infinity at the fixed sensor.
+ * US 6,563,644 B2, Embodiment 1, Table 1 (Kenzaburo Suzuki) gives the converter radii,
+ * spacings and glass data. Figure 1 gives its rims. JP 2003-177313 A, Example 1, Table 1
+ * (Kouichi Ohshita and Mami Muratani) gives the camera optics. Both tables use millimetres.
+ * Camera rim radii are half the printed effective diameters. The stop is 0.7 mm ahead of
+ * the asphere. Its 3.2811 mm wide-open radius follows from the bare lens at f/5.20.
+ * The US example places its protective plate F1 4 mm behind the converter. The estimated
+ * gap to the COOLPIX lens is 5 mm. At this spacing G3 shifts a calculated 0.6214 mm
+ * toward the subject to focus at infinity on the fixed sensor.
  */
 
 const LENS_DATA = {
@@ -65,7 +64,7 @@ const LENS_DATA = {
       glass: "FCD1",
       apd: "inferred",
       apdNote:
-        "Nikon specifies two ED elements in the TC-E3ED. This is one of the two positive elements with νd 81.61 in Table 1.",
+        "Nikon specifies two ED elements, and the positive member of the front doublet has νd 81.61 in Table 1.",
       role: "Positive ED member of the front doublet, paired with the more dispersive negative meniscus.",
       cemented: "C1",
     },
@@ -82,7 +81,7 @@ const LENS_DATA = {
       glass: "FCD1",
       apd: "inferred",
       apdNote:
-        "Nikon specifies two ED elements in the TC-E3ED. This is one of the two positive elements with νd 81.61 in Table 1.",
+        "The air-spaced positive meniscus has the same νd of 81.61 as E2, consistent with Nikon’s second ED element.",
       role: "Second ED element, an air-spaced meniscus that adds positive power to the front group.",
     },
     {
@@ -286,7 +285,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 1e15,
     description:
-      "Infinity at the telephoto setting. With an estimated 5 mm gap behind the converter, the camera’s rear element moves 0.6214 mm toward the subject to focus on the fixed sensor.",
+      "At full telephoto, the estimated 5 mm gap behind the converter requires a calculated 0.6214 mm shift of the camera’s rear focusing element toward the subject. This places the infinity image on the fixed sensor.",
   },
   aperture: { nominalFNumber: 5.095163, fStops: [5.095163], maxFNumber: 5.095163 },
   groups: [

@@ -2,13 +2,21 @@
 
 ## Patent Reference and Design Identification
 
-**Patent:** US 6,563,644 B2 (converter) and JP 2003-177313 A (camera lens)\
-**Inventors:** Kenzaburo Suzuki (converter), Kouichi Ohshita and Mami Muratani (camera lens)\
+**Patent:** US 6,563,644 B2, *Front tele-converter, and front tele-converter having vibration-reduction function*\
+**Inventor:** Kenzaburo Suzuki\
 **Assignee:** Nikon Corporation\
-**Published:** May 13, 2003 (US grant) and June 27, 2003 (Japanese application)\
-**Example details:** US Embodiment 1, Table 1 and Figure 1. Japanese Example 1, Table 1 and Figure 1, at telephoto.
+**Published:** May 13, 2003 (grant)\
+**Example details:** Converter, Embodiment 1, Table 1 (column 19) and Figure 1.
 
-Nikon lists the TC-E3ED and UR-E4 adapter ring for the COOLPIX 4300. At the long end of the camera’s 8–24 mm zoom, the 3× converter gives a nominal 72 mm at f/4.9. Nikon describes the resulting field as equivalent to a 345 mm lens on 35 mm film. The converter appeared in Nikon’s Japanese COOLPIX 990 announcement on February 23, 2000. [Nikon’s accessory chart](https://cdn-10.nikon-cdn.com/pdf/coolpixaccessories.pdf) · [Nikon, Tale 24](https://imaging.nikon.com/imaging/information/story/0024/) · [COOLPIX 4300 manual, pp. 144–145](https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP4300man.pdf#page=73) · [Contemporary report of the announcement](https://pc.watch.impress.co.jp/docs/article/20000223/nikon.htm)
+**Patent:** JP 2003-177313 A, *Optical system*\
+**Inventors:** Kouichi Ohshita and Mami Muratani\
+**Assignee:** Nikon Corporation\
+**Published:** June 27, 2003\
+**Example details:** Camera lens, Example 1, Table 1 (p. 6), telephoto column, and Figure 1 (p. 12).
+
+Nikon announced the TC-E3ED with the COOLPIX 990 in Japan on February 23, 2000. The COOLPIX 4300 followed in September 2002 and takes the same converter with the UR-E4 adapter. Nikon Japan also lists the COOLPIX 880, 885, 950, 990, 995, 4500, 5000, 8400, P5000 and P5100 for this accessory. [Contemporary report of the announcement](https://pc.watch.impress.co.jp/docs/article/20000223/nikon.htm) · [Nikon, Tale 22](https://imaging.nikon.com/imaging/information/story/0022/) · [Nikon’s accessory chart](https://cdn-10.nikon-cdn.com/pdf/coolpixaccessories.pdf) · [Nikon Japan’s TC-E3ED compatibility list](https://nij.nikon.com/products/lineup/accessory/other/tc-e3ed/)
+
+At the long end of the 4300’s 8–24 mm zoom, the 3× converter gives a nominal 72 mm at f/4.9, equivalent in field to 345 mm on 35 mm film. The camera’s Telephoto 2 setting locks the zoom at its longest focal length and disables the flash. At wider settings the converter can darken the frame edges. [COOLPIX 4300 manual, p. 105](https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP4300man.pdf#page=53) · [Camera specifications, pp. 144–145](https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP4300man.pdf#page=73) · [Nikon, Tale 24](https://imaging.nikon.com/imaging/information/story/0024/)
 
 Figure 5 in Nikon’s Tale 24 shows a large front doublet, a slightly smaller positive singlet and a much smaller rear triplet. The contours, spacings and six-element, three-group construction agree closely with US Embodiment 1. Its two positive front glasses have νd 81.61, consistent with Nikon’s two ED elements. Embodiment 2 gives 3.993× and a much wider gap between groups. Embodiment 3 repeats the first converter’s radii at higher precision and describes lateral movement for vibration reduction. Embodiment 1 is a strong match to the production converter. The patent leaves the product unnamed. [Nikon’s optical sections, TC-E3ED at right](https://imaging.nikon.com/imaging/information/story/0024/img/img3.jpg) · [Suzuki, Tables 1–3](https://patents.google.com/patent/US6563644B2/en)
 
@@ -16,7 +24,7 @@ The Japanese example likewise matches Nikon’s camera-lens section in its nine 
 
 ## Optical Architecture
 
-The site’s converter feature covers rear converters, so this front converter and the camera lens are modelled as one system. Together they contain 15 elements in 11 air-separated groups. The converter works as a nearly afocal Galilean telescope. Its positive front group GF has a focal length of +87.15 mm. Across a 42.6851 mm air space, the negative triplet GR intercepts the converging light and sends it into the camera lens. The calculated angular magnification is 2.9803×.
+The site’s converter feature covers rear converters, so this front converter and the camera lens are modelled as one system. Together they contain 15 elements in 11 air-separated groups. The converter works as a nearly afocal Galilean telescope. Its positive front group GF has a focal length of +87.15 mm. Across a 42.69 mm air space, the negative triplet GR intercepts the converging light and sends it into the camera lens. The calculated angular magnification is 2.9803×. Scaled to the converter’s length, Nikon’s Figure 5 gives about 43 mm for the same air space. [Suzuki, Table 1](https://patents.google.com/patent/US6563644B2/en) · [Nikon’s Figure 5, right](https://imaging.nikon.com/imaging/information/story/0024/img/img3.jpg)
 
 The camera forms the image on its 1/1.8-inch-type CCD. G1 has negative power, G2 has positive power and the stop sits 0.7 mm ahead of G2. G3 is a single positive element. The converter and refocused camera lens together give 66.83 mm at f/5.10, or 2.87× the focal length of the bare 23.30 mm design. The 2.87× ratio includes the change in camera focus. [Camera patent, Table 1](https://patents.google.com/patent/JP2003177313A/en) · [COOLPIX 4300 manual, p. 144](https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP4300man.pdf#page=73)
 
@@ -74,13 +82,15 @@ nd 1.48749, νd 70.45, FC5-class glass, f = +24.49 mm. This biconvex singlet for
 
 ## Glass Identification and Selection
 
-Suzuki gives d-line and g-line indices and Abbe numbers for all six converter glasses. The catalog equivalents above reproduce the published d-line indices within 0.000004 and the Abbe numbers within 0.007. Hoya FCD1 matches both printed coordinates of E2 and E3 and gives ng 1.504512 against the printed 1.504510. The two ED designations follow their position, dispersion and Nikon’s account of the chromatic correction. The production glass suppliers and melts are unknown. [Converter patent, Table 1 and equation (b)](https://patents.google.com/patent/US6563644B2/en) · [Nikon, Tale 24](https://imaging.nikon.com/imaging/information/story/0024/)
+Suzuki gives d-line and g-line indices and Abbe numbers for all six converter glasses. The catalog equivalents reproduce the d-line indices within 0.000004 and the Abbe numbers within 0.007. Hoya FCD1 matches E2 and E3 at the printed precision in nd and νd. Its g-line index is about 0.000002 above the printed 1.50451. The two ED designations follow their position, dispersion and Nikon’s account of the chromatic correction. The production glass suppliers and melts are unknown. [Converter patent, Table 1 and equation (b)](https://patents.google.com/patent/US6563644B2/en) · [Nikon, Tale 24](https://imaging.nikon.com/imaging/information/story/0024/)
 
-The camera patent supplies nd and νd. The named camera glasses indicate catalog equivalents or families. In particular, BACD2 differs from L5 by about +0.00136 in nd and −0.72 in νd. The asphere retains L5’s printed refractive index and Abbe number. [Camera patent, Table 1](https://patents.google.com/patent/JP2003177313A/en)
+The camera patent supplies nd and νd. The named camera glasses indicate catalog equivalents or families. BACD2 differs from L5 by about +0.00136 in nd and −0.73 in νd. The model uses L5’s printed refractive index and Abbe number. [Camera patent, Table 1](https://patents.google.com/patent/JP2003177313A/en)
 
 ## Focus Mechanism
 
-Nikon describes a stepping motor moving G3 for focus. With the estimated 5.0 mm converter-to-camera spacing, G3 must move 0.621397 mm toward the subject to bring infinity to the fixed sensor. The air gap ahead of L9 decreases from 22.95625 to 22.33485 mm. Its rear gap increases from 5.32665 to 5.94805 mm. This establishes one calculated infinity position. Nikon gives neither the closest object-to-image distance nor a close-up reproduction ratio for this combination in the cited sources. [Nikon, Tale 22, section V](https://imaging.nikon.com/imaging/information/story/0022/) · [Nikon, Tale 24](https://imaging.nikon.com/imaging/information/story/0024/)
+Nikon describes a stepping motor moving G3 for focus. With the estimated 5 mm mounting gap, the calculated infinity position lies 0.6214 mm toward the subject from the bare lens’s telephoto position. The gap ahead of L9 shrinks from 22.956 to 22.335 mm, and the gap to the fixed sensor grows from 5.327 to 5.948 mm. The model shows this single infinity position. [Camera patent, Table 1](https://patents.google.com/patent/JP2003177313A/en) · [Nikon, Tale 22, section V](https://imaging.nikon.com/imaging/information/story/0022/)
+
+In macro mode the bare camera focuses to 4 cm at wide angle and 30 cm at telephoto, measured from the front of the lens. Nikon estimates that the 3× converter increases the closest focusing distance roughly ninefold. The cited sources give no measured minimum distance or close-up reproduction ratio for this pair. [Nikon, Tale 22, section V](https://imaging.nikon.com/imaging/information/story/0022/) · [Nikon, Tale 24, section II](https://imaging.nikon.com/imaging/information/story/0024/)
 
 ## Aspherical Surfaces
 
@@ -88,13 +98,13 @@ The converter has spherical surfaces throughout. Camera surface H10A is the obje
 
 ## Aperture and Field
 
-The camera’s telephoto design gives a wide-open stop radius of 3.2811 mm. With this opening, the chief ray reaches the nominal sensor corner at an image height of 4.466 mm and a half-field angle of 3.80°. The converter rims follow its Figure 1 outline. The camera rims use half its patent’s effective diameters. All pass the axial bundle and the corner chief ray. Some outer corner rays meet rims within G2.
+The camera’s telephoto design gives a wide-open stop radius of 3.2811 mm. Its patent specifies a 4.42 mm image height for the bare lens. With the converter fitted, the chief ray reaches the nominal sensor corner at an image height of 4.466 mm and a half-field angle of 3.8°. The converter rims follow US Figure 1. The camera rims use half the effective diameters in Japanese Table 1. All pass the axial bundle and the corner chief ray. Some outer corner rays meet rims within G2. [Camera patent, Example 1](https://patents.google.com/patent/JP2003177313A/en) · [Converter patent, Figure 1](https://patents.google.com/patent/US6563644B2/en)
 
-Nikon documents two exposure settings and specifies a filter at the smaller setting. The manual gives the two numerical settings only at wide angle. The optical model therefore shows the wide-open aperture at telephoto. [COOLPIX 4300 manual, pp. 107 and 145](https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP4300man.pdf#page=54)
+The COOLPIX 4300 has two exposure settings. Nikon gives f/2.8 and f/7.6 at wide angle and explains that the smaller setting uses a filter, so the displayed f-number need not give the usual increase in depth of field. The model shows only the wide-open aperture at telephoto. [COOLPIX 4300 manual, p. 107](https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP4300man.pdf#page=54) · [Aperture specifications, p. 145](https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP4300man.pdf#page=73)
 
 ## Sources
 
 - Converter prescription, group powers and comparative examples. [US 6,563,644 B2](https://patents.google.com/patent/US6563644B2/en)
 - Camera prescription, effective diameters, asphere and telephoto spacings. [JP 2003-177313 A](https://patents.google.com/patent/JP2003177313A/en)
 - Nikon’s optical sections and accounts of the production lenses. [TC-E3ED, Figure 5 at right](https://imaging.nikon.com/imaging/information/story/0024/img/img3.jpg) · [Tale 24, converter lenses](https://imaging.nikon.com/imaging/information/story/0024/) · [Tale 22, COOLPIX 4300](https://imaging.nikon.com/imaging/information/story/0022/)
-- Camera and accessory specifications. [COOLPIX 4300 manual](https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP4300man.pdf) · [Nikon accessory chart](https://cdn-10.nikon-cdn.com/pdf/coolpixaccessories.pdf)
+- Camera settings, accessory compatibility and introduction. [COOLPIX 4300 manual](https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP4300man.pdf) · [Nikon accessory chart](https://cdn-10.nikon-cdn.com/pdf/coolpixaccessories.pdf) · [Nikon Japan’s TC-E3ED listing](https://nij.nikon.com/products/lineup/accessory/other/tc-e3ed/) · [PC Watch, February 23, 2000](https://pc.watch.impress.co.jp/docs/article/20000223/nikon.htm)
