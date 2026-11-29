@@ -3,12 +3,12 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * JP S54-104335 A, Embodiment 3, Table 3 and Claim 2. The table gives ten
  * spherical radii, nine spacings and five index and Abbe-number pairs.
- * Each tabulated length is multiplied by 90/1.015 to give millimetres.
- * The spectral reference is assumed to be the d line.
- * The clear rims and two flat lands are measured from Figure 1 of
- * JP S57-16327 B2. The iris lies about 59% of the way from surface 6 to 7.
- * The iris radius follows from f/3.5. Paraxial focus sets the rear gap
- * at infinity and the unit extension for a subject 1 m from the film.
+ * Lengths scale by 90/1.015 to millimetres. The model assumes d-line indices.
+ * JP S57-16327 B2 renumbers the design as Table 1. Its claim differs on d6
+ * and its table reverses the sign of d8. Both spacings follow the A publication.
+ * B2 Figure 1 gives the clear rims, two flat lands and the iris position
+ * about 59% of the way from surface 6 to 7. The iris radius follows from f/3.5.
+ * Paraxial focus sets the rear gaps at infinity and at 1 m from the film.
  */
 
 const LENS_DATA = {
@@ -26,7 +26,7 @@ const LENS_DATA = {
     focalLengthMm: { marketing: 90, design: 89.99 },
     fNumber: { marketing: 3.5, design: 3.5 },
     closeFocusM: { marketing: 1 },
-    specs: ["5 ELEMENTS / 5 GROUPS", "ALL SPHERICAL", "DESIGN f = 89.99 mm", "UNIT FOCUS"],
+    specs: ["5 ELEMENTS / 5 GROUPS", "ALL SPHERICAL", "UNIT FOCUS"],
   },
   source: {
     patentNumber: "JP S54-104335 A",
@@ -114,7 +114,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 1,
     description:
-      "All five elements and the iris move 9.85 mm toward the subject to focus from infinity to 1 m. The patent gives the infinity prescription. The 1 m is taken as measured from the film, and the near position is a paraxial calculation.",
+      "All five elements and the iris move together. From the patent’s infinity position, the calculated travel is 9.85 mm toward the subject for a focus distance of 1 m measured from the film.",
   },
   gaps: { "10": { label: "BF", values: [[60.659, 70.508]] } },
   aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
