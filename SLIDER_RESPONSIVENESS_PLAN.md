@@ -30,26 +30,27 @@ Sync per tick, ms, at 1× CPU and (in brackets) 4× CPU throttle:
 
 | Case | Zoom | Focus | Aperture | Shift | Tilt |
 | --- | --- | --- | --- | --- | --- |
-| Sony FE 24-70 GM II, default | 2.8 (11.3) | 2.1 (9.3) | 0.9 (3.3) | | |
-| Nikon PC 19mm f/4E, default | | 2.0 (8.4) | 0.8 (3.1) | 2.1 (8.7) | 2.5 (10.4) |
-| Fujifilm GF 20-35, default | 1.8 (8.1) | 1.9 (8.1) | 0.8 (3.1) | | |
-| Compare Sony + GF, default | 3.2 (12.5) | 3.1 (13.2) | 0.2 (0.8) | | |
-| Sony, heavy | 7.4 (29.8) | 6.0 (26.4) | 3.9 (18.5) | | |
-| Nikon PC 19, heavy | | 7.0 (29.1) | 4.3 (19.6) | 7.8 (31.4) | 8.8 (35.9) |
-| Compare, heavy | 8.2 (32.2) | 10.2 (45.4) | 0.2 (0.8) | | |
+| Sony FE 24-70 GM II, default | 2.9 (8.4) | 2.3 (5.6) | 0.8 (1.9) | | |
+| Nikon PC 19mm f/4E, default | | 2.1 (6.4) | 0.8 (1.6) | 2.2 (6.5) | 2.5 (7.7) |
+| Fujifilm GF 20-35, default | 2.1 (5.7) | 2.0 (5.5) | 0.9 (1.5) | | |
+| Compare Sony + GF, default | 3.0 (9.7) | 3.0 (10.2) | 0.1 (0.1) | | |
+| Sony, heavy | 3.8 (14.1) | 3.0 (11.5) | 2.1 (5.9) | | |
+| Nikon PC 19, heavy | | 3.2 (11.7) | 1.9 (5.5) | 6.9 (28.4) | 8.2 (30.6) |
+| Compare, heavy | 3.6 (14.7) | 4.7 (18.6) | 0.2 (0.1) | | |
 
 Analysis drawer open on the Aberrations tab, diagnostic density, 1× CPU:
 
 | Case | Main thread per tick | Worker per tick | Ticks of 40 that showed a new result |
 | --- | --- | --- | --- |
-| Sony zoom | 4.8 ms | 24 ms | 10 |
-| Sony focus | 3.4 ms | 22 ms | 12 |
-| Nikon PC 19 focus | 4.4 ms | 24 ms | 9 |
-| Nikon PC 19 shift / tilt | 4.3 / 4.6 ms | 26 / 25 ms | 4 / 5 |
-| Compare zoom / focus | 6.2 / 6.6 ms | 36 / 44 ms | 9 / 9 |
+| Sony zoom | 4.5 ms | 25 ms | 13 |
+| Sony focus | 3.2 ms | 23 ms | 11 |
+| Nikon PC 19 focus | 4.0 ms | 22 ms | 13 |
+| Nikon PC 19 shift / tilt | 4.1 / 4.0 ms | 28 / 28 ms | 5 / 5 |
+| Compare zoom / focus | 6.0 / 5.1 ms | 37 / 40 ms | 9 / 11 |
 
 No case has a running outline animation, an outline behind its own `d` attribute, or a main-thread task over 50 ms at
-1× CPU. At 4× throttle the heavy rows still produce tasks of 56–80 ms (2–6 per single-lens drag, 13–27 in comparison).
+1× CPU. At 4× throttle three tasks of 51–59 ms remain: two in the heavy Nikon PC 19 shift drag and one in the heavy
+comparison zoom drag.
 
 ## Targets
 
@@ -57,15 +58,15 @@ Held today, and to keep holding:
 
 - Outline and marker positions agree on every frame of a drag: zero running `d` animations.
 - No task over 50 ms during a drag at 1× CPU, drawer open or closed, single or comparison view.
-- Sync median per tick, default single lens: ≤ 3 ms.
+- Sync median per tick: default single lens ≤ 3 ms; heavy settings ≤ 6 ms on a centered lens; heavy comparison ≤ 10 ms.
+- At 4× CPU throttle, heavy drags on a centered lens stay under 25 ms per tick.
 - Settled results are unchanged: every optics test passes without edits to expected values, and the settled drawing
   and analysis after release are bit-identical.
 
 Still missed:
 
-- Sync median per tick, heavy settings: ≤ 6 ms (now 6.0–8.8); heavy comparison: ≤ 10 ms (now 8.2–10.2).
-- At 4× CPU throttle, heavy single-lens drags under 25 ms per tick (now 26–36).
-- Analysis tabs follow the slider: a new result on at least half the ticks of a drag (now 4–12 of 40).
+- Shift and tilt with heavy settings: 6.9 and 8.2 ms per tick against 6 ms, and 28–31 ms at 4× against 25 ms.
+- Analysis tabs follow the slider: a new result on at least half the ticks of a drag (now 5–13 of 40).
 
 ## Constraints
 
@@ -90,7 +91,7 @@ Start each with a CPU profile of the row it targets, and take it only if the pro
 
 ### R10. Reuse element outlines that only translate
 
-- [ ] Effort: M–L · Risk: medium (rim lands, coatings, labels) · Targets the heavy and 4× rows
+- [ ] Effort: M–L · Risk: medium (rim lands, coatings, labels) · Targets every focus and zoom row, most at 4×
 
 `computeElementShapes` resamples 97 points per face for every element on each geometry tick, although most elements in
 a focus or zoom move keep their shape and only shift along z. Cache each element's local outline keyed by its own
@@ -108,15 +109,16 @@ not change. Cache them in the exact `PerspectiveTraceContext`, keyed by directio
 Files: `src/optics/perspective/fieldSampling.ts`, `src/optics/perspective/trace.ts`. Constraint: the 2026-10-20
 warm-start decision; a hit must be the cold solve's own result.
 
-### R13. Heavy-settings tick: profile the chromatic and dense-fan path
+### R13. Shift and tilt with heavy settings: profile the moved chromatic path
 
-- [ ] Effort: S to measure, M to act · Risk: low to medium · Targets heavy single-lens sync and the 4× rows
+- [ ] Effort: S to measure, M to act · Risk: low to medium · Targets the heavy shift/tilt rows
 
-The heavy rows are the only sync targets still missed. Profile Sony zoom and Nikon PC 19 tilt with heavy settings and
-attribute the tick between chromatic tracing (`useChromaticRays`: four channels, on- and off-axis), element shapes
-(R10), React commit of several hundred ray paths, and garbage collection. Candidates, each only with that evidence:
-commit ray fans as one `<path>` per colour and family instead of one per ray; reuse the per-channel aiming model across
-ticks that change only aperture; hoist per-tick allocations in the ray-segment compilers. Not a candidate: tracing fewer
+Heavy shift and tilt are the only sync rows still over target; a centered heavy tick costs half as much. Profile
+Nikon PC 19 shift and tilt with heavy settings and attribute the tick between moved-lens chromatic tracing
+(`useChromaticRays` through `PerspectiveTraceContext`: four channels, each solved through the moved stop), scene-locked
+chiefs (R11), element shapes (R10), React commit of several hundred ray paths, and garbage collection. Candidates, each
+only with that evidence: reuse a channel's moved chief across fans in the same tick; commit ray fans as one `<path>` per
+colour and family instead of one per ray; hoist per-tick allocations in the ray-segment compilers. Not a candidate: tracing fewer
 rays or channels during a drag. Hidden off-axis channels still decide the fan-spread zone
 (`src/optics/chromatic/zoneSelection.ts`), and density is the user's setting.
 
@@ -124,8 +126,8 @@ rays or channels during a drag. Hidden off-axis channels still decide the fan-sp
 
 - [ ] Effort: M · Risk: medium · Targets tab refreshes per drag
 
-A worker pass for the Aberrations tab takes 22–26 ms for one lens and 36–44 ms per pane in comparison, so a tab shows
-every third or fourth tick; shift and tilt show every eighth. In order of expected return:
+A worker pass for the Aberrations tab takes 22–28 ms for one lens and 37–40 ms per tick across both panes in
+comparison, so a tab shows every third or fourth tick; shift and tilt show every eighth. In order of expected return:
 
 1. `computePerspectiveFieldAberrations` dominates shift/tilt passes, mostly in `solveMeridionalSensorChief`. This is
    `EFFICIENCY_IMPROVEMENT_PLAN.md` P8, now with a visible effect.
