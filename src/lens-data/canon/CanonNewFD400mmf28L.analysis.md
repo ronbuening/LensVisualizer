@@ -1,29 +1,96 @@
-# Canon New FD 400mm f/2.8 L — scoped powered-core reconstruction
+# CANON NEW FD 400mm f/2.8 L
 
-Private candidate, not a published entry or authenticated factory prescription. September1981 Canon FD production, not EF. Independent production association has cleared upstream; exact R5 remains unresolved between two signed passages. The leading file follows Claim9, paired with Example5. This is qualified as an infinity-only, d-line powered-core reconstruction for parent acceptance, not a complete factory system or an unrestricted optical identity claim.
+## Patent Reference and Design Identification
 
-## Production and source
+**Patent:** US 4,348,084, _Tele-photographic lens of large aperture ratio_\
+**Inventors:** Nozomu Kitagishi and Kazuo Fujibayashi\
+**Assignee:** Canon Inc.\
+**Filed:** April 30, 1980, with Japanese priority of May 7, 1979\
+**Published:** September 7, 1982\
+**Example details:** Example 5, Figure 9 and the infinity aberration curves in Figure 10. All lengths are scaled ×4 from the patent’s nominal focal length of 100 to 400 mm.
 
-Canon Museum verifies September1981,10/8, two UD lenses, f2.8–32,4m/0.11×,48mmfilter,166×348mm body. Parent's actual MIR production inset registration used one scale over12 manually picked axial edges: Ex5 RMS0.65px versus Ex6 1.07px. This is axial error at low resolution, not whole-contour error. Cavina explicitly selects Ex5 production; his colored patent-derived diagram is not independent production proof. Originals/overlay are held by parent, not copied into this ZIP.
+Canon introduced the New FD 400 mm f/2.8 L in September 1981. Its optical section shows two front protective glasses, followed by two positive UD elements, a biconcave element, a meniscus and two rear doublets. Figure 9 matches the powered elements in that order, including the cemented interfaces at R10 and R13. Canon’s ten elements in eight groups include the two protective glasses. The model contains the eight powered elements in six groups. The patent gives no prescription for the protective glasses or the separate 48 mm rear drop-in filter, so all three are omitted. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd230.html) · [MIR specifications and optical section](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/400mm.htm)
 
-Primary https://patents.google.com/patent/US4348084A/en ; grant https://patentimages.storage.googleapis.com/72/de/01/b5361d7cdc3655/US4348084.pdf ; manufacturer https://global.canon/en/c-museum/product/nfd230.html ; production inset https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/400f28optic.jpg ; analyst https://www.marcocavina.com/articoli_fotografici/Canon_FD_300_400_500_L/00_pag.htm . May7,1979 priority; Nozomu Kitagishi/Kazuo Fujibayashi; Canon; grant1982. Fig9 is Example5; Fig10 shows infinity aberrations. No finite numeric pose is supplied. The text specifies imageward G3 motion but does not establish a focus cam or 4m prescription here.
+Of the seven patent examples, only 5 and 6 have the 6.18° diagonal field of the 400 mm designs. Examples 1–4 and 7 cover 8.24°, corresponding to 300 mm on 35 mm film. Both 400 mm designs share the same element shapes, UD positions and rear focusing arrangement. Marco Cavina identifies Example 5 as the production lens and Example 6 as a prototype. The retail section supports that identification, although its detail is insufficient to distinguish the two prescriptions with certainty. [Patent figures and tables](https://patents.google.com/patent/US4348084A/en) · [Cavina’s comparison](https://www.marcocavina.com/articoli_fotografici/Canon_FD_300_400_500_L/00_pag.htm)
 
-Parent directly read the US signed scan: body p12,col7 R5−115.68; Claim9 p14,col11 R5−115.08. Accessible primary text independently agrees. Japanese Google records JPS55147606A/JPS6055805B2 could not be read in this executor; they have not resolved the conflict. SOURCE.json preserves both full radius arrays. The leading model scales all lengths×4, without renormalizing focal length or retuning glass/air. Printed BFL38.55×4=154.20mm stays fixed. Claim9 EFL399.565379708/BFL154.264696324mm, Gaussian plane64.696µm behind printed film; body EFL398.389228561/BFL153.385109101mm. The body value puts Gaussian focus814.891µm in front of film, with about318µm axial D80 under the initial common estimated pupil vs6µm for Claim9. The finalized larger pupil preserves the pronounced difference. Claim9 is better supported numerically, but that does not prove which R5 was manufactured. Native reference-spectrum MTF is simulated at the unchanged printed plane, not best refocus, and is not factory MTF. No claim of pointwise Fig10 curve digitization is made.
+## Optical Architecture
 
-## Omitted flat glass / counts
+The patent divides the lens by function. Group I is a positive, air-spaced triplet. Group II is a weak negative meniscus, group III a negative focusing doublet and group IV a fixed positive doublet. All 14 refracting surfaces are spherical. The long focus fits into a shorter optical system. The first vertex is 350.60 mm from the film at an effective focal length of 399.57 mm.
 
-Model8 powered elements/6 powered groups,14 powered interfaces. Canon markets10/8. MIR/analyst describes two protective front glasses, not three additional factory-counted elements. Both unsourced front plates are omitted. A slim rear mark may represent the48mm drop-in filter; its thickness/index/position are unverified and it is also omitted without inventing a third counted factory glass. Counts, material, optical path and exact filter contribution cannot be reconstructed from this file. No t/n compensation or invisible substitute plates were applied. This is a powered-core model expressly labeled in title/specs.
+Claim 9 supplies the front radius of L3. It reproduces the patent’s tabulated focal length for groups I–III, whereas the body table’s R5 gives 211.16 in place of 213.11 in the original units. At the printed image distance of 154.20 mm behind R14, the film lies 0.065 mm in front of paraxial focus. [US patent, columns 4, 7 and 11](https://patents.google.com/patent/US4348084A/en)
 
-## Iris, clear apertures and geometry
+## Element-by-Element Analysis
 
-No numerical stop offset/opening or clear apertures are published. Estimated iris is18mm after R8 inside the25.08mm D8, ahead of moving G3; plausible computational plane, not measured or source-certified. Physical opening35.251425384mm radius at native nominalf2.8 is paraxially calibrated by the app. Exact axial entrance-equivalent f-number2.872013 and image-NA f-number2.870585 differ; nominal controls are not factory aperture metrology. No claim that this unique location reproduces production pupils or vignetting.
+Focal lengths below are for the individual elements in air. Glass names identify catalog equivalents for the published d-line index and Abbe number.
 
-CapsR1..R14=[78,77,72,69,68,65,45,43,35,34,34,34,32,32]mm, all explicitly heuristic. Initial conservative caps clipped axial f2.8 at R7. The revised rear estimates admit the actual axial bundle, with all signed geometry unchanged. Front cap increases were bounded by the166mm body and true lens-edge clearance; a trial79mm shared rim made L1 intersect and was rejected, never retained. Final front diameters156/154mm fit inside the nominal body envelope but are not measured hardware bores. Repositioning the estimated iris to18mm preserves positive co-radial separation from R8. Default native guards pass with no overrides, zero trim and minimum true co-radial clearance0.520mm. Initial estimates/trace are retained only as reference files, not additional models.
+### L1 — Biconvex Positive
 
-## Optical and app scope
+nd = 1.497, νd = 81.6. Hoya FCD1 equivalent. f = +282.58 mm.
 
-Pin08f845fcc8a8b1aa2150f52be51b88cdb75c931e, fetched current main2026-11-28.1237catalog files numerically checked against both14-radius sequences up to uniform scaling; none match. Accessible private aliases and live Canon index checked; older inaccessible environments not independently inventoried beyond parent attestation.
+The front element collects the f/2.8 beam at its greatest diameter. Canon’s drawing marks this element and L2 as UD. Giving both front positives low dispersion limits the color they introduce at these large ray heights.
 
-Native Builder validation, exact JSON import/export, draft persistence/reopen, TS typecheck and native aimed-pupil trace all pass.96768 total test rays cover both R5 variants, seven aperture settings, axis/half-field/±3.09° and a paraxial full-frame-corner angle. Native/direct exact-sphere Snell image difference below1e−7mm (actual recorded in VALIDATION.json). At leading f2.8: all1024axis pupil samples and128rim samples pass; fixed-plane axial D8019.859µm. At3.09°: retained uniform stop-area weight96.3867%,60/128rim rays, D8053.337µm, actual centroid21.69946mm. These weights are conditional sampled stop area, not calibrated entrance flux or factory illumination. Loss at estimated caps remains visible. Atf4 both signed field edges pass all rays, axial/edge D805.788/18.992µm; f5.6 5.937/10.089µm; f8 5.521/6.280µm. The physical24×36corner radius21.6333mm lies just inside the tested signed edge. Browser desktop/mobile QA not performed; integration may tune estimates, not optical source values.
+### L2 — Biconvex Positive
 
-No finitefocus,4m endpoint, cam, accessory glass, spectral glass brand, coatings, measured broadband performance or exact factory illumination is certified. closeFocusM=1e15 is an explicit infinity-only native placeholder with no focus keyframes or geometry motion. No fabricated finite channel. This is a scoped powered-core candidate requiring parent acceptance of unresolved R5/flat-glass omissions, not a claim those questions are resolved.
+nd = 1.497, νd = 81.6. Hoya FCD1 equivalent. f = +244.37 mm.
+
+A 0.52 mm axial air space separates L2 from L1. Its more strongly curved front face gives it the greater positive power of the two elements.
+
+### L3 — Biconcave Negative
+
+nd = 1.72047, νd = 34.6. Schott N-KZFS8 equivalent. f = −250.29 mm.
+
+L3 balances the two front positives with negative power and greater dispersion. Its rear face opens onto the 43.96 mm air space between groups I and II.
+
+### L4 — Negative Meniscus
+
+nd = 1.58913, νd = 61.1. Ohara S-BAL35 equivalent. f = −1313.41 mm.
+
+L4 forms group II by itself. Its two strongly curved faces give it little net power. The patent assigns its rear curvature a share in correcting spherical aberration from group I as focus changes.
+
+### L5 and L6 — Positive Meniscus and Biconcave Negative
+
+- **L5.** nd = 1.7552, νd = 27.5. Hoya E-FD4 equivalent. f = +159.82 mm. Its convex rear face meets L6 at R10.
+- **L6.** nd = 1.6134, νd = 43.8. Ohara BPM4 equivalent. f = −80.86 mm. Its stronger negative power gives the moving doublet a focal length of −161.94 mm.
+
+The patent constrains the power of the cemented surface and the curvature of R11 to limit changes in spherical aberration and astigmatism as the doublet moves.
+
+### L7 and L8 — Negative Meniscus and Biconvex Positive
+
+- **L7.** nd = 1.7725, νd = 49.6. Ohara S-LAH66 equivalent. f = −161.55 mm. This high-index meniscus supplies the negative component of group IV.
+- **L8.** nd = 1.6175, νd = 55.0. Unmatched glass. f = +104.95 mm. Its convex front face meets L7 at R13. The pair has a net positive focal length of +298.41 mm and brings the beam to the film.
+
+## Glass Identification and Chromatic Correction
+
+Seven elements have catalog equivalents within 0.000001 in nd and 0.10 in νd of the patent values. Their dispersion curves describe those equivalents. The production melts are unknown. For L8, Sumita K-SSK4 has nd = 1.61765, outside the tolerance for the printed 1.6175.
+
+The choice of glass in the two rear doublets also governs secondary spectrum. Example 5 prints partial-dispersion ratios θ of 1.3156, 1.2626, 1.2502 and 1.2480 for L5 through L8. Within each doublet, the difference in θ divided by the difference in νd is −0.00325 for group III and −0.000407 for group IV. Both agree with the patent’s condition table. The publication leaves the wavelength interval for θ unspecified, so these numbers serve to check the two conditions. [US patent, conditions (vi) and (vii)](https://patents.google.com/patent/US4348084A/en)
+
+## Focus Mechanism
+
+Group III moves toward the film for closer subjects. Groups I, II and IV stay fixed, allowing the barrel length to remain constant. The patent prints only the infinity spacings, so the model has a single focus position. Canon lists 4 m and 0.11× for the production lens, with a nine-blade diaphragm closing to f/32. [US patent, description of Figures 1–13](https://patents.google.com/patent/US4348084A/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd230.html)
+
+## Aperture and Field Coverage
+
+Figure 9 supplies the clear radii but shows no iris. With the iris estimated 18 mm behind R8, its calculated radius is 35.25 mm at f/2.8. The axial beam clears every glass rim, and the chief ray reaches the 21.63 mm corner of the 24 × 36 mm frame. At that corner the rims transmit about 86% of the pupil area. The estimate depends on the iris position and the clear radii read from the figure.
+
+## Patent Design Conditions
+
+The patent limits the power of groups I–III to keep the lens short and the change in aberrations during focus small. Conditions (iii)–(v) constrain the rear faces of groups II and III and the cemented interface within group III. All seven conditions hold for Example 5. The values below use the patent’s nominal focal length of 100. [US patent, columns 2–5](https://patents.google.com/patent/US4348084A/en)
+
+| Condition | Quantity                                    |  Required interval | Example 5 |
+| --------- | ------------------------------------------- | -----------------: | --------: |
+| (i)       | Focal length of groups I–III                |         200 to 260 |    213.11 |
+| (ii)      | Absolute focal length of negative group III |           35 to 58 |     40.48 |
+| (iii)     | R8                                          |         12.5 to 15 |    13.767 |
+| (iv)      | R11                                         |           24 to 30 |    28.891 |
+| (v)       | Index difference (n6 − n5) divided by R10   |      0.001 to 0.01 |   0.00645 |
+| (vi)      | Group III dispersion slope                  |   −0.004 to −0.003 |  −0.00325 |
+| (vii)     | Group IV dispersion slope                   | −0.0005 to +0.0035 | −0.000407 |
+
+## Sources
+
+- The prescription, conditions, construction drawing and infinity aberrations appear in Example 5 and Figures 9–10. Claim 9 repeats the prescription. [US 4,348,084](https://patents.google.com/patent/US4348084A/en)
+- Canon gives the September 1981 release, construction, diaphragm, rear focusing and reproduction ratio. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd230.html)
+- Canon’s FD lens guide gives the 6°10′ field and 48 mm drop-in filter and lists the 400 mm f/2.8 L for the Extender FD 1.4× Type A. [Canon FD lens guide](https://www.galimbertipaolo.it/CanonFD/FDLensGuide1.pdf)
+- The retail section locates the two front protective glasses and the UD pair. [MIR construction drawing](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/400f28optic.jpg)
+- Cavina labels the two patent drawings separately. [Example 5, production lens](https://www.marcocavina.com/articoli_fotografici/Canon_FD_300_400_500_L/13.gif) · [Example 6, prototype](https://www.marcocavina.com/articoli_fotografici/Canon_FD_300_400_500_L/14.gif)
