@@ -6,6 +6,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * behind R17 as printed. The infinity paraxial back focus is 67.456 mm.
  * Figure 9 supplies the clear radii except at R6. Its 25.8 mm radius clears the modeled iris
  * and leaves air between R6 and R7, whose spheres meet at a height of about 26.445 mm.
+ * As Figure 9 draws them, L3 and L4 end in flat rear lands outside their clear radii:
+ * 25.8 to 29.0 mm at the edge of R6 and 22.3 to 27.0 mm at the edge of R8.
  * Ricoh's section places the iris about 2.17 mm behind R10. Its radius follows the stated f/2.8.
  * The cemented L6/L7 pair moves 12.92 mm toward the film. Between the printed endpoints,
  * ten calculated positions focus at the stated film plane, keeping D10 + D13 equal to 29.68 mm.
@@ -158,9 +160,9 @@ const LENS_DATA = {
     { label: "3", R: 51.123, d: 11.52, sd: 33.6, medium: 2 },
     { label: "4", R: 164.776, d: 0.93, sd: 33.6 },
     { label: "5", R: 43.35, d: 9.06, sd: 29, medium: 3 },
-    { label: "6", R: 91.353, d: 1.32, sd: 25.8 },
+    { label: "6", R: 91.353, d: 1.32, sd: 25.8, rimExtensionSd: 29 },
     { label: "7", R: 136.23, d: 2.5, sd: 27, medium: 4 },
-    { label: "8", R: 30.814, d: 22.85, sd: 22.3 },
+    { label: "8", R: 30.814, d: 22.85, sd: 22.3, rimExtensionSd: 27 },
     { label: "9", R: 85.131, d: 3.82, sd: 18.9, medium: 5 },
     { label: "10", R: 221.111, d: 2.17, sd: 18.9 },
     { label: "STO", R: "flat" },
