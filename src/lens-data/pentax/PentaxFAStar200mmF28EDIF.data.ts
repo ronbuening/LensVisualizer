@@ -124,7 +124,7 @@ const LENS_DATA = {
       nd: 1.7,
       vd: 48.1,
       indexReference: "d",
-      glass: "J-LAF01 (HIKARI)",
+      glass: "S-LAM51 (OHARA)",
       focalLengthMm: -29.29,
       cemented: "C1",
       role: "Biconcave rear member whose stronger negative power makes G2 divergent.",

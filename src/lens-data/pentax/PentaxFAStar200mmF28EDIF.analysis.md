@@ -48,7 +48,7 @@ nd = 1.48749, νd = 70.2, Ohara S-FSL5 equivalent, +281.37 mm. L5 forms G1b by i
 
 ### L6 and L7 — Cemented focusing doublet
 
-L6 is biconvex, with nd = 1.74950, νd = 35.3, Ohara S-LAM7 equivalent and a focal length of +53.54 mm. Its nearly flat front face admits the converging beam. L7 is biconcave, with nd = 1.70000, νd = 48.1, Hikari J-LAF01 equivalent and a focal length of −29.29 mm. Its stronger negative power makes the pair divergent. Their cemented interface is R12.
+L6 is biconvex, with nd = 1.74950, νd = 35.3, Ohara S-LAM7 equivalent and a focal length of +53.54 mm. Its nearly flat front face admits the converging beam. L7 is biconcave, with nd = 1.70000, νd = 48.1, Ohara S-LAM51 equivalent and a focal length of −29.29 mm. Its stronger negative power makes the pair divergent. Their cemented interface is R12.
 
 ### L8 — Negative meniscus
 
@@ -66,7 +66,7 @@ nd = 1.54072, νd = 47.2, Hoya E-FEL2 equivalent, +86.37 mm. Equal and opposite 
 | L2, L3 | Hoya FCD1 | 1.49700 | 81.6 |
 | L4 | Hoya E-F5 | 1.60342 | 38.0 |
 | L6 | Ohara S-LAM7 | 1.74950 | 35.3 |
-| L7 | Hikari J-LAF01 | 1.70000 | 48.1 |
+| L7 | Ohara S-LAM51 | 1.70000 | 48.1 |
 | L8 | Ohara S-TIH6 | 1.80518 | 25.4 |
 | L9 | Hoya E-FEL2 | 1.54072 | 47.2 |
 
