@@ -5,9 +5,11 @@
  * Handles responsive layout switching between side-by-side and stacked modes.
  */
 
+import { memo } from "react";
+import type { InteractionSignal } from "../hooks/useInteractionSignal.js";
 import DiagramControls from "../controls/DiagramControls.js";
-import ElementInspector from "../display/ElementInspector.js";
-import DiagramLegend from "../display/DiagramLegend.js";
+import ElementInspectorContent from "../display/ElementInspector.js";
+import DiagramLegendContent from "../display/DiagramLegend.js";
 import type {
   RuntimeLens,
   ElementData,
@@ -19,12 +21,15 @@ import type { ParaxialWorkingFNumberResult } from "../../optics/optics.js";
 import type { OffAxisMode } from "../../types/state.js";
 import type { GroupMovementMode } from "../../types/groupMovement.js";
 
+const ElementInspector = memo(ElementInspectorContent);
+const DiagramLegend = memo(DiagramLegendContent);
+
 interface VarReadout {
   label: string;
   val: string;
 }
 
-interface DiagramControlPanelProps {
+interface DiagramControlPanelProps extends Omit<InteractionSignal, "interacting"> {
   L: RuntimeLens;
   t: Theme;
   compact: boolean;
@@ -64,7 +69,6 @@ interface DiagramControlPanelProps {
   onApertureExpandedChange: (v: boolean) => void;
   onLegendExpandedChange: (v: boolean) => void;
   onSliderPointerUp: () => void;
-  onSliderInteractionChange?: (interacting: boolean) => void;
   onOpenGroupMovement?: (mode: GroupMovementMode) => void;
   patentPositions?: boolean;
   onPatentStationChange?: (zoomT: number, focusT: number) => void;
@@ -123,7 +127,9 @@ export default function DiagramControlPanel({
   onApertureExpandedChange,
   onLegendExpandedChange,
   onSliderPointerUp,
-  onSliderInteractionChange,
+  beginInteraction,
+  endInteraction,
+  onChangeActivity,
   onOpenGroupMovement,
   patentPositions,
   onPatentStationChange,
@@ -141,6 +147,8 @@ export default function DiagramControlPanel({
   onOpenAbbeDiagram,
   onOpenAsphericCompare,
 }: DiagramControlPanelProps) {
+  const legendVisible = isWide || legendExpanded;
+  const showChromaticReadouts = legendVisible && showChromatic;
   return (
     <div
       style={
@@ -169,46 +177,49 @@ export default function DiagramControlPanel({
             }
       }
     >
-      <DiagramControls
-        L={L}
-        t={t}
-        compact={compact}
-        useSideLayout={useSideLayout}
-        zoomT={zoomT}
-        onZoomChange={onZoomChange}
-        aberrationT={aberrationT}
-        onAberrationChange={onAberrationChange}
-        focusT={focusT}
-        onFocusChange={onFocusChange}
-        shiftMm={shiftMm}
-        tiltDeg={tiltDeg}
-        onShiftChange={onShiftChange}
-        onTiltChange={onTiltChange}
-        focusExpanded={focusExpanded}
-        onFocusExpandedChange={onFocusExpandedChange}
-        varReadouts={varReadouts}
-        aberrationReadouts={aberrationReadouts}
-        stopdownT={stopdownT}
-        onStopdownChange={onStopdownChange}
-        fNumber={fNumber}
-        currentFOPEN={currentFOPEN}
-        currentPhysStopSD={currentPhysStopSD}
-        baseEPSD={baseEPSD}
-        dynamicEFL={dynamicEFL}
-        paraxialWorkingFNum={paraxialWorkingFNum}
-        showEffectiveFocalLength={showEffectiveFocalLength}
-        onToggleEffectiveFocalLength={onToggleEffectiveFocalLength}
-        showEffectiveAperture={showEffectiveAperture}
-        onToggleEffectiveAperture={onToggleEffectiveAperture}
-        apertureExpanded={apertureExpanded}
-        onApertureExpandedChange={onApertureExpandedChange}
-        onSliderPointerUp={onSliderPointerUp}
-        onInteractionChange={onSliderInteractionChange}
-        showSliders={showSliders}
-        onOpenGroupMovement={onOpenGroupMovement}
-        patentPositions={patentPositions}
-        onPatentStationChange={onPatentStationChange}
-      />
+      {showSliders && (
+        <DiagramControls
+          L={L}
+          t={t}
+          compact={compact}
+          useSideLayout={useSideLayout}
+          zoomT={zoomT}
+          onZoomChange={onZoomChange}
+          aberrationT={aberrationT}
+          onAberrationChange={onAberrationChange}
+          focusT={focusT}
+          onFocusChange={onFocusChange}
+          shiftMm={shiftMm}
+          tiltDeg={tiltDeg}
+          onShiftChange={onShiftChange}
+          onTiltChange={onTiltChange}
+          focusExpanded={focusExpanded}
+          onFocusExpandedChange={onFocusExpandedChange}
+          varReadouts={varReadouts}
+          aberrationReadouts={aberrationReadouts}
+          stopdownT={stopdownT}
+          onStopdownChange={onStopdownChange}
+          fNumber={fNumber}
+          currentFOPEN={currentFOPEN}
+          currentPhysStopSD={currentPhysStopSD}
+          baseEPSD={baseEPSD}
+          dynamicEFL={dynamicEFL}
+          paraxialWorkingFNum={paraxialWorkingFNum}
+          showEffectiveFocalLength={showEffectiveFocalLength}
+          onToggleEffectiveFocalLength={onToggleEffectiveFocalLength}
+          showEffectiveAperture={showEffectiveAperture}
+          onToggleEffectiveAperture={onToggleEffectiveAperture}
+          apertureExpanded={apertureExpanded}
+          onApertureExpandedChange={onApertureExpandedChange}
+          onSliderPointerUp={onSliderPointerUp}
+          beginInteraction={beginInteraction}
+          endInteraction={endInteraction}
+          onChangeActivity={onChangeActivity}
+          onOpenGroupMovement={onOpenGroupMovement}
+          patentPositions={patentPositions}
+          onPatentStationChange={onPatentStationChange}
+        />
+      )}
 
       <div
         style={{
@@ -232,7 +243,7 @@ export default function DiagramControlPanel({
             L={L}
             t={t}
             isWide={isWide}
-            zoomT={zoomT}
+            zoomT={legendVisible && L.isZoom && showOffAxis !== "off" ? zoomT : 0}
             showOnAxis={showOnAxis}
             showOffAxis={showOffAxis}
             showChromatic={showChromatic}
@@ -240,8 +251,8 @@ export default function DiagramControlPanel({
             chromG={chromG}
             chromB={chromB}
             chromV={chromV}
-            chromaticRayFanSpread={chromaticRayFanSpread}
-            chromaticRayFanSpreads={chromaticRayFanSpreads}
+            chromaticRayFanSpread={showChromaticReadouts ? chromaticRayFanSpread : null}
+            chromaticRayFanSpreads={showChromaticReadouts ? chromaticRayFanSpreads : undefined}
             rayTracksF={rayTracksF}
             legendExpanded={legendExpanded}
             onLegendExpandedChange={onLegendExpandedChange}

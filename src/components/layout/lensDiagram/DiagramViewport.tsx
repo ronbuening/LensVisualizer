@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo } from "react";
+import { memo, useCallback, useEffect, useId, useMemo } from "react";
 import type { ComponentProps, ReactNode } from "react";
 import DiagramSVG from "../../diagram/DiagramSVG.js";
 import ChromaticOverlayContent from "../../diagram/ChromaticOverlayContent.js";
@@ -56,6 +56,21 @@ interface DiagramViewportProps extends Omit<
   /** Pre-rendered group movement overlay content */
   groupMovementContent: ReactNode;
   onOpenAsphericCompare?: (eid: number) => void;
+}
+
+interface ViewportControlsProps extends Pick<
+  DiagramViewportProps,
+  | "t"
+  | "zoomPanActive"
+  | "analysisDrawerOpen"
+  | "onOpenAsphericCompare"
+  | "onAnalysisDrawerToggle"
+  | "onZoomPanToggle"
+  | "zoomLevel"
+  | "onZoomReset"
+> {
+  showPillControls: boolean;
+  selectedAsphericElementId: number | null;
 }
 
 export default function DiagramViewport({
@@ -151,6 +166,7 @@ export default function DiagramViewport({
   const onAxisChromSpread = chromaticRayFanSpreads ? chromaticRayFanSpreads.onAxis : chromaticRayFanSpread;
   const overlayChromSpread = chromaticRayFanSpreads ? chromaticRayFanSpreads.onAxis : chromaticRayFanSpread;
   const drawerId = useId();
+  const closeDrawer = useCallback(() => onAnalysisDrawerToggle(false), [onAnalysisDrawerToggle]);
   const showPillControls = analysisControls === "pill";
   const selectedAsphericElementId = useMemo(() => {
     if (isWide || sel == null || !onOpenAsphericCompare) return null;
@@ -281,6 +297,24 @@ export default function DiagramViewport({
       onSvgTouchEnd={onSvgTouchEnd}
     />
   );
+  const petzvalOverlay = useMemo(
+    () =>
+      !zoomPanActive && showPetzvalOverlay ? (
+        <PanelOverlay onClose={onClosePetzvalOverlay} theme={t} ariaLabel="Petzval field curvature detail">
+          <PetzvalOverlayContent L={L} t={t} />
+        </PanelOverlay>
+      ) : null,
+    [zoomPanActive, showPetzvalOverlay, L, t, onClosePetzvalOverlay],
+  );
+  const movementOverlay = useMemo(
+    () =>
+      !zoomPanActive && showGroupMovement ? (
+        <PanelOverlay onClose={onGroupMovementClose} theme={t} ariaLabel="Group movement detail">
+          {groupMovementContent}
+        </PanelOverlay>
+      ) : null,
+    [zoomPanActive, showGroupMovement, onGroupMovementClose, t, groupMovementContent],
+  );
   const stageContent = (
     <>
       {minDiagramHeight ? <div style={{ position: "absolute", inset: 0 }}>{diagram}</div> : diagram}
@@ -300,18 +334,81 @@ export default function DiagramViewport({
         </PanelOverlay>
       ) : null}
 
-      {!zoomPanActive && showPetzvalOverlay ? (
-        <PanelOverlay onClose={onClosePetzvalOverlay} theme={t} ariaLabel="Petzval field curvature detail">
-          <PetzvalOverlayContent L={L} t={t} />
-        </PanelOverlay>
-      ) : null}
+      {petzvalOverlay}
+      {movementOverlay}
 
-      {!zoomPanActive && showGroupMovement ? (
-        <PanelOverlay onClose={onGroupMovementClose} theme={t} ariaLabel="Group movement detail">
-          {groupMovementContent}
-        </PanelOverlay>
-      ) : null}
+      <ViewportControls
+        t={t}
+        showPillControls={showPillControls}
+        zoomPanActive={zoomPanActive}
+        analysisDrawerOpen={analysisDrawerOpen}
+        selectedAsphericElementId={selectedAsphericElementId}
+        onOpenAsphericCompare={onOpenAsphericCompare}
+        onAnalysisDrawerToggle={onAnalysisDrawerToggle}
+        onZoomPanToggle={onZoomPanToggle}
+        zoomLevel={zoomLevel}
+        onZoomReset={onZoomReset}
+      />
 
+      {/* Analysis drawer — hidden in zoom/pan mode */}
+      <AnalysisDrawer
+        open={!zoomPanActive && analysisDrawerOpen}
+        onClose={closeDrawer}
+        activeTab={analysisDrawerTab}
+        onTabChange={onAnalysisTabChange}
+        tabs={ANALYSIS_TABS}
+        t={t}
+        showTabs={showPillControls}
+        id={drawerId}
+      >
+        {!zoomPanActive && analysisDrawerOpen ? analysisContent : null}
+      </AnalysisDrawer>
+    </>
+  );
+
+  if (analysisControls !== "dock") return <div style={viewportStyle}>{stageContent}</div>;
+
+  /* Desktop dock: the drawer and overlays cover only the stage, so the dock
+     below stays visible as the tab switcher. Zoom mode hands the dock's space
+     back to the diagram. */
+  const stageStyle = fillAvailableHeight
+    ? { position: "relative" as const, flex: "1 1 auto", minHeight: 0, overflow: "hidden" }
+    : { position: "relative" as const };
+
+  return (
+    <div style={{ ...viewportStyle, display: "flex", flexDirection: "column" }}>
+      <div style={stageStyle}>{stageContent}</div>
+      {!zoomPanActive ? (
+        <AnalysisDock
+          tabs={ANALYSIS_TABS}
+          activeTab={analysisDrawerTab}
+          drawerOpen={analysisDrawerOpen}
+          onAnalysisTabChange={onAnalysisTabChange}
+          onAnalysisDrawerToggle={onAnalysisDrawerToggle}
+          onZoomPanToggle={onZoomPanToggle}
+          t={t}
+          drawerId={drawerId}
+          variant="inline"
+        />
+      ) : null}
+    </div>
+  );
+}
+
+const ViewportControls = memo(function ViewportControls({
+  t,
+  showPillControls,
+  zoomPanActive,
+  analysisDrawerOpen,
+  selectedAsphericElementId,
+  onOpenAsphericCompare,
+  onAnalysisDrawerToggle,
+  onZoomPanToggle,
+  zoomLevel,
+  onZoomReset,
+}: ViewportControlsProps) {
+  return (
+    <>
       {/* Analysis drawer toggle (mobile) — hidden in zoom/pan mode */}
       {showPillControls && !zoomPanActive && !analysisDrawerOpen ? (
         <button
@@ -457,48 +554,6 @@ export default function DiagramViewport({
           </button>
         </div>
       ) : null}
-
-      {/* Analysis drawer — hidden in zoom/pan mode */}
-      <AnalysisDrawer
-        open={!zoomPanActive && analysisDrawerOpen}
-        onClose={() => onAnalysisDrawerToggle(false)}
-        activeTab={analysisDrawerTab}
-        onTabChange={onAnalysisTabChange}
-        tabs={ANALYSIS_TABS}
-        t={t}
-        showTabs={showPillControls}
-        id={drawerId}
-      >
-        {analysisContent}
-      </AnalysisDrawer>
     </>
   );
-
-  if (analysisControls !== "dock") return <div style={viewportStyle}>{stageContent}</div>;
-
-  /* Desktop dock: the drawer and overlays cover only the stage, so the dock
-     below stays visible as the tab switcher. Zoom mode hands the dock's space
-     back to the diagram. */
-  const stageStyle = fillAvailableHeight
-    ? { position: "relative" as const, flex: "1 1 auto", minHeight: 0, overflow: "hidden" }
-    : { position: "relative" as const };
-
-  return (
-    <div style={{ ...viewportStyle, display: "flex", flexDirection: "column" }}>
-      <div style={stageStyle}>{stageContent}</div>
-      {!zoomPanActive ? (
-        <AnalysisDock
-          tabs={ANALYSIS_TABS}
-          activeTab={analysisDrawerTab}
-          drawerOpen={analysisDrawerOpen}
-          onAnalysisTabChange={onAnalysisTabChange}
-          onAnalysisDrawerToggle={onAnalysisDrawerToggle}
-          onZoomPanToggle={onZoomPanToggle}
-          t={t}
-          drawerId={drawerId}
-          variant="inline"
-        />
-      ) : null}
-    </div>
-  );
-}
+});

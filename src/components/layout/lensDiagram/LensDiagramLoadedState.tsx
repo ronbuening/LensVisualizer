@@ -6,12 +6,21 @@
  * data is ready.
  */
 
+import { memo, useCallback } from "react";
 import OverlayModal from "../OverlayModal.js";
 import DiagramControlPanel from "../DiagramControlPanel.js";
 import DiagramViewport from "./DiagramViewport.js";
 import AbbeDiagram from "../../display/AbbeDiagram.js";
 import AsphericComparisonOverlay from "../../display/overlays/AsphericComparisonOverlay.js";
+import type { RuntimeLens } from "../../../types/optics.js";
+import type { Theme } from "../../../types/theme.js";
 import type { LensDiagramLoadedStateProps } from "./panelModel.js";
+
+interface LensDetailOverlaysProps extends Pick<LensDiagramLoadedStateProps, "overlays" | "adapters"> {
+  L: RuntimeLens;
+  t: Theme;
+  abbeShowGlassType: boolean;
+}
 
 export default function LensDiagramLoadedState({
   panelContainerRef,
@@ -107,7 +116,16 @@ export default function LensDiagramLoadedState({
     abbeShowGlassType,
     patentPositions,
   } = displayFlags;
-  const { onHover, onSelect, zoomHook, onZoomPanToggle, onSliderInteractionChange } = interactions;
+  const { onHover, onSelect, zoomHook, onZoomPanToggle, beginInteraction, endInteraction, onChangeActivity } =
+    interactions;
+  const toggleEffectiveFocalLength = useCallback(
+    () => adapters.onEffectiveFocalLengthChange(!showEffectiveFocalLength),
+    [adapters, showEffectiveFocalLength],
+  );
+  const toggleEffectiveAperture = useCallback(
+    () => adapters.onEffectiveApertureChange(!showEffectiveAperture),
+    [adapters, showEffectiveAperture],
+  );
   const rootStyle = fillAvailableHeight
     ? {
         position: "relative" as const,
@@ -247,9 +265,9 @@ export default function LensDiagramLoadedState({
               dynamicEFL={dynamicEFL}
               paraxialWorkingFNum={paraxialWorkingFNum}
               showEffectiveFocalLength={showEffectiveFocalLength}
-              onToggleEffectiveFocalLength={() => adapters.onEffectiveFocalLengthChange(!showEffectiveFocalLength)}
+              onToggleEffectiveFocalLength={toggleEffectiveFocalLength}
               showEffectiveAperture={showEffectiveAperture}
-              onToggleEffectiveAperture={() => adapters.onEffectiveApertureChange(!showEffectiveAperture)}
+              onToggleEffectiveAperture={toggleEffectiveAperture}
               varReadouts={varReadouts}
               aberrationReadouts={aberrationReadouts}
               focusExpanded={focusExpanded}
@@ -265,7 +283,9 @@ export default function LensDiagramLoadedState({
               onApertureExpandedChange={adapters.onApertureExpandedChange}
               onLegendExpandedChange={adapters.onLegendExpandedChange}
               onSliderPointerUp={adapters.onSliderPointerUp}
-              onSliderInteractionChange={onSliderInteractionChange}
+              beginInteraction={beginInteraction}
+              endInteraction={endInteraction}
+              onChangeActivity={onChangeActivity}
               onOpenGroupMovement={adapters.onGroupMovementOpen}
               patentPositions={patentPositions}
               onPatentStationChange={adapters.onPatentStationChange}
@@ -287,6 +307,20 @@ export default function LensDiagramLoadedState({
         </div>
       </div>
 
+      <LensDetailOverlays L={L} t={t} overlays={overlays} adapters={adapters} abbeShowGlassType={abbeShowGlassType} />
+    </>
+  );
+}
+
+const LensDetailOverlays = memo(function LensDetailOverlays({
+  L,
+  t,
+  overlays,
+  adapters,
+  abbeShowGlassType,
+}: LensDetailOverlaysProps) {
+  return (
+    <>
       {overlays.showAbbeDiagram && (
         <OverlayModal
           onClose={() => adapters.onGlassMapOpenChange(false)}
@@ -320,4 +354,4 @@ export default function LensDiagramLoadedState({
         })()}
     </>
   );
-}
+});

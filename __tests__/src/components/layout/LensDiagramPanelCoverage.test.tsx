@@ -296,11 +296,11 @@ describe("LensDiagramPanel orchestration", () => {
     expectInteraction(false);
     setExternalSliderInteracting(true);
     expectInteraction(true);
-    const onLocalInteraction = mocks.loadedState.mock.lastCall?.[0].interactions.onSliderInteractionChange;
-    act(() => onLocalInteraction(true));
+    const { beginInteraction, endInteraction } = mocks.loadedState.mock.lastCall?.[0].interactions;
+    act(() => beginInteraction());
     setExternalSliderInteracting(false);
     expectInteraction(true);
-    act(() => onLocalInteraction(false));
+    act(() => endInteraction());
     expectInteraction(false);
   });
 

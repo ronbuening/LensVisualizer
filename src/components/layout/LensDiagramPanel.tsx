@@ -18,9 +18,10 @@
  * wires sub-components.
  */
 
-import { memo, useState, useEffect, useMemo, useRef, useCallback, type RefObject, type ComponentProps } from "react";
+import { memo, useState, useEffect, useMemo, useCallback, type Ref, type RefObject, type ComponentProps } from "react";
 import useLensComputation from "../hooks/useLensComputation.js";
 import useViewBoxZoom from "../hooks/useViewBoxZoom.js";
+import useInteractionSignal from "../hooks/useInteractionSignal.js";
 import useRayTracing from "../hooks/useRayTracing.js";
 import useDispatchAdapters from "../hooks/useDispatchAdapters.js";
 import useOverlayState from "../hooks/useOverlayState.js";
@@ -81,7 +82,45 @@ interface LensDiagramPanelProps {
   telemetryId?: string;
 }
 
-function LensDiagramPanel({
+interface DiagramPanelContentProps extends LensDiagramPanelProps {
+  systemKey: string;
+  panelContainerRef: Ref<HTMLDivElement>;
+  useSideLayout: boolean;
+}
+
+function LensDiagramPanel(props: LensDiagramPanelProps) {
+  const {
+    lensKey,
+    teleconverterKey = null,
+    sideLayoutEnabled = false,
+    showSliders = true,
+    showControls = true,
+  } = props;
+  const { state } = useLensCtx();
+  /* Every lens-keyed reset below (overlays, header height, hover, error boundary) must also fire when a converter
+     is mounted or removed, so they key on the lens-plus-converter system rather than the lens alone. */
+  const systemKey = lensSystemKey(lensKey, teleconverterKey);
+  /* Observe layout independently of slider commits. The callback ref also reports replacements after a panel error. */
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  const useSideLayout = useSideLayoutDetection({
+    enabled: sideLayoutEnabled,
+    containerRef: { current: container } as RefObject<HTMLDivElement>,
+    deps: [systemKey, showSliders, showControls, state.rays.showChromatic],
+  });
+  return (
+    <DiagramPanelContent
+      {...props}
+      systemKey={systemKey}
+      panelContainerRef={sideLayoutEnabled ? setContainer : null}
+      useSideLayout={useSideLayout}
+    />
+  );
+}
+
+function DiagramPanelContent({
+  systemKey,
+  panelContainerRef,
+  useSideLayout,
   lensKey,
   teleconverterKey = null,
   runtimeLens,
@@ -103,13 +142,12 @@ function LensDiagramPanel({
   comparisonDetails,
   onHeaderHeight,
   flashOverlay = false,
-  sideLayoutEnabled = false,
   fillAvailableHeight = false,
   sharedAnalysisControls = false,
   showPhotoSearch,
   highlightElementId = null,
   telemetryId,
-}: LensDiagramPanelProps) {
+}: DiagramPanelContentProps) {
   /* ── Read shared state from context ── */
   const { state, theme: t, isWide } = useLensCtx();
   const dispatch = useLensDispatch();
@@ -174,10 +212,7 @@ function LensDiagramPanel({
 
   /* ── Extracted hooks ── */
   const adapters = useDispatchAdapters();
-  /* Every lens-keyed reset below (overlays, header height, hover, error boundary) must also fire when a converter
-     is mounted or removed, so they key on the lens-plus-converter system rather than the lens alone. */
-  const systemKey = lensSystemKey(lensKey, teleconverterKey);
-  const overlays = useOverlayState(systemKey);
+  const { asphCompareElementId, openAsphCompare, closeAsphCompare } = useOverlayState(systemKey);
   const { headerRef, headerHeight } = useHeaderHeight({
     panelId,
     lensKey: systemKey,
@@ -188,22 +223,19 @@ function LensDiagramPanel({
 
   /* ── Hover/selection state ── */
   const [hov, setHov] = useState<number | null>(null);
-  const [localSliderInteracting, setLocalSliderInteracting] = useState(false);
+  const {
+    interacting: localSliderInteracting,
+    beginInteraction,
+    endInteraction,
+    onChangeActivity,
+  } = useInteractionSignal();
   const sliderInteracting = externalSliderInteracting || localSliderInteracting;
-  const panelContainerRef = useRef<HTMLDivElement>(null) as RefObject<HTMLDivElement>;
   const selectedElementPanelId = normalizePanelId(panelId);
   const sel = panels[selectedElementKeyForPanel(selectedElementPanelId)];
 
   useEffect(() => {
     setHov(null);
   }, [systemKey]);
-
-  /* ── Side-panel overflow detection ── */
-  const useSideLayout = useSideLayoutDetection({
-    enabled: sideLayoutEnabled,
-    containerRef: panelContainerRef,
-    deps: [systemKey, showSliders, showControls, showChromatic],
-  });
 
   /* ── Lens computation (build, layout, transforms, shapes, aperture) ── */
   const {
@@ -306,7 +338,9 @@ function LensDiagramPanel({
   );
   const panelOverlays = useMemo(
     () => ({
-      ...overlays,
+      asphCompareElementId,
+      openAsphCompare,
+      closeAsphCompare,
       showAbbeDiagram: glassMapOpen,
       openAbbeDiagram,
       closeAbbeDiagram,
@@ -319,7 +353,9 @@ function LensDiagramPanel({
       imageSection: lens.comparing ? undefined : imageSectionControl,
     }),
     [
-      overlays,
+      asphCompareElementId,
+      openAsphCompare,
+      closeAsphCompare,
       glassMapOpen,
       chromaticOverlayOpen,
       petzvalOverlayOpen,
@@ -348,12 +384,14 @@ function LensDiagramPanel({
     : 600;
   const zoomHook = useViewBoxZoom(L?.svgW ?? 1200, diagramHeight, zoomPanActive);
 
+  const { reset } = zoomHook;
+  const { onZoomPanToggle } = adapters;
   const handleZoomPanToggle = useCallback(
     (active: boolean) => {
-      if (!active) zoomHook.reset();
-      adapters.onZoomPanToggle(active);
+      if (!active) reset();
+      onZoomPanToggle(active);
     },
-    [zoomHook, adapters],
+    [reset, onZoomPanToggle],
   );
 
   const handleSelect = useCallback(
@@ -402,6 +440,26 @@ function LensDiagramPanel({
     chromV,
     lensKey: systemKey,
   });
+  const showHeaderReadouts = compact && (comparisonDetails?.expanded ?? (isWide || headerInfoExpanded));
+  const compactReadouts = useMemo(
+    () => (showHeaderReadouts ? { focusT, zoomT, fNumber } : undefined),
+    [showHeaderReadouts, focusT, zoomT, fNumber],
+  );
+  const groupMovementContent = useMemo(
+    () =>
+      groupMovementOpen && L ? (
+        <LensGroupMovementOverlay
+          L={L}
+          t={t}
+          focusT={focusT}
+          zoomT={zoomT}
+          aberrationT={aberrationT}
+          mode={groupMovementMode}
+          onModeChange={adapters.onGroupMovementModeChange}
+        />
+      ) : null,
+    [groupMovementOpen, L, t, focusT, zoomT, aberrationT, groupMovementMode, adapters.onGroupMovementModeChange],
+  );
   /* Issue links name the lens, except for a private draft. */
   const reportKey = telemetryId ?? systemKey;
   return (
@@ -526,21 +584,11 @@ function LensDiagramPanel({
             onSelect: handleSelect,
             zoomHook,
             onZoomPanToggle: handleZoomPanToggle,
-            onSliderInteractionChange: setLocalSliderInteracting,
+            beginInteraction,
+            endInteraction,
+            onChangeActivity,
           }}
-          groupMovementContent={
-            groupMovementOpen ? (
-              <LensGroupMovementOverlay
-                L={L}
-                t={t}
-                focusT={focusT}
-                zoomT={zoomT}
-                aberrationT={aberrationT}
-                mode={groupMovementMode}
-                onModeChange={adapters.onGroupMovementModeChange}
-              />
-            ) : null
-          }
+          groupMovementContent={groupMovementContent}
           analysisContent={
             analysisDrawerOpen ? (
               <AnalysisDrawerContent
@@ -571,9 +619,7 @@ function LensDiagramPanel({
                 t={t}
                 compact={compact}
                 isWide={isWide}
-                focusT={focusT}
-                zoomT={zoomT}
-                fNumber={fNumber}
+                compactReadouts={compactReadouts}
                 showOnAxis={showOnAxis}
                 onShowOnAxisChange={adapters.onShowOnAxisChange}
                 showOffAxis={showOffAxis}
