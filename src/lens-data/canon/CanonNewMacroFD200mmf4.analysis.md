@@ -63,7 +63,7 @@ One low-index, low-dispersion glass recurs in four positions. It serves as a pos
 
 Group I travels 38.5774 mm forward and group II travels 38.5742 mm rearward. Claim 11 prints the endpoint spacings and Example 1 gives a limiting magnification of −1.0×. At the near endpoint the subject lies 320.30 mm ahead of the first glass vertex, or 584.24 mm from the film. The model stops there. Canon gives 0.58 m and 1.0× for the production lens. [Claim 11](https://patents.google.com/patent/US4508433A/en#claims) · [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd225.html)
 
-The patent describes front-group travel as approximately proportional to magnification. Eleven intermediate positions use that relationship and place group II where the paraxial image falls on the fixed film plane. The patent plots aberrations at 0.1× and 0.5× but does not give those spacings. Between the calculated positions, linear interpolation of the gaps can move the paraxial image about 0.53 mm from the film at the indicated subject distance.
+The patent describes front-group travel as approximately proportional to magnification. Fifty-four intermediate positions use that relationship and place group II where the paraxial image falls on the fixed film plane. The patent plots aberrations at 0.1× and 0.5× but does not give those spacings. They are spaced closely enough that linear interpolation of the gaps between them keeps the paraxial image within 0.02 mm of the film at the indicated subject distance.
 
 ## Diaphragm and Close-Focus Aberrations
 
@@ -73,7 +73,7 @@ At life size the extended front group limits the axial beam. Figure 18 describes
 
 ## Sources
 
-- The original patent pages give the surface tables, signed radii, both focus spacings, aberration plots and optical sections. [US 4,508,433, original pages](https://patentimages.storage.googleapis.com/ac/65/8d/e6da0d754d66c2/US4508433.pdf)
+- The original patent pages give the surface tables, radii, both focus spacings, aberration plots and optical sections. [US 4,508,433, original pages](https://patentimages.storage.googleapis.com/ac/65/8d/e6da0d754d66c2/US4508433.pdf)
 - Canon records the sales date, construction, aperture range, minimum focus, maximum magnification and dimensions. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd225.html)
 - MIR reproduces the production drawing and gives the moving groups, 38.6 mm extension and angle of view. [MIR lens description](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/fdmacro/200macro.htm) · [Optical section](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/fdmacro/200mmacroptic.jpg)
 - The production blade count comes from the entry for the macro version. [Canon Classics](https://www.canonclassics.com/canon-nfd-200mm-f4-macro/10-86/)
