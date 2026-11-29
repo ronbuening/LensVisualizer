@@ -6,6 +6,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * R9 reads −128.0 in the table. The focal length, claims and surface-9 Petzval
  * coefficient support −1280.0, or −320 mm at the scale of the production lens.
  * The clear radii follow Figure 1, with extra clearance at R9 for the axial f/4 ray.
+ * Lands at R2 and R8 extend L1 and L4 to the flat outer edges drawn in Figure 1.
  * The model places the iris midway between L3 and L4 and calculates its radius for f/4.
  * Paraxial focus sets the rear gap at infinity and the whole-lens extension
  * at 0.25 m. The patent gives only the infinity prescription.
@@ -109,14 +110,14 @@ const LENS_DATA = {
   ],
   surfaces: [
     { label: "1", R: 80, d: 1.325, sd: 9.78, medium: 1 },
-    { label: "2", R: 15.725, d: 10.625, sd: 8.8 },
+    { label: "2", R: 15.725, d: 10.625, sd: 8.8, rimExtensionSd: 9.78 },
     { label: "3", R: 28.05, d: 2.325, sd: 5.69, medium: 2 },
     { label: "4", R: -60.725, d: 0.675, sd: 5.69 },
     { label: "5", R: 12.8, d: 1.975, sd: 4.13, medium: 3 },
     { label: "6", R: 36.325, d: 0.825, sd: 4.13 },
     { label: "STO", R: "flat", d: 0.825 },
     { label: "7", R: -21.2, d: 0.85, sd: 3.63, medium: 4 },
-    { label: "8", R: 11.675, d: 2.65, sd: 3.2 },
+    { label: "8", R: 11.675, d: 2.65, sd: 3.2, rimExtensionSd: 3.63 },
     { label: "9", R: -320, d: 2.675, sd: 3.36, medium: 5 },
     { label: "10", R: -10.4, sd: 4.07 },
   ],

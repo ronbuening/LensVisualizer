@@ -51,7 +51,7 @@ The patent gives only the infinity prescription. The Pen FT manual lists a 25 cm
 
 Page 2 prints −128.0 for R9 at f = 100 mm. Taken literally, that radius gives a 42.04 mm lens at product scale and 46.56 mm of back focus. Reading it as −1280.0 (−320 mm at product scale) gives 25.04 mm at f/4 and 26.99 mm of back focus, consistent with the stated 1.08 focal lengths. This reading satisfies all four claim limits and gives a surface-9 Petzval coefficient of −0.02968 against the −0.0296 printed on page 3.
 
-Figure 2 plots aberrations to a 30° half-field. The 15 mm corner of the 18 × 24 mm frame lies at 31.3° in the model. The clear radii come from Figure 1, with 0.22 mm added at the front of L5 to pass the axial f/4 beam. The corner chief ray clears all five elements, but the rear singlets clip part of the corner pupil. The amount of clipping depends on the estimated iris position and the drawn rims.
+Figure 2 plots aberrations to a 30° half-field. The 15 mm corner of the 18 × 24 mm frame lies at 31.3° in the model. The clear radii come from Figure 1, with 0.22 mm added at the front of L5 to pass the axial f/4 beam. Flat lands extend the rear faces of L1 and L4 to the outer edges the figure draws. The corner chief ray clears all five elements, but the rear singlets clip part of the corner pupil. The amount of clipping depends on the estimated iris position and the drawn rims.
 
 ## Sources
 

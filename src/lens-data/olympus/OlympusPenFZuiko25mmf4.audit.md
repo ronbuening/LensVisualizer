@@ -25,7 +25,7 @@ The f/4 axial marginal ray clears all ten refracting surfaces. The 15.00 mm corn
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** Figure 1 is scaled to the 24.75 mm span between its first and last vertices. The R1–R10 semi-diameters are 9.78, 8.80, 5.69, 5.69, 4.13, 4.13, 3.63, 3.20, 3.36 and 4.07 mm. R2 reads 8.83 mm at the bevel, rounded to 8.8 mm. The chamfer at R9 reads 3.14 mm. The patent gives the largest outside diameter as about 0.9f, or 22.5 mm at this scale. That agrees with L1 in the catalog drawing (about 22.6 mm). The 19.6 mm diameter at R1 follows Figure 1.
+- **Clear radii.** Figure 1 is scaled to the 24.75 mm span between its first and last vertices. The R1–R10 semi-diameters are 9.78, 8.80, 5.69, 5.69, 4.13, 4.13, 3.63, 3.20, 3.36 and 4.07 mm. R2 reads 8.83 mm at the bevel, rounded to 8.8 mm. The chamfer at R9 reads 3.14 mm. Lands extend R2 to 9.78 mm and R8 to 3.63 mm, the flat outer edges of L1 and L4 in Figure 1. The patent gives the largest outside diameter as about 0.9f, or 22.5 mm at this scale. That agrees with L1 in the catalog drawing (about 22.6 mm). The 19.6 mm diameter at R1 follows Figure 1.
 - **Diaphragm.** Figure 1 omits the iris. Placing it midway between L3 and L4 gives a calculated wide-open radius of 3.312 mm. Shifting the pupil in the Seidel calculation gives a coma sum of −0.002 at mid-t6 against −0.087 at mid-t8, with astigmatism also near its minimum at mid-t6.
 - **Image plane and focus.** The infinity rear gap is the paraxial back focus. With internal spacings fixed, a 30.30 mm rear gap images an object 194.95 mm ahead of the first vertex onto a film plane 250.00 mm from the object. The image-plane residuals are −0.048 µm at infinity and +0.005 µm at 0.25 m. The near axial ray through the iris edge clears R9 at a height of 3.329 mm, and a chief ray still reaches the 15 mm image corner.
 - **Glass.** The patent identifies the glasses only by their index and Abbe number. The four catalog equivalents supply approximate dispersion curves. Ohara S-FSL5 is 0.24 above L1’s printed Abbe number, so L1 has no assigned glass.
@@ -46,6 +46,13 @@ Ponder & Best lists the f/4 lens under stock 18-9110, with a 10 in minimum focus
 - Using the glassmakers’ tabulated values, the differences from the patent in (nd, νd) are (0, +0.03) for Hoya NBFD13 at L2, (−0.000003, +0.02) for Ohara LAL7 at L3, (−0.00005, −0.10) for Sumita SF15 at L4 and (+0.00002, −0.02) for Hoya BACD4 at L5. L1 retains the printed index pair alone.
 
 At infinity the model gives 25.04 mm effective focal length at f/4.00, a 26.99 mm back focus from R10 and a 3.312 mm iris radius. The 31.3° frame corner falls within the calculated 35.1° limiting half-field.
+
+2026-11-29 rim review:
+
+- R2 gains a flat land from the 8.80 mm edge of its curved face out to 9.78 mm, the height of R1. Figure 1 draws L1 with a flat outer edge at about 9.8 mm on both sides of the axis and a short chamfer down to the rear face at about 8.8 mm. The catalog section also draws L1 with a flat edge. The figure's scale holds on the 24.75 mm span from R1 to R10, and its R10 arc rises 0.83 mm at 4.07 mm, as a 10.4 mm radius does.
+- R8 gains a flat land from the 3.20 mm edge of its curved face out to 3.63 mm, the height of R7. Figure 1 draws L4 with a flat edge at 3.6–3.7 mm and a chamfer down to the rear face at about 3.0 mm. The curved face stays at 3.20 mm because the axial f/4 ray reaches 3.15 mm there. The catalog section draws L4 with flat ends.
+- L5 keeps a straight edge from R9 at 3.36 mm to R10 at 4.07 mm. Figure 1 draws a front chamfer from about 3.2 mm to a flat edge at 4.0–4.1 mm, and a land at R9 would match it no better. Apart from R9, set by the axial f/4 ray, every clear radius agrees with a new reading of Figure 1 to within about 2%.
+- The lands block no ray. Corner transmission stays 43.8% at infinity, the 0.25 m setting is unchanged, and the lens still reaches f/4.00 and the 15 mm corner at 31.3°.
 
 ## Remaining Questions
 
