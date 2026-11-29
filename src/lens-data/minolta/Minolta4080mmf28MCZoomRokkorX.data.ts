@@ -10,7 +10,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * infinity focus at that plane. Group III reverses direction near the long end.
  * The iris rides with group III, an estimated 1 mm before R13. Its radius
  * follows the stated f/2.8. Clear radii follow Figure 1 except at L7, where
- * the axial marginal ray requires 11.75 mm. The index pairs are treated
+ * the axial marginal ray requires 11.75 mm. The concave rear faces of L1 and
+ * L9 end at 23.9 and 9.8 mm inside the bevels Figure 1 draws, with flat lands
+ * out to the element edges. The index pairs are treated
  * as helium d-line values. Table 1 gives no wavelength or glass names.
  */
 const LENS_DATA = {
@@ -205,7 +207,8 @@ const LENS_DATA = {
     {
       label: "2",
       R: 95.724,
-      sd: 25.4,
+      sd: 23.9,
+      rimExtensionSd: 25.4,
       d: 1.888,
     },
     {
@@ -312,7 +315,8 @@ const LENS_DATA = {
     {
       label: "18",
       R: 20.072,
-      sd: 11.4,
+      sd: 9.8,
+      rimExtensionSd: 11.4,
       d: 10.568,
     },
     {
