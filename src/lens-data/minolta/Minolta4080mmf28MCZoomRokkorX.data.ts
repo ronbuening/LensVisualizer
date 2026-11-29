@@ -2,8 +2,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * US 4,231,636, Embodiment 1. Table 1 radii and axial distances are scaled ×40
- * from the normalized wide focal length to millimetres. Both printed infinity
- * settings retain the neutral position of the field-curvature subgroup IIIa.
+ * from the normalized wide focal length to millimetres. The two infinity
+ * settings give 39.99 and 75.21 mm with field-curvature subgroup IIIa neutral.
+ * Table 1 gives 80 mm nominal at the long end after scaling.
  * The film plane is the mean of the two paraxial image positions. At seven
  * intermediate settings, d6 increases and the R12-to-iris gap is solved for
  * infinity focus at that plane. Group III reverses direction near the long end.
@@ -22,7 +23,7 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["minolta-sr"],
     imageFormat: "135-full-frame",
-    specs: ["12 ELEMENTS / 12 GROUPS", "ALL SPHERICAL", "DESIGN f = 39.99–75.21 mm"],
+    specs: ["12 ELEMENTS / 12 GROUPS", "ALL SPHERICAL", "DESIGN f = 39.99–75.21 mm", "MACRO MODE"],
     elementCount: 12,
     groupCount: 12,
     focalLengthMm: {
@@ -34,7 +35,7 @@ const LENS_DATA = {
       design: 2.8,
     },
     closeFocusM: {
-      marketing: 1,
+      marketing: 0.37,
     },
   },
   source: {
@@ -93,7 +94,7 @@ const LENS_DATA = {
       vd: 49.1,
       glass: "Unmatched (nd 1.6783 / νd 49.1)",
       indexReference: "d",
-      role: "Negative front meniscus of the moving variator.",
+      role: "Spreads the beam entering the variator, mainly at its strongly curved rear face.",
       focalLengthMm: -55.41,
     },
     {
@@ -129,7 +130,7 @@ const LENS_DATA = {
       vd: 51.7,
       glass: "Unmatched (nd 1.6935 / νd 51.7)",
       indexReference: "d",
-      role: "First positive element of the compensator, just behind the iris.",
+      role: "Converges the beam just behind the iris, chiefly at its front face.",
       focalLengthMm: 48.29,
     },
     {
@@ -165,7 +166,7 @@ const LENS_DATA = {
       vd: 53.4,
       glass: "Unmatched (nd 1.6583 / νd 53.4)",
       indexReference: "d",
-      role: "Positive member of the field-curvature subgroup IIIa.",
+      role: "Moves with L11 to vary field curvature. Its positive power nearly balances L11’s negative power.",
       focalLengthMm: 61.97,
     },
     {
@@ -398,7 +399,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 1e15,
     description:
-      "Infinity focus only. Minolta’s focusing dial moves all three groups together. Table 1 gives the zoom spacings at infinity.",
+      "Table 1 gives zoom spacings at infinity only. On the MC lens the focusing dial moves all three groups together down to 1 m. The separate close-up setting reaches 0.37 m from the film plane.",
   },
   gaps: {
     "6": {
@@ -448,6 +449,7 @@ const LENS_DATA = {
     nominalFNumber: 2.8,
     fStops: [2.8, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
+    blades: 6,
   },
   groups: [
     {
