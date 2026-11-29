@@ -61,6 +61,10 @@ Canon lists an April 1981 introduction, nine elements in six groups, f/4–32, 1
 
 At infinity the model gives 200.030 mm effective focal length, f/4.00, 115.813 mm back focus from R15 and a 14.83 mm iris radius. The limiting chief-ray half-field is 8.8°.
 
+2026-11-29 rim review:
+
+- The rims were compared again with Fig. 1A and the maker's drawing; none changed.
+
 ## Remaining Questions
 
 - The factory glass types, clear-aperture dimensions, blade curvature and precise iris offset remain undocumented. The extent of corner vignetting depends on the actual rims.
