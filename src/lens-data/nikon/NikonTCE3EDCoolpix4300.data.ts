@@ -49,6 +49,7 @@ const LENS_DATA = {
       focalLengthMm: -221.68,
       glass: "S-TIH6",
       role: "Negative front member of the converter doublet, cemented to the first ED element.",
+      diagramLabel: "E1",
       cemented: "C1",
     },
     {
@@ -62,10 +63,11 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 122.64,
       glass: "FCD1",
-      apd: "inferred",
+      apd: "patent",
       apdNote:
-        "Nikon specifies two ED elements, and the positive member of the front doublet has νd 81.61 in Table 1.",
+        "Suzuki calls for low-dispersion glass of νd 80 or more with anomalous dispersion in the positive lenses of GF (col. 8), and Table 1 gives this biconvex element’s relative partial dispersion as 1.232. Nikon specifies two ED elements.",
       role: "Positive ED member of the front doublet, paired with the more dispersive negative meniscus.",
+      diagramLabel: "E2",
       cemented: "C1",
     },
     {
@@ -79,10 +81,11 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 124.26,
       glass: "FCD1",
-      apd: "inferred",
+      apd: "patent",
       apdNote:
-        "The air-spaced positive meniscus has the same νd of 81.61 as E2, consistent with Nikon’s second ED element.",
+        "Table 1 gives the same relative partial dispersion of 1.232 for this positive meniscus, the second low-dispersion glass of GF (col. 8). It corresponds to Nikon’s second ED element.",
       role: "Second ED element, an air-spaced meniscus that adds positive power to the front group.",
+      diagramLabel: "E3",
     },
     {
       id: 4,
@@ -96,6 +99,7 @@ const LENS_DATA = {
       focalLengthMm: 44.16,
       glass: "S-TIM28",
       role: "Positive front member of the rear triplet, with its concave face toward the object.",
+      diagramLabel: "E4",
       cemented: "C2",
     },
     {
@@ -110,6 +114,7 @@ const LENS_DATA = {
       focalLengthMm: -10,
       glass: "S-LAH55",
       role: "Strong negative center of the rear triplet, cemented on both sides.",
+      diagramLabel: "E5",
       cemented: "C2",
     },
     {
@@ -124,12 +129,13 @@ const LENS_DATA = {
       focalLengthMm: 22.73,
       glass: "S-TIH18",
       role: "Positive rear member of the triplet, facing the camera lens.",
+      diagramLabel: "E6",
       cemented: "C2",
     },
     {
       id: 7,
       name: "L1",
-      label: "Element 1",
+      label: "Camera L1",
       type: "Biconvex Positive",
       nd: 1.64,
       vd: 60.21,
@@ -142,7 +148,7 @@ const LENS_DATA = {
     {
       id: 8,
       name: "L2",
-      label: "Element 2",
+      label: "Camera L2",
       type: "Negative Meniscus",
       nd: 1.835,
       vd: 42.97,
@@ -155,7 +161,7 @@ const LENS_DATA = {
     {
       id: 9,
       name: "L3",
-      label: "Element 3",
+      label: "Camera L3",
       type: "Biconcave Negative",
       nd: 1.5168,
       vd: 64.2,
@@ -168,7 +174,7 @@ const LENS_DATA = {
     {
       id: 10,
       name: "L4",
-      label: "Element 4",
+      label: "Camera L4",
       type: "Positive Meniscus",
       nd: 1.84666,
       vd: 23.78,
@@ -181,7 +187,7 @@ const LENS_DATA = {
     {
       id: 11,
       name: "L5",
-      label: "Element 5",
+      label: "Camera L5",
       type: "Biconvex Positive (1x Asph)",
       nd: 1.60602,
       vd: 57.44,
@@ -194,7 +200,7 @@ const LENS_DATA = {
     {
       id: 12,
       name: "L6",
-      label: "Element 6",
+      label: "Camera L6",
       type: "Positive Meniscus",
       nd: 1.6779,
       vd: 55.52,
@@ -208,7 +214,7 @@ const LENS_DATA = {
     {
       id: 13,
       name: "L7",
-      label: "Element 7",
+      label: "Camera L7",
       type: "Negative Meniscus",
       nd: 1.84666,
       vd: 23.78,
@@ -222,7 +228,7 @@ const LENS_DATA = {
     {
       id: 14,
       name: "L8",
-      label: "Element 8",
+      label: "Camera L8",
       type: "Weak Biconvex Positive",
       nd: 1.64,
       vd: 60.21,
@@ -235,7 +241,7 @@ const LENS_DATA = {
     {
       id: 15,
       name: "L9",
-      label: "Element 9",
+      label: "Camera L9",
       type: "Biconvex Positive",
       nd: 1.48749,
       vd: 70.45,
