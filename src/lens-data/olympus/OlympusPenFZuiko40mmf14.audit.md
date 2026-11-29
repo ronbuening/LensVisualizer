@@ -46,7 +46,7 @@ The back focus is 0.6628 times the nominal focal length, or 0.6593 times the cal
 
 ## Product Identification
 
-The May 1968 Olympus dealer catalog identifies stock 18-9017 as the Pen F G.Zuiko Auto-S 40mm f/1.4, with seven elements in six groups and a 41° field. Its section matches the stepped L3 rim, the chamfer and single cemented joint in group IV, and the two air-spaced rear singlets in Figure 1. The combination strongly supports the product identification. Sheet B-6 lists a 14-inch minimum focus and 43 mm accessory thread. The metric focus scale reads 0.35 m. A production sample has five diaphragm blades, full stops through f/16 and a mass of 165 g. [Dealer sheet and construction diagram](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6) · [Examination of a production lens](https://www.ephotozine.com/article/olympus-pen-f-40mm-f-1-4-vintage-review-33812/introduction)
+The May 1968 Olympus dealer catalog identifies stock 18-9017 as the Pen F G.Zuiko Auto-S 40mm f/1.4, with seven elements in six groups and a 41° field. Its section matches the stepped L3 rim, the chamfer and single cemented joint in group IV, and the two air-spaced rear singlets in Figure 1. The combination strongly supports the product identification. Sheet B-6 lists a 14-inch minimum focus and 43 mm accessory thread. Wikipedia's Pen F lens table and AllPhotoLenses give 0.35 m, f/1.4–16 and 165 g, and AllPhotoLenses lists five diaphragm blades. [Dealer sheet and construction diagram](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6) · [AllPhotoLenses](https://allphotolenses.com/lenses/item/c_1888.html) · [Olympus Pen F lens table](https://en.wikipedia.org/wiki/Olympus_Pen_F#Lenses_manufactured_for_the_Olympus_Pen_F_System)
 
 ## Corrections, 2026-11-29
 
