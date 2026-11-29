@@ -6,9 +6,12 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * the corrected r9 as −61.95. The scaled table gives a calculated focal
  * length of 40.21 mm. The patent specifies f/1.4 and a 41° field.
  * Figure 1 supplies the rim estimates, with extra clearance for the f/1.4
- * beam. The model places the iris halfway across d6 and calculates its
- * opening from the aperture. Paraxial focus sets the rear gap at infinity
- * and the whole-lens extension for an object 0.35 m from the film plane.
+ * beam. A flat land on r7, from its 9.24 mm edge to 11.23 mm, draws the
+ * cemented group's single outer edge where Figure 1 chamfers the front
+ * corner of L4. The model places the iris halfway across d6 and
+ * calculates its opening from the aperture. Paraxial focus sets the rear
+ * gap at infinity and the whole-lens extension for an object 0.35 m from
+ * the film plane.
  */
 const LENS_DATA = {
   schema: 2,
@@ -130,7 +133,7 @@ const LENS_DATA = {
     { label: "5", R: 46.53, d: 1.6, sd: 11.55, medium: 3 },
     { label: "6", R: 12.698, d: 4.8, sd: 9.5 },
     { label: "STO", R: "flat", d: 4.8 },
-    { label: "7", R: -15.2, d: 1.6, sd: 9.24, medium: 4 },
+    { label: "7", R: -15.2, d: 1.6, sd: 9.24, rimExtensionSd: 11.23, medium: 4 },
     { label: "8", R: 50, d: 6.5, sd: 11.23, medium: 5 },
     { label: "9", R: -24.78, d: 0.16, sd: 11.23 },
     { label: "10", R: -199.4, d: 2, sd: 11.3, medium: 6 },

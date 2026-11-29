@@ -27,18 +27,19 @@ The back focus is 0.6628 times the nominal focal length, or 0.6593 times the cal
 
 ## Values Not Printed in the Patent
 
-**Clear apertures.** Scaling Figure 1 to the 35.08 mm vertex span gives the clear radii below. The curved face of r6 ends at unequal heights in the upper and lower halves of the drawing, so its reading is approximate. Using the drawn heights throughout would limit the lens to f/1.47. The larger radii accommodate the f/1.4 beam and retain the equal edges on the relevant components.
+**Clear apertures.** Scaling Figure 1 to the 35.08 mm vertex span gives the clear radii below. The curved face of r6 ends at unequal heights in the upper and lower halves of the drawing, so its reading is approximate. Using the drawn heights throughout would limit the lens to f/1.47. The larger radii accommodate the f/1.4 beam and retain the equal edges on the relevant components. Figure 1 chamfers the front corner of L4 from the end of r7 out to the flat outer edge of the cemented group. A flat land on r7, from the 9.24 mm curve end to 11.23 mm, gives L4 and L5 one outer edge. The land lies outside the clear aperture and transmits no light.
 
-| Surface  | Figure 1 clear radius (mm) | Model clear radius (mm) |
-| -------- | -------------------------: | ----------------------: |
-| r1, r2   |                      14.88 |                   14.88 |
-| r3, r4   |                      12.52 |                   13.03 |
-| r5       |                      11.29 |                   11.55 |
-| r6       |                  about 9.1 |                    9.50 |
-| r7       |                       8.94 |                    9.24 |
-| r8, r9   |                      11.07 |                   11.23 |
-| r10, r11 |                      11.10 |                   11.30 |
-| r12, r13 |                      11.93 |                   11.93 |
+| Surface       | Figure 1 clear radius (mm) | Model clear radius (mm) |
+| ------------- | -------------------------: | ----------------------: |
+| r1, r2        |                      14.88 |                   14.88 |
+| r3, r4        |                      12.52 |                   13.03 |
+| r5            |                      11.29 |                   11.55 |
+| r6            |                  about 9.1 |                    9.50 |
+| r7            |                       8.94 |                    9.24 |
+| r7 land, edge |                      11.07 |                   11.23 |
+| r8, r9        |                      11.07 |                   11.23 |
+| r10, r11      |                      11.10 |                   11.30 |
+| r12, r13      |                      11.93 |                   11.93 |
 
 **Iris.** Figure 1 has no iris mark. The assumed plane bisects d6, with 4.80 mm of air on each side. A paraxial entrance pupil of radius 14.361 mm gives a 9.398 mm iris radius for f/1.4. The exact axial ray entering at that same pupil height crosses the iris at 9.255 mm. The Seidel coefficients use a calculation pupil at the first surface and do not locate the production diaphragm.
 
@@ -70,6 +71,12 @@ Olympus gives 0.35 m minimum focus, a 43 mm filter thread and a weight of 165 g.
 | L6, L7  | Ohara S-LAL8       | −0.000005 | −0.033 |
 
 At infinity the model gives 40.21 mm effective focal length, f/1.40, 26.512 mm back focus from r13 and a 9.398 mm iris radius. The half-frame corner is at 20.8°. The calculated tracing half-field is 25.4°.
+
+2026-11-29 rim review:
+
+- The rims were compared again with Figure 1 and the Ponder & Best drawing. Arc fits to r1, r3, r6 and r7 agree with the vertex-span scale within about 3%. Every clear radius lies within about 4% of the figure, and those above it sit on the f/1.4 floor, so none changed.
+- r7 gains a flat land from its 9.24 mm curve end to 11.23 mm. Figure 1 and the dealer drawing both give the cemented group one flat outer edge, reached from r7 by a chamfer; the land draws that edge as a square step. Corner illumination is 34.9% at 20.8° at infinity and 43.3% at 18.9° at 0.35 m, before and after.
+- The edge of L3 keeps its straight line from the r5 rim to the r6 rim, which follows the chamfer in Figure 1 within about 0.8 mm. The dealer drawing adds a foot behind r6 that the patent figure does not show.
 
 ## Remaining Questions
 
