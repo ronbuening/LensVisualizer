@@ -23,7 +23,7 @@ The three printed infinity positions give the following air spaces. The last col
 |           126.01 mm |    26.143 mm |     22.925 mm |      4.065 mm |
 |           194.46 mm |    40.223 mm |      1.196 mm |     11.714 mm |
 
-The marketed range is 80–200 mm. The prescription gives 81.009, 126.012 and 194.462 mm at the three printed positions. The fixed image plane lies 198.978 mm behind r1, at telephoto paraxial focus. At fourteen intermediate positions the spacing d5 sets the variator position, and d10 and d13 place the compensator to bring infinity into focus at constant track. The factory cam profile is unknown. Linear travel between adjacent calculated positions can displace the image by 0.041 mm.
+The marketed range is 80–200 mm. The prescription gives 81.009, 126.012 and 194.462 mm at the three printed positions. The fixed image plane lies 198.978 mm behind r1, at telephoto paraxial focus. At twenty-one intermediate positions the spacing d5 sets the variator position, and d10 and d13 place the compensator to bring infinity into focus at constant track. The factory cam profile is unknown. Linear travel between adjacent calculated positions can displace the image by 0.01995 mm.
 
 ## Element-by-Element Analysis
 
