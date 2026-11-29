@@ -99,7 +99,7 @@ const LENS_DATA = {
       nd: 1.72047,
       vd: 34.6,
       indexReference: "d",
-      glass: "N-KZFS8 (Schott catalog equivalent)",
+      glass: "S-NBH8 (Ohara catalog equivalent)",
       role: "Diverging rear element of group I. Its higher dispersion balances the two positive UD elements.",
     },
     {

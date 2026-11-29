@@ -37,7 +37,7 @@ A 0.52 mm axial air space separates L2 from L1. Its more strongly curved front f
 
 ### L3 — Biconcave Negative
 
-nd = 1.72047, νd = 34.6. Schott N-KZFS8 equivalent. f = −250.29 mm.
+nd = 1.72047, νd = 34.6. Ohara S-NBH8 equivalent. f = −250.29 mm.
 
 L3 balances the two front positives with negative power and greater dispersion. Its rear face opens onto the 43.96 mm air space between groups I and II.
 
@@ -61,9 +61,9 @@ The patent constrains the power of the cemented surface and the curvature of R11
 
 ## Glass Identification and Chromatic Correction
 
-For L1–L7, the catalog indices agree at the precision printed in the patent, and the Abbe numbers differ by at most 0.10. The dispersion curves describe the catalog equivalents. The production melts are unknown. For L8, Sumita K-SSK4 has nd = 1.61765, 0.00015 above the printed 1.6175.
+For L1–L7, the catalog indices agree at the precision printed in the patent, and the Abbe numbers differ by at most 0.11. The dispersion curves describe the catalog equivalents. The production melts are unknown. For L8, Sumita K-SSK4 has nd = 1.61765, 0.00015 above the printed 1.6175.
 
-The choice of glass in the two rear doublets also governs secondary spectrum. Example 5 prints partial-dispersion ratios θ of 1.3156, 1.2626, 1.2502 and 1.2480 for L5 through L8. Within each doublet, the difference in θ divided by the difference in νd is −0.00325 for group III and −0.000407 for group IV. Both agree with the patent’s condition table. The publication leaves the wavelength interval for θ unspecified, so these numbers serve to check the two conditions. [US patent, conditions (vi) and (vii)](https://patents.google.com/patent/US4348084A/en)
+The choice of glass in the two rear doublets also governs secondary spectrum. Example 5 prints partial-dispersion ratios θ of 1.3156, 1.2626, 1.2502 and 1.2480 for L5 through L8. Within each doublet, the difference in θ divided by the difference in νd is −0.00325 for group III and −0.000407 for group IV. Both agree with the patent’s condition table. The publication leaves the wavelength interval for θ unspecified, so these numbers serve to check the two conditions. Read as (ng − nd)/(nF − nC), the printed values for L6 and L7 agree with their catalog equivalents within 0.0002. For L5, E-FD4 gives 1.3209 against the printed 1.3156. [US patent, conditions (vi) and (vii)](https://patents.google.com/patent/US4348084A/en)
 
 ## Focus Mechanism
 
