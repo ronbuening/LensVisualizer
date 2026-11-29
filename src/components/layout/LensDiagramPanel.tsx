@@ -61,6 +61,7 @@ interface LensDiagramPanelProps {
   compact: boolean;
   showControls?: boolean;
   showSliders?: boolean;
+  externalSliderInteracting?: boolean;
   maxSvgHeight?: string;
   minHeaderHeight?: number;
   minDiagramHeight?: number;
@@ -94,6 +95,7 @@ export default function LensDiagramPanel({
   compact,
   showControls = true,
   showSliders = true,
+  externalSliderInteracting = false,
   maxSvgHeight = "calc(100vh - 260px)",
   minHeaderHeight,
   minDiagramHeight,
@@ -184,7 +186,8 @@ export default function LensDiagramPanel({
 
   /* ── Hover/selection state ── */
   const [hov, setHov] = useState<number | null>(null);
-  const [sliderInteracting, setSliderInteracting] = useState(false);
+  const [localSliderInteracting, setLocalSliderInteracting] = useState(false);
+  const sliderInteracting = externalSliderInteracting || localSliderInteracting;
   const panelContainerRef = useRef<HTMLDivElement>(null) as RefObject<HTMLDivElement>;
   const selectedElementPanelId = normalizePanelId(panelId);
   const sel = panels[selectedElementKeyForPanel(selectedElementPanelId)];
@@ -509,7 +512,7 @@ export default function LensDiagramPanel({
             onSelect: handleSelect,
             zoomHook,
             onZoomPanToggle: handleZoomPanToggle,
-            onSliderInteractionChange: setSliderInteracting,
+            onSliderInteractionChange: setLocalSliderInteracting,
           }}
           groupMovementContent={
             groupMovementOpen ? (

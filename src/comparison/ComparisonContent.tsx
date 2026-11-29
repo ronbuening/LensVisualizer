@@ -6,7 +6,7 @@
  * and SharedSlidersBar (unified slider controls).
  */
 
-import type { Dispatch } from "react";
+import { useState, type Dispatch } from "react";
 import ComparisonLayout from "./ComparisonLayout.js";
 import SharedSlidersBar from "./SharedSlidersBar.js";
 import SharedAnalysisDock from "./SharedAnalysisDock.js";
@@ -81,6 +81,7 @@ export default function ComparisonContent({
   showEffectiveFocalLength,
   showEffectiveAperture,
 }: ComparisonContentProps) {
+  const [sliderInteracting, setSliderInteracting] = useState(false);
   const { dynamicEflA, dynamicEflB, paraxialWorkingFNumA, paraxialWorkingFNumB } = useComparisonDisplayValues({
     comparisonLenses,
     focusPair,
@@ -126,6 +127,7 @@ export default function ComparisonContent({
                 aperturePair={aperturePair}
                 zoomPair={zoomPair}
                 movementPair={movementPair}
+                externalSliderInteracting={sliderInteracting}
                 comparisonLenses={comparisonLenses}
                 scaleRatios={scaleRatios}
                 maxHeaderHeight={maxHeaderHeight}
@@ -172,6 +174,7 @@ export default function ComparisonContent({
               zoomPair={zoomPair}
               movementPair={movementPair}
               onSliderPointerUp={onSliderPointerUp}
+              onInteractionChange={setSliderInteracting}
               dynamicEflA={dynamicEflA}
               dynamicEflB={dynamicEflB}
               paraxialWorkingFNumA={paraxialWorkingFNumA}

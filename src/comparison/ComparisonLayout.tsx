@@ -20,6 +20,7 @@ interface ComparisonLayoutProps {
   aperturePair: AperturePairResult;
   zoomPair: ZoomPairResult;
   movementPair?: MovementPairResult | null;
+  externalSliderInteracting?: boolean;
   comparisonLenses?: ComparisonLensesOk;
   scaleRatios: { a: number; b: number } | null;
   maxHeaderHeight: number;
@@ -52,6 +53,7 @@ export default function ComparisonLayout({
   aperturePair,
   zoomPair,
   movementPair = null,
+  externalSliderInteracting,
   comparisonLenses,
   scaleRatios,
   maxHeaderHeight,
@@ -97,6 +99,7 @@ export default function ComparisonLayout({
           stopdownT={aperturePair.stopdownA}
           shiftMm={movementPair?.shiftA ?? 0}
           tiltDeg={movementPair?.tiltA ?? 0}
+          externalSliderInteracting={externalSliderInteracting}
           scaleRatio={scaleRatios?.a ?? null}
           panelId="a"
           compact={true}
@@ -131,6 +134,7 @@ export default function ComparisonLayout({
           stopdownT={aperturePair.stopdownB}
           shiftMm={movementPair?.shiftB ?? 0}
           tiltDeg={movementPair?.tiltB ?? 0}
+          externalSliderInteracting={externalSliderInteracting}
           scaleRatio={scaleRatios?.b ?? null}
           panelId="b"
           compact={true}

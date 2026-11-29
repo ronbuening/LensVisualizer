@@ -12,12 +12,21 @@ import { act, createElement, type ComponentProps } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { installMatchMediaMock } from "../../testUtils.js";
+import { buildVariableStopGapLens } from "../optics/testLensFixtures.js";
+import ComparisonContent from "../../../src/comparison/ComparisonContent.js";
 import ComparisonLayout from "../../../src/comparison/ComparisonLayout.js";
+import {
+  computeAperturePair,
+  computeFocusPair,
+  computeMovementPair,
+  computeZoomPair,
+} from "../../../src/comparison/comparisonSliders.js";
 import themes from "../../../src/utils/theme/themes.js";
 
 type PanelProps = {
   panelId: string;
   lensKey: string;
+  externalSliderInteracting?: boolean;
   comparisonDetails?: { expanded: boolean; onChange: (value: boolean) => void };
 };
 const lensDiagramPanelMock = vi.fn((props: PanelProps) =>
@@ -47,6 +56,80 @@ describe("ComparisonLayout", () => {
 
   afterEach(() => {
     cleanup();
+    vi.useRealTimers();
+  });
+
+  it("signals shared slider drags and keyboard activity to both panes", () => {
+    vi.useFakeTimers();
+    const LA = buildVariableStopGapLens([
+      [1, 2],
+      [2, 3],
+      [3, 4],
+    ]);
+    const LB = buildVariableStopGapLens([1, 2], "pc", undefined, {
+      imageFormat: "135-full-frame",
+      perspectiveControl: {
+        shiftRangeMm: [-10, 10],
+        tiltRangeDeg: [-5, 5],
+        tiltPivot: { frame: "camera", basis: "rear-vertex-fallback", zOffsetFromImagePlaneMm: -80 },
+      },
+    });
+    render(
+      createElement(ComparisonContent, {
+        theme: themes.dark,
+        isWide: false,
+        lensKeyA: "zoom",
+        lensKeyB: "pc",
+        comparisonLenses: { LA, LB },
+        focusPair: computeFocusPair(0, LA, LB),
+        aperturePair: computeAperturePair(0, LA, LB),
+        zoomPair: computeZoomPair(0, LA, LB),
+        movementPair: computeMovementPair(0, 0, LA, LB),
+        scaleRatios: null,
+        maxHeaderHeight: 0,
+        onHeaderHeight: vi.fn(),
+        flashPanel: null,
+        sharedFocusT: 0,
+        sharedStopdownT: 0,
+        sharedZoomT: 0,
+        sharedShiftMm: 0,
+        sharedTiltDeg: 0,
+        onSharedFocusChange: vi.fn(),
+        onSharedStopdownChange: vi.fn(),
+        onSharedShiftChange: vi.fn(),
+        onSharedTiltChange: vi.fn(),
+        onFocusPointerDown: vi.fn(),
+        onAperturePointerDown: vi.fn(),
+        onSliderPointerUp: vi.fn(),
+        dispatch: vi.fn(),
+        showEffectiveFocalLength: false,
+        showEffectiveAperture: false,
+      }),
+    );
+    const expectBothPanes = (interacting: boolean) => {
+      expect(
+        lensDiagramPanelMock.mock.calls.slice(-2).map(([props]) => [props.panelId, props.externalSliderInteracting]),
+      ).toEqual([
+        ["a", interacting],
+        ["b", interacting],
+      ]);
+    };
+    expectBothPanes(false);
+    for (const name of ["FOCUS", "ZOOM", "APERTURE", "SHIFT", "TILT"]) {
+      const slider = screen.getByRole("slider", { name });
+      fireEvent.pointerDown(slider);
+      expectBothPanes(true);
+      const callsAtStart = lensDiagramPanelMock.mock.calls.length;
+      fireEvent.change(slider, { target: { value: "0.4" } });
+      expect(lensDiagramPanelMock).toHaveBeenCalledTimes(callsAtStart);
+      fireEvent.pointerUp(slider);
+      expectBothPanes(false);
+      fireEvent.keyDown(slider, { key: "ArrowRight" });
+      fireEvent.change(slider, { target: { value: "0.2" } });
+      expectBothPanes(true);
+      act(() => vi.advanceTimersByTime(150));
+      expectBothPanes(false);
+    }
   });
 
   it("renders side-by-side panels with synchronized desktop props", () => {
