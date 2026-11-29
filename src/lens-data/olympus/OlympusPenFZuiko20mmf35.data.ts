@@ -66,7 +66,7 @@ const LENS_DATA = {
       nd: 1.62606,
       vd: 39.1,
       indexReference: "d",
-      glass: "H-BaF8 (CDGM)",
+      glass: "BAFD1 (Hoya)",
       role: "Positive front member of the negative doublet in section I.",
       focalLengthMm: 19.19,
       cemented: "C1",

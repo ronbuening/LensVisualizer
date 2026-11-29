@@ -35,7 +35,7 @@ The focal lengths below are for each element in air. L2 and L3 share their r4 su
 
 The patent gives d-line indices and Abbe numbers. Claim 1 calls for L3's Abbe number to exceed L2's by at least 10 and for L7's to be at least 50. The example gives a difference of 13.1 in the doublet and an Abbe number of 62.7 for L7.
 
-The published glass coordinates have close catalog equivalents in Sumita K-BK7 for L1 and L5, CDGM H-BaF8 for L2, Hoya E-CF6 for L3, Ohara S-BAL42 for L4 and Hoya E-FD10 for L6. These equivalents supply dispersion estimates. The production glass suppliers are unknown. L7 has no catalog match within 0.0001 in index and 0.15 in Abbe number. Its dispersion is estimated from Ohara S-PHM51, whose index is 0.0003 lower and Abbe number 0.1 higher, within the site's spectral-proxy tolerance. The model keeps the printed d-line index and takes only the change of index with wavelength from that glass.
+The published glass coordinates have close catalog equivalents in Sumita K-BK7 for L1 and L5, Hoya BAFD1 for L2, Hoya E-CF6 for L3, Ohara S-BAL42 for L4 and Hoya E-FD10 for L6. These equivalents supply dispersion estimates. The production glass suppliers are unknown. L7 has no catalog match within 0.0001 in index and 0.15 in Abbe number. Its dispersion is estimated from Ohara S-PHM51, whose index is 0.0003 lower and Abbe number 0.1 higher, within the site's spectral-proxy tolerance. The model keeps the printed d-line index and takes only the change of index with wavelength from that glass.
 
 ## Focus Mechanism
 

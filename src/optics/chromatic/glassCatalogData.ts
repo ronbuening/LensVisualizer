@@ -205,6 +205,7 @@ const GLASS_CATALOG_SOURCE_ORDER = [
   "LACL9",
   "LAC6",
   "BAFD10",
+  "BAFD1",
   "SBF2",
   "NBFD25",
   "NBFD29",
