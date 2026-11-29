@@ -28,8 +28,8 @@ The wide-open axial bundle clears the refracting surfaces throughout the zoom. T
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** The wide-end outlines in Figure 1 give the surface radii after scaling the first-to-last vertex separation to 141.929 mm. L1 has a drawn front clear radius of 29.5 mm. Its smaller effective radius follows from a different measurement. The printed edge thickness Dh1 = 9.4 mm, the 3.0 mm center thickness and the two surface profiles give 23.553 mm at R2. At 23.55 mm the thickness is 9.40 mm, and Dh1/D1 rounds to the printed 3.1.
-- **Rims inside G3.** Figure 1 suggests about 13.0 and 13.25 mm at R16 and R17. With the printed 2.15 mm axial separation the surfaces would meet at a radius of 12.47 mm. The f/2.9 marginal ray reaches 11.922 and 11.931 mm at these faces. Clear radii of 11.93 and 11.94 mm pass it, with 0.184 mm of air at the shared edge. At R2/R3 the corresponding edge clearance is 1.263 mm.
+- **Clear radii.** The wide-end outlines in Figure 1 give the surface radii after scaling the first-to-last vertex separation to 141.929 mm. L1 has a drawn front clear radius of 29.5 mm. Its smaller effective radius follows from a different measurement. The printed edge thickness Dh1 = 9.4 mm, the 3.0 mm center thickness and the two surface profiles give 23.553 mm at R2. At 23.55 mm the thickness is 9.40 mm, and Dh1/D1 rounds to the printed 3.1. Figure 1 draws L1’s rear face ending in a flange square to the axis, which a flat land reproduces from the 23.55 mm cap out to the 29.5 mm edge. L2’s rear face ends at 20.4 mm in a drawn step, and a land carries it to the element's 23.8 mm edge.
+- **Rims inside G3.** Figure 1 suggests about 13.0 and 13.25 mm at R16 and R17. With the printed 2.15 mm axial separation the surfaces would meet at a radius of 12.47 mm. The f/2.9 marginal ray reaches 11.922 and 11.931 mm at these faces. Clear radii of 11.93 and 11.94 mm pass it, with 0.184 mm of air at the shared edge. Flat lands continue the two faces, 0.18 mm apart, to the drawn doublet edges at 13.0 and 13.25 mm. At R2/R3 the corresponding edge clearance is 1.263 mm.
 - **Diaphragm.** The stop travels with G3. Figure 1 places it about 1.94 mm ahead of R14, represented as 2.00 mm. The opening is calculated from the paraxial entrance pupil at f/2.9, giving iris radii of 9.766, 10.626 and 11.838 mm.
 - **Zoom travel.** Table 1 gives only 28.90, 50.00 and 68.00 mm. The three moving air gaps follow straight lines between those positions, with d11 fixed at 7.198 mm. At 20 intermediate positions the last-surface-to-film distance follows the calculated paraxial back focus. Its rounding error at those positions is below 0.00005 mm. Thirteen intervals on the wide-to-middle segment and nine on the middle-to-tele segment give a maximum image displacement of about 0.0183 mm under linear motion between positions.
 - **Focus.** `focus.closeFocusM` is 10¹⁵ m, which stands for infinity. For near focus G2A moves toward G2B. Figures 4 and 5 give aberrations at numerical aperture 0.17 but omit the group travel, subject distance and reproduction ratio.
@@ -62,6 +62,13 @@ Nikon’s repair manual, sheet F1, shows the wide and tele sections with 40.0 an
 | L13, L14 | J-FKH1 | +0.01 | +0.05 |
 
 At the three printed positions the model gives focal lengths of 28.904, 49.999 and 67.980 mm at f/2.90. The corresponding paraxial back focuses are 40.001, 48.821 and 57.855 mm.
+
+2026-11-29 rim review:
+
+- R2: a flat land now runs from the 23.55 mm clear radius to 29.5 mm, matching the flange that Figure 1 and Nikon’s repair-manual section both draw at the back of L1. The clear radius, set by the printed edge thickness, is unchanged.
+- R4: a land from the 20.4 mm clear radius to 23.8 mm gives L2 the stepped rear edge drawn in Figure 1. Nikon’s section ends this face nearer 21.5 mm with a bevel. The patent figure is followed.
+- R16 and R17: lands to 13.0 and 13.25 mm give the two G3 doublets the square edges Figure 1 draws. Their clear radii stay at 11.93 and 11.94 mm, short of the 12.47 mm intersection of the printed surfaces.
+- No clear radius changed. The lands pass no light, so corner illumination at the 21.63 mm frame corner stays 49.3 %, 64.9 % and 56.1 % at 28.9, 50 and 68 mm, and no zoom position loses light. The field and the f/2.9 aperture are unchanged.
 
 ## Remaining Questions
 

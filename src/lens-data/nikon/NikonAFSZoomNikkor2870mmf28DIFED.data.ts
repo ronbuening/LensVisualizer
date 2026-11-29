@@ -9,7 +9,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The stop travels with G3, 2 mm ahead of surface 14 as estimated from Figure 1.
  * Its opening follows f/2.9. Most clear radii come from Figure 1. The rear face
  * of L1 follows the printed edge thickness, and the two facing rims inside G3
- * clear the axial marginal ray while leaving air between the surfaces.
+ * clear the axial marginal ray while leaving air between the surfaces. Flat lands
+ * carry the rear faces of L1 and L2 and the two facing G3 faces out to the element
+ * edges drawn in Figure 1.
  */
 const LENS_DATA = {
   schema: 2,
@@ -282,6 +284,7 @@ const LENS_DATA = {
       label: "2",
       R: 30.5027,
       sd: 23.55,
+      rimExtensionSd: 29.5,
       d: 15.2
     },
     {
@@ -295,6 +298,7 @@ const LENS_DATA = {
       label: "4",
       R: 50.9837,
       sd: 20.4,
+      rimExtensionSd: 23.8,
       d: 1
     },
     {
@@ -377,12 +381,14 @@ const LENS_DATA = {
       label: "16",
       R: 59.3537,
       sd: 11.93,
+      rimExtensionSd: 13,
       d: 2.15
     },
     {
       label: "17",
       R: -94.7292,
       sd: 11.94,
+      rimExtensionSd: 13.25,
       medium: 10,
       d: 1.5
     },
