@@ -187,8 +187,8 @@ PR 3 moves the MTF lattice onto the same launch, both tabs build an aimed field 
 
 ### P11. Interactive latency measurement
 
-- [ ] Add a browser drag/settle benchmark only if interactive feel regresses; Node timings do not cover that latency.
-  Keep it report-only and retain identical ray/sampling workloads.
+- [ ] Interactive feel regressed (2026-11-29): the benchmark is item R0 of `SLIDER_RESPONSIVENESS_PLAN.md`, which also
+  holds the measured drag costs and the fixes. Keep it report-only and retain identical ray/sampling workloads.
 
 ### B2. Bundle & load follow-ups
 
