@@ -6,8 +6,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * gives its Seidel coefficients. The printed back focus corresponds to 26.46 mm.
  * Figure 1 supplies the clear radii except at r7 and r11, where the axial beam
  * requires more of the drawn glass edge. The undrawn iris sits halfway through
- * d7 in the model, with its radius calculated for f/3.5. The rear air gap is
- * calculated at paraxial infinity focus and for unit focus at 0.2 m from the film.
+ * d7 in the model, with its radius calculated for f/3.5. The model calculates
+ * the rear air gap at infinity and for unit focus at 0.2 m from the film plane.
  */
 const LENS_DATA = {
   schema: 2,
@@ -226,7 +226,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 0.2,
     description:
-      "All seven elements move together toward the object. The 2.827 mm extension at 0.2 m from the film plane is calculated from the infinity prescription.",
+      "The patent gives the infinity spacing. To focus at 0.2 m from the film plane, the model moves all seven elements and the iris 2.827 mm toward the subject.",
   },
   gaps: {
     "13": {
@@ -238,6 +238,7 @@ const LENS_DATA = {
     nominalFNumber: 3.5,
     maxFNumber: 16,
     fStops: [3.5, 4, 5.6, 8, 11, 16],
+    blades: 5,
   },
   groups: [
     {
