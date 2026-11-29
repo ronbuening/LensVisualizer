@@ -231,7 +231,6 @@ export default function LensDiagramPanel({
     currentPhysStopSD,
     baseEPSD,
     currentEPSD,
-    fieldGeometry,
     cardinalElements,
     varReadouts,
     aberrationReadouts,
@@ -250,6 +249,8 @@ export default function LensDiagramPanel({
     tiltDeg,
     scaleRatio,
     panelId,
+    showCardinalElements: ENABLE_CARDINAL_ELEMENTS && (showCardinals || showCardinalDimensions),
+    showWorkingFNumber: showEffectiveAperture && showControls && showSliders && !zoomPanActive,
     snapToPublishedStations: patentPositionsActive,
     imageSection: lens.comparing ? "long" : imageSection,
   });
@@ -541,7 +542,6 @@ export default function LensDiagramPanel({
                 currentEPSD={currentEPSD}
                 currentPhysStopSD={currentPhysStopSD}
                 fNumber={fNumber}
-                fieldGeometry={fieldGeometry}
                 perspectiveTraceContext={perspectiveTraceContext}
                 sliderInteracting={sliderInteracting}
                 aberrationsExpanded={aberrationsExpanded}

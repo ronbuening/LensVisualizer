@@ -8,7 +8,6 @@ import { ANALYSIS_TABS } from "../../../../../src/components/layout/lensDiagram/
 import { buildFixtureLens as buildLens } from "../../../optics/constructionFixtures.js";
 import { prepareRuntimeState } from "../../../../../src/optics/state/runtimeAdapters.js";
 import { anchorLayoutToCamera } from "../../../../../src/optics/state/cameraLayout.js";
-import { computeAnalysisFieldGeometryAtState } from "../../../../../src/optics/state/fieldAdapters.js";
 import { doLayoutForRuntimeLens as doLayout } from "../../../../../src/optics/state/runtimeAdapters.js";
 import { eflAtFocus } from "../../../../../src/optics/first-order/focusBreathing.js";
 import { createPerspectiveTraceContext } from "../../../../../src/optics/perspective/trace.js";
@@ -60,7 +59,6 @@ describe("AnalysisDrawerContent with a moved perspective-control lens", () => {
     });
     const dynamicEFL = eflAtFocus(focusT, zoomT, L);
     const { currentEPSD, currentPhysStopSD } = apertureAt(L, zoomT, 0.35);
-    const fieldGeometry = computeAnalysisFieldGeometryAtState(focusT, zoomT, L);
     const sharedProps = {
       L,
       t: themes.dark,
@@ -70,7 +68,6 @@ describe("AnalysisDrawerContent with a moved perspective-control lens", () => {
       dynamicEFL,
       currentEPSD,
       currentPhysStopSD,
-      fieldGeometry,
       perspectiveTraceContext,
       sliderInteracting: true,
       aberrationsExpanded: true,

@@ -14,6 +14,7 @@ import type { AnalysisComputationContext } from "../../../../../src/optics/analy
 
 const {
   mockAberrationsPanel,
+  mockAnalysisFieldGeometry,
   mockBokehTab,
   mockChromaticTab,
   mockComaTab,
@@ -27,6 +28,7 @@ const {
   mockVignettingTab,
 } = vi.hoisted(() => ({
   mockAberrationsPanel: vi.fn(),
+  mockAnalysisFieldGeometry: vi.fn(),
   mockBokehTab: vi.fn(),
   mockChromaticTab: vi.fn(),
   mockComaTab: vi.fn(),
@@ -44,6 +46,10 @@ const {
   },
   mockPrepareRuntimeState: vi.fn(),
   mockVignettingTab: vi.fn(),
+}));
+
+vi.mock("../../../../../src/optics/fieldGeometry.js", () => ({
+  computeAnalysisFieldGeometryAtState: mockAnalysisFieldGeometry,
 }));
 
 vi.mock("../../../../../src/optics/optics.js", async () => {
@@ -167,6 +173,12 @@ describe("AnalysisDrawerContent", () => {
 
   beforeEach(() => {
     mockAberrationsPanel.mockReset();
+    mockAnalysisFieldGeometry.mockReset().mockImplementation((focusT: number) => ({
+      halfFieldDeg: 10 + focusT,
+      yRatio: 1,
+      b: 2,
+      epRatio: 3,
+    }));
     mockBokehTab.mockReset();
     mockChromaticTab.mockReset();
     mockComaTab.mockReset();
@@ -266,6 +278,7 @@ describe("AnalysisDrawerContent", () => {
     expect(screen.getByText("Updates when the slider stops.")).toBeTruthy();
     expect(screen.getByText("Distortion").closest('[aria-busy="true"]')).toBeTruthy();
     expect(mockPrepareRuntimeState).toHaveBeenCalledTimes(1);
+    expect(mockAnalysisFieldGeometry).toHaveBeenCalledExactlyOnceWith(0, 0, baseProps.L, 0);
 
     act(() => {
       // Inspect the release before React flushes the deferred analysis.
@@ -281,6 +294,11 @@ describe("AnalysisDrawerContent", () => {
     expect(updated.analysisQuality).toBe("settled");
     expect(updated.perspectiveTraceContext).toBe(finalProps.perspectiveTraceContext);
     expect(mockPrepareRuntimeState).toHaveBeenCalledTimes(2);
+    expect(mockAnalysisFieldGeometry).toHaveBeenCalledTimes(2);
+    expect(mockAnalysisFieldGeometry).toHaveBeenLastCalledWith(finalProps.focusT, 0, baseProps.L, 0);
+    const releasedField = mockAnalysisFieldGeometry.mock.results[1].value;
+    expect(updatedTabs[0][0].fieldGeometry).toBe(releasedField);
+    expect(updated.request.fieldGeometry).toEqual(releasedField);
     expect(screen.queryByText("Updates when the slider stops.")).toBeNull();
     expect(screen.getByText("Distortion").closest('[aria-busy="false"]')).toBeTruthy();
   });
@@ -305,22 +323,19 @@ describe("AnalysisDrawerContent", () => {
     expect(second).toBe(first);
   });
 
-  it("retains request identity when equal optical inputs arrive in new render objects", async () => {
-    const fieldGeometry = { halfFieldDeg: 10, yRatio: 1, b: 2, epRatio: 3 };
-    const { rerender } = render(
-      <AnalysisDrawerContent {...baseProps} activeTab="summary" fieldGeometry={fieldGeometry} />,
-    );
+  it("reuses the analysis field across layout and aperture changes", () => {
+    const props = { ...baseProps, activeTab: "summary" as const, zoomT: 0.5, aberrationT: 0.3 };
+    const { rerender } = render(<AnalysisDrawerContent {...props} />);
     const first = mockOpticalSummaryTab.mock.calls.at(-1)?.[0].analysisContext as AnalysisComputationContext;
-    const nextField = { ...fieldGeometry };
-    rerender(
-      <AnalysisDrawerContent {...baseProps} activeTab="summary" fieldGeometry={nextField} zPos={[...baseProps.zPos]} />,
-    );
-    await waitFor(() => {
-      expect(mockOpticalSummaryTab.mock.calls.at(-1)?.[0].fieldGeometry).toBe(nextField);
-    });
+    rerender(<AnalysisDrawerContent {...props} zPos={[...baseProps.zPos]} />);
     const repeated = mockOpticalSummaryTab.mock.calls.at(-1)?.[0].analysisContext as AnalysisComputationContext;
     expect(repeated.request).toBe(first.request);
     expect(repeated).toBe(first);
+    rerender(<AnalysisDrawerContent {...props} currentPhysStopSD={3} currentEPSD={6} />);
+    expect(mockAnalysisFieldGeometry).toHaveBeenCalledExactlyOnceWith(0, props.zoomT, props.L, props.aberrationT);
+    const tab = mockOpticalSummaryTab.mock.calls.at(-1)?.[0];
+    expect(tab.fieldGeometry).toBe(mockAnalysisFieldGeometry.mock.results[0].value);
+    expect(tab.analysisContext.request.fieldGeometry).toEqual(tab.fieldGeometry);
   });
 
   it("keeps intrinsic summary available and invalidates its context on shift/tilt-only changes", async () => {

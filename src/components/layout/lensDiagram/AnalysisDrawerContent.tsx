@@ -4,7 +4,7 @@ import usePreparedAnalysisState from "../../display/analysis/usePreparedAnalysis
 import { createAnalysisComputationContext, createAnalysisRequest } from "../../../optics/analysis.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
-import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
+import { computeAnalysisFieldGeometryAtState } from "../../../optics/fieldGeometry.js";
 import { traceRay } from "../../../optics/optics.js";
 import { isFisheyeProjection, projectionValueAtZoom } from "../../../optics/projection.js";
 import type { AnalysisTabId } from "../../../types/state.js";
@@ -24,7 +24,6 @@ interface AnalysisDrawerContentProps {
   currentPhysStopSD: number;
   /** Marked f-number of the aperture control, for analysis headers. */
   fNumber?: number;
-  fieldGeometry?: FieldGeometryState | null;
   perspectiveTraceContext?: PerspectiveTraceContext | null;
   sliderInteracting?: boolean;
   aberrationsExpanded: boolean;
@@ -58,7 +57,6 @@ export default function AnalysisDrawerContent({
   currentEPSD,
   currentPhysStopSD,
   fNumber,
-  fieldGeometry = null,
   perspectiveTraceContext = null,
   sliderInteracting = false,
   aberrationsExpanded,
@@ -71,7 +69,7 @@ export default function AnalysisDrawerContent({
       lensSelection,
       zPos: currentZPos,
       perspectiveTraceContext,
-      inputs: { focusT, zoomT, aberrationT, currentEPSD, currentPhysStopSD, dynamicEFL, fNumber, fieldGeometry },
+      inputs: { focusT, zoomT, aberrationT, currentEPSD, currentPhysStopSD, dynamicEFL, fNumber },
     }),
     [
       lensSelection,
@@ -83,7 +81,6 @@ export default function AnalysisDrawerContent({
       currentPhysStopSD,
       dynamicEFL,
       fNumber,
-      fieldGeometry,
       perspectiveTraceContext,
     ],
   );
@@ -109,6 +106,11 @@ export default function AnalysisDrawerContent({
     zoomT: analysisInputs.zoomT,
     aberrationT: analysisInputs.aberrationT,
   });
+  const fieldGeometry = useMemo(
+    () =>
+      computeAnalysisFieldGeometryAtState(analysisInputs.focusT, analysisInputs.zoomT, L, analysisInputs.aberrationT),
+    [L, analysisInputs.focusT, analysisInputs.zoomT, analysisInputs.aberrationT],
+  );
   const analysisRequest = useMemo(
     () =>
       createAnalysisRequest({
@@ -116,11 +118,11 @@ export default function AnalysisDrawerContent({
         dynamicEFL: analysisInputs.dynamicEFL,
         currentEPSD: analysisInputs.currentEPSD,
         currentPhysStopSD: analysisInputs.currentPhysStopSD,
-        fieldGeometry: analysisInputs.fieldGeometry,
+        fieldGeometry,
         analysisQuality: "settled",
         perspectiveTraceContext: deferredPerspectiveTraceContext,
       }),
-    [preparedState, analysisInputs, deferredPerspectiveTraceContext],
+    [preparedState, analysisInputs, fieldGeometry, deferredPerspectiveTraceContext],
   );
   const analysisContext = useMemo(() => createAnalysisComputationContext(analysisRequest), [analysisRequest]);
   const projection = L.projection ?? { kind: "rectilinear" };
@@ -232,7 +234,7 @@ export default function AnalysisDrawerContent({
             zPos,
             preparedState,
             analysisContext,
-            inputs: analysisInputs,
+            inputs: { ...analysisInputs, fieldGeometry },
             aberrationsExpanded,
             onAberrationsExpandedChange,
           }),
