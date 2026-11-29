@@ -2,7 +2,7 @@
 
 ## Source
 
-Olympus Optical Co., Ltd. filed Satoru Sakamoto’s _Large-aperture photographic lens_ on 18 February 1963 as application S38-8237. The Japan Patent Office published it as JP S41-17176 B on 29 September 1966. Page 2 gives the sole example at infinity. Its Seidel coefficients continue onto page 3. Page 4 shows the optical section (Figure 1) and aberration plots (Figure 2).
+Olympus Optical Co., Ltd. filed Satoru Sakamoto’s _Large-aperture photographic lens_ on February 18, 1963 as application S38-8237. The Japan Patent Office published it as JP S41-17176 B on September 29, 1966. Page 2 gives the sole example at infinity. Its Seidel coefficients continue onto page 3. Page 4 shows the optical section (Figure 1) and aberration plots (Figure 2).
 
 The Olympus Pen FT instruction manual lists the 40 mm f/1.4 and its specifications on p. 27. Ponder & Best’s May 1968 dealer catalog shows its construction on sheet B-6 for the Pen F, FT and FV. [Olympus Pen FT instruction manual](https://35mm-compact.com/pdf/olympus-penft-en.pdf) · [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
 

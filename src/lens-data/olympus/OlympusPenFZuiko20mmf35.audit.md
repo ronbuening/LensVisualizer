@@ -2,7 +2,7 @@
 
 ## Source
 
-Olympus Optical Co., Ltd. filed Akio Taira's 逆望遠型広角レンズ (Retrofocus wide-angle lens) on October 24, 1964 as application 昭39-60329. The Japanese Patent Office published JP S43-21770 B on September 18, 1968. Table I on p. 2 gives the sole prescription. Table II gives its Seidel coefficients. Claim 1 on p. 3 and Figure 1 on p. 4 define the two optical sections.
+Olympus Optical Co., Ltd. filed Akio Taira's 逆望遠型広角レンズ (Retrofocus wide-angle lens) on October 24, 1964 as application 昭39-60329. The Japan Patent Office published JP S43-21770 B on September 18, 1968. Table I on p. 2 gives the sole prescription. Table II gives its Seidel coefficients. Claim 1 on p. 3 and Figure 1 on p. 4 define the two optical sections.
 
 The Olympus Pen FT instruction manual lists the lens's construction and metric specifications. Sheet B-6 of Ponder & Best's May 1968 dealer catalog shows its optical section alongside the production lens. [Olympus Pen FT manual, p. 27](https://35mm-compact.com/pdf/olympus-penft-en.pdf#page=28) · [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
 

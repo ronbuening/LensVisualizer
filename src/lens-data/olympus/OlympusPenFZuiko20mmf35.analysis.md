@@ -51,7 +51,7 @@ The production lens stops down to f/16. The Pen FT manual lists through-the-lens
 
 ## Sources
 
-- Akio Taira, 逆望遠型広角レンズ (Retrofocus wide-angle lens), JP S43-21770 B. Tables I and II, p. 2, claim 1, p. 3, and Figure 1, p. 4.
+- Japan Patent Office. Akio Taira, 逆望遠型広角レンズ (Retrofocus wide-angle lens), JP S43-21770 B, September 18, 1968. Tables I and II, p. 2, claim 1, p. 3, and Figure 1, p. 4.
 - Ponder & Best. _Olympus Automatic and Preset Lenses for Pen F, FT & FV_, dealer catalog sheet B-6, May 1968. Stock 18-9109 is the G.Zuiko Auto-W 20 mm f/3.5. The sheet draws its construction and gives its field, minimum focus and 43 mm screw-in filter. [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
 - Olympus Optical Co., Ltd. _Olympus Pen FT instruction manual_. Page 14 describes the distance scale, and the p. 27 lens table gives the 20 mm lens's construction and specifications. [Olympus Pen FT instruction manual](https://35mm-compact.com/pdf/olympus-penft-en.pdf)
 - Aperture range. [AllPhotoLenses, 20 mm G.Zuiko Auto-W](https://allphotolenses.com/lenses/item/c_4326.html)

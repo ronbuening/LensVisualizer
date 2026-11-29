@@ -5,8 +5,8 @@
 **Patent:** JP S41-17176 B, 大口径写真用レンズ (Large-aperture photographic lens)\
 **Inventors:** Satoru Sakamoto (坂元悟)\
 **Assignee:** Olympus Optical Co., Ltd.\
-**Filed:** 18 February 1963, Japanese application S38-8237\
-**Published:** 29 September 1966\
+**Filed:** February 18, 1963, Japanese application S38-8237\
+**Published:** September 29, 1966\
 **Example details:** The sole example gives an infinity prescription on page 2. Figure 1 shows the section and Figure 2 gives the aberration curves.
 
 Olympus Optical made the G.Zuiko Auto-S 40mm f/1.4 for the Pen F bayonet on its 18 × 24 mm half-frame SLRs. The Pen FT manual lists seven elements in six groups and a 41° field, equivalent to a 58 mm lens on a 24 × 36 mm frame. [Olympus Pen FT instruction manual, pp. 7, 27](https://35mm-compact.com/pdf/olympus-penft-en.pdf)
@@ -57,7 +57,7 @@ At infinity the chief ray reaches 14.795 mm at the patent’s 20.5° half-field.
 
 ## Sources
 
-- Japan Patent Office. JP S41-17176 B, _Large-aperture photographic lens_, 29 September 1966. Page 2 gives the prescription, pages 2–3 the Seidel coefficients, and page 4 the section and aberration plots.
+- Japan Patent Office. Satoru Sakamoto, _Large-aperture photographic lens_, JP S41-17176 B, September 29, 1966. Page 2 gives the prescription, pages 2–3 the Seidel coefficients, and page 4 the section and aberration plots.
 - Olympus Optical Co., Ltd. _Olympus Pen FT instruction manual_. Page 7 describes the bayonet and helicoid focusing, p. 13 the aperture ring, and the p. 27 lens table gives the 40 mm lens’s construction and specifications. [Olympus Pen FT instruction manual](https://35mm-compact.com/pdf/olympus-penft-en.pdf)
 - Ponder & Best. _Olympus Automatic and Preset Lenses for Pen F, FT & FV_, dealer catalog sheet B-6, May 1968. Stock 18-9017 is the G.Zuiko Auto-S 40 mm f/1.4. The sheet draws its construction and gives its field, minimum focus and 43 mm screw-in filter. [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
 - AllPhotoLenses gives the blade count and aperture range. [AllPhotoLenses](https://allphotolenses.com/lenses/item/c_1888.html)
