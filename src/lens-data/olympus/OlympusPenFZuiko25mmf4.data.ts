@@ -43,7 +43,7 @@ const LENS_DATA = {
     focalLengthMm: { marketing: 25, design: 25.04 },
     fNumber: { marketing: 4, design: 4 },
     closeFocusM: { marketing: 0.25 },
-    specs: ["5 ELEMENTS / 5 GROUPS", "DESIGN f = 25.04 mm", "ALL SPHERICAL", "RETROFOCUS"],
+    specs: ["5 ELEMENTS / 5 GROUPS", "DESIGN f = 25.04 mm", "RETROFOCUS"],
   },
   elements: [
     {
