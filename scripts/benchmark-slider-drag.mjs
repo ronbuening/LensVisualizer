@@ -16,6 +16,7 @@
 
 /* The page callbacks below run in the browser, not in Node. */
 /* global document, window, requestAnimationFrame, getComputedStyle, PointerEvent, HTMLInputElement */
+/* global MutationObserver */
 
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -114,9 +115,11 @@ export function median(values) {
 /**
  * Reduce one drag's raw ticks to the reported figures.
  *
- * @param {readonly { syncMs: number, runningAnimations: number, outlineLagPx: number }[]} ticks - every tick, in order
- * @returns {{ syncMedianMs: number, syncMaxMs: number, runningAnimationsMax: number, outlineLagPxMax: number }}
- *   steady-state sync time (warm-up ticks excluded) and the worst animation readings over the whole drag
+ * @param {readonly { syncMs: number, runningAnimations: number, outlineLagPx: number, analysisUpdated: boolean }[]}
+ *   ticks - every tick, in order
+ * @returns {{ syncMedianMs: number, syncMaxMs: number, runningAnimationsMax: number, outlineLagPxMax: number,
+ *   analysisUpdates: number }} steady-state sync time (warm-up ticks excluded), the worst animation readings over the
+ *   whole drag, and the number of ticks on which the open analysis tab changed
  */
 export function summarizeTicks(ticks) {
   const steady = ticks.slice(WARMUP_TICKS).map((tick) => tick.syncMs);
@@ -126,24 +129,39 @@ export function summarizeTicks(ticks) {
     syncMaxMs: round(Math.max(...steady)),
     runningAnimationsMax: Math.max(...ticks.map((tick) => tick.runningAnimations)),
     outlineLagPxMax: round(Math.max(...ticks.map((tick) => tick.outlineLagPx))),
+    analysisUpdates: ticks.filter((tick) => tick.analysisUpdated).length,
   };
 }
 
 /**
- * Sum complete trace events by name, in milliseconds.
+ * Sum complete trace events by name, in milliseconds, separating the page's main thread from its workers.
  *
- * @param {readonly { ph?: string, name?: string, dur?: number }[]} events - Chromium trace events
- * @returns {{ scriptMs: number, styleMs: number, layoutMs: number, paintMs: number, gcMs: number }} main-thread totals
+ * @param {readonly { ph?: string, name?: string, dur?: number, pid?: number, tid?: number, args?: { name?: string } }[]}
+ *   events - Chromium trace events, including the `thread_name` metadata that identifies each thread
+ * @returns {{ scriptMs: number, workerScriptMs: number, styleMs: number, layoutMs: number, paintMs: number,
+ *   gcMs: number }} main-thread totals, plus script time spent on worker threads
  */
 export function summarizeTrace(events) {
+  const threadId = (event) => `${event.pid}:${event.tid}`;
+  const mainThreads = new Set();
+  const workerThreads = new Set();
+  for (const event of events) {
+    if (event.ph !== "M" || event.name !== "thread_name") continue;
+    if (event.args?.name === "CrRendererMain") mainThreads.add(threadId(event));
+    else if (event.args?.name?.startsWith("DedicatedWorker")) workerThreads.add(threadId(event));
+  }
   const totals = {};
+  let workerScript = 0;
   for (const event of events) {
     if (event.ph !== "X" || !event.dur || !event.name) continue;
-    totals[event.name] = (totals[event.name] ?? 0) + event.dur / 1000;
+    if (mainThreads.has(threadId(event))) totals[event.name] = (totals[event.name] ?? 0) + event.dur / 1000;
+    else if (event.name === "FunctionCall" && workerThreads.has(threadId(event))) workerScript += event.dur / 1000;
   }
-  const ms = (...names) => Math.round(names.reduce((sum, name) => sum + (totals[name] ?? 0), 0) * 10) / 10;
+  const round = (value) => Math.round(value * 10) / 10;
+  const ms = (...names) => round(names.reduce((sum, name) => sum + (totals[name] ?? 0), 0));
   return {
     scriptMs: ms("FunctionCall"),
+    workerScriptMs: round(workerScript),
     styleMs: ms("UpdateLayoutTree"),
     layoutMs: ms("Layout"),
     paintMs: ms("Paint"),
@@ -163,7 +181,9 @@ export function formatTable(results) {
     "slider",
     "sync med",
     "sync max",
-    "script/tick",
+    "main/tick",
+    "worker/tick",
+    "tab updates",
     "style",
     "paint",
     "anims",
@@ -176,6 +196,8 @@ export function formatTable(results) {
     result.syncMedianMs.toFixed(1),
     result.syncMaxMs.toFixed(1),
     (result.scriptMs / result.ticks).toFixed(1),
+    (result.workerScriptMs / result.ticks).toFixed(1),
+    result.analysisOpen ? `${result.analysisUpdates}/${result.ticks}` : "-",
     result.styleMs.toFixed(0),
     result.paintMs.toFixed(0),
     String(result.runningAnimationsMax),
@@ -193,7 +215,8 @@ export function formatTable(results) {
  * animation frames follow so deferred work and paint belong to the tick that caused them.
  *
  * @param {{ label: string, steps: number }} request - slider aria-label and tick count
- * @returns {Promise<{ syncMs: number, runningAnimations: number, outlineLagPx: number }[]>} one entry per tick
+ * @returns {Promise<{ analysisOpen: boolean, ticks: { syncMs: number, runningAnimations: number, outlineLagPx: number,
+ *   analysisUpdated: boolean }[] }>} whether an analysis tab is open, and one entry per tick
  */
 async function dragSliderInPage({ label, steps }) {
   const input = [...document.querySelectorAll('input[type="range"]')].find(
@@ -206,11 +229,19 @@ async function dragSliderInPage({ label, steps }) {
   const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
   const firstX = (pathData) => Number(/-?\d+(\.\d+)?/.exec(pathData ?? "")?.[0] ?? Number.NaN);
   const outlines = [...document.querySelectorAll('svg path[role="button"]')];
+  /* The open analysis tab marks its content with aria-busy; a tab that updates live mutates on most ticks. */
+  const analysis = document.querySelector("[aria-busy]");
+  let analysisMutations = 0;
+  const observer = new MutationObserver((records) => {
+    analysisMutations += records.length;
+  });
+  if (analysis) observer.observe(analysis, { subtree: true, childList: true, characterData: true, attributes: true });
 
   input.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
   await nextFrame();
   const ticks = [];
   for (let step = 1; step <= steps; step++) {
+    const mutationsBefore = analysisMutations;
     const began = performance.now();
     setValue.call(input, String(min + ((max - min) * step) / steps));
     input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -222,15 +253,17 @@ async function dragSliderInPage({ label, steps }) {
       const lag = Math.abs(firstX(getComputedStyle(outline).d) - firstX(outline.getAttribute("d")));
       if (lag > outlineLagPx) outlineLagPx = lag;
     }
-    ticks.push({ syncMs, runningAnimations: document.getAnimations().length, outlineLagPx });
+    const runningAnimations = document.getAnimations().length;
     await nextFrame();
+    ticks.push({ syncMs, runningAnimations, outlineLagPx, analysisUpdated: analysisMutations > mutationsBefore });
   }
+  observer.disconnect();
   input.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
   await new Promise((resolve) => setTimeout(resolve, 700));
   setValue.call(input, start);
   input.dispatchEvent(new Event("input", { bubbles: true }));
   await new Promise((resolve) => setTimeout(resolve, 700));
-  return ticks;
+  return { analysisOpen: analysis !== null, ticks };
 }
 
 /**
@@ -270,14 +303,15 @@ async function measureCase(browser, baseUrl, testCase, { throttle, steps }) {
     await page.evaluate(() => {
       window.__longTasks = [];
     });
-    await browser.startTracing(page, { categories: ["devtools.timeline"] });
-    const ticks = await page.evaluate(dragSliderInPage, { label, steps });
+    await browser.startTracing(page, { categories: ["devtools.timeline", "__metadata"] });
+    const { analysisOpen, ticks } = await page.evaluate(dragSliderInPage, { label, steps });
     const trace = JSON.parse((await browser.stopTracing()).toString());
     const longTasksMs = await page.evaluate(() => window.__longTasks);
     results.push({
       caseId: testCase.id,
       slider: label,
       ticks: steps,
+      analysisOpen,
       ...summarizeTicks(ticks),
       ...summarizeTrace(trace.traceEvents ?? trace),
       longTasksMs,

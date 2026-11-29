@@ -89,9 +89,11 @@ is 40 `input` events on the real range input, each followed by two animation fra
 measured but left out of the medians.
 
 Per case and slider it prints the median and maximum time inside the event dispatch (React render and commit), the
-script time per tick including deferred work, style-recalculation and paint totals, the most CSS animations running
-at once, how far a glass outline's painted path trailed its `d` attribute, and every task over 50 ms. An outline lag
-above zero means element paths are being animated and will separate from their markers during a drag.
+main-thread script time per tick including deferred work, the script time per tick spent on worker threads, on how
+many ticks the open analysis tab changed, style-recalculation and paint totals, the most CSS animations running at
+once, how far a glass outline's painted path trailed its `d` attribute, and every main-thread task over 50 ms. An
+outline lag above zero means element paths are being animated and will separate from their markers during a drag. A
+tab that updates on few ticks is not live: its results are being held or discarded while the slider moves.
 
 It is report-only: nothing is written unless `--out` names a file, and no record is committed by default. `--url`
 measures a server that is already running, `--throttle` sets Chromium's CPU slowdown, `--only` filters case ids by
