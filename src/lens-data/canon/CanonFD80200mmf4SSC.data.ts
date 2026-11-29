@@ -7,6 +7,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * and places the iris about 2 mm ahead of r14. Its opening is calculated for f/4.
  * The r7 and r8 faces meet at a radius of 13.89 mm. The 13.6 mm rims leave 0.126 mm
  * of air between the faces and limit the axial beam to f/4.24 at the telephoto end.
+ * Flat lands carry both faces out to the 15.6 mm edge that Figure 2 draws for G2.
  * For the other 21 of 24 zoom positions, d5 sets the variator position and the calculated
  * d10 and d13 keep infinity in focus at constant track. The film is fixed at the
  * telephoto paraxial focus. Glass names identify catalog equivalents.
@@ -281,12 +282,14 @@ const LENS_DATA = {
       label: "7",
       R: 58.335,
       sd: 13.6,
+      rimExtensionSd: 15.6,
       d: 2.97,
     },
     {
       label: "8",
       R: -75.382,
       sd: 13.6,
+      rimExtensionSd: 15.6,
       medium: 5,
       d: 1.6,
     },
