@@ -2,7 +2,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * Yoshiyuki Shimizu's sole example in JP S54-16854 B2 gives the radii,
- * spacings, d-line glass data and a back focus of 248.2 at infinity.
+ * spacings, d-line glass data and a back focus of 248.2 mm at infinity.
  * One length unit corresponds to 1 mm at the stated 600 mm focal length.
  * Clear radii follow Nikon's lens section on sheet 108-04-141, scaled by the
  * 300 mm distance between the first and last glass vertices. The focusing
@@ -30,7 +30,7 @@ const LENS_DATA = {
       marketing: 5.6,
       design: 5.6,
     },
-    specs: ["5 ELEMENTS / 4 GROUPS", "ALL SPHERICAL", "1 ED ELEMENT", "DESIGN f = 599.82 mm", "UNIT FOCUS"],
+    specs: ["5 ELEMENTS / 4 GROUPS", "ALL SPHERICAL", "1 ED ELEMENT", "UNIT FOCUS"],
     closeFocusM: {
       marketing: 11,
     },
@@ -186,12 +186,13 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 1e15,
     description:
-      "The patent gives the spacings at infinity, the focus shown here. The AU-1 moves the whole lens head to focus as close as 11 m, where Nikon gives a reproduction ratio of 1:16.1.",
+      "The model shows the patent’s infinity setting. The AU-1 moves the entire head to focus as close as 11 m from the film plane, where Nikon gives a reproduction ratio of 1:16.1.",
   },
   aperture: {
     nominalFNumber: 5.6,
     fStops: [5.6, 8, 11, 16, 22],
     maxFNumber: 22,
+    blades: 9,
   },
   groups: [
     {
