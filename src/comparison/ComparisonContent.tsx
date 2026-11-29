@@ -139,13 +139,13 @@ function ComparisonSliders({
 }) {
   const controls = useContext(ComparisonSliderContext);
   if (!controls) throw new Error("Comparison sliders require a ComparisonSliderContext.Provider");
-  const { focusPair, aperturePair, zoomPair, sharedFocusT, sharedStopdownT, sharedZoomT } = controls;
+  const { focusPair, aperturePair, zoomPair, sharedFocusT, sharedZoomT } = controls;
   const { dynamicEflA, dynamicEflB, paraxialWorkingFNumA, paraxialWorkingFNumB } = useComparisonDisplayValues({
     comparisonLenses,
     focusPair,
     aperturePair,
     zoomPair,
-    sharedStopdownT,
+    showEffectiveAperture,
   });
 
   return (
