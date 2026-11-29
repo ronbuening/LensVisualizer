@@ -14,7 +14,7 @@ Canon introduced the New FD 70–150 mm f/4.5 in June 1979. Its 12 elements in n
 
 ## Optical Architecture
 
-Figure 4 divides the nine components into four zoom groups. From wide to telephoto, positive groups I and III travel 26.585 mm toward the subject together. Negative group II and the weak positive relay IV stay fixed relative to the film. Both optical sections show a cemented pair in each of the first three groups and four singlets behind the diaphragm. All 21 refracting surfaces in the patent are spherical. Canon specifies no ED elements.
+Figure 4 divides the nine components into four zoom groups. From wide to telephoto, positive groups I and III travel 26.585 mm toward the subject together. Negative group II and the weak positive relay IV stay fixed relative to the film. The patent places a cemented pair in each of the first three groups; the product section shows the same group layout and four singlets behind the diaphragm. All 21 refracting surfaces in the patent are spherical. Canon specifies no ED elements.
 
 | Group | Elements | Group focal length | Function                                                                   |
 | ----- | -------- | -----------------: | -------------------------------------------------------------------------- |
@@ -84,7 +84,7 @@ Between the three printed settings, the model calculates the gaps from the linke
 
 ## Aperture and Field
 
-The fixed image plane lies 82.744 mm behind R21, the calculated telephoto back focus. Figure 4 supplies estimates for the clear radii and places the diaphragm 3.84 mm ahead of R14. A fixed iris radius of 10.41 mm gives f/4.50 through the zoom range. Canon lists six blades, f/32 minimum aperture, a 52 mm filter, a 63 mm maximum diameter, a 132 mm length and a weight of 530 g. MIR also lists Super Spectra Coating and a built-in hood. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd249.html) · [MIR specifications](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/fdzooms/70150.htm)
+The fixed image plane lies 82.744 mm behind R21, the calculated telephoto back focus. Figure 4 supplies estimates for the clear radii and places the diaphragm 3.84 mm ahead of R14. The figure draws group II square at 12.9 mm. Its facing surfaces R5 and R6 end at a 12.02 mm clear radius, where they almost touch, and flat lands carry both out to that edge. A fixed iris radius of 10.41 mm gives f/4.50 through the zoom range. Canon lists six blades, f/32 minimum aperture, a 52 mm filter, a 63 mm maximum diameter, a 132 mm length and a weight of 530 g. MIR also lists Super Spectra Coating and a built-in hood. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd249.html) · [MIR specifications](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/fdzooms/70150.htm)
 
 The patent lists a full angle of view of 33.4° to 17°. MIR gives a diagonal field of 34° to 16°20′ for the production lens. In the model, the chief ray reaches the corner of a 36 × 24 mm frame at half-angles of 17.3°, 11.2° and 8.3°. All three settings pass the axial f/4.5 beam. At the corner, the estimated rims transmit about 56%, 50% and 39% of the pupil area, respectively. [MIR specifications](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/fdzooms/70150.htm)
 

@@ -8,6 +8,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Figure 4 supplies the clear radii and places the diaphragm 3.84 mm ahead of R14
  * within gap l3. The wide setting at f/4.5 determines the fixed iris radius.
  * A 12.02 mm clear radius at R5 and R6 admits the axial beam with 7 µm between the rims.
+ * Flat lands carry both faces out to the 12.9 mm edge that Figure 4 draws for group II.
  */
 const LENS_DATA = {
   schema: 2,
@@ -198,8 +199,8 @@ const LENS_DATA = {
     { label: "2", R: 45.873, sd: 25.3, medium: 2, d: 9.1 },
     { label: "3", R: -841.936, sd: 25.3 },
     { label: "4", R: -162.312, sd: 12.9, medium: 3, d: 1.35 },
-    { label: "5", R: 57.573, sd: 12.02, d: 2.44 },
-    { label: "6", R: -62.644, sd: 12.02, medium: 4, d: 1.35 },
+    { label: "5", R: 57.573, sd: 12.02, rimExtensionSd: 12.9, d: 2.44 },
+    { label: "6", R: -62.644, sd: 12.02, rimExtensionSd: 12.9, medium: 4, d: 1.35 },
     { label: "7", R: 51.763, sd: 12.9, medium: 5, d: 3.5 },
     { label: "8", R: -2739.5, sd: 12.9 },
     { label: "9", R: 1057.55, sd: 13.55, medium: 6, d: 3.47 },

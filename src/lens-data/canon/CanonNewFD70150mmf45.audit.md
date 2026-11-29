@@ -27,8 +27,8 @@ The final row gives the shift inherent in the optical compensation. It is positi
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** The 104.442 mm span from R1 to R21 sets the scale of Figure 4. The clear semi-diameters are 25.3 mm at R1–R3, 12.9 mm at R4 and R7–R8, 13.55 mm at R9–R10, 13.6 mm at R11–R13, 10.55 mm at R14–R17, 9.45 mm at R18–R19 and 11.2 mm at R20–R21.
-- **R5 and R6.** The faces meet inside the 12.9 mm rim drawn in Figure 4. With the printed radii and 2.44 mm axial gap, contact occurs 12.038 mm from the axis. At the adopted clear radius of 12.02 mm, the faces are 7.3 µm apart and pass the axial f/4.5 beam at telephoto.
+- **Clear radii.** The 104.442 mm span from R1 to R21 sets the scale of Figure 4. The clear semi-diameters are 25.3 mm at R1–R3, 12.9 mm at R4 and R7–R8, 12.02 mm at R5–R6 with flat lands to 12.9 mm, 13.55 mm at R9–R10, 13.6 mm at R11–R13, 10.55 mm at R14–R17, 9.45 mm at R18–R19 and 11.2 mm at R20–R21.
+- **R5 and R6.** The faces meet inside the 12.9 mm rim drawn in Figure 4. With the printed radii and 2.44 mm axial gap, contact occurs 12.038 mm from the axis. At the adopted clear radius of 12.02 mm, the faces are 7.3 µm apart and pass the axial f/4.5 beam at telephoto. Flat lands continue both faces from 12.02 mm to the 12.9 mm edge of group II; they add no aperture.
 - **Diaphragm.** Its position in Figure 4 corresponds to 3.84 mm ahead of R14, within the printed gap l3. The clear radius reads about 10.24 mm in the drawing. The calculated radius for a fixed iris at the stated f/4.5 is 10.41 mm.
 - **Image and focus.** The fixed film plane lies at the calculated telephoto back focus, 82.7436 mm from the last glass vertex. The three printed settings are all at infinity. Intermediate zoom gaps follow the linked travel of groups I and III. Figure 6 gives no front-group displacement at 1.5 m from which to calculate a near-focus prescription. `focus.closeFocusM` is 10¹⁵ m, which stands for infinity.
 - **Glass.** The seven catalog equivalents below supply dispersion curves for the printed pairs. The patent names no glass supplier.
@@ -58,6 +58,11 @@ Canon's June 1979 New FD 70–150 mm f/4.5 has 12 elements in nine groups, a six
   | L12            | Ohara S-LAL13      | +8.8×10⁻⁷ | +0.01 |
 
 At wide, middle and telephoto the model gives focal lengths of 72.012, 108.073 and 145.153 mm at f/4.50. The corresponding paraxial back focal distances are 82.804, 82.765 and 82.744 mm, with a fixed iris radius of 10.41 mm.
+
+2026-11-29 rim review:
+
+- R5 and R6: flat lands from the 12.02 mm clear radius out to 12.9 mm, the square edge Figure 4 draws for all three elements of group II. The faces themselves meet 12.038 mm from the axis, so the drawn outline is a square rim rather than a continuation of the curves. The clear radius is unchanged, so corner pupil transmission stays at 56%, 50% and 39% at wide, middle and telephoto.
+- The other rims were compared again with Figure 4 at its proven scale: the 104.442 mm span from R1 to R21 at the middle setting, which also reproduces the drawn sags of R2, R4 and R21 within about 0.3 mm. None changed. MIR's coarser wide-position section also draws group II square, and draws the group IV elements 1–2 mm larger; Figure 4 governs there.
 
 ## Remaining Questions
 
