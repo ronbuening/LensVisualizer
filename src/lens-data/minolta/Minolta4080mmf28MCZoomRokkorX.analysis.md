@@ -61,7 +61,7 @@ nd = 1.6889, νd = 31.1. Ohara S-TIM28 equivalent. f = −25.19 mm. Its steep re
 
 ### L10 — Biconvex positive
 
-nd = 1.6583, νd = 53.4. Glass unidentified. f = +61.97 mm. This is the positive member of IIIa. Its 0.096 mm air gap to L11 stays fixed when the patent shifts the pair to adjust field curvature.
+nd = 1.6583, νd = 53.4. Sumita K-LaKn11 equivalent. f = +61.97 mm. This is the positive member of IIIa. Its 0.096 mm air gap to L11 stays fixed when the patent shifts the pair to adjust field curvature.
 
 ### L11 — Negative meniscus
 

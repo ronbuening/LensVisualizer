@@ -4,7 +4,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * US 4,231,636, Embodiment 1. Table 1 radii and axial distances are scaled ×40
  * from the normalized wide focal length to millimetres. The two infinity
  * settings give 39.99 and 75.21 mm with field-curvature subgroup IIIa neutral.
- * Table 1 gives 80 mm nominal at the long end after scaling.
+ * Table 1's nominal long end scales to 80 mm.
  * The film plane is the mean of the two paraxial image positions. At seven
  * intermediate settings, d6 increases and the R12-to-iris gap is solved for
  * infinity focus at that plane. Group III reverses direction near the long end.
@@ -166,7 +166,7 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.6583,
       vd: 53.4,
-      glass: "Unmatched (nd 1.6583 / νd 53.4)",
+      glass: "K-LaKn11 (SUMITA)",
       indexReference: "d",
       role: "Moves with L11 to vary field curvature. Its positive power nearly balances L11’s negative power.",
       focalLengthMm: 61.97,
