@@ -61,7 +61,7 @@ G2A combines a low-Abbe negative lens with a higher-Abbe positive lens. The pate
 
 For close focus, only G2A moves toward the image, narrowing its gap to G2B. This carries L4 and the cemented L5/L6 pair together. At infinity that gap is 7.198 mm throughout the zoom. Figures 4 and 5 show near-focus aberrations at numerical aperture 0.17. The patent omits the object distance, magnification and surface spacings for those plots, so the optical model covers infinity. Nikon specifies 0.70 m and 0.12× in normal operation. Its separate 70 mm macro setting reaches 0.50 m and 1:5.6. [Patent, ¶¶0026–0030](https://patents.google.com/patent/JP2000221399A/en) · [Nikon Japan specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af-s_zoom_nikkor_ed_28-70mm_f28d_if/) · [Nikon USA specifications](https://www.nikonusa.com/p/af-s-zoom-nikkor-28-70mm-f28d-if-ed/1961/overview)
 
-Between the three printed infinity positions, the model interpolates the three intergroup gaps along straight lines. At 14 intermediate positions it calculates the rear-group distance from the fixed film plane by paraxial tracing. Linear interpolation between these positions leaves up to 0.0382 mm of longitudinal defocus. The production cam path is unpublished.
+Between the three printed infinity positions, the model interpolates the three intergroup gaps along straight lines. At 20 intermediate positions it calculates the rear-group distance from the fixed film plane by paraxial tracing. Linear interpolation between these positions leaves at most 0.0183 mm of longitudinal defocus. The production cam path is unpublished.
 
 ## Aspherical Surface and Aperture
 

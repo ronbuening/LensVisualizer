@@ -4,7 +4,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * JP 2000-221399 A, Example 1, Table 1. Dimensions are in millimetres.
  * The table gives the radii, d-line glass data, front asphere and infinity spacings
  * at 28.90, 50.00 and 68.00 mm. In the conic convention used here, K = κ − 1.
- * At 14 intermediate positions d6, d13 and d19 follow straight lines between
+ * At 20 intermediate positions d6, d13 and d19 follow straight lines between
  * the printed spacings. The back focus is calculated for a fixed film plane.
  * The stop travels with G3, 2 mm ahead of surface 14 as estimated from Figure 1.
  * Its opening follows f/2.9. Most clear radii come from Figure 1. The rear face
@@ -19,39 +19,51 @@ const LENS_DATA = {
   visible: true,
   subtitle: "JP 2000-221399 A, Example 1 — Nikon / Fukuda",
   catalog: {
-    lensMounts: ["nikon-f"],
+    lensMounts: [
+      "nikon-f"
+    ],
     imageFormat: "135-full-frame",
     elementCount: 15,
     groupCount: 11,
     focalLengthMm: {
-      marketing: [28, 70],
-      design: [28.9, 67.98],
+      marketing: [
+        28,
+        70
+      ],
+      design: [
+        28.9,
+        67.98
+      ]
     },
     fNumber: {
       marketing: 2.8,
-      design: 2.9,
+      design: 2.9
     },
     specs: [
       "15 ELEMENTS / 11 GROUPS",
       "1 ASPHERICAL ELEMENT",
       "2 ED ELEMENTS",
       "DESIGN f = 28.90–68.00 mm",
-      "DESIGN F/2.9",
+      "DESIGN F/2.9"
     ],
     closeFocusM: {
-      marketing: 0.7,
+      marketing: 0.7
     },
-    imageCircleMm: 43.2,
+    imageCircleMm: 43.2
   },
   source: {
     patentNumber: "JP 2000-221399 A",
     patentYear: 2000,
     example: {
       label: "Example 1",
-      id: "1",
+      id: "1"
     },
-    authors: ["Naoko Fukuda"],
-    assignees: ["Nikon Corporation"],
+    authors: [
+      "Naoko Fukuda"
+    ],
+    assignees: [
+      "Nikon Corporation"
+    ]
   },
   elements: [
     {
@@ -64,7 +76,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "S-BAL35",
       role: "Aspherical front element of the negative first group.",
-      focalLengthMm: -97.59,
+      focalLengthMm: -97.59
     },
     {
       id: 2,
@@ -76,7 +88,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "S-PHM53",
       role: "Adds negative power behind the front meniscus.",
-      focalLengthMm: -55.6,
+      focalLengthMm: -55.6
     },
     {
       id: 3,
@@ -88,7 +100,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "J-SFH2",
       role: "Offsets part of the first group’s negative power.",
-      focalLengthMm: 125.58,
+      focalLengthMm: 125.58
     },
     {
       id: 4,
@@ -100,7 +112,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "LAC8",
       role: "Positive front singlet of the focusing group G2A.",
-      focalLengthMm: 132.55,
+      focalLengthMm: 132.55
     },
     {
       id: 5,
@@ -113,7 +125,7 @@ const LENS_DATA = {
       glass: "N-SF6",
       role: "Dispersive negative member of the focusing doublet.",
       focalLengthMm: -48.98,
-      cemented: "C1",
+      cemented: "C1"
     },
     {
       id: 6,
@@ -126,7 +138,7 @@ const LENS_DATA = {
       glass: "K-SSK1",
       role: "Positive member of the focusing doublet.",
       focalLengthMm: 39.73,
-      cemented: "C1",
+      cemented: "C1"
     },
     {
       id: 7,
@@ -138,7 +150,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "E-LAKH1",
       role: "Forms the rear subgroup G2B behind the focusing doublet.",
-      focalLengthMm: 68.95,
+      focalLengthMm: 68.95
     },
     {
       id: 8,
@@ -151,7 +163,7 @@ const LENS_DATA = {
       glass: "Unmatched (nd 1.796310 / νd 40.90)",
       role: "Positive front member of the first doublet behind the stop.",
       focalLengthMm: 125.47,
-      cemented: "C2",
+      cemented: "C2"
     },
     {
       id: 9,
@@ -164,7 +176,7 @@ const LENS_DATA = {
       glass: "S-BAM3",
       role: "Gives the first doublet in G3 its net negative power.",
       focalLengthMm: -39.53,
-      cemented: "C2",
+      cemented: "C2"
     },
     {
       id: 10,
@@ -177,7 +189,7 @@ const LENS_DATA = {
       glass: "J-BK7A",
       role: "Negative front member of the second doublet in G3.",
       focalLengthMm: -44.22,
-      cemented: "C3",
+      cemented: "C3"
     },
     {
       id: 11,
@@ -190,7 +202,7 @@ const LENS_DATA = {
       glass: "J-LAFH3",
       role: "Balances L10 to give the second G3 doublet weak positive power.",
       focalLengthMm: 42.31,
-      cemented: "C3",
+      cemented: "C3"
     },
     {
       id: 12,
@@ -203,7 +215,7 @@ const LENS_DATA = {
       glass: "J-LAF3",
       role: "Negative member of the front doublet in the rear group.",
       focalLengthMm: -60.19,
-      cemented: "C4",
+      cemented: "C4"
     },
     {
       id: 13,
@@ -218,7 +230,7 @@ const LENS_DATA = {
       focalLengthMm: 38.98,
       apd: "inferred",
       apdNote: "Nikon identifies production element 13 as ED glass. Its position and Abbe number agree with Example 1.",
-      cemented: "C4",
+      cemented: "C4"
     },
     {
       id: 14,
@@ -232,7 +244,7 @@ const LENS_DATA = {
       role: "Adds positive power in the rear group with low dispersion.",
       focalLengthMm: 57.65,
       apd: "inferred",
-      apdNote: "Nikon identifies production element 14 as ED glass. Its position and Abbe number agree with Example 1.",
+      apdNote: "Nikon identifies production element 14 as ED glass. Its position and Abbe number agree with Example 1."
     },
     {
       id: 15,
@@ -244,8 +256,8 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "J-SFH2",
       role: "Negative rear meniscus following the two positive ED elements.",
-      focalLengthMm: -84.94,
-    },
+      focalLengthMm: -84.94
+    }
   ],
   surfaces: [
     {
@@ -256,413 +268,744 @@ const LENS_DATA = {
       d: 3,
       asphere: {
         K: 0.3833,
-        A3: -2.0769e-6,
-        A4: 1.2131e-6,
-        A5: 5.9076e-9,
+        A3: -2.0769e-06,
+        A4: 1.2131e-06,
+        A5: 5.9076e-09,
         A6: -1.1362e-10,
         A7: 1.3887e-11,
         A8: 3.7596e-13,
         A9: -4.8676e-14,
-        A10: 1.1163e-15,
-      },
+        A10: 1.1163e-15
+      }
     },
     {
       label: "2",
       R: 30.5027,
       sd: 23.55,
-      d: 15.2,
+      d: 15.2
     },
     {
       label: "3",
       R: -99.7243,
       sd: 23.8,
       medium: 2,
-      d: 2.5,
+      d: 2.5
     },
     {
       label: "4",
       R: 50.9837,
       sd: 20.4,
-      d: 1,
+      d: 1
     },
     {
       label: "5",
       R: 46.7997,
       sd: 22,
       medium: 3,
-      d: 4.2,
+      d: 4.2
     },
     {
       label: "6",
       R: 79.1068,
-      sd: 22,
+      sd: 22
     },
     {
       label: "7",
       R: 80.1248,
       sd: 16.5,
       medium: 4,
-      d: 3.5,
+      d: 3.5
     },
     {
       label: "8",
       R: 516.8586,
       sd: 16.5,
-      d: 0.1,
+      d: 0.1
     },
     {
       label: "9",
       R: 115.5762,
       sd: 17,
       medium: 5,
-      d: 1.5,
+      d: 1.5
     },
     {
       label: "10",
       R: 29.2322,
       sd: 17,
       medium: 6,
-      d: 7,
+      d: 7
     },
     {
       label: "11",
       R: -138.1626,
       sd: 17,
-      d: 7.198,
+      d: 7.198
     },
     {
       label: "12",
       R: 47.7723,
       sd: 17.55,
       medium: 7,
-      d: 4.2,
+      d: 4.2
     },
     {
       label: "13",
       R: 622.346,
-      sd: 17.55,
+      sd: 17.55
     },
     {
       label: "STO",
       R: "flat",
-      d: 2,
+      d: 2
     },
     {
       label: "14",
       R: -59.4951,
       sd: 13,
       medium: 8,
-      d: 2.5,
+      d: 2.5
     },
     {
       label: "15",
       R: -37.9847,
       sd: 13,
       medium: 9,
-      d: 1.5,
+      d: 1.5
     },
     {
       label: "16",
       R: 59.3537,
       sd: 11.93,
-      d: 2.15,
+      d: 2.15
     },
     {
       label: "17",
       R: -94.7292,
       sd: 11.94,
       medium: 10,
-      d: 1.5,
+      d: 1.5
     },
     {
       label: "18",
       R: 30.2776,
       sd: 13.25,
       medium: 11,
-      d: 3.7,
+      d: 3.7
     },
     {
       label: "19",
       R: 286.5111,
-      sd: 13.25,
+      sd: 13.25
     },
     {
       label: "20",
       R: 297.322,
       sd: 14.75,
       medium: 12,
-      d: 1.5,
+      d: 1.5
     },
     {
       label: "21",
       R: 37.6085,
       sd: 14.75,
       medium: 13,
-      d: 7,
+      d: 7
     },
     {
       label: "22",
       R: -37.6085,
       sd: 14.75,
-      d: 0.1,
+      d: 0.1
     },
     {
       label: "23",
       R: 56.3467,
       sd: 17.05,
       medium: 14,
-      d: 6.2,
+      d: 6.2
     },
     {
       label: "24",
       R: -56.3467,
       sd: 17.05,
-      d: 4,
+      d: 4
     },
     {
       label: "25",
       R: -33.0085,
       sd: 17.05,
       medium: 15,
-      d: 2,
+      d: 2
     },
     {
       label: "26",
       R: -61.8625,
-      sd: 17.05,
-    },
+      sd: 17.05
+    }
   ],
   zoom: {
     stations: [
       {
         focalLengthMm: 28.9,
         label: "Wide",
-        published: true,
+        published: true
       },
       {
-        focalLengthMm: 31.0469,
-        published: false,
+        focalLengthMm: 30.3854,
+        published: false
       },
       {
-        focalLengthMm: 33.2247,
-        published: false,
+        focalLengthMm: 31.8807,
+        published: false
       },
       {
-        focalLengthMm: 35.4477,
-        published: false,
+        focalLengthMm: 33.3952,
+        published: false
       },
       {
-        focalLengthMm: 37.7228,
-        published: false,
+        focalLengthMm: 34.9318,
+        published: false
       },
       {
-        focalLengthMm: 40.0544,
-        published: false,
+        focalLengthMm: 36.4927,
+        published: false
       },
       {
-        focalLengthMm: 42.4464,
-        published: false,
+        focalLengthMm: 38.0797,
+        published: false
       },
       {
-        focalLengthMm: 44.9012,
-        published: false,
+        focalLengthMm: 39.6941,
+        published: false
       },
       {
-        focalLengthMm: 47.421,
-        published: false,
+        focalLengthMm: 41.3372,
+        published: false
+      },
+      {
+        focalLengthMm: 43.01,
+        published: false
+      },
+      {
+        focalLengthMm: 44.7132,
+        published: false
+      },
+      {
+        focalLengthMm: 46.4474,
+        published: false
+      },
+      {
+        focalLengthMm: 48.2132,
+        published: false
       },
       {
         focalLengthMm: 50,
-        published: true,
+        published: true
       },
       {
-        focalLengthMm: 52.4175,
-        published: false,
+        focalLengthMm: 51.8712,
+        published: false
       },
       {
-        focalLengthMm: 54.8877,
-        published: false,
+        focalLengthMm: 53.7815,
+        published: false
       },
       {
-        focalLengthMm: 57.403,
-        published: false,
+        focalLengthMm: 55.7178,
+        published: false
       },
       {
-        focalLengthMm: 59.9662,
-        published: false,
+        focalLengthMm: 57.6822,
+        published: false
       },
       {
-        focalLengthMm: 62.58,
-        published: false,
+        focalLengthMm: 59.6757,
+        published: false
       },
       {
-        focalLengthMm: 65.2465,
-        published: false,
+        focalLengthMm: 61.6997,
+        published: false
+      },
+      {
+        focalLengthMm: 63.755,
+        published: false
+      },
+      {
+        focalLengthMm: 65.8428,
+        published: false
       },
       {
         focalLengthMm: 68,
         label: "Tele",
-        published: true,
-      },
-    ],
+        published: true
+      }
+    ]
   },
   focus: {
     closeFocusM: 1e15,
-    description:
-      "Infinity focus. For closer subjects G2A moves toward G2B. The patent gives the direction of travel and lists spacings only at infinity.",
+    description: "Infinity focus. For closer subjects G2A moves toward G2B. The patent gives the direction of travel and lists spacings only at infinity."
   },
   gaps: {
     "6": {
       label: "d6",
       values: [
-        [41.879, 41.879],
-        [37.1943, 37.1943],
-        [32.9576, 32.9576],
-        [29.1024, 29.1024],
-        [25.5803, 25.5803],
-        [22.3532, 22.3532],
-        [19.3893, 19.3893],
-        [16.6619, 16.6619],
-        [14.1478, 14.1478],
-        [11.834, 11.834],
-        [10.0515, 10.0515],
-        [8.379, 8.379],
-        [6.8144, 6.8144],
-        [5.3492, 5.3492],
-        [3.9757, 3.9757],
-        [2.6871, 2.6871],
-        [1.472, 1.472],
-      ],
+        [
+          41.879,
+          41.879
+        ],
+        [
+          38.5822,
+          38.5822
+        ],
+        [
+          35.514,
+          35.514
+        ],
+        [
+          32.6459,
+          32.6459
+        ],
+        [
+          29.9584,
+          29.9584
+        ],
+        [
+          27.4353,
+          27.4353
+        ],
+        [
+          25.0627,
+          25.0627
+        ],
+        [
+          22.8289,
+          22.8289
+        ],
+        [
+          20.7233,
+          20.7233
+        ],
+        [
+          18.7367,
+          18.7367
+        ],
+        [
+          16.8606,
+          16.8606
+        ],
+        [
+          15.0876,
+          15.0876
+        ],
+        [
+          13.4106,
+          13.4106
+        ],
+        [
+          11.834,
+          11.834
+        ],
+        [
+          10.441,
+          10.441
+        ],
+        [
+          9.1105,
+          9.1105
+        ],
+        [
+          7.8479,
+          7.8479
+        ],
+        [
+          6.6487,
+          6.6487
+        ],
+        [
+          5.5091,
+          5.5091
+        ],
+        [
+          4.4255,
+          4.4255
+        ],
+        [
+          3.3946,
+          3.3946
+        ],
+        [
+          2.4133,
+          2.4133
+        ],
+        [
+          1.472,
+          1.472
+        ]
+      ]
     },
     "13": {
       label: "d13 to stop",
       values: [
-        [2.207, 2.207],
-        [4.1515, 4.1515],
-        [5.9101, 5.9101],
-        [7.5103, 7.5103],
-        [8.9722, 8.9722],
-        [10.3117, 10.3117],
-        [11.542, 11.542],
-        [12.6741, 12.6741],
-        [13.7176, 13.7176],
-        [14.678, 14.678],
-        [16.2532, 16.2532],
-        [17.7312, 17.7312],
-        [19.1139, 19.1139],
-        [20.4087, 20.4087],
-        [21.6225, 21.6225],
-        [22.7612, 22.7612],
-        [23.835, 23.835],
-      ],
+        [
+          2.207,
+          2.207
+        ],
+        [
+          3.5754,
+          3.5754
+        ],
+        [
+          4.849,
+          4.849
+        ],
+        [
+          6.0394,
+          6.0394
+        ],
+        [
+          7.155,
+          7.155
+        ],
+        [
+          8.2023,
+          8.2023
+        ],
+        [
+          9.1871,
+          9.1871
+        ],
+        [
+          10.1143,
+          10.1143
+        ],
+        [
+          10.9883,
+          10.9883
+        ],
+        [
+          11.8129,
+          11.8129
+        ],
+        [
+          12.5916,
+          12.5916
+        ],
+        [
+          13.3275,
+          13.3275
+        ],
+        [
+          14.0236,
+          14.0236
+        ],
+        [
+          14.678,
+          14.678
+        ],
+        [
+          15.909,
+          15.909
+        ],
+        [
+          17.0848,
+          17.0848
+        ],
+        [
+          18.2006,
+          18.2006
+        ],
+        [
+          19.2603,
+          19.2603
+        ],
+        [
+          20.2674,
+          20.2674
+        ],
+        [
+          21.225,
+          21.225
+        ],
+        [
+          22.136,
+          22.136
+        ],
+        [
+          23.0032,
+          23.0032
+        ],
+        [
+          23.835,
+          23.835
+        ]
+      ]
     },
     "19": {
       label: "d19",
       values: [
-        [14.295, 14.295],
-        [13.1396, 13.1396],
-        [12.0947, 12.0947],
-        [11.1439, 11.1439],
-        [10.2753, 10.2753],
-        [9.4793, 9.4793],
-        [8.7484, 8.7484],
-        [8.0757, 8.0757],
-        [7.4556, 7.4556],
-        [6.885, 6.885],
-        [6.0559, 6.0559],
-        [5.2779, 5.2779],
-        [4.5501, 4.5501],
-        [3.8685, 3.8685],
-        [3.2296, 3.2296],
-        [2.6302, 2.6302],
-        [2.065, 2.065],
-      ],
+        [
+          14.295,
+          14.295
+        ],
+        [
+          13.4819,
+          13.4819
+        ],
+        [
+          12.7252,
+          12.7252
+        ],
+        [
+          12.0178,
+          12.0178
+        ],
+        [
+          11.355,
+          11.355
+        ],
+        [
+          10.7327,
+          10.7327
+        ],
+        [
+          10.1476,
+          10.1476
+        ],
+        [
+          9.5967,
+          9.5967
+        ],
+        [
+          9.0774,
+          9.0774
+        ],
+        [
+          8.5874,
+          8.5874
+        ],
+        [
+          8.1247,
+          8.1247
+        ],
+        [
+          7.6874,
+          7.6874
+        ],
+        [
+          7.2738,
+          7.2738
+        ],
+        [
+          6.885,
+          6.885
+        ],
+        [
+          6.2371,
+          6.2371
+        ],
+        [
+          5.6182,
+          5.6182
+        ],
+        [
+          5.0308,
+          5.0308
+        ],
+        [
+          4.473,
+          4.473
+        ],
+        [
+          3.9429,
+          3.9429
+        ],
+        [
+          3.4388,
+          3.4388
+        ],
+        [
+          2.9593,
+          2.9593
+        ],
+        [
+          2.5029,
+          2.5029
+        ],
+        [
+          2.065,
+          2.065
+        ]
+      ]
     },
     "26": {
       label: "Bf",
       values: [
-        [40.001, 40.001],
-        [40.0152, 40.0152],
-        [40.3191, 40.3191],
-        [40.8874, 40.8874],
-        [41.699, 41.699],
-        [42.7353, 42.7353],
-        [43.98, 43.98],
-        [45.4187, 45.4187],
-        [47.0385, 47.0385],
-        [48.822, 48.822],
-        [49.6444, 49.6444],
-        [50.64, 50.64],
-        [51.7955, 51.7955],
-        [53.1019, 53.1019],
-        [54.5509, 54.5509],
-        [56.1349, 56.1349],
-        [57.854, 57.854],
-      ],
-    },
+        [
+          40.001,
+          40.001
+        ],
+        [
+          39.9787,
+          39.9787
+        ],
+        [
+          40.0994,
+          40.0994
+        ],
+        [
+          40.354,
+          40.354
+        ],
+        [
+          40.7344,
+          40.7344
+        ],
+        [
+          41.2335,
+          41.2335
+        ],
+        [
+          41.845,
+          41.845
+        ],
+        [
+          42.5629,
+          42.5629
+        ],
+        [
+          43.3818,
+          43.3818
+        ],
+        [
+          44.2968,
+          44.2968
+        ],
+        [
+          45.3033,
+          45.3033
+        ],
+        [
+          46.397,
+          46.397
+        ],
+        [
+          47.5739,
+          47.5739
+        ],
+        [
+          48.822,
+          48.822
+        ],
+        [
+          49.4447,
+          49.4447
+        ],
+        [
+          50.176,
+          50.176
+        ],
+        [
+          51.0064,
+          51.0064
+        ],
+        [
+          51.9319,
+          51.9319
+        ],
+        [
+          52.9479,
+          52.9479
+        ],
+        [
+          54.0507,
+          54.0507
+        ],
+        [
+          55.2366,
+          55.2366
+        ],
+        [
+          56.5022,
+          56.5022
+        ],
+        [
+          57.854,
+          57.854
+        ]
+      ]
+    }
   },
   aperture: {
     nominalFNumber: 2.9,
-    fStops: [2.8, 4, 5.6, 8, 11, 16, 22],
+    fStops: [
+      2.8,
+      4,
+      5.6,
+      8,
+      11,
+      16,
+      22
+    ],
     maxFNumber: 22,
     blades: 9,
-    bladeRoundedness: 1,
+    bladeRoundedness: 1
   },
   groups: [
     {
       text: "G1",
       fromSurface: "1A",
-      toSurface: "6",
+      toSurface: "6"
     },
     {
       text: "G2A (focus)",
       fromSurface: "7",
-      toSurface: "11",
+      toSurface: "11"
     },
     {
       text: "G2B",
       fromSurface: "12",
-      toSurface: "13",
+      toSurface: "13"
     },
     {
       text: "G3",
       fromSurface: "14",
-      toSurface: "19",
+      toSurface: "19"
     },
     {
       text: "G4",
       fromSurface: "20",
-      toSurface: "26",
-    },
+      toSurface: "26"
+    }
   ],
   doublets: [
     {
       text: "C1",
       fromSurface: "9",
-      toSurface: "11",
+      toSurface: "11"
     },
     {
       text: "C2",
       fromSurface: "14",
-      toSurface: "16",
+      toSurface: "16"
     },
     {
       text: "C3",
       fromSurface: "17",
-      toSurface: "19",
+      toSurface: "19"
     },
     {
       text: "C4",
       fromSurface: "20",
-      toSurface: "22",
-    },
+      toSurface: "22"
+    }
   ],
   layout: {
-    yScFill: 0.65,
+    yScFill: 0.65
   },
   checks: {
-    gapSagFrac: 0.95,
-  },
+    gapSagFrac: 0.95
+  }
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;

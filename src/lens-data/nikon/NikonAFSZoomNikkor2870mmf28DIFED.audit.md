@@ -6,7 +6,7 @@ Naoko Fukuda, _Zoom lens_, JP 2000-221399 A, assigned to Nikon Corporation. Appl
 
 ## Transcription Check
 
-All 26 signed radii, 20 fixed thicknesses and separations, 15 d-line index and Abbe-number pairs, and five spacings at each of the three infinity positions agree with Table 1. The two distances on either side of the stop add to d13. The front surface takes the printed conic factor κ = 1.3833 as K = 0.3833 and retains all eight radial coefficients C3 through C10, including their signs and odd orders.
+All 26 radii, with their signs, 20 fixed thicknesses and separations, 15 d-line index and Abbe-number pairs, and five spacings at each of the three infinity positions agree with Table 1. The two distances on either side of the stop add to d13. The front surface takes the printed conic factor κ = 1.3833 as K = 0.3833 and retains all eight radial coefficients C3 through C10, including their signs and odd orders.
 
 Paragraph 0025 calls the L10/L11 doublet negative. Its printed surfaces 17–19 give a focal length of +984.81 mm in air. The complete third group has a focal length of −60.12 mm. The prescription follows the numbers in Table 1.
 
@@ -22,14 +22,14 @@ Paragraph 0025 calls the L10/L11 doublet negative. Its printed surfaces 17–19 
 | Film distance minus paraxial back focus (µm) |    −0.094 |    +0.501 |    −0.531 |
 | First vertex to film (mm)                    |   181.930 |   165.767 |   168.774 |
 
-The wide-open axial bundle clears the refracting surfaces throughout the zoom. The patent’s plots reach an image height of 21.60 mm, or a 43.20 mm diameter. All 17 positions also pass the chief ray at the slightly larger 24 × 36 mm frame corner, 21.63 mm from the axis. The corresponding half-angles at the three printed positions are 37.69°, 23.11° and 17.41°. The edge bundles are partially vignetted. At the six widest positions, one outer marginal ray at the format corner could not be traced to the film. The chief ray and the full axial bundle clear at each of these positions.
+The wide-open axial bundle clears the refracting surfaces throughout the zoom. The patent’s plots reach an image height of 21.60 mm, or a 43.20 mm diameter. All 23 positions also pass the chief ray at the slightly larger 24 × 36 mm frame corner, 21.63 mm from the axis. The corresponding half-angles at the three printed positions are 37.69°, 23.11° and 17.41°. The edge bundles are partially vignetted. At the six widest positions, one outer marginal ray at the format corner could not be traced to the film. The chief ray and the full axial bundle clear at each of these positions.
 
 ## Values Not Printed in the Patent
 
 - **Clear radii.** The wide-end outlines in Figure 1 give the surface radii after scaling the first-to-last vertex separation to 141.929 mm. L1 has a drawn front clear radius of 29.5 mm. Its smaller effective radius follows from a different measurement. The printed edge thickness Dh1 = 9.4 mm, the 3.0 mm center thickness and the two surface profiles give 23.553 mm at R2. At 23.55 mm the thickness is 9.40 mm, and Dh1/D1 rounds to the printed 3.1.
 - **Rims inside G3.** Figure 1 suggests about 13.0 and 13.25 mm at R16 and R17. With the printed 2.15 mm axial separation the surfaces would meet at a radius of 12.47 mm. The f/2.9 marginal ray reaches 11.922 and 11.931 mm at these faces. Clear radii of 11.93 and 11.94 mm pass it, with 0.184 mm of air at the shared edge. At R2/R3 the corresponding edge clearance is 1.263 mm.
 - **Diaphragm.** The stop travels with G3. Figure 1 places it about 1.94 mm ahead of R14, represented as 2.00 mm. The opening is calculated from the paraxial entrance pupil at f/2.9, giving iris radii of 9.766, 10.626 and 11.838 mm.
-- **Zoom travel.** Table 1 gives only 28.90, 50.00 and 68.00 mm. The three moving air gaps follow straight lines between those positions, with d11 fixed at 7.198 mm. At 14 intermediate positions the last-surface-to-film distance follows the calculated paraxial back focus. Its rounding error at those positions is below 0.00005 mm. With linear motion between all 17 positions, the maximum image displacement is 0.0382 mm. Using 13 intervals on the wide-to-middle segment and nine on the middle-to-tele segment would reduce it to 0.0183 mm.
+- **Zoom travel.** Table 1 gives only 28.90, 50.00 and 68.00 mm. The three moving air gaps follow straight lines between those positions, with d11 fixed at 7.198 mm. At 20 intermediate positions the last-surface-to-film distance follows the calculated paraxial back focus. Its rounding error at those positions is below 0.00005 mm. Thirteen intervals on the wide-to-middle segment and nine on the middle-to-tele segment keep the maximum image displacement under linear motion between positions to 0.0183 mm.
 
 ## Product Identification
 
