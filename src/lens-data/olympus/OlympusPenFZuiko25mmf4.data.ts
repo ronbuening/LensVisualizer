@@ -56,7 +56,7 @@ const LENS_DATA = {
       vd: 70,
       indexReference: "d",
       focalLengthMm: -40.42,
-      glass: "Unmatched (nd 1.4875 / νd 70.0)",
+      glass: "S-FSL5 (spectral proxy; patent nd 1.4875 / νd 70.0; supplier and melt unspecified)",
       role: "Diverges the incoming beam across the long front air gap",
     },
     {

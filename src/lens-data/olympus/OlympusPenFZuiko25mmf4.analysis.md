@@ -21,7 +21,7 @@ Yuda divides the lens into a two-element front attachment and a positive–negat
 
 ### L1 — Negative meniscus
 
-nd = 1.4875, νd = 70.0. Glass unidentified. Focal length in air −40.42 mm. The rear surface is much steeper than the front. Its negative power and the long space behind it give the rear optics room to form an image beyond the system focal length.
+nd = 1.4875, νd = 70.0. Glass unidentified; Ohara S-FSL5 serves as a spectral proxy. Focal length in air −40.42 mm. The rear surface is much steeper than the front. Its negative power and the long space behind it give the rear optics room to form an image beyond the system focal length.
 
 ### L2 — Biconvex positive
 
@@ -41,7 +41,7 @@ nd = 1.6127, νd = 58.6. Hoya BACD4 equivalent. Focal length in air +17.49 mm. I
 
 ## Glass Identification
 
-Page 2 gives refractive indices at 588 nm, the helium d line to the stated precision, and an Abbe number for each lens. It gives no glass trade names. The four catalog equivalents supply approximate dispersion curves. L1 has the least dispersion of the five, but even the nearest FK5-type glass, Ohara S-FSL5, has νd = 70.24 against the printed 70.0. Its partial dispersion and the original suppliers remain unknown.
+Page 2 gives refractive indices at 588 nm, the helium d line to the stated precision, and an Abbe number for each lens. It gives no glass trade names. The four catalog equivalents supply approximate dispersion curves. L1 has the least dispersion of the five. No catalog glass matches its printed pair at the stated precision: the nearest FK5-type glass, Ohara S-FSL5, has νd = 70.24 against the printed 70.0. That lies within the site’s spectral-proxy tolerance, so L1 keeps its printed index and takes only the wavelength dependence of S-FSL5. L1’s actual glass, its partial dispersion and the original suppliers remain unknown.
 
 ## Focus Mechanism
 
