@@ -35,6 +35,7 @@ import { resolveDarkPreference } from "../../utils/theme/themePreferences.js";
 import { SET_SELECTED_ELEMENT } from "../../utils/state/lensReducer.js";
 import { ENABLE_CARDINAL_ELEMENTS } from "../../utils/featureFlags.js";
 import { diagramViewHeight } from "../diagram/cardinalDimensionBand.js";
+import { AnalysisWorkerClient } from "../hooks/analysisWorkerClient.js";
 import AnalysisDrawerContent from "./lensDiagram/AnalysisDrawerContent.js";
 import LensGroupMovementOverlay from "../display/overlays/LensGroupMovementOverlay.js";
 import LensDiagramErrorState from "./lensDiagram/LensDiagramErrorState.js";
@@ -254,6 +255,17 @@ export default function LensDiagramPanel({
     snapToPublishedStations: patentPositionsActive,
     imageSection: lens.comparing ? "long" : imageSection,
   });
+  const analysisClient = useMemo(
+    () =>
+      L && typeof Worker !== "undefined"
+        ? new AnalysisWorkerClient(
+            L,
+            () => new Worker(new URL("../hooks/analysis.worker.ts", import.meta.url), { type: "module" }),
+          )
+        : null,
+    [L],
+  );
+  useEffect(() => () => analysisClient?.dispose(), [analysisClient]);
   const resolvedMovement = movement ?? { shiftMm: 0, tiltDeg: 0, active: false };
   const foldedHitOrderLabels = useMemo(
     () =>
@@ -531,6 +543,7 @@ export default function LensDiagramPanel({
           analysisContent={
             analysisDrawerOpen ? (
               <AnalysisDrawerContent
+                workerClient={analysisClient}
                 activeTab={analysisDrawerTab}
                 L={L}
                 t={t}

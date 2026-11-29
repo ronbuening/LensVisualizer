@@ -1,7 +1,11 @@
-import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
+import { useDeferredValue, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ANALYSIS_TAB_RENDERERS } from "./analysisTabRenderers.js";
 import usePreparedAnalysisState from "../../display/analysis/usePreparedAnalysisState.js";
-import { createAnalysisComputationContext, createAnalysisRequest } from "../../../optics/analysis.js";
+import {
+  analysisSectionAvailability,
+  createAnalysisComputationContext,
+  createAnalysisRequest,
+} from "../../../optics/analysis.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import { computeAnalysisFieldGeometryAtState } from "../../../optics/fieldGeometry.js";
@@ -10,8 +14,11 @@ import { isFisheyeProjection, projectionValueAtZoom } from "../../../optics/proj
 import type { AnalysisTabId } from "../../../types/state.js";
 import type { PerspectiveTraceContext } from "../../../optics/perspective.js";
 import type { AnalysisSectionId } from "../../../optics/analysis.js";
+import { analysisJobKey, analysisJobState, type AnalysisClient } from "../../hooks/analysisWorkerClient.js";
+import { AnalysisJobContext } from "../../hooks/useAnalysisJob.js";
 
 interface AnalysisDrawerContentProps {
+  workerClient?: AnalysisClient | null;
   activeTab: AnalysisTabId;
   L: RuntimeLens;
   t: Theme;
@@ -30,6 +37,11 @@ interface AnalysisDrawerContentProps {
   onAberrationsExpandedChange: (expanded: boolean) => void;
 }
 
+// MTF prepares its aperture and zoom sweeps locally before using its own worker.
+const MAIN_THREAD_TABS = new Set<AnalysisTabId>(["mtf"]);
+const unavailable = () => "unavailable" as const;
+const noSubscription = () => () => {};
+
 const FOLDED_OPTICS_UNSUPPORTED_TABS = new Set<AnalysisTabId>(["chromatic", "coma", "distortion", "vignetting"]);
 
 const ANALYSIS_TAB_SECTIONS: Record<AnalysisTabId, readonly AnalysisSectionId[]> = {
@@ -47,6 +59,7 @@ const ANALYSIS_TAB_SECTIONS: Record<AnalysisTabId, readonly AnalysisSectionId[]>
 
 export default function AnalysisDrawerContent({
   activeTab,
+  workerClient,
   L: currentL,
   t,
   zPos: currentZPos,
@@ -62,6 +75,12 @@ export default function AnalysisDrawerContent({
   aberrationsExpanded,
   onAberrationsExpandedChange,
 }: AnalysisDrawerContentProps) {
+  const workerStatus = useSyncExternalStore(
+    workerClient?.subscribe ?? noSubscription,
+    workerClient?.getStatus ?? unavailable,
+    unavailable,
+  );
+  const client = workerStatus !== "unavailable" && !MAIN_THREAD_TABS.has(activeTab) ? workerClient : null;
   // Returning to the same lens before a deferred render finishes is a new selection too.
   const lensSelection = useMemo(() => ({ L: currentL }), [currentL]);
   const currentAnalysisSnapshot = useMemo(
@@ -90,14 +109,19 @@ export default function AnalysisDrawerContent({
     sliderInteracting && heldSnapshot.lensSelection === lensSelection ? heldSnapshot : currentAnalysisSnapshot;
   if (releasedSnapshot !== heldSnapshot) setHeldSnapshot(releasedSnapshot);
 
-  const deferredSnapshot = useDeferredValue(releasedSnapshot);
+  const deferredSnapshot = useDeferredValue(client ? null : releasedSnapshot);
   // An in-place converter or configuration switch needs its own controls and pose immediately.
-  const analysisSnapshot = deferredSnapshot.lensSelection === lensSelection ? deferredSnapshot : releasedSnapshot;
-  const analysisBusy = sliderInteracting || analysisSnapshot !== currentAnalysisSnapshot;
+  const analysisSnapshot = client
+    ? currentAnalysisSnapshot
+    : deferredSnapshot?.lensSelection === lensSelection
+      ? deferredSnapshot
+      : releasedSnapshot;
+  const held = !client && (sliderInteracting || analysisSnapshot !== currentAnalysisSnapshot);
+  const analysisBusy = held || Boolean(client && workerStatus === "pending");
   const {
     lensSelection: { L },
     zPos,
-    perspectiveTraceContext: deferredPerspectiveTraceContext,
+    perspectiveTraceContext: snapshotPerspectiveContext,
     inputs: analysisInputs,
   } = analysisSnapshot;
   const preparedState = usePreparedAnalysisState({
@@ -108,8 +132,15 @@ export default function AnalysisDrawerContent({
   });
   const fieldGeometry = useMemo(
     () =>
-      computeAnalysisFieldGeometryAtState(analysisInputs.focusT, analysisInputs.zoomT, L, analysisInputs.aberrationT),
-    [L, analysisInputs.focusT, analysisInputs.zoomT, analysisInputs.aberrationT],
+      client
+        ? null
+        : computeAnalysisFieldGeometryAtState(
+            analysisInputs.focusT,
+            analysisInputs.zoomT,
+            L,
+            analysisInputs.aberrationT,
+          ),
+    [L, client, analysisInputs.focusT, analysisInputs.zoomT, analysisInputs.aberrationT],
   );
   const analysisRequest = useMemo(
     () =>
@@ -120,11 +151,19 @@ export default function AnalysisDrawerContent({
         currentPhysStopSD: analysisInputs.currentPhysStopSD,
         fieldGeometry,
         analysisQuality: "settled",
-        perspectiveTraceContext: deferredPerspectiveTraceContext,
+        perspectiveTraceContext: snapshotPerspectiveContext,
       }),
-    [preparedState, analysisInputs, fieldGeometry, deferredPerspectiveTraceContext],
+    [preparedState, analysisInputs, fieldGeometry, snapshotPerspectiveContext],
   );
-  const analysisContext = useMemo(() => createAnalysisComputationContext(analysisRequest), [analysisRequest]);
+  const jobSource = useMemo(() => {
+    if (!client) return null;
+    const state = analysisJobState(analysisInputs, snapshotPerspectiveContext);
+    return { client, lensSelection, state, request: analysisRequest, key: analysisJobKey(state) };
+  }, [client, lensSelection, analysisInputs, snapshotPerspectiveContext, analysisRequest]);
+  const analysisContext = useMemo(
+    () => (client ? undefined : createAnalysisComputationContext(analysisRequest)),
+    [client, analysisRequest],
+  );
   const projection = L.projection ?? { kind: "rectilinear" };
   const noticeStyle = {
     margin: "0 0 12px",
@@ -185,10 +224,10 @@ export default function AnalysisDrawerContent({
     </div>
   );
   const movementUnavailableSections = ANALYSIS_TAB_SECTIONS[activeTab].filter(
-    (section) => !analysisContext.sectionAvailability(section).available,
+    (section) => !analysisSectionAvailability(section, snapshotPerspectiveContext).available,
   );
   const movementUnsupported =
-    analysisContext.movementActive && movementUnavailableSections.length === ANALYSIS_TAB_SECTIONS[activeTab].length;
+    analysisRequest.pose?.active && movementUnavailableSections.length === ANALYSIS_TAB_SECTIONS[activeTab].length;
   const movementUnsupportedContent = (
     <div style={noticeStyle}>
       This analysis tab is not available while tilt or shift is active. Its centered-lens computation is suppressed
@@ -202,7 +241,7 @@ export default function AnalysisDrawerContent({
       {foldedTraceDiagnosticsText && <div style={noticeStyle}>{foldedTraceDiagnosticsText}</div>}
       <div aria-busy={analysisBusy} style={{ position: "relative" }}>
         {/* Laid over the tab, not above it: a notice in the flow would shift every chart at drag start and end. */}
-        {analysisBusy && (
+        {held && (
           <div
             style={{
               ...noticeStyle,
@@ -218,7 +257,9 @@ export default function AnalysisDrawerContent({
             Updates when the slider stops.
           </div>
         )}
-        <div style={{ opacity: analysisBusy ? 0.65 : 1 }}>{content}</div>
+        <div style={{ opacity: held ? 0.65 : 1 }}>
+          <AnalysisJobContext value={jobSource}>{content}</AnalysisJobContext>
+        </div>
       </div>
     </>
   );

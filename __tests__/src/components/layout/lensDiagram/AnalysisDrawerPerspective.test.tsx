@@ -2,7 +2,8 @@
 
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { render } from "@testing-library/react";
 import AnalysisDrawerContent from "../../../../../src/components/layout/lensDiagram/AnalysisDrawerContent.js";
 import { ANALYSIS_TABS } from "../../../../../src/components/layout/lensDiagram/analysisTabs.js";
 import { buildFixtureLens as buildLens } from "../../../optics/constructionFixtures.js";
@@ -14,7 +15,13 @@ import { createPerspectiveTraceContext } from "../../../../../src/optics/perspec
 import type { AnalysisTabId } from "../../../../../src/types/state.js";
 import { LENS_CATALOG } from "../../../../../src/utils/catalog/lensCatalog.js";
 import themes from "../../../../../src/utils/theme/themes.js";
-import { apertureAt } from "../../../optics/testLensFixtures.js";
+import { apertureAt, sharedSonnar50f15, sharedNikkorZ70200 } from "../../../optics/testLensFixtures.js";
+
+import { buildCanonicalLens, canonicalLensFromRuntime } from "../../../../../src/optics/buildLens.js";
+import { createAnalysisComputationContext } from "../../../../../src/optics/analysis.js";
+import { computeAnalysisFieldGeometryAtState } from "../../../../../src/optics/fieldGeometry.js";
+import { createAnalysisJobHandler } from "../../../../../src/components/hooks/analysis.worker.js";
+import { analysisJobState, type AnalysisMethod } from "../../../../../src/components/hooks/analysisWorkerClient.js";
 
 const EXPECTED_TAB_CONTENT = {
   summary: ["Current Perspective Pose", "First Order — Intrinsic / Lens-local"],
@@ -100,6 +107,91 @@ describe("AnalysisDrawerContent with a moved perspective-control lens", () => {
           );
         }
       }
+    }
+  });
+});
+
+describe("analysis worker request reconstruction", () => {
+  it("submits every visible aberration section immediately and switches field methods with the pose", () => {
+    const L = buildLens(LENS_CATALOG["nikon-pc-nikkor-19mm-f4e-ed"]);
+    const preparedState = prepareRuntimeState(L, 0, 0);
+    const compute = vi.fn((_method: AnalysisMethod) => () => {});
+    const props = {
+      L,
+      activeTab: "aberrations" as const,
+      t: themes.dark,
+      zPos: [...preparedState.z],
+      focusT: 0,
+      zoomT: 0,
+      dynamicEFL: L.EFL,
+      ...apertureAt(L, 0),
+      sliderInteracting: true,
+      aberrationsExpanded: true,
+      onAberrationsExpandedChange: () => {},
+      workerClient: { compute, getStatus: () => "pending" as const, subscribe: () => () => {} },
+    };
+    const spherical = ["computeSphericalAberration", "computeSAProfile", "computeSphericalAberrationBlurCharacter"];
+    const { rerender, unmount } = render(<AnalysisDrawerContent {...props} />);
+    expect(compute.mock.calls.map(([method]) => method).sort()).toEqual(
+      [...spherical, "computeFieldCurvatureBundle"].sort(),
+    );
+    compute.mockClear();
+    const moved = createPerspectiveTraceContext({
+      preparedState,
+      movement: { shiftMm: 4, tiltDeg: 3 },
+      tiltPivot: L.perspectiveControl?.tiltPivot,
+    });
+    rerender(<AnalysisDrawerContent {...props} perspectiveTraceContext={moved} />);
+    expect(compute.mock.calls.map(([method]) => method).sort()).toEqual(
+      [...spherical, "computePerspectiveFieldAberrations"].sort(),
+    );
+    unmount();
+  });
+
+  it.each([
+    { label: "prime", lens: sharedSonnar50f15, focusT: 0, zoomT: 0, moved: false },
+    { label: "zoom at finite focus", lens: sharedNikkorZ70200, focusT: 0.37, zoomT: 0.61, moved: false },
+    {
+      label: "shifted and tilted lens",
+      lens: () => buildLens(LENS_CATALOG["nikon-pc-nikkor-19mm-f4e-ed"]),
+      focusT: 0.3,
+      zoomT: 0,
+      moved: true,
+    },
+  ])("returns identical structured-cloned results for a $label", ({ lens, focusT, zoomT, moved }) => {
+    const L = lens();
+    const preparedState = prepareRuntimeState(L, focusT, zoomT);
+    const cameraLayout = anchorLayoutToCamera(doLayout(0, zoomT, L), doLayout(focusT, zoomT, L));
+    const perspectiveTraceContext = createPerspectiveTraceContext({
+      preparedState,
+      cameraZPos: cameraLayout.z,
+      movement: moved ? { shiftMm: 4, tiltDeg: 3 } : { shiftMm: 0, tiltDeg: 0 },
+      tiltPivot: L.perspectiveControl?.tiltPivot,
+    });
+    const inputs = {
+      focusT,
+      zoomT,
+      aberrationT: 0,
+      dynamicEFL: eflAtFocus(focusT, zoomT, L),
+      ...apertureAt(L, zoomT, 0.35),
+    };
+    const context = createAnalysisComputationContext({
+      ...inputs,
+      preparedState,
+      perspectiveTraceContext,
+      fieldGeometry: computeAnalysisFieldGeometryAtState(focusT, zoomT, L),
+    });
+    const compute = createAnalysisJobHandler(buildCanonicalLens(structuredClone(canonicalLensFromRuntime(L))));
+    const state = structuredClone(analysisJobState(inputs, perspectiveTraceContext));
+    const summary = compute({ method: "computeOpticalSummary", state });
+    expect(structuredClone(summary)).toEqual(context.computeOpticalSummary());
+    expect(compute({ method: "computeOpticalSummary", state })).toBe(summary);
+    if (moved) {
+      const field = compute({ method: "computePerspectiveFieldAberrations", state });
+      expect(structuredClone(field)).toEqual(context.computePerspectiveFieldAberrations());
+      expect(() => compute({ method: "computeDistortionCurve", state })).toThrow(
+        "suppressed while tilt or shift is active",
+      );
     }
   });
 });

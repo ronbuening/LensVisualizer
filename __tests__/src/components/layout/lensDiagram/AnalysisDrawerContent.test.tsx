@@ -12,6 +12,17 @@ import type { Theme } from "../../../../../src/types/theme.js";
 import type { PerspectiveTraceContext } from "../../../../../src/optics/perspective/trace.js";
 import type { AnalysisComputationContext } from "../../../../../src/optics/analysis/analysisContext.js";
 
+import {
+  AnalysisWorkerClient,
+  type AnalysisComputeMessage,
+  type AnalysisWorkerRequest,
+  type AnalysisWorkerReply,
+} from "../../../../../src/components/hooks/analysisWorkerClient.js";
+import { createAnalysisScheduler } from "../../../../../src/components/hooks/analysis.worker.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../../../../src/components/hooks/useAnalysisJob.js";
+import { buildSimplePositiveElementLens } from "../../../optics/testLensFixtures.js";
+import { analysisJobs } from "../../../../../src/optics/analysis.js";
+
 const {
   mockAberrationsPanel,
   mockAnalysisFieldGeometry,
@@ -498,5 +509,115 @@ describe("AnalysisDrawerContent", () => {
       cleanup();
       Object.values(expectations).forEach((expectation) => expectation.mock.mockClear());
     }
+  });
+});
+
+function BestFocusReadout({ context }: { context?: AnalysisComputationContext }) {
+  const request = useTabAnalysisRequest(context);
+  const { data, pending } = useAnalysisJob("computeBestFocusZ", request);
+  return <output data-pending={pending}>{data ?? "First result pending"}</output>;
+}
+
+describe("live analysis drawer", () => {
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it("shows the previous result during a drag, rejects late replies and clears the readout on a lens switch", () => {
+    const port = {
+      postMessage: vi.fn<(message: AnalysisWorkerRequest) => void>(),
+      terminate: vi.fn(),
+      onmessage: (_event: MessageEvent<AnalysisWorkerReply>) => {},
+    };
+    const createWorker = vi.fn(() => port as unknown as Worker);
+    const lens = buildSimplePositiveElementLens();
+    const client = new AnalysisWorkerClient(lens, createWorker);
+    const fallback = vi.spyOn(analysisJobs, "computeBestFocusZ");
+    mockAnalysisFieldGeometry.mockClear();
+    vi.spyOn(ANALYSIS_TAB_RENDERERS, "summary").mockImplementation(({ analysisContext }) => (
+      <BestFocusReadout context={analysisContext} />
+    ));
+    mockPrepareRuntimeState.mockReturnValue(mockPreparedState);
+    const props = { ...baseProps, L: lens, activeTab: "summary" as const, workerClient: client };
+    expect(createWorker).not.toHaveBeenCalled();
+    const { rerender } = render(<AnalysisDrawerContent {...props} />);
+    const jobs = () =>
+      port.postMessage.mock.calls.map(([message]) => message).filter((message) => message.type === "compute");
+    const reply = (job: AnalysisComputeMessage, value: number) =>
+      act(() =>
+        port.onmessage(
+          new MessageEvent("message", { data: { type: "result", id: job.id, method: job.method, data: value } }),
+        ),
+      );
+    expect(screen.getByText("First result pending").closest('[aria-busy="true"]')).toBeTruthy();
+    const first = jobs()[0];
+    reply(first, 10);
+    expect(screen.getByText("10").closest('[aria-busy="false"]')).toBeTruthy();
+    rerender(<AnalysisDrawerContent {...props} focusT={0.25} sliderInteracting />);
+    rerender(<AnalysisDrawerContent {...props} focusT={0.75} sliderInteracting />);
+    const [, older, latest] = jobs();
+    expect(jobs().map((job) => job.state.focusT)).toEqual([0, 0.25, 0.75]);
+    expect(port.postMessage.mock.calls.filter(([message]) => message.type === "init")).toHaveLength(1);
+    reply(older, 20);
+    expect(screen.getByText("10").closest('[aria-busy="true"]')).toBeTruthy();
+    expect(screen.queryByText("Updates when the slider stops.")).toBeNull();
+    reply(latest, 30);
+    expect(screen.getByText("30").closest('[aria-busy="false"]')).toBeTruthy();
+
+    const nextLens = buildSimplePositiveElementLens("next-analysis-lens");
+    const nextClient = new AnalysisWorkerClient(nextLens, createWorker);
+    rerender(<AnalysisDrawerContent {...props} L={nextLens} workerClient={nextClient} sliderInteracting />);
+    expect(screen.getByText("First result pending")).toBeTruthy();
+    expect(screen.queryByText("30")).toBeNull();
+    expect(mockAnalysisFieldGeometry).not.toHaveBeenCalled();
+    expect(fallback).not.toHaveBeenCalled();
+  });
+
+  it("falls back to the held synchronous snapshot when the worker cannot start", () => {
+    const L = buildSimplePositiveElementLens();
+    const fallback = vi.spyOn(analysisJobs, "computeBestFocusZ").mockReturnValue(12);
+    const client = new AnalysisWorkerClient(L, () => {
+      throw new Error("Worker unavailable");
+    });
+    vi.spyOn(ANALYSIS_TAB_RENDERERS, "summary").mockImplementation(({ analysisContext }) => (
+      <BestFocusReadout context={analysisContext} />
+    ));
+    mockPrepareRuntimeState.mockReturnValue(mockPreparedState);
+    const props = { ...baseProps, L, activeTab: "summary" as const, workerClient: client };
+    const { rerender } = render(<AnalysisDrawerContent {...props} />);
+    expect(screen.getByText("12")).toBeTruthy();
+    rerender(<AnalysisDrawerContent {...props} focusT={0.5} sliderInteracting />);
+    expect(screen.getByText("Updates when the slider stops.")).toBeTruthy();
+    expect(fallback).toHaveBeenCalledTimes(1);
+    expect(client.getStatus()).toBe("unavailable");
+  });
+
+  it("replaces queued states by method and yields between distinct jobs", () => {
+    const turns: Array<() => void> = [];
+    const run = vi.fn();
+    const scheduler = createAnalysisScheduler(run, (next) => turns.push(next));
+    const state = {
+      focusT: 0,
+      zoomT: 0,
+      aberrationT: 0,
+      dynamicEFL: 50,
+      currentEPSD: 10,
+      currentPhysStopSD: 5,
+      perspective: null,
+    };
+    const first: AnalysisComputeMessage = { type: "compute", id: 1, method: "computeSAProfile", state };
+    scheduler.enqueue(first);
+    scheduler.enqueue({ ...first, id: 2, method: "computeFieldCurvatureBundle" });
+    scheduler.enqueue({ ...first, id: 3, state: { ...state, focusT: 0.5 } });
+    scheduler.cancel(first.method, first.id);
+    expect(turns).toHaveLength(1);
+    expect(run).not.toHaveBeenCalled();
+    turns.shift()!();
+    expect(run.mock.calls.map(([job]) => job.id)).toEqual([3]);
+    scheduler.enqueue({ ...first, id: 4, method: "computeFieldCurvatureBundle", state: { ...state, focusT: 1 } });
+    turns.shift()!();
+    expect(run.mock.calls.map(([job]) => job.id)).toEqual([3, 4]);
+    expect(turns).toHaveLength(0);
   });
 });
