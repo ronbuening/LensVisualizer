@@ -48,6 +48,7 @@ interface DiagramSVGProps {
   rays: RaySegment[];
   offAxisRays: RaySegment[];
   chromaticRays: ChromaticRaySegment[];
+  chromaticSpreadStale?: boolean;
   chromaticRayFanSpread: ChromaticRayFanSpread | null;
   dispersionQuality?: DispersionQuality;
   showOnAxis: boolean;
@@ -119,6 +120,7 @@ const DiagramSVG = memo(function DiagramSVG({
   rays,
   offAxisRays,
   chromaticRays,
+  chromaticSpreadStale,
   chromaticRayFanSpread,
   dispersionQuality,
   showOnAxis,
@@ -283,6 +285,7 @@ const DiagramSVG = memo(function DiagramSVG({
         shapes={shapes}
         stopZ={stopZ}
         currentPhysStopSD={currentPhysStopSD}
+        chromaticSpreadStale={chromaticSpreadStale}
         chromaticRayFanSpread={chromaticRayFanSpread}
         dispersionQuality={dispersionQuality}
         showChromatic={showChromatic}

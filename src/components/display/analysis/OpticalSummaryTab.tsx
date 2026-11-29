@@ -1,9 +1,10 @@
 /** Summary presentation shares the drawer request, including its movement guards and lazy results. */
 
 import { useMemo, type ReactNode } from "react";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
 import { formatFNumber as formatMarkedFNumber } from "../../../optics/optics.js";
-import { createAnalysisRequest, createAnalysisComputationContext } from "../../../optics/analysis.js";
-import { AnalysisMetricRow } from "./analysisUi.js";
+import { createAnalysisRequest } from "../../../optics/analysis.js";
+import { AnalysisPending, AnalysisMetricRow } from "./analysisUi.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
 import type { AnalysisComputationContext, WorkingFNumberResult } from "../../../optics/analysis.js";
@@ -43,19 +44,20 @@ export default function OpticalSummaryTab({
   analysisContext,
 }: OpticalSummaryTabProps) {
   const preparedState = usePreparedAnalysisState({ L, focusT, zoomT, aberrationT, preparedState: preparedStateProp });
+  const sharedRequest = useTabAnalysisRequest(analysisContext);
   const request = useMemo(
     () =>
-      analysisContext?.request ??
+      sharedRequest ??
       createAnalysisRequest({ preparedState, dynamicEFL, currentEPSD, currentPhysStopSD, fieldGeometry }),
-    [analysisContext, preparedState, dynamicEFL, currentEPSD, currentPhysStopSD, fieldGeometry],
+    [sharedRequest, preparedState, dynamicEFL, currentEPSD, currentPhysStopSD, fieldGeometry],
   );
-  const context = useMemo(() => createAnalysisComputationContext(request), [request]);
-  const summary = useMemo(() => context.computeOpticalSummary(), [context]);
-  const perspectiveFocus = useMemo(
-    () => (request.pose?.active ? context.computePerspectiveFocusAnalysis() : null),
-    [request, context],
-  );
+  const { data: summary } = useAnalysisJob("computeOpticalSummary", request);
   const perspectiveContext = request.pose?.active ? request.perspectiveTraceContext : null;
+  const { data: perspectiveFocus } = useAnalysisJob(
+    "computePerspectiveFocusAnalysis",
+    perspectiveContext ? request : undefined,
+  );
+  if (!summary || (perspectiveContext && perspectiveFocus === undefined)) return <AnalysisPending t={t} />;
   const sensorCenterFocus = perspectiveFocus?.samples.find(
     (sample) => Math.abs(sample.requestedSensorUv.u) <= 1e-9 && Math.abs(sample.requestedSensorUv.v) <= 1e-9,
   );

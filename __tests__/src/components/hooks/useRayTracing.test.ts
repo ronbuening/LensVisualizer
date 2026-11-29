@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { renderHook } from "@testing-library/react";
 import useRayTracing from "../../../../src/components/hooks/useRayTracing.js";
 import { buildFixtureLens as buildLens } from "../../optics/constructionFixtures.js";
@@ -9,6 +9,7 @@ import {
   fopenAtZoomClamped as fopenAtZoom,
 } from "../../../../src/optics/state/runtimeAdapters.js";
 import { entrancePupilAtState } from "../../../../src/optics/state/fieldAdapters.js";
+import * as fieldGeometry from "../../../../src/optics/fieldGeometry.js";
 import { createCoordinateTransforms } from "../../../../src/optics/diagram/coordinateTransforms.js";
 import { raySampleCountForDensity } from "../../../../src/optics/trace/raySampling.js";
 import { catalogLensData } from "../../optics/testLensFixtures.js";
@@ -41,6 +42,10 @@ function buildTestFixture(focusT = 0, zoomT = 0) {
 }
 
 describe("useRayTracing", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("returns all ray categories when L is undefined", () => {
     const { result } = renderHook(() =>
       useRayTracing({
@@ -137,43 +142,79 @@ describe("useRayTracing", () => {
     expect(result.current.offAxisRays.length).toBe(raySampleCountForDensity(L.offAxisFractions, "diagnostic"));
   });
 
-  it("produces all three ray types when all enabled", () => {
-    const { L, zPos, IMG_MM, sx, sy, clampedRayEnd, currentPhysStopSD, currentEPSD } = buildTestFixture();
-    const { result } = renderHook(() =>
-      useRayTracing({
-        L,
-        zPos,
-        IMG_MM,
-        focusT: 0,
-        zoomT: 0,
-        sx,
-        sy,
-        clampedRayEnd,
-        currentPhysStopSD,
-        currentEPSD,
-        rayDensity: "normal",
-        rayTracksF: false,
-        showOnAxis: true,
-        showOffAxis: "trueAngle",
-        showChromatic: true,
-        chromR: true,
-        chromG: true,
-        chromB: true,
-        chromV: false,
-        lensKey: "ZeissSonnar50f15",
-      }),
+  it("draws both chromatic axes and keeps the hidden monochrome fans stable as aperture changes", () => {
+    const fixture = buildTestFixture();
+    const { result, rerender } = renderHook(
+      (apertureScale: number) =>
+        useRayTracing({
+          ...fixture,
+          focusT: 0,
+          zoomT: 0,
+          currentPhysStopSD: fixture.currentPhysStopSD * apertureScale,
+          currentEPSD: fixture.currentEPSD * apertureScale,
+          rayDensity: "normal",
+          rayTracksF: false,
+          showOnAxis: true,
+          showOffAxis: "trueAngle",
+          showChromatic: true,
+          chromR: true,
+          chromG: true,
+          chromB: true,
+          chromV: false,
+          lensKey: "ZeissSonnar50f15",
+        }),
+      { initialProps: 1 },
     );
     expect(result.current.rayError).toBeNull();
-    expect(result.current.rays.length).toBeGreaterThan(0);
-    expect(result.current.offAxisRays.length).toBeGreaterThan(0);
+    const { rays, offAxisRays } = result.current;
+    expect(rays).toEqual([]);
+    expect(offAxisRays).toEqual([]);
     expect(result.current.chromaticRays.some((r) => r.axis === "onAxis")).toBe(true);
     expect(result.current.chromaticRays.some((r) => r.axis === "offAxis")).toBe(true);
     expect(result.current.chromaticRayFanSpread).not.toBeNull();
     expect(result.current.chromaticRayFanSpreads.onAxis).not.toBeNull();
     expect(result.current.chromaticRayFanSpreads.offAxis).not.toBeNull();
+    rerender(0.5);
+    expect(result.current.rays).toBe(rays);
+    expect(result.current.offAxisRays).toBe(offAxisRays);
   });
 
-  it("computes focusK when rayTracksF is true", () => {
+  it("skips the conjugate solve until a displayed fan needs Tracks Focus", () => {
+    const fixture = buildTestFixture(0.5);
+    const solve = vi.spyOn(fieldGeometry, "conjugateKForRuntimeLens");
+    const hidden = { focusT: 0.5, showOnAxis: false, showChromatic: false, chromV: false };
+    const { result, rerender } = renderHook(
+      (display) =>
+        useRayTracing({
+          ...fixture,
+          ...display,
+          zoomT: 0,
+          rayDensity: "normal",
+          rayTracksF: true,
+          showOffAxis: "off",
+          chromR: false,
+          chromG: false,
+          chromB: false,
+          lensKey: Sonnar.key,
+        }),
+      { initialProps: hidden },
+    );
+    const { rays } = result.current;
+    expect(rays).toEqual([]);
+    rerender({ ...hidden, focusT: 0.25 });
+    expect(result.current.rays).toBe(rays);
+    expect(result.current.rayError).toBeNull();
+    rerender({ ...hidden, showChromatic: true, chromV: true });
+    rerender({ ...hidden, showOnAxis: true, showChromatic: true });
+    expect(solve).not.toHaveBeenCalled();
+    expect(result.current.focusK).toBe(0);
+    rerender({ ...hidden, showOnAxis: true, showChromatic: true, chromV: true });
+    expect(solve).toHaveBeenCalledExactlyOnceWith(0.5, 0, fixture.L, 0);
+    expect(result.current.focusK).not.toBe(0);
+    expect(result.current.chromaticRays).toHaveLength(fixture.L.rayFractions.length);
+  });
+
+  it.each(["on-axis", "off-axis"])("computes focusK for the %s monochrome fan alone", (axis) => {
     const { L, zPos, IMG_MM, sx, sy, clampedRayEnd, currentPhysStopSD, currentEPSD } = buildTestFixture(0.5);
     const { result } = renderHook(() =>
       useRayTracing({
@@ -189,8 +230,8 @@ describe("useRayTracing", () => {
         currentEPSD,
         rayDensity: "normal",
         rayTracksF: true,
-        showOnAxis: true,
-        showOffAxis: "off",
+        showOnAxis: axis === "on-axis",
+        showOffAxis: axis === "off-axis" ? "trueAngle" : "off",
         showChromatic: false,
         chromR: false,
         chromG: false,
