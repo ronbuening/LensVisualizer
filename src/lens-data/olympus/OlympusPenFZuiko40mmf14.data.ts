@@ -2,8 +2,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * JP S41-17176 B, sole example. Multiplying the printed radii and spacings
- * by 0.4 gives millimetres on the nominal 40 mm scale. The table gives a
- * focal length of 40.21 mm at this scale. It specifies f/1.4 and a 41° field.
+ * by 0.4 gives millimetres on the nominal 40 mm scale. The gazette prints
+ * the corrected r9 as −61.95. The scaled table gives a calculated focal
+ * length of 40.21 mm. The patent specifies f/1.4 and a 41° field.
  * Figure 1 supplies the rim estimates, with extra clearance for the f/1.4
  * beam. The model places the iris halfway across d6 and calculates its
  * opening from the aperture. Paraxial focus sets the rear gap at infinity
@@ -24,7 +25,7 @@ const LENS_DATA = {
     focalLengthMm: { marketing: 40, design: 40.21 },
     fNumber: { marketing: 1.4, design: 1.4 },
     closeFocusM: { marketing: 0.35 },
-    specs: ["7 ELEMENTS / 6 GROUPS", "DESIGN f = 40.21 mm", "ALL SPHERICAL", "41° FIELD"],
+    specs: ["7 ELEMENTS / 6 GROUPS", "ALL SPHERICAL", "41° FIELD"],
   },
   source: {
     patentNumber: "JP S41-17176 B",
@@ -80,7 +81,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -16.51,
       glass: "SF15 (SUMITA equivalent)",
-      role: "Negative member of the doublet behind the iris.",
+      role: "Diverges the beam as it enters the doublet behind the iris.",
       cemented: "C1",
     },
     {
@@ -106,7 +107,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 95.45,
       glass: "S-LAL8 (OHARA equivalent)",
-      role: "First of the two positive rear singlets.",
+      role: "Shares the final convergence with the more strongly curved biconvex L7.",
     },
     {
       id: 7,
@@ -140,7 +141,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 0.35,
     description:
-      "The patent gives the infinity spacing. Unit focus moves all seven elements together, 5.94 mm toward the object at the calculated 0.35 m setting.",
+      "The patent gives the internal spacings at infinity. To focus 0.35 m from the film plane, all seven elements and the iris move 5.94 mm toward the subject. This travel is calculated.",
   },
   gaps: { "13": { label: "BF", values: [[26.5124, 32.4542]] } },
   aperture: {
