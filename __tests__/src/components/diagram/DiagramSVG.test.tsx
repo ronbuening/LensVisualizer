@@ -290,6 +290,14 @@ describe("DiagramSVG", () => {
     expect(onSelect).toHaveBeenCalledTimes(2);
   });
 
+  it("fades element highlight paint without animating the outline geometry", () => {
+    const { container } = render(<DiagramSVG {...baseDiagramSvgProps({ shapes: [baseShape], onHover, onSelect })} />);
+
+    const transition = container.querySelector<SVGPathElement>('path[role="button"]')!.style.transition;
+    const properties = transition.split(",").map((part) => part.trim().split(" ")[0]);
+    expect(properties).toEqual(["fill", "stroke", "stroke-width"]);
+  });
+
   it("removes element paths from the tab order in zoom/pan mode", () => {
     const { container } = render(
       <DiagramSVG {...baseDiagramSvgProps({ shapes: [baseShape], zoomPanActive: true, onHover, onSelect })} />,
