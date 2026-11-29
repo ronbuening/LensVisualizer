@@ -57,7 +57,7 @@ nd = 1.6587, νd = 57.1. Glass unidentified. f = +50.65 mm. Its strongly curved 
 
 ### L9 — Biconcave negative
 
-nd = 1.6889, νd = 31.1. Hoya FD8 equivalent. f = −25.19 mm. Its steep rear face diverges the beam across the 10.568 mm air space leading to subgroup IIIa.
+nd = 1.6889, νd = 31.1. Ohara S-TIM28 equivalent. f = −25.19 mm. Its steep rear face diverges the beam across the 10.568 mm air space leading to subgroup IIIa.
 
 ### L10 — Biconvex positive
 
@@ -83,7 +83,7 @@ For the seven intermediate zoom positions, the separation of groups I and II inc
 
 ## Aperture and Field Coverage
 
-The iris travels with the rear group, consistent with the diaphragm assembly removed from that group in the MC lens. Its position 1 mm before surface 13 is estimated. At f/2.8 the calculated iris radius is 10.69 mm at wide and 11.30 mm at tele. The patent gives no clear radii. Figure 1 supplies the rim estimates, except that L7 needs 11.75 mm to pass the full axial beam. [MC lens disassembly](https://www.lensrentals.com/blog/2017/09/the-minolta-40-80mm-f2-8-gearbox-zoom-the-clockwork-lens/)
+The iris travels with the rear group, consistent with the diaphragm assembly mounted on that group in the MC lens. Its position 1 mm before surface 13 is estimated. At f/2.8 the calculated iris radius is 10.69 mm at wide and 11.30 mm at tele. The patent gives no clear radii. Figure 1 supplies the rim estimates, except that L7 needs 11.75 mm to pass the full axial beam. [MC lens disassembly](https://www.lensrentals.com/blog/2017/09/the-minolta-40-80mm-f2-8-gearbox-zoom-the-clockwork-lens/)
 
 The patent quotes full fields of 59° and 29.5°. Minolta’s MC brochure gives 58° and 30°. Chief rays reach the 21.63 mm corner of a 36 × 24 mm frame at half-angles of 30.46° and 15.78°. The axial pupil is clear at f/2.8 throughout the zoom. At the corner, mechanical vignetting leaves 23.2% of the pupil at wide and 40.9% at tele. [Patent, Table 1](https://patents.google.com/patent/US4231636A/en) · [Minolta MC brochure, p. 30](https://vintagecameradigest.com/wp-content/uploads/2023/08/xk_xe-opt-2.pdf#page=32)
 

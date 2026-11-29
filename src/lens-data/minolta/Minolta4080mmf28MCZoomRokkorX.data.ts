@@ -151,7 +151,7 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.6889,
       vd: 31.1,
-      glass: "FD8 (HOYA)",
+      glass: "S-TIM28 (OHARA)",
       indexReference: "d",
       role: "Diverges the beam ahead of the field-curvature subgroup.",
       focalLengthMm: -25.19,
