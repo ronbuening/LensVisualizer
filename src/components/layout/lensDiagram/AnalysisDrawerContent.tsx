@@ -198,9 +198,25 @@ export default function AnalysisDrawerContent({
       {fisheyeProjectionText && <div style={noticeStyle}>{fisheyeProjectionText}</div>}
       {foldedOpticsText && <div style={noticeStyle}>{foldedOpticsText}</div>}
       {foldedTraceDiagnosticsText && <div style={noticeStyle}>{foldedTraceDiagnosticsText}</div>}
-      {analysisBusy && <div style={noticeStyle}>Updates when the slider stops.</div>}
-      <div aria-busy={analysisBusy} style={{ opacity: analysisBusy ? 0.65 : 1 }}>
-        {content}
+      <div aria-busy={analysisBusy} style={{ position: "relative" }}>
+        {/* Laid over the tab, not above it: a notice in the flow would shift every chart at drag start and end. */}
+        {analysisBusy && (
+          <div
+            style={{
+              ...noticeStyle,
+              position: "absolute",
+              top: 0,
+              right: 0,
+              zIndex: 1,
+              margin: 0,
+              padding: "3px 8px",
+              pointerEvents: "none",
+            }}
+          >
+            Updates when the slider stops.
+          </div>
+        )}
+        <div style={{ opacity: analysisBusy ? 0.65 : 1 }}>{content}</div>
       </div>
     </>
   );
