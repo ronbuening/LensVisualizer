@@ -1,7 +1,9 @@
 # Adding an Analysis Drawer Tab
 
 Recipe for adding a new tab to the lens-viewer analysis drawer. Five registration points, all
-enforced by the type system — if `npm run typecheck` passes, the wiring is complete.
+enforced by the type system — if `npm run typecheck` passes, the wiring is complete. The tab's results
+then come from the panel's analysis worker (Results Come From The Worker, below); typecheck does not
+enforce that part.
 
 ## The Five Registration Points
 
@@ -33,12 +35,41 @@ enforced by the type system — if `npm run typecheck` passes, the wiring is com
 - `t: Theme` — theme tokens; never hardcode colors.
 - `zPos: number[]` — current surface z positions.
 - `preparedState: PreparedOpticalState` — the geometry snapshot for request construction.
-- `analysisContext` — optional `AnalysisComputationContext`; its `request` owns the deferred snapshot. Reuse it for migrated helpers.
+- `analysisContext` — the synchronous `AnalysisComputationContext`. It is `undefined` whenever the panel's worker is
+  serving the tab, which is the normal case; it is set only on the no-worker fallback, standalone and prerender paths.
+  Never call its accessors directly from a view.
 - `inputs` — `{ focusT, zoomT, aberrationT, currentEPSD, currentPhysStopSD, dynamicEFL, fieldGeometry }`.
+  `fieldGeometry` is `null` while the worker is serving the tab; the worker solves its own.
 
 Only the ACTIVE tab renders (`ANALYSIS_TAB_RENDERERS[activeTab]` in `AnalysisDrawerContent.tsx`),
-so per-tab computation cost is paid only while the tab is open. Compute inside `useMemo` keyed on
-the prepared state / slider inputs you actually use.
+so per-tab computation cost is paid only while the tab is open.
+
+## Results Come From The Worker
+
+Every tab except MTF updates live during a slider drag because its results are solved in the per-panel analysis
+worker, not in the tab's render (`agent_docs/decisions.md`, 2026-11-29). A tab that computes in `useMemo` runs on the
+main thread on every tick and brings the drag lag back. Wire a new result like this:
+
+1. **Accessor** — add a zero-argument `compute*` accessor to `AnalysisComputationContext`
+   (`src/optics/analysis/`). Any such accessor is an `AnalysisMethod` the worker can run; there is no per-method
+   dispatch to register. Every argument must come from the request, because the worker rebuilds the request from
+   `AnalysisJobState` (`analysisWorkerClient.ts`). A new user control that changes the result needs a field there and
+   in `analysisJobKey`, the way `comaDetailFieldFraction` has.
+2. **Reply shape** — add an entry for the accessor to `replyFields` in `src/components/hooks/analysisTransport.ts`
+   listing only the fields the view reads. Without an entry the whole result is cloned across the worker boundary on
+   every reply. Views take their result types from `AnalysisResult<"computeYourThing">` in that file, not from the
+   engine's full type.
+3. **Read it in the view** — `useTabAnalysisRequest(analysisContext)` gives the request the tab is showing (worker or
+   fallback); build a standalone request with `createAnalysisRequest` only when it returns `undefined`.
+   `useAnalysisJob("computeYourThing", request)` returns `{ data, pending }`. `data` is `undefined` until the first
+   reply for this lens: render `AnalysisPending`. After that the last result stays up while a newer state is in
+   flight; the drawer marks the tab `aria-busy`. `VignettingTab.tsx` is the smallest complete example.
+4. **Fallback is automatic** — with no worker, `useAnalysisJob` runs the same accessor and the same projection on the
+   main thread, and the drawer holds its snapshot while a slider moves. Do not write a second code path.
+
+A tab that must stay on the main thread or own a different worker is listed in `MAIN_THREAD_TABS` in
+`AnalysisDrawerContent.tsx` (today only MTF). Do not add to it without a decision recorded in
+`agent_docs/decisions.md`.
 
 ## Rules
 
@@ -51,9 +82,9 @@ the prepared state / slider inputs you actually use.
   The historical job-table names now dispatch centered requests. Perspective focus/bokeh/best focus and
   field curvature/astigmatism/coma, chromatic, distortion, vignetting and pupils stay under
   `src/optics/perspective/analysis/` and also take `AnalysisRequest`.
-- Reuse `analysisContext.request`, or memoize `createAnalysisRequest` from the supplied prepared
+- Reuse the request from `useTabAnalysisRequest`, or memoize `createAnalysisRequest` from the supplied prepared
   state and every used control/aperture/EFL/field input. Memoize the context/result on that identity.
-  Do not mix deferred geometry with live controls. The breathing series intentionally omits
+  Do not mix one request's geometry with controls from another state. The breathing series intentionally omits
   aberration control; preserve that input contract when reusing its chart pattern.
   Coma detail-field overrides use a distinct request with `sampling.comaDetailFieldFraction`;
   retain that fraction in memo dependencies so changing it updates the previews.
@@ -71,7 +102,7 @@ the prepared state / slider inputs you actually use.
   in request memo dependencies; only lateral color forwards the field geometry, while fans recompute it.
   Diagram LoCA preserves supplied surface z and obstruction-aware marginal fractions through an explicit options
   override. Keep intrinsic LoCA available in the moved frame without routing perspective chromatic through centered jobs.
-- Moved Bokeh, Coma, Aberrations, Summary, Chromatic, Distortion, Vignetting and Pupil reuse the deferred request/context
+- Moved Bokeh, Coma, Aberrations, Summary, Chromatic, Distortion, Vignetting and Pupil reuse the drawer's request/context
   for all perspective families. Their lazy job entries take that request directly;
   optional family options override only field/channel/pupil sampling, with aperture and pose supplied by the request.
   Moved Chromatic uses the same request for its separately labelled intrinsic LoCA. Keep the request in memo dependencies:
@@ -90,7 +121,7 @@ the prepared state / slider inputs you actually use.
   non-reference channels.
 - MTF entry points live in `analysis/mtf/` and are exposed through `optics/mtf.ts`. They take
   `AnalysisRequest` plus `MtfRequestOptions`; geometry-only helpers take `PreparedGeometry`. Reuse
-  `analysisContext.request`, or memoize a standalone request with prepared geometry and both aperture radii.
+  `analysisContext.request` (MTF is in `MAIN_THREAD_TABS`, so the context is always supplied), or memoize a standalone request with prepared geometry and both aperture radii.
   Keep every request input and MTF setting in memo dependencies. The f/8 comparison uses a separate request
   with scaled radii. `useMtfComputation` serializes controls for the worker, which reconstructs the request;
   do not serialize prepared geometry or its caches. Preserve the worker's debounce, cancellation, progress,
@@ -115,6 +146,9 @@ npm run typecheck && npm run format:check && npm run lint && npm run test
 ```
 
 Then `npm run dev`, open a lens page, open the drawer, click your tab, and drag focus/zoom/aperture
-sliders to confirm live updates. Test files mirror the source path:
+sliders to confirm the chart follows the slider during the drag, not only on release. For a costly accessor run
+`npm run benchmark:slider-drag` and compare the drawer rows in `SLIDER_RESPONSIVENESS_PLAN.md`. A new
+`AnalysisJobState` field needs a case in `__tests__/src/components/hooks/analysisWorker.test.ts`. Test files mirror
+the source path:
 `__tests__/src/components/display/analysis/YourTab.test.tsx` (see `agent_docs/testing_recipes.md`).
 Add a changelog entry per `agent_docs/changelog.md` for user-visible tabs.

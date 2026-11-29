@@ -52,6 +52,9 @@ No case has a running outline animation, an outline behind its own `d` attribute
 1× CPU. At 4× throttle three tasks of 51–59 ms remain: two in the heavy Nikon PC 19 shift drag and one in the heavy
 comparison zoom drag.
 
+Not measured, and open below: any drawer tab other than Aberrations (R15), time to a tab's first result (R16), MTF
+during a drag (R17), and any browser or display other than headless Chromium (R18).
+
 ## Targets
 
 Held today, and to keep holding:
@@ -137,6 +140,65 @@ comparison, so a tab shows every third or fourth tick; shift and tilt show every
 Constraints: results stay bit-identical to the synchronous path (the parity tests in
 `__tests__/src/components/hooks/analysisWorker.test.ts`); no sampling change; one context per slider state in the
 worker.
+
+### R15. Measure every drawer tab during a drag
+
+- [ ] Effort: S · Risk: none (measurement) · Targets the refresh-rate target for seven unmeasured tabs
+
+The drawer cases open only the Aberrations tab. Give `scripts/benchmark-slider-drag.mjs` a tab option and record
+worker time per tick and refreshed ticks for Summary, Chromatic, Coma, Distortion, Vignetting, Bokeh and Pupils on the
+three drawer cases, centered and (Nikon PC 19) moved. Vignetting is the expected worst case: its pass takes seconds, so
+it may show nothing new until release. Add the rows to Measurements and let them rank R14's two steps.
+
+### R16. Time to a tab's first result
+
+- [ ] Effort: S to measure, M to act · Risk: low · Targets drawer open, tab switch and lens switch
+
+A tab used to compute in the render that mounted it. It now waits for the worker to start, rebuild the lens from its
+canonical input and reply, and shows `AnalysisPending` until then. The worker starts on the first job, not when the
+panel mounts. Measure click-to-first-chart for drawer open, tab switch and lens switch against the no-worker path on
+the Sony and Nikon PC 19 cases. Candidates, only if the wait is visible: start the worker and send the lens when the
+panel goes idle after mount; solve the first result for a selection synchronously at rest, as `useDiagramLocaSpread`
+does. Constraint: no synchronous analysis while a slider is moving.
+
+### R17. MTF during a drag
+
+- [ ] Effort: S to verify · Risk: low · Targets the MTF tab
+
+MTF stays on its own worker (`useMtfComputation`) behind a 150 ms debounce, so it probably refreshes only when the
+slider pauses. Confirm what a drag shows (curves dimmed, progress, or stale without a cue). Then either record waiting
+for a pause as intended in `agent_docs/decisions.md`, or drop the debounce during a drag and rely on the worker's
+cancellation. Files: `src/components/hooks/useMtfComputation.ts`, `mtfWorkerClient.ts`.
+
+### R18. Real browsers and displays
+
+- [ ] Effort: S–M · Risk: none (measurement) · Targets everything above
+
+Every figure here is headless Chromium on an M4 Pro, with no raster or GPU cost. Check by hand, heavy settings and
+drawer open: Safari and Firefox on the Mac, Safari on an iPhone, Chrome on a mid-range Android phone. Look for
+outlines trailing markers (browsers differ on transitioning `d`), module-worker support and the no-worker fallback,
+and dropped frames in the browser's own performance tools. Where Playwright's WebKit and Firefox builds can run the
+benchmark's animation and outline-lag probes, add a `--browser` option.
+
+### R19. Name the animations still running during a drag
+
+- [ ] Effort: S · Risk: low · Targets the zero-trailing-element target
+
+The benchmark counts two or three running animations on aperture drags and one on shift and tilt drags. They predate
+this work and no outline lags, so they are likely paint transitions on labels or readouts, but they are unidentified.
+List them with `document.getAnimations()` during those drags (target element and property), and fix any that moves
+geometry: position, size, `d`, `transform`, `points`. Then have the benchmark report geometry animations on any
+element, not only outline lag.
+
+### R20. Worker count and memory
+
+- [ ] Effort: S to measure · Risk: low · Targets comparison view and phones
+
+Each panel's worker holds its own rebuilt lens and prepared-state caches, starts on the first job (the colour readout
+is enough, with the drawer closed) and lives until the panel unmounts or its lens changes. Comparison runs two, plus
+the MTF worker while that tab is open. Measure heap per worker and total for the comparison case after a long drag.
+Candidates, only if the total matters on a phone: end a worker after an idle period, or share one worker between
+comparison panes.
 
 ## Not Planned
 
