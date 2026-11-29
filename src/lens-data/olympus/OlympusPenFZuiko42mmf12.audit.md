@@ -36,7 +36,7 @@ All four conditions in the claim hold. The front-element focal length is 1.94 ti
 - **Diaphragm.** The mechanical section shows the diaphragm between r5 and r6. The midpoint estimate places it 6.305 mm from each vertex. At that position an 11.490 mm paraxial iris radius gives the 17.50 mm entrance-pupil radius for f/1.2. [Mechanical section](https://allphotolenses.com/public/files/optical/a6d804da6138c9f827d3f3b3b7fb9728.jpg)
 - **Clear radii.** Scaling Figure 1 to the 42.451 mm glass span gives 17.36 mm at r1 and 10.71 mm at r5. The drawing exaggerates the axial thickness of the rear singlets. The r5 reading alone would limit the lens to about f/1.32. The radii below allow the full axial opening at infinity, with equal rims retained where the drawing shows a common edge. The two concave faces beside the iris keep their smaller clear apertures. Beyond r5's clear radius Figure 1 draws a flat step on L3's rear face; an opaque land continues r5 to 14.70 mm, keeping the step's drawn share (0.91) of the doublet's edge. The land adds no clear aperture.
 - **Focus.** All glass and the iris move as one unit. Solving the paraxial conjugates for 350 mm from subject to film gives a 33.8213 mm rear gap. The film lies within 0.00005 mm of paraxial focus at both infinity and 0.35 m. The corner chief ray at 0.35 m crosses r14 at 9.30 mm. These distances describe a calculated near position.
-- **Glass dispersion.** The patent gives refractive indices and Abbe numbers without trade names. Six catalog equivalents supply dispersion estimates. The glass table gives the differences between each catalog dispersion curve and the printed patent values.
+- **Glass dispersion.** The patent gives refractive indices and Abbe numbers without trade names. Six catalog equivalents supply dispersion estimates for L2–L7, and Ohara S-LAH51 supplies L1's as a spectral proxy. The glass table gives the differences between each catalog dispersion curve and the printed patent values.
 
 | Surfaces | Figure 1 clear radius (mm) | Adopted clear radius (mm) |
 | -------- | -------------------------: | ------------------------: |
@@ -50,16 +50,17 @@ All four conditions in the claim hold. The front-element focal length is 1.94 ti
 | r11, r12 |                      14.15 |                     14.15 |
 | r13, r14 |                      13.62 |                     13.62 |
 
-| Element | Catalog equivalent |       Δnd |    Δνd |
-| ------- | ------------------ | --------: | -----: |
-| L2      | Sumita LASFN14     | +0.000005 | −0.001 |
-| L3      | Schott SF56A       | +0.000001 | −0.023 |
-| L4      | Ohara S-TIM35      | +0.000047 | +0.028 |
-| L5      | Ohara S-LAM54      | −0.000002 | +0.123 |
-| L6      | Hoya LAC8          |         0 | −0.061 |
-| L7      | Hoya LAF3          |         0 | −0.019 |
+| Element | Catalog equivalent            |       Δnd |    Δνd |
+| ------- | ----------------------------- | --------: | -----: |
+| L1      | Ohara S-LAH51, spectral proxy | −0.000104 | −0.097 |
+| L2      | Sumita LASFN14                | +0.000005 | −0.001 |
+| L3      | Schott SF56A                  | +0.000001 | −0.023 |
+| L4      | Ohara S-TIM35                 | +0.000047 | +0.028 |
+| L5      | Ohara S-LAM54                 | −0.000002 | +0.123 |
+| L6      | Hoya LAC8                     |         0 | −0.061 |
+| L7      | Hoya LAF3                     |         0 | −0.019 |
 
-Hikari J-LASF010, Ohara S-LAH60 and Hoya NBFD10 also match L2’s index to the printed precision and differ by −0.02, −0.04 and about +0.14 in Abbe number. Sumita tabulates LASFN14 at 1.8340/37.2, exactly the printed patent pair. Its dispersion curve gives the small differences above. For L1, Ohara S-LAH51 falls 0.000104 below the printed 1.7860. L1 and L8 (1.72/54) have no assigned catalog equivalent.
+Hikari J-LASF010, Ohara S-LAH60 and Hoya NBFD10 also match L2’s index to the printed precision and differ by −0.02, −0.04 and about +0.14 in Abbe number. Sumita tabulates LASFN14 at 1.8340/37.2, exactly the printed patent pair. Its dispersion curve gives the small differences above. For L1, Ohara S-LAH51 falls 0.000104 below the printed 1.7860, beyond the printed precision, so L1 keeps its printed pair and borrows only the row's change of index with wavelength, within the site's spectral-proxy tolerance. L8 (1.72/54) has no catalog glass within that tolerance. The nearest rows, Hoya LAC10 at 1.72000/50.34 and Ohara LAL60 at 1.72600/53.57, lie outside it.
 
 ## Product Identification
 
@@ -83,6 +84,15 @@ At infinity the effective focal length is 42.00 mm at f/1.20, the back focus fro
 - r5: an opaque land now runs from the 11.53 mm clear radius to 14.70 mm. Figure 1 draws this flat step behind L3's concave face, ending at 0.91 of the doublet's edge before a short bevel. The land adds no clear aperture. Corner illumination stays at 33% at infinity (20.1°) and 39% at 0.35 m (18.7°). The dealer drawing bevels this corner without a step; the patent figure governs.
 - Scale: the drawn curvatures of r1, r3, r5, r6, r9 and r13 agree within about 4% with the front group's vertex spacing. That radial scale is about 5% coarser than the full vertex span, because the rear singlets are drawn axially stretched. On it Figure 1 draws L1 at 18.4 mm, L2–L3 at 16.4 mm, r5 and r6 at 11.6 and 11.2 mm, L4–L5, L6 and L7 at about 15.0 mm and L8 at 14.4 mm. Every adopted rim lies within 6% of these readings, so no other rim changed.
 - L4's front face ends in a drawn chamfer rather than a step, so it carries no land.
+
+2026-11-29 diagram review:
+
+- The page was compared with Figure 1 and nothing in the outline changed. The drawn curvatures of r1, r3, r5 and r6 and the front group's vertex spacing give radial scales within 3% of one another. On their mean Figure 1 draws L1 at 18.4 mm, L2–L3 at 16.3 mm, the r5 step at 15.0 mm, r5 and r6 at 11.3 and 11.1 mm, L4–L7 at 15.0 mm and L8 at 14.4 mm. Every rim lies within 6% of these readings and keeps the drawn order of heights.
+- Lands and cuts: no rim is cut, and the r5 land costs no light. Corner illumination at 20.1° is 32.6% with and without it, so it stays where Figure 1 draws it.
+- Figure 1 gives L4 a 45° chamfer from r6's rim to a cylindrical edge. The diagram joins r6's 11.26 mm rim straight to r7's 14.29 mm rim, the closest outline it can draw; a land would add a vertical step that the figure does not show.
+- L1's glass went from `Unmatched (nd 1.7860 / νd 44.3)` to `S-LAH51 (spectral proxy; patent nd 1.7860 / νd 44.3; supplier and melt unspecified)`. The Ohara row, 1.785896/44.20, is 0.000104 off in index and 0.10 in Abbe number, inside the site's spectral-proxy tolerance. Hoya NBFD11 at 43.94 and Sumita K-LaSFn4 at 1.78500/43.70 lie outside it. The patent prints no glass name or further line index, and its sole example offers no second occurrence of the pair. The d-line trace is unchanged. At the 42 mm scale the paraxial C and g foci move 0.001 and 0.0025 mm relative to d. At f = 100 the g-line offset changes from −0.074 to −0.068 unit, against Figure 2's reading of about −0.10, a change too small for the plot to resolve. L8 stays unmatched.
+- Labels, groups and movement agree with the patent. G1–G6 are its six groups, and C1 and C2 bracket the cemented pairs at r4 and r7. Each element type matches its radius signs. No surface is aspheric and no element carries a dispersion tag. Between infinity and 35 cm all six groups and the iris move 6.51 mm toward the subject while the rear gap grows from 27.31 to 33.82 mm; the slider readout reaches 35 cm at the end of travel.
+- The patent heading now gives the inventor's name as printed, 坂元悟, and the source list cites the gazette in the same form as the other Pen F lenses.
 
 ## Remaining Questions
 

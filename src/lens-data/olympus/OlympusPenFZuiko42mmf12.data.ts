@@ -58,7 +58,7 @@ const LENS_DATA = {
       nd: 1.786,
       vd: 44.3,
       indexReference: "d",
-      glass: "Unmatched (nd 1.7860 / νd 44.3)",
+      glass: "S-LAH51 (spectral proxy; patent nd 1.7860 / νd 44.3; supplier and melt unspecified)",
       focalLengthMm: 81.45,
       role: "Weak positive front meniscus that admits the wide axial beam.",
     },

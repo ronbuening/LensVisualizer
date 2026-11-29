@@ -3,7 +3,7 @@
 ## Patent Reference and Design Identification
 
 **Patent:** JP S42-5581 B, 大口径写真レンズ (Large-aperture photographic lens)\
-**Inventors:** Satoru Sakamoto\
+**Inventors:** Satoru Sakamoto (坂元悟)\
 **Assignee:** Olympus Optical Co., Ltd.\
 **Filed:** March 28, 1964, application S39-17001\
 **Published:** March 7, 1967\
@@ -25,7 +25,7 @@ The focal lengths below are for individual elements in air. At each cemented int
 
 ### L1 — front positive meniscus
 
-nd = 1.7860, νd = 44.3. Glass unmatched. f = +81.45 mm.
+nd = 1.7860, νd = 44.3. Ohara S-LAH51 as a spectral proxy. f = +81.45 mm.
 
 L1 accepts the wide axial beam. Its stronger object-side curvature gives it modest positive power. The ratio of its focal length to the complete lens is 1.94, within Sakamoto’s 1.8–2.1 range for limiting spherical aberration and preserving back focus.
 
@@ -52,9 +52,9 @@ L8 has the strongest positive power of the three rear singlets. The combined pow
 
 ## Glass Identification
 
-Page 1 refers to the d line when describing the positive glasses. The prescription gives an index and Abbe number for each element. Within each cemented pair the negative member has the lower Abbe number, giving it greater dispersion than its positive partner. Six catalog glasses provide estimates of dispersion. The factory glass names, melts and partial dispersions are undocumented.
+Page 1 refers to the d line when describing the positive glasses. The prescription gives an index and Abbe number for each element. Within each cemented pair the negative member has the lower Abbe number, giving it greater dispersion than its positive partner. Six catalog glasses provide estimates of dispersion for L2–L7. The factory glass names, melts and partial dispersions are undocumented.
 
-The damaged first digit in L2’s Abbe number reads 3. Sumita LASFN14 has the printed pair 1.8340/37.2. The reading is also consistent with Figure 2, where the paraxial g-line focus lies about 0.10 unit ahead of the d-line focus on the original scale. For L1, Ohara S-LAH51 has an index of 1.785896, 0.000104 below the printed value. L8 also lacks a close catalog match.
+The damaged first digit in L2’s Abbe number reads 3. Sumita LASFN14 has the printed pair 1.8340/37.2. The reading is also consistent with Figure 2, where the paraxial g-line focus lies about 0.10 unit ahead of the d-line focus on the original scale. For L1, Ohara S-LAH51 has an index of 1.785896, 0.000104 below the printed value and beyond its printed precision, and an Abbe number of 44.20. L1 keeps its printed index and Abbe number and borrows only the change of index with wavelength from S-LAH51, within the site’s spectral-proxy tolerance. L8, at 1.72/54, has no catalog glass within that tolerance.
 
 ## Focus Mechanism
 
@@ -72,7 +72,7 @@ Figure 2’s d-line spherical aberration changes sign across the pupil. At the 4
 
 ## Sources
 
-- Satoru Sakamoto, 大口径写真レンズ, Japanese examined patent gazette JP S42-5581 B, March 7, 1967. Prescription and claim, pp. 1–2. Optical section and aberration curves, p. 3.
+- Japan Patent Office. Satoru Sakamoto, 大口径写真レンズ (Large-aperture photographic lens), JP S42-5581 B, March 7, 1967. Pages 1–2 give the prescription, p. 2 the Seidel coefficients and claim, and p. 3 Figures 1–2.
 - Ponder & Best. _Olympus Automatic and Preset Lenses for Pen F, FT & FV_, dealer catalog sheet B-6, May 1968. Stock 18-9028 is the H.Zuiko Auto-S 42 mm f/1.2. The sheet draws its construction and gives its field, minimum focus and 49 mm screw-in filter. [Ponder & Best, sheet B-6](https://www.pacificrimcamera.com/rl/01029/01029.pdf#page=6)
 - Olympus Optical Co., Ltd. _Olympus Pen FT instruction manual_. Pages 7, 12–14 and 27 give the frame size, lens mount, helicoid, automatic diaphragm, construction and 35 cm minimum distance. The C-147 repair manual shows the helicoid and parts of this lens. [Olympus Pen FT instruction manual](https://35mm-compact.com/pdf/olympus-penft-en.pdf) · [Olympus C-147 repair manual, Fig. 1 and parts list](https://allphotolenses.com/public/files/pdfs/5f010731a9736b11679003e4dc757e65.pdf)
 - Pen FT with H.Zuiko Auto-S, showing the aperture markings. [Fotohandel Delfshaven, top view](https://fotohandeldelfshaven.b-cdn.net/wp-content/uploads/2025/04/67278.jpg)
