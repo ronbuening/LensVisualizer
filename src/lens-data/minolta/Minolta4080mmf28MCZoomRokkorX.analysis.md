@@ -1,110 +1,94 @@
+# MINOLTA MC ZOOM ROKKOR-X 40-80mm f/2.8
+
 ## Patent Reference and Design Identification
 
-**Patent:** US 4,231,636 A  
-**Title:** Variable field curvature lens system  
-**Filed:** July 19, 1978; priority September 20, 1975  
-**Granted:** November 4, 1980  
-**Inventor:** Haruo Abe  
-**Assignee:** Minolta Camera Co., Ltd.  
-**Example details:** Table 1, physical PDF9–10 / printed columns4–5. Uniform ×40 scaling of normalized radii and distances; neutral settings only.
+**Patent:** US 4,231,636, _Variable field curvature lens system_\
+**Inventors:** Haruo Abe\
+**Assignee:** Minolta Camera Co., Ltd.\
+**Filed:** July 19, 1978, claiming Japanese priority of September 20, 1975\
+**Published:** November 4, 1980\
+**Example details:** Table 1 and Figure 1, with the field-curvature subgroup in the central positions of Figures 2b and 3b.
 
-This is a private v2 scoped native release candidate pending parent acceptance: original1975 MC Zoom Rokkor-X40–80mm f/2.8 Gearbox, with MD corroborated to the same manufacturer-drawn geometry, one recipe only. It is a production-correlated powered prescription, not a measured exact factory numerical Rx. The nominal40–80 product title is retained; computed EFLs39.994627/75.213566mm are the actual native design values. No optical values were retuned toward80mm.
+Minolta introduced the MC Zoom Rokkor-X in 1975 and the MD version in November 1977. Its MC brochure shows twelve air-spaced elements. The cutaway has a large space behind the front three elements and a narrow space in front of the rear six. This identifies the tele setting of Embodiment 1. All twelve element shapes agree, including the bevels on L4 and L9. The patent and cutaway show no cemented interface, aspherical surface or designated ED element. [Minolta MC brochure, p. 30](https://vintagecameradigest.com/wp-content/uploads/2023/08/xk_xe-opt-2.pdf#page=32) · [Minolta cutaway](https://mikeeckman.com/wp-content/uploads/2023/11/Minolta40-80Zoom.jpg) · [MC and MD release history](https://mikeeckman.com/2024/08/minolta-md-zoom-rokkor-x-40-80mm-f-2-8/)
 
-Parent recovered the original factory optical/mechanical section in Minolta XK/XE-7/XE-5 brochure K75 597E-A1, physical32/printed30, labeled MC; XG-7 accessory brochure physical20/printed35 labels the identical section MD. MC specifies12/12,58°–30°,1m/.37m and55mmfilter; MD specifies12/12,57°–30°,1m/.37m. The original tele single-scale fit at10 resolved vertices is2.864px RMS over approximately531px, versus54.71px for the wide alternative. An identical drawing is not evidence of exact retail numerical glasses or motion. Parent holds original source binaries and overlays; this executor used its explicit visually verified Table1 transcription and provenance witness, not local PDF/image custody. The fifth index's repeatedN1 label does not merge glass rows: nd1.5714/V52.9 remains L5.
-
-The factory manual's infinity DOF near limits atf/2.8,5.6,22 are wide18.49/9.28/2.42m and tele65.17/32.62/8.35m. Regression H=a/N+b gives slopes51.558916822/182.296532107; with40mm wide anchor, tele75.213760418mm. This strongly corroborates the literal75.213565910mm as Minolta's computational long end, not a measured specimen or permission to correct the signed Rx. Headerf1–2 and product40–80 are nominal here. Regression/CoC context is preserved in OEM_DOF_CORROBORATION.json.
-
-Sources: [US4231636A](https://patents.google.com/patent/US4231636A/en), [original MC factory brochure](https://vintagecameradigest.com/wp-content/uploads/2023/08/xk_xe-opt-2.pdf), [MD factory brochure](https://cameramanuals.org/minolta_pdf/minolta_xg-7-accessories.pdf), [Minolta40–80 manual](https://www.pacificrimcamera.com/rl/00227/00227.pdf), [exact MD specimen review](https://mikeeckman.com/2024/08/minolta-md-zoom-rokkor-x-40-80mm-f-2-8/). Parent official PDF SHA2569cf277b87aa762be0aa8e50094fac0874148de5798fa7d2c07966a2839acfa15. Earlier direct downloads were blocked; they were not retried or bypassed. No original binary is claimed included.
+Only Embodiment 1 combines this construction with a constant f/2.8 aperture. Embodiment 2 has ten elements, an f/4.5 aperture and a 47°–24° field. Embodiment 3 is a fixed-focal-length f/8 triplet. The construction and group motion strongly identify Embodiment 1 with the production zoom. The cutaway does not establish the exact glasses or cam profile used in production. [Patent, Figures 1, 4 and 7 and Tables 1–3](https://patents.google.com/patent/US4231636A/en)
 
 ## Optical Architecture
 
-Twelve spherical air-spaced singlets in twelve physical groups, arranged as positive frontI(R1–6), negative variatorII(R7–12), positive compensator/relayIII(R13–24). No baffles, optical trims, added filters or aspheres. NeutralD18=.2642 andD22=.0312 remain exact before scaling. The inferred diaphragm splitsD12 without changing its sum. The signed source glass and every signed internal spacing are unchanged fromv1.
+The twelve air-spaced singlets form three moving assemblies for focusing. During zooming the positive front group I (L1–L3) stays fixed. The negative variator II (L4–L6) moves 20.952 mm toward the film from wide to tele. Group III (L7–L12) is a positive compensator and relay. It first moves toward the subject, then returns about 0.08 mm toward the film near the long end. Its position keeps the infinity image on the same film plane as the variator changes the focal length. [Patent, Figure 1 and Table 1](https://patents.google.com/patent/US4231636A/en)
+
+Table 1 gives the radii, axial spacings and glass coordinates at the two ends of the zoom. A uniform ×40 scale converts those lengths to millimetres and puts the nominal wide end at 40 mm. The two positions give effective focal lengths of 39.9946 and 75.2136 mm. The long end falls 4.79 mm short of the nominal 80 mm, yet the two paraxial images agree in position to 0.0038 mm. Changing any single radius or fixed spacing to obtain a 2× zoom ratio would shift the image by at least about 1 mm. The printed prescription therefore stands. [Patent, Table 1](https://patents.google.com/patent/US4231636A/en)
 
 ## Element-by-Element Analysis
 
-These standalone thick-singlet EFLs are derived d-line properties, not measured retail quantities.
+Focal lengths below are calculated for each thick element in air. The named glasses are catalog equivalents of the printed index and Abbe number.
 
-| Element | nd | Vd | EFL mm |
-|---|---:|---:|---:|
-| L1 | 1.8052 | 25.4 | -201.144832 |
-| L2 | 1.5168 | 64.0 | 150.300940 |
-| L3 | 1.5168 | 64.0 | 124.839350 |
-| L4 | 1.6783 | 49.1 | -55.408480 |
-| L5 | 1.5714 | 52.9 | -35.390369 |
-| L6 | 1.8052 | 25.4 | 51.035359 |
-| L7 | 1.6935 | 51.7 | 48.288230 |
-| L8 | 1.6587 | 57.1 | 50.646696 |
-| L9 | 1.6889 | 31.1 | -25.188436 |
-| L10 | 1.6583 | 53.4 | 61.966775 |
-| L11 | 1.7569 | 29.7 | -62.768700 |
-| L12 | 1.6910 | 54.8 | 46.241938 |
+### L1 — Negative meniscus
 
-## Glass Analysis
+nd = 1.8052, νd = 25.4. Schott SF6 equivalent. f = −201.14 mm. The weak negative front element spreads the incoming beam before the two positive crowns in group I.
 
-Only signed nd/Vd coordinates are used. No foundry, melt, modern glass equivalent or measured spectral identity is asserted. Tests here use the authored helium-d indices; no broadband/photopic or APO performance is qualified. Glass/media assignment remains twelve alternating glass/air pairs, with no cemented interfaces.
+### L2 — Biconvex positive
 
-## Focus and Zoom Mechanism
+nd = 1.5168, νd = 64.0. Hikari J-BK7 equivalent. f = +150.30 mm. L2 supplies positive power between the front and rear menisci of group I.
 
-Only the two signed neutral infinity endpoints are authored. D6=.0307/.5545 andD12=.7141/.0712 are absolute source vertex distances, not travel. Zoom movesII imageward20.952mm andIII objectward4.764mm withI fixed. Powered tracks96.612/91.848mm reproduce Gaussian image stations136.511581597/136.507810449mm. Nod24 is printed. HeaderBF1.0–1.1 is retained as nominal40–44mm; actual derived Gaussian BFL39.899581597/44.659810449mm remains distinct.
+### L3 — Positive meniscus
 
-The fixed film plane is the unchangedv1 compromisez136.509696023mm. Active derived final gaps39.897696023/44.661696023mm leave Gaussian residuals±1.885574µm. No per-field, per-aperture or hidden sensor refocus. No radius, index or source spacing correction. The source's±.02VFC states and retail .37m close-up/1m normal MFD are not modeled. Duplicate infinity focus rows and closeFocusM1e10 are a schema sentinel, not a finite range. Zoomstep1 exposes two anchors; arbitrary API/interpolated intermediate inputs are unqualified. No factory cam or macro movement is invented.
+nd = 1.5168, νd = 64.0. Hikari J-BK7 equivalent. f = +124.84 mm. It shares L2’s glass coordinates. Its shorter front radius gives it the greater positive power of the two and directs the beam into the variator.
 
-## Aperture and Semi-Diameter Inference
+### L4 — Negative meniscus
 
-Factory marks in d12 and aperture assembly mounting at the front of the rear block support a rear-group-referenced iris hypothesis, but provide no calibrated plane or diameter. V2 retains thev1 estimate1mm beforeR13, attached toIII. D12 remains literal. ParaxialF/2.8 control infers stop radii10.690295/11.296129mm; this is not a measured production iris schedule. Real axial rim-ray NA corresponds tof/2.806285/f/2.828469. f/22 control is added from the factory manual; it is a stop-down control, not a new source state.
+nd = 1.6783, νd = 49.1. Glass unidentified. f = −55.41 mm. At the entrance to group II, the strongly curved rear face gives this meniscus its negative power.
 
-V1's rims cut the wide chief atR7(height14.5606 versus14mm cap), so shrinking the iris alone cannot recover the edge. V2 uses the smallest0.1mm paired radii retainingv1 and covering the tested axialf/2.8 and dense full-framef/8 envelopes with at least0.05mm sampling margin. Clear radii are estimates, not measured mechanical bores. No image-brightness fit, arbitrary cap optimizer, baffle/cutout workaround or gap-sag override was used. Front26.3mm remains below the nominal55mm filter-thread radius27.5mm, which is plausibility evidence only, not a measured clear opening.
+### L5 — Biconcave negative
 
-| Glass pair | V1 radius mm | V2 radius mm | Maximum tested radius mm | Margin mm |
-|---|---:|---:|---:|---:|
-| L1 | 26.0 | 26.3 | 26.226724 | 0.073276 |
-| L2 | 26.0 | 26.0 | 24.742926 | 1.257074 |
-| L3 | 23.0 | 23.0 | 20.939053 | 2.060947 |
-| L4 | 14.0 | 17.0 | 16.918906 | 0.081094 |
-| L5 | 14.0 | 14.2 | 14.059373 | 0.140627 |
-| L6 | 15.0 | 15.0 | 13.140878 | 1.859122 |
-| L7 | 13.5 | 13.5 | 11.688078 | 1.811922 |
-| L8 | 13.5 | 13.5 | 11.277602 | 2.222398 |
-| L9 | 12.0 | 12.0 | 10.761167 | 1.238833 |
-| L10 | 13.0 | 13.0 | 12.573538 | 0.426462 |
-| L11 | 12.0 | 13.6 | 13.512382 | 0.087618 |
-| L12 | 14.0 | 15.4 | 15.264211 | 0.135789 |
+nd = 1.5714, νd = 52.9. Ohara S-BAL3 equivalent. f = −35.39 mm. Both faces contribute negative power. L5 is the strongest negative element in the variator.
 
-Default native geometry passes without override or hidden cap reduction. Independent sphere-sag checks include every singlet edge and every co-radial pair of distinct glass bodies at both anchors. Minimum edge thickness0.314286mm and minimum glass-pair separation0.096mm remain positive. Native compiled caps equal authored caps. Cap margins cover numerical sampling, not manufacturing tolerances or a proof over all continuous parameters.
+### L6 — Biconvex positive
 
-## Field, Pupil and Performance Scope
+nd = 1.8052, νd = 25.4. Schott SF6 equivalent. f = +51.04 mm. Most of its positive power comes from the front face. It offsets part of the negative power of L4 and L5 before the wide, variable air space.
 
-The format remains24×36mm; there is no cropped substitute. Actual21.633308mm corner radius requires half-angles30.459062°wide/15.781556°tele in this fixed-plane model. These ordinary calculated frame-corner tests extend beyond the factory's nominal MC58°/30° and MD57°/30° full angles, and beyond patent59°/29.5°. They are not an OEM-verified extra angular field. At the source tele14.75°half angle chief radius20.139014mm has+1.702% distortion; atfactory15°half it is20.502663mm with+1.733%. Source wide29.5°half gives20.975455mm with−7.303%. Do not silently replace one angle convention with another.
+### L7 — Biconvex positive
 
-Native pupil aiming/tracing and independent exact-sphere Snell propagation agree. No successes are accepted if the independent path fails. Full-framef/8 coverage samples33 signed radial fields per endpoint,576 uniform stop-area samples plus256 rim probes per field: all pass. The high-resolution report uses4096 weighted samples plus128 zero-weight rim probes at each reported field/aperture. It also testsf/22. This is numerical pupil support, not calibrated relative illumination: pupil Jacobian, field obliquity, coating/transmission, actual barrel and mechanical bores remain unmeasured.
+nd = 1.6935, νd = 51.7. Glass unidentified. f = +48.29 mm. The first element of group III sits immediately behind the diaphragm. Its front face supplies most of its convergence and has the tightest clearance for the axial f/2.8 beam.
 
-| State | Field | f-number | Retained stop area | Rim probes passed | Fixed-plane D80 µm |
-|---|---|---:|---:|---:|---:|
-| Wide | Axis | 2.8 | 100.000% | 128/128 | 58.213 |
-| Wide | Published edge | 2.8 | 43.408% | 12/128 | 114.615 |
-| Wide | Frame corner | 2.8 | 35.400% | 8/128 | 167.274 |
-| Wide | Axis | 5.6 | 100.000% | 128/128 | 18.752 |
-| Wide | Published edge | 5.6 | 92.896% | 78/128 | 44.992 |
-| Wide | Frame corner | 5.6 | 81.738% | 60/128 | 86.226 |
-| Wide | Axis | 8 | 100.000% | 128/128 | 6.862 |
-| Wide | Published edge | 8 | 100.000% | 128/128 | 25.521 |
-| Wide | Frame corner | 8 | 100.000% | 128/128 | 67.369 |
-| Tele | Axis | 2.8 | 100.000% | 128/128 | 35.410 |
-| Tele | Published edge | 2.8 | 58.569% | 20/128 | 147.034 |
-| Tele | Frame corner | 2.8 | 45.312% | 12/128 | 260.382 |
-| Tele | Axis | 5.6 | 100.000% | 128/128 | 10.975 |
-| Tele | Published edge | 5.6 | 100.000% | 128/128 | 61.503 |
-| Tele | Frame corner | 5.6 | 95.190% | 92/128 | 171.903 |
-| Tele | Axis | 8 | 100.000% | 128/128 | 4.506 |
-| Tele | Published edge | 8 | 100.000% | 128/128 | 40.500 |
-| Tele | Frame corner | 8 | 100.000% | 128/128 | 127.329 |
+### L8 — Positive meniscus
 
-The published tele edge and the factory-nominal15°half-field both clear atf/5.6; its computed full-frame corner has about95% stop-area support and some rim loss. Wide clears atf/8. Both endpoints' full-framef/8 rim tests pass. This follows the qualitative direction of [Furutsu's retail MD series](https://photoofthelife.blogspot.com/2025/06/minolta-md-zoom-rokkor-x-40-80mm-f28.html): wide falloff clears byf/8, mildertele byf/5.6. The one-metre half-moon bokeh photograph is not an infinity pupil measurement. [Lensrentals MC bench/teardown](https://www.lensrentals.com/blog/2017/09/the-minolta-40-80mm-f2-8-gearbox-zoom-the-clockwork-lens/) has an improvised-mount confound. Neither observation calibrates these percentages or establishes exact clear apertures.
+nd = 1.6587, νd = 57.1. Glass unidentified. f = +50.65 mm. Its strongly curved front face adds to the positive power of L7. Together the two precede the strongest negative element in the lens.
 
-Material integration notes: wide-open pupil loss remains; telef/5.6 frame corner is partially clipped; fixed-plane frame-corner blur is larger than at the source angles, particularly tele. D80/conditional geometric MTF do not establish factory sharpness. BENCH reports sagittal/tangential geometric Fourier MTF10/20/40lp/mm from retained d-line rays, excluding diffraction and broadband effects. No focus shift was applied to improve the numbers. These are disclosed model limitations, not hidden by field trim or a performance claim.
+### L9 — Biconcave negative
 
-## Validation and Integration Notes
+nd = 1.6889, νd = 31.1. Hoya FD8 equivalent. f = −25.19 mm. Its steep rear face diverges the beam across the 10.568 mm air space leading to subgroup IIIa.
 
-Current testable checkout7234135d4c70499e81895cec3b788e4f327fa7af and its controlling spec were used; earlier1f3dd9d was unavailable. Actual BuilderEditor.importJson, LensBuilderPage.validateDraft, buildLens, exportJson/exportDataTs and autosave restore paths pass in the native harness. Standard catalog TypeScript import typechecks virtually without writing the repository. Direct traces use the same native aim/trace entry points as analyses. Four maintained suites passed223tests. No per-lens repository test, engine default or catalog change.
+### L10 — Biconvex positive
 
-Desktop/mobile visual browser checks remain deferred to integration and are not claimed passed; under the user's explicit instruction they do not automatically block this otherwise scoped candidate. The file stays hidden/private pending parent acceptance. Install only this singlev2 recipe, not the heldv1 andv2 together. V1 bytes and its private Library archive remain unchanged. No public release, push, PR, website upload or direct shipment to Ron occurred. Parent owns original-source/overlay merge and final acceptance.
+nd = 1.6583, νd = 53.4. Glass unidentified. f = +61.97 mm. This is the positive member of IIIa. Its 0.096 mm air gap to L11 stays fixed when the patent shifts the pair to adjust field curvature.
+
+### L11 — Negative meniscus
+
+nd = 1.7569, νd = 29.7. Glass unidentified. f = −62.77 mm. Its negative power nearly balances the positive power of L10. The two elements move together between L9 and L12 in the patent’s field-curvature examples.
+
+### L12 — Biconvex positive
+
+nd = 1.6910, νd = 54.8. Sumita K-LaK9 equivalent. f = +46.24 mm. Its front face converges the beam from IIIa toward the film. It remains fixed within the relay when IIIa moves.
+
+## Glass Identification
+
+Table 1 lists ten distinct index and Abbe-number pairs across the twelve elements. It names neither the reference wavelength nor the glasses. The pairs are consistent with helium d-line catalog values. L1 and L6 share the same dense flint, used at opposite powers. L2 and L3 share a lower-dispersion crown. Seven elements have catalog equivalents within 0.00005 in nd and 0.12 in νd. The other five retain their printed coordinates. The patent gives no partial-dispersion figures or supplier identities. [Patent, Table 1](https://patents.google.com/patent/US4231636A/en)
+
+## Focus Mechanism
+
+The side dial focuses the production lens. Minolta’s mechanical patent shows the three groups translating together for ordinary focus, with their relative positions held at the selected focal length. Its separate zoom lever moves groups II and III relative to I. Minolta specifies 1 m in normal use and 0.37 m in close-up mode. The MD manual gives a maximum reproduction ratio of 1:6. Table 1 gives only infinity spacings, so the optical model stops at infinity. It supplies no finite magnification. [Minolta mechanical patent, Figures 1–3](https://patents.google.com/patent/US3930720A/en) · [Minolta MC brochure, p. 30](https://vintagecameradigest.com/wp-content/uploads/2023/08/xk_xe-opt-2.pdf#page=32) · [Minolta owner’s manual, pp. 5–7 and 11](https://www.pacificrimcamera.com/rl/00227/00227.pdf#page=13)
+
+For the seven intermediate zoom positions, the separation of groups I and II increases in steps. At each step the distance from surface 12 to the iris is calculated to bring the paraxial image to the mean of the paraxial image positions calculated from the two printed settings. The film plane lies 136.5097 mm behind the first surface. The largest departure between adjacent settings is about 0.013 mm. The patent’s separate field-curvature examples move IIIa by ±0.8 mm, opening one adjoining air space as the other closes. The zoom here uses the neutral values throughout. [Patent, Table 1 and Figures 2–3](https://patents.google.com/patent/US4231636A/en)
+
+## Aperture and Field Coverage
+
+The iris travels with the rear group, consistent with the diaphragm assembly removed from that group in the MC lens. Its position 1 mm before surface 13 is estimated. At f/2.8 the calculated iris radius is 10.69 mm at wide and 11.30 mm at tele. The patent gives no clear radii. Figure 1 supplies the rim estimates, except that L7 needs 11.75 mm to pass the full axial beam. [MC lens disassembly](https://www.lensrentals.com/blog/2017/09/the-minolta-40-80mm-f2-8-gearbox-zoom-the-clockwork-lens/)
+
+The patent quotes full fields of 59° and 29.5°. Minolta’s MC brochure gives 58° and 30°. Chief rays reach the 21.63 mm corner of a 36 × 24 mm frame at half-angles of 30.46° and 15.78°. The axial pupil is clear at f/2.8 throughout the zoom. At the corner, mechanical vignetting leaves 23.2% of the pupil at wide and 40.9% at tele. [Patent, Table 1](https://patents.google.com/patent/US4231636A/en) · [Minolta MC brochure, p. 30](https://vintagecameradigest.com/wp-content/uploads/2023/08/xk_xe-opt-2.pdf#page=32)
+
+## Sources
+
+- Haruo Abe, _Variable field curvature lens system_, US 4,231,636. Table 1 gives the optical prescription and Figures 1–3 show the first embodiment. [Patent](https://patents.google.com/patent/US4231636A/en)
+- Minolta, _The Minolta XK, XE-7 and XE-5_, p. 30, and the XG-7 accessories brochure, p. 35. The brochures illustrate the MC and MD versions. [MC catalog](https://vintagecameradigest.com/wp-content/uploads/2023/08/xk_xe-opt-2.pdf#page=32) · [MD catalog](https://cameramanuals.org/minolta_pdf/minolta_xg-7-accessories.pdf)
+- Minolta, _40–80mm f/2.8 MD Zoom Rokkor/Rokkor-X Owner’s Manual_, p. 11. The specifications list the three components, focusing range, magnification and marked apertures. [Owner’s manual](https://www.pacificrimcamera.com/rl/00227/00227.pdf#page=13)
