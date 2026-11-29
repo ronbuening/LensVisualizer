@@ -49,7 +49,7 @@ interface UseRayTracingResult {
   chromaticRays: ChromaticRaySegment[];
   chromaticRayFanSpread: ChromaticRayFanSpread | null;
   chromaticRayFanSpreads: ChromaticRayFanSpreadByAxis;
-  /** First ray-trace error across all three sub-hooks, or null if all succeeded. */
+  /** First error from a traced fan, or null. */
   rayError: unknown;
 }
 
@@ -77,14 +77,20 @@ export default function useRayTracing({
   chromV,
   lensKey,
 }: UseRayTracingParams): UseRayTracingResult {
-  /* focusK = convergence curvature at the entrance pupil for "tracks focus"
-   * ray mode; 0 when rays arrive from infinity. */
+  /* Moved fans launch from camera-space scene directions. Only centered fans
+   * use the conjugate correction to set their entrance slopes. */
+  const needsFocusK =
+    rayTracksF &&
+    !perspectiveTraceContext?.pose.active &&
+    (showOnAxis || showOffAxis !== "off") &&
+    (!showChromatic || chromR || chromG || chromB || chromV);
   const focusK = useMemo(
-    () => (L && rayTracksF ? conjugateK(focusT, zoomT, L, aberrationT) : 0),
-    [focusT, zoomT, aberrationT, rayTracksF, L],
+    () => (L && needsFocusK ? conjugateK(focusT, zoomT, L, aberrationT) : 0),
+    [focusT, zoomT, aberrationT, needsFocusK, L],
   );
 
   const { segments: rays, error: onAxisError } = useOnAxisRays({
+    enabled: showOnAxis && !showChromatic,
     L,
     zPos,
     IMG_MM,
@@ -119,7 +125,7 @@ export default function useRayTracing({
     rayDensity,
     rayTracksF,
     focusK,
-    showOffAxis,
+    showOffAxis: showChromatic ? "off" : showOffAxis,
     lensKey,
   });
 
