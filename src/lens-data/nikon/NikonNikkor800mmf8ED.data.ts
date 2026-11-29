@@ -32,7 +32,7 @@ const LENS_DATA = {
     focalLengthMm: { marketing: 800, design: 800.27 },
     fNumber: { marketing: 8, design: 8 },
     closeFocusM: { marketing: 20 },
-    specs: ["5 ELEMENTS / 4 GROUPS", "ALL SPHERICAL", "1 ED ELEMENT", "DESIGN f = 800.27 mm"],
+    specs: ["5 ELEMENTS / 4 GROUPS", "ALL SPHERICAL", "1 ED ELEMENT"],
   },
   elements: [
     {
@@ -121,7 +121,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 1e15,
     description:
-      "The patent gives the spacings at infinity only. The AU-1 moves the entire head to focus as close as 20 m.",
+      "The patent gives only the infinity spacings. The AU-1 moves the whole head to focus as close as 20 m from the film plane.",
   },
   aperture: {
     nominalFNumber: 8,
