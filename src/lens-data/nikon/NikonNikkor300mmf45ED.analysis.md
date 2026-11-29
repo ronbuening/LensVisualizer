@@ -5,11 +5,11 @@
 **Patent:** JP S54-16853 B2, _Achromatic Objective Lens_ (色消対物レンズ)\
 **Inventors:** Yoshiyuki Shimizu\
 **Assignee:** Nippon Kogaku K.K.\
-**Filed:** October 14, 1974, as Japanese application 49-117052\
+**Filed:** October 14, 1974, as Japanese application S49-117052\
 **Published:** April 15, 1976 (JP S51-43917 A) and June 26, 1979 (examined publication JP S54-16853 B2)\
 **Example details:** Claim 1 on p. 83 and the description on p. 84 give the same prescription. Figure 1 shows the four optical components.
 
-Nikon dates the 300 mm f/4.5 ED to 1975 in Tale 98, a history of the Ai Nikkor 24 mm f/2 that names four contemporary ED telephotos. The K (non-AI) and 1977 AI versions of the 300 mm share six elements in four groups, multilayer coatings, a 72 mm filter thread and the Nikon F bayonet. The AI version added automatic aperture indexing. The IF-ED successor arrived in August 1978 with a different seven-element, six-group design. Vink lists the non-IF AI version through January 1979. [Nikon, Tale 98](https://imaging.nikon.com/imaging/information/story/0098/index.html) · [Nikon lens catalog, section III, sheet 7](https://www.pacificrimcamera.com/rl/01037/01037.pdf) · [Vink's 300 mm specifications](https://johnmeister.com/tech/NIKON/www.photosynthesis.co.nz/nikon/lenses.html)
+Nikon dates the 300 mm f/4.5 ED to 1975 in Tale 98, a history of the Ai Nikkor 24 mm f/2 that names four contemporary ED telephotos. The K (non-AI) and 1977 AI versions of the 300 mm share six elements in four groups, multilayer coatings, a 72 mm filter thread and the Nikon F bayonet. The AI version added automatic aperture indexing. The IF-ED successor arrived in August 1978 with a different seven-element, six-group design. Cavina and Vink date the start of non-IF production to March 1977, and Vink lists the non-IF AI version through January 1979. [Nikon, Tale 98](https://imaging.nikon.com/imaging/information/story/0098/index.html) · [Nikon lens catalog, section III, sheet 7](https://www.pacificrimcamera.com/rl/01037/01037.pdf) · [Vink's 300 mm specifications](https://johnmeister.com/tech/NIKON/www.photosynthesis.co.nz/nikon/lenses.html) · [Cavina's history of the ED lenses](https://www.nocsensei.com/camera/tecnica/marco-cavina/marcocavina/origine-del-vetro-nikon-ed-seconda-parte/)
 
 Nikon's dimensioned section identifies Shimizu's 1974 Japanese design. His earlier US Example I has cemented surfaces at the same two interfaces. The principal planes, back focus and radius of the first cemented interface distinguish the Japanese example. Approximate values in the drawing column are measurements of the glass outlines. [Nikon sales manual and optical drawing](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/preAI70/300mmf45ed.htm) · [Japanese prescription facsimile](https://www.nocsensei.com/camera/tecnica/marco-cavina/marcocavina/origine-del-vetro-nikon-ed-seconda-parte/) · [US Example I](https://patents.google.com/patent/US3774991A/en)
 
@@ -37,7 +37,7 @@ Figure 1 labels the four air-spaced components L1 through L4. The suffixes a and
 
 ### L1 — Biconvex positive
 
-Element 1 has nd = 1.50032, νd = 81.9 and f = +138.35 mm. This unmatched glass is one of the two likely ED elements. L1 supplies positive power where the axial beam is widest.
+Element 1 has nd = 1.50032, νd = 81.9 and f = +138.35 mm. Its unmatched glass is inferred to be Nikon ED, making L1 one of two ED elements. L1 supplies positive power where the axial beam is widest.
 
 ### L2 — Front cemented doublet
 
@@ -46,7 +46,7 @@ Element 1 has nd = 1.50032, νd = 81.9 and f = +138.35 mm. This unmatched glass 
 
 ### L3 — Positive meniscus
 
-Element 4 has nd = 1.50032, νd = 81.9 and f = +220.15 mm. It has the same unmatched glass coordinates as L1 and is the other likely ED element. It converges the beam as it enters the long air space.
+Element 4 has nd = 1.50032, νd = 81.9 and f = +220.15 mm. It has the same unmatched glass as L1, also inferred to be Nikon ED. It converges the beam as it enters the long air space.
 
 ### L4 — Rear cemented doublet
 
