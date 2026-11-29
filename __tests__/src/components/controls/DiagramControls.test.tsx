@@ -78,7 +78,9 @@ function renderControls(
         apertureExpanded={options.apertureExpanded ?? false}
         onApertureExpandedChange={vi.fn()}
         onSliderPointerUp={callbacks.onSliderPointerUp}
-        showSliders={true}
+        beginInteraction={vi.fn()}
+        endInteraction={vi.fn()}
+        onChangeActivity={vi.fn()}
         onOpenGroupMovement={callbacks.onOpenGroupMovement}
         patentPositions={options.patentPositions}
         onPatentStationChange={callbacks.onPatentStationChange}

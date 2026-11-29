@@ -51,9 +51,7 @@ function renderHeader(overrides: Partial<ComponentProps<typeof DiagramHeader>> =
     t: themes.dark,
     compact: false,
     isWide: true,
-    focusT: 0,
-    zoomT: 0,
-    fNumber: 2,
+    compactReadouts: { focusT: 0, zoomT: 0, fNumber: 2 },
     showOnAxis: true,
     showOffAxis: "off",
     rayDensity: "normal",
@@ -161,7 +159,7 @@ describe("DiagramHeader", () => {
     expect(link.getAttribute("target")).toBe("_blank");
   });
   it("preserves the same aperture precision as the sliders", () => {
-    renderHeader({ compact: true, fNumber: 9.18 });
+    renderHeader({ compact: true, compactReadouts: { focusT: 0, zoomT: 0, fNumber: 9.18 } });
     expect(screen.getByText("f/9.18")).toBeTruthy();
     expect(screen.queryByText("f/9.2")).toBeNull();
   });

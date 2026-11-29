@@ -6,8 +6,10 @@
  */
 
 import { useMemo } from "react";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
+import { AnalysisPending } from "./analysisUi.js";
 import { eflAtZoomClamped as eflAtZoom, formatDist } from "../../../optics/optics.js";
-import { computeFocusBreathingSeries, createAnalysisRequest } from "../../../optics/analysis.js";
+import { createAnalysisRequest } from "../../../optics/analysis.js";
 import type { BreathingSample } from "../../../optics/analysis.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { RuntimeLens } from "../../../types/optics.js";
@@ -211,18 +213,28 @@ function FocusBreathingChart({
 }
 
 export default function FocusBreathingTab({ L, t, focusT, zoomT, dynamicEFL }: FocusBreathingTabProps) {
-  const preparedState = usePreparedAnalysisState({ L, focusT, zoomT, aberrationT: 0 });
+  const sharedRequest = useTabAnalysisRequest();
+  const preparedState = usePreparedAnalysisState({
+    L,
+    focusT,
+    zoomT,
+    aberrationT: 0,
+    preparedState: sharedRequest?.preparedGeometry,
+  });
+
   const request = useMemo(
     () =>
+      sharedRequest ??
       createAnalysisRequest({
         preparedState,
         dynamicEFL: L.EFL,
         currentEPSD: L.EP.epSD,
         currentPhysStopSD: L.stopPhysSD,
       }),
-    [preparedState, L],
+    [sharedRequest, preparedState, L],
   );
-  const samples = useMemo(() => computeFocusBreathingSeries(request), [request]);
+  const { data: samples } = useAnalysisJob("computeFocusBreathingSeries", request);
+  if (!samples) return <AnalysisPending t={t} />;
   const infinityEFL = L.isZoom ? eflAtZoom(zoomT, L) : L.EFL;
   const currentBreathingPercent = Math.abs(infinityEFL) > 1e-9 ? (100 * (dynamicEFL - infinityEFL)) / infinityEFL : 0;
   const closeSample = samples[samples.length - 1];

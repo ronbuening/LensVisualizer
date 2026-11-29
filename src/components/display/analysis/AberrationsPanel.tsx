@@ -6,8 +6,9 @@
  * and astigmatism sections, each on its own scale.
  */
 
-import { useEffect, useMemo, useState } from "react";
-import { createAnalysisComputationContext } from "../../../optics/analysis.js";
+import { useEffect, useState } from "react";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
+import { AnalysisPending } from "./analysisUi.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
@@ -62,13 +63,10 @@ export default function AberrationsPanel({
     preparedState,
     analysisContext,
   });
-  const perspectiveRequest = analysisContext?.request;
-  const perspectiveFieldResult = useMemo(
-    () =>
-      perspectiveRequest?.pose?.active
-        ? createAnalysisComputationContext(perspectiveRequest).computePerspectiveFieldAberrations()
-        : null,
-    [perspectiveRequest],
+  const perspectiveRequest = useTabAnalysisRequest(analysisContext);
+  const { data: perspectiveFieldResult } = useAnalysisJob(
+    "computePerspectiveFieldAberrations",
+    perspectiveRequest?.pose?.active ? perspectiveRequest : undefined,
   );
 
   const [saChartExpanded, setSaChartExpanded] = useState(expanded);
@@ -102,21 +100,27 @@ export default function AberrationsPanel({
             </span>
           </div>
         ) : null}
-        <SphericalAberrationSection
-          result={saResult}
-          profile={saProfile}
-          blurCharacter={saBlurCharacter}
-          expanded={saChartExpanded}
-          onToggle={() => {
-            const next = !saChartExpanded;
-            setSaChartExpanded(next);
-            onExpandedChange?.(next);
-          }}
-          theme={t}
-        />
+        {saResult === undefined || saProfile === undefined || saBlurCharacter === undefined ? (
+          <AnalysisPending t={t} />
+        ) : (
+          <SphericalAberrationSection
+            result={saResult}
+            profile={saProfile}
+            blurCharacter={saBlurCharacter}
+            expanded={saChartExpanded}
+            onToggle={() => {
+              const next = !saChartExpanded;
+              setSaChartExpanded(next);
+              onExpandedChange?.(next);
+            }}
+            theme={t}
+          />
+        )}
 
         {perspectiveRequest?.pose?.active ? (
-          perspectiveFieldResult ? (
+          perspectiveFieldResult === undefined ? (
+            <AnalysisPending t={t} />
+          ) : perspectiveFieldResult ? (
             <PerspectiveFieldCurves result={perspectiveFieldResult} t={t} />
           ) : (
             <div style={{ color: t.muted, fontSize: 10 }}>Movement-aware field analysis is unavailable.</div>
@@ -196,7 +200,7 @@ function CenteredFieldSections({
   astigmatismExpanded,
   onAstigmatismToggle,
 }: CenteredFieldSectionsProps) {
-  const { fieldCurvatureResult, chromaticFieldCurvatureResult } = useFieldCurvatureData({
+  const bundle = useFieldCurvatureData({
     L,
     zPos,
     focusT,
@@ -208,7 +212,8 @@ function CenteredFieldSections({
     preparedState,
     analysisContext,
   });
-  const result = chromaticFieldCurvatureResult ?? fieldCurvatureResult;
+  if (!bundle) return <AnalysisPending t={t} />;
+  const result = bundle.chromaticFieldCurvature ?? bundle.fieldCurvature;
   return (
     <>
       <FieldCurvatureSection
