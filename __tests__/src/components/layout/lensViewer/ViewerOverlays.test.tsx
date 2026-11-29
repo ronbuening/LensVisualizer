@@ -1,10 +1,19 @@
 // @vitest-environment jsdom
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import type { ReactNode } from "react";
+import type { FunctionComponent, MemoExoticComponent, NamedExoticComponent, ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import ViewerOverlays from "../../../../../src/components/layout/lensViewer/ViewerOverlays.js";
 import themes from "../../../../../src/utils/theme/themes.js";
+
+import { MemoryRouter } from "react-router";
+import LensViewer from "../../../../../src/components/layout/LensViewer.js";
+import ViewerChrome from "../../../../../src/components/layout/lensViewer/ViewerChrome.js";
+import ViewerContent from "../../../../../src/components/layout/lensViewer/ViewerContent.js";
+import BreadcrumbBar from "../../../../../src/components/layout/BreadcrumbBar.js";
+import TopBar from "../../../../../src/components/layout/TopBar.js";
+import LensDiagramPanel from "../../../../../src/components/layout/LensDiagramPanel.js";
+import { installMatchMediaMock } from "../../../../testUtils.js";
 
 vi.mock("../../../../../src/components/display/AboutFooter.js", () => ({
   default: ({ onOpenAboutSite }: { onOpenAboutSite: () => void }) => (
@@ -97,5 +106,44 @@ describe("ViewerOverlays", () => {
     fireEvent.click(screen.getAllByTestId("primer-toggle")[1]);
     expect(overlayProps.onTogglePrimerLevel).toHaveBeenCalledTimes(1);
     expect(overlayProps.onToggleAberrationsLevel).toHaveBeenCalledTimes(1);
+  });
+});
+
+/* Count calls inside the real memo boundaries, including renders caused by a context subscription. */
+function spyOnRender<P>(component: NamedExoticComponent<P>) {
+  return vi.spyOn(component as MemoExoticComponent<FunctionComponent<P>>, "type");
+}
+
+describe("LensViewer slider rendering", () => {
+  it.each([false, true])("keeps a slider tick inside the affected panel and controls (comparing=%s)", (comparing) => {
+    installMatchMediaMock(true);
+    const chrome = spyOnRender(ViewerChrome);
+    const top = spyOnRender(TopBar);
+    const breadcrumb = spyOnRender(BreadcrumbBar);
+    const overlays = spyOnRender(ViewerOverlays);
+    const content = spyOnRender(ViewerContent);
+    const panel = spyOnRender(LensDiagramPanel);
+    try {
+      render(
+        <MemoryRouter initialEntries={["/?holiday=christmas"]}>
+          <LensViewer
+            initialLensKey={comparing ? "sony-fe-24-70mm-f28-gm-ii" : "apo-lanthar-50f2"}
+            initialLensKeyB={comparing ? "apo-lanthar-50f2" : undefined}
+          />
+        </MemoryRouter>,
+      );
+      const slider = screen.getByRole("slider", { name: comparing ? "ZOOM" : "FOCUS" });
+      fireEvent.pointerDown(slider);
+      for (const spy of [chrome, top, breadcrumb, overlays, content, panel]) {
+        expect(spy.mock.calls.length).toBeGreaterThan(0);
+        spy.mockClear();
+      }
+      fireEvent.change(slider, { target: { value: "0.4" } });
+      expect(new Set(panel.mock.calls.map(([props]) => props.panelId))).toEqual(new Set([comparing ? "a" : "main"]));
+      expect((slider as HTMLInputElement).value).toBe("0.4");
+      for (const spy of [chrome, top, breadcrumb, overlays, content]) expect(spy).not.toHaveBeenCalled();
+    } finally {
+      vi.restoreAllMocks();
+    }
   });
 });

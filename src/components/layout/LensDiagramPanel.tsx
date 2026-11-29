@@ -18,7 +18,7 @@
  * wires sub-components.
  */
 
-import { useState, useEffect, useMemo, useRef, useCallback, type RefObject, type ComponentProps } from "react";
+import { memo, useState, useEffect, useMemo, useRef, useCallback, type RefObject, type ComponentProps } from "react";
 import useLensComputation from "../hooks/useLensComputation.js";
 import useViewBoxZoom from "../hooks/useViewBoxZoom.js";
 import useRayTracing from "../hooks/useRayTracing.js";
@@ -29,7 +29,7 @@ import useFlashOverlay from "../hooks/useFlashOverlay.js";
 import useSideLayoutDetection from "../hooks/useSideLayoutDetection.js";
 import DiagramHeader from "../controls/DiagramHeader.js";
 import PanelErrorBoundary from "../errors/PanelErrorBoundary.js";
-import { useLensCtx, useLensDispatch, usePanelCtx } from "../../utils/state/LensContext.js";
+import { useLensCtx, useLensDispatch, usePanelCtx, useSliderCtx } from "../../utils/state/LensContext.js";
 import useMediaQuery from "../../utils/useMediaQuery.js";
 import { resolveDarkPreference } from "../../utils/theme/themePreferences.js";
 import { SET_SELECTED_ELEMENT } from "../../utils/state/lensReducer.js";
@@ -81,7 +81,7 @@ interface LensDiagramPanelProps {
   telemetryId?: string;
 }
 
-export default function LensDiagramPanel({
+function LensDiagramPanel({
   lensKey,
   teleconverterKey = null,
   runtimeLens,
@@ -113,7 +113,8 @@ export default function LensDiagramPanel({
   /* ── Read shared state from context ── */
   const { state, theme: t, isWide } = useLensCtx();
   const dispatch = useLensDispatch();
-  const { rays: raysState, display, sliders, lens } = state;
+  const { rays: raysState, display, lens } = state;
+  const sliders = useSliderCtx(state);
   const panels = usePanelCtx();
   const {
     showOnAxis,
@@ -626,3 +627,5 @@ export default function LensDiagramPanel({
     </PanelErrorBoundary>
   );
 }
+
+export default memo(LensDiagramPanel);

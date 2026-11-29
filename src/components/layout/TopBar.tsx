@@ -3,7 +3,7 @@
  * Receives named callbacks so it has no knowledge of the reducer shape.
  */
 
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import type { Theme } from "../../types/theme.js";
 import { headerStrip, labelStyle as makeLabelStyle, toggleBtn, toggleGroup } from "../../utils/style/styles.js";
 import type { OpticalConfigurationOption } from "../../utils/catalog/lensCatalog.js";
@@ -41,7 +41,7 @@ interface TopBarProps {
   onTeleconverterChange: (panel: "a" | "b", key: string | null) => void;
 }
 
-export default function TopBar({
+function TopBar({
   theme: t,
   isWide,
   lensKeyA,
@@ -210,3 +210,5 @@ export default function TopBar({
     </div>
   );
 }
+
+export default memo(TopBar);
