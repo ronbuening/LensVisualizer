@@ -8,7 +8,7 @@ Canon lists the production lens's dimensions and specifications. MIR publishes a
 
 ## Transcription Check
 
-All 21 radii and their signs, 17 fixed thicknesses and air spaces, 12 glass index and Abbe-number pairs, and nine variable gaps agree with the page images of Example 2 and Claim 10. R2, R7 and R12 are cemented interfaces. The prescription uses the printed lengths in millimetres at their original scale. All 12 glass pairs agree with catalog values to the patent's printed precision. Across the seven equivalents, the largest absolute differences are about 0.000004 in index and 0.04 in Abbe number.
+All 21 radii and their signs, 17 fixed thicknesses and air spaces, 12 glass index and Abbe-number pairs, and nine variable gaps agree with the page images of Example 2 and Claim 10. R2, R7 and R12 are cemented interfaces. The prescription uses the printed lengths in millimetres at their original scale. The patent calls its reference the “spectral d line of sodium” and gives no wavelength. All 12 glass pairs agree with helium-d (587.56 nm) catalog values to the printed precision, so the model uses helium d. Across the seven equivalents, the largest absolute differences are about 0.000004 in index and 0.04 in Abbe number.
 
 ## First-Order Check
 
@@ -41,7 +41,7 @@ Canon's June 1979 New FD 70–150 mm f/4.5 has 12 elements in nine groups, a six
 
 ## Corrections, 2026-11-29
 
-- The three zoom settings use the patent's 72, 108 and 145.1 mm labels and infinity separations. The radii and spacings stay at the printed scale. The catalog identifies the production lens as Canon's 70–150 mm f/4.5 for 35 mm film in FD mount. Its 1.5 m focusing limit and six-blade diaphragm are Canon's specifications. [Example 2](https://patents.google.com/patent/US4232942A/en) · [Canon product specifications](https://global.canon/en/c-museum/product/nfd249.html)
+- The three zoom settings use the patent's 72, 108 and 145.1 mm labels and infinity separations. The radii and spacings stay at the printed scale. The catalog identifies the production lens as Canon's 70–150 mm f/4.5 for 35 mm film in FD mount. Its 1.5 m focusing limit and six-blade diaphragm are Canon's specifications. [Example 2](https://patents.google.com/patent/US4232942A/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd249.html)
 - Figure 4 places the iris 3.84 mm ahead of R14, replacing the earlier 2.5 mm estimate. Both portions of gap l3 still sum to the printed separation at each setting. The fixed iris gives the patent's f/4.5 aperture.
 - The clear radii now follow Figure 4. At R5 and R6 the former 11.4 mm radius limited the telephoto beam to f/4.75. A 12.02 mm radius passes f/4.5 while keeping the faces just apart where the drawing shows them meeting. Their combined sag occupies 99.7% of the axial gap, so `checks.gapSagFrac` is 0.998, the smallest allowance to three decimal places that admits this clearance.
 - Removing the former 17° half-field limit admits the whole 35 mm frame corner at wide. The field at each setting now extends to the corner, with the partial pupil transmission given above.

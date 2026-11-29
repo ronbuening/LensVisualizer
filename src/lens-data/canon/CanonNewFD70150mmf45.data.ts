@@ -29,7 +29,7 @@ const LENS_DATA = {
       marketing: 4.5,
       design: 4.5,
     },
-    specs: ["12 ELEMENTS / 9 GROUPS", "DESIGN f = 72–145.1 mm", "ALL SPHERICAL", "OPTICAL ZOOM COMPENSATION"],
+    specs: ["12 ELEMENTS / 9 GROUPS", "DESIGN f = 72.01–145.15 mm", "ALL SPHERICAL", "OPTICAL ZOOM COMPENSATION"],
     closeFocusM: {
       marketing: 1.5,
     },

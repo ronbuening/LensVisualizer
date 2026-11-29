@@ -35,7 +35,7 @@ const LENS_DATA = {
       design: 2.8,
     },
     closeFocusM: {
-      marketing: 0.37,
+      marketing: 1,
     },
   },
   source: {

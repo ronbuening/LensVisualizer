@@ -53,7 +53,7 @@ Minolta’s MC brochure specifies twelve elements in twelve groups, a 58°–30�
   | L9 | Ohara S-TIM28 | +0.000031 | −0.02 |
   | L12 | Sumita K-LaK9 | +0.000001 | −0.04 |
 
-- The MC cutaway and constant f/2.8 aperture identify the catalog entry as Minolta’s SR-mount 40–80 mm zoom for 35 mm film. The catalog minimum of 0.37 m applies in close-up mode. Ordinary focusing ends at 1 m. Lensrentals’ photograph of the exposed MC iris shows six blades. [MC brochure, p. 30](https://vintagecameradigest.com/wp-content/uploads/2023/08/xk_xe-opt-2.pdf#page=32) · [MC diaphragm photograph](https://www.lensrentals.com/blog/media-variant/2017/09/007A0101sml-fallback.jpg)
+- The MC cutaway and constant f/2.8 aperture identify the catalog entry as Minolta’s SR-mount 40–80 mm zoom for 35 mm film. The catalog records the normal-range 1 m; close-up mode reaches 0.37 m. Ordinary focusing ends at 1 m. Lensrentals’ photograph of the exposed MC iris shows six blades. [MC brochure, p. 30](https://vintagecameradigest.com/wp-content/uploads/2023/08/xk_xe-opt-2.pdf#page=32) · [MC diaphragm photograph](https://www.lensrentals.com/blog/media-variant/2017/09/007A0101sml-fallback.jpg)
 
 At infinity the model gives 39.99 and 75.21 mm effective focal length, f/2.80 at both ends, and 39.90 and 44.66 mm paraxial back focus. The iris radii are 10.69 and 11.30 mm.
 

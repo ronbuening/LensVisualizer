@@ -27,7 +27,7 @@ const LENS_DATA = {
     focalLengthMm: { marketing: 200, design: 194.96 },
     fNumber: { marketing: 2.8, design: 2.8 },
     closeFocusM: { marketing: 1.2 },
-    specs: ["9 ELEMENTS / 8 GROUPS", "DESIGN f = 194.99 mm", "ALL SPHERICAL", "2 ED ELEMENTS", "INNER FOCUS"],
+    specs: ["9 ELEMENTS / 8 GROUPS", "DESIGN f = 194.96 mm", "ALL SPHERICAL", "2 ED ELEMENTS", "INNER FOCUS"],
   },
   source: {
     patentNumber: "US 5,325,234 A",

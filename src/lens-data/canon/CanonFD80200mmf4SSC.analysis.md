@@ -11,7 +11,7 @@
 
 Canon's dealer sheet for the October 1976 FD 80–200 mm f/4 S.S.C. shows the lens in section at the telephoto end. Its 15 elements form 11 air-spaced components. Four cemented interfaces lie in the same positions as in Example 3. The most distinctive is just behind the iris in G4, followed by a thin biconcave singlet. Example 1 has 14 elements and starts at 71.4 mm. Example 2's telephoto focal length, 194.44 mm, is within 0.02 mm of Example 3's, but Example 2 also has 14 elements. Its corresponding G4 singlet is 9.79 mm thick, against 2.39 mm in Example 3. Together the element count, rear-group shapes and telephoto spacings strongly identify Example 3 with the 1976 S.S.C. lens. Canon's section gives no production radii. [Canon dealer sheet, p. 21](https://www.pacificrimcamera.com/rl/00015/00015.pdf#page=21) · [Canon Camera Museum](https://global.canon/en/c-museum/product/fd190.html) · [Patent family, Examples 1–3](https://patents.google.com/patent/US4094586A/en)
 
-The S.S.C. lens has Super Spectra coating, a built-in hood and a 55 mm filter thread. It weighs 750 g. Canon's June 1979 New FD 80–200 mm f/4 has a 58 mm filter thread and weighs 765 g. [Canon dealer sheet, p. 21](https://www.pacificrimcamera.com/rl/00015/00015.pdf#page=21) · [Canon Camera Museum, New FD version](https://global.canon/en/c-museum/product/nfd252.html)
+The S.S.C. (Super Spectra Coating) lens takes a 55 mm filter and weighs 750 g. Canon's June 1979 New FD 80–200 mm f/4 has a 58 mm filter thread and weighs 765 g. [Canon Camera Museum](https://global.canon/en/c-museum/product/fd190.html) · [Canon Camera Museum, New FD version](https://global.canon/en/c-museum/product/nfd252.html)
 
 ## Optical Architecture
 
@@ -81,7 +81,7 @@ nd = 1.54739, νd = 53.6, Schott N-BALF5 equivalent, f = +148.73 mm. This final 
 
 ## Glass Identification
 
-The patent gives helium d-line indices and Abbe numbers. The nine catalog equivalents supply approximate dispersion curves. Canon's dealer sheet describes high-index, low-dispersion glass without naming individual elements or an ED grade. The factory suppliers and melts remain unknown. [Canon dealer sheet, p. 21](https://www.pacificrimcamera.com/rl/00015/00015.pdf#page=21)
+The patent gives helium d-line indices and Abbe numbers. The nine catalog equivalents supply approximate dispersion curves. The factory suppliers and melts remain unknown.
 
 | Catalog equivalent | nd / νd in Example 3 | Elements   |
 | ------------------ | -------------------- | ---------- |
@@ -112,5 +112,5 @@ Figure 5 plots aberrations to an image height of 21.6 mm, giving a 43.2 mm field
 - Japanese application S50-133320, with the applicant's corrections on p. 5, the section on p. 6 and the aberration plots on p. 7. [Publication record](https://patents.google.com/patent/JPS5256946A/en) · [Example 3 and figures reproduced by Marco Cavina](https://www.nocsensei.com/wp-content/uploads/2025/09/M_Cavina_VM_Canon_FD_80-200_02.jpg)
 - U.S. family publication with the typed Example 3 prescription and the description of front-group focusing. [US 4,094,586](https://patents.google.com/patent/US4094586A/en)
 - Canon USA dealer sheet SG2-A21, p. 21, with the S.S.C. optical section. [Canon dealer catalog](https://www.pacificrimcamera.com/rl/00015/00015.pdf#page=21)
-- Canon's product records give the introduction dates and specifications for the two versions. [October 1976 FD S.S.C.](https://global.canon/en/c-museum/product/fd190.html) · [June 1979 New FD](https://global.canon/en/c-museum/product/nfd252.html)
+- Canon's product records give the introduction dates and specifications for the two versions. [Canon Camera Museum](https://global.canon/en/c-museum/product/fd190.html) · [Canon Camera Museum, New FD version](https://global.canon/en/c-museum/product/nfd252.html)
 - Canon's AE-1 instructions describe the film-plane reference for lens distance scales. [Film Plane Indicator](https://www.canonclassics.com/pdf/Canon-AE1-Instructions-part2-en.pdf)
