@@ -43,11 +43,11 @@ const LENS_DATA = {
       "15 ELEMENTS / 11 GROUPS",
       "1 ASPHERICAL ELEMENT",
       "2 ED ELEMENTS",
-      "DESIGN f = 28.90–68.00 mm",
+      "DESIGN f = 28.90–67.98 mm",
       "DESIGN F/2.9"
     ],
     closeFocusM: {
-      marketing: 0.5
+      marketing: 0.7
     },
     imageCircleMm: 43.2
   },
@@ -544,7 +544,7 @@ const LENS_DATA = {
   },
   focus: {
     closeFocusM: 1e15,
-    description: "The model is focused at infinity. For closer subjects, G2A moves toward the film and narrows the 7.198 mm gap to G2B. The patent gives no near-focus spacings."
+    description: "The model is focused at infinity. For closer subjects, G2A moves toward the film and narrows the 7.198 mm gap to G2B. The patent gives no near-focus spacings. The production lens focuses to 0.7 m in its normal range and to 0.5 m in its macro range, measured from the film plane."
   },
   gaps: {
     "6": {

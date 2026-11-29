@@ -96,7 +96,7 @@ const LENS_DATA = {
       glass: "BASF8 (SUMITA)",
       indexReference: "d",
       focalLengthMm: -982.54,
-      role: "Its meniscus shape limits changes in aberration as the first group moves.",
+      role: "Weak negative meniscus at the rear of group I. Its bending limits changes in aberration as the group moves.",
     },
     {
       id: 5,

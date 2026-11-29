@@ -269,7 +269,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 1e15,
     description:
-      "Group III moves toward the film for closer subjects. The patent gives its position only at infinity. The production lens focuses to 4 m from the film plane.",
+      "The model is focused at infinity, the only position the patent gives. Group III moves toward the film for closer subjects. The production lens focuses to 4 m from the film plane.",
   },
   aperture: {
     nominalFNumber: 2.8,

@@ -4,7 +4,7 @@
 
 US 4,348,084, _Tele-photographic lens of large aperture ratio_, was granted to Canon Inc. on September 7, 1982. Nozomu Kitagishi and Kazuo Fujibayashi filed the US application on April 30, 1980, claiming Japanese priority of May 7, 1979. Figure 9 shows Example 5. The condition table is on PDF pages 10–11, the prescription on page 12 and its repeat in Claim 9 on page 14. All lengths use a uniform ×4 scale from the patent’s nominal f = 100 to 400 mm. [Patent and page images](https://patents.google.com/patent/US4348084A/en)
 
-Canon’s instruction sheet gives the FD mount, 24 × 36 mm format, aperture range and filter requirement. Its Camera Museum records the release date, diaphragm blade count and maximum magnification. [Canon supertelephoto instructions](https://www.pacificrimcamera.com/rl/01564/01564.pdf) · [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd230.html)
+Canon’s Camera Museum records the release date, construction, diaphragm blade count, aperture range and maximum magnification. MIR gives the 24 × 36 mm field, coating, focusing features and 48 mm drop-in filter. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd230.html) · [MIR specifications](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/400mm.htm)
 
 ## Transcription Check
 
@@ -36,7 +36,7 @@ The film sits 0.0647 mm ahead of paraxial infinity focus. The surface geometry h
 
 ## Product Identification
 
-Canon’s September 1981 New FD 400 mm f/2.8 L has two UD elements, rear focusing and a minimum focus distance of 4 m at 0.11×. Canon’s ten elements in eight groups include two front protective glasses. The separate 48 mm rear drop-in filter forms part of the production optical design. The patent prescribes none of those three flat glasses, so the model omits them and gives the powered optics as eight elements in six air-separated groups. The production drawing agrees with the order of the elements and both cemented doublets. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd230.html) · [Canon instructions, Filter](https://www.pacificrimcamera.com/rl/01564/01564.pdf) · [MIR specifications and drawing](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/400mm.htm)
+Canon’s September 1981 New FD 400 mm f/2.8 L has two UD elements, rear focusing and a minimum focus distance of 4 m at 0.11×. Canon’s ten elements in eight groups include two front protective glasses. The lens also takes a separate 48 mm drop-in filter in a rear holder. The patent prescribes none of those three flat glasses, so the model omits them and gives the powered optics as eight elements in six air-separated groups. The production drawing agrees with the order of the elements and both cemented doublets. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd230.html) · [MIR specifications and drawing](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/400mm.htm)
 
 Examples 5 and 6 both give a 6.18° field. The other five examples give 8.24°, the 300 mm field. Cavina identifies Example 5 as the production design and Example 6 as a prototype. Both share the same arrangement, so the choice of Example 5 is probable. [Cavina’s account and drawings](https://www.marcocavina.com/articoli_fotografici/Canon_FD_300_400_500_L/00_pag.htm)
 
@@ -56,7 +56,7 @@ Examples 5 and 6 both give a 6.18° field. The other five examples give 8.24°, 
   | L6      | Ohara BPM4         | +2.2 × 10⁻⁸ | +0.04 |
   | L7      | Ohara S-LAH66      | −1.1 × 10⁻⁶ |  0.00 |
 
-- The production name and specifications follow Canon. The nine blades and f/2.8–32 range describe the production diaphragm. The 4 m minimum belongs to the production lens. The patent describes group III’s motion and gives spacings only at infinity. Canon’s FD 1.4×-A and 2×-A extenders suit this 400 mm lens. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd230.html) · [Canon supertelephoto instructions](https://www.pacificrimcamera.com/rl/01564/01564.pdf)
+- The production name and specifications follow Canon. The nine blades and f/2.8–32 range describe the production diaphragm. The 4 m minimum belongs to the production lens. The patent describes group III’s motion and gives spacings only at infinity. Canon describes its Extenders FD 1.4×-A and 2×-A for lenses of 300 mm and longer. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd230.html) · [Canon FD lens manual, accessories](https://www.manualslib.com/manual/457639/Canon-Fd-Lens.html?page=44)
 
 At infinity the model gives 399.565 mm effective focal length, f/2.80 and 154.265 mm paraxial back focus. The estimated iris position gives a 35.25 mm radius at full aperture.
 

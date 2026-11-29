@@ -40,10 +40,10 @@ Nikon’s repair manual, sheet F1, shows the wide and tele sections with 40.0 an
 
 ## Corrections, 2026-11-29
 
-- Example 1 retains Table 1’s dimensions at their printed scale, including the surfaces of the weak positive L10/L11 doublet. Nikon’s sections identify the 35 mm F-mount product marked 28–70 mm f/2.8. It has 15 elements in 11 groups, a molded front asphere and two rear ED elements. The aperture ring spans f/2.8–22 and the iris has nine rounded blades. [Nikon USA specifications](https://www.nikonusa.com/p/af-s-zoom-nikkor-28-70mm-f28d-if-ed/1961/overview) · [Nikon Japan specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af-s_zoom_nikkor_ed_28-70mm_f28d_if/)
+- Example 1 retains Table 1’s dimensions at their printed scale, including the surfaces of the weak positive L10/L11 doublet. Nikon’s specifications identify the 35 mm F-mount product marked 28–70 mm f/2.8. It has 15 elements in 11 groups, a molded front asphere and two rear ED elements. The aperture ring spans f/2.8–22 and the iris has nine rounded blades. [Nikon USA specifications](https://www.nikonusa.com/p/af-s-zoom-nikkor-28-70mm-f28d-if-ed/1961/overview) · [Nikon Japan specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af-s_zoom_nikkor_ed_28-70mm_f28d_if/)
 - Figure 1 supplies the glass outlines. At R2 the clear radius increased from 23.00 to 23.55 mm to reproduce the printed edge thickness of 9.4 mm. At R16/R17 the former 11.60 mm rims clipped the axial beam and the drawn rims intersect. Radii of 11.93/11.94 mm pass the full f/2.9 beam and leave 0.184 mm between the faces. The stop follows G3, 2.00 mm ahead of R14. The field diameter of 43.20 mm comes from the aberration plots.
 - Three printed zoom positions and 20 calculated positions describe the motion at infinity. The published back focus sets the film distance at each printed position. At the others, the rear group follows paraxial focus between those distances.
-- The production lens focuses to 0.70 m in its normal range, reaching 1:8.6 (0.12×). The catalog minimum of 0.50 m includes macro focus throughout the zoom. Maximum macro magnification rises from about 1:13 at 28 mm to 1:5.6 at 70 mm. [Nikon instruction manual, p. 13](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/AF/AF-S_28-70mm.pdf) · [Nikon Japan specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af-s_zoom_nikkor_ed_28-70mm_f28d_if/)
+- The production lens focuses to 0.70 m in its normal range, reaching 1:8.6 (0.12×). The catalog records that normal-range 0.70 m; macro focus reaches 0.50 m throughout the zoom. Maximum macro magnification rises from about 1:13 at 28 mm to 1:5.6 at 70 mm. [Nikon instruction manual, p. 13](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/AF/AF-S_28-70mm.pdf) · [Nikon Japan specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af-s_zoom_nikkor_ed_28-70mm_f28d_if/)
 - Catalog glasses supply dispersion curves for 14 elements. The differences below are catalog minus patent. Nikon’s ED designation at positions 13 and 14 agrees with the two printed Abbe numbers of 82.52. L8 retains the patent’s index and Abbe number alone.
 
 | Element | Catalog equivalent | Δnd (×10⁻⁶) | Δνd |
@@ -65,6 +65,6 @@ At the three printed positions the model gives focal lengths of 28.904, 49.999 a
 
 ## Remaining Questions
 
-- The production zoom cam, finite-focus travel of G2A and lens positions at the 70 mm macro setting are undocumented in Table 1.
+- The production zoom cam, finite-focus travel of G2A and lens positions in the macro range are undocumented in Table 1.
 - Factory clear diameters and iris dimensions would establish the actual corner illumination, particularly at the wide end. The two G3 rims in Figure 1 extend beyond the intersection of the printed surfaces.
 - The production glass melts and suppliers are unknown. L8 has no catalog equivalent within the printed index and Abbe-number tolerances.
