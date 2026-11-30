@@ -30,11 +30,11 @@ import type {
 } from "../../types/optics.js";
 import type { OffAxisMode, RayDensity } from "../../types/state.js";
 import type { RaySegment } from "./useOnAxisRays.js";
-import { centeredFanLaunchSemiDiameter, compileRaySegment, filterChannels } from "./raySegmentUtils.js";
+import { fanLaunchSemiDiameter, compileRaySegment, filterChannels } from "./raySegmentUtils.js";
 import { analysisJobKey, type AnalysisClient } from "./analysisWorkerClient.js";
 import { computeDiagramLocaSpread, type DiagramLocaState } from "./analysisTransport.js";
 import { useAnalysisWorkerJob } from "./useAnalysisJob.js";
-import { computeOffAxisTraceGeometry } from "./offAxisRayUtils.js";
+import { computeOffAxisTraceGeometry, offAxisFanLaunchSemiDiameter } from "./offAxisRayUtils.js";
 
 export interface ChromaticRaySegment extends RaySegment {
   channel: ChromaticChannel;
@@ -241,7 +241,7 @@ export default function useChromaticRays({
             }
           }
         } else {
-          const launchSD = centeredFanLaunchSemiDiameter({
+          const launchSD = fanLaunchSemiDiameter({
             L,
             focusT,
             zoomT,
@@ -348,8 +348,18 @@ export default function useChromaticRays({
               }
             }
           } else {
+            const launchSD = offAxisFanLaunchSemiDiameter(geometry, {
+              L,
+              focusT,
+              zoomT,
+              aberrationT,
+              currentPhysStopSD,
+              currentEPSD,
+              rayTracksF,
+              focusK,
+            });
             for (const f of fractions) {
-              const h = f * currentEPSD;
+              const h = f * launchSD;
               const uConverge = rayTracksF ? h * focusK : 0;
               for (const ch of CHROMATIC_ZONE_CHANNELS) {
                 const result =
