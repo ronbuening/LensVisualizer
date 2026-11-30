@@ -1,73 +1,55 @@
-# Konica II Hexanon 50mm f/2.8 — V2 infinity-scoped production reconstruction
+# KONICA HEXANON 50mm f/2.8 (Konica II)
 
-**Private validated infinity profile, not a public release or factory numerical disclosure.** One lens, with a selected derived wide-open axial-RMS plane and separate Gaussian reference. Literal prescription and first-pass calculations are preserved. No Canon/EF35–70 files or app source changed.
+## Patent Reference and Design Identification
 
-## Verified factory facts and exact source provenance
+**Patent:** JP S27-3023 B, 写真用対物レンズ (Photographic objective lens)\
+**Application Number:** 昭26-1451\
+**Filed:** January 30, 1951\
+**Published:** August 12, 1952\
+**Inventors:** Tomokazu Kazamaki (風巻友一)\
+**Assignee:** No organization named. Kazamaki filed in his own name.\
+**Example details:** The sole example gives the infinity prescription on pp. 1–2 and the optical section in Figure 1. A uniform ×0.5 scale converts all radii and spacings from the stated 100 mm focal length to the Hexanon's nominal 50 mm focal length.
 
-Root independently examined the exact16-page [Konica II factory manual](https://www.cameramanuals.org/konica/konica_ii.pdf), SHA256 `9c3ff569d9a2afb77dc16ee5ebc4c306e099078c71632ebe550e3efd8b0e1dbb`:
+The patent names no camera. The strongest evidence for the Konica II is its manual's section drawing. When the first and last glass vertices are aligned with the prescription, all six interior vertices agree within 0.10 mm. Both sections show the plane exit face of the front doublet, the biconcave singlet and the rear cemented pair, with every curvature facing the same way. The January filing also falls in the Konica II's 1951 introduction year. Together these support a probable identification. The 48 mm f/2 Hexanon on the later Konica IIA has six elements in five groups and is a different design. [Konica II manual, optical section](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4) · [Specifications of Konica II models](https://davidde.com/2023/11/15/review-the-konica-iia/)
 
-- Physical p2: camera body24X36,35mm; exact50mm Hexanon f/2.8, five elements.
-- Physical p7: focusing lever stops at3.3ft and infinity; the full taking mount moves forward/back. Retraction beyond infinity is storage only, excluded from all imaging states.
-- Physical p15: exact KONICOAT HEXANON F2.8—50mm depth-of-field table lists f/2.8,4,5.6,8,11,16,22 and3.3ft→infinity settings.
-- No dimensioned factory last-vertex-to-film distance. The scale origin is not dimensioned:3.3ft=1005.84mm is preserved as a retail scale value, never silently treated as a principal-plane object distance.
+## Optical Architecture
 
-`factory-manual-attestation.json` records this authoritative root reading, page citations, source hash and local custody limitation. The supplied browser download path was not visible in this runner; **the original manual PDF is not included or claimed locally inspected**. The original patent/overlay remain parent-held too. Exact links, source transcription and attestations are included rather than fabricated original files.
+Two positive doublets surround a negative singlet in a Heliar-type arrangement. Their focal lengths from front to rear are +28.34, −17.49 and +29.05 mm. The air space before the singlet is 2.88 mm. The 4.04 mm air space behind it contains the diaphragm. The glass spans 19.68 mm from R1 to R8. [Patent, pp. 1–3](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S27-003023/12/ja)
 
-[Official JPS27003023B](https://www.j-platpat.inpit.go.jp/gazette_work2/domestic/B/327003000/327003000/327003020/327003023/F0D3FDCEB772417664244E2B535F96FA253FA3ACCA93BD008A7C37D9F4234410/JPB%201952003023-000000.pdf): published1952-08-12, inventor/applicant Tomokazu Kazamaki (風巻友一), an individual. Source.assignees=[] avoids inventing a corporate or legal assignment. Sole-example display syntax does not invent an official numbered Example1. Literal source rows span p1 lower/p2 upper and are preserved in JSON and CSV, including literal Infinity atR3.
+The prescription gives 49.989 mm at f/2.80, within 0.011 mm of the marked 50 mm. Figures 3 and 4 plot aberrations out to 24° off axis. At infinity the chief ray reaches the corner of the 24 × 36 mm film frame at 23.39°. With clear radii read from Figure 1, about 41% of the wide-open pupil area transmits at that corner. [Patent, Figs. 1, 3 and 4](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S27-003023/12/ja) · [Konica II manual](https://www.cameramanuals.org/konica/konica_ii.pdf)
 
-Parent's actual OEM cut passed the independent one-scale production-association gate: endpoints only at9.2622px/normalizedmm; six held-out axial vertices1.269px RMS=.0685mm retail, maximum.0872mm; signed contours and planoR3 agree. This is source-design correlation, not measured factory radii/glass. No new source-credit or second lens is counted for the reference plane.
+## Element-by-Element Analysis
 
-First-pass default-main, live registry, open PR, accessible delivered-alias and scaled numerical radius-sequence checks found no duplicate. Source code pin remains b82eb37e4fab531e91e9bbb8045dedd3224dae16; no source repository edits.
+The individual focal lengths below are for each element in air.
 
-## Prescription and geometry
+### L1 and L2 — Front cemented doublet
 
-All signed R/d/N/V values stay unchanged; scale is exactly0.5, not an adjustment to force50mm. Five glasses/three groups, front/rear cemented pairs. Native R3 remains a glass-to-air plane; stop is a separate air-plane afterR5.
+- **L1, biconvex positive.** nd = 1.67042, νd = 47.1, f = +19.76 mm. This high-index element supplies the front group's converging power. Its glass has no exact catalog match.
+- **L2, plano-concave negative.** nd = 1.60342, νd = 38.0, f = −58.62 mm. Its concave front face is cemented to L1 at R2. The more dispersive glass matches Schott F5, and its plane rear face at R3 opens onto the first air space.
 
-- EFL49.989256403mm; normalized99.978512806.
-- Gaussian BFL40.125824825mm; normalized80.251649651.
-- Powered track19.68mm; normalized39.36.
-- Estimated iris2.76mm afterR5. Signed gap4.04mm is retained, leaving1.28mm beforeR6. Native f/2.8 paraxial stop radius6.986965831mm; radius atf/22 .889250197mm.
-- Clear semi-diameters R1–3=10.5, R4–5=8.5, R6–8=9mm are geometry-only estimates, not measured factory bores. No baffles, filters or unsourced plates.
-- Default native geometry and independent co-radial checks pass, minimum.230407259mm at rear cemented-pair rim; zero trimming and no override.
+### L3 — Biconcave singlet
 
-V2 updates only verified retail metadata/aperture controls and chooses the already calculated RMS reference. Reused V1 f/2.8–16 results are justified by exact equality of surfaces, media, positions, estimated apertures, image datum and stop-radius function at every old f-number. Old full sweeps were not repeated. The unchanged original V1 input/report subset is in `reference-v1/`; historical f/16/pending-manual captions there are not current V2 facts.
+nd = 1.64769, νd = 33.9, Schott SF2 equivalent, f = −17.49 mm. L3 diverges the beam between the positive groups. Its more strongly curved face, R5, faces the iris, as the patent specifies.
 
-## Focus metric and D80 tradeoff
+### L4 and L5 — Rear cemented doublet
 
-`KonicaIIHexanon50mmf28.data.ts`/JSON use derived **R8→image39.810981398mm**, .314843428mm objectward of the Gaussian plane. It minimizes weighted axial d-line RMS at nominal f/2.8 on the established812-cell stop pupil; no radius, glass, internal spacing or iris was retuned. `*.GaussianReference.*` preserves40.125824825mm separately. Neither is a factory-measured film datum.
+- **L4, negative meniscus.** nd = 1.58144, νd = 40.8, Schott LF5 equivalent, f = −31.10 mm. The shallow front face at R6 faces the iris. Its cemented rear face at R7 has a radius of 17.08 mm, against 313.335 mm at R6.
+- **L5, biconvex positive.** nd = 1.67042, νd = 47.1, f = +15.58 mm. L5 brings the beam to the film and has the same unidentified glass coordinates as L1.
 
-| f-number | Selected axis D80 µm | Gaussian axis D80 µm | Selected corner D80 µm | Gaussian corner D80 µm |
-|---:|---:|---:|---:|---:|
-|2.8|26.029|112.062|182.111|211.528|
-|4|20.393|82.822|100.765|131.582|
-|5.6|21.886|36.294|73.249|108.058|
-|8|22.220|13.429|59.850|84.841|
-|11|20.654|5.326|45.880|66.234|
-|16|16.092|1.760|33.581|47.352|
-|22|12.491|.719|24.108|33.589|
+## Glass Identification and Design Conditions
 
-Rows2.8–16 reuse the exact prior32x32 stop lattice (812 cells); f22 is newly checked on16x16 (208 cells). These are monochromatic geometric predictions with inferred rims, not diffraction/broadband/factory MTF measurements. All apertures/fields share one frozen plane per profile; no per-aperture/per-field refocus.
+The patent specifies refractive indices at the d-line and Abbe numbers. The three Schott equivalents supply dispersion curves for L2–L4. The glassmakers and melts are unknown. The two outer positive elements each exceed the patent's minimum index of 1.66. Their Abbe numbers are 1.239 and 1.154 times those of their respective negative partners, both within the claimed range of 1.1 to 1.3. L3 exceeds the stated index of 1.64. [Patent, pp. 1–2](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S27-003023/12/ja)
 
-A new bounded fixed-object-field comparison at f/2.8 also tested an arbitrary equal-three-field RMS objective (axis,0.7×corner angle, corner). Its plane shift−.250188mm produced center D80≈38.919µm versus26.251µm for the chosen axial criterion, with no D80 advantage at the sampled middle/corner fields (71.666/176.944 versus68.828/170.693µm). Thus wide-open axial RMS is a defensible central-focus convention with a disclosed through-field tradeoff, not a claimed factory criterion.
+At the stated focal length, R1/F = 0.3992 and R5/F = 0.3568 exceed the lower bounds of 0.39 and 0.34. The first air gap is 0.0576F, below 0.07F, and the absolute ratio of the two cemented radii is 2.07. The focal-length-normalized Petzval sum is 0.321, within Kazamaki's limit of 0.35. [Patent, claim and description](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S27-003023/12/ja)
 
-The app's **paraxial-plane warning remains visible** on the selected real-ray profile: offset.314843428mm exceeds its.092129690mm threshold. Gaussian reference has no such flag. Native import/geometry pass; the warning records the intentional different focus metric and was not suppressed. Full browser MTF or factory performance is not certified.
+## Focus Mechanism
 
-## Field/aperture and app checks
+The focusing lever moves the entire lens mount, including the diaphragm. The patent prints only the infinity prescription and gives no back focus. The calculated paraxial image is 40.1258 mm behind R8. At the manual's nearest mark of 3.3 ft, taking the distance from object to film gives 1.00584 m. Moving the whole lens 2.7688 mm toward the subject increases the rear gap to 42.8946 mm. The corresponding image magnification is −0.0554×. Both the travel and magnification are calculated. [Konica II manual, focusing instructions and depth-of-field table](https://www.cameramanuals.org/konica/konica_ii.pdf)
 
-Factory-format24×36mm is modeled directly, without crop. Corner radius21.633307653mm is ray-aimed on each actual plane. Previous infinity checks cover axis, intermediate fields, gate edge midpoints and both corners. At f/2.8 the selected corner retains approximately.754 of equal-stop-area samples; atf/4 .936; f/5.6 onward clears the sampled corner pupil. These are estimated-pupil weights, not illumination claims.
+Figure 1 of the patent omits the diaphragm. In the manual's section the iris marks lie about 2.74 mm behind R5. The model places the iris 2.76 mm behind R5 and 1.28 mm in front of R6, giving a calculated iris radius of 6.987 mm at f/2.8. The manual lists apertures from f/2.8 through f/22. [Konica II manual, optical section](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4)
 
-New f22 checks include axis,70% diagonal and both exact corners for selected/Gaussian profiles:1664 launched rays, all aimed and clear, no trace failures, independent Snell parity checked. A further624 rays compare focus metrics. Prior physical results are retained with original hashes in `reused-evidence.json`; new bounded checks are in `bounded-v2-checks.json`.
+## Sources
 
-Strict typecheck, actual validateDraft, JSON import/export, TS export, storage restore, R3/iris topology and source invariants pass. Actual unmodified local LensBuilderPage at1440×1100 and390×844 passes import, f/2.8/f/22 control exercise, diagram finiteness, export/reload for both profiles: no page errors, external requests or overflow. Native focus remains infinity-only/Not modeled; no fake zoom or near-focus control. Two fresh **bounded** replays are byte-identical; broad V1 sweeps were not repeated.
-
-## Rigid focusing witness and deliberately limited native scope
-
-The manual supports full-mount translation, but not an optical lever cam or a dimensioned scale origin. A separate read-only f/2.8 finite-object diagnostic retains all internal geometry and iris, translates the complete cell forward, and keeps one camera-fixed image plane. It does not model the storage retraction.
-
-Under an explicit **object-to-film1005.84mm assumption**, calculated forward travel is approximately2.69319mm. Object-to-first-vertex is943.65583mm, not1005.84mm; no principal-plane substitution. Native finite-object aiming and independent vector Snell clear all812 axial samples, D80≈24.65µm. The paraxial travel would be3.08362mm and gives much poorer full-aperture axial blur at that plane. Under a separate front-vertex1005.84mm convention, travel≈2.51876mm instead. These are inferred optical witnesses, not measured factory travel or scale calibration; no finite off-axis coverage is certified.
-
-Importantly, exposing the real-RMS witness through the current ordinary native focus table would label its endpoint **1.153609m** using paraxial conjugates, rather than the assumed1.00584m. The current focus-label/field semantics therefore do not honestly implement this real-ray calibrated retail range without further work. V2 uses the user-authorized fallback: actual3.3ft→infinity range is preserved as retail metadata, but native optics are **infinity only**. No source-certified finite prescription or factory cam is fabricated. `rigid-focus-witness.json` preserves all conventions, comparisons, ray evidence and coordinate definitions.
-
-## Remaining unknowns / disposition
-
-Validated production-correlated **infinity-scoped V2**, private checkpoint only. Retail aperture/format/focus-scale metadata is now verified. Actual installed post-R8 film distance, exact iris/rims and focus-lever mapping remain unmeasured; original PDFs remain root-held. Individual glass suppliers/melts, finite-field imaging and calibrated factory illumination/MTF are not claimed. Native paraxial warning is documented, not waived. Root owns acceptance/delivery; no public release or batch credit is asserted here.
+- Kazamaki's three-page patent gives the example, claim and aberration plots. [JP S27-3023 B, J-PlatPat](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S27-003023/12/ja)
+- Konica's instruction manual gives the camera format, lens section, marked apertures and focusing mechanism. [Konica II instruction manual](https://www.cameramanuals.org/konica/konica_ii.pdf)
+- The model comparison dates the Konica II and distinguishes its Heliar-type 50 mm f/2.8 from the IIA's 48 mm f/2. [Review of the Konica IIA, model table](https://davidde.com/2023/11/15/review-the-konica-iia/)
