@@ -9,16 +9,16 @@
 **Published:** July 16, 1996\
 **Example details:** First numerical embodiment, column 7. Figure 2 shows the section and Figures 8–10 give the aberrations at three focal lengths.
 
-Canon introduced the EF 70–200mm f/2.8L USM in March 1995. The construction drawing shows 18 elements in 15 groups, three cemented pairs and four UD elements. The lens uses an eight-blade diaphragm with a minimum aperture of f/32, takes 77 mm filters and accepts the EF 1.4× and 2× extenders. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef325.html) · [Canon construction drawing](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef325-lens-construction.gif)
+Canon introduced the EF 70–200mm f/2.8L USM in March 1995 as the successor to the EF 80–200mm f/2.8L. Its 18 elements form 15 groups, including three cemented pairs and four ultra-low dispersion (UD) elements. The eight-blade diaphragm stops down to f/32, and the filter thread is 77 mm. Canon lists autofocus with both extenders, giving 98–280 mm f/4 with the Extender EF1.4X and 140–400 mm f/5.6 with the Extender EF2X. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef325.html) · [Canon construction drawing](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef325-lens-construction.gif)
 
-Embodiments 1, 3 and 6 share the production layout, including the cemented interfaces at L7/L8, L11/L12 and L14/L15. Embodiments 2 and 4 have 16 air-spaced groups, and Embodiment 5 has only 17 elements. Two dimensions in Canon's _EF 70–200mm 1:2.8L (Ultrasonic) Service Manual_, C21-9792, distinguish the three candidates. The travel below is the calculated objectward movement of group II at telephoto for a subject 1.5 m from the film. [Patent sections and numerical embodiments](https://patents.google.com/patent/US5537259A/en)
+Embodiments 1, 3 and 6 share the production layout, including the cemented interfaces at L7/L8, L11/L12 and L14/L15. Embodiments 2 and 4 have 16 air-spaced groups, and Embodiment 5 has only 17 elements. Canon's service manual C21-9792 gives the focus travel on p. 1-3 and the wide-end axial dimensions in Figure 1-5. For each patent example, the focus travel below is the calculated movement of group II toward a subject 1.5 m from the film at the telephoto setting. [Patent sections and numerical embodiments](https://patents.google.com/patent/US5537259A/en)
 
-| Design                   | Focus travel at telephoto (mm) | Back focus (mm) | First to last glass vertex (mm) |
-| ------------------------ | -----------------------------: | --------------: | ------------------------------: |
-| Canon service dimensions |                           9.07 |           52.52 |                          182.49 |
-| Embodiment 1             |                           9.08 |     52.48–52.50 |                   183.02–183.03 |
-| Embodiment 3             |                           9.84 |     51.99–52.43 |                          182.51 |
-| Embodiment 6             |                           8.30 |     52.50–52.53 |                          182.31 |
+| Design                   | Group II focus travel (mm) | Back focus (mm) | First to last glass vertex (mm) |
+| ------------------------ | -------------------------: | --------------: | ------------------------------: |
+| Canon service dimensions |                       9.07 |           52.52 |                          182.49 |
+| Embodiment 1             |                       9.08 |     52.48–52.50 |                   183.02–183.03 |
+| Embodiment 3             |                       9.84 |     51.98–52.43 |                   182.50–182.51 |
+| Embodiment 6             |                       8.30 |     52.50–52.53 |                   182.30–182.31 |
 
 Embodiment 1 fits the service figures best. Its calculated travel agrees within 0.01 mm and its wide-end back focus is 52.50 mm. Its wide-end track is 0.53 mm longer than the service dimension. That difference limits how closely the published prescription can be identified with the production lens.
 
@@ -34,7 +34,7 @@ The table gives the four intergroup spaces at three infinity stations, in millim
 |                    135.00 |     26.15 |        12.89 |        15.72 |       0.69 |
 |                    194.01 |     32.85 |        17.23 |         1.32 |       4.05 |
 
-At the 62 calculated stations between these three, d6 and d10 change linearly between each pair of printed positions. This determines the motion of groups II and III. Group IV is positioned for paraxial focus on a fixed image plane 235.52 mm behind r1, with d17 set by the constant track and d22 providing the compensation. Groups I and V stay fixed to the precision of the table, whose gap sums differ by 0.01 mm. Group IV reverses direction near mid-zoom. The largest sampled image shift is 0.01439 mm, near 133.30 mm effective focal length. The patent gives neither the intermediate spacings nor a back focus.
+Of the 65 zoom stations, three are printed and 62 are calculated. Between each pair of printed positions, d6 and d10 vary linearly, determining the motion of groups II and III. Group IV compensates through d22 and reverses direction near mid-zoom. The constant track sets d17. Groups I and V stay fixed to the precision of the printed gap sums, which differ by 0.01 mm. The greatest calculated displacement from the fixed image plane, 235.52 mm behind r1, is 14.4 µm near 133.30 mm effective focal length. The patent gives neither the intermediate spacings nor a back focus.
 
 ## Element-by-Element Analysis
 
@@ -58,7 +58,7 @@ nd = 1.84666, νd = 23.8. Ohara S-TIH53 equivalent. f = −391.59 mm. This thin,
 
 ### L5 · Positive meniscus
 
-nd = 1.48749, νd = 70.2. Ohara S-FSL5 equivalent. f = +107.56 mm. Its convex front face supplies most of the pair's convergence. The rear radius is nearly flat at 5099.296 mm.
+nd = 1.48749, νd = 70.2. Ohara S-FSL5 equivalent. f = +107.56 mm. Its convex front face supplies most of the pair's convergence. The rear face is nearly flat, with a radius of 5.10 m.
 
 ### L6 · Biconcave negative
 
@@ -117,16 +117,17 @@ Ogawa describes glass near index 1.5 and Abbe number 80 with anomalous dispersio
 
 ## Focus Mechanism
 
-The ring USM moves group II toward the object for close focus. This leaves the three larger front elements stationary. Figures 8–10 show aberrations at infinity and at 1.5 m, but the patent tabulates only the infinity spacings. The model therefore covers infinity focus at every zoom position. [Patent description and aberration figures](https://patents.google.com/patent/US5537259A/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef325.html)
+The ring USM drives group II toward the subject for close focus. The three large front elements stay still, and the photographer can adjust focus manually while autofocus is engaged. The patent plots aberrations at infinity and 1.5 m in Figures 8–10. It tabulates only the infinity spacings, so the model covers infinity focus at every zoom station. [Patent description and aberration figures](https://patents.google.com/patent/US5537259A/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef325.html)
 
-Canon specifies a closest focus of 1.5 m and 0.16× maximum magnification. Moving only group II in a paraxial calculation gives 9.08 mm of telephoto travel and an image magnification of −0.157 at that distance. The negative sign denotes an inverted image. The service manual gives 9.07 mm of travel. [Canon Camera Museum specifications](https://global.canon/en/c-museum/product/ef325.html)
+At the production lens's closest focus of 1.5 m from the film plane, C21-9792 (pp. 1-3–1-4) gives 0.06× magnification at 70 mm and 0.16× at 200 mm. A separate paraxial calculation for Embodiment 1 gives −0.059× and −0.157× at the two ends. The minus sign denotes an inverted image. The calculated telephoto travel is 9.08 mm against Canon's 9.07 mm. [Canon Camera Museum specifications](https://global.canon/en/c-museum/product/ef325.html) · [Canon focus-distance convention, p. 51](https://files.canon-europe.com/files/soft31263/manual/EOS40D_EN_Flat.pdf#page=51)
 
 ## Aperture and Field
 
-The glass rims are estimates from Figure 2. Three pairs of facing surfaces approach one another near the edge and require smaller clear radii than the outlines alone suggest. The opening of the diaphragm follows from the design f-number and gives a radius of about 17.27 mm. At full aperture the axial beam admitted by this iris clears the glass, and the chief ray reaches the 21.63 mm corner of a 36 × 24 mm frame across the zoom range. The glass rims vignette part of the off-axis pupil. The production lens also has a fixed diaphragm behind L15, shown in service Figure 1-5. Its opening is unknown and is omitted from the model.
+Patent Figure 2 and Canon's service Figure 1-5 locate the iris at r25 between L13 and L14. Its calculated radius is 17.27 mm at f/2.923. The glass rims follow Figure 2, with smaller clear radii at three narrow gaps to keep the facing surfaces apart. The two faces of L8 extend 0.1 mm beyond the figure estimate to clear the axial beam. At full aperture the iris limits the axial beam across the zoom range. The chief ray reaches the 21.63 mm corner of a 36 × 24 mm frame, where the glass rims vignette part of the pupil. The separate fixed diaphragm behind L15 in service Figure 1-5 has an unknown opening and is omitted from the model. [Patent Figure 2](https://patents.google.com/patent/US5537259A/en)
 
 ## Sources
 
 - Hideki Ogawa, _Zoom Lens_, US 5,537,259. Column 7 gives the prescription, Table 1 the group-power ratios and Figures 2 and 8–10 the section and aberrations. [Patent and original drawings](https://patents.google.com/patent/US5537259A/en)
 - Canon Camera Museum, _EF70–200mm f/2.8L USM_. Product specifications, extender compatibility and UD positions. [Museum entry](https://global.canon/en/c-museum/product/ef325.html) · [Optical construction](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef325-lens-construction.gif)
-- Canon, _EF 70–200mm 1:2.8L (Ultrasonic) Service Manual_, English edition, C21-9792 (1995). Figures 1-3 and 1-5 give the group movements, glass positions, diaphragms and axial dimensions.
+- _Canon EF 70-200mm f/2.8L USM service manual_, C21-9792, English edition (1995). Section 3 gives focus travel and magnification. Figures 1-3 and 1-5 show group movement, UD glass, diaphragms and axial dimensions.
+- Canon, _EOS 40D Instruction Manual_, p. 51. [Definition of minimum focusing distance](https://files.canon-europe.com/files/soft31263/manual/EOS40D_EN_Flat.pdf#page=51)

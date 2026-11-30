@@ -2,16 +2,14 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * Hideki Ogawa, US 5,537,259, first numerical embodiment (col. 7 and Fig. 2).
- * The radii, thicknesses and air spaces are in millimetres at the patent's scale.
- * The table gives four zoom gaps at infinity at 72.10, 135.00 and 194.01 mm.
- * At 62 intermediate stations groups II and III follow the linear relation
- * between d6 and d10 in each interval. Group IV is positioned for paraxial
- * focus on a fixed plane 235.52 mm behind r1. Groups I and V stay fixed, and
- * the track is held constant to the precision of the printed gaps. Group IV
- * reverses direction near the middle station. The patent gives no back focus.
- * Clear radii follow Fig. 2, with allowances for three narrow gaps and the
- * axial beam. The iris at r25 follows Fig. 2 and Canon's service drawing.
- * Its radius is calculated from f/2.923.
+ * The prescription is in millimetres. It gives four zoom gaps at infinity for
+ * 72.10, 135.00 and 194.01 mm. At 62 calculated stations, groups II and III
+ * follow the linear relation between d6 and d10 in each printed interval.
+ * Groups I and V stay fixed to the precision of the table. Group IV reverses
+ * near mid-zoom to hold paraxial focus 235.52 mm behind r1. Back focus is unlisted.
+ * Clear radii follow Fig. 2, with adjustments for three narrow gaps and the axial
+ * beam at L8. Fig. 2 and Canon's service drawing place the iris at r25. Its
+ * calculated radius at f/2.923 is 17.27 mm.
  */
 const LENS_DATA = {
   schema: 2,
@@ -142,7 +140,7 @@ const LENS_DATA = {
       focalLengthMm: -52.36,
       indexReference: "d",
       glass: "S-FSL5",
-      role: "Negative member of the first cemented pair in the moving third group.",
+      role: "Diverges the beam at the front of the cemented L7/L8 pair in group III.",
       cemented: "C1",
     },
     {
@@ -837,7 +835,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 1e15,
     description:
-      "Infinity focus only. Group II moves toward the subject for close focus. The patent gives spacings only at infinity.",
+      "Group II moves toward the subject for close focus. The model covers infinity focus at all 65 zoom stations because the patent gives no close-focus spacings.",
   },
   gaps: {
     "6": {
