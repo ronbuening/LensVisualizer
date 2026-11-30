@@ -26,6 +26,7 @@ import {
   opticalConfigurationOptionsForKey,
 } from "../../utils/catalog/lensCatalog.js";
 import { resolveTeleconverterKey, teleconverterOptionsForLens } from "../../utils/catalog/teleconverterCatalog.js";
+import useAfterLensLoad from "../hooks/useAfterLensLoad.js";
 import useLensAnalysisMarkdown from "../hooks/useLensAnalysisMarkdown.js";
 import usePreferences from "../../utils/state/usePreferences.js";
 import useURLSync from "../../utils/state/useURLSync.js";
@@ -251,29 +252,46 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
    * A compare-route switch carries shared MTF settings but rebuilds other query state.
    * The URL writer only reruns when the view state it watches changes, which a switch
    * on the other pane (or a swap of identical converters) does not do, so it is scheduled
-   * explicitly: the surviving pane's `a_tc` / `b_tc` must stay in a shareable URL. */
+   * explicitly: the surviving pane's `a_tc` / `b_tc` must stay in a shareable URL.
+   * A switch waits for the lens's prescription, since state must never name an unloaded lens. */
+  const afterLensLoad = useAfterLensLoad();
   const switchLensA = useCallback(
-    (key: string) => {
-      dispatch({ type: SET_LENS_A, key });
-      if (isComparePage) {
-        void navigate(buildLensNavigationUrl(`/compare/${key}/${lensKeyB}`, window.location.search), { replace: true });
-        updateURLWithSliders();
-      } else if (isLensPage && !state.lens.comparing) {
-        void navigate(buildLensNavigationUrl(`/lens/${key}`, window.location.search), { replace: true });
-      }
-    },
-    [dispatch, isLensPage, isComparePage, lensKeyB, state.lens.comparing, navigate, updateURLWithSliders],
+    (key: string) =>
+      afterLensLoad([key], () => {
+        dispatch({ type: SET_LENS_A, key });
+        if (isComparePage) {
+          void navigate(buildLensNavigationUrl(`/compare/${key}/${lensKeyB}`, window.location.search), {
+            replace: true,
+          });
+          updateURLWithSliders();
+        } else if (isLensPage && !state.lens.comparing) {
+          void navigate(buildLensNavigationUrl(`/lens/${key}`, window.location.search), { replace: true });
+        }
+      }),
+    [
+      afterLensLoad,
+      dispatch,
+      isLensPage,
+      isComparePage,
+      lensKeyB,
+      state.lens.comparing,
+      navigate,
+      updateURLWithSliders,
+    ],
   );
 
   const switchLensB = useCallback(
-    (key: string) => {
-      dispatch({ type: SET_LENS_B, key });
-      if (isComparePage) {
-        void navigate(buildLensNavigationUrl(`/compare/${lensKeyA}/${key}`, window.location.search), { replace: true });
-        updateURLWithSliders();
-      }
-    },
-    [dispatch, isComparePage, lensKeyA, navigate, updateURLWithSliders],
+    (key: string) =>
+      afterLensLoad([key], () => {
+        dispatch({ type: SET_LENS_B, key });
+        if (isComparePage) {
+          void navigate(buildLensNavigationUrl(`/compare/${lensKeyA}/${key}`, window.location.search), {
+            replace: true,
+          });
+          updateURLWithSliders();
+        }
+      }),
+    [afterLensLoad, dispatch, isComparePage, lensKeyA, navigate, updateURLWithSliders],
   );
 
   const swapLenses = useCallback(() => {
