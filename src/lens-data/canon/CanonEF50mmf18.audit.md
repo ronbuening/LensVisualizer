@@ -28,7 +28,7 @@ At f/1.85, the axial marginal ray clears all eleven glass surfaces. A real chief
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** Scaling the optical outlines in Figure 1 to the 35.22 mm vertex span gives 15.6 mm at R1/R2, 13.2 at R3/R4, about 11.6 at R5, 10.0 at R6, 9.9 at R7, 11.4 at R8, 11.6 at R9 and 12.6 at R10/R11. The R6 and R7 measurements end where the curved surfaces meet their bevels. At R5 the model uses 11.5 mm for the clearance described below.
+- **Clear radii.** Scaling the optical outlines in Figure 1 to the 35.22 mm vertex span gives 15.6 mm at R1/R2, 13.2 at R3/R4, about 11.6 at R5, 10.0 at R6, 9.9 at R7, 11.4 at R8, 11.6 at R9 and 12.6 at R10/R11. The R6 and R7 values are where the concave faces end. Figure 1 continues each with a flat land square to the axis, out to the edge of L3 at about 11.7 mm and the edge of L4 at 11.0 to 11.4 mm. The lands run to 11.5 mm on R6 and 11.4 mm on R7, level with R5 and R8. At R5 the model uses 11.5 mm for the clearance described below.
 - **Iris.** Figure 1 places the diaphragm about 57% of the way from R6 to R7. Canon’s section puts it at about 47%. The estimate of 54% leaves 6.318 mm ahead of the iris and 5.382 mm behind it. The printed aperture gives a calculated iris radius of 9.71 mm at this position. [Canon optical section](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef259-lens-construction.gif)
 - **Finite focus.** The patent tabulates infinity only. The whole lens moves 7.62 mm toward the object according to Canon’s service manual, p. V-2. Calculated rear gaps from infinity to close focus are 37.9295, 39.2782, 40.5482, 41.7023, 42.9595, 44.3397 and 45.5495 mm. The endpoint is 0.4526 m from object to film at −0.1478×. Each of the seven spacings reproduces its paraxial conjugate within 0.00005 mm at the film. Linear interpolation in reciprocal object-to-film distance gives a maximum finite-distance image error of 0.01661 mm. Including the short range of travel displayed as infinity, the error stays below 0.01847 mm. Six positions give a best possible error of about 0.0205 mm before rounding the gaps.
 
@@ -47,6 +47,14 @@ The name follows Canon’s March 1987 EF50mm f/1.8 listing. AFD is the service m
 - Ohara catalog equivalents supply dispersion curves for L1 through L6, respectively S-BSM10, S-BAH27, S-TIM25, S-TIM35, S-LAH52 and S-LAL10. In that order, the catalog indices minus the printed indices are −1.1, −4.2, −0.2, −3.2, −4.2 and −4.7 millionths. The Abbe-number differences are +0.05, +0.04, 0.00, +0.03, +0.03 and +0.03.
 
 At infinity the model gives 51.57 mm effective focal length, f/1.85, 37.93 mm paraxial back focus and a 9.71 mm iris radius. The calculated limiting half-field is 29.0°.
+
+2026-11-30 rim review:
+
+- R6 gains a flat land from its 10.0 mm clear edge out to 11.5 mm. Figure 1 ends the concave face 10.1 mm from the axis on both sides and continues with a stroke square to the axis to the edge of L3, drawn at 11.7 mm. The land stops at 11.5 mm, level with R5.
+- R7 gains a flat land from its 9.9 mm clear edge out to 11.4 mm, level with R8. Figure 1 ends the concave face at 9.9 mm above the axis and 9.7 mm below, with the edge of L4 at 11.4 and 11.0 mm.
+- No clear radius changed. Scaled to the 35.22 mm vertex span, the figure gives 15.7 mm at R1/R2, 13.2 at R3/R4, 11.6 at R9 and 12.6 at R10/R11, all within 0.1 mm of the values in use. The R6 arc confirms the scale radially: it is drawn 3.9 mm deep at 10.1 mm from the axis, against 3.8 mm for its 15.32 mm radius.
+- The lands lie outside the clear apertures and block no ray that passed before. Corner illumination at full aperture and infinity is 36.0% before and after. The f/1.85 aperture, the 29.0° limiting half-field and the corner chief ray at the closest focus are unchanged.
+- Canon’s dimensioned section on p. V-1 of the service manual ends the same two faces near 10.4 and 9.9 mm, with bevelled glass outside them. It draws L2 and L3 to about 12.8 mm and L4, L5 and L6 to 11.9 mm. Where the two drawings differ, the heights follow the patent figure.
 
 ## Remaining Questions
 

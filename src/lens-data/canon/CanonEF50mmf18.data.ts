@@ -6,6 +6,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Both publications print a back focus of 38.81 mm. The table gives 37.9295 mm
  * paraxially, which sets the infinity image plane.
  * Clear radii follow Figure 1. R5 is reduced by 0.1 mm to 11.5 mm where L2 nearly touches L3.
+ * The concave faces R6 and R7 end at 10.0 and 9.9 mm. Flat lands continue to the edges of
+ * L3 and L4 at 11.5 and 11.4 mm, as Figure 1 draws them.
  * The iris lies an estimated 54% of the way from R6 to R7, between its positions in the
  * patent and Canon drawings. Its radius is calculated for the printed f/1.85.
  * The patent tabulates only the lens at infinity. All seven image gaps are calculated
@@ -124,9 +126,9 @@ const LENS_DATA = {
     { label: "3", R: 21.51, sd: 13.2, medium: 2, d: 4.35 },
     { label: "4", R: 40.31, sd: 13.2, d: 0.92 },
     { label: "5", R: 78.44, sd: 11.5, medium: 3, d: 1.4 },
-    { label: "6", R: 15.32, sd: 10.0, d: 6.318 },
+    { label: "6", R: 15.32, sd: 10.0, rimExtensionSd: 11.5, d: 6.318 },
     { label: "STO", R: "flat", d: 5.382 },
-    { label: "7", R: -15.83, sd: 9.9, medium: 4, d: 1.1 },
+    { label: "7", R: -15.83, sd: 9.9, rimExtensionSd: 11.4, medium: 4, d: 1.1 },
     { label: "8", R: 135.97, sd: 11.4, medium: 5, d: 5.7 },
     { label: "9", R: -21.24, sd: 11.6, d: 0.15 },
     { label: "10", R: 162.15, sd: 12.6, medium: 6, d: 3.0 },
