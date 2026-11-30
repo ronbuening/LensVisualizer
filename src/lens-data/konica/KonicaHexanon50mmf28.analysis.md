@@ -24,7 +24,7 @@ The individual focal lengths below are for each element in air.
 
 ### L1 and L2 — Front cemented doublet
 
-- **L1, biconvex positive.** nd = 1.67042, νd = 47.1, f = +19.76 mm. This high-index element supplies the front group's converging power. Its glass has no exact catalog match.
+- **L1, biconvex positive.** nd = 1.67042, νd = 47.1, f = +19.76 mm. This high-index element supplies the front group's converging power. No catalog glass matches it exactly. Hoya BAF10, 0.0004 lower in index, supplies the shape of its dispersion curve.
 - **L2, plano-concave negative.** nd = 1.60342, νd = 38.0, f = −58.62 mm. Its concave front face is cemented to L1 at R2. The more dispersive glass matches Schott F5, and its plane rear face at R3 opens onto the first air space.
 
 ### L3 — Biconcave singlet
@@ -34,11 +34,11 @@ nd = 1.64769, νd = 33.9, Schott SF2 equivalent, f = −17.49 mm. L3 diverges th
 ### L4 and L5 — Rear cemented doublet
 
 - **L4, negative meniscus.** nd = 1.58144, νd = 40.8, Schott LF5 equivalent, f = −31.10 mm. The shallow front face at R6 faces the iris. Its cemented rear face at R7 has a radius of 17.08 mm, against 313.335 mm at R6.
-- **L5, biconvex positive.** nd = 1.67042, νd = 47.1, f = +15.58 mm. L5 brings the beam to the film and has the same unidentified glass coordinates as L1.
+- **L5, biconvex positive.** nd = 1.67042, νd = 47.1, f = +15.58 mm. L5 brings the beam to the film and uses the same glass as L1, with the same BAF10 dispersion curve.
 
 ## Glass Identification and Design Conditions
 
-The patent specifies refractive indices at the d-line and Abbe numbers. The three Schott equivalents supply dispersion curves for L2–L4. The glassmakers and melts are unknown. The two outer positive elements each exceed the patent's minimum index of 1.66. Their Abbe numbers are 1.239 and 1.154 times those of their respective negative partners, both within the claimed range of 1.1 to 1.3. L3 exceeds the stated index of 1.64 (JP S27-3023 B, pp. 1–2).
+The patent specifies refractive indices at the d-line and Abbe numbers. The three Schott equivalents supply dispersion curves for L2–L4. No catalog row matches the 1.67042/47.1 glass of L1 and L5. Hoya BAF10 (1.67003/47.19) stands in as a spectral proxy. The printed index and Abbe number are kept, and the catalog glass supplies only the shape of the dispersion curve. The glassmakers and melts are unknown. The two outer positive elements each exceed the patent's minimum index of 1.66. Their Abbe numbers are 1.239 and 1.154 times those of their respective negative partners, both within the claimed range of 1.1 to 1.3. L3 exceeds the stated index of 1.64 (JP S27-3023 B, pp. 1–2).
 
 At the stated focal length, R1/F = 0.3992 and R5/F = 0.3568 exceed the lower bounds of 0.39 and 0.34. The first air gap is 0.0576F, below 0.07F, and the absolute ratio of the two cemented radii is 2.07. The focal-length-normalized Petzval sum is 0.321, within Kazamaki's limit of 0.35 (JP S27-3023 B, description and claim).
 
@@ -53,3 +53,4 @@ Figure 1 of the patent omits the diaphragm. In the manual's section the iris mar
 - Tomokazu Kazamaki, *写真用対物レンズ* (Photographic objective lens), JP S27-3023 B, August 12, 1952. Pages 1–2 give the sole example and claim. Page 3 shows the optical section and aberration plots.
 - Konica's instruction manual gives the camera format, lens section, marked apertures and focusing mechanism. [Konica II instruction manual](https://www.cameramanuals.org/konica/konica_ii.pdf)
 - The model comparison dates the Konica II and distinguishes its Heliar-type 50 mm f/2.8 from the IIA's 48 mm f/2. [Review of the Konica IIA, model table](https://davidde.com/2023/11/15/review-the-konica-iia/)
+- Catalog dispersion data for the Schott equivalents and the Hoya BAF10 proxy. [Schott optical glass downloads](https://www.schott.com/en-us/products/optical-glass-p1000267/downloads) · [Hoya optical glass data](https://www.hoya-opticalworld.com/english/datadownload/index.html)

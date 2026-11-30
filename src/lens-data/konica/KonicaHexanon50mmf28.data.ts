@@ -4,6 +4,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Tomokazu Kazamaki's sole example in JP S27-3023 B gives infinity at F = 100 mm
  * and f/2.8. A ×0.5 scale converts the radii and spacings to the nominal 50 mm.
  * The d-line indices and Abbe numbers are as printed. Schott names are catalog equivalents.
+ * No catalog glass matches L1 and L5. Hoya BAF10 supplies only the shape of their dispersion curve.
  * Clear radii follow Figure 1. The front doublet uses 8.72 mm to clear f/2.8,
  * within the reading uncertainty of the 8.68 mm drawn rim. Figure 1 bevels the rear
  * corners of L3, ending the R5 cap at 0.90 of the edge height. The model ends that cap
@@ -50,7 +51,7 @@ const LENS_DATA = {
       vd: 47.1,
       indexReference: "d",
       focalLengthMm: 19.76,
-      glass: "Unmatched (nd 1.67042 / νd 47.1)",
+      glass: "BAF10 (Hoya catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
       role: "Supplies the positive power of the front doublet.",
       cemented: "C1",
     },
@@ -101,7 +102,7 @@ const LENS_DATA = {
       vd: 47.1,
       indexReference: "d",
       focalLengthMm: 15.58,
-      glass: "Unmatched (nd 1.67042 / νd 47.1)",
+      glass: "BAF10 (Hoya catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
       role: "Converges the beam from L4 toward the film.",
       cemented: "C2",
     },

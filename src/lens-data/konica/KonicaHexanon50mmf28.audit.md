@@ -29,7 +29,7 @@ The 21.63 mm corner chief ray clears the glass at infinity and at the calculated
 - **Rear land of L3.** Figure 1 bevels both rear corners of L3. The R5 curve ends at 0.90 of the edge height, 0.86 above the axis and 0.93 below. At the drawing's 17.53 dots per lens millimetre, one dot at the curve end and at the edge changes that share by ±0.015. The manual's section draws the same bevel at about 0.86. The f/2.8 beams reach 6.85 mm on R5, past the drawn 6.62 mm. The model therefore ends the curve at 6.90 mm, 0.93 of the edge, on a flat land 1.39 mm behind the vertex. This is the least height that clears the beams by 0.05 mm. [Konica II optical section](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4)
 - **Diaphragm.** The patent draws no iris. The marks in the camera manual lie about 2.74 mm behind R5, supporting the 2.76 mm placement. The stated f/2.8 determines the iris radius. [Konica II optical section](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4)
 - **Focus.** The patent gives infinity only. The manual describes movement of the whole lens mount. Treating its 3.3 ft mark as 1,005.84 mm from subject to film gives 2.769 mm of calculated forward travel and a rear gap of 42.895 mm. Rounding the two film distances to four decimal places leaves less than 0.00003 mm of image-plane error at either endpoint. [Konica II manual, p. 7](https://www.cameramanuals.org/konica/konica_ii.pdf#page=7)
-- **Glass.** The patent gives d-line indices and Abbe numbers for five elements. The three Schott equivalents supply dispersion curves for L2–L4. L1 and L5 share the unmatched pair 1.67042/47.1.
+- **Glass.** The patent gives d-line indices and Abbe numbers for five elements. The three Schott equivalents supply dispersion curves for L2–L4. L1 and L5 share the pair 1.67042/47.1, which no catalog row matches. Hoya BAF10 supplies their dispersion curve as a spectral proxy.
 
 ## Product Identification
 
@@ -50,6 +50,11 @@ At infinity the model gives 49.989 mm effective focal length, f/2.80 and 40.126 
 - R5 gained a flat land 1.39 mm behind its vertex, from the 6.90 mm curve end to the 7.39 mm edge. Figure 1 and the manual's section both bevel the rear corners of L3. The drawn curve end of 6.62 mm would cut the f/2.8 beams, so the land starts at the least height that clears them. [Konica II optical section, p. 4](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4)
 - No clear semi-diameter changed. The drawn edge heights still give 8.72 mm on R1–R3, 7.39 mm on R4–R5 and 7.43 mm on R6–R8.
 - Corner illumination is unchanged at 41.4% at infinity and 45.2% at the 3.3 ft setting. The land stops no ray at either setting.
+
+2026-11-30 glass review:
+
+- L1 and L5 changed from unmatched to Hoya BAF10 as a spectral proxy. The catalog row is 1.67003/47.19, which is 0.00039 lower in index and 0.09 higher in Abbe number than the printed 1.67042/47.1.
+- A spectral proxy keeps the printed index and Abbe number. It takes only the shape of the dispersion curve from a catalog glass within 0.002 in index and 0.25 in Abbe number, and it does not identify the 1951 glass. The change moves the calculated violet focus by about 0.02 mm.
 
 ## Remaining Questions
 
