@@ -7,16 +7,16 @@
 **Filed:** January 30, 1951\
 **Published:** August 12, 1952\
 **Inventors:** Tomokazu Kazamaki (風巻友一)\
-**Assignee:** No organization named. Kazamaki filed in his own name.\
+**Assignee:** None named. Tomokazu Kazamaki was both inventor and applicant.\
 **Example details:** The sole example gives the infinity prescription on pp. 1–2 and the optical section in Figure 1. A uniform ×0.5 scale converts all radii and spacings from the stated 100 mm focal length to the Hexanon's nominal 50 mm focal length.
 
-The patent names no camera. The strongest evidence for the Konica II is its manual's section drawing. When the first and last glass vertices are aligned with the prescription, all six interior vertices agree within 0.10 mm. Both sections show the plane exit face of the front doublet, the biconcave singlet and the rear cemented pair, with every curvature facing the same way. The January filing also falls in the Konica II's 1951 introduction year. Together these support a strong identification. The 48 mm f/2 Hexanon on the later Konica IIA has six elements in five groups and is a different design. [Konica II manual, optical section](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4) · [Specifications of Konica II models](https://davidde.com/2023/11/15/review-the-konica-iia/)
+The Konica II manual's optical section strongly identifies the patent example with the camera's 50 mm f/2.8 Hexanon. With the first and last glass vertices aligned, the six interior vertices agree within 0.10 mm. Both drawings show the front doublet's plane exit face, the biconcave singlet and the rear cemented pair, with matching curvature signs throughout. The January filing falls in the Konica II's 1951 introduction year. The patent names no camera or company. The IIF also carried a five-element 50 mm f/2.8 Hexanon, while the later IIA's 48 mm f/2 has six elements in five groups. [Konica II manual, p. 4](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4) · [Specifications of Konica II models](https://davidde.com/2023/11/15/review-the-konica-iia/)
 
 ## Optical Architecture
 
-Two positive doublets surround a negative singlet in a Heliar-type arrangement. Their focal lengths from front to rear are +28.34, −17.49 and +29.05 mm. The air space before the singlet is 2.88 mm. The 4.04 mm air space behind it contains the diaphragm. The glass spans 19.68 mm from R1 to R8. [Patent, pp. 1–3](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S27-003023/12/ja)
+Two positive doublets surround a negative singlet in a Heliar-type arrangement. Their focal lengths from front to rear are +28.34, −17.49 and +29.05 mm. The air space before the singlet is 2.88 mm. The 4.04 mm air space behind it contains the diaphragm. The glass spans 19.68 mm from R1 to R8 (JP S27-3023 B, pp. 1–3). Konica's manual describes a hard Konicoat coating on all six air-to-glass surfaces. [Konica II manual, p. 4](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4)
 
-The prescription gives 49.989 mm at f/2.80, within 0.011 mm of the marked 50 mm. Figures 3 and 4 plot aberrations out to 24° off axis. At infinity the chief ray reaches the corner of the 24 × 36 mm film frame at 23.39°. With clear radii read from Figure 1, about 41% of the wide-open pupil area transmits at that corner. [Patent, Figs. 1, 3 and 4](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S27-003023/12/ja) · [Konica II manual](https://www.cameramanuals.org/konica/konica_ii.pdf)
+The prescription gives 49.989 mm at f/2.80, within 0.011 mm of the marked 50 mm. Figures 3 and 4 plot aberrations out to 24° off axis. At infinity the chief ray reaches the corner of the 24 × 36 mm film frame at 23.4°. Figure 1 gives a front-doublet clear radius of about 8.68 mm. A radius of 8.72 mm passes the full f/2.8 beam and is within the drawing's reading uncertainty. With the other rims as drawn, about 41% of the wide-open pupil area transmits at that corner. [Konica II manual, camera format](https://www.cameramanuals.org/konica/konica_ii.pdf)
 
 ## Element-by-Element Analysis
 
@@ -38,18 +38,18 @@ nd = 1.64769, νd = 33.9, Schott SF2 equivalent, f = −17.49 mm. L3 diverges th
 
 ## Glass Identification and Design Conditions
 
-The patent specifies refractive indices at the d-line and Abbe numbers. The three Schott equivalents supply dispersion curves for L2–L4. The glassmakers and melts are unknown. The two outer positive elements each exceed the patent's minimum index of 1.66. Their Abbe numbers are 1.239 and 1.154 times those of their respective negative partners, both within the claimed range of 1.1 to 1.3. L3 exceeds the stated index of 1.64. [Patent, pp. 1–2](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S27-003023/12/ja)
+The patent specifies refractive indices at the d-line and Abbe numbers. The three Schott equivalents supply dispersion curves for L2–L4. The glassmakers and melts are unknown. The two outer positive elements each exceed the patent's minimum index of 1.66. Their Abbe numbers are 1.239 and 1.154 times those of their respective negative partners, both within the claimed range of 1.1 to 1.3. L3 exceeds the stated index of 1.64 (JP S27-3023 B, pp. 1–2).
 
-At the stated focal length, R1/F = 0.3992 and R5/F = 0.3568 exceed the lower bounds of 0.39 and 0.34. The first air gap is 0.0576F, below 0.07F, and the absolute ratio of the two cemented radii is 2.07. The focal-length-normalized Petzval sum is 0.321, within Kazamaki's limit of 0.35. [Patent, claim and description](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S27-003023/12/ja)
+At the stated focal length, R1/F = 0.3992 and R5/F = 0.3568 exceed the lower bounds of 0.39 and 0.34. The first air gap is 0.0576F, below 0.07F, and the absolute ratio of the two cemented radii is 2.07. The focal-length-normalized Petzval sum is 0.321, within Kazamaki's limit of 0.35 (JP S27-3023 B, description and claim).
 
 ## Focus Mechanism
 
-The focusing lever moves the entire lens mount, including the diaphragm. The patent prints only the infinity prescription and gives no back focus. The calculated paraxial image is 40.1258 mm behind R8. At the manual's nearest mark of 3.3 ft, taking the distance from object to film gives 1.00584 m. Moving the whole lens 2.7688 mm toward the subject increases the rear gap to 42.8946 mm. The corresponding image magnification is −0.0554×. Both the travel and magnification are calculated. [Konica II manual, focusing instructions and depth-of-field table](https://www.cameramanuals.org/konica/konica_ii.pdf)
+The focusing lever moves the whole lens mount, including the diaphragm, between stops at infinity and 3.3 ft (about 1.0 m). Releasing the catch at infinity lets the mount retract for storage. The patent gives only the infinity prescription and omits the back focus. The paraxial image lies 40.126 mm behind R8. Treating the 3.3 ft mark as a subject-to-film distance gives a calculated forward travel of 2.769 mm, a rear gap of 42.895 mm and a magnification of −0.0554×. The manual does not specify the distance scale's reference point. [Konica II manual, p. 7](https://www.cameramanuals.org/konica/konica_ii.pdf#page=7)
 
-Figure 1 of the patent omits the diaphragm. In the manual's section the iris marks lie about 2.74 mm behind R5. The model places the iris 2.76 mm behind R5 and 1.28 mm in front of R6, giving a calculated iris radius of 6.987 mm at f/2.8. The manual lists apertures from f/2.8 through f/22. [Konica II manual, optical section](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4)
+Figure 1 of the patent omits the diaphragm. In the manual's section the iris marks lie about 2.74 mm behind R5. The model places the iris 2.76 mm behind R5 and 1.28 mm in front of R6, giving a calculated iris radius of 6.987 mm at f/2.8. The manual's depth-of-field table lists full stops from f/2.8 through f/22. [Konica II optical section, p. 4](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4) · [Depth-of-field table, p. 15](https://www.cameramanuals.org/konica/konica_ii.pdf#page=15)
 
 ## Sources
 
-- Kazamaki's three-page patent gives the example, claim and aberration plots. [JP S27-3023 B, J-PlatPat](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S27-003023/12/ja)
+- Tomokazu Kazamaki, *写真用対物レンズ* (Photographic objective lens), JP S27-3023 B, August 12, 1952. Pages 1–2 give the sole example and claim. Page 3 shows the optical section and aberration plots.
 - Konica's instruction manual gives the camera format, lens section, marked apertures and focusing mechanism. [Konica II instruction manual](https://www.cameramanuals.org/konica/konica_ii.pdf)
 - The model comparison dates the Konica II and distinguishes its Heliar-type 50 mm f/2.8 from the IIA's 48 mm f/2. [Review of the Konica IIA, model table](https://davidde.com/2023/11/15/review-the-konica-iia/)

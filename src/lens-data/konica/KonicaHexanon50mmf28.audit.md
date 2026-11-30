@@ -2,11 +2,13 @@
 
 ## Source
 
-Tomokazu Kazamaki (風巻友一) filed Japanese application 昭26-1451 in his own name on January 30, 1951. JP S27-3023 B appeared on August 12, 1952. Pages 1–2 give one infinity prescription at F = 100 mm and 1:2.8. All radii and spacings carry a uniform ×0.5 scale for the 50 mm Hexanon. Figure 1 shows the section, and Figures 2–4 show the aberrations. [JP S27-3023 B](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S27-003023/12/ja)
+Tomokazu Kazamaki (風巻友一) filed *写真用対物レンズ* (Photographic objective lens), Japanese application 昭26-1451, in his own name on January 30, 1951. JP S27-3023 B appeared on August 12, 1952. Pages 1–2 give the sole infinity prescription at F = 100 mm and 1:2.8. Page 3 shows the optical section in Figure 1 and aberrations in Figures 2–4.
+
+The Konica II instruction manual identifies the camera's 50 mm f/2.8 Hexanon. Page 4 gives the lens section, page 7 describes the mount and its focusing limits, and page 15 tabulates depth of field at each full stop. [Konica II instruction manual](https://www.cameramanuals.org/konica/konica_ii.pdf)
 
 ## Transcription Check
 
-All eight radii, seven axial spacings and five d-line refractive-index and Abbe-number pairs agree with the printed table. R2, R4 and R8 are negative. R3 is plane. The surfaces shared by L1/L2 and L4/L5 are R2 and R7 respectively. The two distances on either side of the iris, 2.76 and 1.28 mm, sum to the scaled R5–R6 gap of 4.04 mm.
+All eight radii, seven axial spacings and five d-line refractive-index and Abbe-number pairs agree with the gazette page images at the printed precision after allowing for scale. R2, R4 and R8 are negative. R3 is plane. The surfaces shared by L1/L2 and L4/L5 are R2 and R7 respectively. The two distances on either side of the iris, 2.76 and 1.28 mm, sum to the scaled R5–R6 gap of 4.04 mm.
 
 ## First-Order Check
 
@@ -25,8 +27,8 @@ The 21.63 mm corner chief ray clears the glass at infinity and at the calculated
 
 - **Clear semi-diameters.** Scaling Figure 1 to the 19.68 mm glass span gives 8.68, 7.39 and 7.43 mm for the three components. At 8.68 mm the front doublet limits the aperture to f/2.81. A common 8.72 mm rim on R1–R3 is the least increase at 0.01 mm precision that clears the f/2.8 iris, within the drawing's reading uncertainty. R4–R5 use 7.39 mm and R6–R8 use 7.43 mm.
 - **Diaphragm.** The patent draws no iris. The marks in the camera manual lie about 2.74 mm behind R5, supporting the 2.76 mm placement. The stated f/2.8 determines the iris radius. [Konica II optical section](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4)
-- **Focus.** The patent gives infinity only. The manual describes movement of the whole lens mount. Treating its 3.3 ft mark as 1,005.84 mm from subject to film gives 2.7688 mm of calculated forward travel and a rear gap of 42.8946 mm. Rounding the two film distances to four decimals leaves less than 0.00003 mm of image-plane error at either endpoint. [Konica II instruction manual](https://www.cameramanuals.org/konica/konica_ii.pdf)
-- **Glass.** The three catalog equivalents reproduce the printed indices. Catalog minus patent Abbe numbers are +0.03 for Schott F5 (L2), −0.05 for Schott SF2 (L3) and +0.05 for Schott LF5 (L4). L1 and L5 have the same unmatched 1.67042/47.1 pair.
+- **Focus.** The patent gives infinity only. The manual describes movement of the whole lens mount. Treating its 3.3 ft mark as 1,005.84 mm from subject to film gives 2.769 mm of calculated forward travel and a rear gap of 42.895 mm. Rounding the two film distances to four decimal places leaves less than 0.00003 mm of image-plane error at either endpoint. [Konica II manual, p. 7](https://www.cameramanuals.org/konica/konica_ii.pdf#page=7)
+- **Glass.** The patent gives d-line indices and Abbe numbers for five elements. The three Schott equivalents supply dispersion curves for L2–L4. L1 and L5 share the unmatched pair 1.67042/47.1.
 
 ## Product Identification
 
@@ -34,7 +36,13 @@ Konica's manual identifies the five-element 50 mm f/2.8 Hexanon and shows its se
 
 ## Corrections, 2026-11-30
 
-The infinity image plane follows the calculated paraxial back focus. A plane 39.811 mm behind R8 minimizes wide-open axial RMS spot size but falls 0.315 mm ahead of paraxial focus. The 40.1258 mm gap sets the reference for whole-lens focusing. Figure 1 supplies the glass outlines, and the camera manual supplies the 24 × 36 mm format, f/2.8–22 aperture scale and 3.3 ft near limit. [Konica II instruction manual](https://www.cameramanuals.org/konica/konica_ii.pdf)
+- A uniform ×0.5 scale brings the patent's radii and axial spacings to the Hexanon's nominal 50 mm focal length. The printed glass values and f/2.8 aperture carry over directly.
+- Figure 1 replaces estimated clear radii of 10.5, 8.5 and 9 mm with 8.72, 7.39 and 7.43 mm for the front doublet, singlet and rear doublet. The front rim includes the 0.04 mm allowance needed to pass f/2.8. The manual's drawing locates the iris within the R5–R6 gap. [Konica II optical section, p. 4](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4)
+- The infinity film plane moved from 39.811 mm behind R8, where the wide-open axial RMS spot size is smallest, to the paraxial back focus 0.315 mm farther back. This gives the reference for the calculated near setting. The lens and diaphragm move together to the manual's 3.3 ft limit. [Konica II manual, p. 7](https://www.cameramanuals.org/konica/konica_ii.pdf#page=7)
+- The lens identification follows the section drawing. The manual also supplies the 24 × 36 mm frame and the f/2.8–22 aperture scale. The two cemented pairs correspond to the shared surfaces R2 and R7. [Konica II instruction manual](https://www.cameramanuals.org/konica/konica_ii.pdf) · [Depth-of-field table, p. 15](https://www.cameramanuals.org/konica/konica_ii.pdf#page=15)
+- Schott F5, SF2 and LF5 match the printed indices of L2, L3 and L4 to five decimal places. Their catalog-minus-patent differences (Δnd, Δνd) are (+0.00000026, +0.03), (−0.00000091, −0.05) and (+0.00000042, +0.05), respectively.
+
+At infinity the model gives 49.989 mm effective focal length, f/2.80 and 40.126 mm paraxial back focus from R8.
 
 ## Remaining Questions
 

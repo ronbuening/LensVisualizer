@@ -1,21 +1,16 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * JP S27-3023 B, Tomokazu Kazamaki's sole example. The patent gives the
- * infinity prescription at F = 100 mm and f/2.8. Its radii and spacings are
- * scaled uniformly by ×0.5 for the 50 mm Hexanon. The d-line glass data
- * retain their printed values. The Schott names identify catalog equivalents.
- *
- * The clear semi-diameters come from Figure 1. The front doublet measures
- * 8.68 mm from the axis and uses 8.72 mm, within the drawing's reading
- * uncertainty, to pass the f/2.8 beam. The figure omits the iris. The Konica II
- * manual locates it about 2.74 mm behind R5, compared with 2.76 mm here.
- * Its radius follows from the stated aperture. The unprinted infinity image
- * distance is the 40.1258 mm paraxial back focus from R8.
- *
- * The manual describes movement of the whole lens mount. The patent gives
- * infinity only. The calculated rear gap at the 3.3 ft mark is 42.8946 mm,
- * taking the marked distance from object to film.
+ * Tomokazu Kazamaki's sole example in JP S27-3023 B gives infinity at F = 100 mm
+ * and f/2.8. A ×0.5 scale converts the radii and spacings to the nominal 50 mm.
+ * The d-line indices and Abbe numbers are as printed. Schott names are catalog equivalents.
+ * Clear radii follow Figure 1. The front doublet uses 8.72 mm to clear f/2.8,
+ * within the reading uncertainty of the 8.68 mm drawn rim. Figure 1 omits the iris.
+ * The Konica II manual shows it about 2.74 mm behind R5. The model uses 2.76 mm
+ * and calculates the iris radius from f/2.8. The patent gives no back focus.
+ * At infinity the film lies at paraxial focus, 40.126 mm behind R8. The whole mount
+ * moves forward to focus. At the manual's 3.3 ft mark, the calculated rear gap is
+ * 42.895 mm, assuming the marked distance runs from subject to film.
  */
 const LENS_DATA = {
   schema: 2,
@@ -31,7 +26,7 @@ const LENS_DATA = {
     groupCount: 3,
     focalLengthMm: { marketing: 50, design: 49.99 },
     fNumber: { marketing: 2.8, design: 2.8 },
-    specs: ["5 ELEMENTS / 3 GROUPS", "DESIGN f = 49.99 mm", "ALL SPHERICAL", "UNIT FOCUS"],
+    specs: ["5 ELEMENTS / 3 GROUPS", "ALL SPHERICAL", "UNIT FOCUS"],
     closeFocusM: { marketing: 1 },
   },
   source: {
@@ -122,7 +117,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 1.00584,
     description:
-      "The focusing lever moves the whole lens toward the subject. At the 3.3 ft mark, the calculated extension is 2.77 mm from infinity.",
+      "The lever moves the whole lens toward the subject. Taking the 3.3 ft mark as the distance from subject to film gives 2.77 mm of forward travel from infinity.",
   },
   gaps: { "8": { label: "BF", values: [[40.1258, 42.8946]] } },
   aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
