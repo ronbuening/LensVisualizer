@@ -7,6 +7,7 @@ export type { ImageHeightInversionResult } from "./field/imageHeight.js";
 export { offsetVectorFieldRay } from "./field/launch.js";
 export type { FieldGeometryState, OffsetVectorFieldRay, VectorFieldRayLaunch } from "./field/launch.js";
 export {
+  axialFanSemiDiameterForRuntimeLens,
   chiefRayImageHeightAccurateForRuntimeLens,
   chiefRayImageHeightForRuntimeLens,
   computeAnalysisFieldGeometryAtState,

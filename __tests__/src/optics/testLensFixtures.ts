@@ -183,6 +183,28 @@ export function buildImageGapFocusLens(range: [number, number], key = "test-imag
   return buildFixture({ key, surfaces: simplePositiveSurfaces(1, 5, range[0]), var: { "2": range } });
 }
 
+/**
+ * Two singlets with the stop between them. Focusing moves the stop and the rear singlet back until the stop sits at the
+ * front singlet's rear focus, so at close focus the paraxial entrance pupil is at infinity while the lens images an
+ * object about 56 mm ahead, as a macro lens's pupil can recede through infinity before 1:1.
+ */
+export function buildRecedingPupilFocusLens(key = "test-receding-pupil-focus"): RuntimeLens {
+  return buildFixture({
+    key,
+    nominalFno: 4,
+    fstopSeries: [4, 5.6, 8, 11, 16],
+    elements: [BASE_ELEMENT, { ...BASE_ELEMENT, id: 2, label: "L2" }],
+    surfaces: [
+      { label: "1", R: 50, nd: 1.5168, sd: 15, d: 5, elemId: 1 },
+      { label: "2", R: -50, nd: 1.0, sd: 15, d: 30, elemId: 0 },
+      { label: "STO", R: 1e15, nd: 1.0, sd: 5, d: 5, elemId: 0 },
+      { label: "3", R: 50, nd: 1.5168, sd: 15, d: 5, elemId: 2 },
+      { label: "4", R: -50, nd: 1.0, sd: 15, d: 30, elemId: 0 },
+    ],
+    var: { "2": [30, 47.54], "4": [30, 40] },
+  });
+}
+
 export function buildLayoutLens(thicknesses: readonly [number, number, number]): RuntimeLens {
   return buildFixture({
     key: "test-layout-lens",

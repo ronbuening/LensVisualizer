@@ -12,6 +12,7 @@ import type { ChiefRaySolveResult } from "../field/chiefRaySolve.js";
 import { solveChiefRay, solveChiefRayBoundingSphere } from "../field/chiefRaySolve.js";
 import type { EntrancePupilState } from "../field/geometry.js";
 import {
+  axialFanSemiDiameter,
   computeFieldGeometry,
   conjugateK,
   entrancePupil,
@@ -356,6 +357,32 @@ export function entrancePupilAtState(
   aberrationT = 0,
 ): EntrancePupilState {
   return entrancePupil(prepareState(compiledLensFromRuntime(L), focusT, zoomT, aberrationT), { stopSD, geometry });
+}
+
+/**
+ * First-vertex semi-height of a centered diagram fan launched with slope `slopePerHeight` × height, so its rays leave
+ * one axial point and its paraxial ray meets the stop rim (`axialFanSemiDiameter`).
+ *
+ * @param stopSD - current physical stop semi-diameter in mm
+ * @param slopePerHeight - launch slope per mm of launch height, in 1/mm (the Tracks Focus `conjugateK`)
+ * @param focusT - normalized focus position
+ * @param zoomT - normalized zoom position
+ * @param L - runtime lens prescription
+ * @param aberrationT - normalized aberration control position
+ * @returns semi-height in mm; null for folded paths and a fan whose paraxial ray crosses the stop on axis
+ */
+export function axialFanSemiDiameterForRuntimeLens(
+  stopSD: number,
+  slopePerHeight: number,
+  focusT: number,
+  zoomT: number,
+  L: RuntimeLens,
+  aberrationT = 0,
+): number | null {
+  return axialFanSemiDiameter(prepareState(compiledLensFromRuntime(L), focusT, zoomT, aberrationT), {
+    stopSD,
+    slopePerHeight,
+  });
 }
 
 /**

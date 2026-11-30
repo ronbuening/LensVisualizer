@@ -88,7 +88,11 @@ import MeridionalComaSection from "../components/display/analysis/aberrations/Me
 import SagittalComaSection from "../components/display/analysis/aberrations/SagittalComaSection.js";
 import SphericalAberrationSection from "../components/display/analysis/aberrations/SphericalAberrationSection.js";
 import { computeOffAxisTraceGeometry } from "../components/hooks/offAxisRayUtils.js";
-import { compileRaySegment, filterChannels } from "../components/hooks/raySegmentUtils.js";
+import {
+  centeredFanLaunchSemiDiameter,
+  compileRaySegment,
+  filterChannels,
+} from "../components/hooks/raySegmentUtils.js";
 import type { ChromaticRaySegment } from "../components/hooks/useChromaticRays.js";
 import type { RaySegment } from "../components/hooks/useOnAxisRays.js";
 import type { FieldGeometryState } from "../optics/fieldGeometry.js";
@@ -963,6 +967,16 @@ function buildScenarioSnapshot(L: RuntimeLens, scenario: ScenarioConfig): Scenar
 function computeRayWork(snapshot: ScenarioSnapshot): RayWorkResult {
   const { L, scenario, zPos, IMG_MM, focusT, zoomT, aberrationT, currentPhysStopSD, currentEPSD } = snapshot;
   const focusK = scenario.rayTracksF ? conjugateK(focusT, zoomT, L, aberrationT) : 0;
+  const onAxisLaunchSD = centeredFanLaunchSemiDiameter({
+    L,
+    focusT,
+    zoomT,
+    aberrationT,
+    currentPhysStopSD,
+    currentEPSD,
+    rayTracksF: scenario.rayTracksF,
+    focusK,
+  });
   const rays: RaySegment[] = [];
   const offAxisRays: RaySegment[] = [];
   const chromaticRays: ChromaticRaySegment[] = [];
@@ -995,7 +1009,7 @@ function computeRayWork(snapshot: ScenarioSnapshot): RayWorkResult {
       }
     } else {
       for (const f of fractions) {
-        const h = f * currentEPSD;
+        const h = f * onAxisLaunchSD;
         const uIn = scenario.rayTracksF ? h * focusK : 0;
         const result = traceRay(h, uIn, zPos, focusT, zoomT, currentPhysStopSD, true, L, aberrationT);
         rays.push(compileTraceSegment(snapshot, result));
@@ -1074,7 +1088,7 @@ function computeRayWork(snapshot: ScenarioSnapshot): RayWorkResult {
       }
     } else {
       for (const f of onAxisFractions) {
-        const h = f * currentEPSD;
+        const h = f * onAxisLaunchSD;
         const uIn = scenario.rayTracksF ? h * focusK : 0;
         for (const channel of channels) {
           const result = traceRayChromatic(

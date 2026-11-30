@@ -158,7 +158,35 @@ export function entrancePupil(
 }
 
 /**
+ * First-vertex semi-height of a centered fan whose rays leave one axial point.
+ *
+ * A ray launched at height h with slope h·k leaves the axial point 1/k ahead of the first vertex; k = 0 is a
+ * collimated beam. The result is the height at which that fan's paraxial ray meets the stop rim, so fan fractions
+ * land on the same stop zones at every focus. At k = 0 it equals the paraxial `entrancePupil` radius. At close focus
+ * it stays finite where that pupil does not: a macro lens's paraxial entrance pupil can recede through infinity
+ * before 1:1, and a collimated-pupil height then puts every launch outside the front rim.
+ *
+ * @param state - prepared geometry for the current controls
+ * @param stopSD - current physical stop semi-diameter in mm
+ * @param slopePerHeight - launch slope per mm of launch height, in 1/mm (positive for a real object point)
+ * @returns semi-height in mm at the first vertex; null for folded paths, which the sequential paraxial kernel does not
+ *   follow, and when the fan's paraxial ray crosses the stop on axis
+ */
+export function axialFanSemiDiameter(
+  state: PreparedGeometry,
+  { stopSD, slopePerHeight }: { stopSD: number; slopePerHeight: number },
+): number | null {
+  if (state.lens.flags.isFoldedOptics) return null;
+  const ratio = traceParaxialSurfaces(state.surfaces, 1, slopePerHeight, { stopAt: state.lens.stop.surfaceIndex }).y;
+  return Number.isFinite(ratio) && Math.abs(ratio) > 1e-9 ? Math.abs(stopSD / ratio) : null;
+}
+
+/**
  * Estimate focus-dependent conjugate correction from exact real-ray sensitivity.
+ *
+ * The current state's reference ray sits at a fixed fraction of the fan from its paraxial object point
+ * (`axialFanSemiDiameter`), which stays inside the lens where the collimated entrance pupil recedes toward infinity;
+ * the infinity state's sits at the same fraction of its entrance pupil.
  *
  * @param state - prepared geometry for the current controls
  * @returns relative conjugate correction, zero at infinity focus
@@ -166,18 +194,19 @@ export function entrancePupil(
 export function conjugateK(state: PreparedGeometry): number {
   if (state.focusT < FOCUS_INFINITY_CUTOFF) return 0;
   const du = 1e-5;
-  const currentEP = entrancePupil(state, {
-    stopSD: wideOpenStop(state.lens, state.zoomT),
-    geometry: undefined,
-  }).epSD;
-  const infinityEP = entrancePupil(prepareState(state.lens, 0, state.zoomT, 0), {
-    stopSD: wideOpenStop(state.lens, state.zoomT),
-    geometry: undefined,
-  }).epSD;
-  const yRefCurrent = currentEP * conjugateReferencePupilFraction(state, { entrancePupilSemiDiameter: currentEP });
+  const stopSD = wideOpenStop(state.lens, state.zoomT);
+  const currentEP = entrancePupil(state, { stopSD, geometry: undefined }).epSD;
+  const infinityState = prepareState(state.lens, 0, state.zoomT, 0);
+  const infinityEP = entrancePupil(infinityState, { stopSD, geometry: undefined }).epSD;
+  // Vergence relative to infinity, like kt - k0: a state with the infinity spacings keeps the collimated pupil exactly.
+  const fanVergence = state.lens.flags.isFoldedOptics
+    ? 0
+    : paraxialInFocusVergence(state) - paraxialInFocusVergence(infinityState);
+  const currentFan = axialFanSemiDiameter(state, { stopSD, slopePerHeight: fanVergence }) ?? currentEP;
+  const yRefCurrent = currentFan * conjugateReferencePupilFraction(state, { entrancePupilSemiDiameter: currentEP });
   const yRefInfinity = infinityEP * conjugateReferencePupilFraction(state, { entrancePupilSemiDiameter: infinityEP });
   const kt = realK(state, { yRef: yRefCurrent, du });
-  const k0 = realK(prepareState(state.lens, 0, state.zoomT, 0), { yRef: yRefInfinity, du });
+  const k0 = realK(infinityState, { yRef: yRefInfinity, du });
   if (Number.isNaN(kt) || Number.isNaN(k0)) return 0;
   return kt - k0;
 }
