@@ -60,10 +60,8 @@ describe("BokehPreviewGrid", () => {
       <BokehPreviewGrid
         t={themes.dark}
         result={{
-          label: "Infinity source",
           defocusDeltaMm: -0.12,
           sharedHalfRangeMm: 0.2,
-          usableFieldCount: 2,
           fields: [
             field({ fieldFraction: 0, label: "Center", brightnessCharacter: "center-bright" }),
             field({ fieldFraction: 0.25, label: "25%", brightnessCharacter: "edge-bright", fieldAngleDeg: 3.5 }),
@@ -83,10 +81,8 @@ describe("BokehPreviewGrid", () => {
       <BokehPreviewGrid
         t={themes.dark}
         result={{
-          label: "Near focus source",
           defocusDeltaMm: 0.05,
           sharedHalfRangeMm: 0.01,
-          usableFieldCount: 0,
           fields: [
             field({
               usable: false,

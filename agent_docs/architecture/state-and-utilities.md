@@ -90,8 +90,9 @@ belong in a shareable URL). All other diagram overlays live in the panels slice.
 
 ## Contexts
 
-`src/utils/state/LensContext.ts` exports `LensStateContext`, `LensDispatchContext`, `PanelStateContext`, and the
-`useLensCtx` / `useLensDispatch` / `usePanelCtx` hooks. The panels context value is `state.panels` directly; the reducer
+`src/utils/state/LensContext.ts` exports `LensStateContext`, `SliderStateContext`, `LensDispatchContext`, `PanelStateContext`, and the
+`useLensCtx` / `useSliderCtx` / `useLensDispatch` / `usePanelCtx` hooks. Slider values travel only in `SliderStateContext`, so
+components that read `useLensCtx` alone do not re-render on a slider tick. The panels context value is `state.panels` directly; the reducer
 preserves this object across slider dispatches, which keeps panel consumers from rerendering during slider changes.
 
 ## Theme System

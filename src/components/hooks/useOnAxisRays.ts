@@ -23,6 +23,7 @@ export interface RaySegment {
 }
 
 interface UseOnAxisRaysParams {
+  enabled?: boolean;
   L: RuntimeLens | undefined;
   zPos: number[];
   IMG_MM: number;
@@ -46,7 +47,11 @@ interface UseOnAxisRaysResult {
   error: unknown;
 }
 
+export const EMPTY_RAY_FAN = Object.freeze({ segments: [], error: null });
+Object.freeze(EMPTY_RAY_FAN.segments);
+
 export default function useOnAxisRays({
+  enabled = true,
   L,
   zPos,
   IMG_MM,
@@ -65,7 +70,7 @@ export default function useOnAxisRays({
   lensKey,
 }: UseOnAxisRaysParams): UseOnAxisRaysResult {
   return useMemo((): UseOnAxisRaysResult => {
-    if (!L) return { segments: [], error: null };
+    if (!enabled || !L) return EMPTY_RAY_FAN;
     try {
       const out: RaySegment[] = [];
       const fractions = obstructionAwareRayFractionsForDensity(L, L.rayFractions, rayDensity, currentEPSD);
@@ -123,6 +128,7 @@ export default function useOnAxisRays({
       return { segments: [], error: e };
     }
   }, [
+    enabled,
     zPos,
     focusT,
     zoomT,

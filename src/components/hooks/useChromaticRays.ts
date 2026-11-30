@@ -8,12 +8,8 @@
  * field geometry as the monochrome off-axis fan.
  */
 import type { ImageSurfaceShape } from "../../optics/types.js";
-import { useMemo } from "react";
-import { createAnalysisRequest, computeLongitudinalChromaticFocus } from "../../optics/analysis.js";
-import { stateWithZ } from "../../optics/optics.js";
-import { prepareRuntimeState } from "../../optics/optics.js";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { summarizeDispersionQuality } from "../../optics/chromatic.js";
-import { MARGINAL_PUPIL_FRACTIONS } from "../../optics/analysis.js";
 import {
   CHROMATIC_ZONE_CHANNELS,
   chromaticMeridionalEndpoint,
@@ -35,6 +31,9 @@ import type {
 import type { OffAxisMode, RayDensity } from "../../types/state.js";
 import type { RaySegment } from "./useOnAxisRays.js";
 import { compileRaySegment, filterChannels } from "./raySegmentUtils.js";
+import { analysisJobKey, type AnalysisClient } from "./analysisWorkerClient.js";
+import { computeDiagramLocaSpread, type DiagramLocaState } from "./analysisTransport.js";
+import { useAnalysisWorkerJob } from "./useAnalysisJob.js";
 import { computeOffAxisTraceGeometry } from "./offAxisRayUtils.js";
 
 export interface ChromaticRaySegment extends RaySegment {
@@ -49,6 +48,8 @@ export interface ChromaticRaySegment extends RaySegment {
 }
 
 interface UseChromaticRaysParams {
+  analysisClient?: AnalysisClient | null;
+  sliderInteracting?: boolean;
   L: RuntimeLens | undefined;
   zPos: number[];
   IMG_MM: number;
@@ -75,24 +76,11 @@ interface UseChromaticRaysParams {
 }
 
 interface UseChromaticRaysResult {
+  chromaticSpreadStale: boolean;
   chromaticRays: ChromaticRaySegment[];
   chromaticRayFanSpread: ChromaticRayFanSpread | null;
   chromaticRayFanSpreads: ChromaticRayFanSpreadByAxis;
   error: unknown;
-}
-
-const DISPLAY_LOCA_FALLBACK_FRACTIONS = MARGINAL_PUPIL_FRACTIONS;
-
-// Unlike the fixed analysis fallback, append authored obstruction-aware magnitudes, deduplicate by tolerance and sort.
-function longitudinalFractionsForDisplay(L: RuntimeLens, currentEPSD: number): number[] {
-  const fractions: number[] = [...DISPLAY_LOCA_FALLBACK_FRACTIONS];
-  for (const fraction of obstructionAwareRayFractionsForDensity(L, L.rayFractions, "normal", currentEPSD)) {
-    const absolute = Math.abs(fraction);
-    if (absolute > 1e-12 && !fractions.some((value) => Math.abs(value - absolute) < 1e-12)) {
-      fractions.push(absolute);
-    }
-  }
-  return fractions.sort((a, b) => b - a);
 }
 
 function spreadForAxis(
@@ -143,7 +131,51 @@ function compilePerspectiveChromaticSample(
   };
 }
 
+const noSubscription = () => () => {};
+const noWorker = () => false;
+
+function useDiagramLocaSpread(
+  job: { selection: { L: RuntimeLens }; state: DiagramLocaState; key: string } | null,
+  analysisClient: AnalysisClient | null | undefined,
+  sliderInteracting: boolean,
+) {
+  const selection = job?.selection;
+  const available = useSyncExternalStore(
+    selection && analysisClient ? analysisClient.subscribe : noSubscription,
+    () => Boolean(selection && analysisClient && analysisClient.getStatus() !== "unavailable"),
+    noWorker,
+  );
+  const remote = useAnalysisWorkerJob(available ? analysisClient : null, selection, "computeDiagramLocaSpread", job);
+  /* At rest a selection with no reply yet is solved here, as it always was, so a newly opened lens or channel set
+     never shows an empty readout while the worker starts. An idle worker reply is kept too, in case the worker
+     becomes unavailable during a later drag. */
+  const awaitingFirstReply = available && remote.pending && remote.data === undefined;
+  const readIdle =
+    job && !sliderInteracting && (!available || !remote.pending || awaitingFirstReply)
+      ? () => ({
+          selection: job.selection,
+          key: job.key,
+          spread:
+            available && !remote.pending ? (remote.data ?? null) : computeDiagramLocaSpread(job.selection.L, job.state),
+        })
+      : undefined;
+  const [settled, setSettled] = useState(() => readIdle?.());
+  if (!job) return { spread: null, stale: false };
+  const previous = settled?.selection === selection ? settled : undefined;
+  if (previous?.key === job.key) return { spread: previous.spread, stale: false };
+  if (readIdle) {
+    const current = readIdle();
+    setSettled(current);
+    return { spread: current.spread, stale: false };
+  }
+  return available
+    ? { spread: remote.data ?? previous?.spread ?? null, stale: remote.pending }
+    : { spread: previous?.spread ?? null, stale: true };
+}
+
 export default function useChromaticRays({
+  analysisClient,
+  sliderInteracting = false,
   L,
   zPos,
   IMG_MM,
@@ -402,42 +434,29 @@ export default function useChromaticRays({
 
   const chromaticRays = chromaticResult.segments;
 
-  const onAxisChromSpread = useMemo((): ChromaticRayFanSpread | null => {
-    if (!L || !showChromatic || !showOnAxis || chromaticResult.error) return null;
-    // Fixed indices make every color identical; that is missing data, not zero color error.
-    if (summarizeDispersionQuality(L) === "constant") return null;
-    const channels = filterChannels(chromR, chromG, chromB, chromV);
-    if (channels.length < 2) return null;
-    return (
-      computeLongitudinalChromaticFocus(
-        createAnalysisRequest({
-          preparedState: stateWithZ(prepareRuntimeState(L, focusT, zoomT, aberrationT), zPos),
-          dynamicEFL: 0,
-          currentEPSD,
-          currentPhysStopSD,
-        }),
-        {
-          channels,
-          longitudinalFractions: longitudinalFractionsForDisplay(L, currentEPSD),
-        },
-      )?.spread ?? null
-    );
-  }, [
-    showChromatic,
-    showOnAxis,
-    chromR,
-    chromG,
-    chromB,
-    chromV,
-    chromaticResult.error,
-    L,
-    zPos,
-    focusT,
-    zoomT,
-    currentEPSD,
-    currentPhysStopSD,
-    aberrationT,
-  ]);
+  const channels = useMemo(() => filterChannels(chromR, chromG, chromB, chromV), [chromR, chromG, chromB, chromV]);
+  const selection = useMemo(
+    () =>
+      L &&
+      showChromatic &&
+      showOnAxis &&
+      !chromaticResult.error &&
+      channels.length >= 2 &&
+      summarizeDispersionQuality(L) !== "constant"
+        ? { L, channels }
+        : null,
+    [L, showChromatic, showOnAxis, chromaticResult.error, channels],
+  );
+  const job = useMemo(() => {
+    if (!selection) return null;
+    const state = { channels: selection.channels, zPos, focusT, zoomT, aberrationT, currentEPSD, currentPhysStopSD };
+    return { selection, state, key: analysisJobKey(state) };
+  }, [selection, zPos, focusT, zoomT, aberrationT, currentEPSD, currentPhysStopSD]);
+  const { spread: onAxisChromSpread, stale: chromaticSpreadStale } = useDiagramLocaSpread(
+    job,
+    analysisClient,
+    sliderInteracting,
+  );
 
   const offAxisChromSpread = useMemo((): ChromaticRayFanSpread | null => {
     if (!L || !showChromatic || chromaticResult.error) return null;
@@ -465,5 +484,11 @@ export default function useChromaticRays({
 
   const chromaticRayFanSpread = chromaticRayFanSpreads.onAxis ?? chromaticRayFanSpreads.offAxis;
 
-  return { chromaticRays, chromaticRayFanSpread, chromaticRayFanSpreads, error: chromaticResult.error };
+  return {
+    chromaticRays,
+    chromaticRayFanSpread,
+    chromaticRayFanSpreads,
+    chromaticSpreadStale,
+    error: chromaticResult.error,
+  };
 }

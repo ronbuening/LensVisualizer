@@ -9,7 +9,8 @@
 
 import type { ReactNode } from "react";
 import { describeBokehDefocusSide } from "../../../optics/analysis.js";
-import type { BokehBrightnessCharacter, BokehFieldResult, BokehPreviewResult } from "../../../optics/analysis.js";
+import type { BokehBrightnessCharacter } from "../../../optics/analysis.js";
+import type { BokehFieldResult, BokehPreviewResult } from "../../hooks/analysisTransport.js";
 import type { Theme } from "../../../types/theme.js";
 
 interface BokehPreviewGridProps {

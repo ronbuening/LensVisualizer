@@ -33,10 +33,9 @@ import {
   paraxialWorkingFNumberForRuntimeLens,
   thickOrZero as thick,
 } from "../../optics/optics.js";
-import { computeAnalysisFieldGeometryAtState, entrancePupilAtState } from "../../optics/fieldGeometry.js";
+import { computeFieldGeometryAtState, entrancePupilAtState } from "../../optics/fieldGeometry.js";
 import type { RuntimeLens, ElementShape, CoordinateTransforms, ImageSurfaceSection } from "../../types/optics.js";
 import type { LensMovementTransform, ResolvedLensMovement } from "../../optics/perspective.js";
-import type { FieldGeometryState } from "../../optics/fieldGeometry.js";
 
 interface UseLensComputationParams {
   lensKey: string;
@@ -51,6 +50,8 @@ interface UseLensComputationParams {
   tiltDeg?: number;
   scaleRatio: number | null;
   panelId: string;
+  showCardinalElements?: boolean;
+  showWorkingFNumber?: boolean;
   /** Patent-positions mode: land on the nearest published station, wide open, aberration control neutral. */
   snapToPublishedStations?: boolean;
   /** Frame direction a cylindrical image surface is drawn and analysed along; ignored with `runtimeLens`. */
@@ -90,7 +91,6 @@ interface UseLensComputationResult {
   currentPhysStopSD: number;
   baseEPSD: number;
   currentEPSD: number;
-  fieldGeometry: FieldGeometryState | null;
   cardinalElements: CardinalElements | null;
   varReadouts: VarReadout[];
   aberrationReadouts: VarReadout[];
@@ -112,6 +112,8 @@ export default function useLensComputation({
   tiltDeg = 0,
   scaleRatio,
   panelId,
+  showCardinalElements = false,
+  showWorkingFNumber = true,
   snapToPublishedStations = false,
   imageSection = "long",
 }: UseLensComputationParams): UseLensComputationResult {
@@ -196,13 +198,16 @@ export default function useLensComputation({
   );
 
   const fieldGeometry = useMemo(
-    () => (L ? computeAnalysisFieldGeometryAtState(focusT, zoomT, L, aberrationT) : null),
+    () => (L ? computeFieldGeometryAtState(focusT, zoomT, L, aberrationT) : null),
     [L, focusT, zoomT, aberrationT],
   );
 
   const cardinalElements = useMemo(
-    () => (firstOrderRequest ? computeCardinalElements(firstOrderRequest, { zPos, imagePlaneZ: IMG_MM }) : null),
-    [firstOrderRequest, zPos, IMG_MM],
+    () =>
+      showCardinalElements && firstOrderRequest
+        ? computeCardinalElements(firstOrderRequest, { zPos, imagePlaneZ: IMG_MM })
+        : null,
+    [showCardinalElements, firstOrderRequest, zPos, IMG_MM],
   );
 
   /* Folded paths can run surfaces behind the image plane, so the viewport widens to hold them.
@@ -320,10 +325,10 @@ export default function useLensComputation({
   /* ── Paraxial working f-number at the current object distance ── */
   const paraxialWorkingFNum = useMemo<ParaxialWorkingFNumberResult>(
     () =>
-      L
+      showWorkingFNumber && L
         ? paraxialWorkingFNumberForRuntimeLens(currentPhysStopSD, focusT, zoomT, L, aberrationT)
         : { status: "unavailable", reason: "no-stop" },
-    [L, currentPhysStopSD, focusT, zoomT, aberrationT],
+    [showWorkingFNumber, L, currentPhysStopSD, focusT, zoomT, aberrationT],
   );
 
   const filterId = `gl-${panelId}`;
@@ -355,7 +360,6 @@ export default function useLensComputation({
     currentPhysStopSD,
     baseEPSD,
     currentEPSD,
-    fieldGeometry,
     cardinalElements,
     varReadouts,
     aberrationReadouts,

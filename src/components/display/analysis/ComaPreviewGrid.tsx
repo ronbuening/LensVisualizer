@@ -8,12 +8,8 @@
  */
 
 import type { ReactNode } from "react";
-import type {
-  ComaPointCloudPreviewFieldResult,
-  ComaPointCloudPreviewResult,
-  ComaPreviewFieldResult,
-  ComaPreviewResult,
-} from "../../../optics/analysis.js";
+import type { ComaPreviewFieldResult, ComaPreviewResult } from "../../../optics/analysis.js";
+import type { ComaPointCloudPreviewFieldResult, ComaPointCloudPreviewResult } from "../../hooks/analysisTransport.js";
 import type { Theme } from "../../../types/theme.js";
 
 interface ComaPreviewGridProps {

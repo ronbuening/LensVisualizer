@@ -6,6 +6,7 @@
  * page orchestration logic.
  */
 
+import { memo } from "react";
 import AboutFooter from "../../display/AboutFooter.js";
 import DescriptionPanel from "../DescriptionPanel.js";
 import OverlayModal from "../OverlayModal.js";
@@ -39,7 +40,7 @@ interface ViewerOverlaysProps {
   aberrationsPrimerIntermediateMarkdown: string;
 }
 
-export default function ViewerOverlays({
+function ViewerOverlays({
   theme: t,
   isWide,
   showAbout,
@@ -124,3 +125,5 @@ export default function ViewerOverlays({
     </>
   );
 }
+
+export default memo(ViewerOverlays);
