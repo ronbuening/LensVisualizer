@@ -1766,12 +1766,15 @@ and its own target, so an external cross-checker calling it gets the tabs' rays 
   same rays for one field.
 - **Not aimed.** Diagram rays (`useOnAxisRays`, `useOffAxisRays`, `useChromaticRays`' segments, folded display fans and
   the moved-lens diagram fan, `launch: "paraxial-entrance"`) are rendering samplers and keep paraxial entrance-pupil
-  fractions. The exception is a centered on-axis fan in Tracks Focus at a finite focus (`useOnAxisRays` and the
-  chromatic axial fan). Its rays leave the axial object point (slope h × `conjugateK`), so their fractions scale
-  `axialFanSemiDiameter`: the first-vertex height at which that fan's paraxial ray meets the stop rim. At k = 0 that
-  height is the paraxial entrance pupil, so infinity focus and parallel rays are unchanged. A macro lens's entrance
-  pupil can recede through infinity before 1:1, where a pupil-scaled fan would start every ray outside the front rim.
-  The off-axis fans still scale by the paraxial entrance pupil. The field-curvature parabasal pair
+  fractions. The exception is a fan in Tracks Focus at a finite focus: the on-axis fan, an off-axis slope fan's
+  offsets about its chief, and their chromatic copies (`fanLaunchSemiDiameter`). Their rays leave the object point
+  (slope h × `conjugateK`), so their fractions scale `axialFanSemiDiameter`: the first-vertex height at which that
+  fan's paraxial ray meets the stop rim. At k = 0 that height is the paraxial entrance pupil, so infinity focus and
+  parallel rays are unchanged. A macro lens's entrance pupil can recede through infinity before 1:1, where a
+  pupil-scaled fan would start every ray outside the front rim. A vector (fisheye) off-axis fan offsets at its
+  bounding-sphere launch, not the first vertex, so it keeps the paraxial entrance pupil
+  (`offAxisFanLaunchSemiDiameter`). The off-axis chief still launches at a field angle, not from an object height, so
+  near 1:1 a macro lens's off-axis chief can itself start outside the front rim. The field-curvature parabasal pair
   (`FIELD_CURVATURE_PARABASAL_RAY_HEIGHT_MM`, 0.01 mm about the chief) is a documented convention within 5.7e-6 mm of an infinitesimal pair and stays as it is. A bounding-sphere MTF field
   keeps launch-plane sampling (see Simulated MTF).
 

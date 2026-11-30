@@ -15,7 +15,7 @@ import type { PerspectiveTraceContext } from "../../optics/perspective.js";
 import { obstructionAwareRayFractionsForDensity } from "../../optics/optics.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { RayDensity } from "../../types/state.js";
-import { centeredFanLaunchSemiDiameter, compileRaySegment } from "./raySegmentUtils.js";
+import { fanLaunchSemiDiameter, compileRaySegment } from "./raySegmentUtils.js";
 
 export interface RaySegment {
   sp: number[][];
@@ -105,7 +105,7 @@ export default function useOnAxisRays({
         return { segments: out, error: null };
       }
 
-      const launchSD = centeredFanLaunchSemiDiameter({
+      const launchSD = fanLaunchSemiDiameter({
         L,
         focusT,
         zoomT,

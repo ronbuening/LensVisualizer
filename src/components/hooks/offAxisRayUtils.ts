@@ -12,6 +12,7 @@ import {
 import type { VectorFieldRayLaunch } from "../../optics/fieldGeometry.js";
 import { isFisheyeProjection, projectionImageHeightForLensAngle } from "../../optics/projection.js";
 import { ENABLE_EDGE_PROJECTION } from "../../utils/featureFlags.js";
+import { fanLaunchSemiDiameter, type FanLaunchInput } from "./raySegmentUtils.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { OffAxisMode } from "../../types/state.js";
 
@@ -50,6 +51,19 @@ function chiefEndHeight(L: RuntimeLens, IMG_MM: number, lastZ: number, y: number
 function idealOffAxisImageHeight(L: RuntimeLens, zoomT: number, fieldAngleDeg: number): number {
   const thetaRad = (fieldAngleDeg * Math.PI) / 180;
   return -projectionImageHeightForLensAngle(L, eflAtZoom(zoomT, L), thetaRad, zoomT);
+}
+
+/**
+ * Offset semi-height about the chief for an off-axis diagram fan.
+ *
+ * A slope fan offsets its rays at the first vertex, so in Tracks Focus it uses the object-point fan height
+ * (`fanLaunchSemiDiameter`). A vector fan offsets at its bounding-sphere launch, away from the first vertex, so it
+ * keeps the paraxial entrance pupil.
+ *
+ * @returns offset semi-height in mm
+ */
+export function offAxisFanLaunchSemiDiameter(geometry: OffAxisTraceGeometry, input: FanLaunchInput): number {
+  return geometry.kind === "vector" ? input.currentEPSD : fanLaunchSemiDiameter(input);
 }
 
 export function computeOffAxisTraceGeometry({
