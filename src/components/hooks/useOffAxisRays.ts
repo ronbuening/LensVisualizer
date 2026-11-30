@@ -16,7 +16,7 @@ import type { RuntimeLens } from "../../types/optics.js";
 import { EMPTY_RAY_FAN, type RaySegment } from "./useOnAxisRays.js";
 import type { OffAxisMode, RayDensity } from "../../types/state.js";
 import { compileRaySegment } from "./raySegmentUtils.js";
-import { computeOffAxisTraceGeometry } from "./offAxisRayUtils.js";
+import { computeOffAxisTraceGeometry, offAxisFanLaunchSemiDiameter } from "./offAxisRayUtils.js";
 
 interface UseOffAxisRaysParams {
   L: RuntimeLens | undefined;
@@ -108,8 +108,18 @@ export default function useOffAxisRays({
         return { segments: out, error: null };
       }
 
+      const launchSD = offAxisFanLaunchSemiDiameter(geometry, {
+        L,
+        focusT,
+        zoomT,
+        aberrationT,
+        currentPhysStopSD,
+        currentEPSD,
+        rayTracksF,
+        focusK,
+      });
       for (const f of fractions) {
-        const h = f * currentEPSD;
+        const h = f * launchSD;
         const uConverge = rayTracksF ? h * focusK : 0;
         const vectorInput =
           geometry.kind === "vector" ? offsetVectorFieldRay(geometry.vectorLaunch, 0, h, uConverge) : null;

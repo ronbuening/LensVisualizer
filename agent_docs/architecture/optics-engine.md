@@ -984,7 +984,9 @@ EFL and exposure-correction math, retaining existing control and fallback contra
 (0.003, in `state/focusDistance.ts`) defines when focus is treated as infinity: it gates distance labels and remapping,
 EFL (including perspective field scale), f-number and magnification summaries, pupil-aberration paraxial baselines,
 and the real-ray sensitivity difference `kt - k0` used for conjugate correction. Below the cutoff `conjugateK` is
-zero, matching the pre-optics-2 behavior. The cutoff does not snap interpolated surface gaps.
+zero, matching the pre-optics-2 behavior. `kt`'s reference ray sits at 0.1 of `axialFanSemiDiameter` at the state's
+paraxial vergence relative to infinity, so it stays inside the lens where the entrance pupil recedes toward infinity;
+`k0`'s sits at 0.1 of the infinity entrance pupil, and a state with the infinity spacings gives `kt - k0 = 0` exactly. The cutoff does not snap interpolated surface gaps.
 
 Focus labels (`formatDist` and `focusLabelDistanceM` in `first-order/format.ts`, which feed the focus readout, breathing,
 the summary and the uncertified patent-station buttons) report `modeledFocusDistanceAt` (`state/fieldAdapters.ts`).
@@ -1764,8 +1766,19 @@ and its own target, so an external cross-checker calling it gets the tabs' rays 
   same rays for one field.
 - **Not aimed.** Diagram rays (`useOnAxisRays`, `useOffAxisRays`, `useChromaticRays`' segments, folded display fans and
   the moved-lens diagram fan, `launch: "paraxial-entrance"`) are rendering samplers and keep paraxial entrance-pupil
-  fractions. The field-curvature parabasal pair (`FIELD_CURVATURE_PARABASAL_RAY_HEIGHT_MM`, 0.01 mm about the chief)
-  is a documented convention within 5.7e-6 mm of an infinitesimal pair and stays as it is. A bounding-sphere MTF field
+  fractions. The exception is a fan in Tracks Focus at a finite focus: the on-axis fan, an off-axis slope fan's
+  offsets about its chief, and their chromatic copies (`fanLaunchSemiDiameter`). Their rays leave the object point
+  (slope h × `conjugateK`), so their fractions scale `axialFanSemiDiameter`: the first-vertex height at which that
+  fan's paraxial ray meets the stop rim. At k = 0 that height is the paraxial entrance pupil, so infinity focus and
+  parallel rays are unchanged. A macro lens's entrance pupil can recede through infinity before 1:1, where a
+  pupil-scaled fan would start every ray outside the front rim. A vector (fisheye) off-axis fan offsets at its
+  bounding-sphere launch, not the first vertex, so it keeps the paraxial entrance pupil
+  (`offAxisFanLaunchSemiDiameter`). The diagram's off-axis field angle narrows at close focus
+  (`closeFocusFieldAngleDeg`): unit focusing moves the image plane back, so a fixed angle would land past the infinity
+  fan's image point and, near 1:1, start outside the front rim. The helper scales the field slope by the paraxial
+  chief ray's image height per slope at infinity over the current state's, capped at 1; the diagram takes the smaller of
+  that angle and the state's own field. The legend prints the same narrowed angle. The field-curvature parabasal pair
+  (`FIELD_CURVATURE_PARABASAL_RAY_HEIGHT_MM`, 0.01 mm about the chief) is a documented convention within 5.7e-6 mm of an infinitesimal pair and stays as it is. A bounding-sphere MTF field
   keeps launch-plane sampling (see Simulated MTF).
 
 Consequences. A candidate zone list (`MARGINAL_PUPIL_FRACTIONS`) now falls back only when another aperture vignettes a
