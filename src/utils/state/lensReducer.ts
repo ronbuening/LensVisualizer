@@ -311,21 +311,30 @@ export default function lensReducer(state: LensState, action: LensAction): LensS
 
     /* ── Single-lens sliders ── */
     case SET_FOCUS_T:
+      if (state.sliders.focusT === action.value) return state;
       return { ...state, sliders: { ...state.sliders, focusT: action.value } };
-    case SET_ZOOM_T:
+    case SET_ZOOM_T: {
+      const focusT = action.focusT ?? state.sliders.focusT;
+      if (state.sliders.zoomT === action.value && state.sliders.focusT === focusT) return state;
       return {
         ...state,
-        sliders: { ...state.sliders, zoomT: action.value, focusT: action.focusT ?? state.sliders.focusT },
+        sliders: { ...state.sliders, zoomT: action.value, focusT },
       };
+    }
     case SET_ABERRATION_T:
+      if (state.sliders.aberrationT === action.value) return state;
       return { ...state, sliders: { ...state.sliders, aberrationT: action.value } };
     case SET_STOPDOWN_T:
+      if (state.sliders.stopdownT === action.value) return state;
       return { ...state, sliders: { ...state.sliders, stopdownT: action.value } };
     case SET_SHIFT_MM:
+      if (state.sliders.shiftMm === action.value) return state;
       return { ...state, sliders: { ...state.sliders, shiftMm: action.value } };
     case SET_TILT_DEG:
+      if (state.sliders.tiltDeg === action.value) return state;
       return { ...state, sliders: { ...state.sliders, tiltDeg: action.value } };
     case RESET_SLIDERS:
+      if (Object.values(state.sliders).every((value) => value === 0)) return state;
       return { ...state, sliders: { focusT: 0, zoomT: 0, aberrationT: 0, stopdownT: 0, shiftMm: 0, tiltDeg: 0 } };
 
     /* ── Patent-positions mode ──
@@ -335,6 +344,14 @@ export default function lensReducer(state: LensState, action: LensAction): LensS
       if (state.panels.patentPositions === action.enabled) return state;
       return { ...state, panels: { ...state.panels, patentPositions: action.enabled } };
     case SET_PATENT_STATION:
+      if (
+        state.sliders.zoomT === action.zoomT &&
+        state.sliders.focusT === action.focusT &&
+        state.sliders.aberrationT === 0 &&
+        state.sliders.stopdownT === 0
+      ) {
+        return state;
+      }
       return {
         ...state,
         sliders: { ...state.sliders, zoomT: action.zoomT, focusT: action.focusT, aberrationT: 0, stopdownT: 0 },

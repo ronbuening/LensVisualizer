@@ -8,13 +8,13 @@
  */
 
 import { useMemo } from "react";
-import { createAnalysisRequest, createAnalysisComputationContext } from "../../../optics/analysis.js";
-import type { AnalysisRequest } from "../../../optics/analysis.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
+import { createAnalysisRequest } from "../../../optics/analysis.js";
 import PupilAberrationChart from "./PupilAberrationChart.js";
-import { AnalysisMetricRow } from "./analysisUi.js";
+import { AnalysisPending, AnalysisMetricRow } from "./analysisUi.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
-import type { AnalysisComputationContext } from "../../../optics/analysis.js";
+import type { AnalysisComputationContext, AnalysisRequest } from "../../../optics/analysis.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
@@ -42,7 +42,7 @@ export default function PupilAberrationTab({
   analysisContext,
 }: PupilAberrationTabProps) {
   const preparedState = usePreparedAnalysisState({ L, focusT, zoomT, aberrationT, preparedState: preparedStateProp });
-  const perspectiveRequest = analysisContext?.request;
+  const perspectiveRequest = useTabAnalysisRequest(analysisContext);
   if (perspectiveRequest?.pose?.active) {
     return <MovedPupilContent request={perspectiveRequest} t={t} />;
   }
@@ -57,10 +57,8 @@ export default function PupilAberrationTab({
 }
 
 function MovedPupilContent({ request, t }: { request: AnalysisRequest; t: Theme }) {
-  const analysis = useMemo(
-    () => createAnalysisComputationContext(request).computePerspectivePupilAnalysis(),
-    [request],
-  );
+  const { data: analysis } = useAnalysisJob("computePerspectivePupilAnalysis", request);
+  if (analysis === undefined) return <AnalysisPending t={t} />;
   return <PerspectivePupilView analysis={analysis} t={t} />;
 }
 
@@ -72,9 +70,10 @@ interface CenteredPupilContentProps {
 }
 
 function CenteredPupilContent({ t, fieldGeometry, preparedState, analysisContext }: CenteredPupilContentProps) {
+  const sharedRequest = useTabAnalysisRequest(analysisContext);
   const request = useMemo(
     () =>
-      analysisContext?.request ??
+      sharedRequest ??
       createAnalysisRequest({
         preparedState,
         dynamicEFL: 0,
@@ -82,10 +81,10 @@ function CenteredPupilContent({ t, fieldGeometry, preparedState, analysisContext
         currentPhysStopSD: 0,
         fieldGeometry,
       }),
-    [analysisContext, preparedState, fieldGeometry],
+    [sharedRequest, preparedState, fieldGeometry],
   );
-  const context = useMemo(() => createAnalysisComputationContext(request), [request]);
-  const profiles = useMemo(() => context.computeBothPupilAberrationProfiles(), [context]);
+  const { data: profiles } = useAnalysisJob("computeBothPupilAberrationProfiles", request);
+  if (!profiles) return <AnalysisPending t={t} />;
 
   if (profiles.ep.samples.length < 2) {
     return (

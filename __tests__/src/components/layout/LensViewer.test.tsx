@@ -2,6 +2,7 @@
 
 import { act, cleanup, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useLensCtx } from "../../../../src/utils/state/LensContext.js";
 import type { LensState } from "../../../../src/types/state.js";
 
 const mocks = vi.hoisted(() => ({
@@ -201,7 +202,6 @@ vi.mock("../../../../src/components/layout/lensViewer/ViewerContent.js", () => (
     effectiveDesktopView,
     mobileView,
     markdown,
-    onSliderPointerUp,
     diagramLensKey,
     teleconverterKey,
   }: {
@@ -209,20 +209,22 @@ vi.mock("../../../../src/components/layout/lensViewer/ViewerContent.js", () => (
     effectiveDesktopView: string;
     mobileView: string;
     markdown: string | null;
-    onSliderPointerUp: () => void;
     diagramLensKey: string;
     teleconverterKey: string | null;
-  }) => (
-    <div data-testid="viewer-content">
-      <span data-testid="content-mode">{comparing ? "compare-content" : "single-content"}</span>
-      <span data-testid="content-desktop">{effectiveDesktopView}</span>
-      <span data-testid="content-mobile">{mobileView}</span>
-      <span data-testid="markdown-state">{markdown ? "markdown" : "none"}</span>
-      <span data-testid="diagram-lens-key">{diagramLensKey}</span>
-      <span data-testid="diagram-teleconverter">{teleconverterKey ?? "none"}</span>
-      <button onClick={onSliderPointerUp}>slider up</button>
-    </div>
-  ),
+  }) => {
+    const { updateURLWithSliders } = useLensCtx();
+    return (
+      <div data-testid="viewer-content">
+        <span data-testid="content-mode">{comparing ? "compare-content" : "single-content"}</span>
+        <span data-testid="content-desktop">{effectiveDesktopView}</span>
+        <span data-testid="content-mobile">{mobileView}</span>
+        <span data-testid="markdown-state">{markdown ? "markdown" : "none"}</span>
+        <span data-testid="diagram-lens-key">{diagramLensKey}</span>
+        <span data-testid="diagram-teleconverter">{teleconverterKey ?? "none"}</span>
+        <button onClick={updateURLWithSliders}>slider up</button>
+      </div>
+    );
+  },
 }));
 
 vi.mock("../../../../src/components/layout/lensViewer/ViewerOverlays.js", () => ({
