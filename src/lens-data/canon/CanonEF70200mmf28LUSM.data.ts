@@ -1,2102 +1,1249 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
+/**
+ * Hideki Ogawa, US 5,537,259, first numerical embodiment (col. 7 and Fig. 2).
+ * The radii, thicknesses and air spaces are in millimetres at the patent's scale.
+ * The table gives four zoom gaps at infinity at 72.10, 135.00 and 194.01 mm.
+ * At 62 intermediate stations groups II and III follow the linear relation
+ * between d6 and d10 in each interval. Group IV is positioned for paraxial
+ * focus on a fixed plane 235.52 mm behind r1. Groups I and V stay fixed, and
+ * the track is held constant to the precision of the printed gaps. Group IV
+ * reverses direction near the middle station. The patent gives no back focus.
+ * Clear radii follow Fig. 2, with allowances for three narrow gaps and the
+ * axial beam. The iris at r25 follows Fig. 2 and Canon's service drawing.
+ * Its radius is calculated from f/2.923.
+ */
 const LENS_DATA = {
-  "schema": 2,
-  "key": "canon-ef-70-200mm-f28l-usm-nonis-1995",
-  "maker": "Canon",
-  "name": "Canon EF 70–200mm f/2.8L USM (1995 non-IS)",
-  "subtitle": "Private inferred-infinity-cam draft; three literal source anchors; no IS",
-  "visible": false,
-  "catalog": {
-    "lensMounts": [
-      "canon-ef"
+  schema: 2,
+  key: "canon-ef-70-200mm-f28-l-usm",
+  maker: "Canon",
+  name: "CANON EF 70-200mm f/2.8 L USM",
+  subtitle: "US 5,537,259, Numerical Embodiment 1 — Canon / Ogawa",
+  visible: true,
+  catalog: {
+    lensMounts: ["canon-ef"],
+    imageFormat: "135-full-frame",
+    elementCount: 18,
+    groupCount: 15,
+    focalLengthMm: {
+      marketing: [70, 200],
+      design: [72.09, 194.0],
+    },
+    fNumber: {
+      marketing: 2.8,
+      design: 2.923,
+    },
+    closeFocusM: {
+      marketing: 1.5,
+    },
+    specs: [
+      "18 ELEMENTS / 15 GROUPS",
+      "ALL SPHERICAL",
+      "4 UD ELEMENTS",
+      "DESIGN f = 72.10–194.01 mm",
+      "DESIGN F/2.923",
     ],
-    "imageFormat": "135-full-frame",
-    "elementCount": 18,
-    "groupCount": 15,
-    "focalLengthMm": {
-      "marketing": [
-        70,
-        200
-      ],
-      "design": [
-        72.0912138352299,
-        194.00445058624342
-      ]
-    },
-    "fNumber": {
-      "marketing": 2.8,
-      "design": 2.923
-    },
-    "closeFocusM": {
-      "marketing": 1.5
-    },
-    "specs": [
-      "Original March1995 non-IS C21-9792 only; not IS/IS II/IS III",
-      "Production-correlated patent reconstruction, not exact factory prescription",
-      "Three literal infinity anchors plus derived compensator samples; no measured continuous cam or finite focus claim",
-      "UD-position material at L2,L3,L11,L14; no factory melt or trade-name claim",
-      "Example1 powered track183.02–183.03mm vs service182.49mm; preserve discrepancy",
-      "Native opening f2.923 vs marketed f2.8; clear caps and iris radius inferred",
-      "R25 planar aperture role pending original-pixel confirmation; no fixed baffles"
-    ]
+    acceptsTeleconverters: true,
   },
-  "source": {
-    "patentNumber": "US 5537259 A",
-    "example": {
-      "label": "Numerical Embodiment 1",
-      "id": "1"
+  source: {
+    patentNumber: "US 5,537,259",
+    example: {
+      label: "Numerical Embodiment 1",
+      id: "1",
     },
-    "patentYear": 1996,
-    "authors": [
-      "Hideki Ogawa"
-    ],
-    "assignees": [
-      "Canon"
-    ],
-    "sdSource": "heuristic"
+    patentYear: 1996,
+    authors: ["Hideki Ogawa"],
+    assignees: ["Canon Inc."],
   },
-  "elements": [
+  elements: [
     {
-      "id": 1,
-      "name": "L1",
-      "label": "L1",
-      "type": "Spherical",
-      "nd": 1.7495,
-      "vd": 35.0
+      id: 1,
+      name: "L1",
+      label: "Element 1",
+      type: "Negative Meniscus",
+      nd: 1.7495,
+      vd: 35,
+      focalLengthMm: -257.02,
+      indexReference: "d",
+      glass: "E-LAF7",
+      role: "Diverges the incident beam ahead of the two positive UD lenses in group I.",
     },
     {
-      "id": 2,
-      "name": "L2",
-      "label": "L2",
-      "type": "Spherical",
-      "nd": 1.497,
-      "vd": 81.6
+      id: 2,
+      name: "L2",
+      label: "Element 2",
+      type: "Biconvex Positive",
+      nd: 1.497,
+      vd: 81.6,
+      focalLengthMm: 174.74,
+      indexReference: "d",
+      glass: "S-FPL51",
+      role: "Supplies most of the positive power in the fixed front group.",
+      apd: "inferred",
+      apdNote: "Canon’s construction drawing marks L2 as UD glass.",
     },
     {
-      "id": 3,
-      "name": "L3",
-      "label": "L3",
-      "type": "Spherical",
-      "nd": 1.497,
-      "vd": 81.6
+      id: 3,
+      name: "L3",
+      label: "Element 3",
+      type: "Positive Meniscus",
+      nd: 1.497,
+      vd: 81.6,
+      focalLengthMm: 258.8,
+      indexReference: "d",
+      glass: "S-FPL51",
+      role: "Completes the positive front group with a second low-dispersion lens.",
+      apd: "inferred",
+      apdNote: "Canon’s construction drawing marks L3 as UD glass.",
     },
     {
-      "id": 4,
-      "name": "L4",
-      "label": "L4",
-      "type": "Spherical",
-      "nd": 1.84666,
-      "vd": 23.8
+      id: 4,
+      name: "L4",
+      label: "Element 4",
+      type: "Negative Meniscus",
+      nd: 1.84666,
+      vd: 23.8,
+      focalLengthMm: -391.59,
+      indexReference: "d",
+      glass: "S-TIH53",
+      role: "Negative member of the two-element focusing group.",
     },
     {
-      "id": 5,
-      "name": "L5",
-      "label": "L5",
-      "type": "Spherical",
-      "nd": 1.48749,
-      "vd": 70.2
+      id: 5,
+      name: "L5",
+      label: "Element 5",
+      type: "Positive Meniscus",
+      nd: 1.48749,
+      vd: 70.2,
+      focalLengthMm: 107.56,
+      indexReference: "d",
+      glass: "S-FSL5",
+      role: "Provides the net positive power of the focusing group.",
     },
     {
-      "id": 6,
-      "name": "L6",
-      "label": "L6",
-      "type": "Spherical",
-      "nd": 1.804,
-      "vd": 46.6
+      id: 6,
+      name: "L6",
+      label: "Element 6",
+      type: "Biconcave Negative",
+      nd: 1.804,
+      vd: 46.6,
+      focalLengthMm: -41.0,
+      indexReference: "d",
+      glass: "S-LAH65",
+      role: "Strongest diverging element of the negative third group.",
     },
     {
-      "id": 7,
-      "name": "L7",
-      "label": "L7",
-      "type": "Spherical",
-      "nd": 1.48749,
-      "vd": 70.2
+      id: 7,
+      name: "L7",
+      label: "Element 7",
+      type: "Biconcave Negative",
+      nd: 1.48749,
+      vd: 70.2,
+      focalLengthMm: -52.36,
+      indexReference: "d",
+      glass: "S-FSL5",
+      role: "Negative member of the first cemented pair in the moving third group.",
+      cemented: "C1",
     },
     {
-      "id": 8,
-      "name": "L8",
-      "label": "L8",
-      "type": "Spherical",
-      "nd": 1.84666,
-      "vd": 23.9
+      id: 8,
+      name: "L8",
+      label: "Element 8",
+      type: "Positive Meniscus",
+      nd: 1.84666,
+      vd: 23.9,
+      focalLengthMm: 49.28,
+      indexReference: "d",
+      glass: "PBH53",
+      role: "Offsets L7 across their common cemented surface.",
+      cemented: "C1",
     },
     {
-      "id": 9,
-      "name": "L9",
-      "label": "L9",
-      "type": "Spherical",
-      "nd": 1.72916,
-      "vd": 54.7
+      id: 9,
+      name: "L9",
+      label: "Element 9",
+      type: "Negative Meniscus",
+      nd: 1.72916,
+      vd: 54.7,
+      focalLengthMm: -93.49,
+      indexReference: "d",
+      glass: "S-LAL18",
+      role: "Adds negative power behind the cemented pair in group III.",
     },
     {
-      "id": 10,
-      "name": "L10",
-      "label": "L10",
-      "type": "Spherical",
-      "nd": 1.6968,
-      "vd": 55.5
+      id: 10,
+      name: "L10",
+      label: "Element 10",
+      type: "Biconvex Positive",
+      nd: 1.6968,
+      vd: 55.5,
+      focalLengthMm: 102.52,
+      indexReference: "d",
+      glass: "S-LAL14",
+      role: "Supplies most of the positive power of the compensating group.",
     },
     {
-      "id": 11,
-      "name": "L11",
-      "label": "L11",
-      "type": "Spherical",
-      "nd": 1.497,
-      "vd": 81.6
+      id: 11,
+      name: "L11",
+      label: "Element 11",
+      type: "Positive Meniscus",
+      nd: 1.497,
+      vd: 81.6,
+      focalLengthMm: 102.65,
+      indexReference: "d",
+      glass: "S-FPL51",
+      role: "Positive UD member of the nearly afocal doublet in group IV.",
+      apd: "inferred",
+      apdNote: "Canon’s construction drawing marks L11 as UD glass.",
+      cemented: "C2",
     },
     {
-      "id": 12,
-      "name": "L12",
-      "label": "L12",
-      "type": "Spherical",
-      "nd": 1.834,
-      "vd": 37.2
+      id: 12,
+      name: "L12",
+      label: "Element 12",
+      type: "Negative Meniscus",
+      nd: 1.834,
+      vd: 37.2,
+      focalLengthMm: -105.77,
+      indexReference: "d",
+      glass: "S-LAH60",
+      role: "Balances L11 across the cemented interface in the compensating group.",
+      cemented: "C2",
     },
     {
-      "id": 13,
-      "name": "L13",
-      "label": "L13",
-      "type": "Spherical",
-      "nd": 1.804,
-      "vd": 46.6
+      id: 13,
+      name: "L13",
+      label: "Element 13",
+      type: "Positive Meniscus",
+      nd: 1.804,
+      vd: 46.6,
+      focalLengthMm: 126.72,
+      indexReference: "d",
+      glass: "S-LAH65",
+      role: "First positive lens of the fixed relay, immediately ahead of the iris.",
     },
     {
-      "id": 14,
-      "name": "L14",
-      "label": "L14",
-      "type": "Spherical",
-      "nd": 1.497,
-      "vd": 81.6
+      id: 14,
+      name: "L14",
+      label: "Element 14",
+      type: "Positive Meniscus",
+      nd: 1.497,
+      vd: 81.6,
+      focalLengthMm: 69.66,
+      indexReference: "d",
+      glass: "S-FPL51",
+      role: "Positive UD member of the cemented pair behind the iris.",
+      apd: "inferred",
+      apdNote: "Canon’s construction drawing marks L14 as UD glass.",
+      cemented: "C3",
     },
     {
-      "id": 15,
-      "name": "L15",
-      "label": "L15",
-      "type": "Spherical",
-      "nd": 1.62004,
-      "vd": 36.3
+      id: 15,
+      name: "L15",
+      label: "Element 15",
+      type: "Negative Meniscus",
+      nd: 1.62004,
+      vd: 36.3,
+      focalLengthMm: -51.59,
+      indexReference: "d",
+      glass: "S-TIM2",
+      role: "Gives the rear relay doublet its net negative power.",
+      cemented: "C3",
     },
     {
-      "id": 16,
-      "name": "L16",
-      "label": "L16",
-      "type": "Spherical",
-      "nd": 1.51742,
-      "vd": 52.4
+      id: 16,
+      name: "L16",
+      label: "Element 16",
+      type: "Biconvex Positive",
+      nd: 1.51742,
+      vd: 52.4,
+      focalLengthMm: 95.57,
+      indexReference: "d",
+      glass: "S-NSL36",
+      role: "Converges the beam behind the long air space in group V.",
     },
     {
-      "id": 17,
-      "name": "L17",
-      "label": "L17",
-      "type": "Spherical",
-      "nd": 1.834,
-      "vd": 37.2
+      id: 17,
+      name: "L17",
+      label: "Element 17",
+      type: "Negative Meniscus",
+      nd: 1.834,
+      vd: 37.2,
+      focalLengthMm: -81.8,
+      indexReference: "d",
+      glass: "S-LAH60",
+      role: "Diverges the beam just ahead of the final positive lens.",
     },
     {
-      "id": 18,
-      "name": "L18",
-      "label": "L18",
-      "type": "Spherical",
-      "nd": 1.7432,
-      "vd": 49.3
-    }
+      id: 18,
+      name: "L18",
+      label: "Element 18",
+      type: "Biconvex Positive",
+      nd: 1.7432,
+      vd: 49.3,
+      focalLengthMm: 116.17,
+      indexReference: "d",
+      glass: "S-LAM60",
+      role: "Final converging element of the fixed rear relay.",
+    },
   ],
-  "surfaces": [
+  surfaces: [
     {
-      "label": "1",
-      "R": 311.919,
-      "sd": 36,
-      "medium": 1,
-      "d": 2.8
+      label: "1",
+      R: 311.919,
+      sd: 35.4,
+      medium: 1,
+      d: 2.8,
     },
     {
-      "label": "2",
-      "R": 118.63,
-      "sd": 33.4,
-      "d": 0.42
+      label: "2",
+      R: 118.63,
+      sd: 33.7,
+      d: 0.42,
     },
     {
-      "label": "3",
-      "R": 128.135,
-      "sd": 33.4,
-      "medium": 2,
-      "d": 8.68
+      label: "3",
+      R: 128.135,
+      sd: 33.7,
+      medium: 2,
+      d: 8.68,
     },
     {
-      "label": "4",
-      "R": -263.474,
-      "sd": 34.5,
-      "d": 0.1
+      label: "4",
+      R: -263.474,
+      sd: 34.4,
+      d: 0.1,
     },
     {
-      "label": "5",
-      "R": 79.501,
-      "sd": 34.5,
-      "medium": 3,
-      "d": 5.72
+      label: "5",
+      R: 79.501,
+      sd: 32.1,
+      medium: 3,
+      d: 5.72,
     },
     {
-      "label": "6",
-      "R": 203.191,
-      "sd": 34.5
+      label: "6",
+      R: 203.191,
+      sd: 32.1,
     },
     {
-      "label": "7",
-      "R": 54.391,
-      "sd": 25,
-      "medium": 4,
-      "d": 2.2
+      label: "7",
+      R: 54.391,
+      sd: 26.6,
+      medium: 4,
+      d: 2.2,
     },
     {
-      "label": "8",
-      "R": 45.859,
-      "sd": 25,
-      "d": 1.13
+      label: "8",
+      R: 45.859,
+      sd: 25.1,
+      d: 1.13,
     },
     {
-      "label": "9",
-      "R": 51.927,
-      "sd": 25,
-      "medium": 5,
-      "d": 8.55
+      label: "9",
+      R: 51.927,
+      sd: 25.1,
+      medium: 5,
+      d: 8.55,
     },
     {
-      "label": "10",
-      "R": 5099.296,
-      "sd": 25
+      label: "10",
+      R: 5099.296,
+      sd: 26.6,
     },
     {
-      "label": "11",
-      "R": -488.6,
-      "sd": 17,
-      "medium": 6,
-      "d": 1.4
+      label: "11",
+      R: -488.6,
+      sd: 16.8,
+      medium: 6,
+      d: 1.4,
     },
     {
-      "label": "12",
-      "R": 35.39,
-      "sd": 15.5,
-      "d": 5.88
+      label: "12",
+      R: 35.39,
+      sd: 15.7,
+      d: 5.88,
     },
     {
-      "label": "13",
-      "R": -78.125,
-      "sd": 15.5,
-      "medium": 7,
-      "d": 1.4
+      label: "13",
+      R: -78.125,
+      sd: 15.7,
+      medium: 7,
+      d: 1.4,
     },
     {
-      "label": "14",
-      "R": 38.137,
-      "sd": 16.4,
-      "medium": 8,
-      "d": 4.97
+      label: "14",
+      R: 38.137,
+      sd: 16.2,
+      medium: 8,
+      d: 4.97,
     },
     {
-      "label": "15",
-      "R": 417.478,
-      "sd": 16.4,
-      "d": 2.65
+      label: "15",
+      R: 417.478,
+      sd: 16.2,
+      d: 2.65,
     },
     {
-      "label": "16",
-      "R": -66.802,
-      "sd": 16.4,
-      "medium": 9,
-      "d": 1.4
+      label: "16",
+      R: -66.802,
+      sd: 16.8,
+      medium: 9,
+      d: 1.4,
     },
     {
-      "label": "17",
-      "R": -3362.971,
-      "sd": 17
+      label: "17",
+      R: -3362.971,
+      sd: 16.8,
     },
     {
-      "label": "18",
-      "R": 247.12,
-      "sd": 18,
-      "medium": 10,
-      "d": 3.49
+      label: "18",
+      R: 247.12,
+      sd: 17.4,
+      medium: 10,
+      d: 3.49,
     },
     {
-      "label": "19",
-      "R": -99.902,
-      "sd": 18,
-      "d": 0.15
+      label: "19",
+      R: -99.902,
+      sd: 17.4,
+      d: 0.15,
     },
     {
-      "label": "20",
-      "R": -189.999,
-      "sd": 18,
-      "medium": 11,
-      "d": 4.77
+      label: "20",
+      R: -189.999,
+      sd: 17.8,
+      medium: 11,
+      d: 4.77,
     },
     {
-      "label": "21",
-      "R": -40.553,
-      "sd": 18,
-      "medium": 12,
-      "d": 1.45
+      label: "21",
+      R: -40.553,
+      sd: 17.8,
+      medium: 12,
+      d: 1.45,
     },
     {
-      "label": "22",
-      "R": -76.277,
-      "sd": 18
+      label: "22",
+      R: -76.277,
+      sd: 17.8,
     },
     {
-      "label": "23",
-      "R": 58.421,
-      "sd": 18,
-      "medium": 13,
-      "d": 3.53
+      label: "23",
+      R: 58.421,
+      sd: 18.2,
+      medium: 13,
+      d: 3.53,
     },
     {
-      "label": "24",
-      "R": 133.262,
-      "sd": 18,
-      "d": 3.0
+      label: "24",
+      R: 133.262,
+      sd: 18.2,
+      d: 3,
     },
     {
-      "label": "STO",
-      "R": "flat",
-      "d": 0.24
+      label: "STO",
+      R: "flat",
+      d: 0.24,
     },
     {
-      "label": "26",
-      "R": 34.132,
-      "sd": 17,
-      "medium": 14,
-      "d": 6.35
+      label: "26",
+      R: 34.132,
+      sd: 16.75,
+      medium: 14,
+      d: 6.35,
     },
     {
-      "label": "27",
-      "R": 2256.763,
-      "sd": 17,
-      "medium": 15,
-      "d": 3.72
+      label: "27",
+      R: 2256.763,
+      sd: 16.75,
+      medium: 15,
+      d: 3.72,
     },
     {
-      "label": "28",
-      "R": 31.519,
-      "sd": 17,
-      "d": 28.17
+      label: "28",
+      R: 31.519,
+      sd: 16.2,
+      d: 28.17,
     },
     {
-      "label": "29",
-      "R": 132.947,
-      "sd": 20,
-      "medium": 16,
-      "d": 5.9
+      label: "29",
+      R: 132.947,
+      sd: 18.1,
+      medium: 16,
+      d: 5.9,
     },
     {
-      "label": "30",
-      "R": -77.546,
-      "sd": 20,
-      "d": 13.94
+      label: "30",
+      R: -77.546,
+      sd: 18.1,
+      d: 13.94,
     },
     {
-      "label": "31",
-      "R": -39.485,
-      "sd": 19,
-      "medium": 17,
-      "d": 1.8
+      label: "31",
+      R: -39.485,
+      sd: 18.8,
+      medium: 17,
+      d: 1.8,
     },
     {
-      "label": "32",
-      "R": -95.683,
-      "sd": 19,
-      "d": 0.15
+      label: "32",
+      R: -95.683,
+      sd: 18.8,
+      d: 0.15,
     },
     {
-      "label": "33",
-      "R": 147.644,
-      "sd": 20,
-      "medium": 18,
-      "d": 3.62
+      label: "33",
+      R: 147.644,
+      sd: 19.5,
+      medium: 18,
+      d: 3.62,
     },
     {
-      "label": "34",
-      "R": -205.762,
-      "sd": 20
-    }
+      label: "34",
+      R: -205.762,
+      sd: 19.5,
+    },
   ],
-  "zoom": {
-    "stations": [
+  zoom: {
+    stations: [
       {
-        "focalLengthMm": 72.1,
-        "label": "Published 72.1",
-        "published": true
+        focalLengthMm: 72.1,
+        label: "Wide 72.10 mm",
+        published: true,
       },
       {
-        "focalLengthMm": 73.23172713041092,
-        "label": "Inferred infinity 0.015625",
-        "published": false
+        focalLengthMm: 73.2317,
+        label: "73.23 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 74.40372456118338,
-        "label": "Inferred infinity 0.03125",
-        "published": false
+        focalLengthMm: 74.4037,
+        label: "74.40 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 75.60851086327274,
-        "label": "Inferred infinity 0.046875",
-        "published": false
+        focalLengthMm: 75.6085,
+        label: "75.61 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 76.8474637431066,
-        "label": "Inferred infinity 0.0625",
-        "published": false
+        focalLengthMm: 76.8475,
+        label: "76.85 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 78.1220390471762,
-        "label": "Inferred infinity 0.078125",
-        "published": false
+        focalLengthMm: 78.122,
+        label: "78.12 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 79.43377637680128,
-        "label": "Inferred infinity 0.09375",
-        "published": false
+        focalLengthMm: 79.4338,
+        label: "79.43 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 80.78430519368194,
-        "label": "Inferred infinity 0.109375",
-        "published": false
+        focalLengthMm: 80.7843,
+        label: "80.78 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 82.1753514669832,
-        "label": "Inferred infinity 0.125",
-        "published": false
+        focalLengthMm: 82.1754,
+        label: "82.18 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 83.60874491877479,
-        "label": "Inferred infinity 0.140625",
-        "published": false
+        focalLengthMm: 83.6087,
+        label: "83.61 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 85.08642693156061,
-        "label": "Inferred infinity 0.15625",
-        "published": false
+        focalLengthMm: 85.0864,
+        label: "85.09 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 86.61045918950356,
-        "label": "Inferred infinity 0.171875",
-        "published": false
+        focalLengthMm: 86.6105,
+        label: "86.61 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 88.18303313393001,
-        "label": "Inferred infinity 0.1875",
-        "published": false
+        focalLengthMm: 88.183,
+        label: "88.18 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 89.80648032396033,
-        "label": "Inferred infinity 0.203125",
-        "published": false
+        focalLengthMm: 89.8065,
+        label: "89.81 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 91.48328380487351,
-        "label": "Inferred infinity 0.21875",
-        "published": false
+        focalLengthMm: 91.4833,
+        label: "91.48 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 93.21609060030477,
-        "label": "Inferred infinity 0.234375",
-        "published": false
+        focalLengthMm: 93.2161,
+        label: "93.22 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 95.00772545989875,
-        "label": "Inferred infinity 0.25",
-        "published": false
+        focalLengthMm: 95.0077,
+        label: "95.01 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 96.86120601193628,
-        "label": "Inferred infinity 0.265625",
-        "published": false
+        focalLengthMm: 96.8612,
+        label: "96.86 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 98.7797594911181,
-        "label": "Inferred infinity 0.28125",
-        "published": false
+        focalLengthMm: 98.7798,
+        label: "98.78 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 100.76684123563639,
-        "label": "Inferred infinity 0.296875",
-        "published": false
+        focalLengthMm: 100.7668,
+        label: "100.77 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 102.82615517544748,
-        "label": "Inferred infinity 0.3125",
-        "published": false
+        focalLengthMm: 102.8262,
+        label: "102.83 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 104.9616765659997,
-        "label": "Inferred infinity 0.328125",
-        "published": false
+        focalLengthMm: 104.9617,
+        label: "104.96 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 107.17767725939338,
-        "label": "Inferred infinity 0.34375",
-        "published": false
+        focalLengthMm: 107.1777,
+        label: "107.18 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 109.47875384908582,
-        "label": "Inferred infinity 0.359375",
-        "published": false
+        focalLengthMm: 109.4788,
+        label: "109.48 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 111.86985907601,
-        "label": "Inferred infinity 0.375",
-        "published": false
+        focalLengthMm: 111.8699,
+        label: "111.87 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 114.35633694487021,
-        "label": "Inferred infinity 0.390625",
-        "published": false
+        focalLengthMm: 114.3563,
+        label: "114.36 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 116.94396207119982,
-        "label": "Inferred infinity 0.40625",
-        "published": false
+        focalLengthMm: 116.944,
+        label: "116.94 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 119.63898386476963,
-        "label": "Inferred infinity 0.421875",
-        "published": false
+        focalLengthMm: 119.639,
+        label: "119.64 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 122.448176255816,
-        "label": "Inferred infinity 0.4375",
-        "published": false
+        focalLengthMm: 122.4482,
+        label: "122.45 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 125.37889379071808,
-        "label": "Inferred infinity 0.453125",
-        "published": false
+        focalLengthMm: 125.3789,
+        label: "125.38 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 128.43913506730638,
-        "label": "Inferred infinity 0.46875",
-        "published": false
+        focalLengthMm: 128.4391,
+        label: "128.44 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 131.63761465214444,
-        "label": "Inferred infinity 0.484375",
-        "published": false
+        focalLengthMm: 131.6376,
+        label: "131.64 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 135.0,
-        "label": "Published 135.0",
-        "published": true
+        focalLengthMm: 135,
+        label: "Middle 135.00 mm",
+        published: true,
       },
       {
-        "focalLengthMm": 136.31564514823665,
-        "label": "Inferred infinity 0.515625",
-        "published": false
+        focalLengthMm: 136.3156,
+        label: "136.32 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 137.67159103874738,
-        "label": "Inferred infinity 0.53125",
-        "published": false
+        focalLengthMm: 137.6716,
+        label: "137.67 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 139.0523406639967,
-        "label": "Inferred infinity 0.546875",
-        "published": false
+        focalLengthMm: 139.0523,
+        label: "139.05 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 140.45857626322908,
-        "label": "Inferred infinity 0.5625",
-        "published": false
+        focalLengthMm: 140.4586,
+        label: "140.46 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 141.89100525982158,
-        "label": "Inferred infinity 0.578125",
-        "published": false
+        focalLengthMm: 141.891,
+        label: "141.89 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 143.3503614309218,
-        "label": "Inferred infinity 0.59375",
-        "published": false
+        focalLengthMm: 143.3504,
+        label: "143.35 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 144.83740614267617,
-        "label": "Inferred infinity 0.609375",
-        "published": false
+        focalLengthMm: 144.8374,
+        label: "144.84 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 146.3529296553685,
-        "label": "Inferred infinity 0.625",
-        "published": false
+        focalLengthMm: 146.3529,
+        label: "146.35 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 147.89775250310828,
-        "label": "Inferred infinity 0.640625",
-        "published": false
+        focalLengthMm: 147.8978,
+        label: "147.90 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 149.47272695306654,
-        "label": "Inferred infinity 0.65625",
-        "published": false
+        focalLengthMm: 149.4727,
+        label: "149.47 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 151.0787385496399,
-        "label": "Inferred infinity 0.671875",
-        "published": false
+        focalLengthMm: 151.0787,
+        label: "151.08 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 152.71670774934617,
-        "label": "Inferred infinity 0.6875",
-        "published": false
+        focalLengthMm: 152.7167,
+        label: "152.72 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 154.38759165270304,
-        "label": "Inferred infinity 0.703125",
-        "published": false
+        focalLengthMm: 154.3876,
+        label: "154.39 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 156.09238583983824,
-        "label": "Inferred infinity 0.71875",
-        "published": false
+        focalLengthMm: 156.0924,
+        label: "156.09 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 157.83212631712985,
-        "label": "Inferred infinity 0.734375",
-        "published": false
+        focalLengthMm: 157.8321,
+        label: "157.83 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 159.60789158274403,
-        "label": "Inferred infinity 0.75",
-        "published": false
+        focalLengthMm: 159.6079,
+        label: "159.61 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 161.4208048195955,
-        "label": "Inferred infinity 0.765625",
-        "published": false
+        focalLengthMm: 161.4208,
+        label: "161.42 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 163.272036224956,
-        "label": "Inferred infinity 0.78125",
-        "published": false
+        focalLengthMm: 163.272,
+        label: "163.27 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 165.16280548668965,
-        "label": "Inferred infinity 0.796875",
-        "published": false
+        focalLengthMm: 165.1628,
+        label: "165.16 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 167.0943844169479,
-        "label": "Inferred infinity 0.8125",
-        "published": false
+        focalLengthMm: 167.0944,
+        label: "167.09 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 169.06809975506357,
-        "label": "Inferred infinity 0.828125",
-        "published": false
+        focalLengthMm: 169.0681,
+        label: "169.07 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 171.08533615239253,
-        "label": "Inferred infinity 0.84375",
-        "published": false
+        focalLengthMm: 171.0853,
+        label: "171.09 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 173.1475393529593,
-        "label": "Inferred infinity 0.859375",
-        "published": false
+        focalLengthMm: 173.1475,
+        label: "173.15 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 175.2562195849553,
-        "label": "Inferred infinity 0.875",
-        "published": false
+        focalLengthMm: 175.2562,
+        label: "175.26 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 177.41295517949405,
-        "label": "Inferred infinity 0.890625",
-        "published": false
+        focalLengthMm: 177.413,
+        label: "177.41 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 179.61939643446152,
-        "label": "Inferred infinity 0.90625",
-        "published": false
+        focalLengthMm: 179.6194,
+        label: "179.62 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 181.87726974293142,
-        "label": "Inferred infinity 0.921875",
-        "published": false
+        focalLengthMm: 181.8773,
+        label: "181.88 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 184.18838200736968,
-        "label": "Inferred infinity 0.9375",
-        "published": false
+        focalLengthMm: 184.1884,
+        label: "184.19 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 186.55462536281516,
-        "label": "Inferred infinity 0.953125",
-        "published": false
+        focalLengthMm: 186.5546,
+        label: "186.55 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 188.9779822343781,
-        "label": "Inferred infinity 0.96875",
-        "published": false
+        focalLengthMm: 188.978,
+        label: "188.98 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 191.46053075677204,
-        "label": "Inferred infinity 0.984375",
-        "published": false
+        focalLengthMm: 191.4605,
+        label: "191.46 mm (calculated)",
+        published: false,
       },
       {
-        "focalLengthMm": 194.01,
-        "label": "Published 194.01",
-        "published": true
-      }
-    ]
+        focalLengthMm: 194.01,
+        label: "Telephoto 194.01 mm",
+        published: true,
+      },
+    ],
   },
-  "focus": {
-    "closeFocusM": 1000000000000000.0,
-    "description": "Infinity-only source stations. G2 focusing is disclosed but finite spacings are not tabulated; no production focus travel or retail 1.5m endpoint modeled."
+  focus: {
+    closeFocusM: 1e15,
+    description:
+      "Infinity focus only. Group II moves toward the subject for close focus. The patent gives spacings only at infinity.",
   },
-  "gaps": {
+  gaps: {
     "6": {
-      "label": "D6",
-      "values": [
-        [
-          8.78,
-          8.78
-        ],
-        [
-          9.3228125,
-          9.3228125
-        ],
-        [
-          9.865625,
-          9.865625
-        ],
-        [
-          10.4084375,
-          10.4084375
-        ],
-        [
-          10.951249999999998,
-          10.951249999999998
-        ],
-        [
-          11.494062499999998,
-          11.494062499999998
-        ],
-        [
-          12.036874999999998,
-          12.036874999999998
-        ],
-        [
-          12.579687499999999,
-          12.579687499999999
-        ],
-        [
-          13.122499999999999,
-          13.122499999999999
-        ],
-        [
-          13.665312499999999,
-          13.665312499999999
-        ],
-        [
-          14.208124999999999,
-          14.208124999999999
-        ],
-        [
-          14.7509375,
-          14.7509375
-        ],
-        [
-          15.29375,
-          15.29375
-        ],
-        [
-          15.8365625,
-          15.8365625
-        ],
-        [
-          16.379374999999996,
-          16.379374999999996
-        ],
-        [
-          16.9221875,
-          16.9221875
-        ],
-        [
-          17.464999999999996,
-          17.464999999999996
-        ],
-        [
-          18.0078125,
-          18.0078125
-        ],
-        [
-          18.550624999999997,
-          18.550624999999997
-        ],
-        [
-          19.0934375,
-          19.0934375
-        ],
-        [
-          19.636249999999997,
-          19.636249999999997
-        ],
-        [
-          20.179062499999997,
-          20.179062499999997
-        ],
-        [
-          20.721874999999997,
-          20.721874999999997
-        ],
-        [
-          21.264687499999997,
-          21.264687499999997
-        ],
-        [
-          21.807499999999997,
-          21.807499999999997
-        ],
-        [
-          22.350312499999998,
-          22.350312499999998
-        ],
-        [
-          22.893124999999998,
-          22.893124999999998
-        ],
-        [
-          23.435937499999998,
-          23.435937499999998
-        ],
-        [
-          23.978749999999998,
-          23.978749999999998
-        ],
-        [
-          24.521562499999995,
-          24.521562499999995
-        ],
-        [
-          25.064375,
-          25.064375
-        ],
-        [
-          25.607187499999995,
-          25.607187499999995
-        ],
-        [
-          26.15,
-          26.15
-        ],
-        [
-          26.359375,
-          26.359375
-        ],
-        [
-          26.568749999999998,
-          26.568749999999998
-        ],
-        [
-          26.778125,
-          26.778125
-        ],
-        [
-          26.987499999999997,
-          26.987499999999997
-        ],
-        [
-          27.196875,
-          27.196875
-        ],
-        [
-          27.40625,
-          27.40625
-        ],
-        [
-          27.615624999999998,
-          27.615624999999998
-        ],
-        [
-          27.825,
-          27.825
-        ],
-        [
-          28.034375,
-          28.034375
-        ],
-        [
-          28.24375,
-          28.24375
-        ],
-        [
-          28.453125,
-          28.453125
-        ],
-        [
-          28.6625,
-          28.6625
-        ],
-        [
-          28.871875,
-          28.871875
-        ],
-        [
-          29.08125,
-          29.08125
-        ],
-        [
-          29.290625,
-          29.290625
-        ],
-        [
-          29.5,
-          29.5
-        ],
-        [
-          29.709375,
-          29.709375
-        ],
-        [
-          29.91875,
-          29.91875
-        ],
-        [
-          30.128125,
-          30.128125
-        ],
-        [
-          30.3375,
-          30.3375
-        ],
-        [
-          30.546875,
-          30.546875
-        ],
-        [
-          30.75625,
-          30.75625
-        ],
-        [
-          30.965625000000003,
-          30.965625000000003
-        ],
-        [
-          31.175,
-          31.175
-        ],
-        [
-          31.384375,
-          31.384375
-        ],
-        [
-          31.59375,
-          31.59375
-        ],
-        [
-          31.803125,
-          31.803125
-        ],
-        [
-          32.0125,
-          32.0125
-        ],
-        [
-          32.221875,
-          32.221875
-        ],
-        [
-          32.43125,
-          32.43125
-        ],
-        [
-          32.640625,
-          32.640625
-        ],
-        [
-          32.85,
-          32.85
-        ]
-      ]
+      label: "d6",
+      values: [
+        [8.78, 8.78],
+        [9.3228, 9.3228],
+        [9.8656, 9.8656],
+        [10.4084, 10.4084],
+        [10.9512, 10.9512],
+        [11.4941, 11.4941],
+        [12.0369, 12.0369],
+        [12.5797, 12.5797],
+        [13.1225, 13.1225],
+        [13.6653, 13.6653],
+        [14.2081, 14.2081],
+        [14.7509, 14.7509],
+        [15.2937, 15.2937],
+        [15.8366, 15.8366],
+        [16.3794, 16.3794],
+        [16.9222, 16.9222],
+        [17.465, 17.465],
+        [18.0078, 18.0078],
+        [18.5506, 18.5506],
+        [19.0934, 19.0934],
+        [19.6362, 19.6362],
+        [20.1791, 20.1791],
+        [20.7219, 20.7219],
+        [21.2647, 21.2647],
+        [21.8075, 21.8075],
+        [22.3503, 22.3503],
+        [22.8931, 22.8931],
+        [23.4359, 23.4359],
+        [23.9787, 23.9787],
+        [24.5216, 24.5216],
+        [25.0644, 25.0644],
+        [25.6072, 25.6072],
+        [26.15, 26.15],
+        [26.3594, 26.3594],
+        [26.5687, 26.5687],
+        [26.7781, 26.7781],
+        [26.9875, 26.9875],
+        [27.1969, 27.1969],
+        [27.4062, 27.4062],
+        [27.6156, 27.6156],
+        [27.825, 27.825],
+        [28.0344, 28.0344],
+        [28.2437, 28.2437],
+        [28.4531, 28.4531],
+        [28.6625, 28.6625],
+        [28.8719, 28.8719],
+        [29.0813, 29.0813],
+        [29.2906, 29.2906],
+        [29.5, 29.5],
+        [29.7094, 29.7094],
+        [29.9187, 29.9187],
+        [30.1281, 30.1281],
+        [30.3375, 30.3375],
+        [30.5469, 30.5469],
+        [30.7563, 30.7563],
+        [30.9656, 30.9656],
+        [31.175, 31.175],
+        [31.3844, 31.3844],
+        [31.5938, 31.5938],
+        [31.8031, 31.8031],
+        [32.0125, 32.0125],
+        [32.2219, 32.2219],
+        [32.4312, 32.4312],
+        [32.6406, 32.6406],
+        [32.85, 32.85],
+      ],
     },
     "10": {
-      "label": "D10",
-      "values": [
-        [
-          1.64,
-          1.64
-        ],
-        [
-          1.9915625,
-          1.9915625
-        ],
-        [
-          2.3431249999999997,
-          2.3431249999999997
-        ],
-        [
-          2.6946874999999997,
-          2.6946874999999997
-        ],
-        [
-          3.0462499999999997,
-          3.0462499999999997
-        ],
-        [
-          3.3978124999999997,
-          3.3978124999999997
-        ],
-        [
-          3.7493749999999997,
-          3.7493749999999997
-        ],
-        [
-          4.1009375,
-          4.1009375
-        ],
-        [
-          4.4525,
-          4.4525
-        ],
-        [
-          4.8040625,
-          4.8040625
-        ],
-        [
-          5.155625,
-          5.155625
-        ],
-        [
-          5.5071875,
-          5.5071875
-        ],
-        [
-          5.85875,
-          5.85875
-        ],
-        [
-          6.2103125,
-          6.2103125
-        ],
-        [
-          6.561875,
-          6.561875
-        ],
-        [
-          6.9134375,
-          6.9134375
-        ],
-        [
-          7.265,
-          7.265
-        ],
-        [
-          7.6165625,
-          7.6165625
-        ],
-        [
-          7.968125,
-          7.968125
-        ],
-        [
-          8.3196875,
-          8.3196875
-        ],
-        [
-          8.67125,
-          8.67125
-        ],
-        [
-          9.0228125,
-          9.0228125
-        ],
-        [
-          9.374375,
-          9.374375
-        ],
-        [
-          9.7259375,
-          9.7259375
-        ],
-        [
-          10.0775,
-          10.0775
-        ],
-        [
-          10.4290625,
-          10.4290625
-        ],
-        [
-          10.780625,
-          10.780625
-        ],
-        [
-          11.1321875,
-          11.1321875
-        ],
-        [
-          11.48375,
-          11.48375
-        ],
-        [
-          11.8353125,
-          11.8353125
-        ],
-        [
-          12.186875,
-          12.186875
-        ],
-        [
-          12.5384375,
-          12.5384375
-        ],
-        [
-          12.89,
-          12.89
-        ],
-        [
-          13.025625,
-          13.025625
-        ],
-        [
-          13.16125,
-          13.16125
-        ],
-        [
-          13.296875,
-          13.296875
-        ],
-        [
-          13.432500000000001,
-          13.432500000000001
-        ],
-        [
-          13.568125,
-          13.568125
-        ],
-        [
-          13.703750000000001,
-          13.703750000000001
-        ],
-        [
-          13.839375,
-          13.839375
-        ],
-        [
-          13.975000000000001,
-          13.975000000000001
-        ],
-        [
-          14.110625,
-          14.110625
-        ],
-        [
-          14.24625,
-          14.24625
-        ],
-        [
-          14.381875,
-          14.381875
-        ],
-        [
-          14.5175,
-          14.5175
-        ],
-        [
-          14.653125000000001,
-          14.653125000000001
-        ],
-        [
-          14.78875,
-          14.78875
-        ],
-        [
-          14.924375000000001,
-          14.924375000000001
-        ],
-        [
-          15.06,
-          15.06
-        ],
-        [
-          15.195625,
-          15.195625
-        ],
-        [
-          15.33125,
-          15.33125
-        ],
-        [
-          15.466875,
-          15.466875
-        ],
-        [
-          15.602500000000001,
-          15.602500000000001
-        ],
-        [
-          15.738125,
-          15.738125
-        ],
-        [
-          15.873750000000001,
-          15.873750000000001
-        ],
-        [
-          16.009375,
-          16.009375
-        ],
-        [
-          16.145,
-          16.145
-        ],
-        [
-          16.280625,
-          16.280625
-        ],
-        [
-          16.41625,
-          16.41625
-        ],
-        [
-          16.551875,
-          16.551875
-        ],
-        [
-          16.6875,
-          16.6875
-        ],
-        [
-          16.823125,
-          16.823125
-        ],
-        [
-          16.958750000000002,
-          16.958750000000002
-        ],
-        [
-          17.094375,
-          17.094375
-        ],
-        [
-          17.23,
-          17.23
-        ]
-      ]
+      label: "d10",
+      values: [
+        [1.64, 1.64],
+        [1.9916, 1.9916],
+        [2.3431, 2.3431],
+        [2.6947, 2.6947],
+        [3.0462, 3.0462],
+        [3.3978, 3.3978],
+        [3.7494, 3.7494],
+        [4.1009, 4.1009],
+        [4.4525, 4.4525],
+        [4.8041, 4.8041],
+        [5.1556, 5.1556],
+        [5.5072, 5.5072],
+        [5.8587, 5.8587],
+        [6.2103, 6.2103],
+        [6.5619, 6.5619],
+        [6.9134, 6.9134],
+        [7.265, 7.265],
+        [7.6166, 7.6166],
+        [7.9681, 7.9681],
+        [8.3197, 8.3197],
+        [8.6713, 8.6713],
+        [9.0228, 9.0228],
+        [9.3744, 9.3744],
+        [9.7259, 9.7259],
+        [10.0775, 10.0775],
+        [10.4291, 10.4291],
+        [10.7806, 10.7806],
+        [11.1322, 11.1322],
+        [11.4838, 11.4838],
+        [11.8353, 11.8353],
+        [12.1869, 12.1869],
+        [12.5384, 12.5384],
+        [12.89, 12.89],
+        [13.0256, 13.0256],
+        [13.1613, 13.1613],
+        [13.2969, 13.2969],
+        [13.4325, 13.4325],
+        [13.5681, 13.5681],
+        [13.7038, 13.7038],
+        [13.8394, 13.8394],
+        [13.975, 13.975],
+        [14.1106, 14.1106],
+        [14.2462, 14.2462],
+        [14.3819, 14.3819],
+        [14.5175, 14.5175],
+        [14.6531, 14.6531],
+        [14.7888, 14.7888],
+        [14.9244, 14.9244],
+        [15.06, 15.06],
+        [15.1956, 15.1956],
+        [15.3313, 15.3313],
+        [15.4669, 15.4669],
+        [15.6025, 15.6025],
+        [15.7381, 15.7381],
+        [15.8738, 15.8738],
+        [16.0094, 16.0094],
+        [16.145, 16.145],
+        [16.2806, 16.2806],
+        [16.4163, 16.4163],
+        [16.5519, 16.5519],
+        [16.6875, 16.6875],
+        [16.8231, 16.8231],
+        [16.9588, 16.9588],
+        [17.0944, 17.0944],
+        [17.23, 17.23],
+      ],
     },
     "17": {
-      "label": "D17",
-      "values": [
-        [
-          30.32,
-          30.32
-        ],
-        [
-          30.06459413179718,
-          30.06459413179718
-        ],
-        [
-          29.801639757705523,
-          29.801639757705523
-        ],
-        [
-          29.530818025251726,
-          29.530818025251726
-        ],
-        [
-          29.251791764745768,
-          29.251791764745768
-        ],
-        [
-          28.964204155311528,
-          28.964204155311528
-        ],
-        [
-          28.66767727261019,
-          28.66767727261019
-        ],
-        [
-          28.36181050583378,
-          28.36181050583378
-        ],
-        [
-          28.04617883002898,
-          28.04617883002898
-        ],
-        [
-          27.72033091808803,
-          27.72033091808803
-        ],
-        [
-          27.383787074774908,
-          27.383787074774908
-        ],
-        [
-          27.03603697290378,
-          27.03603697290378
-        ],
-        [
-          26.67653716920386,
-          26.67653716920386
-        ],
-        [
-          26.304708374447443,
-          26.304708374447443
-        ],
-        [
-          25.91993244900187,
-          25.91993244900187
-        ],
-        [
-          25.521549091037173,
-          25.521549091037173
-        ],
-        [
-          25.108852180071494,
-          25.108852180071494
-        ],
-        [
-          24.68108573326748,
-          24.68108573326748
-        ],
-        [
-          24.237439425771136,
-          24.237439425771136
-        ],
-        [
-          23.777043619254236,
-          23.777043619254236
-        ],
-        [
-          23.298963834494884,
-          23.298963834494884
-        ],
-        [
-          22.80219459408074,
-          22.80219459408074
-        ],
-        [
-          22.285652549873603,
-          22.285652549873603
-        ],
-        [
-          21.74816879638663,
-          21.74816879638663
-        ],
-        [
-          21.188480255304718,
-          21.188480255304718
-        ],
-        [
-          20.605219997499468,
-          20.605219997499468
-        ],
-        [
-          19.99690634645696,
-          19.99690634645696
-        ],
-        [
-          19.361930580266367,
-          19.361930580266367
-        ],
-        [
-          18.698543017276194,
-          18.698543017276194
-        ],
-        [
-          18.004837232017834,
-          18.004837232017834
-        ],
-        [
-          17.27873210155768,
-          17.27873210155768
-        ],
-        [
-          16.51795132619157,
-          16.51795132619157
-        ],
-        [
-          15.72,
-          15.72
-        ],
-        [
-          15.401940689910173,
-          15.401940689910173
-        ],
-        [
-          15.077777165163138,
-          15.077777165163138
-        ],
-        [
-          14.747335143847373,
-          14.747335143847373
-        ],
-        [
-          14.410433639098105,
-          14.410433639098105
-        ],
-        [
-          14.06688463352803,
-          14.06688463352803
-        ],
-        [
-          13.716492734502047,
-          13.716492734502047
-        ],
-        [
-          13.359054808926427,
-          13.359054808926427
-        ],
-        [
-          12.994359596118574,
-          12.994359596118574
-        ],
-        [
-          12.622187297206754,
-          12.622187297206754
-        ],
-        [
-          12.242309139383277,
-          12.242309139383277
-        ],
-        [
-          11.854486913195526,
-          11.854486913195526
-        ],
-        [
-          11.458472480907187,
-          11.458472480907187
-        ],
-        [
-          11.054007253798499,
-          11.054007253798499
-        ],
-        [
-          10.640821636092205,
-          10.640821636092205
-        ],
-        [
-          10.218634432988598,
-          10.218634432988598
-        ],
-        [
-          9.787152220082177,
-          9.787152220082177
-        ],
-        [
-          9.346068671186089,
-          9.346068671186089
-        ],
-        [
-          8.895063841326326,
-          8.895063841326326
-        ],
-        [
-          8.433803401382054,
-          8.433803401382054
-        ],
-        [
-          7.96193782052004,
-          7.96193782052004
-        ],
-        [
-          7.479101492224276,
-          7.479101492224276
-        ],
-        [
-          6.9849117993252055,
-          6.9849117993252055
-        ],
-        [
-          6.478968113003063,
-          6.478968113003063
-        ],
-        [
-          5.960850720262668,
-          5.960850720262668
-        ],
-        [
-          5.4301196738403235,
-          5.4301196738403235
-        ],
-        [
-          4.886313557922259,
-          4.886313557922259
-        ],
-        [
-          4.328948162391599,
-          4.328948162391599
-        ],
-        [
-          3.757515057598104,
-          3.757515057598104
-        ],
-        [
-          3.1714800608313984,
-          3.1714800608313984
-        ],
-        [
-          2.5702815847716396,
-          2.5702815847716396
-        ],
-        [
-          1.9533288571859546,
-          1.9533288571859546
-        ],
-        [
-          1.32,
-          1.32
-        ]
-      ]
+      label: "d17",
+      values: [
+        [30.32, 30.32],
+        [30.0646, 30.0646],
+        [29.8016, 29.8016],
+        [29.5308, 29.5308],
+        [29.2518, 29.2518],
+        [28.9642, 28.9642],
+        [28.6677, 28.6677],
+        [28.3618, 28.3618],
+        [28.0462, 28.0462],
+        [27.7203, 27.7203],
+        [27.3838, 27.3838],
+        [27.036, 27.036],
+        [26.6765, 26.6765],
+        [26.3047, 26.3047],
+        [25.9199, 25.9199],
+        [25.5215, 25.5215],
+        [25.1089, 25.1089],
+        [24.6811, 24.6811],
+        [24.2374, 24.2374],
+        [23.777, 23.777],
+        [23.299, 23.299],
+        [22.8022, 22.8022],
+        [22.2857, 22.2857],
+        [21.7482, 21.7482],
+        [21.1885, 21.1885],
+        [20.6052, 20.6052],
+        [19.9969, 19.9969],
+        [19.3619, 19.3619],
+        [18.6985, 18.6985],
+        [18.0048, 18.0048],
+        [17.2787, 17.2787],
+        [16.518, 16.518],
+        [15.72, 15.72],
+        [15.4019, 15.4019],
+        [15.0778, 15.0778],
+        [14.7473, 14.7473],
+        [14.4104, 14.4104],
+        [14.0669, 14.0669],
+        [13.7165, 13.7165],
+        [13.3591, 13.3591],
+        [12.9944, 12.9944],
+        [12.6222, 12.6222],
+        [12.2423, 12.2423],
+        [11.8545, 11.8545],
+        [11.4585, 11.4585],
+        [11.054, 11.054],
+        [10.6408, 10.6408],
+        [10.2186, 10.2186],
+        [9.7872, 9.7872],
+        [9.3461, 9.3461],
+        [8.8951, 8.8951],
+        [8.4338, 8.4338],
+        [7.9619, 7.9619],
+        [7.4791, 7.4791],
+        [6.9849, 6.9849],
+        [6.479, 6.479],
+        [5.9609, 5.9609],
+        [5.4301, 5.4301],
+        [4.8863, 4.8863],
+        [4.3289, 4.3289],
+        [3.7575, 3.7575],
+        [3.1715, 3.1715],
+        [2.5703, 2.5703],
+        [1.9533, 1.9533],
+        [1.32, 1.32],
+      ],
     },
     "22": {
-      "label": "D22",
-      "values": [
-        [
-          14.7,
-          14.7
-        ],
-        [
-          14.06134336820282,
-          14.06134336820282
-        ],
-        [
-          13.43023524229448,
-          13.43023524229448
-        ],
-        [
-          12.806994474748272,
-          12.806994474748272
-        ],
-        [
-          12.191958235254234,
-          12.191958235254234
-        ],
-        [
-          11.58548334468847,
-          11.58548334468847
-        ],
-        [
-          10.987947727389809,
-          10.987947727389809
-        ],
-        [
-          10.399751994166216,
-          10.399751994166216
-        ],
-        [
-          9.821321169971021,
-          9.821321169971021
-        ],
-        [
-          9.253106581911972,
-          9.253106581911972
-        ],
-        [
-          8.695587925225091,
-          8.695587925225091
-        ],
-        [
-          8.149275527096215,
-          8.149275527096215
-        ],
-        [
-          7.614712830796137,
-          7.614712830796137
-        ],
-        [
-          7.092479125552558,
-          7.092479125552558
-        ],
-        [
-          6.5831925509981275,
-          6.5831925509981275
-        ],
-        [
-          6.0875134089628276,
-          6.0875134089628276
-        ],
-        [
-          5.6061478199285055,
-          5.6061478199285055
-        ],
-        [
-          5.139851766732519,
-          5.139851766732519
-        ],
-        [
-          4.689435574228867,
-          4.689435574228867
-        ],
-        [
-          4.255768880745762,
-          4.255768880745762
-        ],
-        [
-          3.8397861655051173,
-          3.8397861655051173
-        ],
-        [
-          3.4424929059192664,
-          3.4424929059192664
-        ],
-        [
-          3.0649724501263975,
-          3.0649724501263975
-        ],
-        [
-          2.708393703613371,
-          2.708393703613371
-        ],
-        [
-          2.374019744695282,
-          2.374019744695282
-        ],
-        [
-          2.0632175025005317,
-          2.0632175025005317
-        ],
-        [
-          1.7774686535430426,
-          1.7774686535430426
-        ],
-        [
-          1.5183819197336312,
-          1.5183819197336312
-        ],
-        [
-          1.2877069827238081,
-          1.2877069827238081
-        ],
-        [
-          1.087350267982167,
-          1.087350267982167
-        ],
-        [
-          0.9193928984423181,
-          0.9193928984423181
-        ],
-        [
-          0.786111173808429,
-          0.786111173808429
-        ],
-        [
-          0.69,
-          0.69
-        ],
-        [
-          0.6630593100898281,
-          0.6630593100898281
-        ],
-        [
-          0.642222834836863,
-          0.642222834836863
-        ],
-        [
-          0.6276648561526272,
-          0.6276648561526272
-        ],
-        [
-          0.619566360901894,
-          0.619566360901894
-        ],
-        [
-          0.6181153664719705,
-          0.6181153664719705
-        ],
-        [
-          0.6235072654979525,
-          0.6235072654979525
-        ],
-        [
-          0.6359451910735743,
-          0.6359451910735743
-        ],
-        [
-          0.6556404038814261,
-          0.6556404038814261
-        ],
-        [
-          0.6828127027932478,
-          0.6828127027932478
-        ],
-        [
-          0.7176908606167238,
-          0.7176908606167238
-        ],
-        [
-          0.7605130868044743,
-          0.7605130868044743
-        ],
-        [
-          0.8115275190928131,
-          0.8115275190928131
-        ],
-        [
-          0.8709927462015017,
-          0.8709927462015017
-        ],
-        [
-          0.9391783639077964,
-          0.9391783639077964
-        ],
-        [
-          1.0163655670114018,
-          1.0163655670114018
-        ],
-        [
-          1.1028477799178233,
-          1.1028477799178233
-        ],
-        [
-          1.1989313288139112,
-          1.1989313288139112
-        ],
-        [
-          1.3049361586736747,
-          1.3049361586736747
-        ],
-        [
-          1.4211965986179464,
-          1.4211965986179464
-        ],
-        [
-          1.5480621794799614,
-          1.5480621794799614
-        ],
-        [
-          1.6858985077757236,
-          1.6858985077757236
-        ],
-        [
-          1.8350882006747948,
-          1.8350882006747948
-        ],
-        [
-          1.9960318869969385,
-          1.9960318869969385
-        ],
-        [
-          2.169149279737331,
-          2.169149279737331
-        ],
-        [
-          2.3548803261596767,
-          2.3548803261596767
-        ],
-        [
-          2.5536864420777405,
-          2.5536864420777405
-        ],
-        [
-          2.7660518376084013,
-          2.7660518376084013
-        ],
-        [
-          2.992484942401897,
-          2.992484942401897
-        ],
-        [
-          3.233519939168601,
-          3.233519939168601
-        ],
-        [
-          3.489718415228361,
-          3.489718415228361
-        ],
-        [
-          3.7616711428140452,
-          3.7616711428140452
-        ],
-        [
-          4.05,
-          4.05
-        ]
-      ]
+      label: "d22",
+      values: [
+        [14.7, 14.7],
+        [14.0613, 14.0613],
+        [13.4302, 13.4302],
+        [12.807, 12.807],
+        [12.192, 12.192],
+        [11.5855, 11.5855],
+        [10.9879, 10.9879],
+        [10.3998, 10.3998],
+        [9.8213, 9.8213],
+        [9.2531, 9.2531],
+        [8.6956, 8.6956],
+        [8.1493, 8.1493],
+        [7.6147, 7.6147],
+        [7.0925, 7.0925],
+        [6.5832, 6.5832],
+        [6.0875, 6.0875],
+        [5.6061, 5.6061],
+        [5.1399, 5.1399],
+        [4.6894, 4.6894],
+        [4.2558, 4.2558],
+        [3.8398, 3.8398],
+        [3.4425, 3.4425],
+        [3.065, 3.065],
+        [2.7084, 2.7084],
+        [2.374, 2.374],
+        [2.0632, 2.0632],
+        [1.7775, 1.7775],
+        [1.5184, 1.5184],
+        [1.2877, 1.2877],
+        [1.0874, 1.0874],
+        [0.9194, 0.9194],
+        [0.7861, 0.7861],
+        [0.69, 0.69],
+        [0.6631, 0.6631],
+        [0.6422, 0.6422],
+        [0.6277, 0.6277],
+        [0.6196, 0.6196],
+        [0.6181, 0.6181],
+        [0.6235, 0.6235],
+        [0.6359, 0.6359],
+        [0.6556, 0.6556],
+        [0.6828, 0.6828],
+        [0.7177, 0.7177],
+        [0.7605, 0.7605],
+        [0.8115, 0.8115],
+        [0.871, 0.871],
+        [0.9392, 0.9392],
+        [1.0164, 1.0164],
+        [1.1028, 1.1028],
+        [1.1989, 1.1989],
+        [1.3049, 1.3049],
+        [1.4212, 1.4212],
+        [1.5481, 1.5481],
+        [1.6859, 1.6859],
+        [1.8351, 1.8351],
+        [1.996, 1.996],
+        [2.1691, 2.1691],
+        [2.3549, 2.3549],
+        [2.5537, 2.5537],
+        [2.7661, 2.7661],
+        [2.9925, 2.9925],
+        [3.2335, 3.2335],
+        [3.4897, 3.4897],
+        [3.7617, 3.7617],
+        [4.05, 4.05],
+      ],
     },
     "34": {
-      "label": "BF derived fixed-plane",
-      "values": [
-        [
-          52.49999999999997,
-          52.49999999999997
-        ],
-        [
-          52.499687499999965,
-          52.499687499999965
-        ],
-        [
-          52.49937499999996,
-          52.49937499999996
-        ],
-        [
-          52.49906250000001,
-          52.49906250000001
-        ],
-        [
-          52.49875,
-          52.49875
-        ],
-        [
-          52.498437499999994,
-          52.498437499999994
-        ],
-        [
-          52.49812499999999,
-          52.49812499999999
-        ],
-        [
-          52.49781249999998,
-          52.49781249999998
-        ],
-        [
-          52.497499999999974,
-          52.497499999999974
-        ],
-        [
-          52.49718749999997,
-          52.49718749999997
-        ],
-        [
-          52.49687499999996,
-          52.49687499999996
-        ],
-        [
-          52.49656250000001,
-          52.49656250000001
-        ],
-        [
-          52.49624999999995,
-          52.49624999999995
-        ],
-        [
-          52.49593749999994,
-          52.49593749999994
-        ],
-        [
-          52.49562499999993,
-          52.49562499999993
-        ],
-        [
-          52.49531249999998,
-          52.49531249999998
-        ],
-        [
-          52.494999999999976,
-          52.494999999999976
-        ],
-        [
-          52.49468749999997,
-          52.49468749999997
-        ],
-        [
-          52.49437499999996,
-          52.49437499999996
-        ],
-        [
-          52.494062499999956,
-          52.494062499999956
-        ],
-        [
-          52.49374999999995,
-          52.49374999999995
-        ],
-        [
-          52.49343749999994,
-          52.49343749999994
-        ],
-        [
-          52.493124999999935,
-          52.493124999999935
-        ],
-        [
-          52.492812499999985,
-          52.492812499999985
-        ],
-        [
-          52.49249999999998,
-          52.49249999999998
-        ],
-        [
-          52.49218749999997,
-          52.49218749999997
-        ],
-        [
-          52.491874999999965,
-          52.491874999999965
-        ],
-        [
-          52.49156249999996,
-          52.49156249999996
-        ],
-        [
-          52.49124999999995,
-          52.49124999999995
-        ],
-        [
-          52.490937499999944,
-          52.490937499999944
-        ],
-        [
-          52.49062499999994,
-          52.49062499999994
-        ],
-        [
-          52.49031249999993,
-          52.49031249999993
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.489999999999924,
-          52.489999999999924
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.489999999999924,
-          52.489999999999924
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.489999999999924,
-          52.489999999999924
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.489999999999924,
-          52.489999999999924
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.489999999999924,
-          52.489999999999924
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ],
-        [
-          52.48999999999998,
-          52.48999999999998
-        ]
-      ]
-    }
+      label: "Rear vertex to image",
+      values: [
+        [52.5, 52.5],
+        [52.4997, 52.4997],
+        [52.4994, 52.4994],
+        [52.4991, 52.4991],
+        [52.4988, 52.4988],
+        [52.4984, 52.4984],
+        [52.4981, 52.4981],
+        [52.4978, 52.4978],
+        [52.4975, 52.4975],
+        [52.4972, 52.4972],
+        [52.4969, 52.4969],
+        [52.4966, 52.4966],
+        [52.4962, 52.4962],
+        [52.4959, 52.4959],
+        [52.4956, 52.4956],
+        [52.4953, 52.4953],
+        [52.495, 52.495],
+        [52.4947, 52.4947],
+        [52.4944, 52.4944],
+        [52.4941, 52.4941],
+        [52.4937, 52.4937],
+        [52.4934, 52.4934],
+        [52.4931, 52.4931],
+        [52.4928, 52.4928],
+        [52.4925, 52.4925],
+        [52.4922, 52.4922],
+        [52.4919, 52.4919],
+        [52.4916, 52.4916],
+        [52.4912, 52.4912],
+        [52.4909, 52.4909],
+        [52.4906, 52.4906],
+        [52.4903, 52.4903],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+        [52.49, 52.49],
+      ],
+    },
   },
-  "aperture": {
-    "nominalFNumber": 2.923,
-    "fStops": [
-      2.923,
-      4,
-      5.6,
-      8,
-      11,
-      16,
-      22,
-      32
-    ],
-    "maxFNumber": 32
+  aperture: {
+    nominalFNumber: 2.923,
+    fStops: [2.8, 4, 5.6, 8, 11, 16, 22, 32],
+    maxFNumber: 32,
+    blades: 8,
   },
-  "layout": {
-    "yScFill": 0.6
-  }
+  layout: {
+    yScFill: 0.6,
+  },
+  groups: [
+    {
+      text: "I",
+      fromSurface: "1",
+      toSurface: "6",
+    },
+    {
+      text: "II",
+      fromSurface: "7",
+      toSurface: "10",
+    },
+    {
+      text: "III",
+      fromSurface: "11",
+      toSurface: "17",
+    },
+    {
+      text: "IV",
+      fromSurface: "18",
+      toSurface: "22",
+    },
+    {
+      text: "V",
+      fromSurface: "23",
+      toSurface: "34",
+    },
+  ],
+  doublets: [
+    {
+      text: "C1",
+      fromSurface: "13",
+      toSurface: "15",
+    },
+    {
+      text: "C2",
+      fromSurface: "20",
+      toSurface: "22",
+    },
+    {
+      text: "C3",
+      fromSurface: "26",
+      toSurface: "28",
+    },
+  ],
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;

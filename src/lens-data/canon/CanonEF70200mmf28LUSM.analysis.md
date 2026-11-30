@@ -1,74 +1,132 @@
-# Canon EF 70–200mm f/2.8L USM — original 1995 non-IS
+# CANON EF 70-200mm f/2.8 L USM
 
-**Disposition: scoped native/optical draft passed; original-table readback remains HOLD.** The original March1995 C21-9792 production association is supplied by the parent’s independent service-manual gate. This local work does not claim measured factory prescription identity, a factory cam or cleared batch credit.
+## Patent Reference and Design Identification
 
-## Source and custody
+**Patent:** US 5,537,259, _Zoom Lens_\
+**Inventors:** Hideki Ogawa\
+**Assignee:** Canon Inc.\
+**Filed:** April 21, 1995, with Japanese priority of April 26, 1994\
+**Published:** July 16, 1996\
+**Example details:** First numerical embodiment, column 7. Figure 2 shows the section and Figures 8–10 give the aberrations at three focal lengths.
 
-Hideki Ogawa, Canon, US5537259A, First Numerical Embodiment; Japanese family JPH07294816A. Priority1994-04-26, US publication1996-07-16. Canon’s original non-IS lens predates that US publication; no launch/patent-publication conflation.
+Canon introduced the EF 70–200mm f/2.8L USM in March 1995. The construction drawing shows 18 elements in 15 groups, three cemented pairs and four UD elements. The lens uses an eight-blade diaphragm with a minimum aperture of f/32, takes 77 mm filters and accepts the EF 1.4× and 2× extenders. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef325.html) · [Canon construction drawing](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef325-lens-construction.gif)
 
-- Public patent text, including the numerical embodiment and alternatives: https://patents.google.com/patent/US5537259A/en
-- Native original (35 pages including later certificate): https://patentimages.storage.googleapis.com/0f/e7/2a/97584bab7e39d2/US5537259.pdf
-- Exact service manual: https://phsc.ca/repair/Canon/canon_lens_70-200.pdf (physical13/14/16, printed1-6/1-7/1-9).
-- Exact Canon product: https://global.canon/ja/c-museum/product/ef325.html — March1995,18/15,8blades,min f32,1.5m,0.16x,77mm filter.
+Embodiments 1, 3 and 6 share the production layout, including the cemented interfaces at L7/L8, L11/L12 and L14/L15. Embodiments 2 and 4 have 16 air-spaced groups, and Embodiment 5 has only 17 elements. Two dimensions in Canon's _EF 70–200mm 1:2.8L (Ultrasonic) Service Manual_, C21-9792, distinguish the three candidates. The travel below is the calculated objectward movement of group II at telephoto for a subject 1.5 m from the film. [Patent sections and numerical embodiments](https://patents.google.com/patent/US5537259A/en)
 
-The public patent HTML and original PDF’s readable prose/correction text were read locally through the web tool. **The original PDF’s numerical-table pages are omitted from that text layer.** Its screenshots did not expose usable pixels to this executor. Direct public patent/service downloads each returned a proxy403 on their first attempt; neither was retried. Service web extraction also exceeds that tool’s content-size limit. Thus no original-file SHA256 or independent native-table pixel read is claimed. Parent original/overlay custody is explicitly distinct from local HTML transcription. PUBLIC_SOURCE_* files retain retrieved extracts and permanent URLs, not original PDF bytes.
+| Design                   | Focus travel at telephoto (mm) | Back focus (mm) | First to last glass vertex (mm) |
+| ------------------------ | -----------------------------: | --------------: | ------------------------------: |
+| Canon service dimensions |                           9.07 |           52.52 |                          182.49 |
+| Embodiment 1             |                           9.08 |     52.48–52.50 |                   183.02–183.03 |
+| Embodiment 3             |                           9.84 |     51.99–52.43 |                          182.51 |
+| Embodiment 6             |                           8.30 |     52.50–52.53 |                          182.31 |
 
-R25’s public HTML word is mistranscribed as “ABER-RATION.” The row has no power/material and d25=.24mm, between L13/R23–24 and L14/R26–27. A plane at the exact printed axial coordinate is retained as a **provisional aperture interpretation**, consistent with the parent’s exact service iris identification. Native pixel confirmation of that word/role is still required. It is not silently relabeled as a measured factory stop and is not a baffle workaround.
+Embodiment 1 fits the service figures best. Its calculated travel agrees within 0.01 mm and its wide-end back focus is 52.50 mm. Its wide-end track is 0.53 mm longer than the service dimension. That difference limits how closely the published prescription can be identified with the production lens.
 
-The readable original correction appendix fixes the missing “1” in Examples2/6 focal-range headers, among prose/figure-label fixes. This illustrates why raw HTML is not a replacement for the original table audit. No Ex2/6 header truncation was imported into Example1.
+## Optical Architecture
 
-## Production gate retained from parent
+Figure 2 divides the lens into five zoom groups. Group I is a fixed positive collector (L1–L3). Positive group II (L4–L5) and negative group III (L6–L9) travel toward the film as the lens zooms from wide to telephoto. Group III moves farther, so the air space between them increases. Positive group IV (L10–L12) compensates the image shift. Group V (L13–L18) is the fixed positive relay and contains the iris between L13 and L14. All refracting surfaces are spherical. [Patent, Figures 1–2 and description of the five groups](https://patents.google.com/patent/US5537259A/en)
 
-Exact service topology18/15, four UD instances L2/L3/L11/L14, iris L13/L14, five-group motion and independent Fig1-5 geometry/Fig1-3 motion jointly favor Example1. Endpoint-only registration over26 held-out axial centers gives RMS0.631px vs Example3 1.896 and Example6 1.138. Measured G3 mid/tele travel≈28.4/39.6mm vs source28.62/39.66. The service optical train182.49mm conflicts with Example1’s183.02mm by0.53mm; preserve this as a **production-correlated patent reconstruction**, not exact factory radii/spacing/glass authentication. These comparison metrics are parent attestations, not newly rendered local overlays. Original images/picks are not falsely claimed included.
+The table gives the four intergroup spaces at three infinity stations, in millimetres. The calculated effective focal lengths are 72.091, 134.984 and 194.004 mm. The design aperture is f/2.923 throughout, compared with the production marking of f/2.8.
 
-## Literal numerical optics
+| Printed focal length (mm) | I–II (d6) | II–III (d10) | III–IV (d17) | IV–V (d22) |
+| ------------------------: | --------: | -----------: | -----------: | ---------: |
+|                     72.10 |      8.78 |         1.64 |        30.32 |      14.70 |
+|                    135.00 |     26.15 |        12.89 |        15.72 |       0.69 |
+|                    194.01 |     32.85 |        17.23 |         1.32 |       4.05 |
 
-All34 source rows are retained in object→image order, including the nonpowered R25 plane;18 glass segments/15 physical groups. Cement interfaces R14,R21,R27. Four nd1.49700/V81.6 segments at L2,L3,L11,L14 match the source’s high-Abbe positions; no foundry, melt or trade-name claim. No scaling to nominal70/200mm and no radius/index/thickness edits.
+At the 62 calculated stations between these three, d6 and d10 change linearly between each pair of printed positions. This determines the motion of groups II and III. Group IV is positioned for paraxial focus on a fixed image plane 235.52 mm behind r1, with d17 set by the constant track and d22 providing the compensation. Groups I and V stay fixed to the precision of the table, whose gap sums differ by 0.01 mm. Group IV reverses direction near mid-zoom. The largest sampled image shift is 0.01439 mm, near 133.30 mm effective focal length. The patent gives neither the intermediate spacings nor a back focus.
 
-| Signed station | d6 | d10 | d17 | d22 | Calculated EFL | Calculated BFL |
-|---|---:|---:|---:|---:|---:|---:|
-|72.10|8.78|1.64|30.32|14.70|72.091213835|52.502791629|
-|135.00|26.15|12.89|15.72|0.69|134.983844829|52.497995111|
-|194.01|32.85|17.23|1.32|4.05|194.004450586|52.484663255|
+## Element-by-Element Analysis
 
-Lengths in mm. These independent reduced-angle values agree with the parent’s preliminary calculation. Stack183.020/183.030/183.030mm: source variable-gap sums55.44/55.45/55.45mm differ by.01mm. Native leaves every printed pair unchanged rather than rounding them into an exact mechanical closure.
+The focal lengths below are for each thick element in air. The focal length of a cemented pair includes refraction at its shared interface.
 
-Fixed sensor235.52mm behind R1. Terminal distances52.50/52.49/52.49mm are derived from that fixed coordinate and literal stack, not printed BFL values. Source anchors’ Gaussian best images differ by +2.792/+7.995/−5.337um from this plane. R1 is fixed; the nominally fixed rear unit drifts.01mm in the source table due to its rounded gap sum. This is disclosed, not described as an exactly stationary measured production group or hidden sensor movement. Service52.52mm BFL remains a separate reference.
+### L1 · Negative meniscus
 
-## Zoom implementation and its limits
+nd = 1.74950, νd = 35.0. Hoya E-LAF7 equivalent. f = −257.02 mm. The more strongly curved rear face diverges the beam before it reaches the two positive UD elements of group I.
 
-The unmodified three-anchor native interpolation has worst sampled Gaussian focus error2.945523mm. That baseline is preserved under source-3station-* references and is not promoted as a parfocal continuous cam.
+### L2 · Biconvex positive
 
-The separately labeled candidate uses65 infinity samples: the3 printed source anchors exactly, plus62 **derived** positions. G2 and G3 positions interpolate the source motions within each interval; G4’s positive-gap branch is solved to interpolate the small source-anchor best-image residual while preserving the interpolated total gap sum. R1 and sensor remain fixed. No measured intermediate cam is asserted; no tuning of printed anchors or source surfaces occurs. Published flags mark only3 source stations. At257 actual native interpolated controls, EFL is monotonic and worst fixed-plane image residual14.378um, including source residual. Min derived D17=1.32mm; min D22≈.61957mm. All tested clearances remain positive. This is a bounded mathematical emulation, not demonstrated retail continuous zoom mechanics or every intermediate off-axis performance state.
+nd = 1.49700, νd = 81.6. Ohara S-FPL51 equivalent, UD. f = +174.74 mm. L2 supplies the greater part of the positive power in the fixed front group.
 
-## Aperture and inferred clear caps
+### L3 · Positive meniscus
 
-Native design opening f2.923 is the published source value; retail f2.8 is separate catalog metadata. Stop diameter is derived from the paraxial entrance-pupil rule, not supplied numerically. At three source anchors its radius is approximately17.26945/17.26875/17.26680mm, the tiny variation reflecting source afocal/rounding residual under the native nominal-f-number convention. No measured aperture schedule is claimed.
+nd = 1.49700, νd = 81.6. Ohara S-FPL51 equivalent, UD. f = +258.80 mm. L3 shares the front group's converging power and low dispersion. A 0.10 mm axial air space separates it from L2.
 
-Initial heuristic caps clipped some axial marginal rays. The separate uncapped-axial-floors diagnostic uses direct independent sphere/vector Snell and solves the exact ray to the estimated stop rim. It is an upper-bound mathematical diagnostic, not a geometry waiver. Selected local cap enlargements clear that supported axial bundle while retaining default geometry; opposed faces at R12/R13 remain at15.5mm. Front shared caps R2/R3 are33.4mm to respect the default.42mm gap guard, with R1 at36mm (within the77mm filter housing, not measured bore). No cap/radius/source spacing is trimmed, and no local/global allowance or baffle is used.
+### L4 · Negative meniscus
 
-All sampled source f2.923 axial rays pass. Independent minimum co-radial clearance0.050720720mm, maximum render trim0. Caps and stop remain estimates. The existence of a positive tested envelope does not prove actual hardware rims or illumination.
+nd = 1.84666, νd = 23.8. Ohara S-TIH53 equivalent. f = −391.59 mm. This thin, high-index lens is the weaker member of the moving focus pair.
 
-## Field and direct-ray evidence
+### L5 · Positive meniscus
 
-Declared format24x36mm is unchanged. For five zoom controls0/.25/.5/.75/1, actual chief rays are aimed to70%-radius and full corner radius21.633307653mm, with signed negative corners too. Original plotted half fields16.7/9.1/6.36deg are tested separately at source anchors. No ideal rectilinear field substitution or hidden angular crop.
+nd = 1.48749, νd = 70.2. Ohara S-FSL5 equivalent. f = +107.56 mm. Its convex front face supplies most of the pair's convergence. The rear radius is nearly flat at 5099.296 mm.
 
-92 cases at f2.923/4/8/32,208 equal-stop-area samples per case. All transmitted points match independent sphere/vector Snell within3.60e-13mm. No unaimed/unexplained numerical failure or sampled internal blocked pupil hole.704 raw native failed traces are explicitly marked blocked by the aimer and independently intersect outside the same front cap; their raw counts are retained and classified as physical cap losses, never silently counted transmitted.
+### L6 · Biconcave negative
 
-At f2.923, axis is fully clear at all five tested zoom controls. Source-anchor full-corner retained equal-stop-area fractions≈.596/.462/.462, with geometric D80≈32.66/39.03/33.99um; source-anchor axial D80≈47.30/25.93/2.47um. The fractions are modeled pupil area, not measured illumination/exposure. Sparse stopped-down field results and all caps are retained in validation.json. Wide-open corner losses remain material model dependence. No diffraction, broadband, measured factory MTF, blade-shape or universal full-field transmission claim.
+nd = 1.80400, νd = 46.6. Ohara S-LAH65 equivalent. f = −41.00 mm. It supplies the strongest individual negative power in group III, mainly at its rear face.
 
-## Finite focus: separate diagnostic only
+### L7 and L8 · Cemented negative lens and positive meniscus
 
-The patent prose describes G2 focus and1.5m aberration plots, but no finite spacings are tabulated. Native input remains infinity-only; retail1.5m is metadata, not an invented certified endpoint.
+- **L7, biconcave negative.** nd = 1.48749, νd = 70.2. Ohara S-FSL5 equivalent. f = −52.36 mm.
+- **L8, positive meniscus.** nd = 1.84666, νd = 23.9. Ohara PBH53 equivalent. f = +49.28 mm.
 
-Separate paraxial G2-only solutions compare distance references. At the chosen fixed sensor235.52mm and object-to-image1500mm, calculated objectward moves are7.50226/8.59392/9.07705mm. At wide, using service last-vertex distance52.52mm instead (sensor235.54mm) gives7.46811mm, reproducing the parent’s7.468 estimate. A20um image-plane convention explains that.03415mm focus-movement difference. Treat neither as a printed finite pose. Front-vertex1500mm is a different object-to-film distance and is retained separately. No finite native app/real-ray performance claim is made from these paraxial diagnostics.
+L7 and L8 meet at r14. Their powers largely cancel, giving the pair a focal length of +825.74 mm in air. L6 and L9 supply the negative power of group III.
 
-## Native and browser checks
+### L9 · Negative meniscus
 
-Pin d5022ae86df553f0706bdc1180bed11114ffff3e. Strict TS, validateDraft, literal-anchor equality, JSON import/export, storage restore and source-width/default-geometry checks pass. Independent catalog scan imports all1251 taking-lens modules with no signed/global-scale radius-sequence match; exact main/family and checked PR searches negative. Drive filename/patent searches and web exact live searches returned no match; not an exhaustive extraction of inaccessible historical ZIPs. Parent’s prior report is research only.
+nd = 1.72916, νd = 54.7. Ohara S-LAL18 equivalent. f = −93.49 mm. Its concave front face adds divergence behind the doublet, just before the variable gap to group IV.
 
-Fresh desktop1440x1100 and compact390x844 unmodified LensBuilderPage on local127.0.0.1:5177 passed import, export-object equality, reload, five zoom controls and min/max aperture, actual SVG changes, no NaN/page errors/overflow/external requests. No public-site upload or physical-phone test. Generated metadata is external to the repository; no tracked app/catalog files edited. Two fresh-process CLI replays compare byte hashes.
+### L10 · Biconvex positive
 
-## Remaining gate
+nd = 1.69680, νd = 55.5. Ohara S-LAL14 equivalent. f = +102.52 mm. This singlet supplies most of the power that lets group IV compensate the image shift during zooming.
 
-Supply the actual First Numerical Embodiment native table/figure pages or a reliable explicit independent native visual attestation of all rows and R25, plus the exact original PDF SHA256. Supply original service/overlay assets if the complete source-custody bundle is required. No raw original hash is invented: manifest.originalPatent.sha256 is null. This source-readback HOLD is independent of the positive bounded native test results. It is not a ready six-batch release or proof of factory cam/aperture equivalence.
+### L11 and L12 · Cemented positive and negative menisci
+
+- **L11, positive meniscus.** nd = 1.49700, νd = 81.6. Ohara S-FPL51 equivalent, UD. f = +102.65 mm.
+- **L12, negative meniscus.** nd = 1.83400, νd = 37.2. Ohara S-LAH60 equivalent. f = −105.77 mm.
+
+This doublet joins a low-dispersion positive lens to a more dispersive negative lens at r21. Together they have very little net power, with a focal length of about +8.01 m.
+
+### L13 · Positive meniscus
+
+nd = 1.80400, νd = 46.6. Ohara S-LAH65 equivalent. f = +126.72 mm. The first element of the fixed relay converges the beam ahead of the diaphragm.
+
+### L14 and L15 · Cemented positive and negative menisci
+
+- **L14, positive meniscus.** nd = 1.49700, νd = 81.6. Ohara S-FPL51 equivalent, UD. f = +69.66 mm.
+- **L15, negative meniscus.** nd = 1.62004, νd = 36.3. Ohara S-TIM2 equivalent. f = −51.59 mm.
+
+L14 begins 0.24 mm behind the iris. The pair's cemented surface r27 is nearly flat. The strongly concave rear face of L15 gives the pair a net focal length of −314.01 mm.
+
+### L16 · Biconvex positive
+
+nd = 1.51742, νd = 52.4. Ohara S-NSL36 equivalent. f = +95.57 mm. L16 restores convergence after the 28.17 mm space behind the relay doublet.
+
+### L17 · Negative meniscus
+
+nd = 1.83400, νd = 37.2. Ohara S-LAH60 equivalent. f = −81.80 mm. This meniscus provides the last negative power in the relay. Its rear face lies 0.15 mm ahead of L18.
+
+### L18 · Biconvex positive
+
+nd = 1.74320, νd = 49.3. Ohara S-LAM60 equivalent. f = +116.17 mm. This final positive singlet brings the beam to the image roughly 52.5 mm behind its rear vertex.
+
+## Glass Identification and Chromatic Correction
+
+The patent gives an index and Abbe number for each element. The catalog equivalents above provide dispersion curves consistent with those pairs. The factory glass grades, melts and partial dispersions are unknown. The clearest example of the distinction is L4 and L8. Both have index 1.84666, while their printed Abbe numbers are 23.8 and 23.9, respectively.
+
+Ogawa describes glass near index 1.5 and Abbe number 80 with anomalous dispersion as a means of reducing chromatic aberration in the positive lenses of group I. Canon's four marked UD positions agree with the four occurrences of 1.49700 and 81.6 in the table. The two front elements share the collector's positive power. The other two work against more dispersive negative elements in groups IV and V. The English Museum text calls the last UD glass the 13th element. Its drawing and service Figure 1-5 both identify the 14th, immediately behind the iris. [Patent description](https://patents.google.com/patent/US5537259A/en) · [Canon Museum text](https://global.canon/en/c-museum/product/ef325.html) · [Canon construction drawing](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef325-lens-construction.gif)
+
+## Focus Mechanism
+
+The ring USM moves group II toward the object for close focus. This leaves the three larger front elements stationary. Figures 8–10 show aberrations at infinity and at 1.5 m, but the patent tabulates only the infinity spacings. The model therefore covers infinity focus at every zoom position. [Patent description and aberration figures](https://patents.google.com/patent/US5537259A/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef325.html)
+
+Canon specifies a closest focus of 1.5 m and 0.16× maximum magnification. Moving only group II in a paraxial calculation gives 9.08 mm of telephoto travel and an image magnification of −0.157 at that distance. The negative sign denotes an inverted image. The service manual gives 9.07 mm of travel. [Canon Camera Museum specifications](https://global.canon/en/c-museum/product/ef325.html)
+
+## Aperture and Field
+
+The glass rims are estimates from Figure 2. Three pairs of facing surfaces approach one another near the edge and require smaller clear radii than the outlines alone suggest. The opening of the diaphragm follows from the design f-number and gives a radius of about 17.27 mm. At full aperture the axial beam admitted by this iris clears the glass, and the chief ray reaches the 21.63 mm corner of a 36 × 24 mm frame across the zoom range. The glass rims vignette part of the off-axis pupil. The production lens also has a fixed diaphragm behind L15, shown in service Figure 1-5. Its opening is unknown and is omitted from the model.
+
+## Sources
+
+- Hideki Ogawa, _Zoom Lens_, US 5,537,259. Column 7 gives the prescription, Table 1 the group-power ratios and Figures 2 and 8–10 the section and aberrations. [Patent and original drawings](https://patents.google.com/patent/US5537259A/en)
+- Canon Camera Museum, _EF70–200mm f/2.8L USM_. Product specifications, extender compatibility and UD positions. [Museum entry](https://global.canon/en/c-museum/product/ef325.html) · [Optical construction](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef325-lens-construction.gif)
+- Canon, _EF 70–200mm 1:2.8L (Ultrasonic) Service Manual_, English edition, C21-9792 (1995). Figures 1-3 and 1-5 give the group movements, glass positions, diaphragms and axial dimensions.
