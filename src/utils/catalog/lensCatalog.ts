@@ -9,12 +9,11 @@
 
 import { ingestLens } from "../../optics/buildLens.js";
 import { loadChunkWithReload } from "../chunkLoadRetry.js";
-import lensFilesJson from "../../generated/lens-files.json";
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 import type { CanonicalLens } from "../../optics/buildLens.js";
 import type { LensData } from "../../types/optics.js";
 import { catalogCollator } from "./collation.js";
-import { LENS_SUMMARIES } from "./lensSummaries.js";
+import type { LensSummary } from "./lensSummaries.js";
 
 export interface OpticalConfigurationOption {
   key: string;
@@ -35,6 +34,18 @@ const EAGER_MODULES =
 
 /* One code-split chunk per data file. */
 const LOADERS = import.meta.glob<LensModule>("../../lens-data/**/*.data.ts");
+
+/* The generated metadata the browser lists the catalog from. Read through globs, which are empty where
+ * src/generated/ has not been written: only the browser branch below reads them, and the CI jobs that run without
+ * generated files (.github/workflows/quality.yml) import this module. */
+const GENERATED_FILES = import.meta.glob<Record<string, string>>("../../generated/lens-files.json", {
+  eager: true,
+  import: "default",
+});
+const GENERATED_SUMMARIES = import.meta.glob<LensSummary[]>("../../generated/lens-summaries.json", {
+  eager: true,
+  import: "default",
+});
 
 /** The fields the key lists read. V2 files keep them where V1 does, but for `catalog.opticalConfiguration`. */
 type LensIdentity = Pick<LensData, "key" | "name" | "visible" | "maker" | "opticalConfiguration">;
@@ -81,9 +92,11 @@ if (EAGER_MODULES) {
     }
   }
 } else {
-  Object.assign(FILE_BY_KEY, lensFilesJson);
-  for (const key of Object.keys(FILE_BY_KEY)) {
-    const { name, maker, visible, opticalConfiguration } = LENS_SUMMARIES[key];
+  const [files] = Object.values(GENERATED_FILES);
+  const [summaries] = Object.values(GENERATED_SUMMARIES);
+  if (!files || !summaries) throw new Error("src/generated/ is missing; run `npm run generate:metadata`");
+  Object.assign(FILE_BY_KEY, files);
+  for (const { key, name, maker, visible, opticalConfiguration } of summaries) {
     AUTHORED[key] = { key, name, maker, visible, opticalConfiguration };
   }
 }
