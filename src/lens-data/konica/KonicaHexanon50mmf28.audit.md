@@ -30,7 +30,7 @@ The 21.63 mm corner chief ray clears the glass at infinity and at the calculated
 
 ## Product Identification
 
-Konica's manual identifies the five-element 50 mm f/2.8 Hexanon and shows its section. With R1 and R8 aligned, the six intervening vertices agree with the patent within 0.10 mm (about 0.08 mm RMS), including L2's plane rear face. The manual shows both cemented pairs. The Konica II introduction and the filing both date to 1951. This supports a probable match to the 5-element, 3-group Heliar-type lens. The patent identifies neither a camera nor a company. [Konica II manual, lens section](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4) · [Specifications of Konica II models](https://davidde.com/2023/11/15/review-the-konica-iia/)
+Konica's manual identifies the five-element 50 mm f/2.8 Hexanon and shows its section. With R1 and R8 aligned, the six intervening vertices agree with the patent within 0.10 mm (about 0.08 mm RMS), including L2's plane rear face. The manual shows both cemented pairs. The Konica II introduction and the filing both date to 1951. This supports a strong match to the 5-element, 3-group Heliar-type lens. The patent identifies neither a camera nor a company. [Konica II manual, lens section](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4) · [Specifications of Konica II models](https://davidde.com/2023/11/15/review-the-konica-iia/)
 
 ## Corrections, 2026-11-30
 
