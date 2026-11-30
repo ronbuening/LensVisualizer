@@ -8,7 +8,7 @@ Canon's _EF 70–200mm 1:2.8L (Ultrasonic) Service Manual_, English edition, C21
 
 ## Transcription Check
 
-All 34 rows agree with the table at its original millimetre scale. They comprise 33 signed refracting radii and the plane at r25. The 29 fixed axial spacings, 18 index/Abbe pairs and 12 variable spacings agree at the printed precision. All powered surfaces are spherical. The four intergroup spacings are tabulated at each printed focal length.
+All 34 rows agree with the table at its original millimetre scale. They comprise 33 refracting radii with their signs and the plane at r25. The 29 fixed axial spacings, 18 index/Abbe pairs and 12 variable spacings agree at the printed precision. All powered surfaces are spherical. The four intergroup spacings are tabulated at each printed focal length.
 
 | Focal length (mm) | d6 (mm) | d10 (mm) | d17 (mm) | d22 (mm) |
 | ----------------: | ------: | -------: | -------: | -------: |
@@ -16,7 +16,7 @@ All 34 rows agree with the table at its original millimetre scale. They comprise
 |            135.00 |   26.15 |    12.89 |    15.72 |     0.69 |
 |            194.01 |   32.85 |    17.23 |     1.32 |     4.05 |
 
-The patent does not name a reference line for the glasses. The model uses helium d because all 18 pairs match d-line catalog rows. The largest catalog differences are 0.000003 in index and 0.055 in Abbe number. These catalog equivalents supply dispersion curves. The table gives no supplier, melt or measured partial dispersion.
+The patent does not name a reference line for the glasses. The model uses helium d because all 18 pairs match d-line catalog rows. The largest catalog differences are 0.000003 in index and 0.054 in Abbe number. These catalog equivalents supply dispersion curves. The table gives no supplier, melt or measured partial dispersion.
 
 ## First-Order Check
 

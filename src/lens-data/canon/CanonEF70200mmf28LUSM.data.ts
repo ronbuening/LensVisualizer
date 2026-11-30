@@ -40,7 +40,7 @@ const LENS_DATA = {
       "18 ELEMENTS / 15 GROUPS",
       "ALL SPHERICAL",
       "4 UD ELEMENTS",
-      "DESIGN f = 72.10–194.01 mm",
+      "DESIGN f = 72.09–194.00 mm",
       "DESIGN F/2.923",
     ],
     acceptsTeleconverters: true,
