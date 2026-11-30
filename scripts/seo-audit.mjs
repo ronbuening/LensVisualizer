@@ -8,11 +8,12 @@
  * - robots.txt is valid
  * - Index pages link to all child pages
  * - 404.html exists
+ * - No script, stylesheet or page exceeds the size a crawler reads
  *
  * Run after `npm run build` to verify SEO quality.
  */
 
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { basename, join } from "node:path";
 import { changelogEntryId } from "../src/utils/content/changelogHelpers.ts";
 import { ARTICLE_FEED_PATH, CHANGELOG_FEED_PATH, LENS_FEED_PATH } from "../src/utils/content/feedMetadata.ts";
@@ -25,6 +26,9 @@ const ROOT = join(import.meta.dirname, "..");
 const DIST_DIR = join(ROOT, "dist");
 const META_PATH = join(ROOT, "src", "generated", "build-metadata.json");
 const FEED_LIMIT = 50;
+/* Googlebot reads the first 2 MB of a file, uncompressed, and applies that to each script and stylesheet a page
+ * loads as well as to its HTML. A script cut short does not parse, so the page it belongs to does not render. */
+const CRAWL_FILE_LIMIT_BYTES = 2_000_000;
 /** Google's product snippet needs at least one of these on every Product node. */
 const PRODUCT_SNIPPET_PROPERTIES = ["offers", "review", "aggregateRating"];
 const FEEDS = [
@@ -613,6 +617,32 @@ function auditUpdatesArchive(updateMonths, changelogEntries) {
   );
 }
 
+function auditFileSizes(routes) {
+  console.log("\n[File sizes]");
+  const megabytes = (bytes) => `${(bytes / 1e6).toFixed(2)} MB`;
+  const limit = megabytes(CRAWL_FILE_LIMIT_BYTES);
+  const assetsDir = join(DIST_DIR, "assets");
+  let largest = { name: "", size: 0 };
+  for (const name of existsSync(assetsDir) ? readdirSync(assetsDir) : []) {
+    if (!/\.(js|css)$/.test(name)) continue;
+    const { size } = statSync(join(assetsDir, name));
+    if (size > largest.size) largest = { name, size };
+    if (size > CRAWL_FILE_LIMIT_BYTES) {
+      error(`assets/${name} is ${megabytes(size)}; a crawler reads only the first ${limit} of a script or stylesheet`);
+    }
+  }
+  /* A page cut short still parses, and loses only the content and links past the limit. */
+  for (const route of routes) {
+    const file = routeToFile(route);
+    if (!existsSync(file)) continue;
+    const { size } = statSync(file);
+    if (size > CRAWL_FILE_LIMIT_BYTES) {
+      warn(`${route}: page is ${megabytes(size)}; a crawler reads only the first ${limit}`);
+    }
+  }
+  ok(`Largest script or stylesheet: assets/${largest.name} (${megabytes(largest.size)} of ${limit})`);
+}
+
 function audit404() {
   console.log("\n[404.html]");
   const path = join(DIST_DIR, "404.html");
@@ -669,6 +699,7 @@ auditLensPages(lensKeys);
 auditInternalLinks(lensKeys, articleSlugs, makerSlugs, mountIds, formatIds, authors, teleconverterKeys);
 auditUpdatesArchive(buildMeta.updateMonths ?? [], changelogEntries);
 audit404();
+auditFileSizes(routes);
 
 console.log("\n============================");
 console.log(`Result: ${errors} errors, ${warnings} warnings`);

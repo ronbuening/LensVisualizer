@@ -68,6 +68,7 @@ const ALL_TELECONVERTER_KEYS: string[] = Object.keys(AUTHORED).sort(
 const TELECONVERTER_KEYS: string[] = ALL_TELECONVERTER_KEYS.filter((key) => AUTHORED[key].visible !== false);
 
 /* Fit is cached per lens; option arrays are cached per lens and mounted key so callers get a stable identity. */
+const NO_TELECONVERTERS: ReadonlyArray<TeleconverterOption> = [];
 const FITTING_BY_LENS = new Map<string, ReadonlyArray<TeleconverterOption>>();
 const OPTIONS_BY_SYSTEM = new Map<string, ReadonlyArray<TeleconverterOption>>();
 
@@ -81,13 +82,13 @@ function fittingTeleconverters(lensKey: string): ReadonlyArray<TeleconverterOpti
   const cached = FITTING_BY_LENS.get(lensKey);
   if (cached) return cached;
   const host = LENS_CATALOG[lensKey];
+  /* Not cached: the key may be a lens whose prescription has not been fetched yet. */
+  if (!host) return NO_TELECONVERTERS;
   const fitting: TeleconverterOption[] = [];
-  if (host) {
-    for (const key of ALL_TELECONVERTER_KEYS) {
-      const tc = TELECONVERTER_CATALOG[key];
-      if (teleconverterCompatibility(host, tc).ok) {
-        fitting.push({ key, name: tc.name, label: `${tc.magnification}×`, magnification: tc.magnification });
-      }
+  for (const key of ALL_TELECONVERTER_KEYS) {
+    const tc = TELECONVERTER_CATALOG[key];
+    if (teleconverterCompatibility(host, tc).ok) {
+      fitting.push({ key, name: tc.name, label: `${tc.magnification}×`, magnification: tc.magnification });
     }
   }
   FITTING_BY_LENS.set(lensKey, fitting);
@@ -109,6 +110,7 @@ function teleconverterOptionsForLens(
   mountedKey: string | null = null,
 ): ReadonlyArray<TeleconverterOption> {
   const fitting = fittingTeleconverters(lensKey);
+  if (fitting.length === 0) return NO_TELECONVERTERS;
   const mountedHiddenKey =
     mountedKey !== null &&
     TELECONVERTER_CATALOG[mountedKey]?.visible === false &&
