@@ -7,9 +7,12 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * follow the linear relation between d6 and d10 in each printed interval.
  * Groups I and V stay fixed to the precision of the table. Group IV reverses
  * near mid-zoom to hold paraxial focus 235.52 mm behind r1. Back focus is unlisted.
- * Clear radii follow Fig. 2, with adjustments for three narrow gaps and the axial
- * beam at L8. Fig. 2 and Canon's service drawing place the iris at r25. Its
- * calculated radius at f/2.923 is 17.27 mm.
+ * Clear radii follow Fig. 2, printed at 0.82 times full size, with adjustments for
+ * three narrow gaps and the axial beam at L8. Flat lands at r2, r3, r8, r9, r12 and r13
+ * carry those rims out to the drawn edge heights. Fig. 2 draws flat lands on the
+ * concave faces r28 and r31; the model ends each cap just outside the full-aperture
+ * beams. Fig. 2 and Canon's service drawing place the iris at r25. Its calculated
+ * radius at f/2.923 is 17.27 mm.
  */
 const LENS_DATA = {
   schema: 2,
@@ -297,12 +300,14 @@ const LENS_DATA = {
       label: "2",
       R: 118.63,
       sd: 33.7,
+      rimExtensionSd: 35.4,
       d: 0.42,
     },
     {
       label: "3",
       R: 128.135,
       sd: 33.7,
+      rimExtensionSd: 34.4,
       medium: 2,
       d: 8.68,
     },
@@ -335,19 +340,21 @@ const LENS_DATA = {
       label: "8",
       R: 45.859,
       sd: 25.1,
+      rimExtensionSd: 26.6,
       d: 1.13,
     },
     {
       label: "9",
       R: 51.927,
       sd: 25.1,
+      rimExtensionSd: 25.4,
       medium: 5,
       d: 8.55,
     },
     {
       label: "10",
       R: 5099.296,
-      sd: 26.6,
+      sd: 25.4,
     },
     {
       label: "11",
@@ -360,12 +367,14 @@ const LENS_DATA = {
       label: "12",
       R: 35.39,
       sd: 15.7,
+      rimExtensionSd: 16.8,
       d: 5.88,
     },
     {
       label: "13",
       R: -78.125,
       sd: 15.7,
+      rimExtensionSd: 16.2,
       medium: 7,
       d: 1.4,
     },
@@ -462,6 +471,7 @@ const LENS_DATA = {
       label: "28",
       R: 31.519,
       sd: 16.2,
+      rimCutDepthMm: 4.01,
       d: 28.17,
     },
     {
@@ -481,6 +491,7 @@ const LENS_DATA = {
       label: "31",
       R: -39.485,
       sd: 18.8,
+      rimCutDepthMm: 4.28,
       medium: 17,
       d: 1.8,
     },

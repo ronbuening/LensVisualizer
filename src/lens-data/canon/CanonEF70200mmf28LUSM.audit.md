@@ -37,7 +37,29 @@ The iris limits the on-axis beam at every zoom station. Surface thicknesses and 
 ## Values Not Printed in the Patent
 
 - **Iris.** The table prints “(ABER-RATION)” at r25 and gives d24 = 3.00 mm and d25 = 0.24 mm. Its identification as the aperture stop rests on Figure 2 and Canon's service Figure 1-5, both of which place the diaphragm between L13 and L14. Its calculated semi-diameter is 17.27 mm at f/2.923. Canon's drawing also shows a fixed diaphragm behind L15 whose diameter is unspecified.
-- **Clear radii.** The outlines in Figure 2 give semi-diameters to about ±0.5 mm. The facing rims at r2/r3, r8/r9 and r12/r13 are limited to 33.7, 25.1 and 15.7 mm respectively so their sags leave air at the edge. The two faces of L8 at r14/r15 use 16.2 mm, the smallest tenth of a millimetre above the 16.1 mm figure reading that clears the axial beam admitted by the iris.
+- **Clear radii.** The outlines in Figure 2 give semi-diameters to about ±0.5 mm. The figure is printed at 0.82 times full size, so one dot of the 300 dpi page image is 0.10 mm of lens. The facing rims at r2/r3, r8/r9 and r12/r13 are limited to 33.7, 25.1 and 15.7 mm respectively so their sags leave air at the edge. The two faces of L8 at r14/r15 use 16.2 mm, the smallest tenth of a millimetre above the 16.1 mm figure reading that clears the axial beam admitted by the iris. The other clear radii are the figure readings in the table below.
+- **Lands.** Flat lands outside the clear radius carry six faces to the drawn edge heights. The concave faces r28 and r31 end in flat cuts, which Figure 2 draws at 0.84 of the edge radius on each (±0.012 and ±0.010 for one dot of the page image). The model places them at 0.95, the smallest radii that stay 0.05 mm outside the full-aperture beams at every zoom station.
+
+| Element | Front face: clear radius, drawn edge (mm) | Rear face: clear radius, drawn edge (mm) |
+| ------- | ----------------------------------------: | ---------------------------------------: |
+| L1      |                                r1 35.4, — |                            r2 33.7, 35.4 |
+| L2      |                             r3 33.7, 34.4 |                               r4 34.4, — |
+| L3      |                                r5 32.1, — |                               r6 32.1, — |
+| L4      |                                r7 26.6, — |                            r8 25.1, 26.6 |
+| L5      |                             r9 25.1, 25.4 |                              r10 25.4, — |
+| L6      |                               r11 16.8, — |                           r12 15.7, 16.8 |
+| L7      |                            r13 15.7, 16.2 |                              r14 16.2, — |
+| L8      |                               r14 16.2, — |                              r15 16.2, — |
+| L9      |                               r16 16.8, — |                              r17 16.8, — |
+| L10     |                               r18 17.4, — |                              r19 17.4, — |
+| L11     |                               r20 17.8, — |                              r21 17.8, — |
+| L12     |                               r21 17.8, — |                              r22 17.8, — |
+| L13     |                               r23 18.2, — |                              r24 18.2, — |
+| L14     |                              r26 16.75, — |                             r27 16.75, — |
+| L15     |                              r27 16.75, — |                          r28 15.39, 16.2 |
+| L16     |                               r29 18.1, — |                              r30 18.1, — |
+| L17     |                           r31 17.88, 18.8 |                              r32 18.8, — |
+| L18     |                               r33 19.5, — |                              r34 19.5, — |
 - **Image plane.** A fixed plane 235.52 mm behind r1 gives the last air gaps in the table above. The patent gives no back focus. The 0.01 mm spread in the printed group-gap sums carries through to the rear vertex position.
 - **Zoom.** Only 72.10, 135.00 and 194.01 mm are printed. At the other 62 stations, groups II and III follow the linear relation between d6 and d10 in each interval. Group IV is positioned to hold paraxial focus on the fixed plane, with d22 as the compensating gap and d17 set by the constant track. Groups I and V are fixed to the precision of the printed table. With calculated gaps rounded to four decimals, the largest absolute displacement is 0.0080 mm at a station and 0.01439 mm between stations, halfway from 131.64 to 135.00 mm. Effective focal length increases throughout.
 - **Focus.** `focus.closeFocusM` is 10¹⁵ m, which stands for infinity. Group II moves toward the subject for close focus. The patent plots the 1.5 m image but gives no spacings there.
@@ -72,7 +94,22 @@ Embodiments 3 and 6 share the layout. At telephoto, calculated group II travel t
 
 At the wide, middle and telephoto stations, effective focal length is 72.09, 134.98 and 194.00 mm. Paraxial back focus is 52.503, 52.498 and 52.485 mm. All three give f/2.923 with a 17.27 mm iris radius, alongside Canon's marked 70–200 mm and f/2.8.
 
+2026-11-30 rim review:
+
+- The rims were compared again with Figure 2 and with Canon's service Figure 1-5. Readings on the two sides of the axis in Figure 2 agree within 0.15 mm, and no clear radius other than r10 differs from its reading by more than that.
+- r10: 26.6 → 25.4 mm. Figure 2 draws L5 at 25.4 mm against 26.6 mm for L4 on both sides of the axis, and the service drawing shows the same step. The front face r9 already limits the beam at 25.1 mm, so the change costs no light.
+- r2: flat land from 33.7 to 35.4 mm. Figure 2 draws L1 square-edged at the height of its front face.
+- r3: flat land from 33.7 to 34.4 mm. Figure 2 draws L2 square-edged at the height of its rear face.
+- r8: flat land from 25.1 to 26.6 mm. Figure 2 draws L4 square-edged, with its rim overlapping the corner of L5.
+- r9: flat land from 25.1 to 25.4 mm, the drawn height of L5.
+- r12: flat land from 15.7 to 16.8 mm. Figure 2 draws L6 as a square block at the height of r11.
+- r13: flat land from 15.7 to 16.2 mm, the height of the cemented L7/L8 pair.
+- r28: flat cut 4.01 mm behind the vertex, giving a 15.39 mm cap inside the 16.2 mm edge. As drawn, the cap ends about 13.8 mm from the axis against a 16.3 mm edge on both sides. The full-aperture beams reach 15.33 mm, near 187 mm focal length.
+- r31: flat cut 4.28 mm ahead of the vertex, giving a 17.88 mm cap inside the 18.8 mm edge. As drawn, the cap ends about 15.9 mm from the axis against an 18.9 mm edge. The full-aperture beams reach 17.81 mm, near 105 mm focal length. The service drawing shows lands on both faces as well.
+- Corner illumination at the wide, middle and telephoto stations is 55.3, 44.9 and 44.1 % before and after, and it is unchanged at every calculated station checked. The aperture stays f/2.923, the chief ray still reaches the frame corner at all 65 stations, and the lens with Canon's 2× extender attached keeps its axial beam and corner coverage.
+
 ## Remaining Questions
 
 - The factory clear radii, iris opening, blade curvature and rear fixed-diaphragm diameter are unknown. A real ray launched at the paraxial entrance-pupil edge would reach a radius of up to 17.93 mm at the iris and exceed several drawn rims by up to 0.56 mm. The real ray that meets the model's 17.27 mm iris clears every glass rim. The drawings cannot establish the production corner illumination.
+- Figure 2 draws the lands on r28 and r31 about twice as wide as the model's. Caps ending where the figure shows, near 13.6 and 15.8 mm, would cut into the full-aperture beams. The service drawing shows glass about 4 to 10 % taller than Figure 2 throughout, which is consistent with full glass diameters.
 - The factory glass grades, intermediate zoom cam and finite-focus spacings remain undocumented. The difference in optical track also limits identification of the exact production prescription.
