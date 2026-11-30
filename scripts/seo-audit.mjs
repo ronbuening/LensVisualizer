@@ -25,6 +25,8 @@ const ROOT = join(import.meta.dirname, "..");
 const DIST_DIR = join(ROOT, "dist");
 const META_PATH = join(ROOT, "src", "generated", "build-metadata.json");
 const FEED_LIMIT = 50;
+/** Google's product snippet needs at least one of these on every Product node. */
+const PRODUCT_SNIPPET_PROPERTIES = ["offers", "review", "aggregateRating"];
 const FEEDS = [
   { name: "lens", path: LENS_FEED_PATH },
   { name: "article", path: ARTICLE_FEED_PATH },
@@ -314,6 +316,10 @@ function auditAllPrerenderedPages(routes) {
         } else if (Array.isArray(value)) {
           pending.push(...value);
         } else if (value && typeof value === "object") {
+          /* Google validates a Product node at any depth as a product snippet and reports the page invalid. */
+          if ([value["@type"]].flat().includes("Product") && !PRODUCT_SNIPPET_PROPERTIES.some((key) => key in value)) {
+            error(`${route}: JSON-LD Product "${value.name}" has none of ${PRODUCT_SNIPPET_PROPERTIES.join(", ")}`);
+          }
           pending.push(...Object.values(value));
         }
       }
