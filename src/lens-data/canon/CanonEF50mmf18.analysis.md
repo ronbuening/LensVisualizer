@@ -9,7 +9,7 @@
 **Published:** 14 June 1993. The unexamined application, JP S62-87922 A, appeared on 22 April 1987.\
 **Example details:** Numerical Example 1 (数値実施例 1), pp. 3–4. Figure 1 shows its optical section and Figure 2 its aberrations.
 
-Of the four six-element, five-group examples, only Example 1 has the 35.22 mm first-to-last vertex length dimensioned on page V-1 of Canon’s _EF 50mm f/1.8 Service Manual_. The ten spacings in Examples 2, 3 and 4 sum to 35.77, 35.32 and 35.83 mm, respectively. Example 1 also gives 37.93 mm from the rear vertex to paraxial focus, close to the manual’s 37.8 mm from that vertex to film. Canon’s section shows the same meniscus shapes, the cemented L4/L5 interface and the diaphragm in the gap between L3 and L4. These dimensions and shapes make Example 1 a strong match to the March 1987 EF lens. The individual production radii are undocumented. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef259.html) · [Canon optical section](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef259-lens-construction.gif)
+Of the four six-element, five-group examples, only Example 1 has the 35.22 mm first-to-last vertex length dimensioned on page V-1 of Canon’s service manual C21-6211. The ten spacings in Examples 2, 3 and 4 sum to 35.77, 35.32 and 35.83 mm, respectively. Example 1 also gives 37.93 mm from the rear vertex to paraxial focus, close to the manual’s 37.8 mm from that vertex to film. Canon’s section shows the same meniscus shapes, the cemented L4/L5 interface and the diaphragm in the gap between L3 and L4. These dimensions and shapes make Example 1 a strong match to the March 1987 EF lens. The individual production radii are undocumented. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef259.html) · [Canon optical section](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef259-lens-construction.gif)
 
 ## Optical Architecture
 
@@ -56,9 +56,9 @@ The patent constrains the index and dispersion of the three positive singlets, L
 
 ## Focus Mechanism
 
-The patent gives the lens at infinity and recommends moving all six elements and the diaphragm together. Canon’s _EF 50mm f/1.8 Service Manual_, p. V-2, lists an AFD autofocus drive and a mechanically clutched manual focusing ring. From infinity to the 0.45 m mark, the double helicoid turns 152.4° and moves the optics 7.62 mm toward the subject.
+The patent gives the lens at infinity and recommends moving all six elements and the diaphragm together. Canon’s service manual, p. V-2, lists an AFD autofocus drive and a mechanically clutched manual focusing ring. From infinity to the 0.45 m mark, the double helicoid turns 152.4° and moves the optics 7.62 mm toward the subject.
 
-All seven focus positions are calculated. The distance from the last vertex to the film increases from 37.93 mm at infinity to 45.55 mm at full extension. There the subject is 0.4526 m from the film plane and the image magnification is −0.1478×. Canon specifies a minimum film-to-subject distance of 0.45 m and a maximum magnification of 0.15×. [Canon Camera Museum specifications](https://global.canon/en/c-museum/product/ef259.html)
+All seven focus positions are calculated. The distance from the last vertex to the film increases from 37.93 mm at infinity to 45.55 mm at full extension. There the subject is 0.4526 m from the film plane and the image magnification is −0.1478×. Canon specifies a minimum film-to-subject distance of 0.45 m and a maximum magnification of 0.15×. [Canon Camera Museum specifications](https://global.canon/en/c-museum/product/ef259.html) · [Canon focus-distance convention](https://cam.start.canon/en/C002/manual/html/UG-02_BasicShooting_0080.html)
 
 ## Aperture, Field and Image Plane
 
@@ -72,5 +72,6 @@ Both publications print a back focus of 38.81 mm below Example 1. That would put
 
 - JP H05-039284 B2, _Gauss-type lens_, 14 June 1993. Numerical Example 1 on pp. 3–4, Table 1 and Figures 1–2.
 - Earlier publication of the same application, Numerical Example 1 on p. 4 and Figure 1 on p. 5. [JP S62-87922 A](https://patents.google.com/patent/JPS6287922A/en)
-- Canon, _EF 50mm f/1.8 Service Manual_, English edition, CY8-2023-001-200 (1987), pp. V-1–V-2. Dimensioned section, film format, coating, angle of view, focusing mechanism, travel and close magnification.
-- Product specifications, release date and optical section. [Canon Camera Museum, EF50mm f/1.8](https://global.canon/en/c-museum/product/ef259.html) · [Construction drawing](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef259-lens-construction.gif)
+- _Canon EF 50mm f/1.8 service manual_, C21-6211, English edition (1987), pp. V-1–V-2. Bound with the EF 28mm f/2.8 and EF 15mm f/2.8 manuals as CY8-2023-001-200. Dimensioned section, film format, coating, angle of view, focusing mechanism, travel and close magnification.
+- Canon Camera Museum, _EF50mm f/1.8_. Product specifications, release date and optical section. [Museum entry](https://global.canon/en/c-museum/product/ef259.html) · [Optical construction](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef259-lens-construction.gif)
+- Canon, _EOS Rebel T8i / EOS 850D online manual_, “Close-up Mode”. A lens’s minimum focusing distance runs from the camera’s focal-plane mark to the subject. [Definition of minimum focusing distance](https://cam.start.canon/en/C002/manual/html/UG-02_BasicShooting_0080.html)
