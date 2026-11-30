@@ -16,6 +16,7 @@ export {
   computeFieldGeometryAtState,
   conjugateKForRuntimeLens,
   entrancePupilAtState,
+  closeFocusFieldAngleDegForRuntimeLens,
   invertChiefRayImageHeights,
   paraxialObjectVergenceForRuntimeLens,
   solveChiefRayBoundingSphereForRuntimeLens,

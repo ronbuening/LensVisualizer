@@ -1773,8 +1773,11 @@ and its own target, so an external cross-checker calling it gets the tabs' rays 
   parallel rays are unchanged. A macro lens's entrance pupil can recede through infinity before 1:1, where a
   pupil-scaled fan would start every ray outside the front rim. A vector (fisheye) off-axis fan offsets at its
   bounding-sphere launch, not the first vertex, so it keeps the paraxial entrance pupil
-  (`offAxisFanLaunchSemiDiameter`). The off-axis chief still launches at a field angle, not from an object height, so
-  near 1:1 a macro lens's off-axis chief can itself start outside the front rim. The field-curvature parabasal pair
+  (`offAxisFanLaunchSemiDiameter`). The diagram's off-axis field angle narrows at close focus
+  (`closeFocusFieldAngleDeg`): unit focusing moves the image plane back, so a fixed angle would land past the infinity
+  fan's image point and, near 1:1, start outside the front rim. The helper scales the field slope by the paraxial
+  chief ray's image height per slope at infinity over the current state's, capped at 1; the diagram takes the smaller of
+  that angle and the state's own field. The legend prints the same narrowed angle. The field-curvature parabasal pair
   (`FIELD_CURVATURE_PARABASAL_RAY_HEIGHT_MM`, 0.01 mm about the chief) is a documented convention within 5.7e-6 mm of an infinitesimal pair and stays as it is. A bounding-sphere MTF field
   keeps launch-plane sampling (see Simulated MTF).
 

@@ -16,6 +16,7 @@ import {
   computeFieldGeometry,
   conjugateK,
   entrancePupil,
+  closeFocusFieldAngleDeg,
   paraxialInFocusVergence,
   paraxialObjectVergence,
   traceParaxialRay,
@@ -383,6 +384,28 @@ export function axialFanSemiDiameterForRuntimeLens(
     stopSD,
     slopePerHeight,
   });
+}
+
+/**
+ * Diagram field angle whose paraxial chief ray lands no farther out than the angle's does at infinity focus.
+ *
+ * @param fieldAngleDeg - rectilinear field angle in degrees
+ * @param focusT - normalized focus position
+ * @param zoomT - normalized zoom position
+ * @param L - runtime lens prescription
+ * @param aberrationT - normalized aberration control position
+ * @returns field angle in degrees, never wider; `fieldAngleDeg` itself at infinity focus, for fisheyes and folded paths
+ */
+export function closeFocusFieldAngleDegForRuntimeLens(
+  fieldAngleDeg: number,
+  focusT: number,
+  zoomT: number,
+  L: RuntimeLens,
+  aberrationT = 0,
+): number {
+  // Infinity focus is the reference state itself, so it needs no prepared geometry.
+  if (focusT === 0) return fieldAngleDeg;
+  return closeFocusFieldAngleDeg(prepareState(compiledLensFromRuntime(L), focusT, zoomT, aberrationT), fieldAngleDeg);
 }
 
 /**

@@ -182,6 +182,44 @@ export function axialFanSemiDiameter(
 }
 
 /**
+ * Field angle whose paraxial chief ray lands, at this state, no farther out than `fieldAngleDeg`'s does at infinity
+ * focus.
+ *
+ * A fixed field angle lands farther out as a lens focuses closer: unit focusing moves the image plane back while the
+ * chief ray keeps its angle. Near 1:1 a macro lens's diagram field then starts outside the front rim and lands off the
+ * format. Scaling the field slope by the infinity state's chief-ray image height per unit slope over this state's
+ * brings it back to the infinity image point. The factor is capped at 1: a lens whose field widens at close focus
+ * (internal-focus zooms) keeps its angle, because its rims vignette the wider field.
+ *
+ * @param state - prepared geometry for the current controls
+ * @param fieldAngleDeg - rectilinear field angle in degrees
+ * @returns field angle in degrees at this state; `fieldAngleDeg` itself when the state has the infinity spacings or a
+ *   field that does not grow, for fisheye projections and folded paths, and when a trace is degenerate
+ */
+export function closeFocusFieldAngleDeg(state: PreparedGeometry, fieldAngleDeg: number): number {
+  if (state.lens.flags.isFoldedOptics || isFisheyeProjection(state.lens.projection.config)) return fieldAngleDeg;
+  const current = paraxialChiefImageHeightPerSlope(state);
+  const infinity = paraxialChiefImageHeightPerSlope(prepareState(state.lens, 0, state.zoomT, state.aberrationT));
+  const scale = infinity / current;
+  if (!Number.isFinite(scale) || scale <= 0 || scale >= 1) return fieldAngleDeg;
+  const launch = projectionLaunchSlopeForField({ projection: state.lens.projection.config }, fieldAngleDeg);
+  if (launch.status === "out-of-domain") return fieldAngleDeg;
+  return (Math.atan(-scale * launch.uField) * 180) / Math.PI;
+}
+
+/** Image-plane height per unit launch slope of the paraxial ray that crosses the stop on axis. */
+function paraxialChiefImageHeightPerSlope(state: PreparedGeometry): number {
+  const stopIndex = state.lens.stop.surfaceIndex;
+  const heightAtStop = traceParaxialSurfaces(state.surfaces, 1, 0, { stopAt: stopIndex }).y;
+  const slopeAtStop = traceParaxialSurfaces(state.surfaces, 0, 1, { stopAt: stopIndex }).y;
+  const launchHeight = -slopeAtStop / heightAtStop;
+  const imagePlaneTransfer = state.surfaces[state.surfaces.length - 1]?.d ?? 0;
+  const parallel = traceParaxialSurfaces(state.surfaces, 1, 0);
+  const axial = traceParaxialSurfaces(state.surfaces, 0, 1);
+  return launchHeight * (parallel.y + imagePlaneTransfer * parallel.u) + (axial.y + imagePlaneTransfer * axial.u);
+}
+
+/**
  * Estimate focus-dependent conjugate correction from exact real-ray sensitivity.
  *
  * The current state's reference ray sits at a fixed fraction of the fan from its paraxial object point

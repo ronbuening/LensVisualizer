@@ -9,6 +9,8 @@ import {
   prepareRuntimeState,
 } from "../../../src/optics/state/runtimeAdapters.js";
 import {
+  chiefRayImageHeightForRuntimeLens,
+  closeFocusFieldAngleDegForRuntimeLens,
   entrancePupilAtState,
   conjugateKForRuntimeLens as conjugateK,
 } from "../../../src/optics/state/fieldAdapters.js";
@@ -483,7 +485,7 @@ describe("computeChromaticRayFanSpread", () => {
 
 /* ── Production lens ray tracing ── */
 import { buildFixtureLens as buildLens } from "./constructionFixtures.js";
-import { catalogLensData } from "./testLensFixtures.js";
+import { buildRecedingPupilFocusLens, catalogLensData } from "./testLensFixtures.js";
 import ApoLantharRaw from "../../../src/lens-data/voigtlander/VoigtlanderApoLanthar50f2.data.js";
 import NoktonRaw from "../../../src/lens-data/voigtlander/VoigtlanderNokton50f1.data.js";
 import NikkorRaw from "../../../src/lens-data/nikon/NikonNikkorZ50f18S.data.js";
@@ -797,3 +799,23 @@ function paraxialImageHeight(y0: number, u0: number, focusT: number, zoomT: numb
   const trace = traceParaxialSurfaces(surfaces, y0, u0);
   return trace.y + surfaces[surfaces.length - 1].d * trace.u;
 }
+
+/* Guards the diagram's close-focus off-axis field: unit focusing moves the image plane back, so a fixed field angle
+ * lands farther out at close focus and, near 1:1 on a macro lens, starts outside the front rim. */
+describe("closeFocusFieldAngleDeg", () => {
+  it("narrows a field so its chief ray keeps the infinity image height, and leaves infinity focus alone", () => {
+    const L = buildRecedingPupilFocusLens();
+    const fieldAngleDeg = 5;
+    expect(closeFocusFieldAngleDegForRuntimeLens(fieldAngleDeg, 0, 0, L)).toBe(fieldAngleDeg);
+
+    const focusT = 0.5;
+    const narrowed = closeFocusFieldAngleDegForRuntimeLens(fieldAngleDeg, focusT, 0, L);
+    expect(narrowed).toBeLessThan(fieldAngleDeg);
+    const imageHeight = (deg: number, t: number) =>
+      chiefRayImageHeightForRuntimeLens(deg, doLayout(t, 0, L).z, t, 0, L);
+    const infinityHeight = imageHeight(fieldAngleDeg, 0);
+    expect(Math.abs(imageHeight(fieldAngleDeg, focusT))).toBeGreaterThan(Math.abs(infinityHeight) * 1.05);
+    /* The scale is paraxial and the chief-ray trace exact, so the heights agree closely, not exactly. */
+    expect(Math.abs(imageHeight(narrowed, focusT) / infinityHeight - 1)).toBeLessThan(0.01);
+  });
+});

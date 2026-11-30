@@ -9,7 +9,11 @@ import {
   traceRayVector,
   tracingHalfFieldAtZoom,
 } from "../../optics/optics.js";
-import type { VectorFieldRayLaunch } from "../../optics/fieldGeometry.js";
+import {
+  computeFieldGeometryAtState,
+  closeFocusFieldAngleDegForRuntimeLens,
+  type VectorFieldRayLaunch,
+} from "../../optics/fieldGeometry.js";
 import { isFisheyeProjection, projectionImageHeightForLensAngle } from "../../optics/projection.js";
 import { ENABLE_EDGE_PROJECTION } from "../../utils/featureFlags.js";
 import { fanLaunchSemiDiameter, type FanLaunchInput } from "./raySegmentUtils.js";
@@ -66,6 +70,29 @@ export function offAxisFanLaunchSemiDiameter(geometry: OffAxisTraceGeometry, inp
   return geometry.kind === "vector" ? input.currentEPSD : fanLaunchSemiDiameter(input);
 }
 
+/**
+ * Diagram off-axis field fraction at the current focus. Near 1:1 a fixed field angle lands beyond the format and can
+ * start outside the front rim, so the fan narrows to the angle whose chief ray lands on the infinity fan's image point
+ * (`closeFocusFieldAngleDegForRuntimeLens`). The infinity fan's angle is the static half field the legend prints. The
+ * fan never widens past the state's own field, which already shrinks where the chief ray clips. Infinity focus,
+ * fisheyes and folded paths keep the fraction.
+ *
+ * @returns fraction of the state's half field, and the infinity fan's field angle when the fan narrowed
+ */
+function closeFocusField(
+  L: RuntimeLens,
+  { fieldFrac, focusT, zoomT, aberrationT }: { fieldFrac: number; focusT: number; zoomT: number; aberrationT: number },
+): { fieldFrac: number; imageFieldAngleDeg: number | null } {
+  const unchanged = { fieldFrac, imageFieldAngleDeg: null };
+  const infinityFieldDeg = halfFieldAtZoom(zoomT, L) * fieldFrac;
+  if (!Number.isFinite(infinityFieldDeg)) return unchanged;
+  const narrowedDeg = closeFocusFieldAngleDegForRuntimeLens(infinityFieldDeg, focusT, zoomT, L, aberrationT);
+  if (narrowedDeg === infinityFieldDeg) return unchanged;
+  const halfFieldDeg = computeFieldGeometryAtState(focusT, zoomT, L, aberrationT).halfFieldDeg;
+  if (!Number.isFinite(halfFieldDeg) || halfFieldDeg <= 0 || narrowedDeg >= halfFieldDeg * fieldFrac) return unchanged;
+  return { fieldFrac: narrowedDeg / halfFieldDeg, imageFieldAngleDeg: infinityFieldDeg };
+}
+
 export function computeOffAxisTraceGeometry({
   L,
   zPos,
@@ -98,7 +125,8 @@ export function computeOffAxisTraceGeometry({
   const rectilinearTraceScale = halfDeg > 0 && Number.isFinite(tracingDeg) ? Math.min(1, tracingDeg / halfDeg) : 1;
   const fieldFrac = isFisheye ? L.offAxisFieldFrac : L.offAxisFieldFrac * rectilinearTraceScale;
   const state = stateWithZ(prepareRuntimeState(L, focusT, zoomT, aberrationT), zPos);
-  const geometry = computeOffAxisFieldGeometry(state, fieldFrac);
+  const field = closeFocusField(L, { fieldFrac, focusT, zoomT, aberrationT });
+  const geometry = computeOffAxisFieldGeometry(state, field.fieldFrac);
   if (geometry === null) return null;
 
   if (isOffAxisVectorFieldGeometry(geometry)) {
@@ -121,7 +149,8 @@ export function computeOffAxisTraceGeometry({
 
   const { uField, yChief, fieldAngleDeg } = geometry;
 
-  const idealEdgeImgH = idealOffAxisImageHeight(L, zoomT, fieldAngleDeg);
+  // A narrowed fan targets the infinity fan's image point, so its ideal edge keeps the infinity angle.
+  const idealEdgeImgH = idealOffAxisImageHeight(L, zoomT, field.imageFieldAngleDeg ?? fieldAngleDeg);
   let edgeImgH = idealEdgeImgH;
   if (useEdge) {
     const chiefTrace = traceRay(yChief, uField, zPos, focusT, zoomT, undefined, false, L, aberrationT);

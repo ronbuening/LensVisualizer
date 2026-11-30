@@ -1,1 +1,0 @@
-Fixed off-axis rays vanishing near 1:1 on macro lenses in Tracks Focus mode

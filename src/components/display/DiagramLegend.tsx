@@ -7,6 +7,7 @@
  */
 
 import { CHROMATIC_CHANNEL_ORDER } from "../../optics/chromatic.js";
+import { closeFocusFieldAngleDegForRuntimeLens } from "../../optics/fieldGeometry.js";
 import { halfFieldAtZoom } from "../../optics/optics.js";
 import { summarizeDispersionQuality } from "../../optics/chromatic.js";
 import { ENABLE_ASPH_DIAMOND_FILL, ENABLE_EDGE_PROJECTION } from "../../utils/featureFlags.js";
@@ -29,6 +30,9 @@ interface DiagramLegendProps {
   t: Theme;
   isWide: boolean;
   zoomT: number;
+  /** Focus and aberration-control positions; the off-axis label follows the fan's focus-tracked field angle. */
+  focusT?: number;
+  aberrationT?: number;
   showOnAxis: boolean;
   showOffAxis: OffAxisMode;
   showChromatic: boolean;
@@ -50,6 +54,8 @@ export default function DiagramLegend({
   t,
   isWide,
   zoomT,
+  focusT = 0,
+  aberrationT = 0,
   showOnAxis,
   showOffAxis,
   showChromatic,
@@ -216,7 +222,7 @@ export default function DiagramLegend({
                 />
               </svg>
               <span style={{ color: t.legendText }}>
-                {`Off-axis rays (${(halfFieldAtZoom(zoomT, L) * L.offAxisFieldFrac).toFixed(1)}\u00b0${ENABLE_EDGE_PROJECTION && showOffAxis === "edge" ? ", edge proj" : ""})${rayTracksF ? " tracks focus" : " from \u221e"}`}
+                {`Off-axis rays (${closeFocusFieldAngleDegForRuntimeLens(halfFieldAtZoom(zoomT, L) * L.offAxisFieldFrac, focusT, zoomT, L, aberrationT).toFixed(1)}\u00b0${ENABLE_EDGE_PROJECTION && showOffAxis === "edge" ? ", edge proj" : ""})${rayTracksF ? " tracks focus" : " from \u221e"}`}
               </span>
             </div>
           )}

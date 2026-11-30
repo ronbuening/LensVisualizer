@@ -246,6 +246,8 @@ export default function DiagramControlPanel({
             t={t}
             isWide={isWide}
             zoomT={legendVisible && L.isZoom && showOffAxis !== "off" ? zoomT : 0}
+            focusT={legendVisible && showOffAxis !== "off" ? focusT : 0}
+            aberrationT={legendVisible && showOffAxis !== "off" ? aberrationT : 0}
             showOnAxis={showOnAxis}
             showOffAxis={showOffAxis}
             showChromatic={showChromatic}
