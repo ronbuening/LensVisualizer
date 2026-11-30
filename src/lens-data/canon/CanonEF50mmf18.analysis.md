@@ -1,67 +1,76 @@
-# Canon EF 50mm f/1.8 AFD (March 1987) — private draft
+# CANON EF 50mm f/1.8
 
-## Disposition and identity
-Native geometry/import/trace checks pass within the documented scope. This is a production-correlated **draft**, not a claim of factory-exact clear apertures, calibrated illumination or release approval. Original 1987 AFD only; not 1990 II, STM, FD or RF. There is one canonical native input. Two other image-plane inputs are diagnostic controls, not additional catalog lenses. No external upload, repository/catalog edit, commit, PR or publication was made.
+## Patent Reference and Design Identification
 
-Parent's independent factory V-1 comparison selects examined JP H05-039284 B2 Example 1: signed 35.22 mm optical stack equals the exact original service sheet. At one scale based on OEM 37.8 mm back focus (173/37.8 px/mm), axial RMS for Examples 1/2/3/4 is 0.236/1.174/0.605/0.828 px; orthogonal contour hold-outs 0.368/1.505/0.728/0.956 px. These are parent-verified comparisons, not a fresh local overlay. The primary PDF/service original are not bundled or falsely claimed inspected locally.
+**Patent:** JP H05-039284 B2, _Gauss-type lens_ (ガウス型レンズ)\
+**Inventors:** Tsunefumi Tanaka (田中常文)\
+**Assignee:** Canon Inc.\
+**Filed:** 14 October 1985, Japanese application 昭60-228428\
+**Published:** 14 June 1993. The unexamined application, JP S62-87922 A, appeared on 22 April 1987.\
+**Example details:** Numerical Example 1 (数値実施例 1), pp. 3–4. Figure 1 shows its optical section and Figure 2 its aberrations.
 
-## Sources and custody
-- Examined J-PlatPat seven-page publication, native pp3–4 Example 1: https://www.j-platpat.inpit.go.jp/gazette_work2/domestic/B/405039000/405039200/405039280/405039284/E06DC84D2637CB4DDB6D1EFF5BC7F31FA2ED26011F85ED04742527C7C4B5254F/JPB%201993039284-000000.pdf
-- Original application JP S60-228428; A publication JPS6287922A; inventor native name 田中常文. Romanization is not established here, so native authors[] is empty rather than fabricated. Canon assignee is recorded. Author's native name remains in literal-source.json.
-- Canon exact original service, V-1/V-2, physical PDF31/32: https://allphotolenses.com/public/files/pdfs/1dfd26774a1de05523441b71f0cd7c5d.pdf
-- Canon exact model: https://global.canon/ja/c-museum/product/ef259.html (locally web-read: March1987, six/five, five blades, min f22, .45m, .15x,52mm filter).
+Of the four six-element, five-group examples, only Example 1 has the 35.22 mm first-to-last vertex length dimensioned on page V-1 of Canon’s _EF 50mm f/1.8 Service Manual_. The ten spacings in Examples 2, 3 and 4 sum to 35.77, 35.32 and 35.83 mm, respectively. Example 1 also gives 37.93 mm from the rear vertex to paraxial focus, close to the manual’s 37.8 mm from that vertex to film. Canon’s section shows the same meniscus shapes, the cemented L4/L5 interface and the diaphragm in the gap between L3 and L4. These dimensions and shapes make Example 1 a strong match to the March 1987 EF lens. The individual production radii are undocumented. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef259.html) · [Canon optical section](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef259-lens-construction.gif)
 
-Official patent web fetch was inaccessible; the single direct attempt returned proxy403 and was not retried. Parent then supplied the full visually audited signed rows. The earlier Drive research intake was read-only history, not model input and did not contain this prescription. literal-source.json is the exact source transcription plus clearly separate attestations.
+## Optical Architecture
 
-## Literal optics and references
-All eleven signed spherical radii and ten intersurface distances, six n_d/V_d pairs and media assignments are preserved in mm, with no focal scaling or retune. R8 is the cement interface. Sum R1-to-R11 track=35.22mm.
+Three menisci precede the diaphragm in this double-Gauss design. Behind it sit a cemented doublet and a positive singlet. All eleven refracting surfaces are spherical. The two halves have focal lengths of +166.92 and +44.78 mm. Their ratio of 3.728 agrees with Table 1, which specifies how the design divides positive power across the diaphragm.
 
-Independent reduced-angle ABCD gives EFL51.568349515mm and Gaussian BFL37.929529615mm. Patent heading f51.6, F/1.85,2omega45.5deg,BFL38.81mm is retained as printed. OEM service drawing says37.8mm. The three planes are not conflated:
+Tanaka uses the air space between L2 and L3 to help correct spherical aberration. The lens surfaces nearly touch at their rims, while their vertices remain 0.92 mm apart. This lets the designer limit the curvature of the two surfaces facing the diaphragm and control sagittal flare and coma.
 
-| Reference | Last vertex to plane | Relative to calculated Gaussian |
-|---|---:|---:|
-| Native operating plane, calculated |37.929529615mm|0|
-| Service V-1 reference |37.8mm|-0.129529615mm|
-| Patent heading, unresolved |38.81mm|+0.880470385mm|
+## Element-by-Element Analysis
 
-No evidence here resolves the header discrepancy. Nor does real-ray best focus alone reconcile the OEM datum: f/1.85 axial best-RMS shift is approximately -0.028559mm from Gaussian, still +0.100971mm behind37.8. It is not legitimate to label all0.129530mm as a simple Gaussian/best-focus equivalence.
+### L1 — Positive meniscus
 
-At 812 equal-stop-area axial samples, geometric d-line D80 at source f1.85 is26.674um at the derived plane,58.251um at OEM,453.353um at the printed-header plane. At f2.8 those are23.405/19.156/312.708um; at f8,1.555/13.153/101.534um. There is no uniformly best plane across aperture/field. Retain the stable, explicitly calculated Gaussian running reference and both fixed controls; no hidden per-field/aperture refocus. Per-bundle best-RMS diagnostics in validation.json are comparisons only.
+nd = 1.62280, νd = 57.0. Ohara S-BSM10 equivalent. f = +63.41 mm.
 
-## Aperture and clear radii
-Native wide-open f/1.85 follows the signed design; title/catalog retain marketed f/1.8. This distinction is visible in metadata and analysis. Tests of a wider f1.8 iris are retained separately, not mislabeled as a certified retail opening. In the first default rim estimate f1.8 lost a small axial ring at R4; a diagnostic R4-only enlargement moved first clipping to R5, proving it would require paired rim/guard reconsideration. No such source-unsupported enlargement or allowance is adopted merely to advertise full f1.8 transmission.
+The front face collects the axial beam. The much flatter rear face looks across a 2.40 mm air gap to L2. The patent relates this spacing to off-axis aberration correction.
 
-The estimated iris lies54% through signed D6=11.70mm: R6+6.318mm, R1-coordinate19.888mm, remainder5.382mm to R7. This is an art-based estimate, not a numerical patent stop. Derived physical radius9.707120532mm at f1.85 corresponds to a paraxial entrance-pupil diameter27.874783522mm. Neither diameter was measured on a factory lens. Iris remains the same physical opening with focus. Exact axial marginal geometric 1/(2NA) is about1.84655 at infinity,1.95355 at model midpoint and2.09652 at nearest state; these are ray-cone diagnostics, not factory marked/photometric f-stops.
+### L2 — Positive meniscus
 
-Estimated optical semi-diameters R1–11 are [16,16,14,11.5,11.5,11.5,11.5,13,13,14,14]mm. They are heuristic caps, not factory bores. Default guards pass, independent co-radial minimum0.092358641mm, zero render trim, no per-model/global override, no baffles. No cap has been altered to conceal a signed optical gap or force edge pass.
+nd = 1.70154, νd = 41.2. Ohara S-BAH27 equivalent. f = +60.02 mm.
 
-## Focus and fixed film
-Factory V-2 documents whole-unit extension7.62mm, .45m and .15x. With the chosen derived reference, literal matrix plus7.62mm gives object-to-front371.838892mm, object-to-film452.608422mm, m=-.147765055. This is distinct from rounded retail450mm and0.15x. With the service37.8 reference, that same extension instead gives458.513812mm/m=-.145253250; both are retained independently.
+L2 adds positive power ahead of the stop. Its rear face and the front of L3 enclose the negative air lens described by condition (4).
 
-The camera film coordinate is fixed at R1(infinity)+73.149529615mm. At extension e, front vertex is -e, last35.22-e, sensor unchanged. Native coordinates reset the front vertex and increase only the terminal gap by e: an equivalent coordinate choice, not sensor travel. Every signed internal gap and estimated stop/rim is unchanged.
+### L3 — Negative meniscus
 
-Two endpoints alone lead to focus-label interpolation residual. Final input uses33 calculated rigid-unit conjugate keyframes, not33 factory measurements. They solve the same optical prescription at the inverse-distance labels, keep zero and7.62mm endpoints exact, and are monotonic with no internal group motion or collision. Native piecewise-linear interpolation over256 tested positions has worst Gaussian image residual0.000839919mm. No measured motor/helicoid cam, focus breathing specification or unsupported closer endpoint is claimed. Real rays were checked at infinity, model0.905216843m midpoint and nearest0.452608422m. These derived intermediate positions are explicitly labeled.
+nd = 1.67270, νd = 32.1. Ohara S-TIM25 equivalent. f = −28.56 mm.
 
-## Fields and real-ray scope
-24x36 format is retained. Direct chief aim solves the actual corner radius sqrt(18^2+12^2)=21.633307653mm, requiring infinity angle23.1302835deg; signed22.75deg is tested separately rather than cropped or called the full frame. Positive and negative corners were checked. Finite fields aim an actual object height to that same fixed-plane image radius; no ideal rectilinear substitution.
+The object-facing surface follows L2 closely. The strongly concave rear surface, R6 = +15.32 mm, opens the central air space and faces the diaphragm.
 
-65 field/aperture/focus cases use208 samples each;9 plane controls use812 each:20828 ray evaluations. All transmitted points agree with independent spherical intersection/vector Snell within7.17e-14mm. No unaimed/unexplained numerical failure or internal blocked pupil hole in the sampled lattices.302 raw native failed traces in the field tests were explicitly marked blocked-before-launch by the aimer; independent intersections place them outside the same front clear cap. Their raw counts remain recorded and are categorized as physical cap losses, never silently dropped or claimed transmitted.
+### L4 and L5 — Cemented doublet
 
-At source f1.85 center/70%-radius/corner retained equal-stop-area weights are1.000/0.750/0.471 at infinity,1.000/0.788/0.519 at midpoint,1.000/0.817/0.596 nearest. These are model-dependent geometric pupil fractions, not measured illumination or relative exposure. Corner D80 at fixed native plane is approximately244.8um infinity,164.8um midpoint,155.4um nearest; center25.96/49.18/65.23um. Wide-open full-field performance is materially limited. At sampled f5.6,8,22 pupils clear at all tested fields; this does not certify real barrel transmission. No diffraction, broadband, measured factory MTF or bokeh-blade calibration claim.
+- **L4, biconcave negative.** nd = 1.69895, νd = 30.1. Ohara S-TIM35 equivalent. f = −20.23 mm in air. Its concave front surface faces L3 across the diaphragm.
+- **L5, biconvex positive.** nd = 1.79952, νd = 42.2. Ohara S-LAH52 equivalent. f = +23.35 mm in air. Its higher index and lower dispersion counter the negative member at the shared surface R8.
 
-## Native checks and reproduction
-Exact code pin d5022ae86df553f0706bdc1180bed11114ffff3e, isolated checkout. Strict standalone TS, validateDraft, JSON parse/export/storage restore and exact signed-row assertions pass. All1251 catalog data modules imported for signed/global-scale radius-sequence dedup; no match. Exact main aliases/patent and checked open PR searches negative. Parent supplied live/private negative evidence; not an exhaustive extraction of every inaccessible historical ZIP.
+Although the individual powers are strong, the assembled doublet is only weakly positive, with a focal length of about +2.00 m.
 
-Fresh desktop1440x1100 and compact390x844 local unmodified LensBuilderPage on127.0.0.1:5176 passed JSON import, export-object equality, reload persistence, focus0/.5/1, aperture min/max, actual SVG changes, no NaN/errors/overflow/external requests. This is headless Chromium local entry-path QA, not a physical phone or public-site upload. No repo app/source files modified. Two clean CLI replays are hash compared in REPLAY_RECEIPT.json.
+### L6 — Biconvex positive
 
-Commands from checkpoint root, with exact repo linked as ./repo and dependencies installed/linked:
+nd = 1.72000, νd = 50.2. Ohara S-LAL10 equivalent. f = +53.37 mm.
 
-```sh
-python source-first-order.py
-python build.py
-node --import ./repo/scripts/ts-js-specifier-hook-register.mjs verify.mjs
-node --import ./repo/scripts/ts-js-specifier-hook-register.mjs aperture-witness.mjs
-python replay.py
-```
+A 0.15 mm air gap separates L6 from the doublet. This last singlet provides most of the rear half’s converging power. Its rear radius and the front radius of L4 enter the patent’s condition (7) on off-axis aberrations.
 
-Browser harness/replay under browser/. Integration copy uses confirmed ../../types/lensDataV2.js import for src/lens-data/canon/ placement; object/JSON is identical to standalone input. Only the canonical CanonEF50mmf18AFD pair represents the candidate. Diagnostic plane controls and wider retail-opening reference belong in evidence, not a second catalog entry. No external delivery/upload authorized or performed.
+## Glass Identification and Selection
+
+The patent constrains the index and dispersion of the three positive singlets, L1, L2 and L6, to reduce cost and sensitivity to surface errors. It separately requires an index above 1.75 in L5 so that L6 can supply its share of the rear power with gentler curvatures. The six Ohara equivalents match the printed d-line indices and Abbe numbers within 0.000005 and 0.05, respectively. Their catalog curves supply dispersion at other wavelengths. Neither the patent nor the service manual identifies the production glass grades.
+
+## Focus Mechanism
+
+The patent tabulates infinity only and recommends translating the complete lens. Canon’s _EF 50mm f/1.8 Service Manual_, pp. V-1–V-2, identifies the autofocus motor as AFD (Arc Form Drive). Its double helicoid turns through 152.4° and extends the optical unit 7.62 mm toward the subject between infinity and the 0.45 m mark.
+
+Starting at the calculated infinity back focus of 37.9295 mm, that extension brings the last-vertex-to-film distance to 45.5495 mm. The calculated object-to-film distance is 0.4526 m at −0.1478×, close to Canon’s 0.45 m and 0.15×. All six finite focus positions come from the rigid lens’s conjugates. The six elements and the diaphragm move together. [Canon Camera Museum specifications](https://global.canon/en/c-museum/product/ef259.html)
+
+## Aperture, Field and Image Plane
+
+Example 1 specifies 51.6 mm, f/1.85 and a full field of 45.5°. Its radii and spacings give 51.57 mm effective focal length. Canon marketed the lens as a 50 mm f/1.8 with five diaphragm blades, a minimum aperture of f/22 and a 52 mm filter thread. The calculated f/1.85 entrance pupil is 27.87 mm in diameter. The full 24 × 36 mm frame’s corner lies 21.63 mm off axis and takes a real chief ray at 23.13°. [Canon Camera Museum specifications](https://global.canon/en/c-museum/product/ef259.html)
+
+The clear radii follow the optical edges in Figure 1. R5 is taken as 11.5 mm where the rims of L2 and L3 nearly touch. The patent places the iris about 57% of the way from R6 to R7 in the drawing, while Canon’s section places it at about 47%. The estimated position is 54%, or 6.318 mm behind R6. At that position, f/1.85 gives a 9.71 mm iris radius. [Canon optical section](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef259-lens-construction.gif)
+
+Both publications print a back focus of 38.81 mm below Example 1. That would put the image 0.88 mm behind the paraxial focus of the printed table. The table reproduces the front-to-rear power ratio in Table 1 and the shape of the spherical aberration curve in Figure 2. The model therefore uses the table’s 37.9295 mm paraxial image distance. The origin of the 38.81 mm figure remains unresolved.
+
+## Sources
+
+- Examined publication, Numerical Example 1, Table 1 and Figures 1–2. [JP H05-039284 B2](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-H05-039284/12/ja)
+- Earlier publication of the same application, Example 1 and cross-section. [JP S62-87922 A](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S62-087922/11/ja)
+- Canon, _EF 50mm f/1.8 Service Manual_, section V, “Specifications,” pp. V-1–V-2. Dimensioned section, film format, motor, focusing travel and close magnification.
+- Product specifications, release date and optical section. [Canon Camera Museum, EF50mm f/1.8](https://global.canon/en/c-museum/product/ef259.html) · [Construction drawing](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef259-lens-construction.gif)
