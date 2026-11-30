@@ -5,7 +5,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * and f/2.8. A ×0.5 scale converts the radii and spacings to the nominal 50 mm.
  * The d-line indices and Abbe numbers are as printed. Schott names are catalog equivalents.
  * Clear radii follow Figure 1. The front doublet uses 8.72 mm to clear f/2.8,
- * within the reading uncertainty of the 8.68 mm drawn rim. Figure 1 omits the iris.
+ * within the reading uncertainty of the 8.68 mm drawn rim. Figure 1 bevels the rear
+ * corners of L3, ending the R5 cap at 0.90 of the edge height. The model ends that cap
+ * at 6.90 mm on an inferred flat land 1.39 mm behind the vertex, out to the 7.39 mm
+ * edge. The land lies just outside the 6.85 mm reach of the f/2.8 beams. Figure 1 omits the iris.
  * The Konica II manual shows it about 2.74 mm behind R5. The model uses 2.76 mm
  * and calculates the iris radius from f/2.8. The patent gives no back focus.
  * At infinity the film lies at paraxial focus, 40.126 mm behind R8. The whole mount
@@ -108,7 +111,7 @@ const LENS_DATA = {
     { label: "2", R: -35.375, d: 0.755, sd: 8.72, medium: 2 },
     { label: "3", R: "flat", d: 2.88, sd: 8.72 },
     { label: "4", R: -32.165, d: 1.655, sd: 7.39, medium: 3 },
-    { label: "5", R: 17.84, d: 2.76, sd: 7.39 },
+    { label: "5", R: 17.84, d: 2.76, sd: 7.39, rimCutDepthMm: 1.39 },
     { label: "STO", R: "flat", d: 1.28 },
     { label: "6", R: 313.335, d: 0.755, sd: 7.43, medium: 4 },
     { label: "7", R: 17.08, d: 4.545, sd: 7.43, medium: 5 },

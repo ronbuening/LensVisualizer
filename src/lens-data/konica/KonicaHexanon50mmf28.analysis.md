@@ -29,7 +29,7 @@ The individual focal lengths below are for each element in air.
 
 ### L3 — Biconcave singlet
 
-nd = 1.64769, νd = 33.9, Schott SF2 equivalent, f = −17.49 mm. L3 diverges the beam between the positive groups. Its more strongly curved face, R5, faces the iris, as the patent specifies.
+nd = 1.64769, νd = 33.9, Schott SF2 equivalent, f = −17.49 mm. L3 diverges the beam between the positive groups. Its more strongly curved face, R5, faces the iris, as the patent specifies. Figure 1 and the manual's section both bevel the rear corners of L3. The R5 curve ends 6.90 mm from the axis on a flat land that runs out to the 7.39 mm edge, just outside the f/2.8 beams.
 
 ### L4 and L5 — Rear cemented doublet
 
