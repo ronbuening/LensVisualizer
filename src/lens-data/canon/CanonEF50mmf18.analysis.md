@@ -48,7 +48,7 @@ Although the individual powers are strong, the assembled doublet is only weakly 
 
 nd = 1.72000, νd = 50.2. Ohara S-LAL10 equivalent. f = +53.37 mm.
 
-A 0.15 mm air gap separates L6 from the doublet. This last singlet provides most of the rear half’s converging power. Its rear radius and the front radius of L4 enter the patent’s condition (7) on off-axis aberrations.
+A 0.15 mm air gap separates L6 from the doublet. This last singlet provides most of the rear half’s converging power. Its rear radius and the front radius of L4 enter the patent’s condition (7), which balances spherical aberration, coma and astigmatism.
 
 ## Glass Identification and Selection
 
@@ -56,7 +56,7 @@ The patent constrains the index and dispersion of the three positive singlets, L
 
 ## Focus Mechanism
 
-The patent tabulates infinity only and recommends translating the complete lens. Canon’s _EF 50mm f/1.8 Service Manual_, pp. V-1–V-2, identifies the autofocus motor as AFD (Arc Form Drive). Its double helicoid turns through 152.4° and extends the optical unit 7.62 mm toward the subject between infinity and the 0.45 m mark.
+The patent tabulates infinity only and recommends translating the complete lens. Canon’s _EF 50mm f/1.8 Service Manual_, pp. V-1–V-2, identifies the autofocus drive system as AFD. Its double helicoid turns through 152.4° and extends the optical unit 7.62 mm toward the subject between infinity and the 0.45 m mark.
 
 Starting at the calculated infinity back focus of 37.9295 mm, that extension brings the last-vertex-to-film distance to 45.5495 mm. The calculated object-to-film distance is 0.4526 m at −0.1478×, close to Canon’s 0.45 m and 0.15×. All six finite focus positions come from the rigid lens’s conjugates. The six elements and the diaphragm move together. [Canon Camera Museum specifications](https://global.canon/en/c-museum/product/ef259.html)
 
