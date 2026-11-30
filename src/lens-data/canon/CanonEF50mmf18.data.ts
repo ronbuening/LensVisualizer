@@ -8,8 +8,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Clear radii follow Figure 1. R5 is reduced by 0.1 mm to 11.5 mm where L2 nearly touches L3.
  * The iris lies an estimated 54% of the way from R6 to R7, between its positions in the
  * patent and Canon drawings. Its radius is calculated for the printed f/1.85.
- * Only infinity is tabulated. The six finite image gaps are calculated for whole-lens
- * focusing over the 7.62 mm extension in Canon's EF 50mm f/1.8 service manual.
+ * The patent tabulates only the lens at infinity. All seven image gaps are calculated
+ * over the 7.62 mm of whole-lens travel in Canon's EF 50mm f/1.8 service manual.
  */
 const LENS_DATA = {
   schema: 2,
@@ -136,7 +136,7 @@ const LENS_DATA = {
     closeFocusM: 0.4526084,
     keyframes: [0, 0.21875, 0.40625, 0.5625, 0.71875, 0.875, 1],
     description:
-      "The whole lens moves 7.62 mm toward the object at close focus. The patent gives the infinity spacings. The finite distances are calculated from the extension specified in Canon’s service manual.",
+      "All six elements and the diaphragm move together. The seven focus positions are calculated from the patent’s infinity prescription and the 7.62 mm extension in Canon’s service manual. At full extension the subject is 0.453 m from the film plane.",
   },
   gaps: { "11": { label: "BF", values: [[37.9295, 39.2782, 40.5482, 41.7023, 42.9595, 44.3397, 45.5495]] } },
   aperture: { nominalFNumber: 1.85, fStops: [1.8, 2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 5 },

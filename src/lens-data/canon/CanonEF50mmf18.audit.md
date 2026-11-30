@@ -2,15 +2,15 @@
 
 ## Source
 
-Canon Inc. filed Tsunefumi Tanaka’s _Gauss-type lens_ on 14 October 1985 as Japanese application 昭60-228428. The unexamined publication appeared on 22 April 1987 and the examined publication on 14 June 1993. In the latter, pp. 3–4 give Numerical Example 1, Table 1 lists the design conditions, Figure 1 shows the optical section and Figure 2 gives the aberration curves. [JP H05-039284 B2](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-H05-039284/12/ja) · [JP S62-87922 A](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S62-087922/11/ja)
+Canon Inc. filed Tsunefumi Tanaka’s _Gauss-type lens_ on 14 October 1985 as Japanese application 昭60-228428. JP S62-87922 A appeared on 22 April 1987. The examined publication, JP H05-039284 B2 of 14 June 1993, gives Numerical Example 1 on pp. 3–4. Table 1 lists the design conditions, Figure 1 shows the optical section and Figure 2 gives the aberration curves. [JP S62-87922 A](https://patents.google.com/patent/JPS6287922A/en)
 
-Canon’s _EF 50mm f/1.8 Service Manual_, section V, gives the dimensioned optical section on p. V-1 and the format, focusing mechanism, extension and close magnification on p. V-2. The Museum supplies the release date, diaphragm specifications and a second optical section. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef259.html) · [Canon optical section](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef259-lens-construction.gif)
+Canon’s _EF 50mm f/1.8 Service Manual_, English edition, CY8-2023-001-200 (1987), gives the dimensioned optical section on p. V-1 and the format, focusing mechanism, extension and close magnification on p. V-2. The Museum supplies the release date, diaphragm specifications and a second optical section. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef259.html) · [Canon optical section](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef259-lens-construction.gif)
 
 ## Transcription Check
 
-The two publications agree on all 11 radii, including their signs, the ten axial spacings and all six refractive-index and Abbe-number pairs. The millimetre dimensions need no scaling. The glass sequence changes directly from L4 to L5 at R8. The table gives a single 11.70 mm air space at D6. Figure 1 places the iris within it.
+The prescription agrees with the printed tables in both publications on all 11 radii and their signs, all ten axial spacings and all six refractive-index and Abbe-number pairs. The millimetre dimensions need no scaling. The glass sequence changes directly from L4 to L5 at R8. The table gives a single 11.70 mm air space at D6. Figure 1 places the iris within it.
 
-The text identifies the d and g lines in the aberration figures, and all six glass pairs match d-line catalog values. The Ohara equivalents from L1 to L6 are S-BSM10, S-BAH27, S-TIM25, S-TIM35, S-LAH52 and S-LAL10. Their largest differences from the printed values are 0.000005 in index and 0.05 in Abbe number. The prescription uses the printed glass constants.
+The text identifies the d and g lines in the aberration figures. All six printed glass pairs agree with d-line catalog values within 0.000005 in index and 0.05 in Abbe number. The prescription uses the printed glass constants.
 
 ## First-Order Check
 
@@ -36,14 +36,20 @@ At f/1.85, the axial marginal ray clears all eleven glass surfaces. A real chief
 
 The four numerical examples share the six-element, five-group layout. Adding D1 through D10 gives 35.22, 35.77, 35.32 and 35.83 mm for Examples 1 through 4. Only Example 1 reproduces the 35.22 mm dimension on p. V-1 of Canon’s _EF 50mm f/1.8 Service Manual_. Its 37.93 mm paraxial back focus also lies within 0.13 mm of Canon’s 37.8 mm. Both Canon sections agree with the shapes of the three front menisci, the L4/L5 cement and the diaphragm between R6 and R7. The lengths distinguish Example 1 more clearly than the outlines alone. This is a strong match to the 1987 lens. Canon’s service specifications give no production table of radii. [Canon construction drawing](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef259-lens-construction.gif)
 
-The name follows Canon’s March 1987 EF50mm f/1.8 listing. AFD identifies the focus motor in the service manual. The 24 × 36 mm EF lens has five diaphragm blades, stops down to f/22 and focuses to 0.45 m at 0.15×. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef259.html)
+The name follows Canon’s March 1987 EF50mm f/1.8 listing. AFD is the service manual’s designation for the autofocus drive system. The 24 × 36 mm EF lens has five diaphragm blades, stops down to f/22 and focuses to 0.45 m at 0.15×. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef259.html)
 
 ## Corrections, 2026-11-30
 
-Both publications print 38.81 mm below Example 1. The table gives a back focus 0.88 mm shorter. It reproduces Table 1’s front/rear focal-length ratio of 3.728, the normalized power of the L2/L3 air space (−0.448) and the shape of the spherical aberration curve in Figure 2. Using the printed 51.6 mm focal length gives −5.715 for the normalized power of the central air space, against −5.73 in Table 1. Changing a single radius, spacing or index to obtain 38.81 mm does not preserve the other evidence. Examples 2 and 4 give paraxial back focuses of 37.832 and 37.919 mm, close to their printed 37.84 and 37.93 mm. The image plane therefore follows the Example 1 table at 37.9295 mm. The 38.81 mm summary remains unresolved.
+- The lens takes its product name, EF mount, format and aperture range from Canon. Example 1 matches the service drawing’s 35.22 mm vertex span. The common face at R8 identifies L4 and L5 as a cemented doublet.
+- The clear radii follow Figure 1 to the nearest 0.1 mm except at R5. At the drawn 11.6 mm radius, the combined sag of R4 and R5 is 0.843 mm against a 0.828 mm allowance across the 0.92 mm air gap. Rounding the sag to 0.84 mm gives an apparent excess of 0.012 mm. A radius of 11.5 mm leaves 0.092 mm between the glass faces at the rim, consistent with the patent’s description of near contact. The lens passes the axial marginal ray at the printed f/1.85 and covers the full 45.5° field with the iris in D6.
+- Both publications print 38.81 mm below Example 1. The table gives a back focus 0.88 mm shorter. It reproduces Table 1’s front/rear focal-length ratio of 3.728, the normalized power of the L2/L3 air space (−0.448) and the shape of the spherical aberration curve in Figure 2. At the printed 51.6 mm focal length the central air space has normalized power −5.715, against −5.73 in Table 1. Changing one radius, spacing or index to reach 38.81 mm breaks agreement with the other evidence. Examples 2 and 4 give paraxial back focuses of 37.832 and 37.919 mm, close to their printed 37.84 and 37.93 mm. The image plane follows the Example 1 table. The printed back focus remains unresolved.
+- Seven calculated focus positions replace 33 over the 7.62 mm travel specified in Canon’s service manual. Seven keep the image within 0.019 mm of focus throughout the travel. With six, the error exceeds 0.020 mm.
+- Ohara catalog equivalents supply dispersion curves for L1 through L6, respectively S-BSM10, S-BAH27, S-TIM25, S-TIM35, S-LAH52 and S-LAL10. In that order, the catalog indices minus the printed indices are −1.1, −4.2, −0.2, −3.2, −4.2 and −4.7 millionths. The Abbe-number differences are +0.05, +0.04, 0.00, +0.03, +0.03 and +0.03.
 
-The drawn R5 radius of 11.6 mm exceeds the allowance for surface sag in the 0.92 mm L2/L3 gap by 0.012 mm. At 11.5 mm the two optical surfaces clear by 0.092 mm at the rim, consistent with the patent’s description of near contact. The remaining clear radii follow the figure to the nearest 0.1 mm.
+At infinity the model gives 51.57 mm effective focal length, f/1.85, 37.93 mm paraxial back focus and a 9.71 mm iris radius. The calculated limiting half-field is 29.0°.
 
 ## Remaining Questions
 
-The patent gives no explanation for the 38.81 mm back focus. The exact axial iris position, factory clear apertures and production glass grades remain undocumented. Canon’s 7.62 mm travel establishes the focusing endpoints. The intermediate positions are optical calculations.
+- The reason for the 38.81 mm back focus printed below Example 1 remains unknown.
+- The exact axial iris position, factory clear apertures and production glass grades remain undocumented.
+- Canon gives 7.62 mm of travel between infinity and 0.45 m. The lens extension at each intermediate distance mark is undocumented.

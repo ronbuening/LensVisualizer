@@ -56,21 +56,21 @@ The patent constrains the index and dispersion of the three positive singlets, L
 
 ## Focus Mechanism
 
-The patent tabulates infinity only and recommends translating the complete lens. Canon’s _EF 50mm f/1.8 Service Manual_, pp. V-1–V-2, identifies the autofocus drive system as AFD. Its double helicoid turns through 152.4° and extends the optical unit 7.62 mm toward the subject between infinity and the 0.45 m mark.
+The patent gives the lens at infinity and recommends moving all six elements and the diaphragm together. Canon’s _EF 50mm f/1.8 Service Manual_, p. V-2, lists an AFD autofocus drive and a mechanically clutched manual focusing ring. From infinity to the 0.45 m mark, the double helicoid turns 152.4° and moves the optics 7.62 mm toward the subject.
 
-Starting at the calculated infinity back focus of 37.9295 mm, that extension brings the last-vertex-to-film distance to 45.5495 mm. The calculated object-to-film distance is 0.4526 m at −0.1478×, close to Canon’s 0.45 m and 0.15×. All six finite focus positions come from the rigid lens’s conjugates. The six elements and the diaphragm move together. [Canon Camera Museum specifications](https://global.canon/en/c-museum/product/ef259.html)
+All seven focus positions are calculated. The distance from the last vertex to the film increases from 37.93 mm at infinity to 45.55 mm at full extension. There the subject is 0.4526 m from the film plane and the image magnification is −0.1478×. Canon specifies a minimum film-to-subject distance of 0.45 m and a maximum magnification of 0.15×. [Canon Camera Museum specifications](https://global.canon/en/c-museum/product/ef259.html)
 
 ## Aperture, Field and Image Plane
 
-Example 1 specifies 51.6 mm, f/1.85 and a full field of 45.5°. Its radii and spacings give 51.57 mm effective focal length. Canon marketed the lens as a 50 mm f/1.8 with five diaphragm blades, a minimum aperture of f/22 and a 52 mm filter thread. The calculated f/1.85 entrance pupil is 27.87 mm in diameter. The full 24 × 36 mm frame’s corner lies 21.63 mm off axis and takes a real chief ray at 23.13°. [Canon Camera Museum specifications](https://global.canon/en/c-museum/product/ef259.html)
+Example 1 specifies 51.6 mm, f/1.85 and a full field of 45.5°. Its radii and spacings give 51.57 mm effective focal length and a 27.87 mm entrance pupil at f/1.85. A real chief ray at 23.13° reaches the 24 × 36 mm frame corner, 21.63 mm off axis. Canon’s service manual, p. V-2, gives a 46° diagonal field at infinity and specifies Super Spectra Coating. The marketed 50 mm f/1.8 has five diaphragm blades, a minimum aperture of f/22 and a 52 mm filter thread. [Canon Camera Museum specifications](https://global.canon/en/c-museum/product/ef259.html)
 
 The clear radii follow the optical edges in Figure 1. R5 is taken as 11.5 mm where the rims of L2 and L3 nearly touch. The patent places the iris about 57% of the way from R6 to R7 in the drawing, while Canon’s section places it at about 47%. The estimated position is 54%, or 6.318 mm behind R6. At that position, f/1.85 gives a 9.71 mm iris radius. [Canon optical section](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef259-lens-construction.gif)
 
-Both publications print a back focus of 38.81 mm below Example 1. That would put the image 0.88 mm behind the paraxial focus of the printed table. The table reproduces the front-to-rear power ratio in Table 1 and the shape of the spherical aberration curve in Figure 2. The model therefore uses the table’s 37.9295 mm paraxial image distance. The origin of the 38.81 mm figure remains unresolved.
+Both publications print a back focus of 38.81 mm below Example 1. That would put the image 0.88 mm behind the paraxial focus of the printed prescription. The prescription reproduces the front-to-rear focal-length ratio in Table 1 and the shape of the spherical aberration curve in Figure 2. The model therefore places the image 37.93 mm behind R11. The origin of the 38.81 mm figure remains unresolved.
 
 ## Sources
 
-- Examined publication, Numerical Example 1, Table 1 and Figures 1–2. [JP H05-039284 B2](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-H05-039284/12/ja)
-- Earlier publication of the same application, Example 1 and cross-section. [JP S62-87922 A](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-S62-087922/11/ja)
-- Canon, _EF 50mm f/1.8 Service Manual_, section V, “Specifications,” pp. V-1–V-2. Dimensioned section, film format, motor, focusing travel and close magnification.
+- JP H05-039284 B2, _Gauss-type lens_, 14 June 1993. Numerical Example 1 on pp. 3–4, Table 1 and Figures 1–2.
+- Earlier publication of the same application, Numerical Example 1 on p. 4 and Figure 1 on p. 5. [JP S62-87922 A](https://patents.google.com/patent/JPS6287922A/en)
+- Canon, _EF 50mm f/1.8 Service Manual_, English edition, CY8-2023-001-200 (1987), pp. V-1–V-2. Dimensioned section, film format, coating, angle of view, focusing mechanism, travel and close magnification.
 - Product specifications, release date and optical section. [Canon Camera Museum, EF50mm f/1.8](https://global.canon/en/c-museum/product/ef259.html) · [Construction drawing](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef259-lens-construction.gif)
