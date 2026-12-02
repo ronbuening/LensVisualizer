@@ -1,80 +1,66 @@
-# Nikon PC Micro-Nikkor 85mm f/2.8D (1999)
+# NIKON PC MICRO-NIKKOR 85mm f/2.8 D
 
-## Patent reference and design identification
+## Patent Reference and Design Identification
 
-**Patent:** JP4395913B2, with JP2000292689A publication family.
-**Filed / priority:** 1999-04-07.
-**Granted:** 2010-01-13; A publication 2000-10-20.
-**Inventor:** Mori (毛利 元壽; given-name romanization not asserted).
-**Applicant:** Nikon Corporation.
-**Title:** Short-range correction objective lens (近距離補正型対物レンズ).
-**Example details:** Table2, granted first embodiment, Figure4; physicalp7 numerical table andp11 figure. No linear scaling.
+**Patent:** JP 4395913 B2, _Close-range-corrected objective lens_ (近距離補正型対物レンズ)\
+**Inventors:** Motohisa Mouri (毛利 元壽)\
+**Assignee:** Nikon Corporation\
+**Filed:** 7 April 1999, Japanese application 特願平11-100141\
+**Published:** 20 October 2000 as JP 2000-292689 A. Registered 30 October 2009 and issued 13 January 2010 as JP 4395913 B2.\
+**Example details:** Table 2 on page 7 gives Embodiment 1. Figure 4 on page 10 shows its infinity and close-focus sections. Figures 5 and 6 on page 11 give the corresponding aberrations.
 
-The model is the original September1999 PC Micro-Nikkor85mm f/2.8D, not later PC-E. Production association is a parent-verified independent OEM optical overlay, not a measured factory prescription. The genuine Nikon brochure's exact D cross-section supports six elements/five groups. Parent fixed-near held-out T1/T2/T3 errors4.488/1.474/2.848px per270px span; independent robust registration1.407px forT2 vs4.470/2.765. These metrics are parent evidence, not new local pixel measurements. Best-fit near gap differs by approximately1.10mm from the signed1:2 pose. Its sign was not supplied here; no correction was inferred or applied. The literal signed gap remains authoritative for this patent reconstruction.
+Nikon released the PC Micro-Nikkor 85mm f/2.8D in September 1999. The section drawing compared here belongs to the later **PC-E Micro NIKKOR 85mm f/2.8D**. Its glass vertices at infinity fit Table 2 to within 0.15 mm RMS. The second embodiment gives 0.7 mm RMS and the reference example gives 1.3 mm RMS. The relative thickness of the rear doublet also singles out Table 2. [Nikon’s history of the PC lenses](https://imaging.nikon.com/imaging/information/story/0017/) · [PC-E construction drawing](https://nij.nikon.com/cms/products/nikkor/fmount/pc-e_micro_nikkor_85mm_f28d/img/spec/02.png)
 
-Parent and an independent verifier directly read authenticated nativep7; original149530bytes SHA256 `3e90de95daf7d9d8489a156aae99194f46c1b2120e42d07f766b85859d089617`. This explicit transcription resolved the earlier intake hold. Original bytes and OEM figure remain in parent custody; direct local download returned403 and web screenshots exposed no image bytes. This archive includes exact transcription and provenance, not the original PDF or a claim of local pixel custody. Public original text independently confirms Table2/first embodiment/Fig4 numbering.
+Nikon lists six elements in five groups, 0.39 m minimum focus and 1:2 reproduction for both products. The patent's outermost infinity field reaches 34.0 mm from the axis, equal to the 21.6 mm full-frame corner radius plus the original lens's 12.4 mm shift. The evidence strongly links Table 2 to the PC-E drawing and makes the link to the 1999 lens probable. A common factory prescription remains unconfirmed. [Original PC instruction manual](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/Man/PCMicro85_2.8D.pdf) · [Nikon’s PC-E specifications](https://www.nikon.com/company/news/2008/0701_pce_nikkor_03/)
 
-Current-main pin `9d7e84f484cc7c3d31a53b2f1c4356f2ee63c24a`. Numerical/global-scale and identity/family dedup across1265 lens/teleconverter files found no equivalent or import failures. Exact project/private-filename/PR checks found none; opaque private ZIPs were not exhaustively opened. No tracked source changes or catalogue integration.
+## Optical Architecture
 
-## Optical architecture
+Two positive focusing groups flank the diaphragm. The front group GF contains three singlets and has a focal length of +179.55 mm. In the rear group GR, a weakly negative cemented doublet and a final positive singlet together give +98.66 mm. All eleven refracting surfaces are spherical. The groups move at different rates to control the change in spherical aberration and coma as focus approaches half life size. [Patent, claims 1–4 and Figures 4–6](https://patents.google.com/patent/JP4395913B2/ja)
 
-Six spherical elements/five groups: three singlets before the literal iris, a cemented doublet and a final positive meniscus behind it. SourceR8 is the glass/glass seam. Native surfaces1–6,STO,7–11 retain this physical numbering; raw JSON stores explicit source labels to distinguish the inserted stop row from numbered powered surfaces. No baffle, fictitious flat glass, asphere or omitted powered interface.
+Nikon markets an 85 mm f/2.8 lens. Table 2 specifies f/2.84 and carries the same 85.02 mm heading as the other two tables. Its printed radii, spacings and indices give **85.305 mm** at infinity, 0.335% above the heading. Traced at the four off-axis angles in Figure 5, those surfaces give image heights of 17.0, 21.6, 27.2 and 34.0 mm. The model therefore follows the printed prescription at its stated scale. The reason for the heading difference is unresolved. [Patent, Table 2 and Figure 5](https://patents.google.com/patent/JP4395913B2/ja)
 
-LiteralR6-to-stopD1 is6.07mm infinity /15.63mm near. Stop-to-R7 stays exactly5mm; total intergroup air11.07/20.63mm. No stop relocation was estimated. Only its diameter and physical clear radii are inferred.
+## Element-by-Element Analysis
 
-## Glass materials and estimates
+The six glass pieces are numbered L1–L6 here. Figure 4 numbers the five optical components, so its L4 comprises both pieces of the doublet and its L5 is the final singlet. The focal lengths below are for each element in air.
 
-Raw d-line n/V pairs, element order:1.71300/53.93;1.69350/53.75;1.61293/36.98;1.69895/30.04;1.74442/49.52;1.76684/46.80. No named melts, production-stock identity, measured transmission or exact partial-dispersion data are claimed. Ordinary native Abbe-based spectral interpolation is an approximation. Quantitative qualification here uses587.5618nm d-line.
+| Element | Shape             | Focal length | Optical role                                                                                                   |
+| ------- | ----------------- | -----------: | -------------------------------------------------------------------------------------------------------------- |
+| L1      | Biconvex          |    +90.36 mm | The front face collects the incident bundle. The rear face is nearly flat.                                     |
+| L2      | Positive meniscus |   +102.64 mm | Its convex face points toward the object and adds convergence behind L1.                                       |
+| L3      | Negative meniscus |    −51.09 mm | Its steep rear face reduces the convergence of the front pair before the beam reaches the iris.                |
+| L4      | Negative meniscus |    −46.97 mm | Its concave front face receives the beam from the iris. It supplies the more dispersive member of the doublet. |
+| L5      | Positive meniscus |    +62.84 mm | Cemented to L4 at r8, this thicker, less dispersive member offsets part of L4’s chromatic power.               |
+| L6      | Positive meniscus |    +90.74 mm | Across a 0.10 mm air gap from L5, its convex exit face supplies most of the rear group’s convergence.          |
 
-Estimated clear semidiameters in source-surface order:23.5,23.5,22,22,14.7,14.7; afterstop19,24,24,20.5,20.5mm. They are conservative physical model estimates checked against sphere domains, positive edge thickness and co-radial spacing, not read from factory aperture dimensions. Full-open inferred iris radius11.337945553mm is calibrated to source f/2.84 entrance cone at infinity. Marketing f/2.8 remains separate. No radius or index was altered to fit the drawing or imaging tests.
+## Glass Identification and Selection
 
-Default native geometry guards pass, no local or global override. Minimum independently sampled co-radial clearance0.081670529mm at front element rim, zero render trim; minimum full-aperture axial cap margin1.618584494mm. Geometry is sampled through native internal interpolation for safety, but those intermediate positions are not qualified as production focus settings. Small clearance is a property of estimated rims, not a manufacturing tolerance claim.
+The patent gives an index and Abbe number for each element. Its dispersion condition uses d-line Abbe numbers. Four catalog glasses reproduce the printed coordinates closely enough to supply dispersion curves. The catalog choices leave the production glass suppliers and melts unidentified.
 
-## Focus states, datums and limitations
+| Element | Printed index | Printed Abbe number | Catalog equivalent |
+| ------- | ------------: | ------------------: | ------------------ |
+| L1      |       1.71300 |               53.93 | Hikari J-LAK8      |
+| L2      |       1.69350 |               53.75 | Unmatched          |
+| L3      |       1.61293 |               36.98 | Hikari J-F3        |
+| L4      |       1.69895 |               30.04 | Hoya E-FD15        |
+| L5      |       1.74442 |               49.52 | Unmatched          |
+| L6      |       1.76684 |               46.80 | Hikari J-LASFH2    |
 
-The table prints85.02mm, f/2.84 and nearest−1/2. Literal reduced-angle calculation gives infinityEFL85.304632680mm andBFL68.947468271mm. EFL differs+0.284632680mm (~0.335%) from the printed heading. The cause is unresolved; no source dimension, index or scaling was changed.
+## Focus Mechanism
 
-Final image gap is blank in the table. Infinity image gap is therefore calculated GaussianBFL, not a signed/factory last-vertex datum. At near, literal15.63mmD1 with signed−0.5 magnification determines calculated image gap111.396193510mm, object-to-front232.066873058mm and object-to-film393.293066567mm. Near lens EFL89.421516065mm; its66.685435477mm infinityBFL is NOT the finite image gap.
+Table 2 prints two focus states. From infinity to 1:2, D1, the distance from r6 to the iris, grows from 6.07 to 15.63 mm. The iris stays 5.0 mm ahead of r7 and travels with the rear group. With the image plane fixed, the front group advances 52.01 mm and the rear group 42.45 mm. Their travel ratio of 0.816 agrees with the patent's 0.82.
 
-With one common film atZ0, infinity front/rear vertices are−109.217468271/−68.947468271mm, near−161.226193510/−111.396193510mm. Calculated objectward movements52.008725239/42.448725239mm, ratio0.816184689, close to the source's rounded0.82. This is an optical reconstruction, not measured retail cam or physical principal datum. Retail0.39m is metadata; the calculated393.293mm endpoint is not tuned to390mm.
+The last-vertex-to-image distances are calculated. At infinity the paraxial back focus is 68.9475 mm. At the printed magnification of −1/2, the image gap is 111.3962 mm and the object is 232.07 mm ahead of r1, or 0.3933 m from the image. Nikon specifies 0.39 m at the same magnification. [Nikon instruction manual, specifications](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/Man/PCMicro85_2.8D.pdf)
 
-Native sourceMagnification uses1/2 with its schema-required first-surface distance232.066873058mm, explicitly calculated; runtime closeFocusM uses calculated object-to-film0.393293066567m. Native conjugate audit is consistent, magnification−0.5 and zero paraxial residual to numerical precision. No measured finite distance is invented.
+Between the two printed states, 22 calculated positions follow the same straight-line group motion. At a fraction $s$ of full travel, D1 is $6.07 + 9.56s$ mm and the image gap is $68.9475 + 42.4487s$ mm. Each intermediate position is placed at 0.3933 m divided by its in-focus object-to-image distance in metres. Across the focus range, interpolation puts the paraxial image within 0.0192 mm of the image plane.
 
-Only two source operating anchors are exposed: focus.step1. Native mathematical interpolation still exists internally, but it is neither an observed factory law nor claimed validated focus performance. No interpolated or retail-range endpoints were added. No maximum tilt/shift/rotation, decenter, mechanical bore or shifted-frame certification is simulated. Stock native file is centered24×36mm.
+## Aperture, Field and Perspective Control
 
-## Ray, field and sharpness validation
+Figure 4(a) supplies the clear radii. The calculated iris radius is 11.34 mm at f/2.84. At the centered full-frame corner, the chief ray clears every surface and about 83% of the pupil area transmits at infinity. At 1:2 the same iris gives a working f-number of about f/4.21 paraxially.
 
-Forty source-anchor d-line pupil cases cover image radii0,10.81665,21.633307653mm (exact36×24corner) and30mm at f/2.84,4,8,16,45,448 stop-lattice rays percase. Eight supplemental cases cover exact negativecorner and14.25degree OEM half-angle at full aperture/f8. Native and analytic-sphere/vector-Snell results agree within1.066e-13mm; no unexplained in-beam failures. All full-aperture axial bundles and explicit marginal rays pass.
+The original Nikon F-mount lens covers the 35 mm frame and has nine diaphragm blades, markings from f/2.8 through f/45 and a 77 mm filter thread. It shifts ±12.4 mm and tilts ±8.3°. The model takes the infinity rear vertex, 68.9475 mm ahead of the image, as its fixed tilt pivot. Nikon does not dimension the hinge in its manual and notes that simultaneous maximum tilt and shift can vignette. [Nikon Japan specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/pc_micro-nikkor_85mm_f28d/) · [Nikon USA mount and format](https://www.nikonusa.com/p/pc-micro-nikkor-85mm-f28d/1458/overview) · [Nikon instruction manual](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/Man/PCMicro85_2.8D.pdf)
 
-Full-frame corner chief angles are14.209601893deg infinity and10.580353416deg near, solved to actual image height, not ideal rectilinear substitution. Full-aperture weighted stop-area retention:100%axis;97.3214%/92.8571%corner infinity/near. EstimatedR5 rim causes modest clipping; f/4 and slower tested corner pupils fully pass. Retention is geometric, model-dependent and excludes Fresnel, cos4, coating and measured illumination. Exact14.25deg infinity retains97.3214%; same-angle near86.6071% is a separate diagnostic, not a retail finite-field statement. Negativecorner results are symmetric.
+## Sources
 
-D80 at the unchanged derived planes (µm):
-
-| State | Aperture control | Axis | Exact36×24corner | Corner retention |
-|---|---:|---:|---:|---:|
-| Infinity |2.84|29.271|45.368|97.321%|
-| Infinity |4|20.095|31.834|100%|
-| Infinity |8|3.301|20.850|100%|
-|1:2|2.84|38.230|47.426|92.857%|
-|1:2|4|33.853|42.539|100%|
-|1:2|8|6.272|15.064|100%|
-
-Near real-ray working f-number4.226046 vs paraxial4.208112 with the same physical full-open iris; the control2.84 is the infinity nominal, not a near effective f/2.84 claim. Geometric best-RMS axial shifts−0.085759/−0.123538mm infinity/near are diagnostics only, not applied refocusing or image-plane replacements.
-
-Thirty-millimetre image radius was tested separately because the patent discusses broad image height. Full-aperture infinity/near D80158.980/51.678µm, retained92.411/85.268%; f/8D8018.343/20.037µm. This is not certification of maximal retail shift or a mechanically unobstructed60mm image circle. The full-open broad-field weakness remains visible; no field trim or aperture constriction hides it.
-
-Native geometric d-line MTF, design focus,10/30/50lp/mm, fields0/.7/1, f/2.84and8 at bothanchors: all12fields converge through50lp/mm after targeted finite off-axis128-grid refinement (max changes0.000649/0.002107). No best-focus shift applied. At full aperture axialS/T30 are0.282117infinity and0.163635near; f/8axial0.987125/0.954443. These are calculated residual aberrations, not measured NikonMTF. GeometricMTF/D80 omit diffraction, especially material at f/45. Pointwise verification of the patent's aberration plots was not possible from locally readable pixels; no claim is made that these exact curves have been matched.
-
-## Native entry point and reproducibility
-
-Strict standalone TypeScript and actual V2Builder validator pass. Local actual LensBuilderPage at the recordedpin passed import/persistence/export/reload and lens cross-section rendering at desktop1440×1100 and compact390×844, six endpoint/aperture states each, no NaN, overflow or browser errors. The first browser startup exposed missing generated catalogue metadata; standard external metadata generation plus a temporary `src/generated` symlink in the isolated clone resolved it. No app source changes or remote website upload. No tilt/shift UI QA or hardware operation is claimed.
-
-Two fresh verifier processes replay literal rows/materials, source gap anchors, derived datums/magnification, independent/native ray parity, default geometry, exact TS/JSON equivalence and recorded browser evidence. Archive uses safe relative paths and deterministic metadata; full extraction, CRC, payloadSHA checks and byte-identical rebuild documented separately. Prior source-intakeHOLD and all unrelated frozen artifacts remain preserved.
-
-Recommendation: scoped centered two-anchor production-correlated candidate passes physical/native QA for parent review. Keep the computed-versus-printed EFL disagreement, inferred rims/iris, Gaussian-plane aberrations and lack of maximal-shift/factory-cam evidence visible. It is not exact manufacturing disclosure or unconditional retail-performance certification.
-
-## Primary sources
-
-- https://patentimages.storage.googleapis.com/fa/f6/8f/7bff18bc352570/JP4395913B2.pdf
-- https://patents.google.com/patent/JP4395913B2/ja
-- https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf physicalp15 exactDsection, physicalp16–17specificationtables.
+- Prescription, focusing conditions and aberrations. [JP 4395913 B2](https://patents.google.com/patent/JP4395913B2/ja) · [Earlier publication JP 2000-292689 A](https://patents.google.com/patent/JP2000292689A/ja)
+- The original PC lens, its specifications and its release date. [Nikon instruction manual](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/Man/PCMicro85_2.8D.pdf) · [Nikon Japan product page](https://nij.nikon.com/products/lineup/nikkor/fmount/pc_micro-nikkor_85mm_f28d/) · [Nikon, NIKKOR Tale 17](https://imaging.nikon.com/imaging/information/story/0017/)
+- The later PC-E lens and the section used for comparison. [Nikon’s PC-E specifications and construction drawing](https://nij.nikon.com/products/lineup/nikkor/fmount/pc-e_micro_nikkor_85mm_f28d/spec.html)
