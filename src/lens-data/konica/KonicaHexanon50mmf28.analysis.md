@@ -18,6 +18,8 @@ Two positive doublets surround a negative singlet in a Heliar-type arrangement. 
 
 The prescription gives 49.989 mm at f/2.80, within 0.011 mm of the marked 50 mm. Figures 3 and 4 plot aberrations out to 24° off axis. At infinity the chief ray reaches the corner of the 24 × 36 mm film frame at 23.4°. Figure 1 gives a front-doublet clear radius of about 8.68 mm. A radius of 8.72 mm passes the full f/2.8 beam and is within the drawing's reading uncertainty. With the other rims as drawn, about 41% of the wide-open pupil area transmits at that corner. [Konica II manual, cover](https://www.cameramanuals.org/konica/konica_ii.pdf#page=2)
 
+At the 50 mm scale, Figure 2 places the paraxial violet focus about 0.09 mm in front of the d-line focus. The calculated separation is 0.093 mm. Figure 3 places the crossing of the sagittal and tangential image surfaces near 20°, where the model puts them 0.01 mm apart. The edge distortion differs. At 24°, Figure 4 shows roughly 0.15–0.16% barrel distortion for d and g. Tracing the chief ray to the paraxial film plane gives 0.08% pincushion for d and 0.12% for g, relative to each line's small-angle image scale. The patent omits both the iris position and the image distance used for the plots (pp. 2–3).
+
 ## Element-by-Element Analysis
 
 The individual focal lengths below are for each element in air.
@@ -38,7 +40,7 @@ nd = 1.64769, νd = 33.9, Schott SF2 equivalent, f = −17.49 mm. L3 diverges th
 
 ## Glass Identification and Design Conditions
 
-The patent specifies refractive indices at the d-line and Abbe numbers. The three Schott equivalents supply dispersion curves for L2–L4. No catalog row matches the 1.67042/47.1 glass of L1 and L5. Hoya BAF10 (1.67003/47.19) stands in as a spectral proxy. The printed index and Abbe number are kept, and the catalog glass supplies only the shape of the dispersion curve. The glassmakers and melts are unknown. The two outer positive elements each exceed the patent's minimum index of 1.66. Their Abbe numbers are 1.239 and 1.154 times those of their respective negative partners, both within the claimed range of 1.1 to 1.3. L3 exceeds the stated index of 1.64 (JP S27-3023 B, pp. 1–2).
+The patent specifies refractive indices at the d-line and Abbe numbers. The three Schott equivalents supply dispersion curves for L2–L4. No catalog row matches the 1.67042/47.1 glass of L1 and L5. Hoya BAF10 (1.67003/47.19) stands in as a spectral proxy. The prescription records both printed values. The colour calculation starts at the printed d-line index and takes the differences between wavelengths from the catalog glass. The glassmakers and melts are unknown. The two outer positive elements each exceed the patent's minimum index of 1.66. Their Abbe numbers are 1.239 and 1.154 times those of their respective negative partners, both within the claimed range of 1.1 to 1.3. L3 exceeds the stated index of 1.64 (JP S27-3023 B, pp. 1–2).
 
 At the stated focal length, R1/F = 0.3992 and R5/F = 0.3568 exceed the lower bounds of 0.39 and 0.34. The first air gap is 0.0576F, below 0.07F, and the absolute ratio of the two cemented radii is 2.07. The focal-length-normalized Petzval sum is 0.321, within Kazamaki's limit of 0.35 (JP S27-3023 B, description and claim).
 
@@ -46,11 +48,13 @@ At the stated focal length, R1/F = 0.3992 and R5/F = 0.3568 exceed the lower bou
 
 The focusing lever moves the whole lens mount, including the diaphragm, between stops at infinity and 3.3 ft (about 1.0 m). Pulling up the catch on the lever lets it pass the infinity stop and return the mount into the camera body. The patent gives only the infinity prescription and omits the back focus. The paraxial image lies 40.126 mm behind R8. Treating the 3.3 ft mark as a subject-to-film distance gives a calculated forward travel of 2.769 mm, a rear gap of 42.895 mm and a magnification of −0.0554×. The manual does not specify the distance scale's reference point. [Konica II manual, p. 7](https://www.cameramanuals.org/konica/konica_ii.pdf#page=7)
 
+Halfway through the travel, the lens has moved 1.3844 mm. At that extension the paraxial subject-to-film distance is 1.91 m. The interpolated distance readout shows 2.01 m.
+
 Figure 1 of the patent omits the diaphragm. In the manual's section the iris marks lie about 2.74 mm behind R5. The model places the iris 2.76 mm behind R5 and 1.28 mm in front of R6, giving a calculated iris radius of 6.987 mm at f/2.8. The manual's depth-of-field table lists full stops from f/2.8 through f/22. [Konica II optical section, p. 4](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4) · [Depth-of-field table, p. 15](https://www.cameramanuals.org/konica/konica_ii.pdf#page=15)
 
 ## Sources
 
-- Tomokazu Kazamaki, *写真用対物レンズ* (Photographic objective lens), JP S27-3023 B, August 12, 1952. Pages 1–2 give the sole example and claim. Page 3 shows the optical section and aberration plots.
+- Tomokazu Kazamaki, _写真用対物レンズ_ (Photographic objective lens), JP S27-3023 B, August 12, 1952. Pages 1–2 give the sole example and claim. Page 3 shows the optical section and aberration plots.
 - Konica's instruction manual gives the camera format, lens section, marked apertures and focusing mechanism. [Konica II instruction manual](https://www.cameramanuals.org/konica/konica_ii.pdf)
 - The model comparison dates the Konica II and distinguishes its Heliar-type 50 mm f/2.8 from the IIA's 48 mm f/2. [Review of the Konica IIA, model table](https://davidde.com/2023/11/15/review-the-konica-iia/)
 - Catalog dispersion data for the Schott equivalents and the Hoya BAF10 proxy. [Schott optical glass downloads](https://www.schott.com/en-us/products/optical-glass-p1000267/downloads) · [Hoya optical glass data](https://www.hoya-opticalworld.com/english/datadownload/index.html)
