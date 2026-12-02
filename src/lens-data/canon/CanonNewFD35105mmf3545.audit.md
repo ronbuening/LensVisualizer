@@ -2,7 +2,7 @@
 
 ## Source
 
-JP S61-212814 A, *Zoom Lens*, was filed by Canon Inc. on 15 March 1985 as Shōwa 60-53062 and published on 20 September 1986. The inventors are Tsunefumi Tanaka and Sadatoshi Takahashi. Page 7 heads the prescription 第3実施例, “Example 3.” Page 5 defines the aspherical sag. Figure 3 is the wide and telephoto section and Figures 11(A) and 11(B) are its aberration plots. The printed lengths are in millimetres. [Japanese patent gazette](https://www.j-platpat.inpit.go.jp/gazette_work2/domestic/A/361212000/361212800/361212810/361212814/41440B0BF6AB97EDAB59C0B8B74C5E0B088EC3C5B94D443906BD0C87273B8AD8/JPA%201986212814-000000.pdf)
+Canon Inc. filed Tsunefumi Tanaka and Sadatoshi Takahashi's *Zoom Lens* on 15 March 1985 as Shōwa 60-53062. JP S61-212814 A appeared on 20 September 1986. Page 7 heads the prescription 第3実施例, “Example 3.” Page 5 defines the aspherical sag. Figure 3 shows the wide and telephoto sections, and Figures 11(A) and 11(B) give their aberration plots. The printed lengths are in millimetres. The examined publication, JP H06-72977 B, appeared on 14 September 1994. [Application publication record](https://patents.google.com/patent/JPS61212814A/en) · [Examined publication record](https://patents.google.com/patent/JPH0672977B2/en)
 
 ## Transcription Check
 
@@ -35,7 +35,7 @@ The printed angles correspond to the paraxial angle of the 35 mm frame corner. D
 - **Iris.** Figure 3 shows the main stop just ahead of the third group, approximately 0.9 mm before R14 at wide and 1.35 mm before it at telephoto. The iris is drawn with a half-opening of about 9.6–9.8 mm. Its radius is calculated from the entrance pupil. A fixed wide-end radius of 9.286 mm would give f/3.50, f/4.16 and f/4.54. Increasing the radius linearly with effective focal length to 9.372 mm gives the printed telephoto f/4.5. All intermediate apertures are calculated.
 - **Zoom and film plane.** Page 7 gives three infinity positions. At the 62 calculated positions, D5 is stepped between the printed rows, D13 follows from D5 + D13 = 21.498 mm and D22 is solved for paraxial focus on the fixed image plane. The calculation retains the small back-focus differences between the three printed positions. The film is 39.9915 mm behind fixed R25. With the calculated spacings rounded to four decimals, the largest residual at a station is 0.00280 mm. Across all 64 intervals, including 15 interior positions in each, the largest sampled residual is 0.00299 mm. Effective focal length increases throughout.
 - **Glass.** All fourteen elements retain the printed index and Abbe number. The Hoya and Ohara catalog equivalents differ by at most 0.000005 in index and 0.06 in Abbe number. The source identifies neither the production glasses nor their melts.
-- **Focus.** The patent describes front-group focusing and gives no finite object distance or finite-focus spacings. The optical model consequently has one focus state, at infinity.
+- **Focus.** The patent names the first group as the focusing group and gives no finite object distance or near-focus spacings. The model has one focus state. `focus.closeFocusM` is 10¹⁵ m, which stands for infinity.
 
 ## Product Identification
 
@@ -43,9 +43,14 @@ A match to the December 1985 Canon New FD 35–105 mm f/3.5–4.5 is probable. S
 
 ## Corrections, 2026-12-02
 
-The iris is 1.00 mm in front of R14 and moves with the third group. Figure 3 supplies the position. The Japanese table has no diaphragm row. Example 4 of the related US 4,666,257 explicitly gives 1.00 mm from the diaphragm to the following lens. Thus the gap after R13 is D13 − 1.00 mm and D15 is the single printed air space of 0.10 mm. The US example belongs to an earlier application and supplies no radii, thicknesses or glasses here. [US 4,666,257, Example 4](https://patents.google.com/patent/US4666257A/en)
+- The iris moves with the third group, 1.00 mm ahead of R14. Figure 3 places it there approximately. The Japanese table omits the diaphragm row, but Example 4 of the related US 4,666,257 gives 1.00 mm to the next lens. Splitting D13 leaves D13 − 1.00 mm after R13 and restores D15 as one 0.10 mm air space. All glass radii, thicknesses and indices come from the Japanese table. The US patent refers to an earlier application. [US 4,666,257, Example 4](https://patents.google.com/patent/US4666257A/en)
+- The endpoint apertures set the iris radius at each end. The entrance pupil and the change in iris radius give f/4.14 at the middle position, where the patent specifies only the spacings and focal length.
+- The clear radii follow Figure 3 across the full 35 mm frame. R7/R8 and R11/R12 use 10.0 mm to leave clearance between the curved faces.
+- The 65 zoom positions comprise the three printed infinity rows and 62 calculated positions. The third-group motion keeps the paraxial image within 0.003 mm of the fixed film plane between the printed rows.
+- All 14 glass labels identify catalog equivalents within 0.000005 in d-line index and 0.06 in Abbe number. The prescription retains the printed values.
+- The marketed 35–105 mm range, FD mount, 35 mm format, five blades, f/22 minimum aperture and 1.2 m closest focus describe the production lens. Its maximum magnification of 0.103× agrees closely with the 0.104× obtained by advancing the first group in a separate calculation at 1.2 m from the film at telephoto. This supports the focusing-group identification. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd246.html)
 
-Canon's 35–105 mm designation, five blades, f/22 minimum aperture and 1.2 m minimum focus describe the FD-mount production lens for 35 mm film. Its maximum magnification is 0.103×. A separate telephoto calculation with the first group advanced to focus at 1.2 m gives 0.104×. This agreement supports the focusing-group identification. The printed infinity spacings determine the model. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd246.html)
+At wide, middle and telephoto the model gives focal lengths of 36.343, 70.228 and 103.267 mm, full apertures of f/3.50, f/4.14 and f/4.50, and back focal distances of 39.992, 39.989 and 39.989 mm from R25.
 
 ## Remaining Questions
 

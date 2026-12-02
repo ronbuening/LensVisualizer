@@ -1,19 +1,16 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * JP S61-212814 A, Example 3, page 7. Radii and spacings are in millimetres.
- * The table also gives each glass index and Abbe number and the three coefficients on R22.
- * Figure 3 supplies the clear radii and places the iris about 1 mm ahead of R14.
- * The table omits the iris. Canon's related US 4,666,257, Example 4, gives 1.00 mm
- * from the diaphragm to the following lens. The iris moves with the third group.
- * The end apertures set the iris radii. Intermediate f-numbers follow the change
- * in entrance pupil for a fixed opening, with the radius increasing linearly in
- * focal length to reach f/4.5 at the long end.
- * The zoom table gives three infinity positions at 36.35, 70.2 and 103.29 mm.
- * At 62 intermediate positions D5 is stepped between printed rows, D13 follows
- * from D5 + D13 = 21.498 mm, and D22 is solved for paraxial focus on the fixed
- * image plane, retaining the small back-focus differences of the printed rows.
- * The image plane is 39.9915 mm behind R25, the calculated wide-end back focus.
+ * JP S61-212814 A, Example 3, p. 7 gives radii and spacings in mm, glass indices and Abbe
+ * numbers, and three asphere coefficients for R22. Clear radii are estimated from Figure 3.
+ * The table omits the iris. Figure 3 places it just ahead of R14, moving with the third group.
+ * The model uses 1.00 mm, the diaphragm-to-glass spacing in Canon's US 4,666,257, Example 4.
+ * The only printed aperture range is 1:3.5–4.5. Iris radius increases linearly with focal
+ * length between the two endpoint radii. Each intermediate f-number is calculated from the entrance pupil.
+ * Of 65 infinity zoom positions, three are printed (36.35, 70.2 and 103.29 mm). At the other
+ * 62, D5 advances in equal steps within each interval and D5 + D13 stays at 21.498 mm.
+ * D22 is calculated for a fixed film plane, retaining the small back-focus differences between
+ * printed rows. The film lies 39.9915 mm behind R25, the calculated wide-end back focus.
  */
 const LENS_DATA = {
   schema: 2,
@@ -316,7 +313,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 1e15,
     description:
-      "Infinity focus only. The patent describes focusing with the first group and gives no near-focus spacings.",
+      "The first group moves toward the subject for closer focus. The patent gives spacings only at infinity. Canon lists 1.2 m from the film plane for the production lens.",
   },
   gaps: {
     "5": {
