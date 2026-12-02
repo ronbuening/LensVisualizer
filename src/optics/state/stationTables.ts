@@ -321,3 +321,17 @@ export function closeFocusAtZoom(zoomT: number, L: RuntimeLens): number {
   if (!L.isZoom || !values || values.length < 2) return L.closeFocusM;
   return interpolateStationTable(clampStationControl(zoomT), values);
 }
+
+/**
+ * Read the far-focus endpoint of a finite-only lens under the same zoom-control clamp.
+ * @param zoomT - normalized zoom control
+ * @param L - runtime lens declaring `focusRange`
+ * @returns far-focus distance in metres: the close distance for fixed focus, null when keyframe 0 is infinity
+ */
+export function farFocusAtZoom(zoomT: number, L: RuntimeLens): number | null {
+  if (!L.focusRange) return null;
+  if (L.focusRange.kind === "fixed") return closeFocusAtZoom(zoomT, L);
+  const values = L.zoomFarFocusM;
+  if (!L.isZoom || !values || values.length < 2) return L.focusRange.farFocusM;
+  return interpolateStationTable(clampStationControl(zoomT), values);
+}

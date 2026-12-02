@@ -5,7 +5,7 @@
  */
 
 import { wideOpenStop } from "../state/apertureStop.js";
-import { FOCUS_INFINITY_CUTOFF } from "../state/focusDistance.js";
+import { FOCUS_INFINITY_CUTOFF, isInfinityFocus } from "../state/focusDistance.js";
 import type { ParaxialTraceResult } from "../../types/optics.js";
 import { traceParaxialSurfaces } from "../math/paraxial.js";
 import { clearSemiDiameter } from "../geometry/rimCut.js";
@@ -257,10 +257,11 @@ export function conjugateK(state: PreparedGeometry): number {
  * through infinity, where the parallel ray's image height crosses zero.
  *
  * @param state - prepared geometry for the current controls
- * @returns 1/s in 1/mm, positive for a real object; 0 at infinity focus and for folded paths
+ * @returns 1/s in 1/mm, positive for a real object; 0 at infinity focus and for folded paths. A finite-only lens
+ *   (`focus.range`) has no infinity state, so every focus position returns its solved vergence
  */
 export function paraxialObjectVergence(state: PreparedGeometry): number {
-  if (state.focusT < FOCUS_INFINITY_CUTOFF || state.lens.flags.isFoldedOptics) return 0;
+  if (isInfinityFocus(state.lens, state.focusT) || state.lens.flags.isFoldedOptics) return 0;
   return paraxialInFocusVergence(state);
 }
 
