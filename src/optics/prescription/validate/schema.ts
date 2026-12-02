@@ -327,6 +327,62 @@ export function validateFStopsWithinSlider(data: UntrustedLensData, errors: stri
   );
 }
 
+function validateFocusRange(data: UntrustedLensData, errors: string[]): void {
+  const { focusRange, closeFocusM, zoomFarFocusM, zoomCloseFocusM, zoomPositions } = data;
+  if (focusRange !== undefined) {
+    if (focusRange?.kind !== "finite" && focusRange?.kind !== "fixed") {
+      errors.push('focusRange.kind must be "finite" or "fixed"');
+    }
+    if (!Number.isFinite(closeFocusM) || closeFocusM <= 0) {
+      errors.push("closeFocusM must be finite and positive");
+    }
+    if (
+      focusRange?.kind === "finite" &&
+      (!Number.isFinite(focusRange.farFocusM) || !(focusRange.farFocusM > closeFocusM))
+    ) {
+      errors.push("focusRange.farFocusM must be finite and greater than closeFocusM");
+    }
+    if (data.opticalPath !== undefined) errors.push("focusRange cannot be combined with opticalPath");
+    if (data.projection !== undefined && data.projection?.kind !== "rectilinear") {
+      errors.push("focusRange requires a rectilinear projection");
+    }
+  }
+
+  if (zoomFarFocusM !== undefined) {
+    if (focusRange?.kind !== "finite") {
+      errors.push('zoomFarFocusM requires focusRange.kind "finite"');
+      return;
+    }
+    if (
+      !Array.isArray(zoomFarFocusM) ||
+      !Array.isArray(zoomPositions) ||
+      zoomPositions.length < 2 ||
+      zoomFarFocusM.length !== zoomPositions.length
+    ) {
+      errors.push("zoomFarFocusM must match the authored zoom stations");
+      return;
+    }
+  }
+  if (focusRange?.kind !== "finite" || !Array.isArray(zoomPositions)) return;
+  for (let i = 0; i < zoomPositions.length; i++) {
+    const close = zoomCloseFocusM?.[i] ?? closeFocusM;
+    if (zoomFarFocusM !== undefined) {
+      const far = zoomFarFocusM[i];
+      if (!Number.isFinite(far) || !(far > close)) {
+        const closePath = zoomCloseFocusM?.[i] === undefined ? "closeFocusM" : `zoomCloseFocusM[${i}]`;
+        errors.push(`zoomFarFocusM[${i}] must be finite and greater than ${closePath}`);
+      }
+    } else if (
+      Number.isFinite(close) &&
+      Number.isFinite(focusRange.farFocusM) &&
+      close >= focusRange.farFocusM &&
+      zoomCloseFocusM?.[i] !== undefined
+    ) {
+      errors.push(`zoomCloseFocusM[${i}] must be less than focusRange.farFocusM`);
+    }
+  }
+}
+
 export function validateTopLevel(data: UntrustedLensData, errors: string[]): void {
   /* ── Required top-level scalars ── */
   const requiredStrings = ["key", "name"];
@@ -357,9 +413,11 @@ export function validateTopLevel(data: UntrustedLensData, errors: string[]): voi
     );
   }
   for (const f of requiredNumbers) {
+    if (f === "closeFocusM" && data.focusRange !== undefined) continue;
     if (typeof data[f] !== "number" || !isFinite(data[f]))
       errors.push(`Missing or non-finite required number field: "${f}"`);
   }
+  if (data.focusRange !== undefined || data.zoomFarFocusM !== undefined) validateFocusRange(data, errors);
   if (typeof data.gapSagFrac === "number" && isFinite(data.gapSagFrac)) {
     if (data.gapSagFrac <= 0 || data.gapSagFrac > 1) {
       errors.push(`"gapSagFrac" must be > 0 and <= 1 so validation and rendering cannot allow overlap`);
