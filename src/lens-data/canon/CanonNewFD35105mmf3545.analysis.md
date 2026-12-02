@@ -1,76 +1,115 @@
-# Canon New FD 35–105mm f/3.5–4.5: corrected Example 3 private reconstruction
+# CANON NEW FD 35-105mm f/3.5-4.5
 
-2026-12-02. Pin fb0e8214bd64635e9cb36e06bd35fc0c7b386025. Native geometry/focus/replay checks pass in the disclosed scope. Parent review remains required; this is not batch-ready, uniquely attributed factory prescription or permission to deliver to Ron.
+## Patent Reference and Design Identification
 
-## Attribution and primary custody
+**Patent:** JP S61-212814 A, *Zoom Lens* (ズームレンズ)\
+**Filed:** 15 March 1985, Japanese application Shōwa 60-53062\
+**Published:** 20 September 1986\
+**Inventors:** Tsunefumi Tanaka and Sadatoshi Takahashi\
+**Assignee:** Canon Inc.\
+**Example details:** 第3実施例 (Example 3), page 7. Figure 3 shows the layout at both ends of the zoom. Figures 11(A) and 11(B) give the corresponding aberration plots.
 
-Exact product is the December1985 variable-aperture New FD35–105, https://global.canon/en/c-museum/product/nfd246.html , 14 glass elements/11 groups, rear L12 asphere; not the earlier fixed-f/3.5 15/13 spherical model already in main. Source JPS61212814A Example3, native p7, equation p5. Official PDF https://www.j-platpat.inpit.go.jp/gazette_work2/domestic/A/361212000/361212800/361212810/361212814/41440B0BF6AB97EDAB59C0B8B74C5E0B088EC3C5B94D443906BD0C87273B8AD8/JPA%201986212814-000000.pdf . Parent holds verified original SHA256 7a376d4cfe29b04486d97a9e07cddd4239bcc8fad7fea4777b4fd2ec2c808149. This executor received authorized visual transcriptions; original bytes and overlay images were not materialized here. Expected source hash is not a local custody claim.
+The patent is a probable match to the variable-aperture New FD 35–105 mm that Canon introduced in December 1985. Canon lists 14 elements in 11 groups and identifies the twelfth element as a moulded-glass asphere. Seven of the eight patent examples share those features. Canon's drawing offers a closer distinction at the last doublet. Its cemented interface looks almost flat, as it would with the 3,214 mm radius of Example 2 or the 1,541 mm radius of Example 3. The corresponding radii of the other five candidates have magnitudes of 92–332 mm. The drawing cannot distinguish Examples 2 and 3. This model uses Example 3. Canon has not identified either table as its factory prescription. [Canon specifications](https://global.canon/en/c-museum/product/nfd246.html) · [Canon construction drawing](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/nfd246-lens-construction.gif)
 
-Superseding parent overlay measurements: exact OEM GIF,19 identical wide landmarks over315.5px, Example3 RMS1.900px versus Example2 2.038px. Independent two-station Fig9 in https://www.jstage.jst.go.jp/article/itej1978/42/9/42_9_937/_pdf#page=5 (100dpi,19 landmarks×2,common scale) yields Ex2 .9052 versus Ex3 .9121px; wide .9371/.9277, tele .8687/.8961. Ranking changes by witness, and all margins are below image precision. Treat as a family match with Example3 a user-authorized working attribution, not unique factory proof. No Example2 or incomplete US4666257A Example4 values are mixed in.
+Canon's earlier constant-f/3.5 New FD 35–105 mm is a separate design with 15 elements in 13 groups. [Canon Camera Museum, New FD 35–105 mm f/3.5](https://global.canon/en/c-museum/product/nfd245.html)
 
-The previously handed-off transcription failed first order. The nine high-resolution p7 digit corrections in TRANSCRIPTION_CORRECTIONS.json are source readbacks, not numerical optimization. Old input and first-order outputs are immutable controls in prior-transcription-control.json/prior-paraxial-control.json; prior HOLD ZIP remains unchanged. All other R,d,nd,V and medium placement remain literal. Length scale is exactly1mm/mm. No focal normalization, glass substitution, cam fitting of source anchors or unsigned radius edit.
+## Optical Architecture
 
-R22 source equation is spherical base plus A y²+B y⁴+C y⁶+D y⁸, A0, B+5.57e−6,C−4.23e−8,D+4.35e−10. Native K0/A4/A6/A8 therefore matches it. No higher term or odd power added. Native source author list is empty pending verified romanization; no guessed designer is attributed.
+Figure 3 labels the four mechanical groups L1–L4. Here G1–G4 denote those groups, and L1–L14 denote individual glass elements. From object to image the group focal lengths are +67.29, −18.85, +27.35 and −448.20 mm. The positive first and third groups move together toward the object as the focal length increases. The negative second group moves independently to compensate for the shift of the image. The weak negative rear doublet and the film stay fixed. The three cemented interfaces are R2 in the front group, R19 in the third group and R24 in the rear group.
 
-## First order, image datum and source motion
+| Quantity | Wide | Middle | Tele |
+| --- | ---: | ---: | ---: |
+| Printed focal length (mm) | 36.35 | 70.2 | 103.29 |
+| Calculated effective focal length (mm) | 36.343 | 70.228 | 103.267 |
+| Printed D5, first to second group (mm) | 1.472 | 12.945 | 19.052 |
+| Printed D13, second to third group (mm) | 20.026 | 8.553 | 2.446 |
+| Printed D22, third to fourth group (mm) | 5.792 | 15.910 | 21.852 |
+| Model at full aperture | f/3.5 | f/4.14 | f/4.5 |
 
-| State | Printed f mm | Computed d-line EFL mm | Computed BFL after R25 mm |
-|---|---:|---:|---:|
-| W |36.35|36.3428965938|39.9915267058|
-| M |70.2|70.2280973684|39.9887635794|
-| T |103.29|103.2669589705|39.9889857807|
+D5 + D13 stays at 21.498 mm. For the 62 calculated positions between the three printed rows, D5 advances in equal steps within each interval and the constant sum determines D13. D22 is solved for paraxial focus on the fixed film plane, allowing for the small back-focus differences of the printed rows. The film lies 39.9915 mm behind R25, the calculated wide-end back focus. The largest sampled departure of the paraxial image from the film is 0.0030 mm across the zoom.
 
-Native paraxial engine and independent reduced-angle recurrence agree. BFL is derived, not tabulated. The film remains39.9915267058mm behind fixed G4/R25. Native plot coordinates start at R1; subtracting R25 z gives a fixed mechanical reference and fixed image plane at that number. No sensor shift is used. Retained source focus residual is0/+2.763126/+2.540925µm at W/M/T. Fixed internal optical dimensions and exact signed D5/D13/D22 are preserved.
+Figure 3 places the iris about 1 mm ahead of R14, moving with the third group. The Japanese table omits the stop. In a closely related layout, Canon's US 4,666,257, Example 4, explicitly puts the diaphragm 1.00 mm ahead of the next glass surface. The Japanese patent prints the endpoint apertures only. Holding the wide-end iris radius of 9.286 mm gives f/3.50, f/4.16 and f/4.54. To meet both printed endpoints, the model increases the radius linearly with focal length to 9.372 mm at telephoto. All intermediate f-numbers, including f/4.14 at 70.2 mm, are calculated. [US 4,666,257, Example 4](https://patents.google.com/patent/US4666257A/en)
 
-D5+D13=21.498mm at all signed stations, hence G1 and G3 remain linked while G4 stays fixed. The provided source describes these motions. A simple native three-knot interpolation has worst Gaussian defocus0.733370141mm in129 samples. The separate InferredZoom file adds65 calculated knots: choose piecewise-linear D5 through the three signed rows; enforce D13=21.498−D5; solve only D22 against BFL targets interpolated through the three tiny source BFL rounding residuals. At all three anchors the exact source rows replace the calculated rows without rounding or adjustment. The image reference is unchanged.
+## Element-by-Element Analysis
 
-Actual native interpolation of that65-knot file at1,025 positions has worst defocus2.981069µm; EFL and D22 are monotonic, D13>=2.446mm, D22>=5.792mm. G1/G3 linkage and fixed G4/image are checked independently in transformed coordinates. This is physically constrained infinity compensation, not an observed factory zoom cam, physical control calibration or finite focus law. Both baseline three-source-row and inferred versions are provided separately; do not present the baseline default interpolation as parfocal.
+The focal lengths below are for individual elements in air. The glass names identify catalog equivalents for the printed d-line index and Abbe number.
 
-## Estimates and geometry
+### L1 and L2 — front cemented doublet
 
-Physical main stop position and radius are not numerically signed. The present estimate is a zero-thickness plane at the midpoint of D15, .05mm after R15 and .05mm before R16, in G3 between E8 and E9. The surrounding curved faces recede from that plane, so an independent mesh verifies nonintersecting stop placement through its full computed open radius. This is an anatomical/computational estimate, not a recovered factory blade datum. No actual iris metal, thickness, motion law or measured bore is claimed. Source endpoint f/3.5 andf/4.5 set entrance pupils; middle f/4 and intermediate aperture law are expressly estimated. Inferred full-open physical stop radii at source states are9.53051/9.97927/9.72680mm; not measured dimensions. Retail five blades/f22 and1.2m MFD are metadata, not calibrated blade shape or a finite optical pose.
+- **L1, negative meniscus.** nd = 1.80518, νd = 25.4, Hoya FD60, f = −112.10 mm. Its gently curved front and steeper cemented rear face give the first member negative power.
+- **L2, biconvex positive.** nd = 1.60311, νd = 60.7, Hoya BACD14, f = +70.63 mm. This lower-dispersion member brings the pair to a net focal length of +186.23 mm.
 
-The earlier D20 and before-G3 iris probes are retained as rejected/diagnostic hypotheses, not alternative production models. The initial D20 probe also exposed why independent geometry is required: an inserted flat stop can divide a gap in native validation; raw face-to-face clearance across the whole source air gap must still be checked. R20 clear cap was reduced to10mm to keep true physical clearance, irrespective of stop location. Those early probe files are not qualified outputs and must not be imported as accepted presets.
+### L3 — positive meniscus
 
-All clear caps are estimates. Front clear semidiameter26mm is inside the58mm threaded-front housing envelope; neither dimension proves an exact factory clear aperture. Adjacent curved faces at R7/R8 and R11/R12 require10mm common caps under the unchanged default90% sag policy. No global/per-lens override, rim cut, hidden inner hole, baffle or source gap/radius change was used. Native validation and a separate129-zoom×128-radial-interval check of all actual source faces, excluding the inserted iris, pass: minimum common-domain face spacing .100000mm; minimum iris-to-glass spacing .050000mm. These checks establish model geometry for the estimated caps, not actual blank outlines, housing fit or measured rim dimensions.
+nd = 1.60311, νd = 60.7, Hoya BACD14, f = +105.69 mm. A 0.12 mm air space separates L3 from L2. This singlet adds positive power to the front focusing group.
 
-Source discussion distinguishes stop1 setting f-number and a preferred zoom-linked stop2 in the G3–G4 gap suppressing flare/high-order upper coma; opening dimensions are absent. No fabricated flare baffle or clipped-data performance fit is included. Omission and uncertain main iris can affect outer field, but no causal attribution is proved.
+### L4 — negative meniscus
 
-## Real rays and honest field scope
+nd = 1.80400, νd = 46.6, Ohara S-LAH65, f = −22.21 mm. L4 opens the negative second group. Most of its bending comes from the deeply concave rear surface, R7.
 
-Native exact sag/vector Snell agrees with an independently coded spherical/polynomial sag, analytic normal, Newton intersection and Snell implementation on axial and field chief rays. Actual errors are retained. Stop aiming uses paraxial/angle continuation and pupil continuation; aim failures are not relabeled as successful rays.97 equal-area circular-stop samples are used per bundle. A separately evaluated entrance-plane area Jacobian supplies geometric pupil weights; no coating/Fresnel, mechanical shade, spectral transmission or measured illumination is inferred. Weighted D80 uses only transmitted rays, about their weighted centroid. If aiming fails, weighted retention is conditional on solved samples and not a certified full-pupil flux.
+### L5 — biconcave negative
 
-Both printed endpoint fields (30.75°/11.85° half-angle) and the exact36×24mm frame-corner image radius21.633307653mm are checked on the fixed plane. Corner angles are solved by actual chief-ray image radius, not rectilinear f tan(theta). The final estimated-iris model needs32.21742°/16.56497°/11.38972° at W/M/T; middle angular source field is not supplied, so17.1° is a labeled comparator. Full-frame format is not cropped or relabeled. Native default display field limits are engine-derived and do not substitute for these explicit corner traces.
+nd = 1.83481, νd = 42.7, Hoya TAFD5F, f = −33.17 mm. Both faces diverge the beam. The stronger front face sits opposite R7 across a 5.10 mm air space.
 
-At source anchors, weighted geometric D80 diameters (µm):
+### L6 — biconvex positive
 
-| State | On-axis open | On-axis f8 | Exact frame-corner open | Exact frame-corner f8 |
-|---|---:|---:|---:|---:|
-| W |32.08|6.11|738.27|97.63|
-| M |30.29|10.07|307.60|58.69|
-| T |11.68|3.47|191.95|43.59|
+nd = 1.80518, νd = 25.4, Hoya FD60, f = +21.54 mm. L6 is the only positive member of the second group and uses the same high-dispersion glass coordinates as L1.
 
-Corner retained sample counts are66/97,84/97,78/97 open, and92/97,97/97,97/97 atf8. Final wide open has1 unresolved aim sample; middle/tele have0 after continuation. Corresponding conditional weighted retention is about.691/.876/.819 open and.948/1/1 atf8. These poor/estimate-sensitive outer results are explicitly not a full-field performance qualification. No threshold is hidden, and no cap is trimmed to improve D80. Source half-field results, first clip surfaces, both unweighted and weighted results and aiming/Jacobian failures are in verification-results.json. They should not be marketed as calibrated factory MTF or illumination.
+### L7 — negative meniscus
 
-Five actual native zoom controls0,.25,.5,.75,1 were additionally traced on the inferred cam, covering EFL36.3429/49.7320/70.2281/85.1544/103.2670mm. All axial pupils transmit at tested open/f8; exact corner f8 geometric D80 spans43.6–97.6µm with the same estimated-cap limits. Geometry and focus pass continuously; production edge calibration remains unresolved. No broadband/factory MTF claim or source-certified finite pose.
+nd = 1.80400, νd = 46.6, Ohara S-LAH65, f = −40.13 mm. Its strongly concave front face approaches the convex back of L6 at the rim. Its rear face bounds the changing air space ahead of the iris.
 
-## Native/UI and disposition
+### L8 — biconvex positive
 
-Both .data.ts files pass TypeScript checking. Native validateDraft/importJson/exportJson/reimport pass. Both preserve36×24 format, all signed optical rows and no finite motion. Identical focus columns retain infinity geometry; closeFocusM1.2 records only the documented retail metadata. Current UI detects no modeled focus travel and disables its focus slider with Not modeled, independently tested, rather than inventing a1.2m optical state.
+nd = 1.65160, νd = 58.6, Ohara S-LAL7, f = +60.94 mm. L8 is the first lens behind the iris and moves with it during zooming.
 
-Local desktop1440×1000 and compact390×844 Builder import/persistence/export/reload/render and source zoom controls are tested in browser-results.json; no public service was used. Main and all tracked source remain unchanged. The65-knot file is preferable for reviewing native zoom because the three-row baseline has explicit in-between defocus. Parent decides whether the disclosed limited reconstruction is usable; no batch-ready or full-field production certification is granted here.
+### L9 — positive meniscus
 
-Primary originals/OEM overlays remain parent-held, not reproduced locally. Main-stop location, clear apertures, real aperture/zoom/focus mechanics and source-flare opening remain unverified. Further source evidence on the main iris is the smallest useful way to improve edge calibration. Do not retune literal optics or silently claim a unique Example3 production identity.
+nd = 1.72000, νd = 50.2, Ohara S-LAL10, f = +56.60 mm. Its front face supplies most of its convergence. The air spaces immediately before and after L9 are each 0.10 mm.
 
-## Reproduction
+### L10 and L11 — cemented doublet in the third group
 
-Archive root has repo at PIN.txt revision with its lockfile dependencies. Work only locally:
+- **L10, biconvex positive.** nd = 1.54072, νd = 47.2, Hoya E-FEL2, f = +32.49 mm. The thick positive front member meets L11 at R19.
+- **L11, biconcave negative.** nd = 1.84666, νd = 23.9, Ohara PBH53, f = −15.57 mm. Its steep rear face gives this pair substantial negative power. The doublet focal length is −43.29 mm.
 
-    python fd35105/corrected-v2/build.py
-    node --import ./repo/scripts/ts-js-specifier-hook-register.mjs fd35105/corrected-v2/dedup.mjs
-    node --import ./repo/scripts/ts-js-specifier-hook-register.mjs fd35105/corrected-v2/verify.mjs
-    node --import ./repo/scripts/ts-js-specifier-hook-register.mjs fd35105/corrected-v2/cam.mjs
-    node --import ./repo/scripts/ts-js-specifier-hook-register.mjs fd35105/corrected-v2/geometry.mjs
-    node --import ./repo/scripts/ts-js-specifier-hook-register.mjs fd35105/corrected-v2/verify-cam.mjs
+### L12 — biconvex positive with an aspherical rear face
 
-For local browser smoke, use normal ignored metadata generation in repo and root local-server.mjs with private /tmp Vite cache, then node fd35105/corrected-v2/browser.mjs. No publishing or external upload. Source digit and first-order audit files preserve old/new input and all outputs. Deterministic replay receipts and archive manifest provide exact hashes.
+nd = 1.59551, νd = 39.2, Hoya E-F8, f = +38.67 mm. L12 returns positive power behind the negative doublet. Its asphere is the last surface of the moving third group.
+
+### L13 and L14 — fixed rear doublet
+
+- **L13, biconcave negative.** nd = 1.80400, νd = 46.6, Ohara S-LAH65, f = −25.90 mm. The concave front face supplies almost all its power. Its cemented rear face has a radius of +1,540.591 mm.
+- **L14, biconvex positive.** nd = 1.63930, νd = 44.9, Ohara S-BAM12, f = +31.42 mm. Its convex rear face largely cancels the power of L13. Together they form the weakest of the four groups.
+
+## Glass Identification
+
+| Mechanical group | Catalog equivalents in element order |
+| --- | --- |
+| G1, L1–L3 | FD60, BACD14, BACD14 |
+| G2, L4–L7 | S-LAH65, TAFD5F, FD60, S-LAH65 |
+| G3, L8–L12 | S-LAL7, S-LAL10, E-FEL2, PBH53, E-F8 |
+| G4, L13–L14 | S-LAH65, S-BAM12 |
+
+In the front doublet the high-dispersion member is the negative meniscus L1. In the other strong dispersion pairing, L10–L11, the negative member follows the positive lens. The catalog equivalents reproduce every printed index within 0.000005 and every Abbe number within 0.06. The patent gives no supplier, melt or measured partial dispersion.
+
+## Focus Mechanism
+
+The first group moves toward the object to focus closer. Example 3 gives only the infinity spacings, so the model stays at infinity at every zoom position. As a separate comparison, advancing the first group at telephoto to focus 1.2 m from the film gives a magnification magnitude of 0.104×. Canon lists 1.2 m and 0.103× for the production lens, with five diaphragm blades, a minimum aperture of f/22 and a 58 mm filter thread. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd246.html)
+
+## Aspherical Surface
+
+Page 5 defines sag as the spherical base plus $Ay^2 + By^4 + Cy^6 + Dy^8$, with radial height $y$ in millimetres. Omitted terms are zero. On R22 alone, the base radius is −39.554 mm and the conic constant is zero. Page 7 gives $B = +5.57 \times 10^{-6}$ mm⁻³, $C = -4.23 \times 10^{-8}$ mm⁻⁵ and $D = +4.35 \times 10^{-10}$ mm⁻⁷. They are the fourth-, sixth- and eighth-order coefficients. The departure from the base sphere grows toward the rim of L12, where rays from the outer field pass.
+
+## Aberration Plots and Object Distance
+
+At the wide end, the infinity trace gives about −5.2% corner distortion and +0.3 mm meridional field curvature. Figure 11(A) shows about −1.7% and −0.85 mm. Advancing the first group by about 2.8 mm places the object near 1.8 m. A trace using the centre of the transmitted bundle then agrees with the plotted distortion to 0.1 percentage point at image heights of 9.8, 14.6, 18.4 and 21.4 mm. The corner meridional field improves to about −0.57 mm. That comparison uses the zoom-linked flare stop drawn behind R22 in Figure 3. The patent gives no dimensions for this second stop, so the lens model omits it.
+
+Figure 3 draws the first-to-second-group gap at roughly 4.25 mm, while the wide table gives 1.472 mm. Example 2 shows the same offset. These observations favour a finite-distance plot over a misprint in D5, but the patent leaves the object distance unstated.
+
+The telephoto infinity trace agrees with Figure 11(B) out to 70% of the field, where the calculated distortion is +1.90% and the plot reads +1.87%. At the corner the respective values are about +4.2% and +3.6%. The later examined publication, JP H06-72977 B, reprints the third example in typeset form with the same radii, spacings, glass values, aspheric coefficients and zoom spacings; its drawings and aberration plots have not been compared.
+
+## Sources
+
+- Japanese Patent Office, *Zoom Lens*, JP S61-212814 A. Page 5 gives the asphere equation, page 7 the Example 3 table, and Figures 3 and 11 the section and aberrations. [Published gazette](https://www.j-platpat.inpit.go.jp/gazette_work2/domestic/A/361212000/361212800/361212810/361212814/41440B0BF6AB97EDAB59C0B8B74C5E0B088EC3C5B94D443906BD0C87273B8AD8/JPA%201986212814-000000.pdf)
+- Canon Camera Museum, December 1985 product specifications and marked asphere. [New FD 35–105 mm f/3.5–4.5](https://global.canon/en/c-museum/product/nfd246.html) · [Construction drawing](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/nfd246-lens-construction.gif)
+- Canon, *Compact Zoom Lens*, US 4,666,257. Example 4 provides the diaphragm comparison. [US patent](https://patents.google.com/patent/US4666257A/en)
