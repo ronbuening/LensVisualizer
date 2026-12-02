@@ -60,6 +60,7 @@ The iris limits the on-axis beam at every zoom station. Surface thicknesses and 
 | L16     |                               r29 18.1, — |                              r30 18.1, — |
 | L17     |                           r31 17.88, 18.8 |                              r32 18.8, — |
 | L18     |                               r33 19.5, — |                              r34 19.5, — |
+
 - **Image plane.** A fixed plane 235.52 mm behind r1 gives the last air gaps in the table above. The patent gives no back focus. The 0.01 mm spread in the printed group-gap sums carries through to the rear vertex position.
 - **Zoom.** Only 72.10, 135.00 and 194.01 mm are printed. At the other 62 stations, groups II and III follow the linear relation between d6 and d10 in each interval. Group IV is positioned to hold paraxial focus on the fixed plane, with d22 as the compensating gap and d17 set by the constant track. Groups I and V are fixed to the precision of the printed table. With calculated gaps rounded to four decimals, the largest absolute displacement is 0.0080 mm at a station and 0.01439 mm between stations, halfway from 131.64 to 135.00 mm. Effective focal length increases throughout.
 - **Focus.** `focus.closeFocusM` is 10¹⁵ m, which stands for infinity. Group II moves toward the subject for close focus. The patent plots the 1.5 m image but gives no spacings there.
@@ -108,8 +109,17 @@ At the wide, middle and telephoto stations, effective focal length is 72.09, 134
 - r31: flat cut 4.28 mm ahead of the vertex, giving a 17.88 mm cap inside the 18.8 mm edge. As drawn, the cap ends about 15.9 mm from the axis against an 18.9 mm edge. The full-aperture beams reach 17.81 mm, near 105 mm focal length. The service drawing shows lands on both faces as well.
 - Corner illumination at the wide, middle and telephoto stations is 55.3, 44.9 and 44.1 % before and after, and it is unchanged at every calculated station checked. The aperture stays f/2.923, the chief ray still reaches the frame corner at all 65 stations, and the lens with Canon's 2× extender attached keeps its axial beam and corner coverage.
 
+2026-12-02 diagram review:
+
+- Figure 2 and Canon's service Figure 1-5 agree on groups I–V, the cemented pairs at r14, r21 and r27, the iris at r25 and the lower edge height of L5 relative to L4. At 300 dpi the 183.02 mm track spans about 1,778 dots. The spans on either side of r18 give 0.102 and 0.103 mm per dot. The two sides of L4 and L5 give edge radii of about 26.4 and 25.3 mm, within the drawing uncertainty of 26.6 and 25.4 mm.
+- The six lands, the cuts at r28 and r31 and the 25.4 mm rim at r10 together cost 0.0 percentage points of pupil transmission at every sampled field, across all 65 stations and halfway between each pair. Omitting either cut separately recovers no light. The greatest ray heights at r28 and r31 are 15.326 and 17.808 mm, inside the cuts at 15.385 and 17.879 mm.
+- From wide to telephoto, groups II and III move 24.07 and 39.66 mm toward the film. Group IV moves 14.09 mm toward the film by the calculated 141.89 mm station, then 3.43 mm back toward the subject. Group I is fixed. The printed gaps put group V and the iris within 0.01 mm of their wide positions throughout. The image plane stays 235.52 mm behind r1 to the precision of the spacings.
+- All 18 glass labels changed from bare catalog names to catalog equivalents with the vendor identified. L1 uses Hoya E-LAF7 and the other 17 use the eleven Ohara rows listed above. The patent gives no factory grade. Canon's service drawing marks L2, L3, L11 and L14 as UD. The glass curves and the four inferred UD assignments are the same.
+- At telephoto the calculated paraxial g-line focus is 0.101 mm behind d. Figure 10A gives about 0.03 mm. Figures 8A–10A show no separate axial C- or F-line curve.
+
 ## Remaining Questions
 
 - The factory clear radii, iris opening, blade curvature and rear fixed-diaphragm diameter are unknown. A real ray launched at the paraxial entrance-pupil edge would reach a radius of up to 17.93 mm at the iris and exceed several drawn rims by up to 0.56 mm. The real ray that meets the model's 17.27 mm iris clears every glass rim. The drawings cannot establish the production corner illumination.
 - Figure 2 draws the lands on r28 and r31 about twice as wide as the model's. Caps ending where the figure shows, near 13.6 and 15.8 mm, would cut into the full-aperture beams. The service drawing shows glass about 4 to 10 % taller than Figure 2 throughout, which is consistent with full glass diameters.
 - The factory glass grades, intermediate zoom cam and finite-focus spacings remain undocumented. The difference in optical track also limits identification of the exact production prescription.
+- The published index and Abbe pairs do not establish which element accounts for the violet focus difference. The cause of the telephoto meridional field-focus difference, about 0.24 mm at 6.36°, is also unresolved.

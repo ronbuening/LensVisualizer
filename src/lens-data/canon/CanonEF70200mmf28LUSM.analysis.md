@@ -115,6 +115,18 @@ The patent gives an index and Abbe number for each element. The catalog equivale
 
 Ogawa describes glass near index 1.5 and Abbe number 80 with anomalous dispersion as a means of reducing chromatic aberration in the positive lenses of group I. Canon's four marked UD positions agree with the four occurrences of 1.49700 and 81.6 in the table. The two front elements share the collector's positive power. The other two work against more dispersive negative elements in groups IV and V. The English Museum text calls the last UD glass the 13th element. Its drawing and service Figure 1-5 both identify the 14th, immediately behind the iris. [Patent description](https://patents.google.com/patent/US5537259A/en) · [Canon Museum text](https://global.canon/en/c-museum/product/ef325.html) · [Canon construction drawing](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef325-lens-construction.gif)
 
+Figures 8A, 9A and 10A plot the d and g lines at infinity. Near the axis, the horizontal separation of the curves gives the g-line focus relative to d. Positive values place violet focus farther from the lens. The largest difference occurs at telephoto. The factory partial dispersions are unknown, including those of the four UD elements.
+
+| Focal length (mm) | g minus d near the axis, figure (mm) | g minus d near the axis, model (mm) |
+| ----------------: | -----------------------------------: | ----------------------------------: |
+|             72.10 |                                −0.06 |                              −0.038 |
+|            135.00 |                                −0.03 |                              +0.016 |
+|            194.01 |                                +0.03 |                              +0.101 |
+
+The near-axis readings are accurate to about 0.01 mm. At the nominal f/2.923 entrance-pupil edge, the calculated g rays cross the axis 0.30, 0.43 and 0.06 mm behind paraxial d focus. The three drawings give about 0.28, 0.41 and 0.00 mm. The marginal d rays lie much closer to the printed curves, with calculated shifts of −0.10, +0.18 and 0.00 mm against about −0.08, +0.17 and 0.00 mm.
+
+At the telephoto field angle of 6.36°, Figure 10A puts sagittal and meridional focus about 0.07 and 0.15 mm ahead of paraxial focus. Rays traced close to the chief ray give 0.10 and 0.39 mm ahead. Distortion follows the change from barrel to pincushion across the three figures. At the printed field angles the calculated values are −2.82%, +1.09% and +1.99%, compared with about −2.7%, +1.2% and +1.8% in the drawings. [Patent, Figures 8A–10A](https://patents.google.com/patent/US5537259A/en)
+
 ## Focus Mechanism
 
 The ring USM drives group II toward the subject for close focus. The three large front elements stay still, and the photographer can adjust focus manually while autofocus is engaged. The patent plots aberrations at infinity and 1.5 m in Figures 8–10. It tabulates only the infinity spacings, so the model covers infinity focus at every zoom station. [Patent description and aberration figures](https://patents.google.com/patent/US5537259A/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef325.html)
