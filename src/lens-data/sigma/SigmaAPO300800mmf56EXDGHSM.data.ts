@@ -247,7 +247,7 @@ const LENS_DATA = {
     {
       id: 16,
       name: "L16",
-      label: "Drop-in filter",
+      label: "Drop-in filter L16",
       type: "Plane-Parallel Plate",
       nd: 1.5168,
       vd: 64.2,

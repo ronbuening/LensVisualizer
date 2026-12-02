@@ -27,9 +27,9 @@ const LENS_DATA = {
     imageFormat: "135-full-frame",
     elementCount: 14,
     groupCount: 11,
-    focalLengthMm: { marketing: [35, 105], design: [36.34, 103.27] },
+    focalLengthMm: { marketing: [35, 105], design: [36.35, 103.29] },
     fNumber: { marketing: 3.5, design: 3.5 },
-    specs: ["14 ELEMENTS / 11 GROUPS", "1 ASPHERICAL ELEMENT", "DESIGN f = 36.34–103.27 mm"],
+    specs: ["14 ELEMENTS / 11 GROUPS", "1 ASPHERICAL ELEMENT", "DESIGN f = 36.35–103.29 mm"],
     closeFocusM: { marketing: 1.2 },
   },
   source: {
