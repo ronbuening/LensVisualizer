@@ -3,8 +3,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * JP 4395913 B2, Embodiment 1, Table 2. The eleven spherical surfaces are in millimetres.
  * They give an infinity focal length of 85.30 mm, although the table heading reads 85.02 mm.
- * Clear radii follow Figure 4(a), with r5 limited by its air gap to r4. The table places
- * the iris 5.0 mm ahead of r7. Its 11.34 mm radius follows from the printed f/2.84.
+ * Clear radii follow Figure 4(a). The figure draws r4 and r5 meeting at the rim. Their curves
+ * end at 14.7 mm, where the 1.5 mm air gap has nearly closed, and flat lands (rimExtensionSd)
+ * carry both faces to the drawn 16.4 mm rim. The flat lands the figure draws outside the concave
+ * faces r6 and r7 reach 16.4 and 13.9 mm. Every land is opaque and lies outside its clear radius.
+ * The table places the iris 5.0 mm ahead of r7. Its 11.34 mm radius follows from the printed f/2.84.
  * The two printed focus states give D1 at infinity and at 1:2. Both image gaps are
  * calculated. The 22 intermediate positions follow the printed straight-line group motion
  * and are spaced by their in-focus object-to-image distances.
@@ -155,13 +158,15 @@ const LENS_DATA = {
     {
       label: "4",
       R: 50.8567,
-      sd: 16.4,
+      sd: 14.7,
+      rimExtensionSd: 16.4,
       d: 1.5,
     },
     {
       label: "5",
       R: 129.6859,
       sd: 14.7,
+      rimExtensionSd: 16.4,
       d: 4,
       medium: 3,
     },
@@ -169,6 +174,7 @@ const LENS_DATA = {
       label: "6",
       R: 24.9286,
       sd: 14.75,
+      rimExtensionSd: 16.4,
     },
     {
       label: "STO",
@@ -179,6 +185,7 @@ const LENS_DATA = {
       label: "7",
       R: -27.6036,
       sd: 12.25,
+      rimExtensionSd: 13.9,
       d: 1.5,
       medium: 4,
     },

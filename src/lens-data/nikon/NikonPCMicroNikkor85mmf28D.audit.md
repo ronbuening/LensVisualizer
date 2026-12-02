@@ -31,7 +31,7 @@ The clear radii give positive edge thickness and air clearance. The axial margin
 
 ## Values Not Printed in the Patent
 
-- **Clear semi-diameters.** With Figure 4(a) scaled to the 40.27 mm infinity vertex span, the model’s clear radii from r1 to r11 are 17.3, 17.3, 16.4, 16.4, 14.7, 14.75, 12.25, 13.9, 13.9, 14.9 and 14.9 mm. The r5 value allows clearance from r4. At r7, 12.25 mm is the edge of the concave optical face.
+- **Clear semi-diameters.** With Figure 4(a) scaled to the 40.27 mm infinity vertex span, the model’s clear radii from r1 to r11 are 17.3, 17.3, 16.4, 14.7, 14.7, 14.75, 12.25, 13.9, 13.9, 14.9 and 14.9 mm. Flat lands continue r4, r5 and r6 to 16.4 mm and r7 to 13.9 mm, the rims the figure draws. The r4 and r5 curves end at 14.7 mm because the printed spheres would touch at 15.55 mm. Between their lands, 0.17 mm of the 1.5 mm gap remains. At r6 and r7, 14.75 and 12.25 mm are the edges of the concave optical faces. One dot of the 300 dpi figure is 0.14 mm.
 - **Aperture and image plane.** The stop position is printed. Its radius of 11.34 mm is calculated from f/2.84 at infinity. The paraxial infinity image lies 68.95 mm behind r11. At 1:2, the calculated image gap is 111.40 mm and the object-to-image distance is 393.293 mm.
 - **Intermediate focus.** The two printed states fix D1 at infinity and at 1:2. The other 22 positions use the printed straight-line motion. At travel fraction $s$, D1 increases by $9.56s$ mm and the image gap by $42.4487s$ mm. The focus coordinate of each intermediate pair of rounded gaps is 393.3 mm divided by its in-focus object-to-image distance. With 24 positions the largest longitudinal error is 0.0191 mm. With 23 optimally spaced positions it would be about 0.0209 mm. At the rounded near distance of 0.3933 m the error is 0.00174 mm.
 - **Tilt pivot.** The model rotates about the infinity rear vertex, 68.95 mm ahead of the image plane. Nikon’s manual gives no hinge dimension. [Nikon instruction manual](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/Man/PCMicro85_2.8D.pdf)
@@ -52,9 +52,18 @@ Nikon released the original PC Micro-Nikkor in September 1999. Both lenses have 
 
 At infinity the model gives 85.30 mm effective focal length, f/2.84, 68.95 mm paraxial back focus from r11 and an 11.34 mm iris radius. Its rays are traced out to a half-field of 31.9°. Figure 5 extends to 21.63°.
 
+2026-12-02 rim review:
+
+- Figure 4 on page 10 is a 300 dpi drawing. In panel (a) the 40.27 mm span from the first to the last vertex gives 0.141 mm per dot. The drawn arcs of r1, r3, r6, r7, r9 and r11 fit the printed radii with a scale across the axis 0.5–2.5% smaller, so heights read at the axial scale may be low by up to 0.4 mm. Panel (b) draws the same outlines at 1:2.
+- L2 and L3: both panels draw r4 and r5 running together from about 13 mm out to a common rim at 16.3–16.4 mm. The printed spheres would touch at 15.55 mm, so neither can stay curved to that rim. The r4 curve changed from 16.4 to 14.7 mm, and r5 keeps its 14.7 mm curve. New flat lands carry both faces to 16.4 mm with 0.17 mm of air between them. A land on r5 alone is not possible, because r4 curved to 16.4 mm would pass 0.38 mm through it.
+- L3 rear: the figure ends the r6 curve at 14.8–14.9 mm and draws a flat land from there to the 16.4 mm rim. The r6 curve keeps 14.75 mm and gains that land, 1.2 mm ahead of the iris at infinity. L3 now has the figure’s flat edge at 16.4 mm; before, it ended 1.7 mm below L2.
+- L4: the figure ends the r7 curve at 12.3–12.6 mm and draws a flat land to the 13.9 mm edge of the doublet. The r7 curve keeps 12.25 mm and gains that land, 2.1 mm behind the iris.
+- Kept: at the axial scale, r1–r3 and r8–r11 agree with both panels within 0.15 mm. Nikon’s PC-E drawing shows L2 touching L3 at the rim and stepped lands behind L3 and ahead of L4. Its element heights are 2–5% below the patent figure’s, and the patent figure is followed.
+- Light: the lands pass none and no curve grew. In parallel light at the infinity spacings, the share of the pupil that reaches the image is the same before and after at every field: 83% at the 21.63 mm corner and 56% at 34.0 mm. At the 1:2 spacings the two values are 80% and 60%, also unchanged, and the largest change anywhere in the focus range is a loss of 0.4 points, from 95.4% to 95.0% at a 4.9° field just short of 1:2. Traced from the printed 1:2 object distance, the fan through the iris diameter is unchanged at 85% and 66%. The f/2.84 axial ray clears every curve by at least 1.1 mm at infinity and 0.58 mm at 1:2. The chief ray reaches 34.0 mm at both printed states and at the middle focus position. The 31.9° traced half-field and the f-number are unchanged.
+
 ## Remaining Questions
 
-Figure 4(a) draws r4 and r5 in edge contact at a radius of about 16.4 mm. At r5 a 14.8 mm clear radius exceeds the allowance for surface sag in the 1.5 mm axial air gap. The model holds r5 at 14.7 mm. The exact clear radius and bevel at that face remain unknown.
+Figure 4 draws r4 and r5 meeting at a common rim of about 16.4 mm, although the printed spheres would touch at 15.55 mm. The model ends both curves at 14.7 mm and continues them with flat lands. Where the real curves end, and whether the two elements touch or rest on a spacer, remain unknown.
 
 The 85.02 mm heading remains unexplained. The surfaces and the plotted image heights support the 85.30 mm result.
 

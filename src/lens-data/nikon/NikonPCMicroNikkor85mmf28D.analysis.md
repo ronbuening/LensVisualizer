@@ -55,7 +55,9 @@ Of the 24 focus positions, the 22 between the printed endpoints follow the same 
 
 ## Aperture, Field and Perspective Control
 
-The clear radii follow the outlines in Figure 4(a), with r5 held at 14.7 mm to clear r4. The calculated iris radius is 11.34 mm at f/2.84. At the centered full-frame corner, the chief ray clears every surface and about 83% of the pupil area transmits at infinity. At 1:2 the same iris gives a paraxial working aperture of f/4.21.
+The clear radii follow the outlines in Figure 4(a). The figure draws the rear of L2 and the front of L3 meeting at a common rim. The printed spheres r4 and r5 would touch 15.55 mm from the axis, so both curves end at 14.7 mm, where 0.17 mm of the 1.5 mm air gap remains, and flat lands continue both faces to the drawn rim at 16.4 mm. The figure also draws flat lands outside the two concave faces beside the iris. The rear of L3, r6, is curved to 14.75 mm and flat from there to 16.4 mm. The front of L4, r7, is curved to 12.25 mm and flat to 13.9 mm. The lands are opaque and lie outside the clear radii.
+
+The calculated iris radius is 11.34 mm at f/2.84. At the centered full-frame corner, the chief ray clears every surface and about 83% of the pupil area transmits at infinity. At 1:2 the same iris gives a paraxial working aperture of f/4.21.
 
 The 1999 F-mount lens covers the 35 mm frame. It has a 77 mm filter thread and a nine-blade diaphragm with a mechanical stop-down button and half-stop settings from f/2.8 through f/45. Nikon’s manual describes the diaphragm opening as rounded. Its barrel revolves ±90° with click stops every 30°. Nikon gives ±12.4 mm shift and ±8.3° tilt and notes that large movements can vignette. The model pivots at the infinity rear vertex, 68.95 mm ahead of the image plane, because Nikon gives no hinge dimension. [Nikon Japan specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/pc_micro-nikkor_85mm_f28d/) · [Nikon USA mount and format](https://www.nikonusa.com/p/pc-micro-nikkor-85mm-f28d/1458/overview) · [Original instruction manual, pp. 16–23](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/Man/PCMicro85_2.8D.pdf)
 
