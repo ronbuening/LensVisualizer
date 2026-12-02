@@ -104,11 +104,7 @@ export function computeOpticalSummary(request: AnalysisRequest): OpticalSummaryM
   const cardinals = computeCardinalElements(request);
   const vergence = finiteOnly ? paraxialObjectVergence(state) : 0;
   const last = state.surfaces.at(-1);
-  const focusDistanceM = finiteOnly
-    ? vergence > 0
-      ? finiteOrNull((1 / vergence + state.totalTrack) / 1000)
-      : null
-    : finiteOrNull(focusLabelDistanceM(state.focusT, L, state.zoomT));
+  const focusDistanceM = finiteOrNull(focusLabelDistanceM(state.focusT, L, state.zoomT));
   // At conjugacy, the unit-height parallel basis ray gives the transverse magnification at the image plane.
   const paraxialMagnification =
     finiteOnly && vergence > 0 && last

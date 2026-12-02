@@ -4,13 +4,14 @@ import {
   analysisRequestForLens,
   buildSimplePositiveElementLens,
   buildVariableStopGapLens,
+  finiteFocusLensFile,
   registerRuntimeFixture,
 } from "./testLensFixtures.js";
 import { createAnalysisRequest } from "../../../src/optics/analysis/request.js";
 import { describe, expect, it } from "vitest";
 import ReferenceNewtonianSideFocusRaw from "../../../src/lens-data/reference/ReferenceNewtonianSideFocus.data.js";
 import { computeOpticalSummary } from "../../../src/optics/analysis/summary/summary.js";
-import { focusLabelDistanceM } from "../../../src/optics/first-order/format.js";
+import { focusLabelDistanceM, formatDist } from "../../../src/optics/first-order/format.js";
 import { prepareRuntimeState } from "../../../src/optics/state/runtimeAdapters.js";
 import { computeAnalysisFieldGeometryAtState } from "../../../src/optics/state/fieldAdapters.js";
 import { eflAtFocus } from "../../../src/optics/first-order/focusBreathing.js";
@@ -36,11 +37,20 @@ describe("computeOpticalSummary", () => {
       }),
     );
     expect(summary.focusDistanceM).toBeCloseTo(1.003614, 6);
+    expect(summary.focusDistanceM).toBe(focusLabelDistanceM(0, L));
     expect(summary.paraxialMagnification).toBeCloseTo(-0.054159, 6);
     expect(summary.farEndEFLMm).toBeCloseTo(48.915729, 6);
     expect(summary.infinityEFLMm).toBeNull();
     expect(summary.paraxialWorkingFNumber!).toBeGreaterThan(summary.imageSpaceFNumber!);
     expect(summary.workingFNumber).toEqual({ status: "traced", value: expect.closeTo(21.663, 3), indexLine: "d" });
+  });
+
+  it("reports the slider distance between finite focus endpoints", () => {
+    const L = build(finiteFocusLensFile());
+    const summary = computeOpticalSummary(analysisRequestForLens(L, 0.5, 0));
+
+    expect(formatDist(0.5, L)).toBe("40 cm");
+    expect(summary.focusDistanceM).toBe(focusLabelDistanceM(0.5, L));
   });
 
   it("summarizes current refractive lens state from prepared optics data", () => {

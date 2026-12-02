@@ -702,7 +702,7 @@ the image plane is conjugate to (`paraxialObjectVergence`), infinite at infinity
 vignetted, unaimed or untraceable reports that state; the MTF header names the vignetting surface. Folded paths have no
 paraxial working f/#. The aperture control's optional readout and comparison mode show the paraxial working f/#, or that
 it is unavailable and why (`paraxialWorkingFNumberForRuntimeLens`), never the marked f-number in its place.
-For finite-only lenses, Summary shows the modeled distance, paraxial magnification and working f-number, with
+For finite-only lenses, Summary shows the focus label distance, paraxial magnification and working f-number, with
 “Far-end EFL” as the row-0 reference. Breathing uses the row-0 EFL for a finite range. The fixed-focus tab reads
 “Fixed focus: no breathing to plot”.
 
@@ -1014,8 +1014,7 @@ the solved distance at the far or fixed row for finite-only lenses. `modeledFocu
 distance bilinearly between rows. The per-`CompiledLens` table is cached in `ROW_FOCUS_VERGENCE`. On an
 infinity-capable lens a row whose spacings equal its infinity row has no solved distance for labels. The label then
 falls back to `focusDistanceAt`, as it does on folded paths, for runtimes the canonical compiler did not build, and
-for finite-only rows without a real solved object. Finite-only Summary solves the distance at the current prepared
-state. Summary on infinity-capable lenses uses `focusLabelDistanceM`.
+for finite-only rows without a real solved object. Summary uses `focusLabelDistanceM` for both focus domains.
 `focusDistanceAt`, `remapFocusAcrossZoom` and `PublishedFocusStation.distanceM` use the slider convention in
 [Focus](../../src/lens-data/LENS_DATA_SPEC.md#focus-focus). `remapFocusDistance` handles the legacy infinity-to-close case.
 `marketedCloseFocusNote` names `catalog.closeFocusM.marketing` beside the label. Certified station buttons
