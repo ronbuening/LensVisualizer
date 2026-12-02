@@ -304,9 +304,9 @@ const LENS_DATA = {
     {
       label: "4",
       R: 132.9824,
-      sd: 68.4,
+      sd: 64.9,
       d: 8.8839,
-      rimCutDepthMm: 16.92,
+      rimExtensionSd: 68.4,
     },
     {
       label: "5",
