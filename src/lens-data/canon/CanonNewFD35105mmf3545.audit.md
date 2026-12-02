@@ -27,7 +27,7 @@ R22, the rear of L12, is the only asphere. In the spherical-base equation the om
 | Film distance minus paraxial back focal distance (mm) | Unspecified | −0.00003 / +0.00274 / +0.00251 |
 | Diagonal half-angle | 30.75° / unspecified / 11.85° | 32.20° / 16.56° / 11.39° to an actual image height of 21.63 mm |
 
-The printed angles correspond to the paraxial angle of the 35 mm frame corner. Distortion changes the actual angle at which the chief ray reaches that height. The model covers the full diagonal at all 65 zoom positions, with no surface overlap or rim-limited axial aperture. At 21.63 mm the corner chief ray passes every clear radius. Tracing from far outside the 26 mm front rim can give a spurious ray at the wide end. Limiting the launch-height search to ±34 mm returns the specified image height at every position.
+The printed angles correspond to the paraxial angle of the 35 mm frame corner. Distortion changes the actual angle at which the chief ray reaches that height. The model covers the full diagonal at all 65 zoom positions, with no surface overlap or rim-limited axial aperture. At 21.63 mm the corner chief ray passes every clear radius.
 
 ## Values Not Printed in the Patent
 
@@ -39,7 +39,7 @@ The printed angles correspond to the paraxial angle of the 35 mm frame corner. D
 
 ## Product Identification
 
-A match to the December 1985 Canon New FD 35–105 mm f/3.5–4.5 is probable. Seven of the eight patent examples have the production count of 14 elements in 11 groups and the asphere on L12. Canon's drawing shows the three cemented pairs and marks L12 as moulded aspherical glass. The almost flat interface in the fixed rear doublet narrows the choice to Examples 2 and 3, with R24 radii of about 3,214 and 1,541 mm. The five other candidates have visibly stronger curvature, with absolute radii of 92–332 mm. The drawing cannot choose between the two. Example 3 is used here. A factory prescription has not been published to settle the identification. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd246.html) · [Canon construction drawing](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/nfd246-lens-construction.gif)
+A match to the December 1985 Canon New FD 35–105 mm f/3.5–4.5 is probable. Seven of the eight patent examples have the production count of 14 elements in 11 groups, and six of them print the asphere on L12. The table of Example 5 names surface 23, although the description places the asphere on the last lens of the third group in every example. Canon's drawing shows the three cemented pairs and marks L12 as moulded aspherical glass. The almost flat interface in the fixed rear doublet narrows the choice to Examples 2 and 3, with R24 radii of about 3,214 and 1,541 mm. The five other candidates have visibly stronger curvature, with absolute radii of 92–332 mm. The drawing cannot choose between the two. Example 3 is used here. A factory prescription has not been published to settle the identification. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd246.html) · [Canon construction drawing](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/nfd246-lens-construction.gif)
 
 ## Corrections, 2026-12-02
 
