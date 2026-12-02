@@ -2,7 +2,7 @@
 
 ## Source
 
-Tomoki Kono’s _Telephoto Zoom Lens_ (望遠ズームレンズ) was filed by Sigma Corporation on 27 August 2002 as 特願2002-246036 and published on 18 March 2004 as JP 2004-085846 A. Numerical Example 2 (数値実施例2) gives the prescription and both focus states on pp. 7–8. Figure 8 shows the wide-end section. Paragraph 0013 defines the surface radius, axial spacing, d-line index and Abbe number. Lengths are in millimetres. [Japanese publication](https://patents.google.com/patent/JP2004085846A/ja)
+Tomoki Kono’s _Telephoto Zoom Lens_ (望遠ズームレンズ) was filed by Sigma Corporation on 27 August 2002 as 特願2002-246036 and published on 18 March 2004 as JP 2004-085846 A. Numerical Example 2 (数値実施例2) gives the prescription and the infinity and 7 m spacings at three focal lengths on pp. 7–8. Figure 8 shows the wide-end section. Paragraph 0013 defines the surface radius, axial spacing, d-line index and Abbe number. Lengths are in millimetres. [Japanese publication](https://patents.google.com/patent/JP2004085846A/ja)
 
 ## Transcription Check
 
@@ -21,7 +21,7 @@ Paragraphs 0021 and 0022 give d10, d14, d19, d22 and back focus at 302.21, 500.7
 | Near object-to-image distance (mm)                                   | 7000 / 7000 / 7000       | 6999.523 / 6999.360 / 6999.715         |
 | Image offset for an object 7000 mm from the printed image plane (mm) | —                        | −0.00107 / −0.00392 / −0.00419         |
 
-The signed offsets are paraxial image minus printed image position. Measuring 7 m from r1 instead gives offsets of −1.20, −3.25 and −7.58 mm. All three printed states therefore support the object-to-image reference. The open working f-numbers from the real marginal rays at 7 m are 5.91, 5.91 and 5.91.
+The differences are the paraxial image position minus the printed image position. Measuring 7 m from r1 instead gives offsets of −1.20, −3.25 and −7.58 mm. All three printed states therefore support the object-to-image reference. The open working f-numbers from the real marginal rays at 7 m are 5.91, 5.91 and 5.91.
 
 The outer glass vertices span 527.327 mm within 0.0001 mm across the three printed zoom positions. Their printed front-vertex-to-image distances are 582.2269, 582.1168 and 582.0670 mm. At infinity, the rounded spacings reproduce paraxial focus to within 0.00335 mm at the zoom positions and between them. At 7 m the corresponding largest sampled difference is 0.00457 mm. Focal length at infinity increases monotonically across the range.
 
@@ -31,7 +31,7 @@ The outer glass vertices span 527.327 mm within 0.0001 mm across the three print
 - **Clearance at r17 and r18.** The facing spherical profiles meet at a radius of 19.92 mm. The full-aperture axial beam needs up to 19.52 mm. Both curves end at 19.6 mm, leaving 0.1493 mm of axial clearance in the 4.5654 mm air gap. Flat lands extend the drawn rims to 22.2 and 20.9 mm. The combined sag occupies 0.967292 of the gap, so 0.9673 is the smallest four-decimal allowance that admits the profiles.
 - **Iris.** The radius at the printed r27 plane is calculated for f/5.87. The three open radii at the printed stations are 16.135, 16.121 and 16.116 mm.
 - **Zoom.** Positions 0, 32 and 64 reproduce the printed columns. At the 62 calculated positions, d10 stays fixed at infinity. A shape-preserving interpolation advances d14 between printed rows. The choice of d19 places the paraxial image on the smoothly varying back-focus curve, and d22 follows from the constant sum of the three zoom gaps. The rounded sums lie between 97.4679 and 97.4681 mm. The image gaps retain the printed 0.16 mm back-focus drift. The closest approach of G3 to G4 occurs near 385 mm, where d22 is about 1.01 mm.
-- **Focus.** The two focus positions at each zoom are infinity and 7 m. G1C travels 29.2011 mm toward the object. Only the three printed zoom positions give the near spacings directly. At the other 62 zooms, subtracting this travel from d10 and adding it to d14 gives the near state. The two endpoints do not determine the focus-distance scale between them. For example, halfway to close focus the object-to-image distance is about 13.74 m. Setting the object exactly 14 m from the image gives 0.88 mm of telephoto defocus there.
+- **Focus.** Of the eight focus positions at each zoom, only infinity and 7 m are printed, at 302.21, 500.70 and 775.24 mm. Both sets of spacings are calculated at the other 62 zoom positions. G1C travels 29.2011 mm toward the object, shortening d10 and lengthening d14 equally. The six intermediate positions follow this straight-line motion. Each position on the focus scale is 7 m divided by the paraxial object-to-image distance at 775.24 mm. With the same scale across all 65 zoom positions, the largest paraxial image difference is 0.01828 mm at 775.24 mm.
 - **Glass.** The catalog rows in the analysis supply dispersion curves. All match the printed d-line index within 0.000001 using catalog nd, and the largest Abbe-number difference is +0.074 for CDGM H-FK71. The ELD designation for L1 and L3 is inferred from their positions in Sigma’s colour-coded section. [Sigma drawing](https://www.sigma-global.com/lenses/300_800_56_specification_01.jpg)
 
 ## Product Identification
