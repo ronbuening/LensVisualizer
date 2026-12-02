@@ -38,7 +38,7 @@ nd = 1.45650, νd = 90.2. CDGM H-FK71 equivalent. Isolated f = +408.28 mm. This 
 
 ### L2 — Negative meniscus
 
-nd = 1.77250, νd = 49.6. Ohara S-LAH66 equivalent. Isolated f = −365.35 mm. The rear face is more strongly curved than the front. L2 supplies opposing power and higher dispersion between the two positive ELD lenses in G1A.
+nd = 1.77250, νd = 49.6. Hoya TAF1 equivalent. Isolated f = −365.35 mm. The rear face is more strongly curved than the front. L2 supplies opposing power and higher dispersion between the two positive ELD lenses in G1A.
 
 ### L3 — Plano-convex positive
 
@@ -46,7 +46,7 @@ nd = 1.45650, νd = 90.2. CDGM H-FK71 equivalent. Isolated f = +291.66 mm. The s
 
 ### L4 — Biconcave negative
 
-nd = 1.77250, νd = 49.6. Ohara S-LAH66 equivalent. Isolated f = −128.51 mm. Its equal and opposite radii supply most of the negative power of the fixed subgroup G1B.
+nd = 1.77250, νd = 49.6. Hoya TAF1 equivalent. Isolated f = −128.51 mm. Its equal and opposite radii supply most of the negative power of the fixed subgroup G1B.
 
 ### L5 — Biconvex positive
 
@@ -69,7 +69,7 @@ The more dispersive positive member shares r16 with the less dispersive negative
 
 ### L10 — Biconcave negative
 
-nd = 1.77250, νd = 49.6. Ohara S-LAH66 equivalent. Isolated f = −89.83 mm. L10 strengthens the negative variator. Its concave front face opposes the rear face of L9 across only 4.5654 mm of air, which limits the clear radius of both faces.
+nd = 1.77250, νd = 49.6. Hoya TAF1 equivalent. Isolated f = −89.83 mm. L10 strengthens the negative variator. Its concave front face opposes the rear face of L9 across only 4.5654 mm of air, which limits the clear radius of both faces.
 
 ### L11 and L12 — Cemented G3 doublet
 

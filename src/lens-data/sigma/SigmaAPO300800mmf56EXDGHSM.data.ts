@@ -45,7 +45,6 @@ const LENS_DATA = {
       "DESIGN f = 302.21–775.24 mm",
       "DESIGN F/5.87",
     ],
-    acceptsTeleconverters: true,
   },
   source: {
     patentNumber: "JP 2004-085846 A",
@@ -56,7 +55,6 @@ const LENS_DATA = {
     patentYear: 2004,
     authors: ["Tomoki Kono"],
     assignees: ["Sigma Corporation"],
-    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -82,7 +80,7 @@ const LENS_DATA = {
       vd: 49.6,
       role: "Separates the two positive ELD lenses and supplies their opposing power in G1A.",
       indexReference: "d",
-      glass: "S-LAH66 (OHARA)",
+      glass: "TAF1 (HOYA)",
       focalLengthMm: -365.35,
     },
     {
@@ -108,7 +106,7 @@ const LENS_DATA = {
       vd: 49.6,
       role: "Supplies the negative power of G1B ahead of its positive singlet.",
       indexReference: "d",
-      glass: "S-LAH66 (OHARA)",
+      glass: "TAF1 (HOYA)",
       focalLengthMm: -128.51,
     },
     {
@@ -182,7 +180,7 @@ const LENS_DATA = {
       vd: 49.6,
       role: "Adds negative power behind the doublet and moves with it during zooming.",
       indexReference: "d",
-      glass: "S-LAH66 (OHARA)",
+      glass: "TAF1 (HOYA)",
       focalLengthMm: -89.83,
     },
     {
