@@ -56,8 +56,16 @@ At infinity the model gives 51.57 mm effective focal length, f/1.85, 37.93 mm pa
 - The lands lie outside the clear apertures and block no ray that passed before. Corner illumination at full aperture and infinity is 36.0% before and after. The f/1.85 aperture, the 29.0° limiting half-field and the corner chief ray at the closest focus are unchanged.
 - Canon’s dimensioned section on p. V-1 of the service manual ends the same two faces near 10.4 and 9.9 mm, with bevelled glass outside them. It draws L2 and L3 to about 12.8 mm and L4, L5 and L6 to 11.9 mm. Where the two drawings differ, the heights follow the patent figure.
 
+2026-12-02 diagram review:
+
+- The six glass labels now add “production supplier unspecified” after “OHARA catalog equivalent”. All six retain the same dispersion curves. Only L5 exceeds an index of 1.78. The three front menisci, the rear L4/L5 doublet sharing R8, and the rear singlet agree with Figure 1 and both Canon sections. The front and rear group captions follow the patent’s division at the iris.
+- The 35.22 mm vertex span sets the scale of Figure 1. At about 8.6 mm from the local axis, R6 and R7 each show about 2.5–2.6 mm of sag, consistent with their printed radii. Their clear edges read about 10.1 and 9.8 mm, with a flat land outside each. Retaining R6 at 10.0 mm with a land to 11.5 mm and R7 at 9.9 mm with a land to 11.4 mm costs 0.0 percentage points of transmitted light at every sampled field across all seven focus positions. Removing either land separately gives the same result. With or without the lands, 36.0% of the corner pupil transmits at infinity and 48.3% for a subject at 0.4526 m.
+- The front group, rear group and iris travel together toward the subject by 7.62 mm. The film stays fixed. The focus control reads infinity, 91 cm at mid-travel of the control, and 45 cm at the close end. Only infinity is tabulated in the patent.
+- In Figure 2, the marginal d and g rays focus about 0.02 and 0.16 mm behind paraxial d focus, to roughly 0.01–0.02 mm reading precision. The model gives 0.049 and 0.212 mm at the f/1.85 pupil edge. At the printed 22.75° field the model gives meridional and sagittal focus shifts of −0.08 and +0.09 mm, against about −0.05 and +0.11 mm in the figure. Barrel distortion is 1.71% against about 1.8% drawn.
+
 ## Remaining Questions
 
 - The reason for the 38.81 mm back focus printed below Example 1 remains unknown.
 - The exact axial iris position, factory clear apertures and production glass grades remain undocumented.
+- The origin of the marginal focus differences in Figure 2, largest at the g line, is unresolved. The patent gives one refractive index and one Abbe number for each glass.
 - Canon gives 7.62 mm of travel between infinity and 0.45 m. The lens extension at each intermediate distance mark is undocumented.

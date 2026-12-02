@@ -54,6 +54,8 @@ A 0.15 mm air gap separates L6 from the doublet. This last singlet provides most
 
 The patent constrains the index and dispersion of the three positive singlets, L1, L2 and L6, to reduce cost and sensitivity to surface errors. It separately requires an index above 1.75 in L5 so that L6 can supply its share of the rear power with gentler curvatures. The six Ohara equivalents match the printed d-line indices and Abbe numbers within 0.000005 and 0.05, respectively. Their catalog curves supply dispersion at other wavelengths. Neither the patent nor the service manual identifies the production glass grades.
 
+Figure 2 plots spherical aberration at the d and g lines. Measured from paraxial d focus, the model gives +0.019 mm for paraxial g focus. The two traces merge within the line thickness near the base of the printed graph. At the edge of the f/1.85 entrance pupil, the model gives +0.049 mm at d and +0.212 mm at g. The printed curves end at about +0.02 and +0.16 mm, respectively. The difference is largest in violet. The patent gives no individual g-line glass indices that would identify its cause.
+
 ## Focus Mechanism
 
 The patent gives the lens at infinity and recommends moving all six elements and the diaphragm together. Canon’s service manual, p. V-2, lists an AFD autofocus drive and a mechanically clutched manual focusing ring. From infinity to the 0.45 m mark, the double helicoid turns 152.4° and moves the optics 7.62 mm toward the subject.
