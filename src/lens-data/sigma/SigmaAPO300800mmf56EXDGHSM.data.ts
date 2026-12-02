@@ -2,7 +2,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * JP 2004-085846 A, Numerical Example 2, pp. 7–8 and Fig. 8. Lengths are in mm.
- * Glass labels match the patent’s d-line indices and Abbe numbers. The r27 iris radius is calculated for f/5.87.
+ * Glass labels are catalog equivalents for the patent’s d-line indices and Abbe numbers.
+ * The r27 iris radius is calculated for f/5.87.
  * Omitting the glassless flare stop at r28 gives 70.4470 mm from the iris to r29. The filter at r31–r32
  * uses the printed air gaps. Sigma’s construction drawing places it roughly 37 mm farther forward.
  * Rims follow Fig. 8. At r11–r14 they just clear the 7 m axial ray. At r17 and r18 the curves end at 19.6 mm
