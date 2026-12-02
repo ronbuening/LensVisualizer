@@ -1,19 +1,16 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * JP 2004-085846 A, Numerical Example 2, pp. 7–8 and Fig. 8. The table gives millimetres,
- * d-line indices, the iris plane at r27 and the rear drop-in filter at r31–r32.
- * Semi-diameters follow Fig. 8, with r11–r14 enlarged just enough for the 7 m axial ray.
- * At r17 and r18 the curves end at 19.6 mm and flat lands complete the drawn rims.
- * The iris radius is calculated for f/5.87.
- * Three zoom positions give spacings at infinity and 7 m. At the 62 calculated positions,
- * d10 stays fixed at infinity, d14 and d19 vary between the printed rows, and d22
- * follows from their constant sum of 97.468 mm within rounding. The calculated image
- * gaps follow paraxial focus and the 0.16 mm drift of the printed back focus.
- * At 7 m, G1C moves 29.2011 mm toward the object at every focal length. The near
- * spacings between the three printed positions are calculated from that travel.
- * Six intermediate focus positions follow the same straight-line motion at all 65 zoom
- * positions. Their distance scale comes from paraxial object-to-image distances at 775.24 mm.
+ * JP 2004-085846 A, Numerical Example 2, pp. 7–8 and Fig. 8. Lengths are in mm.
+ * Glass labels match the patent’s d-line indices and Abbe numbers. The r27 iris radius is calculated for f/5.87.
+ * Omitting the glassless flare stop at r28 gives 70.4470 mm from the iris to r29. The filter at r31–r32
+ * uses the printed air gaps. Sigma’s construction drawing places it roughly 37 mm farther forward.
+ * Rims follow Fig. 8. At r11–r14 they just clear the 7 m axial ray. At r17 and r18 the curves end at 19.6 mm
+ * and flat lands extend to the drawn rims. The patent gives infinity and 7 m spacings at three zoom positions.
+ * At the other 62, d10 stays fixed at infinity, d14 and d19 vary, and d22 completes their 97.468 mm sum
+ * within rounding. Calculated image gaps follow paraxial focus and the 0.16 mm drift in printed back focus.
+ * All 65 zoom positions use the same 29.2011 mm objectward travel of G1C for the 7 m spacings.
+ * Six intermediate focus positions follow that straight line, with paraxial object-to-image distances at 775.24 mm.
  */
 const LENS_DATA = {
   schema: 2,
@@ -128,7 +125,7 @@ const LENS_DATA = {
       type: "Negative Meniscus",
       nd: 1.58144,
       vd: 40.9,
-      role: "Front meniscus of the moving focus pair G1C.",
+      role: "Diverges the beam ahead of L7 as both lenses move together to focus.",
       indexReference: "d",
       glass: "E-FL5 (HOYA)",
       focalLengthMm: -453.52,
@@ -263,7 +260,7 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.7859,
       vd: 43.9,
-      role: "Negative singlet immediately ahead of the final positive lens.",
+      role: "Diverges the beam between the rear filter and the final positive lens.",
       indexReference: "d",
       glass: "NBFD11 (HOYA)",
       focalLengthMm: -43.17,
@@ -779,28 +776,28 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 7,
     description:
-      "G1C moves 29.2011 mm toward the object from infinity to 7 m. The patent gives the infinity and 7 m spacings at three focal lengths. The other 62 zoom positions use calculated spacings. Six intermediate focus positions follow the same straight-line travel at every focal length.",
+      "The two lenses of G1C move 29.2011 mm toward the object from infinity to 7 m. The patent gives both sets of spacings at three focal lengths. Both are calculated at the other 62 zoom positions. Six intermediate focus positions follow the same straight-line travel at every focal length. Sigma lists a 6 m minimum for the production lens.",
     conjugates: [
       {
         zoomStation: 0,
         keyframe: 7,
         objectDistanceMm: 7000,
         distanceReference: "image-plane",
-        source: "JP 2004-085846 A, ¶0022. The printed 7000 mm spacing focuses an object 7 m from the image plane.",
+        source: "JP 2004-085846 A, ¶0022, 302.21 mm column. The printed 7 m distance agrees with focus measured from the image plane.",
       },
       {
         zoomStation: 32,
         keyframe: 7,
         objectDistanceMm: 7000,
         distanceReference: "image-plane",
-        source: "JP 2004-085846 A, ¶0022. The printed 7000 mm spacing focuses an object 7 m from the image plane.",
+        source: "JP 2004-085846 A, ¶0022, 500.70 mm column. The printed 7 m distance agrees with focus measured from the image plane.",
       },
       {
         zoomStation: 64,
         keyframe: 7,
         objectDistanceMm: 7000,
         distanceReference: "image-plane",
-        source: "JP 2004-085846 A, ¶0022. The printed 7000 mm spacing focuses an object 7 m from the image plane.",
+        source: "JP 2004-085846 A, ¶0022, 775.24 mm column. The printed 7 m distance agrees with focus measured from the image plane.",
       },
     ],
     keyframes: [0, 0.1761650523, 0.3394559025, 0.4898989889, 0.6303087786, 0.7625179072, 0.8878195963, 1],
