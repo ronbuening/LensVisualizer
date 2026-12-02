@@ -12,9 +12,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * edge. The land lies just outside the 6.85 mm reach of the f/2.8 beams. Figure 1 omits the iris.
  * The Konica II manual shows it about 2.74 mm behind R5. The model uses 2.76 mm
  * and calculates the iris radius from f/2.8. The patent gives no back focus.
- * At infinity the film lies at paraxial focus, 40.126 mm behind R8. The whole mount
- * moves forward to focus. At the manual's 3.3 ft mark, the calculated rear gap is
- * 42.895 mm, assuming the marked distance runs from subject to film.
+ * At infinity the film lies at paraxial focus, 40.1258 mm behind R8. The rear gaps
+ * at all three focus positions are calculated assuming distances run from subject to
+ * film. At the manual's 3.3 ft mark the lens and iris have moved forward together
+ * by 2.77 mm, increasing the rear gap to 42.8946 mm.
  */
 const LENS_DATA = {
   schema: 2,
@@ -120,10 +121,11 @@ const LENS_DATA = {
   ],
   focus: {
     closeFocusM: 1.00584,
+    keyframes: [0, 0.524, 1],
     description:
-      "The lever moves the whole lens toward the subject. Taking the 3.3 ft mark as the distance from subject to film gives 2.77 mm of forward travel from infinity. Intermediate distance readings are approximate.",
+      "The lever moves the whole lens and diaphragm toward the subject. The three focus positions are calculated from subject-to-film distances. On that basis, the manual's 3.3 ft mark gives 2.77 mm of forward travel from infinity.",
   },
-  gaps: { "8": { label: "BF", values: [[40.1258, 42.8946]] } },
+  gaps: { "8": { label: "BF", values: [[40.1258, 41.5006, 42.8946]] } },
   aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
   doublets: [
     { text: "C1", fromSurface: "1", toSurface: "3" },

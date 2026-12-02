@@ -48,7 +48,7 @@ At the stated focal length, R1/F = 0.3992 and R5/F = 0.3568 exceed the lower bou
 
 The focusing lever moves the whole lens mount, including the diaphragm, between stops at infinity and 3.3 ft (about 1.0 m). Pulling up the catch on the lever lets it pass the infinity stop and return the mount into the camera body. The patent gives only the infinity prescription and omits the back focus. The paraxial image lies 40.126 mm behind R8. Treating the 3.3 ft mark as a subject-to-film distance gives a calculated forward travel of 2.769 mm, a rear gap of 42.895 mm and a magnification of −0.0554×. The manual does not specify the distance scale's reference point. [Konica II manual, p. 7](https://www.cameramanuals.org/konica/konica_ii.pdf#page=7)
 
-Halfway through the travel, the lens has moved 1.3844 mm. At that extension the paraxial subject-to-film distance is 1.91 m. The interpolated distance readout shows 2.01 m.
+The three calculated focus positions keep the paraxial image of a subject at the indicated distance within 0.02 mm of the film across the focus scale. Halfway along the scale, the readout shows 2.01 m. The rear gap there is 41.4376 mm, which brings a subject 2.0068 m from the film into focus.
 
 Figure 1 of the patent omits the diaphragm. In the manual's section the iris marks lie about 2.74 mm behind R5. The model places the iris 2.76 mm behind R5 and 1.28 mm in front of R6, giving a calculated iris radius of 6.987 mm at f/2.8. The manual's depth-of-field table lists full stops from f/2.8 through f/22. [Konica II optical section, p. 4](https://www.cameramanuals.org/konica/konica_ii.pdf#page=4) · [Depth-of-field table, p. 15](https://www.cameramanuals.org/konica/konica_ii.pdf#page=15)
 
