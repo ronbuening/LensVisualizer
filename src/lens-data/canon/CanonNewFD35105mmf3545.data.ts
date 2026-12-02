@@ -2,7 +2,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * JP S61-212814 A, Example 3, p. 7 gives radii and spacings in mm, glass indices and Abbe
- * numbers, and three asphere coefficients for R22. Clear radii are estimated from Figure 3.
+ * numbers, and three asphere coefficients for R22. Clear radii are estimated from Figure 3,
+ * which the scan reproduces at about 0.60 times life size along the axis. The curves of R7
+ * and R8 end where the two faces approach one another, and flat lands continue to the drawn
+ * rims of L4 and L5. A narrow land behind R20 keeps the rim of L11 level with L12.
  * The table omits the iris. Figure 3 places it just ahead of R14, moving with the third group.
  * The model uses 1.00 mm, the diaphragm-to-glass spacing in Canon's US 4,666,257, Example 4.
  * The only printed aperture range is 1:3.5–4.5. Iris radius increases linearly with focal
@@ -218,25 +221,25 @@ const LENS_DATA = {
     { label: "2", R: 61.805, sd: 25.0, medium: 2, d: 7.94 },
     { label: "3", R: -130.469, sd: 24.3, d: 0.12 },
     { label: "4", R: 35.075, sd: 20.0, medium: 3, d: 4.41 },
-    { label: "5", R: 74.304, sd: 19.5 },
+    { label: "5", R: 74.304, sd: 20.0 },
     { label: "6", R: 326.809, sd: 13.5, medium: 4, d: 1.2 },
-    { label: "7", R: 16.902, sd: 10.0, d: 5.1 },
-    { label: "8", R: -40.042, sd: 10.0, medium: 5, d: 1.15 },
+    { label: "7", R: 16.902, sd: 10.0, rimExtensionSd: 13.5, d: 5.1 },
+    { label: "8", R: -40.042, sd: 10.0, rimExtensionSd: 12.2, medium: 5, d: 1.15 },
     { label: "9", R: 90.902, sd: 12.2, d: 0.23 },
-    { label: "10", R: 34, sd: 12.0, medium: 6, d: 4.5 },
+    { label: "10", R: 34, sd: 11.3, medium: 6, d: 4.5 },
     { label: "11", R: -33.322, sd: 10.0, d: 0.79 },
-    { label: "12", R: -23.814, sd: 10.0, medium: 7, d: 1.15 },
+    { label: "12", R: -23.814, sd: 12.0, medium: 7, d: 1.15 },
     { label: "13", R: -92.85, sd: 12.0 },
     { label: "STO", R: "flat", d: 1.0 },
     { label: "14", R: 52.445, sd: 11.85, medium: 8, d: 2.56 },
-    { label: "15", R: -160.382, sd: 11.85, d: 0.10 },
-    { label: "16", R: 35.707, sd: 12.0, medium: 9, d: 3.04 },
-    { label: "17", R: 278.125, sd: 12.0, d: 0.1 },
-    { label: "18", R: 21.765, sd: 11.0, medium: 10, d: 7.27 },
-    { label: "19", R: -80.479, sd: 11.0, medium: 11, d: 3.21 },
-    { label: "20", R: 16.054, sd: 9.0, d: 2.86 },
-    { label: "21", R: 53.46, sd: 9.7, medium: 12, d: 3.19 },
-    { label: "22A", R: -39.554, sd: 9.7, asphere: { K: 0, A4: 5.57e-6, A6: -4.23e-8, A8: 4.35e-10 } },
+    { label: "15", R: -160.382, sd: 11.85, d: 0.1 },
+    { label: "16", R: 35.707, sd: 11.5, medium: 9, d: 3.04 },
+    { label: "17", R: 278.125, sd: 11.5, d: 0.1 },
+    { label: "18", R: 21.765, sd: 10.5, medium: 10, d: 7.27 },
+    { label: "19", R: -80.479, sd: 10.5, medium: 11, d: 3.21 },
+    { label: "20", R: 16.054, sd: 9.0, rimExtensionSd: 9.5, d: 2.86 },
+    { label: "21", R: 53.46, sd: 9.4, medium: 12, d: 3.19 },
+    { label: "22A", R: -39.554, sd: 9.4, asphere: { K: 0, A4: 5.57e-6, A6: -4.23e-8, A8: 4.35e-10 } },
     { label: "23", R: -21.113, sd: 11.8, medium: 13, d: 1.11 },
     { label: "24", R: 1540.591, sd: 12.0, medium: 14, d: 5.14 },
     { label: "25", R: -20.324, sd: 12.5, d: 39.9915 },
@@ -491,7 +494,7 @@ const LENS_DATA = {
         [14.8157, 14.8157],
         [15.1787, 15.1787],
         [15.5436, 15.5436],
-        [15.910, 15.910],
+        [15.91, 15.91],
         [16.1055, 16.1055],
         [16.3013, 16.3013],
         [16.4973, 16.4973],

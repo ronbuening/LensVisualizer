@@ -2,7 +2,7 @@
 
 ## Patent Reference and Design Identification
 
-**Patent:** JP S61-212814 A, *Zoom Lens* (ズームレンズ)\
+**Patent:** JP S61-212814 A, _Zoom Lens_ (ズームレンズ)\
 **Filed:** 15 March 1985, Japanese application Shōwa 60-53062\
 **Published:** 20 September 1986\
 **Inventors:** Tsunefumi Tanaka and Sadatoshi Takahashi\
@@ -19,18 +19,18 @@ The 1985 lens has five diaphragm blades, stops down to f/22 and takes 58 mm filt
 
 Figure 3 labels the four mechanical groups L1–L4. Here G1–G4 denote those groups, and L1–L14 denote individual glass elements. From object to image the group focal lengths are +67.29, −18.85, +27.35 and −448.20 mm. The positive first and third groups move together toward the object as the focal length increases. The negative second group moves independently to compensate for the shift of the image. The weak negative rear doublet and the film stay fixed. The three cemented interfaces are R2 in the front group, R19 in the third group and R24 in the rear group.
 
-| Quantity | Wide | Middle | Tele |
-| --- | ---: | ---: | ---: |
-| Printed focal length (mm) | 36.35 | 70.2 | 103.29 |
-| Calculated effective focal length (mm) | 36.343 | 70.228 | 103.267 |
-| Printed D5, first to second group (mm) | 1.472 | 12.945 | 19.052 |
-| Printed D13, second to third group (mm) | 20.026 | 8.553 | 2.446 |
-| Printed D22, third to fourth group (mm) | 5.792 | 15.910 | 21.852 |
-| Model at full aperture | f/3.5 | f/4.14 | f/4.5 |
+| Quantity                                |   Wide | Middle |    Tele |
+| --------------------------------------- | -----: | -----: | ------: |
+| Printed focal length (mm)               |  36.35 |   70.2 |  103.29 |
+| Calculated effective focal length (mm)  | 36.343 | 70.228 | 103.267 |
+| Printed D5, first to second group (mm)  |  1.472 | 12.945 |  19.052 |
+| Printed D13, second to third group (mm) | 20.026 |  8.553 |   2.446 |
+| Printed D22, third to fourth group (mm) |  5.792 | 15.910 |  21.852 |
+| Model at full aperture                  |  f/3.5 | f/4.14 |   f/4.5 |
 
 Of the 65 zoom positions, three are printed and 62 are calculated. Between each pair of printed rows, D5 advances in equal steps and D5 + D13 stays at 21.498 mm. D22 is calculated for paraxial focus on the fixed film plane, allowing for the small back-focus differences of the printed rows. The film lies 39.9915 mm behind R25, the wide-end back focus. The largest calculated offset from the film at or between the zoom positions is 0.0030 mm.
 
-The clear radii are estimates from Figure 3. At R7/R8 and R11/R12 the model uses 10.0 mm to keep the curved faces clear of one another. Figure 3 places the iris just ahead of R14, moving with the third group. The Japanese table omits its position. Example 4 of Canon's related US 4,666,257 prints a diaphragm-to-glass spacing of 1.00 mm, the value used here. The Japanese table gives only the aperture range 1:3.5–4.5. Holding the wide-end iris radius at 9.286 mm gives f/3.50, f/4.16 and f/4.54. Increasing the radius linearly with focal length to 9.372 mm at telephoto gives the printed endpoints. All intermediate f-numbers, including f/4.14 at 70.2 mm, are calculated. [US 4,666,257, Example 4](https://patents.google.com/patent/US4666257A/en)
+The clear radii are estimates from Figure 3, compared with Canon's drawing. The curved faces R7 and R8 end at 10.0 mm, just short of the height at which they would meet, and flat lands carry L4 and L5 out to their drawn rims at 13.5 and 12.2 mm. R11 ends at 10.0 mm, inside the 10.8 mm height at which it would touch R12, while the front of L7 continues past the rim of L6 to 12.0 mm. R20 ends at 9.0 mm, with a narrow land to 9.5 mm. Figure 3 places the iris just ahead of R14, moving with the third group. The Japanese table omits its position. Example 4 of Canon's related US 4,666,257 prints a diaphragm-to-glass spacing of 1.00 mm, the value used here. The Japanese table gives only the aperture range 1:3.5–4.5. Holding the wide-end iris radius at 9.286 mm gives f/3.50, f/4.16 and f/4.54. Increasing the radius linearly with focal length to 9.372 mm at telephoto gives the printed endpoints. All intermediate f-numbers, including f/4.14 at 70.2 mm, are calculated. [US 4,666,257, Example 4](https://patents.google.com/patent/US4666257A/en)
 
 ## Element-by-Element Analysis
 
@@ -86,11 +86,11 @@ nd = 1.59551, νd = 39.2, Hoya E-F8, f = +38.67 mm. L12 returns positive power b
 ## Glass Identification
 
 | Mechanical group | Catalog equivalents in element order |
-| --- | --- |
-| G1, L1–L3 | FD60, BACD14, BACD14 |
-| G2, L4–L7 | S-LAH65, TAFD5F, FD60, S-LAH65 |
-| G3, L8–L12 | S-LAL7, S-LAL10, E-FEL2, PBH53, E-F8 |
-| G4, L13–L14 | S-LAH65, S-BAM12 |
+| ---------------- | ------------------------------------ |
+| G1, L1–L3        | FD60, BACD14, BACD14                 |
+| G2, L4–L7        | S-LAH65, TAFD5F, FD60, S-LAH65       |
+| G3, L8–L12       | S-LAL7, S-LAL10, E-FEL2, PBH53, E-F8 |
+| G4, L13–L14      | S-LAH65, S-BAM12                     |
 
 In the front doublet the high-dispersion member is the negative meniscus L1. In the other strong dispersion pairing, L10–L11, the negative member follows the positive lens. The catalog equivalents reproduce every printed index within 0.000005 and every Abbe number within 0.06. The patent gives no supplier, melt or measured partial dispersion.
 
@@ -108,11 +108,11 @@ At the wide end, the infinity trace gives about −5.2% corner distortion and +0
 
 Figure 3 draws the first-to-second-group gap at roughly 4.25 mm, while the wide table gives 1.472 mm. Example 2 shows the same offset. These observations favour a finite-distance plot over a misprint in D5, but the patent leaves the object distance unstated.
 
-Telephoto distortion at infinity agrees with Figure 11(B) through 70% of the field, where the trace gives +1.90% and the plot shows +1.87%. At the corner the values diverge to +4.2% and +3.6%. Full-aperture longitudinal spherical aberration also differs, at +0.36 mm calculated and about −0.10 mm plotted. The examined publication, JP H06-72977 B, reprints the same radii, spacings, glass values, asphere coefficients and zoom spacings for Example 3. Its drawings and aberration plots have not been compared.
+Telephoto distortion at infinity agrees with Figure 11(B) through 70% of the field, where the trace gives +1.90% and the plot shows +1.87%. At the corner the values diverge to +4.2% and +3.6%. Full-aperture longitudinal spherical aberration also differs, at +0.36 mm calculated and about −0.10 mm plotted. The examined publication, JP H06-72977 B, reprints the same radii, spacings, glass values, asphere coefficients and zoom spacings for Example 3. It also reprints Figure 3 at a smaller scale. Its aberration plots have not been compared.
 
 ## Sources
 
-- Japan Patent Office, *Zoom Lens*, JP S61-212814 A, p. 5 (asphere equation), p. 7 (Example 3), Figures 3 and 11 (section and aberrations). JP H06-72977 B, pp. 5–6 (examined table). [Application publication record](https://patents.google.com/patent/JPS61212814A/en) · [Examined publication record](https://patents.google.com/patent/JPH0672977B2/en)
+- Japan Patent Office, _Zoom Lens_, JP S61-212814 A, p. 5 (asphere equation), p. 7 (Example 3), Figures 3 and 11 (section and aberrations). JP H06-72977 B, pp. 5–6 (examined table). [Application publication record](https://patents.google.com/patent/JPS61212814A/en) · [Examined publication record](https://patents.google.com/patent/JPH0672977B2/en)
 - Canon Camera Museum, December 1985 product specifications and marked asphere. [New FD 35–105 mm f/3.5–4.5](https://global.canon/en/c-museum/product/nfd246.html) · [Construction drawing](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/nfd246-lens-construction.gif)
-- Canon, *Compact Zoom Lens*, US 4,666,257. Example 4 provides the diaphragm comparison. [US patent](https://patents.google.com/patent/US4666257A/en)
-- Canon, *Lens Wonderland: Canon FD Lens Guide Book*, p. 45, lens specifications, and *A-1 Instructions*, p. 75, distance scale. [Lens specifications](https://jameskbeard.com/Photography/Legacy_Canon_Manuals/Donated%20Manuals/canon_lens_wonderland.pdf#page=47) · [Distance scale](https://static1.squarespace.com/static/56a48ec2dc5cb49acfffd2de/t/596448d115d5db35061e2c49/1499744484458/Canon%2BA1%2BManual.pdf#page=68)
+- Canon, _Compact Zoom Lens_, US 4,666,257. Example 4 provides the diaphragm comparison. [US patent](https://patents.google.com/patent/US4666257A/en)
+- Canon, _Lens Wonderland: Canon FD Lens Guide Book_, p. 45, lens specifications, and _A-1 Instructions_, p. 75, distance scale. [Lens specifications](https://jameskbeard.com/Photography/Legacy_Canon_Manuals/Donated%20Manuals/canon_lens_wonderland.pdf#page=47) · [Distance scale](https://static1.squarespace.com/static/56a48ec2dc5cb49acfffd2de/t/596448d115d5db35061e2c49/1499744484458/Canon%2BA1%2BManual.pdf#page=68)
