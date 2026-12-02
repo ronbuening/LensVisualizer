@@ -16,8 +16,33 @@ import { computeAnalysisFieldGeometryAtState } from "../../../src/optics/state/f
 import { eflAtFocus } from "../../../src/optics/first-order/focusBreathing.js";
 import { imageSpaceFNumber, paraxialWorkingFNumber } from "../../../src/optics/first-order/fNumber.js";
 import { apertureAt, build, buildRearPlateLens, REAR_PLATE_FIXTURE, sharedSonnar50f15 } from "./testLensFixtures.js";
+import { createTemplate } from "../../../src/lensBuilder/draft.js";
 
 describe("computeOpticalSummary", () => {
+  it("reports the modeled fixed object distance, signed magnification, working aperture and far-end EFL at zero", () => {
+    const template = createTemplate();
+    const L = build({
+      ...template,
+      focus: { closeFocusM: 1, range: { kind: "fixed" } },
+      gaps: undefined,
+      surfaces: template.surfaces.map((surface) => (surface.label === "6" ? { ...surface, d: 43.29 } : surface)),
+    });
+    const summary = computeOpticalSummary(
+      createAnalysisRequest({
+        preparedState: prepareRuntimeState(L, 0, 0),
+        dynamicEFL: L.EFL,
+        currentEPSD: 1,
+        currentPhysStopSD: 1,
+      }),
+    );
+    expect(summary.focusDistanceM).toBeCloseTo(1.003614, 6);
+    expect(summary.paraxialMagnification).toBeCloseTo(-0.054159, 6);
+    expect(summary.farEndEFLMm).toBeCloseTo(48.915729, 6);
+    expect(summary.infinityEFLMm).toBeNull();
+    expect(summary.paraxialWorkingFNumber!).toBeGreaterThan(summary.imageSpaceFNumber!);
+    expect(summary.workingFNumber).toEqual({ status: "traced", value: expect.closeTo(21.663, 3), indexLine: "d" });
+  });
+
   it("summarizes current refractive lens state from prepared optics data", () => {
     const L = sharedSonnar50f15();
     const focusT = 0.5;

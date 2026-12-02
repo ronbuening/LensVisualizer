@@ -19,6 +19,7 @@ import {
 } from "../../state/fieldAdapters.js";
 import { MAX_FIELD_LAUNCH_DEG } from "../../field/projection.js";
 import { halfFieldAtZoom } from "../../state/stationTables.js";
+import { isFiniteOnlyFocus } from "../../state/focusDistance.js";
 import { solveScalarRoot } from "../../math/rootSolve.js";
 import { traceEngineRay } from "../../trace/rayAdapters.js";
 import type { PreparedGeometry } from "../../types.js";
@@ -76,7 +77,7 @@ const FINITE_TABLE_STEPS = 16;
  * @returns half field in degrees, before any image-format cap
  */
 export function mtfModeledHalfField(state: PreparedGeometry): number {
-  return state.focusT === 0
+  return !isFiniteOnlyFocus(state.lens) && state.focusT === 0
     ? computeFieldGeometryAtState(0, state.zoomT, runtimeView(state.lens), state.aberrationT).halfFieldDeg
     : halfFieldAtZoom(state.zoomT, runtimeView(state.lens));
 }

@@ -212,6 +212,27 @@ describe("AnalysisDrawerContent", () => {
     expect(mockVignettingTab).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["aberrations", mockAberrationsPanel],
+    ["chromatic", mockChromaticTab],
+    ["coma", mockComaTab],
+    ["distortion", mockDistortionTab],
+    ["vignetting", mockVignettingTab],
+    ["bokeh", mockBokehTab],
+  ] as const)("guards the %s tab for finite-only focus", (activeTab, tab) => {
+    render(
+      <AnalysisDrawerContent
+        {...baseProps}
+        L={{ ...baseProps.L, focusRange: { kind: "fixed" } }}
+        activeTab={activeTab}
+      />,
+    );
+    expect(
+      screen.getByText("Not available for finite-focus lenses yet: this analysis traces an object at infinity."),
+    ).toBeTruthy();
+    expect(tab).not.toHaveBeenCalled();
+  });
+
   it("guards the chromatic tab for folded optics until mirror validation is added", () => {
     render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="chromatic" />);
 

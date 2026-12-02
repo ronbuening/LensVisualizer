@@ -46,6 +46,7 @@
  * embedding in a component.
  */
 
+import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import { uniformFieldFraction } from "../sampling.js";
 import { computeAnalysisFieldGeometryAtState } from "../../state/fieldAdapters.js";
 import { launchSurfaceForFieldDeg } from "../../field/projection.js";
@@ -255,6 +256,7 @@ export function computeVignettingField(
   cellsAcross: number = vignettingCellsAcross(request),
   stateGeometry?: FieldGeometryState,
 ): VignettingFieldResult {
+  assertFiniteFocusAnalysisAvailable("vignetting", request.preparedGeometry.lens);
   // The tab's own field geometry, so a fraction names the same field alone as in the curve.
   const fields = stateGeometry ?? analysisFieldGeometry(request);
   return vignettingField(request, fieldFraction, cellsAcross, fields, exitPupilZ(request, fields));
@@ -340,6 +342,7 @@ function vignettingField(
  * @returns the curve, or the reason the state has none
  */
 export function computeVignettingCurve(request: AnalysisRequest): VignettingCurve {
+  assertFiniteFocusAnalysisAvailable("vignetting", request.preparedGeometry.lens);
   const { preparedGeometry: state, sampling } = request;
   const L = runtimeView(state.lens);
   const cellsAcross = vignettingCellsAcross(request);

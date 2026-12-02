@@ -11,6 +11,7 @@ import { runtimeView } from "../../prescription/runtimeView.js";
 import type { MtfSupport } from "../../../types/mtf.js";
 import { computeCardinalElementsFromState } from "../../first-order/cardinals.js";
 import { fopenAtZoom } from "../../state/stationTables.js";
+import { isFiniteOnlyFocus } from "../../state/focusDistance.js";
 import { LINE_NM } from "../../chromatic/spectralLines.js";
 import type { PreparedGeometry } from "../../types.js";
 import { MTF_IMAGE_PLANE_DEPTHS } from "./mtfConstants.js";
@@ -54,7 +55,7 @@ export interface MtfImagePlaneOffset {
  * @returns offset and verdict, or null when there is no infinity focus to compare
  */
 export function mtfImagePlaneOffset(state: PreparedGeometry, support: MtfSupport): MtfImagePlaneOffset | null {
-  if (support.conjugate) return null;
+  if (support.conjugate || isFiniteOnlyFocus(state.lens)) return null;
   const rearFocalZ = computeCardinalElementsFromState(state)?.points.rearFocal.z;
   const fNumber = fopenAtZoom(state.zoomT, runtimeView(state.lens));
   if (rearFocalZ === undefined || !Number.isFinite(rearFocalZ) || !(fNumber > 0)) return null;

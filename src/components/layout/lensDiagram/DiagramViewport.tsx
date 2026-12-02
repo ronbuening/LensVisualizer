@@ -6,7 +6,7 @@ import PetzvalOverlayContent from "../../diagram/PetzvalOverlayContent.js";
 import AnalysisDrawer from "../AnalysisDrawer.js";
 import AnalysisDock from "./AnalysisDock.js";
 import PanelOverlay from "../PanelOverlay.js";
-import { ANALYSIS_TABS } from "./analysisTabs.js";
+import { analysisTabsForLens } from "./analysisTabs.js";
 import { summarizeDispersionQuality } from "../../../optics/chromatic.js";
 import { lensChromaticReference } from "../../../optics/chromatic.js";
 import { elementHasAsphericSurface } from "../../display/asphericElementUtils.js";
@@ -316,6 +316,7 @@ export default function DiagramViewport({
       ) : null,
     [zoomPanActive, showGroupMovement, onGroupMovementClose, t, groupMovementContent],
   );
+  const analysisTabs = analysisTabsForLens(L);
   const stageContent = (
     <>
       {minDiagramHeight ? <div style={{ position: "absolute", inset: 0 }}>{diagram}</div> : diagram}
@@ -358,7 +359,7 @@ export default function DiagramViewport({
         onClose={closeDrawer}
         activeTab={analysisDrawerTab}
         onTabChange={onAnalysisTabChange}
-        tabs={ANALYSIS_TABS}
+        tabs={analysisTabs}
         t={t}
         showTabs={showPillControls}
         id={drawerId}
@@ -382,7 +383,7 @@ export default function DiagramViewport({
       <div style={stageStyle}>{stageContent}</div>
       {!zoomPanActive ? (
         <AnalysisDock
-          tabs={ANALYSIS_TABS}
+          tabs={analysisTabs}
           activeTab={analysisDrawerTab}
           drawerOpen={analysisDrawerOpen}
           onAnalysisTabChange={onAnalysisTabChange}

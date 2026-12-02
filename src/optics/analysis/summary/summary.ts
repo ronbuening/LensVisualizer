@@ -10,6 +10,10 @@ import { computeCardinalElements } from "./cardinals.js";
 import { computeWorkingFNumber } from "./fNumbers.js";
 import type { WorkingFNumberResult } from "./fNumbers.js";
 import { imageSpaceFNumber, paraxialWorkingFNumber } from "../../first-order/fNumber.js";
+import { paraxialObjectVergence } from "../../field/geometry.js";
+import { traceParaxialSurfaces, transferParaxialRay } from "../../math/paraxial.js";
+import { isFiniteOnlyFocus } from "../../state/focusDistance.js";
+import { farEndEFL } from "./breathing.js";
 import type { AnalysisRequest } from "../request.js";
 
 /**
@@ -21,6 +25,10 @@ import type { AnalysisRequest } from "../request.js";
 export interface OpticalSummaryMetrics {
   currentEFLMm: number | null;
   infinityEFLMm: number | null;
+  /** Row-0 EFL at the current zoom, present for finite-only lenses. */
+  farEndEFLMm?: number | null;
+  /** Signed transverse magnification at the modeled object distance, present for finite-only lenses. */
+  paraxialMagnification?: number | null;
   breathingPercent: number | null;
   /** OpticStudio's image-space F/#: EFL / EPD, paraxial, of the current state. */
   imageSpaceFNumber: number | null;
@@ -78,10 +86,11 @@ export function computeOpticalSummary(request: AnalysisRequest): OpticalSummaryM
     !state.lens.flags.isFoldedOptics && totalTrackMm !== null && currentEFLMm !== null && Math.abs(currentEFLMm) > 1e-9
       ? finiteOrNull(totalTrackMm / Math.abs(currentEFLMm))
       : null;
-  const infinityEFLMm = finiteOrNull(eflAtZoom(state.zoomT, L));
+  const finiteOnly = isFiniteOnlyFocus(state.lens);
+  const referenceEFLMm = finiteOrNull(finiteOnly ? farEndEFL(state) : eflAtZoom(state.zoomT, L));
   const breathingPercent =
-    currentEFLMm !== null && infinityEFLMm !== null && Math.abs(infinityEFLMm) > 1e-9
-      ? (100 * (currentEFLMm - infinityEFLMm)) / infinityEFLMm
+    currentEFLMm !== null && referenceEFLMm !== null && Math.abs(referenceEFLMm) > 1e-9
+      ? (100 * (currentEFLMm - referenceEFLMm)) / referenceEFLMm
       : null;
   const entrancePupilDiameterMm = currentEPSD > 0 ? finiteOrNull(currentEPSD * 2) : null;
   const physicalStopDiameterMm = currentPhysStopSD > 0 ? finiteOrNull(currentPhysStopSD * 2) : null;
@@ -93,10 +102,23 @@ export function computeOpticalSummary(request: AnalysisRequest): OpticalSummaryM
     : imageSpaceFNumber(state, currentPhysStopSD);
   const halfFieldDeg = finiteOrNull(fieldGeometry?.halfFieldDeg);
   const cardinals = computeCardinalElements(request);
+  const vergence = finiteOnly ? paraxialObjectVergence(state) : 0;
+  const last = state.surfaces.at(-1);
+  const focusDistanceM = finiteOnly
+    ? vergence > 0
+      ? finiteOrNull((1 / vergence + state.totalTrack) / 1000)
+      : null
+    : finiteOrNull(focusLabelDistanceM(state.focusT, L, state.zoomT));
+  // At conjugacy, the unit-height parallel basis ray gives the transverse magnification at the image plane.
+  const paraxialMagnification =
+    finiteOnly && vergence > 0 && last
+      ? finiteOrNull(transferParaxialRay(traceParaxialSurfaces(state.surfaces, 1, 0), state.imgZ - last.z).y)
+      : null;
 
   return {
     currentEFLMm,
-    infinityEFLMm,
+    infinityEFLMm: finiteOnly ? null : referenceEFLMm,
+    ...(finiteOnly ? { farEndEFLMm: referenceEFLMm, paraxialMagnification } : {}),
     breathingPercent,
     imageSpaceFNumber: imageSpace,
     paraxialWorkingFNumber: paraxialWorkingFNumber(state, currentPhysStopSD),
@@ -105,7 +127,7 @@ export function computeOpticalSummary(request: AnalysisRequest): OpticalSummaryM
     physicalStopDiameterMm,
     halfFieldDeg,
     fullFieldDeg: halfFieldDeg === null ? null : halfFieldDeg * 2,
-    focusDistanceM: finiteOrNull(focusLabelDistanceM(state.focusT, L, state.zoomT)),
+    focusDistanceM,
     zoomT: state.zoomT,
     focusT: state.focusT,
     aberrationT: state.aberrationT,
