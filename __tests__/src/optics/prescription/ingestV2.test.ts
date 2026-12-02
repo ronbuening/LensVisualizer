@@ -408,6 +408,28 @@ describe("finite-only focus ingest", () => {
     ]);
   });
 
+  it("refuses fixed keyframe 1 in prime and zoom published rows and conjugates", () => {
+    const prime = editedV2("conjugates", (file) => {
+      file.focus.range = { kind: "fixed" };
+      file.focus.published = [1];
+      file.focus.conjugates[0].keyframe = 1;
+      file.gaps["2"].values[0].splice(1);
+    });
+    expect(refusalsOf(prime)).toEqual([
+      "focus.conjugates[0].keyframe 1 names no focus keyframe (0..0)",
+      "focus.published must be strictly increasing focus keyframe indices (0..0)",
+    ]);
+
+    const zoom = editedV2("zoom", (file) => {
+      file.focus.range = { kind: "fixed" };
+      file.zoom.stations[0].publishedFocus = [1];
+      file.gaps.STO.values = [[1], [3], [5]];
+    });
+    expect(refusalsOf(zoom)).toEqual([
+      "zoom.stations[0].publishedFocus must be strictly increasing focus keyframe indices (0..0)",
+    ]);
+  });
+
   it("reserves keyframe 0 for published rows and conjugates on finite-only lenses", () => {
     const file = editedV2("conjugates", (data) => {
       data.focus.conjugates[0].keyframe = 0;

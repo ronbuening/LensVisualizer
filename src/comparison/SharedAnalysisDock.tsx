@@ -7,12 +7,13 @@
  */
 
 import AnalysisDock from "../components/layout/lensDiagram/AnalysisDock.js";
-import { ANALYSIS_TABS } from "../components/layout/lensDiagram/analysisTabs.js";
+import { analysisTabsForLens } from "../components/layout/lensDiagram/analysisTabs.js";
 import useDispatchAdapters from "../components/hooks/useDispatchAdapters.js";
 import { usePanelCtx } from "../utils/state/LensContext.js";
 import type { Theme } from "../types/theme.js";
+import type { RuntimeLens } from "../types/optics.js";
 
-export default function SharedAnalysisDock({ theme: t }: { theme: Theme }) {
+export default function SharedAnalysisDock({ theme: t, LA, LB }: { theme: Theme; LA: RuntimeLens; LB: RuntimeLens }) {
   const { analysisDrawerOpen, analysisDrawerTab, zoomPanActive } = usePanelCtx();
   const adapters = useDispatchAdapters();
 
@@ -20,7 +21,7 @@ export default function SharedAnalysisDock({ theme: t }: { theme: Theme }) {
 
   return (
     <AnalysisDock
-      tabs={ANALYSIS_TABS}
+      tabs={analysisTabsForLens(LA, LB)}
       activeTab={analysisDrawerTab}
       drawerOpen={analysisDrawerOpen}
       onAnalysisTabChange={adapters.onAnalysisTabChange}

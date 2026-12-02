@@ -10,7 +10,7 @@ import { clampStationControl, closeFocusAtZoom, farFocusAtZoom } from "./station
 export const FOCUS_INFINITY_CUTOFF = 0.003;
 
 /** The focus-range declaration, as a runtime lens or a compiled lens carries it. */
-type FocusRanged = { readonly focusRange?: RuntimeLens["focusRange"] };
+type FocusRanged = Pick<RuntimeLens, "focusRange">;
 
 /** Whether the lens declares `focus.range`: keyframe 0 is then a finite far or fixed state, never infinity. */
 export function isFiniteOnlyFocus(L: FocusRanged): boolean {
@@ -35,7 +35,7 @@ export function focusDistanceAt(focusT: number, L: RuntimeLens, zoomT = 0): numb
   if (L.focusRange?.kind === "finite")
     return finiteRangeDistance(focusT, farFocusAtZoom(zoomT, L)!, closeFocusAtZoom(zoomT, L));
   if (isInfinityFocus(L, focusT)) return null;
-  const distance = isFixedFocus(L) ? closeFocusAtZoom(zoomT, L) : closeFocusAtZoom(zoomT, L) / focusT;
+  const distance = isFixedFocus(L) ? farFocusAtZoom(zoomT, L)! : closeFocusAtZoom(zoomT, L) / focusT;
   return Number.isFinite(distance) && distance > 0 ? distance : null;
 }
 
@@ -48,7 +48,7 @@ export function remapFocusDistance(focusT: number, previousCloseM: number, nextC
 /** Distance at a focus control that is linear in reciprocal distance between a finite far end and the close end. */
 function finiteRangeDistance(focusT: number, farM: number, closeM: number): number | null {
   const t = clampStationControl(focusT);
-  const distance = 1 / ((1 - t) / farM + t / closeM);
+  const distance = t === 0 || farM === closeM ? farM : t === 1 ? closeM : 1 / ((1 - t) / farM + t / closeM);
   return Number.isFinite(distance) && distance > 0 ? distance : null;
 }
 
@@ -64,12 +64,17 @@ function finiteRangeDistance(focusT: number, farM: number, closeM: number): numb
 export function remapFocusAcrossZoom(focusT: number, L: RuntimeLens, fromZoomT: number, toZoomT: number): number {
   if (!L.focusRange) return remapFocusDistance(focusT, closeFocusAtZoom(fromZoomT, L), closeFocusAtZoom(toZoomT, L));
   if (L.focusRange.kind === "fixed") return 0;
-  const distance = focusDistanceAt(focusT, L, fromZoomT);
   const far = farFocusAtZoom(toZoomT, L)!;
   const close = closeFocusAtZoom(toZoomT, L);
-  if (distance === null || !(far > close)) return 0;
-  const t = (1 / distance - 1 / far) / (1 / close - 1 / far);
-  return Number.isFinite(t) ? Math.min(1, Math.max(0, t)) : 0;
+  if (!(far > close)) return 0;
+  const fromFar = farFocusAtZoom(fromZoomT, L)!;
+  const fromClose = closeFocusAtZoom(fromZoomT, L);
+  if (far === fromFar && close === fromClose) return clampStationControl(focusT);
+  const distance = finiteRangeDistance(focusT, fromFar, fromClose);
+  if (distance === null || distance >= far) return 0;
+  if (distance <= close) return 1;
+  // Solve for reciprocal travel without subtracting nearly equal reciprocals.
+  return ((far - distance) / (far - close)) * (close / distance);
 }
 
 export { closeFocusAtZoom, farFocusAtZoom } from "./stationTables.js";

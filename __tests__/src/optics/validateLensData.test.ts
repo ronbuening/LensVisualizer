@@ -469,6 +469,71 @@ describe("validateLensData", () => {
       expect(validateV2(lens)).toEqual([expect.stringMatching(/^focus\.closeFocusM: the fixed row.*outside 5%/)]);
     });
 
+    it.each([
+      [80, "focus.closeFocusM: the fixed row focuses at 0.207 m, outside 5% of 25 m"],
+      [30, "focus.closeFocusM: the fixed row must focus on a finite object ahead of the front surface"],
+    ])("rejects the reviewed 25 m fixed-focus claim with a %i mm image gap", (imageGap, expected) => {
+      const lens = structuredClone(FIXTURE_PAIRS.find((pair) => pair.family === "prime")!.v2) as LensDataV2Input;
+      lens.focus = { closeFocusM: 25, range: { kind: "fixed" } };
+      lens.surfaces.at(-1)!.d = imageGap;
+      expect(validateV2(lens)).toEqual([expected]);
+    });
+
+    it("refuses extra canonical fixed keyframes and a differing third gap column", () => {
+      const file = finiteFocusLensFile();
+      file.focus = { closeFocusM: 0.6, range: { kind: "fixed" } };
+      file.gaps = { "2": { values: [[52.5]] } };
+      const ingested = ingestLens(file);
+      ingested.prescription.focus.keyframes = [0, 0.5, 1];
+      ingested.prescription.gaps[0].values = [[52.5, 52.5, 53]];
+      expect(validateCanonicalLens(ingested)).toEqual([
+        '"focus.keyframes" must be [0, 1] internally for fixed focus',
+        'gaps["2"].values: gap cannot vary for fixed focus',
+      ]);
+      ingested.prescription.focus.keyframes = [0, 1];
+      ingested.prescription.gaps[0].values = [
+        [52.5, 52.5],
+        [52.5, 53],
+      ];
+      expect(validateCanonicalLens(ingested)).toEqual(['gaps["2"].values must hold one row for a prime']);
+    });
+
+    it("checks the fixed gap columns at each canonical zoom station", () => {
+      const file = finiteFocusZoomFile();
+      file.focus = { closeFocusM: 0.6, range: { kind: "fixed" } };
+      file.zoom!.stations.forEach((station, index) => {
+        station.closeFocusM = station.farFocusM;
+        delete station.farFocusM;
+        file.gaps!["1"].values[index].splice(1);
+        file.gaps!["2"].values[index].splice(1);
+      });
+      const ingested = ingestLens(file);
+      expect(validateCanonicalLens(ingested)).toEqual([]);
+      ingested.prescription.gaps.find(({ surface }) => surface === "2")!.values[1][1] = 51;
+      expect(validateCanonicalLens(ingested)).toEqual(['gaps["2"].values[1]: gap cannot vary for fixed focus']);
+    });
+
+    it("refuses missing canonical far overrides with the ingest diagnostic", () => {
+      const ingested = ingestLens(finiteFocusZoomFile());
+      delete ingested.prescription.zoom!.stations[1].farFocusM;
+      expect(validateCanonicalLens(ingested)).toEqual([
+        "zoom.stations[1].farFocusM is missing: set it on every station or on none",
+      ]);
+    });
+
+    it.each(["closeFocusM", "farFocusM"] as const)(
+      "names a non-numeric zoom station %s without coercing it",
+      (field) => {
+        const file = finiteFocusZoomFile();
+        file.zoom!.stations[1][field] = { toString: null, valueOf: null } as unknown as number;
+        expect(validateV2(file)).toEqual([
+          field === "closeFocusM"
+            ? "zoom.stations[1].closeFocusM must be finite and positive"
+            : "zoom.stations[1].farFocusM must be finite and greater than zoom.stations[1].closeFocusM",
+        ]);
+      },
+    );
+
     it("checks both station overrides even where that zoom position is unpublished", () => {
       const lens = finiteFocusZoomFile();
       expect(validateV2(lens)).toEqual([]);

@@ -330,8 +330,13 @@ export function closeFocusAtZoom(zoomT: number, L: RuntimeLens): number {
  */
 export function farFocusAtZoom(zoomT: number, L: RuntimeLens): number | null {
   if (!L.focusRange) return null;
-  if (L.focusRange.kind === "fixed") return closeFocusAtZoom(zoomT, L);
-  const values = L.zoomFarFocusM;
-  if (!L.isZoom || !values || values.length < 2) return L.focusRange.farFocusM;
-  return interpolateStationTable(clampStationControl(zoomT), values);
+  const values = L.focusRange.kind === "fixed" ? L.zoomCloseFocusM : L.zoomFarFocusM;
+  if (!L.isZoom || !values || values.length < 2) {
+    return L.focusRange.kind === "fixed" ? L.closeFocusM : L.focusRange.farFocusM;
+  }
+  const t = clampStationControl(zoomT);
+  const index = Math.round(t * (values.length - 1));
+  // Use the authored value at a station to avoid cancellation in interpolation.
+  if (t === zoomIndexToT(index, values.length)) return values[index];
+  return interpolateStationTable(t, values);
 }

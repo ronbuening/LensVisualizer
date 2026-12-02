@@ -63,6 +63,21 @@ export function validateCanonicalLens(
   ingested: IngestedPrescription<CanonicalLens>,
   descriptor = ingested.attachedTeleconverter,
 ): string[] {
+  const { focus, zoom, gaps } = ingested.prescription;
+  const scheduleErrors: string[] = [];
+  if (zoom?.stations.some((station) => station.farFocusM !== undefined)) {
+    zoom.stations.forEach((station, index) => {
+      if (station.farFocusM === undefined) {
+        scheduleErrors.push(`zoom.stations[${index}].farFocusM is missing: set it on every station or on none`);
+      }
+    });
+  }
+  if (focus.range?.kind === "fixed" && !zoom) {
+    for (const gap of gaps) {
+      if (gap.values.length !== 1) scheduleErrors.push(`gaps["${gap.surface}"].values must hold one row for a prime`);
+    }
+  }
+  if (scheduleErrors.length) return scheduleErrors;
   const data = diagnosticRecords(ingested);
   if (descriptor) data.attachedTeleconverter = descriptor;
   const errors = validate(data);

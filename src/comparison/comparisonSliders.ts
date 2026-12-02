@@ -11,6 +11,7 @@ import {
   farFocusAtZoom,
   formatDistanceM,
   isFiniteOnlyFocus,
+  isFixedFocus,
   remapFocusDistance,
 } from "../optics/optics.js";
 import { getGroupMovementAvailability } from "../optics/analysis.js";
@@ -87,8 +88,16 @@ export function computeFocusPair(
   if (isFiniteOnlyFocus(LA) || isFiniteOnlyFocus(LB)) {
     return computeFiniteFocusPair(
       sharedT,
-      { close: closA, far: farFocusAtZoom(zoomA, LA), modeled: isFiniteOnlyFocus(LA) || modeledA },
-      { close: closB, far: farFocusAtZoom(zoomB, LB), modeled: isFiniteOnlyFocus(LB) || modeledB },
+      {
+        close: closA,
+        far: farFocusAtZoom(zoomA, LA),
+        modeled: !isFixedFocus(LA) && (isFiniteOnlyFocus(LA) || modeledA),
+      },
+      {
+        close: closB,
+        far: farFocusAtZoom(zoomB, LB),
+        modeled: !isFixedFocus(LB) && (isFiniteOnlyFocus(LB) || modeledB),
+      },
     );
   }
   // Product minimum-focus metadata alone does not establish modeled focus travel.

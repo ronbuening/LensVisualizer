@@ -338,7 +338,7 @@ function validateFocusRange(data: UntrustedLensData, errors: string[]): void {
     }
     if (
       focusRange?.kind === "finite" &&
-      (!Number.isFinite(focusRange.farFocusM) || !(focusRange.farFocusM > closeFocusM))
+      (!Number.isFinite(focusRange.farFocusM) || (Number.isFinite(closeFocusM) && focusRange.farFocusM <= closeFocusM))
     ) {
       errors.push("focusRange.farFocusM must be finite and greater than closeFocusM");
     }
@@ -366,18 +366,19 @@ function validateFocusRange(data: UntrustedLensData, errors: string[]): void {
   }
   if (focusRange?.kind !== "finite" || !Array.isArray(zoomPositions)) return;
   for (let i = 0; i < zoomPositions.length; i++) {
-    const close = zoomCloseFocusM?.[i] ?? closeFocusM;
+    const stationClose = zoomCloseFocusM?.[i];
+    const close = stationClose === undefined ? closeFocusM : stationClose;
     if (zoomFarFocusM !== undefined) {
       const far = zoomFarFocusM[i];
-      if (!Number.isFinite(far) || !(far > close)) {
-        const closePath = zoomCloseFocusM?.[i] === undefined ? "closeFocusM" : `zoomCloseFocusM[${i}]`;
+      if (!Number.isFinite(far) || (Number.isFinite(close) && far <= close)) {
+        const closePath = stationClose === undefined ? "closeFocusM" : `zoomCloseFocusM[${i}]`;
         errors.push(`zoomFarFocusM[${i}] must be finite and greater than ${closePath}`);
       }
     } else if (
       Number.isFinite(close) &&
       Number.isFinite(focusRange.farFocusM) &&
       close >= focusRange.farFocusM &&
-      zoomCloseFocusM?.[i] !== undefined
+      stationClose !== undefined
     ) {
       errors.push(`zoomCloseFocusM[${i}] must be less than focusRange.farFocusM`);
     }
@@ -459,6 +460,12 @@ export function validateTopLevel(data: UntrustedLensData, errors: string[]): voi
       data.zoomCloseFocusM.length !== data.zoomPositions.length
     ) {
       errors.push('"zoomCloseFocusM" must match the authored zoom stations');
+    } else if (data.focusRange !== undefined) {
+      data.zoomCloseFocusM.forEach((value: number, index: number) => {
+        if (!Number.isFinite(value) || value <= 0) {
+          errors.push(`zoomCloseFocusM[${index}] must be finite and positive`);
+        }
+      });
     } else if (data.zoomCloseFocusM.some((value: number) => !Number.isFinite(value) || value <= 0)) {
       errors.push('"zoomCloseFocusM" values must be positive finite distances');
     }

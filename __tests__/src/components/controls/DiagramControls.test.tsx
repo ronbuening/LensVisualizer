@@ -3,7 +3,12 @@ import { constructionFixtureData } from "../../optics/constructionFixtures.js";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { build, buildSimplePositiveElementLens, buildVariableStopGapLens } from "../../optics/testLensFixtures.js";
+import {
+  build,
+  buildSimplePositiveElementLens,
+  buildVariableStopGapLens,
+  finiteFocusZoomFile,
+} from "../../optics/testLensFixtures.js";
 import DiagramControls from "../../../../src/components/controls/DiagramControls.js";
 import { buildFixtureLens as buildLens } from "../../optics/constructionFixtures.js";
 import themes from "../../../../src/utils/theme/themes.js";
@@ -121,6 +126,29 @@ describe("DiagramControls", () => {
     expect(screen.queryByText("∞")).toBeNull();
     fireEvent.change(screen.getByRole("slider", { name: "ZOOM" }), { target: { value: "1" } });
     expect(callbacks.onZoomChange.mock.calls[0][1]).toBeCloseTo(1 / 3, 12);
+  });
+
+  it("shows the limit on an empty finite grid while keeping continuous controls available", () => {
+    renderControls(build(finiteFocusZoomFile()), { patentPositions: true });
+    expect(screen.getByText("No focus position is certified as source-tabulated")).toBeTruthy();
+    expect(screen.getByRole("slider", { name: "ZOOM" })).toBeTruthy();
+    expect(screen.getByRole("slider", { name: "FOCUS" })).toBeTruthy();
+  });
+
+  it("skips a zoom station with no focus rows and steps to a published row at the destination", () => {
+    const file = finiteFocusZoomFile();
+    const [wide, tele] = file.zoom!.stations;
+    file.zoom!.stations = [
+      { ...wide, publishedFocus: [0] },
+      { ...wide, focalLengthMm: 49.5 },
+      { ...tele, publishedFocus: [1] },
+    ];
+    for (const gap of Object.values(file.gaps!)) gap.values.splice(1, 0, [...gap.values[0]]);
+    const { callbacks } = renderControls(build(file), { patentPositions: true });
+    expect(screen.queryByRole("radio", { name: "Zoom 49.5 mm" })).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: "Zoom 50 mm" }));
+    expect(callbacks.onPatentStationChange).toHaveBeenCalledWith(1, 1);
+    expect(callbacks.onSliderPointerUp).toHaveBeenCalledOnce();
   });
 
   it.each([

@@ -4,7 +4,7 @@ import type { PerspectiveTraceContext } from "../perspective/trace.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import { isFiniteOnlyFocus } from "../state/focusDistance.js";
 
-type FocusRange = Partial<Pick<RuntimeLens, "focusRange">>;
+type FocusRange = Pick<RuntimeLens, "focusRange">;
 
 /** Granular analysis families that can migrate to moved optics independently. */
 export type AnalysisSectionId =

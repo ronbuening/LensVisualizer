@@ -103,7 +103,9 @@ export default function ComparisonContent({
             </div>
           )
         )}
-        {isWide && isComparisonOk(comparisonLenses) ? <SharedAnalysisDock theme={t} /> : null}
+        {isWide && isComparisonOk(comparisonLenses) ? (
+          <SharedAnalysisDock theme={t} LA={comparisonLenses.LA} LB={comparisonLenses.LB} />
+        ) : null}
         {isComparisonOk(comparisonLenses) && (
           <div style={isWide ? { flex: "0 0 auto" } : undefined}>
             <ComparisonSliders

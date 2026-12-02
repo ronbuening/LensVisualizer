@@ -66,6 +66,13 @@ describe("computeFocusPair", () => {
     expect(formatSharedFocusDist(1, pair.minCloseFocus, pair.farFocusM)).toBe("25 cm");
   });
 
+  it("keeps a fixed zoom out of shared focus travel even when its endpoint interpolations differ", () => {
+    const fixedZoom: RuntimeLens = { ...fixed, isZoom: true, zoomCloseFocusM: [0.81, 0.2] };
+    const pair = computeFocusPair(1, finite, fixedZoom, 0, 1);
+    expect(pair).toMatchObject({ focusA: 1, focusB: 0, minCloseFocus: 0.3, farFocusM: 0.6 });
+    expect(focusDistanceAt(pair.focusB, fixedZoom, 1)).toBe(0.2);
+  });
+
   it("excludes unmodeled travel from both the request scale and per-panel focus", () => {
     const fixed = buildSimplePositiveElementLens();
     for (const shared of [0, 0.5, 1]) {

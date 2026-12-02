@@ -60,12 +60,16 @@ export const ANALYSIS_TABS = [
 /**
  * Resolve the Breathing tooltip for the lens's focus range.
  * @param lens - lens whose analysis controls are shown
+ * @param otherLens - second lens when both panes share a dock
  * @returns analysis tab definitions in display order
  */
-export function analysisTabsForLens(lens: RuntimeLens): readonly AnalysisTab[] {
-  if (!isFiniteOnlyFocus(lens)) return ANALYSIS_TABS;
-  const description = isFixedFocus(lens)
-    ? "Fixed focus: no breathing to plot"
-    : "How field of view and focal length shift from far-end to close focus.";
+export function analysisTabsForLens(lens: RuntimeLens, otherLens?: RuntimeLens): readonly AnalysisTab[] {
+  if (!isFiniteOnlyFocus(lens) && (!otherLens || !isFiniteOnlyFocus(otherLens))) return ANALYSIS_TABS;
+  const description =
+    isFixedFocus(lens) && (!otherLens || isFixedFocus(otherLens))
+      ? "Fixed focus: no breathing to plot"
+      : otherLens
+        ? "How field of view and focal length shift across each lens’s focus range."
+        : "How field of view and focal length shift from far-end to close focus.";
   return ANALYSIS_TABS.map((tab) => (tab.id === "breathing" ? { ...tab, description } : tab));
 }

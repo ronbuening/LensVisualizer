@@ -723,7 +723,7 @@ export interface RuntimeLens {
   readonly offAxisHeights: number[];
   readonly closeFocusM: number;
   /** Finite-only range. Keyframe 0 is the far or sole fixed state. Undefined means keyframe 0 is infinity. */
-  readonly focusRange: FocusV2Input["range"];
+  readonly focusRange?: FocusV2Input["range"];
   /** Default far distance in object-to-image metres for a finite moving focus. */
   readonly farFocusM?: number;
   readonly zoomCloseFocusM?: readonly number[];

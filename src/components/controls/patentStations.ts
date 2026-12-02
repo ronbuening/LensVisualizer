@@ -98,12 +98,12 @@ export function focusStationOptions(L: RuntimeLens, zoomIndex: number, zoomT: nu
  * @param L - runtime lens object
  * @param targetZoomIndex - index into `zoomPositions` being stepped to
  * @param focusT - current focus slider value [0 = far endpoint, 1 = close focus]
- * @returns canonical focus slider value at the target zoom station
+ * @returns canonical focus slider value, or null when the destination publishes no focus row
  */
-export function focusTAfterZoomStep(L: RuntimeLens, targetZoomIndex: number, focusT: number): number {
+export function focusTAfterZoomStep(L: RuntimeLens, targetZoomIndex: number, focusT: number): number | null {
   const stations = publishedFocusStations(L, targetZoomIndex);
   const kept = stations.find((station) => Math.abs(station.focusT - focusT) < STATION_COORDINATE_TOLERANCE);
-  return kept ? kept.focusT : isFiniteOnlyFocus(L) ? (stations[0]?.focusT ?? 0) : 0;
+  return (kept ?? stations[0])?.focusT ?? (isFiniteOnlyFocus(L) ? null : 0);
 }
 
 export interface PatentStationNotes {
@@ -117,12 +117,14 @@ export interface PatentStationNotes {
  * Explain what the station buttons leave out at the current zoom station.
  *
  * @param L - runtime lens object
- * @param zoomIndex - current index into `zoomPositions`; 0 for a prime
+ * @param zoomIndex - current station index, 0 for a prime or undefined for an empty grid
  * @returns always-visible notes for the zoom and focus steppers
  */
-export function patentStationNotes(L: RuntimeLens, zoomIndex: number): PatentStationNotes {
+export function patentStationNotes(L: RuntimeLens, zoomIndex: number | undefined): PatentStationNotes {
   const availability = publishedStationAvailability(L);
-  const limit = (kind: string) => availability.limits.find((entry) => entry.kind === kind)?.text;
+  const limit = (kind: (typeof availability.limits)[number]["kind"]) =>
+    availability.limits.find((entry) => entry.kind === kind)?.text;
+  if (zoomIndex === undefined) return { focus: limit("no-published-focus") };
   const composed = availability.composed
     ? "Teleconverter mounted — host-lens stations, combined focal length and f-number"
     : undefined;

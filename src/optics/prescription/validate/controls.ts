@@ -222,7 +222,16 @@ export function validateStations(
   /* ── Focus interpolation positions ── */
   const focusPositionCount =
     Array.isArray(data.focusPositions) && data.focusPositions.length >= 2 ? data.focusPositions.length : 2;
-  if (data.focusPositions !== undefined) {
+  if (data.focusRange?.kind === "fixed") {
+    if (
+      !Array.isArray(data.focusPositions) ||
+      data.focusPositions.length !== 2 ||
+      data.focusPositions[0] !== 0 ||
+      data.focusPositions[1] !== 1
+    ) {
+      errors.push('"focusPositions" must be [0, 1] internally for fixed focus');
+    }
+  } else if (data.focusPositions !== undefined) {
     if (!Array.isArray(data.focusPositions) || data.focusPositions.length < 2) {
       errors.push(`"focusPositions" must be an array of at least 2 normalized focus coordinates`);
     } else {
@@ -336,7 +345,7 @@ export function validateControls(
             if (!Array.isArray(focusThicknesses) || focusThicknesses.length !== focusPositionCount) {
               errors.push(`var["${label}"][${zi}]: expected focus-thickness array of length ${focusPositionCount}`);
             } else {
-              if (fixedFocus && !Object.is(focusThicknesses[0], focusThicknesses[1])) {
+              if (fixedFocus && !Array.from(focusThicknesses).every((value) => Object.is(value, focusThicknesses[0]))) {
                 errors.push(`var["${label}"][${zi}]: gap cannot vary for fixed focus`);
               }
               for (let fi = 0; fi < (fixedFocus ? 1 : focusThicknesses.length); fi++) {
@@ -354,7 +363,7 @@ export function validateControls(
         if (!Array.isArray(range) || range.length !== focusPositionCount) {
           errors.push(`var["${label}"]: expected focus-thickness array of length ${focusPositionCount}`);
         } else {
-          if (fixedFocus && !Object.is(range[0], range[1])) {
+          if (fixedFocus && !Array.from(range).every((value) => Object.is(value, range[0]))) {
             errors.push(`var["${label}"]: gap cannot vary for fixed focus`);
           }
           for (let fi = 0; fi < (fixedFocus ? 1 : range.length); fi++) {

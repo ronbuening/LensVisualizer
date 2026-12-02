@@ -268,13 +268,18 @@ export default function DiagramControls({
     () => (station ? focusStationOptions(L, station.zoomIndex, station.zoomT) : []),
     [station, L],
   );
-  const stationNotes = useMemo(() => (station ? patentStationNotes(L, station.zoomIndex) : {}), [station, L]);
+  const stationNotes = useMemo(
+    () => (requestedPatentPositions ? patentStationNotes(L, station?.zoomIndex) : {}),
+    [requestedPatentPositions, station, L],
+  );
 
   const handleZoomStation = useCallback(
     (zoomIndex: number) => {
       const target = publishedZoomStations(L).find((entry) => entry.index === zoomIndex);
       if (!target || !station) return;
-      onPatentStationChange?.(target.zoomT, focusTAfterZoomStep(L, zoomIndex, station.focusT));
+      const targetFocusT = focusTAfterZoomStep(L, zoomIndex, station.focusT);
+      if (targetFocusT === null) return;
+      onPatentStationChange?.(target.zoomT, targetFocusT);
       onSliderPointerUp?.();
     },
     [L, station, onPatentStationChange, onSliderPointerUp],
@@ -481,6 +486,9 @@ export default function DiagramControls({
           ) : undefined
         }
       >
+        {!station && stationNotes.focus && (
+          <div style={{ marginTop: 4, fontSize: 9.5, color: t.desc }}>{stationNotes.focus}</div>
+        )}
         {focusExpanded && (
           <>
             <div
