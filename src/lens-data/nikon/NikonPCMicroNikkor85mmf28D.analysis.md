@@ -15,13 +15,13 @@ Both lenses have six elements in five groups and reach 1:2 at 0.39 m. The patent
 
 ## Optical Architecture
 
-Two positive focusing groups flank the diaphragm. The front group GF contains three singlets and has a focal length of +179.55 mm. In the rear group GR, a weakly negative cemented doublet and a final positive singlet together give +98.66 mm. All eleven refracting surfaces are spherical. The groups move at different rates to control the change in spherical aberration and coma as focus approaches half life size. [Patent, claims 1–4 and Figures 4–6](https://patents.google.com/patent/JP4395913B2/ja)
+Two positive focusing groups flank the diaphragm. The front group LF contains three singlets and has a focal length of +179.55 mm. In the rear group LR, a weakly negative cemented doublet and a final positive singlet together give +98.66 mm. All eleven refracting surfaces are spherical. The groups move at different rates to control the change in spherical aberration and coma as focus approaches half life size. [Patent, claims 1–4 and Figures 4–6](https://patents.google.com/patent/JP4395913B2/ja)
 
 Nikon specifies 85 mm f/2.8. Table 2 gives f/2.84 and carries the same 85.02 mm heading as the other two tables. Its printed radii, spacings and indices give **85.30 mm** at infinity, about 0.3% above the heading. At the four off-axis angles in Figure 5, the surfaces give image heights of 17.0, 21.6, 27.2 and 34.0 mm. The model follows the printed prescription at its stated scale. The heading difference remains unexplained. [Patent, Table 2 and Figure 5](https://patents.google.com/patent/JP4395913B2/ja) · [Nikon Japan specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/pc_micro-nikkor_85mm_f28d/)
 
 ## Element-by-Element Analysis
 
-The six glass pieces are numbered L1–L6 here. Figure 4 numbers the five optical components, so its L4 comprises both pieces of the doublet and its L5 is the final singlet. The focal lengths below are for each element in air.
+The six glass pieces are numbered L1–L6 here and 1–6 in the diagram. Figure 4 numbers the five optical components, so its L4 comprises both pieces of the C1 doublet and its L5 is the final singlet. The focal lengths below are for each piece in air.
 
 | Element | Shape             | Focal length | Optical role                                                                                                   |
 | ------- | ----------------- | -----------: | -------------------------------------------------------------------------------------------------------------- |
@@ -44,6 +44,8 @@ The patent gives an index and Abbe number for each element. Its dispersion condi
 | L4      |       1.69895 |               30.04 | Hoya E-FD15        |
 | L5      |       1.74442 |               49.52 | Unmatched          |
 | L6      |       1.76684 |               46.80 | Hikari J-LASFH2    |
+
+L2’s pair recurs in Table 3. L5’s pair appears only in Table 2. For both pieces, the model estimates dispersion from the printed index and Abbe number. Paragraph 15 defines the doublet’s Abbe-number difference as the object-side value minus the image-side value. Table 2 gives 30.04 − 49.52 = −19.48, while paragraph 26 prints +19.48. The model follows the glass order in Table 2. [Patent, paragraphs 15 and 26, Tables 2–3](https://patents.google.com/patent/JP4395913B2/ja)
 
 ## Focus Mechanism
 
