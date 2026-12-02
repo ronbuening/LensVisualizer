@@ -7,7 +7,8 @@ triage rules, reporting cadence) is in git history at this path.
 
 `npm run seo:audit` (`scripts/seo-audit.mjs`) runs against `dist/` after `npm run build` and validates every
 prerendered route: title, description, and canonical URL on each page; JSON-LD, H1, and content on lens pages; sitemap
-coverage and deployment-canonical URL forms; `robots.txt`; the RSS feeds; index-to-child links; and `404.html`. It must
+coverage and deployment-canonical URL forms; `robots.txt`; the RSS feeds; index-to-child links; `404.html`; and the
+size of every script, stylesheet and page against the 2 MB a crawler reads. It must
 pass with zero errors before any SEO change ships. Deployment notes are in `agent_docs/workflow.md`.
 
 ## Required inputs (user-supplied)

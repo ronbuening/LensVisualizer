@@ -189,40 +189,10 @@ PR 3 moves the MTF lattice onto the same launch, both tabs build an aimed field 
 
 Baseline after B1 (gzip, measured 2026-07-07): every page ships ~87 KB (entry + react + router +
 runtime); index-style pages add ~30 KB of lens summaries; article pages add ~142 KB article content
-plus ~131 KB markdown/KaTeX vendors; lens/compare pages add ~730 KB (viewer + all prescriptions)
-plus a 10–55 KB raw per-lens analysis chunk on demand. Re-measure with `npm run build` before
-starting any sub-item; the numbers below are only as current as that date.
-
-#### B2a. Per-lens prescription loading
-
-- [ ] Effort: 1–2 days · Risk: high (viewer core, URL sync, comparison) · Impact: high on viewer pages
-
-Current state (verified 2026-09-09): `src/utils/catalog/lensCatalog.ts` eager-globs every
-`*.data.ts` into `LENS_CATALOG`, so viewer pages download all prescriptions in one ~730 KB gzip
-chunk shared with the viewer code. `src/components/hooks/useLensComputation.ts` calls
-`buildLens(LENS_CATALOG[lensKey])` synchronously and `src/comparison/useComparisonMode.ts` also
-reads `LENS_CATALOG` directly.
-
-- **Files to touch** — `src/utils/catalog/lensCatalog.ts` (modified: non-eager `*.data.ts` glob +
-  async cached loader), `src/components/hooks/useLensComputation.ts` (modified: async gate before
-  `buildLens`), `src/comparison/useComparisonMode.ts` (modified: same gate for both slots),
-  `src/entry-server.tsx` (modified: preload every prescription at module scope so SSR stays
-  synchronous), matching tests under `__tests__/`.
-- **Reference to mimic** — the non-eager `*.analysis.md` glob with `hasMdForKey` / `loadMdForKey`
-  in `src/utils/catalog/lensCatalog.ts` and the `src/components/hooks/useLensAnalysisMarkdown.ts`
-  hook; the top-level-await page preload already in `src/entry-server.tsx`. Chunk fetches go through
-  `src/utils/chunkLoadRetry.ts`.
-- **Steps** — (1) add the non-eager loader beside the eager map without removing the eager map;
-  (2) gate `useLensComputation` on the loaded prescription with a loading state that never blanks
-  prerendered HTML; (3) do the same in comparison mode, including URL-driven slot changes;
-  (4) preload all prescriptions in `entry-server.tsx`; (5) remove the eager map and fix every
-  remaining `LENS_CATALOG` reader (index-style pages must keep using `src/utils/catalog/lensSummaries.ts`).
-- **Verification** — `npm run build` shows no chunk containing all `*.data.ts` on `/lens/:slug`
-  or `/compare/*`; production preview of a lens page fetches exactly one per-lens prescription
-  chunk; the parity test `__tests__/src/utils/catalog/lensSummaries.test.ts` still passes;
-  `npm run seo:audit` reports 0 errors; gate passes; record before/after chunk sizes in the PR.
-- **Out of scope** — changing the `LensData` shape or the summaries pipeline. **Rollback** — revert
-  the branch; no generated files change.
+plus ~131 KB markdown/KaTeX vendors. A lens page loads ~940 KB gzip in all (3.9 MB raw, measured
+2026-11-30 with 1,251 lenses): the viewer, the lens summaries, the catalog's file maps and one
+~10 KB raw prescription, plus a 10–55 KB raw per-lens analysis chunk on demand. Re-measure with
+`npm run build` before starting any sub-item; the numbers below are only as current as their dates.
 
 #### B2b. Article content chunk
 
@@ -260,7 +230,8 @@ page chunk (300 KB raw on 2026-07-07).
 
 - **Steps** — (1) re-measure the MountPage chunk in `npm run build`; (2) if it has grown
   materially, load specs per mount id via a non-eager import keyed by the ids in `src/mounts/index.ts`
-  with SSR preload in `src/entry-server.tsx`, mirroring B2a; otherwise record the measurement here
+  with SSR preload in `src/entry-server.tsx`, as the lens catalog loads prescriptions
+  (`agent_docs/architecture/routing-and-content.md`, Prescription Loading); otherwise record the measurement here
   and close the item as `[-] not worth it at current size`.
 - **Verification** — chunk size before/after recorded in the PR; `npm run generate:mount-svgs` then
   `npm run reports:diff` shows no changes; `npm run seo:audit` reports 0 errors; gate passes.

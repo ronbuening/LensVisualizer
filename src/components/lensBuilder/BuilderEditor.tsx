@@ -1,7 +1,12 @@
 import { useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 import type { Theme } from "../../types/theme.js";
-import { PUBLIC_CATALOG_KEYS, lensNameForKey, publicAuthoredInputForKey } from "../../utils/catalog/lensCatalog.js";
+import {
+  PUBLIC_CATALOG_KEYS,
+  lensNameForKey,
+  loadLenses,
+  publicAuthoredInputForKey,
+} from "../../utils/catalog/lensCatalog.js";
 import { createTemplate, copyCatalogInput, type DraftValidation } from "../../lensBuilder/draft.js";
 import { exportDataTs, exportJson, importJson, draftFilename } from "../../lensBuilder/serialize.js";
 import { requireUntrustedDraft, MAX_DRAFT_BYTES } from "../../lensBuilder/untrusted.js";
@@ -104,6 +109,17 @@ export default function BuilderEditor({
   const replace = (next: LensDataV2Input) => {
     if (onReplace(next)) setAdvanced(null);
   };
+  /* The catalog holds a lens's prescription only once it has been fetched. */
+  const startFromCatalogLens = (key: string) => {
+    const copy = () =>
+      run(() => {
+        const input = publicAuthoredInputForKey(key);
+        if (input) replace(copyCatalogInput(input));
+      });
+    const loading = loadLenses([key]);
+    if (loading) loading.then(copy, (e: unknown) => setActionError(e instanceof Error ? e.message : String(e)));
+    else copy();
+  };
   const openAdvanced = () => {
     setAdvancedOpen(true);
     requestAnimationFrame(() => {
@@ -180,16 +196,11 @@ export default function BuilderEditor({
               aria-label="Start from"
               value=""
               style={{ ...field, flex: "1 1 65%", width: "auto", cursor: "pointer" }}
-              onChange={(e) =>
-                run(() => {
-                  if (!e.target.value) return;
-                  if (e.target.value === "template") replace(createTemplate());
-                  else {
-                    const input = publicAuthoredInputForKey(e.target.value);
-                    if (input) replace(copyCatalogInput(input));
-                  }
-                })
-              }
+              onChange={(e) => {
+                const key = e.target.value;
+                if (key === "template") run(() => replace(createTemplate()));
+                else if (key) startFromCatalogLens(key);
+              }}
             >
               <option value="">
                 {search.trim() ? `Start from: ${matches.length} matching lenses…` : "Start from template or catalog…"}

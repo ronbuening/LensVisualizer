@@ -100,7 +100,9 @@ sequential partial tracing.
   `src/types/optics.ts` (internal construction projection, runtime lens, folded-path and projection metadata, result shapes),
   `src/types/state.ts` (reducer state, actions, preferences, `URLState`, UI unions with `is*` guards),
   `src/types/theme.ts`.
-- Catalog: `src/utils/catalog/lensCatalog.ts` exports the full `LENS_CATALOG`; index-style pages and search must use
+- Catalog: `src/utils/catalog/lensCatalog.ts` exports `LENS_CATALOG`, which in the browser holds only the
+  prescriptions fetched so far (`loadLenses`, `loadViewerLenses`, `isLensLoaded`; `routing-and-content.md`,
+  Prescription Loading); index-style pages and search must use
   the generated summaries in `src/utils/catalog/lensSummaries.ts` and the author/assignee/patent catalogs so they never
   ship full prescriptions. Mount and image-format ids come from `src/utils/catalog/lensTaxonomy.ts`.
   Teleconverters mirror the split: `src/utils/catalog/teleconverterCatalog.ts` holds full prescriptions, per-lens

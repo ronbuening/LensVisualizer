@@ -30,6 +30,9 @@ runtime lenses to `LensDiagramPanel`, and `useLensComputation` uses the supplied
 
 Single-lens mode keeps the fallback path where `useLensComputation` builds from the selected catalog lens.
 
+Both panes' prescriptions are fetched before the comparison view names them: the compare route preloads the pair, and
+a pane switch or entering comparison waits in `useAfterLensLoad` (`routing-and-content.md`, Prescription Loading).
+
 ## Shared Slider Flow
 
 Shared sliders represent a normalized comparison control surface. `comparisonSliders.ts` maps shared positions into each

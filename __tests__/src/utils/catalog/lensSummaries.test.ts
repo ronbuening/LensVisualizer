@@ -7,9 +7,15 @@
  * `*.data.ts` modules the client glob does. If the script's field list or
  * defaults handling drifts from the runtime catalog, index-style pages would
  * silently render stale or missing metadata — these tests catch that.
+ *
+ * The browser's catalog is built from the same generated files instead of the
+ * data files (it fetches one prescription per lens), so the generated file map
+ * is held to the data files here as well.
  */
 
 import { describe, it, expect } from "vitest";
+import lensFiles from "../../../../src/generated/lens-files.json";
+import type { LensDataV2Input } from "../../../../src/types/lensDataV2.js";
 import {
   LENS_CATALOG,
   ALL_CATALOG_KEYS,
@@ -53,5 +59,15 @@ describe("lensSummaries parity with lensCatalog", () => {
       expect(summary.opticalConfiguration).toEqual(data.catalog.opticalConfiguration);
       expect(summary.visible).toBe(data.visible !== false);
     }
+  });
+
+  it("the generated file map names each lens's data file", () => {
+    const prefix = "../../../../src/lens-data/";
+    const files = Object.fromEntries(
+      Object.entries(
+        import.meta.glob<{ default: LensDataV2Input }>("../../../../src/lens-data/**/*.data.ts", { eager: true }),
+      ).map(([path, mod]) => [mod.default.key, path.slice(prefix.length, -".data.ts".length)]),
+    );
+    expect(lensFiles).toEqual(files);
   });
 });
