@@ -64,6 +64,10 @@ At wide, middle and telephoto the model gives focal lengths of 36.343, 70.228 an
 
 Corner illumination at full aperture changes from 66.7% to 64.8% at 36.35 mm, stays at 76.9% at 70.2 mm and rises from 64.1% to 64.6% at 103.29 mm. The largest loss at any field angle and zoom position is 3.0 points, at a half-angle of 28.7° at 37.03 mm. The full axial beam passes at all 65 zoom positions, and the corner chief ray reaches 21.63 mm at each.
 
+2026-12-02 glass review:
+
+- All 14 labels were compared again with the Hoya and Ohara catalog values and each keeps its glass. The labels now give the catalog maker in the same short form as the other lenses in the library. No dispersion curve changed.
+
 ## Remaining Questions
 
 - The application scan reproduces Figure 3 about 4% larger across the axis than along it. Arcs of known radius show this, and the reprint in JP H06-72977 B is about 5% narrower across the axis for the same length. Most adopted radii were read at the axial scale. At the scale of the arcs the outlines are about 4% smaller, for example 25.6 mm at R1 and 19.3 mm at R4. Canon's drawing agrees with the adopted radii within about 4% at L1, L5 to L8, L13 and L14. Lowering R4, R5, R24 or R25 by 4% would darken the telephoto corner by 4–7 points.
