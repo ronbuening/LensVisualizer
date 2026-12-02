@@ -8,8 +8,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The two printed focus states give D1 at infinity and at 1:2. Both image gaps are
  * calculated. The 22 intermediate positions follow the printed straight-line group motion
  * and are spaced by their in-focus object-to-image distances.
- * Nikon's instruction manual gives ±12.4 mm shift and ±8.3° tilt. The model places the
- * tilt pivot at the infinity rear vertex because the mechanical hinge position is unknown.
+ * Nikon's instruction manual gives a 68 mm image circle, ±12.4 mm shift and ±8.3° tilt.
+ * The infinity rear vertex stands in for the mechanical hinge, whose position Nikon does not specify.
  */
 
 const LENS_DATA = {
@@ -36,7 +36,7 @@ const LENS_DATA = {
     closeFocusM: {
       marketing: 0.39,
     },
-    specs: ["6 ELEMENTS / 5 GROUPS", "ALL SPHERICAL", "DESIGN f = 85.3 mm", "DESIGN F/2.84", "1:2 CLOSE FOCUS"],
+    specs: ["6 ELEMENTS / 5 GROUPS", "ALL SPHERICAL", "1:2 CLOSE FOCUS"],
   },
   source: {
     patentNumber: "JP 4395913 B2",
@@ -217,7 +217,7 @@ const LENS_DATA = {
     ],
     published: [23],
     description:
-      "Both groups advance toward the subject. The front group travels 52.01 mm and the rear group carries the iris forward 42.45 mm. Table 2 gives the gap to the iris at infinity and at 1:2. Intermediate positions follow the same travel ratio.",
+      "Table 2 gives the gap from L3 to the iris at infinity and at 1:2. Between those settings the front group moves 52.01 mm toward the subject and the rear group carries the iris forward 42.45 mm. The 22 intermediate positions are calculated from the same straight-line travel.",
     conjugates: [
       {
         zoomStation: 0,
@@ -256,6 +256,7 @@ const LENS_DATA = {
     fStops: [2.8, 4, 5.6, 8, 11, 16, 22, 32, 45],
     maxFNumber: 45,
     blades: 9,
+    bladeRoundedness: 0.7,
   },
   groups: [
     {
