@@ -1,57 +1,133 @@
-# SIGMA APO 300–800mm f/5.6 EX DG HSM (2005)
+# SIGMA APO 300-800mm f/5.6 EX DG HSM
 
-Private production-correlated reconstruction for parent review. Not a measured factory prescription, calibrated illumination model or release approval. The main TS/JSON uses the explicitly estimated production plate location. `literal-source.json` retains the untouched signed transcription; it is not the production file.
+## Patent Reference and Design Identification
 
-**Patent:** JP2004085846A, Numerical Example 2, §§0019–0022, Fig. 8. **Author:** Tomoki Kono (幸野朋来). **Applicant:** Sigma Corporation. **Priority / filing:** 2002-08-27. **Publication:** 2004-03-18. **Reference checkout:** d5022ae86df553f0706bdc1180bed11114ffff3e, current main at this run. No tracked checkout edits.
+**Patent:** JP 2004-085846 A, _Telephoto Zoom Lens_ (望遠ズームレンズ)\
+**Inventors:** Tomoki Kono (幸野 朋来)\
+**Assignee:** Sigma Corporation\
+**Filed:** 27 August 2002, 特願2002-246036\
+**Published:** 18 March 2004\
+**Example details:** 数値実施例2, ¶0019–0023, prescription and variable spacings on pp. 7–8, optical section in Fig. 8.
 
-## Production relationship and source custody
+Sigma’s section drawing fits Numerical Example 2 vertex by vertex through the first three zoom groups. When the first and last powered vertices set the scale, the intermediate vertices from r2 through r19 agree to 0.4 mm RMS, and the differences through r30 stay within 2.5 mm. Both sections show a two-lens focusing subgroup, cemented interfaces at r16 and r21, and two ELD positions in the front group. Example 1 has a single focusing lens and one fewer element, with vertex differences reaching 30 mm. Example 3 differs by as much as 23 mm. This strongly identifies Example 2 with the production lens. The numerical prescription comes from the patent. [Patent and figures](https://patents.google.com/patent/JP2004085846A/ja) · [Sigma’s construction drawing](https://www.sigma-global.com/lenses/300_800_56_specification_01.jpg)
 
-The parent independently inspected native pixels and exact factory vector art. This run independently reproduced the arithmetic from the supplied picks, not new pixel measurements. Endpoint-only single-scale registration x=322.8992+0.21484339221078985z pt gives 30 held-out powered vertices RMS 0.216277267 pt (excluding disputed plate pair and absent iris/dummy marks). Front R1/R6 anchors alone predict R2–R5 within −0.07131/+0.01724/+0.00702/+0.08571 pt and discriminate Examples 1/3 by their front air spaces. This is axial registration, not full-contour RMS or manufacturing dimensional metrology. Both ELD positions match. The pre-DG catalogue repeats the same art; its translation is not independent evidence of different mechanics.
+Sigma lists 300–800 mm f/5.6 for full frame, a nine-blade diaphragm closing to f/32, and a 46 mm rear drop-in filter. Its product page lists Sigma SA, Canon EF and Nikon F. Sigma also lists the Four Thirds version and specifies compatibility with its APO 1.4× and 2× EX DG rear converters on the SA, EF and F versions. [Product specifications](https://www.sigma-global.com/en/lenses/300_800_56/) · [Sigma Four Thirds list](https://press.sigmaphoto.com/corporate/01/available-lenses-for-the-four-thirds-standard-digital-camera-system/) · [Sigma converter compatibility table](https://www.sigma-global.com/jp/lenses/download/apo_tele_converter_1-4x_ex_dg_2x_ex_dg.pdf)
 
-All original PDF/image byte requests returned HTTP403. Original native pixels, catalogue vectors and their verified original hashes remain in parent custody; none is represented as locally included or locally hash-verified. The authoritative transcription was explicitly supplied by the parent. Public patent HTML and Sigma product text were accessible. Local independent native-pixel reconciliation remains uncompleted. `sources/access.json` lists exact original URLs, expected sizes/hashes and failures.
+Sigma introduced the earlier EX IF HSM at Photokina 2002. Kakaku records 29 April 2005 as the Japanese release date of the Canon-mount DG version. [Sigma’s Photokina announcement](https://www.dpreview.com/articles/0339224088/sigmalenses/) · [Canon-mount DG release listing](https://kakaku.com/item/10505011390/)
 
-Dedup imported 1265 current-main lens/teleconverter data files: no exact name/patent/family or globally scaled 30-nonflat-radius duplicate, no import failures. Workspace filename and GitHub exact-family/open-PR searches found none. This does not claim exhaustive inspection of opaque private ZIPs.
+## Optical Architecture
 
-## Architecture, glasses and plate estimate
+The 18 elements in Sigma’s 16 construction groups consist of 17 powered lenses and the rear filter. Two pairs of lenses are cemented. Claim 1 divides the system into four groups for zooming, with powers positive, negative, positive and positive. All curved refracting faces are spherical. [Sigma’s specifications and section](https://www.sigma-global.com/en/lenses/300_800_56/) · [Claim 1 and Fig. 8](https://patents.google.com/patent/JP2004085846A/ja)
 
-18 modeled material bodies /16 groups, including one plane plate;17 powered elements /15 powered groups. No supplier melts or measured partial dispersions are invented. Native material input is the signed d-line index/Abbe pair. ELD at source R1/R5 is corroborated by maker coloring, not a license to invent a glass trade name. Real flat glass interfaces R6,R14,R31/R32 remain. R27 is the literal iris; R28 is an air bookkeeping station, omitted by merging D27+D28=70.447 mm. There is no baffle or fake clipping plane.
+| Group | Surfaces | Function                                                                                                                                                 |
+| ----- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| G1    | r1–r14   | Fixed during zooming. Positive G1A collects the beam, negative G1B follows across an 84.4358 mm air space, and positive G1C focuses internally.          |
+| G2    | r15–r19  | Negative variator. Moves 51.9194 mm toward the image from wide to telephoto at infinity.                                                                 |
+| G3    | r20–r22  | Positive cemented doublet. Its motion compensates the image shift as G2 moves. It approaches G4 early in the zoom and then moves back toward the object. |
+| G4    | r23–r36  | Fixed rear group containing the iris, the filter and the final image-forming pair.                                                                       |
 
-The maker views put the plate substantially forward of its patent location. Production candidate D30=13.044700748821896 mm, D32=46.31069925117811 mm, from local art air-ratio2.7236:9.6692 and preserved signed air total59.3554 mm. Literal D30/D32=50.5895/8.7659 remain in source evidence. The reconstruction moves it37.544799 mm objectward. Its global registration discrepancy is about1.20 mm; ±2 mm is catalog-art uncertainty, not manufacturing tolerance. The signed2 mm/nd1.5168/V64.2 is a disclosed optical surrogate, not verified retail CPL stock/thickness. A20 mm clear radius is estimated; the46 mm drop-in product specification is not a clear-bore measurement. Polarization/coating effects are not modeled.
+Sigma’s construction drawing places the filter roughly 37 mm farther forward than the patent does, about 12 mm behind the preceding lens. The model follows the table, which places the filter 50.5895 mm behind r30 and 8.7659 mm ahead of r33. Moving a plane-parallel plate within the same air space leaves the emergent path of every transmitted ray unchanged. [Sigma’s section](https://www.sigma-global.com/lenses/300_800_56_specification_01.jpg) · [Numerical Example 2, p. 8](https://patents.google.com/patent/JP2004085846A/ja)
 
-Seventy-two plate comparisons, literal /production /±2 mm with identical upstream rays, produced zero plate clips among otherwise-transmitted rays and zero added clips. Largest tested front-plate footprint18.526917 mm. Paraxial change <8e-13 mm; unvignetted independent image-point change <3.3e-14 mm, consistent with commuting a plane slab inside uninterrupted air. These checks do not establish actual accessory hardware dimensions.
+## Element-by-Element Analysis
 
-## Literal positions and calculated controls
+Focal lengths below are calculated for each element in air. The catalog glasses have optical constants matching the patent at its quoted precision or within the differences described below. The patent gives no glass trade names.
 
-No radii, glass indices, dispersions or source optical spaces were retuned. Source infinity EFL302.205400615/500.698517088/775.240527081 mm; computed BFL54.898943430/54.786776128/54.738214783 mm versus printed54.90/54.79/54.74 mm. Preserve the printed image planes; no best-focus replacement. Marketing300–800 f/5.6 is distinct from signed design302.21–775.24 f/5.87. Middle EFL is independently computed, not a fabricated signed header.
+### L1 — Positive meniscus
 
-Source seven-metre poses move R11–R14 objectward29.2011 mm. Actual paraxial object-to-film distances6999.522954/6999.360087/6999.714668 mm and magnifications−0.04725990/−0.07830232/−0.12122935. Native conjugate audit finds all three consistent and discriminates image-plane from first-surface reference. The source is7000 mm, not retail6000 mm. No claimed6m or1:6.9 endpoint or measured focus rotation.
+nd = 1.45650, νd = 90.2. CDGM H-FK71 equivalent. Isolated f = +408.28 mm. This first ELD lens receives the widest axial beam at the telephoto end. Its positive power has little primary dispersion.
 
-Ordinary three-station interpolation drifts5.625072 mm. Sixty-five zoom knots retain the three exact source pairs; other knots use PCHIP D14 and total D14+D19+D22, positive-root D19 solution to PCHIP of computed source BFL, and D22 by total. Printed Bf is independently interpolated, exact at source anchors. Native interpolation at1025 samples is monotonic in EFL, positive-gap, maximum residual0.003277977 mm. Seventeen focus samples use inferred vergence parametrization; only the source infinity/seven-metre endpoints at three source zooms are published data. All other slider positions are calculated optical emulation, not observed cam motion.
+### L2 — Negative meniscus
 
-Important mechanical limitation: signed first-to-last track is essentially constant527.327 mm, while printed Bf changes0.16 mm. Thus first-to-image distance drifts0.1599 mm. This inconsistency is retained, not hidden by surface changes. Runtime camera anchoring is a coordinate convention; it does not prove G1/G4 move mechanically or establish a fixed-film factory cam. A factory datum/cam claim remains unsupported.
+nd = 1.77250, νd = 49.6. Ohara S-LAH66 equivalent. Isolated f = −365.35 mm. The rear face is more strongly curved than the front. L2 supplies opposing power and higher dispersion between the two positive ELD lenses in G1A.
 
-## Estimated aperture, geometry and rays
+### L3 — Plano-convex positive
 
-Literal iris plane is retained; diameter and all clear caps are inferred. Native source f/5.87 is calibrated through the entrance bundle, not relabeled retail f/5.6. Native real working f-number differs slightly (~5.91–5.92) from paraxial5.87. Manufacturer F32/nine blades are controls/metadata, not measured blade shape.
+nd = 1.45650, νd = 90.2. CDGM H-FK71 equivalent. Isolated f = +291.66 mm. The second ELD lens has a plane rear face. The beam converges across the long air space behind it.
 
-Default0.90 gap-sag intrusion check fails only R17→R18 when full-aperture finite tele ray requires19.375894 mm radial height. The smallest authorized stage0.95 passes (0.96/0.97 unnecessary). Per-model `checks.gapSagFrac=0.95`, no global change. Estimated19.4 mm paired caps yield independently sampled minimum true co-radial clearance0.240117420 mm and zero render trim across65zooms×5focus samples. All51 full axial marginal cases pass; minimum cap margin0.024105580 mm at tele7m R17 is small and is disclosed, not mechanical metrology.
+### L4 — Biconcave negative
 
-D-line587.5618 nm native/independent Snell comparison:132 pupil/field/aperture cases, no unresolved failures, maximum image-point difference4.93e-13 mm. Axis,70%image radius, both36×24 corner directions, and signed endpoint angles were tested at f/5.87,8,16. Some native off-axis chief/bracket seeds require an independently verified geometric chief or stopped-down chief seed; the physical full-aperture stop is unchanged and cap losses independently categorized. No beam holes are excused as vignetting.
+nd = 1.77250, νd = 49.6. Ohara S-LAH66 equivalent. Isolated f = −128.51 mm. Its equal and opposite radii supply most of the negative power of the fixed subgroup G1B.
 
-At source infinity W/M/T, full-aperture axial D80=16.150/2.396/15.746 µm; seven-metre16.691/3.622/18.120 µm. Exact36×24 corner radius21.633308 mm requires infinity4.083512/2.455602/1.583540 degrees (source endpoint4.1/1.6 separately tested). Corner D80 at source infinity5.224/13.927/21.351 µm; seven-metre4.975/10.916/8.723 µm. Full-open corner retained stop-area weights are approximately49–55% across tested zoom/focus, chiefly limited by estimated front/rear caps. This is model-dependent geometrical pupil retention, not measured transmission, photometric illumination, Fresnel/CPL response or factory vignetting. No field trim; full36×24 corner remains tested. `ray-validation.json` retains all counts, aperture-specific outcomes and failure categories.
+### L5 — Biconvex positive
 
-## Sharpness and native entry point
+nd = 1.74400, νd = 44.9. Hoya LAF2 equivalent. Isolated f = +187.10 mm. This weaker positive lens partially offsets L4 and sets the convergence of the beam entering the focus pair.
 
-Geometric d-line MTF at the authored printed planes, without applied refocus, covers source infinity/seven-metre poses at f/5.87 and8, fields0/.7/1,10/30/50 lp/mm. All36 fields converge after targeted tele-edge128-grid refinement; that refinement uses6530 valid and6362 blocked rays, zero unresolved/unknown flux, max MTF change0.001812. Tele infinity f/5.87 edge S/T30=0.413832/0.809648, S/T50=0.189033/0.577467. MTF format reference radius21.65 mm is the native full-frame convention, distinguished from exact21.633308 mm ray tests. These are simulations, not measured factory MTF. Geometric MTF excludes diffraction; ordinary Abbe interpolation cannot certify anomalous dispersion/APO behavior.
+### L6 — Negative meniscus
 
-Unmodified local LensBuilderPage at this exact pin passed desktop1440×1100 and compact390×844 import, persistence, export and reload with object identity,30 states each across zoom/focus/aperture, no overflow, NaN or browser errors. The external harness supplies generated metadata outside the checkout; no public website upload or source changes. TypeScript strict check and native parse succeed. Two fresh verifier processes reproduce identical output bytes. Final acceptance remains the parent's production-evidence/scoping decision.
+nd = 1.58144, νd = 40.9. Hoya E-FL5 equivalent. Isolated f = −453.52 mm. The convex face points toward the object. Paragraph 0006 describes this orientation ahead of a positive lens as a way to reduce the focus pair’s sensitivity to manufacturing errors.
 
-## Sources and remaining limitations
+### L7 — Plano-convex positive
 
-- Native patent: https://patentimages.storage.googleapis.com/ac/70/9e/65d252fe911d02/JP2004085846A.pdf ; public record https://patents.google.com/patent/JP2004085846A/ja
-- Exact DG catalogue: https://w5.fuji.com.tw/pdf/SIGMA-2006-lens-Japanese.pdf physicalp8.
-- PreDG reused art: https://w5.fuji.com.tw/pdf/SIGMA-lens-English.pdf physicalp8.
-- Maker product: https://www.sigma-global.com/en/lenses/300_800_56/ ; cut https://www.sigma-global.com/lenses/300_800_56_specification_01.jpg
-- Manual: https://sigmauk.com/wp-content/uploads/2018/07/300-800mm-APO-Manual.pdf
+nd = 1.48749, νd = 70.4. Hoya FC5 equivalent. Isolated f = +223.33 mm. L7 gives G1C its net positive power. L6 and L7 move together with a fixed 1.1562 mm air space between them.
 
-Outstanding: own source-pixel readback; exact retail plate position/stock/bore and CPL effects; true mechanical clear apertures and focus/zoom cam; fixed-film source0.16 mm discrepancy; retail6m travel; spectral/APO and manufacturing performance. None is silently promoted to fact. Recommendation: scoped private candidate passes numerical/native tests, subject to parent source review; not an unconditional exact production or release-ready claim.
+### L8 and L9 — Cemented G2 doublet
+
+- L8 is biconvex positive, nd = 1.80518, νd = 25.5, Hoya FD60 equivalent, isolated f = +99.91 mm.
+- L9 is biconcave negative, nd = 1.60625, νd = 63.7, Hoya LBC3N equivalent, isolated f = −73.74 mm.
+
+The more dispersive positive member shares r16 with the less dispersive negative member. Together they form a negative doublet of −292.70 mm focal length.
+
+### L10 — Biconcave negative
+
+nd = 1.77250, νd = 49.6. Ohara S-LAH66 equivalent. Isolated f = −89.83 mm. L10 strengthens the negative variator. Its concave front face opposes the rear face of L9 across only 4.5654 mm of air, which limits the clear radius of both faces.
+
+### L11 and L12 — Cemented G3 doublet
+
+- L11 is biconvex positive, nd = 1.56384, νd = 60.8, Schott N-SK11 equivalent, isolated f = +70.53 mm.
+- L12 is a negative meniscus, nd = 1.80610, νd = 33.3, Hoya NBFD15 equivalent, isolated f = −142.04 mm.
+
+The common r21 interface joins a lower-dispersion positive lens to a higher-dispersion negative lens. The resulting +140.17 mm doublet moves as the zoom compensator.
+
+### L13 — Biconvex positive
+
+nd = 1.48749, νd = 70.4. Hoya FC5 equivalent. Isolated f = +96.59 mm. This low-dispersion singlet receives the beam from G3 and starts the fixed rear relay.
+
+### L14 — Biconcave negative
+
+nd = 1.80610, νd = 40.7. Hoya NBFD13 equivalent. Isolated f = −83.20 mm. Its negative power opposes L13 across a 7.8611 mm air gap. The iris is 2.5692 mm behind its rear face.
+
+### L15 — Biconvex positive
+
+nd = 1.62004, νd = 36.3. Hoya E-F2 equivalent. Isolated f = +143.29 mm. L15 bends the beam toward the axis between the diaphragm and the rear filter.
+
+### Rear drop-in filter — Plane-parallel plate
+
+nd = 1.51680, νd = 64.2. Hoya BSC7 equivalent. The 2.0000 mm plate has zero optical power. Its thickness and refractive index affect back focus in the converging beam.
+
+### L16 — Biconcave negative
+
+nd = 1.78590, νd = 43.9. Hoya NBFD11 equivalent. Isolated f = −43.17 mm. The steep concave front gives this rear singlet the strongest negative power of any individual lens in the design.
+
+### L17 — Biconvex positive
+
+nd = 1.51823, νd = 59.0. Hoya E-C3 equivalent. Isolated f = +73.70 mm. A 0.7967 mm air gap separates it from L16. Its equal and opposite radii bend the emerging rays toward the image.
+
+## Glass Selection and Colour Correction
+
+The two front positive lenses combine the highest Abbe number in the design with substantial positive power. Sigma marks both as ELD in its drawing. Their printed pair of 1.45650 and 90.2 is close to CDGM H-FK71 at 1.45650 and 90.27. This supplies a dispersion curve for the model. The production supplier and the actual partial dispersions remain unknown. [Sigma’s ELD positions](https://www.sigma-global.com/lenses/300_800_56_specification_01.jpg)
+
+The patent addresses colour during focusing as well as at infinity. Claim 3 requires an Abbe number above 64 for the positive member of G1C. L7 has νd = 70.4. Paragraph 0011 connects this choice to changes in axial and lateral colour as the pair moves. All 18 catalog equivalents differ from the source by at most 0.000001 in catalog nd and 0.074 in νd. [Claim 3 and ¶0011](https://patents.google.com/patent/JP2004085846A/ja)
+
+## Zoom and Focus
+
+| Printed infinity quantity                    |     Wide |   Middle | Telephoto |
+| -------------------------------------------- | -------: | -------: | --------: |
+| Focal length (mm)                            |   302.21 |   500.70 |    775.24 |
+| Paraxial focal length from the surfaces (mm) | 302.2054 | 500.6985 |  775.2405 |
+| Back focus from r36 (mm)                     |    54.90 |    54.79 |     54.74 |
+| Paraxial back focus (mm)                     |  54.8989 |  54.7868 |   54.7382 |
+
+Numerical Example 2 gives f/5.87 throughout and a full field of 8.2°–3.2°. The marketed values are f/5.6 and 8.2°–3.1°. In the model the corner chief ray at 21.63 mm image height clears every surface at both ends of focus travel. Clear radii come from Fig. 8, with a small allowance at r11–r14 for the 7 m axial beam. The iris plane is printed and its opening is calculated. [Patent, ¶0019–0022](https://patents.google.com/patent/JP2004085846A/ja) · [Sigma product specifications](https://www.sigma-global.com/en/lenses/300_800_56/)
+
+The three printed zoom positions are supplemented by 62 calculated positions. At infinity d10 stays at 77.3219 mm. The calculated spacings advance d14 and d19 between the printed rows, with d22 determined by their 97.468 mm sum. The image gaps follow the paraxial focus solution and the 0.16 mm drift in the printed back focus. Interpolation leaves at most 0.00335 mm between the sampled infinity image and its specified plane. The first and last glass vertices remain 527.327 mm apart within the rounding of the printed gaps.
+
+Focusing from infinity to 7 m translates G1C by 29.2011 mm toward the object. The gap d10 falls to 48.1208 mm, and d14 grows by the same amount. The patent gives these near spacings at the three printed zoom positions. At the other 62 they are calculated from the same travel. Intermediate distances are approximate. Halfway through the focus travel, the calculated object distance is about 13.74 m against a nominal 14 m.
+
+At 7 m the long end gives a calculated magnification of −0.1212, or 1:8.25. The production lens reaches 6 m and 1:6.9. The patent gives no spacings for that last metre of travel. [Near spacings, ¶0022](https://patents.google.com/patent/JP2004085846A/ja) · [Sigma minimum focus and magnification](https://www.sigma-global.com/en/lenses/300_800_56/)
+
+## Sources
+
+- [JP 2004-085846 A, original Japanese publication with figures and tables](https://patents.google.com/patent/JP2004085846A/ja)
+- [Sigma APO 300–800mm F5.6 EX DG HSM specifications](https://www.sigma-global.com/en/lenses/300_800_56/) and [optical section](https://www.sigma-global.com/lenses/300_800_56_specification_01.jpg)
+- [Sigma Four Thirds lens list](https://press.sigmaphoto.com/corporate/01/available-lenses-for-the-four-thirds-standard-digital-camera-system/) and [APO teleconverter compatibility table](https://www.sigma-global.com/jp/lenses/download/apo_tele_converter_1-4x_ex_dg_2x_ex_dg.pdf)
+- [Sigma’s Photokina 2002 release for the EX IF HSM](https://www.dpreview.com/articles/0339224088/sigmalenses/) and [Japanese Canon-mount DG release listing](https://kakaku.com/item/10505011390/)

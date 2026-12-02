@@ -1,0 +1,50 @@
+# SIGMA APO 300-800mm f/5.6 EX DG HSM — Audit Log
+
+## Source
+
+Tomoki Kono’s _Telephoto Zoom Lens_ (望遠ズームレンズ) was filed by Sigma Corporation on 27 August 2002 as 特願2002-246036 and published on 18 March 2004 as JP 2004-085846 A. Numerical Example 2 (数値実施例2) gives the prescription and both focus states on pp. 7–8. Figure 8 shows the wide-end section. Paragraph 0013 defines the surface radius, axial spacing, d-line index and Abbe number. Lengths are in millimetres. [Japanese publication](https://patents.google.com/patent/JP2004085846A/ja)
+
+## Transcription Check
+
+The radius signs, fixed spacings and 18 index/Abbe pairs agree with the 36 numbered rows. The plane rear faces r6 and r14 and both faces of the 2.0000 mm filter are present. The iris occupies r27. Figure 8 draws r28 as a fixed flare-stop aperture 36.5282 mm behind the iris. The table gives neither a change of medium nor an aperture diameter there. The model omits that flare stop and joins d27 and d28, giving 36.5282 + 33.9188 = 70.4470 mm from the iris to r29.
+
+Paragraphs 0021 and 0022 give d10, d14, d19, d22 and back focus at 302.21, 500.70 and 775.24 mm, both at infinity and at 7000 mm. All six columns agree with the printed spacings. In particular, the middle focal length is printed as 500.70 mm in both tables. The cemented interfaces are r16 in G2 and r21 in G3. [Numerical Example 2, pp. 7–8 and Fig. 8](https://patents.google.com/patent/JP2004085846A/ja)
+
+## First-Order Check
+
+| Quantity, wide / middle / telephoto                                  | Patent                   | Model                                  |
+| -------------------------------------------------------------------- | ------------------------ | -------------------------------------- |
+| Focal length at infinity (mm)                                        | 302.21 / 500.70 / 775.24 | 302.2054 / 500.6985 / 775.2405         |
+| Back focus from r36 at infinity (mm)                                 | 54.90 / 54.79 / 54.74    | 54.8989 / 54.7868 / 54.7382            |
+| Open f-number at infinity                                            | 5.87 throughout          | 5.87 throughout                        |
+| Full diagonal field, wide / telephoto                                | 8.2° / 3.2°              | 8.17° / 3.17° at 21.63 mm image height |
+| Near object-to-image distance (mm)                                   | 7000 / 7000 / 7000       | 6999.523 / 6999.360 / 6999.715         |
+| Image offset for an object 7000 mm from the printed image plane (mm) | —                        | −0.00107 / −0.00392 / −0.00419         |
+
+The signed offsets are paraxial image minus printed image position. Measuring 7 m from r1 instead gives offsets of −1.20, −3.25 and −7.58 mm. All three printed states therefore support the object-to-image reference. The open working f-numbers from the real marginal rays at 7 m are 5.91, 5.91 and 5.91.
+
+The outer glass vertices span 527.327 mm within 0.0001 mm across the three printed zoom positions. Their printed front-vertex-to-image distances are 582.2269, 582.1168 and 582.0670 mm. At infinity, the rounded spacings reproduce paraxial focus to within 0.00335 mm at the zoom positions and between them. At 7 m the corresponding largest sampled difference is 0.00457 mm. Focal length at infinity increases monotonically across the range.
+
+## Values Not Printed in the Patent
+
+- **Clear radii.** The scale for Fig. 8 comes from the 471.198 mm separation between r6 and r36. Measured semi-diameters from front to rear are 71.6 mm (r1–r2), 68.4 (r3–r4), 64.1 (r5–r6), 44.3 (r7–r10), 37.6 (r11–r14), 22.2 (r15–r17), 20.9 (r18–r19), 21.5 (r20–r22), 20.5 (r23–r24), 17.7 (r25–r26), 19.1 (r29–r30), 17.0 (r31–r34) and 17.7 (r35–r36). The drawing supports about ±0.35 mm reading precision. The upper edge supplies the r25–r26 reading where lettering crosses the lower edge.
+- **Clearance at r17 and r18.** The facing spherical profiles meet at a radius of 19.92 mm. The full-aperture axial beam needs up to 19.52 mm. Both curves end at 19.6 mm, leaving 0.1493 mm of axial clearance in the 4.5654 mm air gap. Flat lands extend the drawn rims to 22.2 and 20.9 mm. The combined sag occupies 0.967292 of the gap, so 0.9673 is the smallest four-decimal allowance that admits the profiles.
+- **Iris.** The radius at the printed r27 plane is calculated for f/5.87. The three open radii at the printed stations are 16.135, 16.121 and 16.116 mm.
+- **Zoom.** Positions 0, 32 and 64 reproduce the printed columns. At the 62 calculated positions, d10 stays fixed at infinity. A shape-preserving interpolation advances d14 between printed rows. The choice of d19 places the paraxial image on the smoothly varying back-focus curve, and d22 follows from the constant sum of the three zoom gaps. The rounded sums lie between 97.4679 and 97.4681 mm. The image gaps retain the printed 0.16 mm back-focus drift. The closest approach of G3 to G4 occurs near 385 mm, where d22 is about 1.01 mm.
+- **Focus.** The two focus positions at each zoom are infinity and 7 m. G1C travels 29.2011 mm toward the object. Only the three printed zoom positions give the near spacings directly. At the other 62 zooms, subtracting this travel from d10 and adding it to d14 gives the near state. The two endpoints do not determine the focus-distance scale between them. For example, halfway to close focus the object-to-image distance is about 13.74 m. Setting the object exactly 14 m from the image gives 0.88 mm of telephoto defocus there.
+- **Glass.** The catalog rows in the analysis supply dispersion curves. All match the printed d-line index within 0.000001 using catalog nd, and the largest Abbe-number difference is +0.074 for CDGM H-FK71. The ELD designation for L1 and L3 is inferred from their positions in Sigma’s colour-coded section. [Sigma drawing](https://www.sigma-global.com/lenses/300_800_56_specification_01.jpg)
+
+## Product Identification
+
+Sigma’s drawing agrees with the vertices of Example 2 through G1, G2 and G3. The difference at r2–r19 is 0.4 mm RMS when the powered endpoints set the scale. The section contains both ELD positions in G1A, two lenses moving together in G1C, the negative and positive cemented pairs of G2 and G3, and the rear filter among the five powered lenses of G4. Counting the filter gives Sigma’s 18 elements in 16 construction groups. Example 1 has one fewer lens and only one focusing element. Examples 1 and 3 miss powered vertices by up to 30 and 23 mm respectively. This is strong evidence for the identification. Sigma’s published drawing does not specify factory radii or tolerances. [Figure 8 and alternative examples](https://patents.google.com/patent/JP2004085846A/ja) · [Sigma construction drawing](https://www.sigma-global.com/lenses/300_800_56_specification_01.jpg)
+
+## Corrections, 2026-12-02
+
+- Sigma’s section places the filter about 12 mm behind the preceding lens, roughly 37 mm farther forward than its patent position. The model follows the printed gaps of 50.5895 mm after r30 and 8.7659 mm after r32. Translating a plane-parallel plate within a single air space preserves the path of each transmitted ray. [Sigma section](https://www.sigma-global.com/lenses/300_800_56_specification_01.jpg) · [Patent table, p. 8](https://patents.google.com/patent/JP2004085846A/ja)
+- Figure 8 gives 37.6 mm for the rims of G1C at wide-angle infinity. At telephoto and 7 m, the axial rays through the open iris reach 38.497, 37.823, 37.818 and 37.704 mm at r11–r14. The clear radii are therefore 38.5, 37.9, 37.9 and 37.8 mm, the smallest tenths admitting that beam. The remaining rims follow the figure, including the 17.0 mm filter radius and the lands at r17–r18.
+- The patent aperture and field are retained. The geometry has positive edge clearance throughout zoom and focus travel. All zoom positions pass the infinity aperture and full-frame corner checks. At both infinity and 7 m the axial marginal ray and the chief ray at 21.63 mm clear every optical surface. Portions of the off-axis pupil are vignetted.
+- The catalog uses Sigma’s 300–800 mm f/5.6 name, 6 m minimum, nine blades and f/32 minimum aperture. The optical design gives 302.21–775.24 mm at f/5.87. Sigma’s SA, EF and F full-frame versions and its Four Thirds version are documented separately. [Sigma specifications](https://www.sigma-global.com/en/lenses/300_800_56/) · [Sigma Four Thirds list](https://press.sigmaphoto.com/corporate/01/available-lenses-for-the-four-thirds-standard-digital-camera-system/)
+
+## Remaining Questions
+
+The patent supplies no spacings for the retail 6 m setting or measured zoom and focus cams. The factory glass melts, clear bores, precise land profiles, the diameter of the r28 flare stop and the polarizing filter’s optical stock remain unknown. These details limit an estimate of corner illumination from the section alone.
