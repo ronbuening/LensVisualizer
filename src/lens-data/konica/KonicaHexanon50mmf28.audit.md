@@ -54,7 +54,7 @@ At infinity the model gives 49.989 mm effective focal length, f/2.80 and 40.126 
 2026-11-30 glass review:
 
 - L1 and L5 changed from unmatched to Hoya BAF10 as a spectral proxy. The catalog row is 1.67003/47.19, which is 0.00039 lower in index and 0.09 higher in Abbe number than the printed 1.67042/47.1.
-- A spectral proxy keeps the printed index and Abbe number. It takes only the shape of the dispersion curve from a catalog glass within 0.002 in index and 0.25 in Abbe number, and it does not identify the 1951 glass. The change moves the calculated violet focus by about 0.02 mm.
+- The prescription records the printed index and Abbe number. The colour calculation starts at the printed d-line index and takes wavelength differences from the catalog glass, without rescaling them to the printed Abbe number. The proxy lies within 0.002 in index and 0.25 in Abbe number; it does not identify the 1951 glass. The change moves the calculated violet focus by about 0.02 mm.
 
 2026-12-02 diagram review:
 
