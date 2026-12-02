@@ -106,7 +106,7 @@ nd = 1.51823, νd = 59.0 (E-C3, Hoya catalog). Isolated f = +73.70 mm. A 0.7967 
 
 The two front positive lenses combine substantial power with the highest Abbe number in the design. Sigma marks both as ELD. For their printed index of 1.45650 and Abbe number of 90.2, the model uses the dispersion curve of FCD10, a discontinued Hoya fluorocrown. Hoya lists 1.45650 and 90.27 for that glass. The production supplier and the partial dispersions of the installed glasses remain unknown. [Sigma’s ELD positions](https://www.sigma-global.com/lenses/300_800_56_specification_01.jpg) · [Hoya optical glass data](https://www.hoya-opticalworld.com/english/datadownload/index.html)
 
-Claim 3 requires an Abbe number above 64 for the positive member of G1C. L7 has νd = 70.4. Paragraph 0011 links this choice to changes in axial and lateral colour during focusing. Across the 17 lenses and filter, the catalog indices agree with the five decimal places printed in the patent. The largest difference in νd is 0.074. [Claim 3 and ¶0011](https://patents.google.com/patent/JP2004085846A/ja)
+Claim 3 requires an Abbe number above 64 for the positive member of G1C. L7 has νd = 70.4. Paragraph 0011 links this choice to changes in axial and lateral colour during focusing. Across the 17 lenses and filter, the catalog indices agree with the five decimal places printed in the patent. The largest difference in νd is 0.07. [Claim 3 and ¶0011](https://patents.google.com/patent/JP2004085846A/ja)
 
 ## Zoom and Focus
 
