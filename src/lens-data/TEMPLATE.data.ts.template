@@ -189,14 +189,15 @@ const LENS_DATA = {
   /* ── Focus ── See LENS_DATA_SPEC.md § Focus (focus) */
   focus: {
     closeFocusM: 0.45, // REQUIRED: close focus distance in metres, object to image
+    // range: { kind: "finite", farFocusM: 0.6 }, // or { kind: "fixed" } for one distance
     description: "Description of the focus mechanism.", // optional: shown in the UI
     // keyframes: [0, 0.72, 1],     // optional normalized focus coordinates for 3+ published states (default [0, 1])
-    // published: [1],              // prime only: keyframes the source tabulates beyond infinity; § Published Stations
+    // published: [1],              // prime only: source-tabulated keyframes, see § Published Stations
   },
 
   /* ── Variable air gaps ── keyed by the label of the surface each gap follows; only gaps that change with focus or
-   *    zoom. values[zoomStation][focusKeyframe]: a prime has one row; a zoom one row per station (zoom-only gaps
-   *    repeat the value). The surface itself writes no d. See LENS_DATA_SPEC.md § Gaps (gaps). */
+   *    zoom. A prime has one row and a zoom has one row per station. The surface itself writes no d.
+   *    See LENS_DATA_SPEC.md § Gaps (gaps) for each row's thicknesses. */
   gaps: {
     "17A": { label: "BF", values: [[0.0, 0.0]] }, // prime: [infinity, close focus]
     // Zoom: "17A": { label: "BF", values: [[18.74, 22.59], [16.0, 20.0], [19.5, 23.8]] }, // one row per station
