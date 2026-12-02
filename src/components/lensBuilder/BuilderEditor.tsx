@@ -7,7 +7,13 @@ import {
   loadLenses,
   publicAuthoredInputForKey,
 } from "../../utils/catalog/lensCatalog.js";
-import { createTemplate, copyCatalogInput, type DraftValidation } from "../../lensBuilder/draft.js";
+import {
+  createTemplate,
+  copyCatalogInput,
+  setDraftFocusKind,
+  type DraftFocusKind,
+  type DraftValidation,
+} from "../../lensBuilder/draft.js";
 import { exportDataTs, exportJson, importJson, draftFilename } from "../../lensBuilder/serialize.js";
 import { requireUntrustedDraft, MAX_DRAFT_BYTES } from "../../lensBuilder/untrusted.js";
 import { LENS_KEY_PATTERN } from "../../optics/validation.js";
@@ -144,6 +150,7 @@ export default function BuilderEditor({
   const disabledStyle = (disabled: boolean): CSSProperties =>
     disabled ? { opacity: 0.45, cursor: "not-allowed" } : {};
   const field = builderInputStyle(t, false, touch);
+  const focusRange = draft.focus.range;
 
   return (
     <BuilderTouchContext.Provider value={touch}>
@@ -433,13 +440,41 @@ export default function BuilderEditor({
                 onChange({ ...draft, aperture });
               }}
             />
+            <label style={{ display: "grid", alignContent: "start", gap: 3, minWidth: 0 }}>
+              <span style={builderCaptionStyle(t)}>Focus range</span>
+              <select
+                data-draft-edit
+                value={focusRange?.kind ?? "infinity"}
+                style={field}
+                onChange={(event) => {
+                  const kind = event.target.value as DraftFocusKind;
+                  run(() => onChange(setDraftFocusKind(draft, kind)));
+                }}
+              >
+                <option value="infinity">Infinity</option>
+                <option value="finite">Finite range</option>
+                <option value="fixed">Fixed distance</option>
+              </select>
+            </label>
             <CommitInput
-              label="Close focus (m)"
+              key={focusRange?.kind === "fixed" ? "fixed" : "close"}
+              label={focusRange?.kind === "fixed" ? "Fixed focus (m)" : "Close focus (m)"}
               value={draft.focus.closeFocusM}
               theme={t}
               numeric
               onCommit={(s) => onChange({ ...draft, focus: { ...draft.focus, closeFocusM: Number(s) } })}
             />
+            {focusRange?.kind === "finite" && (
+              <CommitInput
+                label="Far focus (m)"
+                value={focusRange.farFocusM}
+                theme={t}
+                numeric
+                onCommit={(s) =>
+                  onChange({ ...draft, focus: { ...draft.focus, range: { kind: "finite", farFocusM: Number(s) } } })
+                }
+              />
+            )}
             <CommitInput
               label="Vertical fill"
               title="layout.yScFill: the share of the diagram height the largest element fills"

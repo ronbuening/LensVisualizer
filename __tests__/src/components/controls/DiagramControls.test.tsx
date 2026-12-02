@@ -11,6 +11,7 @@ import type { LensData, RuntimeLens } from "../../../../src/types/optics.js";
 import { formatDist, formatFNumber } from "../../../../src/optics/optics.js";
 import type { ParaxialWorkingFNumberResult } from "../../../../src/optics/optics.js";
 import { LENS_CATALOG } from "../../../../src/utils/catalog/lensCatalog.js";
+import { createTemplate, setDraftFocusKind } from "../../../../src/lensBuilder/draft.js";
 
 afterEach(() => cleanup());
 
@@ -91,6 +92,37 @@ function renderControls(
 }
 
 describe("DiagramControls", () => {
+  it("shows the sole distance and disables the focus slider on a fixed-focus lens", () => {
+    const L = buildLens(setDraftFocusKind(createTemplate(), "fixed"));
+    const { callbacks } = renderControls(L, { focusT: 1, patentPositions: true });
+    const slider = screen.getByRole("slider", { name: "Fixed focus" }) as HTMLInputElement;
+    expect(slider.disabled).toBe(true);
+    expect(slider.value).toBe("0");
+    expect(screen.getByTitle("Fixed focus distance")).toContain(slider);
+    expect(screen.getByText(formatDist(0, L))).toBeTruthy();
+    expect(screen.queryByText("∞")).toBeNull();
+    fireEvent.change(slider, { target: { value: "1" } });
+    expect(callbacks.onFocusChange).not.toHaveBeenCalled();
+  });
+
+  it("remaps a finite far-end focus distance when zoom changes the endpoints", () => {
+    const zoom = buildVariableStopGapLens([
+      [1, 2],
+      [2, 3],
+      [3, 4],
+    ]);
+    const L: RuntimeLens = {
+      ...zoom,
+      focusRange: { kind: "finite", farFocusM: 0.6 },
+      zoomFarFocusM: [0.6, 0.6, 0.8],
+      zoomCloseFocusM: [0.3, 0.3, 0.4],
+    };
+    const { callbacks } = renderControls(L, { focusT: 0 });
+    expect(screen.queryByText("∞")).toBeNull();
+    fireEvent.change(screen.getByRole("slider", { name: "ZOOM" }), { target: { value: "1" } });
+    expect(callbacks.onZoomChange.mock.calls[0][1]).toBeCloseTo(1 / 3, 12);
+  });
+
   it.each([
     [0.5, 2 / 3],
     [1, 1],

@@ -11,6 +11,9 @@ import type { Dispatch } from "react";
 import type { LensState, LensAction } from "../../../../src/types/state.js";
 import { parseSharedMtfSettings } from "../../../../src/utils/state/mtfUrlState.js";
 import { DEFAULT_MTF_PREFERENCES } from "../../../../src/utils/state/mtfPreferences.js";
+import useLensState from "../../../../src/utils/state/useLensState.js";
+import { ingestLens } from "../../../../src/optics/buildLens.js";
+import { createTemplate, setDraftFocusKind } from "../../../../src/lensBuilder/draft.js";
 
 function makeState(overrides: Partial<LensState> = {}): LensState {
   return { ...createInitialState({}, {}, true, CATALOG_KEYS), ...overrides };
@@ -39,6 +42,31 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
+});
+
+it("normalizes a fixed lens's initial and history focus URLs to its sole coordinate", () => {
+  const lens = ingestLens(setDraftFocusKind(createTemplate(), "fixed")).prescription;
+  Object.defineProperty(LENS_CATALOG, lens.key, { configurable: true, value: lens });
+  const url = `/lens/${lens.key}/?focus=1`;
+  window.history.replaceState({}, "", url);
+  const { result, unmount } = renderHook(() => {
+    const [state, dispatch] = useLensState([lens.key], lens.key);
+    useURLSync(state, dispatch, null, true, false);
+    return state.sliders.focusT;
+  });
+  try {
+    expect(result.current).toBe(0);
+    act(() => vi.advanceTimersByTime(100));
+    expect(window.location.search).toBe("");
+    window.history.replaceState({}, "", url);
+    act(() => window.dispatchEvent(new PopStateEvent("popstate")));
+    expect(result.current).toBe(0);
+    act(() => vi.advanceTimersByTime(100));
+    expect(window.location.search).toBe("");
+  } finally {
+    unmount();
+    Reflect.deleteProperty(LENS_CATALOG, lens.key);
+  }
 });
 
 /* ── Immediate URL update on lens selection change ── */

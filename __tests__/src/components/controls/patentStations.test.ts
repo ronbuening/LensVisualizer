@@ -3,6 +3,7 @@ import {
   focusStationOptions,
   focusTAfterZoomStep,
   patentStationNotes,
+  resolvePatentStation,
   zoomStationOptions,
 } from "../../../../src/components/controls/patentStations.js";
 import { attachFixtureTeleconverter as attachTeleconverter } from "../../optics/constructionFixtures.js";
@@ -10,6 +11,8 @@ import type { ZoomVarRange } from "../../../../src/types/optics.js";
 import { formatDist, formatDistanceM } from "../../../../src/optics/optics.js";
 import { publishedFocusStations } from "../../../../src/optics/publishedStations.js";
 import { prepareRuntimeState } from "../../../../src/optics/state/runtimeAdapters.js";
+import { buildLens } from "../../../../src/optics/buildLens.js";
+import { createTemplate, setDraftFocusKind } from "../../../../src/lensBuilder/draft.js";
 import {
   build,
   buildSimplePositiveElementLens,
@@ -25,6 +28,33 @@ const ZOOM_RANGE: ZoomVarRange = [
 ];
 
 describe("patent station labels", () => {
+  it("labels a certified fixed-focus keyframe 0 by distance", () => {
+    const draft = setDraftFocusKind(createTemplate(), "fixed");
+    draft.focus.conjugates = [
+      {
+        zoomStation: 0,
+        keyframe: 0,
+        objectDistanceMm: 1000,
+        distanceReference: "image-plane",
+        source: "Synthetic table",
+      },
+    ];
+    expect(focusStationOptions(buildLens(draft), 0, 0)).toEqual([
+      {
+        id: 0,
+        label: "1.00 m",
+        ariaLabel: "Focus 1.00 m",
+        title: "Source-certified conjugate; the distance is the source's: Synthetic table",
+      },
+    ]);
+  });
+
+  it("keeps the continuous controls available for a finite lens with no published focus row", () => {
+    const L = buildLens(setDraftFocusKind(createTemplate(), "fixed"));
+    expect(focusStationOptions(L, 0, 0)).toEqual([]);
+    expect(resolvePatentStation(L, 0, 0)).toBeNull();
+  });
+
   it("labels zoom stations by their authored focal length and offers none for a prime", () => {
     const zoom = buildVariableStopGapLens(ZOOM_RANGE, "test-labels-zoom", undefined, {
       zoomPositions: [80, 82.5, 85.129],

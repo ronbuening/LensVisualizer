@@ -8,7 +8,10 @@ import { buildSimplePositiveElementLens, buildVariableStopGapLens } from "../opt
 import themes from "../../../src/utils/theme/themes.js";
 import type { RuntimeLens } from "../../../src/types/optics.js";
 import type { ParaxialWorkingFNumberResult } from "../../../src/optics/optics.js";
-import { computeAperturePair } from "../../../src/comparison/comparisonSliders.js";
+import { computeAperturePair, computeFocusPair } from "../../../src/comparison/comparisonSliders.js";
+import { buildLens } from "../../../src/optics/buildLens.js";
+import { formatDist } from "../../../src/optics/optics.js";
+import { createTemplate, setDraftFocusKind } from "../../../src/lensBuilder/draft.js";
 import type {
   AperturePairResult,
   FocusPairResult,
@@ -58,6 +61,7 @@ function renderSharedSliders({
   sharedZoomT = 0.5,
   sharedStopdownT = 0.3,
   currentAperturePair = aperturePair,
+  currentFocusPair = focusPair,
   isWide = true,
   sharedShiftMm = 0,
   sharedTiltDeg = 0,
@@ -86,6 +90,7 @@ function renderSharedSliders({
   sharedZoomT?: number;
   sharedStopdownT?: number;
   currentAperturePair?: AperturePairResult;
+  currentFocusPair?: FocusPairResult;
   isWide?: boolean;
   sharedShiftMm?: number;
   sharedTiltDeg?: number;
@@ -125,7 +130,7 @@ function renderSharedSliders({
         onFocusPointerDown={onFocusPointerDown}
         onAperturePointerDown={onAperturePointerDown}
         onSliderPointerUp={onSliderPointerUp}
-        focusPair={focusPair}
+        focusPair={currentFocusPair}
         aperturePair={currentAperturePair}
         zoomPair={zoomPair}
         movementPair={movementPair}
@@ -160,6 +165,16 @@ function renderSharedSliders({
 
 describe("SharedSlidersBar", () => {
   afterEach(() => cleanup());
+
+  it("disables shared focus for two fixed panes and shows their individual distances", () => {
+    const L = buildLens(setDraftFocusKind(createTemplate(), "fixed"));
+    renderSharedSliders({ LA: L, LB: L, currentFocusPair: computeFocusPair(0, L, L) });
+    expect((screen.getByRole("slider", { name: "FOCUS" }) as HTMLInputElement).disabled).toBe(true);
+    expect(screen.getByText("Fixed focus")).toBeTruthy();
+    expect(screen.getByText(`A: ${formatDist(0, L)}`)).toBeTruthy();
+    expect(screen.getByText(`B: ${formatDist(0, L)}`)).toBeTruthy();
+    expect(screen.queryByText("∞")).toBeNull();
+  });
 
   it("lets presets and keyboard changes pass a sticky limit while drags still stop", () => {
     const dispatch = vi.fn();

@@ -6,7 +6,13 @@
  * different maximum apertures) with clamping past common points.
  */
 
-import { closeFocusAtZoom, remapFocusDistance } from "../optics/optics.js";
+import {
+  closeFocusAtZoom,
+  farFocusAtZoom,
+  formatDistanceM,
+  isFiniteOnlyFocus,
+  remapFocusDistance,
+} from "../optics/optics.js";
 import { getGroupMovementAvailability } from "../optics/analysis.js";
 import type { RuntimeLens } from "../types/optics.js";
 import { FOCUS_INFINITY_CUTOFF, fopenAtZoomClamped as fopenAtZoom } from "../optics/optics.js";
@@ -20,6 +26,8 @@ export interface FocusPairResult {
   commonPoint: number;
   minCloseFocus: number;
   maxCloseFocus: number;
+  /** Shared far endpoint in metres. Null means infinity, absent means the legacy request scale. */
+  farFocusM?: number | null;
 }
 
 export interface AperturePairResult {
@@ -62,8 +70,8 @@ export interface MovementPairResult {
 /**
  * Compute per-lens focusT values from a shared slider position.
  *
- * sharedT: 0 = infinity, 1 = closest-focusing lens's min distance
- * The "common point" is where the less-capable lens hits its close-focus limit.
+ * The shared slider spans the movable panes' far and near endpoints in reciprocal distance. The common point
+ * marks the nearer end of the overlap where a pane first hits its close-focus limit.
  */
 export function computeFocusPair(
   sharedT: number,
@@ -76,6 +84,13 @@ export function computeFocusPair(
   const closB: number = closeFocusAtZoom(zoomB, LB);
   const modeledA = getGroupMovementAvailability(LA).focus;
   const modeledB = getGroupMovementAvailability(LB).focus;
+  if (isFiniteOnlyFocus(LA) || isFiniteOnlyFocus(LB)) {
+    return computeFiniteFocusPair(
+      sharedT,
+      { close: closA, far: farFocusAtZoom(zoomA, LA), modeled: isFiniteOnlyFocus(LA) || modeledA },
+      { close: closB, far: farFocusAtZoom(zoomB, LB), modeled: isFiniteOnlyFocus(LB) || modeledB },
+    );
+  }
   // Product minimum-focus metadata alone does not establish modeled focus travel.
   const endpoints = [...(modeledA ? [closA] : []), ...(modeledB ? [closB] : [])];
   const minClose = endpoints.length ? Math.min(...endpoints) : 0;
@@ -89,6 +104,64 @@ export function computeFocusPair(
   const focusB: number = modeledB ? Math.min((sharedT * closB) / minClose, 1.0) : 0;
 
   return { focusA, focusB, commonPoint, minCloseFocus: minClose, maxCloseFocus: maxClose };
+}
+
+interface PaneFocusRange {
+  close: number;
+  far: number | null;
+  modeled: boolean;
+}
+
+function farVergence(far: number | null): number {
+  return far === null ? 0 : 1 / far;
+}
+
+function focusVergenceAt(t: number, far: number | null, close: number): number {
+  if (close === far || close <= 0) return farVergence(far);
+  return (1 - t) * farVergence(far) + t / close;
+}
+
+function focusPositionAt(vergence: number, far: number | null, close: number): number {
+  if (close <= 0) return 0;
+  const start = farVergence(far);
+  const travel = 1 / close - start;
+  return travel > 0 ? Math.max(0, Math.min(1, (vergence - start) / travel)) : 0;
+}
+
+function computeFiniteFocusPair(sharedT: number, a: PaneFocusRange, b: PaneFocusRange): FocusPairResult {
+  // Fixed panes report their own distance without adding slider travel that neither movable pane can use.
+  const canMove = ({ close, far, modeled }: PaneFocusRange) => modeled && close !== far;
+  const moving = [a, b].filter(canMove);
+  if (moving.length === 0) {
+    const fixed = [a, b].find(({ far }) => far !== null);
+    const distance = fixed?.far ?? null;
+    return {
+      focusA: 0,
+      focusB: 0,
+      commonPoint: 0,
+      minCloseFocus: distance ?? 0,
+      maxCloseFocus: distance ?? 0,
+      farFocusM: distance,
+    };
+  }
+
+  const minCloseFocus = Math.min(...moving.map(({ close }) => close));
+  const maxCloseFocus = Math.max(...moving.map(({ close }) => close));
+  const farFocusM = moving.some(({ far }) => far === null) ? null : Math.max(...moving.map(({ far }) => far!));
+  const requested = focusVergenceAt(sharedT, farFocusM, minCloseFocus);
+  const overlapStart = Math.max(...moving.map(({ far }) => farVergence(far)));
+  const commonPoint =
+    moving.length > 1 && overlapStart <= 1 / maxCloseFocus
+      ? focusPositionAt(1 / maxCloseFocus, farFocusM, minCloseFocus)
+      : 0;
+  return {
+    focusA: canMove(a) ? focusPositionAt(requested, a.far, a.close) : 0,
+    focusB: canMove(b) ? focusPositionAt(requested, b.far, b.close) : 0,
+    commonPoint,
+    minCloseFocus,
+    maxCloseFocus,
+    farFocusM,
+  };
 }
 
 /**
@@ -148,9 +221,13 @@ function fToStopdownT(fNumber: number, FOPEN: number, maxFstop: number): number 
 
 /**
  * Format the shared focus distance from shared slider position.
- * Uses the closest-focusing lens's closeFocusM as the reference.
+ * @param sharedT - shared control position [0, 1]
+ * @param minCloseFocusM - closest reachable endpoint in metres
+ * @param farFocusM - far endpoint in metres or null for infinity, omitted for the legacy request scale
+ * @returns the distance requested by the shared slider
  */
-export function formatSharedFocusDist(sharedT: number, minCloseFocusM: number): string {
+export function formatSharedFocusDist(sharedT: number, minCloseFocusM: number, farFocusM?: number | null): string {
+  if (farFocusM !== undefined) return formatDistanceM(1 / focusVergenceAt(sharedT, farFocusM, minCloseFocusM));
   if (sharedT < FOCUS_INFINITY_CUTOFF) return "\u221e";
   const d: number = minCloseFocusM / sharedT;
   if (d >= 100) return `${Math.round(d)} m`;
@@ -229,6 +306,13 @@ export function comparisonFocusAfterZoom(
   const nextZoom = computeZoomPair(nextZoomT, LA, LB);
   const previous = computeFocusPair(sharedFocusT, LA, LB, previousZoom.zoomA, previousZoom.zoomB);
   const next = computeFocusPair(0, LA, LB, nextZoom.zoomA, nextZoom.zoomB);
+  if (previous.farFocusM !== undefined && next.farFocusM !== undefined) {
+    return focusPositionAt(
+      focusVergenceAt(sharedFocusT, previous.farFocusM, previous.minCloseFocus),
+      next.farFocusM,
+      next.minCloseFocus,
+    );
+  }
   return remapFocusDistance(sharedFocusT, previous.minCloseFocus, next.minCloseFocus);
 }
 

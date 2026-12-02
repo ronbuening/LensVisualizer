@@ -68,7 +68,11 @@ describe("builder untrusted input gate", () => {
         { farFocusM: 3, focalLengthMm: 50 },
       ],
     };
-    draft.gaps!["6"].values.push([41, 44]);
+    // Back spacings put the template's paraxial object at the declared 2 m, 3 m and 1 m endpoints.
+    draft.gaps!["6"].values = [
+      [41.9, 43.3],
+      [41.47, 43.31],
+    ];
     expect(parseUntrustedDraft(draft).ok).toBe(true);
     const source = exportDataTs(draft);
     expect(source).toContain('focus: { closeFocusM: 1, range: { kind: "finite", farFocusM: 2 } }');
@@ -76,7 +80,7 @@ describe("builder untrusted input gate", () => {
     expect(importJson(exportJson(draft))).toEqual(draft);
     draft.focus.range = { kind: "fixed" };
     draft.zoom.stations.forEach((station) => delete station.farFocusM);
-    draft.gaps!["6"].values = [[41], [42]];
+    draft.gaps!["6"].values = [[43.3], [43.31]];
     expect(importJson(exportJson(draft))).toEqual(draft);
   });
 

@@ -21,6 +21,51 @@ const lensA = build({ ...focusData, closeFocusM: 0.45, nominalFno: 1, maxFstop: 
 const lensB = build({ ...focusData, closeFocusM: 0.9, nominalFno: 1.93, maxFstop: 16 });
 
 describe("computeFocusPair", () => {
+  const finite: RuntimeLens = { ...lensA, closeFocusM: 0.3, focusRange: { kind: "finite", farFocusM: 0.6 } };
+  const fixed: RuntimeLens = { ...buildSimplePositiveElementLens(), closeFocusM: 0.25, focusRange: { kind: "fixed" } };
+
+  it("requests a reciprocal distance for finite panes and holds the fixed pane at its own distance", () => {
+    const pair = computeFocusPair(0.5, finite, fixed);
+    expect(formatSharedFocusDist(0, pair.minCloseFocus, pair.farFocusM)).toBe("60 cm");
+    expect(formatSharedFocusDist(0.5, pair.minCloseFocus, pair.farFocusM)).toBe("40 cm");
+    expect(pair.focusA).toBeCloseTo(0.5, 12);
+    expect(pair.focusB).toBe(0);
+    expect(focusDistanceAt(pair.focusB, fixed)).toBe(0.25);
+    expect(computeFocusPair(1, finite, fixed).focusA).toBe(1);
+  });
+
+  it("clamps a finite pane at either endpoint when comparing with an infinity lens", () => {
+    const far = computeFocusPair(0, lensB, finite);
+    expect(formatSharedFocusDist(0, far.minCloseFocus, far.farFocusM)).toBe("∞");
+    expect(far.focusA).toBe(0);
+    expect(far.focusB).toBe(0);
+    const close = computeFocusPair(1, lensB, finite);
+    expect(close.focusA).toBe(1);
+    expect(close.focusB).toBe(1);
+  });
+
+  it("keeps a shared finite request across zoom and clamps it if the new range excludes it", () => {
+    const zoom: RuntimeLens = {
+      ...buildVariableStopGapLens([
+        [1, 2],
+        [2, 3],
+        [3, 4],
+      ]),
+      closeFocusM: finite.closeFocusM,
+      focusRange: finite.focusRange,
+      zoomCloseFocusM: [0.3, 0.3, 0.4],
+      zoomFarFocusM: [0.6, 0.6, 0.8],
+    };
+    expect(comparisonFocusAfterZoom(0, 0, 1, zoom, fixed)).toBeCloseTo(1 / 3, 12);
+    expect(comparisonFocusAfterZoom(1, 0, 1, zoom, fixed)).toBe(1);
+  });
+
+  it("keeps both fixed panes at zero and gives the request a finite endpoint", () => {
+    const pair = computeFocusPair(1, fixed, { ...fixed, closeFocusM: 0.5 });
+    expect([pair.focusA, pair.focusB, pair.commonPoint]).toEqual([0, 0, 0]);
+    expect(formatSharedFocusDist(1, pair.minCloseFocus, pair.farFocusM)).toBe("25 cm");
+  });
+
   it("excludes unmodeled travel from both the request scale and per-panel focus", () => {
     const fixed = buildSimplePositiveElementLens();
     for (const shared of [0, 0.5, 1]) {

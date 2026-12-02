@@ -15,7 +15,7 @@ import { forwardRef, memo } from "react";
 import InventorLinks from "../content/InventorLinks.js";
 import LiteratureCitation from "../content/LiteratureCitation.js";
 import PatentNumberLink from "../content/PatentNumberLink.js";
-import { eflAtZoomClamped as eflAtZoom, formatDist, formatFNumber } from "../../optics/optics.js";
+import { eflAtZoomClamped as eflAtZoom, formatDist, formatFNumber, isFiniteOnlyFocus } from "../../optics/optics.js";
 import { fisheyeProjectionFocalLengthAtZoom, isFisheyeProjection } from "../../optics/projection.js";
 import { toggleGroup, toggleBtn, headerStrip } from "../../utils/style/styles.js";
 import CollapseButton from "./CollapseButton.js";
@@ -388,28 +388,32 @@ const DiagramHeader = memo(
                 />
                 {/* Ray mode */}
                 <div style={toggleGroup(t, { width: "100%" })}>
-                  {[
-                    { label: "FROM \u221e", val: false, icon: "\u2225" },
-                    { label: "TRACKS FOCUS", val: true, icon: "\u27e9" },
-                  ].map(({ label, val, icon }) => (
-                    <button
-                      key={label}
-                      onClick={() => onRayTracksFChange?.(val)}
-                      style={toggleBtn(t, rayTracksF === val, { hasRightBorder: !val, gap: 4 })}
-                    >
-                      <span
-                        style={{
-                          fontSize: 11,
-                          fontWeight: 700,
-                          lineHeight: 1,
-                          opacity: rayTracksF === val ? 1 : 0.4,
-                        }}
+                  {isFiniteOnlyFocus(L) ? (
+                    <span style={{ ...toggleBtn(t, true), cursor: "default" }}>FROM OBJECT</span>
+                  ) : (
+                    [
+                      { label: "FROM \u221e", val: false, icon: "\u2225" },
+                      { label: "TRACKS FOCUS", val: true, icon: "\u27e9" },
+                    ].map(({ label, val, icon }) => (
+                      <button
+                        key={label}
+                        onClick={() => onRayTracksFChange?.(val)}
+                        style={toggleBtn(t, rayTracksF === val, { hasRightBorder: !val, gap: 4 })}
                       >
-                        {icon}
-                      </span>
-                      <span>{label}</span>
-                    </button>
-                  ))}
+                        <span
+                          style={{
+                            fontSize: 11,
+                            fontWeight: 700,
+                            lineHeight: 1,
+                            opacity: rayTracksF === val ? 1 : 0.4,
+                          }}
+                        >
+                          {icon}
+                        </span>
+                        <span>{label}</span>
+                      </button>
+                    ))
+                  )}
                 </div>
                 {/* Ray density */}
                 <div style={toggleGroup(t, { width: "100%" })}>

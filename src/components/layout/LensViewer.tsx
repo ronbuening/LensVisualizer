@@ -49,7 +49,8 @@ import _OPTICS_PRIMER_INTERMEDIATE_MD from "../../content/OpticsPrimerIntermedia
 import _ABERRATIONS_PRIMER_SIMPLE_MD from "../../content/AberrationsPrimerSimple.md?raw";
 import _ABERRATIONS_PRIMER_INTERMEDIATE_MD from "../../content/AberrationsPrimerIntermediate.md?raw";
 import { stripFrontmatter } from "../../utils/content/stripFrontmatter.js";
-import useLensState from "../../utils/state/useLensState.js";
+import useLensState, { loadedFocusRange } from "../../utils/state/useLensState.js";
+import { isFiniteOnlyFocus } from "../../optics/optics.js";
 import useMediaQuery from "../../utils/useMediaQuery.js";
 import { ENABLE_ANALYSIS_VIEW } from "../../utils/featureFlags.js";
 import {
@@ -317,7 +318,16 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
   const showCompareBtn = true;
 
   /* ── Controls bar props (shared between comparison and mobile instances) ── */
-  const controlsBarProps = useMemo(() => ({ ...rays, theme: t, scaleMode, dispatch }), [rays, t, scaleMode, dispatch]);
+  const finiteA = comparing
+    ? !!comparisonLenses?.LA && isFiniteOnlyFocus(comparisonLenses.LA)
+    : isFiniteOnlyFocus({ focusRange: loadedFocusRange(diagramLensKey) });
+  const finiteB = comparing && !!comparisonLenses?.LB && isFiniteOnlyFocus(comparisonLenses.LB);
+  const objectRaySource: "all" | "some" | undefined =
+    finiteA && (!comparing || finiteB) ? "all" : finiteA || finiteB ? "some" : undefined;
+  const controlsBarProps = useMemo(
+    () => ({ ...rays, objectRaySource, theme: t, scaleMode, dispatch }),
+    [rays, objectRaySource, t, scaleMode, dispatch],
+  );
   const onMobileViewChange = useCallback(
     (mobileView: MobileView) => dispatch({ type: SET_MOBILE_VIEW, mobileView }),
     [dispatch],

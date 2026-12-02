@@ -1,6 +1,6 @@
-import { buildLens, ingestLens } from "../optics/buildLens.js";
+import { buildLens, ingestLens, rearPlateSurfaceLabels } from "../optics/buildLens.js";
 import { validateCanonicalLens } from "../optics/validation.js";
-import type { LensDataV2Input } from "../types/lensDataV2.js";
+import type { FocusV2Input, LensDataV2Input } from "../types/lensDataV2.js";
 import type { RuntimeLens } from "../types/optics.js";
 import { requireUntrustedDraft, parseUntrustedDraft } from "./untrusted.js";
 
@@ -38,6 +38,81 @@ export function createTemplate(): LensDataV2Input {
 
 export function cloneDraft(draft: LensDataV2Input): LensDataV2Input {
   return structuredClone(draft);
+}
+
+export type DraftFocusKind = NonNullable<FocusV2Input["range"]>["kind"] | "infinity";
+
+/**
+ * Change the authored focus domain. A fixed draft keeps the existing close geometry, whose distance is already
+ * supplied. On reopening travel, duplicate the fixed geometry as a starting point for manual spacing edits.
+ * @param draft - authored prescription
+ * @param kind - new focus domain
+ * @returns draft with matching gap columns and source-row indices
+ */
+export function setDraftFocusKind(draft: LensDataV2Input, kind: DraftFocusKind): LensDataV2Input {
+  const previous = draft.focus.range?.kind ?? "infinity";
+  if (previous === kind) return draft;
+  const next = cloneDraft(draft);
+  const { focus, zoom, rearPlates } = next;
+  const stations = zoom?.stations ?? [];
+  const closeIndex = (focus.keyframes?.length ?? 2) - 1;
+  const remapRow = (keyframe: number) => {
+    if (kind === "fixed") return keyframe === closeIndex ? [0] : [];
+    if (previous === "fixed") return [1];
+    return kind === "infinity" && keyframe === 0 ? [] : [keyframe];
+  };
+
+  if (kind === "finite") {
+    const widestClose = Math.max(focus.closeFocusM, ...stations.map((station) => station.closeFocusM ?? 0));
+    focus.range = { kind, farFocusM: 2 * widestClose };
+  } else if (kind === "fixed") {
+    focus.range = { kind };
+    delete focus.keyframes;
+  } else {
+    delete focus.range;
+  }
+
+  if (focus.published) focus.published = focus.published.flatMap(remapRow);
+  if (focus.conjugates) {
+    focus.conjugates = focus.conjugates.flatMap((row) =>
+      remapRow(row.keyframe).map((keyframe) => ({ ...row, keyframe })),
+    );
+  }
+  for (const station of stations) {
+    if (kind !== "finite") delete station.farFocusM;
+    if (station.publishedFocus) station.publishedFocus = station.publishedFocus.flatMap(remapRow);
+  }
+
+  const lastPlate = rearPlates?.at(-1);
+  const lastSurface = next.surfaces.at(-1);
+  const lastPlateLabel = rearPlates?.length ? rearPlateSurfaceLabels(rearPlates.length - 1)[1] : undefined;
+  if (kind === "fixed") {
+    for (const [label, gap] of Object.entries(next.gaps ?? {})) {
+      gap.values = gap.values.map((row) => [row[closeIndex] ?? row[0]]);
+      const thickness = gap.values[0]?.[0];
+      const surface = next.surfaces.find((surface) => surface.label === label);
+      if (thickness !== undefined && surface?.d !== undefined) surface.d = thickness;
+      if (thickness !== undefined && lastPlate && label === lastPlateLabel) lastPlate.gapAfterMm = thickness;
+    }
+  } else if (previous === "fixed") {
+    for (const gap of Object.values(next.gaps ?? {}))
+      gap.values = gap.values.map(([thickness]) => [thickness, thickness]);
+  }
+
+  // The train edits existing schedules. Give a stationary starting prescription editable back-focus ends.
+  if (kind !== "fixed" && (kind === "finite" || previous === "fixed")) {
+    const label = lastPlateLabel ?? lastSurface?.label;
+    const thickness = lastPlate?.gapAfterMm ?? lastSurface?.d;
+    const hasTravel = Object.values(next.gaps ?? {}).some(({ values }) => values.some((row) => row[0] !== row.at(-1)));
+    if (label && thickness !== undefined && !hasTravel && !next.gaps?.[label]) {
+      next.gaps ??= {};
+      const columns = focus.keyframes?.length ?? 2;
+      next.gaps[label] = {
+        values: Array.from({ length: stations.length || 1 }, () => Array<number>(columns).fill(thickness)),
+      };
+    }
+  }
+  return next;
 }
 
 export function copyCatalogInput(input: LensDataV2Input): LensDataV2Input {

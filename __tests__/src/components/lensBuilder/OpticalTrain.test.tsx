@@ -55,6 +55,27 @@ afterEach(() => {
 });
 
 describe("lens builder optical train", () => {
+  it("edits finite focus ends and collapses the schedule to the authored close state for fixed focus", () => {
+    render(<Harness initial={createTemplate()} />);
+    const kind = screen.getByRole("combobox", { name: "Focus range" });
+    fireEvent.change(kind, { target: { value: "finite" } });
+    edit("Far focus (m)", "2.5");
+    expect(latest.focus.range).toEqual({ kind: "finite", farFocusM: 2.5 });
+    edit("Back focus after L3 at far focus", "41.5");
+    edit("Back focus after L3 at close focus", "43.3");
+    expect(latest.gaps?.["6"].values).toEqual([[41.5, 43.3]]);
+    expect(screen.queryByLabelText("Back focus after L3 at infinity")).toBeNull();
+
+    fireEvent.change(kind, { target: { value: "fixed" } });
+    expect(latest.focus.range).toEqual({ kind: "fixed" });
+    expect(latest.focus.keyframes).toBeUndefined();
+    expect(latest.gaps?.["6"].values).toEqual([[43.3]]);
+    expect(screen.getByLabelText("Back focus after L3 at fixed focus")).toBeTruthy();
+    expect(screen.queryByLabelText("Back focus after L3 at close focus")).toBeNull();
+    expect(screen.queryByLabelText("Far focus (m)")).toBeNull();
+    expect(validateDraft(latest).ok).toBe(true);
+  });
+
   it("edits a fixed air gap and both ends of the focus-scheduled back focus", () => {
     render(<Harness initial={createTemplate()} />);
     const train = screen.getByRole("region", { name: "Optical train" });

@@ -5,6 +5,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import DiagramLegend from "../../../../src/components/display/DiagramLegend.js";
 import themes from "../../../../src/utils/theme/themes.js";
 import type { RuntimeLens } from "../../../../src/types/optics.js";
+import { buildLens } from "../../../../src/optics/buildLens.js";
+import { formatDist } from "../../../../src/optics/optics.js";
+import { createTemplate, setDraftFocusKind } from "../../../../src/lensBuilder/draft.js";
 
 vi.mock("../../../../src/utils/featureFlags.js", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../../../../src/utils/featureFlags.js")>();
@@ -89,6 +92,15 @@ function renderLegend({
 
 describe("DiagramLegend", () => {
   afterEach(() => cleanup());
+
+  it("labels both finite fans with their object distance", () => {
+    const L = buildLens(setDraftFocusKind(createTemplate(), "fixed"));
+    renderLegend({ L, rayTracksF: false, showChromatic: false });
+    const source = `from object at ${formatDist(0, L)}`;
+    expect(screen.getByText(`On-axis rays (${source})`)).toBeTruthy();
+    expect(screen.getByText((text) => text.startsWith("Off-axis rays") && text.endsWith(source))).toBeTruthy();
+    expect(screen.queryByText(/∞/)).toBeNull();
+  });
 
   it("collapses on mobile and expands through the legend toggle", () => {
     const { callbacks } = renderLegend({ isWide: false, legendExpanded: false });
