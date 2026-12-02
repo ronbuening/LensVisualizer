@@ -34,7 +34,7 @@ Each glass label below is a catalog equivalent chosen by d-line index and Abbe n
 
 ### L1 — Positive meniscus
 
-nd = 1.45650, νd = 90.2 (H-FK71, CDGM catalog). Isolated f = +408.28 mm. This first ELD lens receives the widest axial beam at the telephoto end. Its positive power varies little with wavelength between the C and F lines.
+nd = 1.45650, νd = 90.2 (FCD10, Hoya catalog). Isolated f = +408.28 mm. This first ELD lens receives the widest axial beam at the telephoto end. Its positive power varies little with wavelength between the C and F lines.
 
 ### L2 — Negative meniscus
 
@@ -42,7 +42,7 @@ nd = 1.77250, νd = 49.6 (TAF1, Hoya catalog). Isolated f = −365.35 mm. The re
 
 ### L3 — Plano-convex positive
 
-nd = 1.45650, νd = 90.2 (H-FK71, CDGM catalog). Isolated f = +291.66 mm. The second ELD lens has a plane rear face. The beam converges across the long air space behind it.
+nd = 1.45650, νd = 90.2 (FCD10, Hoya catalog). Isolated f = +291.66 mm. The second ELD lens has a plane rear face. The beam converges across the long air space behind it.
 
 ### L4 — Biconcave negative
 
@@ -73,7 +73,7 @@ nd = 1.77250, νd = 49.6 (TAF1, Hoya catalog). Isolated f = −89.83 mm. L10 str
 
 ### L11 and L12 — Cemented G3 doublet
 
-- L11 is biconvex positive, nd = 1.56384, νd = 60.8 (N-SK11, Schott catalog), isolated f = +70.53 mm.
+- L11 is biconvex positive, nd = 1.56384, νd = 60.8 (BACD11, Hoya catalog), isolated f = +70.53 mm.
 - L12 is a negative meniscus, nd = 1.80610, νd = 33.3 (NBFD15, Hoya catalog), isolated f = −142.04 mm.
 
 The common r21 interface joins a lower-dispersion positive lens to a higher-dispersion negative lens. The resulting +140.17 mm doublet moves as the zoom compensator.
@@ -104,7 +104,7 @@ nd = 1.51823, νd = 59.0 (E-C3, Hoya catalog). Isolated f = +73.70 mm. A 0.7967 
 
 ## Glass Selection and Colour Correction
 
-The two front positive lenses combine substantial power with the highest Abbe number in the design. Sigma marks both as ELD. For their printed index of 1.45650 and Abbe number of 90.2, the model uses the dispersion curve of H-FK71. CDGM lists 1.45650 and 90.27 for that glass. The production supplier and the partial dispersions of the installed glasses remain unknown. [Sigma’s ELD positions](https://www.sigma-global.com/lenses/300_800_56_specification_01.jpg) · [CDGM H-FK71 data sheet](https://www.cdgmgd.com/accessory/2021-04-28/client/www.cdgmgd.com/06789484-5388-440e-8899-2ce35334f8b4.pdf#page=66)
+The two front positive lenses combine substantial power with the highest Abbe number in the design. Sigma marks both as ELD. For their printed index of 1.45650 and Abbe number of 90.2, the model uses the dispersion curve of FCD10, a discontinued Hoya fluorocrown. Hoya lists 1.45650 and 90.27 for that glass. The production supplier and the partial dispersions of the installed glasses remain unknown. [Sigma’s ELD positions](https://www.sigma-global.com/lenses/300_800_56_specification_01.jpg) · [Hoya optical glass data](https://www.hoya-opticalworld.com/english/datadownload/index.html)
 
 Claim 3 requires an Abbe number above 64 for the positive member of G1C. L7 has νd = 70.4. Paragraph 0011 links this choice to changes in axial and lateral colour during focusing. Across the 17 lenses and filter, the catalog indices agree with the five decimal places printed in the patent. The largest difference in νd is 0.074. [Claim 3 and ¶0011](https://patents.google.com/patent/JP2004085846A/ja)
 
@@ -132,4 +132,4 @@ At 7 m the long end gives a calculated magnification of −0.1212, or 1:8.25. Si
 - [Sigma Four Thirds lens list](https://press.sigmaphoto.com/corporate/01/available-lenses-for-the-four-thirds-standard-digital-camera-system/) and [APO teleconverter compatibility table](https://www.sigma-global.com/jp/lenses/download/apo_tele_converter_1-4x_ex_dg_2x_ex_dg.pdf)
 - [Sigma’s Photokina 2002 release for the EX IF HSM](https://www.dpreview.com/articles/0339224088/sigmalenses/) and [Japanese Canon-mount DG release listing](https://kakaku.com/item/10505011390/)
 - [Sigma’s 2006 Four Thirds announcement and mount-specific specifications](https://www.imaging-resource.com/ir-archive/show-reports/the-sigma-corporation-is-pleased-to-announce-the-launch-of-four-new-lenses-for-the-four-thirds-system/)
-- [CDGM optical glass catalog, H-FK71](https://www.cdgmgd.com/accessory/2021-04-28/client/www.cdgmgd.com/06789484-5388-440e-8899-2ce35334f8b4.pdf#page=66)
+- [Hoya optical glass data, including discontinued FCD10 and BACD11](https://www.hoya-opticalworld.com/english/datadownload/index.html)
