@@ -90,23 +90,25 @@ nd = 1.80610, νd = 40.7 (NBFD13, Hoya catalog). Isolated f = −83.20 mm. Its n
 
 nd = 1.62004, νd = 36.3 (E-F2, Hoya catalog). Isolated f = +143.29 mm. L15 bends the beam toward the axis between the diaphragm and the rear filter.
 
-### Rear drop-in filter — Plane-parallel plate
+### L16 — Rear drop-in filter
 
 nd = 1.51680, νd = 64.2 (BSC7, Hoya catalog). The 2.0000 mm plate has zero optical power. Its thickness and refractive index affect back focus in the converging beam.
 
-### L16 — Biconcave negative
+### L17 — Biconcave negative
 
 nd = 1.78590, νd = 43.9 (NBFD11, Hoya catalog). Isolated f = −43.17 mm. The steep concave front gives this rear singlet the strongest negative power of any individual lens in the design.
 
-### L17 — Biconvex positive
+### L18 — Biconvex positive
 
-nd = 1.51823, νd = 59.0 (E-C3, Hoya catalog). Isolated f = +73.70 mm. A 0.7967 mm air gap separates it from L16. Its equal and opposite radii bend the emerging rays toward the image.
+nd = 1.51823, νd = 59.0 (E-C3, Hoya catalog). Isolated f = +73.70 mm. A 0.7967 mm air gap separates it from L17. Its equal and opposite radii bend the emerging rays toward the image.
 
 ## Glass Selection and Colour Correction
 
 The two front positive lenses combine substantial power with the highest Abbe number in the design. Sigma marks both as ELD. For their printed index of 1.45650 and Abbe number of 90.2, the model uses the dispersion curve of FCD10, a discontinued Hoya fluorocrown. Hoya lists 1.45650 and 90.27 for that glass. The production supplier and the partial dispersions of the installed glasses remain unknown. [Sigma’s ELD positions](https://www.sigma-global.com/lenses/300_800_56_specification_01.jpg) · [Hoya optical glass data](https://www.hoya-opticalworld.com/english/datadownload/index.html)
 
 Claim 3 requires an Abbe number above 64 for the positive member of G1C. L7 has νd = 70.4. Paragraph 0011 links this choice to changes in axial and lateral colour during focusing. Across the 17 lenses and filter, the catalog indices agree with the five decimal places printed in the patent. The largest difference in νd is 0.07. [Claim 3 and ¶0011](https://patents.google.com/patent/JP2004085846A/ja)
+
+At infinity the calculated paraxial C-line focus moves from 0.171 mm behind the d-line focus at 302.21 mm to 0.088 mm in front of it at 775.24 mm. Figures 9 and 11 show the same reversal, from about +0.18 to −0.06 mm. The violet g-line shows a larger change at the pupil edge. At telephoto the marginal g ray crosses the axis 0.209 mm ahead of the printed image plane, against about 0.17–0.18 mm in Fig. 11. The calculated F-line shifts relative to paraxial d at wide, middle and telephoto are −0.075, +0.026 and +0.164 mm. The figures label d, C and g only. [Figures 9–14, p. 13](https://patents.google.com/patent/JP2004085846A/ja)
 
 ## Zoom and Focus
 

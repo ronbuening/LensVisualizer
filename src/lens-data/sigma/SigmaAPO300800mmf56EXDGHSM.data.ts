@@ -246,19 +246,19 @@ const LENS_DATA = {
     },
     {
       id: 16,
-      name: "Filter",
+      name: "L16",
       label: "Drop-in filter",
       type: "Plane-Parallel Plate",
       nd: 1.5168,
       vd: 64.2,
-      role: "The 2 mm plane plate in the rear drop-in filter holder has zero optical power.",
+      role: "The 2 mm drop-in filter has parallel faces and zero optical power.",
       indexReference: "d",
       glass: "BSC7 (HOYA)",
     },
     {
       id: 17,
-      name: "L16",
-      label: "Element 16",
+      name: "L17",
+      label: "Element 17",
       type: "Biconcave Negative",
       nd: 1.7859,
       vd: 43.9,
@@ -269,8 +269,8 @@ const LENS_DATA = {
     },
     {
       id: 18,
-      name: "L17",
-      label: "Element 17",
+      name: "L18",
+      label: "Element 18",
       type: "Biconvex Positive",
       nd: 1.51823,
       vd: 59.0,
@@ -1167,11 +1167,6 @@ const LENS_DATA = {
     blades: 9,
   },
   groups: [
-    {
-      text: "G1",
-      fromSurface: "1",
-      toSurface: "14",
-    },
     {
       text: "G1A",
       fromSurface: "1",
