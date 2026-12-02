@@ -22,6 +22,7 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["nikon-f"],
     imageFormat: "135-full-frame",
+    imageCircleMm: 68,
     elementCount: 6,
     groupCount: 5,
     focalLengthMm: {
@@ -50,7 +51,7 @@ const LENS_DATA = {
     errata: [
       {
         status: "unresolved",
-        note: "Table 2 gives 85.02 mm in its heading. Its printed surfaces give 85.30 mm and reproduce the image heights in Figure 5. The model follows the table.",
+        note: "Table 2 gives 85.02 mm in its heading. Its printed surfaces give 85.30 mm; at Figure 5's field angles they land on image heights of 17.0, 21.6, 27.2 and 34.0 mm. The model follows the table.",
       },
     ],
   },
