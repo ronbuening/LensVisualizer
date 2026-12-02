@@ -9,33 +9,65 @@ import { buildStateSurfaces, sumSurfaceThicknesses } from "../../state/layout.js
 import { zoomIndexToT } from "../../state/stationTables.js";
 import { paraxialInFocusVergence } from "../../field/geometry.js";
 
-/** Endpoint agreement threshold used by the catalog's close-focus sweep. */
-const FOCUS_DISTANCE_TOLERANCE = 0.05;
+/** Inclusive relative endpoint tolerance with room for round-off in the distance ratio. */
+export const FINITE_FOCUS_DISTANCE_TOLERANCE = 0.05 + 4 * Number.EPSILON;
 
 /**
- * Check the focus distances against the endpoint geometry after the authored fields pass validation.
+ * Check every authored focus geometry for a real object, ordered distance and endpoint agreement.
  *
  * @param ingested - valid canonical prescription with finite focus
  * @param errors - collector for validation messages
  * @returns void
  */
-export function validateFiniteFocusEndpoints(ingested: IngestedPrescription<CanonicalLens>, errors: string[]): void {
-  const { focus, zoom } = ingested.prescription;
+export function validateFiniteFocusRows(ingested: IngestedPrescription<CanonicalLens>, errors: string[]): void {
+  const { focus, zoom, gaps } = ingested.prescription;
+  if (!focus.range) return;
   const { data, source } = expandedConstruction(ingested);
   const { S, surfaces, varByIdx, isZoom, aberrationControl, focusPositions } = compileConstruction(data, source);
   const front = surfaces[0];
   const frontExtent = -Math.min(0, front.profile.sag(front.sd));
   const zoomCount = zoom?.stations.length ?? 1;
+  const farFocusM = focus.range.kind === "finite" ? focus.range.farFocusM : undefined;
+  const fixed = farFocusM === undefined;
+  const lastFocusIndex = fixed ? 0 : focusPositions.length - 1;
   for (let i = 0; i < zoomCount; i++) {
     const station = zoom?.stations[i];
+    const zoomT = zoomIndexToT(i, zoomCount);
     const where = station ? ` at zoom station ${i}` : "";
-    const check = (focusT: number, endpoint: string, distanceM: number, path: string) => {
+    const varyingGaps = gaps.filter(({ values }) => values[i]?.some((value) => value !== values[i][0]));
+    const rowPath = (index: number) => {
+      const changed = varyingGaps.filter(({ values }) => values[i][index] !== values[i][index - 1]);
+      const relevant = changed.length > 0 ? changed : varyingGaps;
+      if (relevant.length !== 1 && !ingested.provenance.defaulted.includes("focus.keyframes")) {
+        return `focus.keyframes[${index}]`;
+      }
+      return relevant.map(({ surface }) => `gaps[${JSON.stringify(surface)}].values[${i}][${index}]`).join(" / ");
+    };
+    let previousM: number | undefined;
+    for (let j = 0; j <= lastFocusIndex; j++) {
+      const far = !fixed && j === 0;
+      const close = j === lastFocusIndex;
+      const row = fixed ? "fixed row" : far ? "far row" : close ? "close row" : `focus keyframe ${j}`;
+      const distanceM = far
+        ? (station?.farFocusM ?? farFocusM)
+        : close
+          ? (station?.closeFocusM ?? focus.closeFocusM)
+          : undefined;
+      const path = far
+        ? station?.farFocusM === undefined
+          ? "focusRange.farFocusM"
+          : `zoomFarFocusM[${i}]`
+        : close
+          ? station?.closeFocusM === undefined
+            ? "closeFocusM"
+            : `zoomCloseFocusM[${i}]`
+          : rowPath(j);
       const stateSurfaces = buildStateSurfaces(
         S,
         varByIdx,
         isZoom,
-        focusT,
-        zoomIndexToT(i, zoomCount),
+        focusPositions[j],
+        zoomT,
         aberrationControl?.varByIdx,
         0,
         focusPositions,
@@ -43,24 +75,20 @@ export function validateFiniteFocusEndpoints(ingested: IngestedPrescription<Cano
       const vergence = paraxialInFocusVergence({ surfaces: stateSurfaces });
       const objectDistanceMm = 1 / vergence;
       if (!(vergence > 0 && Number.isFinite(objectDistanceMm) && objectDistanceMm > frontExtent)) {
-        errors.push(`${path}: the ${endpoint} row${where} must focus on a finite object ahead of the front surface`);
-        return;
+        errors.push(`${path}: the ${row}${where} must focus on a finite object ahead of the front surface`);
+        previousM = undefined;
+        continue;
       }
       const trackMm = sumSurfaceThicknesses(stateSurfaces, stateSurfaces.length);
       const modeledM = (objectDistanceMm + trackMm) / 1000;
-      if (Math.abs(modeledM / distanceM - 1) > FOCUS_DISTANCE_TOLERANCE) {
-        errors.push(
-          `${path}: the ${endpoint} row${where} focuses at ${modeledM.toFixed(3)} m, outside 5% of ${distanceM} m`,
-        );
+      if (previousM !== undefined && modeledM >= previousM) {
+        errors.push(`${rowPath(j)}: modeled object distance must decrease toward close focus${where}`);
       }
-    };
-    if (focus.range?.kind === "finite") {
-      const path = station?.farFocusM === undefined ? "focusRange.farFocusM" : `zoomFarFocusM[${i}]`;
-      check(0, "far", station?.farFocusM ?? focus.range.farFocusM, path);
+      previousM = modeledM;
+      if (distanceM !== undefined && Math.abs(modeledM / distanceM - 1) > FINITE_FOCUS_DISTANCE_TOLERANCE) {
+        errors.push(`${path}: the ${row}${where} focuses at ${modeledM.toFixed(3)} m, outside 5% of ${distanceM} m`);
+      }
     }
-    const closePath = station?.closeFocusM === undefined ? "closeFocusM" : `zoomCloseFocusM[${i}]`;
-    if (focus.range?.kind === "fixed") check(0, "fixed", station?.closeFocusM ?? focus.closeFocusM, closePath);
-    else check(1, "close", station?.closeFocusM ?? focus.closeFocusM, closePath);
   }
 }
 

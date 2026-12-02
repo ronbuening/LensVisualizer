@@ -3,6 +3,7 @@ import type { UntrustedLensData } from "./context.js";
 import type { SurfaceData } from "../../../types/optics.js";
 import { isImageFormatId, isLensMountId } from "../../../utils/catalog/lensTaxonomy.js";
 import { lensDataStopRadiusAuthority } from "../canonical.js";
+import { usesFoldedOptics } from "../compileConstruction.js";
 import { REAR_PLATE_LABEL_PATTERN } from "../rearPlates.js";
 import { TELECONVERTER_LABEL_PREFIX } from "../teleconverterCompatibility.js";
 import { validateDiffractivePhase } from "./diffractive.js";
@@ -343,6 +344,9 @@ function validateFocusRange(data: UntrustedLensData, errors: string[]): void {
       errors.push("focusRange.farFocusM must be finite and greater than closeFocusM");
     }
     if (data.opticalPath !== undefined) errors.push("focusRange cannot be combined with opticalPath");
+    else if (Array.isArray(data.surfaces) && usesFoldedOptics(data.opticalPath, data.surfaces)) {
+      errors.push("focusRange cannot be combined with a folded surface interaction");
+    }
     if (data.perspectiveControl !== undefined) errors.push("focusRange cannot be combined with perspectiveControl");
     if (data.projection !== undefined && data.projection?.kind !== "rectilinear") {
       errors.push("focusRange requires a rectilinear projection");

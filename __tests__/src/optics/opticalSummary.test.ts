@@ -1,6 +1,7 @@
 import { constructionFixtureData } from "./constructionFixtures.js";
 import { computeFocusEFL, computeFocusBreathingSeries } from "../../../src/optics/analysis/summary/breathing.js";
 import {
+  analysisRequestAt,
   analysisRequestForLens,
   buildSimplePositiveElementLens,
   buildVariableStopGapLens,
@@ -51,6 +52,22 @@ describe("computeOpticalSummary", () => {
 
     expect(formatDist(0.5, L)).toBe("40 cm");
     expect(summary.focusDistanceM).toBe(focusLabelDistanceM(0.5, L));
+  });
+
+  it("reports the field whose finite chief ray reaches the stated image circle", () => {
+    const template = createTemplate();
+    const L = build({
+      ...template,
+      focus: { closeFocusM: 1, range: { kind: "fixed" } },
+      catalog: { imageCircleMm: 5 },
+      gaps: undefined,
+      surfaces: template.surfaces.map((surface) => (surface.label === "6" ? { ...surface, d: 43.29 } : surface)),
+    });
+    const request = analysisRequestAt(L, { fieldGeometry: computeAnalysisFieldGeometryAtState(0, 0, L) });
+    const summary = computeOpticalSummary(request);
+    // The finite stop-centered ray from the 940.324 mm object plane reaches 2.5 mm at 2.810°.
+    expect(summary.halfFieldDeg).toBeCloseTo(2.81, 2);
+    expect(summary.fullFieldDeg).toBe(2 * summary.halfFieldDeg!);
   });
 
   it("summarizes current refractive lens state from prepared optics data", () => {

@@ -30,7 +30,7 @@ const ZOOM_RANGE: ZoomVarRange = [
 
 describe("patent station labels", () => {
   it("labels a certified fixed-focus keyframe 0 by distance", () => {
-    const draft = setDraftFocusKind(createTemplate(), "fixed");
+    const draft = setDraftFocusKind(createTemplate(), "fixed", 1);
     draft.focus.conjugates = [
       {
         zoomStation: 0,
@@ -51,7 +51,7 @@ describe("patent station labels", () => {
   });
 
   it("keeps the continuous controls available for a finite lens with no published focus row", () => {
-    const L = buildLens(setDraftFocusKind(createTemplate(), "fixed"));
+    const L = buildLens(setDraftFocusKind(createTemplate(), "fixed", 1));
     expect(focusStationOptions(L, 0, 0)).toEqual([]);
     expect(resolvePatentStation(L, 0, 0)).toBeNull();
     expect(patentStationNotes(L, undefined).focus).toBe("No focus position is certified as source-tabulated");

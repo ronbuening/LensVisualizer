@@ -8,7 +8,7 @@
 
 import { CHROMATIC_CHANNEL_ORDER } from "../../optics/chromatic.js";
 import { closeFocusFieldAngleDegForRuntimeLens } from "../../optics/fieldGeometry.js";
-import { formatDist, halfFieldAtZoom, isFiniteOnlyFocus } from "../../optics/optics.js";
+import { formatDist, halfFieldAtZoom, isFiniteOnlyFocus, prepareRuntimeState } from "../../optics/optics.js";
 import { summarizeDispersionQuality } from "../../optics/chromatic.js";
 import { ENABLE_ASPH_DIAMOND_FILL, ENABLE_EDGE_PROJECTION } from "../../utils/featureFlags.js";
 import { collapseBtn } from "../../utils/style/styles.js";
@@ -17,6 +17,7 @@ import { formatChromaticZone, formatSpreadUmFromMm } from "./analysis/chromaticC
 import type { RuntimeLens, ChromaticRayFanSpread, ChromaticRayFanSpreadByAxis } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import { describeImageSurface } from "./imageSurfaceText.js";
+import { finiteDiagramFieldAngle } from "../hooks/offAxisRayUtils.js";
 import type { OffAxisMode } from "../../types/state.js";
 import type { CSSProperties } from "react";
 
@@ -82,7 +83,12 @@ export default function DiagramLegend({
   const axisSpreads = chromaticRayFanSpreads ?? { onAxis: chromaticRayFanSpread, offAxis: null };
   const activeChannelCount = [chromR, chromG, chromB, chromV].filter(Boolean).length;
   const hasMetricAxis = showOnAxis || showOffAxis !== "off";
-  const raySource = isFiniteOnlyFocus(L)
+  const finiteOnly = isFiniteOnlyFocus(L);
+  const finiteAngle =
+    finiteOnly && showOffAxis !== "off" && !showChromatic
+      ? finiteDiagramFieldAngle(L, prepareRuntimeState(L, focusT, zoomT, aberrationT))
+      : null;
+  const raySource = finiteOnly
     ? `from object at ${formatDist(focusT, L, zoomT)}`
     : rayTracksF
       ? "tracks focus"
@@ -225,7 +231,9 @@ export default function DiagramLegend({
                 />
               </svg>
               <span style={{ color: t.legendText }}>
-                {`Off-axis rays (${closeFocusFieldAngleDegForRuntimeLens(halfFieldAtZoom(zoomT, L) * L.offAxisFieldFrac, focusT, zoomT, L, aberrationT).toFixed(1)}\u00b0${ENABLE_EDGE_PROJECTION && showOffAxis === "edge" ? ", edge proj" : ""}) ${raySource}`}
+                {finiteOnly && finiteAngle === null
+                  ? `Off-axis rays (${raySource})`
+                  : `Off-axis rays (${(finiteAngle ?? closeFocusFieldAngleDegForRuntimeLens(halfFieldAtZoom(zoomT, L) * L.offAxisFieldFrac, focusT, zoomT, L, aberrationT)).toFixed(1)}\u00b0${ENABLE_EDGE_PROJECTION && showOffAxis === "edge" ? ", edge proj" : ""}) ${raySource}`}
               </span>
             </div>
           )}

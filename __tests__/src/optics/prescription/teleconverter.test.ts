@@ -19,7 +19,7 @@ import {
 import validateLensData from "../../../../src/optics/prescription/validate/index.js";
 import validateTeleconverterData from "../../../../src/optics/prescription/validate/teleconverter.js";
 import type { LensData, RuntimeLens } from "../../../../src/types/optics.js";
-import type { TeleconverterIncompatibility } from "../../../../src/types/teleconverter.js";
+import type { TeleconverterCompatibility, TeleconverterIncompatibility } from "../../../../src/types/teleconverter.js";
 import {
   build,
   finiteFocusLensFile,
@@ -106,8 +106,8 @@ describe("teleconverterCompatibility", () => {
     const file = finiteFocusLensFile();
     file.catalog = { lensMounts: ["nikon-f"], acceptsTeleconverters: true };
     const host = ingestLens(file).prescription;
-    const fit = { ok: false, reason: "finite-focus-host" };
-    expect(teleconverterCompatibility(host, tc)).toEqual(fit);
+    const fit: TeleconverterCompatibility = teleconverterCompatibility(host, tc);
+    expect(fit).toEqual({ ok: false, reason: "finite-focus-host" });
     expect(teleconverterCompatibility(constructionFixtureData(host), tc)).toEqual(fit);
     expect(() => attachTeleconverter(host, tc)).toThrow(/host has a finite-only focus range/);
   });

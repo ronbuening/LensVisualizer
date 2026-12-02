@@ -167,7 +167,7 @@ describe("SharedSlidersBar", () => {
   afterEach(() => cleanup());
 
   it("disables shared focus for two fixed panes and shows their individual distances", () => {
-    const L = buildLens(setDraftFocusKind(createTemplate(), "fixed"));
+    const L = buildLens(setDraftFocusKind(createTemplate(), "fixed", 1));
     renderSharedSliders({ LA: L, LB: L, currentFocusPair: computeFocusPair(0, L, L) });
     expect((screen.getByRole("slider", { name: "FOCUS" }) as HTMLInputElement).disabled).toBe(true);
     expect(screen.getByText("Fixed focus")).toBeTruthy();

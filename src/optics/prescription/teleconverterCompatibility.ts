@@ -230,7 +230,7 @@ export function teleconverterGeometry(
 export function teleconverterCompatibility(
   input: TeleconverterHost | CanonicalLens,
   converter: TeleconverterData | CanonicalTeleconverter,
-): TeleconverterCompatibility | { ok: false; reason: "finite-focus-host" } {
+): TeleconverterCompatibility {
   const host = hostFacts(input);
   const tc = converterFacts(converter);
   if (host.focusRange !== undefined) return { ok: false, reason: "finite-focus-host" };

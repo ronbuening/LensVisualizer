@@ -107,7 +107,8 @@ Read the smallest relevant doc before changing an area. `agent_docs/README.md` i
   converters stay on `catalog.opticalConfiguration`.
 - Keep slider-state-dependent analysis out of `buildLens()`; analysis tabs compute from current focus/zoom/aperture state.
 - Author finite-only focus with `focus.range` ([Focus](src/lens-data/LENS_DATA_SPEC.md#focus-focus)). Use
-  `isInfinityFocus(lens, focusT)` for infinity predicates. Never test `focusT === 0` or keyframe 0 directly for infinity.
+  `isInfinityFocus(lens, focusT)` for the display cutoff. MTF requires exact-zero focus on infinity-capable lenses for
+  collimated launch. MTF requires a source-certified conjugate at other focus positions and throughout finite-only ranges.
 - The browser fetches one prescription per lens: `LENS_CATALOG[key]` exists only once loaded, so routes `preload` the
   lenses they name and viewer switches go through `useAfterLensLoad`. Never import every `*.data.ts` into client code
   (`agent_docs/architecture/routing-and-content.md`, Prescription Loading).

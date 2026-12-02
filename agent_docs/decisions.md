@@ -111,7 +111,7 @@ One dated bullet per decision with a source pointer; delete a bullet only when t
 
 - 2026-10-17 — Do not classify sensor-locked edge landings with the tighter requested-UV bound: use the solver-consistent physical band for chiefs and their pupil rays. Keep scene-locked and requested-UV checks unchanged. (`architecture/optics-engine.md`, Perspective-Control Movement)
 
-- 2026-10-16 (amended 2026-12-02) — Route every infinity-focus predicate through `isInfinityFocus(lens, focusT)` in `src/optics/state/focusDistance.ts`. (`architecture/optics-engine.md`, Prepared Geometry)
+- 2026-10-16 (amended 2026-12-02) — Use `isInfinityFocus(lens, focusT)` in `src/optics/state/focusDistance.ts` for cutoff-based infinity behavior. MTF uses exact-zero focus on infinity-capable lenses for collimated launch and requires a source-certified conjugate at other positions and throughout finite-only ranges. (`architecture/optics-engine.md`, Prepared Geometry)
 - 2026-12-02 — Keep Aberrations, Chromatic, Coma, Distortion, Vignetting and Bokeh guarded for finite-only lenses until their analyses support finite-object launch. (`architecture/optics-engine.md`, Analysis Requests, Context and Jobs)
 
 - 2026-10-07 — A value the source prints is corrected only under the source-errata standard in `agent_docs/lens-patent-audit.md` (two kinds of source-internal evidence, never an MTF chart) and is recorded in `source.errata`; "wide open" means the patent design f-number, not the marketed one. (MTF accuracy audit, 2026-10)

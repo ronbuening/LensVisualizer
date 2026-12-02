@@ -455,6 +455,46 @@ describe("validateLensData", () => {
       expect(validateV2(lens)).toEqual(["focus.range cannot be combined with perspectiveControl"]);
     });
 
+    it("refuses a folded path declared by a surface interaction alone", () => {
+      const lens = finiteFocusLensFile();
+      lens.surfaces[0].sd = 10;
+      lens.surfaces.push({ label: "extra", R: "flat", sd: 14, d: 0, interaction: { type: "reflect" } });
+      expect(validateV2(lens)).toEqual([expect.stringMatching(/^focus\.range.*folded/)]);
+    });
+
+    it("checks that an intermediate focus keyframe has a real object", () => {
+      const lens = finiteFocusLensFile();
+      lens.focus.keyframes = [0, 0.5, 1];
+      lens.gaps!["2"].values = [[52.5, 30, 60]];
+      expect(validateV2(lens)).toEqual([
+        expect.stringMatching(/^gaps\["2"\]\.values\[0\]\[1\].*finite object ahead of the front surface/),
+      ]);
+    });
+
+    it("checks intermediate focus distance ordering independently at every zoom station", () => {
+      const lens = finiteFocusZoomFile();
+      lens.focus.keyframes = [0, 0.5, 1];
+      lens.gaps!["1"].values = [
+        [5, 5, 5],
+        [8, 8, 8],
+      ];
+      lens.gaps!["2"].values = [
+        [52.5, 55, 60],
+        [50.5, 50.4, 55],
+      ];
+      expect(validateV2(lens)).toEqual([expect.stringMatching(/^gaps\["2"\]\.values\[1\]\[1\].*must decrease/)]);
+    });
+
+    it("accepts the inclusive 5% endpoint boundary and rejects a larger difference", () => {
+      const lens = finiteFocusLensFile();
+      if (lens.focus.range?.kind !== "finite") throw new Error("Expected finite fixture");
+      const boundary = 0.5647192852064924;
+      lens.focus.range.farFocusM = boundary;
+      expect(validateV2(lens)).toEqual([]);
+      lens.focus.range.farFocusM = boundary - 1e-8;
+      expect(validateV2(lens)).toEqual([expect.stringMatching(/^focus\.range\.farFocusM:.*outside 5%/)]);
+    });
+
     it("requires each modeled endpoint to be a real object and agrees with its authored distance within 5%", () => {
       const lens = finiteFocusLensFile();
       expect(validateV2(lens)).toEqual([]);

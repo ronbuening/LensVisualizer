@@ -98,7 +98,7 @@ function renderControls(
 
 describe("DiagramControls", () => {
   it("shows the sole distance and disables the focus slider on a fixed-focus lens", () => {
-    const L = buildLens(setDraftFocusKind(createTemplate(), "fixed"));
+    const L = buildLens(setDraftFocusKind(createTemplate(), "fixed", 1));
     const { callbacks } = renderControls(L, { focusT: 1, patentPositions: true });
     const slider = screen.getByRole("slider", { name: "Fixed focus" }) as HTMLInputElement;
     expect(slider.disabled).toBe(true);

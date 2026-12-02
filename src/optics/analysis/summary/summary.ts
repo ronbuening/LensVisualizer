@@ -14,6 +14,7 @@ import { paraxialObjectVergence } from "../../field/geometry.js";
 import { traceParaxialSurfaces, transferParaxialRay } from "../../math/paraxial.js";
 import { isFiniteOnlyFocus } from "../../state/focusDistance.js";
 import { farEndEFL } from "./breathing.js";
+import { modeledFiniteHalfField } from "../pupils/finiteObjectField.js";
 import type { AnalysisRequest } from "../request.js";
 
 /**
@@ -100,7 +101,7 @@ export function computeOpticalSummary(request: AnalysisRequest): OpticalSummaryM
       ? Math.abs(currentEFLMm) / entrancePupilDiameterMm
       : null
     : imageSpaceFNumber(state, currentPhysStopSD);
-  const halfFieldDeg = finiteOrNull(fieldGeometry?.halfFieldDeg);
+  const halfFieldDeg = finiteOnly ? modeledFiniteHalfField(state) : finiteOrNull(fieldGeometry?.halfFieldDeg);
   const cardinals = computeCardinalElements(request);
   const vergence = finiteOnly ? paraxialObjectVergence(state) : 0;
   const last = state.surfaces.at(-1);

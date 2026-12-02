@@ -32,6 +32,7 @@ interface BuilderEditorProps {
   theme: Theme;
   validation: DraftValidation;
   pending: boolean;
+  focusT?: number;
   storageMessage?: string;
   hasBackup?: boolean;
   onDiscardBackup?: () => void;
@@ -74,6 +75,7 @@ export default function BuilderEditor({
   theme: t,
   validation,
   pending,
+  focusT = 0,
   onChange: commitDraft,
   storageMessage,
   hasBackup,
@@ -448,7 +450,14 @@ export default function BuilderEditor({
                 style={field}
                 onChange={(event) => {
                   const kind = event.target.value as DraftFocusKind;
-                  run(() => onChange(setDraftFocusKind(draft, kind)));
+                  run(() => {
+                    onChange(setDraftFocusKind(draft, kind, focusT));
+                    if (focusRange?.kind === "fixed" && kind !== "fixed") {
+                      setMessage(
+                        `Both focus rows start with the retained fixed spacing. Edit the ${kind === "infinity" ? "infinity" : "far"} and close spacings for the new range.`,
+                      );
+                    } else setMessage("");
+                  });
                 }}
               >
                 <option value="infinity">Infinity</option>

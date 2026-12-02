@@ -23,8 +23,8 @@ export function isFixedFocus(L: FocusRanged): boolean {
 }
 
 /**
- * The one infinity predicate: the focus control reads as an object at infinity. Never on a finite-only lens.
- * Use this instead of comparing `focusT` with the cutoff, with 0, or a keyframe index with 0.
+ * Whether the focus control reads as an object at infinity. Never on a finite-only lens.
+ * MTF instead requires exact-zero focus on an infinity-capable lens for collimated launch.
  */
 export function isInfinityFocus(L: FocusRanged, focusT: number): boolean {
   return L.focusRange === undefined && focusT < FOCUS_INFINITY_CUTOFF;

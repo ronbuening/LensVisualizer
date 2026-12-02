@@ -159,7 +159,12 @@ export default function OpticalSummaryTab({
         />
         <AnalysisMetricRow label="Entrance pupil" value={formatMm(summary.entrancePupilDiameterMm)} t={t} />
         <AnalysisMetricRow label="Physical stop" value={formatMm(summary.physicalStopDiameterMm)} t={t} />
-        <AnalysisMetricRow label="Half field" value={formatDeg(summary.halfFieldDeg)} t={t} />
+        <AnalysisMetricRow
+          label="Half field"
+          value={formatDeg(summary.halfFieldDeg)}
+          note={finiteOnly && summary.halfFieldDeg === null ? "Finite chief-ray field unavailable" : undefined}
+          t={t}
+        />
         <AnalysisMetricRow label="Full field" value={formatDeg(summary.fullFieldDeg)} t={t} />
       </SummarySection>
 

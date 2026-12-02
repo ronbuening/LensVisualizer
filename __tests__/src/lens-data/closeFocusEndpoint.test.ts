@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { CATALOG_CONSTRUCTION_FIXTURES, buildFixtureLens as buildLens } from "../optics/constructionFixtures.js";
 import { modeledFocusDistanceAt } from "../../../src/optics/state/fieldAdapters.js";
 import { closeFocusAtZoom, farFocusAtZoom, zoomIndexToT } from "../../../src/optics/state/stationTables.js";
+import { FINITE_FOCUS_DISTANCE_TOLERANCE } from "../../../src/optics/prescription/validate/controls.js";
 
 /**
  * Data contract: the close-focus distance is where the close row focuses.
@@ -52,7 +53,11 @@ describe("close-focus endpoint", () => {
                 ];
           for (const { row, focusT, authored } of endpoints) {
             const modeled = modeledFocusDistanceAt(focusT, L, zoomT);
-            if (modeled !== null && authored !== null && Math.abs(modeled / authored - 1) <= CLOSE_FOCUS_LABEL_FRACTION)
+            if (
+              modeled !== null &&
+              authored !== null &&
+              Math.abs(modeled / authored - 1) <= FINITE_FOCUS_DISTANCE_TOLERANCE
+            )
               continue;
             finiteOffenders.push(
               `${data.key} zoom ${zoomIndex}: ${row} row focuses at ${modeled} m, authored ${authored} m`,

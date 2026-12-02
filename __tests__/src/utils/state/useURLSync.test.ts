@@ -45,7 +45,7 @@ afterEach(() => {
 });
 
 it("normalizes a fixed lens's initial and history focus URLs to its sole coordinate", () => {
-  const lens = ingestLens(setDraftFocusKind(createTemplate(), "fixed")).prescription;
+  const lens = ingestLens(setDraftFocusKind(createTemplate(), "fixed", 1)).prescription;
   Object.defineProperty(LENS_CATALOG, lens.key, { configurable: true, value: lens });
   const url = `/lens/${lens.key}/?focus=1`;
   window.history.replaceState({}, "", url);

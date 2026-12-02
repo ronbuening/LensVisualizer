@@ -60,7 +60,11 @@ export class AnalysisSectionUnavailableError extends Error {
   }
 }
 
-function finiteFocusAnalysisReason(section: AnalysisSectionId, lens: FocusRange | undefined): string | null {
+function finiteFocusAnalysisReason(
+  section: AnalysisSectionId,
+  lens: FocusRange | undefined,
+  perspective = false,
+): string | null {
   if (!lens || !isFiniteOnlyFocus(lens)) return null;
   switch (section) {
     case "spherical-aberration":
@@ -71,6 +75,10 @@ function finiteFocusAnalysisReason(section: AnalysisSectionId, lens: FocusRange 
     case "distortion":
     case "vignetting":
       return "Not available for finite-focus lenses yet: this analysis traces an object at infinity.";
+    case "pupils":
+      return perspective
+        ? "Not available for finite-focus lenses yet: perspective pupil sampling traces an object at infinity."
+        : null;
     default:
       return null;
   }
@@ -80,10 +88,15 @@ function finiteFocusAnalysisReason(section: AnalysisSectionId, lens: FocusRange 
  * Reject a collimated-only analysis when the lens models only finite objects.
  * @param section - analysis section being computed
  * @param lens - focus range from the prepared lens
+ * @param perspective - whether the entry point samples the moved optics
  * @returns when the launch is supported
  */
-export function assertFiniteFocusAnalysisAvailable(section: AnalysisSectionId, lens: FocusRange): void {
-  const reason = finiteFocusAnalysisReason(section, lens);
+export function assertFiniteFocusAnalysisAvailable(
+  section: AnalysisSectionId,
+  lens: FocusRange,
+  perspective = false,
+): void {
+  const reason = finiteFocusAnalysisReason(section, lens, perspective);
   if (reason) throw new AnalysisSectionUnavailableError(section, reason);
 }
 
@@ -94,7 +107,7 @@ export function analysisSectionAvailability(
   lens?: FocusRange,
 ): AnalysisSectionAvailability {
   const movementActive = perspectiveTraceContext?.pose.active ?? false;
-  const reason = finiteFocusAnalysisReason(section, lens);
+  const reason = finiteFocusAnalysisReason(section, lens, movementActive);
   if (reason) return { section, available: false, movementActive, mode: "unavailable", reason };
   if (!movementActive) {
     return { section, available: true, movementActive: false, mode: "centered", reason: null };

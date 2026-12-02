@@ -886,8 +886,9 @@ there out to `sd`.
   furthest traced ray of the wide-open beams by the larger of 0.05 mm and 0.3 % of the radius, at every field, zoom and
   focus (`validateRimCutBeams` in `src/optics/prescription/validate/rimCutBeams.ts`, run by the catalog sweep and
   `npm run audit:surface`). The beams are traced through the lens with its inferred cuts removed and over that lens's
-  field range, with zoom and focus stepped by 0.05 between stations and keyframes, collimated or from the source's
-  finite object point where a keyframe has a conjugate, and each beam is followed to the field where it vanishes. A lens
+  field range, with zoom and focus stepped by 0.05 between stations and keyframes. The launch uses the source's finite
+  object point where a keyframe has a conjugate, the modeled finite object point for uncertified rows of a finite-only
+  lens, and a collimated beam for the other rows. Each beam is followed to the field where it vanishes. A lens
   with a field that launches any other way (a fisheye, a field past 89°) cannot carry an inferred cut. A depth the
   source states names it in `rimCutDepthSource`; that cut may cut into the beam, and `npm run audit:aperture` names such
   a limiter `<label> (rim cut)`.
@@ -1109,7 +1110,8 @@ focus: {
 - For an infinity-only prescription, omit `range` and keep the gaps stationary with respect to focus.
   `closeFocusM: 1e15` is the conventional placeholder for an unmodeled finite endpoint. The viewer disables the
   focus slider when the gaps have no modeled focus travel. Its value reads “∞” and its right endpoint reads “Not modeled”.
-- `focus.range` requires a rectilinear projection and is refused with `opticalPath` or `perspectiveControl`.
+- `focus.range` requires a rectilinear projection. Folded paths declared by `opticalPath` or a non-refracting surface
+  interaction are refused, as is `perspectiveControl`.
   Teleconverter attachment refuses finite-only hosts. V1 export refuses these prescriptions with
   `V1 cannot represent a finite focus range`. The corpus conversion sweep skips them.
 
@@ -1238,7 +1240,7 @@ station whose rounded source row was re-solved for paraxial consistency is still
   published station unless `focus.range` is present. For finite-only focus, list `0` or declare a keyframe-0 conjugate
   when the source tabulates the far or fixed state. A fixed lens can only publish row 0 at each station. An eligible
   zoom station can have an empty focus list. Patent-positions mode skips stations with no published focus rows and
-  is unavailable when there are no published focus rows anywhere.
+  keeps the continuous controls when the published grid is empty.
 - A zoom with more than three stations writes `published` on its stations, `false` on each solved or sampled one,
   even when every station is a source row: dense station lists usually mix source rows with solved or sampled cam
   points, so the corpus test (`__tests__/src/lens-data/publishedStations.test.ts`) asks for an explicit answer. A
@@ -1859,8 +1861,8 @@ Code: `src/optics/prescription/validate/`.
 | Stations increasing; keyframes begin at 0, end at 1, strictly increasing; conjugates name distinct authored states | `validateStations` (`controls.ts`) |
 | With `focus.range`, `focus.closeFocusM must be finite and positive`. For `kind: "finite"`, `focus.range.farFocusM must be finite and greater than focus.closeFocusM`. At each zoom station the effective far distance must be finite and greater than the effective close distance, including overrides | `validateFocusRange` (`schema.ts`) |
 | With `kind: "finite"`, `finite focus endpoints must differ in at least one gap` at each zoom station | `validateControls` (`controls.ts`) |
-| With `focus.range`, at each endpoint or the sole fixed state of each station, the solved object lies ahead of the front surface and the modeled object-to-image distance is within 5 % of the authored distance | `validateFiniteFocusEndpoints` (`controls.ts`) |
-| `focus.range cannot be combined with opticalPath`, `focus.range cannot be combined with perspectiveControl` and `focus.range requires a rectilinear projection` | `validateFocusRange` (`schema.ts`) |
+| With `focus.range`, the solved object lies ahead of the front surface at every authored focus row of every zoom station. Modeled object-to-image distances decrease toward close focus, and the endpoints or sole fixed row agree with the authored distances within 5 % | `validateFiniteFocusRows` (`controls.ts`) |
+| `focus.range` requires a rectilinear projection and rejects folded paths and perspective-control movement | `validateFocusRange` (`schema.ts`) |
 | A zoom's authored `catalog.focalLengthMm.design` pair matches the first and last stations' `focalLengthMm` within 1% of each station value (absolute difference divided by station focal length) | `validateStations` (`controls.ts`) |
 | Gap rows and thicknesses; aberration-control ranges and their base thickness | `validateControls` (`controls.ts`) |
 | Published stations and keyframes, and their focus travel | `validatePublishedStations` (`controls.ts`) |

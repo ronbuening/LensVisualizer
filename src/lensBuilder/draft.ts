@@ -43,21 +43,27 @@ export function cloneDraft(draft: LensDataV2Input): LensDataV2Input {
 export type DraftFocusKind = NonNullable<FocusV2Input["range"]>["kind"] | "infinity";
 
 /**
- * Change the authored focus domain. A fixed draft keeps the existing close geometry, whose distance is already
- * supplied. On reopening travel, duplicate the fixed geometry as a starting point for manual spacing edits.
+ * Change the authored focus domain. On reopening travel, duplicate the fixed geometry for manual spacing edits.
  * @param draft - authored prescription
  * @param kind - new focus domain
+ * @param focusT - preview focus position; only the exact close endpoint selects the close row
  * @returns draft with matching gap columns and source-row indices
  */
-export function setDraftFocusKind(draft: LensDataV2Input, kind: DraftFocusKind): LensDataV2Input {
+export function setDraftFocusKind(draft: LensDataV2Input, kind: DraftFocusKind, focusT = 0): LensDataV2Input {
   const previous = draft.focus.range?.kind ?? "infinity";
   if (previous === kind) return draft;
   const next = cloneDraft(draft);
   const { focus, zoom, rearPlates } = next;
   const stations = zoom?.stations ?? [];
   const closeIndex = (focus.keyframes?.length ?? 2) - 1;
+  const hasTravel = Object.values(next.gaps ?? {}).some(({ values }) =>
+    values.some((row) => row.some((thickness) => thickness !== row[0])),
+  );
+  // Keep row 0 unless the preview is at close focus. With identical rows, the close row has the retained distance
+  // and source certification when the user is returning to Fixed before editing the reopened spacings.
+  const retainedIndex = focusT === 1 || !hasTravel ? closeIndex : 0;
   const remapRow = (keyframe: number) => {
-    if (kind === "fixed") return keyframe === closeIndex ? [0] : [];
+    if (kind === "fixed") return keyframe === retainedIndex ? [0] : [];
     if (previous === "fixed") return [1];
     return kind === "infinity" && keyframe === 0 ? [] : [keyframe];
   };
@@ -66,6 +72,13 @@ export function setDraftFocusKind(draft: LensDataV2Input, kind: DraftFocusKind):
     const widestClose = Math.max(focus.closeFocusM, ...stations.map((station) => station.closeFocusM ?? 0));
     focus.range = { kind, farFocusM: 2 * widestClose };
   } else if (kind === "fixed") {
+    if (retainedIndex === 0 && focus.range?.kind === "finite") {
+      focus.closeFocusM = focus.range.farFocusM;
+      for (const station of stations) {
+        if (station.farFocusM === undefined) delete station.closeFocusM;
+        else station.closeFocusM = station.farFocusM;
+      }
+    }
     focus.range = { kind };
     delete focus.keyframes;
   } else {
@@ -88,12 +101,17 @@ export function setDraftFocusKind(draft: LensDataV2Input, kind: DraftFocusKind):
   const lastPlateLabel = rearPlates?.length ? rearPlateSurfaceLabels(rearPlates.length - 1)[1] : undefined;
   if (kind === "fixed") {
     for (const [label, gap] of Object.entries(next.gaps ?? {})) {
-      gap.values = gap.values.map((row) => [row[closeIndex] ?? row[0]]);
+      gap.values = gap.values.map((row) => [row[retainedIndex] ?? row[0]]);
       const thickness = gap.values[0]?.[0];
       const surface = next.surfaces.find((surface) => surface.label === label);
-      if (thickness !== undefined && surface?.d !== undefined) surface.d = thickness;
+      // A prime's unlabeled stationary back-focus schedule can return to a static surface thickness.
+      if (thickness !== undefined && !hasTravel && !zoom && !gap.label && surface === lastSurface && surface) {
+        surface.d = thickness;
+        delete next.gaps![label];
+      }
       if (thickness !== undefined && lastPlate && label === lastPlateLabel) lastPlate.gapAfterMm = thickness;
     }
+    if (next.gaps && Object.keys(next.gaps).length === 0) delete next.gaps;
   } else if (previous === "fixed") {
     for (const gap of Object.values(next.gaps ?? {}))
       gap.values = gap.values.map(([thickness]) => [thickness, thickness]);
@@ -103,13 +121,13 @@ export function setDraftFocusKind(draft: LensDataV2Input, kind: DraftFocusKind):
   if (kind !== "fixed" && (kind === "finite" || previous === "fixed")) {
     const label = lastPlateLabel ?? lastSurface?.label;
     const thickness = lastPlate?.gapAfterMm ?? lastSurface?.d;
-    const hasTravel = Object.values(next.gaps ?? {}).some(({ values }) => values.some((row) => row[0] !== row.at(-1)));
     if (label && thickness !== undefined && !hasTravel && !next.gaps?.[label]) {
       next.gaps ??= {};
       const columns = focus.keyframes?.length ?? 2;
       next.gaps[label] = {
         values: Array.from({ length: stations.length || 1 }, () => Array<number>(columns).fill(thickness)),
       };
+      if (!lastPlate && lastSurface) delete lastSurface.d;
     }
   }
   return next;

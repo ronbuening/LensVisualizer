@@ -258,6 +258,7 @@ function LensBuilderEditor({
                       theme={theme}
                       validation={build.result}
                       pending={draft !== build.draft}
+                      focusT={state.sliders.focusT}
                       storageMessage={[recoveryNotice, storageMessage].filter(Boolean).join(" ")}
                       hasBackup={hasBackup}
                       onDiscardBackup={discardBackup}

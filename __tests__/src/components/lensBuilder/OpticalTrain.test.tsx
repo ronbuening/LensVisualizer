@@ -16,10 +16,12 @@ function Harness({
   initial,
   selectedElementId = null,
   issues,
+  focusT = 0,
 }: {
   initial: LensDataV2Input;
   selectedElementId?: number | null;
   issues?: string[];
+  focusT?: number;
 }) {
   const [draft, setDraft] = useState(initial);
   const validation = useMemo(() => validateDraft(draft), [draft]);
@@ -30,6 +32,7 @@ function Harness({
       theme={themes.light}
       validation={issues ? { ok: false, issues } : validation}
       pending={false}
+      focusT={focusT}
       onChange={setDraft}
       onReplace={() => true}
       onDirty={() => {}}
@@ -56,7 +59,7 @@ afterEach(() => {
 
 describe("lens builder optical train", () => {
   it("edits finite focus ends and collapses the schedule to the authored close state for fixed focus", () => {
-    render(<Harness initial={createTemplate()} />);
+    render(<Harness initial={createTemplate()} focusT={1} />);
     const kind = screen.getByRole("combobox", { name: "Focus range" });
     fireEvent.change(kind, { target: { value: "finite" } });
     edit("Far focus (m)", "2.5");
@@ -74,6 +77,9 @@ describe("lens builder optical train", () => {
     expect(screen.queryByLabelText("Back focus after L3 at close focus")).toBeNull();
     expect(screen.queryByLabelText("Far focus (m)")).toBeNull();
     expect(validateDraft(latest).ok).toBe(true);
+    fireEvent.change(kind, { target: { value: "infinity" } });
+    expect(screen.getByText(/both focus rows start with the retained fixed spacing/i)).toBeTruthy();
+    expect(screen.getByLabelText("Back focus after L3 at infinity")).toBeTruthy();
   });
 
   it("edits a fixed air gap and both ends of the focus-scheduled back focus", () => {
