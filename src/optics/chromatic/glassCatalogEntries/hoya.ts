@@ -2164,4 +2164,24 @@ export const HOYA_GLASS_ENTRIES: readonly GlassEntry[] = [
     source:
       "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707.agf), MP-LAC14-80 precision-moulding preform row; vendor formula-1 polynomial. Added as the LaK14-class row nearest a two-decimal patent index (1.70 / 55.5); code6 is omitted.",
   },
+  {
+    name: "FCD10",
+    vendor: "Hoya",
+    polynomial: [2.103249, -0.0050247988, 0.0065323077, 0.00013078405, -6.3652072e-6, 1.9254745e-7],
+    nd: 1.4565,
+    vd: 90.27,
+    PgF: 0.5348,
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707_include_obsolete.agf), discontinued FCD10 fluorocrown row; vendor formula-1 polynomial. Product code 457-903 omitted so bare-code annotations stay on H-FK71.",
+  },
+  {
+    name: "BACD11",
+    vendor: "Hoya",
+    polynomial: [2.4095163, -0.0091904415, 0.012939968, 0.0002346143, -1.1130589e-5, 1.0131863e-6],
+    nd: 1.56384,
+    vd: 60.83,
+    PgF: 0.5408,
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707_include_obsolete.agf), discontinued BACD11 barium crown row; vendor formula-1 polynomial. Product code 564-608 omitted so bare-code annotations stay on N-SK11.",
+  },
 ];
