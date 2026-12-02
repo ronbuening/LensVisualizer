@@ -1,6 +1,7 @@
 import { constructionFixtureData } from "../constructionFixtures.js";
 import { teleconverterCompatibility } from "../../../../src/optics/teleconverter.js";
 import { describe, expect, it } from "vitest";
+import { ingestLens } from "../../../../src/optics/buildLens.js";
 import { mtfFiniteConjugate, mtfFiniteObjectPoint } from "../../../../src/optics/analysis/mtf/mtfConjugates.js";
 import { assessMtfConjugateConsistency } from "../../../../src/optics/analysis/mtf/mtfConjugateConsistency.js";
 import { paraxialTrace } from "../../../../src/optics/first-order/lensConstants.js";
@@ -21,6 +22,7 @@ import type { LensData, RuntimeLens } from "../../../../src/types/optics.js";
 import type { TeleconverterIncompatibility } from "../../../../src/types/teleconverter.js";
 import {
   build,
+  finiteFocusLensFile,
   mtfInputs,
   REAR_PLATE_FIXTURE,
   TELECONVERTER_FIXTURE_OBJECT_DISTANCE_MM,
@@ -98,6 +100,16 @@ describe("teleconverterCompatibility", () => {
       ok: false,
       reason: "stacked",
     });
+  });
+
+  it("refuses a finite-only host even when the mount and acceptance match", () => {
+    const file = finiteFocusLensFile();
+    file.catalog = { lensMounts: ["nikon-f"], acceptsTeleconverters: true };
+    const host = ingestLens(file).prescription;
+    const fit = { ok: false, reason: "finite-focus-host" };
+    expect(teleconverterCompatibility(host, tc)).toEqual(fit);
+    expect(teleconverterCompatibility(constructionFixtureData(host), tc)).toEqual(fit);
+    expect(() => attachTeleconverter(host, tc)).toThrow(/host has a finite-only focus range/);
   });
 
   it("requires the junction to clear by the minimum gap in every authored focus state", () => {

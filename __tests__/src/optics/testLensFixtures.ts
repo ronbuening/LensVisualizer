@@ -28,6 +28,7 @@ import type {
   VarRange,
 } from "../../../src/types/optics.js";
 import type { TeleconverterData } from "../../../src/types/teleconverter.js";
+import type { LensDataV2Input } from "../../../src/types/lensDataV2.js";
 
 /**
  * A lens file of either version as the catalog hands it on: read through canonical ingest, whose V1 view applies the
@@ -181,6 +182,55 @@ export function buildVariableStopGapLens(
  */
 export function buildImageGapFocusLens(range: [number, number], key = "test-image-gap-focus"): RuntimeLens {
   return buildFixture({ key, surfaces: simplePositiveSurfaces(1, 5, range[0]), var: { "2": range } });
+}
+
+/** The singlet's image gaps place the object at about 0.59 m and 0.31 m from the image. */
+export function finiteFocusLensFile(): LensDataV2Input {
+  return {
+    schema: 2,
+    key: "test-finite-focus",
+    name: "Finite-focus fixture",
+    elements: [BASE_ELEMENT],
+    surfaces: [
+      { label: "STO", R: "flat", d: 1 },
+      { label: "1", R: 50, sd: 15, d: 5, medium: 1 },
+      { label: "2", R: -50, sd: 15 },
+    ],
+    aperture: { nominalFNumber: 2, fStops: [2, 2.8, 4, 5.6, 8, 11, 16] },
+    layout: { yScFill: 0.55 },
+    focus: { range: { kind: "finite", farFocusM: 0.6 }, closeFocusM: 0.3 },
+    gaps: { "2": { values: [[52.5, 60]] } },
+  };
+}
+
+/** The second station changes the singlet's power and has a different finite distance range. */
+export function finiteFocusZoomFile(): LensDataV2Input {
+  const lens = finiteFocusLensFile();
+  const [, front] = lens.surfaces;
+  delete front.d;
+  return {
+    ...lens,
+    zoom: {
+      stations: [
+        { focalLengthMm: 49, farFocusM: 0.6, closeFocusM: 0.3 },
+        { focalLengthMm: 50, farFocusM: 0.8, closeFocusM: 0.42 },
+      ],
+    },
+    gaps: {
+      "1": {
+        values: [
+          [5, 5],
+          [8, 8],
+        ],
+      },
+      "2": {
+        values: [
+          [52.5, 60],
+          [50.5, 55],
+        ],
+      },
+    },
+  };
 }
 
 /**

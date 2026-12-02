@@ -6,7 +6,7 @@ import { buildLabelIndex } from "../compileLabels.js";
 import type { UntrustedLensData } from "./context.js";
 import { validateTopLevel, validateSurfaces, validateElements } from "./schema.js";
 import { validateReferences, validateSpans, validateAnnotations } from "./references.js";
-import { validateStations, validateControls } from "./controls.js";
+import { validateStations, validateControls, validateFiniteFocusEndpoints } from "./controls.js";
 import { validateStop, validatePairedInnerSdConsistency } from "./aperture.js";
 import { validateTiltedMirrorBackingNormals, validateFoldedImagePlaneReachability } from "./folded.js";
 import { authoredMessages } from "./paths.js";
@@ -65,5 +65,7 @@ export function validateCanonicalLens(
 ): string[] {
   const data = diagnosticRecords(ingested);
   if (descriptor) data.attachedTeleconverter = descriptor;
-  return authoredMessages(validate(data), ingested);
+  const errors = validate(data);
+  if (errors.length === 0 && ingested.prescription.focus.range) validateFiniteFocusEndpoints(ingested, errors);
+  return authoredMessages(errors, ingested);
 }

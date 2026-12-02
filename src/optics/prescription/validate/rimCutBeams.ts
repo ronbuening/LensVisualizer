@@ -9,8 +9,7 @@
  * The beams are those of the lens with its inferred cuts removed, so each cut answers for every ray that reaches it,
  * whatever other cut that ray crosses, and the field range is the uncut lens's own. A ray belongs to a beam when it
  * passes the wide-open stop and every other clear aperture to the image. Fields launch as the analyses launch them:
- * collimated from the object plane, or from the source's finite object point at a focus keyframe that has one. A field
- * launched any other way cannot be traced here, and the cuts are refused rather than passed.
+ * collimated from the object plane, from a certified object point, or from the modeled object of a finite-only lens.
  *
  * The search screens, then measures. The screen steps zoom and focus by 0.05, through every station and keyframe, and
  * the field by 3° or less, bisecting each beam's edge to 0.005 mm in twelve directions from a ray inside it: the chief
@@ -31,6 +30,8 @@
 import { prepareRuntimeState } from "../../state/runtimeAdapters.js";
 import { computeAnalysisFieldGeometryAtState, entrancePupilAtState } from "../../state/fieldAdapters.js";
 import { computeChiefRaySolve } from "../../field/chiefRaySolve.js";
+import { paraxialFiniteObjectPoint } from "../../field/geometry.js";
+import { isFiniteOnlyFocus, isFixedFocus } from "../../state/focusDistance.js";
 import { tracingHalfFieldAtZoom } from "../../state/stationTables.js";
 import { wideOpenStopAtZoom } from "../../state/apertureStop.js";
 import { launchSurfaceForFieldDeg, projectionLaunchSlopeForField } from "../../field/projection.js";
@@ -283,7 +284,7 @@ export function rimCutBeamReach(L: RuntimeLens): RimCutBeamCheck {
   const stations =
     U.isZoom && (U.zoomPositions?.length ?? 0) > 1 ? U.zoomPositions!.map((_, k, all) => k / (all.length - 1)) : [0];
   const zooms = stations.length > 1 ? controlValues(0, 1, stations) : stations;
-  const keyframes = U.focusPositions.length > 0 ? [...U.focusPositions] : [0];
+  const keyframes = !isFixedFocus(U) && U.focusPositions.length > 0 ? [...U.focusPositions] : [0];
   const focuses =
     keyframes.length > 1 ? controlValues(Math.min(...keyframes), Math.max(...keyframes), keyframes) : keyframes;
   const states = new Map<string, BeamState>();
@@ -499,8 +500,10 @@ function beamState(U: RuntimeLens, zoomT: number, focusT: number, cutIndices: re
  */
 function fieldLaunch(U: RuntimeLens, bs: BeamState, fieldDeg: number, chief?: Vec2): FieldLaunch | string {
   const { state } = bs;
-  if (bs.conjugate) {
-    const objectPoint = mtfFiniteObjectPoint(state, bs.conjugate, fieldDeg);
+  if (bs.conjugate || isFiniteOnlyFocus(state.lens)) {
+    const objectPoint = bs.conjugate
+      ? mtfFiniteObjectPoint(state, bs.conjugate, fieldDeg)
+      : paraxialFiniteObjectPoint(state, fieldDeg);
     if (!objectPoint) return "has no finite object point in front of the lens";
     const first = state.surfaces[0];
     const firstZ = first.z + Math.min(0, first.profile.sag(first.sd));

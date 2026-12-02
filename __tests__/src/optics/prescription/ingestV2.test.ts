@@ -31,6 +31,7 @@ import {
   ingestTeleconverter as convertTeleconverter,
 } from "../../../../src/optics/lensDataConversion.js";
 import { FIXTURE_PAIRS, type FixturePair } from "./ingestV2Fixtures.js";
+import { finiteFocusLensFile, finiteFocusZoomFile } from "../testLensFixtures.js";
 
 const lensPrescription = (file: object) => convertLens(file as LensDataInput).prescription;
 const converterPrescription = (file: object) => convertTeleconverter(file as TeleconverterData).prescription;
@@ -306,13 +307,23 @@ describe("a numeric flat radius in a V2 file", () => {
 describe("finite-only focus ingest", () => {
   it("carries a finite far end and every station override through compilation", () => {
     const range = { kind: "finite", farFocusM: 1.1 } as const;
-    const farFocusM = [0.8, 0.9, 1];
-    const file = editedV2("zoom with focus keyframes", (data) => {
-      data.focus.range = range;
-      data.zoom.stations.forEach((station: { farFocusM?: number }, index: number) => {
-        station.farFocusM = farFocusM[index];
-      });
-    });
+    const farFocusM = [0.6, 0.8];
+    const file = finiteFocusZoomFile();
+    file.focus = { ...file.focus, range, keyframes: [0, 0.5, 1] };
+    file.gaps = {
+      "1": {
+        values: [
+          [5, 5, 5],
+          [8, 8, 8],
+        ],
+      },
+      "2": {
+        values: [
+          [52.5, 55, 60],
+          [50.5, 53, 55],
+        ],
+      },
+    };
     const lens = buildLens(file);
     expect(lens.source.focus.range).toEqual(range);
     expect(lens.source.zoom?.stations.map((station) => station.farFocusM)).toEqual(farFocusM);
@@ -325,15 +336,19 @@ describe("finite-only focus ingest", () => {
 
   it("builds a fixed prime without gaps and duplicates the columns of a fixed zoom", () => {
     const range = { kind: "fixed" } as const;
-    const prime = buildLens(editedV2("prime", (file) => (file.focus.range = range)));
+    const prime = buildLens(editedV2("prime", (file) => (file.focus = { closeFocusM: 0.207, range })));
     expect(prime.focusRange).toEqual(range);
     expect(prime.farFocusM).toBeUndefined();
     expect(prime.source.gaps).toEqual([]);
     const zoom = buildLens(
       editedV2("zoom", (file) => {
         file.focus.range = range;
+        file.focus.closeFocusM = 0.208;
         file.gaps.STO.values = [[1], [3], [5]];
-        file.zoom.stations.forEach((station: { published?: boolean }) => (station.published = false));
+        file.zoom.stations.forEach((station: { published?: boolean; closeFocusM?: number }) => {
+          station.published = false;
+          delete station.closeFocusM;
+        });
       }),
     );
     expect(zoom.focusRange).toEqual(range);
@@ -402,18 +417,23 @@ describe("finite-only focus ingest", () => {
       "focus.conjugates[0].keyframe 0 names no focus keyframe beyond infinity (1..1)",
       "focus.published must be strictly increasing focus keyframe indices (1..1)",
     ]);
-    file.focus.range = { kind: "finite", farFocusM: 1 };
-    const lens = buildLens(file);
+    const finite = finiteFocusLensFile();
+    const lens = buildLens({ ...finite, focus: { ...file.focus, ...finite.focus } });
     expect(lens.source.focus.conjugates?.[0].keyframe).toBe(0);
     expect(lens.source.focus.published).toEqual([0]);
-    file.focus.range = { kind: "fixed" };
-    file.gaps!["2"].values = [[80]];
-    expect(buildLens(file).source.focus.conjugates?.[0].keyframe).toBe(0);
+    const fixed = {
+      ...finite,
+      focus: { ...file.focus, range: { kind: "fixed" } as const, closeFocusM: 0.6 },
+      gaps: { "2": { values: [[52.5]] } },
+    };
+    expect(buildLens(fixed).source.focus.conjugates?.[0].keyframe).toBe(0);
     const zoom = editedV2("zoom", (data) => (data.zoom.stations[0].publishedFocus = [0]));
     expect(refusalsOf(zoom)).toEqual([
       "zoom.stations[0].publishedFocus must be strictly increasing focus keyframe indices (1..1)",
     ]);
     zoom.focus.range = { kind: "fixed" };
+    zoom.focus.closeFocusM = 0.208;
+    zoom.zoom!.stations.forEach((station) => delete station.closeFocusM);
     zoom.gaps!.STO.values = [[1], [3], [5]];
     expect(buildLens(zoom).source.zoom?.stations[0].publishedFocus).toEqual([0]);
   });

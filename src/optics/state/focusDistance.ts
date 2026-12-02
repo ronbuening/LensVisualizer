@@ -1,6 +1,6 @@
 /** Focus-distance endpoints follow the same normalized station coordinates as zoom gaps. */
 import type { RuntimeLens } from "../../types/optics.js";
-import { closeFocusAtZoom, farFocusAtZoom } from "./stationTables.js";
+import { clampStationControl, closeFocusAtZoom, farFocusAtZoom } from "./stationTables.js";
 
 /**
  * Treat focus below this control as infinity for distance labels and remapping, EFL
@@ -32,9 +32,10 @@ export function isInfinityFocus(L: FocusRanged, focusT: number): boolean {
 
 /** Slider-convention focus distance in metres; null at infinity or for an invalid distance. */
 export function focusDistanceAt(focusT: number, L: RuntimeLens, zoomT = 0): number | null {
-  if (L.focusRange) return finiteRangeDistance(focusT, farFocusAtZoom(zoomT, L)!, closeFocusAtZoom(zoomT, L));
-  if (focusT < FOCUS_INFINITY_CUTOFF) return null;
-  const distance = closeFocusAtZoom(zoomT, L) / focusT;
+  if (L.focusRange?.kind === "finite")
+    return finiteRangeDistance(focusT, farFocusAtZoom(zoomT, L)!, closeFocusAtZoom(zoomT, L));
+  if (isInfinityFocus(L, focusT)) return null;
+  const distance = isFixedFocus(L) ? closeFocusAtZoom(zoomT, L) : closeFocusAtZoom(zoomT, L) / focusT;
   return Number.isFinite(distance) && distance > 0 ? distance : null;
 }
 
@@ -46,7 +47,7 @@ export function remapFocusDistance(focusT: number, previousCloseM: number, nextC
 
 /** Distance at a focus control that is linear in reciprocal distance between a finite far end and the close end. */
 function finiteRangeDistance(focusT: number, farM: number, closeM: number): number | null {
-  const t = Math.min(1, Math.max(0, focusT));
+  const t = clampStationControl(focusT);
   const distance = 1 / ((1 - t) / farM + t / closeM);
   return Number.isFinite(distance) && distance > 0 ? distance : null;
 }

@@ -343,6 +343,7 @@ function validateFocusRange(data: UntrustedLensData, errors: string[]): void {
       errors.push("focusRange.farFocusM must be finite and greater than closeFocusM");
     }
     if (data.opticalPath !== undefined) errors.push("focusRange cannot be combined with opticalPath");
+    if (data.perspectiveControl !== undefined) errors.push("focusRange cannot be combined with perspectiveControl");
     if (data.projection !== undefined && data.projection?.kind !== "rectilinear") {
       errors.push("focusRange requires a rectilinear projection");
     }

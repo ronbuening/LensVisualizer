@@ -2,7 +2,67 @@
 import type { UntrustedLensData } from "./context.js";
 import { firstInfinityThickness } from "../compileControls.js";
 import { parseSourceMagnification } from "../sourceMagnification.js";
-import { rearPlateSurfaceLabels } from "../rearPlates.js";
+import { expandedConstruction, rearPlateSurfaceLabels } from "../rearPlates.js";
+import type { CanonicalLens, IngestedPrescription } from "../canonical.js";
+import { compileConstruction } from "../compileConstruction.js";
+import { buildStateSurfaces, sumSurfaceThicknesses } from "../../state/layout.js";
+import { zoomIndexToT } from "../../state/stationTables.js";
+import { paraxialInFocusVergence } from "../../field/geometry.js";
+
+/** Endpoint agreement threshold used by the catalog's close-focus sweep. */
+const FOCUS_DISTANCE_TOLERANCE = 0.05;
+
+/**
+ * Check the focus distances against the endpoint geometry after the authored fields pass validation.
+ *
+ * @param ingested - valid canonical prescription with finite focus
+ * @param errors - collector for validation messages
+ * @returns void
+ */
+export function validateFiniteFocusEndpoints(ingested: IngestedPrescription<CanonicalLens>, errors: string[]): void {
+  const { focus, zoom } = ingested.prescription;
+  const { data, source } = expandedConstruction(ingested);
+  const { S, surfaces, varByIdx, isZoom, aberrationControl, focusPositions } = compileConstruction(data, source);
+  const front = surfaces[0];
+  const frontExtent = -Math.min(0, front.profile.sag(front.sd));
+  const zoomCount = zoom?.stations.length ?? 1;
+  for (let i = 0; i < zoomCount; i++) {
+    const station = zoom?.stations[i];
+    const where = station ? ` at zoom station ${i}` : "";
+    const check = (focusT: number, endpoint: string, distanceM: number, path: string) => {
+      const stateSurfaces = buildStateSurfaces(
+        S,
+        varByIdx,
+        isZoom,
+        focusT,
+        zoomIndexToT(i, zoomCount),
+        aberrationControl?.varByIdx,
+        0,
+        focusPositions,
+      );
+      const vergence = paraxialInFocusVergence({ surfaces: stateSurfaces });
+      const objectDistanceMm = 1 / vergence;
+      if (!(vergence > 0 && Number.isFinite(objectDistanceMm) && objectDistanceMm > frontExtent)) {
+        errors.push(`${path}: the ${endpoint} row${where} must focus on a finite object ahead of the front surface`);
+        return;
+      }
+      const trackMm = sumSurfaceThicknesses(stateSurfaces, stateSurfaces.length);
+      const modeledM = (objectDistanceMm + trackMm) / 1000;
+      if (Math.abs(modeledM / distanceM - 1) > FOCUS_DISTANCE_TOLERANCE) {
+        errors.push(
+          `${path}: the ${endpoint} row${where} focuses at ${modeledM.toFixed(3)} m, outside 5% of ${distanceM} m`,
+        );
+      }
+    };
+    if (focus.range?.kind === "finite") {
+      const path = station?.farFocusM === undefined ? "focusRange.farFocusM" : `zoomFarFocusM[${i}]`;
+      check(0, "far", station?.farFocusM ?? focus.range.farFocusM, path);
+    }
+    const closePath = station?.closeFocusM === undefined ? "closeFocusM" : `zoomCloseFocusM[${i}]`;
+    if (focus.range?.kind === "fixed") check(0, "fixed", station?.closeFocusM ?? focus.closeFocusM, closePath);
+    else check(1, "close", station?.closeFocusM ?? focus.closeFocusM, closePath);
+  }
+}
 
 export function isStationIndexList(value: unknown, min: number, max: number): value is number[] {
   return (
