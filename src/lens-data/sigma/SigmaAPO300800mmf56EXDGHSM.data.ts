@@ -7,7 +7,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Omitting the glassless flare stop at r28 gives 70.4470 mm from the iris to r29. The filter at r31–r32
  * uses the printed air gaps. Sigma’s construction drawing places it roughly 37 mm farther forward.
  * Rims follow Fig. 8. At r11–r14 they just clear the 7 m axial ray. At r17 and r18 the curves end at 19.6 mm
- * and flat lands extend to the drawn rims. The patent gives infinity and 7 m spacings at three zoom positions.
+ * and flat lands extend to the drawn rims. At r4 the curve ends at 64.9 mm, where Fig. 8 bevels the rear corner
+ * of L2, and a flat land extends to the drawn rim. The patent gives infinity and 7 m spacings at three zoom positions.
  * At the other 62, d10 stays fixed at infinity, d14 and d19 vary, and d22 completes their 97.468 mm sum
  * within rounding. Calculated image gaps follow paraxial focus and the 0.16 mm drift in printed back focus.
  * All 65 zoom positions use the same 29.2011 mm objectward travel of G1C for the 7 m spacings.
@@ -305,6 +306,7 @@ const LENS_DATA = {
       R: 132.9824,
       sd: 68.4,
       d: 8.8839,
+      rimCutDepthMm: 16.92,
     },
     {
       label: "5",
@@ -784,21 +786,24 @@ const LENS_DATA = {
         keyframe: 7,
         objectDistanceMm: 7000,
         distanceReference: "image-plane",
-        source: "JP 2004-085846 A, ¶0022, 302.21 mm column. The printed 7 m distance agrees with focus measured from the image plane.",
+        source:
+          "JP 2004-085846 A, ¶0022, 302.21 mm column. The printed 7 m distance agrees with focus measured from the image plane.",
       },
       {
         zoomStation: 32,
         keyframe: 7,
         objectDistanceMm: 7000,
         distanceReference: "image-plane",
-        source: "JP 2004-085846 A, ¶0022, 500.70 mm column. The printed 7 m distance agrees with focus measured from the image plane.",
+        source:
+          "JP 2004-085846 A, ¶0022, 500.70 mm column. The printed 7 m distance agrees with focus measured from the image plane.",
       },
       {
         zoomStation: 64,
         keyframe: 7,
         objectDistanceMm: 7000,
         distanceReference: "image-plane",
-        source: "JP 2004-085846 A, ¶0022, 775.24 mm column. The printed 7 m distance agrees with focus measured from the image plane.",
+        source:
+          "JP 2004-085846 A, ¶0022, 775.24 mm column. The printed 7 m distance agrees with focus measured from the image plane.",
       },
     ],
     keyframes: [0, 0.1761650523, 0.3394559025, 0.4898989889, 0.6303087786, 0.7625179072, 0.8878195963, 1],
@@ -1211,7 +1216,7 @@ const LENS_DATA = {
     },
   ],
   checks: {
-    gapSagFrac: 0.9673,
+    gapSagFrac: 0.97,
   },
   layout: {
     yScFill: 0.3,

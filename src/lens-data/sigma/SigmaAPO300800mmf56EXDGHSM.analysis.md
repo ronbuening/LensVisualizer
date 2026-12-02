@@ -38,7 +38,7 @@ nd = 1.45650, νd = 90.2 (H-FK71, CDGM catalog). Isolated f = +408.28 mm. This f
 
 ### L2 — Negative meniscus
 
-nd = 1.77250, νd = 49.6 (TAF1, Hoya catalog). Isolated f = −365.35 mm. The rear face is more strongly curved than the front. L2 supplies opposing power and higher dispersion between the two positive ELD lenses in G1A.
+nd = 1.77250, νd = 49.6 (TAF1, Hoya catalog). Isolated f = −365.35 mm. The rear face is more strongly curved than the front. L2 supplies opposing power and higher dispersion between the two positive ELD lenses in G1A. Its rear curve stops about level with the rim of L3, and the outer corner beyond it is bevelled in both the patent figure and Sigma’s drawing.
 
 ### L3 — Plano-convex positive
 
@@ -117,7 +117,7 @@ Claim 3 requires an Abbe number above 64 for the positive member of G1C. L7 has 
 | Printed back focus from r36 (mm)             |    54.90 |    54.79 |     54.74 |
 | Paraxial back focus (mm)                     |  54.8989 |  54.7868 |   54.7382 |
 
-Numerical Example 2 gives f/5.87 throughout and a full field of 8.2°–3.2°. Sigma lists f/5.6 and 8.2°–3.1° for full frame. The corner chief ray at 21.63 mm image height clears every optical surface at both ends of focus travel. Clear radii follow Fig. 8 except at r11–r14, enlarged just enough for the 7 m axial beam, and at r17 and r18, where the spherical faces end at 19.6 mm and flat lands complete the drawn rims. The iris plane is printed and its opening is calculated for f/5.87. [Patent, ¶0019–0022 and Fig. 8](https://patents.google.com/patent/JP2004085846A/ja) · [Sigma specifications](https://www.sigma-global.com/en/lenses/300_800_56/)
+Numerical Example 2 gives f/5.87 throughout and a full field of 8.2°–3.2°. Sigma lists f/5.6 and 8.2°–3.1° for full frame. The corner chief ray at 21.63 mm image height clears every optical surface at both ends of focus travel. Clear radii follow Fig. 8 except at r11–r14, enlarged just enough for the 7 m axial beam, and at r17 and r18, where the spherical faces end at 19.6 mm and flat lands complete the drawn rims. At r4 the concave face ends at 64.9 mm and a flat land completes the 68.4 mm edge of L2, standing in for the bevelled corner in Fig. 8 and in Sigma’s drawing. The iris plane is printed and its opening is calculated for f/5.87. [Patent, ¶0019–0022 and Fig. 8](https://patents.google.com/patent/JP2004085846A/ja) · [Sigma specifications](https://www.sigma-global.com/en/lenses/300_800_56/)
 
 The three printed zoom positions are supplemented by 62 calculated positions. At infinity d10 stays at 77.3219 mm. The calculated spacings advance d14 and d19 between the printed rows, with d22 determined by their 97.468 mm sum. The image gaps follow the paraxial focus solution and the 0.16 mm drift in the printed back focus. Interpolation leaves at most 0.00335 mm between the paraxial infinity image and its specified plane. The first and last glass vertices remain 527.327 mm apart within the rounding of the printed gaps.
 
