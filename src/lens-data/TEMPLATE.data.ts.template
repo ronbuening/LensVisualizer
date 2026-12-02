@@ -196,8 +196,8 @@ const LENS_DATA = {
   },
 
   /* ── Variable air gaps ── keyed by the label of the surface each gap follows; only gaps that change with focus or
-   *    zoom. A prime has one row and a zoom has one row per station. The surface itself writes no d.
-   *    See LENS_DATA_SPEC.md § Gaps (gaps) for each row's thicknesses. */
+   *    zoom. values[zoomStation][focusKeyframe]: a prime has one row; a zoom one row per station (zoom-only gaps
+   *    repeat the value). The surface itself writes no d. See LENS_DATA_SPEC.md § Gaps (gaps). */
   gaps: {
     "17A": { label: "BF", values: [[0.0, 0.0]] }, // prime: [infinity, close focus]
     // Zoom: "17A": { label: "BF", values: [[18.74, 22.59], [16.0, 20.0], [19.5, 23.8]] }, // one row per station

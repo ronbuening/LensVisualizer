@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CATALOG_CONSTRUCTION_FIXTURES, buildFixtureLens as buildLens } from "../optics/constructionFixtures.js";
 import { modeledFocusDistanceAt } from "../../../src/optics/state/fieldAdapters.js";
-import { closeFocusAtZoom, zoomIndexToT } from "../../../src/optics/state/stationTables.js";
+import { closeFocusAtZoom, farFocusAtZoom, zoomIndexToT } from "../../../src/optics/state/stationTables.js";
 
 /**
  * Data contract: the close-focus distance is where the close row focuses.
@@ -10,6 +10,7 @@ import { closeFocusAtZoom, zoomIndexToT } from "../../../src/optics/state/statio
  * distance) lies within `CLOSE_FOCUS_LABEL_FRACTION` of the authored close-focus distance: the station's own
  * `closeFocusM`, else `focus.closeFocusM`. A maker's production figure that differs belongs in
  * `catalog.closeFocusM.marketing`, which the focus readout names beside the label.
+ * Finite-only lenses also check the far row, or just the sole row for a fixed lens.
  */
 
 /** Share by which the close row's modeled distance may differ from the authored close-focus distance. */
@@ -33,13 +34,32 @@ const CLOSE_FOCUS_EXEMPT: Readonly<Record<string, string>> = {
 };
 
 describe("close-focus endpoint", () => {
-  it("keeps every catalog close-focus distance on its close row, but for the listed files", () => {
+  it("keeps authored focus distances on their endpoint rows, except for the listed infinity-capable lenses", () => {
     const found: string[] = [];
+    const finiteOffenders: string[] = [];
     for (const data of Object.values(CATALOG_CONSTRUCTION_FIXTURES)) {
       const L = buildLens(data);
       const stations = (L.isZoom && L.zoomPositions?.length) || 1;
       for (let zoomIndex = 0; zoomIndex < stations; zoomIndex++) {
         const zoomT = zoomIndexToT(zoomIndex, stations);
+        if (L.focusRange) {
+          const endpoints =
+            L.focusRange.kind === "fixed"
+              ? [{ row: "fixed", focusT: 0, authored: closeFocusAtZoom(zoomT, L) }]
+              : [
+                  { row: "far", focusT: 0, authored: farFocusAtZoom(zoomT, L) },
+                  { row: "close", focusT: 1, authored: closeFocusAtZoom(zoomT, L) },
+                ];
+          for (const { row, focusT, authored } of endpoints) {
+            const modeled = modeledFocusDistanceAt(focusT, L, zoomT);
+            if (modeled !== null && authored !== null && Math.abs(modeled / authored - 1) <= CLOSE_FOCUS_LABEL_FRACTION)
+              continue;
+            finiteOffenders.push(
+              `${data.key} zoom ${zoomIndex}: ${row} row focuses at ${modeled} m, authored ${authored} m`,
+            );
+          }
+          continue;
+        }
         const modeled = modeledFocusDistanceAt(1, L, zoomT);
         if (modeled === null) continue;
         const authored = closeFocusAtZoom(zoomT, L);
@@ -50,6 +70,7 @@ describe("close-focus endpoint", () => {
       }
     }
     const offenders = [...new Set(found.map((line) => line.split(" ")[0]))].sort();
+    expect(finiteOffenders).toEqual([]);
     expect(offenders, found.join("\n")).toEqual(Object.keys(CLOSE_FOCUS_EXEMPT).sort());
   });
 });

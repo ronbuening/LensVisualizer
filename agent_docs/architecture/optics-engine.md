@@ -265,10 +265,12 @@ depths of focus, 2λN² at the d line and the open f-number, the plane is flagge
 `focus: "auto"` applies best axial focus only to flagged lenses and keeps the design plane otherwise, so the
 spherical-aberration focus shift of fast classic designs stays visible there. `scripts/audit-mtf.mjs --focus` lists the
 flagged lenses, and Section E of `agent_docs/sd-audit-queue.md` queues them. Finite rays share one isotropic object
-point, are aimed from it at the stop and include spherical launch phase. Their weights are uniform on the stop.
+point, are aimed from it at the stop and include spherical launch phase; their weights are uniform on the stop like
+every field's.
 Finite-distance MTF requires a station that `mtfConjugates.ts` resolves as source-certified. `mtfSupport.ts`,
 `mtfFields.ts` and `mtfFocus.ts` use the same finite path for a certified row 0 of a finite-only lens. At an
-uncertified state a finite-only lens reports “MTF requires a source-certified finite focus station”.
+uncertified state a finite-only lens reports “MTF requires a source-certified finite focus station.” The usual
+path and spectral prerequisites still apply.
 See [Finite conjugates](../../src/lens-data/LENS_DATA_SPEC.md#finite-conjugates-focusconjugates) for authoring requirements.
 
 `assessMtfConjugateConsistency` checks a prepared certified finite state without changing any MTF result.
@@ -701,7 +703,8 @@ vignetted, unaimed or untraceable reports that state; the MTF header names the v
 paraxial working f/#. The aperture control's optional readout and comparison mode show the paraxial working f/#, or that
 it is unavailable and why (`paraxialWorkingFNumberForRuntimeLens`), never the marked f-number in its place.
 For finite-only lenses, Summary shows the modeled distance, paraxial magnification and working f-number, with
-“Far-end EFL” as the row-0 reference. Breathing uses that same EFL baseline and reads “Fixed focus” on fixed lenses.
+“Far-end EFL” as the row-0 reference. Breathing uses the row-0 EFL for a finite range. The fixed-focus tab reads
+“Fixed focus: no breathing to plot”.
 
 `paraxialTrace()` is exported for low-level first-order tracing tests.
 
@@ -988,11 +991,12 @@ expressions can differ in their last bits, so the endpoint policy is explicit. E
 whole-table non-finite guard; first-order exposure readers retain their local interpolation instead.
 
 `first-order/focusBreathing.ts` and `first-order/fNumber.ts` each expose one prepared-state adapter for paraxial
-EFL and exposure-correction math. `isInfinityFocus(lens, focusT)` in `state/focusDistance.ts` applies
+EFL and exposure-correction math, retaining existing control and fallback contracts.
+`isInfinityFocus(lens, focusT)` in `state/focusDistance.ts` applies
 `focusT < FOCUS_INFINITY_CUTOFF` (0.003) only when the runtime lens has no `focusRange`. It gates distance labels
 and remapping, EFL (including perspective field scale), f-number and magnification summaries, pupil-aberration
-baselines and MTF support. Operations that use the exact infinity endpoint also require its exact coordinate.
-Gap interpolation always uses the actual focus coordinate.
+baselines. MTF support and field launch use exact row 0 for infinity-capable lenses. Gap interpolation on traveling
+lenses uses the actual focus coordinate.
 
 For infinity-capable lenses, `conjugateK` is zero below the cutoff and uses the real-ray sensitivity difference
 `kt - k0` elsewhere. The `kt` reference ray sits at 0.1 of `axialFanSemiDiameter` at the state's paraxial vergence
@@ -1003,21 +1007,23 @@ lenses, `paraxialObjectVergence` reuses
 use that absolute vergence.
 
 Focus labels (`formatDist` and `focusLabelDistanceM` in `first-order/format.ts`, which feed the focus readout, breathing,
-the summary and the uncertified patent-station buttons) report `modeledFocusDistanceAt` (`state/fieldAdapters.ts`).
+and uncertified patent-station buttons) report `modeledFocusDistanceAt` (`state/fieldAdapters.ts`).
 `rowFocusVergences` anchors each authored row at its paraxial in-focus object-to-image distance
 (`paraxialInFocusVergence` plus the total track). It reads row 0 as infinity when `focusRange` is absent and uses
 the solved distance at the far or fixed row for finite-only lenses. `modeledFocusDistanceAt` interpolates inverse
 distance bilinearly between rows. The per-`CompiledLens` table is cached in `ROW_FOCUS_VERGENCE`. On an
 infinity-capable lens a row whose spacings equal its infinity row has no solved distance for labels. The label then
-falls back to `focusDistanceAt`, as it does on folded paths and for runtimes the canonical compiler did not build.
-`focusDistanceAt`, `remapFocusDistance` and `PublishedFocusStation.distanceM` use the slider convention in
-[Focus](../../src/lens-data/LENS_DATA_SPEC.md#focus-focus). The finite branches apply only when `focusRange` is set.
+falls back to `focusDistanceAt`, as it does on folded paths, for runtimes the canonical compiler did not build, and
+for finite-only rows without a real solved object. Finite-only Summary solves the distance at the current prepared
+state. Summary on infinity-capable lenses uses `focusLabelDistanceM`.
+`focusDistanceAt`, `remapFocusAcrossZoom` and `PublishedFocusStation.distanceM` use the slider convention in
+[Focus](../../src/lens-data/LENS_DATA_SPEC.md#focus-focus). `remapFocusDistance` handles the legacy infinity-to-close case.
 `marketedCloseFocusNote` names `catalog.closeFocusM.marketing` beside the label. Certified station buttons
 (`PublishedFocusStation.certifiedDistanceM`) show the source's object-to-image distance or the one solved from its
 printed magnification.
 
-`DiagramControls.tsx` labels the start of a finite range with the far distance. A fixed lens shows a disabled
-readout such as “Fixed focus · 25 cm”. The URL `focus` parameter keeps its existing normalized coordinate and
+`DiagramControls.tsx` labels the start of a finite range with the far distance. A fixed lens shows the distance
+under “Fixed focus” with the slider disabled. The URL `focus` parameter keeps its existing normalized coordinate and
 default of 0. Fixed lenses normalize to 0 after lens resolution. The builder edits the authored range and uses
 far and fixed captions in `OpticalTrain.tsx`.
 
@@ -1574,8 +1580,9 @@ each field from its meridional chord, extrapolated from the fields before. Each 
 with 360 samples aimed at the stop's rim (`prepareAimedPupilLaunchForState`), each bisected back to the vignetted edge
 and the furthest refined along the rim. A cut near its limit has its three highest peaks measured, with the fields
 either side scanned finely on a direction-refined screen and the best one refined on the full measurement.
-Certified finite-conjugate keyframes launch from `mtfFiniteObjectPoint`. On a finite-only lens, row 0 uses a finite
-launch as well. A field that cannot use its expected launch is reported and refuses the cuts.
+Certified finite-conjugate keyframes launch from `mtfFiniteObjectPoint`. For finite-only lenses an uncertified
+keyframe also launches from a finite object point, using the modeled conjugate. A field launched any other way is
+reported, and refuses the cuts.
 
 ## Mirror And Folded Optical Paths
 
@@ -1787,7 +1794,8 @@ and its own target, so an external cross-checker calling it gets the tabs' rays 
   the moved-lens diagram fan, `launch: "paraxial-entrance"`) are rendering samplers and keep paraxial entrance-pupil
   fractions. Fans in Tracks Focus at finite distances use an object point for the axial fan, for an off-axis slope
   fan's offsets about its chief, and for their chromatic copies (`fanLaunchSemiDiameter`). Finite-only lenses always
-  use that path and show “From object at <distance>” in place of the “From ∞” toggle. The fan uses the object
+  use that path. The controls show “FROM OBJECT” in place of the ray source toggle for the finite-only lens, and
+  the diagram legend reads “from object at <distance>”. The fan uses the object
   vergence for the ray slope at height h, so the fractions scale `axialFanSemiDiameter`, the first-vertex height at
   which that fan's paraxial ray meets the stop rim. At k = 0 that height is the paraxial entrance pupil, so infinity focus and
   parallel rays are unchanged. A macro lens's entrance pupil can recede through infinity before 1:1, where a
@@ -1999,8 +2007,9 @@ React components or `buildLens()`.
 [Published Stations](../../src/lens-data/LENS_DATA_SPEC.md#published-stations). The helpers read these canonical
 records from `L.source` and return slider coordinates: zoom station `i` of `n`
 at `zoomT = i / (n - 1)`, focus keyframe `j` at the authored `focus.keyframes[j]` coordinate.
-`publishedStationGrid()` works on lens data alone and accepts an empty grid. The `L`-taking helpers add focal
-lengths, wide-open f-numbers, distance labels, snapping (`nearestPublishedStation`) and the reasons a lens offers few stations. Nothing here feeds
+`publishedStationGrid()` works on lens data alone and can return no published focus rows. In that case
+`nearestStationInGrid` returns `null` and `nearestPublishedStation` throws. The `L`-taking helpers add focal lengths,
+wide-open f-numbers, distance labels, snapping and the reasons a lens offers few stations. Nothing here feeds
 tracing. `buildLens()` does not normalize the field onto `RuntimeLens`, and aberration-control keyframes are not
 stations: any non-neutral setting is off-station.
 
@@ -2073,13 +2082,15 @@ The sensor-solve cache remains owned by the original perspective context and sha
 
 Centered and movement-aware jobs retain their numerical kernels, sampling defaults and section-availability guards.
 Finite-only availability is enforced in `AnalysisDrawerContent.tsx` and in the computation entry points for the
-[guarded analysis tabs](../decisions.md#standing-maintainer-decisions).
+[guarded analysis tabs](../decisions.md#standing-maintainer-decisions). The drawer leaves those tabs selectable and
+shows “Not available for finite-focus lenses yet: this analysis traces an object at infinity.”
 
 Canonical cardinal and EFL math remains in `first-order/`. Request-facing cardinals accept optional camera surface
 z and image-plane overrides, including the folded reflective path. The breathing series preserves its 21 regular
 samples plus endpoints/current-focus insertion and intentionally uses zero aberration, matching the original chart.
-Current EFL uses the cached row-0 value and zoom-station interpolation for the baseline. `eflAtFocus` remains the
-compatibility entry for perspective field geometry and public layout/optics consumers; these lower-level
+Current EFL retains the cached infinity value and zoom-station interpolation at infinity and default aberration.
+The finite-only baseline, `farEndEFL`, traces row 0 at the current zoom and default aberration. `eflAtFocus`
+remains the compatibility entry for perspective field geometry and public layout/optics consumers; these lower-level
 owners must not depend on requests. Group availability/inference still accept runtime lenses for diagram controls,
 comparison sliders and published-station eligibility; only profile computation takes a request.
 

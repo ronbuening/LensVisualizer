@@ -26,7 +26,7 @@ between spec revisions requires no file changes.
 
 | Revision | Coverage |
 | --- | --- |
-| V2.0 (2026-10-16) | Baseline, including [rear plates](#rear-plates). Additions to V2.0 include [rear-plate gap schedules](#rear-plates), [image surfaces](#image-surface), [`source.literature`](#literature-reconstructions-sourceliterature), [`source.issuer`](#patent-metadata-source), [`source.example`](#the-transcribed-example-sourceexample), [`source.omissions`](#surface-definition-omissions-sourceomissions), [`source.sdSource`](#clear-aperture-provenance-sourcesdsource), [`sourceMagnification`](#finite-conjugates-focusconjugates), [`rimCutDepthMm` and `rimCutDepthSource`](#rim-cuts-rimcutdepthmm), [`rimExtensionSd`](#rim-extensions-rimextensionsd), [native sodium D](#elements-elements), [`catalog.closeFocusM.marketing`](#catalog-catalog) and [teleconverter image formats](TELECONVERTER_DATA_SPEC.md#optional). |
+| V2.0 (2026-10-16) | Baseline as of 2026-10-16, including [rear plates](#rear-plates), plus optional fields added in place before V2.1: [rear-plate gap schedules](#rear-plates), [image surfaces](#image-surface), [`source.literature`](#literature-reconstructions-sourceliterature), [`source.issuer`](#patent-metadata-source), [`source.example`](#the-transcribed-example-sourceexample), [`source.omissions`](#surface-definition-omissions-sourceomissions), [`source.sdSource`](#clear-aperture-provenance-sourcesdsource), [`sourceMagnification`](#finite-conjugates-focusconjugates), [`rimCutDepthMm` and `rimCutDepthSource`](#rim-cuts-rimcutdepthmm), [`rimExtensionSd`](#rim-extensions-rimextensionsd), [native sodium D](#elements-elements), [`catalog.closeFocusM.marketing`](#catalog-catalog) and [teleconverter image formats](TELECONVERTER_DATA_SPEC.md#optional). |
 | V2.1 (2026-12-02) | [Finite-only focus](#focus-focus), including fixed focus and [zoom station far distances](#zoom-zoom). |
 
 ## Quick Start
@@ -1060,13 +1060,15 @@ Each station:
   by the piecewise-linear interpolation. Include enough stations to bracket every reversal; standard zoom patents give
   3–5, which is enough.
 - **Station `closeFocusM` and `farFocusM`** keep zoom-dependent conjugates where a source publishes different object
-  distances at its zoom stations (for example states at about constant magnification). Endpoint distances interpolate
-  in the same zoom coordinate. Identify source-derived endpoints as calculated in the analysis.
-- **Focus labels** (the focus readout, breathing and the summary) are anchored at the authored rows: each row
+  distances at its zoom stations (for example states at about constant magnification). Distances between stations
+  interpolate in the same zoom coordinate. Source-derived endpoints are identified as calculated in the analysis.
+  Zoom-change focus remapping and comparison focus mapping use the current zoom endpoints.
+- **Focus labels** (the focus readout and breathing) are anchored at the authored rows: each row
   (station × focus state) reads its own paraxial in-focus object-to-image distance, and the label interpolates
   inverse distance between rows. Row 0 reads infinity unless `focus.range` is present, in which case it reads the
   modeled far or fixed distance. Patent-station buttons for source-certified conjugates show the source's own
-  distance or the one solved from its magnification.
+  distance or the one solved from its magnification. Summary solves the current geometry directly on finite-only
+  lenses and uses the focus label distance on lenses that reach infinity.
 - **Station labels** are compiled into the runtime lens (`L.zoomLabels`). Nothing displays them today; the zoom
   slider shows the station focal lengths.
 - **Computed by `buildLens`**, per station: the EFL (`zoomEFLs`), entrance-pupil semi-diameter (`zoomEPs`),
@@ -1089,7 +1091,7 @@ focus: {
 | `range` | `{ kind: "finite", farFocusM }` \| `{ kind: "fixed" }` | absent | Finite-only focus. Use `kind: "finite"` for travel from `farFocusM` to `closeFocusM` and `kind: "fixed"` for one distance, `closeFocusM`. Leave `range` out when the lens models infinity. |
 | `keyframes` | `number[]` | `[0, 1]` for traveling focus | Normalized focus coordinates for the authored gap rows. At least two, beginning at `0`, ending at `1`, strictly increasing. At `0` the lens is at infinity unless `focus.range` is present. A finite range starts at the far end. Omit `keyframes` for fixed focus. |
 | `step` | `number` | `0.004` | Focus slider step. |
-| `description` | `string` | | The focus mechanism, shown in the UI, in plain words. With no source close-focus data, say so (`Infinity focus only. The patent gives no close-focus spacings, so focus travel is not modeled.`), never an internal status code. |
+| `description` | `string` | | The focus mechanism or fixed conjugate, shown in the UI, in plain words. For an infinity-only prescription, explain any missing close-focus data. |
 | `conjugates` | `ConjugateV2Input[]` | | Source-certified finite conjugates; see below. |
 | `published` | `number[]` | `[]` | On a prime, the focus keyframe indices the source tabulates. A zoom's stations carry theirs. See [Published Stations](#published-stations). |
 
@@ -1098,13 +1100,16 @@ focus: {
   the orientation in `focus.description`.
 - Place a source distance `D` at the slider coordinate `t` that satisfies `1/D = (1 - t)/far + t/close`. For a
   60–30 cm range, mid-travel is 40 cm. With infinity as the far end, this gives `t = closeFocusM / distanceM`.
-  Gap thicknesses between keyframes are interpolated piecewise-linearly.
+  Gap thicknesses between keyframes are interpolated piecewise-linearly. Intermediate slider positions are modeled
+  interpolations of the authored mechanical states.
 - For a prime or zoom with three or more published focus states, add the keyframes and keep every published spacing
   row. This supports non-linear and reversing focus travel without changing the zoom or aberration-control axes.
-- Fixed focus always resolves to `focusT = 0`. See [Gaps](#gaps-gaps) for the singleton rows used by a fixed-focus zoom.
-- For an infinity-only prescription with no modeled focus travel, omit `range`, use `closeFocusM: 1e15` and leave
-  the gaps stationary with respect to focus. The readout shows “Not modeled”.
-- `focus.range` is refused with a folded `opticalPath`, a non-rectilinear `projection` or `perspectiveControl`.
+- Fixed focus resolves to `focusT = 0` at every zoom position. See [Gaps](#gaps-gaps) for the singleton rows used by
+  a fixed-focus zoom.
+- For an infinity-only prescription, omit `range` and keep the gaps stationary with respect to focus.
+  `closeFocusM: 1e15` is the conventional placeholder for an unmodeled finite endpoint. The viewer disables the
+  focus slider when the gaps have no modeled focus travel. Its value reads “∞” and its right endpoint reads “Not modeled”.
+- `focus.range` requires a rectilinear projection and is refused with `opticalPath` or `perspectiveControl`.
   Teleconverter attachment refuses finite-only hosts. V1 export refuses these prescriptions with
   `V1 cannot represent a finite focus range`. The corpus conversion sweep skips them.
 
@@ -1139,7 +1144,7 @@ gaps: {
   per `focus.keyframes` entry (two with the default keyframes).
 - With fixed focus, a zoom gap row holds one thickness per station, for example `[[2.0], [5.0], [3.5]]`. A
   focus-varying gap is invalid. Ingest duplicates the singleton thickness internally for the engine's two-keyframe
-  interpolation, and `toLensDataV2` writes it back as a singleton.
+  interpolation, and `toLensDataV2Input` writes it back as a singleton.
 - Every thickness is finite and non-negative.
 - `label` is the gap's display label.
 - With traveling focus, a gap that changes only with zoom repeats its thickness at every keyframe. Document in the
@@ -1200,7 +1205,8 @@ focus: {
 - A distance the source measures to a front filter or protective plate that the file does not model is not a
   first-surface distance. Model the plate or leave the state undeclared.
 - In a scaled transcription the printed distance scales by the file's own stated factor; give the printed value and
-  the factor in `source`.
+  the factor in `source`. When the source omits the image spacing at its printed object distance, identify the
+  calculated spacing in `source`.
 - Every conjugate also counts as a published state (below).
 - Run `npm run audit:finite-conjugates` to check declared distances and focus spacings using paraxial defocus
   wavefront error on the exit-pupil sphere referenced to the authored image plane, at the open physical stop.
@@ -1230,8 +1236,9 @@ station whose rounded source row was re-solved for paraxial consistency is still
 - **Focus keyframes:** `zoom.stations[i].publishedFocus` on a zoom, or `focus.published` on a prime, lists the keyframe
   indices the source tabulates, in strictly increasing order. The default is `[]`. Row 0 is implied at every
   published station unless `focus.range` is present. For finite-only focus, list `0` or declare a keyframe-0 conjugate
-  when the source tabulates the far or fixed state. A fixed lens can only publish row 0 at each station. The grid
-  may be empty if no finite-only states are published.
+  when the source tabulates the far or fixed state. A fixed lens can only publish row 0 at each station. An eligible
+  zoom station can have an empty focus list. Patent-positions mode skips stations with no published focus rows and
+  is unavailable when there are no published focus rows anywhere.
 - A zoom with more than three stations writes `published` on its stations, `false` on each solved or sampled one,
   even when every station is a source row: dense station lists usually mix source rows with solved or sampled cam
   points, so the corpus test (`__tests__/src/lens-data/publishedStations.test.ts`) asks for an explicit answer. A
@@ -1814,10 +1821,10 @@ Code: `src/optics/prescription/ingestV2.ts` unless noted. Each refusal has a syn
 | Element ids are positive integers; a span is two surface labels, in order | `ingestElements` |
 | A surface `medium` names an element or a media id; media have a non-empty unique `id`, a numeric `nd`, at most a `name` besides, are used, differ from air and from each other | `declareMedia`, `ingestSurfaces`, `finishMedia` |
 | Surface labels are unique strings | `labelIndexOf` |
-| `gaps` and `aberrationControl.gaps` are keyed by surface labels; entries have `values` (and `aberrationControl` has `gaps`); variable gap rows match the station and keyframe counts, with singleton rows for fixed focus | `ingestGaps`, `ingestAberrationControl` |
+| `gaps` and `aberrationControl.gaps` are keyed by surface labels; entries have `values` (and `aberrationControl` has `gaps`). Variable `gaps` match the zoom station and focus keyframe counts, with one thickness per station for fixed focus | `ingestGaps`, `ingestAberrationControl` |
 | A gap surface leaves `d` out, even when it would agree; every other surface writes `d` | `ingestSurfaces` |
 | At least two zoom stations, each with `focalLengthMm`; `nominalFNumber`, `stopSemiDiameter`, `closeFocusM` and `farFocusM` each on every station or none; labels on all stations or the first and last | `ingestZoom` |
-| `focus.range.kind` is `"finite"` or `"fixed"`. Fixed focus omits `focus.keyframes`; otherwise `focus.keyframes`, if authored, is a list of at least two numbers | `ingestLensV2` |
+| `focus.range.kind` must be `"finite"` or `"fixed"`; `zoom.stations[i].farFocusM` requires `focus.range.kind "finite"`. Fixed focus omits `focus.keyframes`; otherwise `focus.keyframes`, if authored, is a list of at least two numbers | `ingestFocusRange`, `ingestLensV2` |
 | `focus.published` only on a prime; published keyframes and conjugates name real states, including row 0 only when `focus.range` is present; see [Published Stations](#published-stations) for empty grids | `ingestPublishedStations`, `ingestConjugates` |
 | The design f-number is on `aperture` or on the stations, not both and not neither | `ingestLensV2` |
 | The stop carries `sd` exactly when its radius is authored | `ingestSurfaces`, with the authority from `stopRadiusAuthority` (`canonical.ts`) |
@@ -1850,9 +1857,10 @@ Code: `src/optics/prescription/validate/`.
 | Element spans: both ends, in order; internal surfaces only an embedded stop or the folded exceptions | `validateSpans` (`references.ts`) |
 | `groups` and `doublets` name existing surfaces | `validateAnnotations` (`references.ts`) |
 | Stations increasing; keyframes begin at 0, end at 1, strictly increasing; conjugates name distinct authored states | `validateStations` (`controls.ts`) |
-| With `focus.range`, `focus.closeFocusM` is positive and finite. For `kind: "finite"`, `focus.range.farFocusM` is finite and greater than `focus.closeFocusM`, station `farFocusM` overrides are finite and greater than the corresponding close distances, and endpoints differ in at least one gap | [Focus](#focus-focus) and [Zoom](#zoom-zoom) |
-| With `focus.range`, at each endpoint or the sole fixed state, the solved object lies ahead of the first surface and the modeled object-to-image distance is within 5 % of the authored distance | [Focus](#focus-focus) |
-| Incompatible paths, projections and perspective-control movement are refused for finite-only focus | [Focus](#focus-focus) |
+| With `focus.range`, `focus.closeFocusM must be finite and positive`. For `kind: "finite"`, `focus.range.farFocusM must be finite and greater than focus.closeFocusM`. At each zoom station the effective far distance must be finite and greater than the effective close distance, including overrides | `validateFocusRange` (`schema.ts`) |
+| With `kind: "finite"`, `finite focus endpoints must differ in at least one gap` at each zoom station | `validateControls` (`controls.ts`) |
+| With `focus.range`, at each endpoint or the sole fixed state of each station, the solved object lies ahead of the front surface and the modeled object-to-image distance is within 5 % of the authored distance | `validateFiniteFocusEndpoints` (`controls.ts`) |
+| `focus.range cannot be combined with opticalPath`, `focus.range cannot be combined with perspectiveControl` and `focus.range requires a rectilinear projection` | `validateFocusRange` (`schema.ts`) |
 | A zoom's authored `catalog.focalLengthMm.design` pair matches the first and last stations' `focalLengthMm` within 1% of each station value (absolute difference divided by station focal length) | `validateStations` (`controls.ts`) |
 | Gap rows and thicknesses; aberration-control ranges and their base thickness | `validateControls` (`controls.ts`) |
 | Published stations and keyframes, and their focus travel | `validatePublishedStations` (`controls.ts`) |
@@ -1882,7 +1890,7 @@ Separate from validation, these run over every catalog file in `npm run test`:
   the analysis of a lens that has one (`patentMetadata.test.ts`);
 - the fixed-iris rule (`__tests__/src/lens-data/zoomApertureModel.test.ts`) and published stations
   (`__tests__/src/lens-data/publishedStations.test.ts`);
-- modeled close distances against the authored endpoints, with documented exemptions
+- modeled focus distances against the authored endpoints, with documented exemptions for legacy close rows
   (`__tests__/src/lens-data/closeFocusEndpoint.test.ts`);
 - catalog integrity, the analysis-file structural floor, and production element-render diagnostics: a production lens
   fails when slope, conic or cross-gap limits would hide more than 0.25 mm of material in render trim.
@@ -2044,8 +2052,9 @@ When transcribing from an optical patent:
     tele). The column headers become the stations' `focalLengthMm`, and each gap row supplies that station's row in
     `gaps`. Use the rules in [Published Stations](#published-stations) to mark source rows and exclude solved or
     sampled stations.
-13. **Zoom-only versus zoom-and-focus gaps.** Compare spacing columns at each focal length to identify which gaps
-    vary with focus as well as zoom. Document which is which in the file header.
+13. **Zoom-only versus zoom-and-focus gaps.** Identify which gaps change only with zoom (the infinity spacing varies
+    across focal lengths, but the close-focus table shows the same change) and which change with zoom and focus
+    (different infinity and close values at each station). Document which is which in the file header.
 14. **Reversing groups.** Check whether a gap's spacing goes up then down across stations (`[28.12, 22.59, 27.71]`).
     The interpolation handles it, but include enough stations to bracket each reversal, and note it in the header.
 15. **EFL at each station.** After transcribing, check the computed EFL at each station (`buildLens()` →
@@ -2133,6 +2142,39 @@ const LENS_DATA = {
   aperture: { nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 6 },
 
   layout: { scFill: 0.5, yScFill: 0.3 },
+} satisfies LensDataV2Input;
+
+export default LENS_DATA;
+```
+
+**Fixed focus:** a synthetic plano-convex singlet. An object 100 mm ahead of the first surface focuses 98 mm behind
+the rear vertex in the paraxial model. The 3 mm glass thickness gives a 201 mm object-to-image distance.
+
+```ts
+import type { LensDataV2Input } from "../types/lensDataV2.js";
+
+const LENS_DATA = {
+  schema: 2,
+  key: "example-fixed-focus-singlet",
+  maker: "Reference",
+  name: "REFERENCE FIXED-FOCUS SINGLET 50mm f/8",
+  subtitle: "Synthetic plano-convex singlet",
+  catalog: { focalLengthMm: { design: 50 } },
+  elements: [
+    { id: 1, name: "L1", label: "Singlet", type: "Plano-Convex Positive", nd: 1.5, vd: 60 },
+  ],
+  surfaces: [
+    { label: "1", R: 25, d: 3, sd: 5, medium: 1 },
+    { label: "2", R: "flat", d: 2, sd: 5 },
+    { label: "STO", R: "flat", d: 96 },
+  ],
+  focus: {
+    closeFocusM: 0.201,
+    range: { kind: "fixed" },
+    description: "The fixed object plane is 100 mm ahead of the first vertex.",
+  },
+  aperture: { nominalFNumber: 8, fStops: [8, 11, 16] },
+  layout: { yScFill: 0.5 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;

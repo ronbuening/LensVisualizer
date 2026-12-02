@@ -128,10 +128,10 @@ function isLifecycleHook(name: string, scripts: Record<string, string>): boolean
 }
 
 describe("doc drift guards", () => {
-  it("ingests and builds the three examples in LENS_DATA_SPEC.md", () => {
+  it("ingests and builds the four examples in LENS_DATA_SPEC.md", () => {
     const spec = readFileSync(join(repoRoot, "src", "lens-data", "LENS_DATA_SPEC.md"), "utf-8");
     const blocks = [...(sectionUnderHeading(spec, "Examples") ?? "").matchAll(/```ts\n([\s\S]*?)```/g)];
-    expect(blocks).toHaveLength(3);
+    expect(blocks).toHaveLength(4);
     for (const [, block] of blocks) expect(() => buildLens(evaluateLensDataSource(block) as LensData)).not.toThrow();
   });
 

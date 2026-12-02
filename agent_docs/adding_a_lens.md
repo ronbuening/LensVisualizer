@@ -90,6 +90,7 @@ most often while authoring:
   When a patent omits close-focus rows, follow the inference rule in `agent_docs/gotchas.md`.
 - **Source-tabulated stations** — [Published Stations](../src/lens-data/LENS_DATA_SPEC.md#published-stations):
   `zoom.stations[].published` / `.publishedFocus` and `focus.published` drive patent-positions mode.
+- **Finite-only lenses** — [Focus](../src/lens-data/LENS_DATA_SPEC.md#focus-focus) describes fixed distances and finite focus ranges.
 - **Line indices (`nC` / `nF` / `ng` / `dPgF`)** —
   [Elements](../src/lens-data/LENS_DATA_SPEC.md#elements-elements) spectral-data notes: fields on `ElementV2Input`.
   The backlog is [proprietary-glass-backfill.md](proprietary-glass-backfill.md).

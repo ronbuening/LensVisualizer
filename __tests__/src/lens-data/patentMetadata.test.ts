@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ingestLens, ingestTeleconverter } from "../../../src/optics/lensDataConversion.js";
-import { toLensData, toTeleconverterData } from "../../../src/optics/prescription/v1/toLensData.js";
+import { canonicalConstructionData } from "../../../src/optics/prescription/constructionData.js";
+import { toTeleconverterData } from "../../../src/optics/prescription/v1/toLensData.js";
 import { validatePatentExample } from "../../../src/optics/prescription/validate/patent.js";
 import type { LensDataInput } from "../../../src/types/optics.js";
 import {
@@ -9,11 +10,11 @@ import {
   patentJurisdiction,
 } from "../../../src/utils/catalog/patentRecords.js";
 
-/* Each lens file of either version, read as its V1 view gives its fields. */
+/* Read the shared metadata from every canonical lens, including finite-only lenses V1 cannot represent. */
 const modules = Object.fromEntries(
   Object.entries(
     import.meta.glob<{ default: LensDataInput }>("../../../src/lens-data/**/*.data.ts", { eager: true }),
-  ).map(([path, module]) => [path, { default: toLensData(ingestLens(module.default)) }]),
+  ).map(([path, module]) => [path, { default: canonicalConstructionData(ingestLens(module.default).prescription) }]),
 );
 /* Converter publication formatting remains here; lens publication rules live in the validator. */
 const patentModules = Object.fromEntries(
