@@ -15,6 +15,7 @@ import {
   finiteFocusZoomFile,
   teleconverterFixture,
   teleconverterHostData,
+  virtualInteriorFocusFile,
 } from "./testLensFixtures.js";
 import { validateSourceProvenance } from "../../../src/optics/prescription/validate/references.js";
 import { parseSourceMagnification } from "../../../src/optics/prescription/sourceMagnification.js";
@@ -471,6 +472,28 @@ describe("validateLensData", () => {
       ]);
     });
 
+    it("rejects a virtual object inside a segment between valid authored rows", () => {
+      expect(validateV2(virtualInteriorFocusFile())).toEqual([
+        expect.stringMatching(/^gaps\["2"\]\.values\[0\]\[1\].*segment 0–1.*finite object ahead of the front surface/),
+      ]);
+    });
+
+    it("rejects increasing modeled distance inside a segment of real conjugates", () => {
+      const lens = virtualInteriorFocusFile();
+      lens.gaps!["6"].values = [[39, 15]];
+      lens.focus = { range: { kind: "finite", farFocusM: 1.357 }, closeFocusM: 1.015, keyframes: [0, 1] };
+      expect(validateV2(lens)).toEqual([
+        expect.stringMatching(/^gaps\["2"\]\.values\[0\]\[1\].*segment 0–1.*non-increasing/),
+      ]);
+    });
+
+    it("allows consecutive rows at the same modeled distance", () => {
+      const lens = finiteFocusLensFile();
+      lens.focus.keyframes = [0, 0.5, 1];
+      lens.gaps!["2"].values = [[52.5, 52.5, 60]];
+      expect(validateV2(lens)).toEqual([]);
+    });
+
     it("checks intermediate focus distance ordering independently at every zoom station", () => {
       const lens = finiteFocusZoomFile();
       lens.focus.keyframes = [0, 0.5, 1];
@@ -482,7 +505,7 @@ describe("validateLensData", () => {
         [52.5, 55, 60],
         [50.5, 50.4, 55],
       ];
-      expect(validateV2(lens)).toEqual([expect.stringMatching(/^gaps\["2"\]\.values\[1\]\[1\].*must decrease/)]);
+      expect(validateV2(lens)).toEqual([expect.stringMatching(/^gaps\["2"\]\.values\[1\]\[1\].*non-increasing/)]);
     });
 
     it("accepts the inclusive 5% endpoint boundary and rejects a larger difference", () => {

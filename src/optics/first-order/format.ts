@@ -4,7 +4,7 @@
  * Kept in the pure optics layer so analysis displays share unit conventions without importing React components.
  */
 
-import { focusDistanceAt, isInfinityFocus } from "../state/focusDistance.js";
+import { focusDistanceAt, isFiniteOnlyFocus, isInfinityFocus } from "../state/focusDistance.js";
 import { modeledFocusDistanceAt } from "../state/fieldAdapters.js";
 import type { CanonicalLens } from "../prescription/canonical.js";
 import type { RuntimeLens } from "../../types/optics.js";
@@ -87,11 +87,13 @@ export function marketedApertureNote(
  * @param t - normalized focus slider, 0 at the far end and 1 at the close end
  * @param L - runtime lens object
  * @param zoomT - normalized zoom slider
+ * @param aberrationT - normalized aberration control position
  * @returns object-to-image distance in metres; `Infinity` at or beyond infinity; `null` when none is defined
  */
-export function focusLabelDistanceM(t: number, L: RuntimeLens, zoomT = 0): number | null {
+export function focusLabelDistanceM(t: number, L: RuntimeLens, zoomT = 0, aberrationT = 0): number | null {
   if (isInfinityFocus(L, t)) return Infinity;
-  return modeledFocusDistanceAt(t, L, zoomT) ?? focusDistanceAt(t, L, zoomT);
+  const modeled = modeledFocusDistanceAt(t, L, zoomT, aberrationT);
+  return isFiniteOnlyFocus(L) ? modeled : (modeled ?? focusDistanceAt(t, L, zoomT));
 }
 
 /**
@@ -151,10 +153,11 @@ export function marketedCloseFocusNote(
  * @param t - normalized focus slider, 0 at the far end and 1 at the close end
  * @param L - runtime lens object
  * @param zoomT - normalized zoom slider
+ * @param aberrationT - normalized aberration control position
  * @returns compact distance string, infinity, or a dash when no distance is defined
  */
-export function formatDist(t: number, L: RuntimeLens, zoomT = 0): string {
-  const d = focusLabelDistanceM(t, L, zoomT);
+export function formatDist(t: number, L: RuntimeLens, zoomT = 0, aberrationT = 0): string {
+  const d = focusLabelDistanceM(t, L, zoomT, aberrationT);
   return d === null ? "\u2014" : formatDistanceM(d);
 }
 

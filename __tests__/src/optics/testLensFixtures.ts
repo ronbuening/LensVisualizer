@@ -29,6 +29,7 @@ import type {
 } from "../../../src/types/optics.js";
 import type { TeleconverterData } from "../../../src/types/teleconverter.js";
 import type { LensDataV2Input } from "../../../src/types/lensDataV2.js";
+import { createTemplate } from "../../../src/lensBuilder/draft.js";
 
 /**
  * A lens file of either version as the catalog hands it on: read through canonical ingest, whose V1 view applies the
@@ -201,6 +202,21 @@ export function finiteFocusLensFile(): LensDataV2Input {
     focus: { range: { kind: "finite", farFocusM: 0.6 }, closeFocusM: 0.3 },
     gaps: { "2": { values: [[52.5, 60]] } },
   };
+}
+
+/** Both authored rows focus on real objects, but interpolating the three gaps can give a virtual object. */
+export function virtualInteriorFocusFile(): LensDataV2Input {
+  const lens = createTemplate();
+  for (const surface of lens.surfaces) {
+    if (surface.label === "2" || surface.label === "4") delete surface.d;
+  }
+  lens.gaps = {
+    "2": { values: [[6, 18]] },
+    "4": { values: [[8, 18]] },
+    "6": { values: [[38, 14]] },
+  };
+  lens.focus = { range: { kind: "finite", farFocusM: 2.806 }, closeFocusM: 1.33 };
+  return lens;
 }
 
 /** The second station changes the singlet's power and has a different finite distance range. */

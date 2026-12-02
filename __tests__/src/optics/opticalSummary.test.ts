@@ -7,6 +7,7 @@ import {
   buildVariableStopGapLens,
   finiteFocusLensFile,
   registerRuntimeFixture,
+  virtualInteriorFocusFile,
 } from "./testLensFixtures.js";
 import { createAnalysisRequest } from "../../../src/optics/analysis/request.js";
 import { describe, expect, it } from "vitest";
@@ -19,6 +20,9 @@ import { eflAtFocus } from "../../../src/optics/first-order/focusBreathing.js";
 import { imageSpaceFNumber, paraxialWorkingFNumber } from "../../../src/optics/first-order/fNumber.js";
 import { apertureAt, build, buildRearPlateLens, REAR_PLATE_FIXTURE, sharedSonnar50f15 } from "./testLensFixtures.js";
 import { createTemplate } from "../../../src/lensBuilder/draft.js";
+import { ingestLens } from "../../../src/optics/buildLens.js";
+import { compileCanonicalUncached } from "../../../src/optics/prescription/compileCanonical.js";
+import { runtimeView } from "../../../src/optics/prescription/runtimeView.js";
 
 describe("computeOpticalSummary", () => {
   it("reports the modeled fixed object distance, signed magnification, working aperture and far-end EFL at zero", () => {
@@ -52,6 +56,28 @@ describe("computeOpticalSummary", () => {
 
     expect(formatDist(0.5, L)).toBe("40 cm");
     expect(summary.focusDistanceM).toBe(focusLabelDistanceM(0.5, L));
+  });
+
+  it("withholds focus distance and magnification when interpolated geometry has a virtual object", () => {
+    // Bypass validation to exercise the runtime guard independently of the sampled validator.
+    const { prescription, provenance } = ingestLens(virtualInteriorFocusFile());
+    const L = runtimeView(compileCanonicalUncached(prescription, provenance));
+    const summary = computeOpticalSummary(analysisRequestForLens(L, 0.5, 0));
+    expect(focusLabelDistanceM(0.5, L)).toBeNull();
+    expect(formatDist(0.5, L)).toBe("—");
+    expect(summary.focusDistanceM).toBeNull();
+    expect(summary.paraxialMagnification).toBeNull();
+  });
+
+  it("finds the finite field transmitted through a narrow field stop", () => {
+    const file = finiteFocusLensFile();
+    file.surfaces.push({ label: "FIELD", R: "flat", sd: 0.5, d: 1 });
+    file.gaps!["2"].values = [[51.5, 59]];
+    file.projection = { kind: "rectilinear", maxTraceFieldDeg: 20 };
+    const L = build(file);
+    const summary = computeOpticalSummary(analysisRequestForLens(L, 0, 0));
+    expect(summary.halfFieldDeg).toBeGreaterThan(0.25);
+    expect(summary.halfFieldDeg).toBeLessThan(20 / 24);
   });
 
   it("reports the field whose finite chief ray reaches the stated image circle", () => {

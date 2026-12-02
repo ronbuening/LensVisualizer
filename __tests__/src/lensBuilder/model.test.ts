@@ -48,30 +48,47 @@ literatureInput.source = {
 };
 
 describe("lens builder authored model", () => {
-  it("keeps the infinity spacing when switching through Fixed from the far end", () => {
+  it.each([0, 0.5, 1])("keeps the close geometry when switching Infinity → Fixed → Infinity at %s", (focusT) => {
     const input = createTemplate();
-    const [far] = input.gaps!["6"].values[0];
-    const fixed = setDraftFocusKind(input, "fixed");
-    expect(fixed.gaps!["6"].values).toEqual([[far]]);
-    expect(() => ingestLens(fixed)).not.toThrow();
-    const reopened = setDraftFocusKind(fixed, "infinity");
-    expect(reopened.gaps!["6"].values).toEqual([[far, far]]);
+    const [, close] = input.gaps!["6"].values[0];
+    const fixed = setDraftFocusKind(input, "fixed", focusT);
+    expect(validateDraft(fixed).ok).toBe(true);
+    expect(fixed.gaps!["6"].values).toEqual([[close]]);
+    expect(fixed.focus.closeFocusM).toBeCloseTo(1.003614, 6);
+    const reopened = setDraftFocusKind(fixed, "infinity", focusT);
     expect(validateDraft(reopened).ok).toBe(true);
+    expect(reopened.gaps!["6"].values).toEqual([[close, close]]);
   });
 
   it("keeps the selected end and its distance when fixing a finite range", () => {
     const input = finiteFocusLensFile();
     const far = setDraftFocusKind(input, "fixed");
-    expect(far.focus.closeFocusM).toBe(0.6);
+    expect(far.focus.closeFocusM).toBeCloseTo(0.592955, 6);
     expect(far.gaps!["2"].values).toEqual([[52.5]]);
     expect(validateDraft(far).ok).toBe(true);
-    const close = setDraftFocusKind(input, "fixed", 1);
-    expect(close.focus.closeFocusM).toBe(0.3);
+    const close = setDraftFocusKind(input, "fixed", 0.75);
+    expect(close.focus.closeFocusM).toBeCloseTo(0.306, 2);
     expect(close.gaps!["2"].values).toEqual([[60]]);
     expect(validateDraft(close).ok).toBe(true);
     const reopened = setDraftFocusKind(far, "finite");
     expect(reopened.gaps!["2"].values).toEqual([[52.5, 52.5]]);
     expect(() => ingestLens(reopened)).not.toThrow();
+  });
+
+  it("fixes a finite range at the authored middle row nearest the preview", () => {
+    const input = finiteFocusLensFile();
+    input.focus.keyframes = [0, 0.5, 1];
+    input.gaps!["2"].values = [[52.5, 55, 60]];
+    const fixed = setDraftFocusKind(input, "fixed", 0.6);
+    expect(fixed.gaps!["2"].values).toEqual([[55]]);
+    expect(validateDraft(fixed).ok).toBe(true);
+  });
+
+  it("rejects Fixed when the close row has no real object", () => {
+    const input = createTemplate();
+    input.gaps!["6"].values[0][1] = 35;
+    expect(validateDraft(input).ok).toBe(true);
+    expect(() => setDraftFocusKind(input, "fixed")).toThrow(/must focus on a real object/);
   });
 
   it("reopens static back focus for editing and returns to the retained fixed geometry", () => {
@@ -85,7 +102,7 @@ describe("lens builder authored model", () => {
     expect(reopened.surfaces.at(-1)!.d).toBeUndefined();
     const fixed = setDraftFocusKind(reopened, "fixed");
     expect(validateDraft(fixed).ok).toBe(true);
-    expect(fixed).toEqual(input);
+    expect(fixed).toEqual({ ...input, focus: { ...input.focus, closeFocusM: expect.closeTo(0.306, 2) } });
   });
 
   it("builds the teaching template with exactly one stop and real glasses", () => {

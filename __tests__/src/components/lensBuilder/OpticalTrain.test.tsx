@@ -76,9 +76,13 @@ describe("lens builder optical train", () => {
     expect(screen.getByLabelText("Back focus after L3 at fixed focus")).toBeTruthy();
     expect(screen.queryByLabelText("Back focus after L3 at close focus")).toBeNull();
     expect(screen.queryByLabelText("Far focus (m)")).toBeNull();
+    expect(
+      screen.getByText(/fixed keeps the close row from infinity or the row nearest the preview from finite/i),
+    ).toBeTruthy();
     expect(validateDraft(latest).ok).toBe(true);
     fireEvent.change(kind, { target: { value: "infinity" } });
     expect(screen.getByText(/both focus rows start with the retained fixed spacing/i)).toBeTruthy();
+    expect(screen.getByText(/the other original rows were discarded/i)).toBeTruthy();
     expect(screen.getByLabelText("Back focus after L3 at infinity")).toBeTruthy();
   });
 

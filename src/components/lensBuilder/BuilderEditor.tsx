@@ -51,6 +51,9 @@ const STARTING_LENSES = PUBLIC_CATALOG_KEYS.map((key) => ({ key, name: lensNameF
   .map((lens) => ({ ...lens, search: `${lens.key} ${lens.name}`.toLowerCase() }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
+const FIXED_FOCUS_HINT =
+  "Fixed keeps the close row from Infinity or the row nearest the preview from Finite. It uses that row’s modeled distance from a real object to the image. Leaving Fixed starts both rows at the retained spacing. The other original rows are discarded.";
+
 function download(text: string, filename: string, type: string): void {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const anchor = document.createElement("a");
@@ -446,15 +449,18 @@ export default function BuilderEditor({
               <span style={builderCaptionStyle(t)}>Focus range</span>
               <select
                 data-draft-edit
+                title={FIXED_FOCUS_HINT}
                 value={focusRange?.kind ?? "infinity"}
                 style={field}
                 onChange={(event) => {
                   const kind = event.target.value as DraftFocusKind;
                   run(() => {
                     onChange(setDraftFocusKind(draft, kind, focusT));
-                    if (focusRange?.kind === "fixed" && kind !== "fixed") {
+                    if (kind === "fixed") {
+                      setMessage(FIXED_FOCUS_HINT);
+                    } else if (focusRange?.kind === "fixed") {
                       setMessage(
-                        `Both focus rows start with the retained fixed spacing. Edit the ${kind === "infinity" ? "infinity" : "far"} and close spacings for the new range.`,
+                        `Both focus rows start with the retained fixed spacing. The other original rows were discarded. Edit the ${kind === "infinity" ? "infinity" : "far"} and close spacings for the new range.`,
                       );
                     } else setMessage("");
                   });

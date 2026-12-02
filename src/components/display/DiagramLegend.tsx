@@ -85,11 +85,11 @@ export default function DiagramLegend({
   const hasMetricAxis = showOnAxis || showOffAxis !== "off";
   const finiteOnly = isFiniteOnlyFocus(L);
   const finiteAngle =
-    finiteOnly && showOffAxis !== "off" && !showChromatic
+    finiteOnly && showOffAxis !== "off"
       ? finiteDiagramFieldAngle(L, prepareRuntimeState(L, focusT, zoomT, aberrationT))
       : null;
   const raySource = finiteOnly
-    ? `from object at ${formatDist(focusT, L, zoomT)}`
+    ? `from object at ${formatDist(focusT, L, zoomT, aberrationT)}`
     : rayTracksF
       ? "tracks focus"
       : "from \u221e";

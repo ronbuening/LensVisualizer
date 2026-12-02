@@ -17,6 +17,7 @@ import {
   conjugateK,
   entrancePupil,
   closeFocusFieldAngleDeg,
+  paraxialFiniteObjectPoint,
   paraxialInFocusVergence,
   paraxialObjectVergence,
   traceParaxialRay,
@@ -484,16 +485,19 @@ function rowFocusVergences(compiled: CompiledLens): (number | null)[][] {
  * @param focusT - normalized focus position
  * @param L - runtime lens prescription
  * @param zoomT - normalized zoom position
- * @returns metres; a finite-only lens falls back to the slider convention if a row has no modeled distance.
+ * @param aberrationT - normalized aberration control position for the real-object check
+ * @returns metres; a finite-only state with no real object returns null.
+ *   A finite-only lens falls back to the slider convention if a row has no modeled distance.
  *   An infinity-inclusive lens returns `Infinity` at or beyond infinity, or `null` when no modeled value is available
  */
-export function modeledFocusDistanceAt(focusT: number, L: RuntimeLens, zoomT = 0): number | null {
+export function modeledFocusDistanceAt(focusT: number, L: RuntimeLens, zoomT = 0, aberrationT = 0): number | null {
   if (isInfinityFocus(L, focusT)) return Infinity;
   const finiteOnly = isFiniteOnlyFocus(L);
   const fallback = () => (finiteOnly ? focusDistanceAt(focusT, L, zoomT) : null);
   if (L.isFoldedOptics) return fallback();
   const compiled = findCompiledLens(L);
   if (!compiled) return fallback();
+  if (finiteOnly && !paraxialFiniteObjectPoint(prepareState(compiled, focusT, zoomT, aberrationT), 0)) return null;
   const rows = rowFocusVergences(compiled);
   const zoom =
     rows.length > 1

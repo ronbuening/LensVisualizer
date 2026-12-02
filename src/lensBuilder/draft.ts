@@ -1,5 +1,5 @@
 import { buildLens, ingestLens, rearPlateSurfaceLabels } from "../optics/buildLens.js";
-import { validateCanonicalLens } from "../optics/validation.js";
+import { prepareFocusDistanceModel, validateCanonicalLens } from "../optics/validation.js";
 import type { FocusV2Input, LensDataV2Input } from "../types/lensDataV2.js";
 import type { RuntimeLens } from "../types/optics.js";
 import { requireUntrustedDraft, parseUntrustedDraft } from "./untrusted.js";
@@ -43,10 +43,12 @@ export function cloneDraft(draft: LensDataV2Input): LensDataV2Input {
 export type DraftFocusKind = NonNullable<FocusV2Input["range"]>["kind"] | "infinity";
 
 /**
- * Change the authored focus domain. On reopening travel, duplicate the fixed geometry for manual spacing edits.
+ * Fixed keeps the close row from Infinity or the authored row nearest the preview from Finite,
+ * and uses its modeled real object-to-image distance. Leaving Fixed duplicates the retained
+ * spacing for both editable rows. The other original rows are discarded.
  * @param draft - authored prescription
  * @param kind - new focus domain
- * @param focusT - preview focus position; only the exact close endpoint selects the close row
+ * @param focusT - preview focus position used to select a row in Finite mode
  * @returns draft with matching gap columns and source-row indices
  */
 export function setDraftFocusKind(draft: LensDataV2Input, kind: DraftFocusKind, focusT = 0): LensDataV2Input {
@@ -55,13 +57,17 @@ export function setDraftFocusKind(draft: LensDataV2Input, kind: DraftFocusKind, 
   const next = cloneDraft(draft);
   const { focus, zoom, rearPlates } = next;
   const stations = zoom?.stations ?? [];
-  const closeIndex = (focus.keyframes?.length ?? 2) - 1;
+  const keyframes = focus.keyframes ?? [0, 1];
   const hasTravel = Object.values(next.gaps ?? {}).some(({ values }) =>
     values.some((row) => row.some((thickness) => thickness !== row[0])),
   );
-  // Keep row 0 unless the preview is at close focus. With identical rows, the close row has the retained distance
-  // and source certification when the user is returning to Fixed before editing the reopened spacings.
-  const retainedIndex = focusT === 1 || !hasTravel ? closeIndex : 0;
+  const retainedIndex =
+    previous === "finite"
+      ? keyframes.reduce(
+          (nearest, t, index) => (Math.abs(t - focusT) <= Math.abs(keyframes[nearest] - focusT) ? index : nearest),
+          0,
+        )
+      : keyframes.length - 1;
   const remapRow = (keyframe: number) => {
     if (kind === "fixed") return keyframe === retainedIndex ? [0] : [];
     if (previous === "fixed") return [1];
@@ -72,13 +78,6 @@ export function setDraftFocusKind(draft: LensDataV2Input, kind: DraftFocusKind, 
     const widestClose = Math.max(focus.closeFocusM, ...stations.map((station) => station.closeFocusM ?? 0));
     focus.range = { kind, farFocusM: 2 * widestClose };
   } else if (kind === "fixed") {
-    if (retainedIndex === 0 && focus.range?.kind === "finite") {
-      focus.closeFocusM = focus.range.farFocusM;
-      for (const station of stations) {
-        if (station.farFocusM === undefined) delete station.closeFocusM;
-        else station.closeFocusM = station.farFocusM;
-      }
-    }
     focus.range = { kind };
     delete focus.keyframes;
   } else {
@@ -112,6 +111,18 @@ export function setDraftFocusKind(draft: LensDataV2Input, kind: DraftFocusKind, 
       if (thickness !== undefined && lastPlate && label === lastPlateLabel) lastPlate.gapAfterMm = thickness;
     }
     if (next.gaps && Object.keys(next.gaps).length === 0) delete next.gaps;
+    const { distanceAt } = prepareFocusDistanceModel(ingestLens(next));
+    const fixedDistanceAt = (index: number) => {
+      const distance = distanceAt(0, index);
+      if (distance === null) throw new Error("The selected focus row must focus on a real object to become fixed.");
+      return distance;
+    };
+    focus.closeFocusM = fixedDistanceAt(0);
+    stations.forEach((station, index) => {
+      station.closeFocusM = index === 0 ? focus.closeFocusM : fixedDistanceAt(index);
+    });
+    const validation = validateDraft(next);
+    if (!validation.ok) throw new Error(validation.issues[0]);
   } else if (previous === "fixed") {
     for (const gap of Object.values(next.gaps ?? {}))
       gap.values = gap.values.map(([thickness]) => [thickness, thickness]);

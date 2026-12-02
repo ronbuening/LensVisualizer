@@ -440,16 +440,16 @@ export default function DiagramControls({
 
   /* Zoom can change both the close-focus endpoint and the marketed note without moving the focus slider. */
   const focusDisplay = useMemo(() => {
-    const minLabel = isFiniteOnlyFocus(L) ? formatDist(0, L, zoomT) : "\u221e";
+    const minLabel = isFiniteOnlyFocus(L) ? formatDist(0, L, zoomT, shownAberrationT) : "\u221e";
     if (fixedFocus) return { value: minLabel, minLabel: "", maxLabel: "" };
     if (!focusEnabled) return { value: minLabel, minLabel, maxLabel: "Not modeled" };
     return {
-      value: formatDist(focusT, L, zoomT),
-      note: marketedCloseFocusNote(L.source, focusT, focusLabelDistanceM(focusT, L, zoomT), zoomT),
+      value: formatDist(focusT, L, zoomT, shownAberrationT),
+      note: marketedCloseFocusNote(L.source, focusT, focusLabelDistanceM(focusT, L, zoomT, shownAberrationT), zoomT),
       minLabel,
-      maxLabel: formatDist(1, L, zoomT),
+      maxLabel: formatDist(1, L, zoomT, shownAberrationT),
     };
-  }, [fixedFocus, focusEnabled, focusT, L, zoomT]);
+  }, [fixedFocus, focusEnabled, focusT, L, zoomT, shownAberrationT]);
 
   const focusControl = useMemo(
     () => (

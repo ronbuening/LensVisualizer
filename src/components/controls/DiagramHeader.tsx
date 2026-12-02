@@ -40,6 +40,7 @@ interface CompactReadoutsProps {
   t: Theme;
   focusT: number;
   zoomT: number;
+  aberrationT?: number;
   fNumber: number;
 }
 
@@ -48,7 +49,7 @@ interface DiagramHeaderProps {
   t: Theme;
   compact: boolean;
   isWide: boolean;
-  compactReadouts?: Pick<CompactReadoutsProps, "focusT" | "zoomT" | "fNumber">;
+  compactReadouts?: Pick<CompactReadoutsProps, "focusT" | "zoomT" | "aberrationT" | "fNumber">;
   showOnAxis: boolean;
   onShowOnAxisChange?: (value: boolean) => void;
   showOffAxis: OffAxisMode;
@@ -457,7 +458,7 @@ const DiagramHeader = memo(
   }),
 );
 
-function CompactReadouts({ L, t, focusT, zoomT, fNumber }: CompactReadoutsProps) {
+function CompactReadouts({ L, t, focusT, zoomT, aberrationT, fNumber }: CompactReadoutsProps) {
   const projection = L.projection ?? { kind: "rectilinear" };
   const compactFocalReadout = isFisheyeProjection(projection)
     ? `Proj f ${(fisheyeProjectionFocalLengthAtZoom(projection, zoomT) ?? L.apertureReferenceFocalLength).toFixed(1)}`
@@ -477,7 +478,7 @@ function CompactReadouts({ L, t, focusT, zoomT, fNumber }: CompactReadoutsProps)
       }}
     >
       {L.isZoom && <span>{`${eflAtZoom(zoomT, L).toFixed(0)} mm`}</span>}
-      <span>{formatDist(focusT, L, zoomT)}</span>
+      <span>{formatDist(focusT, L, zoomT, aberrationT)}</span>
       <span>{`f/${formatFNumber(fNumber)}`}</span>
       <span>{compactFocalReadout}</span>
     </div>

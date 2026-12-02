@@ -8,6 +8,7 @@ import type { RuntimeLens } from "../../../../src/types/optics.js";
 import { buildLens } from "../../../../src/optics/buildLens.js";
 import { formatDist } from "../../../../src/optics/optics.js";
 import { createTemplate, setDraftFocusKind } from "../../../../src/lensBuilder/draft.js";
+import { finiteFocusZoomFile } from "../../optics/testLensFixtures.js";
 
 vi.mock("../../../../src/utils/featureFlags.js", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../../../../src/utils/featureFlags.js")>();
@@ -106,6 +107,12 @@ describe("DiagramLegend", () => {
     expect(screen.getByText(`On-axis rays (${source})`)).toBeTruthy();
     expect(screen.getByText(`Off-axis rays (1.7°) ${source}`)).toBeTruthy();
     expect(screen.queryByText(/∞/)).toBeNull();
+  });
+
+  it.each([false, true])("shows the solved finite angle with chromatic mode %s", (showChromatic) => {
+    const L = buildLens({ ...finiteFocusZoomFile(), catalog: { imageCircleMm: 5 } });
+    renderLegend({ L, showChromatic });
+    expect(screen.getByText(`Off-axis rays (1.6°) from object at ${formatDist(0, L)}`)).toBeTruthy();
   });
 
   it("collapses on mobile and expands through the legend toggle", () => {

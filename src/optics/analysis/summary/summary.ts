@@ -10,7 +10,7 @@ import { computeCardinalElements } from "./cardinals.js";
 import { computeWorkingFNumber } from "./fNumbers.js";
 import type { WorkingFNumberResult } from "./fNumbers.js";
 import { imageSpaceFNumber, paraxialWorkingFNumber } from "../../first-order/fNumber.js";
-import { paraxialObjectVergence } from "../../field/geometry.js";
+import { paraxialFiniteObjectPoint } from "../../field/geometry.js";
 import { traceParaxialSurfaces, transferParaxialRay } from "../../math/paraxial.js";
 import { isFiniteOnlyFocus } from "../../state/focusDistance.js";
 import { farEndEFL } from "./breathing.js";
@@ -103,12 +103,15 @@ export function computeOpticalSummary(request: AnalysisRequest): OpticalSummaryM
     : imageSpaceFNumber(state, currentPhysStopSD);
   const halfFieldDeg = finiteOnly ? modeledFiniteHalfField(state) : finiteOrNull(fieldGeometry?.halfFieldDeg);
   const cardinals = computeCardinalElements(request);
-  const vergence = finiteOnly ? paraxialObjectVergence(state) : 0;
+  const realObject = finiteOnly && paraxialFiniteObjectPoint(state, 0) !== null;
   const last = state.surfaces.at(-1);
-  const focusDistanceM = finiteOrNull(focusLabelDistanceM(state.focusT, L, state.zoomT));
+  const focusDistanceM =
+    !finiteOnly || realObject
+      ? finiteOrNull(focusLabelDistanceM(state.focusT, L, state.zoomT, state.aberrationT))
+      : null;
   // At conjugacy, the unit-height parallel basis ray gives the transverse magnification at the image plane.
   const paraxialMagnification =
-    finiteOnly && vergence > 0 && last
+    realObject && last
       ? finiteOrNull(transferParaxialRay(traceParaxialSurfaces(state.surfaces, 1, 0), state.imgZ - last.z).y)
       : null;
 
