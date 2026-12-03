@@ -31,6 +31,7 @@ import {
   ingestTeleconverter as convertTeleconverter,
 } from "../../../../src/optics/lensDataConversion.js";
 import { FIXTURE_PAIRS, type FixturePair } from "./ingestV2Fixtures.js";
+import { finiteFocusLensFile, finiteFocusZoomFile } from "../testLensFixtures.js";
 
 const lensPrescription = (file: object) => convertLens(file as LensDataInput).prescription;
 const converterPrescription = (file: object) => convertTeleconverter(file as TeleconverterData).prescription;
@@ -299,6 +300,164 @@ describe("a numeric flat radius in a V2 file", () => {
     expect(buildRecord(buildLens(numeric))).toEqual(buildRecord(buildLens(flat)));
     expect(read.provenance.ignored[`surfaces[${index}].R`]).toBe(2e15);
     expect(toLensData(read).surfaces[index].R).toBe(2e15);
+  });
+});
+
+// The catalog has no finite-only lens yet, so synthetic inputs cover the new authored shapes and transport.
+describe("finite-only focus ingest", () => {
+  it("carries a finite far end and every station override through compilation", () => {
+    const range = { kind: "finite", farFocusM: 1.1 } as const;
+    const farFocusM = [0.6, 0.8];
+    const file = finiteFocusZoomFile();
+    file.focus = { ...file.focus, range, keyframes: [0, 0.5, 1] };
+    file.gaps = {
+      "1": {
+        values: [
+          [5, 5, 5],
+          [8, 8, 8],
+        ],
+      },
+      "2": {
+        values: [
+          [52.5, 55, 60],
+          [50.5, 53, 55],
+        ],
+      },
+    };
+    const lens = buildLens(file);
+    expect(lens.source.focus.range).toEqual(range);
+    expect(lens.source.zoom?.stations.map((station) => station.farFocusM)).toEqual(farFocusM);
+    expect(lens.focusRange).toEqual(range);
+    expect(lens.farFocusM).toBe(range.farFocusM);
+    expect(lens.zoomFarFocusM).toEqual(farFocusM);
+    expect(lens.focusPositions).toEqual([0, 0.5, 1]);
+    expect(lens.S[lens.labelIdx["2"]].d).toBe(file.gaps!["2"].values[0][0]);
+  });
+
+  it("builds a fixed prime without gaps and duplicates the columns of a fixed zoom", () => {
+    const range = { kind: "fixed" } as const;
+    const prime = buildLens(editedV2("prime", (file) => (file.focus = { closeFocusM: 0.207, range })));
+    expect(prime.focusRange).toEqual(range);
+    expect(prime.farFocusM).toBeUndefined();
+    expect(prime.source.gaps).toEqual([]);
+    const zoom = buildLens(
+      editedV2("zoom", (file) => {
+        file.focus.range = range;
+        file.focus.closeFocusM = 0.208;
+        file.gaps.STO.values = [[1], [3], [5]];
+        file.zoom.stations.forEach((station: { published?: boolean; closeFocusM?: number }) => {
+          station.published = false;
+          delete station.closeFocusM;
+        });
+      }),
+    );
+    expect(zoom.focusRange).toEqual(range);
+    expect(zoom.focusPositions).toEqual([0, 1]);
+    expect(zoom.source.gaps[0].values).toEqual([
+      [1, 1],
+      [3, 3],
+      [5, 5],
+    ]);
+    expect(zoom.S[zoom.stopIdx].d).toBe(1);
+    expect(zoom.source.zoom?.stations.every((station) => !station.published)).toBe(true);
+  });
+
+  it.each([
+    [null, "focus.range must be an object"],
+    [{ kind: "infinite" }, 'focus.range.kind must be "finite" or "fixed"'],
+    [{ kind: "finite" }, "focus.range.farFocusM must be finite and greater than focus.closeFocusM"],
+    [{ kind: "finite", farFocusM: 2, extra: true }, "focus.range.extra is not a V2 field"],
+    [{ kind: "fixed", farFocusM: 2 }, "focus.range.farFocusM is not a V2 field"],
+  ])("refuses a malformed range %j", (range, issue) => {
+    expect(refusalsOf(editedV2("prime", (file) => (file.focus.range = range)))).toEqual([issue]);
+  });
+
+  it("requires the sole distance on a fixed lens", () => {
+    const file = editedV2("prime", (data) => (data.focus = { range: { kind: "fixed" } }));
+    expect(refusalsOf(file)).toEqual(["focus.closeFocusM must be finite and positive"]);
+  });
+
+  it("requires complete far overrides and allows them only with a finite moving range", () => {
+    const file = editedV2("zoom", (data) => {
+      data.focus.range = { kind: "finite", farFocusM: 2 };
+      data.zoom.stations[0].farFocusM = 2;
+    });
+    expect(refusalsOf(file)).toEqual([
+      "zoom.stations[1].farFocusM is missing: set it on every station or on none",
+      "zoom.stations[2].farFocusM is missing: set it on every station or on none",
+    ]);
+    file.focus.range = { kind: "fixed" };
+    file.zoom!.stations.forEach((station) => (station.farFocusM = 2));
+    file.gaps!.STO.values = [[1], [3], [5]];
+    const issue = 'zoom.stations[0].farFocusM requires focus.range.kind "finite"';
+    expect(refusalsOf(file)).toContain(issue);
+    delete file.focus.range;
+    expect(refusalsOf(file)).toContain(issue);
+  });
+
+  it("refuses authored fixed keyframes and multi-column fixed gaps", () => {
+    const file = editedV2("zoom", (data) => {
+      data.focus.range = { kind: "fixed" };
+      data.focus.keyframes = [0, 1];
+      data.gaps.STO.values = [[1], [3, 4], [5, 5]];
+    });
+    expect(refusalsOf(file)).toEqual([
+      "focus.keyframes is not allowed for fixed focus",
+      'gaps["STO"].values[1] must contain one thickness for fixed focus',
+      'gaps["STO"].values[2] must contain one thickness for fixed focus',
+    ]);
+  });
+
+  it("refuses fixed keyframe 1 in prime and zoom published rows and conjugates", () => {
+    const prime = editedV2("conjugates", (file) => {
+      file.focus.range = { kind: "fixed" };
+      file.focus.published = [1];
+      file.focus.conjugates[0].keyframe = 1;
+      file.gaps["2"].values[0].splice(1);
+    });
+    expect(refusalsOf(prime)).toEqual([
+      "focus.conjugates[0].keyframe 1 names no focus keyframe (0..0)",
+      "focus.published must be strictly increasing focus keyframe indices (0..0)",
+    ]);
+
+    const zoom = editedV2("zoom", (file) => {
+      file.focus.range = { kind: "fixed" };
+      file.zoom.stations[0].publishedFocus = [1];
+      file.gaps.STO.values = [[1], [3], [5]];
+    });
+    expect(refusalsOf(zoom)).toEqual([
+      "zoom.stations[0].publishedFocus must be strictly increasing focus keyframe indices (0..0)",
+    ]);
+  });
+
+  it("reserves keyframe 0 for published rows and conjugates on finite-only lenses", () => {
+    const file = editedV2("conjugates", (data) => {
+      data.focus.conjugates[0].keyframe = 0;
+      data.focus.published = [0];
+    });
+    expect(refusalsOf(file)).toEqual([
+      "focus.conjugates[0].keyframe 0 names no focus keyframe beyond infinity (1..1)",
+      "focus.published must be strictly increasing focus keyframe indices (1..1)",
+    ]);
+    const finite = finiteFocusLensFile();
+    const lens = buildLens({ ...finite, focus: { ...file.focus, ...finite.focus } });
+    expect(lens.source.focus.conjugates?.[0].keyframe).toBe(0);
+    expect(lens.source.focus.published).toEqual([0]);
+    const fixed = {
+      ...finite,
+      focus: { ...file.focus, range: { kind: "fixed" } as const, closeFocusM: 0.6 },
+      gaps: { "2": { values: [[52.5]] } },
+    };
+    expect(buildLens(fixed).source.focus.conjugates?.[0].keyframe).toBe(0);
+    const zoom = editedV2("zoom", (data) => (data.zoom.stations[0].publishedFocus = [0]));
+    expect(refusalsOf(zoom)).toEqual([
+      "zoom.stations[0].publishedFocus must be strictly increasing focus keyframe indices (1..1)",
+    ]);
+    zoom.focus.range = { kind: "fixed" };
+    zoom.focus.closeFocusM = 0.208;
+    zoom.zoom!.stations.forEach((station) => delete station.closeFocusM);
+    zoom.gaps!.STO.values = [[1], [3], [5]];
+    expect(buildLens(zoom).source.zoom?.stations[0].publishedFocus).toEqual([0]);
   });
 });
 

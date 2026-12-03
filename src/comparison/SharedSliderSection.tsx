@@ -24,8 +24,10 @@ interface SharedSliderSectionProps {
   disabledReason?: string;
   onSliderChange: (value: number) => void;
   onDirectChange?: (value: number) => void;
-  onPointerDown?: () => void;
-  onPointerUp?: () => void;
+  onDetentStart?: (value: number) => void;
+  onPointerDown: () => void;
+  onChangeActivity: () => void;
+  onPointerUp: () => void;
   markerPositions?: number[];
   action?: ReactNode;
   readouts?: ReactNode;
@@ -95,7 +97,9 @@ export default function SharedSliderSection({
   disabledReason,
   onSliderChange,
   onDirectChange,
+  onDetentStart,
   onPointerDown,
+  onChangeActivity,
   onPointerUp,
   markerPositions = [],
   action,
@@ -105,7 +109,7 @@ export default function SharedSliderSection({
   const pointerActive = useRef(false);
   const endPointer = () => {
     pointerActive.current = false;
-    onPointerUp?.();
+    onPointerUp();
   };
   return (
     <div style={{ flex: 1 }}>
@@ -142,7 +146,8 @@ export default function SharedSliderSection({
                 ? undefined
                 : () => {
                     pointerActive.current = true;
-                    onPointerDown?.();
+                    onPointerDown();
+                    onDetentStart?.(sliderValue);
                   }
             }
             onKeyDown={() => {
@@ -152,6 +157,7 @@ export default function SharedSliderSection({
             onPointerCancel={endPointer}
             onChange={(event) => {
               if (!disabled) {
+                onChangeActivity();
                 const change = pointerActive.current ? onSliderChange : (onDirectChange ?? onSliderChange);
                 change(parseFloat(event.target.value));
               }

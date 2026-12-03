@@ -2,7 +2,7 @@
 
 import type { ParaxialTraceResult, RayTraceResult, RuntimeLens } from "../../types/optics.js";
 import type { FieldGeometryState, VectorFieldRayLaunch } from "../field/launch.js";
-import { FOCUS_INFINITY_CUTOFF } from "./focusDistance.js";
+import { focusDistanceAt, isFiniteOnlyFocus, isFixedFocus, isInfinityFocus } from "./focusDistance.js";
 import { compiledLensFromRuntime, findCompiledLens } from "../prescription/identity.js";
 import { prepareState, prepareStateUncached } from "./preparedGeometry.js";
 import { clampStationControl, focusInterpolationSegment, stationSegment } from "./stationTables.js";
@@ -12,9 +12,12 @@ import type { ChiefRaySolveResult } from "../field/chiefRaySolve.js";
 import { solveChiefRay, solveChiefRayBoundingSphere } from "../field/chiefRaySolve.js";
 import type { EntrancePupilState } from "../field/geometry.js";
 import {
+  axialFanSemiDiameter,
   computeFieldGeometry,
   conjugateK,
   entrancePupil,
+  closeFocusFieldAngleDeg,
+  paraxialFiniteObjectPoint,
   paraxialInFocusVergence,
   paraxialObjectVergence,
   traceParaxialRay,
@@ -359,17 +362,64 @@ export function entrancePupilAtState(
 }
 
 /**
+ * First-vertex semi-height of a centered diagram fan launched with slope `slopePerHeight` × height, so its rays leave
+ * one axial point and its paraxial ray meets the stop rim (`axialFanSemiDiameter`).
+ *
+ * @param stopSD - current physical stop semi-diameter in mm
+ * @param slopePerHeight - launch slope per mm of launch height, in 1/mm (the Tracks Focus `conjugateK`)
+ * @param focusT - normalized focus position
+ * @param zoomT - normalized zoom position
+ * @param L - runtime lens prescription
+ * @param aberrationT - normalized aberration control position
+ * @returns semi-height in mm; null for folded paths and a fan whose paraxial ray crosses the stop on axis
+ */
+export function axialFanSemiDiameterForRuntimeLens(
+  stopSD: number,
+  slopePerHeight: number,
+  focusT: number,
+  zoomT: number,
+  L: RuntimeLens,
+  aberrationT = 0,
+): number | null {
+  return axialFanSemiDiameter(prepareState(compiledLensFromRuntime(L), focusT, zoomT, aberrationT), {
+    stopSD,
+    slopePerHeight,
+  });
+}
+
+/**
+ * Diagram field angle whose paraxial chief ray lands no farther out than the angle's does at infinity focus.
+ *
+ * @param fieldAngleDeg - rectilinear field angle in degrees
+ * @param focusT - normalized focus position
+ * @param zoomT - normalized zoom position
+ * @param L - runtime lens prescription
+ * @param aberrationT - normalized aberration control position
+ * @returns field angle in degrees, never wider; unchanged at infinity focus and for finite-only, fisheye or folded lenses
+ */
+export function closeFocusFieldAngleDegForRuntimeLens(
+  fieldAngleDeg: number,
+  focusT: number,
+  zoomT: number,
+  L: RuntimeLens,
+  aberrationT = 0,
+): number {
+  // Only infinity-inclusive lenses have a reference angle to preserve.
+  if (isFiniteOnlyFocus(L) || focusT === 0) return fieldAngleDeg;
+  return closeFocusFieldAngleDeg(prepareState(compiledLensFromRuntime(L), focusT, zoomT, aberrationT), fieldAngleDeg);
+}
+
+/**
  * Estimate focus-dependent conjugate correction from exact real-ray sensitivity.
  *
  * @param focusT - normalized focus position
  * @param zoomT - normalized zoom position
  * @param L - runtime lens prescription
  * @param aberrationT - normalized aberration control position
- * @returns relative conjugate correction, zero at infinity focus
+ * @returns absolute object-point slope per height for finite-only lenses, relative correction otherwise
  */
 export function conjugateKForRuntimeLens(focusT: number, zoomT: number, L: RuntimeLens, aberrationT = 0): number {
-  // Infinity never inspected the runtime lens; keep that short circuit before preparation.
-  if (focusT < FOCUS_INFINITY_CUTOFF) return 0;
+  if (isInfinityFocus(L, focusT)) return 0;
   return conjugateK(prepareState(compiledLensFromRuntime(L), focusT, zoomT, aberrationT));
 }
 
@@ -388,14 +438,14 @@ export function paraxialObjectVergenceForRuntimeLens(
   L: RuntimeLens,
   aberrationT = 0,
 ): number {
-  if (focusT < FOCUS_INFINITY_CUTOFF) return 0;
+  if (isInfinityFocus(L, focusT)) return 0;
   return paraxialObjectVergence(prepareState(compiledLensFromRuntime(L), focusT, zoomT, aberrationT));
 }
 
 /**
- * Inverse object-to-image distance, in 1/m, at which each authored row focuses: `[station][keyframe]`, keyframe 0
- * (infinity) included as 0. `null` marks a row whose spacings equal its station's infinity row. Computed once per
- * compiled lens.
+ * Inverse object-to-image distance, in 1/m, at which each authored row focuses: `[station][keyframe]`.
+ * Legacy row 0 is anchored at infinity. `null` marks a finite-only row without a real object or a legacy
+ * row whose spacings equal the infinity row. Computed once per compiled lens.
  */
 const ROW_FOCUS_VERGENCE = new WeakMap<CompiledLens, (number | null)[][]>();
 
@@ -404,16 +454,17 @@ function rowFocusVergences(compiled: CompiledLens): (number | null)[][] {
   if (cached) return cached;
   const keyframes = compiled.variables.focusPositions;
   const stations = compiled.flags.isZoom ? (compiled.source.zoom?.stations.length ?? 1) : 1;
+  const finiteOnly = isFiniteOnlyFocus(compiled);
   const rows = Array.from({ length: stations }, (_, station) => {
     const zoomT = stations > 1 ? station / (stations - 1) : 0;
-    const infinity = prepareStateUncached(compiled, 0, zoomT, 0);
+    const first = prepareStateUncached(compiled, 0, zoomT, 0);
     return keyframes.map((focusT, keyframe) => {
-      if (keyframe === 0) return 0;
-      const state = prepareStateUncached(compiled, focusT, zoomT, 0);
-      if (state.surfaces.every((surface, index) => surface.d === infinity.surfaces[index].d)) return null;
+      if (!finiteOnly && keyframe === 0) return 0;
+      const state = keyframe === 0 ? first : prepareStateUncached(compiled, focusT, zoomT, 0);
+      if (!finiteOnly && state.surfaces.every((surface, index) => surface.d === first.surfaces[index].d)) return null;
       const vergence = paraxialInFocusVergence(state);
       // At or beyond infinity a row adds no inverse distance; a real object adds the inverse of its distance.
-      return vergence > 0 ? 1000 / (1 / vergence + state.totalTrack) : 0;
+      return vergence > 0 ? 1000 / (1 / vergence + state.totalTrack) : finiteOnly ? null : 0;
     });
   });
   ROW_FOCUS_VERGENCE.set(compiled, rows);
@@ -434,21 +485,28 @@ function rowFocusVergences(compiled: CompiledLens): (number | null)[][] {
  * @param focusT - normalized focus position
  * @param L - runtime lens prescription
  * @param zoomT - normalized zoom position
- * @returns metres; `Infinity` below the infinity cutoff or at or beyond infinity; `null` on a folded path, where the
- *   focus control moves no gap at the bracketing stations, or for a runtime the canonical compiler did not build, so
- *   the caller keeps the slider convention
+ * @param aberrationT - normalized aberration control position for the real-object check
+ * @returns metres; a finite-only state with no real object returns null.
+ *   A finite-only lens falls back to the slider convention if a row has no modeled distance.
+ *   An infinity-inclusive lens returns `Infinity` at or beyond infinity, or `null` when no modeled value is available
  */
-export function modeledFocusDistanceAt(focusT: number, L: RuntimeLens, zoomT = 0): number | null {
-  if (focusT < FOCUS_INFINITY_CUTOFF) return Infinity;
-  if (L.isFoldedOptics) return null;
+export function modeledFocusDistanceAt(focusT: number, L: RuntimeLens, zoomT = 0, aberrationT = 0): number | null {
+  if (isInfinityFocus(L, focusT)) return Infinity;
+  const finiteOnly = isFiniteOnlyFocus(L);
+  const fallback = () => (finiteOnly ? focusDistanceAt(focusT, L, zoomT) : null);
+  if (L.isFoldedOptics) return fallback();
   const compiled = findCompiledLens(L);
-  if (!compiled) return null;
+  if (!compiled) return fallback();
+  if (finiteOnly && !paraxialFiniteObjectPoint(prepareState(compiled, focusT, zoomT, aberrationT), 0)) return null;
   const rows = rowFocusVergences(compiled);
   const zoom =
     rows.length > 1
       ? stationSegment(clampStationControl(zoomT), rows.length)
       : { fromIndex: 0, toIndex: 0, fraction: 0 };
-  const focus = focusInterpolationSegment(compiled.variables.focusPositions, clampStationControl(focusT));
+  const focus = focusInterpolationSegment(
+    compiled.variables.focusPositions,
+    isFixedFocus(L) ? 0 : clampStationControl(focusT),
+  );
   // Bilinear weights of the four bracketing rows; a row with zero weight may lack focus travel without effect.
   const corners: [number, number, number][] = [
     [zoom.fromIndex, focus.fromIndex, (1 - zoom.fraction) * (1 - focus.fraction)],
@@ -460,10 +518,11 @@ export function modeledFocusDistanceAt(focusT: number, L: RuntimeLens, zoomT = 0
   for (const [station, keyframe, weight] of corners) {
     if (weight === 0) continue;
     const value = rows[station][keyframe];
-    if (value === null) return null;
+    if (value === null) return fallback();
     inverse += weight * value;
   }
-  return inverse > 0 ? 1 / inverse : Infinity;
+  const distance = inverse > 0 ? 1 / inverse : Infinity;
+  return finiteOnly && (!Number.isFinite(distance) || distance <= 0) ? fallback() : distance;
 }
 
 export { type ChiefRaySolveResult } from "../field/chiefRaySolve.js";

@@ -17,14 +17,14 @@
  * (prerender, sitemap, seo-audit) read this JSON instead of scanning the
  * filesystem independently.
  *
- * Also emits client-metadata.json, a public display projection without build-only Git details,
- * teleconverter-summaries.json, which pairs each teleconverter with the visible lenses it can mount on, and
+ * Also emits client-metadata.json, a public display projection without build-only Git details, lens-files.json, which
+ * maps each lens key to its data file so the viewer can fetch one prescription, teleconverter-summaries.json, which pairs each teleconverter with the visible lenses it can mount on, and
  * changelog.json, the validated changelog compiled from the entry files under src/content/changelog/.
  *
  * Run before `vite build` so the generated file is available to the bundler.
  */
 
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
@@ -45,7 +45,6 @@ import { buildAuthorMetadata, buildAssigneeMetadata } from "./author-metadata.mj
 import { assertPatentAssigneeValidity } from "./patent-assignee-validity.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
-const README_FILE = join(ROOT, "README.md");
 const LENS_DATA_DIR = join(ROOT, "src", "lens-data");
 const CONTENT_DIR = join(ROOT, "src", "content");
 const CHANGELOG_DIR = join(CONTENT_DIR, "changelog");
@@ -56,6 +55,7 @@ const MAKER_PREFIXES_FILE = join(OUT_DIR, "maker-prefixes.json");
 const MAKER_DETAILS_FILE = join(ROOT, "src", "utils", "catalog", "makerDetails.ts");
 const ASSIGNEE_CORPORATE_HISTORY_FILE = join(ROOT, "src", "utils", "catalog", "assigneeCorporateHistory.ts");
 const LENS_SUMMARIES_FILE = join(OUT_DIR, "lens-summaries.json");
+const LENS_FILES_FILE = join(OUT_DIR, "lens-files.json");
 const TELECONVERTER_SUMMARIES_FILE = join(OUT_DIR, "teleconverter-summaries.json");
 const CHANGELOG_FILE = join(OUT_DIR, "changelog.json");
 /* The fit predicate is import-free TypeScript, so plain Node's type stripping loads the same code the viewer runs. */
@@ -101,6 +101,23 @@ async function collectLensSummaries() {
   const summaries = lensModules.map(({ data }) => lensSummary(data));
   /* Match the catalog's display ordering (sorted by name) */
   return { lensModules, lensSummaries: summaries.sort((a, b) => a.name.localeCompare(b.name)) };
+}
+
+/**
+ * Map each lens key to its data file, as a path under src/lens-data without the `.data.ts` suffix.
+ *
+ * The viewer loads one prescription at a time, so it has to find a lens's file without evaluating every file.
+ */
+function lensFilesByKey(lensModules) {
+  const files = {};
+  for (const { data, filePath } of [...lensModules].sort((a, b) => (a.data.key < b.data.key ? -1 : 1))) {
+    const file = relative(LENS_DATA_DIR, filePath).replaceAll("\\", "/");
+    if (Object.hasOwn(files, data.key)) {
+      throw new Error(`Two lens-data files share the key "${data.key}": ${files[data.key]}.data.ts and ${file}`);
+    }
+    files[data.key] = file.replace(/\.data\.ts$/, "");
+  }
+  return files;
 }
 
 /* ── Teleconverter summaries ──────────────────────────────────────────── */
@@ -276,6 +293,8 @@ async function main() {
   writeFileSync(LENS_SUMMARIES_FILE, JSON.stringify(lensSummaries) + "\n", "utf-8");
   console.log(`Lens summaries written to ${LENS_SUMMARIES_FILE} (${lensSummaries.length} lenses)`);
 
+  writeFileSync(LENS_FILES_FILE, JSON.stringify(lensFilesByKey(lensModules)) + "\n", "utf-8");
+
   writeFileSync(
     TELECONVERTER_SUMMARIES_FILE,
     JSON.stringify(teleconverters.map((teleconverter) => teleconverter.summary)) + "\n",
@@ -286,16 +305,9 @@ async function main() {
       `${teleconverters.length - publishedTeleconverters.length} hidden)`,
   );
 
-  // Keep the README public lens count in sync automatically
-  const readme = readFileSync(README_FILE, "utf-8");
-  const updatedReadme = readme.replace(
-    /^(- )`\d+`( visible lens pages are currently published)/m,
-    `$1\`${lensKeys.length}\`$2`,
-  );
-  if (updatedReadme !== readme) {
-    writeFileSync(README_FILE, updatedReadme, "utf-8");
-    console.log(`README.md lens count updated to ${lensKeys.length}.`);
-  }
+  // The README lens count is not written here: this script runs from the test and typecheck hooks, so every
+  // branch rewrote README.md and concurrent lens PRs conflicted on it. scripts/refresh-reports.mjs updates the
+  // count on main after each merge (agent_docs/decisions.md, 2026-11-27).
 
   console.log(
     `Build metadata written to ${OUT_FILE} (${lensKeys.length} lenses, ${articles.length} articles, ${makerSlugs.length} makers, ${authors.length} authors, ${assignees.length} assignees, ${mountIds.length} mounts, ${formatIds.length} formats, ${routes.length} routes)`,

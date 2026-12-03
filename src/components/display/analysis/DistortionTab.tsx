@@ -6,12 +6,12 @@
  */
 
 import { useMemo } from "react";
-import { createAnalysisRequest, createAnalysisComputationContext } from "../../../optics/analysis.js";
-import { probe } from "../../../utils/perfProbe.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
+import { createAnalysisRequest } from "../../../optics/analysis.js";
 import { eflAtZoomClamped as eflAtZoom } from "../../../optics/optics.js";
 import DistortionChart from "./DistortionChart.js";
 import DistortionFieldGrid from "./DistortionFieldGrid.js";
-import { AnalysisMetricRow } from "./analysisUi.js";
+import { AnalysisPending, AnalysisMetricRow } from "./analysisUi.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
 import type { AnalysisComputationContext, AnalysisRequest } from "../../../optics/analysis.js";
@@ -46,7 +46,7 @@ export default function DistortionTab({
   analysisContext,
 }: DistortionTabProps) {
   const preparedState = usePreparedAnalysisState({ L, focusT, zoomT, aberrationT, preparedState: preparedStateProp });
-  const perspectiveRequest = analysisContext?.request;
+  const perspectiveRequest = useTabAnalysisRequest(analysisContext);
   if (perspectiveRequest?.pose?.active) {
     return <MovedDistortionContent request={perspectiveRequest} t={t} />;
   }
@@ -65,10 +65,8 @@ export default function DistortionTab({
 }
 
 function MovedDistortionContent({ request, t }: { request: AnalysisRequest; t: Theme }) {
-  const analysis = useMemo(
-    () => createAnalysisComputationContext(request).computePerspectiveDistortionAnalysis(),
-    [request],
-  );
+  const { data: analysis } = useAnalysisJob("computePerspectiveDistortionAnalysis", request);
+  if (analysis === undefined) return <AnalysisPending t={t} />;
   const context = request.perspectiveTraceContext;
   if (!context) {
     return <div style={{ color: t.muted, fontSize: 10, padding: "8px 0" }}>Perspective trace context unavailable.</div>;
@@ -97,9 +95,10 @@ function CenteredDistortionContent({
   preparedState,
   analysisContext,
 }: CenteredDistortionContentProps) {
+  const sharedRequest = useTabAnalysisRequest(analysisContext);
   const request = useMemo(
     () =>
-      analysisContext?.request ??
+      sharedRequest ??
       createAnalysisRequest({
         preparedState,
         dynamicEFL,
@@ -107,14 +106,11 @@ function CenteredDistortionContent({
         currentPhysStopSD,
         fieldGeometry,
       }),
-    [analysisContext, preparedState, dynamicEFL, L, currentPhysStopSD, fieldGeometry],
+    [sharedRequest, preparedState, dynamicEFL, L, currentPhysStopSD, fieldGeometry],
   );
-  const context = useMemo(() => createAnalysisComputationContext(request), [request]);
-  const result = useMemo(() => probe("computeDistortionCurve", () => context.computeDistortionCurve()), [context]);
-  const fieldGrid = useMemo(
-    () => probe("computeDistortionFieldGrid", () => context.computeDistortionFieldGrid()),
-    [context],
-  );
+  const { data: result } = useAnalysisJob("computeDistortionCurve", request);
+  const { data: fieldGrid } = useAnalysisJob("computeDistortionFieldGrid", request);
+  if (!result || !fieldGrid) return <AnalysisPending t={t} />;
 
   const { samples, corner } = result;
   const cornerAvailable = corner.status === "reached" || corner.reason === "field-limit";

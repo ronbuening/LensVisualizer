@@ -16,10 +16,12 @@ function Harness({
   initial,
   selectedElementId = null,
   issues,
+  focusT = 0,
 }: {
   initial: LensDataV2Input;
   selectedElementId?: number | null;
   issues?: string[];
+  focusT?: number;
 }) {
   const [draft, setDraft] = useState(initial);
   const validation = useMemo(() => validateDraft(draft), [draft]);
@@ -30,6 +32,7 @@ function Harness({
       theme={themes.light}
       validation={issues ? { ok: false, issues } : validation}
       pending={false}
+      focusT={focusT}
       onChange={setDraft}
       onReplace={() => true}
       onDirty={() => {}}
@@ -66,6 +69,34 @@ describe("lens builder optical train", () => {
     expect(latest.surfaces.some((s) => s.label === "FS")).toBe(false);
     fireEvent.click(screen.getByLabelText("Insert flare stop after L1"));
     expect(screen.getAllByRole("group", { name: /^Flare stop / })).toHaveLength(1);
+  });
+
+  it("edits finite focus ends and collapses the schedule to the authored close state for fixed focus", () => {
+    render(<Harness initial={createTemplate()} focusT={1} />);
+    const kind = screen.getByRole("combobox", { name: "Focus range" });
+    fireEvent.change(kind, { target: { value: "finite" } });
+    edit("Far focus (m)", "2.5");
+    expect(latest.focus.range).toEqual({ kind: "finite", farFocusM: 2.5 });
+    edit("Back focus after L3 at far focus", "41.5");
+    edit("Back focus after L3 at close focus", "43.3");
+    expect(latest.gaps?.["6"].values).toEqual([[41.5, 43.3]]);
+    expect(screen.queryByLabelText("Back focus after L3 at infinity")).toBeNull();
+
+    fireEvent.change(kind, { target: { value: "fixed" } });
+    expect(latest.focus.range).toEqual({ kind: "fixed" });
+    expect(latest.focus.keyframes).toBeUndefined();
+    expect(latest.gaps?.["6"].values).toEqual([[43.3]]);
+    expect(screen.getByLabelText("Back focus after L3 at fixed focus")).toBeTruthy();
+    expect(screen.queryByLabelText("Back focus after L3 at close focus")).toBeNull();
+    expect(screen.queryByLabelText("Far focus (m)")).toBeNull();
+    expect(
+      screen.getByText(/fixed keeps the close row from infinity or the row nearest the preview from finite/i),
+    ).toBeTruthy();
+    expect(validateDraft(latest).ok).toBe(true);
+    fireEvent.change(kind, { target: { value: "infinity" } });
+    expect(screen.getByText(/both focus rows start with the retained fixed spacing/i)).toBeTruthy();
+    expect(screen.getByText(/the other original rows were discarded/i)).toBeTruthy();
+    expect(screen.getByLabelText("Back focus after L3 at infinity")).toBeTruthy();
   });
 
   it("edits a fixed air gap and both ends of the focus-scheduled back focus", () => {

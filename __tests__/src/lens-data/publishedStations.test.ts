@@ -55,7 +55,7 @@ describe("published stations", () => {
 
   it("lands every declared station on its authored gap row", () => {
     const declared = Object.values(CATALOG_CONSTRUCTION_FIXTURES).filter(
-      (data) => data.publishedStations !== undefined || data.finiteConjugates !== undefined,
+      (data) => data.focusRange || data.publishedStations !== undefined || data.finiteConjugates !== undefined,
     );
     expect(declared.length).toBeGreaterThan(0);
 
@@ -66,8 +66,22 @@ describe("published stations", () => {
         if (!Number.isFinite(zoomStation.focalLengthMm) || !Number.isFinite(zoomStation.fNumber)) {
           offenders.push(`${data.key}: zoom ${zoomStation.index} has no finite focal length or f-number`);
         }
-        for (const focusStation of publishedFocusStations(L, zoomStation.index)) {
+        const focusStations = publishedFocusStations(L, zoomStation.index);
+        if (L.focusRange) {
+          const { index } = zoomStation;
+          const published = L.isZoom ? L.source.zoom?.stations[index].publishedFocus : L.source.focus.published;
+          const expected = new Set(published ?? []);
+          for (const conjugate of L.source.focus.conjugates ?? []) {
+            if (conjugate.zoomStation === index) expected.add(conjugate.keyframe);
+          }
+          expect(
+            focusStations.map((station) => station.index),
+            `${data.key}: published focus rows at zoom ${index}`,
+          ).toEqual([...expected].sort((a, b) => a - b));
+        }
+        for (const focusStation of focusStations) {
           const where = `${data.key}: zoom ${zoomStation.index} focus ${focusStation.index}`;
+          expect(focusStation.isInfinity, where).toBe(!L.focusRange && focusStation.index === 0);
           const snapped = nearestPublishedStation(L, zoomStation.zoomT, focusStation.focusT);
           if (snapped.zoomIndex !== zoomStation.index || snapped.focusIndex !== focusStation.index) {
             offenders.push(`${where}: snaps to zoom ${snapped.zoomIndex} focus ${snapped.focusIndex}`);
@@ -79,7 +93,8 @@ describe("published stations", () => {
             const keyframes = (L.isZoom ? (authoredRange as number[][])[zoomStation.index] : authoredRange) as number[];
             const expected = keyframes[focusStation.index];
             const actual = thick(L.labelIdx[label], focusStation.focusT, zoomStation.zoomT, L);
-            if (Math.abs(actual - expected) > 1e-11) offenders.push(`${where}: gap ${label} ${actual} != ${expected}`);
+            if (!(Math.abs(actual - expected) <= 1e-11))
+              offenders.push(`${where}: gap ${label} ${actual} != ${expected}`);
           }
         }
       }

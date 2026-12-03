@@ -6,8 +6,8 @@
  * the control step, through every station and keyframe, and fields out to the half field at the field step. A ray
  * belongs to the beam when it reaches the image through the wide-open stop and every clear aperture. It counts
  * against each cut whose surface it meets beyond the cut radius, whatever other cut it also crosses. Fields launch as
- * the rule launches them: collimated from the object plane, or from the source's finite object point at a keyframe
- * with a finite conjugate.
+ * the rule launches them: collimated from the object plane, from a certified object point, or from the modeled
+ * object of a finite-only lens.
  *
  * Each state's furthest grid ray per cut is then refined: the field steps finely either side of it on a fine grid that
  * follows the beam (one that shrinks or vanishes is followed), and the beam's edge is bisected there. `npm run
@@ -22,6 +22,8 @@ import {
 } from "../../state/fieldAdapters.js";
 import { tracingHalfFieldAtZoom } from "../../state/stationTables.js";
 import { wideOpenStopAtZoom } from "../../state/apertureStop.js";
+import { paraxialFiniteObjectPoint } from "../../field/geometry.js";
+import { isFiniteOnlyFocus, isFixedFocus } from "../../state/focusDistance.js";
 import { launchSurfaceForFieldDeg, projectionLaunchSlopeForField } from "../../field/projection.js";
 import { prepareEngineTrace } from "../../trace/rayAdapters.js";
 import { mirrorSymmetricAboutMeridian } from "../../trace/symmetry.js";
@@ -163,7 +165,7 @@ export function rimCutDenseProbe(L: RuntimeLens, options: RimCutProbeOptions = {
   const stations =
     U.isZoom && (U.zoomPositions?.length ?? 0) > 1 ? U.zoomPositions!.map((_, k, all) => k / (all.length - 1)) : [0];
   const zooms = controlValues(stations);
-  const focuses = controlValues(U.focusPositions.length > 0 ? [...U.focusPositions] : [0]);
+  const focuses = controlValues(!isFixedFocus(U) && U.focusPositions.length > 0 ? [...U.focusPositions] : [0]);
 
   const stateAt = (zoomT: number, focusT: number): ProbeState => {
     const state = prepareRuntimeState(U, focusT, zoomT);
@@ -201,8 +203,10 @@ export function rimCutDenseProbe(L: RuntimeLens, options: RimCutProbeOptions = {
 
   const launchAt = (s: ProbeState, fieldDeg: number): ProbeLaunch | string => {
     const { state } = s;
-    if (s.conjugate) {
-      const objectPoint = mtfFiniteObjectPoint(state, s.conjugate, fieldDeg);
+    if (s.conjugate || isFiniteOnlyFocus(state.lens)) {
+      const objectPoint = s.conjugate
+        ? mtfFiniteObjectPoint(state, s.conjugate, fieldDeg)
+        : paraxialFiniteObjectPoint(state, fieldDeg);
       if (!objectPoint) return "has no finite object point in front of the lens";
       const first = state.surfaces[0];
       const firstZ = first.z + Math.min(0, first.profile.sag(first.sd));

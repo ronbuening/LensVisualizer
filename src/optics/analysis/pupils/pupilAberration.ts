@@ -37,7 +37,9 @@ import {
   solveChiefRayForRuntimeLens as solveChiefRay,
 } from "../../state/fieldAdapters.js";
 import type { FieldGeometryState } from "../../field/launch.js";
-import { FOCUS_INFINITY_CUTOFF } from "../../state/focusDistance.js";
+import { isFiniteOnlyFocus, isInfinityFocus } from "../../state/focusDistance.js";
+import { paraxialPupilGeometry } from "../../first-order/pupils.js";
+import { traceParaxialSurfaces } from "../../math/paraxial.js";
 import { epZRelStopAtZoom, xpZRelLastSurfAtZoom } from "../../state/stationTables.js";
 import { compiledLensFromRuntime } from "../../prescription/identity.js";
 import { runtimeView } from "../../prescription/runtimeView.js";
@@ -158,7 +160,7 @@ function computeStatePupilBaselines(
   const zoomT = state.zoomT;
   const aberrationT = state.aberrationT;
 
-  if (focusT < FOCUS_INFINITY_CUTOFF && aberrationT === 0) {
+  if (isInfinityFocus(state.lens, focusT) && aberrationT === 0) {
     return {
       paraxialEpZRelStop: epZRelStopAtZoom(zoomT, L),
       paraxialXpZRelLastSurf: xpZRelLastSurfAtZoom(zoomT, L),
@@ -191,6 +193,26 @@ function computeStatePupilBaselines(
   return { paraxialEpZRelStop, paraxialXpZRelLastSurf };
 }
 
+function finiteFocusPupils(request: AnalysisRequest): BothPupilAberrationProfiles {
+  const state = request.preparedGeometry;
+  const { yRatio, b, epRatio } = paraxialPupilGeometry(state);
+  const paraxialEpZRelStop = state.z[0] + epRatio - state.z[state.lens.stop.surfaceIndex];
+  const marginal = traceParaxialSurfaces(state.surfaces, 1, 0, { skipLastTransfer: true });
+  const chief = traceParaxialSurfaces(state.surfaces, 0, 1, { skipLastTransfer: true });
+  // This linear combination crosses the stop center. Its exit intercept locates the stop's paraxial image.
+  const xpY = yRatio * chief.y - b * marginal.y;
+  const xpU = yRatio * chief.u - b * marginal.u;
+  const paraxialXpZRelLastSurf = Math.abs(xpU) > 1e-9 ? -xpY / xpU : Infinity;
+  const halfFieldDeg = request.fieldGeometry?.halfFieldDeg ?? 0;
+  return {
+    ep: { paraxialEpZRelStop, halfFieldDeg, samples: [], maxAbsShiftMm: 0 },
+    xp: { paraxialXpZRelLastSurf, halfFieldDeg, samples: [], maxAbsShiftMm: 0 },
+    halfFieldDeg,
+    maxAbsEpShiftMm: 0,
+    maxAbsXpShiftMm: 0,
+  };
+}
+
 // ─── Entrance Pupil Aberration ────────────────────────────────────────────────
 
 /**
@@ -207,6 +229,7 @@ function computeStatePupilBaselines(
  * @returns field-ordered pupil positions and shifts in mm
  */
 export function computePupilAberrationProfile(request: AnalysisRequest): PupilAberrationProfile {
+  if (isFiniteOnlyFocus(request.preparedGeometry.lens)) return finiteFocusPupils(request).ep;
   const { focusT, zoomT, aberrationT } = request.preparedGeometry;
   const L = runtimeView(request.preparedGeometry.lens);
   const sampleCount = request.sampling.pupilAberrationSampleCount ?? PUPIL_ABERRATION_SAMPLE_COUNT;
@@ -266,6 +289,7 @@ export function computePupilAberrationProfile(request: AnalysisRequest): PupilAb
  * @returns field-ordered pupil positions and shifts in mm
  */
 export function computeExitPupilAberrationProfile(request: AnalysisRequest): ExitPupilAberrationProfile {
+  if (isFiniteOnlyFocus(request.preparedGeometry.lens)) return finiteFocusPupils(request).xp;
   const { focusT, zoomT, aberrationT } = request.preparedGeometry;
   const L = runtimeView(request.preparedGeometry.lens);
   const sampleCount = request.sampling.pupilAberrationSampleCount ?? PUPIL_ABERRATION_SAMPLE_COUNT;
@@ -363,6 +387,7 @@ export interface BothPupilAberrationProfiles {
  * @returns field-ordered pupil positions and shifts in mm
  */
 export function computeBothPupilAberrationProfiles(request: AnalysisRequest): BothPupilAberrationProfiles {
+  if (isFiniteOnlyFocus(request.preparedGeometry.lens)) return finiteFocusPupils(request);
   const { focusT, zoomT, aberrationT } = request.preparedGeometry;
   const L = runtimeView(request.preparedGeometry.lens);
   const sampleCount = request.sampling.pupilAberrationSampleCount ?? PUPIL_ABERRATION_SAMPLE_COUNT;
