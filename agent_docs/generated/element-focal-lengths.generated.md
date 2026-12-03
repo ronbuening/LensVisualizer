@@ -5,9 +5,9 @@ value in air at the reference line. Mirrors and flat plates are classified befor
 
 ## Summary
 
-- **1263** lenses scanned
-- **13745** total elements examined
-- **13588** refractive lens elements with authored focal length compared
+- **1270** lenses scanned
+- **13774** total elements examined
+- **13617** refractive lens elements with authored focal length compared
 - **25** mirrors and Mangin mirrors (not compared)
 - **50** plane-parallel plates and prisms (not compared)
 - **82** remaining elements with no authored focal length (not compared)
@@ -3041,6 +3041,7 @@ Sorted by absolute percentage difference, largest first.
 | [LEICA ELMARIT 90mm f/2.8](../../src/lens-data/leica/LeicaElmarit90mmf28.data.ts) | L4 | Biconcave Negative | -41.00 | -40.99 | +0.01 | +0.01% | — |
 | [FUJIFILM EBC FUJINON-W 35mm f/1.9](../../src/lens-data/fujifilm/FujifilmFujinonW35mmf19.data.ts) | L2 | Biconvex Positive | 28.93 | 28.93 | 0.00 | -0.01% | — |
 | [VOIGTLÄNDER ULTRON 50mm f/2](../../src/lens-data/voigtlander/VoigtlanderUltron50f2.data.ts) | L5 | Biconvex Positive | 18.75 | 18.75 | 0.00 | -0.01% | — |
+| [GOERZ 100mm f/9 (US 1,643,865 Design)](../../src/lens-data/goerz/GoerzUS1643865.data.ts) | L2 | Biconcave Negative | -33.33 | -33.33 | 0.00 | +0.01% | — |
 | [FUJIFILM FUJINON XF 16-55mm f/2.8 R LM WR](../../src/lens-data/fujifilm/FujifilmXF1655mmf28R.data.ts) | L23 | Biconvex Positive | 14.60 | 14.60 | 0.00 | +0.01% | — |
 | [OLYMPUS ZUIKO AUTO-FISHEYE 16mm f/3.5](../../src/lens-data/olympus/OlympusZuiko16mmf35.data.ts) | L7b | Biconvex Positive | 19.16 | 19.16 | 0.00 | -0.01% | — |
 | [NIKON AF-P DX NIKKOR 10-20mm f/4.5-5.6 G VR](../../src/lens-data/nikon/NikonAFPDX1020mmf4556G.data.ts) | L12g | Negative Meniscus | -36.86 | -36.86 | 0.00 | -0.01% | — |
@@ -3555,6 +3556,7 @@ Sorted by absolute percentage difference, largest first.
 | [CANON EF 17-40mm f/4 L USM](../../src/lens-data/canon/CanonEF1740mmf4LUSM.data.ts) | E1 | Negative Meniscus (1× Asph) | -38.77 | -38.77 | 0.00 | -0.01% | — |
 | [NIKON AF-P DX NIKKOR 10-20mm f/4.5-5.6 G VR](../../src/lens-data/nikon/NikonAFPDX1020mmf4556G.data.ts) | L25 | Negative Meniscus | -49.18 | -49.18 | 0.00 | -0.01% | — |
 | [KONICA HEXANON 38mm f/2.8 (Konica C35)](../../src/lens-data/konica/KonicaHexanon38mmf28.data.ts) | L4 | Biconvex Positive | 11.57 | 11.57 | 0.00 | +0.01% | — |
+| [COOKE 100mm f/2 (US 2,117,252 Design)](../../src/lens-data/cooke/CookeUS2117252.data.ts) | L3 | Negative Meniscus | -45.91 | -45.91 | 0.00 | -0.01% | — |
 | [MINOLTA AF APO TELE 200mm f/2.8](../../src/lens-data/minolta/MinoltaAF200mmf28.data.ts) | L4 | Negative Meniscus | -57.71 | -57.71 | 0.00 | +0.01% | — |
 | [NIKON AF-S VR MICRO-NIKKOR 105mm f/2.8 G IF-ED](../../src/lens-data/nikon/NikonAFS105f28G.data.ts) | L12 | Positive Meniscus | 54.86 | 54.86 | 0.00 | -0.01% | — |
 | [CARL ZEISS PRO-TESSAR 35mm f/3.2](../../src/lens-data/carl-zeiss-oberkochen/CarlZeissProTessar35mmf32.data.ts) | L5 | Negative Meniscus | -68.50 | -68.51 | -0.01 | -0.01% | — |
@@ -3788,6 +3790,7 @@ Sorted by absolute percentage difference, largest first.
 | [MINOLTA MD ZOOM 28-85mm f/3.5-4.5](../../src/lens-data/minolta/Minolta2885mmf3545MDZoom.data.ts) | E12 | Biconvex Positive | 65.75 | 65.75 | 0.00 | +0.01% | — |
 | [NIKON AF-P DX NIKKOR 18-55mm f/3.5-5.6 G VR](../../src/lens-data/nikon/NikonAFPDX1855mmf3556G.data.ts) | L43 | Negative Meniscus | -52.43 | -52.43 | 0.00 | +0.01% | — |
 | [FUJIFILM FUJINON XF 23mm f/2.8 R WR](../../src/lens-data/fujifilm/FujifilmXF23mmf28RWR.data.ts) | L11 | Biconcave Negative (2x Asph) | -25.12 | -25.12 | 0.00 | -0.01% | — |
+| [COOKE 100mm f/2 (US 2,117,252 Design)](../../src/lens-data/cooke/CookeUS2117252.data.ts) | L4 | Biconcave Negative | -28.84 | -28.84 | 0.00 | +0.01% | — |
 | [CANON EF 24-70mm f/2.8 L USM](../../src/lens-data/canon/CanonEF2470mmf28L.data.ts) | L24 | Positive Meniscus | 65.70 | 65.70 | 0.00 | +0.01% | — |
 | [LEICA SUMMILUX-C 100mm T1.4](../../src/lens-data/leica/LeicaSummiluxC100mmT14.data.ts) | L6 | Positive Meniscus | 51.80 | 51.80 | 0.00 | +0.01% | — |
 | [RICOH GR LENS 18.3mm f/2.8 (Ricoh GR / GR II)](../../src/lens-data/ricoh/RicohGR218mmf28.data.ts) | L5 | Biconvex Positive | 6.70 | 6.70 | 0.00 | +0.01% | — |
@@ -3963,6 +3966,7 @@ Sorted by absolute percentage difference, largest first.
 | [SONGRAW AF 50mm f/1.2 MOONLIT](../../src/lens-data/songraw/SongRawAF50mmf12Moonlit.data.ts) | L14 | Negative Meniscus | -36.53 | -36.53 | 0.00 | +0.01% | — |
 | [MINOLTA AF 28-75mm f/2.8 (D)](../../src/lens-data/minolta/MinoltaAF2875mmf28D.data.ts) | L44R | Hybrid Aspherical Resin Layer | 401.50 | 401.52 | +0.02 | +0.01% | — |
 | [MINOLTA AF 70-200mm f/2.8 APO G (D) SSM](../../src/lens-data/minolta/MinoltaAF70200mmf28APO.data.ts) | L9 | Positive Meniscus | 72.04 | 72.04 | 0.00 | -0.01% | — |
+| [CARL ZEISS JENA 100mm f/1.2 (US 2,141,733 Design)](../../src/lens-data/carl-zeiss-jena/CarlZeissJenaUS2141733.data.ts) | L4 | Biconcave Negative | -37.68 | -37.68 | 0.00 | -0.01% | — |
 | [SAMYANG AF 85mm f/1.4 EF / F](../../src/lens-data/samyang/SamyangAF85mmf14EF.data.ts) | L82 | Biconvex Positive | 74.58 | 74.58 | 0.00 | -0.01% | — |
 | [NIKON NIKKOR Z 70-200mm f/2.8 VR S](../../src/lens-data/nikon/NikonNikkorZ70200f28.data.ts) | L52 | Biconvex Positive | 80.90 | 80.90 | 0.00 | -0.01% | — |
 | [CARL ZEISS DISTAGON T* 35mm f/2 (Zeiss ZX1)](../../src/lens-data/carl-zeiss-oberkochen/ZeissZX1Distagon35mmf2.data.ts) | L6 | Biconvex Positive | 52.83 | 52.83 | 0.00 | +0.01% | — |
@@ -4008,6 +4012,7 @@ Sorted by absolute percentage difference, largest first.
 | [SONY 70-400mm f/4-5.6 G SSM II](../../src/lens-data/sony/SonySAL70400mmf456G.data.ts) | L21 | Negative Meniscus | -75.38 | -75.38 | 0.00 | -0.01% | — |
 | [RODENSTOCK GRANDAGON-N 75mm f/6.8](../../src/lens-data/rodenstock/RodenstockGrandagonN75mmf68.data.ts) | L3 | Positive Meniscus | 17.50 | 17.50 | 0.00 | +0.01% | — |
 | [CANON TS-E 135mm f/4 L MACRO](../../src/lens-data/canon/CanonTSE135mmf4L.data.ts) | G7 | Biconvex Positive | 61.85 | 61.85 | 0.00 | -0.01% | — |
+| [COOKE 100mm f/2 (US 2,117,252 Design)](../../src/lens-data/cooke/CookeUS2117252.data.ts) | L2 | Positive Meniscus | 76.56 | 76.56 | 0.00 | -0.01% | — |
 | [VOIGTLÄNDER ULTRON Vintage Line 28mm f/2 Aspherical](../../src/lens-data/voigtlander/VoigtlanderUltron28f2.data.ts) | L1 | Negative Meniscus | -57.14 | -57.14 | 0.00 | -0.01% | — |
 | [FUJIFILM EBC FUJINON SW 65mm f/5.6 (Fujica GSW690 Professional)](../../src/lens-data/fujifilm/FujifilmFujinonSW65mmf56.data.ts) | L6 | Negative Meniscus | -70.29 | -70.29 | 0.00 | -0.01% | — |
 | [NIKON AF-S NIKKOR 24-120mm f/4 G ED VR](../../src/lens-data/nikon/NikonAFS24120mmf4G.data.ts) | L51 | Biconvex Positive (1× Asph) | 32.93 | 32.93 | 0.00 | +0.01% | — |
@@ -4108,6 +4113,7 @@ Sorted by absolute percentage difference, largest first.
 | [SONY 70-400mm f/4-5.6 G SSM II](../../src/lens-data/sony/SonySAL70400mmf456G.data.ts) | L61 | Negative Meniscus | -93.31 | -93.31 | 0.00 | +0.01% | — |
 | [RODENSTOCK GRANDAGON-N 65mm f/4.5](../../src/lens-data/rodenstock/RodenstockGrandagonN65mmf45.data.ts) | L2 | Negative Meniscus | -84.58 | -84.58 | 0.00 | +0.01% | — |
 | [ENNA MÜNCHEN LITHAGON 24mm f/4](../../src/lens-data/enna-munchen/EnnaMunchenLithagon24mmf4.data.ts) | L5 | Positive Meniscus | 47.02 | 47.02 | 0.00 | -0.01% | — |
+| [BIELICKE 100mm f/2 (US 1,540,752 Design)](../../src/lens-data/unattributed/BielickeUS1540752.data.ts) | I | Biconvex Positive | 88.75 | 88.75 | 0.00 | +0.01% | — |
 | [COOKE SERIES VIII TELEPHOTO 12 in f/6 (GB 198,958 Design)](../../src/lens-data/cooke/CookeSeriesVIIITelephotoGB198958.data.ts) | L4 | Plano-Convex Positive | 88.45 | 88.45 | 0.00 | -0.01% | — |
 | [CANON RF-S 14-30mm f/4-6.3 IS STM PZ](../../src/lens-data/canon/CanonRFS1430mmF463ISSTMPZ.data.ts) | G13 | Biconvex Positive | 60.04 | 60.04 | 0.00 | +0.01% | — |
 | [FUJIFILM FUJINON GF 20-35mm f/4 R WR](../../src/lens-data/fujifilm/FujifilmGF2035mmf4.data.ts) | L11 | Negative Meniscus | -45.76 | -45.76 | 0.00 | -0.01% | — |
@@ -4300,6 +4306,7 @@ Sorted by absolute percentage difference, largest first.
 | [SAMYANG AF 85mm f/1.4 FE](../../src/lens-data/samyang/SamyangAF85mmf14.data.ts) | L11 | Negative Meniscus | -91.09 | -91.09 | 0.00 | 0.00% | — |
 | [NIKON AF-S NIKKOR 20mm f/1.8 G ED](../../src/lens-data/nikon/NikonNikkorAFS20mmf18G.data.ts) | L13 | Biconcave Negative | -66.21 | -66.21 | 0.00 | 0.00% | — |
 | [CANON EF 70-200mm f/2.8 L IS II USM](../../src/lens-data/canon/CanonEF70200mmf28LII.data.ts) | L4 | Negative Meniscus | -384.00 | -383.98 | +0.02 | 0.00% | — |
+| [KODAK 100mm f/8 (US 1,658,365 Design)](../../src/lens-data/kodak/KodakUS1658365.data.ts) | L2 | Biconcave Negative | -29.33 | -29.33 | 0.00 | 0.00% | — |
 | [NIKON AF-S DX NIKKOR 55-200mm f/4-5.6 G ED VR II](../../src/lens-data/nikon/NikonAFSDX55200mmf456G.data.ts) | L31 | Biconvex Positive | 50.10 | 50.10 | 0.00 | 0.00% | — |
 | [MINOLTA AF 24-105mm f/3.5-4.5 (D)](../../src/lens-data/minolta/MinoltaAF24105mmf3545D.data.ts) | L8 | Biconvex Positive | 34.15 | 34.15 | 0.00 | 0.00% | — |
 | [OLYMPUS ZUIKO AUTO-ZOOM 85-250mm f/5](../../src/lens-data/olympus/OlympusZuikoAutoZoom85250mmf5.data.ts) | L10 | Biconvex Positive | 75.10 | 75.10 | 0.00 | 0.00% | — |
@@ -4314,6 +4321,7 @@ Sorted by absolute percentage difference, largest first.
 | [NIKON AI NIKKOR 35mm f/1.4 S](../../src/lens-data/nikon/NikonAINikkor35mmf14S.data.ts) | L5a | Positive Meniscus | 63.45 | 63.45 | 0.00 | 0.00% | — |
 | [PENTAX SMC 67 MACRO 100mm f/4](../../src/lens-data/pentax/PentaxSMC67100mmf4.data.ts) | LM2 | Positive Meniscus | 70.27 | 70.27 | 0.00 | 0.00% | — |
 | [VOIGTLÄNDER APO-LANTHAR 180mm f/4 SL Close Focus](../../src/lens-data/voigtlander/VoigtlanderApoLanthar180mmf4.data.ts) | L42 | Positive Meniscus | 103.55 | 103.55 | 0.00 | 0.00% | — |
+| [KODAK 100mm f/8 (US 1,658,365 Design)](../../src/lens-data/kodak/KodakUS1658365.data.ts) | L3 | Positive Meniscus | 76.31 | 76.31 | 0.00 | 0.00% | — |
 | [NIKON AF NIKKOR 28mm f/2.8 D](../../src/lens-data/nikon/NikonAFNikkor28mmf28D.data.ts) | L6 | Biconvex Positive | 42.82 | 42.82 | 0.00 | 0.00% | — |
 | [CANON EF-M 15-45mm f/3.5-6.3 IS STM](../../src/lens-data/canon/CanonEFM1545mmf3563ISSTM.data.ts) | E5 | Biconvex Positive | 16.59 | 16.59 | 0.00 | 0.00% | — |
 | [SONY FE 24-70mm f/2.8 GM II](../../src/lens-data/sony/SonyFE2470mmf28GMII.data.ts) | L13 | Positive Meniscus | 134.50 | 134.49 | -0.01 | 0.00% | — |
@@ -4556,7 +4564,6 @@ Sorted by absolute percentage difference, largest first.
 | [LEITZ NOCTILUX 50mm f/1.2](../../src/lens-data/leica/LeitzNoctilux50mmf12.data.ts) | L1 | Positive Meniscus | 95.77 | 95.77 | 0.00 | 0.00% | — |
 | [SIGMA 15mm f/1.4 DG DN DIAGONAL FISHEYE \| Art](../../src/lens-data/sigma/Sigma15mmf14DGDNDiagonalFisheyeArt.data.ts) | L7 | Biconcave Negative | -99.20 | -99.20 | 0.00 | 0.00% | — |
 | [7ARTISANS AF 135mm f/1.8 MAX](../../src/lens-data/7artisans/SevenArtisansAF135f18MAX.data.ts) | 1005 | Biconvex Positive | 65.90 | 65.90 | 0.00 | 0.00% | — |
-| [NIKON ULTRA-MICRO-NIKKOR 29.5mm f/1.2](../../src/lens-data/nikon/NikonUltraMicroNikkor295mmf12.data.ts) | L5 | Biconvex Positive | 200.72 | 200.71 | -0.01 | 0.00% | — |
 | [MINOLTA MD ZOOM 24-50mm f/4](../../src/lens-data/minolta/Minolta2450mmf4MDZoom.data.ts) | L5 | Biconcave Negative | -58.93 | -58.93 | 0.00 | 0.00% | — |
 | [SONY ZEISS VARIO-SONNAR T* 8.8-73.3mm f/2.8 (Sony Cyber-shot DSC-RX10 / DSC-RX10 II)](../../src/lens-data/sony/ZeissVarioSonnarT88733mmf28SonyDSCRX10M12.data.ts) | L3 | Positive Meniscus | 123.56 | 123.56 | 0.00 | 0.00% | — |
 | [COOKE 100mm f/4.5 (US 1,361,207 Example II Design)](../../src/lens-data/cooke/CookeUS1361207ExampleII.data.ts) | III | Biconcave Negative | -58.08 | -58.08 | 0.00 | 0.00% | — |
@@ -4863,6 +4870,7 @@ Sorted by absolute percentage difference, largest first.
 | [NIKON AF-S DX NIKKOR 18-105mm f/3.5-5.6 G ED VR](../../src/lens-data/nikon/NikonAFSDX18105f3556GEDVR.data.ts) | L21 | Negative Meniscus | -19.61 | -19.61 | 0.00 | 0.00% | — |
 | [SIGMA 19mm f/2.8 (Sigma DP1 Merrill)](../../src/lens-data/sigma/SigmaDP1Merrill.data.ts) | G8 | Negative Meniscus | -41.20 | -41.20 | 0.00 | 0.00% | — |
 | [PENTAX SMC A 645 45mm f/2.8](../../src/lens-data/pentax/Pentax645A45mmf28.data.ts) | L3 | Negative Meniscus | -66.00 | -66.00 | 0.00 | 0.00% | — |
+| [CARL ZEISS JENA 100mm f/1.2 (US 2,141,733 Design)](../../src/lens-data/carl-zeiss-jena/CarlZeissJenaUS2141733.data.ts) | L1 | Positive Meniscus | 170.44 | 170.44 | 0.00 | 0.00% | — |
 | [CANON NEW FD 150-600mm f/5.6 L](../../src/lens-data/canon/CanonFD150600mmf56L.data.ts) | L8 | Biconcave Negative | -86.76 | -86.76 | 0.00 | 0.00% | — |
 | [NIKON REFLEX-NIKKOR·C 500mm f/8](../../src/lens-data/nikon/NikonReflexNikkorC500mmf8.data.ts) | L4 | Negative Meniscus | -947.00 | -947.02 | -0.02 | 0.00% | — |
 | [SONY 70-400mm f/4-5.6 G SSM II](../../src/lens-data/sony/SonySAL70400mmf456G.data.ts) | L23 | Positive Meniscus | 89.14 | 89.14 | 0.00 | 0.00% | — |
@@ -4925,8 +4933,10 @@ Sorted by absolute percentage difference, largest first.
 | [MEIKE AF 85mm f/1.8 FF STM](../../src/lens-data/meike/Meike85mmf18.data.ts) | L6 | Biconcave Negative | -43.50 | -43.50 | 0.00 | 0.00% | — |
 | [KMZ ZENITAR 50mm f/1.2 S](../../src/lens-data/kmz/KMZZenitar50mmf12S.data.ts) | L3 | Negative Meniscus | -37.11 | -37.11 | 0.00 | 0.00% | — |
 | [OLYMPUS ZUIKO AUTO-ZOOM 75-150mm f/4](../../src/lens-data/olympus/OlympusZuikoAutoZoom75150mmf4.data.ts) | L10 | Positive Meniscus | 66.73 | 66.73 | 0.00 | 0.00% | — |
+| [BIELICKE 100mm f/2 (US 1,540,752 Design)](../../src/lens-data/unattributed/BielickeUS1540752.data.ts) | IV | Biconvex Positive | 159.91 | 159.91 | 0.00 | 0.00% | — |
 | [RODENSTOCK SIRONAR-N 100mm f/5.6](../../src/lens-data/rodenstock/RodenstockSironarN100mmf56.data.ts) | L5 | Plano-Concave Negative | -28.13 | -28.13 | 0.00 | 0.00% | — |
 | [ZEISS OTUS ML 50mm f/1.4](../../src/lens-data/carl-zeiss-oberkochen/ZeissOtusML50mmf14.data.ts) | L4 | Biconvex Positive | 168.95 | 168.95 | 0.00 | 0.00% | — |
+| [HASSELKUS & RICHMOND 195mm f/5.6 (US 2,116,264 Design)](../../src/lens-data/unattributed/HasselkusRichmondUS2116264.data.ts) | I | Positive Meniscus | 134.39 | 134.39 | 0.00 | 0.00% | — |
 | [SONGRAW AF 85mm f/1.2 MS](../../src/lens-data/songraw/SongRawAF85mmf12MS.data.ts) | L3 | Positive Meniscus | 171.59 | 171.59 | 0.00 | 0.00% | — |
 | [FUJIFILM FUJINON XF 50-140mm f/2.8 R LM OIS WR](../../src/lens-data/fujifilm/FujifilmXF50140mmf28R.data.ts) | L23 | Biconcave Negative (ED) | -38.40 | -38.40 | 0.00 | 0.00% | — |
 | [PANASONIC LUMIX S PRO 50mm f/1.4](../../src/lens-data/panasonic/PanasonicSPro50mmf14.data.ts) | L6 | Biconvex Positive | 61.40 | 61.40 | 0.00 | 0.00% | — |
@@ -5013,6 +5023,7 @@ Sorted by absolute percentage difference, largest first.
 | [PENTAX HD D FA 21mm f/2.4 ED Limited DC WR](../../src/lens-data/pentax/PentaxHDDFA21mmf24Limited.data.ts) | L4A | Biconvex Positive | 34.24 | 34.24 | 0.00 | 0.00% | — |
 | [PENTAX SMC PENTAX 24mm f/2.8](../../src/lens-data/pentax/PentaxSMCK24mmf28.data.ts) | L7 | Biconcave Negative | -21.18 | -21.18 | 0.00 | 0.00% | — |
 | [PENTAX DA* 300mm f/4 ED [IF] SDM](../../src/lens-data/pentax/PentaxDAStar300mmF4EDIFSDM.data.ts) | L13 | Biconcave Negative | -223.37 | -223.37 | 0.00 | 0.00% | — |
+| [KODAK 100mm f/2.5 (US 1,620,339 Design)](../../src/lens-data/kodak/KodakUS1620339.data.ts) | L3 | Positive Meniscus | 93.98 | 93.98 | 0.00 | 0.00% | — |
 | [NIKON AF NIKKOR 28mm f/1.4 D](../../src/lens-data/nikon/NikonAF28f14D.data.ts) | L3 | Negative Meniscus | -65.08 | -65.08 | 0.00 | 0.00% | — |
 | [NIKON NIKKOR-SW 90mm f/4.5](../../src/lens-data/nikon/NikonNikkorSW90mmf45.data.ts) | L2C | Positive Meniscus | 80.04 | 80.04 | 0.00 | 0.00% | — |
 | [CANON RF 20mm f/1.4 L VCM](../../src/lens-data/canon/CanonRF20mmf14LVCM.data.ts) | G13 | Biconvex Positive | 38.67 | 38.67 | 0.00 | 0.00% | — |
@@ -5041,6 +5052,7 @@ Sorted by absolute percentage difference, largest first.
 | [ENNA MÜNCHEN ULTRA-LITHAGON 28mm f/3.5](../../src/lens-data/enna-munchen/EnnaMunchenUltraLithagon28mmf35.data.ts) | L6 | Plano-Convex | 23.75 | 23.75 | 0.00 | 0.00% | — |
 | [KMZ ZENITAR 35mm f/1](../../src/lens-data/kmz/KMZZenitar35mmf1.data.ts) | L4 | Biconvex Positive | 54.41 | 54.41 | 0.00 | 0.00% | — |
 | [SONY FE 85mm f/1.4 GM](../../src/lens-data/sony/SonyFE85mmF14GM.data.ts) | L5 | Biconcave Negative | -31.00 | -31.00 | 0.00 | 0.00% | — |
+| [COOKE 100mm f/2 (US 2,117,252 Design)](../../src/lens-data/cooke/CookeUS2117252.data.ts) | L5 | Biconvex Positive | 35.46 | 35.46 | 0.00 | 0.00% | — |
 | [NIKON AF-P DX NIKKOR 10-20mm f/4.5-5.6 G VR](../../src/lens-data/nikon/NikonAFPDX1020mmf4556G.data.ts) | L13 | Biconcave Negative | -56.71 | -56.71 | 0.00 | 0.00% | — |
 | [OLYMPUS G.ZUIKO AUTO-W 21mm f/3.5](../../src/lens-data/olympus/OlympusGZuikoAutoW21mmf35.data.ts) | L5 | Biconcave Negative | -21.07 | -21.07 | 0.00 | 0.00% | — |
 | [CANON R 58mm f/1.2](../../src/lens-data/canon/CanonR58mmf12.data.ts) | L3 | Biconcave Negative | -22.20 | -22.20 | 0.00 | 0.00% | — |
@@ -5170,6 +5182,7 @@ Sorted by absolute percentage difference, largest first.
 | [LEICA SUPER-VARIO-ELMAR-TL 11-23mm f/3.5-4.5 ASPH.](../../src/lens-data/leica/LeicaSuperVarioElmarTL1123mmf3545Asph.data.ts) | L6 | Negative Meniscus | -26.89 | -26.89 | 0.00 | 0.00% | — |
 | [SCHNEIDER-KREUZNACH SUPER-ANGULON 90mm f/8](../../src/lens-data/schneider-kreuznach/SchneiderSuperAngulon90mmf8.data.ts) | L3 | Positive Meniscus | 22.82 | 22.82 | 0.00 | 0.00% | — |
 | [NIKON 1 NIKKOR VR 10-100mm f/4-5.6](../../src/lens-data/nikon/Nikon1Nikkor10100mmf4VR.data.ts) | L403 | Positive Meniscus | 21.66 | 21.66 | 0.00 | 0.00% | — |
+| [BIELICKE 100mm f/2 (US 1,540,752 Design)](../../src/lens-data/unattributed/BielickeUS1540752.data.ts) | II | Biconcave Negative | -48.05 | -48.05 | 0.00 | 0.00% | — |
 | [NIKON R-UW AF ZOOM-NIKKOR 20-35mm f/2.8](../../src/lens-data/nikon/NikonRUWAFZoomNikkor2035mmf28.data.ts) | L2 | Negative Meniscus | -60.70 | -60.70 | 0.00 | 0.00% | — |
 | [FUJIFILM FUJINON XF 16-55mm f/2.8 R LM WR](../../src/lens-data/fujifilm/FujifilmXF1655mmf28R.data.ts) | L24 | Negative Meniscus | -48.60 | -48.60 | 0.00 | 0.00% | — |
 | [OLYMPUS ZUIKO AUTO-ZOOM 75-150mm f/4](../../src/lens-data/olympus/OlympusZuikoAutoZoom75150mmf4.data.ts) | L4 | Biconcave Negative | -122.22 | -122.22 | 0.00 | 0.00% | — |
@@ -5192,6 +5205,7 @@ Sorted by absolute percentage difference, largest first.
 | [CANON 12.5-62.5mm f/2-3.9 (Canon PowerShot G1 X Mark II)](../../src/lens-data/canon/CanonPowerShotG1XII125625mmf239.data.ts) | L5 | Biconvex Positive | 31.26 | 31.26 | 0.00 | 0.00% | — |
 | [NIKON R-UW AF MICRO-NIKKOR 50mm f/2.8](../../src/lens-data/nikon/NikonRUWMicroNikkor50mmf28.data.ts) | L33 | Positive Meniscus | 115.63 | 115.63 | 0.00 | 0.00% | — |
 | [NIKON AF-S DX NIKKOR 18-105mm f/3.5-5.6 G ED VR](../../src/lens-data/nikon/NikonAFSDX18105f3556GEDVR.data.ts) | L32 | Biconvex Positive | 25.11 | 25.11 | 0.00 | 0.00% | — |
+| [HASSELKUS & RICHMOND 195mm f/5.6 (US 2,116,264 Design)](../../src/lens-data/unattributed/HasselkusRichmondUS2116264.data.ts) | IV | Positive Meniscus | 282.87 | 282.87 | 0.00 | 0.00% | — |
 | [CANON RF 70-200mm f/2.8 L IS USM](../../src/lens-data/canon/CanonRF70200f28.data.ts) | L2 | Negative Meniscus | -163.33 | -163.33 | 0.00 | 0.00% | — |
 | [NIKON SERIES E 135mm f/2.8](../../src/lens-data/nikon/NikonSeriesE135mmf28.data.ts) | L1 | Positive Meniscus | 103.96 | 103.96 | 0.00 | 0.00% | — |
 | [CANON RF 100mm f/2.8 L MACRO IS USM](../../src/lens-data/canon/CanonRF100f28.data.ts) | L4 | Biconvex Positive | 72.24 | 72.24 | 0.00 | 0.00% | — |
@@ -5242,6 +5256,8 @@ Sorted by absolute percentage difference, largest first.
 | [OLYMPUS ZUIKO AUTO-ZOOM 75-150mm f/4](../../src/lens-data/olympus/OlympusZuikoAutoZoom75150mmf4.data.ts) | L2 | Negative Meniscus | -149.54 | -149.54 | 0.00 | 0.00% | — |
 | [NIKON ULTRA-MICRO-NIKKOR 29.5mm f/1.2](../../src/lens-data/nikon/NikonUltraMicroNikkor295mmf12.data.ts) | L1 | Negative Meniscus | -275.43 | -275.43 | 0.00 | 0.00% | — |
 | [FUJIFILM FUJINON XF 18-120mm f/4 LM PZ WR](../../src/lens-data/fujifilm/FujifilmFujinonXf18120mmf40LMPZWR.data.ts) | L52 | Negative Meniscus | -33.54 | -33.54 | 0.00 | 0.00% | — |
+| [HASSELKUS & RICHMOND 195mm f/5.6 (US 2,116,264 Design)](../../src/lens-data/unattributed/HasselkusRichmondUS2116264.data.ts) | II | Negative Meniscus | -193.93 | -193.93 | 0.00 | 0.00% | — |
+| [HASSELKUS & RICHMOND 195mm f/5.6 (US 2,116,264 Design)](../../src/lens-data/unattributed/HasselkusRichmondUS2116264.data.ts) | III | Negative Meniscus | -193.93 | -193.93 | 0.00 | 0.00% | — |
 | [NIKON AI ZOOM-NIKKOR 25-50mm f/4](../../src/lens-data/nikon/NikonAIZoomNikkor2550mmf4.data.ts) | L8 | Negative Meniscus | -20.88 | -20.88 | 0.00 | 0.00% | — |
 | [CARL ZEISS JENA FLEKTOGON 20mm f/4](../../src/lens-data/carl-zeiss-jena/ZeissFlektogon20mmf4.data.ts) | L5 | Plano-Convex Positive | 30.95 | 30.95 | 0.00 | 0.00% | — |
 | [COOKE 108mm f/1.5 (US 1,797,202 Design)](../../src/lens-data/cooke/CookeUS1797202.data.ts) | L6 | Positive Meniscus | 166.41 | 166.41 | 0.00 | 0.00% | — |
@@ -5259,6 +5275,7 @@ Sorted by absolute percentage difference, largest first.
 | [NIKON AI NIKKOR 35mm f/1.4 S](../../src/lens-data/nikon/NikonAINikkor35mmf14S.data.ts) | L2 | Negative Meniscus | -102.43 | -102.43 | 0.00 | 0.00% | — |
 | [FUJIFILM FUJINON GF 23mm f/4 R LM WR](../../src/lens-data/fujifilm/FujifilmGF23mmf4.data.ts) | L23 | Negative Meniscus | -86.67 | -86.67 | 0.00 | 0.00% | — |
 | [NIKON NIKKOR Z 35mm f/1.8 S](../../src/lens-data/nikon/NikonZ35f18S.data.ts) | L23 | Pos. Meniscus (2× Asph) | 130.98 | 130.98 | 0.00 | 0.00% | — |
+| [CARL ZEISS JENA 100mm f/1.2 (US 2,141,733 Design)](../../src/lens-data/carl-zeiss-jena/CarlZeissJenaUS2141733.data.ts) | L2 | Positive Meniscus | 131.66 | 131.66 | 0.00 | 0.00% | — |
 | [MINOLTA AF 24-105mm f/3.5-4.5 (D)](../../src/lens-data/minolta/MinoltaAF24105mmf3545D.data.ts) | L1 | Negative Meniscus | -196.77 | -196.77 | 0.00 | 0.00% | — |
 | [SONY FE 85mm f/1.4 GM](../../src/lens-data/sony/SonyFE85mmF14GM.data.ts) | L11 | Negative Meniscus | -112.37 | -112.37 | 0.00 | 0.00% | — |
 | [FUJIFILM FUJINON XF 23mm f/1.4 R LM WR](../../src/lens-data/fujifilm/FujifilmXF23mmf14RLMWR.data.ts) | L21 | Biconvex Positive | 25.84 | 25.84 | 0.00 | 0.00% | — |
@@ -5273,6 +5290,7 @@ Sorted by absolute percentage difference, largest first.
 | [FUJIFILM FUJINON GF 30mm f/5.6 T/S](../../src/lens-data/fujifilm/FujifilmGF30mmf56TS.data.ts) | L24 | Biconvex Positive (Super ED) | 22.29 | 22.29 | 0.00 | 0.00% | — |
 | [CANON RF 135mm f/1.8 L IS USM](../../src/lens-data/canon/CanonRF135f18.data.ts) | L9 | Biconvex Positive | 45.00 | 45.00 | 0.00 | 0.00% | — |
 | [NIKON NIKKOR-S AUTO 50mm f/1.4](../../src/lens-data/nikon/NikonNikkorSAuto50mmf14.data.ts) | L1 | Positive Meniscus | 80.60 | 80.60 | 0.00 | 0.00% | — |
+| [KODAK 100mm f/8 (US 1,658,365 Design)](../../src/lens-data/kodak/KodakUS1658365.data.ts) | L1 | Biconvex Positive | 35.04 | 35.04 | 0.00 | 0.00% | — |
 | [SCHNEIDER-KREUZNACH XENAR 200mm f/3.5 (US 2,084,714 Design)](../../src/lens-data/schneider-kreuznach/SchneiderXenarUS2084714.data.ts) | L4 | Biconvex Positive | 54.87 | 54.87 | 0.00 | 0.00% | — |
 | [LAOWA 58mm f/2.8 2× Ultra Macro APO](../../src/lens-data/laowa/Laowa58mmf28MacroAPO.data.ts) | L2 | Biconvex Positive | 310.60 | 310.60 | 0.00 | 0.00% | — |
 | [CANON RF 70-200mm f/2.8 L IS USM](../../src/lens-data/canon/CanonRF70200f28.data.ts) | L1 | Positive Meniscus | 240.60 | 240.60 | 0.00 | 0.00% | — |
@@ -5293,6 +5311,7 @@ Sorted by absolute percentage difference, largest first.
 | [SIGMA 20mm f/1.4 DG HSM \| Art](../../src/lens-data/sigma/Sigma20mmf14DGHSMArt.data.ts) | E13 | Biconvex Positive | 39.50 | 39.50 | 0.00 | 0.00% | — |
 | [CARL ZEISS JENA BIOGON 35mm f/2.8 (pre-war)](../../src/lens-data/carl-zeiss-jena/ZeissBiogon35mmf28Prewar.data.ts) | L5 | Negative Meniscus | -34.12 | -34.12 | 0.00 | 0.00% | — |
 | [TAMRON 45.3mm f/2.8 MACRO (US 7,286,303 Design)](../../src/lens-data/tamron/TamronMacro45mmf28US7286303.data.ts) | L2 | Positive Meniscus | 88.51 | 88.51 | 0.00 | 0.00% | — |
+| [BIELICKE 100mm f/2 (US 1,540,752 Design)](../../src/lens-data/unattributed/BielickeUS1540752.data.ts) | III | Positive Meniscus | 89.64 | 89.64 | 0.00 | 0.00% | — |
 | [YONGNUO YN 40mm f/2.8N](../../src/lens-data/yongnuo/YongnuoYN40mmf28N.data.ts) | 10 | Biconvex Positive | 33.05 | 33.05 | 0.00 | 0.00% | — |
 | [SAMSUNG 60mm f/2.8 Macro ED OIS SSA](../../src/lens-data/samsung/SamsungNX60mmf28MacroEDOISSSA.data.ts) | L12 | Biconcave Negative | -73.82 | -73.82 | 0.00 | 0.00% | — |
 | [NIKON REFLEX-NIKKOR 1000mm f/11](../../src/lens-data/nikon/NikonReflexNikkor1000mmf11.data.ts) | L1 | Plano-Convex Positive | 1316.00 | 1316.02 | +0.02 | 0.00% | — |
@@ -5463,6 +5482,7 @@ Sorted by absolute percentage difference, largest first.
 | [SIGMA APO MACRO 150mm f/2.8 EX DG OS HSM](../../src/lens-data/sigma/SigmaAPOMacro150mmf28OSHSM.data.ts) | L11 | Biconvex Positive | 153.29 | 153.29 | 0.00 | 0.00% | — |
 | [LEICA ELMARIT-R 35mm f/2.8](../../src/lens-data/leica/LeicaElmaritR35mmf28.data.ts) | L5 | Biconcave Negative | -18.04 | -18.04 | 0.00 | 0.00% | — |
 | [NIKON 1 NIKKOR VR 10-100mm f/4-5.6](../../src/lens-data/nikon/Nikon1Nikkor10100mmf4VR.data.ts) | L406 | Biconvex Positive | 22.31 | 22.31 | 0.00 | 0.00% | — |
+| [CARL ZEISS JENA 100mm f/1.2 (US 2,141,733 Design)](../../src/lens-data/carl-zeiss-jena/CarlZeissJenaUS2141733.data.ts) | L6 | Plano-Convex Positive | 74.37 | 74.37 | 0.00 | 0.00% | — |
 | [NIKON NIKKOR Z DX 18-140mm f/3.5-6.3 VR](../../src/lens-data/nikon/NikonZDX18140mmf3563VR.data.ts) | L35r | Neg. Meniscus (1× Asph) | -1580.60 | -1580.58 | +0.02 | 0.00% | — |
 | [FUJIFILM FUJINON GF 23mm f/4 R LM WR](../../src/lens-data/fujifilm/FujifilmGF23mmf4.data.ts) | L31 | Pos. Meniscus (2× Asph) | 73.35 | 73.35 | 0.00 | 0.00% | — |
 | [LEITZ NOCTILUX 50mm f/1.2](../../src/lens-data/leica/LeitzNoctilux50mmf12.data.ts) | L2 | Positive Meniscus | 41.13 | 41.13 | 0.00 | 0.00% | — |
@@ -5689,6 +5709,7 @@ Sorted by absolute percentage difference, largest first.
 | [LAOWA 200mm f/2 AF FF](../../src/lens-data/laowa/Laowa200mmf2AFFF.data.ts) | L9 | Negative Meniscus | -247.91 | -247.91 | 0.00 | 0.00% | — |
 | [OLYMPUS M.ZUIKO DIGITAL ED 12-200mm f/3.5-6.3](../../src/lens-data/olympus/OlympusMZuikoED12200mmf3563.data.ts) | L12 | Positive Meniscus | 61.28 | 61.28 | 0.00 | 0.00% | — |
 | [LEICA ELMARIT-R 35mm f/2.8](../../src/lens-data/leica/LeicaElmaritR35mmf28.data.ts) | L1 | Negative Meniscus | -54.91 | -54.91 | 0.00 | 0.00% | — |
+| [KODAK 100mm f/2.5 (US 1,620,339 Design)](../../src/lens-data/kodak/KodakUS1620339.data.ts) | L2 | Negative Meniscus | -127.07 | -127.07 | 0.00 | 0.00% | — |
 | [PENTAX SMC A* 135mm f/1.8](../../src/lens-data/pentax/PentaxA135mmf18.data.ts) | L4 | Negative Meniscus | -48.52 | -48.52 | 0.00 | 0.00% | — |
 | [PANASONIC LUMIX S 70-300mm f/4.5-5.6 MACRO O.I.S.](../../src/lens-data/panasonic/PanasonicLumixS70300mmf4556MacroOIS.data.ts) | L14 | Biconvex Positive | 35.55 | 35.55 | 0.00 | 0.00% | — |
 | [PENTAX DA 35mm f/2.8 Macro Limited](../../src/lens-data/pentax/PentaxDA35mmf28MacroLimited.data.ts) | L9 | Biconvex Positive | 56.38 | 56.38 | 0.00 | 0.00% | — |
@@ -5709,6 +5730,7 @@ Sorted by absolute percentage difference, largest first.
 | [SONY FE 90mm f/2.8 Macro G OSS](../../src/lens-data/sony/SonyFE90mmf28.data.ts) | G2 | Biconvex Positive | 134.10 | 134.10 | 0.00 | 0.00% | — |
 | [PENTAX DA 35mm f/2.8 Macro Limited](../../src/lens-data/pentax/PentaxDA35mmf28MacroLimited.data.ts) | L8 | Negative Meniscus | -43.49 | -43.49 | 0.00 | 0.00% | — |
 | [SIGMA 17-40mm f/1.8 DC \| Art](../../src/lens-data/sigma/Sigma1740mmf18DCA.data.ts) | L10 | Positive Meniscus | 61.71 | 61.71 | 0.00 | 0.00% | — |
+| [COOKE 100mm f/2 (US 2,117,252 Design)](../../src/lens-data/cooke/CookeUS2117252.data.ts) | L6 | Biconvex Positive | 106.67 | 106.67 | 0.00 | 0.00% | — |
 | [FUJIFILM FUJINON XF 16-55mm f/2.8 R LM WR II](../../src/lens-data/fujifilm/FujifilmXF16555mmf28RLMWRII.data.ts) | L41 | Biconvex Positive | 65.19 | 65.18 | 0.00 | 0.00% | — |
 | [LEICA SUMMILUX-C 40mm T1.4](../../src/lens-data/leica/LeicaSummiluxC40mmT14.data.ts) | L3 | Negative Meniscus (1× Asph) | -54.59 | -54.59 | 0.00 | 0.00% | — |
 | [FUJIFILM FUJINON GF 30mm f/5.6 T/S](../../src/lens-data/fujifilm/FujifilmGF30mmf56TS.data.ts) | L14 | Biconvex Positive | 22.65 | 22.65 | 0.00 | 0.00% | — |
@@ -5769,6 +5791,7 @@ Sorted by absolute percentage difference, largest first.
 | [NIKON R-UW AF ZOOM-NIKKOR 20-35mm f/2.8](../../src/lens-data/nikon/NikonRUWAFZoomNikkor2035mmf28.data.ts) | L3 | Plano-Concave Negative | -51.20 | -51.20 | 0.00 | 0.00% | — |
 | [PENTAX SMC A 35mm f/2.8](../../src/lens-data/pentax/PentaxA35mmf28.data.ts) | L4 | Biconcave Negative | -18.07 | -18.07 | 0.00 | 0.00% | — |
 | [NIKON ZOOM-NIKKOR AUTO 80-200mm f/4.5](../../src/lens-data/nikon/NikonAutoZoomNikkor80200mmf45.data.ts) | L7 | Biconvex Positive | 58.67 | 58.67 | 0.00 | 0.00% | — |
+| [COOKE 100mm f/2 (US 2,117,252 Design)](../../src/lens-data/cooke/CookeUS2117252.data.ts) | L1 | Positive Meniscus | 137.39 | 137.39 | 0.00 | 0.00% | — |
 | [NIKON AI-S NIKKOR 50mm f/1.2](../../src/lens-data/nikon/NikonAISNikkor50mmf12.data.ts) | L5 | Positive Lens | 35.37 | 35.37 | 0.00 | 0.00% | — |
 | [PENTAX SMC FA 645 150mm f/2.8 [IF]](../../src/lens-data/pentax/Pentax645FA150mmf28IF.data.ts) | L6 | Biconcave Negative | -240.69 | -240.69 | 0.00 | 0.00% | — |
 | [CANON EF 50mm f/1.2 L USM](../../src/lens-data/canon/CanonEF50mmf12LUSM.data.ts) | L6 | Biconcave Negative | -36.91 | -36.92 | 0.00 | 0.00% | — |
@@ -5804,6 +5827,7 @@ Sorted by absolute percentage difference, largest first.
 | [TAMRON SP AF 180mm f/3.5 Di LD [IF] MACRO 1:1 (B01)](../../src/lens-data/tamron/TamronSPAF180mmf35Di.data.ts) | L11 | Biconvex Positive | 67.61 | 67.61 | 0.00 | 0.00% | — |
 | [PANASONIC LUMIX G VARIO 7-14mm f/4 ASPH.](../../src/lens-data/panasonic/PanasonicLumixGVario714mmf4.data.ts) | L4 | Biconcave Negative | -33.94 | -33.94 | 0.00 | 0.00% | — |
 | [PENTAX SMC A 35mm f/2.8](../../src/lens-data/pentax/PentaxA35mmf28.data.ts) | L2 | Positive Meniscus | 56.15 | 56.15 | 0.00 | 0.00% | — |
+| [GOERZ 100mm f/9 (US 1,643,865 Design)](../../src/lens-data/goerz/GoerzUS1643865.data.ts) | L1 | Biconvex Positive | 26.23 | 26.23 | 0.00 | 0.00% | — |
 | [PENTAX F 85mm f/2.8 Soft](../../src/lens-data/pentax/PentaxF85mmf28Soft.data.ts) | L2 | Negative Meniscus | -82.60 | -82.60 | 0.00 | 0.00% | — |
 | [NIKON NIKKOR Z 58mm f/0.95 S Noct](../../src/lens-data/nikon/NikonZ58f095SNoct.data.ts) | L14 | Biconvex Positive | 126.47 | 126.47 | 0.00 | 0.00% | — |
 | [NIKON AF-S VR MICRO-NIKKOR 105mm f/2.8 G IF-ED](../../src/lens-data/nikon/NikonAFS105f28G.data.ts) | L8 | Biconvex Positive | 115.62 | 115.62 | 0.00 | 0.00% | — |
@@ -5818,6 +5842,7 @@ Sorted by absolute percentage difference, largest first.
 | [NIKON NIKKOR Z 135mm f/1.8 S Plena](../../src/lens-data/nikon/NikonZ135f18.data.ts) | L2 | Positive Meniscus | 221.30 | 221.30 | 0.00 | 0.00% | — |
 | [PANASONIC LEICA DG NOCTICRON 42.5mm f/1.2 ASPH. POWER O.I.S.](../../src/lens-data/panasonic/PanasonicDGNocticron42mmf12.data.ts) | L10 | Positive Meniscus (ED) | 218.42 | 218.42 | 0.00 | 0.00% | — |
 | [MINOLTA AF APO TELE 200mm f/2.8](../../src/lens-data/minolta/MinoltaAF200mmf28.data.ts) | L3 | Positive Meniscus | 116.11 | 116.11 | 0.00 | 0.00% | — |
+| [HASSELKUS & RICHMOND 195mm f/5.6 (US 2,116,264 Design)](../../src/lens-data/unattributed/HasselkusRichmondUS2116264.data.ts) | V | Positive Meniscus | 230.59 | 230.59 | 0.00 | 0.00% | — |
 | [TAMRON SP AF 180mm f/3.5 Di LD [IF] MACRO 1:1 (B01)](../../src/lens-data/tamron/TamronSPAF180mmf35Di.data.ts) | L5 | Negative Meniscus | -82.44 | -82.44 | 0.00 | 0.00% | — |
 | [FUJIFILM FUJINON GF 30mm f/5.6 T/S](../../src/lens-data/fujifilm/FujifilmGF30mmf56TS.data.ts) | L22 | Biconvex Positive | 20.25 | 20.25 | 0.00 | 0.00% | — |
 | [CARL ZEISS S-BIOGON 40mm f/5.6](../../src/lens-data/carl-zeiss-oberkochen/ZeissSBiogonf5640mm.data.ts) | L1 | Positive Meniscus | 1475.60 | 1475.59 | -0.01 | 0.00% | — |
@@ -5951,6 +5976,7 @@ Sorted by absolute percentage difference, largest first.
 | [OLYMPUS M.ZUIKO DIGITAL ED 12-200mm f/3.5-6.3](../../src/lens-data/olympus/OlympusMZuikoED12200mmf3563.data.ts) | L8 | Biconvex Positive | 66.20 | 66.20 | 0.00 | 0.00% | — |
 | [NIKON AF-S DX NIKKOR 18-105mm f/3.5-5.6 G ED VR](../../src/lens-data/nikon/NikonAFSDX18105f3556GEDVR.data.ts) | L12 | Positive Meniscus | 101.58 | 101.58 | 0.00 | 0.00% | — |
 | [VILTROX AF 35mm f/1.2 LAB](../../src/lens-data/viltrox/ViltroxAF35mmf12LAB.data.ts) | L32 | Negative Meniscus | -38.27 | -38.27 | 0.00 | 0.00% | — |
+| [CARL ZEISS JENA 100mm f/1.2 (US 2,141,733 Design)](../../src/lens-data/carl-zeiss-jena/CarlZeissJenaUS2141733.data.ts) | L7 | Plano-Convex Positive | 408.17 | 408.17 | 0.00 | 0.00% | — |
 | [PANASONIC LUMIX G VARIO 7-14mm f/4 ASPH.](../../src/lens-data/panasonic/PanasonicLumixGVario714mmf4.data.ts) | L11 | Biconvex Positive | 18.17 | 18.17 | 0.00 | 0.00% | — |
 | [CANON RF 100mm f/2.8 L MACRO IS USM](../../src/lens-data/canon/CanonRF100f28.data.ts) | L6 | Negative Meniscus | -87.23 | -87.23 | 0.00 | 0.00% | — |
 | [LEICA SUMMILUX-C 100mm T1.4](../../src/lens-data/leica/LeicaSummiluxC100mmT14.data.ts) | L8 | Biconvex Positive | 72.41 | 72.41 | 0.00 | 0.00% | — |
@@ -6112,6 +6138,7 @@ Sorted by absolute percentage difference, largest first.
 | [LEICA MACRO-ELMARIT-R 60mm f/2.8](../../src/lens-data/leica/LeicaMacroElmaritR60mmf28.data.ts) | L1 | Positive Meniscus | 98.92 | 98.92 | 0.00 | 0.00% | — |
 | [SCHNEIDER-KREUZNACH SUPER-ANGULON 90mm f/8](../../src/lens-data/schneider-kreuznach/SchneiderSuperAngulon90mmf8.data.ts) | L6 | Negative Meniscus | -49.27 | -49.27 | 0.00 | 0.00% | — |
 | [FUJIFILM FUJINON XF 18-120mm f/4 LM PZ WR](../../src/lens-data/fujifilm/FujifilmFujinonXf18120mmf40LMPZWR.data.ts) | L31 | Biconvex Positive (2x Asph) | 27.45 | 27.45 | 0.00 | 0.00% | — |
+| [CARL ZEISS JENA 100mm f/1.2 (US 2,141,733 Design)](../../src/lens-data/carl-zeiss-jena/CarlZeissJenaUS2141733.data.ts) | L3 | Biconvex Positive | 199.16 | 199.16 | 0.00 | 0.00% | — |
 | [SCHNEIDER-KREUZNACH VARIOGON 45-100mm f/2.8](../../src/lens-data/schneider-kreuznach/SchneiderVariogon2845100.data.ts) | L2 | Positive Meniscus | 139.00 | 139.00 | 0.00 | 0.00% | — |
 | [CANON EF 50mm f/1.2 L USM](../../src/lens-data/canon/CanonEF50mmf12LUSM.data.ts) | L4 | Biconcave Negative | -28.39 | -28.39 | 0.00 | 0.00% | — |
 | [LEICA SUMMILUX-C 40mm T1.4](../../src/lens-data/leica/LeicaSummiluxC40mmT14.data.ts) | L7 | Positive Meniscus | 50.38 | 50.38 | 0.00 | 0.00% | — |
@@ -6324,6 +6351,7 @@ Sorted by absolute percentage difference, largest first.
 | [OLYMPUS ZUIKO AUTO-W 28mm f/2](../../src/lens-data/olympus/OlympusZuikoAutoW28mmf2.data.ts) | L5a | Biconvex Positive | 28.50 | 28.50 | 0.00 | 0.00% | — |
 | [FUJIFILM FUJINON GF 100-200mm f/5.6 R LM OIS WR](../../src/lens-data/fujifilm/FujifilmGF100200mmf56.data.ts) | L25 | Negative Meniscus | -55.55 | -55.55 | 0.00 | 0.00% | — |
 | [SIGMA 100-400mm f/5-6.3 DG DN OS \| Contemporary](../../src/lens-data/sigma/Sigma100400mmf563DGDNOSContemporary.data.ts) | L4 | Positive Meniscus | 121.46 | 121.46 | 0.00 | 0.00% | — |
+| [NIKON ULTRA-MICRO-NIKKOR 29.5mm f/1.2](../../src/lens-data/nikon/NikonUltraMicroNikkor295mmf12.data.ts) | L5 | Biconvex Positive | 200.72 | 200.72 | 0.00 | 0.00% | — |
 | [SONY FE 70-200mm f/4 Macro G OSS II](../../src/lens-data/sony/SonyFE70200mmF4MacroGOSSII.data.ts) | L13 | Positive Meniscus, convex to object | 305.71 | 305.71 | 0.00 | 0.00% | — |
 | [PANASONIC LUMIX G VARIO 45-150mm f/4.0-5.6 ASPH. MEGA O.I.S.](../../src/lens-data/panasonic/PanasonicLumixGVario45150mmf456MegaOIS.data.ts) | L7 | Biconvex Positive | 17.28 | 17.28 | 0.00 | 0.00% | — |
 | [NIKON AF-S DX ZOOM-NIKKOR 18-55mm f/3.5-5.6 G ED II](../../src/lens-data/nikon/NikonAFSDXZoomNikkor1855mmf3556GEDII.data.ts) | L2ap | Biconvex Positive | 28.63 | 28.63 | 0.00 | 0.00% | — |
@@ -6540,6 +6568,7 @@ Sorted by absolute percentage difference, largest first.
 | [MAMIYA-SEKOR ZOOM E 28-50mm f/3.5-4.5](../../src/lens-data/mamiya/MamiyaSekorZoomE2850mmf3545.data.ts) | L9 | Biconvex Positive | 34.75 | 34.75 | 0.00 | 0.00% | — |
 | [NIKON AF FISHEYE-NIKKOR 16mm f/2.8 D](../../src/lens-data/nikon/NikonAFFisheyeNikkor16mmf28D.data.ts) | L42 | Biconvex Positive | 22.25 | 22.25 | 0.00 | 0.00% | — |
 | [PENTAX HD DA 55-300mm f/4.5-6.3 ED PLM WR RE](../../src/lens-data/pentax/HDPentaxDA55300mmF4563EDPLMWRRE.data.ts) | L33R | Positive Meniscus | 51.65 | 51.65 | 0.00 | 0.00% | — |
+| [KODAK 100mm f/2.5 (US 1,620,339 Design)](../../src/lens-data/kodak/KodakUS1620339.data.ts) | L1 | Biconvex Positive | 73.64 | 73.64 | 0.00 | 0.00% | — |
 | [KONICA UC HEXANON AR 28mm f/1.8](../../src/lens-data/konica/KonicaUCHexanonAR28mmf18.data.ts) | L3 | Negative Meniscus | -38.48 | -38.48 | 0.00 | 0.00% | — |
 | [PENTAX ULTRA-ACHROMATIC-TAKUMAR 85mm f/4.5](../../src/lens-data/pentax/PentaxUltraAchromaticTakumar85mmf45.data.ts) | L5 | Biconvex Positive | 47.02 | 47.02 | 0.00 | 0.00% | — |
 | [PANASONIC LUMIX G FISHEYE 8mm f/3.5](../../src/lens-data/panasonic/PanasonicLumixG8mmf35.data.ts) | L4 | Biconcave Negative | -33.90 | -33.90 | 0.00 | 0.00% | — |
