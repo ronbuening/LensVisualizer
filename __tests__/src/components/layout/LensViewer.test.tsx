@@ -58,6 +58,7 @@ vi.mock("react-router", () => ({
 }));
 
 vi.mock("../../../../src/utils/state/useLensState.js", () => ({
+  loadedFocusRange: () => undefined,
   default: (_catalogKeys: string[], _initialLensKey?: string, _initialLensKeyB?: string) => {
     mocks.capturedCatalogKeys = _catalogKeys;
     return [mocks.state, mocks.dispatch, mocks.isWide];

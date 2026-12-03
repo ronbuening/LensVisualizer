@@ -23,6 +23,8 @@ import {
 } from "../../types/state.js";
 import { isGroupMovementMode } from "../../types/groupMovement.js";
 import { isImageSurfaceSection } from "../../types/imageSurfaceSection.js";
+import type { RuntimeLens } from "../../types/optics.js";
+import { isFixedFocus } from "../../optics/optics.js";
 import comparisonReducer from "../../comparison/comparisonReducer.js";
 import { VIEW_STATE_FIELDS } from "./lensViewUrlState.js";
 
@@ -108,6 +110,17 @@ const PANEL_FIELDS = new Set([
   "groupMovementOpen",
 ]);
 const OVERLAY_FIELDS = new Set(["showAbout", "showAboutSite", "showOpticsPrimer", "showAberrationsPrimer"]);
+
+/**
+ * Resolve the single-lens slider once its active prescription is available.
+ * @param state - initialized or reduced viewer state
+ * @param focusRange - active prescription's focus range, if declared
+ * @returns viewer state at the sole focus coordinate for a fixed-focus lens
+ */
+export function normalizeFixedFocus(state: LensState, focusRange: RuntimeLens["focusRange"]): LensState {
+  if (state.lens.comparing || state.sliders.focusT === 0 || !isFixedFocus({ focusRange })) return state;
+  return { ...state, sliders: { ...state.sliders, focusT: 0 } };
+}
 
 /**
  * Build the initial state by merging URL > prefs > defaults.

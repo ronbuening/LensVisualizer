@@ -37,6 +37,8 @@ import {
   formatParaxialWorkingFNumber,
   eflAtZoomClamped as eflAtZoom,
   FOCUS_INFINITY_CUTOFF,
+  isFiniteOnlyFocus,
+  isFixedFocus,
   showsParaxialWorkingFNumber,
 } from "../optics/optics.js";
 import type { ParaxialWorkingFNumberResult } from "../optics/optics.js";
@@ -130,11 +132,11 @@ export default function SharedSlidersBar({
   }, [endInteraction, onSliderPointerUp]);
   const sliderEvents = { onPointerDown: beginInteraction, onChangeActivity, onPointerUp: handlePointerUp };
 
-  const { commonPoint: focusCP, minCloseFocus } = focusPair;
+  const { commonPoint: focusCP, minCloseFocus, farFocusM } = focusPair;
   const { commonPoint: apertureCP, widerFOPEN, sharedMaxFstop, fNumberA, fNumberB } = aperturePair;
   const fNum = sharedFNumber(sharedStopdownT, widerFOPEN, sharedMaxFstop);
   const apertureLimited = Math.abs(fNumberA - fNum) > 0.005 || Math.abs(fNumberB - fNum) > 0.005;
-  const focusDistStr = formatSharedFocusDist(sharedFocusT, minCloseFocus);
+  const focusDistStr = formatSharedFocusDist(sharedFocusT, minCloseFocus, farFocusM);
   /* Only show the common-point marker when it falls in a visible range
    * (not at the extreme ends of the slider where it would be meaningless) */
   const showFocusCP = focusCP > 0.01 && focusCP < 0.99;
@@ -145,7 +147,13 @@ export default function SharedSlidersBar({
   const showTilt = showMovement && movementPair && isMovementAxisEnabled(movementPair.tiltRangeDeg);
   const movementAvailabilityA = getGroupMovementAvailability(LA);
   const movementAvailabilityB = getGroupMovementAvailability(LB);
-  const focusEnabled = movementAvailabilityA.focus || movementAvailabilityB.focus;
+  const finiteA = isFiniteOnlyFocus(LA);
+  const finiteB = isFiniteOnlyFocus(LB);
+  const fixedA = isFixedFocus(LA);
+  const fixedB = isFixedFocus(LB);
+  const focusEnabled =
+    (!fixedA && (finiteA || movementAvailabilityA.focus)) || (!fixedB && (finiteB || movementAvailabilityB.focus));
+  const hasFixedFocus = !focusEnabled && (fixedA || fixedB);
 
   /* Zoom readout helpers — dual-zoom uses the shared focal length from
    * computeZoomPair; single-zoom reads from the one zoom lens directly. */
@@ -371,19 +379,23 @@ export default function SharedSlidersBar({
         <SharedSliderSection
           theme={t}
           label="FOCUS"
-          valueLabel={focusEnabled ? focusDistStr : "Not modeled"}
-          minLabel={"\u221e"}
-          maxLabel={focusEnabled ? formatSharedFocusDist(1, minCloseFocus) : "Not modeled"}
+          valueLabel={focusEnabled ? focusDistStr : hasFixedFocus ? "Fixed focus" : "Not modeled"}
+          minLabel={hasFixedFocus ? "" : formatSharedFocusDist(0, minCloseFocus, farFocusM)}
+          maxLabel={
+            focusEnabled ? formatSharedFocusDist(1, minCloseFocus, farFocusM) : hasFixedFocus ? "" : "Not modeled"
+          }
           sliderValue={focusEnabled ? sharedFocusT : 0}
           disabled={!focusEnabled}
-          disabledReason="No modeled focus travel data"
+          disabledReason={hasFixedFocus ? "Fixed focus distance" : "No modeled focus travel data"}
           onSliderChange={onSharedFocusChange}
           onDirectChange={(value) => onSharedFocusChange(value, true)}
           onDetentStart={onFocusPointerDown}
           {...sliderEvents}
           markerPositions={showFocusCP ? [focusCP] : []}
           action={
-            movementAvailabilityA.focus || movementAvailabilityB.focus ? motionButton("focus", "focus") : undefined
+            focusEnabled && (movementAvailabilityA.focus || movementAvailabilityB.focus)
+              ? motionButton("focus", "focus")
+              : undefined
           }
           readouts={
             <>
@@ -391,23 +403,31 @@ export default function SharedSlidersBar({
                 <span>
                   {textRun(
                     "A: ",
-                    movementAvailabilityA.focus ? formatDist(focusPair.focusA, LA, zoomPair?.zoomA) : "Not modeled",
+                    movementAvailabilityA.focus || finiteA
+                      ? formatDist(focusPair.focusA, LA, zoomPair?.zoomA)
+                      : "Not modeled",
                   )}
                 </span>
-                {movementAvailabilityA.focus && focusPair.focusA > FOCUS_INFINITY_CUTOFF && focusedEflDiffersA && (
-                  <span style={{ opacity: 0.7 }}>{textRun(" (", dynamicEflA.toFixed(1), " mm)")}</span>
-                )}
+                {movementAvailabilityA.focus &&
+                  (finiteA || focusPair.focusA > FOCUS_INFINITY_CUTOFF) &&
+                  focusedEflDiffersA && (
+                    <span style={{ opacity: 0.7 }}>{textRun(" (", dynamicEflA.toFixed(1), " mm)")}</span>
+                  )}
               </span>
               <span>
                 <span>
                   {textRun(
                     "B: ",
-                    movementAvailabilityB.focus ? formatDist(focusPair.focusB, LB, zoomPair?.zoomB) : "Not modeled",
+                    movementAvailabilityB.focus || finiteB
+                      ? formatDist(focusPair.focusB, LB, zoomPair?.zoomB)
+                      : "Not modeled",
                   )}
                 </span>
-                {movementAvailabilityB.focus && focusPair.focusB > FOCUS_INFINITY_CUTOFF && focusedEflDiffersB && (
-                  <span style={{ opacity: 0.7 }}>{textRun(" (", dynamicEflB.toFixed(1), " mm)")}</span>
-                )}
+                {movementAvailabilityB.focus &&
+                  (finiteB || focusPair.focusB > FOCUS_INFINITY_CUTOFF) &&
+                  focusedEflDiffersB && (
+                    <span style={{ opacity: 0.7 }}>{textRun(" (", dynamicEflB.toFixed(1), " mm)")}</span>
+                  )}
               </span>
             </>
           }

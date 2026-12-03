@@ -5,7 +5,12 @@ import {
   MARGINAL_PUPIL_FRACTIONS,
   type AnalysisComputationContext,
 } from "../../optics/analysis.js";
-import { obstructionAwareRayFractionsForDensity, prepareRuntimeState, stateWithZ } from "../../optics/optics.js";
+import {
+  isFiniteOnlyFocus,
+  obstructionAwareRayFractionsForDensity,
+  prepareRuntimeState,
+  stateWithZ,
+} from "../../optics/optics.js";
 import type { ChromaticChannel, RuntimeLens } from "../../types/optics.js";
 
 export interface DiagramLocaState {
@@ -37,6 +42,7 @@ function longitudinalFractionsForDisplay(L: RuntimeLens, currentEPSD: number): n
  * @returns the displayed spread at the common marginal zone, if available
  */
 export function computeDiagramLocaSpread(L: RuntimeLens, state: DiagramLocaState) {
+  if (isFiniteOnlyFocus(L)) return null;
   const { focusT, zoomT, aberrationT, zPos, currentEPSD, currentPhysStopSD, channels } = state;
   return (
     computeLongitudinalChromaticFocus(

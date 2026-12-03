@@ -223,6 +223,9 @@ export default function AnalysisDrawerContent({
       refractive sequence, so the tab is hidden here instead of showing misleading pupil, field, or off-axis results.
     </div>
   );
+  const finiteFocusReason = ANALYSIS_TAB_SECTIONS[activeTab]
+    .map((section) => analysisSectionAvailability(section, null, L))
+    .find((section) => !section.available)?.reason;
   const movementUnavailableSections = ANALYSIS_TAB_SECTIONS[activeTab].filter(
     (section) => !analysisSectionAvailability(section, snapshotPerspectiveContext).available,
   );
@@ -265,19 +268,23 @@ export default function AnalysisDrawerContent({
   );
 
   return withAnalysisNotices(
-    foldedUnsupported
-      ? foldedUnsupportedContent
-      : movementUnsupported
-        ? movementUnsupportedContent
-        : ANALYSIS_TAB_RENDERERS[activeTab]({
-            L,
-            t,
-            zPos,
-            preparedState,
-            analysisContext,
-            inputs: { ...analysisInputs, fieldGeometry },
-            aberrationsExpanded,
-            onAberrationsExpandedChange,
-          }),
+    finiteFocusReason ? (
+      <div style={noticeStyle}>{finiteFocusReason}</div>
+    ) : foldedUnsupported ? (
+      foldedUnsupportedContent
+    ) : movementUnsupported ? (
+      movementUnsupportedContent
+    ) : (
+      ANALYSIS_TAB_RENDERERS[activeTab]({
+        L,
+        t,
+        zPos,
+        preparedState,
+        analysisContext,
+        inputs: { ...analysisInputs, fieldGeometry },
+        aberrationsExpanded,
+        onAberrationsExpandedChange,
+      })
+    ),
   );
 }

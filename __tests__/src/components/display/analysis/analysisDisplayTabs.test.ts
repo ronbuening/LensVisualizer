@@ -40,6 +40,7 @@ import { prepareRuntimeState } from "../../../../../src/optics/state/runtimeAdap
 import { INTERACTIVE_ANALYSIS_SAMPLING } from "../../../../../src/optics/analysis/analysisQuality.js";
 import { createPerspectiveTraceContext } from "../../../../../src/optics/perspective/trace.js";
 import { LENS_CATALOG } from "../../../../../src/utils/catalog/lensCatalog.js";
+import { createTemplate } from "../../../../../src/lensBuilder/draft.js";
 
 function build(raw: object): RuntimeLens {
   return buildLens(catalogLensData(raw));
@@ -55,6 +56,39 @@ function apertureAt(L: RuntimeLens, zoomT: number, stopdownT: number) {
 }
 
 describe("analysis display tabs", () => {
+  it("labels finite breathing endpoints and keeps only the paraxial pupil readouts", () => {
+    const L = buildLens({
+      ...createTemplate(),
+      focus: { closeFocusM: 0.3, range: { kind: "finite", farFocusM: 0.6 } },
+      gaps: { "6": { label: "BF", values: [[45.45, 53.2]] } },
+    });
+    const props = { L, t: themes.dark, focusT: 0.5, zoomT: 0, dynamicEFL: L.EFL };
+    const breathing = renderToStaticMarkup(React.createElement(FocusBreathingTab, props));
+    expect(breathing).toMatch(/>60 cm<\/text>/);
+    expect(breathing).toMatch(/>30 cm<\/text>/);
+    expect(breathing).not.toContain("∞");
+    const pupils = renderToStaticMarkup(React.createElement(PupilAberrationTab, props));
+    expect(pupils).toContain("PARAXIAL EP Z");
+    expect(pupils).toContain("PARAXIAL XP Z");
+    expect(pupils).toContain("Angular pupil shifts require a collimated object beam.");
+    expect(pupils).not.toContain("<svg");
+  });
+
+  it("shows no breathing plot for a fixed-focus lens", () => {
+    const template = createTemplate();
+    const L = buildLens({
+      ...template,
+      focus: { closeFocusM: 1, range: { kind: "fixed" } },
+      gaps: undefined,
+      surfaces: template.surfaces.map((surface) => (surface.label === "6" ? { ...surface, d: 43.29 } : surface)),
+    });
+    const html = renderToStaticMarkup(
+      React.createElement(FocusBreathingTab, { L, t: themes.dark, focusT: 0, zoomT: 0, dynamicEFL: L.EFL }),
+    );
+    expect(html).toContain("Fixed focus: no breathing to plot");
+    expect(html).not.toContain("<svg");
+  });
+
   it("renders moved distortion, vignetting, pupils, and summary in the fixed camera frame", () => {
     const L = buildLens(LENS_CATALOG["fujifilm-gf-30mm-f56-ts"]);
     const focusT = 0;
