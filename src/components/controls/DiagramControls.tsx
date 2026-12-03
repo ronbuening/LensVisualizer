@@ -20,16 +20,24 @@ import {
 } from "../../optics/optics.js";
 import type { ParaxialWorkingFNumberResult } from "../../optics/optics.js";
 import { fisheyeProjectionFocalLengthAtZoom, isFisheyeProjection } from "../../optics/projection.js";
-import { closeFocusAtZoom, remapFocusDistance } from "../../optics/optics.js";
+import {
+  closeFocusAtZoom,
+  isFiniteOnlyFocus,
+  isFixedFocus,
+  remapFocusAcrossZoom,
+  remapFocusDistance,
+} from "../../optics/optics.js";
 import { getGroupMovementAvailability } from "../../optics/analysis.js";
 import { isMovementAxisEnabled, perspectiveControlSteps } from "../../optics/perspective.js";
-import {
-  nearestPublishedStation,
-  publishedFocusStations,
-  publishedZoomStations,
-} from "../../optics/publishedStations.js";
+import { publishedFocusStations, publishedZoomStations } from "../../optics/publishedStations.js";
 import { snapToZeroStop } from "../../utils/style/sliderStops.js";
-import { focusStationOptions, focusTAfterZoomStep, patentStationNotes, zoomStationOptions } from "./patentStations.js";
+import {
+  focusStationOptions,
+  focusTAfterZoomStep,
+  patentStationNotes,
+  resolvePatentStation,
+  zoomStationOptions,
+} from "./patentStations.js";
 import SliderControl from "./SliderControl.js";
 import SliderResetButton from "./SliderResetButton.js";
 import StationStepper from "./StationStepper.js";
@@ -145,13 +153,15 @@ export default function DiagramControls({
   endInteraction,
   onChangeActivity,
   onOpenGroupMovement,
-  patentPositions = false,
+  patentPositions: requestedPatentPositions = false,
   onPatentStationChange,
 }: DiagramControlsProps) {
   const pcSteps = useMemo(() => (L.perspectiveControl ? perspectiveControlSteps(L.perspectiveControl) : null), [L]);
   const shiftEnabled = L.perspectiveControl ? isMovementAxisEnabled(L.perspectiveControl.shiftRangeMm) : false;
   const tiltEnabled = L.perspectiveControl ? isMovementAxisEnabled(L.perspectiveControl.tiltRangeDeg) : false;
   const groupMovementAvailability = useMemo(() => getGroupMovementAvailability(L), [L]);
+  const fixedFocus = isFixedFocus(L);
+  const focusEnabled = !fixedFocus && (isFiniteOnlyFocus(L) || groupMovementAvailability.focus);
 
   /* Zoom preserves the current focus distance. Read the committed position at input time so a focus change
      need not redraw the zoom control just to replace its event handler. */
@@ -185,9 +195,11 @@ export default function DiagramControls({
       const { focusT, zoomT } = position.current;
       onZoomChange?.(
         v,
-        groupMovementAvailability.focus
-          ? remapFocusDistance(focusT, closeFocusAtZoom(zoomT, L), closeFocusAtZoom(v, L))
-          : 0,
+        isFiniteOnlyFocus(L)
+          ? remapFocusAcrossZoom(focusT, L, zoomT, v)
+          : groupMovementAvailability.focus
+            ? remapFocusDistance(focusT, closeFocusAtZoom(zoomT, L), closeFocusAtZoom(v, L))
+            : 0,
       );
     },
     [onChangeActivity, onZoomChange, groupMovementAvailability.focus, L],
@@ -247,21 +259,27 @@ export default function DiagramControls({
    * A step is one discrete render, so it skips the drag-interaction signal and flushes the URL directly, as the
    * f-stop shortcuts do. */
   const station = useMemo(
-    () => (patentPositions ? nearestPublishedStation(L, zoomT, focusT) : null),
-    [patentPositions, L, zoomT, focusT],
+    () => (requestedPatentPositions ? resolvePatentStation(L, zoomT, focusT) : null),
+    [requestedPatentPositions, L, zoomT, focusT],
   );
+  const patentPositions = requestedPatentPositions && (!isFiniteOnlyFocus(L) || station !== null);
   const zoomStations = useMemo(() => (patentPositions ? zoomStationOptions(L) : []), [patentPositions, L]);
   const focusStations = useMemo(
     () => (station ? focusStationOptions(L, station.zoomIndex, station.zoomT) : []),
     [station, L],
   );
-  const stationNotes = useMemo(() => (station ? patentStationNotes(L, station.zoomIndex) : {}), [station, L]);
+  const stationNotes = useMemo(
+    () => (requestedPatentPositions ? patentStationNotes(L, station?.zoomIndex) : {}),
+    [requestedPatentPositions, station, L],
+  );
 
   const handleZoomStation = useCallback(
     (zoomIndex: number) => {
       const target = publishedZoomStations(L).find((entry) => entry.index === zoomIndex);
       if (!target || !station) return;
-      onPatentStationChange?.(target.zoomT, focusTAfterZoomStep(L, zoomIndex, station.focusT));
+      const targetFocusT = focusTAfterZoomStep(L, zoomIndex, station.focusT);
+      if (targetFocusT === null) return;
+      onPatentStationChange?.(target.zoomT, targetFocusT);
       onSliderPointerUp?.();
     },
     [L, station, onPatentStationChange, onSliderPointerUp],
@@ -422,49 +440,55 @@ export default function DiagramControls({
 
   /* Zoom can change both the close-focus endpoint and the marketed note without moving the focus slider. */
   const focusDisplay = useMemo(() => {
-    if (!groupMovementAvailability.focus) return { value: "\u221e", maxLabel: "Not modeled" };
+    const minLabel = isFiniteOnlyFocus(L) ? formatDist(0, L, zoomT, shownAberrationT) : "\u221e";
+    if (fixedFocus) return { value: minLabel, minLabel: "", maxLabel: "" };
+    if (!focusEnabled) return { value: minLabel, minLabel, maxLabel: "Not modeled" };
     return {
-      value: formatDist(focusT, L, zoomT),
-      note: marketedCloseFocusNote(L.source, focusT, focusLabelDistanceM(focusT, L, zoomT), zoomT),
-      maxLabel: formatDist(1, L, zoomT),
+      value: formatDist(focusT, L, zoomT, shownAberrationT),
+      note: marketedCloseFocusNote(L.source, focusT, focusLabelDistanceM(focusT, L, zoomT, shownAberrationT), zoomT),
+      minLabel,
+      maxLabel: formatDist(1, L, zoomT, shownAberrationT),
     };
-  }, [groupMovementAvailability.focus, focusT, L, zoomT]);
+  }, [fixedFocus, focusEnabled, focusT, L, zoomT, shownAberrationT]);
 
   const focusControl = useMemo(
     () => (
       <SliderControl
         {...sliderProps}
-        label="FOCUS"
+        label={fixedFocus ? "Fixed focus" : "FOCUS"}
         labelMinWidth={85}
         displayValue={focusDisplay.value}
         displayNote={focusDisplay.note}
         displayValueStyle={{ whiteSpace: "nowrap" }}
-        value={focusT}
+        value={fixedFocus ? 0 : focusT}
         step={L.focusStep}
         onChange={handleFocusChange}
-        minLabel={"\u221e"}
+        minLabel={focusDisplay.minLabel}
         maxLabel={focusDisplay.maxLabel}
-        disabled={!groupMovementAvailability.focus}
-        disabledReason="No modeled focus travel data"
+        disabled={!focusEnabled}
+        disabledReason={fixedFocus ? "Fixed focus distance" : "No modeled focus travel data"}
         flexBasis="260px"
         collapsible={true}
         expanded={focusExpanded}
         onExpandedChange={onFocusExpandedChange}
-        action={groupMovementAvailability.focus ? motionButton("focus") : undefined}
+        action={focusEnabled && groupMovementAvailability.focus ? motionButton("focus") : undefined}
         track={
-          station ? (
+          station && !fixedFocus ? (
             <StationStepper
               t={t}
               ariaLabel="Focus position"
               stations={focusStations}
               activeId={station.focusIndex}
               onSelect={handleFocusStation}
-              disabled={!groupMovementAvailability.focus}
+              disabled={!focusEnabled}
               note={stationNotes.focus}
             />
           ) : undefined
         }
       >
+        {!station && stationNotes.focus && (
+          <div style={{ marginTop: 4, fontSize: 9.5, color: t.desc }}>{stationNotes.focus}</div>
+        )}
         {focusExpanded && (
           <>
             <div
@@ -516,8 +540,11 @@ export default function DiagramControls({
       L,
       focusDisplay.value,
       focusDisplay.note,
+      focusDisplay.minLabel,
       focusDisplay.maxLabel,
       focusT,
+      fixedFocus,
+      focusEnabled,
       groupMovementAvailability.focus,
       handleFocusChange,
       focusExpanded,

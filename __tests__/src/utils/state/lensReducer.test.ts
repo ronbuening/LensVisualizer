@@ -10,6 +10,7 @@ import type {
 import comparisonReducer from "../../../../src/comparison/comparisonReducer.js";
 import lensReducer, {
   createInitialState,
+  normalizeFixedFocus,
   SET_LENS_A,
   SET_LENS_B,
   SET_OPTICAL_CONFIGURATION,
@@ -57,6 +58,19 @@ const CATALOG_KEYS = ["nikon_58", "canon_50", "zeiss_35"];
 function makeState() {
   return createInitialState({}, {}, true, CATALOG_KEYS);
 }
+
+it("normalizes URL and reducer focus requests only for resolved single fixed-focus lenses", () => {
+  const fixed = { kind: "fixed" } as const;
+  const requested = createInitialState({}, { focus: 1 }, true, CATALOG_KEYS);
+  const resolved = normalizeFixedFocus(requested, fixed);
+  expect(resolved.sliders.focusT).toBe(0);
+  const restored = lensReducer(resolved, { type: APPLY_URL_VIEW_STATE, state: { focus: 0.5 } });
+  expect(normalizeFixedFocus(restored, fixed).sliders.focusT).toBe(0);
+  expect(normalizeFixedFocus(restored, { kind: "finite", farFocusM: 0.6 })).toBe(restored);
+  expect(normalizeFixedFocus(restored, undefined)).toBe(restored);
+  const comparison = createInitialState({}, { focus: 1, comparing: true }, true, CATALOG_KEYS);
+  expect(normalizeFixedFocus(comparison, fixed)).toBe(comparison);
+});
 
 const SLICES: Array<keyof LensState> = ["lens", "display", "rays", "sliders", "sharedSliders", "panels", "overlays"];
 

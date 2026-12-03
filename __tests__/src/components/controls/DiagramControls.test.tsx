@@ -3,7 +3,12 @@ import { constructionFixtureData } from "../../optics/constructionFixtures.js";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { build, buildSimplePositiveElementLens, buildVariableStopGapLens } from "../../optics/testLensFixtures.js";
+import {
+  build,
+  buildSimplePositiveElementLens,
+  buildVariableStopGapLens,
+  finiteFocusZoomFile,
+} from "../../optics/testLensFixtures.js";
 import DiagramControls from "../../../../src/components/controls/DiagramControls.js";
 import { buildFixtureLens as buildLens } from "../../optics/constructionFixtures.js";
 import themes from "../../../../src/utils/theme/themes.js";
@@ -11,6 +16,7 @@ import type { LensData, RuntimeLens } from "../../../../src/types/optics.js";
 import { formatDist, formatFNumber } from "../../../../src/optics/optics.js";
 import type { ParaxialWorkingFNumberResult } from "../../../../src/optics/optics.js";
 import { LENS_CATALOG } from "../../../../src/utils/catalog/lensCatalog.js";
+import { createTemplate, setDraftFocusKind } from "../../../../src/lensBuilder/draft.js";
 
 afterEach(() => cleanup());
 
@@ -91,6 +97,60 @@ function renderControls(
 }
 
 describe("DiagramControls", () => {
+  it("shows the sole distance and disables the focus slider on a fixed-focus lens", () => {
+    const L = buildLens(setDraftFocusKind(createTemplate(), "fixed", 1));
+    const { callbacks } = renderControls(L, { focusT: 1, patentPositions: true });
+    const slider = screen.getByRole("slider", { name: "Fixed focus" }) as HTMLInputElement;
+    expect(slider.disabled).toBe(true);
+    expect(slider.value).toBe("0");
+    expect(screen.getByTitle("Fixed focus distance")).toContain(slider);
+    expect(screen.getByText(formatDist(0, L))).toBeTruthy();
+    expect(screen.queryByText("∞")).toBeNull();
+    fireEvent.change(slider, { target: { value: "1" } });
+    expect(callbacks.onFocusChange).not.toHaveBeenCalled();
+  });
+
+  it("remaps a finite far-end focus distance when zoom changes the endpoints", () => {
+    const zoom = buildVariableStopGapLens([
+      [1, 2],
+      [2, 3],
+      [3, 4],
+    ]);
+    const L: RuntimeLens = {
+      ...zoom,
+      focusRange: { kind: "finite", farFocusM: 0.6 },
+      zoomFarFocusM: [0.6, 0.6, 0.8],
+      zoomCloseFocusM: [0.3, 0.3, 0.4],
+    };
+    const { callbacks } = renderControls(L, { focusT: 0 });
+    expect(screen.queryByText("∞")).toBeNull();
+    fireEvent.change(screen.getByRole("slider", { name: "ZOOM" }), { target: { value: "1" } });
+    expect(callbacks.onZoomChange.mock.calls[0][1]).toBeCloseTo(1 / 3, 12);
+  });
+
+  it("shows the limit on an empty finite grid while keeping continuous controls available", () => {
+    renderControls(build(finiteFocusZoomFile()), { patentPositions: true });
+    expect(screen.getByText("No focus position is certified as source-tabulated")).toBeTruthy();
+    expect(screen.getByRole("slider", { name: "ZOOM" })).toBeTruthy();
+    expect(screen.getByRole("slider", { name: "FOCUS" })).toBeTruthy();
+  });
+
+  it("skips a zoom station with no focus rows and steps to a published row at the destination", () => {
+    const file = finiteFocusZoomFile();
+    const [wide, tele] = file.zoom!.stations;
+    file.zoom!.stations = [
+      { ...wide, publishedFocus: [0] },
+      { ...wide, focalLengthMm: 49.5 },
+      { ...tele, publishedFocus: [1] },
+    ];
+    for (const gap of Object.values(file.gaps!)) gap.values.splice(1, 0, [...gap.values[0]]);
+    const { callbacks } = renderControls(build(file), { patentPositions: true });
+    expect(screen.queryByRole("radio", { name: "Zoom 49.5 mm" })).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: "Zoom 50 mm" }));
+    expect(callbacks.onPatentStationChange).toHaveBeenCalledWith(1, 1);
+    expect(callbacks.onSliderPointerUp).toHaveBeenCalledOnce();
+  });
+
   it.each([
     [0.5, 2 / 3],
     [1, 1],

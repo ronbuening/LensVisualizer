@@ -83,6 +83,12 @@ function renderHeader(overrides: Partial<ComponentProps<typeof DiagramHeader>> =
 }
 
 describe("DiagramHeader", () => {
+  it("shows a static object source for finite-only rays", () => {
+    renderHeader({ L: lens({ focusRange: { kind: "fixed" } }) });
+    expect(screen.getByText("FROM OBJECT")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /FROM ∞|TRACKS FOCUS/ })).toBeNull();
+  });
+
   it("places taxonomy-labelled mount and format links after Flickr with canonical paths", () => {
     renderHeader({ L: lensWithCatalog({ lensMounts: ["leica-m"], imageFormat: "135-full-frame" }) });
 

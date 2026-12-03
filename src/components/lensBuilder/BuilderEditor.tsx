@@ -7,7 +7,13 @@ import {
   loadLenses,
   publicAuthoredInputForKey,
 } from "../../utils/catalog/lensCatalog.js";
-import { createTemplate, copyCatalogInput, type DraftValidation } from "../../lensBuilder/draft.js";
+import {
+  createTemplate,
+  copyCatalogInput,
+  setDraftFocusKind,
+  type DraftFocusKind,
+  type DraftValidation,
+} from "../../lensBuilder/draft.js";
 import { exportDataTs, exportJson, importJson, draftFilename } from "../../lensBuilder/serialize.js";
 import { requireUntrustedDraft, MAX_DRAFT_BYTES } from "../../lensBuilder/untrusted.js";
 import { LENS_KEY_PATTERN } from "../../optics/validation.js";
@@ -26,6 +32,7 @@ interface BuilderEditorProps {
   theme: Theme;
   validation: DraftValidation;
   pending: boolean;
+  focusT?: number;
   storageMessage?: string;
   hasBackup?: boolean;
   onDiscardBackup?: () => void;
@@ -43,6 +50,9 @@ interface BuilderEditorProps {
 const STARTING_LENSES = PUBLIC_CATALOG_KEYS.map((key) => ({ key, name: lensNameForKey(key) }))
   .map((lens) => ({ ...lens, search: `${lens.key} ${lens.name}`.toLowerCase() }))
   .sort((a, b) => a.name.localeCompare(b.name));
+
+const FIXED_FOCUS_HINT =
+  "Fixed keeps the close row from Infinity or the row nearest the preview from Finite. It uses that row’s modeled distance from a real object to the image. Leaving Fixed starts both rows at the retained spacing. The other original rows are discarded.";
 
 function download(text: string, filename: string, type: string): void {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -68,6 +78,7 @@ export default function BuilderEditor({
   theme: t,
   validation,
   pending,
+  focusT = 0,
   onChange: commitDraft,
   storageMessage,
   hasBackup,
@@ -144,6 +155,7 @@ export default function BuilderEditor({
   const disabledStyle = (disabled: boolean): CSSProperties =>
     disabled ? { opacity: 0.45, cursor: "not-allowed" } : {};
   const field = builderInputStyle(t, false, touch);
+  const focusRange = draft.focus.range;
 
   return (
     <BuilderTouchContext.Provider value={touch}>
@@ -433,13 +445,51 @@ export default function BuilderEditor({
                 onChange({ ...draft, aperture });
               }}
             />
+            <label style={{ display: "grid", alignContent: "start", gap: 3, minWidth: 0 }}>
+              <span style={builderCaptionStyle(t)}>Focus range</span>
+              <select
+                data-draft-edit
+                title={FIXED_FOCUS_HINT}
+                value={focusRange?.kind ?? "infinity"}
+                style={field}
+                onChange={(event) => {
+                  const kind = event.target.value as DraftFocusKind;
+                  run(() => {
+                    onChange(setDraftFocusKind(draft, kind, focusT));
+                    if (kind === "fixed") {
+                      setMessage(FIXED_FOCUS_HINT);
+                    } else if (focusRange?.kind === "fixed") {
+                      setMessage(
+                        `Both focus rows start with the retained fixed spacing. The other original rows were discarded. Edit the ${kind === "infinity" ? "infinity" : "far"} and close spacings for the new range.`,
+                      );
+                    } else setMessage("");
+                  });
+                }}
+              >
+                <option value="infinity">Infinity</option>
+                <option value="finite">Finite range</option>
+                <option value="fixed">Fixed distance</option>
+              </select>
+            </label>
             <CommitInput
-              label="Close focus (m)"
+              key={focusRange?.kind === "fixed" ? "fixed" : "close"}
+              label={focusRange?.kind === "fixed" ? "Fixed focus (m)" : "Close focus (m)"}
               value={draft.focus.closeFocusM}
               theme={t}
               numeric
               onCommit={(s) => onChange({ ...draft, focus: { ...draft.focus, closeFocusM: Number(s) } })}
             />
+            {focusRange?.kind === "finite" && (
+              <CommitInput
+                label="Far focus (m)"
+                value={focusRange.farFocusM}
+                theme={t}
+                numeric
+                onCommit={(s) =>
+                  onChange({ ...draft, focus: { ...draft.focus, range: { kind: "finite", farFocusM: Number(s) } } })
+                }
+              />
+            )}
             <CommitInput
               label="Vertical fill"
               title="layout.yScFill: the share of the diagram height the largest element fills"

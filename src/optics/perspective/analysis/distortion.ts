@@ -6,6 +6,7 @@
  * by the real optical prescription after movement.
  */
 
+import { assertFiniteFocusAnalysisAvailable } from "../../analysis/analysisMovementSupport.js";
 import { evenlySpacedSigned } from "../../analysis/sampling.js";
 
 import type { AnalysisRequest } from "../../analysis/request.js";
@@ -157,6 +158,7 @@ export function computePerspectiveDistortionAnalysis(
   request: AnalysisRequest,
   options: PerspectiveDistortionOptions = perspectiveAnalysisSamplingPlan(request).distortion,
 ): PerspectiveDistortionAnalysis {
+  assertFiniteFocusAnalysisAvailable("distortion", request.preparedGeometry.lens);
   const context = request.perspectiveTraceContext;
   if (!context) throw new Error("Movement-aware analysis requires a PerspectiveTraceContext");
   const verticalSensorV = options.verticalSensorV ?? evenlySpacedSigned(DEFAULT_VERTICAL_SAMPLE_COUNT);
