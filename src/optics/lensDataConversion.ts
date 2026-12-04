@@ -8,6 +8,7 @@ export { lensDataVersion } from "./prescription/ingestV2.js";
 export { ingestLens, ingestTeleconverter } from "./prescription/v1/ingest.js";
 export { V1_FLAT_RADIUS } from "./prescription/v1/ingestV1.js";
 export {
+  V1_FINITE_FOCUS_REFUSAL,
   V1_GROUP_STARTS,
   V1_PRINT_ORDER,
   V1_ROW_LISTS,

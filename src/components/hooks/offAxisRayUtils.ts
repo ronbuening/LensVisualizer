@@ -1,7 +1,13 @@
-import { computeOffAxisFieldGeometry, isOffAxisVectorFieldGeometry } from "../../optics/analysis.js";
+import {
+  computeOffAxisFieldGeometry,
+  isOffAxisVectorFieldGeometry,
+  modeledFiniteHalfField,
+  solveModeledFiniteChiefRay,
+} from "../../optics/analysis.js";
 import {
   eflAtZoomClamped as eflAtZoom,
   halfFieldAtZoom,
+  isFiniteOnlyFocus,
   landImageSurfaceMeridional,
   prepareRuntimeState,
   stateWithZ,
@@ -9,11 +15,17 @@ import {
   traceRayVector,
   tracingHalfFieldAtZoom,
 } from "../../optics/optics.js";
-import type { VectorFieldRayLaunch } from "../../optics/fieldGeometry.js";
+import {
+  computeFieldGeometryAtState,
+  closeFocusFieldAngleDegForRuntimeLens,
+  type VectorFieldRayLaunch,
+} from "../../optics/fieldGeometry.js";
 import { isFisheyeProjection, projectionImageHeightForLensAngle } from "../../optics/projection.js";
 import { ENABLE_EDGE_PROJECTION } from "../../utils/featureFlags.js";
+import { fanLaunchSemiDiameter, type FanLaunchInput } from "./raySegmentUtils.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { OffAxisMode } from "../../types/state.js";
+import type { PreparedGeometry } from "../../optics/types.js";
 
 export type OffAxisTraceGeometry =
   | {
@@ -52,6 +64,48 @@ function idealOffAxisImageHeight(L: RuntimeLens, zoomT: number, fieldAngleDeg: n
   return -projectionImageHeightForLensAngle(L, eflAtZoom(zoomT, L), thetaRad, zoomT);
 }
 
+/** The diagram and legend use the same fraction of the finite chief-ray field. */
+export function finiteDiagramFieldAngle(L: RuntimeLens, state: PreparedGeometry): number | null {
+  const halfField = modeledFiniteHalfField(state);
+  return halfField === null ? null : halfField * L.offAxisFieldFrac;
+}
+
+/**
+ * Offset semi-height about the chief for an off-axis diagram fan.
+ *
+ * A slope fan offsets its rays at the first vertex, so in Tracks Focus it uses the object-point fan height
+ * (`fanLaunchSemiDiameter`). A vector fan offsets at its bounding-sphere launch, away from the first vertex, so it
+ * keeps the paraxial entrance pupil.
+ *
+ * @returns offset semi-height in mm
+ */
+export function offAxisFanLaunchSemiDiameter(geometry: OffAxisTraceGeometry, input: FanLaunchInput): number {
+  return geometry.kind === "vector" ? input.currentEPSD : fanLaunchSemiDiameter(input);
+}
+
+/**
+ * Diagram off-axis field fraction at the current focus. Near 1:1 a fixed field angle lands beyond the format and can
+ * start outside the front rim, so the fan narrows to the angle whose chief ray lands on the infinity fan's image point
+ * (`closeFocusFieldAngleDegForRuntimeLens`). The infinity fan's angle is the static half field the legend prints. The
+ * fan never widens past the state's own field, which already shrinks where the chief ray clips. Infinity focus,
+ * fisheyes and folded paths keep the fraction.
+ *
+ * @returns fraction of the state's half field, and the infinity fan's field angle when the fan narrowed
+ */
+function closeFocusField(
+  L: RuntimeLens,
+  { fieldFrac, focusT, zoomT, aberrationT }: { fieldFrac: number; focusT: number; zoomT: number; aberrationT: number },
+): { fieldFrac: number; imageFieldAngleDeg: number | null } {
+  const unchanged = { fieldFrac, imageFieldAngleDeg: null };
+  const infinityFieldDeg = halfFieldAtZoom(zoomT, L) * fieldFrac;
+  if (!Number.isFinite(infinityFieldDeg)) return unchanged;
+  const narrowedDeg = closeFocusFieldAngleDegForRuntimeLens(infinityFieldDeg, focusT, zoomT, L, aberrationT);
+  if (narrowedDeg === infinityFieldDeg) return unchanged;
+  const halfFieldDeg = computeFieldGeometryAtState(focusT, zoomT, L, aberrationT).halfFieldDeg;
+  if (!Number.isFinite(halfFieldDeg) || halfFieldDeg <= 0 || narrowedDeg >= halfFieldDeg * fieldFrac) return unchanged;
+  return { fieldFrac: narrowedDeg / halfFieldDeg, imageFieldAngleDeg: infinityFieldDeg };
+}
+
 export function computeOffAxisTraceGeometry({
   L,
   zPos,
@@ -73,6 +127,26 @@ export function computeOffAxisTraceGeometry({
   sy: (y: number) => number;
   showOffAxis: OffAxisMode;
 }): OffAxisTraceGeometry | null {
+  if (isFiniteOnlyFocus(L)) {
+    const prepared = prepareRuntimeState(L, focusT, zoomT, aberrationT);
+    const fieldAngleDeg = finiteDiagramFieldAngle(L, prepared);
+    if (fieldAngleDeg === null) return null;
+    const chief = solveModeledFiniteChiefRay(stateWithZ(prepared, zPos), fieldAngleDeg);
+    if (!chief) return null;
+    // Both hooks offset this first-vertex launch by h and h*focusK, which keeps the chief's source point fixed.
+    const uField = chief.direction[1] / chief.direction[2];
+    const yChief = chief.origin[1] + (zPos[0] - chief.origin[2]) * uField;
+    const useEdge = ENABLE_EDGE_PROJECTION && showOffAxis === "edge";
+    let edgeEnd: number[] = [];
+    if (useEdge) {
+      const traced = traceRay(yChief, uField, zPos, focusT, zoomT, undefined, false, L, aberrationT);
+      const height = chiefEndHeight(L, IMG_MM, zPos[L.N - 1], traced.y, traced.u);
+      if (!Number.isFinite(height)) return null;
+      const [edgeZ, edgeY] = imageEdgeEnd(L, IMG_MM, height);
+      edgeEnd = [sx(edgeZ), sy(edgeY)];
+    }
+    return { kind: "slope", fieldAngleDeg, uField, yChief, edgeEnd, useEdge };
+  }
   const halfDeg = halfFieldAtZoom(zoomT, L);
   const tracingDeg = tracingHalfFieldAtZoom(zoomT, L);
   const useEdge = ENABLE_EDGE_PROJECTION && showOffAxis === "edge";
@@ -84,7 +158,8 @@ export function computeOffAxisTraceGeometry({
   const rectilinearTraceScale = halfDeg > 0 && Number.isFinite(tracingDeg) ? Math.min(1, tracingDeg / halfDeg) : 1;
   const fieldFrac = isFisheye ? L.offAxisFieldFrac : L.offAxisFieldFrac * rectilinearTraceScale;
   const state = stateWithZ(prepareRuntimeState(L, focusT, zoomT, aberrationT), zPos);
-  const geometry = computeOffAxisFieldGeometry(state, fieldFrac);
+  const field = closeFocusField(L, { fieldFrac, focusT, zoomT, aberrationT });
+  const geometry = computeOffAxisFieldGeometry(state, field.fieldFrac);
   if (geometry === null) return null;
 
   if (isOffAxisVectorFieldGeometry(geometry)) {
@@ -107,7 +182,8 @@ export function computeOffAxisTraceGeometry({
 
   const { uField, yChief, fieldAngleDeg } = geometry;
 
-  const idealEdgeImgH = idealOffAxisImageHeight(L, zoomT, fieldAngleDeg);
+  // A narrowed fan targets the infinity fan's image point, so its ideal edge keeps the infinity angle.
+  const idealEdgeImgH = idealOffAxisImageHeight(L, zoomT, field.imageFieldAngleDeg ?? fieldAngleDeg);
   let edgeImgH = idealEdgeImgH;
   if (useEdge) {
     const chiefTrace = traceRay(yChief, uField, zPos, focusT, zoomT, undefined, false, L, aberrationT);

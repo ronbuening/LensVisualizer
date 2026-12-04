@@ -102,7 +102,7 @@ function LensBuilderEditor({
     if (!fallback.ok) throw new Error(fallback.issues.join("\n"));
     return { result, lens: result.ok ? result.lens : fallback.lens, draft: initial.draft };
   });
-  const [state, dispatch, isWide] = useLensState([initial.draft.key], initial.draft.key);
+  const [state, dispatch, isWide] = useLensState([initial.draft.key], initial.draft.key, undefined, build.lens);
   /* The element whose editor card is hovered or focused; the diagram highlights it like its own hover. */
   const [highlight, setHighlight] = useState<number | null>(null);
   /* Theme and ray-toggle preferences are shared with the lens pages, as on any viewer route. */
@@ -258,6 +258,7 @@ function LensBuilderEditor({
                       theme={theme}
                       validation={build.result}
                       pending={draft !== build.draft}
+                      focusT={state.sliders.focusT}
                       storageMessage={[recoveryNotice, storageMessage].filter(Boolean).join(" ")}
                       hasBackup={hasBackup}
                       onDiscardBackup={discardBackup}
