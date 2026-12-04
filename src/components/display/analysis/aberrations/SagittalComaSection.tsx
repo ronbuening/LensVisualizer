@@ -1,6 +1,6 @@
 import { AberrationValueDisplay } from "../analysisUi.js";
 import SagittalComaPlot from "../SagittalComaPlot.js";
-import type { SagittalComaResult } from "../../../../optics/analysis.js";
+import type { SagittalComaResult } from "../../../hooks/analysisTransport.js";
 import type { Theme } from "../../../../types/theme.js";
 import { formatComaSpanUm } from "./format.js";
 import SectionHeader from "./SectionHeader.js";

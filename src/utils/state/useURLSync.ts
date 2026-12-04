@@ -22,6 +22,8 @@ import {
 import type { LensState, LensAction } from "../../types/state.js";
 import { resolveOpticalConfigurationKey } from "../catalog/lensCatalog.js";
 import { resolveTeleconverterKey } from "../catalog/teleconverterCatalog.js";
+import { loadedFocusRange } from "./useLensState.js";
+import { isFixedFocus } from "../../optics/optics.js";
 
 const URL_UPDATE_DEBOUNCE_MS = 100;
 
@@ -115,8 +117,15 @@ export default function useURLSync(
       dispatch({ type: APPLY_URL_VIEW_STATE, state: urlState });
       const zoomAction = zoomActionFromFocalLength(parsed.zoom ?? null, stateRef.current, comparisonLenses);
       if (zoomAction) dispatch(zoomAction);
+      if (
+        urlState.configurationKey &&
+        parsed.focus &&
+        isFixedFocus({ focusRange: loadedFocusRange(urlState.configurationKey) })
+      ) {
+        updateURLWithSliders();
+      }
     },
-    [comparisonLenses, dispatch],
+    [comparisonLenses, dispatch, updateURLWithSliders],
   );
 
   useEffect(() => {

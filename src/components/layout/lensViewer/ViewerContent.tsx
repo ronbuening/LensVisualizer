@@ -8,15 +8,9 @@
 import ComparisonContent from "../../../comparison/ComparisonContent.js";
 import SingleLensContent from "../SingleLensContent.js";
 import type { ComparisonLensesResult } from "../../../comparison/useComparisonMode.js";
-import type {
-  AperturePairResult,
-  FocusPairResult,
-  MovementPairResult,
-  ZoomPairResult,
-} from "../../../comparison/comparisonSliders.js";
 import type { Theme } from "../../../types/theme.js";
 import type { DesktopView, LensAction, MobileView } from "../../../types/state.js";
-import type { Dispatch } from "react";
+import { memo, type Dispatch } from "react";
 
 interface ViewerContentProps {
   theme: Theme;
@@ -28,26 +22,9 @@ interface ViewerContentProps {
   /** Converter mounted on the single-lens diagram; null = bare lens. */
   teleconverterKey: string | null;
   comparisonLenses: ComparisonLensesResult;
-  focusPair: FocusPairResult | null;
-  aperturePair: AperturePairResult | null;
-  zoomPair: ZoomPairResult | null;
-  movementPair: MovementPairResult | null;
   scaleRatios: { a: number; b: number } | null;
   maxHeaderHeight: number;
   onHeaderHeight: (panelId: string, height: number) => void;
-  flashPanel: string | null;
-  sharedFocusT: number;
-  sharedStopdownT: number;
-  sharedZoomT: number;
-  sharedShiftMm: number;
-  sharedTiltDeg: number;
-  onSharedFocusChange: (value: number) => void;
-  onSharedStopdownChange: (value: number) => void;
-  onSharedShiftChange: (value: number) => void;
-  onSharedTiltChange: (value: number) => void;
-  onFocusPointerDown: () => void;
-  onAperturePointerDown: () => void;
-  onSliderPointerUp: () => void;
   dispatch: Dispatch<LensAction>;
   showEffectiveFocalLength: boolean;
   showEffectiveAperture: boolean;
@@ -57,7 +34,7 @@ interface ViewerContentProps {
   markdown: string | null | undefined;
 }
 
-export default function ViewerContent({
+function ViewerContent({
   theme: t,
   isWide,
   comparing,
@@ -66,26 +43,9 @@ export default function ViewerContent({
   diagramLensKey,
   teleconverterKey,
   comparisonLenses,
-  focusPair,
-  aperturePair,
-  zoomPair,
-  movementPair,
   scaleRatios,
   maxHeaderHeight,
   onHeaderHeight,
-  flashPanel,
-  sharedFocusT,
-  sharedStopdownT,
-  sharedZoomT,
-  sharedShiftMm,
-  sharedTiltDeg,
-  onSharedFocusChange,
-  onSharedStopdownChange,
-  onSharedShiftChange,
-  onSharedTiltChange,
-  onFocusPointerDown,
-  onAperturePointerDown,
-  onSliderPointerUp,
   dispatch,
   showEffectiveFocalLength,
   showEffectiveAperture,
@@ -102,26 +62,9 @@ export default function ViewerContent({
         lensKeyA={lensKeyA}
         lensKeyB={lensKeyB}
         comparisonLenses={comparisonLenses}
-        focusPair={focusPair}
-        aperturePair={aperturePair}
-        zoomPair={zoomPair}
-        movementPair={movementPair}
         scaleRatios={scaleRatios}
         maxHeaderHeight={maxHeaderHeight}
         onHeaderHeight={onHeaderHeight}
-        flashPanel={flashPanel}
-        sharedFocusT={sharedFocusT}
-        sharedStopdownT={sharedStopdownT}
-        sharedZoomT={sharedZoomT}
-        sharedShiftMm={sharedShiftMm}
-        sharedTiltDeg={sharedTiltDeg}
-        onSharedFocusChange={onSharedFocusChange}
-        onSharedStopdownChange={onSharedStopdownChange}
-        onSharedShiftChange={onSharedShiftChange}
-        onSharedTiltChange={onSharedTiltChange}
-        onFocusPointerDown={onFocusPointerDown}
-        onAperturePointerDown={onAperturePointerDown}
-        onSliderPointerUp={onSliderPointerUp}
         dispatch={dispatch}
         showEffectiveFocalLength={showEffectiveFocalLength}
         showEffectiveAperture={showEffectiveAperture}
@@ -142,3 +85,5 @@ export default function ViewerContent({
     />
   );
 }
+
+export default memo(ViewerContent);

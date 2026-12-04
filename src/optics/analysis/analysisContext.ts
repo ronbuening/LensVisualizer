@@ -6,6 +6,8 @@
  * memoizes each analysis result on first read so sibling panels do not repeat ray sweeps.
  */
 
+import { computeFocusBreathingSeries } from "./summary/breathing.js";
+import { summarizeChromaticFieldFocus } from "./aberration/fieldCurvature.js";
 import { analysisJobs } from "./analysisJobs.js";
 import { computeLongitudinalChromaticFocus } from "./chromatic/analysis.js";
 import { createAnalysisRequest } from "./request.js";
@@ -37,6 +39,11 @@ export interface AnalysisComputationContext extends AnalysisComputationContextPa
   perspectiveCacheKey: string;
   movementActive: boolean;
   sectionAvailability: (section: AnalysisSectionId) => AnalysisSectionAvailability;
+  computeFocusBreathingSeries: () => ReturnType<typeof computeFocusBreathingSeries>;
+  computeChromaticFieldFocusSummary: () => {
+    result: ReturnType<typeof analysisJobs.computeFieldCurvatureBundle>["chromaticFieldCurvature"];
+    summary: ReturnType<typeof summarizeChromaticFieldFocus>;
+  };
   computeOpticalSummary: () => ReturnType<typeof analysisJobs.computeOpticalSummary>;
   computeDistortionCurve: () => ReturnType<typeof analysisJobs.computeDistortionCurve>;
   computeDistortionFieldGrid: () => ReturnType<typeof analysisJobs.computeDistortionFieldGrid>;
@@ -93,6 +100,8 @@ export function createAnalysisComputationContext(
     return compute();
   };
   const perspectiveJobs = createPerspectiveAnalysisJobs(request);
+  let breathingSeries: ReturnType<typeof computeFocusBreathingSeries> | undefined;
+  let chromaticFieldFocus: ReturnType<AnalysisComputationContext["computeChromaticFieldFocusSummary"]> | undefined;
   let opticalSummary: ReturnType<typeof analysisJobs.computeOpticalSummary> | undefined;
   let distortionCurve: ReturnType<typeof analysisJobs.computeDistortionCurve> | undefined;
   let distortionFieldGrid: ReturnType<typeof analysisJobs.computeDistortionFieldGrid> | undefined;
@@ -127,8 +136,16 @@ export function createAnalysisComputationContext(
     },
     perspectiveCacheKey,
     movementActive: perspectiveTraceContext?.pose.active ?? false,
-    sectionAvailability: (section) => analysisSectionAvailability(section, perspectiveTraceContext),
+    sectionAvailability: (section) => analysisSectionAvailability(section, perspectiveTraceContext, preparedState.lens),
     ...perspectiveJobs,
+    computeFocusBreathingSeries: () => (breathingSeries ??= computeFocusBreathingSeries(request)),
+    computeChromaticFieldFocusSummary: () => {
+      if (!chromaticFieldFocus) {
+        const result = context.computeFieldCurvatureBundle().chromaticFieldCurvature;
+        chromaticFieldFocus = { result, summary: summarizeChromaticFieldFocus(result) };
+      }
+      return chromaticFieldFocus;
+    },
     computeOpticalSummary: () =>
       (opticalSummary ??= computeSection("summary", () => analysisJobs.computeOpticalSummary(request))),
     computeDistortionCurve: () =>

@@ -17,8 +17,8 @@
  * (prerender, sitemap, seo-audit) read this JSON instead of scanning the
  * filesystem independently.
  *
- * Also emits client-metadata.json, a public display projection without build-only Git details,
- * teleconverter-summaries.json, which pairs each teleconverter with the visible lenses it can mount on, and
+ * Also emits client-metadata.json, a public display projection without build-only Git details, lens-files.json, which
+ * maps each lens key to its data file so the viewer can fetch one prescription, teleconverter-summaries.json, which pairs each teleconverter with the visible lenses it can mount on, and
  * changelog.json, the validated changelog compiled from the entry files under src/content/changelog/.
  *
  * Run before `vite build` so the generated file is available to the bundler.
@@ -55,6 +55,7 @@ const MAKER_PREFIXES_FILE = join(OUT_DIR, "maker-prefixes.json");
 const MAKER_DETAILS_FILE = join(ROOT, "src", "utils", "catalog", "makerDetails.ts");
 const ASSIGNEE_CORPORATE_HISTORY_FILE = join(ROOT, "src", "utils", "catalog", "assigneeCorporateHistory.ts");
 const LENS_SUMMARIES_FILE = join(OUT_DIR, "lens-summaries.json");
+const LENS_FILES_FILE = join(OUT_DIR, "lens-files.json");
 const TELECONVERTER_SUMMARIES_FILE = join(OUT_DIR, "teleconverter-summaries.json");
 const CHANGELOG_FILE = join(OUT_DIR, "changelog.json");
 /* The fit predicate is import-free TypeScript, so plain Node's type stripping loads the same code the viewer runs. */
@@ -100,6 +101,23 @@ async function collectLensSummaries() {
   const summaries = lensModules.map(({ data }) => lensSummary(data));
   /* Match the catalog's display ordering (sorted by name) */
   return { lensModules, lensSummaries: summaries.sort((a, b) => a.name.localeCompare(b.name)) };
+}
+
+/**
+ * Map each lens key to its data file, as a path under src/lens-data without the `.data.ts` suffix.
+ *
+ * The viewer loads one prescription at a time, so it has to find a lens's file without evaluating every file.
+ */
+function lensFilesByKey(lensModules) {
+  const files = {};
+  for (const { data, filePath } of [...lensModules].sort((a, b) => (a.data.key < b.data.key ? -1 : 1))) {
+    const file = relative(LENS_DATA_DIR, filePath).replaceAll("\\", "/");
+    if (Object.hasOwn(files, data.key)) {
+      throw new Error(`Two lens-data files share the key "${data.key}": ${files[data.key]}.data.ts and ${file}`);
+    }
+    files[data.key] = file.replace(/\.data\.ts$/, "");
+  }
+  return files;
 }
 
 /* ── Teleconverter summaries ──────────────────────────────────────────── */
@@ -274,6 +292,8 @@ async function main() {
 
   writeFileSync(LENS_SUMMARIES_FILE, JSON.stringify(lensSummaries) + "\n", "utf-8");
   console.log(`Lens summaries written to ${LENS_SUMMARIES_FILE} (${lensSummaries.length} lenses)`);
+
+  writeFileSync(LENS_FILES_FILE, JSON.stringify(lensFilesByKey(lensModules)) + "\n", "utf-8");
 
   writeFileSync(
     TELECONVERTER_SUMMARIES_FILE,

@@ -7,7 +7,16 @@
  * the diagram is the tab switcher.
  */
 
-import { useEffect, useCallback, useLayoutEffect, useRef, type CSSProperties, type ReactNode, type Ref } from "react";
+import {
+  memo,
+  useEffect,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  type CSSProperties,
+  type ReactNode,
+  type Ref,
+} from "react";
 import usePrefersReducedMotion from "../../utils/usePrefersReducedMotion.js";
 import type { Theme } from "../../types/theme.js";
 import { panelCard } from "../../utils/style/styles.js";
@@ -37,7 +46,7 @@ interface AnalysisDrawerProps {
   children: ReactNode;
 }
 
-export default function AnalysisDrawer({
+const AnalysisDrawer = memo(function AnalysisDrawer({
   open,
   onClose,
   activeTab,
@@ -172,7 +181,9 @@ export default function AnalysisDrawer({
       </div>
     </div>
   );
-}
+});
+
+export default AnalysisDrawer;
 
 /**
  * Horizontal scroll that brings a tab fully into its strip with TAB_SCROLL_MARGIN to spare.

@@ -2,7 +2,7 @@
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import ComparisonContent from "../../../src/comparison/ComparisonContent.js";
+import ComparisonContent, { ComparisonSliderContext } from "../../../src/comparison/ComparisonContent.js";
 import {
   computeAperturePair,
   computeFocusPair,
@@ -53,38 +53,42 @@ describe("ComparisonContent", () => {
     const LB = buildSimplePositiveElementLens("comparison-b");
     const dispatch = vi.fn();
 
-    const { rerender } = render(
-      <ComparisonContent
-        theme={themes.dark}
-        isWide={true}
-        lensKeyA="lens-a"
-        lensKeyB="lens-b"
-        comparisonLenses={{ LA, LB }}
-        focusPair={computeFocusPair(0.2, LA, LB)}
-        aperturePair={computeAperturePair(0.1, LA, LB)}
-        zoomPair={computeZoomPair(0, LA, LB)}
-        movementPair={computeMovementPair(0, 0, LA, LB)}
-        scaleRatios={null}
-        maxHeaderHeight={0}
-        onHeaderHeight={vi.fn()}
-        flashPanel={null}
-        sharedFocusT={0.2}
-        sharedStopdownT={0.1}
-        sharedZoomT={0}
-        sharedShiftMm={0}
-        sharedTiltDeg={0}
-        onSharedFocusChange={vi.fn()}
-        onSharedStopdownChange={vi.fn()}
-        onSharedShiftChange={vi.fn()}
-        onSharedTiltChange={vi.fn()}
-        onFocusPointerDown={vi.fn()}
-        onAperturePointerDown={vi.fn()}
-        onSliderPointerUp={vi.fn()}
-        dispatch={dispatch}
-        showEffectiveFocalLength={false}
-        showEffectiveAperture={false}
-      />,
+    const sliders = {
+      focusPair: computeFocusPair(0.2, LA, LB),
+      aperturePair: computeAperturePair(0.1, LA, LB),
+      zoomPair: computeZoomPair(0, LA, LB),
+      movementPair: computeMovementPair(0, 0, LA, LB),
+      sharedFocusT: 0.2,
+      sharedStopdownT: 0.1,
+      sharedZoomT: 0,
+      sharedShiftMm: 0,
+      sharedTiltDeg: 0,
+      onSharedFocusChange: vi.fn(),
+      onSharedStopdownChange: vi.fn(),
+      onSharedShiftChange: vi.fn(),
+      onSharedTiltChange: vi.fn(),
+      onFocusPointerDown: vi.fn(),
+      onAperturePointerDown: vi.fn(),
+      onSliderPointerUp: vi.fn(),
+    };
+    const content = (isWide: boolean) => (
+      <ComparisonSliderContext.Provider value={sliders}>
+        <ComparisonContent
+          theme={themes.dark}
+          isWide={isWide}
+          lensKeyA="lens-a"
+          lensKeyB="lens-b"
+          comparisonLenses={{ LA, LB }}
+          scaleRatios={null}
+          maxHeaderHeight={0}
+          onHeaderHeight={vi.fn()}
+          dispatch={dispatch}
+          showEffectiveFocalLength={false}
+          showEffectiveAperture={false}
+        />
+      </ComparisonSliderContext.Provider>
     );
+    const { rerender } = render(content(true));
 
     expect(screen.getByTestId("comparison-layout").textContent).toBe("lens-a vs lens-b");
     expect(screen.getByTestId("shared-sliders")).toBeTruthy();
@@ -110,38 +114,7 @@ describe("ComparisonContent", () => {
     expect(dispatch).toHaveBeenCalledWith({ type: SET_GROUP_MOVEMENT, open: true, mode: "focus" });
 
     /* Mobile comparison keeps each pane's own pill launcher. */
-    rerender(
-      <ComparisonContent
-        theme={themes.dark}
-        isWide={false}
-        lensKeyA="lens-a"
-        lensKeyB="lens-b"
-        comparisonLenses={{ LA, LB }}
-        focusPair={computeFocusPair(0.2, LA, LB)}
-        aperturePair={computeAperturePair(0.1, LA, LB)}
-        zoomPair={computeZoomPair(0, LA, LB)}
-        movementPair={computeMovementPair(0, 0, LA, LB)}
-        scaleRatios={null}
-        maxHeaderHeight={0}
-        onHeaderHeight={vi.fn()}
-        flashPanel={null}
-        sharedFocusT={0.2}
-        sharedStopdownT={0.1}
-        sharedZoomT={0}
-        sharedShiftMm={0}
-        sharedTiltDeg={0}
-        onSharedFocusChange={vi.fn()}
-        onSharedStopdownChange={vi.fn()}
-        onSharedShiftChange={vi.fn()}
-        onSharedTiltChange={vi.fn()}
-        onFocusPointerDown={vi.fn()}
-        onAperturePointerDown={vi.fn()}
-        onSliderPointerUp={vi.fn()}
-        dispatch={dispatch}
-        showEffectiveFocalLength={false}
-        showEffectiveAperture={false}
-      />,
-    );
+    rerender(content(false));
     expect(screen.queryByTestId("shared-analysis-dock")).toBeNull();
   });
 
@@ -153,26 +126,9 @@ describe("ComparisonContent", () => {
         lensKeyA="lens-a"
         lensKeyB="lens-b"
         comparisonLenses={{ error: "boom", failedKeys: "lens-a vs lens-b" }}
-        focusPair={null}
-        aperturePair={null}
-        zoomPair={null}
-        movementPair={null}
         scaleRatios={null}
         maxHeaderHeight={0}
         onHeaderHeight={vi.fn()}
-        flashPanel={null}
-        sharedFocusT={0}
-        sharedStopdownT={0}
-        sharedZoomT={0}
-        sharedShiftMm={0}
-        sharedTiltDeg={0}
-        onSharedFocusChange={vi.fn()}
-        onSharedStopdownChange={vi.fn()}
-        onSharedShiftChange={vi.fn()}
-        onSharedTiltChange={vi.fn()}
-        onFocusPointerDown={vi.fn()}
-        onAperturePointerDown={vi.fn()}
-        onSliderPointerUp={vi.fn()}
         dispatch={vi.fn()}
         showEffectiveFocalLength={false}
         showEffectiveAperture={false}

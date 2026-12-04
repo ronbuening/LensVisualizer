@@ -285,6 +285,7 @@ describe("analysis chart coverage", () => {
   it("renders LoCA and off-axis fan as the chromatic overlay panels", () => {
     const { container } = render(
       <ChromaticOverlayContent
+        chromaticSpreadStale
         chromaticRayFanSpread={{
           axialInterceptSpreadMm: 0.0004,
           imagePlaneHeightSpreadMm: 0,
@@ -327,6 +328,14 @@ describe("analysis chart coverage", () => {
     expect(screen.queryByText("0.8 µm")).toBeNull();
 
     const charts = Array.from(container.querySelectorAll("svg"));
+    const inset = screen.getByText("LoCA").closest("g[aria-busy]");
+    expect(inset?.getAttribute("aria-busy")).toBe("true");
+    expect(inset?.getAttribute("opacity")).toBe("0.65");
+    const axial = screen.getByText(/LoCA \/ AXIAL COLOR /);
+    expect(axial.getAttribute("aria-busy")).toBe("true");
+    expect(axial.style.opacity).toBe("0.65");
+    expect(screen.getByText(/OFF-AXIS FAN/).closest("[aria-busy], [style*='opacity']")).toBeNull();
+    expect(charts[1].querySelector("[aria-busy]")).toBeNull();
     expect(charts).toHaveLength(2);
     expect(charts.map((chart) => chart.getAttribute("width"))).toEqual(["340", "340"]);
     expect(charts.map((chart) => chart.getAttribute("height"))).toEqual(["280", "280"]);

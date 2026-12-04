@@ -13,6 +13,7 @@ import { createPerspectiveTraceContext } from "../../../../../src/optics/perspec
 import type { PerspectiveTraceContext } from "../../../../../src/optics/perspective/trace.js";
 import type { Ray3, Vec3 } from "../../../../../src/optics/types.js";
 import {} from "../../../../../src/utils/catalog/lensCatalog.js";
+import { finiteFocusLensFile } from "../../testLensFixtures.js";
 
 const L = buildLens(CATALOG_CONSTRUCTION_FIXTURES["nikon-pc-nikkor-19mm-f4e-ed"]);
 const STATE = prepareRuntimeState(L, 0, 0);
@@ -50,6 +51,18 @@ function expectVecClose(actual: Vec3, expected: Vec3, precision = 8): void {
 }
 
 describe("perspective pupil analysis", () => {
+  it("refuses angular pupil sampling for a finite-only lens", () => {
+    const file = finiteFocusLensFile();
+    file.catalog = { imageFormat: "135-full-frame", imageCircleMm: 1 };
+    const camera = createPerspectiveTraceContext({
+      preparedState: prepareRuntimeState(buildLens(file), 0, 0),
+      movement: { shiftMm: 0.01, tiltDeg: 0 },
+    });
+    expect(() => computePerspectivePupilAnalysis(request(camera), { fieldSampling: { focalLengthMm: 50 } })).toThrow(
+      /not available for finite-focus lenses/i,
+    );
+  });
+
   it.each(["settled", "interactive"] as const)(
     "reads aperture and %s sampling from the shared request",
     (analysisQuality) => {
