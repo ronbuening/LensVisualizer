@@ -9,7 +9,7 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1270** lenses scanned
+- **1276** lenses scanned
 - **1689** total code-only elements found
 - **314** elements in this report
 - **127** distinct lens files affected
