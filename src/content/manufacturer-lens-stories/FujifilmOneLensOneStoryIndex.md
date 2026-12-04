@@ -25,7 +25,7 @@ Fujifilm's official _One Lens, One Story_ series ran for 12 installments in 2015
 | 2015-09-02 | XF27mmF2.8 and the X100 lens | [One Lens, One Story #6](https://www.fujifilm-x.com/global/stories/one-lens-one-story-6/) | [XF27mmF2.8](/lens/fujifilm-fujinon-xf-27mm-f28) · [X100 23mmF2](/lens/fujifilm-x100-23f2) |
 | 2015-08-28 | XF27mmF2.8 | [One Lens, One Story #5](https://www.fujifilm-x.com/global/stories/one-lens-one-story-5/) | [XF27mmF2.8](/lens/fujifilm-fujinon-xf-27mm-f28) |
 | 2015-08-26 | XF35mmF1.4 R | [One Lens, One Story #4](https://www.fujifilm-x.com/global/stories/one-lens-one-story-4/) | [XF35mmF1.4 R](/lens/fujifilm-xf35-f14-r) |
-| 2015-08-24 | XF60mmF2.4 R Macro | [One Lens, One Story #3](https://www.fujifilm-x.com/global/stories/one-lens-one-story-3/) | [XF60mmF2.4 R Macro](/lens/fujifilm-xf60-f24-r-macro) · [XF16mmF1.4 R WR (floating-focus comparison)](/lens/fujifilm-fujinon-xf-16mm-f14-r-wr) |
+| 2015-08-24 | XF60mmF2.4 R Macro | [One Lens, One Story #3](https://www.fujifilm-x.com/global/stories/one-lens-one-story-3/) | [XF60mmF2.4 R Macro](/lens/fujifilm-xf60-f24-r-macro) |
 | 2015-08-21 | XF23mmF1.4 R | [One Lens, One Story #2](https://www.fujifilm-x.com/global/stories/one-lens-one-story-2/) | [XF23mmF1.4 R](/lens/fujinon-xf-23mm-f14-r) |
 | 2015-08-19 | XF14mmF2.8 R | [One Lens, One Story #1](https://www.fujifilm-x.com/global/stories/one-lens-one-story-1/) | [XF14mm F2.8 R](/lens/fujifilm-fujinon-xf-14mm-f28-r) |
 

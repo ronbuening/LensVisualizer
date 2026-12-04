@@ -18,7 +18,7 @@ The collection is unusual in this index for how far back its subject matter reac
 
 | Story | Subject | Official article | Surface & Stop |
 | --- | --- | --- | --- |
-| Inventions signed Pierre Angénieux | The Pictograph and the 1950 Retrofocus | [Read at Angénieux](https://www.angenieux.com/our-story/inventions-signed-pierre-angenieux/) | [Retrofocus R1 35mm f/2.5](/lens/angenieux-retrofocus-r1-35mm-f25) · [Retrofocus R11 28mm f/3.5](/lens/angenieux-retrofocus-r11-28mm-f35) · [Retrofocus R61 24mm f/3.5](/lens/angenieux-retrofocus-r61-24mm-f35) |
+| Inventions signed Pierre Angénieux | The Pictograph and the 1950 Retrofocus | [Read at Angénieux](https://www.angenieux.com/our-story/inventions-signed-pierre-angenieux/) | [Retrofocus R1 35mm f/2.5](/lens/angenieux-retrofocus-r1-35mm-f25) · [Retrofocus R11 28mm f/3.5](/lens/angenieux-retrofocus-r11-28mm-f35) |
 | The Zoom innovations at Angénieux | Zoom optical and mechanical architecture | [Read at Angénieux](https://www.angenieux.com/our-story/the-zoom-innovations-at-angenieux/) | — |
 | The Primes at Angénieux | The first cine primes of 1951 and the f/0.95 of 1953 | [Read at Angénieux](https://www.angenieux.com/our-story/the-primes-at-angenieux/) | — |
 | Angénieux & Space | Optics flown on Ranger, Gemini, Apollo and Skylab | [Read at Angénieux](https://www.angenieux.com/our-story/angenieux-space/) | [Type M1 25mm f/0.95 (Ranger 7–9)](/lens/angenieux-type-m1-25mm-f095) |

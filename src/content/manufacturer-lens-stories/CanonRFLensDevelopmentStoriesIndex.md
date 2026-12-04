@@ -67,7 +67,7 @@ The RF28–70mm F2.8 interview was conducted for Canon by an outside editor. The
 
 On 2025-12-15, Canon Japan published companion [stills](https://personal.canon.jp/articles/interview/developer-creator-rfhybridlens-series-01) and [video](https://personal.canon.jp/articles/interview/developer-creator-rfhybridlens-series-02) roundtables. The creators discuss shooting with the hybrid lenses alongside the engineers responsible for optics, mechanics, and firmware.
 
-**Open on Surface & Stop:** [RF20mm F1.4 L VCM](/lens/canon-rf-20mm-f14-l-vcm) · [RF24mm F1.4 L VCM](/lens/canon-rf-24mm-f14-l-vcm) · [RF35mm F1.4 L VCM](/lens/canon-rf-35mm-f14-l-vcm) · [RF50mm F1.4 L VCM](/lens/canon-rf-50mm-f14-l-vcm) · [RF85mm F1.4 L VCM](/lens/canon-rf-85mm-f14-l-vcm) · [RF24–105mm F2.8 L IS USM Z](/lens/canon-rf24-105f28z).
+**Open on Surface & Stop:** [RF20mm F1.4 L VCM](/lens/canon-rf-20mm-f14-l-vcm) · [RF24mm F1.4 L VCM](/lens/canon-rf-24mm-f14-l-vcm) · [RF35mm F1.4 L VCM](/lens/canon-rf-35mm-f14-l-vcm) · [RF50mm F1.4 L VCM](/lens/canon-rf-50mm-f14-l-vcm) · [RF24–105mm F2.8 L IS USM Z](/lens/canon-rf24-105f28z).
 
 ### The Developers' Uncompromising Challenge
 
