@@ -6,7 +6,10 @@
  * magazine strip-down reports on the SQ and SQ-A. Those give the four-claw count, the attach
  * direction, six contacts at the top of the mount and the clock positions of the shutter cocking
  * lugs and release catch, but no claw angles and no dimensioned drawing, so the claws are recorded in
- * the profile and open questions but not drawn. The cited Bronica patent is an ETR-era filing kept as lineage only.
+ * the profile and open questions but not drawn. The contact angles are read from a near-square-on
+ * public-domain photograph of an open SQ body, referenced to its index dot; a second photograph of an
+ * SQ lens rear confirms the cocking lug clock positions. The cited Bronica patent is an ETR-era
+ * filing kept as lineage only.
  */
 
 import type {
@@ -30,22 +33,28 @@ const OM = ["bsq-om"];
 const MT = ["bsq-mt"];
 /** Popular Photography lab report on the SQ-A, May 1983. */
 const PP = ["bsq-pp"];
+/** Wikimedia Commons photograph of an open SQ body (camera front, near square-on). */
+const PH1 = ["bsq-ph1"];
+/** Wikimedia Commons photograph of an SQ lens rear (oblique, rectified by hand). */
+const PH2 = ["bsq-ph2"];
 
 /** "Lower right (looking into the open mount)" for the lens release catch, taken as 135°. */
 const LOCK_CATCH_DEG = 135;
 
 /**
- * Contact angles, numbered clockwise through 12 o'clock. Scaled from the body-front and lens-rear
- * photographs in the Modern Tests report (two groups of three), about ±8°.
+ * Contact angles, numbered clockwise through 12 o'clock. Pin centroids read from the near-square-on
+ * body photograph (bsq-ph1) about the fitted mount-ring centre and referenced to the orange index dot
+ * (which reads 359.2° in the image), about ±2°. The two groups are not symmetric about the index: the
+ * left group sits about 22° and the right group about 34° from 12 o'clock.
  */
-const CONTACT_ANGLES = [323, 330, 338, 22, 30, 37];
+const CONTACT_ANGLES = [331, 338, 346, 27, 34, 42];
 
 function contactPin(side: ContactSide, index: number): ContactFeature {
   return {
     side,
     contactNo: index + 1,
     profileId: PROFILE,
-    centerAngleDeg: v(CONTACT_ANGLES[index], "photo_scaled", MT),
+    centerAngleDeg: v(CONTACT_ANGLES[index], "photo_scaled", side === "body" ? PH1 : [...PH1, ...PH2]),
     centerRadiusMm: unknownV([]),
     widthMm: unknownV([]),
     heightMm: unknownV([]),
@@ -60,11 +69,12 @@ function cockingLug(no: number, angleDeg: number, clock: string): MechanicalCoup
     featureId: `shutter-cocking-lug-${no}`,
     side: "both",
     profileId: PROFILE,
-    centerAngleDeg: v(angleDeg, "secondary", MT),
+    centerAngleDeg: v(angleDeg, "secondary", [...MT, ...PH2]),
     radiusMm: unknownV([]),
-    sizeOrTravel: "lug on the body shutter-cocking and trip ring; the lens lug runs in an arcuate groove",
+    sizeOrTravel:
+      "lug on the body shutter-cocking and trip ring; the lens stud runs in an arcuate slot marked by a red arc of roughly 40°, which on a mounted lens runs counterclockwise from the cocked position",
     function: "tensions and trips the leaf shutter in the lens",
-    compatibilityNotes: `Stated as “about ${clock}” looking into the open mount, good to about ±15°. Radius not sourced. The cocked position is marked by green dots on body and lens.`,
+    compatibilityNotes: `Stated as “about ${clock}” looking into the open mount, good to about ±15°; drawn in the cocked state, in which lenses are mounted and removed. The SQ lens-rear photograph (bsq-ph2), rectified and registered on the six contacts, puts the cocked lens studs at about 118–128° and 294–299°, which agrees. Radius not sourced. The cocked position is marked by green dots on body and lens.`,
   };
 }
 
@@ -109,7 +119,7 @@ const BRONICA_SQ_MOUNT = {
           cameraSideOverlayLayers: ["camera-side-variant-electrical", "camera-side-variant-mechanical"],
           lensSideOverlayLayers: ["lens-side-variant-electrical", "lens-side-variant-mechanical"],
           status: "partial",
-          sourceRefs: [...W, ...P, ...OM, ...MT, ...PP],
+          sourceRefs: [...W, ...P, ...OM, ...MT, ...PP, ...PH1, ...PH2],
         },
       ],
     },
@@ -166,14 +176,15 @@ const BRONICA_SQ_MOUNT = {
       featureType: "index_mark",
       profileId: PROFILE,
       count: 1,
-      centerAngleDeg: v(0, "secondary", MT),
+      centerAngleDeg: v(0, "secondary", [...MT, ...PH1]),
       startAngleDeg: unknownV([]),
       endAngleDeg: unknownV([]),
       innerRadiusMm: unknownV([]),
       outerRadiusMm: unknownV([]),
       depthMm: naV(),
       matesWith: "lens-index-mark",
-      shapeNotes: "orange dot on the body front above the lens mount; radius not sourced",
+      shapeNotes:
+        "orange dot on the body front above the lens mount, on the vertical through the mount centre in the square-on photograph (bsq-ph1), which is the angular reference for the contact readings; radius not sourced",
     },
     {
       featureId: "body-lock-pin",
@@ -304,8 +315,8 @@ const BRONICA_SQ_MOUNT = {
       sourceType: "secondary",
       citation: "“Flange focal distance,” Wikipedia. Accessed 2026-06-06.",
       liveUrl: "https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveUrl: "http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveDate: "2026-05-26",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397",
+      archiveDate: "2026-12-03",
       appliesTo: "85.0 mm Zenza Bronica SQ register",
       confidence: "medium",
     },
@@ -352,7 +363,7 @@ const BRONICA_SQ_MOUNT = {
       archiveUrl: "https://www.pacificrimcamera.com/rl/01117/01117.pdf",
       archiveDate: "2026-11-21",
       appliesTo:
-        "Text, looking into the open mount (camera-front frame): four mounting lugs, “3 in. diameter” mount, six gold-plated spring-loaded contacts just inside the top of the mount, shutter-cocking lugs at about 10 and 4 o'clock, pivoted release catch at lower right, orange dot above the mount, counterclockwise to mount, about 20° clockwise to remove. Photographs on PDF p. 5: a body-front view, and a lens-rear view held upside down (rotated 180° and mirrored into the camera-front frame), scaled for the two groups of three contacts",
+        "Text, looking into the open mount (camera-front frame): four mounting lugs, “3 in. diameter” mount, six gold-plated spring-loaded contacts just inside the top of the mount, shutter-cocking lugs at about 10 and 4 o'clock, pivoted release catch at lower right, orange dot above the mount, counterclockwise to mount, about 20° clockwise to remove. Photographs on PDF p. 5: a body-front view, and a lens-rear view held upside down (rotated 180° and mirrored into the camera-front frame); the first pass scaled the contacts from these halftones (323–338° and 22–37°), now replaced by the sharper bsq-ph1 reading",
       confidence: "medium",
     },
     {
@@ -367,6 +378,30 @@ const BRONICA_SQ_MOUNT = {
         "SQ-A strip-down: six front contacts (three carry the f-stop, two energize the shutter electromagnet, one is flash sync), four-claw body flange held by eight screws, shutter-cocking and trip ring in a ball race, short counterclockwise turn to mount",
       confidence: "medium",
     },
+    {
+      ref: "bsq-ph1",
+      sourceType: "field_photo",
+      citation:
+        "Fg2, “Bronica SQ M3361.jpg” (Zenza Bronica SQ body with the lens and film back removed and the mirror up), Wikimedia Commons, 2006-05-27, public domain. Accessed 2026-12-03.",
+      liveUrl: "https://commons.wikimedia.org/wiki/File:Bronica_SQ_M3361.jpg",
+      archiveUrl: "https://upload.wikimedia.org/wikipedia/commons/d/d3/Bronica_SQ_M3361.jpg",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "Camera-front view of an open SQ mount, nearly square-on (the chrome ring images as a circle to within about 4%), so angles are used unmirrored. Centre fitted to the outer edge of the chrome ring; the orange index dot reads 359.2°, and every angle is referenced to it. Used for the six contact pins (331, 338, 346 and 27, 34, 42°, about ±2°). No calibrated scale in the frame, so no radius is taken from it. One body of one model",
+      confidence: "medium",
+    },
+    {
+      ref: "bsq-ph2",
+      sourceType: "field_photo",
+      citation:
+        "Fg2, “Bronica SQ M3358.jpg” (Zenza Bronica SQ with a Zenzanon-S 150 mm f/3.5 shown from the lens rear), Wikimedia Commons, 2006-05-26, public domain. Accessed 2026-12-03.",
+      liveUrl: "https://commons.wikimedia.org/wiki/File:Bronica_SQ_M3358.jpg",
+      archiveUrl: "https://upload.wikimedia.org/wikipedia/commons/8/80/Bronica_SQ_M3358.jpg",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "Oblique lens-rear view (rear plate images as an ellipse of axis ratio about 0.85), rectified by hand and registered by matching its two groups of three contact pins to bsq-ph1, then mirrored with theta_front = (360 - theta_rear) mod 360. The lens is cocked (studs at the green dots). Gives the cocked shutter studs at about 118–128° and 294–299°, the red travel arcs running about 40° counterclockwise from them, and the lens red dot at about 342° on the locked lens. Rectification error about ±5°, so these values only check others",
+      confidence: "low",
+    },
   ],
 
   openQuestions: [
@@ -376,7 +411,7 @@ const BRONICA_SQ_MOUNT = {
       affectedFields: ["cameraSideFeatures", "lensSideFeatures"],
       candidateValues: [],
       resolution:
-        "Needs an SQ service manual, a factory mount drawing or a measured body and lens. Checked: SQ and SQ-A owner manuals, the SQ-A sales brochure, the Modern Photography SQ report and the Popular Photography SQ-A report. No SQ-specific Bronica patent was found.",
+        "Needs an SQ service manual, a factory mount drawing or a measured body and lens. Checked: SQ and SQ-A owner manuals, the SQ-A sales brochure, the Modern Photography SQ report and the Popular Photography SQ-A report. No SQ-specific Bronica patent was found. Pass 2 (2026-12-03): no SQ, SQ-A or SQ-Ai repair manual is online (butkus.org and the Pacific Rim Camera library hold only the ETRSi repair manual; forum threads report none); the Modern Photography SQ-A report (Nov. 1982), the Photomethods SQ-A report (Dec. 1986) and Tamron's Japanese SQ specification page give no claw geometry. The bsq-ph1 photograph shows the chrome ring and its inner lips, but the chrome reflections do not allow the claw ends to be read reliably. Google Patents searches (Zenza Bronica / ゼンザブロニカ / ZENZABURONIKA with bayonet, mount and shutter-charge terms) found only the ETR-era US4063264A / JPS5221036A (JPS6039212B2) family and JPS5850335Y2; a J-PlatPat applicant search for SQ-era (1979–1982) filings is still open.",
     },
     {
       issue:
@@ -388,28 +423,30 @@ const BRONICA_SQ_MOUNT = {
         "coreDimensions.lensMountOuterDiameterMm",
       ],
       candidateValues: [76, 83],
-      resolution: "Measure a body and lens, or find a dimensioned mount drawing.",
+      resolution:
+        "Measure a body and lens, or find a dimensioned mount drawing. Pass 2: the square-on bsq-ph1 photograph has no reliable scale in the mount plane (the edges of the body front cannot be located well enough to use the 92 mm body width), so it was not used for diameters.",
     },
     {
       issue:
-        "Cocking lug and release catch positions are clock-face descriptions (about ±15° and ±25°), and their radii are unknown. The lens-rear photograph puts the lens cocking lugs nearer 104° and 286°. The 20° lock rotation is the report's “about 20°”.",
+        "Cocking lug and release catch positions are clock-face descriptions (about ±15° and ±25°), and their radii are unknown. The rectified SQ lens-rear photograph (bsq-ph2) puts the cocked lens studs at about 118–128° and 294–299°, which supports the 4 and 10 o'clock statement; the first pass's 104° and 286° from the halftone lens-rear view are superseded. In the open-body photograph (bsq-ph1, mirror up, shutter state not known) a body pin stands at about 91° at about 0.79 of the chrome-ring radius, with a green dot at about 71° on the inner rim; it sits inside the lens studs' red travel arcs, so it may be the body cocking lug in the released position, but this is not confirmed and nothing is drawn for it. The 20° lock rotation is the report's “about 20°”; the lens red dot in bsq-ph2 reads about 342° once the lens contacts are registered on the body contacts, which implies a lock turn of about 18°.",
       affectedFields: ["mechanicalCouplings", "cameraSideFeatures", "lensSideFeatures", "lockGeometry"],
-      candidateValues: [104, 120, 286, 300],
-      resolution: "Needs an SQ service drawing or a measured sample.",
+      candidateValues: [91, 118, 120, 128, 294, 299, 300],
+      resolution: "Needs an SQ service drawing or a measured sample. The release catch was not identified in bsq-ph1.",
     },
     {
       issue:
-        "Contact angles are scaled from halftone photographs; pin circle radius and pin size are unknown, and no source says which of the six contacts carries which signal.",
+        "Contact angles are read from the square-on bsq-ph1 photograph (about ±2°); pin circle radius and pin size are unknown, and no source says which of the six contacts carries which signal. In the photograph the pin radius steps outward clockwise within each group, so the pins may sit in straight blocks rather than on one circle. The rectified lens-rear photograph (bsq-ph2) puts the two lens groups about 62° apart against 56° on the body, inside its ±5° error.",
       affectedFields: ["contacts"],
       candidateValues: [],
-      resolution: "Needs an SQ lens or body wiring diagram.",
+      resolution: "Needs an SQ lens or body wiring diagram, or a measured lens rear.",
     },
     {
       issue:
         "The eight mount screws are counted on the SQ-A; their positions, pitch circle and size are unknown and they are not drawn. The 85 mm register still rests on secondary listings.",
       affectedFields: ["screwsGasketsBaffles", "coreDimensions.flangeFocalDistanceMm"],
       candidateValues: [],
-      resolution: "An SQ repair manual would give both, as the ETRSi manual does for the ETR.",
+      resolution:
+        "An SQ repair manual would give both, as the ETRSi manual does for the ETR. Pass 2: bsq-ph1 shows small screw-like recesses near the inner edge of the ring at roughly 110, 141, 161, 217, 245 and 276°, but not all eight could be found or told apart from other holes, so none is drawn; Tamron's Japanese SQ page and the SQ-A reports give no register figure.",
     },
   ],
 } satisfies MountSpecInput;
