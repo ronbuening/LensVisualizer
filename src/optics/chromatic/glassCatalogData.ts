@@ -470,6 +470,7 @@ const GLASS_CATALOG_SOURCE_ORDER = [
   "BPH5",
   "BSL21",
   "PBH53",
+  "BAM21",
   "BPM4",
   "TIM11",
   "K-LaK9",
@@ -771,6 +772,8 @@ const GLASS_CATALOG_SOURCE_ORDER = [
   "ZNC1",
   "K-SFLD8W",
   "MP-LAC14-80",
+  "C10",
+  "BAF1",
 ] as const;
 
 const GLASS_CATALOG_ENTRIES_BY_NAME: ReadonlyMap<string, GlassEntry> = new Map(
