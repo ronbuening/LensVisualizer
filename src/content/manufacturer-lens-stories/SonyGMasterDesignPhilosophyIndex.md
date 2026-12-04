@@ -1,7 +1,7 @@
 ---
 slug: sony-g-master-design-philosophy-index
 title: "Sony: G Master Design Philosophy"
-summary: An index of Sony's twelve numbered G Master developer interviews on α Universe plus its other G Master developer features, with exact Surface & Stop catalog matches.
+summary: An index of Sony's twelve numbered G Master developer interviews on α Universe plus developer features on other G Master lenses and the fixed lenses of the RX1 and RX100, with exact Surface & Stop catalog matches.
 tag: guide
 series: manufacturer-lens-stories
 seriesOrder: 10
@@ -49,3 +49,12 @@ Sony has also published G Master developer interviews outside the numbered serie
 | FE 50mm F1.2 GM | 2021-04-20 | [What Goes Into Building The Best 50mm Lens](https://alphauniverse.com/stories/what-goes-into-building-the-best-50mm-lens-sony-designers-tell-the-inside-story-/) (English) | [FE 50mm F1.2 GM](/lens/sony-fe-50mm-f12-gm) |
 
 Sony's corporate interview [Pioneering the Future with Optical Elements](https://www.sony.com/en/SonyInfo/technology/stories/entries/GMaster/) traces the manufacturing work behind the XA elements used in G Master lenses. Sony Japan also hosts a separate [launch interview](https://www.sony.jp/ichigan/lens/G-Master/interview/) on the first 24–70mm F2.8 GM, 85mm F1.4 GM, and 70–200mm F2.8 GM OSS.
+
+## Cyber-shot RX Lens Developer Interviews
+
+Sony Japan’s *Engineer's Voice* archive includes interviews on the fixed lenses of the original RX1 and RX100. The RX1 team explains how a thin aspherical element near the sensor helped keep the 35mm lens compact and how two focus groups control aberrations at close range. The RX100 designers discuss the rendering of their fast standard zoom.
+
+| Camera and lens | Official interview (Japanese) | Surface & Stop |
+| --- | --- | --- |
+| DSC-RX1, Sonnar T\* 35mm F2 | [RX1 lens design](https://www.sony.jp/cyber-shot/rx/developer/rx1-d001/dev2.html) | [Sonnar 35mm F2](/lens/zeiss-sonnar-35f2-sony-rx1) |
+| DSC-RX100, Vario-Sonnar T\* 10.4–37.1mm F1.8–4.9 | [RX100 lens design](https://www.sony.jp/cyber-shot/rx/developer/rx100-d001/dev4.html) | [Vario-Sonnar 10.4–37.1mm F1.8–4.9](/lens/zeiss-vario-sonnar-t-104-371mm-f18-49-rx100m1-2) |
