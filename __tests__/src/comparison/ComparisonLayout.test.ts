@@ -12,12 +12,28 @@ import { act, createElement, type ComponentProps } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { installMatchMediaMock } from "../../testUtils.js";
-import ComparisonLayout from "../../../src/comparison/ComparisonLayout.js";
+import { buildVariableStopGapLens } from "../optics/testLensFixtures.js";
+import ComparisonContent, {
+  ComparisonSliderContext,
+  type ComparisonSliderControls,
+} from "../../../src/comparison/ComparisonContent.js";
+import ComparisonLayout, {
+  PaneASliderContext,
+  PaneBSliderContext,
+  useComparisonPaneSliders,
+} from "../../../src/comparison/ComparisonLayout.js";
+import {
+  computeAperturePair,
+  computeFocusPair,
+  computeMovementPair,
+  computeZoomPair,
+} from "../../../src/comparison/comparisonSliders.js";
 import themes from "../../../src/utils/theme/themes.js";
 
 type PanelProps = {
   panelId: string;
   lensKey: string;
+  externalSliderInteracting?: boolean;
   comparisonDetails?: { expanded: boolean; onChange: (value: boolean) => void };
 };
 const lensDiagramPanelMock = vi.fn((props: PanelProps) =>
@@ -39,6 +55,26 @@ vi.mock("../../../src/components/layout/LensDiagramPanel.js", () => ({
   default: (props: unknown) => lensDiagramPanelMock(props as { panelId: string; lensKey: string }),
 }));
 
+function LayoutWithSliders({
+  focusPair,
+  aperturePair,
+  zoomPair,
+  movementPair,
+  flashPanel,
+  ...layout
+}: ComponentProps<typeof ComparisonLayout> &
+  Pick<ComparisonSliderControls, "focusPair" | "aperturePair" | "zoomPair"> & {
+    movementPair?: ComparisonSliderControls["movementPair"];
+    flashPanel: string | null;
+  }) {
+  const { a, b } = useComparisonPaneSliders(focusPair, aperturePair, zoomPair, movementPair ?? null, flashPanel);
+  return createElement(
+    PaneASliderContext.Provider,
+    { value: a },
+    createElement(PaneBSliderContext.Provider, { value: b }, createElement(ComparisonLayout, layout)),
+  );
+}
+
 describe("ComparisonLayout", () => {
   beforeEach(() => {
     lensDiagramPanelMock.mockClear();
@@ -47,11 +83,90 @@ describe("ComparisonLayout", () => {
 
   afterEach(() => {
     cleanup();
+    vi.useRealTimers();
+  });
+
+  it("signals shared slider drags and keyboard activity to both panes", () => {
+    vi.useFakeTimers();
+    const LA = buildVariableStopGapLens([
+      [1, 2],
+      [2, 3],
+      [3, 4],
+    ]);
+    const LB = buildVariableStopGapLens([1, 2], "pc", undefined, {
+      imageFormat: "135-full-frame",
+      perspectiveControl: {
+        shiftRangeMm: [-10, 10],
+        tiltRangeDeg: [-5, 5],
+        tiltPivot: { frame: "camera", basis: "rear-vertex-fallback", zOffsetFromImagePlaneMm: -80 },
+      },
+    });
+    const controls = {
+      focusPair: computeFocusPair(0, LA, LB),
+      aperturePair: computeAperturePair(0, LA, LB),
+      zoomPair: computeZoomPair(0, LA, LB),
+      movementPair: computeMovementPair(0, 0, LA, LB),
+      sharedFocusT: 0,
+      sharedStopdownT: 0,
+      sharedZoomT: 0,
+      sharedShiftMm: 0,
+      sharedTiltDeg: 0,
+      onSharedFocusChange: vi.fn(),
+      onSharedStopdownChange: vi.fn(),
+      onSharedShiftChange: vi.fn(),
+      onSharedTiltChange: vi.fn(),
+      onFocusPointerDown: vi.fn(),
+      onAperturePointerDown: vi.fn(),
+      onSliderPointerUp: vi.fn(),
+    };
+    render(
+      createElement(
+        ComparisonSliderContext.Provider,
+        { value: controls },
+        createElement(ComparisonContent, {
+          theme: themes.dark,
+          isWide: false,
+          lensKeyA: "zoom",
+          lensKeyB: "pc",
+          comparisonLenses: { LA, LB },
+          scaleRatios: null,
+          maxHeaderHeight: 0,
+          onHeaderHeight: vi.fn(),
+          dispatch: vi.fn(),
+          showEffectiveFocalLength: false,
+          showEffectiveAperture: false,
+        }),
+      ),
+    );
+    const expectBothPanes = (interacting: boolean) => {
+      expect(
+        lensDiagramPanelMock.mock.calls.slice(-2).map(([props]) => [props.panelId, props.externalSliderInteracting]),
+      ).toEqual([
+        ["a", interacting],
+        ["b", interacting],
+      ]);
+    };
+    expectBothPanes(false);
+    for (const name of ["FOCUS", "ZOOM", "APERTURE", "SHIFT", "TILT"]) {
+      const slider = screen.getByRole("slider", { name });
+      fireEvent.pointerDown(slider);
+      expectBothPanes(true);
+      const callsAtStart = lensDiagramPanelMock.mock.calls.length;
+      fireEvent.change(slider, { target: { value: "0.4" } });
+      expect(lensDiagramPanelMock).toHaveBeenCalledTimes(callsAtStart);
+      fireEvent.pointerUp(slider);
+      expectBothPanes(false);
+      fireEvent.keyDown(slider, { key: "ArrowRight" });
+      fireEvent.change(slider, { target: { value: "0.2" } });
+      expectBothPanes(true);
+      act(() => vi.advanceTimersByTime(150));
+      expectBothPanes(false);
+    }
   });
 
   it("renders side-by-side panels with synchronized desktop props", () => {
     const { getByTestId } = render(
-      createElement(ComparisonLayout, {
+      createElement(LayoutWithSliders, {
         theme: themes.dark,
         isWide: true,
         lensKeyA: "lens-a",
@@ -138,7 +253,7 @@ describe("ComparisonLayout", () => {
 
   it("keeps manual disclosure choices through sliders and resizes and resets only a replaced pane", () => {
     const media = installMatchMediaMock(true);
-    const props: ComponentProps<typeof ComparisonLayout> = {
+    const props: ComponentProps<typeof LayoutWithSliders> = {
       theme: themes.dark,
       isWide: true,
       lensKeyA: "lens-a",
@@ -161,7 +276,7 @@ describe("ComparisonLayout", () => {
       onHeaderHeight: vi.fn(),
       flashPanel: null,
     };
-    const { rerender } = render(createElement(ComparisonLayout, props));
+    const { rerender } = render(createElement(LayoutWithSliders, props));
     const expanded = () =>
       ["a", "b"].map((pane) => screen.getByRole("button", { name: `${pane} specs` }).getAttribute("aria-expanded"));
     expect(expanded()).toEqual(["false", "false"]);
@@ -169,22 +284,28 @@ describe("ComparisonLayout", () => {
     act(() => media.dispatchChange(false));
     expect(expanded()).toEqual(["true", "true"]);
     fireEvent.click(screen.getByRole("button", { name: "b specs" }));
-    rerender(createElement(ComparisonLayout, { ...props, zoomPair: { zoomA: 0.5, zoomB: 0.5, showZoom: false } }));
+    const detailsA = lensDiagramPanelMock.mock.calls
+      .filter(([panel]) => panel.panelId === "a")
+      .at(-1)?.[0].comparisonDetails;
+    lensDiagramPanelMock.mockClear();
+    rerender(createElement(LayoutWithSliders, { ...props, zoomPair: { zoomA: 0.5, zoomB: 0, showZoom: true } }));
+    expect(lensDiagramPanelMock.mock.calls.map(([panel]) => panel.panelId)).toEqual(["a"]);
+    expect(lensDiagramPanelMock.mock.lastCall?.[0].comparisonDetails).toBe(detailsA);
     expect(expanded()).toEqual(["true", "false"]);
     act(() => media.dispatchChange(true));
     expect(expanded()).toEqual(["true", "false"]);
     act(() => media.dispatchChange(false));
     fireEvent.click(screen.getByRole("button", { name: "a specs" }));
     expect(expanded()).toEqual(["false", "false"]);
-    rerender(createElement(ComparisonLayout, { ...props, lensKeyA: "lens-c" }));
+    rerender(createElement(LayoutWithSliders, { ...props, lensKeyA: "lens-c" }));
     expect(expanded()).toEqual(["true", "false"]);
-    rerender(createElement(ComparisonLayout, props));
+    rerender(createElement(LayoutWithSliders, props));
     expect(expanded()).toEqual(["true", "false"]);
   });
 
   it("stacks the panels vertically on narrow screens", () => {
     const { getByTestId } = render(
-      createElement(ComparisonLayout, {
+      createElement(LayoutWithSliders, {
         theme: themes.dark,
         isWide: false,
         lensKeyA: "lens-a",

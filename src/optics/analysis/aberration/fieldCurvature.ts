@@ -4,6 +4,7 @@
  * Keeps parabasal focus, real-ray diagnostics and the Petzval reference distinct, with chromatic focus reductions.
  */
 
+import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import { traceChiefRelativeSkewRay, traceChiefRelativeSkewRayChromatic } from "../../trace/chiefRelative.js";
 import type { ChromaticChannel } from "../../../types/optics.js";
 import type {
@@ -469,6 +470,7 @@ function computeFieldCurvatureBase(request: AnalysisRequest): {
   stateGeometry: FieldGeometryState;
   imagePlaneZ: number;
 } {
+  assertFiniteFocusAnalysisAvailable("field-curvature", request.preparedGeometry.lens);
   const fieldGeometry = request.fieldGeometry ?? undefined;
   const sampling = request.sampling;
   const L = runtimeView(request.preparedGeometry.lens);

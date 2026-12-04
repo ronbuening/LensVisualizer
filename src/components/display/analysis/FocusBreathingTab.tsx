@@ -6,8 +6,10 @@
  */
 
 import { useMemo } from "react";
-import { eflAtZoomClamped as eflAtZoom, formatDist } from "../../../optics/optics.js";
-import { computeFocusBreathingSeries, createAnalysisRequest } from "../../../optics/analysis.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
+import { AnalysisEmptyState, AnalysisPending } from "./analysisUi.js";
+import { eflAtZoomClamped as eflAtZoom, formatDist, isFiniteOnlyFocus, isFixedFocus } from "../../../optics/optics.js";
+import { createAnalysisRequest } from "../../../optics/analysis.js";
 import type { BreathingSample } from "../../../optics/analysis.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { RuntimeLens } from "../../../types/optics.js";
@@ -26,12 +28,14 @@ const MARGIN = { top: 24, right: 20, bottom: 42, left: 48 };
 function FocusBreathingChart({
   samples,
   currentFocusT,
+  finiteOnly,
   t,
   width = 320,
   height = 220,
 }: {
   samples: BreathingSample[];
   currentFocusT: number;
+  finiteOnly: boolean;
   t: Theme;
   width?: number;
   height?: number;
@@ -60,7 +64,7 @@ function FocusBreathingChart({
 
   const yTicks = generateTicks(yMin, yMax);
   const xTicks = [
-    { focusT: 0, label: "∞" },
+    { focusT: 0, label: finiteOnly ? samples[0].distanceLabel : "∞" },
     { focusT: 0.5, label: "mid" },
     { focusT: 1, label: samples[samples.length - 1].distanceLabel },
   ];
@@ -106,7 +110,7 @@ function FocusBreathingChart({
       ))}
 
       {xTicks.map((tick) => (
-        <g key={`x-${tick.label}`}>
+        <g key={`x-${tick.focusT}`}>
           <line
             x1={xScale(tick.focusT)}
             y1={MARGIN.top + plotH}
@@ -211,20 +215,34 @@ function FocusBreathingChart({
 }
 
 export default function FocusBreathingTab({ L, t, focusT, zoomT, dynamicEFL }: FocusBreathingTabProps) {
-  const preparedState = usePreparedAnalysisState({ L, focusT, zoomT, aberrationT: 0 });
+  const sharedRequest = useTabAnalysisRequest();
+  const preparedState = usePreparedAnalysisState({
+    L,
+    focusT,
+    zoomT,
+    aberrationT: 0,
+    preparedState: sharedRequest?.preparedGeometry,
+  });
+
   const request = useMemo(
     () =>
+      sharedRequest ??
       createAnalysisRequest({
         preparedState,
         dynamicEFL: L.EFL,
         currentEPSD: L.EP.epSD,
         currentPhysStopSD: L.stopPhysSD,
       }),
-    [preparedState, L],
+    [sharedRequest, preparedState, L],
   );
-  const samples = useMemo(() => computeFocusBreathingSeries(request), [request]);
-  const infinityEFL = L.isZoom ? eflAtZoom(zoomT, L) : L.EFL;
-  const currentBreathingPercent = Math.abs(infinityEFL) > 1e-9 ? (100 * (dynamicEFL - infinityEFL)) / infinityEFL : 0;
+  const fixedFocus = isFixedFocus(L);
+  const { data: samples } = useAnalysisJob("computeFocusBreathingSeries", fixedFocus ? undefined : request);
+  if (fixedFocus) return <AnalysisEmptyState t={t}>Fixed focus: no breathing to plot</AnalysisEmptyState>;
+  if (!samples) return <AnalysisPending t={t} />;
+  const finiteOnly = isFiniteOnlyFocus(L);
+  const referenceEFL = finiteOnly ? samples[0].efl : L.isZoom ? eflAtZoom(zoomT, L) : L.EFL;
+  const currentBreathingPercent =
+    Math.abs(referenceEFL) > 1e-9 ? (100 * (dynamicEFL - referenceEFL)) / referenceEFL : 0;
   const closeSample = samples[samples.length - 1];
   const breathingLabel =
     Math.abs(currentBreathingPercent) < 0.05
@@ -244,7 +262,7 @@ export default function FocusBreathingTab({ L, t, focusT, zoomT, dynamicEFL }: F
           not change this intrinsic curve.
         </span>
       </div>
-      <FocusBreathingChart samples={samples} currentFocusT={focusT} t={t} />
+      <FocusBreathingChart samples={samples} currentFocusT={focusT} finiteOnly={finiteOnly} t={t} />
       <div
         style={{
           display: "flex",

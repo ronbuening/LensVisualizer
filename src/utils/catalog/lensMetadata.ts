@@ -155,14 +155,11 @@ export function lensJsonLd(lens: CanonicalLens, lensKey: string): Record<string,
           dateModified: freshness.lastModified,
         }
       : {}),
-    about: {
-      "@type": "Product",
-      name: lens.name,
-      category: "Camera Lens",
-      ...(lens.maker === null
-        ? {}
-        : { manufacturer: { "@type": "Organization", name: deriveMaker(lens.name, lens.maker).display } }),
-    },
+    /* Not a Product: Google would flag it as an invalid product snippet. */
+    about: { "@type": "Thing", name: lens.name, description: "Camera lens" },
+    ...(lens.maker === null
+      ? {}
+      : { mentions: { "@type": "Organization", name: deriveMaker(lens.name, lens.maker).display } }),
   };
 }
 

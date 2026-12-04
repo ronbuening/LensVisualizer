@@ -13,7 +13,7 @@ with cross-module contracts.
 | Module | Purpose |
 | --- | --- |
 | `ComparisonContent.tsx` | Full comparison-mode content area. Wires `ComparisonLayout`, `SharedAnalysisDock` (desktop), and `SharedSlidersBar`; surfaces errors. |
-| `ComparisonLayout.tsx` | Side-by-side desktop or stacked mobile comparison panels. Passes prebuilt runtime lenses into each panel. |
+| `ComparisonLayout.tsx` | Side-by-side desktop or stacked mobile comparison panels. Passes each pane its prebuilt runtime lens and the interaction flag from the shared slider bar. |
 | `SharedSlidersBar.tsx` | Shared focus/aperture/zoom and perspective-movement controls for comparison mode, including independent shift/tilt reset actions. |
 | `SharedAnalysisDock.tsx` | Desktop-only analysis/ZOOM button dock under both panes. Drawer and zoom state are shared, so one dock opens the same tab in both panes; each pane's drawer is tabless (`analysisControls: "shared"`). |
 | `useComparisonOrchestration.ts` | LensViewer integration hook: comparison mode, sticky sliders, enter/exit, and default-aperture effect. |
@@ -30,6 +30,9 @@ runtime lenses to `LensDiagramPanel`, and `useLensComputation` uses the supplied
 
 Single-lens mode keeps the fallback path where `useLensComputation` builds from the selected catalog lens.
 
+Both panes' prescriptions are fetched before the comparison view names them: the compare route preloads the pair, and
+a pane switch or entering comparison waits in `useAfterLensLoad` (`routing-and-content.md`, Prescription Loading).
+
 ## Shared Slider Flow
 
 Shared sliders represent a normalized comparison control surface. `comparisonSliders.ts` maps shared positions into each
@@ -44,14 +47,17 @@ When either lens cannot reach the request, the slider labels it "Requested" and 
 the optional effective-aperture row adds only the close-focus correction. The common-point marker and sticky flash
 follow the current zoom limits, with no common-point marker when the aperture ranges do not overlap.
 
-Focus ranges include only lenses with modeled focus travel. Unsupported panes receive infinity focus and display
-"Not modeled"; the shared control is disabled when neither lens supports focusing.
+Focus ranges include only lenses with modeled focus travel. An infinity-only pane stays at infinity and displays
+"Not modeled". When either lens is finite-only, the shared control requests a reciprocal distance across the
+traveling panes' combined range. Each traveling pane clamps the request to its current focus range. A fixed-focus
+pane stays at its own distance at the current zoom and contributes no shared travel. The shared control is disabled
+when neither pane has modeled travel.
 
 Sticky common-point detents apply only to pointer drags. Keyboard adjustments and aperture presets select their
 requested value directly and release an existing detent.
 
-Interactive zoom changes rescale normalized focus to preserve the current object distance, clamping at the new
-close-focus endpoint. Single-lens controls use the same distance conversion. Zoom actions carry the adjusted focus
+Interactive zoom changes rescale normalized focus to preserve the current object distance, clamping to the new
+focus range. Single-lens controls use the same distance conversion. Zoom actions carry the adjusted focus
 atomically; URL hydration omits this adjustment so saved focus and zoom restore together without reinterpretation.
 
 ## Scale Modes

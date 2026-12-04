@@ -101,6 +101,7 @@ export type TeleconverterIncompatibility =
   | "excluded"
   | "stacked"
   | "folded-host"
+  | "finite-focus-host"
   | "projection"
   | "perspective-control"
   | "host-too-fast"

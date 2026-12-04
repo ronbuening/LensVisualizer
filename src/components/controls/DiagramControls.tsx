@@ -7,7 +7,7 @@
  * they move the whole lens without changing the prescription.
  */
 
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import {
   eflAtZoomClamped as eflAtZoom,
   focusLabelDistanceM,
@@ -20,20 +20,28 @@ import {
 } from "../../optics/optics.js";
 import type { ParaxialWorkingFNumberResult } from "../../optics/optics.js";
 import { fisheyeProjectionFocalLengthAtZoom, isFisheyeProjection } from "../../optics/projection.js";
-import { closeFocusAtZoom, remapFocusDistance } from "../../optics/optics.js";
+import {
+  closeFocusAtZoom,
+  isFiniteOnlyFocus,
+  isFixedFocus,
+  remapFocusAcrossZoom,
+  remapFocusDistance,
+} from "../../optics/optics.js";
 import { getGroupMovementAvailability } from "../../optics/analysis.js";
 import { isMovementAxisEnabled, perspectiveControlSteps } from "../../optics/perspective.js";
-import {
-  nearestPublishedStation,
-  publishedFocusStations,
-  publishedZoomStations,
-} from "../../optics/publishedStations.js";
+import { publishedFocusStations, publishedZoomStations } from "../../optics/publishedStations.js";
 import { snapToZeroStop } from "../../utils/style/sliderStops.js";
-import { focusStationOptions, focusTAfterZoomStep, patentStationNotes, zoomStationOptions } from "./patentStations.js";
+import {
+  focusStationOptions,
+  focusTAfterZoomStep,
+  patentStationNotes,
+  resolvePatentStation,
+  zoomStationOptions,
+} from "./patentStations.js";
 import SliderControl from "./SliderControl.js";
 import SliderResetButton from "./SliderResetButton.js";
 import StationStepper from "./StationStepper.js";
-import useInteractionSignal from "../hooks/useInteractionSignal.js";
+import type { InteractionSignal } from "../hooks/useInteractionSignal.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import type { GroupMovementMode } from "../../types/groupMovement.js";
@@ -44,7 +52,7 @@ interface VarReadout {
   val: string;
 }
 
-interface DiagramControlsProps {
+interface DiagramControlsProps extends Omit<InteractionSignal, "interacting"> {
   L: RuntimeLens;
   t: Theme;
   compact: boolean;
@@ -78,13 +86,29 @@ interface DiagramControlsProps {
   apertureExpanded: boolean;
   onApertureExpandedChange?: (value: boolean) => void;
   onSliderPointerUp?: () => void;
-  onInteractionChange?: (interacting: boolean) => void;
-  showSliders: boolean;
   onOpenGroupMovement?: (mode: GroupMovementMode) => void;
   /** Step zoom and focus through source-published stations; `zoomT` / `focusT` are then expected on a station. */
   patentPositions?: boolean;
   /** Receives canonical station coordinates: zoomT [0, 1], focusT [0 = infinity, 1 = close focus]. */
   onPatentStationChange?: (zoomT: number, focusT: number) => void;
+}
+
+const EMPTY_READOUTS: VarReadout[] = [];
+
+/* Computation returns a new list even when every printed gap is unchanged. Preserve the row's identity in that case. */
+function useStableReadouts(readouts: VarReadout[]) {
+  const previous = useRef(readouts);
+  if (
+    previous.current.length !== readouts.length ||
+    readouts.some(({ label, val }, i) => label !== previous.current[i].label || val !== previous.current[i].val)
+  ) {
+    previous.current = readouts;
+  }
+  return previous.current;
+}
+
+function signed(value: number, digits: number, unit: string) {
+  return `${value > 0 ? "+" : ""}${value.toFixed(digits)} ${unit}`;
 }
 
 /** Shown on the locked aperture control; "this position's" because some wide-open values are not patent-printed. */
@@ -108,8 +132,8 @@ export default function DiagramControls({
   onTiltChange,
   focusExpanded,
   onFocusExpandedChange,
-  varReadouts,
-  aberrationReadouts,
+  varReadouts: focusGapReadouts,
+  aberrationReadouts: aberrationGapReadouts,
   stopdownT,
   onStopdownChange,
   fNumber,
@@ -125,38 +149,60 @@ export default function DiagramControls({
   apertureExpanded,
   onApertureExpandedChange,
   onSliderPointerUp,
-  onInteractionChange,
-  showSliders,
+  beginInteraction,
+  endInteraction,
+  onChangeActivity,
   onOpenGroupMovement,
-  patentPositions = false,
+  patentPositions: requestedPatentPositions = false,
   onPatentStationChange,
 }: DiagramControlsProps) {
-  const { interacting, beginInteraction, endInteraction, onChangeActivity } = useInteractionSignal();
-  const pcSteps = L.perspectiveControl ? perspectiveControlSteps(L.perspectiveControl) : null;
+  const pcSteps = useMemo(() => (L.perspectiveControl ? perspectiveControlSteps(L.perspectiveControl) : null), [L]);
   const shiftEnabled = L.perspectiveControl ? isMovementAxisEnabled(L.perspectiveControl.shiftRangeMm) : false;
   const tiltEnabled = L.perspectiveControl ? isMovementAxisEnabled(L.perspectiveControl.tiltRangeDeg) : false;
-  const groupMovementAvailability = getGroupMovementAvailability(L);
+  const groupMovementAvailability = useMemo(() => getGroupMovementAvailability(L), [L]);
+  const fixedFocus = isFixedFocus(L);
+  const focusEnabled = !fixedFocus && (isFiniteOnlyFocus(L) || groupMovementAvailability.focus);
 
-  useEffect(() => {
-    onInteractionChange?.(interacting);
-  }, [interacting, onInteractionChange]);
+  /* Zoom preserves the current focus distance. Read the committed position at input time so a focus change
+     need not redraw the zoom control just to replace its event handler. */
+  const position = useRef({ focusT, zoomT });
+  useLayoutEffect(() => {
+    position.current = { focusT, zoomT };
+  }, [focusT, zoomT]);
+
+  /* Hiding the controls during a pointer press removes the target that would normally release the drag. */
+  useEffect(() => endInteraction, [endInteraction]);
 
   const handlePointerUp = useCallback(() => {
     endInteraction();
     onSliderPointerUp?.();
   }, [endInteraction, onSliderPointerUp]);
 
+  const sliderProps = useMemo(
+    () => ({
+      t,
+      compact,
+      useSideLayout,
+      onPointerDown: beginInteraction,
+      onPointerUp: handlePointerUp,
+    }),
+    [t, compact, useSideLayout, beginInteraction, handlePointerUp],
+  );
+
   const handleZoomChange = useCallback(
     (v: number) => {
       onChangeActivity();
+      const { focusT, zoomT } = position.current;
       onZoomChange?.(
         v,
-        groupMovementAvailability.focus
-          ? remapFocusDistance(focusT, closeFocusAtZoom(zoomT, L), closeFocusAtZoom(v, L))
-          : 0,
+        isFiniteOnlyFocus(L)
+          ? remapFocusAcrossZoom(focusT, L, zoomT, v)
+          : groupMovementAvailability.focus
+            ? remapFocusDistance(focusT, closeFocusAtZoom(zoomT, L), closeFocusAtZoom(v, L))
+            : 0,
       );
     },
-    [onChangeActivity, onZoomChange, groupMovementAvailability.focus, focusT, zoomT, L],
+    [onChangeActivity, onZoomChange, groupMovementAvailability.focus, L],
   );
 
   const handleFocusChange = useCallback(
@@ -213,21 +259,27 @@ export default function DiagramControls({
    * A step is one discrete render, so it skips the drag-interaction signal and flushes the URL directly, as the
    * f-stop shortcuts do. */
   const station = useMemo(
-    () => (patentPositions ? nearestPublishedStation(L, zoomT, focusT) : null),
-    [patentPositions, L, zoomT, focusT],
+    () => (requestedPatentPositions ? resolvePatentStation(L, zoomT, focusT) : null),
+    [requestedPatentPositions, L, zoomT, focusT],
   );
+  const patentPositions = requestedPatentPositions && (!isFiniteOnlyFocus(L) || station !== null);
   const zoomStations = useMemo(() => (patentPositions ? zoomStationOptions(L) : []), [patentPositions, L]);
   const focusStations = useMemo(
     () => (station ? focusStationOptions(L, station.zoomIndex, station.zoomT) : []),
     [station, L],
   );
-  const stationNotes = useMemo(() => (station ? patentStationNotes(L, station.zoomIndex) : {}), [station, L]);
+  const stationNotes = useMemo(
+    () => (requestedPatentPositions ? patentStationNotes(L, station?.zoomIndex) : {}),
+    [requestedPatentPositions, station, L],
+  );
 
   const handleZoomStation = useCallback(
     (zoomIndex: number) => {
       const target = publishedZoomStations(L).find((entry) => entry.index === zoomIndex);
       if (!target || !station) return;
-      onPatentStationChange?.(target.zoomT, focusTAfterZoomStep(L, zoomIndex, station.focusT));
+      const targetFocusT = focusTAfterZoomStep(L, zoomIndex, station.focusT);
+      if (targetFocusT === null) return;
+      onPatentStationChange?.(target.zoomT, targetFocusT);
       onSliderPointerUp?.();
     },
     [L, station, onPatentStationChange, onSliderPointerUp],
@@ -254,14 +306,14 @@ export default function DiagramControls({
     showEffectiveAperture && showsParaxialWorkingFNumber(paraxialWorkingFNum, fNumber)
       ? ` (paraxial working ${formatParaxialWorkingFNumber(paraxialWorkingFNum)})`
       : "";
-  const availableFStops = [
-    currentFOPEN,
-    ...L.fstopSeries.filter((value) => value > currentFOPEN + 0.001 && value <= L.maxFstop),
-  ];
+  const availableFStops = useMemo(
+    () => [currentFOPEN, ...L.fstopSeries.filter((value) => value > currentFOPEN + 0.001 && value <= L.maxFstop)],
+    [L, currentFOPEN],
+  );
   const hasApertureRange = L.maxFstop > currentFOPEN + 0.15;
-  const showApertureControl = showSliders && (hasApertureRange || availableFStops.length > 1);
-  const signed = (value: number, digits: number, unit: string) =>
-    `${value > 0 ? "+" : ""}${value.toFixed(digits)} ${unit}`;
+  const showApertureControl = hasApertureRange || availableFStops.length > 1;
+  const varReadouts = useStableReadouts(focusExpanded ? focusGapReadouts : EMPTY_READOUTS);
+  const aberrationReadouts = useStableReadouts(aberrationGapReadouts);
   const shownAberrationT = patentPositions ? 0 : aberrationT;
   const aberrationValue = (() => {
     const min = Number(L.aberrationControl?.minLabel);
@@ -275,46 +327,62 @@ export default function DiagramControls({
     if (Number.isFinite(min) && Number.isFinite(max)) return (min + (max - min) * shownAberrationT).toFixed(1);
     return `${Math.round(shownAberrationT * 100)}%`;
   })();
-  const motionButton = (mode: GroupMovementMode, label: string) => (
-    <button
-      type="button"
-      aria-label={`Open ${label.toLowerCase()} group motion chart`}
-      onClick={() => onOpenGroupMovement?.(mode)}
-      style={{
-        borderRadius: 10,
-        cursor: "pointer",
-        padding: "3px 8px",
-        fontSize: 8,
-        fontFamily: "inherit",
-        letterSpacing: "0.08em",
-        background: t.toggleBg,
-        border: `1px solid ${t.toggleBorder}`,
-        color: t.muted,
-      }}
-    >
-      MOTION
-    </button>
+  const motionButton = useCallback(
+    (mode: GroupMovementMode) => (
+      <button
+        type="button"
+        aria-label={`Open ${mode} group motion chart`}
+        onClick={() => onOpenGroupMovement?.(mode)}
+        style={{
+          borderRadius: 10,
+          cursor: "pointer",
+          padding: "3px 8px",
+          fontSize: 8,
+          fontFamily: "inherit",
+          letterSpacing: "0.08em",
+          background: t.toggleBg,
+          border: `1px solid ${t.toggleBorder}`,
+          color: t.muted,
+        }}
+      >
+        MOTION
+      </button>
+    ),
+    [t, onOpenGroupMovement],
   );
 
-  return (
-    <>
-      {showSliders && L.isZoom && (
+  const zoomDisplayValue = L.isZoom
+    ? `${eflAtZoom(zoomT, L).toFixed(0)} mm${showEffectiveFocalLength && eflChanged ? ` (eff. ${dynamicEFL.toFixed(1)} mm)` : ""}`
+    : "";
+  const focusEflReadout = focusExpanded && eflChanged ? `EFL ${dynamicEFL.toFixed(2)} mm` : null;
+  const apertureGeometryReadout = apertureExpanded
+    ? textRun(
+        apertureReferenceLabel,
+        " ",
+        apertureReferenceValue.toFixed(2),
+        " mm · Wide-open paraxial EP \u2300 ",
+        (baseEPSD * 2).toFixed(2),
+        " mm · Stop \u2300 ",
+        (currentPhysStopSD * 2).toFixed(2),
+        " mm",
+      )
+    : null;
+
+  const zoomControl = useMemo(
+    () =>
+      L.isZoom && (
         <SliderControl
-          t={t}
-          compact={compact}
-          useSideLayout={useSideLayout}
+          {...sliderProps}
           label="ZOOM"
           labelMinWidth={55}
-          displayValue={`${eflAtZoom(zoomT, L).toFixed(0)} mm${showEffectiveFocalLength && eflChanged ? ` (eff. ${dynamicEFL.toFixed(1)} mm)` : ""}`}
+          displayValue={zoomDisplayValue}
           value={zoomT}
           step={L.zoomStep}
-          onPointerDown={beginInteraction}
           onChange={handleZoomChange}
-          onPointerUp={handlePointerUp}
           minLabel={`${Number(L.zoomPositions![0].toFixed(2))} mm`}
           maxLabel={`${Number(L.zoomPositions![L.zoomPositions!.length - 1].toFixed(2))} mm`}
           flexBasis="200px"
-          action={groupMovementAvailability.zoom ? motionButton("zoom", "zoom") : undefined}
+          action={groupMovementAvailability.zoom ? motionButton("zoom") : undefined}
           track={
             station ? (
               <StationStepper
@@ -351,102 +419,151 @@ export default function DiagramControls({
             </span>
           </button>
         </SliderControl>
-      )}
+      ),
+    [
+      sliderProps,
+      t,
+      L,
+      zoomT,
+      zoomDisplayValue,
+      handleZoomChange,
+      groupMovementAvailability.zoom,
+      motionButton,
+      station,
+      zoomStations,
+      handleZoomStation,
+      stationNotes.zoom,
+      onToggleEffectiveFocalLength,
+      showEffectiveFocalLength,
+    ],
+  );
 
-      {showSliders && (
-        <SliderControl
-          t={t}
-          compact={compact}
-          useSideLayout={useSideLayout}
-          label="FOCUS"
-          labelMinWidth={85}
-          /* A lens with no modeled focus travel stays at infinity whatever focusT a shared URL carries. */
-          displayValue={groupMovementAvailability.focus ? formatDist(focusT, L, zoomT) : "\u221e"}
-          displayNote={
-            groupMovementAvailability.focus
-              ? marketedCloseFocusNote(L.source, focusT, focusLabelDistanceM(focusT, L, zoomT), zoomT)
-              : undefined
-          }
-          displayValueStyle={{ whiteSpace: "nowrap" }}
-          value={focusT}
-          step={L.focusStep}
-          onPointerDown={beginInteraction}
-          onChange={handleFocusChange}
-          onPointerUp={handlePointerUp}
-          minLabel={"\u221e"}
-          maxLabel={groupMovementAvailability.focus ? formatDist(1, L, zoomT) : "Not modeled"}
-          disabled={!groupMovementAvailability.focus}
-          disabledReason="No modeled focus travel data"
-          flexBasis="260px"
-          collapsible={true}
-          expanded={focusExpanded}
-          onExpandedChange={onFocusExpandedChange}
-          action={groupMovementAvailability.focus ? motionButton("focus", "focus") : undefined}
-          track={
-            station ? (
-              <StationStepper
-                t={t}
-                ariaLabel="Focus position"
-                stations={focusStations}
-                activeId={station.focusIndex}
-                onSelect={handleFocusStation}
-                disabled={!groupMovementAvailability.focus}
-                note={stationNotes.focus}
-              />
-            ) : undefined
-          }
-        >
-          {focusExpanded && (
-            <>
-              <div
-                style={{
-                  marginTop: 8,
-                  fontSize: 9.5,
-                  color: t.desc,
-                  lineHeight: 1.6,
-                  transition: "color 0.3s",
-                }}
-              >
-                {L.focusDescription}
-              </div>
+  /* Zoom can change both the close-focus endpoint and the marketed note without moving the focus slider. */
+  const focusDisplay = useMemo(() => {
+    const minLabel = isFiniteOnlyFocus(L) ? formatDist(0, L, zoomT, shownAberrationT) : "\u221e";
+    if (fixedFocus) return { value: minLabel, minLabel: "", maxLabel: "" };
+    if (!focusEnabled) return { value: minLabel, minLabel, maxLabel: "Not modeled" };
+    return {
+      value: formatDist(focusT, L, zoomT, shownAberrationT),
+      note: marketedCloseFocusNote(L.source, focusT, focusLabelDistanceM(focusT, L, zoomT, shownAberrationT), zoomT),
+      minLabel,
+      maxLabel: formatDist(1, L, zoomT, shownAberrationT),
+    };
+  }, [fixedFocus, focusEnabled, focusT, L, zoomT, shownAberrationT]);
+
+  const focusControl = useMemo(
+    () => (
+      <SliderControl
+        {...sliderProps}
+        label={fixedFocus ? "Fixed focus" : "FOCUS"}
+        labelMinWidth={85}
+        displayValue={focusDisplay.value}
+        displayNote={focusDisplay.note}
+        displayValueStyle={{ whiteSpace: "nowrap" }}
+        value={fixedFocus ? 0 : focusT}
+        step={L.focusStep}
+        onChange={handleFocusChange}
+        minLabel={focusDisplay.minLabel}
+        maxLabel={focusDisplay.maxLabel}
+        disabled={!focusEnabled}
+        disabledReason={fixedFocus ? "Fixed focus distance" : "No modeled focus travel data"}
+        flexBasis="260px"
+        collapsible={true}
+        expanded={focusExpanded}
+        onExpandedChange={onFocusExpandedChange}
+        action={focusEnabled && groupMovementAvailability.focus ? motionButton("focus") : undefined}
+        track={
+          station && !fixedFocus ? (
+            <StationStepper
+              t={t}
+              ariaLabel="Focus position"
+              stations={focusStations}
+              activeId={station.focusIndex}
+              onSelect={handleFocusStation}
+              disabled={!focusEnabled}
+              note={stationNotes.focus}
+            />
+          ) : undefined
+        }
+      >
+        {!station && stationNotes.focus && (
+          <div style={{ marginTop: 4, fontSize: 9.5, color: t.desc }}>{stationNotes.focus}</div>
+        )}
+        {focusExpanded && (
+          <>
+            <div
+              style={{
+                marginTop: 8,
+                fontSize: 9.5,
+                color: t.desc,
+                lineHeight: 1.6,
+                transition: "color 0.3s",
+              }}
+            >
+              {L.focusDescription}
+            </div>
+            <div
+              style={{
+                marginTop: 6,
+                display: "flex",
+                gap: 14,
+                fontSize: 9,
+                color: t.spacingVal,
+                fontVariantNumeric: "tabular-nums",
+                transition: "color 0.3s",
+              }}
+            >
+              {varReadouts.map(({ label, val }) => (
+                <span key={label}>{textRun(label, " ", val)}</span>
+              ))}
+            </div>
+            {focusEflReadout && (
               <div
                 style={{
                   marginTop: 6,
-                  display: "flex",
-                  gap: 14,
                   fontSize: 9,
                   color: t.spacingVal,
                   fontVariantNumeric: "tabular-nums",
                   transition: "color 0.3s",
                 }}
               >
-                {varReadouts.map(({ label, val }) => (
-                  <span key={label}>{textRun(label, " ", val)}</span>
-                ))}
+                {focusEflReadout}
               </div>
-              {eflChanged && (
-                <div
-                  style={{
-                    marginTop: 6,
-                    fontSize: 9,
-                    color: t.spacingVal,
-                    fontVariantNumeric: "tabular-nums",
-                    transition: "color 0.3s",
-                  }}
-                >
-                  {textRun("EFL ", dynamicEFL.toFixed(2), " mm")}
-                </div>
-              )}
-            </>
-          )}
-        </SliderControl>
-      )}
+            )}
+          </>
+        )}
+      </SliderControl>
+    ),
+    [
+      sliderProps,
+      t,
+      L,
+      focusDisplay.value,
+      focusDisplay.note,
+      focusDisplay.minLabel,
+      focusDisplay.maxLabel,
+      focusT,
+      fixedFocus,
+      focusEnabled,
+      groupMovementAvailability.focus,
+      handleFocusChange,
+      focusExpanded,
+      onFocusExpandedChange,
+      motionButton,
+      station,
+      focusStations,
+      handleFocusStation,
+      stationNotes.focus,
+      varReadouts,
+      focusEflReadout,
+    ],
+  );
 
-      {showSliders && L.aberrationControl && (
+  const aberrationControl = useMemo(
+    () =>
+      L.aberrationControl && (
         <SliderControl
-          t={t}
-          compact={compact}
-          useSideLayout={useSideLayout}
+          {...sliderProps}
           label={L.aberrationControl.label}
           labelMinWidth={85}
           displayValue={aberrationValue}
@@ -455,9 +572,7 @@ export default function DiagramControls({
           min={L.aberrationControl.centerLabel ? -1 : 0}
           disabled={patentPositions}
           disabledReason={ABERRATION_LOCK_REASON}
-          onPointerDown={beginInteraction}
           onChange={handleAberrationChange}
-          onPointerUp={handlePointerUp}
           minLabel={L.aberrationControl.minLabel ?? (L.aberrationControl.centerLabel ? "min" : "normal")}
           centerLabel={L.aberrationControl.centerLabel}
           maxLabel={L.aberrationControl.maxLabel ?? "max"}
@@ -494,13 +609,17 @@ export default function DiagramControls({
             </div>
           )}
         </SliderControl>
-      )}
+      ),
+    [sliderProps, t, L, shownAberrationT, aberrationValue, patentPositions, handleAberrationChange, aberrationReadouts],
+  );
 
-      {showSliders && L.perspectiveControl && pcSteps && shiftEnabled && (
+  const shiftControl = useMemo(
+    () =>
+      L.perspectiveControl &&
+      pcSteps &&
+      shiftEnabled && (
         <SliderControl
-          t={t}
-          compact={compact}
-          useSideLayout={useSideLayout}
+          {...sliderProps}
           label="SHIFT"
           labelMinWidth={55}
           displayValue={signed(shiftMm, 1, "mm")}
@@ -508,21 +627,23 @@ export default function DiagramControls({
           min={L.perspectiveControl.shiftRangeMm[0]}
           max={L.perspectiveControl.shiftRangeMm[1]}
           step={pcSteps.shiftStepMm}
-          onPointerDown={beginInteraction}
           onChange={handleShiftChange}
-          onPointerUp={handlePointerUp}
           minLabel={signed(L.perspectiveControl.shiftRangeMm[0], 1, "mm")}
           maxLabel={signed(L.perspectiveControl.shiftRangeMm[1], 1, "mm")}
           flexBasis="190px"
           action={<SliderResetButton axisLabel="shift" value={shiftMm} onReset={handleShiftReset} t={t} />}
         />
-      )}
+      ),
+    [sliderProps, t, L, pcSteps, shiftEnabled, shiftMm, handleShiftChange, handleShiftReset],
+  );
 
-      {showSliders && L.perspectiveControl && pcSteps && tiltEnabled && (
+  const tiltControl = useMemo(
+    () =>
+      L.perspectiveControl &&
+      pcSteps &&
+      tiltEnabled && (
         <SliderControl
-          t={t}
-          compact={compact}
-          useSideLayout={useSideLayout}
+          {...sliderProps}
           label="TILT"
           labelMinWidth={55}
           displayValue={signed(tiltDeg, 1, "deg")}
@@ -530,21 +651,21 @@ export default function DiagramControls({
           min={L.perspectiveControl.tiltRangeDeg[0]}
           max={L.perspectiveControl.tiltRangeDeg[1]}
           step={pcSteps.tiltStepDeg}
-          onPointerDown={beginInteraction}
           onChange={handleTiltChange}
-          onPointerUp={handlePointerUp}
           minLabel={signed(L.perspectiveControl.tiltRangeDeg[0], 1, "deg")}
           maxLabel={signed(L.perspectiveControl.tiltRangeDeg[1], 1, "deg")}
           flexBasis="190px"
           action={<SliderResetButton axisLabel="tilt" value={tiltDeg} onReset={handleTiltReset} t={t} />}
         />
-      )}
+      ),
+    [sliderProps, t, L, pcSteps, tiltEnabled, tiltDeg, handleTiltChange, handleTiltReset],
+  );
 
-      {showApertureControl && (
+  const apertureControl = useMemo(
+    () =>
+      showApertureControl && (
         <SliderControl
-          t={t}
-          compact={compact}
-          useSideLayout={useSideLayout}
+          {...sliderProps}
           label="APERTURE"
           labelMinWidth={85}
           displayValue={`f/${formatFNumber(fNumber)}${paraxialWorkingNote}`}
@@ -554,9 +675,7 @@ export default function DiagramControls({
           step={L.apertureStep}
           disabled={patentPositions}
           disabledReason={APERTURE_LOCK_REASON}
-          onPointerDown={beginInteraction}
           onChange={handleStopdownChange}
-          onPointerUp={handlePointerUp}
           minLabel={`f/${formatFNumber(currentFOPEN)}`}
           maxLabel={`f/${L.maxFstop}`}
           flexBasis="220px"
@@ -578,16 +697,7 @@ export default function DiagramControls({
                   transition: "color 0.3s",
                 }}
               >
-                {textRun(
-                  apertureReferenceLabel,
-                  " ",
-                  apertureReferenceValue.toFixed(2),
-                  " mm · Wide-open paraxial EP \u2300 ",
-                  (baseEPSD * 2).toFixed(2),
-                  " mm · Stop \u2300 ",
-                  (currentPhysStopSD * 2).toFixed(2),
-                  " mm",
-                )}
+                {apertureGeometryReadout}
               </div>
               <p style={{ margin: "4px 0", fontSize: 9, color: t.desc, lineHeight: 1.5 }}>
                 Marked f-number sets the iris. Glass apertures may limit the transmitted beam; see Summary.
@@ -655,7 +765,36 @@ export default function DiagramControls({
             </>
           )}
         </SliderControl>
-      )}
+      ),
+    [
+      sliderProps,
+      t,
+      L,
+      showApertureControl,
+      fNumber,
+      paraxialWorkingNote,
+      currentFOPEN,
+      patentPositions,
+      stopdownT,
+      handlePointerUp,
+      handleStopdownChange,
+      apertureExpanded,
+      onApertureExpandedChange,
+      apertureGeometryReadout,
+      availableFStops,
+      onToggleEffectiveAperture,
+      showEffectiveAperture,
+    ],
+  );
+
+  return (
+    <>
+      {zoomControl}
+      {focusControl}
+      {aberrationControl}
+      {shiftControl}
+      {tiltControl}
+      {apertureControl}
     </>
   );
 }

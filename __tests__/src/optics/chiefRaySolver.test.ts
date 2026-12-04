@@ -1,5 +1,6 @@
 import { CATALOG_CONSTRUCTION_FIXTURES } from "./constructionFixtures.js";
 import * as fieldGeometryModule from "../../../src/optics/field/geometry.js";
+import * as paraxial from "../../../src/optics/math/paraxial.js";
 import * as rayAdapters from "../../../src/optics/trace/rayAdapters.js";
 import { computeChiefRaySolve, solveChiefRayBoundingSphere } from "../../../src/optics/field/chiefRaySolve.js";
 import { computeBoundingSphereVectorFieldLaunch } from "../../../src/optics/field/launch.js";
@@ -15,8 +16,14 @@ import { chiefRayCacheKey } from "../../../src/optics/field/chiefRayCache.js";
 import { solveChiefRay as solvePreparedChiefRay } from "../../../src/optics/field/chiefRaySolve.js";
 import { computeFieldGeometry as computePreparedFieldGeometry } from "../../../src/optics/field/geometry.js";
 import { reportChiefRayFallback } from "../../../src/optics/diagnostics/chiefRay.js";
-import { prepareStateUncached } from "../../../src/optics/state/preparedGeometry.js";
-import { buildSimplePositiveElementLens } from "./testLensFixtures.js";
+import { prepareStateUncached, stateWithZ } from "../../../src/optics/state/preparedGeometry.js";
+import { prepareRuntimeState } from "../../../src/optics/state/runtimeAdapters.js";
+import {
+  buildFoldedTirLens,
+  buildSimplePositiveElementLens,
+  sharedNikkorZ70200,
+  sharedNokton50f1,
+} from "./testLensFixtures.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { compiledLensFromRuntime } from "../../../src/optics/prescription/identity.js";
 import { buildFixtureLens as buildLens } from "./constructionFixtures.js";
@@ -146,6 +153,63 @@ describe("solveChiefRay", () => {
       expect(result.iterations).toBeLessThanOrEqual(30);
       expect(Number.isFinite(result.yLaunch)).toBe(true);
     }
+  });
+});
+
+describe("prepared field geometry", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  // All four numbers come from the original, uncached field solve.
+  it.each([
+    [
+      "prime",
+      sharedNokton50f1,
+      0,
+      0,
+      { halfFieldDeg: 23.95, yRatio: 0.6455435459542881, b: 24.726245826031175, epRatio: 38.30298665519007 },
+    ],
+    [
+      "finite-focus zoom",
+      sharedNikkorZ70200,
+      0.75,
+      0.5,
+      {
+        halfFieldDeg: 11.562300117404984,
+        yRatio: 0.6698803878845668,
+        b: 119.10469854619942,
+        epRatio: 177.79994861817545,
+      },
+    ],
+    ["folded mirror", buildFoldedTirLens, 0, 0, { halfFieldDeg: 6.1883698970325085, yRatio: 1, b: 0, epRatio: 0 }],
+  ] as const)("preserves the raw field and pupil ratios for a %s", (_name, build, focusT, zoomT, expected) => {
+    const state = prepareStateUncached(compiledLensFromRuntime(build()), focusT, zoomT);
+    const trace = vi.spyOn(paraxial, "traceParaxialSurfaces");
+    const field = computePreparedFieldGeometry(state);
+    expect(field).toStrictEqual(expected);
+    expect(Object.isFrozen(field)).toBe(true);
+    expect(computePreparedFieldGeometry(state)).toBe(field);
+    expect(trace).toHaveBeenCalledTimes(4);
+  });
+
+  it("isolates changed controls and vertex overrides", () => {
+    const L = sharedNikkorZ70200();
+    const state = prepareRuntimeState(L, 0.75, 0.5);
+    const field = computePreparedFieldGeometry(state);
+    expect(computeFieldGeometryAtState(0.75, 0.5, L)).toBe(field);
+
+    for (const [focusT, zoomT] of [
+      [1, state.zoomT],
+      [state.focusT, 1],
+    ]) {
+      const changed = computeFieldGeometryAtState(focusT, zoomT, L);
+      expect(changed).not.toEqual(field);
+      expect(changed).toStrictEqual(computePreparedFieldGeometry(prepareStateUncached(state.lens, focusT, zoomT)));
+    }
+
+    const z = state.z.map((vertex, i) => (i === 0 ? vertex - 1 : vertex));
+    const overridden = computePreparedFieldGeometry(stateWithZ(state, z));
+    expect(overridden).not.toEqual(field);
+    expect(computePreparedFieldGeometry(stateWithZ(state, z))).toBe(overridden);
   });
 });
 
