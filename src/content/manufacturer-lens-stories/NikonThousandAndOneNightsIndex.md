@@ -16,7 +16,7 @@ Nikon does not display a publication date on the current index or individual Eng
 
 | Sequence | Lens, product, or subject — official tale | Surface & Stop |
 | --- | --- | --- |
-| No. 99 | [Ai AF Zoom-Nikkor 24–85mm f/2.8–4D IF](https://imaging.nikon.com/imaging/information/story/0099/) | [Ai AF Zoom-Nikkor 24–85mm f/2.8–4D IF](/lens/nikon-ai-af-zoom-nikkor-24-85mm-f28-4d-if) |
+| No. 99 | [Ai AF Zoom-Nikkor 24–85mm f/2.8–4D IF](https://imaging.nikon.com/imaging/information/story/0099/) | [Ai AF Zoom-Nikkor 24–85mm f/2.8–4D IF](/lens/nikon-ai-af-zoom-nikkor-24-85mm-f28-4d-if) · [AI AF 24–120mm f/3.5–5.6D IF (Fig. 2 comparison)](/lens/nikon-ai-af-zoom-nikkor-24-120-f35-56d) |
 | No. 98 | [Ai Nikkor 24mm F2](https://imaging.nikon.com/imaging/information/story/0098/) | [Ai Nikkor 24mm F2](/lens/nikon-ai-nikkor-24mm-f2) |
 | No. 97 | [New Nikkor 50mm F1.4S](https://imaging.nikon.com/imaging/information/story/0097/) | — |
 | No. 96 | [Nikkor-H Auto 85mm F1.8](https://imaging.nikon.com/imaging/information/story/0096/) | — |
@@ -41,23 +41,23 @@ Nikon does not display a publication date on the current index or individual Eng
 | No. 77 | [Nikkor-S 50mm f/1.4](https://imaging.nikon.com/imaging/information/story/0077/) | — |
 | No. 76 | [Nikon Series E 135mm f/2.8](https://imaging.nikon.com/imaging/information/story/0076/) | [Series E 135mm f/2.8](/lens/nikon-series-e-135mm-f28) |
 | No. 75 | [IX-Nikkor 20–60mm f/3.5–5.6](https://imaging.nikon.com/imaging/information/story/0075/) | — |
-| No. 74 | [AI AF Micro-Nikkor 60mm f/2.8S](https://imaging.nikon.com/imaging/information/story/0074/) | [AF Micro-Nikkor 60mm f/2.8D — 1993 update discussed in the tale](/lens/nikon-af-micro-nikkor-60mm-f28d) |
+| No. 74 | [AI AF Micro-Nikkor 60mm f/2.8S](https://imaging.nikon.com/imaging/information/story/0074/) | [AF Micro-Nikkor 60mm f/2.8D — 1993 update discussed in the tale](/lens/nikon-af-micro-nikkor-60mm-f28d) · [AF-S Micro 60mm f/2.8G ED (2008 successor)](/lens/nikon-micro-60f28g) |
 | No. 73 | [Nikon Teleconverter TC-1 2×](https://imaging.nikon.com/imaging/information/story/0073/) | — |
 | No. 72 | [AI AF Micro-Nikkor 105mm f/2.8S](https://imaging.nikon.com/imaging/information/story/0072/) | [AI AF Micro-Nikkor 105mm f/2.8S](/lens/nikon-ai-af-micro-nikkor-105mm-f28s) · [AI Micro-Nikkor 105mm f/2.8S (manual-focus predecessor)](/lens/nikon-ai-micro-nikkor-105mm-f28s) |
 | No. 71 | [AI Zoom-Nikkor 35–105mm f/3.5–4.5S](https://imaging.nikon.com/imaging/information/story/0071/) | [AI Zoom-Nikkor 35–105mm](/lens/nikon-ai-zoom-nikkor-35-105mm-f3-5-4-5s) |
 | No. 70 | [AI Nikkor 300mm f/4.5S](https://imaging.nikon.com/imaging/information/story/0070/) | — |
 | No. 69 | [Medical-Nikkor 120mm f/4 IF](https://imaging.nikon.com/imaging/information/story/0069/) | [Medical-Nikkor 120mm f/4 IF](/lens/nikon-medical-nikkor-120mm-f4-if) |
 | No. 68 | [AF-S DX Zoom-Nikkor 12–24mm f/4G IF-ED](https://imaging.nikon.com/imaging/information/story/0068/) | [AF-S DX Zoom-Nikkor 12–24mm](/lens/nikon-af-s-dx-zoom-nikkor-12-24mm-f4g-if-ed) |
-| No. 67 | [AI AF-S Zoom-Nikkor 80–200mm f/2.8D IF-ED](https://imaging.nikon.com/imaging/information/story/0067/) | [AI AF-S Zoom-Nikkor 80–200mm](/lens/nikon-afs-zoom-nikkor-80-200mm-f28d-if-ed) |
+| No. 67 | [AI AF-S Zoom-Nikkor 80–200mm f/2.8D IF-ED](https://imaging.nikon.com/imaging/information/story/0067/) | [AI AF-S Zoom-Nikkor 80–200mm](/lens/nikon-afs-zoom-nikkor-80-200mm-f28d-if-ed) · [AI-S 80–200mm f/2.8 ED (1982 predecessor)](/lens/nikon-ais-zoom-nikkor-80-200mm-f28-ed) · [AF 80–200mm f/2.8 ED (1988 predecessor)](/lens/nikon-af-zoom-nikkor-80-200mm-f28-ed) · [AF 80–200mm f/2.8D ED (1996 predecessor)](/lens/nikon-ai-af-zoom-nikkor-80-200-f28d-ed) · [AF-S VR 70–200mm f/2.8G IF-ED (2003 successor)](/lens/nikon-afs-vr-zoom-nikkor-70-200-f28g-if-ed) |
 | No. 66 | [AI Nikkor 400mm f/3.5 IF-ED](https://imaging.nikon.com/imaging/information/story/0066/) | — |
 | No. 65 | [AF Zoom-Nikkor 28–200mm f/3.5–5.6G IF-ED](https://imaging.nikon.com/imaging/information/story/0065/) | [AF Zoom-Nikkor 28–200mm](/lens/nikkor-af-28-200-f3556-g-if-ed) |
-| No. 64 | [EL-Nikkor 80mm f/5.6N](https://imaging.nikon.com/imaging/information/story/0064/) | — |
+| No. 64 | [EL-Nikkor 80mm f/5.6N](https://imaging.nikon.com/imaging/information/story/0064/) | [1957 EL-Nikkor 50mm f/2.8 (earlier enlarger lens, probable patent match)](/lens/nikon-el-nikkor-50mm-f28) |
 | No. 63 | [AF Zoom-Nikkor 28–80mm f/3.3–5.6G](https://imaging.nikon.com/imaging/information/story/0063/) | [AF Zoom-Nikkor 28–80mm f/3.3–5.6G](/lens/nikon-af-zoom-nikkor-28-80mm-f33-56g) · [AF Zoom-Nikkor 28–80mm f/3.5–5.6D (1999 predecessor)](/lens/nikon-af-zoom-nikkor-28-80mm-f35-56d) |
 | No. 62 | [Zoom-Nikkor Auto 50–300mm f/4.5](https://imaging.nikon.com/imaging/information/story/0062/) | [Zoom-Nikkor Auto 50–300mm](/lens/nikon-zoom-nikkor-auto-50-300mm-f45) |
 | No. 61 | [AI Zoom-NIKKOR 50–135mm f/3.5S](https://imaging.nikon.com/imaging/information/story/0061/) | [AI Zoom-Nikkor 50–135mm](/lens/nikon-ai-zoom-nikkor-50-135mm-f35s) |
 | No. 60 | [AI NIKKOR 50mm f/1.8S](https://imaging.nikon.com/imaging/information/story/0060/) | [AI Nikkor 50mm f/1.8S](/lens/nikon-ai-nikkor-50f18s) |
 | No. 59 | [AI Nikkor 105mm f/1.8S](https://imaging.nikon.com/imaging/information/story/0059/) | [AF-S NIKKOR 105mm f/1.4E ED (later design discussed in section V)](/lens/nikkor-105-f14e-ed) |
-| No. 58 | [AI AF Zoom-Nikkor 24–120mm f/3.5–5.6D (IF)](https://imaging.nikon.com/imaging/information/story/0058/) | [AI AF Zoom-Nikkor 24–120mm](/lens/nikon-ai-af-zoom-nikkor-24-120-f35-56d) |
+| No. 58 | [AI AF Zoom-Nikkor 24–120mm f/3.5–5.6D (IF)](https://imaging.nikon.com/imaging/information/story/0058/) | [AI AF Zoom-Nikkor 24–120mm](/lens/nikon-ai-af-zoom-nikkor-24-120-f35-56d) · [AF-S VR 24–120mm f/3.5–5.6G IF-ED (2003 successor)](/lens/nikon-afs-vr-zoom-nikkor-24-120-f35-56g-if-ed) · [AF-S 24–120mm f/4G ED VR (2010 successor)](/lens/nikon-afs-24-120mm-f4g) |
 | No. 57 | [AI Nikkor 28mm f/2.8S](https://imaging.nikon.com/imaging/information/story/0057/) | [AI Nikkor 28mm f/2.8S](/lens/nikon-ai-nikkor-28mm-f28s) · [Nikkor Auto 28mm f/2.8 (1974 predecessor)](/lens/nikon-new-nikkor-auto-28mm-f28) |
 | No. 56 | [Auto NIKKOR WIDE-ZOOM 3.5–8.5cm f/2.8–4](https://imaging.nikon.com/imaging/information/story/0056/) | — |
 | No. 55 | [AI Nikkor 18mm f/4](https://imaging.nikon.com/imaging/information/story/0055/) | — |
@@ -104,7 +104,7 @@ Nikon does not display a publication date on the current index or individual Eng
 | No. 14 | [NIKKOR-N Auto 24mm F2.8](https://imaging.nikon.com/imaging/information/story/0014/) | [NIKKOR-N Auto 24mm F2.8](/lens/nikkor-24f28) |
 | No. 13 | [New Reflex-Nikkor 500mm F8](https://imaging.nikon.com/imaging/information/story/0013/) | [New Reflex-Nikkor 500mm F8](/lens/nikon-reflex-nikkor-500mm-f8-new) |
 | No. 12 | [NIKKOR-H Auto 2.8cm F3.5](https://imaging.nikon.com/imaging/information/story/0012/) | [NIKKOR-H Auto 2.8cm F3.5](/lens/nikon-nikkor-h-auto-28mm-f35) |
-| No. 11 | [NIKKOR-H 300mm F2.8](https://imaging.nikon.com/imaging/information/story/0011/) | — |
+| No. 11 | [NIKKOR-H 300mm F2.8](https://imaging.nikon.com/imaging/information/story/0011/) | [AF-I 300mm f/2.8D IF-ED (1992 successor)](/lens/nikon-af-i-nikkor-300mm-f2-8d-if-ed) · [AF-S 300mm f/2.8D IF-ED (1996 successor)](/lens/nikon-ai-af-s-nikkor-300mm-f28d-if-ed) |
 | No. 10 | [AI Nikkor ED 180mm F2.8S](https://imaging.nikon.com/imaging/information/story/0010/) | [AI Nikkor ED 180mm F2.8](/lens/nikon-ai-nikkor-180mm-f28-ed) |
 | No. 9 | [NIKKOR 13mm F5.6](https://imaging.nikon.com/imaging/information/story/0009/) | — |
 | No. 8 | [W Nikkor 35mm F2.5](https://imaging.nikon.com/imaging/information/story/0008/) | — |
@@ -116,7 +116,7 @@ Nikon does not display a publication date on the current index or individual Eng
 | No. 2 | [AI Nikkor 50mm F2](https://imaging.nikon.com/imaging/information/story/0002/) | [Nikkor-S Auto 5cm f/2 (1959 predecessor)](/lens/nikon-nikkor-s-auto-50f2) |
 | No. 1 | [NIKKOR-O 2.1cm F4](https://imaging.nikon.com/imaging/information/story/0001/) | [NIKKOR-O 2.1cm F4](/lens/nikon-nikkor-o-21mm-f4) |
 
-Tale 74 distinguishes the original 1989 S version from its 1993 D update, which added an absolute distance encoder; the catalog link points to that D version. Tale 32 likewise covers the original AF DC 135mm f/2S of 1991, and the catalog link points to its later D version. Tale 22 illustrates both the COOLPIX 4300 lens and the COOLPIX SQ lens, so both are linked with their roles identified.
+Tale 74 traces the original 1989 S version through the 1993 D update, which added a distance encoder, to the 2008 AF-S redesign with two aspherical elements and ED glass. Tale 32 likewise covers the original AF DC 135mm f/2S of 1991, and the catalog link points to its later D version. Tale 22 illustrates both the COOLPIX 4300 lens and the COOLPIX SQ lens, so both are linked with their roles identified.
 
 ## Nikon Asia: Is It Worth the Upgrade?
 
@@ -164,6 +164,7 @@ These features cover Nikon’s lens design principles, optical materials, evalua
 
 | Lenses or subject | Official article | Surface & Stop |
 | --- | --- | --- |
+| Lens polishing, assembly and inspection at Tochigi Nikon, with the Z 100–400mm as a manufacturing case study | [How NIKKOR Z lenses are made](https://www.nikon-asia.com/articles/learn-explore/how-nikkor-z-lenses-are-made) | [NIKKOR Z 100–400mm f/4.5–5.6 VR S](/lens/nikkor-z-100-400-f4556) |
 | OPTIA evaluation and image simulation; examples include the NIKKOR Z 50mm f/1.8 S | [Analyzing NIKKOR lens characteristics](https://www.nikon.com/company/technology/stories/1909_optia/) | [NIKKOR Z 50mm f/1.8 S](/lens/nikkor-z-50f18s) |
 | NIKKOR Z system design and the 58mm f/0.95 S Noct | [Enhancing Optical Performance with a New Dimension of Craftsmanship: NIKKOR Z Lens](https://www.nikon.com/company/design/works/04_nikkor_z_lenses/) | [NIKKOR Z 58mm f/0.95 S Noct](/lens/nikon-z-58f095-noct) |
 | Z-mount optical design, including the symmetrical layout of the NIKKOR Z 35mm f/1.2 S | [The Philosophy of NIKKOR Lens Design](https://www.nikonusa.com/learn-and-explore/c/products-and-innovation/philosophy-of-nikkor-lens-design) | [NIKKOR Z 35mm f/1.2 S](/lens/nikon-nikkor-z-35f12s) |

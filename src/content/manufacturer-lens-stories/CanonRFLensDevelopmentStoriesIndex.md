@@ -67,7 +67,7 @@ The RF28–70mm F2.8 interview was conducted for Canon by an outside editor. The
 
 On 2025-12-15, Canon Japan published companion [stills](https://personal.canon.jp/articles/interview/developer-creator-rfhybridlens-series-01) and [video](https://personal.canon.jp/articles/interview/developer-creator-rfhybridlens-series-02) roundtables. The creators discuss shooting with the hybrid lenses alongside the engineers responsible for optics, mechanics, and firmware.
 
-**Open on Surface & Stop:** [RF20mm F1.4 L VCM](/lens/canon-rf-20mm-f14-l-vcm) · [RF24mm F1.4 L VCM](/lens/canon-rf-24mm-f14-l-vcm) · [RF35mm F1.4 L VCM](/lens/canon-rf-35mm-f14-l-vcm) · [RF50mm F1.4 L VCM](/lens/canon-rf-50mm-f14-l-vcm) · [RF24–105mm F2.8 L IS USM Z](/lens/canon-rf24-105f28z).
+**Open on Surface & Stop:** [RF20mm F1.4 L VCM](/lens/canon-rf-20mm-f14-l-vcm) · [RF24mm F1.4 L VCM](/lens/canon-rf-24mm-f14-l-vcm) · [RF35mm F1.4 L VCM](/lens/canon-rf-35mm-f14-l-vcm) · [RF50mm F1.4 L VCM](/lens/canon-rf-50mm-f14-l-vcm) · [RF85mm F1.4 L VCM](/lens/canon-rf-85mm-f14-l-vcm) · [RF24–105mm F2.8 L IS USM Z](/lens/canon-rf24-105f28z).
 
 ### The Developers' Uncompromising Challenge
 
@@ -91,12 +91,13 @@ Canon's global site adds lens material in two further collections: the numbered 
 | 2024 | [Quality story Vol. 9 — High image quality lens enabled by a mirrorless structure and large aperture mount](https://global.canon/en/quality/story/2024-high-image-quality.html) | [RF50mm F1.2 L](/lens/canon-rf-50-f12-l) |
 | Not shown | [Quality story Vol. 2 — The reason behind the "white lens": searching for a brand-new coating](https://global.canon/en/quality/story/vol02.html) | [EF400mm F2.8 L IS III](/lens/canon-ef-400mm-f28l-is-iii-usm) · [EF600mm F4 L IS III](/lens/canon-ef-600f4l-is-iii-usm) · [RF70–200mm F2.8 L](/lens/canon-rf-70-200-f28) |
 | 2018-09-27 | [Leading-edge production technologies behind Canon's high-performance lenses](https://global.canon/en/technology/canon-tech/interview/element/) | [EF35mm F1.4 L II](/lens/canon-ef-35mm-f14l-ii-usm) · [EF11–24mm F4 L](/lens/canon-ef-11-24-f4l-usm) |
+| 2017-07-04 | [Developing the UHD-DIGISUPER 27, a 27× 4K studio broadcast zoom](https://global.canon/en/technology/canon-tech/interview/4k-bctv-lens/) | — |
 
 ## Canon Lens History
 
 Canon's RF Lens World also hosts a [lens history timeline](https://personal.canon.jp/product/camera/rf/rf-lensworld/history) running from the 1946 Serenar 50mm F3.5 to the 2026 RF fisheye and power-zoom designs. Each milestone pairs a lens with the advance it introduced — fluorite elements, ground aspherics, image stabilization, diffractive optics, subwavelength and fluorine coatings, and the recent power-zoom designs. The page is Japanese-language.
 
-The following milestones have exact catalog matches. Years follow Canon's timeline.
+The following milestones have corresponding catalog diagrams. Years follow Canon's timeline.
 
 | Year | Milestone lens | Surface & Stop |
 | --- | --- | --- |
@@ -123,6 +124,8 @@ The following milestones have exact catalog matches. Years follow Canon's timeli
 | 1995 | EF75–300mm F4–5.6 IS USM | [EF75–300mm F4–5.6 IS](/lens/canon-ef-75-300mm-f4-56-is-usm) |
 | 1989 | EF50mm F1.0 L USM | [EF50mm F1.0 L](/lens/canon-ef-50f10l) |
 | 1982 | New FD14mm F2.8 L | [New FD14mm F2.8 L](/lens/canon-new-fd-14mm-f28-l) |
+| 1975 | FD400mm F4.5 S.S.C. — rear focusing | [FD400mm F4.5 S.S.C.](/lens/canon-fd-400mm-f45-ssc) (probable patent match) |
+| 1969 | FL-F300mm F5.6 — fluorite element | [FL-F300mm F5.6](/lens/canon-fl-f-300mm-f56) (probable patent match) |
 | 1961 | 50mm F0.95 | [50mm F0.95](/lens/canon-50mm-f095) |
 | 1953 | Serenar 100mm F3.5 I | [Serenar 100mm F3.5 I](/lens/canon-serenar-100mm-f35) |
 | 1951 | Serenar 50mm F1.8 I | [Serenar 50mm F1.8](/lens/canon-serenar-50f18) |
@@ -135,7 +138,7 @@ A companion RF Lens World feature, [Lレンズの世界](https://personal.canon.
 
 | Chapter | Subject | Official section | Surface & Stop |
 | --- | --- | --- | --- |
-| 1 | The origin of "L" — the first Serenar lenses and the adoption of fluorite | [Read at Canon](https://personal.canon.jp/product/camera/rf/rf-lensworld/l-lens#a01) | [Serenar 50mm F1.8](/lens/canon-serenar-50f18) |
+| 1 | The origin of "L" — the first Serenar lenses and the adoption of fluorite | [Read at Canon](https://personal.canon.jp/product/camera/rf/rf-lensworld/l-lens#a01) | [Serenar 50mm F1.8](/lens/canon-serenar-50f18) · [FL-F300mm F5.6](/lens/canon-fl-f-300mm-f56) (fluorite milestone, probable patent match) |
 | 2 | The red line — the FD300mm F4L of December 1978, the first L lens | [Read at Canon](https://personal.canon.jp/product/camera/rf/rf-lensworld/l-lens#a02) | — |
 | 3 | Canon's white — white telephoto barrels from the 1960 TV 2000mm | [Read at Canon](https://personal.canon.jp/product/camera/rf/rf-lensworld/l-lens#a03) | — |
 | 4 | The F2.8L and F4L zoom series | [Read at Canon](https://personal.canon.jp/product/camera/rf/rf-lensworld/l-lens#a04) | — |
