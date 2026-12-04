@@ -669,7 +669,7 @@ const PENTAX_645_MOUNT = {
       affectedFields: ["cameraSideFeatures.body-lock-pin", "lensSideFeatures.lens-lock-notch"],
       candidateValues: [179.5, 235],
       resolution:
-        "Service manual exploded view or a measured body and lens. DE3506554A1/C2 and JPS60201328A (Asahi, priority 1984-03-26, inventor T. Shono, “mount locking device”) describe a lock pin sliding radially into a groove of the lens mount, which would fit a notch in the lug's outer edge, but name no camera; Google Patents carries no figures for either (DEPATISnet or J-PlatPat would show whether the drawings are the 645 mount).",
+        "Service manual exploded view or a measured body and lens. DE3506554A1/C2 and JPS60201328A (Asahi, priority 1984-03-26, inventor T. Shono, “mount locking device”) describe a lock pin sliding radially into a groove of the lens mount, which would fit a notch in the lug's outer edge, but name no camera; Google Patents carries no figures for either. The DE3506554A1 drawings (DEPATISnet, pp. 13-14, viewed 2026-12-03) show only partial arcs and sections: lock lever 15 pivots at 16 along the lower part of the mount with release button 18 at its left end as drawn (the view direction is not stated) and hook 14 entering groove 12 of lens mount 11 (FIGS. 1, 2, 6, 7), and an axial-pin variant (FIGS. 3-5, 9, 10). That layout is consistent with a notch near the bottom of the mount and the button at the lower left, but no full mount view, angle or scale is drawn, so it neither fixes nor confirms the 179.5 deg reading.",
     },
     {
       issue:
