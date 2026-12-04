@@ -83,7 +83,7 @@ Nikon does not display a publication date on the current index or individual Eng
 | No. 35 | [Ai AF VR Zoom-Nikkor 80–400mm f/4.5–5.6D ED](https://imaging.nikon.com/imaging/information/story/0035/) | [AI AF VR Zoom-Nikkor 80–400mm](/lens/nikon-ai-af-vr-zoom-nikkor-80-400mm-f45-56d-ed) |
 | No. 34 | [NIKKOR-H·C 5cm F2](https://imaging.nikon.com/imaging/information/story/0034/) | — |
 | No. 33 | ["Pikaichi" L35AF 35mm f/2.8](https://imaging.nikon.com/imaging/information/story/0033/) | [L35AF 35mm f/2.8](/lens/nikon-l35af-35f28) |
-| No. 32 | [Ai AF DC Nikkor 135mm F2S](https://imaging.nikon.com/imaging/information/story/0032/) | [AI AF Nikkor 85mm f/1.8S (Fig. 1)](/lens/nikon-ai-af-nikkor-85f18s) |
+| No. 32 | [Ai AF DC Nikkor 135mm F2S](https://imaging.nikon.com/imaging/information/story/0032/) | [AF DC-Nikkor 135mm f/2D (Fig. 2 optics)](/lens/nikon-af-dc-nikkor-135mm-f2) · [AI AF Nikkor 85mm f/1.8S (Fig. 1)](/lens/nikon-ai-af-nikkor-85f18s) |
 | No. 31 | [Ai Nikkor ED 200mm F2S (IF)](https://imaging.nikon.com/imaging/information/story/0031/) | [AI Nikkor ED 200mm f/2S IF](/lens/nikon-ai-nikkor-200mm-f2-if-ed) |
 | No. 30 | [Ai Nikkor 135mm F2](https://imaging.nikon.com/imaging/information/story/0030/) | [AI Nikkor 135mm F2](/lens/nikon-ai-nikkor-135f2) |
 | No. 29 | [W-Nikkor·C 2.5cm F4](https://imaging.nikon.com/imaging/information/story/0029/) | — |
@@ -116,7 +116,7 @@ Nikon does not display a publication date on the current index or individual Eng
 | No. 2 | [AI Nikkor 50mm F2](https://imaging.nikon.com/imaging/information/story/0002/) | [Nikkor-S Auto 5cm f/2 (1959 predecessor)](/lens/nikon-nikkor-s-auto-50f2) |
 | No. 1 | [NIKKOR-O 2.1cm F4](https://imaging.nikon.com/imaging/information/story/0001/) | [NIKKOR-O 2.1cm F4](/lens/nikon-nikkor-o-21mm-f4) |
 
-Nikon describes the 1993 D version in Tale 74 as the 1989 Micro-Nikkor 60mm f/2.8S with a distance encoder. In Tale 32, Figure 1 shows the 85mm f/1.8S and Figure 2 shows the original DC 135mm f/2S. Tale 22 illustrates both the COOLPIX 4300 lens and the COOLPIX SQ lens.
+Nikon describes the 1993 D version in Tale 74 as the 1989 Micro-Nikkor 60mm f/2.8S with a distance encoder. Figure 2 of Tale 32 shows the original DC-Nikkor 135mm f/2S. The linked f/2D uses the same optical design in a later barrel. Tale 22 illustrates both the COOLPIX 4300 lens and the COOLPIX SQ lens.
 
 ## Nikon Asia: Is It Worth the Upgrade?
 
