@@ -6,7 +6,7 @@ import { buildLabelIndex } from "../compileLabels.js";
 import type { UntrustedLensData } from "./context.js";
 import { validateTopLevel, validateSurfaces, validateElements } from "./schema.js";
 import { validateReferences, validateSpans, validateAnnotations } from "./references.js";
-import { validateStations, validateControls } from "./controls.js";
+import { validateStations, validateControls, validateFiniteFocusRows } from "./controls.js";
 import { validateStop, validatePairedInnerSdConsistency } from "./aperture.js";
 import { validateTiltedMirrorBackingNormals, validateFoldedImagePlaneReachability } from "./folded.js";
 import { authoredMessages } from "./paths.js";
@@ -63,7 +63,24 @@ export function validateCanonicalLens(
   ingested: IngestedPrescription<CanonicalLens>,
   descriptor = ingested.attachedTeleconverter,
 ): string[] {
+  const { focus, zoom, gaps } = ingested.prescription;
+  const scheduleErrors: string[] = [];
+  if (zoom?.stations.some((station) => station.farFocusM !== undefined)) {
+    zoom.stations.forEach((station, index) => {
+      if (station.farFocusM === undefined) {
+        scheduleErrors.push(`zoom.stations[${index}].farFocusM is missing: set it on every station or on none`);
+      }
+    });
+  }
+  if (focus.range?.kind === "fixed" && !zoom) {
+    for (const gap of gaps) {
+      if (gap.values.length !== 1) scheduleErrors.push(`gaps["${gap.surface}"].values must hold one row for a prime`);
+    }
+  }
+  if (scheduleErrors.length) return scheduleErrors;
   const data = diagnosticRecords(ingested);
   if (descriptor) data.attachedTeleconverter = descriptor;
-  return authoredMessages(validate(data), ingested);
+  const errors = validate(data);
+  if (errors.length === 0 && focus.range) validateFiniteFocusRows(ingested, errors);
+  return authoredMessages(errors, ingested);
 }

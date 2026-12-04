@@ -6,7 +6,7 @@
  * control strips, and diagram/analysis view toggles.
  */
 
-import { useState, type ComponentProps } from "react";
+import { memo, useState, type ComponentProps } from "react";
 import BreadcrumbBar from "../BreadcrumbBar.js";
 import CardinalControls from "../../controls/CardinalControls.js";
 import ControlsBar from "../ControlsBar.js";
@@ -54,7 +54,7 @@ interface ViewerChromeProps {
   onDesktopViewChange: (value: DesktopView) => void;
 }
 
-export default function ViewerChrome({
+function ViewerChrome({
   theme: t,
   isWide,
   comparing,
@@ -243,3 +243,5 @@ export default function ViewerChrome({
     </>
   );
 }
+
+export default memo(ViewerChrome);

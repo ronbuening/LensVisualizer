@@ -50,6 +50,11 @@ export function runtimeView(lens: CompiledLens): RuntimeLens {
     stopIdx: lens.stop.surfaceIndex,
     labelIdx: lens.labelToSurfaceIndex,
     ...lens.constants,
+    ...(lens.focusRange && {
+      focusRange: lens.focusRange,
+      ...(lens.focusRange.kind === "finite" && { farFocusM: lens.focusRange.farFocusM }),
+      ...(lens.zoomFarFocusM && { zoomFarFocusM: lens.zoomFarFocusM }),
+    }),
   }) as RuntimeLens;
   associateRuntimeView(lens, runtime);
   return runtime;

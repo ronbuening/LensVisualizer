@@ -7,9 +7,8 @@ import { thick } from "../../../src/optics/state/layout.js";
 /**
  * Data contract for explicit focus keyframes.
  *
- * A prescription that declares `focusPositions` publishes exact spacings at
- * each keyframe, and the runtime interpolator must reproduce every authored
- * value at its keyframe coordinate rather than smoothing through it. The
+ * The runtime interpolator reproduces each keyframe's spacing exactly. For
+ * fixed focus both internal columns reproduce the sole authored thickness. The
  * synthetic interpolation cases live in optics.test.ts; this sweep proves the
  * contract holds for every keyframed prescription in the catalog.
  */
@@ -23,6 +22,7 @@ describe("focus keyframes", () => {
     for (const data of keyframed) {
       const L = buildLens(data);
       const focusPositions = data.focusPositions!;
+      const fixedFocus = L.focusRange?.kind === "fixed";
 
       for (const [label, authoredRange] of Object.entries(data.var ?? {})) {
         const zoomRanges = Array.isArray(authoredRange[0])
@@ -32,9 +32,9 @@ describe("focus keyframes", () => {
         for (let zoomIndex = 0; zoomIndex < zoomRanges.length; zoomIndex++) {
           const zoomT = zoomIndexToT(zoomIndex, zoomRanges.length);
           for (let focusIndex = 0; focusIndex < focusPositions.length; focusIndex++) {
-            const expected = zoomRanges[zoomIndex][focusIndex];
+            const expected = zoomRanges[zoomIndex][fixedFocus ? 0 : focusIndex];
             const actual = thick(L.labelIdx[label], focusPositions[focusIndex], zoomT, L);
-            if (Math.abs(actual - expected) > 1e-11) {
+            if (!(Math.abs(actual - expected) <= 1e-11)) {
               mismatches.push(`${data.key}: ${label} zoom ${zoomIndex} focus ${focusIndex}: ${actual} != ${expected}`);
             }
           }

@@ -10,7 +10,7 @@
 **Title:** An Improved Photographic Objective Lens System
 **Example details:** β = −0.04, f = 100
 
-GB 1,050,055 describes a high-aperture photographic objective for precision copying at a reduction ratio near 1/25×. Example 1 is the embodiment transcribed here. The patent normalizes the prescription to f = 100 and gives all radii, thicknesses, air spaces, refractive indices, and Abbe numbers in that normalized scale.
+GB 1,050,055 describes a high-aperture photographic objective for precision copying at a reduction ratio near 1/25×. Example 1 is the embodiment transcribed here. The patent gives radii, thicknesses, air spaces and object distance at its normalized focal length of f = 100, alongside the refractive indices and Abbe numbers.
 
 The production identification rests on convergent evidence rather than on an explicit product name in the patent. The applicant is Nippon Kogaku K.K.; Nikon's historical material identifies the Ultra Micro-NIKKOR 29.5mm F1.2 as a photolithography lens; Example 1 has F/1.2, β = −0.04, nine elements in six groups, and a CaF₂ element at L8. The β = −0.04 value is a 1/25× reduction ratio, matching the published production specification for the 29.5mm F1.2 Ultra-Micro-NIKKOR.
 
@@ -38,7 +38,7 @@ L1 is a weak negative meniscus with both radii negative. Its standalone focal le
 
 ### L2 — Weak Biconvex Positive
 
-ne = 1.60752, νe = 38.1. Glass: unmatched F5-class e-line flint. f = +181.70 mm scaled.
+ne = 1.60752, νd = 38.1. Glass: unmatched F5-class e-line flint. f = +181.70 mm scaled.
 
 L2 is a broad, nearly symmetric biconvex element. It completes the weak front corrector. The use of a flint-like glass in a positive element is not incidental: the front section is not a simple field lens, but part of the chromatic and oblique-aberration balance of the whole objective.
 
@@ -54,7 +54,7 @@ L3 is the strongest positive element in the triplet. No current public OHARA, Sc
 
 L4 is the central negative member of the triplet. It supplies the high-dispersion negative power needed to balance the two positive triplet members and contributes a major part of the triplet's Petzval and longitudinal-color correction.
 
-**L5 — Weak Biconvex Positive.** ne = 1.69451, νe = 54.8. Glass: unmatched LAK9-class e-line lanthanum crown; S-LAL9 is a d-line comparison only. f = +200.72 mm scaled.
+**L5 — Weak Biconvex Positive.** ne = 1.69451, νd = 54.8. Glass: unmatched LAK9-class e-line lanthanum crown; S-LAL9 is a d-line comparison only. f = +200.72 mm scaled.
 
 L5 is a high-index, moderate-dispersion positive element. Its rear radius is very long, so the element is only weakly biconvex. It completes the positive-negative-positive cemented triplet and helps hold the triplet close to afocal while still contributing higher-order correction.
 
@@ -106,9 +106,9 @@ No anomalous partial-dispersion constants are published in the patent. CaF₂ ha
 
 The lens is a fixed-conjugate reduction objective. There is no internal focusing group and no variable spacing table in the patent.
 
-The patent object distance is d0 = 2006.767 in normalized units, or 591.996 mm after scaling. For that object distance, paraxial tracing gives a finite-conjugate image distance of 12.129 normalized units from r15, or 3.578 mm after scaling, and a transverse magnification of −0.039405. The resulting object-to-image distance is 809.901 mm after scaling.
+Example 1 on p. 3 gives d0 = 2006.767 at β = −0.04 and f = 100. Page 2 defines d0 from the object to the first lens, L1. The scaled distance from the object to the first surface is 591.996 mm. The object is on the long-conjugate side in the 1/25× reduction orientation.
 
-The data file also records the infinity-equivalent Gaussian BFD, 8.240 normalized units or 2.431 mm scaled. This is exposed as the first value of the BF variable because LensVisualizer's ordinary sequential lens model is built around an infinity-focus base state. The second BF value, 3.578 mm, is the patent β = −0.04 conjugate image distance. This should not be read as an internal focus mechanism.
+The patent gives spacings through d14 and leaves the final image distance to be calculated. Paraxial tracing at the e-line puts the image 12.129 normalized units after r15, or 3.578 mm after scaling, and gives a transverse magnification of −0.039405. The prescription uses that calculated spacing as a static gap and records the sole object-to-image distance as 0.81 m, rounded from 809.901 mm.
 
 ## Conditional Expressions
 
@@ -155,8 +155,8 @@ Independent paraxial y-u and ABCD matrix traces were run directly from the Examp
 | Quantity | Patent-normalized result | Scaled ×0.295 result | Note |
 |---|---:|---:|---|
 | Gaussian EFL | 98.678 | 29.110 mm | Patent nominal f = 100 |
-| Infinity-equivalent BFD from r15 | 8.240 | 2.431 mm | Data-file base BF |
-| Finite-conjugate image distance from r15 | 12.129 | 3.578 mm | At d0 = 2006.767 |
+| Gaussian BFD for collimated input from r15 | 8.240 | 2.431 mm | Calculated reference |
+| Fixed image distance from r15 | 12.129 | 3.578 mm | Paraxial e-line calculation at the printed d0 |
 | Object distance to r1 | 2006.767 | 591.996 mm | Patent d0 |
 | Magnification at finite conjugate | −0.039405 | −0.039405 | Patent β = −0.04 |
 | r1-to-r15 track | 726.531 | 214.327 mm | Excludes object and image distances |

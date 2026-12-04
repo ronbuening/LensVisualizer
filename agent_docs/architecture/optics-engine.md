@@ -266,8 +266,12 @@ depths of focus, 2λN² at the d line and the open f-number, the plane is flagge
 spherical-aberration focus shift of fast classic designs stays visible there. `scripts/audit-mtf.mjs --focus` lists the
 flagged lenses, and Section E of `agent_docs/sd-audit-queue.md` queues them. Finite rays share one isotropic object
 point, are aimed from it at the stop and include spherical launch phase; their weights are uniform on the stop like
-every field's. Only `finiteConjugates` stations are
-eligible; see `src/lens-data/LENS_DATA_SPEC.md` for source requirements.
+every field's.
+Finite-distance MTF requires a station that `mtfConjugates.ts` resolves as source-certified. `mtfSupport.ts`,
+`mtfFields.ts` and `mtfFocus.ts` use the same finite path for a certified row 0 of a finite-only lens. At an
+uncertified state a finite-only lens reports “MTF requires a source-certified finite focus station.” The usual
+path and spectral prerequisites still apply.
+See [Finite conjugates](../../src/lens-data/LENS_DATA_SPEC.md#finite-conjugates-focusconjugates) for authoring requirements.
 
 `assessMtfConjugateConsistency` checks a prepared certified finite state without changing any MTF result.
 It traces the axial paraxial ray at the reference wavelength, scaled to the physical stop rim. At the last surface,
@@ -452,8 +456,9 @@ marker shapes identify S/T pairs; hollow reference markers keep isolated limit s
 The chart, crosshair/live region, diffraction references, aperture-row value table and CSV share the normal
 stable-band and diagnostic disclosure rules. The status line counts aperture × selected field × selected frequency
 points (one S/T pair each), including frequencies beyond a converged field's stable band as unconverged.
-The Zoom view uses `publishedZoomStations`: source-declared published zoom stations, or every authored station when
-none are declared. Every station is at infinity and its own wide-open aperture, using the viewer's
+The infinity Zoom sweep is disabled for finite-only lenses. The Zoom view uses `publishedZoomStations` for
+source-declared published zoom stations, or every authored station when none are declared. Every station is at
+infinity and its own wide-open aperture, using the viewer's
 `fopenAtZoomClamped`, stop rule, prepared state and entrance-pupil controls through `mtfJobForRequest`. The same
 `useMtfSweep` client runs one ordinary job per station sequentially, with station/ordinal progress, partial results,
 cancellation and completed-result caching. It does not move the sliders or run a comparison overlay. The x axis is
@@ -650,8 +655,8 @@ ultrawides like the Carl Zeiss Hologon 15 mm f/8 where the paraxial chief-ray bi
 published 120° coverage. The override only changes `halfField`; `tracingHalfField` still uses the bisected
 value so rendered ray bundles stay safely within what real surfaces can carry.
 
-**Analysis half-field.** `computeFieldGeometryAtState()` recomputes that same paraxial-seeded estimate for the current
-focus/zoom state; the diagram's off-axis fan uses it, so it must stay in step with `L.halfField`. Analysis tabs and the
+**Analysis half-field.** `computeFieldGeometryAtState()` computes that same paraxial-seeded estimate once per prepared
+state (a frozen result in a `WeakMap`) and shares it with the diagram's off-axis fan, so it must stay in step with `L.halfField`. Analysis tabs and the
 Summary field of view instead use `computeAnalysisFieldGeometryAtState()`, which follows the real chief ray, solved
 through the stop centre, out to the format corner (`imageCircleMm`, else the `imageFormat` diagonal, full-frame when
 missing) and ends where a clear aperture first clips it. It searches both ways from the raw estimate, because pupil
@@ -665,9 +670,11 @@ rim.
 **Stop rule.** One rule turns an f-number into a stop at every N (`src/optics/state/apertureStop.ts`, exported
 through `src/optics/optics.ts`): the paraxial entrance-pupil diameter is F/N, OpticStudio's "Image Space F/#" system
 aperture. F is the aperture reference focal length (the EFL, or a fisheye's projection focal length), and the stop
-radius is (F / 2N) × the paraxial marginal ray's height ratio at the stop (`stopRuleGeometry`), evaluated at infinity
-focus and aberration 0 of the current zoom position; focus never moves the iris. `aperture.nominalFNumber` or station
-`nominalFNumber` is the marked wide-open N. `LensConstants.stopRule` names what sizes the wide-open stop:
+radius is (F / 2N) × the paraxial marginal ray's height ratio at the stop (`stopRuleGeometry`), evaluated at focus
+row 0 and aberration 0 of the current zoom position. Focus never moves the iris. Build constants, zoom tables and
+`assertRectilinearFocalReference` use the same focus row because Gaussian EFL is object-independent.
+`aperture.nominalFNumber` or station `nominalFNumber` is the marked wide-open infinity-equivalent N.
+`LensConstants.stopRule` names what sizes the wide-open stop:
 
 - `"f-number"`: the rule at the marked wide-open N. Between zoom stations that N is interpolated linearly in zoom and
   the rule is evaluated at the zoom position itself (`zoomStopSDs` holds the station values).
@@ -680,7 +687,7 @@ focus and aberration 0 of the current zoom position; focus never moves the iris.
 Stopped down, `stopSemiDiameterForFNumber(N, zoomT, L)` applies the rule on every lens, capped at the wide-open stop
 (`wideOpenStopAtZoom`). The aperture control, the MTF tab's aperture comparison, comparison mode and the benchmark
 harness all call it; no caller scales a stop linearly. The paraxial entrance pupil of a state (`entrancePupil` in
-`field/geometry.ts`) divides the stop by the same paraxial ratio, so at infinity focus a stop set for f/N gives
+`field/geometry.ts`) divides the stop by the same paraxial ratio, so at row 0 a stop set for f/N gives
 EPD = F/N to a few ulp. Every other semi-diameter is a hard clip with no margin, so a rim smaller than the beam the
 iris admits makes the lens trace slower than its label; `npm run audit:aperture` lists those stations and what limits
 each. The data rules are in `src/lens-data/LENS_DATA_SPEC.md` (Stop and Aperture).
@@ -695,6 +702,9 @@ the image plane is conjugate to (`paraxialObjectVergence`), infinite at infinity
 vignetted, unaimed or untraceable reports that state; the MTF header names the vignetting surface. Folded paths have no
 paraxial working f/#. The aperture control's optional readout and comparison mode show the paraxial working f/#, or that
 it is unavailable and why (`paraxialWorkingFNumberForRuntimeLens`), never the marked f-number in its place.
+For finite-only lenses, Summary shows the focus label distance, paraxial magnification and working f-number, with
+“Far-end EFL” as the row-0 reference. Breathing uses the row-0 EFL for a finite range. The fixed-focus tab reads
+“Fixed focus: no breathing to plot”.
 
 `paraxialTrace()` is exported for low-level first-order tracing tests.
 
@@ -971,7 +981,8 @@ remains in `preparedGeometry.ts`; both layout paths read the compiled `hasExplic
 systems.
 
 `state/stationTables.ts` owns focus keyframe, zoom-row and aberration interpolation, plus the runtime derived-table,
-close-focus and physical-iris readers. `compileControls.ts` only compiles labels/ranges and reads authored defaults.
+focus endpoint and physical-iris readers. `farFocusAtZoom(zoomT, lens)` is beside `closeFocusAtZoom`.
+`compileControls.ts` only compiles labels/ranges and reads authored defaults.
 The scalar station segment is shared by the runtime adapters, first-order, projection, perspective and group-movement readers.
 Layout tables and gap resolvers can extrapolate;
 prepared controls validate before interpolation; runtime adapters and distance/iris readers clamp with a non-finite fallback to
@@ -980,25 +991,40 @@ expressions can differ in their last bits, so the endpoint policy is explicit. E
 whole-table non-finite guard; first-order exposure readers retain their local interpolation instead.
 
 `first-order/focusBreathing.ts` and `first-order/fNumber.ts` each expose one prepared-state adapter for paraxial
-EFL and exposure-correction math, retaining existing control and fallback contracts. `FOCUS_INFINITY_CUTOFF`
-(0.003, in `state/focusDistance.ts`) defines when focus is treated as infinity: it gates distance labels and remapping,
-EFL (including perspective field scale), f-number and magnification summaries, pupil-aberration paraxial baselines,
-and the real-ray sensitivity difference `kt - k0` used for conjugate correction. Below the cutoff `conjugateK` is
-zero, matching the pre-optics-2 behavior. The cutoff does not snap interpolated surface gaps.
+EFL and exposure-correction math, retaining existing control and fallback contracts.
+`isInfinityFocus(lens, focusT)` in `state/focusDistance.ts` applies
+`focusT < FOCUS_INFINITY_CUTOFF` (0.003) only when the runtime lens has no `focusRange`. It gates distance labels
+and remapping, EFL (including perspective field scale), f-number and magnification summaries, pupil-aberration
+baselines. MTF support and field launch use exact row 0 for infinity-capable lenses. Gap interpolation on traveling
+lenses uses the actual focus coordinate.
+
+For infinity-capable lenses, `conjugateK` is zero below the cutoff and uses the real-ray sensitivity difference
+`kt - k0` elsewhere. The `kt` reference ray sits at 0.1 of `axialFanSemiDiameter` at the state's paraxial vergence
+relative to infinity, so it stays inside the lens where the entrance pupil recedes toward infinity. The `k0` ray
+sits at 0.1 of the infinity entrance pupil, so matching spacings give `kt - k0 = 0` exactly. For finite-only
+lenses, `paraxialObjectVergence` reuses
+`paraxialInFocusVergence` to give the absolute solved vergence at every state, including row 0. The diagram fans
+use that absolute vergence.
 
 Focus labels (`formatDist` and `focusLabelDistanceM` in `first-order/format.ts`, which feed the focus readout, breathing,
-the summary and the uncertified patent-station buttons) report `modeledFocusDistanceAt` (`state/fieldAdapters.ts`).
-It anchors each authored row (station × keyframe) at that row's own paraxial in-focus object-to-image distance
-(`paraxialInFocusVergence` plus the total track), reads keyframe 0 as infinity, and interpolates inverse distance
-bilinearly between rows, so a label never inherits an infinity row's printed image-plane residual or the
-hypersensitive in-focus distance of a near-infinity blend. The per-`CompiledLens` table is cached in
-`ROW_FOCUS_VERGENCE`. A row whose spacings equal its infinity row has no distance, and labels then fall back to the
-slider convention `focusDistanceAt` (closeFocus / focusT), as they do on folded paths and for runtimes the canonical
-compiler did not build. `focus.closeFocusM` is the close row's distance (a corpus sweep holds it within 5 %); the
-maker's figure is `catalog.closeFocusM.marketing`, named beside the label by `marketedCloseFocusNote`. Station buttons
-for source-certified conjugates (`PublishedFocusStation.certifiedDistanceM`) show the source's object-to-image
-distance, or the one solved from its printed magnification. Zoom-change focus remapping, comparison focus sharing and `PublishedFocusStation.distanceM` still use the
-convention.
+and uncertified patent-station buttons) report `modeledFocusDistanceAt` (`state/fieldAdapters.ts`).
+`rowFocusVergences` anchors each authored row at its paraxial in-focus object-to-image distance
+(`paraxialInFocusVergence` plus the total track). It reads row 0 as infinity when `focusRange` is absent and uses
+the solved distance at the far or fixed row for finite-only lenses. `modeledFocusDistanceAt` interpolates inverse
+distance bilinearly between rows. The per-`CompiledLens` table is cached in `ROW_FOCUS_VERGENCE`. On an
+infinity-capable lens a row whose spacings equal its infinity row has no solved distance for labels. The label then
+falls back to `focusDistanceAt`, as it does on folded paths, for runtimes the canonical compiler did not build, and
+for finite-only rows without a real solved object. Summary uses `focusLabelDistanceM` for both focus domains.
+`focusDistanceAt`, `remapFocusAcrossZoom` and `PublishedFocusStation.distanceM` use the slider convention in
+[Focus](../../src/lens-data/LENS_DATA_SPEC.md#focus-focus). `remapFocusDistance` handles the legacy infinity-to-close case.
+`marketedCloseFocusNote` names `catalog.closeFocusM.marketing` beside the label. Certified station buttons
+(`PublishedFocusStation.certifiedDistanceM`) show the source's object-to-image distance or the one solved from its
+printed magnification.
+
+`DiagramControls.tsx` labels the start of a finite range with the far distance. A fixed lens shows the distance
+under “Fixed focus” with the slider disabled. The URL `focus` parameter keeps its existing normalized coordinate and
+default of 0. Fixed lenses normalize to 0 after lens resolution. The builder edits the authored range and uses
+far and fixed captions in `OpticalTrain.tsx`.
 
 `state/preparedGeometry.ts` owns `prepareState()` and the only prepared-control LRU. It retains prepared states for
 the two most recently used compiled lenses (`PREPARED_LENS_CACHE_LIMIT = 2`), so a comparison keeps a full slider
@@ -1553,8 +1579,9 @@ each field from its meridional chord, extrapolated from the fields before. Each 
 with 360 samples aimed at the stop's rim (`prepareAimedPupilLaunchForState`), each bisected back to the vignetted edge
 and the furthest refined along the rim. A cut near its limit has its three highest peaks measured, with the fields
 either side scanned finely on a direction-refined screen and the best one refined on the full measurement.
-Finite-conjugate keyframes launch from `mtfFiniteObjectPoint`; a field launched any other way is reported, and refuses
-the cuts.
+Certified finite-conjugate keyframes launch from `mtfFiniteObjectPoint`. For finite-only lenses an uncertified
+keyframe also launches from a finite object point, using the modeled conjugate. A field launched any other way is
+reported, and refuses the cuts.
 
 ## Mirror And Folded Optical Paths
 
@@ -1764,8 +1791,21 @@ and its own target, so an external cross-checker calling it gets the tabs' rays 
   same rays for one field.
 - **Not aimed.** Diagram rays (`useOnAxisRays`, `useOffAxisRays`, `useChromaticRays`' segments, folded display fans and
   the moved-lens diagram fan, `launch: "paraxial-entrance"`) are rendering samplers and keep paraxial entrance-pupil
-  fractions. The field-curvature parabasal pair (`FIELD_CURVATURE_PARABASAL_RAY_HEIGHT_MM`, 0.01 mm about the chief)
-  is a documented convention within 5.7e-6 mm of an infinitesimal pair and stays as it is. A bounding-sphere MTF field
+  fractions. Fans in Tracks Focus at finite distances use an object point for the axial fan, for an off-axis slope
+  fan's offsets about its chief, and for their chromatic copies (`fanLaunchSemiDiameter`). Finite-only lenses always
+  use that path. The controls show “FROM OBJECT” in place of the ray source toggle for the finite-only lens, and
+  the diagram legend reads “from object at <distance>”. The fan uses the object
+  vergence for the ray slope at height h, so the fractions scale `axialFanSemiDiameter`, the first-vertex height at
+  which that fan's paraxial ray meets the stop rim. At k = 0 that height is the paraxial entrance pupil, so infinity focus and
+  parallel rays are unchanged. A macro lens's entrance pupil can recede through infinity before 1:1, where a
+  pupil-scaled fan would start every ray outside the front rim. A vector (fisheye) off-axis fan offsets at its
+  bounding-sphere launch, not the first vertex, so it keeps the paraxial entrance pupil
+  (`offAxisFanLaunchSemiDiameter`). The diagram's off-axis field angle narrows at close focus
+  (`closeFocusFieldAngleDeg`): unit focusing moves the image plane back, so a fixed angle would land past the infinity
+  fan's image point and, near 1:1, start outside the front rim. The helper scales the field slope by the paraxial
+  chief ray's image height per slope at infinity over the current state's, capped at 1; the diagram takes the smaller of
+  that angle and the state's own field. The legend prints the same narrowed angle. The field-curvature parabasal pair
+  (`FIELD_CURVATURE_PARABASAL_RAY_HEIGHT_MM`, 0.01 mm about the chief) is a documented convention within 5.7e-6 mm of an infinitesimal pair and stays as it is. A bounding-sphere MTF field
   keeps launch-plane sampling (see Simulated MTF).
 
 Consequences. A candidate zone list (`MARGINAL_PUPIL_FRACTIONS`) now falls back only when another aperture vignettes a
@@ -1966,8 +2006,9 @@ React components or `buildLens()`.
 [Published Stations](../../src/lens-data/LENS_DATA_SPEC.md#published-stations). The helpers read these canonical
 records from `L.source` and return slider coordinates: zoom station `i` of `n`
 at `zoomT = i / (n - 1)`, focus keyframe `j` at the authored `focus.keyframes[j]` coordinate.
-`publishedStationGrid()` works on lens data alone; the `L`-taking helpers add focal lengths, wide-open f-numbers,
-distance labels, snapping (`nearestPublishedStation`) and the reasons a lens offers few stations. Nothing here feeds
+`publishedStationGrid()` works on lens data alone and can return no published focus rows. In that case
+`nearestStationInGrid` returns `null` and `nearestPublishedStation` throws. The `L`-taking helpers add focal lengths,
+wide-open f-numbers, distance labels, snapping and the reasons a lens offers few stations. Nothing here feeds
 tracing. `buildLens()` does not normalize the field onto `RuntimeLens`, and aberration-control keyframes are not
 stations: any non-neutral setting is off-station.
 
@@ -2006,8 +2047,9 @@ can continue using its request/context. `cacheKey` remains a lazy diagnostic des
 is never read by the memo. Benchmark jobs explicitly copy the frozen request to obtain a fresh context, so they
 continue timing actual work rather than cached answers.
 
-`AnalysisDrawerContent` memoizes the request from its deferred optical snapshot, then memoizes the context on that
-request. `usePreparedAnalysisState` gets stable geometry from the prepared-state cache; `useLensComputation` keeps
+With a worker, `AnalysisDrawerContent` builds no main-thread context: the worker keeps one context per slider state
+(two most recent) and tabs read its accessors through `useAnalysisJob`. Without a worker the drawer memoizes the
+request from its held optical snapshot, then memoizes the context on that request. `usePreparedAnalysisState` gets stable geometry from the prepared-state cache; `useLensComputation` keeps
 field and perspective objects stable with `useMemo`. The small request history also absorbs equivalent scalar or
 field snapshots when React rebuilds the drawer's inputs. A new perspective trace identity intentionally creates a
 new request, since its trace functions and solve cache belong to that object even if its diagnostic key matches.
@@ -2032,18 +2074,22 @@ sensor-locked reference uses the physical format band, while scene-locked channe
 request-facing leaves can use it without a cycle. The unchanged equal-area disk quadrature lives in
 `perspective/analysis/shared.ts`, re-exported by vignetting for existing callers. Explicit standalone quadrature
 retains its existing defaults.
-The moved Bokeh, Coma, Aberrations, Chromatic, Distortion, Vignetting and Pupil panels memoize on the deferred request,
+The moved Bokeh, Coma, Aberrations, Chromatic, Distortion, Vignetting and Pupil panels key their jobs on the live request,
 including pose/pivot, focus and aperture; Summary uses the same request/context for fixed-sensor focus. Moved Chromatic also
 uses that request for the separately labelled intrinsic lens-axis LoCA. No moved section falls back to centered results.
 The sensor-solve cache remains owned by the original perspective context and shared across families.
 
 Centered and movement-aware jobs retain their numerical kernels, sampling defaults and section-availability guards.
+Finite-only availability is enforced in `AnalysisDrawerContent.tsx` and in the computation entry points for the
+[guarded analysis tabs](../decisions.md#standing-maintainer-decisions). The drawer leaves those tabs selectable and
+shows “Not available for finite-focus lenses yet: this analysis traces an object at infinity.”
 
 Canonical cardinal and EFL math remains in `first-order/`. Request-facing cardinals accept optional camera surface
 z and image-plane overrides, including the folded reflective path. The breathing series preserves its 21 regular
 samples plus endpoints/current-focus insertion and intentionally uses zero aberration, matching the original chart.
-Current EFL retains the cached infinity value and zoom-station interpolation. `eflAtFocus` remains as the compatibility
-entry for perspective field geometry and public layout/optics consumers; these lower-level
+Current EFL retains the cached infinity value and zoom-station interpolation at infinity and default aberration.
+The finite-only baseline, `farEndEFL`, traces row 0 at the current zoom and default aberration. `eflAtFocus`
+remains the compatibility entry for perspective field geometry and public layout/optics consumers; these lower-level
 owners must not depend on requests. Group availability/inference still accept runtime lenses for diagram controls,
 comparison sliders and published-station eligibility; only profile computation takes a request.
 
@@ -2051,7 +2097,7 @@ comparison sliders and published-station eligibility; only profile computation t
 
 The request-facing spherical family lives in `analysis/aberration/spherical.ts`, with weighted best focus in
 `analysis/aberration/bestFocus.ts`. Public entries are exposed through `analysis.ts`. The SA tab hook creates/reuses one request and lazy context from the
-supplied deferred state and both apertures. Its standalone path preserves supplied surface coordinates with
+supplied state and both apertures. Its standalone path preserves supplied surface coordinates with
 `stateWithZ`; a supplied prepared state or context remains authoritative. Blur character reuses the context's SA
 result. Null-result cache behavior, ghost/clipping rules and ordered profile fractions are unchanged.
 
@@ -2120,9 +2166,9 @@ primers aligned to that convention.
 - `computeDistortionReference()` - near-axis reference setup; picks the projection reference from
   `L.projection.kind` via `distortionProjectionReferenceForLens()`.
 
-Rectilinear ideals are `scale × tan`, with the scale from a near-axis real chief-ray probe. At infinity (below
-`FOCUS_INFINITY_CUTOFF`) the tangent is that of the object-space chief-ray angle. At finite focus it is the paraxial
-entrance-pupil tangent of the chief ray's object point, taken on the paraxial object plane conjugate to the current image
+Rectilinear ideals are `scale × tan`, with the scale from a near-axis real chief-ray probe. When
+`isInfinityFocus(lens, focusT)` is true, the tangent is that of the object-space chief-ray angle. At finite focus it
+is the paraxial entrance-pupil tangent of the chief ray's object point, taken on the paraxial object plane conjugate to the current image
 plane (`paraxialObjectVergence`), so the ideal is that point's paraxial image, magnification × object height; the field
 grid rescales each cell's slope launch so its chief ray starts from that object point. Pupil aberration moves the real
 chief ray off the paraxial pupil centre, so `scale × tan(theta)` is an infinity-conjugate reference that misreads
@@ -2133,8 +2179,8 @@ The per-field pupil correction sample count halves on heavy lenses via `isHeavyL
 read optional precomputed field geometry from the request; the reference helper is private. The job-table keys and
 context accessors remain unchanged. The context forwards request sampling to the curve, but deliberately uses default
 grid sampling even when quality or custom sampling overrides are present. Direct grid requests retain their sampling
-overrides. `DistortionTab` reuses the deferred context request or memoizes a request from its prepared state and all
-used controls, then reads both results through the lazy context. Its separate moved-content component continues to
+overrides. `DistortionTab` requests both results through `useAnalysisJob`; standalone it memoizes a request from its
+prepared state and all used controls. Its separate moved-content component continues to
 use perspective analysis.
 
 ## Vignetting
@@ -2192,8 +2238,8 @@ cross-checker can restate Rimmer's sum from a field's cells.
   `mtfSequentialRefractivePath` / `mtfAxialImagePlane` refuse and curves with a bounding-sphere field have no curve.
   Each carries its reason, and the chart breaks its curve at a field without a figure.
 
-The job table and lazy context accessor dispatch the request directly. `VignettingTab` reuses the deferred context request or memoizes one from the
-prepared geometry, both aperture radii and field geometry, then reads the lazy context. Dynamic EFL is unused by
+The job table and lazy context accessor dispatch the request directly. `VignettingTab` requests its curve through `useAnalysisJob`; standalone it memoizes a request from the
+prepared geometry, both aperture radii and field geometry. Dynamic EFL is unused by
 this family. The separate moved-content component still uses perspective analysis; movement/folded guards remain.
 
 ## Pupil Aberration
@@ -2207,12 +2253,13 @@ from the request, retaining the 17-sample default.
 Exit-pupil back-projection uses vector chief rays when available; entrance-pupil correction ratios remain tied
 to finite slope launches and fall back to neutral correction when no scalar reference exists.
 
-The job table and lazy context accessor dispatch the request directly. `PupilAberrationTab` reuses the deferred context request or memoizes a request from prepared geometry
-and field geometry, then reads the paired result through the lazy context. Its standalone request leaves sampling
+The job table and lazy context accessor dispatch the request directly. `PupilAberrationTab` requests the paired result through `useAnalysisJob`; standalone it memoizes a request from prepared geometry
+and field geometry. Its standalone request leaves sampling
 unset and uses zero for the unused dynamic EFL and aperture radii; context requests retain supplied quality sampling.
 The kernels still reconstruct their own full layout, preserving pupil baselines independently of camera-anchored
 request coordinates. The separate moved-content component stays on perspective analysis, with movement/folded
-guards unchanged.
+guards unchanged. For finite-only lenses, the Pupils tab keeps the paraxial pupil readouts and suppresses the
+angular profiles.
 
 ## Bokeh
 
@@ -2274,8 +2321,9 @@ the current folded focus plane.
 
 `ChromaticTab` reuses one request/context for its centered summary, fans and the chromatic field-focus bundle owned by
 `analysis/aberration/fieldCurvature.ts`. The context's intrinsic LoCA also takes that request and caches null explicitly.
-The diagram's `useChromaticRays` builds a request from supplied z positions and the current controls/apertures, keeping
-its obstruction-aware marginal fractions. Perspective chromatic and the tab's moved intrinsic LoCA retain their existing
+The diagram's on-axis spread comes from `computeDiagramLocaSpread` in `src/components/hooks/analysisTransport.ts`, shared by
+the analysis worker and the synchronous fallback: it builds a request from supplied z positions and the current
+controls/apertures, keeping the obstruction-aware marginal fractions. Perspective chromatic and the tab's moved intrinsic LoCA retain their existing
 movement wiring.
 
 `analysis/chromatic/rayFanScaling.ts` is the sole bar-scaling implementation. The LoCA inset uses the fixed 0.15-mm

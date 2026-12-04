@@ -64,6 +64,9 @@ describe("resolveActiveTheme", () => {
 
   it("applies the holiday only in auto mode", () => {
     const auto = resolveActiveTheme("auto", true, false, holiday);
+    expect(resolveActiveTheme("auto", true, false, holiday)).toBe(auto);
+    expect(resolveActiveTheme("auto", true, true, holiday)).not.toBe(auto);
+    expect(resolveActiveTheme("auto", true, false, HOLIDAY_THEMES.easter)).not.toBe(auto);
     expect(auto.sliderAccent).toBe(holiday.overrides.base.sliderAccent);
   });
 

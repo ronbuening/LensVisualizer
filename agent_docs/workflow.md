@@ -55,6 +55,7 @@ npm run audit:patent-figure         # measure a patent cross-section against a l
 npm run audit:surface               # aspheric domain scan + validator with trial semi-diameters
 npm run audit:rim-cut-probe         # dense grid check of a lens's inferred rim cuts against its beams
 npm run benchmark:optics-rendering  # On-demand optics/render benchmark; --heavy and --memory select focused runs (not part of build or test)
+npm run benchmark:slider-drag       # On-demand browser slider-drag latency (headless Chromium against a fresh build; report-only)
 npm run where-used -- <file>[#<symbol>] # importers of a file, or every use of one export through barrels, across src, tests, reports and scripts
 npm run typecheck
 npm run lint
