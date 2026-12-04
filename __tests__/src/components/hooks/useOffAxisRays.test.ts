@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { describe, it, expect, vi } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { renderHook } from "@testing-library/react";
 import useOffAxisRays from "../../../../src/components/hooks/useOffAxisRays.js";
 import { buildFixtureLens as buildLens } from "../../optics/constructionFixtures.js";
@@ -8,11 +8,12 @@ import {
   doLayoutForRuntimeLens as doLayout,
   fopenAtZoomClamped as fopenAtZoom,
 } from "../../../../src/optics/state/runtimeAdapters.js";
-import { entrancePupilAtState } from "../../../../src/optics/state/fieldAdapters.js";
+import { conjugateKForRuntimeLens, entrancePupilAtState } from "../../../../src/optics/state/fieldAdapters.js";
 import { halfFieldAtZoom, tracingHalfFieldAtZoom } from "../../../../src/optics/state/stationTables.js";
 import { createCoordinateTransforms } from "../../../../src/optics/diagram/coordinateTransforms.js";
 import { raySampleCountForDensity } from "../../../../src/optics/trace/raySampling.js";
-import { catalogLensData } from "../../optics/testLensFixtures.js";
+import * as rayAdapters from "../../../../src/optics/trace/rayAdapters.js";
+import { buildRecedingPupilFocusLens, catalogLensData } from "../../optics/testLensFixtures.js";
 import type { LensData, RuntimeLens } from "../../../../src/types/optics.js";
 import SonnarRaw from "../../../../src/lens-data/carl-zeiss-jena/ZeissSonnar50f15.data.js";
 import NikonFisheye6mmf28Raw from "../../../../src/lens-data/nikon/NikonFisheyeNikkor6mmf28.data.js";
@@ -53,6 +54,8 @@ function buildTestFixture(focusT = 0, zoomT = 0, data: LensData = Sonnar) {
 }
 
 describe("useOffAxisRays", () => {
+  afterEach(() => vi.restoreAllMocks());
+
   it("returns empty segments when showOffAxis is 'off'", () => {
     const { L, zPos, IMG_MM, sx, sy, clampedRayEnd, currentPhysStopSD, currentEPSD } = buildTestFixture();
     const { result } = renderHook(() =>
@@ -102,34 +105,44 @@ describe("useOffAxisRays", () => {
     expect(result.current.error).toBeNull();
   });
 
-  it("produces segments in trueAngle mode", () => {
-    const { L, zPos, IMG_MM, sx, sy, clampedRayEnd, currentPhysStopSD, currentEPSD } = buildTestFixture();
-    const { result } = renderHook(() =>
-      useOffAxisRays({
-        L,
-        zPos,
-        IMG_MM,
-        focusT: 0,
-        zoomT: 0,
-        sx,
-        sy,
-        clampedRayEnd,
-        currentPhysStopSD,
-        currentEPSD,
-        rayDensity: "normal",
-        rayTracksF: false,
-        focusK: 0,
-        showOffAxis: "trueAngle",
-        lensKey: "ZeissSonnar50f15",
-      }),
-    );
+  it("reuses the centered launch across aperture and screen changes in trueAngle mode", () => {
+    const focusT = 0.5;
+    const initialProps = {
+      ...buildTestFixture(focusT),
+      focusT,
+      zoomT: 0,
+      rayDensity: "normal",
+      rayTracksF: false,
+      focusK: 0,
+      showOffAxis: "trueAngle",
+      lensKey: "ZeissSonnar50f15",
+    } satisfies Parameters<typeof useOffAxisRays>[0];
+    const trace = vi.spyOn(rayAdapters, "prepareEngineTrace");
+    const stopTraces = () => trace.mock.calls.filter(([, options]) => options?.stopAt !== undefined);
+    const { result, rerender } = renderHook(useOffAxisRays, { initialProps });
     expect(result.current.error).toBeNull();
-    expect(result.current.segments.length).toBe(L.offAxisFractions.length);
-    for (const seg of result.current.segments) {
+    const initial = result.current.segments;
+    expect(initial).toHaveLength(initialProps.L.offAxisFractions.length);
+    for (const seg of initial) {
       expect(Array.isArray(seg.sp)).toBe(true);
       // A ray intercepted at entry can have only its launch point solid.
       expect(seg.sp.length + seg.gp.length).toBeGreaterThanOrEqual(2);
     }
+    // The pupil readout in the fixture already solved the raw field. Only the centered chief needs a stop trace.
+    expect(stopTraces()).toHaveLength(1);
+    const stoppedDown = {
+      ...initialProps,
+      currentPhysStopSD: initialProps.currentPhysStopSD / 2,
+      currentEPSD: initialProps.currentEPSD / 2,
+    };
+    rerender(stoppedDown);
+    const smaller = result.current.segments;
+    expect(result.current.error).toBeNull();
+    expect(smaller).not.toEqual(initial);
+    rerender({ ...stoppedDown, sx: (z) => initialProps.sx(z) + 10 });
+    expect(result.current.error).toBeNull();
+    expect(result.current.segments).not.toEqual(smaller);
+    expect(stopTraces()).toHaveLength(1);
   });
 
   it("limits rectilinear rays to the smaller of declared and tracing half fields", () => {
@@ -287,6 +300,63 @@ describe("useOffAxisRays", () => {
     );
     expect(result.current.error).toBeNull();
     expect(result.current.segments.length).toBeGreaterThan(0);
+  });
+
+  /* Guards the Tracks Focus slope fan where the paraxial entrance pupil recedes to infinity, as on macro lenses near
+   * 1:1: offsets scaled by that pupil would start every ray outside the front rim. */
+  it("offsets a Tracks Focus slope fan about the chief by the object-point fan height", () => {
+    const L = buildRecedingPupilFocusLens();
+    const focusT = 1;
+    const IMG_MM = doLayout(0, 0, L).imgZ;
+    const cur = doLayout(focusT, 0, L);
+    const zPos = cur.z.map((z) => z + IMG_MM - cur.imgZ);
+    const identity = (value: number) => value;
+    const currentPhysStopSD = L.stopPhysSD;
+    const currentEPSD = entrancePupilAtState(currentPhysStopSD, focusT, 0, L).epSD;
+    const focusK = conjugateKForRuntimeLens(focusT, 0, L);
+    const geometry = computeOffAxisTraceGeometry({
+      L,
+      zPos,
+      IMG_MM,
+      focusT,
+      zoomT: 0,
+      sx: identity,
+      sy: identity,
+      showOffAxis: "trueAngle",
+    });
+    expect(currentEPSD).toBeGreaterThan(1000 * L.S[0].sd);
+    expect(geometry?.kind).toBe("slope");
+
+    const { result } = renderHook(() =>
+      useOffAxisRays({
+        L,
+        zPos,
+        IMG_MM,
+        focusT,
+        zoomT: 0,
+        sx: identity,
+        sy: identity,
+        clampedRayEnd: (z, y) => [z, y],
+        currentPhysStopSD,
+        currentEPSD,
+        rayDensity: "normal",
+        rayTracksF: true,
+        focusK,
+        showOffAxis: "trueAngle",
+        lensKey: "test-receding-pupil-focus",
+      }),
+    );
+    const fractions = L.offAxisFractions;
+    expect(result.current.segments).toHaveLength(fractions.length);
+    const chiefIndex = fractions.indexOf(0);
+    const chiefStopHeight = result.current.segments[chiefIndex].sp[L.stopIdx + 1][1];
+    result.current.segments.forEach((segment, index) => {
+      expect(segment.gp).toEqual([]);
+      if (index === chiefIndex) return;
+      /* sp[0] is the launch, so the stop is sp[stopIdx + 1]; the paraxial offset lands near its fraction of the rim. */
+      const offset = segment.sp[L.stopIdx + 1][1] - chiefStopHeight;
+      expect(Math.abs(offset / (fractions[index] * currentPhysStopSD) - 1)).toBeLessThan(0.15);
+    });
   });
 
   it("targets the declared fisheye field with vector off-axis rendering", () => {

@@ -8,13 +8,14 @@
  */
 
 import { useMemo } from "react";
-import { createAnalysisRequest, createAnalysisComputationContext } from "../../../optics/analysis.js";
-import type { AnalysisRequest } from "../../../optics/analysis.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
+import { createAnalysisRequest } from "../../../optics/analysis.js";
+import { isFiniteOnlyFocus } from "../../../optics/optics.js";
 import PupilAberrationChart from "./PupilAberrationChart.js";
-import { AnalysisMetricRow } from "./analysisUi.js";
+import { AnalysisPending, AnalysisMetricRow } from "./analysisUi.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
-import type { AnalysisComputationContext } from "../../../optics/analysis.js";
+import type { AnalysisComputationContext, AnalysisRequest } from "../../../optics/analysis.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
@@ -42,7 +43,7 @@ export default function PupilAberrationTab({
   analysisContext,
 }: PupilAberrationTabProps) {
   const preparedState = usePreparedAnalysisState({ L, focusT, zoomT, aberrationT, preparedState: preparedStateProp });
-  const perspectiveRequest = analysisContext?.request;
+  const perspectiveRequest = useTabAnalysisRequest(analysisContext);
   if (perspectiveRequest?.pose?.active) {
     return <MovedPupilContent request={perspectiveRequest} t={t} />;
   }
@@ -57,10 +58,8 @@ export default function PupilAberrationTab({
 }
 
 function MovedPupilContent({ request, t }: { request: AnalysisRequest; t: Theme }) {
-  const analysis = useMemo(
-    () => createAnalysisComputationContext(request).computePerspectivePupilAnalysis(),
-    [request],
-  );
+  const { data: analysis } = useAnalysisJob("computePerspectivePupilAnalysis", request);
+  if (analysis === undefined) return <AnalysisPending t={t} />;
   return <PerspectivePupilView analysis={analysis} t={t} />;
 }
 
@@ -72,9 +71,10 @@ interface CenteredPupilContentProps {
 }
 
 function CenteredPupilContent({ t, fieldGeometry, preparedState, analysisContext }: CenteredPupilContentProps) {
+  const sharedRequest = useTabAnalysisRequest(analysisContext);
   const request = useMemo(
     () =>
-      analysisContext?.request ??
+      sharedRequest ??
       createAnalysisRequest({
         preparedState,
         dynamicEFL: 0,
@@ -82,10 +82,31 @@ function CenteredPupilContent({ t, fieldGeometry, preparedState, analysisContext
         currentPhysStopSD: 0,
         fieldGeometry,
       }),
-    [analysisContext, preparedState, fieldGeometry],
+    [sharedRequest, preparedState, fieldGeometry],
   );
-  const context = useMemo(() => createAnalysisComputationContext(request), [request]);
-  const profiles = useMemo(() => context.computeBothPupilAberrationProfiles(), [context]);
+  const { data: profiles } = useAnalysisJob("computeBothPupilAberrationProfiles", request);
+  if (!profiles) return <AnalysisPending t={t} />;
+
+  const telecentricXP = !isFinite(profiles.xp.paraxialXpZRelLastSurf);
+  if (isFiniteOnlyFocus(request.preparedGeometry.lens)) {
+    return (
+      <div style={{ display: "grid", gap: 6, padding: "8px 0" }}>
+        <AnalysisMetricRow
+          label="Paraxial EP Z"
+          value={`${profiles.ep.paraxialEpZRelStop.toFixed(1)} mm`}
+          note="relative to the stop"
+          t={t}
+        />
+        <AnalysisMetricRow
+          label="Paraxial XP Z"
+          value={telecentricXP ? "∞ (telecentric)" : `${profiles.xp.paraxialXpZRelLastSurf.toFixed(1)} mm`}
+          note="relative to the last surface"
+          t={t}
+        />
+        <span style={{ color: t.muted, fontSize: 10 }}>Angular pupil shifts require a collimated object beam.</span>
+      </div>
+    );
+  }
 
   if (profiles.ep.samples.length < 2) {
     return (
@@ -94,8 +115,6 @@ function CenteredPupilContent({ t, fieldGeometry, preparedState, analysisContext
       </div>
     );
   }
-
-  const telecentricXP = !isFinite(profiles.xp.paraxialXpZRelLastSurf);
 
   return (
     <div>

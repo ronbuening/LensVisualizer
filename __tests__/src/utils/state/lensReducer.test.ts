@@ -7,8 +7,10 @@ import type {
   OverlayField,
   Preferences,
 } from "../../../../src/types/state.js";
+import comparisonReducer from "../../../../src/comparison/comparisonReducer.js";
 import lensReducer, {
   createInitialState,
+  normalizeFixedFocus,
   SET_LENS_A,
   SET_LENS_B,
   SET_OPTICAL_CONFIGURATION,
@@ -56,6 +58,19 @@ const CATALOG_KEYS = ["nikon_58", "canon_50", "zeiss_35"];
 function makeState() {
   return createInitialState({}, {}, true, CATALOG_KEYS);
 }
+
+it("normalizes URL and reducer focus requests only for resolved single fixed-focus lenses", () => {
+  const fixed = { kind: "fixed" } as const;
+  const requested = createInitialState({}, { focus: 1 }, true, CATALOG_KEYS);
+  const resolved = normalizeFixedFocus(requested, fixed);
+  expect(resolved.sliders.focusT).toBe(0);
+  const restored = lensReducer(resolved, { type: APPLY_URL_VIEW_STATE, state: { focus: 0.5 } });
+  expect(normalizeFixedFocus(restored, fixed).sliders.focusT).toBe(0);
+  expect(normalizeFixedFocus(restored, { kind: "finite", farFocusM: 0.6 })).toBe(restored);
+  expect(normalizeFixedFocus(restored, undefined)).toBe(restored);
+  const comparison = createInitialState({}, { focus: 1, comparing: true }, true, CATALOG_KEYS);
+  expect(normalizeFixedFocus(comparison, fixed)).toBe(comparison);
+});
 
 const SLICES: Array<keyof LensState> = ["lens", "display", "rays", "sliders", "sharedSliders", "panels", "overlays"];
 
@@ -402,6 +417,8 @@ describe("lensReducer", () => {
       const nextSlice = next[slice] as unknown as Record<string, unknown>;
       const prevSlice = state[slice] as unknown as Record<string, unknown>;
       expect(nextSlice[field]).toBe(value);
+      if (slice === "sliders") expect(lensReducer(next, action)).toBe(next);
+      if (slice === "sharedSliders") expect(comparisonReducer(next, action)).toBe(next);
       /* Every other slice keeps reference identity (structural sharing) */
       for (const s of SLICES) {
         if (s !== slice) expect(next[s]).toBe(state[s]);
@@ -464,6 +481,7 @@ describe("lensReducer", () => {
       state.sliders = { focusT: 0.5, zoomT: 0.3, aberrationT: 0.4, stopdownT: 0.2, shiftMm: 5, tiltDeg: -3 };
       const next = lensReducer(state, { type: RESET_SLIDERS });
       expect(next.sliders).toEqual({ focusT: 0, zoomT: 0, aberrationT: 0, stopdownT: 0, shiftMm: 0, tiltDeg: 0 });
+      expect(lensReducer(next, { type: RESET_SLIDERS })).toBe(next);
     });
   });
 
@@ -490,6 +508,7 @@ describe("lensReducer", () => {
       const next = lensReducer(state, { type: SET_PATENT_STATION, zoomT: 1, focusT: 0.25 });
       expect(next.sliders).toEqual({ focusT: 0.25, zoomT: 1, aberrationT: 0, stopdownT: 0, shiftMm: 5, tiltDeg: -3 });
       expect(next.panels).toBe(state.panels);
+      expect(lensReducer(next, { type: SET_PATENT_STATION, zoomT: 1, focusT: 0.25 })).toBe(next);
     });
 
     it("keeps the flag when the lens changes", () => {
@@ -825,11 +844,15 @@ describe("lensReducer — action constant exports", () => {
 describe("zoom and focus updates", () => {
   it("applies interactive zoom and adjusted focus together, but leaves URL focus intact", () => {
     let state = makeState();
+    state = lensReducer(state, { type: SET_ZOOM_T, value: 1 });
     state = lensReducer(state, { type: SET_ZOOM_T, value: 1, focusT: 0.75 });
+    expect(lensReducer(state, { type: SET_ZOOM_T, value: 1, focusT: 0.75 })).toBe(state);
     expect(state.sliders).toMatchObject({ zoomT: 1, focusT: 0.75 });
     state = lensReducer(state, { type: SET_ZOOM_T, value: 0.25 });
     expect(state.sliders.focusT).toBe(0.75);
+    state = lensReducer(state, { type: SET_SHARED_ZOOM_T, value: 1 });
     state = lensReducer(state, { type: SET_SHARED_ZOOM_T, value: 1, focusT: 0.6 });
+    expect(lensReducer(state, { type: SET_SHARED_ZOOM_T, value: 1, focusT: 0.6 })).toBe(state);
     expect(state.sharedSliders).toMatchObject({ sharedZoomT: 1, sharedFocusT: 0.6 });
     state = lensReducer(state, { type: SET_SHARED_ZOOM_T, value: 0.25 });
     expect(state.sharedSliders.sharedFocusT).toBe(0.6);

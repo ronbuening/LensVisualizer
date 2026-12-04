@@ -189,9 +189,10 @@ const LENS_DATA = {
   /* ── Focus ── See LENS_DATA_SPEC.md § Focus (focus) */
   focus: {
     closeFocusM: 0.45, // REQUIRED: close focus distance in metres, object to image
+    // range: { kind: "finite", farFocusM: 0.6 }, // or { kind: "fixed" } for one distance
     description: "Description of the focus mechanism.", // optional: shown in the UI
     // keyframes: [0, 0.72, 1],     // optional normalized focus coordinates for 3+ published states (default [0, 1])
-    // published: [1],              // prime only: keyframes the source tabulates beyond infinity; § Published Stations
+    // published: [1],              // prime only: source-tabulated keyframes, see § Published Stations
   },
 
   /* ── Variable air gaps ── keyed by the label of the surface each gap follows; only gaps that change with focus or

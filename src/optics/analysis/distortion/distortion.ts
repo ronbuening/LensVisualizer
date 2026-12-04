@@ -12,6 +12,7 @@
  * current state in a hook rather than embedding in a component.
  */
 
+import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import { evenlySpacedSigned, uniformFieldFraction } from "../sampling.js";
 
 import { prepareRayTrace } from "../../trace/rayAdapters.js";
@@ -231,6 +232,7 @@ function paraxialObjectTangent(reference: DistortionReference, yLaunch: number, 
  * @returns valid historical edge samples and independent corner status
  */
 export function computeDistortionCurve(request: AnalysisRequest): DistortionCurveResult {
+  assertFiniteFocusAnalysisAvailable("distortion", request.preparedGeometry.lens);
   const { preparedGeometry: state, sampling } = request;
   const { focusT, zoomT, aberrationT } = state;
   const L = runtimeView(state.lens);
@@ -616,6 +618,7 @@ function traceDistortionGridPoint(
  * @returns traced horizontal/vertical distortion grid lines
  */
 export function computeDistortionFieldGrid(request: AnalysisRequest): DistortionFieldGridResult {
+  assertFiniteFocusAnalysisAvailable("distortion", request.preparedGeometry.lens);
   const { preparedGeometry: state, sampling } = request;
   const { focusT, zoomT, aberrationT } = state;
   const L = runtimeView(state.lens);

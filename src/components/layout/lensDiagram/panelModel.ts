@@ -1,4 +1,5 @@
-import type { PointerEvent, ReactNode, RefObject, TouchEvent, WheelEvent } from "react";
+import type { InteractionSignal } from "../../hooks/useInteractionSignal.js";
+import type { PointerEvent, ReactNode, Ref, TouchEvent, WheelEvent } from "react";
 import type { CardinalElements } from "../../../optics/analysis.js";
 import type { LensMovementTransform } from "../../../optics/perspective.js";
 import type { ParaxialWorkingFNumberResult } from "../../../optics/optics.js";
@@ -65,6 +66,7 @@ export interface PanelComputedModel {
 }
 
 export interface PanelRayDataModel {
+  chromaticSpreadStale: boolean;
   chromaticRayFanSpread: ChromaticRayFanSpread | null;
   chromaticRayFanSpreads: ChromaticRayFanSpreadByAxis;
   rays: RaySegment[];
@@ -180,16 +182,15 @@ export interface PanelZoomHookModel {
   handleTouchEnd: (e: TouchEvent<SVGSVGElement>) => void;
 }
 
-export interface PanelInteractionsModel {
+export interface PanelInteractionsModel extends Omit<InteractionSignal, "interacting"> {
   onHover: (eid: number | null) => void;
   onSelect: (eid: number | null) => void;
   zoomHook: PanelZoomHookModel;
   onZoomPanToggle: (active: boolean) => void;
-  onSliderInteractionChange?: (interacting: boolean) => void;
 }
 
 export interface LensDiagramLoadedStateProps {
-  panelContainerRef: RefObject<HTMLDivElement>;
+  panelContainerRef: Ref<HTMLDivElement>;
   computed: PanelComputedModel;
   rayData: PanelRayDataModel;
   displayFlags: PanelDisplayFlagsModel;

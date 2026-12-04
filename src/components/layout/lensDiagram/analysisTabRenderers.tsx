@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { AnalysisControls } from "../../hooks/analysisWorkerClient.js";
 import MtfTab from "../../display/analysis/MtfTab.js";
 import AberrationsPanel from "../../display/analysis/AberrationsPanel.js";
 import BokehTab from "../../display/analysis/BokehTab.js";
@@ -16,15 +17,7 @@ import type { RuntimeLens } from "../../../types/optics.js";
 import type { AnalysisTabId } from "../../../types/state.js";
 import type { Theme } from "../../../types/theme.js";
 
-export interface AnalysisDrawerInputs {
-  focusT: number;
-  zoomT: number;
-  aberrationT: number;
-  currentEPSD: number;
-  currentPhysStopSD: number;
-  dynamicEFL: number;
-  /** Marked f-number of the aperture control, when the host knows it. */
-  fNumber?: number;
+export interface AnalysisDrawerInputs extends AnalysisControls {
   fieldGeometry?: FieldGeometryState | null;
 }
 
