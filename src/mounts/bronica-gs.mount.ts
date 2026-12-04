@@ -204,8 +204,8 @@ const BRONICA_GS_MOUNT = {
       sourceType: "secondary",
       citation: "“Flange focal distance,” Wikipedia. Accessed 2026-06-06.",
       liveUrl: "https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveUrl: "http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveDate: "2026-05-26",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397",
+      archiveDate: "2026-12-03",
       appliesTo: "85.0 mm Zenza Bronica GS register",
       confidence: "medium",
     },
@@ -252,7 +252,7 @@ const BRONICA_GS_MOUNT = {
       affectedFields: ["cameraSideFeatures", "lensSideFeatures", "mechanicalCouplings"],
       candidateValues: [],
       resolution:
-        "Needs a GS-1 service manual, a factory mount drawing or a measured body and lens. Checked: the GS-1 owner manual and the Modern Photography January 1984 GS-1 reprint. No GS-specific Bronica patent was found, and Petersen's Photographic January 1986 was not read.",
+        "Needs a GS-1 service manual, a factory mount drawing or a measured body and lens. Checked: the GS-1 owner manual and the Modern Photography January 1984 GS-1 reprint. No GS-specific Bronica patent was found. Pass 2 (2026-12-03): Petersen's Photographic, January 1986 (Pacific Rim Camera reprint 04746) and Tamron's Japanese GS-1 specification page state only a four-claw bayonet; no GS-1 repair manual is online (a Photrio thread reports none, and butkus.org and the Pacific Rim Camera library hold none); Wikimedia Commons and camera-wiki have no open-mount GS-1 photograph or lens-rear view. The owner manual's p. 36 “Cocking pins” photograph shows an open body and a lens rear, but both are small oblique halftones: the body leader points to the upper right of the mount, roughly 1 to 2 o'clock, and the pin itself cannot be resolved, so no angle is taken. Google Patents searches (Zenza Bronica / ゼンザブロニカ / ZENZABURONIKA with bayonet, mount and shutter-charge terms) found no Bronica filing after the ETR-era US4063264A family; a J-PlatPat applicant search for GS-era (1981–1984) filings is still open.",
     },
     {
       issue:
@@ -273,14 +273,14 @@ const BRONICA_GS_MOUNT = {
       affectedFields: ["contacts", "coreDimensions.contactCount", "mechanicalCouplings"],
       candidateValues: [],
       resolution:
-        "Needs a clear photograph of a PG lens rear and GS-1 body mount from a citable source, or a wiring diagram.",
+        "Needs a clear photograph of a PG lens rear and GS-1 body mount from a citable source, or a wiring diagram. Pass 2: the GS-1 reports in Modern Photography (Jan. 1984) and Petersen's Photographic (Jan. 1986) describe the finder and film-back contacts but not the lens contacts; the one dealer listing that could be opened showed the lens mounted.",
     },
     {
       issue:
         "The lock rotation angle and the mount screw count and positions are unknown; the earlier 60° and four screws were unsourced stand-ins and are removed.",
       affectedFields: ["lockGeometry.lockAngleDeg", "lockGeometry.lockRotationDeg", "screwsGasketsBaffles"],
       candidateValues: [],
-      resolution: "Measure on a body, or find a GS-1 repair manual.",
+      resolution: "Measure on a body, or find a GS-1 repair manual. Pass 2: none is freely online.",
     },
   ],
 } satisfies MountSpecInput;
