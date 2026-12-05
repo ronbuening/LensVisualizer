@@ -546,6 +546,7 @@ const GLASS_CATALOG_SOURCE_ORDER = [
   "K-BaSF5",
   "K-PSKn2",
   "K-SSK4",
+  "K-LaKn11",
   "K-SSK1",
   "K-SSK9",
   "D-K59",
