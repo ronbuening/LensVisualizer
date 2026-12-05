@@ -55,10 +55,10 @@ The dealer sheet lists AI-coupled Nikkor primes from 300 to 1200 mm and the 180 
 | Host | Focal length with TC-14 | Effective aperture | Minimum axial separation |
 |---|---:|---:|---:|
 | AI 200mm f/2 IF-ED | 280.007 mm | f/2.80 | 14.63 mm |
-| 300mm f/4.5 ED with AI coupling | 420.009 mm | f/6.30 | 21.09 mm |
+| 300mm f/4.5 ED with AI coupling | 419.118 mm | f/6.29 | 28.33 mm |
 | AI 600mm f/5.6 IF-ED | 839.993 mm | f/7.84 | 191.94 mm |
 
-The 135 mm f/2.8 falls outside the dealer sheet’s range. The 360–1200 mm zoom reaches the corner in the model despite Nikon’s exclusion of zooms. With the TC-14 the 400 mm f/8 Dodotto reaches 77.6% of the corner height and the 800 mm f/8 ED reaches 63.5%, compared with 100% and 70.0% for the bare lenses. Although the dealer sheet excludes zooms, the manual of the AI-S Zoom-Nikkor ED 180–600 mm f/8 lists the TC-14 among that lens’s accessories. With it the zoom gives 252.21–831.83 mm at f/11.2, the axial beam passes and the corner chief ray reaches the frame at every zoom setting. [Nikon 180–600 mm manual, accessories](https://portablemedia.manualsonline.com/manuals/mfg/nikon/ed180600mm.html?p=12)
+The 135 mm f/2.8 falls outside the dealer sheet’s range. The 360–1200 mm zoom reaches the corner in the model despite Nikon’s exclusion of zooms. With the TC-14 the 400 mm f/8 Dodotto reaches 77.6% of the corner height, against 100% for the bare lens. The pre-AI 800 mm f/8 ED head reaches the corner both bare and with the converter. Although the dealer sheet excludes zooms, the manual of the AI-S Zoom-Nikkor ED 180–600 mm f/8 lists the TC-14 among that lens’s accessories. With it the zoom gives 252.21–831.83 mm at f/11.2, the axial beam passes and the corner chief ray reaches the frame at every zoom setting. [Nikon 180–600 mm manual, accessories](https://portablemedia.manualsonline.com/manuals/mfg/nikon/ed180600mm.html?p=12)
 
 ## Corrections, 2026-11-25
 
@@ -75,7 +75,7 @@ At infinity the 200 mm master and converter give 280.0071 mm at f/2.8001, 1.4000
 - 2026-11-26 diagram review:
   - The converter was compared on the 200 mm f/2, 300 mm f/4.5, 600 mm f/5.6 and 180–600 mm pages with Figure 3 and Nikon's section. Measured at stroke centers, Figure 3 gives radii of 15.1, 14.9, 15.7, 15.8 and 16.8 mm, against 15.2, 15.0, 15.7, 16.0 and 16.8 mm in the model. Every rim and the step order agree, so no rim changed.
   - No rim sits below its earlier value and no surface has a land, so the lands-and-cuts rule removes nothing. The worst loss is 0.0 points. All four hosts admit the full axial beam and keep the full-frame corner.
-  - L2 and L4 glass, `Unmatched (nd 1.79668 / νd 45.4)` → J-LASF017 spectral proxy. The catalog row differs by −0.00168 in nd and −0.09 in νd, and its curve applied to the printed index keeps νd at 45.40. The patent's Figures 5A–5C show no chromatic curves, so the change was compared with the previous model instead. On every host, relative to d, the C and F foci move 7 µm and the g focus 31–33 µm toward the lens, and the F–C spread is unchanged. Catalog lanthanum flints at this coordinate have θgF of 0.557–0.560, below the 0.567 of the normal-glass estimate the elements used before.
+  - L2 and L4 glass, `Unmatched (nd 1.79668 / νd 45.4)` → J-LASF017 spectral proxy. The catalog row differs by −0.00168 in nd and −0.09 in νd, and its curve applied to the printed index keeps νd at 45.40. The patent's Figures 5A–5C show no chromatic curves, so the change was compared with the previous model instead. On every host, relative to d, the C and F foci move 6–7 µm and the g focus 31–33 µm toward the lens, and the F–C spread is unchanged. Catalog lanthanum flints at this coordinate have θgF of 0.557–0.560, below the 0.567 of the normal-glass estimate the elements used before.
   - Element names, types, roles, focal lengths, the two group captions and the absence of special-dispersion tags agree with the patent. Mounting leaves the hosts' focus and zoom directions unchanged and the converter fixed. On the 200 mm f/2 the close end reads 2.35 m, against 2.33 m for the bare lens, a difference matching the converter's 22 mm extension. Focal length scales by 1.3997–1.4003 across the 180–600 mm range.
 
 ## Remaining Questions
