@@ -1,5 +1,5 @@
 import { useId } from "react";
-import type { PerspectiveDistortionAnalysis, PerspectiveDistortionSample } from "../../../../optics/perspective.js";
+import type { PerspectiveDistortionAnalysis, PerspectiveDistortionSample } from "../../../hooks/analysisTransport.js";
 import type { PerspectiveTraceContext } from "../../../../optics/perspective.js";
 import { dot, subtract } from "../../../../optics/geometry.js";
 import { IMAGE_FORMAT_BY_ID, isImageFormatId } from "../../../../utils/catalog/lensTaxonomy.js";

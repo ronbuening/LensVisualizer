@@ -1,5 +1,6 @@
 /** Sensor-locked field curvature, astigmatism, and coma for moved lenses. */
 
+import { assertFiniteFocusAnalysisAvailable } from "../../analysis/analysisMovementSupport.js";
 import type { AnalysisRequest } from "../../analysis/request.js";
 import { perspectiveAnalysisSamplingPlan } from "../../analysis/perspectiveAnalysisSampling.js";
 import { COMA_PREVIEW_CIRCULAR_PUPIL_RING_SAMPLES } from "../../analysis/aberration/types.js";
@@ -155,6 +156,7 @@ export function computePerspectiveFieldAberrations(
   request: AnalysisRequest,
   options: PerspectiveFieldAberrationOptions = perspectiveAnalysisSamplingPlan(request).fieldAberrations,
 ): PerspectiveFieldAberrationAnalysis {
+  assertFiniteFocusAnalysisAvailable("field-curvature", request.preparedGeometry.lens);
   const context = request.perspectiveTraceContext;
   if (!context) throw new Error("Movement-aware analysis requires a PerspectiveTraceContext");
   const { stopSemiDiameterMm } = request.aperture;

@@ -187,6 +187,12 @@ const CACHE_REGISTRY: Readonly<Record<string, CacheRecord>> = {
     capacity: 512,
     limit: "CHIEF_RAY_CACHE_LIMIT",
   },
+  "src/optics/field/geometry.ts#FIELD_GEOMETRY_BY_STATE": {
+    kind: "weak-owner",
+    owner: "PreparedGeometry",
+    key: "owner identity",
+    perOwner: "one frozen raw field geometry (half-field and entrance-pupil ratios)",
+  },
   "src/optics/geometry/surfaceProfile.ts#COMPILED_ASPHERES": {
     kind: "weak-owner",
     owner: "frozen AsphericCoefficients",

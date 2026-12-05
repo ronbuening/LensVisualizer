@@ -7,13 +7,13 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  Data source: GB 1,050,055, Example 1 (Nippon Kogaku K.K.).        ║
  * ║  Fixed-conjugate, all-spherical, high-NA reduction objective.       ║
  * ║  9 elements / 6 groups, 0 aspherical surfaces.                     ║
- * ║  Focus: fixed 1/25× reduction conjugate; no internal focus group.  ║
+ * ║  Focus: fixed 1/25× reduction, long conjugate on the object side.   ║
  * ║                                                                    ║
  * ║  NOTE ON SCALING:                                                  ║
- * ║    Patent prescription is normalized to f = 100. All radii,        ║
- * ║    thicknesses, air spaces, BFD, and inferred semi-diameters are    ║
- * ║    scaled ×0.295 to the 29.5 mm production designation. The         ║
- * ║    independent paraxial EFL after scaling is 29.110 mm because the  ║
+ * ║    Patent radii, thicknesses, air spaces and d0 at f = 100 are     ║
+ * ║    scaled ×0.295 to the 29.5 mm production designation. The        ║
+ * ║    final 3.578 mm spacing is calculated at the e-line for d0.      ║
+ * ║    The paraxial EFL after scaling is 29.110 mm because the         ║
  * ║    patent's f = 100 value is nominal rather than the exact Gaussian ║
  * ║    focal length of Example 1.                                       ║
  * ║                                                                    ║
@@ -191,23 +191,31 @@ const LENS_DATA = {
     { label: "5", R: 85.711, d: 6.498, sd: 10.72, medium: 3 },
     { label: "6", R: -34.618, d: 1.499, sd: 10.5, medium: 4 },
     { label: "7", R: 154.948, d: 2.7, sd: 10.48, medium: 5 },
-    { label: "8", R: -1379.032, d: 0.899, sd: 10.42 },
+    { label: "8", R: -1379.532, d: 0.899, sd: 10.42 },
     { label: "9", R: 48.772, d: 5.038, sd: 10.22, medium: 6 },
     { label: "10", R: "flat", d: 0.72, sd: 9.88 },
     { label: "11", R: 28.24, d: 5.098, sd: 9.68, medium: 7 },
     { label: "12", R: 17.994, d: 6.498, sd: 9.18, medium: 8 },
     { label: "13", R: 999.661, d: 0.48, sd: 8.52 },
     { label: "14", R: 12.199, d: 15.435, sd: 8.18, medium: 9 },
-    { label: "15", R: 7.767, sd: 6.62 },
+    { label: "15", R: 7.767, d: 3.578, sd: 6.62 },
   ],
 
   focus: {
     closeFocusM: 0.81,
+    range: { kind: "fixed" },
     description:
-      "Fixed-conjugate 1/25× reduction objective. The BF slider records the infinity-equivalent BFD and the patent β = −0.04 image distance; no internal focus group is present.",
+      "Fixed 1/25× reduction objective with the long conjugate on the object side. The final spacing is calculated at the e-line for the patent's object distance.",
+    conjugates: [
+      {
+        zoomStation: 0,
+        keyframe: 0,
+        objectDistanceMm: 591.996,
+        distanceReference: "first-surface",
+        source: "GB 1,050,055, Example 1, p. 3 (β = −0.04, f = 100): printed d0 = 2006.767, defined on p. 2 as the distance from the object to the first lens L1. Scaling by ×0.295 gives 591.996 mm. The final 3.578 mm spacing is calculated by paraxial e-line tracing at that object distance.",
+      },
+    ],
   },
-
-  gaps: { "15": { label: "BF", values: [[2.431, 3.578]] } },
 
   aperture: { nominalFNumber: 1.2, fStops: [1.2, 1.4, 2, 2.8, 4, 5.6, 8] },
 

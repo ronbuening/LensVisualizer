@@ -8,7 +8,7 @@
  * dock under both panes (SharedAnalysisDock).
  */
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { memo, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import PortalTooltip from "../../controls/PortalTooltip.js";
 import type { AnalysisTab } from "../AnalysisDrawer.js";
 import type { AnalysisTabId } from "../../../types/state.js";
@@ -33,7 +33,7 @@ interface AnalysisDockProps {
   variant: "inline" | "shared";
 }
 
-export default function AnalysisDock({
+const AnalysisDock = memo(function AnalysisDock({
   tabs,
   activeTab,
   drawerOpen,
@@ -110,7 +110,9 @@ export default function AnalysisDock({
       </DockButton>
     </div>
   );
-}
+});
+
+export default AnalysisDock;
 
 /* ── Dock button with delayed hover tooltip ── */
 

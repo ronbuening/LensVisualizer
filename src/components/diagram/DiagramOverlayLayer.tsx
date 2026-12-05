@@ -46,6 +46,7 @@ interface DiagramOverlayLayerProps {
   shapes: ElementShape[];
   stopZ: number;
   currentPhysStopSD: number;
+  chromaticSpreadStale?: boolean;
   chromaticRayFanSpread: ChromaticRayFanSpread | null;
   dispersionQuality?: DispersionQuality;
   showChromatic: boolean;
@@ -88,6 +89,7 @@ const DiagramOverlayLayer = memo(function DiagramOverlayLayer({
   shapes,
   stopZ,
   currentPhysStopSD,
+  chromaticSpreadStale,
   chromaticRayFanSpread,
   dispersionQuality,
   showChromatic,
@@ -142,6 +144,7 @@ const DiagramOverlayLayer = memo(function DiagramOverlayLayer({
 
       {showChromatic && chromaticRayFanSpread && Object.keys(chromaticRayFanSpread.axialIntercepts).length >= 2 && (
         <LocaInsetWidget
+          chromaticSpreadStale={chromaticSpreadStale}
           chromaticRayFanSpread={chromaticRayFanSpread}
           effectiveSC={effectiveSC}
           IMG_MM={IMG_MM}

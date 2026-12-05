@@ -206,6 +206,7 @@ const GLASS_CATALOG_SOURCE_ORDER = [
   "LAC6",
   "BAFD10",
   "SBF2",
+  "PCD3",
   "NBFD25",
   "NBFD29",
   "NBFD32",
@@ -767,6 +768,8 @@ const GLASS_CATALOG_SOURCE_ORDER = [
   "S-LAL11",
   "ADF455",
   "K-PMK30",
+  "ZNC1",
+  "K-SFLD8W",
   "MP-LAC14-80",
 ] as const;
 
