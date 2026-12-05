@@ -108,7 +108,7 @@ Catalog modules live under `src/utils/catalog/`, content registries under `src/u
 `src/utils/seo/`. The relationships worth knowing:
 
 - `lensCatalog.ts` auto-registers lens data and companion analysis markdown via `import.meta.glob`; do not edit the
-  catalog by hand.
+  catalog by hand. The browser fetches each prescription on demand (`routing-and-content.md`, Prescription Loading).
 - `lensSummaries.ts` is generated lightweight metadata (plus freshness lists) for index-style pages, search, and the
   author/assignee/patent catalogs, which must never ship full prescriptions.
 - `lensTaxonomy.ts` owns the canonical mount and image-format ids (`src/lens-data/LENS_MOUNT_FORMAT_OPTIONS.md`);

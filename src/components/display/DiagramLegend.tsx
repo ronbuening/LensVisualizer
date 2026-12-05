@@ -7,7 +7,8 @@
  */
 
 import { CHROMATIC_CHANNEL_ORDER } from "../../optics/chromatic.js";
-import { halfFieldAtZoom } from "../../optics/optics.js";
+import { closeFocusFieldAngleDegForRuntimeLens } from "../../optics/fieldGeometry.js";
+import { formatDist, halfFieldAtZoom, isFiniteOnlyFocus, prepareRuntimeState } from "../../optics/optics.js";
 import { summarizeDispersionQuality } from "../../optics/chromatic.js";
 import { ENABLE_ASPH_DIAMOND_FILL, ENABLE_EDGE_PROJECTION } from "../../utils/featureFlags.js";
 import { collapseBtn } from "../../utils/style/styles.js";
@@ -16,6 +17,7 @@ import { formatChromaticZone, formatSpreadUmFromMm } from "./analysis/chromaticC
 import type { RuntimeLens, ChromaticRayFanSpread, ChromaticRayFanSpreadByAxis } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import { describeImageSurface } from "./imageSurfaceText.js";
+import { finiteDiagramFieldAngle } from "../hooks/offAxisRayUtils.js";
 import type { OffAxisMode } from "../../types/state.js";
 import type { CSSProperties } from "react";
 
@@ -29,6 +31,9 @@ interface DiagramLegendProps {
   t: Theme;
   isWide: boolean;
   zoomT: number;
+  /** Focus and aberration-control positions; the off-axis label follows the fan's focus-tracked field angle. */
+  focusT?: number;
+  aberrationT?: number;
   showOnAxis: boolean;
   showOffAxis: OffAxisMode;
   showChromatic: boolean;
@@ -50,6 +55,8 @@ export default function DiagramLegend({
   t,
   isWide,
   zoomT,
+  focusT = 0,
+  aberrationT = 0,
   showOnAxis,
   showOffAxis,
   showChromatic,
@@ -76,6 +83,16 @@ export default function DiagramLegend({
   const axisSpreads = chromaticRayFanSpreads ?? { onAxis: chromaticRayFanSpread, offAxis: null };
   const activeChannelCount = [chromR, chromG, chromB, chromV].filter(Boolean).length;
   const hasMetricAxis = showOnAxis || showOffAxis !== "off";
+  const finiteOnly = isFiniteOnlyFocus(L);
+  const finiteAngle =
+    finiteOnly && showOffAxis !== "off"
+      ? finiteDiagramFieldAngle(L, prepareRuntimeState(L, focusT, zoomT, aberrationT))
+      : null;
+  const raySource = finiteOnly
+    ? `from object at ${formatDist(focusT, L, zoomT, aberrationT)}`
+    : rayTracksF
+      ? "tracks focus"
+      : "from \u221e";
   return (
     <div style={{ padding: "6px 0" }}>
       <div
@@ -188,9 +205,7 @@ export default function DiagramLegend({
                 <line x1="0" y1="3" x2="14" y2="3" stroke={t.rayWarm} strokeWidth="1.5" />
                 <line x1="0" y1="7" x2="14" y2="7" stroke={t.rayCool} strokeWidth="1.5" />
               </svg>
-              <span style={{ color: t.legendText }}>
-                {`On-axis rays${rayTracksF ? " (tracks focus)" : " (from \u221e)"}`}
-              </span>
+              <span style={{ color: t.legendText }}>{`On-axis rays (${raySource})`}</span>
             </div>
           )}
           {showOffAxis !== "off" && (
@@ -216,7 +231,9 @@ export default function DiagramLegend({
                 />
               </svg>
               <span style={{ color: t.legendText }}>
-                {`Off-axis rays (${(halfFieldAtZoom(zoomT, L) * L.offAxisFieldFrac).toFixed(1)}\u00b0${ENABLE_EDGE_PROJECTION && showOffAxis === "edge" ? ", edge proj" : ""})${rayTracksF ? " tracks focus" : " from \u221e"}`}
+                {finiteOnly && finiteAngle === null
+                  ? `Off-axis rays (${raySource})`
+                  : `Off-axis rays (${(finiteAngle ?? closeFocusFieldAngleDegForRuntimeLens(halfFieldAtZoom(zoomT, L) * L.offAxisFieldFrac, focusT, zoomT, L, aberrationT)).toFixed(1)}\u00b0${ENABLE_EDGE_PROJECTION && showOffAxis === "edge" ? ", edge proj" : ""}) ${raySource}`}
               </span>
             </div>
           )}

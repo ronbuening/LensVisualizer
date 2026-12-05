@@ -452,8 +452,8 @@ function DiagramPanelContent({
   });
   const showHeaderReadouts = compact && (comparisonDetails?.expanded ?? (isWide || headerInfoExpanded));
   const compactReadouts = useMemo(
-    () => (showHeaderReadouts ? { focusT, zoomT, fNumber } : undefined),
-    [showHeaderReadouts, focusT, zoomT, fNumber],
+    () => (showHeaderReadouts ? { focusT, zoomT, aberrationT, fNumber } : undefined),
+    [showHeaderReadouts, focusT, zoomT, aberrationT, fNumber],
   );
   const groupMovementContent = useMemo(
     () =>

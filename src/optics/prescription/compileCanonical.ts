@@ -110,6 +110,10 @@ export function completeCompilation(prescription: CompiledPrescription, constant
   return Object.freeze({
     ...records,
     constructionSurfaces: data.surfaces,
+    ...(data.focusRange && {
+      focusRange: Object.freeze({ ...data.focusRange }),
+      ...(data.zoomFarFocusM && { zoomFarFocusM: Object.freeze(data.zoomFarFocusM) }),
+    }),
     surfaces,
     constants,
     stop: Object.freeze({ ...prescription.stop, physicalSemiDiameter: constants.stopPhysSD }),

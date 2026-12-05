@@ -1,4 +1,6 @@
 import type { AnalysisTab } from "../AnalysisDrawer.js";
+import { isFiniteOnlyFocus, isFixedFocus } from "../../../optics/optics.js";
+import type { RuntimeLens } from "../../../types/optics.js";
 
 /* Array order is display order in the mobile tab strip and the desktop analysis dock.
    `description` is the dock button's hover/focus tooltip. */
@@ -54,3 +56,20 @@ export const ANALYSIS_TABS = [
     description: "Entrance and exit pupil position and shift across the field.",
   },
 ] as const satisfies readonly AnalysisTab[];
+
+/**
+ * Resolve the Breathing tooltip for the lens's focus range.
+ * @param lens - lens whose analysis controls are shown
+ * @param otherLens - second lens when both panes share a dock
+ * @returns analysis tab definitions in display order
+ */
+export function analysisTabsForLens(lens: RuntimeLens, otherLens?: RuntimeLens): readonly AnalysisTab[] {
+  if (!isFiniteOnlyFocus(lens) && (!otherLens || !isFiniteOnlyFocus(otherLens))) return ANALYSIS_TABS;
+  const description =
+    isFixedFocus(lens) && (!otherLens || isFixedFocus(otherLens))
+      ? "Fixed focus: no breathing to plot"
+      : otherLens
+        ? "How field of view and focal length shift across each lens’s focus range."
+        : "How field of view and focal length shift from far-end to close focus.";
+  return ANALYSIS_TABS.map((tab) => (tab.id === "breathing" ? { ...tab, description } : tab));
+}

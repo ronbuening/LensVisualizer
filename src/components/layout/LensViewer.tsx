@@ -26,6 +26,7 @@ import {
   opticalConfigurationOptionsForKey,
 } from "../../utils/catalog/lensCatalog.js";
 import { resolveTeleconverterKey, teleconverterOptionsForLens } from "../../utils/catalog/teleconverterCatalog.js";
+import useAfterLensLoad from "../hooks/useAfterLensLoad.js";
 import useLensAnalysisMarkdown from "../hooks/useLensAnalysisMarkdown.js";
 import usePreferences from "../../utils/state/usePreferences.js";
 import useURLSync from "../../utils/state/useURLSync.js";
@@ -48,7 +49,8 @@ import _OPTICS_PRIMER_INTERMEDIATE_MD from "../../content/OpticsPrimerIntermedia
 import _ABERRATIONS_PRIMER_SIMPLE_MD from "../../content/AberrationsPrimerSimple.md?raw";
 import _ABERRATIONS_PRIMER_INTERMEDIATE_MD from "../../content/AberrationsPrimerIntermediate.md?raw";
 import { stripFrontmatter } from "../../utils/content/stripFrontmatter.js";
-import useLensState from "../../utils/state/useLensState.js";
+import useLensState, { loadedFocusRange } from "../../utils/state/useLensState.js";
+import { isFiniteOnlyFocus } from "../../optics/optics.js";
 import useMediaQuery from "../../utils/useMediaQuery.js";
 import { ENABLE_ANALYSIS_VIEW } from "../../utils/featureFlags.js";
 import {
@@ -251,29 +253,46 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
    * A compare-route switch carries shared MTF settings but rebuilds other query state.
    * The URL writer only reruns when the view state it watches changes, which a switch
    * on the other pane (or a swap of identical converters) does not do, so it is scheduled
-   * explicitly: the surviving pane's `a_tc` / `b_tc` must stay in a shareable URL. */
+   * explicitly: the surviving pane's `a_tc` / `b_tc` must stay in a shareable URL.
+   * A switch waits for the lens's prescription, since state must never name an unloaded lens. */
+  const afterLensLoad = useAfterLensLoad();
   const switchLensA = useCallback(
-    (key: string) => {
-      dispatch({ type: SET_LENS_A, key });
-      if (isComparePage) {
-        void navigate(buildLensNavigationUrl(`/compare/${key}/${lensKeyB}`, window.location.search), { replace: true });
-        updateURLWithSliders();
-      } else if (isLensPage && !state.lens.comparing) {
-        void navigate(buildLensNavigationUrl(`/lens/${key}`, window.location.search), { replace: true });
-      }
-    },
-    [dispatch, isLensPage, isComparePage, lensKeyB, state.lens.comparing, navigate, updateURLWithSliders],
+    (key: string) =>
+      afterLensLoad([key], () => {
+        dispatch({ type: SET_LENS_A, key });
+        if (isComparePage) {
+          void navigate(buildLensNavigationUrl(`/compare/${key}/${lensKeyB}`, window.location.search), {
+            replace: true,
+          });
+          updateURLWithSliders();
+        } else if (isLensPage && !state.lens.comparing) {
+          void navigate(buildLensNavigationUrl(`/lens/${key}`, window.location.search), { replace: true });
+        }
+      }),
+    [
+      afterLensLoad,
+      dispatch,
+      isLensPage,
+      isComparePage,
+      lensKeyB,
+      state.lens.comparing,
+      navigate,
+      updateURLWithSliders,
+    ],
   );
 
   const switchLensB = useCallback(
-    (key: string) => {
-      dispatch({ type: SET_LENS_B, key });
-      if (isComparePage) {
-        void navigate(buildLensNavigationUrl(`/compare/${lensKeyA}/${key}`, window.location.search), { replace: true });
-        updateURLWithSliders();
-      }
-    },
-    [dispatch, isComparePage, lensKeyA, navigate, updateURLWithSliders],
+    (key: string) =>
+      afterLensLoad([key], () => {
+        dispatch({ type: SET_LENS_B, key });
+        if (isComparePage) {
+          void navigate(buildLensNavigationUrl(`/compare/${lensKeyA}/${key}`, window.location.search), {
+            replace: true,
+          });
+          updateURLWithSliders();
+        }
+      }),
+    [afterLensLoad, dispatch, isComparePage, lensKeyA, navigate, updateURLWithSliders],
   );
 
   const swapLenses = useCallback(() => {
@@ -299,7 +318,16 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
   const showCompareBtn = true;
 
   /* ── Controls bar props (shared between comparison and mobile instances) ── */
-  const controlsBarProps = useMemo(() => ({ ...rays, theme: t, scaleMode, dispatch }), [rays, t, scaleMode, dispatch]);
+  const finiteA = comparing
+    ? !!comparisonLenses?.LA && isFiniteOnlyFocus(comparisonLenses.LA)
+    : isFiniteOnlyFocus({ focusRange: loadedFocusRange(diagramLensKey) });
+  const finiteB = comparing && !!comparisonLenses?.LB && isFiniteOnlyFocus(comparisonLenses.LB);
+  const objectRaySource: "all" | "some" | undefined =
+    finiteA && (!comparing || finiteB) ? "all" : finiteA || finiteB ? "some" : undefined;
+  const controlsBarProps = useMemo(
+    () => ({ ...rays, objectRaySource, theme: t, scaleMode, dispatch }),
+    [rays, objectRaySource, t, scaleMode, dispatch],
+  );
   const onMobileViewChange = useCallback(
     (mobileView: MobileView) => dispatch({ type: SET_MOBILE_VIEW, mobileView }),
     [dispatch],

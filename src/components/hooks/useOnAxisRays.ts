@@ -1,8 +1,10 @@
 /**
  * useOnAxisRays — Computes on-axis ray fan segments.
  *
- * Traces a fan of rays parallel to the optical axis (or converging if
- * rayTracksF is true). Each ray enters at height h = fraction × EP radius.
+ * Traces a fan of rays parallel to the optical axis, or, when rayTracksF is
+ * true, leaving the axial object point. Each ray enters at height
+ * h = fraction × the fan's launch semi-height (the paraxial EP radius for a
+ * parallel fan; where the object-point fan meets the stop rim otherwise).
  * "Solid" segments (sp) show the real traced path; "ghost" segments (gp)
  * show the extrapolated path of rays clipped by the aperture stop.
  */
@@ -13,7 +15,7 @@ import type { PerspectiveTraceContext } from "../../optics/perspective.js";
 import { obstructionAwareRayFractionsForDensity } from "../../optics/optics.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { RayDensity } from "../../types/state.js";
-import { compileRaySegment } from "./raySegmentUtils.js";
+import { fanLaunchSemiDiameter, compileRaySegment } from "./raySegmentUtils.js";
 
 export interface RaySegment {
   sp: number[][];
@@ -103,8 +105,18 @@ export default function useOnAxisRays({
         return { segments: out, error: null };
       }
 
+      const launchSD = fanLaunchSemiDiameter({
+        L,
+        focusT,
+        zoomT,
+        aberrationT,
+        currentPhysStopSD,
+        currentEPSD,
+        rayTracksF,
+        focusK,
+      });
       for (const f of fractions) {
-        const h = f * currentEPSD;
+        const h = f * launchSD;
         const uIn = rayTracksF ? h * focusK : 0;
         const result = traceRay(h, uIn, zPos, focusT, zoomT, currentPhysStopSD, true, L, aberrationT);
         out.push(

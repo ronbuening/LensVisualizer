@@ -203,6 +203,41 @@ describe("source paths on request", () => {
 });
 
 describe("V2 view", () => {
+  // The finite-only contract needs round trips before any catalog lens uses it.
+  it.each(["infinity", "finite", "fixed"] as const)("round-trips %s focus and preserves omitted fields", (kind) => {
+    const file = structuredClone(pairOf("zoom").v2);
+    if (kind === "finite") {
+      file.focus.range = { kind, farFocusM: 1.2 };
+      file.zoom!.stations.forEach((station, index) => {
+        station.farFocusM = 1.2 + index;
+      });
+      file.gaps!.STO.values = [
+        [1, 2],
+        [3, 4],
+        [5, 6],
+      ];
+      file.zoom!.stations[0].publishedFocus = [0, 1];
+      file.zoom!.stations[1].publishedFocus = [];
+    } else if (kind === "fixed") {
+      file.focus.range = { kind };
+      file.gaps!.STO.values = [[1], [3], [5]];
+      file.zoom!.stations.forEach((station) => (station.published = false));
+    }
+    const ingested = ingestLens(file, { sources: true });
+    const written = toLensDataV2Input(ingested);
+    expect(written.focus).toEqual(file.focus);
+    expect(written.focus).not.toHaveProperty("keyframes");
+    expect(written.zoom).toEqual(file.zoom);
+    expect(written.gaps).toEqual(file.gaps);
+    expect(ingestLens(written, { sources: true })).toEqual(ingested);
+    if (kind === "infinity") {
+      expect(written.focus).not.toHaveProperty("range");
+      expect(toLensDataInput(ingested)).not.toHaveProperty("focusRange");
+    } else {
+      expect(() => toLensDataInput(ingested)).toThrow("V1 cannot represent a finite focus range");
+    }
+  });
+
   it("copies no function or symbol: the view refuses one as structuredClone does", () => {
     const pair = FIXTURE_PAIRS.find((candidate) => candidate.kind === "lens")!;
     for (const glass of [() => "S-LAH63", Symbol("S-LAH63")]) {

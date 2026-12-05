@@ -9,16 +9,18 @@
  * helicoid, not in anything these figures draw.
  *
  * Profiles: the base holds the throat, the two front rings, the red-dot index and the register.
- * `nikon-s/inner-bayonet` adds the receiving slots, the spring catch and the 5 cm lens's lugs.
- * `nikon-s/outer-bayonet` adds the body lugs and the lens hooks, and is the profile the MVP figure
- * renders. Every body carries both bayonets; the split is by which one a lens uses.
+ * `nikon-s/inner-bayonet` adds the lip segments (claws) of the helicoid bore, the spring catch and the
+ * 5 cm lens's lugs. `nikon-s/outer-bayonet` adds the body lugs, the lens hooks and the lens's release
+ * claw, and is the profile the MVP figure renders. Every body carries both bayonets; the split is by
+ * which one a lens uses.
  *
  * Evidence: nothing here is copied from the Contax specification. The register and the bayonet
  * diameters are Wikipedia figures [ns-1, ns-3, ns-4]. Mounting direction, red dots and catches are
- * stated in Nippon Kogaku's Nikon SP instruction book [ns-m1]. Every angle is scaled off one photograph
- * of a Nikon SP body [ns-5], so it is `photo_scaled`; the outer lugs are good to about 3 deg and the
- * inner slot edges, which sit in shadow, to about 5 deg. Lens-side lug widths are still the earlier
- * stand-in [ns-2]. See openQuestions.
+ * stated in Nippon Kogaku's Nikon SP instruction book [ns-m1] and in Nikon's own instructions for the
+ * S3 2000 and SP 2005 reissues [ns-m3, ns-m2]. Every body angle is scaled off one photograph of a Nikon
+ * SP body [ns-5], so it is `photo_scaled`; the outer lugs are good to about 3 deg and the inner gap
+ * edges, which sit in shadow, to about 5 deg. Lens-side lug widths are still the earlier stand-in
+ * [ns-2]. See openQuestions.
  */
 
 import type { CameraSideFeature, LensSideFeature, MountProfileId, MountSpecInput } from "../types/mount.js";
@@ -35,15 +37,19 @@ const LM = ["ns-4"]; // Wikipedia, Lens mount comparison table
 const P = ["ns-5"]; // Wikimedia Commons photograph of a Nikon SP body, camera-front view
 const PN = ["ns-5", "ns-3"]; // radius scaled off the photograph against the published 49 mm
 const M = ["ns-m1"]; // Nikon SP instruction book
+const MR = ["ns-m1", "ns-m2", "ns-m3"]; // original SP book plus Nikon's S3 2000 and SP 2005 reissue books
 const RW = ["ns-6"]; // Russian Wikipedia on the Contax mount and its Nikon variant
 
 /** Stand-in angular width of a lens lug or hook; no lens-rear source gives the real widths. */
 const LENS_LUG_SPAN_DEG = 32;
 
+/** Turn from the 66 deg red dot to the 25.5 deg spring catch on the Nikon SP photograph. */
+const INNER_LOCK_TURN_DEG = 40.5;
+
 const norm = (deg: number): number => ((deg % 360) + 360) % 360;
 
-/** Receiving slot of the inner bayonet, in the rotating helicoid ring, drawn with focus locked at infinity. */
-function innerSlot(index: number, startDeg: number, endDeg: number, centerDeg: number): CameraSideFeature {
+/** Lip segment (claw) of the inner bayonet, in the rotating helicoid ring, drawn with focus locked at infinity. */
+function innerClaw(index: number, startDeg: number, endDeg: number, centerDeg: number): CameraSideFeature {
   return {
     featureId: `body-slot-${index}`,
     featureType: "bayonet_receiving_slot",
@@ -57,12 +63,16 @@ function innerSlot(index: number, startDeg: number, endDeg: number, centerDeg: n
     depthMm: unknownV(P),
     matesWith: `lens-lug-${index}`,
     shapeNotes:
-      "gap in the lip of the helicoid bore that lets a 5 cm lens's lug through; the three gaps are unequal. Edges read off the Nikon SP photograph with the shadows lifted, good to about 5 deg, and which arcs are the gaps is read from the darker, deeper arcs. The ring turns with focusing; angles are for the infinity lock, where lenses are changed. Inner radius is half the 34 mm throat in the mount table, taken as the clear opening inside the lip.",
+      "lip segment (claw) of the helicoid bore that a 5 cm lens's lug turns in behind. The three open entry gaps between the segments (288 to 0, 60 to 106 and 181 to 233 deg) are unequal. Gap edges read off the Nikon SP photograph with the shadows lifted, good to about 5 deg, and which arcs are the gaps is read from the darker, deeper arcs; the claws are the metal between them. The ring turns with focusing; angles are for the infinity lock, where lenses are changed. Inner radius is half the 34 mm throat in the mount table, taken as the clear opening inside the lip.",
   };
 }
 
-/** Lug of the 5 cm lens, stored at the angle of the slot it passes through. */
-function innerLug(index: number, centerDeg: number): LensSideFeature {
+/**
+ * Lug of the 5 cm lens, drawn where it sits on a mounted, locked lens: centred in its entry gap when the
+ * red dots meet, then turned anti-clockwise with the lens to the catch.
+ */
+function innerLug(index: number, gapCenterDeg: number): LensSideFeature {
+  const centerDeg = norm(gapCenterDeg - INNER_LOCK_TURN_DEG);
   return {
     featureId: `lens-lug-${index}`,
     featureType: "bayonet_lug",
@@ -75,8 +85,7 @@ function innerLug(index: number, centerDeg: number): LensSideFeature {
     outerRadiusMm: v(18.25, "secondary", NW),
     thicknessMm: unknownV(STANDIN),
     matesWith: `body-slot-${index}`,
-    shapeNotes:
-      "lug on the rear barrel of a 5 cm lens. Centre and radii are copied from the body slot it enters; the 32 deg width is the earlier stand-in, not a measurement.",
+    shapeNotes: `lug on the rear barrel of a 5 cm lens, drawn on a mounted, locked lens behind the claw of the same number. The centre is the centre of the entry gap it passes (${gapCenterDeg} deg) less the 40.5 deg turn from the red dot to the catch, both read off the Nikon SP photograph; it assumes the lug is centred in its gap at insertion, which no Nikon source confirms. The 32 deg width is the earlier stand-in, not a measurement; radii are copied from the body lip.`,
   };
 }
 
@@ -158,15 +167,15 @@ const NIKON_S_MOUNT = {
           cameraSideOverlayLayers: ["camera-side-variant-mechanical"],
           lensSideOverlayLayers: ["lens-side-variant-mechanical"],
           status: "partial",
-          sourceRefs: [...W, ...NW, ...LM, ...P, ...M, ...RW, ...STANDIN],
+          sourceRefs: [...W, ...NW, ...LM, ...P, ...MR, ...RW, ...STANDIN],
         },
         {
           profileId: INNER,
           profileType: "variant",
           appliesTo: "standard 5 cm lenses, which have no helicoid and focus with the body's",
           adds: [
-            "three unequal receiving slots in the helicoid bore",
-            "spring catch on the helicoid ring that holds the lens",
+            "three unequal lip segments (claws) in the helicoid bore, with entry gaps between them",
+            "spring catch (lens release spring) on the helicoid ring that holds the lens's red-dot projection",
           ],
           removes: ["outer bayonet lugs and hooks (present on the body but not used by these lenses)"],
           changes: [
@@ -175,21 +184,25 @@ const NIKON_S_MOUNT = {
           cameraSideOverlayLayers: [],
           lensSideOverlayLayers: [],
           status: "partial",
-          sourceRefs: [...NW, ...LM, ...P, ...M, ...STANDIN],
+          sourceRefs: [...NW, ...LM, ...P, ...M, "ns-m3", ...STANDIN],
         },
         {
           profileId: OUTER,
           profileType: "variant",
           appliesTo: "wide-angle and telephoto lenses, which carry their own focusing helicoid",
-          adds: ["three fixed outward lugs on the outer ring", "three inward hooks in the lens skirt"],
-          removes: ["inner receiving slots as a lens seat"],
+          adds: [
+            "three fixed outward lugs on the outer ring",
+            "three inward hooks in the lens skirt",
+            "release claw (safety catch) on the lens barrel",
+          ],
+          removes: ["inner bayonet as a lens seat"],
           changes: [
-            "lens turns counter-clockwise, seen from the front, until it clicks and the safety catch on the lens sets; the angle of the turn is not stated",
+            "lens turns counter-clockwise, seen from the front, until it clicks and the release claw on the lens springs back; the angle of the turn is not stated",
           ],
           cameraSideOverlayLayers: [],
           lensSideOverlayLayers: [],
           status: "partial",
-          sourceRefs: [...NW, ...P, ...M, ...STANDIN],
+          sourceRefs: [...NW, ...P, ...MR, ...STANDIN],
         },
       ],
     },
@@ -210,7 +223,7 @@ const NIKON_S_MOUNT = {
     insertionAngleDeg: v(66, "photo_scaled", P),
     lockAngleDeg: unknownV(M),
     lockRotationDeg: unknownV(M),
-    lockRotationDirection: dirV("counterclockwise", "official", M),
+    lockRotationDirection: dirV("counterclockwise", "official", MR),
   },
 
   cameraSideFeatures: [
@@ -259,9 +272,9 @@ const NIKON_S_MOUNT = {
       shapeNotes:
         "fixed ring around the helicoid, with the focusing index at 12 o'clock; the outer bayonet lugs stand out from it. Radii scaled off the Nikon SP photograph, good to about half a millimetre.",
     },
-    innerSlot(1, 288, 0, 324),
-    innerSlot(2, 60, 106, 83),
-    innerSlot(3, 181, 233, 207),
+    innerClaw(1, 0, 60, 30),
+    innerClaw(2, 106, 181, 143.5),
+    innerClaw(3, 233, 288, 260.5),
     outerLug(1, 332, 26, 359),
     outerLug(2, 109, 141, 125),
     outerLug(3, 219, 249, 234),
@@ -293,7 +306,7 @@ const NIKON_S_MOUNT = {
       depthMm: unknownV(P),
       matesWith: "lens-lock-notch",
       shapeNotes:
-        "spring catch: a flat spring screwed to the helicoid ring, free end with its button near 15 deg, over a recess from about 20 to 31 deg where the lens is held. Depressing the spring frees the lens. Position scaled off the Nikon SP photograph.",
+        "spring catch: a flat spring screwed to the helicoid ring, free end with its button near 15 deg, over a recess from about 20 to 31 deg where the lens is held. Pressing the spring with the left thumb frees the lens (the lens release spring of the S3 2000 instructions). Position scaled off the Nikon SP photograph.",
     },
   ],
 
@@ -326,11 +339,11 @@ const NIKON_S_MOUNT = {
       thicknessMm: naV(),
       matesWith: "body-index-mark",
       shapeNotes:
-        "red dot on the lens barrel, stored at the body's red dot, where the lens goes on; where on the barrel it sits is not sourced",
+        "red dot on the lens, stored at the body's red dot, where the lens goes on. On a standard lens it is on the projection of the barrel that the spring catch later holds (S3 2000 instructions); on wide-angle and telephoto lenses it is on the barrel (SP 2005 instructions). Its radius is not sourced",
     },
-    innerLug(1, 324),
-    innerLug(2, 83),
-    innerLug(3, 207),
+    innerLug(1, 83),
+    innerLug(2, 207),
+    innerLug(3, 324),
     {
       featureId: "lens-lock-notch",
       featureType: "lock_notch",
@@ -344,7 +357,7 @@ const NIKON_S_MOUNT = {
       thicknessMm: unknownV(P),
       matesWith: "body-lock-pin",
       shapeNotes:
-        "the part of a 5 cm lens that the spring catch holds; stored at the catch, with radii copied from the body recess. Its shape is not sourced.",
+        "the projection on the barrel of a 5 cm lens that carries its red dot and is held by the spring catch (S3 2000 instructions: the lens comes off when the projection's red dot is turned back to the body's); stored at the catch, with radii copied from the body recess. Its width is not sourced.",
     },
     {
       featureId: "lens-mount-ring",
@@ -364,6 +377,21 @@ const NIKON_S_MOUNT = {
     outerHook(1, 359),
     outerHook(2, 125),
     outerHook(3, 234),
+    {
+      featureId: "lens-outer-catch",
+      featureType: "lens_release_button",
+      profileId: OUTER,
+      count: 1,
+      centerAngleDeg: v(95, "photo_scaled", ["ns-m2"]),
+      startAngleDeg: unknownV(["ns-m2"]),
+      endAngleDeg: unknownV(["ns-m2"]),
+      innerRadiusMm: unknownV(["ns-m2"]),
+      outerRadiusMm: unknownV(["ns-m2"]),
+      thicknessMm: unknownV(["ns-m2"]),
+      matesWith: "",
+      shapeNotes:
+        "release claw on the barrel of a wide-angle or telephoto lens (the safety catch; lens release claw in the SP 2005 instructions): pressed to free the lens, it springs back when the lens locks. Read off fig. 17 of the SP 2005 instructions, an oblique front view of a W-Nikkor 3.5 cm f/1.8 locked on the body, where it sits at about 3 o'clock; the view is oblique, so the angle is good to about 15 deg. Drawn as a marker at a placeholder radius; the body feature it engages is not sourced.",
+    },
   ],
 
   axialStack: [
@@ -415,11 +443,11 @@ const NIKON_S_MOUNT = {
     {
       ref: "ns-1",
       sourceType: "secondary",
-      citation: "“Flange focal distance,” Wikipedia. Accessed 2026-06-06.",
+      citation: "“Flange focal distance,” Wikipedia, revision of 2026-12-01. Accessed 2026-12-03.",
       liveUrl: "https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveUrl: "http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveDate: "2026-05-26",
-      appliesTo: "Nikon S rangefinder register",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397",
+      archiveDate: "2026-12-03",
+      appliesTo: "Nikon S-mount row: 34.85 mm register",
       confidence: "medium",
     },
     {
@@ -479,6 +507,30 @@ const NIKON_S_MOUNT = {
       confidence: "high",
     },
     {
+      ref: "ns-m2",
+      sourceType: "official",
+      citation:
+        "Nikon Corporation, ニコンSP 復刻モデル 使用説明書 (Nikon SP Limited Edition instructions, Japanese), 2005, pp. 20, 32 and 42, figs. 17 and 37. Accessed 2026-12-03.",
+      liveUrl: "https://nij.nikon.com/support/manual/slr/SP_(10)02.pdf",
+      archiveUrl: "https://nij.nikon.com/support/manual/slr/SP_(10)02.pdf",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "text: both distance scales at infinity; the lens's index or red dot set to the body's red dot; the lens turned to the left (anti-clockwise) until it clicks and stops, for the supplied W-Nikkor 3.5 cm f/1.8 (p. 20) and for wide-angle and telephoto lenses (p. 32); the claw on the lens springs back when locked and is pressed to remove; lens mount listed as the Nikon S bayonet (p. 42). Fig. 17, an oblique front view, is the only basis for the release claw's angle. Maker-hosted PDF; no independent copy was found, so the archive field repeats it",
+      confidence: "high",
+    },
+    {
+      ref: "ns-m3",
+      sourceType: "official",
+      citation:
+        "Nikon Corporation, ニコンS3 2000年記念モデル 使用説明書 (Nikon S3 Year 2000 Limited Edition instructions, Japanese), pp. 12 and 31, figs. 6 and 36. Accessed 2026-12-03.",
+      liveUrl: "https://nij.nikon.com/support/manual/slr/S3_Jp_03.pdf",
+      archiveUrl: "https://nij.nikon.com/support/manual/slr/S3_Jp_03.pdf",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "text: to remove the standard 50 mm lens, set infinity, press the lens release spring with the left thumb and turn the barrel to the right (seen facing the lens) until the red dot on the barrel's projection meets the body's red dot (p. 12); wide-angle and telephoto lenses go on with the red dots together, turn to the left (anti-clockwise) until they click, and the claw on the barrel springs back (p. 31). Maker-hosted PDF; no independent copy was found, so the archive field repeats it",
+      confidence: "high",
+    },
+    {
       ref: "ns-6",
       sourceType: "secondary",
       citation:
@@ -496,33 +548,35 @@ const NIKON_S_MOUNT = {
   openQuestions: [
     {
       issue:
-        "Every angle here comes from one photograph of a Nikon SP body, not from a dimensioned drawing. Outer lug ends, the catch and the red dot are good to about 3 deg; the inner slot edges sit in shadow and are good to about 5 deg.",
+        "Every body angle here comes from one photograph of a Nikon SP body, not from a dimensioned drawing. Outer lug ends, the catch and the red dot are good to about 3 deg; the inner gap edges sit in shadow and are good to about 5 deg.",
       affectedFields: ["cameraSideFeatures", "lockGeometry.insertionAngleDeg"],
       candidateValues: [],
       resolution:
-        "Replace with a Nippon Kogaku drawing, a repair manual with a dimensioned mount, or a calibrated measurement of a body. The Nikon SP repair manual compiled by E. Romney (1984) shows the focusing mount only in undimensioned exploded views and sets the flange distance with shims without stating it.",
+        "Replace with a Nippon Kogaku drawing, a repair manual with a dimensioned mount, or a calibrated measurement of a body. The Nikon SP repair manual compiled by E. Romney (1984) shows the focusing mount only in undimensioned exploded views and sets the flange distance with shims without stating it. Pass 2 (2026-12-03): Nikon's own S3 2000 and SP 2005 reissue instructions (nij.nikon.com) give procedure and direction only, and their mount photographs are oblique; Wikimedia Commons has only the one SP photograph in its Nikon S-mount category; Richard Haw's Nikkor-H.C 5 cm teardown has no square-on mount view.",
     },
     {
       issue:
-        "The instruction book gives the direction of the locking turn but not its angle. The Zeiss Ikon Contax II book states 90 deg for outer-bayonet lenses, and the outer lugs measured here sit within about 3 deg of those on a Contax-pattern body, but no usable source states the Nikon angle.",
-      affectedFields: ["lockGeometry.lockRotationDeg", "lockGeometry.lockAngleDeg"],
+        "The instruction books give the direction of the locking turn but not its angle. The Zeiss Ikon Contax II book states 90 deg for outer-bayonet lenses, and the outer lugs measured here sit within about 3 deg of those on a Contax-pattern body, but no usable source states the Nikon angle. The inner bayonet's 40.5 deg turn (red dot to catch) also places the 5 cm lens's lugs, so an error in it moves them too.",
+      affectedFields: ["lockGeometry.lockRotationDeg", "lockGeometry.lockAngleDeg", "lensSideFeatures.lens-lug-1..3"],
       candidateValues: [90],
       resolution:
         "Confirm on a body or from Nippon Kogaku documentation; then set the lock angle from the 66 deg red dot.",
     },
     {
       issue:
-        "Lens-side lug and hook widths are a 32 deg stand-in from the earlier label-only reference [ns-2], as are the 50 mm lens flange diameter and the lug engagement plane in the axial view. No lens-rear source was found, and the safety catch on wide-angle and telephoto lenses is not drawn because its position is not sourced.",
+        "Lens-side lug and hook widths are a 32 deg stand-in from the earlier label-only reference [ns-2], as are the 50 mm lens flange diameter and the lug engagement plane in the axial view; the inner lugs are placed by assuming each is centred in its entry gap when the red dots meet. No square-on Nikkor lens-rear source was found. The release claw on wide-angle and telephoto lenses is now placed from an oblique manual photograph only (about 15 deg), at a placeholder radius.",
       affectedFields: ["lensSideFeatures", "coreDimensions.lensMountOuterDiameterMm", "axialStack"],
       candidateValues: [],
-      resolution: "Measure or photograph square-on the rear of a 5 cm Nikkor and of an outer-mount Nikkor.",
+      resolution:
+        "Measure or photograph square-on the rear of a 5 cm Nikkor and of an outer-mount Nikkor. Pass 2 searched Wikimedia Commons, Richard Haw's repair pages and Ken Rockwell's S-mount pages (the last refused the fetch).",
     },
     {
       issue:
-        "The register of the inner bayonet is not drawn. A Japanese adapter review gives 31.95 mm for Nikon S against 31.75 mm for Contax, and one mount list gives 34.54 mm instead of 34.85 mm for the outer register; neither could be added as a source.",
+        "The register of the inner bayonet is not drawn. A Japanese adapter review gives 31.95 mm for Nikon S against 31.75 mm for Contax, and one mount list gives 34.54 mm instead of 34.85 mm for the outer register; neither could be added as a source. JAPB's Nikon S page says the Nikon body is 0.31 mm shallower than the Contax (34.85 - 0.31 = 34.54 mm), citing a zeisscamera.com article that no longer loads; that runs opposite to the 31.95 against 31.75 mm claim. Nikon's S3 2000 and SP 2005 instructions give no register.",
       affectedFields: ["axialStack", "coreDimensions.flangeFocalDistanceMm"],
       candidateValues: [31.95, 34.85, 34.54],
-      resolution: "Confirm both registers from Nikon documentation or a measured body.",
+      resolution:
+        "Confirm both registers from Nikon documentation or a measured body. The Soviet handbook that gives the Kiev registers (Kratkii spravochnik fotoliubitelia, 1985) has no Nikon figure.",
     },
     {
       issue:

@@ -14,6 +14,7 @@ import { createCoordinateTransforms } from "../../../../src/optics/diagram/coord
 import { raySampleCountForDensity } from "../../../../src/optics/trace/raySampling.js";
 import { catalogLensData } from "../../optics/testLensFixtures.js";
 import SonnarRaw from "../../../../src/lens-data/carl-zeiss-jena/ZeissSonnar50f15.data.js";
+import { createTemplate } from "../../../../src/lensBuilder/draft.js";
 
 const Sonnar = catalogLensData(SonnarRaw);
 
@@ -109,6 +110,65 @@ describe("useRayTracing", () => {
     expect(result.current.rays.length).toBe(L.rayFractions.length);
     expect(result.current.offAxisRays).toEqual([]);
     expect(result.current.chromaticRays).toEqual([]);
+  });
+
+  it.each([false, true])("draws object-point fans at fixed focus with chromatic mode %s", (showChromatic) => {
+    const template = createTemplate();
+    const L = buildLens({
+      ...template,
+      projection: { kind: "rectilinear", fullFieldDeg: 3.8, maxTraceFieldDeg: 1.9 },
+      focus: { closeFocusM: 1, range: { kind: "fixed" } },
+      gaps: undefined,
+      surfaces: template.surfaces.map((surface) => (surface.label === "6" ? { ...surface, d: 43.29 } : surface)),
+    });
+    const { z: zPos, imgZ: IMG_MM } = doLayout(0, 0, L);
+    const identity = (value: number) => value;
+    const currentPhysStopSD = L.stopPhysSD * 0.08;
+    const { result } = renderHook(() =>
+      useRayTracing({
+        L,
+        zPos,
+        IMG_MM,
+        focusT: 0,
+        zoomT: 0,
+        sx: identity,
+        sy: identity,
+        clampedRayEnd: (z, y, u, target) => [target, y + (target - z) * u],
+        currentPhysStopSD,
+        currentEPSD: entrancePupilAtState(currentPhysStopSD, 0, 0, L).epSD,
+        rayDensity: "normal",
+        rayTracksF: false,
+        showOnAxis: true,
+        showOffAxis: "trueAngle",
+        showChromatic,
+        chromR: false,
+        chromG: true,
+        chromB: false,
+        chromV: false,
+        lensKey: L.source.key,
+      }),
+    );
+    const { focusK, rays, offAxisRays, chromaticRays, rayError } = result.current;
+    expect(rayError).toBeNull();
+    expect(focusK).toBeGreaterThan(0);
+    const onAxis = showChromatic ? chromaticRays.filter((ray) => ray.axis === "onAxis") : rays;
+    const offAxis = showChromatic ? chromaticRays.filter((ray) => ray.axis === "offAxis") : offAxisRays;
+    const objectZ = zPos[0] - 1 / focusK;
+    const atObject = ({ sp: [[z0, y0], [z1, y1]] }: (typeof rays)[number]) =>
+      y0 + ((y1 - y0) / (z1 - z0)) * (objectZ - z0);
+    expect(onAxis.length).toBeGreaterThan(1);
+    expect(offAxis.length).toBeGreaterThan(1);
+    for (const ray of onAxis) {
+      expect(atObject(ray)).toBeCloseTo(0, 8);
+      expect(ray.sp.at(-1)![0]).toBeCloseTo(IMG_MM, 9);
+      expect(ray.sp.at(-1)![1]).toBeCloseTo(0, 2);
+    }
+    const expectedObjectHeight = Math.tan((1.14 * Math.PI) / 180) / focusK;
+    for (const ray of offAxis) {
+      expect(atObject(ray)).toBeCloseTo(expectedObjectHeight, 8);
+      expect(ray.sp.at(-1)![0]).toBeCloseTo(IMG_MM, 9);
+      expect(ray.sp.at(-1)![1]).toBeCloseTo(offAxis[0].sp.at(-1)![1], 2);
+    }
   });
 
   it("applies ray density to monochrome ray categories", () => {

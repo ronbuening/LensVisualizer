@@ -121,11 +121,13 @@ export interface ZoomStationV2Input {
   stopSemiDiameter?: number;
   /** Object-to-image close distance in metres at this station, overriding `focus.closeFocusM`: every station or none. */
   closeFocusM?: number;
+  /** Object-to-image far distance in metres, overriding a finite range's far end: every station or none. */
+  farFocusM?: number;
   /** Station label: on every station, or on the first and last alone. */
   label?: string;
-  /** Whether the source tabulates this station's infinity row. */
+  /** Whether this station is source-published. With `focus.range`, its focus rows must be declared separately. */
   published?: boolean;
-  /** Focus keyframe indices (>= 1) the source tabulates at this station, beyond infinity. */
+  /** Focus keyframe indices the source tabulates here. Index 0 may be listed for a far or fixed state. */
   publishedFocus?: number[];
 }
 
@@ -141,7 +143,7 @@ export interface ZoomV2Input {
 export interface ConjugateV2Input {
   /** Index into `zoom.stations`; 0 on a prime. */
   zoomStation: number;
-  /** Index into `focus.keyframes`, never 0 (infinity). */
+  /** Focus keyframe index. Index 0 certifies the far or sole fixed state when `focus.range` is present. */
   keyframe: number;
   objectDistanceMm: number;
   distanceReference: FiniteConjugate["distanceReference"];
@@ -151,14 +153,17 @@ export interface ConjugateV2Input {
 }
 
 export interface FocusV2Input {
+  /** Near or sole object-to-image distance in metres, in the authored trace direction. */
   closeFocusM: number;
-  /** Normalized focus coordinate of each authored thickness, from 0 (infinity) to 1; `[0, 1]` when left out. */
+  /** Far distance uses the same object-to-image metres as `closeFocusM`. Keyframe 0 is the far or sole fixed state. */
+  range?: { kind: "finite"; farFocusM: number } | { kind: "fixed" };
+  /** Normalized focus coordinates. Defaults to `[0, 1]` for a moving focus and is omitted for fixed focus. */
   keyframes?: number[];
   /** Focus slider step; 0.004 when left out. */
   step?: number;
   description?: string;
   conjugates?: ConjugateV2Input[];
-  /** On a prime: focus keyframe indices (>= 1) the source tabulates beyond infinity. A zoom's stations carry theirs. */
+  /** On a prime: source-published focus indices. Index 0 may be listed for a far or fixed state. */
   published?: number[];
 }
 
@@ -166,7 +171,7 @@ export interface FocusV2Input {
 export interface GapV2Input {
   /** Display label of the gap. */
   label?: string;
-  /** Thickness in mm at `[zoomStation][focusKeyframe]`; a prime has one row. */
+  /** Thickness in mm at `[zoomStation][focusKeyframe]`. A prime has one row and fixed focus has one column. */
   values: number[][];
 }
 

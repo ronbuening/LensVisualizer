@@ -106,6 +106,7 @@ by the viewer and by the build-time host lists. A converter mounts on a host whe
 5. The host is an ordinary sequential rectilinear lens: not folded or mirror, not fisheye, not perspective-control.
 
 A zoom host that clears the converter only over part of its range is excluded entirely.
+Finite-only hosts are refused under [Focus](LENS_DATA_SPEC.md#focus-focus) in the lens data spec.
 
 ## Semi-Diameters
 

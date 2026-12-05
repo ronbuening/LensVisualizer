@@ -27,6 +27,15 @@ const GUARDED_DOC_PATHS = [
 /** agent_docs/documentation-policy.md: CLAUDE.md stays a routing file, not a manual. */
 const CLAUDE_MD_MAX_LINES = 200;
 
+it("documents the finite-focus launch and control exceptions", () => {
+  for (const path of ["CLAUDE.md", "AGENTS.md", "agent_docs/decisions.md"]) {
+    expect.soft(readFileSync(join(repoRoot, path), "utf8"), path).toMatch(/MTF[^.]*exact(?:ly)?[- ]zero/);
+  }
+  const spec = readFileSync(join(repoRoot, "src/lens-data/LENS_DATA_SPEC.md"), "utf8");
+  expect.soft(spec).toMatch(/modeled finite object point\s+for uncertified rows of a finite-only/);
+  expect.soft(spec).toMatch(/continuous controls when the published grid is empty/);
+});
+
 /** Every agent_docs/README.md index entry starts with exactly one of these tags. */
 const INDEX_TAGS = ["policy", "recipe", "architecture", "queue", "record", "generated"];
 
@@ -128,10 +137,10 @@ function isLifecycleHook(name: string, scripts: Record<string, string>): boolean
 }
 
 describe("doc drift guards", () => {
-  it("ingests and builds the three examples in LENS_DATA_SPEC.md", () => {
+  it("ingests and builds the four examples in LENS_DATA_SPEC.md", () => {
     const spec = readFileSync(join(repoRoot, "src", "lens-data", "LENS_DATA_SPEC.md"), "utf-8");
     const blocks = [...(sectionUnderHeading(spec, "Examples") ?? "").matchAll(/```ts\n([\s\S]*?)```/g)];
-    expect(blocks).toHaveLength(3);
+    expect(blocks).toHaveLength(4);
     for (const [, block] of blocks) expect(() => buildLens(evaluateLensDataSource(block) as LensData)).not.toThrow();
   });
 

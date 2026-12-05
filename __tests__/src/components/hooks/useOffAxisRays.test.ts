@@ -8,12 +8,12 @@ import {
   doLayoutForRuntimeLens as doLayout,
   fopenAtZoomClamped as fopenAtZoom,
 } from "../../../../src/optics/state/runtimeAdapters.js";
-import { entrancePupilAtState } from "../../../../src/optics/state/fieldAdapters.js";
+import { conjugateKForRuntimeLens, entrancePupilAtState } from "../../../../src/optics/state/fieldAdapters.js";
 import { halfFieldAtZoom, tracingHalfFieldAtZoom } from "../../../../src/optics/state/stationTables.js";
 import { createCoordinateTransforms } from "../../../../src/optics/diagram/coordinateTransforms.js";
 import { raySampleCountForDensity } from "../../../../src/optics/trace/raySampling.js";
 import * as rayAdapters from "../../../../src/optics/trace/rayAdapters.js";
-import { catalogLensData } from "../../optics/testLensFixtures.js";
+import { buildRecedingPupilFocusLens, catalogLensData } from "../../optics/testLensFixtures.js";
 import type { LensData, RuntimeLens } from "../../../../src/types/optics.js";
 import SonnarRaw from "../../../../src/lens-data/carl-zeiss-jena/ZeissSonnar50f15.data.js";
 import NikonFisheye6mmf28Raw from "../../../../src/lens-data/nikon/NikonFisheyeNikkor6mmf28.data.js";
@@ -300,6 +300,63 @@ describe("useOffAxisRays", () => {
     );
     expect(result.current.error).toBeNull();
     expect(result.current.segments.length).toBeGreaterThan(0);
+  });
+
+  /* Guards the Tracks Focus slope fan where the paraxial entrance pupil recedes to infinity, as on macro lenses near
+   * 1:1: offsets scaled by that pupil would start every ray outside the front rim. */
+  it("offsets a Tracks Focus slope fan about the chief by the object-point fan height", () => {
+    const L = buildRecedingPupilFocusLens();
+    const focusT = 1;
+    const IMG_MM = doLayout(0, 0, L).imgZ;
+    const cur = doLayout(focusT, 0, L);
+    const zPos = cur.z.map((z) => z + IMG_MM - cur.imgZ);
+    const identity = (value: number) => value;
+    const currentPhysStopSD = L.stopPhysSD;
+    const currentEPSD = entrancePupilAtState(currentPhysStopSD, focusT, 0, L).epSD;
+    const focusK = conjugateKForRuntimeLens(focusT, 0, L);
+    const geometry = computeOffAxisTraceGeometry({
+      L,
+      zPos,
+      IMG_MM,
+      focusT,
+      zoomT: 0,
+      sx: identity,
+      sy: identity,
+      showOffAxis: "trueAngle",
+    });
+    expect(currentEPSD).toBeGreaterThan(1000 * L.S[0].sd);
+    expect(geometry?.kind).toBe("slope");
+
+    const { result } = renderHook(() =>
+      useOffAxisRays({
+        L,
+        zPos,
+        IMG_MM,
+        focusT,
+        zoomT: 0,
+        sx: identity,
+        sy: identity,
+        clampedRayEnd: (z, y) => [z, y],
+        currentPhysStopSD,
+        currentEPSD,
+        rayDensity: "normal",
+        rayTracksF: true,
+        focusK,
+        showOffAxis: "trueAngle",
+        lensKey: "test-receding-pupil-focus",
+      }),
+    );
+    const fractions = L.offAxisFractions;
+    expect(result.current.segments).toHaveLength(fractions.length);
+    const chiefIndex = fractions.indexOf(0);
+    const chiefStopHeight = result.current.segments[chiefIndex].sp[L.stopIdx + 1][1];
+    result.current.segments.forEach((segment, index) => {
+      expect(segment.gp).toEqual([]);
+      if (index === chiefIndex) return;
+      /* sp[0] is the launch, so the stop is sp[stopIdx + 1]; the paraxial offset lands near its fraction of the rim. */
+      const offset = segment.sp[L.stopIdx + 1][1] - chiefStopHeight;
+      expect(Math.abs(offset / (fractions[index] * currentPhysStopSD) - 1)).toBeLessThan(0.15);
+    });
   });
 
   it("targets the declared fisheye field with vector off-axis rendering", () => {

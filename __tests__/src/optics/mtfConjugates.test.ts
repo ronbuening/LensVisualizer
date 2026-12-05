@@ -17,6 +17,7 @@ import { spectralTraceOptions } from "../../../src/optics/analysis/pupils/aimedP
 import { publishedFocusStations, publishedZoomStations } from "../../../src/optics/state/publishedStations.js";
 import { prepareEngineTrace } from "../../../src/optics/trace/rayAdapters.js";
 import { computeMtf } from "../../../src/optics/analysis/mtf/mtf.js";
+import { mtfImagePlaneOffset } from "../../../src/optics/analysis/mtf/mtfFocus.js";
 import { computeWorkingFNumber } from "../../../src/optics/analysis/summary/fNumbers.js";
 import { shearedOtf } from "../../../src/optics/analysis/mtf/mtfShearedOtf.js";
 import {
@@ -81,6 +82,52 @@ describe("documented finite MTF", () => {
   const state = prepareRuntimeState(L, 1, 0);
   // A fast aperture makes the two distance conventions distinguishable in diffraction depths.
   const auditOptions = { ...options, pupilSemiDiameterMm: 12, stopSemiDiameterMm: 12 };
+
+  it.each([true, false])("requires a source-certified fixed keyframe 0 (certified: %s)", (certified) => {
+    const fixed = build({
+      schema: 2,
+      key: "fixed-mtf-singlet",
+      name: "Fixed-focus singlet",
+      elements: [{ id: 1, name: "L1", type: "Biconvex Positive", nd: 1.5168, vd: 64.17 }],
+      surfaces: [
+        { label: "STO", R: "flat", d: 1 },
+        { label: "1", R: 50, d: 5, sd: 15, medium: 1 },
+        { label: "2", R: -50, d: imageGap, sd: 15 },
+      ],
+      aperture: { nominalFNumber: 4, fStops: [4, 8, 16] },
+      layout: { yScFill: 0.55 },
+      focus: {
+        closeFocusM: (conjugate.objectDistanceMm + 6 + imageGap) / 1000,
+        range: { kind: "fixed" },
+        conjugates: certified
+          ? [
+              {
+                keyframe: 0,
+                zoomStation: 0,
+                objectDistanceMm: conjugate.objectDistanceMm,
+                distanceReference: conjugate.distanceReference,
+                source: conjugate.source,
+              },
+            ]
+          : undefined,
+      },
+    });
+    const state = prepareRuntimeState(fixed, 0, 0);
+    const result = computeMtf(...mtfInputs(state, { ...options, maxGridSize: 32 }));
+    expect(result.support.available).toBe(certified);
+    expect(mtfImagePlaneOffset(state, result.support)).toBeNull();
+    if (certified) {
+      expect(result.support.conjugate?.focusT).toBe(0);
+      expect(result.conjugate).toEqual({ kind: "finite", objectDistanceMm: 1000, distanceReference: "first-surface" });
+      expect(result.workingFNumber).toBeGreaterThan(0);
+      expect(result.fields[0].fieldAngleDeg).toBe(0);
+    } else {
+      expect(result.support.message).toBe("MTF requires a source-certified finite focus station.");
+      expect(result.conjugate).toBeNull();
+      expect(result.fields).toEqual([]);
+    }
+  });
+
   it("certifies the independently solved paraxial image and magnification", () => {
     const report = assessMtfConjugateConsistency(mtfInputs(state, auditOptions)[0])!;
     const parallel = atRear(1, 0);
