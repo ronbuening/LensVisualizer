@@ -28,6 +28,8 @@ import type {
   VarRange,
 } from "../../../src/types/optics.js";
 import type { TeleconverterData } from "../../../src/types/teleconverter.js";
+import type { LensDataV2Input } from "../../../src/types/lensDataV2.js";
+import { createTemplate } from "../../../src/lensBuilder/draft.js";
 
 /**
  * A lens file of either version as the catalog hands it on: read through canonical ingest, whose V1 view applies the
@@ -181,6 +183,92 @@ export function buildVariableStopGapLens(
  */
 export function buildImageGapFocusLens(range: [number, number], key = "test-image-gap-focus"): RuntimeLens {
   return buildFixture({ key, surfaces: simplePositiveSurfaces(1, 5, range[0]), var: { "2": range } });
+}
+
+/** The singlet's image gaps place the object at about 0.59 m and 0.31 m from the image. */
+export function finiteFocusLensFile(): LensDataV2Input {
+  return {
+    schema: 2,
+    key: "test-finite-focus",
+    name: "Finite-focus fixture",
+    elements: [BASE_ELEMENT],
+    surfaces: [
+      { label: "STO", R: "flat", d: 1 },
+      { label: "1", R: 50, sd: 15, d: 5, medium: 1 },
+      { label: "2", R: -50, sd: 15 },
+    ],
+    aperture: { nominalFNumber: 2, fStops: [2, 2.8, 4, 5.6, 8, 11, 16] },
+    layout: { yScFill: 0.55 },
+    focus: { range: { kind: "finite", farFocusM: 0.6 }, closeFocusM: 0.3 },
+    gaps: { "2": { values: [[52.5, 60]] } },
+  };
+}
+
+/** Both authored rows focus on real objects, but interpolating the three gaps can give a virtual object. */
+export function virtualInteriorFocusFile(): LensDataV2Input {
+  const lens = createTemplate();
+  for (const surface of lens.surfaces) {
+    if (surface.label === "2" || surface.label === "4") delete surface.d;
+  }
+  lens.gaps = {
+    "2": { values: [[6, 18]] },
+    "4": { values: [[8, 18]] },
+    "6": { values: [[38, 14]] },
+  };
+  lens.focus = { range: { kind: "finite", farFocusM: 2.806 }, closeFocusM: 1.33 };
+  return lens;
+}
+
+/** The second station changes the singlet's power and has a different finite distance range. */
+export function finiteFocusZoomFile(): LensDataV2Input {
+  const lens = finiteFocusLensFile();
+  const [, front] = lens.surfaces;
+  delete front.d;
+  return {
+    ...lens,
+    zoom: {
+      stations: [
+        { focalLengthMm: 49, farFocusM: 0.6, closeFocusM: 0.3 },
+        { focalLengthMm: 50, farFocusM: 0.8, closeFocusM: 0.42 },
+      ],
+    },
+    gaps: {
+      "1": {
+        values: [
+          [5, 5],
+          [8, 8],
+        ],
+      },
+      "2": {
+        values: [
+          [52.5, 60],
+          [50.5, 55],
+        ],
+      },
+    },
+  };
+}
+
+/**
+ * Two singlets with the stop between them. Focusing moves the stop and the rear singlet back until the stop sits at the
+ * front singlet's rear focus, so at close focus the paraxial entrance pupil is at infinity while the lens images an
+ * object about 56 mm ahead, as a macro lens's pupil can recede through infinity before 1:1.
+ */
+export function buildRecedingPupilFocusLens(key = "test-receding-pupil-focus"): RuntimeLens {
+  return buildFixture({
+    key,
+    nominalFno: 4,
+    fstopSeries: [4, 5.6, 8, 11, 16],
+    elements: [BASE_ELEMENT, { ...BASE_ELEMENT, id: 2, label: "L2" }],
+    surfaces: [
+      { label: "1", R: 50, nd: 1.5168, sd: 15, d: 5, elemId: 1 },
+      { label: "2", R: -50, nd: 1.0, sd: 15, d: 30, elemId: 0 },
+      { label: "STO", R: 1e15, nd: 1.0, sd: 5, d: 5, elemId: 0 },
+      { label: "3", R: 50, nd: 1.5168, sd: 15, d: 5, elemId: 2 },
+      { label: "4", R: -50, nd: 1.0, sd: 15, d: 30, elemId: 0 },
+    ],
+    var: { "2": [30, 47.54], "4": [30, 40] },
+  });
 }
 
 export function buildLayoutLens(thicknesses: readonly [number, number, number]): RuntimeLens {

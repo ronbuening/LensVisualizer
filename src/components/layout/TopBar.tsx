@@ -3,6 +3,7 @@
  * Receives named callbacks so it has no knowledge of the reducer shape.
  */
 
+import { memo, useMemo } from "react";
 import type { Theme } from "../../types/theme.js";
 import { headerStrip, labelStyle as makeLabelStyle, toggleBtn, toggleGroup } from "../../utils/style/styles.js";
 import type { OpticalConfigurationOption } from "../../utils/catalog/lensCatalog.js";
@@ -40,7 +41,7 @@ interface TopBarProps {
   onTeleconverterChange: (panel: "a" | "b", key: string | null) => void;
 }
 
-export default function TopBar({
+function TopBar({
   theme: t,
   isWide,
   lensKeyA,
@@ -68,7 +69,11 @@ export default function TopBar({
 }: TopBarProps) {
   const lStyle = makeLabelStyle(t);
 
-  const selectorStyle = { flex: isWide ? "0 1 280px" : "1 1 0%", minWidth: 0 };
+  const lensOptions = useMemo(
+    () => catalogKeys.map((key) => ({ key, label: catalogNames[key] })),
+    [catalogKeys, catalogNames],
+  );
+  const selectorStyle = useMemo(() => ({ flex: isWide ? "0 1 280px" : "1 1 0%", minWidth: 0 }), [isWide]);
 
   return (
     <div
@@ -85,7 +90,7 @@ export default function TopBar({
         theme={t}
         isWide={isWide}
         value={lensKeyA}
-        options={catalogKeys.map((k) => ({ key: k, label: catalogNames[k] }))}
+        options={lensOptions}
         onChange={onSwitchLensA}
         style={selectorStyle}
       />
@@ -151,7 +156,7 @@ export default function TopBar({
             theme={t}
             isWide={isWide}
             value={lensKeyB}
-            options={catalogKeys.map((k) => ({ key: k, label: catalogNames[k] }))}
+            options={lensOptions}
             onChange={onSwitchLensB}
             style={selectorStyle}
           />
@@ -205,3 +210,5 @@ export default function TopBar({
     </div>
   );
 }
+
+export default memo(TopBar);
