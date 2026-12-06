@@ -9,9 +9,9 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1279** lenses scanned (**1253** visible)
-- **12586 / 13824** non-air surfaces use strict catalog Sellmeier data (91.0%)
-- **12604 / 13824** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 91.2%)
+- **1288** lenses scanned (**1262** visible)
+- **12616 / 13860** non-air surfaces use strict catalog Sellmeier data (91.0%)
+- **12634 / 13860** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 91.2%)
 - **1** mismatch surfaces in Sweep 1 across **1** lens files
 - **1** Sweep 1 surfaces have a matching untracked local patent PDF
 - **310** code-only missing-Sellmeier elements in Sweep 2: **27** active unreviewed, **179** self-recording explicit dispositions, **0** dispositions missing any review record
@@ -139,6 +139,7 @@ These lenses are missing trusted chromatic data only on glass elements. One or t
 | [AGFA COLOR-TELINEAR 90mm f/4](../../src/lens-data/agfa/AgfaColorTelinear90mmf4.data.ts) | US 2,819,651 | [PDF](../../patents/US2819651.pdf) | 80.0% (4/5) | 80.0% (4/5) | 1 | 4 [glass] (Lens III: `KzF4 class (Schott-Jena legacy short flint, 570/481)`) | abbe: 1 |
 | [CANON FL-F 500mm f/5.6](../../src/lens-data/canon/CanonFLF500mmf56.data.ts) | JP S47-8109 B | [PDF](../../patents/JPS478109B.pdf) | 80.0% (4/5) | 80.0% (4/5) | 1 | 5 [glass] (Element 3: `Unmatched (fluor crown, nd 1.48749 / νd 70.0)`) | abbe: 1 |
 | [FUJIFILM EBC FUJINON 90mm f/3.5 (Fujica GW690 Professional)](../../src/lens-data/fujifilm/FujifilmFujinon90mmf35GW690.data.ts) | JP S54-104335 A | [PDF](../../patents/JPS54104335A.pdf) | 80.0% (4/5) | 80.0% (4/5) | 1 | 1 [glass] (Element 1: `Unmatched (nd 1.734 / νd 51.3)`) | abbe: 1 |
+| [KODAK 100mm f/3.5 (US 2,341,385 Design)](../../src/lens-data/kodak/KodakUS2341385.data.ts) | US 2,341,385 A | [PDF](../../patents/US2341385A.pdf) | 80.0% (4/5) | 80.0% (4/5) | 1 | 8 [glass] (Element 5: `Unmatched (nD 1.611 / ν 57.2)`) | abbe: 1 |
 | [MINOLTA MD 35mm f/2.8](../../src/lens-data/minolta/MinoltaMD35mmf28.data.ts) | US 3,936,153 | [PDF](../../patents/US3936153.pdf) | 80.0% (4/5) | 80.0% (4/5) | 1 | 3 [glass] (Element 2: `Unmatched (lanthanum crown; printed 1.6583/58.5 recurs in Minolta patents but has no catalog row)`) | abbe: 1 |
 | [NIKON AI NIKKOR 180mm f/2.8 ED](../../src/lens-data/nikon/NikonAINikkor180mmf28.data.ts) | US 4,338,001 | [PDF](../../patents/US4338001.pdf) | 80.0% (4/5) | 80.0% (4/5) | 1 | 1 [glass] (Element 1: `Unresolved low-dispersion glass (source 1.50032/81.9; ED class inferred, composition unspecified)`) | abbe: 1 |
 | [PANASONIC LUMIX S 26mm f/8](../../src/lens-data/panasonic/PanasonicLumixS26mmF8.data.ts) | US 2025/0334777 A1 | [PDF](../../patents/US20250334777A1.pdf) | 80.0% (4/5) | 80.0% (4/5) | 1 | 8 [glass] (Element 4: `Unmatched (patent nd=1.69513, vd=24.0; no match in six supplier catalogs)`) | abbe: 1 |
