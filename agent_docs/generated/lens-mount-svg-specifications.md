@@ -161,13 +161,13 @@ Headline dimensions (flange focal distance, throat, mechanism) are sourced; fine
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/bronica-etr.mount.ts` (47269 bytes, content hash `f004a6f6`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/bronica-etr.mount.ts` (49085 bytes, content hash `4aa58981`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `betr-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
+| `betr-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
 | `betr-2` | secondary | “Zenza Bronica ETRSi,” Lunar Stage. Accessed 2026-06-06. | [snapshot](https://lunarstage.com/bronica-etrsi/) | 2026-06-06 | medium |
 | `betr-p1` | patent | US4063264A, “Means for mounting an interchangeable lens on a single lens reflex camera,” Zenza Bronica Industries, filed 1976-07-26, granted 1977-12-13. Accessed 2026-06-06. | [snapshot](https://patents.google.com/patent/US4063264A/en) | 2026-06-06 | medium |
 | `betr-p1f` | patent_figure | US4063264A, FIG. 2 (drawing sheet 1 of 3): front view of the camera body. Angles scaled by hand from the figure, 2026-11-21. | [snapshot](https://patentimages.storage.googleapis.com/ff/03/60/00c9f2bed7855b/US4063264.pdf) | 2026-11-21 | low |
@@ -178,11 +178,11 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Open questions
 
-- No dimensioned drawing of the ETR bayonet was found. Claw, lock pin, stop pin and drive pin angles are scaled from US4063264A FIG. 2, which has no stated angles or scale. Claw radii and depth, the length of the lens claws, and the radii of the lock pin, stop pin and drive pins are unknown. The earlier three lugs at 20°, 140° and 260°, the 1.2 mm lug engagement plane and the aperture coupler at 320° had no source and are removed. _(Needs a factory lens-mount drawing or a measured body and lens. Checked: US4063264A, its Japanese counterpart JPS5221036A, connector utility model JPS5850335Y2, the ETRSi repair manual, the ETR and ETRSi owner manuals, and the Modern Photography 1980 reprint.)_
-- Throat diameter, clear aperture and lens flange diameter have no source; the earlier 54, 64 and 62 mm figures were unsourced stand-ins and are removed. The 84 mm body ring diameter is scaled from an oblique manual photograph and is good to about ±5 mm. _(Measure a body and lens, or find a dimensioned mount drawing.)_
+- No dimensioned drawing of the ETR bayonet was found. Claw, lock pin, stop pin and drive pin angles are scaled from US4063264A FIG. 2, which has no stated angles or scale. Claw radii and depth, the length of the lens claws, and the radii of the lock pin, stop pin and drive pins are unknown. The earlier three lugs at 20°, 140° and 260°, the 1.2 mm lug engagement plane and the aperture coupler at 320° had no source and are removed. _(Needs a factory lens-mount drawing or a measured body and lens. Checked: US4063264A, its Japanese counterpart JPS5221036A, connector utility model JPS5850335Y2, the ETRSi repair manual, the ETR and ETRSi owner manuals, and the Modern Photography 1980 reprint. Pass 2 (2026-12-03): US4063264A has no US or foreign family member with other figures (JPS5221036A was granted as JPS6039212B2, same figures); Google Patents searches under Zenza Bronica / ゼンザブロニカ / ZENZABURONIKA with bayonet, mount, connector and shutter-charge terms found no other Bronica mount filing; the ETRSi repair manual was re-read page by page (P-27 operating ring, P-29 mount ring sketches) and shows no claw outline; the Petersen's PHOTOgraphic ETRSi report (Mar. 1989) and Tamron's Japanese ETR, ETRS and ETRSi specification pages give only “four-claw bayonet”; Wikimedia Commons has no open-mount ETR-series photograph. No ETR or ETRS repair manual is freely online (only paid listings of unknown content).)_
+- Throat diameter, clear aperture and lens flange diameter have no source; the earlier 54, 64 and 62 mm figures were unsourced stand-ins and are removed. The 84 mm body ring diameter is scaled from an oblique manual photograph and is good to about ±5 mm. _(Measure a body and lens, or find a dimensioned mount drawing. Pass 2: the repair manual's body-back gauge lays a ø80 mm plate on the mount (P-29, Figure 69), which bounds the lens-seating face to lie at least partly inside ø80 mm but states no mount diameter.)_
 - The lock rotation angle is not stated anywhere. Comparing the perspective lens view (FIG. 1) with FIG. 2 suggests roughly 30°, too loose to store. The earlier 60° was an unsourced stand-in. _(Measure on a body, or find a manual or drawing that states the angle.)_
 - Contact pin angles are scaled from oblique photographs; pin circle radius, pin size and the function of each pin are unknown. The count of six comes from ETRSi-era sources and is not separately confirmed for the 1976 ETR. JPS5850335Y2 describes radially sprung body pins against fixed lens pins but shows four or eight, not six. _(Needs an ETR lens wiring diagram or a measured lens rear.)_
-- The nine mount screws have no sourced positions or pitch circle and are not drawn. The repair manual says the ETRS mount ring is not interchangeable with the ETRSi ring and tells them apart by two holes of 2.3 mm or 2.0 mm, without saying what the holes are. _(An ETRS repair manual or parts list would show whether this difference needs separate ETRS and ETRSi profiles.)_
+- The nine mount screws have no sourced positions or pitch circle and are not drawn. The repair manual says the ETRS mount ring is not interchangeable with the ETRSi ring and tells them apart by two holes of 2.3 mm or 2.0 mm, without saying what the holes are. _(An ETRS repair manual or parts list would show whether this difference needs separate ETRS and ETRSi profiles. Pass 2: the two P-29 outline sketches draw 12 holes on the ETRSi ring and 14 on the ETRS ring (two more near the bottom), counting the two marked holes, so the nine screw positions cannot be picked out from them. The marked holes sit at about 119° and 232° from the top of the sketches (about 4 and 7½ o'clock; the manual does not say whether the sketches are drawn from the front); FIG. 2 of US4063264A puts the lock pin at about 121°, but the manual does not say what the holes are. The hole and ring difference is body-internal and no source shows a lens-facing difference, so the base-only profile stands.)_
 
 ### `bronica-gs` — Zenza Bronica GS
 
@@ -254,23 +254,23 @@ None — fully electronic.
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/bronica-gs.mount.ts` (17059 bytes, content hash `3530969b`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/bronica-gs.mount.ts` (18180 bytes, content hash `5925c898`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `bgs-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
+| `bgs-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
 | `bgs-2` | secondary | “Bronica GS-1,” Camera-wiki.org. Accessed 2026-06-06. | [snapshot](https://camera-wiki.org/wiki/Bronica_GS1) | 2026-06-06 | medium |
 | `bgs-p1` | patent | US4063264A, “Means for mounting an interchangeable lens on a single lens reflex camera,” Zenza Bronica Industries, filed 1976-07-26. Accessed 2026-06-06. | [snapshot](https://patents.google.com/patent/US4063264A/en) | 2026-06-06 | low |
 | `bgs-om` | official | Zenza Bronica GS-1 instruction manual: specifications, p. 4 “Parts of the Zenza Bronica GS-1,” p. 22 “Exchanging Lenses,” and p. 36 “Cocking pins.” | [snapshot](https://www.cameramanuals.org/bronica/bronica_gs-1.pdf) | 2026-11-21 | high |
 
 #### Open questions
 
-- No source gives the clock positions, spans or radii of the four bayonet claws, the position of the lock, or the positions of the shutter cocking pins, so none of them is drawn; they are recorded in the profile only. The earlier three lugs at 20°, 140° and 260°, lock at 270°, cocking coupler at 40° and aperture coupler at 320° were unsourced and are removed. _(Needs a GS-1 service manual, a factory mount drawing or a measured body and lens. Checked: the GS-1 owner manual and the Modern Photography January 1984 GS-1 reprint. No GS-specific Bronica patent was found, and Petersen's Photographic January 1986 was not read.)_
+- No source gives the clock positions, spans or radii of the four bayonet claws, the position of the lock, or the positions of the shutter cocking pins, so none of them is drawn; they are recorded in the profile only. The earlier three lugs at 20°, 140° and 260°, lock at 270°, cocking coupler at 40° and aperture coupler at 320° were unsourced and are removed. _(Needs a GS-1 service manual, a factory mount drawing or a measured body and lens. Checked: the GS-1 owner manual and the Modern Photography January 1984 GS-1 reprint. No GS-specific Bronica patent was found. Pass 2 (2026-12-03): Petersen's Photographic, January 1986 (Pacific Rim Camera reprint 04746) and Tamron's Japanese GS-1 specification page state only a four-claw bayonet; no GS-1 repair manual is online (a Photrio thread reports none, and butkus.org and the Pacific Rim Camera library hold none); Wikimedia Commons and camera-wiki have no open-mount GS-1 photograph or lens-rear view. The owner manual's p. 36 “Cocking pins” photograph shows an open body and a lens rear, but both are small oblique halftones: the body leader points to the upper right of the mount, roughly 1 to 2 o'clock, and the pin itself cannot be resolved, so no angle is taken. Google Patents searches (Zenza Bronica / ゼンザブロニカ / ZENZABURONIKA with bayonet, mount and shutter-charge terms) found no Bronica filing after the ETR-era US4063264A family; a J-PlatPat applicant search for GS-era (1981–1984) filings is still open.)_
 - No mount diameter is sourced: throat, clear aperture, body ring and lens flange are all unknown, so the figures use the renderer's default size. The earlier 57, 70 and 68 mm figures matched the SQ stand-ins and had no source. The 85 mm register still rests on secondary listings. _(Measure a body and lens, or find a dimensioned mount drawing or repair manual.)_
-- The lens-to-body electrical contacts are not documented in any source consulted: their count, layout and functions are unknown and none is drawn. Whether the GS mount has any mechanical aperture coupling is also unconfirmed. _(Needs a clear photograph of a PG lens rear and GS-1 body mount from a citable source, or a wiring diagram.)_
-- The lock rotation angle and the mount screw count and positions are unknown; the earlier 60° and four screws were unsourced stand-ins and are removed. _(Measure on a body, or find a GS-1 repair manual.)_
+- The lens-to-body electrical contacts are not documented in any source consulted: their count, layout and functions are unknown and none is drawn. Whether the GS mount has any mechanical aperture coupling is also unconfirmed. _(Needs a clear photograph of a PG lens rear and GS-1 body mount from a citable source, or a wiring diagram. Pass 2: the GS-1 reports in Modern Photography (Jan. 1984) and Petersen's Photographic (Jan. 1986) describe the finder and film-back contacts but not the lens contacts; the one dealer listing that could be opened showed the lens mounted.)_
+- The lock rotation angle and the mount screw count and positions are unknown; the earlier 60° and four screws were unsourced stand-ins and are removed. _(Measure on a body, or find a GS-1 repair manual. Pass 2: none is freely online.)_
 
 ### `bronica-sq` — Zenza Bronica SQ
 
@@ -307,9 +307,9 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Figures (selected profile `bronica-sq/base`)
 
-**Camera-side front view** — viewBox `-46 -49 92 95` · 38 elements in 5 layers · hash `9d43e132` ([standalone SVG](mounts/bronica-sq-camera-front.svg))
+**Camera-side front view** — viewBox `-46 -49 92 95` · 38 elements in 5 layers · hash `ba41ff88` ([standalone SVG](mounts/bronica-sq-camera-front.svg))
 
-**Lens-side rear view** — viewBox `-34 -36 68 70` · 38 elements in 5 layers · hash `e1767c05` ([standalone SVG](mounts/bronica-sq-lens-rear.svg))
+**Lens-side rear view** — viewBox `-34 -36 68 70` · 38 elements in 5 layers · hash `fe74793b` ([standalone SVG](mounts/bronica-sq-lens-rear.svg))
 
 **Axial / register schematic** — viewBox `-94 -52 103 100` · 10 elements in 2 layers · hash `f82b6d84` ([standalone SVG](mounts/bronica-sq-axial.svg))
 
@@ -335,18 +335,18 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 | Side | No. | Profile | Center angle | Radius | Function |
 |---|---|---|---|---|---|
-| body | 1 | `bronica-sq/base` | 323° | unknown |  |
-| body | 2 | `bronica-sq/base` | 330° | unknown |  |
-| body | 3 | `bronica-sq/base` | 338° | unknown |  |
-| body | 4 | `bronica-sq/base` | 22° | unknown |  |
-| body | 5 | `bronica-sq/base` | 30° | unknown |  |
-| body | 6 | `bronica-sq/base` | 37° | unknown |  |
-| lens | 1 | `bronica-sq/base` | 323° | unknown |  |
-| lens | 2 | `bronica-sq/base` | 330° | unknown |  |
-| lens | 3 | `bronica-sq/base` | 338° | unknown |  |
-| lens | 4 | `bronica-sq/base` | 22° | unknown |  |
-| lens | 5 | `bronica-sq/base` | 30° | unknown |  |
-| lens | 6 | `bronica-sq/base` | 37° | unknown |  |
+| body | 1 | `bronica-sq/base` | 331° | unknown |  |
+| body | 2 | `bronica-sq/base` | 338° | unknown |  |
+| body | 3 | `bronica-sq/base` | 346° | unknown |  |
+| body | 4 | `bronica-sq/base` | 27° | unknown |  |
+| body | 5 | `bronica-sq/base` | 34° | unknown |  |
+| body | 6 | `bronica-sq/base` | 42° | unknown |  |
+| lens | 1 | `bronica-sq/base` | 331° | unknown |  |
+| lens | 2 | `bronica-sq/base` | 338° | unknown |  |
+| lens | 3 | `bronica-sq/base` | 346° | unknown |  |
+| lens | 4 | `bronica-sq/base` | 27° | unknown |  |
+| lens | 5 | `bronica-sq/base` | 34° | unknown |  |
+| lens | 6 | `bronica-sq/base` | 42° | unknown |  |
 
 #### Mechanical couplings
 
@@ -364,26 +364,28 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/bronica-sq.mount.ts` (32835 bytes, content hash `f2b4ce5f`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/bronica-sq.mount.ts` (38343 bytes, content hash `5539f2e9`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `bsq-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
+| `bsq-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
 | `bsq-2` | secondary | “Bronica SQ,” Camera-wiki.org. Accessed 2026-06-06. | [snapshot](https://camera-wiki.org/wiki/Bronica_SQ-Ai) | 2026-06-06 | medium |
 | `bsq-p1` | patent | US4063264A, “Means for mounting an interchangeable lens on a single lens reflex camera,” Zenza Bronica Industries, filed 1976-07-26. Accessed 2026-06-06. | [snapshot](https://patents.google.com/patent/US4063264A/en) | 2026-06-06 | low |
 | `bsq-om` | official | Zenza Bronica SQ-A instruction manual: specifications, “Exchanging Lenses,” and the “Cocking pin” care note. | [snapshot](https://www.cameramanuals.org/bronica/bronica_sq-a.pdf) | 2026-11-21 | high |
 | `bsq-mt` | secondary | Modern Photography “Modern Tests” report on the Bronica SQ (headed “Bronica SQ: Pro 2¼ SLR System”), reprint 5M/11-83, Pacific Rim Camera reference library. Original issue date not printed on the reprint. | [snapshot](https://www.pacificrimcamera.com/rl/01117/01117.pdf) | 2026-11-21 | medium |
 | `bsq-pp` | secondary | N. Goldberg and M. A. Frank, lab report on the Bronica SQ-A, Popular Photography, vol. 90, no. 5, May 1983, reprint 10M/12-83, Pacific Rim Camera reference library. | [snapshot](https://www.pacificrimcamera.com/rl/01116/01116.pdf) | 2026-11-21 | medium |
+| `bsq-ph1` | field_photo | Fg2, “Bronica SQ M3361.jpg” (Zenza Bronica SQ body with the lens and film back removed and the mirror up), Wikimedia Commons, 2006-05-27, public domain. Accessed 2026-12-03. | [snapshot](https://upload.wikimedia.org/wikipedia/commons/d/d3/Bronica_SQ_M3361.jpg) | 2026-12-03 | medium |
+| `bsq-ph2` | field_photo | Fg2, “Bronica SQ M3358.jpg” (Zenza Bronica SQ with a Zenzanon-S 150 mm f/3.5 shown from the lens rear), Wikimedia Commons, 2006-05-26, public domain. Accessed 2026-12-03. | [snapshot](https://upload.wikimedia.org/wikipedia/commons/8/80/Bronica_SQ_M3358.jpg) | 2026-12-03 | low |
 
 #### Open questions
 
-- No source gives the clock positions, spans or radii of the four bayonet claws, so no claw is drawn; the four-claw count is recorded in the profile only. The earlier three lugs at 20°, 140° and 260° were unsourced and are removed. _(Needs an SQ service manual, a factory mount drawing or a measured body and lens. Checked: SQ and SQ-A owner manuals, the SQ-A sales brochure, the Modern Photography SQ report and the Popular Photography SQ-A report. No SQ-specific Bronica patent was found.)_
-- Mount diameters are unresolved. The only stated figure is “3 in.” for the body mount, while the same report's front photograph scales to about 83 mm against the 92 mm body width. Throat, clear aperture and lens flange diameter have no source; the earlier 57, 70 and 68 mm figures were unsourced stand-ins and are removed. _(Measure a body and lens, or find a dimensioned mount drawing.)_
-- Cocking lug and release catch positions are clock-face descriptions (about ±15° and ±25°), and their radii are unknown. The lens-rear photograph puts the lens cocking lugs nearer 104° and 286°. The 20° lock rotation is the report's “about 20°”. _(Needs an SQ service drawing or a measured sample.)_
-- Contact angles are scaled from halftone photographs; pin circle radius and pin size are unknown, and no source says which of the six contacts carries which signal. _(Needs an SQ lens or body wiring diagram.)_
-- The eight mount screws are counted on the SQ-A; their positions, pitch circle and size are unknown and they are not drawn. The 85 mm register still rests on secondary listings. _(An SQ repair manual would give both, as the ETRSi manual does for the ETR.)_
+- No source gives the clock positions, spans or radii of the four bayonet claws, so no claw is drawn; the four-claw count is recorded in the profile only. The earlier three lugs at 20°, 140° and 260° were unsourced and are removed. _(Needs an SQ service manual, a factory mount drawing or a measured body and lens. Checked: SQ and SQ-A owner manuals, the SQ-A sales brochure, the Modern Photography SQ report and the Popular Photography SQ-A report. No SQ-specific Bronica patent was found. Pass 2 (2026-12-03): no SQ, SQ-A or SQ-Ai repair manual is online (butkus.org and the Pacific Rim Camera library hold only the ETRSi repair manual; forum threads report none); the Modern Photography SQ-A report (Nov. 1982), the Photomethods SQ-A report (Dec. 1986) and Tamron's Japanese SQ specification page give no claw geometry. The bsq-ph1 photograph shows the chrome ring and its inner lips, but the chrome reflections do not allow the claw ends to be read reliably. Google Patents searches (Zenza Bronica / ゼンザブロニカ / ZENZABURONIKA with bayonet, mount and shutter-charge terms) found only the ETR-era US4063264A / JPS5221036A (JPS6039212B2) family and JPS5850335Y2; a J-PlatPat applicant search for SQ-era (1979–1982) filings is still open.)_
+- Mount diameters are unresolved. The only stated figure is “3 in.” for the body mount, while the same report's front photograph scales to about 83 mm against the 92 mm body width. Throat, clear aperture and lens flange diameter have no source; the earlier 57, 70 and 68 mm figures were unsourced stand-ins and are removed. _(Measure a body and lens, or find a dimensioned mount drawing. Pass 2: the square-on bsq-ph1 photograph has no reliable scale in the mount plane (the edges of the body front cannot be located well enough to use the 92 mm body width), so it was not used for diameters.)_
+- Cocking lug and release catch positions are clock-face descriptions (about ±15° and ±25°), and their radii are unknown. The rectified SQ lens-rear photograph (bsq-ph2) puts the cocked lens studs at about 118–128° and 294–299°, which supports the 4 and 10 o'clock statement; the first pass's 104° and 286° from the halftone lens-rear view are superseded. In the open-body photograph (bsq-ph1, mirror up, shutter state not known) a body pin stands at about 91° at about 0.79 of the chrome-ring radius, with a green dot at about 71° on the inner rim; it sits inside the lens studs' red travel arcs, so it may be the body cocking lug in the released position, but this is not confirmed and nothing is drawn for it. The 20° lock rotation is the report's “about 20°”; the lens red dot in bsq-ph2 reads about 342° once the lens contacts are registered on the body contacts, which implies a lock turn of about 18°. _(Needs an SQ service drawing or a measured sample. The release catch was not identified in bsq-ph1.)_
+- Contact angles are read from the square-on bsq-ph1 photograph (about ±2°); pin circle radius and pin size are unknown, and no source says which of the six contacts carries which signal. In the photograph the pin radius steps outward clockwise within each group, so the pins may sit in straight blocks rather than on one circle. The rectified lens-rear photograph (bsq-ph2) puts the two lens groups about 62° apart against 56° on the body, inside its ±5° error. _(Needs an SQ lens or body wiring diagram, or a measured lens rear.)_
+- The eight mount screws are counted on the SQ-A; their positions, pitch circle and size are unknown and they are not drawn. The 85 mm register still rests on secondary listings. _(An SQ repair manual would give both, as the ETRSi manual does for the ETR. Pass 2: bsq-ph1 shows small screw-like recesses near the inner edge of the ring at roughly 110, 141, 161, 217, 245 and 276°, but not all eight could be found or told apart from other holes, so none is drawn; Tamron's Japanese SQ page and the SQ-A reports give no register figure.)_
 
 ### `canon-ef` — Canon EF
 
@@ -861,7 +863,7 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 |---|---|---|
 | Flange focal distance | 42 (`official`) | mm |
 | Nominal throat diameter | 48 (`official`) | mm |
-| Effective clear aperture | 48 (`secondary`) | mm |
+| Effective clear aperture | unknown (`unknown`) | mm |
 | Camera mount outer diameter | 54 (`photo_scaled`) | mm |
 | Lens mount outer diameter | 65 (`photo_scaled`) | mm |
 | Contact count | not_applicable (`not_applicable`) | count |
@@ -870,7 +872,7 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Figures (selected profile `canon-fl/base`)
 
-**Camera-side front view** — viewBox `-33 -35 66 68` · 29 elements in 4 layers · hash `97070d6a` ([standalone SVG](mounts/canon-fl-camera-front.svg))
+**Camera-side front view** — viewBox `-41 -41 82 82` · 29 elements in 4 layers · hash `44df6909` ([standalone SVG](mounts/canon-fl-camera-front.svg))
 
 **Lens-side rear view** — viewBox `-40 -42 80 82` · 32 elements in 4 layers · hash `90c85e78` ([standalone SVG](mounts/canon-fl-lens-rear.svg))
 
@@ -885,7 +887,7 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | `body-lug-1` | bayonet_lug | `canon-fl/base` | 359° | 325° | 33° | 26 | 27 |
 | `body-lug-2` | bayonet_lug | `canon-fl/base` | 122.5° | 100.5° | 144.5° | 26 | 27 |
 | `body-lug-3` | bayonet_lug | `canon-fl/base` | 237.5° | 215.5° | 259.5° | 26 | 27 |
-| `body-index-mark` | index_mark | `canon-fl/base` | 0° | unknown | unknown | unknown | unknown |
+| `body-index-mark` | index_mark | `canon-fl/base` | 0° | unknown | unknown | unknown | 33.8 |
 | `body-positioning-notch` | positioning_notch | `canon-fl/base` | 0° | 357.5° | 2.5° | 24.4 | 27 |
 
 #### Lens-side rear-view geometry
@@ -904,7 +906,8 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 | Feature | Side | Profile | Function |
 |---|---|---|---|
-| `automatic-diaphragm-lever` | both | `canon-fl/base` | automatic diaphragm stop-down: the body lever moves the lens lever at exposure |
+| `automatic-diaphragm-lever-lens` | lens | `canon-fl/base` | lens automatic-diaphragm lever: the body lever moves it at exposure to stop the lens down |
+| `automatic-diaphragm-lever-body` | body | `canon-fl/base` | body automatic-diaphragm lever: drives the lens lever at exposure |
 | `breech-lock-collar` | lens | `canon-fl/base` | clamps the lens to the body without rotating the lens barrel |
 
 #### Axial stack
@@ -916,27 +919,29 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/canon-fl.mount.ts` (35931 bytes, content hash `e8d9c946`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/canon-fl.mount.ts` (41855 bytes, content hash `34baebe2`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `fl-1` | secondary | “Canon FL lens mount,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260513020307/https://en.wikipedia.org/wiki/Canon_FL_lens_mount) | 2026-05-13 | medium |
+| `fl-1` | secondary | “Canon FL lens mount,” Wikipedia, revision 1330472194 of 2025-12-31. Accessed 2026-06-06; revision re-read 2026-12-03. | [snapshot](https://en.wikipedia.org/w/index.php?title=Canon_FL_lens_mount&oldid=1330472194) | 2026-12-03 | low |
 | `fl-o1` | official | Canon Inc., “Canon FX,” Canon Camera Museum, Film Cameras (marketed April 1964), Lens Mount specification. Accessed 2026-11-21. Second copy: Canon's Japanese-language page for the same camera. | [snapshot](https://global.canon/ja/c-museum/product/film49.html) | 2026-11-21 | high |
 | `fl-o2` | official | Canon Inc., “Canon F-1,” Canon Camera Museum, Film Cameras (marketed March 1971), Lens Mount specification. Accessed 2026-11-21. Second copy: Canon's Japanese-language page for the same camera. | [snapshot](https://global.canon/ja/c-museum/product/film78.html) | 2026-11-21 | high |
 | `fl-m1` | official | Canon Camera Co., Canon FT QL Instructions, “Uses of Lenses: Changing Lenses,” p. 30 (PDF p. 32 of the cameramanuals.org scan). Accessed 2026-11-21. Second copy: ManualsLib, page 30 of 44. | [snapshot](https://www.manualslib.com/manual/3384540/Canon-Ft-Ql.html?page=30) | 2026-11-21 | high |
 | `fl-p1` | patent | T. Shirasaki (Canon K.K.), US3906534A, “Device for mounting and dismounting an interchangeable lens,” filed 1973-08-29 (Japanese priority 1972), granted 1975-09-16. Accessed 2026-11-21. | [snapshot](https://patentimages.storage.googleapis.com/8c/87/1b/6bcdb04f3d405e/US3906534.pdf) | 2026-11-21 | medium |
 | `fl-p1f` | patent_figure | US3906534A, FIG. 2 (drawing sheet 2 of 2): rear end view of the lens with the body mounting washer in section. Undimensioned drawing, scaled for this spec. Accessed 2026-11-21. | [snapshot](https://patentimages.storage.googleapis.com/4b/ee/ec/ef91431b848a50/US3906534-drawings-page-3.png) | 2026-11-21 | low |
 | `fl-ph1` | secondary | H. W. Robeck, “Rear of Canon FL 28mm Lens and Super-Canomatic Lens R 50mm,” photograph, Wikimedia Commons, 2020-02-09, CC BY-SA 4.0. Accessed 2026-11-21. Second copy: the original file on upload.wikimedia.org. | [snapshot](https://upload.wikimedia.org/wikipedia/commons/f/f0/Rear_of_Canon_FL_28mm_Lens_and_Super-Canomatic_Lens_R_50mm.jpg) | 2026-11-21 | low |
+| `fl-ph2` | secondary | E. Lowe (Commons uploader pointnshoot), “Detailed view on middle part of body and mirror of SLR camera Canon FT-QL without lens,” photograph, Wikimedia Commons, taken 2006-10-29, CC BY 2.0. Accessed 2026-12-03. Second copy: the original file on upload.wikimedia.org. | [snapshot](https://upload.wikimedia.org/wikipedia/commons/3/36/Detailed_view_on_middle_part_of_body_and_mirror_of_SLR_camera_Canon_FT-QL_without_lens.jpg) | 2026-12-03 | low |
 
 #### Open questions
 
-- No dimensioned drawing of the FL (or common R/FL/FD) body flange or breech ring was found. Lug, claw, notch and pin angles and radii are scaled from US3906534A FIG. 2, which carries no dimensions and shows an FD-era lens; only the body flange is common with FL by Canon's own statement. The FL 28 mm photograph confirms the same wide-plus-two-narrow relief pattern on an FL ring, but only to about ±7 degrees. _(Replace with a Canon service drawing of the FX / FT QL / Pellix mount flange or an FL breech ring, or a calibrated measurement of a body and lens. Searched without result: Canon patents US3906534A, US3051067A, US3081680A and US2826118A, Canon Camera Museum FX, FT QL, FTb and F-1 pages, Canon FT QL instructions, and web searches for FL / FT / Pellix service manuals and dimensioned mount drawings.)_
+- No dimensioned drawing of the FL (or common R/FL/FD) body flange or breech ring was found. Lug, claw, notch and pin angles and radii are scaled from US3906534A FIG. 2, which carries no dimensions and shows an FD-era lens; only the body flange is common with FL by Canon's own statement. The lensless FT QL photograph [fl-ph2] reproduces lugs 2 and 3, the anticlockwise edge of lug 1 and the guide-pin notch on an FL-era body within about 2 degrees, but it is a photograph, so the values stay photo-scaled; the clockwise end of lug 1 is ambiguous on it (about 8 or 24 degrees against 33 on FIG. 2). The FL 28 mm photograph confirms the same wide-plus-two-narrow relief pattern on an FL ring, but only to about ±7 degrees. _(Replace with a Canon service drawing of the FX / FT QL / Pellix mount flange or an FL breech ring, or a calibrated measurement of a body and lens. Searched without result: Canon patents US3906534A, US3051067A, US3081680A and US2826118A, Canon Camera Museum FX, FT QL, FTb and F-1 pages, Canon FT QL instructions, and web searches for FL / FT / Pellix service manuals and dimensioned mount drawings. Pass 2 (2026-12-03): Google Patents searches for Canon Camera Co. 1959 to 1965 mount and automatic-diaphragm patents, and a Japanese search (キヤノン FDマウント FLマウント 寸法 図面 爪 角度 内径48mm), found nothing new; the later Canon FD mount patents citing US3906534A (US4322154A read in full; US4251134A, US4230403A by title) state no dimensions or angles; FT QL, FTb and Pellix service manuals exist only as paid copies (high5cameras.com and similar, not obtained). Lead not open to agents: the Japanese priority of US3906534A, utility model application 1972-103739 (JPS544981Y2), and pre-1971 Canon JP utility models for the Canonflex R and FL breech lock, all on J-PlatPat only.)_
 - The ring's lock rotation is not stated by any source. The earlier 90 degree figure was a stand-in and is withdrawn; the scaled lug and claw arcs would give full overlap after roughly 49 to 61 degrees of clockwise ring travel, which is an inference from an undimensioned drawing, not a sourced value. _(Take the ring travel from a service manual or a measured lens on a body.)_
-- The automatic diaphragm lever is placed from a single oblique photograph of one FL lens (FL 28 mm). Its travel, its direction of travel, the body-side actuating lever geometry and any lens-to-lens variation are not sourced. _(Use a Canon FL lens or FX / FT QL body service manual, or the Canon FL automatic diaphragm patent if one can be identified.)_
+- The lens automatic-diaphragm lever is placed from a single oblique photograph of one FL lens (FL 28 mm) and the body lever from a single lensless FT QL photograph, about 10 degrees apart as photographed. The travel of either lever, the direction of travel, which face of the lens lever the body lever bears on, and any lens-to-lens variation are not sourced. _(Use a Canon FL lens or FX / FT QL body service manual, or the Canon FL automatic diaphragm patent if one can be identified (pass 2 found none on Google Patents).)_
 - Lug thickness and the axial position of the claw engagement are unknown. US3906534A says the ring claws come to the rear of the body lugs, so the engagement lies on the camera side of the flange face, but gives no depth. The earlier lug-engagement plane (a stand-in drawn 1.2 mm on the lens side) is withdrawn, and no engagement plane is drawn until its depth is sourced. _(Take lug thickness and claw depth from a service drawing or a measured flange.)_
-- Values still resting on fl-1 are stand-ins that the cited page does not carry: the effective clear aperture (set equal to the 48 mm bore), the 43.3 mm film-plane diameter (the 24 x 36 mm frame diagonal), and the schematic breech-collar marker. Body mount screws are set to unknown: the earlier four-screw 54 mm circle fell on the lug edge and had no source. The body index-dot radius is also unknown. _(Source each from a service manual or measured sample, or drop the stand-ins.)_
+- Pellix variant not modelled: a Wikipedia footnote [fl-1] says the FL P 38 mm f/2.8 carries a longer index pin that fits a deeper cut-out at the top of the Pellix's lens mount, so the Pellix guide-pin notch is deeper than on other FL bodies. No source gives its depth, and the lens's longer pin is not drawn. _(Find a Pellix mount photograph or service drawing that shows the notch depth, then add a Pellix variant profile.)_
+- Values still resting on fl-1 are stand-ins that the cited page does not carry: the 43.3 mm film-plane diameter (the 24 x 36 mm frame diagonal) and the schematic breech-collar marker. The effective clear aperture, earlier a 48 mm stand-in marked secondary, is now unknown: only the 48 mm bore is sourced. Body mount screws are set to unknown: the earlier four-screw 54 mm circle fell on the lug edge and had no source, and the lensless FT QL photograph shows no identifiable screw head on the flange face at its resolution (one dark speck near 249 degrees, 25 mm, is not clearly a screw). _(Source each from a service manual or measured sample, or drop the stand-ins.)_
 
 ### `canon-rf` — Canon RF
 
@@ -1084,8 +1089,8 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | Profile ID | Type | Applies to | Adds | Removes | Changes |
 |---|---|---|---|---|---|
 | `contax-rf/base` | base | Zeiss Ikon Contax I, II, III, IIa and IIIa bodies and the Kiev copies of the pre-war mount | bore of the focusing helicoid (inner bayonet diameter); rotating helicoid ring with the distance scale; fixed outer ring with the depth-of-field scale; 34.85 mm register at the outer bayonet seat and 31.85 mm at the inner seat | electrical contacts; SLR mirror clearance | — |
-| `contax-rf/inner-bayonet` | variant | 5 cm (2 inch) lenses, which have no helicoid and focus with the body's | three unequal receiving slots in the helicoid bore; spring catch on the helicoid ring that holds the lens's red-dot projection; red-dot mounting index on the catch spring | outer bayonet lugs and hooks (present on the body but not used by these lenses) | lens turns anti-clockwise, seen from the front, to lock; about 47 deg from the red dot to the catch on the Kiev photograph, against 90 deg for the outer bayonet |
-| `contax-rf/outer-bayonet` | variant | all lenses other than 5 cm, which carry their own focusing helicoid | three fixed outward lugs on the outer ring; three inward hooks in the lens skirt; red-dot mounting index on the front plate; rear sleeve of the lens that turns the body helicoid for rangefinder coupling | inner receiving slots as a lens seat (the sleeve still engages them) | lens turns 90 deg anti-clockwise, seen from the front, to a stop; a catch on the lens then snaps in |
+| `contax-rf/inner-bayonet` | variant | 5 cm (2 inch) lenses, which have no helicoid and focus with the body's | three unequal lip segments (claws) in the helicoid bore, with entry gaps between them; spring catch on the helicoid ring that holds the lens's red-dot projection; red-dot mounting index on the catch spring; three unequal lugs on the lens's rear barrel | outer bayonet lugs and hooks (present on the body but not used by these lenses) | lens turns anti-clockwise, seen from the front, to lock; about 47 deg from the red dot to the catch on the Kiev photograph, against 90 deg for the outer bayonet |
+| `contax-rf/outer-bayonet` | variant | all lenses other than 5 cm, which carry their own focusing helicoid | three fixed outward lugs on the outer ring; three inward hooks in the lens skirt; side catch on the lens; red-dot mounting index on the front plate; rear sleeve of the lens whose three prongs turn the body helicoid for rangefinder coupling | inner bayonet as a lens seat (the sleeve prongs still engage its entry gaps) | lens turns 90 deg anti-clockwise, seen from the front, to a stop; a catch on the lens then snaps in |
 
 #### Dimensional summary
 
@@ -1102,9 +1107,9 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Figures (selected profile `contax-rf/outer-bayonet`)
 
-**Camera-side front view** — viewBox `-31 -32 62 63` · 29 elements in 4 layers · hash `383e41dc` ([standalone SVG](mounts/contax-rf-camera-front.svg))
+**Camera-side front view** — viewBox `-31 -32 62 63` · 26 elements in 3 layers · hash `cd085d77` ([standalone SVG](mounts/contax-rf-camera-front.svg))
 
-**Lens-side rear view** — viewBox `-31 -32 62 63` · 27 elements in 4 layers · hash `d5f7c966` ([standalone SVG](mounts/contax-rf-lens-rear.svg))
+**Lens-side rear view** — viewBox `-35 -32 66 63` · 33 elements in 4 layers · hash `192d2016` ([standalone SVG](mounts/contax-rf-lens-rear.svg))
 
 **Axial / register schematic** — viewBox `-41 -34 48 64` · 14 elements in 2 layers · hash `a144def5` ([standalone SVG](mounts/contax-rf-axial.svg))
 
@@ -1115,9 +1120,9 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | `body-throat` | body_throat | `contax-rf/base` | 0° | 0° | 360° | 0 | 18 |
 | `body-helicoid-ring` | mount_ring | `contax-rf/base` | 0° | 0° | 360° | 18 | 21.6 |
 | `body-mount-ring` | mount_ring | `contax-rf/base` | 0° | 0° | 360° | 21.6 | 22.9 |
-| `body-slot-1` | bayonet_receiving_slot | `contax-rf/inner-bayonet` | 324.5° | 289° | 0° | 17.2 | 18 |
-| `body-slot-2` | bayonet_receiving_slot | `contax-rf/inner-bayonet` | 84.5° | 62° | 107° | 17.2 | 18 |
-| `body-slot-3` | bayonet_receiving_slot | `contax-rf/inner-bayonet` | 207° | 182° | 232° | 17.2 | 18 |
+| `body-slot-1` | bayonet_receiving_slot | `contax-rf/inner-bayonet` | 31° | 0° | 62° | 17.2 | 18 |
+| `body-slot-2` | bayonet_receiving_slot | `contax-rf/inner-bayonet` | 144.5° | 107° | 182° | 17.2 | 18 |
+| `body-slot-3` | bayonet_receiving_slot | `contax-rf/inner-bayonet` | 260.5° | 232° | 289° | 17.2 | 18 |
 | `body-outer-lug-1` | outer_bayonet_lug | `contax-rf/outer-bayonet` | 359° | 331° | 27° | 22.9 | 24.5 |
 | `body-outer-lug-2` | outer_bayonet_lug | `contax-rf/outer-bayonet` | 126.5° | 109° | 144° | 22.9 | 24.5 |
 | `body-outer-lug-3` | outer_bayonet_lug | `contax-rf/outer-bayonet` | 234.5° | 217° | 252° | 22.9 | 24.5 |
@@ -1130,23 +1135,26 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | Feature ID | Type | Profile | Center | Start | End | Inner r | Outer r |
 |---|---|---|---|---|---|---|---|
 | `lens-throat` | lens_throat | `contax-rf/inner-bayonet` | unknown | unknown | unknown | unknown | unknown |
-| `lens-lug-1` | bayonet_lug | `contax-rf/inner-bayonet` | 324.5° | 308.5° | 340.5° | 17.2 | 18 |
-| `lens-lug-2` | bayonet_lug | `contax-rf/inner-bayonet` | 84.5° | 68.5° | 100.5° | 17.2 | 18 |
-| `lens-lug-3` | bayonet_lug | `contax-rf/inner-bayonet` | 207° | 191° | 223° | 17.2 | 18 |
+| `lens-lug-1` | bayonet_lug | `contax-rf/inner-bayonet` | 42° | 24° | 60° | 17.2 | 18 |
+| `lens-lug-2` | bayonet_lug | `contax-rf/inner-bayonet` | 161° | 143° | 179° | 17.2 | 18 |
+| `lens-lug-3` | bayonet_lug | `contax-rf/inner-bayonet` | 281° | 254° | 308.5° | 17.2 | 18 |
 | `lens-index-mark` | index_mark | `contax-rf/inner-bayonet` | 71° | unknown | unknown | unknown | 20.3 |
-| `lens-lock-notch` | lock_notch | `contax-rf/inner-bayonet` | 24.5° | unknown | unknown | 18.7 | 20.3 |
+| `lens-lock-notch` | lock_notch | `contax-rf/inner-bayonet` | 24.5° | 19° | 30.5° | 18.7 | 20.3 |
 | `lens-outer-throat` | lens_throat | `contax-rf/outer-bayonet` | unknown | unknown | unknown | unknown | unknown |
 | `lens-mount-ring` | lens_mount_ring | `contax-rf/outer-bayonet` | 0° | 0° | 360° | 22.9 | 25 |
-| `lens-outer-hook-1` | outer_bayonet_hook | `contax-rf/outer-bayonet` | 359° | 343° | 15° | 22.9 | 24.5 |
-| `lens-outer-hook-2` | outer_bayonet_hook | `contax-rf/outer-bayonet` | 126.5° | 110.5° | 142.5° | 22.9 | 24.5 |
-| `lens-outer-hook-3` | outer_bayonet_hook | `contax-rf/outer-bayonet` | 234.5° | 218.5° | 250.5° | 22.9 | 24.5 |
+| `lens-outer-hook-1` | outer_bayonet_hook | `contax-rf/outer-bayonet` | 356° | 318.5° | 34° | 22.9 | 24.5 |
+| `lens-outer-hook-2` | outer_bayonet_hook | `contax-rf/outer-bayonet` | 109° | 76.5° | 141.5° | 22.9 | 24.5 |
+| `lens-outer-hook-3` | outer_bayonet_hook | `contax-rf/outer-bayonet` | 221° | 184° | 258° | 22.9 | 24.5 |
+| `lens-outer-catch` | lens_release_button | `contax-rf/outer-bayonet` | 96° | unknown | unknown | 25.5 | 28.5 |
 | `lens-outer-index-mark` | index_mark | `contax-rf/outer-bayonet` | 69° | unknown | unknown | unknown | unknown |
 
 #### Mechanical couplings
 
 | Feature | Side | Profile | Function |
 |---|---|---|---|
-| `rangefinder-coupling-sleeve` | both | `contax-rf/outer-bayonet` | turning the lens's own focusing ring turns the body helicoid and with it the rangefinder cam; a cam inside the lens matches its focal length to the body's 5 cm movement |
+| `rangefinder-coupling-prong-1` | lens | `contax-rf/outer-bayonet` | turning the lens's own focusing ring turns the body helicoid through these prongs, and with it the rangefinder cam; a cam inside the lens matches its focal length to the body's 5 cm movement |
+| `rangefinder-coupling-prong-2` | lens | `contax-rf/outer-bayonet` | turning the lens's own focusing ring turns the body helicoid through these prongs, and with it the rangefinder cam; a cam inside the lens matches its focal length to the body's 5 cm movement |
+| `rangefinder-coupling-prong-3` | lens | `contax-rf/outer-bayonet` | turning the lens's own focusing ring turns the body helicoid through these prongs, and with it the rangefinder cam; a cam inside the lens matches its focal length to the body's 5 cm movement |
 
 #### Axial stack
 
@@ -1159,28 +1167,33 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/contax-rf.mount.ts` (48926 bytes, content hash `22ca5135`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/contax-rf.mount.ts` (62705 bytes, content hash `6158be1e`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `crf-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
+| `crf-1` | secondary | “Flange focal distance,” Wikipedia, revision of 2026-12-01. Accessed 2026-12-03. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
 | `crf-2` | secondary | Contax rangefinder mount visual references. Accessed 2026-06-06. | [snapshot](unknown) | unknown | low |
 | `crf-3` | secondary | “Байонет Contax RF,” Russian Wikipedia, revision of 2025-07-16; its dimensions cite V. Gutskin, “Kreplenie smennykh ob’ektivov,” Sovetskoe Foto, 1981, no. 4, p. 42. Accessed 2026-11-21. | [snapshot](https://ru.wikipedia.org/w/index.php?title=%D0%91%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%D1%82_Contax_RF&oldid=146423487) | 2026-11-21 | medium |
 | `crf-4` | field_photo | Runner1616, “Kiev-Contax mount.jpg,” Wikimedia Commons, 2018-12-23, CC BY-SA 4.0 (captioned “Contax pre-war rangefinder lens mount”). Accessed 2026-11-21. | [snapshot](https://upload.wikimedia.org/wikipedia/commons/c/c6/Kiev-Contax_mount.jpg) | 2026-11-21 | medium |
+| `crf-5` | field_photo | “Lens Mounts: Contax / Kiev mount,” JAPB (Just Another Photo Blog), photograph “CKinnermount.jpg,” captioned “Jupiter-8M 53 mm f/2 (Contax / Kiev mount).” Accessed 2026-12-03. | [snapshot](https://japb.net/wp-content/uploads/2022/03/CKinnermount.jpg) | 2026-12-03 | medium |
+| `crf-6` | field_photo | “Lens Mounts: Contax / Kiev mount,” JAPB (Just Another Photo Blog), photograph “CKoutermount.jpg,” captioned “Jupiter-9 85 mm f/2 (Lens' upside at 6 o'clock).” Accessed 2026-12-03. | [snapshot](https://japb.net/wp-content/uploads/2022/03/CKoutermount.jpg) | 2026-12-03 | medium |
+| `crf-7` | field_photo | “Lens Mounts: Contax / Kiev mount,” JAPB (Just Another Photo Blog), photograph “camera-end-of-mount.jpg,” captioned “Kiev 4M.” Accessed 2026-12-03. | [snapshot](https://japb.net/wp-content/uploads/2022/03/camera-end-of-mount.jpg) | 2026-12-03 | medium |
+| `crf-8` | secondary | N. D. Panfilov and A. A. Fomin (comp. and ed.), Kratkii spravochnik fotoliubitelia (Short handbook for the amateur photographer), 3rd ed., Moscow: Iskusstvo, 1985, Table II.1, p. 41; scan in the ImWerden library. Accessed 2026-12-03. | [snapshot](https://imwerden.de/pdf/kratky_spravochnik_fotolyubitelya_1985__ocr.pdf) | 2026-12-03 | medium |
 | `crf-m1` | official | Zeiss Ikon, Contax II instruction book (English), section V, “Changing the lenses,” pp. 22–24; scan in M. Butkus’s camera manual library. Accessed 2026-11-21. | [snapshot](https://www.cameramanuals.org/zeiss_ikon/zeiss_ikon_contax_ii.pdf) | 2026-11-21 | high |
 | `crf-m2` | official | Zeiss Ikon, Contax IIa instruction book (English), “Changing the lenses,” pp. 28–29, figs. 36–38; scan in M. Butkus’s camera manual library. Accessed 2026-11-21. | [snapshot](https://cameramanuals.org/zeiss_ikon/zeiss_ikon_contax_iia.pdf) | 2026-11-21 | high |
 | `crf-p1` | patent | H. Küppenbender, M. Nowicki, E. Goldberg and A. Mende, “Photographic camera with finder,” US1973213A, filed 1932-02-27 (Germany 1931-04-11), granted 1934-09-11. Accessed 2026-11-21. | [snapshot](https://patentimages.storage.googleapis.com/81/23/f8/e94f19bc0ae401/US1973213.pdf) | 2026-11-21 | medium |
 
 #### Open questions
 
-- Every angle here comes from one photograph of a Kiev body, not from a dimensioned drawing or a Zeiss Ikon body. Lug ends, slot edges, the catch and the red dots are good to about 3 deg at best. _(Replace with a Zeiss Ikon or Arsenal works drawing, a repair manual with a dimensioned mount, or a calibrated measurement of a Contax body. Searched without result: Zeiss Ikon patents (US1973213A has no front view; US2830513A is a later, different mount), Maizenberg's Soviet repair book, GOST 10332-63 (covers other mounts), Zeiss Historica Spring 2012.)_
-- Lens-side lug and hook widths are a 32 deg stand-in from the earlier label-only reference [crf-2], as are the 50 mm lens flange diameter and the lug engagement plane in the axial view. No lens-rear source was found. _(Measure or photograph square-on the rear of a 5 cm lens and of an outer-mount lens. Fig. 38 of the Contax IIa instruction book shows an outer-mount lens rear, but at an angle that cannot be scaled.)_
-- The turn that locks a 5 cm lens in the inner bayonet is not stated; the instruction books say only a slight turn. The Kiev photograph gives about 47 deg, from the red dot at 71 deg to the catch at 24.5 deg. _(Confirm on a body, or from a drawing of the helicoid ring.)_
-- The catch of an outer-mount lens is on the lens and is not drawn: neither its angle nor the body feature it catches is sourced. The pin in the front plate beside the mount, near 47 deg on the Kiev photograph, is not drawn either, because no usable source states its function. _(Find a repair manual or parts drawing for the Contax II or IIa front plate and an outer-mount lens.)_
+- Every body angle here comes from photographs of Kiev bodies, not from a dimensioned drawing or a Zeiss Ikon body. Lug ends, gap edges, the catch and the red dots are good to about 3 deg at best; a second Kiev photograph [crf-7] agrees on the outer lugs and the outer red dot within 5 deg. _(Replace with a Zeiss Ikon or Arsenal works drawing, a repair manual with a dimensioned mount, or a calibrated measurement of a Contax body. Searched without result: Zeiss Ikon patents (US1973213A has no front view; US2830513A is a later, different mount), Maizenberg's Soviet repair book, GOST 10332-63 (covers other mounts), Zeiss Historica Spring 2012. Pass 2 (2026-12-03): JAPB's Contax/Kiev page (two lens-rear and one body photograph, used here); the 1985 Kratkii spravochnik fotoliubitelia (registers only, no bayonet drawing); a Russian web search for the Sovetskoe Foto 1981 no. 4 article (Gutskin) found no scan.)_
+- Lens-side angles come from one Jupiter-8M and one Jupiter-9, both Soviet lenses, read off JAPB's hand-drawn outlines; good to about 4 to 5 deg. The inner lugs are clocked by the lock pin at the body catch, the outer hooks by the caption's statement that the lens's top is at 6 o'clock in the photograph (the sleeve prongs, read the same way, fall within 4 deg of the inner entry gaps). The 50 mm lens flange diameter and the lug engagement plane in the axial view are still the earlier stand-in [crf-2], and no lug or hook thickness is sourced. _(Confirm on a Zeiss Ikon 5 cm Sonnar or Tessar and a Zeiss outer-mount lens, square-on and calibrated. Fig. 38 of the Contax IIa instruction book shows an outer-mount lens rear, but at an angle that cannot be scaled.)_
+- The turn that locks a 5 cm lens in the inner bayonet is not stated; the instruction books say only a slight turn. The Kiev photograph gives about 47 deg, from the red dot at 71 deg to the catch at 24.5 deg; the Jupiter-8M lugs, placed with their pin at the red dot, then sit centred in the entry gaps within 4 deg, which supports it. _(Confirm on a body, or from a drawing of the helicoid ring.)_
+- The 90 deg turn of the outer bayonet (Contax II book) does not fit the measured hooks. With the hooks where the Jupiter-9 photograph puts them on a locked lens, a turn of about 68 to 73 deg brings every hook clear of the body lugs at insertion, with each body lug inside a hook opening; at 90 deg each hook would overlap the next body lug by about 15 deg. Either the book's 90 deg is a round figure, the caption's clocking is off by about 15 deg (the sleeve prongs argue against that), or Soviet lenses differ from Zeiss ones. The stored lock geometry keeps the stated 90 deg. _(Measure the turn on a Contax body with a Zeiss outer-mount lens, or find a works drawing.)_
+- The side catch of an outer-mount lens is now drawn from the Jupiter-9 photograph, but the body feature it engages is not sourced. The pin in the front plate beside the mount, near 47 deg on the Kiev photograph, is not drawn either, because no usable source states its function. _(Find a repair manual or parts drawing for the Contax II or IIa front plate and an outer-mount lens.)_
 - The nominal throat was 44 mm; it is now the 36 mm inner bayonet. The 44 mm in general mount tables matches no opening on the photograph, where the bore scales to about 36 mm and the clear opening inside the lip to about 34.4 mm. _(Confirm the bore and lip diameters against a works drawing or a measured body.)_
-- Sources disagree on the inner register. Russian Wikipedia gives 31.85 mm (3.00 mm behind the outer seat); a Japanese adapter review gives 31.75 mm. _(Confirm against a Zeiss Ikon drawing or the original Sovetskoe Foto table.)_
+- Sources disagree on the inner register. Russian Wikipedia gives 31.85 mm (3.00 mm behind the outer seat), and the 1985 Soviet handbook [crf-8] gives 31.85 ± 0.02 mm for the Kiev-4; a Japanese adapter review gives 31.75 mm. 31.85 mm is kept, but both printed figures are for Kiev bodies, not Zeiss Ikon ones. _(Confirm the Zeiss Ikon figure against a Zeiss Ikon drawing or the original Sovetskoe Foto table.)_
 
 ### `contax-yashica` — Contax / Yashica
 
@@ -1200,9 +1213,9 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 | Profile ID | Type | Applies to | Adds | Removes | Changes |
 |---|---|---|---|---|---|
-| `contax-yashica/base` | base | every Contax/Yashica manual-focus SLR body and lens, 1975 to 2005 | three-claw bayonet with three unequal flanges and gaps; body lock tab and lens claw notch; red-dot index at 12 o'clock; aperture-ring coupling to the body's F-stop connecting ring; maximum-aperture (aperture scale) pin; automatic diaphragm lever | electrical contacts | — |
+| `contax-yashica/base` | base | every Contax/Yashica manual-focus SLR body and lens, 1975 to 2005 | three-claw bayonet with three unequal flanges and gaps; the body ring fixed by four screws, with three mount springs; body lock tab on a sprung lens lock lever, and lens claw notch; red-dot index at 12 o'clock; aperture-ring coupling to the body's F-stop connecting ring; maximum-aperture (aperture scale) pin; automatic diaphragm lever | electrical contacts | — |
 | `contax-yashica/ae` | variant | AE lenses (1975 onward) and bodies without program modes (for example Contax RTS and RTS II, Yashica FR and FX-3) | — | program coupling pin | aperture-priority and manual exposure only; draws the base geometry unchanged |
-| `contax-yashica/mm` | variant | MM lenses (introduced with the Contax 159MM, mid-1980s) on program-capable bodies | program coupling pin on the lens, read by the body's Theta lever outside the bayonet | — | program exposure modes, in which the body sets the aperture; MM lenses mark the minimum aperture in green; the body stops the diaphragm lever part-way by counting encoder pulses, eight per aperture step, so the lever stroke is equal per stop |
+| `contax-yashica/mm` | variant | MM lenses (introduced with the Contax 159MM, mid-1980s) on program-capable bodies | program coupling pin on the lens, read by the body's Theta lever outside the bayonet, under a cover on the front cover | — | program exposure modes, in which the body sets the aperture; MM lenses mark the minimum aperture in green; the body stops the diaphragm lever part-way by counting encoder pulses, eight per aperture step, so the lever stroke is equal per stop |
 
 #### Dimensional summary
 
@@ -1268,13 +1281,13 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/contax-yashica.mount.ts` (42257 bytes, content hash `e5405741`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/contax-yashica.mount.ts` (47563 bytes, content hash `e0181130`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `cy-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
+| `cy-1` | secondary | “Flange focal distance,” Wikipedia, revision of 2026-12-01. Accessed 2026-12-03. Second copy: the permanent link to that revision. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
 | `cy-2` | secondary | Contax/Yashica mount visual references. Accessed 2026-06-06. | [snapshot](unknown) | unknown | low |
 | `cy-3` | secondary | “Lens mount,” Wikipedia, revision of 2026-11-13. Accessed 2026-11-21. | [snapshot](https://en.wikipedia.org/w/index.php?title=Lens_mount&oldid=1385498741) | 2026-11-21 | medium |
 | `cy-4` | secondary | “Contax/Yashica SLRs,” Wikipedia, revision of 2026-10-17, section “Lens mount”. Accessed 2026-11-21. | [snapshot](https://en.wikipedia.org/w/index.php?title=Contax/Yashica_SLRs&oldid=1380717752) | 2026-11-21 | medium |
@@ -1282,18 +1295,21 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | `cy-m2` | official | Yashica Co., Ltd., Yashica FR instruction manual, c. 1976 (scan hosted by M. Butkus). Accessed 2026-11-21. | [snapshot](https://www.cameramanuals.org/yashica_pdf/yashica_fr.pdf) | 2026-11-21 | high |
 | `cy-sm1` | service_manual | Contax 159MM Repair Manual, Kyocera, mid-1980s (scan listed on the Contax 139 Resource documents page). Accessed 2026-11-21. | [snapshot](https://drive.google.com/open?id=0B4O3Tuo7UDz3d1o1M29rLU9VZW8) | 2026-11-21 | high |
 | `cy-sm2` | service_manual | Contax RTS II Quartz Repair Manual, Yashica Co., Ltd., c. 1982 (scan listed on the Contax 139 Resource documents page). Accessed 2026-11-21. | [snapshot](https://drive.google.com/open?id=0B4O3Tuo7UDz3Vk9uNWJPaE83cHc) | 2026-11-21 | high |
+| `cy-sm3` | service_manual | Contax RTS Repair Manual with the Contax RTS Body Assembling Chart, Yashica Co., Ltd., c. 1975 (scan listed on the Contax 139 Resource documents page). Accessed 2026-12-03. | [snapshot](https://drive.google.com/file/d/13PXG6yF5QdU0vrML-MvwJc6zdNWGZhzG/view) | 2026-12-03 | high |
+| `cy-sm4` | service_manual | Contax 167MT Assembling Chart, Kyocera Corporation, c. 1986 (scan listed on the Contax 139 Resource documents page). Accessed 2026-12-03. | [snapshot](https://drive.google.com/open?id=111fvpekkwkv5RaZqPQ0b4_uuPbZQY9w4) | 2026-12-03 | high |
+| `cy-sm5` | service_manual | Contax 159MM Assembling Chart, Kyocera Corporation, mid-1980s (scan listed on the Contax 139 Resource documents page). Accessed 2026-12-03. | [snapshot](https://drive.google.com/open?id=0B4O3Tuo7UDz3Uk1wSGNXejdsWW8) | 2026-12-03 | medium |
 | `cy-ph1` | field_photo | Mliu92, “Contax-Yashica mount, body.jpg” (mounting flange of a Yashica FX-3), Wikimedia Commons, 2026-06-30. Accessed 2026-11-21. | [snapshot](https://upload.wikimedia.org/wikipedia/commons/f/f1/Contax-Yashica_mount%2C_body.jpg) | 2026-11-21 | medium |
 | `cy-ph2` | field_photo | Mliu92, “Contax-Yashica mount, lens.jpg” (mounting flange of a Yashica ML 50 mm f/2), Wikimedia Commons, 2026-06-30. Accessed 2026-11-21. | [snapshot](https://upload.wikimedia.org/wikipedia/commons/e/eb/Contax-Yashica_mount%2C_lens.jpg) | 2026-11-21 | low |
 
 #### Open questions
 
-- No dimensioned drawing of the bayonet was found. Flange edges are scaled from one FX-3 flange photo (about +/-2 deg), with the 159MM repair manual Fig. 21 drawing as an undimensioned cross-check; the lens claws are drawn behind the flanges at the width of the gaps they enter through, an upper bound, because their own spans were not measured. Searched: web and Google Patents for Yashica, Kyocera and Carl Zeiss bayonet or aperture-coupling patents (none found for the mount itself; JPS58100837A and JPS58216227A cover a multi-mode aperture ring and state no angles or dimensions), the Contax RTS, RTS II and 159MM and Yashica FR repair manuals, and the RTS and FR owner manuals. _(A factory mount drawing, a service manual with mount dimensions, or calibrated measurement of a body and lens. Searched on 2026-11-21: Google Patents for Yashica bayonet, mount and interchangeable-lens filings from 1971 to 1986 (28 results); none describes the bayonet itself.)_
+- No dimensioned drawing of the bayonet was found. Flange edges are scaled from one FX-3 flange photo (about +/-2 deg), with the 159MM repair manual Fig. 21 drawing as an undimensioned cross-check; the lens claws are drawn behind the flanges at the width of the gaps they enter through, an upper bound, because their own spans were not measured. Searched: web and Google Patents for Yashica, Kyocera and Carl Zeiss bayonet or aperture-coupling patents (none found for the mount itself; JPS58100837A and JPS58216227A cover a multi-mode aperture ring and state no angles or dimensions), the Contax RTS, RTS II and 159MM and Yashica FR repair manuals, and the RTS and FR owner manuals. _(A factory mount drawing, a service manual with mount dimensions, or calibrated measurement of a body and lens. Searched on 2026-11-21: Google Patents for Yashica bayonet, mount and interchangeable-lens filings from 1971 to 1986 (28 results); none describes the bayonet itself. Pass 2 (2026-12-03): the other Contax 139 Resource scans were skimmed for a front view or mount dimensions (RTS repair manual and assembling chart, 167MT repair manual parts A and B and assembling chart, 159MM assembling chart, 137 MA repair manual, Yashica FX-3 repair manual); they give the four mount screws, three mount springs and the lock lever as exploded perspective views only. JPH0136923B2 (Kyocera, 1981, the grant of JPS58100837A) has no mount geometry, and a web search for 1975 to 1976 Yashica bayonet patents found none. No Zeiss C/Y lens repair manual was found online.)_
 - The 159MM repair manual gives the body flange back as 45.42 +0.02/-0.03 mm from the body mount plane to the film rail plane (p. 48), against the 45.5 mm register in secondary tables. The stored value stays at the nominal 45.5 mm. _(A Zeiss or Kyocera statement of the nominal register and of how the body adjustment figure relates to it.)_
-- Coupling angles are photo-scaled and their radii are the apparent ones in a front photo (the parts sit behind the flange). The maximum-aperture pin has no radius, and no source gives the aperture follower's travel per stop or the diaphragm lever's stroke. _(A lens or body service manual with coupling dimensions, or calibrated measurement.)_
-- The MM program coupling is placed only by the Wikipedia article's 'about 5 o'clock on the body, outside the bayonet'; its radius is unknown. The 159MM repair manual names the parts without a position, and its Fig. 21 draws an unlabelled lever outside the ring at about 138 deg. The MM stop-down lever's proportional stroke is not dimensioned by any source found. _(A Contax 159MM or 167MT service drawing of the Theta lever, or an MM lens repair manual.)_
-- The lock tab is placed by the Wikipedia article's clock position (about 12:30) and its radius by the FX-3 photo. The lens release button on the body front is not modelled. _(A service manual drawing of the lock tab and the notch in the lens claw.)_
-- Mount screw positions and pitch circle are photo-scaled from the FX-3 photo (four screws; the 159MM drawing shows four in similar positions). Screw diameter is a stand-in. _(A parts list or assembly chart with the screw size and positions.)_
-- The label-only reference cy-2 still carries stand-in values no located source supports: lens mount outer diameter (56 mm), lens throat and flange radii, lug thickness and slot depth (1.8 mm), the lug engagement plane, the lens index radius and the screw diameter. _(Measurement of a C/Y lens rear and a body mount ring section, or a lens service manual.)_
+- Coupling angles are photo-scaled and their radii are the apparent ones in a front photo (the parts sit behind the flange). The maximum-aperture pin has no radius, and no source gives the aperture follower's travel per stop or the diaphragm lever's stroke. _(A lens or body service manual with coupling dimensions, or calibrated measurement. Pass 2: the RTS assembling chart shows the F Stop Connecting Ring on twelve steel balls with no travel or radius.)_
+- The MM program coupling is placed only by the Wikipedia article's 'about 5 o'clock on the body, outside the bayonet'; its radius is unknown. The 159MM repair manual names the parts without a position, and its Fig. 21 draws an unlabelled lever outside the ring at about 138 deg. The MM stop-down lever's proportional stroke is not dimensioned by any source found. _(A Contax 159MM or 167MT service drawing of the Theta lever, or an MM lens repair manual. Pass 2: the 159MM assembling chart fixes the Theta Lever Cover to the front cover piece on the right of the mount seen from the front, which agrees with both candidates; the 167MT repair manual's mechanism and disassembly sections were skimmed without finding a Theta lever figure.)_
+- The lock tab is placed by the Wikipedia article's clock position (about 12:30) and its radius by the FX-3 photo. The lens release button on the body front is not modelled. _(A service manual drawing of the lock tab and the notch in the lens claw. Pass 2: the RTS assembling chart draws the Lens Lock Lever at the top of the mount base and the 167MT chart lists a Lock Lever and a Mount Stopper, all as exploded perspective views without angles.)_
+- Mount screw positions and pitch circle are photo-scaled from the FX-3 photo; the count of four is now from the RTS and 167MT parts lists, and the 159MM drawing shows four in similar positions. Screw diameter is a stand-in: the parts lists give part numbers but no sizes. _(A parts list or assembly chart with the screw size and positions.)_
+- The label-only reference cy-2 still carries stand-in values no located source supports: lens mount outer diameter (56 mm), lens throat and flange radii, lug thickness and slot depth (1.8 mm), the lug engagement plane, the lens index radius and the screw diameter. _(Measurement of a C/Y lens rear and a body mount ring section, or a lens service manual. Pass 2: no Zeiss or Yashica lens repair manual was found; the Yashica ML 50 mm f/2 rear photo [cy-ph2] has no scale reference on the lens, so it was not used to scale these sizes.)_
 
 ### `exakta` — Exakta
 
@@ -1407,28 +1423,29 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/exakta.mount.ts` (66425 bytes, content hash `ded05499`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/exakta.mount.ts` (71030 bytes, content hash `014fdb82`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `exa-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
+| `exa-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
 | `exa-2` | secondary | “Lens Mounts: Exakta,” JAPB (japb.net). Accessed 2026-06-06; photos re-read 2026-11-21. | [snapshot](https://japb.net/theory/lens-mounts/exakta/) | 2026-06-06 | medium |
 | `exa-p1` | patent | K. Nuechterlein, “Lens mount,” US2136149A, assigned to Ihagee Kamerawerk Steenbergen & Co., filed 1937-06-04, granted 1938-11-08. | [snapshot](https://patentimages.storage.googleapis.com/db/83/3f/b6a3c99dd0fd5b/US2136149.pdf) | 2026-11-21 | high |
 | `exa-p1f` | patent_figure | US2136149A, Figs. 1, 3 and 5 (drawing sheet). Undimensioned drawings, scaled for this spec. Accessed 2026-11-21. | [snapshot](https://patentimages.storage.googleapis.com/db/83/3f/b6a3c99dd0fd5b/US2136149.pdf) | 2026-11-21 | low |
 | `exa-m1` | official | Ihagee Kamerawerk, “EXAKTA VX 1000” instruction manual, scan in M. Butkus's camera manual library. | [snapshot](https://www.butkus.org/chinon/exakta/exakta_vx1000/exakta_vx1000.pdf) | 2026-11-21 | high |
 | `exa-m2` | official | “EXAKTA RTL 1000 with Internal Metering” brochure, scan in M. Butkus's camera manual library. | [snapshot](https://www.cameramanuals.org/exakta/exakta_rtl1000-02.pdf) | 2026-11-21 | medium |
 | `exa-4` | secondary | S. H. Westin, “Camera Mounts Sorted by Register,” data from W.-J. Markerink, last modified 2016-02-11. | [snapshot](https://www.graphics.cornell.edu/~westin/misc/mounts-alphabetical.html) | 2026-11-21 | low |
+| `exa-ph1` | secondary | Plenuska (Wikimedia Commons user), “Die Explosivdarstellung einer Spiegelreflexkamera EXAKTA Varex IIa 01,” photograph of the Exakta Varex IIa exploded-view display (Foto-Service B. Tröster, 2012) at the Technische Sammlungen Dresden, taken 2016-03-05, CC BY-SA 4.0. Accessed 2026-12-03. Second copy: the 3840 px rendition on upload.wikimedia.org. | [snapshot](https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Die_Explosivdarstellung_einer_Spiegelreflexkamera_EXAKTA_Varex_IIa_01.jpg/3840px-Die_Explosivdarstellung_einer_Spiegelreflexkamera_EXAKTA_Varex_IIa_01.jpg) | 2026-12-03 | low |
 
 #### Open questions
 
-- No dimensioned drawing of the bayonet was found. US2136149A states no angle, dimension or lug count, so every lug, slot, flange, latch and index angle is scaled from JAPB photos (about +/-5 deg) and rounded to 5 deg on a 120 deg pitch. The 38 mm bore and the 60 deg lock rotation (slot centre to flange centre; the lens pin reads 60 to 70 deg from the red dot to the hook) are derived from those readings, not stated anywhere read. The lens is drawn as mounted, with its lugs behind the body flanges and its pin in the latch hook; only the lens red dot is drawn at the body dot's angle, where the two line up for insertion. _(Find an Ihagee or Pentacon workshop drawing or repair manual (Upton's Exakta repair book and the Pentacon Exa repair manual were named in forums but not obtainable), or measure a body and lens.)_
+- No dimensioned drawing of the bayonet was found. US2136149A states no angle, dimension or lug count, so every lug, slot, flange, latch and index angle is scaled from JAPB photos (about +/-5 deg) and rounded to 5 deg on a 120 deg pitch. The 38 mm bore and the 60 deg lock rotation (slot centre to flange centre; the lens pin reads 60 to 70 deg from the red dot to the hook) are derived from those readings, not stated anywhere read. The lens is drawn as mounted, with its lugs behind the body flanges and its pin in the latch hook; only the lens red dot is drawn at the body dot's angle, where the two line up for insertion. _(Find an Ihagee or Pentacon workshop drawing or repair manual (Upton's Exakta repair book and the Pentacon Exa repair manual were named in forums but not obtainable), or measure a body and lens. Pass 2 (2026-12-03), without result: German web search (Exakta Bajonett Maße Zeichnung Reparaturanleitung Varex), which returned museum-digital catalogue records and instruction manuals only; Google Patents searches for Ihagee bayonet patents and for VEB Pentacon Bajonett / Springblende / Innenauslösung patents (nothing beyond US2136149A; DE975518C is a Compur shutter-bayonet patent); de.wikipedia “Exakta-Bajonett” and exaktapages.com (no dimensions). The detached Varex IIa flange photo [exa-ph1] shows the second and third inward flanges only in part, about 87 to 118 and 212 to 233 deg, whose centres lie within about 3 deg of the stored 105 and 225 deg; it cannot check the 40 deg span or the top flange, so the values are unchanged.)_
 - Lug and flange thickness (1.8 mm) and the axial position of the lug engagement plane are unsourced stand-ins from the first draft. US2136149A Figs. 2 and 4 show the body flanges inset toward the film side of the ring, with no dimension. _(Measure a lens bayonet tube and body ring, or find a sectioned service drawing.)_
-- Outer bayonet: lug positions come from the hooks on one Telemegor rear photo, lug spans from a low-resolution outline, and the 46 mm lug circle from photo scaling supported only by an undefined “46” in the Westin/Markerink table. Introduction year conflicts between sources (1951 per JAPB; 1953 per Wrotniak, not cited). _(No Ihagee outer-bayonet patent was found by search; needs an Espacenet/DEPATISnet assignee search or a measured body.)_
-- Mount screws, fixing-flange diameters, release-lever pivot and knob, and the front shutter release are photo-scaled from one Varex VX body. Topcon RE bodies clock their four screws differently (about 55/125/235/305 deg on about 53 mm) and screws are not profile-scoped, so only the Ihagee pattern is drawn. The Kine profile is scaled from undimensioned patent figures. _(Measure sample bodies of each generation.)_
-- Topcon RE: no Tokyo Kogaku patent showing the production mount was found (US3163097A describes a coaxial resistor ring coupled to the lens preset ring, not the RE Super's lever and feeler slots), so the skirt, stop-down lever and aperture feeler are photo-scaled. The earlier Topcon R / Auto-Topcor pod placement is not modeled. _(Find the RE Super repair manual or a Tokyo Kogaku mount patent (J-PlatPat assignee search).)_
-- Exakta RTL 1000: the body-side internal release plunger and the RTL body's flange and outer-bayonet geometry were not seen; only the lens-side pin and cut-out are placed. Mamiya Prismat bodies are declared as a profile with no drawn geometry because no photo or drawing of their body pin was found. _(Find Pentacon RTL 1000 service documents and a Mamiya Prismat mount photo or patent.)_
+- Outer bayonet: lug positions come from the hooks on one Telemegor rear photo, lug spans from a low-resolution outline, and the 46 mm lug circle from photo scaling supported only by an undefined “46” in the Westin/Markerink table. Introduction year conflicts between sources (1951 per JAPB; 1953 per Wrotniak, not cited). _(No Ihagee outer-bayonet patent was found by search; needs an Espacenet/DEPATISnet assignee search or a measured body. Pass 2 (2026-12-03): a Google Patents search (Ihagee, bayonet, lens mount, outer bayonet) again returned only US2136149A; German applications by Ihagee Kamerawerk (Dresden) or Ihagee West of about 1950 to 1953 are not indexed with text there and need DEPATISnet.)_
+- Mount screws, fixing-flange diameters, release-lever pivot and knob, and the front shutter release are photo-scaled from one Varex VX body. Topcon RE bodies clock their four screws differently (about 55/125/235/305 deg on about 53 mm) and screws are not profile-scoped, so only the Ihagee pattern is drawn. The Kine profile is scaled from undimensioned patent figures. A detached Varex IIa flange [exa-ph1] reads the screws at about 52/131/229/310 deg on 0.90 of the flange radius (the stored 50 mm circle on a 56 mm flange is 0.89), the pivot boss at 85 to 90 deg and the index dot at 0.92 of the flange radius (27 mm stored is 0.96); the stored angles were not changed. On that photo the inward flange tips sit at about 0.65 and the front bore edge at 0.69 to 0.72 of the flange radius, which against JAPB's 33.8 mm throat would make the fixing flange about 52 to 55 mm across rather than 56 mm; the flange tips are seen through the bore at an angle, so this is a lead, not a correction. _(Measure sample bodies of each generation.)_
+- Topcon RE: no Tokyo Kogaku patent showing the production mount was found (US3163097A describes a coaxial resistor ring coupled to the lens preset ring, not the RE Super's lever and feeler slots), so the skirt, stop-down lever and aperture feeler are photo-scaled. The earlier Topcon R / Auto-Topcor pod placement is not modeled. _(Find the RE Super repair manual or a Tokyo Kogaku mount patent (J-PlatPat assignee search). Pass 2 (2026-12-03): the Topcon Club site (topconclub.com), tried for Topcon service documents, no longer resolves; no other Topcon search was made.)_
+- Exakta RTL 1000: the body-side internal release plunger and the RTL body's flange and outer-bayonet geometry were not seen; only the lens-side pin and cut-out are placed. Mamiya Prismat bodies are declared as a profile with no drawn geometry because no photo or drawing of their body pin was found. _(Find Pentacon RTL 1000 service documents and a Mamiya Prismat mount photo or patent. Pass 2 (2026-12-03): Camera-wiki's Mamiya Prismat page says firing the shutter makes a pin emerge from the body to trip a release on a lens outrigger, but gives no position and shows no bare mount; the Wikimedia Commons categories Mamiya SLR cameras and Exakta RTL 1000 list no file named or described as a lensless body (the files were not opened); a Google Patents search for VEB Pentacon internal-release patents found none. DD patents of 1968 to 1970 for the RTL 1000 release would need a DEPATISnet search.)_
 
 ### `fixed-lens-camera` — Fixed-lens Camera
 
@@ -1970,7 +1987,7 @@ None — fully electronic.
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/hasselblad-h.mount.ts` (47970 bytes, content hash `b104ee47`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/hasselblad-h.mount.ts` (49000 bytes, content hash `7833b8de`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
@@ -1984,9 +2001,9 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Open questions
 
-- Bayonet lug count, centre angles and spans, the ring outer diameters and the mount screws are stand-ins. No dimensioned H-mount drawing was found: searches for Victor Hasselblad AB and Fuji Photo Optical mount patents from 2000 to 2003 found only US 7,500,796 (accessory status detection, no mount geometry), no H service manual was located, and the H2 and H6D manuals print no mount dimensions. _(Needs Hasselblad or Fujifilm service data, a dimensioned third-party H-mount drawing, or a calibrated measurement of a body and lens. Searched again on 2026-11-21: Google Patents for Hasselblad lens-mount and bayonet filings from 1995 to 2020 (18 results); the only H-system hit is the US 7,500,796 family.)_
+- Bayonet lug count, centre angles and spans, the ring outer diameters and the mount screws are stand-ins. No dimensioned H-mount drawing was found: searches for Victor Hasselblad AB and Fuji Photo Optical mount patents from 2000 to 2003 found only US 7,500,796 (accessory status detection, no mount geometry), no H service manual was located, and the H2 and H6D manuals print no mount dimensions. _(Needs Hasselblad or Fujifilm service data, a dimensioned third-party H-mount drawing, or a calibrated measurement of a body and lens. Searched again on 2026-11-21: Google Patents for Hasselblad lens-mount and bayonet filings from 1995 to 2020 (18 results); the only H-system hit is the US 7,500,796 family. Searched again on 2026-12-03: design patents of Victor Hasselblad AB (only the D443,632 adaptor frame of 2001 and the D400,226 viewfinder of 1998 surfaced; no H1 / H2 camera or HC lens design was found), Japanese publications of 富士写真光機 on interchangeable-lens mounts, contacts and bayonets around 2003 and Fujifilm mount-adapter patents for the H Mount Adapter G (no hit), and the H6D guide accessory photographs on pp. 177 and 178 (extension tubes, converters, Macro Converter H, CF Lens Adapter), which are about 400 px wide and too oblique to read claw ends. Japanese design registrations (意匠) for the GX645AF / H1 body and the Fujinon HC lenses, which would show front and rear elevations, were not searched.)_
 - Contact row, pin and index positions are photo-scaled from oblique maker figures (about +/-8 degrees; contact radius 25.5 to 29 mm and pin radius 26.5 to 33 mm, depending on which ring edge the 67.5 mm chart diameter refers to). Contact pad size and pinout are not sourced, and the pin's lock function is inferred from its place beside the lens release control. _(Replace with dimensioned positions from service data or a measured sample.)_
-- Contact count: three maker figures of body-side H mounts show nine pins (H2 manual p. 6 body drawing, Macro Converter H photograph, Fujifilm adapter drawing), but the H2 manual's lens-rear drawing on the same page shows ten pads. _(Count the pads on a straight-on photograph of an HC lens rear, or use a service pinout.)_
+- Contact count: three maker figures of body-side H mounts show nine pins (H2 manual p. 6 body drawing, Macro Converter H photograph, Fujifilm adapter drawing), but the H2 manual's lens-rear drawing on the same page shows ten pads. _(Count the pads on a straight-on photograph of an HC lens rear, or use a service pinout. Rechecked 2026-12-03: the H2 manual p. 6 lens drawing is a vector perspective too oblique to settle the count; no Wikimedia Commons photograph of an HC lens rear was found; a used-equipment product page with rear photographs (Kamerastore, HC 80 mm) refused the request (HTTP 429) and was not retried.)_
 - Lock rotation is the H2 manual's wording, approximately one quarter turn; the exact detent angle is not sourced. The H6D guide gives the direction only. _(Upgrade from a service drawing or a measured rotation between the index marks.)_
 
 ### `hasselblad-v` — Hasselblad V
@@ -2087,13 +2104,13 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/hasselblad-v.mount.ts` (53938 bytes, content hash `4ad96e0b`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/hasselblad-v.mount.ts` (54925 bytes, content hash `4a16f602`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `hv-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
+| `hv-1` | secondary | “Flange focal distance,” Wikipedia, revision 1389053397 (2026-12-01). Accessed 2026-12-03. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
 | `hv-2` | secondary | Film and Digital Times / IB/E Optics mount chart. Accessed 2026-06-06. | [snapshot](https://www.fdtimes.com/wp-content/uploads/2017/05/81-82-FDTimes-IBE-Optics-Update.pdf) | 2026-06-06 | medium |
 | `hv-3` | service_manual | Victor Hasselblad AB, Service Manual, Camera body 503CW (with 501C, 503CXi, 503CX, 500C/M and 501CM sections), October 1996, revised to January 2001: p. 4:6 (PDF p. 18); p. 5:1 Fig. 29 (PDF p. 19); pp. 5:2 and 5:3 (PDF pp. 20 and 21); p. 6:1 Figs. 55 and 56 (PDF p. 32); section 11 exploded view and parts list (PDF pp. 44 and 45). Accessed 2026-11-21. | [snapshot](https://www.scribd.com/document/496560651/Hasselblad-500-503-Sm-En) | 2026-11-21 | medium |
 | `hv-4` | official | Victor Hasselblad AB, Hasselblad 503cx / 500C/M Instruction Manual: p. 6 (drive shaft and lens drive coupling illustration), p. 7 (attaching and removing the lens), p. 32 (Camera Body Dimensions). Accessed 2026-11-21. | [snapshot](https://www.cameramanuals.org/hasselblad/hasselblad_503cx.pdf) | 2026-11-21 | medium |
@@ -2110,10 +2127,10 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 - The flange edges, the ring radii, index dot and release button are scaled from a small dimensioned drawing in the owner manual (about 0.5 deg and 0.3 mm per pixel; the four stated dimensions on that page give scales that differ by up to 1.5 percent). The flange centres read 47, 136, 226 and 314.5 deg, which may be a nominal 45, 135, 225 and 315. Flange thickness is not given anywhere. _(Replace with a dimensioned Hasselblad front-plate drawing (front bayonet plate 40403) or a measured body.)_
 - The lens lugs are scaled from one undimensioned patent figure (US4954092 FIG. 5: four lugs of 48 to 50 deg with openings of 38 to 44 deg), which agrees with the one opening visible in the owner-manual lens drawing (503cx manual p. 6, 149 to 185 deg). Both drawings show the mounted lens, and both put each lug only 27 to 31 deg clockwise of a lug centred in a body gap, so they imply a turn of about 30 deg, not the 72 deg (1/5 of a revolution) the 500C manual states. A 72 deg turn would carry each lug past its flange. The lock rotation is left at the maker's stated figure; the reason for the single starting point is also unresolved, because the patent draws four near-equal lugs. _(Measure a V lens rear or find a Carl Zeiss C / CF lens service drawing of the bayonet plate (the CB / CFE / CFi lens service manual was not reachable).)_
-- The point where lens catch lever 103440 engages the lens is not shown in the sources used, so no lock pin or lock notch is drawn; only the release button and the stop pin are placed. The stop pin is identified from the exploded-view leader, not from text. _(Read the lens catch position from a front-plate drawing or a photo taken square to the mount with the lens removed.)_
+- The point where lens catch lever 103440 engages the lens is not shown in the sources used, so no lock pin or lock notch is drawn; only the release button and the stop pin are placed. The stop pin is identified from the exploded-view leader, not from text. _(Read the lens catch position from a front-plate drawing or a photo taken square to the mount with the lens removed. Rechecked 2026-12-03 in the 503CW service manual [hv-3]: Fig. 55 (p. 6:1) and the section 11 exploded view draw lens catch 103440, cover plate 105107 and spring 816858 on the back of the front plate, but in oblique perspective with no front view, so the engagement angle cannot be read. Section 6:2 (Fig. 57) also states that locating pin 812202 sits in a 1.15 mm hole and stands 1.40 mm proud of the front bayonet plate; the pin drawn at 152.7 deg in Fig. 29 is about 1.1 mm across, which fits that hole as well as stop pin 836107, so which part it is stays open and no protrusion is assigned to it.)_
 - Drive key and stop pin radii rest on service manual Fig. 29 scaled to the 69 mm throat; the owner-manual front view scales the key to 27.4 mm instead of 26.4 mm. The four upper flange screws are not placed. The lens-side radii are scaled through that same key radius. _(Upgrade from a dimensioned front gear / front plate drawing or a measured body and lens.)_
-- Data-bus variant: the count of four is stated by Hasselblad, but the contact angles and pitch radius come from one perspective figure and are good to about 15 deg; contact size, protrusion and signal assignment are unknown, and no body-side view of the contacts was found. _(Read the contact positions from the 203FE / 205 service manual front-plate pages or a measured FE lens and 200-series body.)_
-- The 74.9 mm register is still a secondary value. The factory gauges give 71.40 mm from the front bayonet to the body rear plate; the film magazine manual's 3.55 mm picture-frame distance would make 74.95 mm, but that manual has no second copy to cite. _(Cite a Hasselblad or Carl Zeiss statement of the flange focal distance.)_
+- Data-bus variant: the count of four is stated by Hasselblad, but the contact angles and pitch radius come from one perspective figure and are good to about 15 deg; contact size, protrusion and signal assignment are unknown, and no body-side view of the contacts was found. _(Read the contact positions from the 203FE / 205 service manual front-plate pages or a measured FE lens and 200-series body. No 200-series service manual was located in this pass (2026-12-03).)_
+- The 74.9 mm register is still a secondary value. The factory gauges give 71.40 mm from the front bayonet to the body rear plate; the film magazine manual's 3.55 mm picture-frame distance would make 74.95 mm, but that manual has no second copy to cite. _(Cite a Hasselblad or Carl Zeiss statement of the flange focal distance. Searched 2026-12-03: the current Wikipedia revision (74.90 mm) and, in search results, Ken Rockwell's and lens-db's Zeiss C / CF lens pages give 74.9 mm without citing a maker document; the ZEISS historical-products download page lists no Hasselblad V lens data sheets.)_
 
 ### `hasselblad-xcd` — Hasselblad XCD
 
@@ -2133,7 +2150,7 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 | Profile ID | Type | Applies to | Adds | Removes | Changes |
 |---|---|---|---|---|---|
-| `hasselblad-xcd/base` | base | Hasselblad XCD lenses and X-system bodies (X1D, X1D II, X2D, 907X) | short-register mirrorless medium-format bayonet; nine-pin electrical contact row at the bottom of the throat | SLR mirror box spacing | single base interface: the maker lists XCD lenses for all X-system and 907X cameras, and no source shows a change in drawn geometry between bodies; contact row, lock pin, index and ring screws are scaled from the X1D User Guide renders; lugs and ring diameters remain stand-ins |
+| `hasselblad-xcd/base` | base | Hasselblad XCD lenses and X-system bodies (X1D, X1D II, X2D, 907X) | short-register mirrorless medium-format bayonet with three body claws; nine-contact row at the bottom of the throat | SLR mirror box spacing | single base interface: the maker lists XCD lenses for all X-system and 907X cameras, and no source shows a change in drawn geometry between bodies; body claws, ring, ring screws, lock pin and contact row are scaled from the US D829,800 front elevation and cross-checked on the X1D User Guide render; the lens lug arcs and the lens flange are not sourced |
 
 #### Dimensional summary
 
@@ -2142,66 +2159,66 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | Flange focal distance | 18.14 (`secondary`) | mm |
 | Nominal throat diameter | 61 (`secondary`) | mm |
 | Effective clear aperture | 61 (`secondary`) | mm |
-| Camera mount outer diameter | 76 (`photo_scaled`) | mm |
-| Lens mount outer diameter | 74 (`photo_scaled`) | mm |
+| Camera mount outer diameter | 76.2 (`photo_scaled`) | mm |
+| Lens mount outer diameter | unknown (`unknown`) | mm |
 | Contact count | 9 (`secondary`) | count |
-| Lock rotation | 60 (`photo_scaled`) | deg |
+| Lock rotation | unknown (`unknown`) | deg |
 | Lock direction | clockwise (`official`) | — |
 
 #### Figures (selected profile `hasselblad-xcd/base`)
 
-**Camera-side front view** — viewBox `-47 -49 94 96` · 54 elements in 4 layers · hash `605f5b62` ([standalone SVG](mounts/hasselblad-xcd-camera-front.svg))
+**Camera-side front view** — viewBox `-47 -49 94 96` · 54 elements in 4 layers · hash `47b24c23` ([standalone SVG](mounts/hasselblad-xcd-camera-front.svg))
 
-**Lens-side rear view** — viewBox `-46 -47 92 93` · 48 elements in 4 layers · hash `bca41f5d` ([standalone SVG](mounts/hasselblad-xcd-lens-rear.svg))
+**Lens-side rear view** — viewBox `-46 -49 92 95` · 48 elements in 4 layers · hash `40700551` ([standalone SVG](mounts/hasselblad-xcd-lens-rear.svg))
 
-**Axial / register schematic** — viewBox `-27 -50 37 96` · 14 elements in 2 layers · hash `dd45cbff` ([standalone SVG](mounts/hasselblad-xcd-axial.svg))
+**Axial / register schematic** — viewBox `-27 -51 36 98` · 14 elements in 2 layers · hash `dbba74d5` ([standalone SVG](mounts/hasselblad-xcd-axial.svg))
 
 #### Camera-side front-view geometry
 
 | Feature ID | Type | Profile | Center | Start | End | Inner r | Outer r |
 |---|---|---|---|---|---|---|---|
 | `body-throat` | body_throat | `hasselblad-xcd/base` | 0° | 0° | 360° | 0 | 30.5 |
-| `body-mount-ring` | mount_ring | `hasselblad-xcd/base` | 0° | 0° | 360° | 30.5 | 38 |
-| `body-slot-1` | bayonet_receiving_slot | `hasselblad-xcd/base` | 20° | 3° | 37° | 30.5 | 33 |
-| `body-slot-2` | bayonet_receiving_slot | `hasselblad-xcd/base` | 140° | 123° | 157° | 30.5 | 33 |
-| `body-slot-3` | bayonet_receiving_slot | `hasselblad-xcd/base` | 260° | 243° | 277° | 30.5 | 33 |
-| `body-index-mark` | index_mark | `hasselblad-xcd/base` | 0° | unknown | unknown | unknown | 38.5 |
-| `body-lock-pin` | lock_pin | `hasselblad-xcd/base` | 133° | unknown | unknown | unknown | 33.5 |
+| `body-mount-ring` | mount_ring | `hasselblad-xcd/base` | 0° | 0° | 360° | 32.1 | 38.1 |
+| `body-slot-1` | bayonet_receiving_slot | `hasselblad-xcd/base` | 51.25° | 28° | 74.5° | 30.5 | 32.1 |
+| `body-slot-2` | bayonet_receiving_slot | `hasselblad-xcd/base` | 167.25° | 127° | 207.5° | 30.5 | 32.1 |
+| `body-slot-3` | bayonet_receiving_slot | `hasselblad-xcd/base` | 297.25° | 268° | 326.5° | 30.5 | 32.1 |
+| `body-index-mark` | index_mark | `hasselblad-xcd/base` | 0° | unknown | unknown | unknown | 38.6 |
+| `body-lock-pin` | lock_pin | `hasselblad-xcd/base` | 132.5° | unknown | unknown | unknown | 34.6 |
 
 #### Lens-side rear-view geometry
 
 | Feature ID | Type | Profile | Center | Start | End | Inner r | Outer r |
 |---|---|---|---|---|---|---|---|
-| `lens-throat` | lens_throat | `hasselblad-xcd/base` | 0° | 0° | 360° | 0 | 29.5 |
-| `lens-mount-ring` | lens_mount_ring | `hasselblad-xcd/base` | 0° | 0° | 360° | 29.5 | 37 |
-| `lens-lug-1` | bayonet_lug | `hasselblad-xcd/base` | 20° | 3° | 37° | 30.5 | 33 |
-| `lens-lug-2` | bayonet_lug | `hasselblad-xcd/base` | 140° | 123° | 157° | 30.5 | 33 |
-| `lens-lug-3` | bayonet_lug | `hasselblad-xcd/base` | 260° | 243° | 277° | 30.5 | 33 |
-| `lens-index-mark` | index_mark | `hasselblad-xcd/base` | 0° | unknown | unknown | unknown | 37.5 |
-| `lens-lock-notch` | lock_notch | `hasselblad-xcd/base` | 133° | unknown | unknown | unknown | 33.5 |
+| `lens-throat` | lens_throat | `hasselblad-xcd/base` | 0° | 0° | 360° | 0 | unknown |
+| `lens-mount-ring` | lens_mount_ring | `hasselblad-xcd/base` | 0° | 0° | 360° | unknown | unknown |
+| `lens-lug-1` | bayonet_lug | `hasselblad-xcd/base` | 51.25° | 28° | 74.5° | 30.5 | 32.1 |
+| `lens-lug-2` | bayonet_lug | `hasselblad-xcd/base` | 167.25° | 141° | 193.5° | 30.5 | 32.1 |
+| `lens-lug-3` | bayonet_lug | `hasselblad-xcd/base` | 297.25° | 268° | 326.5° | 30.5 | 32.1 |
+| `lens-index-mark` | index_mark | `hasselblad-xcd/base` | 0° | unknown | unknown | unknown | unknown |
+| `lens-lock-notch` | lock_notch | `hasselblad-xcd/base` | 132.5° | unknown | unknown | unknown | 34.6 |
 
 #### Electrical contacts
 
 | Side | No. | Profile | Center angle | Radius | Function |
 |---|---|---|---|---|---|
-| body | 1 | `hasselblad-xcd/base` | 162° | 26 |  |
-| body | 2 | `hasselblad-xcd/base` | 166.5° | 26 |  |
-| body | 3 | `hasselblad-xcd/base` | 171° | 26 |  |
-| body | 4 | `hasselblad-xcd/base` | 175.5° | 26 |  |
-| body | 5 | `hasselblad-xcd/base` | 180° | 26 |  |
-| body | 6 | `hasselblad-xcd/base` | 184.5° | 26 |  |
-| body | 7 | `hasselblad-xcd/base` | 189° | 26 |  |
-| body | 8 | `hasselblad-xcd/base` | 193.5° | 26 |  |
-| body | 9 | `hasselblad-xcd/base` | 198° | 26 |  |
-| lens | 1 | `hasselblad-xcd/base` | 162° | 26 |  |
-| lens | 2 | `hasselblad-xcd/base` | 166.5° | 26 |  |
-| lens | 3 | `hasselblad-xcd/base` | 171° | 26 |  |
-| lens | 4 | `hasselblad-xcd/base` | 175.5° | 26 |  |
-| lens | 5 | `hasselblad-xcd/base` | 180° | 26 |  |
-| lens | 6 | `hasselblad-xcd/base` | 184.5° | 26 |  |
-| lens | 7 | `hasselblad-xcd/base` | 189° | 26 |  |
-| lens | 8 | `hasselblad-xcd/base` | 193.5° | 26 |  |
-| lens | 9 | `hasselblad-xcd/base` | 198° | 26 |  |
+| body | 1 | `hasselblad-xcd/base` | 160.8° | 27.1 |  |
+| body | 2 | `hasselblad-xcd/base` | 165.6° | 27.1 |  |
+| body | 3 | `hasselblad-xcd/base` | 170.4° | 27.1 |  |
+| body | 4 | `hasselblad-xcd/base` | 175.2° | 27.1 |  |
+| body | 5 | `hasselblad-xcd/base` | 180° | 27.1 |  |
+| body | 6 | `hasselblad-xcd/base` | 184.8° | 27.1 |  |
+| body | 7 | `hasselblad-xcd/base` | 189.6° | 27.1 |  |
+| body | 8 | `hasselblad-xcd/base` | 194.4° | 27.1 |  |
+| body | 9 | `hasselblad-xcd/base` | 199.2° | 27.1 |  |
+| lens | 1 | `hasselblad-xcd/base` | 160.8° | 27.1 |  |
+| lens | 2 | `hasselblad-xcd/base` | 165.6° | 27.1 |  |
+| lens | 3 | `hasselblad-xcd/base` | 170.4° | 27.1 |  |
+| lens | 4 | `hasselblad-xcd/base` | 175.2° | 27.1 |  |
+| lens | 5 | `hasselblad-xcd/base` | 180° | 27.1 |  |
+| lens | 6 | `hasselblad-xcd/base` | 184.8° | 27.1 |  |
+| lens | 7 | `hasselblad-xcd/base` | 189.6° | 27.1 |  |
+| lens | 8 | `hasselblad-xcd/base` | 194.4° | 27.1 |  |
+| lens | 9 | `hasselblad-xcd/base` | 199.2° | 27.1 |  |
 
 #### Mechanical couplings
 
@@ -2211,30 +2228,32 @@ None — fully electronic.
 
 | Plane | z (mm) | Diameter (mm) |
 |---|---|---|
-| `flange_datum` | 0 | 76 |
-| `bayonet_lug_engagement` | 1.2 | 69 |
-| `electrical_contact_plane` | 0.5 | 52 |
+| `flange_datum` | 0 | 76.2 |
+| `bayonet_lug_engagement` | unknown | 64.2 |
+| `electrical_contact_plane` | unknown | 54.2 |
 | `sensor_film_plane` | -18.14 | 54.78 |
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/hasselblad-xcd.mount.ts` (45975 bytes, content hash `39021a35`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/hasselblad-xcd.mount.ts` (50773 bytes, content hash `95c94be6`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `xcd-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
-| `xcd-2` | secondary | Hasselblad XCD mount visual references. Accessed 2026-06-06. | [snapshot](unknown) | unknown | low |
-| `xcd-3` | official | Victor Hasselblad AB, X1D User Guide, version 1.8, 2017-12-19, pp. 51–52 (Remove and Attach a Lens) and p. 140 (Clean the Sensor Filter). The archive copy is an earlier 124-page edition with the same sections on pp. 51 and 123. Accessed 2026-11-21. | [snapshot](https://www.manualslib.com/manual/1232924/Hasselblad-X1d.html) | 2026-11-21 | medium |
+| `xcd-1` | secondary | “Flange focal distance,” Wikipedia, revision 1389053397 (2026-12-01). Accessed 2026-12-03. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
+| `xcd-3` | official | Victor Hasselblad AB, X1D User Guide, version 1.8, 2017-12-19, p. 10 (sensor dimensions), pp. 51–52 (Remove and Attach a Lens) and p. 140 (Clean the Sensor Filter). The archive copy is an earlier 124-page edition with the same sections on pp. 51 and 123. Accessed 2026-12-03. | [snapshot](https://www.manualslib.com/manual/1232924/Hasselblad-X1d.html) | 2026-11-21 | medium |
 | `xcd-4` | secondary | “Hasselblad XCD mount lenses,” ISO3200.org reference page. Accessed 2026-11-21. | [snapshot](https://iso3200.org/blog/?page_id=1085) | 2026-11-21 | low |
+| `xcd-p1f` | patent_figure | P. Heyden, assignor to Hasselblad S.a.r.l., US D829,800 S, “Camera” (filed 2017-02-22, granted 2018-10-02; priority EM 003379072-0001 of 2016-09-14), FIG. 3 (front elevation view). Undimensioned design drawing, scaled for this spec. Accessed 2026-12-03. | [snapshot](https://patentimages.storage.googleapis.com/72/c4/84/eca0229caa621b/USD829800.pdf) | 2026-12-03 | medium |
 
 #### Open questions
 
-- Bayonet lug centre angles and spans are stand-ins; only the count of three is stated, by one secondary reference (ISO3200.org). No dimensioned X-mount drawing was found: a Google Patents search for Hasselblad lens-mount and bayonet filings from 1995 to 2020 returned 18 results and no X-mount utility patent (the 2016 design patent USD868868 shows a different camera, and CN112243502A covers the inside of an adapter), the X1D User Guide and X2D II / XCD data sheets print no mount dimensions, and the user-guide renders do not resolve the lug edges. _(Needs Hasselblad service data, a dimensioned third-party X-mount drawing, or a calibrated measurement of a body and lens.)_
-- Contact row, lock pin, index and ring screw positions are photo-scaled from oblique user-guide renders (about +/-5 degrees; contact radius 24.5 to 27.5 mm, lock pin radius 32.5 to 34.5 mm, screw circle 65.5 to 69.5 mm, all scaled against the 61 mm throat). The nine contacts are counted on the body; no lens-rear figure was found, so the lens pads are assumed to mate one to one. Contact pad size and pinout are not sourced. _(Replace with dimensioned positions from service data or a measured sample.)_
-- The user guide's red-mark callout and the top ring screw fall at the same place in the figures; whether the red mark is a separate dot beside that screw is not visible. The pin scaled as the lock pin is not labelled in the guide. _(Check against a straight-on photograph of the body mount with a known scale.)_
-- The 18.14 mm register, 61 mm throat and ring outer diameters have no maker-stated value: Hasselblad's X1D guide, X2D II data sheet and XCD lens data sheets do not print them, and the adapter lengths Hasselblad lists (XH 53 mm, XV 64 mm, XPan 21.4 mm) are overall lengths, not register differences. _(Upgrade if Hasselblad publishes the mount dimensions or a service drawing is found.)_
+- Lens lug arcs, the lens flange and the lens rear opening are not sourced: no lens-rear figure, photograph with a second stable copy, or dimension was found. Each lens lug is drawn centred behind its claw at the shorter of the claw and its entry gap (46.5, 52.5 and 58.5 deg), an upper bound; claw 2 (80.5 deg) is longer than any entry gap (52.5 to 61.5 deg), so at least that lug is shorter than its claw. _(Needs a square-on XCD lens-rear photograph or a lens design drawing. Searched 2026-12-03: Google Patents design patents of Hasselblad S.a.r.l. and Victor Hasselblad AB (US D795,325 X1D camera, drawn with the body cap on; US D829,800 and D868,868 concept body; no XCD lens design found), XCD 2,5/38V and XCD 20-35 quick start guides (no rear view), X1D guide pp. 52 and 140 (no lens rear), Lensrentals blog search for an XCD teardown (none), Chinese search for 维克多哈苏 镜头 卡口 (no hit). Japanese design registrations (意匠, JP1587264S is the concept body) and EUIPO designs for XCD lenses were not searched.)_
+- The lock rotation is not stated: the user guide gives only the clockwise direction. If each lug turns from the centre of the gap anticlockwise of its claw to the claw centre, the turn is about 54 deg (claw 1), 66 deg (claw 2) and 60 deg (claw 3), so the claw layout bounds it but does not fix it. The earlier 60 deg value was an unsourced stand-in. _(Upgrade from a lens-rear figure, service data or a measured rotation between the red marks.)_
+- Every radius rests on taking the 61 mm throat of one secondary page as the claw-tip circle of US D829,800 FIG. 3. If 61 mm is instead the ring bore, all lengths shrink by 5 percent (claw tips 58 mm, ring outer 72.5 mm, screw circle 66.3 mm). The design figure is undimensioned, and its body is a concept, not the X1D; the claw ends (good to about 1 deg in the figure) agree with the oblique X1D render only within about 4 deg. _(Replace with Hasselblad service data, a dimensioned third-party X-mount drawing, or a calibrated measurement of a body. Claw thickness and the axial positions of the claw and contact planes are not given anywhere.)_
+- Contact pad size, protrusion and pinout are not sourced; the nine contacts are counted on the body in both figures, and the lens pads are assumed to mate one to one. FIG. 3 also draws an unlabelled 2.3 mm circle at 0 deg and 27.2 mm radius inside the top of the throat, in the gap between claws 3 and 1, below the top ring screw; the X1D render shows a small feature at the same place. Its function is unknown and it is not drawn. _(Replace with service data or a measured sample.)_
+- The user guide's red-mark callout and the top ring screw fall at the same place in the figures; whether the red mark is a separate dot beside that screw is not visible, and the design figure does not draw it. The pin scaled as the lock pin is not labelled in either source. _(Check against a straight-on photograph of the body mount with a known scale.)_
+- The 18.14 mm register and 61 mm throat have no maker-stated value: Hasselblad's X1D guide, X2D II data sheet and XCD lens data sheets do not print them, and the adapter lengths Hasselblad lists (XH 53 mm, XV 64 mm, XPan 21.4 mm) are overall lengths, not register differences. Wikipedia now adds a +0.05/−0.00 tolerance to the register, also without a citation. _(Upgrade if Hasselblad publishes the mount dimensions or a service drawing is found.)_
 
 ### `l-mount` — L-Mount
 
@@ -2648,13 +2667,14 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/leica-r.mount.ts` (58535 bytes, content hash `a311389d`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/leica-r.mount.ts` (60228 bytes, content hash `66b39436`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `lr-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
+| `lr-1` | secondary | “Flange focal distance,” Wikipedia, revision of 2026-12-01. Accessed 2026-12-03. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
+| `lr-4` | secondary | “Lens mount,” Wikipedia, revision of 2026-11-13, comparison table. Accessed 2026-12-03. | [snapshot](https://en.wikipedia.org/w/index.php?title=Lens_mount&oldid=1385498741) | 2026-12-03 | medium |
 | `lr-2` | secondary | Leica R mount visual references. Accessed 2026-06-06. | [snapshot](unknown) | unknown | low |
 | `lr-3` | secondary | “Leica R bayonet,” Wikipedia, revision of 2026-06-03. Accessed 2026-11-21. | [snapshot](https://en.wikipedia.org/w/index.php?title=Leica_R_bayonet&oldid=1357537022) | 2026-06-03 | low |
 | `lr-m1` | official | Leica Camera AG, “LEICA R9 Instructions,” fold-out front view and pp. 108, 127–129 and 197. Accessed 2026-11-21. | [snapshot](https://www.manualslib.com/manual/1968838/Leica-R9.html?page=133) | 2026-11-21 | medium |
@@ -2668,11 +2688,11 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Open questions
 
-- No dimensioned drawing of the bayonet was found. The body flanges (347 to 42, 114 to 158 and 232.5 to 273.5 deg) are read off one straight-on photograph of a Leicaflex SL body mount, corrected for tilt with the six ring screws and good to about 3 deg; the ring diameter, screw circle and lock pin radius are scaled from the same photograph by taking the ring bore as the 49 mm throat. US4181419 FIG. 1a draws the same three flanges in a small sketch. DE1810353 (Leitz, 1968) Figs. 2 to 4 draw the stamped body bayonet ring with its openings at the top, right and left, the reverse of the photograph, so that schematic is not used. The lens lugs are drawn as the flange arcs they sit behind; their own lengths, every flange and lug radius, the lens flange diameter and all thicknesses are unsourced. _(Needs a Leitz service drawing, a Leicaflex or Leica R repair manual with the bayonet ring, or a calibrated measurement of a body and a lens rear. Searched: Google Patents (Leitz, bayonet, 1960 to 1985, 82 results) and the pages for US4181419, US3427946, US4504134, DE1810353, DE1772018, DE1282442, DE1220723, GB1096268; DEPATISnet for the DE1810353 figures; Wikimedia Commons; Leicaflex SL and R9 instructions; Wikipedia, apotelyt, JAPB, photoethnography. Only paid Leicaflex service manuals were located.)_
+- No dimensioned drawing of the bayonet was found. The body flanges (347 to 42, 114 to 158 and 232.5 to 273.5 deg) are read off one straight-on photograph of a Leicaflex SL body mount, corrected for tilt with the six ring screws and good to about 3 deg; the ring diameter, screw circle and lock pin radius are scaled from the same photograph by taking the ring bore as the 49 mm throat. US4181419 FIG. 1a draws the same three flanges in a small sketch. DE1810353 (Leitz, 1968) Figs. 2 to 4 draw the stamped body bayonet ring with its openings at the top, right and left, the reverse of the photograph, so that schematic is not used. The lens lugs are drawn as the flange arcs they sit behind; their own lengths, every flange and lug radius, the lens flange diameter and all thicknesses are unsourced. _(Needs a Leitz service drawing, a Leicaflex or Leica R repair manual with the bayonet ring, or a calibrated measurement of a body and a lens rear. Searched: Google Patents (Leitz, bayonet, 1960 to 1985, 82 results) and the pages for US4181419, US3427946, US4504134, DE1810353, DE1772018, DE1282442, DE1220723, GB1096268; DEPATISnet for the DE1810353 figures; Wikimedia Commons; Leicaflex SL and R9 instructions; Wikipedia, apotelyt, JAPB, photoethnography. Only paid Leicaflex service manuals were located. Pass 2 (2026-12-03): Google Patents via web search for Leitz bayonet and reflex-camera patents of 1961 to 1967 (US3083627, the 1961 Leitz monocular reflex camera, describes the diaphragm levers but not the bayonet; US2643581 and US2826118 are earlier rangefinder mounts); Wikimedia Commons Category:Leica R lenses and Category:Leica Summicron-R 50mm (no lens-rear or square-on mount views); the R9 instructions p. 128 lens-rear photos are about 120 px across in the PDF, too small to scale lug lengths; the Leica R-Adapter L instructions draw the R side only in perspective. No DE number for the 1963 to 1966 Leicaflex bayonet was found.)_
 - The turn to lock is stated by Leitz only as short or slight. 45 deg is scaled from one three-quarter view (Leicaflex SL instructions p. 4) and could be off by 10 deg or more; the earlier unsourced estimate was 60 deg. In the body photograph each entry gap is about 73 deg wide and a gap centre is 58 to 64 deg from the centre of the next flange clockwise, so a lug that starts centred in its gap and ends centred behind its flange would turn about 60 deg. Lug lengths are not sourced, so the photograph does not settle it. _(Measure on a body and lens, or find a service drawing.)_
 - Cam, R-cam and contact-strip angles are scaled from two small lens-rear photos (R9 instructions p. 128) and clocked by the lock notch, placed at the 253.5 deg of the body pin in the Leicaflex SL photograph. Wikipedia instead rounds cam 1 to 12 o'clock and cams 2 and 3 to 6 o'clock, 20 to 45 deg from the scaled values. No radius, arc length or cam rise is sourced, so the radii are unknown and the markers sit at a placeholder radius. The two body followers come from a patent figure of a camera the patent presents as an example only; the Leicaflex and SL / SL2 body feelers are not placed at all. _(Needs a dimensioned Leitz drawing of the lens rear or a measured lens of each generation.)_
-- The ROM strip is one marker per side. The number of contacts, their pitch, pad size and radius were not found in any source that could be cited; the R9 instructions call it only a contact strip. The 3-cam MVP profile has no contacts, so contactCount stays not_applicable. _(Find a Leica patent or service document for the R8 lens contacts (none located), or count and measure on a ROM lens and an R8 / R9 body.)_
-- R-only and ROM lenses are said to have a slightly altered bayonet that keeps them off Leicaflex bodies. No source describes the alteration, so those profiles draw the base bayonet unchanged. The automatic-diaphragm lever and its body lever are documented (US4504134) but no source gives their angle, so they are not drawn. _(Compare an R-only lens flange with a 3-cam one, or find the Leitz conversion instructions.)_
+- The ROM strip is one marker per side. The number of contacts, their pitch, pad size and radius were not found in any source that could be cited; the R9 instructions call it only a contact strip. The 3-cam MVP profile has no contacts, so contactCount stays not_applicable. _(Find a Leica patent or service document for the R8 lens contacts (none located), or count and measure on a ROM lens and an R8 / R9 body. Pass 2 (2026-12-03): a Google Patents web search for Leica Camera lens-contact patents of 1995 to 1997 returned none (US4457608, "Interchangeable lens with electrical contacts", is Asahi Optical, not Leica); the Leica R-Adapter L instructions, which read ROM data, label only the L-side contact strip; the leica-camera.com R-lens compatibility PDF returned a 502 error.)_
+- R-only and ROM lenses are said to have a slightly altered bayonet that keeps them off Leicaflex bodies. No source describes the alteration, so those profiles draw the base bayonet unchanged. The automatic-diaphragm lever and its body lever are documented (US4504134) but no source gives their angle, so they are not drawn. _(Compare an R-only lens flange with a 3-cam one, or find the Leitz conversion instructions. Pass 2 found no source that describes the alteration.)_
 
 ### `m42` — M42
 
@@ -2899,9 +2919,9 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 | Profile ID | Type | Applies to | Adds | Removes | Changes |
 |---|---|---|---|---|---|
-| `minolta-sr/base` | base | every Minolta SR-mount body and lens, 1958 to 2001 (SR, MC and MD generations) | three-lug bayonet on a 44.97 mm body bore; red mounting index; lens lock released by a button beside the mount; automatic-diaphragm lever inside the mirror box | — | — |
+| `minolta-sr/base` | base | every Minolta SR-mount body and lens, 1958 to 2001 (SR, MC and MD generations) | three-lug bayonet on a 44.97 mm body bore, the body ring fixed by four screws; red mounting index; lens lock released by a button beside the mount at its upper right, seen from the front; automatic-diaphragm lever inside the mirror box | — | — |
 | `minolta-sr/sr` | variant | SR bodies and Auto Rokkor lenses, 1958 to 1966 | — | — | automatic diaphragm only: no coupling lug on the aperture ring and no follower on the body, so the figure is the base alone |
-| `minolta-sr/mc` | variant | MC (meter-coupled) lenses and full-aperture-metering bodies, 1966 to 1977 | meter-coupling lug on the aperture ring; its follower on a ring around the body mount | — | the lug reports how many stops the ring is set below full aperture |
+| `minolta-sr/mc` | variant | MC (meter-coupled) lenses and full-aperture-metering bodies, 1966 to 1977 | meter-coupling lug on the aperture ring; its follower on a ring around the body mount | — | the lug reports how many stops the ring is set below full aperture; MC lenses still work as automatic-diaphragm lenses on earlier SR bodies |
 | `minolta-sr/md` | variant | MD lenses and shutter-priority or program bodies (XD, X-700 and later), 1977 to 2001 | minimum-aperture lug on the aperture ring; its follower lever beside the meter-coupling follower on the body | — | keeps the meter-coupling lug unchanged; the second lug reaches its follower only with the ring at minimum aperture and reports whether that is f/16, f/22 or f/32 |
 
 #### Dimensional summary
@@ -2968,33 +2988,36 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/minolta-sr.mount.ts` (44508 bytes, content hash `c60a4e65`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/minolta-sr.mount.ts` (51958 bytes, content hash `f2959913`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `msr-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
+| `msr-1` | secondary | “Flange focal distance,” Wikipedia, revision of 2026-12-01. Accessed 2026-12-03. Second copy: the permanent link to that revision. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
 | `msr-2` | secondary | Minolta SR/MC/MD mount visual references. Accessed 2026-06-06. | [snapshot](unknown) | unknown | low |
 | `msr-3` | secondary | “Lens mount,” Wikipedia, table of lens mounts, revision of 2026-11-13. Accessed 2026-11-21. Second copy: the permanent link to that revision. | [snapshot](https://en.wikipedia.org/w/index.php?title=Lens_mount&oldid=1385498741) | 2026-11-21 | low |
 | `msr-4` | secondary | “Minolta SR-mount,” Wikipedia, revision of 2025-02-20. Accessed 2026-11-21. Second copy: the permanent link to that revision. | [snapshot](https://en.wikipedia.org/w/index.php?title=Minolta_SR-mount&oldid=1276636299) | 2026-11-21 | medium |
 | `msr-5` | secondary | S. H. Westin, “Alphabetical List of Camera Mounts,” data from W.-J. Markerink, last modified 2016-02-11. Accessed 2026-11-21. Second copy: the same row on the site's by-register page. | [snapshot](https://www.graphics.cornell.edu/~westin/misc/mounts-by-register.html) | 2026-11-21 | low |
 | `msr-p1` | patent | Y. Kuramoto, H. Ueda, and K. Uesugi (Minolta Camera K.K.), US4118726A, "Exchangeable lenses for use in internal light measuring type single lens reflex cameras," filed 1977-02-17, issued 1978-10-03. Accessed 2026-11-21. | [snapshot](https://patentimages.storage.googleapis.com/4f/58/80/5dae08a1eaedb7/US4118726.pdf) | 2026-11-21 | high |
 | `msr-m1` | official | Minolta Camera Co., Ltd., Minolta X-700 instruction manual, “Mounting and care of lenses,” p. 11. Accessed 2026-11-21. Second copy: the scan hosted by cameramanuals.org (PDF page 14). | [snapshot](https://www.cameramanuals.org/minolta_pdf/minolta_x-700.pdf) | 2026-11-21 | high |
+| `msr-m2` | official | Minolta, Dealer Notebook Pages, SLR Cameras, 1967 (printed in U.S.A.), “Precision Features of the Minolta SR-T 101” and “… of the Minolta SR-7 (Model V)” (scan in the Pacific Rim Camera reference library, item 01950). Accessed 2026-12-03. Second copy: the PDF on the same site; no independent mirror was found. | [snapshot](https://www.pacificrimcamera.com/rl/01950/01950.pdf) | 2026-12-03 | medium |
+| `msr-m3` | official | Minolta, Dealer Notebook Pages, SLR Lenses, 1967 (printed in U.S.A.; scan in the Pacific Rim Camera reference library, item 01951). Accessed 2026-12-03. Second copy: the PDF on the same site; no independent mirror was found. | [snapshot](https://www.pacificrimcamera.com/rl/01951/01951.pdf) | 2026-12-03 | high |
+| `msr-sm1` | service_manual | Minolta SLR repair manual, SR-T era, 68-page scan listed as “Romney Minolta SLR Repair Manual (SRT Era)” in the Pacific Rim Camera reference library (item 04459). Accessed 2026-12-03. Second copy: the PDF on the same site; butkus.org offers the same manual only by e-mail. | [snapshot](https://www.pacificrimcamera.com/rl/04459/04459.pdf) | 2026-12-03 | medium |
 | `msr-c1` | secondary | Runner1616, “Minolta SR mount” (female mount of a Minolta SR-1), photograph, Wikimedia Commons, 2025-02-25, CC BY-SA 4.0. Accessed 2026-11-21. Second copy: the original file on upload.wikimedia.org. | [snapshot](https://upload.wikimedia.org/wikipedia/commons/9/96/Minolta_SR_mount.jpg) | 2026-11-21 | low |
 | `msr-c2` | secondary | M. Pettitt, “Close-up front view of Minolta X-700 SLR camera without lens,” photograph, Wikimedia Commons (from Flickr), 2022-04-15, CC BY 2.0. Accessed 2026-11-21. Second copy: the original file on upload.wikimedia.org. | [snapshot](https://upload.wikimedia.org/wikipedia/commons/d/dc/Close-up_front_view_of_Minolta_X-700_SLR_camera_without_lens.jpg) | 2026-11-21 | low |
 | `msr-c3` | secondary | smial, “Bajonett manual minolta” (Minolta XD-7 body and MC Rokkor 58 mm f/1.4 rear), photograph, Wikimedia Commons, 2005-12-09, CC BY-SA 2.0 DE. Accessed 2026-11-21. Second copy: the original file on upload.wikimedia.org. | [snapshot](https://upload.wikimedia.org/wikipedia/commons/4/4b/Bajonett_manual_minolta.jpg) | 2026-11-21 | low |
 
 #### Open questions
 
-- No dimensioned source for the bayonet was found. The body flanges come from one SR-1 photograph (about +/-3 deg), and the lens lugs are drawn behind them at the width of the gaps they enter through, an upper bound, because no usable lens-rear photograph was found, so true lug arcs, lug thickness and the flange ramp are unknown. The 1.8 mm depth and the axial lug plane still rest on the unsourced first draft [msr-2]. _(A Minolta mount drawing, a patent with stated angles, or a calibrated measurement of a body ring and a lens bayonet.)_
-- Every photo-scaled millimetre value assumes the Wikipedia 44.97 mm throat is the bore the lugs pass through. The table row has no reference and does not define the diameter. On that scale the clear opening between the flanges is 41.9 mm and the ring is 57.3 mm across; Westin's list gives an undefined 41 mm. _(A sourced bore and flange diameter.)_
-- The 54 deg locking turn is known only from the unreferenced Wikipedia table, which shows the same figure for the Minolta A mount. The first draft used 60. The body photo allows roughly 51 to 63 deg, so it does not decide between them; the manual states the direction but no angle. _(A Minolta figure for the turn, or the angle between the red dot and the aperture index measured on a lens.)_
-- The lock pin and notch position (90 deg, 23.5 mm) still rests only on the unsourced first draft [msr-2]. Neither body photograph shows the latch. Two places would fit the flange geometry: the start of the right-hand flange at about 85 deg, and the pocket at the end of the top flange at about 30 to 35 deg. _(A service-manual exploded view of the mount, or a photograph with the latch visible.)_
-- Lens-side sizes still on the unsourced first draft [msr-2]: flange outer diameter 53 mm and index radius 27 mm. The lens rear opening is now unknown; its first-draft 21.5 mm radius could not pass the 41.9 mm clear opening. _(A square-on lens-rear photograph with a scale, or a lens service drawing.)_
-- The meter-coupling and minimum-aperture followers are placed from one X-700 photograph at rest with no lens. The MC profile reuses that position because no square-on photo of a 1966-era body was found. Lug sizes, travel per stop and the three minimum-aperture offsets are not dimensioned; US4118726A states the scheme only. _(Minolta SR-T, XD or X-700 service-manual dimensions for the coupling ring and lever, or measured lenses.)_
-- The 43.5 mm register is a Wikipedia table value. The Minolta X-700 service manual gives a body back of 43.72 +0.01/-0.02 mm measured to the pressure-plate contact surface, which is a different plane; it was not added as a source because no second copy on another host was found. _(A Minolta statement of the film-plane register.)_
-- The body index is read from the X-700 only. The SR-1 photograph shows no index on the ring face, so its position on 1958-era bodies is not confirmed. _(A front photograph or manual figure of an SR-1, SR-2 or SR-7 showing the index.)_
+- No dimensioned source for the bayonet was found. The body flanges come from one SR-1 photograph (about +/-3 deg), and the lens lugs are drawn behind them at the width of the gaps they enter through, an upper bound, because no usable lens-rear photograph was found, so true lug arcs, lug thickness and the flange ramp are unknown. The 1.8 mm depth and the axial lug plane still rest on the unsourced first draft [msr-2]. The SR-T repair manual's front view of the bayonet ring (Fig. 42) is undimensioned; it matches the photo's anticlockwise flange ends within about 8 deg but puts the clockwise ends of flanges 2 and 3 at about 175 and 284 deg against the photo's 159 and 270 (the SR-1 diaphragm lever also sits at 159 deg and may hide that end). _(A Minolta mount drawing, a patent with stated angles, or a calibrated measurement of a body ring and a lens bayonet. Searched in pass 2 (2026-12-03): the Pacific Rim Camera reference library (SR-T-era repair manual 04459, SRT-101 exploded parts list 02023 pp. 13-14, 1967 dealer notebook pages 01950 and 01951); the repair manual and parts list give only exploded views and Fig. 42. Butkus lists an SR-T 101 service manual and parts list by e-mail only. A web search for a 1958 to 1961 Chiyoda Kogaku bayonet patent found none; J-PlatPat was not searched.)_
+- Every photo-scaled millimetre value assumes the Wikipedia 44.97 mm throat is the bore the lugs pass through. The table row has no reference and does not define the diameter. On that scale the clear opening between the flanges is 41.9 mm and the ring is 57.3 mm across; Westin's list gives an undefined 41 mm. _(A sourced bore and flange diameter. Pass 2: neither the SR-T repair manual nor the SRT-101 parts list states a mount diameter.)_
+- The 54 deg locking turn is known only from the unreferenced Wikipedia table, which shows the same figure for the Minolta A mount. The first draft used 60. The body photo allows roughly 51 to 63 deg, so it does not decide between them; the manual states the direction but no angle. _(A Minolta figure for the turn, or the angle between the red dot and the aperture index measured on a lens. Pass 2: the SR-T repair manual, the SRT-101 parts list and the 1967 dealer pages state no turn.)_
+- The lock pin and notch position (90 deg, 23.5 mm) still rests only on the unsourced first draft [msr-2]. No source shows the latch itself. The release button that works it is placed at the upper right of the mount seen from the front in three sources: about 40 deg on the SR-T 101 and about 50 deg on the SR-7 (Minolta 1967 dealer pages), and about 56 deg on the X-700 photo; the SR-T repair manual shows the button in the front cover and a lock lever on the base plate, but no pin position. Two places would fit the flange geometry: the start of the right-hand flange at about 85 deg, and the pocket at the end of the top flange at about 30 to 35 deg, next to the buttons. _(A service-manual front view of the mount with the lock pin, or a photograph with the latch visible. Pass 2 looked at the SR-T repair manual's front-base-frame pages (Figs. 41 and 42 and the text around them), the SRT-101 exploded parts list (pp. 13-14, part numbers only, no names) and the 1967 dealer pages; a web search for an SR-T lens-lock repair description found only forum threads.)_
+- Lens-side sizes still on the unsourced first draft [msr-2]: flange outer diameter 53 mm and index radius 27 mm. The lens rear opening is now unknown; its first-draft 21.5 mm radius could not pass the 41.9 mm clear opening. _(A square-on lens-rear photograph with a scale, or a lens service drawing. Pass 2: the SR-T repair manual shows the lens bayonet (1240 set, four screws) only in an exploded view (Fig. 18). The Wikimedia Commons category of Minolta 50 mm lenses has no file named as a rear view; checking further Commons files was stopped when upload.wikimedia.org began refusing downloads (HTTP 429).)_
+- The meter-coupling and minimum-aperture followers are placed from one X-700 photograph at rest with no lens. The MC profile reuses that position: the SR-T repair manual's exploded view shows the SR-T follower pin on the aperture coupling ring at the upper left too, but gives no angle. Lug sizes, travel per stop and the three minimum-aperture offsets are not dimensioned; US4118726A states the scheme only. _(Minolta SR-T, XD or X-700 service-manual dimensions for the coupling ring and lever, or measured lenses.)_
+- The 43.5 mm register is a Wikipedia table value. The Minolta X-700 service manual gives a body back of 43.72 +0.01/-0.02 mm measured to the pressure-plate contact surface, which is a different plane; it was not added as a source because no second copy on another host was found. _(A Minolta statement of the film-plane register. Pass 2: the X-700 service manual is ManualsLib manual 1044106 (191 pages, 'Body Back Adjustment' on p. 101), but the site served no page text, page image or PDF to check the figure or to archive, so it is still not cited.)_
+- The body index is read from the X-700 only. The SR-1 photograph shows no index on the ring face, so its position on 1958-era bodies is not confirmed. _(A front photograph or manual figure of an SR-1, SR-2 or SR-7 showing the index. Pass 2: the 1967 dealer photographs of the SR-7 and SR-T 101 have a lens mounted, which hides it.)_
 
 ### `nikon-1` — Nikon 1
 
@@ -3278,8 +3301,8 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | Profile ID | Type | Applies to | Adds | Removes | Changes |
 |---|---|---|---|---|---|
 | `nikon-s/base` | base | Nikon I, M, S, S2, SP, S3, S4 and S3M bodies | bore of the focusing helicoid (internal bayonet diameter); rotating helicoid ring with the distance scale; fixed outer ring; red-dot mounting index on the front plate; 34.85 mm register | electrical contacts; SLR mirror clearance | — |
-| `nikon-s/inner-bayonet` | variant | standard 5 cm lenses, which have no helicoid and focus with the body's | three unequal receiving slots in the helicoid bore; spring catch on the helicoid ring that holds the lens | outer bayonet lugs and hooks (present on the body but not used by these lenses) | lens turns counter-clockwise, seen from the front, until it clicks; about 41 deg from the red dot to the catch on the Nikon SP photograph |
-| `nikon-s/outer-bayonet` | variant | wide-angle and telephoto lenses, which carry their own focusing helicoid | three fixed outward lugs on the outer ring; three inward hooks in the lens skirt | inner receiving slots as a lens seat | lens turns counter-clockwise, seen from the front, until it clicks and the safety catch on the lens sets; the angle of the turn is not stated |
+| `nikon-s/inner-bayonet` | variant | standard 5 cm lenses, which have no helicoid and focus with the body's | three unequal lip segments (claws) in the helicoid bore, with entry gaps between them; spring catch (lens release spring) on the helicoid ring that holds the lens's red-dot projection | outer bayonet lugs and hooks (present on the body but not used by these lenses) | lens turns counter-clockwise, seen from the front, until it clicks; about 41 deg from the red dot to the catch on the Nikon SP photograph |
+| `nikon-s/outer-bayonet` | variant | wide-angle and telephoto lenses, which carry their own focusing helicoid | three fixed outward lugs on the outer ring; three inward hooks in the lens skirt; release claw (safety catch) on the lens barrel | inner bayonet as a lens seat | lens turns counter-clockwise, seen from the front, until it clicks and the release claw on the lens springs back; the angle of the turn is not stated |
 
 #### Dimensional summary
 
@@ -3298,7 +3321,7 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 **Camera-side front view** — viewBox `-32 -32 64 64` · 29 elements in 4 layers · hash `68dd7c35` ([standalone SVG](mounts/nikon-s-camera-front.svg))
 
-**Lens-side rear view** — viewBox `-31 -32 62 63` · 27 elements in 4 layers · hash `70446de1` ([standalone SVG](mounts/nikon-s-lens-rear.svg))
+**Lens-side rear view** — viewBox `-31 -32 62 63` · 31 elements in 4 layers · hash `b26eed8d` ([standalone SVG](mounts/nikon-s-lens-rear.svg))
 
 **Axial / register schematic** — viewBox `-41 -34 48 64` · 12 elements in 2 layers · hash `222cb50d` ([standalone SVG](mounts/nikon-s-axial.svg))
 
@@ -3309,9 +3332,9 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | `body-throat` | body_throat | `nikon-s/base` | 0° | 0° | 360° | 0 | 18.25 |
 | `body-helicoid-ring` | mount_ring | `nikon-s/base` | 0° | 0° | 360° | 18.25 | 21.4 |
 | `body-mount-ring` | mount_ring | `nikon-s/base` | 0° | 0° | 360° | 21.4 | 23.1 |
-| `body-slot-1` | bayonet_receiving_slot | `nikon-s/inner-bayonet` | 324° | 288° | 0° | 17 | 18.25 |
-| `body-slot-2` | bayonet_receiving_slot | `nikon-s/inner-bayonet` | 83° | 60° | 106° | 17 | 18.25 |
-| `body-slot-3` | bayonet_receiving_slot | `nikon-s/inner-bayonet` | 207° | 181° | 233° | 17 | 18.25 |
+| `body-slot-1` | bayonet_receiving_slot | `nikon-s/inner-bayonet` | 30° | 0° | 60° | 17 | 18.25 |
+| `body-slot-2` | bayonet_receiving_slot | `nikon-s/inner-bayonet` | 143.5° | 106° | 181° | 17 | 18.25 |
+| `body-slot-3` | bayonet_receiving_slot | `nikon-s/inner-bayonet` | 260.5° | 233° | 288° | 17 | 18.25 |
 | `body-outer-lug-1` | outer_bayonet_lug | `nikon-s/outer-bayonet` | 359° | 332° | 26° | 23.1 | 24.5 |
 | `body-outer-lug-2` | outer_bayonet_lug | `nikon-s/outer-bayonet` | 125° | 109° | 141° | 23.1 | 24.5 |
 | `body-outer-lug-3` | outer_bayonet_lug | `nikon-s/outer-bayonet` | 234° | 219° | 249° | 23.1 | 24.5 |
@@ -3324,14 +3347,15 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 |---|---|---|---|---|---|---|---|
 | `lens-throat` | lens_throat | `nikon-s/base` | unknown | unknown | unknown | unknown | unknown |
 | `lens-index-mark` | index_mark | `nikon-s/base` | 66° | unknown | unknown | unknown | unknown |
-| `lens-lug-1` | bayonet_lug | `nikon-s/inner-bayonet` | 324° | 308° | 340° | 17 | 18.25 |
-| `lens-lug-2` | bayonet_lug | `nikon-s/inner-bayonet` | 83° | 67° | 99° | 17 | 18.25 |
-| `lens-lug-3` | bayonet_lug | `nikon-s/inner-bayonet` | 207° | 191° | 223° | 17 | 18.25 |
+| `lens-lug-1` | bayonet_lug | `nikon-s/inner-bayonet` | 42.5° | 26.5° | 58.5° | 17 | 18.25 |
+| `lens-lug-2` | bayonet_lug | `nikon-s/inner-bayonet` | 166.5° | 150.5° | 182.5° | 17 | 18.25 |
+| `lens-lug-3` | bayonet_lug | `nikon-s/inner-bayonet` | 283.5° | 267.5° | 299.5° | 17 | 18.25 |
 | `lens-lock-notch` | lock_notch | `nikon-s/inner-bayonet` | 25.5° | unknown | unknown | 20.2 | 20.7 |
 | `lens-mount-ring` | lens_mount_ring | `nikon-s/outer-bayonet` | 0° | 0° | 360° | 23.1 | 25 |
 | `lens-outer-hook-1` | outer_bayonet_hook | `nikon-s/outer-bayonet` | 359° | 343° | 15° | 23.1 | 24.5 |
 | `lens-outer-hook-2` | outer_bayonet_hook | `nikon-s/outer-bayonet` | 125° | 109° | 141° | 23.1 | 24.5 |
 | `lens-outer-hook-3` | outer_bayonet_hook | `nikon-s/outer-bayonet` | 234° | 218° | 250° | 23.1 | 24.5 |
+| `lens-outer-catch` | lens_release_button | `nikon-s/outer-bayonet` | 95° | unknown | unknown | unknown | unknown |
 
 #### Mechanical couplings
 
@@ -3349,26 +3373,28 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/nikon-s.mount.ts` (43887 bytes, content hash `809d9fe0`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/nikon-s.mount.ts` (50560 bytes, content hash `234e2032`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `ns-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
+| `ns-1` | secondary | “Flange focal distance,” Wikipedia, revision of 2026-12-01. Accessed 2026-12-03. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
 | `ns-2` | secondary | Nikon S rangefinder mount visual references. Accessed 2026-06-06. | [snapshot](unknown) | unknown | low |
 | `ns-3` | secondary | “Nikon S-mount,” Wikipedia, revision of 2026-10-07. Accessed 2026-11-21. | [snapshot](https://en.wikipedia.org/w/index.php?title=Nikon_S-mount&oldid=1378943424) | 2026-11-21 | low |
 | `ns-4` | secondary | “Lens mount,” Wikipedia, revision of 2026-11-13, comparison table. Accessed 2026-11-21. | [snapshot](https://en.wikipedia.org/w/index.php?title=Lens_mount&oldid=1385498741) | 2026-11-21 | medium |
 | `ns-5` | field_photo | S. Shenoy, “Nikon-S-mount.jpg,” Wikimedia Commons, 2009-11-21, CC BY 3.0 (Nikon SP body without lens). Accessed 2026-11-21. | [snapshot](https://upload.wikimedia.org/wikipedia/commons/3/3b/Nikon-S-mount.jpg) | 2026-11-21 | medium |
 | `ns-m1` | official | Nippon Kogaku, Nikon SP Instructions, “Changing Lenses,” pp. 14–15, figs. 14–15; scan in M. Butkus’s camera manual library. Accessed 2026-11-21. | [snapshot](https://www.cameramanuals.org/nikon_pdf/nikon_sp.pdf) | 2026-11-21 | high |
+| `ns-m2` | official | Nikon Corporation, ニコンSP 復刻モデル 使用説明書 (Nikon SP Limited Edition instructions, Japanese), 2005, pp. 20, 32 and 42, figs. 17 and 37. Accessed 2026-12-03. | [snapshot](https://nij.nikon.com/support/manual/slr/SP_(10)02.pdf) | 2026-12-03 | high |
+| `ns-m3` | official | Nikon Corporation, ニコンS3 2000年記念モデル 使用説明書 (Nikon S3 Year 2000 Limited Edition instructions, Japanese), pp. 12 and 31, figs. 6 and 36. Accessed 2026-12-03. | [snapshot](https://nij.nikon.com/support/manual/slr/S3_Jp_03.pdf) | 2026-12-03 | high |
 | `ns-6` | secondary | “Байонет Contax RF,” Russian Wikipedia, revision of 2025-07-16; its Nikon passage cites K. Nakamura (Photoethnography) and S. Gandy (CameraQuest). Accessed 2026-11-21. | [snapshot](https://ru.wikipedia.org/w/index.php?title=%D0%91%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%D1%82_Contax_RF&oldid=146423487) | 2026-11-21 | medium |
 
 #### Open questions
 
-- Every angle here comes from one photograph of a Nikon SP body, not from a dimensioned drawing. Outer lug ends, the catch and the red dot are good to about 3 deg; the inner slot edges sit in shadow and are good to about 5 deg. _(Replace with a Nippon Kogaku drawing, a repair manual with a dimensioned mount, or a calibrated measurement of a body. The Nikon SP repair manual compiled by E. Romney (1984) shows the focusing mount only in undimensioned exploded views and sets the flange distance with shims without stating it.)_
-- The instruction book gives the direction of the locking turn but not its angle. The Zeiss Ikon Contax II book states 90 deg for outer-bayonet lenses, and the outer lugs measured here sit within about 3 deg of those on a Contax-pattern body, but no usable source states the Nikon angle. _(Confirm on a body or from Nippon Kogaku documentation; then set the lock angle from the 66 deg red dot.)_
-- Lens-side lug and hook widths are a 32 deg stand-in from the earlier label-only reference [ns-2], as are the 50 mm lens flange diameter and the lug engagement plane in the axial view. No lens-rear source was found, and the safety catch on wide-angle and telephoto lenses is not drawn because its position is not sourced. _(Measure or photograph square-on the rear of a 5 cm Nikkor and of an outer-mount Nikkor.)_
-- The register of the inner bayonet is not drawn. A Japanese adapter review gives 31.95 mm for Nikon S against 31.75 mm for Contax, and one mount list gives 34.54 mm instead of 34.85 mm for the outer register; neither could be added as a source. _(Confirm both registers from Nikon documentation or a measured body.)_
+- Every body angle here comes from one photograph of a Nikon SP body, not from a dimensioned drawing. Outer lug ends, the catch and the red dot are good to about 3 deg; the inner gap edges sit in shadow and are good to about 5 deg. _(Replace with a Nippon Kogaku drawing, a repair manual with a dimensioned mount, or a calibrated measurement of a body. The Nikon SP repair manual compiled by E. Romney (1984) shows the focusing mount only in undimensioned exploded views and sets the flange distance with shims without stating it. Pass 2 (2026-12-03): Nikon's own S3 2000 and SP 2005 reissue instructions (nij.nikon.com) give procedure and direction only, and their mount photographs are oblique; Wikimedia Commons has only the one SP photograph in its Nikon S-mount category; Richard Haw's Nikkor-H.C 5 cm teardown has no square-on mount view.)_
+- The instruction books give the direction of the locking turn but not its angle. The Zeiss Ikon Contax II book states 90 deg for outer-bayonet lenses, and the outer lugs measured here sit within about 3 deg of those on a Contax-pattern body, but no usable source states the Nikon angle. The inner bayonet's 40.5 deg turn (red dot to catch) also places the 5 cm lens's lugs, so an error in it moves them too. _(Confirm on a body or from Nippon Kogaku documentation; then set the lock angle from the 66 deg red dot.)_
+- Lens-side lug and hook widths are a 32 deg stand-in from the earlier label-only reference [ns-2], as are the 50 mm lens flange diameter and the lug engagement plane in the axial view; the inner lugs are placed by assuming each is centred in its entry gap when the red dots meet. No square-on Nikkor lens-rear source was found. The release claw on wide-angle and telephoto lenses is now placed from an oblique manual photograph only (about 15 deg), at a placeholder radius. _(Measure or photograph square-on the rear of a 5 cm Nikkor and of an outer-mount Nikkor. Pass 2 searched Wikimedia Commons, Richard Haw's repair pages and Ken Rockwell's S-mount pages (the last refused the fetch).)_
+- The register of the inner bayonet is not drawn. A Japanese adapter review gives 31.95 mm for Nikon S against 31.75 mm for Contax, and one mount list gives 34.54 mm instead of 34.85 mm for the outer register; neither could be added as a source. JAPB's Nikon S page says the Nikon body is 0.31 mm shallower than the Contax (34.85 - 0.31 = 34.54 mm), citing a zeisscamera.com article that no longer loads; that runs opposite to the 31.95 against 31.75 mm claim. Nikon's S3 2000 and SP 2005 instructions give no register. _(Confirm both registers from Nikon documentation or a measured body. The Soviet handbook that gives the Kiev registers (Kratkii spravochnik fotoliubitelia, 1985) has no Nikon figure.)_
 - The nominal throat was 44 mm; it is now the 36.5 mm internal bayonet, with the 34 mm table throat as the clear opening. Both are uncited Wikipedia figures; on the photograph the bore scales to roughly 35.5 mm. _(Confirm the bore and lip diameters against a drawing or a measured body.)_
 - What separates Nikon S from Contax is not drawn: the body helicoid is matched to a 5 cm lens of about 51.6 mm focal length against about 52.3 mm for Contax, so the two agree at infinity and drift apart at close range [ns-6]. No helicoid lead or rotation figure was found, and the rangefinder coupling marker is still the earlier stand-in position [ns-2]. _(Add the helicoid lead and the rangefinder cam travel from a repair manual if one states them.)_
 
@@ -3608,7 +3634,7 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 | Profile ID | Type | Applies to | Adds | Removes | Changes |
 |---|---|---|---|---|---|
-| `pentax-110/base` | base | Pentax Auto 110 and Auto 110 Super bodies and Pentax-110 lenses | two-tab miniature bayonet interface; in-body aperture/shutter system | lens aperture mechanism; electrical contacts | lock rotation (about 90° clockwise) and index clocking follow the maker manual; throat uses a published value that conflicts with a second published value; lug sectors, ring diameters and lock-pin position are photo-scaled |
+| `pentax-110/base` | base | Pentax Auto 110 and Auto 110 Super bodies and Pentax-110 lenses | two-tab miniature bayonet interface; in-body aperture/shutter system | lens aperture mechanism; electrical contacts | lock rotation (about 90° clockwise) and index clocking follow the maker manual; throat uses a published value that conflicts with a second published value; body ring outer diameter is scaled from the maker manual photograph as a ratio of the throat; lug sectors, lens ring diameter and lock-pin position are photo-scaled stand-ins |
 
 #### Dimensional summary
 
@@ -3617,7 +3643,7 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | Flange focal distance | 27 (`secondary`) | mm |
 | Nominal throat diameter | 20.6 (`conflicting`) | mm |
 | Effective clear aperture | 20.6 (`conflicting`) | mm |
-| Camera mount outer diameter | 34 (`photo_scaled`) | mm |
+| Camera mount outer diameter | 27.5 (`photo_scaled`) | mm |
 | Lens mount outer diameter | 32 (`photo_scaled`) | mm |
 | Contact count | not_applicable (`not_applicable`) | count |
 | Lock rotation | 90 (`official`) | deg |
@@ -3625,21 +3651,21 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Figures (selected profile `pentax-110/base`)
 
-**Camera-side front view** — viewBox `-22 -22 44 44` · 26 elements in 3 layers · hash `91f67f7c` ([standalone SVG](mounts/pentax-110-camera-front.svg))
+**Camera-side front view** — viewBox `-17 -18 34 35` · 26 elements in 3 layers · hash `f05319de` ([standalone SVG](mounts/pentax-110-camera-front.svg))
 
 **Lens-side rear view** — viewBox `-20 -21 40 41` · 26 elements in 3 layers · hash `f356a507` ([standalone SVG](mounts/pentax-110-lens-rear.svg))
 
-**Axial / register schematic** — viewBox `-31 -25 36 46` · 12 elements in 2 layers · hash `ef7f45ad` ([standalone SVG](mounts/pentax-110-axial.svg))
+**Axial / register schematic** — viewBox `-31 -21 36 38` · 12 elements in 2 layers · hash `9019dda6` ([standalone SVG](mounts/pentax-110-axial.svg))
 
 #### Camera-side front-view geometry
 
 | Feature ID | Type | Profile | Center | Start | End | Inner r | Outer r |
 |---|---|---|---|---|---|---|---|
 | `body-throat` | body_throat | `pentax-110/base` | 0° | 0° | 360° | 0 | 10.3 |
-| `body-mount-ring` | mount_ring | `pentax-110/base` | 0° | 0° | 360° | 10.3 | 17 |
+| `body-mount-ring` | mount_ring | `pentax-110/base` | 0° | 0° | 360° | 10.3 | 13.75 |
 | `body-slot-1` | bayonet_receiving_slot | `pentax-110/base` | 0° | 339° | 21° | 10.3 | 12.8 |
 | `body-slot-2` | bayonet_receiving_slot | `pentax-110/base` | 180° | 159° | 201° | 10.3 | 12.8 |
-| `body-index-mark` | index_mark | `pentax-110/base` | 270° | unknown | unknown | unknown | 17.5 |
+| `body-index-mark` | index_mark | `pentax-110/base` | 270° | unknown | unknown | unknown | 12 |
 | `body-lock-pin` | lock_pin | `pentax-110/base` | 90° | unknown | unknown | unknown | 11.3 |
 
 #### Lens-side rear-view geometry
@@ -3661,29 +3687,29 @@ None — fully electronic.
 
 | Plane | z (mm) | Diameter (mm) |
 |---|---|---|
-| `flange_datum` | 0 | 34 |
-| `bayonet_lug_engagement` | 1.2 | 30 |
+| `flange_datum` | 0 | 27.5 |
+| `bayonet_lug_engagement` | 1.2 | 25.6 |
 | `sensor_film_plane` | -27 | 21.4 |
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/pentax-110.mount.ts` (27724 bytes, content hash `50d1a797`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/pentax-110.mount.ts` (29720 bytes, content hash `89a0f63f`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `p110-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
+| `p110-1` | secondary | “Flange focal distance,” Wikipedia, revision 1389053397 (2026-12-01). Accessed 2026-12-03. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
 | `p110-2` | secondary | ISO3200.org, “Pentax 110 mount lenses.” Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260508081500/https://iso3200.org/blog/references/pentax-110-mount-lenses/) | 2026-05-08 | medium |
 | `p110-3` | official | Asahi Optical Co., Pentax Auto 110 operating manual, pp. 4 and 12 (scan in the M. Butkus camera manual library). Accessed 2026-11-21. | [snapshot](https://www.cameramanuals.org/pentax_pdf/pentax_auto_110.pdf) | 2026-11-21 | high |
 | `p110-4` | secondary | “Lens mount,” Wikipedia, list of lens mounts, revision of 2026-11-13. Accessed 2026-11-21. | [snapshot](https://en.wikipedia.org/w/index.php?title=Lens_mount&oldid=1385498741) | 2026-11-21 | low |
 
 #### Open questions
 
-- Throat diameter is unresolved. Wikipedia's lens-mount list carries two Auto 110 rows, 19.5 mm (uncited) and 20.6 mm (cited to a hobbyist adapter model); the earlier 25 mm value in this file was an unsourced photo-scale. The figure draws 20.6 mm with the conflicting stroke. No maker dimension, patent or service-manual value was found. _(Measure the body throat on an Auto 110, or find the dimension in the Asahi Auto 110 service manual or a dimensioned mount drawing.)_
-- Tab geometry is a stand-in. The two-tab count is sourced, but tab centres (0°/180°), the 42° span, the 1.8 mm depth and the tab radii are not: the radii are generated from the throat radius plus a fixed 2.5 mm, not measured. Ring outer diameters (34 mm body, 32 mm lens) are photo-scaled with no identified photograph. _(Measure an Auto 110 body and a Pentax-110 lens rear, or scale a straight-on dimensioned photograph of each.)_
+- Throat diameter is unresolved. Wikipedia's lens-mount list carries two Auto 110 rows, 19.5 mm (uncited) and 20.6 mm (cited to a hobbyist adapter model); the earlier 25 mm value in this file was an unsourced photo-scale. The figure draws 20.6 mm with the conflicting stroke. No maker dimension, patent or service-manual value was found. _(Measure the body throat on an Auto 110, or find the dimension in the Asahi Auto 110 service manual or a dimensioned mount drawing. Pass 2 (2026-12-03): the cited Thingiverse adapter page (thing:6380505) refuses automated fetches (HTTP 403); the other Wikipedia citation (pages.mtu.edu, Shene, Pentax Auto 110 lenses) states only the 27 mm register; japb.net has no 110 page. The body ring diameter now scales with this throat.)_
+- Tab geometry is a stand-in. The two-tab count is sourced, but tab centres (0°/180°), the 42° span, the 1.8 mm depth and the tab radii are not: the radii are generated from the throat radius plus a fixed 2.5 mm, not measured, and the lug-engagement plane uses that same stand-in tip circle (25.6 mm, earlier 30 mm). The body ring outer diameter is now 27.5 mm, scaled from the manual p. 12 photograph as 1.34 times the throat edge (the earlier 34 mm had no identified photograph). The lens ring outer diameter (32 mm) still has no identified photograph. The p. 12 photograph is a coarse halftone: the claws and entry gaps behind the ring face cannot be resolved in it. _(Measure an Auto 110 body and a Pentax-110 lens rear, or scale a straight-on photograph of each. The same p. 12 photograph shows three screw heads on the ring face at about 312, 238 and 182 degrees (the right side is hidden by the lens), too uneven to infer a pattern, so no screws are drawn.)_
 - Lock-pin clock position (90°) and radius are photo-scaled. The manual only shows the release lever to the right of the mount seen from the front; it does not show where the pin meets the lens. _(Read the pin position from a service-manual exploded view or a measured lens-rear notch.)_
-- Searched without result: Asahi Kogaku US/JP patents for the Auto 110 lens mount (web searches 1977 to 1980; US4032938A and US3956759A are earlier cassette-SLR optics/layout patents with no mount; US4251134A is Canon), and the Asahi Auto 110 service manual, which is listed online (manualzz, elektrotanya) but could not be read through plain page fetches. _(A readable service-manual copy, or the figures of DE2838823 (Asahi, Japanese priority 1977, a camera with a bayonet lens and a shutter-release interlock): a Google Patents assignee search on 2026-11-21 (Asahi, bayonet mount, 1960 to 1985, 36 results) found it, but its text names no camera model, Google Patents carries no figures for it, and J-PlatPat document display was under maintenance and Espacenet behind a bot check that day.)_
+- Searched without result: Asahi Kogaku US/JP patents for the Auto 110 lens mount (web searches 1977 to 1980; US4032938A and US3956759A are earlier cassette-SLR optics/layout patents with no mount; US4251134A is Canon), and the Asahi Auto 110 service manual, which is listed online (manualzz, elektrotanya) but could not be read through plain page fetches. _(A readable service-manual copy, or the figures of DE2838823 (Asahi, Japanese priority 1977, a camera with a bayonet lens and a shutter-release interlock): a Google Patents assignee search on 2026-11-21 (Asahi, bayonet mount, 1960 to 1985, 36 results) found it, but its text names no camera model, Google Patents carries no figures for it, and J-PlatPat document display was under maintenance and Espacenet behind a bot check that day. Pass 2 (2026-12-03): its family is JP5440630A (JP 1977-107055) and GB2005430A/B, neither with figures or a full description on Google Patents; the text states a lens rotation angle larger than the lever's working angle but no number. The Auto 110 service manual (62 pages, Product No. 24100) is listed on elektrotanya.com, whose download and preview images return HTTP 403 to plain fetches, and sold by uscamera.com and service-manuals-pro; no free readable copy was found. Web searches for Asahi 110-cartridge SLR mount patents (1977 to 1980) returned only unrelated documents (Minolta US4260232A; the aperture-correction family JPS5520503U / US4266865A).)_
 
 ### `pentax-645` — Pentax 645
 
@@ -3706,7 +3732,7 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | `pentax-645/base` | base | all Pentax 645 bodies and lenses, 1984 onward | three-lug bayonet; 70.87 mm register; clockwise lock; mounting index; aperture coupling | — | — |
 | `pentax-645/a` | variant | 645 A mount: Pentax 645 (1984) and 645 A lenses | seven lens information pins in two groups (four and three) inside the mount | — | manual focus only; no AF coupler |
 | `pentax-645/af` | variant | 645 AF mount: Pentax 645N / 645NII (1997 onward) and FA 645 lenses | five more pins between the two 645 A groups, twelve on one arc; AF coupler | — | the seven 645 A pin positions are kept, so 645 A lenses and bodies still connect |
-| `pentax-645/af2` | variant | 645 AF2 mount: Pentax 645D / 645Z and D FA 645 / DA 645 lenses | power contacts (position and count not sourced, not drawn) | — | the maker lists AF coupler, lens information contacts and power contacts; only the body AF coupler is drawn because no dimensioned or front-view source for the 645 AF2 contact bank was found |
+| `pentax-645/af2` | variant | 645 AF2 mount: Pentax 645D / 645Z and D FA 645 / DA 645 lenses | power contacts, which the maker names but does not locate; no contact group besides the twelve-pin arc is visible in the maker photograph | — | the maker lists AF coupler, lens information contacts and power contacts. The 645Z maker photograph shows twelve body pins on one arc at the top, so the body bank is drawn at the 645 AF pin angles; which pins carry power is not stated (three are gold-coloured: the 645 AF PGND, VLENS and CONTL/VDD positions). No lens-side 645 AF2 geometry is drawn |
 
 #### Dimensional summary
 
@@ -3715,7 +3741,7 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | Flange focal distance | 70.87 (`secondary`) | mm |
 | Nominal throat diameter | 61.2 (`secondary`) | mm |
 | Effective clear aperture | 61.2 (`secondary`) | mm |
-| Camera mount outer diameter | 72 (`photo_scaled`) | mm |
+| Camera mount outer diameter | 75 (`photo_scaled`) | mm |
 | Lens mount outer diameter | 70 (`photo_scaled`) | mm |
 | Contact count | 12 (`patent`) | count |
 | Lock rotation | 60 (`photo_scaled`) | deg |
@@ -3723,23 +3749,23 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Figures (selected profile `pentax-645/af`)
 
-**Camera-side front view** — viewBox `-44 -46 88 90` · 64 elements in 5 layers · hash `7037aa0a` ([standalone SVG](mounts/pentax-645-camera-front.svg))
+**Camera-side front view** — viewBox `-46 -48 92 94` · 64 elements in 5 layers · hash `1b79f577` ([standalone SVG](mounts/pentax-645-camera-front.svg))
 
-**Lens-side rear view** — viewBox `-43 -45 86 88` · 58 elements in 5 layers · hash `bd6f8f9f` ([standalone SVG](mounts/pentax-645-lens-rear.svg))
+**Lens-side rear view** — viewBox `-43 -45 86 88` · 58 elements in 5 layers · hash `b2ff6452` ([standalone SVG](mounts/pentax-645-lens-rear.svg))
 
-**Axial / register schematic** — viewBox `-79 -48 88 92` · 12 elements in 2 layers · hash `be478445` ([standalone SVG](mounts/pentax-645-axial.svg))
+**Axial / register schematic** — viewBox `-79 -50 89 96` · 12 elements in 2 layers · hash `5d9f667e` ([standalone SVG](mounts/pentax-645-axial.svg))
 
 #### Camera-side front-view geometry
 
 | Feature ID | Type | Profile | Center | Start | End | Inner r | Outer r |
 |---|---|---|---|---|---|---|---|
 | `body-throat` | body_throat | `pentax-645/base` | 0° | 0° | 360° | 0 | 30.6 |
-| `body-mount-ring` | mount_ring | `pentax-645/base` | 0° | 0° | 360° | 30.6 | 36 |
+| `body-mount-ring` | mount_ring | `pentax-645/base` | 0° | 0° | 360° | 30.6 | 37.5 |
 | `body-slot-1` | bayonet_receiving_slot | `pentax-645/base` | 66° | 28° | 104° | 28.1 | 30.6 |
 | `body-slot-2` | bayonet_receiving_slot | `pentax-645/base` | 188.75° | 163° | 214.5° | 28.1 | 30.6 |
 | `body-slot-3` | bayonet_receiving_slot | `pentax-645/base` | 293° | 261.5° | 324.5° | 28.1 | 30.6 |
-| `body-index-mark` | index_mark | `pentax-645/base` | 305° | 305° | 305° | not_applicable | 36.5 |
-| `body-lock-pin` | lock_pin | `pentax-645/base` | unknown | unknown | unknown | unknown | unknown |
+| `body-index-mark` | index_mark | `pentax-645/base` | 300° | 300° | 300° | not_applicable | 36.5 |
+| `body-lock-pin` | lock_pin | `pentax-645/base` | 179.5° | 176° | 183° | 29.2 | 30.6 |
 
 #### Lens-side rear-view geometry
 
@@ -3750,8 +3776,8 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | `lens-lug-1` | bayonet_lug | `pentax-645/base` | 309° | 293.5° | 324.5° | 28.1 | 30.1 |
 | `lens-lug-2` | bayonet_lug | `pentax-645/base` | 57.75° | 28° | 87.5° | 28.1 | 30.1 |
 | `lens-lug-3` | bayonet_lug | `pentax-645/base` | 192.25° | 166.5° | 218° | 28.1 | 30.1 |
-| `lens-index-mark` | index_mark | `pentax-645/base` | 305° | 305° | 305° | not_applicable | 35.5 |
-| `lens-lock-notch` | lock_notch | `pentax-645/base` | unknown | unknown | unknown | unknown | unknown |
+| `lens-index-mark` | index_mark | `pentax-645/base` | 300° | 300° | 300° | not_applicable | 35.5 |
+| `lens-lock-notch` | lock_notch | `pentax-645/base` | 179.5° | 176° | 183° | 29.2 | 30.1 |
 
 #### Electrical contacts
 
@@ -3795,6 +3821,18 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | lens | 10 | `pentax-645/af` | 22.5° | 25.4 | pin j: LS/ACK |
 | lens | 11 | `pentax-645/af` | 28.5° | 25.4 | pin k: Fmin3/RES |
 | lens | 12 | `pentax-645/af` | 35° | 25.4 | pin l: A/M |
+| body | 1 | `pentax-645/af2` | 325° | 25.4 | pin at the 645 AF a position (645 AF role Fmin2/DATA) |
+| body | 2 | `pentax-645/af2` | 331.5° | 25.4 | pin at the 645 AF b position (645 AF role Fmin1/SCK) |
+| body | 3 | `pentax-645/af2` | 338° | 25.4 | pin at the 645 AF c position (645 AF role Fmax1) |
+| body | 4 | `pentax-645/af2` | 344° | 25.4 | pin at the 645 AF d position (645 AF role Fmax2) |
+| body | 5 | `pentax-645/af2` | 350.5° | 25.4 | pin at the 645 AF e position (645 AF role (dummy)) |
+| body | 6 | `pentax-645/af2` | 356.5° | 25.4 | pin at the 645 AF f position (645 AF role PGND); gold-coloured in the 645Z maker photograph |
+| body | 7 | `pentax-645/af2` | 3° | 25.4 | pin at the 645 AF g position (645 AF role VLENS (VBATT)); gold-coloured in the 645Z maker photograph |
+| body | 8 | `pentax-645/af2` | 9° | 25.4 | pin at the 645 AF h position (645 AF role LENS N/O) |
+| body | 9 | `pentax-645/af2` | 15.5° | 25.4 | pin at the 645 AF i position (645 AF role CONTL/VDD); gold-coloured in the 645Z maker photograph |
+| body | 10 | `pentax-645/af2` | 22.5° | 25.4 | pin at the 645 AF j position (645 AF role LS/ACK) |
+| body | 11 | `pentax-645/af2` | 28.5° | 25.4 | pin at the 645 AF k position (645 AF role Fmin3/RES) |
+| body | 12 | `pentax-645/af2` | 35° | 25.4 | pin at the 645 AF l position (645 AF role A/M) |
 
 #### Mechanical couplings
 
@@ -3809,19 +3847,19 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 | Plane | z (mm) | Diameter (mm) |
 |---|---|---|
-| `flange_datum` | 0 | 72 |
+| `flange_datum` | 0 | 75 |
 | `bayonet_lug_engagement` | 1.2 | 60.2 |
 | `sensor_film_plane` | -70.87 | 69.7 |
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/pentax-645.mount.ts` (75045 bytes, content hash `f26d5f22`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/pentax-645.mount.ts` (92498 bytes, content hash `19b9631e`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `p645-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
+| `p645-1` | secondary | “Flange focal distance,” Wikipedia, revision 1389053397 (2026-12-01). Accessed 2026-12-03. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
 | `p645-2` | secondary | Pentax 645 mount visual references. Accessed 2026-06-06. | [snapshot](unknown) | unknown | low |
 | `p645-3` | secondary | “Lens mount,” Wikipedia, table row “Pentax 645”. Accessed 2026-11-21. | [snapshot](https://en.wikipedia.org/w/index.php?title=Lens_mount&oldid=1385498741) | 2026-11-21 | low |
 | `p645-p1` | patent | US6341902B1, "Photographic lens recognition system for a camera body," Asahi Kogaku Kogyo K.K., priority JP 09-336028 (1997-12-05). Accessed 2026-11-21. | [snapshot](https://patentimages.storage.googleapis.com/48/94/2c/fd55faa9c410d2/US6341902.pdf) | 2026-11-21 | high |
@@ -3830,16 +3868,17 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | `p645-m2` | official | PENTAX 645Z Menu Reference, main specifications, Ricoh Imaging Co., Ltd. Accessed 2026-11-21. | [snapshot](https://www.manualslib.com/manual/878377/Pentax-645-Z.html) | 2026-11-21 | high |
 | `p645-m3` | official | PENTAX 645D Operating Manual, maker PDF hosted by Ricoh Imaging. Accessed 2026-11-21. | [snapshot](https://www.manualslib.com/manual/417746/Pentax-645d.html) | 2026-11-21 | medium |
 | `p645-m4` | official | ペンタックス645 使用説明書 (Pentax 645 operating manual), Asahi Optical Co., Ltd. Accessed 2026-11-21. | [snapshot](https://www.ricoh-imaging.co.jp/japan/support/man-pdf/645-2.pdf) | 2026-11-21 | high |
+| `p645-m5` | official | PENTAX 645Z product pages, “Externals” (nomenclature photograph of the body front without a lens), Ricoh Imaging Co., Ltd. Accessed 2026-12-03. | [snapshot](https://www.ricoh-imaging.co.jp/english/products/645z/appearance/img/bod_img_01.jpg) | 2026-12-03 | medium |
 
 #### Open questions
 
-- Claw and lug angles are scaled from US6341902B1 FIGS. 2 to 5, which state no angle or scale. Readings repeat to about 1 degree between the old and new figures except the narrow lug (lens-lug-1), drawn 31 degrees wide in FIG. 4 and 45.5 degrees in FIG. 2. Which sectors of the lens figures are lugs is inferred, not labelled: only the 59.5, 51.5 and 31 degree sectors fit through the 63.5, 59 and 47 degree body gaps. The bottom lug is drawn running 3.5 degrees past its claw (218 against 214.5 degrees), which is within the figure tolerance. _(A dimensioned Pentax bayonet drawing, a 645 / 645N service manual with mount-part drawings, or a measured lens and body. Searched: Google Patents pages for Asahi contact patents (US4653889A and JPS60243643A are K-mount; US5570153A is a joint Asahi/Nikon two-format bayonet), Ricoh manual downloads, Wikipedia, iso3200.org; a Google Patents search for Asahi bayonet-mount and lens-contact filings from 1960 to 2002 (136 results read by title). JPS60201328A (Asahi, 1984, mount locking device) is not tied to a camera model and Google Patents carries no figures for it; J-PlatPat document display was under maintenance on 2026-11-21.)_
+- Claw and lug angles are scaled from US6341902B1 FIGS. 2 to 5, which state no angle or scale. Readings repeat to about 1 degree between the old and new figures except the narrow lug (lens-lug-1), drawn 31 degrees wide in FIG. 4 and 45.5 degrees in FIG. 2. Which sectors of the lens figures are lugs is inferred, not labelled: only the 59.5, 51.5 and 31 degree sectors fit through the 63.5, 59 and 47 degree body gaps. The bottom lug is drawn running 3.5 degrees past its claw (218 against 214.5 degrees), which is within the figure tolerance. _(A dimensioned Pentax bayonet drawing, a 645 / 645N service manual with mount-part drawings, or a measured lens and body. Searched: Google Patents pages for Asahi contact patents (US4653889A and JPS60243643A are K-mount; US5570153A is a joint Asahi/Nikon two-format bayonet), Ricoh manual downloads, Wikipedia, iso3200.org; a Google Patents search for Asahi bayonet-mount and lens-contact filings from 1960 to 2002 (136 results read by title). JPS60201328A (Asahi, 1984, mount locking device) is not tied to a camera model and Google Patents carries no figures for it; J-PlatPat document display was under maintenance on 2026-11-21. Pass 2 (2026-12-03): no 645 / 645N / 645NII service manual was found online (web search; the Ricoh download page carries operating manuals only); the 645Z maker photograph [p645-m5] shows the bottom claw ending near 6 o'clock, consistent with FIG. 5 within its resolution, but is too small to re-measure claw edges.)_
 - Lock rotation angle is not stated by any source found. The 60 degree value is the earlier estimate; turning the locked lugs back until each clears its entry gap admits about 60 to 64 degrees on the patent-figure edges. Direction (clockwise from the front) is stated by the maker manuals. _(Maker service data or a measured sample.)_
-- Lock pin and lock notch positions are unknown and render as placeholders at 0 degrees. Candidates: near the lens unlock button (about 235 degrees in the 645D manual drawing) or the unlabelled notch in lens-lug-3 of US6341902B1 FIGS. 2 and 4 (about 180 degrees with the lens locked). _(Service manual exploded view or a measured body.)_
-- Throat 61.2 mm is an uncited Wikipedia table value; no maker, patent or service figure for it was found. Every radius scaled from the patent figures (lug root 28.1, lug tip 30.1, pin circle 25.4, rear opening 22.1 mm) is a ratio of that throat and moves with it. The 70.87 mm register is also still secondary: the Ricoh 645 lens line-up PDF Wikipedia cites for it no longer states a register. _(Maker drawing or calibrated measurement.)_
-- Both outer diameters, the mount-ring outer radii, the index-mark radii, lug thickness, the lug-engagement plane, the aperture coupling (drawn outside the throat radius, which cannot be right) and the four mount screws still rest only on the unreferenced imagery source p645-2. The same patent-figure ratios would give about 67 mm (body ring) and 65 mm (lens ring) outer diameters, but those outer circles are not corroborated between figures and were not adopted. _(Measured sample or service manual. US6341902B1 FIGS. 2 and 4 also show three unlabelled arc windows in the lens rear ring that may include the aperture lever slot.)_
+- Lock pin and notch are placed at 176 to 183 degrees (centre 179.5) from the unlabelled notch that US6341902B1 FIGS. 2 and 4 cut into the outer edge of the bottom lens lug, measured from the lug tip in to 0.95 of the throat radius in both figures. Reading it as the lock notch is an inference: neither figure labels it, no source draws the body pin, and the 645Z maker photograph does not show a pin at its resolution (the step in the throat edge near 6 o'clock there is the bottom claw's edge). The other candidate is a pin near the lens unlock button (about 231 to 235 degrees). Pin depth and notch thickness are unknown. _(Service manual exploded view or a measured body and lens. DE3506554A1/C2 and JPS60201328A (Asahi, priority 1984-03-26, inventor T. Shono, “mount locking device”) describe a lock pin sliding radially into a groove of the lens mount, which would fit a notch in the lug's outer edge, but name no camera; Google Patents carries no figures for either. The DE3506554A1 drawings (DEPATISnet, pp. 13-14, viewed 2026-12-03) show only partial arcs and sections: lock lever 15 pivots at 16 along the lower part of the mount with release button 18 at its left end as drawn (the view direction is not stated) and hook 14 entering groove 12 of lens mount 11 (FIGS. 1, 2, 6, 7), and an axial-pin variant (FIGS. 3-5, 9, 10). That layout is consistent with a notch near the bottom of the mount and the button at the lower left, but no full mount view, angle or scale is drawn, so it neither fixes nor confirms the 179.5 deg reading.)_
+- Throat 61.2 mm is an uncited Wikipedia table value; no maker, patent or service figure for it was found. Every radius scaled from the patent figures (lug root 28.1, lug tip 30.1, pin circle 25.4, rear opening 22.1 mm) is a ratio of that throat and moves with it. The 70.87 mm register is also still secondary: the Ricoh 645 lens line-up PDF Wikipedia cites for it no longer states a register. _(Maker drawing or calibrated measurement. Pass 2 (2026-12-03) found no new throat source: the Ricoh 645Z, 645D and 645NII manuals and the 645Z product pages state no mount dimension, japb.net has no 645 page, and no 645 service manual or adapter drawing turned up in web search.)_
+- The body ring outer diameter (75 mm) is now scaled from the 645Z maker photograph as 1.20 to 1.25 times the throat edge, so it moves with the uncited 61.2 mm throat; the patent-figure ratio would give about 67 mm, so the outer circle of FIGS. 3 and 5 is probably not the chrome ring's edge. The lens ring outer diameter, the lens index radius, lug thickness, the lug-engagement plane, the aperture coupling (drawn outside the throat radius, which cannot be right) and the four mount screws still rest only on the unreferenced imagery source p645-2. The 645Z photograph shows no screw heads on the chrome ring face, so the drawn screws may not be visible from the front at all. _(Measured sample or service manual. US6341902B1 FIGS. 2 and 4 also show three unlabelled arc windows in the lens rear ring that may include the aperture lever slot. The maker's 645 (1984) manual photographs (pp. 10-11) are oblique and too coarse to place the aperture lever.)_
 - 645 AF pin positions follow the patent embodiment; that the production 645N / 645NII and FA 645 lenses carry all twelve pins is not confirmed by a photograph or service document. The body-front figures (FIGS. 3 and 5) place pins j to l about 2 to 4 degrees further clockwise than the lens-rear figures used here. Pin diameter (1.3 mm) is a figure ratio and pin protrusion is unknown. _(645N service manual or a measured body and lens.)_
-- 645 AF2 power contacts are named by the maker but not located. The 645D manual drawing shows one contact arc at the top of the mount with at least ten pins visible, and the patent's twelve-pin set already includes lens power pins (PGND, VLENS), so the power contacts may lie within that arc; this is not confirmed. No lens-side 645 AF2 geometry is drawn, and which D FA 645 / DA 645 lenses omit the AF coupler or use an electromagnetic diaphragm was not sourced. _(A Hoya / Ricoh patent or service manual for the 645D or 645Z mount, or front-view photographs with a scale. contactCount records the 645 AF figure of twelve.)_
+- 645 AF2 power contacts are named by the maker but not located. The 645Z maker photograph shows twelve body pins on one arc at the top (a screw closes its left end), the same count and arc as 645 AF, so the AF2 body bank is drawn at the 645 AF patent-figure angles; the photograph is too small to measure each pin. Its 6th, 7th and 9th pins from the left are gold-coloured, which are the 645 AF PGND, VLENS and CONTL/VDD positions; that these are the maker's power contacts is not stated. No lens-side 645 AF2 geometry is drawn, and which D FA 645 / DA 645 lenses omit the AF coupler or use an electromagnetic diaphragm was not sourced. _(A Hoya / Ricoh patent or service manual for the 645D or 645Z mount, or a lens-rear photograph of a D FA 645 lens. contactCount records the twelve pins of 645 AF and of the 645Z photograph. Not searched further in pass 2 beyond the Ricoh 645Z product and manual pages (the 645Z camera manual labels the same four parts and gives no positions).)_
 
 ### `pentax-67` — Pentax 67
 
@@ -3922,13 +3961,13 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/pentax-67.mount.ts` (32398 bytes, content hash `484d91c2`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/pentax-67.mount.ts` (33965 bytes, content hash `69843cf6`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `p67-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
+| `p67-1` | secondary | “Flange focal distance,” Wikipedia, revision 1389053397 (2026-12-01). Accessed 2026-12-03. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
 | `p67-2` | secondary | Pentax 67 mount visual references. Accessed 2026-06-06. | [snapshot](unknown) | unknown | low |
 | `p67-3` | service_manual | Pentax 67II Service Manual, Product No. 27340, sections 2.16 and 6.15 (sheets 17/70, 42/70 and 43/70; viewer pages 18, 43 and 44). Accessed 2026-11-21. | [snapshot](https://www.scribd.com/document/269439309/Pentax67II-Service-Manual) | 2026-11-21 | high |
 | `p67-4` | official | Pentax 67II Operating Manual, pp. 18 and 19. Ricoh Imaging. Accessed 2026-11-21. | [snapshot](https://www.manualslib.com/manual/121756/Pentax-67ii.html?page=20) | 2026-11-21 | high |
@@ -3938,11 +3977,11 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Open questions
 
-- Inner-bayonet lug sectors are photo-scaled from unidentified imagery [p67-2]: centres 20°/140°/260°, 34° spans, lug radii and depth. The three-lug count is sourced, the geometry is not. No patent, service-manual drawing with angles, or measured sample was found. _(Measure a 6x7/67 body mount and an inner-bayonet lens rear, or find a dimensioned bayonet drawing. Searched on 2026-11-21: Google Patents for Asahi bayonet-mount filings from 1960 to 1985 (36 results); US3388647A and US3439600A (1965) turned out to be screw-mount patents, and none of the rest describes the 6x7 double bayonet.)_
+- Inner-bayonet lug sectors are photo-scaled from unidentified imagery [p67-2]: centres 20°/140°/260°, 34° spans, lug radii and depth. The three-lug count is sourced, the geometry is not. No patent, service-manual drawing with angles, or measured sample was found. _(Measure a 6x7/67 body mount and an inner-bayonet lens rear, or find a dimensioned bayonet drawing. Searched on 2026-11-21: Google Patents for Asahi bayonet-mount filings from 1960 to 1985 (36 results); US3388647A and US3439600A (1965) turned out to be screw-mount patents, and none of the rest describes the 6x7 double bayonet. Pass 2 (2026-12-03): web searches for Asahi double / inner-outer bayonet patents of 1966 to 1973 found only the Canon US3906534A / JPS4961529U / JPS544981Y2 family and the Asahi adapter family US4017878A / JPS518737U; Japanese utility models of that period carry no text or figures on Google Patents, so a J-PlatPat search (旭光学, バヨネット, 内側, 外側, 1966 to 1972) is still open. The pentaconsix.com page on Pentax 67 lenses on the Pentacon Six (TRA, 2020-21) has a near face-on photograph of a PENTAX 67-PK adapter's female 67 face (inner claws, lock button, red dot), but the adapter is screwed into an M68 thread so its clocking is arbitrary, its claw edges do not resolve at 850 px, and its maker is not stated; it gives no 67 dimension besides the 84.95 mm register. Commons File:Pentax 6×7.jpg shows a red dot at 12 o'clock on a chrome ring wearing a Hasselblad cap, apparently a lens adapter rather than the body mount; not used.)_
 - Outer-bayonet geometry is unknown. Sources give only the count (four), the symmetry (four body positions) and the lens range (400 mm to 1000 mm). Clock position, spans, radii and how the outer lens locks are not sourced, so the outer bayonet is described in the profile notes and is not drawn. _(The Pentax 67 interchangeable-lens manual (cited by the 67II manual for outer-bayonet mounting), a service manual for an outer-bayonet lens, or a measured body and 400 mm-class lens. With a source, add the outer bayonet as its own profile.)_
 - Throat is a published secondary value (72 mm, uncited in its table); the effective clear aperture, both ring outer diameters (86 mm body, 84 mm lens) and the 60° lock rotation are still photo-scaled from unidentified imagery [p67-2]. _(Measured body and lens samples, or a maker dimension drawing.)_
-- Index, lock pin, aperture lever and mount screws are placed from undimensioned figures. The red-dot index (285°) is scaled from a perspective manual figure, about ±15°. The lock pin (90°) is known only to sit on the right-hand side seen from the front. The aperture stop-down lever (55°, 34 mm radius) and the screw pitch circle and clock angles rest on unidentified imagery [p67-2]; the four-screw count is from the service manual. The aperture-value coupler ring (O-K102) and the lens tab that drives it are not drawn. _(The Asahi Pentax 6x7 service manual (Product No. 23400) exploded views read page by page, or a measured body and lens rear.)_
-- The low-confidence imagery source [p67-2] still carries drawn features: the inner lug sectors, ring diameters, lock rotation angle, aperture lever, and screw pitch circle. Patent searches for the Asahi dual bayonet and its aperture coupling (1965 to 1972) found nothing; US4017878A and DE1900677A1 are Asahi screw-to-bayonet adapter patents that do not describe this mount. _(Replace [p67-2] once the values above have a dimensioned or measured source.)_
+- Index, lock pin, aperture lever and mount screws are placed from undimensioned figures. The red-dot index (285°) is scaled from a perspective manual figure, about ±15°. The lock pin (90°) is known only to sit on the right-hand side seen from the front. The aperture stop-down lever (55°, 34 mm radius) and the screw pitch circle and clock angles rest on unidentified imagery [p67-2]; the four-screw count is from the service manual. The aperture-value coupler ring (O-K102) and the lens tab that drives it are not drawn. _(The Asahi Pentax 6x7 service manual (Product No. 23400) exploded views read page by page, or a measured body and lens rear. Pass 2: no online copy of the 6x7 service manual was found; the 67II service manual on manualslib renders its exploded illustrations (from viewer p. 73) only as page images, whose text layer lists part numbers without positions.)_
+- The low-confidence imagery source [p67-2] still carries drawn features: the inner lug sectors, ring diameters, lock rotation angle, aperture lever, and screw pitch circle. Patent searches for the Asahi dual bayonet and its aperture coupling (1965 to 1972) found nothing; US4017878A and DE1900677A1 are Asahi screw-to-bayonet adapter patents that do not describe this mount. _(Replace [p67-2] once the values above have a dimensioned or measured source. Not replaced in pass 2: the images found (the pentaconsix.com adapter photograph and the maker manuals' oblique photographs and drawings) cannot place the inner claws to better than the existing estimate.)_
 
 ### `pentax-k` — Pentax K
 
@@ -4113,9 +4152,9 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 **Camera-side front view** — viewBox `-37 -38 74 75` · 55 elements in 5 layers · hash `65c4a904` ([standalone SVG](mounts/samsung-nx-camera-front.svg))
 
-**Lens-side rear view** — viewBox `-35 -37 70 72` · 46 elements in 4 layers · hash `e6fbb89a` ([standalone SVG](mounts/samsung-nx-lens-rear.svg))
+**Lens-side rear view** — viewBox `-36 -37 71 72` · 46 elements in 4 layers · hash `36d2f8f8` ([standalone SVG](mounts/samsung-nx-lens-rear.svg))
 
-**Axial / register schematic** — viewBox `-32 -41 40 78` · 14 elements in 2 layers · hash `ed3f9133` ([standalone SVG](mounts/samsung-nx-axial.svg))
+**Axial / register schematic** — viewBox `-32 -41 40 78` · 14 elements in 2 layers · hash `5ec6867b` ([standalone SVG](mounts/samsung-nx-axial.svg))
 
 #### Camera-side front-view geometry
 
@@ -4135,11 +4174,11 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 |---|---|---|---|---|---|---|---|
 | `lens-throat` | lens_throat | `samsung-nx/base` | 0° | 0° | 360° | 0 | 20 |
 | `lens-mount-ring` | lens_mount_ring | `samsung-nx/base` | 0° | 0° | 360° | 20 | 28.5 |
-| `lens-lug-1` | bayonet_lug | `samsung-nx/base` | 3.5° | 336° | 31° | 21 | 23.5 |
-| `lens-lug-2` | bayonet_lug | `samsung-nx/base` | 118.5° | 87° | 150° | 21 | 23.5 |
-| `lens-lug-3` | bayonet_lug | `samsung-nx/base` | 252.5° | 228° | 277° | 21 | 23.5 |
+| `lens-lug-1` | bayonet_lug | `samsung-nx/base` | 2.7° | 333.9° | 31.5° | 20.6 | 21.9 |
+| `lens-lug-2` | bayonet_lug | `samsung-nx/base` | 120.2° | 88.7° | 151.7° | 20.6 | 21.9 |
+| `lens-lug-3` | bayonet_lug | `samsung-nx/base` | 249.1° | 225.3° | 272.9° | 20.6 | 21.9 |
 | `lens-index-mark` | index_mark | `samsung-nx/base` | 300° | unknown | unknown | unknown | 29 |
-| `lens-lock-notch` | lock_notch | `samsung-nx/base` | 90° | unknown | unknown | unknown | 26.5 |
+| `lens-lock-notch` | lock_notch | `samsung-nx/base` | 90° | 87.8° | 92.1° | 25 | 28.2 |
 
 #### Electrical contacts
 
@@ -4153,14 +4192,14 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | body | 6 | `samsung-nx/base` | 13.5° | 18 | power group: one of GND, DP, MP (per-pin order not established) |
 | body | 7 | `samsung-nx/base` | 22.5° | 18 | power group: one of GND, DP, MP (per-pin order not established) |
 | body | 8 | `samsung-nx/base` | 31.5° | 18 | power group: one of GND, DP, MP (per-pin order not established) |
-| lens | 1 | `samsung-nx/base` | 328.5° | 18 | interface signal: one of SIO3_SCK, SIO3_MISO, SIO3_MOSI, LENS_SYNC, LENS_RB (per-pin order not established) |
-| lens | 2 | `samsung-nx/base` | 337.5° | 18 | interface signal: one of SIO3_SCK, SIO3_MISO, SIO3_MOSI, LENS_SYNC, LENS_RB (per-pin order not established) |
-| lens | 3 | `samsung-nx/base` | 346.5° | 18 | interface signal: one of SIO3_SCK, SIO3_MISO, SIO3_MOSI, LENS_SYNC, LENS_RB (per-pin order not established) |
-| lens | 4 | `samsung-nx/base` | 355.5° | 18 | interface signal: one of SIO3_SCK, SIO3_MISO, SIO3_MOSI, LENS_SYNC, LENS_RB (per-pin order not established) |
-| lens | 5 | `samsung-nx/base` | 4.5° | 18 | interface signal: one of SIO3_SCK, SIO3_MISO, SIO3_MOSI, LENS_SYNC, LENS_RB (per-pin order not established) |
-| lens | 6 | `samsung-nx/base` | 13.5° | 18 | power group: one of GND, DP, MP (per-pin order not established) |
-| lens | 7 | `samsung-nx/base` | 22.5° | 18 | power group: one of GND, DP, MP (per-pin order not established) |
-| lens | 8 | `samsung-nx/base` | 31.5° | 18 | power group: one of GND, DP, MP (per-pin order not established) |
+| lens | 1 | `samsung-nx/base` | 327.3° | 18 | interface signal: one of SIO3_SCK, SIO3_MISO, SIO3_MOSI, LENS_SYNC, LENS_RB (per-pin order not established) |
+| lens | 2 | `samsung-nx/base` | 336.2° | 18 | interface signal: one of SIO3_SCK, SIO3_MISO, SIO3_MOSI, LENS_SYNC, LENS_RB (per-pin order not established) |
+| lens | 3 | `samsung-nx/base` | 345.2° | 18 | interface signal: one of SIO3_SCK, SIO3_MISO, SIO3_MOSI, LENS_SYNC, LENS_RB (per-pin order not established) |
+| lens | 4 | `samsung-nx/base` | 354.4° | 18 | interface signal: one of SIO3_SCK, SIO3_MISO, SIO3_MOSI, LENS_SYNC, LENS_RB (per-pin order not established) |
+| lens | 5 | `samsung-nx/base` | 3.4° | 18 | interface signal: one of SIO3_SCK, SIO3_MISO, SIO3_MOSI, LENS_SYNC, LENS_RB (per-pin order not established) |
+| lens | 6 | `samsung-nx/base` | 13.9° | 18 | power group: one of GND, DP, MP (per-pin order not established) |
+| lens | 7 | `samsung-nx/base` | 24.3° | 18 | power group: one of GND, DP, MP (per-pin order not established) |
+| lens | 8 | `samsung-nx/base` | 32.7° | 18 | power group: one of GND, DP, MP (per-pin order not established) |
 
 #### Mechanical couplings
 
@@ -4173,33 +4212,38 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 | Plane | z (mm) | Diameter (mm) |
 |---|---|---|
 | `flange_datum` | 0 | 60 |
-| `bayonet_lug_engagement` | 1.2 | 47 |
+| `bayonet_lug_engagement` | 1.2 | 43.8 |
 | `electrical_contact_plane` | 0.5 | 36 |
 | `sensor_film_plane` | -25.5 | 28.35 |
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/samsung-nx.mount.ts` (54327 bytes, content hash `17158446`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/samsung-nx.mount.ts` (63608 bytes, content hash `b42df121`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `snx-1` | secondary | “Samsung NX-mount,” Wikipedia. Accessed 2026-08-02. | [snapshot](http://web.archive.org/web/20260623060500/https://en.wikipedia.org/wiki/Samsung_NX-mount) | 2026-06-23 | medium |
+| `snx-1` | secondary | “Samsung NX-mount,” Wikipedia, revision of 2026-06-10 (oldid 1358645978). Accessed 2026-12-03. | [snapshot](https://en.wikipedia.org/w/index.php?title=Samsung_NX-mount&oldid=1358645978) | 2026-12-03 | medium |
 | `snx-2` | official | Samsung NX10 User Manual, version 1.3, pp. 17 and 21. Accessed 2026-08-02. | [snapshot](https://nxfiles.nx.tc/files/NX10/Manual/NX10_English.pdf) | 2026-08-02 | medium |
 | `snx-3` | service_manual | Samsung Electronics, NX200 Service Manual (NX200_ENG_SM_110921), 2011: p. 3-13 (PDF p. 26) front photo “Remove the 4 screws”, M.SCREW(M1.7X5/NI), and the mount-plate exploded photo; p. 7-4 (PDF p. 66) flange-back adjust value; p. 8-8 (PDF p. 81) Inner Mount Holder Assy exploded view and parts list. Accessed 2026-11-21. | [snapshot](https://nxfiles.nx.tc/files/NX200/Service-Manual/NX200_ENG_SM_110921.pdf) | 2026-11-21 | medium |
 | `snx-4` | service_manual | Samsung Electronics, NX300 Service Manual, 2013: p. 3-13 (PDF p. 27) Figs. 3-23 and 3-24, “Remove the 4 screws” and the PLATE-MOUNT LENS / MOUNT-INNER / SHAFT-LENS DETECT sequence; PDF p. 71 flange-back adjust specification; PDF pp. 9–10 body dimensions. Accessed 2026-11-21. | [snapshot](https://nxfiles.nx.tc/files/NX300/Service-Manual/Samsung_NX300_Service_manual.pdf) | 2026-11-21 | medium |
 | `snx-5` | service_manual | Samsung Electronics, NX10 Service Manual: pp. 3-6 and 3-7 (PDF pp. 23–24) Mount Holder Assembly exploded view and parts list (MOUNT LENS, SCREW 2.0*6.0 PAN x4, SHAFT LENS LOCK, SHAFT LENS DETECT, ASSY-BASE IF PIN); p. 7-5 (PDF p. 53) Lens PCB signal names. Accessed 2026-11-21. | [snapshot](https://nxfiles.nx.tc/files/NX10/Service-Manual/Samsung_NX10_Service_manual.pdf) | 2026-11-21 | high |
 | `snx-6` | service_manual | Samsung Electronics, NX Lens XL1103 (85 mm F1.4 ED SSA) Service Manual, 2011: p. 3-2 (PDF p. 11) Figs. 3-1 and 3-2, lens-rear photographs. Accessed 2026-11-21. | [snapshot](https://nxfiles.nx.tc/files/Lens/Service-Manual/XL1103_LENS_ENG_121024_85mm.pdf) | 2026-11-21 | medium |
 | `snx-7` | service_manual | Samsung Electronics, NX Lens XL1012 (30 mm F2) Service Manual, 2011: p. 1-1 (PDF p. 3) “Max. Diameter x Length 61.5x21.5mm”; p. 2-1 (PDF p. 4) “Align the red mark on the lens with the red mark on the camera body … Rotate the lens clockwise until it locks into place”; p. 4-2 (PDF p. 14) lens-rear photograph. Accessed 2026-11-21. | [snapshot](https://nxfiles.nx.tc/files/Lens/Service-Manual/XL1012_LENS_ENG_121015_30mm.pdf) | 2026-11-21 | low |
+| `snx-8` | patent_figure | K.-H. Noh (Samsung Electronics Co., Ltd.), “Camera lens,” US D718,361 S, filed 2013-07-05 (priority KR 30-2013-0000774, 2013-01-05), issued 2014-11-25: FIG. 7 bottom view, drawing sheet 7 of 7. Read from the 300 dpi sheet image, 2026-12-03. | [snapshot](https://patentimages.storage.googleapis.com/5c/35/75/9ad968b0830ef9/USD718361.pdf) | 2026-12-03 | medium |
+| `snx-9` | patent_figure | Samsung Electronics Co., Ltd., “Camera lens,” US D718,362 S, filed 2013-07-05 (priority KR 30-2013-0000775, 2013-01-05), issued 2014-11-25: FIG. 7 bottom view, drawing sheet 5 of 5. Read from the 300 dpi sheet image, 2026-12-03. | [snapshot](https://patentimages.storage.googleapis.com/1c/f1/58/19c3df3ac74b9d/USD718362.pdf) | 2026-12-03 | medium |
+| `snx-10` | patent_figure | Samsung Electronics Co., Ltd., “Camera lens,” US D721,121 S, filed 2013-11-26 (priority KR 30-2013-0030761, 2013-06-14), issued 2015-01-13: FIG. 7 bottom view, drawing sheet 4 of 6 (mount drawn in broken lines). Read from the 300 dpi sheet image, 2026-12-03. | [snapshot](https://patentimages.storage.googleapis.com/ea/6b/30/52fd8e2e7c8b5a/USD721121.pdf) | 2026-12-03 | low |
+| `snx-11` | secondary | DPReview, “Samsung NX10 Preview,” 2010: Key Features list and the Samsung cross-section diagram comparing the NX10 with a DSLR. Accessed 2026-12-03. | [snapshot](https://www.dpreview.com/wp-content/uploads/2013/01/2092566163-Images-xsectNX.jpeg) | 2026-12-03 | medium |
 
 #### Open questions
 
-- No dimensioned drawing or patent with stated NX mount geometry was located, so lug and slot angles, lock rotation, index, lock pin, lens-detect pin, screw positions, contact pitch and both outer diameters are scaled from service-manual photographs (angles about +/-3-4 deg, diameters about +/-2 mm). Searched: Samsung NX10, NX200, NX300 and NX1 body service manuals and the 30 mm, 18-55 mm and 85 mm lens service manuals (parts lists and photos only, no mount drawings); Samsung patents KR10-2012-0138199 and KR10-2012-0138201 (lens communication, no geometry), KR101567816B1 / US8414204B2 lens adapter and US2010/0166417A1 (no dimensions or angles). _(Upgrade from a Samsung mechanical drawing, a mount patent with stated angles, or a measured NX body and lens.)_
-- Bayonet radial bands (21 to 23.5 mm), lug depth and thickness (1.8 mm), lens rear opening (20 mm radius), contact pad width, height and protrusion, lock-pin protrusion and the drawn screw diameter are unscaled stand-ins carried over from the first draft. Lens lugs are stored on their slot's centre angle; the lens photos put them within 2.5 deg of that. _(Measure a body mount plate, MOUNT-INNER ring and lens mount, or find a drawing.)_
-- The commonly published 42 mm mount diameter is secondary-sourced and it is unclear which diameter it denotes. Photo scaling puts the mount-plate opening near 45 mm and the claw-to-claw and lens-lug diameters near 40-42 mm. _(Confirm whether 42 mm denotes the clear throat or another mount-diameter convention.)_
-- The 25.5 mm register is secondary-sourced. The NX200 and NX300 service manuals give a mount-to-CMOS flange-back adjust value of 25.55 mm (-35/+15, printed “mm” but evidently micrometres), measured on a Kyoritsu RSM-5000; that band does not include 25.50 mm, so it may be a mechanical distance that allows for the sensor cover glass. _(Find a Samsung statement of the design register, or establish what the service adjust value measures.)_
-- Contact functions are known only as groups: five interface pins (contacts 1-5) and three power pins (contacts 6-8, release-button side), with signal names from the NX10 Lens PCB. Which pin carries which signal is not established; the lens-side sixth pad is wider than the rest. _(Trace an NX body contact block or lens flex to assign each signal to its pin.)_
+- No dimensioned drawing or patent with stated NX mount geometry was located. Body claw angles, lock rotation, body index, lock pin, lens-detect pin, body screw positions, body pin pitch and both outer diameters are scaled from service-manual photographs (angles about +/-3-4 deg, diameters about +/-2 mm). Lens lugs, lens pads and the lens lock slot are read from three undimensioned Samsung lens design-patent bottom views (snx-8 to snx-10, about +/-1 deg), so they stay photo_scaled. Searched in the first pass: Samsung NX10, NX200, NX300 and NX1 body service manuals and the 30 mm, 18-55 mm and 85 mm lens service manuals (parts lists and photos only, no mount drawings); Samsung patents KR10-2012-0138199 and KR10-2012-0138201 (lens communication, no geometry), KR101567816B1 / US8414204B2 lens adapter and US2010/0166417A1 (no dimensions or angles). _(Upgrade from a Samsung mechanical drawing, a mount patent with stated angles, or a measured NX body and lens. Searched in this pass (2026-12-03): Google Patents pages for Samsung lens and camera design patents (US D718,361 S, US D718,362 S and US D721,121 S used; US D709,119 S, US D721,752 S, US D700,230 S and US D635,604 S show no NX mount), web searches in English and Korean (삼성전자 교환렌즈 마운트 베이오넷 특허) for Samsung NX mount, lens-detect and contact patents (none found), DPReview's NX10 preview, the Wikipedia article's references, and searches for third-party NX adapter or body-cap drawings with dimensions (none found). A Samsung NX body design patent with a lens-off front view would put the body claws on the same footing as the lens lugs; none was identified.)_
+- The body claw radial band (21 to 23.5 mm), lug depth and thickness (1.8 mm), lens rear opening (20 mm radius), body pin width, height and protrusion, lock-pin protrusion and the drawn screw diameter are unscaled stand-ins carried over from the first draft. The lens lug band (20.6 to 21.9 mm), lens pad sizes and lock-slot extent now come from US D718,361 S pixel ratios, but their absolute scale rests on the photo-scaled 18 mm contact radius (about +/-0.7 mm on the lug radii). The drawing's lock-slot and pad radii agree in ratio with the photo-scaled 26.5 mm lock-pin and 18 mm contact radii (1.48 vs 1.47). _(Measure a body mount plate, MOUNT-INNER ring and lens mount, or find a drawing.)_
+- The commonly published 42 mm mount diameter is secondary-sourced and it is unclear which diameter it denotes; Wikipedia's comparison table gives it without a citation under the heading “Ext. diameter”, which cannot be the mount plate (photo-scaled near 60 mm). Photo scaling puts the mount-plate opening near 45 mm and the claw-to-claw diameter near 40-42 mm. Scaled from US D718,361 S, the lens barrel between the lugs is about 41.2 mm across and the lug tips about 43.8 mm, so the body claw opening lies between them and 42 mm fits a throat (claw-to-claw) diameter. _(Confirm whether 42 mm denotes the clear throat or another mount-diameter convention. Searched in this pass: DPReview's NX10 preview (gives 25.5 mm only), the Wikipedia article's references (none attached to the figure), Samsung newsroom NX articles (site did not answer).)_
+- Lens lug 1 differs between the design-patent lenses: US D718,361 S and US D718,362 S (and the 85 mm and 30 mm photos) put it at about 334-31.5 deg, while US D721,121 S, a different lens, puts it at about 327-26.5 deg. Lugs 2 and 3, the pads and the lock slot agree within 2 deg across all three. Either lens lug 1 varies between NX lenses or one drawing is inexact; the stored lugs follow US D718,361 S. _(Compare the rears of several NX lenses, or find a Samsung mount drawing.)_
+- The 25.5 mm register is secondary-sourced (Wikipedia, and DPReview's NX10 preview, which reproduces a Samsung diagram labelled 25.5 mm). The NX200 and NX300 service manuals give a mount-to-CMOS flange-back adjust value of 25.55 mm (-35/+15, printed “mm” but evidently micrometres), measured on a Kyoritsu RSM-5000; that band does not include 25.50 mm, so it may be a mechanical distance that allows for the sensor cover glass. _(Find a Samsung statement of the design register, or establish what the service adjust value measures.)_
+- Contact functions are known only as groups: five interface pins (contacts 1-5) and three power pins (contacts 6-8, release-button side), with signal names from the NX10 Lens PCB. Which pin carries which signal is not established. The design-patent drawings show the lens pads unevenly pitched (9 deg over pads 1-5, then about 10.5, 10.4 and 8.4 deg) with pad 6 about 2.8 mm and pad 7 about 2.2 mm wide against 1.9 mm for the rest; the body pins keep the even 9 deg pitch read from the body photos, which leaves each pin within 2 deg of its pad, inside the photo error. No body drawing was found to settle the body pin spacing. _(Trace an NX body contact block or lens flex to assign each signal to its pin; read the body pin spacing from a straight-on body photograph or drawing. Searched in this pass: web searches for an NX lens pinout or protocol write-up (none found).)_
 - Mount-plate screw thread differs by body: SCREW 2.0*6.0 PAN on the NX10, M1.7x5 on the NX200. The screw count (4) is from the parts lists; the pitch circle and 45 deg positions are photo-scaled, and the drawn diameter is a stand-in. _(Minor feature; settle with a measured body or drawing.)_
 
 ### `sigma-sa` — Sigma SA
@@ -4310,13 +4354,13 @@ None — fully electronic.
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/sigma-sa.mount.ts` (57069 bytes, content hash `839f6e9d`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/sigma-sa.mount.ts` (59041 bytes, content hash `ad2eff38`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
 | Ref | Type | Citation | Archive | Captured | Confidence |
 |---|---|---|---|---|---|
-| `ssa-1` | secondary | “Flange focal distance,” Wikipedia. Accessed 2026-06-06. | [snapshot](http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance) | 2026-05-26 | medium |
+| `ssa-1` | secondary | “Flange focal distance,” Wikipedia, revision of 2026-12-01 (oldid 1389053397). Accessed 2026-12-03. | [snapshot](https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397) | 2026-12-03 | medium |
 | `ssa-2` | secondary | P. Buttler, “Lens Mounts: Sigma SA mount,” JAPB (japb.net), updated May 2025, with the annotated rear photograph of a Sigma 18-50mm 1:3.5-5.6 DC. Accessed 2026-11-21. | [snapshot](https://japb.net/wp-content/uploads/2025/05/ID-Sigma-SA.jpg) | 2026-11-21 | medium |
 | `ssa-3` | secondary | P. Buttler, photograph of a Sigma SA-300 body mount, in “Lens Mounts: Sigma SA mount,” JAPB (japb.net), updated May 2025. Accessed 2026-11-21. | [snapshot](https://japb.net/wp-content/uploads/2025/05/Sigma-sa-300-dual-mount.jpg) | 2026-11-21 | low |
 | `ssa-4` | secondary | P. Buttler, rear photograph of a Sigma 30 mm f/1.4 EX HSM, in “Lens Mounts: Sigma SA mount,” JAPB (japb.net), updated May 2025. Accessed 2026-11-21. | [snapshot](https://japb.net/wp-content/uploads/2025/05/SA-30f1.4-1-s-l1600.jpg) | 2026-11-21 | medium |
@@ -4328,10 +4372,10 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Open questions
 
-- Lug and slot angles are photo-scaled from the bayonet outline JAPB drew on one lens rear photograph (about ±3°; the leading edge of lug 1 is hidden under an annotation marker). Body claw edges were not scaled. No Sigma drawing, service manual or patent with lug angles was found. _(Replace with a Sigma service drawing or a calibrated measurement of a body and lens. Searched: Google Patents (Sigma Corp, bayonet/mount, 1988-1996), J-PlatPat, Espacenet, Sigma support manuals, JAPB, Westin's mount pages, Wikimedia Commons.)_
-- Lock pin position (252°, radius 26.5 mm), the 60° lock rotation and the index position are photo-scaled. JP H04-242732 A describes the lock but gives no angles, and its figures could not be viewed (J-PlatPat document display was under maintenance and Espacenet was behind a bot check on 2026-11-21). _(Confirm against a dimensioned drawing or measured sample; view the patent figures 2 and 3.)_
-- Contact pitch (about 5.8° in the five-group, 8.5° in the pair), radius (about 20.2 mm) and pad size are photo-scaled; the pinout is unknown. JAPB's text gives late lenses a 7 + 2 grouping but its 30 mm F1.4 photograph shows 8 + 2, so the late-lens pad count is unsettled. The two extra SA-300 body pins are placed from one oblique photograph. _(Measure a body and an early and a late lens; document the signal on each contact.)_
-- The outer bayonet (SA-OB) of the SA-300 to SD10 bodies has no dimensioned source. JAPB's SA-300 photograph shows relief around the ring periphery near 45-130°, 205-245° and 295-325°, but the view is too oblique to store as geometry. _(Measure a dual-bayonet body or find a Sigma drawing of the SA-OB flange.)_
+- Lug and slot angles are photo-scaled from the bayonet outline JAPB drew on one lens rear photograph (about ±3°; the leading edge of lug 1 is hidden under an annotation marker). Body claw edges were not scaled. No Sigma drawing, service manual or patent with lug angles was found. _(Replace with a Sigma service drawing or a calibrated measurement of a body and lens. Searched: Google Patents (Sigma Corp, bayonet/mount, 1988-1996), J-PlatPat, Espacenet, Sigma support manuals, JAPB, Westin's mount pages, Wikimedia Commons. Searched in this pass (2026-12-03): Google Patents family, citation and similar-document lists of JP H04-242732 A / JP 3062957 B2 (no other Sigma mount filing listed), web searches in Japanese and English for a Sigma dual-bayonet patent (シグマ 内側バヨネット 外側バヨネット 爪; none found), Sigma SA-7/SA-9/SA-300/SD9/SD10/SD14 service or repair manuals (only an SD9 parts list on elektrotanya.com, whose download could not be fetched). JAPB's unmarked 30 mm F1.4 rear photograph shows the lug 1 edge that the 18-50 mm photo hides at about 48° camera-front (±3°), consistent with the stored 50°.)_
+- Lock pin position (252°, radius 26.5 mm), the 60° lock rotation and the index position are photo-scaled. JP H04-242732 A describes the lock but gives no angles. Its Figs. 2 and 3, viewed on J-PlatPat on 2026-12-03, are an undimensioned schematic with the lock pin at about 90° and the claws at about 335-25, 80-140 and 220-280° camera-front; that layout does not match the production clocking, so the figures neither confirm nor move the lock pin. _(Confirm against a dimensioned drawing or measured sample.)_
+- Contact pitch (about 5.8° in the five-group, 8.5° in the pair), radius (about 20.2 mm) and pad size are photo-scaled; the pinout is unknown. JAPB's text gives late lenses a 7 + 2 grouping, but its straight-on 30 mm f/1.4 EX HSM photograph [ssa-4], re-counted on an enlarged crop on 2026-12-03, clearly shows eight pads in the long group plus the pair (8 + 2 = 10), so the variant draws three extra pads. Whether every late lens carries ten pads, or some carry nine as JAPB's text says, is not settled by a second lens. The two extra SA-300 body pins are placed from one oblique photograph. _(Measure a body and an early and a late lens; document the signal on each contact. Searched in this pass for a second straight-on late SA lens rear photograph: Wikimedia Commons media search (no SA lens rear), Sigma's MC-11 and MC-21 converter pages (images not labelled), B&H (blocked).)_
+- The outer bayonet (SA-OB) of the SA-300 to SD10 bodies has no dimensioned source. JAPB's SA-300 photograph shows relief around the ring periphery near 45-130°, 205-245° and 295-325°, but the view is too oblique to store as geometry. _(Measure a dual-bayonet body or find a Sigma drawing of the SA-OB flange. Searched in this pass: Sigma patents on the dual bayonet (none found on Google Patents or by web search), the Sigma SD9 parts list on elektrotanya.com (54 pages, download not fetchable), JTAT's SA-OB Nikon F adapter page cited by Wikipedia (live site has an expired certificate; only an archive.org copy exists, so it is not cited).)_
 - The throat is entered as Westin's measured lens bayonet barrel diameter (44.4 mm, ±0.3 mm); 44 mm is the commonly listed figure but no source found here states it, and the body bore was not measured. _(Measure the opening between the body claws.)_
 - Mount ring diameters and the screw pattern are photo-scaled: the body ring and its four screws from JAPB's oblique SA-300 photograph, the lens flange plate from two lens photographs. The sd Quattro photograph shows five screws, so the screw pattern is body-specific. _(Measure the ring of an SA-300-era body and of an SD14-or-later body.)_
 - Westin's section records a fixed lug inside the lens rear, between radii 17.3 mm and 20.7 mm and reaching 7 mm behind the flange. It is not drawn because its angular position and purpose are not documented. _(Identify the part on a lens sample and record its angle.)_
@@ -4661,7 +4705,7 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Machine-readable mount block
 
-Summarized, not embedded: the block is emitted by construction from `src/mounts/zeiss-contarex.mount.ts` (44134 bytes, content hash `82017310`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
+Summarized, not embedded: the block is emitted by construction from `src/mounts/zeiss-contarex.mount.ts` (45155 bytes, content hash `81a75f4b`). Read the typed source for the diffable geometry, or regenerate the full JSON with `emitMountJsonString`.
 
 #### Sources
 
@@ -4678,10 +4722,10 @@ Summarized, not embedded: the block is emitted by construction from `src/mounts/
 
 #### Open questions
 
-- No source states any Contarex mount diameter. The 46 mm bore, 58 mm body ring and 56 mm lens rear ring are the first draft's stand-ins; JAPB's lens-rear photo only fixes proportions (tab bore 0.84, openings 0.89, aperture ring 0.64 to 0.77 of the rear ring's outer radius). The clear light opening is unknown. _(Needs the Zeiss Ikon factory service manual (a German-language Contarex service manual is sold by learncamerarepair.com; not obtained) or a calibrated measurement. Searched without result: Zeiss Ikon patents DE1230309B, DE1047005B, US2830513A, US3034411A, US2926576A, US3074331A, US3075442A, US3075444A; Carl Zeiss DE1179101B; Zeiss Ikon catalogues at pacificrimcamera.com (rl/00079, 00252, 02113, 02114); JAPB; Westin; Camera-wiki; Wikipedia.)_
+- No source states any Contarex mount diameter. The 46 mm bore, 58 mm body ring and 56 mm lens rear ring are the first draft's stand-ins; JAPB's lens-rear photo only fixes proportions (tab bore 0.84, openings 0.89, aperture ring 0.64 to 0.77 of the rear ring's outer radius). The clear light opening is unknown. _(Needs the Zeiss Ikon factory service manual (a German-language Contarex service manual is sold by learncamerarepair.com; not obtained) or a calibrated measurement. Searched without result: Zeiss Ikon patents DE1230309B, DE1047005B, US2830513A, US3034411A, US2926576A, US3074331A, US3075442A, US3075444A; Carl Zeiss DE1179101B; Zeiss Ikon catalogues at pacificrimcamera.com (rl/00079, 00252, 02113, 02114); JAPB; Westin; Camera-wiki; Wikipedia. Pass 2 (2026-12-03), without result: a German web search (Contarex Bajonett Durchmesser mm Objektivanschluss Zeiss Ikon Reparatur Anleitung), which returned dealer listings and museum records; a Google Patents search for Zeiss Ikon 1955 to 1960 SLR bayonet and diaphragm-coupling patents (only the patents above, plus Compur's US3049065A, a lens-shutter camera with a body setting ring, and US2912913A / US2912914A, seen by title only); the English Wikipedia Contarex and Contarex lenses articles (no mount dimensions; their only repair-site reference, zeisscamera.com, survives only on archive.org and was not used); the Wikimedia Commons Contarex, Contarex I and Contarex Super categories (no lensless body or lens-rear photograph; the Professional photo has a lens fitted); lens-db.com timed out. A DEPATISnet search of Zeiss Ikon AG applications of 1956 to 1960 on the bayonet (Bajonettverschluss, Wechselobjektiv, Blendenkupplung) is still open.)_
 - Lug, lock pin, release button and index dot angles are scaled from two manual photos taken from above the lens axis; tab, stop key and lock groove angles from one third-party lens-rear photo (about +/-5 deg overall, +/-2 deg within the lens photo). Body lug 2 is hidden in both manual photos and is placed from the lens openings. The two visible lugs read 116 deg apart on the manuals against 108.5 deg between the matching openings on the JAPB photo; the lugs stand forward of the screw plane used to take off the foreshortening, which would open the reading that way, but this was not measured. _(Replace with dimensioned service-manual or patent values, or a straight-on photo of a bare body.)_
 - The lock rotation of about 90 deg is derived, not stated: the manuals give only the direction. It follows from the lock groove and openings on the JAPB photo against the lock pin and lugs on the manual photos (87.5 to 95 deg), and from the stop key reaching the next lug (89 to 91 deg). As stored, each body lug lies under only the spring-finger end of its tab (16, 27 and 24 deg of its 34 deg for lugs 1, 2 and 3) and stands partly in the next opening; that is what the measured edges give and it was not adjusted, so either the true turn is a few degrees short of 90 or the body angles are off by that much. _(Confirm on a camera or from the service manual.)_
-- Aperture coupling: the stored angle is the notch as photographed on a detached lens (diaphragm closed), in the locked frame; the ring turns with the aperture setting and shutter cocking, and the body-side driver is not shown in any source used. The lens-speed nose is drawn at the body lever's mid position; its angle per lens speed is not dimensioned. _(Needs the service manual or a patent on the bayonet coupling itself; none was found.)_
+- Aperture coupling: the stored angle is the notch as photographed on a detached lens (diaphragm closed), in the locked frame; the ring turns with the aperture setting and shutter cocking, and the body-side driver is not shown in any source used. The lens-speed nose is drawn at the body lever's mid position; its angle per lens speed is not dimensioned. _(Needs the service manual or a patent on the bayonet coupling itself; none was found, in pass 2 either (Google Patents; DEPATISnet not searched by agents).)_
 - Flash (Blitz) lenses: DE1230309B puts a feeler pin through a recess in the lens mount face, working a lever that passes through the body's front wall. No source gives its angle or radius, and the Professional manual does not show whether production bodies carry the lever, so no variant profile is defined. The Super Electronic's differences seen in its manual are in the body electronics, not in the mount. _(Add a flash-lens variant profile once the pin and lever are located on a lens rear and a later body (Professional, Super).)_
 - Mount screws: five are visible at about 30, 90, 210, 270 and 330 deg; a sixth at 150 deg is likely but hidden in both photos. The 54 mm pitch circle and 2 mm size are the first draft's stand-ins. Lug thickness and the axial engagement plane are unsourced stand-ins as well. _(Minor; confirm from a bare body or the service manual.)_
 

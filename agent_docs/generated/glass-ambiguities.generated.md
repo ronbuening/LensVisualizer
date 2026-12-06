@@ -12,17 +12,17 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1276** lenses scanned
-- **13796** glass elements examined
-- **2700** elements have multiple coordinate-compatible candidates
-- **496** lens files are affected
+- **1288** lenses scanned
+- **13854** glass elements examined
+- **2696** elements have multiple coordinate-compatible candidates
+- **494** lens files are affected
 - **276** ambiguous elements retain authored dPgF at the runtime g-line, independent of the selected catalog row
 - **118** ambiguous elements provide complete C/F/g indices and bypass catalog dispersion entirely
 
 | Selection criterion | Elements |
 |---|---:|
 | Smallest reference-index residual | 1572 |
-| Evidence-source priority | 830 |
+| Evidence-source priority | 826 |
 | Vendor context | 284 |
 | Stable canonical-name order | 12 |
 | Smallest Abbe residual | 2 |
@@ -1030,9 +1030,6 @@ resolves for. Per-candidate residuals are one `explainCompatibleGlassResolution`
 | `620603 — dense barium crown, SK16 class (J-SK16 HIKARI / S-BSM16 OHARA coordinate-compatible; supplier unconfirmed)` | 1.62041 / 60.30 (d) | J-SK16 — smallest d-line \|Δn\| (1.0e-8 vs 9.1e-7) | S-BSM16 (Ohara, name, vendor ✓)<br>N-SK16 (Schott, alias, vendor ✗) | 1 | [NIKON NEW NIKKOR 35mm f/2.8](../../src/lens-data/nikon/NikonNikkor35mmf28.data.ts) L6 |
 | `J-LLF6 (HIKARI catalog equivalent; LLF6-class light flint 532491, vendor unspecified)` | 1.53172 / 49.10 (d) | J-LLF6 — Annotation vendor context matches Hikari. | LLF6 (Sumita, name, vendor ✗) | 1 | [NIKON NIKKOR 28mm f/2.8 (Nikon 28Ti)](../../src/lens-data/nikon/Nikon28Ti28mmf28.data.ts) L1 |
 | `E-FD2 (HOYA catalog equivalent; SF2-class dense flint, patent 648338, vendor unspecified)` | 1.64831 / 33.80 (d) | E-FD2 — Annotation vendor context matches Hoya. | SF2 (Schott, name, vendor ✗)<br>H-ZF1 (CDGM, code, vendor ✗, alternate code row)<br>S-TIM22 (Ohara, code, vendor ✗, preferred code row) | 1 | [NIKON NIKKOR 28mm f/2.8 (Nikon 28Ti)](../../src/lens-data/nikon/Nikon28Ti28mmf28.data.ts) L2b |
-| `744449 source lanthanum class (H-LaF3B qualified spectral proxy; production supplier unspecified)` | 1.74400 / 44.90 (d) | H-LaF3B — direct name evidence outranks six-digit code evidence. | LAF2 (Hoya, code, alternate code row)<br>N-LAF2 (Schott, code, alternate code row) | 2 | [NIKON NIKKOR 300mm f/4.5 ED](../../src/lens-data/nikon/NikonNikkor300mmf45ED.data.ts) L2 +1 files |
-| `620603 source coordinate (N-SK16 qualified spectral proxy; production supplier unspecified)` | 1.62041 / 60.30 (d) | N-SK16 — direct name evidence outranks six-digit code evidence. | J-SK16 (Hikari, code, alternate code row)<br>S-BSM16 (Ohara, code, alternate code row) | 1 | [NIKON NIKKOR 300mm f/4.5 ED](../../src/lens-data/nikon/NikonNikkor300mmf45ED.data.ts) L5 |
-| `620363 source coordinate (F2 qualified spectral proxy; production supplier unspecified)` | 1.62004 / 36.30 (d) | F2 — direct name evidence outranks six-digit code evidence. | E-F2 (Hoya, code, alternate code row)<br>S-TIM2 (Ohara, code, preferred code row) | 1 | [NIKON NIKKOR 300mm f/4.5 ED](../../src/lens-data/nikon/NikonNikkor300mmf45ED.data.ts) L6 |
 | `648338 — H-ZF1 nonidentical spectral proxy (source 1.64831/33.8; supplier unspecified)` | 1.64831 / 33.80 (d) | H-ZF1 — direct name evidence outranks six-digit code evidence. | E-FD2 (Hoya, code, alternate code row)<br>S-TIM22 (Ohara, code, preferred code row) | 1 | [NIKON NIKKOR AUTO 28mm f/2.8](../../src/lens-data/nikon/NikonNewNikkorAuto28mmf28.data.ts) L1 |
 | `620603 — barium-crown class (S-BSM16 coordinate equivalent; supplier unresolved)` | 1.62041 / 60.30 (d) | S-BSM16 — direct name evidence outranks six-digit code evidence. | J-SK16 (Hikari, code, alternate code row)<br>N-SK16 (Schott, code, preferred code row) | 2 | [NIKON NIKKOR AUTO 28mm f/2.8](../../src/lens-data/nikon/NikonNewNikkorAuto28mmf28.data.ts) L2 |
 | `697555 — J-LAK14 catalog spectral proxy (patent coordinate; production supplier unspecified)` | 1.69680 / 55.52 (d) | J-LAK14 — direct name evidence outranks six-digit code evidence. | LAC14 (Hoya, code, alternate code row)<br>S-LAL14 (Ohara, code, preferred code row) | 1 | [NIKON NIKKOR Z 135mm f/1.8 S Plena](../../src/lens-data/nikon/NikonZ135f18.data.ts) L7 |
