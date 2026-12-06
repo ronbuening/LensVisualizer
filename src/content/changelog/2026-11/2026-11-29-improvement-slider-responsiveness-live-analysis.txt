@@ -1,0 +1,1 @@
+Made sliders smoother on complex lenses; analysis tabs now update live during a drag

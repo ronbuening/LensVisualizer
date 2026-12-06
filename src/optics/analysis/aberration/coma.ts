@@ -5,6 +5,7 @@
  * preview footprints without UI dependencies.
  */
 
+import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import { evenlySpacedSigned, sampleCircularPupil, sampleOrthogonalPupilFan } from "../sampling.js";
 import type { CircularPupilSample, OrthogonalPupilSample } from "../sampling.js";
 import { computeAnalysisFieldGeometryAtState } from "../../state/fieldAdapters.js";
@@ -712,6 +713,7 @@ function computeComaPointCloudPreviewFromContext(
  * @returns meridional coma fan metrics, or null when off-axis field is unusable
  */
 export function computeMeridionalComa(request: AnalysisRequest): MeridionalComaResult | null {
+  assertFiniteFocusAnalysisAvailable("coma", request.preparedGeometry.lens);
   const { preparedGeometry: state } = request;
 
   const L = runtimeView(state.lens);
@@ -754,6 +756,7 @@ export function computeMeridionalComa(request: AnalysisRequest): MeridionalComaR
  * @returns coma preview fields, or null when insufficient fields trace
  */
 export function computeComaPreview(request: AnalysisRequest): ComaPreviewResult | null {
+  assertFiniteFocusAnalysisAvailable("coma", request.preparedGeometry.lens);
   return computeComaPreviewFromContext(request, buildComaTraceContext(request));
 }
 
@@ -764,6 +767,7 @@ export function computeComaPreview(request: AnalysisRequest): ComaPreviewResult 
  * @returns sagittal coma fan metrics, or null when off-axis field is unusable
  */
 export function computeSagittalComa(request: AnalysisRequest): SagittalComaResult | null {
+  assertFiniteFocusAnalysisAvailable("coma", request.preparedGeometry.lens);
   const { preparedGeometry: state } = request;
 
   const L = runtimeView(state.lens);
@@ -787,6 +791,7 @@ export function computeSagittalComa(request: AnalysisRequest): SagittalComaResul
  * @returns point-cloud preview, or null when insufficient fields trace
  */
 export function computeComaPointCloudPreview(request: AnalysisRequest): ComaPointCloudPreviewResult | null {
+  assertFiniteFocusAnalysisAvailable("coma", request.preparedGeometry.lens);
   return computeComaPointCloudPreviewFromContext(request, buildComaTraceContext(request));
 }
 
@@ -800,6 +805,7 @@ export function computeComaPointCloudPreview(request: AnalysisRequest): ComaPoin
  * @returns combined coma analysis result with nullable subdiagnostics
  */
 export function computeComaAnalysis(request: AnalysisRequest): ComaAnalysisResult {
+  assertFiniteFocusAnalysisAvailable("coma", request.preparedGeometry.lens);
   const { preparedGeometry: state } = request;
 
   const L = runtimeView(state.lens);

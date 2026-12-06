@@ -338,6 +338,23 @@ describe("DiagramViewport", () => {
       <DiagramViewport
         {...baseProps}
         showChromaticOverlay
+        chromaticSpreadStale
+        chromaticRayFanSpread={offAxisSpread}
+        chromaticRayFanSpreads={{ onAxis: null, offAxis: offAxisSpread }}
+      />,
+    );
+    expect(mockChromaticOverlayContent).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        chromaticSpreadStale: true,
+        chromaticRayFanSpread: null,
+        chromaticRayFanSpreads: { onAxis: null, offAxis: offAxisSpread },
+      }),
+    );
+
+    rerender(
+      <DiagramViewport
+        {...baseProps}
+        showChromaticOverlay
         chromaticRayFanSpread={offAxisSpread}
         chromaticRayFanSpreads={{ onAxis: onAxisSpread, offAxis: offAxisSpread }}
       />,

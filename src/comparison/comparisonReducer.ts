@@ -32,21 +32,24 @@ export default function comparisonReducer(state: LensState, action: LensAction):
 
     /* ── Shared sliders (comparison mode) ── */
     case SET_SHARED_FOCUS_T:
+      if (state.sharedSliders.sharedFocusT === action.value) return state;
       return { ...state, sharedSliders: { ...state.sharedSliders, sharedFocusT: action.value } };
     case SET_SHARED_STOPDOWN_T:
+      if (state.sharedSliders.sharedStopdownT === action.value) return state;
       return { ...state, sharedSliders: { ...state.sharedSliders, sharedStopdownT: action.value } };
-    case SET_SHARED_ZOOM_T:
+    case SET_SHARED_ZOOM_T: {
+      const focusT = action.focusT ?? state.sharedSliders.sharedFocusT;
+      if (state.sharedSliders.sharedZoomT === action.value && state.sharedSliders.sharedFocusT === focusT) return state;
       return {
         ...state,
-        sharedSliders: {
-          ...state.sharedSliders,
-          sharedZoomT: action.value,
-          sharedFocusT: action.focusT ?? state.sharedSliders.sharedFocusT,
-        },
+        sharedSliders: { ...state.sharedSliders, sharedZoomT: action.value, sharedFocusT: focusT },
       };
+    }
     case SET_SHARED_SHIFT_MM:
+      if (state.sharedSliders.sharedShiftMm === action.value) return state;
       return { ...state, sharedSliders: { ...state.sharedSliders, sharedShiftMm: action.value } };
     case SET_SHARED_TILT_DEG:
+      if (state.sharedSliders.sharedTiltDeg === action.value) return state;
       return { ...state, sharedSliders: { ...state.sharedSliders, sharedTiltDeg: action.value } };
 
     /* ── Comparison mode transitions ── */

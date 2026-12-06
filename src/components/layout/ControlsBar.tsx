@@ -25,6 +25,8 @@ interface ControlsBarProps {
   showOffAxis: OffAxisMode;
   rayDensity: RayDensity;
   rayTracksF: boolean;
+  /** Mixed comparisons still offer the ray mode for their infinity-capable pane. */
+  objectRaySource?: "all" | "some";
   showChromatic: boolean;
   chromR: boolean;
   chromG: boolean;
@@ -54,6 +56,7 @@ export default function ControlsBar({
   showOffAxis,
   rayDensity,
   rayTracksF,
+  objectRaySource,
   showChromatic,
   chromR,
   chromG,
@@ -221,21 +224,32 @@ export default function ControlsBar({
       </div>
 
       {/* Ray mode */}
-      <div style={toggleGroup(t, compact || inlineGroups ? undefined : { width: 180 })}>
-        {rayModes.map(({ label, val, icon }: { label: string; val: boolean; icon?: string }) => (
-          <button
-            key={label}
-            onClick={() => dispatch({ type: SET_RAY_TOGGLE, field: "rayTracksF", value: val })}
-            style={toggleBtn(t, rayTracksF === val, { hasRightBorder: !val })}
+      <div
+        style={toggleGroup(t, compact || inlineGroups ? undefined : { width: objectRaySource === "some" ? 264 : 180 })}
+      >
+        {objectRaySource && (
+          <span
+            title={objectRaySource === "some" ? "Ray source for the finite-focus pane" : undefined}
+            style={{ ...toggleBtn(t, true, { hasRightBorder: objectRaySource === "some" }), cursor: "default" }}
           >
-            {icon && (
-              <span style={{ fontSize: 11, fontWeight: 700, lineHeight: 1, opacity: rayTracksF === val ? 1 : 0.4 }}>
-                {icon}
-              </span>
-            )}
-            <span>{label}</span>
-          </button>
-        ))}
+            FROM OBJECT
+          </span>
+        )}
+        {objectRaySource !== "all" &&
+          rayModes.map(({ label, val, icon }: { label: string; val: boolean; icon?: string }) => (
+            <button
+              key={label}
+              onClick={() => dispatch({ type: SET_RAY_TOGGLE, field: "rayTracksF", value: val })}
+              style={toggleBtn(t, rayTracksF === val, { hasRightBorder: !val })}
+            >
+              {icon && (
+                <span style={{ fontSize: 11, fontWeight: 700, lineHeight: 1, opacity: rayTracksF === val ? 1 : 0.4 }}>
+                  {icon}
+                </span>
+              )}
+              <span>{label}</span>
+            </button>
+          ))}
       </div>
 
       {/* Ray density */}

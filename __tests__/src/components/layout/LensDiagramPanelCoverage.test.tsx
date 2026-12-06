@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Dispatch, ReactNode } from "react";
 import LensDiagramPanel from "../../../../src/components/layout/LensDiagramPanel.js";
@@ -131,11 +131,17 @@ vi.mock("../../../../src/components/layout/lensDiagram/AnalysisDrawerContent.js"
   default: ({
     activeTab,
     perspectiveTraceContext,
+    sliderInteracting,
   }: {
     activeTab: string;
     perspectiveTraceContext?: PerspectiveTraceContext | null;
+    sliderInteracting: boolean;
   }) => (
-    <div data-testid="analysis-content" data-perspective-cache-key={perspectiveTraceContext?.cacheKey}>
+    <div
+      data-testid="analysis-content"
+      data-perspective-cache-key={perspectiveTraceContext?.cacheKey}
+      data-interacting={sliderInteracting}
+    >
       {activeTab}
     </div>
   ),
@@ -220,17 +226,30 @@ function makeState(overrides: Partial<LensState> = {}): LensState {
   };
 }
 
-function renderPanel(state = makeState(), dispatch = vi.fn<Dispatch<LensAction>>()) {
+function renderPanel(
+  state = makeState(),
+  dispatch = vi.fn<Dispatch<LensAction>>(),
+  visibility: { showControls?: boolean; showSliders?: boolean } = {},
+) {
   const value: LensCtxValue = { state, theme: themes.dark, isWide: true, updateURLWithSliders: vi.fn() };
-  return render(
+  const panel = (externalSliderInteracting?: boolean) => (
     <LensStateContext.Provider value={value}>
       <LensDispatchContext.Provider value={dispatch}>
         <PanelStateContext.Provider value={state.panels}>
-          <LensDiagramPanel lensKey="lens-a" scaleRatio={null} panelId="a" compact={false} />
+          <LensDiagramPanel
+            lensKey="lens-a"
+            scaleRatio={null}
+            panelId="a"
+            compact={false}
+            {...visibility}
+            externalSliderInteracting={externalSliderInteracting}
+          />
         </PanelStateContext.Provider>
       </LensDispatchContext.Provider>
-    </LensStateContext.Provider>,
+    </LensStateContext.Provider>
   );
+  const view = render(panel());
+  return { ...view, setExternalSliderInteracting: (value: boolean) => view.rerender(panel(value)) };
 }
 
 describe("LensDiagramPanel orchestration", () => {
@@ -241,6 +260,49 @@ describe("LensDiagramPanel orchestration", () => {
   });
 
   afterEach(() => cleanup());
+
+  it("requests cardinal elements for either display and a working f-number only for a visible aperture readout", () => {
+    const state = makeState();
+    const check = (cardinals: boolean, working: boolean, visibility = {}) => {
+      const view = renderPanel(state, undefined, visibility);
+      expect(mocks.lensComputation.mock.lastCall?.[0]).toMatchObject({
+        showCardinalElements: cardinals,
+        showWorkingFNumber: working,
+      });
+      view.unmount();
+    };
+    check(false, false);
+    state.rays.showCardinals = true;
+    state.panels.showEffectiveAperture = true;
+    check(true, true);
+    state.rays.showCardinals = false;
+    state.rays.showCardinalDimensions = true;
+    check(true, false, { showSliders: false });
+    check(true, false, { showControls: false });
+    state.panels.zoomPanActive = true;
+    check(true, false);
+  });
+
+  it("clamps heavy-lens rays and signals the drawer while either slider source is active", () => {
+    mocks.lensComputation.mockReturnValue(computation({ L: { ...runtimeLens(), N: 32 } }));
+    const state = makeState();
+    state.rays.rayDensity = "diagnostic";
+    state.panels.analysisDrawerOpen = true;
+    const { setExternalSliderInteracting } = renderPanel(state);
+    const expectInteraction = (active: boolean) => {
+      expect(mocks.rayTracing.mock.lastCall?.[0].rayDensity).toBe(active ? "normal" : "diagnostic");
+      expect(screen.getByTestId("analysis-content").getAttribute("data-interacting")).toBe(String(active));
+    };
+    expectInteraction(false);
+    setExternalSliderInteracting(true);
+    expectInteraction(true);
+    const { beginInteraction, endInteraction } = mocks.loadedState.mock.lastCall?.[0].interactions;
+    act(() => beginInteraction());
+    setExternalSliderInteracting(false);
+    expectInteraction(true);
+    act(() => endInteraction());
+    expectInteraction(false);
+  });
 
   it("routes build, shape, and ray errors to the shared error state", () => {
     mocks.lensComputation.mockReturnValueOnce(computation({ buildError: new Error("build") }));

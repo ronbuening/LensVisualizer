@@ -6,6 +6,16 @@ import type { GlassEntry } from "../glassCatalogTypes.js";
 
 export const HOYA_GLASS_ENTRIES: readonly GlassEntry[] = [
   {
+    name: "PCD3",
+    vendor: "Hoya",
+    polynomial: [2.3762734, -0.0097138037, 0.012508633, -3.6568562e-6, 2.7977527e-5, -1.4850112e-6],
+    nd: 1.55232,
+    vd: 63.424095,
+    code6: "552634",
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 including obsolete glasses, PCD3 NM/CD row; vendor formula-1 polynomial. https://www.hoya-opticalworld.com/common/agf/HOYA20260707_include_obsolete.agf (accessed 2026-11-18).",
+  },
+  {
     name: "CF5",
     vendor: "Hoya",
     polynomial: [2.2805282, -0.0082883965, 0.013972658, 0.00014315318, 2.1493375e-5, -4.4079002e-7],
@@ -1627,6 +1637,15 @@ export const HOYA_GLASS_ENTRIES: readonly GlassEntry[] = [
       "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707_include_obsolete.agf), vendor-published obsolete catalog row.",
   },
   {
+    name: "FD20",
+    vendor: "Hoya",
+    polynomial: [2.848043, -0.0070130368, 0.037219067, 0.00029744822, 0.00012767696, 2.0143407e-6],
+    nd: 1.720225,
+    vd: 29.300359,
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 including obsolete glasses, FD20 NM/CD row; vendor formula-1 polynomial; code 720-293 omitted so bare-code annotations keep their existing row. https://www.hoya-opticalworld.com/common/agf/HOYA20260707_include_obsolete.agf (accessed 2026-11-24).",
+  },
+  {
     name: "FC3",
     vendor: "Hoya",
     polynomial: [2.1275277, -0.012433999, 0.0044860639, 0.001429459, -0.00016434517, 0.0000076448653],
@@ -2132,6 +2151,18 @@ export const HOYA_GLASS_ENTRIES: readonly GlassEntry[] = [
     vd: 42.72,
     source:
       "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707.agf), MP-TAFD51-50 precision-moulding preform row; vendor formula-1 polynomial. It shares the six-digit code 821427 with M-TAFD51, so code6 is omitted.",
+  },
+  /* Exact patent coordinates for the Meyer Optik Görlitz US 1,812,717 L1/L3 zinc crown (nD 1.5331 / V 58.0). */
+  {
+    name: "ZNC1",
+    vendor: "Hoya",
+    polynomial: [2.3183336, -0.0099949226, 0.010598834, 0.00078929099, -0.000080517518, 0.0000041882755],
+    nd: 1.533149,
+    vd: 58.063515,
+    PgF: 0.5432,
+    code6: "533581",
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707_include_obsolete.agf), discontinued ZNC1 zinc crown row; vendor formula-1 polynomial.",
   },
   {
     name: "MP-LAC14-80",
