@@ -6,6 +6,7 @@ import { createAnalysisComputationContext } from "../../../../../src/optics/anal
 import { createAnalysisRequest } from "../../../../../src/optics/analysis/request.js";
 import { prepareRuntimeState } from "../../../../../src/optics/state/runtimeAdapters.js";
 import { buildSimplePositiveElementLens } from "../../../optics/testLensFixtures.js";
+import { projectAnalysisResult } from "../../../../../src/components/hooks/analysisTransport.js";
 import useBokehPreviewData from "../../../../../src/components/display/analysis/useBokehPreviewData.js";
 
 const mocks = vi.hoisted(() => ({ probe: vi.fn((_name: string, run: () => unknown) => run()) }));
@@ -59,7 +60,12 @@ describe("useBokehPreviewData", () => {
         currentPhysStopSD: next.stopSD,
       });
       // Near-focus jobs may evict the input from the short intern history; values stay equal.
-      expect(result.current).toEqual(createAnalysisComputationContext(request).computeBokehPreviewPair());
+      expect(result.current).toEqual(
+        projectAnalysisResult(
+          "computeBokehPreviewPair",
+          createAnalysisComputationContext(request).computeBokehPreviewPair(),
+        ),
+      );
       expect(result.current).not.toBe(previous);
       previous = result.current;
       rerender(next);

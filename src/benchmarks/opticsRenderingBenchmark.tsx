@@ -87,8 +87,8 @@ import FieldCurvatureSection from "../components/display/analysis/aberrations/Fi
 import MeridionalComaSection from "../components/display/analysis/aberrations/MeridionalComaSection.js";
 import SagittalComaSection from "../components/display/analysis/aberrations/SagittalComaSection.js";
 import SphericalAberrationSection from "../components/display/analysis/aberrations/SphericalAberrationSection.js";
-import { computeOffAxisTraceGeometry } from "../components/hooks/offAxisRayUtils.js";
-import { compileRaySegment, filterChannels } from "../components/hooks/raySegmentUtils.js";
+import { computeOffAxisTraceGeometry, offAxisFanLaunchSemiDiameter } from "../components/hooks/offAxisRayUtils.js";
+import { fanLaunchSemiDiameter, compileRaySegment, filterChannels } from "../components/hooks/raySegmentUtils.js";
 import type { ChromaticRaySegment } from "../components/hooks/useChromaticRays.js";
 import type { RaySegment } from "../components/hooks/useOnAxisRays.js";
 import type { FieldGeometryState } from "../optics/fieldGeometry.js";
@@ -963,6 +963,17 @@ function buildScenarioSnapshot(L: RuntimeLens, scenario: ScenarioConfig): Scenar
 function computeRayWork(snapshot: ScenarioSnapshot): RayWorkResult {
   const { L, scenario, zPos, IMG_MM, focusT, zoomT, aberrationT, currentPhysStopSD, currentEPSD } = snapshot;
   const focusK = scenario.rayTracksF ? conjugateK(focusT, zoomT, L, aberrationT) : 0;
+  const fanLaunchInput = {
+    L,
+    focusT,
+    zoomT,
+    aberrationT,
+    currentPhysStopSD,
+    currentEPSD,
+    rayTracksF: scenario.rayTracksF,
+    focusK,
+  };
+  const onAxisLaunchSD = fanLaunchSemiDiameter(fanLaunchInput);
   const rays: RaySegment[] = [];
   const offAxisRays: RaySegment[] = [];
   const chromaticRays: ChromaticRaySegment[] = [];
@@ -995,7 +1006,7 @@ function computeRayWork(snapshot: ScenarioSnapshot): RayWorkResult {
       }
     } else {
       for (const f of fractions) {
-        const h = f * currentEPSD;
+        const h = f * onAxisLaunchSD;
         const uIn = scenario.rayTracksF ? h * focusK : 0;
         const result = traceRay(h, uIn, zPos, focusT, zoomT, currentPhysStopSD, true, L, aberrationT);
         rays.push(compileTraceSegment(snapshot, result));
@@ -1026,8 +1037,9 @@ function computeRayWork(snapshot: ScenarioSnapshot): RayWorkResult {
         offAxisRays.push(compilePerspectiveTraceSegment(snapshot, sample));
       }
     } else {
+      const offAxisLaunchSD = offAxisFanLaunchSemiDiameter(offAxisGeometry, fanLaunchInput);
       for (const f of fractions) {
-        const h = f * currentEPSD;
+        const h = f * offAxisLaunchSD;
         const uConverge = scenario.rayTracksF ? h * focusK : 0;
         const result =
           offAxisGeometry.kind === "vector"
@@ -1074,7 +1086,7 @@ function computeRayWork(snapshot: ScenarioSnapshot): RayWorkResult {
       }
     } else {
       for (const f of onAxisFractions) {
-        const h = f * currentEPSD;
+        const h = f * onAxisLaunchSD;
         const uIn = scenario.rayTracksF ? h * focusK : 0;
         for (const channel of channels) {
           const result = traceRayChromatic(
@@ -1113,8 +1125,9 @@ function computeRayWork(snapshot: ScenarioSnapshot): RayWorkResult {
           }
         }
       } else {
+        const offAxisLaunchSD = offAxisFanLaunchSemiDiameter(offAxisGeometry, fanLaunchInput);
         for (const f of offAxisFractions) {
-          const h = f * currentEPSD;
+          const h = f * offAxisLaunchSD;
           const uConverge = scenario.rayTracksF ? h * focusK : 0;
           for (const channel of channels) {
             const result =

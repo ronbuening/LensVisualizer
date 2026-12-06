@@ -7,7 +7,7 @@ import type { AnalysisComputationContext } from "../../../optics/analysis.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
 import type { Theme } from "../../../types/theme.js";
 import { assessMtfDataLimitations, assessMtfSupport, resolveMtfSpectrum } from "../../../optics/mtf.js";
-import { formatFNumber, prepareRuntimeState } from "../../../optics/optics.js";
+import { formatFNumber, isFiniteOnlyFocus, prepareRuntimeState } from "../../../optics/optics.js";
 import { publishedFocusStations, publishedZoomStations } from "../../../optics/publishedStations.js";
 import { LensDispatchContext, LensStateContext } from "../../../utils/state/LensContext.js";
 import { SET_PATENT_STATION } from "../../../utils/state/lensReducer.js";
@@ -98,7 +98,8 @@ export default function MtfTab({
   movementActive = false,
 }: MtfTabProps) {
   const [storedPreferences, updatePreferences, sharedSettings, useStoredSettings] = useSharedMtfPreferences();
-  const preferences = resolveMtfPreferences(storedPreferences, L.isZoom);
+  const zoomSweepAvailable = L.isZoom && !isFiniteOnlyFocus(L);
+  const preferences = resolveMtfPreferences(storedPreferences, zoomSweepAvailable);
   const chartRef = useRef<HTMLElement>(null);
   const view = preferences.view;
   const isSweep = view === "aperture" || view === "zoom";
@@ -410,7 +411,7 @@ export default function MtfTab({
         comparisonFNumbers={comparisonFNumbers}
         comparisonFNumber={comparisonFNumber}
         result={shown}
-        isZoom={L.isZoom}
+        isZoom={zoomSweepAvailable}
       />
       {isSweep ? (
         sweep.error ? (

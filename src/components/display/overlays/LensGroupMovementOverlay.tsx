@@ -11,6 +11,7 @@ import {
 import type { GroupMovementPoint, GroupMovementProfile } from "../../../optics/analysis.js";
 import { GROUP_MOVEMENT_MODES, type GroupMovementMode } from "../../../types/groupMovement.js";
 import type { RuntimeLens } from "../../../types/optics.js";
+import { isFiniteOnlyFocus } from "../../../optics/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import { SvgChartFrame } from "../analysis/charts/SvgChartFrame.js";
 import { createPlotArea, formatMmTick, linearScale, niceTicks, svgPath } from "../analysis/charts/chartMath.js";
@@ -257,6 +258,7 @@ export default function LensGroupMovementOverlay({
     () => (activeMode ? computeGroupMovementProfile(request, activeMode) : initialProfile),
     [request, activeMode, initialProfile],
   );
+  const finiteOnly = isFiniteOnlyFocus(L);
 
   return (
     <div style={{ padding: "0 18px 18px", display: "flex", flexDirection: "column", gap: 12 }}>
@@ -287,9 +289,12 @@ export default function LensGroupMovementOverlay({
                   lineHeight: 1.4,
                 }}
               >
-                <span>Open circle = start</span>
+                <span>
+                  {finiteOnly && profile.mode === "focus" ? "Open circle = far focus" : "Open circle = start"}
+                </span>
                 <span>Filled dot = end</span>
                 <span>Outlined dot = current slider state</span>
+                {finiteOnly && profile.mode === "combined" ? <span>Solid line = far focus across zoom</span> : null}
                 {profile.mode === "combined" ? <span>Dashed line = close focus across zoom</span> : null}
               </div>
               <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 9.5 }}>

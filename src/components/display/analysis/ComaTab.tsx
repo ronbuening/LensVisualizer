@@ -5,8 +5,9 @@
  * meridional and sagittal coma fan plots with numeric readouts.
  */
 
-import { useMemo, useState } from "react";
-import { createAnalysisComputationContext } from "../../../optics/analysis.js";
+import { useState } from "react";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
+import { AnalysisPending } from "./analysisUi.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
@@ -45,16 +46,14 @@ interface ComaTabProps {
 
 export default function ComaTab(props: ComaTabProps) {
   const { analysisContext, t } = props;
-  const perspectiveRequest = analysisContext?.request;
-  const perspectiveResult = useMemo(
-    () =>
-      perspectiveRequest?.pose?.active
-        ? createAnalysisComputationContext(perspectiveRequest).computePerspectiveFieldAberrations()
-        : null,
-    [perspectiveRequest],
+  const perspectiveRequest = useTabAnalysisRequest(analysisContext);
+  const { data: perspectiveResult } = useAnalysisJob(
+    "computePerspectiveFieldAberrations",
+    perspectiveRequest?.pose?.active ? perspectiveRequest : undefined,
   );
 
   if (perspectiveRequest?.pose?.active) {
+    if (perspectiveResult === undefined) return <AnalysisPending t={t} />;
     return (
       <div style={{ padding: "8px 0" }}>
         {perspectiveResult ? (
@@ -84,7 +83,7 @@ function CenteredComaTab({
 }: ComaTabProps) {
   const [detailFieldSelection, setDetailFieldSelection] = useState<ComaDetailFieldSelection>("default");
   const detailFieldFraction = detailFieldSelection === "default" ? undefined : detailFieldSelection;
-  const { comaResult, sagittalComaResult, comaPreviewResult } = useComaData({
+  const analysis = useComaData({
     L,
     zPos,
     focusT,
@@ -101,6 +100,12 @@ function CenteredComaTab({
   const [comaPreviewExpanded, setComaPreviewExpanded] = useState(true);
   const [comaExpanded, setComaExpanded] = useState(true);
   const [sagittalComaExpanded, setSagittalComaExpanded] = useState(true);
+  if (!analysis) return <AnalysisPending t={t} />;
+  const {
+    meridionalComa: comaResult,
+    sagittalComa: sagittalComaResult,
+    pointCloudPreview: comaPreviewResult,
+  } = analysis;
   const defaultFieldLabel = `${Math.round(L.offAxisFieldFrac * 100)}%`;
 
   return (

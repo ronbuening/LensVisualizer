@@ -4,7 +4,7 @@
  * Always drops down from the trigger, centers the selected item, and caps height at 1/3 viewport.
  */
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Theme } from "../../types/theme.js";
 import { selector } from "../../utils/style/styles.js";
 import DropdownPanel from "../layout/DropdownPanel.js";
@@ -22,7 +22,7 @@ interface LensSelectorProps {
 
 const ITEM_HEIGHT = 32;
 
-export default function LensSelector({
+const LensSelector = memo(function LensSelector({
   theme: t,
   isWide,
   value,
@@ -43,7 +43,7 @@ export default function LensSelector({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  const selectedLabel = options.find((o) => o.key === value)?.label ?? value;
+  const selectedLabel = useMemo(() => options.find((o) => o.key === value)?.label ?? value, [options, value]);
 
   const openDropdown = useCallback(() => {
     if (!triggerRef.current) return;
@@ -101,50 +101,54 @@ export default function LensSelector({
       >
         {selectedLabel}
       </button>
-      <DropdownPanel
-        ref={listRef}
-        open={open}
-        pos={dropdownPos}
-        triggerRef={triggerRef}
-        onClose={() => setOpen(false)}
-        theme={t}
-      >
-        <div role="listbox" aria-label={ariaLabel ? `${ariaLabel} options` : undefined}>
-          {options.map((o) => {
-            const isSelected = o.key === value;
-            const isHovered = o.key === hoveredKey;
-            return (
-              <div
-                key={o.key}
-                role="option"
-                aria-selected={isSelected}
-                onMouseDown={() => handleSelect(o.key)}
-                onMouseEnter={() => setHoveredKey(o.key)}
-                onMouseLeave={() => setHoveredKey(null)}
-                style={{
-                  height: ITEM_HEIGHT,
-                  lineHeight: `${ITEM_HEIGHT}px`,
-                  padding: "0 12px",
-                  cursor: "pointer",
-                  fontSize: isWide ? 13 : 12,
-                  letterSpacing: "0.06em",
-                  color: isSelected ? t.sliderAccent : t.selectorText,
-                  backgroundColor: isSelected ? `${t.sliderAccent}20` : isHovered ? t.selectorHover : "transparent",
-                  fontWeight: isSelected ? "bold" : "normal",
-                  whiteSpace: "nowrap",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  boxSizing: "border-box",
-                  borderLeft: isSelected ? `2px solid ${t.sliderAccent}` : "2px solid transparent",
-                  transition: "background-color 0.1s",
-                }}
-              >
-                {o.label}
-              </div>
-            );
-          })}
-        </div>
-      </DropdownPanel>
+      {open && (
+        <DropdownPanel
+          ref={listRef}
+          open={open}
+          pos={dropdownPos}
+          triggerRef={triggerRef}
+          onClose={() => setOpen(false)}
+          theme={t}
+        >
+          <div role="listbox" aria-label={ariaLabel ? `${ariaLabel} options` : undefined}>
+            {options.map((o) => {
+              const isSelected = o.key === value;
+              const isHovered = o.key === hoveredKey;
+              return (
+                <div
+                  key={o.key}
+                  role="option"
+                  aria-selected={isSelected}
+                  onMouseDown={() => handleSelect(o.key)}
+                  onMouseEnter={() => setHoveredKey(o.key)}
+                  onMouseLeave={() => setHoveredKey(null)}
+                  style={{
+                    height: ITEM_HEIGHT,
+                    lineHeight: `${ITEM_HEIGHT}px`,
+                    padding: "0 12px",
+                    cursor: "pointer",
+                    fontSize: isWide ? 13 : 12,
+                    letterSpacing: "0.06em",
+                    color: isSelected ? t.sliderAccent : t.selectorText,
+                    backgroundColor: isSelected ? `${t.sliderAccent}20` : isHovered ? t.selectorHover : "transparent",
+                    fontWeight: isSelected ? "bold" : "normal",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    boxSizing: "border-box",
+                    borderLeft: isSelected ? `2px solid ${t.sliderAccent}` : "2px solid transparent",
+                    transition: "background-color 0.1s",
+                  }}
+                >
+                  {o.label}
+                </div>
+              );
+            })}
+          </div>
+        </DropdownPanel>
+      )}
     </>
   );
-}
+});
+
+export default LensSelector;
