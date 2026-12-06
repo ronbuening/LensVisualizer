@@ -1,9 +1,10 @@
 /** Summary presentation shares the drawer request, including its movement guards and lazy results. */
 
 import { useMemo, type ReactNode } from "react";
-import { formatFNumber as formatMarkedFNumber } from "../../../optics/optics.js";
-import { createAnalysisRequest, createAnalysisComputationContext } from "../../../optics/analysis.js";
-import { AnalysisMetricRow } from "./analysisUi.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
+import { formatFNumber as formatMarkedFNumber, isFiniteOnlyFocus } from "../../../optics/optics.js";
+import { createAnalysisRequest } from "../../../optics/analysis.js";
+import { AnalysisPending, AnalysisMetricRow } from "./analysisUi.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
 import type { AnalysisComputationContext, WorkingFNumberResult } from "../../../optics/analysis.js";
@@ -43,19 +44,21 @@ export default function OpticalSummaryTab({
   analysisContext,
 }: OpticalSummaryTabProps) {
   const preparedState = usePreparedAnalysisState({ L, focusT, zoomT, aberrationT, preparedState: preparedStateProp });
+  const sharedRequest = useTabAnalysisRequest(analysisContext);
   const request = useMemo(
     () =>
-      analysisContext?.request ??
+      sharedRequest ??
       createAnalysisRequest({ preparedState, dynamicEFL, currentEPSD, currentPhysStopSD, fieldGeometry }),
-    [analysisContext, preparedState, dynamicEFL, currentEPSD, currentPhysStopSD, fieldGeometry],
+    [sharedRequest, preparedState, dynamicEFL, currentEPSD, currentPhysStopSD, fieldGeometry],
   );
-  const context = useMemo(() => createAnalysisComputationContext(request), [request]);
-  const summary = useMemo(() => context.computeOpticalSummary(), [context]);
-  const perspectiveFocus = useMemo(
-    () => (request.pose?.active ? context.computePerspectiveFocusAnalysis() : null),
-    [request, context],
-  );
+  const { data: summary } = useAnalysisJob("computeOpticalSummary", request);
   const perspectiveContext = request.pose?.active ? request.perspectiveTraceContext : null;
+  const { data: perspectiveFocus } = useAnalysisJob(
+    "computePerspectiveFocusAnalysis",
+    perspectiveContext ? request : undefined,
+  );
+  if (!summary || (perspectiveContext && perspectiveFocus === undefined)) return <AnalysisPending t={t} />;
+  const finiteOnly = isFiniteOnlyFocus(L);
   const sensorCenterFocus = perspectiveFocus?.samples.find(
     (sample) => Math.abs(sample.requestedSensorUv.u) <= 1e-9 && Math.abs(sample.requestedSensorUv.v) <= 1e-9,
   );
@@ -107,7 +110,7 @@ export default function OpticalSummaryTab({
             t={t}
           />
         ) : null}
-        <AnalysisMetricRow label="Focus" value={formatFocusDistance(summary.focusDistanceM)} t={t} />
+        <AnalysisMetricRow label="Focus" value={formatFocusDistance(summary.focusDistanceM, finiteOnly)} t={t} />
         <AnalysisMetricRow label="Zoom" value={formatControl(summary.zoomT)} t={t} />
         <AnalysisMetricRow label="Aberration" value={formatControl(summary.aberrationT)} t={t} />
       </SummarySection>
@@ -117,7 +120,18 @@ export default function OpticalSummaryTab({
           Rigid perspective movement does not change focal length, paraxial cardinals, Petzval sum, or focus breathing.
         </span>
         <AnalysisMetricRow label="Current EFL" value={formatMm(summary.currentEFLMm)} t={t} />
-        <AnalysisMetricRow label="Infinity EFL" value={formatMm(summary.infinityEFLMm)} t={t} />
+        <AnalysisMetricRow
+          label={finiteOnly ? "Far-end EFL" : "Infinity EFL"}
+          value={formatMm(finiteOnly ? (summary.farEndEFLMm ?? null) : summary.infinityEFLMm)}
+          t={t}
+        />
+        {finiteOnly ? (
+          <AnalysisMetricRow
+            label="Paraxial magnification"
+            value={summary.paraxialMagnification == null ? "n/a" : `${summary.paraxialMagnification.toPrecision(3)}×`}
+            t={t}
+          />
+        ) : null}
         <AnalysisMetricRow label="Breathing" value={formatSignedPercent(summary.breathingPercent)} t={t} />
         <AnalysisMetricRow label="FFD" value={formatMm(summary.ffdMm)} t={t} />
         <AnalysisMetricRow label="Hiatus" value={formatMm(summary.principalHiatusMm)} t={t} />
@@ -125,12 +139,9 @@ export default function OpticalSummaryTab({
 
       <SummarySection title="Aperture And Field" t={t}>
         <span style={{ color: t.muted, fontSize: 9, lineHeight: 1.45 }}>
-          The stop gives a paraxial entrance pupil of F/N at infinity focus, F the focal length (a fisheye&apos;s
-          projection focal length) and N the marked f-number, and stays fixed as focus changes. A published zoom iris
-          schedule, a fixed iris, or a stop inside glass or in a folded path keeps its own wide-open size. Image-space
-          f/# is EFL / EPD, paraxial; paraxial working f/# is 1 / (2n′|u′|) of the paraxial marginal ray; working f/# is
-          1 / (2n′ sin θ′) of the real marginal ray through the stop rim. Both working values are at the current object
-          distance.
+          {finiteOnly
+            ? "Image-space f/# is the current EFL divided by the paraxial entrance-pupil diameter. Both working values use the modeled object distance. The paraxial working f/# uses the marginal ray slope, and the real working f/# uses the sine of the stop-rim ray angle."
+            : "The stop gives a paraxial entrance pupil of F/N at infinity focus, F the focal length (a fisheye's projection focal length) and N the marked f-number, and stays fixed as focus changes. A published zoom iris schedule, a fixed iris, or a stop inside glass or in a folded path keeps its own wide-open size. Image-space f/# is EFL / EPD, paraxial; paraxial working f/# is 1 / (2n′|u′|) of the paraxial marginal ray; working f/# is 1 / (2n′ sin θ′) of the real marginal ray through the stop rim. Both working values are at the current object distance."}
         </span>
         {fNumber ? <AnalysisMetricRow label="Marked" value={`f/${formatMarkedFNumber(fNumber)}`} t={t} /> : null}
         <AnalysisMetricRow label="Image-space f/#" value={formatFNumber(summary.imageSpaceFNumber)} t={t} />
@@ -148,7 +159,12 @@ export default function OpticalSummaryTab({
         />
         <AnalysisMetricRow label="Entrance pupil" value={formatMm(summary.entrancePupilDiameterMm)} t={t} />
         <AnalysisMetricRow label="Physical stop" value={formatMm(summary.physicalStopDiameterMm)} t={t} />
-        <AnalysisMetricRow label="Half field" value={formatDeg(summary.halfFieldDeg)} t={t} />
+        <AnalysisMetricRow
+          label="Half field"
+          value={formatDeg(summary.halfFieldDeg)}
+          note={finiteOnly && summary.halfFieldDeg === null ? "Finite chief-ray field unavailable" : undefined}
+          t={t}
+        />
         <AnalysisMetricRow label="Full field" value={formatDeg(summary.fullFieldDeg)} t={t} />
       </SummarySection>
 
@@ -275,7 +291,7 @@ function formatControl(value: number): string {
   return `${(value * 100).toFixed(0)}%`;
 }
 
-function formatFocusDistance(value: number | null): string {
-  if (value === null) return "Infinity";
+function formatFocusDistance(value: number | null, finiteOnly: boolean): string {
+  if (value === null) return finiteOnly ? "n/a" : "Infinity";
   return `${value.toFixed(value >= 10 ? 1 : 2)} m`;
 }

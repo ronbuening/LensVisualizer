@@ -13,7 +13,7 @@ Patent: GB 1,050,055, Example 1
 
 ## 2026-07-29 - Remaining e-line mismatch disposition
 
-- Rechecked Example 1 in local `patents/GB_1050055_A.pdf`; stored R, d, ne, and νe remain unchanged.
+- Rechecked Example 1 in local `patents/GB_1050055_A.pdf`. Stored R, d, ne, and νd remained unchanged.
 - S3 `F5 class` -> explicit unmatched F5-class e-line flint at 1.60752 / 38.10.
 - S7 `LAK9 / S-LAL9 class` -> explicit unmatched LAK9-class e-line lanthanum crown at 1.69451 / 54.80.
 - F5 and S-LAL9 remain d-line family comparisons only. Synchronized the companion analysis.
@@ -27,7 +27,18 @@ Patent: GB 1,050,055, Example 1
 
 ## 2026-07-30 - Reference-line metadata
 
-- Added `indexReference: "e"` to all nine elements because the stored `nd` / `vd` slots preserve patent
-  `ne` / `νe` values.
+- Added `indexReference: "e"` to all nine elements because the stored `nd` values preserve patent `ne`.
+  The `vd` values preserve the patent's `νd` column.
 - The runtime and generated reports now reject d-line catalog substitution structurally rather than relying on annotation wording.
 - No source values or prescription geometry changed.
+
+## 2026-12-02 - Fixed finite conjugate and r8 transcription
+
+- Corrected the transcription of r8. Example 1 on p. 3 prints −4676.381, which scales to −1379.532 mm at ×0.295.
+  The previous value was −1379.032 mm.
+- Recorded a single fixed focus state with the long conjugate on the object side for 1/25× reduction. Page 3 prints
+  d0 = 2006.767 and p. 2 defines it from the object to L1, giving 591.996 mm to the first surface at ×0.295.
+- Replaced the variable BF gap with the static 3.578 mm final spacing from paraxial e-line tracing at the printed d0.
+  The patent leaves the image distance unspecified. The 0.81 m object-to-image setting is the rounded sum of the
+  object distance, 214.327 mm lens track and final spacing.
+- Synchronized the analysis and confirmed the patent's `νd` column heading on pp. 2–3.

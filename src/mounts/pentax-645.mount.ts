@@ -5,7 +5,8 @@
  * autofocus interface grew, so the base profile holds only that invariant geometry and three variants overlay
  * each generation: `pentax-645/a` (645 A, 1984: seven lens information pins in two groups), `pentax-645/af`
  * (645 AF, 1997: twelve pins on one arc plus the AF coupler) and `pentax-645/af2` (645 AF2, 2010: the maker
- * adds "power contacts"; their position is not sourced, so only the AF coupler is drawn).
+ * adds "power contacts" without locating them; the body still shows twelve pins on one arc, drawn at the
+ * 645 AF angles, and the AF coupler; no lens side is drawn).
  *
  * Evidence. US6341902B1 [p645-p1] (Asahi, priority 1997-12-05, a medium-format SLR whose FIGS. 2 to 5 show the
  * 645 lens mounts) states in text that the pre-existing system has seven pins and the new one twelve, all on a
@@ -16,6 +17,9 @@
  * (theta_front = (360 - theta_rear) mod 360); FIGS. 3 and 5 are body front views and were used as drawn.
  * Maker manuals [p645-m1..m4] give the mount names, what each generation adds and the clockwise lock in text
  * (`official`); angles scaled from their oblique line drawings are `photo_scaled` to about +/-10 degrees.
+ * The maker's 645Z nomenclature photograph [p645-m5], a near-frontal view of a 645 AF2 body without a lens,
+ * was read after fitting the mount-ring ellipse (about +/-5 degrees): it places the red index, the AF coupler
+ * and the body ring's outer edge, and shows the 645 AF2 contact bank as twelve pins on one arc.
  *
  * Storage convention. The body is drawn as it is and the lens as mounted and locked. Each `body-slot-n` is a
  * body bayonet-plate claw (the metal that retains a lug); the open entry gaps lie between the claws. Each
@@ -24,9 +28,9 @@
  * differ. Contacts and the AF coupler are also at their mounted positions; the turn from insertion to lock
  * lives only in `lockGeometry`.
  *
- * Still estimated: both outer diameters, the mount-ring radii, lug thickness, the aperture coupling, the mount
- * screws and the lug-engagement plane rest on the unreferenced imagery source [p645-2]; the lock pin and notch
- * are unknown. See `openQuestions`.
+ * Still estimated: the lens ring outer diameter, lug thickness, the aperture coupling, the mount screws and the
+ * lug-engagement plane rest on the unreferenced imagery source [p645-2]. The lock pin and notch are placed at an
+ * unlabelled notch in the bottom lens lug of FIGS. 2 and 4, which is an inference. See `openQuestions`.
  */
 
 import type { ContactFeature, MountProfileId, MountSpecInput } from "../types/mount.js";
@@ -46,6 +50,7 @@ const M_NII = ["p645-m1"]; // 645NII operating manual
 const M_Z = ["p645-m2"]; // 645Z menu reference (specifications)
 const M_D = ["p645-m3"]; // 645D operating manual
 const M_645 = ["p645-m4"]; // 645 (1984) operating manual
+const Z_PHOTO = ["p645-m5"]; // 645Z maker nomenclature photograph (body front, no lens)
 
 /** Throat radius, from the 61.2 mm throat [p645-3]. */
 const THROAT_R = 30.6;
@@ -57,6 +62,12 @@ const LUG_TIP_R = 30.1;
 const PIN_CIRCLE_R = 25.4;
 /** Lens rear opening inside the protection ring: 0.723 of the throat radius in US6341902B1 FIGS. 2 and 4. */
 const REAR_OPENING_R = 22.1;
+/** Bottom of the unlabelled notch in lens-lug-3: 0.954 (FIG. 2) and 0.951 (FIG. 4) of the throat radius. */
+const LOCK_NOTCH_ROOT_R = 29.2;
+/** Body mount ring outer radius: the chrome ring's outer edge is 1.20 to 1.25 times its inner edge in [p645-m5]. */
+const BODY_RING_OUTER_R = 37.5;
+/** Notch edges in FIGS. 2 and 4 (lens rear, mirrored): 175.5-182.8 and 175.9-182.9 degrees. */
+const LOCK = { start: 176, center: 179.5, end: 183 };
 
 /**
  * The twelve pins of US6341902B1, in the patent's own lettering (col. 12, ll. 43-57). Angles are the FIG. 2
@@ -79,22 +90,31 @@ const PINS = [
 ];
 
 /** One generation's pin bank on both sides; body and lens pins share an angle because they meet when locked. */
-function pinBank(profileId: MountProfileId, pins: typeof PINS): ContactFeature[] {
-  return (["body", "lens"] as const).flatMap((side) =>
+function pinBank(
+  profileId: MountProfileId,
+  pins: typeof PINS,
+  sides: readonly ("body" | "lens")[] = ["body", "lens"],
+  refs: string[] = PF,
+  describe: (pin: (typeof PINS)[number]) => string = (pin) => `pin ${pin.letter}: ${pin.role}`,
+): ContactFeature[] {
+  return sides.flatMap((side) =>
     pins.map((pin, index) => ({
       side,
       contactNo: index + 1,
       profileId,
-      centerAngleDeg: v(pin.angleDeg, "photo_scaled", PF),
-      centerRadiusMm: v(PIN_CIRCLE_R, "photo_scaled", PF),
-      widthMm: v(1.3, "photo_scaled", PF),
-      heightMm: v(1.3, "photo_scaled", PF),
+      centerAngleDeg: v(pin.angleDeg, "photo_scaled", refs),
+      centerRadiusMm: v(PIN_CIRCLE_R, "photo_scaled", refs),
+      widthMm: v(1.3, "photo_scaled", refs),
+      heightMm: v(1.3, "photo_scaled", refs),
       shape: side === "body" ? "round pin, sprung" : "round pin",
-      protrusionMm: unknownV(PF),
-      function: `pin ${pin.letter}: ${pin.role}`,
+      protrusionMm: unknownV(refs),
+      function: describe(pin),
     })),
   );
 }
+
+/** Pins drawn gold-coloured in the 645Z maker photograph [p645-m5]: the 6th, 7th and 9th from the left. */
+const AF2_GOLD_PINS = new Set(["f", "g", "i"]);
 
 const SLOT_NOTES =
   "body bayonet-plate claw projecting inward from the throat; edges scaled from US6341902B1 FIG. 5 (body front view), FIG. 3 agrees within 1 degree; radii are figure ratios of the 61.2 mm throat. The open entry gaps are 324.5 to 28 (top, over the pin plate), 104 to 163 and 214.5 to 261.5 degrees";
@@ -164,15 +184,17 @@ const PENTAX_645_MOUNT = {
           profileId: AF2,
           profileType: "variant",
           appliesTo: "645 AF2 mount: Pentax 645D / 645Z and D FA 645 / DA 645 lenses",
-          adds: ["power contacts (position and count not sourced, not drawn)"],
+          adds: [
+            "power contacts, which the maker names but does not locate; no contact group besides the twelve-pin arc is visible in the maker photograph",
+          ],
           removes: [],
           changes: [
-            "the maker lists AF coupler, lens information contacts and power contacts; only the body AF coupler is drawn because no dimensioned or front-view source for the 645 AF2 contact bank was found",
+            "the maker lists AF coupler, lens information contacts and power contacts. The 645Z maker photograph shows twelve body pins on one arc at the top, so the body bank is drawn at the 645 AF pin angles; which pins carry power is not stated (three are gold-coloured: the 645 AF PGND, VLENS and CONTL/VDD positions). No lens-side 645 AF2 geometry is drawn",
           ],
-          cameraSideOverlayLayers: ["camera-side-variant-mechanical"],
+          cameraSideOverlayLayers: ["camera-side-variant-electrical", "camera-side-variant-mechanical"],
           lensSideOverlayLayers: [],
           status: "partial",
-          sourceRefs: [...M_Z, ...M_D],
+          sourceRefs: [...M_Z, ...M_D, ...Z_PHOTO, ...PF],
         },
       ],
     },
@@ -182,7 +204,7 @@ const PENTAX_645_MOUNT = {
     flangeFocalDistanceMm: v(70.87, "secondary", W),
     nominalThroatDiameterMm: v(61.2, "secondary", T),
     effectiveClearApertureMm: v(61.2, "secondary", T),
-    cameraMountOuterDiameterMm: v(72, "photo_scaled", L),
+    cameraMountOuterDiameterMm: v(2 * BODY_RING_OUTER_R, "photo_scaled", [...Z_PHOTO, ...T]),
     lensMountOuterDiameterMm: v(70, "photo_scaled", L),
     contactCount: v(12, "patent", P),
   },
@@ -214,14 +236,15 @@ const PENTAX_645_MOUNT = {
       featureType: "mount_ring",
       profileId: BASE,
       count: 1,
-      centerAngleDeg: v(0, "photo_scaled", L),
-      startAngleDeg: v(0, "photo_scaled", L),
-      endAngleDeg: v(360, "photo_scaled", L),
+      centerAngleDeg: v(0, "photo_scaled", Z_PHOTO),
+      startAngleDeg: v(0, "photo_scaled", Z_PHOTO),
+      endAngleDeg: v(360, "photo_scaled", Z_PHOTO),
       innerRadiusMm: v(THROAT_R, "secondary", T),
-      outerRadiusMm: v(36, "photo_scaled", L),
+      outerRadiusMm: v(BODY_RING_OUTER_R, "photo_scaled", [...Z_PHOTO, ...T]),
       depthMm: naV(),
       matesWith: "",
-      shapeNotes: "visible body mount ring; outer radius is an unreferenced estimate",
+      shapeNotes:
+        "chrome body mount ring; its outer edge is 1.20 to 1.25 times its inner edge in the 645Z maker photograph (read across the horizontal diameter, the least foreshortened), applied to the 61.2 mm throat: about 73 to 76.5 mm, stored as 75 mm. No screw heads are visible on the ring face at the photograph's resolution",
     },
     {
       featureId: "body-slot-1",
@@ -270,30 +293,30 @@ const PENTAX_645_MOUNT = {
       featureType: "index_mark",
       profileId: BASE,
       count: 1,
-      centerAngleDeg: v(305, "photo_scaled", M_D),
-      startAngleDeg: v(305, "photo_scaled", M_D),
-      endAngleDeg: v(305, "photo_scaled", M_D),
+      centerAngleDeg: v(300, "photo_scaled", [...Z_PHOTO, ...M_D]),
+      startAngleDeg: v(300, "photo_scaled", [...Z_PHOTO, ...M_D]),
+      endAngleDeg: v(300, "photo_scaled", [...Z_PHOTO, ...M_D]),
       innerRadiusMm: naV(),
-      outerRadiusMm: v(36.5, "photo_scaled", L),
+      outerRadiusMm: v(36.5, "photo_scaled", Z_PHOTO),
       depthMm: naV(),
       matesWith: "lens-index-mark",
       shapeNotes:
-        "red dot on the left of the mount seen from the front; angle scaled from the oblique line drawing in the 645D manual p. 11, about +/-10 degrees; radius is an unreferenced estimate",
+        "red dot on the chrome ring near its outer edge, left of top seen from the front; angle and radius read from the 645Z maker photograph after fitting the ring ellipse, about +/-5 degrees. The oblique 645D manual p. 11 drawing reads about 305 degrees",
     },
     {
       featureId: "body-lock-pin",
       featureType: "lock_pin",
       profileId: BASE,
       count: 1,
-      centerAngleDeg: unknownV([...M_D, ...PF]),
-      startAngleDeg: unknownV([...M_D, ...PF]),
-      endAngleDeg: unknownV([...M_D, ...PF]),
-      innerRadiusMm: unknownV([...M_D, ...PF]),
-      outerRadiusMm: unknownV([...M_D, ...PF]),
-      depthMm: unknownV([...M_D, ...PF]),
+      centerAngleDeg: v(LOCK.center, "photo_scaled", PF),
+      startAngleDeg: v(LOCK.start, "photo_scaled", PF),
+      endAngleDeg: v(LOCK.end, "photo_scaled", PF),
+      innerRadiusMm: v(LOCK_NOTCH_ROOT_R, "photo_scaled", PF),
+      outerRadiusMm: v(THROAT_R, "secondary", T),
+      depthMm: unknownV(PF),
       matesWith: "lens-lock-notch",
       shapeNotes:
-        "position not sourced. The lens unlock button sits at about 235 degrees in the 645D manual p. 11 drawing, but the pin is not shown; US6341902B1 FIGS. 2 and 4 show an unlabelled notch in the outer edge of lens-lug-3 at about 180 degrees",
+        "placed where it meets the lens lock notch: no source draws the pin itself. The notch is an unlabelled cut in the outer edge of the bottom lens lug in US6341902B1 FIGS. 2 and 4, so a pin entering it would move radially from the throat wall; the radial extent is the notch depth. The lens unlock button sits at about 231 degrees in the 645Z maker photograph (about 235 in the 645D manual drawing), so a linkage would join the two",
     },
   ],
 
@@ -368,16 +391,16 @@ const PENTAX_645_MOUNT = {
       outerRadiusMm: v(LUG_TIP_R, "photo_scaled", PF),
       thicknessMm: v(1.8, "photo_scaled", L),
       matesWith: "body-slot-2",
-      shapeNotes: `51.5 degree lug behind the bottom claw, with a slanted end at 218 degrees and an unlabelled notch in its outer edge at 177 to 182.5 degrees; FIG. 2 agrees within 0.5 degrees; ${LUG_NOTES}`,
+      shapeNotes: `51.5 degree lug behind the bottom claw, with a slanted end at 218 degrees and an unlabelled notch in its outer edge at 176 to 183 degrees (stored as the lens lock notch); FIG. 2 agrees within 0.5 degrees; ${LUG_NOTES}`,
     },
     {
       featureId: "lens-index-mark",
       featureType: "index_mark",
       profileId: BASE,
       count: 1,
-      centerAngleDeg: v(305, "photo_scaled", M_D),
-      startAngleDeg: v(305, "photo_scaled", M_D),
-      endAngleDeg: v(305, "photo_scaled", M_D),
+      centerAngleDeg: v(300, "photo_scaled", [...Z_PHOTO, ...M_D]),
+      startAngleDeg: v(300, "photo_scaled", [...Z_PHOTO, ...M_D]),
+      endAngleDeg: v(300, "photo_scaled", [...Z_PHOTO, ...M_D]),
       innerRadiusMm: naV(),
       outerRadiusMm: v(35.5, "photo_scaled", L),
       thicknessMm: naV(),
@@ -390,14 +413,15 @@ const PENTAX_645_MOUNT = {
       featureType: "lock_notch",
       profileId: BASE,
       count: 1,
-      centerAngleDeg: unknownV([...M_D, ...PF]),
-      startAngleDeg: unknownV([...M_D, ...PF]),
-      endAngleDeg: unknownV([...M_D, ...PF]),
-      innerRadiusMm: unknownV([...M_D, ...PF]),
-      outerRadiusMm: unknownV([...M_D, ...PF]),
-      thicknessMm: unknownV([...M_D, ...PF]),
+      centerAngleDeg: v(LOCK.center, "photo_scaled", PF),
+      startAngleDeg: v(LOCK.start, "photo_scaled", PF),
+      endAngleDeg: v(LOCK.end, "photo_scaled", PF),
+      innerRadiusMm: v(LOCK_NOTCH_ROOT_R, "photo_scaled", PF),
+      outerRadiusMm: v(LUG_TIP_R, "photo_scaled", PF),
+      thicknessMm: unknownV(PF),
       matesWith: "body-lock-pin",
-      shapeNotes: "position not sourced; shares the body lock pin angle once that is known",
+      shapeNotes:
+        "unlabelled notch cut into the outer edge of lens-lug-3, read as the lock notch (an inference). US6341902B1 FIG. 2 puts its edges at 175.5 and 182.8 degrees and FIG. 4 at 175.9 and 182.9 (lens rear views, mirrored); it runs from the lug tip in to 0.95 of the throat radius in both",
     },
   ],
 
@@ -406,7 +430,7 @@ const PENTAX_645_MOUNT = {
       planeId: "flange_datum",
       zPositionMm: v(0, "secondary", W),
       thicknessMm: v(0, "secondary", W),
-      diameterMm: v(72, "photo_scaled", L),
+      diameterMm: v(2 * BODY_RING_OUTER_R, "photo_scaled", [...Z_PHOTO, ...T]),
     },
     {
       planeId: "bayonet_lug_engagement",
@@ -428,6 +452,14 @@ const PENTAX_645_MOUNT = {
       PINS.filter((pin) => pin.preExisting),
     ),
     ...pinBank(AF, PINS),
+    ...pinBank(
+      AF2,
+      PINS,
+      ["body"],
+      [...PF, ...Z_PHOTO],
+      (pin) =>
+        `pin at the 645 AF ${pin.letter} position (645 AF role ${pin.role})${AF2_GOLD_PINS.has(pin.letter) ? "; gold-coloured in the 645Z maker photograph" : ""}`,
+    ),
   ],
 
   mechanicalCouplings: [
@@ -445,19 +477,19 @@ const PENTAX_645_MOUNT = {
       featureId: "af-coupler",
       side: "body",
       profileId: AF,
-      centerAngleDeg: v(130, "photo_scaled", M_D),
-      radiusMm: unknownV(M_D),
+      centerAngleDeg: v(133, "photo_scaled", [...Z_PHOTO, ...M_D]),
+      radiusMm: v(28, "photo_scaled", Z_PHOTO),
       sizeOrTravel: "drive shaft",
       function: "screw-drive autofocus from the body AF motor",
       compatibilityNotes:
-        "angle scaled from the oblique 645D manual p. 11 drawing (a 645 AF2 body), about +/-10 degrees; carried to 645 AF because FA 645 lenses autofocus on both; radius not sourced",
+        "angle and radius read from the 645Z maker photograph (a 645 AF2 body) after fitting the ring ellipse: about 133 degrees, +/-5, and 0.9 of the throat radius, +/-2 mm because the coupler sits behind the ring face; the oblique 645D manual p. 11 drawing reads about 130 degrees. Carried to 645 AF because FA 645 lenses autofocus on both",
     },
     {
       featureId: "af-driven-coupler",
       side: "lens",
       profileId: AF,
-      centerAngleDeg: v(130, "photo_scaled", [...M_D, ...M_NII]),
-      radiusMm: unknownV(M_D),
+      centerAngleDeg: v(133, "photo_scaled", [...Z_PHOTO, ...M_NII]),
+      radiusMm: v(28, "photo_scaled", Z_PHOTO),
       sizeOrTravel: "driven shaft receiver",
       function: "receives the body AF coupler",
       compatibilityNotes:
@@ -467,12 +499,12 @@ const PENTAX_645_MOUNT = {
       featureId: "af-coupler-af2",
       side: "body",
       profileId: AF2,
-      centerAngleDeg: v(130, "photo_scaled", M_D),
-      radiusMm: unknownV(M_D),
+      centerAngleDeg: v(133, "photo_scaled", [...Z_PHOTO, ...M_D]),
+      radiusMm: v(28, "photo_scaled", Z_PHOTO),
       sizeOrTravel: "drive shaft",
       function: "screw-drive autofocus from the body AF motor",
       compatibilityNotes:
-        "labelled AF coupler in the 645D manual p. 11 drawing; angle scaled from that oblique drawing, about +/-10 degrees; radius not sourced",
+        "labelled AF coupler in the 645Z maker photograph and the 645D manual p. 11 drawing; angle and radius read from the photograph after fitting the ring ellipse (about +/-5 degrees, +/-2 mm); the drawing reads about 130 degrees",
     },
   ],
 
@@ -504,10 +536,10 @@ const PENTAX_645_MOUNT = {
     {
       ref: "p645-1",
       sourceType: "secondary",
-      citation: "“Flange focal distance,” Wikipedia. Accessed 2026-06-06.",
+      citation: "“Flange focal distance,” Wikipedia, revision 1389053397 (2026-12-01). Accessed 2026-12-03.",
       liveUrl: "https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveUrl: "http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveDate: "2026-05-26",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397",
+      archiveDate: "2026-12-03",
       appliesTo: "Pentax 645 register",
       confidence: "medium",
     },
@@ -601,6 +633,18 @@ const PENTAX_645_MOUNT = {
         "645 A mount name and lens information contacts label (p. 4, full PDF only); red indexes aligned and lens turned right until it clicks (p. 10); lens information contacts are inside the mount (p. 11). The archive copy is the maker's split part holding pp. 6-15",
       confidence: "high",
     },
+    {
+      ref: "p645-m5",
+      sourceType: "official",
+      citation:
+        "PENTAX 645Z product pages, “Externals” (nomenclature photograph of the body front without a lens), Ricoh Imaging Co., Ltd. Accessed 2026-12-03.",
+      liveUrl: "https://www.ricoh-imaging.co.jp/english/products/645z/appearance/",
+      archiveUrl: "https://www.ricoh-imaging.co.jp/english/products/645z/appearance/img/bod_img_01.jpg",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "camera-front photograph of a 645 AF2 body (no angle conversion), 980 x 588 px, taken slightly from above and from the grip side, labelling the lens information contacts, lens mount index, lens unlock button and AF coupler. Read after fitting the ring ellipse (horizontal semi-axis 113 px outer, vertical 104 px): twelve pins on one arc at the top with a screw at its left end, the 6th, 7th and 9th from the left gold-coloured; red index at about 300 degrees near the ring's outer edge; unlock button at about 231 degrees; AF coupler at about 133 degrees and 0.9 of the throat radius; chrome ring outer edge 1.20 to 1.25 times its inner edge; no screw heads visible on the ring face",
+      confidence: "medium",
+    },
   ],
 
   openQuestions: [
@@ -610,7 +654,7 @@ const PENTAX_645_MOUNT = {
       affectedFields: ["cameraSideFeatures.body-slot-*", "lensSideFeatures.lens-lug-*"],
       candidateValues: ["lens-lug-1 start 293.5, span 31 (FIG. 4)", "lens-lug-1 start 279.5, span 45.5 (FIG. 2)"],
       resolution:
-        "A dimensioned Pentax bayonet drawing, a 645 / 645N service manual with mount-part drawings, or a measured lens and body. Searched: Google Patents pages for Asahi contact patents (US4653889A and JPS60243643A are K-mount; US5570153A is a joint Asahi/Nikon two-format bayonet), Ricoh manual downloads, Wikipedia, iso3200.org; a Google Patents search for Asahi bayonet-mount and lens-contact filings from 1960 to 2002 (136 results read by title). JPS60201328A (Asahi, 1984, mount locking device) is not tied to a camera model and Google Patents carries no figures for it; J-PlatPat document display was under maintenance on 2026-11-21.",
+        "A dimensioned Pentax bayonet drawing, a 645 / 645N service manual with mount-part drawings, or a measured lens and body. Searched: Google Patents pages for Asahi contact patents (US4653889A and JPS60243643A are K-mount; US5570153A is a joint Asahi/Nikon two-format bayonet), Ricoh manual downloads, Wikipedia, iso3200.org; a Google Patents search for Asahi bayonet-mount and lens-contact filings from 1960 to 2002 (136 results read by title). JPS60201328A (Asahi, 1984, mount locking device) is not tied to a camera model and Google Patents carries no figures for it; J-PlatPat document display was under maintenance on 2026-11-21. Pass 2 (2026-12-03): no 645 / 645N / 645NII service manual was found online (web search; the Ricoh download page carries operating manuals only); the 645Z maker photograph [p645-m5] shows the bottom claw ending near 6 o'clock, consistent with FIG. 5 within its resolution, but is too small to re-measure claw edges.",
     },
     {
       issue:
@@ -621,10 +665,11 @@ const PENTAX_645_MOUNT = {
     },
     {
       issue:
-        "Lock pin and lock notch positions are unknown and render as placeholders at 0 degrees. Candidates: near the lens unlock button (about 235 degrees in the 645D manual drawing) or the unlabelled notch in lens-lug-3 of US6341902B1 FIGS. 2 and 4 (about 180 degrees with the lens locked).",
+        "Lock pin and notch are placed at 176 to 183 degrees (centre 179.5) from the unlabelled notch that US6341902B1 FIGS. 2 and 4 cut into the outer edge of the bottom lens lug, measured from the lug tip in to 0.95 of the throat radius in both figures. Reading it as the lock notch is an inference: neither figure labels it, no source draws the body pin, and the 645Z maker photograph does not show a pin at its resolution (the step in the throat edge near 6 o'clock there is the bottom claw's edge). The other candidate is a pin near the lens unlock button (about 231 to 235 degrees). Pin depth and notch thickness are unknown.",
       affectedFields: ["cameraSideFeatures.body-lock-pin", "lensSideFeatures.lens-lock-notch"],
-      candidateValues: [180, 235],
-      resolution: "Service manual exploded view or a measured body.",
+      candidateValues: [179.5, 235],
+      resolution:
+        "Service manual exploded view or a measured body and lens. DE3506554A1/C2 and JPS60201328A (Asahi, priority 1984-03-26, inventor T. Shono, “mount locking device”) describe a lock pin sliding radially into a groove of the lens mount, which would fit a notch in the lug's outer edge, but name no camera; Google Patents carries no figures for either. The DE3506554A1 drawings (DEPATISnet, pp. 13-14, viewed 2026-12-03) show only partial arcs and sections: lock lever 15 pivots at 16 along the lower part of the mount with release button 18 at its left end as drawn (the view direction is not stated) and hook 14 entering groove 12 of lens mount 11 (FIGS. 1, 2, 6, 7), and an axial-pin variant (FIGS. 3-5, 9, 10). That layout is consistent with a notch near the bottom of the mount and the button at the lower left, but no full mount view, angle or scale is drawn, so it neither fixes nor confirms the 179.5 deg reading.",
     },
     {
       issue:
@@ -637,11 +682,12 @@ const PENTAX_645_MOUNT = {
         "contacts",
       ],
       candidateValues: [61, 61.2],
-      resolution: "Maker drawing or calibrated measurement.",
+      resolution:
+        "Maker drawing or calibrated measurement. Pass 2 (2026-12-03) found no new throat source: the Ricoh 645Z, 645D and 645NII manuals and the 645Z product pages state no mount dimension, japb.net has no 645 page, and no 645 service manual or adapter drawing turned up in web search.",
     },
     {
       issue:
-        "Both outer diameters, the mount-ring outer radii, the index-mark radii, lug thickness, the lug-engagement plane, the aperture coupling (drawn outside the throat radius, which cannot be right) and the four mount screws still rest only on the unreferenced imagery source p645-2. The same patent-figure ratios would give about 67 mm (body ring) and 65 mm (lens ring) outer diameters, but those outer circles are not corroborated between figures and were not adopted.",
+        "The body ring outer diameter (75 mm) is now scaled from the 645Z maker photograph as 1.20 to 1.25 times the throat edge, so it moves with the uncited 61.2 mm throat; the patent-figure ratio would give about 67 mm, so the outer circle of FIGS. 3 and 5 is probably not the chrome ring's edge. The lens ring outer diameter, the lens index radius, lug thickness, the lug-engagement plane, the aperture coupling (drawn outside the throat radius, which cannot be right) and the four mount screws still rest only on the unreferenced imagery source p645-2. The 645Z photograph shows no screw heads on the chrome ring face, so the drawn screws may not be visible from the front at all.",
       affectedFields: [
         "coreDimensions.cameraMountOuterDiameterMm",
         "coreDimensions.lensMountOuterDiameterMm",
@@ -650,13 +696,14 @@ const PENTAX_645_MOUNT = {
         "axialStack.bayonet_lug_engagement",
       ],
       candidateValues: [
-        "body outer 72 (estimate)",
+        "body outer 75 (645Z maker photograph, 73 to 76.5)",
+        "body outer 72 (earlier estimate)",
         "body outer 67 (patent ratio)",
         "lens outer 70 (estimate)",
         "lens outer 65 (patent ratio)",
       ],
       resolution:
-        "Measured sample or service manual. US6341902B1 FIGS. 2 and 4 also show three unlabelled arc windows in the lens rear ring that may include the aperture lever slot.",
+        "Measured sample or service manual. US6341902B1 FIGS. 2 and 4 also show three unlabelled arc windows in the lens rear ring that may include the aperture lever slot. The maker's 645 (1984) manual photographs (pp. 10-11) are oblique and too coarse to place the aperture lever.",
     },
     {
       issue:
@@ -667,11 +714,11 @@ const PENTAX_645_MOUNT = {
     },
     {
       issue:
-        "645 AF2 power contacts are named by the maker but not located. The 645D manual drawing shows one contact arc at the top of the mount with at least ten pins visible, and the patent's twelve-pin set already includes lens power pins (PGND, VLENS), so the power contacts may lie within that arc; this is not confirmed. No lens-side 645 AF2 geometry is drawn, and which D FA 645 / DA 645 lenses omit the AF coupler or use an electromagnetic diaphragm was not sourced.",
+        "645 AF2 power contacts are named by the maker but not located. The 645Z maker photograph shows twelve body pins on one arc at the top (a screw closes its left end), the same count and arc as 645 AF, so the AF2 body bank is drawn at the 645 AF patent-figure angles; the photograph is too small to measure each pin. Its 6th, 7th and 9th pins from the left are gold-coloured, which are the 645 AF PGND, VLENS and CONTL/VDD positions; that these are the maker's power contacts is not stated. No lens-side 645 AF2 geometry is drawn, and which D FA 645 / DA 645 lenses omit the AF coupler or use an electromagnetic diaphragm was not sourced.",
       affectedFields: ["contacts", "mechanicalCouplings"],
       candidateValues: [],
       resolution:
-        "A Hoya / Ricoh patent or service manual for the 645D or 645Z mount, or front-view photographs with a scale. contactCount records the 645 AF figure of twelve.",
+        "A Hoya / Ricoh patent or service manual for the 645D or 645Z mount, or a lens-rear photograph of a D FA 645 lens. contactCount records the twelve pins of 645 AF and of the 645Z photograph. Not searched further in pass 2 beyond the Ricoh 645Z product and manual pages (the 645Z camera manual labels the same four parts and gives no positions).",
     },
   ],
 } satisfies MountSpecInput;

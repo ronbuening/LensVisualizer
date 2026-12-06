@@ -3,6 +3,7 @@ import {
   focusStationOptions,
   focusTAfterZoomStep,
   patentStationNotes,
+  resolvePatentStation,
   zoomStationOptions,
 } from "../../../../src/components/controls/patentStations.js";
 import { attachFixtureTeleconverter as attachTeleconverter } from "../../optics/constructionFixtures.js";
@@ -10,10 +11,13 @@ import type { ZoomVarRange } from "../../../../src/types/optics.js";
 import { formatDist, formatDistanceM } from "../../../../src/optics/optics.js";
 import { publishedFocusStations } from "../../../../src/optics/publishedStations.js";
 import { prepareRuntimeState } from "../../../../src/optics/state/runtimeAdapters.js";
+import { buildLens } from "../../../../src/optics/buildLens.js";
+import { createTemplate, setDraftFocusKind } from "../../../../src/lensBuilder/draft.js";
 import {
   build,
   buildSimplePositiveElementLens,
   buildVariableStopGapLens,
+  finiteFocusZoomFile,
   teleconverterFixture,
   teleconverterZoomHostData,
 } from "../../optics/testLensFixtures.js";
@@ -25,6 +29,34 @@ const ZOOM_RANGE: ZoomVarRange = [
 ];
 
 describe("patent station labels", () => {
+  it("labels a certified fixed-focus keyframe 0 by distance", () => {
+    const draft = setDraftFocusKind(createTemplate(), "fixed", 1);
+    draft.focus.conjugates = [
+      {
+        zoomStation: 0,
+        keyframe: 0,
+        objectDistanceMm: 1000,
+        distanceReference: "image-plane",
+        source: "Synthetic table",
+      },
+    ];
+    expect(focusStationOptions(buildLens(draft), 0, 0)).toEqual([
+      {
+        id: 0,
+        label: "1.00 m",
+        ariaLabel: "Focus 1.00 m",
+        title: "Source-certified conjugate; the distance is the source's: Synthetic table",
+      },
+    ]);
+  });
+
+  it("keeps the continuous controls available for a finite lens with no published focus row", () => {
+    const L = buildLens(setDraftFocusKind(createTemplate(), "fixed", 1));
+    expect(focusStationOptions(L, 0, 0)).toEqual([]);
+    expect(resolvePatentStation(L, 0, 0)).toBeNull();
+    expect(patentStationNotes(L, undefined).focus).toBe("No focus position is certified as source-tabulated");
+  });
+
   it("labels zoom stations by their authored focal length and offers none for a prime", () => {
     const zoom = buildVariableStopGapLens(ZOOM_RANGE, "test-labels-zoom", undefined, {
       zoomPositions: [80, 82.5, 85.129],
@@ -95,6 +127,16 @@ describe("focus after a zoom step", () => {
     expect(focusTAfterZoomStep(L, 2, 1)).toBe(1);
     expect(focusTAfterZoomStep(L, 1, 1)).toBe(0);
     expect(focusTAfterZoomStep(L, 2, 0)).toBe(0);
+  });
+
+  it("uses the destination's finite published row and reports an empty row list", () => {
+    const file = finiteFocusZoomFile();
+    file.zoom!.stations[1].publishedFocus = [1];
+    const L = buildLens(file);
+    expect(zoomStationOptions(L).map(({ id }) => id)).toEqual([1]);
+    expect(focusTAfterZoomStep(L, 1, 0)).toBe(1);
+    expect(focusTAfterZoomStep(L, 0, 1)).toBeNull();
+    expect(resolvePatentStation(L, 0, 0)).toMatchObject({ zoomIndex: 1, focusT: 1 });
   });
 });
 

@@ -31,4 +31,5 @@ Leica's camera blog also has interviews and talks with its optical staff. Peter 
 | Subject | Official article | Surface & Stop |
 | --- | --- | --- |
 | M and SL design constraints, with the APO-Summicron-M 35mm f/2 ASPH. | [Five Takeaways on Lens Development from Two Key Leica Managers](https://leica-camera.blog/2021/04/09/tech-talk-recap-five-takeaways-on-lens-development-from-two-key-leica-managers/) | [APO-Summicron-M 35mm f/2 ASPH.](/lens/leica-apo-summicron-m-35f2) |
+| Optical design of the Leica X Vario’s fixed zoom | [Peter Karbe on the Vario-Elmar lens](https://leica-camera.blog/2013/08/12/peter-karbe-a-look-through-the-vario-elmar-lens/) | — |
 | Design and manufacture of the APO-Summicron-M 50mm f/2 ASPH. | [Peter Karbe and the Leica APO-Summicron-M 50mm f/2 ASPH.](https://leica-camera.blog/2012/06/04/peter-karbe-the-leica-apo-summicron-m-50-mm-f2-asph/) | — |

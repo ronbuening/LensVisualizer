@@ -226,7 +226,7 @@ const HASSELBLAD_H_MOUNT = makeSimpleMountSpec({
       affectedFields: ["cameraSideFeatures", "lensSideFeatures", "screwsGasketsBaffles"],
       candidateValues: [],
       resolution:
-        "Needs Hasselblad or Fujifilm service data, a dimensioned third-party H-mount drawing, or a calibrated measurement of a body and lens. Searched again on 2026-11-21: Google Patents for Hasselblad lens-mount and bayonet filings from 1995 to 2020 (18 results); the only H-system hit is the US 7,500,796 family.",
+        "Needs Hasselblad or Fujifilm service data, a dimensioned third-party H-mount drawing, or a calibrated measurement of a body and lens. Searched again on 2026-11-21: Google Patents for Hasselblad lens-mount and bayonet filings from 1995 to 2020 (18 results); the only H-system hit is the US 7,500,796 family. Searched again on 2026-12-03: design patents of Victor Hasselblad AB (only the D443,632 adaptor frame of 2001 and the D400,226 viewfinder of 1998 surfaced; no H1 / H2 camera or HC lens design was found), Japanese publications of 富士写真光機 on interchangeable-lens mounts, contacts and bayonets around 2003 and Fujifilm mount-adapter patents for the H Mount Adapter G (no hit), and the H6D guide accessory photographs on pp. 177 and 178 (extension tubes, converters, Macro Converter H, CF Lens Adapter), which are about 400 px wide and too oblique to read claw ends. Japanese design registrations (意匠) for the GX645AF / H1 body and the Fujinon HC lenses, which would show front and rear elevations, were not searched.",
     },
     {
       issue:
@@ -240,7 +240,8 @@ const HASSELBLAD_H_MOUNT = makeSimpleMountSpec({
         "Contact count: three maker figures of body-side H mounts show nine pins (H2 manual p. 6 body drawing, Macro Converter H photograph, Fujifilm adapter drawing), but the H2 manual's lens-rear drawing on the same page shows ten pads.",
       affectedFields: ["coreDimensions.contactCount", "contacts"],
       candidateValues: [9, 10],
-      resolution: "Count the pads on a straight-on photograph of an HC lens rear, or use a service pinout.",
+      resolution:
+        "Count the pads on a straight-on photograph of an HC lens rear, or use a service pinout. Rechecked 2026-12-03: the H2 manual p. 6 lens drawing is a vector perspective too oblique to settle the count; no Wikimedia Commons photograph of an HC lens rear was found; a used-equipment product page with rear photographs (Kamerastore, HC 80 mm) refused the request (HTTP 429) and was not retried.",
     },
     {
       issue:

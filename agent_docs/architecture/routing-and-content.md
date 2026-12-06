@@ -109,11 +109,17 @@ Component interactions are documented in
 
 The app uses React Router 8 with client-side routing plus static prerendering for SEO:
 
-- `main.tsx` mounts `RouterProvider` with the browser router.
+- `main.tsx` mounts `RouterProvider` with the browser router once the router has fetched the page's chunk and
+  whatever its route preloads (Prescription Loading, below). If that fetch fails and the document still holds the
+  route's own prerendered page (`hasPrerenderedPageFor` in `src/utils/seo/prerenderedPage.ts` compares the stamped
+  canonical URL with the path), it does not mount: the static page stays, with a reload notice. A route served another
+  route's shell mounts and reports through its error boundary.
 - `RouteLayout.tsx` wraps the routes in both browser and SSR trees. Its client effect scrolls pathname changes to the top,
   or scrolls to a decoded fragment after the destination commits. Query-only state changes keep their scroll position.
 - `router.tsx` assigns `RouteErrorBoundary` to every browser route so render, effect, and lazy-chunk failures use the
-  shared stack-aware error display and prefilled GitHub issue flow instead of React Router's generic fallback.
+  shared stack-aware error display and prefilled GitHub issue flow instead of React Router's generic fallback. A
+  manifest entry's `preload` runs as the route's loader, so the router awaits it with the page chunk before it commits
+  a navigation.
 - `entry-server.tsx` exports `render(url): { html, helmet }` using `StaticRouter`. With React 19,
   `react-helmet-async` emits native metadata elements; the server entry separates React's hoisted title/meta/link tags
   and JSON-LD scripts from the body while preserving the existing structured prerender contract.
@@ -152,6 +158,28 @@ all use that direct-`200` form. Static files such as `/sitemap.xml` and files un
 
 `ClientOnly.tsx` wraps browser-only interactive components. `LensPage` and `ComparePage` pass crawlable fallback content
 for SSR and replace it with `LensViewer` after hydration.
+
+### Prescription Loading
+
+The browser fetches one code-split chunk per `*.data.ts` file; no chunk holds every prescription. In
+`src/utils/catalog/lensCatalog.ts` the key lists, names and configuration groups are complete everywhere, read in
+the browser from the generated `lens-summaries.json` and `lens-files.json` (lens key → data file), but
+`LENS_CATALOG[key]` is defined only once `loadLenses` has resolved for that key. Prerendering, tests, reports and
+benchmarks take the other branch of the same module (`import.meta.env.SSR`, or the `test` mode) and import every file
+up front, so there the catalog reads synchronously as before.
+
+The viewer reads the catalog synchronously (teleconverter fit, zoom conversion, `buildLens`), so viewer state must
+never name an unloaded lens:
+
+- The `/lens/:slug`, `/compare/:slugA/:slugB` and `/lens-builder` routes `preload` the lenses their URL names.
+  `loadViewerLenses` adds each lens's configuration group, which the viewer switches between without a fetch.
+- A switch made inside the viewer (a lens selector, entering comparison) goes through `useAfterLensLoad`, which runs
+  the dispatch and navigation after the fetch, or at once when nothing has to be fetched.
+- A new place that puts a lens key into state or reads `LENS_CATALOG` for a key the route did not name has to load it
+  first. `__tests__/src/utils/catalog/lensCatalogBrowser.test.ts` evaluates the browser branch.
+
+`npm run seo:audit` fails when a script or stylesheet in `dist/assets/` exceeds 2 MB uncompressed, the size a crawler
+reads of each file, and warns when a prerendered page does.
 
 ## SEO Metadata
 

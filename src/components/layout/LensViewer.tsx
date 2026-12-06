@@ -16,7 +16,7 @@
  * ╚══════════════════════════════════════════════════════════════════════╝
  */
 
-import { useMemo, useCallback } from "react";
+import { useMemo, useCallback, useLayoutEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 
 import {
@@ -26,10 +26,16 @@ import {
   opticalConfigurationOptionsForKey,
 } from "../../utils/catalog/lensCatalog.js";
 import { resolveTeleconverterKey, teleconverterOptionsForLens } from "../../utils/catalog/teleconverterCatalog.js";
+import useAfterLensLoad from "../hooks/useAfterLensLoad.js";
 import useLensAnalysisMarkdown from "../hooks/useLensAnalysisMarkdown.js";
 import usePreferences from "../../utils/state/usePreferences.js";
 import useURLSync from "../../utils/state/useURLSync.js";
-import { LensStateContext, LensDispatchContext, PanelStateContext } from "../../utils/state/LensContext.js";
+import {
+  LensStateContext,
+  LensDispatchContext,
+  PanelStateContext,
+  SliderStateContext,
+} from "../../utils/state/LensContext.js";
 import {
   resolveActiveTheme,
   resolveDarkPreference,
@@ -43,7 +49,8 @@ import _OPTICS_PRIMER_INTERMEDIATE_MD from "../../content/OpticsPrimerIntermedia
 import _ABERRATIONS_PRIMER_SIMPLE_MD from "../../content/AberrationsPrimerSimple.md?raw";
 import _ABERRATIONS_PRIMER_INTERMEDIATE_MD from "../../content/AberrationsPrimerIntermediate.md?raw";
 import { stripFrontmatter } from "../../utils/content/stripFrontmatter.js";
-import useLensState from "../../utils/state/useLensState.js";
+import useLensState, { loadedFocusRange } from "../../utils/state/useLensState.js";
+import { isFiniteOnlyFocus } from "../../optics/optics.js";
 import useMediaQuery from "../../utils/useMediaQuery.js";
 import { ENABLE_ANALYSIS_VIEW } from "../../utils/featureFlags.js";
 import {
@@ -56,6 +63,9 @@ import {
   SET_TELECONVERTER,
 } from "../../utils/state/lensReducer.js";
 import useComparisonOrchestration from "../../comparison/useComparisonOrchestration.js";
+import { ComparisonSliderContext } from "../../comparison/ComparisonContent.js";
+import { PaneASliderContext, PaneBSliderContext, useComparisonPaneSliders } from "../../comparison/ComparisonLayout.js";
+import type { DesktopView, MobileView } from "../../types/state.js";
 import useOverlays from "../hooks/useOverlays.js";
 import ViewerChrome from "./lensViewer/ViewerChrome.js";
 import ViewerContent from "./lensViewer/ViewerContent.js";
@@ -106,29 +116,6 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
   const { lensKeyA, lensKeyB, selectedConfigurationKey, teleconverterKeyA, teleconverterKeyB, comparing, scaleMode } =
     lens;
   const { dark, highContrast, mobileView, desktopView } = display;
-  const {
-    showOnAxis,
-    showOffAxis,
-    rayDensity,
-    rayTracksF,
-    showChromatic,
-    chromR,
-    chromG,
-    chromB,
-    chromV,
-    showPupils,
-    showCardinals,
-    showCardinalFocal,
-    showCardinalPrincipal,
-    showCardinalNodal,
-    showCardinalDimensions,
-    showCardinalEfl,
-    showCardinalBfd,
-    showCardinalFfd,
-    showCardinalHiatus,
-    showCardinalTotalTrack,
-  } = rays;
-  const { sharedFocusT, sharedStopdownT, sharedZoomT, sharedShiftMm, sharedTiltDeg } = sharedSliders;
   const { showAbout, showAboutSite, showOpticsPrimer, showAberrationsPrimer } = overlays;
 
   /* Single-lens alternate prescriptions retain their canonical route and use cfg for identity. */
@@ -198,6 +185,15 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
     toggleCompare,
   } = useComparisonOrchestration({ state, dispatch, navigate, catalogKeys: COMPARISON_CATALOG_KEYS });
 
+  const paneSliders = useComparisonPaneSliders(focusPair, aperturePair, zoomPair, movementPair, flashPanel);
+
+  /* Exiting comparison carries the current pane A settings, even after the controls have stopped rendering. */
+  const toggleCompareRef = useRef(toggleCompare);
+  useLayoutEffect(() => {
+    toggleCompareRef.current = toggleCompare;
+  }, [toggleCompare]);
+  const onToggleCompare = useCallback(() => toggleCompareRef.current(), []);
+
   /* ── Overlay management: primer level, escape key, open/close callbacks ── */
   const {
     primerLevel,
@@ -257,29 +253,46 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
    * A compare-route switch carries shared MTF settings but rebuilds other query state.
    * The URL writer only reruns when the view state it watches changes, which a switch
    * on the other pane (or a swap of identical converters) does not do, so it is scheduled
-   * explicitly: the surviving pane's `a_tc` / `b_tc` must stay in a shareable URL. */
+   * explicitly: the surviving pane's `a_tc` / `b_tc` must stay in a shareable URL.
+   * A switch waits for the lens's prescription, since state must never name an unloaded lens. */
+  const afterLensLoad = useAfterLensLoad();
   const switchLensA = useCallback(
-    (key: string) => {
-      dispatch({ type: SET_LENS_A, key });
-      if (isComparePage) {
-        void navigate(buildLensNavigationUrl(`/compare/${key}/${lensKeyB}`, window.location.search), { replace: true });
-        updateURLWithSliders();
-      } else if (isLensPage && !state.lens.comparing) {
-        void navigate(buildLensNavigationUrl(`/lens/${key}`, window.location.search), { replace: true });
-      }
-    },
-    [dispatch, isLensPage, isComparePage, lensKeyB, state.lens.comparing, navigate, updateURLWithSliders],
+    (key: string) =>
+      afterLensLoad([key], () => {
+        dispatch({ type: SET_LENS_A, key });
+        if (isComparePage) {
+          void navigate(buildLensNavigationUrl(`/compare/${key}/${lensKeyB}`, window.location.search), {
+            replace: true,
+          });
+          updateURLWithSliders();
+        } else if (isLensPage && !state.lens.comparing) {
+          void navigate(buildLensNavigationUrl(`/lens/${key}`, window.location.search), { replace: true });
+        }
+      }),
+    [
+      afterLensLoad,
+      dispatch,
+      isLensPage,
+      isComparePage,
+      lensKeyB,
+      state.lens.comparing,
+      navigate,
+      updateURLWithSliders,
+    ],
   );
 
   const switchLensB = useCallback(
-    (key: string) => {
-      dispatch({ type: SET_LENS_B, key });
-      if (isComparePage) {
-        void navigate(buildLensNavigationUrl(`/compare/${lensKeyA}/${key}`, window.location.search), { replace: true });
-        updateURLWithSliders();
-      }
-    },
-    [dispatch, isComparePage, lensKeyA, navigate, updateURLWithSliders],
+    (key: string) =>
+      afterLensLoad([key], () => {
+        dispatch({ type: SET_LENS_B, key });
+        if (isComparePage) {
+          void navigate(buildLensNavigationUrl(`/compare/${lensKeyA}/${key}`, window.location.search), {
+            replace: true,
+          });
+          updateURLWithSliders();
+        }
+      }),
+    [afterLensLoad, dispatch, isComparePage, lensKeyA, navigate, updateURLWithSliders],
   );
 
   const swapLenses = useCallback(() => {
@@ -294,8 +307,8 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
 
   /* ── Context value (replaces sharedProps prop drilling) ── */
   const ctxValue = useMemo(
-    () => ({ state, theme: t, isWide, updateURLWithSliders }),
-    [state, t, isWide, updateURLWithSliders],
+    () => ({ state: { lens, display, rays, panels }, theme: t, isWide, updateURLWithSliders }),
+    [lens, display, rays, panels, t, isWide, updateURLWithSliders],
   );
 
   /* =====================================================================
@@ -305,31 +318,58 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
   const showCompareBtn = true;
 
   /* ── Controls bar props (shared between comparison and mobile instances) ── */
-  const controlsBarProps = {
-    theme: t,
-    showOnAxis,
-    showOffAxis,
-    rayDensity,
-    rayTracksF,
-    showChromatic,
-    chromR,
-    chromG,
-    chromB,
-    chromV,
-    showPupils,
-    showCardinals,
-    showCardinalFocal,
-    showCardinalPrincipal,
-    showCardinalNodal,
-    showCardinalDimensions,
-    showCardinalEfl,
-    showCardinalBfd,
-    showCardinalFfd,
-    showCardinalHiatus,
-    showCardinalTotalTrack,
-    scaleMode,
-    dispatch,
-  } as const;
+  const finiteA = comparing
+    ? !!comparisonLenses?.LA && isFiniteOnlyFocus(comparisonLenses.LA)
+    : isFiniteOnlyFocus({ focusRange: loadedFocusRange(diagramLensKey) });
+  const finiteB = comparing && !!comparisonLenses?.LB && isFiniteOnlyFocus(comparisonLenses.LB);
+  const objectRaySource: "all" | "some" | undefined =
+    finiteA && (!comparing || finiteB) ? "all" : finiteA || finiteB ? "some" : undefined;
+  const controlsBarProps = useMemo(
+    () => ({ ...rays, objectRaySource, theme: t, scaleMode, dispatch }),
+    [rays, objectRaySource, t, scaleMode, dispatch],
+  );
+  const onMobileViewChange = useCallback(
+    (mobileView: MobileView) => dispatch({ type: SET_MOBILE_VIEW, mobileView }),
+    [dispatch],
+  );
+  const onDesktopViewChange = useCallback(
+    (desktopView: DesktopView) => dispatch({ type: SET_DESKTOP_VIEW, desktopView }),
+    [dispatch],
+  );
+
+  const comparisonSliderControls = useMemo(
+    () =>
+      focusPair && aperturePair
+        ? {
+            ...sharedSliders,
+            focusPair,
+            aperturePair,
+            zoomPair,
+            movementPair,
+            onSharedFocusChange: handleSharedFocusChange,
+            onSharedStopdownChange: handleSharedStopdownChange,
+            onSharedShiftChange: handleSharedShiftChange,
+            onSharedTiltChange: handleSharedTiltChange,
+            onFocusPointerDown: handleFocusPointerDown,
+            onAperturePointerDown: handleAperturePointerDown,
+            onSliderPointerUp: updateURLWithSliders,
+          }
+        : null,
+    [
+      sharedSliders,
+      focusPair,
+      aperturePair,
+      zoomPair,
+      movementPair,
+      handleSharedFocusChange,
+      handleSharedStopdownChange,
+      handleSharedShiftChange,
+      handleSharedTiltChange,
+      handleFocusPointerDown,
+      handleAperturePointerDown,
+      updateURLWithSliders,
+    ],
+  );
 
   /* =====================================================================
    * §4  JSX — Top bar, comparison chrome, diagram panels, overlays
@@ -366,7 +406,7 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
                 onSwitchLensA={switchLensA}
                 onSwitchLensB={switchLensB}
                 onSwapLenses={swapLenses}
-                onToggleCompare={toggleCompare}
+                onToggleCompare={onToggleCompare}
                 onOpenAboutSite={openAboutSite}
                 onOpenAboutAuthor={openAboutAuthor}
                 onOpenOpticsPrimer={openOpticsPrimer}
@@ -383,52 +423,43 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
                 onTeleconverterChange={switchTeleconverter}
                 controlsBarProps={controlsBarProps}
                 mobileView={mobileView}
-                onMobileViewChange={(val) => dispatch({ type: SET_MOBILE_VIEW, mobileView: val })}
+                onMobileViewChange={onMobileViewChange}
                 showDesktopToggle={showDesktopToggle}
                 desktopViewOptions={desktopViewOptions}
                 effectiveDesktopView={effectiveDesktopView}
-                onDesktopViewChange={(val) => dispatch({ type: SET_DESKTOP_VIEW, desktopView: val })}
+                onDesktopViewChange={onDesktopViewChange}
               />
             </div>
 
             <div style={isWide ? { flex: "1 1 auto", minHeight: 0, overflow: "hidden" } : undefined}>
-              <ViewerContent
-                theme={t}
-                isWide={isWide}
-                comparing={comparing}
-                lensKeyA={lensKeyA}
-                lensKeyB={lensKeyB}
-                diagramLensKey={diagramLensKey}
-                teleconverterKey={activeTeleconverterKey}
-                comparisonLenses={comparisonLenses}
-                focusPair={focusPair}
-                aperturePair={aperturePair}
-                zoomPair={zoomPair}
-                movementPair={movementPair}
-                scaleRatios={scaleRatios}
-                maxHeaderHeight={maxHeaderHeight}
-                onHeaderHeight={handleHeaderHeight}
-                flashPanel={flashPanel}
-                sharedFocusT={sharedFocusT}
-                sharedStopdownT={sharedStopdownT}
-                sharedZoomT={sharedZoomT}
-                sharedShiftMm={sharedShiftMm}
-                sharedTiltDeg={sharedTiltDeg}
-                onSharedFocusChange={handleSharedFocusChange}
-                onSharedStopdownChange={handleSharedStopdownChange}
-                onSharedShiftChange={handleSharedShiftChange}
-                onSharedTiltChange={handleSharedTiltChange}
-                onFocusPointerDown={handleFocusPointerDown}
-                onAperturePointerDown={handleAperturePointerDown}
-                onSliderPointerUp={updateURLWithSliders}
-                dispatch={dispatch}
-                showEffectiveFocalLength={panels.showEffectiveFocalLength}
-                showEffectiveAperture={panels.showEffectiveAperture}
-                effectiveDesktopView={effectiveDesktopView}
-                showDesktopToggle={showDesktopToggle}
-                mobileView={mobileView}
-                markdown={markdown}
-              />
+              <SliderStateContext.Provider value={state.sliders}>
+                <PaneASliderContext.Provider value={paneSliders.a}>
+                  <PaneBSliderContext.Provider value={paneSliders.b}>
+                    <ComparisonSliderContext.Provider value={comparisonSliderControls}>
+                      <ViewerContent
+                        theme={t}
+                        isWide={isWide}
+                        comparing={comparing}
+                        lensKeyA={lensKeyA}
+                        lensKeyB={lensKeyB}
+                        diagramLensKey={diagramLensKey}
+                        teleconverterKey={activeTeleconverterKey}
+                        comparisonLenses={comparisonLenses}
+                        scaleRatios={scaleRatios}
+                        maxHeaderHeight={maxHeaderHeight}
+                        onHeaderHeight={handleHeaderHeight}
+                        dispatch={dispatch}
+                        showEffectiveFocalLength={panels.showEffectiveFocalLength}
+                        showEffectiveAperture={panels.showEffectiveAperture}
+                        effectiveDesktopView={effectiveDesktopView}
+                        showDesktopToggle={showDesktopToggle}
+                        mobileView={mobileView}
+                        markdown={markdown}
+                      />
+                    </ComparisonSliderContext.Provider>
+                  </PaneBSliderContext.Provider>
+                </PaneASliderContext.Provider>
+              </SliderStateContext.Provider>
             </div>
 
             <ViewerOverlays

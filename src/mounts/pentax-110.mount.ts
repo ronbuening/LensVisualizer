@@ -6,8 +6,10 @@
  * matched to a red dot on the body and ends "at the top" [p110-3]. That fixes the lock rotation, its
  * direction and the body index clocking. The 27 mm register and the two-tab count are secondary [p110-1],
  * [p110-2]. Two published throat diameters disagree (19.5 mm and 20.6 mm, [p110-4]), so the throat is
- * tagged `conflicting`. Lug centres, spans and radii, the ring diameters and the lock-pin position are
- * still photo-scaled stand-ins; no patent, service-manual drawing or measured sample was found for them.
+ * tagged `conflicting`. The body ring's outer diameter is scaled from the same manual's p. 12 photograph of
+ * the bare body mount (chrome ring outer edge about 1.34 times its inner edge) and so moves with the throat.
+ * Lug centres, spans and radii, the lens ring diameter and the lock-pin position are still photo-scaled
+ * stand-ins; no patent, service-manual drawing or measured sample was found for them.
  */
 
 import type { CameraSideFeature, LensSideFeature, MountSpecInput } from "../types/mount.js";
@@ -23,12 +25,18 @@ const PROFILE = "pentax-110/base";
 const THROAT_DIAMETER_MM = 20.6;
 /** Body red dot: the lens index ends at the top (0°) after a ~90° clockwise turn, so it starts at 270°. */
 const INDEX_ANGLE_DEG = 270;
+/** Chrome body ring outer edge: 1.34 times its inner edge in the manual p. 12 photograph, times the throat. */
+const CAMERA_OUTER_DIAMETER_MM = 27.5;
+/** Body red dot radius: mid-face of the chrome ring (0.87 of its outer radius) in the same photograph. */
+const BODY_INDEX_RADIUS_MM = 12;
+/** Lug-tip circle of the stand-in lugs (throat radius + 2.5 mm, the helper's default). */
+const LUG_TIP_DIAMETER_MM = THROAT_DIAMETER_MM + 5;
 
 const bayonet = makeBayonetFeatures({
   profileId: PROFILE,
   refs: [...REF, ...MANUAL],
   throatDiameterMm: THROAT_DIAMETER_MM,
-  cameraOuterDiameterMm: 34,
+  cameraOuterDiameterMm: CAMERA_OUTER_DIAMETER_MM,
   lensOuterDiameterMm: 32,
   lugCentersDeg: [0, 180],
   lugSpanDeg: 42,
@@ -64,16 +72,28 @@ function withSourcedOverrides<T extends CameraSideFeature | LensSideFeature>(fea
     };
   }
   if (feature.featureType === "mount_ring") {
-    return { ...feature, innerRadiusMm: { ...feature.innerRadiusMm, sourceRefs: THROAT } };
+    return {
+      ...feature,
+      centerAngleDeg: { ...feature.centerAngleDeg, sourceRefs: MANUAL },
+      startAngleDeg: { ...feature.startAngleDeg, sourceRefs: MANUAL },
+      endAngleDeg: { ...feature.endAngleDeg, sourceRefs: MANUAL },
+      innerRadiusMm: { ...feature.innerRadiusMm, sourceRefs: THROAT },
+      outerRadiusMm: v(CAMERA_OUTER_DIAMETER_MM / 2, "photo_scaled", [...MANUAL, ...THROAT]),
+      shapeNotes:
+        "chrome body mount ring; in the manual p. 12 photograph of the bare mount its outer edge is about 1.34 times its inner edge (1.335 vertically, 1.345 horizontally), applied to the 20.6 mm throat (26 mm with the 19.5 mm candidate)",
+    };
   }
   if (feature.featureType === "index_mark") {
     return {
       ...feature,
       centerAngleDeg: v(INDEX_ANGLE_DEG, "secondary", MANUAL),
+      ...(feature.featureId === "body-index-mark"
+        ? { outerRadiusMm: v(BODY_INDEX_RADIUS_MM, "photo_scaled", MANUAL) }
+        : {}),
       shapeNotes:
         feature.featureId === "lens-index-mark"
           ? "red distance-scale index of the lens, stored at the insertion position where it meets the body red dot; it sits at the top (0°) once locked"
-          : feature.shapeNotes,
+          : "red dot on the body; manual p. 12 photograph (camera-front view) shows it at 9 o'clock (about 268° after fitting the ring ellipse) on the middle of the chrome ring face, matching the stated ~90° turn that ends with the lens index at the top",
     };
   }
   return feature;
@@ -101,12 +121,13 @@ const PENTAX_110_MOUNT = makeSimpleMountSpec({
   changes: [
     "lock rotation (about 90° clockwise) and index clocking follow the maker manual",
     "throat uses a published value that conflicts with a second published value",
-    "lug sectors, ring diameters and lock-pin position are photo-scaled",
+    "body ring outer diameter is scaled from the maker manual photograph as a ratio of the throat",
+    "lug sectors, lens ring diameter and lock-pin position are photo-scaled stand-ins",
   ],
   flangeFocalDistanceMm: v(27, "secondary", REF),
   nominalThroatDiameterMm: v(THROAT_DIAMETER_MM, "conflicting", THROAT),
   effectiveClearApertureMm: v(THROAT_DIAMETER_MM, "conflicting", THROAT),
-  cameraMountOuterDiameterMm: v(34, "photo_scaled", REF),
+  cameraMountOuterDiameterMm: v(CAMERA_OUTER_DIAMETER_MM, "photo_scaled", [...MANUAL, ...THROAT]),
   lensMountOuterDiameterMm: v(32, "photo_scaled", REF),
   contactCount: naV(),
   lockGeometry: {
@@ -120,18 +141,22 @@ const PENTAX_110_MOUNT = makeSimpleMountSpec({
   axialStack: makeStandardAxialStack({
     refs: REF,
     flangeFocalDistanceMm: 27,
-    mountOuterDiameterMm: 34,
-    lugEngagementDiameterMm: 30,
+    mountOuterDiameterMm: CAMERA_OUTER_DIAMETER_MM,
+    lugEngagementDiameterMm: LUG_TIP_DIAMETER_MM,
     sensorFilmDiameterMm: 21.4,
-  }),
+  }).map((plane) =>
+    plane.planeId === "flange_datum"
+      ? { ...plane, diameterMm: v(CAMERA_OUTER_DIAMETER_MM, "photo_scaled", [...MANUAL, ...THROAT]) }
+      : plane,
+  ),
   sourceRefs: [
     {
       ref: "p110-1",
       sourceType: "secondary",
-      citation: "“Flange focal distance,” Wikipedia. Accessed 2026-06-06.",
+      citation: "“Flange focal distance,” Wikipedia, revision 1389053397 (2026-12-01). Accessed 2026-12-03.",
       liveUrl: "https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveUrl: "http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveDate: "2026-05-26",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397",
+      archiveDate: "2026-12-03",
       appliesTo: "Pentax 110 27 mm register",
       confidence: "medium",
     },
@@ -155,7 +180,7 @@ const PENTAX_110_MOUNT = makeSimpleMountSpec({
       archiveUrl: "https://www.cameramanuals.org/pentax_pdf/pentax_auto_110.pdf",
       archiveDate: "2026-11-21",
       appliesTo:
-        "p. 12 text: lens turns approximately 90 degrees, to the right to mount and to the left to remove, with the red distance index matched to the body red dot and ending at the top; p. 12 photographs are camera-front views (no angle conversion) showing the red dot at 9 o'clock and the lens release lever to the right of the mount; p. 4 parts list names the 110-Bayonet Mount and the lens release button",
+        "p. 12 text: lens turns approximately 90 degrees, to the right to mount and to the left to remove, with the red distance index matched to the body red dot and ending at the top; p. 12 photographs are camera-front views (no angle conversion) showing the red dot at 9 o'clock and the lens release lever to the right of the mount. The middle p. 12 photograph shows the bare body mount slightly obliquely; read at 600 dpi from the scan after fitting the ring ellipse, the chrome ring's outer edge is about 1.34 times its inner edge and the red dot sits mid-face at about 268 degrees. p. 4 parts list names the 110-Bayonet Mount and the lens release button",
       confidence: "high",
     },
     {
@@ -182,11 +207,11 @@ const PENTAX_110_MOUNT = makeSimpleMountSpec({
       ],
       candidateValues: [19.5, 20.6, 25],
       resolution:
-        "Measure the body throat on an Auto 110, or find the dimension in the Asahi Auto 110 service manual or a dimensioned mount drawing.",
+        "Measure the body throat on an Auto 110, or find the dimension in the Asahi Auto 110 service manual or a dimensioned mount drawing. Pass 2 (2026-12-03): the cited Thingiverse adapter page (thing:6380505) refuses automated fetches (HTTP 403); the other Wikipedia citation (pages.mtu.edu, Shene, Pentax Auto 110 lenses) states only the 27 mm register; japb.net has no 110 page. The body ring diameter now scales with this throat.",
     },
     {
       issue:
-        "Tab geometry is a stand-in. The two-tab count is sourced, but tab centres (0°/180°), the 42° span, the 1.8 mm depth and the tab radii are not: the radii are generated from the throat radius plus a fixed 2.5 mm, not measured. Ring outer diameters (34 mm body, 32 mm lens) are photo-scaled with no identified photograph.",
+        "Tab geometry is a stand-in. The two-tab count is sourced, but tab centres (0°/180°), the 42° span, the 1.8 mm depth and the tab radii are not: the radii are generated from the throat radius plus a fixed 2.5 mm, not measured, and the lug-engagement plane uses that same stand-in tip circle (25.6 mm, earlier 30 mm). The body ring outer diameter is now 27.5 mm, scaled from the manual p. 12 photograph as 1.34 times the throat edge (the earlier 34 mm had no identified photograph). The lens ring outer diameter (32 mm) still has no identified photograph. The p. 12 photograph is a coarse halftone: the claws and entry gaps behind the ring face cannot be resolved in it.",
       affectedFields: [
         "cameraSideFeatures.body-slot-1",
         "cameraSideFeatures.body-slot-2",
@@ -197,7 +222,7 @@ const PENTAX_110_MOUNT = makeSimpleMountSpec({
       ],
       candidateValues: [],
       resolution:
-        "Measure an Auto 110 body and a Pentax-110 lens rear, or scale a straight-on dimensioned photograph of each.",
+        "Measure an Auto 110 body and a Pentax-110 lens rear, or scale a straight-on photograph of each. The same p. 12 photograph shows three screw heads on the ring face at about 312, 238 and 182 degrees (the right side is hidden by the lens), too uneven to infer a pattern, so no screws are drawn.",
     },
     {
       issue:
@@ -212,7 +237,7 @@ const PENTAX_110_MOUNT = makeSimpleMountSpec({
       affectedFields: ["cameraSideFeatures", "lensSideFeatures"],
       candidateValues: [],
       resolution:
-        "A readable service-manual copy, or the figures of DE2838823 (Asahi, Japanese priority 1977, a camera with a bayonet lens and a shutter-release interlock): a Google Patents assignee search on 2026-11-21 (Asahi, bayonet mount, 1960 to 1985, 36 results) found it, but its text names no camera model, Google Patents carries no figures for it, and J-PlatPat document display was under maintenance and Espacenet behind a bot check that day.",
+        "A readable service-manual copy, or the figures of DE2838823 (Asahi, Japanese priority 1977, a camera with a bayonet lens and a shutter-release interlock): a Google Patents assignee search on 2026-11-21 (Asahi, bayonet mount, 1960 to 1985, 36 results) found it, but its text names no camera model, Google Patents carries no figures for it, and J-PlatPat document display was under maintenance and Espacenet behind a bot check that day. Pass 2 (2026-12-03): its family is JP5440630A (JP 1977-107055) and GB2005430A/B, neither with figures or a full description on Google Patents; the text states a lens rotation angle larger than the lever's working angle but no number. The Auto 110 service manual (62 pages, Product No. 24100) is listed on elektrotanya.com, whose download and preview images return HTTP 403 to plain fetches, and sold by uscamera.com and service-manuals-pro; no free readable copy was found. Web searches for Asahi 110-cartridge SLR mount patents (1977 to 1980) returned only unrelated documents (Minolta US4260232A; the aperture-correction family JPS5520503U / US4266865A).",
     },
   ],
 }) satisfies MountSpecInput;

@@ -4,8 +4,16 @@ import { createAnalysisRequest } from "../../../../src/optics/analysis/request.j
 // @vitest-environment jsdom
 
 import { describe, it, expect, vi } from "vitest";
-import { renderHook } from "@testing-library/react";
+import { act, renderHook } from "@testing-library/react";
 import useChromaticRays from "../../../../src/components/hooks/useChromaticRays.js";
+import { buildCanonicalLens, canonicalLensFromRuntime } from "../../../../src/optics/buildLens.js";
+import { createAnalysisJobHandler } from "../../../../src/components/hooks/analysis.worker.js";
+import * as analysis from "../../../../src/optics/analysis.js";
+import {
+  AnalysisWorkerClient,
+  type AnalysisWorkerReply,
+  type AnalysisWorkerRequest,
+} from "../../../../src/components/hooks/analysisWorkerClient.js";
 import { buildFixtureLens as buildLens } from "../../optics/constructionFixtures.js";
 import { computeLongitudinalChromaticFocus } from "../../../../src/optics/analysis/chromatic/analysis.js";
 import {
@@ -15,7 +23,7 @@ import {
 import { entrancePupilAtState } from "../../../../src/optics/state/fieldAdapters.js";
 import { createCoordinateTransforms } from "../../../../src/optics/diagram/coordinateTransforms.js";
 import { raySampleCountForDensity } from "../../../../src/optics/trace/raySampling.js";
-import { catalogLensData } from "../../optics/testLensFixtures.js";
+import { catalogLensData, sharedSonnar50f15, sharedNikkorZ70200 } from "../../optics/testLensFixtures.js";
 import type { ChromaticChannel, LensData, RuntimeLens } from "../../../../src/types/optics.js";
 import { formatChromaticZone } from "../../../../src/components/display/analysis/chromaticChartUtils.js";
 import SonnarRaw from "../../../../src/lens-data/carl-zeiss-jena/ZeissSonnar50f15.data.js";
@@ -30,8 +38,8 @@ const displayLocaFallbackFractions = [0.97, 0.95, 0.9, 0.85, 0.8] as const;
  */
 const SONNAR_BLUE_RIM_ZONE = 0.9829;
 
-function buildTestFixture(focusT = 0, zoomT = 0, data: LensData = Sonnar) {
-  const L = buildLens(data);
+function buildTestFixture(focusT = 0, zoomT = 0, data: LensData | RuntimeLens = Sonnar) {
+  const L = "N" in data ? data : buildLens(data);
   const ref = doLayout(0, 0, L);
   const IMG_MM = ref.imgZ;
   const cur = doLayout(focusT, zoomT, L);
@@ -65,7 +73,144 @@ function expectedDisplayLocaFractions(L: RuntimeLens): number[] {
   return fractions.sort((a, b) => b - a);
 }
 
+function chromaticProps(L: RuntimeLens, focusT: number, zoomT = 0): Parameters<typeof useChromaticRays>[0] {
+  return {
+    ...buildTestFixture(focusT, zoomT, L),
+    focusT,
+    zoomT,
+    lensKey: L.source.key,
+    rayDensity: "normal",
+    rayTracksF: false,
+    focusK: 0,
+    showChromatic: true,
+    showOnAxis: true,
+    showOffAxis: "trueAngle",
+    chromR: true,
+    chromG: false,
+    chromB: true,
+    chromV: false,
+  };
+}
+
+function spreadWorker(L: RuntimeLens) {
+  const port = {
+    postMessage: vi.fn<(message: AnalysisWorkerRequest) => void>(),
+    terminate: vi.fn(),
+    onmessage: (_event: MessageEvent<AnalysisWorkerReply>) => {},
+  };
+  const jobs = () => port.postMessage.mock.calls.map(([m]) => m).filter((m) => m.type === "compute");
+  const deliver = (data: AnalysisWorkerReply) => act(() => port.onmessage(new MessageEvent("message", { data })));
+  return { client: new AnalysisWorkerClient(L, () => port as unknown as Worker), jobs, deliver, port };
+}
+
 describe("useChromaticRays", () => {
+  it.each([
+    { kind: "prime", lens: sharedSonnar50f15, zoomT: 0 },
+    { kind: "zoom", lens: sharedNikkorZ70200, zoomT: 0.6 },
+  ])("keeps the $kind's rays live and advances only the worker's keyed spread during a drag", ({ lens, zoomT }) => {
+    const L = lens();
+    const spy = vi.spyOn(analysis, "computeLongitudinalChromaticFocus");
+    const first = chromaticProps(L, 0);
+    const tick = chromaticProps(L, 0.3, zoomT);
+    const sync = renderHook(useChromaticRays, { initialProps: first });
+    const before = sync.result.current;
+    spy.mockClear();
+    sync.rerender(tick);
+    const after = sync.result.current;
+    expect(spy).toHaveBeenCalledOnce();
+    expect(after.chromaticRayFanSpreads.onAxis).not.toBeNull();
+
+    spy.mockClear();
+    const { client, deliver, jobs, port } = spreadWorker(L);
+    const live = renderHook(useChromaticRays, { initialProps: { ...first, analysisClient: client } });
+    // At rest the first value is solved on the spot, so the readout is never empty while the worker starts.
+    expect(live.result.current.chromaticRayFanSpreads.onAxis).toStrictEqual(before.chromaticRayFanSpreads.onAxis);
+    expect(live.result.current.chromaticSpreadStale).toBe(false);
+    expect(spy).toHaveBeenCalledOnce();
+    spy.mockClear();
+    live.rerender({ ...tick, analysisClient: client, sliderInteracting: true });
+    expect(live.result.current.chromaticRays).toStrictEqual(after.chromaticRays);
+    expect(live.result.current.chromaticRayFanSpreads.offAxis).toStrictEqual(after.chromaticRayFanSpreads.offAxis);
+    const [initial, latest] = jobs();
+    expect(jobs().map((j) => j.state.focusT)).toEqual([0, 0.3]);
+    expect(spy).not.toHaveBeenCalled();
+    const init = port.postMessage.mock.calls[0][0];
+    if (init.type !== "init") throw new Error("Expected the panel's canonical lens");
+    const handle = createAnalysisJobHandler(buildCanonicalLens(structuredClone(init.input)));
+    deliver({ type: "result", id: initial.id, method: initial.method, data: handle(structuredClone(initial)) });
+    expect(live.result.current.chromaticRayFanSpreads.onAxis).toEqual(before.chromaticRayFanSpreads.onAxis);
+    expect(live.result.current.chromaticSpreadStale).toBe(true);
+    deliver({ type: "result", id: latest.id, method: latest.method, data: handle(structuredClone(latest)) });
+    expect(live.result.current.chromaticRayFanSpreads.onAxis).toStrictEqual(after.chromaticRayFanSpreads.onAxis);
+    expect(live.result.current.chromaticSpreadStale).toBe(false);
+    live.rerender({ ...tick, analysisClient: client, sliderInteracting: false });
+    expect(jobs()).toHaveLength(2);
+    expect(live.result.current.chromaticRayFanSpreads.onAxis).toStrictEqual(after.chromaticRayFanSpreads.onAxis);
+    expect(live.result.current.chromaticSpreadStale).toBe(false);
+    // These two calls ran in the simulated worker turns, both on the reconstructed lens.
+    expect(spy).toHaveBeenCalledTimes(2);
+    expect(
+      spy.mock.calls.every(([request]) => request.preparedGeometry.lens !== prepareRuntimeState(L, 0, 0).lens),
+    ).toBe(true);
+
+    live.rerender({ ...tick, focusT: 0.4, analysisClient: client });
+    const pending = jobs().at(-1)!;
+    live.rerender({ ...tick, chromV: true, analysisClient: client, sliderInteracting: true });
+    deliver({ type: "result", id: pending.id, method: pending.method, data: after.chromaticRayFanSpreads.onAxis });
+    expect(live.result.current.chromaticRayFanSpreads.onAxis).toBeNull();
+    const selected = jobs().at(-1)!;
+    deliver({ type: "result", id: selected.id, method: selected.method, data: handle(structuredClone(selected)) });
+    expect(live.result.current.chromaticRayFanSpreads.onAxis?.channels).toContain("V");
+    live.rerender({ ...tick, focusT: 0.45, chromV: true, analysisClient: client });
+    const changed = jobs().at(-1)!;
+    const other = buildCanonicalLens(structuredClone(init.input));
+    live.rerender({
+      ...chromaticProps(other, 0),
+      chromV: true,
+      analysisClient: spreadWorker(other).client,
+      sliderInteracting: true,
+    });
+    deliver({ type: "result", id: changed.id, method: changed.method, data: after.chromaticRayFanSpreads.onAxis });
+    expect(live.result.current.chromaticRayFanSpreads.onAxis).toBeNull();
+    spy.mockRestore();
+  });
+
+  it.each(["absent", "unavailable"])("holds only the matching idle spread when the worker is %s", (availability) => {
+    const L = sharedSonnar50f15();
+    const first = chromaticProps(L, 0);
+    const { client, deliver } = spreadWorker(L);
+    const analysisClient = availability === "absent" ? null : client;
+    const props: Parameters<typeof useChromaticRays>[0] = { ...first, analysisClient };
+    const spy = vi.spyOn(analysis, "computeLongitudinalChromaticFocus");
+    const { result, rerender } = renderHook(useChromaticRays, { initialProps: props });
+    if (analysisClient) deliver({ type: "unavailable" });
+    const idle = result.current.chromaticRayFanSpreads.onAxis;
+    expect(idle).not.toBeNull();
+    expect(result.current.chromaticSpreadStale).toBe(false);
+    expect(spy).toHaveBeenCalledOnce();
+    spy.mockClear();
+    const tick = { ...chromaticProps(L, 0.3), analysisClient, sliderInteracting: true };
+    rerender(tick);
+    expect(result.current.chromaticRayFanSpreads.onAxis).toBe(idle);
+    expect(result.current.chromaticSpreadStale).toBe(true);
+    rerender({ ...tick, focusT: 0.4 });
+    expect(spy).not.toHaveBeenCalled();
+    rerender({ ...tick, sliderInteracting: false });
+    expect(spy).toHaveBeenCalledOnce();
+    expect(result.current.chromaticSpreadStale).toBe(false);
+    expect(result.current.chromaticRayFanSpreads.onAxis).toStrictEqual(spy.mock.results[0].value?.spread);
+    rerender({ ...tick, chromG: true });
+    expect(result.current.chromaticRayFanSpreads.onAxis).toBeNull();
+    rerender({ ...tick, chromG: true, sliderInteracting: false });
+    expect(result.current.chromaticRayFanSpreads.onAxis).not.toBeNull();
+    spy.mockClear();
+    const other = buildCanonicalLens(structuredClone(canonicalLensFromRuntime(L)));
+    rerender({ ...chromaticProps(other, 0), chromG: true, analysisClient, sliderInteracting: true });
+    expect(result.current.chromaticRayFanSpreads.onAxis).toBeNull();
+    expect(spy).not.toHaveBeenCalled();
+    spy.mockRestore();
+  });
+
   it("records reached folded rays at their terminal curved-surface z on both axes", () => {
     const data = catalogLensData({
       schema: 2,

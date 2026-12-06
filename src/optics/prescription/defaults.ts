@@ -74,6 +74,7 @@ export const LENS_SCHEMA_DEFAULTS: readonly SchemaDefault[] = [
   {
     path: "focus.keyframes",
     v1Field: "focusPositions",
+    /* Fixed focus also uses this pair internally so each stationary row can supply two identical columns. */
     value: [0, 1],
     v1Applied: "engine",
     reader: `${BUILD_LENS} and src/optics/prescription/validate/controls.ts: data.focusPositions ?? [0, 1]`,

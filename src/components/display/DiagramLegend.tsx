@@ -7,7 +7,8 @@
  */
 
 import { CHROMATIC_CHANNEL_ORDER } from "../../optics/chromatic.js";
-import { halfFieldAtZoom } from "../../optics/optics.js";
+import { closeFocusFieldAngleDegForRuntimeLens } from "../../optics/fieldGeometry.js";
+import { formatDist, halfFieldAtZoom, isFiniteOnlyFocus, prepareRuntimeState } from "../../optics/optics.js";
 import { summarizeDispersionQuality } from "../../optics/chromatic.js";
 import { ENABLE_ASPH_DIAMOND_FILL, ENABLE_EDGE_PROJECTION } from "../../utils/featureFlags.js";
 import { collapseBtn } from "../../utils/style/styles.js";
@@ -16,6 +17,7 @@ import { formatChromaticZone, formatSpreadUmFromMm } from "./analysis/chromaticC
 import type { RuntimeLens, ChromaticRayFanSpread, ChromaticRayFanSpreadByAxis } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import { describeImageSurface } from "./imageSurfaceText.js";
+import { finiteDiagramFieldAngle } from "../hooks/offAxisRayUtils.js";
 import type { OffAxisMode } from "../../types/state.js";
 import type { CSSProperties } from "react";
 
@@ -29,6 +31,9 @@ interface DiagramLegendProps {
   t: Theme;
   isWide: boolean;
   zoomT: number;
+  /** Focus and aberration-control positions; the off-axis label follows the fan's focus-tracked field angle. */
+  focusT?: number;
+  aberrationT?: number;
   showOnAxis: boolean;
   showOffAxis: OffAxisMode;
   showChromatic: boolean;
@@ -36,6 +41,7 @@ interface DiagramLegendProps {
   chromG: boolean;
   chromB: boolean;
   chromV: boolean;
+  chromaticSpreadStale?: boolean;
   chromaticRayFanSpread: ChromaticRayFanSpread | null;
   chromaticRayFanSpreads?: ChromaticRayFanSpreadByAxis;
   rayTracksF: boolean;
@@ -49,6 +55,8 @@ export default function DiagramLegend({
   t,
   isWide,
   zoomT,
+  focusT = 0,
+  aberrationT = 0,
   showOnAxis,
   showOffAxis,
   showChromatic,
@@ -56,6 +64,7 @@ export default function DiagramLegend({
   chromG,
   chromB,
   chromV,
+  chromaticSpreadStale,
   chromaticRayFanSpread,
   chromaticRayFanSpreads,
   rayTracksF,
@@ -74,6 +83,16 @@ export default function DiagramLegend({
   const axisSpreads = chromaticRayFanSpreads ?? { onAxis: chromaticRayFanSpread, offAxis: null };
   const activeChannelCount = [chromR, chromG, chromB, chromV].filter(Boolean).length;
   const hasMetricAxis = showOnAxis || showOffAxis !== "off";
+  const finiteOnly = isFiniteOnlyFocus(L);
+  const finiteAngle =
+    finiteOnly && showOffAxis !== "off"
+      ? finiteDiagramFieldAngle(L, prepareRuntimeState(L, focusT, zoomT, aberrationT))
+      : null;
+  const raySource = finiteOnly
+    ? `from object at ${formatDist(focusT, L, zoomT, aberrationT)}`
+    : rayTracksF
+      ? "tracks focus"
+      : "from \u221e";
   return (
     <div style={{ padding: "6px 0" }}>
       <div
@@ -186,9 +205,7 @@ export default function DiagramLegend({
                 <line x1="0" y1="3" x2="14" y2="3" stroke={t.rayWarm} strokeWidth="1.5" />
                 <line x1="0" y1="7" x2="14" y2="7" stroke={t.rayCool} strokeWidth="1.5" />
               </svg>
-              <span style={{ color: t.legendText }}>
-                {`On-axis rays${rayTracksF ? " (tracks focus)" : " (from \u221e)"}`}
-              </span>
+              <span style={{ color: t.legendText }}>{`On-axis rays (${raySource})`}</span>
             </div>
           )}
           {showOffAxis !== "off" && (
@@ -214,7 +231,9 @@ export default function DiagramLegend({
                 />
               </svg>
               <span style={{ color: t.legendText }}>
-                {`Off-axis rays (${(halfFieldAtZoom(zoomT, L) * L.offAxisFieldFrac).toFixed(1)}\u00b0${ENABLE_EDGE_PROJECTION && showOffAxis === "edge" ? ", edge proj" : ""})${rayTracksF ? " tracks focus" : " from \u221e"}`}
+                {finiteOnly && finiteAngle === null
+                  ? `Off-axis rays (${raySource})`
+                  : `Off-axis rays (${(finiteAngle ?? closeFocusFieldAngleDegForRuntimeLens(halfFieldAtZoom(zoomT, L) * L.offAxisFieldFrac, focusT, zoomT, L, aberrationT)).toFixed(1)}\u00b0${ENABLE_EDGE_PROJECTION && showOffAxis === "edge" ? ", edge proj" : ""}) ${raySource}`}
               </span>
             </div>
           )}
@@ -240,22 +259,8 @@ export default function DiagramLegend({
               const active = { R: chromR, G: chromG, B: chromB, V: chromV };
               const activeCh = CHROMATIC_CHANNEL_ORDER.filter((channel) => active[channel]);
               const chromLabel = activeCh.length > 0 ? `Chromatic (${activeCh.join("/")})` : "Chromatic (none)";
-              const summaryParts: string[] = [];
-              if (!missingDispersion && showOnAxis && axisSpreads.onAxis) {
-                summaryParts.push(
-                  `LoCA ${formatSpreadUmFromMm(axisSpreads.onAxis.axialInterceptSpreadMm)}${zoneNote(axisSpreads.onAxis, "R")}`,
-                );
-              }
-              if (!missingDispersion && showOffAxis !== "off" && axisSpreads.offAxis) {
-                summaryParts.push(
-                  `off-axis fan spread ${formatSpreadUmFromMm(axisSpreads.offAxis.imagePlaneHeightSpreadMm)}${zoneNote(axisSpreads.offAxis, "EP")}`,
-                );
-              }
-              const spreadSummary = missingDispersion
-                ? " · No dispersion data"
-                : summaryParts.length > 0
-                  ? ` · ${summaryParts.join(" / ")}`
-                  : "";
+              const axial = !missingDispersion && showOnAxis && axisSpreads.onAxis;
+              const fan = !missingDispersion && showOffAxis !== "off" && axisSpreads.offAxis;
               return (
                 <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
                   <svg width="22" height="17" viewBox="0 0 22 17">
@@ -264,7 +269,20 @@ export default function DiagramLegend({
                     {chromB && <line x1="0" y1="11" x2="22" y2="11" stroke={t.rayChromB} strokeWidth="1.8" />}
                     {chromV && <line x1="0" y1="15" x2="22" y2="15" stroke={t.rayChromV} strokeWidth="1.8" />}
                   </svg>
-                  <span style={{ color: t.legendText }}>{`${chromLabel}${spreadSummary}`}</span>
+                  <span style={{ color: t.legendText }}>
+                    <span>{missingDispersion ? `${chromLabel} · No dispersion data` : chromLabel}</span>
+                    {axial && (
+                      <span
+                        aria-busy={chromaticSpreadStale || undefined}
+                        style={{ opacity: chromaticSpreadStale ? 0.65 : undefined }}
+                      >
+                        {` · LoCA ${formatSpreadUmFromMm(axial.axialInterceptSpreadMm)}${zoneNote(axial, "R")}`}
+                      </span>
+                    )}
+                    {fan && (
+                      <span>{`${axial ? " / " : " · "}off-axis fan spread ${formatSpreadUmFromMm(fan.imagePlaneHeightSpreadMm)}${zoneNote(fan, "EP")}`}</span>
+                    )}
+                  </span>
                 </div>
               );
             })()}
@@ -292,7 +310,9 @@ export default function DiagramLegend({
                 <>
                   <span style={{ fontSize: 10, color: t.label, letterSpacing: "0.1em" }}>LoCA / Axial color</span>
                   <span
+                    aria-busy={chromaticSpreadStale || undefined}
                     style={{
+                      opacity: chromaticSpreadStale ? 0.65 : undefined,
                       fontSize: 13,
                       fontWeight: 600,
                       color: t.value,
@@ -301,12 +321,19 @@ export default function DiagramLegend({
                   >
                     {axisSpreads.onAxis
                       ? formatSpreadUmFromMm(axisSpreads.onAxis.axialInterceptSpreadMm)
-                      : activeChannelCount >= 2
-                        ? "unavailable"
-                        : "need 2 channels"}
+                      : chromaticSpreadStale
+                        ? "pending"
+                        : activeChannelCount >= 2
+                          ? "unavailable"
+                          : "need 2 channels"}
                   </span>
                   {axisSpreads.onAxis?.omittedChannels?.length ? (
-                    <span style={{ fontSize: 10, color: t.muted }}>{formatChromaticZone(axisSpreads.onAxis)}</span>
+                    <span
+                      aria-busy={chromaticSpreadStale || undefined}
+                      style={{ fontSize: 10, color: t.muted, opacity: chromaticSpreadStale ? 0.65 : undefined }}
+                    >
+                      {formatChromaticZone(axisSpreads.onAxis)}
+                    </span>
                   ) : null}
                 </>
               )}
