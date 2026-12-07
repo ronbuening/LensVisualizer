@@ -70,6 +70,10 @@ The preceding corrections changed no radii, thicknesses, refractive indices, Abb
   - Element 1's 1.5170/64.5 pair recurs in Figure 1 (PDF pages 1–2). The closest catalog Abbe number within the index tolerance is about 64.19, outside the spectral-proxy tolerance. The available vendor tables yielded no match for element 1. The patent gives all four Abbe numbers, with no extra line indices, partial dispersion or chromatic plots (PDF pages 1–3).
   - The specification first page (PDF page 2) and the other assignee entry under this maker both give Bausch & Lomb Optical Company.
 
+## 2026-12-06 — Catalog visibility
+
+US 2,390,387 A, Figure 2 remains a patent-design reconstruction without a confirmed production-model attribution. `visible` changed from `false` to `true`: the Bausch & Lomb maker prefix and profile are present on main following PR #995, merged on 28 November. This supersedes the earlier hidden status; the prescription and source qualifications are unchanged.
+
 ## Remaining Questions
 
 - Neither doublet's historical clear aperture is specified numerically. The rear estimate remains larger than the drawing because a closer match would lose substantially more off-axis light.

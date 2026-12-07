@@ -80,6 +80,10 @@ After these corrections, the first-order values remain EFL 188.64 mm, paraxial f
 - SK1, LLF4, LLF4 and K-SSK4 resolve within the site's spectral-proxy tolerance at sodium D. No catalog row matches within the exact window. PDF page 2 prefers high-index baryta crown for IV and does not designate anomalous partial dispersion. The diagram shows no APD tags. No element lacks an Abbe number. PDF page 3 prints G′ indices of 1.6226, 1.5763, 1.5763 and 1.6309 for I–IV, used in the separate first-order calculation. The prescription has no G′ inputs. The patent supplies no individual C/F indices, partial-dispersion values or colour aberration plots.
 - The title page spells the assignee Bausch & Lomb Optical Company, matching the catalog spelling.
 
+## 2026-12-06 — Catalog visibility
+
+US 1,558,073 A remains a patent-design reconstruction without a confirmed production-model attribution. `visible` changed from `false` to `true`: the Bausch & Lomb maker prefix and profile are present on main following PR #995, merged on 28 November. The prescription, source qualifications and unresolved focal-length discrepancy are unchanged.
+
 ## Remaining Questions
 
 - The cause of the nominal focal-length discrepancy is unresolved. The third glass thickness remains a difficult printed reading, accepted as 3.8 mm.

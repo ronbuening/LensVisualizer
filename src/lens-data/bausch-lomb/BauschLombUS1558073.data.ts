@@ -21,7 +21,7 @@ const LENS_DATA = {
   maker: "Bausch & Lomb",
   name: "BAUSCH & LOMB 188mm f/4.5 (US 1,558,073 Design)",
   subtitle: "US 1,558,073 A, sole example — Bausch & Lomb / Bielicke",
-  visible: false,
+  visible: true,
   source: {
     patentNumber: "US 1,558,073 A",
     patentYear: 1925,

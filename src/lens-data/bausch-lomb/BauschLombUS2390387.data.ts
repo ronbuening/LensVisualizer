@@ -16,7 +16,7 @@ const LENS_DATA = {
   maker: "Bausch & Lomb",
   name: "BAUSCH & LOMB 100mm f/5.6 (US 2,390,387 Design)",
   subtitle: "US 2,390,387 A, Figure 2 — Bausch & Lomb / Rayton & Hudson",
-  visible: false,
+  visible: true,
   source: {
     patentNumber: "US 2,390,387 A",
     patentYear: 1945,
