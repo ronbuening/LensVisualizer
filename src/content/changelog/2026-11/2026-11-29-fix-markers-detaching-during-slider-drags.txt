@@ -1,0 +1,1 @@
+Fixed surface markers drifting off their elements while a slider is dragged

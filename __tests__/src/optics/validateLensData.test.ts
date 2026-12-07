@@ -10,7 +10,13 @@ import { v1CatalogDefaults } from "../../../src/optics/prescription/defaults.js"
 import { MAX_RIM_SLOPE_TAN } from "../../../src/optics/geometry/surfaceProfile.js";
 import { ASPHERIC_COEFFICIENT_SCHEMA } from "../../../src/types/asphericSchema.js";
 import { attachFixtureTeleconverter as attachTeleconverter } from "./constructionFixtures.js";
-import { teleconverterFixture, teleconverterHostData } from "./testLensFixtures.js";
+import {
+  finiteFocusLensFile,
+  finiteFocusZoomFile,
+  teleconverterFixture,
+  teleconverterHostData,
+  virtualInteriorFocusFile,
+} from "./testLensFixtures.js";
 import { validateSourceProvenance } from "../../../src/optics/prescription/validate/references.js";
 import { parseSourceMagnification } from "../../../src/optics/prescription/sourceMagnification.js";
 
@@ -382,6 +388,234 @@ describe("validateLensData", () => {
     expect(errors[0]).toEqual(errors[1]);
     expect(errors[0].some((error) => error.includes("negative edge thickness"))).toBe(true);
     expect(errors[0].filter((error) => error.includes("rim slope"))).toHaveLength(2);
+  });
+
+  describe("finite-only focus ranges", () => {
+    const prime = FIXTURE_PAIRS.find((pair) => pair.family === "conjugates")!.v2 as LensDataV2Input;
+    const finite = { closeFocusM: 0.5, range: { kind: "finite", farFocusM: 1 } } satisfies LensDataV2Input["focus"];
+    const validateV2 = (file: LensDataV2Input) => validateCanonicalLens(ingestLens(file));
+
+    it.each([0.4, 0.5, Infinity])("requires a finite far distance above the close end (%s)", (farFocusM) => {
+      expect(validateV2({ ...prime, focus: { ...finite, range: { kind: "finite", farFocusM } } })).toEqual([
+        "focus.range.farFocusM must be finite and greater than focus.closeFocusM",
+      ]);
+    });
+
+    it.each([0, -1, Infinity])("requires a positive finite sole distance (%s)", (closeFocusM) => {
+      expect(
+        validateV2({
+          ...prime,
+          focus: { closeFocusM, range: { kind: "fixed" } },
+          gaps: {
+            "2": { values: [[80]] },
+          },
+        }),
+      ).toEqual(["focus.closeFocusM must be finite and positive"]);
+    });
+
+    it("requires different gap thicknesses at the two endpoints", () => {
+      const focus = { ...finite, keyframes: [0, 0.5, 1] };
+      expect(validateV2({ ...prime, focus, gaps: { "2": { values: [[80, 81, 80]] } } })).toEqual([
+        "finite focus endpoints must differ in at least one gap",
+      ]);
+    });
+
+    it("checks the effective distance endpoints at each zoom station", () => {
+      const file = structuredClone(
+        FIXTURE_PAIRS.find((pair) => pair.family === "zoom with focus keyframes")!.v2 as LensDataV2Input,
+      );
+      file.focus.range = { kind: "finite", farFocusM: 1 };
+      file.zoom!.stations.forEach((station, index) => {
+        station.closeFocusM = index === 1 ? 1.1 : 0.5;
+      });
+      expect(validateV2(file)).toEqual(["zoom.stations[1].closeFocusM must be less than focus.range.farFocusM"]);
+      file.zoom!.stations.forEach((station, index) => {
+        station.farFocusM = index === 1 ? 1.1 : 1;
+      });
+      expect(validateV2(file)).toEqual([
+        "zoom.stations[1].farFocusM must be finite and greater than zoom.stations[1].closeFocusM",
+      ]);
+    });
+
+    it("refuses an explicit folded path or fisheye projection", () => {
+      const folded = FIXTURE_PAIRS.find((pair) => pair.family === "folded (explicit)")!.v2 as LensDataV2Input;
+      expect(validateV2({ ...folded, focus: { closeFocusM: 0.5, range: { kind: "fixed" } } })).toEqual([
+        "focus.range cannot be combined with opticalPath",
+      ]);
+      const projection = { kind: "fisheye-equidistant", focalLengthMm: 12, fullFieldDeg: 180 } as const;
+      expect(validateV2({ ...prime, projection, focus: finite })).toEqual([
+        "focus.range requires a rectilinear projection",
+      ]);
+      expect(validateV2({ ...finiteFocusLensFile(), projection: { kind: "rectilinear" } })).toEqual([]);
+    });
+
+    it("refuses perspective-control movement and names both authored fields", () => {
+      const lens = finiteFocusLensFile();
+      lens.catalog = { imageFormat: "135-full-frame" };
+      lens.perspectiveControl = { shiftRangeMm: [-10, 10], tiltRangeDeg: [0, 0] };
+      expect(validateV2(lens)).toEqual(["focus.range cannot be combined with perspectiveControl"]);
+    });
+
+    it("refuses a folded path declared by a surface interaction alone", () => {
+      const lens = finiteFocusLensFile();
+      lens.surfaces[0].sd = 10;
+      lens.surfaces.push({ label: "extra", R: "flat", sd: 14, d: 0, interaction: { type: "reflect" } });
+      expect(validateV2(lens)).toEqual([expect.stringMatching(/^focus\.range.*folded/)]);
+    });
+
+    it("checks that an intermediate focus keyframe has a real object", () => {
+      const lens = finiteFocusLensFile();
+      lens.focus.keyframes = [0, 0.5, 1];
+      lens.gaps!["2"].values = [[52.5, 30, 60]];
+      expect(validateV2(lens)).toEqual([
+        expect.stringMatching(/^gaps\["2"\]\.values\[0\]\[1\].*finite object ahead of the front surface/),
+      ]);
+    });
+
+    it("rejects a virtual object inside a segment between valid authored rows", () => {
+      expect(validateV2(virtualInteriorFocusFile())).toEqual([
+        expect.stringMatching(/^gaps\["2"\]\.values\[0\]\[1\].*segment 0–1.*finite object ahead of the front surface/),
+      ]);
+    });
+
+    it("rejects increasing modeled distance inside a segment of real conjugates", () => {
+      const lens = virtualInteriorFocusFile();
+      lens.gaps!["6"].values = [[39, 15]];
+      lens.focus = { range: { kind: "finite", farFocusM: 1.357 }, closeFocusM: 1.015, keyframes: [0, 1] };
+      expect(validateV2(lens)).toEqual([
+        expect.stringMatching(/^gaps\["2"\]\.values\[0\]\[1\].*segment 0–1.*non-increasing/),
+      ]);
+    });
+
+    it("allows consecutive rows at the same modeled distance", () => {
+      const lens = finiteFocusLensFile();
+      lens.focus.keyframes = [0, 0.5, 1];
+      lens.gaps!["2"].values = [[52.5, 52.5, 60]];
+      expect(validateV2(lens)).toEqual([]);
+    });
+
+    it("checks intermediate focus distance ordering independently at every zoom station", () => {
+      const lens = finiteFocusZoomFile();
+      lens.focus.keyframes = [0, 0.5, 1];
+      lens.gaps!["1"].values = [
+        [5, 5, 5],
+        [8, 8, 8],
+      ];
+      lens.gaps!["2"].values = [
+        [52.5, 55, 60],
+        [50.5, 50.4, 55],
+      ];
+      expect(validateV2(lens)).toEqual([expect.stringMatching(/^gaps\["2"\]\.values\[1\]\[1\].*non-increasing/)]);
+    });
+
+    it("accepts the inclusive 5% endpoint boundary and rejects a larger difference", () => {
+      const lens = finiteFocusLensFile();
+      if (lens.focus.range?.kind !== "finite") throw new Error("Expected finite fixture");
+      const boundary = 0.5647192852064924;
+      lens.focus.range.farFocusM = boundary;
+      expect(validateV2(lens)).toEqual([]);
+      lens.focus.range.farFocusM = boundary - 1e-8;
+      expect(validateV2(lens)).toEqual([expect.stringMatching(/^focus\.range\.farFocusM:.*outside 5%/)]);
+    });
+
+    it("requires each modeled endpoint to be a real object and agrees with its authored distance within 5%", () => {
+      const lens = finiteFocusLensFile();
+      expect(validateV2(lens)).toEqual([]);
+      lens.focus = { ...lens.focus, closeFocusM: 0.315, range: { kind: "finite", farFocusM: 0.7 } };
+      expect(validateV2(lens)).toEqual([expect.stringMatching(/^focus\.range\.farFocusM: the far row.*outside 5%/)]);
+      lens.gaps = { "2": { values: [[40, 60]] } };
+      expect(validateV2(lens)).toEqual([
+        "focus.range.farFocusM: the far row must focus on a finite object ahead of the front surface",
+      ]);
+      lens.focus = { range: { kind: "fixed" }, closeFocusM: 0.5 };
+      lens.gaps = { "2": { values: [[52.5]] } };
+      expect(validateV2(lens)).toEqual([expect.stringMatching(/^focus\.closeFocusM: the fixed row.*outside 5%/)]);
+    });
+
+    it.each([
+      [80, "focus.closeFocusM: the fixed row focuses at 0.207 m, outside 5% of 25 m"],
+      [30, "focus.closeFocusM: the fixed row must focus on a finite object ahead of the front surface"],
+    ])("rejects the reviewed 25 m fixed-focus claim with a %i mm image gap", (imageGap, expected) => {
+      const lens = structuredClone(FIXTURE_PAIRS.find((pair) => pair.family === "prime")!.v2) as LensDataV2Input;
+      lens.focus = { closeFocusM: 25, range: { kind: "fixed" } };
+      lens.surfaces.at(-1)!.d = imageGap;
+      expect(validateV2(lens)).toEqual([expected]);
+    });
+
+    it("refuses extra canonical fixed keyframes and a differing third gap column", () => {
+      const file = finiteFocusLensFile();
+      file.focus = { closeFocusM: 0.6, range: { kind: "fixed" } };
+      file.gaps = { "2": { values: [[52.5]] } };
+      const ingested = ingestLens(file);
+      ingested.prescription.focus.keyframes = [0, 0.5, 1];
+      ingested.prescription.gaps[0].values = [[52.5, 52.5, 53]];
+      expect(validateCanonicalLens(ingested)).toEqual([
+        '"focus.keyframes" must be [0, 1] internally for fixed focus',
+        'gaps["2"].values: gap cannot vary for fixed focus',
+      ]);
+      ingested.prescription.focus.keyframes = [0, 1];
+      ingested.prescription.gaps[0].values = [
+        [52.5, 52.5],
+        [52.5, 53],
+      ];
+      expect(validateCanonicalLens(ingested)).toEqual(['gaps["2"].values must hold one row for a prime']);
+    });
+
+    it("checks the fixed gap columns at each canonical zoom station", () => {
+      const file = finiteFocusZoomFile();
+      file.focus = { closeFocusM: 0.6, range: { kind: "fixed" } };
+      file.zoom!.stations.forEach((station, index) => {
+        station.closeFocusM = station.farFocusM;
+        delete station.farFocusM;
+        file.gaps!["1"].values[index].splice(1);
+        file.gaps!["2"].values[index].splice(1);
+      });
+      const ingested = ingestLens(file);
+      expect(validateCanonicalLens(ingested)).toEqual([]);
+      ingested.prescription.gaps.find(({ surface }) => surface === "2")!.values[1][1] = 51;
+      expect(validateCanonicalLens(ingested)).toEqual(['gaps["2"].values[1]: gap cannot vary for fixed focus']);
+    });
+
+    it("refuses missing canonical far overrides with the ingest diagnostic", () => {
+      const ingested = ingestLens(finiteFocusZoomFile());
+      delete ingested.prescription.zoom!.stations[1].farFocusM;
+      expect(validateCanonicalLens(ingested)).toEqual([
+        "zoom.stations[1].farFocusM is missing: set it on every station or on none",
+      ]);
+    });
+
+    it.each(["closeFocusM", "farFocusM"] as const)(
+      "names a non-numeric zoom station %s without coercing it",
+      (field) => {
+        const file = finiteFocusZoomFile();
+        file.zoom!.stations[1][field] = { toString: null, valueOf: null } as unknown as number;
+        expect(validateV2(file)).toEqual([
+          field === "closeFocusM"
+            ? "zoom.stations[1].closeFocusM must be finite and positive"
+            : "zoom.stations[1].farFocusM must be finite and greater than zoom.stations[1].closeFocusM",
+        ]);
+      },
+    );
+
+    it("checks both station overrides even where that zoom position is unpublished", () => {
+      const lens = finiteFocusZoomFile();
+      expect(validateV2(lens)).toEqual([]);
+      const station = lens.zoom!.stations[1];
+      station.published = false;
+      station.farFocusM = 0.7;
+      station.closeFocusM = 0.5;
+      expect(validateV2(lens)).toEqual([
+        expect.stringMatching(/^zoom\.stations\[1\]\.farFocusM: the far row at zoom station 1.*outside 5%/),
+        expect.stringMatching(/^zoom\.stations\[1\]\.closeFocusM: the close row at zoom station 1.*outside 5%/),
+      ]);
+    });
+
+    it("checks movement for listed rows above 0", () => {
+      const lens = finiteFocusLensFile();
+      lens.focus = { ...lens.focus, keyframes: [0, 0.5, 1], published: [0, 1] };
+      lens.gaps = { "2": { values: [[52.5, 52.5, 60]] } };
+      expect(validateV2(lens)).toEqual(['"focus.published": focus keyframe 1 has no focus travel in "gaps"']);
+    });
   });
 
   describe("zoom design focal-length endpoints", () => {
@@ -2754,6 +2988,7 @@ describe("source errata", () => {
       errataErrors([corrected, { status: "unresolved", note: "Table and summary focal lengths differ." }]),
     ).toEqual([]);
     expect(errataErrors([{ ...corrected, evidence: ["aberration-figure", "family-publication"] }])).toEqual([]);
+    expect(errataErrors([{ ...corrected, evidence: ["source-summary", "source-reprint"] }])).toEqual([]);
     const coefficient = { ...corrected, field: "A4", printed: 1e-6, applied: -1e-6 };
     const asph = { "1": { K: 0, A4: -1e-6, A6: 0, A8: 0, A10: 0, A12: 0, A14: 0 } };
     expect(

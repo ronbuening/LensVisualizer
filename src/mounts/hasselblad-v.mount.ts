@@ -401,11 +401,11 @@ const HASSELBLAD_V_MOUNT = {
     {
       ref: "hv-1",
       sourceType: "secondary",
-      citation: "“Flange focal distance,” Wikipedia. Accessed 2026-06-06.",
+      citation: "“Flange focal distance,” Wikipedia, revision 1389053397 (2026-12-01). Accessed 2026-12-03.",
       liveUrl: "https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveUrl: "http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveDate: "2026-05-26",
-      appliesTo: "74.9 mm Hasselblad V-mount register",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397",
+      archiveDate: "2026-12-03",
+      appliesTo: "74.90 mm Hasselblad V-mount register; the row cites no source",
       confidence: "medium",
     },
     {
@@ -571,7 +571,7 @@ const HASSELBLAD_V_MOUNT = {
       affectedFields: ["cameraSideFeatures", "lensSideFeatures"],
       candidateValues: [],
       resolution:
-        "Read the lens catch position from a front-plate drawing or a photo taken square to the mount with the lens removed.",
+        "Read the lens catch position from a front-plate drawing or a photo taken square to the mount with the lens removed. Rechecked 2026-12-03 in the 503CW service manual [hv-3]: Fig. 55 (p. 6:1) and the section 11 exploded view draw lens catch 103440, cover plate 105107 and spring 816858 on the back of the front plate, but in oblique perspective with no front view, so the engagement angle cannot be read. Section 6:2 (Fig. 57) also states that locating pin 812202 sits in a 1.15 mm hole and stands 1.40 mm proud of the front bayonet plate; the pin drawn at 152.7 deg in Fig. 29 is about 1.1 mm across, which fits that hole as well as stop pin 836107, so which part it is stays open and no protrusion is assigned to it.",
     },
     {
       issue:
@@ -591,14 +591,15 @@ const HASSELBLAD_V_MOUNT = {
       affectedFields: ["contacts"],
       candidateValues: [],
       resolution:
-        "Read the contact positions from the 203FE / 205 service manual front-plate pages or a measured FE lens and 200-series body.",
+        "Read the contact positions from the 203FE / 205 service manual front-plate pages or a measured FE lens and 200-series body. No 200-series service manual was located in this pass (2026-12-03).",
     },
     {
       issue:
         "The 74.9 mm register is still a secondary value. The factory gauges give 71.40 mm from the front bayonet to the body rear plate; the film magazine manual's 3.55 mm picture-frame distance would make 74.95 mm, but that manual has no second copy to cite.",
       affectedFields: ["coreDimensions.flangeFocalDistanceMm", "axialStack"],
       candidateValues: [74.9, 74.95],
-      resolution: "Cite a Hasselblad or Carl Zeiss statement of the flange focal distance.",
+      resolution:
+        "Cite a Hasselblad or Carl Zeiss statement of the flange focal distance. Searched 2026-12-03: the current Wikipedia revision (74.90 mm) and, in search results, Ken Rockwell's and lens-db's Zeiss C / CF lens pages give 74.9 mm without citing a maker document; the ZEISS historical-products download page lists no Hasselblad V lens data sheets.",
     },
   ],
 } satisfies MountSpecInput;

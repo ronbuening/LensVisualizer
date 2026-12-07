@@ -8,11 +8,11 @@ or per-lens patent backfills.
 
 ## Summary
 
-- **1224** lenses scanned
-- **13521** non-air surfaces examined
-- **13531** element glass declarations examined
-- **220** non-explicit-unmatched annotations did not resolve
-- **116** distinct unresolved glass-like tokens found
+- **1297** lenses scanned
+- **13905** non-air surfaces examined
+- **13915** element glass declarations examined
+- **217** non-explicit-unmatched annotations did not resolve
+- **113** distinct unresolved glass-like tokens found
 
 ## Tokens by Frequency
 
@@ -20,7 +20,6 @@ or per-lens patent backfills.
 |---|---:|---:|---|
 | 493836 | 6 | 2 | |
 | 662561 | 4 | 1 | |
-| 486815 | 2 | 1 | |
 | 514428 | 2 | 1 | |
 | 620586 | 2 | 1 | |
 | 627376 | 2 | 2 | |
@@ -60,7 +59,6 @@ or per-lens patent backfills.
 | 575391 | 1 | 1 | |
 | 576388 | 1 | 1 | |
 | 585417 | 1 | 1 | |
-| 593348 | 1 | 1 | |
 | 602352 | 1 | 1 | |
 | 603564 | 1 | 1 | |
 | 612313 | 1 | 1 | |
@@ -132,7 +130,6 @@ or per-lens patent backfills.
 | FPL51 | 1 | 1 | |
 | KZF4 | 1 | 1 | |
 | LAFN8 | 1 | 1 | |
-| LF7-CLASS | 1 | 1 | |
 | LF8 | 1 | 1 | |
 
 ## Occurrences
@@ -152,11 +149,6 @@ or per-lens patent backfills.
 - [CARL ZEISS JENA PANCOLAR 50mm f/2](../../src/lens-data/carl-zeiss-jena/CarlZeissJenaPancolar50mmf2.data.ts) 3: `SSK / LaK (Jena in-house, 662/561)`
 - [CARL ZEISS JENA PANCOLAR 50mm f/2](../../src/lens-data/carl-zeiss-jena/CarlZeissJenaPancolar50mmf2.data.ts) 7: `SSK / LaK (Jena in-house, 662/561)`
 - [CARL ZEISS JENA PANCOLAR 50mm f/2](../../src/lens-data/carl-zeiss-jena/CarlZeissJenaPancolar50mmf2.data.ts) 9: `SSK / LaK (Jena in-house, 662/561)`
-
-### 486815 — 2 occurrences
-
-- [NIKON NIKKOR 300mm f/4.5 ED](../../src/lens-data/nikon/NikonNikkor300mmf45ED.data.ts) 1: `486815 - fluophosphate crown class (vendor unresolved)`
-- [NIKON NIKKOR 300mm f/4.5 ED](../../src/lens-data/nikon/NikonNikkor300mmf45ED.data.ts) 6: `486815 - fluophosphate crown class (vendor unresolved)`
 
 ### 514428 — 2 occurrences
 
@@ -335,10 +327,6 @@ or per-lens patent backfills.
 ### 585417 — 1 occurrence
 
 - [PANASONIC LEICA DG SUMMILUX 15mm f/1.7 ASPH.](../../src/lens-data/panasonic/PanasonicLeicaDG15mmf17.data.ts) 3A: `585417 — light flint (patent nd=1.58542, nu_d=41.7)`
-
-### 593348 — 1 occurrence
-
-- [OLYMPUS ZUIKO AUTO-W 21mm f/2](../../src/lens-data/olympus/OlympusZuikoAuto21mmf2.data.ts) 12: `593348 — LF7-class light flint (no exact public catalog match)`
 
 ### 602352 — 1 occurrence
 
@@ -623,10 +611,6 @@ or per-lens patent backfills.
 ### LAFN8 — 1 occurrence
 
 - [CARL ZEISS SONNAR SUPERACHROMAT 250mm f/5.6 (Hasselblad V)](../../src/lens-data/carl-zeiss-oberkochen/ZeissSonnarSuperachromat250mmf56.data.ts) 1: `LaFN8 class (Schott, obsolete, 735416; patent "LaFN 8")`
-
-### LF7-CLASS — 1 occurrence
-
-- [OLYMPUS ZUIKO AUTO-W 21mm f/2](../../src/lens-data/olympus/OlympusZuikoAuto21mmf2.data.ts) 12: `593348 — LF7-class light flint (no exact public catalog match)`
 
 ### LF8 — 1 occurrence
 

@@ -6,7 +6,7 @@
 
 import { interpolateStationTable, clampStationControl } from "../state/stationTables.js";
 import type { RuntimeLens } from "../../types/optics.js";
-import { FOCUS_INFINITY_CUTOFF } from "../state/focusDistance.js";
+import { isInfinityFocus } from "../state/focusDistance.js";
 import { compiledLensFromRuntime } from "../prescription/identity.js";
 import { prepareState } from "../state/preparedGeometry.js";
 import type { PreparedGeometry } from "../types.js";
@@ -27,7 +27,7 @@ import { traceParaxialSurfaces } from "../math/paraxial.js";
  * @returns current effective focal length in mm
  */
 export function eflAtFocus(focusT: number, zoomT: number, L: RuntimeLens, aberrationT = 0): number {
-  if (focusT < FOCUS_INFINITY_CUTOFF && aberrationT === 0) {
+  if (isInfinityFocus(L, focusT) && aberrationT === 0) {
     return L.isZoom && L.zoomEFLs ? interpolateStationTable(clampStationControl(zoomT), L.zoomEFLs) : L.EFL;
   }
   const state = prepareState(compiledLensFromRuntime(L), focusT, zoomT, aberrationT);
@@ -42,7 +42,7 @@ export function eflAtFocus(focusT: number, zoomT: number, L: RuntimeLens, aberra
 export function eflAtPreparedState(state: PreparedGeometry): number {
   const L = runtimeView(state.lens);
   const { focusT, zoomT, aberrationT } = state;
-  if (focusT < FOCUS_INFINITY_CUTOFF && aberrationT === 0) {
+  if (isInfinityFocus(state.lens, focusT) && aberrationT === 0) {
     return L.isZoom && L.zoomEFLs ? interpolateStationTable(clampStationControl(zoomT), L.zoomEFLs) : L.EFL;
   }
   return eflFromPreparedSurfaces(state, L);

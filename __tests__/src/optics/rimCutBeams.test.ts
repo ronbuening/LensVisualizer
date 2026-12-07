@@ -1,11 +1,12 @@
 import { describe, expect, inject, it } from "vitest";
-import { rimCutBeamReach, validateRimCutBeams } from "../../../src/optics/validation.js";
+import { rimCutBeamReach, rimCutDenseProbe, validateRimCutBeams } from "../../../src/optics/validation.js";
 import { computeAnalysisFieldGeometryAtState } from "../../../src/optics/state/fieldAdapters.js";
 import {
   buildRimCutLens,
   buildTwoRimCutLens,
   buildTwoStationRimCutLens,
   buildVignettedRimCutLens,
+  finiteFocusLensFile,
 } from "./testLensFixtures.js";
 import { buildFixtureLens, CATALOG_CONSTRUCTION_FIXTURES } from "./constructionFixtures.js";
 import { getChiefRayDiagnostics, resetChiefRayDiagnostics } from "../../../src/optics/diagnostics/chiefRay.js";
@@ -171,6 +172,43 @@ if (corpusShard.index === 0) {
       const L = buildRimCutLens(0.5, "test-rim-cut-narrowed");
       const own = Math.max(L.tracingHalfField, computeAnalysisFieldGeometryAtState(0, 0, L).halfFieldDeg);
       expect(rimCutBeamReach(L).cuts[0].at!.fieldDeg).toBeGreaterThan(own);
+    });
+
+    it("launches an uncertified fixed row from its modeled object point", () => {
+      const file = finiteFocusLensFile();
+      file.aperture.nominalFNumber = 8;
+      file.surfaces = [
+        file.surfaces[0],
+        { label: "1", R: 15, d: 6, sd: 12, medium: 1 },
+        { label: "2", R: 20, d: 100, sd: 12, rimCutDepthMm: 2.9 },
+      ];
+      delete file.gaps;
+      file.focus = { range: { kind: "fixed" }, closeFocusM: 0.432 };
+      const modeled = buildFixtureLens(file);
+      const certified = buildFixtureLens({
+        ...file,
+        focus: {
+          ...file.focus,
+          conjugates: [
+            {
+              zoomStation: 0,
+              keyframe: 0,
+              objectDistanceMm: 325.4205203427777,
+              distanceReference: "first-surface",
+              source: "Synthetic source table",
+            },
+          ],
+        },
+      });
+      const collimated = buildFixtureLens({ ...file, focus: { closeFocusM: 0.432 } });
+      const modeledReach = rimCutBeamReach(modeled).cuts[0].reach;
+      expect(modeledReach).toBeCloseTo(rimCutBeamReach(certified).cuts[0].reach, 8);
+      expect(Math.abs(modeledReach - rimCutBeamReach(collimated).cuts[0].reach)).toBeGreaterThan(1e-5);
+      const options = { grid: 11, fieldStep: 5, controlStep: 1 };
+      const probe = rimCutDenseProbe(modeled, options);
+      expect(probe.untraced).toEqual([]);
+      expect(probe.focusStates).toBe(1);
+      expect(probe.cuts[0].reach).toBeCloseTo(rimCutDenseProbe(certified, options).cuts[0].reach, 8);
     });
 
     it("refuses the cuts where a field cannot be launched, rather than passing them", () => {

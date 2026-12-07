@@ -2,7 +2,126 @@
 import type { UntrustedLensData } from "./context.js";
 import { firstInfinityThickness } from "../compileControls.js";
 import { parseSourceMagnification } from "../sourceMagnification.js";
-import { rearPlateSurfaceLabels } from "../rearPlates.js";
+import { expandedConstruction, rearPlateSurfaceLabels } from "../rearPlates.js";
+import type { CanonicalLens, IngestedPrescription } from "../canonical.js";
+import { compileConstruction } from "../compileConstruction.js";
+import { buildStateSurfaces, sumSurfaceThicknesses } from "../../state/layout.js";
+import { zoomIndexToT } from "../../state/stationTables.js";
+import { paraxialInFocusVergence } from "../../field/geometry.js";
+
+/** Inclusive relative endpoint tolerance with room for round-off in the distance ratio. */
+export const FINITE_FOCUS_DISTANCE_TOLERANCE = 0.05 + 4 * Number.EPSILON;
+
+/** Measure the draft's conjugates before checking its declared focus distances. */
+export function prepareFocusDistanceModel(ingested: IngestedPrescription<CanonicalLens>) {
+  const { data, source } = expandedConstruction(ingested);
+  const { S, surfaces, varByIdx, isZoom, isFoldedOptics, aberrationControl, focusPositions } = compileConstruction(
+    data,
+    source,
+  );
+  const front = surfaces[0];
+  const frontExtent = -Math.min(0, front.profile.sag(front.sd));
+  const distanceAt = (focusT: number, zoomIndex: number): number | null => {
+    if (isFoldedOptics) return null;
+    const stateSurfaces = buildStateSurfaces(
+      S,
+      varByIdx,
+      isZoom,
+      focusT,
+      zoomIndexToT(zoomIndex, ingested.prescription.zoom?.stations.length ?? 1),
+      aberrationControl?.varByIdx,
+      0,
+      focusPositions,
+    );
+    const objectDistanceMm = 1 / paraxialInFocusVergence({ surfaces: stateSurfaces });
+    if (!Number.isFinite(objectDistanceMm) || !(objectDistanceMm > frontExtent)) return null;
+    return (objectDistanceMm + sumSurfaceThicknesses(stateSurfaces, stateSurfaces.length)) / 1000;
+  };
+  return { focusPositions, distanceAt };
+}
+
+const FOCUS_SEGMENT_SUBDIVISIONS = 8;
+
+/**
+ * Check authored rows and interior segment samples for a real object and non-increasing distance,
+ * and check endpoint agreement with the declared distances.
+ *
+ * @param ingested - valid canonical prescription with finite focus
+ * @param errors - collector for validation messages
+ * @returns void
+ */
+export function validateFiniteFocusRows(ingested: IngestedPrescription<CanonicalLens>, errors: string[]): void {
+  const { focus, zoom, gaps } = ingested.prescription;
+  if (!focus.range) return;
+  const { focusPositions, distanceAt } = prepareFocusDistanceModel(ingested);
+  const zoomCount = zoom?.stations.length ?? 1;
+  const farFocusM = focus.range.kind === "finite" ? focus.range.farFocusM : undefined;
+  const fixed = farFocusM === undefined;
+  const lastFocusIndex = fixed ? 0 : focusPositions.length - 1;
+  for (let i = 0; i < zoomCount; i++) {
+    const station = zoom?.stations[i];
+    const where = station ? ` at zoom station ${i}` : "";
+    const varyingGaps = gaps.filter(({ values }) => values[i]?.some((value) => value !== values[i][0]));
+    const rowPath = (index: number, segment = false) => {
+      const changed = varyingGaps.filter(({ values }) => values[i][index] !== values[i][index - 1]);
+      const relevant = changed.length > 0 ? changed : varyingGaps;
+      if (!segment && relevant.length !== 1 && !ingested.provenance.defaulted.includes("focus.keyframes")) {
+        return `focus.keyframes[${index}]`;
+      }
+      return relevant.map(({ surface }) => `gaps[${JSON.stringify(surface)}].values[${i}][${index}]`).join(" / ");
+    };
+    let previousM: number | null = null;
+    for (let j = 0; j <= lastFocusIndex; j++) {
+      const far = !fixed && j === 0;
+      const close = j === lastFocusIndex;
+      const row = fixed ? "fixed row" : far ? "far row" : close ? "close row" : `focus keyframe ${j}`;
+      const distanceM = far
+        ? (station?.farFocusM ?? farFocusM)
+        : close
+          ? (station?.closeFocusM ?? focus.closeFocusM)
+          : undefined;
+      const path = far
+        ? station?.farFocusM === undefined
+          ? "focusRange.farFocusM"
+          : `zoomFarFocusM[${i}]`
+        : close
+          ? station?.closeFocusM === undefined
+            ? "closeFocusM"
+            : `zoomCloseFocusM[${i}]`
+          : rowPath(j);
+      const modeledM = distanceAt(focusPositions[j], i);
+      if (modeledM === null) {
+        errors.push(`${path}: the ${row}${where} must focus on a finite object ahead of the front surface`);
+        previousM = null;
+        continue;
+      }
+      if (previousM !== null) {
+        if (modeledM > previousM) {
+          errors.push(`${rowPath(j)}: modeled object distance must be non-increasing toward close focus${where}`);
+        } else {
+          const startT = focusPositions[j - 1];
+          const span = focusPositions[j] - startT;
+          const samples = Array.from({ length: FOCUS_SEGMENT_SUBDIVISIONS - 1 }, (_, sample) =>
+            distanceAt(startT + (span * (sample + 1)) / FOCUS_SEGMENT_SUBDIVISIONS, i),
+          );
+          const segment = `${rowPath(j, true)}: focus gap segment ${j - 1}–${j}${where}`;
+          if (samples.every((sample) => sample !== null)) {
+            const distances = [previousM, ...samples, modeledM];
+            if (distances.some((sample, index) => index > 0 && sample > distances[index - 1])) {
+              errors.push(`${segment} must have non-increasing modeled object distance toward close focus`);
+            }
+          } else {
+            errors.push(`${segment} must focus on a finite object ahead of the front surface`);
+          }
+        }
+      }
+      previousM = modeledM;
+      if (distanceM !== undefined && Math.abs(modeledM / distanceM - 1) > FINITE_FOCUS_DISTANCE_TOLERANCE) {
+        errors.push(`${path}: the ${row}${where} focuses at ${modeledM.toFixed(3)} m, outside 5% of ${distanceM} m`);
+      }
+    }
+  }
+}
 
 export function isStationIndexList(value: unknown, min: number, max: number): value is number[] {
   return (
@@ -16,9 +135,8 @@ export function isStationIndexList(value: unknown, min: number, max: number): va
 /**
  * Check the source-provenance station list against the authored zoom and focus stations.
  *
- * Infinity focus is implied at every published zoom station, so focus lists start at keyframe 1. A listed focus
- * keyframe must move at least one variable gap: that is what separates a tabulated finite state from an infinity row
- * copied into the close-focus slot.
+ * A finite-only lens may list its far or sole fixed state at index 0. Each listed index beyond 0 must move at
+ * least one gap from that station's first column to identify a distinct mechanical state.
  *
  * @param data - untrusted lens data whose `publishedStations` is defined
  * @param focusPositionCount - authored focus keyframes per variable gap (2 without `focusPositions`)
@@ -39,15 +157,16 @@ export function validatePublishedStations(data: UntrustedLensData, focusPosition
 
   const zoomCount = Array.isArray(data.zoomPositions) && data.zoomPositions.length >= 2 ? data.zoomPositions.length : 0;
   const isZoom = zoomCount > 0;
+  const finiteOnly = data.focusRange !== undefined;
 
   /* ── Zoom stations ── */
   let publishedZoom: number[] = isZoom ? Array.from({ length: zoomCount }, (_, i) => i) : [0];
   if (stations.zoom !== undefined) {
     if (!isZoom) {
       errors.push(`"publishedStations.zoom" is only valid on a zoom lens`);
-    } else if (!isStationIndexList(stations.zoom, 0, zoomCount - 1) || stations.zoom.length === 0) {
+    } else if (!isStationIndexList(stations.zoom, 0, zoomCount - 1) || (!finiteOnly && stations.zoom.length === 0)) {
       errors.push(
-        `"publishedStations.zoom" must be a non-empty, strictly increasing list of zoomPositions indices (0..${zoomCount - 1})`,
+        `"publishedStations.zoom" must be a ${finiteOnly ? "" : "non-empty, "}strictly increasing list of zoomPositions indices (0..${zoomCount - 1})`,
       );
     } else {
       publishedZoom = stations.zoom;
@@ -58,8 +177,9 @@ export function validatePublishedStations(data: UntrustedLensData, focusPosition
   const focusByZoom = new Map<number, number[]>();
   if (stations.focus !== undefined) {
     const focus = stations.focus;
-    const maxFocus = focusPositionCount - 1;
-    const indexRule = `strictly increasing focusPositions indices (1..${maxFocus})`;
+    const minFocus = finiteOnly ? 0 : 1;
+    const maxFocus = data.focusRange?.kind === "fixed" ? 0 : focusPositionCount - 1;
+    const indexRule = `strictly increasing focusPositions indices (${minFocus}..${maxFocus})`;
     if (!Array.isArray(focus) || focus.length === 0) {
       errors.push(`"publishedStations.focus" must be a non-empty list of ${indexRule}, or one list per zoom position`);
     } else if (focus.every((entry: unknown) => Array.isArray(entry))) {
@@ -67,7 +187,7 @@ export function validatePublishedStations(data: UntrustedLensData, focusPosition
         errors.push(`"publishedStations.focus" may hold per-zoom lists only on a zoom lens`);
       } else if (focus.length !== zoomCount) {
         errors.push(`"publishedStations.focus" must hold one list per zoom position (${zoomCount})`);
-      } else if (!focus.every((entry: unknown) => isStationIndexList(entry, 1, maxFocus))) {
+      } else if (!focus.every((entry: unknown) => isStationIndexList(entry, minFocus, maxFocus))) {
         errors.push(`"publishedStations.focus" per-zoom lists must each be empty or ${indexRule}`);
       } else if (focus.every((entry: number[]) => entry.length === 0)) {
         errors.push(`"publishedStations.focus" must publish at least one focus keyframe`);
@@ -83,7 +203,7 @@ export function validatePublishedStations(data: UntrustedLensData, focusPosition
       }
     } else if (focus.some((entry: unknown) => Array.isArray(entry))) {
       errors.push(`"publishedStations.focus" must not mix flat indices with per-zoom lists`);
-    } else if (!isStationIndexList(focus, 1, maxFocus)) {
+    } else if (!isStationIndexList(focus, minFocus, maxFocus)) {
       errors.push(`"publishedStations.focus" must be a non-empty list of ${indexRule}, or one list per zoom position`);
     } else {
       for (const zoomIndex of publishedZoom) focusByZoom.set(zoomIndex, focus);
@@ -94,12 +214,13 @@ export function validatePublishedStations(data: UntrustedLensData, focusPosition
   const ranges: unknown[] = data.var && typeof data.var === "object" ? Object.values(data.var) : [];
   for (const [zoomIndex, focusIndices] of focusByZoom) {
     for (const focusIndex of focusIndices) {
+      if (focusIndex === 0) continue;
       const moves = ranges.some((range) => {
         const keyframes: unknown = isZoom ? (Array.isArray(range) ? range[zoomIndex] : undefined) : range;
         if (!Array.isArray(keyframes)) return false;
-        const infinity: unknown = keyframes[0];
+        const first: unknown = keyframes[0];
         const focused: unknown = keyframes[focusIndex];
-        return typeof infinity === "number" && typeof focused === "number" && Math.abs(focused - infinity) > 1e-9;
+        return typeof first === "number" && typeof focused === "number" && Math.abs(focused - first) > 1e-9;
       });
       if (!moves) {
         const where = isZoom ? ` at zoom station ${zoomIndex}` : "";
@@ -160,7 +281,16 @@ export function validateStations(
   /* ── Focus interpolation positions ── */
   const focusPositionCount =
     Array.isArray(data.focusPositions) && data.focusPositions.length >= 2 ? data.focusPositions.length : 2;
-  if (data.focusPositions !== undefined) {
+  if (data.focusRange?.kind === "fixed") {
+    if (
+      !Array.isArray(data.focusPositions) ||
+      data.focusPositions.length !== 2 ||
+      data.focusPositions[0] !== 0 ||
+      data.focusPositions[1] !== 1
+    ) {
+      errors.push('"focusPositions" must be [0, 1] internally for fixed focus');
+    }
+  } else if (data.focusPositions !== undefined) {
     if (!Array.isArray(data.focusPositions) || data.focusPositions.length < 2) {
       errors.push(`"focusPositions" must be an array of at least 2 normalized focus coordinates`);
     } else {
@@ -168,7 +298,8 @@ export function validateStations(
         errors.push(`"focusPositions" must contain only finite numbers`);
       } else {
         if (data.focusPositions[0] !== 0 || data.focusPositions[data.focusPositions.length - 1] !== 1) {
-          errors.push(`"focusPositions" must begin at 0 (infinity) and end at 1 (close focus)`);
+          const first = data.focusRange ? "far focus" : "infinity";
+          errors.push(`"focusPositions" must begin at 0 (${first}) and end at 1 (close focus)`);
         }
         for (let i = 1; i < data.focusPositions.length; i++) {
           if (data.focusPositions[i] <= data.focusPositions[i - 1]) {
@@ -187,14 +318,17 @@ export function validateStations(
     } else {
       const seen = new Set<string>();
       const focusStations = data.focusPositions ?? [0, 1];
+      const finiteOnly = data.focusRange !== undefined;
+      const maxFocus = data.focusRange?.kind === "fixed" ? 0 : 1;
       const zoomCount = Array.isArray(data.zoomPositions) ? data.zoomPositions.length : 1;
       for (const c of data.finiteConjugates) {
         if (
           !c ||
           typeof c !== "object" ||
           !Number.isFinite(c.focusT) ||
-          c.focusT <= 0 ||
-          c.focusT > 1 ||
+          c.focusT < 0 ||
+          (!finiteOnly && c.focusT === 0) ||
+          c.focusT > maxFocus ||
           !Number.isFinite(c.zoomT) ||
           c.zoomT < 0 ||
           c.zoomT > 1 ||
@@ -252,6 +386,7 @@ export function validateControls(
   errors: string[],
 ): void {
   const nz = isZoom ? data.zoomPositions.length : 0;
+  const fixedFocus = data.focusRange?.kind === "fixed";
   const lastPlate = Array.isArray(data.rearPlates) ? data.rearPlates.at(-1) : undefined;
   const plateGapLabel = lastPlate ? rearPlateSurfaceLabels(data.rearPlates.length - 1)[1] : undefined;
   const isGapLabel = (label: string) =>
@@ -269,7 +404,10 @@ export function validateControls(
             if (!Array.isArray(focusThicknesses) || focusThicknesses.length !== focusPositionCount) {
               errors.push(`var["${label}"][${zi}]: expected focus-thickness array of length ${focusPositionCount}`);
             } else {
-              for (let fi = 0; fi < focusThicknesses.length; fi++) {
+              if (fixedFocus && !Array.from(focusThicknesses).every((value) => Object.is(value, focusThicknesses[0]))) {
+                errors.push(`var["${label}"][${zi}]: gap cannot vary for fixed focus`);
+              }
+              for (let fi = 0; fi < (fixedFocus ? 1 : focusThicknesses.length); fi++) {
                 const thickness = focusThicknesses[fi];
                 if (typeof thickness !== "number" || !isFinite(thickness)) {
                   errors.push(`var["${label}"][${zi}][${fi}]: thickness must be a finite number`);
@@ -284,7 +422,10 @@ export function validateControls(
         if (!Array.isArray(range) || range.length !== focusPositionCount) {
           errors.push(`var["${label}"]: expected focus-thickness array of length ${focusPositionCount}`);
         } else {
-          for (let fi = 0; fi < range.length; fi++) {
+          if (fixedFocus && !Array.from(range).every((value) => Object.is(value, range[0]))) {
+            errors.push(`var["${label}"]: gap cannot vary for fixed focus`);
+          }
+          for (let fi = 0; fi < (fixedFocus ? 1 : range.length); fi++) {
             const thickness = range[fi];
             if (typeof thickness !== "number" || !isFinite(thickness)) {
               errors.push(`var["${label}"][${fi}]: thickness must be a finite number`);
@@ -294,13 +435,34 @@ export function validateControls(
           }
         }
       }
-      /* The infinity value at the first zoom position anchors the physical gap. */
+      /* The first column at the first zoom position anchors the physical gap. */
       const surfD = data.surfaces[labelToIdx[label]]?.d;
       const varInf = firstInfinityThickness(range, isZoom);
-      if (typeof surfD === "number" && typeof varInf === "number" && Math.abs(surfD - varInf) > 1e-6)
-        errors.push(`var["${label}"]: surface d=${surfD} does not match var infinity value ${varInf}`);
+      if (typeof surfD === "number" && typeof varInf === "number" && Math.abs(surfD - varInf) > 1e-6) {
+        const first = fixedFocus ? "fixed focus" : data.focusRange ? "far focus" : "infinity";
+        errors.push(`var["${label}"]: surface d=${surfD} does not match var ${first} value ${varInf}`);
+      }
       if (label === plateGapLabel && typeof varInf === "number" && lastPlate.gapAfterMm !== varInf)
         errors.push(`var["${label}"]: rear plate gapAfterMm must equal the first thickness ${varInf}`);
+    }
+  }
+  if (data.focusRange?.kind === "finite") {
+    const ranges = Object.values(data.var ?? {});
+    for (let i = 0; i < Math.max(nz, 1); i++) {
+      const distinct = ranges.some((range) => {
+        const row = isZoom && Array.isArray(range) ? range[i] : range;
+        return (
+          Array.isArray(row) &&
+          row.length === focusPositionCount &&
+          Number.isFinite(row[0]) &&
+          Number.isFinite(row.at(-1)) &&
+          row[0] !== row.at(-1)
+        );
+      });
+      if (!distinct) {
+        const at = isZoom ? `zoom.stations[${i}]: ` : "";
+        errors.push(`${at}finite focus endpoints must differ in at least one gap`);
+      }
     }
   }
 

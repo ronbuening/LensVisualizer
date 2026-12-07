@@ -22,7 +22,8 @@ import ChromaticFanSpreadWidget from "./ChromaticFanSpreadWidget.js";
 import { textRun } from "../../utils/text.js";
 
 interface ChromaticOverlayContentProps {
-  chromaticRayFanSpread: ChromaticRayFanSpread;
+  chromaticSpreadStale?: boolean;
+  chromaticRayFanSpread: ChromaticRayFanSpread | null;
   chromaticRayFanSpreads?: ChromaticRayFanSpreadByAxis;
   effectiveSC: number;
   IMG_MM: number;
@@ -49,6 +50,7 @@ const PANEL_TITLE_STYLE: CSSProperties = {
 const overlayCenterY = (): number => SINGLE_SVG_H / 2;
 
 const ChromaticOverlayContent = memo(function ChromaticOverlayContent({
+  chromaticSpreadStale,
   chromaticRayFanSpread,
   chromaticRayFanSpreads,
   effectiveSC,
@@ -82,6 +84,7 @@ const ChromaticOverlayContent = memo(function ChromaticOverlayContent({
             <div style={{ ...PANEL_TITLE_STYLE, color: t.label }}>LoCA / Axial Color</div>
             <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`} style={CHART_SVG_STYLE}>
               <LocaInsetWidget
+                chromaticSpreadStale={chromaticSpreadStale}
                 chromaticRayFanSpread={onAxisSpread}
                 effectiveSC={effectiveSC}
                 IMG_MM={IMG_MM}
@@ -103,8 +106,13 @@ const ChromaticOverlayContent = memo(function ChromaticOverlayContent({
             </div>
           </div>
         ) : (
-          <div style={{ color: t.muted, fontSize: 12, lineHeight: 1.5, textAlign: "center", maxWidth: 320 }}>
-            LoCA is unavailable for the active channel set or current ray state.
+          <div
+            aria-busy={chromaticSpreadStale || undefined}
+            style={{ color: t.muted, fontSize: 12, lineHeight: 1.5, textAlign: "center", maxWidth: 320 }}
+          >
+            {chromaticSpreadStale
+              ? "LoCA update pending."
+              : "LoCA is unavailable for the active channel set or current ray state."}
           </div>
         )}
         {offAxisSpread && (
@@ -144,7 +152,10 @@ const ChromaticOverlayContent = memo(function ChromaticOverlayContent({
           }}
         >
           {chromaticRayFanSpreads?.onAxis && (
-            <span>
+            <span
+              aria-busy={chromaticSpreadStale || undefined}
+              style={{ opacity: chromaticSpreadStale ? 0.65 : undefined }}
+            >
               {textRun(
                 "LoCA / AXIAL COLOR ",
                 formatSpreadUmFromMm(chromaticRayFanSpreads.onAxis.axialInterceptSpreadMm),

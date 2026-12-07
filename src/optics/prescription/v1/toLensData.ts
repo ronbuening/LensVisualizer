@@ -481,12 +481,15 @@ function aberrationControlView(lens: CanonicalLens, view: ViewContext): Aberrati
   return out as unknown as AberrationControlConfig;
 }
 
+export const V1_FINITE_FOCUS_REFUSAL = "V1 cannot represent a finite focus range";
+
 function buildLensView(
   ingested: IngestedPrescription<CanonicalLens>,
   mergeCatalogDefaults: boolean,
   options?: V1FileOptions,
 ): Untyped {
   const { prescription: lens, provenance } = ingested;
+  if (lens.focus.range) throw new Error(V1_FINITE_FOCUS_REFUSAL);
   const view = viewContext(provenance, mergeCatalogDefaults, options);
   const { catalog, source, zoom, focus, aperture } = lens;
   const out: Untyped = {};

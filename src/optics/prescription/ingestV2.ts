@@ -241,6 +241,7 @@ const STATION_FIELDS: Fields<ZoomStationV2Input> = {
   nominalFNumber: true,
   stopSemiDiameter: true,
   closeFocusM: true,
+  farFocusM: true,
   label: true,
   published: true,
   publishedFocus: true,
@@ -248,12 +249,17 @@ const STATION_FIELDS: Fields<ZoomStationV2Input> = {
 
 const FOCUS_FIELDS: Fields<FocusV2Input> = {
   closeFocusM: true,
+  range: true,
   keyframes: true,
   step: true,
   description: true,
   conjugates: true,
   published: true,
 };
+
+type FocusRange = NonNullable<FocusV2Input["range"]>;
+const FINITE_RANGE_FIELDS: Fields<Extract<FocusRange, { kind: "finite" }>> = { kind: true, farFocusM: true };
+const FIXED_RANGE_FIELDS: Fields<Extract<FocusRange, { kind: "fixed" }>> = { kind: true };
 
 const CONJUGATE_FIELDS: Fields<ConjugateV2Input> = {
   zoomStation: true,
@@ -715,6 +721,7 @@ function ingestGaps(
   value: unknown,
   stationCount: number,
   keyframeCount: number | undefined,
+  fixedFocus: boolean,
   labelIndex: ReadonlyMap<string, number>,
   context: IngestContext,
 ): CanonicalGap[] {
@@ -734,10 +741,16 @@ function ingestGaps(
       );
     }
     rows.forEach((row, station) => {
-      if (keyframeCount !== undefined && row.length !== keyframeCount) {
+      if (fixedFocus) {
+        if (row.length !== 1) context.issues.push(`${at}[${station}] must contain one thickness for fixed focus`);
+      } else if (keyframeCount !== undefined && row.length !== keyframeCount) {
         context.issues.push(`${at}[${station}] has ${row.length} thicknesses for ${keyframeCount} focus keyframes`);
       }
     });
+    if (fixedFocus) {
+      /* The two internal columns keep the existing gap interpolation valid at either end. */
+      return { ...gap, values: rows.map(([thickness]) => [thickness, thickness]) };
+    }
     return gap as CanonicalGap;
   });
 }
@@ -760,8 +773,8 @@ function ingestAberrationControl(
 
 /* ── Zoom stations, focus and published stations ── */
 
-/** Station fields V1 holds on every station or on none. */
-const EVERY_STATION_OR_NONE = ["nominalFNumber", "stopSemiDiameter", "closeFocusM"] as const;
+/** Optional schedules must cover the entire zoom axis. */
+const EVERY_STATION_OR_NONE = ["nominalFNumber", "stopSemiDiameter", "closeFocusM", "farFocusM"] as const;
 
 /**
  * The zoom record, with the stations as `records` checked them: a station that is not an object is refused there,
@@ -817,17 +830,39 @@ function ingestZoom(zoom: Untyped, context: IngestContext): { zoom: CanonicalZoo
   };
 }
 
-/** Whether a published-keyframe list holds strictly increasing keyframe indices beyond infinity. */
-function isPublishedFocusList(value: unknown, keyframeCount: number): value is number[] {
+function ingestFocusRange(value: unknown, context: IngestContext): FocusRange | undefined {
+  if (value === undefined) return undefined;
+  const at = "focus.range";
+  if (!isRecord(value)) {
+    context.issues.push(`${at} must be an object`);
+    return undefined;
+  }
+  const { kind, farFocusM } = value;
+  if (kind !== "finite" && kind !== "fixed") {
+    context.issues.push(`${at}.kind must be "finite" or "fixed"`);
+    return undefined;
+  }
+  const fields = kind === "finite" ? FINITE_RANGE_FIELDS : FIXED_RANGE_FIELDS;
+  refuseUnknownFields(value, fields, at, context);
+  if (kind === "finite" && typeof farFocusM !== "number") {
+    context.issues.push(`${at}.farFocusM must be finite and greater than focus.closeFocusM`);
+  }
+  const range: FocusRange = kind === "finite" ? { kind, farFocusM: farFocusM as number } : { kind };
+  if (context.sources) recordInPlace(context.sources, at, range, Object.keys(fields));
+  return range;
+}
+
+/** Whether a published-keyframe list holds strictly increasing authored keyframe indices. */
+function isPublishedFocusList(value: unknown, first: number, last: number): value is number[] {
   return (
     isNumberListAtEveryIndex(value) &&
-    value.every((keyframe, at) => isIndexIn(keyframe, 1, keyframeCount - 1) && (at === 0 || keyframe > value[at - 1]))
+    value.every((keyframe, at) => isIndexIn(keyframe, first, last) && (at === 0 || keyframe > value[at - 1]))
   );
 }
 
 /**
- * Give every zoom station, or a prime's focus, its published flags. A file that writes none takes the schema default,
- * every station published at infinity alone, and provenance records it as defaulted, as it does for V1.
+ * Preserve explicit focus rows and the zoom station flags. Infinity is implied at eligible stations only on the
+ * legacy range. A far or fixed row needs a published index or a conjugate.
  */
 function ingestPublishedStations(
   stations: readonly Untyped[] | undefined,
@@ -837,13 +872,16 @@ function ingestPublishedStations(
   keyframeCount: number | undefined,
   context: IngestContext,
 ): void {
+  const first = focus.range ? 0 : 1;
   /* With the keyframes refused there is no count to hold a published list to, so only its shape is checked. */
   const rule =
     keyframeCount === undefined
       ? "a list of focus keyframe indices"
-      : `strictly increasing focus keyframe indices (1..${keyframeCount - 1})`;
+      : `strictly increasing focus keyframe indices (${first}..${keyframeCount - 1})`;
   const isPublishedList = (value: unknown) =>
-    keyframeCount === undefined ? isNumberListAtEveryIndex(value) : isPublishedFocusList(value, keyframeCount);
+    keyframeCount === undefined
+      ? isNumberListAtEveryIndex(value)
+      : isPublishedFocusList(value, first, keyframeCount - 1);
   if (!zoom || !stations) {
     if (!has(focusRecord, "published")) context.defaulted.push(lensDefault("publishedStations").path);
     else if (!isPublishedList(focusRecord.published)) {
@@ -868,9 +906,13 @@ function ingestPublishedStations(
       context.issues.push(`${at}.publishedFocus must be ${rule}`);
     }
     station.publishedFocus = isNumberList(list) ? [...list] : [];
+    if (focus.range && written) {
+      if (flag === undefined) context.defaulted.push(`${at}.published`);
+      if (list === undefined) context.defaulted.push(`${at}.publishedFocus`);
+    }
   });
   /* V1 reads a `zoom` list left out or empty as every station, so it cannot say that none is published. */
-  if (zoom.stations.length > 0 && zoom.stations.every((station) => !station.published)) {
+  if (!focus.range && zoom.stations.length > 0 && zoom.stations.every((station) => !station.published)) {
     context.issues.push(`zoom.stations[].published: no station is published, and a source tabulates at least one`);
   }
 }
@@ -879,6 +921,7 @@ function ingestConjugates(
   value: unknown,
   stationCount: number,
   keyframeCount: number | undefined,
+  firstKeyframe: number,
   context: IngestContext,
 ): CanonicalConjugate[] {
   return records(value, "focus.conjugates", CONJUGATE_FIELDS, context).map((conjugate, index) => {
@@ -887,9 +930,10 @@ function ingestConjugates(
     if (!isIndexIn(zoomStation, 0, stationCount - 1)) {
       context.issues.push(`${at}.zoomStation ${String(zoomStation)} names no zoom station (0..${stationCount - 1})`);
     }
-    if (keyframeCount !== undefined && !isIndexIn(keyframe, 1, keyframeCount - 1)) {
+    if (keyframeCount !== undefined && !isIndexIn(keyframe, firstKeyframe, keyframeCount - 1)) {
+      const qualified = firstKeyframe === 1 ? " beyond infinity" : "";
       context.issues.push(
-        `${at}.keyframe ${String(keyframe)} names no focus keyframe beyond infinity (1..${keyframeCount - 1})`,
+        `${at}.keyframe ${String(keyframe)} names no focus keyframe${qualified} (${firstKeyframe}..${keyframeCount - 1})`,
       );
     }
     const out = {
@@ -1005,13 +1049,28 @@ export function ingestLensV2(input: LensDataV2Input, request?: IngestRequest): I
   const stationCount = zoom?.stations.length ?? 1;
 
   const focusRecord = nested(data, "focus", "", FOCUS_FIELDS, context) ?? {};
-  requireFields(focusRecord, ["closeFocusM"], "focus", context);
-  const keyframes = withDefault(focusRecord, "focus.keyframes", context);
+  const range = ingestFocusRange(focusRecord.range, context);
+  if (!range) requireFields(focusRecord, ["closeFocusM"], "focus", context);
+  else if (typeof focusRecord.closeFocusM !== "number")
+    context.issues.push("focus.closeFocusM must be finite and positive");
+  const fixedFocus = range?.kind === "fixed";
+  if (fixedFocus && has(focusRecord, "keyframes")) {
+    context.issues.push(`focus.keyframes is not allowed for fixed focus`);
+  }
+  if (range?.kind !== "finite") {
+    zoom?.stations.forEach((station, index) => {
+      if (station.farFocusM !== undefined) {
+        context.issues.push(`zoom.stations[${index}].farFocusM requires focus.range.kind "finite"`);
+      }
+    });
+  }
+  const keyframes = withDefault(fixedFocus ? undefined : focusRecord, "focus.keyframes", context);
   /* Counted once, from the checked list. A refused list leaves the count unknown, and nothing is counted against it. */
   const keyframeCount = isNumberListAtEveryIndex(keyframes) && keyframes.length >= 2 ? keyframes.length : undefined;
   if (keyframeCount === undefined) context.issues.push(`focus.keyframes must be a list of at least two numbers`);
   const focus: CanonicalFocus = {
     closeFocusM: focusRecord.closeFocusM as number,
+    ...(range && { range }),
     keyframes: keyframeCount === undefined ? [] : (keyframes as number[]),
     step: withDefault(focusRecord, "focus.step", context) as number,
   };
@@ -1021,10 +1080,17 @@ export function ingestLensV2(input: LensDataV2Input, request?: IngestRequest): I
     /* The list is copied as written, so each keyframe index, and a comment on it, keeps its place. */
     if (has(focusRecord, "published")) context.sources.read["focus.published"] = "focus.published";
   }
+  const authoredKeyframeCount = fixedFocus ? 1 : keyframeCount;
   if (has(focusRecord, "conjugates")) {
-    focus.conjugates = ingestConjugates(focusRecord.conjugates, stationCount, keyframeCount, context);
+    focus.conjugates = ingestConjugates(
+      focusRecord.conjugates,
+      stationCount,
+      authoredKeyframeCount,
+      range ? 0 : 1,
+      context,
+    );
   }
-  ingestPublishedStations(zoomRead?.stations, zoom, focusRecord, focus, keyframeCount, context);
+  ingestPublishedStations(zoomRead?.stations, zoom, focusRecord, focus, authoredKeyframeCount, context);
 
   const surfaceInteractions = authoredSurfaces.map((surface) => surface.interaction as { type?: unknown } | undefined);
   const stopAuthority = stopRadiusAuthority({
@@ -1041,7 +1107,7 @@ export function ingestLensV2(input: LensDataV2Input, request?: IngestRequest): I
   const gapLabelIndex = rearPlates?.length
     ? new Map(labelIndex).set(rearPlateSurfaceLabels(rearPlates.length - 1)[1], authoredSurfaces.length)
     : labelIndex;
-  const gaps = ingestGaps(data.gaps, stationCount, keyframeCount, gapLabelIndex, context);
+  const gaps = ingestGaps(data.gaps, stationCount, keyframeCount, fixedFocus, gapLabelIndex, context);
   const surfaces = ingestSurfaces(
     authoredSurfaces,
     {

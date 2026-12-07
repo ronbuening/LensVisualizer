@@ -15,7 +15,7 @@ import { forwardRef, memo } from "react";
 import InventorLinks from "../content/InventorLinks.js";
 import LiteratureCitation from "../content/LiteratureCitation.js";
 import PatentNumberLink from "../content/PatentNumberLink.js";
-import { eflAtZoomClamped as eflAtZoom, formatDist, formatFNumber } from "../../optics/optics.js";
+import { eflAtZoomClamped as eflAtZoom, formatDist, formatFNumber, isFiniteOnlyFocus } from "../../optics/optics.js";
 import { fisheyeProjectionFocalLengthAtZoom, isFisheyeProjection } from "../../optics/projection.js";
 import { toggleGroup, toggleBtn, headerStrip } from "../../utils/style/styles.js";
 import CollapseButton from "./CollapseButton.js";
@@ -35,14 +35,21 @@ import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import type { OffAxisMode, RayDensity } from "../../types/state.js";
 
+interface CompactReadoutsProps {
+  L: RuntimeLens;
+  t: Theme;
+  focusT: number;
+  zoomT: number;
+  aberrationT?: number;
+  fNumber: number;
+}
+
 interface DiagramHeaderProps {
   L: RuntimeLens;
   t: Theme;
   compact: boolean;
   isWide: boolean;
-  focusT: number;
-  zoomT: number;
-  fNumber: number;
+  compactReadouts?: Pick<CompactReadoutsProps, "focusT" | "zoomT" | "aberrationT" | "fNumber">;
   showOnAxis: boolean;
   onShowOnAxisChange?: (value: boolean) => void;
   showOffAxis: OffAxisMode;
@@ -99,9 +106,7 @@ const DiagramHeader = memo(
       t,
       compact,
       isWide,
-      focusT,
-      zoomT,
-      fNumber,
+      compactReadouts,
       showOnAxis,
       onShowOnAxisChange,
       showOffAxis,
@@ -150,7 +155,6 @@ const DiagramHeader = memo(
     },
     ref,
   ) {
-    const projection = L.projection ?? { kind: "rectilinear" };
     const displaySubtitle = lensDisplaySubtitle(L.source);
     const patentAttribution = lensPatentAttribution(L.source);
     const literature = lensLiteratureSource(L.source);
@@ -171,10 +175,6 @@ const DiagramHeader = memo(
             },
           })
         : null;
-    const compactFocalReadout = isFisheyeProjection(projection)
-      ? `Proj f ${(fisheyeProjectionFocalLengthAtZoom(projection, zoomT) ?? L.apertureReferenceFocalLength).toFixed(1)}`
-      : `EFL ${L.isZoom ? eflAtZoom(zoomT, L).toFixed(1) : L.EFL.toFixed(1)}`;
-
     const detailsExpanded = comparisonDetails?.expanded ?? (isWide || headerInfoExpanded);
 
     return (
@@ -335,25 +335,7 @@ const DiagramHeader = memo(
               </details>
             ) : null}
             {/* Comparison details include specifications and current optical readouts. */}
-            {compact && detailsExpanded && (
-              <div
-                style={{
-                  display: "flex",
-                  gap: 16,
-                  flexWrap: "wrap",
-                  marginTop: 6,
-                  fontSize: 10,
-                  color: t.value,
-                  letterSpacing: "0.04em",
-                  fontVariantNumeric: "tabular-nums",
-                }}
-              >
-                {L.isZoom && <span>{`${eflAtZoom(zoomT, L).toFixed(0)} mm`}</span>}
-                <span>{formatDist(focusT, L, zoomT)}</span>
-                <span>{`f/${formatFNumber(fNumber)}`}</span>
-                <span>{compactFocalReadout}</span>
-              </div>
-            )}
+            {compact && detailsExpanded && compactReadouts && <CompactReadouts L={L} t={t} {...compactReadouts} />}
           </div>
           {/* Theme + ray controls in non-compact (single-lens) mode.
            Hidden on mobile (controls live in the always-visible strip instead). */}
@@ -407,28 +389,32 @@ const DiagramHeader = memo(
                 />
                 {/* Ray mode */}
                 <div style={toggleGroup(t, { width: "100%" })}>
-                  {[
-                    { label: "FROM \u221e", val: false, icon: "\u2225" },
-                    { label: "TRACKS FOCUS", val: true, icon: "\u27e9" },
-                  ].map(({ label, val, icon }) => (
-                    <button
-                      key={label}
-                      onClick={() => onRayTracksFChange?.(val)}
-                      style={toggleBtn(t, rayTracksF === val, { hasRightBorder: !val, gap: 4 })}
-                    >
-                      <span
-                        style={{
-                          fontSize: 11,
-                          fontWeight: 700,
-                          lineHeight: 1,
-                          opacity: rayTracksF === val ? 1 : 0.4,
-                        }}
+                  {isFiniteOnlyFocus(L) ? (
+                    <span style={{ ...toggleBtn(t, true), cursor: "default" }}>FROM OBJECT</span>
+                  ) : (
+                    [
+                      { label: "FROM \u221e", val: false, icon: "\u2225" },
+                      { label: "TRACKS FOCUS", val: true, icon: "\u27e9" },
+                    ].map(({ label, val, icon }) => (
+                      <button
+                        key={label}
+                        onClick={() => onRayTracksFChange?.(val)}
+                        style={toggleBtn(t, rayTracksF === val, { hasRightBorder: !val, gap: 4 })}
                       >
-                        {icon}
-                      </span>
-                      <span>{label}</span>
-                    </button>
-                  ))}
+                        <span
+                          style={{
+                            fontSize: 11,
+                            fontWeight: 700,
+                            lineHeight: 1,
+                            opacity: rayTracksF === val ? 1 : 0.4,
+                          }}
+                        >
+                          {icon}
+                        </span>
+                        <span>{label}</span>
+                      </button>
+                    ))
+                  )}
                 </div>
                 {/* Ray density */}
                 <div style={toggleGroup(t, { width: "100%" })}>
@@ -471,5 +457,32 @@ const DiagramHeader = memo(
     );
   }),
 );
+
+function CompactReadouts({ L, t, focusT, zoomT, aberrationT, fNumber }: CompactReadoutsProps) {
+  const projection = L.projection ?? { kind: "rectilinear" };
+  const compactFocalReadout = isFisheyeProjection(projection)
+    ? `Proj f ${(fisheyeProjectionFocalLengthAtZoom(projection, zoomT) ?? L.apertureReferenceFocalLength).toFixed(1)}`
+    : `EFL ${L.isZoom ? eflAtZoom(zoomT, L).toFixed(1) : L.EFL.toFixed(1)}`;
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        gap: 16,
+        flexWrap: "wrap",
+        marginTop: 6,
+        fontSize: 10,
+        color: t.value,
+        letterSpacing: "0.04em",
+        fontVariantNumeric: "tabular-nums",
+      }}
+    >
+      {L.isZoom && <span>{`${eflAtZoom(zoomT, L).toFixed(0)} mm`}</span>}
+      <span>{formatDist(focusT, L, zoomT, aberrationT)}</span>
+      <span>{`f/${formatFNumber(fNumber)}`}</span>
+      <span>{compactFocalReadout}</span>
+    </div>
+  );
+}
 
 export default DiagramHeader;
