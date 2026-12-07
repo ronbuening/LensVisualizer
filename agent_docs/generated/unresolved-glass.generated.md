@@ -8,11 +8,11 @@ or per-lens patent backfills.
 
 ## Summary
 
-- **1276** lenses scanned
-- **13802** non-air surfaces examined
-- **13812** element glass declarations examined
-- **219** non-explicit-unmatched annotations did not resolve
-- **114** distinct unresolved glass-like tokens found
+- **1297** lenses scanned
+- **13905** non-air surfaces examined
+- **13915** element glass declarations examined
+- **217** non-explicit-unmatched annotations did not resolve
+- **113** distinct unresolved glass-like tokens found
 
 ## Tokens by Frequency
 
@@ -20,7 +20,6 @@ or per-lens patent backfills.
 |---|---:|---:|---|
 | 493836 | 6 | 2 | |
 | 662561 | 4 | 1 | |
-| 486815 | 2 | 1 | |
 | 514428 | 2 | 1 | |
 | 620586 | 2 | 1 | |
 | 627376 | 2 | 2 | |
@@ -150,11 +149,6 @@ or per-lens patent backfills.
 - [CARL ZEISS JENA PANCOLAR 50mm f/2](../../src/lens-data/carl-zeiss-jena/CarlZeissJenaPancolar50mmf2.data.ts) 3: `SSK / LaK (Jena in-house, 662/561)`
 - [CARL ZEISS JENA PANCOLAR 50mm f/2](../../src/lens-data/carl-zeiss-jena/CarlZeissJenaPancolar50mmf2.data.ts) 7: `SSK / LaK (Jena in-house, 662/561)`
 - [CARL ZEISS JENA PANCOLAR 50mm f/2](../../src/lens-data/carl-zeiss-jena/CarlZeissJenaPancolar50mmf2.data.ts) 9: `SSK / LaK (Jena in-house, 662/561)`
-
-### 486815 — 2 occurrences
-
-- [NIKON NIKKOR 300mm f/4.5 ED](../../src/lens-data/nikon/NikonNikkor300mmf45ED.data.ts) 1: `486815 - fluophosphate crown class (vendor unresolved)`
-- [NIKON NIKKOR 300mm f/4.5 ED](../../src/lens-data/nikon/NikonNikkor300mmf45ED.data.ts) 6: `486815 - fluophosphate crown class (vendor unresolved)`
 
 ### 514428 — 2 occurrences
 
