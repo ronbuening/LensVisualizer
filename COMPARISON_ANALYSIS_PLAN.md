@@ -1,140 +1,70 @@
 # Comparison Analysis Plan
 
-Open work to turn comparison-mode analysis into one shared workspace: controls once, one scroll, lens A and lens B
-aligned on the same axes, and the shared sliders always in reach. The desktop workspace shell, the Side by side /
-Overlay toggle, the MTF tab's two layouts, the Summary scorecard and the mobile sheet are built (every other tab is
-on the two-column fallback) and described in `agent_docs/architecture/comparison.md`, Analysis Workspace. Stages
-follow the per-item template in `FEATURE_ADDITION_PLAN.md`; expand a stage into the full template in its PR before
-starting it, and delete its section here when it merges.
+Open work on comparison-mode analysis. The shared workspace is built and described in
+`agent_docs/architecture/comparison.md`, Analysis Workspace: the desktop workspace and mobile sheet, the Side by side /
+Overlay toggle, MTF's two layouts, the Summary scorecard, overlays for distortion, vignetting, pupils, breathing,
+aberrations and lateral colour, and coma's shared settings. What follows is what that leaves. Items follow the per-item
+template in `FEATURE_ADDITION_PLAN.md`; expand one into the full template in its PR before starting it, and delete it
+here when it merges.
 
-Mockups are static SVGs in `agent_docs/mockups/comparison-analysis/`. Their numbers are illustrative and their colours
-are placeholders for the theme tokens named below.
-
-## Why
-
-The desktop workspace gives both lenses one scroller under pinned sliders, and MTF has one control row, aligned rows,
-a shared axis and an overlay chart. What is left:
-
-- Every tab but MTF and Summary is still its single-lens body rendered twice: any settings repeat in both columns, the tab is one
-  row (its sections line up only when both lenses' sections happen to be the same height), and every chart scales to
-  its own lens.
-- Only MTF's image-height and frequency views can be overlaid.
+Mockups of the intended end state are static SVGs in `agent_docs/mockups/comparison-analysis/`. Their numbers are
+illustrative, and where they differ from the built workspace the items below say what is still to do.
 
 ## Decisions
 
 - Side by side is the default presentation; Overlay is a toggle.
 - On desktop the diagrams are hidden while the workspace is open; the workspace takes the whole content area.
-- The compare scorecard (F4) is the Summary tab in comparison mode, not a block below the diagrams.
 - Panes publish their analysis inputs to a comparison-scoped store and the workspace renders both lenses. Portals were
   rejected (two React subtrees cannot share an axis or draw one overlay chart). Lifting `useLensComputation` out of the
   panes is deferred: it rewrites the closed-state slider hot path, and the published feed type leaves it open as a
   later drop-in.
 
-## UI Specification
+## Remaining Items
 
-### Desktop, analysis closed
+Any change to the suspended pane or the feed re-runs `npm run benchmark:slider-drag` against the
+`SLIDER_RESPONSIVENESS_PLAN.md` targets. Tests go into the existing comparison and analysis suites on synthetic lenses
+(`agent_docs/architecture/testing.md`).
 
-Unchanged: two diagrams side by side, the shared analysis dock beneath them as the launcher, shared sliders below.
+### R1. Side-by-side layouts for the tabs other than MTF
 
-### Desktop, analysis open: the workspace
+- [ ] Effort: M each
 
-![Side-by-side MTF workspace](agent_docs/mockups/comparison-analysis/01-desktop-side-by-side-mtf.svg)
+Side by side, every tab but MTF and Summary is still its single-lens body once per lens in one row: its sections line
+up only when both lenses' sections happen to be the same height, and each chart scales to its own lens. Give each tab
+aligned rows and a shared axis the way `MtfComparison.tsx` does: split the tab into a per-lens model and section
+components, then add `domain` props to its charts. Order by use: distortion, vignetting, aberrations, chromatic,
+pupils, breathing. Bokeh and coma have no common axis; they need only aligned rows.
 
-Top to bottom, between the viewer chrome and the slider bar:
+### R2. Per-lens actions and MTF's remaining shared controls
 
-1. **Tab strip (fixed).** The ten analysis tabs in one row, the presentation toggle (`Side by side | Overlay`) and a
-   close button. The toggle's Overlay half is disabled on tabs without an overlay and while either lens is guarded.
-   Closing (the button, Escape, or the active tab) returns the diagrams.
-2. **Control row (fixed).** The active tab's settings, rendered once. For MTF: frequencies, spectrum, chart view,
-   sagittal/tangential, the Shared axes toggle, Copy link, and a More settings disclosure for the rest. Options that
-   depend on the lens are merged: comparison f-numbers are the intersection of both lenses, a zoom sweep is offered only
-   when both are zooms, slow field steps apply when either lens needs them. Tabs with no settings show no row.
-3. **Column headers (sticky).** One per lens: colour chip with a marker shape (A circle, B square), lens name, and live
-   effective focal length, f-number and focus distance. These readouts replace the feedback the hidden diagrams gave,
-   and they show each lens's actual value when the shared slider asks for something a lens cannot reach. A `⋯` menu
-   holds what must stay per lens: Copy CSV and Export SVG/PNG.
-4. **Aligned rows (the one scroller).** A two-column grid whose rows are the tab's sections, so section N of lens A is
-   always beside section N of lens B: chart, field summary, value table, assumptions. Collapsing a row collapses both
-   sides. Charts in a row share a union axis domain so their shapes are directly comparable; Shared axes (default on)
-   releases the union when one lens flattens the other. Hovering either chart moves a linked crosshair on both.
-5. **Slider bar (pinned).** The existing shared bar, moved outside the scroller. Sticky detents and limit flashes are
-   unchanged. One "updates when the slider stops" badge covers both lenses.
+- [ ] Effort: S
 
-Both panes stay mounted but render-suspended while the workspace is open, so workers, element selection, zoom state
-and the Details disclosure survive closing it.
+- A `⋯` menu in each sticky column header for what must stay per lens (Copy CSV, Export SVG/PNG), in place of MTF's
+  actions row.
+- MTF shows Copy MTF link in both columns; one copy belongs in the control row.
+- MTF's diagnostic-estimates toggle is per lens; it should be one toggle for both.
 
-### One lens guarded
+### R3. Overlays not yet drawn
 
-![One lens guarded](agent_docs/mockups/comparison-analysis/04-one-lens-guarded.svg)
+- [ ] Effort: M
 
-A guard applies to one lens, so it occupies one cell: the notice replaces that lens's chart, states the reason, and
-offers the fix when there is one (for MTF off infinity, a button that returns focus to ∞). The lens's other rows show
-dashes. The other lens keeps charting. Overlay is disabled until both lenses chart.
+- Longitudinal colour: per-channel focus for both lenses. Colour already means wavelength there, so the lens needs a
+  second encoding (marker shape and line style) before the two can share a chart.
+- MTF aperture and zoom sweeps and the f/N comparison, which are side by side whatever is chosen.
+- One exported SVG carrying both lenses. Export is per lens.
 
-### Overlay presentation
+### R4. Guard affordances
 
-![Overlay MTF](agent_docs/mockups/comparison-analysis/02-desktop-overlay-mtf.svg)
+- [ ] Effort: S
 
-Each row becomes one full-width chart carrying both lenses. The column headers collapse into a single legend line.
-Built for MTF's image-height and frequency views; the rules below are what later tabs follow.
-
-- Colour means lens, from the `compareSeries` token pair; every series also carries its
-  lens's marker shape so the pair survives greyscale and colour-blind viewing.
-- Solid and dashed stay sagittal and tangential. Frequency moves from colour to line weight plus an end label. Two
-  frequencies share a chart; more become one small chart per frequency.
-- One crosshair reads lens A and lens B at the same x. Tables gain a Δ (B − A) column, muted below a threshold.
-- MTF x-axis: millimetres when the two reference image heights agree within about 1%, otherwise percent of each
-  lens's reference height, with both heights named in the caption. Frequencies are never rescaled between formats; the
-  caption says that lp/mm is not format-equivalent.
-- Offered for: MTF image-height and frequency views, distortion, vignetting, pupils, lateral colour, longitudinal
-  colour, field curvature, astigmatism, spherical aberration, breathing.
-- Side by side only: MTF f/N comparison and sweeps, coma, bokeh, and the chromatic field plots (colour already means
-  wavelength there).
-
-### Summary tab
-
-![Summary scorecard](agent_docs/mockups/comparison-analysis/03-summary-scorecard.svg)
-
-Built. In comparison mode the Summary tab is a scorecard at the shared slider state: metric, lens A, lens B,
-Δ (B − A). Heavier rows (edge distortion, edge relative illumination, spherical aberration, coma span, pupil shift)
-sit behind More metrics and compute on expand. A guarded lens shows a dash with the reason in a tooltip. No
-presentation toggle on this tab.
-
-### Mobile (below 900px)
-
-![Mobile sheet](agent_docs/mockups/comparison-analysis/05-mobile-sheet.svg)
-
-Built. The diagrams stay stacked and live. One bottom sheet replaces the two 42vh drawers and their two tab strips:
-
-- tab strip, scrolling horizontally;
-- an `A | B | Both` segmented control: A and B show one lens's column full width, Both is the overlay where the tab
-  supports it and stacked A-then-B rows where it does not;
-- the control row once, behind Settings;
-- one scroll for the whole sheet;
-- the shared sliders as a sticky footer that collapses to a one-line readout.
-
-Each pane keeps its zoom button; the per-pane analysis pill goes away.
-
-## Stages
-
-Each stage ships something usable on its own. Any change to the suspended pane or the feed re-runs
-`npm run benchmark:slider-drag` against the `SLIDER_RESPONSIVENESS_PLAN.md` targets. Tests go into the existing comparison and analysis suites on synthetic
-lenses (`agent_docs/architecture/testing.md`); every stage adds a changelog entry and updates the architecture docs
-it changes.
-
-### S6. Remaining tabs
-
-- [ ] Effort: M each, one PR per tab
-
-Order: distortion, vignetting and pupils on a generic `charts/ComparisonLineChart.tsx`; then aberrations, breathing
-and chromatic; coma and bokeh last, side by side only. On conversion, per-lens local state that should be shared moves
-to the tab body: coma's detail field, section collapses, the MTF diagnostics toggle. MTF still shows Copy MTF link in
-both columns; one copy belongs in the control row.
+A guarded lens shows its notice in its own column. Where the guard has a fix, offer it there: for MTF away from
+infinity, a button that returns the shared focus to ∞.
 
 ## Constraints
 
-- One consumer per analysis worker client and method: a second subscriber starves the first. Per-lens data hooks are
-  called once, above the side/overlay and A/B/Both switches.
+- One consumer per analysis worker client and method: a second subscriber starves the first. A tab body requests a
+  lens's analysis only while its own layout is the one on screen (`useOverlayJob`), and per-lens data hooks are called
+  once, above the side/overlay and A/B/Both switches.
 - MTF model hooks stay mounted across presentation changes. Each owns a worker client that is disposed on unmount, and
   the page budget is two concurrent jobs, so remounting discards the cache and recomputes both lenses.
 - The workspace never re-derives lens inputs; it reads what the pane's `useLensComputation` published.
@@ -145,4 +75,5 @@ both columns; one copy belongs in the control row.
 - Keep the workspace open when lens A changes? Today `SET_LENS_A` closes the drawer and `SET_LENS_B` does not.
 - Is line weight plus end label enough to tell two MTF frequencies apart in overlay, or should overlay always use one
   chart per frequency? Built as two per chart; judge it on real pairs.
-- Overlay export (one SVG with both lenses) is not planned; export stays per lens.
+- Field positions in the line overlays are a share of each lens's own field. Should lenses of one format get a
+  millimetre axis instead, as MTF's overlay does?

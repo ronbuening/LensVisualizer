@@ -114,7 +114,8 @@ and falls back to the main thread when no worker is available.
 `MtfTab` renders one lens's `useMtfTabModel` through the section components in `mtf/MtfSections.tsx`; the comparison
 workspace renders two models through the same sections. `MtfChart` and the two-lens `MtfComparisonChart` build their
 curves with `mtf/mtfChartSeries.ts` and share marks from `mtf/MtfChartMarks.tsx`; `charts/useChartCrosshair.ts` holds
-the pointer and arrow-key crosshair for charts read at discrete samples. `MtfTab` defaults to the diffraction-corrected method (`diffraction`), a photopic spectrum (with a note when glass dispersion is
+the pointer and arrow-key crosshair for charts read at discrete samples. `charts/ComparisonLineChart.tsx` is the
+generic two-lens line chart the other tabs' overlays use. `MtfTab` defaults to the diffraction-corrected method (`diffraction`), a photopic spectrum (with a note when glass dispersion is
 estimated from nd/νd, or the reference line and the reason when a glass blocks spectral sampling), best axial focus
 (with an explanatory note when the lens data's plane contradicts its own paraxial focus; "Design plane (auto)" and
 "Design plane (always)" remain) and the image-height view at 10 % field steps showing 10 and 30 lp/mm. The header

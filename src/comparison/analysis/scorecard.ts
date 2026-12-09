@@ -71,9 +71,9 @@ export function buildScorecardRows(a: OpticalSummaryMetrics | null, b: OpticalSu
     [a, b].map((summary) => (summary ? read(summary) : undefined)) as [ScorecardMetric, ScorecardMetric];
   const plain = (key: NumericSummaryKey) => pair((summary) => ({ value: summary[key] ?? null }));
   return [
-    row("currentEfl", "Focal length", plain("currentEFLMm"), "mm"),
-    row("imageSpaceFNumber", "Image-space f/#", plain("imageSpaceFNumber"), "fNumber"),
-    row(
+    buildScorecardRow("currentEfl", "Focal length", plain("currentEFLMm"), "mm"),
+    buildScorecardRow("imageSpaceFNumber", "Image-space f/#", plain("imageSpaceFNumber"), "fNumber"),
+    buildScorecardRow(
       "workingFNumber",
       "Working f/#",
       pair(({ workingFNumber }) =>
@@ -83,12 +83,12 @@ export function buildScorecardRows(a: OpticalSummaryMetrics | null, b: OpticalSu
       ),
       "fNumber",
     ),
-    row("entrancePupil", "Entrance pupil", plain("entrancePupilDiameterMm"), "mm"),
-    row("halfField", "Half field", plain("halfFieldDeg"), "deg"),
-    row("breathing", "Focus breathing", plain("breathingPercent"), "percent"),
-    row("totalTrack", "Total track", plain("totalTrackMm"), "mm"),
-    row("backFocus", "Back focal distance", plain("bfdMm"), "mm"),
-    row(
+    buildScorecardRow("entrancePupil", "Entrance pupil", plain("entrancePupilDiameterMm"), "mm"),
+    buildScorecardRow("halfField", "Half field", plain("halfFieldDeg"), "deg"),
+    buildScorecardRow("breathing", "Focus breathing", plain("breathingPercent"), "percent"),
+    buildScorecardRow("totalTrack", "Total track", plain("totalTrackMm"), "mm"),
+    buildScorecardRow("backFocus", "Back focal distance", plain("bfdMm"), "mm"),
+    buildScorecardRow(
       "telephotoRatio",
       "Telephoto ratio",
       pair((summary) => ({
@@ -113,7 +113,7 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
       return reason ? { value: null, reason } : read(inputs);
     }) as [ScorecardMetric, ScorecardMetric];
   return [
-    row(
+    buildScorecardRow(
       "edgeDistortion",
       "Edge distortion",
       pair("edgeDistortion", ({ distortion }) => {
@@ -127,7 +127,7 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
       "percent",
       2,
     ),
-    row(
+    buildScorecardRow(
       "edgeIllumination",
       "Edge relative illumination",
       pair("edgeIllumination", ({ vignetting }) => {
@@ -139,7 +139,7 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
       }),
       "share",
     ),
-    row(
+    buildScorecardRow(
       "sphericalAberration",
       "Longitudinal spherical aberration",
       pair("sphericalAberration", ({ sphericalAberration }) =>
@@ -149,7 +149,7 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
       ),
       "um",
     ),
-    row(
+    buildScorecardRow(
       "comaSpan",
       "Meridional coma span",
       pair("comaSpan", ({ coma }) =>
@@ -159,7 +159,7 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
       ),
       "um",
     ),
-    row(
+    buildScorecardRow(
       "pupilShift",
       "Max entrance-pupil shift",
       pair("pupilShift", ({ pupils }) =>
@@ -231,7 +231,15 @@ const WORKING_F_NUMBER_REASONS = {
   unavailable: "Not available for this lens state.",
 } as const;
 
-function row(
+/**
+ * @param id - stable row id
+ * @param label - the metric's name
+ * @param sides - lens A's and lens B's value, reason or pending state
+ * @param format - the metric's unit
+ * @param digits - decimal places, when not the format's own
+ * @returns one row with lens B minus lens A
+ */
+export function buildScorecardRow(
   id: string,
   label: string,
   [a, b]: [ScorecardMetric, ScorecardMetric],

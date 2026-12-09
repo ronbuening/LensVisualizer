@@ -8,7 +8,6 @@
 
 import { useEffect } from "react";
 import AnalysisDock from "../../components/layout/lensDiagram/AnalysisDock.js";
-import { AnalysisSessionContent } from "../../components/layout/lensDiagram/AnalysisDrawerContent.js";
 import { analysisTabsForLens } from "../../components/layout/lensDiagram/analysisTabs.js";
 import useAnalysisSession, { type PaneAnalysisFeed } from "../../components/layout/lensDiagram/useAnalysisSession.js";
 import useDispatchAdapters from "../../components/hooks/useDispatchAdapters.js";
@@ -18,8 +17,8 @@ import type { RuntimeLens } from "../../types/optics.js";
 import { ANALYSIS_PRESENTATIONS, type AnalysisPresentation, type AnalysisTabId } from "../../types/state.js";
 import type { Theme } from "../../types/theme.js";
 import { usePaneAnalysisFeed, type ComparisonAnalysisStore } from "./comparisonAnalysisStore.js";
-import { COMPARISON_TABS, type ComparisonTabProps } from "./comparisonTabs.js";
-import ComparisonTabFrame from "./ComparisonTabFrame.js";
+import { COMPARISON_TABS } from "./comparisonTabs.js";
+import FallbackComparison from "./FallbackComparison.js";
 
 const PRESENTATION_LABELS: Record<AnalysisPresentation, string> = { side: "Side by side", overlay: "Overlay" };
 
@@ -184,7 +183,7 @@ export function ComparisonAnalysisBody({
 }) {
   const sessionA = useAnalysisSession(feedA, activeTab, sliderInteracting);
   const sessionB = useAnalysisSession(feedB, activeTab, sliderInteracting);
-  const Body = COMPARISON_TABS[activeTab]?.Body ?? FallbackComparisonBody;
+  const Body = COMPARISON_TABS[activeTab]?.Body ?? FallbackComparison;
   return (
     <Body
       a={{ side: "a", feed: feedA, session: sessionA }}
@@ -196,26 +195,4 @@ export function ComparisonAnalysisBody({
       onAberrationsExpandedChange={onAberrationsExpandedChange}
     />
   );
-}
-
-/** A tab not yet converted for comparison: its single-lens body once per lens, in one aligned row. */
-function FallbackComparisonBody({
-  a,
-  b,
-  activeTab,
-  t,
-  aberrationsExpanded,
-  onAberrationsExpandedChange,
-}: ComparisonTabProps) {
-  const cell = (column: ComparisonTabProps["a"]) => (
-    <AnalysisSessionContent
-      session={column.session}
-      activeTab={activeTab}
-      t={t}
-      aberrationsExpanded={aberrationsExpanded}
-      onAberrationsExpandedChange={onAberrationsExpandedChange}
-      showHeldBadge={false}
-    />
-  );
-  return <ComparisonTabFrame t={t} a={a} b={b} rows={[{ id: activeTab, a: cell(a), b: cell(b) }]} />;
 }

@@ -1,0 +1,1 @@
+Lens comparison can now overlay both lenses for distortion, vignetting, pupils, breathing, aberrations and lateral color

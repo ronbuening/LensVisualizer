@@ -22,7 +22,10 @@ with cross-module contracts.
 | `analysis/MtfComparison.tsx` | MTF for two lenses: one `useMtfTabModel` per lens, one control row, and the MTF tab's sections as aligned rows, or one overlay chart with a difference table. |
 | `analysis/SummaryComparison.tsx` | The Summary tab for two lenses: a scorecard built by the pure `analysis/scorecard.ts` and drawn by `analysis/ComparisonMetricsTable.tsx`. |
 | `analysis/useLensAnalysisJob.ts` | Reads one lens's analysis result from its session, for bodies that draw both lenses. |
-| `analysis/comparisonTabs.ts` | Registry of tabs that render both lenses themselves. A tab without an entry falls back to its single-lens renderer once per lens. |
+| `analysis/comparisonTabs.ts` | Registry of tabs that render both lenses themselves. A tab without an entry uses `analysis/FallbackComparison.tsx`: its single-lens renderer once per lens. |
+| `analysis/OverlayComparison.tsx` | Shared layout of a tab drawn as lines: the fallback side by side; in overlay, one `charts/ComparisonLineChart.tsx` per quantity and a table of headline numbers. |
+| `analysis/tabOverlays.ts` | Pure readers that turn one lens's analysis result into overlay series and headline values, per tab. |
+| `analysis/tabComparisons.tsx` | The bodies registered for distortion, vignetting, pupils, breathing, aberrations, chromatic and coma. |
 | `analysis/comparisonAnalysisStore.ts` | Per-comparison store each pane publishes its `PaneAnalysisFeed` to; the workspace reads it with `useSyncExternalStore`. |
 | `useComparisonOrchestration.ts` | LensViewer integration hook: comparison mode, sticky sliders, enter/exit, and default-aperture effect. |
 | `useComparisonMode.ts` | Runtime lens building, per-lens slider mapping, normalized scale ratios, and header-height alignment. |
@@ -127,6 +130,18 @@ each lens's `computeOpticalSummary`. Edge distortion, edge relative illumination
 pupil shift are requested only once More metrics is opened, and stay empty, with the reason as a tooltip, for a
 folded or finite-only lens or while shift or tilt is applied.
 
+Distortion, vignetting, pupils, breathing, aberrations and chromatic share `OverlayComparison`. Side by side they are
+the fallback. In overlay each requests its analysis per lens through `useOverlayJob`, which asks only while the
+overlay is on screen, so the fallback's own tab bodies and the overlay never subscribe to one worker method at the
+same time. Field positions are a share of each lens's own field, so the edges line up between lenses of different
+coverage. Aberrations draws transverse spherical aberration by pupil zone and sagittal and tangential focus shift by
+field; chromatic draws the lateral spread between channels. A lens behind a guard, or one whose reader reports it
+unavailable, shows the reason in its column and contributes no curve. While shift or tilt is applied the lenses are
+shown side by side with a note, because each lens's moved-field analysis has no axis in common with the other's.
+
+Coma and bokeh are side by side only. Coma's detailed-fan field and its open sections are held by its comparison
+body and reach both `ComaTab`s through `ComaSharedStateContext`, so the control appears once.
+
 The strip's Side by side / Overlay toggle sets `panels.analysisPresentation` (URL `cmp=ov`, written only while
 comparing with analysis open; not a stored preference). It is enabled for tabs whose registry entry sets `overlay`,
 and the choice is kept while another tab is open. In MTF's overlay, `mtf/mtfOverlay.ts` puts both lenses' curves on
@@ -147,7 +162,7 @@ A tab's settings fold into a Settings disclosure inside the scroller. The shared
 footer, folded to a one-line readout until opened. The A / B / Both choice and the footer are local state. Zoom mode
 hides the sheet and returns the sliders to the page until it ends.
 
-Remaining stages are in `COMPARISON_ANALYSIS_PLAN.md`.
+Remaining items are in `COMPARISON_ANALYSIS_PLAN.md`.
 
 ## Header Details And Vertical Space
 

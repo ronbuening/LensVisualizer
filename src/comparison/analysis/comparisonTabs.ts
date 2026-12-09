@@ -12,6 +12,15 @@ import type { Theme } from "../../types/theme.js";
 import type { ComparisonSide } from "./comparisonAnalysisStore.js";
 import MtfComparison from "./MtfComparison.js";
 import SummaryComparison from "./SummaryComparison.js";
+import {
+  AberrationsComparison,
+  BreathingComparison,
+  ChromaticComparison,
+  ComaComparison,
+  DistortionComparison,
+  PupilComparison,
+  VignettingComparison,
+} from "./tabComparisons.js";
 
 export interface ComparisonLensColumn {
   side: ComparisonSide;
@@ -38,5 +47,12 @@ export interface ComparisonTabDefinition {
 
 export const COMPARISON_TABS: Partial<Record<AnalysisTabId, ComparisonTabDefinition>> = {
   summary: { Body: SummaryComparison, overlay: false },
+  aberrations: { Body: AberrationsComparison, overlay: true },
+  chromatic: { Body: ChromaticComparison, overlay: true },
+  coma: { Body: ComaComparison, overlay: false },
   mtf: { Body: MtfComparison, overlay: true },
+  distortion: { Body: DistortionComparison, overlay: true },
+  breathing: { Body: BreathingComparison, overlay: true },
+  vignetting: { Body: VignettingComparison, overlay: true },
+  pupils: { Body: PupilComparison, overlay: true },
 };

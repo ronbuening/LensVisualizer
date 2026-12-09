@@ -193,7 +193,7 @@ describe("ComparisonAnalysisPanel", () => {
 
   it("offers Overlay only for a tab that can draw both lenses on one chart", () => {
     const LA = buildSimplePositiveElementLens("workspace-a");
-    const { dispatch } = renderPanel(LA, LA, { analysisDrawerTab: "distortion", analysisPresentation: "overlay" });
+    const { dispatch } = renderPanel(LA, LA, { analysisDrawerTab: "bokeh", analysisPresentation: "overlay" });
     const presentation = () => within(screen.getByRole("group", { name: "Presentation" }));
     const pressed = (name: string) => presentation().getByRole("button", { name }).getAttribute("aria-pressed");
 
@@ -277,5 +277,67 @@ describe("ComparisonAnalysisPanel", () => {
     expect(distortion[1].textContent).toBe("—");
     expect(distortion[1].getAttribute("title")).toBe(analysisSectionAvailability("distortion", null, LB).reason);
     expect(distortion[2].textContent).toBe("—");
+  });
+
+  it("overlays a line-chart tab for both lenses and keeps a guarded lens out of the chart", () => {
+    const LA = buildSimplePositiveElementLens("workspace-a");
+    const LB = build(finiteFocusLensFile());
+    const reason = analysisSectionAvailability("distortion", null, LB).reason!;
+    const open = (lensB: RuntimeLens, panels: Partial<PanelsSlice>) => {
+      const { store } = renderPanel(LA, lensB, { analysisDrawerTab: "distortion", ...panels });
+      act(() => {
+        store.publish("a", feedFor(LA));
+        store.publish("b", feedFor(lensB));
+      });
+    };
+    const curves = () =>
+      [...document.querySelectorAll('[data-testid="comparison-curve"]')].map((curve) =>
+        curve.getAttribute("data-lens"),
+      );
+
+    // Side by side is each lens's own tab body; nothing is drawn together.
+    open(LA, {});
+    expect(screen.getAllByTestId("tab-body")).toHaveLength(2);
+    expect(screen.queryByRole("figure", { name: "Distortion, both lenses" })).toBeNull();
+    cleanup();
+
+    open(LA, { analysisPresentation: "overlay" });
+    expect(screen.queryByTestId("tab-body")).toBeNull();
+    expect(screen.getByRole("figure", { name: "Distortion, both lenses" })).toBeTruthy();
+    expect(curves()).toEqual(["a", "b"]);
+    const table = screen.getByRole("table", { name: "At the shared focus, zoom and aperture" });
+    const edge = within(within(table).getByRole("row", { name: /^Edge distortion/ })).getAllByRole("cell");
+    expect(edge[0].textContent).toBe(edge[1].textContent);
+    expect(edge[2].textContent).toBe("+0.00 pt");
+    cleanup();
+
+    open(LB, { analysisPresentation: "overlay" });
+    expect(curves()).toEqual(["a"]);
+    expect(screen.getByText(reason)).toBeTruthy();
+    const guarded = within(screen.getByRole("row", { name: /^Edge distortion/ })).getAllByRole("cell");
+    expect(guarded[1].textContent).toBe("—");
+    expect(guarded[1].getAttribute("title")).toBe(reason);
+  });
+
+  it("gives coma one field choice for both lenses and no overlay", () => {
+    const LA = buildSimplePositiveElementLens("workspace-a");
+    const { store } = renderPanel(LA, LA, { analysisDrawerTab: "coma", analysisPresentation: "overlay" });
+    act(() => {
+      store.publish("a", feedFor(LA));
+      store.publish("b", feedFor(LA));
+    });
+
+    const settings = screen.getByRole("group", { name: "Settings for both lenses" });
+    const field = within(settings).getByRole("group", { name: "Detailed coma fan field" });
+    expect(screen.getAllByRole("group", { name: "Detailed coma fan field" })).toHaveLength(1);
+    expect(within(field).getByRole("button", { name: "Default" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(within(field).getByRole("button", { name: "50%" }));
+    expect(within(field).getByRole("button", { name: "50%" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getAllByTestId("tab-body")).toHaveLength(2);
+    expect(
+      within(screen.getByRole("group", { name: "Presentation" })).getByRole<HTMLButtonElement>("button", {
+        name: "Overlay",
+      }).disabled,
+    ).toBe(true);
   });
 });

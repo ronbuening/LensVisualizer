@@ -32,7 +32,9 @@ aligned rows instead, add a `Body` to `COMPARISON_TABS` in `src/comparison/analy
 both lenses' feeds and sessions and returns a `ComparisonTabFrame`. Split the tab into a per-lens model hook and
 section components first, as MTF does (`mtf/useMtfTabModel.ts`, `mtf/MtfSections.tsx`), and call both lenses' data
 hooks at the top of the body (`COMPARISON_ANALYSIS_PLAN.md`, Constraints). Set `overlay: true` only when the body
-draws both lenses on one chart for `presentation === "overlay"`; the workspace then enables the Overlay toggle.
+draws both lenses on one chart for `presentation === "overlay"`; the workspace then enables the Overlay toggle. A tab
+whose result is lines against one x value needs only a reader in `tabOverlays.ts` and a three-line body in
+`tabComparisons.tsx` on `OverlayComparison`.
 
 ## What Your Renderer Receives
 
