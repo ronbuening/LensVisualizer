@@ -14,7 +14,9 @@ import {
   angleTicks,
   formatSignedCompactTick,
   linearScale,
+  nearestSampleIndex,
   niceTicks,
+  unionDomains,
   svgPath,
   symmetricDomain,
 } from "../../../../../src/components/display/analysis/charts/chartMath.js";
@@ -384,5 +386,29 @@ describe("analysis chart coverage", () => {
 
     expect(container.querySelector("rect")?.getAttribute("x")).toBe("140");
     expect(screen.getByText("20 µm")).toBeTruthy();
+  });
+});
+
+describe("chart math for charts that share an axis", () => {
+  it("covers every chart's range and ignores charts with nothing to draw", () => {
+    expect(unionDomains([{ min: 0, max: 21.6 }, null, { min: 0, max: 14.2 }])).toEqual({ min: 0, max: 21.6 });
+    expect(
+      unionDomains([
+        { min: 2.8, max: 16 },
+        { min: 1.4, max: 11 },
+      ]),
+    ).toEqual({ min: 1.4, max: 16 });
+    expect(unionDomains([null, undefined])).toBeNull();
+  });
+
+  it("finds the sample a linked crosshair reads, within half a step of the samples", () => {
+    const samples = [0, 5, null, 15, 20];
+    expect(nearestSampleIndex(samples, 6)).toBe(1);
+    expect(nearestSampleIndex(samples, 14)).toBe(3);
+    expect(nearestSampleIndex(samples, 22.4)).toBe(4);
+    expect(nearestSampleIndex(samples, 23)).toBeNull();
+    expect(nearestSampleIndex([8], 8)).toBe(0);
+    expect(nearestSampleIndex([8], 9)).toBeNull();
+    expect(nearestSampleIndex([null], 1)).toBeNull();
   });
 });

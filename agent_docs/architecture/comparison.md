@@ -17,7 +17,8 @@ with cross-module contracts.
 | `SharedSlidersBar.tsx` | Shared focus/aperture/zoom and perspective-movement controls for comparison mode, including independent shift/tilt reset actions. |
 | `SharedAnalysisDock.tsx` | Desktop-only analysis/ZOOM button dock under both panes while analysis is closed. Opening a tab opens the analysis workspace. |
 | `analysis/ComparisonAnalysisPanel.tsx` | The desktop analysis workspace: tab strip, close button, and one `useAnalysisSession` per lens above the tab body. |
-| `analysis/ComparisonTabFrame.tsx` | The workspace's single scroller: sticky lens A / lens B headers with live readouts over aligned two-column rows. |
+| `analysis/ComparisonTabFrame.tsx` | The workspace's single scroller: sticky lens A / lens B headers with live readouts over aligned two-column rows, under an optional settings band that does not scroll. |
+| `analysis/MtfComparison.tsx` | MTF for two lenses: one `useMtfTabModel` per lens, one control row, and the MTF tab's sections as aligned rows. |
 | `analysis/comparisonTabs.ts` | Registry of tabs that render both lenses themselves. A tab without an entry falls back to its single-lens renderer once per lens. |
 | `analysis/comparisonAnalysisStore.ts` | Per-comparison store each pane publishes its `PaneAnalysisFeed` to; the workspace reads it with `useSyncExternalStore`. |
 | `useComparisonOrchestration.ts` | LensViewer integration hook: comparison mode, sticky sliders, enter/exit, and default-aperture effect. |
@@ -109,6 +110,12 @@ The feed is withdrawn only when the pane unmounts; clearing it between updates w
 `ComparisonAnalysisPanel` runs both sessions above the tab body, so one slider drag holds and releases both lenses
 together and a later presentation switch cannot restart a lens. Guards are per lens: a guarded lens shows its notice
 in its own column while the other lens keeps its tab.
+
+A tab registered in `COMPARISON_TABS` lays out both lenses itself. MTF is the first: its settings render once in the
+frame's settings band, offering only what both lenses support (the zoom sweep when both are zooms, the comparison
+f-numbers both can reach). Its rows are lens state, chart, actions, details and assumptions. With Shared axes on
+(the default), both charts use the union of the two lenses' x ranges, and a crosshair on one chart reads the nearest
+sample on the other. Column markers use `compareSeries` with a round marker for A and a square one for B.
 
 Mobile comparison keeps each pane's pill launcher and drawer. Remaining stages are in `COMPARISON_ANALYSIS_PLAN.md`.
 

@@ -178,3 +178,44 @@ export function formatUnitIntervalTick(value: number): string {
 export function roundTick(value: number): number {
   return Math.round(value * 1e6) / 1e6;
 }
+
+/** The x or y range a chart draws. */
+export interface ChartDomain {
+  min: number;
+  max: number;
+}
+
+/**
+ * The smallest range covering every given range, so charts side by side share an axis.
+ *
+ * @param domains - each chart's own range; charts with nothing to draw pass null
+ * @returns the covering range, or null when no chart has one
+ */
+export function unionDomains(domains: ReadonlyArray<ChartDomain | null | undefined>): ChartDomain | null {
+  const present = domains.filter((domain): domain is ChartDomain => !!domain);
+  if (!present.length) return null;
+  return {
+    min: Math.min(...present.map((domain) => domain.min)),
+    max: Math.max(...present.map((domain) => domain.max)),
+  };
+}
+
+/**
+ * The sample a crosshair at `x` reads, for a crosshair driven from another chart.
+ *
+ * @param samples - x of every sample in ascending order; null where a sample has no position
+ * @param x - position in the same units
+ * @returns the nearest sample's index, or null when `x` lies more than half a sample step outside the samples
+ */
+export function nearestSampleIndex(samples: ReadonlyArray<number | null | undefined>, x: number): number | null {
+  const placed = samples.flatMap((sample, index) => (typeof sample === "number" ? [{ sample, index }] : []));
+  if (!placed.length || !Number.isFinite(x)) return null;
+  let best = 0;
+  placed.forEach(({ sample }, i) => {
+    if (Math.abs(sample - x) < Math.abs(placed[best].sample - x)) best = i;
+  });
+  const toward =
+    placed[best + (x >= placed[best].sample ? 1 : -1)] ?? placed[best + (x >= placed[best].sample ? -1 : 1)];
+  const step = toward ? Math.abs(toward.sample - placed[best].sample) : 0;
+  return Math.abs(placed[best].sample - x) <= step / 2 + 1e-9 ? placed[best].index : null;
+}

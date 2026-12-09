@@ -2,7 +2,7 @@
 /** Synthetic chart controls keep presentation changes independent of optical-engine results. */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import MtfChart from "../../../../../src/components/display/analysis/MtfChart.js";
+import MtfChart, { mtfChartDomain } from "../../../../../src/components/display/analysis/MtfChart.js";
 import type { MtfSweepSample, MtfResult } from "../../../../../src/types/mtf.js";
 import { mockTheme } from "../../../../testUtils.js";
 import type { RuntimeLens } from "../../../../../src/types/optics.js";
@@ -1538,4 +1538,55 @@ it("labels no-format fractions by each station's modeled field and shows the sel
   expect(screen.getByText(/10 lp\/mm · 50 % of each station's modeled field/)).toBeTruthy();
   fireEvent.keyDown(screen.getByRole("group", { name: /MTF chart values/ }), { key: "Home" });
   expect(container.querySelector('[aria-live="polite"]')!.textContent).toContain("(50 % · 10.000 mm)");
+});
+
+describe("MTF charts side by side", () => {
+  const crosshairX = () => screen.queryByTestId("mtf-crosshair")?.querySelector("line")?.getAttribute("x1") ?? null;
+
+  it("draws on a shared axis wider than the lens's own range", () => {
+    render(
+      <MtfChart
+        result={syntheticResult()}
+        view="field"
+        frequencies={[10, 30]}
+        t={mockTheme}
+        domain={{ min: 0, max: 40 }}
+      />,
+    );
+    const chart = screen.getByRole("group", { name: /MTF chart values/ });
+    fireEvent.keyDown(chart, { key: "Home" });
+    fireEvent.keyDown(chart, { key: "ArrowRight" });
+    // 5 mm of a 40 mm axis; the lens's own 20 mm axis puts it at 117.5.
+    expect(crosshairX()).toBe("78.75");
+    expect(mtfChartDomain(syntheticResult(), "field")).toEqual({ min: 0, max: 20 });
+    expect(mtfChartDomain(syntheticResult(), "frequency")).toEqual({ min: 0, max: 100 });
+    expect(mtfChartDomain(syntheticResult(), "aperture")).toBeNull();
+  });
+
+  it("reports its own crosshair and follows one reported by the chart beside it", () => {
+    const onCrosshairChange = vi.fn();
+    const chartFor = (linked: number | null) => (
+      <MtfChart
+        result={syntheticResult()}
+        view="field"
+        frequencies={[10, 30]}
+        t={mockTheme}
+        crosshairX={linked}
+        onCrosshairChange={onCrosshairChange}
+      />
+    );
+    const { rerender } = render(chartFor(null));
+    const chart = screen.getByRole("group", { name: /MTF chart values/ });
+    fireEvent.keyDown(chart, { key: "Home" });
+    fireEvent.keyDown(chart, { key: "ArrowRight" });
+    fireEvent.keyDown(chart, { key: "Escape" });
+    expect(onCrosshairChange.mock.calls).toEqual([[0], [5], [null]]);
+
+    rerender(chartFor(10.4));
+    expect(crosshairX()).toBe("195");
+    expect(screen.getByText(/^10\.00 mm/).getAttribute("aria-live")).toBe("off");
+    // More than half a field step beyond this lens's last sample: nothing to read.
+    rerender(chartFor(31));
+    expect(crosshairX()).toBeNull();
+  });
 });

@@ -10,6 +10,7 @@ import type { AnalysisSession, PaneAnalysisFeed } from "../../components/layout/
 import type { AnalysisTabId } from "../../types/state.js";
 import type { Theme } from "../../types/theme.js";
 import type { ComparisonSide } from "./comparisonAnalysisStore.js";
+import MtfComparison from "./MtfComparison.js";
 
 export interface ComparisonLensColumn {
   side: ComparisonSide;
@@ -30,4 +31,6 @@ export interface ComparisonTabDefinition {
   Body: ComponentType<ComparisonTabProps>;
 }
 
-export const COMPARISON_TABS: Partial<Record<AnalysisTabId, ComparisonTabDefinition>> = {};
+export const COMPARISON_TABS: Partial<Record<AnalysisTabId, ComparisonTabDefinition>> = {
+  mtf: { Body: MtfComparison },
+};

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ANALYSIS_TAB_RENDERERS } from "./analysisTabRenderers.js";
 import useAnalysisSession, { type AnalysisSession, type AnalysisSessionInput } from "./useAnalysisSession.js";
 import type { Theme } from "../../../types/theme.js";
@@ -43,6 +43,24 @@ export default function AnalysisDrawerContent({
   );
 }
 
+function analysisNoticeStyle(t: Theme): CSSProperties {
+  return {
+    margin: "0 0 12px",
+    padding: "8px 10px",
+    border: `1px solid ${t.panelDivider}`,
+    borderRadius: 6,
+    color: t.desc,
+    background: t.panelBg,
+    fontSize: 10,
+    lineHeight: 1.5,
+  };
+}
+
+/** The boxed note used for a session's notices and guards. */
+export function AnalysisNotice({ t, children }: { t: Theme; children: ReactNode }) {
+  return <div style={analysisNoticeStyle(t)}>{children}</div>;
+}
+
 /** A session's notices, then its guard or the active tab's body. */
 export function AnalysisSessionContent({
   session,
@@ -53,16 +71,7 @@ export function AnalysisSessionContent({
   showHeldBadge = true,
 }: AnalysisSessionContentProps) {
   const { renderer, jobSource, held, busy, notices, guard } = session;
-  const noticeStyle: CSSProperties = {
-    margin: "0 0 12px",
-    padding: "8px 10px",
-    border: `1px solid ${t.panelDivider}`,
-    borderRadius: 6,
-    color: t.desc,
-    background: t.panelBg,
-    fontSize: 10,
-    lineHeight: 1.5,
-  };
+  const noticeStyle = analysisNoticeStyle(t);
 
   return (
     <>

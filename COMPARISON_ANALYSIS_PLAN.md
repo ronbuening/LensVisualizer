@@ -1,8 +1,9 @@
 # Comparison Analysis Plan
 
 Open work to turn comparison-mode analysis into one shared workspace: controls once, one scroll, lens A and lens B
-aligned on the same axes, and the shared sliders always in reach. The workspace shell is built (desktop; every tab
-on the two-column fallback) and described in `agent_docs/architecture/comparison.md`, Analysis Workspace. Stages
+aligned on the same axes, and the shared sliders always in reach. The desktop workspace shell and the MTF tab's
+side-by-side layout are built (every other tab is on the two-column fallback) and described in
+`agent_docs/architecture/comparison.md`, Analysis Workspace. Stages
 follow the per-item template in `FEATURE_ADDITION_PLAN.md`; expand a stage into the full template in its PR before
 starting it, and delete its section here when it merges.
 
@@ -11,13 +12,13 @@ are placeholders for the theme tokens named below.
 
 ## Why
 
-The desktop workspace gives both lenses one scroller under pinned sliders, but each tab is still its single-lens body
-rendered twice:
+The desktop workspace gives both lenses one scroller under pinned sliders, and MTF has one control row, aligned rows
+and a shared axis. What is left:
 
-- MTF settings live in one page-wide store (`useSharedMtfPreferences`), yet the whole control block renders in both
-  columns. The second block is a duplicate: changing either one changes both.
-- A tab is one row, so its sections line up only when both lenses' sections happen to be the same height.
-- Every chart scales to its own lens. No chart carries both lenses, and there is no lens A / lens B colour.
+- Every tab but MTF is still its single-lens body rendered twice: any settings repeat in both columns, the tab is one
+  row (its sections line up only when both lenses' sections happen to be the same height), and every chart scales to
+  its own lens.
+- No chart carries both lenses.
 - Mobile comparison still mounts one drawer per pane, each capped at 42vh with its own tab strip.
 
 ## Decisions
@@ -122,20 +123,6 @@ Each stage ships something usable on its own. Any change to the suspended pane o
 lenses (`agent_docs/architecture/testing.md`); every stage adds a changelog entry and updates the architecture docs
 it changes.
 
-### S2. MTF side by side
-
-- [ ] Effort: M
-
-Ships: MTF controls once, aligned rows, shared x domain, column actions, lens A / lens B colours in the column
-headers.
-
-- Extract `useMtfTabModel` from `MtfTab.tsx` as a zero-diff refactor, then add `MtfComparison.tsx` as the first
-  `COMPARISON_TABS` entry.
-- `useAnalysisJob.ts`: optional explicit job source, so one component can read both lenses' worker results.
-- `MtfChart.tsx`: optional `domain` and a controlled crosshair. `charts/chartMath.ts`: `ChartDomain`, `unionDomains`.
-- `compareSeries` theme token in all four variants (`agent_docs/theme_tokens.md`).
-- `agent_docs/adding_an_analysis_tab.md`: the optional comparison registration step.
-
 ### S3. Overlay and URL state
 
 - [ ] Effort: M
@@ -154,6 +141,8 @@ Ships F4 as the comparison Summary tab: pure `scorecard.ts` (rows, Δ = B − A,
 `ComparisonMetricsTable.tsx`, `SummaryComparison.tsx`, fed by `computeOpticalSummary` once per lens through the
 existing analysis job. Moves F4 to "Already Shipped" in `FEATURE_ADDITION_PLAN.md`.
 
+- `useAnalysisJob.ts`: optional explicit job source, so one component can read both lenses' worker results.
+
 ### S5. Mobile sheet
 
 - [ ] Effort: M
@@ -167,7 +156,8 @@ and the footer collapse are local state, not URL state.
 
 Order: distortion, vignetting and pupils on a generic `charts/ComparisonLineChart.tsx`; then aberrations, breathing
 and chromatic; coma and bokeh last, side by side only. On conversion, per-lens local state that should be shared moves
-to the tab body: coma's detail field, section collapses, the MTF diagnostics toggle.
+to the tab body: coma's detail field, section collapses, the MTF diagnostics toggle. MTF still shows Copy MTF link in
+both columns; one copy belongs in the control row.
 
 ## Constraints
 

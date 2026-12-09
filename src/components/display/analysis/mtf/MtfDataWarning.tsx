@@ -22,13 +22,40 @@ interface MtfDataWarningProps {
   details?: ReactNode;
   /** Chart the warning covers. */
   children: ReactNode;
+  /** Hold the notes line's height when a chart beside this one shows notes and this one has none. */
+  reserveNotes?: boolean;
 }
+
+type MtfWarningState = Pick<MtfDataWarningProps, "limitations" | "acknowledged" | "withholdChart">;
 
 const TITLE = "Limited data for this chart";
 /** Heading when every listed item is a note that leaves the chart readable. */
 const NOTES_TITLE = "Notes on this lens's data";
 
 const BLURRED: CSSProperties = { filter: "blur(4px)", pointerEvents: "none", userSelect: "none" };
+const NOTES_STYLE: CSSProperties = { fontSize: 11, lineHeight: "16px", margin: "4px 0" };
+
+function warningBlocked({ limitations, acknowledged }: MtfWarningState): boolean {
+  return limitations.some((limitation) => limitation.blocking) && !acknowledged;
+}
+
+/**
+ * @param state - a chart's limitations and whether the reader has acknowledged them
+ * @returns true when the collapsed notes line is drawn above the chart
+ */
+export function mtfWarningShowsNotes(state: MtfWarningState): boolean {
+  return state.limitations.length > 0 && !warningBlocked(state);
+}
+
+/** Result details placed apart from their chart stay behind the same unacknowledged warning. */
+export function MtfWarningCover({ children, ...state }: MtfWarningState & { children: ReactNode }) {
+  const covered = warningBlocked(state) && (state.withholdChart ?? true);
+  return (
+    <div inert={covered} style={{ minWidth: 0, ...(covered ? BLURRED : null) }}>
+      {children}
+    </div>
+  );
+}
 
 export default function MtfDataWarning({
   limitations,
@@ -39,6 +66,7 @@ export default function MtfDataWarning({
   actions,
   details,
   withholdChart = true,
+  reserveNotes = false,
 }: MtfDataWarningProps) {
   const blocking = limitations.some((limitation) => limitation.blocking);
   const blocked = blocking && !acknowledged;
@@ -55,13 +83,15 @@ export default function MtfDataWarning({
   return (
     <>
       {limitations.length > 0 && !blocked ? (
-        <details style={{ color: t.muted, fontSize: 11, margin: "4px 0" }}>
+        <details style={{ color: t.muted, ...NOTES_STYLE }}>
           <summary style={{ cursor: "pointer" }}>
             <WarningIcon color={t.stopLabel} size={12} />
             <span>{textRun(" ", blocking ? TITLE : NOTES_TITLE, " (", limitations.length, ")")}</span>
           </summary>
           {list}
         </details>
+      ) : reserveNotes ? (
+        <div aria-hidden="true" style={{ ...NOTES_STYLE, height: 16 }} />
       ) : null}
       {/* Chart-wide warnings share the chart's cell so long limitation lists cannot overflow it. */}
       <div style={{ display: "grid" }}>

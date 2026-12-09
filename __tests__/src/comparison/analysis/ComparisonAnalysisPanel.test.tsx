@@ -17,6 +17,8 @@ import {
 import { createInitialState } from "../../../../src/utils/state/lensReducer.js";
 import { CATALOG_KEYS } from "../../../../src/utils/catalog/lensCatalog.js";
 import themes from "../../../../src/utils/theme/themes.js";
+import { MTF_EXPORT_DISCLAIMER } from "../../../../src/components/display/analysis/mtf/mtfExportContext.js";
+import { installMatchMediaMock } from "../../../testUtils.js";
 import type { LensAction, PanelsSlice } from "../../../../src/types/state.js";
 import type { RuntimeLens } from "../../../../src/types/optics.js";
 import { build, buildSimplePositiveElementLens, finiteFocusLensFile } from "../../optics/testLensFixtures.js";
@@ -31,6 +33,14 @@ vi.mock("../../../../src/components/layout/lensDiagram/analysisTabRenderers.js",
         ({ L }: { L: RuntimeLens }) => <div data-testid="tab-body">{`${String(tab)}:${L.source.key}`}</div>,
     },
   ),
+}));
+
+/* The MTF comparison is checked for its layout; its workers stay out of the test. */
+vi.mock("../../../../src/components/hooks/useMtfComputation.js", () => ({
+  useMtfComputation: () => ({ result: null, stale: false, running: true, error: null, phase: null }),
+}));
+vi.mock("../../../../src/components/hooks/useMtfApertureSweep.js", () => ({
+  useMtfSweep: () => ({ samples: [], running: false, index: 0, error: null, phase: null }),
 }));
 
 function feedFor(L: RuntimeLens, focusT = 0): PaneAnalysisFeed {
@@ -140,5 +150,30 @@ describe("ComparisonAnalysisPanel", () => {
 
     expect(screen.getAllByTestId("tab-body").map((body) => body.textContent)).toEqual([`${guarded}:workspace-a`]);
     expect(screen.getByText(reason)).toBeTruthy();
+  });
+
+  it("shows the MTF settings once for both lenses, above each lens's own state", () => {
+    installMatchMediaMock();
+    const LA = buildSimplePositiveElementLens("workspace-a");
+    const LB = buildSimplePositiveElementLens("workspace-b");
+    const { store } = renderPanel(LA, LB, { analysisDrawerTab: "mtf" });
+    act(() => {
+      store.publish("a", feedFor(LA));
+      store.publish("b", feedFor(LB));
+    });
+
+    const region = screen.getByRole("region", { name: "MTF comparison analysis" });
+    const settings = within(region).getByRole("group", { name: "Settings for both lenses" });
+    expect(within(region).getAllByDisplayValue("Diffraction-corrected")).toHaveLength(1);
+    expect(within(settings).getByDisplayValue("Diffraction-corrected")).toBeTruthy();
+    expect(within(settings).getByRole<HTMLInputElement>("checkbox", { name: "Shared axes" }).checked).toBe(true);
+
+    // The settings stay put while the lenses scroll beneath them.
+    const scroller = screen.getByRole("group", { name: "Lens A" }).parentElement!.parentElement!;
+    expect(scroller.style.overflowY).toBe("auto");
+    expect(scroller.contains(settings)).toBe(false);
+    expect(within(scroller).getAllByText(/ · Diffraction-corrected · /)).toHaveLength(2);
+    expect(within(scroller).getAllByText(MTF_EXPORT_DISCLAIMER)).toHaveLength(1);
+    expect(screen.queryByTestId("tab-body")).toBeNull();
   });
 });

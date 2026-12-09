@@ -109,7 +109,8 @@ thin container over the section components and data hooks in `src/components/dis
 every tab except MTF reads its results through `useAnalysisJob`, which runs the accessor in the panel's analysis worker
 and falls back to the main thread when no worker is available.
 
-`MtfTab` defaults to the diffraction-corrected method (`diffraction`), a photopic spectrum (with a note when glass dispersion is
+`MtfTab` renders one lens's `useMtfTabModel` through the section components in `mtf/MtfSections.tsx`; the comparison
+workspace renders two models through the same sections. `MtfTab` defaults to the diffraction-corrected method (`diffraction`), a photopic spectrum (with a note when glass dispersion is
 estimated from nd/νd, or the reference line and the reason when a glass blocks spectral sampling), best axial focus
 (with an explanatory note when the lens data's plane contradicts its own paraxial focus; "Design plane (auto)" and
 "Design plane (always)" remain) and the image-height view at 10 % field steps showing 10 and 30 lp/mm. The header

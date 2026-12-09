@@ -21,9 +21,17 @@ enforced by the type system — if `npm run typecheck` passes, the wiring is com
 4. **Renderer** — `src/components/layout/lensDiagram/analysisTabRenderers.tsx`: add an entry to
    `ANALYSIS_TAB_RENDERERS`. It is a `Record<AnalysisTabId, AnalysisTabRenderer>`, so typecheck
    FAILS until you add your entry — this is the safety net.
-5. **Movement support** — register its analysis sections in `AnalysisDrawerContent.tsx` and add
+5. **Movement support** — register its analysis sections in `useAnalysisSession.ts` and add
    new section ids to `analysisMovementSupport.ts`. Only register movement-aware support after
    fixed-sensor fixtures pass; otherwise the drawer suppresses the tab during active movement.
+
+## Optional: A Comparison Layout
+
+The comparison workspace shows any tab as its single-lens renderer once per lens. To give a tab one control row and
+aligned rows instead, add a `Body` to `COMPARISON_TABS` in `src/comparison/analysis/comparisonTabs.ts`. It receives
+both lenses' feeds and sessions and returns a `ComparisonTabFrame`. Split the tab into a per-lens model hook and
+section components first, as MTF does (`mtf/useMtfTabModel.ts`, `mtf/MtfSections.tsx`), and call both lenses' data
+hooks at the top of the body (`COMPARISON_ANALYSIS_PLAN.md`, Constraints).
 
 ## What Your Renderer Receives
 

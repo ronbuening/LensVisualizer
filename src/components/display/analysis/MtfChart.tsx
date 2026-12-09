@@ -32,7 +32,15 @@ import {
 import { STATION_COORDINATE_TOLERANCE } from "../../../optics/publishedStations.js";
 import { formatFNumber } from "../../../optics/optics.js";
 import { SvgChartFrame } from "./charts/SvgChartFrame.js";
-import { createPlotArea, gapPath, linearScale, niceTicks, type ChartPoint } from "./charts/chartMath.js";
+import {
+  createPlotArea,
+  gapPath,
+  linearScale,
+  nearestSampleIndex,
+  niceTicks,
+  type ChartDomain,
+  type ChartPoint,
+} from "./charts/chartMath.js";
 
 interface MtfChartProps {
   result: MtfResult;
@@ -58,6 +66,12 @@ interface MtfChartProps {
   pixelPitchUm?: MtfPixelPitch | null;
   /** Export adapters snapshot the rendered SVG and legend without rebuilding chart series. */
   exportRef?: Ref<HTMLElement>;
+  /** Axis range shared with a chart beside this one; the chart's own range when omitted. */
+  domain?: ChartDomain | null;
+  /** Crosshair position reported by a chart beside this one, in this chart's x units. */
+  crosshairX?: number | null;
+  /** Reports this chart's own crosshair position, null when the pointer or focus leaves. */
+  onCrosshairChange?: (x: number | null) => void;
 }
 
 type MarkerShape = "circle" | "square" | "triangle" | "diamond" | "cross";
@@ -123,24 +137,27 @@ export default function MtfChart({
   frequencyField = "overview",
   pixelPitchUm = null,
   exportRef,
+  domain = null,
+  crosshairX = null,
+  onCrosshairChange,
 }: MtfChartProps) {
   // useId output contains characters that are not valid in url(#…) references.
   const patternId = `mtf-hatch-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const [active, setActive] = useState<number | null>(null);
+  const [ownActive, setOwnActive] = useState<number | null>(null);
   const area = createPlotArea(380, 245, { top: 16, right: 30, bottom: 36, left: 40 });
   const plotLeft = area.margin.left;
   const plotRight = plotLeft + area.plotW;
   const plotTop = area.margin.top;
   const plotBottom = plotTop + area.plotH;
   const fields = sortedFields(result);
-  const reference = result.geometry?.referenceHeightMm;
-  const maxX =
-    view === "frequency"
-      ? Math.max(1, ...result.frequenciesPerMm)
-      : (reference ?? Math.max(0.01, ...fields.map((f) => fieldHeight(f) ?? 0)));
   const isSweep = view === "aperture" || view === "zoom";
-  const apertureStart = sweepSamples[0] ? mtfSweepX(sweepSamples[0]) : 1;
-  const apertureEnd = sweepSamples.length ? mtfSweepX(sweepSamples.at(-1)!) : apertureStart;
+  const ownDomain = mtfChartDomain(result, view, sweepSamples);
+  /** This lens's own extent; a shared axis may run further. */
+  const ownMaxX = ownDomain?.max ?? 1;
+  const maxX = isSweep ? ownMaxX : (domain?.max ?? ownMaxX);
+  const sweepDomain = isSweep ? (domain ?? ownDomain) : null;
+  const apertureStart = sweepDomain?.min ?? 1;
+  const apertureEnd = sweepDomain?.max ?? apertureStart;
   // Equal distances represent equal exposure stops: x = log2(N).
   const apertureScale = linearScale(
     Math.log2(apertureStart),
@@ -178,13 +195,19 @@ export default function MtfChart({
       ? result.frequenciesPerMm
       : fields.map((f) => fieldHeight(f));
   const edge = view === "field" ? result.geometry?.modeledEdgeHeightMm : undefined;
-  const hatched = edge !== undefined && edge < maxX - 1e-6;
+  const hatched = edge !== undefined && edge < ownMaxX - 1e-6;
   const marked = view !== "field" || fields.length <= MAX_MARKED_FIELDS;
   const pending =
     fields.some((field) => field.status === "pending") ||
     comparison?.fields.some((field) => field.status === "pending");
   const labels = view === "field" ? endLabels(series, xScale, yScale, plotTop, plotBottom) : [];
+  const active = ownActive ?? (crosshairX === null ? null : nearestSampleIndex(samples, crosshairX));
   const activeX = active !== null ? samples[active] : null;
+  const setActive = (index: number | null) => {
+    if (index === ownActive) return;
+    setOwnActive(index);
+    onCrosshairChange?.(index === null ? null : (samples[index] ?? null));
+  };
   const onPointer = (event: PointerEvent<HTMLDivElement>) => {
     const svg = event.currentTarget.querySelector("svg");
     const rect = svg?.getBoundingClientRect();
@@ -202,7 +225,7 @@ export default function MtfChart({
   const onKey = (event: KeyboardEvent<HTMLDivElement>) => {
     // Step through samples that have an x position; Escape hides the crosshair.
     const valid = samples.flatMap((x, i) => (x !== null ? [i] : []));
-    const position = active === null ? -1 : valid.indexOf(active);
+    const position = ownActive === null ? -1 : valid.indexOf(ownActive);
     const last = valid.length - 1;
     const step = ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 } as Record<string, number>)[event.key];
     if (step !== undefined && last >= 0)
@@ -285,15 +308,15 @@ export default function MtfChart({
               <rect
                 x={xScale(edge)}
                 y={plotTop}
-                width={plotRight - xScale(edge)}
+                width={xScale(ownMaxX) - xScale(edge)}
                 height={area.plotH}
                 fill={`url(#${patternId})`}
               >
                 <title>{`Outside the model: beyond ${edge.toFixed(1)} mm its clear apertures pass no light, or no chief ray to place it by.`}</title>
               </rect>
-              {plotRight - xScale(edge) >= 44 ? (
+              {xScale(ownMaxX) - xScale(edge) >= 44 ? (
                 <text
-                  x={(xScale(edge) + plotRight) / 2}
+                  x={(xScale(edge) + xScale(ownMaxX)) / 2}
                   y={plotTop + 10}
                   textAnchor="middle"
                   fill={t.muted}
@@ -471,7 +494,11 @@ export default function MtfChart({
           ) : null}
         </SvgChartFrame>
       </div>
-      <div aria-live="polite" style={{ minHeight: 16, color: t.value, fontSize: 11, margin: "2px 0 4px" }}>
+      {/* A crosshair driven from the chart beside this one is not announced a second time. */}
+      <div
+        aria-live={ownActive === null && crosshairX !== null ? "off" : "polite"}
+        style={{ minHeight: 16, color: t.value, fontSize: 11, margin: "2px 0 4px" }}
+      >
         {active !== null
           ? readout(
               view,
@@ -526,6 +553,28 @@ export default function MtfChart({
       </figcaption>
     </figure>
   );
+}
+
+/**
+ * The x range a result occupies in one view, for charts that share an axis.
+ *
+ * @param result - the charted result
+ * @param view - image height, frequency, aperture or zoom
+ * @param sweepSamples - the sweep's stations, for the aperture and zoom views
+ * @returns the range in the view's x units, or null for a sweep with no stations
+ */
+export function mtfChartDomain(
+  result: MtfResult,
+  view: MtfChartView,
+  sweepSamples: readonly MtfSweepSample[] = [],
+): ChartDomain | null {
+  if (view === "aperture" || view === "zoom") {
+    if (!sweepSamples.length) return null;
+    return { min: mtfSweepX(sweepSamples[0]), max: mtfSweepX(sweepSamples.at(-1)!) };
+  }
+  if (view === "frequency") return { min: 0, max: Math.max(1, ...result.frequenciesPerMm) };
+  const reference = result.geometry?.referenceHeightMm;
+  return { min: 0, max: reference ?? Math.max(0.01, ...sortedFields(result).map((f) => fieldHeight(f) ?? 0)) };
 }
 
 /** Thin reference strokes retain S/T dash patterns; hollow markers keep isolated aperture samples visible. */

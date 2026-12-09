@@ -47,7 +47,8 @@ export default function ComparisonAnalysisPanel({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onAnalysisDrawerToggle(false);
+      // A chart or menu that used Escape for itself (its crosshair, its popup) keeps the workspace open.
+      if (event.key === "Escape" && !event.defaultPrevented) onAnalysisDrawerToggle(false);
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);

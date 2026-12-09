@@ -48,6 +48,15 @@ describe("theme definitions", () => {
     }
   });
 
+  it("gives lens A and lens B distinct comparison colors with 3:1 contrast against the panel", () => {
+    for (const name of THEME_NAMES) {
+      const [lensA, lensB] = T[name].compareSeries;
+      expect(lensA, name).not.toBe(lensB);
+      for (const color of [lensA, lensB])
+        expect(contrast(color, T[name].panelBg), `${name} ${color}`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it("all themes have required color tokens", () => {
     const required = [
       "bg",
