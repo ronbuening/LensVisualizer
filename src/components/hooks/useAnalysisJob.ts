@@ -18,7 +18,7 @@ import {
   type AnalysisResult,
 } from "./analysisWorkerClient.js";
 
-interface AnalysisJobSource {
+export interface AnalysisJobSource {
   client: AnalysisClient;
   lensSelection: object;
   state: AnalysisJobState;

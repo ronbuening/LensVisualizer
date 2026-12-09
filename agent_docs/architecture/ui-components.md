@@ -90,8 +90,9 @@ viewport. How it is launched depends on `AnalysisControlsMode` (`lensDiagram/pan
   drawer has no tab strip and slides up over the stage, so the dock stays visible as the tab switcher; clicking the lit
   button closes it. Each button's hover/keyboard-focus tooltip is the tab's `description` (`PortalTooltip`). The dock
   unmounts in zoom/pan mode.
-- `shared` (desktop comparison): each pane's drawer is tabless and has no launcher; `SharedAnalysisDock` under both panes
-  drives the shared drawer and zoom state.
+- `shared` (desktop comparison): a pane has no launcher and no drawer. `SharedAnalysisDock` under both panes opens the
+  comparison analysis workspace, which replaces the diagrams and uses the dock's one-row `strip` variant as its tab
+  switcher (`comparison.md`, Analysis Workspace).
 
 Tab content unmounts when the drawer is closed, preventing hidden analysis work during slider drag.
 

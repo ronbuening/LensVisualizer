@@ -166,6 +166,24 @@ describe("useLensComputation", () => {
     expect(result.current.shapeError).toBeNull();
   });
 
+  it("skips element outlines but keeps the optics state when the diagram is not drawn", () => {
+    const { result } = renderHook(() =>
+      useLensComputation({
+        lensKey: baseLensKey,
+        focusT: 0,
+        zoomT: 0,
+        stopdownT: 0,
+        scaleRatio: null,
+        panelId: "test",
+        skipDiagramGeometry: true,
+      }),
+    );
+    expect(result.current.shapes).toEqual([]);
+    expect(result.current.shapeError).toBeNull();
+    expect(result.current.zPos.length).toBeGreaterThan(0);
+    expect(result.current.currentEPSD).toBeGreaterThan(0);
+  });
+
   it("omits cardinal elements for tilted-image folded mirror fixtures", () => {
     const { result } = renderHook(() =>
       useLensComputation({

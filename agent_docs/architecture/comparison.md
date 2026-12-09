@@ -12,10 +12,14 @@ with cross-module contracts.
 
 | Module | Purpose |
 | --- | --- |
-| `ComparisonContent.tsx` | Full comparison-mode content area. Wires `ComparisonLayout`, `SharedAnalysisDock` (desktop), and `SharedSlidersBar`; surfaces errors. |
-| `ComparisonLayout.tsx` | Side-by-side desktop or stacked mobile comparison panels. Passes each pane its prebuilt runtime lens and the interaction flag from the shared slider bar. |
+| `ComparisonContent.tsx` | Full comparison-mode content area. Wires `ComparisonLayout`, `SharedAnalysisDock` or the analysis workspace (desktop), and `SharedSlidersBar`; surfaces errors. Owns the pane feed store. |
+| `ComparisonLayout.tsx` | Side-by-side desktop or stacked mobile comparison panels. Passes each pane its prebuilt runtime lens, the interaction flag from the shared slider bar, and the callback that publishes its analysis feed. |
 | `SharedSlidersBar.tsx` | Shared focus/aperture/zoom and perspective-movement controls for comparison mode, including independent shift/tilt reset actions. |
-| `SharedAnalysisDock.tsx` | Desktop-only analysis/ZOOM button dock under both panes. Drawer and zoom state are shared, so one dock opens the same tab in both panes; each pane's drawer is tabless (`analysisControls: "shared"`). |
+| `SharedAnalysisDock.tsx` | Desktop-only analysis/ZOOM button dock under both panes while analysis is closed. Opening a tab opens the analysis workspace. |
+| `analysis/ComparisonAnalysisPanel.tsx` | The desktop analysis workspace: tab strip, close button, and one `useAnalysisSession` per lens above the tab body. |
+| `analysis/ComparisonTabFrame.tsx` | The workspace's single scroller: sticky lens A / lens B headers with live readouts over aligned two-column rows. |
+| `analysis/comparisonTabs.ts` | Registry of tabs that render both lenses themselves. A tab without an entry falls back to its single-lens renderer once per lens. |
+| `analysis/comparisonAnalysisStore.ts` | Per-comparison store each pane publishes its `PaneAnalysisFeed` to; the workspace reads it with `useSyncExternalStore`. |
 | `useComparisonOrchestration.ts` | LensViewer integration hook: comparison mode, sticky sliders, enter/exit, and default-aperture effect. |
 | `useComparisonMode.ts` | Runtime lens building, per-lens slider mapping, normalized scale ratios, and header-height alignment. |
 | `useStickySliders.ts` | Sticky shared-slider state machine. |
@@ -90,6 +94,24 @@ converter, and a swap carries each converter with its lens. A compare-route lens
 the query, so `LensViewer` reschedules the URL writer after it; otherwise the other pane's `a_tc` / `b_tc` would be
 missing from the address bar until some unrelated view state changed.
 
+## Analysis Workspace
+
+On desktop, opening analysis replaces both diagrams with one workspace (`analysisWorkspaceOpen` in
+`src/components/layout/lensDiagram/panelModel.ts`): a one-row tab strip, sticky lens A / lens B column headers, and
+aligned rows in a single scroller, with the shared slider bar pinned beneath. Zoom mode and the overlays a pane draws
+over its own diagram (group movement, chromatic, Petzval, glass map) take precedence, because they need the diagrams.
+
+Both panes stay mounted while the workspace is open. A pane in that state is suspended: it keeps
+`useLensComputation` and its analysis worker, skips element outlines, cardinal elements and ray fans, renders
+nothing, and publishes its analysis inputs as a `PaneAnalysisFeed`. The workspace never derives lens inputs itself.
+The feed is withdrawn only when the pane unmounts; clearing it between updates would remount the tabs.
+
+`ComparisonAnalysisPanel` runs both sessions above the tab body, so one slider drag holds and releases both lenses
+together and a later presentation switch cannot restart a lens. Guards are per lens: a guarded lens shows its notice
+in its own column while the other lens keeps its tab.
+
+Mobile comparison keeps each pane's pill launcher and drawer. Remaining stages are in `COMPARISON_ANALYSIS_PLAN.md`.
+
 ## Header Details And Vertical Space
 
 Desktop comparison panes expose an independent Details disclosure for specifications and current optical readouts.
@@ -97,8 +119,9 @@ The lens name, mount/format links (shared with the single-lens header), patent l
 Details default to collapsed at viewport heights up to 800px, and expanded above that height. Manual choices survive resizing and slider changes; replacing a lens resets only its
 pane's choice. Mobile retains the existing header preference.
 
-The comparison content owns vertical scrolling. Each desktop diagram reserves at least 280px and grows into additional
-space; analysis controls and shared sliders follow in the same scroll region. The header measurement observes natural
+The comparison content owns vertical scrolling while analysis is closed. Each desktop diagram reserves at least 280px
+and grows into additional space; analysis controls and shared sliders follow in the same scroll region. With the
+analysis workspace open, the workspace body is the only scroller and the sliders sit outside it. The header measurement observes natural
 content inside the alignment spacer, allowing both panes to shrink after details collapse.
 
 Desktop comparison toolbar groups use their natural label widths, with cardinal and dimension controls side by side.

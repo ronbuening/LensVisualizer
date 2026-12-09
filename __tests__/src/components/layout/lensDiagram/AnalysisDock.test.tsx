@@ -6,7 +6,9 @@ import AnalysisDock, { ZOOM_DOCK_DESCRIPTION } from "../../../../../src/componen
 import { ANALYSIS_TABS } from "../../../../../src/components/layout/lensDiagram/analysisTabs.js";
 import themes from "../../../../../src/utils/theme/themes.js";
 
-function renderDock(overrides: { drawerOpen?: boolean; drawerId?: string } = {}) {
+function renderDock(
+  overrides: { drawerOpen?: boolean; drawerId?: string; variant?: "inline" | "shared" | "strip" } = {},
+) {
   const props = {
     tabs: ANALYSIS_TABS,
     activeTab: "aberrations" as const,
@@ -16,7 +18,7 @@ function renderDock(overrides: { drawerOpen?: boolean; drawerId?: string } = {})
     onAnalysisDrawerToggle: vi.fn(),
     onZoomPanToggle: vi.fn(),
     t: themes.dark,
-    variant: "inline" as const,
+    variant: overrides.variant ?? ("inline" as const),
   };
   return { props, ...render(<AnalysisDock {...props} />) };
 }
@@ -33,6 +35,16 @@ describe("AnalysisDock", () => {
     const buttons = screen.getByRole("group", { name: "Aberrations & distortions" }).querySelectorAll("button");
     const names = Array.from(buttons, (button) => button.getAttribute("aria-label") ?? button.textContent);
     expect(names).toEqual([...ANALYSIS_TABS.map((tab) => tab.label), "Enter zoom and pan mode"]);
+  });
+
+  it("lays the strip variant out as one row of tabs without ZOOM", () => {
+    renderDock({ variant: "strip", drawerOpen: true });
+
+    const group = screen.getByRole("group", { name: "Aberrations & distortions" });
+    expect(Array.from(group.querySelectorAll("button"), (button) => button.textContent)).toEqual(
+      ANALYSIS_TABS.map((tab) => tab.label),
+    );
+    expect(group.style.gridTemplateRows).toBe("34px");
   });
 
   it("opens the drawer on the clicked tab and closes it when the lit tab is clicked again", () => {

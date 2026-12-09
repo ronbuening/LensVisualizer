@@ -41,6 +41,8 @@ import AnalysisDrawerContent from "./lensDiagram/AnalysisDrawerContent.js";
 import LensGroupMovementOverlay from "../display/overlays/LensGroupMovementOverlay.js";
 import LensDiagramErrorState from "./lensDiagram/LensDiagramErrorState.js";
 import LensDiagramLoadedState from "./lensDiagram/LensDiagramLoadedState.js";
+import { analysisWorkspaceOpen } from "./lensDiagram/panelModel.js";
+import type { PaneAnalysisFeed } from "./lensDiagram/useAnalysisSession.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import { foldedHitOrderLabelsForDisplay } from "../../optics/diagramGeometry.js";
 import { isHeavyLensForRayWork } from "../../optics/optics.js";
@@ -72,8 +74,10 @@ interface LensDiagramPanelProps {
   flashOverlay?: boolean;
   sideLayoutEnabled?: boolean;
   fillAvailableHeight?: boolean;
-  /** Desktop comparison view: the shared dock under both panes replaces this panel's analysis launcher. */
+  /** Desktop comparison view: the shared dock and analysis workspace replace this panel's launcher and drawer. */
   sharedAnalysisControls?: boolean;
+  /** Receives this panel's analysis inputs while the shared workspace is open, and null when it closes. */
+  onAnalysisFeed?: (feed: PaneAnalysisFeed | null) => void;
   /** Passed to DiagramHeader; false hides the Flickr search link. */
   showPhotoSearch?: boolean;
   /** Element highlighted from outside the diagram (the lens builder's hovered card); it wins over hover and selection. */
@@ -144,6 +148,7 @@ function DiagramPanelContent({
   flashOverlay = false,
   fillAvailableHeight = false,
   sharedAnalysisControls = false,
+  onAnalysisFeed,
   showPhotoSearch,
   highlightElementId = null,
   telemetryId,
@@ -209,6 +214,8 @@ function DiagramPanelContent({
   const patentPositionsActive = panels.patentPositions && showSliders && !lens.comparing;
   const shiftMm = shiftMmProp ?? sliders.shiftMm;
   const tiltDeg = tiltDegProp ?? sliders.tiltDeg;
+  /* The shared workspace covers both diagrams: this panel keeps its lens state and worker but draws nothing. */
+  const suspended = sharedAnalysisControls && analysisWorkspaceOpen(panels);
 
   /* ── Extracted hooks ── */
   const adapters = useDispatchAdapters();
@@ -217,7 +224,7 @@ function DiagramPanelContent({
     panelId,
     lensKey: systemKey,
     onHeaderHeight,
-    enabled: !zoomPanActive,
+    enabled: !zoomPanActive && !suspended,
   });
   const { flashKey, flashVisible, flashFading } = useFlashOverlay(flashOverlay);
 
@@ -283,10 +290,11 @@ function DiagramPanelContent({
     tiltDeg,
     scaleRatio,
     panelId,
-    showCardinalElements: ENABLE_CARDINAL_ELEMENTS && (showCardinals || showCardinalDimensions),
+    showCardinalElements: ENABLE_CARDINAL_ELEMENTS && (showCardinals || showCardinalDimensions) && !suspended,
     showWorkingFNumber: showEffectiveAperture && showControls && showSliders && !zoomPanActive,
     snapToPublishedStations: patentPositionsActive,
     imageSection: lens.comparing ? "long" : imageSection,
+    skipDiagramGeometry: suspended,
   });
   const analysisClient = useMemo(
     () =>
@@ -303,7 +311,7 @@ function DiagramPanelContent({
   const foldedHitOrderLabels = useMemo(
     () =>
       foldedHitOrderLabelsForDisplay({
-        L,
+        L: suspended ? undefined : L,
         zPos,
         focusT,
         zoomT,
@@ -311,8 +319,46 @@ function DiagramPanelContent({
         currentPhysStopSD,
         currentEPSD,
       }),
-    [L, zPos, focusT, zoomT, aberrationT, currentPhysStopSD, currentEPSD],
+    [L, suspended, zPos, focusT, zoomT, aberrationT, currentPhysStopSD, currentEPSD],
   );
+
+  const analysisFeed = useMemo<PaneAnalysisFeed | null>(
+    () =>
+      suspended && L
+        ? {
+            systemKey,
+            workerClient: analysisClient,
+            L,
+            zPos,
+            focusT,
+            zoomT,
+            aberrationT,
+            dynamicEFL,
+            currentEPSD,
+            currentPhysStopSD,
+            fNumber,
+            perspectiveTraceContext,
+          }
+        : null,
+    [
+      suspended,
+      systemKey,
+      analysisClient,
+      L,
+      zPos,
+      focusT,
+      zoomT,
+      aberrationT,
+      dynamicEFL,
+      currentEPSD,
+      currentPhysStopSD,
+      fNumber,
+      perspectiveTraceContext,
+    ],
+  );
+  useEffect(() => onAnalysisFeed?.(analysisFeed), [onAnalysisFeed, analysisFeed]);
+  /* Withdrawn only when the panel goes away: clearing between updates would unmount the workspace's tabs. */
+  useEffect(() => () => onAnalysisFeed?.(null), [onAnalysisFeed]);
 
   useEffect(() => {
     if (!L || sel == null) return;
@@ -441,9 +487,9 @@ function DiagramPanelContent({
     currentEPSD,
     rayDensity: effectiveRayDensity,
     rayTracksF,
-    showOnAxis,
-    showOffAxis,
-    showChromatic,
+    showOnAxis: showOnAxis && !suspended,
+    showOffAxis: suspended ? "off" : showOffAxis,
+    showChromatic: showChromatic && !suspended,
     chromR,
     chromG,
     chromB,
@@ -474,7 +520,7 @@ function DiagramPanelContent({
   const reportKey = telemetryId ?? systemKey;
   return (
     <PanelErrorBoundary lensKey={systemKey} telemetryId={telemetryId}>
-      {buildError ? (
+      {suspended ? null : buildError ? (
         <LensDiagramErrorState
           error={buildError}
           lensKey={reportKey}
@@ -601,7 +647,7 @@ function DiagramPanelContent({
           }}
           groupMovementContent={groupMovementContent}
           analysisContent={
-            analysisDrawerOpen ? (
+            analysisDrawerOpen && !sharedAnalysisControls ? (
               <AnalysisDrawerContent
                 workerClient={analysisClient}
                 activeTab={analysisDrawerTab}

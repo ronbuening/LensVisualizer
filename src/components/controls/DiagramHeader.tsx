@@ -458,7 +458,7 @@ const DiagramHeader = memo(
   }),
 );
 
-function CompactReadouts({ L, t, focusT, zoomT, aberrationT, fNumber }: CompactReadoutsProps) {
+export function CompactReadouts({ L, t, focusT, zoomT, aberrationT, fNumber }: CompactReadoutsProps) {
   const projection = L.projection ?? { kind: "rectilinear" };
   const compactFocalReadout = isFisheyeProjection(projection)
     ? `Proj f ${(fisheyeProjectionFocalLengthAtZoom(projection, zoomT) ?? L.apertureReferenceFocalLength).toFixed(1)}`

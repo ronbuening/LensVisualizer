@@ -1,8 +1,8 @@
 # Comparison Analysis Plan
 
 Open work to turn comparison-mode analysis into one shared workspace: controls once, one scroll, lens A and lens B
-aligned on the same axes, and the shared sliders always in reach. The current comparison architecture is in
-`agent_docs/architecture/comparison.md`; the analysis drawer is in `agent_docs/architecture/ui-components.md`. Stages
+aligned on the same axes, and the shared sliders always in reach. The workspace shell is built (desktop; every tab
+on the two-column fallback) and described in `agent_docs/architecture/comparison.md`, Analysis Workspace. Stages
 follow the per-item template in `FEATURE_ADDITION_PLAN.md`; expand a stage into the full template in its PR before
 starting it, and delete its section here when it merges.
 
@@ -11,16 +11,14 @@ are placeholders for the theme tokens named below.
 
 ## Why
 
-Comparison mode drives both lenses from one slider bar, but analysis is still built per pane:
+The desktop workspace gives both lenses one scroller under pinned sliders, but each tab is still its single-lens body
+rendered twice:
 
-- Each `LensDiagramPanel` mounts its own `AnalysisDrawer` over its own diagram. Open and active-tab state are global, so
-  both drawers open on the same tab, each with a full copy of the tab.
 - MTF settings live in one page-wide store (`useSharedMtfPreferences`), yet the whole control block renders in both
-  panes. The second block is a duplicate: changing either one changes both.
-- Each drawer's content scrolls on its own inside a box as short as 280px, nested in the page scroller. Reading the
-  same table row for A and B means scrolling twice.
+  columns. The second block is a duplicate: changing either one changes both.
+- A tab is one row, so its sections line up only when both lenses' sections happen to be the same height.
 - Every chart scales to its own lens. No chart carries both lenses, and there is no lens A / lens B colour.
-- The shared slider bar is the last child of the page scroller, so it scrolls away while charts are being read.
+- Mobile comparison still mounts one drawer per pane, each capped at 42vh with its own tab strip.
 
 ## Decisions
 
@@ -119,41 +117,21 @@ Each pane keeps its zoom button; the per-pane analysis pill goes away.
 
 ## Stages
 
-Each stage ships something usable on its own. Tests go into the existing comparison and analysis suites on synthetic
+Each stage ships something usable on its own. Any change to the suspended pane or the feed re-runs
+`npm run benchmark:slider-drag` against the `SLIDER_RESPONSIVENESS_PLAN.md` targets. Tests go into the existing comparison and analysis suites on synthetic
 lenses (`agent_docs/architecture/testing.md`); every stage adds a changelog entry and updates the architecture docs
 it changes.
-
-### S1. Workspace shell
-
-- [ ] Effort: L
-
-Ships: hidden diagrams, pinned sliders, one scroller, sticky column headers with live readouts, per-lens guard cells.
-Every tab renders through a fallback: the existing tab renderer twice, in the aligned two-column frame.
-
-- New under `src/comparison/analysis/`: `comparisonAnalysisStore.ts` (per-side feed read with
-  `useSyncExternalStore`), `ComparisonAnalysisPanel.tsx`, `ComparisonTabFrame.tsx`, `comparisonTabs.ts`
-  (`COMPARISON_TABS: Partial<Record<AnalysisTabId, { overlay: boolean; Body }>>`, empty at this stage).
-- New `src/components/layout/lensDiagram/useAnalysisSession.ts`, extracted from `AnalysisDrawerContent.tsx` (snapshot
-  hold, prepared state, request, job source, guards). `AnalysisDrawerContent` becomes a thin wrapper so single-lens
-  output is unchanged; the workspace calls the hook once per lens.
-- `LensDiagramPanel.tsx`: `suspended` prop (ray flags off, no header measuring, nothing rendered) and a memoised feed
-  published only while comparing with analysis open. `useLensComputation.ts`: skip diagram geometry while suspended.
-- `ComparisonLayout.tsx`, `DiagramViewport.tsx`: shared analysis mode at all widths; the pane no longer mounts a drawer
-  in that mode. `ComparisonContent.tsx`: flex column with the workspace as the only scroller and the slider wrapper
-  outside it.
-- `useAnalysisJob.ts`: optional explicit job source, so one component can read both lenses.
-
-Gate: `npm run benchmark:slider-drag` compare scenarios hold the `SLIDER_RESPONSIVENESS_PLAN.md` targets (heavy
-comparison tick at or under 10 ms, no task over 50 ms) with the workspace open and closed.
 
 ### S2. MTF side by side
 
 - [ ] Effort: M
 
-Ships: MTF controls once, aligned rows, shared x domain, column actions.
+Ships: MTF controls once, aligned rows, shared x domain, column actions, lens A / lens B colours in the column
+headers.
 
 - Extract `useMtfTabModel` from `MtfTab.tsx` as a zero-diff refactor, then add `MtfComparison.tsx` as the first
   `COMPARISON_TABS` entry.
+- `useAnalysisJob.ts`: optional explicit job source, so one component can read both lenses' worker results.
 - `MtfChart.tsx`: optional `domain` and a controlled crosshair. `charts/chartMath.ts`: `ChartDomain`, `unionDomains`.
 - `compareSeries` theme token in all four variants (`agent_docs/theme_tokens.md`).
 - `agent_docs/adding_an_analysis_tab.md`: the optional comparison registration step.

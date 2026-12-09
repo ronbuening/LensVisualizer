@@ -12,6 +12,10 @@ import {
 import { SET_SHARED_ZOOM_T } from "../../../src/comparison/comparisonReducer.js";
 import { SET_GROUP_MOVEMENT } from "../../../src/utils/state/lensReducer.js";
 import themes from "../../../src/utils/theme/themes.js";
+import { PanelStateContext } from "../../../src/utils/state/LensContext.js";
+import { createInitialState } from "../../../src/utils/state/lensReducer.js";
+import { CATALOG_KEYS } from "../../../src/utils/catalog/lensCatalog.js";
+import type { PanelsSlice } from "../../../src/types/state.js";
 import { buildSimplePositiveElementLens } from "../optics/testLensFixtures.js";
 
 vi.mock("../../../src/comparison/ComparisonLayout.js", () => ({
@@ -45,6 +49,15 @@ vi.mock("../../../src/comparison/SharedAnalysisDock.js", () => ({
   default: () => <div data-testid="shared-analysis-dock" />,
 }));
 
+vi.mock("../../../src/comparison/analysis/ComparisonAnalysisPanel.js", () => ({
+  default: () => <div data-testid="analysis-workspace" />,
+}));
+
+const panelState = (overrides: Partial<PanelsSlice> = {}): PanelsSlice => ({
+  ...createInitialState({}, {}, true, CATALOG_KEYS).panels,
+  ...overrides,
+});
+
 afterEach(() => cleanup());
 
 describe("ComparisonContent", () => {
@@ -71,22 +84,24 @@ describe("ComparisonContent", () => {
       onAperturePointerDown: vi.fn(),
       onSliderPointerUp: vi.fn(),
     };
-    const content = (isWide: boolean) => (
-      <ComparisonSliderContext.Provider value={sliders}>
-        <ComparisonContent
-          theme={themes.dark}
-          isWide={isWide}
-          lensKeyA="lens-a"
-          lensKeyB="lens-b"
-          comparisonLenses={{ LA, LB }}
-          scaleRatios={null}
-          maxHeaderHeight={0}
-          onHeaderHeight={vi.fn()}
-          dispatch={dispatch}
-          showEffectiveFocalLength={false}
-          showEffectiveAperture={false}
-        />
-      </ComparisonSliderContext.Provider>
+    const content = (isWide: boolean, panels: Partial<PanelsSlice> = {}) => (
+      <PanelStateContext.Provider value={panelState(panels)}>
+        <ComparisonSliderContext.Provider value={sliders}>
+          <ComparisonContent
+            theme={themes.dark}
+            isWide={isWide}
+            lensKeyA="lens-a"
+            lensKeyB="lens-b"
+            comparisonLenses={{ LA, LB }}
+            scaleRatios={null}
+            maxHeaderHeight={0}
+            onHeaderHeight={vi.fn()}
+            dispatch={dispatch}
+            showEffectiveFocalLength={false}
+            showEffectiveAperture={false}
+          />
+        </ComparisonSliderContext.Provider>
+      </PanelStateContext.Provider>
     );
     const { rerender } = render(content(true));
 
@@ -113,26 +128,42 @@ describe("ComparisonContent", () => {
     fireEvent.click(screen.getByRole("button", { name: "Movement" }));
     expect(dispatch).toHaveBeenCalledWith({ type: SET_GROUP_MOVEMENT, open: true, mode: "focus" });
 
-    /* Mobile comparison keeps each pane's own pill launcher. */
-    rerender(content(false));
+    /* Open analysis replaces the diagrams and the dock; the panes stay mounted and the sliders stay below. */
+    rerender(content(true, { analysisDrawerOpen: true }));
+    const workspace = screen.getByTestId("analysis-workspace");
     expect(screen.queryByTestId("shared-analysis-dock")).toBeNull();
+    expect(screen.getByTestId("comparison-layout").parentElement?.style.display).toBe("none");
+    expect(workspace.nextElementSibling?.contains(screen.getByTestId("shared-sliders"))).toBe(true);
+    expect(workspace.parentElement?.parentElement?.style.overflowY).toBe("hidden");
+
+    /* A pane overlay needs the diagrams back, so it takes precedence over the workspace. */
+    rerender(content(true, { analysisDrawerOpen: true, groupMovementOpen: true }));
+    expect(screen.queryByTestId("analysis-workspace")).toBeNull();
+    expect(screen.getByTestId("comparison-layout").parentElement?.style.display).toBe("flex");
+
+    /* Mobile comparison keeps each pane's own pill launcher and drawer. */
+    rerender(content(false, { analysisDrawerOpen: true }));
+    expect(screen.queryByTestId("shared-analysis-dock")).toBeNull();
+    expect(screen.queryByTestId("analysis-workspace")).toBeNull();
   });
 
   it("renders an error display and suppresses sliders for failed comparison builds", () => {
     render(
-      <ComparisonContent
-        theme={themes.dark}
-        isWide={true}
-        lensKeyA="lens-a"
-        lensKeyB="lens-b"
-        comparisonLenses={{ error: "boom", failedKeys: "lens-a vs lens-b" }}
-        scaleRatios={null}
-        maxHeaderHeight={0}
-        onHeaderHeight={vi.fn()}
-        dispatch={vi.fn()}
-        showEffectiveFocalLength={false}
-        showEffectiveAperture={false}
-      />,
+      <PanelStateContext.Provider value={panelState({ analysisDrawerOpen: true })}>
+        <ComparisonContent
+          theme={themes.dark}
+          isWide={true}
+          lensKeyA="lens-a"
+          lensKeyB="lens-b"
+          comparisonLenses={{ error: "boom", failedKeys: "lens-a vs lens-b" }}
+          scaleRatios={null}
+          maxHeaderHeight={0}
+          onHeaderHeight={vi.fn()}
+          dispatch={vi.fn()}
+          showEffectiveFocalLength={false}
+          showEffectiveAperture={false}
+        />
+      </PanelStateContext.Provider>,
     );
 
     expect(screen.getByText("Failed to build lens for comparison")).toBeTruthy();

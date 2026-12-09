@@ -5,7 +5,8 @@
  * Clicking a button opens the drawer on that tab; clicking the lit button closes
  * it. Each button explains itself in a hover/focus tooltip. The single-lens view
  * renders the dock inside DiagramViewport; comparison view renders one shared
- * dock under both panes (SharedAnalysisDock).
+ * dock under both panes (SharedAnalysisDock), and its analysis workspace uses the
+ * one-row "strip" as the tab switcher.
  */
 
 import { memo, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -29,8 +30,11 @@ interface AnalysisDockProps {
   t: Theme;
   /** Id of the drawer the tab buttons control (single-lens view). */
   drawerId?: string;
-  /** "inline" sits on the diagram background; "shared" is a full-width strip in comparison view. */
-  variant: "inline" | "shared";
+  /**
+   * "inline" sits on the diagram background; "shared" is a full-width strip in comparison view; "strip" is one row
+   * of tabs without ZOOM, for the comparison analysis workspace where no diagram is on screen.
+   */
+  variant: "inline" | "shared" | "strip";
 }
 
 const AnalysisDock = memo(function AnalysisDock({
@@ -58,23 +62,27 @@ const AnalysisDock = memo(function AnalysisDock({
     onZoomPanToggle(true);
   };
 
+  const strip = variant === "strip";
   // Reserve the final column for ZOOM across both analysis rows.
-  const columns = Math.ceil(tabs.length / 2) + 1;
+  const columns = strip ? tabs.length : Math.ceil(tabs.length / 2) + 1;
   const containerStyle: CSSProperties = {
     display: "grid",
     gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-    gridTemplateRows: "repeat(2, 34px)",
+    gridTemplateRows: strip ? "34px" : "repeat(2, 34px)",
     gap: 6,
-    flex: "0 0 auto",
-    ...(variant === "shared"
-      ? {
-          padding: "8px 12px",
-          borderTop: `1px solid ${t.panelDivider}`,
-          background: t.headerBgColor,
-          backgroundImage: t.headerBgImage,
-          transition: "background-color 0.3s, border-color 0.3s",
-        }
-      : { padding: "8px 10px 15px" }),
+    flex: strip ? "1 1 auto" : "0 0 auto",
+    minWidth: 0,
+    ...(strip
+      ? {}
+      : variant === "shared"
+        ? {
+            padding: "8px 12px",
+            borderTop: `1px solid ${t.panelDivider}`,
+            background: t.headerBgColor,
+            backgroundImage: t.headerBgImage,
+            transition: "background-color 0.3s, border-color 0.3s",
+          }
+        : { padding: "8px 10px 15px" }),
   };
 
   return (
@@ -95,19 +103,21 @@ const AnalysisDock = memo(function AnalysisDock({
           </DockButton>
         );
       })}
-      <DockButton
-        ariaLabel="Enter zoom and pan mode"
-        description={ZOOM_DOCK_DESCRIPTION}
-        active={false}
-        doubleHeight
-        onClick={handleZoomClick}
-        t={t}
-      >
-        <span aria-hidden="true" style={{ fontSize: 16 }}>
-          {"\uD83D\uDD0D"}
-        </span>
-        <span>ZOOM</span>
-      </DockButton>
+      {strip ? null : (
+        <DockButton
+          ariaLabel="Enter zoom and pan mode"
+          description={ZOOM_DOCK_DESCRIPTION}
+          active={false}
+          doubleHeight
+          onClick={handleZoomClick}
+          t={t}
+        >
+          <span aria-hidden="true" style={{ fontSize: 16 }}>
+            {"\uD83D\uDD0D"}
+          </span>
+          <span>ZOOM</span>
+        </DockButton>
+      )}
     </div>
   );
 });

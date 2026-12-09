@@ -353,19 +353,21 @@ export default function DiagramViewport({
         onZoomReset={onZoomReset}
       />
 
-      {/* Analysis drawer — hidden in zoom/pan mode */}
-      <AnalysisDrawer
-        open={!zoomPanActive && analysisDrawerOpen}
-        onClose={closeDrawer}
-        activeTab={analysisDrawerTab}
-        onTabChange={onAnalysisTabChange}
-        tabs={analysisTabs}
-        t={t}
-        showTabs={showPillControls}
-        id={drawerId}
-      >
-        {!zoomPanActive && analysisDrawerOpen ? analysisContent : null}
-      </AnalysisDrawer>
+      {/* Analysis drawer — hidden in zoom/pan mode. Desktop comparison shows the shared workspace instead. */}
+      {analysisControls !== "shared" ? (
+        <AnalysisDrawer
+          open={!zoomPanActive && analysisDrawerOpen}
+          onClose={closeDrawer}
+          activeTab={analysisDrawerTab}
+          onTabChange={onAnalysisTabChange}
+          tabs={analysisTabs}
+          t={t}
+          showTabs={showPillControls}
+          id={drawerId}
+        >
+          {!zoomPanActive && analysisDrawerOpen ? analysisContent : null}
+        </AnalysisDrawer>
+      ) : null}
     </>
   );
 

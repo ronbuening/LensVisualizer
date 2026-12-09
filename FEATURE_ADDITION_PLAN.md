@@ -128,8 +128,8 @@ half-field angle, focus-breathing %, telephoto ratio (total track ÷ |current EF
 "More metrics" row computed lazily on expand.
 
 Host: stage S4 of `COMPARISON_ANALYSIS_PLAN.md`. The scorecard renders inside the shared comparison
-analysis workspace that plan's stage S1 builds, so S1 lands first; the UI is specified there (Summary
-tab, with a mockup). It is no longer a block below the dual diagrams.
+analysis workspace (`agent_docs/architecture/comparison.md`, Analysis Workspace); the UI is specified
+in that plan (Summary tab, with a mockup). It is no longer a block below the dual diagrams.
 
 Files to touch:
 
