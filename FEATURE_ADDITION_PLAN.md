@@ -121,78 +121,63 @@ Verified in code on 2026-07-06 (pins re-checked 2026-09-09):
 
 - [ ] Effort: M · Tier 2
 
-What: a metrics table in comparison mode — metric | lens A | lens B | delta — computed at the
+What: the Summary tab in comparison mode becomes a metrics table — metric | lens A | lens B | delta — computed at the
 shared slider state. First version: cheap rows only (EFL, effective f-number, total track, BFD,
 half-field angle, focus-breathing %, telephoto ratio (total track ÷ |current EFL|)). Heavier rows
 (edge distortion, edge relative illumination, SA, coma span, EP/XP shift) go behind a collapsed
-"More metrics" section computed lazily on expand.
+"More metrics" row computed lazily on expand.
+
+Host: stage S4 of `COMPARISON_ANALYSIS_PLAN.md`. The scorecard renders inside the shared comparison
+analysis workspace that plan's stage S1 builds, so S1 lands first; the UI is specified there (Summary
+tab, with a mockup). It is no longer a block below the dual diagrams.
 
 Files to touch:
 
-- **New:** `useComparisonScorecard.ts` and `ComparisonMetricsTable.tsx` in `src/comparison/`, plus
-  a hook test and a component smoke test under `__tests__/src/comparison/` (match neighbor naming:
-  `useComparisonDisplayValues.test.ts`, `ComparisonContent.test.tsx`).
-- **Modified:** `src/comparison/ComparisonContent.tsx` (mount the table below the dual diagrams).
+- **New:** `scorecard.ts` (pure row builder), `ComparisonMetricsTable.tsx` and `SummaryComparison.tsx`
+  in `src/comparison/analysis/`, registered as the `summary` entry of that folder's comparison tab
+  registry; a row-builder test and a table smoke test under `__tests__/src/comparison/analysis/`.
+- **Modified:** none outside the registry — the workspace already supplies both lenses' analysis
+  sessions.
 
-Reference to mimic: `useComparisonDisplayValues` (default export,
-`src/comparison/useComparisonDisplayValues.ts`) already derives per-side display values from the
-comparison build result — copy its guard-then-`useMemo`-per-side structure.
-`computeOpticalSummary(request: AnalysisRequest)` (`src/optics/analysis/summary/summary.ts`)
-provides the cheap metrics for each side; UI imports it and `createAnalysisRequest` from
-`src/optics/analysis.ts`.
+Reference to mimic: `computeOpticalSummary(request: AnalysisRequest)`
+(`src/optics/analysis/summary/summary.ts`) provides the cheap metrics for each side; read it once per
+lens through the workspace's analysis job for that lens, never by building a second request in the UI.
 
-Data-type contract: per-side inputs flow through `useComparisonOrchestration`
-(`src/comparison/useComparisonOrchestration.ts`) — the single wiring hook `LensViewer` already
-uses for comparison mode. It wraps `useComparisonMode`, which builds the per-side runtime lenses
-(`comparisonLenses.LA` / `.LB` via `buildLens`, guarded by `isComparisonOk(comparisonLenses)`)
-and maps the shared sliders to per-side slider values (`focusPair.focusA/.focusB`,
-`aperturePair.stopdownA/.stopdownB`, `zoomPair.zoomA/.zoomB`). Both sides are driven by the single
-`SharedSlidersSlice` (`state.sharedSliders`: `sharedFocusT`, `sharedStopdownT`, `sharedZoomT`,
-`sharedShiftMm`, `sharedTiltDeg` — declared in `src/comparison/comparisonTypes.ts`); there is no
-per-side slider state, so the scorecard recomputes exactly when the shared slice or a lens key
-changes. Build per-side geometry with `prepareRuntimeState(LA, focusA, zoomA)` /
-`prepareRuntimeState(LB, focusB, zoomB)` from `src/optics/optics.ts`, then snapshot it with
-`createAnalysisRequest({ preparedState, dynamicEFL, currentEPSD, currentPhysStopSD, fieldGeometry })`.
-Use each side's current EFL and zoom/aperture-dependent pupil and stop radii, following
-`src/components/hooks/useLensComputation.ts`; the comparison hook's wide-open request is only
-a reference for computing focus EFL. The result is one `AnalysisRequest` per side. One filled example
-row of the hook's return shape:
+Data-type contract: each lens's `AnalysisRequest` comes from the workspace's per-lens analysis
+session, which is fed by that pane's `useLensComputation`; there is no per-side slider state, so the
+scorecard recomputes exactly when the shared slice or a lens key changes. One filled example row:
 
 ```ts
 { id: "totalTrack", label: "TOTAL TRACK", a: 92.4, b: 118.7, delta: 26.3, format: "mm" }
 // a/b/delta in the metric's native unit; delta = b − a (signed, B relative to A) —
-// document the sign convention in the hook header comment.
+// document the sign convention in the module header comment.
 ```
 
 Steps:
 
-1. New hook `useComparisonScorecard.ts`: takes both sides' `AnalysisRequest` snapshots, returns
-   `Array<{ id, label, a, b, delta, format }>`.
-   All optics math stays in `src/optics/analysis/` helpers; the hook orchestrates and memoizes per
-   request pair.
-2. New `ComparisonMetricsTable.tsx`: theme-token table; delta column signed, muted color when
-   |delta| is below a per-metric significance threshold (define thresholds as named constants in
-   the hook, e.g. 0.1 mm for lengths, 0.01 for f-number).
-3. Wire into `ComparisonContent.tsx` below the dual diagrams, collapsible, default open.
-4. "More metrics": a `useState` expand flag; the expensive rows' `useMemo` runs only once expanded
-   (guard folded systems the same way the source tabs do — show "—" with a tooltip).
-5. Tests: hook test with two known catalog lenses asserting cheap-row values and delta signs;
-   component smoke test; folded lens renders dashes not numbers.
+1. `scorecard.ts`: `buildScorecardRows(summaryA, summaryB)` returns
+   `Array<{ id, label, a, b, delta, format }>`. All optics math stays in `src/optics/analysis/`
+   helpers; a guarded or missing side yields `null` for its value and for the delta.
+2. `ComparisonMetricsTable.tsx`: theme-token table; delta column signed, muted color when |delta| is
+   below a per-metric significance threshold (named constants in `scorecard.ts`, e.g. 0.1 mm for
+   lengths, 0.01 for f-number).
+3. `SummaryComparison.tsx`: the tab body — one full-width row holding the table, no presentation
+   toggle.
+4. "More metrics": a `useState` expand flag; the expensive rows compute only once expanded (guard
+   folded systems the same way the source tabs do — show "—" with a tooltip).
+5. Tests: row builder on two synthetic summaries asserting values and delta signs; table smoke
+   test; a guarded side renders dashes, not numbers.
 
-Gotchas: `agent_docs/gotchas.md:51-53` — "`analysisDrawerOpen` is NOT persisted to localStorage …
-The drawer also closes on `SET_LENS_A` and `ENTER_COMPARE` so stale analysis never shows for a new
-lens". The scorecard therefore must NOT live in or read the analysis drawer; it renders inside
-`ComparisonContent.tsx` with its own expand state. Also the folded-guard rule in CLAUDE.md Core
-Working Rules ("Keep folded-system complex analysis guarded until the specific path is
-mirror-safe") — heavy rows show "—" for any side with `L.isFoldedOptics`
-(`src/optics/types.ts`, `RuntimeLens`).
+Gotchas: `agent_docs/gotchas.md` — the analysis drawer state is not persisted and closes on
+`SET_LENS_A` and `ENTER_COMPARE`, so the scorecard is not visible on entering comparison mode until
+a tab is opened; the open question on lens switching in `COMPARISON_ANALYSIS_PLAN.md` decides whether
+that changes. Also the folded-guard rule in CLAUDE.md Core Working Rules — heavy rows show "—" for
+any side with `L.isFoldedOptics` (`src/optics/types.ts`, `RuntimeLens`).
 
 Verification: gate (`npm run typecheck && npm run format:check && npm run lint && npm run test`);
-hook test pins the cheap-row values for the two chosen catalog lenses to the same precision the
-summary tab displays (2 decimals) and asserts every delta equals `b − a`; dragging a shared slider
-in `npm run dev` updates cheap rows live while collapsed heavy rows compute nothing (verify with a
-temporary `console.count` inside the heavy `useMemo` — zero counts until expand; remove before
-commit). Changelog entry added.
+the row-builder test asserts every delta equals `b − a` to the precision the summary tab displays
+(2 decimals); dragging a shared slider in `npm run dev` updates cheap rows when the slider stops
+while collapsed heavy rows compute nothing. Changelog entry added.
 
 Out of scope: per-frame recompute of heavy rows; URL state for the expand flag; a scorecard on the
 single-lens page.
