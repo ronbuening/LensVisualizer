@@ -11,12 +11,18 @@ import { headerStrip } from "../../utils/style/styles.js";
 import type { Theme } from "../../types/theme.js";
 import type { ComparisonLensColumn } from "./comparisonTabs.js";
 
-export interface ComparisonRow {
-  id: string;
-  /** Null leaves a lens's side of the row empty; a row empty on both sides is not drawn. */
-  a: ReactNode;
-  b: ReactNode;
-}
+export type ComparisonRow =
+  | {
+      id: string;
+      /** Null leaves a lens's side of the row empty; a row empty on both sides is not drawn. */
+      a: ReactNode;
+      b: ReactNode;
+    }
+  | {
+      id: string;
+      /** One cell across both columns, for content that carries both lenses. */
+      full: ReactNode;
+    };
 
 interface ComparisonTabFrameProps {
   t: Theme;
@@ -95,13 +101,19 @@ export default function ComparisonTabFrame({
         </div>
         <div style={{ opacity: held && dimWhenHeld ? 0.65 : 1 }}>
           {rows
-            .filter((row) => row.a != null || row.b != null)
-            .map((row) => (
-              <div key={row.id} style={{ display: "grid", gridTemplateColumns: COLUMNS }}>
-                <div style={cellStyle}>{row.a}</div>
-                <div style={{ ...cellStyle, borderLeft: divider }}>{row.b}</div>
-              </div>
-            ))}
+            .filter((row) => ("full" in row ? row.full != null : row.a != null || row.b != null))
+            .map((row) =>
+              "full" in row ? (
+                <div key={row.id} style={cellStyle}>
+                  {row.full}
+                </div>
+              ) : (
+                <div key={row.id} style={{ display: "grid", gridTemplateColumns: COLUMNS }}>
+                  <div style={cellStyle}>{row.a}</div>
+                  <div style={{ ...cellStyle, borderLeft: divider }}>{row.b}</div>
+                </div>
+              ),
+            )}
           {footer ? <div style={{ padding: "10px 20px", borderTop: divider }}>{footer}</div> : null}
         </div>
       </div>

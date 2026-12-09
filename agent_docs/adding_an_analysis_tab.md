@@ -31,7 +31,8 @@ The comparison workspace shows any tab as its single-lens renderer once per lens
 aligned rows instead, add a `Body` to `COMPARISON_TABS` in `src/comparison/analysis/comparisonTabs.ts`. It receives
 both lenses' feeds and sessions and returns a `ComparisonTabFrame`. Split the tab into a per-lens model hook and
 section components first, as MTF does (`mtf/useMtfTabModel.ts`, `mtf/MtfSections.tsx`), and call both lenses' data
-hooks at the top of the body (`COMPARISON_ANALYSIS_PLAN.md`, Constraints).
+hooks at the top of the body (`COMPARISON_ANALYSIS_PLAN.md`, Constraints). Set `overlay: true` only when the body
+draws both lenses on one chart for `presentation === "overlay"`; the workspace then enables the Overlay toggle.
 
 ## What Your Renderer Receives
 

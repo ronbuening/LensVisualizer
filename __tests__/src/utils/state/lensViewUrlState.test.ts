@@ -291,6 +291,7 @@ describe("lensViewUrlState", () => {
       imageSection: "corner",
       analysisDrawerOpen: true,
       analysisDrawerTab: "distortion",
+      analysisPresentation: "overlay",
       groupMovementOpen: true,
       groupMovementMode: "zoom",
       patentPositions: true,
@@ -302,9 +303,11 @@ describe("lensViewUrlState", () => {
       selectedElementIdB: _b,
       teleconverterKeyA: _tcA,
       teleconverterKeyB: _tcB,
+      analysisPresentation: _presentation,
       ...singleLensFields
     } = fixture;
     expect(single).toMatchObject(singleLensFields);
+    expect(single.analysisPresentation).toBeUndefined();
 
     // Comparison mode serializes a_el/b_el instead of el and drops aberration.
     const comparing = parseLensViewQuery(`?${buildLensViewQuery({ ...fixture, comparing: true }).toString()}`);
@@ -313,6 +316,22 @@ describe("lensViewUrlState", () => {
     expect(comparing.selectedElementId).toBeUndefined();
     expect(comparing.patentPositions).toBeUndefined();
     expect(comparing.imageSection).toBeUndefined();
+    expect(comparing.analysisPresentation).toBe("overlay");
+  });
+
+  it("writes the comparison presentation only as cmp=ov, while comparing with analysis open", () => {
+    const overlay = { analysisPresentation: "overlay", analysisDrawerOpen: true, comparing: true } as const;
+    expect(buildLensViewQuery(overlay).toString()).toBe("v=1&ad=1&cmp=ov");
+    expect(buildLensViewQuery({ ...overlay, analysisPresentation: "side" }).toString()).toBe("v=1&ad=1");
+    expect(buildLensViewQuery({ ...overlay, analysisDrawerOpen: false }).toString()).toBe("");
+    expect(buildLensViewQuery({ ...overlay, comparing: false }).toString()).toBe("v=1&ad=1");
+
+    expect(parseLensViewQuery("?v=1&ad=1&cmp=ov").analysisPresentation).toBe("overlay");
+    for (const search of ["?ad=1&cmp=ov", "?v=2&ad=1&cmp=ov", "?v=1&ad=1&cmp=overlay", "?v=1&ad=1"]) {
+      expect(parseLensViewQuery(search)).not.toHaveProperty("analysisPresentation");
+    }
+    /* Going back to an entry without the parameter restores side by side. */
+    expect(lensViewQueryToUrlState(parseLensViewQuery("?v=1&ad=1"), true).analysisPresentation).toBe("side");
   });
 
   it("round-trips a cylinder's viewed section as a validated single-lens view field", () => {

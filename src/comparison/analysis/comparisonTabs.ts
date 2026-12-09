@@ -7,7 +7,7 @@
 
 import type { ComponentType } from "react";
 import type { AnalysisSession, PaneAnalysisFeed } from "../../components/layout/lensDiagram/useAnalysisSession.js";
-import type { AnalysisTabId } from "../../types/state.js";
+import type { AnalysisPresentation, AnalysisTabId } from "../../types/state.js";
 import type { Theme } from "../../types/theme.js";
 import type { ComparisonSide } from "./comparisonAnalysisStore.js";
 import MtfComparison from "./MtfComparison.js";
@@ -22,6 +22,8 @@ export interface ComparisonTabProps {
   a: ComparisonLensColumn;
   b: ComparisonLensColumn;
   activeTab: AnalysisTabId;
+  /** Always "side" for a tab that has no overlay. */
+  presentation: AnalysisPresentation;
   t: Theme;
   aberrationsExpanded: boolean;
   onAberrationsExpandedChange: (expanded: boolean) => void;
@@ -29,8 +31,10 @@ export interface ComparisonTabProps {
 
 export interface ComparisonTabDefinition {
   Body: ComponentType<ComparisonTabProps>;
+  /** The body can draw both lenses on one chart; the workspace offers the Overlay presentation for it. */
+  overlay: boolean;
 }
 
 export const COMPARISON_TABS: Partial<Record<AnalysisTabId, ComparisonTabDefinition>> = {
-  mtf: { Body: MtfComparison },
+  mtf: { Body: MtfComparison, overlay: true },
 };

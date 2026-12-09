@@ -21,6 +21,9 @@ import { MTF_EXPORT_DISCLAIMER } from "../../../../src/components/display/analys
 import { installMatchMediaMock } from "../../../testUtils.js";
 import type { LensAction, PanelsSlice } from "../../../../src/types/state.js";
 import type { RuntimeLens } from "../../../../src/types/optics.js";
+import type { MtfResult } from "../../../../src/types/mtf.js";
+import { syntheticMtfResult } from "../../components/display/analysis/mtfFixtures.js";
+import { resetMtfDataWarnings } from "../../../../src/utils/state/mtfDataWarnings.js";
 import { build, buildSimplePositiveElementLens, finiteFocusLensFile } from "../../optics/testLensFixtures.js";
 
 /* The frame under test is the workspace, not the tabs: each tab body names its tab and lens. */
@@ -36,8 +39,15 @@ vi.mock("../../../../src/components/layout/lensDiagram/analysisTabRenderers.js",
 }));
 
 /* The MTF comparison is checked for its layout; its workers stay out of the test. */
+const mtfWorker = vi.hoisted(() => ({ result: null as MtfResult | null }));
 vi.mock("../../../../src/components/hooks/useMtfComputation.js", () => ({
-  useMtfComputation: () => ({ result: null, stale: false, running: true, error: null, phase: null }),
+  useMtfComputation: () => ({
+    result: mtfWorker.result,
+    stale: false,
+    running: !mtfWorker.result,
+    error: null,
+    phase: null,
+  }),
 }));
 vi.mock("../../../../src/components/hooks/useMtfApertureSweep.js", () => ({
   useMtfSweep: () => ({ samples: [], running: false, index: 0, error: null, phase: null }),
@@ -78,7 +88,11 @@ function renderPanel(LA: RuntimeLens, LB: RuntimeLens, panels: Partial<PanelsSli
   return { dispatch, store };
 }
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  mtfWorker.result = null;
+  resetMtfDataWarnings();
+});
 
 describe("ComparisonAnalysisPanel", () => {
   it("renders both lenses' tab bodies in one scroller once each pane has published", () => {
@@ -175,5 +189,58 @@ describe("ComparisonAnalysisPanel", () => {
     expect(within(scroller).getAllByText(/ · Diffraction-corrected · /)).toHaveLength(2);
     expect(within(scroller).getAllByText(MTF_EXPORT_DISCLAIMER)).toHaveLength(1);
     expect(screen.queryByTestId("tab-body")).toBeNull();
+  });
+
+  it("offers Overlay only for a tab that can draw both lenses on one chart", () => {
+    const LA = buildSimplePositiveElementLens("workspace-a");
+    const { dispatch } = renderPanel(LA, LA, { analysisDrawerTab: "distortion", analysisPresentation: "overlay" });
+    const presentation = () => within(screen.getByRole("group", { name: "Presentation" }));
+    const pressed = (name: string) => presentation().getByRole("button", { name }).getAttribute("aria-pressed");
+
+    // The stored choice waits: a tab without an overlay is shown side by side and cannot switch.
+    expect(pressed("Side by side")).toBe("true");
+    expect(presentation().getByRole<HTMLButtonElement>("button", { name: "Overlay" }).disabled).toBe(true);
+    cleanup();
+
+    renderPanel(LA, LA, { analysisDrawerTab: "mtf", analysisPresentation: "overlay" });
+    expect(pressed("Overlay")).toBe("true");
+    cleanup();
+
+    const mtf = renderPanel(LA, LA, { analysisDrawerTab: "mtf" });
+    expect(pressed("Side by side")).toBe("true");
+    fireEvent.click(presentation().getByRole("button", { name: "Overlay" }));
+    expect(mtf.dispatch).toHaveBeenCalledWith({ type: "SET_ANALYSIS_PRESENTATION", presentation: "overlay" });
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it("replaces the two MTF charts with one overlay and keeps each lens's chart for export", () => {
+    installMatchMediaMock();
+    mtfWorker.result = syntheticMtfResult();
+    const LA = buildSimplePositiveElementLens("workspace-a");
+    const LB = buildSimplePositiveElementLens("workspace-b");
+    const publish = (store: ReturnType<typeof renderPanel>["store"]) =>
+      act(() => {
+        store.publish("a", feedFor(LA));
+        store.publish("b", feedFor(LB));
+      });
+    const acknowledge = () =>
+      screen.queryAllByRole("button", { name: "Show chart anyway" }).forEach((button) => fireEvent.click(button));
+    const lensCharts = () => screen.getAllByRole("figure", { name: "Simulated MTF versus image height", hidden: true });
+    const overlay = () => screen.queryByRole("figure", { name: "Simulated MTF of both lenses versus image height" });
+
+    publish(renderPanel(LA, LB, { analysisDrawerTab: "mtf" }).store);
+    acknowledge();
+    expect(lensCharts().map((chart) => chart.closest("[hidden]"))).toEqual([null, null]);
+    expect(overlay()).toBeNull();
+    expect(screen.getByRole("checkbox", { name: "Shared axes" })).toBeTruthy();
+    cleanup();
+
+    publish(renderPanel(LA, LB, { analysisDrawerTab: "mtf", analysisPresentation: "overlay" }).store);
+    acknowledge();
+    expect(lensCharts().every((chart) => chart.closest("[hidden]"))).toBe(true);
+    const curves = [...overlay()!.querySelectorAll('[data-testid="mtf-overlay-curve"]')];
+    expect(new Set(curves.map((curve) => curve.getAttribute("data-lens")))).toEqual(new Set(["a", "b"]));
+    expect(screen.queryByRole("checkbox", { name: "Shared axes" })).toBeNull();
+    expect(screen.getAllByRole("button", { name: "Copy CSV" })).toHaveLength(2);
   });
 });

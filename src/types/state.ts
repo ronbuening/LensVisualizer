@@ -34,6 +34,10 @@ export type MobileView = (typeof MOBILE_VIEWS)[number];
 export type DesktopView = (typeof DESKTOP_VIEWS)[number];
 export type AnalysisTabId = (typeof ANALYSIS_TAB_IDS)[number];
 
+/** How the comparison analysis workspace shows two lenses: in two columns, or drawn on one chart. */
+export const ANALYSIS_PRESENTATIONS = ["side", "overlay"] as const;
+export type AnalysisPresentation = (typeof ANALYSIS_PRESENTATIONS)[number];
+
 export function isOffAxisMode(value: unknown): value is OffAxisMode {
   return typeof value === "string" && (OFF_AXIS_MODES as readonly string[]).includes(value);
 }
@@ -52,6 +56,10 @@ export function isDesktopView(value: unknown): value is DesktopView {
 
 export function isAnalysisTabId(value: unknown): value is AnalysisTabId {
   return typeof value === "string" && (ANALYSIS_TAB_IDS as readonly string[]).includes(value);
+}
+
+export function isAnalysisPresentation(value: unknown): value is AnalysisPresentation {
+  return typeof value === "string" && (ANALYSIS_PRESENTATIONS as readonly string[]).includes(value);
 }
 
 export interface LensSlice {
@@ -162,6 +170,8 @@ export interface PanelsSlice {
   aberrationsExpanded: boolean;
   analysisDrawerOpen: boolean;
   analysisDrawerTab: AnalysisTabId;
+  /** Comparison analysis workspace only; tabs without an overlay stay side by side. */
+  analysisPresentation: AnalysisPresentation;
   zoomPanActive: boolean;
   groupMovementOpen: boolean;
   groupMovementMode: GroupMovementMode;
@@ -218,6 +228,7 @@ export type LensAction =
   | { type: "SET_PATENT_STATION"; zoomT: number; focusT: number }
   | { type: "SET_PANEL_EXPANDED"; panel: PanelField; expanded: boolean }
   | { type: "SET_ANALYSIS_TAB"; tab: AnalysisTabId }
+  | { type: "SET_ANALYSIS_PRESENTATION"; presentation: AnalysisPresentation }
   | { type: "SET_GROUP_MOVEMENT"; open: boolean; mode?: GroupMovementMode }
   | { type: "SET_IMAGE_SECTION"; section: ImageSurfaceSection }
   | { type: "SET_SELECTED_ELEMENT"; panelId: "main" | "a" | "b"; elementId: number | null }
@@ -297,6 +308,7 @@ export interface URLState {
   imageSection?: ImageSurfaceSection;
   analysisDrawerOpen?: boolean;
   analysisDrawerTab?: AnalysisTabId;
+  analysisPresentation?: AnalysisPresentation;
   groupMovementOpen?: boolean;
   groupMovementMode?: GroupMovementMode;
   /** Single-lens `pp` query value; absent leaves the stored preference in charge. */

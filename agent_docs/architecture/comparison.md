@@ -18,7 +18,7 @@ with cross-module contracts.
 | `SharedAnalysisDock.tsx` | Desktop-only analysis/ZOOM button dock under both panes while analysis is closed. Opening a tab opens the analysis workspace. |
 | `analysis/ComparisonAnalysisPanel.tsx` | The desktop analysis workspace: tab strip, close button, and one `useAnalysisSession` per lens above the tab body. |
 | `analysis/ComparisonTabFrame.tsx` | The workspace's single scroller: sticky lens A / lens B headers with live readouts over aligned two-column rows, under an optional settings band that does not scroll. |
-| `analysis/MtfComparison.tsx` | MTF for two lenses: one `useMtfTabModel` per lens, one control row, and the MTF tab's sections as aligned rows. |
+| `analysis/MtfComparison.tsx` | MTF for two lenses: one `useMtfTabModel` per lens, one control row, and the MTF tab's sections as aligned rows, or one overlay chart with a difference table. |
 | `analysis/comparisonTabs.ts` | Registry of tabs that render both lenses themselves. A tab without an entry falls back to its single-lens renderer once per lens. |
 | `analysis/comparisonAnalysisStore.ts` | Per-comparison store each pane publishes its `PaneAnalysisFeed` to; the workspace reads it with `useSyncExternalStore`. |
 | `useComparisonOrchestration.ts` | LensViewer integration hook: comparison mode, sticky sliders, enter/exit, and default-aperture effect. |
@@ -116,6 +116,17 @@ frame's settings band, offering only what both lenses support (the zoom sweep wh
 f-numbers both can reach). Its rows are lens state, chart, actions, details and assumptions. With Shared axes on
 (the default), both charts use the union of the two lenses' x ranges, and a crosshair on one chart reads the nearest
 sample on the other. Column markers use `compareSeries` with a round marker for A and a square one for B.
+
+The strip's Side by side / Overlay toggle sets `panels.analysisPresentation` (URL `cmp=ov`, written only while
+comparing with analysis open; not a stored preference). It is enabled for tabs whose registry entry sets `overlay`,
+and the choice is kept while another tab is open. In MTF's overlay, `mtf/mtfOverlay.ts` puts both lenses' curves on
+one axis and `mtf/MtfComparisonChart.tsx` draws them: colour and marker mean lens, solid and dashed mean sagittal and
+tangential, and each plot carries two series by line weight, with further series in further plots. Image height is in
+millimetres while the two reference heights agree within 1%, otherwise in percent of each lens's own.
+`mtf/MtfComparisonTable.tsx` lists both lenses' values with lens B minus lens A. A lens behind a guard or an
+unacknowledged data warning contributes no curve. Each lens's own chart stays mounted out of view so its warning and
+its SVG and PNG export keep working. Aperture and zoom sweeps, the f/N comparison and the diffraction limit are drawn
+side by side only.
 
 Mobile comparison keeps each pane's pill launcher and drawer. Remaining stages are in `COMPARISON_ANALYSIS_PLAN.md`.
 

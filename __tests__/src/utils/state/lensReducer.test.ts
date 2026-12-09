@@ -38,6 +38,7 @@ import lensReducer, {
   SET_PATENT_STATION,
   SET_PANEL_EXPANDED,
   SET_ANALYSIS_TAB,
+  SET_ANALYSIS_PRESENTATION,
   SET_GROUP_MOVEMENT,
   SET_SELECTED_ELEMENT,
   APPLY_URL_VIEW_STATE,
@@ -557,6 +558,19 @@ describe("lensReducer", () => {
     });
   });
 
+  describe("SET_ANALYSIS_PRESENTATION", () => {
+    it("starts side by side, switches to overlay and ignores an unknown presentation", () => {
+      expect(state.panels.analysisPresentation).toBe("side");
+      const overlay = lensReducer(state, { type: SET_ANALYSIS_PRESENTATION, presentation: "overlay" });
+      expect(overlay.panels.analysisPresentation).toBe("overlay");
+      expect(lensReducer(overlay, { type: SET_ANALYSIS_PRESENTATION, presentation: "stacked" as "side" })).toBe(
+        overlay,
+      );
+      const restored = lensReducer(overlay, { type: APPLY_URL_VIEW_STATE, state: { analysisPresentation: "side" } });
+      expect(restored.panels.analysisPresentation).toBe("side");
+    });
+  });
+
   describe("SET_GROUP_MOVEMENT", () => {
     it("opens directly to a movement mode", () => {
       const next = lensReducer(state, { type: SET_GROUP_MOVEMENT, open: true, mode: "zoom" });
@@ -828,6 +842,7 @@ describe("lensReducer — action constant exports", () => {
       SET_PATENT_STATION,
       SET_PANEL_EXPANDED,
       SET_ANALYSIS_TAB,
+      SET_ANALYSIS_PRESENTATION,
       SET_SELECTED_ELEMENT,
       APPLY_URL_VIEW_STATE,
       SET_OVERLAY,

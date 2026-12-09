@@ -10,7 +10,7 @@
  * hydration so an absent override always leaves stored preferences in charge.
  */
 
-import { isAnalysisTabId, type LensState, type URLState } from "../../types/state.js";
+import { isAnalysisTabId, type AnalysisPresentation, type LensState, type URLState } from "../../types/state.js";
 import { isGroupMovementMode } from "../../types/groupMovement.js";
 import { isImageSurfaceSection } from "../../types/imageSurfaceSection.js";
 import { MOVEMENT_SHIFT_ENVELOPE_MM, MOVEMENT_TILT_ENVELOPE_DEG } from "../../optics/perspective.js";
@@ -36,6 +36,7 @@ type LensViewQueryKey =
   | "imageSection"
   | "analysisDrawerOpen"
   | "analysisDrawerTab"
+  | "analysisPresentation"
   | "groupMovementOpen"
   | "groupMovementMode"
   | "patentPositions";
@@ -50,6 +51,9 @@ export type LensViewQueryState = Partial<
 export interface BuildLensViewQueryOptions extends LensViewQueryState {
   comparing?: boolean;
 }
+
+/** `cmp` values; side by side is the default and is never written. */
+const PRESENTATION_BY_PARAM: Record<string, AnalysisPresentation | undefined> = { ov: "overlay" };
 
 /**
  * Canonical list of v1 view-state fields shared by parsing, hydration, and
@@ -86,6 +90,7 @@ const DEFAULT_URL_STATE: Partial<URLState> = {
   imageSection: "long",
   analysisDrawerOpen: false,
   analysisDrawerTab: "aberrations",
+  analysisPresentation: "side",
   groupMovementOpen: false,
   groupMovementMode: "focus",
 };
@@ -165,6 +170,7 @@ export function parseLensViewQuery(search: string): LensViewQueryState {
   const analysisDrawerOpen = parseBooleanParam(params, "ad");
   const movementMode = params.get("mv");
   const tab = params.get("tab");
+  const presentation = version === "1" ? PRESENTATION_BY_PARAM[params.get("cmp") ?? ""] : undefined;
   const configurationKey = version === "1" ? parseCatalogKeyParam(params, "cfg") : undefined;
   const teleconverterKey = version === "1" ? parseCatalogKeyParam(params, "tc") : undefined;
   const teleconverterKeyA = version === "1" ? parseCatalogKeyParam(params, "a_tc") : undefined;
@@ -183,6 +189,7 @@ export function parseLensViewQuery(search: string): LensViewQueryState {
   if (teleconverterKeyA) state.teleconverterKeyA = teleconverterKeyA;
   if (teleconverterKeyB) state.teleconverterKeyB = teleconverterKeyB;
   if (isAnalysisTabId(tab)) state.analysisDrawerTab = tab;
+  if (presentation) state.analysisPresentation = presentation;
   if (isGroupMovementMode(movementMode)) {
     state.groupMovementOpen = true;
     state.groupMovementMode = movementMode;
@@ -217,6 +224,7 @@ export function buildLensViewQuery({
   imageSection,
   analysisDrawerOpen,
   analysisDrawerTab,
+  analysisPresentation,
   groupMovementOpen,
   groupMovementMode,
   patentPositions,
@@ -264,6 +272,8 @@ export function buildLensViewQuery({
   if (analysisDrawerOpen && analysisDrawerTab && analysisDrawerTab !== "aberrations") {
     params.set("tab", analysisDrawerTab);
   }
+  /* The presentation belongs to the comparison analysis workspace, so it is written only where that can be open. */
+  if (comparing && analysisDrawerOpen && analysisPresentation === "overlay") params.set("cmp", "ov");
   if (groupMovementOpen) params.set("mv", groupMovementMode ?? "focus");
   if (!comparing && patentPositions) params.set("pp", "1");
 
@@ -307,6 +317,7 @@ export function buildLensViewQueryFromState(state: LensState, zoom: number | nul
     imageSection: state.panels.imageSection,
     analysisDrawerOpen: state.panels.analysisDrawerOpen,
     analysisDrawerTab: state.panels.analysisDrawerTab,
+    analysisPresentation: state.panels.analysisPresentation,
     groupMovementOpen: state.panels.groupMovementOpen,
     groupMovementMode: state.panels.groupMovementMode,
     patentPositions: comparing ? undefined : state.panels.patentPositions,
@@ -333,6 +344,7 @@ export function lensViewQueryToUrlState(state: LensViewQueryState, includeViewDe
   if (state.analysisDrawerTab) urlState.analysisDrawerTab = state.analysisDrawerTab;
   if (state.groupMovementMode) urlState.groupMovementMode = state.groupMovementMode;
   if (state.imageSection) urlState.imageSection = state.imageSection;
+  if (state.analysisPresentation) urlState.analysisPresentation = state.analysisPresentation;
   /* No view default: a preference-backed flag must survive a URL that does not mention it. */
   if (state.patentPositions !== undefined) urlState.patentPositions = state.patentPositions;
   return urlState;

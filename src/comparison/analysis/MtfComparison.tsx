@@ -1,6 +1,8 @@
 /**
  * MtfComparison — the MTF tab for two lenses: one control row, then the same section of each lens in every row.
  *
+ * Overlay replaces the two charts with one that carries both lenses, and adds their differences.
+ *
  * Both models are created here, above any layout choice, so each lens keeps its worker and cache while the
  * presentation changes (`COMPARISON_ANALYSIS_PLAN.md`, Constraints).
  */
@@ -8,13 +10,16 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { AnalysisNotice } from "../../components/layout/lensDiagram/AnalysisDrawerContent.js";
 import { unionDomains } from "../../components/display/analysis/charts/chartMath.js";
-import { mtfChartDomain } from "../../components/display/analysis/MtfChart.js";
+import { mtfChartDomain } from "../../components/display/analysis/mtf/mtfChartSeries.js";
 import MtfControls from "../../components/display/analysis/mtf/MtfControls.js";
 import MtfDataWarning, {
   MtfWarningCover,
   mtfWarningShowsNotes,
 } from "../../components/display/analysis/mtf/MtfDataWarning.js";
+import MtfComparisonChart from "../../components/display/analysis/mtf/MtfComparisonChart.js";
+import MtfComparisonTable from "../../components/display/analysis/mtf/MtfComparisonTable.js";
 import { MTF_EXPORT_DISCLAIMER } from "../../components/display/analysis/mtf/mtfExportContext.js";
+import { buildMtfOverlay } from "../../components/display/analysis/mtf/mtfOverlay.js";
 import {
   MtfAssumptions,
   MtfDetails,
@@ -40,7 +45,7 @@ interface LinkedCrosshair {
   x: number;
 }
 
-export default function MtfComparison({ a, b, t }: ComparisonTabProps) {
+export default function MtfComparison({ a, b, t, presentation }: ComparisonTabProps) {
   const lensA = a.feed.L;
   const lensB = b.feed.L;
   const fNumberA = a.session.renderer.inputs.fNumber;
@@ -96,24 +101,81 @@ export default function MtfComparison({ a, b, t }: ComparisonTabProps) {
       )}
     </>
   );
+  const sideBySideChart = row("chart", ({ column, model, other }) => (
+    <MtfDataWarning
+      {...warningProps(model)}
+      t={t}
+      /* Keeps both charts on one line when only the other lens lists data notes. */
+      reserveNotes={mtfWarningShowsNotes(warningProps(other))}
+    >
+      <MtfModelChart
+        model={model}
+        t={t}
+        domain={domain}
+        crosshairX={crosshair && crosshair.side !== column.side ? crosshair.x : null}
+        onCrosshairChange={onCrosshair(column.side)}
+      />
+    </MtfDataWarning>
+  ));
+  /* Sweeps place each lens's stations on its own axis, so they are compared side by side whatever is chosen. */
+  const overlay = presentation === "overlay" && !modelA.isSweep;
+  const overlayModel = overlay
+    ? buildMtfOverlay(
+        lenses.flatMap(({ column, model }) =>
+          /* A lens behind a guard or an unacknowledged data warning contributes no curve. */
+          column.session.guard || !model.chartResult || model.warningBlocked
+            ? []
+            : [
+                {
+                  side: column.side,
+                  name: column.feed.L.source.name,
+                  result: model.chartResult,
+                  diagnostic: model.diagnostic,
+                  stale: model.displayStale,
+                },
+              ],
+        ),
+        modelA.view === "frequency" ? "frequency" : "field",
+        modelA.preferences.frequencies,
+        modelA.preferences.frequencyField,
+        t,
+      )
+    : null;
+  const sideOnly = [
+    ...(lenses.some(({ model }) => model.comparisonEnabled) ? [`the f/${modelA.comparisonFNumber} comparison`] : []),
+    ...(modelA.preferences.diffractionLimit && modelA.preferences.method === "diffraction"
+      ? ["the diffraction limit"]
+      : []),
+  ];
+  const overlayRows: ComparisonRow[] = overlayModel
+    ? [
+        /* Each lens's own chart stays mounted, out of view, so its warning and its SVG and PNG export keep working. */
+        row("chart", ({ model }) => (
+          <MtfDataWarning {...warningProps(model)} t={t}>
+            <div hidden>
+              <MtfModelChart model={model} t={t} />
+            </div>
+          </MtfDataWarning>
+        )),
+        {
+          id: "overlay",
+          full: overlayModel.curves.length ? (
+            <>
+              {sideOnly.length ? (
+                <p role="note" style={{ color: t.muted, margin: "0 0 4px" }}>
+                  {`Overlay draws each lens's main curves; ${sideOnly.join(" and ")} ${sideOnly.length > 1 ? "are" : "is"} drawn in Side by side.`}
+                </p>
+              ) : null}
+              <MtfComparisonChart model={overlayModel} t={t} />
+              <MtfComparisonTable model={overlayModel} t={t} />
+            </>
+          ) : null,
+        },
+      ]
+    : [];
   const rows: ComparisonRow[] = [
     { id: "state", a: state(lenses[0]), b: state(lenses[1]) },
-    row("chart", ({ column, model, other }) => (
-      <MtfDataWarning
-        {...warningProps(model)}
-        t={t}
-        /* Keeps both charts on one line when only the other lens lists data notes. */
-        reserveNotes={mtfWarningShowsNotes(warningProps(other))}
-      >
-        <MtfModelChart
-          model={model}
-          t={t}
-          domain={domain}
-          crosshairX={crosshair && crosshair.side !== column.side ? crosshair.x : null}
-          onCrosshairChange={onCrosshair(column.side)}
-        />
-      </MtfDataWarning>
-    )),
+    ...(overlayModel ? overlayRows : [sideBySideChart]),
     row("actions", ({ model }) => <MtfModelActions model={model} t={t} />),
     row("details", ({ model }) => (
       <MtfWarningCover {...warningProps(model)}>
@@ -122,7 +184,6 @@ export default function MtfComparison({ a, b, t }: ComparisonTabProps) {
     )),
     row("assumptions", ({ model }) => <MtfAssumptions model={model} t={t} />),
   ];
-
   return (
     <ComparisonTabFrame
       t={t}
@@ -144,10 +205,17 @@ export default function MtfComparison({ a, b, t }: ComparisonTabProps) {
             result={modelA.shown ?? modelB.shown}
             isZoom={shared.zoomSweepAvailable}
           />
-          <label style={{ display: "inline-flex", alignItems: "center", gap: 4, color: t.muted, cursor: "pointer" }}>
-            <input type="checkbox" checked={sharedAxes} onChange={(event) => setSharedAxes(event.target.checked)} />
-            <span>Shared axes</span>
-          </label>
+          {overlayModel ? null : (
+            <label style={{ display: "inline-flex", alignItems: "center", gap: 4, color: t.muted, cursor: "pointer" }}>
+              <input type="checkbox" checked={sharedAxes} onChange={(event) => setSharedAxes(event.target.checked)} />
+              <span>Shared axes</span>
+            </label>
+          )}
+          {presentation === "overlay" && !overlayModel ? (
+            <span role="note" style={{ color: t.muted }}>
+              Aperture and zoom sweeps are compared side by side.
+            </span>
+          ) : null}
         </div>
       }
       footer={<p style={{ color: t.muted, fontSize: 12, margin: 0 }}>{MTF_EXPORT_DISCLAIMER}</p>}

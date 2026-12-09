@@ -1,9 +1,9 @@
 # Comparison Analysis Plan
 
 Open work to turn comparison-mode analysis into one shared workspace: controls once, one scroll, lens A and lens B
-aligned on the same axes, and the shared sliders always in reach. The desktop workspace shell and the MTF tab's
-side-by-side layout are built (every other tab is on the two-column fallback) and described in
-`agent_docs/architecture/comparison.md`, Analysis Workspace. Stages
+aligned on the same axes, and the shared sliders always in reach. The desktop workspace shell, the Side by side /
+Overlay toggle and the MTF tab's two layouts are built (every other tab is on the two-column fallback) and described
+in `agent_docs/architecture/comparison.md`, Analysis Workspace. Stages
 follow the per-item template in `FEATURE_ADDITION_PLAN.md`; expand a stage into the full template in its PR before
 starting it, and delete its section here when it merges.
 
@@ -12,13 +12,13 @@ are placeholders for the theme tokens named below.
 
 ## Why
 
-The desktop workspace gives both lenses one scroller under pinned sliders, and MTF has one control row, aligned rows
-and a shared axis. What is left:
+The desktop workspace gives both lenses one scroller under pinned sliders, and MTF has one control row, aligned rows,
+a shared axis and an overlay chart. What is left:
 
 - Every tab but MTF is still its single-lens body rendered twice: any settings repeat in both columns, the tab is one
   row (its sections line up only when both lenses' sections happen to be the same height), and every chart scales to
   its own lens.
-- No chart carries both lenses.
+- Only MTF's image-height and frequency views can be overlaid.
 - Mobile comparison still mounts one drawer per pane, each capped at 42vh with its own tab strip.
 
 ## Decisions
@@ -77,8 +77,9 @@ dashes. The other lens keeps charting. Overlay is disabled until both lenses cha
 ![Overlay MTF](agent_docs/mockups/comparison-analysis/02-desktop-overlay-mtf.svg)
 
 Each row becomes one full-width chart carrying both lenses. The column headers collapse into a single legend line.
+Built for MTF's image-height and frequency views; the rules below are what later tabs follow.
 
-- Colour means lens, from a new `compareSeries` token pair defined in all four themes; every series also carries its
+- Colour means lens, from the `compareSeries` token pair; every series also carries its
   lens's marker shape so the pair survives greyscale and colour-blind viewing.
 - Solid and dashed stay sagittal and tangential. Frequency moves from colour to line weight plus an end label. Two
   frequencies share a chart; more become one small chart per frequency.
@@ -123,16 +124,6 @@ Each stage ships something usable on its own. Any change to the suspended pane o
 lenses (`agent_docs/architecture/testing.md`); every stage adds a changelog entry and updates the architecture docs
 it changes.
 
-### S3. Overlay and URL state
-
-- [ ] Effort: M
-
-Ships: the presentation toggle, `cmp=ov` in the URL (omitted at the default; written only while comparing with
-analysis open; `agent_docs/adding_url_state.md`), and the MTF overlay chart.
-
-- `analysisPresentation: "side" | "overlay"` in the panels slice; not persisted to localStorage.
-- New `mtf/MtfComparisonChart.tsx` on series builders moved out of `MtfChart.tsx`; new `charts/useChartCrosshair.ts`.
-
 ### S4. Summary scorecard
 
 - [ ] Effort: M
@@ -172,7 +163,5 @@ both columns; one copy belongs in the control row.
 
 - Keep the workspace open when lens A changes? Today `SET_LENS_A` closes the drawer and `SET_LENS_B` does not.
 - Is line weight plus end label enough to tell two MTF frequencies apart in overlay, or should overlay always use one
-  chart per frequency?
-- How common are half-guarded pairs (finite-only lens against an ordinary one, folded against refractive)? If they are
-  the usual case, overlay earns less than side by side and S3 can follow S4.
+  chart per frequency? Built as two per chart; judge it on real pairs.
 - Overlay export (one SVG with both lenses) is not planned; export stays per lens.

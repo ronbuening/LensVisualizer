@@ -21,10 +21,11 @@ import {
   SET_RAY_TOGGLE,
   SET_PANEL_EXPANDED,
   SET_ANALYSIS_TAB,
+  SET_ANALYSIS_PRESENTATION,
   SET_GROUP_MOVEMENT,
   SET_IMAGE_SECTION,
 } from "../../utils/state/lensReducer.js";
-import type { AnalysisTabId, OffAxisMode, RayDensity } from "../../types/state.js";
+import type { AnalysisPresentation, AnalysisTabId, OffAxisMode, RayDensity } from "../../types/state.js";
 import type { GroupMovementMode } from "../../types/groupMovement.js";
 import type { ImageSurfaceSection } from "../../types/optics.js";
 
@@ -70,6 +71,7 @@ export interface DispatchAdapters {
   onAberrationsExpandedChange: (v: boolean) => void;
   onAnalysisDrawerToggle: (v: boolean) => void;
   onAnalysisTabChange: (tab: AnalysisTabId) => void;
+  onAnalysisPresentationChange: (presentation: AnalysisPresentation) => void;
   onGroupMovementOpen: (mode: GroupMovementMode) => void;
   onGroupMovementClose: () => void;
   onGroupMovementModeChange: (mode: GroupMovementMode) => void;
@@ -144,6 +146,8 @@ export default function useDispatchAdapters(): DispatchAdapters {
       onAnalysisDrawerToggle: (v: boolean) =>
         dispatch({ type: SET_PANEL_EXPANDED, panel: "analysisDrawerOpen", expanded: v }),
       onAnalysisTabChange: (tab: AnalysisTabId) => dispatch({ type: SET_ANALYSIS_TAB, tab }),
+      onAnalysisPresentationChange: (presentation: AnalysisPresentation) =>
+        dispatch({ type: SET_ANALYSIS_PRESENTATION, presentation }),
       onGroupMovementOpen: (mode: GroupMovementMode) => dispatch({ type: SET_GROUP_MOVEMENT, open: true, mode }),
       onGroupMovementClose: () => dispatch({ type: SET_GROUP_MOVEMENT, open: false }),
       onGroupMovementModeChange: (mode: GroupMovementMode) => dispatch({ type: SET_GROUP_MOVEMENT, open: true, mode }),

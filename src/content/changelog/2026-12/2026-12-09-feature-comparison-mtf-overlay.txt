@@ -1,0 +1,1 @@
+Added an Overlay view to MTF in lens comparison: both lenses on one chart with their differences, shareable by link

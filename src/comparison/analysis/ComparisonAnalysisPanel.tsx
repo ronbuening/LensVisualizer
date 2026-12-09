@@ -13,13 +13,15 @@ import { analysisTabsForLens } from "../../components/layout/lensDiagram/analysi
 import useAnalysisSession, { type PaneAnalysisFeed } from "../../components/layout/lensDiagram/useAnalysisSession.js";
 import useDispatchAdapters from "../../components/hooks/useDispatchAdapters.js";
 import { usePanelCtx } from "../../utils/state/LensContext.js";
-import { headerStrip } from "../../utils/style/styles.js";
+import { headerStrip, toggleBtn, toggleGroup } from "../../utils/style/styles.js";
 import type { RuntimeLens } from "../../types/optics.js";
-import type { AnalysisTabId } from "../../types/state.js";
+import { ANALYSIS_PRESENTATIONS, type AnalysisPresentation, type AnalysisTabId } from "../../types/state.js";
 import type { Theme } from "../../types/theme.js";
 import { usePaneAnalysisFeed, type ComparisonAnalysisStore } from "./comparisonAnalysisStore.js";
 import { COMPARISON_TABS, type ComparisonTabProps } from "./comparisonTabs.js";
 import ComparisonTabFrame from "./ComparisonTabFrame.js";
+
+const PRESENTATION_LABELS: Record<AnalysisPresentation, string> = { side: "Side by side", overlay: "Overlay" };
 
 interface ComparisonAnalysisPanelProps {
   theme: Theme;
@@ -37,9 +39,17 @@ export default function ComparisonAnalysisPanel({
   store,
   sliderInteracting,
 }: ComparisonAnalysisPanelProps) {
-  const { analysisDrawerTab, aberrationsExpanded } = usePanelCtx();
-  const { onAnalysisTabChange, onAnalysisDrawerToggle, onZoomPanToggle, onAberrationsExpandedChange } =
-    useDispatchAdapters();
+  const { analysisDrawerTab, analysisPresentation, aberrationsExpanded } = usePanelCtx();
+  const {
+    onAnalysisTabChange,
+    onAnalysisPresentationChange,
+    onAnalysisDrawerToggle,
+    onZoomPanToggle,
+    onAberrationsExpandedChange,
+  } = useDispatchAdapters();
+  const overlayOffered = COMPARISON_TABS[analysisDrawerTab]?.overlay ?? false;
+  /* The choice is kept while a tab without an overlay is open, so returning to MTF restores it. */
+  const presentation: AnalysisPresentation = overlayOffered ? analysisPresentation : "side";
   const feedA = usePaneAnalysisFeed(store, "a");
   const feedB = usePaneAnalysisFeed(store, "b");
   const tabs = analysisTabsForLens(LA, LB);
@@ -85,6 +95,33 @@ export default function ComparisonAnalysisPanel({
           t={t}
           variant="strip"
         />
+        <div
+          role="group"
+          aria-label="Presentation"
+          title={overlayOffered ? undefined : "This tab compares side by side only."}
+          style={{ ...toggleGroup(t), flex: "0 0 auto", opacity: overlayOffered ? 1 : 0.5 }}
+        >
+          {ANALYSIS_PRESENTATIONS.map((option, index) => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={presentation === option}
+              disabled={!overlayOffered}
+              onClick={() => onAnalysisPresentationChange(option)}
+              style={{
+                ...toggleBtn(t, presentation === option, {
+                  hasRightBorder: index < ANALYSIS_PRESENTATIONS.length - 1,
+                  padding: "0 10px",
+                }),
+                height: 32,
+                whiteSpace: "nowrap",
+                cursor: overlayOffered ? "pointer" : "default",
+              }}
+            >
+              {PRESENTATION_LABELS[option]}
+            </button>
+          ))}
+        </div>
         <button
           type="button"
           aria-label="Close analysis"
@@ -111,6 +148,7 @@ export default function ComparisonAnalysisPanel({
           feedA={feedA}
           feedB={feedB}
           activeTab={analysisDrawerTab}
+          presentation={presentation}
           t={t}
           sliderInteracting={sliderInteracting}
           aberrationsExpanded={aberrationsExpanded}
@@ -129,6 +167,7 @@ function ComparisonAnalysisBody({
   feedA,
   feedB,
   activeTab,
+  presentation,
   t,
   sliderInteracting,
   aberrationsExpanded,
@@ -137,6 +176,7 @@ function ComparisonAnalysisBody({
   feedA: PaneAnalysisFeed;
   feedB: PaneAnalysisFeed;
   activeTab: AnalysisTabId;
+  presentation: AnalysisPresentation;
   t: Theme;
   sliderInteracting: boolean;
   aberrationsExpanded: boolean;
@@ -150,6 +190,7 @@ function ComparisonAnalysisBody({
       a={{ side: "a", feed: feedA, session: sessionA }}
       b={{ side: "b", feed: feedB, session: sessionB }}
       activeTab={activeTab}
+      presentation={presentation}
       t={t}
       aberrationsExpanded={aberrationsExpanded}
       onAberrationsExpandedChange={onAberrationsExpandedChange}
