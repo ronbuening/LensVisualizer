@@ -11,6 +11,7 @@ import type { AnalysisPresentation, AnalysisTabId } from "../../types/state.js";
 import type { Theme } from "../../types/theme.js";
 import type { ComparisonSide } from "./comparisonAnalysisStore.js";
 import MtfComparison from "./MtfComparison.js";
+import SummaryComparison from "./SummaryComparison.js";
 
 export interface ComparisonLensColumn {
   side: ComparisonSide;
@@ -36,5 +37,6 @@ export interface ComparisonTabDefinition {
 }
 
 export const COMPARISON_TABS: Partial<Record<AnalysisTabId, ComparisonTabDefinition>> = {
+  summary: { Body: SummaryComparison, overlay: false },
   mtf: { Body: MtfComparison, overlay: true },
 };

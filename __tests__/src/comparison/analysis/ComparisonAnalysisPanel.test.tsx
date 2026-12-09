@@ -243,4 +243,39 @@ describe("ComparisonAnalysisPanel", () => {
     expect(screen.queryByRole("checkbox", { name: "Shared axes" })).toBeNull();
     expect(screen.getAllByRole("button", { name: "Copy CSV" })).toHaveLength(2);
   });
+
+  it("shows the Summary tab as one scorecard and leaves a finite-only lens's heavier rows empty", () => {
+    const LA = buildSimplePositiveElementLens("workspace-a");
+    const LB = build(finiteFocusLensFile());
+    const { store } = renderPanel(LA, LB, { analysisDrawerTab: "summary" });
+    act(() => {
+      store.publish("a", feedFor(LA));
+      store.publish("b", feedFor(LB));
+    });
+
+    expect(screen.queryByTestId("tab-body")).toBeNull();
+    expect(
+      within(screen.getByRole("group", { name: "Presentation" })).getByRole<HTMLButtonElement>("button", {
+        name: "Overlay",
+      }).disabled,
+    ).toBe(true);
+    const scorecard = screen.getByRole("table", { name: "At the shared focus, zoom and aperture" });
+    expect(
+      within(scorecard)
+        .getAllByRole("columnheader")
+        .map((cell) => cell.textContent),
+    ).toEqual(["Metric", `A · ${LA.source.name}`, `B · ${LB.source.name}`, "Δ (B − A)"]);
+    const focal = within(scorecard).getByRole("row", { name: /^Focal length/ });
+    expect(within(focal).getAllByRole("cell")[0].textContent).toBe(`${LA.EFL.toFixed(1)} mm`);
+
+    // The heavier analyses are requested only once their rows are opened.
+    expect(screen.queryByRole("table", { name: /^Aberrations and illumination/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "More metrics" }));
+    const heavy = screen.getByRole("table", { name: /^Aberrations and illumination/ });
+    const distortion = within(heavy).getAllByRole("cell", { name: /./ }).slice(0, 3);
+    expect(distortion[0].textContent).toMatch(/%$/);
+    expect(distortion[1].textContent).toBe("—");
+    expect(distortion[1].getAttribute("title")).toBe(analysisSectionAvailability("distortion", null, LB).reason);
+    expect(distortion[2].textContent).toBe("—");
+  });
 });

@@ -19,6 +19,8 @@ with cross-module contracts.
 | `analysis/ComparisonAnalysisPanel.tsx` | The desktop analysis workspace: tab strip, close button, and one `useAnalysisSession` per lens above the tab body. |
 | `analysis/ComparisonTabFrame.tsx` | The workspace's single scroller: sticky lens A / lens B headers with live readouts over aligned two-column rows, under an optional settings band that does not scroll. |
 | `analysis/MtfComparison.tsx` | MTF for two lenses: one `useMtfTabModel` per lens, one control row, and the MTF tab's sections as aligned rows, or one overlay chart with a difference table. |
+| `analysis/SummaryComparison.tsx` | The Summary tab for two lenses: a scorecard built by the pure `analysis/scorecard.ts` and drawn by `analysis/ComparisonMetricsTable.tsx`. |
+| `analysis/useLensAnalysisJob.ts` | Reads one lens's analysis result from its session, for bodies that draw both lenses. |
 | `analysis/comparisonTabs.ts` | Registry of tabs that render both lenses themselves. A tab without an entry falls back to its single-lens renderer once per lens. |
 | `analysis/comparisonAnalysisStore.ts` | Per-comparison store each pane publishes its `PaneAnalysisFeed` to; the workspace reads it with `useSyncExternalStore`. |
 | `useComparisonOrchestration.ts` | LensViewer integration hook: comparison mode, sticky sliders, enter/exit, and default-aperture effect. |
@@ -116,6 +118,13 @@ frame's settings band, offering only what both lenses support (the zoom sweep wh
 f-numbers both can reach). Its rows are lens state, chart, actions, details and assumptions. With Shared axes on
 (the default), both charts use the union of the two lenses' x ranges, and a crosshair on one chart reads the nearest
 sample on the other. Column markers use `compareSeries` with a round marker for A and a square one for B.
+
+A body that draws both lenses reads each lens's results with `useLensAnalysisJob`, which passes that lens's job
+source to `useAnalysisJob` explicitly; `AnalysisJobContext` can name only one lens. Summary is a scorecard: metric,
+lens A, lens B and lens B minus lens A, with differences below a per-unit threshold muted. Its first table comes from
+each lens's `computeOpticalSummary`. Edge distortion, edge relative illumination, spherical aberration, coma span and
+pupil shift are requested only once More metrics is opened, and stay empty, with the reason as a tooltip, for a
+folded or finite-only lens or while shift or tilt is applied.
 
 The strip's Side by side / Overlay toggle sets `panels.analysisPresentation` (URL `cmp=ov`, written only while
 comparing with analysis open; not a stored preference). It is enabled for tabs whose registry entry sets `overlay`,

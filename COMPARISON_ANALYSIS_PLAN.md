@@ -2,8 +2,8 @@
 
 Open work to turn comparison-mode analysis into one shared workspace: controls once, one scroll, lens A and lens B
 aligned on the same axes, and the shared sliders always in reach. The desktop workspace shell, the Side by side /
-Overlay toggle and the MTF tab's two layouts are built (every other tab is on the two-column fallback) and described
-in `agent_docs/architecture/comparison.md`, Analysis Workspace. Stages
+Overlay toggle, the MTF tab's two layouts and the Summary scorecard are built (every other tab is on the two-column
+fallback) and described in `agent_docs/architecture/comparison.md`, Analysis Workspace. Stages
 follow the per-item template in `FEATURE_ADDITION_PLAN.md`; expand a stage into the full template in its PR before
 starting it, and delete its section here when it merges.
 
@@ -15,7 +15,7 @@ are placeholders for the theme tokens named below.
 The desktop workspace gives both lenses one scroller under pinned sliders, and MTF has one control row, aligned rows,
 a shared axis and an overlay chart. What is left:
 
-- Every tab but MTF is still its single-lens body rendered twice: any settings repeat in both columns, the tab is one
+- Every tab but MTF and Summary is still its single-lens body rendered twice: any settings repeat in both columns, the tab is one
   row (its sections line up only when both lenses' sections happen to be the same height), and every chart scales to
   its own lens.
 - Only MTF's image-height and frequency views can be overlaid.
@@ -96,11 +96,10 @@ Built for MTF's image-height and frequency views; the rules below are what later
 
 ![Summary scorecard](agent_docs/mockups/comparison-analysis/03-summary-scorecard.svg)
 
-In comparison mode the Summary tab is a scorecard at the shared slider state: metric, lens A, lens B, Δ (B − A).
-First rows: effective focal length, effective f-number, total track, back focal distance, half-field angle, focus
-breathing, telephoto ratio. Heavier rows (edge distortion, edge relative illumination, spherical aberration, coma
-span, pupil shift) sit behind a collapsed More metrics row and compute on expand. A guarded lens shows a dash with the
-reason in a tooltip. No presentation toggle on this tab.
+Built. In comparison mode the Summary tab is a scorecard at the shared slider state: metric, lens A, lens B,
+Δ (B − A). Heavier rows (edge distortion, edge relative illumination, spherical aberration, coma span, pupil shift)
+sit behind More metrics and compute on expand. A guarded lens shows a dash with the reason in a tooltip. No
+presentation toggle on this tab.
 
 ### Mobile (below 900px)
 
@@ -123,16 +122,6 @@ Each stage ships something usable on its own. Any change to the suspended pane o
 `npm run benchmark:slider-drag` against the `SLIDER_RESPONSIVENESS_PLAN.md` targets. Tests go into the existing comparison and analysis suites on synthetic
 lenses (`agent_docs/architecture/testing.md`); every stage adds a changelog entry and updates the architecture docs
 it changes.
-
-### S4. Summary scorecard
-
-- [ ] Effort: M
-
-Ships F4 as the comparison Summary tab: pure `scorecard.ts` (rows, Δ = B − A, per-metric thresholds),
-`ComparisonMetricsTable.tsx`, `SummaryComparison.tsx`, fed by `computeOpticalSummary` once per lens through the
-existing analysis job. Moves F4 to "Already Shipped" in `FEATURE_ADDITION_PLAN.md`.
-
-- `useAnalysisJob.ts`: optional explicit job source, so one component can read both lenses' worker results.
 
 ### S5. Mobile sheet
 

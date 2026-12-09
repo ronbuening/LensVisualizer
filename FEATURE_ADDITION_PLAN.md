@@ -6,7 +6,7 @@ marked (AO#n) came from the analysis-options roadmap; M1–M5 came from the mirr
 Efficiency and performance work lives in `EFFICIENCY_IMPROVEMENT_PLAN.md`.
 
 Every feature here is implementable from data and engine capability already in the repo unless it
-sits in the final "Blocked on new data" section. F4, F5 and F13 carry full specs;
+sits in the final "Blocked on new data" section. F5 and F13 carry full specs;
 other open items are rows in the Open Items Register. Signatures and file references were
 re-verified against the working tree on 2026-09-09; re-locate by symbol name if a line has drifted,
 and stop if reality contradicts the description (the feature may have shipped — check the Shipped
@@ -44,8 +44,8 @@ Effort scale (inherited from the analysis roadmap): **S** 0.5–1 day · **M** 2
 Items in this plan (and in `TRACE_MODEL_IMPROVEMENT_PLAN.md`) should carry the sections below so a
 weaker model or junior engineer can execute them without further research.
 `EFFICIENCY_IMPROVEMENT_PLAN.md` already mostly follows this shape. New items MUST include every
-section; existing items are upgraded opportunistically — F4 and F5 below are fully templated
-examples.
+section; existing items are upgraded opportunistically — F5 below is a fully templated
+example.
 
 - **Files to touch** — every file, each marked **new** or **modified**.
 - **Reference to mimic** — an existing file + symbol doing the closest thing; read it before
@@ -108,6 +108,9 @@ Verified in code on 2026-07-06 (pins re-checked 2026-09-09):
   source-published stations with the aperture held wide open (`panels.patentPositions`, URL `pp`, stored
   preference). Stations come from `LensData.publishedStations` via `src/optics/publishedStations.ts`. Open
   follow-up: stepping in comparison mode.
+- **Compare-mode optical scorecard** — the Summary tab in comparison mode: metric, lens A, lens B and B − A at the
+  shared slider state, with the heavier rows computed when More metrics is opened
+  (`src/comparison/analysis/scorecard.ts`, `SummaryComparison.tsx`). (F4, AO#2.)
 - **F8** (field-selectable coma fans) is the shipped row above; **F25** (patent relationship map,
   `/relationships`) shipped 2026-07-22 — outcome record
   `agent_docs/records/relationship-map-2026-07-22.md`; its original spec lives in git history as
@@ -116,73 +119,6 @@ Verified in code on 2026-07-06 (pins re-checked 2026-09-09):
 ---
 
 ## Fully Specified Items
-
-### F4. Compare-mode optical scorecard (AO#2 — top roadmap priority)
-
-- [ ] Effort: M · Tier 2
-
-What: the Summary tab in comparison mode becomes a metrics table — metric | lens A | lens B | delta — computed at the
-shared slider state. First version: cheap rows only (EFL, effective f-number, total track, BFD,
-half-field angle, focus-breathing %, telephoto ratio (total track ÷ |current EFL|)). Heavier rows
-(edge distortion, edge relative illumination, SA, coma span, EP/XP shift) go behind a collapsed
-"More metrics" row computed lazily on expand.
-
-Host: stage S4 of `COMPARISON_ANALYSIS_PLAN.md`. The scorecard renders inside the shared comparison
-analysis workspace (`agent_docs/architecture/comparison.md`, Analysis Workspace); the UI is specified
-in that plan (Summary tab, with a mockup). It is no longer a block below the dual diagrams.
-
-Files to touch:
-
-- **New:** `scorecard.ts` (pure row builder), `ComparisonMetricsTable.tsx` and `SummaryComparison.tsx`
-  in `src/comparison/analysis/`, registered as the `summary` entry of that folder's comparison tab
-  registry; a row-builder test and a table smoke test under `__tests__/src/comparison/analysis/`.
-- **Modified:** none outside the registry — the workspace already supplies both lenses' analysis
-  sessions.
-
-Reference to mimic: `computeOpticalSummary(request: AnalysisRequest)`
-(`src/optics/analysis/summary/summary.ts`) provides the cheap metrics for each side; read it once per
-lens through the workspace's analysis job for that lens, never by building a second request in the UI.
-
-Data-type contract: each lens's `AnalysisRequest` comes from the workspace's per-lens analysis
-session, which is fed by that pane's `useLensComputation`; there is no per-side slider state, so the
-scorecard recomputes exactly when the shared slice or a lens key changes. One filled example row:
-
-```ts
-{ id: "totalTrack", label: "TOTAL TRACK", a: 92.4, b: 118.7, delta: 26.3, format: "mm" }
-// a/b/delta in the metric's native unit; delta = b − a (signed, B relative to A) —
-// document the sign convention in the module header comment.
-```
-
-Steps:
-
-1. `scorecard.ts`: `buildScorecardRows(summaryA, summaryB)` returns
-   `Array<{ id, label, a, b, delta, format }>`. All optics math stays in `src/optics/analysis/`
-   helpers; a guarded or missing side yields `null` for its value and for the delta.
-2. `ComparisonMetricsTable.tsx`: theme-token table; delta column signed, muted color when |delta| is
-   below a per-metric significance threshold (named constants in `scorecard.ts`, e.g. 0.1 mm for
-   lengths, 0.01 for f-number).
-3. `SummaryComparison.tsx`: the tab body — one full-width row holding the table, no presentation
-   toggle.
-4. "More metrics": a `useState` expand flag; the expensive rows compute only once expanded (guard
-   folded systems the same way the source tabs do — show "—" with a tooltip).
-5. Tests: row builder on two synthetic summaries asserting values and delta signs; table smoke
-   test; a guarded side renders dashes, not numbers.
-
-Gotchas: `agent_docs/gotchas.md` — the analysis drawer state is not persisted and closes on
-`SET_LENS_A` and `ENTER_COMPARE`, so the scorecard is not visible on entering comparison mode until
-a tab is opened; the open question on lens switching in `COMPARISON_ANALYSIS_PLAN.md` decides whether
-that changes. Also the folded-guard rule in CLAUDE.md Core Working Rules — heavy rows show "—" for
-any side with `L.isFoldedOptics` (`src/optics/types.ts`, `RuntimeLens`).
-
-Verification: gate (`npm run typecheck && npm run format:check && npm run lint && npm run test`);
-the row-builder test asserts every delta equals `b − a` to the precision the summary tab displays
-(2 decimals); dragging a shared slider in `npm run dev` updates cheap rows when the slider stops
-while collapsed heavy rows compute nothing. Changelog entry added.
-
-Out of scope: per-frame recompute of heavy rows; URL state for the expand flag; a scorecard on the
-single-lens page.
-
-Rollback: revert the branch — no schema, generated-file, or URL-state changes are involved.
 
 ### F5. Prescription & power ledger analysis tab (AO#8)
 
