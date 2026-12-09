@@ -70,6 +70,7 @@ interface ViewportControlsProps extends Pick<
   | "onZoomReset"
 > {
   showPillControls: boolean;
+  showZoomButton: boolean;
   selectedAsphericElementId: number | null;
 }
 
@@ -168,6 +169,8 @@ export default function DiagramViewport({
   const drawerId = useId();
   const closeDrawer = useCallback(() => onAnalysisDrawerToggle(false), [onAnalysisDrawerToggle]);
   const showPillControls = analysisControls === "pill";
+  /* Comparison analysis is shared between the panes, so a pane mounts no launcher or drawer of its own. */
+  const sharedAnalysis = analysisControls === "shared" || analysisControls === "sheet";
   const selectedAsphericElementId = useMemo(() => {
     if (isWide || sel == null || !onOpenAsphericCompare) return null;
     return elementHasAsphericSurface(L, sel) ? sel : null;
@@ -343,6 +346,7 @@ export default function DiagramViewport({
       <ViewportControls
         t={t}
         showPillControls={showPillControls}
+        showZoomButton={showPillControls || analysisControls === "sheet"}
         zoomPanActive={zoomPanActive}
         analysisDrawerOpen={analysisDrawerOpen}
         selectedAsphericElementId={selectedAsphericElementId}
@@ -354,7 +358,7 @@ export default function DiagramViewport({
       />
 
       {/* Analysis drawer — hidden in zoom/pan mode. Desktop comparison shows the shared workspace instead. */}
-      {analysisControls !== "shared" ? (
+      {!sharedAnalysis ? (
         <AnalysisDrawer
           open={!zoomPanActive && analysisDrawerOpen}
           onClose={closeDrawer}
@@ -403,6 +407,7 @@ export default function DiagramViewport({
 const ViewportControls = memo(function ViewportControls({
   t,
   showPillControls,
+  showZoomButton,
   zoomPanActive,
   analysisDrawerOpen,
   selectedAsphericElementId,
@@ -473,7 +478,7 @@ const ViewportControls = memo(function ViewportControls({
       ) : null}
 
       {/* Zoom/pan toggle button (mobile) — bottom-right, hidden when zoom mode active */}
-      {showPillControls && !zoomPanActive ? (
+      {showZoomButton && !zoomPanActive ? (
         <button
           aria-label="Enter zoom and pan mode"
           onClick={() => onZoomPanToggle(true)}

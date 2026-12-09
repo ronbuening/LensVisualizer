@@ -2,6 +2,7 @@
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { ReactNode } from "react";
 import ComparisonContent, { ComparisonSliderContext } from "../../../src/comparison/ComparisonContent.js";
 import {
   computeAperturePair,
@@ -51,6 +52,11 @@ vi.mock("../../../src/comparison/SharedAnalysisDock.js", () => ({
 
 vi.mock("../../../src/comparison/analysis/ComparisonAnalysisPanel.js", () => ({
   default: () => <div data-testid="analysis-workspace" />,
+}));
+
+vi.mock("../../../src/comparison/analysis/ComparisonAnalysisSheet.js", () => ({
+  COMPARISON_SHEET_HEIGHT: "62vh",
+  default: ({ sliders }: { sliders: ReactNode }) => <div data-testid="analysis-sheet">{sliders}</div>,
 }));
 
 const panelState = (overrides: Partial<PanelsSlice> = {}): PanelsSlice => ({
@@ -141,10 +147,28 @@ describe("ComparisonContent", () => {
     expect(screen.queryByTestId("analysis-workspace")).toBeNull();
     expect(screen.getByTestId("comparison-layout").parentElement?.style.display).toBe("flex");
 
-    /* Mobile comparison keeps each pane's own pill launcher and drawer. */
-    rerender(content(false, { analysisDrawerOpen: true }));
+    /* On a narrow screen one launcher opens one sheet; the diagrams stay and the sliders move into the sheet. */
+    rerender(content(false));
     expect(screen.queryByTestId("shared-analysis-dock")).toBeNull();
+    expect(screen.queryByTestId("analysis-sheet")).toBeNull();
+    dispatch.mockClear();
+    fireEvent.click(screen.getByRole("button", { name: /ABERRATIONS & DISTORTIONS: BOTH LENSES/ }));
+    expect(dispatch).toHaveBeenCalledWith({ type: "SET_PANEL_EXPANDED", panel: "analysisDrawerOpen", expanded: true });
+
+    rerender(content(false, { analysisDrawerOpen: true }));
+    const sheet = screen.getByTestId("analysis-sheet");
     expect(screen.queryByTestId("analysis-workspace")).toBeNull();
+    expect(screen.queryByRole("button", { name: /BOTH LENSES/ })).toBeNull();
+    expect(screen.getAllByTestId("shared-sliders")).toHaveLength(1);
+    expect(sheet.contains(screen.getByTestId("shared-sliders"))).toBe(true);
+    expect(screen.getByTestId("comparison-layout").parentElement?.style.display).not.toBe("none");
+    expect(sheet.parentElement?.parentElement?.style.paddingBottom).toBe("62vh");
+
+    /* Zoom mode needs the whole diagram: the sheet steps aside and the sliders return to the page. */
+    rerender(content(false, { analysisDrawerOpen: true, zoomPanActive: true }));
+    expect(screen.queryByTestId("analysis-sheet")).toBeNull();
+    expect(screen.queryByRole("button", { name: /BOTH LENSES/ })).toBeNull();
+    expect(screen.getByTestId("shared-sliders")).toBeTruthy();
   });
 
   it("renders an error display and suppresses sliders for failed comparison builds", () => {

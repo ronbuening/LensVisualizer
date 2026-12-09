@@ -163,7 +163,7 @@ export default function ComparisonAnalysisPanel({
 }
 
 /** Both sessions live here, above any per-tab presentation, so switching presentation never restarts a lens. */
-function ComparisonAnalysisBody({
+export function ComparisonAnalysisBody({
   feedA,
   feedB,
   activeTab,

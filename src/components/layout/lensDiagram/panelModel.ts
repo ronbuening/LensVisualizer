@@ -22,8 +22,9 @@ import type { RaySegment } from "../../hooks/useOnAxisRays.js";
  * - "pill": mobile launcher pill + ZOOM button on the diagram; drawer has its own tab strip.
  * - "dock": desktop two-row AnalysisDock under the diagram (single-lens view).
  * - "shared": desktop comparison view; one SharedAnalysisDock under both panes opens the shared analysis workspace.
+ * - "sheet": mobile comparison view; the pane keeps its ZOOM button, and one launcher opens the shared bottom sheet.
  */
-export type AnalysisControlsMode = "pill" | "dock" | "shared";
+export type AnalysisControlsMode = "pill" | "dock" | "shared" | "sheet";
 
 /**
  * Whether the desktop comparison analysis workspace replaces the diagrams. Zoom mode and the overlays a pane draws

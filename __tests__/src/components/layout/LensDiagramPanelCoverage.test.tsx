@@ -235,8 +235,9 @@ function renderPanel(
     sharedAnalysisControls?: boolean;
     onAnalysisFeed?: (feed: unknown) => void;
   } = {},
+  isWide = true,
 ) {
-  const value: LensCtxValue = { state, theme: themes.dark, isWide: true, updateURLWithSliders: vi.fn() };
+  const value: LensCtxValue = { state, theme: themes.dark, isWide, updateURLWithSliders: vi.fn() };
   const panel = (externalSliderInteracting?: boolean) => (
     <LensStateContext.Provider value={value}>
       <LensDispatchContext.Provider value={dispatch}>
@@ -409,6 +410,24 @@ describe("LensDiagramPanel orchestration", () => {
     expect(mocks.loadedState).toHaveBeenCalled();
     expect(screen.queryByTestId("analysis-content")).toBeNull();
     expect(mocks.lensComputation.mock.calls.at(-1)?.[0]).toMatchObject({ skipDiagramGeometry: false });
+    expect(onAnalysisFeed.mock.calls.at(-1)?.[0]).toBeNull();
+  });
+
+  it("keeps drawing on a narrow screen while it publishes for the shared sheet, with no drawer of its own", () => {
+    const panels = { ...makeState().panels, analysisDrawerOpen: true };
+    const onAnalysisFeed = vi.fn();
+    const shared = { sharedAnalysisControls: true, onAnalysisFeed };
+    const { unmount } = renderPanel(makeState({ panels }), undefined, shared, false);
+
+    expect(mocks.loadedState.mock.calls.at(-1)?.[0].displayFlags.analysisControls).toBe("sheet");
+    expect(screen.queryByTestId("analysis-content")).toBeNull();
+    expect(mocks.lensComputation.mock.calls.at(-1)?.[0]).toMatchObject({ skipDiagramGeometry: false });
+    expect(onAnalysisFeed.mock.calls.at(-1)?.[0]).toMatchObject({ systemKey: "lens-a", focusT: 0 });
+    unmount();
+
+    // Closed, or in zoom mode, there is no sheet to feed.
+    onAnalysisFeed.mockClear();
+    renderPanel(makeState({ panels: { ...panels, zoomPanActive: true } }), undefined, shared, false);
     expect(onAnalysisFeed.mock.calls.at(-1)?.[0]).toBeNull();
   });
 

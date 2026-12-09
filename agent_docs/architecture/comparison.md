@@ -17,7 +17,8 @@ with cross-module contracts.
 | `SharedSlidersBar.tsx` | Shared focus/aperture/zoom and perspective-movement controls for comparison mode, including independent shift/tilt reset actions. |
 | `SharedAnalysisDock.tsx` | Desktop-only analysis/ZOOM button dock under both panes while analysis is closed. Opening a tab opens the analysis workspace. |
 | `analysis/ComparisonAnalysisPanel.tsx` | The desktop analysis workspace: tab strip, close button, and one `useAnalysisSession` per lens above the tab body. |
-| `analysis/ComparisonTabFrame.tsx` | The workspace's single scroller: sticky lens A / lens B headers with live readouts over aligned two-column rows, under an optional settings band that does not scroll. |
+| `analysis/ComparisonTabFrame.tsx` | The workspace's single scroller: sticky lens A / lens B headers with live readouts over aligned two-column rows, under an optional settings band that does not scroll. On a narrow screen it shows one lens, or lens A's cells above lens B's. |
+| `analysis/ComparisonAnalysisSheet.tsx` | Comparison analysis on a narrow screen: one bottom sheet with a scrolling tab strip, an A / B / Both choice and the shared sliders in a folding footer. |
 | `analysis/MtfComparison.tsx` | MTF for two lenses: one `useMtfTabModel` per lens, one control row, and the MTF tab's sections as aligned rows, or one overlay chart with a difference table. |
 | `analysis/SummaryComparison.tsx` | The Summary tab for two lenses: a scorecard built by the pure `analysis/scorecard.ts` and drawn by `analysis/ComparisonMetricsTable.tsx`. |
 | `analysis/useLensAnalysisJob.ts` | Reads one lens's analysis result from its session, for bodies that draw both lenses. |
@@ -137,7 +138,16 @@ unacknowledged data warning contributes no curve. Each lens's own chart stays mo
 its SVG and PNG export keep working. Aperture and zoom sweeps, the f/N comparison and the diffraction limit are drawn
 side by side only.
 
-Mobile comparison keeps each pane's pill launcher and drawer. Remaining stages are in `COMPARISON_ANALYSIS_PLAN.md`.
+Below 900px the diagrams stay stacked and live, and one launcher under them opens `ComparisonAnalysisSheet` over
+the bottom 62% of the viewport; the page gains the same bottom padding so both diagrams can scroll clear of it. A
+pane then runs in `sheet` mode: it keeps its ZOOM button, mounts no pill or drawer, and publishes its feed while it
+goes on drawing. The sheet's A / B / Both choice sets `ComparisonFrameLayoutContext`: A and B show one lens's cells
+under its header, and Both asks the tab for its overlay, or stacks lens A's cells above lens B's where it has none.
+A tab's settings fold into a Settings disclosure inside the scroller. The shared sliders move into the sheet's
+footer, folded to a one-line readout until opened. The A / B / Both choice and the footer are local state. Zoom mode
+hides the sheet and returns the sliders to the page until it ends.
+
+Remaining stages are in `COMPARISON_ANALYSIS_PLAN.md`.
 
 ## Header Details And Vertical Space
 

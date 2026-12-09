@@ -1,6 +1,7 @@
 /** A metric | lens A | lens B | difference table for the comparison workspace. */
-import type { CSSProperties } from "react";
+import { useContext, type CSSProperties } from "react";
 import type { Theme } from "../../types/theme.js";
+import { ComparisonFrameLayoutContext } from "./ComparisonTabFrame.js";
 import {
   formatScorecardDelta,
   formatScorecardValue,
@@ -18,8 +19,10 @@ interface ComparisonMetricsTableProps {
 }
 
 export default function ComparisonMetricsTable({ rows, lensA, lensB, caption, t }: ComparisonMetricsTableProps) {
+  /* A narrow sheet has no room for the lens names in the column heads; they move to a line above the table. */
+  const narrow = useContext(ComparisonFrameLayoutContext) !== "columns";
   const cell: CSSProperties = {
-    padding: "5px 12px",
+    padding: narrow ? "5px 6px" : "5px 12px",
     textAlign: "right",
     fontWeight: "normal",
     fontVariantNumeric: "tabular-nums",
@@ -54,7 +57,7 @@ export default function ComparisonMetricsTable({ rows, lensA, lensB, caption, t 
 
   return (
     <div style={{ overflowX: "auto" }}>
-      <table style={{ borderCollapse: "collapse", fontSize: 12, minWidth: "min(100%, 520px)" }}>
+      <table style={{ borderCollapse: "collapse", fontSize: 12, minWidth: narrow ? "100%" : "min(100%, 520px)" }}>
         <caption
           style={{
             captionSide: "top",
@@ -65,7 +68,12 @@ export default function ComparisonMetricsTable({ rows, lensA, lensB, caption, t 
             padding: "0 0 6px",
           }}
         >
-          {caption}
+          <span>{caption}</span>
+          {narrow ? (
+            <span style={{ display: "block", color: t.muted, fontWeight: "normal", marginTop: 2 }}>
+              {`A · ${lensA} — B · ${lensB}`}
+            </span>
+          ) : null}
         </caption>
         <thead>
           <tr>
@@ -74,11 +82,11 @@ export default function ComparisonMetricsTable({ rows, lensA, lensB, caption, t 
             </th>
             <th scope="col" style={head}>
               {marker("a")}
-              <span>{`A · ${lensA}`}</span>
+              <span>{narrow ? "A" : `A · ${lensA}`}</span>
             </th>
             <th scope="col" style={head}>
               {marker("b")}
-              <span>{`B · ${lensB}`}</span>
+              <span>{narrow ? "B" : `B · ${lensB}`}</span>
             </th>
             <th scope="col" style={head}>
               Δ (B − A)

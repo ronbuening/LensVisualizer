@@ -35,6 +35,8 @@ interface AnalysisDockProps {
    * of tabs without ZOOM, for the comparison analysis workspace where no diagram is on screen.
    */
   variant: "inline" | "shared" | "strip";
+  /** Narrowest a strip tab may get; the strip then overflows its (scrolling) parent instead of squeezing its labels. */
+  minTabWidth?: number;
 }
 
 const AnalysisDock = memo(function AnalysisDock({
@@ -47,6 +49,7 @@ const AnalysisDock = memo(function AnalysisDock({
   t,
   drawerId,
   variant,
+  minTabWidth = 0,
 }: AnalysisDockProps) {
   const handleTabClick = (tabId: AnalysisTabId) => {
     if (drawerOpen && tabId === activeTab) {
@@ -67,7 +70,7 @@ const AnalysisDock = memo(function AnalysisDock({
   const columns = strip ? tabs.length : Math.ceil(tabs.length / 2) + 1;
   const containerStyle: CSSProperties = {
     display: "grid",
-    gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+    gridTemplateColumns: `repeat(${columns}, minmax(${strip ? minTabWidth : 0}px, 1fr))`,
     gridTemplateRows: strip ? "34px" : "repeat(2, 34px)",
     gap: 6,
     flex: strip ? "1 1 auto" : "0 0 auto",

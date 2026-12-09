@@ -215,7 +215,9 @@ function DiagramPanelContent({
   const shiftMm = shiftMmProp ?? sliders.shiftMm;
   const tiltDeg = tiltDegProp ?? sliders.tiltDeg;
   /* The shared workspace covers both diagrams: this panel keeps its lens state and worker but draws nothing. */
-  const suspended = sharedAnalysisControls && analysisWorkspaceOpen(panels);
+  const suspended = isWide && sharedAnalysisControls && analysisWorkspaceOpen(panels);
+  /* On a narrow screen the diagram stays drawn and the shared sheet opens over the page, so the pane still publishes. */
+  const publishing = suspended || (!isWide && sharedAnalysisControls && analysisDrawerOpen && !zoomPanActive);
 
   /* ── Extracted hooks ── */
   const adapters = useDispatchAdapters();
@@ -324,7 +326,7 @@ function DiagramPanelContent({
 
   const analysisFeed = useMemo<PaneAnalysisFeed | null>(
     () =>
-      suspended && L
+      publishing && L
         ? {
             systemKey,
             workerClient: analysisClient,
@@ -341,7 +343,7 @@ function DiagramPanelContent({
           }
         : null,
     [
-      suspended,
+      publishing,
       systemKey,
       analysisClient,
       L,
@@ -591,7 +593,7 @@ function DiagramPanelContent({
             dark,
             isWide,
             compact,
-            analysisControls: !isWide ? "pill" : sharedAnalysisControls ? "shared" : "dock",
+            analysisControls: sharedAnalysisControls ? (isWide ? "shared" : "sheet") : isWide ? "dock" : "pill",
             showControls,
             showSliders,
             headerHeight,

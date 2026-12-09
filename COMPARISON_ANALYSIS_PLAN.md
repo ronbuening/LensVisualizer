@@ -2,8 +2,8 @@
 
 Open work to turn comparison-mode analysis into one shared workspace: controls once, one scroll, lens A and lens B
 aligned on the same axes, and the shared sliders always in reach. The desktop workspace shell, the Side by side /
-Overlay toggle, the MTF tab's two layouts and the Summary scorecard are built (every other tab is on the two-column
-fallback) and described in `agent_docs/architecture/comparison.md`, Analysis Workspace. Stages
+Overlay toggle, the MTF tab's two layouts, the Summary scorecard and the mobile sheet are built (every other tab is
+on the two-column fallback) and described in `agent_docs/architecture/comparison.md`, Analysis Workspace. Stages
 follow the per-item template in `FEATURE_ADDITION_PLAN.md`; expand a stage into the full template in its PR before
 starting it, and delete its section here when it merges.
 
@@ -19,7 +19,6 @@ a shared axis and an overlay chart. What is left:
   row (its sections line up only when both lenses' sections happen to be the same height), and every chart scales to
   its own lens.
 - Only MTF's image-height and frequency views can be overlaid.
-- Mobile comparison still mounts one drawer per pane, each capped at 42vh with its own tab strip.
 
 ## Decisions
 
@@ -105,7 +104,7 @@ presentation toggle on this tab.
 
 ![Mobile sheet](agent_docs/mockups/comparison-analysis/05-mobile-sheet.svg)
 
-The diagrams stay stacked and live. One bottom sheet replaces the two 42vh drawers and their two tab strips:
+Built. The diagrams stay stacked and live. One bottom sheet replaces the two 42vh drawers and their two tab strips:
 
 - tab strip, scrolling horizontally;
 - an `A | B | Both` segmented control: A and B show one lens's column full width, Both is the overlay where the tab
@@ -122,13 +121,6 @@ Each stage ships something usable on its own. Any change to the suspended pane o
 `npm run benchmark:slider-drag` against the `SLIDER_RESPONSIVENESS_PLAN.md` targets. Tests go into the existing comparison and analysis suites on synthetic
 lenses (`agent_docs/architecture/testing.md`); every stage adds a changelog entry and updates the architecture docs
 it changes.
-
-### S5. Mobile sheet
-
-- [ ] Effort: M
-
-Ships the single bottom sheet with `A | B | Both`, settings once, and the sticky slider footer. The A/B/Both choice
-and the footer collapse are local state, not URL state.
 
 ### S6. Remaining tabs
 

@@ -93,6 +93,8 @@ viewport. How it is launched depends on `AnalysisControlsMode` (`lensDiagram/pan
 - `shared` (desktop comparison): a pane has no launcher and no drawer. `SharedAnalysisDock` under both panes opens the
   comparison analysis workspace, which replaces the diagrams and uses the dock's one-row `strip` variant as its tab
   switcher (`comparison.md`, Analysis Workspace).
+- `sheet` (mobile comparison): a pane keeps its ZOOM button and has no pill and no drawer. One launcher under both
+  diagrams opens the comparison analysis sheet (`comparison.md`, Analysis Workspace).
 
 Tab content unmounts when the drawer is closed, preventing hidden analysis work during slider drag.
 

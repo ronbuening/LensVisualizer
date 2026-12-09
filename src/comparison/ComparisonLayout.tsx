@@ -152,7 +152,7 @@ export default function ComparisonLayout({
           onHeaderHeight={onHeaderHeight}
           minHeaderHeight={minHeaderHeight}
           fillAvailableHeight={isWide}
-          sharedAnalysisControls={isWide}
+          sharedAnalysisControls
           onAnalysisFeed={publishFeeds?.a}
         />
       </div>
@@ -182,7 +182,7 @@ export default function ComparisonLayout({
           onHeaderHeight={onHeaderHeight}
           minHeaderHeight={minHeaderHeight}
           fillAvailableHeight={isWide}
-          sharedAnalysisControls={isWide}
+          sharedAnalysisControls
           onAnalysisFeed={publishFeeds?.b}
         />
       </div>
