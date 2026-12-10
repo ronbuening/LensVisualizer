@@ -163,4 +163,26 @@ describe("ComparisonAnalysisSheet", () => {
     fireEvent.keyDown(document, { key: "Escape" });
     expect(dispatch).toHaveBeenCalledWith(close);
   });
+
+  it("opens with a deep-linked tab scrolled into the tab strip", () => {
+    // A 300 px strip; the active tab sits at 400–496, beyond its right edge.
+    const rect = (left: number, width: number) => ({ left, right: left + width, width }) as DOMRect;
+    const rects = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+      return this.getAttribute("aria-pressed") === "true" ? rect(400, 96) : rect(0, 300);
+    });
+    const scrolled: number[] = [];
+    Object.defineProperty(Element.prototype, "scrollLeft", {
+      configurable: true,
+      get: () => 0,
+      set: (value: number) => scrolled.push(value),
+    });
+    try {
+      renderSheet({ analysisDrawerTab: "bokeh" });
+      expect(screen.getByRole("button", { name: "BOKEH" }).getAttribute("aria-pressed")).toBe("true");
+      expect(scrolled).toEqual([400 + 96 - 300 + 24]);
+    } finally {
+      rects.mockRestore();
+      delete (Element.prototype as { scrollLeft?: number }).scrollLeft;
+    }
+  });
 });

@@ -6,7 +6,8 @@
  * the tab has one and lens A's sections above lens B's where it does not.
  */
 
-import { useContext, useEffect, useState, type ReactNode } from "react";
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { tabScrollDelta } from "../../components/layout/AnalysisDrawer.js";
 import AnalysisDock from "../../components/layout/lensDiagram/AnalysisDock.js";
 import { analysisTabsForLens } from "../../components/layout/lensDiagram/analysisTabs.js";
 import useDispatchAdapters from "../../components/hooks/useDispatchAdapters.js";
@@ -58,6 +59,7 @@ export default function ComparisonAnalysisSheet({
   /* Which lenses are shown, and whether the sliders are unfolded, are this visit's choices, not shared state. */
   const [view, setView] = useState<SheetView>("both");
   const [slidersOpen, setSlidersOpen] = useState(false);
+  const tabStripRef = useRef<HTMLDivElement>(null);
   const sliderState = useContext(ComparisonSliderContext);
   const tabs = analysisTabsForLens(LA, LB);
   const activeLabel = tabs.find((tab) => tab.id === analysisDrawerTab)?.label ?? analysisDrawerTab;
@@ -73,6 +75,14 @@ export default function ComparisonAnalysisSheet({
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [onAnalysisDrawerToggle]);
+
+  /* Keep the active tab in view: a deep link or a tap can select a tab beyond the strip's visible part. */
+  useLayoutEffect(() => {
+    const strip = tabStripRef.current;
+    const tab = strip?.querySelector('button[aria-pressed="true"]');
+    if (!strip || !tab) return;
+    strip.scrollLeft += tabScrollDelta(strip.getBoundingClientRect(), tab.getBoundingClientRect());
+  }, [analysisDrawerTab]);
 
   const readout = sliderState
     ? [
@@ -108,7 +118,7 @@ export default function ComparisonAnalysisSheet({
           gap: 6,
         }}
       >
-        <div style={{ flex: "1 1 auto", minWidth: 0, overflowX: "auto" }}>
+        <div ref={tabStripRef} style={{ flex: "1 1 auto", minWidth: 0, overflowX: "auto" }}>
           <AnalysisDock
             tabs={tabs}
             activeTab={analysisDrawerTab}

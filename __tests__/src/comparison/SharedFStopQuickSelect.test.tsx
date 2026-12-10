@@ -59,4 +59,25 @@ describe("SharedFStopQuickSelect", () => {
     expect(screen.getByText("f/4").style.opacity).toBe("1");
     expect(Number(screen.getByText("f/8").style.opacity)).toBeLessThan(1);
   });
+
+  it("rounds a design's unrounded wide-open stop and still selects its exact value", () => {
+    const onSelect = vi.fn();
+    render(
+      <SharedFStopQuickSelect
+        {...baseProps}
+        fstopSeriesA={[1.21, 1.4, 2]}
+        fstopSeriesB={[1.4563674539005629, 1.4599, 2]}
+        widerFopen={1.21}
+        onSelect={onSelect}
+      />,
+    );
+    expect(screen.getAllByRole("button").map((button) => button.textContent)).toEqual([
+      "f/1.21",
+      "f/1.4",
+      "f/1.46",
+      "f/2",
+    ]);
+    fireEvent.click(screen.getByRole("button", { name: "Set aperture to f/1.46" }));
+    expect(onSelect).toHaveBeenCalledWith(1.4563674539005629);
+  });
 });
