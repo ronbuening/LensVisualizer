@@ -9,9 +9,9 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1314** lenses scanned (**1288** visible)
-- **12675 / 13991** non-air surfaces use strict catalog Sellmeier data (90.6%)
-- **12694 / 13991** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.7%)
+- **1323** lenses scanned (**1297** visible)
+- **12716 / 14042** non-air surfaces use strict catalog Sellmeier data (90.6%)
+- **12735 / 14042** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.7%)
 - **1** mismatch surfaces in Sweep 1 across **1** lens files
 - **1** Sweep 1 surfaces have a matching untracked local patent PDF
 - **310** code-only missing-Sellmeier elements in Sweep 2: **27** active unreviewed, **179** self-recording explicit dispositions, **0** dispositions missing any review record
@@ -110,6 +110,7 @@ These lenses are missing trusted chromatic data only on glass elements. One or t
 | [CANON EF 135mm f/2.8 Soft Focus](../../src/lens-data/canon/CanonEF135mmf28SoftFocus.data.ts) | US 4,826,301 | [PDF](../../patents/US4826301.pdf) | 85.7% (6/7) | 85.7% (6/7) | 1 | 3 [glass] (Element 2: `Unmatched (1.62299/60.7; no catalog row at this printed pair; SK16 class comparison only)`) | abbe: 1 |
 | [KODAK EKTAR 52mm f/1.5](../../src/lens-data/kodak/KodakEktar52mmf15.data.ts) | US 2,397,565 | [PDF](../../patents/US2397565.pdf) | 85.7% (6/7) | 85.7% (6/7) | 1 | 3 [glass] (Element II: `Unmatched (vintage barium-flint class, N_D=1.617, V=38.5)`) | abbe: 1 |
 | [KONICA HEXANON AR 57mm f/1.2](../../src/lens-data/konica/KonicaHexanonAR57mmf12.data.ts) | JP S47-19025 | [PDF](../../patents/JP_S4719025_Y1.pdf) | 85.7% (6/7) | 85.7% (6/7) | 1 | 8 [glass] (Element 5: `Unmatched (patent nd 1.83060 / νd 36.5; supplier not disclosed)`) | abbe: 1 |
+| [LEICA SUMMICRON 100mm f/2 (US 2,622,478 Design)](../../src/lens-data/leica/LeicaSummicronUS2622478.data.ts) | US 2,622,478 A | [PDF](../../patents/US2622478A.pdf) | 85.7% (6/7) | 85.7% (6/7) | 1 | 9 [glass] (Element 5: `Unmatched (nd 1.58217 / ν 38.0)`) | abbe: 1 |
 | [MINOLTA AF 100mm f/2](../../src/lens-data/minolta/MinoltaAF100mmf2.data.ts) | JP 1987-244010 A | [PDF](../../patents/JPA 1987244010-000000.pdf) | 85.7% (6/7) | 85.7% (6/7) | 1 | 8 [glass] (Element 5: `Unmatched (781446 high-index mid-dispersion glass; no compatible public coefficient row)`) | abbe: 1 |
 | [NIKON W-NIKKOR 35mm f/1.8](../../src/lens-data/nikon/NikonWNikkor35mmf18.data.ts) | US 2,896,506 | [PDF](../../patents/US2896506.pdf) | 85.7% (6/7) | 85.7% (6/7) | 1 | 3 [glass] (Element 2: `Unmatched (vintage high-index crown, 662/577)`) | abbe: 1 |
 | [SCHNEIDER-KREUZNACH PA-CURTAGON-R 35mm f/4](../../src/lens-data/schneider-kreuznach/LeicaPACurtagonR35mmf4.data.ts) | US 3,410,632 | [PDF](../../patents/US3410632.pdf) | 85.7% (6/7) | 85.7% (6/7) | 1 | 7 [glass] (Element 4: `Unmatched (historical BaSF13-type e-line coordinate; no verified compatible catalog curve)`) | abbe: 1 |
@@ -121,6 +122,7 @@ These lenses are missing trusted chromatic data only on glass elements. One or t
 | [SONY ZEISS VARIO-SONNAR T* 14.3-71.5mm f/2.8-4.8 (Sony Cyber-shot DSC-R1)](../../src/lens-data/sony/ZeissVarioSonnarT143715mmf2848SonyDCSR1.data.ts) | US 2008/0218875 A1 | [PDF](../../patents/US20080218875A1.pdf) | 85.7% (12/14) | 85.7% (12/14) | 2 | 6 [glass] (G3 composite asphere layer: `Unmatched (composite asphere layer; bulk-glass supplier unresolved)`)<br>10A [glass] (G5 composite asphere layer: `Unmatched (composite asphere layer; bulk-glass supplier unresolved)`) | abbe: 2 |
 | [NIKON FISHEYE-NIKKOR 6mm f/2.8](../../src/lens-data/nikon/NikonFisheyeNikkor6mmf28.data.ts) | US 3,737,214 | [PDF](../../patents/US3737214.pdf) | 84.6% (11/13) | 84.6% (11/13) | 2 | 11 [glass] (Source internal filter: `Unmatched (source filter nd=1.51823; Abbe number not published)`)<br>15 [glass] (Element 7: `534554 — crown glass (patent nd=1.53375, νd=55.4; no current HIKARI catalog match)`) | abbe: 1, constant: 1 |
 | [CARL ZEISS JENA MC PANCOLAR 50mm f/1.8](../../src/lens-data/carl-zeiss-jena/CarlZeissJenaMCPancolar50mmf18.data.ts) |  | No patent number parsed from lens metadata | 83.3% (5/6) | 83.3% (5/6) | 1 | 4 [glass] (Element III: `Unmatched (patent nd=1.5995, νd=35.2; no catalog row at these coordinates)`) | abbe: 1 |
+| [LEITZ 100mm f/1.3 (US 2,297,452 Design)](../../src/lens-data/leica/LeitzUS2297452.data.ts) | US 2,297,452 A | [PDF](../../patents/US2297452A.pdf) | 83.3% (5/6) | 83.3% (5/6) | 1 | 1 [glass] (Element 1: `Unmatched (nD 1.5338 / ν 55.4)`) | abbe: 1 |
 | [MAMIYA-SEKOR CS 35mm f/2.8](../../src/lens-data/mamiya/MamiyaSekorCS35mmf28.data.ts) | JP 1978-066222 A | Missing from untracked local patents/ references (JP1978066222A, JP1978066222, 1978066222, JPA1978066222000000) | 83.3% (5/6) | 83.3% (5/6) | 1 | 3 [glass] (Element 2: `Unmatched (nd=1.69480, νd=55.5; nearest public 697555 lanthanum-crown family)`) | abbe: 1 |
 | [MINOLTA MD 50mm f/1.7](../../src/lens-data/minolta/Minolta50mmf17MD.data.ts) | JP S60-111215 A | [PDF](../../patents/JPS60111215A.pdf) | 83.3% (5/6) | 83.3% (5/6) | 1 | 10 [glass] (Element 6: `Unmatched (781446 high-index mid-dispersion glass; no compatible public coefficient row)`) | abbe: 1 |
 | [MINOLTA SUPER ROKKOR 5cm f/1.8](../../src/lens-data/minolta/MinoltaSuperRokkor5cmf18.data.ts) | JP S38-11587 B | [PDF](../../patents/JPS3811587B.pdf) | 83.3% (5/6) | 83.3% (5/6) | 1 | 7 [glass] (Element 4: `Unmatched (patent nd 1.5749, νd 39.2; no exact catalog row; supplier unspecified)`) | abbe: 1 |

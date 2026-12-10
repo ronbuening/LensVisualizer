@@ -14,11 +14,11 @@ with words like "probable" or "approx").
 
 ## Summary
 
-- **1314** lenses scanned
-- **14242** glass surfaces examined
-- **14208** surfaces with non-empty `glass` strings
+- **1323** lenses scanned
+- **14293** glass surfaces examined
+- **14259** surfaces with non-empty `glass` strings
 - **280 / 356** native e-line surfaces resolve by explicit name or alias
-- **12891** of those resolved to a catalog entry
+- **12932** of those resolved to a catalog entry
 - **1** mismatches found (0.0% of resolved surfaces)
 - **1** distinct lens files affected
 
