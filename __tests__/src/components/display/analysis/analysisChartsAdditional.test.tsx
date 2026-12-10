@@ -7,6 +7,7 @@ import FieldCurvatureMeanPlot from "../../../../../src/components/display/analys
 import FieldCurvaturePlot from "../../../../../src/components/display/analysis/FieldCurvaturePlot.js";
 import AstigmatismPlot from "../../../../../src/components/display/analysis/AstigmatismPlot.js";
 import VignettingChart from "../../../../../src/components/display/analysis/VignettingChart.js";
+import ComparisonLineChart from "../../../../../src/components/display/analysis/charts/ComparisonLineChart.js";
 import LocaInsetWidget from "../../../../../src/components/diagram/LocaInsetWidget.js";
 import ChromaticOverlayContent from "../../../../../src/components/diagram/ChromaticOverlayContent.js";
 import ChromaticFanSpreadWidget from "../../../../../src/components/diagram/ChromaticFanSpreadWidget.js";
@@ -14,7 +15,9 @@ import {
   angleTicks,
   formatSignedCompactTick,
   linearScale,
+  nearestSampleIndex,
   niceTicks,
+  unionDomains,
   svgPath,
   symmetricDomain,
 } from "../../../../../src/components/display/analysis/charts/chartMath.js";
@@ -384,5 +387,138 @@ describe("analysis chart coverage", () => {
 
     expect(container.querySelector("rect")?.getAttribute("x")).toBe("140");
     expect(screen.getByText("20 µm")).toBeTruthy();
+  });
+});
+
+describe("chart math for charts that share an axis", () => {
+  it("covers every chart's range and ignores charts with nothing to draw", () => {
+    expect(unionDomains([{ min: 0, max: 21.6 }, null, { min: 0, max: 14.2 }])).toEqual({ min: 0, max: 21.6 });
+    expect(
+      unionDomains([
+        { min: 2.8, max: 16 },
+        { min: 1.4, max: 11 },
+      ]),
+    ).toEqual({ min: 1.4, max: 16 });
+    expect(unionDomains([null, undefined])).toBeNull();
+  });
+
+  it("finds the sample a linked crosshair reads, within half a step of the samples", () => {
+    const samples = [0, 5, null, 15, 20];
+    expect(nearestSampleIndex(samples, 6)).toBe(1);
+    expect(nearestSampleIndex(samples, 14)).toBe(3);
+    expect(nearestSampleIndex(samples, 22.4)).toBe(4);
+    expect(nearestSampleIndex(samples, 23)).toBeNull();
+    expect(nearestSampleIndex([8], 8)).toBe(0);
+    expect(nearestSampleIndex([8], 9)).toBeNull();
+    expect(nearestSampleIndex([null], 1)).toBeNull();
+  });
+});
+
+describe("ComparisonLineChart", () => {
+  const lenses = [
+    {
+      side: "a" as const,
+      name: "Lens A",
+      series: [
+        {
+          key: "first",
+          label: "First",
+          points: [
+            { x: 0, y: 1 },
+            { x: 50, y: 0.8 },
+            { x: 100, y: 0.5 },
+          ],
+        },
+        { key: "second", label: "Second", points: [{ x: 0, y: 1 }, null, { x: 100, y: 0.4 }] },
+      ],
+    },
+    {
+      side: "b" as const,
+      name: "Lens B",
+      series: [
+        {
+          key: "first",
+          label: "First",
+          points: [
+            { x: 0, y: 0.9 },
+            { x: 100, y: 0.7 },
+          ],
+        },
+      ],
+    },
+  ];
+  const axes = {
+    title: "Illumination",
+    xLabel: "Field",
+    yLabel: "Share",
+    xFormat: (x: number) => `${x}%`,
+    yFormat: (y: number) => y.toFixed(2),
+    yRange: "from-zero" as const,
+    yExtent: 1,
+  };
+
+  it("draws each lens's series in the lens's color and reads both lenses at one crosshair", () => {
+    const { container } = render(<ComparisonLineChart {...axes} lenses={lenses} t={themes.dark} />);
+    const curves = [...container.querySelectorAll('[data-testid="comparison-curve"]')];
+    expect(curves.map((curve) => `${curve.getAttribute("data-lens")}/${curve.getAttribute("data-series")}`)).toEqual([
+      "a/first",
+      "a/second",
+      "b/first",
+    ]);
+    const strokes = curves.map((curve) => curve.querySelector("path")!);
+    expect(strokes.map((path) => path.getAttribute("stroke"))).toEqual([
+      themes.dark.compareSeries[0],
+      themes.dark.compareSeries[0],
+      themes.dark.compareSeries[1],
+    ]);
+    // A lens's second series is dashed; its first is solid in both lenses.
+    expect(strokes.map((path) => path.getAttribute("stroke-dasharray"))).toEqual([null, "5,3", null]);
+    expect(screen.getByRole("figure", { name: "Illumination, both lenses" })).toBeTruthy();
+
+    const chart = screen.getByRole("group", { name: /^Illumination values/ });
+    fireEvent.keyDown(chart, { key: "Home" });
+    fireEvent.keyDown(chart, { key: "ArrowRight" });
+    // Lens B, and lens A's second series, have no sample at 50%: each reads its nearest and says where.
+    expect(container.querySelector('[aria-live="polite"]')!.textContent).toBe(
+      "50% — A: First 0.80 · Second 1.00 at 0% | B: First 0.90 at 0%",
+    );
+    fireEvent.keyDown(chart, { key: "End" });
+    expect(container.querySelector('[aria-live="polite"]')!.textContent).toBe(
+      "100% — A: First 0.50 · Second 0.40 | B: First 0.70",
+    );
+    fireEvent.keyDown(chart, { key: "Escape" });
+    expect(screen.queryByTestId("comparison-crosshair")).toBeNull();
+  });
+
+  it("centres a symmetric axis on zero and labels one lens's curve by its side alone", () => {
+    const { container } = render(
+      <ComparisonLineChart
+        {...axes}
+        yRange="symmetric"
+        yExtent={0.5}
+        lenses={[
+          {
+            side: "b",
+            name: "Lens B",
+            series: [
+              {
+                key: "only",
+                label: "Only",
+                points: [
+                  { x: 0, y: 0 },
+                  { x: 1, y: -2 },
+                ],
+              },
+            ],
+          },
+        ]}
+        t={themes.dark}
+      />,
+    );
+    const texts = [...container.querySelectorAll("svg text")].map((text) => text.textContent);
+    expect(texts).toContain("B");
+    expect(texts).not.toContain("Only B");
+    expect(texts).toContain("+2");
+    expect(texts).toContain("-2");
   });
 });

@@ -58,6 +58,7 @@ Tags: `[policy]` how we work · `[recipe]` steps for one change type · `[archit
 - [queue] [`../MTF_ACCURACY_PLAN.md`](../MTF_ACCURACY_PLAN.md) — MTF audit findings; numerical estimator/convergence workstream; prescription, uncertainty and validation stages; external comparator workflow
 - [queue] [`../GENERATED_REPORTS_PLAN.md`](../GENERATED_REPORTS_PLAN.md) — open follow-ups to the post-merge report refresh: first-run checks, open-PR migration, MTF runtime, remaining conflict hotspots
 - [queue] [`../SLIDER_RESPONSIVENESS_PLAN.md`](../SLIDER_RESPONSIVENESS_PLAN.md) — slider-drag responsiveness: current measurements, targets still missed and open items
+- [queue] [`../COMPARISON_ANALYSIS_PLAN.md`](../COMPARISON_ANALYSIS_PLAN.md) — comparison-mode analysis workspace: remaining items and open questions, with mockups of the intended end state in `agent_docs/mockups/comparison-analysis/`
 - [queue] [`sd-audit-queue.md`](sd-audit-queue.md) — semi-diameter floor failures, shape deviations, source blockers, MTF field and image-plane censuses, traced field-coverage shortfalls, prescription errors found in passing, stops still opened to the marketed f-number, stations whose stated axial beam does not pass, the in-progress diagram sweep
 - [queue] [`lens-mount-format-backfill.md`](lens-mount-format-backfill.md) — mount/format metadata coverage and review queue
 - [queue] [`finite-conjugate-backfill.md`](finite-conjugate-backfill.md) — published close-focus states without `focus.conjugates`, by what the source prints and why it could not be declared

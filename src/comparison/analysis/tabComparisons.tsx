@@ -1,0 +1,145 @@
+/**
+ * Comparison bodies for the tabs drawn as lines against one x value: each reads its analysis per lens and hands the
+ * readings to the shared overlay layout. Coma shares its settings between the two lenses and stays side by side.
+ */
+import { useMemo, useState } from "react";
+import {
+  ComaDetailFieldControl,
+  ComaSharedStateContext,
+  type ComaDetailFieldSelection,
+  type ComaSectionId,
+} from "../../components/display/analysis/ComaTab.js";
+import type { ComparisonTabProps } from "./comparisonTabs.js";
+import FallbackComparison from "./FallbackComparison.js";
+import OverlayComparison, { useOverlayJob } from "./OverlayComparison.js";
+import {
+  ABERRATIONS_OVERLAY,
+  BREATHING_OVERLAY,
+  CHROMATIC_OVERLAY,
+  DISTORTION_OVERLAY,
+  PUPIL_OVERLAY,
+  VIGNETTING_OVERLAY,
+  readAberrationsOverlay,
+  readBreathingOverlay,
+  readChromaticOverlay,
+  readDistortionOverlay,
+  readPupilOverlay,
+  readVignettingOverlay,
+  type TabOverlayReading,
+} from "./tabOverlays.js";
+
+const FOLDED_FIELD_CURVATURE = "Field curvature is not available for folded mirror systems yet.";
+
+export function DistortionComparison(props: ComparisonTabProps) {
+  const a = useOverlayJob(props, "a", "computeDistortionCurve");
+  const b = useOverlayJob(props, "b", "computeDistortionCurve");
+  return (
+    <OverlayComparison
+      {...props}
+      spec={DISTORTION_OVERLAY}
+      readings={[a && readDistortionOverlay(a), b && readDistortionOverlay(b)]}
+    />
+  );
+}
+
+export function VignettingComparison(props: ComparisonTabProps) {
+  const a = useOverlayJob(props, "a", "computeVignettingCurve");
+  const b = useOverlayJob(props, "b", "computeVignettingCurve");
+  return (
+    <OverlayComparison
+      {...props}
+      spec={VIGNETTING_OVERLAY}
+      readings={[a && readVignettingOverlay(a), b && readVignettingOverlay(b)]}
+    />
+  );
+}
+
+export function PupilComparison(props: ComparisonTabProps) {
+  const a = useOverlayJob(props, "a", "computeBothPupilAberrationProfiles");
+  const b = useOverlayJob(props, "b", "computeBothPupilAberrationProfiles");
+  return (
+    <OverlayComparison
+      {...props}
+      spec={PUPIL_OVERLAY}
+      readings={[a && readPupilOverlay(a), b && readPupilOverlay(b)]}
+    />
+  );
+}
+
+export function BreathingComparison(props: ComparisonTabProps) {
+  const a = useOverlayJob(props, "a", "computeFocusBreathingSeries");
+  const b = useOverlayJob(props, "b", "computeFocusBreathingSeries");
+  return (
+    <OverlayComparison
+      {...props}
+      spec={BREATHING_OVERLAY}
+      readings={[a && readBreathingOverlay(a), b && readBreathingOverlay(b)]}
+    />
+  );
+}
+
+export function ChromaticComparison(props: ComparisonTabProps) {
+  const a = useOverlayJob(props, "a", "computeChromaticAnalysis");
+  const b = useOverlayJob(props, "b", "computeChromaticAnalysis");
+  return (
+    <OverlayComparison
+      {...props}
+      spec={CHROMATIC_OVERLAY}
+      readings={[a && readChromaticOverlay(a), b && readChromaticOverlay(b)]}
+    />
+  );
+}
+
+export function AberrationsComparison(props: ComparisonTabProps) {
+  const a = useAberrationReading(props, "a");
+  const b = useAberrationReading(props, "b");
+  return <OverlayComparison {...props} spec={ABERRATIONS_OVERLAY} readings={[a, b]} />;
+}
+
+/** One lens's spherical aberration and field curvature; a folded path has no field curvature to request. */
+function useAberrationReading(props: ComparisonTabProps, side: "a" | "b"): TabOverlayReading | undefined {
+  const folded = props[side].feed.L.isFoldedOptics;
+  const spherical = useOverlayJob(props, side, "computeSphericalAberration");
+  const profile = useOverlayJob(props, side, "computeSAProfile");
+  const fieldCurvature = useOverlayJob(props, side, "computeFieldCurvatureBundle", !folded);
+  if (spherical === undefined || profile === undefined || (!folded && fieldCurvature === undefined)) return undefined;
+  return readAberrationsOverlay({
+    spherical,
+    profile,
+    fieldCurvature: fieldCurvature ?? null,
+    fieldCurvatureReason: folded ? FOLDED_FIELD_CURVATURE : undefined,
+  });
+}
+
+/** Coma has no common axis to overlay; its field choice and open sections apply to both lenses at once. */
+export function ComaComparison(props: ComparisonTabProps) {
+  const [detailField, setDetailField] = useState<ComaDetailFieldSelection>("default");
+  const [sections, setSections] = useState<Record<ComaSectionId, boolean>>({
+    preview: true,
+    meridional: true,
+    sagittal: true,
+  });
+  const shared = useMemo(
+    () => ({
+      detailField,
+      sections,
+      setSection: (id: ComaSectionId, expanded: boolean) => setSections((open) => ({ ...open, [id]: expanded })),
+    }),
+    [detailField, sections],
+  );
+  return (
+    <ComaSharedStateContext value={shared}>
+      <FallbackComparison
+        {...props}
+        controls={
+          <ComaDetailFieldControl
+            value={detailField}
+            onChange={setDetailField}
+            defaultLabel="each lens's own"
+            t={props.t}
+          />
+        }
+      />
+    </ComaSharedStateContext>
+  );
+}

@@ -5,7 +5,7 @@
  * meridional and sagittal coma fan plots with numeric readouts.
  */
 
-import { useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
 import { AnalysisPending } from "./analysisUi.js";
 import type { RuntimeLens } from "../../../types/optics.js";
@@ -20,7 +20,17 @@ import useComaData from "./aberrations/useComaData.js";
 import PerspectiveComaAnalysis from "./perspective/PerspectiveComaAnalysis.js";
 import { textRun } from "../../../utils/text.js";
 
-type ComaDetailFieldSelection = "default" | 0.25 | 0.5 | 0.75 | 1;
+export type ComaDetailFieldSelection = "default" | 0.25 | 0.5 | 0.75 | 1;
+export type ComaSectionId = "preview" | "meridional" | "sagittal";
+
+/** The tab's settings when something above it owns them: comparison applies one choice to both lenses. */
+export interface ComaSharedState {
+  detailField: ComaDetailFieldSelection;
+  sections: Record<ComaSectionId, boolean>;
+  setSection: (id: ComaSectionId, expanded: boolean) => void;
+}
+
+export const ComaSharedStateContext = createContext<ComaSharedState | null>(null);
 
 const COMA_DETAIL_FIELD_OPTIONS: Array<{ value: ComaDetailFieldSelection; label: string }> = [
   { value: "default", label: "Default" },
@@ -81,7 +91,17 @@ function CenteredComaTab({
   preparedState,
   analysisContext,
 }: ComaTabProps) {
-  const [detailFieldSelection, setDetailFieldSelection] = useState<ComaDetailFieldSelection>("default");
+  const shared = useContext(ComaSharedStateContext);
+  const [ownDetailField, setOwnDetailField] = useState<ComaDetailFieldSelection>("default");
+  const [ownSections, setOwnSections] = useState<Record<ComaSectionId, boolean>>({
+    preview: true,
+    meridional: true,
+    sagittal: true,
+  });
+  const detailFieldSelection = shared ? shared.detailField : ownDetailField;
+  const sections = shared ? shared.sections : ownSections;
+  const toggleSection = (id: ComaSectionId) =>
+    shared ? shared.setSection(id, !sections[id]) : setOwnSections((open) => ({ ...open, [id]: !open[id] }));
   const detailFieldFraction = detailFieldSelection === "default" ? undefined : detailFieldSelection;
   const analysis = useComaData({
     L,
@@ -97,9 +117,6 @@ function CenteredComaTab({
     analysisContext,
   });
 
-  const [comaPreviewExpanded, setComaPreviewExpanded] = useState(true);
-  const [comaExpanded, setComaExpanded] = useState(true);
-  const [sagittalComaExpanded, setSagittalComaExpanded] = useState(true);
   if (!analysis) return <AnalysisPending t={t} />;
   const {
     meridionalComa: comaResult,
@@ -111,80 +128,102 @@ function CenteredComaTab({
   return (
     <div style={{ padding: "8px 0" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 16, fontSize: 9.5 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          <span style={{ color: t.muted, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase" }}>
-            Detailed fan field
-          </span>
-          <div
-            role="group"
-            aria-label="Detailed coma fan field"
-            style={{
-              display: "inline-flex",
-              flexWrap: "wrap",
-              gap: 4,
-              padding: 3,
-              border: `1px solid ${t.panelBorder}`,
-              borderRadius: 6,
-              background: t.panelBg,
-            }}
-          >
-            {COMA_DETAIL_FIELD_OPTIONS.map((option) => {
-              const active = detailFieldSelection === option.value;
-              return (
-                <button
-                  key={String(option.value)}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setDetailFieldSelection(option.value)}
-                  style={{
-                    minWidth: option.value === "default" ? 68 : 44,
-                    border: `1px solid ${active ? t.value : "transparent"}`,
-                    borderRadius: 4,
-                    padding: "4px 7px",
-                    background: active ? t.value : "transparent",
-                    color: active ? t.panelBg : t.label,
-                    fontSize: 9,
-                    fontWeight: active ? 700 : 500,
-                    cursor: "pointer",
-                    fontVariantNumeric: "tabular-nums",
-                  }}
-                  title={
-                    option.value === "default"
-                      ? `Use this lens's authored off-axis field (${defaultFieldLabel})`
-                      : `Use ${option.label} of the current half-field`
-                  }
-                >
-                  {option.label}
-                </button>
-              );
-            })}
-          </div>
-          <span style={{ color: t.muted, fontSize: 9, fontVariantNumeric: "tabular-nums" }}>
-            {textRun("default ", defaultFieldLabel)}
-          </span>
-        </div>
+        {shared ? null : (
+          <ComaDetailFieldControl
+            value={detailFieldSelection}
+            onChange={setOwnDetailField}
+            defaultLabel={defaultFieldLabel}
+            t={t}
+          />
+        )}
 
         <ComaPreviewSection
           result={comaPreviewResult}
-          expanded={comaPreviewExpanded}
-          onToggle={() => setComaPreviewExpanded((v) => !v)}
+          expanded={sections.preview}
+          onToggle={() => toggleSection("preview")}
           theme={t}
         />
 
         <MeridionalComaSection
           result={comaResult}
-          expanded={comaExpanded}
-          onToggle={() => setComaExpanded((v) => !v)}
+          expanded={sections.meridional}
+          onToggle={() => toggleSection("meridional")}
           theme={t}
         />
 
         <SagittalComaSection
           result={sagittalComaResult}
-          expanded={sagittalComaExpanded}
-          onToggle={() => setSagittalComaExpanded((v) => !v)}
+          expanded={sections.sagittal}
+          onToggle={() => toggleSection("sagittal")}
           theme={t}
         />
       </div>
+    </div>
+  );
+}
+
+interface ComaDetailFieldControlProps {
+  value: ComaDetailFieldSelection;
+  onChange: (value: ComaDetailFieldSelection) => void;
+  /** What Default means here: one lens's authored field, or each lens's own when the choice covers two. */
+  defaultLabel: string;
+  t: Theme;
+}
+
+/** Chooses the field the detailed coma fans are traced at. */
+export function ComaDetailFieldControl({ value, onChange, defaultLabel, t }: ComaDetailFieldControlProps) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+      <span style={{ color: t.muted, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase" }}>
+        Detailed fan field
+      </span>
+      <div
+        role="group"
+        aria-label="Detailed coma fan field"
+        style={{
+          display: "inline-flex",
+          flexWrap: "wrap",
+          gap: 4,
+          padding: 3,
+          border: `1px solid ${t.panelBorder}`,
+          borderRadius: 6,
+          background: t.panelBg,
+        }}
+      >
+        {COMA_DETAIL_FIELD_OPTIONS.map((option) => {
+          const active = value === option.value;
+          return (
+            <button
+              key={String(option.value)}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onChange(option.value)}
+              style={{
+                minWidth: option.value === "default" ? 68 : 44,
+                border: `1px solid ${active ? t.value : "transparent"}`,
+                borderRadius: 4,
+                padding: "4px 7px",
+                background: active ? t.value : "transparent",
+                color: active ? t.panelBg : t.label,
+                fontSize: 9,
+                fontWeight: active ? 700 : 500,
+                cursor: "pointer",
+                fontVariantNumeric: "tabular-nums",
+              }}
+              title={
+                option.value === "default"
+                  ? `Use this lens's authored off-axis field (${defaultLabel})`
+                  : `Use ${option.label} of the current half-field`
+              }
+            >
+              {option.label}
+            </button>
+          );
+        })}
+      </div>
+      <span style={{ color: t.muted, fontSize: 9, fontVariantNumeric: "tabular-nums" }}>
+        {textRun("default ", defaultLabel)}
+      </span>
     </div>
   );
 }

@@ -6,7 +6,7 @@ marked (AO#n) came from the analysis-options roadmap; M1–M5 came from the mirr
 Efficiency and performance work lives in `EFFICIENCY_IMPROVEMENT_PLAN.md`.
 
 Every feature here is implementable from data and engine capability already in the repo unless it
-sits in the final "Blocked on new data" section. F4, F5 and F13 carry full specs;
+sits in the final "Blocked on new data" section. F5 and F13 carry full specs;
 other open items are rows in the Open Items Register. Signatures and file references were
 re-verified against the working tree on 2026-09-09; re-locate by symbol name if a line has drifted,
 and stop if reality contradicts the description (the feature may have shipped — check the Shipped
@@ -44,8 +44,8 @@ Effort scale (inherited from the analysis roadmap): **S** 0.5–1 day · **M** 2
 Items in this plan (and in `TRACE_MODEL_IMPROVEMENT_PLAN.md`) should carry the sections below so a
 weaker model or junior engineer can execute them without further research.
 `EFFICIENCY_IMPROVEMENT_PLAN.md` already mostly follows this shape. New items MUST include every
-section; existing items are upgraded opportunistically — F4 and F5 below are fully templated
-examples.
+section; existing items are upgraded opportunistically — F5 below is a fully templated
+example.
 
 - **Files to touch** — every file, each marked **new** or **modified**.
 - **Reference to mimic** — an existing file + symbol doing the closest thing; read it before
@@ -108,6 +108,9 @@ Verified in code on 2026-07-06 (pins re-checked 2026-09-09):
   source-published stations with the aperture held wide open (`panels.patentPositions`, URL `pp`, stored
   preference). Stations come from `LensData.publishedStations` via `src/optics/publishedStations.ts`. Open
   follow-up: stepping in comparison mode.
+- **Compare-mode optical scorecard** — the Summary tab in comparison mode: metric, lens A, lens B and B − A at the
+  shared slider state, with the heavier rows computed when More metrics is opened
+  (`src/comparison/analysis/scorecard.ts`, `SummaryComparison.tsx`). (F4, AO#2.)
 - **F8** (field-selectable coma fans) is the shipped row above; **F25** (patent relationship map,
   `/relationships`) shipped 2026-07-22 — outcome record
   `agent_docs/records/relationship-map-2026-07-22.md`; its original spec lives in git history as
@@ -116,88 +119,6 @@ Verified in code on 2026-07-06 (pins re-checked 2026-09-09):
 ---
 
 ## Fully Specified Items
-
-### F4. Compare-mode optical scorecard (AO#2 — top roadmap priority)
-
-- [ ] Effort: M · Tier 2
-
-What: a metrics table in comparison mode — metric | lens A | lens B | delta — computed at the
-shared slider state. First version: cheap rows only (EFL, effective f-number, total track, BFD,
-half-field angle, focus-breathing %, telephoto ratio (total track ÷ |current EFL|)). Heavier rows
-(edge distortion, edge relative illumination, SA, coma span, EP/XP shift) go behind a collapsed
-"More metrics" section computed lazily on expand.
-
-Files to touch:
-
-- **New:** `useComparisonScorecard.ts` and `ComparisonMetricsTable.tsx` in `src/comparison/`, plus
-  a hook test and a component smoke test under `__tests__/src/comparison/` (match neighbor naming:
-  `useComparisonDisplayValues.test.ts`, `ComparisonContent.test.tsx`).
-- **Modified:** `src/comparison/ComparisonContent.tsx` (mount the table below the dual diagrams).
-
-Reference to mimic: `useComparisonDisplayValues` (default export,
-`src/comparison/useComparisonDisplayValues.ts`) already derives per-side display values from the
-comparison build result — copy its guard-then-`useMemo`-per-side structure.
-`computeOpticalSummary(request: AnalysisRequest)` (`src/optics/analysis/summary/summary.ts`)
-provides the cheap metrics for each side; UI imports it and `createAnalysisRequest` from
-`src/optics/analysis.ts`.
-
-Data-type contract: per-side inputs flow through `useComparisonOrchestration`
-(`src/comparison/useComparisonOrchestration.ts`) — the single wiring hook `LensViewer` already
-uses for comparison mode. It wraps `useComparisonMode`, which builds the per-side runtime lenses
-(`comparisonLenses.LA` / `.LB` via `buildLens`, guarded by `isComparisonOk(comparisonLenses)`)
-and maps the shared sliders to per-side slider values (`focusPair.focusA/.focusB`,
-`aperturePair.stopdownA/.stopdownB`, `zoomPair.zoomA/.zoomB`). Both sides are driven by the single
-`SharedSlidersSlice` (`state.sharedSliders`: `sharedFocusT`, `sharedStopdownT`, `sharedZoomT`,
-`sharedShiftMm`, `sharedTiltDeg` — declared in `src/comparison/comparisonTypes.ts`); there is no
-per-side slider state, so the scorecard recomputes exactly when the shared slice or a lens key
-changes. Build per-side geometry with `prepareRuntimeState(LA, focusA, zoomA)` /
-`prepareRuntimeState(LB, focusB, zoomB)` from `src/optics/optics.ts`, then snapshot it with
-`createAnalysisRequest({ preparedState, dynamicEFL, currentEPSD, currentPhysStopSD, fieldGeometry })`.
-Use each side's current EFL and zoom/aperture-dependent pupil and stop radii, following
-`src/components/hooks/useLensComputation.ts`; the comparison hook's wide-open request is only
-a reference for computing focus EFL. The result is one `AnalysisRequest` per side. One filled example
-row of the hook's return shape:
-
-```ts
-{ id: "totalTrack", label: "TOTAL TRACK", a: 92.4, b: 118.7, delta: 26.3, format: "mm" }
-// a/b/delta in the metric's native unit; delta = b − a (signed, B relative to A) —
-// document the sign convention in the hook header comment.
-```
-
-Steps:
-
-1. New hook `useComparisonScorecard.ts`: takes both sides' `AnalysisRequest` snapshots, returns
-   `Array<{ id, label, a, b, delta, format }>`.
-   All optics math stays in `src/optics/analysis/` helpers; the hook orchestrates and memoizes per
-   request pair.
-2. New `ComparisonMetricsTable.tsx`: theme-token table; delta column signed, muted color when
-   |delta| is below a per-metric significance threshold (define thresholds as named constants in
-   the hook, e.g. 0.1 mm for lengths, 0.01 for f-number).
-3. Wire into `ComparisonContent.tsx` below the dual diagrams, collapsible, default open.
-4. "More metrics": a `useState` expand flag; the expensive rows' `useMemo` runs only once expanded
-   (guard folded systems the same way the source tabs do — show "—" with a tooltip).
-5. Tests: hook test with two known catalog lenses asserting cheap-row values and delta signs;
-   component smoke test; folded lens renders dashes not numbers.
-
-Gotchas: `agent_docs/gotchas.md:51-53` — "`analysisDrawerOpen` is NOT persisted to localStorage …
-The drawer also closes on `SET_LENS_A` and `ENTER_COMPARE` so stale analysis never shows for a new
-lens". The scorecard therefore must NOT live in or read the analysis drawer; it renders inside
-`ComparisonContent.tsx` with its own expand state. Also the folded-guard rule in CLAUDE.md Core
-Working Rules ("Keep folded-system complex analysis guarded until the specific path is
-mirror-safe") — heavy rows show "—" for any side with `L.isFoldedOptics`
-(`src/optics/types.ts`, `RuntimeLens`).
-
-Verification: gate (`npm run typecheck && npm run format:check && npm run lint && npm run test`);
-hook test pins the cheap-row values for the two chosen catalog lenses to the same precision the
-summary tab displays (2 decimals) and asserts every delta equals `b − a`; dragging a shared slider
-in `npm run dev` updates cheap rows live while collapsed heavy rows compute nothing (verify with a
-temporary `console.count` inside the heavy `useMemo` — zero counts until expand; remove before
-commit). Changelog entry added.
-
-Out of scope: per-frame recompute of heavy rows; URL state for the expand flag; a scorecard on the
-single-lens page.
-
-Rollback: revert the branch — no schema, generated-file, or URL-state changes are involved.
 
 ### F5. Prescription & power ledger analysis tab (AO#8)
 

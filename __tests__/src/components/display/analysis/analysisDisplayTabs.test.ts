@@ -23,7 +23,7 @@ import {
 import { eflAtFocus } from "../../../../../src/optics/first-order/focusBreathing.js";
 import AberrationsPanel from "../../../../../src/components/display/analysis/AberrationsPanel.js";
 import ChromaticTab from "../../../../../src/components/display/analysis/ChromaticTab.js";
-import ComaTab from "../../../../../src/components/display/analysis/ComaTab.js";
+import ComaTab, { ComaSharedStateContext } from "../../../../../src/components/display/analysis/ComaTab.js";
 import DistortionChart from "../../../../../src/components/display/analysis/DistortionChart.js";
 import DistortionTab from "../../../../../src/components/display/analysis/DistortionTab.js";
 import FocusBreathingTab from "../../../../../src/components/display/analysis/FocusBreathingTab.js";
@@ -358,6 +358,31 @@ describe("analysis display tabs", () => {
     expect(html).toContain("keeping astigmatic split readable even when field curves shift far");
     expect(html).not.toContain("Coma Preview");
     expect(html).not.toContain("Meridional Coma");
+  });
+
+  it("ComaTab leaves its field control to an owner that shares the choice between two lenses", () => {
+    const L = build(Sonnar50f15Raw);
+    const { z: zPos } = doLayout(0, 0, L);
+    const { currentPhysStopSD, currentEPSD } = apertureAt(L, 0, 0);
+    const tab = React.createElement(ComaTab, {
+      L,
+      t: themes.dark,
+      zPos,
+      focusT: 0,
+      zoomT: 0,
+      currentEPSD,
+      currentPhysStopSD,
+    });
+    const shared = {
+      detailField: 0.5 as const,
+      sections: { preview: true, meridional: true, sagittal: true },
+      setSection: () => {},
+    };
+
+    expect(renderToStaticMarkup(tab)).toContain("Detailed fan field");
+    const html = renderToStaticMarkup(React.createElement(ComaSharedStateContext, { value: shared }, tab));
+    expect(html).not.toContain("Detailed fan field");
+    expect(html).toContain("Tangential Ray Fan");
   });
 
   it("ComaTab renders the spot-grid and ray-fan coma content", () => {

@@ -259,13 +259,21 @@ describe("DiagramViewport", () => {
     expect(screen.getByRole("button", { name: /exit zoom and pan mode/i })).toBeTruthy();
   });
 
-  it("leaves launch controls to the shared comparison dock in shared mode", () => {
-    render(<DiagramViewport {...baseProps} analysisControls="shared" />);
+  it("leaves launch controls and the drawer to the shared comparison dock and workspace in shared mode", () => {
+    render(<DiagramViewport {...baseProps} analysisControls="shared" analysisDrawerOpen />);
 
     expect(screen.queryByRole("button", { name: /ABERRATIONS & DISTORTIONS/i })).toBeNull();
     expect(screen.queryByRole("button", { name: /enter zoom and pan mode/i })).toBeNull();
     expect(screen.queryByRole("group", { name: "Aberrations & distortions" })).toBeNull();
-    expect(mockAnalysisDrawer.mock.calls[0][0].showTabs).toBe(false);
+    expect(mockAnalysisDrawer).not.toHaveBeenCalled();
+  });
+
+  it("keeps only the zoom button on a pane whose analysis opens in the shared mobile sheet", () => {
+    render(<DiagramViewport {...baseProps} analysisControls="sheet" analysisDrawerOpen />);
+
+    expect(screen.getByRole("button", { name: /enter zoom and pan mode/i })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /ABERRATIONS & DISTORTIONS/i })).toBeNull();
+    expect(mockAnalysisDrawer).not.toHaveBeenCalled();
   });
 
   it("shows a mobile aspheric compare button for a selected aspheric element", () => {
