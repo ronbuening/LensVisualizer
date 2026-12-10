@@ -1,1 +1,0 @@
-MTF in lens comparison now has one set of controls for both lenses, aligned charts on a shared axis and a linked crosshair

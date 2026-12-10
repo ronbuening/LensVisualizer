@@ -1,1 +1,1 @@
-Added a shared analysis workspace in lens comparison: both lenses side by side in one scrolling view
+Added one shared analysis view to lens comparison, with overlay charts and a scorecard

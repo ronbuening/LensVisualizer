@@ -1,1 +1,0 @@
-Lens comparison on phones now opens analysis in one sheet for both lenses, with A, B or Both and the sliders in reach
