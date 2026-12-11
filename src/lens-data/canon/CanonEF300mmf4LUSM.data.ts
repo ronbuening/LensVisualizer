@@ -98,7 +98,7 @@ const LENS_DATA = {
       nd: 1.61484,
       vd: 51.2,
       indexReference: "d",
-      glass: "Unmatched (nd 1.61484 / νd 51.2)",
+      glass: "BSM23 (OHARA catalog equivalent; production supplier unspecified)",
       focalLengthMm: -316.38,
       role: "Negative meniscus that balances the change in aberrations of unit L2 as focus changes.",
     },

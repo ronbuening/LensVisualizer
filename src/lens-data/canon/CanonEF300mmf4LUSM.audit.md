@@ -49,7 +49,7 @@ The parts list identifies the flat front glass as G1 and the cemented pair as G7
 | E1, E4   | Ohara S-FPL51      |    −0.000001 |        −0.054 |
 | E2       | Ohara S-FSL5       |     0.000000 |        +0.036 |
 | E3       | Ohara S-LAH53      |    −0.000002 |        −0.074 |
-| E5       | Unmatched          |            — |             — |
+| E5       | Ohara BSM23        |    −0.000001 |        −0.028 |
 | E6       | Ohara S-TIH6       |    +0.000001 |        +0.025 |
 | E7       | Ohara S-BSM22      |    −0.000004 |        −0.031 |
 
@@ -64,4 +64,4 @@ At infinity the model gives 295.05 mm EFL, f/4.00, 121.26 mm paraxial back focus
 
 ## Remaining Questions
 
-The prescription does not identify the production glass suppliers, melts or partial dispersion, and E5 has no exact catalog equivalent. The factory clear-aperture and iris dimensions remain undocumented. The −0.15 plot does not establish the patent's near-focus spacings. The production focus cam and the optical constants of the protective glass are also undocumented.
+The prescription does not identify the production glass suppliers, melts or partial dispersion, and E5's catalog equivalent is a discontinued Ohara glass. The factory clear-aperture and iris dimensions remain undocumented. The −0.15 plot does not establish the patent's near-focus spacings. The production focus cam and the optical constants of the protective glass are also undocumented.

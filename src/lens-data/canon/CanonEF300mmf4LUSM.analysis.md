@@ -43,7 +43,7 @@ Two wide air gaps divide the lens into three units. The positive front triplet L
 
 ### E5 · Negative Meniscus
 
-**$n_d = 1.61484$, $\nu_d = 51.2$. Glass: unmatched. $f = -316.38$ mm.** The negative meniscus follows E4 by 0.26 mm. The patent explains that the two menisci compensate changes in aberration as the incidence on L2 changes with object distance. [Patent, §§0025–0026](https://patents.google.com/patent/JP2812005B2/ja)
+**$n_d = 1.61484$, $\nu_d = 51.2$. Glass: Ohara BSM23 (catalog equivalent). $f = -316.38$ mm.** The negative meniscus follows E4 by 0.26 mm. The patent explains that the two menisci compensate changes in aberration as the incidence on L2 changes with object distance. [Patent, §§0025–0026](https://patents.google.com/patent/JP2812005B2/ja)
 
 ### E6 and E7 · Cemented Focusing Doublet
 
@@ -53,7 +53,7 @@ Two wide air gaps divide the lens into three units. The positive front triplet L
 
 ## Glass Identification and Selection
 
-The aberration plots designate d and g. The table gives one index and Abbe number for each element, which are interpreted as d-line values. The five Ohara catalog entries match those pairs within 0.0001 in index and 0.15 in Abbe number and supply dispersion curves. Canon identifies two UD elements. E1 and E4 are the inferred positions because they share the prescription's highest Abbe number, 81.6. The glass codes describe optical equivalents. The production suppliers, melts and partial dispersions are undocumented. E5 retains its printed coordinates and has no exact catalog match. [Patent](https://patents.google.com/patent/JP2812005B2/ja) · [Canon Camera Museum, Japanese edition](https://global.canon/ja/c-museum/product/ef305.html)
+The aberration plots designate d and g. The table gives one index and Abbe number for each element, which are interpreted as d-line values. The six Ohara catalog entries match those pairs within 0.0001 in index and 0.15 in Abbe number and supply dispersion curves. Canon identifies two UD elements. E1 and E4 are the inferred positions because they share the prescription's highest Abbe number, 81.6. The glass codes describe optical equivalents. The production suppliers, melts and partial dispersions are undocumented. [Patent](https://patents.google.com/patent/JP2812005B2/ja) · [Canon Camera Museum, Japanese edition](https://global.canon/ja/c-museum/product/ef305.html)
 
 In L1, the two low-dispersion positive elements work against the higher-dispersion negative E3. In L2, the low-dispersion E4 carries the positive power ahead of the negative E5. The power and dispersion pairing reverses in L3. There the positive E6 has the lower Abbe number, and the higher-Abbe E7 carries the negative power. Their index difference of 0.183 and Abbe-number difference of 27.8 meet the patent's limits for the focusing unit. [Patent, §§0027–0030](https://patents.google.com/patent/JP2812005B2/ja)
 
