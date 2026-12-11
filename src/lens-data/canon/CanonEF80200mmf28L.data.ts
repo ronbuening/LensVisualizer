@@ -2,11 +2,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * US 5,059,007, Numerical Example 2, columns 6–7 and Figure 2. The prescription uses the printed millimetres.
- * Infinity spacings are printed at 82, 135 and 195 mm. The other zoom stations are calculated from those spacings
- * with Groups II and III moving as described in the patent. The patent gives D6 at infinity and at 1.8 m.
- * Translation of I12 determines D9 at 1.8 m. The focus positions between those states are solved for the fixed image plane.
- * The wide-end paraxial back focus sets that plane. Canon's service drawing supplies the estimate of 0.9 mm from
- * the iris to R18 and the basis for the clear rims. The opening is calculated from the stated f/2.8.
+ * Of the 65 zoom stations, the patent gives infinity spacings at 82, 135 and 195 mm. The other stations follow
+ * the motion of Groups II and III. The patent gives D6 at infinity and 1.8 m. As I12 moves, D6 + D9 stays constant.
+ * The eight intermediate focus positions are calculated on the image plane set by the wide-end paraxial back focus.
+ * Canon's service drawing places the fixed iris an estimated 0.9 mm ahead of R18 and supplies the rim heights.
+ * The iris opening is calculated from the stated f/2.8.
  */
 const LENS_DATA = {
   schema: 2,
@@ -23,7 +23,7 @@ const LENS_DATA = {
     focalLengthMm: { marketing: [80, 200], design: [82, 195] },
     fNumber: { marketing: 2.8, design: 2.8 },
     closeFocusM: { marketing: 1.8 },
-    specs: ["16 ELEMENTS / 13 GROUPS", "ALL SPHERICAL", "DESIGN f = 82–195 mm", "3 UD ELEMENTS"],
+    specs: ["16 ELEMENTS / 13 GROUPS", "ALL SPHERICAL", "DESIGN f = 82–195 mm", "3 UD ELEMENTS", "INNER FOCUS"],
   },
   source: {
     patentNumber: "US 5,059,007",
@@ -53,7 +53,7 @@ const LENS_DATA = {
       vd: 81.6,
       glass: "S-FPL51 (OHARA)",
       apd: "inferred",
-      apdNote: "Canon's service drawing identifies this element as UD glass.",
+      apdNote: "Canon's service drawing marks the corresponding production element as UD glass.",
       focalLengthMm: 115.78,
       role: "Biconvex UD element supplying the stronger positive power in I11.",
     },
@@ -66,7 +66,7 @@ const LENS_DATA = {
       vd: 81.6,
       glass: "S-FPL51 (OHARA)",
       apd: "inferred",
-      apdNote: "Canon's service drawing identifies this element as UD glass.",
+      apdNote: "Canon's service drawing marks the corresponding production element as UD glass.",
       focalLengthMm: 194.45,
       role: "Positive UD meniscus completing the fixed front subgroup.",
     },
@@ -138,7 +138,7 @@ const LENS_DATA = {
       vd: 81.6,
       glass: "S-FPL51 (OHARA)",
       apd: "inferred",
-      apdNote: "Canon's service drawing identifies this element as UD glass.",
+      apdNote: "Canon's service drawing marks the corresponding production element as UD glass.",
       cemented: "C3",
       focalLengthMm: 55.36,
       role: "Positive UD member of the moving compensator.",
@@ -197,7 +197,7 @@ const LENS_DATA = {
       vd: 53.2,
       glass: "S-BSM22 (OHARA)",
       focalLengthMm: 81.05,
-      role: "Biconvex singlet in the long air space within the relay.",
+      role: "Positive relay singlet that controls the beam diameter at the final pair.",
     },
     {
       id: 15,
@@ -345,7 +345,7 @@ const LENS_DATA = {
     closeFocusM: 1.8,
     keyframes: [0, 0.14085, 0.26646, 0.38773, 0.50484, 0.61782, 0.72698, 0.83243, 0.93434, 1],
     description:
-      "PUBLISHED infinity and 1.8 m positions. The cemented doublet I12 moves 16.041 mm toward the image at close focus. Intermediate positions are calculated for the fixed image plane.",
+      "PUBLISHED D6 at infinity and 1.8 m. The cemented doublet I12 moves 16.041 mm toward the image, shortening D9 by the same amount. Eight intermediate focus positions are calculated for the fixed image plane.",
     conjugates: [
       {
         zoomStation: 0,
