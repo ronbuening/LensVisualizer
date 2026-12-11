@@ -1,86 +1,153 @@
+# CANON EF 80-200mm f/2.8 L
+
 ## Patent Reference and Design Identification
 
-**Patent:** US5059007A, Internally focusing zoom lens; Japanese family JPH02244110A  
-**Priority:** 1989-03-17  
-**Filed:** 1990-03-13 (US)  
-**Granted:** 1991-10-22  
-**Inventor:** Tsunefumi Tanaka  
-**Applicant:** Canon Inc.  
-**Example details:** Numerical Example2, physical original pp8–9, printed cols6–7; Figure2. Absolute millimetres, no scaling.
+**Patent:** US 5,059,007, _Internally focusing zoom lens_\
+**Inventors:** Tsunefumi Tanaka\
+**Assignee:** Canon Inc.\
+**Filed:** March 13, 1990, application 492,589\
+**Published:** October 22, 1991, as granted\
+**Priority:** March 17, 1989, JP 1-65633\
+**Example details:** Figure 2 and the tables in columns 6–7. The prescription uses the printed millimetres at their original scale.
 
-Private production-correlated reconstruction of the original September1989 Canon EF80–200mm f/2.8L, the Magic Drainpipe. It is distinct from FD80–200f/4L and every EF70–200. Sources: [patent](https://patents.google.com/patent/US5059007A/en), [original PDF](https://patentimages.storage.googleapis.com/4d/1c/45/056edbddcf8c84/US5059007.pdf), [Canon museum ef285](https://global.canon/en/c-museum/product/ef285.html), [Canon C21-9502 service p9](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9).
+Canon introduced the EF 80–200mm f/2.8 L in September 1989 for the 35 mm EOS system. Canon lists 16 elements in 13 groups, an eight-blade diaphragm that closes to f/32, a 1.8 m minimum focus distance, 0.13× maximum magnification, a 72 mm filter thread and dimensions of 84 × 185.7 mm. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef285.html) · [Canon EOS-1 Reference Guide, p. 12](https://manualzz.com/doc/63314546/canon-eos-1-reference-guide)
 
-The parent research lane retrieved and manually checked all source glyphs on pp8–9 and Fig2 on physicalp2. Its GooglePDF SHA256 is1d81a2c365dc68f3a2b208dd61fc631cfd783a91e6a286b6faeb1e8a7b04f4ce; USPTO wholePDF SHA2563c6ef2e92bf69713a32984f7ea35ff2919161da304f3049d6875f8771549a3c3. These are parent custody attestations, not local byte custody. Direct download and screenshot limitations are preserved in the historical preflight; no denied route was retried. The indexed certificate of correction on physicalpp11–12 changes wording/symbols, including the infinity distance symbol, not listed optical radii, spacings or glass pairs.
-
-The parent independently matched the exact16/13 anatomy, UD positions E2/E3/E9 and cemented R7–R9 focus doublet. Its common-scale held-out axial fit is3.94px for Example2 versus5.03px for Example1; largest variator residual≈6.5px is mostly a constant offset. Independent factory relative travel≈43/64px compares with source43.95/65.57px. This is converging topology/material/relative-motion evidence, not exact production tolerances or a pure contour RMS. The factory upper80mm cut is closest focus; its lower80/135/200 drawings are infinity and must not be mixed as one pose.
-
-No exact prior build surfaced in retained worker history or bounded local generic filenames. Numeric dedup of1263main data files at pin fb0e8214bd64635e9cb36e06bd35fc0c7b386025 found zero exact/uniform-radius-scale matches/errors. Broader live/PR/3505Checkpoints/main-tree checks were supplied by parent. Only one physical design is represented; SignedStations and CalculatedInterpolation are alternatives, not two catalog entries.
+1. Canon’s service drawing agrees with Numerical Example 2 on the three cemented pairs and the placement of the three UD elements at E2, E3 and E9. The focusing doublet moves toward the image as focus comes closer. Numerical Example 1 uses two air-spaced elements in that position, giving 16 elements in 14 groups. [US 5,059,007](https://patents.google.com/patent/US5059007A/en) · [Canon service manual C21-9502, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
+2. The service drawing shows the same variator and compensator motion. Its 188.7 mm first-to-last vertex span and 39.5 mm back focus are close to the example’s 188.85 mm span and calculated 39.72 mm back focus. Several air spaces inside the rear relay differ by a few millimetres. The comparison strongly associates the example with the production lens. The model reproduces the published patent prescription. [US 5,059,007](https://patents.google.com/patent/US5059007A/en) · [Canon service manual C21-9502, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
 
 ## Optical Architecture
 
-Four positive/negative/positive/positive units comprise a fixed front positive sub-unit E1–E3, a negative focusing cemented sub-unit E4/E5, a negative variator E6–E8, a positive compensator E9/E10 and the fixed positive relay E11–E16. There are16elements/13air-spaced groups with cement seams R8, R13 and R16. Every powered surface is spherical. R2–R3 retains the signed0.10mm air film.
+Four all-spherical groups have positive, negative, positive and positive power. Group I contains the fixed positive subgroup I11 and the negative focusing subgroup I12. Group II is the variator. Group III compensates for the shift in the image as Group II changes the magnification. The variator moves toward the image from wide to telephoto, while the compensator moves imageward and then reverses. Group IV is the fixed relay. [US 5,059,007, cols. 2–6 and Figure 2](https://patents.google.com/patent/US5059007A/en)
 
-The source prints82/135/195mm and f/2.8, with full angular field29.5°–12°. Exact d-line matrices give81.9954458/135.2972100/194.8355661mm; no retune to marketed80/200. Powered tracks188.848/188.847/188.847mm compare with service188.7mm. Source numerical rows omit BFL. Gaussian BFL fromR29 is39.7193483/39.7227119/39.7270777mm, distinct from service39.5mm. That≈.22mm datum/design difference remains disclosed, not erased by moving glass or asserting identical manufacturing values.
+The patent gives f/2.8 and a full field of 29.5°–12°. At its printed infinity stations of 82, 135 and 195 mm, the model gives effective focal lengths of 82.00, 135.30 and 194.84 mm. Canon’s marked range is 80–200 mm at f/2.8. The 62 intermediate zoom positions are calculated on the same image plane, which is 228.5673 mm behind the first vertex. The wide-end paraxial focus sets this plane. [US 5,059,007, cols. 6–7](https://patents.google.com/patent/US5059007A/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef285.html)
 
-The native sensor stays228.5673483mm fromR1, the wide Gaussian reference. Source middle/tele residuals are−2.364/−6.729µm; the sensor does not track the last vertex or best spot. Raw axial fans include a separate service39.5mm-plane comparison, not an alternative production calibration. No assertion that the service dimension equals a paraxial or best-RMS image plane is made.
+The service drawing places the iris immediately ahead of the relay in all four views. The model holds the iris 0.9 mm ahead of R18 and uses an opening radius of 18.18 mm to reproduce f/2.8. Clear apertures follow the drawing where its edges accommodate the beam. Both modeled focus endpoints cover the 35 mm frame corner throughout the zoom. [Canon service manual C21-9502, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
 
 ## Element-by-Element Analysis
 
-| Glass | Faces | Unit/role | nd / Vd |
-|---|---|---|---|
-|E1|R1–R2|Front meniscus correction|1.80518 /25.4|
-|E2|R3–R4|Front low-dispersion positive|1.49700 /81.6|
-|E3|R5–R6|Front low-dispersion positive|1.49700 /81.6|
-|E4|R7–R8|Positive member of focusing cell|1.80518 /25.4|
-|E5|R8–R9|Negative member; focusing cell netnegative|1.67003 /47.3|
-|E6|R10–R11|Variator negative singlet|1.80400 /46.6|
-|E7|R12–R13|Variator cemented correction|1.60311 /60.7|
-|E8|R13–R14|Variator cemented correction|1.84666 /23.9|
-|E9|R15–R16|Low-dispersion compensator positive|1.49700 /81.6|
-|E10|R16–R17|Compensator cemented correction|1.83400 /37.2|
-|E11|R18–R19|Relay positive meniscus|1.80400 /46.6|
-|E12|R20–R21|Relay positive meniscus|1.77250 /49.6|
-|E13|R22–R23|Relay negative correction|1.80518 /25.4|
-|E14|R24–R25|Relay positive collector|1.62230 /53.2|
-|E15|R26–R27|Rear negative meniscus|1.77250 /49.6|
-|E16|R28–R29|Rear positive meniscus|1.72000 /50.2|
+The focal lengths below describe the elements individually in air. The three cemented pairs share surfaces at R8, R13 and R16.
 
-These are architectural interpretations, not independently measured optimization roles.
+### E1 · Negative Meniscus
+
+nd = 1.80518, νd = 25.4. Ohara S-TIH6 equivalent. f = −245.78 mm.
+
+The front meniscus offsets some of the positive power of the two low-dispersion elements behind it. Its higher dispersion helps balance their axial colour.
+
+### E2 · Biconvex Positive
+
+nd = 1.49700, νd = 81.6. Ohara S-FPL51 equivalent. f = +115.78 mm.
+
+This UD element supplies the larger share of positive power in the fixed front subgroup.
+
+### E3 · Positive Meniscus
+
+nd = 1.49700, νd = 81.6. Ohara S-FPL51 equivalent. f = +194.45 mm.
+
+The weaker UD meniscus shares the positive power with E2 and completes I11.
+
+### E4 and E5 · Cemented Focusing Doublet
+
+- E4, biconvex positive. nd = 1.80518, νd = 25.4. Ohara S-TIH6 equivalent. f = +230.32 mm.
+- E5, biconcave negative. nd = 1.67003, νd = 47.3. Ohara S-BAH10 equivalent. f = −131.39 mm.
+
+The pair has a focal length of −310.00 mm. The higher dispersion of the positive member lets the moving pair balance colour while retaining negative power.
+
+### E6 · Biconcave Negative
+
+nd = 1.80400, νd = 46.6. Ohara S-LAH65 equivalent. f = −46.51 mm.
+
+This air-spaced singlet supplies most of the variator’s negative power.
+
+### E7 and E8 · Cemented Variator Doublet
+
+- E7, biconcave negative. nd = 1.60311, νd = 60.7. Ohara S-BSM14 equivalent. f = −43.44 mm.
+- E8, biconvex positive. nd = 1.84666, νd = 23.9. Ohara S-TIH53 equivalent. f = +57.14 mm.
+
+The pair has a focal length of −188.99 mm. Its positive flint member balances colour against the stronger negative member while the pair contributes negative power to Group II.
+
+### E9 and E10 · Cemented Compensator Doublet
+
+- E9, biconvex positive. nd = 1.49700, νd = 81.6. Ohara S-FPL51 equivalent. f = +55.36 mm.
+- E10, negative meniscus. nd = 1.83400, νd = 37.2. Ohara S-LAH60 equivalent. f = −115.55 mm.
+
+The positive UD element and the more dispersive negative meniscus form the positive compensator, with a focal length of +107.01 mm.
+
+### E11 · Positive Meniscus
+
+nd = 1.80400, νd = 46.6. Ohara S-LAH65 equivalent. f = +83.25 mm.
+
+The first element behind the iris begins the positive relay and has the stronger power of its first two menisci.
+
+### E12 · Positive Meniscus
+
+nd = 1.77250, νd = 49.6. Ohara S-LAH66 equivalent. f = +148.44 mm.
+
+The second meniscus shares the positive power and precedes the negative E13 in subgroup IV1.
+
+### E13 · Biconcave Negative
+
+nd = 1.80518, νd = 25.4. Ohara S-TIH6 equivalent. f = −49.83 mm.
+
+This negative element balances the two positive menisci ahead of it in the relay.
+
+### E14 · Biconvex Positive
+
+nd = 1.62230, νd = 53.2. Ohara S-BSM22 equivalent. f = +81.05 mm.
+
+This isolated positive singlet forms IV2. The patent places it forward of the final pair to control the bundle diameter at that pair.
+
+### E15 · Negative Meniscus
+
+nd = 1.77250, νd = 49.6. Ohara S-LAH66 equivalent. f = −98.70 mm.
+
+The negative member of IV3 is convex toward the image and sits just ahead of the final positive meniscus.
+
+### E16 · Positive Meniscus
+
+nd = 1.72000, νd = 50.2. Ohara S-LAL10 equivalent. f = +118.26 mm.
+
+The last element adds positive power to the converging beam before it reaches the film plane.
 
 ## Glass Identification and Selection
 
-All sixteen nd/Vd pairs remain literal. Factory UD positions correspond to the three source1.49700/81.6 elements E2/E3/E9. No commercial glass trade name, supplier, melt, fluorite composition, coating prescription or measured spectral transmission is inferred. Ray results here are monochromatic d-line; approximated color rendering from nd/Vd is not factory chromatic qualification.
+The table lists N and ν without naming the reference line. All 16 pairs agree with d-line catalog values. The Ohara equivalents supply estimated dispersion curves. The manufacturer and melts of the production glass are undocumented in the cited sources.
 
-## Focus and Zoom Mechanisms
+| Ohara equivalent |      nd |   νd | Elements    |
+| ---------------- | ------: | ---: | ----------- |
+| S-TIH6           | 1.80518 | 25.4 | E1, E4, E13 |
+| S-FPL51          | 1.49700 | 81.6 | E2, E3, E9  |
+| S-BAH10          | 1.67003 | 47.3 | E5          |
+| S-LAH65          | 1.80400 | 46.6 | E6, E11     |
+| S-BSM14          | 1.60311 | 60.7 | E7          |
+| S-TIH53          | 1.84666 | 23.9 | E8          |
+| S-LAH60          | 1.83400 | 37.2 | E10         |
+| S-LAH66          | 1.77250 | 49.6 | E12, E15    |
+| S-BSM22          | 1.62230 | 53.2 | E14         |
+| S-LAL10          | 1.72000 | 50.2 | E16         |
 
-Source D6 is2.033mm at infinity and18.074mm at1.8m. Translating only the cemented R7–R9 cell imageward16.041mm necessarily subtracts16.041mm fromD9; all other source internal spacings stay fixed. With per-station Gaussian planes, independent film-to-object distances1799.967/1799.969/1799.974mm and magnifications−.053695/−.088599/−.127588 corroborate the retail1.8m/.13×. With the single native sensor these become1799.967/1800.268/1800.381mm; source rounding is retained. No finite motion is copied from the FD or another EF zoom.
+## Focus Mechanism
 
-The SignedStations variant's normal controls step through only source zoom0/.5/1 and focus0/1. Its underlying ordinary continuous table interpolation is diagnostic only: worst sampled Gaussian drift1.67521mm; nearest-object range can reach2249.49mm between anchors. Do not call that continuous zoom qualified.
+Only the cemented subgroup I12 moves during focusing. The patent gives D6 as 2.033 mm at infinity and 18.074 mm at 1.8 m. That 16.041 mm imageward travel reduces the gap D9 by the same amount, leaving the first subgroup and variator fixed at each zoom setting.
 
-The separate CalculatedInterpolation variant preserves every source anchor within floating-point split tolerance. It samples65positive-gap zoom positions: D9 progresses through the source anchors, D14 is solved for the linearly interpolated source Gaussian reference, and D17 follows the source total length. This retains the small source plane residual rather than refocusing endpoints. Compensator reversal is allowed; minimumD17=.991873mm, minimumD14=.832mm. No negative gap or radius tweak is used. Thirty-three focus samples solve intermediate inverse-distance labels between the exact signed endpoints. Neither set of calculated samples is measured production cam data.
+| Position | D6 at infinity | D6 at 1.8 m | D9 at infinity | D9 at 1.8 m, calculated |
+| -------- | -------------: | ----------: | -------------: | ----------------------: |
+| 82 mm    |       2.033 mm |   18.074 mm |      18.702 mm |                2.661 mm |
+| 135 mm   |       2.033 mm |   18.074 mm |      45.804 mm |               29.763 mm |
+| 195 mm   |       2.033 mm |   18.074 mm |      59.141 mm |               43.100 mm |
 
-Actual native513-position interpolation is monotonic in EFL with9.057µm worst Gaussian plane residual. Nearest-film distance ranges1799.967–1800.696mm. The worst intermediate Builder focus-label plane residual is6.193µm. Optical results at calculated zoom .25/.75 are tested separately; no unsourced extrapolation beyond the given range.
+The patent leaves the distance datum unspecified. At the printed close spacing, 1.8 m measured from the image plane fits all three zoom positions within 0.007 mm of paraxial image shift. Measuring from the first vertex gives errors of 0.58–3.22 mm. Intermediate focus positions are calculated on the fixed plane. The model reaches about 0.128× at the long end, close to Canon’s specified 0.13×. [US 5,059,007, col. 7](https://patents.google.com/patent/US5059007A/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef285.html)
 
-## Iris, Rims and Physical Clearance
+## Chromatic Correction Strategy
 
-Fig2 identifies S inD17, toward R18, but gives no numerical offset/opening/cam. The primary estimate places it80percent throughD17 fromR17. Half-gap and95percent placements are separately bracketed with f/2.8 recalibration; none is claimed as measured hardware. Main iris movement is estimated, and the downstream factory fixed flare mask is omitted because its opening is unknown. No baffle is fabricated.
+Canon’s drawing identifies the two positive elements in I11 and the positive member of the compensator as UD glass. In the front subgroup, the two UD elements share the positive power behind the denser negative meniscus. In Group III, the positive UD element is cemented to a high-index negative meniscus. The moving negative focusing doublet balances its own colour by using a higher-dispersion glass for its positive member. [Canon EOS-1 Reference Guide, p. 12](https://manualzz.com/doc/63314546/canon-eos-1-reference-guide) · [Canon service manual C21-9502, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9) · [US 5,059,007, cols. 3–4](https://patents.google.com/patent/US5059007A/en)
 
-Paraxial entrance calibration gives estimated full-open stop radii18.12018/18.19228/18.19172mm. Native focus does not resize the iris. Exact marginal image NA gives geometric working f-number≈2.83 at both infinity and near because the focusing cell lies ahead of the stop; simple unit-extension macro factors do not describe this system. These are computed values, not measured factory pupils. Eight blades and f/32 minimum come from Canon.
+## Patent Design Conditions
 
-Clear radii are explicitly estimated, with the front retained at35.5mm (within72mm filter envelope). Initial undersized middle/rear estimates clipped axial rays. The final caps follow the source-open positive-propagation envelope plus small margins and physically safe rear coverage. The smallest passing native staged per-model gap-sag allowance is0.948; default0.900 fails the refined R11–R12 estimate. Trials through0.947 and the0.948 pass are retained. This is not a default/no-override claim; global checks remain unchanged and true clearance is not waived.
+For the positive and negative members of I12, condition (1) places the index difference between 0.1 and 0.2 and the reverse Abbe difference between 10 and 30. The printed pair gives 0.13515 and 21.9. Condition (2) requires the absolute radii of the facing surfaces to exceed the telephoto focal length. Both faces share R8, with a magnitude of 215.91 mm against the stated 195 mm. The prescription satisfies both conditions. [US 5,059,007, col. 4 and claims 3–5](https://patents.google.com/patent/US5059007A/en)
 
-All source and calculated sampled geometry retains positive co-radial clearance, minimum0.100mm at the front air film. R11/R12 cap15.65mm leaves about.27mm actual air; the allowance admits the required source-open axial bundle without intersecting surfaces. No surface curvature, glass, signed spacing, field or front opening was changed to chase corner passage. No trim or fictional rim land is added.
+## Sources
 
-## Ray Coverage, Sharpness and Remaining Limits
-
-All tested source-open axial bundles at the three source infinity/nearest stations pass193/193 with native/independent Snell parity; calculated .25/.75 checks also pass. Native aiming has no false rejection of admitted light. Mathematical continuations failing only after an estimated cap are not admitted rays. All54tested chief rays pass, with minimum radial cap margin2.145mm: no tested field has a central pupil hole or zero support.
-
-Full36×24corner at f/2.8 retains78/40/44 of193 targets at infinity, and73/35/40 near; weighted launch-area fractions .408/.203/.256 and .382/.191/.248. At f/8 the same infinity counts are193/132/161 and near193/123/153. This is substantial cap/stop-dependent vignetting, not measured factory illumination. Stop sensitivity does not eliminate it. The unknown flare opening could further reduce light. Corner D80 is conditional on retained rays; smaller spots after clipping must not be presented as full-pupil quality.
-
-At fixed native plane, axial f/2.8 geometric D80 is37.22/17.19/20.21µm infinity and39.54/28.09/64.64µm near. At the corner f/2.8 retained D80 is21.60/24.95/27.73µm infinity and41.29/10.48/18.31µm near; f/8 corner D80 is8.25/22.70/29.14µm infinity and34.53/5.16/7.65µm near. These are d-line geometric spots without diffraction/coatings/sensor effects, not calibrated MTF or measured lens performance.
-
-Signed endpoint fields14.75°/6° and the separately solved actual frame corner are both traced. The tele full-frame corner extends beyond the printed6°semi-field; no claim that source angular coverage certifies a larger field is made, and no field crop conceals that test. Intermediate field is defined by actual21.6333mm image radius, not an invented signed mid angle.
-
-Parent holds the original Fig4 raster; this executor could not inspect it, so no pointwise source aberration-curve match is claimed. Axial-fan-results.json supplies normalized pupil radii, d-line longitudinal crossings and transverse fans at all six source states for that comparison. Wide infinity LSA spans roughly−.145 to+.012mm; near tele reaches−.245mm. The near tele axial degradation and strong estimated corner pupil loss remain visible review evidence, not tuned away.
-
-Native TypeScript/typecheck, source audit, import/export/reload and local LensBuilder desktop1440×1000/compact390×844 passed. Source-only controls avoid unqualified intermediate states; the calculated alternative exposes the labeled inferred path. The four exact browser exports, native analysis traces,213targeted tests, dense geometry and deterministic replay are preserved. This is a private computational review candidate, not a released or calibrated as-built lens. Parent must review pupil assumptions/source curves before batch acceptance.
+- Tsunefumi Tanaka, _Internally focusing zoom lens_. [US 5,059,007](https://patents.google.com/patent/US5059007A/en) · [Japanese family publication JP H02-244110 A](https://patents.google.com/patent/JPH02244110A/en)
+- Canon Camera Museum, EF 80–200mm f/2.8 L specifications. [English](https://global.canon/en/c-museum/product/ef285.html) · [Japanese](https://global.canon/ja/c-museum/product/ef285.html)
+- Canon _EOS-1 Reference Guide_, p. 12. [Guide](https://manualzz.com/doc/63314546/canon-eos-1-reference-guide)
+- Canon service manual for the EF 80–200mm f/2.8 L and EF 20–35mm, reference C21-9502, “Controls and Optical Schematic,” printed p. 7. [Service manual](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
