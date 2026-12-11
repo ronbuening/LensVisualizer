@@ -10,8 +10,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * track ratio and group powers disagree with the prescription. The first
  * two Abbe numbers appear transposed and are retained as printed.
  *
- * Clear radii follow Tokina's optical section with adjustments for the
- * axial beam and the narrow L8/L9 gap. The fixed diaphragm is estimated
+ * Clear radii follow Tokina's optical section, with flat lands across
+ * the narrow L8/L9 gap. The fixed diaphragm is estimated
  * 13.5 mm behind R16 at infinity. Its opening is calculated for f/2.8.
  */
 const LENS_DATA = {
@@ -191,20 +191,20 @@ const LENS_DATA = {
       label: "1",
       R: 161.538,
       d: 15.693,
-      sd: 54.49,
+      sd: 53.5,
       medium: 1,
     },
     {
       label: "2",
       R: -307.317,
       d: 0.42,
-      sd: 54.35,
+      sd: 53.5,
     },
     {
       label: "3",
       R: 108.882,
       d: 17.508,
-      sd: 49.95,
+      sd: 49.6,
       medium: 2,
     },
     {
@@ -248,7 +248,7 @@ const LENS_DATA = {
       label: "10",
       R: 129.744,
       d: 1.539,
-      sd: 23.46,
+      sd: 23.4,
       medium: 6,
     },
     {
@@ -274,14 +274,14 @@ const LENS_DATA = {
       label: "14",
       R: 153.282,
       d: 2.871,
-      sd: 20.49,
+      sd: 20.17,
       rimExtensionSd: 22.5,
     },
     {
       label: "15",
       R: -142.38,
       d: 4.206,
-      sd: 20.49,
+      sd: 20.17,
       rimExtensionSd: 22.5,
       medium: 9,
     },
@@ -379,7 +379,7 @@ const LENS_DATA = {
     },
   ],
   checks: {
-    gapSagFrac: 0.996,
+    gapSagFrac: 0.965,
   },
 } satisfies LensDataV2Input;
 

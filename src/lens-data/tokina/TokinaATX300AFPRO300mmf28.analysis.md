@@ -14,14 +14,14 @@
 Three features strongly link Example 1 to the AT-X 300 AF PRO.
 
 1. Tokina's 2002/2003 optical section matches all 15 glass vertex spacings within about 0.3 mm, as well as the shapes of all nine elements. Both designs have seven air-separated components, with cemented pairs at L4/L5 and L6/L7. [Tokina 2002/2003 Product Catalog, PDF pp. 3 and 7](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3)
-2. The section shows the same two negative groups moving toward the image together, with a fixed diaphragm behind the glass. Tokina identifies two SD elements in the first group. Example 2 has one glass pair in this dispersion class and a wider half-field of 6.05°. [Tokina 2002/2003 Product Catalog, PDF p. 3](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3) · [Tokina specifications, 2006 Japanese camera catalog, PDF p. 53](https://www.5701-9101.com/camera/2006.pdf#page=53)
-3. Example 1 gives 299.99 mm and f/2.80, matching the marketed 300 mm and f/2.8. Its printed 8.4° full field is close to Tokina's 8°20′ diagonal field on 35 mm film. Tokina lists a nine-blade diaphragm, an f/32 minimum aperture and Nikon F, Canon EF and Minolta A (Sony A) versions. [Tokina specifications, 2006 Japanese camera catalog, PDF p. 53](https://www.5701-9101.com/camera/2006.pdf#page=53) · [AllPhotoLenses mount listings](https://allphotolenses.com/lenses/item/c_1776.html)
+2. The section shows the same two negative groups moving toward the image together, with a fixed diaphragm behind the glass. Tokina identifies two SD elements in the first group. Example 2 has one glass pair in this dispersion class and a wider half-field of 6.05°. [Tokina 2002/2003 Product Catalog, PDF p. 3](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3) · [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/)
+3. Example 1 gives 299.99 mm and f/2.80, matching the marketed 300 mm and f/2.8. Its printed 8.4° full field is close to Tokina's 8°20′ diagonal field on 35 mm film. Tokina lists a nine-blade diaphragm, an f/32 minimum aperture and Nikon F, Canon EF and Sony A versions. [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/) · [AllPhotoLenses mount listings](https://allphotolenses.com/lenses/item/c_1776.html)
 
 ## Optical Architecture
 
 The all-spherical telephoto has four optical groups with powers positive, negative, positive and negative. Group I collects and converges the beam through three fixed singlets. Group II is a movable negative doublet. Group III is a fixed positive doublet. Group IV consists of two air-spaced singlets with a net negative power and moves in tandem with Group II. The first glass vertex is 262.255 mm from the calculated infinity image.
 
-The patent gives radii, refractive indices, Abbe numbers and two axial spacing rows. The clear radii are estimated from Tokina's section, with allowances for the full axial beam and flat lands across the narrow L8/L9 air gap. The same drawing places the fixed diaphragm 13.5 mm behind the last glass at infinity. Its aperture radius is calculated for f/2.8. [Tokina 2002/2003 Product Catalog, IRF section, PDF p. 3](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3)
+The patent gives radii, refractive indices, Abbe numbers and two axial spacing rows. The clear radii are read from Tokina's section, with flat lands across the narrow L8/L9 air gap. The same drawing places the fixed diaphragm 13.5 mm behind the last glass at infinity. Its aperture radius is calculated for f/2.8. [Tokina 2002/2003 Product Catalog, IRF section, PDF p. 3](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3)
 
 ## Element-by-Element Analysis
 
@@ -71,7 +71,7 @@ The final positive flint partly offsets L8's negative power and bends the beam b
 
 Seven elements match six catalog curves at the helium d-line coordinates. The curves approximate dispersion. The production glass suppliers and melts remain unknown. The model uses helium d as an approximate reference because the patent does not specify a wavelength for the table.
 
-The two front pairs, 1.49700/90.30 and 1.45600/81.60, appear to have their Abbe numbers transposed. Swapping them would give coordinates for FCD1-class and S-FPL52-class low-dispersion crowns. Example 2 prints 1.49700/81.60, and the swap brings the paraxial F-line focus closer to the coincidence with d shown in Fig. 2. The model retains both printed pairs. Tokina names the two front SD glasses FK01 and FK02. [Tokina specifications, 2006 Japanese camera catalog, PDF p. 53](https://www.5701-9101.com/camera/2006.pdf#page=53)
+The two front pairs, 1.49700/90.30 and 1.45600/81.60, appear to have their Abbe numbers transposed. Swapping them would give coordinates for FCD1-class and S-FPL52-class low-dispersion crowns. Example 2 prints 1.49700/81.60, and the swap brings the paraxial F-line focus closer to the coincidence with d shown in Fig. 2. The model retains both printed pairs.
 
 ## Focus Mechanism
 
@@ -84,7 +84,7 @@ Groups II and IV move 10.338 mm toward the image while Groups I and III and the 
 | D12, Group III to IV | 4.206 mm | 14.544 mm |
 | R16 to fixed diaphragm | 13.500 mm | 3.162 mm |
 
-The first three gaps come from the patent. The diaphragm gap follows from its estimated fixed position. The intermediate spacings follow the paraxial focus relation with the image plane fixed. The model stops at the patent's 1:7.5 state, which focuses at 2.577 m from the image plane. Tokina specifies 2.4 m and 1:7 for the production lens. [Tokina specifications, 2006 Japanese camera catalog, PDF p. 53](https://www.5701-9101.com/camera/2006.pdf#page=53)
+The first three gaps come from the patent. The diaphragm gap follows from its estimated fixed position. The intermediate spacings follow the paraxial focus relation with the image plane fixed. The model stops at the patent's 1:7.5 state, which focuses at 2.577 m from the image plane. Tokina specifies 2.4 m and 1:7 for the production lens. [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/)
 
 ## Model Scope and Limitations
 
@@ -96,5 +96,5 @@ The model reaches the 35 mm frame corner at both printed focus states. The clear
 
 - [JP S61-215513 A, publication record](https://patents.google.com/patent/JPS61215513A/ja). The gazette gives the Example 1 prescription on PDF p. 3, the section on p. 4 and aberration figures on p. 5.
 - [Tokina 2002/2003 Product Catalog](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf). PDF pp. 3, 7 and 11 give the IRF section, lens description and specifications.
-- [Tokina specifications, 2006 Japanese camera catalog](https://www.5701-9101.com/camera/2006.pdf#page=53). PDF p. 53 gives the front SD glass designations, close focus, reproduction ratio, diaphragm and mount options.
+- [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/), for the construction, two SD elements, minimum focus, reproduction ratio, diaphragm and mount versions.
 - [AllPhotoLenses product listing](https://allphotolenses.com/lenses/item/c_1776.html). Identifies the Minolta/Sony A mount and 35 mm SLR format.
