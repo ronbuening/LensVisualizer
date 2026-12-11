@@ -12,17 +12,17 @@ The 16 radii with their signs, 15 intervals through the assembly and nine refrac
 
 ## First-Order Check
 
-| Quantity | Patent at 300 mm scale | Model |
-| --- | ---: | ---: |
-| Infinity effective focal length | 300 mm | 299.992 mm |
-| Infinity f-number | f/2.8 | f/2.80 |
-| First to last glass vertex, infinity | 152.007 mm | 152.007 mm |
-| Back focus from R16, infinity | 84.102 mm | 110.248 mm |
-| Back focus from R16, near | 73.764 mm | 99.910 mm |
-| First glass vertex to image, infinity | 236.109 mm | 262.255 mm |
-| L/F, infinity | 0.787 | 0.874 |
-| Infinity half-field | 4.2° | 4.1° to the 35 mm frame corner |
-| Near reproduction ratio | 1:7.5 | 1:7.500 at 2.577 m |
+| Quantity                              | Patent at 300 mm scale |                          Model |
+| ------------------------------------- | ---------------------: | -----------------------------: |
+| Infinity effective focal length       |                 300 mm |                     299.992 mm |
+| Infinity f-number                     |                  f/2.8 |                         f/2.80 |
+| First to last glass vertex, infinity  |             152.007 mm |                     152.007 mm |
+| Back focus from R16, infinity         |              84.102 mm |                     110.248 mm |
+| Back focus from R16, near             |              73.764 mm |                      99.910 mm |
+| First glass vertex to image, infinity |             236.109 mm |                     262.255 mm |
+| L/F, infinity                         |                  0.787 |                          0.874 |
+| Infinity half-field                   |                   4.2° | 4.1° to the 35 mm frame corner |
+| Near reproduction ratio               |                  1:7.5 |             1:7.500 at 2.577 m |
 
 The paraxial image is 96.748 mm behind the fixed diaphragm. It lies within 0.001 mm of the model plane at infinity. At the exact printed 1:7.5 magnification, the object distance is 2314.43 mm from R1 and the paraxial image is 0.0022 mm behind the plane. At the closest in-focus distance, the modeled magnification is −0.133325.
 
@@ -30,21 +30,21 @@ The surfaces stay clear of each other and the drawn outlines retain their full r
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** Tokina's infinity section was scaled to the 152.007 mm span from R1 to R16. The maker's rims allow f/2.80 at infinity, compared with f/2.88 using Fig. 1 of the patent. R1, R2, R3 and R10 keep the drawing readings of 53.50, 53.50, 49.60 and 23.40 mm. The f/2.8 beam at infinity needs 52.74, 52.48, 48.15 and 22.54 mm at those surfaces. R14 and R15 use 20.17 mm clear radii, enough for the infinity beam, with flat lands out to the drawn 22.50 mm. The curved profiles would meet at about 20.54 mm across the 2.871 mm gap. The model allows the profiles to occupy up to 96.5% of the gap (`checks.gapSagFrac` 0.965). [Tokina IRF section](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3)
+- **Clear radii.** Tokina's infinity section was scaled to the 152.007 mm span from R1 to R16. The maker's rims allow f/2.80 at infinity, compared with f/2.88 using Fig. 1 of the patent. R1, R2, R3 and R10 keep the drawing readings of 53.50, 53.50, 49.60 and 23.40 mm. The f/2.8 beam at infinity needs 52.74, 52.48, 48.15 and 22.54 mm at those surfaces. R14 and R15 use 20.17 mm clear radii, enough for the infinity beam, with flat lands out to the drawn 22.50 mm. The curved profiles would meet at about 20.54 mm across the 2.871 mm gap. The model allows the profiles to occupy up to 96.5% of the gap (`checks.gapSagFrac` 0.965). Fig. 1 draws L9 about 1.3 mm lower than L8, ending it close to where the curved faces meet. Tokina's section draws both elements to one height with flat, touching rims, which the lands reproduce. [Tokina IRF section](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3)
 - **Diaphragm.** The optical section puts the diaphragm 13.5 mm behind R16 at infinity. It stays fixed as Group IV moves. The calculated semi-diameter is 17.277 mm at f/2.8. Tokina specifies nine blades and a minimum aperture of f/32. [Tokina IRF section](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3) · [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/)
 - **Focus.** Groups II and IV share a 10.338 mm rearward travel. D6 + D9 is 76.344 mm, D9 + D12 is 20.010 mm, and D12 plus the R16-to-diaphragm clearance is 17.706 mm. These sums stay fixed. The largest paraxial image displacement at the quarter points between positions is 0.0182 mm with nine calculated positions. With eight calculated positions it exceeds 0.02 mm along the same movement.
 - **Glass.** The patent leaves the index reference unspecified. Correcting the transposed L1/L2 Abbe numbers brings all nine pairs into agreement with d-line catalog rows. The model uses those dispersion curves. Differences below are catalog minus model.
 
-| Element | Catalog equivalent | Δn | Δν |
-| --- | --- | ---: | ---: |
-| L1 | S-FPL51 (Ohara) | −0.000001 | −0.05 |
-| L2 | S-FPL52 (Ohara) | −0.000001 | −0.01 |
-| L3 | S-NBH8 (Ohara) | −0.000003 | +0.01 |
-| L4 | S-FTM16 (Ohara) | +0.000001 | +0.01 |
-| L5 | BSL3 (Ohara) | −0.000002 | +0.03 |
-| L6 | PBM25 (Ohara) | 0.000000 | +0.00 |
-| L7 and L8 | S-BAL35R (Ohara) | 0.000000 | −0.04 |
-| L9 | E-FD1L (Hoya) | 0.000000 | 0.00 |
+| Element   | Catalog equivalent |        Δn |    Δν |
+| --------- | ------------------ | --------: | ----: |
+| L1        | S-FPL51 (Ohara)    | −0.000001 | −0.05 |
+| L2        | S-FPL52 (Ohara)    | −0.000001 | −0.01 |
+| L3        | S-NBH8 (Ohara)     | −0.000003 | +0.01 |
+| L4        | S-FTM16 (Ohara)    | +0.000001 | +0.01 |
+| L5        | BSL3 (Ohara)       | −0.000002 | +0.03 |
+| L6        | PBM25 (Ohara)      |  0.000000 | +0.00 |
+| L7 and L8 | S-BAL35R (Ohara)   |  0.000000 | −0.04 |
+| L9        | E-FD1L (Hoya)      |  0.000000 |  0.00 |
 
 ## Product Identification
 
@@ -59,6 +59,10 @@ Tokina's AT-X 300AF PRO section matches the shapes and all 15 vertex spacings of
 - The production identification gives Tokina Optical Co., Ltd. as the patent applicant and records a full-frame 300 mm f/2.8 lens with Nikon F, Canon EF and Minolta/Sony A versions. Tokina's f/2.8–32 range and nine-blade diaphragm set the aperture scale and blade count. [Tokina 2002/2003 Product Catalog, PDF p. 11](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=11) · [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/)
 
 At infinity the model gives 299.992 mm effective focal length, f/2.80 and 110.248 mm back focus from R16. The estimated position of the diaphragm gives a calculated radius of 17.28 mm.
+
+2026-12-11 rim review:
+
+- The rims were compared again with Fig. 1 and the maker's drawing; none changed.
 
 ## Remaining Questions
 
