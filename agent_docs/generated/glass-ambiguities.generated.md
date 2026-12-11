@@ -12,9 +12,9 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1323** lenses scanned
-- **14036** glass elements examined
-- **2696** elements have multiple coordinate-compatible candidates
+- **1332** lenses scanned
+- **14085** glass elements examined
+- **2697** elements have multiple coordinate-compatible candidates
 - **494** lens files are affected
 - **276** ambiguous elements retain authored dPgF at the runtime g-line, independent of the selected catalog row
 - **118** ambiguous elements provide complete C/F/g indices and bypass catalog dispersion entirely
@@ -23,7 +23,7 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 |---|---:|
 | Smallest reference-index residual | 1572 |
 | Evidence-source priority | 826 |
-| Vendor context | 284 |
+| Vendor context | 285 |
 | Stable canonical-name order | 12 |
 | Smallest Abbe residual | 2 |
 
@@ -654,6 +654,7 @@ resolves for. Per-candidate residuals are one `explainCompatibleGlassResolution`
 | `S-TIM28 / L-TIM28 (OHARA)` | 1.68948 / 31.00 (d) | L-TIM28 — smallest d-line \|Δn\| (5.1e-7 vs 5.5e-4) | S-TIM28 (Ohara, name, vendor ✓) | 1 | [LEICA APO-SUMMICRON 43mm f/2 ASPH. (Leica Q3 43)](../../src/lens-data/leica/LeicaAPO43mmf2.data.ts) L6 |
 | `N-KZFS5 (Schott) / S-NBH5 (OHARA) — catalog equivalents (ne 1.65803 / νe 39.5)` | 1.65800 / 39.00 (e) | S-NBH5 — smallest e-line \|Δn\| (2.6e-5 vs 3.1e-5) | N-KZFS5 (Schott, name, vendor ✓) | 4 | [LEICA APO-SUMMICRON-M 35mm f/2 ASPH.](../../src/lens-data/leica/LeicaAPO35mmf2.data.ts) L2 |
 | `N-BAF10 (Schott; legacy BaF10 — e-line match ne = 1.67341, νe = 46.83)` | 1.67340 / 46.80 (e) | N-BAF10 — Annotation vendor context matches Schott. | BAF10 (Hoya, name, vendor ✗) | 1 | [LEICA ELCAN 50mm f/2](../../src/lens-data/leica/LeicaElcan50mmf2.data.ts) L2 |
+| `E-FD13 (Hoya; SF13-class dense flint — e-line proxy ne = 1.74707, νe = 27.54; supplier unconfirmed)` | 1.74710 / 27.40 (e) | E-FD13 — Annotation vendor context matches Hoya. | SF13 (Sumita, name, vendor ✗) | 1 | [LEICA ELCAN 50mm f/2](../../src/lens-data/leica/LeicaElcan50mmf2.data.ts) L3 |
 | `K-LaSFn16 (SUMITA catalog equivalent of LaF21, catalog ne 1.79226 / νe 47.17; patent ne 1.79227 / νe 47.15; production supplier unspecified)` | 1.79227 / 47.15 (e) | K-LaSFn16 — direct name evidence outranks alias evidence. | N-LAF21 (Schott, alias, vendor ✗) | 1 | [LEICA ELMARIT 28mm f/2.8 (11801)](../../src/lens-data/leica/LeicaElmarit28mmf28.data.ts) L3 |
 | `N-LAK9 catalog equivalent (Schott; patent coordinate 691548; production supplier unspecified)` | 1.69100 / 54.80 (d) | N-LAK9 — direct name evidence outranks six-digit code evidence. | K-LaK9 (Sumita, code, vendor ✗, preferred code row) | 1 | [LEICA ELMARIT 90mm f/2.8](../../src/lens-data/leica/LeicaElmarit90mmf28.data.ts) L1 |
 | `E-FD7 catalog equivalent (exact patent code 640346; production supplier unspecified)` | 1.63980 / 34.60 (d) | E-FD7 — direct name evidence outranks six-digit code evidence. | J-SF7 (Hikari, code, alternate code row) | 1 | [LEICA ELMARIT 90mm f/2.8](../../src/lens-data/leica/LeicaElmarit90mmf28.data.ts) L3 |

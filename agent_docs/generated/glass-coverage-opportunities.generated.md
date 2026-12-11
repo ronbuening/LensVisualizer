@@ -9,9 +9,9 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1323** lenses scanned (**1297** visible)
-- **12716 / 14042** non-air surfaces use strict catalog Sellmeier data (90.6%)
-- **12735 / 14042** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.7%)
+- **1332** lenses scanned (**1306** visible)
+- **12753 / 14091** non-air surfaces use strict catalog Sellmeier data (90.5%)
+- **12772 / 14091** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.6%)
 - **1** mismatch surfaces in Sweep 1 across **1** lens files
 - **1** Sweep 1 surfaces have a matching untracked local patent PDF
 - **310** code-only missing-Sellmeier elements in Sweep 2: **27** active unreviewed, **179** self-recording explicit dispositions, **0** dispositions missing any review record
