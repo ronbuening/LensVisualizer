@@ -1,26 +1,20 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * US 5,337,187, Embodiment 1. Table 1 prints r8 as +25.386 mm. The negative sign
- * restores the stated focal range and back focus, and agrees with Figures 1 and 7–9.
- * The second Table 1 heading reads 30.000 mm. Its spacings trace to 49.999 mm,
- * and the text, Tables 2, 7 and 8, and Figure 7 give 50 mm.
- *
- * The infinity spacings are the six Table 1 settings and 54 additional settings
- * from Table 6, obtained by differencing its group positions. D5 and D12 change
- * with focus. The joined D18 + D19 gap and back focus change only with zoom.
- * Figure 1 shows r19 as an undimensioned flare stop. The model leaves that
- * plane out and joins the air spaces on either side.
- *
- * Table 2 gives G2 travel to 0.85 m at the six Table 1 settings. Other 0.85 m
- * settings and the intermediate focus spacings are calculated for the fixed image plane.
- * The iris travels with G3 at r13. Its estimated 8.12 mm radius is held through
- * zoom. Station f-numbers are the ones that radius gives; it reproduces the printed
- * f/3.6 and f/4.6 ends, and the printed 3.9-4.4 at the middle settings within rounding.
- * The patent names no spectral line and only 7 of 13 pairs equal catalog d-line
- * coordinates, so every glass keeps an unmatched label and is traced from its printed
- * index and Abbe number.
- * The clear rims follow Figure 1, with r24 set to 10.6 mm for air-gap clearance.
+ * US 5,337,187, Embodiment 1. Table 1 prints r8 as 25.386 mm without its minus sign.
+ * The correction restores the stated focal range and back focus and agrees with Figures 1 and 7–9.
+ * The 30.000 mm heading is a misprint for 50 mm. Its spacings give 49.999 mm, and the text,
+ * Tables 2, 7 and 8, and Figure 7 give 50 mm.
+ * The 60 infinity stations use six Table 1 settings and differences of the group positions
+ * in Table 6. D5 and D12 vary with focus. The joined D18 + D19 gap and back focus vary only
+ * with zoom. Figure 1 leaves the r19 flare-stop opening unspecified, so its plane is omitted.
+ * Each station has eight focus settings. Table 2 supplies six of the 0.85 m states.
+ * Other near and intermediate spacings are calculated for the fixed image plane.
+ * The iris at r13 travels with G3. Its estimated 8.12 mm radius stays fixed and gives each
+ * station's f-number, from f/3.6 to f/4.6. The clear rims follow Figure 1, with
+ * a flat land at r7 and r24 held to 10.6 mm for air-gap clearance.
+ * The patent names no spectral line. Only 7 of 13 pairs match catalog d-line coordinates,
+ * so every glass is labeled Unmatched and traced from its printed index and Abbe number.
  */
 
 const LENS_DATA = {
@@ -51,7 +45,7 @@ const LENS_DATA = {
       "13 ELEMENTS / 10 GROUPS",
       "1 ASPHERICAL ELEMENT",
       "DESIGN f = 36–103 mm",
-      "DESIGN F/3.6–4.6",
+      "DESIGN F/3.6",
       "INTERNAL FOCUS",
     ],
   },
@@ -129,7 +123,7 @@ const LENS_DATA = {
         "The patent does not state a spectral line. The printed values are traced using the d-line convention.",
       focalLengthMm: -25.51,
       glass: "Unmatched (nd 1.67025 / νd 57.6)",
-      role: "Aspherical front element of the internal focusing unit.",
+      role: "Negative front element of the focusing unit. Nikon used a hybrid asphere on its object face.",
     },
     {
       id: 5,
@@ -732,7 +726,7 @@ const LENS_DATA = {
     closeFocusM: 0.85,
     keyframes: [0, 0.09, 0.195, 0.3175, 0.455, 0.6125, 0.7925, 1],
     description:
-      "PUBLISHED: G2 alone moves toward the object, by 1.04–4.08 mm from infinity to 0.85 m at the six Table 2 zoom settings. The 0.85 m positions elsewhere and the intermediate focus spacings are calculated.",
+      "PUBLISHED: G2 alone moves toward the object. Table 2 gives 1.04–4.08 mm of travel from infinity to 0.85 m, measured from the film plane, at six zoom settings. The other 0.85 m positions and six intermediate positions per zoom setting are calculated.",
     conjugates: [
       {
         zoomStation: 0,
@@ -1047,7 +1041,7 @@ const LENS_DATA = {
     },
   },
   aperture: {
-    fStops: [3.5, 4, 5.6, 8, 11, 16, 22],
+    fStops: [3.5, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
     blades: 7,
   },

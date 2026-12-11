@@ -10,13 +10,15 @@
 **Published:** August 9, 1994\
 **Example details:** Figure 1, Tables 1–2 and 6–8, and Figures 7–12
 
-The patent's sole numerical prescription, Embodiment 1, is a strong match for the D IF lens Nikon released in December 1994.
+The patent's sole numerical prescription, Embodiment 1, is a strong match for the D IF lens Nikon released in December 1994. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/)
 
 1. Nikon lists 13 elements in 10 groups, one hybrid aspherical element and internal focusing. Figure 1 shows the same count, with cemented pairs L1/L2, L5/L6 and L9/L10. The prescription places the asphere on the front face of L4, and Table 2 moves only the four-element G2 to focus. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [US 5,337,187](https://patents.google.com/patent/US5337187A/en)
-2. Nikon's JAA74851 repair manual shows the same sequence of glass shapes and cemented pairs, including the biconcave L5. Its wide-end back focus is 41.09 mm at the marked 35 mm setting, close to the patent's 41.122 mm at 36 mm. [Nikon repair manual, p. 2](https://www.manualslib.com/manual/4152410/Nikon-Af-Zoom-Nikkor-35-105mm-F-3-5-45d.html?page=2)
-3. Nikon specifies 0.85 m minimum focus and 1:9.4 maximum magnification. At 0.85 m the patent's telephoto prescription gives 1:9.40. Nikon describes the 1994 lens as a new optical design following the AI-S version and the original 1986 AF version, which shared the earlier optics associated with US 4,699,475. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [Nikon, Tale 71](https://imaging.nikon.com/imaging/information/story/0071/index.html) · [US 4,699,475](https://patents.google.com/patent/US4699475A/en)
+2. Nikon's JAA74851 repair manual shows the same sequence of glass shapes and cemented pairs, including the biconcave L5. Its wide-end back focus is 41.09 mm at the marked 35 mm setting, close to the patent's 41.122 mm at 36 mm. [Nikon repair manual, p. F1](https://www.manualzz.com/doc/24298822/nikon-af-zoom-nikkor-35-105mm-lens-service-manual)
+3. Nikon specifies 0.85 m minimum focus from the film plane and 1:9.4 maximum magnification. At 0.85 m the patent's telephoto prescription gives 1:9.40. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [Nikon's focus-distance convention](https://onlinemanual.nikonimglib.com/faq/en/shooting_issues/af_target_not_in_focus.html)
 
-The production lens is marked 35–105 mm and f/3.5–4.5. The patent gives 36–103 mm and f/3.6–4.6. Nikon lists a seven-blade diaphragm, f/22 minimum aperture and a 52 mm filter thread for the Nikon F lens. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/)
+The D IF introduced new optics. The 1983 AI-S and original 1986 AF lenses shared the earlier design associated with US 4,699,475. Nikon retained those optics in the 1991 AF revision, which added a push-pull zoom mechanism and a focusing ring. [Nikon, Tale 71](https://imaging.nikon.com/imaging/information/story/0071/index.html) · [US 4,699,475](https://patents.google.com/patent/US4699475A/en)
+
+The Nikon F lens covers the 35 mm film frame and is marked 35–105 mm and f/3.5–4.5. The patent gives 36–103 mm and f/3.6–4.6. The production lens has push-pull zoom, a nonrotating 52 mm filter thread and no separate macro setting. Its seven-blade diaphragm closes to f/22. Nikon's repair manual shows the ring marked f/3.5, 5.6, 8, 11, 16 and 22. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [Nikon repair manual, p. L12](https://www.manualzz.com/doc/24298822/nikon-af-zoom-nikkor-35-105mm-lens-service-manual) · [US 5,337,187](https://patents.google.com/patent/US5337187A/en)
 
 ## Optical Architecture
 
@@ -24,7 +26,7 @@ The four moving units have positive, negative, positive and positive power, with
 
 All four units move toward the object as the lens zooms toward telephoto. Table 6 gives about 24.79 mm of travel for G1, 3.72 mm for G2, 16.11 mm for G3 and 18.02 mm for G4. The 60 infinity settings use the six Table 1 prescriptions and 54 additional settings from the group positions in Table 6. The second Table 1 heading prints 30.000 mm, but its spacings give 49.999 mm and the text, Tables 2, 7 and 8, and Figure 7 specify 50 mm.
 
-The aberration plots extend to a 21.6 mm image height, which sets the model’s 43.2 mm analysis diameter. The iris sits at r13, 1.000 mm ahead of L8, and travels with G3. A fixed radius of about 8.12 mm gives f/3.60 at 36 mm and f/4.60 at 103 mm. Its diameter is inferred from the axial pupil heights and f-numbers in Figures 7–9. Figure 1 also shows a fixed flare stop at r19. The model combines the two adjoining air gaps because the flare-stop opening is undimensioned. [US 5,337,187](https://patents.google.com/patent/US5337187A/en)
+The aberration plots extend to a 21.6 mm image height, setting the model's 43.2 mm analysis diameter. The clear radii are estimated from Figure 1, with a flat land at the rear of L4 (r7) and a reduced radius of 10.6 mm at r24 for clearance. The iris sits at r13, 1.000 mm ahead of L8, and travels with G3. An estimated fixed radius of 8.12 mm, inferred from the axial pupil heights and f-numbers in Figures 7–9, gives each station's f-number, from f/3.60 at 36 mm to f/4.60 at 103 mm. Figure 1 also shows a fixed flare stop at r19. The model omits the stop and combines its adjoining air gaps because the figure leaves the opening unspecified. [US 5,337,187](https://patents.google.com/patent/US5337187A/en)
 
 ## Element-by-Element Analysis
 
@@ -110,7 +112,7 @@ The steep concave object face gives L13 negative power, offsetting the two posit
 
 ## Glass Identification
 
-The patent names no glass suppliers or reference spectral line. Seven of the 13 pairs equal catalog d-line coordinates and none equals e-line coordinates within the same narrow tolerances. That is too few to fix the line, so every element keeps an unmatched label, and the trace uses the printed index and Abbe number of each under the usual d-line convention.
+The patent names no glass suppliers or reference spectral line. Within the same tolerances, seven of the 13 pairs match catalog d-line coordinates and none match e-line coordinates. The reference line remains uncertain. All 13 glasses are labeled unmatched and traced from their printed indices and Abbe numbers under the d-line convention.
 
 | Elements | Same d-line coordinates as |      nd |   νd |
 | :------- | :----------------- | ------: | ---: |
@@ -136,7 +138,7 @@ At each zoom setting G2 alone moves toward the object as the focus distance decr
 | :------------------------------- | -----: | -----: | -----: | -----: | -----: | -----: |
 | G2 travel toward the object (mm) | 1.0365 | 1.4832 | 1.8716 | 2.3111 | 3.0486 | 4.0800 |
 
-The model keeps these six close-focus settings. It calculates the 0.85 m setting at the other zoom positions and six intermediate focus settings at each zoom position. Tables 7 and 8 show the patent's alternative cam timings at 1, 1.5, 2, 3 and 5 m. The continuous focus model uses spacings calculated for the fixed image plane between its two endpoints. At 0.85 m the effective focal length falls from 36.00 to 33.68 mm at the wide end and from 103.00 to 74.58 mm at the telephoto end.
+Each zoom position has eight focus settings, from infinity to Nikon's 0.85 m minimum. The model keeps the six printed close-focus positions, calculates the remaining 0.85 m positions and places six intermediate settings for a fixed image plane. Tables 7 and 8 give cam movements at 1, 1.5, 2, 3 and 5 m. They disagree at 1.5 m for the 70, 85 and 103 mm positions. At 0.85 m the effective focal length falls from 36.00 to 33.68 mm at the wide end and from 103.00 to 74.58 mm at the telephoto end. [US 5,337,187](https://patents.google.com/patent/US5337187A/en)
 
 ## Aspherical Surface
 
@@ -156,5 +158,7 @@ The negative fourth- and sixth-order terms reduce peripheral sag relative to the
 
 - [US 5,337,187, _Zoom lens system_](https://patents.google.com/patent/US5337187A/en).
 - [Nikon Imaging Japan, AI AF Zoom Nikkor 35–105mm F3.5–4.5D (IF)](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/).
-- [Nikon JAA74851 repair manual, p. 2, optical and mechanical section](https://www.manualslib.com/manual/4152410/Nikon-Af-Zoom-Nikkor-35-105mm-F-3-5-45d.html?page=2).
+- [Nikon, _AF Zoom-Nikkor 35–105mm f/3.5–4.5D Repair Manual_, JAA74851–R.3370.A, pp. F1 and L12](https://www.manualzz.com/doc/24298822/nikon-af-zoom-nikkor-35-105mm-lens-service-manual).
 - [Nikon, _NIKKOR — The Thousand and One Nights_, Tale 71](https://imaging.nikon.com/imaging/information/story/0071/index.html).
+- [US 4,699,475, _Zoom lens including a wide angle of view_](https://patents.google.com/patent/US4699475A/en).
+- [Nikon, minimum focus distance and focal plane mark](https://onlinemanual.nikonimglib.com/faq/en/shooting_issues/af_target_not_in_focus.html).
