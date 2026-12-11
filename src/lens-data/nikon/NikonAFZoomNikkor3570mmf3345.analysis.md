@@ -14,7 +14,7 @@ Nikon credits Hayashi with the 35–70 mm f/3.3–4.5 zoom sold with the F-501/N
 
 1. The assembly section shows eight elements in seven air-separated components, including one cemented pair in the rear zoom group. All eight element shapes agree, and the service drawing places the diaphragm just behind the pair.
 2. Nikon gives rear-vertex back focus of 45.41 and 67.81 mm at the marked zoom ends. Embodiment 4's total lengths imply 45.447 and 67.847 mm. The 0.037 mm offset is the same at both ends, and the rear group travels 22.40 mm in both cases.
-3. Embodiment 1 has seven elements. Embodiments 2 and 3 share Fig. 2, but their implied wide and tele back-focus pairs are 45.757/69.935 mm and 45.624/67.151 mm. Embodiments 5–7 show different profiles and specify a constant f/3.55. [Patent figures and tables](https://patents.google.com/patent/US4770509A/en) · [Nikon service drawing](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=14)
+3. Embodiment 1 has seven elements. Embodiments 2 and 3 share Fig. 2 with Embodiment 4, but their implied wide and tele back-focus pairs are 45.757/69.935 mm and 45.624/67.151 mm. Embodiments 5–7 show different profiles and specify a constant f/3.55. [Patent figures and tables](https://patents.google.com/patent/US4770509A/en) · [Nikon service drawing](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=14)
 
 ## Optical Architecture
 
