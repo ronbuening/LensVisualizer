@@ -24,14 +24,14 @@ and 13.94 mm and a paraxial focal length and back focus of 81.25 and 37.82 mm.
 
 ## First-Order Check
 
-| Quantity                        | Factory sheet |      Model |
-| ------------------------------- | ------------: | ---------: |
-| Paraxial effective focal length |      81.92 mm |  81.916 mm |
-| Paraxial back focal distance    |      38.42 mm |  38.423 mm |
-| Last vertex to film             |      38.42 mm |   38.42 mm |
-| First to last glass vertex      |      46.41 mm |   46.41 mm |
-| Working aperture at infinity    |         f/2.8 |     f/2.80 |
-| Full field                      |           30° |        30° |
+| Quantity                        | Factory sheet |     Model |
+| ------------------------------- | ------------: | --------: |
+| Paraxial effective focal length |      81.92 mm | 81.916 mm |
+| Paraxial back focal distance    |      38.42 mm | 38.423 mm |
+| Last vertex to film             |      38.42 mm |  38.42 mm |
+| First to last glass vertex      |      46.41 mm |  46.41 mm |
+| Working aperture at infinity    |         f/2.8 |    f/2.80 |
+| Full field                      |           30° |       30° |
 
 The prescribed image plane is 0.003 mm ahead of the calculated paraxial image plane. The separate $f_m$ / $s'_m$ row gives
 81.82 / 38.32 mm. The sheet identifies the image-plane value used here as s′₀.
@@ -51,6 +51,9 @@ approximately 15.72 mm. The element focal lengths are calculated with each eleme
 
 The outer land radii follow the blank and facet diameters. S1 and S2 extend to 21 mm, S3 to 17.5 mm, S6 to
 9.5 mm at the 19 mm facet, and S7 and S9 to 8.75 mm. The traced apertures end at the inner edges of those lands.
+The production section bevels element 3 at 60° from its 35 mm edge to the 23 mm facet, and element 4 at 45° from its
+24 mm edge to the 19 mm facet. The diagram joins those rims with straight edges, so element 4 tapers from 23 to 19 mm
+and its 24 mm edge is not drawn.
 The sheet gives the infinity setting only. `focus.closeFocusM` is 10¹⁵ m, which stands for infinity.
 
 ## Product Identification
@@ -83,6 +86,10 @@ lens with an automatic diaphragm. Kröger cites 1 m close focus for the producti
 
 At infinity the model gives 81.916 mm effective focal length, f/2.80, 38.423 mm paraxial back focus, a 7.765 mm
 iris radius and a 15° half-field.
+
+2026-12-11 rim review:
+
+- The rims were compared again with the sheet's 1:1 section and the production section drawing; none changed.
 
 ## Remaining Questions
 

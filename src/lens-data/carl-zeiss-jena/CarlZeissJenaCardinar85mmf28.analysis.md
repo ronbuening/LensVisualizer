@@ -48,8 +48,8 @@ and the rear doublet C2 has a focal length of +90.32 mm.
 ## Glass Identification and Selection
 
 The prescription uses the factory sheet's original helium d-line constants. The sheet amends L2 from SK21 (1.6584 /
-57.1) to SK24 (1.6631 / 56.4) “ab Kombination 2”, meaning from the second combination onward. Both are lanthanum
-crowns. The original SK21 calculation reproduces the sheet's axial beam diameters. At the last three surfaces the
+57.1) to SK24 (1.6631 / 56.4) “ab Kombination 2”, meaning from the second combination onward. Both are dense crowns
+(SK, Schwerkron), which Kröger's history describes as lanthanum crown glasses. The original SK21 calculation reproduces the sheet's axial beam diameters. At the last three surfaces the
 SK24 substitution gives 15.16, 14.81 and 13.94 mm, against the sheet's 15.24, 14.90 and 14.05 mm. The model therefore
 represents the original calculation with SK21.
 [Factory sheet and glass history](https://zeissikonveb.de/start/objektive/wechselobjektive-1960er/carl-zeiss-jena/cardinar.html).
