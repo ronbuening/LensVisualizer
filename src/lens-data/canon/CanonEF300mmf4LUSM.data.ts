@@ -5,6 +5,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Radii and spacings follow the printed infinity table in millimetres. The glass values also follow that table.
  * The plots use the d and g lines. The iris is at R11 as printed, with its radius calculated for f/4.
  * Clear radii follow Fig. 1. At R12–R14 the shared 15.89 mm radius is 0.16 mm larger than drawn to pass the f/4 axial beam.
+ * E5's concave rear face (R10) ends at 20.2 mm, with a flat land out to the 21.41 mm edge that Fig. 1 and Canon's section draw.
  * The infinity back focus of 121.26 mm is calculated. The model has 11 focus positions, including the printed infinity layout.
  * The patent (claim 1, §0012) moves L3 alone toward the image. Canon's service section shows the iris fixed and L3 about
  * 18 mm behind its infinity position.
@@ -138,7 +139,7 @@ const LENS_DATA = {
     { label: "7", R: 64.71, d: 6.33, sd: 23.49, medium: 4 },
     { label: "8", R: 915.27, d: 0.26, sd: 23.49 },
     { label: "9", R: 45.35, d: 3, sd: 21.41, medium: 5 },
-    { label: "10", R: 35.85, d: 20.53, sd: 21.41 },
+    { label: "10", R: 35.85, d: 20.53, sd: 20.2, rimExtensionSd: 21.41 },
     { label: "STO", R: "flat" },
     { label: "12", R: 219.09, d: 3.43, sd: 15.89, medium: 6 },
     { label: "13", R: -383.31, d: 1.7, sd: 15.89, medium: 7 },

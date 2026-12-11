@@ -25,7 +25,7 @@ The literal prescription gives an effective focal length 0.219 mm (0.074%) above
 
 ## Values Not Printed in the Patent
 
-Fig. 1 is scaled to the 122.40 mm vertex span. The clear radii are 36.21 mm at R1–R2, 33.76 mm at R3–R4, 31.39 mm at R5–R6, 23.49 mm at R7–R8 and 21.41 mm at R9–R10. The rear doublet measures 15.73 mm in the figure. The f/4 axial beam requires 15.89 mm at R12, a 0.16 mm increase carried through R14 to preserve the shared square rim. The calculated f/4 iris radius is 16.48 mm. The patent figure and service section show opening radii of about 15.8 and 15.9 mm, respectively. [Patent, Fig. 1](https://patents.google.com/patent/JP2812005B2/ja) · [Canon service manual, C21-8342, p. 7](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf#page=7)
+Fig. 1 is scaled to the 122.40 mm vertex span. The clear radii are 36.21 mm at R1–R2, 33.76 mm at R3–R4, 31.39 mm at R5–R6, 23.49 mm at R7–R8, 21.41 mm at R9 and 20.2 mm at R10. Beyond 20.2 mm a flat land carries R10 out to E5's 21.41 mm edge, as Fig. 1 and Canon's section draw it. The rear doublet measures 15.73 mm in the figure. The f/4 axial beam requires 15.89 mm at R12, a 0.16 mm increase carried through R14 to preserve the shared square rim. The calculated f/4 iris radius is 16.48 mm. The patent figure and service section show opening radii of about 15.8 and 15.9 mm, respectively. [Patent, Fig. 1](https://patents.google.com/patent/JP2812005B2/ja) · [Canon service manual, C21-8342, p. 7](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf#page=7)
 
 The image plane is at the calculated infinity focus. L3 alone moves toward the image (claim 1, §0012). With the iris fixed, L3 travels 17.61 mm to reach Canon's 2.5 m object-to-image distance. The iris-to-R12 gap grows from 2.00 to 19.61 mm, and the R14-to-image gap decreases from 121.26 to 103.65 mm. The sum is 123.26 mm across the focus range. The 11 focus positions comprise the printed infinity layout, nine positions spaced by inverse object-to-image distance and the calculated close endpoint. The paraxial image lies within 0.00012 mm of the fixed plane at the calculated positions and within 0.01872 mm between them. At 2.5 m, effective focal length is 240.09 mm and magnification is −0.1295. [Patent, claim 1 and §0012](https://patents.google.com/patent/JP2812005B2/ja) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef305.html)
 
@@ -54,6 +54,13 @@ The parts list identifies the flat front glass as G1 and the cemented pair as G7
 | E7       | Ohara S-BSM22      |    −0.000004 |        −0.031 |
 
 At infinity the model gives 295.05 mm EFL, f/4.00, 121.26 mm paraxial back focus from R14 and an 8.28° diagonal field on 35 mm film.
+
+2026-12-11 rim review:
+
+- R10, the concave rear face of E5, now ends at 20.2 mm instead of 21.41 mm, and a flat land carries it out to the unchanged 21.41 mm edge. Above the axis, Fig. 1 follows the printed curve of R10 to about 20.2 mm and then draws a stroke square to the axis up to the top edge. Below the axis the face is drawn slightly shallower and ends at the same depth. Canon's section ends the face near 19.9 mm and bevels it out to the edge. E5's edge is now 3.9 mm thick, against about 3.4 mm in Fig. 1 and 4.7 mm before.
+- The narrower face blocks no ray of the wide-open beam at any of the 11 focus positions. Corner illumination is 70.1% at infinity (4.1°) and 74.2% at 2.5 m (3.8°), before and after. The f/4 axial beam passes every rim, the 21.63 mm corner is reached at every focus position, and the 9.08° limiting half-field and f/4.00 are unchanged.
+- No other rim changed. Scaled to the 122.40 mm vertex span, Fig. 1 draws 36.2 mm at E1, 33.6 mm at E2, 31.3 mm at E3, 23.4 mm at E4, 21.4 mm at E5 and 15.7 mm at the rear pair. All lie within 0.15 mm of the values in use except the rear pair, which stays 0.16 mm larger for the axial beam. R6's arc confirms the scale radially: it is drawn 3.7 mm deep at 31.3 mm, against 3.6 mm from its printed radius.
+- Canon's section draws glass edges of about 37 mm on E1, 35.5 mm on E2 and E3, 24.0 mm on E4, 21.9 mm on E5 and 16 mm on the rear pair. Apart from E3, these lie within about 5% of the clear radii. Except at E5's rear face, Canon draws the curves running to the edges without a land, so no other land was added. E3's edge disagrees with Fig. 1, which draws E3 at 31.4 mm and below E2; the heights follow the patent figure.
 
 ## Remaining Questions
 
