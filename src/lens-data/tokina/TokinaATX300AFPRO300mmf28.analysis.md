@@ -14,7 +14,7 @@
 Three features strongly link Example 1 to the AT-X 300 AF PRO.
 
 1. Tokina's 2002/2003 optical section matches all 15 glass vertex spacings within about 0.3 mm, as well as the shapes of all nine elements. Both designs have seven air-separated components, with cemented pairs at L4/L5 and L6/L7. [Tokina 2002/2003 Product Catalog, PDF pp. 3 and 7](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3)
-2. The section shows the same two negative groups moving toward the image together, with a fixed diaphragm behind the glass. Tokina identifies two SD elements in the first group. Example 2 has one glass pair in this dispersion class and a wider half-field of 6.05°. [Tokina 2002/2003 Product Catalog, PDF p. 3](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3) · [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/)
+2. The section shows the same two negative groups moving toward the image together, with a fixed diaphragm behind the glass. Tokina identifies two SD elements in the first group. Example 2 has only one glass of this class and a wider half-field of 6.05°. [Tokina 2002/2003 Product Catalog, PDF p. 3](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3) · [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/)
 3. Example 1 gives 299.99 mm and f/2.80, matching the marketed 300 mm and f/2.8. Its printed 8.4° full field is close to Tokina's 8°20′ diagonal field on 35 mm film. The production lens has nine diaphragm blades, an f/2.8–32 aperture range and Nikon F, Canon EF and Minolta/Sony A versions. [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/) · [Tokina 2002/2003 Product Catalog, PDF p. 11](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=11)
 
 Tokina lists the PRO under 1999 and dates its discontinuation to 2005. The company's product history traces the AF II's optics to the manual-focus AT-X 300, credits the AF II with Tokina's one-touch focus clutch and records its later upgrade to the AT-X PRO series. The PRO has multicoating and a textured barrel finish. [Tokina Legacy](https://tokinalens.com/about/legacy/) · [Tokina product history](https://tokinalens.com/reviews/product_manager_s_diary_part_4/) · [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/)
@@ -79,12 +79,12 @@ The patent leaves the reference wavelength unspecified. After the correction, al
 
 Groups II and IV move 10.338 mm toward the image while Groups I and III and the diaphragm stay fixed. The linked travel preserves D6 + D9, D9 + D12, and the distance from Group III to the diaphragm.
 
-| Spacing | Infinity | 1:7.5 |
-| --- | ---: | ---: |
-| D6, Group I to II | 60.540 mm | 70.878 mm |
-| D9, Group II to III | 15.804 mm | 5.466 mm |
-| D12, Group III to IV | 4.206 mm | 14.544 mm |
-| R16 to fixed diaphragm | 13.500 mm | 3.162 mm |
+| Spacing                |  Infinity |     1:7.5 |
+| ---------------------- | --------: | --------: |
+| D6, Group I to II      | 60.540 mm | 70.878 mm |
+| D9, Group II to III    | 15.804 mm |  5.466 mm |
+| D12, Group III to IV   |  4.206 mm | 14.544 mm |
+| R16 to fixed diaphragm | 13.500 mm |  3.162 mm |
 
 The first three gaps come from the patent. The diaphragm gap follows from its estimated fixed position. Nine intermediate positions follow the paraxial focus relation with the image plane fixed. The model stops at the patent's 1:7.5 state, 2.577 m from the image plane. Tokina specifies 2.4 m from the film plane at 1:7 for the production lens. [Tokina 2002/2003 Product Catalog, PDF p. 11](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=11) · [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/)
 

@@ -48,7 +48,7 @@ The surfaces stay clear of each other and the drawn outlines retain their full r
 
 ## Product Identification
 
-Tokina's AT-X 300AF PRO section matches the shapes and all 15 vertex spacings of Example 1 to about 0.3 mm, shows the linked motion of Groups II and IV and puts the fixed diaphragm behind them. The section shows the same cemented pairs and nine elements in seven air-separated groups. Tokina identifies two SD glasses in the first group, corresponding to L1 and L2. Example 2 fits the section less closely, has one SD-class pair and gives a 6.05° half-field. The optical section and specifications strongly identify Example 1 with the production lens. [Tokina 2002/2003 Product Catalog, PDF pp. 3 and 7](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3) · [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/)
+Tokina's AT-X 300AF PRO section matches the shapes and all 15 vertex spacings of Example 1 to about 0.3 mm, shows the linked motion of Groups II and IV and puts the fixed diaphragm behind them. The section shows the same cemented pairs and nine elements in seven air-separated groups. Tokina identifies two SD glasses in the first group, corresponding to L1 and L2. Example 2 fits the section less closely, has only one SD-class glass and gives a 6.05° half-field, although its near row is printed at Tokina's 1:7. The optical section and specifications strongly identify Example 1 with the production lens. [Tokina 2002/2003 Product Catalog, PDF pp. 3 and 7](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3) · [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/)
 
 ## Corrections, 2026-12-10
 
@@ -64,8 +64,16 @@ At infinity the model gives 299.992 mm effective focal length, f/2.80 and 110.24
 
 - The rims were compared again with Fig. 1 and the maker's drawing; none changed.
 
+2026-12-11 diagram review:
+
+- The section was compared with Fig. 1 and Tokina's IRF section at infinity and 1:7.5. Rims, lands, group captions I–IV, the cemented pairs C1 and C2, element types, the SD tags on L1 and L2 and the diaphragm 13.5 mm behind R16 agree with them. The Nikon F, Canon EF and Sony A mounts agree with the catalogue's Minolta, Nikon and Canon fittings. No prescription, rim, glass or movement value changed.
+- Lands and cuts: no face is cut. The R14/R15 lands to 22.50 mm cost no light at any field and draw Tokina's flat, touching L8/L9 rims; without them the full-height curved faces would overlap across the 2.871 mm gap. The worst loss is 0.0 points.
+- Focus: Groups II and IV move 10.338 mm toward the image in ten steps of 0.98–1.09 mm, always in the same direction, while Groups I and III and the diaphragm stay fixed. The close state is 2.577 m from the image plane.
+- Colour: Figs. 2 and 3 plot only the d and F lines. In the patent's F = 100 units, the F-line paraxial focus at infinity lies 0.009 short of d and the two marginal foci differ by about 0.004, as close as Fig. 2 draws them. At 1:7.5 the 0.7 zone gives −0.123 for d and −0.076 for F, against about −0.117 and −0.07 in Fig. 3; near the rim both lines turn back sooner than the plot. With the printed L1/L2 Abbe numbers the 0.7-zone F focus would be −0.037, further from Fig. 3.
+- Product identification: "has one SD-class pair" for Example 2 became "has only one SD-class glass", because Example 2 prints a single such glass (1.49700/81.60). Its near row, printed at 1:7.0, is now noted.
+
 ## Remaining Questions
 
 - Tokina's section shows a thin filter plate behind the iris, about 39 mm behind R16 at infinity. The patent provides no plate thickness, index or position. The model omits the plate. [Tokina IRF section](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3)
-- The source of the discrepant Example 1 summary and the identity and partial dispersion of the production glasses remain unresolved. Factory clear-aperture dimensions and the production lens's measured corner illumination are unavailable.
+- The source of the discrepant Example 1 summary and the identity and partial dispersion of the production glasses remain unresolved. Tokina's section ends its axis with a film-plane line about 65 mm behind R16, short of both the table's 110.2 mm and the printed 84.1 mm back focus, so the drawing does not settle the discrepancy. Factory clear-aperture dimensions and the production lens's measured corner illumination are unavailable.
 - Tokina specifies the blade count and leaves the blade curvature unspecified. [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/)
