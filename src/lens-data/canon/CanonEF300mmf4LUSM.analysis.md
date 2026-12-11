@@ -1,64 +1,74 @@
+# CANON EF 300mm f/4 L USM
+
 ## Patent Reference and Design Identification
 
-**Patent:** JP2812005B2, telephoto lens; application family JPH0527164A  
-**Filed:** 1991-07-17  
-**Granted:** 1998-10-15  
-**Inventor:** Tsunefumi Tanaka (田中常文)  
-**Applicant:** Canon Inc.  
-**Example details:** Numerical Example1, native physical pp3–4; no scaling.
+**Patent:** JP 2812005 B2\
+**Inventors:** Tsunefumi Tanaka (田中常文)\
+**Assignee:** Canon Inc.\
+**Title:** 望遠レンズ (Telephoto Lens)\
+**Application Number:** 特願平3-202397\
+**Filed:** 17 July 1991\
+**Published:** 15 October 1998 (issued after registration on 7 August 1998). The unexamined application JP H05-027164 A appeared on 5 February 1993.\
+**Example details:** 数値実施例1, prescription on pp. 3–4, section in Fig. 1 and aberration plots in Fig. 4.
 
-This is a private production-correlated reconstruction of the original December1991 EF300mm f/4L USM NON-IS. It is not the later IS design. The authorized research lane visually verified all original JPO table glyphs; local original PDF custody is not claimed. [Official source record](https://www.j-platpat.inpit.go.jp/c1801/PU/JP-2812005/15/en), [indexed primary narrative](https://patents.google.com/patent/JP2812005B2/en), [Canon model ef305](https://global.canon/en/c-museum/product/ef305.html), [Canon C21-8342 service](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf#page=7).
+Canon introduced this EF lens in December 1991. Numerical Example 1 is a strong match for its optical construction. Scaling Canon's service section by the fixed front and middle vertices puts the drawn vertices within about 0.25 mm of the example, with the moving rear unit compared at its displaced position. The service drawing shows a cemented rear unit, whereas Examples 2 and 3 have an air gap between their last two elements. Example 3 also has a printed focal length of 395 mm. The service drawing supplies construction evidence. The optical prescription comes from the patent. This entry describes the original EF lens. The later EF 300mm f/4L IS USM has its own entry. [Patent](https://patents.google.com/patent/JP2812005B2/ja) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef305.html) · [Canon service manual, C21-8342, p. 7](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf#page=7)
 
-The parent supplied the independent exact-service production comparison: seven powered glasses/six groups and cemented rear CY1-2740 agree with Example1. The approximately22px production rear section compares with23.68px for Example1 and33.58px for Example2, which also has an incompatible2mm rear air gap. Eight held-out front/middle landmarks give1.46px RMS. These are parental overlay measurements, not local remeasurements or factory tolerances. The service cut is near focus; its observational rear imageward shift≈17.8mm supports, but does not dimension, the calculated17.6122mm below. Original overlay/source images remain with parent.
-
-The marketed8/7 count includes an unpowered front protector. This baseline deliberately contains the literal7/6 powered core; it is not the complete as-built assembly. The separate EstimatedProtector pair is the same lens with a disclosed hypothetical plate, not a second catalog model. Current pin fb0e8214bd64635e9cb36e06bd35fc0c7b386025 numeric-radius dedup1263files found zero matches/errors. Parent separately cleared live/openPR/private inventories. No catalog/source edits were made.
+The patent specifies 294.83 mm, f/4.0 and an 8.3° full field. Its printed prescription gives 295.05 mm and f/4.00 at infinity, with an 8.28° diagonal field on 36 × 24 mm film. The 0.22 mm difference from the printed focal length does not identify a particular misprint. Canon marketed the lens as a 300 mm f/4 and lists eight iris blades, a minimum aperture of f/32, a 77 mm filter thread, dimensions of 90 × 213.5 mm and a weight of 1,165 g. [Patent](https://patents.google.com/patent/JP2812005B2/ja) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef305.html)
 
 ## Optical Architecture
 
-Three optical units have positive, positive, negative power. E1–E3 form the front collector/corrector; E4/E5 form the positive middle unit; the E6/E7 cemented negative rear unit moves imageward for near focus. All powered surfaces are spherical. Stop R11 is signed and lies2mm ahead ofR12 at infinity. Its modeled axial station remains fixed while the rear cell translates; this follows the declared optical movement and is not a measured carrier model. No IS, baffle, flare cut or extra powered surface is invented.
+The all-spherical design has seven powered elements in six air-separated groups. Canon's count of eight elements in seven groups includes the flat front protective glass, G1 in the service parts list. It measures about 4 mm thick in the service section and lies outside the patent prescription modeled here. Canon lists the two cemented rear elements as one service part, G7/8. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef305.html) · [Canon service manual, C21-8342, p. 7](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf#page=7)
 
-The header prints f294.83mm, f/4 and full field8.3°. Exact literal d-line matrix gives EFL295.0494174mm, a0.2194mm/.0744% difference from the printed focal number. Neither radii nor scale was adjusted to force300mm. No BFL is printed: calculated121.2599806mm fromR14 and122.4mm track place the reference sensor243.6599806mm behindR1. This is an optical datum, not measured flange registration.
+The patent divides the lens into three units by power. The positive front triplet L1 collects the beam. The positive meniscus pair L2 adds convergence ahead of the iris. The negative rear doublet L3 provides the telephoto shortening and moves for focus. The two wide air gaps isolate these units. The printed iris plane is 20.53 mm behind R10. The 16.48 mm iris radius is calculated for f/4, and the image plane is set at the calculated infinity back focus of 121.26 mm from R14. The clear radii follow Fig. 1, with a 0.16 mm increase at the shared rear rim to pass the full beam. [Patent, Fig. 1 and §§0013–0022](https://patents.google.com/patent/JP2812005B2/ja)
 
 ## Element-by-Element Analysis
 
-| Element | Source surfaces | Shape/role | nd / Vd |
-|---|---|---|---|
-| E1 | R1–R2 | Biconvex low-dispersion front collector |1.49700 /81.6|
-| E2 | R3–R4 | Positive meniscus in front unit |1.48749 /70.2|
-| E3 | R5–R6 | Biconcave high-index correction |1.80610 /41.0|
-| E4 | R7–R8 | Positive meniscus, middle unit |1.49700 /81.6|
-| E5 | R9–R10 | Negative meniscus, middle-unit correction |1.61484 /51.2|
-| E6 | R12–R13 | Positive member of rear cemented cell |1.80518 /25.4|
-| E7 | R13–R14 | Negative member; net rear unit negative |1.62230 /53.2|
+### E1 · Biconvex Positive
 
-These functional descriptions follow first-order power/shape and architecture, not independently measured optimization intent. R13 is the cement seam; it must not be converted into an air gap.
+**$n_d = 1.49700$, $\nu_d = 81.6$. Glass: S-FPL51 (Ohara equivalent). $f = +161.36$ mm.** The front element supplies strong positive power. Its low dispersion and position support its identification as one of Canon's two UD elements.
+
+### E2 · Positive Meniscus
+
+**$n_d = 1.48749$, $\nu_d = 70.2$. Glass: S-FSL5 (Ohara equivalent). $f = +245.17$ mm.** The second low-dispersion crown shares the front unit's convergence with E1.
+
+### E3 · Biconcave Negative
+
+**$n_d = 1.80610$, $\nu_d = 41.0$. Glass: S-LAH53 (Ohara equivalent). $f = -120.78$ mm.** The high-index negative element balances the first two singlets. Its lower Abbe number helps offset their axial color.
+
+### E4 · Positive Meniscus
+
+**$n_d = 1.49700$, $\nu_d = 81.6$. Glass: S-FPL51 (Ohara equivalent). $f = +139.76$ mm.** The positive singlet behind the long air gap supplies the net power of L2. Its printed glass pair is identical to E1 and supports the second inferred UD position.
+
+### E5 · Negative Meniscus
+
+**$n_d = 1.61484$, $\nu_d = 51.2$. Glass: unmatched. $f = -316.38$ mm.** The negative meniscus follows E4 by 0.26 mm. The patent explains that the two menisci compensate changes in aberration as the incidence on L2 changes with object distance. [Patent, §§0025–0026](https://patents.google.com/patent/JP2812005B2/ja)
+
+### E6 and E7 · Cemented Focusing Doublet
+
+**E6.** $n_d = 1.80518$, $\nu_d = 25.4$. Glass: S-TIH6 (Ohara equivalent). $f = +173.58$ mm. The biconvex front member uses the higher-index, lower-Abbe glass.
+
+**E7.** $n_d = 1.62230$, $\nu_d = 53.2$. Glass: S-BSM22 (Ohara equivalent). $f = -77.10$ mm. The biconcave rear member supplies the stronger negative power. The two elements meet at R13 and together have a focal length of −141.85 mm. The patent uses this pairing to limit spherical aberration, coma and chromatic variation as the doublet moves. [Patent, §§0027–0031](https://patents.google.com/patent/JP2812005B2/ja)
 
 ## Glass Identification and Selection
 
-The seven nd/Vd pairs are literal source data, interpreted at the d-line. No production supplier, trade name, melt, spectral transmission or coating prescription is established. High V81.6 and70.2 reflect low-dispersion source materials; no unverified commercial stock is substituted. Tested results are monochromatic d-line. Chromatic diagrams from nd/Vd dispersion modeling are not measured factory performance.
+The aberration plots designate d and g. The table gives one index and Abbe number for each element, which are interpreted as d-line values. The five Ohara catalog entries match those pairs within 0.0001 in index and 0.15 in Abbe number and supply dispersion curves. Canon identifies two UD elements. E1 and E4 are the inferred positions because they share the prescription's highest Abbe number, 81.6. The glass codes describe optical equivalents. The production suppliers, melts and partial dispersions are undocumented. E5 retains its printed coordinates and has no exact catalog match. [Patent](https://patents.google.com/patent/JP2812005B2/ja) · [Canon Camera Museum, Japanese edition](https://global.canon/ja/c-museum/product/ef305.html)
+
+In L1, the two low-dispersion positive elements work against the higher-dispersion negative E3. In L2, the low-dispersion E4 carries the positive power ahead of the negative E5. The power and dispersion pairing reverses in L3. There the positive E6 has the lower Abbe number, and the higher-Abbe E7 carries the negative power. Their index difference of 0.183 and Abbe-number difference of 27.8 meet the patent's limits for the focusing unit. [Patent, §§0027–0030](https://patents.google.com/patent/JP2812005B2/ja)
 
 ## Focus Mechanism
 
-The patent narrative moves only the negative third unit imageward; source diagrams include a−.15 aberration benchmark but no finite spacing row. The native finite state is instead calculated at the OEM2.5m film-to-object specification, not claimed as signed travel. At fixed sensor, R12–R14 translation+17.6122171mm gives magnification−.129511574, independently agreeing with Canon's rounded.13×. D11 becomes19.6122171mm and last air103.6477636mm. Front and middle powered vertices stay fixed. The object is2256.3400mm ahead of poweredR1; this is not a mechanical front-barrel working distance.
+The patent shows L3 moving toward the image for closer focus. L1, L2 and the iris stay fixed. It tabulates the infinity spacings and plots a second state at signed magnification −0.15 without giving its spacings or object distance. Canon lists a 2.5 m closest focus and 0.13× maximum magnification. At 2.5 m from the image plane, the calculated L3 translation is 17.61 mm and the paraxial magnification is −0.1295. The service drawing places L3 about 18.0 mm behind its infinity position with the iris fixed, consistent with a close-focus position. [Patent, §§0011–0012 and Fig. 4](https://patents.google.com/patent/JP2812005B2/ja) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef305.html) · [Canon service manual, C21-8342, p. 7](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf#page=7)
 
-The Builder labels focus by inverse distance. Thirty-three monotonically imageward rear translations are therefore solved at label distances2.5/control metres, preserving exact infinity and2.5m endpoints. These are calculated model samples, not a measured retail cam. Native interpolation over513positions keeps the mechanical sensor fixed and has worst image-plane residual2.2512µm; minimum sampled co-radial clearance0.260mm. No source-certified finite conjugate flags are assigned. No states below2.5m or patent−.15 endpoint are exposed.
+| Axial spacing          |  Infinity |     2.5 m |
+| ---------------------- | --------: | --------: |
+| Iris to R12            |   2.00 mm |  19.61 mm |
+| R14 to the image plane | 121.26 mm | 103.65 mm |
+| Sum                    | 123.26 mm | 123.26 mm |
 
-The inferred physical iris radius16.4789825mm calibrates the source f/4 paraxial entrance pupil at infinity and stays fixed with focus. Exact marginal d-line NA is.122805 at infinity (geometric1/(2NA)=4.0715) and.113076 at2.5m (4.4218), distinguishing the f/4 label from finite working aperture. These are computed monochromatic values, not physical pupil measurements.
+The infinity iris-to-doublet gap is printed. The back focus and finite spacings are calculated. The nine intermediate positions are spaced by inverse object-to-image distance to keep the interpolated paraxial image within 0.02 mm of the fixed image plane.
 
-## Apertures, Coverage and Validation
+## Sources
 
-Clear radii are estimates: front38mm is below the77mm filter diameter; powered caps are38/38/36/36/34/34/24/24/22/22/17/17/17mm with the signed stop separately inferred. The initial21mm R9/R10 estimate clipped5/193 axial rays at infinity. Only those paired estimates were increased to22mm; unchanged radii/gaps and default guards remain valid. No trim, cut, geometry override or fictitious baffle was used. The minimum sampled real clearance is the literal.260mm R8–R9 gap.
-
-At infinity, f/4 on-axis193/193 pass, weighted geometric D80=12.97µm at the fixed Gaussian plane; full36×24corner147/193 pass (weighted pupil.7735), D80=19.23µm. At f/8, corner193/193 andD80=11.21µm. The signed4.15° semi-field reaches21.6856mm versus actual frame corner21.6333mm at4.14028°; both are tested, without field trim.
-
-At the calculated2.5m state f/4 axial193/193 pass, D80=25.65µm; corner163/193 (weighted.8533), D80=54.55µm. At f/8 corner193/193, D80=39.82µm. Intermediate .25/.5/.75 focus controls are likewise tested; quantities are in validation-results.json. Estimated front clear aperture causes corner vignetting. Precise illumination is not calibrated factory data; physical pupil weighting uses the launch Jacobian. Geometric D80 excludes diffraction, coating/transmission and detector effects and is not MTF.
-
-Independent exact sphere/Snell and native sequential rays agree on admitted bundles. Native analysis pupil aiming has no unaimed samples and no false rejection of admitted rays; blocked samples are classified mechanical vignetting. Invalid mathematical paths after a cap are not admitted light. Ghosts are disabled. Native Builder import/export/autosave/reload and focus controls passed on desktop1440×1000 and compact390×844. Typecheck and213targeted tests passed. Numerical results replay deterministically. The original source aberration figures have not been independently compared pointwise here; no measured factory MTF or complete as-built performance claim follows.
-
-## Protector Estimate and Limits
-
-The separate EstimatedProtector variant prepends a plane slab with art-estimated4.3mm thickness, provisional nD1.52/V60 and an explicitly assumed2mm rear-toR1 air gap. Only the presence of an unpowered OEM protector is established; thickness, location, opening and material are not exact source data. V60 merely enables a native dispersion placeholder; no spectral claim is made. Its coordinate origin is at the plate front; adding6.3mm before the powered core shifts coordinate labels, not the powered-core-to-sensor mechanical distance.
-
-A27-case sensitivity covers thickness3–5.6mm, nD1.45–1.65 and rear gap2–12mm as engineering bounds, not manufacturing tolerance. Plane-parallel translation in this upstream air leaves ideal infinity EFL/BFL unchanged. Independently solved2.5m rear travel spans17.62020–17.63115mm; nominal17.62484mm gives−.1295946×. Retaining the plate-free travel would instead focus at2501.4711mm, a24.69µm paraxial image-plane difference at2500mm. Nominal native estimate uses its own calculated travel; neither payload changes glass to fit the.13 retail label.
-
-Nominal protector f/4 corner passage is145/193 at infinity and161/193 at2.5m, with first clipping at the estimated plate opening. Bound cases are tested independently/native. No actual rim, plate stock, complete assembly dimensions, factory focus cam or calibrated optical performance is claimed. Both payloads remain private, hidden review candidates for the same production-correlated design; import only the chosen variant, not both as catalog entries.
+- Tsunefumi Tanaka, _Telephoto Lens_, JP 2812005 B2, Numerical Example 1, Fig. 1 and Fig. 4. [Patent](https://patents.google.com/patent/JP2812005B2/ja)
+- Canon Camera Museum, _EF300mm f/4L USM_, product specifications and the two UD elements. [English edition](https://global.canon/en/c-museum/product/ef305.html) · [Japanese edition](https://global.canon/ja/c-museum/product/ef305.html)
+- Canon service manual, _CANON LENS EF300mm 1:4.0L_, Ref. No. C21-8342, parts list and section on PDF p. 7. [Canon service manual](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf)
