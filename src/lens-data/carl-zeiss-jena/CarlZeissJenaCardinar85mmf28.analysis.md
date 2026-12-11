@@ -64,11 +64,11 @@ represents the original calculation with SK21.
 | L6      | BaSF7      | 1.7015 | 41.1 | Sumita BASF7 catalog curve (νd 41.15)  |
 
 Every element keeps the sheet's d-line index. The four catalog curves supply only the change of index with wavelength,
-and their Abbe numbers lie within 0.2 of the sheet's. The SK16, SK21 and BaF8 curves are approximations for glasses of
-the same types. Their catalog indices differ from the Jena values by 0.0005, 0.0001 and 0.0014. Sumita's BASF7
-matches the sheet to 0.00004 in index and 0.05 in Abbe number. No catalog glass comes that close to the sheet's FK3
-or SF8. Those two elements take their dispersion from the printed index and Abbe number. The sheet leaves the
-glass-melt row blank.
+and their Abbe numbers lie within 0.2 of the sheet's. N-SK16, K-LaK11 and E-BAF8 provide approximate dispersion for
+SK16, SK21 and BaF8. Their catalog indices differ from the respective Jena values by 0.0005, 0.0001 and 0.0014.
+Sumita's BASF7 matches the sheet to 0.00004 in index and 0.05 in Abbe number. For FK3 and SF8, no catalog curve
+fits both printed values closely enough. Their modeled dispersion follows the sheet's index and Abbe number.
+The sheet leaves the glass-melt row blank.
 
 ## Focus Mechanism
 

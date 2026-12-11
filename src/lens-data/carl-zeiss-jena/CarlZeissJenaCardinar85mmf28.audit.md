@@ -101,14 +101,13 @@ iris radius and a 15° half-field.
 - The six outer lands sit on printed blank and facet diameters outside the printed free diameters and cost no light.
   Wide-open transmission is unchanged at 96.3%, 82.1% and 46.8% at 2.4°, 7.2° and 14.5°. Opening every face to its
   glass edge would give 55.2% at the corner, but the printed free diameters stand.
-- L1, L2 and L5 now borrow catalog dispersion inside the site's spectral-proxy tolerance, keeping the sheet's nd and
-  their Jena names. L1 changed from “Unmatched (SK16, Jena, nd 1.6209 / νd 60.2)” to “SK16 (Jena; spectral proxy
-  N-SK16, Schott; …)”, with catalog minus sheet Δnd −0.00049 and Δνd +0.12. L2 changed from the SK21 “Unmatched” label
-  to K-LaK11 (Sumita), with Δnd −0.00010 and Δνd +0.19. L5 changed from the BaF8 “Unmatched” label to E-BAF8 (Hikari),
-  with Δnd +0.00144 and Δνd +0.04. The nearest FK3 row is 0.67 higher in Abbe number. The nearest SF8 rows differ by
-  at least 0.0023 in index. L3 and L4 therefore keep the printed values. Paraxial F-line focus moves from 115.5 to
-  106.2 µm ahead of the d-line focus, and the g line from 104.6 to 86.8 µm ahead. The C line stays 96 µm behind. The
-  sheet prints no chromatic curves to compare.
+- L1, L2 and L5 changed from “Unmatched” to catalog dispersion curves. Each retains its Jena name and the sheet's
+  d-line index. SK16 uses Schott N-SK16 (catalog minus sheet Δnd −0.00049, Δνd +0.12), SK21 uses Sumita K-LaK11
+  (−0.00010, +0.19) and BaF8 uses Hikari E-BAF8 (+0.00144, +0.04). Among curves within 0.002 in index of FK3, the
+  closest in Abbe number is 0.67 higher. Among curves within 0.25 in Abbe number of SF8, the closest in index
+  differs by 0.0023. L3 and L4 therefore use dispersion estimated from the sheet. Paraxial F-line focus moves from
+  115.5 to 106.2 µm ahead of d, and g-line focus from 104.6 to 86.8 µm ahead. C-line focus moves from 96.8 to
+  96.3 µm behind d. The sheet prints no chromatic curves to compare.
 - The focus description now states that the sheet gives no focusing travel and that the production lens focuses to
   1 m. No group moves. Element types agree with the radius signs, the element focal lengths agree with a recalculation,
   and the C1 and C2 brackets span S3–S6 and S7–S9. The Pentina mount link opens the Pentina page, which lists this
@@ -118,5 +117,5 @@ iris radius and a 15° half-field.
 
 The diaphragm blade count and curvature, focusing travel, close-focus magnification and the reference point for the
 1 m distance are undocumented in the sources cited here. The model is limited to the sheet's infinity calculation.
-The specific melts, the spectral curves of the first five glasses, and the meaning of the sheet's separate m-row
-remain unconfirmed.
+The sheet gives no melt numbers or measured dispersion curves for any of the six glasses. The meaning of its
+separate m-row also remains unconfirmed.

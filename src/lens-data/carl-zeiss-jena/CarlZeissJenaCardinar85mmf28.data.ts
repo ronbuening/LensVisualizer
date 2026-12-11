@@ -6,7 +6,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Dimensions are in millimetres at the sheet's original scale. Radius signs follow its curvature symbols.
  * Element 2 uses SK21 from the original calculation. The sheet specifies SK24 from the second glass combination onward.
  * SK16, SK21 and BaF8 keep the sheet's nd and borrow the wavelength dependence of N-SK16, K-LaK11 and E-BAF8 (catalog
- * νd within 0.2 of the sheet). FK3 and SF8 have no catalog row that close and are traced from the sheet's nd and νd.
+ * νd within 0.2 of the sheet). For FK3 and SF8 no catalog curve is close enough in both nd and νd.
+ * Their dispersion is estimated from the sheet's two values.
  * The iris position follows the handwritten correction, 11.07 + 2.53 mm.
  * Clear semi-diameters at the air-facing surfaces are half the printed free diameters. The three cemented interfaces
  * open to the glass edge (Ø35, the Ø23 facet and the Ø17.5 rear member), because a glass-to-glass face cannot stop light.
