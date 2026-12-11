@@ -2,7 +2,9 @@
 
 ## Source
 
-US 4,770,509, _Zoom lens comprising two groups of lenses_, filed September 18, 1985 and published September 13, 1988. Kiyoshi Hayashi and Yutaka Iizuka are the inventors and Nippon Kogaku K.K. is the assignee on the patent. The prescription is the Fourth Embodiment, Table 4 (PDF p. 8), repeated in claim 6 (PDF p. 10). Figure 2 is on PDF p. 2. [US 4,770,509](https://patents.google.com/patent/US4770509A/en)
+Kiyoshi Hayashi and Yutaka Iizuka's _Zoom lens comprising two groups of lenses_ was filed by Nippon Kogaku K.K. on September 18, 1985 as US application 777,222 and published as US 4,770,509 on September 13, 1988. It claims Japanese priority from September 28 and December 27, 1984. The Fourth Embodiment is in Table 4 (PDF p. 8) and claim 6 (PDF p. 10). Figure 2 is on PDF p. 2. [US 4,770,509](https://patents.google.com/patent/US4770509A/en)
+
+Nikon's _AF Zoom-Nikkor 35–70mm f/3.3–4.5, Disassembling / Assembling / Adjustment_, JAA72703-R.3271.A, gives the production specifications and assembly section. [Specifications, p. 11](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=11) · [Assembly drawing, p. 14](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=14)
 
 ## Transcription Check
 
@@ -28,7 +30,8 @@ All 65 stations clear the on-axis beam and the chief ray at the full-frame corne
 
 - The 62 additional zoom stations use linear increments of the group gap between the three tabulated settings. At those additional stations the image gap is calculated for paraxial focus. The largest sampled image-plane error between stations is 4.1 µm near 67.62 mm.
 - The iris is estimated to lie 1.9 mm behind surface 11, consistent with its position behind the cemented doublet in Nikon's drawing. Intermediate f-numbers come from the paraxial pupil change for a single iris opening, with a gradual correction to meet the two published endpoint f-numbers. The resulting paraxial stop radii at the printed stations are 7.38, 7.46 and 7.51 mm. [Nikon service drawing](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=14)
-- The clear semi-diameters in millimetres, in order from surface 1 to 15, are 17.50, 14.85, 13.00, 14.60, 14.00, 14.00, 10.30, 10.30, 9.90, 9.75, 9.60, 8.50, 8.40, 8.25 and 8.25. Figure 2 was scaled to the 56.536 mm wide-end vertex span. The figure places the front rim of L2 at about 13.3 mm, where its spherical face would reach L1. Nikon's service drawing also runs L2's front face to L1's rear face. The model uses 13.00 mm, just inside that contact, with the air-space check relaxed to 95 % of the gap (`checks.gapSagFrac` 0.95).
+- The clear semi-diameters in millimetres, in order from surface 1 to 15, are 17.50, 14.85, 13.00, 14.60, 14.00, 14.00, 10.30, 10.30, 9.90, 9.75, 9.60, 8.50, 8.40, 8.25 and 8.25. The scale of Figure 2 comes from the 56.536 mm wide-end vertex span. Figure 2 puts the front rim of L2 at about 13.3 mm, where its spherical face would reach L1. Nikon's service drawing also runs L2's front face to L1's rear face. S3 ends at 13.00 mm, just inside the drawn contact, using a 95% gap allowance (`checks.gapSagFrac` of 0.95). [Patent, Fig. 2](https://patents.google.com/patent/US4770509A/en) · [Nikon service drawing, p. 14](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=14)
+- The patent gives only infinity spacings. The model represents infinity with a focus distance of 10¹⁵ m. Nikon specifies 0.5 m for normal focus, and JAPB lists 0.35 m in the macro range. Both distances are measured from the film plane. [Nikon service manual, p. 11](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=11) · [JAPB specifications](https://japb.net/gear/gear-review-index/ds_nikkor-af-35-70f33-45/)
 - Catalog equivalents supply dispersion curves. The patent specifies no line-by-line dispersion for these glasses and the model retains all eight printed pairs.
 
 ## Product Identification
@@ -39,9 +42,12 @@ Nikon credits Hayashi with the original AF lens sold with the F-501/N2020 in 198
 
 ## Corrections, 2026-12-10
 
-The patent's optical prescription is reproduced as printed. The Figure 2 rim dimensions and the full 35 mm frame replace the estimated rims and restricted tracing field. The f/4 estimate at 50 mm is replaced by f/3.86 from the pupil calculation. The model records the production lens's Nikon F mount, 0.5 m normal minimum focus, f/22 minimum aperture and seven-blade diaphragm. It retains the patent's infinity optics. [Nikon service specifications](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=11) · [JAPB, AF Nikkor 35–70 mm f/3.3–4.5](https://japb.net/gear/gear-review-index/ds_nikkor-af-35-70f33-45/)
+- Figure 2 supplies the clear radii in place of the earlier estimates, with S3 held inside the drawn contact to leave clearance. The tracing field covers the full 35 mm frame.
+- The zoom follows the printed infinity prescription at three stations and uses 62 calculated stations between them. The f/4 estimate at 50 mm gives way to f/3.86 from the pupil calculation, with f/3.3 and f/4.6 at the ends as printed.
+- The name identifies the production lens shared by the original AF and N barrels. Product specifications record Nikon F, 35 mm full frame and a 0.5 m normal near limit. The aperture presets follow Nikon's marked f/3.3, 5.6, 8, 11, 16 and 22 scale. The seven-blade count comes from JAPB. [Nikon service manual, p. 11](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=11) · [JAPB specifications](https://japb.net/gear/gear-review-index/ds_nikkor-af-35-70f33-45/)
+- Catalog glass equivalents supply dispersion curves while retaining the patent pairs. The listed catalog pairs differ from the patent in nd and νd by −0.00001/−0.01 for Hikari J-LAK10 (L1 and L2), 0.00000/−0.11 for Hikari E-LAF11 (L3), 0.000001/−0.0004 for Ohara S-BSM16 (L4), −0.000003/+0.011 for Ohara S-LAL7 (L5a), 0.00000/+0.10 for Sumita BASF4 (L5b), 0.00000/−0.02 for Hoya E-FD10 (L6) and 0.00000/−0.05 for Hoya E-F2 (L7). The BASF4 dispersion curve gives a νd difference of +0.13.
 
-Catalog-minus-patent differences in nd and νd are −0.00001/−0.01 for Hikari J-LAK10 (L1 and L2), 0.00000/−0.11 for Hikari E-LAF11 (L3), 0.000001/−0.0004 for Ohara S-BSM16 (L4), −0.000003/+0.011 for Ohara S-LAL7 (L5a), 0.00000/+0.10 for Sumita BASF4 (L5b), 0.00000/−0.02 for Hoya E-FD10 (L6) and 0.00000/−0.05 for Hoya E-F2 (L7).
+The three printed stations give effective focal lengths of 35.999, 49.998 and 67.997 mm at f/3.30, f/3.86 and f/4.60. Paraxial back focus from surface 15 is 45.446, 55.245 and 67.844 mm.
 
 ## Remaining Questions
 

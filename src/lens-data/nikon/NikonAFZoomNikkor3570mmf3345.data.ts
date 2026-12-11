@@ -2,16 +2,14 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * US 4,770,509, Embodiment 4, Table 4 and claim 6, at the printed scale.
- * The infinity stations at 36.0, 50.0 and 68.0 mm use the printed group
- * spacings and total lengths. At the other 62 stations, D6 is interpolated and
- * the image gap is calculated for paraxial focus. The printed aperture runs
- * from f/3.3 to f/4.6. Intermediate f-numbers are calculated for one iris
- * opening with a smooth correction to meet the printed endpoints.
- * Clear radii follow Fig. 2. S3 stops at 13.0 mm, just inside the 13.3 mm height where
- * Fig. 2 and Nikon's drawing bring L2's front face to L1's rear face; the gap check allows
- * the two faces to come within 95 % of the air space there.
- * Nikon's service drawing places the iris behind the cemented pair.
- * Its position is estimated at 1.9 mm behind S11.
+ * Of the 65 infinity zoom stations, 36.0, 50.0 and 68.0 mm use the printed
+ * group spacings and total lengths. The other 62 use interpolated group
+ * spacings and image gaps calculated for paraxial focus. Intermediate
+ * f-numbers follow one iris opening, adjusted to meet the printed f/3.3 and f/4.6 endpoints.
+ * Clear radii follow Fig. 2. S3 ends at 13.0 mm, just inside the L2-to-L1
+ * contact drawn at about 13.3 mm in the patent and also shown in Nikon's section.
+ * The 95% gap allowance leaves clearance between the two faces.
+ * Nikon draws the iris behind the cemented pair. The model puts it an estimated 1.9 mm behind S11.
  */
 
 const LENS_DATA = {
@@ -34,7 +32,7 @@ const LENS_DATA = {
       marketing: 3.3,
       design: 3.3,
     },
-    specs: ["8 ELEMENTS / 7 GROUPS", "DESIGN f = 36–68 mm", "DESIGN F/3.3–4.6", "ALL SPHERICAL"],
+    specs: ["8 ELEMENTS / 7 GROUPS", "ALL SPHERICAL", "DESIGN f = 36–68 mm", "MACRO MODE"],
     closeFocusM: {
       marketing: 0.5,
     },
@@ -730,7 +728,7 @@ const LENS_DATA = {
     },
   },
   aperture: {
-    fStops: [3.3, 4, 5.6, 8, 11, 16, 22],
+    fStops: [3.3, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
     blades: 7,
   },
