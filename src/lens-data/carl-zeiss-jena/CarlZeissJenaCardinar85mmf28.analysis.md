@@ -78,9 +78,10 @@ The factory sheet lists aperture marks from f/2.8 to f/32 and an iris diameter o
 a 15.53 mm iris diameter from the paraxial f-number. Tracing the real marginal ray for the sheet's 29.22 mm entrance
 pupil yields 15.72 mm at the iris, which explains the distinction between the pupil constructions.
 
-The nine clear semi-diameters are half the sheet's free diameters. Separate outer lands on the air-facing surfaces show
+The six air-facing clear semi-diameters are half the sheet's free diameters. The three cemented interfaces open to the
+glass edge, since a glass-to-glass face cannot stop light. Separate outer lands on the air-facing surfaces show
 where the glass extends to the blank or facet edge. At f/2.8 the chief ray reaches the 24 × 36 mm corner at about
-14.5° off-axis. About 46% of the full-aperture bundle passes at that field angle.
+14.5° off-axis. About 47% of the full-aperture bundle passes at that field angle.
 
 The sheet also lists 81.82 mm and 38.32 mm in its separate f_m and s′\_m row. The subscript-zero row supplies the
 paraxial focal length and the film-plane distance used here.

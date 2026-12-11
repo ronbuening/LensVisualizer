@@ -32,14 +32,17 @@ and 13.94 mm and a paraxial focal length and back focus of 81.25 and 37.82 mm.
 | Working aperture at infinity    |         f/2.8 |    f/2.800 |
 | Full field                      |           30° |        30° |
 
-The prescribed image plane is 0.003 mm ahead of paraxial best focus. The separate f_m / s′\_m row gives
+The prescribed image plane is 0.003 mm ahead of the calculated paraxial image plane. The separate f_m / s′\_m row gives
 81.82 / 38.32 mm. The sheet identifies the image-plane value used here as s′₀.
 
 The surface geometry has no overlap or edge-thickness errors. All nine clear semi-diameters are the printed
-free diameters halved (20.25, 19.45, 16.60, 14.80, 11.15, 8.75, 7.65, 7.45 and 8.25 mm). The rims allow
+free diameters halved (20.25, 19.45, 16.60, 8.75, 7.65 and 8.25 mm at S1, S2, S3, S6, S7 and S9). The cemented
+interfaces S4, S5 and S8 print 14.80, 11.15 and 7.45 mm; a glass-to-glass face cannot stop light, so they open to the
+glass edge: 17.50 mm (the Ø35 lens), 11.50 mm (the Ø23 facet) and 8.75 mm (the Ø17.5 rear member). The rims allow
 f/2.8 and the traced image field covers 100% of the 135 format. At image height 21.63 mm the chief ray
 passes at 14.45°. The axial footprint at S8 grazes the printed Ø14.90 mm rim within 0.01 mm in radius.
-Geometric transmission at the corner is 46.3% at f/2.8.
+Geometric transmission at f/2.8 is 96.3% at 2.4°, 82.1% at 7.2° and 46.8% at the 14.5° corner
+(94.7%, 78.2% and 46.3% with the printed values at the cemented faces).
 
 ## Values Not Printed in the Factory Sheet
 
@@ -50,8 +53,7 @@ approximately 15.72 mm. The element focal lengths are calculated with each eleme
 
 The outer lands at S1 and S2 use 21 mm, S3 uses 17.5 mm, S6 uses 9.5 mm at the printed Ø19 facet, and S7
 and S9 use 8.75 mm. They follow the printed diameters and draw the outer glass without extending the traced
-aperture. The three cemented interfaces retain their printed clear radii, so their drawn edges stop inside
-the mechanical section's glass outline. The sheet provides no near-focus geometry.
+aperture. The sheet provides no near-focus geometry.
 
 ## Product Identification
 

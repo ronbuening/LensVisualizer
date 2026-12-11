@@ -5,7 +5,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * VEB Carl Zeiss Jena factory optical data sheet, Sach-Nr. 550515 A (Opt.), calculated 20 August 1959.
  * Dimensions are in millimetres at the sheet's original scale. Radius signs follow its curvature symbols.
  * The prescription uses SK21 in element 2, as in the original calculation, and the handwritten 11.07 + 2.53 mm iris position.
- * Clear semi-diameters are half the printed free diameters. The outer lands follow the printed blank and facet diameters.
+ * Clear semi-diameters at the air-facing surfaces are half the printed free diameters. The three cemented interfaces
+ * open to the glass edge (Ø35, the Ø23 facet and the Ø17.5 rear member), because a glass-to-glass face cannot stop light.
+ * The outer lands follow the printed blank and facet diameters.
  * The image gap is the printed s'0 of 38.42 mm. The iris radius is derived from the design f-number.
  */
 const LENS_DATA = {
@@ -29,7 +31,6 @@ const LENS_DATA = {
 
   source: {
     issuer: "VEB Carl Zeiss Jena",
-    sdSource: "source-table",
   },
 
   elements: [
@@ -110,12 +111,12 @@ const LENS_DATA = {
     { label: "1", R: 47.205, d: 5.9, sd: 20.25, rimExtensionSd: 21, medium: 1 },
     { label: "2", R: 247.6, d: 0.7, sd: 19.45, rimExtensionSd: 21 },
     { label: "3", R: 26.82, d: 6.65, sd: 16.6, rimExtensionSd: 17.5, medium: 2 },
-    { label: "4", R: 58.11, d: 7.4, sd: 14.8, medium: 3 },
-    { label: "5", R: -452.8, d: 2.36, sd: 11.15, medium: 4 },
+    { label: "4", R: 58.11, d: 7.4, sd: 17.5, medium: 3 },
+    { label: "5", R: -452.8, d: 2.36, sd: 11.5, medium: 4 },
     { label: "6", R: 17.495, d: 11.07, sd: 8.75, rimExtensionSd: 9.5 },
     { label: "STO", R: "flat", d: 2.53 },
     { label: "7", R: -452.8, d: 1.9, sd: 7.65, rimExtensionSd: 8.75, medium: 5 },
-    { label: "8", R: 22.785, d: 7.9, sd: 7.45, medium: 6 },
+    { label: "8", R: 22.785, d: 7.9, sd: 8.75, medium: 6 },
     { label: "9", R: -77.61, d: 38.42, sd: 8.25, rimExtensionSd: 8.75 },
   ],
 
