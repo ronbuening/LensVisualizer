@@ -7,7 +7,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * spacings and image gaps calculated for paraxial focus. Intermediate
  * f-numbers follow one iris opening, adjusted to meet the printed f/3.3 and f/4.6 endpoints.
  * Clear radii follow Fig. 2. L1's rear curve ends at 14.85 mm and a flat land
- * continues to its 17.5 mm edge, as Fig. 2 and Nikon's section draw it.
+ * continues to the 17.5 mm edge drawn in Fig. 2. Nikon's section shows the same shoulder at about 16.7 mm.
  * S3 ends at 13.0 mm, just inside the L2-to-L1
  * contact drawn at about 13.3 mm in the patent and also shown in Nikon's section.
  * The 95% gap allowance leaves clearance between the two faces.

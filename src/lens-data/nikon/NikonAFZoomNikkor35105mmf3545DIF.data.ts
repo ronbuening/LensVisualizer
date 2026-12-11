@@ -76,7 +76,8 @@ const LENS_DATA = {
     {
       id: 1,
       name: "L1",
-      label: "L1",
+      label: "Element 1",
+      diagramLabel: "L1",
       type: "Negative Meniscus",
       nd: 1.86074,
       vd: 23,
@@ -90,7 +91,8 @@ const LENS_DATA = {
     {
       id: 2,
       name: "L2",
-      label: "L2",
+      label: "Element 2",
+      diagramLabel: "L2",
       type: "Biconvex Positive",
       nd: 1.5186,
       vd: 70.1,
@@ -104,7 +106,8 @@ const LENS_DATA = {
     {
       id: 3,
       name: "L3",
-      label: "L3",
+      label: "Element 3",
+      diagramLabel: "L3",
       type: "Positive Meniscus",
       nd: 1.6516,
       vd: 58.5,
@@ -117,7 +120,8 @@ const LENS_DATA = {
     {
       id: 4,
       name: "L4",
-      label: "L4",
+      label: "Element 4",
+      diagramLabel: "L4",
       type: "Negative Meniscus",
       nd: 1.67025,
       vd: 57.6,
@@ -130,7 +134,8 @@ const LENS_DATA = {
     {
       id: 5,
       name: "L5",
-      label: "L5",
+      label: "Element 5",
+      diagramLabel: "L5",
       type: "Biconcave Negative",
       nd: 1.7481,
       vd: 52.3,
@@ -144,7 +149,8 @@ const LENS_DATA = {
     {
       id: 6,
       name: "L6",
-      label: "L6",
+      label: "Element 6",
+      diagramLabel: "L6",
       type: "Positive Meniscus",
       nd: 1.86074,
       vd: 23,
@@ -158,7 +164,8 @@ const LENS_DATA = {
     {
       id: 7,
       name: "L7",
-      label: "L7",
+      label: "Element 7",
+      diagramLabel: "L7",
       type: "Positive Meniscus",
       nd: 1.80458,
       vd: 25.5,
@@ -171,7 +178,8 @@ const LENS_DATA = {
     {
       id: 8,
       name: "L8",
-      label: "L8",
+      label: "Element 8",
+      diagramLabel: "L8",
       type: "Biconvex Positive",
       nd: 1.5186,
       vd: 70.1,
@@ -184,7 +192,8 @@ const LENS_DATA = {
     {
       id: 9,
       name: "L9",
-      label: "L9",
+      label: "Element 9",
+      diagramLabel: "L9",
       type: "Biconvex Positive",
       nd: 1.50137,
       vd: 58.5,
@@ -198,7 +207,8 @@ const LENS_DATA = {
     {
       id: 10,
       name: "L10",
-      label: "L10",
+      label: "Element 10",
+      diagramLabel: "L10",
       type: "Biconcave Negative",
       nd: 1.80384,
       vd: 33.9,
@@ -212,7 +222,8 @@ const LENS_DATA = {
     {
       id: 11,
       name: "L11",
-      label: "L11",
+      label: "Element 11",
+      diagramLabel: "L11",
       type: "Positive Meniscus",
       nd: 1.65844,
       vd: 50.8,
@@ -225,7 +236,8 @@ const LENS_DATA = {
     {
       id: 12,
       name: "L12",
-      label: "L12",
+      label: "Element 12",
+      diagramLabel: "L12",
       type: "Biconvex Positive",
       nd: 1.6228,
       vd: 57,
@@ -238,7 +250,8 @@ const LENS_DATA = {
     {
       id: 13,
       name: "L13",
-      label: "L13",
+      label: "Element 13",
+      diagramLabel: "L13",
       type: "Negative Meniscus",
       nd: 1.79631,
       vd: 40.9,
