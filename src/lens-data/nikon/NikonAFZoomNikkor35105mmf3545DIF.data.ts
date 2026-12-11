@@ -11,8 +11,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Each station has eight focus settings. Table 2 supplies six of the 0.85 m states.
  * Other near and intermediate spacings are calculated for the fixed image plane.
  * The iris at r13 travels with G3. Its estimated 8.12 mm radius stays fixed and gives each
- * station's f-number, from f/3.6 to f/4.6. The clear rims follow Figure 1, with
- * a flat land at r7 and r24 held to 10.6 mm for air-gap clearance.
+ * station's f-number, from f/3.6 to f/4.6. The clear rims follow Figure 1. Flat lands
+ * carry r7 and r24 out to the drawn edges of L4 and L13, and r24 is held to 10.6 mm for
+ * air-gap clearance. Figure 1 draws the r7 and r8 rims nearly meeting, so facing rims may
+ * fill 95% of an air gap.
  * The patent names no spectral line. Only 7 of 13 pairs match catalog d-line coordinates,
  * so every glass is labeled Unmatched and traced from its printed index and Abbe number.
  */
@@ -298,7 +300,7 @@ const LENS_DATA = {
       label: "7",
       R: 12.729,
       d: 5.1,
-      sd: 8.1,
+      sd: 8.5,
       rimExtensionSd: 12.1,
     },
     {
@@ -401,6 +403,7 @@ const LENS_DATA = {
       R: -19.264,
       d: 1.2,
       sd: 10.6,
+      rimExtensionSd: 11.6,
       medium: 13,
     },
     {
@@ -1047,6 +1050,9 @@ const LENS_DATA = {
   },
   layout: {
     yScFill: 0.35,
+  },
+  checks: {
+    gapSagFrac: 0.95,
   },
   groups: [
     {

@@ -26,7 +26,7 @@ The four moving units have positive, negative, positive and positive power, with
 
 All four units move toward the object as the lens zooms toward telephoto. Table 6 gives about 24.79 mm of travel for G1, 3.72 mm for G2, 16.11 mm for G3 and 18.02 mm for G4. The 60 infinity settings use the six Table 1 prescriptions and 54 additional settings from the group positions in Table 6. The second Table 1 heading prints 30.000 mm, but its spacings give 49.999 mm and the text, Tables 2, 7 and 8, and Figure 7 specify 50 mm.
 
-The aberration plots extend to a 21.6 mm image height, setting the model's 43.2 mm analysis diameter. The clear radii are estimated from Figure 1, with a flat land at the rear of L4 (r7) and a reduced radius of 10.6 mm at r24 for clearance. The iris sits at r13, 1.000 mm ahead of L8, and travels with G3. An estimated fixed radius of 8.12 mm, inferred from the axial pupil heights and f-numbers in Figures 7–9, gives each station's f-number, from f/3.60 at 36 mm to f/4.60 at 103 mm. Figure 1 also shows a fixed flare stop at r19. The model omits the stop and combines its adjoining air gaps because the figure leaves the opening unspecified. [US 5,337,187](https://patents.google.com/patent/US5337187A/en)
+The aberration plots extend to a 21.6 mm image height, setting the model's 43.2 mm analysis diameter. The clear radii are estimated from Figure 1. As drawn, the rear curve of L4 (r7) runs nearly to the edge of L5, and flat lands carry r7 and the front face of L13 (r24) out to their element edges. The clear radius at r24 is held to 10.6 mm for clearance to L12. The iris sits at r13, 1.000 mm ahead of L8, and travels with G3. An estimated fixed radius of 8.12 mm, inferred from the axial pupil heights and f-numbers in Figures 7–9, gives each station's f-number, from f/3.60 at 36 mm to f/4.60 at 103 mm. Figure 1 also shows a fixed flare stop at r19. The model omits the stop and combines its adjoining air gaps because the figure leaves the opening unspecified. [US 5,337,187](https://patents.google.com/patent/US5337187A/en)
 
 ## Element-by-Element Analysis
 
@@ -115,18 +115,18 @@ The steep concave object face gives L13 negative power, offsetting the two posit
 The patent names no glass suppliers or reference spectral line. Within the same tolerances, seven of the 13 pairs match catalog d-line coordinates and none match e-line coordinates. The reference line remains uncertain. All 13 glasses are labeled unmatched and traced from their printed indices and Abbe numbers under the d-line convention.
 
 | Elements | Same d-line coordinates as |      nd |   νd |
-| :------- | :----------------- | ------: | ---: |
-| L1, L6   | Hikari J-SFH2      | 1.86074 | 23.0 |
-| L2, L8   | Unmatched          | 1.51860 | 70.1 |
-| L3       | Ohara LAL7         | 1.65160 | 58.5 |
-| L4       | Unmatched          | 1.67025 | 57.6 |
-| L5       | Hikari E-LAKH1     | 1.74810 | 52.3 |
-| L7       | Unmatched          | 1.80458 | 25.5 |
-| L9       | Unmatched          | 1.50137 | 58.5 |
-| L10      | Hikari E-LAFH2     | 1.80384 | 33.9 |
-| L11      | Hikari J-SSK5      | 1.65844 | 50.8 |
-| L12      | Ohara S-BSM10      | 1.62280 | 57.0 |
-| L13      | Unmatched          | 1.79631 | 40.9 |
+| :------- | :------------------------- | ------: | ---: |
+| L1, L6   | Hikari J-SFH2              | 1.86074 | 23.0 |
+| L2, L8   | Unmatched                  | 1.51860 | 70.1 |
+| L3       | Ohara LAL7                 | 1.65160 | 58.5 |
+| L4       | Unmatched                  | 1.67025 | 57.6 |
+| L5       | Hikari E-LAKH1             | 1.74810 | 52.3 |
+| L7       | Unmatched                  | 1.80458 | 25.5 |
+| L9       | Unmatched                  | 1.50137 | 58.5 |
+| L10      | Hikari E-LAFH2             | 1.80384 | 33.9 |
+| L11      | Hikari J-SSK5              | 1.65844 | 50.8 |
+| L12      | Ohara S-BSM10              | 1.62280 | 57.0 |
+| L13      | Unmatched                  | 1.79631 | 40.9 |
 
 The three cemented pairs combine higher- and lower-dispersion glasses with opposite powers. All thirteen glasses use dispersion estimated from the printed Abbe numbers; the catalog names in the table only record which current glasses share the printed coordinates. Production glass identities are undocumented.
 
