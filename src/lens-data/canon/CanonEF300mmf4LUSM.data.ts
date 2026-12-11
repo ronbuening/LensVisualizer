@@ -4,10 +4,13 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Canon EF 300mm f/4 L USM — JP 2812005 B2, Numerical Example 1 (pp. 3–4; Figs. 1 and 4).
  * Radii and spacings follow the printed infinity table in millimetres. The glass values also follow that table.
  * The plots use the d and g lines. The iris is at R11 as printed, with its radius calculated for f/4.
- * Clear radii follow Fig. 1, with the shared rear rim enlarged 0.16 mm to pass the wide-open axial beam.
- * The 121.26 mm infinity back focus and the motion of the L3 doublet to 2.5 m are calculated.
- * Canon's 8-element, 7-group count includes a flat front protective glass outside the patent prescription.
- * The model contains the seven powered elements in six air-separated groups.
+ * Clear radii follow Fig. 1. At R12–R14 the shared 15.89 mm radius is 0.16 mm larger than drawn to pass the f/4 axial beam.
+ * The infinity back focus of 121.26 mm is calculated. The model has 11 focus positions, including the printed infinity layout.
+ * The patent (claim 1, §0012) moves L3 alone toward the image. Canon's service section shows the iris fixed and L3 about
+ * 18 mm behind its infinity position.
+ * The calculated 2.5 m position moves L3 by 17.61 mm.
+ * Canon's 8-element, 7-group count includes G1, a flat front protective glass about 4 mm thick in the service section.
+ * The patent omits G1, so the model contains seven powered elements in six air-separated groups.
  */
 const LENS_DATA = {
   schema: 2,
@@ -24,13 +27,7 @@ const LENS_DATA = {
     focalLengthMm: { marketing: 300, design: 295.05 },
     fNumber: { marketing: 4, design: 4 },
     closeFocusM: { marketing: 2.5 },
-    specs: [
-      "7 ELEMENTS / 6 GROUPS",
-      "DESIGN f = 295.05 mm",
-      "ALL SPHERICAL",
-      "2 UD ELEMENTS",
-      "CANON'S 8 / 7 COUNT INCLUDES THE FRONT PROTECTIVE GLASS",
-    ],
+    specs: ["7 ELEMENTS / 6 GROUPS", "DESIGN f = 295.05 mm", "ALL SPHERICAL", "2 UD ELEMENTS"],
   },
   source: {
     patentNumber: "JP 2812005 B2",
@@ -151,7 +148,7 @@ const LENS_DATA = {
     closeFocusM: 2.5,
     keyframes: [0, 0.11, 0.2176, 0.323, 0.426, 0.5269, 0.6256, 0.7223, 0.8168, 0.9094, 1],
     description:
-      "Rear focus. The cemented doublet behind the fixed iris (patent unit L3) moves toward the image. The patent gives the infinity spacings and plots a near state at 0.15×. The finite spacings here are derived, not published. At Canon's 2.5 m minimum focus, measured from the image plane, the doublet moves 17.61 mm and gives about 0.13× magnification.",
+      "Rear focus. The cemented doublet L3 moves toward the image while the iris stays fixed. The patent gives the infinity spacings and plots a near state at 0.15×. The ten finite positions are calculated. At Canon's 2.5 m minimum focus, measured from the image plane, the doublet moves 17.61 mm and gives about 0.13× magnification.",
   },
   gaps: {
     STO: {
