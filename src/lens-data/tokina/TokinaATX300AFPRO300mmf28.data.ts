@@ -1,19 +1,17 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * JP S61-215513 A, Example 1. Radii and axial distances are scaled by 3
- * from F = 100. The printed infinity and 1:7.5 spacings are retained.
- * Intermediate positions follow the paraxial conjugates with groups II
- * and IV moving together.
- *
- * The model uses the fixed paraxial image plane. The printed back focus,
- * track ratio and group powers disagree with the prescription. The first
- * two Abbe numbers are printed transposed; the model swaps them (L1 1.49700/81.6,
- * L2 1.45600/90.3), which makes all nine pairs catalog d-line glasses.
- *
- * Clear radii follow Tokina's optical section, with flat lands across
- * the narrow L8/L9 gap. The fixed diaphragm is estimated
- * 13.5 mm behind R16 at infinity. Its opening is calculated for f/2.8.
+ * JP S61-215513 A, Example 1. Radii and spacings are scaled ×3 from F = 100.
+ * The patent gives the infinity and 1:7.5 spacings. Nine intermediate
+ * positions follow paraxial focus as groups II and IV move together.
+ * The table sets the fixed image plane. The printed back focus, track
+ * ratio and group powers disagree with the table.
+ * Correcting the transposed Abbe numbers gives L1 1.49700/81.6 and L2
+ * 1.45600/90.3. All nine pairs match d-line catalog rows. Example 2 prints
+ * the L1 pair, and the correction better matches the d and F foci in Fig. 2.
+ * Clear radii follow Tokina's section, with flat lands across the L8/L9 gap.
+ * The fixed diaphragm is estimated 13.5 mm behind R16 at infinity. Its
+ * opening is calculated for f/2.8.
  */
 const LENS_DATA = {
   schema: 2,
@@ -68,7 +66,7 @@ const LENS_DATA = {
       glass: "S-FPL51 (OHARA)",
       apd: "inferred",
       apdNote: "Tokina's optical section marks this element as SD glass.",
-      role: "Positive front element of the fixed first group",
+      role: "Positive SD crown at the front of the fixed first group",
     },
     {
       id: 2,
@@ -81,7 +79,7 @@ const LENS_DATA = {
       glass: "S-FPL52 (OHARA)",
       apd: "inferred",
       apdNote: "Tokina's optical section marks this element as SD glass.",
-      role: "Second positive element of the fixed first group",
+      role: "Second positive SD crown of the fixed first group",
     },
     {
       id: 3,
@@ -294,7 +292,7 @@ const LENS_DATA = {
       },
     ],
     description:
-      "PUBLISHED inner and rear focus. Groups II and IV move together 10.338 mm toward the image, with groups I and III and the iris fixed. The patent tabulates infinity and 1:7.5, which focuses at 2.577 m from the image plane. Intermediate positions are calculated. Tokina specifies 2.4 m for the production lens.",
+      "PUBLISHED internal rear focusing. Groups II and IV move together 10.338 mm toward the image. Groups I and III and the iris stay fixed. The patent gives infinity and 1:7.5, with nine calculated positions between them. The model reaches 2.577 m from the image plane. Tokina specifies 2.4 m from the film plane at 1:7.",
   },
   gaps: {
     "6": {
