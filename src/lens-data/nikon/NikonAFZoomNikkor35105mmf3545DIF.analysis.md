@@ -1,66 +1,160 @@
-# Nikon AF Zoom-Nikkor35–105mm f/3.5–4.5D IF — service-rim private candidate v2
+# NIKON AF ZOOM-NIKKOR 35-105mm f/3.5-4.5 D IF
 
-Status: suitable as a clearly labeled private implementation candidate. No public release, batch qualification or exact retail illumination claim. The former collapsed wide-corner coverage was predominantly a poor inferred r6 clear radius; it is not reproduced by the service-derived estimates. Field passage is now consistent with ordinary aperture vignetting, rather than a missing chief or solver hole. The stated-angle versus actual image-height discrepancy below remains an explicit production-correlation limitation.
+## Patent Reference and Design Identification
 
-## What changed and what stayed fixed
+**Patent:** US 5,337,187\
+**Title:** Zoom lens system\
+**Inventors:** Kunihiro Fukino, Toru Takayama, Kiyotaka Inadome, Masahiro Nakatsuji\
+**Assignee:** Nikon Corporation\
+**Filed:** August 26, 1993, with Japanese priority of November 20, 1991\
+**Published:** August 9, 1994\
+**Example details:** Figure 1, Tables 1–2 and 6–8, and Figures 7–12
 
-The original v1 archive remains byte-identical, including its held status and conservative caps. This separate v2 retains every signed/corrected radius, glass nd/V, asphere coefficient, glass thickness and source zoom/near row. It retains all81×33 inferred compensation rows byte-for-byte in the gap arrays; no image-plane or optical retuning occurred. r19 remains an omitted unpowered air reference with d18+d19 combined, not an aperture. Iris remains signed r13, one millimetre before r14, nominal service diameter16.60mm.
+The patent's sole numerical prescription, Embodiment 1, is a strong match for the D IF lens Nikon released in December 1994.
 
-The parent independently measured both sides of Nikon JAA74851 F1, wide, with the existing17.261nativepx/mm scale. Those smaller visible per-face edge radii are preserved in measured-rims.json. These are glass/seat drawing edges, not certified clear apertures or mechanical blanks. This executor still cannot see the parent shared source folder; the numerical handoff is the measurement provenance, not a locally inspected image. Prior source links and original transcription/correction audit are retained.
+1. Nikon lists 13 elements in 10 groups, one hybrid aspherical element and internal focusing. Figure 1 shows the same count, with cemented pairs L1/L2, L5/L6 and L9/L10. The prescription places the asphere on the front face of L4, and Table 2 moves only the four-element G2 to focus. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [US 5,337,187](https://patents.google.com/patent/US5337187A/en)
+2. Nikon's JAA74851 repair manual shows the same sequence of glass shapes and cemented pairs, including the biconcave L5. Its wide-end back focus is 41.09 mm at the marked 35 mm setting, close to the patent's 41.122 mm at 36 mm. [Nikon repair manual, p. 2](https://www.manualslib.com/manual/4152410/Nikon-Af-Zoom-Nikkor-35-105mm-F-3-5-45d.html?page=2)
+3. Nikon specifies 0.85 m minimum focus and 1:9.4 maximum magnification. At 0.85 m the patent's telephoto prescription gives 1:9.40. Nikon describes the 1994 lens as a new optical design following the AI-S version and the original 1986 AF version, which shared the earlier optics associated with US 4,699,475. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [Nikon, Tale 71](https://imaging.nikon.com/imaging/information/story/0071/index.html) · [US 4,699,475](https://patents.google.com/patent/US4699475A/en)
 
-## Geometry and bevel interpretation
+The production lens is marked 35–105 mm and f/3.5–4.5. The patent gives 36–103 mm and f/3.6–4.6. Nikon lists a seven-blade diaphragm, f/22 minimum aperture and a 52 mm filter thread for the Nikon F lens. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/)
 
-Treating all measured edges as full, co-radial spherical optical faces is invalid. At the shared8.76mm radius r7/r8 consumes5.053055mm of the5.10mm air gap (99.08%, only .046945mm remaining). At11.31mm r23/r24 consumes2.470060mm of its2.40mm gap: an actual .070060mm intersection. This is direct evidence that drawn edges cannot all be interpreted as symmetric clear spherical caps.
+## Optical Architecture
 
-Two separately named estimates were tested:
+The four moving units have positive, negative, positive and positive power, with three, four, three and three elements, respectively. G1 collects the incoming beam. G2 carries the main negative power and also focuses. G3 carries the diaphragm and begins the rear positive relay. G4 completes the relay and moves least relative to G3.
 
-| Estimate | r7 clear radius | r24 clear radius | gapSagFrac | Native geometry |
-|---|---:|---:|---:|---|
-| DefaultGuard_ClearCaps |8.39mm|10.67mm|default .90|PASS|
-| Selected bounded estimate |8.62mm|10.96mm|.957|PASS|
+All four units move toward the object as the lens zooms toward telephoto. Table 6 gives about 24.79 mm of travel for G1, 3.72 mm for G2, 16.11 mm for G3 and 18.02 mm for G4. The 60 infinity settings use the six Table 1 prescriptions and 54 additional settings from the group positions in Table 6. The second Table 1 heading prints 30.000 mm, but its spacings give 49.999 mm and the text, Tables 2, 7 and 8, and Figure 7 specify 50 mm.
 
-The selected radii differ from the smaller visible edges by−.14 and−.35mm, respectively, within the supplied uncertain-edge sensitivity. The default guard was tried first; it requires a .64mm inset at r24. A .95 guard cannot accept the10.96mm cap; its exact required intrusion fraction is .9566628, hence the smallest rounded passing stage .957, below the standing .97 ceiling. This is documented geometry allowance, not a waiver of physical intersection. Selected r7/r8 and r23/r24 physical clearances are .228759/.104009mm; the minimum over the sampled complete assembly is .100000mm (signed r21–r22 on-axis air gap). No negative clearance or hidden field trim. Bevel dimensions are not claimed measured. Every other selected clear radius is the supplied smaller visible-edge estimate.
+The aberration plots extend to a 21.6 mm image height, which sets the model’s 43.2 mm analysis diameter. The iris sits at r13, 1.000 mm ahead of L8, and travels with G3. A fixed radius of about 8.12 mm gives f/3.60 at 36 mm and f/4.60 at 103 mm. Its diameter is inferred from the axial pupil heights and f-numbers in Figures 7–9. Figure 1 also shows a fixed flare stop at r19. The model combines the two adjoining air gaps because the flare-stop opening is undimensioned. [US 5,337,187](https://patents.google.com/patent/US5337187A/en)
 
-## Field definitions and comparison
+## Element-by-Element Analysis
 
-193 approximately area-uniform physical stop samples; d-line exact Snell/sag. Infinity field is an object-side angle. Actual full-frame corner is solved by chief intercept to radius21.63330765mm on the fixed signed image plane, not a forced ideal f·tan angle. At finite states an object point is solved at the declared object-to-image distance to the same actual image radius. A sampled pupil fraction is not measured illumination or an MTF value.
+Focal lengths below are those of each element by itself in air. The index and Abbe-number pairs are printed values.
 
-| Model | Wide official31° | Wide actual corner32.17348° | Tele official11°40′ | Tele actual corner11.43843° |
-|---|---:|---:|---:|---:|
-|old-baseline|19/193|8/193|106/193|112/193|
-|old-relief|94/193|81/193|112/193|120/193|
-|service-default|102/193|94/193|124/193|126/193|
-|service-bounded|116/193|108/193|124/193|126/193|
+### L1 — Negative Meniscus
 
-Old baseline chief is clipped at r6 at the wide edge; the new service estimates pass it. Selected official wide first rejects42 samples at r7,16 at r20,11 at r16,4 each at r18/r21. At the actual wide corner:35 r7,18 r20,13 r1,13 r16,4 r18 and2 r21. Tele official rejects31 before-stop rays at r1 and38 further rays at r1/r3/r4/r16/r18/r20/r21. All are explicitly classified, not discarded from the denominator. There are no unaimed samples in the selected model; blocked before-stop samples are physical estimated-aperture outcomes, distinct from convergence failure.
+nd = 1.86074, νd = 23.0. Glass: J-SFH2 (Hikari equivalent). f = −140.52 mm.
 
-Official62° wide maps to a chief image diameter41.367628mm, less than43.266615mm full-frame diagonal. Actual diagonal requires64.346959° total. Official23°20′ tele maps to44.239590mm, beyond the diagonal, which requires22.876855°. The optics were not rescaled to erase this difference. Native default rectilinear field framing and a distortion-corrected real image-height target are distinct. Full camera diagonal is physically traced in this audit, including the slightly larger wide angle; the claimed exact retail field-angle mapping remains unverified.
+The convex-forward front element adds negative power and high dispersion to the positive L1/L2 pair.
 
-## Aperture, focus and uncertainty checks
+### L2 — Biconvex Positive
 
-| Endpoint / field | Service open | f/5.6 | f/8 |
-|---|---:|---:|---:|
-|Wide official|116/193|184/193|193/193|
-|Wide actual diagonal|108/193|176/193|193/193|
-|Wide .85m actual diagonal|98/193|164/193|190/193|
-|Tele official|124/193|160/193|182/193|
-|Tele actual diagonal|126/193|162/193|186/193|
-|Tele .85m actual diagonal|132/193|168/193|193/193|
+nd = 1.51860, νd = 70.1. Glass: unmatched. f = +78.99 mm.
 
-The service iris yields nominal infinity f/3.52333–4.49936. A separate8.12mm iris-radius comparison yieldsf/3.60144–4.59910, close to the patent headerf/3.6–4.6, and changes official-edge passage116→118 wide /124→128 tele; the small aperture convention difference does not explain the old collapsed wide pupil. Iris location was not moved. f/5.6/f/8 are commanded settings relative to the same physical stop, not claimed finite working f-numbers.
+The low-dispersion positive crown supplies most of the front doublet's power. Its dispersion opposes the contribution of L1. Together the two elements have a focal length of +178.16 mm in air.
 
-Uncertain edge sensitivity uses all other service edges ±.20 and±.35mm, retaining physically safe r7/r24 upper caps rather than tracing overlapping glass. Official wide passage spans92–122/193; tele112–130/193. Actual wide diagonal81–112/193; tele122–136/193. This bounds a model estimate; it is not manufacturing tolerance. The selected comparison transmits108/193 at the actual wide corner and126/193 tele. Full-pupil support is not required to model ordinary edge falloff, and no zero-support or blocked-chief region was found. The counts do not certify production illumination.
+### L3 — Positive Meniscus
 
-The wider service aperture admits more aberrated rays, so smaller D80 from the old heavily clipped model is not evidence of better optical performance. Selected official-edge D80 is216.5/173.3µm wide/tele at service-open, improving69.1/126.4 atf/5.6 and18.2/71.6 atf/8. Actual-corner D80 is261.2/162.6µm open,71.5/119.9 atf/5.6 and25.3/67.2 atf/8. Axis D80 remains exactly the source-baseline values54.76→26.66µm across infinity zoom; all axis pupil samples pass. No sensor shift or signed optical adjustment was made to improve these numbers. The patent field/spot curves have not been independently digitized here, so these are modeled results, not a claimed numerical patent-plot match.
+nd = 1.65160, νd = 58.5. Glass: LAL7 (Ohara equivalent). f = +119.20 mm.
 
-## Native and independent validation
+The singlet adds positive power behind the front doublet and completes G1.
 
-Independent vector Snell/sag replay agrees on 31897 selected transmitted rays, largest coordinate difference 9.61e-12mm, with zero accepted-ray classification disagreements. No selected cap-free aimed-ray failures occurred. Default/old estimates did produce a few cap-free noBracket failures at the farther wide actual-diagonal field; they were already physically clipped in those estimates and are separately logged, not hidden.
+### L4 — Negative Meniscus
 
-A bounded continuous check covers17 zoom values ×3 focus values (infinity, reciprocal halfway1.7m, near.85m) ×axis/actual-diagonal =102 fields. All axis counts193/193, minimum edge98/193, every chief passes, all51 inverse field solves converge and no unaimed sample occurs. This tests the actual native interpolation, not just source rows. Previous33,345-position first-order replay remains applicable because gaps/glasses/aspheres are identical; worst7.58046µm is the preserved signed tele near residual. No new retail cam is inferred beyond the already labeled calculated rows.
+nd = 1.67025, νd = 57.6. Glass: unmatched. f = −25.51 mm.
 
-Fresh strict candidate TypeScript passes. Six scoped suites rerun on pin cb07bde04991d90b24877dec2dc2651ec6301f87:578 tests pass. The source-anchor and81×33 motion models remain source-identified; no engine, registry, catalog or public code change. Desktop1440×1000 and compact390×844 local Lens Builder import, byte-exact JSON export, reload, reset and re-import pass with no page errors. A transient local-server shutdown interrupted an initial browser replay; restarting the same private entry point resolved it without model/app changes. Full corpus/regression suite was not run.
+The steeper rear surface gives L4 strong negative power. Its aspherical object face moves with G2 during both zooming and focusing.
 
-## Recommendation and remaining limits
+### L5 — Biconcave Negative
 
-The geometry and field-support blocker from the old estimated caps is resolved for a labeled private implementation candidate. Ordinary estimated-aperture edge vignetting remains visible and is not a numerical beam hole. This is not a claim of exact factory clear apertures, measured illumination, exact retail field angles, measured MTF or the physical retail focus cam. Retain the field-angle discrepancy, clear-cap/bevel assumptions, .957 rule and inherited source-correction audit in review. Parent decides any batch eligibility; nothing is published or delivered here. No requirement for laboratory illumination data is imposed.
+nd = 1.74810, νd = 52.3. Glass: E-LAKH1 (Hikari equivalent). f = −19.14 mm.
+
+L5 provides the negative power of the G2 doublet. Table 1's radius for the object face is missing its minus sign. The biconcave shape in Figure 1, the stated focal lengths and the plotted fields support −25.386 mm.
+
+### L6 — Positive Meniscus
+
+nd = 1.86074, νd = 23.0. Glass: J-SFH2 (Hikari equivalent). f = +48.42 mm.
+
+Cemented behind L5, this dense flint offsets part of the stronger negative glass's power and chromatic contribution. The pair gives −31.70 mm in air.
+
+### L7 — Positive Meniscus
+
+nd = 1.80458, νd = 25.5. Glass: unmatched. f = +70.62 mm.
+
+The positive singlet moderates the negative power of the preceding members of G2 and sends the beam across the variable gap to the diaphragm.
+
+### L8 — Biconvex Positive
+
+nd = 1.51860, νd = 70.1. Glass: unmatched. f = +43.19 mm.
+
+The singlet sits immediately behind the stop and supplies most of the positive power of G3.
+
+### L9 — Biconvex Positive
+
+nd = 1.50137, νd = 58.5. Glass: unmatched. f = +22.34 mm.
+
+L9 supplies the positive power of the rear doublet in G3. It is cemented to the stronger negative element L10.
+
+### L10 — Biconcave Negative
+
+nd = 1.80384, νd = 33.9. Glass: E-LAFH2 (Hikari equivalent). f = −19.98 mm.
+
+The high-index negative member balances L9. The pair has very little net paraxial power, equivalent in air to a focal length of about +1,584 mm.
+
+### L11 — Positive Meniscus
+
+nd = 1.65844, νd = 50.8. Glass: J-SSK5 (Hikari equivalent). f = +35.66 mm.
+
+The object face is nearly plane. The convex rear surface supplies most of this element's positive power at the front of G4.
+
+### L12 — Biconvex Positive
+
+nd = 1.62280, νd = 57.0. Glass: S-BSM10 (Ohara equivalent). f = +51.71 mm.
+
+L12 adds positive power near the back of the relay across a 0.100 mm axial gap from L11.
+
+### L13 — Negative Meniscus
+
+nd = 1.79631, νd = 40.9. Glass: unmatched. f = −26.77 mm.
+
+The steep concave object face gives L13 negative power, offsetting the two positive elements ahead of it in G4.
+
+## Glass Identification
+
+The patent names no glass suppliers or reference spectral line. Seven of the 13 elements match catalog d-line coordinates and none matches e-line coordinates within the same narrow tolerances. The trace uses the usual d-line convention and retains all printed index and Abbe-number pairs.
+
+| Elements | Catalog equivalent |      nd |   νd |
+| :------- | :----------------- | ------: | ---: |
+| L1, L6   | Hikari J-SFH2      | 1.86074 | 23.0 |
+| L2, L8   | Unmatched          | 1.51860 | 70.1 |
+| L3       | Ohara LAL7         | 1.65160 | 58.5 |
+| L4       | Unmatched          | 1.67025 | 57.6 |
+| L5       | Hikari E-LAKH1     | 1.74810 | 52.3 |
+| L7       | Unmatched          | 1.80458 | 25.5 |
+| L9       | Unmatched          | 1.50137 | 58.5 |
+| L10      | Hikari E-LAFH2     | 1.80384 | 33.9 |
+| L11      | Hikari J-SSK5      | 1.65844 | 50.8 |
+| L12      | Ohara S-BSM10      | 1.62280 | 57.0 |
+| L13      | Unmatched          | 1.79631 | 40.9 |
+
+The three cemented pairs combine higher- and lower-dispersion glasses with opposite powers. The named catalog glasses supply dispersion curves where their coordinates agree with the patent. The remaining glasses use estimates based on the printed Abbe numbers. Production glass identities are undocumented.
+
+## Focus Mechanism
+
+At each zoom setting G2 alone moves toward the object as the focus distance decreases. The gaps on either side change by equal and opposite amounts. The patent describes a focus cam and a separate zoom-compensation cam whose movements combine at G2. Table 2 gives the following travel from infinity to 0.85 m. [US 5,337,187](https://patents.google.com/patent/US5337187A/en)
+
+| Infinity focal length (mm)       |     36 |     50 |     60 |     70 |     85 |    103 |
+| :------------------------------- | -----: | -----: | -----: | -----: | -----: | -----: |
+| G2 travel toward the object (mm) | 1.0365 | 1.4832 | 1.8716 | 2.3111 | 3.0486 | 4.0800 |
+
+The model keeps these six close-focus settings. It calculates the 0.85 m setting at the other zoom positions and six intermediate focus settings at each zoom position. Tables 7 and 8 show the patent's alternative cam timings at 1, 1.5, 2, 3 and 5 m. The continuous focus model uses spacings calculated for the fixed image plane between its two endpoints. At 0.85 m the effective focal length falls from 36.00 to 33.68 mm at the wide end and from 103.00 to 74.58 mm at the telephoto end.
+
+## Aspherical Surface
+
+The asphere is 6A, the object face of L4 in G2. With radial height $h$, the patent's conic multiplier $k = 1$ in the square root $\sqrt{1-kh^2/r^2}$ gives a spherical base, equivalent to the standard conic constant $K = 0$. The base radius is 52.180 mm. [US 5,337,187, Table 1](https://patents.google.com/patent/US5337187A/en)
+
+| Coefficient |          Value |
+| :---------- | -------------: |
+| A2          |              0 |
+| A4          |  −3.439 × 10⁻⁶ |
+| A6          |  −6.965 × 10⁻⁸ |
+| A8          | +4.212 × 10⁻¹⁰ |
+| A10         | −1.669 × 10⁻¹² |
+
+The negative fourth- and sixth-order terms reduce peripheral sag relative to the base sphere over the clear face. Nikon describes the production element as a hybrid asphere used to correct distortion and coma. The patent gives one refracting surface at this location and leaves the resin-layer geometry unspecified. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/)
+
+## Sources
+
+- [US 5,337,187, _Zoom lens system_](https://patents.google.com/patent/US5337187A/en).
+- [Nikon Imaging Japan, AI AF Zoom Nikkor 35–105mm F3.5–4.5D (IF)](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/).
+- [Nikon JAA74851 repair manual, p. 2, optical and mechanical section](https://www.manualslib.com/manual/4152410/Nikon-Af-Zoom-Nikkor-35-105mm-F-3-5-45d.html?page=2).
+- [Nikon, _NIKKOR — The Thousand and One Nights_, Tale 71](https://imaging.nikon.com/imaging/information/story/0071/index.html).
