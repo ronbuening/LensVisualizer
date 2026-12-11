@@ -5,7 +5,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Of the 65 zoom stations, the patent gives infinity spacings at 82, 135 and 195 mm. The other stations follow
  * the motion of Groups II and III. The patent gives D6 at infinity and 1.8 m. As I12 moves, D6 + D9 stays constant.
  * The eight intermediate focus positions are calculated on the image plane set by the wide-end paraxial back focus.
- * Canon's service drawing places the fixed iris an estimated 0.9 mm ahead of R18 and supplies the rim heights.
+ * Canon's service drawing places the fixed iris an estimated 0.9 mm ahead of R18 and supplies most rim heights.
+ * E6's front rim stays close to Figure 2's square edge, and both drawings show the flat land behind E1.
  * The iris opening is calculated from the stated f/2.8.
  */
 const LENS_DATA = {
@@ -224,7 +225,7 @@ const LENS_DATA = {
   ],
   surfaces: [
     { label: "1", R: 100.22, d: 3, sd: 35.1, medium: 1 },
-    { label: "2", R: 65.64, d: 0.1, sd: 35.1 },
+    { label: "2", R: 65.64, d: 0.1, sd: 33.6, rimExtensionSd: 35.1 },
     { label: "3", R: 65.34, d: 11.8, sd: 33.5, medium: 2 },
     { label: "4", R: -453.37, d: 0.15, sd: 33.5 },
     { label: "5", R: 89.1, d: 6.8, sd: 32.2, medium: 3 },
@@ -239,7 +240,7 @@ const LENS_DATA = {
     },
     { label: "8", R: -215.91, d: 2.8, sd: 31.6, medium: 5 },
     { label: "9", R: 149.41, sd: 31.6 },
-    { label: "10", R: -180.26, d: 1.4, sd: 17.2, medium: 6 },
+    { label: "10", R: -180.26, d: 1.4, sd: 16.2, medium: 6 },
     { label: "11", R: 47.34, d: 5.25, sd: 15.65 },
     { label: "12", R: -54.09, d: 1.4, sd: 17.5, medium: 7 },
     { label: "13", R: 51.31, d: 4.3, sd: 17.5, medium: 8 },
@@ -252,8 +253,8 @@ const LENS_DATA = {
     { label: "19", R: 335.01, d: 8, sd: 19 },
     { label: "20", R: 48.12, d: 3.04, sd: 17.2, medium: 12 },
     { label: "21", R: 80.63, d: 4.27, sd: 17.2 },
-    { label: "22", R: -1129.31, d: 5.02, sd: 17.5, medium: 13 },
-    { label: "23", R: 41.68, d: 14.35, sd: 16.4, rimExtensionSd: 17.5 },
+    { label: "22", R: -1129.31, d: 5.02, sd: 17.2, medium: 13 },
+    { label: "23", R: 41.68, d: 14.35, sd: 16.4, rimExtensionSd: 17.2 },
     { label: "24", R: 160.36, d: 4.47, sd: 17.9, medium: 14 },
     { label: "25", R: -72.79, d: 21.53, sd: 17.9 },
     { label: "26", R: -41.18, d: 1.66, sd: 19, medium: 15 },

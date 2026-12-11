@@ -12,18 +12,18 @@ The page images agree with all 29 radii and their signs, 24 fixed lens thickness
 
 The patent labels the glass columns N and ν. All 16 pairs match d-line catalog values within 0.00006 in refractive index and 0.15 in Abbe number. No pair meets those limits on the e line. The Ohara curves estimate dispersion while the model uses the printed indices and Abbe numbers. The table gives the differences of the selected catalog values from the printed pairs.
 
-| Ohara equivalent | Elements    |        Δnd |   Δνd |
-| ---------------- | ----------- | ---------: | ----: |
-| S-TIH6           | E1, E4, E13 |  +7.1×10⁻⁷ | +0.03 |
-| S-FPL51          | E2, E3, E9  |  −7.1×10⁻⁷ | −0.05 |
-| S-BAH10          | E5          |  −1.1×10⁻⁶ | −0.07 |
-| S-LAH65          | E6, E11     |  −1.6×10⁻⁷ | −0.03 |
-| S-BSM14          | E7          |  +1.9×10⁻⁶ | −0.06 |
-| S-TIH53          | E8          |  −3.2×10⁻⁷ | −0.12 |
-| S-LAH60          | E10         |  −2.1×10⁻⁷ | −0.04 |
-| S-LAH66          | E12, E15    |  −1.1×10⁻⁶ |  0.00 |
-| S-BSM22          | E14         |  −3.8×10⁻⁶ | −0.03 |
-| S-LAL10          | E16         |  −4.7×10⁻⁶ | +0.03 |
+| Ohara equivalent | Elements    |       Δnd |   Δνd |
+| ---------------- | ----------- | --------: | ----: |
+| S-TIH6           | E1, E4, E13 | +7.1×10⁻⁷ | +0.03 |
+| S-FPL51          | E2, E3, E9  | −7.1×10⁻⁷ | −0.05 |
+| S-BAH10          | E5          | −1.1×10⁻⁶ | −0.07 |
+| S-LAH65          | E6, E11     | −1.6×10⁻⁷ | −0.03 |
+| S-BSM14          | E7          | +1.9×10⁻⁶ | −0.06 |
+| S-TIH53          | E8          | −3.2×10⁻⁷ | −0.12 |
+| S-LAH60          | E10         | −2.1×10⁻⁷ | −0.04 |
+| S-LAH66          | E12, E15    | −1.1×10⁻⁶ |  0.00 |
+| S-BSM22          | E14         | −3.8×10⁻⁶ | −0.03 |
+| S-LAL10          | E16         | −4.7×10⁻⁶ | +0.03 |
 
 ## First-Order Check
 
@@ -44,7 +44,7 @@ The image plane lies 228.567 mm behind R1. The rounded source spacings vary the 
 - **Image plane and zoom path.** The wide-end infinity calculation places the image 39.719 mm behind R29. The 82, 135 and 195 mm stations preserve the printed gaps. The other 62 follow the printed D9 travel, with D14 calculated for paraxial focus and D17 set by the overall length.
 - **Focus travel.** The printed D6 changes from 2.033 mm at infinity to 18.074 mm at 1.8 m. This moves I12 toward the image by 16.041 mm. D9 shortens by the same amount to keep D6 + D9 constant at each zoom setting. Eight calculated intermediate positions keep the paraxial image within 0.02 mm of the fixed plane through focus. Measuring the printed 1.8 m from the film plane fits the close spacing at all three tabulated zoom positions. Measuring from the first vertex misses the fixed plane by 0.58–3.22 mm.
 - **Diaphragm.** The service drawing places the diaphragm 0.86–1.00 mm ahead of R18. The model uses a fixed gap of 0.9 mm, leaving at least 0.092 mm ahead of the iris near 162 mm. Its calculated 18.18 mm radius gives f/2.8 at infinity throughout the zoom. Canon specifies eight blades and an aperture range of f/2.8–32. [Optical section, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9) · [Service specifications, p. 2](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=4)
-- **Clear apertures.** Canon’s drawing is scaled to its 188.7 mm vertex span. A front land on E4 extends to 31.6 mm and a rear shoulder on E13 to 17.5 mm. R7 has a 31.3 mm clear radius to pass the f/2.8 beam at infinity. R1, R3 and R4 follow the drawn edges at 35.1, 33.5 and 33.5 mm. R5 and R6 are 32.2 mm, 0.2 mm above the drawing and the least that gives f/2.8 at infinity throughout the zoom. Near the long end at 1.8 m, the front rims pass about 96% of the iris radius on axis. R11 stays at 15.65 mm because the 17.2 mm drawn edge would overlap R12. The facing curves take up about 4.98 mm of the 5.25 mm axial gap at their common radius, leaving about 0.27 mm clear. The allowed share of the axial gap is 94.8%. [Optical section, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
+- **Clear apertures.** Canon’s drawing is scaled to its 188.7 mm vertex span and Figure 2 to the patent’s 188.85 mm. R1, R3 and R4 follow Canon’s drawn edges at 35.1, 33.5 and 33.5 mm. E1’s concave rear face ends at 33.6 mm, at E2’s edge, with a flat land out to the 35.1 mm rim, as both drawings show. R5 and R6 are 32.2 mm, 0.2 mm above the drawing and the least that gives f/2.8 at infinity throughout the zoom. A front land on E4 extends to 31.6 mm, and R7 has a 31.3 mm clear radius to pass the f/2.8 beam at infinity. Near the long end at 1.8 m, the front rims pass about 96% of the iris radius on axis. Both drawings give E6 a single edge height, about 15.6 mm in Figure 2 and 17.2–17.6 mm in Canon’s. R11 stays at 15.65 mm because a taller rim would overlap R12. The facing curves take up about 4.98 mm of the 5.25 mm axial gap at their common radius, leaving about 0.27 mm clear. The allowed share of the axial gap is 94.8%. R10 is 16.2 mm, the lowest rim that keeps the light lost near the wide-end frame edge under 3 percentage points. E13’s rear face has a 16.4 mm clear radius and a shoulder out to 17.2 mm, level with R22 and with E12, which Canon draws flush with E13. [Optical section, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9) · [Figure 2](https://patents.google.com/patent/US5059007A/en)
 - **Coverage.** The surfaces clear each other throughout zoom and focus. The axial marginal ray clears the glass rims at f/2.8 and infinity. The chief ray reaches 21.63 mm image height at all zoom stations at both focus endpoints. Clipping of off-axis rays reduces corner illumination.
 
 ## Product Identification
@@ -62,6 +62,14 @@ Canon’s service manual gives 14.16 mm of focusing extension to 1.8 m and 0.127
 - The model uses the production lens’s name, EF mount and 35 mm format. The catalog gives Canon’s marked 80–200 mm range alongside the patent’s 82–195 mm. Both give f/2.8 and a 1.8 m close-focus endpoint. Canon’s eight-blade diaphragm, f/32 minimum aperture and inner focusing describe the production lens. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef285.html) · [Service specifications, pp. 1–2](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=3) · [Patent](https://patents.google.com/patent/US5059007A/en)
 
 The infinity focal lengths at the printed zoom stations are 81.995, 135.297 and 194.836 mm, all at f/2.80. Paraxial back focus is 39.719–39.727 mm. The tracing half-field runs from 17.2° to 7.6° and includes the patent’s stated field of 29.5° to 12° across the full angle.
+
+2026-12-11 rim review:
+
+- Figure 2 was scaled to the 188.85 mm vertex span. The Group I and relay spans agree within 0.6%, and R1’s drawn rim sag, about 6.5 mm against 6.3 mm calculated, confirms the radial scale within about 4%. Canon’s section was scaled to its printed 188.7 mm span, and its relay span matches Numerical Example 2 within about 0.1 mm. Figure 2 draws most elements about 2–4% smaller than Canon’s section; where the two agree in shape, the rims taken from Canon’s section stand. [Figure 2](https://patents.google.com/patent/US5059007A/en) · [Optical section, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
+- R2 changed from 35.1 mm to a 33.6 mm clear radius with a flat land out to 35.1 mm. Figure 2 ends E1’s concave rear face at E2’s edge, about 33.0 mm, and steps out to the 34.9 mm rim; Canon’s section shows the same step at about 34 mm. The land lies about 12.2 mm behind R1, against about 12.7 mm in Figure 2 and 12.0 mm in Canon’s section. It costs no light. A 33.5 mm clear radius would trim the tracing half-field by 0.01°.
+- R10 changed from 17.2 to 16.2 mm. Both drawings give E6 a single edge height, but R11 cannot exceed 15.65 mm without crossing R12, so the former rims left a 1.55 mm slanted step between E6’s faces. The step is now 0.55 mm, near Figure 2’s 15.6 mm square edge. A 16.1 mm rim would lose 3.2 percentage points of light near the wide-end frame edge at an intermediate focus position.
+- R22 and E13’s rear shoulder changed from 17.5 to 17.2 mm, and R23 keeps its 16.4 mm clear radius. Canon draws E12 and E13 flush at the edge, and Figure 2 draws E13 smaller than E12, about 14.3 against 15.6 mm. The former rims made E13 the taller element. This change costs no light.
+- Corner illumination at infinity is 54.1% → 53.9% at 82 mm and unchanged at 35.6% at 135 mm and 36.6% at 195 mm. The largest loss in the field is 2.4 percentage points, at 12.7° at 82 mm (81.7% → 79.3%). At 1.8 m, corner illumination stays 52.9%, 40.1% and 41.4%, and the largest loss is 1.6 points at 11.3° at 82 mm. No zoom station or focus position loses more than 2.6 points. The f/2.8 beam passes at infinity throughout the zoom, the 1.8 m axial beam near the long end still passes about 96% of the iris radius, the tracing half-field stays 17.2°–7.6°, and the chief ray reaches the frame corner throughout the zoom.
 
 ## Remaining Questions
 
