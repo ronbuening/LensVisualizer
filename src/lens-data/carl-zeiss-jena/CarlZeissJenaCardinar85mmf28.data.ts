@@ -4,7 +4,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Carl Zeiss Jena Cardinar 85mm f/2.8, interchangeable telephoto for the Pentina.
  * VEB Carl Zeiss Jena factory optical data sheet, Sach-Nr. 550515 A (Opt.), calculated 20 August 1959.
  * Dimensions are in millimetres at the sheet's original scale. Radius signs follow its curvature symbols.
- * The prescription uses SK21 in element 2, as in the original calculation, and the handwritten 11.07 + 2.53 mm iris position.
+ * Element 2 uses SK21 from the original calculation. The sheet specifies SK24 from the second glass combination onward.
+ * The iris position follows the handwritten correction, 11.07 + 2.53 mm.
  * Clear semi-diameters at the air-facing surfaces are half the printed free diameters. The three cemented interfaces
  * open to the glass edge (Ø35, the Ø23 facet and the Ø17.5 rear member), because a glass-to-glass face cannot stop light.
  * The outer lands follow the printed blank and facet diameters.
@@ -21,7 +22,7 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["pentina"],
     imageFormat: "135-full-frame",
-    specs: ["6 ELEMENTS / 3 GROUPS", "DESIGN f = 81.92 mm", "DESIGN F/2.8", "ALL SPHERICAL"],
+    specs: ["6 ELEMENTS / 3 GROUPS", "DESIGN f = 81.92 mm", "ALL SPHERICAL"],
     elementCount: 6,
     groupCount: 3,
     focalLengthMm: { marketing: 85, design: 81.92 },
@@ -66,7 +67,7 @@ const LENS_DATA = {
       vd: 65.1,
       focalLengthMm: 111.31,
       glass: "Unmatched (FK3, Jena, nd 1.4648 / νd 65.1)",
-      role: "Low-index crown between the triplet's two cemented interfaces.",
+      role: "Low-index crown that gives both cemented faces of the triplet negative surface power.",
       cemented: "C1",
     },
     {
@@ -122,7 +123,7 @@ const LENS_DATA = {
 
   focus: {
     closeFocusM: 1e15,
-    description: "Infinity prescription only. The factory sheet gives no focus travel, so the geometry is static.",
+    description: "The factory sheet gives the infinity prescription. The model holds all three groups at that setting.",
   },
 
   aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
