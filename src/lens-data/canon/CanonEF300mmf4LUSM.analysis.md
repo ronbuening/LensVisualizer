@@ -17,7 +17,7 @@ The patent specifies 294.83 mm, f/4.0 and an 8.3° full field. Its printed presc
 
 ## Optical Architecture
 
-The all-spherical design has seven powered elements in six air-separated groups. Canon's count of eight elements in seven groups includes the flat front protective glass, G1 in the service parts list. It measures about 4 mm thick in the service section and lies outside the patent prescription modeled here. Canon lists the two cemented rear elements as one service part, G7/8. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef305.html) · [Canon service manual, C21-8342, p. 7](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf#page=7)
+The all-spherical design has seven powered elements in six air-separated groups. Canon's count of eight elements in seven groups includes the flat front protective glass, G1 in the service parts list. It measures about 4 mm thick in the service section and lies outside the patent prescription modeled here. Canon lists the two cemented rear elements as one service part, G7/8. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef305.html) · [Canon service manual, C21-8342, parts list pp. 5–6](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf#page=5) · [section, p. 7](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf#page=7)
 
 The patent divides the lens into three units by power. The positive front triplet L1 collects the beam. The positive meniscus pair L2 adds convergence ahead of the iris. The negative rear doublet L3 provides the telephoto shortening and moves for focus. The two wide air gaps isolate these units. The printed iris plane is 20.53 mm behind R10. The 16.48 mm iris radius is calculated for f/4, and the image plane is set at the calculated infinity back focus of 121.26 mm from R14. The clear radii follow Fig. 1, with a 0.16 mm increase at the shared rear rim to pass the full beam. [Patent, Fig. 1 and §§0013–0022](https://patents.google.com/patent/JP2812005B2/ja)
 
@@ -57,7 +57,7 @@ In L1, the two low-dispersion positive elements work against the higher-dispersi
 
 ## Focus Mechanism
 
-The patent shows L3 moving toward the image for closer focus. L1, L2 and the iris stay fixed. It tabulates the infinity spacings and plots a second state at signed magnification −0.15 without giving its spacings or object distance. Canon lists a 2.5 m closest focus and 0.13× maximum magnification. At 2.5 m from the image plane, the calculated L3 translation is 17.61 mm and the paraxial magnification is −0.1295. The service drawing places L3 about 18.0 mm behind its infinity position with the iris fixed, consistent with a close-focus position. [Patent, §§0011–0012 and Fig. 4](https://patents.google.com/patent/JP2812005B2/ja) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef305.html) · [Canon service manual, C21-8342, p. 7](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf#page=7)
+The patent moves L3 alone toward the image for closer focus (claim 1, §0012); Canon's service section shows the iris fixed. It tabulates the infinity spacings and plots a second state at signed magnification −0.15 without giving its spacings or object distance. Canon lists a 2.5 m closest focus and 0.13× maximum magnification. At 2.5 m from the image plane, the calculated L3 translation is 17.61 mm and the paraxial magnification is −0.1295. The service drawing places L3 about 18.0 mm behind its infinity position with the iris fixed, consistent with a close-focus position. [Patent, §§0011–0012 and Fig. 4](https://patents.google.com/patent/JP2812005B2/ja) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef305.html) · [Canon service manual, C21-8342, p. 7](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf#page=7)
 
 | Axial spacing          |  Infinity |     2.5 m |
 | ---------------------- | --------: | --------: |
@@ -71,4 +71,4 @@ The infinity iris-to-doublet gap is printed. The back focus and finite spacings 
 
 - Tsunefumi Tanaka, _Telephoto Lens_, JP 2812005 B2, Numerical Example 1, Fig. 1 and Fig. 4. [Patent](https://patents.google.com/patent/JP2812005B2/ja)
 - Canon Camera Museum, _EF300mm f/4L USM_, product specifications and the two UD elements. [English edition](https://global.canon/en/c-museum/product/ef305.html) · [Japanese edition](https://global.canon/ja/c-museum/product/ef305.html)
-- Canon service manual, _CANON LENS EF300mm 1:4.0L_, Ref. No. C21-8342, parts list and section on PDF p. 7. [Canon service manual](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf)
+- Canon service manual, _CANON LENS EF300mm 1:4.0L_, Ref. No. C21-8342, parts list on PDF pp. 5–6 and section on p. 7. [Canon service manual](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf)
