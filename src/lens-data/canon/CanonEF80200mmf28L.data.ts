@@ -223,12 +223,12 @@ const LENS_DATA = {
     },
   ],
   surfaces: [
-    { label: "1", R: 100.22, d: 3, sd: 35.5, medium: 1 },
+    { label: "1", R: 100.22, d: 3, sd: 35.1, medium: 1 },
     { label: "2", R: 65.64, d: 0.1, sd: 35.1 },
-    { label: "3", R: 65.34, d: 11.8, sd: 34.6, medium: 2 },
-    { label: "4", R: -453.37, d: 0.15, sd: 34.5 },
-    { label: "5", R: 89.1, d: 6.8, sd: 33.41, medium: 3 },
-    { label: "6", R: 1112.94, sd: 33.3 },
+    { label: "3", R: 65.34, d: 11.8, sd: 33.5, medium: 2 },
+    { label: "4", R: -453.37, d: 0.15, sd: 33.5 },
+    { label: "5", R: 89.1, d: 6.8, sd: 32.2, medium: 3 },
+    { label: "6", R: 1112.94, sd: 32.2 },
     {
       label: "7",
       R: 1303.27,
@@ -353,7 +353,7 @@ const LENS_DATA = {
         objectDistanceMm: 1800,
         distanceReference: "image-plane",
         source:
-          "US 5,059,007, Numerical Example 2, col. 7: 1.8 m and D6 = 18.074 mm. D9 follows from the doublet travel. The finite-conjugate check identifies the image plane as the distance reference.",
+          "US 5,059,007, Numerical Example 2, col. 7: 1.8 m and D6 = 18.074 mm. D9 follows from the doublet travel. The patent does not state the reference; 1.8 m from the image plane reproduces the printed spacing.",
       },
       {
         zoomStation: 32,
@@ -361,7 +361,7 @@ const LENS_DATA = {
         objectDistanceMm: 1800,
         distanceReference: "image-plane",
         source:
-          "US 5,059,007, Numerical Example 2, col. 7: 1.8 m and D6 = 18.074 mm. D9 follows from the doublet travel. The finite-conjugate check identifies the image plane as the distance reference.",
+          "US 5,059,007, Numerical Example 2, col. 7: 1.8 m and D6 = 18.074 mm. D9 follows from the doublet travel. The patent does not state the reference; 1.8 m from the image plane reproduces the printed spacing.",
       },
       {
         zoomStation: 64,
@@ -369,7 +369,7 @@ const LENS_DATA = {
         objectDistanceMm: 1800,
         distanceReference: "image-plane",
         source:
-          "US 5,059,007, Numerical Example 2, col. 7: 1.8 m and D6 = 18.074 mm. D9 follows from the doublet travel. The finite-conjugate check identifies the image plane as the distance reference.",
+          "US 5,059,007, Numerical Example 2, col. 7: 1.8 m and D6 = 18.074 mm. D9 follows from the doublet travel. The patent does not state the reference; 1.8 m from the image plane reproduces the printed spacing.",
       },
     ],
   },

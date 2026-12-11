@@ -10,10 +10,10 @@
 **Priority:** March 17, 1989, JP 1-65633\
 **Example details:** Figure 2 and the tables in columns 6–7. The prescription uses the printed millimetres at their original scale.
 
-Canon introduced the EF 80–200mm f/2.8 L in September 1989 for the 35 mm EOS system. Canon lists 16 elements in 13 groups, an eight-blade diaphragm that closes to f/32, a 1.8 m minimum focus distance, 0.13× maximum magnification, a 72 mm filter thread and dimensions of 84 × 185.7 mm. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef285.html) · [Canon EOS-1 Reference Guide, p. 12](https://manualzz.com/doc/63314546/canon-eos-1-reference-guide)
+Canon introduced the EF 80–200mm f/2.8 L in September 1989 for the 35 mm EOS system. Canon lists 16 elements in 13 groups, an eight-blade diaphragm that closes to f/32, a 1.8 m minimum focus distance, 0.13× maximum magnification, a 72 mm filter thread and dimensions of 84 × 185.7 mm. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef285.html) · [Canon EOS-1 Reference Guide, p. 12](https://www.manualsdir.com/manuals/633228/canon-eos-1.html?page=27)
 
-1. Canon’s service drawing agrees with Numerical Example 2 on the three cemented pairs and the placement of the three UD elements at E2, E3 and E9. The focusing doublet moves toward the image as focus comes closer. Numerical Example 1 uses two air-spaced elements in that position, giving 16 elements in 14 groups. [US 5,059,007](https://patents.google.com/patent/US5059007A/en) · [Canon service manual C21-9502, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
-2. The service drawing shows the same variator and compensator motion. Its 188.7 mm first-to-last vertex span and 39.5 mm back focus are close to the example’s 188.85 mm span and calculated 39.72 mm back focus. Several air spaces inside the rear relay differ by a few millimetres. The comparison strongly associates the example with the production lens. The model reproduces the published patent prescription. [US 5,059,007](https://patents.google.com/patent/US5059007A/en) · [Canon service manual C21-9502, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
+1. Canon’s service drawing agrees with Numerical Example 2 on the three cemented pairs and the placement of the three UD elements at E2, E3 and E9. The focusing doublet moves toward the image as focus comes closer. Numerical Example 1 uses two air-spaced elements in that position, giving 16 elements in 14 groups. [US 5,059,007](https://patents.google.com/patent/US5059007A/en) · [Canon service manual (CY8-1200-060), p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
+2. The service drawing shows the same variator and compensator motion. Its 188.7 mm first-to-last vertex span and 39.5 mm back focus are close to the example’s 188.85 mm span and calculated 39.72 mm back focus. Several air spaces inside the rear relay differ by a few millimetres. The comparison strongly associates the example with the production lens. The model reproduces the published patent prescription. [US 5,059,007](https://patents.google.com/patent/US5059007A/en) · [Canon service manual (CY8-1200-060), p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
 
 ## Optical Architecture
 
@@ -21,7 +21,7 @@ Four all-spherical groups have positive, negative, positive and positive power. 
 
 The patent gives f/2.8 and a full field of 29.5°–12°. At its printed infinity stations of 82, 135 and 195 mm, the model gives effective focal lengths of 82.00, 135.30 and 194.84 mm. Canon’s marked range is 80–200 mm at f/2.8. The 62 intermediate zoom positions are calculated on the same image plane, which is 228.5673 mm behind the first vertex. The wide-end paraxial focus sets this plane. [US 5,059,007, cols. 6–7](https://patents.google.com/patent/US5059007A/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef285.html)
 
-The service drawing places the iris immediately ahead of the relay in all four views. The model holds the iris 0.9 mm ahead of R18 and uses an opening radius of 18.18 mm to reproduce f/2.8. Clear apertures follow the drawing where its edges accommodate the beam. Both modeled focus endpoints cover the 35 mm frame corner throughout the zoom. [Canon service manual C21-9502, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
+The service drawing places the iris immediately ahead of the relay in all four views. The model holds the iris 0.9 mm ahead of R18 and uses an opening radius of 18.18 mm to reproduce f/2.8. Clear apertures follow the drawing; at 1.8 m near the long end they trim the edge of the axial beam slightly, as the drawn rims would. Both modeled focus endpoints cover the 35 mm frame corner throughout the zoom. [Canon service manual (CY8-1200-060), p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
 
 ## Element-by-Element Analysis
 
@@ -139,7 +139,7 @@ The patent leaves the distance datum unspecified. At the printed close spacing, 
 
 ## Chromatic Correction Strategy
 
-Canon’s drawing identifies the two positive elements in I11 and the positive member of the compensator as UD glass. In the front subgroup, the two UD elements share the positive power behind the denser negative meniscus. In Group III, the positive UD element is cemented to a high-index negative meniscus. The moving negative focusing doublet balances its own colour by using a higher-dispersion glass for its positive member. [Canon EOS-1 Reference Guide, p. 12](https://manualzz.com/doc/63314546/canon-eos-1-reference-guide) · [Canon service manual C21-9502, p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9) · [US 5,059,007, cols. 3–4](https://patents.google.com/patent/US5059007A/en)
+Canon’s drawing identifies the two positive elements in I11 and the positive member of the compensator as UD glass. In the front subgroup, the two UD elements share the positive power behind the denser negative meniscus. In Group III, the positive UD element is cemented to a high-index negative meniscus. The moving negative focusing doublet balances its own colour by using a higher-dispersion glass for its positive member. [Canon EOS-1 Reference Guide, p. 12](https://www.manualsdir.com/manuals/633228/canon-eos-1.html?page=27) · [Canon service manual (CY8-1200-060), p. 7](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9) · [US 5,059,007, cols. 3–4](https://patents.google.com/patent/US5059007A/en)
 
 ## Patent Design Conditions
 
@@ -149,5 +149,5 @@ For the positive and negative members of I12, condition (1) places the index dif
 
 - Tsunefumi Tanaka, _Internally focusing zoom lens_. [US 5,059,007](https://patents.google.com/patent/US5059007A/en) · [Japanese family publication JP H02-244110 A](https://patents.google.com/patent/JPH02244110A/en)
 - Canon Camera Museum, EF 80–200mm f/2.8 L specifications. [English](https://global.canon/en/c-museum/product/ef285.html) · [Japanese](https://global.canon/ja/c-museum/product/ef285.html)
-- Canon _EOS-1 Reference Guide_, p. 12. [Guide](https://manualzz.com/doc/63314546/canon-eos-1-reference-guide)
-- Canon service manual for the EF 80–200mm f/2.8 L and EF 20–35mm, reference C21-9502, “Controls and Optical Schematic,” printed p. 7. [Service manual](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
+- Canon _EOS-1 Reference Guide_, p. 12. [Guide](https://www.manualsdir.com/manuals/633228/canon-eos-1.html?page=27)
+- Canon Service Manual, Canon Zoom Lens EF80–200mm 1:2.8L / EF20–35mm 1:2.8L, 1989 (CY8-1200-060), “Controls and Optical Schematic,” printed p. 7. [Service manual](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9)
