@@ -82,6 +82,7 @@ export const LENS_MOUNTS = [
   { id: "pentax-k", label: "Pentax K", sortOrder: 710 },
   { id: "pentax-q", label: "Pentax Q", sortOrder: 720 },
   { id: "pentacon-six", label: "Pentacon Six / Praktisix", sortOrder: 725 },
+  { id: "pentina", label: "Pentina", sortOrder: 727 },
   { id: "praktina", label: "Praktina", sortOrder: 730 },
   { id: "praktica-b", label: "Praktica B", sortOrder: 735 },
   { id: "rollei-6000", label: "Rollei 6000", sortOrder: 740 },

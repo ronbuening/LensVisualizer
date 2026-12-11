@@ -602,6 +602,7 @@ const GLASS_CATALOG_SOURCE_ORDER = [
   "PBH23",
   "BSM4",
   "FSL3",
+  "BSM23",
   "YGH52",
   "BAM25",
   "BACD6",

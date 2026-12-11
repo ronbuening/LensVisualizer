@@ -114,6 +114,13 @@ export const MOUNT_DETAILS: Record<LensMountId, MountDetails> = {
     description:
       "Carl Zeiss Jena manufacturer catalogs list 6×6 Biometar and Flektogon lenses for Praktisix and Pentacon six cameras. Their medium-format bayonet is distinct from the Praktina, M42 and Praktica B interfaces used by other Jena production variants.",
   },
+  pentina: {
+    era: "Pentina 35 mm leaf-shutter SLRs from VEB Kamera- und Kinowerke Dresden, 1961 to 1965",
+    formatNotes: "35 mm film SLR",
+    summary: "The plug-in bayonet of the East German Pentina, a leaf-shutter 35 mm SLR, for a four-lens system.",
+    description:
+      "VEB Kamera- und Kinowerke Dresden showed the Pentina at the 1960 Spring Fair; the cameras probably reached buyers only during 1961, and production ended in 1965. It is a 35 mm single-lens reflex whose Prestor 00 Reflex leaf shutter sits in the body ahead of the mirror, so each interchangeable lens fits in front of the shutter and carries its own diaphragm. Versions include the Pentina FM and the meterless Pentina E.\n\nThe lens fitting is the plug-in bayonet first developed for the Praktina: the lens goes on without being turned in, and collector sources call it a breech-lock bayonet. A plunger from the body sets the aperture by how far it enters the lens, so the lenses have no aperture ring. Their rear groups reach into the shutter opening, which held the Cardinar's rear mount to about 22 mm across. The system stayed at four lenses: the Meyer-Optik Lydith 3.5/30 and Domigor 4/135 and the Carl Zeiss Jena Tessar 2.8/50 and Cardinar 2.8/85, the last made for no other camera. The sources give no flange distance or throat diameter.",
+  },
   "praktica-b": {
     era: "Praktica B 35 mm SLR system",
     formatNotes: "35 mm film",
