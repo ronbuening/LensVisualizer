@@ -4,7 +4,7 @@
 
 Nikon Corporation's _Zoom lens system_, US 5,337,187, credits Kunihiro Fukino, Toru Takayama, Kiyotaka Inadome and Masahiro Nakatsuji. The application was filed August 26, 1993, with Japanese priority 3-304887 of November 20, 1991, and granted August 9, 1994. Embodiment 1 supplies the sole numerical prescription in Table 1 (PDF pp. 20–21). Figure 1 shows the section. Table 2 gives the 0.85 m movements, and Table 6 gives the infinity zoom path. Figures 7–12 show the infinity and close-focus aberrations. [Patent](https://patents.google.com/patent/US5337187A/en)
 
-Nikon's product page supplies the production specifications. Its October 1994 repair manual JAA74851–R.3370.A shows the wide-end section on p. F1 and the aperture ring on p. L12. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [Nikon, _AF Zoom-Nikkor 35–105mm f/3.5–4.5D Repair Manual_](https://www.manualzz.com/doc/24298822/nikon-af-zoom-nikkor-35-105mm-lens-service-manual)
+Nikon's product page supplies the production specifications. Its October 1994 repair manual JAA74851–R.3370.A shows the wide-end section and back focus on p. 2. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [Nikon, _AF Zoom-Nikkor 35–105mm f/3.5–4.5D Repair Manual_, cover](https://www.manualslib.com/manual/4152410/Nikon-Af-Zoom-Nikkor-35-105mm-F-3-5-45d.html?page=1) · [p. 2](https://www.manualslib.com/manual/4152410/Nikon-Af-Zoom-Nikkor-35-105mm-F-3-5-45d.html?page=2)
 
 ## Transcription Check
 
@@ -37,7 +37,7 @@ The surfaces stay clear of each other at every modeled setting. At infinity the 
 
 ## Product Identification
 
-Nikon introduced the D IF in December 1994 with 13 elements in 10 groups, one hybrid aspherical element, internal focusing, a 0.85 m minimum, a 1:9.4 maximum reproduction ratio, and a seven-blade iris closing to f/22. The repair manual's wide-end section agrees with the patent's paired elements, the biconcave L5 and the diaphragm ahead of L8. Its 41.09 mm wide-end back focus is within 0.033 mm of the paraxial patent value. The matching construction, focusing arrangement and dimensions strongly support the identification. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [Nikon repair manual, p. F1](https://www.manualzz.com/doc/24298822/nikon-af-zoom-nikkor-35-105mm-lens-service-manual)
+Nikon introduced the D IF in December 1994 with 13 elements in 10 groups, one hybrid aspherical element, internal focusing, a 0.85 m minimum, a 1:9.4 maximum reproduction ratio, and a seven-blade iris closing to f/22. The repair manual's wide-end section agrees with the patent's paired elements, the biconcave L5 and the diaphragm ahead of L8. Its 41.09 mm wide-end back focus is within 0.033 mm of the paraxial patent value. The matching construction, focusing arrangement and dimensions strongly support the identification. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [Nikon repair manual, p. 2](https://www.manualslib.com/manual/4152410/Nikon-Af-Zoom-Nikkor-35-105mm-F-3-5-45d.html?page=2)
 
 ## Corrections, 2026-12-10
 
@@ -45,7 +45,7 @@ Nikon introduced the D IF in December 1994 with 13 elements in 10 groups, one hy
 - The second Table 1 focal-length heading, 30.000 mm, is recorded as 50 mm. The correction is to the heading alone. Its printed spacings give 49.999 mm. The description, Tables 2, 7 and 8 and Figure 7 all give 50 mm.
 - Figure 1 supplies the rim estimates, including the r7 land at L4's rear flange. The reduced radius at r24 preserves clearance to r23. With the fixed 8.12 mm iris, the model opens to the full design aperture and reaches the patent's 21.6 mm image height.
 - The 60 zoom stations follow the Table 6 path and the six exact Table 1 prescriptions. The eight focus settings per station retain the six published 0.85 m positions and use calculated G2 travel for the other near and intermediate positions.
-- The model carries the D IF product identification, Nikon F mount and 35 mm film format. The production focal length and aperture ranges are 35–105 mm and f/3.5–4.5. The modeled diaphragm has Nikon's seven blades, f/22 limit and marked f/3.5, 5.6, 8, 11, 16 and 22 scale. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [Nikon repair manual, p. L12](https://www.manualzz.com/doc/24298822/nikon-af-zoom-nikkor-35-105mm-lens-service-manual)
+- The model carries the D IF product identification, Nikon F mount and 35 mm film format. The production focal length and aperture ranges are 35–105 mm and f/3.5–4.5. The modeled diaphragm has Nikon's seven blades and f/22 limit, with presets at f/3.5, 5.6, 8, 11, 16 and 22. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/)
 - Table 8's 1.5 m G2 movements at 70, 85 and 103 mm are 1.3834, 1.8895 and 2.8358 mm. Table 7 gives 1.3655, 1.8785 and 2.6357 mm. Substituting the Table 8 values puts the paraxial image 0.045, 0.054 and 0.557 mm ahead of the fixed plane. With Table 7 the corresponding offsets are 0.001, 0.025 and 0.002 mm ahead. These rows are kept as source comparisons.
 - Hikari J-SFH2 (L1/L6), E-LAKH1 (L5), E-LAFH2 (L10) and J-SSK5 (L11), and Ohara LAL7 (L3) and S-BSM10 (L12) match the printed coordinates within 0.000003 in index and 0.08 in Abbe number. With the reference line uncertain, the model derives dispersion from the printed indices and Abbe numbers alone.
 
@@ -53,4 +53,4 @@ At infinity the model gives 36.00–103.00 mm effective focal length, f/3.60–4
 
 ## Remaining Questions
 
-The physical clear diameters, iris opening and blade curvature, flare-stop opening and production glass melts are undocumented. The drawing-based rims describe modeled vignetting. No measured corner illumination is available.
+The physical clear diameters, iris opening and blade curvature, flare-stop opening and production glass melts are undocumented. No readable source confirms the full-stop markings on the aperture ring. The drawing-based rims describe modeled vignetting. No measured corner illumination is available.

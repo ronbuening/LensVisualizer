@@ -17,7 +17,7 @@ Three features strongly link Example 1 to the AT-X 300 AF PRO.
 2. The section shows the same two negative groups moving toward the image together, with a fixed diaphragm behind the glass. Tokina identifies two SD elements in the first group. Example 2 has one glass pair in this dispersion class and a wider half-field of 6.05°. [Tokina 2002/2003 Product Catalog, PDF p. 3](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3) · [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/)
 3. Example 1 gives 299.99 mm and f/2.80, matching the marketed 300 mm and f/2.8. Its printed 8.4° full field is close to Tokina's 8°20′ diagonal field on 35 mm film. The production lens has nine diaphragm blades, an f/2.8–32 aperture range and Nikon F, Canon EF and Minolta/Sony A versions. [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/) · [Tokina 2002/2003 Product Catalog, PDF p. 11](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=11)
 
-Tokina lists the PRO under 1999 and dates its discontinuation to 2005. The company's product history traces the AF II's optics to the manual-focus AT-X 300 and describes the PRO as the version that added the one-touch clutch for switching between autofocus and manual focus. The PRO has multicoating and a textured barrel finish. [Tokina Legacy](https://tokinalens.com/about/legacy/) · [Tokina product history](https://tokinalens.com/reviews/product_manager_s_diary_part_4/) · [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/)
+Tokina lists the PRO under 1999 and dates its discontinuation to 2005. The company's product history traces the AF II's optics to the manual-focus AT-X 300, credits the AF II with Tokina's one-touch focus clutch and records its later upgrade to the AT-X PRO series. The PRO has multicoating and a textured barrel finish. [Tokina Legacy](https://tokinalens.com/about/legacy/) · [Tokina product history](https://tokinalens.com/reviews/product_manager_s_diary_part_4/) · [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/)
 
 ## Optical Architecture
 
@@ -96,7 +96,7 @@ The model reaches the 35 mm frame corner at both printed focus states. At 1:7.5 
 
 ## Sources
 
-- Japanese patent gazette JP S61-215513 A, September 25, 1986. The Example 1 prescription is on PDF p. 3, the optical section on p. 4 and the aberration figures on p. 5.
+- [JP S61-215513 A](https://patents.google.com/patent/JPS61215513A/en), Japanese patent gazette, September 25, 1986. The Example 1 prescription is on PDF p. 3, the optical section on p. 4 and the aberration figures on p. 5.
 - [Tokina 2002/2003 Product Catalog](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf). PDF pp. 3, 7 and 11 give the IRF section, lens description and specifications.
 - [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/), for the construction, two SD elements, minimum focus, reproduction ratio, diaphragm and mount versions.
 - [Tokina Legacy](https://tokinalens.com/about/legacy/) and [Tokina Product Manager's Diary, part 4](https://tokinalens.com/reviews/product_manager_s_diary_part_4/) for the PRO's dates and the changes between versions.

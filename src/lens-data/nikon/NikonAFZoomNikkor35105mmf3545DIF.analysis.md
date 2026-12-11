@@ -13,12 +13,12 @@
 The patent's sole numerical prescription, Embodiment 1, is a strong match for the D IF lens Nikon released in December 1994. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/)
 
 1. Nikon lists 13 elements in 10 groups, one hybrid aspherical element and internal focusing. Figure 1 shows the same count, with cemented pairs L1/L2, L5/L6 and L9/L10. The prescription places the asphere on the front face of L4, and Table 2 moves only the four-element G2 to focus. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [US 5,337,187](https://patents.google.com/patent/US5337187A/en)
-2. Nikon's JAA74851 repair manual shows the same sequence of glass shapes and cemented pairs, including the biconcave L5. Its wide-end back focus is 41.09 mm at the marked 35 mm setting, close to the patent's 41.122 mm at 36 mm. [Nikon repair manual, p. F1](https://www.manualzz.com/doc/24298822/nikon-af-zoom-nikkor-35-105mm-lens-service-manual)
+2. Nikon's JAA74851 repair manual shows the same sequence of glass shapes and cemented pairs, including the biconcave L5. Its wide-end back focus is 41.09 mm at the marked 35 mm setting, close to the patent's 41.122 mm at 36 mm. [Nikon repair manual, p. 2](https://www.manualslib.com/manual/4152410/Nikon-Af-Zoom-Nikkor-35-105mm-F-3-5-45d.html?page=2)
 3. Nikon specifies 0.85 m minimum focus from the film plane and 1:9.4 maximum magnification. At 0.85 m the patent's telephoto prescription gives 1:9.40. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [Nikon's focus-distance convention](https://onlinemanual.nikonimglib.com/faq/en/shooting_issues/af_target_not_in_focus.html)
 
 The D IF introduced new optics. The 1983 AI-S and original 1986 AF lenses shared the earlier design associated with US 4,699,475. Nikon retained those optics in the 1991 AF revision, which added a push-pull zoom mechanism and a focusing ring. [Nikon, Tale 71](https://imaging.nikon.com/imaging/information/story/0071/index.html) · [US 4,699,475](https://patents.google.com/patent/US4699475A/en)
 
-The Nikon F lens covers the 35 mm film frame and is marked 35–105 mm and f/3.5–4.5. The patent gives 36–103 mm and f/3.6–4.6. The production lens has push-pull zoom, a nonrotating 52 mm filter thread and no separate macro setting. Its seven-blade diaphragm closes to f/22. Nikon's repair manual shows the ring marked f/3.5, 5.6, 8, 11, 16 and 22. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [Nikon repair manual, p. L12](https://www.manualzz.com/doc/24298822/nikon-af-zoom-nikkor-35-105mm-lens-service-manual) · [US 5,337,187](https://patents.google.com/patent/US5337187A/en)
+The Nikon F lens covers the 35 mm film frame and is marked 35–105 mm and f/3.5–4.5. The patent gives 36–103 mm and f/3.6–4.6. The production lens has push-pull zoom, a nonrotating 52 mm filter thread and no separate macro setting. Its seven-blade diaphragm closes to f/22. [Nikon product specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/) · [US 5,337,187](https://patents.google.com/patent/US5337187A/en)
 
 ## Optical Architecture
 
@@ -158,7 +158,7 @@ The negative fourth- and sixth-order terms reduce peripheral sag relative to the
 
 - [US 5,337,187, _Zoom lens system_](https://patents.google.com/patent/US5337187A/en).
 - [Nikon Imaging Japan, AI AF Zoom Nikkor 35–105mm F3.5–4.5D (IF)](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_35-105mm_f35-45d_if/).
-- [Nikon, _AF Zoom-Nikkor 35–105mm f/3.5–4.5D Repair Manual_, JAA74851–R.3370.A, pp. F1 and L12](https://www.manualzz.com/doc/24298822/nikon-af-zoom-nikkor-35-105mm-lens-service-manual).
+- [Nikon, _AF Zoom-Nikkor 35–105mm f/3.5–4.5D Repair Manual_, JAA74851–R.3370.A, October 1994, p. 2](https://www.manualslib.com/manual/4152410/Nikon-Af-Zoom-Nikkor-35-105mm-F-3-5-45d.html?page=2).
 - [Nikon, _NIKKOR — The Thousand and One Nights_, Tale 71](https://imaging.nikon.com/imaging/information/story/0071/index.html).
 - [US 4,699,475, _Zoom lens including a wide angle of view_](https://patents.google.com/patent/US4699475A/en).
 - [Nikon, minimum focus distance and focal plane mark](https://onlinemanual.nikonimglib.com/faq/en/shooting_issues/af_target_not_in_focus.html).

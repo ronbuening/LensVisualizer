@@ -2,7 +2,7 @@
 
 ## Source
 
-Kazumi Koike filed _Telephoto Lens_ (望遠レンズ) for Tokina Optical Co., Ltd. on March 20, 1985, as Japanese application S60-54679. The Japanese patent gazette published JP S61-215513 A on September 25, 1986. Example 1 is on printed folio 57 (PDF p. 3). Figure 1 on p. 4 shows the optical section, and Figs. 2–3 on p. 5 show the aberrations at infinity and 1:7.5. The model scales the radii and axial distances by 3 from the printed F = 100.
+Kazumi Koike filed _Telephoto Lens_ (望遠レンズ) for Tokina Optical Co., Ltd. on March 20, 1985, as Japanese application S60-54679. The Japanese patent gazette published JP S61-215513 A on September 25, 1986. Example 1 is on printed folio 57 (PDF p. 3). Figure 1 on p. 4 shows the optical section, and Figs. 2–3 on p. 5 show the aberrations at infinity and 1:7.5. The model scales the radii and axial distances by 3 from the printed F = 100. [JP S61-215513 A](https://patents.google.com/patent/JPS61215513A/en)
 
 Tokina's 2002/2003 catalogue gives the internal rear focusing section, construction and film-plane distance. Tokina's product page gives the diaphragm and mount specifications, and its Legacy list dates the PRO to 1999–2005. [Tokina 2002/2003 Product Catalog, PDF pp. 3, 7 and 11](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf) · [Tokina AT-X 300 AF PRO product page](https://tokinalens.com/product/at_x_300_af_pro/) · [Tokina Legacy](https://tokinalens.com/about/legacy/)
 
