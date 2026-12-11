@@ -15,7 +15,7 @@ V246, an 80 mm f/2.8 prototype calculated on 30 March 1957 for the Werra. The pr
 [Cardinar history and drawings](https://zeissikonveb.de/start/objektive/wechselobjektive-1960er/carl-zeiss-jena/cardinar.html).
 
 Zeiss Jena introduced the Cardinar at the 1960 Leipzig Spring Fair for the Pentina, a 35 mm leaf-shutter SLR with a
-clamping bayonet. Kröger places the first camera deliveries in 1961 and reports sales of about 3,000 Cardinars.
+plug-in bayonet. Kröger places the first camera deliveries in 1961 and reports sales of about 3,000 Cardinars.
 [Cardinar history](https://zeissikonveb.de/start/objektive/wechselobjektive-1960er/carl-zeiss-jena/cardinar.html) ·
 [Pentina history](https://zeissikonveb.de/start/kameras/pentina-1.html) ·
 [Pentina operating instructions, lens interchange (PDF p. 14)](https://www.cameramanuals.org/pdf_files/pentacon_pentina.pdf#page=14).
@@ -56,15 +56,19 @@ represents the original calculation with SK21.
 
 | Element | Jena glass |     nd |   νd | Dispersion                             |
 | ------- | ---------- | -----: | ---: | -------------------------------------- |
-| L1      | SK16       | 1.6209 | 60.2 | From the sheet's index and Abbe number |
-| L2      | SK21       | 1.6584 | 57.1 | From the sheet's index and Abbe number |
+| L1      | SK16       | 1.6209 | 60.2 | Schott N-SK16 curve (νd 60.32)         |
+| L2      | SK21       | 1.6584 | 57.1 | Sumita K-LaK11 curve (νd 57.29)        |
 | L3      | FK3        | 1.4648 | 65.1 | From the sheet's index and Abbe number |
 | L4      | SF8        | 1.6919 | 30.9 | From the sheet's index and Abbe number |
-| L5      | BaF8       | 1.6223 | 47.0 | From the sheet's index and Abbe number |
-| L6      | BaSF7      | 1.7015 | 41.1 | Sumita BASF7 catalog curve             |
+| L5      | BaF8       | 1.6223 | 47.0 | Hikari E-BAF8 curve (νd 47.04)         |
+| L6      | BaSF7      | 1.7015 | 41.1 | Sumita BASF7 catalog curve (νd 41.15)  |
 
-The Sumita curve supplies a spectral approximation for L6. Its catalog index is 0.00004 higher and its Abbe number is
-0.05 higher than the sheet's values. The sheet leaves the glass-melt row blank.
+Every element keeps the sheet's d-line index. The four catalog curves supply only the change of index with wavelength,
+and their Abbe numbers lie within 0.2 of the sheet's. The SK16, SK21 and BaF8 curves are approximations for glasses of
+the same types. Their catalog indices differ from the Jena values by 0.0005, 0.0001 and 0.0014. Sumita's BASF7
+matches the sheet to 0.00004 in index and 0.05 in Abbe number. No catalog glass comes that close to the sheet's FK3
+or SF8. Those two elements take their dispersion from the printed index and Abbe number. The sheet leaves the
+glass-melt row blank.
 
 ## Focus Mechanism
 

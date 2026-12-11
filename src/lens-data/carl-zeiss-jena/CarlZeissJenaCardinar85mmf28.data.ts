@@ -5,6 +5,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * VEB Carl Zeiss Jena factory optical data sheet, Sach-Nr. 550515 A (Opt.), calculated 20 August 1959.
  * Dimensions are in millimetres at the sheet's original scale. Radius signs follow its curvature symbols.
  * Element 2 uses SK21 from the original calculation. The sheet specifies SK24 from the second glass combination onward.
+ * SK16, SK21 and BaF8 keep the sheet's nd and borrow the wavelength dependence of N-SK16, K-LaK11 and E-BAF8 (catalog
+ * νd within 0.2 of the sheet). FK3 and SF8 have no catalog row that close and are traced from the sheet's nd and νd.
  * The iris position follows the handwritten correction, 11.07 + 2.53 mm.
  * Clear semi-diameters at the air-facing surfaces are half the printed free diameters. The three cemented interfaces
  * open to the glass edge (Ø35, the Ø23 facet and the Ø17.5 rear member), because a glass-to-glass face cannot stop light.
@@ -43,7 +45,7 @@ const LENS_DATA = {
       nd: 1.6209,
       vd: 60.2,
       focalLengthMm: 92.89,
-      glass: "Unmatched (SK16, Jena, nd 1.6209 / νd 60.2)",
+      glass: "SK16 (Jena; spectral proxy N-SK16, Schott; sheet nd 1.6209 / νd 60.2)",
       role: "Collects and converges the beam before the cemented triplet.",
     },
     {
@@ -54,7 +56,7 @@ const LENS_DATA = {
       nd: 1.6584,
       vd: 57.1,
       focalLengthMm: 69.76,
-      glass: "Unmatched (SK21, Jena, nd 1.6584 / νd 57.1)",
+      glass: "SK21 (Jena; spectral proxy K-LaK11, Sumita; sheet nd 1.6584 / νd 57.1)",
       role: "Dense-crown positive meniscus at the front of the triplet.",
       cemented: "C1",
     },
@@ -90,7 +92,7 @@ const LENS_DATA = {
       nd: 1.6223,
       vd: 47.0,
       focalLengthMm: -34.81,
-      glass: "Unmatched (BaF8, Jena, nd 1.6223 / νd 47.0)",
+      glass: "BaF8 (Jena; spectral proxy E-BAF8, Hikari; sheet nd 1.6223 / νd 47.0)",
       role: "Thin negative element at the front of the rear doublet, just behind the iris.",
       cemented: "C2",
     },
@@ -123,7 +125,8 @@ const LENS_DATA = {
 
   focus: {
     closeFocusM: 1e15,
-    description: "The factory sheet gives the infinity prescription. The model holds all three groups at that setting.",
+    description:
+      "The factory sheet gives only the infinity prescription and no focusing travel, so the model holds all three groups at infinity. The production lens focuses to 1 m.",
   },
 
   aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },

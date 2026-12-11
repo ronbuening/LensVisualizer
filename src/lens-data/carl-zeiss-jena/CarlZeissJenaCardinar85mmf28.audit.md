@@ -91,6 +91,29 @@ iris radius and a 15° half-field.
 
 - The rims were compared again with the sheet's 1:1 section and the production section drawing; none changed.
 
+2026-12-11 diagram review:
+
+- The diagram was compared with the sheet's section and the production section drawing. The clear radii, the printed
+  blank and facet diameters (Ø42, Ø35, Ø23, Ø19 and Ø17.5), the element thicknesses and the iris 2.53 mm ahead of the
+  rear doublet agree with both drawings, so no rim changed. The straight edge from the 35 mm rim to the 23 mm facet
+  slopes at about 53° to the axis against the printed 60°. Element 4's 24 mm edge and short 45° facet appear as one
+  taper from 23 to 19 mm. Both differences come from joining each element's rims with one straight edge.
+- The six outer lands sit on printed blank and facet diameters outside the printed free diameters and cost no light.
+  Wide-open transmission is unchanged at 96.3%, 82.1% and 46.8% at 2.4°, 7.2° and 14.5°. Opening every face to its
+  glass edge would give 55.2% at the corner, but the printed free diameters stand.
+- L1, L2 and L5 now borrow catalog dispersion inside the site's spectral-proxy tolerance, keeping the sheet's nd and
+  their Jena names. L1 changed from “Unmatched (SK16, Jena, nd 1.6209 / νd 60.2)” to “SK16 (Jena; spectral proxy
+  N-SK16, Schott; …)”, with catalog minus sheet Δnd −0.00049 and Δνd +0.12. L2 changed from the SK21 “Unmatched” label
+  to K-LaK11 (Sumita), with Δnd −0.00010 and Δνd +0.19. L5 changed from the BaF8 “Unmatched” label to E-BAF8 (Hikari),
+  with Δnd +0.00144 and Δνd +0.04. The nearest FK3 row is 0.67 higher in Abbe number. The nearest SF8 rows differ by
+  at least 0.0023 in index. L3 and L4 therefore keep the printed values. Paraxial F-line focus moves from 115.5 to
+  106.2 µm ahead of the d-line focus, and the g line from 104.6 to 86.8 µm ahead. The C line stays 96 µm behind. The
+  sheet prints no chromatic curves to compare.
+- The focus description now states that the sheet gives no focusing travel and that the production lens focuses to
+  1 m. No group moves. Element types agree with the radius signs, the element focal lengths agree with a recalculation,
+  and the C1 and C2 brackets span S3–S6 and S7–S9. The Pentina mount link opens the Pentina page, which lists this
+  lens. The analysis now calls the Pentina fitting a plug-in bayonet, Kröger's “Steckbajonett”.
+
 ## Remaining Questions
 
 The diaphragm blade count and curvature, focusing travel, close-focus magnification and the reference point for the
