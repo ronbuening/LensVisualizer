@@ -15,7 +15,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Table 2 gives G2 travel to 0.85 m at the six Table 1 settings. Other 0.85 m
  * settings and the intermediate focus spacings are calculated for the fixed image plane.
  * The iris travels with G3 at r13. Its estimated 8.12 mm radius is held through
- * zoom, with the six printed f-numbers and calculated values elsewhere.
+ * zoom. Station f-numbers are the ones that radius gives; it reproduces the printed
+ * f/3.6 and f/4.6 ends, and the printed 3.9-4.4 at the middle settings within rounding.
+ * The patent names no spectral line and only 7 of 13 pairs equal catalog d-line
+ * coordinates, so every glass keeps an unmatched label and is traced from its printed
+ * index and Abbe number.
  * The clear rims follow Figure 1, with r24 set to 10.6 mm for air-gap clearance.
  */
 
@@ -80,8 +84,10 @@ const LENS_DATA = {
       type: "Negative Meniscus",
       nd: 1.86074,
       vd: 23,
+      indexReferenceNote:
+        "The patent does not state a spectral line. The printed values are traced using the d-line convention.",
       focalLengthMm: -140.52,
-      glass: "J-SFH2 (Hikari)",
+      glass: "Unmatched (nd 1.86074 / νd 23.0)",
       role: "Negative flint in the front doublet.",
       cemented: "C1",
     },
@@ -106,8 +112,10 @@ const LENS_DATA = {
       type: "Positive Meniscus",
       nd: 1.6516,
       vd: 58.5,
+      indexReferenceNote:
+        "The patent does not state a spectral line. The printed values are traced using the d-line convention.",
       focalLengthMm: 119.2,
-      glass: "LAL7 (Ohara)",
+      glass: "Unmatched (nd 1.6516 / νd 58.5)",
       role: "Positive singlet completing the front zoom unit.",
     },
     {
@@ -130,8 +138,10 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.7481,
       vd: 52.3,
+      indexReferenceNote:
+        "The patent does not state a spectral line. The printed values are traced using the d-line convention.",
       focalLengthMm: -19.14,
-      glass: "E-LAKH1 (Hikari)",
+      glass: "Unmatched (nd 1.7481 / νd 52.3)",
       role: "Strong negative member of the focusing doublet.",
       cemented: "C2",
     },
@@ -142,8 +152,10 @@ const LENS_DATA = {
       type: "Positive Meniscus",
       nd: 1.86074,
       vd: 23,
+      indexReferenceNote:
+        "The patent does not state a spectral line. The printed values are traced using the d-line convention.",
       focalLengthMm: 48.42,
-      glass: "J-SFH2 (Hikari)",
+      glass: "Unmatched (nd 1.86074 / νd 23.0)",
       role: "Dispersive positive partner of L5 in the focusing doublet.",
       cemented: "C2",
     },
@@ -194,8 +206,10 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.80384,
       vd: 33.9,
+      indexReferenceNote:
+        "The patent does not state a spectral line. The printed values are traced using the d-line convention.",
       focalLengthMm: -19.98,
-      glass: "E-LAFH2 (Hikari)",
+      glass: "Unmatched (nd 1.80384 / νd 33.9)",
       role: "High-index negative partner of L9.",
       cemented: "C3",
     },
@@ -206,8 +220,10 @@ const LENS_DATA = {
       type: "Positive Meniscus",
       nd: 1.65844,
       vd: 50.8,
+      indexReferenceNote:
+        "The patent does not state a spectral line. The printed values are traced using the d-line convention.",
       focalLengthMm: 35.66,
-      glass: "J-SSK5 (Hikari)",
+      glass: "Unmatched (nd 1.65844 / νd 50.8)",
       role: "Positive front element of the rear relay, with a nearly plane object face.",
     },
     {
@@ -217,8 +233,10 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.6228,
       vd: 57,
+      indexReferenceNote:
+        "The patent does not state a spectral line. The printed values are traced using the d-line convention.",
       focalLengthMm: 51.71,
-      glass: "S-BSM10 (Ohara)",
+      glass: "Unmatched (nd 1.6228 / νd 57.0)",
       role: "Second positive element of the rear relay.",
     },
     {
@@ -287,6 +305,7 @@ const LENS_DATA = {
       R: 12.729,
       d: 5.1,
       sd: 8.1,
+      rimExtensionSd: 12.1,
     },
     {
       label: "8",
@@ -463,7 +482,7 @@ const LENS_DATA = {
       },
       {
         focalLengthMm: 50,
-        nominalFNumber: 3.9,
+        nominalFNumber: 3.935,
         published: true,
         publishedFocus: [7],
       },
@@ -509,7 +528,7 @@ const LENS_DATA = {
       },
       {
         focalLengthMm: 60,
-        nominalFNumber: 4.1,
+        nominalFNumber: 4.109,
         published: true,
         publishedFocus: [7],
       },
@@ -555,7 +574,7 @@ const LENS_DATA = {
       },
       {
         focalLengthMm: 70,
-        nominalFNumber: 4.2,
+        nominalFNumber: 4.251,
         published: true,
         publishedFocus: [7],
       },
@@ -621,7 +640,7 @@ const LENS_DATA = {
       },
       {
         focalLengthMm: 85,
-        nominalFNumber: 4.4,
+        nominalFNumber: 4.431,
         published: true,
         publishedFocus: [7],
       },

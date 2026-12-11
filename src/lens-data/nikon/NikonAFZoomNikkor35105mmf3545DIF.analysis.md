@@ -32,7 +32,7 @@ Focal lengths below are those of each element by itself in air. The index and Ab
 
 ### L1 — Negative Meniscus
 
-nd = 1.86074, νd = 23.0. Glass: J-SFH2 (Hikari equivalent). f = −140.52 mm.
+nd = 1.86074, νd = 23.0. Glass: unmatched (same coordinates as Hikari J-SFH2). f = −140.52 mm.
 
 The convex-forward front element adds negative power and high dispersion to the positive L1/L2 pair.
 
@@ -44,7 +44,7 @@ The low-dispersion positive crown supplies most of the front doublet's power. It
 
 ### L3 — Positive Meniscus
 
-nd = 1.65160, νd = 58.5. Glass: LAL7 (Ohara equivalent). f = +119.20 mm.
+nd = 1.65160, νd = 58.5. Glass: unmatched (same coordinates as Ohara LAL7). f = +119.20 mm.
 
 The singlet adds positive power behind the front doublet and completes G1.
 
@@ -56,13 +56,13 @@ The steeper rear surface gives L4 strong negative power. Its aspherical object f
 
 ### L5 — Biconcave Negative
 
-nd = 1.74810, νd = 52.3. Glass: E-LAKH1 (Hikari equivalent). f = −19.14 mm.
+nd = 1.74810, νd = 52.3. Glass: unmatched (same coordinates as Hikari E-LAKH1). f = −19.14 mm.
 
 L5 provides the negative power of the G2 doublet. Table 1's radius for the object face is missing its minus sign. The biconcave shape in Figure 1, the stated focal lengths and the plotted fields support −25.386 mm.
 
 ### L6 — Positive Meniscus
 
-nd = 1.86074, νd = 23.0. Glass: J-SFH2 (Hikari equivalent). f = +48.42 mm.
+nd = 1.86074, νd = 23.0. Glass: unmatched (same coordinates as Hikari J-SFH2). f = +48.42 mm.
 
 Cemented behind L5, this dense flint offsets part of the stronger negative glass's power and chromatic contribution. The pair gives −31.70 mm in air.
 
@@ -86,19 +86,19 @@ L9 supplies the positive power of the rear doublet in G3. It is cemented to the 
 
 ### L10 — Biconcave Negative
 
-nd = 1.80384, νd = 33.9. Glass: E-LAFH2 (Hikari equivalent). f = −19.98 mm.
+nd = 1.80384, νd = 33.9. Glass: unmatched (same coordinates as Hikari E-LAFH2). f = −19.98 mm.
 
 The high-index negative member balances L9. The pair has very little net paraxial power, equivalent in air to a focal length of about +1,584 mm.
 
 ### L11 — Positive Meniscus
 
-nd = 1.65844, νd = 50.8. Glass: J-SSK5 (Hikari equivalent). f = +35.66 mm.
+nd = 1.65844, νd = 50.8. Glass: unmatched (same coordinates as Hikari J-SSK5). f = +35.66 mm.
 
 The object face is nearly plane. The convex rear surface supplies most of this element's positive power at the front of G4.
 
 ### L12 — Biconvex Positive
 
-nd = 1.62280, νd = 57.0. Glass: S-BSM10 (Ohara equivalent). f = +51.71 mm.
+nd = 1.62280, νd = 57.0. Glass: unmatched (same coordinates as Ohara S-BSM10). f = +51.71 mm.
 
 L12 adds positive power near the back of the relay across a 0.100 mm axial gap from L11.
 
@@ -110,9 +110,9 @@ The steep concave object face gives L13 negative power, offsetting the two posit
 
 ## Glass Identification
 
-The patent names no glass suppliers or reference spectral line. Seven of the 13 elements match catalog d-line coordinates and none matches e-line coordinates within the same narrow tolerances. The trace uses the usual d-line convention and retains all printed index and Abbe-number pairs.
+The patent names no glass suppliers or reference spectral line. Seven of the 13 pairs equal catalog d-line coordinates and none equals e-line coordinates within the same narrow tolerances. That is too few to fix the line, so every element keeps an unmatched label, and the trace uses the printed index and Abbe number of each under the usual d-line convention.
 
-| Elements | Catalog equivalent |      nd |   νd |
+| Elements | Same d-line coordinates as |      nd |   νd |
 | :------- | :----------------- | ------: | ---: |
 | L1, L6   | Hikari J-SFH2      | 1.86074 | 23.0 |
 | L2, L8   | Unmatched          | 1.51860 | 70.1 |
@@ -126,7 +126,7 @@ The patent names no glass suppliers or reference spectral line. Seven of the 13 
 | L12      | Ohara S-BSM10      | 1.62280 | 57.0 |
 | L13      | Unmatched          | 1.79631 | 40.9 |
 
-The three cemented pairs combine higher- and lower-dispersion glasses with opposite powers. The named catalog glasses supply dispersion curves where their coordinates agree with the patent. The remaining glasses use estimates based on the printed Abbe numbers. Production glass identities are undocumented.
+The three cemented pairs combine higher- and lower-dispersion glasses with opposite powers. All thirteen glasses use dispersion estimated from the printed Abbe numbers; the catalog names in the table only record which current glasses share the printed coordinates. Production glass identities are undocumented.
 
 ## Focus Mechanism
 
