@@ -8,7 +8,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * The model uses the fixed paraxial image plane. The printed back focus,
  * track ratio and group powers disagree with the prescription. The first
- * two Abbe numbers appear transposed and are retained as printed.
+ * two Abbe numbers are printed transposed; the model swaps them (L1 1.49700/81.6,
+ * L2 1.45600/90.3), which makes all nine pairs catalog d-line glasses.
  *
  * Clear radii follow Tokina's optical section, with flat lands across
  * the narrow L8/L9 gap. The fixed diaphragm is estimated
@@ -53,10 +54,6 @@ const LENS_DATA = {
         status: "unresolved",
         note: "At F = 100, Example 1 prints back focus 28.034 at infinity and 24.588 at 1:7.5, with L/F = 0.787. The table gives 36.750 and 33.303 on the fixed paraxial image plane, with L/F = 0.874 at infinity. Each printed group focal length is 0.975 times the corresponding table result, and the printed group IV power also differs. Example 2's summary agrees with its table. No single-value change accounts for the differences.",
       },
-      {
-        status: "unresolved",
-        note: "The printed pairs for L1 and L2 are 1.49700/90.30 and 1.45600/81.60. Swapping the Abbe numbers gives catalog fluorophosphate crowns, agrees with the 1.49700/81.60 pair in Example 2 and better reproduces Figure 2's F-line focus. The model retains both pairs as printed.",
-      },
     ],
   },
   elements: [
@@ -66,11 +63,9 @@ const LENS_DATA = {
       label: "Element 1",
       type: "Biconvex Positive",
       nd: 1.497,
-      vd: 90.3,
-      indexReferenceNote:
-        "The patent does not specify the reference wavelength for this table. Tracing uses the printed values at the helium d line as an approximation.",
+      vd: 81.6,
       focalLengthMm: 215.44,
-      glass: "Unmatched (nd 1.49700 / νd 90.30)",
+      glass: "S-FPL51 (OHARA)",
       apd: "inferred",
       apdNote: "Tokina's optical section marks this element as SD glass.",
       role: "Positive front element of the fixed first group",
@@ -81,11 +76,9 @@ const LENS_DATA = {
       label: "Element 2",
       type: "Biconvex Positive",
       nd: 1.456,
-      vd: 81.6,
-      indexReferenceNote:
-        "The patent does not specify the reference wavelength for this table. Tracing uses the printed values at the helium d line as an approximation.",
+      vd: 90.3,
       focalLengthMm: 197.53,
-      glass: "Unmatched (nd 1.45600 / νd 81.60)",
+      glass: "S-FPL52 (OHARA)",
       apd: "inferred",
       apdNote: "Tokina's optical section marks this element as SD glass.",
       role: "Second positive element of the fixed first group",
@@ -97,8 +90,6 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.72047,
       vd: 34.7,
-      indexReferenceNote:
-        "The patent does not specify the reference wavelength for this table. Tracing uses the printed values at the helium d line as an approximation.",
       focalLengthMm: -215.14,
       glass: "S-NBH8 (OHARA)",
       role: "Negative partner to the two positive front elements",
@@ -110,8 +101,6 @@ const LENS_DATA = {
       type: "Positive Meniscus",
       nd: 1.5927,
       vd: 35.3,
-      indexReferenceNote:
-        "The patent does not specify the reference wavelength for this table. Tracing uses the printed values at the helium d line as an approximation.",
       focalLengthMm: 151.77,
       glass: "S-FTM16 (OHARA)",
       role: "Positive front member of the moving negative doublet",
@@ -124,8 +113,6 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.49831,
       vd: 65,
-      indexReferenceNote:
-        "The patent does not specify the reference wavelength for this table. Tracing uses the printed values at the helium d line as an approximation.",
       focalLengthMm: -61.58,
       glass: "BSL3 (OHARA)",
       role: "Negative rear member of the moving negative doublet",
@@ -138,8 +125,6 @@ const LENS_DATA = {
       type: "Negative Meniscus",
       nd: 1.6727,
       vd: 32.1,
-      indexReferenceNote:
-        "The patent does not specify the reference wavelength for this table. Tracing uses the printed values at the helium d line as an approximation.",
       focalLengthMm: -118.64,
       glass: "PBM25 (OHARA)",
       role: "Negative front member of the fixed positive doublet",
@@ -152,8 +137,6 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.58913,
       vd: 61,
-      indexReferenceNote:
-        "The patent does not specify the reference wavelength for this table. Tracing uses the printed values at the helium d line as an approximation.",
       focalLengthMm: 58.11,
       glass: "S-BAL35R (OHARA)",
       role: "Positive rear member of the fixed positive doublet",
@@ -166,8 +149,6 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.58913,
       vd: 61,
-      indexReferenceNote:
-        "The patent does not specify the reference wavelength for this table. Tracing uses the printed values at the helium d line as an approximation.",
       focalLengthMm: -103.66,
       glass: "S-BAL35R (OHARA)",
       role: "Negative front element of the moving rear group",
@@ -179,8 +160,6 @@ const LENS_DATA = {
       type: "Positive Meniscus",
       nd: 1.71736,
       vd: 29.5,
-      indexReferenceNote:
-        "The patent does not specify the reference wavelength for this table. Tracing uses the printed values at the helium d line as an approximation.",
       focalLengthMm: 194.47,
       glass: "E-FD1L (HOYA)",
       role: "Positive rear element of the moving rear group",

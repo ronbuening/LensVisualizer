@@ -29,15 +29,15 @@ The focal lengths below describe the individual elements in air. The patent give
 
 ### L1 — Biconvex Positive
 
-n = 1.49700, ν = 90.30. Glass unmatched. f = +215.44 mm.
+n = 1.49700, ν = 81.6 (printed 90.30; see Glass Identification). Glass: S-FPL51 (Ohara) coordinates. f = +215.44 mm.
 
-The first element supplies positive front power with a large clear radius. Tokina's front-group SD designation supports an inferred SD assignment. Its printed index and Abbe number do not form a catalog pair.
+The first element supplies positive front power with a large clear radius. Tokina's front-group SD designation supports an inferred SD assignment.
 
 ### L2 — Biconvex Positive
 
-n = 1.45600, ν = 81.60. Glass unmatched. f = +197.53 mm.
+n = 1.45600, ν = 90.3 (printed 81.60; see Glass Identification). Glass: S-FPL52 (Ohara) coordinates. f = +197.53 mm.
 
-The stronger second positive element sits close behind L1. This is the other inferred SD position. Its printed index and Abbe number also lack a catalog match.
+The stronger second positive element sits close behind L1. This is the other inferred SD position.
 
 ### L3 — Biconcave Negative
 
@@ -69,9 +69,9 @@ The final positive flint partly offsets L8's negative power and bends the beam b
 
 ## Glass Identification and Selection
 
-Seven elements match six catalog curves at the helium d-line coordinates. The curves approximate dispersion. The production glass suppliers and melts remain unknown. The model uses helium d as an approximate reference because the patent does not specify a wavelength for the table.
+The patent does not name a spectral line for its table. With the two front Abbe numbers swapped, all nine elements match catalog coordinates at the helium d line, which fixes d as the reference and lets the elements follow eight catalog dispersion curves. The production glass suppliers and melts remain unknown.
 
-The two front pairs, 1.49700/90.30 and 1.45600/81.60, appear to have their Abbe numbers transposed. Swapping them would give coordinates for FCD1-class and S-FPL52-class low-dispersion crowns. Example 2 prints 1.49700/81.60, and the swap brings the paraxial F-line focus closer to the coincidence with d shown in Fig. 2. The model retains both printed pairs.
+The two front pairs, 1.49700/90.30 and 1.45600/81.60, appear to have their Abbe numbers transposed. Neither printed pair is a known glass, while the swapped pairs are standard fluorite-type crowns (Ohara S-FPL51 and S-FPL52 coordinates). Example 2 prints 1.49700/81.60, and the swap brings the paraxial F-line focus closer to the coincidence with d shown in Fig. 2. The model uses the swapped values.
 
 ## Focus Mechanism
 
