@@ -38,12 +38,12 @@ and the rear doublet C2 has a focal length of +90.32 mm.
 
 | Element | Form               | Focal length | Optical role                                                         |
 | ------- | ------------------ | -----------: | -------------------------------------------------------------------- |
-| L1      | Positive meniscus  |    +92.89 mm | Collects and converges the beam ahead of the triplet.                 |
-| L2      | Positive meniscus  |    +69.76 mm | Dense-crown front element of C1.                                      |
+| L1      | Positive meniscus  |    +92.89 mm | Collects and converges the beam ahead of the triplet.                |
+| L2      | Positive meniscus  |    +69.76 mm | Dense-crown front element of C1.                                     |
 | L3      | Biconvex positive  |   +111.31 mm | Low-index crown. Both cemented faces of C1 have negative power.      |
 | L4      | Biconcave negative |    −24.29 mm | Strong negative flint that gives C1 its net negative power.          |
 | L5      | Biconcave negative |    −34.81 mm | Thin negative front element of C2, immediately behind the diaphragm. |
-| L6      | Biconvex positive  |    +25.95 mm | Supplies the positive power of the rear doublet.                      |
+| L6      | Biconvex positive  |    +25.95 mm | Supplies the positive power of the rear doublet.                     |
 
 ## Glass Identification and Selection
 

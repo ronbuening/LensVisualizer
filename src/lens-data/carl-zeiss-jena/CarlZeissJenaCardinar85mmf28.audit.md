@@ -4,8 +4,9 @@
 
 VEB Carl Zeiss Jena, _Optik-Daten_ für Sach-Nr. 550515 A (Opt.), Cardinar 2.8/85 for Pentina, sheet 1.
 The calculation is dated 20 August 1959 and the WOPho stamp 24 August 1959. The sheet records the V246
-origin and a 13 March 1961 change to the coating. The optical sheet and the production section are
-preserved as `Cardinar_85mm_datasheet.jpg` and `Cardinar_85mm_section.jpg`. The published glass diagram
+origin and a 13 March 1961 change to the coating. Marco Kröger's archive publishes the optical
+sheet ([data sheet](https://zeissikonveb.de/onewebmedia/Marco/Carl%20Zeiss%20Jena/Cardinar%2085%20Datenblatt.jpg)) and the
+production section ([section drawing](https://zeissikonveb.de/onewebmedia/Marco/Carl%20Zeiss%20Jena/Cardina-85-Schnitt.jpg)). The published glass diagram
 and ray-path drawing show the same three groups and the drawing gives 81.9 mm focal length and 38.4 mm
 back focus. [Cardinar history and drawings](https://zeissikonveb.de/start/objektive/wechselobjektive-1960er/carl-zeiss-jena/cardinar.html).
 

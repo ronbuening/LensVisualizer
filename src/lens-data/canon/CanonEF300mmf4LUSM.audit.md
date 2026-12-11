@@ -4,7 +4,7 @@
 
 Tsunefumi Tanaka's _Telephoto Lens_ (望遠レンズ) was filed by Canon Inc. as 特願平3-202397 on 17 July 1991. The unexamined publication JP H05-027164 A appeared on 5 February 1993. The patent was registered on 7 August 1998, and JP 2812005 B2 was issued on 15 October 1998. The infinity prescription for Numerical Example 1 spans pp. 3–4. Fig. 1 shows the optical section, Table 1 compares the examples, and Fig. 4 plots the infinity and β = −0.15 states. [Patent](https://patents.google.com/patent/JP2812005B2/ja)
 
-Canon's Camera Museum gives the production specifications. The service manual supplies the parts list and assembly section, and the 1992 dealer price list identifies the lens as part of the EOS system with ultrasonic focusing. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef305.html) · [Canon service manual, C21-8342, PDF pp. 5–7](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf#page=5) · [Canon 1992 dealer price list, p. 3](https://www.pacificrimcamera.com/rl/03369/03369.pdf#page=3)
+Canon's Camera Museum gives the production specifications. The service manual supplies the parts list and assembly section. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef305.html) · [Canon service manual, C21-8342, PDF pp. 5–7](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf#page=5)
 
 ## Transcription Check
 
@@ -39,7 +39,7 @@ The parts list identifies the flat front glass as G1 and the cemented pair as G7
 
 ## Corrections, 2026-12-10
 
-- The model takes its name from the original production lens and records its Canon EF mount, 35 mm format, eight-blade diaphragm, f/4–32 range and 2.5 m close focus. The catalog distinguishes the 295.05 mm calculated design from the marketed 300 mm. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef305.html) · [Canon 1992 dealer price list, p. 3](https://www.pacificrimcamera.com/rl/03369/03369.pdf#page=3)
+- The model takes its name from the original production lens and records its Canon EF mount, 35 mm format, eight-blade diaphragm, f/4–32 range and 2.5 m close focus. The catalog distinguishes the 295.05 mm calculated design from the marketed 300 mm. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef305.html)
 - The radii, axial spacings and glass values follow the printed table. The clear radii follow Fig. 1, with 15.89 mm across the shared rear rim to clear the f/4 axial beam. The iris radius gives the printed f/4.0, and the clear radii admit the full 35 mm diagonal field. The calculated infinity back focus sets the image plane. [Patent, Numerical Example 1 and Fig. 1](https://patents.google.com/patent/JP2812005B2/ja)
 - The 11-position focus path moves L3 alone on the basis of the printed optics and Canon's 2.5 m specification. The image plane and iris stay fixed. [Patent, claim 1 and §0012](https://patents.google.com/patent/JP2812005B2/ja) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef305.html) · [Canon service manual, C21-8342, p. 7](https://cfargo.com/pdf/Canon/EF%20300%204.0%20L.pdf#page=7)
 - The catalog equivalents below supply dispersion curves. All printed glass coordinates are retained. The differences are catalog minus patent.

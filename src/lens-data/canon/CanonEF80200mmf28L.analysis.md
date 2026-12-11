@@ -137,7 +137,7 @@ Only the cemented subgroup I12 moves during focusing. The patent gives D6 as 2.0
 | 135 mm   |       2.033 mm |   18.074 mm |      45.804 mm |               29.763 mm |
 | 195 mm   |       2.033 mm |   18.074 mm |      59.141 mm |               43.100 mm |
 
-Canon measures focus distance from the film plane. The patent leaves the datum unspecified. Measuring 1.8 m from the film plane fits the printed close spacing within 0.007 mm of paraxial image shift at all three stations. Measuring from the first vertex gives errors of 0.58–3.22 mm. The ten focus positions include the infinity and 1.8 m endpoints and eight intermediate positions calculated on the fixed plane. [Canon’s distance-scale convention](https://uscamera.com/wp-content/uploads/woocommerce_uploads/2017/04/a1-om.pdf#page=75) · [US 5,059,007, col. 7](https://patents.google.com/patent/US5059007A/en)
+The patent leaves the distance datum unspecified. Measuring 1.8 m from the film plane fits the printed close spacing within 0.007 mm of paraxial image shift at all three stations. Measuring from the first vertex gives errors of 0.58–3.22 mm. The ten focus positions include the infinity and 1.8 m endpoints and eight intermediate positions calculated on the fixed plane. [US 5,059,007, col. 7](https://patents.google.com/patent/US5059007A/en)
 
 Canon specifies arc-form autofocus drive and a focus limiter that raises the minimum distance to 3.5 m. There is no separate macro setting. The service manual gives 14.16 mm of focus travel to the 1.8 m minimum, compared with 16.041 mm in the patent. At 1.8 m the model gives 0.128× at the long end. Canon gives 0.127× in the manual and 0.13× in the museum specifications. [Canon service manual, pp. 1–2](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=3) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef285.html)
 
@@ -151,9 +151,8 @@ For the positive and negative members of I12, condition (1) places the index dif
 
 ## Sources
 
-- Tsunefumi Tanaka, _Internally focusing zoom lens_. [US 5,059,007](https://patents.google.com/patent/US5059007A/en) · [Family record for JP H02-244110 A](https://patents.google.com/patent/US5059007A/en#:~:text=JP1065633A)
+- Tsunefumi Tanaka, _Internally focusing zoom lens_. [US 5,059,007](https://patents.google.com/patent/US5059007A/en) · [Japanese family publication JP H02-244110 A](https://patents.google.com/patent/JPH02244110A/en)
 - Canon Camera Museum, EF 80–200mm f/2.8 L specifications. [English](https://global.canon/en/c-museum/product/ef285.html) · [Japanese](https://global.canon/ja/c-museum/product/ef285.html)
 - Canon Camera Museum, [EF 70–200mm f/2.8 L USM](https://global.canon/en/c-museum/product/ef325.html).
 - Canon _EOS-1 Reference Guide_, p. 12. [Guide](https://www.manualsdir.com/manuals/633228/canon-eos-1.html?page=27)
-- Canon _A-1 Instructions_, p. 75. [Film-plane distance convention](https://uscamera.com/wp-content/uploads/woocommerce_uploads/2017/04/a1-om.pdf#page=75)
 - Canon Service Manual, Canon Zoom Lens EF80–200mm 1:2.8L / EF20–35mm 1:2.8L, 1989 (CY8-1200-060), p. 7. [Optical section](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=9) · [Specifications, pp. 1–2](https://phsc.ca/repair/Canon/canon_lens_80-200_20-35.pdf#page=3)
