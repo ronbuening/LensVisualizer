@@ -1,0 +1,58 @@
+# TOKINA AT-X 300 AF PRO 300mm f/2.8 — Audit Log
+
+## Source
+
+Kazumi Koike filed _Telephoto Lens_ (望遠レンズ) for Tokina Optical Co., Ltd. on March 20, 1985, as Japanese application S60-54679. JP S61-215513 A was published on September 25, 1986. Example 1 is on printed folio 57 (PDF p. 3). Figure 1 on p. 4 shows the optical section, and Figs. 2–3 on p. 5 show the aberrations at infinity and 1:7.5. The model scales the radii and axial distances by 3 from the printed F = 100. [Publication record](https://patents.google.com/patent/JPS61215513A/ja)
+
+## Transcription Check
+
+The 16 signed radii, 15 intervals through the glass, nine refractive indices and nine Abbe numbers agree with the printed table. D6, D9 and D12 agree at both tabulated states. All refracting surfaces are spherical. Figure 1 and the glass transitions show cemented interfaces at R8 and R11. The table specifies no wavelength for its glass data.
+
+## First-Order Check
+
+| Quantity | Patent at 300 mm scale | Model |
+| --- | ---: | ---: |
+| Infinity effective focal length | 300 mm | 299.992 mm |
+| Infinity f-number | f/2.8 | f/2.80 |
+| First to last glass vertex, infinity | 152.007 mm | 152.007 mm |
+| Back focus from R16, infinity | 84.102 mm | 110.248 mm |
+| Back focus from R16, near | 73.764 mm | 99.910 mm |
+| First glass vertex to image, infinity | 236.109 mm | 262.255 mm |
+| L/F, infinity | 0.787 | 0.874 |
+| Infinity half-field | 4.2° | 4.1° to the 35 mm frame corner |
+| Near reproduction ratio | 1:7.5 | 1:7.500 at 2.577 m |
+
+The paraxial image is 96.748 mm behind the fixed diaphragm. It lies within 0.001 mm of the model plane at infinity. At the exact printed 1:7.5 magnification, the object distance is 2314.43 mm from R1 and the paraxial image is 0.0022 mm behind the plane. At the closest in-focus distance, the modeled magnification is −0.133325. The real-ray working f-number at the printed conjugate is f/2.85.
+
+The surface geometry has no overlap or edge-thickness errors, and the drawn outlines retain their full radii throughout focus. At infinity there is no rim-limited f-number or undersized aperture. The chief ray reaches the 21.65 mm model field edge at both printed states, and the axial marginal beam clears every glass surface. The outer off-axis beam still vignettes.
+
+## Values Not Printed in the Patent
+
+- **Clear radii.** Tokina's infinity section was scaled to the 152.007 mm span from R1 to R16. The figure gives f/2.80 with the maker's rims, compared with f/2.88 using Fig. 1 of the patent. R1, R2, R3 and R10 increase from the drawing readings of 53.50, 53.50, 49.60 and 23.40 mm to 54.49, 54.35, 49.95 and 23.46 mm to pass the axial beam at the printed near state. R14 and R15 use 20.49 mm clear radii and flats out to 22.50 mm. Across the 2.871 mm gap the curved profiles would meet at about 20.54 mm. The flats preserve about 0.013 mm of axial clearance. [Tokina IRF section](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3)
+- **Diaphragm.** The optical section puts the diaphragm 13.5 mm behind R16 at infinity. It stays fixed as Group IV moves. The calculated semi-diameter is 17.277 mm at f/2.8. Tokina specifies nine blades and a minimum aperture of f/32. [Tokina IRF section](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3) · [Tokina aperture specifications](https://www.5701-9101.com/camera/2006.pdf#page=53)
+- **Focus.** Groups II and IV share a 10.338 mm rearward travel. D6 + D9 is 76.344 mm, D9 + D12 is 20.010 mm, and D12 plus the R16-to-diaphragm clearance is 17.706 mm. These sums stay fixed. Nine calculated positions between the printed rows limit paraxial image displacement to 0.0182 mm over the continuous range, with three intermediate points checked within each interval. Eight calculated positions cannot hold the displacement below 0.02 mm along the same movement.
+- **Glass.** The index reference is unspecified. Seven of nine printed pairs match d-line catalog coordinates, and helium d is used for tracing. The catalog curves supply dispersion estimates for these seven positions. Differences below are catalog minus print.
+
+| Element | Catalog equivalent | Δn | Δν |
+| --- | --- | ---: | ---: |
+| L3 | S-NBH8 (Ohara) | −0.000003 | +0.01 |
+| L4 | S-FTM16 (Ohara) | +0.000001 | +0.01 |
+| L5 | BSL3 (Ohara) | −0.000002 | +0.03 |
+| L6 | PBM25 (Ohara) | 0.000000 | +0.00 |
+| L7 and L8 | S-BAL35R (Ohara) | 0.000000 | −0.05 |
+| L9 | E-FD1L (Hoya) | 0.000000 | 0.00 |
+
+## Product Identification
+
+Tokina's AT-X 300AF PRO section matches the shapes and all 15 vertex spacings of Example 1 to about 0.3 mm, shows the linked motion of Groups II and IV and puts the fixed diaphragm behind them. The section shows the same cemented pairs and nine elements in seven air-separated groups. Tokina identifies two SD glasses in the first group, corresponding to L1 and L2. Example 2 fits the section less closely, has one SD-class pair and gives a 6.05° half-field. The optical section and specifications strongly identify Example 1 with the production lens. [Tokina 2002/2003 Product Catalog, PDF pp. 3 and 7](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3) · [Tokina specifications, 2006 Japanese camera catalog](https://www.5701-9101.com/camera/2006.pdf#page=53)
+
+## Corrections, 2026-12-10
+
+- At F = 100 the summary gives 28.034 and 24.588 for back focus. The surface table yields 36.750 at infinity and 33.303 at the printed near spacings on the same image plane. The printed back focus gives a near magnification of about 1:31. The printed L/F of 0.787 agrees with the printed infinity back focus, while the independently calculated value is 0.874. The four printed group focal lengths (57.20, −33.33, 36.19, −79.58) are each about 0.975 times the table-derived values (58.669, −34.189, 37.117, −81.622). Group IV power is −0.012252 from the table versus −0.01257 in print. Example 2's summary agrees with its own table to rounding precision. No single-value change explains the differences in Example 1. The model retains the table and places the image at paraxial focus.
+- L1 and L2 retain the printed pairs 1.49700/90.30 and 1.45600/81.60. The Abbe numbers appear transposed. Reversing them yields FCD1-class and S-FPL52-class coordinates, agrees with Example 2's 1.49700/81.60 entry and better matches the near-coincident d- and F-line paraxial foci in Fig. 2. Both glasses remain unmatched. Their inferred SD positions follow Tokina's drawing.
+- The focus endpoint is the printed 1:7.5 configuration at 2.577 m object to image. Tokina lists a 2.4 m minimum distance and 1:7 for the production lens. [Tokina specifications, 2006 Japanese camera catalog](https://www.5701-9101.com/camera/2006.pdf#page=53)
+
+## Remaining Questions
+
+- Tokina's section shows a thin filter plate behind the iris, about 39 mm behind R16 at infinity. The patent provides no plate thickness, index or position. The model omits the plate. [Tokina IRF section](https://lens-club.ru/public/files/pdfs/a9ce282dba99badbebb621fae5aaeba8.pdf#page=3)
+- The source of the discrepant Example 1 summary and the identity and partial dispersion of the production glasses remain unresolved. Factory clear-aperture dimensions and the production lens's measured corner illumination are unavailable.
