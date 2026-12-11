@@ -1,35 +1,101 @@
-# Nikon AF Zoom-Nikkor 35–70mm f/3.3–4.5 New
+# NIKON AF ZOOM-NIKKOR 35-70mm f/3.3-4.5
 
-Private production-correlated reconstruction for review, service JAA72703-R.3271.A. Not the f/2.8D or Ai-S f/3.5. Original US4770509A Fourth Embodiment/Table4, by Kiyoshi Hayashi and Yutaka Iizuka, Nippon Kogaku. All15signed radii,8index/Abbe pairs and medium transitions, fixed glass/air distances, and three printed zoom gaps are retained. No glass supplier/melt identity or calibrated retail performance is claimed.
+## Patent Reference and Design Identification
 
-## Source and production correlation
+**Patent:** US 4,770,509\
+**Inventors:** Kiyoshi Hayashi, Yutaka Iizuka\
+**Assignee:** Nippon Kogaku K.K.\
+**Filed:** September 18, 1985\
+**Published:** September 13, 1988\
+**Title:** Zoom lens comprising two groups of lenses\
+**Example details:** Fourth Embodiment, Table 4, claim 6 and Fig. 2
 
-The parent research lane visually read original patentPDF physicalp8leftcolumn, not OCR. Executor nativePDF fetch was blocked; no local PDF/image-byte custody or new source-pixel inspection is claimed. A numerical replay of parent's factoryFig2 picks, fit onlyS1/S6/S7/S15, gives common scale7.745229px/mm,11heldout axialRMS.477907px,max.673796px. The parent compared alternatives at2.09/2.82px and visually checked powered contours/cemented topology. This is not subpixel metrology or a measured production prescription.
+Nikon credits Hayashi with the 35–70 mm f/3.3–4.5 zoom sold with the F-501/N2020 in 1986. The assembly section for the 1989 N version, Nikon document JAA72703–R.3271.A, closely matches Embodiment 4. A comparison of the two AF versions also describes the original and the N as sharing the optical design. [Nikon, Tale 63](https://imaging.nikon.com/imaging/information/story/0063/index.html) · [Nikon service drawing, Fig. 2](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=14) · [Richard Haw, AF (N) repair](https://richardhaw.com/2021/03/01/repair-zoom-nikkor-35-70mm-f-3-3-4-5-af-n/)
 
-Raw source36/50/68mm stations trace35.999362/49.998366/67.997449mm. Printed first-vertex-to-image TL101.983/98.172/101.507mm implies image gaps45.447/55.247/67.847mm; paraxialBFL45.446218/55.245314/67.844406mm leaves Gaussian reference residual−.782/−1.686/−2.594micrometres. Original Table4 has no terminalgap row. Earlier parental summary45.41/67.81 is retained as a separate reported value, not substituted for the latest visually checked TL. No sensor shift is fitted to spot sharpness.
+1. The assembly section shows eight elements in seven air-separated components, including one cemented pair in the rear zoom group. All eight element shapes agree, and the service drawing places the diaphragm just behind the pair.
+2. Nikon gives rear-vertex back focus of 45.41 and 67.81 mm at the marked zoom ends. Embodiment 4's total lengths imply 45.447 and 67.847 mm. The 0.037 mm offset is the same at both ends, and the rear group travels 22.40 mm in both cases.
+3. Embodiment 1 has seven elements. Embodiments 2 and 3 share Fig. 2, but their implied wide and tele back-focus pairs are 45.757/69.935 mm and 45.624/67.151 mm. Embodiments 5–7 show different profiles and specify a constant f/3.55. [Patent figures and tables](https://patents.google.com/patent/US4770509A/en) · [Nikon service drawing](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=14)
 
-## Zoom and focus scope
+## Optical Architecture
 
-Three signed infinity anchors are preserved exactly and marked published. The separately retained three-row native baseline drifts.968561mm between anchors under default linear interpolation. The review file adds62inferred support rows (65total), solving Gaussian image position from the unchanged two-group optical train while retaining each printed anchor's tiny reference residual.1025native zoom samples remain strictly monotonic in EFL, with worst focus residual.00406065mm. These calculations are not measured retail cam positions or finite-focus behavior. No unsupported finite focus, stabilization or baffle is fabricated.
+The diverging front group G1 contains two negative singlets and one positive meniscus. Its effective focal length is −50.00 mm. The converging rear group G2 is +35.00 mm. It combines a leading positive singlet with a triplet in which the front positive component is the cemented doublet L5. The patent adds the leading singlet to balance spherical aberration at short distances.
 
-Sensor may be referenced mechanically atz0 by subtracting each station's runtimeimgZ from every surface coordinate; this expresses complete-stack motion relative to the same fixed plane, not sensor motion. The front unit reverses direction during the inferred zoom path; the rear positive unit moves objectward22.400mm between source ends. Do not call these inferred intermediate kinematics measured mechanism data.
+Both groups move during zooming. From wide to tele, the gap between them falls from 23.536 to 0.660 mm. G2 moves 22.40 mm toward the object relative to the film plane. G1 moves toward the film through the middle of the zoom and then reverses. The patent's total lengths give the image distances at 36.0, 50.0 and 68.0 mm. At the other 62 stations, the group gap changes linearly between those three rows and the image gap is calculated for paraxial focus.
 
-## Iris and clear apertures
+Nikon's product is marked 35–70 mm with maximum apertures of f/3.3–4.5. The patent's 36–68 mm design specifies f/3.3–4.6. Intermediate apertures follow the first-order result for one iris opening with a gradual correction to meet both published ends. This gives f/3.86 at 50 mm. Nikon's section places the iris behind the doublet. The model estimates its position at 1.9 mm behind surface 11. Clear radii follow patent Fig. 2, with the front face of L2 shortened to provide clearance from L1. [Nikon service manual, specifications](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=11) · [Patent, Table 4 and Fig. 2](https://patents.google.com/patent/US4770509A/en)
 
-Table4 has no stop row/diameter. The iris is estimated1.9mm behindS11 in its fixed3.1mm S11–S12air gap, leaving1.2mm beforeS12. Registeredx674.317px agrees with parent's apparent mechanical markx674–675; the part's blade identity and exact seat remain unverified. Sensitivity1.6/1.9/2.2mm is documented; it does not fix the source-plane axial wide-open aberration. Radius is derived from native entrance-pupil f-number. Sourceendpointf3.3/4.6 are preserved versus retail3.3/4.5; midf4.0 and its aperture interpolation are explicitly estimated. Remaining slider detents are modeling controls, not a verified factory inventory.
+## Element-by-Element Analysis
 
-Clear radii are geometry-compatible estimates: S1=16,S2=12.5,S3–S6=14,S7–S8=12,S9–S13=10.5,S14–S15=9.5mm. Initial broad guesses crossed two glass rims and failed air-gap sag; they remain as rejected evidence. All current source and inferred states pass default guards, with positive powered-face shared-radius clearance (minimum.100mm). No override. These are not measured clear bores; do not infer factory vignetting from them.
+### L1 — Negative Meniscus
 
-## Actual optical tests and limits
+nd = 1.72000, νd = 50.28. Glass equivalent J-LAK10 (Hikari). f = −48.77 mm.
 
-All193equal-area pupil samples pass on axis at source-openf3.3/4.0/4.6 and atf5.6/f8. At real36x24mm corner (imageheight21.6333mm), incidence is32.01939/23.45259/17.53097degrees. Wide passes120/193,144/193,164/193 atf3.3/5.6/8; first losses are estimated frontS1/S2rims. Mid/tele pass193/193 atallthree tested apertures. Native trace has no aiming/engine failure in these capped tests; accepted rays agree with independent Snell to4.06e-14mm. Cap-free wide-open controls contain backward surface extrapolation outside caps; these are not valid extra throughput or a reason to enlarge glass through a collision.
+The convex front face admits the wide-angle beam. The more strongly curved rear face supplies the negative power. Condition (5) limits the bending of the meniscus to balance distortion, field curvature and coma.
 
-At the printed-TL reference plane source-open axialD80 is83.8/45.3/2.31micrometres. Best-RMS axial shift is−.2954/−.1850/+.00205mm, giving15.5/11.9/2.17micrometreD80 respectively. Full-corner source-openD80 is about203/129/111micrometres for retained rays. These are modeled spot metrics, not factoryMTF. No published aberration graph was locally digitized, and source-plane wide-open spherical residual is disclosed rather than silently refocused. Actual manufacture may use collimation/focus conventions not established here.
+### L2 — Biconcave Negative
 
-Projection66-degree envelope is diagnostic aiming headroom, not a claimed factory FOV: it admits the actual untrimmed full-frame wide corner just outside32degrees.36x24coverage and native trace results are tested separately from marketing focal labels. No field trimming or calibrated-illumination claim.
+nd = 1.72000, νd = 50.28. Glass equivalent J-LAK10 (Hikari). f = −48.05 mm.
 
-## Integration
+The second singlet shares the group's negative power. The patent describes the shaped air space between L1 and L2 as helping correct off-axis aberrations toward wide and axial aberrations toward tele.
 
-Fresh main25f099557b546d9afe3a4495695d0f422480f19a. Strict candidate TypeScript, native ingest/export optical roundtrip,549targetedtests and desktop/compact localBuilder import/export/reset/reload pass. Zoom/aperture controls exercised; infinity focus is disabled. Public catalog/repository unchanged. Use private review JSON or the same-stem project-native TS. Parent decides qualification/batch inclusion; no automatic public release.
+### L3 — Positive Meniscus
 
-Sources: https://patents.google.com/patent/US4770509A/en ; https://patentimages.storage.googleapis.com/19/bf/c3/d22f0bcd7905b3/US4770509.pdf ; https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=14 ; https://static-data2.manualslib.com/storage/pdf84/417/41699/4169814/images/af_zoom_nikkor_14_bg.jpg . Original visual readback/correlation is attributed to the parent research lane.
+nd = 1.75692, νd = 31.70. Glass equivalent E-LAF11 (Hikari). f = +47.14 mm.
+
+The positive flint closes G1. Its lower Abbe number gives the positive element a stronger dispersion contribution against two negative elements made from the same higher-Abbe glass.
+
+### L4 — Biconvex Positive
+
+nd = 1.62041, νd = 60.29. Glass equivalent S-BSM16 (Ohara). f = +51.74 mm.
+
+L4 starts to converge the beam emerging from G1. The patent sets its power relative to the rest of G2 to balance higher-order spherical aberration.
+
+### L5 — Cemented Positive Doublet
+
+- L5a, biconvex positive. nd = 1.65160, νd = 58.54. Glass equivalent S-LAL7 (Ohara). f = +26.27 mm in air.
+- L5b, biconcave negative. nd = 1.65128, νd = 38.20. Glass equivalent BASF4 (Sumita). f = −55.55 mm in air.
+
+The assembled doublet has a focal length of +45.51 mm. Its glasses have nearly equal d-line indices but substantially different Abbe numbers. The patent discusses using the cemented interface in this position to correct the wavelength dependence of spherical aberration and magnification.
+
+### L6 — Biconcave Negative
+
+nd = 1.72825, νd = 28.34. Glass equivalent E-FD10 (Hoya). f = −20.44 mm.
+
+This high-dispersion negative singlet sits just behind the iris. Its stronger surface faces the film, and its power forms the negative middle component of the rear triplet.
+
+### L7 — Biconvex Positive
+
+nd = 1.62004, νd = 36.35. Glass equivalent E-F2 (Hoya). f = +33.22 mm.
+
+The final singlet supplies the rear positive power. The patent notes that the glass in this position has substantial influence on the wavelength dependence of image magnification.
+
+## Glass Identification
+
+Table 4 gives the refractive index and Abbe number at the 587.6 nm d line for each of the eight pieces. Catalog curves approximate dispersion between spectral lines while the model retains the printed indices and Abbe numbers. The production glasses and melts are unconfirmed. L1 and L2 share a glass pair, while the largest dispersion difference between adjacent glasses is at the cemented interface in L5.
+
+## Focus Mechanism
+
+The optical model covers infinity. The patent gives no finite conjugate, focusing-group travel or close-focus magnification. The original AF lens couples its focusing ring to the front optical cell, and autofocus is driven by the camera body. Nikon's service manual lists 0.5 m as the normal near limit. The separate macro range reaches 0.35 m, with a maximum reproduction ratio of approximately 1:4.4 at the long end. [Original AF repair](https://richardhaw.com/2020/12/12/repair-zoom-nikkor-35-70mm-f-3-5-4-5-af/) · [AF drive description](https://japb.net/gear/gear-review-index/ds_nikkor-af-35-70f33-45/) · [Nikon service manual, p. 11](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=11) · [Roland Vink, AF lens specifications](https://johnmeister.com/TECH/NIKON/www.photosynthesis.co.nz/nikon/specs.html#35-xx)
+
+## Conditional Expressions
+
+All seven conditions stated for this embodiment are satisfied. The first three constrain the length and power distribution of the groups. The remaining conditions constrain G1's power at the wide end and the shapes of its two negative lenses. Here $D_1$ is the length of G1, $f_1$ its focal length, $f'_2$ the focal length of G2 without L4 and $f_w$ the wide-end system focal length.
+
+| Condition                                     | Patent range    |      Table 4 |
+| --------------------------------------------- | --------------- | -----------: |
+| G1 length, $D_1/\lvert f_1\rvert$             | 0.25 to 0.32    |        0.286 |
+| Front meniscus power ratio, $f_{L1}/f_1$      | 0.70 to 1.2     |        0.975 |
+| Leading rear singlet ratio, $f_{L4}/f'_2$     | 0.1 to 0.6      |        0.468 |
+| Wide-end G1 ratio, $\lvert f_1\rvert/f_w$     | 1.20 to 1.55    |        1.389 |
+| Front meniscus bending, $(r_2+r_1)/(r_2-r_1)$ | −3.5 to −2.2    |       −3.025 |
+| Curvature at the front of L2, $1/r_3$         | Below 0         | −0.0088 mm⁻¹ |
+| Preferred curvature at the front of L2        | −0.08 to 0 mm⁻¹ | −0.0088 mm⁻¹ |
+
+## Sources
+
+- [US 4,770,509](https://patents.google.com/patent/US4770509A/en), Fig. 2, Table 4 and claim 6.
+- Nikon, _AF Zoom-Nikkor 35–70mm f/3.3–4.5, Disassembling / Assembling / Adjustment_, JAA72703–R.3271.A, [specifications, p. 11](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=11) and [assembly drawing, p. 14](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=14).
+- [Nikon, NIKKOR — The Thousand and One Nights, Tale 63](https://imaging.nikon.com/imaging/information/story/0063/index.html), on the 1986 AF lens and Hayashi's role.
+- [Richard Haw, original AF lens repair](https://richardhaw.com/2020/12/12/repair-zoom-nikkor-35-70mm-f-3-5-4-5-af/) and [N-version repair](https://richardhaw.com/2021/03/01/repair-zoom-nikkor-35-70mm-f-3-3-4-5-af-n/), on the focusing cell and optical construction across versions.
+- [Roland Vink, Nikon Lens Specifications](https://johnmeister.com/TECH/NIKON/www.photosynthesis.co.nz/nikon/specs.html#35-xx), for the seven-blade diaphragm and close-focus and magnification specifications of both AF versions.
+- [JAPB, AF Nikkor 35–70 mm f/3.3–4.5](https://japb.net/gear/gear-review-index/ds_nikkor-af-35-70f33-45/), on autofocus drive and the 1989 barrel revision.
