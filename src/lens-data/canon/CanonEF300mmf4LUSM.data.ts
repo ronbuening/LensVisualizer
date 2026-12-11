@@ -26,6 +26,7 @@ const LENS_DATA = {
     imageFormat: "135-full-frame",
     elementCount: 7,
     groupCount: 6,
+    acceptsTeleconverters: true, // Canon lists Extender EF1.4x / EF2x compatibility
     focalLengthMm: { marketing: 300, design: 295.05 },
     fNumber: { marketing: 4, design: 4 },
     closeFocusM: { marketing: 2.5 },
