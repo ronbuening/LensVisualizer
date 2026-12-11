@@ -10,7 +10,7 @@
 **Title:** Zoom lens comprising two groups of lenses\
 **Example details:** Fourth Embodiment, Table 4, claim 6 and Fig. 2
 
-Nikon credits Hayashi with the 35–70 mm f/3.3–4.5 zoom sold with the F-501/N2020 in 1986. The assembly section for the 1989 N version, Nikon document JAA72703–R.3271.A, closely matches Embodiment 4. A comparison of the two AF versions also describes the original and the N as sharing the optical design. [Nikon, Tale 63](https://imaging.nikon.com/imaging/information/story/0063/index.html) · [Nikon service drawing, Fig. 2](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=14) · [Richard Haw, AF (N) repair](https://richardhaw.com/2021/03/01/repair-zoom-nikkor-35-70mm-f-3-3-4-5-af-n/)
+Nikon credits Hayashi with the 35–70 mm f/3.3–4.5 zoom sold with the F-501/N2020 in 1986. The assembly section for the 1989 N version, Nikon document JAA72703-R.3271.A, closely matches Embodiment 4. A comparison of the two AF versions also describes the original and the N as sharing the optical design. [Nikon, Tale 63](https://imaging.nikon.com/imaging/information/story/0063/index.html) · [Nikon service drawing, Fig. 2](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=14) · [Richard Haw, AF (N) repair](https://richardhaw.com/2021/03/01/repair-zoom-nikkor-35-70mm-f-3-3-4-5-af-n/)
 
 1. The assembly section shows eight elements in seven air-separated components, including one cemented pair in the rear zoom group. All eight element shapes agree, and the service drawing places the diaphragm just behind the pair.
 2. Nikon gives rear-vertex back focus of 45.41 and 67.81 mm at the marked zoom ends. Embodiment 4's total lengths imply 45.447 and 67.847 mm. The 0.037 mm offset is the same at both ends, and the rear group travels 22.40 mm in both cases.
@@ -71,11 +71,11 @@ The final singlet supplies the rear positive power. The patent notes that the gl
 
 ## Glass Identification
 
-Table 4 gives the refractive index and Abbe number at the 587.6 nm d line for each of the eight pieces. Catalog curves approximate dispersion between spectral lines while the model retains the printed indices and Abbe numbers. The production glasses and melts are unconfirmed. L1 and L2 share a glass pair, while the largest dispersion difference between adjacent glasses is at the cemented interface in L5.
+Table 4 gives the refractive index and Abbe number at the 587.6 nm d line for each of the eight pieces. Catalog curves approximate dispersion between spectral lines while the model retains the printed indices and Abbe numbers. The production glasses and melts are unconfirmed. L1 and L2 share a glass pair, while the largest dispersion difference within G2 is at the cemented interface in L5.
 
 ## Focus Mechanism
 
-The optical model covers infinity. The patent gives no finite conjugate, focusing-group travel or close-focus magnification. The original AF lens couples its focusing ring to the front optical cell, and autofocus is driven by the camera body. Nikon's service manual lists 0.5 m as the normal near limit. The separate macro range reaches 0.35 m, with a maximum reproduction ratio of approximately 1:4.4 at the long end. [Original AF repair](https://richardhaw.com/2020/12/12/repair-zoom-nikkor-35-70mm-f-3-5-4-5-af/) · [AF drive description](https://japb.net/gear/gear-review-index/ds_nikkor-af-35-70f33-45/) · [Nikon service manual, p. 11](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=11) · [Roland Vink, AF lens specifications](https://johnmeister.com/TECH/NIKON/www.photosynthesis.co.nz/nikon/specs.html#35-xx)
+The optical model covers infinity. The patent gives no finite conjugate, focusing-group travel or close-focus magnification. The original AF lens couples its focusing ring to the front optical cell, and autofocus is driven by the camera body. Nikon's service manual lists 0.5 m as the normal near limit. The separate macro range reaches 0.35 m. [Original AF repair](https://richardhaw.com/2020/12/12/repair-zoom-nikkor-35-70mm-f-3-5-4-5-af/) · [AF drive description](https://japb.net/gear/gear-review-index/ds_nikkor-af-35-70f33-45/) · [Nikon service manual, p. 11](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=11)
 
 ## Conditional Expressions
 
@@ -94,8 +94,7 @@ All seven conditions stated for this embodiment are satisfied. The first three c
 ## Sources
 
 - [US 4,770,509](https://patents.google.com/patent/US4770509A/en), Fig. 2, Table 4 and claim 6.
-- Nikon, _AF Zoom-Nikkor 35–70mm f/3.3–4.5, Disassembling / Assembling / Adjustment_, JAA72703–R.3271.A, [specifications, p. 11](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=11) and [assembly drawing, p. 14](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=14).
+- Nikon, _AF Zoom-Nikkor 35–70mm f/3.3–4.5, Disassembling / Assembling / Adjustment_, JAA72703-R.3271.A, [specifications, p. 11](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=11) and [assembly drawing, p. 14](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=14).
 - [Nikon, NIKKOR — The Thousand and One Nights, Tale 63](https://imaging.nikon.com/imaging/information/story/0063/index.html), on the 1986 AF lens and Hayashi's role.
 - [Richard Haw, original AF lens repair](https://richardhaw.com/2020/12/12/repair-zoom-nikkor-35-70mm-f-3-5-4-5-af/) and [N-version repair](https://richardhaw.com/2021/03/01/repair-zoom-nikkor-35-70mm-f-3-3-4-5-af-n/), on the focusing cell and optical construction across versions.
-- [Roland Vink, Nikon Lens Specifications](https://johnmeister.com/TECH/NIKON/www.photosynthesis.co.nz/nikon/specs.html#35-xx), for the seven-blade diaphragm and close-focus and magnification specifications of both AF versions.
-- [JAPB, AF Nikkor 35–70 mm f/3.3–4.5](https://japb.net/gear/gear-review-index/ds_nikkor-af-35-70f33-45/), on autofocus drive and the 1989 barrel revision.
+- [JAPB, AF Nikkor 35–70 mm f/3.3–4.5](https://japb.net/gear/gear-review-index/ds_nikkor-af-35-70f33-45/), on autofocus drive, the 1989 barrel revision, the seven-blade diaphragm and the 0.35 m macro setting.

@@ -6,7 +6,7 @@ US 4,770,509, _Zoom lens comprising two groups of lenses_, filed September 18, 1
 
 ## Transcription Check
 
-Table 4 and claim 6 agree on all 15 signed radii, all spacings and the eight index and Abbe pairs at the 587.6 nm d line. The model uses the printed scale in millimetres. Figure 2 labels the only cemented component L5. Its interface is surface 10 and its two members span surfaces 9–11.
+Table 4 and claim 6 agree on all 15 radii with their signs, all spacings and the eight index and Abbe pairs at the 587.6 nm d line. The model uses the printed scale in millimetres. Figure 2 labels the only cemented component L5. Its interface is surface 10 and its two members span surfaces 9–11.
 
 The three printed zoom rows are 36.0, 50.0 and 68.0 mm. At those settings the group gap is 23.536, 9.925 and 0.660 mm. Subtracting the first-to-last vertex spans from the printed total lengths gives the three image gaps. The estimated diaphragm splits the printed 3.100 mm gap after surface 11 into 1.900 and 1.200 mm.
 
@@ -22,13 +22,13 @@ The three printed zoom rows are 36.0, 50.0 and 68.0 mm. At those settings the gr
 | Image plane behind paraxial focus             | —                                                        | 0.8 / 1.7 / 2.6 µm            |
 | Chief-ray half-field at 21.63 mm image height | —                                                        | 32.0° / 23.5° / 17.5°         |
 
-All 65 stations clear the on-axis beam and the chief ray at the full-frame corner, and the surface geometry clears at each station. The outer rays of the corner bundle are partly vignetted near the wide end. The estimated fractions of the corner pupil transmitted at full aperture are 64.4%, 92.3% and 96.9% at the three printed stations.
+All 65 stations clear the on-axis beam and the chief ray at the full-frame corner, and the surface geometry clears at each station. The outer rays of the corner bundle are partly vignetted near the wide end. The estimated fractions of the corner pupil transmitted at full aperture are 67.8%, 92.3% and 96.9% at the three printed stations.
 
 ## Values Not Printed in the Patent
 
-- The 62 additional zoom stations use linear increments of the group gap between the three tabulated poses. At those additional stations the image gap is calculated for paraxial focus. The largest sampled image-plane error between stations is 4.1 µm near 67.62 mm.
+- The 62 additional zoom stations use linear increments of the group gap between the three tabulated settings. At those additional stations the image gap is calculated for paraxial focus. The largest sampled image-plane error between stations is 4.1 µm near 67.62 mm.
 - The iris is estimated to lie 1.9 mm behind surface 11, consistent with its position behind the cemented doublet in Nikon's drawing. Intermediate f-numbers come from the paraxial pupil change for a single iris opening, with a gradual correction to meet the two published endpoint f-numbers. The resulting paraxial stop radii at the printed stations are 7.38, 7.46 and 7.51 mm. [Nikon service drawing](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=14)
-- The clear semi-diameters in millimetres, in order from surface 1 to 15, are 17.50, 14.85, 12.75, 14.60, 14.00, 14.00, 10.30, 10.30, 9.90, 9.75, 9.60, 8.50, 8.40, 8.25 and 8.25. Figure 2 was scaled to the 56.536 mm wide-end vertex span. The figure places the front rim of L2 at about 13.3 mm, where its spherical face would reach L1. The model uses 12.75 mm to leave clearance.
+- The clear semi-diameters in millimetres, in order from surface 1 to 15, are 17.50, 14.85, 13.00, 14.60, 14.00, 14.00, 10.30, 10.30, 9.90, 9.75, 9.60, 8.50, 8.40, 8.25 and 8.25. Figure 2 was scaled to the 56.536 mm wide-end vertex span. The figure places the front rim of L2 at about 13.3 mm, where its spherical face would reach L1. Nikon's service drawing also runs L2's front face to L1's rear face. The model uses 13.00 mm, just inside that contact, with the air-space check relaxed to 95 % of the gap (`checks.gapSagFrac` 0.95).
 - Catalog equivalents supply dispersion curves. The patent specifies no line-by-line dispersion for these glasses and the model retains all eight printed pairs.
 
 ## Product Identification
@@ -39,7 +39,7 @@ Nikon credits Hayashi with the original AF lens sold with the F-501/N2020 in 198
 
 ## Corrections, 2026-12-10
 
-The patent's optical prescription is reproduced as printed. The Figure 2 rim dimensions and the full 35 mm frame replace the estimated rims and restricted tracing field. The f/4 estimate at 50 mm is replaced by f/3.86 from the pupil calculation. The model records the production lens's Nikon F mount, 0.5 m normal minimum focus, f/22 minimum aperture and seven-blade diaphragm. It retains the patent's infinity optics. [Nikon service specifications](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=11) · [Roland Vink, Nikon Lens Specifications](https://johnmeister.com/TECH/NIKON/www.photosynthesis.co.nz/nikon/specs.html#35-xx)
+The patent's optical prescription is reproduced as printed. The Figure 2 rim dimensions and the full 35 mm frame replace the estimated rims and restricted tracing field. The f/4 estimate at 50 mm is replaced by f/3.86 from the pupil calculation. The model records the production lens's Nikon F mount, 0.5 m normal minimum focus, f/22 minimum aperture and seven-blade diaphragm. It retains the patent's infinity optics. [Nikon service specifications](https://www.manualslib.com/manual/4169814/Nikon-Af-Zoom-Nikkor.html?page=11) · [JAPB, AF Nikkor 35–70 mm f/3.3–4.5](https://japb.net/gear/gear-review-index/ds_nikkor-af-35-70f33-45/)
 
 Catalog-minus-patent differences in nd and νd are −0.00001/−0.01 for Hikari J-LAK10 (L1 and L2), 0.00000/−0.11 for Hikari E-LAF11 (L3), 0.000001/−0.0004 for Ohara S-BSM16 (L4), −0.000003/+0.011 for Ohara S-LAL7 (L5a), 0.00000/+0.10 for Sumita BASF4 (L5b), 0.00000/−0.02 for Hoya E-FD10 (L6) and 0.00000/−0.05 for Hoya E-F2 (L7).
 

@@ -7,7 +7,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * the image gap is calculated for paraxial focus. The printed aperture runs
  * from f/3.3 to f/4.6. Intermediate f-numbers are calculated for one iris
  * opening with a smooth correction to meet the printed endpoints.
- * Clear radii follow Fig. 2, with a smaller radius at S3 for clearance.
+ * Clear radii follow Fig. 2. S3 stops at 13.0 mm, just inside the 13.3 mm height where
+ * Fig. 2 and Nikon's drawing bring L2's front face to L1's rear face; the gap check allows
+ * the two faces to come within 95 % of the air space there.
  * Nikon's service drawing places the iris behind the cemented pair.
  * Its position is estimated at 1.9 mm behind S11.
  */
@@ -164,7 +166,7 @@ const LENS_DATA = {
     {
       label: "3",
       R: -113.68,
-      sd: 12.75,
+      sd: 13.0,
       medium: 2,
       d: 1.2,
     },
@@ -751,6 +753,9 @@ const LENS_DATA = {
       toSurface: "11",
     },
   ],
+  checks: {
+    gapSagFrac: 0.95,
+  },
   layout: {
     yScFill: 0.65,
   },
