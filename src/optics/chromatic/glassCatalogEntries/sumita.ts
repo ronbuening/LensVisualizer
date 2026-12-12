@@ -555,6 +555,15 @@ export const SUMITA_GLASS_ENTRIES: readonly GlassEntry[] = [
       "SUMITA Zemax all-glass catalog 2025-11-07 including discontinued glasses; vendor formula-3 polynomial for K-LaK9.",
   },
   {
+    name: "K-LaKn11",
+    vendor: "Sumita",
+    polynomial: [2.6994624, -0.011441236, 0.017672891, 0.00039604649, -3.5739234e-6, 7.0861608e-7],
+    nd: 1.6583,
+    vd: 53.4,
+    code6: "658534",
+    source: "SUMITA Zemax catalog 2025-11-07 (all glasses), K-LaKn11 formula-1 polynomial; catalog status obsolete.",
+  },
+  {
     name: "K-LaK11",
     vendor: "Sumita",
     polynomial: [2.703071, -0.011555097, 0.016440907, 0.00044044678, -0.000021866961, 0.0000013531002],
