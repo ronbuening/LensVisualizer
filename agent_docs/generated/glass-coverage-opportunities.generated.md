@@ -9,9 +9,9 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1338** lenses scanned (**1312** visible)
-- **12801 / 14149** non-air surfaces use strict catalog Sellmeier data (90.5%)
-- **12820 / 14149** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.6%)
+- **1344** lenses scanned (**1318** visible)
+- **12855 / 14204** non-air surfaces use strict catalog Sellmeier data (90.5%)
+- **12874 / 14204** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.6%)
 - **1** mismatch surfaces in Sweep 1 across **1** lens files
 - **1** Sweep 1 surfaces have a matching untracked local patent PDF
 - **310** code-only missing-Sellmeier elements in Sweep 2: **27** active unreviewed, **179** self-recording explicit dispositions, **0** dispositions missing any review record
@@ -76,6 +76,7 @@ These lenses are missing trusted chromatic data only on glass elements. One or t
 | [SAMSUNG 60mm f/2.8 Macro ED OIS SSA](../../src/lens-data/samsung/SamsungNX60mmf28MacroEDOISSSA.data.ts) | US 8,203,795 B2 | [PDF](../../patents/US8203795.pdf) | 91.7% (11/12) | 91.7% (11/12) | 1 | 4A [glass] (Element 3: `Unmatched (patent nd 1.73968, νd 49.0; no catalog row at these coordinates)`) | abbe: 1 |
 | [SONY PLANAR T* FE 50mm f/1.4 ZA](../../src/lens-data/sony/SonyPlanarFE50mmf14ZA.data.ts) | WO 2017/138250 A1 | [PDF](../../patents/JPWO2017138250A1.pdf) | 91.7% (11/12) | 91.7% (11/12) | 1 | 12 [glass] (Element 7: `Unmatched (995293 ultra-high-index heavy flint; no public coefficient row inside the d-line safety window)`) | abbe: 1 |
 | [NIKON NIKKOR Z 800mm f/6.3 VR S](../../src/lens-data/nikon/NikonNIKKORZ800mmf63VRS.data.ts) | JP 2023-23323 A | [PDF](../../patents/JP2023023323A.pdf) | 91.7% (22/24) | 91.7% (22/24) | 2 | 6 [glass] (PF optical medium A: `Unmatched (PF optical material; nd=1.529500, vd=36.27)`)<br>7 [glass] (PF optical medium B: `Unmatched (PF optical material; nd=1.549800, vd=50.91)`) | abbe: 2 |
+| [CANON FD 17mm f/4 S.S.C.](../../src/lens-data/canon/CanonFD17mmf4SSC.data.ts) | US 3,748,021 | [PDF](../../patents/US3748021.pdf) | 90.9% (10/11) | 90.9% (10/11) | 1 | 17 [glass] (Element 10: `Unmatched (nd 1.48749 / νd 69.8)`) | abbe: 1 |
 | [OLYMPUS ZUIKO AUTO-W 21mm f/2](../../src/lens-data/olympus/OlympusZuikoAuto21mmf2.data.ts) | US 4,210,388 | [PDF](../../patents/US4210388.pdf) | 90.9% (10/11) | 90.9% (10/11) | 1 | 12 [glass] (Element 6: `593348 — LF7-class light flint (no exact public catalog match)`) | abbe: 1 |
 | [PENTAX HD D FA 21mm f/2.4 ED Limited DC WR](../../src/lens-data/pentax/PentaxHDDFA21mmf24Limited.data.ts) | JP 2022-117775 A | [PDF](../../patents/JP2022117775A.pdf) | 90.9% (10/11) | 90.9% (10/11) | 1 | 3A [glass] (Element 2: `Unmatched (BAL/SK moldable crown; nearest S-BAL42/M-BACD12-type catalog glasses are about 1.583/59.4)`) | abbe: 1 |
 | [NIKON AF-S NIKKOR 500mm f/5.6 E PF ED VR](../../src/lens-data/nikon/NikonAFSNikkor500mmf56EPFEDVR.data.ts) | JP 2018-017857 A | [PDF](../../patents/JP2018017857A.pdf) | 90.5% (19/21) | 90.5% (19/21) | 2 | 7 [glass] (PF bonded material A: `Unmatched (bonded PF material A; patent nd=1.52780, vd=33.41)`)<br>8 [glass] (PF bonded material B: `Unmatched (bonded PF material B; patent nd=1.55710, vd=49.74)`) | abbe: 2 |
