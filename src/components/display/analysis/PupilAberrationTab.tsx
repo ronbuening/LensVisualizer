@@ -10,6 +10,7 @@
 import { useMemo } from "react";
 import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
 import { createAnalysisRequest } from "../../../optics/analysis.js";
+import { isFiniteOnlyFocus } from "../../../optics/optics.js";
 import PupilAberrationChart from "./PupilAberrationChart.js";
 import { AnalysisPending, AnalysisMetricRow } from "./analysisUi.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
@@ -86,6 +87,27 @@ function CenteredPupilContent({ t, fieldGeometry, preparedState, analysisContext
   const { data: profiles } = useAnalysisJob("computeBothPupilAberrationProfiles", request);
   if (!profiles) return <AnalysisPending t={t} />;
 
+  const telecentricXP = !isFinite(profiles.xp.paraxialXpZRelLastSurf);
+  if (isFiniteOnlyFocus(request.preparedGeometry.lens)) {
+    return (
+      <div style={{ display: "grid", gap: 6, padding: "8px 0" }}>
+        <AnalysisMetricRow
+          label="Paraxial EP Z"
+          value={`${profiles.ep.paraxialEpZRelStop.toFixed(1)} mm`}
+          note="relative to the stop"
+          t={t}
+        />
+        <AnalysisMetricRow
+          label="Paraxial XP Z"
+          value={telecentricXP ? "∞ (telecentric)" : `${profiles.xp.paraxialXpZRelLastSurf.toFixed(1)} mm`}
+          note="relative to the last surface"
+          t={t}
+        />
+        <span style={{ color: t.muted, fontSize: 10 }}>Angular pupil shifts require a collimated object beam.</span>
+      </div>
+    );
+  }
+
   if (profiles.ep.samples.length < 2) {
     return (
       <div style={{ color: t.muted, fontSize: 10, padding: "8px 0", transition: "color 0.3s" }}>
@@ -93,8 +115,6 @@ function CenteredPupilContent({ t, fieldGeometry, preparedState, analysisContext
       </div>
     );
   }
-
-  const telecentricXP = !isFinite(profiles.xp.paraxialXpZRelLastSurf);
 
   return (
     <div>

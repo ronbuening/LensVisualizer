@@ -30,7 +30,16 @@ export {
 export type { StopRuleGeometry } from "./state/apertureStop.js";
 export { anchorLayoutToCamera } from "./state/cameraLayout.js";
 export type { CameraAnchoredLayout } from "./state/cameraLayout.js";
-export { FOCUS_INFINITY_CUTOFF, focusDistanceAt, remapFocusDistance } from "./state/focusDistance.js";
+export {
+  FOCUS_INFINITY_CUTOFF,
+  farFocusAtZoom,
+  focusDistanceAt,
+  isFiniteOnlyFocus,
+  isFixedFocus,
+  isInfinityFocus,
+  remapFocusAcrossZoom,
+  remapFocusDistance,
+} from "./state/focusDistance.js";
 export { doLayout, stateSurfaces, thick } from "./state/layout.js";
 export { stateWithZ } from "./state/preparedGeometry.js";
 export {

@@ -10,6 +10,8 @@ import type { Theme } from "../types/theme.js";
 import type { FocusPairResult, AperturePairResult, ZoomPairResult, MovementPairResult } from "./comparisonSliders.js";
 import type { ComparisonLensesOk } from "./useComparisonMode.js";
 import { lensSystemKey } from "../utils/catalog/teleconverterCatalog.js";
+import type { ComparisonAnalysisStore } from "./analysis/comparisonAnalysisStore.js";
+import type { PaneAnalysisFeed } from "../components/layout/lensDiagram/useAnalysisSession.js";
 
 interface ComparisonLayoutProps {
   theme: Theme;
@@ -21,6 +23,8 @@ interface ComparisonLayoutProps {
   scaleRatios: { a: number; b: number } | null;
   maxHeaderHeight: number;
   onHeaderHeight: (panelId: string, height: number) => void;
+  /** Where each pane publishes its analysis inputs for the desktop analysis workspace. */
+  analysisStore?: ComparisonAnalysisStore;
 }
 
 interface PaneSliders {
@@ -94,6 +98,7 @@ export default function ComparisonLayout({
   scaleRatios,
   maxHeaderHeight,
   onHeaderHeight,
+  analysisStore,
 }: ComparisonLayoutProps) {
   const shortViewport = useMediaQuery("(max-height: 800px)", { ssrDefault: false, clientOnly: true });
   const maxSvgHeight = isWide ? "none" : "42vh";
@@ -101,6 +106,14 @@ export default function ComparisonLayout({
   /* Each pane's converter is read from the lens it was built into, so pane identity follows the built system. */
   const teleconverterKeyA = comparisonLenses?.LA.attachedTeleconverter?.key ?? null;
   const teleconverterKeyB = comparisonLenses?.LB.attachedTeleconverter?.key ?? null;
+  const publishFeeds = useMemo(
+    () =>
+      analysisStore && {
+        a: (feed: PaneAnalysisFeed | null) => analysisStore.publish("a", feed),
+        b: (feed: PaneAnalysisFeed | null) => analysisStore.publish("b", feed),
+      },
+    [analysisStore],
+  );
 
   return (
     <div
@@ -139,7 +152,8 @@ export default function ComparisonLayout({
           onHeaderHeight={onHeaderHeight}
           minHeaderHeight={minHeaderHeight}
           fillAvailableHeight={isWide}
-          sharedAnalysisControls={isWide}
+          sharedAnalysisControls
+          onAnalysisFeed={publishFeeds?.a}
         />
       </div>
       <div
@@ -168,7 +182,8 @@ export default function ComparisonLayout({
           onHeaderHeight={onHeaderHeight}
           minHeaderHeight={minHeaderHeight}
           fillAvailableHeight={isWide}
-          sharedAnalysisControls={isWide}
+          sharedAnalysisControls
+          onAnalysisFeed={publishFeeds?.b}
         />
       </div>
     </div>

@@ -18,7 +18,7 @@ import {
   type AnalysisResult,
 } from "./analysisWorkerClient.js";
 
-interface AnalysisJobSource {
+export interface AnalysisJobSource {
   client: AnalysisClient;
   lensSelection: object;
   state: AnalysisJobState;
@@ -43,14 +43,18 @@ export function useTabAnalysisRequest(context?: AnalysisComputationContext) {
  * @param method - zero-argument analysis accessor
  * @param context - synchronous fallback; omit to disable a movement-only section
  * @param comaDetailFieldFraction - optional user-selected detailed fan field
+ * @param explicitSource - one lens's job source, for a component that reads several lenses; null runs `context`
+ *   synchronously, and omitting it reads the source from `AnalysisJobContext`
  * @returns data for this lens (undefined before its first reply), and whether this state is pending
  */
 export function useAnalysisJob<M extends AnalysisMethod>(
   method: M,
   context: AnalysisComputationContext | AnalysisRequest | undefined,
   comaDetailFieldFraction?: number,
+  explicitSource?: AnalysisJobSource | null,
 ): { data: AnalysisResult<M> | undefined; pending: boolean } {
-  const source = useContext(AnalysisJobContext);
+  const contextSource = useContext(AnalysisJobContext);
+  const source = explicitSource === undefined ? contextSource : explicitSource;
   const client = context ? source?.client : undefined;
   const lensSelection = source?.lensSelection;
   const job = useMemo(() => {

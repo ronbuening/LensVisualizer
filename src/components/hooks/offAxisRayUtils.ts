@@ -1,7 +1,13 @@
-import { computeOffAxisFieldGeometry, isOffAxisVectorFieldGeometry } from "../../optics/analysis.js";
+import {
+  computeOffAxisFieldGeometry,
+  isOffAxisVectorFieldGeometry,
+  modeledFiniteHalfField,
+  solveModeledFiniteChiefRay,
+} from "../../optics/analysis.js";
 import {
   eflAtZoomClamped as eflAtZoom,
   halfFieldAtZoom,
+  isFiniteOnlyFocus,
   landImageSurfaceMeridional,
   prepareRuntimeState,
   stateWithZ,
@@ -19,6 +25,7 @@ import { ENABLE_EDGE_PROJECTION } from "../../utils/featureFlags.js";
 import { fanLaunchSemiDiameter, type FanLaunchInput } from "./raySegmentUtils.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { OffAxisMode } from "../../types/state.js";
+import type { PreparedGeometry } from "../../optics/types.js";
 
 export type OffAxisTraceGeometry =
   | {
@@ -55,6 +62,12 @@ function chiefEndHeight(L: RuntimeLens, IMG_MM: number, lastZ: number, y: number
 function idealOffAxisImageHeight(L: RuntimeLens, zoomT: number, fieldAngleDeg: number): number {
   const thetaRad = (fieldAngleDeg * Math.PI) / 180;
   return -projectionImageHeightForLensAngle(L, eflAtZoom(zoomT, L), thetaRad, zoomT);
+}
+
+/** The diagram and legend use the same fraction of the finite chief-ray field. */
+export function finiteDiagramFieldAngle(L: RuntimeLens, state: PreparedGeometry): number | null {
+  const halfField = modeledFiniteHalfField(state);
+  return halfField === null ? null : halfField * L.offAxisFieldFrac;
 }
 
 /**
@@ -114,6 +127,26 @@ export function computeOffAxisTraceGeometry({
   sy: (y: number) => number;
   showOffAxis: OffAxisMode;
 }): OffAxisTraceGeometry | null {
+  if (isFiniteOnlyFocus(L)) {
+    const prepared = prepareRuntimeState(L, focusT, zoomT, aberrationT);
+    const fieldAngleDeg = finiteDiagramFieldAngle(L, prepared);
+    if (fieldAngleDeg === null) return null;
+    const chief = solveModeledFiniteChiefRay(stateWithZ(prepared, zPos), fieldAngleDeg);
+    if (!chief) return null;
+    // Both hooks offset this first-vertex launch by h and h*focusK, which keeps the chief's source point fixed.
+    const uField = chief.direction[1] / chief.direction[2];
+    const yChief = chief.origin[1] + (zPos[0] - chief.origin[2]) * uField;
+    const useEdge = ENABLE_EDGE_PROJECTION && showOffAxis === "edge";
+    let edgeEnd: number[] = [];
+    if (useEdge) {
+      const traced = traceRay(yChief, uField, zPos, focusT, zoomT, undefined, false, L, aberrationT);
+      const height = chiefEndHeight(L, IMG_MM, zPos[L.N - 1], traced.y, traced.u);
+      if (!Number.isFinite(height)) return null;
+      const [edgeZ, edgeY] = imageEdgeEnd(L, IMG_MM, height);
+      edgeEnd = [sx(edgeZ), sy(edgeY)];
+    }
+    return { kind: "slope", fieldAngleDeg, uField, yChief, edgeEnd, useEdge };
+  }
   const halfDeg = halfFieldAtZoom(zoomT, L);
   const tracingDeg = tracingHalfFieldAtZoom(zoomT, L);
   const useEdge = ENABLE_EDGE_PROJECTION && showOffAxis === "edge";

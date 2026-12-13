@@ -90,8 +90,11 @@ viewport. How it is launched depends on `AnalysisControlsMode` (`lensDiagram/pan
   drawer has no tab strip and slides up over the stage, so the dock stays visible as the tab switcher; clicking the lit
   button closes it. Each button's hover/keyboard-focus tooltip is the tab's `description` (`PortalTooltip`). The dock
   unmounts in zoom/pan mode.
-- `shared` (desktop comparison): each pane's drawer is tabless and has no launcher; `SharedAnalysisDock` under both panes
-  drives the shared drawer and zoom state.
+- `shared` (desktop comparison): a pane has no launcher and no drawer. `SharedAnalysisDock` under both panes opens the
+  comparison analysis workspace, which replaces the diagrams and uses the dock's one-row `strip` variant as its tab
+  switcher (`comparison.md`, Analysis Workspace).
+- `sheet` (mobile comparison): a pane keeps its ZOOM button and has no pill and no drawer. One launcher under both
+  diagrams opens the comparison analysis sheet (`comparison.md`, Analysis Workspace).
 
 Tab content unmounts when the drawer is closed, preventing hidden analysis work during slider drag.
 
@@ -108,7 +111,11 @@ thin container over the section components and data hooks in `src/components/dis
 every tab except MTF reads its results through `useAnalysisJob`, which runs the accessor in the panel's analysis worker
 and falls back to the main thread when no worker is available.
 
-`MtfTab` defaults to the diffraction-corrected method (`diffraction`), a photopic spectrum (with a note when glass dispersion is
+`MtfTab` renders one lens's `useMtfTabModel` through the section components in `mtf/MtfSections.tsx`; the comparison
+workspace renders two models through the same sections. `MtfChart` and the two-lens `MtfComparisonChart` build their
+curves with `mtf/mtfChartSeries.ts` and share marks from `mtf/MtfChartMarks.tsx`; `charts/useChartCrosshair.ts` holds
+the pointer and arrow-key crosshair for charts read at discrete samples. `charts/ComparisonLineChart.tsx` is the
+generic two-lens line chart the other tabs' overlays use. `MtfTab` defaults to the diffraction-corrected method (`diffraction`), a photopic spectrum (with a note when glass dispersion is
 estimated from nd/νd, or the reference line and the reason when a glass blocks spectral sampling), best axial focus
 (with an explanatory note when the lens data's plane contradicts its own paraxial focus; "Design plane (auto)" and
 "Design plane (always)" remain) and the image-height view at 10 % field steps showing 10 and 30 lp/mm. The header

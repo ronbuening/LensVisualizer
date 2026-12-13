@@ -6,7 +6,7 @@ import PetzvalOverlayContent from "../../diagram/PetzvalOverlayContent.js";
 import AnalysisDrawer from "../AnalysisDrawer.js";
 import AnalysisDock from "./AnalysisDock.js";
 import PanelOverlay from "../PanelOverlay.js";
-import { ANALYSIS_TABS } from "./analysisTabs.js";
+import { analysisTabsForLens } from "./analysisTabs.js";
 import { summarizeDispersionQuality } from "../../../optics/chromatic.js";
 import { lensChromaticReference } from "../../../optics/chromatic.js";
 import { elementHasAsphericSurface } from "../../display/asphericElementUtils.js";
@@ -70,6 +70,7 @@ interface ViewportControlsProps extends Pick<
   | "onZoomReset"
 > {
   showPillControls: boolean;
+  showZoomButton: boolean;
   selectedAsphericElementId: number | null;
 }
 
@@ -168,6 +169,8 @@ export default function DiagramViewport({
   const drawerId = useId();
   const closeDrawer = useCallback(() => onAnalysisDrawerToggle(false), [onAnalysisDrawerToggle]);
   const showPillControls = analysisControls === "pill";
+  /* Comparison analysis is shared between the panes, so a pane mounts no launcher or drawer of its own. */
+  const sharedAnalysis = analysisControls === "shared" || analysisControls === "sheet";
   const selectedAsphericElementId = useMemo(() => {
     if (isWide || sel == null || !onOpenAsphericCompare) return null;
     return elementHasAsphericSurface(L, sel) ? sel : null;
@@ -316,6 +319,7 @@ export default function DiagramViewport({
       ) : null,
     [zoomPanActive, showGroupMovement, onGroupMovementClose, t, groupMovementContent],
   );
+  const analysisTabs = analysisTabsForLens(L);
   const stageContent = (
     <>
       {minDiagramHeight ? <div style={{ position: "absolute", inset: 0 }}>{diagram}</div> : diagram}
@@ -342,6 +346,7 @@ export default function DiagramViewport({
       <ViewportControls
         t={t}
         showPillControls={showPillControls}
+        showZoomButton={showPillControls || analysisControls === "sheet"}
         zoomPanActive={zoomPanActive}
         analysisDrawerOpen={analysisDrawerOpen}
         selectedAsphericElementId={selectedAsphericElementId}
@@ -352,19 +357,21 @@ export default function DiagramViewport({
         onZoomReset={onZoomReset}
       />
 
-      {/* Analysis drawer — hidden in zoom/pan mode */}
-      <AnalysisDrawer
-        open={!zoomPanActive && analysisDrawerOpen}
-        onClose={closeDrawer}
-        activeTab={analysisDrawerTab}
-        onTabChange={onAnalysisTabChange}
-        tabs={ANALYSIS_TABS}
-        t={t}
-        showTabs={showPillControls}
-        id={drawerId}
-      >
-        {!zoomPanActive && analysisDrawerOpen ? analysisContent : null}
-      </AnalysisDrawer>
+      {/* Analysis drawer — hidden in zoom/pan mode. Desktop comparison shows the shared workspace instead. */}
+      {!sharedAnalysis ? (
+        <AnalysisDrawer
+          open={!zoomPanActive && analysisDrawerOpen}
+          onClose={closeDrawer}
+          activeTab={analysisDrawerTab}
+          onTabChange={onAnalysisTabChange}
+          tabs={analysisTabs}
+          t={t}
+          showTabs={showPillControls}
+          id={drawerId}
+        >
+          {!zoomPanActive && analysisDrawerOpen ? analysisContent : null}
+        </AnalysisDrawer>
+      ) : null}
     </>
   );
 
@@ -382,7 +389,7 @@ export default function DiagramViewport({
       <div style={stageStyle}>{stageContent}</div>
       {!zoomPanActive ? (
         <AnalysisDock
-          tabs={ANALYSIS_TABS}
+          tabs={analysisTabs}
           activeTab={analysisDrawerTab}
           drawerOpen={analysisDrawerOpen}
           onAnalysisTabChange={onAnalysisTabChange}
@@ -400,6 +407,7 @@ export default function DiagramViewport({
 const ViewportControls = memo(function ViewportControls({
   t,
   showPillControls,
+  showZoomButton,
   zoomPanActive,
   analysisDrawerOpen,
   selectedAsphericElementId,
@@ -470,7 +478,7 @@ const ViewportControls = memo(function ViewportControls({
       ) : null}
 
       {/* Zoom/pan toggle button (mobile) — bottom-right, hidden when zoom mode active */}
-      {showPillControls && !zoomPanActive ? (
+      {showZoomButton && !zoomPanActive ? (
         <button
           aria-label="Enter zoom and pan mode"
           onClick={() => onZoomPanToggle(true)}

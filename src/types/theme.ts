@@ -96,6 +96,8 @@ export interface ThemeColorTokens extends ThemeInternalTokens {
    * Validated for color-vision separation and 3:1 contrast against `panelBg`; see agent_docs/theme_tokens.md.
    */
   chartSeries: [string, string, string, string, string];
+  /** Lens A and lens B wherever a comparison marks or draws the two lenses. */
+  compareSeries: [string, string];
   asphStroke: string;
   asphLabel: string;
   asphStrokeWidth: number;

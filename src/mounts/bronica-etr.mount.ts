@@ -385,8 +385,8 @@ const BRONICA_ETR_MOUNT = {
       sourceType: "secondary",
       citation: "“Flange focal distance,” Wikipedia. Accessed 2026-06-06.",
       liveUrl: "https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveUrl: "http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveDate: "2026-05-26",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397",
+      archiveDate: "2026-12-03",
       appliesTo: "69.0 mm Zenza Bronica ETR register",
       confidence: "medium",
     },
@@ -432,7 +432,7 @@ const BRONICA_ETR_MOUNT = {
       archiveUrl: "https://www.cameramanuals.org/bronica/bronica_etrsi_repair_manual.pdf",
       archiveDate: "2026-11-21",
       appliesTo:
-        "P-29: mechanical body back 69.0 ± 0.03 mm, lens mount held by nine M2.0 x 4.0 screws, ETRS and ETRSi mount rings told apart by two 2.3 mm or 2.0 mm holes. P-16 and P-18: body lens connector drawn with two groups of three pins. The mount sketches carry no angles",
+        "P-29: mechanical body back 69.0 ± 0.03 mm, set with a dedicated gauge whose ø80 mm, 10.00 mm plate is laid on the mount (79.00 mm overall), mount-face parallelism 0.06 mm over 80 mm; lens mount held by nine M2.0 x 4.0 screws; ETRS and ETRSi mount rings told apart by two 2.3 mm or 2.0 mm holes, shown on two undimensioned outline sketches of the rings. P-27: the operating (shutter drive) ring runs on 48 steel balls of 1.6 mm. P-16 and P-18: body lens connector drawn with two groups of three pins. The mount sketches carry no angles",
       confidence: "high",
     },
     {
@@ -479,7 +479,7 @@ const BRONICA_ETR_MOUNT = {
       affectedFields: ["cameraSideFeatures", "lensSideFeatures", "mechanicalCouplings", "axialStack"],
       candidateValues: [],
       resolution:
-        "Needs a factory lens-mount drawing or a measured body and lens. Checked: US4063264A, its Japanese counterpart JPS5221036A, connector utility model JPS5850335Y2, the ETRSi repair manual, the ETR and ETRSi owner manuals, and the Modern Photography 1980 reprint.",
+        "Needs a factory lens-mount drawing or a measured body and lens. Checked: US4063264A, its Japanese counterpart JPS5221036A, connector utility model JPS5850335Y2, the ETRSi repair manual, the ETR and ETRSi owner manuals, and the Modern Photography 1980 reprint. Pass 2 (2026-12-03): US4063264A has no US or foreign family member with other figures (JPS5221036A was granted as JPS6039212B2, same figures); Google Patents searches under Zenza Bronica / ゼンザブロニカ / ZENZABURONIKA with bayonet, mount, connector and shutter-charge terms found no other Bronica mount filing; the ETRSi repair manual was re-read page by page (P-27 operating ring, P-29 mount ring sketches) and shows no claw outline; the Petersen's PHOTOgraphic ETRSi report (Mar. 1989) and Tamron's Japanese ETR, ETRS and ETRSi specification pages give only “four-claw bayonet”; Wikimedia Commons has no open-mount ETR-series photograph. No ETR or ETRS repair manual is freely online (only paid listings of unknown content).",
     },
     {
       issue:
@@ -491,7 +491,8 @@ const BRONICA_ETR_MOUNT = {
         "coreDimensions.cameraMountOuterDiameterMm",
       ],
       candidateValues: [84],
-      resolution: "Measure a body and lens, or find a dimensioned mount drawing.",
+      resolution:
+        "Measure a body and lens, or find a dimensioned mount drawing. Pass 2: the repair manual's body-back gauge lays a ø80 mm plate on the mount (P-29, Figure 69), which bounds the lens-seating face to lie at least partly inside ø80 mm but states no mount diameter.",
     },
     {
       issue:
@@ -513,7 +514,7 @@ const BRONICA_ETR_MOUNT = {
       affectedFields: ["screwsGasketsBaffles", "mvp.profileModel"],
       candidateValues: [2.0, 2.3],
       resolution:
-        "An ETRS repair manual or parts list would show whether this difference needs separate ETRS and ETRSi profiles.",
+        "An ETRS repair manual or parts list would show whether this difference needs separate ETRS and ETRSi profiles. Pass 2: the two P-29 outline sketches draw 12 holes on the ETRSi ring and 14 on the ETRS ring (two more near the bottom), counting the two marked holes, so the nine screw positions cannot be picked out from them. The marked holes sit at about 119° and 232° from the top of the sketches (about 4 and 7½ o'clock; the manual does not say whether the sketches are drawn from the front); FIG. 2 of US4063264A puts the lock pin at about 121°, but the manual does not say what the holes are. The hole and ring difference is body-internal and no source shows a lens-facing difference, so the base-only profile stands.",
     },
   ],
 } satisfies MountSpecInput;

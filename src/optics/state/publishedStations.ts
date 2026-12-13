@@ -11,7 +11,7 @@
  */
 import type { CanonicalLens } from "../prescription/canonical.js";
 import type { FiniteConjugate, PublishedStations, RuntimeLens } from "../../types/optics.js";
-import { focusDistanceAt } from "./focusDistance.js";
+import { focusDistanceAt, isFiniteOnlyFocus, isFixedFocus } from "./focusDistance.js";
 import { getGroupMovementAvailability } from "../analysis/summary/groupMovement.js";
 import { DEFAULT_FOCUS_POSITIONS, zoomIndexToT } from "./stationTables.js";
 import { prepareState } from "./preparedGeometry.js";
@@ -28,6 +28,7 @@ export interface PublishedStationSource {
   finiteConjugates?: readonly FiniteConjugate[];
   zoomPositions?: readonly number[] | null;
   focusPositions?: readonly number[];
+  focusRange?: RuntimeLens["focusRange"];
 }
 
 /** One published station in both index and slider coordinates. */
@@ -36,9 +37,9 @@ export interface PublishedStationCoordinate {
   zoomIndex: number;
   /** Canonical zoom slider value [0 = first station, 1 = last]. */
   zoomT: number;
-  /** Index into `focusPositions`; 0 is infinity. */
+  /** Index into `focusPositions`; 0 is the far or fixed state. */
   focusIndex: number;
-  /** Canonical focus slider value [0 = infinity, 1 = close focus]. */
+  /** Canonical focus slider value [0 = far end, 1 = close end]. */
   focusT: number;
 }
 
@@ -46,9 +47,9 @@ export interface PublishedStationCoordinate {
 export interface PublishedStationGrid {
   /** Authored zoom stations; 1 for a prime. */
   zoomCount: number;
-  /** Published zoom stations in ascending order; never empty. */
+  /** Published zoom stations in ascending order. */
   zoom: { index: number; zoomT: number }[];
-  /** Published focus keyframes per authored zoom station; empty where the zoom station is not published. */
+  /** Published focus keyframes per authored zoom station; empty where no focus row is certified. */
   focusByZoomIndex: { index: number; focusT: number }[][];
 }
 
@@ -65,7 +66,7 @@ export interface PublishedZoomStation {
 }
 
 export interface PublishedFocusStation {
-  /** Index into `focusPositions`; 0 is infinity. */
+  /** Index into `focusPositions`; 0 is the far or fixed state. */
   index: number;
   focusT: number;
   isInfinity: boolean;
@@ -84,6 +85,7 @@ export interface PublishedFocusStation {
 export type PublishedStationLimitKind =
   | "single-prescription"
   | "no-focus-travel"
+  | "no-published-focus"
   | "focus-infinity-only"
   | "single-zoom-station";
 
@@ -114,8 +116,8 @@ function isIndexInRange(value: unknown, min: number, max: number): value is numb
 /**
  * Resolve the published stations of a lens from its data, without building it.
  *
- * Defaults: every authored zoom station is published and only infinity focus is. `publishedStations` narrows the zoom
- * list and adds focus keyframes; each `finiteConjugates` entry adds its own station.
+ * Defaults: every authored zoom station is published, with infinity implied on lenses that reach it.
+ * A finite-only lens needs explicit provenance for every focus row, including row 0.
  *
  * @param data - lens data (or the subset of fields that decide provenance)
  * @returns published zoom stations and, per authored zoom station, its published focus keyframes
@@ -125,11 +127,11 @@ export function publishedStationGrid(data: PublishedStationSource | CanonicalLen
     const stations = data.zoom?.stations;
     const zoomCount = stations?.length ?? 1;
     const indices = stations ? stations.flatMap((station, i) => (station.published ? [i] : [])) : [0];
-    const focus = Array.from(
-      { length: zoomCount },
-      (_, i) =>
-        new Set(indices.includes(i) ? [0, ...(stations?.[i].publishedFocus ?? data.focus.published ?? [])] : []),
-    );
+    const impliedFocus = data.focus.range === undefined ? [0] : [];
+    const focus = Array.from({ length: zoomCount }, (_, i) => {
+      if (!indices.includes(i)) return new Set<number>();
+      return new Set([...impliedFocus, ...(stations?.[i].publishedFocus ?? data.focus.published ?? [])]);
+    });
     for (const conjugate of data.focus.conjugates ?? []) {
       if (indices.includes(conjugate.zoomStation)) focus[conjugate.zoomStation].add(conjugate.keyframe);
     }
@@ -145,18 +147,21 @@ export function publishedStationGrid(data: PublishedStationSource | CanonicalLen
   const focusPositions =
     data.focusPositions && data.focusPositions.length >= 2 ? data.focusPositions : DEFAULT_FOCUS_POSITIONS;
   const declared = data.publishedStations;
+  const finiteOnly = isFiniteOnlyFocus(data);
 
   const declaredZoom = declared?.zoom?.filter((index) => isIndexInRange(index, 0, zoomCount - 1));
   const zoomIndices =
-    declaredZoom && declaredZoom.length > 0
+    declaredZoom && (finiteOnly || declaredZoom.length > 0)
       ? [...new Set(declaredZoom)].sort((a, b) => a - b)
       : Array.from({ length: zoomCount }, (_, index) => index);
 
   const focusSets: Set<number>[] = Array.from({ length: zoomCount }, () => new Set<number>());
-  for (const zoomIndex of zoomIndices) focusSets[zoomIndex].add(0);
+  if (!finiteOnly) for (const zoomIndex of zoomIndices) focusSets[zoomIndex].add(0);
+  const firstFocusIndex = finiteOnly ? 0 : 1;
+  const lastFocusIndex = isFixedFocus(data) ? 0 : focusPositions.length - 1;
 
   const addFocus = (zoomIndex: number, focusIndex: unknown) => {
-    if (focusSets[zoomIndex].size > 0 && isIndexInRange(focusIndex, 1, focusPositions.length - 1)) {
+    if (zoomIndices.includes(zoomIndex) && isIndexInRange(focusIndex, firstFocusIndex, lastFocusIndex)) {
       focusSets[zoomIndex].add(focusIndex);
     }
   };
@@ -190,25 +195,29 @@ export function publishedStationGrid(data: PublishedStationSource | CanonicalLen
 /**
  * Snap slider coordinates to the nearest published station.
  *
- * The zoom station is chosen first, then the focus keyframe published at that zoom station. Ties go to the lower
- * zoom index and toward infinity, so the result is deterministic and snapping a station returns the same station.
+ * The zoom station is chosen first, among stations with a published focus row. Ties go to the lower zoom and focus
+ * indices, so snapping a station returns the same station.
  *
  * @param grid - published stations from `publishedStationGrid`
  * @param zoomT - zoom slider value [0, 1]; non-finite values read as 0
- * @param focusT - focus slider value [0 = infinity, 1 = close focus]; non-finite values read as 0
- * @returns the station in index and canonical slider coordinates
+ * @param focusT - focus slider value [0 = far end, 1 = close end]; non-finite values read as 0
+ * @returns the station in index and canonical slider coordinates, or null when no focus row is published
  */
 export function nearestStationInGrid(
   grid: PublishedStationGrid,
   zoomT: number,
   focusT: number,
-): PublishedStationCoordinate {
+): PublishedStationCoordinate | null {
   const targetZoomT = Number.isFinite(zoomT) ? zoomT : 0;
   const targetFocusT = Number.isFinite(focusT) ? focusT : 0;
-  let zoomStation = grid.zoom[0];
+  let zoomStation: PublishedStationGrid["zoom"][number] | undefined;
   for (const candidate of grid.zoom) {
-    if (Math.abs(candidate.zoomT - targetZoomT) < Math.abs(zoomStation.zoomT - targetZoomT)) zoomStation = candidate;
+    if (grid.focusByZoomIndex[candidate.index].length === 0) continue;
+    if (!zoomStation || Math.abs(candidate.zoomT - targetZoomT) < Math.abs(zoomStation.zoomT - targetZoomT)) {
+      zoomStation = candidate;
+    }
   }
+  if (!zoomStation) return null;
   const focusStations = grid.focusByZoomIndex[zoomStation.index];
   let focusStation = focusStations[0];
   for (const candidate of focusStations) {
@@ -243,7 +252,7 @@ export function publishedZoomStations(L: RuntimeLens): PublishedZoomStation[] {
 }
 
 /**
- * List the published focus stations at one zoom station, infinity first.
+ * List the published focus stations at one zoom station in focus order.
  *
  * @param L - runtime lens object
  * @param zoomStationIndex - index into `zoomPositions`; 0 for a prime
@@ -264,11 +273,12 @@ export function publishedFocusStations(L: RuntimeLens, zoomStationIndex = 0): Pu
           source: source.source,
         }
       : null;
+    const isInfinity = !isFiniteOnlyFocus(L) && index === 0;
     return {
       index,
       focusT,
-      isInfinity: index === 0,
-      distanceM: index === 0 ? null : focusDistanceAt(focusT, L, zoomT),
+      isInfinity,
+      distanceM: isInfinity ? null : focusDistanceAt(focusT, L, zoomT),
       conjugate,
       certifiedDistanceM: conjugate ? certifiedObjectToImageM(L, conjugate) : null,
     };
@@ -290,11 +300,14 @@ function certifiedObjectToImageM(L: RuntimeLens, conjugate: FiniteConjugate): nu
  *
  * @param L - runtime lens object
  * @param zoomT - zoom slider value [0, 1]
- * @param focusT - focus slider value [0 = infinity, 1 = close focus]
+ * @param focusT - focus slider value [0 = far end, 1 = close end]
  * @returns the station in index and canonical slider coordinates; (0, infinity) for a single-prescription prime
+ * @throws RangeError when no focus position is published
  */
 export function nearestPublishedStation(L: RuntimeLens, zoomT: number, focusT: number): PublishedStationCoordinate {
-  return nearestStationInGrid(publishedStationGrid(L.source), zoomT, focusT);
+  const station = nearestStationInGrid(publishedStationGrid(L.source), zoomT, focusT);
+  if (!station) throw new RangeError("No focus position is certified as source-tabulated");
+  return station;
 }
 
 /**
@@ -308,8 +321,9 @@ export function nearestPublishedStation(L: RuntimeLens, zoomT: number, focusT: n
  */
 export function isOnPublishedStation(L: RuntimeLens, zoomT: number, focusT: number, aberrationT = 0): boolean {
   if (Math.abs(aberrationT) > STATION_COORDINATE_TOLERANCE) return false;
-  const station = nearestPublishedStation(L, zoomT, focusT);
+  const station = nearestStationInGrid(publishedStationGrid(L.source), zoomT, focusT);
   return (
+    station !== null &&
     Math.abs(station.zoomT - zoomT) < STATION_COORDINATE_TOLERANCE &&
     Math.abs(station.focusT - focusT) < STATION_COORDINATE_TOLERANCE
   );
@@ -325,19 +339,23 @@ export function publishedStationAvailability(L: RuntimeLens): PublishedStationAv
   const grid = publishedStationGrid(L.source);
   const focusCounts = grid.zoom.map(({ index }) => grid.focusByZoomIndex[index].length);
   const stationCount = focusCounts.reduce((total, count) => total + count, 0);
-  const maxFocusStationCount = Math.max(...focusCounts);
+  const maxFocusStationCount = Math.max(0, ...focusCounts);
 
   const limits: PublishedStationLimit[] = [];
   if (stationCount === 1) {
     limits.push({ kind: "single-prescription", text: "Single patent prescription — no other tabulated positions" });
   }
-  if (maxFocusStationCount === 1) {
+  if (maxFocusStationCount === 0) {
+    limits.push({ kind: "no-published-focus", text: "No focus position is certified as source-tabulated" });
+  } else if (maxFocusStationCount === 1 && !isFiniteOnlyFocus(L)) {
     limits.push(
       getGroupMovementAvailability(L).focus
         ? /* Absence of a flag cannot tell a reconstructed close-focus row from one not yet reviewed. */
           { kind: "focus-infinity-only", text: "No close-focus position is certified as source-tabulated" }
         : { kind: "no-focus-travel", text: "Focus travel is not modeled" },
     );
+  } else if (isFixedFocus(L)) {
+    limits.push({ kind: "no-focus-travel", text: "Focus is fixed" });
   }
   if (L.isZoom && grid.zoom.length === 1) {
     limits.push({ kind: "single-zoom-station", text: "The source tabulates one zoom position" });

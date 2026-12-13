@@ -192,7 +192,7 @@ export default AnalysisDrawer;
  * @param tab - rectangle of the tab to reveal
  * @returns scrollLeft change, 0 when the tab already sits inside the margins
  */
-function tabScrollDelta(strip: DOMRect, tab: DOMRect): number {
+export function tabScrollDelta(strip: DOMRect, tab: DOMRect): number {
   if (tab.left < strip.left + TAB_SCROLL_MARGIN) return tab.left - strip.left - TAB_SCROLL_MARGIN;
   if (tab.right > strip.right - TAB_SCROLL_MARGIN) return tab.right - strip.right + TAB_SCROLL_MARGIN;
   return 0;

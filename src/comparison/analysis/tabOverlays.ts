@@ -1,0 +1,380 @@
+/**
+ * Tab overlays — what each analysis tab draws when both lenses share one chart, and the headline numbers it lists.
+ *
+ * Each reader turns one lens's analysis result into chart series and scorecard values. Field positions are given as
+ * a share of each lens's own field, so centre, mid-field and edge line up between lenses of different coverage.
+ * Nothing is computed here beyond picking values out of the results.
+ */
+import type { AnalysisResult } from "../../components/hooks/analysisWorkerClient.js";
+import type {
+  ComparisonLineAxes,
+  ComparisonLineSeries,
+} from "../../components/display/analysis/charts/ComparisonLineChart.js";
+import type { ChartPoint } from "../../components/display/analysis/charts/chartMath.js";
+import type { ScorecardFormat, ScorecardMetric } from "./scorecard.js";
+
+export interface TabOverlayMetric {
+  id: string;
+  label: string;
+  format: ScorecardFormat;
+  digits?: number;
+}
+
+/** One lens's contribution: its curves per chart and its values per metric, or why it has none. */
+export type TabOverlayReading =
+  | { series: Record<string, ComparisonLineSeries[]>; metrics: Record<string, ScorecardMetric> }
+  | { unavailable: string };
+
+export interface TabOverlaySpec {
+  charts: ReadonlyArray<ComparisonLineAxes & { id: string }>;
+  metrics: readonly TabOverlayMetric[];
+}
+
+const FIELD_SHARE = "Field (% of each lens's half field)";
+const FIELD_CAPTION = "Each lens is placed by its share of its own field, so the edges line up.";
+const percentTick = (value: number) => `${value.toFixed(0)}%`;
+const signed = (digits: number, unit: string) => (value: number) =>
+  `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value).toFixed(digits)}${unit}`;
+const plain = (digits: number, unit: string) => (value: number) => `${value.toFixed(digits)}${unit}`;
+const value = (number: number | null | undefined, reason?: string): ScorecardMetric => ({
+  value: typeof number === "number" && Number.isFinite(number) ? number : null,
+  reason,
+});
+
+export const DISTORTION_OVERLAY: TabOverlaySpec = {
+  charts: [
+    {
+      id: "distortion",
+      title: "Distortion",
+      xLabel: "Image height (% of edge)",
+      yLabel: "Distortion (%)",
+      xFormat: percentTick,
+      yFormat: signed(2, "%"),
+      yRange: "symmetric",
+      yExtent: 0.5,
+      caption: "Positive is pincushion, negative is barrel. A fisheye is measured against its own projection.",
+    },
+  ],
+  metrics: [
+    { id: "edge", label: "Edge distortion", format: "percent", digits: 2 },
+    { id: "angle", label: "Edge field angle", format: "deg" },
+    { id: "height", label: "Edge image height", format: "mm" },
+  ],
+};
+
+/**
+ * @param curve - one lens's distortion curve
+ * @returns its distortion against image height, and its edge values
+ */
+export function readDistortionOverlay(curve: AnalysisResult<"computeDistortionCurve">): TabOverlayReading {
+  const edge = curve.samples.at(-1);
+  if (!edge || curve.samples.length < 2) return { unavailable: "No distortion curve for this lens state." };
+  const reached = curve.corner.status === "reached" || curve.corner.reason === "field-limit";
+  return {
+    series: {
+      distortion: [
+        {
+          key: "distortion",
+          label: "Distortion",
+          points: curve.samples.map((sample) => ({
+            x: sample.normalizedImageHeight * 100,
+            y: sample.distortionPercent,
+          })),
+        },
+      ],
+    },
+    metrics: {
+      edge: reached ? value(edge.distortionPercent) : value(null, "No chief ray reaches the corner."),
+      angle: value(edge.fieldAngleDeg),
+      height: value(Math.abs(edge.imageHeight)),
+    },
+  };
+}
+
+export const VIGNETTING_OVERLAY: TabOverlaySpec = {
+  charts: [
+    {
+      id: "illumination",
+      title: "Vignetting and relative illumination",
+      xLabel: FIELD_SHARE,
+      yLabel: "Illumination",
+      xFormat: percentTick,
+      yFormat: plain(2, ""),
+      yRange: "from-zero",
+      yExtent: 1,
+      caption: FIELD_CAPTION,
+    },
+  ],
+  metrics: [
+    { id: "unvignetted", label: "Edge unvignetted", format: "share" },
+    { id: "relative", label: "Edge relative illumination", format: "share" },
+    { id: "angle", label: "Edge field angle", format: "deg" },
+  ],
+};
+
+/**
+ * @param curve - one lens's vignetting curve
+ * @returns its unvignetted share and relative illumination against field, and its edge values
+ */
+export function readVignettingOverlay(curve: AnalysisResult<"computeVignettingCurve">): TabOverlayReading {
+  const edge = curve.samples.at(-1);
+  if (!curve.available || !edge || curve.samples.length < 2) {
+    return { unavailable: "Vignetting is not computed for this lens state." };
+  }
+  const points = (read: (sample: (typeof curve.samples)[number]) => number | null): ChartPoint[] =>
+    curve.samples.map((sample) => {
+      const y = read(sample);
+      return y === null ? null : { x: sample.fieldFraction * 100, y };
+    });
+  const share = (fraction: number | null) => value(fraction === null ? null : fraction * 100);
+  return {
+    series: {
+      illumination: [
+        { key: "unvignetted", label: "Unvignetted", points: points((sample) => sample.unvignettedFraction) },
+        { key: "relative", label: "Relative illumination", points: points((sample) => sample.relativeIllumination) },
+      ],
+    },
+    metrics: {
+      unvignetted: share(edge.unvignettedFraction),
+      relative: share(edge.relativeIllumination),
+      angle: value(edge.fieldAngleDeg),
+    },
+  };
+}
+
+export const PUPIL_OVERLAY: TabOverlaySpec = {
+  charts: [
+    {
+      id: "shift",
+      title: "Pupil shift",
+      xLabel: FIELD_SHARE,
+      yLabel: "Shift (mm)",
+      xFormat: percentTick,
+      yFormat: signed(3, " mm"),
+      yRange: "symmetric",
+      yExtent: 0.01,
+      caption: FIELD_CAPTION,
+    },
+  ],
+  metrics: [
+    { id: "entrance", label: "Max entrance-pupil shift", format: "mm", digits: 3 },
+    { id: "exit", label: "Max exit-pupil shift", format: "mm", digits: 3 },
+    { id: "position", label: "Entrance pupil from the stop", format: "mm" },
+  ],
+};
+
+/**
+ * @param profiles - one lens's entrance- and exit-pupil profiles
+ * @returns both pupils' shift against field, and the largest shifts
+ */
+export function readPupilOverlay(profiles: AnalysisResult<"computeBothPupilAberrationProfiles">): TabOverlayReading {
+  if (profiles.ep.samples.length < 2) return { unavailable: "Pupil shift needs a collimated object beam." };
+  const telecentric = !Number.isFinite(profiles.xp.paraxialXpZRelLastSurf);
+  return {
+    series: {
+      shift: [
+        {
+          key: "entrance",
+          label: "Entrance pupil",
+          points: profiles.ep.samples.map((sample) => ({ x: sample.fieldFrac * 100, y: sample.epShiftMm })),
+        },
+        ...(telecentric
+          ? []
+          : [
+              {
+                key: "exit",
+                label: "Exit pupil",
+                points: profiles.xp.samples.map((sample) => ({ x: sample.fieldFrac * 100, y: sample.xpShiftMm })),
+              },
+            ]),
+      ],
+    },
+    metrics: {
+      entrance: value(profiles.maxAbsEpShiftMm),
+      exit: telecentric ? value(null, "The exit pupil is at infinity (telecentric).") : value(profiles.maxAbsXpShiftMm),
+      position: value(profiles.ep.paraxialEpZRelStop),
+    },
+  };
+}
+
+export const BREATHING_OVERLAY: TabOverlaySpec = {
+  charts: [
+    {
+      id: "breathing",
+      title: "Focus breathing",
+      xLabel: "Focus travel (% of each lens's range, far to near)",
+      yLabel: "Focal length change (%)",
+      xFormat: percentTick,
+      yFormat: signed(2, "%"),
+      yRange: "symmetric",
+      yExtent: 0.5,
+      caption: "Each lens runs over its own focus range, so the same position is not the same distance.",
+    },
+  ],
+  metrics: [
+    { id: "near", label: "Breathing at closest focus", format: "percent", digits: 2 },
+    { id: "farFocal", label: "Focal length, far end", format: "mm" },
+    { id: "nearFocal", label: "Focal length, closest focus", format: "mm" },
+  ],
+};
+
+/**
+ * @param samples - one lens's breathing series; empty for a fixed-focus lens
+ * @returns its focal-length change across the focus range
+ */
+export function readBreathingOverlay(samples: AnalysisResult<"computeFocusBreathingSeries">): TabOverlayReading {
+  const near = samples.at(-1);
+  if (!near || samples.length < 2) return { unavailable: "This lens does not focus, so it has no breathing." };
+  return {
+    series: {
+      breathing: [
+        {
+          key: "breathing",
+          label: "Breathing",
+          points: samples.map((sample) => ({ x: sample.focusT * 100, y: sample.breathingPercent })),
+        },
+      ],
+    },
+    metrics: { near: value(near.breathingPercent), farFocal: value(samples[0].efl), nearFocal: value(near.efl) },
+  };
+}
+
+export const ABERRATIONS_OVERLAY: TabOverlaySpec = {
+  charts: [
+    {
+      id: "spherical",
+      title: "Spherical aberration",
+      xLabel: "Pupil zone (% of the stop radius)",
+      yLabel: "Transverse aberration (µm)",
+      xFormat: percentTick,
+      yFormat: signed(1, " µm"),
+      yRange: "symmetric",
+      yExtent: 1,
+    },
+    {
+      id: "fieldCurvature",
+      title: "Field curvature and astigmatism",
+      xLabel: FIELD_SHARE,
+      yLabel: "Focus shift (mm)",
+      xFormat: percentTick,
+      yFormat: signed(3, " mm"),
+      yRange: "symmetric",
+      yExtent: 0.01,
+      caption: FIELD_CAPTION,
+    },
+  ],
+  metrics: [
+    { id: "longitudinal", label: "Longitudinal spherical aberration", format: "um" },
+    { id: "bestFocusRms", label: "Best-focus RMS blur", format: "um" },
+    { id: "astigmatism", label: "Max astigmatic difference", format: "um" },
+    { id: "edgeSagittal", label: "Edge sagittal focus shift", format: "mm", digits: 3 },
+    { id: "edgeTangential", label: "Edge tangential focus shift", format: "mm", digits: 3 },
+  ],
+};
+
+export interface AberrationOverlayInputs {
+  spherical: AnalysisResult<"computeSphericalAberration">;
+  profile: AnalysisResult<"computeSAProfile">;
+  /** Null for a lens whose field curvature is not computed (a folded path). */
+  fieldCurvature: AnalysisResult<"computeFieldCurvatureBundle"> | null;
+  /** Why the field-curvature rows are empty, when they are. */
+  fieldCurvatureReason?: string;
+}
+
+/**
+ * @param inputs - one lens's spherical aberration, its zone profile and its field curvature
+ * @returns transverse aberration by pupil zone, sagittal and tangential focus shift by field, and the headline values
+ */
+export function readAberrationsOverlay({
+  spherical,
+  profile,
+  fieldCurvature,
+  fieldCurvatureReason = "No field curvature for this lens state.",
+}: AberrationOverlayInputs): TabOverlayReading {
+  const curvature = fieldCurvature?.fieldCurvature ?? null;
+  const noRay = "No marginal ray reaches the image.";
+  return {
+    series: {
+      spherical: profile.length
+        ? [
+            {
+              key: "transverse",
+              label: "Transverse",
+              points: profile.map((zone) => ({ x: zone.fraction * 100, y: zone.transverseSaMm * 1000 })),
+            },
+          ]
+        : [],
+      fieldCurvature: curvature
+        ? (
+            [
+              ["sagittal", "Sagittal", "sagittalShiftMm"],
+              ["tangential", "Tangential", "tangentialShiftMm"],
+            ] as const
+          ).map(([key, label, field]) => ({
+            key,
+            label,
+            points: curvature.curveFields.map((sample) => ({ x: sample.fieldFraction * 100, y: sample[field] })),
+          }))
+        : [],
+    },
+    metrics: {
+      longitudinal: value(spherical?.longitudinalSaUm, noRay),
+      bestFocusRms: value(spherical?.bestFocusRmsUm, noRay),
+      astigmatism: value(curvature?.maxAstigmaticDifferenceUm, fieldCurvatureReason),
+      edgeSagittal: value(curvature?.edgeSagittalShiftMm, fieldCurvatureReason),
+      edgeTangential: value(curvature?.edgeTangentialShiftMm, fieldCurvatureReason),
+    },
+  };
+}
+
+export const CHROMATIC_OVERLAY: TabOverlaySpec = {
+  charts: [
+    {
+      id: "lateral",
+      title: "Lateral color",
+      xLabel: FIELD_SHARE,
+      yLabel: "Spread between channels (µm)",
+      xFormat: percentTick,
+      yFormat: plain(1, " µm"),
+      yRange: "from-zero",
+      yExtent: 1,
+      caption: FIELD_CAPTION,
+    },
+  ],
+  metrics: [
+    { id: "lateral", label: "Max lateral color", format: "um" },
+    { id: "longitudinal", label: "Longitudinal color spread", format: "um" },
+    { id: "transverse", label: "On-axis transverse color spread", format: "um" },
+  ],
+};
+
+/**
+ * @param analysis - one lens's chromatic analysis
+ * @returns the spread between its channels' image heights against field, and its axial spreads
+ */
+export function readChromaticOverlay(analysis: AnalysisResult<"computeChromaticAnalysis">): TabOverlayReading {
+  const { lateralColor, longitudinalFocus } = analysis;
+  if (!lateralColor && !longitudinalFocus) return { unavailable: "No chromatic analysis for this lens state." };
+  return {
+    series: {
+      lateral: lateralColor
+        ? [
+            {
+              key: "spread",
+              label: "Lateral color",
+              points: lateralColor.fields.map((field) =>
+                field.usable && field.lateralSpreadUm !== null
+                  ? { x: field.fieldFraction * 100, y: field.lateralSpreadUm }
+                  : null,
+              ),
+            },
+          ]
+        : [],
+    },
+    metrics: {
+      lateral: value(lateralColor?.maxLateralSpreadUm, "No field compares every channel."),
+      longitudinal: value(longitudinalFocus?.longitudinalSpreadUm, "No common marginal zone for the channels."),
+      transverse: value(longitudinalFocus?.transverseSpreadUm, "No common marginal zone for the channels."),
+    },
+  };
+}

@@ -5,7 +5,7 @@
  */
 
 import { wideOpenStop } from "../state/apertureStop.js";
-import { FOCUS_INFINITY_CUTOFF } from "../state/focusDistance.js";
+import { isFiniteOnlyFocus, isInfinityFocus } from "../state/focusDistance.js";
 import type { ParaxialTraceResult } from "../../types/optics.js";
 import { traceParaxialSurfaces } from "../math/paraxial.js";
 import { clearSemiDiameter } from "../geometry/rimCut.js";
@@ -194,9 +194,11 @@ export function axialFanSemiDiameter(
  * @param state - prepared geometry for the current controls
  * @param fieldAngleDeg - rectilinear field angle in degrees
  * @returns field angle in degrees at this state; `fieldAngleDeg` itself when the state has the infinity spacings or a
- *   field that does not grow, for fisheye projections and folded paths, and when a trace is degenerate
+ *   field that does not grow, for finite-only lenses, fisheye projections and folded paths, and when a trace is degenerate
  */
 export function closeFocusFieldAngleDeg(state: PreparedGeometry, fieldAngleDeg: number): number {
+  // The correction preserves an infinity image height. A finite fan has no such reference.
+  if (isFiniteOnlyFocus(state.lens)) return fieldAngleDeg;
   if (state.lens.flags.isFoldedOptics || isFisheyeProjection(state.lens.projection.config)) return fieldAngleDeg;
   const current = paraxialChiefImageHeightPerSlope(state);
   const infinity = paraxialChiefImageHeightPerSlope(prepareState(state.lens, 0, state.zoomT, state.aberrationT));
@@ -227,10 +229,11 @@ function paraxialChiefImageHeightPerSlope(state: PreparedGeometry): number {
  * the infinity state's sits at the same fraction of its entrance pupil.
  *
  * @param state - prepared geometry for the current controls
- * @returns relative conjugate correction, zero at infinity focus
+ * @returns absolute object-point slope per height for finite-only lenses, relative correction otherwise
  */
 export function conjugateK(state: PreparedGeometry): number {
-  if (state.focusT < FOCUS_INFINITY_CUTOFF) return 0;
+  if (isInfinityFocus(state.lens, state.focusT)) return 0;
+  if (isFiniteOnlyFocus(state.lens)) return paraxialObjectVergence(state);
   const du = 1e-5;
   const stopSD = wideOpenStop(state.lens, state.zoomT);
   const currentEP = entrancePupil(state, { stopSD, geometry: undefined }).epSD;
@@ -257,10 +260,11 @@ export function conjugateK(state: PreparedGeometry): number {
  * through infinity, where the parallel ray's image height crosses zero.
  *
  * @param state - prepared geometry for the current controls
- * @returns 1/s in 1/mm, positive for a real object; 0 at infinity focus and for folded paths
+ * @returns 1/s in 1/mm, positive for a real object; 0 at infinity focus and for folded paths. A finite-only lens
+ *   (`focus.range`) has no infinity state, so every focus position returns its solved vergence
  */
 export function paraxialObjectVergence(state: PreparedGeometry): number {
-  if (state.focusT < FOCUS_INFINITY_CUTOFF || state.lens.flags.isFoldedOptics) return 0;
+  if (isInfinityFocus(state.lens, state.focusT) || state.lens.flags.isFoldedOptics) return 0;
   return paraxialInFocusVergence(state);
 }
 
@@ -268,15 +272,33 @@ export function paraxialObjectVergence(state: PreparedGeometry): number {
  * The same reciprocal distance with no infinity cutoff: at infinity focus it is the authored state's own residual,
  * which printed image-plane rounding makes slightly nonzero. Sequential paths only.
  *
- * @param state - prepared geometry for the current controls
+ * @param state - sequential surfaces and their current gaps, including the transfer to the image vertex
  * @returns 1/s in 1/mm; negative when the state focuses beyond infinity; 0 when the trace is degenerate
  */
-export function paraxialInFocusVergence(state: PreparedGeometry): number {
+export function paraxialInFocusVergence(state: { surfaces: Parameters<typeof traceParaxialSurfaces>[0] }): number {
   const imagePlaneTransfer = state.surfaces[state.surfaces.length - 1]?.d ?? 0;
   const parallel = traceParaxialSurfaces(state.surfaces, 1, 0);
   const axial = traceParaxialSurfaces(state.surfaces, 0, 1);
   const vergence = -(parallel.y + imagePlaneTransfer * parallel.u) / (axial.y + imagePlaneTransfer * axial.u);
   return Number.isFinite(vergence) ? vergence : 0;
+}
+
+/**
+ * Locate the modeled object point for a meridional field, with its axial position set by the paraxial conjugate.
+ *
+ * @param state - prepared sequential geometry
+ * @param fieldAngleDeg - field angle in degrees, measured from the first vertex
+ * @returns object point in mm, or null when no physical point can launch this field
+ */
+export function paraxialFiniteObjectPoint(state: PreparedGeometry, fieldAngleDeg: number): Vec3 | null {
+  const vergence = paraxialObjectVergence(state);
+  if (!(vergence > 0)) return null;
+  const first = state.surfaces[0];
+  const z = first.z - 1 / vergence;
+  const frontZ = first.z + Math.min(0, first.profile.sag(first.sd));
+  if (!Number.isFinite(z) || !(z < frontZ)) return null;
+  const slope = projectionLaunchSlopeForField({ projection: state.lens.projection.config }, fieldAngleDeg);
+  return slope.status === "out-of-domain" ? null : [0, (z - first.z) * slope.uField, z];
 }
 
 function conjugateReferencePupilFraction(

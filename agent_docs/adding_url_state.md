@@ -30,11 +30,11 @@ Every new field touches exactly these three places. Using `myOverlayOpen` → pa
    `parseBooleanParam(params, "myo")` and assign only when not `undefined`; in `buildLensViewQuery()` destructure the
    option, `params.set("myo", "1")` when true, and add it to the `usesV1ViewState` disjunction; in
    `buildLensViewQueryFromState()` read `state.panels.myOverlayOpen`. Pick a short, unused param key — existing keys:
-   `el`, `a_el`, `b_el`, `gm`, `chr`, `ptz`, `ad`, `tab`, `mv`, `cfg`, `tc`, `a_tc`, `b_tc`, `pp`, `ims`, `mtf`.
+   `el`, `a_el`, `b_el`, `gm`, `chr`, `ptz`, `ad`, `tab`, `cmp`, `mv`, `cfg`, `tc`, `a_tc`, `b_tc`, `pp`, `ims`, `mtf`.
 
 ### Custom-Encoded Fields
 
-A non-boolean field (compare `analysisDrawerTab` → `tab` and `groupMovementMode` → `mv`) skips the `VIEW_STATE_FIELDS`
+A non-boolean field (compare `analysisDrawerTab` → `tab`, `analysisPresentation` → `cmp` and `groupMovementMode` → `mv`) skips the `VIEW_STATE_FIELDS`
 entry in step 1 and instead needs a validated parse (an `isAnalysisTabId(tab)`-style guard in `src/types/`), an explicit
 build branch that omits the param at its default, and an explicit line in both `lensViewQueryToUrlState()` and the
 reducer's `APPLY_URL_VIEW_STATE` branch.

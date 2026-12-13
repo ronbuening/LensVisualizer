@@ -12,6 +12,7 @@
  * future aperture-blade-shape masking (polygonal bokeh).
  */
 
+import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import { sampleCircularPupil } from "../sampling.js";
 import type { CircularPupilSample } from "../sampling.js";
 import { skewImagePlaneIntercept } from "../../trace/rayAdapters.js";
@@ -317,6 +318,7 @@ export function computeBokehFieldFootprint(
   fieldFraction: number,
   sensorZ: number,
 ): BokehFieldResult | null {
+  assertFiniteFocusAnalysisAvailable("bokeh", request.preparedGeometry.lens);
   const L = runtimeView(request.preparedGeometry.lens);
   const { entrancePupilSemiDiameterMm: currentEPSD, stopSemiDiameterMm: currentPhysStopSD } = request.aperture;
   const context = buildBokehTraceContext(request, request.preparedGeometry.focusT, {});
@@ -448,6 +450,7 @@ export function computeBokehPreview(
   sensorZ: number,
   label: string,
 ): BokehPreviewResult | null {
+  assertFiniteFocusAnalysisAvailable("bokeh", request.preparedGeometry.lens);
   const L = runtimeView(request.preparedGeometry.lens);
   const { entrancePupilSemiDiameterMm: currentEPSD, stopSemiDiameterMm: currentPhysStopSD } = request.aperture;
   return computeBokehPreviewFromContext(
@@ -488,6 +491,7 @@ export function computeBokehPreview(
  * and the near grid shows maximum defocus; at viewFocusT=1 they swap.
  */
 export function computeBokehPreviewPair(request: AnalysisRequest): BokehPreviewPair {
+  assertFiniteFocusAnalysisAvailable("bokeh", request.preparedGeometry.lens);
   const { focusT } = request.preparedGeometry;
   const L = runtimeView(request.preparedGeometry.lens);
   const { entrancePupilSemiDiameterMm: currentEPSD, stopSemiDiameterMm: currentPhysStopSD } = request.aperture;

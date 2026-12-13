@@ -8,7 +8,7 @@ import {
   type AnalysisMethod,
   type AnalysisWorkerReply,
 } from "../../../../src/components/hooks/analysisWorkerClient.js";
-import { buildCanonicalLens, canonicalLensFromRuntime } from "../../../../src/optics/buildLens.js";
+import { buildCanonicalLens, buildLens, canonicalLensFromRuntime } from "../../../../src/optics/buildLens.js";
 import {
   createAnalysisRequest,
   computeLongitudinalChromaticFocus,
@@ -17,6 +17,7 @@ import {
 import { prepareRuntimeState, stateWithZ } from "../../../../src/optics/optics.js";
 import * as fieldGeometry from "../../../../src/optics/fieldGeometry.js";
 import { buildSimplePositiveElementLens } from "../../optics/testLensFixtures.js";
+import { createTemplate } from "../../../../src/lensBuilder/draft.js";
 
 function job(id: number, method: AnalysisMethod, focusT: number): AnalysisComputeMessage<AnalysisMethod> {
   return {
@@ -73,6 +74,43 @@ describe("AnalysisWorkerClient", () => {
 
 describe("analysis worker scheduler", () => {
   afterEach(() => vi.restoreAllMocks());
+
+  it("rejects collimated-only drawer jobs and omits the diagram LoCA spread for a finite lens", () => {
+    const lens = buildLens({
+      ...createTemplate(),
+      focus: { closeFocusM: 0.3, range: { kind: "finite", farFocusM: 0.6 } },
+      gaps: { "6": { label: "BF", values: [[45.4, 53.2]] } },
+    });
+    const preparedState = prepareRuntimeState(lens, 0, 0);
+    const handle = createAnalysisJobHandler(buildCanonicalLens(structuredClone(canonicalLensFromRuntime(lens))));
+    const message = "Not available for finite-focus lenses yet: this analysis traces an object at infinity.";
+    const methods = [
+      "computeSphericalAberration",
+      "computeFieldCurvatureBundle",
+      "computeChromaticAnalysis",
+      "computeComaAnalysis",
+      "computeDistortionCurve",
+      "computeVignettingCurve",
+      "computeBokehPreviewPair",
+    ] as const;
+    for (const method of methods) {
+      expect(() => handle(job(1, method, 0)), method).toThrow(message);
+    }
+    expect(
+      handle({
+        method: "computeDiagramLocaSpread",
+        state: {
+          focusT: 0,
+          zoomT: 0,
+          aberrationT: 0,
+          currentEPSD: 2,
+          currentPhysStopSD: 2,
+          zPos: preparedState.z,
+          channels: ["R", "B"],
+        },
+      }),
+    ).toBeNull();
+  });
 
   it("reproduces the selected-channel axial spread in diagram coordinates without a drawer field solve", () => {
     const lens = buildSimplePositiveElementLens();

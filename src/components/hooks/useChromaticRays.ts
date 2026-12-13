@@ -17,7 +17,7 @@ import {
 } from "../../optics/chromatic.js";
 import type { ChromaticFanRay } from "../../optics/chromatic.js";
 import { offsetVectorFieldRay } from "../../optics/fieldGeometry.js";
-import { traceRayChromatic, traceRayVectorChromatic } from "../../optics/optics.js";
+import { isFiniteOnlyFocus, traceRayChromatic, traceRayVectorChromatic } from "../../optics/optics.js";
 import { cameraDirectionForDiagramField, tracePerspectiveDiagramFan } from "../../optics/perspective.js";
 import type { PerspectiveDiagramFan, PerspectiveDiagramFanSample } from "../../optics/perspective.js";
 import type { PerspectiveTraceContext } from "../../optics/perspective.js";
@@ -458,6 +458,8 @@ export default function useChromaticRays({
   const selection = useMemo(
     () =>
       L &&
+      // The dedicated axial LoCA readout requires collimated launches. The colored diagram fans use focusK.
+      !isFiniteOnlyFocus(L) &&
       showChromatic &&
       showOnAxis &&
       !chromaticResult.error &&

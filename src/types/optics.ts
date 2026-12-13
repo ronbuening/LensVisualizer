@@ -8,6 +8,7 @@
 import type { ImageFormatId, LensMountId } from "../utils/catalog/lensTaxonomy.js";
 import type { AsphericCoefficients } from "./asphericSchema.js";
 import type { SurfaceDispersion } from "./dispersion.js";
+import type { FocusV2Input } from "./lensDataV2.js";
 import type { AttachedTeleconverterInfo } from "./teleconverter.js";
 
 /** One sparse coefficient in a rotationally symmetric optical-path polynomial W(h). */
@@ -381,6 +382,7 @@ export interface OpticalConfigurationData {
 
 /** Explicit source-backed finite configuration; interpolation never establishes a new conjugate. */
 export interface FiniteConjugate {
+  /** Authored coordinate. Zero certifies the far or sole fixed state on a finite-only lens. */
   focusT: number;
   zoomT: number;
   objectDistanceMm: number;
@@ -397,11 +399,11 @@ export interface FiniteConjugate {
 
 /** Which authored zoom/focus stations the cited source tabulates; see LENS_DATA_SPEC.md § Published Stations. */
 export interface PublishedStations {
-  /** Indices into `zoomPositions` whose infinity row the source tabulates. Omitted: every authored station. Zoom only. */
+  /** Source-published indices into `zoomPositions`. Omitted: every authored station. Zoom only. */
   zoom?: number[];
   /**
-   * Indices (>= 1) into `focusPositions` the source tabulates beyond infinity: one list applied at every published
-   * zoom station, or one list per `zoomPositions` entry. Omitted: infinity only.
+   * Explicit source-published indices into `focusPositions`, shared or per zoom station. Index 0 may be listed
+   * for a far or fixed state. For infinity-inclusive lenses, index 0 is implied at each published station.
    */
   focus?: number[] | number[][];
 }
@@ -537,8 +539,12 @@ export interface LensData {
   aberrationControl?: AberrationControlConfig;
   nominalFno?: number | number[];
   closeFocusM: number;
+  /** Finite-only range. Keyframe 0 is the far or sole fixed state. */
+  focusRange?: FocusV2Input["range"];
   /** Object-to-image close distances at the authored zoom stations, in metres. */
   zoomCloseFocusM?: number[];
+  /** Object-to-image far distances at the authored zoom stations, in metres. */
+  zoomFarFocusM?: number[];
   /** Published physical iris semi-diameters in mm, one per source zoom station. */
   zoomStopSemiDiameters?: number[];
   /**
@@ -562,7 +568,7 @@ export interface LensData {
   /** Normalized focusT coordinates for each authored focus thickness; defaults to [0, 1]. */
   focusPositions?: number[];
   finiteConjugates?: FiniteConjugate[];
-  /** Source provenance for the authored stations; absent means every zoom station at infinity focus. */
+  /** Source provenance for authored stations. Infinity is implied only when `focusRange` is absent. */
   publishedStations?: PublishedStations;
   groups?: AnnotationData[];
   doublets?: AnnotationData[];
@@ -605,7 +611,7 @@ type DefaultedFields =
   | "maxFstop";
 
 /** Archived V1 file shape before defaults merging; current .data.ts files use LensDataV2Input. */
-export type LensDataInput = Omit<LensData, DefaultedFields | "attachedTeleconverter"> &
+export type LensDataInput = Omit<LensData, DefaultedFields | "attachedTeleconverter" | "focusRange" | "zoomFarFocusM"> &
   Partial<Pick<LensData, DefaultedFields>>;
 
 /** Entrance pupil data */
@@ -716,7 +722,13 @@ export interface RuntimeLens {
   readonly offAxisFractions: number[];
   readonly offAxisHeights: number[];
   readonly closeFocusM: number;
+  /** Finite-only range. Keyframe 0 is the far or sole fixed state. Undefined means keyframe 0 is infinity. */
+  readonly focusRange?: FocusV2Input["range"];
+  /** Default far distance in object-to-image metres for a finite moving focus. */
+  readonly farFocusM?: number;
   readonly zoomCloseFocusM?: readonly number[];
+  /** Per-station far distance overrides in object-to-image metres. */
+  readonly zoomFarFocusM?: readonly number[];
   readonly focusStep: number;
   readonly focusPositions: readonly number[];
   readonly focusDescription?: string;

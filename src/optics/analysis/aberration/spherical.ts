@@ -4,6 +4,7 @@
  * Samples pupil zones against the current image plane to describe longitudinal error, RMS blur, and edge/center bias.
  */
 
+import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import { computeAnalysisFieldGeometryAtState } from "../../state/fieldAdapters.js";
 import { thick } from "../../state/layout.js";
 import { sampleCircularPupil } from "../sampling.js";
@@ -56,6 +57,7 @@ const SA_ZONE_FRACTIONS = [
  * @returns spherical-aberration metrics, or null when rays clip/degenerate
  */
 export function computeSphericalAberration(request: AnalysisRequest): SphericalAberrationResult | null {
+  assertFiniteFocusAnalysisAvailable("spherical-aberration", request.preparedGeometry.lens);
   const { preparedGeometry: state } = request;
   const { focusT, zoomT, aberrationT } = state;
   const L = runtimeView(state.lens);
@@ -134,6 +136,7 @@ export function computeSphericalAberration(request: AnalysisRequest): SphericalA
  * @returns sampled pupil fraction versus transverse SA in mm
  */
 export function computeSAProfile(request: AnalysisRequest): SAProfilePoint[] {
+  assertFiniteFocusAnalysisAvailable("spherical-aberration", request.preparedGeometry.lens);
   const { preparedGeometry: state } = request;
   const { focusT, zoomT, aberrationT } = state;
   const L = runtimeView(state.lens);
@@ -251,6 +254,7 @@ export function computeSphericalAberrationBlurCharacter(
   request: AnalysisRequest,
   baseResult: Pick<SphericalAberrationResult, "bestFocusZ" | "longitudinalSaMm"> | null = null,
 ): SphericalAberrationBlurCharacterResult | null {
+  assertFiniteFocusAnalysisAvailable("spherical-aberration", request.preparedGeometry.lens);
   const { preparedGeometry: state } = request;
   const { focusT, zoomT, aberrationT } = state;
   const L = runtimeView(state.lens);

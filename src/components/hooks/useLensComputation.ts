@@ -22,7 +22,7 @@ import { computeCardinalElements, computeFocusEFL, createAnalysisRequest } from 
 import { computeElementShapes, createCoordinateTransforms } from "../../optics/diagramGeometry.js";
 import { clampLensMovement, createLensMovementTransform } from "../../optics/perspective.js";
 import { prepareRuntimeState } from "../../optics/optics.js";
-import { nearestPublishedStation } from "../../optics/publishedStations.js";
+import { resolvePatentStation } from "../controls/patentStations.js";
 import { computePerspectiveMovementViewportExtent, createPerspectiveTraceContext } from "../../optics/perspective.js";
 import type { PerspectiveTraceContext } from "../../optics/perspective.js";
 import type { ParaxialWorkingFNumberResult } from "../../optics/optics.js";
@@ -30,6 +30,7 @@ import {
   anchorLayoutToCamera,
   doLayoutForRuntimeLens as doLayout,
   fopenAtZoomClamped as fopenAtZoom,
+  isFixedFocus,
   paraxialWorkingFNumberForRuntimeLens,
   thickOrZero as thick,
 } from "../../optics/optics.js";
@@ -56,6 +57,8 @@ interface UseLensComputationParams {
   snapToPublishedStations?: boolean;
   /** Frame direction a cylindrical image surface is drawn and analysed along; ignored with `runtimeLens`. */
   imageSection?: ImageSurfaceSection;
+  /** The diagram is not drawn (comparison analysis workspace): skip the element outlines, keep the optics state. */
+  skipDiagramGeometry?: boolean;
 }
 
 interface VarReadout {
@@ -116,6 +119,7 @@ export default function useLensComputation({
   showWorkingFNumber = true,
   snapToPublishedStations = false,
   imageSection = "long",
+  skipDiagramGeometry = false,
 }: UseLensComputationParams): UseLensComputationResult {
   /* ── Build lens from catalog ── */
   const buildResult = useMemo((): { L: RuntimeLens; error?: undefined } | { L?: undefined; error: unknown } => {
@@ -130,19 +134,20 @@ export default function useLensComputation({
 
   const L = buildResult.L;
   const buildError = buildResult.error;
+  const focusControlT = L && isFixedFocus(L) ? 0 : requestedFocusT;
 
   /* ── Patent-positions resolution ── */
   const station = useMemo(
-    () => (snapToPublishedStations && L ? nearestPublishedStation(L, requestedZoomT, requestedFocusT) : null),
-    [snapToPublishedStations, L, requestedZoomT, requestedFocusT],
+    () => (snapToPublishedStations && L ? resolvePatentStation(L, requestedZoomT, focusControlT) : null),
+    [snapToPublishedStations, L, requestedZoomT, focusControlT],
   );
-  const focusT = station ? station.focusT : requestedFocusT;
+  const focusT = station ? station.focusT : focusControlT;
   const zoomT = station ? station.zoomT : requestedZoomT;
   const aberrationT = station ? 0 : requestedAberrationT;
   const stopdownT = station ? 0 : requestedStopdownT;
 
   /* ── Layout ──
-   * Compute surface z-positions with a fixed reference: infinity focus at the
+   * Compute surface z-positions with a fixed reference: the far focus endpoint at the
    * wide-end zoom position (focusT=0, zoomT=0). The difference `dz` shifts
    * the current layout so the image plane stays at a fixed SVG position
    * regardless of focus or zoom changes. */
@@ -273,14 +278,14 @@ export default function useLensComputation({
 
   /* ── Element shapes ── */
   const shapesResult = useMemo((): { shapes: ElementShape[]; error: unknown } => {
-    if (!L) return { shapes: [], error: null };
+    if (!L || skipDiagramGeometry) return { shapes: [], error: null };
     try {
       return { shapes: computeElementShapes(L, zPos, sx, sy, movementTransform.point), error: null };
     } catch (e) {
       console.error(`[useLensComputation] Element shape computation failed for "${lensKey}":`, e);
       return { shapes: [], error: e };
     }
-  }, [L, zPos, sx, sy, movementTransform, lensKey]);
+  }, [L, zPos, sx, sy, movementTransform, lensKey, skipDiagramGeometry]);
 
   const shapes = shapesResult.shapes;
   const shapeError = shapesResult.error;

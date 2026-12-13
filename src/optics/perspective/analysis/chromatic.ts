@@ -1,5 +1,6 @@
 /** Fixed-sensor chromatic focus, transverse color, and retained ray fans. */
 
+import { assertFiniteFocusAnalysisAvailable } from "../../analysis/analysisMovementSupport.js";
 import { CHROMATIC_PUPIL_FRACTIONS, signedVerticalSensorUvs } from "../../analysis/sampling.js";
 
 import type { AnalysisRequest } from "../../analysis/request.js";
@@ -128,6 +129,7 @@ export function computePerspectiveChromaticAnalysis(
   request: AnalysisRequest,
   options: PerspectiveChromaticOptions = perspectiveAnalysisSamplingPlan(request).chromatic,
 ): PerspectiveChromaticAnalysis {
+  assertFiniteFocusAnalysisAvailable("chromatic", request.preparedGeometry.lens);
   const context = request.perspectiveTraceContext;
   if (!context) throw new Error("Movement-aware analysis requires a PerspectiveTraceContext");
   const { stopSemiDiameterMm } = request.aperture;

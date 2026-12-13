@@ -14,8 +14,14 @@ import { createInitialState } from "../../../src/utils/state/lensReducer.js";
 import { CATALOG_KEYS } from "../../../src/utils/catalog/lensCatalog.js";
 import themes from "../../../src/utils/theme/themes.js";
 import type { LensAction, PanelsSlice } from "../../../src/types/state.js";
+import type { RuntimeLens } from "../../../src/types/optics.js";
+import { build, buildSimplePositiveElementLens, finiteFocusLensFile } from "../optics/testLensFixtures.js";
 
-function renderSharedDock(panels: Partial<PanelsSlice> = {}) {
+function renderSharedDock(
+  panels: Partial<PanelsSlice> = {},
+  LA: RuntimeLens = buildSimplePositiveElementLens(),
+  LB: RuntimeLens = LA,
+) {
   const base = createInitialState({}, {}, true, CATALOG_KEYS);
   const state = { ...base, panels: { ...base.panels, ...panels } };
   const dispatch = vi.fn<Dispatch<LensAction>>();
@@ -24,7 +30,7 @@ function renderSharedDock(panels: Partial<PanelsSlice> = {}) {
     <LensStateContext.Provider value={value}>
       <LensDispatchContext.Provider value={dispatch}>
         <PanelStateContext.Provider value={state.panels}>
-          <SharedAnalysisDock theme={themes.dark} />
+          <SharedAnalysisDock theme={themes.dark} LA={LA} LB={LB} />
         </PanelStateContext.Provider>
       </LensDispatchContext.Provider>
     </LensStateContext.Provider>,
@@ -50,5 +56,12 @@ describe("SharedAnalysisDock", () => {
     renderSharedDock({ zoomPanActive: true });
 
     expect(screen.queryByRole("group", { name: "Aberrations & distortions" })).toBeNull();
+  });
+
+  it("describes both focus ranges when one pane is finite-only", () => {
+    renderSharedDock({}, buildSimplePositiveElementLens(), build(finiteFocusLensFile()));
+    const breathing = screen.getByRole("button", { name: "BREATHING" });
+    const description = document.getElementById(breathing.getAttribute("aria-describedby")!);
+    expect(description?.textContent).toBe("How field of view and focal length shift across each lens’s focus range.");
   });
 });

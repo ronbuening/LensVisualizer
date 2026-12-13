@@ -3,6 +3,7 @@ import type { UntrustedLensData } from "./context.js";
 import type { SurfaceData } from "../../../types/optics.js";
 import { isImageFormatId, isLensMountId } from "../../../utils/catalog/lensTaxonomy.js";
 import { lensDataStopRadiusAuthority } from "../canonical.js";
+import { usesFoldedOptics } from "../compileConstruction.js";
 import { REAR_PLATE_LABEL_PATTERN } from "../rearPlates.js";
 import { TELECONVERTER_LABEL_PREFIX } from "../teleconverterCompatibility.js";
 import { validateDiffractivePhase } from "./diffractive.js";
@@ -327,6 +328,67 @@ export function validateFStopsWithinSlider(data: UntrustedLensData, errors: stri
   );
 }
 
+function validateFocusRange(data: UntrustedLensData, errors: string[]): void {
+  const { focusRange, closeFocusM, zoomFarFocusM, zoomCloseFocusM, zoomPositions } = data;
+  if (focusRange !== undefined) {
+    if (focusRange?.kind !== "finite" && focusRange?.kind !== "fixed") {
+      errors.push('focusRange.kind must be "finite" or "fixed"');
+    }
+    if (!Number.isFinite(closeFocusM) || closeFocusM <= 0) {
+      errors.push("closeFocusM must be finite and positive");
+    }
+    if (
+      focusRange?.kind === "finite" &&
+      (!Number.isFinite(focusRange.farFocusM) || (Number.isFinite(closeFocusM) && focusRange.farFocusM <= closeFocusM))
+    ) {
+      errors.push("focusRange.farFocusM must be finite and greater than closeFocusM");
+    }
+    if (data.opticalPath !== undefined) errors.push("focusRange cannot be combined with opticalPath");
+    else if (Array.isArray(data.surfaces) && usesFoldedOptics(data.opticalPath, data.surfaces)) {
+      errors.push("focusRange cannot be combined with a folded surface interaction");
+    }
+    if (data.perspectiveControl !== undefined) errors.push("focusRange cannot be combined with perspectiveControl");
+    if (data.projection !== undefined && data.projection?.kind !== "rectilinear") {
+      errors.push("focusRange requires a rectilinear projection");
+    }
+  }
+
+  if (zoomFarFocusM !== undefined) {
+    if (focusRange?.kind !== "finite") {
+      errors.push('zoomFarFocusM requires focusRange.kind "finite"');
+      return;
+    }
+    if (
+      !Array.isArray(zoomFarFocusM) ||
+      !Array.isArray(zoomPositions) ||
+      zoomPositions.length < 2 ||
+      zoomFarFocusM.length !== zoomPositions.length
+    ) {
+      errors.push("zoomFarFocusM must match the authored zoom stations");
+      return;
+    }
+  }
+  if (focusRange?.kind !== "finite" || !Array.isArray(zoomPositions)) return;
+  for (let i = 0; i < zoomPositions.length; i++) {
+    const stationClose = zoomCloseFocusM?.[i];
+    const close = stationClose === undefined ? closeFocusM : stationClose;
+    if (zoomFarFocusM !== undefined) {
+      const far = zoomFarFocusM[i];
+      if (!Number.isFinite(far) || (Number.isFinite(close) && far <= close)) {
+        const closePath = stationClose === undefined ? "closeFocusM" : `zoomCloseFocusM[${i}]`;
+        errors.push(`zoomFarFocusM[${i}] must be finite and greater than ${closePath}`);
+      }
+    } else if (
+      Number.isFinite(close) &&
+      Number.isFinite(focusRange.farFocusM) &&
+      close >= focusRange.farFocusM &&
+      stationClose !== undefined
+    ) {
+      errors.push(`zoomCloseFocusM[${i}] must be less than focusRange.farFocusM`);
+    }
+  }
+}
+
 export function validateTopLevel(data: UntrustedLensData, errors: string[]): void {
   /* ── Required top-level scalars ── */
   const requiredStrings = ["key", "name"];
@@ -357,9 +419,11 @@ export function validateTopLevel(data: UntrustedLensData, errors: string[]): voi
     );
   }
   for (const f of requiredNumbers) {
+    if (f === "closeFocusM" && data.focusRange !== undefined) continue;
     if (typeof data[f] !== "number" || !isFinite(data[f]))
       errors.push(`Missing or non-finite required number field: "${f}"`);
   }
+  if (data.focusRange !== undefined || data.zoomFarFocusM !== undefined) validateFocusRange(data, errors);
   if (typeof data.gapSagFrac === "number" && isFinite(data.gapSagFrac)) {
     if (data.gapSagFrac <= 0 || data.gapSagFrac > 1) {
       errors.push(`"gapSagFrac" must be > 0 and <= 1 so validation and rendering cannot allow overlap`);
@@ -400,6 +464,12 @@ export function validateTopLevel(data: UntrustedLensData, errors: string[]): voi
       data.zoomCloseFocusM.length !== data.zoomPositions.length
     ) {
       errors.push('"zoomCloseFocusM" must match the authored zoom stations');
+    } else if (data.focusRange !== undefined) {
+      data.zoomCloseFocusM.forEach((value: number, index: number) => {
+        if (!Number.isFinite(value) || value <= 0) {
+          errors.push(`zoomCloseFocusM[${index}] must be finite and positive`);
+        }
+      });
     } else if (data.zoomCloseFocusM.some((value: number) => !Number.isFinite(value) || value <= 0)) {
       errors.push('"zoomCloseFocusM" values must be positive finite distances');
     }

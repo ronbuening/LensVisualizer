@@ -12,6 +12,7 @@ import { clamp, normalizeControlT } from "../math/numerics.js";
 import type { CompiledStateSurface, CompiledLens, Plane3, PreparedOpticalState } from "../types.js";
 import { OpticsPreparationError } from "../types.js";
 import { resolveControlledThickness, buildZPositions } from "./layout.js";
+import { isFixedFocus } from "./focusDistance.js";
 
 const PREPARED_STATE_CACHE_LIMIT = 96;
 // Canonical catalog identities outlive viewers. Bound retained geometry across lens switches too,
@@ -47,7 +48,7 @@ export function prepareState(
   zoomTInput: number,
   aberrationTInput = 0,
 ): PreparedOpticalState {
-  const focusT = normalizePreparedControl(focusTInput, "focusT");
+  const focusT = resolvePreparedFocus(lens, focusTInput);
   const zoomT = normalizePreparedControl(zoomTInput, "zoomT");
   const aberrationT = normalizePreparedAberrationControl(aberrationTInput, lens.aberrationControl?.centerLabel != null);
   let states = PREPARED_STATE_BY_LENS.get(lens);
@@ -95,7 +96,7 @@ export function prepareStateUncached(
 ): PreparedOpticalState {
   return buildPreparedState(
     lens,
-    normalizePreparedControl(focusTInput, "focusT"),
+    resolvePreparedFocus(lens, focusTInput),
     normalizePreparedControl(zoomTInput, "zoomT"),
     normalizePreparedAberrationControl(aberrationTInput, lens.aberrationControl?.centerLabel != null),
   );
@@ -160,6 +161,11 @@ function buildPreparedState(
     cacheKey: [lens.key, focusT, zoomT, aberrationT].join(":"),
   });
   return state;
+}
+
+function resolvePreparedFocus(lens: CompiledLens, input: number): number {
+  const focusT = normalizePreparedControl(input, "focusT");
+  return isFixedFocus(lens) ? 0 : focusT;
 }
 
 function normalizePreparedControl(value: number, label: string): number {

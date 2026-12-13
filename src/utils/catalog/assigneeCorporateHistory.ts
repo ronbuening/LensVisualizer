@@ -22,10 +22,13 @@ const SOURCES = {
   canonHistory: "https://global.canon/en/c-museum/history/story04.html",
   cwSonderopticOwnership: "https://www.fdtimes.com/pdfs/articles/leica/Leica_Report_10-10HighRezPrint.pdf",
   cosinaHistory: "https://www.cosina.co.jp/company/",
+  dallmeyerHistory: "https://www.gracesguide.co.uk/J._H._Dallmeyer",
   fujifilmHistory: "https://global.fujifilm.com/en/about/corporate/history",
   fujifilmOverview: "https://global.fujifilm.com/en/about/corporate/overview",
   fujinonMerger: "https://av.watch.impress.co.jp/docs/news/357173.html",
   fujinonRename: "https://www.itmedia.co.jp/news/article/0407/01/1040701077/",
+  goerzHistory: "https://de.wikipedia.org/wiki/Optische_Anstalt_C._P._Goerz",
+  goerzMuseumRecord: "https://collection.sciencemuseumgroup.org.uk/people/cp1132/c-p-goerz",
   hoyaHistory: "https://www.hoya.com/en/company/history/",
   hoyaPentaxMerger: "https://www.hoya.com/en/news/20111001/",
   iscoHistory: "https://de.wikipedia.org/wiki/ISCO_G%C3%B6ttingen",
@@ -48,12 +51,15 @@ const SOURCES = {
   leitzCanadaSale: "https://phsc.ca/camera/once-upon-a-time-in-canada/",
   leitzCineRename: "https://theasc.com/articles/leica-unveils-ernst-leitz-wetzlar-gmbh",
   mamiyaHistory: "https://www.mamiya-op.co.jp/en/company/history/",
+  meoptaHistory: "https://meopta.com/en/historical-milestones",
   nikonHistory: "https://www.nikon.com/company/corporate/history/",
   nittohHistory: "https://www.nittohkogaku.co.jp/en/company/history.html",
+  northropHistory: "https://northropgrumman.com/who-we-are/northrop-grumman-heritage",
   olympusFounding: "https://www.olympus-global.com/company/milestones/founding.html?page=company",
   olympusImagingTransfer: "https://www.olympus-global.com/news/2021/nr02010.html",
   olympusImaging: "https://www.olympus-global.com/company/milestones/history/05.html?page=company",
   olympusAnnual2016: "https://www.olympus-global.com/ir/data/integratedreport/pdf/ar2016e_A3.pdf",
+  paillardHistory: "https://hls-dhs-dss.ch/fr/articles/025456/2018-02-21/",
   pentaconHistory: "https://de.wikipedia.org/wiki/Pentacon",
   panasonicHistory: "https://holdings.panasonic/global/corporate/about/history/chronicle/2008.html",
   panasonicIp: "https://www.panasonic.com/jp/company/pipm/company.html",
@@ -70,12 +76,16 @@ const SOURCES = {
   sonyStructure: "https://www.sony.com/en/SonyInfo/News/Press/202011/20-093E/",
   tokinaHistory: "https://tokinalens.com/reviews/the_history_of_tokina_1950_2020/",
   tamronHistory: "https://www.tamron.com/global/company/tamron_history.html",
+  taylorHobsonHistory: "https://collection.sciencemuseumgroup.org.uk/people/cp104737/taylor-hobson-limited",
+  taylorHobsonIncorporation: "https://www.gracesguide.co.uk/Taylor,_Taylor_and_Hobson",
   viltroxRename: "https://patents.google.com/patent/CN218630458U/zh",
   viltroxRegistration: "https://m.shuidi.cn/company-67c4590220744b2c488f83aa38029142.html",
   vivitarHistory: "https://japb.net/business/company-profiles/vivitar/",
   vivitarNameChange: "https://uprp.gov.pl/sites/default/files/wup/1979/06/wup06_1979.pdf",
   voigtlanderRename: "https://patents.google.com/patent/US2662446A/en",
   voigtlanderHistory: "https://www.cosina.co.jp/voigtlander/",
+  wollensakHistory: "https://www.graflex.org/articles/kingslake/",
+  wollensakOwnership: "https://museumofmagneticsoundrecording.org/ManufacturersWollensak.html",
   yashicaHistory: "https://en.wikipedia.org/wiki/Yashica",
   zeissHistory: "https://www.zeiss.com/corporate/en/about-zeiss/past/history.html",
   zeissLocations: "https://www.zeiss.com/corporate/en/about-zeiss/past/history/locations.html",
@@ -127,6 +137,36 @@ export const ASSIGNEE_CORPORATE_HISTORY: Partial<Record<string, AuthoredCorporat
         effectiveTo: "2002-10-01",
         sourceUrl: SOURCES.pentaxHistory,
         note: "The source traces PENTAX to Asahi Optical Joint Stock Co.; this is the patent rendering of that lineage.",
+      },
+    ],
+  },
+  "C. P. Goerz": {
+    corporateFamily: [
+      {
+        family: "Goerz",
+        effectiveFrom: "1886",
+        effectiveTo: "1903",
+        sourceUrl: SOURCES.goerzHistory,
+        note: "Carl Paul Goerz's Berlin firm, founded in 1886 and converted into a stock company in 1903; DE 74437 (1894) names the patentee as C. P. Goerz in Schöneberg bei Berlin.",
+      },
+    ],
+  },
+  "C. P. Goerz American Optical Company": {
+    acquiredBy: [
+      {
+        organization: "Schneider Optics",
+        effectiveDate: "1972",
+        sourceUrl: SOURCES.goerzHistory,
+        note: "Taken over by Schneider Optics, the American subsidiary of Jos. Schneider Optische Werke.",
+      },
+    ],
+    corporateFamily: [
+      {
+        family: "Goerz",
+        effectiveFrom: "1895",
+        effectiveTo: "1972",
+        sourceUrl: SOURCES.goerzHistory,
+        note: "Lineage only: the source traces the company to the Berlin firm's New York branch of 1895, which existed as C. P. Goerz American Optical Company until 1972. This does not attribute its later patents to the Berlin company or to Zeiss Ikon.",
       },
     ],
   },
@@ -350,6 +390,16 @@ export const ASSIGNEE_CORPORATE_HISTORY: Partial<Record<string, AuthoredCorporat
     corporateFamily: [
       { family: "Schneider-Kreuznach", effectiveFrom: "1936", effectiveTo: "1982", sourceUrl: SOURCES.iscoHistory },
       { family: "Schneider-Kreuznach", effectiveFrom: "2009", effectiveTo: "2014", sourceUrl: SOURCES.iscoMerger },
+    ],
+  },
+  "J. H. Dallmeyer, Limited": {
+    corporateFamily: [
+      {
+        family: "Dallmeyer",
+        effectiveFrom: "1892-04-11",
+        sourceUrl: SOURCES.dallmeyerHistory,
+        note: "Registered on this date to acquire the London optical business of John Henry Dallmeyer.",
+      },
     ],
   },
   "Jenoptik Jena GmbH": {
@@ -589,6 +639,25 @@ export const ASSIGNEE_CORPORATE_HISTORY: Partial<Record<string, AuthoredCorporat
     ],
     corporateFamily: [{ family: "Mamiya camera lineage", effectiveFrom: "1993-04", sourceUrl: SOURCES.mamiyaHistory }],
   },
+  "Meopta, spojene zavody pro jemnou mechaniku a optiku, narodni podnik": {
+    successorOf: [
+      {
+        organization: "Optikotechna",
+        effectiveDate: "1946",
+        sourceUrl: SOURCES.meoptaHistory,
+        note: "Optikotechna, founded in Přerov in 1933, was nationalised after the war and renamed Meopta national enterprise.",
+      },
+    ],
+    corporateFamily: [
+      {
+        family: "Meopta",
+        effectiveFrom: "1946",
+        effectiveTo: "1990",
+        sourceUrl: SOURCES.meoptaHistory,
+        note: "The national-enterprise period; the source records Meopta's division into joint-stock companies in 1990 and full privatisation in 1992.",
+      },
+    ],
+  },
   "Minolta Camera Co., Ltd.": {
     corporateFamily: [
       {
@@ -660,6 +729,16 @@ export const ASSIGNEE_CORPORATE_HISTORY: Partial<Record<string, AuthoredCorporat
         effectiveFrom: "1917-07-25",
         effectiveTo: "1988-04-01",
         sourceUrl: SOURCES.nikonHistory,
+      },
+    ],
+  },
+  "Northrop Aircraft, Inc.": {
+    corporateFamily: [
+      {
+        family: "Northrop Grumman",
+        effectiveFrom: "1939",
+        sourceUrl: SOURCES.northropHistory,
+        note: "Founded in 1939 as Northrop Aircraft Incorporated; the heritage page records the 1994 merger with Grumman that formed Northrop Grumman.",
       },
     ],
   },
@@ -735,12 +814,47 @@ export const ASSIGNEE_CORPORATE_HISTORY: Partial<Record<string, AuthoredCorporat
     ],
   },
   "Optische Anstalt C. P. Goerz Aktiengesellschaft": {
+    successorOf: [
+      {
+        organization: "C. P. Goerz",
+        effectiveDate: "1890",
+        sourceUrl: SOURCES.goerzMuseumRecord,
+        note: "The museum record dates the firm from Carl Paul Goerz's 1886 founding and records its renaming as Optische Anstalt C P Goerz in 1890; patents of the 1890s can still print the older name.",
+      },
+    ],
     acquiredBy: [
       {
         organization: "Zeiss Ikon AG",
         effectiveDate: "1926",
         sourceUrl: SOURCES.zeissIkon,
         note: "The museum record names Goerz among the four German camera companies, with Ica, Contessa Nettel and Ernemann, that Carl Zeiss Jena combined to form Zeiss Ikon.",
+      },
+    ],
+    corporateFamily: [
+      {
+        family: "Goerz",
+        effectiveFrom: "1903",
+        effectiveTo: "1926",
+        sourceUrl: SOURCES.goerzHistory,
+        note: "From the 1903 conversion of Carl Paul Goerz's firm into a stock company to the 1926 merger that formed Zeiss Ikon AG.",
+      },
+    ],
+  },
+  "Paillard S.A.": {
+    acquiredBy: [
+      {
+        organization: "Olivetti",
+        effectiveDate: "1981",
+        sourceUrl: SOURCES.paillardHistory,
+        note: "The Historical Dictionary of Switzerland records Olivetti's takeover of control in 1981 and the firm's disappearance in 1989.",
+      },
+    ],
+    corporateFamily: [
+      {
+        family: "Paillard",
+        effectiveFrom: "1920",
+        sourceUrl: SOURCES.paillardHistory,
+        note: "E. Paillard & Cie, a Sainte-Croix business dating from 1814, became Paillard SA in 1920; it entered cine equipment under the Bolex brand in 1930 and ceded Bolex to Eumig in 1969 and 1974.",
       },
     ],
   },
@@ -1023,6 +1137,33 @@ export const ASSIGNEE_CORPORATE_HISTORY: Partial<Record<string, AuthoredCorporat
       },
     ],
   },
+  "Taylor, Taylor & Hobson Limited": {
+    acquiredBy: [
+      {
+        organization: "Rank Organisation",
+        effectiveDate: "1946",
+        sourceUrl: SOURCES.taylorHobsonHistory,
+        note: "The museum record dates the sale to Rank to 1946; Grace's Guide places the firm in the J. Arthur Rank Organisation from 1947 and records its 1948 acquisition by Rank's British Optical and Precision Engineers.",
+      },
+    ],
+    subsidiaryOf: [
+      {
+        organization: "Bell & Howell",
+        effectiveFrom: "1930",
+        effectiveTo: "1946",
+        sourceUrl: SOURCES.taylorHobsonHistory,
+        note: "The museum record says Bell & Howell took control of the company in 1930 and that it was sold to Rank in 1946.",
+      },
+    ],
+    corporateFamily: [
+      {
+        family: "Taylor Hobson",
+        effectiveFrom: "1901",
+        sourceUrl: SOURCES.taylorHobsonIncorporation,
+        note: "Incorporated as a limited company in 1901; the Leicester lens business dates from 1886.",
+      },
+    ],
+  },
   "VEB Feinoptisches Werk Görlitz": {
     corporateFamily: [
       {
@@ -1160,6 +1301,24 @@ export const ASSIGNEE_CORPORATE_HISTORY: Partial<Record<string, AuthoredCorporat
         effectiveFrom: "1953",
         sourceUrl: SOURCES.voigtlanderHistory,
         note: "The window starts with the first US grant printed under the shortened style; the brand lineage itself dates from 1756.",
+      },
+    ],
+  },
+  "Wollensak Optical Company": {
+    acquiredBy: [
+      {
+        organization: "Minnesota Mining and Manufacturing Company (3M)",
+        effectiveDate: "1960",
+        sourceUrl: SOURCES.wollensakOwnership,
+        note: "The museum page records 3M's acquisition of Revere and Wollensak in 1960; it names Revere Camera Company as an owner during the 1950s without giving a year, so no Revere period is recorded.",
+      },
+    ],
+    corporateFamily: [
+      {
+        family: "Wollensak",
+        effectiveFrom: "1899",
+        sourceUrl: SOURCES.wollensakHistory,
+        note: "Kingslake dates the founding to 1899 as Rauber and Wollensak, renamed Wollensak Optical Company after Rauber's death in 1901.",
       },
     ],
   },

@@ -9,9 +9,12 @@
  * Evidence, in short: register, bore and lug count are Canon's own figures; the tightening direction and
  * the red-dot / guide-pin alignment come from the Canon FT QL manual; lug and claw angles and radii
  * are scaled from an undimensioned Canon patent drawing (US3906534A FIG. 2, an FD-era lens on the same
- * body flange) and are therefore photo-scaled, not patent-stated; the diaphragm lever is scaled from one
- * photograph of an FL lens. The lens body does not turn on this mount, so the lens is drawn as it is on the camera; only the breech ring
- * turns, and its claws are drawn with the ring open (ring index at top), which is the state the sources show.
+ * body flange) and are therefore photo-scaled, not patent-stated. A straight-on photograph of a lensless
+ * FT QL [fl-ph2] checks the body lugs and guide-pin notch on an FL-era body and places the body index dot
+ * and the body diaphragm lever; the lens diaphragm lever is scaled from one photograph of an FL lens.
+ * The lens body does not turn on this mount, so the lens is drawn as it is on the camera; only the breech
+ * ring turns, and its claws are drawn with the ring open (ring index at top), which is the state the
+ * sources show.
  */
 
 import type { MountSpecInput } from "../types/mount.js";
@@ -30,7 +33,11 @@ const F = ["fl-p1f"];
 /** Photograph of a Canon FL 28 mm lens rear, scaled against the 48 mm rear shell. */
 const PH = ["fl-ph1"];
 const F_PH = ["fl-p1f", "fl-ph1"];
-const ALL_REFS = ["fl-1", "fl-o1", "fl-o2", "fl-m1", "fl-p1", "fl-p1f", "fl-ph1"];
+/** Straight-on photograph of a lensless Canon FT QL body, scaled against the 48 mm bore. */
+const B = ["fl-ph2"];
+/** Patent figure, checked on the FT QL body photograph. */
+const F_B = ["fl-p1f", "fl-ph2"];
+const ALL_REFS = ["fl-1", "fl-o1", "fl-o2", "fl-m1", "fl-p1", "fl-p1f", "fl-ph1", "fl-ph2"];
 
 /* Radii in mm, scaled from US3906534A FIG. 2 with the washer bore C2 taken as 24 mm (48 mm official). */
 const BORE_R = 24;
@@ -46,20 +53,27 @@ const LUG_NOTE =
 const CLAW_NOTE =
   "inward claw of the rotating breech ring, drawn with the ring open, as on a detached lens and as the source figure shows it: each claw then sits in the gap between two body lugs, and tightening turns it clockwise behind the next lug by an amount no source states; scaled from US3906534A FIG. 2 (lens-rear view, mirrored), and the same three-relief pattern shows on the FL 28 mm ring photograph within about ±7 degrees";
 
-function bodyLug(n: number, centerDeg: number, startDeg: number, endDeg: number, locksClaw: number) {
+function bodyLug(
+  n: number,
+  centerDeg: number,
+  startDeg: number,
+  endDeg: number,
+  locksClaw: number,
+  photoCheck: { refs: string[]; endRefs: string[]; note: string },
+) {
   return {
     featureId: `body-lug-${n}`,
     featureType: "bayonet_lug",
     profileId: PROFILE,
     count: 1,
-    centerAngleDeg: v(centerDeg, "photo_scaled", F),
-    startAngleDeg: v(startDeg, "photo_scaled", F),
-    endAngleDeg: v(endDeg, "photo_scaled", F),
+    centerAngleDeg: v(centerDeg, "photo_scaled", photoCheck.endRefs),
+    startAngleDeg: v(startDeg, "photo_scaled", photoCheck.refs),
+    endAngleDeg: v(endDeg, "photo_scaled", photoCheck.endRefs),
     innerRadiusMm: v(FLANGE_ROOT_R, "photo_scaled", F),
-    outerRadiusMm: v(LUG_OUTER_R, "photo_scaled", F),
+    outerRadiusMm: v(LUG_OUTER_R, "photo_scaled", F_B),
     depthMm: unknownV(F),
     matesWith: `lens-claw-${locksClaw}`,
-    shapeNotes: `${LUG_NOTE}; lens-claw-${locksClaw} hooks behind it when the ring is turned clockwise`,
+    shapeNotes: `${LUG_NOTE}; lens-claw-${locksClaw} hooks behind it when the ring is turned clockwise. ${photoCheck.note}`,
   } satisfies MountSpecInput["cameraSideFeatures"][number];
 }
 
@@ -127,8 +141,8 @@ const CANON_FL_MOUNT = {
   coreDimensions: {
     flangeFocalDistanceMm: v(42, "official", O),
     nominalThroatDiameterMm: v(48, "official", O),
-    effectiveClearApertureMm: v(48, "secondary", W),
-    cameraMountOuterDiameterMm: v(2 * LUG_OUTER_R, "photo_scaled", F),
+    effectiveClearApertureMm: unknownV(O),
+    cameraMountOuterDiameterMm: v(2 * LUG_OUTER_R, "photo_scaled", F_B),
     lensMountOuterDiameterMm: v(2 * RING_OUTER_R, "photo_scaled", PH),
     contactCount: naV(),
   },
@@ -170,9 +184,21 @@ const CANON_FL_MOUNT = {
       shapeNotes:
         "fixed body flange between the bore and the lug root; root radius scaled from US3906534A FIG. 2 (washer C)",
     },
-    bodyLug(1, 359, 325, 33, 3),
-    bodyLug(2, 122.5, 100.5, 144.5, 1),
-    bodyLug(3, 237.5, 215.5, 259.5, 2),
+    bodyLug(1, 359, 325, 33, 3, {
+      refs: F_B,
+      endRefs: F,
+      note: "On the lensless FT QL photograph the anticlockwise edge reads about 326 degrees; the clockwise end is ambiguous there (edges at about 8 and 24 degrees against 33 on FIG. 2), so the end and centre rest on the patent figure alone",
+    }),
+    bodyLug(2, 122.5, 100.5, 144.5, 1, {
+      refs: F_B,
+      endRefs: F_B,
+      note: "The lensless FT QL photograph reads this lug as about 100 to 143 degrees",
+    }),
+    bodyLug(3, 237.5, 215.5, 259.5, 2, {
+      refs: F_B,
+      endRefs: F_B,
+      note: "The lensless FT QL photograph reads this lug as about 216 to 261 degrees",
+    }),
     {
       featureId: "body-index-mark",
       featureType: "index_mark",
@@ -182,26 +208,26 @@ const CANON_FL_MOUNT = {
       startAngleDeg: unknownV(M),
       endAngleDeg: unknownV(M),
       innerRadiusMm: unknownV(M),
-      outerRadiusMm: unknownV(M),
+      outerRadiusMm: v(33.8, "photo_scaled", B),
       depthMm: naV(),
       matesWith: "lens-index-mark",
       shapeNotes:
-        "red dot on the body front above the flange at 12 o'clock (Canon FT QL manual, p. 30 photograph); its radius is not sourced",
+        "red dot on the body front above the flange at 12 o'clock (Canon FT QL manual, p. 30 photograph). The lensless FT QL photograph puts it at 359 degrees and 33.8 mm from the axis, scaled against the 48 mm bore",
     },
     {
       featureId: "body-positioning-notch",
       featureType: "positioning_notch",
       profileId: PROFILE,
       count: 1,
-      centerAngleDeg: v(0, "photo_scaled", F),
-      startAngleDeg: v(357.5, "photo_scaled", F),
-      endAngleDeg: v(2.5, "photo_scaled", F),
+      centerAngleDeg: v(0, "photo_scaled", F_B),
+      startAngleDeg: v(357.5, "photo_scaled", F_B),
+      endAngleDeg: v(2.5, "photo_scaled", F_B),
       innerRadiusMm: v(24.4, "photo_scaled", F),
       outerRadiusMm: v(LUG_OUTER_R, "photo_scaled", F),
       depthMm: unknownV(F),
       matesWith: "lens-positioning-pin",
       shapeNotes:
-        "radial notch in the top lug that takes the lens guide pin (recess C3 in US3906534A; visible at 12 o'clock in the FT QL manual photograph); width and depth scaled from FIG. 2",
+        "radial notch in the top lug that takes the lens guide pin (recess C3 in US3906534A; visible at 12 o'clock in the FT QL manual photograph); width and depth scaled from FIG. 2. The lensless FT QL photograph shows it about 357 to 2.5 degrees, open from the bore to a back wall at about 26.5 mm",
     },
   ],
 
@@ -276,7 +302,7 @@ const CANON_FL_MOUNT = {
       planeId: "flange_datum",
       zPositionMm: v(0, "official", O),
       thicknessMm: v(0, "official", O),
-      diameterMm: v(2 * LUG_OUTER_R, "photo_scaled", F),
+      diameterMm: v(2 * LUG_OUTER_R, "photo_scaled", F_B),
     },
     {
       planeId: "sensor_film_plane",
@@ -290,15 +316,27 @@ const CANON_FL_MOUNT = {
 
   mechanicalCouplings: [
     {
-      featureId: "automatic-diaphragm-lever",
-      side: "both",
+      featureId: "automatic-diaphragm-lever-lens",
+      side: "lens",
       profileId: PROFILE,
       centerAngleDeg: v(167, "photo_scaled", PH),
       radiusMm: v(20, "photo_scaled", PH),
       sizeOrTravel: "lever standing out of an arc slot in the rear shell; travel not sourced",
-      function: "automatic diaphragm stop-down: the body lever moves the lens lever at exposure",
+      function: "lens automatic-diaphragm lever: the body lever moves it at exposure to stop the lens down",
       compatibilityNotes:
-        "position of the lens lever at rest, scaled from one oblique photograph of an FL 28 mm lens (about ±6 degrees, ±1.5 mm); the body lever is drawn at the same place because it must meet it. FL bodies meter stopped down; there are no FD signal levers",
+        "position of the lens lever at rest, scaled from one oblique photograph of an FL 28 mm lens (about ±6 degrees, ±1.5 mm). FL bodies meter stopped down; there are no FD signal levers",
+    },
+    {
+      featureId: "automatic-diaphragm-lever-body",
+      side: "body",
+      profileId: PROFILE,
+      centerAngleDeg: v(157, "photo_scaled", B),
+      radiusMm: v(18, "photo_scaled", B),
+      sizeOrTravel:
+        "curved blade in the bottom of the throat, about 154 to 161 degrees and 16 to 19 mm from the axis, on a stem reaching about 22 mm; travel not sourced",
+      function: "body automatic-diaphragm lever: drives the lens lever at exposure",
+      compatibilityNotes:
+        "scaled from the lensless FT QL photograph (camera-front view, about ±3 degrees); the blade sits behind the flange plane, so perspective may read its radius a few percent short. It lies about 10 degrees anticlockwise of the lens lever as photographed on a detached FL 28 mm; which face of the lens lever it bears on, and its travel, are not sourced",
     },
     {
       featureId: "breech-lock-collar",
@@ -335,12 +373,14 @@ const CANON_FL_MOUNT = {
     {
       ref: "fl-1",
       sourceType: "secondary",
-      citation: "“Canon FL lens mount,” Wikipedia. Accessed 2026-06-06.",
+      citation:
+        "“Canon FL lens mount,” Wikipedia, revision 1330472194 of 2025-12-31. Accessed 2026-06-06; revision re-read 2026-12-03.",
       liveUrl: "https://en.wikipedia.org/wiki/Canon_FL_lens_mount",
-      archiveUrl: "http://web.archive.org/web/20260513020307/https://en.wikipedia.org/wiki/Canon_FL_lens_mount",
-      archiveDate: "2026-05-13",
-      appliesTo: "Canon FL mount identity and 42 mm Canon FL/FD-family register",
-      confidence: "medium",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Canon_FL_lens_mount&oldid=1330472194",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "mount identity and lens list only. The revision states no register, bore, lug count or other mount dimension (the 42 mm register rests on fl-o1); a footnote says the FL P 38 mm f/2.8 has a longer index pin that fits the deeper cut-out at the top of the Pellix's lens mount. Values still citing this entry are stand-ins listed in openQuestions",
+      confidence: "low",
     },
     {
       ref: "fl-o1",
@@ -415,16 +455,30 @@ const CANON_FL_MOUNT = {
         "lens-rear view of an FL 28 mm lens (left lens in the frame), taken about 23 degrees off axis with the lens turned about 21 degrees clockwise; angles measured clockwise from the guide pin and converted by theta_front = (360 - theta_rear) mod 360. Scaled with the black rear shell taken as 48 mm: automatic diaphragm lever position, breech ring outer diameter, guide pin radius, and a check that the FL ring has the same three-relief pattern as the patent drawing. One uncalibrated oblique photograph",
       confidence: "low",
     },
+    {
+      ref: "fl-ph2",
+      sourceType: "secondary",
+      citation:
+        "E. Lowe (Commons uploader pointnshoot), “Detailed view on middle part of body and mirror of SLR camera Canon FT-QL without lens,” photograph, Wikimedia Commons, taken 2006-10-29, CC BY 2.0. Accessed 2026-12-03. Second copy: the original file on upload.wikimedia.org.",
+      liveUrl:
+        "https://commons.wikimedia.org/wiki/File:Detailed_view_on_middle_part_of_body_and_mirror_of_SLR_camera_Canon_FT-QL_without_lens.jpg",
+      archiveUrl:
+        "https://upload.wikimedia.org/wikipedia/commons/3/36/Detailed_view_on_middle_part_of_body_and_mirror_of_SLR_camera_Canon_FT-QL_without_lens.jpg",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "camera-front view of a lensless Canon FT QL (an FL-era body), taken nearly straight on (406 x 626 px). The 48 mm bore was fitted as a circle (167.6 px radius, residual 0.6 px) and used as the scale, and the flange band was unwrapped in polar coordinates. Read: body lug edges at about 100 / 143 and 216 / 261 degrees and the anticlockwise edge of the top lug at about 326 degrees, within about 2 degrees of the values scaled from US3906534A FIG. 2 (the top lug's clockwise end is ambiguous, with edges at about 8 and 24 degrees against 33); lug outer edge about 27 mm and plain flange face to about 25.8 mm; guide-pin notch about 357 to 2.5 degrees; body red dot at 359 degrees, 33.8 mm; body automatic-diaphragm lever blade at about 154 to 161 degrees, 16 to 19 mm. One low-resolution photograph: about ±2 degrees and ±0.3 mm on the flange, more for parts behind it. No mount screws could be identified on the flange face",
+      confidence: "low",
+    },
   ],
 
   openQuestions: [
     {
       issue:
-        "No dimensioned drawing of the FL (or common R/FL/FD) body flange or breech ring was found. Lug, claw, notch and pin angles and radii are scaled from US3906534A FIG. 2, which carries no dimensions and shows an FD-era lens; only the body flange is common with FL by Canon's own statement. The FL 28 mm photograph confirms the same wide-plus-two-narrow relief pattern on an FL ring, but only to about ±7 degrees.",
+        "No dimensioned drawing of the FL (or common R/FL/FD) body flange or breech ring was found. Lug, claw, notch and pin angles and radii are scaled from US3906534A FIG. 2, which carries no dimensions and shows an FD-era lens; only the body flange is common with FL by Canon's own statement. The lensless FT QL photograph [fl-ph2] reproduces lugs 2 and 3, the anticlockwise edge of lug 1 and the guide-pin notch on an FL-era body within about 2 degrees, but it is a photograph, so the values stay photo-scaled; the clockwise end of lug 1 is ambiguous on it (about 8 or 24 degrees against 33 on FIG. 2). The FL 28 mm photograph confirms the same wide-plus-two-narrow relief pattern on an FL ring, but only to about ±7 degrees.",
       affectedFields: ["cameraSideFeatures", "lensSideFeatures", "coreDimensions.cameraMountOuterDiameterMm"],
       candidateValues: [],
       resolution:
-        "Replace with a Canon service drawing of the FX / FT QL / Pellix mount flange or an FL breech ring, or a calibrated measurement of a body and lens. Searched without result: Canon patents US3906534A, US3051067A, US3081680A and US2826118A, Canon Camera Museum FX, FT QL, FTb and F-1 pages, Canon FT QL instructions, and web searches for FL / FT / Pellix service manuals and dimensioned mount drawings.",
+        "Replace with a Canon service drawing of the FX / FT QL / Pellix mount flange or an FL breech ring, or a calibrated measurement of a body and lens. Searched without result: Canon patents US3906534A, US3051067A, US3081680A and US2826118A, Canon Camera Museum FX, FT QL, FTb and F-1 pages, Canon FT QL instructions, and web searches for FL / FT / Pellix service manuals and dimensioned mount drawings. Pass 2 (2026-12-03): Google Patents searches for Canon Camera Co. 1959 to 1965 mount and automatic-diaphragm patents, and a Japanese search (キヤノン FDマウント FLマウント 寸法 図面 爪 角度 内径48mm), found nothing new; the later Canon FD mount patents citing US3906534A (US4322154A read in full; US4251134A, US4230403A by title) state no dimensions or angles; FT QL, FTb and Pellix service manuals exist only as paid copies (high5cameras.com and similar, not obtained). Lead not open to agents: the Japanese priority of US3906534A, utility model application 1972-103739 (JPS544981Y2), and pre-1971 Canon JP utility models for the Canonflex R and FL breech lock, all on J-PlatPat only.",
     },
     {
       issue:
@@ -435,11 +489,11 @@ const CANON_FL_MOUNT = {
     },
     {
       issue:
-        "The automatic diaphragm lever is placed from a single oblique photograph of one FL lens (FL 28 mm). Its travel, its direction of travel, the body-side actuating lever geometry and any lens-to-lens variation are not sourced.",
+        "The lens automatic-diaphragm lever is placed from a single oblique photograph of one FL lens (FL 28 mm) and the body lever from a single lensless FT QL photograph, about 10 degrees apart as photographed. The travel of either lever, the direction of travel, which face of the lens lever the body lever bears on, and any lens-to-lens variation are not sourced.",
       affectedFields: ["mechanicalCouplings"],
       candidateValues: [],
       resolution:
-        "Use a Canon FL lens or FX / FT QL body service manual, or the Canon FL automatic diaphragm patent if one can be identified.",
+        "Use a Canon FL lens or FX / FT QL body service manual, or the Canon FL automatic diaphragm patent if one can be identified (pass 2 found none on Google Patents).",
     },
     {
       issue:
@@ -450,7 +504,15 @@ const CANON_FL_MOUNT = {
     },
     {
       issue:
-        "Values still resting on fl-1 are stand-ins that the cited page does not carry: the effective clear aperture (set equal to the 48 mm bore), the 43.3 mm film-plane diameter (the 24 x 36 mm frame diagonal), and the schematic breech-collar marker. Body mount screws are set to unknown: the earlier four-screw 54 mm circle fell on the lug edge and had no source. The body index-dot radius is also unknown.",
+        "Pellix variant not modelled: a Wikipedia footnote [fl-1] says the FL P 38 mm f/2.8 carries a longer index pin that fits a deeper cut-out at the top of the Pellix's lens mount, so the Pellix guide-pin notch is deeper than on other FL bodies. No source gives its depth, and the lens's longer pin is not drawn.",
+      affectedFields: ["body-positioning-notch", "lens-positioning-pin", "mvp.profileModel"],
+      candidateValues: [],
+      resolution:
+        "Find a Pellix mount photograph or service drawing that shows the notch depth, then add a Pellix variant profile.",
+    },
+    {
+      issue:
+        "Values still resting on fl-1 are stand-ins that the cited page does not carry: the 43.3 mm film-plane diameter (the 24 x 36 mm frame diagonal) and the schematic breech-collar marker. The effective clear aperture, earlier a 48 mm stand-in marked secondary, is now unknown: only the 48 mm bore is sourced. Body mount screws are set to unknown: the earlier four-screw 54 mm circle fell on the lug edge and had no source, and the lensless FT QL photograph shows no identifiable screw head on the flange face at its resolution (one dark speck near 249 degrees, 25 mm, is not clearly a screw).",
       affectedFields: [
         "coreDimensions.effectiveClearApertureMm",
         "axialStack",

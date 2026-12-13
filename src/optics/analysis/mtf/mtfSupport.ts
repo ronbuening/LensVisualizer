@@ -14,6 +14,7 @@ import { measuredLineAbbe } from "../../chromatic/materialResolver.js";
 import { LINE_NM } from "../../chromatic/spectralLines.js";
 import type { PreparedGeometry } from "../../types.js";
 import { mtfFiniteConjugate, mtfFiniteObjectPoint } from "./mtfConjugates.js";
+import { isFiniteOnlyFocus } from "../../state/focusDistance.js";
 import {
   MTF_DEFAULT_GRID_CAP,
   MTF_ESTIMATED_DISPERSION_MAX_VD,
@@ -447,13 +448,16 @@ export function assessMtfSupport(
   }
   if (options.movementActive) return reject("active-movement", "MTF is unavailable while tilt or shift is active.");
   if (!mtfAxialImagePlane(state)) return rejectPath();
-  if (state.focusT !== 0) {
+  const finiteOnly = isFiniteOnlyFocus(lens);
+  if (finiteOnly || state.focusT !== 0) {
     const conjugate = mtfFiniteConjugate(state);
     // The audit validates both distance conventions after these shared eligibility checks.
     if (!conjugate || (!checks.axialConjugateAudit && !mtfFiniteObjectPoint(state, conjugate, 0)))
       return reject(
         "finite-conjugate-unavailable",
-        "Finite MTF requires an explicitly documented focus/zoom station and object-distance convention. Use infinity or a documented station; interpolated focus states are unavailable.",
+        finiteOnly
+          ? "MTF requires a source-certified finite focus station."
+          : "Finite MTF requires an explicitly documented focus/zoom station and object-distance convention. Use infinity or a documented station; interpolated focus states are unavailable.",
       );
     support.conjugate = conjugate;
     support.limitations.push(

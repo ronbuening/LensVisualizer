@@ -37,6 +37,7 @@ export type TeleconverterHost = Pick<
   | "attachedTeleconverter"
   | "opticalPath"
   | "projection"
+  | "focusRange"
   | "perspectiveControl"
   | "nominalFno"
   | "surfaces"
@@ -54,6 +55,7 @@ function hostFacts(host: TeleconverterHost | CanonicalLens): TeleconverterHost {
     acceptsTeleconverters: host.catalog.acceptsTeleconverters,
     opticalPath: host.opticalPath,
     projection: host.projection,
+    focusRange: host.focus.range,
     perspectiveControl: host.perspectiveControl,
     nominalFno: host.aperture.nominalFNumber ?? host.zoom?.stations.map((station) => station.nominalFNumber!),
     surfaces: host.surfaces as unknown as TeleconverterHost["surfaces"],
@@ -217,7 +219,7 @@ export function teleconverterGeometry(
  * Decide whether a converter can be mounted on a host lens.
  *
  * Fit needs a shared mount and either a universal converter or a host that declares acceptance. The remaining rules
- * reject systems the engine cannot compose faithfully: folded paths, fisheye projections, perspective-control
+ * reject systems the engine cannot compose faithfully: finite-only hosts, folded paths, fisheye projections, perspective-control
  * movement (the converter is camera-fixed while the movement model poses the whole prescription), and any state
  * where the glass would touch — including a host plate the converter's body would have to occupy.
  *
@@ -231,6 +233,7 @@ export function teleconverterCompatibility(
 ): TeleconverterCompatibility {
   const host = hostFacts(input);
   const tc = converterFacts(converter);
+  if (host.focusRange !== undefined) return { ok: false, reason: "finite-focus-host" };
   const hostMounts: readonly string[] = host.lensMounts ?? [];
   if (!tc.lensMounts.some((mount) => hostMounts.includes(mount))) return { ok: false, reason: "mount" };
   if (host.attachedTeleconverter) return { ok: false, reason: "stacked" };

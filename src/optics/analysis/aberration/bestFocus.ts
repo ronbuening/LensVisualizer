@@ -1,5 +1,6 @@
 /** Weighted axial best focus, preserving its own full layout coordinate system. */
 
+import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import type { LayoutResult } from "../../../types/optics.js";
 import { doLayout } from "../../state/layout.js";
 import { runtimeView } from "../../prescription/runtimeView.js";
@@ -31,6 +32,7 @@ export function computeImagePlaneZAtFocus(request: AnalysisRequest): number {
 
 /** Bokeh shares its already-computed layout so each preview keeps its own focus coordinates. */
 export function computeBestFocusZFromLayout(request: AnalysisRequest, layout: LayoutResult): number {
+  assertFiniteFocusAnalysisAvailable("spherical-aberration", request.preparedGeometry.lens);
   const L = runtimeView(request.preparedGeometry.lens);
   const lastSurfZ = layout.z[L.N - 1];
   const imagePlaneZ = layout.imgZ;

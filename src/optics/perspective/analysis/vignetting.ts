@@ -6,6 +6,7 @@
  * separate so no active-pose center normalization can hide real losses.
  */
 
+import { assertFiniteFocusAnalysisAvailable } from "../../analysis/analysisMovementSupport.js";
 import { signedVerticalSensorUvs } from "../../analysis/sampling.js";
 
 import type { AnalysisRequest } from "../../analysis/request.js";
@@ -200,6 +201,7 @@ export function computePerspectiveVignettingAnalysis(
   request: AnalysisRequest,
   options: PerspectiveVignettingOptions = perspectiveAnalysisSamplingPlan(request).vignetting,
 ): PerspectiveVignettingAnalysis {
+  assertFiniteFocusAnalysisAvailable("vignetting", request.preparedGeometry.lens);
   const context = request.perspectiveTraceContext;
   if (!context) throw new Error("Movement-aware analysis requires a PerspectiveTraceContext");
   const { stopSemiDiameterMm, entrancePupilSemiDiameterMm: pupilSemiDiameterMm } = request.aperture;

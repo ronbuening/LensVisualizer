@@ -77,6 +77,7 @@ export {
   ORTHOGONAL_PUPIL_FAN_SAMPLE_COUNT,
 } from "./analysis/aberration/types.js";
 export { createAnalysisComputationContext } from "./analysis/analysisContext.js";
+export { modeledFiniteHalfField, solveModeledFiniteChiefRay } from "./analysis/pupils/finiteObjectField.js";
 export type { AnalysisComputationContext, AnalysisComputationContextParams } from "./analysis/analysisContext.js";
 export { analysisJobs, analysisPreviewJobs } from "./analysis/analysisJobs.js";
 export {

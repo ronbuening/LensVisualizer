@@ -51,6 +51,9 @@ the dark-mode lightness band, and brighter candidates fail it. No five-hue set k
 color-vision deficiencies, so charts pair these colors with direct labels or marker shapes. `themes.test.ts` checks
 five distinct slots with 3:1 panel contrast in every variant; holiday themes leave the token alone.
 
+`compareSeries` is the lens A / lens B pair for lens comparison. It reuses `chartSeries` slots 0 and 1 in every variant,
+so the pair inherits their validation; lens B always carries a second cue (a square marker against A's round one).
+
 ## Steps to Change an Existing Color
 
 Change it in all variants where it appears, including `holidayThemes.ts` overrides. Search the

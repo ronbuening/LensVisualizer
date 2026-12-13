@@ -226,6 +226,16 @@ export const SUMITA_GLASS_ENTRIES: readonly GlassEntry[] = [
     source:
       "SUMITA Zemax all-glass catalog 2025-11-07 including discontinued glasses; vendor formula-3 polynomial for K5.",
   },
+  /* K11: exact row for the Kodak US 2,380,207 rear crown (2026-11-21). */
+  {
+    name: "K11",
+    vendor: "Sumita",
+    polynomial: [2.221166, -0.009241823, 0.01072974, 0.0001519675, 2.472143e-6, 1.510953e-7],
+    nd: 1.50013,
+    vd: 61.6,
+    source:
+      "SUMITA all-glass Zemax catalog (2025-11-07), formula-1 coefficients for K11; https://www.sumita-opt.co.jp/en/download/",
+  },
   {
     name: "LAFN2",
     vendor: "Sumita",
@@ -275,6 +285,16 @@ export const SUMITA_GLASS_ENTRIES: readonly GlassEntry[] = [
     code6: "699300",
     source:
       "SUMITA Zemax all-glass catalog 2025-11-07 including discontinued glasses; vendor formula-3 polynomial for SF15.",
+  },
+  /* SF12: spectral proxy for the Leitz US 2,622,478 flint (2026-11-21). */
+  {
+    name: "SF12",
+    vendor: "Sumita",
+    polynomial: [2.636421, -0.008315404, 0.02628242, 0.000840846, -7.455135e-6, 5.438102e-6],
+    nd: 1.64831,
+    vd: 33.8,
+    source:
+      "SUMITA all-glass Zemax catalog (2025-11-07), formula-1 coefficients for SF12; https://www.sumita-opt.co.jp/en/download/",
   },
   {
     name: "BASF7",
@@ -416,6 +436,16 @@ export const SUMITA_GLASS_ENTRIES: readonly GlassEntry[] = [
     code6: "613369",
     source:
       "SUMITA Zemax all-glass catalog 2025-11-07 including discontinued glasses; vendor formula-3 polynomial for F3.",
+  },
+  /* SF13: spectral proxy for the Paillard US 2,744,445 dense flint (2026-11-21). */
+  {
+    name: "SF13",
+    vendor: "Sumita",
+    polynomial: [2.919217, -0.01196333, 0.03299643, 0.002736291, -0.0002047521, 2.318136e-5],
+    nd: 1.74077,
+    vd: 27.7,
+    source:
+      "SUMITA all-glass Zemax catalog (2025-11-07), formula-1 coefficients for SF13; https://www.sumita-opt.co.jp/en/download/",
   },
   {
     name: "BAF12",
@@ -709,6 +739,16 @@ export const SUMITA_GLASS_ENTRIES: readonly GlassEntry[] = [
     source:
       "SUMITA Zemax all-glass catalog 2025-11-07 including discontinued glasses; vendor formula-1 polynomial for discontinued BASF3.",
   },
+  /* BASF4: spectral proxy for the Bielicke US 1,888,156 barium flint (2026-11-21). */
+  {
+    name: "BASF4",
+    vendor: "Sumita",
+    polynomial: [2.661918, -0.01123772, 0.01866916, 0.002276675, -0.0002282323, 1.48979e-5],
+    nd: 1.65128,
+    vd: 38.3,
+    source:
+      "SUMITA all-glass Zemax catalog (2025-11-07), formula-1 coefficients for BASF4; https://www.sumita-opt.co.jp/en/download/",
+  },
   {
     name: "K-LaK10",
     vendor: "Sumita",
@@ -817,6 +857,44 @@ export const SUMITA_GLASS_ENTRIES: readonly GlassEntry[] = [
     PgF: 0.5434,
     source:
       "SUMITA official all-glass Zemax catalog header2026/08/21; accessed2026-10-31. Legacy LAKN4 literal formula1 row; no source supplier, melt, chemistry or process identity implied. https://www.sumita-opt.co.jp/en/download/",
+  },
+  {
+    name: "BAF1",
+    vendor: "Sumita",
+    nd: 1.5569,
+    vd: 48.5,
+    polynomial: [2.380719, -0.008862855, 0.01413266, 0.0007781352, -6.104011e-5, 4.165232e-6],
+    code6: "557485",
+    source:
+      "SUMITA official all-glass Zemax catalog 2025-11-07 including discontinued glasses; legacy BAF1 formula-1 row. https://www.sumita-opt.co.jp/en/download/ (accessed 2026-11-25).",
+  },
+  /* LF7, BALF6 and KZF2: exact rows for the Schacht Travegon 35mm and Leica Super-Angulon 21mm f/4 (2026-11-20). */
+  {
+    name: "LF7",
+    vendor: "Sumita",
+    polynomial: [2.42488, -0.007996794, 0.01885122, 0.000431583, 8.179374e-6, 1.572052e-6],
+    nd: 1.57501,
+    vd: 41.3,
+    source:
+      "SUMITA all-glass Zemax catalog (2025-11-07), formula-1 coefficients for LF7; https://www.sumita-opt.co.jp/en/download/",
+  },
+  {
+    name: "BALF6",
+    vendor: "Sumita",
+    polynomial: [2.481179, -0.009366379, 0.01529493, 0.0003339513, -1.845922e-6, 5.775652e-7],
+    nd: 1.58904,
+    vd: 53.2,
+    source:
+      "SUMITA all-glass Zemax catalog (2025-11-07), formula-1 coefficients for BALF6; https://www.sumita-opt.co.jp/en/download/",
+  },
+  {
+    name: "KZF2",
+    vendor: "Sumita",
+    polynomial: [2.302323, -0.01089367, 0.01293123, 0.0004196721, -1.913714e-5, 1.530982e-6],
+    nd: 1.52944,
+    vd: 51.8,
+    source:
+      "SUMITA all-glass Zemax catalog (2025-11-07), formula-1 coefficients for KZF2; https://www.sumita-opt.co.jp/en/download/",
   },
   /* Exact patent coordinates for the Leitz US 1,899,934 Figure 1 L3 dense flint (nD 1.6890 / V 31.2). */
   {

@@ -6,6 +6,7 @@
  * diagram rays, but return compact data contracts for analysis tabs.
  */
 
+import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import type { PreparedGeometry } from "../../types.js";
 
 import type {
@@ -186,6 +187,7 @@ export function computeLongitudinalChromaticFocus(
     longitudinalFractions: request.sampling.chromaticLongitudinalFractions,
   },
 ): LongitudinalChromaticFocusResult | null {
+  assertFiniteFocusAnalysisAvailable("chromatic", request.preparedGeometry.lens);
   const { preparedGeometry: state } = request;
   const L = runtimeView(state.lens);
   const zPos = state.z as number[];
@@ -407,6 +409,7 @@ export function computeLateralColorCurve(
     fieldFractions: request.sampling.chromaticLateralFieldFractions ?? request.sampling.fieldCurvatureFieldFractions,
   },
 ): LateralColorCurveResult | null {
+  assertFiniteFocusAnalysisAvailable("chromatic", request.preparedGeometry.lens);
   const { preparedGeometry: state } = request;
   const { focusT, zoomT, aberrationT } = state;
   const L = runtimeView(state.lens);

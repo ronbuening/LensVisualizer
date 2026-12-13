@@ -10,6 +10,7 @@ import type {
 import comparisonReducer from "../../../../src/comparison/comparisonReducer.js";
 import lensReducer, {
   createInitialState,
+  normalizeFixedFocus,
   SET_LENS_A,
   SET_LENS_B,
   SET_OPTICAL_CONFIGURATION,
@@ -37,6 +38,7 @@ import lensReducer, {
   SET_PATENT_STATION,
   SET_PANEL_EXPANDED,
   SET_ANALYSIS_TAB,
+  SET_ANALYSIS_PRESENTATION,
   SET_GROUP_MOVEMENT,
   SET_SELECTED_ELEMENT,
   APPLY_URL_VIEW_STATE,
@@ -57,6 +59,19 @@ const CATALOG_KEYS = ["nikon_58", "canon_50", "zeiss_35"];
 function makeState() {
   return createInitialState({}, {}, true, CATALOG_KEYS);
 }
+
+it("normalizes URL and reducer focus requests only for resolved single fixed-focus lenses", () => {
+  const fixed = { kind: "fixed" } as const;
+  const requested = createInitialState({}, { focus: 1 }, true, CATALOG_KEYS);
+  const resolved = normalizeFixedFocus(requested, fixed);
+  expect(resolved.sliders.focusT).toBe(0);
+  const restored = lensReducer(resolved, { type: APPLY_URL_VIEW_STATE, state: { focus: 0.5 } });
+  expect(normalizeFixedFocus(restored, fixed).sliders.focusT).toBe(0);
+  expect(normalizeFixedFocus(restored, { kind: "finite", farFocusM: 0.6 })).toBe(restored);
+  expect(normalizeFixedFocus(restored, undefined)).toBe(restored);
+  const comparison = createInitialState({}, { focus: 1, comparing: true }, true, CATALOG_KEYS);
+  expect(normalizeFixedFocus(comparison, fixed)).toBe(comparison);
+});
 
 const SLICES: Array<keyof LensState> = ["lens", "display", "rays", "sliders", "sharedSliders", "panels", "overlays"];
 
@@ -543,6 +558,19 @@ describe("lensReducer", () => {
     });
   });
 
+  describe("SET_ANALYSIS_PRESENTATION", () => {
+    it("starts side by side, switches to overlay and ignores an unknown presentation", () => {
+      expect(state.panels.analysisPresentation).toBe("side");
+      const overlay = lensReducer(state, { type: SET_ANALYSIS_PRESENTATION, presentation: "overlay" });
+      expect(overlay.panels.analysisPresentation).toBe("overlay");
+      expect(lensReducer(overlay, { type: SET_ANALYSIS_PRESENTATION, presentation: "stacked" as "side" })).toBe(
+        overlay,
+      );
+      const restored = lensReducer(overlay, { type: APPLY_URL_VIEW_STATE, state: { analysisPresentation: "side" } });
+      expect(restored.panels.analysisPresentation).toBe("side");
+    });
+  });
+
   describe("SET_GROUP_MOVEMENT", () => {
     it("opens directly to a movement mode", () => {
       const next = lensReducer(state, { type: SET_GROUP_MOVEMENT, open: true, mode: "zoom" });
@@ -814,6 +842,7 @@ describe("lensReducer — action constant exports", () => {
       SET_PATENT_STATION,
       SET_PANEL_EXPANDED,
       SET_ANALYSIS_TAB,
+      SET_ANALYSIS_PRESENTATION,
       SET_SELECTED_ELEMENT,
       APPLY_URL_VIEW_STATE,
       SET_OVERLAY,

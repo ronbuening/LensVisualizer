@@ -29,6 +29,9 @@ import {
   computeZoomPair,
 } from "../../../src/comparison/comparisonSliders.js";
 import themes from "../../../src/utils/theme/themes.js";
+import { PanelStateContext } from "../../../src/utils/state/LensContext.js";
+import { createInitialState } from "../../../src/utils/state/lensReducer.js";
+import { CATALOG_KEYS } from "../../../src/utils/catalog/lensCatalog.js";
 
 type PanelProps = {
   panelId: string;
@@ -121,21 +124,25 @@ describe("ComparisonLayout", () => {
     };
     render(
       createElement(
-        ComparisonSliderContext.Provider,
-        { value: controls },
-        createElement(ComparisonContent, {
-          theme: themes.dark,
-          isWide: false,
-          lensKeyA: "zoom",
-          lensKeyB: "pc",
-          comparisonLenses: { LA, LB },
-          scaleRatios: null,
-          maxHeaderHeight: 0,
-          onHeaderHeight: vi.fn(),
-          dispatch: vi.fn(),
-          showEffectiveFocalLength: false,
-          showEffectiveAperture: false,
-        }),
+        PanelStateContext.Provider,
+        { value: createInitialState({}, {}, true, CATALOG_KEYS).panels },
+        createElement(
+          ComparisonSliderContext.Provider,
+          { value: controls },
+          createElement(ComparisonContent, {
+            theme: themes.dark,
+            isWide: false,
+            lensKeyA: "zoom",
+            lensKeyB: "pc",
+            comparisonLenses: { LA, LB },
+            scaleRatios: null,
+            maxHeaderHeight: 0,
+            onHeaderHeight: vi.fn(),
+            dispatch: vi.fn(),
+            showEffectiveFocalLength: false,
+            showEffectiveAperture: false,
+          }),
+        ),
       ),
     );
     const expectBothPanes = (interacting: boolean) => {

@@ -43,7 +43,11 @@ import useLensComputation from "../../../../../src/components/hooks/useLensCompu
 import { MtfWorkerClient, mtfJobForRequest } from "../../../../../src/components/hooks/mtfWorkerClient.js";
 import { createAnalysisRequest } from "../../../../../src/optics/analysis.js";
 import { mtfSweepFields } from "../../../../../src/components/display/analysis/mtf/mtfPresentation.js";
-import { MTF_EXPORT_DISCLAIMER } from "../../../../../src/components/display/analysis/mtf/mtfExportContext.js";
+import {
+  buildMtfExportContext,
+  MTF_EXPORT_DISCLAIMER,
+} from "../../../../../src/components/display/analysis/mtf/mtfExportContext.js";
+import { createTemplate } from "../../../../../src/lensBuilder/draft.js";
 
 // The fixture's authored image plane sits far from its paraxial focus, so Auto refocuses it.
 const L = buildSimplePositiveElementLens();
@@ -2979,6 +2983,38 @@ describe("MTF aperture sweeps", () => {
 });
 
 describe("MTF zoom sweeps", () => {
+  it("disables the infinity zoom sweep and export label for a finite-only zoom", () => {
+    const preferences = { ...DEFAULT_MTF_PREFERENCES, advanced: true, view: "zoom" } as const;
+    localStorage.setItem(MTF_PREFERENCES_KEY, JSON.stringify(preferences));
+    const lens = build({
+      ...createTemplate(),
+      focus: { closeFocusM: 1, range: { kind: "fixed" } },
+      zoom: { stations: [{ focalLengthMm: 48 }, { focalLengthMm: 50 }] },
+      gaps: { "6": { label: "BF", values: [[43.29], [43.29]] } },
+    });
+    const preparedState = prepareRuntimeState(lens, 0, 0);
+    const [request, settings] = mtfInputs(preparedState, referenceOptions);
+    expect(lens.isZoom).toBe(true);
+    expect(mtfZoomRequests(lens, request)).toEqual([]);
+    render(<MtfTab L={lens} t={mockTheme} preparedState={preparedState} currentEPSD={1} currentPhysStopSD={1} />);
+    expect(
+      screen.getByText("MTF requires a source-certified finite focus station.", { selector: '[role="status"]' }),
+    ).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Zoom" })).toBeNull();
+    const context = buildMtfExportContext({
+      lens,
+      result: computeMtf(request, settings),
+      preferences,
+      focalLengthMm: lens.EFL,
+      zoomT: 0,
+      focusT: 0,
+      link: "https://example.com",
+      date: new Date(0),
+    });
+    expect(context.station).toContain("focus distance not established");
+    expect(context.zoom_sweep).toBeUndefined();
+  });
+
   it.each([
     { view: "zoom", entry: "switch" },
     { view: "aperture", entry: "switch" },

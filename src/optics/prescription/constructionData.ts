@@ -82,6 +82,10 @@ export function canonicalConstructionData(lens: CanonicalLens): LensConstruction
     perspectiveControl: lens.perspectiveControl,
     nominalFno: aperture.nominalFNumber ?? list(zoom?.stations.map((station) => station.nominalFNumber)),
     closeFocusM: focus.closeFocusM,
+    ...(focus.range && {
+      focusRange: focus.range,
+      zoomFarFocusM: list(zoom?.stations.map((station) => station.farFocusM)),
+    }),
     focusPositions: focus.keyframes,
     focusStep: focus.step,
     focusDescription: focus.description,

@@ -136,7 +136,7 @@ export function createAnalysisComputationContext(
     },
     perspectiveCacheKey,
     movementActive: perspectiveTraceContext?.pose.active ?? false,
-    sectionAvailability: (section) => analysisSectionAvailability(section, perspectiveTraceContext),
+    sectionAvailability: (section) => analysisSectionAvailability(section, perspectiveTraceContext, preparedState.lens),
     ...perspectiveJobs,
     computeFocusBreathingSeries: () => (breathingSeries ??= computeFocusBreathingSeries(request)),
     computeChromaticFieldFocusSummary: () => {

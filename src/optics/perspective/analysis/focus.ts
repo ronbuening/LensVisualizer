@@ -1,5 +1,6 @@
 /** Sensor-locked signed blur, best-focus, and bokeh footprints for moved lenses. */
 
+import { assertFiniteFocusAnalysisAvailable } from "../../analysis/analysisMovementSupport.js";
 import type { AnalysisRequest } from "../../analysis/request.js";
 import { perspectiveAnalysisSamplingPlan } from "../../analysis/perspectiveAnalysisSampling.js";
 import { buildBokehRadialProfile, classifyBokehBrightnessCharacter } from "../../analysis/aberration/radialProfile.js";
@@ -109,6 +110,7 @@ export function computePerspectiveFocusAnalysis(
   request: AnalysisRequest,
   options: PerspectiveFocusOptions = perspectiveAnalysisSamplingPlan(request).focus,
 ): PerspectiveFocusAnalysis {
+  assertFiniteFocusAnalysisAvailable("bokeh", request.preparedGeometry.lens);
   const context = request.perspectiveTraceContext;
   if (!context) throw new Error("Movement-aware analysis requires a PerspectiveTraceContext");
   const { stopSemiDiameterMm } = request.aperture;

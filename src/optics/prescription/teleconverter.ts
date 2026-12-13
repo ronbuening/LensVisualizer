@@ -12,11 +12,7 @@
 
 import type { LensDataV2Input, TeleconverterDataV2Input } from "../../types/lensDataV2.js";
 import type { AnnotationData, ElementData, LensData, LensProjectionConfig, SurfaceData } from "../../types/optics.js";
-import type {
-  TeleconverterData,
-  TeleconverterGeometry,
-  TeleconverterIncompatibility,
-} from "../../types/teleconverter.js";
+import type { TeleconverterData, TeleconverterGeometry } from "../../types/teleconverter.js";
 import { IMAGE_FORMAT_BY_ID, isImageFormatId } from "../../utils/catalog/lensTaxonomy.js";
 import { projectionFieldAngleForImageHeight, projectionImageHeightForAngle } from "../field/projection.js";
 import { buildLabelIndex } from "./compileLabels.js";
@@ -50,11 +46,14 @@ export function teleconverterCompatibility(
 const JUNCTION_GAP_LABEL = "D(TC)";
 
 /** Thrown when a converter cannot be composed onto a host; `reason` is the failing fit rule. */
-export class TeleconverterAttachError extends Error {
-  readonly reason: TeleconverterIncompatibility | "first-order";
+type TeleconverterAttachReason = Extract<ReturnType<typeof fitTeleconverter>, { ok: false }>["reason"] | "first-order";
 
-  constructor(hostKey: string, tcKey: string, reason: TeleconverterIncompatibility | "first-order") {
-    super(`Teleconverter "${tcKey}" cannot be attached to lens "${hostKey}": ${reason}`);
+export class TeleconverterAttachError extends Error {
+  readonly reason: TeleconverterAttachReason;
+
+  constructor(hostKey: string, tcKey: string, reason: TeleconverterAttachReason) {
+    const message = reason === "finite-focus-host" ? "the host has a finite-only focus range" : reason;
+    super(`Teleconverter "${tcKey}" cannot be attached to lens "${hostKey}": ${message}`);
     this.name = "TeleconverterAttachError";
     this.reason = reason;
   }

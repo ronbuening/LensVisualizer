@@ -13,6 +13,8 @@ import {
   closeFocusFieldAngleDegForRuntimeLens,
   entrancePupilAtState,
   conjugateKForRuntimeLens as conjugateK,
+  modeledFocusDistanceAt,
+  paraxialObjectVergenceForRuntimeLens,
 } from "../../../src/optics/state/fieldAdapters.js";
 import {
   focusLabelDistanceM,
@@ -22,8 +24,14 @@ import {
 } from "../../../src/optics/first-order/format.js";
 import { traceRay, traceRayChromatic } from "../../../src/optics/trace/rayAdapters.js";
 import { computeChromaticRayFanSpread } from "../../../src/optics/chromatic/chromaticTrace.js";
-import { FOCUS_INFINITY_CUTOFF } from "../../../src/optics/state/focusDistance.js";
-import { eflAtFocus } from "../../../src/optics/first-order/focusBreathing.js";
+import {
+  FOCUS_INFINITY_CUTOFF,
+  farFocusAtZoom,
+  focusDistanceAt,
+  isInfinityFocus,
+  remapFocusAcrossZoom,
+} from "../../../src/optics/state/focusDistance.js";
+import { eflAtFocus, eflAtPreparedState } from "../../../src/optics/first-order/focusBreathing.js";
 import { sag } from "../../../src/optics/geometry/surfaceProfile.js";
 import type { RuntimeLens, ChromaticChannel, RayTraceResult } from "../../../src/types/optics.js";
 import { resolveAberrationThickness, resolveVariableThickness } from "../../../src/optics/state/stationTables.js";
@@ -37,6 +45,8 @@ import {
   buildSimplePositiveElementLens,
   buildTirLens,
   buildVariableStopGapLens,
+  finiteFocusLensFile,
+  finiteFocusZoomFile,
 } from "./testLensFixtures.js";
 
 describe("marketedCloseFocusNote", () => {
@@ -124,6 +134,121 @@ describe("focus labels", () => {
   it("keeps the slider convention where the focus control moves no gap", () => {
     const L = buildLayoutLens([5, 5, 80]);
     expect(focusLabelDistanceM(0.5, L)).toBeCloseTo(L.closeFocusM / 0.5, 12);
+  });
+});
+
+describe("finite-only focus", () => {
+  it("accepts a runtime lens with no own focus-range property", () => {
+    const { focusRange: _, ...legacyShape } = buildImageGapFocusLens([47.5362, 50]);
+    const lens: RuntimeLens = legacyShape;
+    expect(isInfinityFocus(lens, 0)).toBe(true);
+  });
+
+  it("preserves the legacy cutoff and solves the finite object at every focus position", () => {
+    const legacy = buildImageGapFocusLens([47.5362, 50]);
+    const finite = buildLens(finiteFocusLensFile());
+    const stateAt = (t: number) => prepareRuntimeState(finite, t, 0);
+    const distanceAt = (t: number) => {
+      const state = stateAt(t);
+      return (1 / paraxialObjectVergenceForRuntimeLens(t, 0, finite) + state.totalTrack) / 1000;
+    };
+    const farM = distanceAt(0);
+    const closeM = distanceAt(1);
+    expect(focusDistanceAt(0.5, finite)).toBeCloseTo(0.4, 14);
+    expect(formatDist(0, finite)).toBe("59 cm");
+    for (const t of [0, 0.002, 0.003, 0.5, 1]) {
+      const infinity = t < 0.003;
+      expect(isInfinityFocus(legacy, t)).toBe(infinity);
+      expect(focusLabelDistanceM(t, legacy) === Infinity).toBe(infinity);
+      expect(focusDistanceAt(t, legacy) === null).toBe(infinity);
+      expect(isInfinityFocus(finite, t)).toBe(false);
+      const slope = conjugateK(t, 0, finite);
+      expect(slope).toBeGreaterThan(0);
+      const { surfaces } = stateAt(t);
+      const image = traceParaxialSurfaces(surfaces, 1, slope);
+      expect(image.y + surfaces.at(-1)!.d * image.u).toBeCloseTo(0, 12);
+      expect(focusLabelDistanceM(t, finite)).toBeCloseTo(1 / ((1 - t) / farM + t / closeM), 12);
+      expect(closeFocusFieldAngleDegForRuntimeLens(10, t, 0, finite)).toBe(10);
+    }
+  });
+
+  it("falls back to a finite convention and resolves fixed focus to the sole geometry", () => {
+    const file = finiteFocusLensFile();
+    file.focus = { range: { kind: "fixed" }, closeFocusM: 0.6 };
+    file.gaps = { "2": { values: [[52.5]] } };
+    const fixed = buildLens(file);
+    const uncompiled = { ...fixed };
+    expect(prepareRuntimeState(fixed, 1, 0)).toBe(prepareRuntimeState(fixed, 0, 0));
+    expect(modeledFocusDistanceAt(1, fixed)).toBe(modeledFocusDistanceAt(0, fixed));
+    expect(modeledFocusDistanceAt(0.5, uncompiled)).toBe(0.6);
+    expect(formatDist(0.5, uncompiled)).toBe("60 cm");
+    expect(remapFocusAcrossZoom(1, fixed, 0, 1)).toBe(0);
+  });
+
+  it("remaps distance across zoom, clamps to the new endpoints, and traces EFL at low focus controls", () => {
+    const zoom = buildLens(finiteFocusZoomFile());
+    const remapped = remapFocusAcrossZoom(0, zoom, 0, 1);
+    expect(remapped).toBeGreaterThan(0);
+    expect(focusDistanceAt(remapped, zoom, 1)).toBeCloseTo(0.6, 14);
+    expect(remapFocusAcrossZoom(0, zoom, 1, 0)).toBe(0);
+    expect(remapFocusAcrossZoom(1, zoom, 0, 1)).toBe(1);
+    const state = prepareRuntimeState(zoom, 0.002, 0.5);
+    const expected = -1 / traceParaxialSurfaces(state.surfaces, 1, 0, { skipLastTransfer: true }).u;
+    expect(eflAtFocus(0.002, 0.5, zoom)).toBe(expected);
+    expect(eflAtPreparedState(state)).toBe(expected);
+    expect(eflAtZoom(0.5, zoom)).not.toBe(expected);
+  });
+
+  it("reads every authored far distance exactly at its station control", () => {
+    const values = [1e15, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.3];
+    const zoom = { ...buildLens(finiteFocusZoomFile()), zoomFarFocusM: values };
+    expect(values.map((_, index) => farFocusAtZoom(index / 7, zoom))).toEqual(values);
+    expect(farFocusAtZoom(2, zoom)).toBe(0.3);
+    expect(farFocusAtZoom(-1, zoom)).toBe(1e15);
+    expect(farFocusAtZoom(2.5 / 7, zoom)).toBeCloseTo(0.45, 14);
+
+    const fixed: RuntimeLens = { ...zoom, focusRange: { kind: "fixed" }, zoomCloseFocusM: [1e15, 0.3] };
+    expect(farFocusAtZoom(1, fixed)).toBe(0.3);
+    expect(focusDistanceAt(0.3, fixed, 1)).toBe(0.3);
+  });
+
+  it("returns exact finite endpoints, including equal and nearly equal distances", () => {
+    const zoom = buildLens(finiteFocusZoomFile());
+    const fixed: RuntimeLens = {
+      ...zoom,
+      closeFocusM: 0.81,
+      zoomCloseFocusM: undefined,
+      focusRange: { kind: "fixed" },
+    };
+    const equal: RuntimeLens = { ...fixed, focusRange: { kind: "finite", farFocusM: 0.81 }, zoomFarFocusM: undefined };
+    for (const t of [-0.2, 0, 0.3, 1, 1.2]) {
+      expect(focusDistanceAt(t, fixed)).toBe(0.81);
+      expect(focusDistanceAt(t, equal)).toBe(0.81);
+      expect(remapFocusAcrossZoom(t, equal, 0, 1)).toBe(0);
+    }
+
+    const narrow: RuntimeLens = {
+      ...equal,
+      closeFocusM: 0.73,
+      zoomFarFocusM: [0.8, 0.7300000000000001],
+      zoomCloseFocusM: [0.73, 0.73],
+    };
+    expect(focusDistanceAt(-0.2, narrow, 1)).toBe(0.7300000000000001);
+    expect(focusDistanceAt(1.2, narrow, 1)).toBe(0.73);
+    expect(remapFocusAcrossZoom(1, narrow, 0, 1)).toBe(1);
+    expect(remapFocusAcrossZoom(0.3, narrow, 1, 1)).toBe(0.3);
+    expect(remapFocusAcrossZoom(1.2, narrow, 1, 1)).toBe(1);
+    expect(remapFocusAcrossZoom(-0.2, narrow, 1, 1)).toBe(0);
+    expect(remapFocusAcrossZoom(NaN, narrow, 1, 1)).toBe(0);
+  });
+
+  it("preserves reciprocal distance across zoom for an interpolated or clamped focus control", () => {
+    const zoom = buildLens(finiteFocusZoomFile());
+    const mid = remapFocusAcrossZoom(0.5, zoom, 1, 0);
+    expect(mid).toBeCloseTo(5 / 56, 14);
+    expect(focusDistanceAt(mid, zoom, 0)).toBeCloseTo(focusDistanceAt(0.5, zoom, 1)!, 14);
+    expect(remapFocusAcrossZoom(-1, zoom, 0, 1)).toBe(remapFocusAcrossZoom(0, zoom, 0, 1));
+    expect(remapFocusAcrossZoom(2, zoom, 0, 1)).toBe(1);
   });
 });
 

@@ -11,6 +11,7 @@ import { ENABLE_EDGE_PROJECTION } from "../featureFlags.js";
 import { DEFAULT_COLOR_TRACING, DEFAULT_RAY_TRACKS_FOCUS } from "../appConfig.js";
 import { readSystemThemePreferences } from "../theme/themePreferences.js";
 import {
+  isAnalysisPresentation,
   isAnalysisTabId,
   isDesktopView,
   isOffAxisMode,
@@ -23,6 +24,8 @@ import {
 } from "../../types/state.js";
 import { isGroupMovementMode } from "../../types/groupMovement.js";
 import { isImageSurfaceSection } from "../../types/imageSurfaceSection.js";
+import type { RuntimeLens } from "../../types/optics.js";
+import { isFixedFocus } from "../../optics/optics.js";
 import comparisonReducer from "../../comparison/comparisonReducer.js";
 import { VIEW_STATE_FIELDS } from "./lensViewUrlState.js";
 
@@ -48,6 +51,7 @@ export const SET_PATENT_POSITIONS = "SET_PATENT_POSITIONS";
 export const SET_PATENT_STATION = "SET_PATENT_STATION";
 export const SET_PANEL_EXPANDED = "SET_PANEL_EXPANDED";
 export const SET_ANALYSIS_TAB = "SET_ANALYSIS_TAB";
+export const SET_ANALYSIS_PRESENTATION = "SET_ANALYSIS_PRESENTATION";
 export const SET_GROUP_MOVEMENT = "SET_GROUP_MOVEMENT";
 export const SET_IMAGE_SECTION = "SET_IMAGE_SECTION";
 export const SET_SELECTED_ELEMENT = "SET_SELECTED_ELEMENT";
@@ -108,6 +112,17 @@ const PANEL_FIELDS = new Set([
   "groupMovementOpen",
 ]);
 const OVERLAY_FIELDS = new Set(["showAbout", "showAboutSite", "showOpticsPrimer", "showAberrationsPrimer"]);
+
+/**
+ * Resolve the single-lens slider once its active prescription is available.
+ * @param state - initialized or reduced viewer state
+ * @param focusRange - active prescription's focus range, if declared
+ * @returns viewer state at the sole focus coordinate for a fixed-focus lens
+ */
+export function normalizeFixedFocus(state: LensState, focusRange: RuntimeLens["focusRange"]): LensState {
+  if (state.lens.comparing || state.sliders.focusT === 0 || !isFixedFocus({ focusRange })) return state;
+  return { ...state, sliders: { ...state.sliders, focusT: 0 } };
+}
 
 /**
  * Build the initial state by merging URL > prefs > defaults.
@@ -196,6 +211,7 @@ export function createInitialState(
       analysisDrawerTab:
         urlState.analysisDrawerTab ??
         (isAnalysisTabId(prefs.analysisDrawerTab) ? prefs.analysisDrawerTab : "aberrations"),
+      analysisPresentation: urlState.analysisPresentation ?? "side",
       zoomPanActive: false,
       groupMovementOpen: urlState.groupMovementOpen ?? false,
       groupMovementMode: urlState.groupMovementMode ?? "focus",
@@ -367,6 +383,10 @@ export default function lensReducer(state: LensState, action: LensAction): LensS
       if (!isAnalysisTabId(action.tab)) return state;
       return { ...state, panels: { ...state.panels, analysisDrawerTab: action.tab } };
 
+    case SET_ANALYSIS_PRESENTATION:
+      if (!isAnalysisPresentation(action.presentation)) return state;
+      return { ...state, panels: { ...state.panels, analysisPresentation: action.presentation } };
+
     case SET_IMAGE_SECTION:
       if (!isImageSurfaceSection(action.section)) return state;
       return { ...state, panels: { ...state.panels, imageSection: action.section } };
@@ -410,6 +430,9 @@ export default function lensReducer(state: LensState, action: LensAction): LensS
         panels.groupMovementMode = urlState.groupMovementMode;
       }
       if (isImageSurfaceSection(urlState.imageSection)) panels.imageSection = urlState.imageSection;
+      if (isAnalysisPresentation(urlState.analysisPresentation)) {
+        panels.analysisPresentation = urlState.analysisPresentation;
+      }
       /* Preference-backed: only an explicit `pp` value changes it, so history entries without one leave it alone. */
       if (!state.lens.comparing && typeof urlState.patentPositions === "boolean") {
         panels.patentPositions = urlState.patentPositions;

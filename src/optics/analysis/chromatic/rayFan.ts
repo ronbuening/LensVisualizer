@@ -2,6 +2,7 @@
  * Chromatic ray fans — request-facing ray-trace summaries at the outermost fraction all four channels pass.
  */
 
+import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import type { ImageSurfaceShape, PreparedGeometry } from "../../types.js";
 
 import { runtimeView } from "../../prescription/runtimeView.js";
@@ -211,6 +212,7 @@ export function computeChromaticRayFanAnalysis(
     offAxisFractions: request.sampling.chromaticRayTraceOffAxisFractions,
   },
 ): ChromaticRayFanAnalysis {
+  assertFiniteFocusAnalysisAvailable("chromatic", request.preparedGeometry.lens);
   const { preparedGeometry: state } = request;
   const L = runtimeView(state.lens);
   const zPos = state.z as number[];

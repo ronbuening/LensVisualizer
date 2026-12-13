@@ -1,0 +1,1 @@
+Fixed an unrounded f-number among the aperture stops under the shared sliders in lens comparison

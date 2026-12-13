@@ -77,7 +77,8 @@ Read the smallest relevant doc before changing an area. `agent_docs/README.md` i
 - Patent and semi-diameter audits: `agent_docs/lens-patent-audit.md`, `agent_docs/patent-figure-sd-audit-procedure.md`;
   open queues: `agent_docs/sd-audit-queue.md`, `agent_docs/lens-mount-format-backfill.md`, glass queues via the index
 - Planned features: `FEATURE_ADDITION_PLAN.md`; open efficiency items: `EFFICIENCY_IMPROVEMENT_PLAN.md`; trace-model status
-  and deferred work: `TRACE_MODEL_IMPROVEMENT_PLAN.md`; MTF accuracy findings and open stages: `MTF_ACCURACY_PLAN.md`
+  and deferred work: `TRACE_MODEL_IMPROVEMENT_PLAN.md`; MTF accuracy findings and open stages: `MTF_ACCURACY_PLAN.md`;
+  comparison-mode analysis workspace: `COMPARISON_ANALYSIS_PLAN.md`
 - Standing "do not rebuild / do not fix" decisions: `agent_docs/decisions.md`; failure modes: `agent_docs/gotchas.md`
 - Conventions and process: `agent_docs/code_conventions.md`, `agent_docs/commenting_guide.md`, `agent_docs/workflow.md`,
   `agent_docs/changelog.md`, `agent_docs/article_formatting.md`; what to document where: `agent_docs/documentation-policy.md`
@@ -106,6 +107,9 @@ Read the smallest relevant doc before changing an area. `agent_docs/README.md` i
   `buildLens()`; never author a host + converter copy, and keep `buildLens()` and analyses converter-unaware. Built-in
   converters stay on `catalog.opticalConfiguration`.
 - Keep slider-state-dependent analysis out of `buildLens()`; analysis tabs compute from current focus/zoom/aperture state.
+- Author finite-only focus with `focus.range` ([Focus](src/lens-data/LENS_DATA_SPEC.md#focus-focus)). Use
+  `isInfinityFocus(lens, focusT)` for the display cutoff. MTF requires exact-zero focus on infinity-capable lenses for
+  collimated launch. MTF requires a source-certified conjugate at other focus positions and throughout finite-only ranges.
 - The browser fetches one prescription per lens: `LENS_CATALOG[key]` exists only once loaded, so routes `preload` the
   lenses they name and viewer switches go through `useAfterLensLoad`. Never import every `*.data.ts` into client code
   (`agent_docs/architecture/routing-and-content.md`, Prescription Loading).

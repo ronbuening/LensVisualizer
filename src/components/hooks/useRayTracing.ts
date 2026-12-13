@@ -8,6 +8,7 @@
 
 import { useMemo } from "react";
 import { conjugateKForRuntimeLens as conjugateK } from "../../optics/fieldGeometry.js";
+import { isFiniteOnlyFocus } from "../../optics/optics.js";
 import useOnAxisRays from "./useOnAxisRays.js";
 import useOffAxisRays from "./useOffAxisRays.js";
 import useChromaticRays from "./useChromaticRays.js";
@@ -73,7 +74,7 @@ export default function useRayTracing({
   currentPhysStopSD,
   currentEPSD,
   rayDensity,
-  rayTracksF,
+  rayTracksF: requestedRayTracksF,
   showOnAxis,
   showOffAxis,
   showChromatic,
@@ -83,6 +84,7 @@ export default function useRayTracing({
   chromV,
   lensKey,
 }: UseRayTracingParams): UseRayTracingResult {
+  const rayTracksF = requestedRayTracksF || (L !== undefined && isFiniteOnlyFocus(L));
   /* Moved fans launch from camera-space scene directions. Only centered fans
    * use the conjugate correction to set their entrance slopes. */
   const needsFocusK =

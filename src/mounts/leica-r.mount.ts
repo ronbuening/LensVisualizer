@@ -9,7 +9,7 @@
  * `leica-r/r-only` (stepped R cam alone) and `leica-r/rom` (R cam plus the electrical contact strip read
  * by the R8 / R9). The MVP figure renders the 3-cam generation, the one that fits every body.
  *
- * What is sourced: 47 mm register and 49 mm inside diameter [lr-1]; the lens goes in with its red dot
+ * What is sourced: 47 mm register [lr-1, lr-4] and 49 mm throat [lr-4]; the lens goes in with its red dot
  * opposite the body's bayonet lock and locks with a short turn to the right, clockwise seen from the
  * camera front [lr-m1, lr-m2]; lock at 8 o'clock from the front [lr-3, lr-m1]; the sloped cam on the
  * aperture ring and its body feeler [lr-p2]; the one-piece stepped R cam with two prongs and its two
@@ -28,7 +28,7 @@ import type { ContactFeature, MechanicalCoupling, MountProfileId, MountSpecInput
 import { degListV, dirV, naV, unknownV, v } from "../optics/mount/authoring.js";
 import { makeStandardAxialStack } from "./mountAuthoringShared.js";
 
-const W = ["lr-1"]; // Wikipedia, flange focal distance table
+const W = ["lr-4"]; // Wikipedia, Lens mount comparison table (49 mm throat)
 const EST = ["lr-2"]; // earlier unsourced visual estimate (label only)
 const M9 = ["lr-m1"]; // Leica R9 instructions
 const MSL = ["lr-m2"]; // Leicaflex SL instructions
@@ -181,7 +181,7 @@ const LEICA_R_MOUNT = {
           cameraSideOverlayLayers: [],
           lensSideOverlayLayers: [],
           status: "partial",
-          sourceRefs: ["lr-1", "lr-2", "lr-3", "lr-m1", "lr-m2", "lr-ph1", "lr-p1", "lr-p3"],
+          sourceRefs: ["lr-1", "lr-2", "lr-3", "lr-4", "lr-m1", "lr-m2", "lr-ph1", "lr-p1", "lr-p3"],
         },
         {
           profileId: ONE_CAM,
@@ -255,7 +255,7 @@ const LEICA_R_MOUNT = {
   },
 
   coreDimensions: {
-    flangeFocalDistanceMm: v(47, "secondary", ["lr-1", "lr-3"]),
+    flangeFocalDistanceMm: v(47, "secondary", ["lr-1", "lr-3", "lr-4"]),
     nominalThroatDiameterMm: v(49, "secondary", W),
     effectiveClearApertureMm: v(49, "secondary", W),
     cameraMountOuterDiameterMm: v(59, "photo_scaled", PH),
@@ -526,11 +526,22 @@ const LEICA_R_MOUNT = {
     {
       ref: "lr-1",
       sourceType: "secondary",
-      citation: "“Flange focal distance,” Wikipedia. Accessed 2026-06-06.",
+      citation: "“Flange focal distance,” Wikipedia, revision of 2026-12-01. Accessed 2026-12-03.",
       liveUrl: "https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveUrl: "http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveDate: "2026-05-26",
-      appliesTo: "47 mm Leica R register and 49 mm inside diameter",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "Leica R-mount row: 47.00 mm register. The table has no throat column; the 49 mm throat this entry used to carry is in [lr-4]",
+      confidence: "medium",
+    },
+    {
+      ref: "lr-4",
+      sourceType: "secondary",
+      citation: "“Lens mount,” Wikipedia, revision of 2026-11-13, comparison table. Accessed 2026-12-03.",
+      liveUrl: "https://en.wikipedia.org/wiki/Lens_mount",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Lens_mount&oldid=1385498741",
+      archiveDate: "2026-12-03",
+      appliesTo: "Leica R row: 47.00 mm flange focal distance and 49 mm throat (uncited in the table)",
       confidence: "medium",
     },
     {
@@ -665,7 +676,7 @@ const LEICA_R_MOUNT = {
       ],
       candidateValues: [],
       resolution:
-        "Needs a Leitz service drawing, a Leicaflex or Leica R repair manual with the bayonet ring, or a calibrated measurement of a body and a lens rear. Searched: Google Patents (Leitz, bayonet, 1960 to 1985, 82 results) and the pages for US4181419, US3427946, US4504134, DE1810353, DE1772018, DE1282442, DE1220723, GB1096268; DEPATISnet for the DE1810353 figures; Wikimedia Commons; Leicaflex SL and R9 instructions; Wikipedia, apotelyt, JAPB, photoethnography. Only paid Leicaflex service manuals were located.",
+        "Needs a Leitz service drawing, a Leicaflex or Leica R repair manual with the bayonet ring, or a calibrated measurement of a body and a lens rear. Searched: Google Patents (Leitz, bayonet, 1960 to 1985, 82 results) and the pages for US4181419, US3427946, US4504134, DE1810353, DE1772018, DE1282442, DE1220723, GB1096268; DEPATISnet for the DE1810353 figures; Wikimedia Commons; Leicaflex SL and R9 instructions; Wikipedia, apotelyt, JAPB, photoethnography. Only paid Leicaflex service manuals were located. Pass 2 (2026-12-03): Google Patents via web search for Leitz bayonet and reflex-camera patents of 1961 to 1967 (US3083627, the 1961 Leitz monocular reflex camera, describes the diaphragm levers but not the bayonet; US2643581 and US2826118 are earlier rangefinder mounts); Wikimedia Commons Category:Leica R lenses and Category:Leica Summicron-R 50mm (no lens-rear or square-on mount views); the R9 instructions p. 128 lens-rear photos are about 120 px across in the PDF, too small to scale lug lengths; the Leica R-Adapter L instructions draw the R side only in perspective. No DE number for the 1963 to 1966 Leicaflex bayonet was found.",
     },
     {
       issue:
@@ -687,14 +698,15 @@ const LEICA_R_MOUNT = {
       affectedFields: ["contacts", "coreDimensions.contactCount"],
       candidateValues: [],
       resolution:
-        "Find a Leica patent or service document for the R8 lens contacts (none located), or count and measure on a ROM lens and an R8 / R9 body.",
+        'Find a Leica patent or service document for the R8 lens contacts (none located), or count and measure on a ROM lens and an R8 / R9 body. Pass 2 (2026-12-03): a Google Patents web search for Leica Camera lens-contact patents of 1995 to 1997 returned none (US4457608, "Interchangeable lens with electrical contacts", is Asahi Optical, not Leica); the Leica R-Adapter L instructions, which read ROM data, label only the L-side contact strip; the leica-camera.com R-lens compatibility PDF returned a 502 error.',
     },
     {
       issue:
         "R-only and ROM lenses are said to have a slightly altered bayonet that keeps them off Leicaflex bodies. No source describes the alteration, so those profiles draw the base bayonet unchanged. The automatic-diaphragm lever and its body lever are documented (US4504134) but no source gives their angle, so they are not drawn.",
       affectedFields: ["lensSideFeatures", "mechanicalCouplings"],
       candidateValues: [],
-      resolution: "Compare an R-only lens flange with a 3-cam one, or find the Leitz conversion instructions.",
+      resolution:
+        "Compare an R-only lens flange with a 3-cam one, or find the Leitz conversion instructions. Pass 2 found no source that describes the alteration.",
     },
   ],
 } satisfies MountSpecInput;
