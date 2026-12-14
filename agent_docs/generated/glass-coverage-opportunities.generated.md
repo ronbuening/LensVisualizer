@@ -9,9 +9,9 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1344** lenses scanned (**1318** visible)
-- **12855 / 14204** non-air surfaces use strict catalog Sellmeier data (90.5%)
-- **12874 / 14204** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.6%)
+- **1350** lenses scanned (**1324** visible)
+- **12891 / 14244** non-air surfaces use strict catalog Sellmeier data (90.5%)
+- **12910 / 14244** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.6%)
 - **1** mismatch surfaces in Sweep 1 across **1** lens files
 - **1** Sweep 1 surfaces have a matching untracked local patent PDF
 - **310** code-only missing-Sellmeier elements in Sweep 2: **27** active unreviewed, **179** self-recording explicit dispositions, **0** dispositions missing any review record
@@ -124,6 +124,7 @@ These lenses are missing trusted chromatic data only on glass elements. One or t
 | [SCHNEIDER-KREUZNACH 28mm LS f/4.5 ASPHERICAL](../../src/lens-data/schneider-kreuznach/SchneiderKreuznach28mmLSf45.data.ts) | JP 2006-300972 A | [PDF](../../patents/JP2006300972A.pdf) | 85.7% (12/14) | 85.7% (12/14) | 2 | 3A [glass] (Element 2: `Unmatched (patent nd 1.43875 / νd 90.9; no catalog match)`)<br>21 [glass] (Element 12: `Unmatched (patent nd 1.43875 / νd 90.9; no catalog match)`) | abbe: 2 |
 | [SONY ZEISS VARIO-SONNAR T* 14.3-71.5mm f/2.8-4.8 (Sony Cyber-shot DSC-R1)](../../src/lens-data/sony/ZeissVarioSonnarT143715mmf2848SonyDCSR1.data.ts) | US 2008/0218875 A1 | [PDF](../../patents/US20080218875A1.pdf) | 85.7% (12/14) | 85.7% (12/14) | 2 | 6 [glass] (G3 composite asphere layer: `Unmatched (composite asphere layer; bulk-glass supplier unresolved)`)<br>10A [glass] (G5 composite asphere layer: `Unmatched (composite asphere layer; bulk-glass supplier unresolved)`) | abbe: 2 |
 | [NIKON FISHEYE-NIKKOR 6mm f/2.8](../../src/lens-data/nikon/NikonFisheyeNikkor6mmf28.data.ts) | US 3,737,214 | [PDF](../../patents/US3737214.pdf) | 84.6% (11/13) | 84.6% (11/13) | 2 | 11 [glass] (Source internal filter: `Unmatched (source filter nd=1.51823; Abbe number not published)`)<br>15 [glass] (Element 7: `534554 — crown glass (patent nd=1.53375, νd=55.4; no current HIKARI catalog match)`) | abbe: 1, constant: 1 |
+| [CANON 28mm f/2.8](../../src/lens-data/canon/Canon28mmf28LTM.data.ts) | US 2,779,239 | [PDF](../../patents/US2779239.pdf) | 83.3% (5/6) | 83.3% (5/6) | 1 | 2 [glass] (Element 2: `Unmatched (nd 1.6970 / νd 54.7)`) | abbe: 1 |
 | [CARL ZEISS JENA MC PANCOLAR 50mm f/1.8](../../src/lens-data/carl-zeiss-jena/CarlZeissJenaMCPancolar50mmf18.data.ts) |  | No patent number parsed from lens metadata | 83.3% (5/6) | 83.3% (5/6) | 1 | 4 [glass] (Element III: `Unmatched (patent nd=1.5995, νd=35.2; no catalog row at these coordinates)`) | abbe: 1 |
 | [LEITZ 100mm f/1.3 (US 2,297,452 Design)](../../src/lens-data/leica/LeitzUS2297452.data.ts) | US 2,297,452 A | [PDF](../../patents/US2297452A.pdf) | 83.3% (5/6) | 83.3% (5/6) | 1 | 1 [glass] (Element 1: `Unmatched (nD 1.5338 / ν 55.4)`) | abbe: 1 |
 | [MAMIYA-SEKOR CS 35mm f/2.8](../../src/lens-data/mamiya/MamiyaSekorCS35mmf28.data.ts) | JP 1978-066222 A | Missing from untracked local patents/ references (JP1978066222A, JP1978066222, 1978066222, JPA1978066222000000) | 83.3% (5/6) | 83.3% (5/6) | 1 | 3 [glass] (Element 2: `Unmatched (nd=1.69480, νd=55.5; nearest public 697555 lanthanum-crown family)`) | abbe: 1 |
