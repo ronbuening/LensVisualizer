@@ -116,7 +116,8 @@ Catalog modules live under `src/utils/catalog/`, content registries under `src/u
   Its `*_BY_ID` tables have no prototype and the guards use `Object.hasOwn`; look up an id from data or a URL with
   `lensMountMetadata` / `imageFormatMetadata`, which return `undefined` for anything else, and skip it.
 - `patentRecords.ts` is the pure, index-free leaf shared by `patentCatalog.ts` and `authorCatalog.ts`;
-  `lensPatentMetadata.ts` is re-exported by `lensMetadata.ts` so lens pages and cards share patent subtitles.
+  `lensPatentMetadata.ts` is re-exported by `lensMetadata.ts` so lens pages and cards share patent subtitles; its
+  `sourceDocumentKind` is the one patent / maker-document / literature test (lens index filter, station notes).
 - `src/utils/content/changelogData.ts` exposes the update history compiled from `src/content/changelog/` (rules in
   `agent_docs/changelog.md`);
   `src/utils/seo/siteUrls.ts` normalizes page URLs to Cloudflare Pages' trailing-slash direct-`200` form while

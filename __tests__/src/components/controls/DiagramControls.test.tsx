@@ -470,7 +470,7 @@ describe("DiagramControls", () => {
       const focus = within(screen.getByRole("radiogroup", { name: "Focus position" })).getAllByRole("radio");
       expect(focus).toHaveLength(1);
       expect((focus[0] as HTMLButtonElement).disabled).toBe(true);
-      expect(screen.getByText("Single patent prescription \u2014 no other tabulated positions")).toBeTruthy();
+      expect(screen.getByText("Single source prescription \u2014 no other tabulated positions")).toBeTruthy();
     });
 
     it("holds an aberration control at its neutral setting", () => {

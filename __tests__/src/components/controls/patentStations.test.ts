@@ -166,7 +166,7 @@ describe("patent station notes", () => {
     });
     expect(patentStationNotes(zoomOnly, 0)).toEqual({ focus: "Focus travel is not modeled" });
     expect(patentStationNotes(buildSimplePositiveElementLens("test-notes-prime"), 0)).toEqual({
-      focus: "Single patent prescription — no other tabulated positions",
+      focus: "Single source prescription — no other tabulated positions",
     });
   });
 
