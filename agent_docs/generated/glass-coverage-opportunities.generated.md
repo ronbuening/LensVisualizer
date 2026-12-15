@@ -9,9 +9,9 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1350** lenses scanned (**1324** visible)
-- **12891 / 14244** non-air surfaces use strict catalog Sellmeier data (90.5%)
-- **12910 / 14244** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.6%)
+- **1356** lenses scanned (**1330** visible)
+- **12954 / 14309** non-air surfaces use strict catalog Sellmeier data (90.5%)
+- **12973 / 14309** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.7%)
 - **1** mismatch surfaces in Sweep 1 across **1** lens files
 - **1** Sweep 1 surfaces have a matching untracked local patent PDF
 - **310** code-only missing-Sellmeier elements in Sweep 2: **27** active unreviewed, **179** self-recording explicit dispositions, **0** dispositions missing any review record
@@ -175,6 +175,7 @@ These rows contain resin, cement, plastic, liquid, or unclassified optical media
 | [CANON EF 28-200mm f/3.5-5.6 USM](../../src/lens-data/canon/CanonEF28200mmf3556USM.data.ts) | JP 2001-350095 A | [PDF](../../patents/JP2001350095A.pdf) | 94.1% (16/17) | 94.1% (16/17) | 1 | 6A [resin] (Hybrid replica layer: `Unmatched (bonded thin layer; source n=1.51421, ν=51.4; no catalog row within tolerance)`) | abbe: 1 |
 | [FUJIFILM FUJINON GF 45-100mm f/4 R LM OIS WR](../../src/lens-data/fujifilm/FujifilmGF45100mmf4.data.ts) | US 2020/0379223 A1 | [PDF](../../patents/US20200379223A1.pdf) | 94.1% (16/17) | 94.1% (16/17) | 1 | 19A [resin] (L34 - resin OIS positive asphere: `Unmatched optical resin (W3bp = 1.228; OKP-class high-dispersion polymer)`) | abbe: 1 |
 | [PENTAX HD DA 16-85mm f/3.5-5.6 ED DC WR](../../src/lens-data/pentax/HDPentaxDA1685mmF3556EDDCWR.data.ts) | JP 2016-114800 A | [PDF](../../patents/JP2016114800A.pdf) | 94.1% (16/17) | 94.1% (16/17) | 1 | 6A [resin] (L21 synthetic-resin aspheric layer: `Unmatched (synthetic resin; patent nd=1.52972, vd=42.7)`) | abbe: 1 |
+| [CANON EF 24-85mm f/3.5-4.5 USM](../../src/lens-data/canon/CanonEF2485mmf3545USM.data.ts) | JP H09-304697 A | [PDF](../../patents/JPH09304697A.pdf) | 93.8% (15/16) | 93.8% (15/16) | 1 | 6A [resin] (Element 4 resin layer: `Unmatched (nd 1.51640 / νd 52.2)`) | abbe: 1 |
 | [NIKON AF-S NIKKOR 24-70mm f/2.8 G ED](../../src/lens-data/nikon/NikonAFS2470mmf28G.data.ts) | US 7,508,592 B2 | [PDF](../../patents/US7508592.pdf) | 93.8% (15/16) | 93.8% (15/16) | 1 | 7A [resin] (Element 4 resin layer: `Unmatched (replicated resin-layer model; source nd=1.55389, νd=38.09; formulation and curing unspecified)`) | abbe: 1 |
 | [NIKON AF-S DX NIKKOR 18-105mm f/3.5-5.6 G ED VR](../../src/lens-data/nikon/NikonAFSDX18105f3556GEDVR.data.ts) | US 7,839,577 B2 | [PDF](../../patents/US7839577B2.pdf) | 93.8% (15/16) | 93.8% (15/16) | 1 | 6A [resin] (Element 4 resin layer: `Unmatched bonded aspheric resin (chemistry and cure unspecified)`) | abbe: 1 |
 | [NIKON AF-S DX ZOOM-NIKKOR 18-70mm f/3.5-4.5 G IF-ED](../../src/lens-data/nikon/NikonAFSDXZoomNikkor1870mmf3545GIFED.data.ts) | US 2005/0068636 A1 | [PDF](../../patents/US20050068636A1.pdf) | 93.8% (15/16) | 93.8% (15/16) | 1 | 6A [resin] (L21 Hybrid Resin Layer: `Unmatched (hybrid aspheric resin; patent nd=1.55389, vd=38.1)`) | abbe: 1 |
@@ -192,6 +193,7 @@ These rows contain resin, cement, plastic, liquid, or unclassified optical media
 | [CANON EF-S 10-22mm f/3.5-4.5 USM](../../src/lens-data/canon/CanonEFS1022mmf3545.data.ts) | US 2005/0286139 A1 | [PDF](../../patents/US20050286139A1.pdf) | 92.9% (13/14) | 92.9% (13/14) | 1 | 4 [resin] (G12 resin replica layer: `Unmatched replica resin (patent N3; chemistry and cure process unspecified)`) | abbe: 1 |
 | [CANON RF 85mm f/1.2 L USM](../../src/lens-data/canon/CanonRF85mmf12L.data.ts) | US 2020/0012073 A1 | [PDF](../../patents/US20200012073A1.pdf) | 92.9% (13/14) | 92.9% (13/14) | 1 | 15 [resin] (Element 9 (Lp2 / inferred BR): `Unmatched (604208 — Canon BR-optics organic material, inferred; patent gives nd, νd and ΔθgF only)`) | abbe: 1 |
 | [NIKON AF-S ZOOM-NIKKOR 17-35mm f/2.8 D IF-ED](../../src/lens-data/nikon/NikonAFSZoomNikkor1735mmf28DIFED.data.ts) | JP 2001-083421 A | [PDF](../../patents/JP_2001083421_A.pdf) | 92.9% (13/14) | 92.9% (13/14) | 1 | 3A [resin] (Element 2 resin layer: `Unmatched (unnamed aspherical resin layer, nd=1.495210 νd=56.34)`) | abbe: 1 |
+| [SIGMA APO 135-400mm f/4.5-5.6 ASPHERICAL RF](../../src/lens-data/sigma/SigmaAPO135400mmf4556.data.ts) | JP H10-039215 A | [PDF](../../patents/JPH10039215A.pdf) | 92.9% (13/14) | 92.9% (13/14) | 1 | 20A [resin] (Element 11 (resin layer): `Unmatched (nd 1.52071 / νd 51.7)`) | abbe: 1 |
 | [KONICA LENS 35-105mm f/3.8-8.5 (Konica AiBORG)](../../src/lens-data/konica/KonicaAiBORG35105mmf3885.data.ts) | JP H03-39920 A | [PDF](../../patents/JPH0339920A.pdf) | 92.3% (12/13) | 92.3% (12/13) | 1 | 17 [plastic] (Element 10: `Unmatched (patent-specified plastic; nd 1.49200, νd 58.3 fit a PMMA-type acrylic)`) | abbe: 1 |
 | [NIKON NIKKOR Z 50mm f/1.8 S](../../src/lens-data/nikon/NikonNikkorZ50f18S.data.ts) | WO 2019/220618 A1 | [PDF](../../patents/WO2019220618A1.pdf) | 92.3% (12/13) | 92.3% (12/13) | 1 | 6A [resin] (L14 aspherical layer: `Unmatched (patent thin-layer medium; polymer identity and supplier unspecified)`) | abbe: 1 |
 | [SONY VARIO-TESSAR T* FE 16-35mm f/4 ZA OSS](../../src/lens-data/sony/SonyVarioTessarTFE1635mmf4ZAOSS.data.ts) | JP 2015-166834 A | [PDF](../../patents/JP2015166834A.pdf) | 92.3% (12/13) | 92.3% (12/13) | 1 | 4 [resin] (L12 bonded aspheric resin: `Unmatched (aspheric resin; printed coordinates, no vendor row at either the d or the e line)`) | abbe: 1 |
