@@ -19,6 +19,7 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["nikon-f"],
     imageFormat: "135-full-frame",
+    acceptsTeleconverters: true,
     specs: ["6 ELEMENTS / 4 GROUPS", "ALL SPHERICAL", "2 ED ELEMENTS", "UNIT FOCUS"],
     elementCount: 6,
     groupCount: 4,
