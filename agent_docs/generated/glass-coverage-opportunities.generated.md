@@ -9,9 +9,9 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1359** lenses scanned (**1333** visible)
-- **12975 / 14338** non-air surfaces use strict catalog Sellmeier data (90.5%)
-- **12995 / 14338** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.6%)
+- **1363** lenses scanned (**1337** visible)
+- **13006 / 14373** non-air surfaces use strict catalog Sellmeier data (90.5%)
+- **13026 / 14373** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.6%)
 - **1** mismatch surfaces in Sweep 1 across **1** lens files
 - **1** Sweep 1 surfaces have a matching untracked local patent PDF
 - **310** code-only missing-Sellmeier elements in Sweep 2: **27** active unreviewed, **179** self-recording explicit dispositions, **0** dispositions missing any review record
@@ -244,6 +244,7 @@ These rows contain resin, cement, plastic, liquid, or unclassified optical media
 | [SIGMA 28mm f/1.8 EX DG ASPHERICAL MACRO](../../src/lens-data/sigma/Sigma28mmf18EXDGAsphericalMacro.data.ts) | JP 2001-330771 A | [PDF](../../patents/JP2001330771A.pdf) | 83.3% (10/12) | 83.3% (10/12) | 2 | 5A [resin] (Element 3 resin layer: `Unmatched (hybrid optical resin; spectrum unpublished)`)<br>14 [resin] (Element 6 resin layer: `Unmatched (hybrid optical resin; spectrum unpublished)`) | abbe: 2 |
 | [PENTAX SMC FA 645 35mm f/3.5 AL [IF]](../../src/lens-data/pentax/Pentax645FA35mmf35AL.data.ts) | US 2001/0007512 A1 | [PDF](../../patents/US20010007512A1.pdf) | 81.8% (9/11) | 81.8% (9/11) | 2 | 4 [resin] (Element 2 synthetic-resin layer: `Unmatched (synthetic resin; patent nd=1.52700, νd=43.7)`)<br>18 [glass] (Element 10: `Unmatched (barium-crown vicinity; no exact public-catalog match)`) | abbe: 2 |
 | [LEICA ELMARIT-TL 18mm f/2.8 ASPH.](../../src/lens-data/leica/LeicaElmaritTL18mmf28.data.ts) | US 2020/0341238 A1 | [PDF](../../patents/US20200341238A1.pdf) | 80.0% (8/10) | 80.0% (8/10) | 2 | 7 [cement] (Bond layer 1: `UV-curing resin (not counted as a glass element)`)<br>11 [cement] (Bond layer 2: `UV-curing resin (not counted as a glass element)`) | abbe: 2 |
+| [NIKON IX-NIKKOR 20-60mm f/3.5-5.6](../../src/lens-data/nikon/NikonIXNikkor2060mmf3556.data.ts) | JP H08-334694 A | [PDF](../../patents/JPH08334694A.pdf) | 80.0% (8/10) | 80.0% (8/10) | 2 | 2 [resin] (Element 1 — aspherical resin: `Unmatched (nd 1.50625 / νd 55.63)`)<br>16 [glass] (Element 8: `Unmatched (nd 1.772789 / νd 49.45)`) | abbe: 2 |
 | [NIKON NIKKOR Z 28mm f/2.8](../../src/lens-data/nikon/NikonZ28f28.data.ts) | WO 2022/071249 A1 | [PDF](../../patents/WO2022071249A1.pdf) | 80.0% (8/10) | 80.0% (8/10) | 2 | 12 [resin] (Element 6 (resin layer): `Resin layer (source coordinate; formulation unspecified)`)<br>14A [glass] (Element 7: `531557 — source optical material (unmatched; supplier unspecified)`) | abbe: 2 |
 | [SONY FE 24mm f/2.8 G](../../src/lens-data/sony/SonyFE24mmf28G.data.ts) | JP 2022-030896 A | [PDF](../../patents/JP2022030896A.pdf) | 80.0% (8/10) | 80.0% (8/10) | 2 | 4 [resin] (Element 2 resin layer: `Proprietary optical resin (patent nd=1.53610, vd=41.21)`)<br>12A [resin] (Element 6 resin layer: `Proprietary optical resin (patent nd=1.53610, vd=41.21)`) | abbe: 2 |
 
