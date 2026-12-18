@@ -252,7 +252,7 @@ walks expand to current files; generated bundles are checked at their source ent
   `npm run refresh:reports` on `main` rewrites the committed files (`reports/reportOutput.ts`).
   An invariant a report depends on belongs in the suite as its own test, not as an `expect` inside the generator.
 - **Tooling tests** for manual-only dev tools (the benchmark harness and its drivers, and the audit-script npm entries) are listed in `TOOLING_TESTS` in `vite.config.js` and run with
-  `npm run test:tooling`. CI runs ordinary tests, four groups of four rim projects (one worker per runner vCPU) and
+  `npm run test:tooling`. CI runs ordinary tests, eight pairs of rim projects and
   tooling in separate jobs; the `test` check succeeds only after every group passes. New pushes cancel superseded
   quality runs. On a pull request the rim jobs add `--changed origin/<base>`, so a diff that no file in the rim test's
   import graph (the catalog glob included) reaches skips the corpus; a diff touching `package.json`, the lockfile,

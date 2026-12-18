@@ -63,17 +63,26 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      # Four projects to a job: one worker per vCPU of the standard runner.
+      # Two projects to a job. Four to a job (tried 2026-12-18) ran each worker about 1.7 times slower on the standard
+      # runner: the slowest lens took 142 s of its 180 s limit and the jobs cost no less in total.
       matrix:
         include:
           - group: 1
-            projects: rim-0 rim-1 rim-2 rim-3
+            projects: rim-0 rim-1
           - group: 2
-            projects: rim-4 rim-5 rim-6 rim-7
+            projects: rim-2 rim-3
           - group: 3
-            projects: rim-8 rim-9 rim-10 rim-11
+            projects: rim-4 rim-5
           - group: 4
-            projects: rim-12 rim-13 rim-14 rim-15
+            projects: rim-6 rim-7
+          - group: 5
+            projects: rim-8 rim-9
+          - group: 6
+            projects: rim-10 rim-11
+          - group: 7
+            projects: rim-12 rim-13
+          - group: 8
+            projects: rim-14 rim-15
     steps:
       - uses: actions/checkout@v4
         with:
