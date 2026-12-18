@@ -4,6 +4,8 @@ name: Quality Checks
 on:
   pull_request:
     branches: [main, engine-next, lens-v2-migration, optics-rewrite/stage-8]
+    # ready_for_review starts the full run when a draft is marked ready; the other three are the defaults.
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main, engine-next, lens-v2-migration, optics-rewrite/stage-8]
     # Pushes that change only these (the report bot's commits) need no checks and no deploy; nothing built or
@@ -14,37 +16,37 @@ concurrency:
   group: quality-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# A draft pull request runs only `static` and `test-unit`. The rim corpus, the tooling suite, the browser suite and the
+# report preview wait until it is marked ready for review, and run on every push after that (agent_docs/workflow.md).
+# Every job installs through ./.github/actions/setup, which restores node_modules from a lockfile-keyed cache.
 jobs:
-  lint-format:
+  # Lint, format, typecheck, dependency audit and build share one runner. Each check still runs and reports when an
+  # earlier one fails, so one push shows every failure.
+  static:
+    name: lint, format, typecheck, audit, build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24.15.0"
-          cache: npm
-      - run: npm ci
-      - run: npm run generate:metadata
+      - uses: ./.github/actions/setup
+      - id: metadata
+        run: npm run generate:metadata
       - run: npm run lint
-      - run: npm run format:check
-
-  typecheck:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24.15.0"
-          cache: npm
-      - run: npm ci
-      - run: npm run generate:metadata
+      - if: ${{ !cancelled() && steps.metadata.outcome == 'success' }}
+        run: npm run format:check
       # generate:metadata has just written src/generated/, so skip the pretypecheck hook that would write it again.
       # --ignore-scripts skips only pre/post hooks; the typecheck script itself still runs.
-      - run: npm run typecheck --ignore-scripts
+      - if: ${{ !cancelled() && steps.metadata.outcome == 'success' }}
+        run: npm run typecheck --ignore-scripts
+      - if: ${{ !cancelled() && steps.metadata.outcome == 'success' }}
+        run: npm run audit:dependencies
+      - id: build
+        if: ${{ !cancelled() && steps.metadata.outcome == 'success' }}
+        run: npm run build
+      # Checks the prerendered head tags, root injection, 404 page, and sitemap in dist/.
+      - if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run seo:audit
 
   test-unit:
     runs-on: ubuntu-latest
@@ -52,56 +54,35 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24.15.0"
-          cache: npm
-      - run: npm ci
+      - uses: ./.github/actions/setup
       - run: npm run test -- --project unit
 
   test-rims:
     name: test-rims (${{ matrix.group }})
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      # Four projects to a job: one worker per vCPU of the standard runner.
       matrix:
         include:
           - group: 1
-            first: rim-0
-            second: rim-1
+            projects: rim-0 rim-1 rim-2 rim-3
           - group: 2
-            first: rim-2
-            second: rim-3
+            projects: rim-4 rim-5 rim-6 rim-7
           - group: 3
-            first: rim-4
-            second: rim-5
+            projects: rim-8 rim-9 rim-10 rim-11
           - group: 4
-            first: rim-6
-            second: rim-7
-          - group: 5
-            first: rim-8
-            second: rim-9
-          - group: 6
-            first: rim-10
-            second: rim-11
-          - group: 7
-            first: rim-12
-            second: rim-13
-          - group: 8
-            first: rim-14
-            second: rim-15
+            projects: rim-12 rim-13 rim-14 rim-15
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24.15.0"
-          cache: npm
-      - run: npm ci
+      - uses: ./.github/actions/setup
       # Every lens's beam search depends only on its own data and the code it imports. A pull request that changes
       # neither (Vitest's --changed follows the import graph, including the catalog glob) skips the corpus; pushes,
-      # and pull requests touching dependencies, configs or this workflow, which that graph does not see, run all of it.
+      # and pull requests touching dependencies, configs, this workflow or its setup action, which that graph does not
+      # see, run all of it.
       # The rim corpus imports nothing from src/generated/, so --ignore-scripts skips the pretest metadata hook. An
       # import added later would fail on the missing file here rather than pass silently, since src/generated/ is not
       # committed.
@@ -109,32 +90,29 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.base_ref }}
-          FIRST: ${{ matrix.first }}
-          SECOND: ${{ matrix.second }}
+          PROJECTS: ${{ matrix.projects }}
         run: |
-          args=(--project "$FIRST" --project "$SECOND")
+          args=()
+          for project in $PROJECTS; do args+=(--project "$project"); done
           if [ "$EVENT" = pull_request ]; then
             changed=$(git diff --name-only "origin/$BASE...HEAD")
-            unseen='^(package(-lock)?\.json|vite\.config\.js|vitest\.[a-z]+\.config\.js|tsconfig[^/]*\.json|\.github/workflows/quality\.yml)$'
+            unseen='^(package(-lock)?\.json|vite\.config\.js|vitest\.[a-z]+\.config\.js|tsconfig[^/]*\.json|\.github/workflows/quality\.yml|\.github/actions/.*)$'
             if ! grep -qE "$unseen" <<<"$changed"; then args+=(--changed "origin/$BASE" --passWithNoTests); fi
           fi
           npm run test --ignore-scripts -- "${args[@]}"
 
   test-tooling:
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24.15.0"
-          cache: npm
-      - run: npm ci
+      - uses: ./.github/actions/setup
       # Like the rim corpus, the tooling suite and the scripts it runs import nothing from src/generated/.
       - run: npm run test:tooling --ignore-scripts
 
-  # Keep the existing required check name; it passes only when every test partition does.
+  # One check that passes only when every test partition does.
   test:
     if: always()
     needs: [test-unit, test-rims, test-tooling]
@@ -145,16 +123,20 @@ jobs:
           UNIT_RESULT: ${{ needs.test-unit.result }}
           RIM_RESULT: ${{ needs.test-rims.result }}
           TOOLING_RESULT: ${{ needs.test-tooling.result }}
+          DRAFT: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft }}
         run: |
+          # A draft skips the rim corpus and the tooling suite; anywhere else a skipped group fails this check.
+          heavy=success
+          if [ "$DRAFT" = true ]; then heavy=skipped; fi
           test "$UNIT_RESULT" = success
-          test "$RIM_RESULT" = success
-          test "$TOOLING_RESULT" = success
+          test "$RIM_RESULT" = "$heavy"
+          test "$TOOLING_RESULT" = "$heavy"
 
   # Pull requests never commit agent_docs/generated/ or the README lens count: refresh-reports.yml writes them on main
   # after merge (agent_docs/decisions.md, 2026-11-27). This job refuses committed output, then regenerates every report
   # into the .reports/ preview and writes what this branch would change to the job summary.
   reports:
-    if: github.event_name == 'pull_request'
+    if: ${{ github.event_name == 'pull_request' && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -172,11 +154,7 @@ jobs:
           [ "$count" != 0 ] && echo "Changed README lens count line."
           echo "::error::Report output is refreshed on main after merge, never committed in a pull request. Restore it with \`git checkout origin/$BASE -- agent_docs/generated README.md\` (re-apply any README prose edits), \`git rm\` any report this branch added, and commit. Preview with \`npm run generate:reports\` and \`npm run reports:diff\`."
           exit 1
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24.15.0"
-          cache: npm
-      - run: npm ci
+      - uses: ./.github/actions/setup
       - run: npm run generate:metadata
       - run: npm run generate:reports
       - run: npm run reports:diff -- --markdown >> "$GITHUB_STEP_SUMMARY"
@@ -187,28 +165,14 @@ jobs:
           include-hidden-files: true
           retention-days: 14
 
-  audit:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24.15.0"
-          cache: npm
-      - run: npm ci
-      - run: npm run audit:dependencies
-
   translation-browser:
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24.15.0"
-          cache: npm
-      - run: npm ci
+      - uses: ./.github/actions/setup
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - uses: actions/upload-artifact@v4
@@ -217,19 +181,3 @@ jobs:
           name: translation-browser-failures
           path: test-results/
           retention-days: 7
-
-  # Runs beside the checks rather than after them: deploy.yml already waits for this whole workflow to pass on main.
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24.15.0"
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      # Checks the prerendered head tags, root injection, 404 page, and sitemap in dist/.
-      - run: npm run seo:audit

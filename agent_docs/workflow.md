@@ -91,6 +91,11 @@ changes to the job summary; `.github/workflows/refresh-reports.yml` commits both
 written `src/generated/`, or its suite never reads it, CI adds `--ignore-scripts` to skip the `pre*` metadata hook
 (`agent_docs/architecture/testing.md`); locally, run the plain commands, whose hooks regenerate it on a fresh clone.
 
+Open a pull request as a draft while it is still receiving pushes. A draft runs only lint, format, typecheck, the
+dependency audit, the build and the unit tests; the rim corpus, the tooling suite, the browser suite and the report
+preview start when it is marked ready for review and then run on every later push. Mark it ready once the work is
+complete, and convert it back to a draft before another long round of pushes.
+
 ## Deployment
 
 The site deploys to two targets from the same `npm run build` output. Cloudflare Pages is canonical production;
