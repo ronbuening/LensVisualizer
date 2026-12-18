@@ -12,8 +12,8 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1363** lenses scanned
-- **14367** glass elements examined
+- **1367** lenses scanned
+- **14394** glass elements examined
 - **2702** elements have multiple coordinate-compatible candidates
 - **495** lens files are affected
 - **276** ambiguous elements retain authored dPgF at the runtime g-line, independent of the selected catalog row

@@ -9,9 +9,9 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1363** lenses scanned (**1337** visible)
-- **13006 / 14373** non-air surfaces use strict catalog Sellmeier data (90.5%)
-- **13026 / 14373** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.6%)
+- **1367** lenses scanned (**1341** visible)
+- **13032 / 14400** non-air surfaces use strict catalog Sellmeier data (90.5%)
+- **13052 / 14400** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.6%)
 - **1** mismatch surfaces in Sweep 1 across **1** lens files
 - **1** Sweep 1 surfaces have a matching untracked local patent PDF
 - **310** code-only missing-Sellmeier elements in Sweep 2: **27** active unreviewed, **179** self-recording explicit dispositions, **0** dispositions missing any review record
@@ -104,6 +104,7 @@ These lenses are missing trusted chromatic data only on glass elements. One or t
 | [MAMIYA SEKOR AF 150mm f/2.8 IF D](../../src/lens-data/mamiya/MamiyaSekorDAF150mmf28IF.data.ts) | JP 2001-183581 A | [PDF](../../patents/JP_2001183581_A.pdf) | 87.5% (7/8) | 87.5% (7/8) | 1 | 13 [glass] (Element 7: `Unmatched (nd=1.806098, νd=40.34; no exact current catalog identity)`) | abbe: 1 |
 | [MINOLTA AF 100mm f/2.8 Macro](../../src/lens-data/minolta/MinoltaAF100mmf28Macro.data.ts) | US 4,764,000 | [PDF](../../patents/US4764000.pdf) | 87.5% (7/8) | 87.5% (7/8) | 1 | 13 [glass] (Element 7: `807316 - dense lanthanum flint (patent nd=1.80741, vd=31.59; unresolved)`) | abbe: 1 |
 | [MINOLTA AF 135mm f/2.8 [T4.5] STF](../../src/lens-data/minolta/MinoltaSTF135mmf28T45.data.ts) | JP 1999-231209 A | [PDF](../../patents/JPA 1999231209-000000.pdf) | 87.5% (7/8) | 87.5% (7/8) | 1 | 9 [glass] (Element 5: `507589 — bulk absorbing ND glass (catalog unresolved; patent α=0.55)`) | abbe: 1 |
+| [OLYMPUS H.ZUIKO AUTO-S 42mm f/1.2](../../src/lens-data/olympus/OlympusPenFZuiko42mmf12.data.ts) | JP S42-5581 B | [PDF](../../patents/JPS425581B.pdf) | 87.5% (7/8) | 87.5% (7/8) | 1 | 13 [glass] (Element 8: `Unmatched (nd 1.72 / νd 54)`) | abbe: 1 |
 | [SCHNEIDER-KREUZNACH SUPER-SYMMAR HM 120mm f/5.6](../../src/lens-data/schneider-kreuznach/SchneiderSuperSymmarHM120mmf56.data.ts) | US 4,773,745 | [PDF](../../patents/US4773745.pdf) | 87.5% (7/8) | 87.5% (7/8) | 1 | 13 [glass] (Element 8: `Unmatched (479/587 low-index crown; vendor unspecified)`) | abbe: 1 |
 | [SIGMA 19mm f/2.8 DN | Art](../../src/lens-data/sigma/Sigma19mmf28DNArt.data.ts) | JP 2013-029658 A | [PDF](../../patents/JP2013029658A.pdf) | 87.5% (7/8) | 87.5% (7/8) | 1 | 11 [glass] (Element 6: `Unmatched (nd 1.77010 / νd 49.34)`) | abbe: 1 |
 | [FUJIFILM FUJINON XF 18-135mm f/3.5-5.6 R LM OIS WR](../../src/lens-data/fujifilm/FujifilmFujinonXf18135mmf3556RLMOISWR.data.ts) | US 9,651,761 B2 | [PDF](../../patents/US9651761.pdf) | 87.5% (14/16) | 87.5% (14/16) | 2 | 12A [glass] (L31: `Unmatched (798453; nd=1.79839, νd=45.28)`)<br>14A [glass] (L41: `Unmatched (569585; nd=1.56867, νd=58.50)`) | abbe: 2 |
