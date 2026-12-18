@@ -112,7 +112,7 @@ const LENS_DATA = {
       vd: 57.44,
       indexReference: "d",
       focalLengthMm: 17.495567,
-      glass: "BACD2 — coordinate-compatible spectral proxy (supplier unresolved)",
+      glass: "Unmatched (nd 1.60602 / νd 57.44)",
       role: "Aspherical positive lead component of functional group G2.",
       diagramLabel: "L5",
     },
