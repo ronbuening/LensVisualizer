@@ -16,6 +16,7 @@ import { getGroupMovementAvailability } from "../analysis/summary/groupMovement.
 import { DEFAULT_FOCUS_POSITIONS, zoomIndexToT } from "./stationTables.js";
 import { prepareState } from "./preparedGeometry.js";
 import { compiledLensFromRuntime } from "../prescription/identity.js";
+import { sourceDocumentKind, type LensSourceKind } from "../../utils/catalog/lensPatentMetadata.js";
 
 /** Slider-coordinate tolerance for "on a station"; matches the finite-conjugate station match in MTF. */
 export const STATION_COORDINATE_TOLERANCE = 1e-8;
@@ -106,6 +107,13 @@ export interface PublishedStationAvailability {
   /** Set for a host + converter system: stations are the host's, focal lengths and f-numbers are computed. */
   composed: { teleconverterName: string; hostName: string } | null;
 }
+
+/** How the single-prescription note names a lens's source; "source" when the lens records none. */
+const SINGLE_PRESCRIPTION_SOURCE: Readonly<Record<LensSourceKind, string>> = {
+  patent: "patent",
+  "maker-document": "maker-document",
+  literature: "literature",
+};
 
 /* ── Grid from lens data ── */
 
@@ -343,7 +351,9 @@ export function publishedStationAvailability(L: RuntimeLens): PublishedStationAv
 
   const limits: PublishedStationLimit[] = [];
   if (stationCount === 1) {
-    limits.push({ kind: "single-prescription", text: "Single patent prescription — no other tabulated positions" });
+    const sourceKind = sourceDocumentKind(L.source.source);
+    const source = sourceKind ? SINGLE_PRESCRIPTION_SOURCE[sourceKind] : "source";
+    limits.push({ kind: "single-prescription", text: `Single ${source} prescription — no other tabulated positions` });
   }
   if (maxFocusStationCount === 0) {
     limits.push({ kind: "no-published-focus", text: "No focus position is certified as source-tabulated" });

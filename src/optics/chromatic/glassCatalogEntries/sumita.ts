@@ -555,6 +555,15 @@ export const SUMITA_GLASS_ENTRIES: readonly GlassEntry[] = [
       "SUMITA Zemax all-glass catalog 2025-11-07 including discontinued glasses; vendor formula-3 polynomial for K-LaK9.",
   },
   {
+    name: "K-LaKn11",
+    vendor: "Sumita",
+    polynomial: [2.6994624, -0.011441236, 0.017672891, 0.00039604649, -3.5739234e-6, 7.0861608e-7],
+    nd: 1.6583,
+    vd: 53.4,
+    code6: "658534",
+    source: "SUMITA Zemax catalog 2025-11-07 (all glasses), K-LaKn11 formula-1 polynomial; catalog status obsolete.",
+  },
+  {
     name: "K-LaK11",
     vendor: "Sumita",
     polynomial: [2.703071, -0.011555097, 0.016440907, 0.00044044678, -0.000021866961, 0.0000013531002],
@@ -857,6 +866,16 @@ export const SUMITA_GLASS_ENTRIES: readonly GlassEntry[] = [
     PgF: 0.5434,
     source:
       "SUMITA official all-glass Zemax catalog header2026/08/21; accessed2026-10-31. Legacy LAKN4 literal formula1 row; no source supplier, melt, chemistry or process identity implied. https://www.sumita-opt.co.jp/en/download/",
+  },
+  {
+    name: "BAF1",
+    vendor: "Sumita",
+    nd: 1.5569,
+    vd: 48.5,
+    polynomial: [2.380719, -0.008862855, 0.01413266, 0.0007781352, -6.104011e-5, 4.165232e-6],
+    code6: "557485",
+    source:
+      "SUMITA official all-glass Zemax catalog 2025-11-07 including discontinued glasses; legacy BAF1 formula-1 row. https://www.sumita-opt.co.jp/en/download/ (accessed 2026-11-25).",
   },
   /* LF7, BALF6 and KZF2: exact rows for the Schacht Travegon 35mm and Leica Super-Angulon 21mm f/4 (2026-11-20). */
   {

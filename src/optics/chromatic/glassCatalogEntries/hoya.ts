@@ -960,6 +960,15 @@ export const HOYA_GLASS_ENTRIES: readonly GlassEntry[] = [
       "Legacy HOYA glass library (HOYA.DAT, BASF10 / BAFD10 record) distributed with the open-source Koko / KDP-2 lens design program, https://github.com/dinosauria123/Koko (accessed 2026-10-04); six-term A0-A5 dispersion formula for the discontinued glass, not a current HOYA publication.",
   },
   {
+    name: "BAFD1",
+    vendor: "Hoya",
+    polynomial: [2.5793303, -0.0082532442, 0.020375432, 0.0012337857, -9.7835886e-5, 8.337882e-6],
+    nd: 1.626057,
+    vd: 39.085725,
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 including obsolete glasses, BAFD1 NM/CD row; vendor formula-1 polynomial; code 626-391 omitted so bare-code annotations keep their existing row. https://www.hoya-opticalworld.com/common/agf/HOYA20260707_include_obsolete.agf (accessed 2026-11-29).",
+  },
+  {
     name: "SBF2",
     vendor: "Hoya",
     polynomial: [2.3022457, -0.010737695, 0.012895507, 0.00043069639, -0.000016622236, 0.0000011994611],
@@ -2172,5 +2181,15 @@ export const HOYA_GLASS_ENTRIES: readonly GlassEntry[] = [
     vd: 55.51,
     source:
       "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707.agf), MP-LAC14-80 precision-moulding preform row; vendor formula-1 polynomial. Added as the LaK14-class row nearest a two-decimal patent index (1.70 / 55.5); code6 is omitted.",
+  },
+  {
+    name: "C10",
+    vendor: "Hoya",
+    polynomial: [2.2249782, -0.010359114, 0.0094260408, 0.0008284716, -7.4517678e-5, 3.7903933e-6],
+    nd: 1.50137,
+    vd: 56.296772,
+    code6: "501563",
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 including obsolete glasses, C10 NM/CD row; vendor formula-1 polynomial. https://www.hoya-opticalworld.com/common/agf/HOYA20260707_include_obsolete.agf (accessed 2026-11-25).",
   },
 ];

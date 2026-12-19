@@ -7,8 +7,8 @@ the fields unset and add a note here until a source check resolves it.
 
 ## Current Coverage
 
-- Total lens data files, literature reconstructions excluded: **1256**
-- Files with both `lensMounts` and `imageFormat`: **1159**
+- Total lens data files, literature reconstructions excluded: **1262**
+- Files with both `lensMounts` and `imageFormat`: **1165**
 - Files missing `lensMounts`: **82** (62 public lenses, 7 hidden patent designs and 13 hidden reference fixtures)
 - Files missing `imageFormat`: **77** (61 public lenses, 4 hidden patent designs and 12 hidden reference fixtures)
 - Files missing both fields: **62**
