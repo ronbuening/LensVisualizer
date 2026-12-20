@@ -12,17 +12,17 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1371** lenses scanned
-- **14442** glass elements examined
-- **2702** elements have multiple coordinate-compatible candidates
-- **495** lens files are affected
+- **1375** lenses scanned
+- **14489** glass elements examined
+- **2708** elements have multiple coordinate-compatible candidates
+- **496** lens files are affected
 - **276** ambiguous elements retain authored dPgF at the runtime g-line, independent of the selected catalog row
 - **118** ambiguous elements provide complete C/F/g indices and bypass catalog dispersion entirely
 
 | Selection criterion | Elements |
 |---|---:|
-| Smallest reference-index residual | 1576 |
-| Evidence-source priority | 826 |
+| Smallest reference-index residual | 1581 |
+| Evidence-source priority | 827 |
 | Vendor context | 286 |
 | Stable canonical-name order | 12 |
 | Smallest Abbe residual | 2 |
@@ -1102,6 +1102,10 @@ resolves for. Per-candidate residuals are one `explainCompatibleGlassResolution`
 | `LLF2 / S-TIL2 / E-FEL2 class (541/472)` | 1.54072 / 47.20 (d) | E-FEL2 — smallest d-line \|Δn\| (8.9e-8 vs 1.0e-7) | S-TIL2 (Ohara, name) | 2 | [NIKON REFLEX-NIKKOR·C 500mm f/8](../../src/lens-data/nikon/NikonReflexNikkorC500mmf8.data.ts) M1 |
 | `H-LaF3B coordinate-compatible spectral proxy (patent 744449; production supplier unspecified)` | 1.74400 / 44.90 (d) | H-LaF3B — direct name evidence outranks six-digit code evidence. | LAF2 (Hoya, code, alternate code row)<br>N-LAF2 (Schott, code, alternate code row) | 1 | [NIKON SERIES E ZOOM 36-72mm f/3.5](../../src/lens-data/nikon/NikonSeriesEZoom3672mmf35.data.ts) L2 |
 | `J-SK16 coordinate-compatible spectral proxy (patent 620603; production supplier unspecified)` | 1.62041 / 60.30 (d) | J-SK16 — direct name evidence outranks six-digit code evidence. | N-SK16 (Schott, code, preferred code row)<br>S-BSM16 (Ohara, code, alternate code row) | 2 | [NIKON SERIES E ZOOM 36-72mm f/3.5](../../src/lens-data/nikon/NikonSeriesEZoom3672mmf35.data.ts) L4 |
+| `640602 class` | 1.64000 / 60.21 (d) | J-LAK01 — smallest d-line \|Δn\| (1.3e-8 vs 2.0e-7) | LACL60 (Hoya, code, preferred code row) | 4 | [NIKON TC-E3ED 72mm f/4.9 (Nikon COOLPIX 4300)](../../src/lens-data/nikon/NikonTCE3EDCoolpix4300.data.ts) L1 +1 files |
+| `517642 class (BK7 family)` | 1.51680 / 64.20 (d) | N-BK7 — alias evidence outranks six-digit code evidence. | H-K9L (CDGM, code, alternate code row)<br>H-K9LGT (CDGM, code, alternate code row) | 2 | [NIKON TC-E3ED 72mm f/4.9 (Nikon COOLPIX 4300)](../../src/lens-data/nikon/NikonTCE3EDCoolpix4300.data.ts) L3 +1 files |
+| `847238 class (SF57 / S-TIH53 / FDS90 / H-ZF52 family)` | 1.84666 / 23.78 (d) | H-ZF52 — smallest d-line \|Δn\| (5.0e-8 vs 3.2e-7) | S-TIH53 (Ohara, name)<br>FDS90 (Hoya, name)<br>J-SF03 (Hikari, code, alternate code row)<br>S-TIH53W (Ohara, code, alternate code row) | 4 | [NIKON TC-E3ED 72mm f/4.9 (Nikon COOLPIX 4300)](../../src/lens-data/nikon/NikonTCE3EDCoolpix4300.data.ts) L4 +1 files |
+| `678555 class` | 1.67790 / 55.52 (d) | LAC12 — smallest d-line \|Δn\| (1.9e-6 vs 5.0e-6) | K-LaK12 (Sumita, code, alternate code row) | 2 | [NIKON TC-E3ED 72mm f/4.9 (Nikon COOLPIX 4300)](../../src/lens-data/nikon/NikonTCE3EDCoolpix4300.data.ts) L6 +1 files |
 | `805255 — SF6/TIH6-class (vendor unresolved)` | 1.80518 / 25.50 (d) | SF6 — direct name evidence outranks six-digit code evidence. | J-SF6 (Hikari, code, alternate code row)<br>H-ZF7LA (CDGM, code, preferred code row)<br>FD60 (Hoya, code, alternate code row) | 2 | [NIKON TV-NIKKOR 11.5-69mm f/1.2 (Nikon S-100)](../../src/lens-data/nikon/NikonTVNikkor11569mmf12NikonS100.data.ts) L1a |
 | `713539 — LAL8/LAK8-class (vendor unresolved)` | 1.71300 / 53.90 (d) | LAL8 — direct name evidence outranks six-digit code evidence. | LAC8 (Hoya, code, preferred code row)<br>MP-LAC8-30 (Hoya, code, alternate code row) | 2 | [NIKON TV-NIKKOR 11.5-69mm f/1.2 (Nikon S-100)](../../src/lens-data/nikon/NikonTVNikkor11569mmf12NikonS100.data.ts) L1b |
 | `517642 — BK7-class (vendor unresolved)` | 1.51680 / 64.20 (d) | N-BK7 — alias evidence outranks six-digit code evidence. | H-K9L (CDGM, code, alternate code row)<br>H-K9LGT (CDGM, code, alternate code row) | 2 | [NIKON TV-NIKKOR 11.5-69mm f/1.2 (Nikon S-100)](../../src/lens-data/nikon/NikonTVNikkor11569mmf12NikonS100.data.ts) L2 |
@@ -1113,10 +1117,6 @@ resolves for. Per-candidate residuals are one `explainCompatibleGlassResolution`
 | `804466 — glass class (supplier unresolved)` | 1.80400 / 46.58 (d) | H-ZLaF50D — smallest d-line \|Δn\| (7.2e-9 vs 1.9e-8) | J-LASF015 (Hikari, code, alternate code row)<br>H-ZLaF50E (CDGM, code, alternate code row)<br>S-LAH65 (Ohara, code, preferred code row) | 2 | [NIKON ZOOM-NIKKOR 5.6-16.8mm f/2.7-4.8 (Nikon COOLPIX SQ)](../../src/lens-data/nikon/NikonZoomNikkor56168mmf2748CoolpixSQ.data.ts) L12 |
 | `805254 — dense-flint class (supplier unresolved)` | 1.80518 / 25.43 (d) | N-SF6 — smallest d-line \|Δn\| (1.8e-7 vs 7.1e-7) | S-TIH6 (Ohara, code, preferred code row)<br>SF6 (Schott, code, alternate code row) | 1 | [NIKON ZOOM-NIKKOR 5.6-16.8mm f/2.7-4.8 (Nikon COOLPIX SQ)](../../src/lens-data/nikon/NikonZoomNikkor56168mmf2748CoolpixSQ.data.ts) L13 |
 | `699301 — glass class (supplier unresolved)` | 1.69895 / 30.13 (d) | E-FD15 — smallest d-line \|Δn\| (2.0e-7 vs 3.2e-6) | S-TIM35 (Ohara, code, preferred code row) | 1 | [NIKON ZOOM-NIKKOR 5.6-16.8mm f/2.7-4.8 (Nikon COOLPIX SQ)](../../src/lens-data/nikon/NikonZoomNikkor56168mmf2748CoolpixSQ.data.ts) L23 |
-| `640602 class` | 1.64000 / 60.21 (d) | J-LAK01 — smallest d-line \|Δn\| (1.3e-8 vs 2.0e-7) | LACL60 (Hoya, code, preferred code row) | 2 | [NIKON ZOOM-NIKKOR 8-24mm f/2.8-4.9 (Nikon COOLPIX 4300)](../../src/lens-data/nikon/NikonZoomNikkor824mmf2849Coolpix4300.data.ts) L1 |
-| `517642 class (BK7 family)` | 1.51680 / 64.20 (d) | N-BK7 — alias evidence outranks six-digit code evidence. | H-K9L (CDGM, code, alternate code row)<br>H-K9LGT (CDGM, code, alternate code row) | 1 | [NIKON ZOOM-NIKKOR 8-24mm f/2.8-4.9 (Nikon COOLPIX 4300)](../../src/lens-data/nikon/NikonZoomNikkor824mmf2849Coolpix4300.data.ts) L3 |
-| `847238 class (SF57 / S-TIH53 / FDS90 / H-ZF52 family)` | 1.84666 / 23.78 (d) | H-ZF52 — smallest d-line \|Δn\| (5.0e-8 vs 3.2e-7) | S-TIH53 (Ohara, name)<br>FDS90 (Hoya, name)<br>J-SF03 (Hikari, code, alternate code row)<br>S-TIH53W (Ohara, code, alternate code row) | 2 | [NIKON ZOOM-NIKKOR 8-24mm f/2.8-4.9 (Nikon COOLPIX 4300)](../../src/lens-data/nikon/NikonZoomNikkor824mmf2849Coolpix4300.data.ts) L4 |
-| `678555 class` | 1.67790 / 55.52 (d) | LAC12 — smallest d-line \|Δn\| (1.9e-6 vs 5.0e-6) | K-LaK12 (Sumita, code, alternate code row) | 1 | [NIKON ZOOM-NIKKOR 8-24mm f/2.8-4.9 (Nikon COOLPIX 4300)](../../src/lens-data/nikon/NikonZoomNikkor824mmf2849Coolpix4300.data.ts) L6 |
 | `728283 — SF10 coordinate class (supplier unresolved)` | 1.72825 / 28.30 (d) | SF10 — direct name evidence outranks six-digit code evidence. | H-ZF4A (CDGM, code, preferred code row)<br>E-FD10 (Hoya, code, alternate code row) | 1 | [NIKON ZOOM-NIKKOR AUTO 50-300mm f/4.5](../../src/lens-data/nikon/NikonZoomNikkorAuto50300mmf45.data.ts) L6 |
 | `620603 — SK16/BSM16 coordinate class (supplier unresolved)` | 1.62041 / 60.30 (d) | N-SK16 — alias evidence outranks six-digit code evidence. | J-SK16 (Hikari, code, alternate code row)<br>S-BSM16 (Ohara, code, alternate code row) | 2 | [NIKON ZOOM-NIKKOR AUTO 50-300mm f/4.5](../../src/lens-data/nikon/NikonZoomNikkorAuto50300mmf45.data.ts) L9 |
 | `517642 — BK7-family crown coordinate class (supplier unresolved)` | 1.51680 / 64.20 (d) | N-BK7 — alias evidence outranks six-digit code evidence. | H-K9L (CDGM, code, alternate code row)<br>H-K9LGT (CDGM, code, alternate code row) | 1 | [NIKON ZOOM-NIKKOR AUTO 50-300mm f/4.5](../../src/lens-data/nikon/NikonZoomNikkorAuto50300mmf45.data.ts) L16 |
