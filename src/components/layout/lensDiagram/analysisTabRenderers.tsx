@@ -176,14 +176,7 @@ export const ANALYSIS_TAB_RENDERERS: Record<AnalysisTabId, AnalysisTabRenderer> 
       analysisContext={analysisContext}
     />
   ),
-  fieldMap: ({ L, t, zPos, preparedState, analysisContext, inputs }) => (
-    <FieldMapTab
-      L={L}
-      t={t}
-      zPos={zPos}
-      preparedState={preparedState}
-      analysisContext={analysisContext}
-      inputs={inputs}
-    />
+  fieldMap: ({ L, t, preparedState, analysisContext, inputs }) => (
+    <FieldMapTab L={L} t={t} preparedState={preparedState} analysisContext={analysisContext} inputs={inputs} />
   ),
 };

@@ -30,7 +30,6 @@ import useFieldMapLayers, { type FieldMapLayer } from "./useFieldMapLayers.js";
 export interface FieldMapTabProps {
   L: RuntimeLens;
   t: Theme;
-  zPos: number[];
   preparedState: PreparedOpticalState;
   analysisContext?: AnalysisComputationContext;
   inputs: AnalysisDrawerInputs;
