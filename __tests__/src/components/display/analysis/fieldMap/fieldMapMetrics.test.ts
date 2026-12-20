@@ -188,6 +188,14 @@ describe("field map scales", () => {
     expect(fieldMapDomain(fieldMapMetric("illumination"), profile)).toEqual({ min: 0, max: 1 });
     expect(fieldMapDomain(fieldMapMetric("distortion"), profile)).toEqual({ min: -0.6, max: 0.6 });
     expect(fieldMapDomain(fieldMapMetric("lateralColor"), profile)).toEqual({ min: -0.6, max: 0.2 });
+
+    // Fitting spends the whole palette on a bounded measure's own range; an unbounded one already spans its range.
+    const narrow = { nodes: [0.92, 0.85].map((value, i) => ({ radiusMm: i, value })) };
+    expect(fieldMapDomain(fieldMapMetric("illumination"), narrow, "fit")).toEqual({ min: 0.85, max: 0.92 });
+    expect(fieldMapDomain(fieldMapMetric("distortion"), profile, "fit")).toEqual({ min: -0.6, max: 0.6 });
+    const fitted = fieldMapBands(fieldMapMetric("illumination"), narrow, "standard", "fit")!;
+    expect(fitted.step).toBe(2);
+    expect(fitted.bands.map((band) => band.max)).toEqual([0.86, 0.88, 0.9, 0.92]);
     expect(formatFieldMapValue(fieldMapMetric("illumination"), 0.625, true)).toBe("62.5%");
     expect(formatFieldMapValue(fieldMapMetric("distortion"), -0.61, true)).toBe("-0.61%");
     expect(new Set(FIELD_MAP_METRICS.map((metric) => metric.id)).size).toBe(FIELD_MAP_METRICS.length);

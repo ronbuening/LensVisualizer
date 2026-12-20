@@ -18,11 +18,16 @@ import type { Theme } from "../../../../types/theme.js";
 import { MTF_CHART_FREQUENCIES, type MtfChartFrequency } from "../../../../utils/state/mtfPreferences.js";
 import {
   FIELD_MAP_DETAILS,
+  FIELD_MAP_PALETTES,
+  FIELD_MAP_SCALES,
   FIELD_MAP_SHADINGS,
   isFieldMapMetricId,
   type FieldMapDetail,
   type FieldMapLayout,
+  type FieldMapPalette,
+  type FieldMapScale,
   type FieldMapShading,
+  type FieldMapView,
 } from "../../../../utils/state/fieldMapUrlState.js";
 import { useFieldMapView } from "../../../../utils/state/useFieldMapView.js";
 import { textRun } from "../../../../utils/text.js";
@@ -31,7 +36,7 @@ import { AnalysisEmptyState } from "../analysisUi.js";
 import { formatCompactTick } from "../charts/chartMath.js";
 import MtfDataWarning from "../mtf/MtfDataWarning.js";
 import FieldMapSvg, { type FieldMapProbe } from "./FieldMapSvg.js";
-import { rampColor, rampPosition } from "./fieldMapColor.js";
+import { fieldMapRamp, rampColor, rampPosition } from "./fieldMapColor.js";
 import {
   FIELD_MAP_METRICS,
   fieldMapBands,
@@ -53,7 +58,7 @@ export interface FieldMapTabProps {
 const CYLINDER_NOTE =
   "The field map is not available for a cylindrical image surface: its field is not the same in every direction around the axis.";
 const HELP =
-  "Each measure is its own tab's curve, revolved about the optical axis and cropped by the frame. Rings mark round values of the first measure; color shows the second, as a smooth ramp or in bands between round values. Detail sets how closely the rings and bands are spaced. Hatched areas have no sample.";
+  "Each measure is its own tab's curve, revolved about the optical axis and cropped by the frame. Rings mark round values of the first measure; color shows the second, as a smooth ramp or in bands between round values. Detail sets how closely the rings and bands are spaced; Palette and Scale set the colors and how much of them this lens's range uses. Hatched areas have no sample.";
 
 const DETAIL_LABELS: Record<FieldMapDetail, string> = {
   coarse: "Coarse",
@@ -62,6 +67,13 @@ const DETAIL_LABELS: Record<FieldMapDetail, string> = {
   finest: "Finest",
 };
 const SHADING_LABELS: Record<FieldMapShading, string> = { smooth: "Smooth", bands: "Bands" };
+const PALETTE_LABELS: Record<FieldMapPalette, string> = {
+  theme: "Theme",
+  viridis: "Viridis",
+  heat: "Heat",
+  gray: "Gray",
+};
+const SCALE_LABELS: Record<FieldMapScale, string> = { full: "Full scale", fit: "Fit to lens" };
 const SHIFT_CAPTION =
   "Shift applied: values are the moved tabs' fixed-sensor results, drawn about the shifted optical axis.";
 
@@ -72,7 +84,8 @@ function frameCaption(frame: FieldMapFrame): string {
 }
 
 export default function FieldMapTab({ L, t, preparedState, analysisContext, inputs }: FieldMapTabProps) {
-  const [{ lines: linesId, fill: fillId, layout, mtfFrequency, detail, shading }, updateView] = useFieldMapView();
+  const [view, updateView] = useFieldMapView();
+  const { lines: linesId, fill: fillId, layout, mtfFrequency, detail, shading, palette, scale } = view;
   const [probe, setProbe] = useState<FieldMapProbe | null>(null);
 
   const cylindrical = L.imageSurface?.kind === "cylindrical";
@@ -161,6 +174,8 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
         fill={mapFill?.profile ? mapFill : null}
         detail={detail}
         shading={shading}
+        palette={palette}
+        scale={scale}
         t={t}
         probe={probe}
         onProbe={setProbe}
@@ -194,6 +209,43 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
                   {FIELD_MAP_SHADINGS.map((value) => (
                     <option key={value} value={value}>
                       {SHADING_LABELS[value]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+            {fillId ? (
+              <label style={labelStyle}>
+                <span>Palette</span>
+                <select
+                  value={palette}
+                  onChange={(event) =>
+                    updateView({ palette: FIELD_MAP_PALETTES.find((value) => value === event.target.value) ?? palette })
+                  }
+                  style={selectStyle}
+                >
+                  {FIELD_MAP_PALETTES.map((value) => (
+                    <option key={value} value={value}>
+                      {PALETTE_LABELS[value]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+            {/* Only a bounded measure has a full scale to fit inside; the others already span their own range. */}
+            {fill?.metric.domain ? (
+              <label style={labelStyle}>
+                <span>Scale</span>
+                <select
+                  value={scale}
+                  onChange={(event) =>
+                    updateView({ scale: FIELD_MAP_SCALES.find((value) => value === event.target.value) ?? scale })
+                  }
+                  style={selectStyle}
+                >
+                  {FIELD_MAP_SCALES.map((value) => (
+                    <option key={value} value={value}>
+                      {SCALE_LABELS[value]}
                     </option>
                   ))}
                 </select>
@@ -264,7 +316,7 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
                     </>
                   )}
                 </div>
-                <FieldMapLegend lines={lines} fill={fill} detail={detail} shading={shading} t={t} />
+                <FieldMapLegend lines={lines} fill={fill} view={view} t={t} />
                 <FieldMapReadout layers={layers} probe={probe} onClear={() => setProbe(null)} t={t} />
               </MtfDataWarning>
               <p style={{ color: t.muted, fontSize: 10, margin: "6px 0 0" }}>
@@ -282,22 +334,22 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
 function FieldMapLegend({
   lines,
   fill,
-  detail,
-  shading,
+  view: { detail, shading, palette, scale },
   t,
 }: {
   lines: FieldMapLayer | null;
   fill: FieldMapLayer | null;
-  detail: FieldMapDetail;
-  shading: FieldMapShading;
+  view: FieldMapView;
   t: Theme;
 }) {
   const spacing = lines?.profile ? fieldMapContours(lines.metric, lines.profile, detail) : null;
   const step = (layer: FieldMapLayer, value: number) =>
     `${formatCompactTick(value)}${layer.metric.unit === "%" ? "%" : layer.metric.unit ? ` ${layer.metric.unit}` : ""}`;
-  const domain = fill?.profile ? fieldMapDomain(fill.metric, fill.profile) : null;
-  const ramp = fill?.metric.signed ? t.fieldMapDivergingRamp : t.fieldMapRamp;
-  const banding = fill?.profile && shading === "bands" ? fieldMapBands(fill.metric, fill.profile, detail) : null;
+  const domain = fill?.profile ? fieldMapDomain(fill.metric, fill.profile, scale) : null;
+  const ramp = fieldMapRamp(t, palette, fill?.metric.signed ?? false);
+  const banding = fill?.profile && shading === "bands" ? fieldMapBands(fill.metric, fill.profile, detail, scale) : null;
+  // A fitted scale no longer compares between lenses, so the key says so.
+  const fitted = !!fill?.metric.domain && scale === "fit";
   // The scale bar repeats the map's shading: the ramp, or one flat block per band.
   const percent = (value: number) => (domain ? `${(rampPosition(value, domain) * 100).toFixed(2)}%` : "0%");
   const scaleStops = banding
@@ -320,7 +372,13 @@ function FieldMapLegend({
             }}
           />
           <span>{formatFieldMapValue(fill.metric, domain.max, true)}</span>
-          <span>{textRun(fill.label, banding?.step ? `, bands every ${step(fill, banding.step)}` : "")}</span>
+          <span>
+            {textRun(
+              fill.label,
+              banding?.step ? `, bands every ${step(fill, banding.step)}` : "",
+              fitted ? ", colors fitted to this lens" : "",
+            )}
+          </span>
         </span>
       ) : null}
       {lines?.profile ? (

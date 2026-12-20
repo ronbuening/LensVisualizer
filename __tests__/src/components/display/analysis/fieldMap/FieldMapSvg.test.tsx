@@ -125,6 +125,38 @@ describe("FieldMapSvg", () => {
     expect(stops[3].color).toBe(stops[4].color);
   });
 
+  it("draws the chosen palette, and spends all of it on the lens's own range when the scale is fitted", () => {
+    const stops = (props: Partial<Parameters<typeof FieldMapSvg>[0]>) => {
+      const { container, unmount } = render(
+        <FieldMapSvg
+          frame={fieldMapFrame("135-full-frame")}
+          lines={null}
+          fill={layer("illumination", [0.9, 0.8])}
+          t={themes.light}
+          probe={null}
+          onProbe={() => undefined}
+          ariaLabel="Palette map"
+          {...props}
+        />,
+      );
+      const colors = [...container.querySelectorAll("stop")].map((stop) => stop.getAttribute("stop-color"));
+      unmount();
+      return colors;
+    };
+    const hex = (color: string) => `rgb(${[1, 3, 5].map((at) => parseInt(color.slice(at, at + 2), 16)).join(",")})`;
+    const viridis = themes.light.fieldMapPalettes.viridis.ramp;
+
+    const ends = (colors: (string | null)[]) => [colors[0], colors[colors.length - 1]];
+
+    // At full scale 90% and 80% sit near the top of the ramp; fitted, they are its two ends.
+    expect(stops({})).not.toContain(hex(themes.light.fieldMapRamp[0]));
+    expect(ends(stops({ scale: "fit" }))).toEqual([
+      hex(themes.light.fieldMapRamp[4]),
+      hex(themes.light.fieldMapRamp[0]),
+    ]);
+    expect(ends(stops({ palette: "viridis", scale: "fit" }))).toEqual([hex(viridis[4]), hex(viridis[0])]);
+  });
+
   it("steps the readout outward from the axis with the arrow keys and clears it with Escape", () => {
     const onProbe = vi.fn();
     render(

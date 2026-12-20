@@ -19,8 +19,13 @@ import {
   type RadialProfile,
 } from "../../../../optics/analysis.js";
 import type { Theme } from "../../../../types/theme.js";
-import { rampColor, rampPosition } from "./fieldMapColor.js";
-import type { FieldMapDetail, FieldMapShading } from "../../../../utils/state/fieldMapUrlState.js";
+import { fieldMapRamp, rampColor, rampPosition } from "./fieldMapColor.js";
+import type {
+  FieldMapDetail,
+  FieldMapPalette,
+  FieldMapScale,
+  FieldMapShading,
+} from "../../../../utils/state/fieldMapUrlState.js";
 import {
   fieldMapBandAt,
   fieldMapBands,
@@ -51,6 +56,10 @@ interface FieldMapSvgProps {
   detail?: FieldMapDetail;
   /** Colour fill as a continuous ramp, or as flat bands between round values. */
   shading?: FieldMapShading;
+  /** Colours of the fill. */
+  palette?: FieldMapPalette;
+  /** Whether a bounded measure's colours span its full scale or this lens's own range. */
+  scale?: FieldMapScale;
   t: Theme;
   /** The point the reader is probing, shared by maps shown side by side. */
   probe: FieldMapProbe | null;
@@ -93,6 +102,8 @@ export default function FieldMapSvg({
   lines,
   detail = "standard",
   shading = "smooth",
+  palette = "theme",
+  scale: colorScale = "full",
   t,
   probe,
   onProbe,
@@ -127,13 +138,13 @@ export default function FieldMapSvg({
       .map(([inner, outer]) => ring(outer) + ring(inner))
       .join("");
 
-  const fillDomain = fill?.profile ? fieldMapDomain(fill.metric, fill.profile) : null;
-  const fillRamp = fill?.metric.signed ? t.fieldMapDivergingRamp : t.fieldMapRamp;
+  const fillDomain = fill?.profile ? fieldMapDomain(fill.metric, fill.profile, colorScale) : null;
+  const fillRamp = fieldMapRamp(t, palette, fill?.metric.signed ?? false);
   const gradientRadiusMm = Math.max(reachMm, extentMm, 1e-6);
   const gradientStops = (() => {
     if (!fill?.profile || !fillDomain) return [];
     const profile = fill.profile;
-    const banding = shading === "bands" ? fieldMapBands(fill.metric, profile, detail) : null;
+    const banding = shading === "bands" ? fieldMapBands(fill.metric, profile, detail, colorScale) : null;
     if (banding) {
       // Between two neighbouring breaks (a sample or a band edge) the profile stays in one band, so each interval is
       // one flat colour: a stop at both ends, and a hard step where two intervals meet.

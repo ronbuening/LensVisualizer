@@ -3,8 +3,9 @@
  *
  * Like the MTF settings bundle (`mtfUrlState`), this stays outside reducer state: the tab reads and writes its own
  * `fm` parameter, and lens-view URL synchronization carries a valid one through unchanged. The value is
- * `lines.colour.layout.frequency.detail.shading`, for example `illumination.mtfSagittal.o.30.fine.bands`; the default
- * view writes no parameter, and any invalid part rejects the whole value.
+ * `lines.colour.layout.frequency.detail.shading.palette.scale`, for example
+ * `illumination.mtfSagittal.o.30.fine.bands.viridis.fit`; the default view writes no parameter, and any invalid part
+ * rejects the whole value.
  */
 
 import { MTF_CHART_FREQUENCIES, type MtfChartFrequency } from "./mtfPreferences.js";
@@ -32,6 +33,17 @@ export type FieldMapDetail = (typeof FIELD_MAP_DETAILS)[number];
 export const FIELD_MAP_SHADINGS = ["smooth", "bands"] as const;
 export type FieldMapShading = (typeof FIELD_MAP_SHADINGS)[number];
 
+/** Colours of the fill: the theme's own ramps, or one of the theme's alternative palettes. */
+export const FIELD_MAP_PALETTES = ["theme", "viridis", "heat", "gray"] as const;
+export type FieldMapPalette = (typeof FIELD_MAP_PALETTES)[number];
+
+/**
+ * What the colour scale of a bounded measure spans: its full scale, so lenses compare, or this lens's own range, so
+ * the whole palette is spent on the variation across its field.
+ */
+export const FIELD_MAP_SCALES = ["full", "fit"] as const;
+export type FieldMapScale = (typeof FIELD_MAP_SCALES)[number];
+
 export interface FieldMapView {
   /** Measure drawn as contour rings; null for none. */
   lines: FieldMapMetricId | null;
@@ -43,6 +55,8 @@ export interface FieldMapView {
   /** Contour line spacing, and the width of the colour bands. */
   detail: FieldMapDetail;
   shading: FieldMapShading;
+  palette: FieldMapPalette;
+  scale: FieldMapScale;
 }
 
 export const DEFAULT_FIELD_MAP_VIEW: FieldMapView = Object.freeze({
@@ -52,6 +66,8 @@ export const DEFAULT_FIELD_MAP_VIEW: FieldMapView = Object.freeze({
   mtfFrequency: 30,
   detail: "standard",
   shading: "smooth",
+  palette: "theme",
+  scale: "full",
 });
 
 export const FIELD_MAP_URL_PARAM = "fm";
@@ -68,9 +84,16 @@ export function isFieldMapMetricId(value: unknown): value is FieldMapMetricId {
 }
 
 const encode = (view: FieldMapView) =>
-  [view.lines ?? NONE, view.fill ?? NONE, LAYOUT_CODES[view.layout], view.mtfFrequency, view.detail, view.shading].join(
-    ".",
-  );
+  [
+    view.lines ?? NONE,
+    view.fill ?? NONE,
+    LAYOUT_CODES[view.layout],
+    view.mtfFrequency,
+    view.detail,
+    view.shading,
+    view.palette,
+    view.scale,
+  ].join(".");
 
 /**
  * @param view - field map view
@@ -92,8 +115,8 @@ export function parseFieldMapView(search: string): FieldMapView | null {
   const values = params.getAll(FIELD_MAP_URL_PARAM);
   if (params.get("v") !== "1" || values.length !== 1) return null;
   const parts = values[0].split(".");
-  if (parts.length !== 6) return null;
-  const [lines, fill, layoutCode, frequencyText, detailText, shadingText] = parts;
+  if (parts.length !== 8) return null;
+  const [lines, fill, layoutCode, frequencyText, detailText, shadingText, paletteText, scaleText] = parts;
   const metric = (part: string) => (part === NONE ? null : isFieldMapMetricId(part) ? part : undefined);
   const layout = (Object.keys(LAYOUT_CODES) as FieldMapLayout[]).find((key) => LAYOUT_CODES[key] === layoutCode);
   const mtfFrequency = MTF_CHART_FREQUENCIES.find((frequency) => String(frequency) === frequencyText);
@@ -102,8 +125,10 @@ export function parseFieldMapView(search: string): FieldMapView | null {
   const detail = FIELD_MAP_DETAILS.find((value) => value === detailText);
   const shading = FIELD_MAP_SHADINGS.find((value) => value === shadingText);
   if (linesId === undefined || fillId === undefined || !layout || mtfFrequency === undefined) return null;
-  if (!detail || !shading) return null;
-  return { lines: linesId, fill: fillId, layout, mtfFrequency, detail, shading };
+  const palette = FIELD_MAP_PALETTES.find((value) => value === paletteText);
+  const scale = FIELD_MAP_SCALES.find((value) => value === scaleText);
+  if (!detail || !shading || !palette || !scale) return null;
+  return { lines: linesId, fill: fillId, layout, mtfFrequency, detail, shading, palette, scale };
 }
 
 /**

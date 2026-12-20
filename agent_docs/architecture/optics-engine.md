@@ -2277,6 +2277,10 @@ curve revolved about the optical axis and clipped by the declared format rectang
   color scale, not the profile's range, at round values, so a bounded measure keeps the same bands on every lens; each
   band takes the ramp's color at its middle value, and Detail sets the band width. A value on an edge belongs to the
   band below it (`fieldMapBandAt`).
+- Palette picks the fill's colors (`fieldMapRamp`): the theme ramps or one of the theme's `fieldMapPalettes`. Scale
+  sets what a bounded measure's colors span (`fieldMapDomain`): its full scale, so lenses compare, or this lens's own
+  range, which spends the whole palette on the variation across its field. The legend says when colors are fitted,
+  and neither choice changes a value.
 - The reading is a probe (`FieldMapProbe`: radius, direction, pinned) the tab holds for every map on screen. Hover,
   tap, sideways drag or the arrow keys set it; a click or tap pins it so it survives the pointer leaving. Each map
   labels the point with its own layers' values, and the readout under the maps is the announced copy. The map keeps

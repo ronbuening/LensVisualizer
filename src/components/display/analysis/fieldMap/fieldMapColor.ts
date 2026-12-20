@@ -1,5 +1,21 @@
 /** Colour ramp sampling for the field map's fill layer. */
 
+import type { Theme } from "../../../../types/theme.js";
+import type { FieldMapPalette } from "../../../../utils/state/fieldMapUrlState.js";
+
+/**
+ * The ramp a fill is drawn with.
+ *
+ * @param t - theme
+ * @param palette - the reader's palette choice
+ * @param signed - true for a measure that runs either side of zero, which takes the diverging ramp
+ * @returns hex stops, lowest value first
+ */
+export function fieldMapRamp(t: Theme, palette: FieldMapPalette, signed: boolean): readonly string[] {
+  if (palette === "theme") return signed ? t.fieldMapDivergingRamp : t.fieldMapRamp;
+  return signed ? t.fieldMapPalettes[palette].diverging : t.fieldMapPalettes[palette].ramp;
+}
+
 function channels(hex: string): [number, number, number] {
   const value = hex.replace("#", "");
   return [0, 2, 4].map((at) => parseInt(value.slice(at, at + 2), 16)) as [number, number, number];

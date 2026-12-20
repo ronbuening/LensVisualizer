@@ -21,7 +21,7 @@ import { astigmatismPlotFields, splitMagnitudeForMode } from "../AstigmatismPlot
 import { fieldCurvaturePlotFields } from "../FieldCurvaturePlot.js";
 import { formatCompactTick, formatSignedCompactTick, niceStep, roundTick } from "../charts/chartMath.js";
 import { curveValue, fieldHeight, sortedFields } from "../mtf/mtfChartSeries.js";
-import type { FieldMapDetail, FieldMapMetricId } from "../../../../utils/state/fieldMapUrlState.js";
+import type { FieldMapDetail, FieldMapMetricId, FieldMapScale } from "../../../../utils/state/fieldMapUrlState.js";
 import { rampPosition } from "./fieldMapColor.js";
 
 /** The analysis result a measure reads. */
@@ -304,10 +304,15 @@ export function lateralColorFieldMapProfile(lateral: LateralColorCurveResult): R
  *
  * @param metric - measure definition
  * @param profile - the measure's profile
+ * @param scale - `fit` spans a bounded measure over the profile's own range and not its full scale
  * @returns range in the result's unit, or null when the profile has no values
  */
-export function fieldMapDomain(metric: FieldMapMetric, profile: RadialProfile): { min: number; max: number } | null {
-  if (metric.domain) return { min: metric.domain[0], max: metric.domain[1] };
+export function fieldMapDomain(
+  metric: FieldMapMetric,
+  profile: RadialProfile,
+  scale: FieldMapScale = "full",
+): { min: number; max: number } | null {
+  if (metric.domain && scale === "full") return { min: metric.domain[0], max: metric.domain[1] };
   const range = radialProfileRange(profile);
   if (!range) return null;
   if (!metric.signed) return range;
@@ -396,27 +401,29 @@ const BAND_TARGET: Record<FieldMapDetail, number> = { coarse: 3, standard: 6, fi
  * Colour bands for a measure: its colour scale cut at round values of the displayed unit.
  *
  * Each band takes the smooth ramp's colour at its middle value, so a banded map and a smooth one agree on what a
- * colour means. The bands divide the scale, not the profile's range, so a bounded measure keeps the same bands on
- * every lens.
+ * colour means. The bands divide the colour scale, so a bounded measure at full scale keeps the same bands on every
+ * lens.
  *
  * @param metric - measure definition
  * @param profile - the measure's profile
  * @param detail - band width
+ * @param scale - what the colour scale spans
  * @returns bands with their width, or null when the profile has no values
  */
 export function fieldMapBands(
   metric: FieldMapMetric,
   profile: RadialProfile,
   detail: FieldMapDetail = "standard",
+  scale: FieldMapScale = "full",
 ): FieldMapBands | null {
-  const domain = fieldMapDomain(metric, profile);
+  const domain = fieldMapDomain(metric, profile, scale);
   if (!domain) return null;
   if (!(domain.max > domain.min)) return { bands: [{ ...domain, position: 0.5 }], step: 0 };
-  const scale = metric.displayScale;
-  const step = niceStep(domain.min * scale, domain.max * scale, BAND_TARGET[detail]);
+  const unit = metric.displayScale;
+  const step = niceStep(domain.min * unit, domain.max * unit, BAND_TARGET[detail]);
   const edges = [domain.min];
-  for (let k = Math.floor((domain.min * scale) / step + 1e-9) + 1; k * step < domain.max * scale - step * 1e-9; k++) {
-    edges.push(roundTick(k * step) / scale);
+  for (let k = Math.floor((domain.min * unit) / step + 1e-9) + 1; k * step < domain.max * unit - step * 1e-9; k++) {
+    edges.push(roundTick(k * step) / unit);
   }
   edges.push(domain.max);
   return {

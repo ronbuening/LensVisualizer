@@ -61,6 +61,11 @@ Five-stop ramps for the field map's color fill, sampled linearly between stops (
 neutral at zero, positive for signed measures, with the neutral stop close to the panel. Contour rings and labels use
 `value` over a `panelBg` casing, so they read on any stop. Holiday themes leave both tokens alone.
 
+`fieldMapPalettes` holds the alternatives the reader can pick (viridis, heat, gray), each a ramp and a diverging ramp
+of the same five-stop shape. Viridis and heat keep their conventional direction, dark for low, in every theme; gray
+runs from the panel outward like `fieldMapRamp`; diverging neutrals stay close to the panel. A new palette needs its id
+in `FIELD_MAP_PALETTES` (`fieldMapUrlState.ts`) and a label in `FieldMapTab`.
+
 ## Steps to Change an Existing Color
 
 Change it in all variants where it appears, including `holidayThemes.ts` overrides. Search the
