@@ -60,8 +60,8 @@ acknowledgments or diagnostic disclosures belong in this bundle.
 
 The field map's view (`fm`, owned by `src/utils/state/fieldMapUrlState.ts` and `useFieldMapView`) is the same kind of
 bundle with ordinary synchronization: the tab rewrites the parameter whenever a control changes and writes nothing at
-the default view. Its value is `lines.color.layout.frequency` (`illumination.mtfSagittal.o.30`); any invalid part
-rejects the whole value. `lensViewUrlSync` and `buildLensNavigationUrl` carry a valid one unchanged, and both
+the default view. Its value is `lines.color.layout.frequency.detail` (`illumination.mtfSagittal.o.30.fine`); any
+invalid part rejects the whole value. `lensViewUrlSync` and `buildLensNavigationUrl` carry a valid one unchanged, and both
 comparison panes read the same view.
 
 ## Tests

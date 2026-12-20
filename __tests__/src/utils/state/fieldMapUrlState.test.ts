@@ -11,38 +11,45 @@ import {
 import { buildLensNavigationUrl } from "../../../../src/utils/state/mtfUrlState.js";
 
 describe("field map URL state", () => {
-  const view: FieldMapView = { lines: "astigmatism", fill: null, layout: "side", mtfFrequency: 50 };
+  const view: FieldMapView = {
+    lines: "astigmatism",
+    fill: null,
+    layout: "side",
+    mtfFrequency: 50,
+    detail: "fine",
+  };
 
   it("round-trips a view and writes nothing for the default", () => {
     expect(encodeFieldMapView(DEFAULT_FIELD_MAP_VIEW)).toBeNull();
-    expect(encodeFieldMapView(view)).toBe("astigmatism.none.s.50");
-    expect(parseFieldMapView("?v=1&fm=astigmatism.none.s.50")).toEqual(view);
+    expect(encodeFieldMapView(view)).toBe("astigmatism.none.s.50.fine");
+    expect(parseFieldMapView("?v=1&fm=astigmatism.none.s.50.fine")).toEqual(view);
     expect(parseFieldMapView("?v=1&tab=fieldMap")).toBeNull();
   });
 
   it("rejects the whole value when any part is invalid, repeated or outside v=1", () => {
     for (const search of [
-      "?fm=astigmatism.none.s.50",
-      "?v=1&fm=astigmatism.none.s.50&fm=distortion.none.o.30",
-      "?v=1&fm=coma.none.s.50",
-      "?v=1&fm=astigmatism.none.x.50",
-      "?v=1&fm=astigmatism.none.s.35",
-      "?v=1&fm=astigmatism.none.s",
+      "?fm=astigmatism.none.s.50.fine",
+      "?v=1&fm=astigmatism.none.s.50.fine&fm=distortion.none.o.30.fine",
+      "?v=1&fm=coma.none.s.50.fine",
+      "?v=1&fm=astigmatism.none.x.50.fine",
+      "?v=1&fm=astigmatism.none.s.35.fine",
+      "?v=1&fm=astigmatism.none.s.50.sharp",
+      "?v=1&fm=astigmatism.none.s.50",
     ])
       expect(parseFieldMapView(search), search).toBeNull();
   });
 
   it("carries a valid view through a rebuilt lens-view query and across lens navigation", () => {
     const rebuilt = new URLSearchParams("focus=0.4");
-    preserveFieldMapView("?v=1&fm=astigmatism.none.s.50&el=3", rebuilt);
-    expect(rebuilt.toString()).toBe("focus=0.4&v=1&fm=astigmatism.none.s.50");
+    preserveFieldMapView("?v=1&fm=astigmatism.none.s.50.fine&el=3", rebuilt);
+    expect(rebuilt.toString()).toBe("focus=0.4&v=1&fm=astigmatism.none.s.50.fine");
 
     const untouched = new URLSearchParams("focus=0.4");
     preserveFieldMapView("?v=1&fm=bogus", untouched);
     expect(untouched.toString()).toBe("focus=0.4");
 
-    expect(buildLensNavigationUrl("/lens/next/", "?v=1&fm=astigmatism.none.s.50")).toContain(
-      "fm=astigmatism.none.s.50",
+    expect(buildLensNavigationUrl("/lens/next/", "?v=1&fm=astigmatism.none.s.50.fine")).toContain(
+      "fm=astigmatism.none.s.50.fine",
     );
   });
 

@@ -3,8 +3,8 @@
  *
  * Like the MTF settings bundle (`mtfUrlState`), this stays outside reducer state: the tab reads and writes its own
  * `fm` parameter, and lens-view URL synchronization carries a valid one through unchanged. The value is
- * `lines.colour.layout.frequency`, for example `illumination.mtfSagittal.o.30`; the default view writes no parameter,
- * and any invalid part rejects the whole value.
+ * `lines.colour.layout.frequency.detail`, for example `illumination.mtfSagittal.o.30.fine`; the default view writes no
+ * parameter, and any invalid part rejects the whole value.
  */
 
 import { MTF_CHART_FREQUENCIES, type MtfChartFrequency } from "./mtfPreferences.js";
@@ -24,6 +24,10 @@ export const FIELD_MAP_METRIC_IDS = [
 export type FieldMapMetricId = (typeof FIELD_MAP_METRIC_IDS)[number];
 export type FieldMapLayout = "overlay" | "side";
 
+/** How closely the contour lines are spaced, coarsest first. */
+export const FIELD_MAP_DETAILS = ["coarse", "standard", "fine", "finest"] as const;
+export type FieldMapDetail = (typeof FIELD_MAP_DETAILS)[number];
+
 export interface FieldMapView {
   /** Measure drawn as contour rings; null for none. */
   lines: FieldMapMetricId | null;
@@ -32,6 +36,8 @@ export interface FieldMapView {
   layout: FieldMapLayout;
   /** Spatial frequency the MTF measures are read at, in lp/mm. */
   mtfFrequency: MtfChartFrequency;
+  /** Contour line spacing. */
+  detail: FieldMapDetail;
 }
 
 export const DEFAULT_FIELD_MAP_VIEW: FieldMapView = Object.freeze({
@@ -39,6 +45,7 @@ export const DEFAULT_FIELD_MAP_VIEW: FieldMapView = Object.freeze({
   fill: "mtfSagittal",
   layout: "overlay",
   mtfFrequency: 30,
+  detail: "standard",
 });
 
 export const FIELD_MAP_URL_PARAM = "fm";
@@ -55,7 +62,7 @@ export function isFieldMapMetricId(value: unknown): value is FieldMapMetricId {
 }
 
 const encode = (view: FieldMapView) =>
-  [view.lines ?? NONE, view.fill ?? NONE, LAYOUT_CODES[view.layout], view.mtfFrequency].join(".");
+  [view.lines ?? NONE, view.fill ?? NONE, LAYOUT_CODES[view.layout], view.mtfFrequency, view.detail].join(".");
 
 /**
  * @param view - field map view
@@ -77,15 +84,16 @@ export function parseFieldMapView(search: string): FieldMapView | null {
   const values = params.getAll(FIELD_MAP_URL_PARAM);
   if (params.get("v") !== "1" || values.length !== 1) return null;
   const parts = values[0].split(".");
-  if (parts.length !== 4) return null;
-  const [lines, fill, layoutCode, frequencyText] = parts;
+  if (parts.length !== 5) return null;
+  const [lines, fill, layoutCode, frequencyText, detailText] = parts;
   const metric = (part: string) => (part === NONE ? null : isFieldMapMetricId(part) ? part : undefined);
   const layout = (Object.keys(LAYOUT_CODES) as FieldMapLayout[]).find((key) => LAYOUT_CODES[key] === layoutCode);
   const mtfFrequency = MTF_CHART_FREQUENCIES.find((frequency) => String(frequency) === frequencyText);
   const linesId = metric(lines);
   const fillId = metric(fill);
-  if (linesId === undefined || fillId === undefined || !layout || mtfFrequency === undefined) return null;
-  return { lines: linesId, fill: fillId, layout, mtfFrequency };
+  const detail = FIELD_MAP_DETAILS.find((value) => value === detailText);
+  if (linesId === undefined || fillId === undefined || !layout || mtfFrequency === undefined || !detail) return null;
+  return { lines: linesId, fill: fillId, layout, mtfFrequency, detail };
 }
 
 /**

@@ -15,7 +15,8 @@ import {
 } from "../../../../optics/analysis.js";
 import type { Theme } from "../../../../types/theme.js";
 import { rampColor, rampPosition } from "./fieldMapColor.js";
-import { fieldMapContourLevels, fieldMapDomain, formatFieldMapValue } from "./fieldMapMetrics.js";
+import type { FieldMapDetail } from "../../../../utils/state/fieldMapUrlState.js";
+import { fieldMapContours, fieldMapDomain, formatFieldMapValue } from "./fieldMapMetrics.js";
 import type { FieldMapLayer } from "./useFieldMapLayers.js";
 
 interface FieldMapSvgProps {
@@ -24,6 +25,8 @@ interface FieldMapSvgProps {
   fill: FieldMapLayer | null;
   /** Measure drawn as contour rings; null for a colour-only map. */
   lines: FieldMapLayer | null;
+  /** Contour line spacing; the finer settings add unlabelled lines between the labelled index lines. */
+  detail?: FieldMapDetail;
   t: Theme;
   /** Radius the reader is probing in mm, shared by maps shown side by side. */
   probeMm: number | null;
@@ -58,7 +61,16 @@ function valueSpans(profile: RadialProfile): [number, number][] {
   return spans;
 }
 
-export default function FieldMapSvg({ frame, fill, lines, t, probeMm, onProbe, ariaLabel }: FieldMapSvgProps) {
+export default function FieldMapSvg({
+  frame,
+  fill,
+  lines,
+  detail = "standard",
+  t,
+  probeMm,
+  onProbe,
+  ariaLabel,
+}: FieldMapSvgProps) {
   const id = useId();
   const profiles = [fill?.profile, lines?.profile].filter((profile): profile is RadialProfile => !!profile);
   const extentMm = Math.max(0, ...profiles.map((profile) => radialProfileExtentMm(profile) ?? 0));
@@ -108,10 +120,11 @@ export default function FieldMapSvg({ frame, fill, lines, t, probeMm, onProbe, a
 
   const contours =
     lines?.profile && lines.profile.nodes.length
-      ? fieldMapContourLevels(lines.metric, lines.profile).flatMap((level) =>
-          contourRadii(lines.profile!, level).map((radiusMm) => ({ level, radiusMm })),
+      ? fieldMapContours(lines.metric, lines.profile, detail).levels.flatMap(({ level, index }) =>
+          contourRadii(lines.profile!, level).map((radiusMm) => ({ level, index, radiusMm })),
         )
       : [];
+  const indexContours = contours.filter((contour) => contour.index);
   // Rings that only cross the frame's corners are labelled toward a corner, after the fixed directions.
   const cornerAngles = frame.rect
     ? [-1, 1].flatMap((sx) =>
@@ -119,7 +132,7 @@ export default function FieldMapSvg({ frame, fill, lines, t, probeMm, onProbe, a
       )
     : [];
   const labelAngles = [...LABEL_ANGLES_DEG.map((degrees) => (degrees * Math.PI) / 180), ...cornerAngles];
-  const labels = contours.flatMap(({ level, radiusMm }, i) => {
+  const labels = indexContours.flatMap(({ level, radiusMm }, i) => {
     const text = formatFieldMapValue(lines!.metric, level);
     const width = text.length * 5.2 + 6;
     const fixed = LABEL_ANGLES_DEG.length;
@@ -212,8 +225,33 @@ export default function FieldMapSvg({ frame, fill, lines, t, probeMm, onProbe, a
             <path d={annuli(lines.profile)} fill={t.bg} fillRule="evenodd" />
           ) : null}
           <g opacity={lines?.stale ? 0.5 : 1} data-layer="lines">
-            {contours.map(({ level, radiusMm }) => (
-              <g key={`${level}/${radiusMm}`}>
+            {/* Finer lines sit under the index lines and carry no label. */}
+            {contours
+              .filter((contour) => !contour.index)
+              .map(({ level, radiusMm }) => (
+                <g key={`${level}/${radiusMm}`} data-contour="line">
+                  <circle
+                    cx={axisX}
+                    cy={axisY}
+                    r={radiusMm * scale}
+                    fill="none"
+                    stroke={t.panelBg}
+                    strokeWidth={1.8}
+                    opacity={0.4}
+                  />
+                  <circle
+                    cx={axisX}
+                    cy={axisY}
+                    r={radiusMm * scale}
+                    fill="none"
+                    stroke={t.value}
+                    strokeWidth={0.55}
+                    opacity={0.85}
+                  />
+                </g>
+              ))}
+            {indexContours.map(({ level, radiusMm }) => (
+              <g key={`${level}/${radiusMm}`} data-contour="index">
                 <circle
                   cx={axisX}
                   cy={axisY}

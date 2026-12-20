@@ -51,6 +51,27 @@ describe("FieldMapSvg", () => {
     expect(screen.getByRole("img", { name: "Test map" }).querySelector(`[data-layer="fill"]`)).toBeNull();
   });
 
+  it("adds unlabelled finer lines between the labelled index lines at a finer detail", () => {
+    render(
+      <FieldMapSvg
+        frame={fieldMapFrame("135-full-frame")}
+        lines={layer("illumination", [1, 0.7, 0.3])}
+        fill={null}
+        detail="fine"
+        t={themes.dark}
+        probeMm={null}
+        onProbe={() => undefined}
+        ariaLabel="Fine map"
+      />,
+    );
+
+    const svg = screen.getByRole("img", { name: "Fine map" });
+    // Index lines stay at 40, 60 and 80 %; a line every 5 % adds 35, 45, 50, 55, 65, 70, 75, 85, 90 and 95 %.
+    expect(svg.querySelectorAll(`[data-contour="index"]`)).toHaveLength(3);
+    expect(svg.querySelectorAll(`[data-contour="line"]`)).toHaveLength(10);
+    expect(Array.from(svg.querySelectorAll("text"), (text) => text.textContent).sort()).toEqual(["40", "60", "80"]);
+  });
+
   it("fills only the spans its samples cover and moves the rings with a shifted axis", () => {
     render(
       <FieldMapSvg

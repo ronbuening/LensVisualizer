@@ -19,9 +19,9 @@ import {
 import type { MtfResult } from "../../../../types/mtf.js";
 import { astigmatismPlotFields, splitMagnitudeForMode } from "../AstigmatismPlot.js";
 import { fieldCurvaturePlotFields } from "../FieldCurvaturePlot.js";
-import { formatCompactTick, formatSignedCompactTick, niceTicks, roundTick } from "../charts/chartMath.js";
+import { formatCompactTick, formatSignedCompactTick, niceStep, roundTick } from "../charts/chartMath.js";
 import { curveValue, fieldHeight, sortedFields } from "../mtf/mtfChartSeries.js";
-import type { FieldMapMetricId } from "../../../../utils/state/fieldMapUrlState.js";
+import type { FieldMapDetail, FieldMapMetricId } from "../../../../utils/state/fieldMapUrlState.js";
 
 /** The analysis result a measure reads. */
 export type FieldMapFamily = "mtf" | "fieldCurvature" | "vignetting" | "distortion" | "chromatic";
@@ -314,18 +314,61 @@ export function fieldMapDomain(metric: FieldMapMetric, profile: RadialProfile): 
   return { min: -reach, max: reach };
 }
 
+/** One contour line: its value, and whether it is a labelled index line or a finer line between two of them. */
+export interface FieldMapContourLevel {
+  level: number;
+  index: boolean;
+}
+
+export interface FieldMapContours {
+  /** Levels in the result's unit, ascending. */
+  levels: FieldMapContourLevel[];
+  /** Spacing of the labelled index lines, in the displayed unit. */
+  indexStep: number;
+  /** Spacing of every line, in the displayed unit; equal to `indexStep` when no finer lines are drawn. */
+  lineStep: number;
+}
+
+/** Index lines aimed for across a profile's range, and how many lines each index interval is split into. */
+const CONTOUR_DETAIL: Record<FieldMapDetail, { target: number; split: (leadingDigit: number) => number }> = {
+  coarse: { target: 3, split: () => 1 },
+  standard: { target: 6, split: () => 1 },
+  // A step of 2 splits into four so the finer lines stay on round values (0.5, not 0.4).
+  fine: { target: 6, split: (digit) => (digit === 2 ? 4 : 5) },
+  finest: { target: 6, split: () => 10 },
+};
+
 /**
- * Contour levels for a profile: round values inside its range, in the displayed unit.
+ * Contour lines for a profile: round values strictly inside its range, in the displayed unit.
+ *
+ * Index lines are the labelled round values; the finer details add unlabelled lines between them, as intermediate
+ * contours sit between index contours on a topographic map. Every line is a level the profile is read at; none adds
+ * a value.
  *
  * @param metric - measure definition
  * @param profile - the measure's profile
- * @returns levels in the result's unit, ascending; empty for a flat or empty profile
+ * @param detail - line spacing
+ * @returns lines in ascending order with their spacing; no lines for a flat or empty profile
  */
-export function fieldMapContourLevels(metric: FieldMapMetric, profile: RadialProfile): number[] {
+export function fieldMapContours(
+  metric: FieldMapMetric,
+  profile: RadialProfile,
+  detail: FieldMapDetail = "standard",
+): FieldMapContours {
   const range = radialProfileRange(profile);
-  if (!range || !(range.max > range.min)) return [];
+  if (!range || !(range.max > range.min)) return { levels: [], indexStep: 0, lineStep: 0 };
   const scale = metric.displayScale;
-  return niceTicks(range.min * scale, range.max * scale, 6)
-    .map((tick) => tick / scale)
-    .filter((level) => level > range.min && level < range.max);
+  const min = range.min * scale;
+  const max = range.max * scale;
+  const { target, split } = CONTOUR_DETAIL[detail];
+  const indexStep = niceStep(min, max, target);
+  const leadingDigit = Math.round(indexStep / Math.pow(10, Math.floor(Math.log10(indexStep) + 1e-9)));
+  const parts = split(leadingDigit);
+  const lineStep = indexStep / parts;
+  const levels: FieldMapContourLevel[] = [];
+  for (let k = Math.ceil(min / lineStep - 1e-9); k * lineStep <= max + lineStep * 1e-9; k++) {
+    const level = roundTick(k * lineStep) / scale;
+    if (level > range.min && level < range.max) levels.push({ level, index: k % parts === 0 });
+  }
+  return { levels, indexStep: roundTick(indexStep), lineStep: roundTick(lineStep) };
 }

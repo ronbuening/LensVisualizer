@@ -6,7 +6,7 @@ import {
   FIELD_MAP_METRICS,
   distortionFieldMapProfile,
   fieldCurvatureFieldMapProfile,
-  fieldMapContourLevels,
+  fieldMapContours,
   fieldMapDomain,
   fieldMapMetric,
   formatFieldMapValue,
@@ -110,17 +110,44 @@ describe("field map scales", () => {
         { radiusMm: 20, value: -2.3 },
       ],
     };
-    expect(fieldMapContourLevels(distortion, profile)).toEqual([-2, -1.5, -1, -0.5]);
-    expect(fieldMapContourLevels(distortion, { nodes: [{ radiusMm: 0, value: 1 }] })).toEqual([]);
+    const standard = fieldMapContours(distortion, profile);
+    expect(standard.levels.map(({ level }) => level)).toEqual([-2, -1.5, -1, -0.5]);
+    expect(standard.levels.every(({ index }) => index)).toBe(true);
+    expect([standard.indexStep, standard.lineStep]).toEqual([0.5, 0.5]);
+    expect(fieldMapContours(distortion, { nodes: [{ radiusMm: 0, value: 1 }] }).levels).toEqual([]);
 
     // Astigmatism is stored in mm and drawn in µm, so its levels are round µm values.
     const astigmatism = fieldMapMetric("astigmatism");
     const split = { nodes: [0, 0.012, 0.047].map((value, i) => ({ radiusMm: i * 10, value })) };
-    expect(fieldMapContourLevels(astigmatism, split).map((level) => formatFieldMapValue(astigmatism, level))).toEqual([
-      "10",
-      "20",
-      "30",
+    expect(
+      fieldMapContours(astigmatism, split).levels.map(({ level }) => formatFieldMapValue(astigmatism, level)),
+    ).toEqual(["10", "20", "30", "40"]);
+  });
+
+  it("adds unlabelled lines between the index lines at the finer details, and fewer index lines when coarse", () => {
+    const illumination = fieldMapMetric("illumination");
+    const profile = { nodes: [1, 0.7, 0.33].map((value, i) => ({ radiusMm: i * 10, value })) };
+    const shown = (detail: Parameters<typeof fieldMapContours>[2]) => {
+      const { levels, indexStep, lineStep } = fieldMapContours(illumination, profile, detail);
+      return {
+        index: levels.filter(({ index }) => index).map(({ level }) => formatFieldMapValue(illumination, level)),
+        lines: levels.length,
+        indexStep,
+        lineStep,
+      };
+    };
+    expect(shown("standard")).toEqual({ index: ["40", "60", "80"], lines: 3, indexStep: 20, lineStep: 20 });
+    // A step of 20 splits into four, so the finer lines fall on 35, 45, 50, 55 … and never between round values.
+    expect(shown("fine")).toEqual({ index: ["40", "60", "80"], lines: 13, indexStep: 20, lineStep: 5 });
+    expect(shown("finest")).toEqual({ index: ["40", "60", "80"], lines: 33, indexStep: 20, lineStep: 2 });
+    expect(shown("coarse")).toEqual({ index: ["50"], lines: 1, indexStep: 50, lineStep: 50 });
+
+    const fine = fieldMapContours(illumination, profile, "fine").levels;
+    expect(fine.map(({ level }) => formatFieldMapValue(illumination, level)).slice(0, 4)).toEqual([
+      "35",
       "40",
+      "45",
+      "50",
     ]);
   });
 

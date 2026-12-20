@@ -2270,6 +2270,9 @@ curve revolved about the optical axis and clipped by the declared format rectang
 - `radialProfile.ts` holds a curve against image-plane radius. Nodes are a result's own samples, unchanged; the value
   between two nodes is linear, as the charts draw their lines, so a contour sits where the tab's line crosses the level
   (`contourRadii`). A sample without a value breaks the profile and the map hatches that span.
+- Contour levels are round values of the displayed unit (`fieldMapContours`). The Detail control sets their spacing:
+  labelled index lines, and at the finer settings unlabelled lines between them, as on a topographic map. Every line
+  is a level the profile is read at, so more detail adds no values.
 - `frameGeometry.ts` resolves the frame from `catalog.imageFormat`. A lens without a declared format gets no
   rectangle and is drawn as its image circle to the last sampled field; it is never assumed to be full frame.
 - The measure adapters live with the tab (`components/display/analysis/fieldMap/fieldMapMetrics.ts`) and read each
