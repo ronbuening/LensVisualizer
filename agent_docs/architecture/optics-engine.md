@@ -2277,6 +2277,10 @@ curve revolved about the optical axis and clipped by the declared format rectang
   color scale, not the profile's range, at round values, so a bounded measure keeps the same bands on every lens; each
   band takes the ramp's color at its middle value, and Detail sets the band width. A value on an edge belongs to the
   band below it (`fieldMapBandAt`).
+- The reading is a probe (`FieldMapProbe`: radius, direction, pinned) the tab holds for every map on screen. Hover,
+  tap, sideways drag or the arrow keys set it; a click or tap pins it so it survives the pointer leaving. Each map
+  labels the point with its own layers' values, and the readout under the maps is the announced copy. The map keeps
+  `touch-action: pan-y` so a vertical swipe still scrolls the drawer.
 - `frameGeometry.ts` resolves the frame from `catalog.imageFormat`. A lens without a declared format gets no
   rectangle and is drawn as its image circle to the last sampled field; it is never assumed to be full frame.
 - The measure adapters live with the tab (`components/display/analysis/fieldMap/fieldMapMetrics.ts`) and read each

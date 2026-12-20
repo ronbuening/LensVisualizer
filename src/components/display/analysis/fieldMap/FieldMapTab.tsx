@@ -30,7 +30,7 @@ import type { AnalysisDrawerInputs } from "../../../layout/lensDiagram/analysisT
 import { AnalysisEmptyState } from "../analysisUi.js";
 import { formatCompactTick } from "../charts/chartMath.js";
 import MtfDataWarning from "../mtf/MtfDataWarning.js";
-import FieldMapSvg from "./FieldMapSvg.js";
+import FieldMapSvg, { type FieldMapProbe } from "./FieldMapSvg.js";
 import { rampColor, rampPosition } from "./fieldMapColor.js";
 import {
   FIELD_MAP_METRICS,
@@ -73,7 +73,7 @@ function frameCaption(frame: FieldMapFrame): string {
 
 export default function FieldMapTab({ L, t, preparedState, analysisContext, inputs }: FieldMapTabProps) {
   const [{ lines: linesId, fill: fillId, layout, mtfFrequency, detail, shading }, updateView] = useFieldMapView();
-  const [probeMm, setProbeMm] = useState<number | null>(null);
+  const [probe, setProbe] = useState<FieldMapProbe | null>(null);
 
   const cylindrical = L.imageSurface?.kind === "cylindrical";
   const {
@@ -162,8 +162,8 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
         detail={detail}
         shading={shading}
         t={t}
-        probeMm={probeMm}
-        onProbe={setProbeMm}
+        probe={probe}
+        onProbe={setProbe}
         ariaLabel={mapLabel([mapLines, mapFill])}
       />
       {caption ? <figcaption style={{ color: t.muted, fontSize: 10, marginTop: 3 }}>{caption}</figcaption> : null}
@@ -265,7 +265,7 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
                   )}
                 </div>
                 <FieldMapLegend lines={lines} fill={fill} detail={detail} shading={shading} t={t} />
-                <FieldMapReadout layers={layers} probeMm={probeMm} t={t} />
+                <FieldMapReadout layers={layers} probe={probe} onClear={() => setProbe(null)} t={t} />
               </MtfDataWarning>
               <p style={{ color: t.muted, fontSize: 10, margin: "6px 0 0" }}>
                 {shiftAxis ? `${frameCaption(frame)}. ${SHIFT_CAPTION}` : frameCaption(frame)}
@@ -341,8 +341,19 @@ function FieldMapLegend({
   );
 }
 
-/** Values of every layer at the radius under the pointer or keyboard cursor. */
-function FieldMapReadout({ layers, probeMm, t }: { layers: FieldMapLayer[]; probeMm: number | null; t: Theme }) {
+/** Values of every layer at the probed radius, with the way to release a pinned reading. */
+function FieldMapReadout({
+  layers,
+  probe,
+  onClear,
+  t,
+}: {
+  layers: FieldMapLayer[];
+  probe: FieldMapProbe | null;
+  onClear: () => void;
+  t: Theme;
+}) {
+  const probeMm = probe?.radiusMm ?? null;
   const readings = layers.map((layer) => ({
     layer,
     reading: probeMm !== null && layer.profile ? readRadialProfile(layer.profile, probeMm) : null,
@@ -351,23 +362,49 @@ function FieldMapReadout({ layers, probeMm, t }: { layers: FieldMapLayer[]; prob
   return (
     <div
       aria-live="polite"
-      style={{ display: "flex", flexWrap: "wrap", gap: "2px 14px", fontSize: 11, marginTop: 6, minHeight: 16 }}
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "2px 14px",
+        fontSize: 12,
+        marginTop: 8,
+        minHeight: 22,
+      }}
     >
       {probeMm === null ? (
-        <span style={{ color: t.muted }}>Hover the map, or focus it and use the arrow keys, to read values.</span>
+        <span style={{ color: t.muted }}>
+          Hover or tap the map to read values. A click or tap pins the reading; the arrow keys move it.
+        </span>
       ) : (
         <>
           <span>{`${probeMm.toFixed(1)} mm from axis`}</span>
           {typeof angle === "number" ? <span>{`${angle.toFixed(1)}° field`}</span> : null}
           {readings.map(({ layer, reading }) => (
             <span key={layer.metric.id}>
-              {textRun(
-                layer.label,
-                ": ",
-                reading ? formatFieldMapValue(layer.metric, reading.value, true) : "no sample",
-              )}
+              <span style={{ color: t.muted }}>{`${layer.label}: `}</span>
+              <strong>{reading ? formatFieldMapValue(layer.metric, reading.value, true) : "no sample"}</strong>
             </span>
           ))}
+          {probe?.pinned ? (
+            <button
+              type="button"
+              onClick={onClear}
+              style={{
+                cursor: "pointer",
+                fontFamily: "inherit",
+                fontSize: 10,
+                letterSpacing: "0.06em",
+                padding: "3px 8px",
+                borderRadius: 6,
+                border: `1px solid ${t.toggleBorder}`,
+                background: t.toggleBg,
+                color: t.muted,
+              }}
+            >
+              CLEAR PIN
+            </button>
+          ) : null}
         </>
       )}
     </div>

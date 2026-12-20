@@ -4,6 +4,9 @@
  *
  * The lens is rotationally symmetric, so each measure is its radial profile revolved about the optical axis and
  * clipped by the frame. Areas no sample covers are hatched rather than extrapolated.
+ *
+ * The reader probes a point by hovering, tapping, dragging or the arrow keys: a ring marks its radius and a label
+ * beside the point gives this map's values there. A tap or click pins the reading so it stays after the pointer leaves.
  */
 
 import { useId, type KeyboardEvent, type PointerEvent } from "react";
@@ -27,6 +30,14 @@ import {
 } from "./fieldMapMetrics.js";
 import type { FieldMapLayer } from "./useFieldMapLayers.js";
 
+/** The point being read: where it is about the optical axis, and whether it stays when the pointer leaves. */
+export interface FieldMapProbe {
+  radiusMm: number;
+  /** Direction from the axis in the frame, clockwise from +x as the frame is drawn. */
+  angleRad: number;
+  pinned: boolean;
+}
+
 interface FieldMapSvgProps {
   frame: FieldMapFrame;
   /** Measure drawn as the colour fill; null for a lines-only map. */
@@ -41,9 +52,9 @@ interface FieldMapSvgProps {
   /** Colour fill as a continuous ramp, or as flat bands between round values. */
   shading?: FieldMapShading;
   t: Theme;
-  /** Radius the reader is probing in mm, shared by maps shown side by side. */
-  probeMm: number | null;
-  onProbe: (radiusMm: number | null) => void;
+  /** The point the reader is probing, shared by maps shown side by side. */
+  probe: FieldMapProbe | null;
+  onProbe: (probe: FieldMapProbe | null) => void;
   ariaLabel: string;
 }
 
@@ -55,6 +66,8 @@ const LABEL_MAX_NUDGE = 9;
 /** A ring that only crosses a corner has nowhere else to go, so its label may sit further inside it. */
 const CORNER_LABEL_MAX_NUDGE = 18;
 const PROBE_STEPS = 40;
+/** Gap between the probed point and its label, in CSS pixels. */
+const TIP_GAP = 12;
 
 /** Runs of neighbouring samples that all have a value, as [inner, outer] radii in mm. */
 function valueSpans(profile: RadialProfile): [number, number][] {
@@ -81,7 +94,7 @@ export default function FieldMapSvg({
   detail = "standard",
   shading = "smooth",
   t,
-  probeMm,
+  probe,
   onProbe,
   ariaLabel,
 }: FieldMapSvgProps) {
@@ -190,22 +203,55 @@ export default function FieldMapSvg({
   ) : (
     <circle cx={axisX} cy={axisY} r={extentMm * scale} />
   );
-  const probeRadius = probeMm === null ? null : probeMm * scale;
+  const probeRadius = probe ? probe.radiusMm * scale : null;
+  const probeX = probe ? axisX + probe.radiusMm * scale * Math.cos(probe.angleRad) : 0;
+  const probeY = probe ? axisY + probe.radiusMm * scale * Math.sin(probe.angleRad) : 0;
+  // This map's own values at the probed radius; one measure drawn as both layers is read once.
+  const readings = probe
+    ? [lines, fill].flatMap((layer, i, all) => {
+        if (!layer?.profile || all.findIndex((other) => other?.metric.id === layer.metric.id) !== i) return [];
+        const reading = readRadialProfile(layer.profile, probe.radiusMm);
+        return [{ layer, reading }];
+      })
+    : [];
+  const probeAngleDeg = readings.find(({ reading }) => typeof reading?.fieldAngleDeg === "number")?.reading
+    ?.fieldAngleDeg;
+  // The keyboard walks toward the corner farthest from the axis, the one direction that stays in the frame.
+  const keyboardAngle = frame.rect
+    ? Math.atan2(
+        (frame.axis.yMm > 0 ? -1 : 1) * (heightMm / 2) - frame.axis.yMm,
+        (frame.axis.xMm > 0 ? -1 : 1) * (widthMm / 2) - frame.axis.xMm,
+      )
+    : 0;
 
-  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+  const probeAt = (event: PointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.querySelector("svg")?.getBoundingClientRect();
-    if (!rect || !(rect.width > 0)) return;
+    if (!rect || !(rect.width > 0)) return null;
     const px = ((event.clientX - rect.left) * VB_W) / rect.width;
     const py = ((event.clientY - rect.top) * vbH) / rect.height;
-    onProbe(inFrame(px, py, 0) ? Math.hypot(px - axisX, py - axisY) / scale : null);
+    if (!inFrame(px, py, 0)) return null;
+    return { radiusMm: Math.hypot(px - axisX, py - axisY) / scale, angleRad: Math.atan2(py - axisY, px - axisX) };
+  };
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    const at = probeAt(event);
+    if (!at) return;
+    // A touch pins where it lands; a click pins the reading, and a second click lets it follow the pointer again.
+    onProbe({ ...at, pinned: event.pointerType === "mouse" ? !probe?.pinned : true });
+  };
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const touch = event.pointerType !== "mouse";
+    if (probe?.pinned && !touch && event.buttons === 0) return;
+    const at = probeAt(event);
+    if (at) onProbe({ ...at, pinned: touch || (probe?.pinned ?? false) });
+    else if (!probe?.pinned) onProbe(null);
   };
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Escape") return onProbe(null);
     const step = ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 } as Record<string, number>)[event.key];
     if (!step) return;
     event.preventDefault();
-    const next = (probeMm ?? 0) + (step * reachMm) / PROBE_STEPS;
-    onProbe(Math.min(reachMm, Math.max(0, next)));
+    const next = (probe?.radiusMm ?? 0) + (step * reachMm) / PROBE_STEPS;
+    onProbe({ radiusMm: Math.min(reachMm, Math.max(0, next)), angleRad: keyboardAngle, pinned: true });
   };
 
   return (
@@ -213,10 +259,12 @@ export default function FieldMapSvg({
       tabIndex={0}
       role="group"
       aria-label={`${ariaLabel}. Arrow keys move the readout outward from the optical axis.`}
+      onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
-      onPointerLeave={() => onProbe(null)}
+      onPointerLeave={() => (probe?.pinned ? undefined : onProbe(null))}
       onKeyDown={onKeyDown}
-      style={{ outlineOffset: 2, touchAction: "none" }}
+      // Vertical swipes still scroll the drawer; a tap or a sideways drag reads the map.
+      style={{ position: "relative", outlineOffset: 2, touchAction: "pan-y", cursor: "crosshair" }}
     >
       <svg viewBox={`0 0 ${VB_W} ${vbH}`} width="100%" role="img" aria-label={ariaLabel} style={{ display: "block" }}>
         <defs>
@@ -324,8 +372,10 @@ export default function FieldMapSvg({
                 r={probeRadius}
                 stroke={t.sliderAccent}
                 strokeWidth={1.4}
-                strokeDasharray="4 3"
+                strokeDasharray={probe?.pinned ? undefined : "4 3"}
               />
+              <circle cx={probeX} cy={probeY} r={4.2} fill={t.panelBg} stroke="none" />
+              <circle cx={probeX} cy={probeY} r={2.8} fill={t.sliderAccent} stroke="none" />
             </g>
           ) : null}
           <path
@@ -339,6 +389,40 @@ export default function FieldMapSvg({
           {clip}
         </g>
       </svg>
+      {probe && readings.length ? (
+        // The label slides across its own width with the point, so it stays inside the map at either edge. The
+        // readout under the map announces the same values, so this copy is hidden from assistive technology.
+        <div
+          aria-hidden="true"
+          data-layer="probe-label"
+          style={{
+            position: "absolute",
+            left: `${(Math.min(VB_W - PAD, Math.max(PAD, probeX)) / VB_W) * 100}%`,
+            top: `${(Math.min(vbH - PAD, Math.max(PAD, probeY)) / vbH) * 100}%`,
+            transform: `translate(${-Math.min(100, Math.max(0, (probeX / VB_W) * 100))}%, ${probeY > vbH / 2 ? `calc(-100% - ${TIP_GAP}px)` : `${TIP_GAP}px`})`,
+            pointerEvents: "none",
+            whiteSpace: "nowrap",
+            background: t.panelBg,
+            color: t.value,
+            border: `1px solid ${probe.pinned ? t.sliderAccent : t.toggleBorder}`,
+            borderRadius: 6,
+            padding: "4px 7px",
+            fontSize: 11,
+            lineHeight: 1.45,
+            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.28)",
+          }}
+        >
+          <div style={{ color: t.muted, fontSize: 10 }}>
+            {`${probe.radiusMm.toFixed(1)} mm from axis${typeof probeAngleDeg === "number" ? ` · ${probeAngleDeg.toFixed(1)}°` : ""}`}
+          </div>
+          {readings.map(({ layer, reading }) => (
+            <div key={layer.metric.id}>
+              <span style={{ color: t.muted }}>{`${layer.label}: `}</span>
+              <strong>{reading ? formatFieldMapValue(layer.metric, reading.value, true) : "no sample"}</strong>
+            </div>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }

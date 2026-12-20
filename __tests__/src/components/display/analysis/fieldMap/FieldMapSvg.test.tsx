@@ -2,7 +2,9 @@
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import FieldMapSvg from "../../../../../../src/components/display/analysis/fieldMap/FieldMapSvg.js";
+import FieldMapSvg, {
+  type FieldMapProbe,
+} from "../../../../../../src/components/display/analysis/fieldMap/FieldMapSvg.js";
 import { fieldMapMetric } from "../../../../../../src/components/display/analysis/fieldMap/fieldMapMetrics.js";
 import type { FieldMapLayer } from "../../../../../../src/components/display/analysis/fieldMap/useFieldMapLayers.js";
 import { fieldMapFrame, radialProfile } from "../../../../../../src/optics/analysis.js";
@@ -33,7 +35,7 @@ describe("FieldMapSvg", () => {
         lines={layer("illumination", [1, 0.7, 0.3])}
         fill={null}
         t={themes.dark}
-        probeMm={null}
+        probe={null}
         onProbe={() => undefined}
         ariaLabel="Test map"
       />,
@@ -59,7 +61,7 @@ describe("FieldMapSvg", () => {
         fill={null}
         detail="fine"
         t={themes.dark}
-        probeMm={null}
+        probe={null}
         onProbe={() => undefined}
         ariaLabel="Fine map"
       />,
@@ -79,7 +81,7 @@ describe("FieldMapSvg", () => {
         lines={layer("illumination", [1, 0.7, 0.3])}
         fill={layer("distortion", [0, -1, null, -3, -4])}
         t={themes.light}
-        probeMm={null}
+        probe={null}
         onProbe={() => undefined}
         ariaLabel="Shifted map"
       />,
@@ -102,7 +104,7 @@ describe("FieldMapSvg", () => {
         fill={layer("illumination", [1, 0.7, 0.3])}
         shading="bands"
         t={themes.light}
-        probeMm={null}
+        probe={null}
         onProbe={() => undefined}
         ariaLabel="Banded map"
       />,
@@ -131,18 +133,53 @@ describe("FieldMapSvg", () => {
         lines={layer("illumination", [1, 0.7, 0.3])}
         fill={null}
         t={themes.dark}
-        probeMm={null}
+        probe={null}
         onProbe={onProbe}
         ariaLabel="Keyboard map"
       />,
     );
 
     const group = screen.getByRole("group", { name: /Keyboard map/ });
+    // The keyboard walks toward a corner, the direction that stays inside the frame out to the full reach.
+    const toCorner = { angleRad: Math.atan2(12, 18), pinned: true };
     fireEvent.keyDown(group, { key: "ArrowRight" });
-    expect(onProbe).toHaveBeenLastCalledWith(Math.hypot(18, 12) / 40);
+    expect(onProbe).toHaveBeenLastCalledWith({ radiusMm: Math.hypot(18, 12) / 40, ...toCorner });
     fireEvent.keyDown(group, { key: "ArrowLeft" });
-    expect(onProbe).toHaveBeenLastCalledWith(0);
+    expect(onProbe).toHaveBeenLastCalledWith({ radiusMm: 0, ...toCorner });
     fireEvent.keyDown(group, { key: "Escape" });
     expect(onProbe).toHaveBeenLastCalledWith(null);
+  });
+
+  it("labels the probed point with this map's values and keeps a pinned reading when the pointer leaves", () => {
+    const onProbe = vi.fn();
+    const map = (probe: FieldMapProbe | null) => (
+      <FieldMapSvg
+        frame={fieldMapFrame("135-full-frame")}
+        lines={layer("illumination", [1, 0.7, 0.3])}
+        fill={layer("distortion", [0, -1, -2])}
+        t={themes.light}
+        probe={probe}
+        onProbe={onProbe}
+        ariaLabel="Probed map"
+      />
+    );
+    const { rerender, container } = render(map({ radiusMm: 5, angleRad: 0, pinned: false }));
+    const label = container.querySelector(`[data-layer="probe-label"]`)!;
+    expect(label.textContent).toBe("5.0 mm from axisRelative illumination: 85%Distortion: -0.50%");
+    // The label is a second copy of the readout under the map, which is the one announced.
+    expect(label.getAttribute("aria-hidden")).toBe("true");
+
+    const group = screen.getByRole("group", { name: /Probed map/ });
+    fireEvent.pointerLeave(group);
+    expect(onProbe).toHaveBeenLastCalledWith(null);
+
+    onProbe.mockClear();
+    rerender(map({ radiusMm: 5, angleRad: 0, pinned: true }));
+    fireEvent.pointerLeave(group);
+    fireEvent.pointerMove(group, { pointerType: "mouse", buttons: 0 });
+    expect(onProbe).not.toHaveBeenCalled();
+
+    rerender(map(null));
+    expect(container.querySelector(`[data-layer="probe-label"]`)).toBeNull();
   });
 });
