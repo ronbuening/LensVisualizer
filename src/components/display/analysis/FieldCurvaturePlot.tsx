@@ -17,8 +17,16 @@ const MB = 80;
 const PW = VB_W - ML - MR;
 const PH = VB_H - MT - MB;
 
-export default function FieldCurvaturePlot({ result, t, variant = "diagnostic" }: FieldCurvaturePlotProps) {
-  type Field = FieldCurvatureResult["fields"][number];
+type Field = FieldCurvatureResult["fields"][number];
+
+/**
+ * The fields and focus shifts the plot draws, shared with the field map so both read the same samples.
+ *
+ * @param result - field-curvature result
+ * @param variant - real-ray best focus (`diagnostic`) or the parabasal field curves (`standard`)
+ * @returns plotted fields, the subsets with a measured focus, and each curve's shift in mm
+ */
+export function fieldCurvaturePlotFields(result: FieldCurvatureResult, variant: "diagnostic" | "standard") {
   // A field whose fans lacked two-sided coverage has no real-ray focus; it is left out, not drawn at the parabasal one.
   const measured = (field: Field) =>
     variant !== "diagnostic" ||
@@ -30,8 +38,18 @@ export default function FieldCurvaturePlot({ result, t, variant = "diagnostic" }
   const sagittalShift = (field: Field) =>
     variant === "diagnostic" ? (field.diagnosticSagittalShiftMm ?? NaN) : field.sagittalShiftMm;
   const plotFields = curveFields.length > 0 ? curveFields : markerFields;
-  const measuredPlotFields = plotFields.filter(measured);
-  const measuredMarkerFields = markerFields.filter(measured);
+  return {
+    plotFields,
+    measuredPlotFields: plotFields.filter(measured),
+    measuredMarkerFields: markerFields.filter(measured),
+    tangentialShift,
+    sagittalShift,
+  };
+}
+
+export default function FieldCurvaturePlot({ result, t, variant = "diagnostic" }: FieldCurvaturePlotProps) {
+  const { plotFields, measuredPlotFields, measuredMarkerFields, tangentialShift, sagittalShift } =
+    fieldCurvaturePlotFields(result, variant);
   const yHalfRange = Math.max(0.1, result.sharedFocusShiftHalfRangeMm * 1.08);
   const tangentialColor = t.rayWarm ?? "#22c55e";
   const sagittalColor = t.rayChromB ?? "#38bdf8";

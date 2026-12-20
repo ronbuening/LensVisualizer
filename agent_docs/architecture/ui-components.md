@@ -82,11 +82,11 @@ The drawer is controlled by `analysisDrawerOpen` / `analysisDrawerTab` in the pa
 viewport. How it is launched depends on `AnalysisControlsMode` (`lensDiagram/panelModel.ts`), chosen in
 `LensDiagramPanel`:
 
-- `pill` (mobile, below the 900px `isWide` breakpoint): the "ABERRATIONS & DISTORTIONS" pill and ZOOM button float on the
-  diagram; the drawer slides down with its own horizontal tab strip, which scrolls itself (never the page) to keep
+- `pill` (mobile, below the 900px `isWide` breakpoint): the "ABERRATIONS & DISTORTIONS" pill and the FIELD MAP and
+  ZOOM buttons float on the diagram (FIELD MAP opens the drawer on that tab); the drawer slides down with its own horizontal tab strip, which scrolls itself (never the page) to keep
   the active tab in view with a margin, and marks it `aria-pressed`.
-- `dock` (desktop single-lens): `AnalysisDock` renders two rows of buttons (one per `ANALYSIS_TABS` entry plus ZOOM) in
-  the bottom band of `DiagramViewport`, below a `position: relative` stage that holds the SVG, overlays, and drawer. The
+- `dock` (desktop single-lens): `AnalysisDock` renders two rows of tab buttons and a final column holding ZOOM above
+  the tab marked `dock: "zoom-column"` (FIELD MAP), in the bottom band of `DiagramViewport`, below a `position: relative` stage that holds the SVG, overlays, and drawer. The
   drawer has no tab strip and slides up over the stage, so the dock stays visible as the tab switcher; clicking the lit
   button closes it. Each button's hover/keyboard-focus tooltip is the tab's `description` (`PortalTooltip`). The dock
   unmounts in zoom/pan mode.

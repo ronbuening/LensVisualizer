@@ -55,6 +55,12 @@ export const ANALYSIS_TABS = [
     label: "PUPILS",
     description: "Entrance and exit pupil position and shift across the field.",
   },
+  {
+    id: "fieldMap",
+    label: "FIELD MAP",
+    description: "Two field measures drawn across the image frame as contour lines and color.",
+    dock: "zoom-column",
+  },
 ] as const satisfies readonly AnalysisTab[];
 
 /**

@@ -220,6 +220,18 @@ describe("DiagramViewport", () => {
     expect(mockAnalysisDrawer.mock.calls[0][0].showTabs).toBe(true);
   });
 
+  it("opens the drawer on the field map from the pill beside ZOOM", () => {
+    const { rerender } = render(<DiagramViewport {...baseProps} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Open the field map" }));
+    expect(baseProps.onAnalysisTabChange).toHaveBeenCalledWith("fieldMap");
+    expect(baseProps.onAnalysisDrawerToggle).toHaveBeenCalledWith(true);
+
+    rerender(<DiagramViewport {...baseProps} analysisDrawerOpen />);
+    expect(screen.queryByRole("button", { name: "Open the field map" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Enter zoom and pan mode" })).toBeTruthy();
+  });
+
   /* ── Desktop analysis dock ── */
 
   it("replaces the pill and zoom button with a dock under the diagram stage in dock mode", () => {
@@ -227,7 +239,7 @@ describe("DiagramViewport", () => {
 
     expect(screen.queryByRole("button", { name: /ABERRATIONS & DISTORTIONS/i })).toBeNull();
     const dock = screen.getByRole("group", { name: "Aberrations & distortions" });
-    expect(dock.querySelectorAll("button")).toHaveLength(11);
+    expect(dock.querySelectorAll("button")).toHaveLength(12);
 
     const stage = screen.getByTestId("diagram-svg").parentElement;
     const viewport = stage?.parentElement;

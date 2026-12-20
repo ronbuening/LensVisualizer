@@ -6,6 +6,7 @@ import { focalLengthToZoomT, zoomTToFocalLength, type ZoomConvertibleLens } from
 import type { LensAction, LensState } from "../../types/state.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import { canonicalPagePath } from "../seo/siteUrls.js";
+import { preserveFieldMapView } from "./fieldMapUrlState.js";
 import { preserveSharedMtfSettings } from "./mtfUrlState.js";
 
 /**
@@ -67,6 +68,7 @@ export function buildLensViewSearch(
 ): string {
   const params = buildLensViewQueryFromState(state, getStateZoom(state, comparisonLenses, currentSearch));
   preserveSharedMtfSettings(currentSearch, params);
+  preserveFieldMapView(currentSearch, params);
   if (isComparePage && !state.lens.comparing) {
     params.delete("a_el");
     params.delete("b_el");

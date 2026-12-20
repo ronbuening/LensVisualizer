@@ -30,6 +30,7 @@ const {
   mockComaTab,
   mockMtfTab,
   mockDistortionTab,
+  mockFieldMapTab,
   mockFocusBreathingTab,
   mockPupilAberrationTab,
   mockPrepareRuntimeState,
@@ -44,6 +45,7 @@ const {
   mockComaTab: vi.fn(),
   mockMtfTab: vi.fn(),
   mockDistortionTab: vi.fn(),
+  mockFieldMapTab: vi.fn(),
   mockFocusBreathingTab: vi.fn(),
   mockPupilAberrationTab: vi.fn(),
   mockOpticalSummaryTab: vi.fn(),
@@ -126,6 +128,13 @@ vi.mock("../../../../../src/components/display/analysis/OpticalSummaryTab.js", (
   },
 }));
 
+vi.mock("../../../../../src/components/display/analysis/fieldMap/FieldMapTab.js", () => ({
+  default: (props: Record<string, unknown>) => {
+    mockFieldMapTab(props);
+    return <div>Field map</div>;
+  },
+}));
+
 vi.mock("../../../../../src/components/display/analysis/PupilAberrationTab.js", () => ({
   default: (props: Record<string, unknown>) => {
     mockPupilAberrationTab(props);
@@ -194,6 +203,7 @@ describe("AnalysisDrawerContent", () => {
     mockComaTab.mockReset();
     mockMtfTab.mockReset();
     mockDistortionTab.mockReset();
+    mockFieldMapTab.mockReset();
     mockFocusBreathingTab.mockReset();
     mockPupilAberrationTab.mockReset();
     mockOpticalSummaryTab.mockReset();
@@ -510,6 +520,7 @@ describe("AnalysisDrawerContent", () => {
         text: "Pupils",
         props: { aberrationT: 0.37, preparedState: mockPreparedState },
       },
+      fieldMap: { mock: mockFieldMapTab, text: "Field map", props: { preparedState: mockPreparedState } },
     };
     const registeredTabIds = ANALYSIS_TABS.map((tab) => tab.id).sort();
     expect(Object.keys(ANALYSIS_TAB_RENDERERS).sort()).toEqual(registeredTabIds);
