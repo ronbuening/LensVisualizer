@@ -249,6 +249,16 @@ export type {
   VignettingLatticeCell,
   VignettingSample,
 } from "./analysis/vignetting/vignetting.js";
+export { fieldMapFrame, fieldMapFrameReachMm } from "./analysis/fieldMap/frameGeometry.js";
+export type { FieldMapFrame } from "./analysis/fieldMap/frameGeometry.js";
+export {
+  contourRadii,
+  radialProfile,
+  radialProfileExtentMm,
+  radialProfileRange,
+  readRadialProfile,
+} from "./analysis/fieldMap/radialProfile.js";
+export type { RadialProfile, RadialProfileNode, RadialProfileReading } from "./analysis/fieldMap/radialProfile.js";
 export { computeCardinalElementsFromState } from "./first-order/cardinals.js";
 export type { CardinalDistance, CardinalElements, CardinalPoint } from "./first-order/cardinals.js";
 
