@@ -22,6 +22,7 @@ import { fieldCurvaturePlotFields } from "../FieldCurvaturePlot.js";
 import { formatCompactTick, formatSignedCompactTick, niceStep, roundTick } from "../charts/chartMath.js";
 import { curveValue, fieldHeight, sortedFields } from "../mtf/mtfChartSeries.js";
 import type { FieldMapDetail, FieldMapMetricId } from "../../../../utils/state/fieldMapUrlState.js";
+import { rampPosition } from "./fieldMapColor.js";
 
 /** The analysis result a measure reads. */
 export type FieldMapFamily = "mtf" | "fieldCurvature" | "vignetting" | "distortion" | "chromatic";
@@ -371,4 +372,69 @@ export function fieldMapContours(
     if (level > range.min && level < range.max) levels.push({ level, index: k % parts === 0 });
   }
   return { levels, indexStep: roundTick(indexStep), lineStep: roundTick(lineStep) };
+}
+
+/** One flat colour band: the values it covers and where its colour sits on the ramp. */
+export interface FieldMapBand {
+  min: number;
+  max: number;
+  /** Ramp position of the band's middle value, 0 to 1. */
+  position: number;
+}
+
+export interface FieldMapBands {
+  /** Bands across the measure's colour scale, ascending and touching. */
+  bands: FieldMapBand[];
+  /** Width of a full band in the displayed unit; 0 when the scale is flat. */
+  step: number;
+}
+
+/** Bands aimed for across a measure's colour scale. */
+const BAND_TARGET: Record<FieldMapDetail, number> = { coarse: 3, standard: 6, fine: 12, finest: 24 };
+
+/**
+ * Colour bands for a measure: its colour scale cut at round values of the displayed unit.
+ *
+ * Each band takes the smooth ramp's colour at its middle value, so a banded map and a smooth one agree on what a
+ * colour means. The bands divide the scale, not the profile's range, so a bounded measure keeps the same bands on
+ * every lens.
+ *
+ * @param metric - measure definition
+ * @param profile - the measure's profile
+ * @param detail - band width
+ * @returns bands with their width, or null when the profile has no values
+ */
+export function fieldMapBands(
+  metric: FieldMapMetric,
+  profile: RadialProfile,
+  detail: FieldMapDetail = "standard",
+): FieldMapBands | null {
+  const domain = fieldMapDomain(metric, profile);
+  if (!domain) return null;
+  if (!(domain.max > domain.min)) return { bands: [{ ...domain, position: 0.5 }], step: 0 };
+  const scale = metric.displayScale;
+  const step = niceStep(domain.min * scale, domain.max * scale, BAND_TARGET[detail]);
+  const edges = [domain.min];
+  for (let k = Math.floor((domain.min * scale) / step + 1e-9) + 1; k * step < domain.max * scale - step * 1e-9; k++) {
+    edges.push(roundTick(k * step) / scale);
+  }
+  edges.push(domain.max);
+  return {
+    bands: edges
+      .slice(1)
+      .map((max, i) => ({ min: edges[i], max, position: rampPosition((edges[i] + max) / 2, domain) })),
+    step: roundTick(step),
+  };
+}
+
+/**
+ * The band a value falls in. A value on an edge belongs to the band below it, so a measure that sits at the top of
+ * its scale is not split from the values just under it.
+ *
+ * @param bands - bands from `fieldMapBands`
+ * @param value - value in the result's unit
+ * @returns the band; the nearest end band for a value outside the scale
+ */
+export function fieldMapBandAt(bands: readonly FieldMapBand[], value: number): FieldMapBand {
+  return bands.find((band) => value <= band.max) ?? bands[bands.length - 1];
 }

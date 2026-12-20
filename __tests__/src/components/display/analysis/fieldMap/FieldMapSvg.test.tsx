@@ -94,6 +94,35 @@ describe("FieldMapSvg", () => {
     expect(Number(cy)).toBeCloseTo(8 + (12 - 6) * SCALE, 9);
   });
 
+  it("draws banded shading as flat steps that change where the fill crosses a band edge", () => {
+    render(
+      <FieldMapSvg
+        frame={fieldMapFrame("135-full-frame")}
+        lines={null}
+        fill={layer("illumination", [1, 0.7, 0.3])}
+        shading="bands"
+        t={themes.light}
+        probeMm={null}
+        onProbe={() => undefined}
+        ariaLabel="Banded map"
+      />,
+    );
+
+    const svg = screen.getByRole("img", { name: "Banded map" });
+    expect(svg.querySelector(`[data-layer="fill"]`)?.getAttribute("data-shading")).toBe("bands");
+    const stops = [...svg.querySelectorAll("stop")].map((stop) => ({
+      mm: Number(stop.getAttribute("offset")) * Math.hypot(18, 12),
+      color: stop.getAttribute("stop-color"),
+    }));
+    // Each interval is one colour at both ends: 100–80% out to 6.67 mm, 80–60% to 10 mm (the 70% sample), 60–40% from
+    // 12.5 mm, 40–20% from 17.5 mm.
+    expect(stops).toHaveLength(10);
+    stops.forEach((stop, i) => i % 2 && expect(stop.color).toBe(stops[i - 1].color));
+    [0, 20 / 3, 20 / 3, 10, 10, 12.5, 12.5, 17.5, 17.5, 20].forEach((mm, i) => expect(stops[i].mm).toBeCloseTo(mm, 9));
+    expect(new Set(stops.map((stop) => stop.color)).size).toBe(4);
+    expect(stops[3].color).toBe(stops[4].color);
+  });
+
   it("steps the readout outward from the axis with the arrow keys and clears it with Escape", () => {
     const onProbe = vi.fn();
     render(

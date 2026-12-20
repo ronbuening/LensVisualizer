@@ -18,9 +18,11 @@ import type { Theme } from "../../../../types/theme.js";
 import { MTF_CHART_FREQUENCIES, type MtfChartFrequency } from "../../../../utils/state/mtfPreferences.js";
 import {
   FIELD_MAP_DETAILS,
+  FIELD_MAP_SHADINGS,
   isFieldMapMetricId,
   type FieldMapDetail,
   type FieldMapLayout,
+  type FieldMapShading,
 } from "../../../../utils/state/fieldMapUrlState.js";
 import { useFieldMapView } from "../../../../utils/state/useFieldMapView.js";
 import { textRun } from "../../../../utils/text.js";
@@ -29,9 +31,10 @@ import { AnalysisEmptyState } from "../analysisUi.js";
 import { formatCompactTick } from "../charts/chartMath.js";
 import MtfDataWarning from "../mtf/MtfDataWarning.js";
 import FieldMapSvg from "./FieldMapSvg.js";
-import { rampColor } from "./fieldMapColor.js";
+import { rampColor, rampPosition } from "./fieldMapColor.js";
 import {
   FIELD_MAP_METRICS,
+  fieldMapBands,
   fieldMapContours,
   fieldMapDomain,
   formatFieldMapValue,
@@ -50,7 +53,7 @@ export interface FieldMapTabProps {
 const CYLINDER_NOTE =
   "The field map is not available for a cylindrical image surface: its field is not the same in every direction around the axis.";
 const HELP =
-  "Each measure is its own tab's curve, revolved about the optical axis and cropped by the frame. Rings mark round values of the first measure, with Detail setting how closely they are spaced; color shows the second. Hatched areas have no sample.";
+  "Each measure is its own tab's curve, revolved about the optical axis and cropped by the frame. Rings mark round values of the first measure; color shows the second, as a smooth ramp or in bands between round values. Detail sets how closely the rings and bands are spaced. Hatched areas have no sample.";
 
 const DETAIL_LABELS: Record<FieldMapDetail, string> = {
   coarse: "Coarse",
@@ -58,6 +61,7 @@ const DETAIL_LABELS: Record<FieldMapDetail, string> = {
   fine: "Fine",
   finest: "Finest",
 };
+const SHADING_LABELS: Record<FieldMapShading, string> = { smooth: "Smooth", bands: "Bands" };
 const SHIFT_CAPTION =
   "Shift applied: values are the moved tabs' fixed-sensor results, drawn about the shifted optical axis.";
 
@@ -68,7 +72,7 @@ function frameCaption(frame: FieldMapFrame): string {
 }
 
 export default function FieldMapTab({ L, t, preparedState, analysisContext, inputs }: FieldMapTabProps) {
-  const [{ lines: linesId, fill: fillId, layout, mtfFrequency, detail }, updateView] = useFieldMapView();
+  const [{ lines: linesId, fill: fillId, layout, mtfFrequency, detail, shading }, updateView] = useFieldMapView();
   const [probeMm, setProbeMm] = useState<number | null>(null);
 
   const cylindrical = L.imageSurface?.kind === "cylindrical";
@@ -82,7 +86,11 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
     mtfFrequency,
   );
   const frame = fieldMapFrame(L.source.catalog.imageFormat, shiftAxis ?? undefined);
-  const layers = [lines, fill].filter((layer): layer is FieldMapLayer => layer !== null);
+  // One measure chosen for both lines and colour is one layer for the notes and the readout.
+  const layers = [lines, fill].filter(
+    (layer, i, all): layer is FieldMapLayer =>
+      layer !== null && all.findIndex((other) => other?.metric.id === layer.metric.id) === i,
+  );
   const drawable = layers.some((layer) => layer.profile);
   const usesMtf = [linesId, fillId].some((id) => id === "mtfSagittal" || id === "mtfTangential");
 
@@ -152,6 +160,7 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
         lines={mapLines?.profile ? mapLines : null}
         fill={mapFill?.profile ? mapFill : null}
         detail={detail}
+        shading={shading}
         t={t}
         probeMm={probeMm}
         onProbe={setProbeMm}
@@ -171,7 +180,26 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
         <>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 14px", alignItems: "center", marginBottom: 8 }}>
             {metricSelect("Lines", linesId, (lines) => updateView({ lines }))}
-            {linesId ? (
+            {metricSelect("Color", fillId, (fill) => updateView({ fill }))}
+            {fillId ? (
+              <label style={labelStyle}>
+                <span>Shading</span>
+                <select
+                  value={shading}
+                  onChange={(event) =>
+                    updateView({ shading: FIELD_MAP_SHADINGS.find((value) => value === event.target.value) ?? shading })
+                  }
+                  style={selectStyle}
+                >
+                  {FIELD_MAP_SHADINGS.map((value) => (
+                    <option key={value} value={value}>
+                      {SHADING_LABELS[value]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+            {linesId || (fillId && shading === "bands") ? (
               <label style={labelStyle}>
                 <span>Detail</span>
                 <select
@@ -189,7 +217,6 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
                 </select>
               </label>
             ) : null}
-            {metricSelect("Color", fillId, (fill) => updateView({ fill }))}
             {usesMtf ? (
               <label style={labelStyle}>
                 <span>MTF at</span>
@@ -237,7 +264,7 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
                     </>
                   )}
                 </div>
-                <FieldMapLegend lines={lines} fill={fill} detail={detail} t={t} />
+                <FieldMapLegend lines={lines} fill={fill} detail={detail} shading={shading} t={t} />
                 <FieldMapReadout layers={layers} probeMm={probeMm} t={t} />
               </MtfDataWarning>
               <p style={{ color: t.muted, fontSize: 10, margin: "6px 0 0" }}>
@@ -256,18 +283,26 @@ function FieldMapLegend({
   lines,
   fill,
   detail,
+  shading,
   t,
 }: {
   lines: FieldMapLayer | null;
   fill: FieldMapLayer | null;
   detail: FieldMapDetail;
+  shading: FieldMapShading;
   t: Theme;
 }) {
   const spacing = lines?.profile ? fieldMapContours(lines.metric, lines.profile, detail) : null;
-  const step = (value: number) =>
-    `${formatCompactTick(value)}${lines?.metric.unit === "%" ? "%" : lines?.metric.unit ? ` ${lines.metric.unit}` : ""}`;
+  const step = (layer: FieldMapLayer, value: number) =>
+    `${formatCompactTick(value)}${layer.metric.unit === "%" ? "%" : layer.metric.unit ? ` ${layer.metric.unit}` : ""}`;
   const domain = fill?.profile ? fieldMapDomain(fill.metric, fill.profile) : null;
   const ramp = fill?.metric.signed ? t.fieldMapDivergingRamp : t.fieldMapRamp;
+  const banding = fill?.profile && shading === "bands" ? fieldMapBands(fill.metric, fill.profile, detail) : null;
+  // The scale bar repeats the map's shading: the ramp, or one flat block per band.
+  const percent = (value: number) => (domain ? `${(rampPosition(value, domain) * 100).toFixed(2)}%` : "0%");
+  const scaleStops = banding
+    ? banding.bands.map((band) => `${rampColor(ramp, band.position)} ${percent(band.min)} ${percent(band.max)}`)
+    : ramp.map((_, i) => rampColor(ramp, i / (ramp.length - 1)));
   const itemStyle: CSSProperties = { display: "flex", alignItems: "center", gap: 6 };
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", color: t.muted, fontSize: 10.5, marginTop: 8 }}>
@@ -281,11 +316,11 @@ function FieldMapLegend({
               height: 9,
               borderRadius: 2,
               border: `1px solid ${t.toggleBorder}`,
-              background: `linear-gradient(to right, ${ramp.map((_, i) => rampColor(ramp, i / (ramp.length - 1))).join(", ")})`,
+              background: `linear-gradient(to right, ${scaleStops.join(", ")})`,
             }}
           />
           <span>{formatFieldMapValue(fill.metric, domain.max, true)}</span>
-          <span>{fill.label}</span>
+          <span>{textRun(fill.label, banding?.step ? `, bands every ${step(fill, banding.step)}` : "")}</span>
         </span>
       ) : null}
       {lines?.profile ? (
@@ -294,8 +329,10 @@ function FieldMapLegend({
           <span>
             {textRun(
               lines.label,
-              spacing?.indexStep ? ` contours every ${step(spacing.indexStep)}` : " contours",
-              spacing && spacing.lineStep < spacing.indexStep ? `, finer lines every ${step(spacing.lineStep)}` : "",
+              spacing?.indexStep ? ` contours every ${step(lines, spacing.indexStep)}` : " contours",
+              spacing && spacing.lineStep < spacing.indexStep
+                ? `, finer lines every ${step(lines, spacing.lineStep)}`
+                : "",
             )}
           </span>
         </span>

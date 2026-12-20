@@ -1,5 +1,6 @@
 /**
- * FieldMapSvg — one image frame with a measure drawn as a colour fill, another as contour rings, or both.
+ * FieldMapSvg — one image frame with a measure drawn as a colour fill (smooth or banded), another as contour rings,
+ * or both.
  *
  * The lens is rotationally symmetric, so each measure is its radial profile revolved about the optical axis and
  * clipped by the frame. Areas no sample covers are hatched rather than extrapolated.
@@ -10,13 +11,20 @@ import {
   contourRadii,
   fieldMapFrameReachMm,
   radialProfileExtentMm,
+  readRadialProfile,
   type FieldMapFrame,
   type RadialProfile,
 } from "../../../../optics/analysis.js";
 import type { Theme } from "../../../../types/theme.js";
 import { rampColor, rampPosition } from "./fieldMapColor.js";
-import type { FieldMapDetail } from "../../../../utils/state/fieldMapUrlState.js";
-import { fieldMapContours, fieldMapDomain, formatFieldMapValue } from "./fieldMapMetrics.js";
+import type { FieldMapDetail, FieldMapShading } from "../../../../utils/state/fieldMapUrlState.js";
+import {
+  fieldMapBandAt,
+  fieldMapBands,
+  fieldMapContours,
+  fieldMapDomain,
+  formatFieldMapValue,
+} from "./fieldMapMetrics.js";
 import type { FieldMapLayer } from "./useFieldMapLayers.js";
 
 interface FieldMapSvgProps {
@@ -25,8 +33,13 @@ interface FieldMapSvgProps {
   fill: FieldMapLayer | null;
   /** Measure drawn as contour rings; null for a colour-only map. */
   lines: FieldMapLayer | null;
-  /** Contour line spacing; the finer settings add unlabelled lines between the labelled index lines. */
+  /**
+   * Contour line spacing and colour band width; the finer settings add unlabelled lines between the labelled index
+   * lines.
+   */
   detail?: FieldMapDetail;
+  /** Colour fill as a continuous ramp, or as flat bands between round values. */
+  shading?: FieldMapShading;
   t: Theme;
   /** Radius the reader is probing in mm, shared by maps shown side by side. */
   probeMm: number | null;
@@ -66,6 +79,7 @@ export default function FieldMapSvg({
   fill,
   lines,
   detail = "standard",
+  shading = "smooth",
   t,
   probeMm,
   onProbe,
@@ -106,6 +120,25 @@ export default function FieldMapSvg({
   const gradientStops = (() => {
     if (!fill?.profile || !fillDomain) return [];
     const profile = fill.profile;
+    const banding = shading === "bands" ? fieldMapBands(fill.metric, profile, detail) : null;
+    if (banding) {
+      // Between two neighbouring breaks (a sample or a band edge) the profile stays in one band, so each interval is
+      // one flat colour: a stop at both ends, and a hard step where two intervals meet.
+      const breaks = new Set(profile.nodes.flatMap((node) => (node.value === null ? [] : [node.radiusMm])));
+      for (const band of banding.bands.slice(1)) {
+        for (const radiusMm of contourRadii(profile, band.min)) breaks.add(radiusMm);
+      }
+      const radii = [...breaks].sort((a, b) => a - b);
+      return radii.slice(1).flatMap((outer, i) => {
+        const reading = readRadialProfile(profile, (radii[i] + outer) / 2);
+        if (!reading) return [];
+        const { position } = fieldMapBandAt(banding.bands, reading.value);
+        return [
+          { radiusMm: radii[i], position },
+          { radiusMm: outer, position },
+        ];
+      });
+    }
     const stops = profile.nodes.flatMap((node) =>
       node.value === null ? [] : [{ radiusMm: node.radiusMm, position: rampPosition(node.value, fillDomain) }],
     );
@@ -220,6 +253,7 @@ export default function FieldMapSvg({
               fillRule="evenodd"
               opacity={fill.stale ? 0.5 : 1}
               data-layer="fill"
+              data-shading={shading}
             />
           ) : lines?.profile ? (
             <path d={annuli(lines.profile)} fill={t.bg} fillRule="evenodd" />

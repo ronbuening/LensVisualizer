@@ -2273,6 +2273,10 @@ curve revolved about the optical axis and clipped by the declared format rectang
 - Contour levels are round values of the displayed unit (`fieldMapContours`). The Detail control sets their spacing:
   labelled index lines, and at the finer settings unlabelled lines between them, as on a topographic map. Every line
   is a level the profile is read at, so more detail adds no values.
+- The color fill is a smooth ramp or, with Shading set to Bands, flat bands (`fieldMapBands`). Bands cut the measure's
+  color scale, not the profile's range, at round values, so a bounded measure keeps the same bands on every lens; each
+  band takes the ramp's color at its middle value, and Detail sets the band width. A value on an edge belongs to the
+  band below it (`fieldMapBandAt`).
 - `frameGeometry.ts` resolves the frame from `catalog.imageFormat`. A lens without a declared format gets no
   rectangle and is drawn as its image circle to the last sampled field; it is never assumed to be full frame.
 - The measure adapters live with the tab (`components/display/analysis/fieldMap/fieldMapMetrics.ts`) and read each

@@ -6,6 +6,8 @@ import {
   FIELD_MAP_METRICS,
   distortionFieldMapProfile,
   fieldCurvatureFieldMapProfile,
+  fieldMapBandAt,
+  fieldMapBands,
   fieldMapContours,
   fieldMapDomain,
   fieldMapMetric,
@@ -149,6 +151,36 @@ describe("field map scales", () => {
       "45",
       "50",
     ]);
+  });
+
+  it("cuts the colour scale into bands at round values, each coloured at its middle", () => {
+    const illumination = fieldMapMetric("illumination");
+    const profile = { nodes: [1, 0.7, 0.33].map((value, i) => ({ radiusMm: i * 10, value })) };
+    const edges = (detail: Parameters<typeof fieldMapBands>[2]) =>
+      fieldMapBands(illumination, profile, detail)!.bands.map((band) => formatFieldMapValue(illumination, band.max));
+    // A bounded measure is banded over its whole scale, not the profile's range.
+    expect(edges("standard")).toEqual(["20", "40", "60", "80", "100"]);
+    expect(edges("coarse")).toEqual(["50", "100"]);
+    expect(edges("fine")).toHaveLength(10);
+    expect(edges("finest")).toHaveLength(20);
+
+    const { bands, step } = fieldMapBands(illumination, profile)!;
+    expect(step).toBe(20);
+    expect(bands.map((band) => band.position)).toEqual([0.1, 0.3, 0.5, 0.7, 0.9].map((v) => expect.closeTo(v, 12)));
+    // A value on an edge belongs to the band below it; one outside the scale to the nearest end band.
+    expect(fieldMapBandAt(bands, 1)).toBe(bands[4]);
+    expect(fieldMapBandAt(bands, 0.8)).toBe(bands[3]);
+    expect(fieldMapBandAt(bands, 0.81)).toBe(bands[4]);
+    expect(fieldMapBandAt(bands, 1.2)).toBe(bands[4]);
+
+    // A signed measure's bands meet at zero, so neither sign shares a colour with the other.
+    const signed = fieldMapBands(fieldMapMetric("distortion"), {
+      nodes: [0, -0.9, -2.3].map((value, i) => ({ radiusMm: i * 10, value })),
+    })!;
+    expect(signed.bands.some((band) => band.max === 0)).toBe(true);
+    expect(signed.bands[0].min).toBe(-2.3);
+    expect(signed.bands[signed.bands.length - 1].max).toBe(2.3);
+    expect(fieldMapBands(fieldMapMetric("distortion"), { nodes: [] })).toBeNull();
   });
 
   it("spans bounded measures over their full scale and signed measures symmetrically about zero", () => {
