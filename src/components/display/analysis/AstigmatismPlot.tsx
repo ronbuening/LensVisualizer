@@ -24,14 +24,28 @@ const MB = 72;
 const PW = VB_W - ML - MR;
 const PH = VB_H - MT - MB;
 
-function splitMagnitudeForMode(field: FieldCurvatureFieldResult, mode: "parabasal" | "realRay"): number {
+/**
+ * The split a field is drawn at.
+ *
+ * @param field - one field of the field-curvature result
+ * @param mode - parabasal split, or the real-ray split from the best-focus fans
+ * @returns unsigned tangential-sagittal focus difference in mm; NaN where the real-ray split was not measured
+ */
+export function splitMagnitudeForMode(field: FieldCurvatureFieldResult, mode: "parabasal" | "realRay"): number {
   if (mode === "realRay") {
     return Math.abs(field.diagnosticAstigmaticDifferenceMm ?? NaN);
   }
   return Math.abs(field.astigmaticDifferenceMm);
 }
 
-export default function AstigmatismPlot({ result, t, mode }: AstigmatismPlotProps) {
+/**
+ * The fields the plot draws, shared with the field map so both read the same samples.
+ *
+ * @param result - field-curvature result
+ * @param mode - parabasal or real-ray split
+ * @returns the line's fields and the marker fields, in field order
+ */
+export function astigmatismPlotFields(result: FieldCurvatureResult, mode: "parabasal" | "realRay") {
   const imageCircleRadiusMm = Math.max(
     ...result.fields.filter((field) => field.usable).map((field) => Math.abs(field.chiefImageHeight)),
     0,
@@ -43,7 +57,11 @@ export default function AstigmatismPlot({ result, t, mode }: AstigmatismPlotProp
     mode !== "realRay" || field.diagnosticAstigmaticDifferenceMm !== undefined;
   const markerFields = result.fields.filter((field) => field.usable && withinImageCircle(field) && measured(field));
   const curveFields = result.curveFields.filter((field) => field.usable && withinImageCircle(field) && measured(field));
-  const plotFields = curveFields.length > 0 ? curveFields : markerFields;
+  return { plotFields: curveFields.length > 0 ? curveFields : markerFields, markerFields };
+}
+
+export default function AstigmatismPlot({ result, t, mode }: AstigmatismPlotProps) {
+  const { plotFields, markerFields } = astigmatismPlotFields(result, mode);
   if (plotFields.length < 2) return null;
 
   const splitColor = mode === "parabasal" ? t.value : (t.stopLabel ?? "#f8fafc");

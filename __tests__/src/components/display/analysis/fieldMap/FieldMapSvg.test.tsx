@@ -1,0 +1,98 @@
+// @vitest-environment jsdom
+
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import FieldMapSvg from "../../../../../../src/components/display/analysis/fieldMap/FieldMapSvg.js";
+import { fieldMapMetric } from "../../../../../../src/components/display/analysis/fieldMap/fieldMapMetrics.js";
+import type { FieldMapLayer } from "../../../../../../src/components/display/analysis/fieldMap/useFieldMapLayers.js";
+import { fieldMapFrame, radialProfile } from "../../../../../../src/optics/analysis.js";
+import themes from "../../../../../../src/utils/theme/themes.js";
+
+function layer(id: Parameters<typeof fieldMapMetric>[0], values: readonly (number | null)[]): FieldMapLayer {
+  const metric = fieldMapMetric(id);
+  return {
+    metric,
+    label: metric.label,
+    profile: radialProfile(values.map((value, i) => ({ radiusMm: i * 10, value }))),
+    pending: false,
+    stale: false,
+    note: null,
+  };
+}
+
+/* 36 mm across 304 view units. */
+const SCALE = 304 / 36;
+
+afterEach(cleanup);
+
+describe("FieldMapSvg", () => {
+  it("draws a ring where the lines measure crosses each round level, about the optical axis", () => {
+    render(
+      <FieldMapSvg
+        frame={fieldMapFrame("135-full-frame")}
+        lines={layer("illumination", [1, 0.7, 0.3])}
+        fill={null}
+        t={themes.dark}
+        probeMm={null}
+        onProbe={() => undefined}
+        ariaLabel="Test map"
+      />,
+    );
+
+    const rings = Array.from(
+      screen.getByRole("img", { name: "Test map" }).querySelectorAll(`[data-layer="lines"] circle[stroke-width="1.1"]`),
+    );
+    // Levels 40, 60 and 80 % fall on the straight segments between the samples.
+    const expectedMm = [10 + (10 * (0.7 - 0.4)) / 0.4, 10 + (10 * (0.7 - 0.6)) / 0.4, (10 * (1 - 0.8)) / 0.3];
+    const radii = rings.map((ring) => Number(ring.getAttribute("r")));
+    expect(radii).toHaveLength(3);
+    radii.forEach((radius, i) => expect(radius).toBeCloseTo(expectedMm[i] * SCALE, 9));
+    expect(new Set(rings.map((ring) => ring.getAttribute("cx")))).toEqual(new Set(["160"]));
+    expect(screen.getByRole("img", { name: "Test map" }).querySelector(`[data-layer="fill"]`)).toBeNull();
+  });
+
+  it("fills only the spans its samples cover and moves the rings with a shifted axis", () => {
+    render(
+      <FieldMapSvg
+        frame={fieldMapFrame("135-full-frame", { xMm: 0, yMm: -6 })}
+        lines={layer("illumination", [1, 0.7, 0.3])}
+        fill={layer("distortion", [0, -1, null, -3, -4])}
+        t={themes.light}
+        probeMm={null}
+        onProbe={() => undefined}
+        ariaLabel="Shifted map"
+      />,
+    );
+
+    const svg = screen.getByRole("img", { name: "Shifted map" });
+    const fill = svg.querySelector(`[data-layer="fill"]`)!;
+    // Two annuli, 0–10 mm and 30–40 mm: three subpaths, since the inner one starts on the axis.
+    expect(fill.getAttribute("d")?.match(/M/g)).toHaveLength(3);
+    expect(svg.querySelectorAll("stop").length).toBeGreaterThanOrEqual(4);
+    const cy = svg.querySelector(`[data-layer="lines"] circle`)?.getAttribute("cy");
+    expect(Number(cy)).toBeCloseTo(8 + (12 - 6) * SCALE, 9);
+  });
+
+  it("steps the readout outward from the axis with the arrow keys and clears it with Escape", () => {
+    const onProbe = vi.fn();
+    render(
+      <FieldMapSvg
+        frame={fieldMapFrame("135-full-frame")}
+        lines={layer("illumination", [1, 0.7, 0.3])}
+        fill={null}
+        t={themes.dark}
+        probeMm={null}
+        onProbe={onProbe}
+        ariaLabel="Keyboard map"
+      />,
+    );
+
+    const group = screen.getByRole("group", { name: /Keyboard map/ });
+    fireEvent.keyDown(group, { key: "ArrowRight" });
+    expect(onProbe).toHaveBeenLastCalledWith(Math.hypot(18, 12) / 40);
+    fireEvent.keyDown(group, { key: "ArrowLeft" });
+    expect(onProbe).toHaveBeenLastCalledWith(0);
+    fireEvent.keyDown(group, { key: "Escape" });
+    expect(onProbe).toHaveBeenLastCalledWith(null);
+  });
+});

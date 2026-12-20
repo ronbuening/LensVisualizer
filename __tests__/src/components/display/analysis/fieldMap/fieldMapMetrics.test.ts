@@ -1,0 +1,136 @@
+import { describe, expect, it } from "vitest";
+import { analysisJobs } from "../../../../../../src/optics/analysis.js";
+import { astigmatismPlotFields } from "../../../../../../src/components/display/analysis/AstigmatismPlot.js";
+import { fieldCurvaturePlotFields } from "../../../../../../src/components/display/analysis/FieldCurvaturePlot.js";
+import {
+  FIELD_MAP_METRICS,
+  distortionFieldMapProfile,
+  fieldCurvatureFieldMapProfile,
+  fieldMapContourLevels,
+  fieldMapDomain,
+  fieldMapMetric,
+  formatFieldMapValue,
+  imageHeightAtFieldAngle,
+  lateralColorFieldMapProfile,
+  mtfFieldMapProfile,
+  vignettingFieldMapProfile,
+} from "../../../../../../src/components/display/analysis/fieldMap/fieldMapMetrics.js";
+import { analysisRequestForLens, sharedNikkorZ50f18 } from "../../../../optics/testLensFixtures.js";
+import { syntheticMtfResult } from "../mtfFixtures.js";
+
+/* The map must show the tabs' own numbers: each adapter's nodes are compared with the result the tab charts. */
+describe("field map measures read the tabs' results unchanged", () => {
+  const request = analysisRequestForLens(sharedNikkorZ50f18());
+  const distortion = analysisJobs.computeDistortionCurve(request);
+
+  it("places the distortion curve's samples at their traced image heights", () => {
+    const profile = distortionFieldMapProfile(distortion);
+    expect(profile.nodes).toHaveLength(distortion.samples.length);
+    expect(profile.nodes.map((node) => node.value)).toEqual(distortion.samples.map((s) => s.distortionPercent));
+    expect(profile.nodes.map((node) => node.radiusMm)).toEqual(distortion.samples.map((s) => Math.abs(s.realHeight)));
+  });
+
+  it("keeps both vignetting curves' values and places each field by the distortion curve's chief ray", () => {
+    const curve = analysisJobs.computeVignettingCurve(request);
+    expect(curve.available).toBe(true);
+    const illumination = vignettingFieldMapProfile(curve, distortion, "relativeIllumination");
+    const unvignetted = vignettingFieldMapProfile(curve, distortion, "unvignettedFraction");
+    expect(illumination.nodes).toHaveLength(curve.samples.length);
+    expect(illumination.nodes.map((node) => node.value)).toEqual(curve.samples.map((s) => s.relativeIllumination));
+    expect(unvignetted.nodes.map((node) => node.value)).toEqual(curve.samples.map((s) => s.unvignettedFraction));
+    expect(illumination.nodes.map((node) => node.fieldAngleDeg)).toEqual(curve.samples.map((s) => s.fieldAngleDeg));
+
+    const edge = distortion.samples.at(-1)!;
+    expect(imageHeightAtFieldAngle(distortion, edge.fieldAngleDeg)).toBe(Math.abs(edge.realHeight));
+    expect(imageHeightAtFieldAngle(distortion, 0)).toBe(0);
+    expect(imageHeightAtFieldAngle(distortion, edge.fieldAngleDeg + 1)).toBeNull();
+  });
+
+  it("reads astigmatism and focus shift from the fields the Aberrations tab plots", () => {
+    const result = analysisJobs.computeFieldCurvatureBundle(request).fieldCurvature!;
+    const split = astigmatismPlotFields(result, "realRay").plotFields;
+    const astigmatism = fieldCurvatureFieldMapProfile(result, "astigmatism");
+    expect(split.length).toBeGreaterThan(2);
+    expect(astigmatism.nodes.map((node) => node.value)).toEqual(
+      split.map((field) => Math.abs(field.diagnosticAstigmaticDifferenceMm!)),
+    );
+    expect(astigmatism.nodes.map((node) => node.radiusMm)).toEqual(
+      split.map((field) => Math.abs(field.chiefImageHeight)),
+    );
+
+    const focus = fieldCurvaturePlotFields(result, "diagnostic").measuredPlotFields;
+    expect(fieldCurvatureFieldMapProfile(result, "tangentialFocus").nodes.map((node) => node.value)).toEqual(
+      focus.map((field) => field.diagnosticTangentialShiftMm),
+    );
+    expect(fieldCurvatureFieldMapProfile(result, "sagittalFocus").nodes.map((node) => node.value)).toEqual(
+      focus.map((field) => field.diagnosticSagittalShiftMm),
+    );
+  });
+
+  it("reads lateral colour spread per field and breaks at a field that compares fewer channels", () => {
+    const lateral = analysisJobs.computeChromaticAnalysis(request).lateralColor!;
+    const profile = lateralColorFieldMapProfile(lateral);
+    expect(profile.nodes.map((node) => node.value)).toEqual(lateral.fields.map((field) => field.lateralSpreadUm));
+
+    const partial = {
+      ...lateral,
+      fields: lateral.fields.map((field, i) => (i === 1 ? { ...field, omittedChannels: [{}] } : field)),
+    } as typeof lateral;
+    expect(lateralColorFieldMapProfile(partial).nodes[1].value).toBeNull();
+  });
+
+  it("reads MTF as the image-height chart does, withholding values beyond a field's converged band", () => {
+    const result = syntheticMtfResult();
+    const sagittal = mtfFieldMapProfile(result, 30, "sagittal");
+    expect(sagittal.nodes.map((node) => node.radiusMm)).toEqual([0, 5, 10, 15, 20]);
+    expect(sagittal.nodes.map((node) => node.value)).toEqual(result.fields.map((field) => field.sagittal[2]));
+    expect(mtfFieldMapProfile(result, 30, "tangential").nodes[4].value).toBe(result.fields[4].tangential[2]);
+
+    result.fields[2] = { ...result.fields[2], convergedThroughLpMm: 10 };
+    result.fields[3] = { ...result.fields[3], status: "unavailable" };
+    expect(mtfFieldMapProfile(result, 30, "sagittal").nodes.map((node) => node.value === null)).toEqual([
+      false,
+      false,
+      true,
+      true,
+      false,
+    ]);
+    // A frequency the result does not carry has no values to place.
+    expect(mtfFieldMapProfile(result, 20, "sagittal").nodes.every((node) => node.value === null)).toBe(true);
+  });
+});
+
+describe("field map scales", () => {
+  it("draws round contour levels strictly inside the profile's range, in the displayed unit", () => {
+    const distortion = fieldMapMetric("distortion");
+    const profile = {
+      nodes: [
+        { radiusMm: 0, value: 0 },
+        { radiusMm: 10, value: -0.9 },
+        { radiusMm: 20, value: -2.3 },
+      ],
+    };
+    expect(fieldMapContourLevels(distortion, profile)).toEqual([-2, -1.5, -1, -0.5]);
+    expect(fieldMapContourLevels(distortion, { nodes: [{ radiusMm: 0, value: 1 }] })).toEqual([]);
+
+    // Astigmatism is stored in mm and drawn in µm, so its levels are round µm values.
+    const astigmatism = fieldMapMetric("astigmatism");
+    const split = { nodes: [0, 0.012, 0.047].map((value, i) => ({ radiusMm: i * 10, value })) };
+    expect(fieldMapContourLevels(astigmatism, split).map((level) => formatFieldMapValue(astigmatism, level))).toEqual([
+      "10",
+      "20",
+      "30",
+      "40",
+    ]);
+  });
+
+  it("spans bounded measures over their full scale and signed measures symmetrically about zero", () => {
+    const profile = { nodes: [0.2, -0.6].map((value, i) => ({ radiusMm: i, value })) };
+    expect(fieldMapDomain(fieldMapMetric("illumination"), profile)).toEqual({ min: 0, max: 1 });
+    expect(fieldMapDomain(fieldMapMetric("distortion"), profile)).toEqual({ min: -0.6, max: 0.6 });
+    expect(fieldMapDomain(fieldMapMetric("lateralColor"), profile)).toEqual({ min: -0.6, max: 0.2 });
+    expect(formatFieldMapValue(fieldMapMetric("illumination"), 0.625, true)).toBe("62.5%");
+    expect(formatFieldMapValue(fieldMapMetric("distortion"), -0.61, true)).toBe("-0.61%");
+    expect(new Set(FIELD_MAP_METRICS.map((metric) => metric.id)).size).toBe(FIELD_MAP_METRICS.length);
+  });
+});

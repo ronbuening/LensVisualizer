@@ -115,6 +115,8 @@ const T: { dark: Theme; light: Theme; darkHC: Theme; lightHC: Theme } = {
     toggleInactiveText: "#607080",
     chartSeries: ["#3987e5", "#d95926", "#199e70", "#9085e9", "#d55181"],
     compareSeries: ["#3987e5", "#d95926"],
+    fieldMapRamp: ["#12233b", "#1d4a80", "#2f7cc7", "#79b5ee", "#dcedfc"],
+    fieldMapDivergingRamp: ["#f0884a", "#8f5132", "#3a3f48", "#2c66a8", "#62aaf2"],
     legendSwatches: [
       ["rgba(0,184,212,0.28)", "rgba(0,200,220,0.65)", "Patent-listed APD"],
       ["rgba(179,136,255,0.22)", "rgba(179,136,255,0.55)", "Inferred APD"],
@@ -234,6 +236,8 @@ const T: { dark: Theme; light: Theme; darkHC: Theme; lightHC: Theme } = {
     toggleInactiveText: "#8896a4",
     chartSeries: ["#2a78d6", "#c4531f", "#0f8a63", "#6a4bc4", "#c2447f"],
     compareSeries: ["#2a78d6", "#c4531f"],
+    fieldMapRamp: ["#eef5fc", "#b9d6f3", "#6ea8e2", "#2a78d6", "#0d3a73"],
+    fieldMapDivergingRamp: ["#c4531f", "#e9a882", "#e6e8eb", "#8fb9e8", "#2a78d6"],
     legendSwatches: [
       ["rgba(0,120,160,0.18)", "rgba(0,96,128,0.60)", "Patent-listed APD"],
       ["rgba(90,40,180,0.13)", "rgba(90,40,180,0.50)", "Inferred APD"],
@@ -353,6 +357,8 @@ const T: { dark: Theme; light: Theme; darkHC: Theme; lightHC: Theme } = {
     toggleInactiveText: "#708090",
     chartSeries: ["#3987e5", "#d95926", "#199e70", "#9085e9", "#d55181"],
     compareSeries: ["#3987e5", "#d95926"],
+    fieldMapRamp: ["#0c1d33", "#1d4f8c", "#3987e5", "#8fc3f5", "#f0f7ff"],
+    fieldMapDivergingRamp: ["#ff9a5c", "#9a5530", "#33373f", "#2c6cb5", "#74b8ff"],
     legendSwatches: [
       ["rgba(0,200,230,0.35)", "rgba(0,220,240,0.75)", "Patent-listed APD"],
       ["rgba(190,150,255,0.28)", "rgba(190,150,255,0.65)", "Inferred APD"],
@@ -472,6 +478,8 @@ const T: { dark: Theme; light: Theme; darkHC: Theme; lightHC: Theme } = {
     toggleInactiveText: "#748498",
     chartSeries: ["#1f67c2", "#b24716", "#0a7b56", "#5b3db5", "#ad3570"],
     compareSeries: ["#1f67c2", "#b24716"],
+    fieldMapRamp: ["#f2f7fd", "#a9cbf0", "#4f93dc", "#1f67c2", "#062a57"],
+    fieldMapDivergingRamp: ["#b24716", "#e39a70", "#e2e4e8", "#7aaae2", "#1f67c2"],
     legendSwatches: [
       ["rgba(0,105,145,0.24)", "rgba(0,80,112,0.70)", "Patent-listed APD"],
       ["rgba(75,30,165,0.18)", "rgba(75,30,165,0.60)", "Inferred APD"],

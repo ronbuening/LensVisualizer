@@ -98,7 +98,8 @@ export function fieldHeight(field: MtfFieldResult | undefined): number | null {
   return field?.imageHeightMm ?? field?.targetImageHeightMm ?? null;
 }
 
-function curveValue(
+/** A charted value, or null where the field's result is withheld at that frequency. */
+export function curveValue(
   field: MtfFieldResult,
   values: readonly number[],
   index: number,

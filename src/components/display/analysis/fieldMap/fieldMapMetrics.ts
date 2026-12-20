@@ -1,0 +1,338 @@
+/**
+ * Field map measures: each one reads an existing analysis result and places its samples on the image plane.
+ *
+ * No function here computes an optical value. Every profile node is a value the measure's own tab charts, selected
+ * with that tab's own selector, so the map and the tab cannot disagree.
+ */
+
+import {
+  radialProfile,
+  radialProfileRange,
+  type AnalysisSectionId,
+  type DistortionCurveResult,
+  type FieldCurvatureResult,
+  type LateralColorCurveResult,
+  type RadialProfile,
+  type RadialProfileNode,
+  type VignettingCurve,
+} from "../../../../optics/analysis.js";
+import type { MtfResult } from "../../../../types/mtf.js";
+import { astigmatismPlotFields, splitMagnitudeForMode } from "../AstigmatismPlot.js";
+import { fieldCurvaturePlotFields } from "../FieldCurvaturePlot.js";
+import { formatCompactTick, formatSignedCompactTick, niceTicks, roundTick } from "../charts/chartMath.js";
+import { curveValue, fieldHeight, sortedFields } from "../mtf/mtfChartSeries.js";
+
+/** The analysis result a measure reads. */
+export type FieldMapFamily = "mtf" | "fieldCurvature" | "vignetting" | "distortion" | "chromatic";
+
+export interface FieldMapMetric {
+  id: string;
+  label: string;
+  family: FieldMapFamily;
+  /** Analysis section whose availability rules apply to the measure. */
+  section: AnalysisSectionId;
+  /** Signed measures use the diverging ramp, centred on zero. */
+  signed: boolean;
+  /** Value range the colour ramp spans; the profile's own range when omitted. */
+  domain?: readonly [number, number];
+  /** Multiplier from the result's unit to the displayed unit. */
+  displayScale: number;
+  unit: string;
+}
+
+export const FIELD_MAP_METRICS = [
+  {
+    id: "mtfSagittal",
+    label: "MTF sagittal",
+    family: "mtf",
+    section: "mtf",
+    signed: false,
+    domain: [0, 1],
+    displayScale: 1,
+    unit: "",
+  },
+  {
+    id: "mtfTangential",
+    label: "MTF tangential",
+    family: "mtf",
+    section: "mtf",
+    signed: false,
+    domain: [0, 1],
+    displayScale: 1,
+    unit: "",
+  },
+  {
+    id: "astigmatism",
+    label: "Astigmatism (real-ray)",
+    family: "fieldCurvature",
+    section: "field-curvature",
+    signed: false,
+    displayScale: 1000,
+    unit: "µm",
+  },
+  {
+    id: "tangentialFocus",
+    label: "Tangential focus shift",
+    family: "fieldCurvature",
+    section: "field-curvature",
+    signed: true,
+    displayScale: 1000,
+    unit: "µm",
+  },
+  {
+    id: "sagittalFocus",
+    label: "Sagittal focus shift",
+    family: "fieldCurvature",
+    section: "field-curvature",
+    signed: true,
+    displayScale: 1000,
+    unit: "µm",
+  },
+  {
+    id: "illumination",
+    label: "Relative illumination",
+    family: "vignetting",
+    section: "vignetting",
+    signed: false,
+    domain: [0, 1],
+    displayScale: 100,
+    unit: "%",
+  },
+  {
+    id: "unvignetted",
+    label: "Unvignetted share",
+    family: "vignetting",
+    section: "vignetting",
+    signed: false,
+    domain: [0, 1],
+    displayScale: 100,
+    unit: "%",
+  },
+  {
+    id: "distortion",
+    label: "Distortion",
+    family: "distortion",
+    section: "distortion",
+    signed: true,
+    displayScale: 1,
+    unit: "%",
+  },
+  {
+    id: "lateralColor",
+    label: "Lateral colour spread",
+    family: "chromatic",
+    section: "chromatic",
+    signed: false,
+    displayScale: 1,
+    unit: "µm",
+  },
+] as const satisfies readonly FieldMapMetric[];
+
+export type FieldMapMetricId = (typeof FIELD_MAP_METRICS)[number]["id"];
+
+/**
+ * @param value - a stored or URL value
+ * @returns true for a registered measure id
+ */
+export function isFieldMapMetricId(value: unknown): value is FieldMapMetricId {
+  return FIELD_MAP_METRICS.some((metric) => metric.id === value);
+}
+
+/**
+ * @param id - measure id
+ * @returns the measure's definition
+ */
+export function fieldMapMetric(id: FieldMapMetricId): FieldMapMetric {
+  return FIELD_MAP_METRICS.find((metric) => metric.id === id)!;
+}
+
+/**
+ * Format a measure's value in its displayed unit.
+ *
+ * @param metric - measure the value belongs to
+ * @param value - value in the result's own unit
+ * @param withUnit - append the unit
+ * @returns display text
+ */
+export function formatFieldMapValue(metric: FieldMapMetric, value: number, withUnit = false): string {
+  const shown = roundTick(value * metric.displayScale);
+  const text = metric.signed ? formatSignedCompactTick(shown) : formatCompactTick(shown);
+  return withUnit && metric.unit ? `${text}${metric.unit === "%" ? "" : " "}${metric.unit}` : text;
+}
+
+/**
+ * MTF across image height at one frequency, as the MTF tab's image-height chart draws it.
+ *
+ * @param result - the tab's charted MTF result
+ * @param frequency - spatial frequency in lp/mm; no profile when the result lacks it
+ * @param axis - sagittal or tangential response
+ * @returns profile over the fields' image heights; a withheld or pending field breaks it
+ */
+export function mtfFieldMapProfile(
+  result: MtfResult,
+  frequency: number,
+  axis: "sagittal" | "tangential",
+): RadialProfile {
+  const index = result.frequenciesPerMm.indexOf(frequency);
+  return radialProfile(
+    sortedFields(result).flatMap((field): RadialProfileNode[] => {
+      const height = fieldHeight(field);
+      if (height === null) return [];
+      return [
+        {
+          radiusMm: Math.abs(height),
+          value: curveValue(field, field[axis], index, frequency, false),
+          fieldAngleDeg: field.fieldAngleDeg,
+        },
+      ];
+    }),
+  );
+}
+
+/**
+ * Real-ray astigmatism or focus shift across the field, from the fields the Aberrations tab plots.
+ *
+ * @param result - the tab's field-curvature result
+ * @param measure - astigmatic split, or the tangential or sagittal best-focus shift
+ * @returns profile over the fields' chief-ray image heights, in mm
+ */
+export function fieldCurvatureFieldMapProfile(
+  result: FieldCurvatureResult,
+  measure: "astigmatism" | "tangentialFocus" | "sagittalFocus",
+): RadialProfile {
+  if (measure === "astigmatism") {
+    return radialProfile(
+      astigmatismPlotFields(result, "realRay").plotFields.map((field) => ({
+        radiusMm: Math.abs(field.chiefImageHeight),
+        value: splitMagnitudeForMode(field, "realRay"),
+        fieldAngleDeg: field.fieldAngleDeg,
+      })),
+    );
+  }
+  const { measuredPlotFields, tangentialShift, sagittalShift } = fieldCurvaturePlotFields(result, "diagnostic");
+  const shift = measure === "tangentialFocus" ? tangentialShift : sagittalShift;
+  return radialProfile(
+    measuredPlotFields.map((field) => ({
+      radiusMm: Math.abs(field.chiefImageHeight),
+      value: shift(field),
+      fieldAngleDeg: field.fieldAngleDeg,
+    })),
+  );
+}
+
+/**
+ * Image height of a field angle, from the distortion curve's traced chief rays.
+ *
+ * @param distortion - the Distortion tab's curve
+ * @param fieldAngleDeg - object-space field angle in degrees
+ * @returns image height in mm, or null beyond the traced angles
+ */
+export function imageHeightAtFieldAngle(distortion: DistortionCurveResult, fieldAngleDeg: number): number | null {
+  const { samples } = distortion;
+  for (let i = 0; i < samples.length; i++) {
+    const a = samples[i];
+    if (a.fieldAngleDeg === fieldAngleDeg) return Math.abs(a.realHeight);
+    const b = samples[i + 1];
+    if (!b || fieldAngleDeg < a.fieldAngleDeg || fieldAngleDeg > b.fieldAngleDeg) continue;
+    const k = (fieldAngleDeg - a.fieldAngleDeg) / (b.fieldAngleDeg - a.fieldAngleDeg);
+    return Math.abs(a.realHeight) + (Math.abs(b.realHeight) - Math.abs(a.realHeight)) * k;
+  }
+  return null;
+}
+
+/**
+ * Relative illumination or the unvignetted share across the field, from the Vignetting tab's curve.
+ *
+ * The curve is sampled by field angle and carries no image height, so each sample is placed at the height the
+ * distortion curve's chief ray reaches for that angle. A sample beyond the distortion curve's angles is left out.
+ *
+ * @param curve - the tab's vignetting curve
+ * @param distortion - the Distortion tab's curve, for the angle-to-height mapping
+ * @param measure - which of the tab's two curves to read
+ * @returns profile over image height, as a fraction of the axis
+ */
+export function vignettingFieldMapProfile(
+  curve: VignettingCurve,
+  distortion: DistortionCurveResult,
+  measure: "relativeIllumination" | "unvignettedFraction",
+): RadialProfile {
+  return radialProfile(
+    curve.samples.flatMap((sample): RadialProfileNode[] => {
+      const radiusMm = imageHeightAtFieldAngle(distortion, sample.fieldAngleDeg);
+      return radiusMm === null ? [] : [{ radiusMm, value: sample[measure], fieldAngleDeg: sample.fieldAngleDeg }];
+    }),
+  );
+}
+
+/**
+ * Distortion across the field, from the Distortion tab's curve.
+ *
+ * @param distortion - the tab's distortion curve
+ * @returns profile over the traced chief-ray image heights, in percent
+ */
+export function distortionFieldMapProfile(distortion: DistortionCurveResult): RadialProfile {
+  return radialProfile(
+    distortion.samples.map((sample) => ({
+      radiusMm: Math.abs(sample.realHeight),
+      value: sample.distortionPercent,
+      fieldAngleDeg: sample.fieldAngleDeg,
+    })),
+  );
+}
+
+/**
+ * Lateral colour spread across the field, from the Chromatic tab's lateral-colour result.
+ *
+ * A field that lost a channel's chief ray compares fewer channels than the rest; it breaks the profile, as the tab
+ * leaves it out of its maximum.
+ *
+ * @param lateral - the tab's lateral-colour curve
+ * @returns profile over the reference channel's image heights, in µm
+ */
+export function lateralColorFieldMapProfile(lateral: LateralColorCurveResult): RadialProfile {
+  return radialProfile(
+    lateral.fields.flatMap((field): RadialProfileNode[] =>
+      field.referenceImageHeightMm === null
+        ? []
+        : [
+            {
+              radiusMm: Math.abs(field.referenceImageHeightMm),
+              value: field.usable && field.omittedChannels.length === 0 ? field.lateralSpreadUm : null,
+              fieldAngleDeg: field.fieldAngleDeg,
+            },
+          ],
+    ),
+  );
+}
+
+/**
+ * The value range a measure's colour ramp spans.
+ *
+ * @param metric - measure definition
+ * @param profile - the measure's profile
+ * @returns range in the result's unit, or null when the profile has no values
+ */
+export function fieldMapDomain(metric: FieldMapMetric, profile: RadialProfile): { min: number; max: number } | null {
+  if (metric.domain) return { min: metric.domain[0], max: metric.domain[1] };
+  const range = radialProfileRange(profile);
+  if (!range) return null;
+  if (!metric.signed) return range;
+  const reach = Math.max(Math.abs(range.min), Math.abs(range.max));
+  return { min: -reach, max: reach };
+}
+
+/**
+ * Contour levels for a profile: round values inside its range, in the displayed unit.
+ *
+ * @param metric - measure definition
+ * @param profile - the measure's profile
+ * @returns levels in the result's unit, ascending; empty for a flat or empty profile
+ */
+export function fieldMapContourLevels(metric: FieldMapMetric, profile: RadialProfile): number[] {
+  const range = radialProfileRange(profile);
+  if (!range || !(range.max > range.min)) return [];
+  const scale = metric.displayScale;
+  return niceTicks(range.min * scale, range.max * scale, 6)
+    .map((tick) => tick / scale)
+    .filter((level) => level > range.min && level < range.max);
+}

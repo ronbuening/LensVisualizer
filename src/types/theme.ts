@@ -98,6 +98,10 @@ export interface ThemeColorTokens extends ThemeInternalTokens {
   chartSeries: [string, string, string, string, string];
   /** Lens A and lens B wherever a comparison marks or draws the two lenses. */
   compareSeries: [string, string];
+  /** Field map colour fill for unsigned measures, lowest to highest value. */
+  fieldMapRamp: [string, string, string, string, string];
+  /** Field map colour fill for signed measures: negative, neutral at zero, positive. */
+  fieldMapDivergingRamp: [string, string, string, string, string];
   asphStroke: string;
   asphLabel: string;
   asphStrokeWidth: number;
