@@ -6,6 +6,7 @@ import BokehTab from "../../display/analysis/BokehTab.js";
 import ChromaticTab from "../../display/analysis/ChromaticTab.js";
 import ComaTab from "../../display/analysis/ComaTab.js";
 import DistortionTab from "../../display/analysis/DistortionTab.js";
+import FieldMapTab from "../../display/analysis/fieldMap/FieldMapTab.js";
 import FocusBreathingTab from "../../display/analysis/FocusBreathingTab.js";
 import OpticalSummaryTab from "../../display/analysis/OpticalSummaryTab.js";
 import PupilAberrationTab from "../../display/analysis/PupilAberrationTab.js";
@@ -173,6 +174,16 @@ export const ANALYSIS_TAB_RENDERERS: Record<AnalysisTabId, AnalysisTabRenderer> 
       fieldGeometry={inputs.fieldGeometry}
       preparedState={preparedState}
       analysisContext={analysisContext}
+    />
+  ),
+  fieldMap: ({ L, t, zPos, preparedState, analysisContext, inputs }) => (
+    <FieldMapTab
+      L={L}
+      t={t}
+      zPos={zPos}
+      preparedState={preparedState}
+      analysisContext={analysisContext}
+      inputs={inputs}
     />
   ),
 };

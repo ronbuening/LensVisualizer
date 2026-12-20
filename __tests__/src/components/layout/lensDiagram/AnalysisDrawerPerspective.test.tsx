@@ -53,6 +53,7 @@ const EXPECTED_TAB_CONTENT = {
   breathing: ["Focus breathing — intrinsic / lens-local"],
   vignetting: ["Perspective vignetting — absolute fixed-sensor flux"],
   pupils: ["Perspective pupil analysis — lens and camera frames"],
+  fieldMap: ["Field map"],
 } as const satisfies Record<AnalysisTabId, readonly string[]>;
 
 const EXPECTED_COMPACT_CHART_LABELS = {

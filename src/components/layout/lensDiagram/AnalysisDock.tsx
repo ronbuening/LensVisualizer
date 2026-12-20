@@ -1,7 +1,7 @@
 /**
  * AnalysisDock — desktop launcher and tab switcher for the analysis drawer.
  *
- * Two rows of analysis buttons with ZOOM spanning both rows at the right.
+ * Two rows of analysis buttons, with ZOOM at the right above any tab that docks in its column.
  * Clicking a button opens the drawer on that tab; clicking the lit button closes
  * it. Each button explains itself in a hover/focus tooltip. The single-lens view
  * renders the dock inside DiagramViewport; comparison view renders one shared
@@ -65,9 +65,30 @@ const AnalysisDock = memo(function AnalysisDock({
     onZoomPanToggle(true);
   };
 
+  const tabButton = (tab: AnalysisTab, zoomColumn?: "bottom") => {
+    const active = drawerOpen && tab.id === activeTab;
+    return (
+      <DockButton
+        key={tab.id}
+        description={tab.description}
+        active={active}
+        pressed={active}
+        controls={drawerId}
+        zoomColumn={zoomColumn}
+        onClick={() => handleTabClick(tab.id)}
+        t={t}
+      >
+        {tab.label}
+      </DockButton>
+    );
+  };
+
   const strip = variant === "strip";
-  // Reserve the final column for ZOOM across both analysis rows.
-  const columns = strip ? tabs.length : Math.ceil(tabs.length / 2) + 1;
+  // The strip has no ZOOM column, so a tab that docks there is listed with the rest.
+  const zoomColumnTab = strip ? undefined : tabs.find((tab) => tab.dock === "zoom-column");
+  const gridTabs = zoomColumnTab ? tabs.filter((tab) => tab !== zoomColumnTab) : tabs;
+  // Reserve the final column for ZOOM and the tab docked under it.
+  const columns = strip ? tabs.length : Math.ceil(gridTabs.length / 2) + 1;
   const containerStyle: CSSProperties = {
     display: "grid",
     gridTemplateColumns: `repeat(${columns}, minmax(${strip ? minTabWidth : 0}px, 1fr))`,
@@ -90,37 +111,23 @@ const AnalysisDock = memo(function AnalysisDock({
 
   return (
     <div role="group" aria-label="Aberrations & distortions" style={containerStyle}>
-      {tabs.map((tab) => {
-        const active = drawerOpen && tab.id === activeTab;
-        return (
-          <DockButton
-            key={tab.id}
-            description={tab.description}
-            active={active}
-            pressed={active}
-            controls={drawerId}
-            onClick={() => handleTabClick(tab.id)}
-            t={t}
-          >
-            {tab.label}
-          </DockButton>
-        );
-      })}
+      {gridTabs.map((tab) => tabButton(tab))}
       {strip ? null : (
         <DockButton
           ariaLabel="Enter zoom and pan mode"
           description={ZOOM_DOCK_DESCRIPTION}
           active={false}
-          doubleHeight
+          zoomColumn={zoomColumnTab ? "top" : "full"}
           onClick={handleZoomClick}
           t={t}
         >
-          <span aria-hidden="true" style={{ fontSize: 16 }}>
+          <span aria-hidden="true" style={{ fontSize: zoomColumnTab ? 12 : 16 }}>
             {"\uD83D\uDD0D"}
           </span>
           <span>ZOOM</span>
         </DockButton>
       )}
+      {zoomColumnTab ? tabButton(zoomColumnTab, "bottom") : null}
     </div>
   );
 });
@@ -136,7 +143,7 @@ function DockButton({
   active,
   pressed,
   controls,
-  doubleHeight = false,
+  zoomColumn,
   onClick,
   t,
 }: {
@@ -146,7 +153,8 @@ function DockButton({
   active: boolean;
   pressed?: boolean;
   controls?: string;
-  doubleHeight?: boolean;
+  /** Cell of the final column: both rows, or the row shared with a tab docked there. */
+  zoomColumn?: "full" | "top" | "bottom";
   onClick: () => void;
   t: Theme;
 }) {
@@ -175,6 +183,24 @@ function DockButton({
     [],
   );
 
+  const zoomColumnStyle: CSSProperties =
+    zoomColumn === "full"
+      ? {
+          gridColumn: -2,
+          gridRow: "1 / span 2",
+          height: "auto",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 7,
+          lineHeight: "normal",
+        }
+      : zoomColumn === "top"
+        ? { gridColumn: -2, gridRow: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 5 }
+        : zoomColumn === "bottom"
+          ? { gridColumn: -2, gridRow: 2 }
+          : {};
   const style: CSSProperties = {
     display: "block",
     minWidth: 0,
@@ -195,19 +221,7 @@ function DockButton({
     textOverflow: "ellipsis",
     cursor: "pointer",
     transition: "all 0.25s",
-    ...(doubleHeight
-      ? {
-          gridColumn: -2,
-          gridRow: "1 / span 2",
-          height: "auto",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 7,
-          lineHeight: "normal",
-        }
-      : {}),
+    ...zoomColumnStyle,
   };
 
   return (
