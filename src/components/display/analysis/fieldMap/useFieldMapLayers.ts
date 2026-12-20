@@ -9,7 +9,10 @@ import { useMemo } from "react";
 import {
   analysisSectionAvailability,
   createAnalysisRequest,
+  fieldMapShiftGeometry,
+  radialProfile,
   type AnalysisComputationContext,
+  type FieldMapShiftProfile,
   type RadialProfile,
 } from "../../../../optics/analysis.js";
 import { assessMtfDataLimitations } from "../../../../optics/mtf.js";
@@ -58,7 +61,10 @@ export interface FieldMapLayer {
 }
 
 const NO_USABLE_SAMPLES = "Not enough usable field samples to map at this lens state.";
-const MOVEMENT_NOTE = "The field map is not available while tilt or shift is active yet.";
+const TILT_NOTE =
+  "The field map is not available with tilt yet: a tilted lens's field is not the same in every direction around its axis.";
+const SHIFT_DISTORTION_NOTE =
+  "Not mapped with shift applied: the Distortion tab then measures a scene-locked residual, which has no fixed place on the frame.";
 
 /** The MTF tab's data warning for the mapped result; the map stays covered until the reader dismisses it. */
 export interface FieldMapMtfWarning {
@@ -71,13 +77,18 @@ export interface FieldMapMtfWarning {
  * @param input - the tab renderer's lens, prepared state and controls
  * @param metricIds - selected measures in layer order; null for an empty layer
  * @param mtfFrequency - spatial frequency the MTF measures are read at, in lp/mm
- * @returns one layer per selected measure, in the same order, and the MTF data warning while an MTF layer is drawn
+ * @returns one layer per selected measure, in the same order, the MTF data warning while an MTF layer is drawn, and
+ *   where a shifted lens's axis lands on the frame (null when the lens is centred or tilted)
  */
 export default function useFieldMapLayers(
   { L, preparedState, analysisContext, inputs }: FieldMapLayerInput,
   metricIds: readonly (FieldMapMetricId | null)[],
   mtfFrequency: number,
-): { layers: (FieldMapLayer | null)[]; mtfWarning: FieldMapMtfWarning | null } {
+): {
+  layers: (FieldMapLayer | null)[];
+  mtfWarning: FieldMapMtfWarning | null;
+  shiftAxis: { xMm: number; yMm: number } | null;
+} {
   const sharedRequest = useTabAnalysisRequest(analysisContext);
   const request = useMemo(
     () =>
@@ -99,19 +110,38 @@ export default function useFieldMapLayers(
     ],
   );
   const metrics = metricIds.map((id) => (id ? fieldMapMetric(id) : null));
+  const perspectiveContext = request.perspectiveTraceContext;
   const moved = request.pose?.active ?? false;
-  const reasonFor = (metric: FieldMapMetric): string | null =>
-    moved ? MOVEMENT_NOTE : analysisSectionAvailability(metric.section, request.perspectiveTraceContext, L).reason;
+  // A pure shift keeps the field radial about the axis, which lands off the frame centre.
+  const shiftGeometry = useMemo(
+    () => (moved && perspectiveContext ? fieldMapShiftGeometry(perspectiveContext) : null),
+    [moved, perspectiveContext],
+  );
+  const reasonFor = (metric: FieldMapMetric): string | null => {
+    if (moved && !shiftGeometry) return TILT_NOTE;
+    if (moved && metric.family === "distortion") return SHIFT_DISTORTION_NOTE;
+    return analysisSectionAvailability(metric.section, perspectiveContext, L).reason;
+  };
   const wanted = (family: FieldMapFamily) =>
     metrics.some((metric) => metric?.family === family && reasonFor(metric) === null);
   // A job is requested only while a selected, available measure reads it; undefined leaves it idle.
-  const jobRequest = (needed: boolean) => (needed ? request : undefined);
+  const centredRequest = (needed: boolean) => (needed && !moved ? request : undefined);
+  const shiftedRequest = (needed: boolean) => (needed && moved ? request : undefined);
 
-  const vignetting = useAnalysisJob("computeVignettingCurve", jobRequest(wanted("vignetting")));
+  const vignetting = useAnalysisJob("computeVignettingCurve", centredRequest(wanted("vignetting")));
   // The vignetting curve has no image heights of its own; the distortion curve's chief rays place its fields.
-  const distortion = useAnalysisJob("computeDistortionCurve", jobRequest(wanted("distortion") || wanted("vignetting")));
-  const fieldCurvature = useAnalysisJob("computeFieldCurvatureBundle", jobRequest(wanted("fieldCurvature")));
-  const chromatic = useAnalysisJob("computeChromaticAnalysis", jobRequest(wanted("chromatic")));
+  const distortion = useAnalysisJob(
+    "computeDistortionCurve",
+    centredRequest(wanted("distortion") || wanted("vignetting")),
+  );
+  const fieldCurvature = useAnalysisJob("computeFieldCurvatureBundle", centredRequest(wanted("fieldCurvature")));
+  const chromatic = useAnalysisJob("computeChromaticAnalysis", centredRequest(wanted("chromatic")));
+  const shiftVignetting = useAnalysisJob("computeFieldMapShiftVignetting", shiftedRequest(wanted("vignetting")));
+  const shiftFieldCurvature = useAnalysisJob(
+    "computeFieldMapShiftFieldCurvature",
+    shiftedRequest(wanted("fieldCurvature")),
+  );
+  const shiftChromatic = useAnalysisJob("computeFieldMapShiftChromatic", shiftedRequest(wanted("chromatic")));
 
   const [storedPreferences] = useSharedMtfPreferences();
   const preferences = resolveMtfPreferences(storedPreferences, L.isZoom && !isFiniteOnlyFocus(L));
@@ -151,6 +181,24 @@ export default function useFieldMapLayers(
     };
     const reason = reasonFor(metric);
     if (reason) return unavailable(reason);
+    // With shift applied, the moved tab's fixed-sensor samples are placed by their distance from the axis.
+    const shifted = <Measure extends string>(
+      job: { data: FieldMapShiftProfile<Measure> | null | undefined; pending: boolean },
+      measure: Measure,
+    ): FieldMapLayer => {
+      if (job.data === null) return unavailable(NO_USABLE_SAMPLES);
+      return drawn(
+        job.data &&
+          radialProfile(
+            job.data.nodes.map((node) => ({
+              radiusMm: node.radiusMm,
+              value: node.values[measure],
+              fieldAngleDeg: node.fieldAngleDeg,
+            })),
+          ),
+        job.pending,
+      );
+    };
 
     switch (metric.id) {
       case "mtfSagittal":
@@ -170,12 +218,14 @@ export default function useFieldMapLayers(
       case "astigmatism":
       case "tangentialFocus":
       case "sagittalFocus": {
+        if (moved) return shifted(shiftFieldCurvature, metric.id);
         const result = fieldCurvature.data?.fieldCurvature;
         if (fieldCurvature.data && !result) return unavailable(NO_USABLE_SAMPLES);
         return drawn(result ? fieldCurvatureFieldMapProfile(result, metric.id) : undefined, fieldCurvature.pending);
       }
       case "illumination":
       case "unvignetted": {
+        if (moved) return shifted(shiftVignetting, metric.id);
         const curve = vignetting.data;
         if (curve && !curve.available) return unavailable(NO_USABLE_SAMPLES);
         const measure = metric.id === "illumination" ? "relativeIllumination" : "unvignettedFraction";
@@ -187,6 +237,7 @@ export default function useFieldMapLayers(
       case "distortion":
         return drawn(distortion.data ? distortionFieldMapProfile(distortion.data) : undefined, distortion.pending);
       case "lateralColor": {
+        if (moved) return shifted(shiftChromatic, metric.id);
         const lateral = chromatic.data?.lateralColor;
         if (chromatic.data && !lateral) return unavailable(NO_USABLE_SAMPLES);
         return drawn(lateral ? lateralColorFieldMapProfile(lateral) : undefined, chromatic.pending);
@@ -199,5 +250,6 @@ export default function useFieldMapLayers(
   return {
     layers,
     mtfWarning: mtfDrawn && mtfLimitations.length ? { limitations: mtfLimitations, acknowledged, acknowledge } : null,
+    shiftAxis: shiftGeometry?.axis ?? null,
   };
 }

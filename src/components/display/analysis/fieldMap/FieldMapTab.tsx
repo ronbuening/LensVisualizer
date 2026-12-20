@@ -47,6 +47,9 @@ const CYLINDER_NOTE =
 const HELP =
   "Each measure is its own tab's curve, revolved about the optical axis and cropped by the frame. Rings mark round values of the first measure; colour shows the second. Hatched areas have no sample.";
 
+const SHIFT_CAPTION =
+  "Shift applied: values are the moved tabs' fixed-sensor results, drawn about the shifted optical axis.";
+
 function frameCaption(frame: FieldMapFrame): string {
   return frame.rect
     ? `${frame.rect.widthMm} × ${frame.rect.heightMm} mm frame`
@@ -64,12 +67,13 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
   const {
     layers: [lines, fill],
     mtfWarning,
+    shiftAxis,
   } = useFieldMapLayers(
     { L, preparedState, analysisContext, inputs },
     cylindrical ? [null, null] : [linesId, fillId],
     mtfFrequency,
   );
-  const frame = fieldMapFrame(L.source.catalog.imageFormat);
+  const frame = fieldMapFrame(L.source.catalog.imageFormat, shiftAxis ?? undefined);
   const layers = [lines, fill].filter((layer): layer is FieldMapLayer => layer !== null);
   const drawable = layers.some((layer) => layer.profile);
   const usesMtf = [linesId, fillId].some((id) => id === "mtfSagittal" || id === "mtfTangential");
@@ -209,7 +213,9 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
                 <FieldMapLegend lines={lines} fill={fill} t={t} />
                 <FieldMapReadout layers={layers} probeMm={probeMm} t={t} />
               </MtfDataWarning>
-              <p style={{ color: t.muted, fontSize: 10, margin: "6px 0 0" }}>{frameCaption(frame)}</p>
+              <p style={{ color: t.muted, fontSize: 10, margin: "6px 0 0" }}>
+                {shiftAxis ? `${frameCaption(frame)}. ${SHIFT_CAPTION}` : frameCaption(frame)}
+              </p>
             </>
           ) : null}
         </>

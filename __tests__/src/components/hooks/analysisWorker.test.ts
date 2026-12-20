@@ -33,7 +33,8 @@ function job(id: number, method: AnalysisMethod, focusT: number): AnalysisComput
       currentPhysStopSD: 5,
       perspective: null,
     },
-  };
+    // TypeScript stops matching a union-typed `method` against the per-method message union past 25 methods.
+  } as AnalysisComputeMessage<AnalysisMethod>;
 }
 
 describe("AnalysisWorkerClient", () => {
