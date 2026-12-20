@@ -16,19 +16,15 @@ import type { PreparedOpticalState } from "../../../../optics/types.js";
 import type { RuntimeLens } from "../../../../types/optics.js";
 import type { Theme } from "../../../../types/theme.js";
 import { MTF_CHART_FREQUENCIES, type MtfChartFrequency } from "../../../../utils/state/mtfPreferences.js";
+import { isFieldMapMetricId, type FieldMapLayout } from "../../../../utils/state/fieldMapUrlState.js";
+import { useFieldMapView } from "../../../../utils/state/useFieldMapView.js";
 import { textRun } from "../../../../utils/text.js";
 import type { AnalysisDrawerInputs } from "../../../layout/lensDiagram/analysisTabRenderers.js";
 import { AnalysisEmptyState } from "../analysisUi.js";
 import MtfDataWarning from "../mtf/MtfDataWarning.js";
 import FieldMapSvg from "./FieldMapSvg.js";
 import { rampColor } from "./fieldMapColor.js";
-import {
-  FIELD_MAP_METRICS,
-  fieldMapDomain,
-  formatFieldMapValue,
-  isFieldMapMetricId,
-  type FieldMapMetricId,
-} from "./fieldMapMetrics.js";
+import { FIELD_MAP_METRICS, fieldMapDomain, formatFieldMapValue, type FieldMapMetricId } from "./fieldMapMetrics.js";
 import useFieldMapLayers, { type FieldMapLayer } from "./useFieldMapLayers.js";
 
 export interface FieldMapTabProps {
@@ -40,12 +36,10 @@ export interface FieldMapTabProps {
   inputs: AnalysisDrawerInputs;
 }
 
-export type FieldMapLayout = "overlay" | "side";
-
 const CYLINDER_NOTE =
   "The field map is not available for a cylindrical image surface: its field is not the same in every direction around the axis.";
 const HELP =
-  "Each measure is its own tab's curve, revolved about the optical axis and cropped by the frame. Rings mark round values of the first measure; colour shows the second. Hatched areas have no sample.";
+  "Each measure is its own tab's curve, revolved about the optical axis and cropped by the frame. Rings mark round values of the first measure; color shows the second. Hatched areas have no sample.";
 
 const SHIFT_CAPTION =
   "Shift applied: values are the moved tabs' fixed-sensor results, drawn about the shifted optical axis.";
@@ -57,10 +51,7 @@ function frameCaption(frame: FieldMapFrame): string {
 }
 
 export default function FieldMapTab({ L, t, preparedState, analysisContext, inputs }: FieldMapTabProps) {
-  const [linesId, setLinesId] = useState<FieldMapMetricId | null>("illumination");
-  const [fillId, setFillId] = useState<FieldMapMetricId | null>("mtfSagittal");
-  const [layout, setLayout] = useState<FieldMapLayout>("overlay");
-  const [mtfFrequency, setMtfFrequency] = useState<MtfChartFrequency>(30);
+  const [{ lines: linesId, fill: fillId, layout, mtfFrequency }, updateView] = useFieldMapView();
   const [probeMm, setProbeMm] = useState<number | null>(null);
 
   const cylindrical = L.imageSurface?.kind === "cylindrical";
@@ -116,7 +107,7 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
       <button
         type="button"
         aria-pressed={active}
-        onClick={() => setLayout(value)}
+        onClick={() => updateView({ layout: value })}
         style={{
           cursor: "pointer",
           fontFamily: "inherit",
@@ -161,14 +152,14 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
       ) : (
         <>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 14px", alignItems: "center", marginBottom: 8 }}>
-            {metricSelect("Lines", linesId, setLinesId)}
-            {metricSelect("Colour", fillId, setFillId)}
+            {metricSelect("Lines", linesId, (lines) => updateView({ lines }))}
+            {metricSelect("Color", fillId, (fill) => updateView({ fill }))}
             {usesMtf ? (
               <label style={labelStyle}>
                 <span>MTF at</span>
                 <select
                   value={mtfFrequency}
-                  onChange={(event) => setMtfFrequency(Number(event.target.value) as MtfChartFrequency)}
+                  onChange={(event) => updateView({ mtfFrequency: Number(event.target.value) as MtfChartFrequency })}
                   style={selectStyle}
                 >
                   {MTF_CHART_FREQUENCIES.map((frequency) => (
@@ -206,7 +197,7 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
                   ) : (
                     <>
                       {map(lines, null, `Lines: ${lines.label}`)}
-                      {map(null, fill, `Colour: ${fill.label}`)}
+                      {map(null, fill, `Color: ${fill.label}`)}
                     </>
                   )}
                 </div>

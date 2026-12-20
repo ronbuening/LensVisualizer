@@ -58,7 +58,7 @@ export const ANALYSIS_TABS = [
   {
     id: "fieldMap",
     label: "FIELD MAP",
-    description: "Two field measures drawn across the image frame as contour lines and colour.",
+    description: "Two field measures drawn across the image frame as contour lines and color.",
     dock: "zoom-column",
   },
 ] as const satisfies readonly AnalysisTab[];

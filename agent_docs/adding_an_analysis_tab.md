@@ -13,7 +13,8 @@ enforced by the type system — if `npm run typecheck` passes, the wiring is com
    `{ id: "yourTab", label: "YOUR TAB", description: "…" }` to `ANALYSIS_TABS` (labels are ALL
    CAPS; order in this array is display order). `description` is the one-sentence tooltip on the
    desktop dock button. The dock distributes analysis tabs across two rows and reserves the final
-   column for a double-height ZOOM button (currently five analysis columns plus ZOOM).
+   column for ZOOM (currently five analysis columns plus that column). A tab with `dock: "zoom-column"` sits under
+   ZOOM instead of in the rows, as FIELD MAP does; only one tab can, and the one-row `strip` lists it with the rest.
 3. **Display component** — new file `src/components/display/analysis/YourTab.tsx`. Copy the
    structure of an existing simple tab (`FocusBreathingTab.tsx` or `VignettingTab.tsx` are good
    models; `OpticalSummaryTab.tsx` shows the metric-row pattern via `AnalysisMetricRow` from
@@ -117,6 +118,11 @@ the prepared state / slider inputs you actually use.
 - Folded/mirror lenses: check how existing tabs guard folded systems before computing (several
   analyses are guarded until fixture-backed validation exists — see CLAUDE.md Core Working Rules).
   Follow the same guard pattern; render an explanatory placeholder rather than wrong numbers.
+- A tab whose result is one value per field height can also be a field map measure: add an id to
+  `FIELD_MAP_METRIC_IDS` (`src/utils/state/fieldMapUrlState.ts`), a definition and an adapter in
+  `src/components/display/analysis/fieldMap/fieldMapMetrics.ts`, and its job in `useFieldMapLayers.ts`. The adapter
+  reads the tab's own result through the tab's own selector and computes nothing
+  (`agent_docs/architecture/optics-engine.md`, Field Map).
 - Default tab is `"aberrations"`; don't change that without direction.
 
 ## Verification

@@ -54,6 +54,13 @@ five distinct slots with 3:1 panel contrast in every variant; holiday themes lea
 `compareSeries` is the lens A / lens B pair for lens comparison. It reuses `chartSeries` slots 0 and 1 in every variant,
 so the pair inherits their validation; lens B always carries a second cue (a square marker against A's round one).
 
+## Field Map Ramps (`fieldMapRamp`, `fieldMapDivergingRamp`)
+
+Five-stop ramps for the field map's color fill, sampled linearly between stops (`fieldMap/fieldMapColor.ts`).
+`fieldMapRamp` runs lowest to highest for unsigned measures and stays one hue; `fieldMapDivergingRamp` runs negative,
+neutral at zero, positive for signed measures, with the neutral stop close to the panel. Contour rings and labels use
+`value` over a `panelBg` casing, so they read on any stop. Holiday themes leave both tokens alone.
+
 ## Steps to Change an Existing Color
 
 Change it in all variants where it appears, including `holidayThemes.ts` overrides. Search the

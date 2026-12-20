@@ -1,0 +1,1 @@
+Added a Field Map tab that draws MTF, vignetting and astigmatism across the image frame

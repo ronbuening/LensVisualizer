@@ -21,12 +21,13 @@ import { astigmatismPlotFields, splitMagnitudeForMode } from "../AstigmatismPlot
 import { fieldCurvaturePlotFields } from "../FieldCurvaturePlot.js";
 import { formatCompactTick, formatSignedCompactTick, niceTicks, roundTick } from "../charts/chartMath.js";
 import { curveValue, fieldHeight, sortedFields } from "../mtf/mtfChartSeries.js";
+import type { FieldMapMetricId } from "../../../../utils/state/fieldMapUrlState.js";
 
 /** The analysis result a measure reads. */
 export type FieldMapFamily = "mtf" | "fieldCurvature" | "vignetting" | "distortion" | "chromatic";
 
 export interface FieldMapMetric {
-  id: string;
+  id: FieldMapMetricId;
   label: string;
   family: FieldMapFamily;
   /** Analysis section whose availability rules apply to the measure. */
@@ -119,7 +120,7 @@ export const FIELD_MAP_METRICS = [
   },
   {
     id: "lateralColor",
-    label: "Lateral colour spread",
+    label: "Lateral color spread",
     family: "chromatic",
     section: "chromatic",
     signed: false,
@@ -128,15 +129,7 @@ export const FIELD_MAP_METRICS = [
   },
 ] as const satisfies readonly FieldMapMetric[];
 
-export type FieldMapMetricId = (typeof FIELD_MAP_METRICS)[number]["id"];
-
-/**
- * @param value - a stored or URL value
- * @returns true for a registered measure id
- */
-export function isFieldMapMetricId(value: unknown): value is FieldMapMetricId {
-  return FIELD_MAP_METRICS.some((metric) => metric.id === value);
-}
+export type { FieldMapMetricId };
 
 /**
  * @param id - measure id

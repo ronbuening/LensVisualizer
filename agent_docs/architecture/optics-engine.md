@@ -2261,6 +2261,37 @@ request coordinates. The separate moved-content component stays on perspective a
 guards unchanged. For finite-only lenses, the Pupils tab keeps the paraxial pupil readouts and suppresses the
 angular profiles.
 
+## Field Map
+
+The Field Map tab draws field measures across the image frame: one as contour rings, one as a color fill. It computes
+no optical value of its own. Every analysis here returns one value per field height, so a measure's map is its tab's
+curve revolved about the optical axis and clipped by the declared format rectangle (`analysis/fieldMap/`).
+
+- `radialProfile.ts` holds a curve against image-plane radius. Nodes are a result's own samples, unchanged; the value
+  between two nodes is linear, as the charts draw their lines, so a contour sits where the tab's line crosses the level
+  (`contourRadii`). A sample without a value breaks the profile and the map hatches that span.
+- `frameGeometry.ts` resolves the frame from `catalog.imageFormat`. A lens without a declared format gets no
+  rectangle and is drawn as its image circle to the last sampled field; it is never assumed to be full frame.
+- The measure adapters live with the tab (`components/display/analysis/fieldMap/fieldMapMetrics.ts`) and read each
+  result through its tab's own selector: `fieldSeries`' `curveValue` for MTF, `astigmatismPlotFields` and
+  `fieldCurvaturePlotFields` for real-ray astigmatism and focus, the vignetting and distortion curves' samples, and the
+  lateral-color fields' spread. The vignetting curve carries field angles only, so its samples are placed at the image
+  height the distortion curve's chief ray reaches for that angle. `useFieldMapLayers` requests each job with the tab's
+  request, only while a selected measure reads it, and builds the MTF request with `useMtfChartRequest`, shared with
+  the MTF tab. An MTF layer stays behind the MTF tab's data warning.
+- Availability is each measure's own section rule (`analysisSectionAvailability`). Folded systems guard the whole tab;
+  a cylindrical image surface has no map, since its field is not radial.
+
+Shift keeps the lens symmetric about its own axis, which lands off the frame centre (`fieldMapShiftGeometry`).
+`shiftProfiles.ts` takes the moved tab's analysis for the request (its vertical sensor samples) and adds six sensor
+points on the line to the farthest corner through the same function and sampling plan
+(`computeFieldMapShiftVignetting`, `…FieldCurvature`, `…Chromatic`, each a context accessor that reuses the moved
+tab's memoized result). Samples are placed by distance from the axis landing point, so samples above and below the
+axis fold onto one profile. Focus and color analyses keep only rays and channels that land inside the format, so a
+sample on the boundary is measured from a clipped fan and is left out (`FIELD_MAP_SHIFT_EDGE_INSET`); vignetting
+samples run to the corner. MTF and distortion have no shift map: MTF is not movement-aware, and moved distortion is
+scene-locked. Tilt has no map.
+
 ## Bokeh
 
 `analysis/bokeh/bokeh.ts` takes `AnalysisRequest` and traces circular pupil bundles, aimed at the real stop, at
