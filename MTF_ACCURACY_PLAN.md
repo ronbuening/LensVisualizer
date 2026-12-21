@@ -408,10 +408,12 @@ S under a day, M one to three days, L longer.
 - **C28 — Spectrum choices.** A single chosen wavelength exists under Advanced. Still open: R, G and B responses
   on one plane, a g-to-C band, and an illustrative sensor-weighted daylight (M each), with eligibility judged on
   the wavelengths requested.
-- **C30 — Unlock refused lens classes.** The refusal now names its reasons (18 fisheyes, 7 mirror lenses that are
-  also annular, 7 diffractive designs). Unlock in stages, each behind its own control: an on-axis geometric fisheye
-  path; geometric tracing of a diffractive order; mirror lenses last, which need optical path in the generalized
-  tracer (the estimator reads an aberrated annulus 0.031 low, the optical-path kernel within 0.00003). L each.
+- **C30 — Unlock refused lens classes.** The refusal now names its reasons (18 fisheyes, 7 diffractive designs, and
+  diffraction on 7 mirror lenses). Unlock in stages, each behind its own control: an on-axis geometric fisheye
+  path; geometric tracing of a diffractive order. Mirror lenses now have geometric MTF on coaxial folded, annular and
+  blocking paths; their diffraction-corrected MTF still returns `method-unavailable` and needs optical path in the
+  generalized tracer after N2 (the estimator reads an aberrated annulus 0.031 low, the optical-path kernel within
+  0.00003). L each.
 - **C32 — RMS wavefront and Strehl per field.** Needs optical-path capture on the production bundles and the
   pairing fix of C13; a ratio of MTF to limit at one frequency is not Strehl. M to L.
 
