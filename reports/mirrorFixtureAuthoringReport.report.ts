@@ -13,7 +13,8 @@ import { describe, expect, it } from "vitest";
 import { refreshNotice, TRACKED_REPORT_DIR, writeReport } from "./reportOutput.js";
 import { canonicalInput, buildLens } from "../src/optics/buildLens.js";
 import { foldedHitOrderLabelsForDisplay } from "../src/optics/diagramGeometry.js";
-import { doLayoutForRuntimeLens as doLayout } from "../src/optics/optics.js";
+import { computeFieldGeometryAtState } from "../src/optics/fieldGeometry.js";
+import { annularStopZone, doLayoutForRuntimeLens as doLayout } from "../src/optics/optics.js";
 import { validateCanonicalLens } from "../src/optics/validation.js";
 import type { RuntimeLens, SurfaceData } from "../src/types/optics.js";
 import { LENS_CATALOG, isDebugLensKey } from "../src/utils/catalog/lensCatalog.js";
@@ -35,6 +36,8 @@ interface FixtureRow {
   annularLabels: string[];
   secondSurfaceLabels: string[];
   tiltedLabels: string[];
+  stopObstruction: string;
+  halfField: string;
   validationErrors: string[];
 }
 
@@ -82,6 +85,20 @@ function describeImagePlane(L: RuntimeLens): string {
   )}, ${formatNumber(plane.normal.y)})`;
 }
 
+/** The stop's open annulus and the height its field reference rays cross it at, when its centre is blocked. */
+function describeStopObstruction(L: RuntimeLens): string {
+  const zone = annularStopZone(L, L.stopPhysSD);
+  if (!zone) return "None";
+  return `blocked r=${formatNumber(zone.blockedSemiDiameterMm)}, stop r=${formatNumber(
+    zone.stopSemiDiameterMm,
+  )}, reference rays at ±${formatNumber(zone.referenceHeightMm)}`;
+}
+
+function describeHalfField(L: RuntimeLens): string {
+  const halfFieldDeg = computeFieldGeometryAtState(0, 0, L).halfFieldDeg;
+  return `${formatNumber(halfFieldDeg)}° (${L.projection.maxTraceFieldDeg === undefined ? "traced" : "declared"})`;
+}
+
 function describePathMode(L: RuntimeLens): string {
   if (L.opticalPath.surfaceLabels) return "explicit";
   return L.opticalPath.mode;
@@ -125,6 +142,8 @@ function fixtureRows(): FixtureRow[] {
         annularLabels: surfaceLabels(L, (surface) => surface.innerSd !== undefined),
         secondSurfaceLabels: surfaceLabels(L, (surface) => surface.interaction?.mirrorKind === "second-surface"),
         tiltedLabels: surfaceLabels(L, (surface) => surface.interaction?.normal !== undefined),
+        stopObstruction: describeStopObstruction(L),
+        halfField: describeHalfField(L),
         validationErrors,
       };
     })
@@ -186,6 +205,8 @@ function buildReport(rows: FixtureRow[]): string {
     lines.push(`- Annular surfaces: ${formatLabels(row.annularLabels)}`);
     lines.push(`- Second-surface coatings: ${formatLabels(row.secondSurfaceLabels)}`);
     lines.push(`- Tilted planes: ${formatLabels(row.tiltedLabels)}`);
+    lines.push(`- Stop obstruction: ${row.stopObstruction}`);
+    lines.push(`- Half-field: ${row.halfField}`);
     if (row.validationErrors.length > 0) {
       lines.push("- Validation:");
       for (const error of row.validationErrors) lines.push(`  - ${error}`);
