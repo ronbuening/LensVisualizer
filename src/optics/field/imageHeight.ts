@@ -14,6 +14,7 @@ import type { PreparedGeometry } from "../types.js";
 import type { FieldGeometryState } from "./launch.js";
 import {
   isFisheyeProjection,
+  launchSurfaceForFieldDeg,
   MAX_FIELD_LAUNCH_DEG,
   projectionLaunchSlopeForField,
   rectilinearProjectionMaxTraceField,
@@ -21,8 +22,7 @@ import {
 import { computeChiefRaySolve, solveChiefRay, solveChiefRayFromSeed, solvesChiefRay } from "./chiefRaySolve.js";
 import type { ChiefRaySolveResult } from "./chiefRaySolve.js";
 import { annularStopZoneForState, computeFieldGeometry, prepareStateSurfacesReal } from "./geometry.js";
-import type { RealSurfaceTraceResult } from "./geometry.js";
-import { traceAnnularReferenceRays } from "./annularReference.js";
+import { annularFieldReference } from "./annularFieldReference.js";
 
 /** Step bounds, in degrees, for walking the real chief ray out toward the format corner. */
 const ANALYSIS_FIELD_MIN_STEP_DEG = 0.25;
@@ -361,6 +361,13 @@ function chiefRayImageHeightAccurateWithTransfer(
       imagePlaneTransfer,
     });
     if (annular !== null) return annular.heightMm;
+    // Only an object-plane annulus solve can reject a missing design. Bounding-sphere
+    // launches retain their projection-specific chief solve.
+    if (
+      state.lens.flags.isFoldedOptics &&
+      launchSurfaceForFieldDeg(fieldAngleDeg, state.lens.projection.config) === "object-plane"
+    )
+      return NaN;
   }
   const launch = projectionLaunchSlopeForField({ projection: state.lens.projection.config }, fieldAngleDeg);
   const solve = solveChiefRay(state, { fieldAngleDeg, geometry });
@@ -414,7 +421,7 @@ export interface AnnularReferenceImageHeight {
  * @param geometry - optional raw field geometry
  * @param imagePlaneTransfer - distance from the last vertex to the image in mm; defaults to this state's
  * @returns the height and whether one ray carried it; null when the stop's centre is clear or the field has no
- *   object-plane launch
+ *   object-plane launch or trusted design
  */
 export function annularReferenceImageHeight(
   state: PreparedGeometry,
@@ -424,12 +431,13 @@ export function annularReferenceImageHeight(
     imagePlaneTransfer = lastThicknessAtState(state),
   }: { fieldAngleDeg: number; geometry?: FieldGeometryState; imagePlaneTransfer?: number },
 ): AnnularReferenceImageHeight | null {
-  const rays = traceAnnularReferenceRays(state, { fieldAngleDeg, geometry });
-  if (!rays) return null;
-  const heights = rays
-    .map(({ trace }) => (trace ? realTraceImageHeight(state, trace, imagePlaneTransfer) : NaN))
-    .filter((height) => Number.isFinite(height));
-  if (heights.length === 0) return { heightMm: NaN, partial: false };
+  const reference = annularFieldReference(state, { fieldAngleDeg, geometry });
+  if (!reference) return null;
+  if (state.lens.flags.isFoldedOptics || imagePlaneTransfer === lastThicknessAtState(state))
+    return { heightMm: reference.heightMm, partial: reference.partial };
+  const heights = reference.rays
+    .map((trace) => (trace ? imageHeightAfterTransfer(state, trace.y, trace.uy, imagePlaneTransfer) : NaN))
+    .filter(Number.isFinite);
   return { heightMm: heights.reduce((sum, height) => sum + height, 0) / heights.length, partial: heights.length === 1 };
 }
 
@@ -760,15 +768,6 @@ function imageHeightAfterTransfer(state: PreparedGeometry, y: number, u: number,
   if (shape === null) return y + u * transfer;
   const landing = landImageSurfaceMeridional(shape, y, u, 0, transfer);
   return landing ? meridionalImageHeight(shape, landing.y) : NaN;
-}
-
-/** Image height of an exact slope-ray trace: the folded image-plane coordinate, or the transfer from the last vertex. */
-function realTraceImageHeight(state: PreparedGeometry, trace: RealSurfaceTraceResult, transfer: number): number {
-  if (!state.lens.flags.isFoldedOptics || !trace.reachedImagePlane)
-    return imageHeightAfterTransfer(state, trace.y, trace.u, transfer);
-  const plane = state.lens.constants.imagePlane;
-  const [, y, z] = trace.terminalPoint;
-  return (z - plane.z) * -plane.normal.y + (y - plane.y) * plane.normal.z;
 }
 
 function foldedRayImagePlaneCoordinate(state: PreparedGeometry, { trace }: { trace: RayTraceResult }): number {

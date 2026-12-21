@@ -1,3 +1,25 @@
+import { BOKEH_CIRCULAR_PUPIL_RING_SAMPLES } from "../../../src/optics/analysis/aberration/types.js";
+import { buildBokehRadialProfile } from "../../../src/optics/analysis/aberration/radialProfile.js";
+import { createSurfaceProfile } from "../../../src/optics/geometry/surfaceProfile.js";
+import { DEFAULT_PHASE_WAVELENGTH_NM } from "../../../src/optics/math/diffractivePhase.js";
+import { traceGeneralized } from "../../../src/optics/trace/generalizedTrace.js";
+import type { EngineTraceResult, TraceGeometry } from "../../../src/optics/trace/types.js";
+import type { Vec3 } from "../../../src/optics/types.js";
+import { computeBokehFieldFootprint, computeBokehPreviewPair } from "../../../src/optics/analysis/bokeh/bokeh.js";
+import { createTiltedPlaneProfile } from "../../../src/optics/geometry/surfaceProfile.js";
+import { prepareDesignPath } from "../../../src/optics/trace/designPath.js";
+import { foldedImageLanding } from "../../../src/optics/trace/foldedImageLanding.js";
+import {
+  computeFieldCurvature,
+  computeFieldCurvatureBundle,
+  summarizeChromaticFieldFocus,
+} from "../../../src/optics/analysis/aberration/fieldCurvature.js";
+import {
+  computeOffAxisFieldGeometry,
+  traceCircularOffAxisBundle,
+  traceOffAxisBundleFromSamples,
+  traceOffAxisChiefRay,
+} from "../../../src/optics/analysis/aberration/offAxis.js";
 import { constructionFixtureData } from "./constructionFixtures.js";
 import { CATALOG_CONSTRUCTION_FIXTURES } from "./constructionFixtures.js";
 import { stateWithZ } from "../../../src/optics/state/preparedGeometry.js";
@@ -6,7 +28,11 @@ import { analysisRequestAt } from "./testLensFixtures.js";
 import { analysisRequestForLens } from "./testLensFixtures.js";
 import { describe, expect, it } from "vitest";
 import { computeBestFocusZ } from "../../../src/optics/analysis/aberration/bestFocus.js";
-import { computeSAProfile, computeSphericalAberration } from "../../../src/optics/analysis/aberration/spherical.js";
+import {
+  computeSAProfile,
+  computeSphericalAberration,
+  computeSphericalAberrationBlurCharacter,
+} from "../../../src/optics/analysis/aberration/spherical.js";
 import { buildFixtureLens as buildLens } from "./constructionFixtures.js";
 import { computeElementShapes } from "../../../src/optics/diagram/runtimeDiagramAdapter.js";
 import { foldedHitOrderLabelsForDisplay } from "../../../src/optics/diagram/foldedPathDisplay.js";
@@ -21,7 +47,20 @@ import { computeGroupMovementProfile } from "../../../src/optics/analysis/summar
 import { computeLongitudinalChromaticFocus } from "../../../src/optics/analysis/chromatic/analysis.js";
 import { computeBothPupilAberrationProfiles } from "../../../src/optics/analysis/pupils/pupilAberration.js";
 import { solveAnnularReferenceRays, traceAnnularReferenceRays } from "../../../src/optics/field/annularReference.js";
-import { annularReferenceImageHeight } from "../../../src/optics/field/imageHeight.js";
+import { annularFieldReference } from "../../../src/optics/field/annularFieldReference.js";
+import {
+  annularStopZoneForState,
+  computeFieldGeometry,
+  foldedDesignPathForState,
+  prepareFoldedDesignPath,
+} from "../../../src/optics/field/geometry.js";
+import {
+  channelTraceOptions,
+  solveChiefRay as solvePreparedChiefRay,
+} from "../../../src/optics/field/chiefRaySolve.js";
+import { prepareAimedPupilHitTrace, prepareAimedPupilLaunch } from "../../../src/optics/analysis/pupils/aimedPupil.js";
+import { sampleCircularPupil, sampleOrthogonalPupilFan } from "../../../src/optics/analysis/sampling.js";
+import { annularReferenceImageHeight, chiefRayImageHeightAccurate } from "../../../src/optics/field/imageHeight.js";
 import {
   computeAnalysisFieldGeometryAtState,
   computeFieldGeometryAtState,
@@ -114,6 +153,20 @@ function traceFolded(L: RuntimeLens, ray: VectorRayInput, launchBoundT?: number)
     stopOnClip: true,
     launchBoundT,
   });
+}
+
+function finalLegPoint(trace: EngineTraceResult<"hits" | "terminal">, z: number): Vec3 {
+  const origin = trace.hits?.at(-1)?.point ?? trace.input.origin;
+  const direction = trace.terminalDirection;
+  const distance = (z - origin[2]) / direction[2];
+  return [origin[0] + distance * direction[0], origin[1] + distance * direction[1], z];
+}
+
+function expectLanding(landing: { x: number; y: number; z?: number } | null, expected: Vec3): void {
+  if (!landing || landing.z === undefined) throw new Error("Expected a three-dimensional image landing");
+  expect(Math.hypot(landing.x - expected[0], landing.y - expected[1], landing.z - expected[2])).toBeLessThanOrEqual(
+    1e-9,
+  );
 }
 
 describe("mirror optics support", () => {
@@ -384,6 +437,552 @@ describe("mirror optics support", () => {
     expect(halfFieldDeg).toBeLessThan((Math.atan((rho - 8) / 100) * 180) / Math.PI);
   });
 
+  it("classifies arrivals through the primary perforation as stray", () => {
+    const data = structuredClone(cassegrainData);
+    delete data.projection;
+    const state = prepareRuntimeState(buildLens(data), 0, 0);
+    const rho = annularStopZoneForState(state)!.referenceHeightMm;
+    const path = prepareFoldedDesignPath(state)!;
+    const trace = path.traceSlope(rho, -(rho - 5) / 100);
+    expect(trace.reachedImagePlane).toBe(true);
+    expect(trace.hits).toHaveLength(0);
+    expect(path.classify(trace)).toBe("stray-path");
+  });
+
+  it.each([
+    { hole: 17.08, mirrorsWin: true },
+    { hole: 18, mirrorsWin: false },
+  ])("selects the largest arriving area with a $hole mm Cassegrain hole", ({ hole, mirrorsWin }) => {
+    const data = structuredClone(cassegrainData);
+    data.surfaces[0].sd = 29;
+    data.surfaces[3].innerSd = data.surfaces[4].innerSd = hole;
+    // The secondary accepts the reflected beam out to 22.837239206 mm at
+    // launch. The direct annulus from 8 mm to the hole takes 49.772% or 56.826%.
+    const state = prepareRuntimeState(buildLens(data), 0, 0);
+    const path = prepareFoldedDesignPath(state)!;
+    expect(path.encounters.map(({ face }) => state.surfaces[face].label)).toEqual(mirrorsWin ? ["M1", "SEC"] : []);
+    expect(path.classify(path.traceSlope(10, 0))).toBe(mirrorsWin ? "stray-path" : "transmitted");
+    expect(path.classify(path.traceSlope(21, 0))).toBe(mirrorsWin ? "transmitted" : "stray-path");
+  });
+
+  it("requires agreement across the two signed scans for an unauthored tilted path", () => {
+    const state = prepareRuntimeState(buildLens(newtonianData), 0, 0);
+    expect(foldedDesignPathForState(state)?.encounters.map(({ face }) => state.surfaces[face].label)).toEqual([
+      "M1",
+      "SEC",
+    ]);
+    const data = structuredClone(newtonianData);
+    data.surfaces[1].sd = data.surfaces[2].sd = 4;
+    expect(foldedDesignPathForState(prepareRuntimeState(buildLens(data), 0, 0))).toBeNull();
+  });
+
+  it("refines a close signed scan before deciding whether the tilted paths agree", () => {
+    const data = structuredClone(newtonianData);
+    data.surfaces[1].sd = data.surfaces[2].sd = 5.4;
+    data.opticalPath!.imagePlane!.y = 24.4;
+    const state = prepareRuntimeState(buildLens(data), 0, 0);
+    expect(foldedDesignPathForState(state)?.encounters.map(({ face }) => state.surfaces[face].label)).toEqual([
+      "M1",
+      "SEC",
+    ]);
+  });
+
+  it("protects the cached design and axial pair against mutation through a returned encounter", () => {
+    const state = prepareRuntimeState(buildLens(nikonReflex500NewData), 0, 0);
+    const path = foldedDesignPathForState(state)!;
+    expect(annularFieldReference(state, { fieldAngleDeg: 0 })?.whole).toBe(true);
+    expect(Reflect.set(path.encounters[0], "enteredIndex", 7)).toBe(false);
+    expect(path.encounters.every(Object.isFrozen)).toBe(true);
+    expect(Object.isFrozen(path.encounters)).toBe(true);
+    expect(Object.isFrozen(path)).toBe(true);
+    expect(foldedDesignPathForState(state)).toBe(path);
+    expect(annularFieldReference(state, { fieldAngleDeg: 0 })?.whole).toBe(true);
+  });
+
+  // Independent label scans at 0, half and full declared field. Each row counts
+  // transmitted, obstructed, stray, vignetted, failed and split-face returns, respectively.
+  it.each([
+    {
+      key: "reference-cassegrain-back-focus",
+      counts: [
+        [100, 53, 0, 48, 0, 0],
+        [31, 53, 8, 109, 0, 0],
+        [0, 53, 15, 133, 0, 0],
+      ],
+    },
+    {
+      key: "carl-zeiss-mirotar-500f45",
+      counts: [
+        [106, 90, 1, 4, 0, 0],
+        [96, 91, 0, 14, 0, 0],
+        [83, 90, 1, 27, 0, 0],
+      ],
+    },
+    {
+      key: "minolta-250mm-f56-rf",
+      counts: [
+        [92, 103, 6, 0, 0, 8],
+        [74, 102, 15, 10, 0, 4],
+        [31, 102, 34, 34, 0, 5],
+      ],
+    },
+  ])("accepts only the design encounters in a 201-ordinate pupil scan on $key", ({ key, counts }) => {
+    const request = analysisRequestAt(buildLens(CATALOG_CONSTRUCTION_FIXTURES[key]), {});
+    const state = request.preparedGeometry;
+    const field = computeFieldGeometry(state);
+    const path = prepareFoldedDesignPath(state)!;
+    const axial = solveAnnularReferenceRays(state, { fieldAngleDeg: 0 })!.upper;
+    const designLabels = path.traceSlope(axial.yLaunch, 0).hits.map((hit) => hit.surfaceLabel);
+    const equivalentLabel = (label: string) => (key === "minolta-250mm-f56-rf" && label === "M1F" ? "CF" : label);
+    for (const [index, fraction] of [0, 0.5, 1].entries()) {
+      const tally = { transmitted: 0, obstructed: 0, "stray-path": 0, vignetted: 0, failed: 0 };
+      let splitFaceReturns = 0;
+      const geometry = computeOffAxisFieldGeometry(state, fraction, field)!;
+      const launch = prepareAimedPupilLaunch(request, sampleOrthogonalPupilFan(201, "tangential"), geometry)!;
+      const trace = prepareAimedPupilHitTrace(state, launch);
+      expect(launch.rays).toHaveLength(201);
+      for (const ray of launch.rays) {
+        expect(ray.status).toBe("aimed");
+        if (ray.status !== "aimed") continue;
+        const result = trace(ray);
+        const classification = path.classify(result);
+        tally[classification]++;
+        if (classification !== "transmitted") continue;
+        expect(result.reachedImagePlane).toBe(true);
+        expect(path.encountersFor(result)).toEqual(path.encounters);
+        const labels = result.hits.map((hit) => hit.surfaceLabel);
+        expect(labels.map(equivalentLabel)).toEqual(designLabels.map(equivalentLabel));
+        if (labels.some((label, index) => label !== designLabels[index])) splitFaceReturns++;
+      }
+      expect([...Object.values(tally), splitFaceReturns]).toEqual(counts[index]);
+    }
+  });
+
+  it("re-lands the clear chief and samples on the shifted concentric focal sphere", () => {
+    const request = analysisRequestAt(
+      buildLens(CATALOG_CONSTRUCTION_FIXTURES["reference-concentric-mirror-curved-focus"]),
+      {},
+    );
+    const state = request.preparedGeometry;
+    const field = computeFieldGeometry(state);
+    const path = prepareFoldedDesignPath(state)!;
+    expect(path.encounters.filter((hit) => hit.interaction === "reflect")).toHaveLength(1);
+    const geometry = computeOffAxisFieldGeometry(state, 0.5, field)!;
+    const bundle = traceCircularOffAxisBundle(request, [1, 8, 16, 24], geometry)!;
+    expect(bundle.validSampleCount).toBeGreaterThan(0);
+    const theta = (geometry.fieldAngleDeg * Math.PI) / 180;
+    expect(Math.abs(bundle.chiefRay.imagePoint.y + 100 * Math.sin(theta))).toBeLessThanOrEqual(1e-9);
+    for (const ray of [bundle.chiefRay, ...bundle.samples]) {
+      const { x, y, z } = ray.landAt!(0.5)!;
+      expect(Math.abs(Math.hypot(x, y, z! - 0.5) - 100)).toBeLessThanOrEqual(1e-9);
+    }
+  });
+
+  it("matches the final skew ray against independent line–sphere intersections at both shifts", () => {
+    const state = prepareRuntimeState(
+      buildLens(CATALOG_CONSTRUCTION_FIXTURES["reference-concentric-mirror-curved-focus"]),
+      0,
+      0,
+    );
+    const trace = traceEngineRay(
+      state,
+      { origin: [1, 4, -1], direction: [0.003, -0.01, 1] },
+      { capture: "hits", checkSemiDiameter: true },
+    );
+    const origin = trace.hits.at(-1)?.point;
+    if (!origin) throw new Error("Expected the spherical mirror hit");
+    const [dx, dy, dz] = trace.terminalDirection;
+    for (const shift of [-0.5, 0.5]) {
+      // The authored sensor is the +z cap of a radius-100 sphere whose centre is z=0.
+      const [x, y, z] = origin;
+      const b = x * dx + y * dy + (z - shift) * dz;
+      const c = x * x + y * y + (z - shift) ** 2 - 100 ** 2;
+      const distance = -b - Math.sqrt(b * b - c);
+      expect(distance).toBeGreaterThan(0);
+      expectLanding(foldedImageLanding(state.traceGeometry, trace, shift), [
+        x + distance * dx,
+        y + distance * dy,
+        z + distance * dz,
+      ]);
+    }
+  });
+
+  it("re-lands the final skew leg on both sides of a tilted image plane", () => {
+    const state = prepareRuntimeState(
+      buildLens(CATALOG_CONSTRUCTION_FIXTURES["reference-folded-diffractive-plate"]),
+      0,
+      0,
+    );
+    const imagePlane = { ...state.imagePlane, point: [0, -100, 120] as const, normal: [0, 0.8, 0.6] as const };
+    const geometry = { ...state.traceGeometry, imagePlane };
+    const trace = traceGeneralized(geometry, { origin: [1, 4, -1], direction: [0.003, -0.01, 1] }, { capture: "hits" });
+    const origin = trace.hits.at(-1)?.point;
+    if (!origin) throw new Error("Expected the fold mirror hit");
+    const [dx, dy, dz] = trace.terminalDirection;
+    for (const shift of [-0.5, 0.5]) {
+      const vy = -100 + 0.8 * shift;
+      const vz = 120 + 0.6 * shift;
+      const distance = (0.8 * (vy - origin[1]) + 0.6 * (vz - origin[2])) / (0.8 * dy + 0.6 * dz);
+      const y = origin[1] + distance * dy;
+      const z = origin[2] + distance * dz;
+      expect(distance).toBeGreaterThan(0);
+      expectLanding(foldedImageLanding(geometry, trace, shift), [
+        origin[0] + distance * dx,
+        0.6 * (y - vy) - 0.8 * (z - vz),
+        z,
+      ]);
+    }
+  });
+
+  it("keeps an authored primary path with an unused reflector behind it", () => {
+    const state = prepareRuntimeState(buildLens(mirrorData), 0, 0);
+    const primary = state.surfaces[1];
+    const unused = { ...primary, z: 400, sd: 4, label: "UNUSED" };
+    const traceGeometry = {
+      ...state.traceGeometry,
+      surfaces: [...state.surfaces, unused],
+      z: [...state.z, unused.z],
+    };
+    const path = prepareFoldedDesignPath({ ...state, traceGeometry });
+    expect(path?.source).toBe("authored");
+    const trace = path?.traceSlope(10, 0);
+    expect(trace?.hits.map((hit) => hit.surfaceLabel)).toEqual(["STO", "M1"]);
+    if (!trace || !path) throw new Error("Expected an authored primary path");
+    expect(path.classify(trace)).toBe("transmitted");
+  });
+
+  it("selects the auto branch with more pupil area even when the other mirror has more radial samples", () => {
+    const state = prepareRuntimeState(buildLens(mirrorData), 0, 0);
+    const wide = state.lens.constants.stopPhysSD;
+    const primary = state.surfaces[1];
+    const ring = { ...primary, innerSd: 0.6 * wide, sd: wide };
+    const alternate = {
+      ...primary,
+      label: "ALTERNATE",
+      z: primary.z + 20,
+      sd: wide,
+      profile: createSurfaceProfile({ R: Infinity }),
+    };
+    const surfaces = [state.surfaces[0], ring, alternate];
+    const traceGeometry: TraceGeometry = {
+      ...state.traceGeometry,
+      surfaces,
+      z: surfaces.map(({ z }) => z),
+      pathPlan: { ...state.traceGeometry.pathPlan, mode: "auto", surfaceOrder: [0], maxInteractions: 8 },
+    };
+    const branchState = { ...state, surfaces, traceGeometry };
+    const path = prepareFoldedDesignPath(branchState);
+    if (!path) throw new Error("Expected a scanned imaging branch");
+    expect(path.source).toBe("scan");
+    const inner = path.traceSlope(wide / 2, 0);
+    const outer = path.traceSlope(wide * 0.8, 0);
+    expect(inner.hits.map((hit) => hit.surfaceLabel)).toContain("ALTERNATE");
+    expect(inner.reachedImagePlane).toBe(true);
+    expect(path.classify(inner)).toBe("stray-path");
+    expect(path.classify(outer)).toBe("transmitted");
+    expect(
+      path.encounters.filter((hit) => hit.interaction === "reflect").map((hit) => surfaces[hit.face].label),
+    ).toEqual(["M1"]);
+    expect(foldedDesignPathForState(branchState)).toBe(
+      foldedDesignPathForState(branchState, { wavelengthNm: DEFAULT_PHASE_WAVELENGTH_NM }),
+    );
+    const spectral = channelTraceOptions(branchState, "B");
+    expect(foldedDesignPathForState(branchState, spectral)).not.toBe(foldedDesignPathForState(branchState));
+    expect(foldedDesignPathForState(branchState, spectral)).toBe(
+      foldedDesignPathForState(branchState, channelTraceOptions(branchState, "B")),
+    );
+  });
+
+  it("finds a witness of the full authored order when the M1 reference goes through a hole", () => {
+    const baseline = prepareRuntimeState(buildLens(mirrorData), 0, 0);
+    const wide = baseline.lens.constants.stopPhysSD;
+    const surfaces = baseline.surfaces.map((surface, index) =>
+      index === 0 ? { ...surface, innerSd: 1 } : { ...surface, innerSd: 0.8 * wide },
+    );
+    const constructionSurfaces = baseline.lens.constructionSurfaces.map((surface, index) => ({
+      ...surface,
+      innerSd: surfaces[index].innerSd ?? undefined,
+    }));
+    const state = {
+      ...baseline,
+      surfaces,
+      lens: { ...baseline.lens, constructionSurfaces },
+      traceGeometry: { ...baseline.traceGeometry, surfaces },
+    };
+    const path = prepareFoldedDesignPath(state);
+    if (!path) throw new Error("Expected an axial witness outside the primary hole");
+    expect(path.source).toBe("authored");
+    const rho = annularStopZoneForState(state)!.referenceHeightMm;
+    expect(path.traceSlope(rho, 0).completedAuthoredOrder).toBeUndefined();
+    expect(path.classify(path.traceSlope(0.9 * wide, 0))).toBe("transmitted");
+    expect(annularFieldReference(state, { fieldAngleDeg: 0 })).toMatchObject({
+      whole: false,
+      rays: [null, null],
+      imagePoint: null,
+    });
+    const impossible = {
+      ...state,
+      traceGeometry: { ...state.traceGeometry, pathPlan: { ...state.traceGeometry.pathPlan, maxInteractions: 1 } },
+    };
+    expect(foldedDesignPathForState(impossible)).toBeNull();
+  });
+
+  it("attributes a sideways return miss only when the skipped reflection would reach the next encounter", () => {
+    const state = prepareRuntimeState(buildLens(mirrorData), 0, 0);
+    const reflector = {
+      ...state.surfaces[1],
+      z: 110,
+      label: "TILT",
+      sd: 100,
+      innerSd: 20,
+      profile: createTiltedPlaneProfile({ y: 1, z: 1 }),
+    };
+    const target = { ...state.surfaces[0], z: 90, label: "NEXT", sd: 100 };
+    const geometry: TraceGeometry = {
+      ...state.traceGeometry,
+      surfaces: [reflector, target],
+      z: [110, 90],
+      stopSurfaceIndex: 1,
+      imagePlane: { ...state.imagePlane, point: [0, 0, 85] },
+      pathPlan: { ...state.traceGeometry.pathPlan, surfaceOrder: [0, 1], maxInteractions: 4 },
+    };
+    const traceSide = (x: number, g = geometry) =>
+      traceGeneralized(
+        g,
+        { origin: [x, 0, 100], direction: [0, 1, 0] },
+        { capture: "hits", checkSemiDiameter: true, stopOnClip: true },
+      );
+    const design = prepareDesignPath(geometry, traceSide(25));
+    if (!design) throw new Error("Expected the sideways design trace to reflect and land");
+    const hole = traceSide(0);
+    expect(hole.failureReason).toBe("noBracket");
+    expect(design.classify(hole)).toBe("obstructed");
+    const unreachable = traceSide(0, {
+      ...geometry,
+      surfaces: [reflector, { ...target, z: 105 }],
+      z: [110, 105],
+    });
+    expect(unreachable.failureReason).toBe("noBracket");
+    expect(design.classify(unreachable)).toBe("failed");
+  });
+
+  it("uses the vector chief policy when a folded annulus has a bounding-sphere field", () => {
+    const data = structuredClone(mirrorData);
+    data.projection = { kind: "fisheye-equidistant", focalLengthMm: 100, fullFieldDeg: 100 };
+    const baseline = prepareRuntimeState(buildLens(data), 0, 0);
+    // Supply an annulus to the reference caller while keeping the vector chief
+    // unobstructed, so the fallback can be distinguished from a clipped chief.
+    const constructionSurfaces = baseline.lens.constructionSurfaces.map((surface, index) =>
+      index === 0 ? { ...surface, innerSd: 1 } : surface,
+    );
+    const state = { ...baseline, lens: { ...baseline.lens, constructionSurfaces } };
+    const fieldAngleDeg = 1;
+    expect(annularStopZoneForState(state)).not.toBeNull();
+    expect(annularFieldReference(state, { fieldAngleDeg })).toBeNull();
+    const chief = solvePreparedChiefRay(state, { fieldAngleDeg });
+    if (!chief.vectorLaunch) throw new Error("Expected a bounding-sphere chief");
+    const trace = traceEngineRay(state, chief.vectorLaunch, { checkSemiDiameter: true });
+    expect(trace.reachedImagePlane).toBe(true);
+    const height = chiefRayImageHeightAccurate(state, { fieldAngleDeg, zPos: state.z });
+    expect(Number.isFinite(height)).toBe(true);
+    expect(Math.abs(height - trace.terminalPoint[1])).toBeLessThanOrEqual(1e-9);
+  });
+
+  it("allows a mirrorless ring blocker to keep its clear centre", () => {
+    const request = analysisRequestAt(buildLens(ringBlockerData), { currentPhysStopSD: 20, currentEPSD: 20 });
+    const state = request.preparedGeometry;
+    const path = prepareFoldedDesignPath(state, { stopSemiDiameter: 20 })!;
+    // The wide-open half radius is 15 mm. Half the active radius (10 mm) hits the opaque ring.
+    expect(path.classify(path.traceSlope(10, 0))).toBe("obstructed");
+    expect(path.classify(path.traceSlope(0, 0))).toBe("transmitted");
+    expect(traceOffAxisChiefRay(request, computeOffAxisFieldGeometry(state, 0)!)).not.toBeNull();
+  });
+
+  it("keeps the RF 250 mirror sequence when the active axial pair goes straight through the hole", () => {
+    const stopSemiDiameterMm = 15.5;
+    const request = analysisRequestAt(buildLens(CATALOG_CONSTRUCTION_FIXTURES["minolta-250mm-f56-rf"]), {
+      currentPhysStopSD: stopSemiDiameterMm,
+      currentEPSD: stopSemiDiameterMm,
+    });
+    const state = request.preparedGeometry;
+    const geometry = computeOffAxisFieldGeometry(state, 0)!;
+    const rho = annularStopZoneForState(state, stopSemiDiameterMm)!.referenceHeightMm;
+    const path = prepareFoldedDesignPath(state, { stopSemiDiameter: stopSemiDiameterMm })!;
+    const fan = sampleOrthogonalPupilFan(201, "tangential");
+    const launch = prepareAimedPupilLaunch(request, fan, geometry)!;
+    const trace = prepareAimedPupilHitTrace(state, launch);
+    const arrivals = { direct: 0, reflected: 0 };
+    for (const ray of launch.rays) {
+      if (ray.status !== "aimed") throw new Error("Expected an aimed RF 250 ray");
+      const result = trace(ray);
+      if (!result.reachedImagePlane) continue;
+      const mirrors = result.hits.filter((hit) => state.surfaces[hit.surfaceIndex].interaction.type === "reflect");
+      if (mirrors.length === 0) {
+        arrivals.direct++;
+        expect(path.classify(result)).toBe("stray-path");
+        expect(prepareDesignPath(state.traceGeometry, result)).toBeNull();
+      } else {
+        arrivals.reflected++;
+        expect(mirrors.map((hit) => hit.surfaceLabel)).toEqual(["M1B", "M2B"]);
+        expect(path.classify(result)).toBe("transmitted");
+        const missingSecondary = { ...result, hits: result.hits.filter((hit) => hit.surfaceLabel !== "M2B") };
+        expect(prepareDesignPath(state.traceGeometry, missingSecondary)).toBeNull();
+      }
+    }
+    expect(arrivals).toEqual({ direct: 14, reflected: 4 });
+    for (const h of [rho, -rho]) expect(path.classify(path.traceSlope(h, 0))).toBe("stray-path");
+    const reference = annularFieldReference(state, { fieldAngleDeg: 0, stopSemiDiameterMm });
+    expect(reference).toMatchObject({ whole: false, rays: [null, null], imagePoint: null });
+    expect(traceOffAxisChiefRay(request, geometry)).toBeNull();
+    expect(traceOffAxisBundleFromSamples(request, fan, geometry)).toBeNull();
+  });
+
+  it("attributes an impossible explicit return after a missed primary reflection to its hole", () => {
+    const request = analysisRequestAt(buildLens(nikonReflex1000Data), {});
+    const state = request.preparedGeometry;
+    const path = prepareFoldedDesignPath(state)!;
+    for (const h of [-18.6632, -18.208, 18.208, 18.6632]) {
+      const ray = path.traceSlope(h, 0);
+      expect(state.surfaces[ray.terminalSurfaceIndex].label).toBe("M1R");
+      expect(Math.abs(ray.terminalPoint[1])).toBeLessThan(16.5);
+      expect(ray.failureReason).toBe("noBracket");
+      expect(path.classify(ray)).toBe("obstructed");
+      expect(path.classify({ ...ray, endedInInnerHole: false })).toBe("failed");
+      expect(path.classify({ ...ray, failureReason: "maxInteractions" })).toBe("failed");
+    }
+    const geometry = computeOffAxisFieldGeometry(state, 0)!;
+    expect(traceOffAxisBundleFromSamples(request, sampleOrthogonalPupilFan(201, "tangential"), geometry)).toMatchObject(
+      {
+        validSampleCount: 116,
+        obstructedSampleCount: 83,
+        straySampleCount: 2,
+        clippedSampleCount: 0,
+      },
+    );
+  });
+
+  it("retains bulk absorption for a sequential annular chief", () => {
+    const data = structuredClone(CATALOG_CONSTRUCTION_FIXTURES["minolta-stf-135f28-t45"]);
+    const stop = data.surfaces.find((surface) => surface.label === "STO")!;
+    stop.sd = buildLens(CATALOG_CONSTRUCTION_FIXTURES[data.key]).stopPhysSD;
+    stop.innerSd = 2;
+    const request = analysisRequestAt(buildLens(data), {});
+    const state = request.preparedGeometry;
+    expect(state.traceGeometry.traversal.kind).toBe("sequential");
+    const bundle = traceCircularOffAxisBundle(request, [1, 8, 16, 24], computeOffAxisFieldGeometry(state, 0)!)!;
+    expect(bundle.chiefRay.reference).toBe("annulus-pair");
+    expect(bundle.chiefRay.trace.transmission).toBeGreaterThan(0);
+    expect(bundle.chiefRay.trace.transmission).toBeLessThan(1);
+  });
+
+  it("compares complete radial bands, physical sides, entered media and phase interactions", () => {
+    const state = prepareRuntimeState(
+      buildLens(CATALOG_CONSTRUCTION_FIXTURES["reference-folded-diffractive-plate"]),
+      0,
+      0,
+    );
+    const plate = state.surfaces[1];
+    const phase = plate.diffractive!;
+    const band = (innerSd: number, sd: number, overrides: Partial<typeof plate> = {}) => ({
+      ...plate,
+      innerSd,
+      sd,
+      diffractive: null,
+      ...overrides,
+    });
+    const result = traceEngineRay(state, { origin: [0, 2, -2], direction: [0, 0, 1] }, { capture: "hits" });
+    const hit = result.hits.find((h) => h.surfaceLabel === "PF")!;
+    const crossing = (surfaceIndex: number, reverse = false) => ({
+      ...result,
+      hits: [
+        {
+          ...hit,
+          surfaceIndex,
+          incidentDirection: reverse ? ([0, 0, -1] as const) : hit.incidentDirection,
+        },
+      ],
+    });
+    const design = (...surfaces: (typeof plate)[]) =>
+      prepareDesignPath(
+        { ...state.traceGeometry, pathPlan: { ...state.traceGeometry.pathPlan, surfaceOrder: [0] }, surfaces },
+        crossing(0),
+      )!;
+    const disk = band(0, 5);
+    const ring = band(5, 10);
+    const axial = createTiltedPlaneProfile({ z: 1, y: 0 });
+    const tilted = createTiltedPlaneProfile({ z: 1, y: 1 });
+    const path = design(disk, ring);
+    expect(path.classify(crossing(1))).toBe("transmitted");
+    expect(path.classify(crossing(1, true))).toBe("stray-path");
+    expect(design(disk, { ...ring, nd: 1.5 }).classify(crossing(1))).toBe("stray-path");
+    expect(design(disk, { ...ring, profile: axial }).classify(crossing(1))).toBe("transmitted");
+    expect(design(disk, { ...ring, profile: tilted }).classify(crossing(1))).toBe("stray-path");
+    expect(design(disk, band(2, 5), ring).classify(crossing(1))).toBe("stray-path");
+    expect(design(disk, band(10, 15), ring).classify(crossing(1))).toBe("transmitted");
+    expect(design(disk, { ...ring, diffractive: phase }).classify(crossing(1))).toBe("stray-path");
+    const phaseDisk = { ...disk, diffractive: phase };
+    expect(design(phaseDisk, { ...ring, diffractive: structuredClone(phase) }).classify(crossing(1))).toBe(
+      "transmitted",
+    );
+    for (const changed of [
+      { ...phase, diffractionOrder: 2 },
+      { ...phase, referenceWavelengthNm: 500 },
+      {
+        ...phase,
+        terms: phase.terms.map((term) => ({
+          ...term,
+          coefficient: term.coefficient * 2,
+          derivativeCoefficient: term.derivativeCoefficient * 2,
+        })),
+      },
+    ]) {
+      expect(design(phaseDisk, { ...ring, diffractive: changed }).classify(crossing(1))).toBe("stray-path");
+    }
+  });
+
+  it("forwards wavelength to a generalized stop downstream of the phase plate", () => {
+    const data = structuredClone(CATALOG_CONSTRUCTION_FIXTURES["reference-folded-diffractive-plate"]);
+    const [stop, plate, back, ...fold] = data.surfaces;
+    // Place the stop 50 mm after the plate in air, keeping the 100 mm plate-to-fold distance.
+    data.surfaces = [plate, { ...back, d: 49.5 }, { ...stop, d: 50 }, ...fold];
+    data.opticalPath!.surfaceOrder = ["PF", "STO", "FOLD"];
+    const state = prepareRuntimeState(buildLens(data), 0, 0);
+    for (const wavelengthNm of [486.1, 656.3]) {
+      const crossing = traceToStopViaGeneralized(
+        state,
+        { origin: [0, 5, -2], direction: [0, 0, 1] },
+        state.lens.stop.surfaceIndex,
+        { wavelengthNm },
+      );
+      // Tangential momentum from dW/dh = 2 C2 h, then a 50 mm drift in air.
+      const dy = (-0.005 * 5 * wavelengthNm) / 587.6;
+      expect(crossing.found).toBe(true);
+      expect(Math.abs(crossing.y - (5 + (50 * dy) / Math.sqrt(1 - dy * dy)))).toBeLessThanOrEqual(1e-9);
+    }
+  });
+
+  it("uses the active stop and an explicit spectral line for an annular field reference", () => {
+    const L = buildLens(CATALOG_CONSTRUCTION_FIXTURES["minolta-250mm-f56-rf"]);
+    const state = prepareRuntimeState(L, 0, 0);
+    const stopSemiDiameterMm = 24;
+    const fieldAngleDeg = 0.5;
+    const { wavelengthNm, indexAtSurface } = channelTraceOptions(state, "B");
+    const explicit = annularFieldReference(state, {
+      fieldAngleDeg,
+      stopSemiDiameterMm,
+      spectral: { wavelengthNm: wavelengthNm!, indexAtSurface: indexAtSurface! },
+    })!;
+    const channel = annularFieldReference(state, { fieldAngleDeg, stopSemiDiameterMm, channel: "B" })!;
+    const wideOpen = annularFieldReference(state, { fieldAngleDeg, channel: "B" })!;
+    expect(explicit.whole).toBe(true);
+    expect(explicit.imagePoint).toEqual(channel.imagePoint);
+    expect(Math.abs(explicit.heightMm - -2.18665977377436)).toBeLessThanOrEqual(1e-9);
+    expect(explicit.imagePoint).not.toEqual(
+      annularFieldReference(state, { fieldAngleDeg, stopSemiDiameterMm })!.imagePoint,
+    );
+    expect(explicit.imagePoint).not.toEqual(wideOpen.imagePoint);
+  });
+
   it("keeps a field on the Nikon 1000mm, whose stop-centre chief ray is blocked", () => {
     // Without the declared field the limit has to come from the annulus search.
     const L = buildLens({ ...nikonReflex1000Data, projection: undefined });
@@ -450,6 +1049,77 @@ describe("mirror optics support", () => {
       const negative = traceAnnularReferenceRays(state, { fieldAngleDeg: -0.3 })!;
       expect(positive[0].trace!.terminalPoint[1]).toBeCloseTo(-negative[1].trace!.terminalPoint[1], 9);
       expect(annularReferenceImageHeight(state, { fieldAngleDeg: 0 })!.heightMm).toBeCloseTo(0, 9);
+    });
+
+    it("averages the two closed-form landings on the nominal and shifted image planes", () => {
+      const state = prepareRuntimeState(obstructedConcentricMirror(), 0, 0);
+      const rho = annularStopZoneForState(state)!.referenceHeightMm;
+      for (const fieldAngleDeg of [0.5, 1, 2]) {
+        const slope = -Math.tan((fieldAngleDeg * Math.PI) / 180);
+        const expected = (shift: number) =>
+          (mirrorLandingHeight(rho, slope, 200, 100 + shift) + mirrorLandingHeight(-rho, slope, 200, 100 + shift)) / 2;
+        const reference = annularFieldReference(state, { fieldAngleDeg })!;
+        expect(reference.whole).toBe(true);
+        expect(reference.partial).toBe(false);
+        const theta = (fieldAngleDeg * Math.PI) / 180;
+        expect(Math.abs(Math.hypot(...reference.direction!) - 1)).toBeLessThanOrEqual(1e-12);
+        const [dx, dy, dz] = reference.direction!;
+        expect(Math.hypot(dx, dy - Math.sin(theta), dz + Math.cos(theta))).toBeLessThanOrEqual(1e-12);
+        expect(Math.abs(reference.heightMm - expected(0))).toBeLessThanOrEqual(1e-6);
+        expect(reference.landAt(0)).toEqual(reference.imagePoint);
+        for (const shift of [-0.5, 0.5]) {
+          expect(Math.abs(reference.landAt(shift)!.y - expected(shift))).toBeLessThanOrEqual(1e-6);
+        }
+      }
+    });
+
+    it("uses a whole annular pair for the chief and counts obstructed samples separately", () => {
+      const request = analysisRequestAt(obstructedConcentricMirror(), {});
+      const state = request.preparedGeometry;
+      const geometry = computeOffAxisFieldGeometry(state, 0.5, { ...computeFieldGeometry(state), halfFieldDeg: 2 })!;
+      const reference = annularFieldReference(state, { fieldAngleDeg: 1 })!;
+      const bundle = traceOffAxisBundleFromSamples(request, sampleCircularPupil([1, 8, 16, 24]), geometry)!;
+      const { chiefRay } = bundle;
+      expect(chiefRay.reference).toBe("annulus-pair");
+      const chief = traceOffAxisChiefRay(request, geometry)!;
+      expect(chief).toMatchObject({
+        trace: chiefRay.trace,
+        imagePoint: chiefRay.imagePoint,
+        reference: chiefRay.reference,
+      });
+      expect(chief.landAt!(0.5)).toEqual(reference.landAt(0.5));
+      expect(
+        Math.hypot(chiefRay.imagePoint.x - reference.imagePoint!.x, chiefRay.imagePoint.y - reference.imagePoint!.y),
+      ).toBeLessThanOrEqual(1e-9);
+      expect(bundle.validSampleCount).toBe(48);
+      expect(bundle.obstructedSampleCount).toBe(1);
+      expect(bundle.straySampleCount).toBe(0);
+      expect(
+        bundle.validSampleCount +
+          bundle.obstructedSampleCount +
+          bundle.straySampleCount +
+          bundle.clippedSampleCount +
+          bundle.blockedSampleCount +
+          bundle.unaimedSampleCount,
+      ).toBe(bundle.sampleCount);
+    });
+
+    it("measures the defocused spot from the two shifted sphere landings", () => {
+      const request = analysisRequestAt(obstructedConcentricMirror(), {});
+      const rho = 62 / 3;
+      for (const shift of [-0.5, 0.5]) {
+        const z = 100 + shift;
+        const tile = computeBokehFieldFootprint(request, 0.1, z)!;
+        const slope = -Math.tan((tile.fieldAngleDeg * Math.PI) / 180);
+        const center = (mirrorLandingHeight(rho, slope, 200, z) + mirrorLandingHeight(-rho, slope, 200, z)) / 2;
+        const meridional = tile.points.filter((p) => Math.abs(Math.cos(p.pupilAzimuth)) < 1e-12);
+        expect(meridional.length).toBeGreaterThan(0);
+        for (const point of meridional) {
+          const h = point.pupilRadius * 30 * Math.sin(point.pupilAzimuth);
+          const expected = mirrorLandingHeight(h, slope, 200, z) - center;
+          expect(Math.abs(point.tangentialOffset - expected)).toBeLessThanOrEqual(1e-6);
+        }
+      }
     });
 
     it("places a concentric mirror's exit pupil at its stop although the chief ray is blocked", () => {
@@ -1010,6 +1680,272 @@ describe("mirror optics support", () => {
     expect(hitLabels.slice(0, 3)).toEqual(["M1", "SEC", "M1"]);
     expect(repeatedPrimary?.outgoingDirection?.[2]).toBeLessThan(0);
     expect(result.reachedImagePlane).toBe(false);
+  });
+
+  // Independent terminal-coordinate transfer at the existing zero-focus infinity preview datum.
+  it.each([
+    ["carl-zeiss-mirotar-500f45", 0.004769404273244203],
+    ["minolta-250mm-f56-rf", 0.0013514136861589021],
+    ["minolta-af-reflex-500mm-f8", 0.001466034664834571],
+    ["nikon-reflex-nikkor-1000mm-f11", 0.0001231072252606944],
+    ["nikon-reflex-nikkor-500mm-f8-new", 0.07121786961690355],
+    ["nikon-reflex-nikkor-c-500mm-f8", 0.0005143305137946688],
+    ["vivitar-s1-450-f45", 0.05615394118661821],
+  ] as const)("re-lands the infinity bokeh rays of %s exactly once", (key, expected) => {
+    const request = analysisRequestAt(buildLens(CATALOG_CONSTRUCTION_FIXTURES[key]), {});
+    const tile = computeBokehPreviewPair(request).infinity!.fields[0];
+    expect(tile.usable).toBe(true);
+    expect(Math.abs(tile.rmsRadiusMm - expected)).toBeLessThanOrEqual(1e-9);
+  });
+
+  it("finds the authored Gregorian order even with its former 30 mm stop and an unavailable reference", () => {
+    const data = structuredClone(gregorianData);
+    data.surfaces[0].sd = 30;
+    const request = analysisRequestAt(buildLens(data), { currentPhysStopSD: 16, currentEPSD: 16 });
+    const state = request.preparedGeometry;
+    expect(foldedDesignPathForState(state)?.source).toBe("authored");
+    expect(annularFieldReference(state, { fieldAngleDeg: 0 })).toMatchObject({ whole: false, rays: [null, null] });
+    expect(annularFieldReference(state, { fieldAngleDeg: 1, stopSemiDiameterMm: 16 })?.whole).toBe(true);
+    expect(
+      traceCircularOffAxisBundle(request, [1, 8, 16, 24], computeOffAxisFieldGeometry(state, 0.25)!),
+    ).not.toBeNull();
+  });
+
+  it("lands off-axis Gregorian samples at their terminal points", () => {
+    const request = analysisRequestAt(buildLens(gregorianData), {});
+    const state = request.preparedGeometry;
+    const geometry = computeOffAxisFieldGeometry(state, 0.25)!;
+    expect(geometry.imagePlaneZ).toBe(110);
+    const bundle = traceCircularOffAxisBundle(request, [1, 8, 16, 24], geometry)!;
+    expect(bundle.samples).toHaveLength(25);
+    const reference = annularFieldReference(state, { fieldAngleDeg: 1 });
+    if (!reference?.whole) throw new Error("Expected the authored Gregorian annular reference to land");
+    const [upper, lower] = reference.rays;
+    const lostUpperShift = (upper.hits?.at(-1)?.point[2] ?? 0) - state.imgZ;
+    const lostLowerShift = (lower.hits?.at(-1)?.point[2] ?? 0) - state.imgZ;
+    const shift = (lostUpperShift + lostLowerShift) / 2;
+    const landings = [upper, lower].map((ray) => foldedImageLanding(state.traceGeometry, ray, shift));
+    expect(landings.filter(Boolean)).toHaveLength(1);
+    expect(reference.landAt(shift)).toBeNull();
+    expect(bundle.chiefRay.landAt!(shift)).toBeNull();
+    for (const sample of bundle.samples) {
+      const ray = bundle.launch.rays[sample.sourceSampleIndex];
+      if (ray.status !== "aimed") throw new Error("A surviving sample must have an aimed ray");
+      const trace = traceEngineRay(state, ray, {
+        checkSemiDiameter: true,
+        stopSemiDiameter: bundle.launch.clipSemiDiameterMm,
+      });
+      expect(trace.reachedImagePlane).toBe(true);
+      expect(
+        Math.hypot(
+          sample.imagePoint.x - trace.terminalPoint[0],
+          sample.imagePoint.y - trace.terminalPoint[1],
+          sample.imagePoint.z! - trace.terminalPoint[2],
+        ),
+      ).toBeLessThanOrEqual(1e-9);
+    }
+  });
+
+  it("requires a whole annular reference before forming a Gregorian bundle", () => {
+    const request = analysisRequestAt(buildLens(gregorianData), { currentPhysStopSD: 12, currentEPSD: 12 });
+    const state = request.preparedGeometry;
+    const geometry = computeOffAxisFieldGeometry(state, 0.25)!;
+    const reference = annularFieldReference(state, { fieldAngleDeg: 1, stopSemiDiameterMm: 12 })!;
+    expect(reference.partial).toBe(true);
+    expect(reference.direction).toBeNull();
+    expect(traceOffAxisChiefRay(request, geometry)).toBeNull();
+    expect(traceCircularOffAxisBundle(request, [1, 8, 16, 24], geometry)).toBeNull();
+  });
+
+  it.each([gregorianData, maksutovData])(
+    "keeps the authored fixture $key at f/4 with a whole small-field pair",
+    (data) => {
+      const lens = buildLens(data);
+      const state = prepareRuntimeState(lens, 0, 0);
+      expect(lens.EFL / (2 * lens.EP.epSD)).toBe(4);
+      expect(lens.EP.epSD).toBe(lens.stopPhysSD);
+      expect(foldedDesignPathForState(state)?.source).toBe("authored");
+      for (const angle of [0, 0.5, 1]) {
+        const reference = annularFieldReference(state, { fieldAngleDeg: angle });
+        if (!reference?.whole) throw new Error("Expected both wide-open reference rays to land");
+        for (const ray of reference.rays) expect(ray.terminalPoint[2]).toBe(lens.imagePlane.z);
+      }
+    },
+  );
+
+  it("checks the Maksutov secondary on entry and reflects only on return", () => {
+    const lens = buildLens(maksutovData);
+    const state = prepareRuntimeState(lens, 0, 0);
+    const { SEC, SECB } = lens.labelIdx;
+    expect(lens.opticalPath.surfaceLabels).toEqual(["MEN1", "MEN2", "SEC", "M1", "SEC"]);
+    const { traceSlope } = prepareFoldedDesignPath(state)!;
+    const core = traceSlope(8, 0);
+    expect(core.hits.at(-1)).toMatchObject({ surfaceLabel: "SEC", clipReason: "inactive-side-block" });
+    const grazing = traceSlope(10.046156, -Math.tan(Math.PI / 180));
+    expect(grazing.reachedImagePlane).toBe(false);
+    expect(grazing.hits.at(-1)).toMatchObject({ surfaceLabel: "SEC", clipReason: "inactive-side-block" });
+    for (const fNumber of maksutovData.fstopSeries) {
+      const stopSemiDiameter = lens.EFL / (2 * fNumber);
+      const stopped = prepareFoldedDesignPath(state, { stopSemiDiameter })!;
+      expect(stopped.classify(stopped.traceSlope(stopSemiDiameter, 0))).toBe("transmitted");
+    }
+    // Independent circle intersections and Snell refractions at ±ρ, in mm at z = 135.
+    for (const [fieldAngleDeg, upper, lower] of [
+      [0, -0.01241061341063, 0.01241061341064],
+      [0.5, -0.88946131992545, -0.86498119078715],
+      [1, -1.76615512724228, -1.74269843001714],
+    ]) {
+      const pair = annularFieldReference(state, { fieldAngleDeg });
+      if (!pair?.whole) throw new Error("Expected both Maksutov rays");
+      for (const [i, ray] of pair.rays.entries()) {
+        const exit = ray.hits!.find((hit) => hit.surfaceLabel === "MEN2")!;
+        const [, dy, dz] = exit.outgoingDirection!;
+        for (const surface of [SEC, SECB]) {
+          const incomingY = exit.point[1] + ((state.z[surface] - exit.point[2]) * dy) / dz;
+          expect(Math.abs(incomingY)).toBeGreaterThan(lens.S[surface].sd);
+        }
+        const returning = ray.hits!.at(-1)!;
+        expect(returning.surfaceIndex).toBe(SEC);
+        expect(returning.radius).toBeLessThan(lens.S[SEC].sd);
+        expect(ray.completedAuthoredOrder).toBe(true);
+        expect(Math.abs(ray.terminalPoint[1] - [upper, lower][i])).toBeLessThanOrEqual(1e-9);
+      }
+    }
+  });
+
+  it("keeps the corrected Maksutov first-order focus on its authored image plane", () => {
+    const L = buildLens(maksutovData);
+    const { z } = doLayout(0, 0, L);
+    const { MEN1, MEN2, M1, SEC } = L.labelIdx;
+    const n = L.S[MEN1].nd;
+    const u1 = (1 - n) / (L.S[MEN1].R * n);
+    const h2 = 1 + (z[MEN2] - z[MEN1]) * u1;
+    const u2 = n * u1 + (h2 * (n - 1)) / L.S[MEN2].R;
+    const hPrimary = h2 + (z[M1] - z[MEN2]) * u2;
+    const unfoldedSlope = u2 + (2 * hPrimary) / L.S[M1].R;
+    const unfoldedFocus = -hPrimary / unfoldedSlope;
+    expect(Math.abs(-1 / u2 - L.elements[0].fl!)).toBeLessThanOrEqual(1e-9);
+    expect(L.elements[2].fl).toBe(-L.S[M1].R / 2);
+    expect(Math.abs(-1 / unfoldedSlope - L.EFL)).toBeLessThanOrEqual(1e-9);
+    expect(Math.abs(z[SEC] + unfoldedFocus - (z[M1] - z[SEC]) - L.imagePlane.z)).toBeLessThanOrEqual(1e-9);
+  });
+
+  it("builds the moving Nikon near-focus grid from focus-1 final legs at the view-focus sensor", () => {
+    const lens = buildLens(CATALOG_CONSTRUCTION_FIXTURES["nikon-reflex-nikkor-500mm-f8-new"]);
+    const focusT = 0.35;
+    const at = (focus: number) => analysisRequestAt(lens, { focusT: focus });
+    const view = at(focusT);
+    const near = at(1);
+    const state = near.preparedGeometry;
+    expect(state.z).not.toEqual(view.preparedGeometry.z);
+    const infinity = at(0);
+    const conjugate = at(1 - focusT);
+    const sensorZ =
+      computeBestFocusZ(near) +
+      conjugate.preparedGeometry.imgZ -
+      infinity.preparedGeometry.imgZ +
+      computeBestFocusZ(infinity) -
+      computeBestFocusZ(conjugate);
+    const tile = computeBokehPreviewPair(view).nearFocus!.fields[0];
+    expect(tile.usable).toBe(true);
+    const geometry = computeOffAxisFieldGeometry(state, 0)!;
+    const bundle = traceCircularOffAxisBundle(near, BOKEH_CIRCULAR_PUPIL_RING_SAMPLES, geometry)!;
+    const trace = prepareAimedPupilHitTrace(state, bundle.launch);
+    const reference = annularFieldReference(state, {
+      fieldAngleDeg: 0,
+      stopSemiDiameterMm: near.aperture.stopSemiDiameterMm,
+    });
+    if (!reference?.whole) throw new Error("Expected the Nikon near-focus reference pair");
+    // Prepared generalized reference rays always have their final encounter history.
+    const [upper, lower] = reference.rays.map((ray) => finalLegPoint(ray, sensorZ));
+    expect(tile.points).toHaveLength(bundle.samples.length);
+    for (const [index, sample] of bundle.samples.entries()) {
+      const aimed = bundle.launch.rays[sample.sourceSampleIndex];
+      if (aimed.status !== "aimed") throw new Error("Expected an aimed near-focus sample");
+      const [x, y] = finalLegPoint(trace(aimed), sensorZ);
+      expect(
+        Math.hypot(
+          x - (upper[0] + lower[0]) / 2 - tile.points[index].sagittalOffset,
+          y - (upper[1] + lower[1]) / 2 - tile.points[index].tangentialOffset,
+        ),
+      ).toBeLessThanOrEqual(1e-9);
+    }
+  });
+
+  it("derives both spherical-blur profiles from the final legs of a returning beam", () => {
+    const data = structuredClone(CATALOG_CONSTRUCTION_FIXTURES["reference-concentric-mirror-curved-focus"]);
+    delete data.imageSurface;
+    const request = analysisRequestAt(buildLens(data), {});
+    const state = request.preparedGeometry;
+    const blur = computeSphericalAberrationBlurCharacter(request, { bestFocusZ: state.imgZ, longitudinalSaMm: 1 });
+    if (!blur) throw new Error("Expected front and rear blur profiles");
+    const bundle = traceCircularOffAxisBundle(
+      request,
+      BOKEH_CIRCULAR_PUPIL_RING_SAMPLES,
+      computeOffAxisFieldGeometry(state, 0)!,
+    )!;
+    const trace = prepareAimedPupilHitTrace(state, bundle.launch);
+    for (const [side, sign] of [
+      ["frontDefocus", -1],
+      ["rearDefocus", 1],
+    ] as const) {
+      const points = bundle.samples.map((sample) => {
+        const aimed = bundle.launch.rays[sample.sourceSampleIndex];
+        if (aimed.status !== "aimed") throw new Error("Expected an aimed spherical-blur sample");
+        const [x, y] = finalLegPoint(trace(aimed), state.imgZ + sign * blur.defocusOffsetMm);
+        return {
+          index: sample.index,
+          sagittalOffset: x,
+          tangentialOffset: y,
+          pupilRadius: sample.radiusFraction ?? 0,
+          pupilAzimuth: sample.azimuthRad ?? 0,
+          weight: sample.weight ?? 0,
+        };
+      });
+      const sum = points.reduce((total, point) => total + point.weight, 0);
+      const x = points.reduce((total, point) => total + point.sagittalOffset * point.weight, 0) / sum;
+      const y = points.reduce((total, point) => total + point.tangentialOffset * point.weight, 0) / sum;
+      const expected = buildBokehRadialProfile(points, x, y);
+      const actual = blur[side].radialProfile;
+      expect(actual.bins).toHaveLength(expected.bins.length);
+      expect(Math.abs(actual.centerDensity - expected.centerDensity)).toBeLessThanOrEqual(1e-9);
+      expect(Math.abs(actual.rimDensity - expected.rimDensity)).toBeLessThanOrEqual(1e-9);
+      for (const [index, bin] of expected.bins.entries()) {
+        for (const key of Object.keys(bin) as (keyof typeof bin)[]) {
+          expect(Math.abs(actual.bins[index][key] - bin[key])).toBeLessThanOrEqual(1e-9);
+        }
+      }
+    }
+  });
+
+  it.each([
+    "reference-spherical-primary-mirror",
+    "reference-concentric-mirror-curved-focus",
+    "reference-mangin-second-surface-mirror",
+    "reference-folded-diffractive-plate",
+    "reference-annular-ring-blocker",
+  ])("withholds longitudinal field and chromatic focus on %s", (key) => {
+    const request = analysisRequestAt(buildLens(CATALOG_CONSTRUCTION_FIXTURES[key]), {});
+    const result = computeFieldCurvatureBundle(request);
+    expect(result).toEqual({ fieldCurvature: null, chromaticFieldCurvature: null });
+    expect(computeFieldCurvature(request)).toBeNull();
+    expect(computeFieldCurvature(request, true)).toBeNull();
+    expect(summarizeChromaticFieldFocus(result.chromaticFieldCurvature)).toBeNull();
+  });
+
+  it("preserves the sequential Planar's off-axis bundle", () => {
+    const request = analysisRequestAt(buildLens(planarData), {});
+    const geometry = computeOffAxisFieldGeometry(request.preparedGeometry, 0.75)!;
+    const bundle = traceCircularOffAxisBundle(request, [1, 8, 16, 24], geometry)!;
+    expect(bundle).toMatchObject({
+      validSampleCount: 20,
+      clippedSampleCount: 23,
+      blockedSampleCount: 6,
+      unaimedSampleCount: 0,
+      obstructedSampleCount: 0,
+      straySampleCount: 0,
+      chiefRay: { imagePoint: { x: 0, y: -17.336667746022435 } },
+    });
   });
 
   it("supports a Gregorian-style secondary fixture with alternate secondary curvature", () => {

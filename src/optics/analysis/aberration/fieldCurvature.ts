@@ -480,7 +480,9 @@ function computeFieldCurvatureBase(request: AnalysisRequest): {
   const currentEPSD = request.aperture.entrancePupilSemiDiameterMm;
   const aberrationT = request.preparedGeometry.aberrationT;
 
-  if (currentEPSD <= 0 || L.N < 1) {
+  // Both monochrome and spectral focus require a common last-vertex
+  // datum. A generalized ray already ends at its own sensor intercept.
+  if (request.preparedGeometry.traceGeometry.traversal.kind === "generalized" || currentEPSD <= 0 || L.N < 1) {
     return {
       result: null,
       stateGeometry: fieldGeometry ?? EMPTY_FIELD_GEOMETRY,

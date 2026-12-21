@@ -9,18 +9,15 @@
 import type { ChromaticChannel } from "../../types/optics.js";
 import type { AnnularStopZone } from "../trace/stopObstruction.js";
 import type { PreparedGeometry } from "../types.js";
-import {
-  CHIEF_RAY_RESIDUAL_TOLERANCE,
-  channelTraceOptions,
-  solveStopCrossingLaunch,
-  type ChiefRaySolveResult,
-} from "./chiefRaySolve.js";
+import type { DesignPath } from "../trace/designPath.js";
+import type { EngineTraceResult, TraceOptions } from "../trace/types.js";
+import { channelTraceOptions, type ChiefRaySolveResult } from "./chiefRaySolve.js";
+import { CHIEF_RAY_RESIDUAL_TOLERANCE, solveStopCrossingLaunch } from "./stopCrossingSolve.js";
 import {
   annularStopZoneForState,
   computeFieldGeometry,
   prepareDesignPathTrace,
   prepareStateSurfacesReal,
-  type RealSurfaceTraceResult,
 } from "./geometry.js";
 import type { FieldGeometryState } from "./launch.js";
 import { launchSurfaceForFieldDeg, projectionLaunchSlopeForField } from "./projection.js";
@@ -52,6 +49,8 @@ export interface AnnularReferenceRequest {
   fieldAngleDeg: number;
   geometry?: FieldGeometryState;
   channel?: ChromaticChannel;
+  spectral?: Required<Pick<TraceOptions, "wavelengthNm" | "indexAtSurface">>;
+  stopSemiDiameterMm?: number;
 }
 
 /**
@@ -62,26 +61,26 @@ export interface AnnularReferenceRequest {
  * axis as the chief ray's does: these rays stay a pupil radius away from it, so the axis is an ordinary solve.
  *
  * @param state - prepared geometry for the current controls
- * @param request - signed field angle in degrees, optional raw field geometry and chromatic channel
+ * @param request - field angle in degrees, optional geometry, active stop radius in mm and channel or explicit spectrum
  * @returns both rays with their solve status; null when the stop's centre is clear, or the field needs a
  *   bounding-sphere launch or lies outside the launch domain
  */
 export function solveAnnularReferenceRays(
   state: PreparedGeometry,
-  { fieldAngleDeg, geometry, channel }: AnnularReferenceRequest,
+  { fieldAngleDeg, geometry, channel, spectral, stopSemiDiameterMm }: AnnularReferenceRequest,
 ): AnnularReferenceSolve | null {
-  const zone = annularStopZoneForState(state);
+  const zone = annularStopZoneForState(state, stopSemiDiameterMm);
   if (!zone) return null;
   if (launchSurfaceForFieldDeg(fieldAngleDeg, state.lens.projection.config) !== "object-plane") return null;
   const launch = projectionLaunchSlopeForField({ projection: state.lens.projection.config }, fieldAngleDeg);
   if (launch.status === "out-of-domain") return null;
   const geom = geometry ?? computeFieldGeometry(state);
-  if (!(Math.abs(geom.yRatio) > 1e-9)) return null;
+  if (!Number.isFinite(geom.yRatio) || !(Math.abs(geom.yRatio) > 1e-9)) return null;
 
   const uField = launch.uField;
   const traceStop = prepareStateSurfacesReal(state, {
     stopAt: state.lens.stop.surfaceIndex,
-    ...channelTraceOptions(state, channel),
+    ...(spectral ?? channelTraceOptions(state, channel)),
   });
   const solveSide = (side: 1 | -1): AnnularReferenceRay => {
     const stopHeightMm = side * zone.referenceHeightMm;
@@ -103,31 +102,39 @@ export function solveAnnularReferenceRays(
 /** A reference ray traced to the image; `trace` is null when it is clipped or leaves the designed path. */
 export interface AnnularReferenceImageRay {
   ray: AnnularReferenceRay;
-  trace: RealSurfaceTraceResult | null;
+  trace: EngineTraceResult<"hits" | "terminal"> | null;
 }
 
 /**
  * Trace a field's reference rays to the image, keeping only those that follow the designed optical path.
  *
  * @param state - prepared geometry for the current controls
- * @param request - signed field angle in degrees, optional raw field geometry and chromatic channel
- * @returns the upper and lower rays with their image-side traces; null where `solveAnnularReferenceRays` is
+ * @param request - field angle in degrees, optional geometry, active stop radius in mm and channel or explicit spectrum
+ * @param design - optional trusted sequence shared with the caller’s generalized bundle
+ * @returns the upper and lower rays with their image-side traces; null without a solve or trusted design
  */
 export function traceAnnularReferenceRays(
   state: PreparedGeometry,
   request: AnnularReferenceRequest,
+  design?: DesignPath,
 ): [AnnularReferenceImageRay, AnnularReferenceImageRay] | null {
   const solve = solveAnnularReferenceRays(state, request);
   if (!solve) return null;
   const geom = request.geometry ?? computeFieldGeometry(state);
   const traceBand = prepareDesignPathTrace(
     state,
-    solve.zone.referenceHeightMm / geom.yRatio,
-    channelTraceOptions(state, request.channel),
+    solve.zone.referenceHeightMm,
+    geom.yRatio,
+    {
+      ...(request.spectral ?? channelTraceOptions(state, request.channel)),
+      stopSemiDiameter: request.stopSemiDiameterMm,
+    },
+    design,
   );
+  if (!traceBand) return null;
   const toImage = (ray: AnnularReferenceRay): AnnularReferenceImageRay => ({
     ray,
-    trace: traceBand && ray.status === "converged" ? traceBand(ray.yLaunch, ray.uField) : null,
+    trace: ray.status === "converged" ? traceBand(ray.yLaunch, ray.uField) : null,
   });
   return [toImage(solve.upper), toImage(solve.lower)];
 }

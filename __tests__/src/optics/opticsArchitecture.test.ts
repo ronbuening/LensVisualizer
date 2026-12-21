@@ -187,6 +187,14 @@ const CACHE_REGISTRY: Readonly<Record<string, CacheRecord>> = {
     capacity: 512,
     limit: "CHIEF_RAY_CACHE_LIMIT",
   },
+  "src/optics/field/geometry.ts#DESIGN_PATH_BY_STATE": {
+    kind: "weak-owner",
+    owner: "PreparedGeometry",
+    key: "owner identity, then exact wavelength and surface indices",
+    perOwner: "at most 64 trusted design paths or misses, evicting the oldest insertion",
+    capacity: 64,
+    limit: "DESIGN_PATH_CACHE_LIMIT",
+  },
   "src/optics/field/geometry.ts#FIELD_GEOMETRY_BY_STATE": {
     kind: "weak-owner",
     owner: "PreparedGeometry",

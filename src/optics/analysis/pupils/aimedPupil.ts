@@ -847,14 +847,7 @@ export function prepareAimedPupilTrace(
   launch: Pick<AimedPupilLaunch, "clipSemiDiameterMm" | "launchBoundT">,
   spectrum?: AimedPupilSpectrum,
 ): AimedPupilTrace {
-  const shared = {
-    checkSemiDiameter: true,
-    stopSemiDiameter: launch.clipSemiDiameterMm,
-    stopOnClip: true,
-    directionNormalized: true,
-    launchBoundT: launch.launchBoundT,
-    ...spectralTraceOptions(state, spectrum),
-  };
+  const shared = aimedTraceOptions(state, launch, spectrum);
   const traceSkew = prepareEngineTrace(state, { ...shared, capture: transmissionTraceCapture(state.lens) });
   const traceMeridional = prepareEngineTrace(state, shared);
   return {
@@ -862,6 +855,37 @@ export function prepareAimedPupilTrace(
     skew: (ray) => engineTraceToRuntimeSkewResult(traceSkew(ray), state.lens),
     meridional: (ray) =>
       engineTraceToRuntimeRayResult(traceMeridional(ray), [ray.origin[2], ray.origin[1]], false, state.lens),
+  };
+}
+
+/**
+ * Bind an aimed-ray trace with hit history for generalized path classification.
+ *
+ * @param state - generalized prepared geometry
+ * @param launch - aimed launch supplying the stop clip radius and launch bound
+ * @param spectrum - chromatic channel or explicit spectral line
+ * @returns exact tracer retaining each physical interaction
+ */
+export function prepareAimedPupilHitTrace(
+  state: PreparedGeometry,
+  launch: Pick<AimedPupilLaunch, "clipSemiDiameterMm" | "launchBoundT">,
+  spectrum?: AimedPupilSpectrum,
+): (ray: Ray3) => EngineTraceResult<"hits"> {
+  return prepareEngineTrace(state, { ...aimedTraceOptions(state, launch, spectrum), capture: "hits" });
+}
+
+function aimedTraceOptions(
+  state: PreparedGeometry,
+  launch: Pick<AimedPupilLaunch, "clipSemiDiameterMm" | "launchBoundT">,
+  spectrum: AimedPupilSpectrum | undefined,
+) {
+  return {
+    checkSemiDiameter: true,
+    stopSemiDiameter: launch.clipSemiDiameterMm,
+    stopOnClip: true,
+    directionNormalized: true,
+    launchBoundT: launch.launchBoundT,
+    ...spectralTraceOptions(state, spectrum),
   };
 }
 

@@ -30,17 +30,6 @@ import {
 import type { TraceGeometry, EngineTraceResult, TraceFailureReason, TraceCapture, TraceOptions } from "./types.js";
 import { finalizeTraceResult, normalizeTraceDirection, projectCoordinateToZ } from "./utils.js";
 
-/**
- * Trace a ray through explicit or auto-discovered generalized optical paths.
- *
- * Unlike sequential tracing, this path may repeat surfaces, reflect, skip passive
- * same-index hits, and terminate on an arbitrary image plane.
- *
- * @param geometry - indexed trace geometry
- * @param input - ray origin and direction
- * @param options - aperture, ghost, chromatic, and launch-bound controls
- * @returns engine trace result with folded diagnostics and hit history
- */
 /* Passive clip classification for a surface the ray does not interact with:
  * inactive-side block, block surface, or aperture clip. Returns the reason to
  * record, or null when the ray passes through unrecorded. */
@@ -62,6 +51,17 @@ function passiveClipReason(
   return checkSemiDiameter && apertureOutside ? "semi-diameter" : null;
 }
 
+/**
+ * Trace a ray through explicit or auto-discovered generalized optical paths.
+ *
+ * Unlike sequential tracing, this path may repeat surfaces, reflect, skip passive
+ * same-index hits, and terminate on an arbitrary image plane.
+ *
+ * @param geometry - indexed trace geometry
+ * @param input - ray origin and direction
+ * @param options - aperture, ghost, chromatic, and launch-bound controls
+ * @returns engine trace result with folded diagnostics and hit history
+ */
 export function traceGeneralized<C extends TraceCapture = "diagnostics">(
   geometry: TraceGeometry,
   input: Ray3,
@@ -120,7 +120,10 @@ export function traceGeneralized<C extends TraceCapture = "diagnostics">(
   let terminalSurfaceIndex = -1;
   let failureReason: TraceFailureReason | null = null;
   let reachedImagePlane = false;
+  let endedInInnerHole = false;
+  let skippedMirrorNormal: Vec3 | null = null;
   let explicitCursor = 0;
+  let differsFromAuthoredOrder = false;
   let terminationReason: FoldedPathTraceTermination = "max-interactions";
   let loopKey: string | null = null;
 
@@ -134,7 +137,8 @@ export function traceGeneralized<C extends TraceCapture = "diagnostics">(
     let nextSurfaceIndex: number | null = null;
     let nextSurfaceHit: ReturnType<typeof intersectStateSurface> | null = null;
 
-    if (explicitOrder && explicitCursor < explicitOrder.length) {
+    const explicitTarget = explicitOrder && explicitCursor < explicitOrder.length;
+    if (explicitTarget) {
       nextSurfaceIndex = explicitOrder[explicitCursor++];
       const maxT = targetedSurfaceMaxT(geometry, nextSurfaceIndex, origin, direction, launchBoundT);
       nextSurfaceHit = intersectStateSurface({ origin, direction }, geometry, nextSurfaceIndex, {
@@ -190,6 +194,22 @@ export function traceGeneralized<C extends TraceCapture = "diagnostics">(
       // fabricated fallback points can create unbounded SVG paths.
       clipped = true;
       failureReason = nextSurfaceHit.failureReason;
+      // Test the next authored encounter from the skipped hit itself. An axial
+      // vertex comparison cannot establish reachability after a side fold.
+      endedInInnerHole = false;
+      if (failureReason === "noBracket" && explicitTarget && skippedMirrorNormal) {
+        const reflected = reflectedDirection(direction, skippedMirrorNormal);
+        if (reflected) {
+          const reflectedOrigin = advanceOrigin(terminalPoint, reflected);
+          const maxT = targetedSurfaceMaxT(geometry, nextSurfaceIndex, reflectedOrigin, reflected, launchBoundT);
+          endedInInnerHole = intersectStateSurface(
+            { origin: reflectedOrigin, direction: reflected },
+            geometry,
+            nextSurfaceIndex,
+            { maxT, refractiveIndex: n },
+          ).ok;
+        }
+      }
       terminationReason = "trace-failure";
       capture.clip(nextSurfaceIndex, "intersection-failure", nextSurfaceHit.failureReason);
       break;
@@ -209,8 +229,15 @@ export function traceGeneralized<C extends TraceCapture = "diagnostics">(
     const sideActive = isSurfaceSideActive(surface, side);
     const aperture = evaluateAperture(geometry, surface, radius, stopSemiDiameter);
     const withinAperture = isInsideActiveAperture(aperture);
+    endedInInnerHole =
+      checkSemiDiameter && sideActive && surface.interaction.type !== "block" && aperture.state === "inside-hole";
+
+    skippedMirrorNormal = endedInInnerHole && surface.interaction.type === "reflect" ? normal : null;
 
     if (!sideActive || surface.interaction.type === "block" || !withinAperture) {
+      // An inactive face can be an authored clearance check (for example the inbound
+      // pass by a rear-active secondary). Missing an active face loses an interaction.
+      if (explicitTarget && sideActive && surface.interaction.type !== "block") differsFromAuthoredOrder = true;
       const clipReason = passiveClipReason(
         surface,
         sideActive,
@@ -229,6 +256,7 @@ export function traceGeneralized<C extends TraceCapture = "diagnostics">(
       continue;
     }
 
+    if (!explicitTarget) differsFromAuthoredOrder = true;
     capture.hit(nextSurfaceIndex, nextSurfaceHit, direction, clipped);
     if (clipped && stopOnClip && !ghost) break;
 
@@ -288,7 +316,7 @@ export function traceGeneralized<C extends TraceCapture = "diagnostics">(
     capture.clip(terminalSurfaceIndex >= 0 ? terminalSurfaceIndex : null, "max-interactions");
   }
 
-  return finalizeTraceResult<C>({
+  const result = finalizeTraceResult<C>({
     geometry,
     input: { origin: input.origin, direction: direction0 },
     capture,
@@ -304,4 +332,16 @@ export function traceGeneralized<C extends TraceCapture = "diagnostics">(
     terminationReason,
     loopKey,
   });
+  // A perforation can lead to another optical leg or a stray image. Only an unfinished trace can end in the hole.
+  if (endedInInnerHole && !reachedImagePlane) result.endedInInnerHole = true;
+  if (
+    explicitOrder &&
+    geometry.pathPlan.mode !== "auto" &&
+    reachedImagePlane &&
+    explicitCursor === explicitOrder.length &&
+    !differsFromAuthoredOrder
+  ) {
+    result.completedAuthoredOrder = true;
+  }
+  return result;
 }

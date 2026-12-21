@@ -8,7 +8,6 @@ import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.j
 import { computeAnalysisFieldGeometryAtState } from "../../state/fieldAdapters.js";
 import { thick } from "../../state/layout.js";
 import { sampleCircularPupil } from "../sampling.js";
-import { skewImagePlaneIntercept } from "../../trace/rayAdapters.js";
 import { runtimeView } from "../../prescription/runtimeView.js";
 import type { AnalysisRequest } from "../request.js";
 import type {
@@ -18,10 +17,10 @@ import type {
   SphericalAberrationBlurCharacterSample,
   SphericalAberrationResult,
 } from "./types.js";
-import type { ImageSurfaceShape } from "../../types.js";
+import type { PreparedGeometry } from "../../types.js";
 import { BOKEH_CIRCULAR_PUPIL_RING_SAMPLES } from "./types.js";
 import { buildBokehRadialProfile, classifyBokehBrightnessCharacter } from "./radialProfile.js";
-import { computeOffAxisFieldGeometryScalar, traceOffAxisBundleFromSamples } from "./offAxis.js";
+import { computeOffAxisFieldGeometryScalar, offAxisSensorIntercept, traceOffAxisBundleFromSamples } from "./offAxis.js";
 import type { OffAxisBundle } from "./offAxis.js";
 import { NEAR_AXIS_REAL_FRAC } from "./types.js";
 import {
@@ -182,32 +181,16 @@ export function computeSAProfile(request: AnalysisRequest): SAProfilePoint[] {
 function computeOnAxisBlurCharacterAtPlane(
   bundle: OffAxisBundle,
   planeZ: number,
-  imageSurface: ImageSurfaceShape | null,
+  state: PreparedGeometry,
 ): SphericalAberrationBlurCharacterSample | null {
   if (!isFinite(planeZ) || bundle.validSampleCount < SA_BLUR_CHARACTER_MIN_VALID_SAMPLES) return null;
   const { geometry } = bundle;
 
-  const chiefPoint = skewImagePlaneIntercept(
-    bundle.chiefRay.trace.x,
-    bundle.chiefRay.trace.y,
-    bundle.chiefRay.trace.ux,
-    bundle.chiefRay.trace.uy,
-    geometry.lastSurfZ,
-    planeZ,
-    imageSurface,
-  );
+  const chiefPoint = offAxisSensorIntercept(bundle.chiefRay, geometry, state, planeZ);
   if (chiefPoint === null) return null;
 
   const points: BokehPoint[] = bundle.samples.flatMap((sample) => {
-    const imagePoint = skewImagePlaneIntercept(
-      sample.trace.x,
-      sample.trace.y,
-      sample.trace.ux,
-      sample.trace.uy,
-      geometry.lastSurfZ,
-      planeZ,
-      imageSurface,
-    );
+    const imagePoint = offAxisSensorIntercept(sample, geometry, state, planeZ);
     if (imagePoint === null) return [];
 
     return [
@@ -281,17 +264,8 @@ export function computeSphericalAberrationBlurCharacter(
   );
   if (bundle === null || bundle.validSampleCount < SA_BLUR_CHARACTER_MIN_VALID_SAMPLES) return null;
 
-  const imageSurface = request.preparedGeometry.lens.imageSurface;
-  const frontDefocus = computeOnAxisBlurCharacterAtPlane(
-    bundle,
-    resolvedBase.bestFocusZ - defocusOffsetMm,
-    imageSurface,
-  );
-  const rearDefocus = computeOnAxisBlurCharacterAtPlane(
-    bundle,
-    resolvedBase.bestFocusZ + defocusOffsetMm,
-    imageSurface,
-  );
+  const frontDefocus = computeOnAxisBlurCharacterAtPlane(bundle, resolvedBase.bestFocusZ - defocusOffsetMm, state);
+  const rearDefocus = computeOnAxisBlurCharacterAtPlane(bundle, resolvedBase.bestFocusZ + defocusOffsetMm, state);
   if (frontDefocus === null || rearDefocus === null) return null;
 
   return {

@@ -1868,6 +1868,60 @@ describe("validateLensData", () => {
     expect(errors.some((error) => error.includes("must fit inside annular central opening"))).toBe(true);
   });
 
+  it.each(["front", "rear"] as const)("rejects an annular probe through a %s-active primary's hole", (incidentSide) => {
+    const data = structuredClone(CATALOG_CONSTRUCTION_FIXTURES["reference-annular-obscured-mirror"]);
+    const [stop, blocker, primary, backing] = data.surfaces;
+    stop.innerSd = 13;
+    blocker.sd = 13;
+    primary.innerSd = backing.innerSd = 24;
+    primary.interaction!.incidentSide = incidentSide;
+    data.opticalPath!.imagePlane!.z = 130;
+    // The five central probes are blocked. At ρ = 22.620155 mm only STO interacts.
+    expect(validateLensData(data)).toEqual([
+      '"opticalPath.imagePlane" is not reached by any conservative folded-path probe ray',
+    ]);
+  });
+
+  it("rejects an annular probe that reflects at the primary but skips another authored mirror", () => {
+    const data = structuredClone(CATALOG_CONSTRUCTION_FIXTURES["reference-annular-obscured-mirror"]);
+    const [stop, blocker] = data.surfaces;
+    stop.innerSd = 13;
+    blocker.sd = 13;
+    blocker.d = 40;
+    data.surfaces.splice(2, 0, {
+      label: "SKIP",
+      R: 1e15,
+      d: 40,
+      sd: 30,
+      nd: 1,
+      elemId: 0,
+      interaction: { type: "reflect", incidentSide: "rear", inactiveSide: "ignore" },
+    });
+    data.opticalPath!.surfaceOrder = ["STO", "OBS", "SKIP", "M1"];
+    data.opticalPath!.maxInteractions = 5;
+    data.opticalPath!.imagePlane!.z = 75;
+    expect(validateLensData(data)).toEqual([
+      '"opticalPath.imagePlane" is not reached by any conservative folded-path probe ray',
+    ]);
+  });
+
+  it("aims the annular probe at a downstream stop through a diffractive plate", () => {
+    const data = structuredClone(CATALOG_CONSTRUCTION_FIXTURES["reference-folded-diffractive-plate"]);
+    const [stop, plate, back, ...fold] = data.surfaces;
+    // A launch at ρ = 8.272727 mm reaches only 6.202909 mm at STO. Aiming
+    // through ρ requires an 11.035676 mm launch to clear the 7.5 mm blocker.
+    data.surfaces = [
+      plate,
+      { ...back, d: 49.5 },
+      { ...stop, d: 0.5, sd: 9 },
+      { label: "OBS", R: 1e15, d: 49.5, sd: 7.5, nd: 1, elemId: 0, interaction: { type: "block" } },
+      ...fold,
+    ];
+    data.opticalPath!.surfaceOrder = ["PF", "STO", "OBS", "FOLD"];
+    data.opticalPath!.imagePlane!.z = 100;
+    expect(validateLensData(data)).toEqual([]);
+  });
+
   it("reports malformed phase data before compiling the folded validation probe", () => {
     const data = makeValid({
       opticalPath: { surfaceOrder: ["1", "STO", "2"], imagePlane: { z: 60 } },

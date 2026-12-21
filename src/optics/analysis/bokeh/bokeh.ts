@@ -15,13 +15,15 @@
 import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import { sampleCircularPupil } from "../sampling.js";
 import type { CircularPupilSample } from "../sampling.js";
-import { skewImagePlaneIntercept } from "../../trace/rayAdapters.js";
-import type { SkewImagePlaneIntercept } from "../../trace/rayAdapters.js";
 import { computeAnalysisFieldGeometryAtState } from "../../state/fieldAdapters.js";
 import type { FieldGeometryState } from "../../field/launch.js";
 import { doLayout } from "../../state/layout.js";
 import type { LayoutResult, RuntimeLens } from "../../../types/optics.js";
-import { computeOffAxisFieldGeometry, traceOffAxisBundleFromSamples } from "../aberration/offAxis.js";
+import {
+  computeOffAxisFieldGeometry,
+  offAxisSensorIntercept,
+  traceOffAxisBundleFromSamples,
+} from "../aberration/offAxis.js";
 import { computeBestFocusZFromLayout } from "../aberration/bestFocus.js";
 import {
   buildBokehRadialProfile,
@@ -193,15 +195,8 @@ function computeBokehFieldFootprintFromContext(
   const bundle = traceOffAxisBundleFromSamples(context.request, context.circularPupilSamples, geometry, undefined);
   if (bundle === null) return null;
 
-  const chiefDefocused: SkewImagePlaneIntercept | null = skewImagePlaneIntercept(
-    bundle.chiefRay.trace.x,
-    bundle.chiefRay.trace.y,
-    bundle.chiefRay.trace.ux,
-    bundle.chiefRay.trace.uy,
-    geometry.lastSurfZ,
-    sensorZ,
-    L.imageSurface,
-  );
+  const state = context.request.preparedGeometry;
+  const chiefDefocused = offAxisSensorIntercept(bundle.chiefRay, geometry, state, sensorZ);
   if (chiefDefocused === null) return null;
 
   const acceptedPupilSamples: BokehPupilSample[] = bundle.samples.map((sample) => ({
@@ -218,15 +213,7 @@ function computeBokehFieldFootprintFromContext(
   const points: BokehPoint[] = [];
   for (let i = 0; i < bundle.samples.length; i++) {
     const sample = bundle.samples[i];
-    const intercept = skewImagePlaneIntercept(
-      sample.trace.x,
-      sample.trace.y,
-      sample.trace.ux,
-      sample.trace.uy,
-      geometry.lastSurfZ,
-      sensorZ,
-      L.imageSurface,
-    );
+    const intercept = offAxisSensorIntercept(sample, geometry, state, sensorZ);
     if (intercept === null) continue;
 
     points.push({

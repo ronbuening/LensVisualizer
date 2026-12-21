@@ -54,7 +54,7 @@ import { traceGeometryToStop } from "../../trace/stopTrace.js";
 import type { TraceGeometry, TraceOptions } from "../../trace/types.js";
 import type { Ray3 } from "../../types.js";
 import { projectionLaunchSlopeForField } from "../../field/projection.js";
-import { traceAnnularReferenceRays } from "../../field/annularReference.js";
+import { annularFieldReference } from "../../field/annularFieldReference.js";
 import { annularStopZoneForState } from "../../field/geometry.js";
 
 import type { AnalysisRequest } from "../request.js";
@@ -179,14 +179,14 @@ function prepareAnnularExitPupil(
 ): { baseline: number | null; at: (fieldAngleDeg: number) => number | null } | null {
   if (!annularStopZoneForState(state)) return null;
   const at = (fieldAngleDeg: number): number | null => {
-    const rays = traceAnnularReferenceRays(state, { fieldAngleDeg, geometry });
-    if (!rays || !rays[0].trace || !rays[1].trace) return null;
-    const [upper, lower] = [rays[0].trace, rays[1].trace];
+    const reference = annularFieldReference(state, { fieldAngleDeg, geometry });
+    if (!reference?.whole) return null;
+    const [upper, lower] = reference.rays;
     // eslint-disable-next-line no-restricted-syntax -- slope of the bisector of two traced rays, not a field launch
-    const bisectorSlope = Math.tan((Math.atan(upper.u) + Math.atan(lower.u)) / 2);
-    if (!(Math.abs(upper.u - lower.u) > 1e-12) || !(Math.abs(bisectorSlope) > 1e-9)) return null;
-    const crossing = (lower.y - upper.y) / (upper.u - lower.u);
-    const position = crossing - (upper.y + upper.u * crossing) / bisectorSlope;
+    const bisectorSlope = Math.tan((Math.atan(upper.uy) + Math.atan(lower.uy)) / 2);
+    if (!(Math.abs(upper.uy - lower.uy) > 1e-12) || !(Math.abs(bisectorSlope) > 1e-9)) return null;
+    const crossing = (lower.y - upper.y) / (upper.uy - lower.uy);
+    const position = crossing - (upper.y + upper.uy * crossing) / bisectorSlope;
     return Number.isFinite(position) ? position : null;
   };
   return { baseline: at(geometry.halfFieldDeg * ANNULAR_EXIT_PUPIL_BASELINE_FIELD_FRACTION), at };
