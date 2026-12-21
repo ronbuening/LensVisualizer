@@ -7,6 +7,10 @@
  */
 import type { AnalysisResult } from "../../components/hooks/analysisWorkerClient.js";
 import type { OpticalSummaryMetrics } from "../../optics/analysis.js";
+import {
+  distortionCornerAvailable,
+  distortionCornerUnavailableReason,
+} from "../../components/display/analysis/distortionCorner.js";
 
 /** `percent` is a signed change; `share` is a part of a whole. */
 export type ScorecardFormat = "mm" | "fNumber" | "deg" | "percent" | "share" | "ratio" | "um";
@@ -116,14 +120,16 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
   return [
     buildScorecardRow(
       "edgeDistortion",
-      "Edge distortion",
+      [a, b].some((input) => input.distortion?.fieldReference?.kind === "annulus-pair")
+        ? "Edge distortion (zone mean for obstructed stops)"
+        : "Edge distortion",
       pair("edgeDistortion", ({ distortion }) => {
         if (!distortion) return undefined;
-        const reached = distortion.corner.status === "reached" || distortion.corner.reason === "field-limit";
+        const reached = distortionCornerAvailable(distortion);
         const edge = distortion.samples.at(-1);
         return reached && edge && distortion.samples.length > 1
           ? { value: edge.distortionPercent }
-          : { value: null, reason: "No chief ray reaches the corner." };
+          : { value: null, reason: distortionCornerUnavailableReason(distortion) };
       }),
       "percent",
       2,

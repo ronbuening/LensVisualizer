@@ -39,6 +39,8 @@ function linePath(
 export default function DistortionFieldGrid({ grid, t, width = VB_W, height = VB_H }: DistortionFieldGridProps) {
   const { lines, idealFieldRadius } = grid;
   if (lines.length === 0) return null;
+  const radial = grid.fieldReference !== undefined;
+  const radialLabel = grid.fieldReference === "annulus-pair" ? "zone-mean" : "chief-ray";
   const idealGridLabel =
     grid.referenceKind === "fisheye-equidistant"
       ? "ideal equidistant grid"
@@ -72,10 +74,14 @@ export default function DistortionFieldGrid({ grid, t, width = VB_W, height = VB
 
   return (
     <svg viewBox={`0 0 ${width} ${height}`} width="100%" style={{ maxWidth: width, display: "block" }}>
-      <title>
-        Traced chief-ray field grid. Dashed lines show the {idealGridLabel} clipped to the current image circle; solid
-        lines show the traced chief-ray image positions for the same 2D field samples.
-      </title>
+      {radial ? (
+        <title>{`Radial ${radialLabel} field grid. Solid lines end at the complete-reference limit.`}</title>
+      ) : (
+        <title>
+          Traced chief-ray field grid. Dashed lines show the {idealGridLabel} clipped to the current image circle; solid
+          lines show the traced chief-ray image positions for the same 2D field samples.
+        </title>
+      )}
 
       <rect x={plotX} y={plotY} width={plotSize} height={plotSize} rx={4} fill="none" stroke={t.panelBorder} />
       <circle
@@ -147,12 +153,14 @@ export default function DistortionFieldGrid({ grid, t, width = VB_W, height = VB
       <g transform={`translate(${plotX}, ${plotY + plotSize + 30})`}>
         <line x1={0} y1={0} x2={16} y2={0} stroke={distortedColor} strokeWidth={1.35} />
         <text x={22} y={3} fill={t.muted} fontSize={8} fontFamily="inherit">
-          Solid = traced chief-ray field
+          {radial ? `Solid = radial ${radialLabel} field` : "Solid = traced chief-ray field"}
         </text>
       </g>
 
       <text x={width / 2} y={height - 2} textAnchor="middle" fill={t.muted} fontSize={8.5} fontFamily="inherit">
-        True 2D field trace clipped to the current image circle
+        {radial
+          ? "Rotated radial mapping within the complete-reference limit"
+          : "True 2D field trace clipped to the current image circle"}
       </text>
     </svg>
   );

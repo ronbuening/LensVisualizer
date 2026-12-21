@@ -13,6 +13,10 @@ import type {
 import type { ChartPoint } from "../../components/display/analysis/charts/chartMath.js";
 import { exitPupilCoverageNote } from "../../components/display/analysis/pupilCoverageNote.js";
 import type { ScorecardFormat, ScorecardMetric } from "./scorecard.js";
+import {
+  distortionCornerAvailable,
+  distortionCornerUnavailableReason,
+} from "../../components/display/analysis/distortionCorner.js";
 
 export interface TabOverlayMetric {
   id: string;
@@ -70,13 +74,14 @@ export const DISTORTION_OVERLAY: TabOverlaySpec = {
 export function readDistortionOverlay(curve: AnalysisResult<"computeDistortionCurve">): TabOverlayReading {
   const edge = curve.samples.at(-1);
   if (!edge || curve.samples.length < 2) return { unavailable: "No distortion curve for this lens state." };
-  const reached = curve.corner.status === "reached" || curve.corner.reason === "field-limit";
+  const reached = distortionCornerAvailable(curve);
+  const reason = distortionCornerUnavailableReason(curve);
   return {
     series: {
       distortion: [
         {
           key: "distortion",
-          label: "Distortion",
+          label: curve.fieldReference?.kind === "annulus-pair" ? "Zone-mean distortion" : "Distortion",
           points: curve.samples.map((sample) => ({
             x: sample.normalizedImageHeight * 100,
             y: sample.distortionPercent,
@@ -85,9 +90,9 @@ export function readDistortionOverlay(curve: AnalysisResult<"computeDistortionCu
       ],
     },
     metrics: {
-      edge: reached ? value(edge.distortionPercent) : value(null, "No chief ray reaches the corner."),
-      angle: value(edge.fieldAngleDeg),
-      height: value(Math.abs(edge.imageHeight)),
+      edge: reached ? value(edge.distortionPercent) : value(null, reason),
+      angle: reached || !curve.fieldReference ? value(edge.fieldAngleDeg) : value(null, reason),
+      height: reached || !curve.fieldReference ? value(Math.abs(edge.imageHeight)) : value(null, reason),
     },
   };
 }

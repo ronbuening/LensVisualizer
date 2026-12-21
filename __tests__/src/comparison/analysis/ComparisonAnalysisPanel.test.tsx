@@ -10,7 +10,7 @@ import { createComparisonAnalysisStore } from "../../../../src/comparison/analys
 import type { PaneAnalysisFeed } from "../../../../src/components/layout/lensDiagram/useAnalysisSession.js";
 import { analysisJobs, analysisSectionAvailability } from "../../../../src/optics/analysis.js";
 import * as movementSupport from "../../../../src/optics/analysis/analysisMovementSupport.js";
-import { prepareRuntimeState } from "../../../../src/optics/optics.js";
+import { prepareRuntimeState, stopSemiDiameterForFNumber } from "../../../../src/optics/optics.js";
 import {
   LensDispatchContext,
   LensStateContext,
@@ -18,7 +18,7 @@ import {
   type LensCtxValue,
 } from "../../../../src/utils/state/LensContext.js";
 import { createInitialState } from "../../../../src/utils/state/lensReducer.js";
-import { CATALOG_KEYS } from "../../../../src/utils/catalog/lensCatalog.js";
+import { CATALOG_KEYS, LENS_CATALOG } from "../../../../src/utils/catalog/lensCatalog.js";
 import themes from "../../../../src/utils/theme/themes.js";
 import { MTF_EXPORT_DISCLAIMER } from "../../../../src/components/display/analysis/mtf/mtfExportContext.js";
 import { installMatchMediaMock } from "../../../testUtils.js";
@@ -336,13 +336,14 @@ describe("ComparisonAnalysisPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "More metrics" }));
     expect(spherical).toHaveBeenCalled();
     expect(pupils).toHaveBeenCalled();
-    expect(distortion).not.toHaveBeenCalled();
+    expect(distortion).toHaveBeenCalled();
     const heavy = within(screen.getByRole("table", { name: /^Aberrations and illumination/ }));
     const cell = (name: string) =>
       within(heavy.getByRole("row", { name: new RegExp(`^${name}`) })).getAllByRole("cell")[0];
     expect(cell("Longitudinal spherical aberration").textContent).toBe("-18.0 µm");
     expect(cell("Max entrance-pupil shift").textContent).toBe("0.500 mm");
-    expect(cell("Edge distortion").title).toBe("Not available for folded mirror systems yet.");
+    expect(cell("Edge distortion").textContent).toBe("—");
+    expect(cell("Edge distortion").getAttribute("title")).toBe("No chief ray reaches the corner.");
   });
 
   it("explains missing spherical aberration for each scorecard optical path", () => {
@@ -434,6 +435,60 @@ describe("ComparisonAnalysisPanel", () => {
     }
     expect(within(figure).getByText("Share of axial beam")).toBeTruthy();
     expect(within(figure).getByText("Unvignetted")).toBeTruthy();
+  });
+
+  it("compares a zone-mean mirror curve with a refractive chief-ray curve", () => {
+    const refractive = buildSimplePositiveElementLens("workspace-a");
+    const mirror = build(LENS_CATALOG["nikon-reflex-nikkor-1000mm-f11"]);
+    const { store } = renderPanel(refractive, mirror, {
+      analysisDrawerTab: "distortion",
+      analysisPresentation: "overlay",
+    });
+    act(() => {
+      store.publish("a", feedFor(refractive));
+      store.publish("b", { ...feedFor(mirror), currentPhysStopSD: mirror.stopPhysSD });
+    });
+    expect(screen.getByRole("figure", { name: "Distortion, both lenses" })).toBeTruthy();
+    expect(document.querySelectorAll('[data-testid="comparison-curve"]')).toHaveLength(2);
+    expect(screen.getByText(/Zone-mean distortion includes coma/)).toBeTruthy();
+    const edge = within(screen.getByRole("row", { name: /^Edge distortion/ })).getAllByRole("cell");
+    expect(edge[1].textContent).toBe("+1.35%");
+  });
+
+  it("explains why an annular production lens has no corner distortion", () => {
+    const mirror = build(LENS_CATALOG["nikon-reflex-nikkor-c-500mm-f8"]);
+    const { store } = renderPanel(mirror, mirror, { analysisDrawerTab: "distortion", analysisPresentation: "overlay" });
+    act(() => {
+      const feed = { ...feedFor(mirror), currentPhysStopSD: mirror.stopPhysSD };
+      store.publish("a", feed);
+      store.publish("b", feed);
+    });
+    const edge = within(screen.getByRole("row", { name: /^Edge distortion/ })).getAllByRole("cell");
+    expect(edge[0].textContent).toBe("—");
+    expect(edge[0].getAttribute("title")).toBe("The whole annulus pair does not reach the corner.");
+  });
+
+  it.each([
+    ["reference-maksutov-cassegrain-meniscus", 5.5],
+    ["reference-annular-obscured-mirror", 11],
+    ["reference-cassegrain-back-focus", 8],
+    ["reference-gregorian-secondary", 5.6],
+  ])("explains an empty annular distortion curve for %s at f/%s", (key, fNumber) => {
+    const mirror = build(LENS_CATALOG[key]);
+    const currentPhysStopSD = stopSemiDiameterForFNumber(fNumber, 0, mirror);
+    const { store } = renderPanel(mirror, mirror, { analysisDrawerTab: "summary" });
+    act(() => {
+      const feed = { ...feedFor(mirror), fNumber, currentPhysStopSD, currentEPSD: currentPhysStopSD };
+      store.publish("a", feed);
+      store.publish("b", feed);
+    });
+    fireEvent.click(screen.getByRole("button", { name: "More metrics" }));
+    const row = screen.getByRole("row", { name: /^Edge distortion/ });
+    const [a, b] = within(row).getAllByRole("cell");
+    for (const cell of [a, b]) {
+      expect(cell.textContent).toBe("—");
+      expect(cell.title).toBe("The whole annulus pair does not reach the corner.");
+    }
   });
 
   it("overlays a line-chart tab for both lenses and keeps a guarded lens out of the chart", () => {

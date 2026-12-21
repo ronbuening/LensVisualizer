@@ -104,7 +104,7 @@ function useHeavyInputs({ session, feed }: ComparisonLensColumn, enabled: boolea
   for (const id of HEAVY_IDS) {
     const availability = analysisSectionAvailability(HEAVY_SECTIONS[id], null, feed.L);
     const reason =
-      availability.unsupportedPath && availability.unsupportedPath !== "sequential-annular"
+      id !== "edgeDistortion" && availability.unsupportedPath && availability.unsupportedPath !== "sequential-annular"
         ? "Not available for folded mirror systems yet."
         : request?.pose?.active
           ? MOVEMENT_REASON

@@ -201,6 +201,12 @@ const CACHE_REGISTRY: Readonly<Record<string, CacheRecord>> = {
     key: "owner identity",
     perOwner: "one frozen raw field geometry (half-field and entrance-pupil ratios)",
   },
+  "src/optics/field/imageHeight.ts#COMPLETE_BRANCH_BY_STATE": {
+    kind: "weak-owner",
+    owner: "PreparedGeometry",
+    key: "owner identity, then exact stop radius and field geometry",
+    perOwner: "one complete image-height branch for the most recent aperture and field geometry",
+  },
   "src/optics/geometry/surfaceProfile.ts#COMPILED_ASPHERES": {
     kind: "weak-owner",
     owner: "frozen AsphericCoefficients",

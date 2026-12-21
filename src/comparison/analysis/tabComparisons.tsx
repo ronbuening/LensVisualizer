@@ -32,10 +32,20 @@ import {
 export function DistortionComparison(props: ComparisonTabProps) {
   const a = useOverlayJob(props, "a", "computeDistortionCurve");
   const b = useOverlayJob(props, "b", "computeDistortionCurve");
+  const zoneMean = [a, b].some((curve) => curve?.fieldReference?.kind === "annulus-pair");
+  const spec = zoneMean
+    ? {
+        ...DISTORTION_OVERLAY,
+        charts: DISTORTION_OVERLAY.charts.map((chart) => ({
+          ...chart,
+          caption: `${chart.caption} Zone-mean distortion includes coma from the two annulus rays. Clear stops use the real chief ray.`,
+        })),
+      }
+    : DISTORTION_OVERLAY;
   return (
     <OverlayComparison
       {...props}
-      spec={DISTORTION_OVERLAY}
+      spec={spec}
       readings={[a && readDistortionOverlay(a), b && readDistortionOverlay(b)]}
     />
   );

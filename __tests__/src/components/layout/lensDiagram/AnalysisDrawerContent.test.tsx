@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { afterEach, describe, expect, it, onTestFinished, vi, beforeEach } from "vitest";
+import { afterEach, describe, expect, it, vi, beforeEach } from "vitest";
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { flushSync } from "react-dom";
 import AnalysisDrawerContent from "../../../../../src/components/layout/lensDiagram/AnalysisDrawerContent.js";
@@ -21,7 +21,6 @@ import {
 import { useAnalysisJob, useTabAnalysisRequest } from "../../../../../src/components/hooks/useAnalysisJob.js";
 import { buildSimplePositiveElementLens } from "../../../optics/testLensFixtures.js";
 import { analysisJobs, analysisSectionAvailability } from "../../../../../src/optics/analysis.js";
-import * as movementSupport from "../../../../../src/optics/analysis/analysisMovementSupport.js";
 
 const {
   mockAberrationsPanel,
@@ -213,10 +212,7 @@ describe("AnalysisDrawerContent", () => {
     mockVignettingTab.mockReset();
   });
 
-  it.each([
-    ["distortion", mockDistortionTab],
-    ["fieldMap", mockFieldMapTab],
-  ] as const)("shows the folded-optics guard for %s", (activeTab, tab) => {
+  it.each([["fieldMap", mockFieldMapTab]] as const)("shows the folded-optics guard for %s", (activeTab, tab) => {
     render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab={activeTab} />);
 
     expect(screen.getByText(/Folded mirror optical path detected/)).toBeTruthy();
@@ -267,23 +263,19 @@ describe("AnalysisDrawerContent", () => {
     expect(tab).not.toHaveBeenCalled();
   });
 
-  it("opens the distortion tab only for the path whose refusal was removed", () => {
+  it("opens distortion on both coaxial folded path classes and refuses a side sensor", () => {
     const clear = { ...baseProps.L, isFoldedOptics: true };
     const annular = { ...clear, S: [{ innerSd: 2 }] } as unknown as RuntimeLens;
-    const override = vi
-      .spyOn(movementSupport, "analysisSectionAvailability")
-      .mockImplementation((section, pose, lens) =>
-        movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
-          "folded-clear": ["field-curvature", "chromatic", "coma", "vignetting"],
-        }),
-      );
-    onTestFinished(() => override.mockRestore());
+    const side = { ...clear, imagePlane: { z: 0, y: 20, normal: { z: 0, y: 1 }, label: "IMG" } };
     expect(analysisSectionAvailability("distortion", null, clear).available).toBe(true);
     const { rerender } = render(<AnalysisDrawerContent {...baseProps} L={clear} activeTab="distortion" />);
     expect(screen.getByText("Distortion")).toBeTruthy();
 
     rerender(<AnalysisDrawerContent {...baseProps} L={annular} activeTab="distortion" />);
-    expect(screen.getByText(/not available for folded mirror systems yet/)).toBeTruthy();
+    expect(screen.getByText("Distortion")).toBeTruthy();
+
+    rerender(<AnalysisDrawerContent {...baseProps} L={side} activeTab="distortion" />);
+    expect(screen.getByText(/axial image plane/)).toBeTruthy();
     expect(screen.queryByText("Distortion")).toBeNull();
 
     rerender(<AnalysisDrawerContent {...baseProps} L={clear} activeTab="fieldMap" />);

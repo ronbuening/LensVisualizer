@@ -40,8 +40,8 @@ type PathRefusals = Readonly<Record<AnalysisPathClass, readonly AnalysisSectionI
 
 // Remove a section from its path's list once that analysis has fixture-backed results for the path.
 const UNSUPPORTED_SECTIONS_BY_PATH: PathRefusals = Object.freeze({
-  "folded-clear": Object.freeze(["field-curvature", "distortion"] as const),
-  "folded-annular": Object.freeze(["field-curvature", "distortion"] as const),
+  "folded-clear": Object.freeze(["field-curvature"] as const),
+  "folded-annular": Object.freeze(["field-curvature"] as const),
   "sequential-annular": Object.freeze([]),
 });
 
@@ -188,6 +188,20 @@ export function analysisSectionAvailabilityWithPathRefusals(
           section === "coma"
             ? "Coma analysis requires an axial image plane on a folded optical path."
             : "Chromatic analysis requires an axial image plane on a folded optical path.",
+      };
+    }
+  }
+  if (section === "distortion" && (path === "folded-clear" || path === "folded-annular") && lens) {
+    const runtime = "constructionSurfaces" in lens ? runtimeView(lens) : "S" in lens ? lens : null;
+    const plane = runtime?.imagePlane;
+    if (plane && (Math.abs(plane.normal.y) > 1e-9 || Math.abs(plane.y) > 1e-9)) {
+      return {
+        section,
+        available: false,
+        movementActive,
+        mode: "unavailable",
+        unsupportedPath: path,
+        reason: "Folded distortion requires an axial image plane.",
       };
     }
   }
