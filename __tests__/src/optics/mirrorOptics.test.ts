@@ -19,6 +19,7 @@ import {
 import type { Ray3 as VectorRayInput } from "../../../src/optics/types.js";
 import { computeGroupMovementProfile } from "../../../src/optics/analysis/summary/groupMovement.js";
 import { computeLongitudinalChromaticFocus } from "../../../src/optics/analysis/chromatic/analysis.js";
+import { computeBothPupilAberrationProfiles } from "../../../src/optics/analysis/pupils/pupilAberration.js";
 import { solveAnnularReferenceRays, traceAnnularReferenceRays } from "../../../src/optics/field/annularReference.js";
 import { annularReferenceImageHeight } from "../../../src/optics/field/imageHeight.js";
 import {
@@ -447,6 +448,24 @@ describe("mirror optics support", () => {
       const negative = traceAnnularReferenceRays(state, { fieldAngleDeg: -0.3 })!;
       expect(positive[0].trace!.terminalPoint[1]).toBeCloseTo(-negative[1].trace!.terminalPoint[1], 9);
       expect(annularReferenceImageHeight(state, { fieldAngleDeg: 0 })!.heightMm).toBeCloseTo(0, 9);
+    });
+
+    it("places a concentric mirror's exit pupil at its stop although the chief ray is blocked", () => {
+      const L = obstructedConcentricMirror();
+      const profiles = computeBothPupilAberrationProfiles(
+        analysisRequestAt(L, {
+          focusT: 0,
+          zoomT: 0,
+          fieldGeometry: { ...computeFieldGeometryAtState(0, 0, L), halfFieldDeg: 2 },
+          sampling: { pupilAberrationSampleCount: 5 },
+        }),
+      );
+
+      /* Every chief ray returns through the centre of curvature, where the stop sits 100 mm in front of the image
+       * plane, and each reference pair is symmetric about it: the pupil has no aberration at any field. */
+      expect(profiles.xp.paraxialXpZRelLastSurf).toBeCloseTo(-100, 6);
+      expect(profiles.maxAbsXpShiftMm).toBeLessThan(1e-6);
+      expect(profiles.xp.samples.at(-1)!.xpZRelLastSurf).toBeCloseTo(-100, 6);
     });
 
     it("solves the launch through a stop that sits behind refracting surfaces", () => {
