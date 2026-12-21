@@ -25,6 +25,7 @@ import type { RuntimeLens } from "../../../../src/types/optics.js";
 import type { MtfResult } from "../../../../src/types/mtf.js";
 import { syntheticMtfResult } from "../../components/display/analysis/mtfFixtures.js";
 import { resetMtfDataWarnings } from "../../../../src/utils/state/mtfDataWarnings.js";
+import { CATALOG_CONSTRUCTION_FIXTURES } from "../../optics/constructionFixtures.js";
 import {
   build,
   buildFacingFlatMirrorsLens,
@@ -32,17 +33,22 @@ import {
   finiteFocusLensFile,
 } from "../../optics/testLensFixtures.js";
 
-/* The frame under test is the workspace, not the tabs: each tab body names its tab and lens. */
-vi.mock("../../../../src/components/layout/lensDiagram/analysisTabRenderers.js", () => ({
-  ANALYSIS_TAB_RENDERERS: new Proxy(
-    {},
-    {
-      get:
-        (_target, tab) =>
-        ({ L }: { L: RuntimeLens }) => <div data-testid="tab-body">{`${String(tab)}:${L.source.key}`}</div>,
-    },
-  ),
-}));
+/* Use the real Coma tab for the mixed-path comparison. Other tab bodies only identify their lens. */
+vi.mock("../../../../src/components/layout/lensDiagram/analysisTabRenderers.js", async (importOriginal) => {
+  const { ANALYSIS_TAB_RENDERERS } =
+    await importOriginal<typeof import("../../../../src/components/layout/lensDiagram/analysisTabRenderers.js")>();
+  return {
+    ANALYSIS_TAB_RENDERERS: new Proxy(
+      {},
+      {
+        get: (_target, tab) =>
+          tab === "coma"
+            ? ANALYSIS_TAB_RENDERERS.coma
+            : ({ L }: { L: RuntimeLens }) => <div data-testid="tab-body">{`${String(tab)}:${L.source.key}`}</div>,
+      },
+    ),
+  };
+});
 
 /* The MTF comparison is checked for its layout; its workers stay out of the test. */
 const mtfWorker = vi.hoisted(() => ({ result: null as MtfResult | null }));
@@ -418,12 +424,13 @@ describe("ComparisonAnalysisPanel", () => {
     expect(guarded[1].getAttribute("title")).toBe(reason);
   });
 
-  it("gives coma one field choice for both lenses and no overlay", () => {
-    const LA = buildSimplePositiveElementLens("workspace-a");
-    const { store } = renderPanel(LA, LA, { analysisDrawerTab: "coma", analysisPresentation: "overlay" });
+  it("opens coma with one field choice for folded and refractive lenses", () => {
+    const LA = build(CATALOG_CONSTRUCTION_FIXTURES["nikon-reflex-nikkor-500mm-f8-new"]);
+    const LB = build(CATALOG_CONSTRUCTION_FIXTURES["sonnar-50f15"]);
+    const { store } = renderPanel(LA, LB, { analysisDrawerTab: "coma", analysisPresentation: "overlay" });
     act(() => {
-      store.publish("a", feedFor(LA));
-      store.publish("b", feedFor(LA));
+      store.publish("a", { ...feedFor(LA), currentEPSD: LA.EP.epSD, currentPhysStopSD: LA.stopPhysSD });
+      store.publish("b", { ...feedFor(LB), currentEPSD: LB.EP.epSD, currentPhysStopSD: LB.stopPhysSD });
     });
 
     const settings = screen.getByRole("group", { name: "Settings for both lenses" });
@@ -432,7 +439,9 @@ describe("ComparisonAnalysisPanel", () => {
     expect(within(field).getByRole("button", { name: "Default" }).getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(within(field).getByRole("button", { name: "50%" }));
     expect(within(field).getByRole("button", { name: "50%" }).getAttribute("aria-pressed")).toBe("true");
-    expect(screen.getAllByTestId("tab-body")).toHaveLength(2);
+    expect(screen.getByText("Annulus-Referenced Spot Footprints")).toBeTruthy();
+    expect(screen.getByText("Chief-Ray Spot Footprints")).toBeTruthy();
+    expect(screen.getAllByText("FAN SPAN")).toHaveLength(4);
     expect(
       within(screen.getByRole("group", { name: "Presentation" })).getByRole<HTMLButtonElement>("button", {
         name: "Overlay",

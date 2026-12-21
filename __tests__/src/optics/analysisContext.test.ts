@@ -26,17 +26,18 @@ describe("optical path section availability", () => {
     { name: "clear sequential", isFoldedOptics: false, innerSd: 0, path: undefined },
   ])("classifies a $name stop and preserves its default refusals", ({ isFoldedOptics, innerSd, path }) => {
     const lens = { isFoldedOptics, stopIdx: 0, S: [{ innerSd }] } as unknown as RuntimeLens;
-    for (const section of ["field-curvature", "chromatic", "coma", "distortion", "vignetting"] as const) {
+    for (const section of ["field-curvature", "chromatic", "distortion", "vignetting"] as const) {
       expect(analysisSectionAvailability(section, null, lens).available).toBe(!isFoldedOptics);
     }
-    for (const section of ["summary", "spherical-aberration", "mtf", "bokeh", "pupils", "breathing"] as const) {
+    for (const section of ["summary", "spherical-aberration", "mtf", "bokeh", "pupils", "breathing", "coma"] as const) {
       expect(analysisSectionAvailability(section, null, lens).available).toBe(true);
     }
     const availability = analysisSectionAvailabilityWithPathRefusals("coma", null, lens, {
       "sequential-annular": ["coma"],
     });
-    expect(availability.unsupportedPath).toBe(path);
-    expect(availability.available).toBe(path === undefined);
+    const refusedPath = path === "sequential-annular" ? path : undefined;
+    expect(availability.unsupportedPath).toBe(refusedPath);
+    expect(availability.available).toBe(refusedPath === undefined);
   });
 });
 

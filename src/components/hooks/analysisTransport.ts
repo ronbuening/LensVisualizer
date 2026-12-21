@@ -143,37 +143,58 @@ const verticalDisplacement = { vMm: true } as const;
 const apparentPupil = { displacementFromPosedIntrinsic: verticalDisplacement } as const;
 const residual = { opticalResidual: verticalDisplacement } as const;
 
+const comaReply = {
+  meridionalComa: { ...comaFan, samples: { ...comaRay, imageHeight: true, relativeImageHeight: true } },
+  sagittalComa: { ...comaFan, samples: { ...comaRay, imageX: true, relativeImageX: true } },
+  pointCloudPreview: {
+    sharedSpotHalfRangeMm: true,
+    usableFieldCount: true,
+    fields: {
+      fieldFraction: true,
+      label: true,
+      fieldAngleDeg: true,
+      usable: true,
+      minRelativeTangentialImageHeight: true,
+      maxRelativeTangentialImageHeight: true,
+      minRelativeSagittalImageHeight: true,
+      maxRelativeSagittalImageHeight: true,
+      centroidTangentialImageHeight: true,
+      centroidSagittalImageHeight: true,
+      rmsRadiusMm: true,
+      rmsRadiusUm: true,
+      tangentialSpanUm: true,
+      sagittalSpanUm: true,
+      tailDirection: true,
+      tailSkewRatio: true,
+      sagittalToTangentialRatio: true,
+      points: { index: true, tangentialImageHeight: true, sagittalImageHeight: true, weight: true },
+    },
+  },
+} as const;
+
+const foldedComaAccounting = {
+  reference: true,
+  obstructedSampleCount: true,
+  straySampleCount: true,
+  clippedSampleCount: true,
+  blockedSampleCount: true,
+  unaimedSampleCount: true,
+} as const;
+const foldedComaFan = { ...foldedComaAccounting, outerPairPupilFraction: true, evenOuterDeltaMm: true } as const;
+const foldedComaSpot = { ...foldedComaAccounting, sampleCount: true } as const;
+const foldedComaReply = {
+  meridionalComa: { ...comaReply.meridionalComa, ...foldedComaFan },
+  sagittalComa: { ...comaReply.sagittalComa, ...foldedComaFan },
+  pointCloudPreview: {
+    ...comaReply.pointCloudPreview,
+    fields: { ...comaReply.pointCloudPreview.fields, ...foldedComaSpot },
+  },
+} as const satisfies Fields<FullResults["computeComaAnalysis"]>;
+
 // Explicit selections keep new engine diagnostics from silently growing worker replies.
 const replyFields = {
   computeBokehPreviewPair: { infinity: bokehGrid, nearFocus: bokehGrid },
-  computeComaAnalysis: {
-    meridionalComa: { ...comaFan, samples: { ...comaRay, imageHeight: true, relativeImageHeight: true } },
-    sagittalComa: { ...comaFan, samples: { ...comaRay, imageX: true, relativeImageX: true } },
-    pointCloudPreview: {
-      sharedSpotHalfRangeMm: true,
-      usableFieldCount: true,
-      fields: {
-        fieldFraction: true,
-        label: true,
-        fieldAngleDeg: true,
-        usable: true,
-        minRelativeTangentialImageHeight: true,
-        maxRelativeTangentialImageHeight: true,
-        minRelativeSagittalImageHeight: true,
-        maxRelativeSagittalImageHeight: true,
-        centroidTangentialImageHeight: true,
-        centroidSagittalImageHeight: true,
-        rmsRadiusMm: true,
-        rmsRadiusUm: true,
-        tangentialSpanUm: true,
-        sagittalSpanUm: true,
-        tailDirection: true,
-        tailSkewRatio: true,
-        sagittalToTangentialRatio: true,
-        points: { index: true, tangentialImageHeight: true, sagittalImageHeight: true, weight: true },
-      },
-    },
-  },
+  computeComaAnalysis: comaReply,
   computePerspectiveFocusAnalysis: {
     usableSampleCount: true,
     samples: {
@@ -284,8 +305,26 @@ const replyFields = {
 } as const satisfies { [M in AnalysisMethod]?: Fields<FullResults[M]> };
 
 type ReplyFields = typeof replyFields;
+type ComaFull = FullResults["computeComaAnalysis"];
+type ComaSpot = NonNullable<ComaFull["pointCloudPreview"]>;
+type ComaFanReply<Fan, S> =
+  | (Selected<NonNullable<Fan>, S> & Partial<Selected<NonNullable<Fan>, typeof foldedComaFan>>)
+  | null;
+type ComaSpotReply = Selected<ComaSpot["fields"][number], typeof comaReply.pointCloudPreview.fields> &
+  Partial<Selected<ComaSpot["fields"][number], typeof foldedComaSpot>>;
+type ComaReply = {
+  meridionalComa: ComaFanReply<ComaFull["meridionalComa"], typeof comaReply.meridionalComa>;
+  sagittalComa: ComaFanReply<ComaFull["sagittalComa"], typeof comaReply.sagittalComa>;
+  pointCloudPreview:
+    | (Pick<ComaSpot, "sharedSpotHalfRangeMm" | "usableFieldCount"> & { fields: ComaSpotReply[] })
+    | null;
+};
 type WorkerResults = {
-  [K in AnalysisMethod]: K extends keyof ReplyFields ? Selected<FullResults[K], ReplyFields[K]> : FullResults[K];
+  [K in AnalysisMethod]: K extends "computeComaAnalysis"
+    ? ComaReply
+    : K extends keyof ReplyFields
+      ? Selected<FullResults[K], ReplyFields[K]>
+      : FullResults[K];
 } & { computeDiagramLocaSpread: ReturnType<typeof computeDiagramLocaSpread> };
 export type AnalysisWorkerMethod = keyof WorkerResults;
 export type AnalysisResult<M extends AnalysisWorkerMethod> = WorkerResults[M];
@@ -332,7 +371,9 @@ function selectFields(value: unknown, selection: FieldSelection): unknown {
  */
 export function projectAnalysisResult<M extends AnalysisMethod>(method: M, result: FullResults[M]): AnalysisResult<M> {
   const selections: Partial<Record<AnalysisMethod, FieldSelection>> = replyFields;
-  return selectFields(result, selections[method] ?? true) as AnalysisResult<M>;
+  const selection =
+    method === "computeComaAnalysis" && (result as ComaFull).folded ? foldedComaReply : (selections[method] ?? true);
+  return selectFields(result, selection) as AnalysisResult<M>;
 }
 
 /**

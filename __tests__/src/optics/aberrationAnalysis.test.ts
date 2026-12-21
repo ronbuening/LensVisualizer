@@ -1,4 +1,4 @@
-import { constructionFixtureData } from "./constructionFixtures.js";
+import { CATALOG_CONSTRUCTION_FIXTURES, constructionFixtureData } from "./constructionFixtures.js";
 import { buildCurvedImageLens } from "./testLensFixtures.js";
 import { analysisRequestForLens } from "./testLensFixtures.js";
 import { analysisRequestAt } from "./testLensFixtures.js";
@@ -32,10 +32,14 @@ import {
 import {
   bestFocusPlaneForDirection,
   computeOffAxisFieldGeometryScalar,
+  computeOffAxisFieldGeometry,
   traceOffAxisChiefRay,
   traceCircularOffAxisBundle,
   traceOrthogonalOffAxisBundle,
 } from "../../../src/optics/analysis/aberration/offAxis.js";
+import { analysisSectionAvailability } from "../../../src/optics/analysis/analysisMovementSupport.js";
+import { annularFieldReference } from "../../../src/optics/field/annularFieldReference.js";
+import { annularReferenceImageHeight } from "../../../src/optics/field/imageHeight.js";
 import { computeAnalysisFieldGeometryAtState, entrancePupilAtState } from "../../../src/optics/state/fieldAdapters.js";
 import {
   doLayoutForRuntimeLens as doLayout,
@@ -833,6 +837,220 @@ describe("aperture-closed and degenerate-lens guards", () => {
     ["computeSAProfile", () => computeSAProfile(emptyRequest), []],
   ])("%s returns null/empty for a degenerate lens with no surfaces", (_name, run, expectedEmpty) => {
     expect(run()).toEqual(expectedEmpty);
+  });
+});
+
+describe("folded coma", () => {
+  const mirrorData = CATALOG_CONSTRUCTION_FIXTURES["reference-spherical-primary-mirror"];
+  // Spot obstruction and off-path counts independently measured at 0/25/50/75/100%.
+  // A null entry means the annulus reference is incomplete.
+  const reflexFields = [
+    [
+      "nikon-reflex-nikkor-1000mm-f11",
+      [
+        [25, 0],
+        [25, 0],
+        [25, 0],
+        [25, 0],
+        [25, 0],
+      ],
+    ],
+    ["nikon-reflex-nikkor-c-500mm-f8", [[49, 0], [49, 0], [49, 0], [49, 5], null]],
+    [
+      "nikon-reflex-nikkor-500mm-f8-new",
+      [
+        [25, 24],
+        [31, 18],
+        [33, 12],
+        [35, 6],
+        [35, 4],
+      ],
+    ],
+    ["minolta-af-reflex-500mm-f8", [[9, 16], [9, 11], [14, 4], null, null]],
+    ["minolta-250mm-f56-rf", [[25, 0], [25, 10], [25, 16], null, null]],
+    ["carl-zeiss-mirotar-500f45", [[24, 1], [25, 0], [25, 0], [25, 0], null]],
+    [
+      "vivitar-s1-450-f45",
+      [
+        [49, 0],
+        [49, 0],
+        [49, 0],
+        [49, 0],
+        [49, 6],
+      ],
+    ],
+  ] as const;
+
+  function obstructedConcentricMirror() {
+    const [stop, ...mirror] = mirrorData.surfaces;
+    return build({
+      ...mirrorData,
+      projection: undefined,
+      surfaces: [
+        { ...stop, d: 1 },
+        { ...stop, label: "OBS", d: 199, sd: 6, interaction: { type: "block" } },
+        ...mirror,
+      ],
+      opticalPath: {
+        surfaceOrder: ["STO", "OBS", "M1"],
+        imagePlane: { z: 100, label: "IMG" },
+        maxInteractions: 4,
+      },
+    });
+  }
+
+  // Positive object field launches toward negative y. The reflected ray travels back toward decreasing z.
+  function concentricLanding(h: number, fieldDeg: number) {
+    const theta = (fieldDeg * Math.PI) / 180;
+    const delta = Math.asin((h * Math.cos(theta)) / 200);
+    const phi = delta - theta;
+    return 200 * Math.sin(phi) + (100 - 200 * Math.cos(phi)) * Math.tan(2 * delta - theta);
+  }
+
+  it("lands each usable meridional ray on the folded image and mirrors it under field reversal", () => {
+    const lens = obstructedConcentricMirror();
+    const fieldGeometry = { ...computeAnalysisFieldGeometryAtState(0, 0, lens), halfFieldDeg: 2 };
+    const request = analysisRequestAt(lens, { fieldGeometry, sampling: { comaDetailFieldFraction: 1 } });
+    const fan = computeMeridionalComa(request)!;
+    const state = request.preparedGeometry;
+    const geometry = computeOffAxisFieldGeometry(state, 1, fieldGeometry)! as OffAxisFieldGeometry;
+    // The public coma field control is a nonnegative radius. Reflect the same aimed fan's scalar field launch.
+    const reverse = traceOrthogonalOffAxisBundle(request, "tangential", fan.sampleCount, {
+      ...geometry,
+      fieldAngleDeg: -geometry.fieldAngleDeg,
+      uField: -geometry.uField,
+      yChief: -geometry.yChief,
+    })!;
+    expect(fan.validSampleCount).toBe(35);
+    expect(reverse.validSampleCount).toBe(fan.validSampleCount);
+    expect(Math.abs(fan.centerIntercept + reverse.chiefRay.imagePoint.y)).toBeLessThanOrEqual(1e-9);
+    for (const sample of fan.samples) {
+      if (sample.imageHeight === null) continue;
+      const h = sample.pupilFraction * lens.stopPhysSD;
+      const reflected = reverse.samples.find((ray) => ray.sourceSampleIndex === fan.sampleCount - 1 - sample.index)!;
+      expect(Math.abs(sample.imageHeight - concentricLanding(h, 2))).toBeLessThanOrEqual(1e-6);
+      expect(Math.abs(sample.imageHeight + reflected.imagePoint.y)).toBeLessThanOrEqual(1e-9);
+    }
+    expect(analysisSectionAvailability("coma", null, lens).available).toBe(true);
+  });
+
+  it("reports the even tangential component against the annulus pair mean", () => {
+    const lens = obstructedConcentricMirror();
+    const fieldGeometry = { ...computeAnalysisFieldGeometryAtState(0, 0, lens), halfFieldDeg: 2 };
+    const request = analysisRequestAt(lens, { fieldGeometry, sampling: { comaDetailFieldFraction: 1 } });
+    const fan = computeMeridionalComa(request)!;
+    const rho = 62 / 3;
+    const center = (concentricLanding(rho, 2) + concentricLanding(-rho, 2)) / 2;
+    const h = 22.8;
+    const lower = concentricLanding(-h, 2);
+    const upper = concentricLanding(h, 2);
+    const expected = (lower + upper) / 2 - center;
+    expect(fan.outerPairPupilFraction! * lens.stopPhysSD).toBeCloseTo(h, 12);
+    expect(Math.abs(fan.signedOuterDeltaMm! - (upper - lower))).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(fan.centerIntercept - center)).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(expected)).toBeGreaterThan(1e-6);
+    expect(fan.reference).toBe("annulus-pair");
+    expect(Math.abs(fan.evenOuterDeltaMm! - expected)).toBeLessThanOrEqual(1e-6);
+  });
+
+  it("reaches the Seidel tangential coma limit for a clear spherical mirror with a shifted stop", () => {
+    const radius = 200;
+    const stopDistance = 150;
+    const h = 2;
+    const fieldDeg = 0.2;
+    const [stop, mirror, backing] = mirrorData.surfaces;
+    const lens = build({
+      ...mirrorData,
+      surfaces: [{ ...stop, d: stopDistance, sd: h }, mirror, backing],
+      opticalPath: { ...mirrorData.opticalPath!, imagePlane: { z: stopDistance - radius / 2, label: "IMG" } },
+    });
+    const fieldGeometry = { ...computeAnalysisFieldGeometryAtState(0, 0, lens), halfFieldDeg: fieldDeg };
+    const fan = computeMeridionalComa(
+      analysisRequestAt(lens, {
+        currentPhysStopSD: h,
+        currentEPSD: h,
+        fieldGeometry,
+        sampling: { comaDetailFieldFraction: 1 },
+      }),
+    )!;
+    // Shaw, Reflector Telescopes, slide 39 (Smith ch. 10): tangential coma is 3 times CC*.
+    // https://www.montana.edu/jshaw/documents/17a%20EELE582_S15_TelescopeDesign.pdf#page=39
+    const expected = (-3 * h ** 2 * (radius - stopDistance) * ((fieldDeg * Math.PI) / 180)) / (2 * radius ** 2);
+    const traced = (fan.lowerRelativeIntercept + fan.upperRelativeIntercept) / 2;
+    expect(Math.abs(traced / expected - 1)).toBeLessThanOrEqual(0.02);
+    expect(fan.samples.find((sample) => sample.pupilFraction === 0)!.imageHeight).toBe(fan.centerIntercept);
+    expect(analysisSectionAvailability("coma", null, lens).available).toBe(true);
+  });
+
+  it("keeps side-focus folded coma outside the axial analysis", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["reference-newtonian-side-focus"]);
+    expect(analysisSectionAvailability("coma", null, lens)).toMatchObject({
+      available: false,
+      reason: "Coma analysis requires an axial image plane on a folded optical path.",
+    });
+  });
+
+  it("uses equal radii for both outer components when the Mirotar fan clips asymmetrically", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["carl-zeiss-mirotar-500f45"]);
+    const request = analysisRequestAt(lens, { sampling: { comaDetailFieldFraction: 0.5 } });
+    const fan = computeMeridionalComa(request)!;
+    const surviving = fan.samples.filter((sample) => sample.imageHeight !== null && !sample.clipped);
+    expect(surviving[0].pupilFraction).toBeCloseTo(-0.84, 12);
+    expect(surviving.at(-1)?.pupilFraction).toBe(1);
+    expect(fan.outerPairPupilFraction).toBeCloseTo(0.84, 12);
+    expect(fan.signedOuterDeltaMm).toBeCloseTo(0.10257, 6);
+    const lower = surviving[0].imageHeight!;
+    const upper = surviving.find((sample) => Math.abs(sample.pupilFraction - 0.84) < 1e-12)!.imageHeight!;
+    expect(fan.evenOuterDeltaMm).toBeCloseTo((lower + upper) / 2 - fan.centerIntercept, 12);
+  });
+
+  it.each(reflexFields)("pins the production annulus reference and spot accounting on %s", (key, counts) => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES[key]);
+    const fieldGeometry = computeAnalysisFieldGeometryAtState(0, 0, lens);
+    const fields = [0, 0.25, 0.5, 0.75, 1];
+    const request = analysisRequestAt(lens, { fieldGeometry, sampling: { comaFieldFractions: fields } });
+    const preview = computeComaPointCloudPreview(request)!;
+    fields.forEach((fieldFraction, index) => {
+      const fieldAngleDeg = fieldFraction * fieldGeometry.halfFieldDeg;
+      const reference = annularFieldReference(request.preparedGeometry, { fieldAngleDeg });
+      const detailRequest = analysisRequestAt(lens, {
+        fieldGeometry,
+        sampling: { comaDetailFieldFraction: fieldFraction },
+      });
+      const meridional = computeMeridionalComa(detailRequest);
+      const sagittal = computeSagittalComa(detailRequest);
+      const spot = preview.fields[index];
+      const expected = counts[index];
+      expect(reference?.whole).toBe(expected !== null);
+      expect(spot.usable).toBe(expected !== null);
+      if (expected === null) {
+        expect(meridional).toBeNull();
+        expect(sagittal).toBeNull();
+        return;
+      }
+      expect(spot.obstructedSampleCount).toBe(expected[0]);
+      expect(spot.straySampleCount).toBe(expected[1]);
+      const height = annularReferenceImageHeight(request.preparedGeometry, { fieldAngleDeg })!.heightMm;
+      expect(spot.chiefIntercept).toBe(height);
+      if (fieldFraction === 0) {
+        expect(meridional).toBeNull();
+        expect(sagittal).toBeNull();
+      } else {
+        expect(meridional?.centerIntercept).toBe(height);
+        expect(sagittal!.centerIntercept).toBe(reference!.imagePoint!.x);
+      }
+      for (const bundle of [meridional, sagittal, spot]) {
+        if (!bundle) continue;
+        expect(
+          bundle.validSampleCount +
+            bundle.clippedSampleCount +
+            bundle.unaimedSampleCount +
+            bundle.blockedSampleCount +
+            bundle.obstructedSampleCount! +
+            bundle.straySampleCount!,
+        ).toBe(bundle.sampleCount);
+      }
+    });
   });
 });
 

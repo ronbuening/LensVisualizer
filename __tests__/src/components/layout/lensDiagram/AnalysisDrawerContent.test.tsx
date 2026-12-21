@@ -215,7 +215,6 @@ describe("AnalysisDrawerContent", () => {
 
   it.each([
     ["chromatic", mockChromaticTab],
-    ["coma", mockComaTab],
     ["distortion", mockDistortionTab],
     ["vignetting", mockVignettingTab],
     ["fieldMap", mockFieldMapTab],
@@ -225,6 +224,13 @@ describe("AnalysisDrawerContent", () => {
     expect(screen.getByText(/Folded mirror optical path detected/)).toBeTruthy();
     expect(screen.getByText(/not available for folded mirror systems yet/)).toBeTruthy();
     expect(tab).not.toHaveBeenCalled();
+  });
+
+  it("opens Coma on folded optics", () => {
+    render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="coma" />);
+
+    expect(screen.getByText("Coma")).toBeTruthy();
+    expect(mockComaTab).toHaveBeenCalled();
   });
 
   it.each([

@@ -20,9 +20,12 @@ import {
 import { prepareRuntimeState, stateWithZ } from "../../../../src/optics/optics.js";
 import { createPerspectiveTraceContext } from "../../../../src/optics/perspective.js";
 import * as fieldGeometry from "../../../../src/optics/fieldGeometry.js";
-import { buildFacingFlatMirrorsLens, buildSimplePositiveElementLens } from "../../optics/testLensFixtures.js";
+import { build, buildFacingFlatMirrorsLens, buildSimplePositiveElementLens } from "../../optics/testLensFixtures.js";
 import * as movementSupport from "../../../../src/optics/analysis/analysisMovementSupport.js";
 import { createTemplate, validateDraft } from "../../../../src/lensBuilder/draft.js";
+
+import { CATALOG_CONSTRUCTION_FIXTURES } from "../../optics/constructionFixtures.js";
+import type { AnalysisResult } from "../../../../src/components/hooks/analysisTransport.js";
 
 function job(id: number, method: AnalysisMethod, focusT: number): AnalysisComputeMessage<AnalysisMethod> {
   return {
@@ -81,23 +84,85 @@ describe("AnalysisWorkerClient", () => {
 describe("analysis worker scheduler", () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it("uses the same optical-path refusal as the drawer and runs an enabled job", () => {
-    const lens = buildFacingFlatMirrorsLens();
-    const compute = vi.spyOn(analysisJobs, "computeComaAnalysis");
-    const run = createAnalysisJobHandler(lens);
-    const coma = job(1, "computeComaAnalysis", 0);
-    const availability = analysisSectionAvailability("coma", null, lens);
-    expect(availability.unsupportedPath).toBe("folded-annular");
-    expect(() => run(coma)).toThrow(availability.reason!);
-    expect(compute).not.toHaveBeenCalled();
+  it.each(["nikon-reflex-nikkor-500mm-f8-new", "sonnar-50f15"])(
+    "projects the correct coma reply shape for %s",
+    (key) => {
+      const lens = build(CATALOG_CONSTRUCTION_FIXTURES[key]);
+      const compute = vi.spyOn(analysisJobs, "computeComaAnalysis");
+      const run = createAnalysisJobHandler(buildCanonicalLens(structuredClone(canonicalLensFromRuntime(lens))));
+      const method = "computeComaAnalysis";
+      const reply = run({
+        method,
+        state: {
+          ...job(1, method, 0).state,
+          currentEPSD: lens.EP.epSD,
+          currentPhysStopSD: lens.stopPhysSD,
+          dynamicEFL: lens.EFL,
+        },
+      }) as AnalysisResult<typeof method>;
+      expect(compute).toHaveBeenCalledOnce();
+      const source = compute.mock.results[0].value;
+      const fields = [
+        ["meridionalComa", reply.meridionalComa, source.meridionalComa],
+        ["sagittalComa", reply.sagittalComa, source.sagittalComa],
+        ["center spot", reply.pointCloudPreview?.fields[0], source.pointCloudPreview?.fields[0]],
+      ] as const;
+      const counts = [
+        "obstructedSampleCount",
+        "straySampleCount",
+        "clippedSampleCount",
+        "blockedSampleCount",
+        "unaimedSampleCount",
+      ] as const;
+      for (const [name, actual, full] of fields) {
+        expect(actual, name).toBeTruthy();
+        if (lens.isFoldedOptics) {
+          expect(actual?.reference, name).toBe("annulus-pair");
+          for (const count of counts) expect(actual?.[count], name).toBe(full?.[count]);
+        } else {
+          for (const extra of [
+            "reference",
+            ...counts,
+            "evenOuterDeltaMm",
+            "outerPairPupilFraction",
+            "chiefIntercept",
+          ]) {
+            expect(Object.hasOwn(actual!, extra), name + "." + extra).toBe(false);
+          }
+        }
+      }
+      if (lens.isFoldedOptics) {
+        expect(reply.pointCloudPreview?.fields[0]).toMatchObject({
+          sampleCount: 121,
+          obstructedSampleCount: 25,
+          straySampleCount: 24,
+          clippedSampleCount: 0,
+        });
+        expect(reply.meridionalComa?.obstructedSampleCount).toBe(29);
+        expect(reply.meridionalComa?.straySampleCount).toBe(2);
+        for (const fan of ["meridionalComa", "sagittalComa"] as const) {
+          expect(reply[fan]?.evenOuterDeltaMm).toBe(source[fan].evenOuterDeltaMm);
+          expect(reply[fan]?.outerPairPupilFraction).toBe(source[fan].outerPairPupilFraction);
+          expect(reply[fan]?.outerPairPupilFraction).toBeGreaterThan(0);
+        }
+      } else {
+        expect(reply.pointCloudPreview?.fields[0]).not.toHaveProperty("sampleCount");
+      }
+    },
+  );
 
-    vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) =>
-      movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
-        "folded-annular": ["field-curvature", "chromatic", "distortion", "vignetting"],
+  it("refuses axial coma in the worker for a side-focus mirror", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["reference-newtonian-side-focus"]);
+    const run = createAnalysisJobHandler(buildCanonicalLens(structuredClone(canonicalLensFromRuntime(lens))));
+    const compute = vi.spyOn(analysisJobs, "computeComaAnalysis");
+    expect(() => run(job(1, "computeComaAnalysis", 0))).toThrow(
+      expect.objectContaining({
+        name: "AnalysisSectionUnavailableError",
+        section: "coma",
+        message: "Coma analysis requires an axial image plane on a folded optical path.",
       }),
     );
-    run(coma);
-    expect(compute).toHaveBeenCalledOnce();
+    expect(compute).not.toHaveBeenCalled();
   });
 
   it.each([

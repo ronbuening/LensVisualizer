@@ -61,6 +61,20 @@ export interface SphericalAberrationResult {
   blockedZoneCount: number;
 }
 
+/** Additional ray accounting for folded traces or an annulus-pair reference. */
+export interface ComaRayAccounting {
+  reference?: "annulus-pair";
+  obstructedSampleCount?: number;
+  straySampleCount?: number;
+}
+
+interface ComaFanOuterPair {
+  /** Positive stop-radius fraction of the matched pair. Null when no equal-radius pair survives. */
+  outerPairPupilFraction?: number | null;
+  /** Mean intercept of the outermost surviving equal-radius pair minus the annulus reference, in mm. */
+  evenOuterDeltaMm?: number | null;
+}
+
 /** One dense pupil sample for the meridional coma view. */
 export interface MeridionalComaSample {
   index: number;
@@ -69,14 +83,14 @@ export interface MeridionalComaSample {
   launchHeight: number;
   imageHeight: number | null;
   relativeImageHeight: number | null;
-  /** Vignetted: an aperture blocked the aimed ray. */
+  /** Rejected after aiming, including obstruction and stray paths in folded fans. */
   clipped: boolean;
   /** Why no ray could be aimed at this sample's stop position, or null. */
   unaimedReason: AimedPupilUnaimedReason | null;
 }
 
 /** Dense meridional coma analysis result for the current lens state. */
-export interface MeridionalComaResult {
+export interface MeridionalComaResult extends ComaRayAccounting, ComaFanOuterPair {
   fieldFraction: number;
   fieldAngleDeg: number;
   sampleCount: number;
@@ -93,8 +107,10 @@ export interface MeridionalComaResult {
   maxRelativeIntercept: number;
   spanMm: number;
   spanUm: number;
-  signedOuterDeltaMm: number;
-  signedOuterDeltaUm: number;
+  /** Positive minus negative intercept, using the surviving endpoints or the matched annular pair. */
+  signedOuterDeltaMm: number | null;
+  signedOuterDeltaUm: number | null;
+  /** Negative endpoint intercept, in mm. */
   lowerIntercept: number;
   upperIntercept: number;
   lowerRelativeIntercept: number;
@@ -110,14 +126,14 @@ export interface SagittalComaSample {
   launchX: number;
   imageX: number | null;
   relativeImageX: number | null;
-  /** Vignetted: an aperture blocked the aimed ray. */
+  /** Rejected after aiming, including obstruction and stray paths in folded fans. */
   clipped: boolean;
   /** Why no ray could be aimed at this sample's stop position, or null. */
   unaimedReason: AimedPupilUnaimedReason | null;
 }
 
 /** Dense sagittal coma analysis result for the current lens state. */
-export interface SagittalComaResult {
+export interface SagittalComaResult extends ComaRayAccounting, ComaFanOuterPair {
   fieldFraction: number;
   fieldAngleDeg: number;
   sampleCount: number;
@@ -134,8 +150,10 @@ export interface SagittalComaResult {
   maxRelativeIntercept: number;
   spanMm: number;
   spanUm: number;
-  signedOuterDeltaMm: number;
-  signedOuterDeltaUm: number;
+  /** Positive minus negative intercept, using the surviving endpoints or the matched annular pair. */
+  signedOuterDeltaMm: number | null;
+  signedOuterDeltaUm: number | null;
+  /** Negative endpoint intercept, in mm. */
   lowerIntercept: number;
   upperIntercept: number;
   lowerRelativeIntercept: number;
@@ -144,7 +162,7 @@ export interface SagittalComaResult {
 }
 
 /** One field sample for the representative coma preview grid. */
-export interface ComaPreviewFieldResult {
+export interface ComaPreviewFieldResult extends ComaRayAccounting {
   fieldFraction: number;
   label: string;
   fieldAngleDeg: number;
@@ -183,7 +201,7 @@ export interface ComaPointCloudPoint {
 export type ComaTailDirection = "toward-edge" | "toward-center" | "balanced";
 
 /** One field tile in the real 2D coma point-cloud preview grid. */
-export interface ComaPointCloudPreviewFieldResult {
+export interface ComaPointCloudPreviewFieldResult extends ComaRayAccounting {
   fieldFraction: number;
   label: string;
   fieldAngleDeg: number;
@@ -228,6 +246,8 @@ export interface ComaPointCloudPreviewResult {
 
 /** Shared coma analysis bundle for the current lens state. */
 export interface ComaAnalysisResult {
+  /** Selects the folded worker projection even when the detail field has no result. */
+  folded?: true;
   meridionalComa: MeridionalComaResult | null;
   sagittalComa: SagittalComaResult | null;
   pointCloudPreview: ComaPointCloudPreviewResult | null;

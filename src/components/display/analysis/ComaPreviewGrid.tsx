@@ -1,12 +1,13 @@
 /**
- * ComaPreviewGrid — Representative chief-ray-centered coma/spot footprint
+ * ComaPreviewGrid — Representative field-reference-centered coma/spot footprint
  * previsualization shown as a 2×2 SVG grid across the field.
  *
- * Each tile is centered on the chief-ray intercept for that field position so
+ * Each tile is centered on the chief ray or the annulus pair mean for its field so
  * users can compare the asymmetric footprint growth without conflating it with
  * the absolute image height shift across the frame.
  */
 
+import { comaFanPolylines } from "./MeridionalComaPlot.js";
 import type { ReactNode } from "react";
 import type { ComaPreviewFieldResult, ComaPreviewResult } from "../../../optics/analysis.js";
 import type { ComaPointCloudPreviewFieldResult, ComaPointCloudPreviewResult } from "../../hooks/analysisTransport.js";
@@ -15,6 +16,7 @@ import type { Theme } from "../../../types/theme.js";
 interface ComaPreviewGridProps {
   result: ComaPreviewResult | ComaPointCloudPreviewResult;
   t: Theme;
+  annular?: boolean;
   mode?: "meridional" | "pointCloud";
   pointCloudStyle?: "traced" | "idealized";
 }
@@ -105,6 +107,7 @@ function TileShell({
   label,
   angleLabel,
   footerLines,
+  centerFooterOnTile = false,
   t,
   children,
 }: {
@@ -112,11 +115,17 @@ function TileShell({
   label: string;
   angleLabel: string;
   footerLines: string[];
+  centerFooterOnTile?: boolean;
   t: Theme;
   children: ReactNode;
 }) {
   const { tileX, tileY, plotX, plotY, zeroX } = geometry;
   const footerStartY = tileY + TILE_H - 4 - FOOTER_TEXT_LINE_H * Math.max(0, footerLines.length - 1);
+
+  // Leave room for counts with an unaimed suffix at the inherited monospace advance.
+  const footerFontSize = centerFooterOnTile
+    ? Math.min(7.5, (TILE_W - 8) / (0.65 * Math.max(...footerLines.map((line) => line.length))))
+    : 7.5;
 
   return (
     <g data-coma-tile={label}>
@@ -141,9 +150,53 @@ function TileShell({
 
       {children}
 
-      <MultiLineText x={zeroX} y={footerStartY} lines={footerLines} fill={t.muted} fontSize={7.5} textAnchor="middle" />
+      <MultiLineText
+        x={centerFooterOnTile ? tileX + TILE_W / 2 : zeroX}
+        y={footerStartY}
+        lines={footerLines}
+        fill={t.muted}
+        fontSize={footerFontSize}
+        textAnchor="middle"
+      />
     </g>
   );
+}
+
+/**
+ * Format bundle rejections using reader-facing labels for the design-path classes.
+ * @param counts - total launched sample slots and aggregate rejection counts for one bundle
+ * @returns two lines of counts, or null when the bundle lacks folded ray accounting
+ */
+export function comaExclusionLabels({
+  sampleCount,
+  clippedSampleCount,
+  blockedSampleCount,
+  obstructedSampleCount,
+  straySampleCount,
+  unaimedSampleCount,
+}: Pick<
+  ComaPointCloudPreviewFieldResult,
+  | "sampleCount"
+  | "clippedSampleCount"
+  | "blockedSampleCount"
+  | "obstructedSampleCount"
+  | "straySampleCount"
+  | "unaimedSampleCount"
+>): [string, string] | null {
+  if (
+    sampleCount === undefined ||
+    obstructedSampleCount === undefined ||
+    straySampleCount === undefined ||
+    clippedSampleCount === undefined ||
+    blockedSampleCount === undefined ||
+    unaimedSampleCount === undefined
+  )
+    return null;
+  const unaimed = unaimedSampleCount > 0 ? ` · ${unaimedSampleCount} unaimed` : "";
+  return [
+    `${obstructedSampleCount} obstructed / ${sampleCount}`,
+    `${straySampleCount} off-path · ${clippedSampleCount + blockedSampleCount} clipped${unaimed}`,
+  ];
 }
 
 function renderMeridionalTile(
@@ -162,9 +215,12 @@ function renderMeridionalTile(
     (sample): sample is typeof sample & { relativeImageHeight: number } =>
       sample.relativeImageHeight !== null && sample.imageHeight !== null && !sample.clipped,
   );
-  const polylinePoints = validSamples
-    .map((sample) => `${xScale(sample.pupilFraction).toFixed(1)},${yScale(sample.relativeImageHeight).toFixed(1)}`)
-    .join(" ");
+  const useRayAccounting = field.obstructedSampleCount !== undefined;
+  const polylines = comaFanPolylines(
+    validSamples,
+    useRayAccounting,
+    (sample) => `${xScale(sample.pupilFraction).toFixed(1)},${yScale(sample.relativeImageHeight).toFixed(1)}`,
+  );
 
   return (
     <TileShell
@@ -172,7 +228,11 @@ function renderMeridionalTile(
       geometry={geometry}
       label={field.label}
       angleLabel={field.usable ? `${field.fieldAngleDeg.toFixed(1)}°` : "Unavailable"}
-      footerLines={["Chief-ray-centered", "image height (mm)"]}
+      footerLines={
+        field.reference === "annulus-pair"
+          ? ["Annulus-referenced", "image height (mm)"]
+          : ["Chief-ray-centered", "image height (mm)"]
+      }
       t={t}
     >
       <line
@@ -208,9 +268,16 @@ function renderMeridionalTile(
 
       {field.usable ? (
         <>
-          {polylinePoints ? (
-            <polyline points={polylinePoints} fill="none" stroke={t.value} strokeWidth={1.5} strokeLinejoin="round" />
-          ) : null}
+          {polylines.map((points) => (
+            <polyline
+              key={points}
+              points={points}
+              fill="none"
+              stroke={t.value}
+              strokeWidth={1.5}
+              strokeLinejoin="round"
+            />
+          ))}
 
           {validSamples.map((sample) => (
             <circle
@@ -222,19 +289,20 @@ function renderMeridionalTile(
             />
           ))}
 
-          {field.samples
-            .filter((sample) => sample.clipped)
-            .map((sample) => (
-              <line
-                key={`${field.label}-clipped-${sample.index}`}
-                x1={xScale(sample.pupilFraction) - 2.5}
-                y1={plotY + PLOT_H - 8}
-                x2={xScale(sample.pupilFraction) + 2.5}
-                y2={plotY + PLOT_H - 3}
-                stroke={t.muted}
-                strokeWidth={1}
-              />
-            ))}
+          {!useRayAccounting &&
+            field.samples
+              .filter((sample) => sample.clipped)
+              .map((sample) => (
+                <line
+                  key={`${field.label}-clipped-${sample.index}`}
+                  x1={xScale(sample.pupilFraction) - 2.5}
+                  y1={plotY + PLOT_H - 8}
+                  x2={xScale(sample.pupilFraction) + 2.5}
+                  y2={plotY + PLOT_H - 3}
+                  stroke={t.muted}
+                  strokeWidth={1}
+                />
+              ))}
         </>
       ) : (
         <text x={zeroX} y={zeroY + 3} textAnchor="middle" fill={t.muted} fontSize={8.5} fontFamily="inherit">
@@ -269,8 +337,13 @@ function renderPointCloudTile(
   const centroidX = xScale(field.centroidSagittalImageHeight);
   const centroidY = yScale(field.centroidTangentialImageHeight);
   const rmsRadiusPx = Math.max(1.2, (field.rmsRadiusMm / sharedSpotHalfRangeMm) * (POINT_CLOUD_PLOT_SIZE / 2));
-  const tailDirection =
-    Math.abs(field.centroidTangentialImageHeight) > 1e-9
+  const folded = field.obstructedSampleCount !== undefined;
+  const tailDirection = folded
+    ? field.maxRelativeTangentialImageHeight - field.centroidTangentialImageHeight >=
+      field.centroidTangentialImageHeight - field.minRelativeTangentialImageHeight
+      ? 1
+      : -1
+    : Math.abs(field.centroidTangentialImageHeight) > 1e-9
       ? Math.sign(field.centroidTangentialImageHeight)
       : Math.abs(field.maxRelativeTangentialImageHeight) >= Math.abs(field.minRelativeTangentialImageHeight)
         ? 1
@@ -301,13 +374,17 @@ function renderPointCloudTile(
     C ${xScale(-comaHalfWidth * 0.85).toFixed(1)} ${yScale(shoulderT).toFixed(1)} ${xScale(-comaHalfWidth).toFixed(1)} ${yScale(rearExtent).toFixed(1)} ${xScale(-comaHalfWidth * 0.4).toFixed(1)} ${yScale(backT).toFixed(1)}
     C ${xScale(-comaHalfWidth * 0.08).toFixed(1)} ${yScale(noseT).toFixed(1)} ${xScale(comaHalfWidth * 0.08).toFixed(1)} ${yScale(noseT).toFixed(1)} ${xScale(comaHalfWidth * 0.4).toFixed(1)} ${yScale(backT).toFixed(1)} Z`;
 
+  const exclusions = field.usable && style === "traced" ? comaExclusionLabels(field) : null;
   return (
     <TileShell
       key={field.label}
       geometry={geometry}
       label={field.label}
       angleLabel={field.usable ? `${field.fieldAngleDeg.toFixed(1)}°` : "Unavailable"}
-      footerLines={style === "traced" ? ["Traced real-ray", "spot footprint"] : ["Schematic", "coma sketch"]}
+      footerLines={
+        style === "traced" ? (exclusions ?? ["Traced real-ray", "spot footprint"]) : ["Schematic", "coma sketch"]
+      }
+      centerFooterOnTile={exclusions !== null}
       t={t}
     >
       <line
@@ -396,6 +473,7 @@ export default function ComaPreviewGrid({
   t,
   mode = "meridional",
   pointCloudStyle = "traced",
+  annular = result.fields.some((field) => field.reference === "annulus-pair"),
 }: ComaPreviewGridProps) {
   if (mode === "pointCloud") {
     const pointCloudResult = result as ComaPointCloudPreviewResult;
@@ -407,7 +485,9 @@ export default function ComaPreviewGrid({
       <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ display: "block", width: "100%", maxWidth: VB_W, height: "auto" }}>
         <title>
           {pointCloudStyle === "traced"
-            ? "Chief-ray-referenced real-ray spot footprint grid. Each tile traces a fixed circular pattern of real-stop positions and plots tangential and sagittal image heights relative to the chief ray on a shared square spot scale."
+            ? annular
+              ? "Annulus-referenced real-ray spot footprint grid. Each tile plots the transmitted samples on a shared square spot scale."
+              : "Chief-ray-referenced real-ray spot footprint grid. Each tile traces a fixed circular pattern of real-stop positions and plots tangential and sagittal image heights relative to the chief ray on a shared square spot scale."
             : "Schematic coma comparison grid. Each tile converts the traced spot extent into a normalized textbook-style coma sketch on the same shared square spot scale."}
         </title>
         {pointCloudResult.fields.map((field, index) =>
@@ -416,7 +496,13 @@ export default function ComaPreviewGrid({
         <g transform={`translate(${OUTER_PAD_X}, ${footerTopY})`}>
           <line x1={0} y1={0} x2={8} y2={0} stroke={t.label} strokeWidth={0.9} />
           <line x1={4} y1={-4} x2={4} y2={4} stroke={t.label} strokeWidth={0.9} />
-          <MultiLineText x={12} y={-2} lines={["Crosshair", "chief-ray ref."]} fill={t.muted} fontSize={7.5} />
+          <MultiLineText
+            x={12}
+            y={-2}
+            lines={["Crosshair", annular ? "annulus reference" : "chief-ray ref."]}
+            fill={t.muted}
+            fontSize={7.5}
+          />
           <path d={diamondPath(0, 12, 2.6)} fill={t.panelBg} stroke={t.label} strokeWidth={0.9} />
           <MultiLineText x={12} y={10} lines={["Diamond", "centroid"]} fill={t.muted} fontSize={7.5} />
         </g>
@@ -444,7 +530,10 @@ export default function ComaPreviewGrid({
         <MultiLineText
           x={VB_W / 2}
           y={VB_H - 14}
-          lines={["Sagittal (horiz.) / tangential (vert.)", "scale relative to chief ray (mm)"]}
+          lines={[
+            "Sagittal (horiz.) / tangential (vert.)",
+            annular ? "scale relative to annulus reference (mm)" : "scale relative to chief ray (mm)",
+          ]}
           fill={t.muted}
           fontSize={8.2}
           textAnchor="middle"
@@ -457,8 +546,9 @@ export default function ComaPreviewGrid({
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ display: "block", width: "100%", maxWidth: VB_W, height: "auto" }}>
       <title>
-        Representative meridional ray-fan preview. Each tile shows a chief-ray-centered off-axis footprint, not a full
-        2D spot diagram.
+        {annular
+          ? "Meridional ray-fan previews centred on the annulus reference."
+          : "Representative meridional ray-fan preview. Each tile shows a chief-ray-centered off-axis footprint, not a full 2D spot diagram."}
       </title>
       {meridionalResult.fields.map((field, index) =>
         renderMeridionalTile(field, index, meridionalResult.sharedRelativeHalfRangeMm, t),

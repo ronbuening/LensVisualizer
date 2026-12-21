@@ -40,8 +40,8 @@ type PathRefusals = Readonly<Record<AnalysisPathClass, readonly AnalysisSectionI
 
 // Remove a section from its path's list once that analysis has fixture-backed results for the path.
 const UNSUPPORTED_SECTIONS_BY_PATH: PathRefusals = Object.freeze({
-  "folded-clear": Object.freeze(["field-curvature", "chromatic", "coma", "distortion", "vignetting"] as const),
-  "folded-annular": Object.freeze(["field-curvature", "chromatic", "coma", "distortion", "vignetting"] as const),
+  "folded-clear": Object.freeze(["field-curvature", "chromatic", "distortion", "vignetting"] as const),
+  "folded-annular": Object.freeze(["field-curvature", "chromatic", "distortion", "vignetting"] as const),
   "sequential-annular": Object.freeze([]),
 });
 
@@ -170,6 +170,20 @@ export function analysisSectionAvailabilityWithPathRefusals(
   const reason = finiteFocusAnalysisReason(section, lens, movementActive);
   if (reason) return { section, available: false, movementActive, mode: "unavailable", reason };
   const path = opticalPathClass(lens);
+  if (section === "coma" && (path === "folded-clear" || path === "folded-annular") && lens) {
+    const imagePlane =
+      "constructionSurfaces" in lens ? runtimeView(lens).imagePlane : "imagePlane" in lens ? lens.imagePlane : null;
+    if (imagePlane && (imagePlane.normal.y !== 0 || imagePlane.y !== 0)) {
+      return {
+        section,
+        available: false,
+        movementActive,
+        mode: "unavailable",
+        unsupportedPath: path,
+        reason: "Coma analysis requires an axial image plane on a folded optical path.",
+      };
+    }
+  }
   if (path && (pathRefusals[path] ?? UNSUPPORTED_SECTIONS_BY_PATH[path]).includes(section)) {
     return {
       section,
