@@ -8,6 +8,8 @@
 
 import { computeFocusBreathingSeries } from "./summary/breathing.js";
 import { summarizeChromaticFieldFocus } from "./aberration/fieldCurvature.js";
+import { computeAnnularSphericalAnalysis } from "./aberration/spherical.js";
+import { annularStopZoneForState } from "../field/geometry.js";
 import { analysisJobs } from "./analysisJobs.js";
 import { computeLongitudinalChromaticFocus } from "./chromatic/analysis.js";
 import {
@@ -123,6 +125,13 @@ export function createAnalysisComputationContext(
   let sphericalAberrationBlurCharacter:
     | ReturnType<typeof analysisJobs.computeSphericalAberrationBlurCharacter>
     | undefined;
+  // The wide-open zone identifies the stop even when stopdown blocks the datum.
+  // Cache the whole solve, including a null headline and its refusal.
+  let annularSA: ReturnType<typeof computeAnnularSphericalAnalysis> | undefined;
+  const readAnnularSA =
+    preparedState.lens.flags?.isFoldedOptics && annularStopZoneForState(preparedState)
+      ? () => (annularSA ??= computeAnnularSphericalAnalysis(request))
+      : null;
   let fieldCurvatureBundle: ReturnType<typeof analysisJobs.computeFieldCurvatureBundle> | undefined;
   let chromaticAnalysis: ReturnType<typeof analysisJobs.computeChromaticAnalysis> | undefined;
   let chromaticRayFanAnalysis: ReturnType<typeof analysisJobs.computeChromaticRayFanAnalysis> | undefined;
@@ -184,14 +193,22 @@ export function createAnalysisComputationContext(
       (bestFocusZ ??= computeSection("spherical-aberration", () => analysisJobs.computeBestFocusZ(request))),
     computeSphericalAberration: () =>
       (sphericalAberration ??= computeSection("spherical-aberration", () =>
-        analysisJobs.computeSphericalAberration(request),
+        readAnnularSA ? readAnnularSA().result : analysisJobs.computeSphericalAberration(request),
       )),
     computeSAProfile: () =>
-      (saProfile ??= computeSection("spherical-aberration", () => analysisJobs.computeSAProfile(request))),
+      (saProfile ??= computeSection("spherical-aberration", () =>
+        readAnnularSA ? readAnnularSA().profile : analysisJobs.computeSAProfile(request),
+      )),
     computeSphericalAberrationBlurCharacter: () => {
       assertAnalysisSectionAvailable("spherical-aberration", perspectiveTraceContext);
       if (sphericalAberrationBlurCharacter === undefined) {
-        sphericalAberration ??= analysisJobs.computeSphericalAberration(request);
+        if (readAnnularSA) {
+          const { result, refusal } = readAnnularSA();
+          if (refusal) return refusal;
+          sphericalAberration = result;
+        } else {
+          sphericalAberration ??= analysisJobs.computeSphericalAberration(request);
+        }
         sphericalAberrationBlurCharacter = analysisJobs.computeSphericalAberrationBlurCharacter(
           request,
           sphericalAberration,

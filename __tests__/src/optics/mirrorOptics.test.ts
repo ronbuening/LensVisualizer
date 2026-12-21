@@ -1675,7 +1675,7 @@ describe("mirror optics support", () => {
     ["minolta-250mm-f56-rf", 0.0013514136861589021],
     ["minolta-af-reflex-500mm-f8", 0.001466034664834571],
     ["nikon-reflex-nikkor-1000mm-f11", 0.0001231072252606944],
-    ["nikon-reflex-nikkor-500mm-f8-new", 0.07121786961690355],
+    ["nikon-reflex-nikkor-500mm-f8-new", 0.002630217259901164],
     ["nikon-reflex-nikkor-c-500mm-f8", 0.0005143305137946688],
     ["vivitar-s1-450-f45", 0.05615394118661821],
   ] as const)("re-lands the infinity bokeh rays of %s exactly once", (key, expected) => {
@@ -1865,7 +1865,7 @@ describe("mirror optics support", () => {
     const request = analysisRequestAt(buildLens(data), {});
     const state = request.preparedGeometry;
     const blur = computeSphericalAberrationBlurCharacter(request, { bestFocusZ: state.imgZ, longitudinalSaMm: 1 });
-    if (!blur) throw new Error("Expected front and rear blur profiles");
+    if (!blur || "unavailableReason" in blur) throw new Error("Expected front and rear blur profiles");
     const bundle = traceCircularOffAxisBundle(
       request,
       BOKEH_CIRCULAR_PUPIL_RING_SAMPLES,
@@ -1873,8 +1873,9 @@ describe("mirror optics support", () => {
     )!;
     const trace = prepareAimedPupilHitTrace(state, bundle.launch);
     for (const [side, sign] of [
-      ["frontDefocus", -1],
-      ["rearDefocus", 1],
+      // This beam travels toward −z, so upstream (front) lies at larger z.
+      ["frontDefocus", 1],
+      ["rearDefocus", -1],
     ] as const) {
       const points = bundle.samples.map((sample) => {
         const aimed = bundle.launch.rays[sample.sourceSampleIndex];

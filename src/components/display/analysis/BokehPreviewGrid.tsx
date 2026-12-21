@@ -269,6 +269,7 @@ function MechanicalInset({
 
 export default function BokehPreviewGrid({ result, t }: BokehPreviewGridProps) {
   const footerY = OUTER_PAD_Y + 2 * TILE_H + ROW_GAP + 8;
+  // The engine signs the displacement along the final leg, including returning beams.
   const defocusSide = describeBokehDefocusSide(result.defocusDeltaMm);
 
   return (
@@ -278,7 +279,8 @@ export default function BokehPreviewGrid({ result, t }: BokehPreviewGridProps) {
         const angleFmt = field.fieldAngleDeg > 0 ? `${field.fieldAngleDeg.toFixed(1)} deg` : "on-axis";
         const transmissionPct = field.usable ? `${(field.transmission * 100).toFixed(0)}% T` : "T --";
         const shiftPct = field.usable ? `${(field.pupilFootprint.shiftRadius * 100).toFixed(0)}% shift` : "shift --";
-        const ratioLabel = field.usable ? `C/R ${field.centerToRimRatio.toFixed(2)}` : "";
+        const missingProfile = field.usable && !field.radialProfile.bins.length;
+        const ratioLabel = field.usable && !missingProfile ? `C/R ${field.centerToRimRatio.toFixed(2)}` : "";
         // Rays no launch could be aimed at are left out of T; the tile says how many.
         const unaimedLabel = field.unaimedRays > 0 ? ` · ${field.unaimedRays} unaimed` : "";
 
@@ -288,7 +290,7 @@ export default function BokehPreviewGrid({ result, t }: BokehPreviewGridProps) {
             geometry={geometry}
             label={field.label}
             angleLabel={angleFmt}
-            footerLine1={formatCharacterLabel(field.brightnessCharacter)}
+            footerLine1={missingProfile ? "Too few profile rays" : formatCharacterLabel(field.brightnessCharacter)}
             footerLine2={`${transmissionPct} · ${shiftPct}`}
             footerLine3={`${ratioLabel}${unaimedLabel}`}
             footerLine1Color={characterColor(field.brightnessCharacter, t)}
@@ -313,7 +315,9 @@ export default function BokehPreviewGrid({ result, t }: BokehPreviewGridProps) {
         {`Scale: +-${result.sharedHalfRangeMm >= 0.1 ? result.sharedHalfRangeMm.toFixed(2) : result.sharedHalfRangeMm.toFixed(3)} mm`}
       </text>
       <text x={VB_W / 2} y={footerY + 58} textAnchor="middle" fill={t.muted} fontSize={7.5} fontFamily="inherit">
-        {`Defocus: ${Math.abs(result.defocusDeltaMm).toFixed(3)} mm`}
+        {Number.isFinite(result.defocusDeltaMm)
+          ? `Defocus: ${Math.abs(result.defocusDeltaMm).toFixed(3)} mm`
+          : "Defocus unavailable"}
       </text>
     </svg>
   );

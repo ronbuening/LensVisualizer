@@ -107,6 +107,7 @@ describe("tab overlay readers", () => {
     };
     const full = read(readAberrationsOverlay(inputs));
     expect(full.series.spherical[0].points).toHaveLength(inputs.profile.length);
+    if (inputs.profile[0].reference) throw new Error("Expected a transverse SA profile");
     expect(full.series.spherical[0].points[0]).toEqual({
       x: inputs.profile[0].fraction * 100,
       y: inputs.profile[0].transverseSaMm * 1000,

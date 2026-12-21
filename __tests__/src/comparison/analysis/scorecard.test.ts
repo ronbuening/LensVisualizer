@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   buildHeavyScorecardRows,
+  buildScorecardRow,
   buildScorecardRows,
   formatScorecardDelta,
   formatScorecardValue,
   scorecardDeltaSignificant,
   type ScorecardHeavyInputs,
 } from "../../../../src/comparison/analysis/scorecard.js";
+import { ABERRATIONS_OVERLAY, readAberrationsOverlay } from "../../../../src/comparison/analysis/tabOverlays.js";
 import { computeOpticalSummary, type OpticalSummaryMetrics } from "../../../../src/optics/analysis.js";
 import { analysisRequestForLens, buildSimplePositiveElementLens } from "../../optics/testLensFixtures.js";
 
@@ -66,6 +68,63 @@ describe("comparison scorecard rows", () => {
     expect(buildScorecardRows(null, base).every((row) => row.pending && row.a === null && row.delta === null)).toBe(
       true,
     );
+  });
+
+  it("labels which lens has zonal SA and gives each annular range", () => {
+    const annular = {
+      sphericalAberration: {
+        reference: "annulus-zone",
+        innerStopHeightMm: 6,
+        outerStopHeightMm: 30,
+        longitudinalSaUm: -1031,
+      },
+    } as ScorecardHeavyInputs;
+    const classical = { sphericalAberration: { longitudinalSaUm: 50 } } as ScorecardHeavyInputs;
+    const row = (a: ScorecardHeavyInputs, b: ScorecardHeavyInputs) =>
+      buildHeavyScorecardRows(a, b).find(({ id }) => id === "sphericalAberration")!;
+
+    expect(row(annular, classical)).toMatchObject({
+      label: "Zonal SA across the annulus (A 6.00–30.00 mm) / Longitudinal spherical aberration (B)",
+      a: -1031,
+      b: 50,
+      delta: null,
+    });
+    expect(row(annular, annular)).toMatchObject({
+      label: "Zonal SA across the annulus (A 6.00–30.00 mm, B 6.00–30.00 mm)",
+      delta: 0,
+    });
+    expect(row(classical, classical)).toMatchObject({ label: "Longitudinal spherical aberration", delta: 0 });
+  });
+
+  it("separates zonal and transverse ordinates and omits a mixed overlay delta", () => {
+    const overlay = readAberrationsOverlay({
+      spherical: {
+        reference: "annulus-zone",
+        innerStopHeightMm: 27.5,
+        outerStopHeightMm: 48.6,
+        longitudinalSaUm: 3030.8826,
+      } as never,
+      profile: [{ fraction: 0.58755144, reference: "annulus-zone", longitudinalSaMm: -1.182576 }],
+      fieldCurvature: null,
+      fieldCurvatureReason: "Folded path.",
+    });
+    if ("unavailable" in overlay) throw new Error(overlay.unavailable);
+    expect(overlay.series.spherical).toEqual([]);
+    const zonal = overlay.series.zonal[0];
+    expect(zonal.key).toBe("longitudinal");
+    expect(zonal.label).toMatch(/longitudinal/i);
+    expect(zonal.points[0]!.x).toBeCloseTo(58.755144, 6);
+    expect(zonal.points[0]!.y).toBeCloseTo(-1182.576, 6);
+    expect(ABERRATIONS_OVERLAY.charts.find((chart) => chart.id === "zonal")?.yLabel).toMatch(/longitudinal/i);
+    expect(overlay.metrics.astigmatism?.reason).toBe("Folded path.");
+    const row = buildScorecardRow(
+      "longitudinal",
+      "Longitudinal spherical aberration",
+      [overlay.metrics.longitudinal, { value: 5.6724 }],
+      "um",
+    );
+    expect(row.label).toBe("Zonal SA across the annulus (A 27.50–48.60 mm) / Longitudinal spherical aberration (B)");
+    expect(row.delta).toBeNull();
   });
 
   it("reads the heavier rows from each tab's analysis and keeps a guarded lens empty", () => {

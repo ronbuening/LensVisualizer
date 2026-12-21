@@ -107,15 +107,24 @@ export function AberrationsComparison(props: ComparisonTabProps) {
 
 /** Field curvature can be refused independently of spherical aberration. */
 function useAberrationReading(props: ComparisonTabProps, side: "a" | "b"): TabOverlayReading | undefined {
-  const availability = analysisSectionAvailability("field-curvature", null, props[side].feed.L);
+  const lens = props[side].feed.L;
+  const availability = analysisSectionAvailability("field-curvature", null, lens);
   const spherical = useOverlayJob(props, side, "computeSphericalAberration");
   const profile = useOverlayJob(props, side, "computeSAProfile");
+  const needsSphericalReason = lens.isFoldedOptics && spherical === null && profile?.length === 0;
+  const blur = useOverlayJob(props, side, "computeSphericalAberrationBlurCharacter", needsSphericalReason);
   const fieldCurvature = useOverlayJob(props, side, "computeFieldCurvatureBundle", availability.available);
-  if (spherical === undefined || profile === undefined || (availability.available && fieldCurvature === undefined))
+  if (
+    spherical === undefined ||
+    profile === undefined ||
+    (needsSphericalReason && blur === undefined) ||
+    (availability.available && fieldCurvature === undefined)
+  )
     return undefined;
   return readAberrationsOverlay({
     spherical,
     profile,
+    sphericalReason: needsSphericalReason && blur && "unavailableReason" in blur ? blur.unavailableReason : undefined,
     fieldCurvature: fieldCurvature ?? null,
     fieldCurvatureReason:
       availability.unsupportedPath && availability.unsupportedPath !== "sequential-annular"

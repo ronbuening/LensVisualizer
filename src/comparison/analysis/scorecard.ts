@@ -32,7 +32,7 @@ export interface ScorecardRow {
 }
 
 /** One lens's side of a row: a value, a reason it has none, or undefined while it is being computed. */
-export type ScorecardMetric = { value: number | null; reason?: string } | undefined;
+export type ScorecardMetric = { value: number | null; reason?: string; annularRange?: string } | undefined;
 
 /** The analyses behind the heavier rows, read only once those rows are shown. */
 export interface ScorecardHeavyInputs {
@@ -106,6 +106,23 @@ export function buildScorecardRows(a: OpticalSummaryMetrics | null, b: OpticalSu
 }
 
 /**
+ * Keep the Summary and Aberrations tables on the same longitudinal definition.
+ *
+ * @param result - axial diagnostic for one lens
+ * @param reason - fallback for a missing measurement
+ * @returns the signed figure in µm and, for zonal SA, the transmitted radii
+ */
+export function sphericalAberrationMetric(
+  result: AnalysisResult<"computeSphericalAberration">,
+  reason: string,
+): ScorecardMetric {
+  const metric = { value: result?.longitudinalSaUm ?? null, reason: result?.unavailableReason ?? reason };
+  return result?.reference === "annulus-zone"
+    ? { ...metric, annularRange: `${result.innerStopHeightMm.toFixed(2)}–${result.outerStopHeightMm.toFixed(2)} mm` }
+    : metric;
+}
+
+/**
  * @param a - lens A's heavier analyses, with any the lens cannot have
  * @param b - lens B's
  * @returns the rows read from each tab's own analysis: edge distortion, edge illumination, spherical aberration,
@@ -117,6 +134,19 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
       const reason = inputs.unavailable?.[id];
       return reason ? { value: null, reason } : read(inputs);
     }) as [ScorecardMetric, ScorecardMetric];
+  const saRow = buildScorecardRow(
+    "sphericalAberration",
+    "Longitudinal spherical aberration",
+    pair("sphericalAberration", ({ sphericalAberration, isFoldedOptics }) =>
+      sphericalAberration === undefined
+        ? undefined
+        : sphericalAberrationMetric(
+            sphericalAberration,
+            isFoldedOptics ? "No result for this optical path yet." : "No marginal ray reaches the image.",
+          ),
+    ),
+    "um",
+  );
   return [
     buildScorecardRow(
       "edgeDistortion",
@@ -146,19 +176,7 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
       }),
       "share",
     ),
-    buildScorecardRow(
-      "sphericalAberration",
-      "Longitudinal spherical aberration",
-      pair("sphericalAberration", ({ sphericalAberration, isFoldedOptics }) =>
-        sphericalAberration === undefined
-          ? undefined
-          : {
-              value: sphericalAberration?.longitudinalSaUm ?? null,
-              reason: isFoldedOptics ? "No result for this optical path yet." : "No marginal ray reaches the image.",
-            },
-      ),
-      "um",
-    ),
+    saRow,
     buildScorecardRow(
       "comaSpan",
       "Meridional coma span",
@@ -261,12 +279,19 @@ export function buildScorecardRow(
   const [valueA, valueB] = [value(a), value(b)];
   const reason = (metric: ScorecardMetric, missing: boolean) => (missing ? metric?.reason : undefined);
   const reasons = { a: reason(a, valueA === null), b: reason(b, valueB === null) };
+  let delta = valueA !== null && valueB !== null ? valueB - valueA : null;
+  if (a?.annularRange || b?.annularRange) {
+    const ranges = [a?.annularRange && `A ${a.annularRange}`, b?.annularRange && `B ${b.annularRange}`].filter(Boolean);
+    const classical = !a?.annularRange && valueA !== null ? "A" : !b?.annularRange && valueB !== null ? "B" : null;
+    label = `Zonal SA across the annulus (${ranges.join(", ")})` + (classical ? ` / ${label} (${classical})` : "");
+    if (classical) delta = null;
+  }
   return {
     id,
     label,
     a: valueA,
     b: valueB,
-    delta: valueA !== null && valueB !== null ? valueB - valueA : null,
+    delta,
     format,
     ...(digits === undefined ? {} : { digits }),
     ...(reasons.a || reasons.b ? { reasons } : {}),

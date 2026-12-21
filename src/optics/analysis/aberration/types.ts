@@ -13,11 +13,10 @@ import {
 import type { ChromaticChannel } from "../../../types/optics.js";
 import type { AimedPupilUnaimedReason } from "../pupils/aimedPupil.js";
 
-/** One sample point on the real-ray transverse SA profile curve. */
-export interface SAProfilePoint {
-  fraction: number;
-  transverseSaMm: number;
-}
+/** A real-ray profile sample, located by its fraction of the active stop radius. */
+export type SAProfilePoint =
+  | { fraction: number; reference?: undefined; transverseSaMm: number }
+  | { fraction: number; reference: "annulus-zone"; longitudinalSaMm: number };
 
 /** Standardized on-axis blur character derived from traced defocus disks. */
 export interface SphericalAberrationBlurCharacterSample {
@@ -27,39 +26,83 @@ export interface SphericalAberrationBlurCharacterSample {
 }
 
 /** Front/rear on-axis blur character preview tied to the current SA state. */
-export interface SphericalAberrationBlurCharacterResult {
-  defocusOffsetMm: number;
-  frontDefocus: SphericalAberrationBlurCharacterSample;
-  rearDefocus: SphericalAberrationBlurCharacterSample;
-}
+export type SphericalAberrationBlurCharacterResult =
+  | { unavailableReason: string }
+  | {
+      defocusOffsetMm: number;
+      frontDefocus: SphericalAberrationBlurCharacterSample;
+      rearDefocus: SphericalAberrationBlurCharacterSample;
+    };
 
-/** Result of a spherical aberration computation. Fractions are of the stop radius the zones are aimed at. */
-export interface SphericalAberrationResult {
-  nearAxisFraction: number;
-  /** Marginal candidate used: the first one no aperture vignettes. */
-  marginalFraction: number;
-  longitudinalSaMm: number;
-  longitudinalSaUm: number;
-  currentPlaneRmsMm: number;
-  currentPlaneRmsUm: number;
-  currentPlanePeakMm: number;
-  currentPlanePeakUm: number;
-  bestFocusRmsMm: number;
-  bestFocusRmsUm: number;
-  bestFocusPeakMm: number;
-  bestFocusPeakUm: number;
-  nearAxisRealIntercept: number;
-  marginalRealIntercept: number;
-  nearAxisImageHeight: number;
-  imagePlaneZ: number;
-  bestFocusZ: number;
-  bestFocusShiftMm: number;
-  validSampleCount: number;
-  /** Profile zones with no ray aimed at their stop fraction on either side. */
-  unaimedZoneCount: number;
-  /** Profile zones whose ray a rim ahead of the stop blocks on either side (vignetted there). */
-  blockedZoneCount: number;
-}
+/** Axial crossings and a forward landing at the least-squares plane are independent. */
+type LongitudinalSA =
+  | {
+      marginalFraction: number;
+      marginalRealIntercept: number;
+      longitudinalSaMm: number;
+      longitudinalSaUm: number;
+      unavailableReason?: undefined;
+    }
+  | {
+      marginalFraction: null;
+      marginalRealIntercept: null;
+      longitudinalSaMm: null;
+      longitudinalSaUm: null;
+      unavailableReason: string;
+    };
+
+type BestFocusSpread =
+  | {
+      bestFocusZ: number;
+      bestFocusShiftMm: number;
+      bestFocusRmsMm: number;
+      bestFocusRmsUm: number;
+      bestFocusPeakMm: number;
+      bestFocusPeakUm: number;
+      bestFocusUnavailableReason?: undefined;
+    }
+  | {
+      bestFocusZ: null;
+      bestFocusShiftMm: null;
+      bestFocusRmsMm: null;
+      bestFocusRmsUm: null;
+      bestFocusPeakMm: null;
+      bestFocusPeakUm: null;
+      bestFocusUnavailableReason: string;
+    };
+
+/** Fractions refer to the active stop radius. Crossings and plane positions are global z in mm. */
+type SphericalAberrationMetrics = LongitudinalSA &
+  BestFocusSpread & {
+    currentPlaneRmsMm: number;
+    currentPlaneRmsUm: number;
+    currentPlanePeakMm: number;
+    currentPlanePeakUm: number;
+    imagePlaneZ: number;
+    validSampleCount: number;
+    /** Profile zones with no ray aimed at their stop fraction on either side. */
+    unaimedZoneCount: number;
+    /** Profile zones whose ray a rim ahead of the stop blocks on either side (vignetted there). */
+    blockedZoneCount: number;
+  };
+
+export type SphericalAberrationResult = SphericalAberrationMetrics &
+  (
+    | {
+        reference?: undefined;
+        nearAxisFraction: number;
+        nearAxisRealIntercept: number | null;
+        nearAxisImageHeight: number;
+      }
+    | {
+        reference: "annulus-zone";
+        innerStopHeightMm: number;
+        outerStopHeightMm: number;
+        datumStopHeightMm: number;
+        datumFocusZ: number | null;
+        innerZoneFocusZ: number | null;
+      }
+  );
 
 /** Additional ray accounting for folded traces or an annulus-pair reference. */
 export interface ComaRayAccounting {
@@ -453,6 +496,7 @@ export interface BokehDensityCell {
 /** Result for one bokeh grid (infinity or near focus). */
 export interface BokehPreviewResult {
   label: string;
+  /** Signed along the final beam, positive downstream (rear). NaN when the footprint has no focus fit. */
   defocusDeltaMm: number;
   fields: BokehFieldResult[];
   sharedHalfRangeMm: number;

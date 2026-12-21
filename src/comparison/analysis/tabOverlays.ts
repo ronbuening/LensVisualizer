@@ -12,7 +12,7 @@ import type {
 } from "../../components/display/analysis/charts/ComparisonLineChart.js";
 import type { ChartPoint } from "../../components/display/analysis/charts/chartMath.js";
 import { exitPupilCoverageNote } from "../../components/display/analysis/pupilCoverageNote.js";
-import type { ScorecardFormat, ScorecardMetric } from "./scorecard.js";
+import { sphericalAberrationMetric, type ScorecardFormat, type ScorecardMetric } from "./scorecard.js";
 import {
   distortionCornerAvailable,
   distortionCornerUnavailableReason,
@@ -315,6 +315,18 @@ export const ABERRATIONS_OVERLAY: TabOverlaySpec = {
       yExtent: 1,
     },
     {
+      id: "zonal",
+      title: "Zonal SA across the annulus",
+      xLabel: "Pupil zone (% of the stop radius)",
+      yLabel: "Longitudinal aberration (µm)",
+      xFormat: percentTick,
+      yFormat: signed(1, " µm"),
+      yRange: "symmetric",
+      yExtent: 1,
+      caption:
+        "Longitudinal focus relative to each lens’s annulus datum. Positive values lie downstream along the final ray path.",
+    },
+    {
       id: "fieldCurvature",
       title: "Field curvature and astigmatism",
       xLabel: FIELD_SHARE,
@@ -338,6 +350,7 @@ export const ABERRATIONS_OVERLAY: TabOverlaySpec = {
 export interface AberrationOverlayInputs {
   spherical: AnalysisResult<"computeSphericalAberration">;
   profile: AnalysisResult<"computeSAProfile">;
+  sphericalReason?: string;
   /** Null for a lens whose field curvature is not computed (a folded path). */
   fieldCurvature: AnalysisResult<"computeFieldCurvatureBundle"> | null;
   /** Why the field-curvature rows are empty, when they are. */
@@ -346,27 +359,36 @@ export interface AberrationOverlayInputs {
 
 /**
  * @param inputs - one lens's spherical aberration, its zone profile and its field curvature
- * @returns transverse aberration by pupil zone, sagittal and tangential focus shift by field, and the headline values
+ * @returns separate longitudinal and transverse series, field curvature and headline metrics
  */
 export function readAberrationsOverlay({
   spherical,
   profile,
+  sphericalReason,
   fieldCurvature,
   fieldCurvatureReason = "No field curvature for this lens state.",
 }: AberrationOverlayInputs): TabOverlayReading {
   const curvature = fieldCurvature?.fieldCurvature ?? null;
-  const noRay = "No marginal ray reaches the image.";
+  const annular = profile[0]?.reference === "annulus-zone";
+  const noRay =
+    sphericalReason ??
+    (annular ? "No marginal candidate transmits through the open annulus." : "No marginal ray reaches the image.");
+  const series = profile.length
+    ? [
+        {
+          key: annular ? "longitudinal" : "transverse",
+          label: annular ? "Longitudinal from annulus datum" : "Transverse",
+          points: profile.map((zone) => ({
+            x: zone.fraction * 100,
+            y: (zone.reference === "annulus-zone" ? zone.longitudinalSaMm : zone.transverseSaMm) * 1000,
+          })),
+        },
+      ]
+    : [];
   return {
     series: {
-      spherical: profile.length
-        ? [
-            {
-              key: "transverse",
-              label: "Transverse",
-              points: profile.map((zone) => ({ x: zone.fraction * 100, y: zone.transverseSaMm * 1000 })),
-            },
-          ]
-        : [],
+      spherical: annular ? [] : series,
+      zonal: annular ? series : [],
       fieldCurvature: curvature
         ? (
             [
@@ -381,8 +403,8 @@ export function readAberrationsOverlay({
         : [],
     },
     metrics: {
-      longitudinal: value(spherical?.longitudinalSaUm, noRay),
-      bestFocusRms: value(spherical?.bestFocusRmsUm, noRay),
+      longitudinal: sphericalAberrationMetric(spherical, noRay),
+      bestFocusRms: value(spherical?.bestFocusRmsUm, spherical?.bestFocusUnavailableReason ?? noRay),
       astigmatism: value(curvature?.maxAstigmaticDifferenceUm, fieldCurvatureReason),
       edgeSagittal: value(curvature?.edgeSagittalShiftMm, fieldCurvatureReason),
       edgeTangential: value(curvature?.edgeTangentialShiftMm, fieldCurvatureReason),

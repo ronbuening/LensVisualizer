@@ -29,6 +29,7 @@ import { syntheticMtfResult } from "../../components/display/analysis/mtfFixture
 import { obstructedConcentricMirror } from "../../optics/constructionFixtures.js";
 import { resetMtfDataWarnings } from "../../../../src/utils/state/mtfDataWarnings.js";
 import { CATALOG_CONSTRUCTION_FIXTURES } from "../../optics/constructionFixtures.js";
+import RingBlocker from "../../../../src/lens-data/reference/ReferenceAnnularRingBlocker.data.js";
 import {
   build,
   buildFacingFlatMirrorsLens,
@@ -491,6 +492,24 @@ describe("ComparisonAnalysisPanel", () => {
     }
   });
 
+  it("explains why the ring blocker's transmitted rays have no axial crossing", () => {
+    const folded = build(RingBlocker);
+    const refractive = buildSimplePositiveElementLens("workspace-b");
+    const { store } = renderPanel(folded, refractive, {
+      analysisDrawerTab: "aberrations",
+      analysisPresentation: "overlay",
+    });
+    act(() => {
+      store.publish("a", feedFor(folded));
+      store.publish("b", feedFor(refractive));
+    });
+
+    const row = screen.getByRole("row", { name: /^Longitudinal spherical aberration/ });
+    expect(within(row).getAllByRole("cell")[0].title).toBe(
+      "The transmitted rays are parallel, so there is no finite axial crossing.",
+    );
+  });
+
   it("overlays a line-chart tab for both lenses and keeps a guarded lens out of the chart", () => {
     const LA = buildSimplePositiveElementLens("workspace-a");
     const LB = build(finiteFocusLensFile());
@@ -525,6 +544,7 @@ describe("ComparisonAnalysisPanel", () => {
 
     open(LB, { analysisPresentation: "overlay" });
     expect(curves()).toEqual(["a"]);
+    expect(screen.getByRole("figure", { name: `Distortion, ${LA.source.name}` })).toBeTruthy();
     expect(screen.getByText(reason)).toBeTruthy();
     const guarded = within(screen.getByRole("row", { name: /^Edge distortion/ })).getAllByRole("cell");
     expect(guarded[1].textContent).toBe("—");

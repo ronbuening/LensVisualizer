@@ -6,7 +6,7 @@ import { associateRuntimeView, runtimeView } from "../../../../../src/optics/pre
 
 import { afterEach, describe, it, expect, beforeEach, onTestFinished, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { createAnalysisRequest } from "../../../../../src/optics/analysis/request.js";
+import { createAnalysisRequest, type AnalysisRequest } from "../../../../../src/optics/analysis/request.js";
 import * as movementSupport from "../../../../../src/optics/analysis/analysisMovementSupport.js";
 import { createAnalysisComputationContext } from "../../../../../src/optics/analysis/analysisContext.js";
 import AberrationsPanel from "../../../../../src/components/display/analysis/AberrationsPanel.js";
@@ -55,6 +55,10 @@ vi.mock("../../../../../src/optics/analysis/aberration/coma.js", () => ({
 }));
 
 vi.mock("../../../../../src/optics/analysis/aberration/spherical.js", () => ({
+  computeAnnularSphericalAnalysis: (request: AnalysisRequest) => ({
+    result: mockComputeSphericalAberration(request),
+    profile: mockComputeSAProfile(request),
+  }),
   computeSphericalAberration: mockComputeSphericalAberration,
   computeSphericalAberrationBlurCharacter: mockComputeSphericalAberrationBlurCharacter,
   computeSAProfile: mockComputeSAProfile,
@@ -509,6 +513,65 @@ describe("AberrationsPanel", () => {
     render(<AberrationsPanel {...baseProps} />);
 
     expect(screen.getByText(/One-sided real-ray transverse SA at best focus/i)).toBeTruthy();
+  });
+
+  it("labels the annular headline and plots longitudinal focus relative to the annulus datum", () => {
+    mockComputeSphericalAberration.mockReturnValue({
+      ...makeSaResult(-0.012),
+      reference: "annulus-zone",
+      innerStopHeightMm: 6,
+      outerStopHeightMm: 30,
+      datumStopHeightMm: 62 / 3,
+    });
+    mockComputeSAProfile.mockReturnValue(
+      [0.25, 0.5, 0.75].map((fraction) => ({
+        reference: "annulus-zone",
+        fraction,
+        longitudinalSaMm: 0.01 - fraction * 0.02,
+      })),
+    );
+
+    render(<AberrationsPanel {...baseProps} />);
+    expect(screen.getByText("Zonal SA across the annulus")).toBeTruthy();
+    expect(screen.getByText("-12 µm")).toBeTruthy();
+    expect(screen.getByText(/6\.00–30\.00 mm/)).toBeTruthy();
+    expect(screen.getByText(/20\.67 mm/)).toBeTruthy();
+    const chart = screen.getByText("Longitudinal SA from annulus datum (µm)").closest("svg")!;
+    expect(chart.querySelector("polyline")?.getAttribute("points")).toBe("245.7,128.0 154.0,92.0 62.3,56.0");
+    expect(screen.queryByText("(undercorrected)")).toBeNull();
+  });
+
+  it("keeps annular chart help and explains missing headline and blur independently", () => {
+    mockComputeSphericalAberration.mockReturnValue(null);
+    mockComputeSAProfile.mockReturnValue(
+      [0.988, 0.99, 0.995].map((fraction) => ({
+        reference: "annulus-zone",
+        fraction,
+        longitudinalSaMm: fraction - 0.99,
+      })),
+    );
+    mockComputeSphericalAberrationBlurCharacter.mockReturnValue({
+      unavailableReason: "No marginal candidate lies in the transmitted annulus.",
+    });
+    render(<AberrationsPanel {...baseProps} />);
+    expect(screen.getByText(/Zonal SA across the annulus/)).toBeTruthy();
+    expect(screen.getByText(/Front \/ rear blur unavailable/i).textContent).toMatch(/marginal candidate/);
+    fireEvent.click(screen.getByRole("button", { name: "Spherical aberration help" }));
+    expect(screen.getByText(/Zonal SA is the marginal focus/)).toBeTruthy();
+  });
+
+  it("shows the reason for unavailable blur alongside a valid zonal result", () => {
+    mockComputeSphericalAberration.mockReturnValue({
+      ...makeSaResult(0.00017),
+      reference: "annulus-zone",
+      innerStopHeightMm: 22,
+      outerStopHeightMm: 37,
+      datumStopHeightMm: 29,
+    });
+    mockComputeSphericalAberrationBlurCharacter.mockReturnValue({ unavailableReason: "The offset is too small." });
+    render(<AberrationsPanel {...baseProps} />);
+    expect(screen.getByText(/Front \/ rear blur unavailable/i).textContent).toContain("too small");
+    expect(screen.getByText("Zonal SA across the annulus")).toBeTruthy();
   });
 
   it("renders the traced front/rear blur summary when available", () => {

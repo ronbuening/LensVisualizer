@@ -122,11 +122,20 @@ export default function OverlayComparison({ spec, readings, ...props }: OverlayC
           full: drawn.length ? (
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 24px" }}>
               {spec.charts.map(({ id, ...axes }) => {
-                const lenses: ComparisonLineLens[] = drawn.flatMap(({ column, reading }) =>
-                  reading.series[id]?.length
-                    ? [{ side: column.side, name: column.feed.L.source.name, series: reading.series[id] }]
-                    : [],
-                );
+                const lenses: ComparisonLineLens[] = drawn.flatMap(({ column, reading }) => {
+                  const series = reading.series[id];
+                  if (!series?.length) return [];
+                  // Single-series charts show only the lens name in the legend.
+                  const name = column.feed.L.source.name;
+                  const range = reading.metrics.longitudinal?.annularRange;
+                  return [
+                    {
+                      side: column.side,
+                      name: id === "zonal" ? `${name} · Longitudinal SA${range ? " · " + range : ""}` : name,
+                      series,
+                    },
+                  ];
+                });
                 return lenses.length ? (
                   <div key={id} style={{ flex: "1 1 420px", minWidth: 0 }}>
                     <ComparisonLineChart {...axes} lenses={lenses} t={t} />
