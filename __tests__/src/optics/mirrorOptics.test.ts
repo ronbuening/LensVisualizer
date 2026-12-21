@@ -69,6 +69,8 @@ import {
   solveChiefRayForRuntimeLens as solveChiefRay,
 } from "../../../src/optics/state/fieldAdapters.js";
 import { doLayoutForRuntimeLens as doLayout } from "../../../src/optics/state/runtimeAdapters.js";
+import { doLayout as doRuntimeLayout } from "../../../src/optics/optics.js";
+import { projectionLaunchSlopeForField } from "../../../src/optics/projection.js";
 import { annularStopZone, stopInnerBlockedSemiDiameter } from "../../../src/optics/trace/stopObstruction.js";
 import { SVG_PATH_SUBDIVISIONS } from "../../../src/optics/diagram/surfaceOutline.js";
 import { traceChiefRelativeSkewRay } from "../../../src/optics/trace/chiefRelative.js";
@@ -81,6 +83,7 @@ import validateLensData from "../../../src/optics/prescription/validate/index.js
 import { resolveImageFormatMetadata } from "../../../src/utils/catalog/lensTaxonomy.js";
 import type { LensData, RuntimeLens } from "../../../src/types/optics.js";
 import { buildFacingFlatMirrorsLens, buildFoldedTirLens } from "./testLensFixtures.js";
+import { LENS_CATALOG } from "../../../src/utils/catalog/lensCatalog.js";
 
 const mirrorData = CATALOG_CONSTRUCTION_FIXTURES["reference-spherical-primary-mirror"] as LensData;
 const annularData = CATALOG_CONSTRUCTION_FIXTURES["reference-annular-obscured-mirror"] as LensData;
@@ -2121,3 +2124,143 @@ it.each(["reference-newtonian-side-focus", "reference-mangin-second-surface-mirr
     expect(ray.transmission).toBe(1);
   },
 );
+
+describe("folded moving-state fixture", () => {
+  const focusStates = [0, 0.5, 1];
+
+  function movingLens(mode: "sequential" | "auto") {
+    const data = LENS_CATALOG["reference-cassegrain-moving-focus"];
+    if (!data) throw new Error("Expected the hidden moving-focus Cassegrain prescription");
+    return buildLens(
+      mode === "sequential"
+        ? data
+        : { ...data, opticalPath: { ...data.opticalPath, mode: "auto", surfaceOrder: ["STO"] } },
+    );
+  }
+
+  it.each(["sequential", "auto"] as const)("clips the %s rays at the obstruction and stop boundaries", (mode) => {
+    const L = movingLens(mode);
+    const state = prepareRuntimeState(L, 0, 0);
+    const wideOpen = prepareFoldedDesignPath(state)!;
+    for (const height of [4, 5.99]) {
+      expect
+        .soft(wideOpen.classify(wideOpen.traceSlope(height, 0)), `on-axis launch at ${height} mm`)
+        .toBe("obstructed");
+    }
+    expect(wideOpen.classify(wideOpen.traceSlope(6.01, 0))).toBe("transmitted");
+
+    const reducedStop = prepareFoldedDesignPath(state, { stopSemiDiameter: 12.25 })!;
+    const rimRay = reducedStop.traceSlope(12.49, 0);
+    expect.soft(reducedStop.classify(rimRay)).toBe("vignetted");
+    expect.soft(rimRay.hits.at(-1)).toMatchObject({ surfaceIndex: L.stopIdx, clipReason: "semi-diameter" });
+
+    // This ray clears the stop's inner rim but slopes inward into the back of the secondary.
+    const { uField } = projectionLaunchSlopeForField(L, 0.5);
+    const grazingRay = wideOpen.traceSlope(6.05, uField);
+    expect.soft(wideOpen.classify(grazingRay)).toBe("obstructed");
+    expect(grazingRay.hits.at(-1)).toMatchObject({ surfaceIndex: L.labelIdx.SEC, clipReason: "inactive-side-block" });
+  });
+
+  it.each(["sequential", "auto"] as const)("excludes the obstruction from the %s f/8 Bokeh pupil", (mode) => {
+    const L = movingLens(mode);
+    const request = analysisRequestAt(L, {});
+    const tile = computeBokehPreviewPair(request).infinity?.fields[0];
+    expect(tile?.usable).toBe(true);
+    const pupil = tile!.pupilFootprint;
+    const minimumLaunchRadiusMm = Math.min(...pupil.samples.map((sample) => sample.pupilRadius * L.stopPhysSD));
+    expect(minimumLaunchRadiusMm).toBeGreaterThanOrEqual(6);
+  });
+
+  it.each(["sequential", "auto"] as const)("holds the %s design path across moving focus states", (mode) => {
+    const L = movingLens(mode);
+    for (const focusT of focusStates) {
+      const state = prepareRuntimeState(L, focusT, 0);
+      const design = foldedDesignPathForState(state);
+      expect(design?.source).toBe(mode === "auto" ? "scan" : "authored");
+      expect(design?.encounters).toEqual([
+        { face: L.labelIdx.STO, interaction: "refract", side: "front", enteredIndex: 1 },
+        { face: L.labelIdx.M1, interaction: "reflect", side: "front", enteredIndex: 1 },
+        { face: L.labelIdx.SEC, interaction: "reflect", side: "rear", enteredIndex: 1 },
+      ]);
+      const wideOpen = prepareFoldedDesignPath(state)!;
+      const { blockedSemiDiameterMm, stopSemiDiameterMm } = annularStopZoneForState(state)!;
+      expect(wideOpen.classify(wideOpen.traceSlope(0, 0))).toBe("obstructed");
+      for (const height of [blockedSemiDiameterMm + 0.01, stopSemiDiameterMm - 0.01]) {
+        expect(wideOpen.classify(wideOpen.traceSlope(height, 0))).toBe("transmitted");
+      }
+      for (const stopScale of [0.98, 1, 1.02]) {
+        const stopSemiDiameterMm = L.stopPhysSD * stopScale;
+        const request = { fieldAngleDeg: 0, stopSemiDiameterMm };
+        const context = `${mode}, focusT=${focusT}, stop scale=${stopScale}`;
+        const reference = annularFieldReference(state, request, design ?? undefined);
+        expect(reference?.whole, context).toBe(true);
+        for (const ray of reference!.rays) {
+          expect(ray?.reachedImagePlane, context).toBe(true);
+        }
+        const zone = annularStopZoneForState(state, stopSemiDiameterMm)!;
+        const path = prepareFoldedDesignPath(state, { stopSemiDiameter: stopSemiDiameterMm })!;
+        for (const side of [-1, 1]) {
+          for (const yOffset of [-0.15, 0, 0.15]) {
+            const ray = path.traceSlope(side * zone.referenceHeightMm + yOffset, 0);
+            expect(ray.reachedImagePlane, context).toBe(true);
+            expect(path.classify(ray), context).toBe("transmitted");
+          }
+        }
+      }
+    }
+  });
+
+  it.each(["sequential", "auto"] as const)(
+    "moves the %s secondary by the authored travel and agrees with runtime layout",
+    (mode) => {
+      const L = movingLens(mode);
+      const far = prepareRuntimeState(L, 0, 0);
+      const near = prepareRuntimeState(L, 1, 0);
+      const [farGap, nearGap] = L.source.gaps.find((gap) => gap.surface === "STO")!.values[0];
+      const travel = nearGap - farGap;
+      expect(travel).toBeLessThan(0);
+      expect(Math.abs(near.surfaces[L.stopIdx].d - far.surfaces[L.stopIdx].d - travel)).toBeLessThanOrEqual(1e-9);
+      for (const index of [L.labelIdx.SEC, L.labelIdx.SECB]) {
+        expect(Math.abs(near.z[index] - far.z[index] - travel)).toBeLessThanOrEqual(1e-9);
+      }
+      for (const focusT of focusStates) {
+        const state = prepareRuntimeState(L, focusT, 0);
+        const runtime = doRuntimeLayout(focusT, 0, L);
+        state.z.forEach((z, i) => expect(Math.abs(z - runtime.z[i])).toBeLessThanOrEqual(1e-9));
+        expect(Math.abs(state.imgZ - runtime.imgZ)).toBeLessThanOrEqual(1e-9);
+        expect(Math.abs(state.imgZ - far.imgZ)).toBeLessThanOrEqual(1e-9);
+        expect(Math.abs(state.z[L.labelIdx.M1] - far.z[L.labelIdx.M1])).toBeLessThanOrEqual(1e-9);
+      }
+    },
+  );
+
+  it.each(["sequential", "auto"] as const)("focuses %s annulus rays at infinity and at the near object", (mode) => {
+    const L = movingLens(mode);
+    const far = prepareRuntimeState(L, 0, 0);
+    const near = prepareRuntimeState(L, 1, 0);
+    const farReference = annularFieldReference(far, { fieldAngleDeg: 0 });
+    expect(farReference?.whole).toBe(true);
+    const nearZone = annularStopZoneForState(near)!;
+    const design = foldedDesignPathForState(near)!;
+    // closeFocusM is measured from the axial object to the fixed image plane, toward +z.
+    const objectZ = near.imgZ - L.closeFocusM * 1000;
+    const stopDistance = near.z[L.stopIdx] - objectZ;
+    const nearRays = [-1, 1].map((side) =>
+      traceGeneralized(
+        near.traceGeometry,
+        { origin: [0, 0, objectZ], direction: [0, side * nearZone.referenceHeightMm, stopDistance] },
+        { capture: "hits", checkSemiDiameter: true, stopOnClip: true, stopSemiDiameter: L.stopPhysSD },
+      ),
+    );
+    for (const ray of nearRays) expect(design.classify(ray)).toBe("transmitted");
+    for (const ray of [...farReference!.rays, ...nearRays]) {
+      expect(ray?.reachedImagePlane).toBe(true);
+      const [, y, z] = ray!.terminalPoint;
+      const [, dy, dz] = ray!.terminalDirection;
+      expect(dz).toBeGreaterThan(0);
+      // Reconstruct the axial crossing from each final leg, since the mean of the pair lands on axis even in defocus.
+      const crossingZ = z - (y * dz) / dy;
+      expect(Math.abs(crossingZ - far.imgZ)).toBeLessThanOrEqual(0.02);
+    }
+  });
+});

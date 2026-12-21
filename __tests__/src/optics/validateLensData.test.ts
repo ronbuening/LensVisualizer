@@ -19,6 +19,7 @@ import {
 } from "./testLensFixtures.js";
 import { validateSourceProvenance } from "../../../src/optics/prescription/validate/references.js";
 import { parseSourceMagnification } from "../../../src/optics/prescription/sourceMagnification.js";
+import movingFocusCassegrain from "../../../src/lens-data/reference/ReferenceCassegrainMovingFocus.data.js";
 
 /* Passthrough mock so a single test can make buildAsphereIndex throw once.
  * buildAsphereIndex cannot be made to throw from plain lens data, so the
@@ -447,6 +448,17 @@ describe("validateLensData", () => {
         "focus.range requires a rectilinear projection",
       ]);
       expect(validateV2({ ...finiteFocusLensFile(), projection: { kind: "rectilinear" } })).toEqual([]);
+    });
+
+    it("accepts a hidden folded lens with infinity-capable moving focus", () => {
+      expect(movingFocusCassegrain.visible).toBe(false);
+      expect(validateV2(movingFocusCassegrain)).toEqual([]);
+      expect(
+        validateV2({
+          ...movingFocusCassegrain,
+          focus: { ...movingFocusCassegrain.focus, range: { kind: "finite", farFocusM: 20 } },
+        }),
+      ).toEqual(["focus.range cannot be combined with opticalPath"]);
     });
 
     it("refuses perspective-control movement and names both authored fields", () => {
@@ -2967,6 +2979,16 @@ describe("validateLensData — rim slope check", () => {
 
 // These guards cover new shared data contracts, not per-lens prescription snapshots.
 describe("zoom source schedules", () => {
+  it.each([true, false])("rejects zoom stations on a folded path (explicit path: %s)", (explicit) => {
+    const folded = FIXTURE_PAIRS.find((pair) => pair.family === "folded (explicit)")!.v2 as LensDataV2Input;
+    const lens: LensDataV2Input = {
+      ...folded,
+      opticalPath: explicit ? folded.opticalPath : undefined,
+      zoom: { stations: [{ focalLengthMm: 100 }, { focalLengthMm: 120 }] },
+    };
+    expect(validateCanonicalLens(ingestLens(lens))).toEqual(["Folded optical paths do not support zoom stations"]);
+  });
+
   it("rejects malformed physical iris schedules and conflicting inferred schedules", () => {
     for (const zoomStopSemiDiameters of [[8], [8, 0, 12], [8, NaN, 12]]) {
       expect(

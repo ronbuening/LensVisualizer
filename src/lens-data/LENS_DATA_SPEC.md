@@ -1348,6 +1348,10 @@ A folded system's stop keeps its authored radius ([Stop and Aperture](#stop-and-
 else `catalog.focalLengthMm.marketing`, else the system's axial extent (`lensConstants.ts`). Write a `design` focal
 length the prescription gives, so that the f-number the entrance pupil implies is the one `aperture` states.
 
+Folded lenses support infinity-capable [focus keyframes](#focus-focus) and variable [gaps](#gaps-gaps).
+Validation rejects `zoom.stations` on lenses with `opticalPath` or a reflecting or blocking surface. An explicit
+`opticalPath.imagePlane` stays in fixed lens-data coordinates as the gaps change.
+
 Declare the source's field with a rectilinear [`projection`](#projection) on a folded lens. Without one the half-field
 is traced: on a centrally obstructed stop it ends where the annulus rays clip, which estimated clear radii usually
 place past the format corner, so the diagram's off-axis rays would land outside the frame. Where the source prints no
