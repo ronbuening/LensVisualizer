@@ -318,9 +318,11 @@ describe("aberrationControl analysis plumbing", () => {
       sharpPupils.maxAbsEpShiftMm,
       "ring should change entrance-pupil aberration",
     );
+    expect(softPupils.maxAbsXpShiftMm).not.toBeNull();
+    expect(sharpPupils.maxAbsXpShiftMm).not.toBeNull();
     expectMeaningfulDifference(
-      softPupils.maxAbsXpShiftMm,
-      sharpPupils.maxAbsXpShiftMm,
+      softPupils.maxAbsXpShiftMm!,
+      sharpPupils.maxAbsXpShiftMm!,
       "ring should change exit-pupil aberration",
     );
   });

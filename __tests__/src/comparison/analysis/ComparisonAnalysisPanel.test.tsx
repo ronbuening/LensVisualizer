@@ -227,6 +227,23 @@ describe("ComparisonAnalysisPanel", () => {
     expect(dispatch).not.toHaveBeenCalled();
   });
 
+  it("shows where the exit-pupil profile ends in the Pupils overlay", () => {
+    installMatchMediaMock();
+    const LA = build(CATALOG_CONSTRUCTION_FIXTURES["nikon-reflex-nikkor-c-500mm-f8"]);
+    const LB = buildSimplePositiveElementLens("workspace-b");
+    const { store } = renderPanel(LA, LB, { analysisDrawerTab: "pupils", analysisPresentation: "overlay" });
+
+    act(() => {
+      store.publish("a", feedFor(LA));
+      store.publish("b", feedFor(LB));
+    });
+
+    expect(screen.getByRole("figure", { name: "Pupil shift, both lenses" })).toBeTruthy();
+    expect(screen.getByText(/Exit-pupil profile ends at 2\.15° \(87\.5% of the half-field\)/).textContent).toContain(
+      "The first missing sample is at 2.31° (93.75%), where the annulus ray pair is incomplete.",
+    );
+  });
+
   it("replaces the two MTF charts with one overlay and keeps each lens's chart for export", () => {
     installMatchMediaMock();
     mtfWorker.result = syntheticMtfResult();

@@ -68,6 +68,7 @@ import {
   computeFieldGeometryAtState,
   conjugateKForRuntimeLens as conjugateK,
   entrancePupilAtState,
+  prepareAnnularExitPupil,
   solveChiefRayForRuntimeLens as solveChiefRay,
 } from "../../../src/optics/state/fieldAdapters.js";
 import { doLayoutForRuntimeLens as doLayout } from "../../../src/optics/state/runtimeAdapters.js";
@@ -1112,20 +1113,18 @@ describe("mirror optics support", () => {
 
     it("places a concentric mirror's exit pupil at its stop although the chief ray is blocked", () => {
       const L = obstructedConcentricMirror();
-      const profiles = computeBothPupilAberrationProfiles(
-        analysisRequestAt(L, {
-          focusT: 0,
-          zoomT: 0,
-          fieldGeometry: { ...computeFieldGeometryAtState(0, 0, L), halfFieldDeg: 2 },
-          sampling: { pupilAberrationSampleCount: 5 },
-        }),
-      );
+      const fieldGeometry = { ...computeFieldGeometryAtState(0, 0, L), halfFieldDeg: 2 };
+      const request = analysisRequestAt(L, { fieldGeometry, sampling: { pupilAberrationSampleCount: 5 } });
+      const profiles = computeBothPupilAberrationProfiles(request);
+      const annular = prepareAnnularExitPupil(request.preparedGeometry, fieldGeometry);
 
-      /* Every chief ray returns through the centre of curvature, where the stop sits 100 mm in front of the image
-       * plane, and each reference pair is symmetric about it: the pupil has no aberration at any field. */
-      expect(profiles.xp.paraxialXpZRelLastSurf).toBeCloseTo(-100, 6);
+      /* The pair bisects through the stop at the centre of curvature for every field. The stop is at −100 mm
+       * in global z relative to the image plane. The returning beam travels along −z, so the profile reports +100 mm. */
+      expect(annular?.baseline?.position).toBeCloseTo(-100, 6);
+      expect(annular?.at(2)?.position).toBeCloseTo(-100, 6);
+      expect(profiles.xp.paraxialXpZRelLastSurf).toBeCloseTo(100, 6);
       expect(profiles.maxAbsXpShiftMm).toBeLessThan(1e-6);
-      expect(profiles.xp.samples.at(-1)!.xpZRelLastSurf).toBeCloseTo(-100, 6);
+      expect(profiles.xp.samples.at(-1)!.xpZRelLastSurf).toBeCloseTo(100, 6);
     });
 
     it("solves the launch through a stop that sits behind refracting surfaces", () => {

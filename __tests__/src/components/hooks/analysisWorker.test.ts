@@ -151,6 +151,30 @@ describe("analysis worker scheduler", () => {
     },
   );
 
+  it("delivers a missing exit-pupil position, shift and reason through the worker", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["nikon-reflex-nikkor-c-500mm-f8"]);
+    const run = createAnalysisJobHandler(buildCanonicalLens(structuredClone(canonicalLensFromRuntime(lens))));
+    const method = "computeBothPupilAberrationProfiles";
+    const reply = structuredClone(
+      run({
+        method,
+        state: {
+          ...job(1, method, 0).state,
+          currentEPSD: lens.EP.epSD,
+          currentPhysStopSD: lens.stopPhysSD,
+          dynamicEFL: lens.EFL,
+        },
+      }),
+    ) as AnalysisResult<typeof method>;
+    expect(reply.xp.samples.at(-1)).toMatchObject({
+      fieldFrac: 1,
+      xpZRelLastSurf: null,
+      xpShiftMm: null,
+      reason: "incomplete-annulus-pair",
+    });
+    expect(reply.maxAbsXpShiftMm).toBe(0.08249011506538295);
+  });
+
   it("refuses axial coma in the worker for a side-focus mirror", () => {
     const lens = build(CATALOG_CONSTRUCTION_FIXTURES["reference-newtonian-side-focus"]);
     const run = createAnalysisJobHandler(buildCanonicalLens(structuredClone(canonicalLensFromRuntime(lens))));

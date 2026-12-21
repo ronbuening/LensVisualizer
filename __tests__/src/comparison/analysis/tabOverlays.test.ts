@@ -9,7 +9,8 @@ import {
   type TabOverlayReading,
 } from "../../../../src/comparison/analysis/tabOverlays.js";
 import { createAnalysisComputationContext } from "../../../../src/optics/analysis.js";
-import { analysisRequestForLens, buildSimplePositiveElementLens } from "../../optics/testLensFixtures.js";
+import { CATALOG_CONSTRUCTION_FIXTURES } from "../../optics/constructionFixtures.js";
+import { analysisRequestForLens, build, buildSimplePositiveElementLens } from "../../optics/testLensFixtures.js";
 
 const context = createAnalysisComputationContext(analysisRequestForLens(buildSimplePositiveElementLens()));
 const read = (reading: TabOverlayReading) => {
@@ -51,6 +52,19 @@ describe("tab overlay readers", () => {
     expect(series.illumination[0].points.at(-1)!.x).toBeCloseTo(100, 6);
     expect(metrics.unvignetted?.value).toBeCloseTo(curve.samples.at(-1)!.unvignettedFraction! * 100, 9);
     expect(readVignettingOverlay({ ...curve, available: false })).toHaveProperty("unavailable");
+  });
+
+  it("leaves gaps in the exit-pupil series and reports its measured maximum", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["nikon-reflex-nikkor-c-500mm-f8"]);
+    const profiles = createAnalysisComputationContext(
+      analysisRequestForLens(lens),
+    ).computeBothPupilAberrationProfiles();
+    const { series, metrics } = read(readPupilOverlay(profiles));
+
+    expect(series.shift[1].points.slice(-3)).toEqual([{ x: 87.5, y: 0.08249011506538295 }, null, null]);
+    expect(metrics.exit?.value).toBe(0.08249011506538295);
+    expect(series.shift[0].points.at(-1)).toEqual({ x: 100, y: profiles.ep.samples.at(-1)?.epShiftMm });
+    expect(metrics.entrance?.value).toBe(profiles.maxAbsEpShiftMm);
   });
 
   it("omits a telecentric exit pupil and says why its row is empty", () => {

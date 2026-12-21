@@ -11,6 +11,7 @@ import type {
   ComparisonLineSeries,
 } from "../../components/display/analysis/charts/ComparisonLineChart.js";
 import type { ChartPoint } from "../../components/display/analysis/charts/chartMath.js";
+import { exitPupilCoverageNote } from "../../components/display/analysis/pupilCoverageNote.js";
 import type { ScorecardFormat, ScorecardMetric } from "./scorecard.js";
 
 export interface TabOverlayMetric {
@@ -22,7 +23,7 @@ export interface TabOverlayMetric {
 
 /** One lens's contribution: its curves per chart and its values per metric, or why it has none. */
 export type TabOverlayReading =
-  | { series: Record<string, ComparisonLineSeries[]>; metrics: Record<string, ScorecardMetric> }
+  | { series: Record<string, ComparisonLineSeries[]>; metrics: Record<string, ScorecardMetric>; notice?: string }
   | { unavailable: string };
 
 export interface TabOverlaySpec {
@@ -217,8 +218,21 @@ export const PUPIL_OVERLAY: TabOverlaySpec = {
  */
 export function readPupilOverlay(profiles: AnalysisResult<"computeBothPupilAberrationProfiles">): TabOverlayReading {
   if (profiles.ep.samples.length < 2) return { unavailable: "Pupil shift needs a collimated object beam." };
-  const telecentric = !Number.isFinite(profiles.xp.paraxialXpZRelLastSurf);
+  const { maxAbsXpShiftMm } = profiles;
+  const telecentric = maxAbsXpShiftMm !== null && !Number.isFinite(profiles.xp.paraxialXpZRelLastSurf);
+  let hasMissingSamples = false;
+  const exitPoints = telecentric
+    ? null
+    : profiles.xp.samples.map((sample) => {
+        if (sample.xpShiftMm === null) {
+          hasMissingSamples = true;
+          return null;
+        }
+        return { x: sample.fieldFrac * 100, y: sample.xpShiftMm };
+      });
+  const notice = hasMissingSamples ? exitPupilCoverageNote(profiles.xp.samples) : null;
   return {
+    ...(notice ? { notice } : {}),
     series: {
       shift: [
         {
@@ -226,20 +240,16 @@ export function readPupilOverlay(profiles: AnalysisResult<"computeBothPupilAberr
           label: "Entrance pupil",
           points: profiles.ep.samples.map((sample) => ({ x: sample.fieldFrac * 100, y: sample.epShiftMm })),
         },
-        ...(telecentric
-          ? []
-          : [
-              {
-                key: "exit",
-                label: "Exit pupil",
-                points: profiles.xp.samples.map((sample) => ({ x: sample.fieldFrac * 100, y: sample.xpShiftMm })),
-              },
-            ]),
+        ...(exitPoints ? [{ key: "exit", label: "Exit pupil", points: exitPoints }] : []),
       ],
     },
     metrics: {
       entrance: value(profiles.maxAbsEpShiftMm),
-      exit: telecentric ? value(null, "The exit pupil is at infinity (telecentric).") : value(profiles.maxAbsXpShiftMm),
+      exit: telecentric
+        ? value(null, "The exit pupil is at infinity (telecentric).")
+        : maxAbsXpShiftMm === null
+          ? value(null, "The annulus ray pair does not define an exit-pupil shift at any sampled field.")
+          : value(maxAbsXpShiftMm),
       position: value(profiles.ep.paraxialEpZRelStop),
     },
   };

@@ -80,8 +80,9 @@ export default function OverlayComparison({ spec, readings, ...props }: OverlayC
   /** A lens's notices, guard or progress; null when it has nothing to say, so the row can drop out. */
   const state = ([column, reading]: (typeof columns)[number]) => {
     const reason = column.session.guard?.text ?? (reading && "unavailable" in reading ? reading.unavailable : null);
+    const notice = reading && "series" in reading && !column.session.guard ? reading.notice : null;
     const pending = !reason && reading === undefined;
-    if (!column.session.notices.length && !reason && !pending) return null;
+    if (!column.session.notices.length && !notice && !reason && !pending) return null;
     return (
       <>
         {column.session.notices.map((notice) => (
@@ -89,6 +90,7 @@ export default function OverlayComparison({ spec, readings, ...props }: OverlayC
             {notice}
           </AnalysisNotice>
         ))}
+        {notice ? <AnalysisNotice t={t}>{notice}</AnalysisNotice> : null}
         {reason ? <AnalysisNotice t={t}>{reason}</AnalysisNotice> : null}
         {pending ? <AnalysisPending t={t} /> : null}
       </>

@@ -10,6 +10,7 @@
  * combined pass; only Both-specific behavior (its own sampleCount clamp, its
  * precomputed-geometry shortcut, current-state baselines, folded fixtures) is.
  */
+import { createHash } from "node:crypto";
 import { describe, it, expect } from "vitest";
 import {
   computePupilAberrationProfile,
@@ -17,6 +18,8 @@ import {
   computeBothPupilAberrationProfiles,
   PUPIL_ABERRATION_SAMPLE_COUNT,
 } from "../../../../../src/optics/analysis/pupils/pupilAberration.js";
+import { CATALOG_CONSTRUCTION_FIXTURES } from "../../constructionFixtures.js";
+import { annularFieldReference } from "../../../../../src/optics/field/annularFieldReference.js";
 import { computeAnalysisFieldGeometryAtState } from "../../../../../src/optics/state/fieldAdapters.js";
 import MinoltaAF100MacroRaw from "../../../../../src/lens-data/minolta/MinoltaAF100mmf28Macro.data.js";
 import ReferenceAnnularObscuredMirrorRaw from "../../../../../src/lens-data/reference/ReferenceAnnularObscuredMirror.data.js";
@@ -135,7 +138,7 @@ describe("computePupilAberrationProfile — pre-computed geometry shortcut", () 
     const withoutGeom = computePupilAberrationProfile(analysisRequestAt(L, { focusT: 0, zoomT: 0 }));
     expect(withGeom.halfFieldDeg).toBeCloseTo(withoutGeom.halfFieldDeg, 10);
     expect(withGeom.paraxialEpZRelStop).toBeCloseTo(withoutGeom.paraxialEpZRelStop, 10);
-    expect(withGeom.maxAbsShiftMm).toBeCloseTo(withoutGeom.maxAbsShiftMm, 10);
+    expect(withGeom.maxAbsShiftMm).toBeCloseTo(withoutGeom.maxAbsShiftMm!, 10);
     for (let i = 0; i < withGeom.samples.length; i++) {
       expect(withGeom.samples[i].chiefRayCorrection).toBeCloseTo(withoutGeom.samples[i].chiefRayCorrection, 8);
       expect(withGeom.samples[i].epShiftMm).toBeCloseTo(withoutGeom.samples[i].epShiftMm, 8);
@@ -186,8 +189,8 @@ describe("computeExitPupilAberrationProfile — structure", () => {
     const L = sharedSonnar50f15();
     const { samples } = computeExitPupilAberrationProfile(analysisRequestAt(L, { focusT: 0, zoomT: 0 }));
     for (const s of samples) {
-      expect(isFinite(s.xpZRelLastSurf)).toBe(true);
-      expect(isFinite(s.xpShiftMm)).toBe(true);
+      expect(Number.isFinite(s.xpZRelLastSurf)).toBe(true);
+      expect(Number.isFinite(s.xpShiftMm)).toBe(true);
     }
   });
 });
@@ -208,7 +211,7 @@ describe("computeExitPupilAberrationProfile — profile metadata", () => {
     const profile = computeExitPupilAberrationProfile(analysisRequestAt(L, { focusT: 0, zoomT: 0 }));
     expect(profile.paraxialXpZRelLastSurf).toBeCloseTo(L.xpZRelLastSurf, 10);
     expect(profile.halfFieldDeg).toBeGreaterThan(0);
-    const expected = Math.max(...profile.samples.map((s) => Math.abs(s.xpShiftMm)));
+    const expected = Math.max(...profile.samples.map((s) => Math.abs(s.xpShiftMm!)));
     expect(profile.maxAbsShiftMm).toBeCloseTo(expected, 10);
     expect(profile.maxAbsShiftMm).toBeGreaterThanOrEqual(0);
   });
@@ -229,10 +232,10 @@ describe("computeExitPupilAberrationProfile — pre-computed geometry shortcut",
     const withoutGeom = computeExitPupilAberrationProfile(analysisRequestAt(L, { focusT: 0, zoomT: 0 }));
     expect(withGeom.halfFieldDeg).toBeCloseTo(withoutGeom.halfFieldDeg, 10);
     expect(withGeom.paraxialXpZRelLastSurf).toBeCloseTo(withoutGeom.paraxialXpZRelLastSurf, 10);
-    expect(withGeom.maxAbsShiftMm).toBeCloseTo(withoutGeom.maxAbsShiftMm, 10);
+    expect(withGeom.maxAbsShiftMm).toBeCloseTo(withoutGeom.maxAbsShiftMm!, 10);
     for (let i = 0; i < withGeom.samples.length; i++) {
-      expect(withGeom.samples[i].xpZRelLastSurf).toBeCloseTo(withoutGeom.samples[i].xpZRelLastSurf, 8);
-      expect(withGeom.samples[i].xpShiftMm).toBeCloseTo(withoutGeom.samples[i].xpShiftMm, 8);
+      expect(withGeom.samples[i].xpZRelLastSurf).toBeCloseTo(withoutGeom.samples[i].xpZRelLastSurf!, 8);
+      expect(withGeom.samples[i].xpShiftMm).toBeCloseTo(withoutGeom.samples[i].xpShiftMm!, 8);
     }
   });
 });
@@ -309,12 +312,12 @@ describe("computeBothPupilAberrationProfiles — agreement with separate functio
       expect(both.xp.samples).toHaveLength(xp.samples.length);
       expect(both.xp.paraxialXpZRelLastSurf).toBeCloseTo(xp.paraxialXpZRelLastSurf, 10);
       expect(both.xp.halfFieldDeg).toBeCloseTo(xp.halfFieldDeg, 10);
-      expect(both.xp.maxAbsShiftMm).toBeCloseTo(xp.maxAbsShiftMm, 8);
+      expect(both.xp.maxAbsShiftMm).toBeCloseTo(xp.maxAbsShiftMm!, 8);
       for (let i = 0; i < xp.samples.length; i++) {
         expect(both.xp.samples[i].fieldFrac).toBe(xp.samples[i].fieldFrac);
         expect(both.xp.samples[i].fieldDeg).toBeCloseTo(xp.samples[i].fieldDeg, 10);
-        expect(both.xp.samples[i].xpZRelLastSurf).toBeCloseTo(xp.samples[i].xpZRelLastSurf, 8);
-        expect(both.xp.samples[i].xpShiftMm).toBeCloseTo(xp.samples[i].xpShiftMm, 8);
+        expect(both.xp.samples[i].xpZRelLastSurf).toBeCloseTo(xp.samples[i].xpZRelLastSurf!, 8);
+        expect(both.xp.samples[i].xpShiftMm).toBeCloseTo(xp.samples[i].xpShiftMm!, 8);
       }
     },
   );
@@ -352,36 +355,128 @@ describe("computeBothPupilAberrationProfiles — current-state pupil baselines",
 
 describe("computeBothPupilAberrationProfiles — folded fixtures", () => {
   const foldedFixtures = [
-    ["annular obscured mirror", ReferenceAnnularObscuredMirrorRaw],
-    ["cassegrain back focus", ReferenceCassegrainBackFocusRaw],
-    ["gregorian secondary", ReferenceGregorianSecondaryRaw],
-    ["maksutov cassegrain meniscus", ReferenceMaksutovCassegrainMeniscusRaw],
-    ["newtonian side focus", ReferenceNewtonianSideFocusRaw],
+    ["annular obscured mirror", ReferenceAnnularObscuredMirrorRaw, []],
+    ["cassegrain back focus", ReferenceCassegrainBackFocusRaw, [1, 2, 3, 4]],
+    ["gregorian secondary", ReferenceGregorianSecondaryRaw, [2, 3, 4]],
+    ["maksutov cassegrain meniscus", ReferenceMaksutovCassegrainMeniscusRaw, [2, 3, 4]],
+    ["newtonian side focus", ReferenceNewtonianSideFocusRaw, []],
   ] as const;
 
-  it.each(foldedFixtures)("computes finite folded pupil profiles for %s", (_label, raw) => {
+  it.each(foldedFixtures)("reports measured or explicitly missing pupil shifts for %s", (_label, raw, missing) => {
     const L = build(raw);
     expect(L.isFoldedOptics).toBe(true);
 
-    const profiles = computeBothPupilAberrationProfiles(
-      analysisRequestAt(L, { focusT: 0, zoomT: 0, sampling: { pupilAberrationSampleCount: 5 } }),
-    );
+    const geometry = computeAnalysisFieldGeometryAtState(0, 0, L);
+    const request = analysisRequestAt(L, { fieldGeometry: geometry, sampling: { pupilAberrationSampleCount: 5 } });
+    const profiles = computeBothPupilAberrationProfiles(request);
 
     expect(profiles.ep.samples).toHaveLength(5);
-    expect(profiles.xp.samples).toHaveLength(5);
+    expect(profiles.xp.samples.map((sample) => sample.fieldFrac)).toEqual([0, 0.25, 0.5, 0.75, 1]);
+    expect(profiles.xp.samples.flatMap((sample, i) => (sample.xpShiftMm === null ? [i] : []))).toEqual(missing);
     expect(profiles.halfFieldDeg).toBeGreaterThan(0);
     expect(Number.isFinite(profiles.maxAbsEpShiftMm)).toBe(true);
-    expect(Number.isFinite(profiles.maxAbsXpShiftMm)).toBe(true);
 
     for (const sample of profiles.ep.samples) {
       expect(Number.isFinite(sample.fieldDeg)).toBe(true);
       expect(Number.isFinite(sample.chiefRayCorrection)).toBe(true);
       expect(Number.isFinite(sample.epShiftMm)).toBe(true);
     }
+    const measuredShifts: number[] = [];
     for (const sample of profiles.xp.samples) {
       expect(Number.isFinite(sample.fieldDeg)).toBe(true);
-      expect(Number.isFinite(sample.xpShiftMm)).toBe(true);
+      if (sample.xpShiftMm !== null) {
+        expect(Number.isFinite(sample.xpShiftMm)).toBe(true);
+        measuredShifts.push(Math.abs(sample.xpShiftMm));
+      } else {
+        const reference = annularFieldReference(request.preparedGeometry, { fieldAngleDeg: sample.fieldDeg, geometry });
+        expect(sample.reason).toBe(reference?.whole ? "annular-pupil-undefined" : "incomplete-annulus-pair");
+        expect(sample.xpZRelLastSurf).toBeNull();
+      }
     }
+    expect(profiles.maxAbsXpShiftMm).toBe(measuredShifts.length ? Math.max(...measuredShifts) : null);
+  });
+
+  it("reports the returning beam's negative exit-pupil shift at quarter field", () => {
+    const L = build(ReferenceAnnularObscuredMirrorRaw);
+    const request = analysisRequestAt(L, { sampling: { pupilAberrationSampleCount: 5 } });
+    const { samples } = computeBothPupilAberrationProfiles(request).xp;
+
+    expect(samples[1].fieldFrac).toBe(0.25);
+    // Independent meridional trace in review1, signed along the final leg.
+    expect(samples[1].xpShiftMm).toBeCloseTo(-217.555737, 6);
+  });
+});
+
+describe("production reflex exit pupils", () => {
+  // SHA-256 covers every whole sample (field, position and shift) on the default 17-point grid.
+  // Captured before changing the profile so the whole-sample values must match byte for byte.
+  const baseline = [
+    [
+      "nikon-reflex-nikkor-1000mm-f11",
+      [],
+      "50454570605e5814133d35f1889140ca8118c3641dc7466d03673db7ad5f0677",
+      4.276447922232904,
+    ],
+    [
+      "nikon-reflex-nikkor-c-500mm-f8",
+      [0.9375, 1],
+      "ced565bddfd05c24125c6fb2de1d35eade2726cff43a6c02544094fb64166fbe",
+      0.08249011506538295,
+    ],
+    [
+      "nikon-reflex-nikkor-500mm-f8-new",
+      [],
+      "e1ab508778c3b9ca7cba92cbc51e4a6d0494ec4a9fbf56246d745563f8782255",
+      1.6572859188255933,
+    ],
+    [
+      "minolta-af-reflex-500mm-f8",
+      [0.6875, 0.75, 0.8125, 0.875, 0.9375, 1],
+      "9414d2365e8ab8d21389e2fb9bf54dc0d736a7520677f276742367758893ab7c",
+      0.3246644268700436,
+    ],
+    [
+      "minolta-250mm-f56-rf",
+      [0.75, 0.8125, 0.875, 0.9375, 1],
+      "dcf500898aae92ce464679ccb1bd708c4378a34858eac1b154e74cf6bd8e5a41",
+      0.10397828093391581,
+    ],
+    [
+      "carl-zeiss-mirotar-500f45",
+      [1],
+      "b824ef31d8f4dc7d197d6fd201db125900cf240c4ae7354ece8287611dba382a",
+      0.7740449742012174,
+    ],
+    ["vivitar-s1-450-f45", [], "90168d028dac96abc56a1d49a859a77d129ff2287df153c02644cd2ae5337c17", 0.4831977112346806],
+  ] as const;
+
+  it.each(baseline)("keeps only whole annulus-pair samples for %s", (key, missing, wholeDigest, oldMax) => {
+    const L = build(CATALOG_CONSTRUCTION_FIXTURES[key]);
+    const geometry = computeAnalysisFieldGeometryAtState(0, 0, L);
+    const request = analysisRequestAt(L, { fieldGeometry: geometry });
+    const profiles = computeBothPupilAberrationProfiles(request);
+    const whole = [];
+    const lostFields = [];
+    for (const sample of profiles.xp.samples) {
+      const reference = annularFieldReference(request.preparedGeometry, { fieldAngleDeg: sample.fieldDeg, geometry });
+      if (reference?.whole) {
+        whole.push(sample);
+      } else {
+        lostFields.push(sample.fieldFrac);
+        expect.soft(sample).toMatchObject({
+          xpShiftMm: null,
+          xpZRelLastSurf: null,
+          reason: "incomplete-annulus-pair",
+        });
+      }
+    }
+    expect(lostFields).toEqual(missing);
+    expect(createHash("sha256").update(JSON.stringify(whole)).digest("hex")).toBe(wholeDigest);
+    const max = Math.max(...whole.map((s) => Math.abs(s.xpShiftMm!)));
+    expect(max).toBe(oldMax);
+    expect(profiles.xp.maxAbsShiftMm).toBe(max);
+    expect(profiles.maxAbsXpShiftMm).toBe(max);
+    expect(computeExitPupilAberrationProfile(request)).toStrictEqual(profiles.xp);
   });
 });
 
@@ -405,15 +500,15 @@ describe("computeBothPupilAberrationProfiles — below one degree", () => {
     // Pupil shifts grow as the square of the field near the axis.
     const square = (0.99 / 1.01) ** 2;
     expect(ep.samples[at(0.99)].epShiftMm / ep.samples[at(1.01)].epShiftMm).toBeCloseTo(square, 3);
-    expect(xp.samples[at(0.99)].xpShiftMm / xp.samples[at(1.01)].xpShiftMm).toBeCloseTo(square, 2);
+    expect(xp.samples[at(0.99)].xpShiftMm! / xp.samples[at(1.01)].xpShiftMm!).toBeCloseTo(square, 2);
   });
 
   it("tends to the paraxial pupils without noise as the field goes to zero", () => {
     for (let i = 2; i < ep.samples.length; i++) {
       expect(ep.samples[i].epShiftMm).toBeGreaterThan(ep.samples[i - 1].epShiftMm);
-      expect(Math.abs(xp.samples[i].xpShiftMm)).toBeGreaterThan(Math.abs(xp.samples[i - 1].xpShiftMm));
+      expect(Math.abs(xp.samples[i].xpShiftMm!)).toBeGreaterThan(Math.abs(xp.samples[i - 1].xpShiftMm!));
     }
     expect(Math.abs(ep.samples[1].epShiftMm)).toBeLessThan(1e-3);
-    expect(Math.abs(xp.samples[1].xpShiftMm)).toBeLessThan(1e-4);
+    expect(Math.abs(xp.samples[1].xpShiftMm!)).toBeLessThan(1e-4);
   });
 });

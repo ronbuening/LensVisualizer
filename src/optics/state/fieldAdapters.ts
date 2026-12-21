@@ -372,25 +372,29 @@ const ANNULAR_EXIT_PUPIL_BASELINE_FIELD_FRACTION = 0.01;
  *
  * @param state - prepared geometry for the current controls
  * @param geometry - optional field geometry whose half-field the samples span
- * @returns the stop zone, near-axis baseline and per-field samples, or null for a clear stop. A sample requires
- *   both rays and gives the position relative to their reporting plane (the image plane for a folded path).
+ * @returns the stop zone, near-axis baseline and per-field pair completeness and projection, or null for a clear
+ *   stop. A projection requires both rays and gives the position relative to their reporting plane (the image
+ *   plane for a folded path).
  */
 export function prepareAnnularExitPupil(state: PreparedGeometry, geometry?: FieldGeometryState) {
   const zone = annularStopZoneForState(state);
   if (!zone) return null;
   const fieldGeometry = geometry ?? computeAnalysisFieldGeometry(state);
-  const at = (fieldAngleDeg: number) => {
+  const evaluate = (fieldAngleDeg: number) => {
     const reference = annularFieldReference(state, { fieldAngleDeg, geometry: fieldGeometry });
-    if (!reference?.whole) return null;
+    if (!reference?.whole) return { whole: false, sample: null };
     const [upper, lower] = reference.rays;
     // eslint-disable-next-line no-restricted-syntax -- slope of the bisector of two traced rays, not a field launch
     const bisectorSlope = Math.tan((Math.atan(upper.uy) + Math.atan(lower.uy)) / 2);
-    if (!(Math.abs(upper.uy - lower.uy) > 1e-12) || !(Math.abs(bisectorSlope) > 1e-9)) return null;
+    if (!(Math.abs(upper.uy - lower.uy) > 1e-12) || !(Math.abs(bisectorSlope) > 1e-9)) {
+      return { whole: true, sample: null };
+    }
     const crossing = (lower.y - upper.y) / (upper.uy - lower.uy);
     const position = crossing - (upper.y + upper.uy * crossing) / bisectorSlope;
-    return Number.isFinite(position) ? { position, rays: reference.rays } : null;
+    return { whole: true, sample: Number.isFinite(position) ? { position, rays: reference.rays } : null };
   };
-  return { zone, baseline: at(fieldGeometry.halfFieldDeg * ANNULAR_EXIT_PUPIL_BASELINE_FIELD_FRACTION), at };
+  const at = (fieldAngleDeg: number) => evaluate(fieldAngleDeg).sample;
+  return { zone, baseline: at(fieldGeometry.halfFieldDeg * ANNULAR_EXIT_PUPIL_BASELINE_FIELD_FRACTION), at, evaluate };
 }
 
 /**

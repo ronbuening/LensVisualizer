@@ -82,7 +82,16 @@ vi.mock("../../../../../src/optics/analysis/pupils/pupilAberration.js", async (i
 });
 
 const preparedState = mockPreparedState as PreparedOpticalState;
-const lens = { N: 2, EFL: 50, EP: { epSD: 5 }, isZoom: false, elements: [] } as unknown as RuntimeLens;
+const lens = {
+  N: 2,
+  EFL: 50,
+  EP: { epSD: 5 },
+  S: [{ sd: 5 }, { sd: 5 }],
+  stopIdx: 0,
+  isFoldedOptics: false,
+  isZoom: false,
+  elements: [],
+} as unknown as RuntimeLens;
 const fieldGeometry = { halfFieldDeg: 12, yRatio: 1, b: 1, epRatio: 1 };
 
 const distortionSamples = [
