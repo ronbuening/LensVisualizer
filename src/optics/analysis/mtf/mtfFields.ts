@@ -17,17 +17,19 @@ import {
   computeFieldGeometryAtState,
   solveFieldAnglesForImageHeightsAccurateForRuntimeLens,
 } from "../../state/fieldAdapters.js";
-import { MAX_FIELD_LAUNCH_DEG } from "../../field/projection.js";
+import { MAX_FIELD_LAUNCH_DEG, projectionLaunchSlopeForField } from "../../field/projection.js";
 import { halfFieldAtZoom } from "../../state/stationTables.js";
 import { isFiniteOnlyFocus } from "../../state/focusDistance.js";
 import { solveScalarRoot } from "../../math/rootSolve.js";
 import { traceEngineRay } from "../../trace/rayAdapters.js";
+import { annularStopZoneForState } from "../../field/geometry.js";
 import type { PreparedGeometry } from "../../types.js";
 import {
   findMtfFieldFootprint,
   mtfImagePoint,
   mtfLaunchRay,
   mtfTraceOptions,
+  mtfUsesDesignReference,
   prepareMtfFieldLaunch,
 } from "./mtfTracing.js";
 
@@ -135,7 +137,17 @@ export function resolveMtfFieldGeometry(
     if (extended && risesSteadily(beyond.reference, edge, extended)) edge = extended;
   }
   const capped = (height: number) => (formatRadius !== null ? Math.min(formatRadius, height) : height);
+  let annularPlateScaleMm: number | undefined;
+  if (mtfUsesDesignReference(state) && annularStopZoneForState(state)) {
+    const angle = Math.min(0.01, edge.angle);
+    const slope = projectionLaunchSlopeForField({ projection: state.lens.projection.config }, angle);
+    if (slope.status !== "out-of-domain") {
+      const scale = chiefHeight(angle) / Math.abs(slope.uField);
+      if (Number.isFinite(scale) && scale > 0) annularPlateScaleMm = scale;
+    }
+  }
   return {
+    ...(annularPlateScaleMm !== undefined ? { annularPlateScaleMm } : {}),
     referenceHeightMm: formatRadius ?? edge.height,
     modeledEdgeHeightMm: capped(edge.height),
     modeledEdgeAngleDeg: edge.angle,
@@ -337,7 +349,7 @@ export function resolveMtfFieldTargets(
       target.fieldAngleDeg = solution.status === "converged" ? solution.root : null;
     }
   };
-  if (!infinity) {
+  if (!infinity || mtfUsesDesignReference(state)) {
     solveOnChief(solvable, 0, geometry.modeledEdgeAngleDeg);
     return targets;
   }
@@ -394,6 +406,12 @@ export function mtfChiefHeight(
   support: MtfSupport,
   checkApertures = true,
 ): MtfChiefHeight {
+  if (mtfUsesDesignReference(state)) {
+    return (fieldAngleDeg) => {
+      const point = prepareMtfFieldLaunch(state, options, support, fieldAngleDeg)?.referenceAt?.(0);
+      return point ? Math.hypot(point.x, point.y) : NaN;
+    };
+  }
   const checked = mtfTraceOptions(state, options, support, support.spectralLines[0]);
   const traceOptions = checkApertures ? checked : { ...checked, checkSemiDiameter: false, stopOnClip: false };
   return (fieldAngleDeg) => {
@@ -420,6 +438,7 @@ export function mtfChiefHeight(
  */
 export function mtfBeamHeight(state: PreparedGeometry, options: MtfOptions, support: MtfSupport): MtfChiefHeight {
   const transmitted = mtfChiefHeight(state, options, support);
+  if (mtfUsesDesignReference(state)) return transmitted;
   const reference = mtfChiefHeight(state, options, support, false);
   return (fieldAngleDeg) => {
     const height = transmitted(fieldAngleDeg);

@@ -101,7 +101,7 @@ export function MtfSettingsNotice({ model, t }: MtfSectionProps) {
 
 /** The charted state in one line, then the notes that qualify this lens's spectrum and image plane. */
 export function MtfLensHeader({ model, t }: MtfSectionProps) {
-  const { view, options, support, fNumber, focalLengthMm, shown, vignetting, spectrum, updatePreferences } = model;
+  const { L, view, options, support, fNumber, focalLengthMm, shown, vignetting, spectrum, updatePreferences } = model;
   const muted = mutedStyle(t);
   return (
     <>
@@ -111,6 +111,11 @@ export function MtfLensHeader({ model, t }: MtfSectionProps) {
           : headerLine(options, support.referenceWavelengthNm, fNumber, focalLengthMm, shown, vignetting)}
       </p>
       {view !== "zoom" && spectrum.note ? <p style={muted}>{spectrum.note}</p> : null}
+      {L.isFoldedOptics && shown?.focus ? (
+        <p style={muted}>
+          A positive shift follows the +z image-plane normal and shortens the final leg of a returning beam.
+        </p>
+      ) : null}
       {view !== "zoom" ? (
         <ImagePlaneNote result={shown} t={t} onUseAuto={() => updatePreferences({ focus: "auto" })} />
       ) : null}
@@ -261,7 +266,7 @@ export function MtfModelActions({ model, t }: MtfSectionProps) {
       disabledReason={dataDisabledReason}
       comparison={preferences.advanced ? comparisonShown : comparisonValues}
       comparisonFNumber={comparisonFNumber}
-      diffractionLimit={preferences.diffractionLimit && preferences.method === "diffraction"}
+      diffractionLimit={preferences.diffractionLimit && model.options.method === "diffraction"}
       getMtfLink={() => buildMtfLink(window.location.href, preferences)}
       chartRef={chartRef}
       view={view}
@@ -281,6 +286,10 @@ export function MtfModelActions({ model, t }: MtfSectionProps) {
                 zoomT: preparedState.zoomT,
                 focusT: view === "zoom" ? 0 : preparedState.focusT,
                 spectrumNote: spectrum.note,
+                diffractionUnavailable: model.diffractionUnavailable,
+                limitations: model.warningLimitations
+                  .filter(({ kind }) => kind === "folded-model" || kind === "traced-scale")
+                  .map(({ text }) => text),
                 link: buildMtfLink(window.location.href, preferences),
                 date: new Date(),
                 partial: isSweep
@@ -357,7 +366,7 @@ export function MtfDetails({ model, t }: MtfSectionProps) {
         comparisonLabel={comparisonLabel}
         comparisonFNumber={comparisonFNumber}
         mainLabel={fNumber ? `f/${formatFNumber(fNumber)} (main)` : "Main aperture"}
-        diffractionLimit={preferences.diffractionLimit && preferences.method === "diffraction"}
+        diffractionLimit={preferences.diffractionLimit && model.options.method === "diffraction"}
         pixelPitchUm={view === "frequency" ? preferences.pixelPitchUm : null}
         advanced={preferences.advanced}
         view={view}
@@ -407,7 +416,7 @@ export function MtfModelChart({ model, t, domain, crosshairX, onCrosshairChange 
       comparisonLabel={comparisonLabel}
       diagnostic={diagnostic}
       advanced={preferences.advanced}
-      diffractionLimit={preferences.diffractionLimit && preferences.method === "diffraction"}
+      diffractionLimit={preferences.diffractionLimit && model.options.method === "diffraction"}
       frequencyField={preferences.frequencyField}
       pixelPitchUm={preferences.pixelPitchUm}
       domain={domain}

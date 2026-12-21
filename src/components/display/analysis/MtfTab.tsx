@@ -31,6 +31,9 @@ export default function MtfTab({ t, ...input }: MtfTabProps) {
       <MtfControls
         t={t}
         preferences={preferences}
+        method={model.options.method}
+        diffractionUnavailable={model.diffractionUnavailable}
+        folded={input.L.isFoldedOptics}
         onChange={model.updatePreferences}
         slowFieldSteps={spectrum.spectrum !== "reference" && spectrum.spectrum !== "single"}
         comparisonFNumbers={model.comparisonFNumbers}

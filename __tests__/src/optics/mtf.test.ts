@@ -280,7 +280,6 @@ describe("MTF support", () => {
   const diffractive = prepareRuntimeState(build(FIXTURE_PAIRS.find((pair) => pair.family === "diffractive")!.v2), 0, 0);
   const pathCases = [
     { reason: "fisheye-projection", state: fisheye, message: /fisheye projections;.*projection mapping/i },
-    { reason: "folded-path", state: folded, message: /folded or mirror paths;.*optical-path lengths/i },
     {
       reason: "annular-aperture",
       state: { ...state, surfaces: state.surfaces.map((s, i) => (i === 1 ? { ...s, innerSd: 1 } : s)) },
@@ -339,10 +338,13 @@ describe("MTF support", () => {
     expect(support).toMatchObject({
       available: false,
       reason: "unsupported-path",
-      pathReasons: pathCases.map(({ reason }) => reason),
+      pathReasons: ["fisheye-projection", "diffractive-surface", "tilted-image-plane", "non-forward-image-plane"],
     });
     expect(support.message).toBe(
-      pathCases.map(({ state: target }) => assessMtfSupport(...mtfInputs(target, mtfTestOptions)).message).join(" "),
+      pathCases
+        .filter(({ reason }) => reason !== "annular-aperture" && reason !== "blocking-surface")
+        .map(({ state: target }) => assessMtfSupport(...mtfInputs(target, mtfTestOptions)).message)
+        .join(" "),
     );
   });
 
@@ -612,9 +614,18 @@ describe("geometric MTF", () => {
     expect(dark.fields[2]).toMatchObject({ status: "unavailable", reason: "outside-modeled-field" });
   });
   it("keeps an edge extension only while the unchecked chief's height keeps rising", () => {
-    const state = { lens: { source: { catalog: { imageCircleMm: 60 } } } } as unknown as Parameters<
-      typeof resolveMtfFieldGeometry
-    >[0];
+    const prepared = prepareRuntimeState(buildSimplePositiveElementLens(), 0, 0);
+    const withCircle = (imageCircleMm: number) => ({
+      ...prepared,
+      lens: {
+        ...prepared.lens,
+        source: {
+          ...prepared.lens.source,
+          catalog: { ...prepared.lens.source.catalog, imageCircleMm },
+        },
+      },
+    });
+    const state = withCircle(60);
     // Heights in mm equal the field angle in degrees: the chief clips at 10°, the beam goes dark at 20°.
     const chief = (angle: number) => (angle <= 10 ? angle : NaN);
     const lit = (height: (angle: number) => number) => (angle: number) => (angle <= 20 ? height(angle) : NaN);
@@ -628,12 +639,7 @@ describe("geometric MTF", () => {
     expect(kept.modeledEdgeHeightMm).toBeCloseTo(10, 6);
     expect(resolveMtfFieldGeometry(state, 8, chief)!.modeledEdgeHeightMm).toBeCloseTo(10, 6);
     // The extension stops at the format corner like the chief's own edge does.
-    const corner = resolveMtfFieldGeometry(
-      { lens: { source: { catalog: { imageCircleMm: 30 } } } } as unknown as typeof state,
-      8,
-      chief,
-      { reference: rising, beam: lit(rising) },
-    )!;
+    const corner = resolveMtfFieldGeometry(withCircle(30), 8, chief, { reference: rising, beam: lit(rising) })!;
     expect(corner).toMatchObject({ modeledEdgeHeightMm: 15, basis: "format-corner" });
     expect(corner.modeledEdgeAngleDeg).toBeCloseTo(15, 3);
   });

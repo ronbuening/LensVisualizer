@@ -24,11 +24,17 @@ import { findMtfFootprint } from "./mtfFootprint.js";
 import type { MtfFootprint } from "./mtfFootprint.js";
 import { traceRayClassification } from "../../trace/rayClassification.js";
 import { imageMirrorSymmetricAboutMeridian } from "../../trace/symmetry.js";
+import { annularFieldReference } from "../../field/annularFieldReference.js";
+import { annularStopZoneForState, foldedDesignPathForState } from "../../field/geometry.js";
+import { foldedImageLanding } from "../../trace/foldedImageLanding.js";
+import type { GeneralizedRayClass } from "../../trace/designPath.js";
 import { launchSurfaceForFieldDeg } from "../../field/projection.js";
-import { prepareAimedStopLatticeForState } from "../pupils/aimedPupil.js";
+import { prepareAimedPupilLaunchForState, prepareAimedStopLatticeForState } from "../pupils/aimedPupil.js";
 import type { AimedPupilFieldGeometry, AimedPupilSpectrum, AimedStopLattice } from "../pupils/aimedPupil.js";
 
 export interface MtfPupilRay extends MtfSpot {
+  /** Folded trace reduced to its final physical encounter for focus transfers. */
+  foldedTrace?: EngineTraceResult<"hits">;
   column: number;
   row: number;
   trace: Pick<
@@ -54,6 +60,10 @@ export interface MtfBundle {
   rays: MtfPupilRay[];
   /** Samples a rim, total internal reflection or a proven aperture miss stops, on either side of the stop. */
   blocked: number;
+  /** In lattice order. Generalized pupil samples retain the physical cause of each outcome. */
+  cellClasses?: (GeneralizedRayClass | "unaimed")[];
+  referenceAt?: (shiftMm: number) => MtfSpot | null;
+  foldedGeometry?: PreparedGeometry["traceGeometry"];
   /** Aimed samples whose full trace failed for another reason, or never reached the image plane. */
   failed: number;
   /** Stop samples no ray could be aimed at; 0 on the launch plane. */
@@ -95,6 +105,8 @@ export interface MtfFieldLaunch {
    * for a finite one. Null for a field launched from the bounding sphere, which keeps launch-plane sampling.
    */
   aim: AimedPupilFieldGeometry | null;
+  /** Actual reference image point on a generalized or annular path, as a function of normal shift. */
+  referenceAt?: (shiftMm: number) => MtfSpot | null;
 }
 
 /**
@@ -113,12 +125,26 @@ export function mtfImagePoint(
   trace: EngineTraceResult,
   imagePlaneZ = state.imgZ,
 ): MtfSpot | null {
+  if (state.traceGeometry.traversal.kind === "generalized") return mtfFoldedImagePoint(state, trace, imagePlaneZ);
   return state.lens.imageSurface === null
     ? mtfFlatImagePoint(state, trace, imagePlaneZ)
     : mtfCurvedImagePoint(state, trace, imagePlaneZ);
 }
 
-function mtfFlatImagePoint(state: PreparedGeometry, trace: EngineTraceResult, imagePlaneZ: number): MtfSpot | null {
+function mtfFoldedImagePoint(
+  state: PreparedGeometry,
+  trace: EngineTraceResult<"hits" | "diagnostics">,
+  imagePlaneZ: number,
+): MtfSpot | null {
+  const point = foldedImageLanding(state.traceGeometry, trace, imagePlaneZ - state.imgZ);
+  return point && { ...point, weight: bulkTransmissionForTrace(state.lens, trace.hits) };
+}
+
+function mtfFlatImagePoint(
+  state: PreparedGeometry,
+  trace: EngineTraceResult<"hits" | "diagnostics">,
+  imagePlaneZ: number,
+): MtfSpot | null {
   if (trace.status !== "ok" || Math.abs(trace.terminalDirection[2]) < 1e-12) return null;
   const distance = (imagePlaneZ - trace.terminalPoint[2]) / trace.terminalDirection[2];
   if (!(distance >= -1e-9)) return null;
@@ -130,7 +156,11 @@ function mtfFlatImagePoint(state: PreparedGeometry, trace: EngineTraceResult, im
   };
 }
 
-function mtfCurvedImagePoint(state: PreparedGeometry, trace: EngineTraceResult, imagePlaneZ: number): MtfSpot | null {
+function mtfCurvedImagePoint(
+  state: PreparedGeometry,
+  trace: EngineTraceResult<"hits" | "diagnostics">,
+  imagePlaneZ: number,
+): MtfSpot | null {
   if (trace.status !== "ok") return null;
   const landing = mtfCurvedLanding(state.lens.imageSurface!, trace, imagePlaneZ);
   return landing && { x: landing[0], y: landing[1], weight: bulkTransmissionForTrace(state.lens, trace.hits) };
@@ -245,6 +275,87 @@ export function mtfLaunchRay(launch: MtfFieldLaunch, x: number, y: number): Ray3
 }
 
 /**
+ * @param state - prepared optical state
+ * @returns whether the field requires an aperture-checked reference throughout its range
+ */
+export function mtfUsesDesignReference(state: PreparedGeometry): boolean {
+  return (
+    state.traceGeometry.traversal.kind === "generalized" ||
+    (state.surfaces[state.lens.stop.surfaceIndex]?.innerSd ?? 0) > 0
+  );
+}
+
+function prepareMtfDesignLaunch(
+  state: PreparedGeometry,
+  options: MtfOptions,
+  support: MtfSupport,
+  fieldAngleDeg: number,
+): MtfFieldLaunch | null {
+  const L = runtimeView(state.lens);
+  const line = support.spectralLines[0];
+  const traceOptions = mtfTraceOptions(state, options, support, line);
+  const folded = state.traceGeometry.traversal.kind === "generalized";
+  const design = folded ? foldedDesignPathForState(state, traceOptions) : null;
+  if (folded && !design) return null;
+  let seed: Ray3;
+  let referenceAt: NonNullable<MtfFieldLaunch["referenceAt"]>;
+  const obstructed = annularStopZoneForState(state, options.stopSemiDiameterMm) !== null;
+  if (obstructed) {
+    const reference = annularFieldReference(
+      state,
+      {
+        fieldAngleDeg,
+        stopSemiDiameterMm: options.stopSemiDiameterMm,
+        spectral: {
+          wavelengthNm: line.wavelengthNm,
+          indexAtSurface: traceOptions.indexAtSurface ?? ((_i, nd) => nd),
+        },
+      },
+      design ?? undefined,
+    );
+    if (!reference?.whole) return null;
+    seed = reference.rays[0].input;
+    referenceAt = (shiftMm) => {
+      const point = reference.landAt(shiftMm);
+      return point && { ...point, weight: 1 };
+    };
+  } else {
+    const chief = solveChiefRayForRuntimeLens(
+      fieldAngleDeg,
+      state.focusT,
+      state.zoomT,
+      L,
+      undefined,
+      state.aberrationT,
+    );
+    if (chief.status !== "converged" || chief.vectorLaunch) return null;
+    const launch = prepareAimedPupilLaunchForState(
+      state,
+      { stopSemiDiameterMm: options.stopSemiDiameterMm, launchScaleMm: options.pupilSemiDiameterMm },
+      [],
+      { uField: chief.uField, yChief: chief.yLaunch },
+      mtfAimSpectrum(state, support, line),
+    );
+    if (launch?.chief.status !== "aimed") return null;
+    seed = launch.chief;
+    const trace = traceEngineRay(state, seed, { ...traceOptions, capture: "hits" });
+    if (design?.classify(trace) !== "transmitted") return null;
+    referenceAt = (shiftMm) => mtfFoldedImagePoint(state, trace, state.imgZ + shiftMm);
+  }
+  const [, , dz] = seed.direction;
+  const uField = seed.direction[1] / dz;
+  const yChief = seed.origin[1] + (state.z[0] - seed.origin[2]) * uField;
+  return {
+    fieldAngleDeg,
+    direction: seed.direction,
+    leadZ: seed.origin[2],
+    centerY: seed.origin[1],
+    aim: { uField, yChief, annularSeed: folded && obstructed },
+    referenceAt,
+  };
+}
+
+/**
  * Resolve one field's chief-ray launch.
  *
  * Collimated fields launch along the solved chief direction. Finite sources aim the chief
@@ -264,6 +375,7 @@ export function prepareMtfFieldLaunch(
   support: MtfSupport,
   fieldAngleDeg: number,
 ): MtfFieldLaunch | null {
+  if (mtfUsesDesignReference(state)) return prepareMtfDesignLaunch(state, options, support, fieldAngleDeg);
   const constants = state.lens.constants;
   const chief = solveChiefRayForRuntimeLens(
     fieldAngleDeg,
@@ -411,7 +523,10 @@ export function mtfAimSpectrum(
   line: MtfSpectralLine,
 ): AimedPupilSpectrum | undefined {
   const indexAtSurface = mtfIndexResolver(state, support, line.wavelengthNm);
-  return indexAtSurface ? { wavelengthNm: line.wavelengthNm, indexAtSurface, indexKey: "mtf-anchored" } : undefined;
+  if (indexAtSurface) return { wavelengthNm: line.wavelengthNm, indexAtSurface, indexKey: "mtf-anchored" };
+  return state.traceGeometry.traversal.kind === "generalized"
+    ? { wavelengthNm: line.wavelengthNm, indexKey: "authored" }
+    : undefined;
 }
 
 /**
@@ -439,7 +554,13 @@ export function aimMtfStopLattice(
   if (!launch.aim) return null;
   return prepareAimedStopLatticeForState(
     state,
-    { stopSemiDiameterMm: options.stopSemiDiameterMm, launchScaleMm: options.pupilSemiDiameterMm },
+    {
+      stopSemiDiameterMm: options.stopSemiDiameterMm,
+      launchScaleMm: options.pupilSemiDiameterMm,
+      // Axial Fourier cuts expose aiming residuals that are negligible in the off-axis trace.
+      latticeResidualTolerance:
+        state.traceGeometry.traversal.kind === "generalized" && launch.fieldAngleDeg === 0 ? 1e-11 : undefined,
+    },
     gridSize,
     launch.aim,
     mtfAimSpectrum(state, support, line),
@@ -470,7 +591,12 @@ export function traceMtfStopBundle(
   gridSize: number,
   line: MtfSpectralLine,
   imagePlaneZ = state.imgZ,
-  extras: { reference?: MtfSpot; opticalPath?: boolean; coarse?: AimedStopLattice | null } = {},
+  extras: {
+    reference?: MtfSpot;
+    opticalPath?: boolean;
+    coarse?: AimedStopLattice | null;
+    retainFinalLegs?: boolean;
+  } = {},
 ): MtfBundle | null {
   const lattice = aimMtfStopLattice(state, options, support, launch, gridSize, line, extras.coarse);
   return lattice && traceMtfLattice(state, options, support, launch, lattice, line, imagePlaneZ, extras);
@@ -506,24 +632,35 @@ export function traceMtfLattice(
   lattice: AimedStopLattice,
   line: MtfSpectralLine,
   imagePlaneZ = state.imgZ,
-  extras: { reference?: MtfSpot; opticalPath?: boolean } = {},
+  extras: { reference?: MtfSpot; opticalPath?: boolean; retainFinalLegs?: boolean } = {},
 ): MtfBundle | null {
   const traceOptions: TraceOptions = {
     ...mtfTraceOptions(state, options, support, line, extras.opticalPath),
     stopSemiDiameter: lattice.clipSemiDiameterMm,
     launchBoundT: lattice.launchBoundT,
   };
-  const traceRay = prepareEngineTrace(state, traceOptions);
+  const folded = state.traceGeometry.traversal.kind === "generalized";
+  const design = folded ? foldedDesignPathForState(state, traceOptions) : null;
+  if (folded && !design) return null;
+  const traceFolded = design ? prepareEngineTrace(state, { ...traceOptions, capture: "hits" }) : null;
+  const traceRay = traceFolded ? null : prepareEngineTrace(state, traceOptions);
   const imagePoint = state.lens.imageSurface === null ? mtfFlatImagePoint : mtfCurvedImagePoint;
-  // The chief is a geometric reference, not a pupil sample: trace it through every surface even when an aperture clips
-  // it, and record the clipping separately. Where this wavelength's aim cannot reach the stop centre, the field's own
-  // chief ray, the one that places its image height, stands in.
-  const chief: Ray3 = lattice.chief.status === "aimed" ? lattice.chief : mtfLaunchRay(launch, 0, 0);
-  const chiefTrace = traceEngineRay(state, chief, { ...traceOptions, checkSemiDiameter: false, stopOnClip: false });
-  // A clipped chief runs over surface zones beyond their rims, where another wavelength can lose it.
-  const chiefPoint = imagePoint(state, chiefTrace, imagePlaneZ) ?? extras.reference;
-  if (!chiefPoint) return null;
-  const chiefClipped = traceRayClassification(traceRay(chief), state, lattice.clipSemiDiameterMm) !== "valid";
+  let chiefPoint: MtfSpot | null | undefined;
+  let chiefClipped = false;
+  if (launch.referenceAt) {
+    chiefPoint = extras.reference ?? launch.referenceAt(imagePlaneZ - state.imgZ);
+  } else if (traceRay) {
+    // For a sequential lens the chief places the field even if a clear aperture cuts it off.
+    const chief: Ray3 = lattice.chief.status === "aimed" ? lattice.chief : mtfLaunchRay(launch, 0, 0);
+    const chiefTrace = traceEngineRay(state, chief, { ...traceOptions, checkSemiDiameter: false, stopOnClip: false });
+    chiefPoint = imagePoint(state, chiefTrace, imagePlaneZ) ?? extras.reference;
+    if (chiefPoint)
+      chiefClipped = traceRayClassification(traceRay(chief), state, lattice.clipSemiDiameterMm) !== "valid";
+  }
+  const heldPlane = folded && options.heldFocusShiftMm !== undefined && imagePlaneZ !== state.imgZ;
+  // A held plane can precede the reference rays as well. Still validate the actual pupil grid.
+  const pupilReference = chiefPoint ?? (heldPlane ? launch.referenceAt?.(0) : null);
+  if (!pupilReference) return null;
   const n = lattice.cellsAcross;
   // A meridional field of an x-symmetric lens images each half pupil as the mirror of the other; an even lattice has no
   // cell on the meridian.
@@ -537,7 +674,7 @@ export function traceMtfLattice(
     unresolvedWeight: 0,
     unresolvedInBeam: 0,
     unresolvedInBeamWeight: 0,
-    chief: chiefPoint,
+    chief: pupilReference,
     chiefClipped,
     columns: n,
     rows: n,
@@ -548,6 +685,13 @@ export function traceMtfLattice(
     lattice,
   };
   if (state.lens.imageSurface !== null) bundle.imageSurface = state.lens.imageSurface;
+  if (folded) {
+    bundle.foldedGeometry = state.traceGeometry;
+    bundle.referenceAt = launch.referenceAt;
+    bundle.cellClasses = new Array(lattice.cells.length);
+  }
+  const cellIndices = folded ? new Int32Array(n * n) : null;
+  if (cellIndices) for (const cell of lattice.cells) cellIndices[cell.row * n + cell.column] = cell.index;
   // Cell outcomes on the full lattice, for finding unresolved cells beside the beam.
   const outcome = new Uint8Array(n * n);
   const mark = (row: number, column: number, value: number) => {
@@ -556,49 +700,104 @@ export function traceMtfLattice(
   };
   // Every stop cell carries the same weight, so each unresolved cell would carry 1.
   const unresolvedWeights = new Float64Array(n * n).fill(1);
-  lattice.cells.forEach((cell, i) => {
-    if (mirror && cell.xFraction < 0) return;
-    const samples = mirror ? 2 : 1;
-    const ray = lattice.rays[i];
-    if (ray.status === "blocked") {
-      bundle.blocked += samples;
-      return;
-    }
-    if (ray.status === "unaimed") {
-      bundle.unaimed += samples;
-      bundle.unresolvedWeight += samples;
-      mark(cell.row, cell.column, CELL_UNRESOLVED);
-      return;
-    }
-    const trace = traceRay(ray);
-    const classification = traceRayClassification(trace, state, lattice.clipSemiDiameterMm);
-    if (classification === "blocked") {
-      bundle.blocked += samples;
-      return;
-    }
-    const point = classification === "valid" ? imagePoint(state, trace, imagePlaneZ) : null;
-    if (!point) {
-      bundle.failed += samples;
-      bundle.unresolvedWeight += samples;
-      mark(cell.row, cell.column, CELL_UNRESOLVED);
-      return;
-    }
-    mark(cell.row, cell.column, CELL_LIT);
-    const record: MtfPupilRay["trace"] = {
-      input: trace.input,
-      terminalPoint: trace.terminalPoint,
-      terminalDirection: trace.terminalDirection,
-      finalMedium: trace.finalMedium,
-      opticalPathLengthMm: trace.opticalPathLengthMm,
-    };
-    const ray0: MtfPupilRay = { ...point, column: cell.column, row: cell.row, trace: record };
-    bundle.rays.push(ray0);
-    if (mirror) bundle.rays.push(mirrorPupilRay(ray0, n));
-  });
+  const classCell = (row: number, column: number, value: GeneralizedRayClass | "unaimed") => {
+    if (!bundle.cellClasses || !cellIndices) return;
+    bundle.cellClasses[cellIndices[row * n + column]] = value;
+    if (mirror) bundle.cellClasses[cellIndices[row * n + n - 1 - column]] = value;
+  };
+  if (traceRay) {
+    lattice.cells.forEach((cell, i) => {
+      if (mirror && cell.xFraction < 0) return;
+      const samples = mirror ? 2 : 1;
+      const ray = lattice.rays[i];
+      if (ray.status === "blocked") {
+        bundle.blocked += samples;
+        return;
+      }
+      if (ray.status === "unaimed") {
+        bundle.unaimed += samples;
+        bundle.unresolvedWeight += samples;
+        mark(cell.row, cell.column, CELL_UNRESOLVED);
+        return;
+      }
+      const trace = traceRay(ray);
+      const classification = traceRayClassification(trace, state, lattice.clipSemiDiameterMm);
+      if (classification === "blocked") {
+        bundle.blocked += samples;
+        return;
+      }
+      const point = classification === "valid" ? imagePoint(state, trace, imagePlaneZ) : null;
+      if (!point) {
+        bundle.failed += samples;
+        bundle.unresolvedWeight += samples;
+        mark(cell.row, cell.column, CELL_UNRESOLVED);
+        return;
+      }
+      mark(cell.row, cell.column, CELL_LIT);
+      const record: MtfPupilRay["trace"] = {
+        input: trace.input,
+        terminalPoint: trace.terminalPoint,
+        terminalDirection: trace.terminalDirection,
+        finalMedium: trace.finalMedium,
+        opticalPathLengthMm: trace.opticalPathLengthMm,
+      };
+      const ray0: MtfPupilRay = { ...point, column: cell.column, row: cell.row, trace: record };
+      bundle.rays.push(ray0);
+      if (mirror) bundle.rays.push(mirrorPupilRay(ray0, n));
+    });
+  } else {
+    lattice.cells.forEach((cell, i) => {
+      if (mirror && cell.xFraction < 0) return;
+      const { row, column } = cell;
+      const samples = mirror ? 2 : 1;
+      const ray = lattice.rays[i];
+      let trace: EngineTraceResult<"hits"> | undefined;
+      let classification: GeneralizedRayClass | "unaimed";
+      if (ray.status === "blocked") classification = "vignetted";
+      else if (ray.status === "unaimed") classification = "unaimed";
+      else {
+        trace = traceFolded!(ray);
+        classification = design!.classify(trace);
+      }
+      const point = classification === "transmitted" && trace ? mtfFoldedImagePoint(state, trace, imagePlaneZ) : null;
+      if (classification === "transmitted" && !point) {
+        if (heldPlane) throw new RangeError("Held MTF image plane is outside the final physical ray legs.");
+        classification = "failed";
+      }
+      classCell(row, column, classification);
+      if (classification === "failed" || classification === "unaimed") {
+        if (classification === "failed") bundle.failed += samples;
+        else bundle.unaimed += samples;
+        bundle.unresolvedWeight += samples;
+        mark(row, column, CELL_UNRESOLVED);
+        return;
+      }
+      if (!point || !trace) {
+        bundle.blocked += samples;
+        return;
+      }
+      mark(row, column, CELL_LIT);
+      const record: MtfPupilRay["trace"] = {
+        input: trace.input,
+        terminalPoint: trace.terminalPoint,
+        terminalDirection: trace.terminalDirection,
+        finalMedium: trace.finalMedium,
+        opticalPathLengthMm: trace.opticalPathLengthMm,
+      };
+      const ray0: MtfPupilRay = { ...point, column, row, trace: record };
+      if (extras.retainFinalLegs !== false) ray0.foldedTrace = { ...trace, hits: trace.hits.slice(-1) };
+      bundle.rays.push(ray0);
+      if (mirror) {
+        const reflected = mirrorPupilRay(ray0, n);
+        if (ray0.foldedTrace) reflected.foldedTrace = mirrorFoldedTrace(ray0.foldedTrace);
+        bundle.rays.push(reflected);
+      }
+    });
+  }
   const beside = unresolvedBesideBeam(outcome, unresolvedWeights, n, n);
   bundle.unresolvedInBeam = beside.count;
   bundle.unresolvedInBeamWeight = beside.weight;
-  return bundle;
+  return chiefPoint ? bundle : null;
 }
 
 /** A lattice cell's outcome, for finding unresolved cells beside the beam; 0 is a dark (blocked) cell. */
@@ -768,6 +967,25 @@ function mirrorPupilRay(ray: MtfPupilRay, columns: number): MtfPupilRay {
       finalMedium: ray.trace.finalMedium,
       opticalPathLengthMm: ray.trace.opticalPathLengthMm,
     },
+  };
+}
+
+function mirrorFoldedTrace(trace: EngineTraceResult<"hits">): EngineTraceResult<"hits"> {
+  const flip = (v: Vec3): Vec3 => [-v[0], v[1], v[2]];
+  return {
+    ...trace,
+    x: -trace.x,
+    ux: -trace.ux,
+    input: { origin: flip(trace.input.origin), direction: flip(trace.input.direction) },
+    terminalPoint: flip(trace.terminalPoint),
+    terminalDirection: flip(trace.terminalDirection),
+    hits: trace.hits.map((hit) => ({
+      ...hit,
+      point: flip(hit.point),
+      normal: flip(hit.normal),
+      incidentDirection: hit.incidentDirection && flip(hit.incidentDirection),
+      outgoingDirection: hit.outgoingDirection && flip(hit.outgoingDirection),
+    })),
   };
 }
 

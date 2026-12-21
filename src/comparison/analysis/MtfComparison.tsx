@@ -97,6 +97,9 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
         <>
           <MtfLensHeader model={model} t={t} />
           <MtfStatus model={model} t={t} />
+          {model.diffractionUnavailable && model.preferences.method === "diffraction" ? (
+            <p style={{ color: t.muted, margin: "4px 0" }}>{model.diffractionUnavailable}</p>
+          ) : null}
         </>
       )}
     </>
@@ -141,9 +144,10 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
         t,
       )
     : null;
+  const diffractionUnavailable = modelA.diffractionUnavailable && modelB.diffractionUnavailable;
   const sideOnly = [
     ...(lenses.some(({ model }) => model.comparisonEnabled) ? [`the f/${modelA.comparisonFNumber} comparison`] : []),
-    ...(modelA.preferences.diffractionLimit && modelA.preferences.method === "diffraction"
+    ...(modelA.preferences.diffractionLimit && lenses.some(({ model }) => model.options.method === "diffraction")
       ? ["the diffraction limit"]
       : []),
   ];
@@ -198,6 +202,9 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
           <MtfControls
             t={t}
             preferences={modelA.preferences}
+            method={diffractionUnavailable ? "geometric" : modelA.preferences.method}
+            diffractionUnavailable={diffractionUnavailable}
+            folded={lensA.isFoldedOptics === lensB.isFoldedOptics ? lensA.isFoldedOptics : "mixed"}
             onChange={modelA.updatePreferences}
             slowFieldSteps={lenses.some(({ model }) => slowFieldSteps(model))}
             comparisonFNumbers={shared.comparisonFNumbers}

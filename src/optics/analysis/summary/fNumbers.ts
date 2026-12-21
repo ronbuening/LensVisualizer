@@ -9,12 +9,19 @@
 
 import type { AnalysisRequest } from "../request.js";
 import type { AimedPupilFieldGeometry, AimedPupilSpectrum, AimedPupilUnaimedReason } from "../pupils/aimedPupil.js";
-import { prepareAimedPupilLaunch, prepareAimedPupilTrace } from "../pupils/aimedPupil.js";
+import {
+  prepareAimedPupilHitTrace,
+  prepareAimedPupilLaunch,
+  prepareAimedPupilTrace,
+  retryFoldedMarginalLaunch,
+  spectralTraceOptions,
+} from "../pupils/aimedPupil.js";
 import type { PreparedGeometry, Vec3 } from "../../types.js";
 import type { RefractiveIndexReferenceLine } from "../../../types/optics.js";
 import type { TraceFailureReason } from "../../trace/types.js";
 import { traceRayClassification } from "../../trace/rayClassification.js";
-import { paraxialObjectVergence } from "../../field/geometry.js";
+import { traceToStopViaGeneralized } from "../../trace/stopTrace.js";
+import { foldedDesignPathForState, paraxialObjectVergence } from "../../field/geometry.js";
 import { lensChromaticReference } from "../../chromatic/channels.js";
 
 /** Real working f-number, or why the marginal ray gives none. */
@@ -63,12 +70,42 @@ export function traceWorkingFNumber(
 ): WorkingFNumberRayResult {
   const state = request.preparedGeometry;
   if (!(request.aperture.stopSemiDiameterMm > 0)) return { status: "unavailable", reason: "no-stop" };
-  const launch = prepareAimedPupilLaunch(request, [{ xFraction: 0, yFraction: 1 }], field, spectrum);
+  const [x, y, z] = state.imagePlane.normal;
+  const axialFolded = state.traceGeometry.traversal.kind === "generalized" && x === 0 && y === 0 && z > 0;
+  let launch = prepareAimedPupilLaunch(request, [{ xFraction: 0, yFraction: 1 }], field, spectrum);
   if (launch === null) return { status: "unavailable", reason: "no-stop" };
+  if (axialFolded && launch.rays[0].status === "unaimed") {
+    launch = retryFoldedMarginalLaunch(request, field, spectrum) ?? launch;
+  }
   const marginal = launch.rays[0];
   if (marginal.status === "unaimed") return { status: "unaimed", reason: marginal.reason };
   if (marginal.status === "blocked") {
     return { status: "vignetted", surfaceLabel: surfaceLabel(state, marginal.blockedAtSurfaceIndex), beforeStop: true };
+  }
+  if (axialFolded) {
+    const spectral = spectralTraceOptions(state, spectrum);
+    const path = foldedDesignPathForState(state, spectral);
+    if (!path) return { status: "unavailable", reason: "trace-failed" };
+    const trace = prepareAimedPupilHitTrace(state, launch, spectrum)(marginal);
+    const outcome = path.classify(trace);
+    if (outcome === "obstructed" || outcome === "vignetted") {
+      const index = trace.hits.find((hit) => hit.clipped)?.surfaceIndex ?? trace.terminalSurfaceIndex;
+      const stop = launch.stopSurfaceIndex;
+      // An auto path can omit a passive leading stop from its hit history.
+      const reachedStop =
+        index === stop ||
+        trace.hits.some((hit) => hit.surfaceIndex === stop && !hit.clipped) ||
+        traceToStopViaGeneralized(state, marginal, stop, {
+          ...spectral,
+          checkSemiDiameter: true,
+          stopOnClip: true,
+          stopSemiDiameter: launch.clipSemiDiameterMm,
+          launchBoundT: launch.launchBoundT,
+        }).found;
+      return { status: "vignetted", surfaceLabel: surfaceLabel(state, index), beforeStop: !reachedStop };
+    }
+    if (outcome !== "transmitted") return { status: "unavailable", reason: trace.failureReason ?? "trace-failed" };
+    return workingFNumber(trace.terminalDirection, trace.finalMedium, state.imagePlane.normal);
   }
   const trace = prepareAimedPupilTrace(state, launch, spectrum).engine({
     origin: marginal.origin,
@@ -82,8 +119,12 @@ export function traceWorkingFNumber(
     return { status: "vignetted", surfaceLabel: surfaceLabel(state, index), beforeStop: false };
   }
   if (outcome === "failed") return { status: "unavailable", reason: trace.failureReason ?? "trace-failed" };
-  const sine = sineToNormal(trace.terminalDirection, state.imagePlane.normal);
-  const value = 1 / (2 * trace.finalMedium * sine);
+  return workingFNumber(trace.terminalDirection, trace.finalMedium, state.imagePlane.normal);
+}
+
+function workingFNumber(direction: Vec3, medium: number, normal: Vec3): WorkingFNumberRayResult {
+  const sine = sineToNormal(direction, normal);
+  const value = 1 / (2 * medium * sine);
   return Number.isFinite(value) && value > 0
     ? { status: "traced", value }
     : { status: "unavailable", reason: "trace-failed" };

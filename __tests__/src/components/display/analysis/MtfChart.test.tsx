@@ -584,10 +584,14 @@ describe("MTF export builders", () => {
     expect(mtfCsv(result, [10], false, comparison, true, 8)).toBe(legacy);
     // A changed prefix leaves the established f/8 schema, values and column order intact.
     expect(mtfCsv(result, [10], false, comparison, true, 5.6)).toBe(legacy.replaceAll("f/8 ", "f/5.6 "));
-    for (const csv of [mtfViewCsv(options), mtfViewCsv({ ...options, view: "frequency" }), mtfAllSamplesCsv(options)]) {
+    for (const [csv, notes] of [
+      [mtfViewCsv(options), "notes"],
+      [mtfViewCsv({ ...options, view: "frequency" }), "field notes"],
+      [mtfAllSamplesCsv(options), "field notes"],
+    ]) {
       const [header, ...rows] = dataRows(csv);
       expect(header.some((column) => column.startsWith("f/5.6 "))).toBe(true);
-      expect(header.map((column) => column.toLowerCase())).toContain("f/5.6 notes");
+      expect(header.map((column) => column.toLowerCase())).toContain(`f/5.6 ${notes}`);
       expect(header.some((column) => column.startsWith("f/8 "))).toBe(false);
       expect(rows.length).toBeGreaterThan(0);
       expect(csv).toContain("# comparison: f/5.6; best-axial;");
@@ -643,11 +647,15 @@ describe("MTF export builders", () => {
     const comparison = syntheticResult();
     comparison.fields[0].message = text;
     const options = { result, comparison, context: contextFor(result), view: "field" as const, frequencies: [10] };
-    for (const csv of [mtfViewCsv(options), mtfViewCsv({ ...options, view: "frequency" }), mtfAllSamplesCsv(options)]) {
+    for (const [csv, notes] of [
+      [mtfViewCsv(options), "Notes"],
+      [mtfViewCsv({ ...options, view: "frequency" }), "Field notes"],
+      [mtfAllSamplesCsv(options), "Field notes"],
+    ]) {
       const [header, ...rows] = dataRows(csv);
       expect(rows.every((row) => row.length === header.length)).toBe(true);
-      expect(rows[0][header.indexOf("Notes")]).toBe(`'${text}`);
-      expect(rows[0][header.findIndex((name) => name.toLowerCase() === "f/8 notes")]).toBe(`'${text}`);
+      expect(rows[0][header.indexOf(notes)]).toBe(`'${text}`);
+      expect(rows[0][header.findIndex((name) => name.toLowerCase() === `f/8 ${notes.toLowerCase()}`)]).toBe(`'${text}`);
     }
   });
 
@@ -666,7 +674,7 @@ describe("MTF export builders", () => {
       const row = rows.find((row) => row[0] === "0" && row[1] === "10")!;
       expect(row[header.indexOf("Image height (mm)")]).toBe("-1.25");
       expect(row[header.indexOf("Sagittal")]).toBe("-0.2500");
-      expect(row[header.indexOf("Notes")]).toBe("'-1.25");
+      expect(row[header.indexOf("Field notes")]).toBe("'-1.25");
     }
   });
 

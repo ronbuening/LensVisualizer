@@ -29,6 +29,7 @@ export {
   assessMtfSupport,
   collectMtfSpectralBlockers,
   resolveMtfSpectrum,
+  resolveMtfMethod,
 } from "./analysis/mtf/mtfSupport.js";
 export {
   aimMtfStopLattice,

@@ -145,7 +145,11 @@ export default function useFieldMapLayers(
 
   const [storedPreferences] = useSharedMtfPreferences();
   const preferences = resolveMtfPreferences(storedPreferences, L.isZoom && !isFiniteOnlyFocus(L));
-  const { spectrum, options, support } = useMtfChartRequest(preparedState, request, preferences);
+  const { spectrum, options, support, diffractionUnavailable } = useMtfChartRequest(
+    preparedState,
+    request,
+    preferences,
+  );
   const mtf = useMtfComputation(L, wanted("mtf") && support.available ? request : null, options);
   const mtfResult = support.available ? mtf.result : null;
   const mtfLimitations = useMemo(
@@ -203,7 +207,8 @@ export default function useFieldMapLayers(
     switch (metric.id) {
       case "mtfSagittal":
       case "mtfTangential": {
-        const label = `${metric.label} ${mtfFrequency} lp/mm`;
+        const methodLabel = diffractionUnavailable ? " · Geometric" : "";
+        const label = `${metric.label} ${mtfFrequency} lp/mm${methodLabel}`;
         if (!support.available) return { ...unavailable(support.message), label };
         if (mtf.error) return { ...unavailable(mtf.error), label };
         const axis = metric.id === "mtfSagittal" ? "sagittal" : "tangential";

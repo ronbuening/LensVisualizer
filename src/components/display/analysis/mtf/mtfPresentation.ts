@@ -21,7 +21,7 @@ export function mtfStableThroughLabel(field: MtfFieldResult): string {
   return field.convergedThroughLpMm === null ? "Not established" : `${field.convergedThroughLpMm} lp/mm`;
 }
 
-/** A field's status alone does not establish stability beyond its tested frequency band. */
+/** Show the verified band of a converged field, including when higher frequencies fail the phase check. */
 export function mtfValueVisible(field: MtfFieldResult, frequency: number, diagnostic = false): boolean {
   if (field.status !== "converged" && field.status !== "unconverged") return false;
   if (diagnostic) return true;

@@ -188,9 +188,9 @@ function sampledCsv(options: MtfCsvExportOptions, all: boolean): string {
       `${prefix}Image height (mm)`,
       `${prefix}Sagittal`,
       `${prefix}Tangential`,
-      `${prefix}Status`,
+      `${prefix}Field status`,
       `${prefix}Stable through (lp/mm)`,
-      `${prefix}Notes`,
+      `${prefix}Field notes`,
     ]),
     ...limits.flatMap(({ prefix }) => [`${prefix}Diffraction limit sagittal`, `${prefix}Diffraction limit tangential`]),
   ];

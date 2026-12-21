@@ -27,6 +27,8 @@ interface MtfExportContextInput {
   zoomT: number;
   focusT: number;
   spectrumNote?: string | null;
+  limitations?: readonly string[];
+  diffractionUnavailable?: string | null;
   link: string;
   date: Date;
   partial?: boolean;
@@ -106,6 +108,13 @@ export function buildMtfExportContext(input: MtfExportContextInput): MtfExportCo
           preferred_spectrum:
             preferences.spectrum === "single" ? `single; ${preferences.wavelengthNm} nm` : preferences.spectrum,
           spectrum_fallback_reason: input.spectrumNote ?? "not recorded",
+        }
+      : {}),
+    ...(input.diffractionUnavailable ? { diffraction_unavailable: input.diffractionUnavailable } : {}),
+    ...(input.limitations?.length ? { model_limits: input.limitations.join(" ") } : {}),
+    ...(lens.isFoldedOptics
+      ? {
+          shift_sign: "Positive follows the +z image-plane normal and shortens the final leg of a returning beam.",
         }
       : {}),
     focus: focus(result),
