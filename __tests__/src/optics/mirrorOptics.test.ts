@@ -20,12 +20,13 @@ import type { Ray3 as VectorRayInput } from "../../../src/optics/types.js";
 import { computeGroupMovementProfile } from "../../../src/optics/analysis/summary/groupMovement.js";
 import { computeLongitudinalChromaticFocus } from "../../../src/optics/analysis/chromatic/analysis.js";
 import {
+  computeFieldGeometryAtState,
   conjugateKForRuntimeLens as conjugateK,
   entrancePupilAtState,
   solveChiefRayForRuntimeLens as solveChiefRay,
 } from "../../../src/optics/state/fieldAdapters.js";
 import { doLayoutForRuntimeLens as doLayout } from "../../../src/optics/state/runtimeAdapters.js";
-import { stopInnerBlockedSemiDiameter } from "../../../src/optics/trace/stopObstruction.js";
+import { annularStopZone, stopInnerBlockedSemiDiameter } from "../../../src/optics/trace/stopObstruction.js";
 import { SVG_PATH_SUBDIVISIONS } from "../../../src/optics/diagram/surfaceOutline.js";
 import { traceChiefRelativeSkewRay } from "../../../src/optics/trace/chiefRelative.js";
 import { traceSkewRay, traceRay, traceRayChromatic } from "../../../src/optics/trace/rayAdapters.js";
@@ -323,6 +324,68 @@ describe("mirror optics support", () => {
     const L = buildLens(explicitStopData);
 
     expect(stopInnerBlockedSemiDiameter(L)).toBe(4);
+  });
+
+  it("describes the open annulus of an obstructed stop by its area-mean radius", () => {
+    const annular = buildLens(annularData);
+    const zone = annularStopZone(annular, annular.stopPhysSD)!;
+
+    expect(zone.blockedSemiDiameterMm).toBe(6);
+    expect(zone.stopSemiDiameterMm).toBe(30);
+    expect(zone.referenceHeightMm).toBeCloseTo(((2 / 3) * (30 ** 3 - 6 ** 3)) / (30 ** 2 - 6 ** 2), 12);
+    // A stop closed down to the blocked centre has no open zone left.
+    expect(annularStopZone(annular, 6)).toBeNull();
+    // A ring blocker leaves the centre clear, and a solid primary covers the whole stop.
+    expect(annularStopZone(buildLens(ringBlockerData), 30)).toBeNull();
+    expect(annularStopZone(buildLens(mirrorData), 30)).toBeNull();
+    const planar = buildLens(planarData);
+    expect(annularStopZone(planar, planar.stopPhysSD)).toBeNull();
+  });
+
+  it("ends an obstructed stop's field where its annulus reference rays stop reaching the image", () => {
+    /* Flat stop (r 30), a central disc (r 6) 20 mm behind it and a rim mask (opaque from r 40 to r 200) 30 mm
+     * further on. The ray through the stop at -rho walks outward into the rim first; the one at +rho walks inward and
+     * survives until it meets the disc, at tan(theta) = (rho - 6) / 20. The stop-centre chief ray is blocked at every
+     * field. */
+    const flat = structuredClone(ringBlockerData);
+    const [stop, ring, ringBack] = flat.surfaces;
+    flat.surfaces = [
+      { ...stop, d: 20 },
+      { ...stop, label: "OBS", d: 30, sd: 6, interaction: { type: "block" } },
+      { ...ring, sd: 200, innerSd: 40 },
+      { ...ringBack, sd: 200, innerSd: 40, d: 69.5 },
+    ];
+    delete flat.projection;
+    expect(validateLensData(flat)).toEqual([]);
+    const L = buildLens(flat);
+    const rho = annularStopZone(L, L.stopPhysSD)!.referenceHeightMm;
+
+    expect(computeFieldGeometryAtState(0, 0, L).halfFieldDeg).toBeCloseTo(
+      (Math.atan((rho - 6) / 20) * 180) / Math.PI,
+      4,
+    );
+  });
+
+  it("does not count a ray through the primary's perforation as reaching the image", () => {
+    /* Past tan(theta) = (rho - 8) / 100 the +rho ray falls into the primary's hole and lands on the image plane
+     * without meeting a mirror; the -rho ray has already left the primary's rim. */
+    const cassegrain = structuredClone(cassegrainData);
+    delete cassegrain.projection;
+    const L = buildLens(cassegrain);
+    const rho = annularStopZone(L, L.stopPhysSD)!.referenceHeightMm;
+    const halfFieldDeg = computeFieldGeometryAtState(0, 0, L).halfFieldDeg;
+
+    expect(halfFieldDeg).toBeGreaterThan(0.5);
+    expect(halfFieldDeg).toBeLessThan((Math.atan((rho - 8) / 100) * 180) / Math.PI);
+  });
+
+  it("keeps a field on the Nikon 1000mm, whose stop-centre chief ray is blocked", () => {
+    const L = buildLens(nikonReflex1000Data);
+    const halfFieldDeg = computeFieldGeometryAtState(0, 0, L).halfFieldDeg;
+
+    // The patent plots its aberrations to 1.23 degrees, so the traced field must reach at least that far.
+    expect(halfFieldDeg).toBeGreaterThan(1.23);
+    expect(halfFieldDeg).toBeLessThan(L.halfField);
   });
 
   it("renders annular mirror elements with an even-odd aperture hole", () => {
