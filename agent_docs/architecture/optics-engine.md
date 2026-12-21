@@ -945,9 +945,33 @@ Two rays through the stop at ± that height replace the chief ray:
   reached while either ray follows the designed path to the image. The sequential paraxial estimate treats a blocker's
   radius as a clear aperture and does not follow a fold, so it is only a starting field: the search grows it by 1.25×
   while the test passes, then bisects. A declared `maxTraceFieldDeg` still replaces the result.
-- **Designed path.** `prepareDesignPathTrace` accepts a ray only when its sequence of interacting surfaces equals the
-  on-axis reference ray's. An unclipped trace is not enough: past a few degrees a ray passes through the primary's
-  perforation and reaches the image plane without meeting a mirror.
+- **Designed path.** An unclipped trace is not enough: a ray can pass through the primary's perforation, or take an
+  extra bounce, and still land on the image plane. A ray counts only when it reaches the image by the prescription's
+  sequence of *physical encounters* (`trace/designPath.ts`): face, interaction, incident side, entered index and
+  diffractive phase. Coincident radial zones of one face are one encounter, so a return through either zone of a split
+  face is the same path. `foldedDesignPathForState` (`field/geometry.ts`) resolves the sequence once per prepared
+  state and spectrum: the authored `surfaceOrder` where one is given (the first on-axis ray that completes it), else
+  the on-axis sequence that carries the most pupil area through the wide-open stop (512 midpoint bands per side,
+  with transitions refined when the margin is close). The active aperture never redefines it. A lens whose stray
+  light outweighs its imaging path on axis needs an authored order; the scan is meridional, so a tilted system whose
+  two sides disagree has no design path without one.
+- **Ray classes.** `DesignPath.classify` gives every generalized ray one class: `transmitted`, `obstructed` (a block
+  surface, a mirror's blocking back, or a central hole it should have reflected at), `stray-path`, `vignetted` (an
+  outer rim or TIR) or `failed`. Sequential lenses never build a design path.
+- **Field reference.** `annularFieldReference` (`field/annularFieldReference.ts`) returns the pair, its mean landing,
+  `whole` / `partial`, the unit bisector, and `landAt(shiftMm)`, which re-lands each ray on the shifted sensor and
+  averages again (the bisector is not the derivative of the mean landing). It takes a channel or an explicit
+  wavelength and index resolver, and the active stop radius; a reference ray off the design path makes the reference
+  unavailable. The image-height and exit-pupil helpers below are callers.
+- **Landing.** A generalized trace ends on the image surface, so `foldedImageLanding` (`trace/foldedImageLanding.ts`)
+  reads that point and, for a shifted sensor, re-lands the final leg from the last physical hit in three dimensions.
+  A positive shift follows the image-plane normal, which shortens the final leg of a beam returning toward −z. Never
+  add the last authored gap to a folded ray.
+- **Bundles.** `traceOffAxisBundleFromSamples` and `traceOffAxisChiefRay` stand the whole reference in for a blocked
+  chief (`chiefRay.reference: "annulus-pair"`), land every folded sample through the helper above, and count
+  `obstructedSampleCount` and `straySampleCount` apart from `clippedSampleCount`. Bokeh and spherical blur re-land
+  through `offAxisSensorIntercept`. Field curvature returns no result on generalized paths until its folded focus
+  solve exists.
 - **Solve.** `solveAnnularReferenceRays` (`field/annularReference.ts`) finds each launch through the exact stop trace
   with `solveStopCrossingLaunch`, the bracket scan and refinement the object-plane chief ray uses, at a fixed
   1e-7 mm stop tolerance. It returns null for a clear stop and for bounding-sphere fields.
@@ -963,6 +987,11 @@ Two rays through the stop at ± that height replace the chief ray:
 The build-time folded constants in `first-order/lensConstants.ts` (`halfField`, `xpZRelLastSurf`) are still made from
 near-axis rays an obstruction blocks, so the legend's field angle and the diagram's pupil markers do not use these
 rays yet.
+
+Which analysis sections are open on a folded path is one registry in `analysis/analysisMovementSupport.ts`, read by
+`analysisSectionAvailability` for three path classes (clear folded stop, obstructed folded stop, sequential stop with
+a central hole). The drawer, the Aberrations panel, the comparison view and worker transport all read it; a section
+opens for a class by leaving that class's list, once a fixture asserts its result.
 
 ## Surface Geometry
 

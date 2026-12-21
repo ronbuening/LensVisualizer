@@ -23,6 +23,10 @@ Non-obvious constraints and failure modes: one trap per bullet, with the full ru
   launch, which centres a pupil fan, but never trace it to the image as a field reference: use the annulus reference
   rays, and count a ray as reaching the image only when it follows the designed hit sequence, because a ray through the
   primary's perforation lands on the image plane too (`architecture/optics-engine.md`, Obstructed Stops).
+- A generalized (folded) trace already ends on the image surface. Adding `u·d` from the last array surface, as the
+  sequential helpers do, is wrong whenever the last authored gap is not zero, and the last array surface is often not
+  the last surface the ray meets. Land folded rays with `foldedImageLanding`, and re-land on a shifted sensor from the
+  final physical hit (`architecture/optics-engine.md`, Obstructed Stops).
 - Never reach the image with `y + u·d` or a bare `skewImagePlaneIntercept` transfer in new code: pass the lens's
   `imageSurface` (null when flat) so a curved sensor lands rays on its surface, and keep the flat branch verbatim
   (`architecture/optics-engine.md`, Image Surface).
