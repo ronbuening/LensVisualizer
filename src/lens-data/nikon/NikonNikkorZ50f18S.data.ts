@@ -33,6 +33,7 @@ const LENS_DATA = {
   source: {
     patentNumber: "WO 2019/220618 A1",
     example: { label: "Example 9", id: "9" },
+    sdSource: "heuristic",
     patentYear: 2019,
     authors: ["Saburo Masugi", "Tomoyuki Sashima"],
     assignees: ["Nikon Corporation"],
@@ -232,11 +233,14 @@ const LENS_DATA = {
 
   // §3 — Surfaces (strict front-to-rear order)
   //
-  //  Source surface 13 is a virtual plane per ¶0128; its 2.7 mm is merged into STO.
+  //  Table 9 lists no clear diameters. Figure 18's ray-fan endpoints at infinity
+  //  and 0.4 m suggest effective radii of 16 mm on the intact S5 cap and 10 mm
+  //  at virtual S13 (¶0128). Neither the construction nor the exact location
+  //  of either restriction is known. S13 travels with G2, 2.700 mm before S14.
   //  The thin layer at surface 6A has explicit optical constants and is rendered
   //  as a bonded medium. The removable filter FL (surfaces 25–26) is modeled in
   //  `rearPlates` (traced, not drawn); surface 24's d is the physical 10.5 mm gap.
-  //  Semi-diameters estimated from f/1.85 entrance pupil geometry (EP SD ≈ 14 mm)
+  //  Other semi-diameters estimated from f/1.85 entrance pupil geometry (EP SD ≈ 14 mm)
   //  with 8–12% mechanical clearance.  Sized to ensure positive edge thickness
   //  and smooth SD progression across cemented doublets.
   //  Surfaces 9–11 (L15–L16 doublet) and 14–15 (L21) carry reduced SDs relative
@@ -246,8 +250,7 @@ const LENS_DATA = {
   //  L21's front surface.  The reduced SDs prevent glass interpenetration and
   //  visible diagram overlap at close-focus distances (issue #290). Surfaces 11
   //  and 14 now draw the full element edges; their rim cuts end the caps at
-  //  12.0023 and 11.5032 mm, just outside the reduced 12.0 and 11.5 mm radii,
-  //  where the traced beams reach 11.4807 and 11.37 mm.
+  //  12.0023 and 11.5032 mm, just outside the reduced 12.0 and 11.5 mm radii.
   // (moved from asph) §4 — Aspherical coefficients
   //  Patent aspheric equation (¶0061):
   //    X(y) = (y²/R) / [1 + √(1 − κ·y²/R²)] + A4·y⁴ + A6·y⁶ + A8·y⁸ + A10·y¹⁰
@@ -260,7 +263,7 @@ const LENS_DATA = {
     { label: "2", R: 50.03333, d: 2.861, sd: 19.5, medium: 2 }, // L12 front (junction)
     { label: "3", R: 105.0, d: 2.805, sd: 19.5 }, // L12 rear → air
     { label: "4", R: -226.31231, d: 6.827, sd: 18.9, medium: 3 }, // L13 front
-    { label: "5", R: -47.98013, d: 0.644, sd: 19.0 }, // L13 rear → air
+    { label: "5", R: -47.98013, d: 0.644, sd: 19.0, clearSd: 16.0 }, // L13 rear → air
     {
       label: "6A",
       R: 36.6491,
@@ -285,6 +288,7 @@ const LENS_DATA = {
     { label: "STO", R: "flat" }, // stop (D12, variable)
 
     // ── G2 (focusing group) ───────────────────────────────────────
+    { label: "13", R: "flat", d: 2.7, sd: 10.0 }, // Virtual aperture in air, no glass or iris
     { label: "14", R: -23.41799, d: 1.1, sd: 12.3, rimCutDepthMm: 3.02, medium: 7 }, // L21 front
     { label: "15", R: 998.77224, d: 0.2, sd: 12.3 }, // L21 rear → air
     {
@@ -339,7 +343,7 @@ const LENS_DATA = {
         objectDistanceMm: 307.67,
         distanceReference: "first-surface",
         source:
-          "WO 2019/220618 A1, Example 9, Table 9 variable-spacing data, near column, PDF p. 52 (printed p. 50): D0 = 307.67 mm; G2→G3 [19]=14.267, STO→G2 [STO]=5.109 mm. First-surface distance reference identified by the conjugate audit; the patent does not explicitly define the reference.",
+          "WO 2019/220618 A1, Example 9, Table 9 variable-spacing data, near column, PDF p. 52 (printed p. 50): D0 = 307.67 mm, G2→G3 [19]=14.267, STO→13 [STO]=2.409 mm, 13→14=2.700 mm. The conjugate audit identified the first-surface distance reference. The patent does not explicitly define it.",
       },
     ],
   },
@@ -349,7 +353,7 @@ const LENS_DATA = {
   //  D26 is constant at 1.000 mm (patent lists as variable but values are identical);
   //  it is the FL plate's `gapAfterMm`.
   // (moved from varLabels) §6 — Variable spacing labels (readout order)
-  gaps: { STO: { label: "STO→G2", values: [[13.02, 5.109]] }, "19": { label: "G2→G3", values: [[6.356, 14.267]] } },
+  gaps: { STO: { label: "STO→13", values: [[10.32, 2.409]] }, "19": { label: "G2→G3", values: [[6.356, 14.267]] } },
 
   // §9 — Aperture configuration
   aperture: { nominalFNumber: 1.85, fStops: [1.85, 2, 2.8, 4, 5.6, 8, 11, 16] },

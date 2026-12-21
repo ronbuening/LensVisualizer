@@ -2,90 +2,21 @@
 
 Patent: WO2019/220618 A1, Example 9
 
-## 2026-05-20 — Six-digit missing-Sellmeier code review
+## Historical audits prior to 2026-09-23
 
-### Phase 1 — Glass corrections
-
-| Element / surface | Field | Before | After | Justification |
-|---|---|---|---|---|
-| L12 / S2 | `glass` | `946180 — ultra-high-index short flint (proprietary, patent nd=1.94595, νd=18.0)` | `FDS18 (HOYA, 946180)` | Google Patents text for WO2019/220618 A1 confirms the Example 9/Table 9 row at nd=1.94595 and νd=18.0; HOYA FDS18 is a coefficient-backed public match with code `946180`. The local PDF is present but image-only under `pdftotext`, so the searchable patent-family text was used to confirm the row. |
-| L22 / S16 | `glass` | `774472 — lanthanum dense flint (proprietary, patent nd=1.77377, νd=47.2)` | `774472 — lanthanum dense flint (patent nd=1.77377, νd=47.2; no exact public catalog match)` | The patent text confirms nd=1.77377 and νd=47.2. Public catalog search found no coefficient-backed exact `774472` match. Removing the `proprietary` marker keeps the code future-upgradeable. |
-| L31 / S20 | `glass` | `946180 — ultra-high-index short flint (proprietary, patent nd=1.94595, νd=18.0)` | `FDS18 (HOYA, 946180)` | Same confirmed nd/νd pair as L12; relabeled to the existing FDS18 catalog entry. |
-
-### Catalog-search disposition
-
-- Confirmed HOYA FDS18 through refractiveindex.info / HOYA Zemax data: code `946180`, nd=1.94595, νd=17.98, formula-3 coefficients.
-- Searched public sources for `774472`; no coefficient-backed exact match was found.
-- No catalog entries were added.
-
-### Analysis sync
-
-- Updated the ultra-high-index glass narrative and complete glass map to identify FDS18 / 946180.
-- Updated L22 from `774/472` wording to unbroken `774472`.
-
-## 2026-05-04 — Glass relabel + patent prescription audit
-
-### Phase 1 — Glass corrections
-
-| Element / surface | Field | Before | After | Justification |
-|---|---|---|---|---|
-| L11 / S1 | `glass` | `S-TIH6 class (dense flint)` | `S-TIM25 class (dense flint; patent nd=1.67270, νd=32.2)` | Patent Table 9 row 1 gives nd=1.67270, νd=32.2. Public S-TIH6 is nd=1.80518; S-TIM25 matches nd and is the correct dense-flint class. |
-| L12 / S2 | `glass` | `S-NPH2 / E-FDS2 (ultra-high-index short flint, nd = 1.946)` | `946180 — ultra-high-index short flint (proprietary, patent nd=1.94595, νd=18.0)` | Patent Table 9 row 2 gives nd=1.94595, νd=18.0. Public S-NPH2 is nd=1.92286, so a code-based proprietary label avoids a false catalog match. |
-| L15 / S9 | `glass` | `S-FPM2 / FCD1 class (ED glass, anomalous partial dispersion)` | `S-FPM2 / FCD505 class (ED fluorophosphate; patent nd=1.59319, νd=67.9)` | Patent Table 9 row 9 gives nd=1.59319, νd=67.9. The previous FCD1 reference describes the νd≈82 ED family, not this moderate-ED fluorophosphate. |
-| L16 / S10 | `glass` | `S-TIH14 class (dense flint)` | `S-TIM22 class (dense flint; patent nd=1.64769, νd=33.7)` | Patent Table 9 row 10 gives nd=1.64769, νd=33.7. Public S-TIH14 is nd=1.76182; S-TIM22 matches nd and the Abbe value within patent precision. |
-| L21 / S14 | `glass` | `S-TIH14 class (dense flint)` | `S-TIM22 class (dense flint; patent nd=1.64769, νd=33.7)` | Patent Table 9 row 14 uses the same nd/vd pair as L16. |
-| L22 / S16 | `glass` | `S-LAH60 class (lanthanum dense flint, nd = 1.774)` | `774472 — lanthanum dense flint (proprietary, patent nd=1.77377, νd=47.2)` | Patent Table 9 row 16 gives nd=1.77377, νd=47.2. Public S-LAH60 is nd=1.83400, so a code-based proprietary label avoids a false catalog match. |
-| L23 / S18 | `type`, `role`, `apdNote` | Super-ED / S-FPL53-FCD100 wording | ED fluorophosphate / S-FPL51-FCD1 wording | Patent Table 9 row 18 gives nd=1.49782, νd=82.6. This is close to S-FPL51/FCD1 class, not S-FPL53/FCD100 (νd≈95). |
-| L31 / S20 | `glass` | `S-NPH2 (ultra-high-index short flint, nd = 1.946)` | `946180 — ultra-high-index short flint (proprietary, patent nd=1.94595, νd=18.0)` | Patent Table 9 row 20 uses the same nd/vd pair as L12. |
-| L32 / S21 | `glass` | `S-TIH14 class (dense flint)` | `S-TIM22 class (dense flint; patent nd=1.64769, νd=33.7)` | Patent Table 9 row 21 uses the same nd/vd pair as L16. |
-| L33 / S23 | `glass` | `S-TIH14 class (dense flint)` | `S-TIM22 class (dense flint; patent nd=1.64769, νd=33.7)` | Patent Table 9 row 23 uses the same nd/vd pair as L16. |
-
-### Phase 2 — Retained-information audit
-
-- Confirmed surfaces 1–26 against Patent Table 9: `R`, infinity-position `d`, `nd`, `elemId` pairing, aperture stop placement, virtual surface 13, filter plate, and final D26/BF handling are retained.
-- Confirmed variable focus gaps against Table 9: D12 = 10.320 → 2.409, D19 = 6.356 → 14.267, D26 = 1.000 → 1.000.
-- Confirmed aspherical surfaces 6, 16, and 17 against Table 9; coefficients A4–A10 match, and the project stores patent κ=1 as standard `K: 0`.
-- Patent Table 9 does not publish semi-diameters; existing `sd` values were retained as diagram/validation estimates.
-
-### Phase 3 — Spectral / metadata enrichment
-
-- No patent-published `dPgF`, `nC`, `nF`, or `ng` values were found in Example 9; no structured spectral fields were added.
-- Existing metadata (`subtitle`, `patentYear`, `focalLengthDesign`, `apertureDesign`, `elementCount`, `groupCount`, and focus description) already matched the patent and was retained.
-
-### Phase 4 — Analysis sync
-
-- Updated `NikonNikkorZ50f18S.analysis.md` glass narrative and complete glass map for the corrected S-TIM25, S-TIM22, 946/180, 774/472, S-FPM2/FCD505, and S-FPL51/FCD1 classifications.
-- Removed unsupported S-FPL53/FCD100 and “Super ED” wording for L23.
-
-## 2026-09-08 — First-hosted audit source preparation (lens 4, incomplete)
-
-Primary source inspected directly: local `patents/WO2019220618A1.pdf` (203-page scanned WIPO publication). Title page confirms Saburo Masugi and Tomoyuki Sashima, WO 2019/220618 A1 (without a JP jurisdiction prefix), filed 2018-05-18, published 2019-11-21. Example 9 prose is PDF p50, Table 9 spans pp51–53, Figure 17 is p154. Scratch renders under `/tmp/z50-*` are not committed evidence assets.
-
-- All stored surface radii, infinity thicknesses and glass nd/νd match Table 9 on pp51–52. Asphere coefficients at 6, 16 and 17 also match. Patent κ=1 is stored as standard K=0; recheck the original sag equation before final sign-off.
-- Source D0 at close is 307.67 mm (object to first surface); TL is 92.330 mm, giving the current physical object-image distance 400.000 mm. D12=10.320→2.409, D19=6.356→14.267 and D26=1.000 at both stations. G2 moves 7.911 mm objectward with G1/G3 fixed, confirmed by ¶0124 and Figure 17.
-- Source surface 13 is a dummy plane followed by 2.700 mm air. Current `STO→G2` label reports only D12 and is 2.7 mm short of the actual optical gap. Per the current data contract, merge the dummy plane's gap into STO: 13.020→5.109 mm, leaving group travel unchanged.
-- Current surfaces 25–26 retain the sensor filter in conflict with the current data contract. Planned omission must replace rear gap with 10.5 + 1.6/1.5168 + 1 = 12.554852320675106 mm. Resulting air-equivalent track is 91.78485232067513 mm; preserve D0 by setting model closeFocusM to 0.39945485232067507, while explaining the physical source distance is 0.4 m. Table BFa=12.554 is independently rounded.
-- Surface 6A has nd=1.56093 and a 0.100 mm layer; Table 9 also supplies νd=36.6, which is currently absent from runtime element metadata. It has elemId=0, so the renderer omits that outer asphere: `buildElementSpans()` starts L14 at surface 7 and ends at 8. A separate thin-layer element record, consistent with existing Sony hybrid models, can preserve both the layer's dispersion and rendered profile. Its polymer identity remains inferred, since Table 9 gives optical constants, not chemistry. Production 12-element count must remain separate from modeled media count.
-- Figure 17 clearly includes the outer L14 asphere and the G2 objectward arrow. Exact rim measurement and live comparison remain pending; no SD change selected from this preliminary render.
-- Structured inventor Sashima already matches the title page; header comment Koshima does not. `patentNumber` currently has an incorrect leading JP. The f-stop series starts at marketing f/1.8 despite model f/1.85; inspect the live aperture endpoints before choosing the correction.
-- No production changes made for lens 4 yet. Browser access remains unavailable because the Mac is locked. This is source preparation, not a completed audit; live comparison, implementation and batch gates remain required.
-
-### Implementation and resumed live review
-
-- Production inspected at infinity and close focus after manual unlock. Confirmed missing surface-6 asphere, incorrect JP-prefixed link, abbreviated gap readout and f/1.9 display for the f/1.85 prescription.
-- Added L14a as explicit modeled medium (id 13), preserving nd=1.56093, νd=36.6, 0.100 mm thickness and the existing aspheric coefficients. Its polymer identity remains unspecified. Production count remains 12; the bonded layer is explained separately. Runtime layer dispersion now uses source Abbe data instead of an unowned-medium fallback.
-- Applied dummy-plane merge and air-equivalent filter omission as described above, without changing patent G2 motion. Corrected author spelling in comments/analysis and WO publication link. Clarified supplier-equivalent FDS18 labels and removed unsupported manufacturing certainty for the thin layer.
-- Corrected shared aperture formatting to preserve hundredths (f/1.85 and f/1.03 instead of f/1.9 and f/1.0); whole-number stops keep existing compact formatting. Minimum slider label uses the same formatter. NIKKOR's first stop button now agrees with its f/1.85 model aperture.
-- Local infinity and close views confirm the restored outer asphere, corrected WO link, f/1.85 display and actual STO→G2 gaps 13.02/5.11 mm. Targeted surface probe passes; no hidden trimming at focus 0, 0.5 or 1. Regression tests authored; tests and full gates deferred to batch boundary per user instruction.
-- Remaining review: exact high-DPI rim comparison and source sag-equation page; inspect intermediate focus/aperture and motion chart after final adjustments. This lens is not yet marked complete.
-
-- Figure 17 re-rendered at 600 dpi. The approximately 3487 px first-to-last vertex separation represents 79.230 mm, about 0.02272 mm/px. L21 optical front rim is ~10.9 mm (shoulder ~12.2 mm); L22 rims ~13.9 mm. Revised surfaces 14/15 from 13/13 to 11.5/12.3 mm and 16A/17A from 16/16 to 14.5/14.5 mm, retaining modest allowance above drawn optical rims. Targeted surface and image-circle probes pass (0 undersized). Other rim estimates remain within the existing modest ray-envelope allowances.
-- Updated midpoint/f16 live view shows the narrower focusing group without overlap. Motion chart confirms only G2 moves, maximum travel 7.91 mm; G1/G3 remain fixed. f/1.85 endpoint and f/16 maximum are readable.
-- Source limitation to resolve before final batch sign-off: ¶0061 on PDF pp19–20 refers to equation (A), but the equation itself is absent from the inspected PDF pages and Google Patents transcription. Existing κ=1→K=0 convention is retained; coefficients are visually verified. Find a family/source copy showing equation (A), or explicitly retain this as an unresolved source limitation rather than claim the equation was reverified.
-
-### Batch follow-up
-
-Source follow-up: national grant JP7131609B2 (Google Patents original, stored locally) pp11–12 also omits equation (A). Existing conic conversion is retained as an explicitly unresolved interpretation in the public analysis. This limitation remains in the follow-up ledger.
+- May 2026, Table 9. Revised glass identifications for L11, L12, L15, L16, L21–L23 and L31–L33 without
+  changing the tabulated indices. See the October glass review below for the current proxies and unresolved medium.
+- 2026-09-08, WO 2019/220618 A1 title page, Example 9, Table 9 (PDF pp. 50–53) and Figure 17 (p. 154).
+  Corrected the WO identifier and inventor spelling (Tomoyuki Sashima). Added L14a as a modeled bonded medium
+  (element id 13, surface 6A, 0.100 mm, 1.56093/36.6). Its chemistry remains unknown. The count stays 12 elements
+  in 9 groups. Recorded f/1.85 separately from the marketed f/1.8 and G2 travel of 7.911 mm toward the object.
+  Merged virtual plane 13 into the STO gap (13.020 → 5.109 mm) and temporarily replaced FL with its air equivalent
+  (12.554852 mm total rear gap). Subsequent entries supersede both spacing conventions.
+- Figure 17, 600 dpi, 79.230 mm over about 3487 px. Estimated S14 cap and shoulder at 10.9 and 12.2 mm,
+  S16/17 at about 13.9 mm. S14/15 changed from 13/13 to 11.5/12.3 and S16A/17A from 16 to 14.5 mm.
+  See the later rim review for the land geometry.
+- The coefficients at 6, 16 and 17 match Table 9. The κ = 1 to K = 0 interpretation remains open because
+  equation (A) is absent from the inspected WO pp. 19–20 and JP7131609B2 pp. 11–12.
 
 ## 2026-09-23 — Filter modeled as `rearPlates`
 
@@ -204,3 +135,33 @@ Reference basis: audit-resolved. The patent prints the distance without explicit
 The source gap columns match the authored keyframes. The declarations preserve all optical surfaces, gaps, rear plates and the authored image plane.
 
 Patent D12=2.409 mm plus dummy-plane gap d13=2.700 mm equals existing STO gap=5.109 mm; D19=14.267 mm, D26=1.000 mm in rearPlates.
+
+## 2026-12-21 — Effective openings from the transverse ray fans
+
+Example 9, Table 9 (PDF pp. 51–52), ¶0128 and Figures 17–18 (pp. 154–155). The source spacings below
+come from the earlier table audit. The supplied clear-aperture study provides the Figure 18 digitization.
+The original scan was unavailable for a fresh reading. No effective diameter is printed in Table 9.
+
+| Surface | Before (mm) | After (mm) | Evidence |
+|---|---|---|---|
+| 5, L13 rear | `sd` 19, clear 19 | `sd` 19, `clearSd` 16 | Figure 18 fits 15.95 at infinity and 15.98 at 0.4 m. Figure 17 shows a continuous curve. |
+| 12, STO | 13.020 → 5.109 to S14 | D12 10.320 → 2.409 to S13 | Table 9. The stop stays at z = 35.055. |
+| 13 | merged into STO | flat in air, `sd` 10, d = 2.700 | Table 9 gives the plane and spacing. Figure 18 fits 10.01 at both distances. |
+| 14, L21 front | R −23.41799, `sd` 12.3, cut 3.02 | unchanged | A 2.700 cut clears the revised beam but moves the cap end from 11.503 to 10.916 and the land by 0.320. |
+
+The inferred restrictions use the two focus states independently of the MTF charts. The model now declares
+`source.sdSource` as `heuristic` for the estimated clear radii. Neither the exact locations nor a physical
+retainer is established. The study also fits 10.07 mm at S14. A direct reduction there would remove curved
+glass and conflict with the existing land. Both S14 depths with the S13 opening give the same fan endpoints.
+
+Replaying the supplied 20 meridional endpoints with the engine's aimed d-line rays at the authored image
+plane reduces RMS error from 71.642 to 0.841 µm. The largest residual is 2.691 µm at 22.94°, limited by S22.
+The dense beam probe reaches 10.161 mm at S14. The inferred cuts at 11, 14 and 23 all retain their margins.
+The 19 mm profile at S5 and all other outlines match through the focus sweep.
+
+S13 moves from z = 45.375 to 37.464 with G2. The D0 reference, D19, physical FL stack and 92.330 mm track
+are unchanged. At 0.4 m S13 clips the axial stop-rim ray. The limiting transmitted d-line NA falls from
+0.267 to 0.247 (Table 9 reports 0.24). At infinity, wide-open relative illumination at 14.1 and 21.63 mm
+gives losses of 0.88 and 1.89 EV on a 256-cell grid, versus 0.46 and 1.39 EV previously. The supplied
+[LensTip measurements](https://www.lenstip.com/577.8-Lens_review-Nikon_Nikkor_Z_50_mm_f_1.8_S_Vignetting.html)
+give 0.83 and 2.20 EV. The remaining FX loss is unexplained.

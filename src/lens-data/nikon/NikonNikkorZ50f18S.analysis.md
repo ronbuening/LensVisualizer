@@ -94,7 +94,7 @@ G2 consists of three elements:
 5. **L21 — Biconcave Negative Lens** (Surfaces 14–15)
    - nd = 1.64769, νd = 33.7
 
-   This is a diverging element placed at the front of the focusing group. The patent (paragraph 0024) emphasizes that placing a negative lens at the object-most position of G2 is desirable for correcting field curvature. As the focusing group moves, the ray geometry through this element changes, and its negative power helps maintain a flat field across the image plane at varying focus distances. Surface 13 is a virtual plane followed by 2.700 mm of air in Table 9. The model omits this plane and adds that spacing to D12.
+   This is a diverging element placed at the front of the focusing group. The patent (paragraph 0024) emphasizes that placing a negative lens at the object-most position of G2 is desirable for correcting field curvature. As the focusing group moves, the ray geometry through this element changes, and its negative power helps maintain a flat field across the image plane at varying focus distances. Table 9 places virtual surface 13 in air 2.700 mm ahead of the front vertex of L21. It moves with G2.
 
 6. **L22 — Biconvex Positive Lens, Double Aspherical** (Surfaces 16–17)
    - nd = 1.77377, νd = 47.2
@@ -124,11 +124,26 @@ G2 consists of three elements:
 
    Together, the three G2 elements form a modified triplet: negative-positive-positive. The negative leading element controls field curvature; the double-aspherical middle element handles monochromatic aberrations; and the trailing ED element suppresses chromatic errors. This combination allows the focusing group to maintain high optical performance from infinity to close focus while remaining compact and lightweight enough for responsive autofocus.
 
+### Reconstructed clear apertures
+
+Table 9 gives radii of curvature and axial spacings but no clear diameters. The ends of the meridional ray fans
+in Figure 18 show how much of each off-axis beam reaches the image. Tracing those beams at infinity and 0.4 m
+suggests two effective openings. The model limits the rear face of L13 (surface 5) to a radius of **16 mm**
+while retaining the curved glass out to 19 mm. It also limits the beam at virtual surface 13 to a radius of
+**10 mm**. Light passes through that plane without bending. The iris remains at surface 12.
+
+These radii are estimates. The drawings do not establish the construction or exact position of a physical
+mask. A restriction near the curved front of L21 gives similar ray fans. The model keeps the outline and flat
+rim of that element as drawn. The inferred openings exclude peripheral rays, increasing off-axis vignetting
+and changing the simulated MTF. At 0.4 m the rear opening also clips part of the axial beam.
+
 ### Focusing Mechanics
 
 | Parameter | Infinity | Close Focus (β = −0.1565) |
 |-----------|----------|---------------------------|
 | Object distance (D0) | ∞ | 307.67 mm |
+| Stop to virtual surface 13 (D12) | 10.320 mm | 2.409 mm |
+| Virtual surface 13 to L21 (D13) | 2.700 mm | 2.700 mm |
 | Stop-to-G2 optical gap (D12 + D13) | 13.020 mm | 5.109 mm |
 | G2-to-G3 gap (D19) | 6.356 mm | 14.267 mm |
 | Total focus travel | — | 7.911 mm |
