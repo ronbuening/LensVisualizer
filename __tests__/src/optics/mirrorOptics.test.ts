@@ -19,13 +19,18 @@ import {
 import type { Ray3 as VectorRayInput } from "../../../src/optics/types.js";
 import { computeGroupMovementProfile } from "../../../src/optics/analysis/summary/groupMovement.js";
 import { computeLongitudinalChromaticFocus } from "../../../src/optics/analysis/chromatic/analysis.js";
+import { computeBothPupilAberrationProfiles } from "../../../src/optics/analysis/pupils/pupilAberration.js";
+import { solveAnnularReferenceRays, traceAnnularReferenceRays } from "../../../src/optics/field/annularReference.js";
+import { annularReferenceImageHeight } from "../../../src/optics/field/imageHeight.js";
 import {
+  computeAnalysisFieldGeometryAtState,
+  computeFieldGeometryAtState,
   conjugateKForRuntimeLens as conjugateK,
   entrancePupilAtState,
   solveChiefRayForRuntimeLens as solveChiefRay,
 } from "../../../src/optics/state/fieldAdapters.js";
 import { doLayoutForRuntimeLens as doLayout } from "../../../src/optics/state/runtimeAdapters.js";
-import { stopInnerBlockedSemiDiameter } from "../../../src/optics/trace/stopObstruction.js";
+import { annularStopZone, stopInnerBlockedSemiDiameter } from "../../../src/optics/trace/stopObstruction.js";
 import { SVG_PATH_SUBDIVISIONS } from "../../../src/optics/diagram/surfaceOutline.js";
 import { traceChiefRelativeSkewRay } from "../../../src/optics/trace/chiefRelative.js";
 import { traceSkewRay, traceRay, traceRayChromatic } from "../../../src/optics/trace/rayAdapters.js";
@@ -34,6 +39,7 @@ import { prepareRuntimeState } from "../../../src/optics/state/runtimeAdapters.j
 import { traceToStopViaGeneralized } from "../../../src/optics/trace/stopTrace.js";
 import { traceEngineRay } from "../../../src/optics/trace/rayAdapters.js";
 import validateLensData from "../../../src/optics/prescription/validate/index.js";
+import { resolveImageFormatMetadata } from "../../../src/utils/catalog/lensTaxonomy.js";
 import type { LensData, RuntimeLens } from "../../../src/types/optics.js";
 import { buildFacingFlatMirrorsLens, buildFoldedTirLens } from "./testLensFixtures.js";
 
@@ -323,6 +329,188 @@ describe("mirror optics support", () => {
     const L = buildLens(explicitStopData);
 
     expect(stopInnerBlockedSemiDiameter(L)).toBe(4);
+  });
+
+  it("describes the open annulus of an obstructed stop by its area-mean radius", () => {
+    const annular = buildLens(annularData);
+    const zone = annularStopZone(annular, annular.stopPhysSD)!;
+
+    expect(zone.blockedSemiDiameterMm).toBe(6);
+    expect(zone.stopSemiDiameterMm).toBe(30);
+    expect(zone.referenceHeightMm).toBeCloseTo(((2 / 3) * (30 ** 3 - 6 ** 3)) / (30 ** 2 - 6 ** 2), 12);
+    // A stop closed down to the blocked centre has no open zone left.
+    expect(annularStopZone(annular, 6)).toBeNull();
+    // A ring blocker leaves the centre clear, and a solid primary covers the whole stop.
+    expect(annularStopZone(buildLens(ringBlockerData), 30)).toBeNull();
+    expect(annularStopZone(buildLens(mirrorData), 30)).toBeNull();
+    const planar = buildLens(planarData);
+    expect(annularStopZone(planar, planar.stopPhysSD)).toBeNull();
+  });
+
+  it("ends an obstructed stop's field where its annulus reference rays stop reaching the image", () => {
+    /* Flat stop (r 30), a central disc (r 6) 20 mm behind it and a rim mask (opaque from r 40 to r 200) 30 mm
+     * further on. The ray through the stop at -rho walks outward into the rim first; the one at +rho walks inward and
+     * survives until it meets the disc, at tan(theta) = (rho - 6) / 20. The stop-centre chief ray is blocked at every
+     * field. */
+    const flat = structuredClone(ringBlockerData);
+    const [stop, ring, ringBack] = flat.surfaces;
+    flat.surfaces = [
+      { ...stop, d: 20 },
+      { ...stop, label: "OBS", d: 30, sd: 6, interaction: { type: "block" } },
+      { ...ring, sd: 200, innerSd: 40 },
+      { ...ringBack, sd: 200, innerSd: 40, d: 69.5 },
+    ];
+    delete flat.projection;
+    expect(validateLensData(flat)).toEqual([]);
+    const L = buildLens(flat);
+    const rho = annularStopZone(L, L.stopPhysSD)!.referenceHeightMm;
+
+    expect(computeFieldGeometryAtState(0, 0, L).halfFieldDeg).toBeCloseTo(
+      (Math.atan((rho - 6) / 20) * 180) / Math.PI,
+      4,
+    );
+  });
+
+  it("does not count a ray through the primary's perforation as reaching the image", () => {
+    /* Past tan(theta) = (rho - 8) / 100 the +rho ray falls into the primary's hole and lands on the image plane
+     * without meeting a mirror; the -rho ray has already left the primary's rim. */
+    const cassegrain = structuredClone(cassegrainData);
+    delete cassegrain.projection;
+    const L = buildLens(cassegrain);
+    const rho = annularStopZone(L, L.stopPhysSD)!.referenceHeightMm;
+    const halfFieldDeg = computeFieldGeometryAtState(0, 0, L).halfFieldDeg;
+
+    expect(halfFieldDeg).toBeGreaterThan(0.5);
+    expect(halfFieldDeg).toBeLessThan((Math.atan((rho - 8) / 100) * 180) / Math.PI);
+  });
+
+  it("keeps a field on the Nikon 1000mm, whose stop-centre chief ray is blocked", () => {
+    // Without the declared field the limit has to come from the annulus search.
+    const L = buildLens({ ...nikonReflex1000Data, projection: undefined });
+    const halfFieldDeg = computeFieldGeometryAtState(0, 0, L).halfFieldDeg;
+
+    // The patent plots its aberrations to 1.23 degrees, so the traced field must reach at least that far.
+    expect(halfFieldDeg).toBeGreaterThan(1.23);
+    expect(halfFieldDeg).toBeLessThan(L.halfField);
+    expect(computeFieldGeometryAtState(0, 0, buildLens(nikonReflex1000Data)).halfFieldDeg).toBe(1.23);
+  });
+
+  describe("annular reference rays", () => {
+    /** A spherical mirror (R -200) with its stop at the centre of curvature and a disc blocking the stop's centre. */
+    function obstructedConcentricMirror(): RuntimeLens {
+      const data = structuredClone(mirrorData);
+      const [stop, ...mirror] = data.surfaces;
+      data.surfaces = [
+        { ...stop, d: 1 },
+        { ...stop, label: "OBS", d: 199, sd: 6, interaction: { type: "block" } },
+        ...mirror,
+      ];
+      data.opticalPath = {
+        ...data.opticalPath!,
+        surfaceOrder: ["STO", "OBS", "M1"],
+        imagePlane: { z: 100, label: "IMG" },
+        maxInteractions: 4,
+      };
+      delete data.projection;
+      expect(validateLensData(data)).toEqual([]);
+      return buildLens(data);
+    }
+
+    /** Independent meridional trace: stop height and slope to the sphere about the origin, then to the plane z. */
+    function mirrorLandingHeight(stopHeight: number, slope: number, radius: number, planeZ: number): number {
+      const norm = Math.hypot(slope, 1);
+      const [dy, dz] = [slope / norm, 1 / norm];
+      const along = stopHeight * dy;
+      const t = -along + Math.sqrt(along ** 2 - (stopHeight ** 2 - radius ** 2));
+      const [hitY, hitZ] = [stopHeight + t * dy, t * dz];
+      const [outY, outZ] = reflectYz(dy, dz, hitY / radius, hitZ / radius);
+      return hitY + ((planeZ - hitZ) / outZ) * outY;
+    }
+
+    it("solves both rays through the annulus and lands them where a closed-form mirror trace does", () => {
+      const L = obstructedConcentricMirror();
+      const state = prepareRuntimeState(L, 0, 0);
+      const rho = annularStopZone(L, L.stopPhysSD)!.referenceHeightMm;
+
+      for (const fieldDeg of [0, 0.3, -0.3]) {
+        const [upper, lower] = traceAnnularReferenceRays(state, { fieldAngleDeg: fieldDeg })!;
+        for (const { ray, trace } of [upper, lower]) {
+          expect(ray.status).toBe("converged");
+          // The stop is the first surface, so the launch height is the stop height.
+          expect(ray.yLaunch).toBeCloseTo(ray.side * rho, 7);
+          expect(trace!.terminalPoint[1]).toBeCloseTo(mirrorLandingHeight(ray.side * rho, ray.uField, 200, 100), 6);
+        }
+        const height = annularReferenceImageHeight(state, { fieldAngleDeg: fieldDeg })!;
+        expect(height.partial).toBe(false);
+        expect(height.heightMm).toBeCloseTo((upper.trace!.terminalPoint[1] + lower.trace!.terminalPoint[1]) / 2, 12);
+      }
+
+      // The pair is symmetric about the blocked chief ray: mirroring the field swaps and mirrors the two rays.
+      const positive = traceAnnularReferenceRays(state, { fieldAngleDeg: 0.3 })!;
+      const negative = traceAnnularReferenceRays(state, { fieldAngleDeg: -0.3 })!;
+      expect(positive[0].trace!.terminalPoint[1]).toBeCloseTo(-negative[1].trace!.terminalPoint[1], 9);
+      expect(annularReferenceImageHeight(state, { fieldAngleDeg: 0 })!.heightMm).toBeCloseTo(0, 9);
+    });
+
+    it("places a concentric mirror's exit pupil at its stop although the chief ray is blocked", () => {
+      const L = obstructedConcentricMirror();
+      const profiles = computeBothPupilAberrationProfiles(
+        analysisRequestAt(L, {
+          focusT: 0,
+          zoomT: 0,
+          fieldGeometry: { ...computeFieldGeometryAtState(0, 0, L), halfFieldDeg: 2 },
+          sampling: { pupilAberrationSampleCount: 5 },
+        }),
+      );
+
+      /* Every chief ray returns through the centre of curvature, where the stop sits 100 mm in front of the image
+       * plane, and each reference pair is symmetric about it: the pupil has no aberration at any field. */
+      expect(profiles.xp.paraxialXpZRelLastSurf).toBeCloseTo(-100, 6);
+      expect(profiles.maxAbsXpShiftMm).toBeLessThan(1e-6);
+      expect(profiles.xp.samples.at(-1)!.xpZRelLastSurf).toBeCloseTo(-100, 6);
+    });
+
+    it("solves the launch through a stop that sits behind refracting surfaces", () => {
+      const data = structuredClone(planarData);
+      const stopSurface = data.surfaces.find((surface) => surface.label === "STO")!;
+      stopSurface.innerSd = 0.3 * stopSurface.sd;
+      const L = buildLens(data);
+      const state = prepareRuntimeState(L, 0, 0);
+      const zone = annularStopZone(L, L.stopPhysSD)!;
+      const solve = solveAnnularReferenceRays(state, { fieldAngleDeg: 10 })!;
+
+      expect(L.stopIdx).toBeGreaterThan(0);
+      for (const ray of [solve.upper, solve.lower]) {
+        const norm = Math.hypot(ray.uField, 1);
+        const stop = traceEngineRay(
+          state,
+          { origin: [0, ray.yLaunch - 50 * ray.uField, state.z[0] - 50], direction: [0, ray.uField / norm, 1 / norm] },
+          { stopAt: L.stopIdx },
+        );
+        expect(ray.status).toBe("converged");
+        expect(stop.failureReason).toBeNull();
+        expect(stop.y).toBeCloseTo(ray.side * zone.referenceHeightMm, 6);
+      }
+    });
+
+    it("has no reference rays where the stop's centre is clear", () => {
+      for (const data of [planarData, mirrorData, ringBlockerData]) {
+        const L = buildLens(data);
+        expect(solveAnnularReferenceRays(prepareRuntimeState(L, 0, 0), { fieldAngleDeg: 1 })).toBeNull();
+      }
+    });
+
+    it("ends the Nikon 1000mm analysis field on the format corner", () => {
+      const L = buildLens(nikonReflex1000Data);
+      const halfFieldDeg = computeAnalysisFieldGeometryAtState(0, 0, L).halfFieldDeg;
+      const corner = annularReferenceImageHeight(prepareRuntimeState(L, 0, 0), { fieldAngleDeg: halfFieldDeg })!;
+
+      // The patent plots its aberrations to a 1.23 degree half-field.
+      expect(halfFieldDeg).toBeGreaterThan(1.15);
+      expect(halfFieldDeg).toBeLessThan(1.3);
+      expect(corner.partial).toBe(false);
+      expect(Math.abs(corner.heightMm)).toBeCloseTo(resolveImageFormatMetadata("135-full-frame").diagonalMm / 2, 3);
+    });
   });
 
   it("renders annular mirror elements with an even-odd aperture hole", () => {

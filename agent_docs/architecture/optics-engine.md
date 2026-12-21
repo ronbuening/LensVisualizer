@@ -930,6 +930,40 @@ returns `evaluation-failed`. Convergence still accepts either the caller's resid
 tolerance; diagnostics retain the original bracket and count callback evaluations. Multiple roots can select a
 different bracket because scanning starts near the seed.
 
+### Obstructed Stops
+
+A central obstruction (`stopInnerBlockedSemiDiameter()` > 0) blocks the stop-centre chief ray at every field.
+`solveChiefRay` still solves that launch, and pupil fans stay centred on it, but nothing traces it to the image as a
+reference. `annularStopZone()` (`trace/stopObstruction.ts`; `annularStopZoneForState` for prepared geometry) gives the
+open annulus of the wide-open stop and its reference height, the area-weighted mean radius
+`(2/3)(r_s³ − r_b³)/(r_s² − r_b²)`. It is null when the centre is clear or the blocked radius covers the whole stop,
+and an ordinary sequential lens returns before any surface scan.
+
+Two rays through the stop at ± that height replace the chief ray:
+
+- **Field limit.** `solveFieldGeometry` aims the pair paraxially (`−epRatio·u ± ρ / yRatio`) and counts a field as
+  reached while either ray follows the designed path to the image. The sequential paraxial estimate treats a blocker's
+  radius as a clear aperture and does not follow a fold, so it is only a starting field: the search grows it by 1.25×
+  while the test passes, then bisects. A declared `maxTraceFieldDeg` still replaces the result.
+- **Designed path.** `prepareDesignPathTrace` accepts a ray only when its sequence of interacting surfaces equals the
+  on-axis reference ray's. An unclipped trace is not enough: past a few degrees a ray passes through the primary's
+  perforation and reaches the image plane without meeting a mirror.
+- **Solve.** `solveAnnularReferenceRays` (`field/annularReference.ts`) finds each launch through the exact stop trace
+  with `solveStopCrossingLaunch`, the bracket scan and refinement the object-plane chief ray uses, at a fixed
+  1e-7 mm stop tolerance. It returns null for a clear stop and for bounding-sphere fields.
+- **Image height.** `chiefRayImageHeightAccurate` returns `annularReferenceImageHeight`: the mean image height of the
+  rays that reach the image, flagged `partial` when one is lost. It differs from the blocked chief ray's by the
+  tangential coma at the reference height. `computeAnalysisFieldGeometry` therefore caps a reflex lens's field at its
+  format corner; when the solved rays clip a little before the paraxially aimed limit, the cap is still taken from the
+  height table inside it.
+- **Exit pupil.** The pupil profiles back-project the line through the pair's meeting point that bisects their
+  directions, and take the baseline the same way at 1 % of the half-field. Averaging heights and slopes instead
+  misplaces the pupil by the square of the pair's convergence angle.
+
+The build-time folded constants in `first-order/lensConstants.ts` (`halfField`, `xpZRelLastSurf`) are still made from
+near-axis rays an obstruction blocks, so the legend's field angle and the diagram's pupil markers do not use these
+rays yet.
+
 ## Surface Geometry
 
 `src/optics/geometry/surfaceProfile.ts` is the one implementation of surface sag, slope, and profiles. Both exact
@@ -1616,7 +1650,8 @@ and whether the explicit image plane was reached.
 
 Analysis support is deliberately incremental. Spherical aberration, pupil aberration, and mirror-safe blur/bokeh helpers
 use generalized image-plane intersections where valid, folded visible off-axis geometry uses generalized stop/chief-ray
-solves, and axial folded reflective systems can report first-order cardinal overlays. Complex tabs that still need a
+solves, centrally obstructed stops take their field from annulus reference rays ([Obstructed Stops](#obstructed-stops)),
+and axial folded reflective systems can report first-order cardinal overlays. Complex tabs that still need a
 settled folded interpretation, such as coma, distortion, vignetting, and field curvature, remain guarded in the UI until
 each tab has fixture-backed validation.
 

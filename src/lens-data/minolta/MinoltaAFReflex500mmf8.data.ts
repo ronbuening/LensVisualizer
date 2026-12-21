@@ -228,6 +228,9 @@ const LENS_DATA = {
 
   aperture: { nominalFNumber: 8, fStops: [8], maxFNumber: 8 },
 
+  // US 4,951,078 prints no field angle; 5° is the maker's angle of view on 35 mm format.
+  projection: { kind: "rectilinear", fullFieldDeg: 5, maxTraceFieldDeg: 2.5 },
+
   opticalPath: {
     surfaceOrder: [
       "1",

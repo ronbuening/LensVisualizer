@@ -19,9 +19,10 @@ Non-obvious constraints and failure modes: one trap per bullet, with the full ru
   refinement and scan fallback, and returns a typed status plus `vectorLaunch` when applicable. Near the axis a long
   lens's pupil moves a long way for a tiny launch change, so a fixed stop-height tolerance accepts the paraxial seed
   there (the Sony FE 400 mm at 0.01° and below); the tolerance shrinks with the field below 1° instead.
-- Centrally obstructed reflex lenses need annular stop/field reasoning through the shared `stopInnerBlockedSemiDiameter()`
-  helper. Never treat the blocked central chief ray as a valid off-axis field solve; on the Nikon Reflex-Nikkor 1000mm
-  f/11 that collapses field geometry to zero.
+- A centrally obstructed stop blocks its stop-centre chief ray at every field. `solveChiefRay` still returns that
+  launch, which centres a pupil fan, but never trace it to the image as a field reference: use the annulus reference
+  rays, and count a ray as reaching the image only when it follows the designed hit sequence, because a ray through the
+  primary's perforation lands on the image plane too (`architecture/optics-engine.md`, Obstructed Stops).
 - Never reach the image with `y + u·d` or a bare `skewImagePlaneIntercept` transfer in new code: pass the lens's
   `imageSurface` (null when flat) so a curved sensor lands rays on its surface, and keep the flat branch verbatim
   (`architecture/optics-engine.md`, Image Surface).

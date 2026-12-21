@@ -86,5 +86,6 @@ export {
   raySampleCountForDensity,
 } from "./trace/raySampling.js";
 export type { RuntimeSkewRayTraceResult } from "./trace/runtimeRayResult.js";
-export { stopInnerBlockedSemiDiameter } from "./trace/stopObstruction.js";
+export { annularStopZone, stopInnerBlockedSemiDiameter } from "./trace/stopObstruction.js";
+export type { AnnularStopZone } from "./trace/stopObstruction.js";
 export { traceToStopViaGeneralized } from "./trace/stopTrace.js";
