@@ -3,6 +3,8 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Dispatch } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import ChromaticTab from "../../../../src/components/display/analysis/ChromaticTab.js";
 import ComparisonAnalysisPanel from "../../../../src/comparison/analysis/ComparisonAnalysisPanel.js";
 import { createComparisonAnalysisStore } from "../../../../src/comparison/analysis/comparisonAnalysisStore.js";
 import type { PaneAnalysisFeed } from "../../../../src/components/layout/lensDiagram/useAnalysisSession.js";
@@ -34,7 +36,7 @@ import {
   finiteFocusLensFile,
 } from "../../optics/testLensFixtures.js";
 
-/* Use the real Coma tab for the mixed-path comparison. Other tab bodies only identify their lens. */
+/* Exercise the real Coma and Chromatic tabs in mixed-path comparisons. */
 vi.mock("../../../../src/components/layout/lensDiagram/analysisTabRenderers.js", async (importOriginal) => {
   const { ANALYSIS_TAB_RENDERERS } =
     await importOriginal<typeof import("../../../../src/components/layout/lensDiagram/analysisTabRenderers.js")>();
@@ -43,8 +45,8 @@ vi.mock("../../../../src/components/layout/lensDiagram/analysisTabRenderers.js",
       {},
       {
         get: (_target, tab) =>
-          tab === "coma"
-            ? ANALYSIS_TAB_RENDERERS.coma
+          tab === "coma" || tab === "chromatic"
+            ? ANALYSIS_TAB_RENDERERS[tab]
             : ({ L }: { L: RuntimeLens }) => <div data-testid="tab-body">{`${String(tab)}:${L.source.key}`}</div>,
       },
     ),
@@ -497,5 +499,93 @@ describe("ComparisonAnalysisPanel", () => {
         name: "Overlay",
       }).disabled,
     ).toBe(true);
+  });
+  it("keeps the refractive Chromatic tab markup byte-identical", async () => {
+    const L = build(CATALOG_CONSTRUCTION_FIXTURES["sonnar-50f15"]);
+    const markup = renderToStaticMarkup(
+      <ChromaticTab
+        L={L}
+        t={themes.dark}
+        focusT={0}
+        zoomT={0}
+        currentEPSD={L.EP.epSD}
+        currentPhysStopSD={L.stopPhysSD}
+      />,
+    );
+    await expect(markup).toMatchFileSnapshot("./fixtures/refractiveChromaticTab.txt");
+  });
+
+  it("renders visible off-axis color and an isolated design-path ray", () => {
+    const renderChromatic = (key: string) => {
+      const L = build(CATALOG_CONSTRUCTION_FIXTURES[key]);
+      return render(
+        <ChromaticTab
+          L={L}
+          t={themes.dark}
+          focusT={0}
+          zoomT={0}
+          currentEPSD={L.EP.epSD}
+          currentPhysStopSD={L.stopPhysSD}
+        />,
+      );
+    };
+    const nikon = renderChromatic("nikon-reflex-nikkor-1000mm-f11");
+    const fan = screen.getByRole("img", { name: "Off-axis chromatic ray fan" });
+    expect(within(fan).getByText("Image displacement (µm)")).toBeTruthy();
+    expect(within(fan).getByText("-10", { selector: "text" })).toBeTruthy();
+    expect(within(fan).getByText("10", { selector: "text" })).toBeTruthy();
+    const path = (channel: string) => fan.querySelector(`path[data-chromatic-channel="${channel}"]`)?.getAttribute("d");
+    expect(path("R")).toBeTruthy();
+    expect(path("R")).not.toBe(path("G"));
+    expect(path("G")).not.toBe(path("B"));
+    nikon.unmount();
+
+    renderChromatic("reference-maksutov-cassegrain-meniscus");
+    const maksutovFan = screen.getByRole("img", { name: "Off-axis chromatic ray fan" });
+    const green = maksutovFan.querySelector('path[data-chromatic-channel="G"]')!;
+    expect(green.parentElement?.querySelector('circle[data-ray-status="transmitted"] title')?.textContent).toBe(
+      "G at -55.0%: transmitted",
+    );
+  });
+
+  it("opens folded chromatic and compares it with the ordinary refractive tab", () => {
+    const folded = build(CATALOG_CONSTRUCTION_FIXTURES["reference-annular-obscured-mirror"]);
+    const refractive = build(CATALOG_CONSTRUCTION_FIXTURES["sonnar-50f15"]);
+    const publish = (presentation: PanelsSlice["analysisPresentation"]) => {
+      const { store } = renderPanel(folded, refractive, {
+        analysisDrawerTab: "chromatic",
+        analysisPresentation: presentation,
+      });
+      act(() => {
+        store.publish("a", { ...feedFor(folded), currentEPSD: folded.EP.epSD, currentPhysStopSD: folded.stopPhysSD });
+        store.publish("b", {
+          ...feedFor(refractive),
+          currentEPSD: refractive.EP.epSD,
+          currentPhysStopSD: refractive.stopPhysSD,
+        });
+      });
+    };
+
+    publish("side");
+    expect(screen.getAllByText("Axial Color (LoCA)")).toHaveLength(2);
+    expect(screen.getByText(/zone means/)).toBeTruthy();
+    expect(screen.getByText(/authored blocker/)).toBeTruthy();
+    expect(screen.getByText(/Chief-ray image-height spread/)).toBeTruthy();
+    expect(
+      screen.getByText("Field-focus spread for mirror lenses will be available with field curvature."),
+    ).toBeTruthy();
+    const fan = screen.getByRole("img", { name: "On-axis chromatic ray fan" });
+    const green = fan.querySelector('path[data-chromatic-channel="G"]')!;
+    expect(green.getAttribute("d")!.match(/M/g)).toHaveLength(2);
+    expect(fan.querySelectorAll('[data-ray-status="obstructed"]').length).toBeGreaterThan(0);
+    cleanup();
+
+    publish("overlay");
+    const plot = screen.getByRole("figure", { name: "Lateral color, both lenses" });
+    expect(
+      within(plot)
+        .getAllByTestId("comparison-curve")
+        .map((curve) => curve.getAttribute("data-lens")),
+    ).toEqual(["a", "b"]);
   });
 });

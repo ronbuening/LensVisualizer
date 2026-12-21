@@ -1180,7 +1180,8 @@ it("renders the available chromatic diagnostics while field curvature is refused
   expect(screen.getByText("Chromatic Analysis")).toBeTruthy();
   expect(screen.getByText("Axial Color (LoCA)")).toBeTruthy();
   expect(screen.getByText("Lateral Color (TCA)")).toBeTruthy();
-  expect(screen.queryByText("Chromatic Field Focus (T/S)")).toBeNull();
+  expect(screen.getByText("Chromatic Field Focus (T/S)")).toBeTruthy();
+  expect(screen.getByText(/Chromatic field focus is unavailable.*centrally obstructed stop/)).toBeTruthy();
   expect(screen.queryByText(/^field-focus spread$/i)).toBeNull();
   expect(screen.queryByText("Calculating…")).toBeNull();
   expect(fieldCurvature).not.toHaveBeenCalled();

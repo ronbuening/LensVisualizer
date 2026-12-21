@@ -419,7 +419,7 @@ export function readChromaticOverlay(analysis: AnalysisResult<"computeChromaticA
         ? [
             {
               key: "spread",
-              label: "Lateral color",
+              label: lateralColor.reference === "annulus-pair" ? "Lateral color (zone means)" : "Lateral color",
               points: lateralColor.fields.map((field) =>
                 field.usable && field.lateralSpreadUm !== null
                   ? { x: field.fieldFraction * 100, y: field.lateralSpreadUm }
@@ -430,7 +430,12 @@ export function readChromaticOverlay(analysis: AnalysisResult<"computeChromaticA
         : [],
     },
     metrics: {
-      lateral: value(lateralColor?.maxLateralSpreadUm, "No field compares every channel."),
+      lateral: value(
+        lateralColor?.maxLateralSpreadUm,
+        lateralColor?.reference === "annulus-pair"
+          ? "No field has both zone rays in every channel."
+          : "No field compares every channel.",
+      ),
       longitudinal: value(longitudinalFocus?.longitudinalSpreadUm, "No common marginal zone for the channels."),
       transverse: value(longitudinalFocus?.transverseSpreadUm, "No common marginal zone for the channels."),
     },

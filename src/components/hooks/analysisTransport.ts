@@ -1,6 +1,7 @@
 /** Panel readouts shared by the analysis worker and the synchronous fallback. */
 import {
   AnalysisSectionUnavailableError,
+  analysisSectionAvailability,
   createAnalysisRequest,
   computeLongitudinalChromaticFocus,
   MARGINAL_PUPIL_FRACTIONS,
@@ -12,6 +13,7 @@ import {
   obstructionAwareRayFractionsForDensity,
   prepareRuntimeState,
   stateWithZ,
+  stopInnerBlockedSemiDiameter,
 } from "../../optics/optics.js";
 import type { ChromaticChannel, RuntimeLens } from "../../types/optics.js";
 
@@ -45,6 +47,7 @@ function longitudinalFractionsForDisplay(L: RuntimeLens, currentEPSD: number): n
  */
 export function computeDiagramLocaSpread(L: RuntimeLens, state: DiagramLocaState) {
   if (isFiniteOnlyFocus(L)) return null;
+  if (L.isFoldedOptics && !analysisSectionAvailability("chromatic", null, L).available) return null;
   const { focusT, zoomT, aberrationT, zPos, currentEPSD, currentPhysStopSD, channels } = state;
   return (
     computeLongitudinalChromaticFocus(
@@ -54,7 +57,13 @@ export function computeDiagramLocaSpread(L: RuntimeLens, state: DiagramLocaState
         currentEPSD,
         currentPhysStopSD,
       }),
-      { channels, longitudinalFractions: longitudinalFractionsForDisplay(L, currentEPSD) },
+      {
+        channels,
+        longitudinalFractions:
+          L.isFoldedOptics && stopInnerBlockedSemiDiameter(L) > 0
+            ? undefined
+            : longitudinalFractionsForDisplay(L, currentEPSD),
+      },
     )?.spread ?? null
   );
 }

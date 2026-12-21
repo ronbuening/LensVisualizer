@@ -340,6 +340,7 @@ export default function DiagramViewport({
             IMG_MM={IMG_MM}
             t={t}
             dispersionQuality={dispersionQuality}
+            isFoldedOptics={L.isFoldedOptics}
             channelReference={lensChromaticReference(L.elements)}
           />
         </PanelOverlay>
