@@ -38,6 +38,7 @@ import { uniformFieldFraction } from "../sampling.js";
 import { prepareRayTrace } from "../../trace/rayAdapters.js";
 import {
   computeAnalysisFieldGeometryAtState,
+  prepareAnnularExitPupil,
   solveChiefRayForRuntimeLens as solveChiefRay,
 } from "../../state/fieldAdapters.js";
 import type { FieldGeometryState } from "../../field/launch.js";
@@ -54,8 +55,6 @@ import { traceGeometryToStop } from "../../trace/stopTrace.js";
 import type { TraceGeometry, TraceOptions } from "../../trace/types.js";
 import type { Ray3 } from "../../types.js";
 import { projectionLaunchSlopeForField } from "../../field/projection.js";
-import { annularFieldReference } from "../../field/annularFieldReference.js";
-import { annularStopZoneForState } from "../../field/geometry.js";
 
 import type { AnalysisRequest } from "../request.js";
 
@@ -156,41 +155,6 @@ export interface ExitPupilAberrationProfile {
 
 /** Default number of field samples (0° through halfField). */
 export const PUPIL_ABERRATION_SAMPLE_COUNT = 17;
-
-/** Share of the half-field at which an obstructed stop's exit-pupil baseline is back-projected. */
-const ANNULAR_EXIT_PUPIL_BASELINE_FIELD_FRACTION = 0.01;
-
-/**
- * Exit-pupil back-projection for a centrally obstructed stop.
- *
- * The two annulus reference rays of a field meet at a point in image space, and the line through that point that
- * bisects their directions stands in for the blocked chief ray: it is the chief ray exactly wherever the pair is
- * symmetric about it. Averaging the two rays' heights and slopes instead would misplace the pupil by the square of
- * their convergence angle. Both rays must reach the image; a field where one is lost has no position.
- *
- * @param state - prepared geometry for the current controls
- * @param geometry - field geometry whose half-field the samples span
- * @returns the baseline near the axis and a per-field position, in mm from the last surface (from the image plane
- *   on a folded path, where a ray is reported); null when the stop's centre is clear
- */
-function prepareAnnularExitPupil(
-  state: PreparedGeometry,
-  geometry: FieldGeometryState,
-): { baseline: number | null; at: (fieldAngleDeg: number) => number | null } | null {
-  if (!annularStopZoneForState(state)) return null;
-  const at = (fieldAngleDeg: number): number | null => {
-    const reference = annularFieldReference(state, { fieldAngleDeg, geometry });
-    if (!reference?.whole) return null;
-    const [upper, lower] = reference.rays;
-    // eslint-disable-next-line no-restricted-syntax -- slope of the bisector of two traced rays, not a field launch
-    const bisectorSlope = Math.tan((Math.atan(upper.uy) + Math.atan(lower.uy)) / 2);
-    if (!(Math.abs(upper.uy - lower.uy) > 1e-12) || !(Math.abs(bisectorSlope) > 1e-9)) return null;
-    const crossing = (lower.y - upper.y) / (upper.uy - lower.uy);
-    const position = crossing - (upper.y + upper.uy * crossing) / bisectorSlope;
-    return Number.isFinite(position) ? position : null;
-  };
-  return { baseline: at(geometry.halfFieldDeg * ANNULAR_EXIT_PUPIL_BASELINE_FIELD_FRACTION), at };
-}
 
 function computeStatePupilBaselines(
   state: PreparedGeometry,
@@ -339,7 +303,7 @@ export function computeExitPupilAberrationProfile(request: AnalysisRequest): Exi
   const { halfFieldDeg } = geom;
   const annular = prepareAnnularExitPupil(request.preparedGeometry, geom);
   const paraxialXpZRelLastSurf =
-    annular?.baseline ?? computeStatePupilBaselines(request.preparedGeometry, geom).paraxialXpZRelLastSurf;
+    annular?.baseline?.position ?? computeStatePupilBaselines(request.preparedGeometry, geom).paraxialXpZRelLastSurf;
 
   const n = Math.max(sampleCount, 2);
 
@@ -377,10 +341,10 @@ export function computeExitPupilAberrationProfile(request: AnalysisRequest): Exi
     // At θ = 0, uField = 0 and the chief ray is the optical axis — no useful
     // back-projection is possible.  Use the paraxial baseline directly.
     if (annular) {
-      const position = Math.abs(fieldDeg) > 1e-9 ? annular.at(fieldDeg) : null;
-      if (position !== null && annular.baseline !== null) {
-        xpZRelLastSurf = position;
-        xpShiftMm = position - paraxialXpZRelLastSurf;
+      const sample = Math.abs(fieldDeg) > 1e-9 ? annular.at(fieldDeg) : null;
+      if (sample && annular.baseline) {
+        xpZRelLastSurf = sample.position;
+        xpShiftMm = sample.position - paraxialXpZRelLastSurf;
       }
     } else if (Math.abs(fieldDeg) > 1e-9) {
       const yChief = solve.yLaunch;
@@ -446,7 +410,7 @@ export function computeBothPupilAberrationProfiles(request: AnalysisRequest): Bo
   const baselines = computeStatePupilBaselines(request.preparedGeometry, geom);
   const { paraxialEpZRelStop } = baselines;
   const annular = prepareAnnularExitPupil(request.preparedGeometry, geom);
-  const paraxialXpZRelLastSurf = annular?.baseline ?? baselines.paraxialXpZRelLastSurf;
+  const paraxialXpZRelLastSurf = annular?.baseline?.position ?? baselines.paraxialXpZRelLastSurf;
 
   const n = Math.max(sampleCount, 2);
 
@@ -527,11 +491,11 @@ export function computeBothPupilAberrationProfiles(request: AnalysisRequest): Bo
       }
 
       if (annular) {
-        // XP fields — the stop-centre chief ray is blocked, so back-project the mean annulus reference ray.
-        const position = annular.at(fieldDeg);
-        if (position !== null && annular.baseline !== null) {
-          xpZRelLastSurf = position;
-          xpShiftMm = position - paraxialXpZRelLastSurf;
+        // XP fields — the stop-centre chief ray is blocked, so back-project the annulus pair's bisector.
+        const sample = annular.at(fieldDeg);
+        if (sample && annular.baseline) {
+          xpZRelLastSurf = sample.position;
+          xpShiftMm = sample.position - paraxialXpZRelLastSurf;
         }
       } else {
         // XP fields — trace the same solved chief ray through the full system

@@ -21,7 +21,7 @@ import {
   traceOffAxisChiefRay,
 } from "../../../src/optics/analysis/aberration/offAxis.js";
 import { constructionFixtureData } from "./constructionFixtures.js";
-import { CATALOG_CONSTRUCTION_FIXTURES } from "./constructionFixtures.js";
+import { CATALOG_CONSTRUCTION_FIXTURES, obstructedConcentricMirror } from "./constructionFixtures.js";
 import { stateWithZ } from "../../../src/optics/state/preparedGeometry.js";
 import { createAnalysisRequest } from "../../../src/optics/analysis/request.js";
 import { analysisRequestAt } from "./testLensFixtures.js";
@@ -62,6 +62,7 @@ import { prepareAimedPupilHitTrace, prepareAimedPupilLaunch } from "../../../src
 import { sampleCircularPupil, sampleOrthogonalPupilFan } from "../../../src/optics/analysis/sampling.js";
 import { annularReferenceImageHeight, chiefRayImageHeightAccurate } from "../../../src/optics/field/imageHeight.js";
 import {
+  annularExitPupilAtState,
   computeAnalysisFieldGeometryAtState,
   computeFieldGeometryAtState,
   conjugateKForRuntimeLens as conjugateK,
@@ -998,26 +999,6 @@ describe("mirror optics support", () => {
   });
 
   describe("annular reference rays", () => {
-    /** A spherical mirror (R -200) with its stop at the centre of curvature and a disc blocking the stop's centre. */
-    function obstructedConcentricMirror(): RuntimeLens {
-      const data = structuredClone(mirrorData);
-      const [stop, ...mirror] = data.surfaces;
-      data.surfaces = [
-        { ...stop, d: 1 },
-        { ...stop, label: "OBS", d: 199, sd: 6, interaction: { type: "block" } },
-        ...mirror,
-      ];
-      data.opticalPath = {
-        ...data.opticalPath!,
-        surfaceOrder: ["STO", "OBS", "M1"],
-        imagePlane: { z: 100, label: "IMG" },
-        maxInteractions: 4,
-      };
-      delete data.projection;
-      expect(validateLensData(data)).toEqual([]);
-      return buildLens(data);
-    }
-
     /** Independent meridional trace: stop height and slope to the sphere about the origin, then to the plane z. */
     function mirrorLandingHeight(stopHeight: number, slope: number, radius: number, planeZ: number): number {
       const norm = Math.hypot(slope, 1);
@@ -2262,5 +2243,37 @@ describe("folded moving-state fixture", () => {
       const crossingZ = z - (y * dz) / dy;
       expect(Math.abs(crossingZ - far.imgZ)).toBeLessThanOrEqual(0.02);
     }
+  });
+});
+
+describe("exit-pupil marker at an obstructed stop", () => {
+  it("puts the pupil at the concentric stop and matches the reflected annulus cone", () => {
+    const L = obstructedConcentricMirror();
+    const geometry = computeAnalysisFieldGeometryAtState(0, 0, L);
+    const mirrorRadius = 200;
+    const stopRadius = 30;
+    const blockerRadius = 6;
+    const rho = ((2 / 3) * (stopRadius ** 3 - blockerRadius ** 3)) / (stopRadius ** 2 - blockerRadius ** 2);
+    const angleRad = (geometry.halfFieldDeg * 0.01 * Math.PI) / 180;
+    const [dy, dz] = [-Math.sin(angleRad), Math.cos(angleRad)];
+    function reflectedHeightAtStop(stopHeight: number): number {
+      // The stop is on the sphere's centre plane. Use the forward root of the line–sphere intersection.
+      const along = stopHeight * dy;
+      const distance = -along + Math.sqrt(along ** 2 + mirrorRadius ** 2 - stopHeight ** 2);
+      const hitY = stopHeight + distance * dy;
+      const hitZ = distance * dz;
+      const [outY, outZ] = reflectYz(dy, dz, hitY / mirrorRadius, hitZ / mirrorRadius);
+      return hitY - (hitZ * outY) / outZ;
+    }
+    const expectedRadius =
+      (Math.abs(reflectedHeightAtStop(rho) - reflectedHeightAtStop(-rho)) / 2) * (stopRadius / rho);
+    const pupil = annularExitPupilAtState(0, 0, L);
+
+    expect(pupil).not.toBeNull();
+    expect(Math.abs(pupil!.zMm), `pupil z: ${pupil!.zMm} mm`).toBeLessThanOrEqual(1e-6);
+    expect(
+      Math.abs(pupil!.radiusMm - expectedRadius),
+      `pupil radius: ${pupil!.radiusMm} mm, closed-form radius: ${expectedRadius} mm`,
+    ).toBeLessThanOrEqual(1e-6);
   });
 });

@@ -194,7 +194,9 @@ export default function LensDiagramLoadedState({
             showCardinalTotalTrack={showCardinalTotalTrack}
             cardinalElements={cardinalElements}
             foldedHitOrderLabels={foldedHitOrderLabels}
+            focusT={L.isFoldedOptics ? focusT : undefined}
             zoomT={zoomT}
+            aberrationT={L.isFoldedOptics ? aberrationT : undefined}
             act={act}
             onHover={onHover}
             onSelect={onSelect}

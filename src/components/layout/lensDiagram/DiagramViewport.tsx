@@ -114,6 +114,8 @@ export default function DiagramViewport({
   showCardinalTotalTrack,
   cardinalElements,
   foldedHitOrderLabels,
+  focusT,
+  aberrationT,
   act,
   onHover,
   onSelect,
@@ -274,7 +276,9 @@ export default function DiagramViewport({
       showCardinalTotalTrack={showCardinalTotalTrack}
       cardinalElements={cardinalElements}
       foldedHitOrderLabels={foldedHitOrderLabels}
+      focusT={focusT}
       zoomT={zoomT}
+      aberrationT={aberrationT}
       act={act}
       onHover={onHover}
       onSelect={onSelect}

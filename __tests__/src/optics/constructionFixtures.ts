@@ -104,6 +104,26 @@ export function buildFixtureLens(data: object): RuntimeLens {
   return buildLens(data as CanonicalLens);
 }
 
+/** A spherical mirror (R -200) with its stop at the centre of curvature and a disc blocking the stop's centre. */
+export function obstructedConcentricMirror(): RuntimeLens {
+  const data = structuredClone(CATALOG_CONSTRUCTION_FIXTURES["reference-spherical-primary-mirror"]);
+  const [stop, ...mirror] = data.surfaces;
+  data.surfaces = [
+    { ...stop, d: 1 },
+    { ...stop, label: "OBS", d: 199, sd: 6, interaction: { type: "block" } },
+    ...mirror,
+  ];
+  data.opticalPath = {
+    ...data.opticalPath!,
+    surfaceOrder: ["STO", "OBS", "M1"],
+    imagePlane: { z: 100, label: "IMG" },
+    maxInteractions: 4,
+  };
+  delete data.projection;
+  assertValidLensData(data, validateLensData(data));
+  return buildFixtureLens(data);
+}
+
 /** Numeric fit fixtures are converted before exercising production canonical composition. */
 export function attachFixtureTeleconverter(
   host: LensData | CanonicalLens,
