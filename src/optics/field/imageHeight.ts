@@ -20,7 +20,9 @@ import {
 } from "./projection.js";
 import { computeChiefRaySolve, solveChiefRay, solveChiefRayFromSeed, solvesChiefRay } from "./chiefRaySolve.js";
 import type { ChiefRaySolveResult } from "./chiefRaySolve.js";
-import { computeFieldGeometry, prepareStateSurfacesReal } from "./geometry.js";
+import { annularStopZoneForState, computeFieldGeometry, prepareStateSurfacesReal } from "./geometry.js";
+import type { RealSurfaceTraceResult } from "./geometry.js";
+import { traceAnnularReferenceRays } from "./annularReference.js";
 
 /** Step bounds, in degrees, for walking the real chief ray out toward the format corner. */
 const ANALYSIS_FIELD_MIN_STEP_DEG = 0.25;
@@ -104,7 +106,11 @@ export function computeAnalysisFieldGeometry(state: PreparedGeometry): FieldGeom
     zPos,
     geometry: bounded,
   });
-  if (!Number.isFinite(edgeImageHeight) || Math.abs(edgeImageHeight) <= maxImageHeight + 1e-9) return bounded;
+  /* On an obstructed stop the raw limit is found with paraxially aimed reference rays. The solved ones can clip a
+   * little sooner and leave no height at the edge itself; the table below still finds a corner inside it. */
+  const edgeUnsolved = !Number.isFinite(edgeImageHeight) && annularStopZoneForState(state) !== null;
+  if (!edgeUnsolved && (!Number.isFinite(edgeImageHeight) || Math.abs(edgeImageHeight) <= maxImageHeight + 1e-9))
+    return bounded;
 
   // Field geometry retains the lookup's exhausted-iteration fallback. Distortion
   // separately validates each target ray; the field limit itself is not a reached-height claim.
@@ -348,6 +354,14 @@ function chiefRayImageHeightAccurateWithTransfer(
     vectorAdapter?: (bound: number) => PreparedRayTrace;
   },
 ): number {
+  if (annularStopZoneForState(state)) {
+    const annular = annularReferenceImageHeight(stateWithZ(state, zPos), {
+      fieldAngleDeg,
+      geometry: geometry ?? computeFieldGeometry(state),
+      imagePlaneTransfer,
+    });
+    if (annular !== null) return annular.heightMm;
+  }
   const launch = projectionLaunchSlopeForField({ projection: state.lens.projection.config }, fieldAngleDeg);
   const solve = solveChiefRay(state, { fieldAngleDeg, geometry });
   if (solve.vectorLaunch) {
@@ -379,6 +393,44 @@ function chiefRayImageHeightAccurateWithTransfer(
   if (state.lens.flags.isFoldedOptics && trace.reachedImagePlane)
     return foldedRayImagePlaneCoordinate(state, { trace });
   return imageHeightAfterTransfer(state, trace.y, trace.u, imagePlaneTransfer);
+}
+
+/** Image height of a field on a centrally obstructed stop, from its annulus reference rays. */
+export interface AnnularReferenceImageHeight {
+  /** Signed image height in mm: the mean of the rays that reach the image; NaN when neither does. */
+  heightMm: number;
+  /** True when only one of the two rays reaches the image, so the height is that ray's alone. */
+  partial: boolean;
+}
+
+/**
+ * Image height of a field whose stop-centre chief ray is blocked by a central obstruction.
+ *
+ * The two annulus reference rays stand in for the chief ray. Their mean image height differs from the blocked chief
+ * ray's by the tangential coma at the reference height, which is the height of the light that forms the image.
+ *
+ * @param state - prepared geometry for the current controls, with the vertex positions to trace
+ * @param fieldAngleDeg - signed field angle in degrees
+ * @param geometry - optional raw field geometry
+ * @param imagePlaneTransfer - distance from the last vertex to the image in mm; defaults to this state's
+ * @returns the height and whether one ray carried it; null when the stop's centre is clear or the field has no
+ *   object-plane launch
+ */
+export function annularReferenceImageHeight(
+  state: PreparedGeometry,
+  {
+    fieldAngleDeg,
+    geometry,
+    imagePlaneTransfer = lastThicknessAtState(state),
+  }: { fieldAngleDeg: number; geometry?: FieldGeometryState; imagePlaneTransfer?: number },
+): AnnularReferenceImageHeight | null {
+  const rays = traceAnnularReferenceRays(state, { fieldAngleDeg, geometry });
+  if (!rays) return null;
+  const heights = rays
+    .map(({ trace }) => (trace ? realTraceImageHeight(state, trace, imagePlaneTransfer) : NaN))
+    .filter((height) => Number.isFinite(height));
+  if (heights.length === 0) return { heightMm: NaN, partial: false };
+  return { heightMm: heights.reduce((sum, height) => sum + height, 0) / heights.length, partial: heights.length === 1 };
 }
 
 /**
@@ -708,6 +760,15 @@ function imageHeightAfterTransfer(state: PreparedGeometry, y: number, u: number,
   if (shape === null) return y + u * transfer;
   const landing = landImageSurfaceMeridional(shape, y, u, 0, transfer);
   return landing ? meridionalImageHeight(shape, landing.y) : NaN;
+}
+
+/** Image height of an exact slope-ray trace: the folded image-plane coordinate, or the transfer from the last vertex. */
+function realTraceImageHeight(state: PreparedGeometry, trace: RealSurfaceTraceResult, transfer: number): number {
+  if (!state.lens.flags.isFoldedOptics || !trace.reachedImagePlane)
+    return imageHeightAfterTransfer(state, trace.y, trace.u, transfer);
+  const plane = state.lens.constants.imagePlane;
+  const [, y, z] = trace.terminalPoint;
+  return (z - plane.z) * -plane.normal.y + (y - plane.y) * plane.normal.z;
 }
 
 function foldedRayImagePlaneCoordinate(state: PreparedGeometry, { trace }: { trace: RayTraceResult }): number {

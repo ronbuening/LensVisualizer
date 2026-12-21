@@ -505,7 +505,8 @@ function realK(state: PreparedGeometry, { yRef, du }: { yRef: number; du: number
   return -y0 / dydu / yRef;
 }
 
-interface RealSurfaceTraceResult {
+/** Image-side or stop-side state of one exact slope-ray trace. */
+export interface RealSurfaceTraceResult {
   y: number;
   u: number;
   n: number;
