@@ -10,7 +10,8 @@ Take **Section A top-down** — those rows have physics behind them. Section B i
 value per hour. Sections D and E hold the MTF field and image-plane censuses. Section F holds traced field-coverage
 shortfalls that need a source, a decision or engine support rather than a larger rim. Section H holds lenses whose
 stop still opens to the marketed f-number. Section I holds stations whose stated axial beam does not pass. Section J
-holds mirror lenses whose modeled central obstruction is smaller than the secondary they draw.
+holds mirror lenses whose modeled central obstruction is smaller than the secondary they draw. Section K holds
+mirror-lens prescriptions that disagree with their source's figures or stated values.
 
 Status values: `todo` · `in progress` · `blocked (reason)` · `partial (what remains)`.
 
@@ -419,6 +420,20 @@ to an analysis result.
 | NIKON REFLEX-NIKKOR 1000mm f/11 | `nikon/NikonReflexNikkor1000mmf11.data.ts` | 18.2 mm | 22.0 mm (`M2R`/`M2F`) | US 3,507,556 restricts the auxiliary mirror to about 40 % of the effective aperture (18.2 mm); the 22 mm radius is an estimate with clearance | todo |
 | NIKON REFLEX-NIKKOR 500mm f/8 (New) | `nikon/NikonReflexNikkor500mmf8New.data.ts` | 20.35 mm | 20.5 mm (`7`, `6/8`) | — | todo |
 | MINOLTA AF REFLEX 500mm f/8 | `minolta/MinoltaAFReflex500mmf8.data.ts` | 13.5 mm | 15.0 mm (`SEC_M`/`SEC_R`) | At 50 % field seven of 121 coma spot samples pass where the drawn secondary would block | todo |
+
+## Section K — reflex prescriptions that disagree with their source
+
+Found while opening the folded analyses. The engine's values were confirmed by an independent ray trace of the authored
+prescription, so each row is a question about the data or the source's convention, not the tracer. Work each under the
+source-errata standard in [lens-patent-audit.md](lens-patent-audit.md#source-errata); do not fit a radius, gap or
+aperture to an analysis result.
+
+| Lens | File | Finding | Status |
+| --- | --- | --- | --- |
+| MINOLTA RF 250mm f/5.6 | `minolta/Minolta250mmf56RF.data.ts` | US 4,264,136 Fig. 4b reads about −0.04 / −0.01 mm (tangential / sagittal, patent units) at mid field. The authored prescription gives +0.006 / −0.003 mm for a chief ray through the authored stop centre and +0.030 / +0.007 mm for the annulus zone: opposite sign either way. The traced focal length (249.95 mm) supports the ×2.5 scaling, so check the stop position, the figure's sign convention and the transcription. | todo |
+| NIKON REFLEX-NIKKOR 1000mm f/11 | `nikon/NikonReflexNikkor1000mmf11.data.ts` | US 3,507,556 Fig. 3 reads about −0.20 / −0.10 mm near 1.22°. The authored prescription gives −0.142 / −0.077 mm for a chief ray through the authored stop centre and −0.183 / −0.096 mm when the chief ray is centred on the secondary's entrance, which is inside the figure's reading uncertainty. Check where the source places the stop. | todo |
+| VIVITAR SERIES 1 450mm f/4.5 | `vivitar/VivitarSeries1450mmf45.data.ts` | The traced image scale is 590.2 mm against the declared 437.4 mm (+35 %), and on-axis geometric MTF stays near 0.2 at 10 lp/mm at best focus. The prescription does not reproduce the stated focal length. | todo |
+| CARL ZEISS MIROTAR 500mm f/4.5 | `carl-zeiss-oberkochen/ZeissMirotarf45500mm.data.ts` | On axis the stop-rim ray meets surface `5` at 63.72 mm against its 62.5 mm semi-diameter, so the full authored stop does not pass and the working f-number reads unavailable. Check the surface's semi-diameter and the stop radius against the source. | todo |
 
 ## In-progress diagram sweep
 
