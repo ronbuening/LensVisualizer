@@ -13,6 +13,7 @@ import { buildCanonicalLens, buildLens, canonicalLensFromRuntime } from "../../.
 import {
   analysisJobs,
   analysisSectionAvailability,
+  createAnalysisComputationContext,
   createAnalysisRequest,
   computeLongitudinalChromaticFocus,
   MARGINAL_PUPIL_FRACTIONS,
@@ -25,7 +26,7 @@ import * as movementSupport from "../../../../src/optics/analysis/analysisMoveme
 import { createTemplate, validateDraft } from "../../../../src/lensBuilder/draft.js";
 
 import { CATALOG_CONSTRUCTION_FIXTURES } from "../../optics/constructionFixtures.js";
-import type { AnalysisResult } from "../../../../src/components/hooks/analysisTransport.js";
+import { projectAnalysisResult, type AnalysisResult } from "../../../../src/components/hooks/analysisTransport.js";
 
 function job(id: number, method: AnalysisMethod, focusT: number): AnalysisComputeMessage<AnalysisMethod> {
   return {
@@ -83,6 +84,22 @@ describe("AnalysisWorkerClient", () => {
 
 describe("analysis worker scheduler", () => {
   afterEach(() => vi.restoreAllMocks());
+
+  it("passes both refractive field focus replies through unchanged", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["sonnar-50f15"]);
+    const context = createAnalysisComputationContext({
+      preparedState: prepareRuntimeState(lens, 0, 0),
+      currentEPSD: lens.EP.epSD,
+      currentPhysStopSD: lens.stopPhysSD,
+      dynamicEFL: lens.EFL,
+    });
+    const bundle = context.computeFieldCurvatureBundle();
+    const chromatic = context.computeChromaticFieldFocusSummary();
+    expect(bundle.fieldCurvature).toBeTruthy();
+    expect(chromatic.summary).toBeTruthy();
+    expect(projectAnalysisResult("computeFieldCurvatureBundle", bundle)).toBe(bundle);
+    expect(projectAnalysisResult("computeChromaticFieldFocusSummary", chromatic)).toBe(chromatic);
+  });
 
   it.each(["nikon-reflex-nikkor-500mm-f8-new", "sonnar-50f15"])(
     "projects the correct coma reply shape for %s",

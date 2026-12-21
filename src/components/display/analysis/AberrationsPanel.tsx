@@ -13,6 +13,7 @@ import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
 import { analysisSectionAvailability, type AnalysisComputationContext } from "../../../optics/analysis.js";
+import { annularStopZone, wideOpenStopAtZoom } from "../../../optics/optics.js";
 import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
 import AstigmatismSection from "./aberrations/AstigmatismSection.js";
 import FieldCurvatureSection from "./aberrations/FieldCurvatureSection.js";
@@ -145,9 +146,7 @@ export default function AberrationsPanel({
               lineHeight: 1.5,
             }}
           >
-            {fieldAvailability.unsupportedPath && fieldAvailability.unsupportedPath !== "sequential-annular"
-              ? "Field curvature and astigmatism remain hidden for folded mirror systems because those sections still assume a sequential paraxial field model."
-              : fieldAvailability.reason}
+            {fieldAvailability.reason}
           </div>
         ) : (
           <CenteredFieldSections
@@ -224,15 +223,24 @@ function CenteredFieldSections({
   });
   if (!bundle) return <AnalysisPending t={t} />;
   const result = bundle.chromaticFieldCurvature ?? bundle.fieldCurvature;
+  const annulusZoneUnavailable =
+    !result && L.isFoldedOptics && annularStopZone(L, wideOpenStopAtZoom(zoomT, L)) !== null;
   return (
     <>
       <FieldCurvatureSection
         result={result}
+        annulusZoneUnavailable={annulusZoneUnavailable}
         expanded={fieldCurvatureExpanded}
         onToggle={onFieldCurvatureToggle}
         theme={t}
       />
-      <AstigmatismSection result={result} expanded={astigmatismExpanded} onToggle={onAstigmatismToggle} theme={t} />
+      <AstigmatismSection
+        result={result}
+        annulusZoneUnavailable={annulusZoneUnavailable}
+        expanded={astigmatismExpanded}
+        onToggle={onAstigmatismToggle}
+        theme={t}
+      />
     </>
   );
 }

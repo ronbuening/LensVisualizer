@@ -1910,16 +1910,28 @@ describe("mirror optics support", () => {
     "reference-spherical-primary-mirror",
     "reference-concentric-mirror-curved-focus",
     "reference-mangin-second-surface-mirror",
-    "reference-folded-diffractive-plate",
-    "reference-annular-ring-blocker",
-  ])("withholds longitudinal field and chromatic focus on %s", (key) => {
+  ])("solves clear-stop longitudinal field and chromatic focus on %s", (key) => {
     const request = analysisRequestAt(buildLens(CATALOG_CONSTRUCTION_FIXTURES[key]), {});
     const result = computeFieldCurvatureBundle(request);
-    expect(result).toEqual({ fieldCurvature: null, chromaticFieldCurvature: null });
-    expect(computeFieldCurvature(request)).toBeNull();
-    expect(computeFieldCurvature(request, true)).toBeNull();
-    expect(summarizeChromaticFieldFocus(result.chromaticFieldCurvature)).toBeNull();
+    expect(result.fieldCurvature?.reference).toBe("folded-parabasal");
+    expect(result.fieldCurvature?.curveFields.at(-1)?.usable).toBe(true);
+    expect(result.chromaticFieldCurvature?.reference).toBe("folded-parabasal");
+    expect(computeFieldCurvature(request)).toEqual(result.fieldCurvature);
+    expect(computeFieldCurvature(request, true)).toEqual(result.chromaticFieldCurvature);
+    expect(summarizeChromaticFieldFocus(result.chromaticFieldCurvature)?.edgeFocusSpreadMm).toBeTypeOf("number");
   });
+
+  it.each(["reference-folded-diffractive-plate", "reference-annular-ring-blocker"])(
+    "withholds longitudinal field and chromatic focus on %s",
+    (key) => {
+      const request = analysisRequestAt(buildLens(CATALOG_CONSTRUCTION_FIXTURES[key]), {});
+      const result = computeFieldCurvatureBundle(request);
+      expect(result).toEqual({ fieldCurvature: null, chromaticFieldCurvature: null });
+      expect(computeFieldCurvature(request)).toBeNull();
+      expect(computeFieldCurvature(request, true)).toBeNull();
+      expect(summarizeChromaticFieldFocus(result.chromaticFieldCurvature)).toBeNull();
+    },
+  );
 
   it("preserves the sequential Planar's off-axis bundle", () => {
     const request = analysisRequestAt(buildLens(planarData), {});

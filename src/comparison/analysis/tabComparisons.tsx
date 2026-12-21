@@ -9,12 +9,14 @@ import {
   type ComaDetailFieldSelection,
   type ComaSectionId,
 } from "../../components/display/analysis/ComaTab.js";
+import { annularStopZone, wideOpenStopAtZoom } from "../../optics/optics.js";
 import { analysisSectionAvailability } from "../../optics/analysis.js";
 import type { ComparisonTabProps } from "./comparisonTabs.js";
 import FallbackComparison from "./FallbackComparison.js";
 import OverlayComparison, { useOverlayJob } from "./OverlayComparison.js";
 import {
   ABERRATIONS_OVERLAY,
+  ANNULUS_ZONE_ABERRATIONS_OVERLAY,
   BREATHING_OVERLAY,
   CHROMATIC_OVERLAY,
   DISTORTION_OVERLAY,
@@ -100,9 +102,35 @@ export function ChromaticComparison(props: ComparisonTabProps) {
 }
 
 export function AberrationsComparison(props: ComparisonTabProps) {
+  const usesAnnulusZone = ({ feed: { L, zoomT } }: ComparisonTabProps["a"]) =>
+    L.isFoldedOptics && annularStopZone(L, wideOpenStopAtZoom(zoomT, L)) !== null;
+  const annularA = usesAnnulusZone(props.a);
+  const annularB = usesAnnulusZone(props.b);
+  if (props.presentation === "overlay" && annularA !== annularB) {
+    return (
+      <FallbackComparison
+        {...props}
+        controls={
+          <span role="note" style={{ color: props.t.muted, fontSize: 11 }}>
+            Annulus-zone and parabasal field focus use different definitions. Each lens is shown on separate scales.
+          </span>
+        }
+      />
+    );
+  }
+  return <AberrationsOverlay {...props} annular={annularA && annularB} />;
+}
+
+function AberrationsOverlay({ annular, ...props }: ComparisonTabProps & { annular: boolean }) {
   const a = useAberrationReading(props, "a");
   const b = useAberrationReading(props, "b");
-  return <OverlayComparison {...props} spec={ABERRATIONS_OVERLAY} readings={[a, b]} />;
+  return (
+    <OverlayComparison
+      {...props}
+      spec={annular ? ANNULUS_ZONE_ABERRATIONS_OVERLAY : ABERRATIONS_OVERLAY}
+      readings={[a, b]}
+    />
+  );
 }
 
 /** Field curvature can be refused independently of spherical aberration. */
@@ -126,10 +154,7 @@ function useAberrationReading(props: ComparisonTabProps, side: "a" | "b"): TabOv
     profile,
     sphericalReason: needsSphericalReason && blur && "unavailableReason" in blur ? blur.unavailableReason : undefined,
     fieldCurvature: fieldCurvature ?? null,
-    fieldCurvatureReason:
-      availability.unsupportedPath && availability.unsupportedPath !== "sequential-annular"
-        ? "Field curvature is not available for folded mirror systems yet."
-        : (availability.reason ?? undefined),
+    fieldCurvatureReason: availability.reason ?? undefined,
   });
 }
 

@@ -1,11 +1,13 @@
-import type { FieldCurvatureResult } from "../../../optics/analysis.js";
+import type { FieldCurvatureBundleResult } from "../../../optics/analysis.js";
 import type { Theme } from "../../../types/theme.js";
 import { formatShiftTick, svgPoints } from "./charts/chartMath.js";
+
+type FieldCurvatureResult = NonNullable<FieldCurvatureBundleResult["fieldCurvature"]>;
 
 interface FieldCurvaturePlotProps {
   result: FieldCurvatureResult;
   t: Theme;
-  variant?: "diagnostic" | "standard";
+  variant?: "diagnostic" | "standard" | "annulus-zone";
 }
 
 const VB_W = 320;
@@ -23,10 +25,13 @@ type Field = FieldCurvatureResult["fields"][number];
  * The fields and focus shifts the plot draws, shared with the field map so both read the same samples.
  *
  * @param result - field-curvature result
- * @param variant - real-ray best focus (`diagnostic`) or the parabasal field curves (`standard`)
+ * @param variant - real-ray, parabasal or annulus-zone focus
  * @returns plotted fields, the subsets with a measured focus, and each curve's shift in mm
  */
-export function fieldCurvaturePlotFields(result: FieldCurvatureResult, variant: "diagnostic" | "standard") {
+export function fieldCurvaturePlotFields(
+  result: FieldCurvatureResult,
+  variant: NonNullable<FieldCurvaturePlotProps["variant"]>,
+) {
   // A field whose fans lacked two-sided coverage has no real-ray focus; it is left out, not drawn at the parabasal one.
   const measured = (field: Field) =>
     variant !== "diagnostic" ||
@@ -45,6 +50,24 @@ export function fieldCurvaturePlotFields(result: FieldCurvatureResult, variant: 
     tangentialShift,
     sagittalShift,
   };
+}
+
+/**
+ * Describe the sampled endpoint of an annulus-zone curve.
+ * @param lastFraction - last plotted field as a fraction of the current half-field
+ * @param reason - why the first unavailable sample was omitted, when known
+ * @returns the endpoint note and, if known, what happened at the next sample
+ */
+export function annulusZoneCurveNote(
+  lastFraction: number,
+  reason: FieldCurvatureResult["annulusZoneEndReason"],
+): string {
+  const percent = Number((lastFraction * 100).toFixed(2));
+  if (lastFraction === 1) return "Curves reach 100% of the current half-field with a whole reference pair.";
+  const end = `Last plotted sample at ${percent}% of the current half-field.`;
+  if (reason === "incomplete-reference-pair") return `${end} The reference pair is incomplete at the next sample.`;
+  if (reason === "focus-unavailable") return `${end} The annulus-zone focus cannot be solved at the next sample.`;
+  return end;
 }
 
 export default function FieldCurvaturePlot({ result, t, variant = "diagnostic" }: FieldCurvaturePlotProps) {
@@ -85,19 +108,29 @@ export default function FieldCurvaturePlot({ result, t, variant = "diagnostic" }
         (field) => yScale(-(field.imageSurfaceSagMm ?? 0)),
       )
     : null;
-  const zeroLabel = curved ? "Image surface" : "Current image plane";
-  const shiftAxisLabel = curved ? "Focus shift from image surface (mm)" : "Focus shift from image plane (mm)";
-  const title =
-    variant === "diagnostic"
-      ? "Real-ray field curves. The solid tangential trace and dashed sagittal trace show where each off-axis ray bundle reaches best focus relative to the image plane."
-      : "Parabasal field-curvature plot. Tangential and sagittal field curves relative to the image plane, with Petzval reference overlay.";
+  const annular = variant === "annulus-zone";
+  const zeroLabel = annular ? "Axial zone datum" : curved ? "Image surface" : "Current image plane";
+  const shiftAxisLabel = annular
+    ? "Annulus-zone focus shift (mm)"
+    : curved
+      ? "Focus shift from image surface (mm)"
+      : "Focus shift from image plane (mm)";
+  const focusReference = curvedFields.some((field) => (field.imageSurfaceSagMm ?? 0) !== 0)
+    ? "image surface"
+    : "image plane";
+  const title = annular
+    ? "Annulus-zone field curves. Tangential and sagittal focus shifts from the axial zone datum, with the Petzval reference."
+    : variant === "diagnostic"
+      ? `Real-ray field curves. The solid tangential trace and dashed sagittal trace show where each off-axis ray bundle reaches best focus relative to the ${focusReference}.`
+      : `Parabasal field-curvature plot. Tangential and sagittal field curves relative to the ${focusReference}, with Petzval reference overlay.`;
   const tangentialLabel = variant === "diagnostic" ? "Tangential plane" : "Tangential field curve";
   const sagittalLabel = variant === "diagnostic" ? "Sagittal plane" : "Sagittal field curve";
   const sagittalLegendX = variant === "diagnostic" ? 86 : 102;
   const sagittalMarkerX = variant === "diagnostic" ? 104.5 : 120.5;
   const sagittalTextX = variant === "diagnostic" ? 114 : 130;
-  const footer =
-    variant === "diagnostic"
+  const footer = annular
+    ? "Annulus-zone focus. Positive follows the final ray leg."
+    : variant === "diagnostic"
       ? "Real-ray field curves with independent scale and checkpoint markers."
       : "Parabasal field curves with independent scale.";
 

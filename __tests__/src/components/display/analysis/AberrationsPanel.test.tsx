@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 
-import { buildSimplePositiveElementLens, registerRuntimeFixture } from "../../../optics/testLensFixtures.js";
+import minoltaRf250 from "../../../../../src/lens-data/minolta/Minolta250mmf56RF.data.js";
+import { CATALOG_CONSTRUCTION_FIXTURES } from "../../../optics/constructionFixtures.js";
+import { build, buildSimplePositiveElementLens, registerRuntimeFixture } from "../../../optics/testLensFixtures.js";
 
 import { associateRuntimeView, runtimeView } from "../../../../../src/optics/prescription/runtimeView.js";
 
@@ -14,7 +16,8 @@ import ChromaticTab from "../../../../../src/components/display/analysis/Chromat
 import ComaTab from "../../../../../src/components/display/analysis/ComaTab.js";
 import { createTemplate, validateDraft } from "../../../../../src/lensBuilder/draft.js";
 import { analysisJobs } from "../../../../../src/optics/analysis.js";
-import { prepareRuntimeState } from "../../../../../src/optics/optics.js";
+import { computeFieldGeometryAtState, entrancePupilAtState } from "../../../../../src/optics/fieldGeometry.js";
+import { prepareRuntimeState, stopSemiDiameterForFNumber } from "../../../../../src/optics/optics.js";
 import { createPerspectiveTraceContext } from "../../../../../src/optics/perspective.js";
 import type { CompiledLens, PreparedOpticalState } from "../../../../../src/optics/types.js";
 import type { RuntimeLens } from "../../../../../src/types/optics.js";
@@ -103,6 +106,19 @@ const baseProps = {
   currentPhysStopSD: 5,
   expanded: true,
 };
+
+async function renderFoldedFieldPanel(key: string, fNumber?: number) {
+  const { computeFieldCurvatureBundle } = await vi.importActual<
+    typeof import("../../../../../src/optics/analysis/aberration/fieldCurvature.js")
+  >("../../../../../src/optics/analysis/aberration/fieldCurvature.js");
+  mockComputeFieldCurvatureBundle.mockImplementation(computeFieldCurvatureBundle);
+  const L = build(CATALOG_CONSTRUCTION_FIXTURES[key]);
+  const preparedState = prepareRuntimeState(L, 0, 0);
+  const currentPhysStopSD = stopSemiDiameterForFNumber(fNumber ?? L.FOPEN, 0, L);
+  const fieldGeometry = computeFieldGeometryAtState(0, 0, L);
+  const currentEPSD = entrancePupilAtState(currentPhysStopSD, 0, 0, L, fieldGeometry).epSD;
+  return render(<AberrationsPanel {...baseProps} L={L} {...{ preparedState, currentEPSD, currentPhysStopSD }} />);
+}
 
 function makePreparedState(overrides: Partial<PreparedOpticalState> = {}): PreparedOpticalState {
   const lens = { key: "prepared-runtime" } as CompiledLens;
@@ -606,16 +622,68 @@ describe("AberrationsPanel", () => {
     expect(screen.getAllByText("5/5").length).toBeGreaterThan(0);
   });
 
-  it("keeps folded optics on spherical aberration and hides field-model sections", () => {
-    mockComputeSphericalAberration.mockReturnValue(makeSaResult(-0.012));
+  it("plots annulus-zone focus and split through the last whole Minolta RF 250 reference pair", async () => {
+    const { computeFieldCurvatureBundle } = await vi.importActual<
+      typeof import("../../../../../src/optics/analysis/aberration/fieldCurvature.js")
+    >("../../../../../src/optics/analysis/aberration/fieldCurvature.js");
+    mockComputeFieldCurvatureBundle.mockImplementation(computeFieldCurvatureBundle);
+    const L = build(minoltaRf250);
+    const state = prepareRuntimeState(L, 0, 0);
+    const { container } = render(
+      <AberrationsPanel
+        {...baseProps}
+        L={L}
+        preparedState={state}
+        currentEPSD={L.EP!.epSD}
+        currentPhysStopSD={L.stopPhysSD}
+      />,
+    );
 
-    render(<AberrationsPanel {...baseProps} L={registerRuntimeFixture({ ...baseProps.L, isFoldedOptics: true })} />);
+    expect(screen.getByText("Field Curves · Annulus-zone focus")).toBeTruthy();
+    expect(screen.getByText("Astigmatism · Annulus-zone focus")).toBeTruthy();
+    expect(
+      screen.getAllByText(/Last plotted sample at 68.75%.*reference pair is incomplete at the next sample/i),
+    ).toHaveLength(2);
+    const titles = [...container.querySelectorAll("svg title")];
+    expect(titles.some((title) => title.textContent.startsWith("Annulus-zone field curves"))).toBe(true);
+    const split = titles.find((title) => title.textContent.startsWith("Annulus-zone astigmatism"));
+    expect(split?.parentElement?.querySelector("polyline")?.getAttribute("points")?.trim().split(/\s+/)).toHaveLength(
+      12,
+    );
+    expect(titles.some((title) => /parabasal|real-ray field curves/i.test(title.textContent))).toBe(false);
+    expect(container.textContent).toContain("Annulus-zone chromatic field curvature");
+    expect(mockComputeFieldCurvatureBundle).toHaveBeenCalled();
+    const bundle = mockComputeFieldCurvatureBundle.mock.results.find(
+      ({ type, value }) => type === "return" && value.fieldCurvature?.reference === "annulus-zone",
+    )?.value;
+    for (const result of [bundle?.fieldCurvature, bundle?.chromaticFieldCurvature]) {
+      expect(result?.edgeTangentialShiftMm).toBeNull();
+      expect(result?.edgeSagittalShiftMm).toBeNull();
+    }
+    expect(screen.getByTitle(/widest separation between any two channels/i)).toBeTruthy();
 
-    expect(screen.getAllByText("BEST-FOCUS SPREAD").length).toBeGreaterThan(0);
-    expect(screen.getByText(/Field curvature and astigmatism remain hidden for folded mirror systems/i)).toBeTruthy();
-    expect(screen.queryByText("Field Curves")).toBeNull();
-    expect(screen.queryByText("Astigmatism")).toBeNull();
-    expect(mockComputeFieldCurvatureBundle).not.toHaveBeenCalled();
+    // The dedicated Chromatic tab opens in a later stage. Exercise its field-focus reader with that guard lifted.
+    const availability = vi
+      .spyOn(movementSupport, "analysisSectionAvailability")
+      .mockImplementation((section, pose, lens) =>
+        movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
+          "folded-annular": ["distortion", "vignetting"],
+        }),
+      );
+    onTestFinished(() => availability.mockRestore());
+    render(
+      <ChromaticTab
+        {...baseProps}
+        L={L}
+        preparedState={state}
+        currentEPSD={L.EP!.epSD}
+        currentPhysStopSD={L.stopPhysSD}
+      />,
+    );
+    expect(screen.getByText("Chromatic Annulus-zone Field Focus (T/S)")).toBeTruthy();
+    expect(screen.getByText(/common axial datum for every wavelength/i)).toBeTruthy();
+    const edge = screen.getByText("EDGE FOCUS").parentElement;
+    expect(edge?.textContent).toContain("n/a");
   });
 
   it("renders both field sections after the clear folded path is enabled", () => {
@@ -629,6 +697,46 @@ describe("AberrationsPanel", () => {
     expect(screen.getByText("Astigmatism")).toBeTruthy();
     expect(mockComputeFieldCurvatureBundle).toHaveBeenCalled();
   });
+
+  it("labels the concentric mirror field curves and edge shifts relative to the curved image surface", async () => {
+    const { container } = await renderFoldedFieldPanel("reference-concentric-mirror-curved-focus");
+    const titles = Array.from(container.querySelectorAll("svg title"), (title) => title.textContent);
+    expect(titles.find((title) => title.startsWith("Parabasal field-curvature plot"))).toContain(
+      "relative to the image surface",
+    );
+    expect(titles.find((title) => title.startsWith("Real-ray field curves"))).toContain(
+      "relative to the image surface",
+    );
+    expect(
+      screen.getByTitle("Edge-field parabasal tangential and sagittal shifts relative to the image surface."),
+    ).toBeTruthy();
+  });
+
+  it.each([
+    ["reference-cassegrain-back-focus", 8],
+    ["reference-gregorian-secondary", 5.6],
+  ])("shows unavailable field and astigmatism diagnostics for %s at f/%s", async (key, fNumber) => {
+    await renderFoldedFieldPanel(key, fNumber);
+    expect(screen.getByText(/Unable to compute usable field-curve diagnostics/i)).toBeTruthy();
+    expect(screen.getByText(/Unable to compute usable in-circle astigmatism diagnostics/i)).toBeTruthy();
+    expect(screen.queryByText(/The first chart shows parabasal|These charts plot/i)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Field curves help" }));
+    expect(screen.getByRole("tooltip").textContent).toContain("Annulus-zone field focus is unavailable");
+    fireEvent.click(screen.getByRole("button", { name: "Field curves help" }));
+    fireEvent.click(screen.getByRole("button", { name: "Astigmatism help" }));
+    expect(screen.getByRole("tooltip").textContent).toContain("Annulus-zone astigmatism is unavailable");
+  });
+
+  it.each(["reference-newtonian-side-focus", "reference-folded-diffractive-plate"])(
+    "displays the axial-plane refusal for %s",
+    (key) => {
+      render(<AberrationsPanel {...baseProps} L={build(CATALOG_CONSTRUCTION_FIXTURES[key])} />);
+      expect(
+        screen.getByText("Field curvature and astigmatism require an axial image plane on a folded optical path."),
+      ).toBeTruthy();
+      expect(mockComputeFieldCurvatureBundle).not.toHaveBeenCalled();
+    },
+  );
 
   it.each([false, true])("handles 1 mm of builder shift with a blocking surface present: %s", (blocked) => {
     const draft = createTemplate();
@@ -657,7 +765,7 @@ describe("AberrationsPanel", () => {
     expect(screen.getByText("Intrinsic Lens-Axis Spherical Aberration (Classical)")).toBeTruthy();
     expect(Boolean(screen.queryByText(/field result below is recomputed/i))).toBe(!blocked);
     expect(Boolean(screen.queryByText("Fixed-Sensor Field Focus & Astigmatism"))).toBe(!blocked);
-    expect(Boolean(screen.queryByText(/Field curvature and astigmatism remain hidden/i))).toBe(blocked);
+    expect(Boolean(screen.queryByText(/Field curvature and astigmatism require an axial image plane/i))).toBe(blocked);
     expect(mockComputeFieldCurvatureBundle).not.toHaveBeenCalled();
   });
 

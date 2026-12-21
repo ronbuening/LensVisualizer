@@ -183,6 +183,7 @@ function CenteredChromaticTab({
     fieldFocusAvailable ? fieldContext : undefined,
   );
   const { data: rayTraceAnalysis } = useAnalysisJob("computeChromaticRayFanAnalysis", fieldContext);
+  const annularFieldFocus = fieldFocus?.result?.reference === "annulus-zone";
   if (!analysis || (fieldFocusAvailable && !fieldFocus) || !rayTraceAnalysis) return <AnalysisPending t={t} />;
 
   const longitudinal = analysis.longitudinalFocus;
@@ -393,16 +394,19 @@ function CenteredChromaticTab({
 
         {fieldFocus || !fieldFocusAvailable ? (
           <section style={sectionStyle(t)}>
-            <span style={sectionTitleStyle(t)}>Chromatic Field Focus (T/S)</span>
+            <span style={sectionTitleStyle(t)}>
+              {annularFieldFocus ? "Chromatic Annulus-zone Field Focus (T/S)" : "Chromatic Field Focus (T/S)"}
+            </span>
             <span style={sectionCopyStyle(t)}>
-              Wavelength-dependent tangential and sagittal best-focus separation from the real-ray field-curve solver.
+              {annularFieldFocus
+                ? "Tangential and sagittal annulus-zone foci use a common axial datum for every wavelength. The spectral curves stop when any channel loses its reference pair or sagittal focus."
+                : fieldFocus?.result?.reference === "folded-parabasal"
+                  ? "Wavelength-dependent tangential and sagittal focus from the folded parabasal field solver."
+                  : "Wavelength-dependent tangential and sagittal best-focus separation from the real-ray field-curve solver."}
             </span>
             {!fieldFocusAvailable ? (
               <AnalysisEmptyState t={t}>
-                {fieldFocusAvailability.unsupportedPath === "folded-clear" ||
-                fieldFocusAvailability.unsupportedPath === "folded-annular"
-                  ? "Field-focus spread for mirror lenses will be available with field curvature."
-                  : textRun("Chromatic field focus is unavailable. ", fieldFocusAvailability.reason ?? "")}
+                {textRun("Chromatic field focus is unavailable. ", fieldFocusAvailability.reason ?? "")}
               </AnalysisEmptyState>
             ) : fieldFocus?.result && fieldFocus.summary ? (
               <>

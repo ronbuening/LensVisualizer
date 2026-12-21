@@ -41,6 +41,8 @@ import {
 import { analysisSectionAvailability } from "../../../src/optics/analysis/analysisMovementSupport.js";
 import { annularFieldReference } from "../../../src/optics/field/annularFieldReference.js";
 import { annularReferenceImageHeight } from "../../../src/optics/field/imageHeight.js";
+import { foldedDesignPathForState } from "../../../src/optics/field/geometry.js";
+import { prepareAimedPupilHitTrace, prepareAimedPupilLaunch } from "../../../src/optics/analysis/pupils/aimedPupil.js";
 import { computeAnalysisFieldGeometryAtState, entrancePupilAtState } from "../../../src/optics/state/fieldAdapters.js";
 import {
   doLayoutForRuntimeLens as doLayout,
@@ -2622,8 +2624,8 @@ describe("computeFieldCurvature", () => {
     );
     expect(result).not.toBeNull();
     expect(isFinite(result!.maxAstigmaticDifferenceUm)).toBe(true);
-    expect(isFinite(result!.edgeTangentialShiftMm)).toBe(true);
-    expect(isFinite(result!.edgeSagittalShiftMm)).toBe(true);
+    expect(Number.isFinite(result!.edgeTangentialShiftMm)).toBe(true);
+    expect(Number.isFinite(result!.edgeSagittalShiftMm)).toBe(true);
   });
 
   it("matches the standardized parabasal solve at an off-axis field and keeps the dense real-ray solve as a diagnostic", () => {
@@ -2864,7 +2866,7 @@ describe("computeFieldCurvature", () => {
 
     expect(atInfinity).not.toBeNull();
     expect(atClose).not.toBeNull();
-    expect(atClose!.edgeTangentialShiftMm).not.toBeCloseTo(atInfinity!.edgeTangentialShiftMm, 6);
+    expect(atClose!.edgeTangentialShiftMm).not.toBeCloseTo(atInfinity!.edgeTangentialShiftMm!, 6);
   });
 
   it("changes with zoom", () => {
@@ -2895,7 +2897,7 @@ describe("computeFieldCurvature", () => {
 
     expect(atWide).not.toBeNull();
     expect(atTele).not.toBeNull();
-    expect(atTele!.edgeTangentialShiftMm).not.toBeCloseTo(atWide!.edgeTangentialShiftMm, 6);
+    expect(atTele!.edgeTangentialShiftMm).not.toBeCloseTo(atWide!.edgeTangentialShiftMm!, 6);
   });
 
   it("returns null for invalid inputs", () => {
@@ -3255,5 +3257,163 @@ describe("analytic chief-relative parabasal focus", () => {
       false,
     );
     expect(clipped).toBeNull();
+  });
+});
+
+describe("folded field curvature and astigmatism", () => {
+  const primaryData = CATALOG_CONSTRUCTION_FIXTURES["reference-spherical-primary-mirror"];
+  const manginData = CATALOG_CONSTRUCTION_FIXTURES["reference-mangin-second-surface-mirror"];
+
+  function requestAtField(lens: RuntimeLens, halfFieldDeg: number) {
+    const fieldGeometry = { ...computeAnalysisFieldGeometryAtState(0, 0, lens), halfFieldDeg };
+    return analysisRequestAt(lens, { fieldGeometry });
+  }
+
+  it("measures the concentric mirror's annulus-zone foci from the axial zone", () => {
+    const [stop, ...mirror] = primaryData.surfaces;
+    const lens = build({
+      ...primaryData,
+      surfaces: [
+        { ...stop, d: 1 },
+        { ...stop, label: "OBS", d: 199, sd: 6, interaction: { type: "block" } },
+        ...mirror,
+      ],
+      opticalPath: {
+        surfaceOrder: ["STO", "OBS", "M1"],
+        imagePlane: { z: 100, label: "IMG" },
+        maxInteractions: 4,
+      },
+    });
+    const request = requestAtField(lens, 2);
+    const bundle = computeFieldCurvatureBundle(request);
+    expect(bundle.fieldCurvature).not.toBeNull();
+    const [axial, ...fields] = bundle.fieldCurvature!.fields;
+    const last = fields.at(-1)!;
+    // In the incidence plane the entry and exit directions make equal angles with the sphere normal.
+    // For impact parameter b the reflected line crosses the field axis at R/(2 cos(asin(b/R))).
+    // A transverse stop offset projects perpendicular to the beam by cos(theta) only in the meridian.
+    const rho = 62 / 3;
+    const c = Math.cos(Math.PI / 90);
+    const q = (b: number) => 100 / Math.sqrt(1 - (b / 200) ** 2);
+    expect(Math.abs(axial.tangentialBestFocusZ - q(rho))).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(last.tangentialBestFocusZ - c * q(rho * c))).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(last.sagittalBestFocusZ - c * q(rho))).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(last.tangentialShiftMm - (q(rho) - c * q(rho * c)))).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(last.sagittalShiftMm - (q(rho) - c * q(rho)))).toBeLessThanOrEqual(1e-6);
+    expect(last.astigmaticDifferenceUm).toBeCloseTo(-0.66041, 5);
+    expect(last.diagnosticTangentialShiftMm).toBeUndefined();
+    const state = request.preparedGeometry;
+    const geometry = computeOffAxisFieldGeometryScalar(state, 1, request.fieldGeometry!)!;
+    const fraction = rho / request.aperture.stopSemiDiameterMm;
+    const launch = prepareAimedPupilLaunch(
+      request,
+      [
+        { xFraction: -fraction, yFraction: 0 },
+        { xFraction: fraction, yFraction: 0 },
+      ],
+      geometry,
+    )!;
+    const trace = prepareAimedPupilHitTrace(state, launch);
+    const path = foldedDesignPathForState(state)!;
+    const [minusX, plusX] = launch.rays.map((aimed) => {
+      if (aimed.status !== "aimed") throw new Error("Expected an aimed sagittal probe");
+      const ray = trace(aimed);
+      expect(path.classify(ray)).toBe("transmitted");
+      const [x, y, z] = ray.terminalPoint;
+      const [dx, dy, dz] = ray.terminalDirection;
+      const distance = -x / dx;
+      return { y: y + distance * dy, z: z + distance * dz };
+    });
+    expect(Math.hypot(minusX.y - plusX.y, minusX.z - plusX.z)).toBeLessThanOrEqual(1e-9);
+    expect(Math.abs(minusX.z - last.sagittalBestFocusZ)).toBeLessThanOrEqual(1e-9);
+    for (const field of [axial, ...fields, ...bundle.fieldCurvature!.curveFields]) {
+      expect(field.chiefImageHeight).toBe(
+        annularReferenceImageHeight(request.preparedGeometry, { fieldAngleDeg: field.fieldAngleDeg })!.heightMm,
+      );
+    }
+    expect(bundle.chromaticFieldCurvature?.chromaticFocusSpreadMm).toBeCloseTo(0, 9);
+  });
+
+  it.each([
+    ["reference-spherical-primary-mirror", 2 / -200],
+    ["reference-mangin-second-surface-mirror", 2 / (1.5 * -220)],
+    ["reference-gregorian-secondary", 2 / -100 - 2 / 80],
+  ])("sums the signed physical Petzval encounters on %s", async (key, expected) => {
+    const { foldedPetzvalSumForState } = await import("../../../src/optics/first-order/lensConstants.js");
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES[key]);
+    expect(
+      Math.abs(foldedPetzvalSumForState(requestAtField(lens, 2).preparedGeometry)! - expected),
+    ).toBeLessThanOrEqual(1e-12);
+  });
+
+  it("finds zero parabasal shift across the concentric mirror's curved image", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["reference-concentric-mirror-curved-focus"]);
+    const result = computeFieldCurvature(requestAtField(lens, 5));
+    expect(result).not.toBeNull();
+    for (const field of [...result!.fields, ...result!.curveFields]) {
+      expect(field.usable).toBe(true);
+      expect(Math.abs(field.tangentialShiftMm)).toBeLessThanOrEqual(1e-6);
+      expect(Math.abs(field.sagittalShiftMm)).toBeLessThanOrEqual(1e-6);
+    }
+  });
+
+  it.each([
+    ["spherical primary", primaryData, 200, 100, 100, 1, -0.015243682, -0.045697691],
+    ["Mangin", manginData, 220, 110, 100, 1.5, 33.331924323, 33.319631968],
+  ] as const)("recovers the %s parabasal focus on axis and at 2°", (_, data, radius, mirrorZ, frontZ, n, t, s) => {
+    const lens = build(data);
+    const request = requestAtField(lens, 2);
+    const result = computeFieldCurvature(request);
+    expect(result).not.toBeNull();
+    const axis = result!.fields[0];
+    const edge = result!.fields.at(-1)!;
+    expect(axis.usable).toBe(true);
+    expect(edge.usable).toBe(true);
+    expect(edge.fieldAngleDeg).toBe(2);
+    // On axis the plane entrance has zero incidence. The sphere normal is tilted by asin(h/R),
+    // then the returning ray bends at the plane exit according to sin(theta_air) = n sin(theta_glass).
+    const h =
+      standardizedParabasalFraction(request.aperture.entrancePupilSemiDiameterMm) * request.aperture.stopSemiDiameterMm;
+    const alpha = Math.asin(h / radius);
+    const hitZ = mirrorZ - radius * (1 - Math.cos(alpha));
+    const exitHeight = h - (hitZ - frontZ) * Math.tan(2 * alpha);
+    const focusZ = frontZ - exitHeight / Math.tan(Math.asin(n * Math.sin(2 * alpha)));
+    expect(Math.abs(axis.tangentialBestFocusZ - focusZ)).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(axis.sagittalBestFocusZ - focusZ)).toBeLessThanOrEqual(1e-6);
+    // Independent global ray/normal trace, fitting each terminal line to the chief by least squares.
+    expect(Math.abs(edge.tangentialBestFocusZ - t)).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(edge.sagittalBestFocusZ - s)).toBeLessThanOrEqual(1e-6);
+  });
+
+  it("measures the dispersive Nikon's axial chromatic foci against one annulus-zone datum", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["nikon-reflex-nikkor-1000mm-f11"]);
+    const result = computeFieldCurvature(requestAtField(lens, 2), true);
+    const shifts = result?.fields[0].chromaticFieldShifts;
+    expect(shifts?.map(({ channel }) => channel)).toEqual(["R", "G", "B", "V"]);
+    // Independent axial crossings with each channel's glass indices, relative to the d-line zone focus.
+    for (const [index, expected] of [0.030101, 0, 0.04255, 0.213752].entries()) {
+      expect(Math.abs(shifts![index].tangentialShiftMm - expected)).toBeLessThanOrEqual(1e-6);
+      expect(Math.abs(shifts![index].sagittalShiftMm - expected)).toBeLessThanOrEqual(1e-6);
+    }
+  });
+
+  it("retains the back-focus Cassegrain's first two usable samples", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["reference-cassegrain-back-focus"]);
+    const bundle = computeFieldCurvatureBundle(requestAtField(lens, 4));
+    for (const result of [bundle.fieldCurvature, bundle.chromaticFieldCurvature]) {
+      const usable = result?.fields.filter((field) => field.usable);
+      expect(usable?.map((field) => field.fieldFraction)).toEqual([0, 0.0625]);
+      expect(Math.abs(usable![1].tangentialShiftMm - 0.00023917)).toBeLessThanOrEqual(1e-6);
+      expect(Math.abs(usable![1].sagittalShiftMm - 0.00071526)).toBeLessThanOrEqual(1e-6);
+    }
+  });
+
+  it("refuses a side image plane in both monochrome and chromatic field focus", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["reference-newtonian-side-focus"]);
+    expect(analysisSectionAvailability("field-curvature", null, lens).available).toBe(false);
+    expect(computeFieldCurvatureBundle(requestAtField(lens, 2))).toEqual({
+      fieldCurvature: null,
+      chromaticFieldCurvature: null,
+    });
   });
 });

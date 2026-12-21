@@ -10,7 +10,7 @@ import { createComparisonAnalysisStore } from "../../../../src/comparison/analys
 import type { PaneAnalysisFeed } from "../../../../src/components/layout/lensDiagram/useAnalysisSession.js";
 import { analysisJobs, analysisSectionAvailability } from "../../../../src/optics/analysis.js";
 import * as movementSupport from "../../../../src/optics/analysis/analysisMovementSupport.js";
-import { prepareRuntimeState, stopSemiDiameterForFNumber } from "../../../../src/optics/optics.js";
+import { prepareRuntimeState, stopSemiDiameterForFNumber, wideOpenStopAtZoom } from "../../../../src/optics/optics.js";
 import {
   LensDispatchContext,
   LensStateContext,
@@ -37,7 +37,9 @@ import {
   finiteFocusLensFile,
 } from "../../optics/testLensFixtures.js";
 
-/* Exercise the real Coma and Chromatic tabs in mixed-path comparisons. */
+const realAberrationsTab = vi.hoisted(() => ({ enabled: false }));
+
+/* Other tab bodies only identify their lens unless the test checks their rendered plots. */
 vi.mock("../../../../src/components/layout/lensDiagram/analysisTabRenderers.js", async (importOriginal) => {
   const { ANALYSIS_TAB_RENDERERS } =
     await importOriginal<typeof import("../../../../src/components/layout/lensDiagram/analysisTabRenderers.js")>();
@@ -46,7 +48,7 @@ vi.mock("../../../../src/components/layout/lensDiagram/analysisTabRenderers.js",
       {},
       {
         get: (_target, tab) =>
-          tab === "coma" || tab === "chromatic"
+          tab === "coma" || tab === "chromatic" || (tab === "aberrations" && realAberrationsTab.enabled)
             ? ANALYSIS_TAB_RENDERERS[tab]
             : ({ L }: { L: RuntimeLens }) => <div data-testid="tab-body">{`${String(tab)}:${L.source.key}`}</div>,
       },
@@ -105,6 +107,7 @@ function renderPanel(LA: RuntimeLens, LB: RuntimeLens, panels: Partial<PanelsSli
 }
 
 afterEach(() => {
+  realAberrationsTab.enabled = false;
   cleanup();
   vi.restoreAllMocks();
   mtfWorker.result = null;
@@ -366,44 +369,40 @@ describe("ComparisonAnalysisPanel", () => {
     expect(b.title).toBe("No marginal ray reaches the image.");
   });
 
-  it("requests and plots folded field curvature in the overlay once its path is enabled", () => {
-    const lens = buildFacingFlatMirrorsLens();
-    const compute = vi.spyOn(analysisJobs, "computeFieldCurvatureBundle").mockReturnValue({
-      fieldCurvature: {
-        curveFields: [
-          { fieldFraction: 0, sagittalShiftMm: 0, tangentialShiftMm: 0 },
-          { fieldFraction: 1, sagittalShiftMm: 0.3, tangentialShiftMm: 0.2 },
-        ],
-        edgeSagittalShiftMm: 0.3,
-        edgeTangentialShiftMm: 0.2,
-        maxAstigmaticDifferenceUm: 100,
-      },
-    } as unknown as ReturnType<typeof analysisJobs.computeFieldCurvatureBundle>);
-    const open = () => {
-      const { store } = renderPanel(lens, lens, { analysisDrawerTab: "aberrations", analysisPresentation: "overlay" });
-      act(() => {
-        store.publish("a", feedFor(lens));
-        store.publish("b", feedFor(lens));
-      });
-    };
-    const edgeSagittal = () =>
-      within(screen.getByRole("row", { name: /^Edge sagittal focus shift/ })).getAllByRole("cell")[0];
+  it.each([
+    ["minolta-250mm-f56-rf", true],
+    ["reference-mangin-second-surface-mirror", false],
+    ["refractor", false],
+  ])("compares Reflex-Nikkor 1000mm field focus with %s (overlay: %s)", (key, matching) => {
+    const nikon = build(CATALOG_CONSTRUCTION_FIXTURES["nikon-reflex-nikkor-1000mm-f11"]);
+    const other =
+      key === "refractor"
+        ? buildSimplePositiveElementLens("comparison-refractor")
+        : build(CATALOG_CONSTRUCTION_FIXTURES[key]);
+    realAberrationsTab.enabled = true;
+    const { store } = renderPanel(nikon, other, {
+      analysisDrawerTab: "aberrations",
+      analysisPresentation: "overlay",
+    });
+    act(() => {
+      store.publish("a", { ...feedFor(nikon), currentPhysStopSD: wideOpenStopAtZoom(0, nikon) });
+      store.publish("b", { ...feedFor(other), currentPhysStopSD: wideOpenStopAtZoom(0, other) });
+    });
 
-    open();
-    expect(compute).not.toHaveBeenCalled();
-    expect(edgeSagittal().title).toBe("Field curvature is not available for folded mirror systems yet.");
-    expect(screen.queryByRole("figure", { name: "Field curvature and astigmatism, both lenses" })).toBeNull();
-    cleanup();
-
-    vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) =>
-      movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
-        "folded-annular": ["chromatic", "coma", "distortion", "vignetting"],
-      }),
-    );
-    open();
-    expect(compute).toHaveBeenCalled();
-    expect(screen.getByRole("figure", { name: "Field curvature and astigmatism, both lenses" })).toBeTruthy();
-    expect(edgeSagittal().textContent).toBe("0.300 mm");
+    if (matching) {
+      expect(
+        screen.getByRole("figure", { name: "Annulus-zone field curvature and astigmatism, both lenses" }),
+      ).toBeTruthy();
+      expect(screen.getByRole("columnheader", { name: /B − A/ })).toBeTruthy();
+      expect(screen.getByRole("row", { name: /max astigmatic difference/i })).toBeTruthy();
+    } else {
+      expect(screen.getByRole("note").textContent).toContain("separate scales");
+      const titles = [...document.querySelectorAll("svg title")].map((title) => title.textContent);
+      expect(titles.filter((title) => title.startsWith("Annulus-zone field curves"))).toHaveLength(1);
+      expect(titles.filter((title) => title.startsWith("Parabasal field-curvature plot"))).toHaveLength(1);
+      expect(screen.queryByRole("figure", { name: /field curvature and astigmatism/i })).toBeNull();
+      expect(screen.queryByRole("columnheader", { name: /B − A/ })).toBeNull();
+    }
   });
 
   it.each([true, false])("settles mixed vignetting metrics with the mirror first: %s", (mirrorFirst) => {
@@ -646,9 +645,7 @@ describe("ComparisonAnalysisPanel", () => {
     expect(screen.getByText(/zone means/)).toBeTruthy();
     expect(screen.getByText(/authored blocker/)).toBeTruthy();
     expect(screen.getByText(/Chief-ray image-height spread/)).toBeTruthy();
-    expect(
-      screen.getByText("Field-focus spread for mirror lenses will be available with field curvature."),
-    ).toBeTruthy();
+    expect(screen.getByText("Chromatic Annulus-zone Field Focus (T/S)")).toBeTruthy();
     const fan = screen.getByRole("img", { name: "On-axis chromatic ray fan" });
     const green = fan.querySelector('path[data-chromatic-channel="G"]')!;
     expect(green.getAttribute("d")!.match(/M/g)).toHaveLength(2);

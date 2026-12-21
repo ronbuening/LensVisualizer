@@ -1,6 +1,14 @@
 /** Build-time optical and display constants from compiled prescription records, without a runtime view. */
 
-import type { CompiledPrescription, CompiledSurface, ImageSurfaceShape, LensConstants, Ray3 } from "../types.js";
+import type {
+  CompiledPrescription,
+  CompiledSurface,
+  ImageSurfaceShape,
+  LensConstants,
+  PreparedGeometry,
+  Ray3,
+} from "../types.js";
+import { foldedDesignPathForState } from "../field/geometry.js";
 import { buildStateSurfaces, sumSurfaceThicknesses, buildZPositions } from "../state/layout.js";
 import { zoomIndexToT } from "../state/stationTables.js";
 import { fNumberRuleStop } from "../state/apertureStop.js";
@@ -34,6 +42,25 @@ import type {
 } from "../../types/optics.js";
 import { ENABLE_UNIFORM_SCALING } from "../../utils/featureFlags.js";
 import { diffractivePetzvalContribution } from "../math/diffractivePhase.js";
+
+/**
+ * Signed Petzval sum along the current folded imaging path, in inverse mm.
+ *
+ * @param state - prepared geometry whose wide-open design path defines the physical encounters
+ * @returns the sum at the authored indices, or null without a design path
+ */
+export function foldedPetzvalSumForState(state: PreparedGeometry): number | null {
+  const path = foldedDesignPathForState(state);
+  if (!path) return null;
+  let n = 1;
+  let sum = 0;
+  for (const { face, interaction, enteredIndex } of path.encounters) {
+    const next = interaction === "reflect" ? -n : Math.sign(n) * enteredIndex;
+    sum += (1 / n - 1 / next) * state.surfaces[face].profile.curvature;
+    n = next;
+  }
+  return sum;
+}
 
 /**
  * Paraxial ray trace through a surface array.

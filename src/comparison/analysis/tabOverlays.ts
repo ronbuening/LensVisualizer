@@ -347,11 +347,25 @@ export const ABERRATIONS_OVERLAY: TabOverlaySpec = {
   ],
 };
 
+export const ANNULUS_ZONE_ABERRATIONS_OVERLAY: TabOverlaySpec = {
+  charts: ABERRATIONS_OVERLAY.charts.map((chart) =>
+    chart.id === "fieldCurvature"
+      ? {
+          ...chart,
+          title: "Annulus-zone field curvature and astigmatism",
+          yLabel: "Annulus-zone focus shift (mm)",
+          caption: "Shifts use each lens’s axial zone focus. Each curve ends at its last usable annulus-zone sample.",
+        }
+      : chart,
+  ),
+  metrics: ABERRATIONS_OVERLAY.metrics,
+};
+
 export interface AberrationOverlayInputs {
   spherical: AnalysisResult<"computeSphericalAberration">;
   profile: AnalysisResult<"computeSAProfile">;
   sphericalReason?: string;
-  /** Null for a lens whose field curvature is not computed (a folded path). */
+  /** Null for a lens whose field curvature is not computed for this state. */
   fieldCurvature: AnalysisResult<"computeFieldCurvatureBundle"> | null;
   /** Why the field-curvature rows are empty, when they are. */
   fieldCurvatureReason?: string;
@@ -385,11 +399,16 @@ export function readAberrationsOverlay({
         },
       ]
     : [];
+  const curve = curvature?.reference ? curvature.curveFields.filter((field) => field.usable) : curvature?.curveFields;
+  const edgeReason =
+    curvature?.reference && curvature.edgeTangentialShiftMm === null
+      ? "No usable focus at 100% field."
+      : fieldCurvatureReason;
   return {
     series: {
       spherical: annular ? [] : series,
       zonal: annular ? series : [],
-      fieldCurvature: curvature
+      fieldCurvature: curve
         ? (
             [
               ["sagittal", "Sagittal", "sagittalShiftMm"],
@@ -398,7 +417,7 @@ export function readAberrationsOverlay({
           ).map(([key, label, field]) => ({
             key,
             label,
-            points: curvature.curveFields.map((sample) => ({ x: sample.fieldFraction * 100, y: sample[field] })),
+            points: curve.map((sample) => ({ x: sample.fieldFraction * 100, y: sample[field] })),
           }))
         : [],
     },
@@ -406,8 +425,8 @@ export function readAberrationsOverlay({
       longitudinal: sphericalAberrationMetric(spherical, noRay),
       bestFocusRms: value(spherical?.bestFocusRmsUm, spherical?.bestFocusUnavailableReason ?? noRay),
       astigmatism: value(curvature?.maxAstigmaticDifferenceUm, fieldCurvatureReason),
-      edgeSagittal: value(curvature?.edgeSagittalShiftMm, fieldCurvatureReason),
-      edgeTangential: value(curvature?.edgeTangentialShiftMm, fieldCurvatureReason),
+      edgeSagittal: value(curvature?.edgeSagittalShiftMm, edgeReason),
+      edgeTangential: value(curvature?.edgeTangentialShiftMm, edgeReason),
     },
   };
 }

@@ -354,8 +354,9 @@ export interface FieldCurvatureResult {
   sharedFocusShiftHalfRangeMm: number;
   maxAstigmaticDifferenceMm: number;
   maxAstigmaticDifferenceUm: number;
-  edgeTangentialShiftMm: number;
-  edgeSagittalShiftMm: number;
+  /** Folded results require a usable 100% sample for either edge shift. */
+  edgeTangentialShiftMm: number | null;
+  edgeSagittalShiftMm: number | null;
   chromaticFocusSpreadMm: number | null;
 }
 

@@ -9,10 +9,12 @@ import {
   positiveMmTicks,
 } from "./charts/chartMath.js";
 
+type AstigmatismMode = "parabasal" | "realRay" | "annulus-zone";
+
 interface AstigmatismPlotProps {
   result: FieldCurvatureResult;
   t: Theme;
-  mode: "parabasal" | "realRay";
+  mode: AstigmatismMode;
 }
 
 const VB_W = 320;
@@ -28,10 +30,10 @@ const PH = VB_H - MT - MB;
  * The split a field is drawn at.
  *
  * @param field - one field of the field-curvature result
- * @param mode - parabasal split, or the real-ray split from the best-focus fans
+ * @param mode - parabasal, annulus-zone or real-ray fan split
  * @returns unsigned tangential-sagittal focus difference in mm; NaN where the real-ray split was not measured
  */
-export function splitMagnitudeForMode(field: FieldCurvatureFieldResult, mode: "parabasal" | "realRay"): number {
+export function splitMagnitudeForMode(field: FieldCurvatureFieldResult, mode: AstigmatismMode): number {
   if (mode === "realRay") {
     return Math.abs(field.diagnosticAstigmaticDifferenceMm ?? NaN);
   }
@@ -42,16 +44,16 @@ export function splitMagnitudeForMode(field: FieldCurvatureFieldResult, mode: "p
  * The fields the plot draws, shared with the field map so both read the same samples.
  *
  * @param result - field-curvature result
- * @param mode - parabasal or real-ray split
+ * @param mode - parabasal, annulus-zone or real-ray fan split
  * @returns the line's fields and the marker fields, in field order
  */
-export function astigmatismPlotFields(result: FieldCurvatureResult, mode: "parabasal" | "realRay") {
+export function astigmatismPlotFields(result: FieldCurvatureResult, mode: AstigmatismMode) {
   const imageCircleRadiusMm = Math.max(
     ...result.fields.filter((field) => field.usable).map((field) => Math.abs(field.chiefImageHeight)),
     0,
   );
   const withinImageCircle = (field: FieldCurvatureFieldResult) =>
-    Math.abs(field.chiefImageHeight) <= imageCircleRadiusMm + 1e-9;
+    mode === "annulus-zone" || Math.abs(field.chiefImageHeight) <= imageCircleRadiusMm + 1e-9;
   // A field whose fans lacked two-sided coverage has no real-ray split; it is left out, not drawn at the parabasal one.
   const measured = (field: FieldCurvatureFieldResult) =>
     mode !== "realRay" || field.diagnosticAstigmaticDifferenceMm !== undefined;
@@ -65,7 +67,12 @@ export default function AstigmatismPlot({ result, t, mode }: AstigmatismPlotProp
   if (plotFields.length < 2) return null;
 
   const splitColor = mode === "parabasal" ? t.value : (t.stopLabel ?? "#f8fafc");
-  const plotLabel = mode === "parabasal" ? "Parabasal astigmatism split" : "Real-ray astigmatism split";
+  const plotLabel =
+    mode === "annulus-zone"
+      ? "Annulus-zone astigmatism split"
+      : mode === "parabasal"
+        ? "Parabasal astigmatism split"
+        : "Real-ray astigmatism split";
   const maxSplitMm = Math.max(0.02, ...plotFields.map((field) => splitMagnitudeForMode(field, mode)));
   const yMax = maxSplitMm * 1.08;
   const xScale = fieldFractionScale(ML, PW);
@@ -81,9 +88,11 @@ export default function AstigmatismPlot({ result, t, mode }: AstigmatismPlotProp
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ display: "block", width: "100%", maxWidth: VB_W, height: "auto" }}>
       <title>
-        {mode === "parabasal"
-          ? "Parabasal astigmatism plot showing tangential-sagittal focus separation across the field."
-          : "Real-ray astigmatism plot showing tangential-sagittal best-focus separation from traced ray bundles."}
+        {mode === "annulus-zone"
+          ? "Annulus-zone astigmatism plot showing the tangential-sagittal focus separation."
+          : mode === "parabasal"
+            ? "Parabasal astigmatism plot showing tangential-sagittal focus separation across the field."
+            : "Real-ray astigmatism plot showing tangential-sagittal best-focus separation from traced ray bundles."}
       </title>
       <rect x={ML} y={MT} width={PW} height={PH} rx={3} fill={t.panelBg} stroke={t.panelBorder} strokeWidth={0.75} />
 
@@ -152,9 +161,11 @@ export default function AstigmatismPlot({ result, t, mode }: AstigmatismPlotProp
       </g>
 
       <text x={ML + 6} y={VB_H - 3} fill={t.muted} fontSize={7.5} fontFamily="inherit">
-        {mode === "parabasal"
-          ? "Parabasal tangential-sagittal split across the image circle."
-          : "Real-ray tangential-sagittal split across the image circle."}
+        {mode === "annulus-zone"
+          ? "Absolute T–S separation at the annulus zone."
+          : mode === "parabasal"
+            ? "Parabasal tangential-sagittal split across the image circle."
+            : "Real-ray tangential-sagittal split across the image circle."}
       </text>
     </svg>
   );
