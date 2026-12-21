@@ -9,7 +9,8 @@ that seeded Sections B and C is written up in
 Take **Section A top-down** — those rows have physics behind them. Section B is figure-evidence only and is lower
 value per hour. Sections D and E hold the MTF field and image-plane censuses. Section F holds traced field-coverage
 shortfalls that need a source, a decision or engine support rather than a larger rim. Section H holds lenses whose
-stop still opens to the marketed f-number. Section I holds stations whose stated axial beam does not pass.
+stop still opens to the marketed f-number. Section I holds stations whose stated axial beam does not pass. Section J
+holds mirror lenses whose modeled central obstruction is smaller than the secondary they draw.
 
 Status values: `todo` · `in progress` · `blocked (reason)` · `partial (what remains)`.
 
@@ -398,6 +399,26 @@ fourteen further lenses ([records/fixed-iris-patent-audit-2026-10.md](records/fi
 | SONY VARIO-SONNAR T\* 24-70mm f/2.8 ZA SSM         | `sony/SonyVarioSonnarT2470mmf28ZASSM.data.ts` | 67.95 mm: f/2.9 traces f/3.15 (+8.6 %), rim 17                                                                                                                                                                                                                                                                                                          | todo                                                                          |
 | SIGMA 35mm f/1.4 DG HSM Art                        | `sigma/Sigma35mmf14DGHSMA.data.ts`            | f/1.4: 164 of the vignetting tab's 3,216 axial stop samples (5.1 %) clip on the rim of surface 14 (sd 17.5 mm) just ahead of the stop. Run after the f-number PR lands, against the paraxial EFL/N beam.                                                                                                                                                | todo                                                                          |
 | OLYMPUS G.ZUIKO AUTO-S 50mm f/1.4                  | `olympus/OlympusZuikoAutoS50mmf14.data.ts`    | f/1.40 traces f/1.48 (+5.9 %), rim 5. The F/N iris admits a real beam 6.8 % wider than the paraxial pupil (pupil spherical aberration). The rims it needs, with the stop plane anywhere in its d₆ 7.8–9.5 mm window, stand above FIG. 1's drawn elements (re-read at 400 dpi) and thin L1, L5 and L6 below 0.7 mm edges; the audit log has the numbers. | owner decision: accept the rim-limited f/1.48, or another source for the rims |
+
+## Section J — central obstruction smaller than the drawn secondary
+
+These files author a surface order that skips the incoming pass of the secondary mirror, so the only central blocker
+is the `OBS` disc at the stop, and that disc is smaller than the secondary as drawn. Rays entering between the two
+radii are traced through where the secondary sits; the analysis tabs exclude or count them as off-path and say that the
+model's obstruction is the authored blocker (`agent_docs/architecture/optics-engine.md`, Obstructed Stops). The other
+reflex files model the incoming pass: the Reflex-Nikkor C 500mm lists it, and the auto-path files block it physically.
+
+For each row, measure the secondary's clear and mechanical radius on the source figure
+([patent-figure-sd-audit-procedure.md](patent-figure-sd-audit-procedure.md)) and reconcile it with any obstruction
+ratio the source states. Then either reduce the drawn secondary to the figure, or add the incoming secondary encounter
+to `opticalPath.surfaceOrder` so the drawn secondary blocks, whichever the figure supports. Do not fit either radius
+to an analysis result.
+
+| Lens | File | `OBS` radius | Secondary as drawn | Source note | Status |
+| --- | --- | --- | --- | --- | --- |
+| NIKON REFLEX-NIKKOR 1000mm f/11 | `nikon/NikonReflexNikkor1000mmf11.data.ts` | 18.2 mm | 22.0 mm (`M2R`/`M2F`) | US 3,507,556 restricts the auxiliary mirror to about 40 % of the effective aperture (18.2 mm); the 22 mm radius is an estimate with clearance | todo |
+| NIKON REFLEX-NIKKOR 500mm f/8 (New) | `nikon/NikonReflexNikkor500mmf8New.data.ts` | 20.35 mm | 20.5 mm (`7`, `6/8`) | — | todo |
+| MINOLTA AF REFLEX 500mm f/8 | `minolta/MinoltaAFReflex500mmf8.data.ts` | 13.5 mm | 15.0 mm (`SEC_M`/`SEC_R`) | At 50 % field seven of 121 coma spot samples pass where the drawn secondary would block | todo |
 
 ## In-progress diagram sweep
 
