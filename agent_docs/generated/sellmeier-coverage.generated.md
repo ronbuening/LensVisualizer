@@ -11,17 +11,17 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1375** lenses scanned
-- **1349** visible lenses scanned
-- **865** lenses fully covered by trusted chromatic data
-- **858** visible lenses fully covered by trusted chromatic data
-- **856** lenses fully covered by strict Sellmeier data
-- **849** visible lenses fully covered by strict Sellmeier data
+- **1378** lenses scanned
+- **1352** visible lenses scanned
+- **868** lenses fully covered by trusted chromatic data
+- **861** visible lenses fully covered by trusted chromatic data
+- **859** lenses fully covered by strict Sellmeier data
+- **852** visible lenses fully covered by strict Sellmeier data
 - **9** lenses fully covered only after measured line-index data
 - **9** visible lenses fully covered only after measured line-index data
-- **13120 / 14495** non-air surfaces use strict catalog Sellmeier data
+- **13149 / 14524** non-air surfaces use strict catalog Sellmeier data
 - **90.5%** strict Sellmeier surface coverage overall
-- **13135 / 14495** non-air surfaces use trusted chromatic data
+- **13164 / 14524** non-air surfaces use trusted chromatic data
 - **90.6%** trusted chromatic coverage overall
 - **154 / 472** historical sodium D surfaces use name-verified catalog dispersion data
 - **279 / 355** native e-line surfaces use name-verified catalog Sellmeier data
@@ -386,6 +386,7 @@ Six-digit codes are not considered because their encoded coordinates are nd/νd.
 | [TOKINA AT-X 70-200mm f/4 PRO FX VCM-S](../../src/lens-data/tokina/TokinaATX70200mmf4PROFXVCMS.data.ts) | 19/19 | 19 | 19/19 |
 | [CANON 8.8-220mm f/2.8-5.6 (Canon PowerShot G3 X)](../../src/lens-data/canon/CanonPowerShotG3X.data.ts) | 18/18 | 18 | 18/18 |
 | [CANON EF 24-70mm f/2.8 L II USM](../../src/lens-data/canon/CanonEF2470mmf28LII.data.ts) | 18/18 | 18 | 18/18 |
+| [CANON EF 70-200mm f/2.8 L USM](../../src/lens-data/canon/CanonEF70200mmf28LUSM.data.ts) | 18/18 | 18 | 18/18 |
 | [CANON RF 24-105mm f/4 L IS USM](../../src/lens-data/canon/CanonRF24105mmf4L.data.ts) | 18/18 | 18 | 18/18 |
 | [LEICA SUMMILUX-C 18mm T1.4](../../src/lens-data/leica/LeicaSummiluxC18mmT14.data.ts) | 18/18 | 18 | 18/18 |
 | [LEICA SUPER-VARIO-ELMAR-SL 16-35mm f/3.5-4.5 ASPH.](../../src/lens-data/leica/LeicaSuperVarioElmarSL1635mmf3545Asph.data.ts) | 18/18 | 18 | 18/18 |
@@ -995,6 +996,7 @@ Six-digit codes are not considered because their encoded coordinates are nd/νd.
 | [AGFA COLOR-SOLAGON 55mm f/2](../../src/lens-data/agfa/AgfaColorSolagon55mmf2.data.ts) | 6/6 | 6 | 6/6 |
 | [AGFA SOLAGON 50mm f/2](../../src/lens-data/agfa/AgfaSolagon50mmf2.data.ts) | 6/6 | 6 | 6/6 |
 | [CANON EF 40mm f/2.8 STM](../../src/lens-data/canon/CanonEF40mmf28.data.ts) | 6/6 | 6 | 6/6 |
+| [CANON EF 50mm f/1.8](../../src/lens-data/canon/CanonEF50mmf18.data.ts) | 6/6 | 6 | 6/6 |
 | [CANON EF-S 24mm f/2.8 STM](../../src/lens-data/canon/CanonEFS24mmf28STM.data.ts) | 6/6 | 6 | 6/6 |
 | [CANON FD 300mm f/4 L](../../src/lens-data/canon/CanonFD300mmf4L.data.ts) | 6/6 | 6 | 6/6 |
 | [CANON FD 300mm f/4 S.S.C.](../../src/lens-data/canon/CanonFD300mmf4SSC.data.ts) | 6/6 | 6 | 6/6 |
@@ -1089,6 +1091,7 @@ Six-digit codes are not considered because their encoded coordinates are nd/νd.
 | [CARL ZEISS SONNAR 40mm f/2.8 (Rollei 35 S)](../../src/lens-data/carl-zeiss-oberkochen/ZeissSonnar40mmf28Rollei.data.ts) | 5/5 | 5 | 5/5 |
 | [CARL ZEISS TELE-TESSAR 500mm f/8 C](../../src/lens-data/carl-zeiss-oberkochen/ZeissTeleTessar500mmf8C.data.ts) | 5/5 | 5 | 5/5 |
 | [ERNEMANN 100mm f/2 (DE 428,657 Design)](../../src/lens-data/ernemann/ErnemannDE428657.data.ts) | 5/5 | 5 | 5/5 |
+| [KONICA HEXANON 50mm f/2.8 (Konica II)](../../src/lens-data/konica/KonicaHexanon50mmf28.data.ts) | 5/5 | 5 | 5/5 |
 | [KONICA HEXANON AR 200mm f/4](../../src/lens-data/konica/KonicaHexanonAR200mmf4.data.ts) | 5/5 | 5 | 5/5 |
 | [KONICA HEXANON AR 28mm f/3.5](../../src/lens-data/konica/KonicaHexanonAR28mmf35.data.ts) | 5/5 | 5 | 5/5 |
 | [KONICA HEXANON AR 35mm f/2.8](../../src/lens-data/konica/KonicaHexanonAR35mmf28.data.ts) | 5/5 | 5 | 5/5 |

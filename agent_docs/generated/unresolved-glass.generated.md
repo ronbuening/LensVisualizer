@@ -8,9 +8,9 @@ or per-lens patent backfills.
 
 ## Summary
 
-- **1375** lenses scanned
-- **14495** non-air surfaces examined
-- **14505** element glass declarations examined
+- **1378** lenses scanned
+- **14524** non-air surfaces examined
+- **14534** element glass declarations examined
 - **217** non-explicit-unmatched annotations did not resolve
 - **113** distinct unresolved glass-like tokens found
 
