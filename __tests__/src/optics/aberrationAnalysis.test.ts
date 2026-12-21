@@ -855,7 +855,8 @@ describe("folded coma", () => {
         [25, 0],
       ],
     ],
-    ["nikon-reflex-nikkor-c-500mm-f8", [[49, 0], [49, 0], [49, 0], [49, 5], null]],
+    // 25 of these samples leave the design sequence before a rim stops them, so they are off-path, not obstructed.
+    ["nikon-reflex-nikkor-c-500mm-f8", [[24, 25], [24, 25], [24, 25], [24, 30], null]],
     [
       "nikon-reflex-nikkor-500mm-f8-new",
       [

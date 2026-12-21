@@ -112,6 +112,42 @@ export const VIGNETTING_OVERLAY: TabOverlaySpec = {
   ],
 };
 
+const AXIAL_SHARE_METRIC: TabOverlayMetric = { id: "axialShare", label: "Edge share of axial beam", format: "share" };
+
+/**
+ * Select comparison rows for the share denominators and obstruction figures present in the curves.
+ *
+ * @param curves - each lens's vignetting curve, undefined until it resolves
+ * @returns the comparison chart and applicable metric rows
+ */
+export function vignettingOverlaySpec(
+  curves: ReadonlyArray<AnalysisResult<"computeVignettingCurve"> | undefined>,
+): TabOverlaySpec {
+  if (!curves.some((curve) => curve?.shareRelativeToAxis)) return VIGNETTING_OVERLAY;
+  const [chart] = VIGNETTING_OVERLAY.charts;
+  return {
+    charts: [
+      {
+        ...chart,
+        caption: `${FIELD_CAPTION} Axial-beam share uses the open beam at the centre. The nominal obstruction uses the authored blocker. Off-path rays are excluded.`,
+      },
+    ],
+    metrics: [
+      ...VIGNETTING_OVERLAY.metrics.filter(
+        (metric) =>
+          metric.id !== "unvignetted" || curves.some((curve) => curve?.available && !curve.shareRelativeToAxis),
+      ),
+      AXIAL_SHARE_METRIC,
+      ...(curves.some((curve) => curve?.obstruction)
+        ? ([
+            { id: "nominalObstruction", label: "Nominal obstruction", format: "share" },
+            { id: "axialOpen", label: "Axial open fraction", format: "share" },
+          ] as const)
+        : []),
+    ],
+  };
+}
+
 /**
  * @param curve - one lens's vignetting curve
  * @returns its unvignetted share and relative illumination against field, and its edge values
@@ -126,17 +162,29 @@ export function readVignettingOverlay(curve: AnalysisResult<"computeVignettingCu
       const y = read(sample);
       return y === null ? null : { x: sample.fieldFraction * 100, y };
     });
-  const share = (fraction: number | null) => value(fraction === null ? null : fraction * 100);
+  const share = (fraction: number | null, reason?: string) => value(fraction === null ? null : fraction * 100, reason);
+  const axial = curve.shareRelativeToAxis;
+  const shareKey = axial ? "axialShare" : "unvignetted";
+  const shareLabel = axial ? "Share of axial beam" : "Unvignetted";
+  const unavailable = value(null, "This metric does not apply to this lens.");
   return {
     series: {
       illumination: [
-        { key: "unvignetted", label: "Unvignetted", points: points((sample) => sample.unvignettedFraction) },
+        { key: shareKey, label: shareLabel, points: points((sample) => sample.unvignettedFraction) },
         { key: "relative", label: "Relative illumination", points: points((sample) => sample.relativeIllumination) },
       ],
     },
     metrics: {
-      unvignetted: share(edge.unvignettedFraction),
-      relative: share(edge.relativeIllumination),
+      unvignetted: axial ? unavailable : share(edge.unvignettedFraction),
+      axialShare: axial ? share(edge.unvignettedFraction) : unavailable,
+      relative: share(
+        edge.relativeIllumination,
+        edge.relativeIlluminationReason === "no-annulus-reference"
+          ? "Both annulus reference rays must reach the image."
+          : undefined,
+      ),
+      nominalObstruction: curve.obstruction ? share(curve.obstruction.nominalObstructedFraction) : unavailable,
+      axialOpen: curve.obstruction ? share(curve.obstruction.axialOpenFraction) : unavailable,
       angle: value(edge.fieldAngleDeg),
     },
   };

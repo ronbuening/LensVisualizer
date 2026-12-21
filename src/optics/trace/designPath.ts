@@ -241,10 +241,11 @@ export function prepareDesignPath(
   if (!authored && "status" in axial) return null;
   const { surfaces } = geometry;
   const faces = physicalFaces(surfaces);
-  const encountersFor = (trace: EngineTraceResult<"hits">): PhysicalEncounter[] => {
+  const encountersFor = (trace: EngineTraceResult<"hits">, includeLoopEnding = false): PhysicalEncounter[] => {
     let enteredIndex = 1;
     return trace.hits.flatMap((hit) => {
-      if (!hit.incidentDirection || !hit.outgoingDirection || hit.clipped) return [];
+      if (!hit.incidentDirection || !hit.outgoingDirection) return [];
+      if (hit.clipped && !(includeLoopEnding && hit.clipReason === "loop-detected" && !hit.failureReason)) return [];
       const i = hit.surfaceIndex;
       const surface = surfaces[i];
       const interaction = surface.interaction.type;
@@ -285,27 +286,26 @@ export function prepareDesignPath(
     encounters,
     encountersFor,
     classify(trace) {
+      // Loop detection marks the hit clipped after its outgoing direction has been recorded.
+      const path = encountersFor(trace, true);
+      // Once the ray has left the design sequence, its termination cannot make it an unresolved design ray.
+      const prefix = path.length < encounters.length ? encounters.slice(0, path.length) : encounters;
+      if (!sameEncounters(path, prefix)) return "stray-path";
       if (trace.status !== "ok") {
         const reason = trace.hits.find((hit) => hit.clipped)?.clipReason;
         if (reason === "block-surface" || reason === "inactive-side-block" || reason === "inner-hole")
           return "obstructed";
         if (reason === "semi-diameter" || trace.failureReason === "totalInternalReflection") return "vignetted";
         if (trace.endedInInnerHole && trace.failureReason === "noBracket") {
-          const prefix = encountersFor(trace);
           // Refractive zones of the same annular mirror body may already have
           // been missed before the ray reaches the coating's hole.
-          const next = encounters.slice(prefix.length).find((entry) => entry.interaction === "reflect");
-          if (
-            next?.interaction === "reflect" &&
-            next.face === faces[trace.terminalSurfaceIndex] &&
-            sameEncounters(prefix, encounters.slice(0, prefix.length))
-          )
-            return "obstructed";
+          const next = encounters.slice(path.length).find((entry) => entry.interaction === "reflect");
+          if (next?.interaction === "reflect" && next.face === faces[trace.terminalSurfaceIndex]) return "obstructed";
         }
         return "failed";
       }
       if (!trace.reachedImagePlane) return trace.endedInInnerHole ? "obstructed" : "failed";
-      return sameEncounters(encountersFor(trace), encounters) ? "transmitted" : "stray-path";
+      return path.length === encounters.length ? "transmitted" : "stray-path";
     },
   });
 }

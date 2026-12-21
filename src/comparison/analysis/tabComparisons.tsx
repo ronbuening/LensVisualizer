@@ -19,7 +19,7 @@ import {
   CHROMATIC_OVERLAY,
   DISTORTION_OVERLAY,
   PUPIL_OVERLAY,
-  VIGNETTING_OVERLAY,
+  vignettingOverlaySpec,
   readAberrationsOverlay,
   readBreathingOverlay,
   readChromaticOverlay,
@@ -47,7 +47,7 @@ export function VignettingComparison(props: ComparisonTabProps) {
   return (
     <OverlayComparison
       {...props}
-      spec={VIGNETTING_OVERLAY}
+      spec={vignettingOverlaySpec([a, b])}
       readings={[a && readVignettingOverlay(a), b && readVignettingOverlay(b)]}
     />
   );

@@ -216,7 +216,6 @@ describe("AnalysisDrawerContent", () => {
   it.each([
     ["chromatic", mockChromaticTab],
     ["distortion", mockDistortionTab],
-    ["vignetting", mockVignettingTab],
     ["fieldMap", mockFieldMapTab],
   ] as const)("shows the folded-optics guard for %s", (activeTab, tab) => {
     render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab={activeTab} />);
@@ -231,6 +230,14 @@ describe("AnalysisDrawerContent", () => {
 
     expect(screen.getByText("Coma")).toBeTruthy();
     expect(mockComaTab).toHaveBeenCalled();
+  });
+
+  it("opens Vignetting in the folded drawer", () => {
+    render(
+      <AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="vignetting" />,
+    );
+    expect(screen.getByText("Vignetting")).toBeTruthy();
+    expect(mockVignettingTab).toHaveBeenCalled();
   });
 
   it.each([

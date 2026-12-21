@@ -28,11 +28,13 @@ import {
 } from "../../../../../src/optics/analysis/pupils/aimedPupil.js";
 import { computeOffAxisFieldGeometry } from "../../../../../src/optics/analysis/aberration/offAxis.js";
 import type { OffAxisFieldGeometry } from "../../../../../src/optics/analysis/aberration/offAxis.js";
+import { annularReferenceImageHeight } from "../../../../../src/optics/field/imageHeight.js";
 import { computeAnalysisFieldGeometryAtState } from "../../../../../src/optics/state/fieldAdapters.js";
 import { doLayoutForRuntimeLens as doLayout } from "../../../../../src/optics/state/runtimeAdapters.js";
 import MinoltaSTFRaw from "../../../../../src/lens-data/minolta/MinoltaSTF135mmf28T45.data.js";
 import CanonEF135Raw from "../../../../../src/lens-data/canon/CanonEF135mmf2LUSM.data.js";
 import FisheyeRaw from "../../../../../src/lens-data/olympus/OlympusMZuiko8mmf18FisheyePRO.data.js";
+import AnnularMirrorRaw from "../../../../../src/lens-data/reference/ReferenceAnnularObscuredMirror.data.js";
 import SonyFE20Raw from "../../../../../src/lens-data/sony/SonyFE20mmf18G.data.js";
 import SonnarRaw from "../../../../../src/lens-data/carl-zeiss-jena/ZeissSonnar50f15.data.js";
 import { CATALOG_CONSTRUCTION_FIXTURES } from "../../constructionFixtures.js";
@@ -934,6 +936,145 @@ describe("computeVignettingCurve", () => {
     expect(computeVignettingCurve(analysisRequestAt(L, { currentEPSD: 1, currentPhysStopSD: 0 })).reason).toBe(
       "invalid-state",
     );
+  });
+});
+
+describe("vignetting on a folded or obstructed path", () => {
+  const annularData = CATALOG_CONSTRUCTION_FIXTURES["reference-annular-obscured-mirror"] as LensData;
+  const foldedRequest = (data: LensData | typeof AnnularMirrorRaw) => {
+    const lens = build(data);
+    return analysisRequestAt(lens, { currentEPSD: lens.EP.epSD, currentPhysStopSD: lens.stopPhysSD });
+  };
+
+  it("normalizes the axial share and relative illumination after reporting the authored obstruction", () => {
+    const request = foldedRequest(annularData);
+    const curve = computeVignettingCurve(request);
+    expect(curve).toMatchObject({
+      available: true,
+      obstruction: { nominalObstructedFraction: (6 / 30) ** 2 },
+    });
+    const axis = curve.samples[0];
+    expect(axis.unvignettedFraction).toBe(1);
+    expect(axis.relativeIllumination).toBe(1);
+    expect(curve).toMatchObject({
+      obstruction: { axialOpenFraction: axis.transmittedCount / axis.sampleCount },
+    });
+    const lens = build(annularData);
+    const fields = computeAnalysisFieldGeometryAtState(0, 0, lens);
+    const field = computeVignettingField(request, 0, 16, fields);
+    expect(field.exitPupilZ).not.toBeNull();
+    expect(exitPupilZ(request, fields)).toBe(field.exitPupilZ);
+  });
+
+  it("uses the real chief ray on a clear folded stop", () => {
+    const mirror = CATALOG_CONSTRUCTION_FIXTURES["reference-spherical-primary-mirror"] as LensData;
+    const open = computeVignettingCurve(foldedRequest(mirror));
+    expect(open).toMatchObject({ available: true, shareRelativeToAxis: true });
+    expect(open.obstruction).toBeUndefined();
+    expect(open.samples[0]).toMatchObject({ unvignettedFraction: 1, relativeIllumination: 1, imageHeightMm: 0 });
+    expect(open.samples[1].imageHeightMm).toBeCloseTo(-1.4544282247, 8);
+  });
+
+  it.each(["reference-newtonian-side-focus", "reference-folded-diffractive-plate"] as const)(
+    "refuses the image plane of %s in both public entry points",
+    (key) => {
+      const request = foldedRequest(CATALOG_CONSTRUCTION_FIXTURES[key] as LensData);
+      expect(computeVignettingCurve(request)).toMatchObject({ available: false, reason: "tilted-image-plane" });
+      expect(computeVignettingField(request, 0.5)).toMatchObject({
+        unvignettedFraction: null,
+        rimmerSum: null,
+        unavailableReason: "tilted-image-plane",
+        cells: [],
+      });
+    },
+  );
+
+  it("reports share when the back-focus Cassegrain loses its whole annulus reference", () => {
+    const data = CATALOG_CONSTRUCTION_FIXTURES["reference-cassegrain-back-focus"] as LensData;
+    const sample = computeVignettingCurve(foldedRequest(data)).samples[1];
+    expect(sample.unvignettedFraction).toBeGreaterThan(0);
+    expect(sample).toMatchObject({
+      imageHeightMm: null,
+      relativeIllumination: null,
+      relativeIlluminationReason: "no-annulus-reference",
+    });
+  });
+
+  it("integrates the projected solid angle of a lossless returning annular cone", () => {
+    const data = {
+      ...AnnularMirrorRaw,
+      surfaces: AnnularMirrorRaw.surfaces.map((surface) =>
+        surface.label === "M1" ? { ...surface, asphere: { K: -1 } } : surface,
+      ),
+    };
+    const field = computeVignettingField(foldedRequest(data), 0, 128);
+
+    // The parabola has f = 100 mm and sag -r²/(4f) from its vertex. The focus is on the return leg at z = 0.
+    // Each edge subtends an angle with sine r / (f + r²/(4f)) at the focus. The last medium is air.
+    const sinAlpha = (r: number) => r / (100 + r ** 2 / 400);
+    const expected = Math.PI * (sinAlpha(30) ** 2 - sinAlpha(6) ** 2);
+    expect(field.relativeIlluminationReason).toBeNull();
+    expect(field.rimmerSum).not.toBeNull();
+    expect(Math.abs(field.rimmerSum! - expected) / expected).toBeLessThan(0.005);
+  });
+
+  it("counts the displaced disc and rim shadows even beyond the annulus reference", () => {
+    const data = structuredClone(CATALOG_CONSTRUCTION_FIXTURES["reference-annular-ring-blocker"]) as LensData;
+    const [stop, ring, ringBack] = data.surfaces;
+    data.surfaces = [
+      { ...stop, d: 20 },
+      { ...stop, label: "OBS", d: 30, sd: 6, interaction: { type: "block" } },
+      { ...ring, sd: 200, innerSd: 40 },
+      { ...ringBack, sd: 200, innerSd: 40, d: 69.5 },
+    ];
+    delete data.projection;
+    const request = foldedRequest(data);
+
+    const overlap = (a: number, b: number, d: number) => {
+      if (d >= a + b) return 0;
+      if (d <= Math.abs(a - b)) return Math.PI * Math.min(a, b) ** 2;
+      return (
+        a ** 2 * Math.acos((d ** 2 + a ** 2 - b ** 2) / (2 * d * a)) +
+        b ** 2 * Math.acos((d ** 2 + b ** 2 - a ** 2) / (2 * d * b)) -
+        Math.sqrt((-d + a + b) * (d + a - b) * (d - a + b) * (d + a + b)) / 2
+      );
+    };
+    const axialOpenArea = Math.PI * (30 ** 2 - 6 ** 2);
+    const fieldAt = (slope: number, cells = 64) => {
+      const halfFieldDeg = (Math.atan(slope) * 180) / Math.PI;
+      return computeVignettingField(request, 1, cells, { halfFieldDeg, yRatio: 1, b: 0, epRatio: 0 });
+    };
+    for (const slope of [0, 0.2, 0.55, 0.85, 1.1, 1.18, 1.5]) {
+      // At the nonzero-overlap test fields the blocked disc is wholly inside the stop.
+      const expected = Math.max(0, overlap(30, 40, 50 * slope) - overlap(6, 40, 30 * slope)) / axialOpenArea;
+      const field = fieldAt(slope);
+      expect(field.unvignettedFraction, `tan θ = ${slope}`).not.toBeNull();
+      expect(Math.abs(field.unvignettedFraction! - expected), `tan θ = ${slope}`).toBeLessThan(0.01);
+      if (slope === 1.5) expect(field.unvignettedFraction).toBe(0);
+    }
+    // At the last light the two outer circles meet on the displaced central disc.
+    // Subtracting the outer circle equations gives y = (2500 t² − 700)/(100 t).
+    // Substituting in the disc equation yields 30² + 280 − 600 t² = 6².
+    const onset = Math.sqrt((30 ** 2 + 280 - 6 ** 2) / 600);
+    expect(fieldAt(onset * 0.99, 128).unvignettedFraction).toBeGreaterThan(0);
+    expect(fieldAt(onset * 1.01, 128).unvignettedFraction).toBe(0);
+  });
+
+  it("uses exactly the shared annular field height where the pair is whole", () => {
+    const request = foldedRequest(annularData);
+    const curve = computeVignettingCurve(request);
+    expect(curve.samples.length).toBeGreaterThan(0);
+    let whole = 0;
+    for (const sample of curve.samples) {
+      const reference = annularReferenceImageHeight(request.preparedGeometry, { fieldAngleDeg: sample.fieldAngleDeg });
+      if (reference && !reference.partial && Number.isFinite(reference.heightMm)) {
+        expect(sample).toMatchObject({ imageHeightMm: reference.heightMm });
+        whole++;
+      } else {
+        expect(sample.relativeIllumination).toBeNull();
+      }
+    }
+    expect(whole).toBeGreaterThan(1);
   });
 });
 

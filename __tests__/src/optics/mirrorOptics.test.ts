@@ -23,6 +23,7 @@ import {
 import { constructionFixtureData } from "./constructionFixtures.js";
 import { CATALOG_CONSTRUCTION_FIXTURES, obstructedConcentricMirror } from "./constructionFixtures.js";
 import { stateWithZ } from "../../../src/optics/state/preparedGeometry.js";
+import { computeVignettingField } from "../../../src/optics/analysis/vignetting/vignetting.js";
 import { createAnalysisRequest } from "../../../src/optics/analysis/request.js";
 import { analysisRequestAt } from "./testLensFixtures.js";
 import { analysisRequestForLens } from "./testLensFixtures.js";
@@ -80,7 +81,10 @@ import { obstructionAwareRayFractionsForDensity } from "../../../src/optics/trac
 import { prepareRuntimeState } from "../../../src/optics/state/runtimeAdapters.js";
 import { traceToStopViaGeneralized } from "../../../src/optics/trace/stopTrace.js";
 import { traceEngineRay } from "../../../src/optics/trace/rayAdapters.js";
-import validateLensData from "../../../src/optics/prescription/validate/index.js";
+import validateLensData, { validateCanonicalLens } from "../../../src/optics/prescription/validate/index.js";
+import { canonicalInput } from "../../../src/optics/buildLens.js";
+import CassegrainRaw from "../../../src/lens-data/reference/ReferenceCassegrainBackFocus.data.js";
+import type { LensDataV2Input } from "../../../src/types/lensDataV2.js";
 import { resolveImageFormatMetadata } from "../../../src/utils/catalog/lensTaxonomy.js";
 import type { LensData, RuntimeLens } from "../../../src/types/optics.js";
 import { buildFacingFlatMirrorsLens, buildFoldedTirLens } from "./testLensFixtures.js";
@@ -510,8 +514,8 @@ describe("mirror optics support", () => {
       key: "reference-cassegrain-back-focus",
       counts: [
         [100, 53, 0, 48, 0, 0],
-        [31, 53, 8, 109, 0, 0],
-        [0, 53, 15, 133, 0, 0],
+        [31, 53, 59, 58, 0, 0],
+        [0, 53, 66, 82, 0, 0],
       ],
     },
     {
@@ -527,7 +531,7 @@ describe("mirror optics support", () => {
       counts: [
         [92, 103, 6, 0, 0, 8],
         [74, 102, 15, 10, 0, 4],
-        [31, 102, 34, 34, 0, 5],
+        [31, 102, 36, 32, 0, 5],
       ],
     },
   ])("accepts only the design encounters in a 201-ordinate pupil scan on $key", ({ key, counts }) => {
@@ -2275,5 +2279,83 @@ describe("exit-pupil marker at an obstructed stop", () => {
       Math.abs(pupil!.radiusMm - expectedRadius),
       `pupil radius: ${pupil!.radiusMm} mm, closed-form radius: ${expectedRadius} mm`,
     ).toBeLessThanOrEqual(1e-6);
+  });
+});
+
+describe("classification after departing the design prefix", () => {
+  const state = prepareRuntimeState(buildLens(mirrorData), 0, 0);
+  const path = prepareFoldedDesignPath(state)!;
+
+  it("keeps an unresolved intersection on the design prefix failed", () => {
+    const designRay = path.traceSlope(10, 0);
+    expect(path.classify(designRay)).toBe("transmitted");
+    const trace = traceGeneralized(
+      {
+        ...state.traceGeometry,
+        pathPlan: { ...state.traceGeometry.pathPlan, mode: "sequential", surfaceOrder: [0, 0] },
+      },
+      { origin: [0, 10, -1], direction: [0, 0, 1] },
+      { capture: "hits" },
+    );
+    expect(trace.failureReason).toBe("noBracket");
+    const prefix = path.encountersFor(trace);
+    expect(prefix).toHaveLength(1);
+    expect(prefix).toEqual(path.encounters.slice(0, prefix.length));
+    expect(path.classify(trace)).toBe("failed");
+  });
+
+  it.each(["maxInteractions", "noBracket", "nonPropagatingDiffractionOrder", "totalInternalReflection", null] as const)(
+    "keeps an extra physical encounter off-path when termination is %s",
+    (failureReason) => {
+      const designRay = path.traceSlope(10, 0);
+      const trace: EngineTraceResult<"hits"> = {
+        ...designRay,
+        hits: [...designRay.hits, ...designRay.hits.slice(-1)],
+        reachedImagePlane: false,
+        status: failureReason ? "failed" : "ok",
+        failureReason,
+      };
+      expect(path.encountersFor(trace)).toHaveLength(path.encounters.length + 1);
+      expect(path.classify(trace)).toBe("stray-path");
+    },
+  );
+
+  it("counts a completed loop-ending reflection as the first off-path encounter", () => {
+    const data = structuredClone<LensDataV2Input>(CassegrainRaw);
+    const [, secondary, secondaryBack, primary] = data.surfaces;
+    const stationaryRadius = (30 * Math.sqrt(1450)) / 48;
+    primary.R = "flat";
+    secondary.R = 130;
+    secondary.asphere = { K: -1, A4: -1 / (4 * 130 * stationaryRadius ** 2) };
+    secondary.interaction = { ...secondary.interaction, type: "reflect", inactiveSide: "ignore" };
+    secondary.sd = secondaryBack.sd = 30;
+    secondary.d = 3;
+    secondaryBack.d = 62;
+
+    expect(validateCanonicalLens(canonicalInput(data))).toEqual([]);
+    const lens = buildLens(data);
+    const request = analysisRequestAt(lens, { currentEPSD: lens.EP.epSD, currentPhysStopSD: lens.stopPhysSD });
+    const design = prepareFoldedDesignPath(request.preparedGeometry)!;
+    const ray = design.traceSlope(stationaryRadius, 0);
+    expect(ray.failureReason).toBe("loopDetected");
+    expect(ray.hits.map((hit) => hit.surfaceLabel)).toEqual(["M1", "SEC", "M1"]);
+    expect(ray.hits.at(-1)).toMatchObject({ clipped: true, clipReason: "loop-detected" });
+    expect(design.encountersFor(ray).slice(0, 2)).toEqual(design.encounters);
+    expect(design.classify(ray)).toBe("stray-path");
+
+    const field = computeVignettingField(request, 0, 48);
+    expect(field).toMatchObject({
+      sampleCount: 1804,
+      transmittedCount: 416,
+      unaimedCount: 0,
+      failedCount: 0,
+      unavailableReason: null,
+      designBeam: { offPathCount: 924, vignettedCount: 464, obstructedCount: 0, unresolvedNeighbourCount: 0 },
+    });
+    const loopCells = field.cells.filter(
+      ({ cell }) => Math.abs(Math.hypot(cell.xFraction, cell.yFraction) * 30 - stationaryRadius) < 1e-10,
+    );
+    expect(loopCells).toHaveLength(24);
+    expect(loopCells.every(({ rayClass }) => rayClass === "stray-path")).toBe(true);
   });
 });

@@ -26,10 +26,19 @@ describe("optical path section availability", () => {
     { name: "clear sequential", isFoldedOptics: false, innerSd: 0, path: undefined },
   ])("classifies a $name stop and preserves its default refusals", ({ isFoldedOptics, innerSd, path }) => {
     const lens = { isFoldedOptics, stopIdx: 0, S: [{ innerSd }] } as unknown as RuntimeLens;
-    for (const section of ["field-curvature", "chromatic", "distortion", "vignetting"] as const) {
+    for (const section of ["field-curvature", "chromatic", "distortion"] as const) {
       expect(analysisSectionAvailability(section, null, lens).available).toBe(!isFoldedOptics);
     }
-    for (const section of ["summary", "spherical-aberration", "mtf", "bokeh", "pupils", "breathing", "coma"] as const) {
+    for (const section of [
+      "summary",
+      "spherical-aberration",
+      "mtf",
+      "bokeh",
+      "pupils",
+      "breathing",
+      "coma",
+      "vignetting",
+    ] as const) {
       expect(analysisSectionAvailability(section, null, lens).available).toBe(true);
     }
     const availability = analysisSectionAvailabilityWithPathRefusals("coma", null, lens, {

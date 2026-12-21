@@ -582,6 +582,84 @@ describe("prepared-state analysis tabs", () => {
     );
   });
 
+  it("shows the authored obstruction, axial open fraction and off-path losses for an annular beam", () => {
+    mockComputeVignettingCurve.mockReturnValue({
+      ...vignettingSamples,
+      shareRelativeToAxis: true,
+      obstruction: { nominalObstructedFraction: 0.04, axialOpenFraction: 0.9616 },
+      samples: [
+        vignettingSamples.samples[0],
+        {
+          ...vignettingSamples.samples[1],
+          fieldAngleDeg: 2,
+          relativeIllumination: null,
+          relativeIlluminationReason: "no-annulus-reference",
+          designBeam: { obstructedCount: 15, offPathCount: 12, vignettedCount: 4, unresolvedNeighbourCount: 0 },
+        },
+      ],
+    });
+    const html = renderToStaticMarkup(
+      React.createElement(VignettingTab, {
+        L: lens,
+        t: themes.dark,
+        focusT: 0,
+        zoomT: 0,
+        currentEPSD: 30,
+        currentPhysStopSD: 30,
+        fieldGeometry,
+        preparedState,
+      }),
+    );
+
+    expect(html).toContain("Nominal obstruction");
+    expect(html).toContain("4.0%");
+    expect(html).toContain("AXIAL OPEN FRACTION");
+    expect(html).toContain("96.2%");
+    expect(html).toContain("authored blocker");
+    expect(html).toContain("Off-path rays are excluded from both curves");
+    expect(html).toContain("both annulus reference rays to reach the image");
+    expect(html.match(/>\d+(?:\.\d+)?°<\/text>/g)).toEqual([
+      ">0°</text>",
+      ">0.5°</text>",
+      ">1°</text>",
+      ">1.5°</text>",
+      ">2°</text>",
+    ]);
+  });
+
+  it("explains fully covered apertures while retaining the obstruction ratio", () => {
+    mockComputeVignettingCurve.mockReturnValue({
+      ...vignettingSamples,
+      shareRelativeToAxis: true,
+      obstruction: { nominalObstructedFraction: (9 / 3.125) ** 2, axialOpenFraction: 0 },
+      samples: vignettingSamples.samples.map((sample) => ({
+        ...sample,
+        transmittedCount: 0,
+        unvignettedFraction: null,
+        relativeIllumination: null,
+        unavailableReason: "axis-unavailable",
+        relativeIlluminationReason: "axis-unavailable",
+      })),
+    });
+    const html = renderToStaticMarkup(
+      React.createElement(VignettingTab, {
+        L: lens,
+        t: themes.dark,
+        focusT: 0,
+        zoomT: 0,
+        currentEPSD: 3.125,
+        currentPhysStopSD: 3.125,
+        fieldGeometry,
+        preparedState,
+      }),
+    );
+
+    expect(html).toContain("The authored blocker covers the entire current aperture on axis.");
+    expect(html).toContain("829.4%");
+    expect(html).toContain("0.0%");
+    expect(html).toContain("normalization needs a measured axial beam");
+  });
+
   it("routes pupil work through one request and lazy context", () => {
     const html = renderToStaticMarkup(
       React.createElement(PupilAberrationTab, {

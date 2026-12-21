@@ -40,8 +40,8 @@ type PathRefusals = Readonly<Record<AnalysisPathClass, readonly AnalysisSectionI
 
 // Remove a section from its path's list once that analysis has fixture-backed results for the path.
 const UNSUPPORTED_SECTIONS_BY_PATH: PathRefusals = Object.freeze({
-  "folded-clear": Object.freeze(["field-curvature", "chromatic", "distortion", "vignetting"] as const),
-  "folded-annular": Object.freeze(["field-curvature", "chromatic", "distortion", "vignetting"] as const),
+  "folded-clear": Object.freeze(["field-curvature", "chromatic", "distortion"] as const),
+  "folded-annular": Object.freeze(["field-curvature", "chromatic", "distortion"] as const),
   "sequential-annular": Object.freeze([]),
 });
 
@@ -195,6 +195,16 @@ export function analysisSectionAvailabilityWithPathRefusals(
         path === "sequential-annular"
           ? "This analysis section is not available for a centrally obstructed stop yet."
           : FOLDED_ANALYSIS_GUARD_TEXT,
+    };
+  }
+  if (movementActive && path && path !== "sequential-annular" && section === "vignetting") {
+    return {
+      section,
+      available: false,
+      movementActive,
+      mode: "unavailable",
+      unsupportedPath: path,
+      reason: "Vignetting on this optical path is available in the centred state.",
     };
   }
   if (!movementActive) {

@@ -24,6 +24,7 @@ import type { LensAction, PanelsSlice } from "../../../../src/types/state.js";
 import type { RuntimeLens } from "../../../../src/types/optics.js";
 import type { MtfResult } from "../../../../src/types/mtf.js";
 import { syntheticMtfResult } from "../../components/display/analysis/mtfFixtures.js";
+import { obstructedConcentricMirror } from "../../optics/constructionFixtures.js";
 import { resetMtfDataWarnings } from "../../../../src/utils/state/mtfDataWarnings.js";
 import { CATALOG_CONSTRUCTION_FIXTURES } from "../../optics/constructionFixtures.js";
 import {
@@ -382,6 +383,38 @@ describe("ComparisonAnalysisPanel", () => {
     expect(compute).toHaveBeenCalled();
     expect(screen.getByRole("figure", { name: "Field curvature and astigmatism, both lenses" })).toBeTruthy();
     expect(edgeSagittal().textContent).toBe("0.300 mm");
+  });
+
+  it.each([true, false])("settles mixed vignetting metrics with the mirror first: %s", (mirrorFirst) => {
+    const mirror = obstructedConcentricMirror();
+    const refractive = buildSimplePositiveElementLens("vignetting-comparison");
+    const [a, b] = mirrorFirst ? [mirror, refractive] : [refractive, mirror];
+    const { store } = renderPanel(a, b, {
+      analysisDrawerTab: "vignetting",
+      analysisPresentation: "overlay",
+    });
+    const feed = (lens: RuntimeLens) =>
+      lens === mirror ? { ...feedFor(lens), currentPhysStopSD: mirror.stopPhysSD } : feedFor(lens);
+    act(() => {
+      store.publish("a", feed(a));
+      store.publish("b", feed(b));
+    });
+
+    const figure = screen.getByRole("figure", { name: "Vignetting and relative illumination, both lenses" });
+    for (const [label, mirrorValue, refractiveValue] of [
+      ["Edge unvignetted", "—", "100.0%"],
+      ["Edge share of axial beam", "17.2%", "—"],
+      ["Nominal obstruction", "4.0%", "—"],
+      ["Axial open fraction", "96.2%", "—"],
+    ]) {
+      const row = screen.getByRole("row", { name: new RegExp(`^${label}`) });
+      const cells = within(row)
+        .getAllByRole("cell")
+        .map((cell) => cell.textContent);
+      expect(cells).toEqual(mirrorFirst ? [mirrorValue, refractiveValue, "—"] : [refractiveValue, mirrorValue, "—"]);
+    }
+    expect(within(figure).getByText("Share of axial beam")).toBeTruthy();
+    expect(within(figure).getByText("Unvignetted")).toBeTruthy();
   });
 
   it("overlays a line-chart tab for both lenses and keeps a guarded lens out of the chart", () => {
