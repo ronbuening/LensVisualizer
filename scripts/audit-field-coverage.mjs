@@ -82,7 +82,7 @@ function chiefRayTracer(L, state, zoomT, geometry) {
    * every clip it reports after that one would be spurious. */
   const clearRadius = (index) => {
     const surface = state.surfaces[index];
-    return typeof surface.sd === "number" ? clearSemiDiameter(surface.sd, surface.rimCut) : null;
+    return typeof surface.sd === "number" ? clearSemiDiameter(surface) : null;
   };
   const clipsOf = (trace) =>
     trace.hits

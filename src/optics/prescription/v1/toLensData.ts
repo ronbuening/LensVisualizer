@@ -356,6 +356,7 @@ function surfaceView(
   out.nd = nd;
   out.elemId = elemId;
   put(out, "sd", surface.sd ?? ignoredAt(view, `${at}.sd`) ?? view.stopRadius);
+  put(out, "clearSd", surface.clearSd);
   put(out, "innerSd", surface.innerSd);
   put(out, "rimCutDepthMm", surface.rimCutDepthMm);
   put(out, "rimCutDepthSource", surface.rimCutDepthSource);

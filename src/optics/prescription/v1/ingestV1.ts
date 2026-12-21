@@ -228,6 +228,7 @@ const SURFACE_FIELDS: Readonly<Record<Exclude<keyof SurfaceData, "synthetic" | "
   d: true,
   nd: true,
   sd: true,
+  clearSd: true,
   innerSd: true,
   rimCutDepthMm: true,
   rimCutDepthSource: true,
@@ -368,6 +369,7 @@ const SURFACE_READ_FIELDS = [
   "R",
   "d",
   "sd",
+  "clearSd",
   "innerSd",
   "rimCutDepthMm",
   "rimCutDepthSource",
@@ -438,6 +440,7 @@ function ingestSurfaces(
     } else {
       put(out, "sd", surface.sd);
     }
+    put(out, "clearSd", surface.clearSd);
     put(out, "innerSd", surface.innerSd);
     put(out, "rimCutDepthMm", surface.rimCutDepthMm);
     put(out, "rimCutDepthSource", surface.rimCutDepthSource);

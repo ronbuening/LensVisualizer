@@ -43,6 +43,7 @@ export function compileSurfaces(
         d: surface.d,
         nd: surface.nd,
         sd: surface.sd,
+        clearSd: surface.clearSd,
         innerSd: surface.innerSd ?? null,
         rimCut,
         rimLand: rimLand && Object.freeze(rimLand),

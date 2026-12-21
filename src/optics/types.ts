@@ -170,6 +170,8 @@ export interface CompiledSurface {
   d: number;
   nd: number;
   sd: number;
+  /** Additional optical limit inside the physical profile, in mm. */
+  clearSd?: number;
   innerSd: number | null;
   /** Flat land cutting the rim: tracing clips beyond its radius, drawing follows it; null on an uncut surface. */
   rimCut: RimCut | null;

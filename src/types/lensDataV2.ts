@@ -53,10 +53,12 @@ export interface SurfaceV2Input {
   /** Axial step to the next listed surface in mm. Left out on a variable gap, whose first value supplies it. */
   d?: number;
   /**
-   * Clear semi-diameter in mm. Left out on a stop whose radius the engine derives from the design f-number or takes
+   * Surface semi-diameter in mm, clear unless limited by a cut or `clearSd`. Left out on a stop whose radius the engine derives from the design f-number or takes
    * from a station schedule; required everywhere else.
    */
   sd?: number;
+  /** Smaller optical clear radius in mm. The full surface profile still extends to `sd`. */
+  clearSd?: number;
   innerSd?: number;
   /**
    * Depth in mm, from the vertex, of a flat opaque land that cuts the rim where it bends into the air beside the

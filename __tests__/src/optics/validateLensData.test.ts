@@ -2598,6 +2598,7 @@ describe("validateLensData — rim cut", () => {
 
   it("measures cross-gap intrusion and edge thickness to the land", () => {
     expect(errorsFor(rimCutLens()).some((e) => e.includes('Air gap "2"→"3"'))).toBe(true);
+    expect(errorsFor(rimCutLens({ clearSd: 5 })).some((e) => e.includes('Air gap "2"→"3"'))).toBe(true);
     expect(errorsFor(rimCutLens({ rimCutDepthMm: 1.5 }))).toEqual([]);
     /* A deeper front cap leaves 3.2 mm of edge uncut, and less than none once the land removes 3.5 mm of it. */
     expect(errorsFor(rimCutLens({ rimCutDepthMm: 1.5 }, 14)).some((e) => e.includes("negative edge thickness"))).toBe(
@@ -2606,6 +2607,16 @@ describe("validateLensData — rim cut", () => {
     expect(errorsFor(rimCutLens({ rimCutDepthMm: 0.5 }, 14)).some((e) => e.includes("negative edge thickness"))).toBe(
       true,
     );
+  });
+
+  it("requires an optical restriction to lie inside the face and leaves the iris independent", () => {
+    for (const clearSd of [NaN, 0, -1, 12, 13]) {
+      expect(errorsFor(rimCutLens({ clearSd })).some((e) => e.includes("clearSd must be"))).toBe(true);
+    }
+    const lens = rimCutLens({ clearSd: 5, rimCutDepthMm: 1.5 });
+    expect(errorsFor(lens)).toEqual([]);
+    (lens.surfaces as Record<string, unknown>[])[0].clearSd = 3;
+    expect(errorsFor(lens).some((e) => e.includes('("STO"): clearSd'))).toBe(true);
   });
 
   it("refuses a depth the cap does not reach inside sd", () => {

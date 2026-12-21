@@ -85,14 +85,11 @@ export function outlineSemiDiameter(surface: { sd: number; rimLand: RimLand | nu
 }
 
 /**
- * Radius a surface passes rays to: its `sd`, or the cut radius where a rim cut ends the cap inside it.
- *
- * @param sd - clear semi-diameter in mm
- * @param cut - resolved cut, or null for an uncut surface
- * @returns clear radius in mm
+ * Radius that passes rays, in mm. A mask can narrow an intact cap but cannot open a cut land.
  */
-export function clearSemiDiameter(sd: number, cut: RimCut | null): number {
-  return cut ? Math.min(sd, cut.radius) : sd;
+export function clearSemiDiameter(surface: { sd: number; clearSd?: number; rimCut: RimCut | null }): number {
+  const radius = surface.clearSd ?? surface.sd;
+  return surface.rimCut ? Math.min(radius, surface.rimCut.radius) : radius;
 }
 
 /**

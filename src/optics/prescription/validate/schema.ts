@@ -586,6 +586,20 @@ export function validateSurfaces(data: UntrustedLensData, errors: string[]): Set
         errors.push(`surfaces[${i}] ("${s.label}"): innerSd must be smaller than sd`);
       }
     }
+    if (s.clearSd !== undefined) {
+      const at = `surfaces[${i}] ("${s.label}"): clearSd`;
+      if (!Number.isFinite(s.clearSd) || s.clearSd <= 0 || s.clearSd >= s.sd) {
+        errors.push(`${at} must be finite, positive and smaller than sd`);
+      }
+      if (
+        s.label === "STO" ||
+        s.innerSd !== undefined ||
+        s.interaction !== undefined ||
+        usesFoldedOptics(data.opticalPath, data.surfaces)
+      ) {
+        errors.push(`${at} requires a solid sequential surface other than the aperture stop`);
+      }
+    }
     if (s.rimCutDepthMm !== undefined) {
       if (typeof s.rimCutDepthMm !== "number" || !isFinite(s.rimCutDepthMm) || s.rimCutDepthMm <= 0) {
         errors.push(`surfaces[${i}] ("${s.label}"): rimCutDepthMm must be a positive finite number when provided`);

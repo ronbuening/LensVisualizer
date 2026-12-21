@@ -33,6 +33,8 @@ export interface SurfaceData {
   d: number;
   nd: number;
   sd: number;
+  /** Smaller optical clear radius in mm. The full surface profile still extends to `sd`. */
+  clearSd?: number;
   innerSd?: number;
   /** Depth of a flat rim cut from the vertex in mm; see `RimCut` in `optics/geometry/rimCut.ts`. */
   rimCutDepthMm?: number;

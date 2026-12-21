@@ -49,6 +49,7 @@ const LENS_DIR = join(ROOT, "src", "lens-data");
 const load = async (path) => import(pathToFileURL(join(ROOT, path)).href);
 
 const { default: buildLens, ingestLens } = await load("src/optics/buildLens.ts");
+const { clearSemiDiameter } = await load("src/optics/geometry.ts");
 const { prepareRuntimeState, stopRuleGeometry, traceEngineRay } = await load("src/optics/optics.ts");
 
 const args = process.argv.slice(2);
@@ -81,12 +82,16 @@ function axialBeam(state, statedRadius) {
       { ghost: true },
     );
     for (const hit of trace.hits) {
-      const { sd, rimCut } = state.surfaces[hit.surfaceIndex];
-      if (typeof sd === "number" && hit.radius > sd * (1 + 1e-9)) {
-        return { label: hit.surfaceLabel, index: hit.surfaceIndex };
-      }
-      if (rimCut && hit.radius > rimCut.radius * (1 + 1e-9)) {
-        return { label: `${hit.surfaceLabel} (rim cut)`, index: hit.surfaceIndex };
+      const surface = state.surfaces[hit.surfaceIndex];
+      const radius = clearSemiDiameter(surface);
+      if (hit.radius > radius * (1 + 1e-9)) {
+        const reason =
+          radius === surface.clearSd
+            ? " (clearSd)"
+            : radius === surface.rimCut?.radius && hit.radius <= surface.sd * (1 + 1e-9)
+              ? " (rim cut)"
+              : "";
+        return { label: hit.surfaceLabel + reason, index: hit.surfaceIndex };
       }
       if (hit.failureReason) {
         return { label: `${hit.surfaceLabel} (${hit.failureReason})`, index: hit.surfaceIndex, failed: true };
@@ -207,11 +212,13 @@ for (const path of files) {
   const stations = L.isZoom ? data.zoom.stations.length : 1;
   const stopLabel = L.S[L.stopIdx].label;
   const needs = new Map();
-  /* A rim cut's radius is not a semi-diameter: raising sd does not move the land. */
-  const cutRadii = new Map(
-    L.S.flatMap((surface, i) => {
-      const cut = prepareRuntimeState(L, 0, 0).surfaces[i].rimCut;
-      return cut ? [[surface.label, cut.radius]] : [];
+  /* Raising sd cannot widen a separate aperture or move a land. */
+  const fixedLimits = new Map(
+    prepareRuntimeState(L, 0, 0).surfaces.flatMap((surface) => {
+      if (!surface.rimCut && surface.clearSd === undefined) return [];
+      const radius = clearSemiDiameter(surface);
+      const kind = radius === surface.clearSd ? "clearSd" : "rim cut";
+      return [[surface.label, { radius, kind }]];
     }),
   );
   let untraceable = false;
@@ -269,11 +276,14 @@ for (const path of files) {
   }
   if (RAISE) {
     const changes = data.surfaces
-      .filter((surface) => surface.label !== "STO" && typeof surface.sd === "number" && !cutRadii.has(surface.label))
+      .filter((surface) => surface.label !== "STO" && typeof surface.sd === "number" && !fixedLimits.has(surface.label))
       .map((surface) => ({ label: surface.label, from: surface.sd, need: needs.get(surface.label) ?? 0 }))
       .filter((change) => change.need > change.from * (1 + 1e-9))
       .map((change) => ({ ...change, to: roundUpLike(change.from, change.need) }));
     const wideOpen = data.aperture.nominalFNumber ?? data.zoom?.stations[0].nominalFNumber;
+    const fixedClips = [...fixedLimits]
+      .filter(([label, { radius }]) => (needs.get(label) ?? 0) > radius * (1 + 1e-9))
+      .map(([label, { kind }]) => `${kind} on ${label} clips the stated beam`);
     const flags = [
       untraceable && "stated ray cannot be traced at some station",
       data.catalog.fNumber?.design === undefined && "no apertureDesign recorded",
@@ -282,9 +292,7 @@ for (const path of files) {
         "nominalFno faster than design",
       data.source.errata?.some((entry) => entry.status === "unresolved") && "unresolved source contradiction",
       changes.some((change) => change.to / change.from - 1 > RAISE_REVIEW) && "raise over 15 %: read the figure",
-      ...[...cutRadii]
-        .filter(([label, radius]) => (needs.get(label) ?? 0) > radius * (1 + 1e-9))
-        .map(([label]) => `rim cut on ${label} clips the stated beam`),
+      ...fixedClips,
     ].filter(Boolean);
     /* Per element whose two faces share one value now and would end apart: the height a square-cut rim would carry. */
     const after = new Map(data.surfaces.map((surface) => [surface.label, surface.sd]));
@@ -304,7 +312,7 @@ for (const path of files) {
         squares.push({ front: front.label, rear: rear.label, value: Math.max(a, b) });
       }
     }
-    if (changes.length > 0 || untraceable || flags.some((flag) => flag.startsWith("rim cut"))) {
+    if (changes.length > 0 || untraceable || fixedClips.length > 0) {
       raises.push({ key: data.key, name: data.name, file: relative(LENS_DIR, path), changes, squares, flags });
     }
   }

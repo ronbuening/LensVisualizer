@@ -68,8 +68,10 @@ export interface CanonicalSurface {
   R: CanonicalRadius;
   /** Axial step to the next listed surface in mm; on a variable gap, the gap's first value. */
   d: number;
-  /** Clear semi-diameter in mm. Absent only on a stop whose radius the engine derives or takes from a schedule. */
+  /** Surface semi-diameter in mm. Absent only on a stop whose radius the engine derives or takes from a schedule. */
   sd?: number;
+  /** Smaller optical clear radius in mm. The full surface profile still extends to `sd`. */
+  clearSd?: number;
   innerSd?: number;
   rimCutDepthMm?: number;
   rimCutDepthSource?: string;

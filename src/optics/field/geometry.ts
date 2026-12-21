@@ -82,7 +82,7 @@ function solveFieldGeometry(state: PreparedGeometry): FieldGeometryState {
     if (i === stopIndex || !state.surfaces[i].clips) continue;
     const coeff = Math.abs(hB[i] - r * hA[i]);
     if (coeff > 1e-8) {
-      const uMax = clearSemiDiameter(state.surfaces[i].sd, state.surfaces[i].rimCut) / coeff;
+      const uMax = clearSemiDiameter(state.surfaces[i]) / coeff;
       if (uMax < minU) minU = uMax;
     }
   }

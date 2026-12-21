@@ -105,14 +105,14 @@ async function auditLens(file) {
   const fieldSlope = Math.max(1, semiDiagonal / focalLength);
   const wide = semiDiagonal / focalLength > 0.9;
 
-  /* A rim cut's radius, not its sd, is the surface's clear radius. */
+  /* Only a rim cut needs compilation to recover its radius. */
   const compiled = lens.surfaces.some((surface) => surface.rimCutDepthMm !== undefined)
     ? prepareRuntimeState(buildLens(lens), 0, 0).surfaces
     : null;
   let z = 0;
   const surfaces = lens.surfaces.map((surface, i) => {
-    const cut = compiled?.[i]?.rimCut ?? null;
-    const row = { ...surface, sd: surface.sd === undefined ? surface.sd : clearSemiDiameter(surface.sd, cut), z };
+    const sd = compiled && surface.sd !== undefined ? clearSemiDiameter(compiled[i]) : (surface.clearSd ?? surface.sd);
+    const row = { ...surface, sd, z };
     z += surface.d;
     return row;
   });

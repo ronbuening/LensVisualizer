@@ -689,7 +689,8 @@ in particular, choose either a rim cut or a rim extension on one face.
   label: "3A", // REQUIRED: unique label
   R: 50.421, // REQUIRED: radius of curvature in mm, or "flat"
   d: 3.46, // axial step to the next surface in mm; left out on a variable gap
-  sd: 14.5, // clear semi-diameter in mm; left out on a stop whose radius is not authored
+  sd: 14.5, // surface semi-diameter in mm, omitted on a stop whose radius is not authored
+  clearSd: 12, // optional optical restriction inside an intact profile (Clear apertures)
   innerSd: 4.0, // optional: inner semi-diameter of an annular active aperture
   rimCutDepthMm: 3.24, // optional: flat cut of a deep rim, this far from the vertex (Rim cuts)
   rimCutDepthSource: "…", // optional: where the source states that depth (Rim cuts)
@@ -710,7 +711,8 @@ in particular, choose either a rim cut or a rim extension on one face.
 | `R < 0` | Center of curvature to the left. |
 | `R: "flat"` | A flat surface. Ingest also reads a number past `1e10` as flat and keeps the number as provenance; new files write `"flat"`. |
 | `d` | Axial displacement to the next listed surface. Non-negative for ordinary sequential lenses; folded models may use negative values for a return toward object space and `0` for coincident or passive planes. |
-| `sd` | Clear semi-diameter: a hard clip. A ray beyond it is clipped, with no margin. |
+| `sd` | Surface semi-diameter in mm. Also the hard optical limit unless narrowed by a rim cut or `clearSd`. |
+| `clearSd` | Optional smaller optical clear radius in mm. The glass profile and outline stay unchanged. |
 | `medium` left out | Air after the surface. |
 | `medium: <element id>` | That element's glass after the surface. |
 | `medium: "<media id>"` | That undrawn medium after the surface. |
@@ -856,6 +858,21 @@ Surfaces refract by default. `interaction` and `innerSd` are for mirrors, blocke
 planes and annular apertures; they are described with the folded-path model in [Folded Paths](#folded-paths). Leave
 them off ordinary refractive lenses.
 
+### Clear apertures (`clearSd`)
+
+Use `clearSd` when evidence supports an opening inside a continuous surface. For example,
+`{ label: "2", R: -50, d: 2, sd: 15, clearSd: 12 }` keeps the curve and all mechanical checks out to
+15 mm and clips rays beyond 12 mm at their actual hit on the curve. No land is drawn. A figure that shows a
+flat land instead calls for a [rim cut](#rim-cuts-rimcutdepthmm) or [extension](#rim-extensions-rimextensionsd).
+
+- Supply a finite radius strictly between zero and `sd` on a solid sequential face. Exclude `STO`, `innerSd`,
+  explicit interactions and folded paths. A rim cut still limits transmission if its radius is smaller.
+- For a separate active opening in air, use an ordinary flat surface in air with its own `sd`, no `medium`
+  and no `interaction`. Keep both source gaps. It has no refractive power, element or adjustable iris.
+  Omit optically inactive bookkeeping planes as described in [Scope](#scope-what-to-include).
+- Identify which dimensions are listed, measured or inferred in the header and audit log. Follow
+  [clear-aperture provenance](#clear-aperture-provenance-sourcesdsource) for the lens as a whole.
+
 ### Rim cuts (`rimCutDepthMm`)
 
 A deeply curved surface whose rim bends into the air beside it carries glass past its vertex plane there: a concave
@@ -988,7 +1005,7 @@ Exactly one surface is labelled `"STO"`. It is normally flat (`R: "flat"`) in an
 | `blades` | `number` | | Number of aperture blades (reserved for polygonal bokeh). |
 | `bladeRoundedness` | `number` | | Blade roundedness 0–1 (reserved; 0 straight polygon, 1 circular). |
 
-Semi-diameters are physical clear radii: a ray beyond one is clipped, with no margin. When a station's stated beam
+Rays clip at the effective clear radius with no margin. When a station's stated beam
 does not fit through a rim, the lens traces slower than its label there; `npm run audit:aperture` lists those stations
 (`agent_docs/sd-audit-queue.md`, Section I). Do not enlarge a rim to pass the beam.
 
@@ -1856,7 +1873,7 @@ Code: `src/optics/prescription/validate/`.
 | `perspectiveControl` ranges, steps and pivot; `catalog.imageFormat` present; not with `opticalPath` | `validatePerspectiveControl` (`schema.ts`), `validateTopLevel` |
 | `rearPlates` field bounds; not with folded paths or `perspectiveControl` | `validateRearPlates` (`schema.ts`) |
 | `imageSurface` fields; `R` finite and curved; single-valued out to `sd`; `sd` covers the image circle; clears the last lens surface or rear plate at every authored state of the last gap (a cylinder in its straight direction too); not with `perspectiveControl` | `validateImageSurface` (`imageSurface.ts`) |
-| Labels unique and not reserved; `R`, `d`, `sd` present; `sd` positive; `innerSd` non-negative and below `sd`; `rimCutDepthMm` positive, and not on the stop, an annular or diffractive surface, one with an `interaction` or a folded lens; `rimCutDepthSource` a non-empty string beside a `rimCutDepthMm`; `interaction` enums and normals; `diffractive` only on refracting surfaces; `stopPlacement` only on `STO`; exactly one `STO` | `validateSurfaces` (`schema.ts`) |
+| Labels unique and not reserved; `R`, `d`, `sd` present; `sd` positive; optional `clearSd` within the profile on a solid sequential face other than the stop; `innerSd` non-negative and below `sd`; `rimCutDepthMm` positive, and not on the stop, an annular or diffractive surface, one with an `interaction` or a folded lens; `rimCutDepthSource` a non-empty string beside a `rimCutDepthMm`; `interaction` enums and normals; `diffractive` only on refracting surfaces; `stopPlacement` only on `STO`; exactly one `STO` | `validateSurfaces` (`schema.ts`) |
 | Element ids unique; `maxSdRatio` ≥ 1; `indexReference`, `apd` and `absorptionCoefficientPerMm` valid; no absorption on folded paths | `validateElements` (`schema.ts`) |
 | Every surface medium names an element, and every element is some surface's medium; asphere terms finite and known | `validateReferences` (`references.ts`) |
 | Patent metadata completeness, publication-number formatting, party-name rules and no inventor repeated as an assignee; `source.example` is `{ label, id }` with trimmed strings, `id` is what the label gives and `null` exactly for `"Sole example"`, it needs a patent number and does not repeat it; `source.issuer` is a trimmed, conventionally capitalized name and never stands beside a patent number; `source.literature` holds only its members, with `authors`, `title`, `year` and `locator`, person-name rules for `authors`, a whole `year` no later than the current one and an `https` `url`, and never stands beside patent metadata, `issuer`, `lensMounts`, `imageFormat` or a `marketing` focal length or f-number | `validatePatentMetadata`, `validatePatentExample` (`patent.ts`) |

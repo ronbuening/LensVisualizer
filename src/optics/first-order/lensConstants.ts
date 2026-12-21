@@ -666,7 +666,7 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
     if (i === stopIdx || S[i].clips === false) continue;
     const c = Math.abs(hB[i] - r * hA[i]);
     if (c > 1e-8) {
-      const uMax = clearSemiDiameter(S[i].sd, lens.surfaces[i].rimCut) / c;
+      const uMax = clearSemiDiameter(lens.surfaces[i]) / c;
       if (uMax < minU) minU = uMax;
     }
   }
@@ -795,9 +795,18 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
   const outerRealY = realTraceStopHeight(geometry, maxFrac * nominalEPSD, 0, stopIdx);
   const outerRatio = isFinite(outerRealY) && Math.abs(stopPhysSD) > 1e-15 ? Math.abs(outerRealY) / stopPhysSD : maxFrac;
   const bladeStubFrac = Math.max(0.02, 1 - outerRatio);
-  const prevSD = stopIdx > 0 ? S[stopIdx - 1].sd : stopPhysSD;
-  const nextSD = stopIdx < N - 1 ? S[stopIdx + 1].sd : stopPhysSD;
-  const stopHousingSD = Math.max(stopPhysSD, Math.min(prevSD, nextSD));
+  // An independently moving aperture in air can be smaller than the open iris.
+  // In that case use the face behind it to size the drawn blade housing.
+  const housingRadius = (step: -1 | 1) => {
+    const i = stopIdx + step;
+    const face = S[i];
+    if (!face) return stopPhysSD;
+    if (face.sd < stopPhysSD && varByIdx[Math.min(i, stopIdx)] && face.nd === 1 && S[i - 1]?.nd === 1) {
+      return S[i + step]?.sd ?? stopPhysSD;
+    }
+    return face.sd;
+  };
+  const stopHousingSD = Math.max(stopPhysSD, Math.min(housingRadius(-1), housingRadius(1)));
   const offAxisFieldDeg = halfField * data.offAxisFieldFrac;
   const offAxisHeights = data.offAxisFractions.map((f: number) => f * EP.epSD);
 
@@ -905,7 +914,7 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
         if (j === stopIdx || tmpS[j].clips === false) continue;
         const coeff = Math.abs(zB2[j] - zr * zA[j]);
         if (coeff > 1e-8) {
-          const uMax = clearSemiDiameter(tmpS[j].sd, lens.surfaces[j].rimCut) / coeff;
+          const uMax = clearSemiDiameter(lens.surfaces[j]) / coeff;
           if (uMax < zMinU) zMinU = uMax;
         }
       }

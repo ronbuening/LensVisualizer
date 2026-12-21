@@ -1587,6 +1587,18 @@ authored prescription. The model is geometric-ray only: it does not simulate bla
 interference, PSF/MTF, scatter, or characteristic PF flare, and it has no freeform, decentered, or user-selectable-order
 surfaces.
 
+## Clear apertures
+
+`clearSemiDiameter` reads the compiled surface. Its optional `clearSd` narrows the transmitted radius inside
+`sd`, with any smaller rim cut still in force. The exact tracers share `evaluateAperture`, as do the aperture
+miss proofs used by pupil analyses. Field estimates and aperture audits read the same limit. Profile intersection,
+material bands, sag, edge thickness and SVG outlines retain the full physical geometry. See
+[Clear apertures](../../src/lens-data/LENS_DATA_SPEC.md#clear-apertures-clearsd).
+
+A flat aperture in air uses the sequential path with equal indices. Its `sd` clips rays without adding an
+element span. The variable gap determines its motion. When such an opening moves relative to the iris and
+is smaller than the open iris, the drawing sizes the iris housing from the face beyond the opening.
+
 ## Rim Lands: Cuts And Extensions
 
 `rimCutDepthMm` (`src/lens-data/LENS_DATA_SPEC.md`, Rim cuts) is resolved once, in `compileSurfaces`, into
@@ -1597,7 +1609,7 @@ traces agree; `runtimeRayResult.ts` draws a cut-clipped ray to the land while th
 read the land's sag for gap, edge and slope checks. `CompiledSurface.rimLand` holds the shared drawn geometry
 (`radius`, `sag`, `outerRadius`); a cut uses the same record for `rimCut`. An extension (`rimExtensionSd`, see the
 spec's Rim extensions) resolves its land at the cap's original `sd` and leaves `rimCut` null. Drawing and clearance
-validation use the shared land; tracing and field limits continue to use `sd` and `rimCut`. `outlineSemiDiameter`
+validation use the shared land. `outlineSemiDiameter`
 includes the land in diagram bounds and render diagnostics without enlarging the optical aperture. Both kinds of
 land are state-independent, since they belong to the glass.
 The clear radius (`clearSemiDiameter`) also bounds the half-field estimates and the field-coverage and image-circle

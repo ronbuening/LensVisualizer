@@ -19,6 +19,7 @@ import {
 } from "../traceGeometryFixtures.js";
 import { sag } from "../../../../src/optics/geometry/surfaceProfile.js";
 import { computeFieldGeometry } from "../../../../src/optics/field/geometry.js";
+import { computeElementShapesForState } from "../../../../src/optics/diagram/elementShapes.js";
 import type { SurfaceData } from "../../../../src/types/optics.js";
 import type { AsphericCoefficients } from "../../../../src/types/asphericSchema.js";
 import { FIXTURE_PAIRS } from "../prescription/ingestV2Fixtures.js";
@@ -570,6 +571,61 @@ describe("trace capture policies", () => {
     } finally {
       diagnostics.mockRestore();
     }
+  });
+});
+
+describe("fixed clear apertures", () => {
+  it("keeps a moving air aperture separate from the glass and iris housing", () => {
+    const fixture = FIXTURE_PAIRS.find((pair) => pair.family === "focus keyframes")!;
+    if (fixture.kind !== "lens") throw new Error("Expected a lens fixture");
+    const data = structuredClone(fixture.v2);
+    const plane = { label: "P", R: "flat" as const, d: 1, sd: 15 };
+    data.surfaces.unshift(plane);
+    delete data.surfaces[1].d;
+    data.gaps = { ...data.gaps, STO: { values: [[3, 2, 1]] } };
+    const base = build(structuredClone(data));
+    data.surfaces.splice(2, 0, { ...plane, label: "Q", sd: 6 });
+    data.gaps.STO.values = [[2, 1, 0]];
+    const lens = build(data);
+    expect(lens.ES).toHaveLength(base.ES.length);
+    expect(lens.stopHousingSD).toBe(base.stopHousingSD);
+    expect(lens.stopPhysSD).toBe(base.stopPhysSD);
+    for (const focus of [0, 1]) {
+      const state = prepareRuntimeState(lens, focus, 0);
+      expect(state.z[3]).toBe(prepareRuntimeState(base, focus, 0).z[2]);
+      expect(state.z[2]).toBe(state.z[3] - 1);
+      const trace = traceEngineRay(
+        state,
+        { origin: [0, 7, -5], direction: [0, 0, 1] },
+        { checkSemiDiameter: true, stopOnClip: true },
+      );
+      expect(trace.hits[2]).toMatchObject({ surfaceLabel: "Q", clipped: true });
+    }
+  });
+
+  it("clips a skew ray at the smaller radius without changing the curved outline or stop", () => {
+    const data = structuredClone(FIXTURE_PAIRS.find((pair) => pair.family === "rim extension")!.v2);
+    delete data.surfaces[1].rimExtensionSd;
+    const base = build(structuredClone(data));
+    data.surfaces[1].clearSd = 5;
+    const masked = build(data);
+    const state = prepareRuntimeState(masked, 0, 0);
+    const outline = (lens: typeof base) =>
+      computeElementShapesForState(
+        prepareRuntimeState(lens, 0, 0),
+        (z) => z,
+        (y) => y,
+      );
+    expect(outline(masked)).toEqual(outline(base));
+    expect(masked.stopPhysSD).toBe(base.stopPhysSD);
+    const ray = (y: number): Ray3 => ({ origin: [3, y, -5], direction: [0, 0, 1] });
+    const options = { checkSemiDiameter: true, stopOnClip: true };
+    expect(traceEngineRay(state, ray(4), options).status).toBe("ok");
+    const clip = traceEngineRay(state, ray(4.01), options);
+    expect(clip.status).toBe("clipped");
+    expect(clip.hits[1]).toMatchObject({ surfaceLabel: "1", clipReason: "semi-diameter" });
+    expect(clip.hits[1].point[2]).toBeCloseTo(state.z[1] + state.surfaces[1].profile.sag(Math.hypot(3, 4.01)), 10);
+    expect(traceEngineRay(prepareRuntimeState(base, 0, 0), ray(4.01), options).status).toBe("ok");
   });
 });
 

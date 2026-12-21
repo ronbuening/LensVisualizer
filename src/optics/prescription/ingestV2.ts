@@ -223,6 +223,7 @@ const SURFACE_FIELDS: Fields<SurfaceV2Input> = {
   R: true,
   d: true,
   sd: true,
+  clearSd: true,
   innerSd: true,
   rimCutDepthMm: true,
   rimCutDepthSource: true,
@@ -428,6 +429,7 @@ const SURFACE_READ_FIELDS = [
   "label",
   "R",
   "sd",
+  "clearSd",
   "innerSd",
   "rimCutDepthMm",
   "rimCutDepthSource",
@@ -575,6 +577,7 @@ function ingestSurfaces(authored: readonly Untyped[], facts: SurfaceFacts, conte
       context.issues.push(`${at}.sd is required: a folded system, or a stop inside glass, keeps its authored radius`);
     }
     put(out, "sd", surface.sd);
+    put(out, "clearSd", surface.clearSd);
     put(out, "innerSd", surface.innerSd);
     put(out, "rimCutDepthMm", surface.rimCutDepthMm);
     put(out, "rimCutDepthSource", surface.rimCutDepthSource);

@@ -24,8 +24,8 @@ const TRACE_CLIP_ABS_TOLERANCE = 1e-9;
 /**
  * Classify a ray/surface hit against the active radial aperture.
  *
- * Outer semi-diameters clip ordinary rays; a rim cut clips them at its radius,
- * inside `sd`. `innerSd` creates an annular inactive zone for secondary
+ * An optical mask or rim cut can clip rays inside the profile radius `sd`.
+ * `innerSd` creates an annular inactive zone for secondary
  * obstructions or mirror holes, so a hit can be geometrically on the surface but
  * optically pass through the center.
  *
@@ -77,7 +77,7 @@ function activeSemiDiameter(
 ): number | null {
   if (surface.physicalIndex === geometry.stopSurfaceIndex && stopSemiDiameter !== undefined) return stopSemiDiameter;
   if (typeof surface.sd !== "number" || !surface.clips) return null;
-  return clearSemiDiameter(surface.sd, surface.rimCut);
+  return clearSemiDiameter(surface);
 }
 
 function exceedsAperture(radius: number, semiDiameter: number): boolean {

@@ -234,7 +234,7 @@ const surface = object(
   {
     label: surfaceLabel,
     R: either(number, literal("flat")),
-    ...numericFields("d", "sd", "innerSd", "rimCutDepthMm", "rimExtensionSd"),
+    ...numericFields("d", "sd", "clearSd", "innerSd", "rimCutDepthMm", "rimExtensionSd"),
     rimCutDepthSource: text,
     medium: either(number, text),
     asphere: object(numericFields(...ASPHERIC_COEFFICIENT_SCHEMA.map((c) => c.key))),
