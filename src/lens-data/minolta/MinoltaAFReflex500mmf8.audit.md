@@ -72,3 +72,12 @@ Viewer real rays now give EFL 496.3–496.9 mm with focus at z = 154.0–154.1 a
   height on the plate of any ray that reaches the 135 format (11.88 mm), plus 5%, rounded up to 0.5 mm.
 - Before/after check: EFL, stop radius and analysis half-field are unchanged, and the same rays of a 74,165-ray
   field sweep reach the image plane.
+
+## 2026-12-21 — Declared field
+
+No prescription edit. Added `projection: { kind: "rectilinear", fullFieldDeg: 5, maxTraceFieldDeg: 2.5 }`.
+US 4,951,078 prints no field angle and has no aberration plots (text and all nine drawing sheets of
+`patents/US4951078.pdf` checked), so the figure is the maker's 5° angle of view on 35 mm format, already cited in the
+analysis. The stop is centrally obstructed, so the field had collapsed to 0° until the engine took it from the annulus
+reference rays; traced, it ran to 3.16°. The analysis field ends on the 21.65 mm corner at 2.44°, where the lower
+reference ray is already clipped. Both rays reach the image at the 1.13° the diagram draws.

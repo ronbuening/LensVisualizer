@@ -117,9 +117,9 @@ Verified in code on 2026-07-06 (pins re-checked 2026-09-09):
 - **Annular-aware field reference** — a centrally obstructed stop takes its field limit, image heights and exit-pupil
   positions from two rays through the stop at ± the area-mean radius of its open annulus, since the stop-centre chief
   ray is blocked (`src/optics/field/annularReference.ts`; Obstructed Stops in
-  `agent_docs/architecture/optics-engine.md`). (M1.) Open follow-ups: the folded build constants behind the legend's
-  field angle and the diagram's pupil markers, and declared source fields for the reflex lenses whose traced field
-  passes the format corner.
+  `agent_docs/architecture/optics-engine.md`). (M1.) Open follow-up: the folded build constants
+  (`first-order/lensConstants.ts`) still take the diagram's pupil markers, and the default half-field of a lens that
+  declares none, from near-axis rays the obstruction blocks.
 - **F8** (field-selectable coma fans) is the shipped row above; **F25** (patent relationship map,
   `/relationships`) shipped 2026-07-22 — outcome record
   `agent_docs/records/relationship-map-2026-07-22.md`; its original spec lives in git history as

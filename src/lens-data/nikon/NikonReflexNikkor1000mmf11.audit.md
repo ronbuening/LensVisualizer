@@ -106,3 +106,7 @@ through the stop at ±33.81 mm (the area-mean radius of the 18.2–45.52 mm annu
 chief ray. Traced half-field 2.06°; the analysis field ends on the 21.65 mm format corner at 1.222°, against the
 patent's plotted 1.23°. Both reference rays reach the image at 1.24°; by 1.44° the lower one is clipped.
 The chromatic caveat is unchanged.
+
+The data file now declares the field Fig. 3 plots, `projection: { kind: "rectilinear", fullFieldDeg: 2.46,
+maxTraceFieldDeg: 1.23 }` (Fig. 3 reread in `patents/US3507556.pdf`). The traced 2.06° put the diagram's off-axis rays
+at 1.65°, outside the frame; they are now drawn at 0.98°, where both reference rays reach the image.

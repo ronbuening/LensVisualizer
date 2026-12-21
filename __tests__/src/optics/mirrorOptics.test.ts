@@ -385,12 +385,14 @@ describe("mirror optics support", () => {
   });
 
   it("keeps a field on the Nikon 1000mm, whose stop-centre chief ray is blocked", () => {
-    const L = buildLens(nikonReflex1000Data);
+    // Without the declared field the limit has to come from the annulus search.
+    const L = buildLens({ ...nikonReflex1000Data, projection: undefined });
     const halfFieldDeg = computeFieldGeometryAtState(0, 0, L).halfFieldDeg;
 
     // The patent plots its aberrations to 1.23 degrees, so the traced field must reach at least that far.
     expect(halfFieldDeg).toBeGreaterThan(1.23);
     expect(halfFieldDeg).toBeLessThan(L.halfField);
+    expect(computeFieldGeometryAtState(0, 0, buildLens(nikonReflex1000Data)).halfFieldDeg).toBe(1.23);
   });
 
   describe("annular reference rays", () => {

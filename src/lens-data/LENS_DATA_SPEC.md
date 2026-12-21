@@ -1348,6 +1348,12 @@ A folded system's stop keeps its authored radius ([Stop and Aperture](#stop-and-
 else `catalog.focalLengthMm.marketing`, else the system's axial extent (`lensConstants.ts`). Write a `design` focal
 length the prescription gives, so that the f-number the entrance pupil implies is the one `aperture` states.
 
+Declare the source's field with a rectilinear [`projection`](#projection) on a folded lens. Without one the half-field
+is traced: on a centrally obstructed stop it ends where the annulus rays clip, which estimated clear radii usually
+place past the format corner, so the diagram's off-axis rays would land outside the frame. Where the source prints no
+field angle, use the maker's published angle, else the format diagonal at the design focal length, and say which in a
+comment.
+
 ### Path modes
 
 - `mode: "sequential"` keeps the sequential behavior unless `surfaceOrder` is present. With a `surfaceOrder`, the
