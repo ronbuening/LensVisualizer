@@ -6,7 +6,8 @@ import type { Dispatch } from "react";
 import ComparisonAnalysisPanel from "../../../../src/comparison/analysis/ComparisonAnalysisPanel.js";
 import { createComparisonAnalysisStore } from "../../../../src/comparison/analysis/comparisonAnalysisStore.js";
 import type { PaneAnalysisFeed } from "../../../../src/components/layout/lensDiagram/useAnalysisSession.js";
-import { analysisSectionAvailability } from "../../../../src/optics/analysis.js";
+import { analysisJobs, analysisSectionAvailability } from "../../../../src/optics/analysis.js";
+import * as movementSupport from "../../../../src/optics/analysis/analysisMovementSupport.js";
 import { prepareRuntimeState } from "../../../../src/optics/optics.js";
 import {
   LensDispatchContext,
@@ -24,7 +25,12 @@ import type { RuntimeLens } from "../../../../src/types/optics.js";
 import type { MtfResult } from "../../../../src/types/mtf.js";
 import { syntheticMtfResult } from "../../components/display/analysis/mtfFixtures.js";
 import { resetMtfDataWarnings } from "../../../../src/utils/state/mtfDataWarnings.js";
-import { build, buildSimplePositiveElementLens, finiteFocusLensFile } from "../../optics/testLensFixtures.js";
+import {
+  build,
+  buildFacingFlatMirrorsLens,
+  buildSimplePositiveElementLens,
+  finiteFocusLensFile,
+} from "../../optics/testLensFixtures.js";
 
 /* The frame under test is the workspace, not the tabs: each tab body names its tab and lens. */
 vi.mock("../../../../src/components/layout/lensDiagram/analysisTabRenderers.js", () => ({
@@ -90,6 +96,7 @@ function renderPanel(LA: RuntimeLens, LB: RuntimeLens, panels: Partial<PanelsSli
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
   mtfWorker.result = null;
   resetMtfDataWarnings();
 });
@@ -277,6 +284,98 @@ describe("ComparisonAnalysisPanel", () => {
     expect(distortion[1].textContent).toBe("—");
     expect(distortion[1].getAttribute("title")).toBe(analysisSectionAvailability("distortion", null, LB).reason);
     expect(distortion[2].textContent).toBe("—");
+  });
+
+  it("requests spherical aberration and pupil shift when a folded scorecard expands", () => {
+    const lens = buildFacingFlatMirrorsLens();
+    const spherical = vi
+      .spyOn(analysisJobs, "computeSphericalAberration")
+      .mockReturnValue({ longitudinalSaUm: -18 } as unknown as ReturnType<
+        typeof analysisJobs.computeSphericalAberration
+      >);
+    const pupils = vi
+      .spyOn(analysisJobs, "computeBothPupilAberrationProfiles")
+      .mockReturnValue({ ep: { samples: [{}, {}] }, maxAbsEpShiftMm: 0.5 } as unknown as ReturnType<
+        typeof analysisJobs.computeBothPupilAberrationProfiles
+      >);
+    const distortion = vi.spyOn(analysisJobs, "computeDistortionCurve");
+    const { store } = renderPanel(lens, lens, { analysisDrawerTab: "summary" });
+    act(() => {
+      store.publish("a", feedFor(lens));
+      store.publish("b", feedFor(lens));
+    });
+
+    expect(spherical).not.toHaveBeenCalled();
+    expect(pupils).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "More metrics" }));
+    expect(spherical).toHaveBeenCalled();
+    expect(pupils).toHaveBeenCalled();
+    expect(distortion).not.toHaveBeenCalled();
+    const heavy = within(screen.getByRole("table", { name: /^Aberrations and illumination/ }));
+    const cell = (name: string) =>
+      within(heavy.getByRole("row", { name: new RegExp(`^${name}`) })).getAllByRole("cell")[0];
+    expect(cell("Longitudinal spherical aberration").textContent).toBe("-18.0 µm");
+    expect(cell("Max entrance-pupil shift").textContent).toBe("0.500 mm");
+    expect(cell("Edge distortion").title).toBe("Not available for folded mirror systems yet.");
+  });
+
+  it("explains missing spherical aberration for each scorecard optical path", () => {
+    const folded = buildFacingFlatMirrorsLens();
+    const refractive = buildSimplePositiveElementLens("workspace-b");
+    vi.spyOn(analysisJobs, "computeSphericalAberration").mockReturnValue(null);
+    const { store } = renderPanel(folded, refractive, { analysisDrawerTab: "summary" });
+    act(() => {
+      store.publish("a", feedFor(folded));
+      store.publish("b", feedFor(refractive));
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "More metrics" }));
+    const row = screen.getByRole("row", { name: /^Longitudinal spherical aberration/ });
+    const [a, b] = within(row).getAllByRole("cell");
+    expect(a.textContent).toBe("—");
+    expect(a.title).toBe("No result for this optical path yet.");
+    expect(b.textContent).toBe("—");
+    expect(b.title).toBe("No marginal ray reaches the image.");
+  });
+
+  it("requests and plots folded field curvature in the overlay once its path is enabled", () => {
+    const lens = buildFacingFlatMirrorsLens();
+    const compute = vi.spyOn(analysisJobs, "computeFieldCurvatureBundle").mockReturnValue({
+      fieldCurvature: {
+        curveFields: [
+          { fieldFraction: 0, sagittalShiftMm: 0, tangentialShiftMm: 0 },
+          { fieldFraction: 1, sagittalShiftMm: 0.3, tangentialShiftMm: 0.2 },
+        ],
+        edgeSagittalShiftMm: 0.3,
+        edgeTangentialShiftMm: 0.2,
+        maxAstigmaticDifferenceUm: 100,
+      },
+    } as unknown as ReturnType<typeof analysisJobs.computeFieldCurvatureBundle>);
+    const open = () => {
+      const { store } = renderPanel(lens, lens, { analysisDrawerTab: "aberrations", analysisPresentation: "overlay" });
+      act(() => {
+        store.publish("a", feedFor(lens));
+        store.publish("b", feedFor(lens));
+      });
+    };
+    const edgeSagittal = () =>
+      within(screen.getByRole("row", { name: /^Edge sagittal focus shift/ })).getAllByRole("cell")[0];
+
+    open();
+    expect(compute).not.toHaveBeenCalled();
+    expect(edgeSagittal().title).toBe("Field curvature is not available for folded mirror systems yet.");
+    expect(screen.queryByRole("figure", { name: "Field curvature and astigmatism, both lenses" })).toBeNull();
+    cleanup();
+
+    vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) =>
+      movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
+        "folded-annular": ["chromatic", "coma", "distortion", "vignetting"],
+      }),
+    );
+    open();
+    expect(compute).toHaveBeenCalled();
+    expect(screen.getByRole("figure", { name: "Field curvature and astigmatism, both lenses" })).toBeTruthy();
+    expect(edgeSagittal().textContent).toBe("0.300 mm");
   });
 
   it("overlays a line-chart tab for both lenses and keeps a guarded lens out of the chart", () => {

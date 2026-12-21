@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { afterEach, describe, expect, it, vi, beforeEach } from "vitest";
+import { afterEach, describe, expect, it, onTestFinished, vi, beforeEach } from "vitest";
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { flushSync } from "react-dom";
 import AnalysisDrawerContent from "../../../../../src/components/layout/lensDiagram/AnalysisDrawerContent.js";
@@ -20,7 +20,8 @@ import {
 } from "../../../../../src/components/hooks/analysisWorkerClient.js";
 import { useAnalysisJob, useTabAnalysisRequest } from "../../../../../src/components/hooks/useAnalysisJob.js";
 import { buildSimplePositiveElementLens } from "../../../optics/testLensFixtures.js";
-import { analysisJobs } from "../../../../../src/optics/analysis.js";
+import { analysisJobs, analysisSectionAvailability } from "../../../../../src/optics/analysis.js";
+import * as movementSupport from "../../../../../src/optics/analysis/analysisMovementSupport.js";
 
 const {
   mockAberrationsPanel,
@@ -151,7 +152,7 @@ vi.mock("../../../../../src/components/display/analysis/VignettingTab.js", () =>
 
 const baseProps = {
   activeTab: "aberrations",
-  L: { N: 2, isFoldedOptics: false } as RuntimeLens,
+  L: { N: 2, isFoldedOptics: false, S: [], stopIdx: 0 } as unknown as RuntimeLens,
   t: { value: "#0f0", panelDivider: "#333", panelBg: "#111", desc: "#aaa" } as Theme,
   zPos: [0, 5],
   focusT: 0,
@@ -212,14 +213,18 @@ describe("AnalysisDrawerContent", () => {
     mockVignettingTab.mockReset();
   });
 
-  it("shows a folded-optics guard instead of invoking sequential analysis tabs", () => {
-    render(
-      <AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="vignetting" />,
-    );
+  it.each([
+    ["chromatic", mockChromaticTab],
+    ["coma", mockComaTab],
+    ["distortion", mockDistortionTab],
+    ["vignetting", mockVignettingTab],
+    ["fieldMap", mockFieldMapTab],
+  ] as const)("shows the folded-optics guard for %s", (activeTab, tab) => {
+    render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab={activeTab} />);
 
     expect(screen.getByText(/Folded mirror optical path detected/)).toBeTruthy();
     expect(screen.getByText(/not available for folded mirror systems yet/)).toBeTruthy();
-    expect(mockVignettingTab).not.toHaveBeenCalled();
+    expect(tab).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -243,12 +248,31 @@ describe("AnalysisDrawerContent", () => {
     expect(tab).not.toHaveBeenCalled();
   });
 
-  it("guards the chromatic tab for folded optics until mirror validation is added", () => {
-    render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="chromatic" />);
+  it("opens the distortion tab only for the path whose refusal was removed", () => {
+    const clear = { ...baseProps.L, isFoldedOptics: true };
+    const annular = { ...clear, S: [{ innerSd: 2 }] } as unknown as RuntimeLens;
+    const override = vi
+      .spyOn(movementSupport, "analysisSectionAvailability")
+      .mockImplementation((section, pose, lens) =>
+        movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
+          "folded-clear": ["field-curvature", "chromatic", "coma", "vignetting"],
+        }),
+      );
+    onTestFinished(() => override.mockRestore());
+    expect(analysisSectionAvailability("distortion", null, clear).available).toBe(true);
+    const { rerender } = render(<AnalysisDrawerContent {...baseProps} L={clear} activeTab="distortion" />);
+    expect(screen.getByText("Distortion")).toBeTruthy();
 
-    expect(screen.getByText(/Folded mirror optical path detected/)).toBeTruthy();
+    rerender(<AnalysisDrawerContent {...baseProps} L={annular} activeTab="distortion" />);
     expect(screen.getByText(/not available for folded mirror systems yet/)).toBeTruthy();
-    expect(mockChromaticTab).not.toHaveBeenCalled();
+    expect(screen.queryByText("Distortion")).toBeNull();
+
+    rerender(<AnalysisDrawerContent {...baseProps} L={clear} activeTab="fieldMap" />);
+    expect(screen.getByText(/not available for folded mirror systems yet/)).toBeTruthy();
+    expect(mockFieldMapTab).not.toHaveBeenCalled();
+
+    rerender(<AnalysisDrawerContent {...baseProps} L={clear} activeTab="mtf" />);
+    expect(screen.getByText("MTF")).toBeTruthy();
   });
 
   it("allows folded optics to use the mirror-safe aberrations tab", () => {

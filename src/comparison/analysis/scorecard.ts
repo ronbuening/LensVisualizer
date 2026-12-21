@@ -32,6 +32,7 @@ export type ScorecardMetric = { value: number | null; reason?: string } | undefi
 
 /** The analyses behind the heavier rows, read only once those rows are shown. */
 export interface ScorecardHeavyInputs {
+  isFoldedOptics?: boolean;
   distortion?: AnalysisResult<"computeDistortionCurve">;
   vignetting?: AnalysisResult<"computeVignettingCurve">;
   sphericalAberration?: AnalysisResult<"computeSphericalAberration">;
@@ -142,10 +143,13 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
     buildScorecardRow(
       "sphericalAberration",
       "Longitudinal spherical aberration",
-      pair("sphericalAberration", ({ sphericalAberration }) =>
+      pair("sphericalAberration", ({ sphericalAberration, isFoldedOptics }) =>
         sphericalAberration === undefined
           ? undefined
-          : { value: sphericalAberration?.longitudinalSaUm ?? null, reason: "No marginal ray reaches the image." },
+          : {
+              value: sphericalAberration?.longitudinalSaUm ?? null,
+              reason: isFoldedOptics ? "No result for this optical path yet." : "No marginal ray reaches the image.",
+            },
       ),
       "um",
     ),

@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { AnalysisSectionUnavailableError } from "../../../src/optics/analysis/analysisMovementSupport.js";
+import {
+  analysisSectionAvailability,
+  analysisSectionAvailabilityWithPathRefusals,
+  AnalysisSectionUnavailableError,
+} from "../../../src/optics/analysis/analysisMovementSupport.js";
 import * as chiefRayCache from "../../../src/optics/field/chiefRayCache.js";
 import { analysisJobs } from "../../../src/optics/analysis/analysisJobs.js";
 import { createAnalysisComputationContext } from "../../../src/optics/analysis/analysisContext.js";
@@ -9,10 +13,32 @@ import { runtimeView } from "../../../src/optics/prescription/runtimeView.js";
 import { createAnalysisRequest } from "../../../src/optics/analysis/request.js";
 import type { AnalysisRequestParams } from "../../../src/optics/analysis/request.js";
 import { createPerspectiveTraceContext } from "../../../src/optics/perspective/trace.js";
-import type { TiltPivot } from "../../../src/types/optics.js";
+import type { RuntimeLens, TiltPivot } from "../../../src/types/optics.js";
 import { computeAnalysisFieldGeometryAtState } from "../../../src/optics/state/fieldAdapters.js";
 import { eflAtFocus } from "../../../src/optics/first-order/focusBreathing.js";
 import { apertureAt, buildChromaticPositiveElementLens, sharedSonnar50f15 } from "./testLensFixtures.js";
+
+describe("optical path section availability", () => {
+  it.each([
+    { name: "clear folded", isFoldedOptics: true, innerSd: 0, path: "folded-clear" },
+    { name: "annular folded", isFoldedOptics: true, innerSd: 2, path: "folded-annular" },
+    { name: "annular sequential", isFoldedOptics: false, innerSd: 2, path: "sequential-annular" },
+    { name: "clear sequential", isFoldedOptics: false, innerSd: 0, path: undefined },
+  ])("classifies a $name stop and preserves its default refusals", ({ isFoldedOptics, innerSd, path }) => {
+    const lens = { isFoldedOptics, stopIdx: 0, S: [{ innerSd }] } as unknown as RuntimeLens;
+    for (const section of ["field-curvature", "chromatic", "coma", "distortion", "vignetting"] as const) {
+      expect(analysisSectionAvailability(section, null, lens).available).toBe(!isFoldedOptics);
+    }
+    for (const section of ["summary", "spherical-aberration", "mtf", "bokeh", "pupils", "breathing"] as const) {
+      expect(analysisSectionAvailability(section, null, lens).available).toBe(true);
+    }
+    const availability = analysisSectionAvailabilityWithPathRefusals("coma", null, lens, {
+      "sequential-annular": ["coma"],
+    });
+    expect(availability.unsupportedPath).toBe(path);
+    expect(availability.available).toBe(path === undefined);
+  });
+});
 
 describe("analysis computation context", () => {
   it("returns direct-job-equivalent results and reuses exact result objects", () => {

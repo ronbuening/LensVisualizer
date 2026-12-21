@@ -1,9 +1,11 @@
 /** Panel readouts shared by the analysis worker and the synchronous fallback. */
 import {
+  AnalysisSectionUnavailableError,
   createAnalysisRequest,
   computeLongitudinalChromaticFocus,
   MARGINAL_PUPIL_FRACTIONS,
   type AnalysisComputationContext,
+  type AnalysisSectionId,
 } from "../../optics/analysis.js";
 import {
   isFiniteOnlyFocus,
@@ -59,6 +61,36 @@ export function computeDiagramLocaSpread(L: RuntimeLens, state: DiagramLocaState
 
 export type AnalysisMethod = Extract<keyof AnalysisComputationContext, `compute${string}`>;
 type FullResults = { [M in AnalysisMethod]: ReturnType<AnalysisComputationContext[M]> };
+type AnalysisAccessors = { [M in AnalysisMethod]: () => FullResults[M] };
+
+const JOB_SECTIONS: Record<AnalysisMethod, readonly AnalysisSectionId[]> = {
+  computeFocusBreathingSeries: ["breathing"],
+  computeOpticalSummary: ["summary"],
+  computeBothPupilAberrationProfiles: ["pupils"],
+  computeBokehPreviewPair: ["bokeh"],
+  computeBestFocusZ: ["spherical-aberration"],
+  computeSphericalAberration: ["spherical-aberration"],
+  computeSAProfile: ["spherical-aberration"],
+  computeSphericalAberrationBlurCharacter: ["spherical-aberration"],
+  computeFieldCurvatureBundle: ["field-curvature"],
+  computeChromaticFieldFocusSummary: ["chromatic", "field-curvature"],
+  computeChromaticAnalysis: ["chromatic"],
+  computeChromaticRayFanAnalysis: ["chromatic"],
+  computeIntrinsicLongitudinalChromaticFocus: ["chromatic"],
+  computeComaAnalysis: ["coma"],
+  computeDistortionCurve: ["distortion"],
+  computeDistortionFieldGrid: ["distortion"],
+  computeVignettingCurve: ["vignetting"],
+  computePerspectiveFocusAnalysis: [],
+  computePerspectiveFieldAberrations: ["field-curvature", "coma"],
+  computePerspectiveChromaticAnalysis: ["chromatic"],
+  computePerspectiveDistortionAnalysis: ["distortion"],
+  computePerspectiveVignettingAnalysis: ["vignetting"],
+  computePerspectivePupilAnalysis: ["pupils"],
+  computeFieldMapShiftFieldCurvature: ["field-curvature"],
+  computeFieldMapShiftVignetting: ["vignetting"],
+  computeFieldMapShiftChromatic: ["chromatic"],
+};
 
 // A leaf keeps the original value. A nested selection applies to each sample in array order.
 type Fields<T> =
@@ -310,8 +342,24 @@ export function projectAnalysisResult<M extends AnalysisMethod>(method: M, resul
  * @returns the projected reply for that accessor
  */
 export function computeAnalysisResult<M extends AnalysisMethod>(
-  context: { [K in AnalysisMethod]: () => FullResults[K] },
+  context: Pick<AnalysisComputationContext, "sectionAvailability" | "perspectiveTraceContext"> & AnalysisAccessors,
   method: M,
 ): AnalysisResult<M> {
-  return projectAnalysisResult(method, context[method]());
+  const sections = JOB_SECTIONS[method].map(context.sectionAvailability);
+  const refusal = sections.find((section) => section.unsupportedPath);
+  const combinedPerspectiveField = method === "computePerspectiveFieldAberrations";
+  // The perspective field job serves two independently displayed sections.
+  if (refusal?.reason && (!combinedPerspectiveField || sections.every((section) => section.unsupportedPath))) {
+    throw new AnalysisSectionUnavailableError(refusal.section, refusal.reason);
+  }
+  const trace = context.perspectiveTraceContext;
+  // Reopening a section for centered optics does not enable full moved-path tracing.
+  if (combinedPerspectiveField && trace?.pose.active && trace.state.traceGeometry.traversal.kind === "generalized") {
+    throw new AnalysisSectionUnavailableError(
+      "field-curvature",
+      "Fixed-sensor field analysis is not available for this optical path while tilt or shift is active.",
+    );
+  }
+  const accessors: AnalysisAccessors = context;
+  return projectAnalysisResult(method, accessors[method]());
 }

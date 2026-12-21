@@ -9,6 +9,7 @@ import {
   type ComaDetailFieldSelection,
   type ComaSectionId,
 } from "../../components/display/analysis/ComaTab.js";
+import { analysisSectionAvailability } from "../../optics/analysis.js";
 import type { ComparisonTabProps } from "./comparisonTabs.js";
 import FallbackComparison from "./FallbackComparison.js";
 import OverlayComparison, { useOverlayJob } from "./OverlayComparison.js";
@@ -27,8 +28,6 @@ import {
   readVignettingOverlay,
   type TabOverlayReading,
 } from "./tabOverlays.js";
-
-const FOLDED_FIELD_CURVATURE = "Field curvature is not available for folded mirror systems yet.";
 
 export function DistortionComparison(props: ComparisonTabProps) {
   const a = useOverlayJob(props, "a", "computeDistortionCurve");
@@ -96,18 +95,22 @@ export function AberrationsComparison(props: ComparisonTabProps) {
   return <OverlayComparison {...props} spec={ABERRATIONS_OVERLAY} readings={[a, b]} />;
 }
 
-/** One lens's spherical aberration and field curvature; a folded path has no field curvature to request. */
+/** Field curvature can be refused independently of spherical aberration. */
 function useAberrationReading(props: ComparisonTabProps, side: "a" | "b"): TabOverlayReading | undefined {
-  const folded = props[side].feed.L.isFoldedOptics;
+  const availability = analysisSectionAvailability("field-curvature", null, props[side].feed.L);
   const spherical = useOverlayJob(props, side, "computeSphericalAberration");
   const profile = useOverlayJob(props, side, "computeSAProfile");
-  const fieldCurvature = useOverlayJob(props, side, "computeFieldCurvatureBundle", !folded);
-  if (spherical === undefined || profile === undefined || (!folded && fieldCurvature === undefined)) return undefined;
+  const fieldCurvature = useOverlayJob(props, side, "computeFieldCurvatureBundle", availability.available);
+  if (spherical === undefined || profile === undefined || (availability.available && fieldCurvature === undefined))
+    return undefined;
   return readAberrationsOverlay({
     spherical,
     profile,
     fieldCurvature: fieldCurvature ?? null,
-    fieldCurvatureReason: folded ? FOLDED_FIELD_CURVATURE : undefined,
+    fieldCurvatureReason:
+      availability.unsupportedPath && availability.unsupportedPath !== "sequential-annular"
+        ? "Field curvature is not available for folded mirror systems yet."
+        : (availability.reason ?? undefined),
   });
 }
 

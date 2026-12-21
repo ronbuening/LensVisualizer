@@ -26,7 +26,6 @@ const HEAVY_SECTIONS: Record<ScorecardHeavyId, AnalysisSectionId> = {
   pupilShift: "pupils",
 };
 const HEAVY_IDS = Object.keys(HEAVY_SECTIONS) as ScorecardHeavyId[];
-const FOLDED_REASON = "Not available for folded mirror systems yet.";
 const MOVEMENT_REASON = "Not computed while shift or tilt is applied.";
 
 export default function SummaryComparison({ a, b, t }: ComparisonTabProps) {
@@ -103,15 +102,18 @@ function useHeavyInputs({ session, feed }: ComparisonLensColumn, enabled: boolea
   const request = sessionAnalysisRequest(session);
   const unavailable: Partial<Record<ScorecardHeavyId, string>> = {};
   for (const id of HEAVY_IDS) {
-    const reason = feed.L.isFoldedOptics
-      ? FOLDED_REASON
-      : request?.pose?.active
-        ? MOVEMENT_REASON
-        : (analysisSectionAvailability(HEAVY_SECTIONS[id], null, feed.L).reason ?? session.guard?.text);
+    const availability = analysisSectionAvailability(HEAVY_SECTIONS[id], null, feed.L);
+    const reason =
+      availability.unsupportedPath && availability.unsupportedPath !== "sequential-annular"
+        ? "Not available for folded mirror systems yet."
+        : request?.pose?.active
+          ? MOVEMENT_REASON
+          : (availability.reason ?? session.guard?.text);
     if (reason) unavailable[id] = reason;
   }
   const wanted = (id: ScorecardHeavyId) => enabled && !unavailable[id];
   return {
+    isFoldedOptics: feed.L.isFoldedOptics,
     distortion: useLensAnalysisJob(session, "computeDistortionCurve", wanted("edgeDistortion")).data,
     vignetting: useLensAnalysisJob(session, "computeVignettingCurve", wanted("edgeIllumination")).data,
     sphericalAberration: useLensAnalysisJob(session, "computeSphericalAberration", wanted("sphericalAberration")).data,

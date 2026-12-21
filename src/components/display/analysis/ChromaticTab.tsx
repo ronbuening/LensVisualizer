@@ -1,7 +1,7 @@
 /** Chromatic tab shares request identity for intrinsic LoCA and moved sensor metrics. */
 import { useMemo } from "react";
 import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
-import { createAnalysisRequest } from "../../../optics/analysis.js";
+import { analysisSectionAvailability, createAnalysisRequest } from "../../../optics/analysis.js";
 import {
   CHROMATIC_CHANNEL_ORDER,
   chromaticChannelLineList,
@@ -174,10 +174,14 @@ function CenteredChromaticTab({
   );
   const fieldContext = analysisContext ?? fieldRequest;
   const channelReference = lensChromaticReference(L.elements);
+  const fieldFocusAvailable = analysisSectionAvailability("field-curvature", null, L).available;
   const { data: analysis } = useAnalysisJob("computeChromaticAnalysis", fieldContext);
-  const { data: fieldFocus } = useAnalysisJob("computeChromaticFieldFocusSummary", fieldContext);
+  const { data: fieldFocus } = useAnalysisJob(
+    "computeChromaticFieldFocusSummary",
+    fieldFocusAvailable ? fieldContext : undefined,
+  );
   const { data: rayTraceAnalysis } = useAnalysisJob("computeChromaticRayFanAnalysis", fieldContext);
-  if (!analysis || !fieldFocus || !rayTraceAnalysis) return <AnalysisPending t={t} />;
+  if (!analysis || (fieldFocusAvailable && !fieldFocus) || !rayTraceAnalysis) return <AnalysisPending t={t} />;
 
   const longitudinal = analysis.longitudinalFocus;
   const lateral = analysis.lateralColor;
@@ -185,7 +189,7 @@ function CenteredChromaticTab({
   const edgeLateral = lateral?.fields.filter((field) => field.usable && field.lateralSpreadUm !== null).at(-1);
   const maxLateralField = lateral?.fields.find((field) => field.fieldFraction === lateral.maxLateralFieldFraction);
 
-  if (!longitudinal && !lateral && !fieldFocus.summary && !offAxisRaySpread) {
+  if (!longitudinal && !lateral && !fieldFocus?.summary && !offAxisRaySpread) {
     return <AnalysisEmptyState t={t}>Unable to compute chromatic diagnostics for this lens state.</AnalysisEmptyState>;
   }
 
@@ -224,17 +228,19 @@ function CenteredChromaticTab({
               }
               t={t}
             />
-            <AnalysisMetricRow
-              label="Field-focus spread"
-              value={formatFiniteUm(fieldFocus.summary ? fieldFocus.summary.maxFocusSpreadMm * 1000 : undefined)}
-              suffix={finiteUmSuffix(fieldFocus.summary ? fieldFocus.summary.maxFocusSpreadMm * 1000 : undefined)}
-              note={
-                fieldFocus.summary
-                  ? `${(fieldFocus.summary.maxFocusFieldFraction * 100).toFixed(0)}% field, ${fieldFocus.summary.source}`
-                  : undefined
-              }
-              t={t}
-            />
+            {fieldFocus ? (
+              <AnalysisMetricRow
+                label="Field-focus spread"
+                value={formatFiniteUm(fieldFocus.summary ? fieldFocus.summary.maxFocusSpreadMm * 1000 : undefined)}
+                suffix={finiteUmSuffix(fieldFocus.summary ? fieldFocus.summary.maxFocusSpreadMm * 1000 : undefined)}
+                note={
+                  fieldFocus.summary
+                    ? `${(fieldFocus.summary.maxFocusFieldFraction * 100).toFixed(0)}% field, ${fieldFocus.summary.source}`
+                    : undefined
+                }
+                t={t}
+              />
+            ) : null}
             <AnalysisMetricRow
               label="Axial image-plane fan spread"
               value={formatFiniteUm(longitudinal?.transverseSpreadUm)}
@@ -351,50 +357,54 @@ function CenteredChromaticTab({
           ) : null}
         </section>
 
-        <section style={sectionStyle(t)}>
-          <span style={sectionTitleStyle(t)}>Chromatic Field Focus (T/S)</span>
-          <span style={sectionCopyStyle(t)}>
-            Wavelength-dependent tangential and sagittal best-focus separation from the real-ray field-curve solver.
-          </span>
-          {fieldFocus.result && fieldFocus.summary ? (
-            <>
-              <ChromaticFieldCurvaturePlot result={fieldFocus.result} t={t} />
-              <div style={metricsStyle}>
-                <AnalysisMetricRow
-                  label="Max focus"
-                  value={formatFiniteUm(fieldFocus.summary.maxFocusSpreadMm * 1000)}
-                  suffix={finiteUmSuffix(fieldFocus.summary.maxFocusSpreadMm * 1000)}
-                  t={t}
-                />
-                <AnalysisMetricRow
-                  label="Edge focus"
-                  value={
-                    fieldFocus.summary.edgeFocusSpreadMm === null
-                      ? "n/a"
-                      : formatFiniteUm(fieldFocus.summary.edgeFocusSpreadMm * 1000)
-                  }
-                  suffix={finiteUmSuffix(
-                    fieldFocus.summary.edgeFocusSpreadMm === null ? null : fieldFocus.summary.edgeFocusSpreadMm * 1000,
-                  )}
-                  t={t}
-                />
-                <AnalysisMetricRow
-                  label="Field"
-                  value={`${(fieldFocus.summary.maxFocusFieldFraction * 100).toFixed(0)}%`}
-                  note="largest spread"
-                  t={t}
-                />
-                <AnalysisMetricRow
-                  label="Source"
-                  value={fieldFocus.summary.source === "curve" ? "dense curve" : "checkpoints"}
-                  t={t}
-                />
-              </div>
-            </>
-          ) : (
-            <AnalysisEmptyState t={t}>No usable chromatic field-focus data for this lens state.</AnalysisEmptyState>
-          )}
-        </section>
+        {fieldFocus ? (
+          <section style={sectionStyle(t)}>
+            <span style={sectionTitleStyle(t)}>Chromatic Field Focus (T/S)</span>
+            <span style={sectionCopyStyle(t)}>
+              Wavelength-dependent tangential and sagittal best-focus separation from the real-ray field-curve solver.
+            </span>
+            {fieldFocus.result && fieldFocus.summary ? (
+              <>
+                <ChromaticFieldCurvaturePlot result={fieldFocus.result} t={t} />
+                <div style={metricsStyle}>
+                  <AnalysisMetricRow
+                    label="Max focus"
+                    value={formatFiniteUm(fieldFocus.summary.maxFocusSpreadMm * 1000)}
+                    suffix={finiteUmSuffix(fieldFocus.summary.maxFocusSpreadMm * 1000)}
+                    t={t}
+                  />
+                  <AnalysisMetricRow
+                    label="Edge focus"
+                    value={
+                      fieldFocus.summary.edgeFocusSpreadMm === null
+                        ? "n/a"
+                        : formatFiniteUm(fieldFocus.summary.edgeFocusSpreadMm * 1000)
+                    }
+                    suffix={finiteUmSuffix(
+                      fieldFocus.summary.edgeFocusSpreadMm === null
+                        ? null
+                        : fieldFocus.summary.edgeFocusSpreadMm * 1000,
+                    )}
+                    t={t}
+                  />
+                  <AnalysisMetricRow
+                    label="Field"
+                    value={`${(fieldFocus.summary.maxFocusFieldFraction * 100).toFixed(0)}%`}
+                    note="largest spread"
+                    t={t}
+                  />
+                  <AnalysisMetricRow
+                    label="Source"
+                    value={fieldFocus.summary.source === "curve" ? "dense curve" : "checkpoints"}
+                    t={t}
+                  />
+                </div>
+              </>
+            ) : (
+              <AnalysisEmptyState t={t}>No usable chromatic field-focus data for this lens state.</AnalysisEmptyState>
+            )}
+          </section>
+        ) : null}
       </div>
     </div>
   );

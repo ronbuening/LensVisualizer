@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createAnalysisJobHandler, createAnalysisScheduler } from "../../../../src/components/hooks/analysis.worker.js";
 import {
   analysisJobKey,
+  analysisJobState,
   AnalysisWorkerClient,
   type AnalysisComputeMessage,
   type AnalysisMethod,
@@ -10,14 +11,18 @@ import {
 } from "../../../../src/components/hooks/analysisWorkerClient.js";
 import { buildCanonicalLens, buildLens, canonicalLensFromRuntime } from "../../../../src/optics/buildLens.js";
 import {
+  analysisJobs,
+  analysisSectionAvailability,
   createAnalysisRequest,
   computeLongitudinalChromaticFocus,
   MARGINAL_PUPIL_FRACTIONS,
 } from "../../../../src/optics/analysis.js";
 import { prepareRuntimeState, stateWithZ } from "../../../../src/optics/optics.js";
+import { createPerspectiveTraceContext } from "../../../../src/optics/perspective.js";
 import * as fieldGeometry from "../../../../src/optics/fieldGeometry.js";
-import { buildSimplePositiveElementLens } from "../../optics/testLensFixtures.js";
-import { createTemplate } from "../../../../src/lensBuilder/draft.js";
+import { buildFacingFlatMirrorsLens, buildSimplePositiveElementLens } from "../../optics/testLensFixtures.js";
+import * as movementSupport from "../../../../src/optics/analysis/analysisMovementSupport.js";
+import { createTemplate, validateDraft } from "../../../../src/lensBuilder/draft.js";
 
 function job(id: number, method: AnalysisMethod, focusT: number): AnalysisComputeMessage<AnalysisMethod> {
   return {
@@ -75,6 +80,106 @@ describe("AnalysisWorkerClient", () => {
 
 describe("analysis worker scheduler", () => {
   afterEach(() => vi.restoreAllMocks());
+
+  it("uses the same optical-path refusal as the drawer and runs an enabled job", () => {
+    const lens = buildFacingFlatMirrorsLens();
+    const compute = vi.spyOn(analysisJobs, "computeComaAnalysis");
+    const run = createAnalysisJobHandler(lens);
+    const coma = job(1, "computeComaAnalysis", 0);
+    const availability = analysisSectionAvailability("coma", null, lens);
+    expect(availability.unsupportedPath).toBe("folded-annular");
+    expect(() => run(coma)).toThrow(availability.reason!);
+    expect(compute).not.toHaveBeenCalled();
+
+    vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) =>
+      movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
+        "folded-annular": ["field-curvature", "chromatic", "distortion", "vignetting"],
+      }),
+    );
+    run(coma);
+    expect(compute).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    { path: "a mirror", type: "reflect" },
+    { path: "a blocking surface", type: "block" },
+  ] as const)("refuses the shifted combined perspective job for $path when only coma reopens", ({ type }) => {
+    const draft = createTemplate();
+    draft.surfaces = draft.surfaces.map((surface) => (surface.label === "STO" ? { ...surface, sd: 5 } : surface));
+    draft.surfaces.unshift({ label: "MASK", R: "flat", d: 1, sd: 1, interaction: { type } });
+    const validated = validateDraft(draft);
+    if (!validated.ok) throw new Error(validated.issues.join("\n"));
+    const lens = validated.lens;
+    const pose = createPerspectiveTraceContext({
+      preparedState: prepareRuntimeState(lens, 0, 0),
+      movement: { shiftMm: 1, tiltDeg: 0 },
+    });
+    const refused = ["field-curvature", "chromatic", "distortion", "vignetting"] as const;
+    vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) =>
+      movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
+        "folded-annular": refused,
+        "folded-clear": refused,
+      }),
+    );
+    expect(analysisSectionAvailability("coma", pose, lens)).toMatchObject({ available: true, mode: "perspective" });
+    expect(analysisSectionAvailability("field-curvature", pose, lens).available).toBe(false);
+
+    const handle = createAnalysisJobHandler(lens);
+    const method = "computePerspectiveFieldAberrations";
+    const state = analysisJobState(job(1, method, 0).state, pose);
+    expect(() => handle({ method, state })).toThrow(
+      expect.objectContaining({
+        name: "AnalysisSectionUnavailableError",
+        message: "Fixed-sensor field analysis is not available for this optical path while tilt or shift is active.",
+      }),
+    );
+  });
+
+  it("refuses only the annular stop when sequential worker lenses are rebuilt from their canonical input", () => {
+    vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) =>
+      movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
+        "sequential-annular": ["coma"],
+      }),
+    );
+    const handleLens = (innerSd: number) => {
+      const draft = createTemplate();
+      draft.surfaces = draft.surfaces.map((surface) => (surface.label === "STO" ? { ...surface, innerSd } : surface));
+      const canonical = canonicalLensFromRuntime(buildLens(draft));
+      return createAnalysisJobHandler(buildCanonicalLens(structuredClone(canonical)));
+    };
+    const compute = vi.spyOn(analysisJobs, "computeComaAnalysis");
+    const coma = job(1, "computeComaAnalysis", 0);
+    expect(() => handleLens(2)(coma)).toThrow(
+      "This analysis section is not available for a centrally obstructed stop yet.",
+    );
+    expect(compute).not.toHaveBeenCalled();
+    handleLens(0)(coma);
+    expect(compute).toHaveBeenCalledOnce();
+    expect(compute.mock.calls[0][0].preparedGeometry.lens.flags.isFoldedOptics).toBe(false);
+  });
+
+  it.each(["chromatic", "field-curvature"] as const)(
+    "requires %s before requesting chromatic field focus",
+    (refused) => {
+      vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) =>
+        movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
+          "folded-annular": [refused],
+        }),
+      );
+      const lens = buildFacingFlatMirrorsLens();
+      const compute = vi.spyOn(analysisJobs, "computeFieldCurvatureBundle");
+      const handle = createAnalysisJobHandler(lens);
+      const expected = analysisSectionAvailability(refused, null, lens);
+      expect(() => handle(job(1, "computeChromaticFieldFocusSummary", 0))).toThrow(
+        expect.objectContaining({
+          name: "AnalysisSectionUnavailableError",
+          section: refused,
+          message: expected.reason,
+        }),
+      );
+      expect(compute).not.toHaveBeenCalled();
+    },
+  );
 
   it("rejects collimated-only drawer jobs and omits the diagram LoCA spread for a finite lens", () => {
     const lens = buildLens({

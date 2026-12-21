@@ -2,9 +2,14 @@
 
 import type { PerspectiveTraceContext } from "../perspective/trace.js";
 import type { RuntimeLens } from "../../types/optics.js";
+import type { CompiledLens } from "../types.js";
+import { runtimeView } from "../prescription/runtimeView.js";
 import { isFiniteOnlyFocus } from "../state/focusDistance.js";
+import { stopInnerBlockedSemiDiameter } from "../trace/stopObstruction.js";
 
 type FocusRange = Pick<RuntimeLens, "focusRange">;
+type AnalysisAvailabilityLens = FocusRange | RuntimeLens | CompiledLens;
+type AnalysisPathClass = "folded-clear" | "folded-annular" | "sequential-annular";
 
 /** Granular analysis families that can migrate to moved optics independently. */
 export type AnalysisSectionId =
@@ -28,7 +33,20 @@ export interface AnalysisSectionAvailability {
   movementActive: boolean;
   mode: AnalysisSectionMode;
   reason: string | null;
+  unsupportedPath?: AnalysisPathClass;
 }
+
+type PathRefusals = Readonly<Record<AnalysisPathClass, readonly AnalysisSectionId[]>>;
+
+// Remove a section from its path's list once that analysis has fixture-backed results for the path.
+const UNSUPPORTED_SECTIONS_BY_PATH: PathRefusals = Object.freeze({
+  "folded-clear": Object.freeze(["field-curvature", "chromatic", "coma", "distortion", "vignetting"] as const),
+  "folded-annular": Object.freeze(["field-curvature", "chromatic", "coma", "distortion", "vignetting"] as const),
+  "sequential-annular": Object.freeze([]),
+});
+
+export const FOLDED_ANALYSIS_GUARD_TEXT =
+  "This analysis tab is not available for folded mirror systems yet. Its current math assumes a front-to-rear refractive sequence, so the tab is hidden here instead of showing misleading pupil, field, or off-axis results.";
 
 /**
  * Sections whose values describe the intrinsic lens and remain valid while
@@ -84,6 +102,20 @@ function finiteFocusAnalysisReason(
   }
 }
 
+function opticalPathClass(lens: AnalysisAvailabilityLens | undefined): AnalysisPathClass | null {
+  if (!lens) return null;
+  if ("constructionSurfaces" in lens) {
+    if (lens.flags.isFoldedOptics) return opticalPathClass(runtimeView(lens));
+    // A sequential obstruction can only come from the stop itself. Avoid assembling a runtime view here.
+    const innerSd = lens.constructionSurfaces[lens.stop.surfaceIndex]?.innerSd ?? 0;
+    return innerSd > 0 && Number.isFinite(innerSd) ? "sequential-annular" : null;
+  }
+  if (!("S" in lens)) return null;
+  const obstructed = stopInnerBlockedSemiDiameter(lens) > 0;
+  if (lens.isFoldedOptics) return obstructed ? "folded-annular" : "folded-clear";
+  return obstructed ? "sequential-annular" : null;
+}
+
 /**
  * Reject a collimated-only analysis when the lens models only finite objects.
  * @param section - analysis section being computed
@@ -100,15 +132,57 @@ export function assertFiniteFocusAnalysisAvailable(
   if (reason) throw new AnalysisSectionUnavailableError(section, reason);
 }
 
-/** Resolve one section against its focus and movement prerequisites. */
+/**
+ * Resolve one section against its focus, optical path and movement prerequisites.
+ * @param section - analysis the caller would like to run
+ * @param perspectiveTraceContext - fixed-sensor trace context when tilt or shift is active
+ * @param lens - runtime or compiled lens, or just its focus range for focus-only checks
+ * @returns the supported computation mode or the reason the section is refused
+ */
 export function analysisSectionAvailability(
   section: AnalysisSectionId,
   perspectiveTraceContext: PerspectiveTraceContext | null | undefined,
-  lens?: FocusRange,
+  lens?: AnalysisAvailabilityLens,
+): AnalysisSectionAvailability {
+  return analysisSectionAvailabilityWithPathRefusals(
+    section,
+    perspectiveTraceContext,
+    lens,
+    UNSUPPORTED_SECTIONS_BY_PATH,
+  );
+}
+
+/**
+ * Exercise prospective path policies without changing the production registry.
+ * @param section - analysis the caller would like to run
+ * @param perspectiveTraceContext - fixed-sensor trace context when tilt or shift is active
+ * @param lens - runtime or compiled lens, or just its focus range for focus-only checks
+ * @param pathRefusals - replacement lists for paths under test
+ * @returns the supported computation mode or the reason the section is refused
+ */
+export function analysisSectionAvailabilityWithPathRefusals(
+  section: AnalysisSectionId,
+  perspectiveTraceContext: PerspectiveTraceContext | null | undefined,
+  lens: AnalysisAvailabilityLens | undefined,
+  pathRefusals: Partial<PathRefusals>,
 ): AnalysisSectionAvailability {
   const movementActive = perspectiveTraceContext?.pose.active ?? false;
   const reason = finiteFocusAnalysisReason(section, lens, movementActive);
   if (reason) return { section, available: false, movementActive, mode: "unavailable", reason };
+  const path = opticalPathClass(lens);
+  if (path && (pathRefusals[path] ?? UNSUPPORTED_SECTIONS_BY_PATH[path]).includes(section)) {
+    return {
+      section,
+      available: false,
+      movementActive,
+      mode: "unavailable",
+      unsupportedPath: path,
+      reason:
+        path === "sequential-annular"
+          ? "This analysis section is not available for a centrally obstructed stop yet."
+          : FOLDED_ANALYSIS_GUARD_TEXT,
+    };
+  }
   if (!movementActive) {
     return { section, available: true, movementActive: false, mode: "centered", reason: null };
   }

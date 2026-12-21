@@ -81,6 +81,7 @@ export { modeledFiniteHalfField, solveModeledFiniteChiefRay } from "./analysis/p
 export type { AnalysisComputationContext, AnalysisComputationContextParams } from "./analysis/analysisContext.js";
 export { analysisJobs, analysisPreviewJobs } from "./analysis/analysisJobs.js";
 export {
+  FOLDED_ANALYSIS_GUARD_TEXT,
   AnalysisSectionUnavailableError,
   analysisSectionAvailability,
   assertAnalysisSectionAvailable,

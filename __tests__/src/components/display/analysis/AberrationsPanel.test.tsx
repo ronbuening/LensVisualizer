@@ -4,12 +4,18 @@ import { buildSimplePositiveElementLens, registerRuntimeFixture } from "../../..
 
 import { associateRuntimeView, runtimeView } from "../../../../../src/optics/prescription/runtimeView.js";
 
-import { afterEach, describe, it, expect, beforeEach, vi } from "vitest";
+import { afterEach, describe, it, expect, beforeEach, onTestFinished, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createAnalysisRequest } from "../../../../../src/optics/analysis/request.js";
+import * as movementSupport from "../../../../../src/optics/analysis/analysisMovementSupport.js";
 import { createAnalysisComputationContext } from "../../../../../src/optics/analysis/analysisContext.js";
 import AberrationsPanel from "../../../../../src/components/display/analysis/AberrationsPanel.js";
+import ChromaticTab from "../../../../../src/components/display/analysis/ChromaticTab.js";
 import ComaTab from "../../../../../src/components/display/analysis/ComaTab.js";
+import { createTemplate, validateDraft } from "../../../../../src/lensBuilder/draft.js";
+import { analysisJobs } from "../../../../../src/optics/analysis.js";
+import { prepareRuntimeState } from "../../../../../src/optics/optics.js";
+import { createPerspectiveTraceContext } from "../../../../../src/optics/perspective.js";
 import type { CompiledLens, PreparedOpticalState } from "../../../../../src/optics/types.js";
 import type { RuntimeLens } from "../../../../../src/types/optics.js";
 import type { Theme } from "../../../../../src/types/theme.js";
@@ -120,6 +126,7 @@ function withCurveFields<T extends { fieldFractions: readonly number[]; fields: 
 describe("AberrationsPanel", () => {
   afterEach(() => {
     cleanup();
+    vi.restoreAllMocks();
   });
 
   beforeEach(() => {
@@ -545,6 +552,50 @@ describe("AberrationsPanel", () => {
     expect(screen.getByText(/Field curvature and astigmatism remain hidden for folded mirror systems/i)).toBeTruthy();
     expect(screen.queryByText("Field Curves")).toBeNull();
     expect(screen.queryByText("Astigmatism")).toBeNull();
+    expect(mockComputeFieldCurvatureBundle).not.toHaveBeenCalled();
+  });
+
+  it("renders both field sections after the clear folded path is enabled", () => {
+    vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) =>
+      movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
+        "folded-clear": ["chromatic", "coma", "distortion", "vignetting"],
+      }),
+    );
+    render(<AberrationsPanel {...baseProps} L={registerRuntimeFixture({ ...baseProps.L, isFoldedOptics: true })} />);
+    expect(screen.getByText("Field Curves")).toBeTruthy();
+    expect(screen.getByText("Astigmatism")).toBeTruthy();
+    expect(mockComputeFieldCurvatureBundle).toHaveBeenCalled();
+  });
+
+  it.each([false, true])("handles 1 mm of builder shift with a blocking surface present: %s", (blocked) => {
+    const draft = createTemplate();
+    draft.perspectiveControl = { shiftRangeMm: [-5, 5], tiltRangeDeg: [0, 0] };
+    if (blocked) {
+      draft.surfaces = draft.surfaces.map((surface) => (surface.label === "STO" ? { ...surface, sd: 5 } : surface));
+      draft.surfaces.unshift({ label: "MASK", R: "flat", d: 1, sd: 1, interaction: { type: "block" } });
+    }
+    expect(draft.opticalPath).toBeUndefined();
+    const validated = validateDraft(draft);
+    if (!validated.ok) throw new Error(validated.issues.join("\n"));
+    const L = validated.lens;
+    expect(L.isFoldedOptics).toBe(blocked);
+    const preparedState = prepareRuntimeState(L, 0, 0);
+    const perspectiveTraceContext = createPerspectiveTraceContext({
+      preparedState,
+      movement: { shiftMm: 1, tiltDeg: 0 },
+    });
+    expect(perspectiveTraceContext.pose.active).toBe(true);
+    const analysisContext = createAnalysisComputationContext(
+      createAnalysisRequest({ ...baseProps, preparedState, perspectiveTraceContext, dynamicEFL: L.EFL }),
+    );
+
+    render(<AberrationsPanel {...baseProps} L={L} preparedState={preparedState} analysisContext={analysisContext} />);
+
+    expect(screen.getByText("Intrinsic Lens-Axis Spherical Aberration (Classical)")).toBeTruthy();
+    expect(Boolean(screen.queryByText(/field result below is recomputed/i))).toBe(!blocked);
+    expect(Boolean(screen.queryByText("Fixed-Sensor Field Focus & Astigmatism"))).toBe(!blocked);
+    expect(Boolean(screen.queryByText(/Field curvature and astigmatism remain hidden/i))).toBe(blocked);
+    expect(mockComputeFieldCurvatureBundle).not.toHaveBeenCalled();
   });
 
   it("forwards aberration-control state into spherical and field-curvature calculations", () => {
@@ -1105,4 +1156,32 @@ describe("AberrationsPanel", () => {
     expect(screen.getByText(/The first chart shows parabasal tangential and sagittal field curves/i)).toBeTruthy();
     expect(screen.getByText(/These charts plot the tangential-sagittal best-focus difference/i)).toBeTruthy();
   });
+});
+
+it("renders the available chromatic diagnostics while field curvature is refused", () => {
+  const override = vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) =>
+    movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
+      "sequential-annular": ["field-curvature"],
+    }),
+  );
+  const fieldCurvature = vi.spyOn(analysisJobs, "computeFieldCurvatureBundle");
+  onTestFinished(() => {
+    cleanup();
+    override.mockRestore();
+    fieldCurvature.mockRestore();
+  });
+  const draft = createTemplate();
+  draft.surfaces = draft.surfaces.map((surface) => (surface.label === "STO" ? { ...surface, innerSd: 1 } : surface));
+  const validated = validateDraft(draft);
+  if (!validated.ok) throw new Error(validated.issues.join("\n"));
+
+  render(<ChromaticTab {...baseProps} L={validated.lens} />);
+
+  expect(screen.getByText("Chromatic Analysis")).toBeTruthy();
+  expect(screen.getByText("Axial Color (LoCA)")).toBeTruthy();
+  expect(screen.getByText("Lateral Color (TCA)")).toBeTruthy();
+  expect(screen.queryByText("Chromatic Field Focus (T/S)")).toBeNull();
+  expect(screen.queryByText(/^field-focus spread$/i)).toBeNull();
+  expect(screen.queryByText("Calculating…")).toBeNull();
+  expect(fieldCurvature).not.toHaveBeenCalled();
 });
