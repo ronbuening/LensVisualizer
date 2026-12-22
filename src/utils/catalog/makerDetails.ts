@@ -37,6 +37,7 @@
  *   2026-11-17  Added Bausch & Lomb maker entry.
  *   2026-11-18  Added Busch, Dallmeyer, Goerz, Ross, and Steinheil maker entries for the historical
  *               literature reconstructions and patent lenses.
+ *   2026-12-22  Added the Polaroid maker entry.
  *   2026-04-26  Detail and accuracy pass on Leica (designer attributions,
  *               Solms→Leitz-Park facility history), Fujifilm (X100, GFX,
  *               2006 holding-company rebrand), Canon (Kwanon-vs-Hansa Canon,
@@ -285,6 +286,19 @@ export const MAKER_DETAILS: Record<string, MakerDetails> = {
       "Kodak grew from George Eastman's dry-plate business in Rochester. Eastman and Henry Strong formed the Eastman Dry Plate Company in 1881, the Kodak camera appeared in 1888 with the promise that the user only had to press the button, and Eastman Kodak Company was incorporated in 1892. Kodak's business model joined cameras, film, processing, printing, and distribution into a complete consumer system, making snapshot photography affordable and familiar at a global scale.\n\nKodak's cameras covered nearly every consumer category: the Brownie box cameras, folding roll-film cameras, Retina and Retinette 35 mm cameras from Kodak AG in Germany, Instamatic cartridge cameras, professional aerial and motion-picture equipment, and later compact digital cameras. Kodak lenses appeared under names including Kodak Anastigmat, Ektar, Anaston, Anastar, and Ektanon; some were Kodak-designed and Kodak-made, while many camera lines used optics from partners such as Schneider Kreuznach, Rodenstock, and other specialist manufacturers.\n\nThe Ektar name became Kodak's prestige photographic-lens label, covering high-quality taking lenses for Ektra, Medalist, large-format, aerial, and process applications. Kodak's motion-picture film business also shaped cinema optics indirectly by setting capture and projection standards. The company filed for Chapter 11 bankruptcy protection in 2012, emerged smaller, and now operates mainly in printing, advanced materials, chemicals, motion-picture film, and licensed consumer products, but its camera and lens history remains foundational to twentieth-century photography.",
     notableDesigns:
       "Kodak Brownie, Kodak Retina, Kodak Ektra, Kodak Medalist, Ektar lenses, Kodak Anastigmat, Aero-Ektar, Cine Ektar, Instamatic",
+  },
+  // Company history: https://en.wikipedia.org/wiki/Polaroid_Corporation
+  // 1937 reincorporation: https://library.harvard.edu/collections/polaroid-corporation-collection
+  // SX-70 introduction: https://spectrum.ieee.org/polaroid-sx-70
+  // SX-70 optics: https://optica.org/history/biographies/bios/william_t_plummer
+  polaroid: {
+    founded: 1937,
+    headquarters: "Cambridge, Massachusetts, United States (original company)",
+    summary:
+      "American company founded on Edwin Land's polarizing sheet that created instant photography, and whose 1972 SX-70 folding SLR carried a purpose-designed four-element taking lens.",
+    history:
+      "Polaroid Corporation was formed in Cambridge, Massachusetts, in 1937, when the Land-Wheelwright Laboratories of Edwin H. Land and George W. Wheelwright III were reincorporated under the name of their polarizing material. Land demonstrated instant photography in February 1947, and the first Land Camera, the Model 95, went on sale in Boston in November 1948.\n\nThe SX-70, introduced in 1972, was a folding single-lens reflex that ejected a self-developing integral print automatically. Its optics were developed with the astronomer and lens designer James G. Baker, and William T. Plummer, who joined Polaroid in 1969, worked on them with Baker and Land. Baker's US 3,695,750, assigned to Polaroid and granted in 1972, describes the four-element lens with a movable front element that is the source of the SX-70 entry in this catalog.\n\nKodak entered instant photography in 1976. Polaroid sued for patent infringement, and the court ordered Kodak to stop its instant business and awarded Polaroid $909.5 million.\n\nThe original corporation filed for bankruptcy in October 2001, and most of its business, including the name, was sold. A successor company filed again in December 2008. The brand later passed to the owners of the Impossible Project's instant-film business, which used the name Polaroid Originals before becoming simply Polaroid in March 2020.",
+    notableDesigns: "Land Camera Model 95, SX-70 folding SLR and its 116mm f/8 lens",
   },
   "meyer-optik-goerlitz": {
     founded: 1896,

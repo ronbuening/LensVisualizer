@@ -1,189 +1,124 @@
-/**
- * Baker / Polaroid US 3,695,750, sole example / Figure 2, uniformly scaled F=1 to 116 mm.
- * SX-70 taking-lens production-family exemplar; not a measured retail serial prescription.
- * All source R, nd/vd and internal gaps are literal. Helium d only; actual diagnostic scope +/-5deg infinity.
- * Published front gap .0057F = .6612 mm retained. The .0597F near endpoint is provenance only, not implemented.
- * Iris split 2.000/1.132 mm and all clear radii are estimates. Saved f/8 control gives R6.979418458;
- * exact-ray entrance equivalent f/8.102080249 and image-sine f/8.212940979 differ from nominal f/8.
- * BFD .9981F printed vs literal 115.626072437 mm is unresolved (source.errata); no source fitting.
- * No factory format/coverage, finite-focus schedule, broadband calibration, finder or folded-camera path.
- * https://patents.google.com/patent/US3695750A/en
- * https://www.wtpoptics.com/BRdocB.html
- */
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
-const data = {
-  "schema": 2,
-  "key": "baker-us3695750-sx70-taking-family-infinity-reference",
-  "maker": "Polaroid",
-  "name": "POLAROID SX-70 116mm f/8 TAKING-LENS PATENT EXEMPLAR",
-  "subtitle": "Baker US3695750 — production-family reference, infinity only",
-  "visible": true,
-  "source": {
-    "patentNumber": "US 3,695,750",
-    "patentYear": 1972,
-    "example": {
-      "label": "Sole example",
-      "id": null
-    },
-    "authors": [
-      "James G. Baker"
-    ],
-    "assignees": [
-      "Polaroid Corporation"
-    ],
-    "sdSource": "heuristic",
-    "errata": [
-      {
-        "status": "unresolved",
-        "note": "The source prints BFD .9981F = 115.779600 mm at F = 116 mm; its literal d-line prescription gives 115.626072437 mm. The cause is not isolated. All printed radii, glasses and internal gaps are retained; the image plane uses the literal Gaussian infinity focus without fitting."
-      }
-    ]
+
+/**
+ * SX-70 taking lens from James G. Baker's US 3,695,750, sole example (Fig. 2 and column 5).
+ * Lengths are scaled by 116 mm from F = 1. The patent prints the radii, glass data, axial
+ * spacings and both limits of s1. The intermediate gaps are calculated for the fixed
+ * paraxial image plane, including the gap at the patent's 9.2F correction distance.
+ * Figure 1 guides the clear radii and placement of the f/8 stop, whose radius is calculated. The front clear radii
+ * allow the full axial beam at the closest printed setting.
+ * Plummer's account and Polaroid's guide identify the taking lens. The model follows its
+ * straight optical path through the four elements to the image plane.
+ */
+const LENS_DATA = {
+  schema: 2,
+  key: "polaroid-116mm-f8-sx-70",
+  maker: "Polaroid",
+  name: "POLAROID 116mm f/8 (Polaroid SX-70)",
+  subtitle: "US 3,695,750, sole example — Polaroid / Baker",
+  visible: true,
+  catalog: {
+    specs: ["4 ELEMENTS / 4 GROUPS", "ALL SPHERICAL", "FRONT ELEMENT FOCUS"],
+    elementCount: 4,
+    groupCount: 4,
+    lensMounts: ["fixed-lens-camera"],
+    focalLengthMm: { marketing: 116, design: 115.94 },
+    fNumber: { marketing: 8, design: 8 },
+    closeFocusM: { marketing: 0.264 },
+    imageCircleMm: 116,
   },
-  "catalog": {
-    "focalLengthMm": {
-      "design": 116,
-      "marketing": 116
-    },
-    "fNumber": {
-      "design": 8,
-      "marketing": 8
-    },
-    "elementCount": 4,
-    "groupCount": 4,
-    "specs": [
-      "SX-70 taking-lens production-family patent exemplar, not a measured retail prescription or viewfinder/folded-camera model.",
-      "Literal infinity front gap 0.6612 mm retained. Helium d only; diagnostic infinity field limited to ±5°. Near gap endpoint is provenance only, with no native finite-focus or continuous focus claim.",
-      "Nominal 116 mm f/8 differs from literal EFL 115.940501 mm. Literal BFD 115.626072 mm is used; printed BFD 115.779600 mm remains a documented discrepancy, without fitting.",
-      "Stop split 2.000/1.132 mm and clear rims are estimates. The saved f/8 control gives iris radius 6.979418 mm; its ray-traced entrance-diameter and image-sine equivalents are f/8.10208 and f/8.21294. No measured factory bore, full-format or broadband performance claim."
-    ]
+  source: {
+    patentNumber: "US 3,695,750",
+    example: { label: "Sole example", id: null },
+    patentYear: 1972,
+    authors: ["James G. Baker"],
+    assignees: ["Polaroid Corporation"],
   },
-  "elements": [
+  elements: [
     {
-      "id": 1,
-      "name": "L1",
-      "label": "L1",
-      "type": "Source Spherical Element",
-      "nd": 1.678,
-      "vd": 55.2,
-      "indexReference": "d",
-      "glass": "Literal helium-d/Abbe pair; no exact catalog glass identity or calibrated spectral curve."
+      id: 1,
+      name: "I",
+      label: "Element I",
+      type: "Plano-Convex Positive",
+      nd: 1.678,
+      vd: 55.2,
+      indexReference: "d",
+      focalLengthMm: 37.33,
+      glass: "Unmatched (nd 1.678 / νd 55.2)",
+      role: "Positive front element that moves toward the object to focus closer.",
     },
     {
-      "id": 2,
-      "name": "L2",
-      "label": "L2",
-      "type": "Source Spherical Element",
-      "nd": 1.511,
-      "vd": 60.4,
-      "indexReference": "d",
-      "glass": "Literal helium-d/Abbe pair; no exact catalog glass identity or calibrated spectral curve."
+      id: 2,
+      name: "II",
+      label: "Element II",
+      type: "Biconcave Negative",
+      nd: 1.511,
+      vd: 60.4,
+      indexReference: "d",
+      focalLengthMm: -47.22,
+      glass: "K7 (Sumita)",
+      role: "First fixed diverging element behind the variable front gap.",
     },
     {
-      "id": 3,
-      "name": "L3",
-      "label": "L3",
-      "type": "Source Spherical Element",
-      "nd": 1.626,
-      "vd": 35.7,
-      "indexReference": "d",
-      "glass": "Literal helium-d/Abbe pair; no exact catalog glass identity or calibrated spectral curve."
+      id: 3,
+      name: "III",
+      label: "Element III",
+      type: "Biconcave Negative",
+      nd: 1.626,
+      vd: 35.7,
+      indexReference: "d",
+      focalLengthMm: -38.15,
+      glass: "F1 (Sumita)",
+      role: "Stronger, more dispersive of the two diverging elements, just ahead of the stop.",
     },
     {
-      "id": 4,
-      "name": "L4",
-      "label": "L4",
-      "type": "Source Spherical Element",
-      "nd": 1.651,
-      "vd": 55.9,
-      "indexReference": "d",
-      "glass": "Literal helium-d/Abbe pair; no exact catalog glass identity or calibrated spectral curve."
-    }
+      id: 4,
+      name: "IV",
+      label: "Element IV",
+      type: "Biconvex Positive",
+      nd: 1.651,
+      vd: 55.9,
+      indexReference: "d",
+      focalLengthMm: 38.54,
+      glass: "N-LAK22 (Schott)",
+      role: "Fixed rear converging element, with its stronger surface facing the image.",
+    },
   ],
-  "surfaces": [
-    {
-      "label": "1",
-      "R": 25.3112,
-      "sd": 9,
-      "d": 2.1808,
-      "medium": 1
-    },
-    {
-      "label": "2",
-      "R": "flat",
-      "sd": 8.4,
-      "d": 0.6612
-    },
-    {
-      "label": "3",
-      "R": -66.9552,
-      "sd": 8.4,
-      "d": 0.9164,
-      "medium": 2
-    },
-    {
-      "label": "4",
-      "R": 37.8972,
-      "sd": 7,
-      "d": 1.218
-    },
-    {
-      "label": "5",
-      "R": -61.5032,
-      "sd": 7,
-      "d": 0.9164,
-      "medium": 3
-    },
-    {
-      "label": "6",
-      "R": 39.266,
-      "sd": 8.4,
-      "d": 2
-    },
-    {
-      "label": "STO",
-      "R": "flat",
-      "d": 1.132
-    },
-    {
-      "label": "7",
-      "R": 130.1172,
-      "sd": 8.7,
-      "d": 1.9372,
-      "medium": 4
-    },
-    {
-      "label": "8",
-      "R": -30.9024,
-      "sd": 8.7,
-      "d": 115.62607243740936
-    }
+  surfaces: [
+    { label: "1", R: 25.3112, d: 2.1808, sd: 8.44, medium: 1 },
+    { label: "2", R: "flat", sd: 8.35 },
+    { label: "3", R: -66.9552, d: 0.9164, sd: 7.35, medium: 2 },
+    { label: "4", R: 37.8972, d: 1.218, sd: 7.13 },
+    { label: "5", R: -61.5032, d: 0.9164, sd: 7.13, medium: 3 },
+    { label: "6", R: 39.266, d: 2, sd: 7 },
+    { label: "STO", R: "flat", d: 1.132 },
+    { label: "7", R: 130.1172, d: 1.9372, sd: 7.85, medium: 4 },
+    { label: "8", R: -30.9024, d: 115.62607244, sd: 7.85 },
   ],
-  "aperture": {
-    "nominalFNumber": 8,
-    "fStops": [
-      8,
-      11,
-      16,
-      22,
-      32
+  focus: {
+    closeFocusM: 0.39267619,
+    keyframes: [
+      0, 0.07211271, 0.14083935, 0.2063777, 0.26888868, 0.32856046, 0.38590406, 0.44067454, 0.49300012, 0.54299705,
+      0.59082308, 0.63657579, 0.68033441, 0.72223041, 0.76235727, 0.8007785, 0.83759114, 0.87286279, 0.90667883,
+      0.9390984, 0.97018767, 1,
     ],
-    "maxFNumber": 32
+    published: [21],
+    description:
+      "PUBLISHED front-element focus. Element I moves 6.264 mm toward the object while the rear three elements stay fixed. The patent gives both endpoint gaps and the intermediate gaps are calculated. The printed near gap focuses at 0.393 m from the image plane. Polaroid specifies a minimum of 0.264 m for the camera.",
   },
-  "projection": {
-    "kind": "rectilinear",
-    "fullFieldDeg": 10,
-    "maxTraceFieldDeg": 5
+  gaps: {
+    "2": {
+      label: "s1",
+      values: [
+        [
+          0.6612, 0.9251, 1.1924, 1.4631, 1.7371, 2.0145, 2.297, 2.5829, 2.8721, 3.1645, 3.4603, 3.7594, 4.0616, 4.3671,
+          4.6759, 4.9878, 5.3029, 5.6211, 5.9425, 6.267, 6.5946, 6.9252,
+        ],
+      ],
+    },
   },
-  "rays": {
-    "offAxisFieldFrac": 1
-  },
-  "focus": {
-    "closeFocusM": 1000000000000000,
-    "description": "Infinity-only patent reference. Finite focusing is not modeled."
-  },
-  "groups": [],
-  "layout": {
-    "yScFill": 0.5
-  }
+  aperture: { nominalFNumber: 8, fStops: [8, 11, 16, 22], maxFNumber: 22 },
+  layout: { yScFill: 0.5 },
 } satisfies LensDataV2Input;
-export default data;
+
+export default LENS_DATA;
