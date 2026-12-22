@@ -11,7 +11,7 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1381** lenses scanned
+- **1382** lenses scanned
 - **1355** visible lenses scanned
 - **870** lenses fully covered by trusted chromatic data
 - **863** visible lenses fully covered by trusted chromatic data

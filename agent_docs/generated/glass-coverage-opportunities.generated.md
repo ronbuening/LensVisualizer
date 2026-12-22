@@ -9,7 +9,7 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1381** lenses scanned (**1355** visible)
+- **1382** lenses scanned (**1355** visible)
 - **13185 / 14562** non-air surfaces use strict catalog Sellmeier data (90.5%)
 - **13205 / 14562** non-air surfaces use trusted chromatic data (Sellmeier or measured line indices, 90.7%)
 - **1** mismatch surfaces in Sweep 1 across **1** lens files

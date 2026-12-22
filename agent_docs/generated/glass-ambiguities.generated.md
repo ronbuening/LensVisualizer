@@ -12,7 +12,7 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1381** lenses scanned
+- **1382** lenses scanned
 - **14556** glass elements examined
 - **2711** elements have multiple coordinate-compatible candidates
 - **496** lens files are affected

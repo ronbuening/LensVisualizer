@@ -5,12 +5,12 @@ value in air at the reference line. Mirrors and flat plates are classified befor
 
 ## Summary
 
-- **1381** lenses scanned
-- **14572** total elements examined
-- **14414** refractive lens elements with authored focal length compared
-- **25** mirrors and Mangin mirrors (not compared)
+- **1382** lenses scanned
+- **14574** total elements examined
+- **14415** refractive lens elements with authored focal length compared
+- **27** mirrors and Mangin mirrors (not compared)
 - **51** plane-parallel plates and prisms (not compared)
-- **82** remaining elements with no authored focal length (not compared)
+- **81** remaining elements with no authored focal length (not compared)
 - **132** elements with no authored focal length across all classes (included above)
 - **114** refractive elements differ by more than 1% (0.8% of compared)
 - **48** refractive elements differ by more than 5% (0.3% of compared)
@@ -11951,6 +11951,7 @@ Sorted by absolute percentage difference, largest first.
 | [CARL ZEISS PLANAR 80mm f/2.8 (6×6)](../../src/lens-data/carl-zeiss-oberkochen/ZeissPlanar2880.data.ts) | L2 | Positive Meniscus | 48.91 | 48.91 | 0.00 | 0.00% | — |
 | [PENTAX SMC M* 300mm f/4](../../src/lens-data/pentax/PentaxMStar300mmf4.data.ts) | L2 | Positive Meniscus | 196.60 | 196.60 | 0.00 | 0.00% | — |
 | [NIKON PC-NIKKOR 35mm f/2.8](../../src/lens-data/nikon/NikonPCNikkor35mmf28.data.ts) | L1 | Negative Meniscus | -65.59 | -65.59 | 0.00 | 0.00% | — |
+| [REFERENCE Maksutov Cassegrain Meniscus](../../src/lens-data/reference/ReferenceMaksutovCassegrainMeniscus.data.ts) | MEN | Negative Meniscus | -1576.74 | -1576.74 | 0.00 | 0.00% | — |
 | [OLYMPUS D.ZUIKO 35mm f/3.5 (Olympus XA2)](../../src/lens-data/olympus/OlympusXA2DZuiko35mmf35.data.ts) | L4 | Negative Meniscus | -33.55 | -33.55 | 0.00 | 0.00% | — |
 | [SCHNEIDER-KREUZNACH RETINA-CURTAGON 28mm f/4](../../src/lens-data/schneider-kreuznach/SchneiderCurtagon428.data.ts) | L7 | Biconvex Positive | 16.87 | 16.87 | 0.00 | 0.00% | — |
 | [TAMRON AF 18-270mm f/3.5-6.3 Di II VC LD ASPHERICAL [IF] MACRO (B003)](../../src/lens-data/tamron/TamronB00318270mmf3563DiIIVC.data.ts) | L1 | Negative Meniscus | -272.54 | -272.54 | 0.00 | 0.00% | — |
@@ -14488,12 +14489,14 @@ the thick-lens formula does not model. No refractive focal length is computed fo
 | [REFERENCE Annular Obscured Mirror](../../src/lens-data/reference/ReferenceAnnularObscuredMirror.data.ts) | M1 | Annular Concave First-Surface Mirror | 100 |
 | [REFERENCE Cassegrain Back Focus](../../src/lens-data/reference/ReferenceCassegrainBackFocus.data.ts) | M2 | Flat First-Surface Mirror | absent |
 | [REFERENCE Cassegrain Back Focus](../../src/lens-data/reference/ReferenceCassegrainBackFocus.data.ts) | M1 | Annular Concave First-Surface Mirror | 100 |
+| [REFERENCE Cassegrain Moving Focus](../../src/lens-data/reference/ReferenceCassegrainMovingFocus.data.ts) | M2 | Convex First-Surface Mirror | absent |
+| [REFERENCE Cassegrain Moving Focus](../../src/lens-data/reference/ReferenceCassegrainMovingFocus.data.ts) | M1 | Annular Concave First-Surface Mirror | 100 |
 | [REFERENCE Concentric Mirror Curved Focus](../../src/lens-data/reference/ReferenceConcentricMirrorCurvedFocus.data.ts) | M1 | Concave First-Surface Mirror | 100 |
 | [REFERENCE Folded Diffractive Plate](../../src/lens-data/reference/ReferenceFoldedDiffractivePlate.data.ts) | FOLD | Flat Fold Mirror | absent |
 | [REFERENCE Gregorian Secondary](../../src/lens-data/reference/ReferenceGregorianSecondary.data.ts) | M1 | Annular Concave First-Surface Mirror | 50 |
 | [REFERENCE Gregorian Secondary](../../src/lens-data/reference/ReferenceGregorianSecondary.data.ts) | M2 | Concave First-Surface Mirror | absent |
 | [REFERENCE Maksutov Cassegrain Meniscus](../../src/lens-data/reference/ReferenceMaksutovCassegrainMeniscus.data.ts) | M2 | Flat First-Surface Mirror | absent |
-| [REFERENCE Maksutov Cassegrain Meniscus](../../src/lens-data/reference/ReferenceMaksutovCassegrainMeniscus.data.ts) | M1 | Annular Concave First-Surface Mirror | 100 |
+| [REFERENCE Maksutov Cassegrain Meniscus](../../src/lens-data/reference/ReferenceMaksutovCassegrainMeniscus.data.ts) | M1 | Annular Concave First-Surface Mirror | 98.737850639764 |
 | [REFERENCE Mangin Second-Surface Mirror](../../src/lens-data/reference/ReferenceManginSecondSurfaceMirror.data.ts) | MG | Plano-Concave Second-Surface Mirror | 73.33 |
 | [REFERENCE Newtonian Side Focus](../../src/lens-data/reference/ReferenceNewtonianSideFocus.data.ts) | M1 | Concave First-Surface Mirror | 100 |
 | [REFERENCE Newtonian Side Focus](../../src/lens-data/reference/ReferenceNewtonianSideFocus.data.ts) | M2 | Flat Fold Mirror | absent |
@@ -14646,7 +14649,6 @@ Remaining refractive elements that declare no authored `focalLengthMm` or `fl`; 
 | [PENTAX 87.8mm f/2.9 MACRO PATENT DESIGN](../../src/lens-data/pentax/Pentax878mmf29MacroPatent.data.ts) | L11 | Negative Meniscus | -79.69 |  |
 | [PENTAX 87.8mm f/2.9 MACRO PATENT DESIGN](../../src/lens-data/pentax/Pentax878mmf29MacroPatent.data.ts) | L12 | Negative Meniscus | -131.34 |  |
 | [PENTAX 87.8mm f/2.9 MACRO PATENT DESIGN](../../src/lens-data/pentax/Pentax878mmf29MacroPatent.data.ts) | L13 | Positive Meniscus | 97.98 |  |
-| [REFERENCE Maksutov Cassegrain Meniscus](../../src/lens-data/reference/ReferenceMaksutovCassegrainMeniscus.data.ts) | MEN | Meniscus Corrector | 290.91 | Weak refractive corrector placed ahead of the folded mirror train. |
 | [SONY E 30mm f/3.5 Macro](../../src/lens-data/sony/SonySEL30mmf35.data.ts) | L111r | Hybrid Aspheric Resin Layer | -162.39 | Thin resin cap carrying the surface 3A composite asphere. |
 | [SONY E 30mm f/3.5 Macro](../../src/lens-data/sony/SonySEL30mmf35.data.ts) | L121r | Hybrid Aspheric Resin Layer | -168.63 | Thin resin cap carrying the surface 14A focus-group asphere. |
 | [TAMRON SP AF 17-50mm f/2.8 XR Di II LD Aspherical [IF] (A16)](../../src/lens-data/tamron/TamronSPA161750mmf28.data.ts) | L2411r | Hybrid Layer (1× Asph; modeled resin) | 694484.10 | Published 0.2 mm aspherical thin layer (resin is a modeling hypothesis) bonded to the front of Element 12 (hybrid asphere) |
