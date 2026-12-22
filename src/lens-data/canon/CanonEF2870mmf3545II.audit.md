@@ -164,3 +164,12 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | Element 8 | 1.7552 / 27.5 | SF4 | +0.000001 | +0.080 |
 | Element 9 | 1.834 / 37.2 | J-LASF010 | +0.000000 | -0.016 |
 | Element 10 | 1.60311 / 60.7 | J-SK14 | +0.000000 | -0.006 |
+
+## 2026-12-22 — R18, defer
+
+JP H01-189622 A, Numerical Example 1. R18 is identified as a flare cutter inside combined D17. The midpoint is
+a placement sensitivity check only. Recover both the split along the moving gap and the opening.
+
+Wide-open exact traces at 50% of gap after S17 give peak sampled axial / all-field radii of 5.81 / 10.74 mm.
+Illustrative circular limits of 7.94 / 8.32 mm reject at most 37.8% / 32.1% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

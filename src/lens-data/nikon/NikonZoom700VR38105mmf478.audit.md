@@ -114,3 +114,12 @@ Field and aperture. Engine half-field at wide 25.38° and F/4.08-8.05 are unchan
 Live page. After the edits the page shows L4 square with a short chamfer on L5, L8 square with a gentle rise along L7, and the four brackets clear of each other and of C1 and C2 at wide and tele. The gap values read correctly at all 11 stations.
 
 Limitations. The L5 chamfer and the L7 rise stand in for steps of 0.72 and 0.41 mm that the renderer cannot draw on a cemented face. Both open items from the deployment section remain open.
+
+## 2026-12-22 — SF, defer
+
+US 5,530,593, Embodiment 1. SF is described as a fixed flare stopper. Its location and diameter are missing.
+The rear gap probe is illustrative and the centered stabilization group is unchanged.
+
+Wide-open exact traces at 50% of gap after S17 give peak sampled axial / all-field radii of 4.97 / 7.78 mm.
+Illustrative circular limits of 6.63 / 6.95 mm reject at most 28.1% / 19.8% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

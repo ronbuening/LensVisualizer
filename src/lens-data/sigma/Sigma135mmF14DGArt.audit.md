@@ -162,3 +162,12 @@ The second review above measured L16 at 17.87 mm on FIG. 1, sharing one rim line
 | 30A, 31A (L17) | 17.0 | 17.8 |
 
 `gapSagFrac` 0.97 is the smallest two-decimal limit that admits them. The validator, image-circle and field-coverage audits report no error, and no axial or chief ray is clipped at any of the three focus states. The engine's half-field estimate moved from 10.448° to 10.838° (the patent's half-field is 9.08°); focal length, f-number and the stop are unchanged. The aspheric departure rows for 30A and 31A in the analysis are restated at 17.8 mm. This closes the L16 item left open in the integration section above.
+
+## 2026-12-22 — S32, retain
+
+US 2026/0086332 A1, Numerical Example 1. S32 lies at the image. A field mask there would crop image heights.
+The annular geometry elsewhere is a separate constraint and supplies no S32 radius.
+
+The baseline passes 224–310 of 448 wide-open pupil cells at the sampled format corner. Splitting a retained
+air path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with
+evidence of an opaque edge.

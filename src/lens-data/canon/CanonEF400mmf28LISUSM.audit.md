@@ -145,3 +145,12 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | L3c positive 2 | 1.6779 / 55.3 | S-LAL12 | -0.000000 | +0.041 |
 | L3c negative | 1.882997 / 40.8 | S-LAH58 | -0.000000 | -0.035 |
 | Drop-in filter FL | 1.51633 / 64.1 | S-BSL7 | -0.000000 | +0.042 |
+
+## 2026-12-22 — R32, defer
+
+US 6,115,188 A, Numerical Example 25. R32 is a rear FC after the integral filter. The 15.28 mm interval fixes
+a candidate location. A radial dimension is still needed. Keep the filter and D31 + D32.
+
+Wide-open exact traces at 15.28 mm after S31 give peak sampled axial / all-field radii of 6.64 / 20.07 mm.
+Illustrative circular limits of 14.50 / 15.21 mm reject at most 83.5% / 75.2% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

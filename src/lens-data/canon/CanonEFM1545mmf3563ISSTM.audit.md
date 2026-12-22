@@ -26,3 +26,16 @@ Wide→mid→tele L1 reverses (+5.28 then −2.17 mm relative to wide, camera fi
 The two 1.52996/55.8 coordinates remain unidentified. A candidate ZEONEX E48R polymer curve was rejected: the published Polyanskiy fit to Sultanova et al. (2009) yields nd≈1.530516, νd≈51.79195, outside the compatibility guard. No resin identity is inferred from the patent coordinate. See the batch record for sources.
 
 Surface/image-circle audits and the source-station, dispersion, and render-clearance regressions validate this follow-up; final repository gates are recorded in the batch record.
+
+## 2026-12-22 — S21, defer
+
+JP 2016-118658 A, Numerical Example 8. S21 is a fixed flare stop 0.20 mm behind S20. The close spacing gives a
+useful control against the existing rear rim. Require an opening with enough precision to distinguish it from
+that rim.
+
+Wide-open exact traces at 0.2 mm after S20 give peak sampled axial / all-field radii of 1.44 / 13.06 mm.
+Illustrative circular limits of 13.46 / 14.11 mm reject at most 0.0% / 0.0% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+The field solve fell back to a modeled angle for one point. The achieved height was 13.998 mm.
+The loss comparison excludes that field.

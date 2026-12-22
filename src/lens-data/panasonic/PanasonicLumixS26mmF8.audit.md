@@ -131,3 +131,12 @@ Engine values before and after this review, identical: EFL 24.71644 mm, f/7.9627
 Live page after the edits. The diagram prints L1–L5 under the elements and "A + L1–L5 · UNIT FOCUS → OBJ" under the section; the inspector of each element shows the same L-number, its type, index pair, focal length, glass and the new role sentence, and L1 alone carries the "APD (inferred)" badge with its note. The movement chart's row carries the new bracket text. The silhouette is as the first pass left it.
 
 Open limitations. L2 and L4 draw a taper where Fig. 4A draws a step and an annulus; the renderer has no flat land, and no `sd` value removes it. Every element is 0.3–0.5 mm shorter than its drawn block because the drawn mechanical margin is not added to the printed ray heights.
+
+## 2026-12-22 — S14, retain
+
+US 2025/0334777 A1, Numerical Example 4. S14 is a plate-to-image datum. Preserve the short back-focus segment
+and the existing plate exactly.
+
+The baseline passes 448 of 448 wide-open pupil cells at the sampled field edge (19.760 mm at infinity and 21.63 mm at the near setting). Splitting a retained air
+path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with evidence of
+an opaque edge.

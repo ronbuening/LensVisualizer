@@ -23,3 +23,13 @@ Patent: DE 27 29 831 B1, sole numerical example in Claim 1
 `focus.closeFocusM` 1 → 1.125 m. The close-focus distance now records where the authored close row focuses — its paraxial in-focus object-to-image distance — so the close-focus label and `closeFocusM` agree within 2 %. The old value was up to 12.5 % from that row. No gap, keyframe, published flag or other optical value changed.
 
 - Why the old value differed: bellows focus; the focus description calls the 1.0 m extension representative.
+
+## 2026-12-22 — After l3, defer
+
+DE 27 29 831 B1, Sole example. The stray-light baffle behind l3 has an axial location in prescription units.
+The near-axial and outer envelopes are close there. A measured edge is needed to distinguish suppression of
+stray rays from clipping of imaging rays.
+
+Wide-open exact traces at 4.68 mm after STO give peak sampled axial / all-field radii of 6.44 / 6.67 mm.
+Illustrative circular limits of 6.63 / 6.96 mm reject at most 1.3% / 0.0% of otherwise passing off-axis cells
+on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

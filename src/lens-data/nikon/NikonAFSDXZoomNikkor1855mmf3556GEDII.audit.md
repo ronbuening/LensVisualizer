@@ -86,3 +86,14 @@ Left open:
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-22 — S15, defer
+
+US 2006/0007559 A1, Example 4. Flare stopper F moves in the combined D14 + D15 space. The midpoint follows
+both ends and is only a sensitivity probe. Require its actual group attachment and opening.
+
+Wide-open exact traces at 50% of gap after S14 give peak sampled axial / all-field radii of 3.50 / 11.83 mm.
+Illustrative circular limits of 9.93 / 10.41 mm reject at most 85.1% / 59.4% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+The wide close-focus corner chief was clipped. That point is excluded from the loss comparison.

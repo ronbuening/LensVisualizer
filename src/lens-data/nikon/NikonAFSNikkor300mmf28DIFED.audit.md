@@ -57,3 +57,16 @@ Patent: US5745306-2, Example 1.
 Reference definition (PDF p. 21, printed col. 10): “D0 is a distance from the object to the first lens surface (object distance).”
 
 The text also prints R=2500, defining R as object-to-image distance (PDF p. 22, col. 11). The trial uses the tabulated D0 without any conversion.
+
+## 2026-12-22 — S23 and S26, defer
+
+US 5,745,306 A, Example 1. S23 and S26 are field stops on opposite sides of the filter. Their 14.5 and 10 mm
+legs locate different candidate boundaries. Retain the filter and require both clear dimensions.
+
+Wide-open exact traces on a 24 × 24 pupil grid. Loss is the largest extra rejection among passing
+off-axis cells at either illustrative radius. The existing transcription supplies no measured openings.
+
+| Test location | Peak axial / all rays, mm | Trial radii, mm | Extra loss, % |
+| --- | ---: | ---: | ---: |
+| 14.5 mm after S22 | 15.73 / 19.05 | 16.20 / 16.99 | 27.9 / 20.9 |
+| 10 mm after S25 | 12.62 / 19.38 | 12.99 / 13.63 | 67.4 / 61.6 |

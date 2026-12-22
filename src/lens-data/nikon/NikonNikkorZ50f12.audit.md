@@ -168,3 +168,14 @@ Reference basis: patent-defined. Paragraph 0112 (PDF pp. 26–27): 「ｄ０は�
 The source gap columns match the authored keyframes. The declarations preserve all optical surfaces, gaps, rear plates and the authored image plane.
 
 Patent d19=11.437, d23=3.584, d27=8.043, d34=10.810, d36=0.701 mm. The existing model carries the d36 decrease of 0.001 mm in gap 33 (10.809), with rearPlates.gapAfterMm=0.702; this leaves the physical last-surface-to-image distance equal to the printed stack. No gap is changed.
+
+## 2026-12-22 — S9, defer
+
+WO 2021/241230 A1, Example 1. S9 has signed intervals −3.000 and +3.100 mm. Keep the net 0.100 mm. The 90%
+lower 30 lp/mm goes .560 → .599 or .568 for 28.45 or 29.85 mm. The archived 28.45 mm trial improves the lower
+chart error while worsening the upper. A virtual row and opposite chart trends cannot identify a diaphragm.
+Require a source opening.
+
+The 28.45 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.359 to 0.339 and relative
+illumination from 0.271 to 0.256. These are wide-open sensitivities. The positions come from the existing
+transcription or section readings. No fresh scan measurement was available.

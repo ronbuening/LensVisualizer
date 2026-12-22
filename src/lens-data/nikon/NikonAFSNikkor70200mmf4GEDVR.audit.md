@@ -27,3 +27,12 @@ Compared wide/middle/tele local-site sections with Fig. 1; retained SDs. G2 move
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-22 — S25, defer
+
+US 2017/0315337 A1, Example 1. S25 is a flare stop 0.5 mm before S26. A common 11.3 mm trial leaves 90% lower
+30 lp/mm at .540/.372 at the two ends. A measured opening is needed even for this low-sensitivity plane.
+
+The wide-end 11.3 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.402 to 0.402 and
+relative illumination from 0.376 to 0.376. These are wide-open sensitivities. The positions come from the
+existing transcription or section readings. No fresh scan measurement was available.

@@ -95,3 +95,14 @@ Patent: CN 216772097 U.
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-22 — S5 and S13 plus S22 and S23, defer
+
+CN 216772097 U, Example 1. Separate the S5 and S13 air planes. Testing S5 at 9.45 mm raises half-field/90%
+lower 30 lp/mm from .657/.450 to .728/.484. S13 at 13.95 mm leaves both unchanged. For the rear pair, test the
+4.2 mm offset and bracket the unresolved split behind 16A. The rear screen is conditional on unchanged
+downstream spacing. Require a distinct mechanical edge and a radius at each plane.
+
+The 9.45 mm trial at infinity changes the 20.712 mm pupil fraction at the modeled 33.907° limit from 0.112 to 0.108 and relative
+illumination from 0.104 to 0.100. These are wide-open sensitivities. The positions come from the existing
+transcription or section readings. No fresh scan measurement was available.

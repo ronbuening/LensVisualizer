@@ -40,3 +40,16 @@ Patent: JP 2011-248340 A.
 
 - Zoom 0: the patent prints “近距離物体合焦時の撮影距離は０．５ｍ” without an explicit reference definition. The conjugate audit identifies the image-plane reference (`audit-resolved`).
 - The authored gaps and image plane are retained.
+
+## 2026-12-22 — S7 and S9, defer
+
+JP 2011-248340 A, Example 1. FS1 and FS2 flank the working iris. The two half-gap tests bound different beams.
+Resolve each split and diameter with the iris left at its authored location.
+
+Wide-open exact traces on a 24 × 24 pupil grid. Loss is the largest extra rejection among passing
+off-axis cells at either illustrative radius. The existing transcription supplies no measured openings.
+
+| Test location | Peak axial / all rays, mm | Trial radii, mm | Extra loss, % |
+| --- | ---: | ---: | ---: |
+| 50% of gap after S6 | 2.25 / 2.56 | 2.32 / 2.43 | 5.8 / 2.2 |
+| 50% of gap after STO | 2.21 / 2.53 | 2.28 / 2.39 | 6.2 / 2.7 |

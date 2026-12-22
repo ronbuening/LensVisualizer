@@ -73,3 +73,14 @@ The declarations retain the authored prescription and image plane. The axial con
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-22 — S21, defer
+
+WO 2023/181666 A1, Example 4. S21 is associated with Gr4, 1.1 mm beyond the S22 vertex. A 9.3 mm wide trial
+raises half-field lower 30 lp/mm .726 → .822 and the 90% value .722 → .739. It removes 192/448 tele axial
+samples. A 12.95 mm trial leaves tele .845/.749 unchanged. Require the actual Gr4 opening versus zoom and
+focus.
+
+The wide-end 9.3 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.405 to 0.375 and
+relative illumination from 0.252 to 0.234. These are wide-open sensitivities. The positions come from the
+existing transcription or section readings. No fresh scan measurement was available.

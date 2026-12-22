@@ -102,3 +102,17 @@ At infinity the finished model gives 20.612, 24.010 and 34.095 mm EFL at f/3.50,
 - The wide-corner illumination depends on the 8.0 mm rims at surfaces 20 and 21, which are limited by the facing curves rather than drawn. How the production lens separates these two elements, and its clear apertures there, are unknown.
 - Canon places a flare-cutting diaphragm in the first group, and the patent's list of reference signs names a flare stop P, but none of Figures 1–3 draws it and its size is unknown.
 - Canon describes inner focusing without naming the moving group or its direction. The patent's examples focus with G2 and allow G1, or G1 and G2 together, instead; the patent gives no direction of travel. The production focus travel and the exact zoom motion between the printed settings are undocumented.
+
+## 2026-12-22 — P in first group, defer
+
+JP H06-230281 A, Numerical Example 1. P is described as format-shaped in the first group and absent from
+Figure 1. Circular probes in the two front spaces test radial reach only. Require its actual position, shape,
+dimensions and orientation.
+
+Wide-open exact traces on a 24 × 24 pupil grid. Loss is the largest extra rejection among passing
+off-axis cells at either illustrative radius. The existing transcription supplies no measured openings.
+
+| Test location | Peak axial / all rays, mm | Trial radii, mm | Extra loss, % |
+| --- | ---: | ---: | ---: |
+| 50% of gap after S2 | 3.64 / 4.49 | 3.75 / 3.93 | 10.6 / 8.8 |
+| 50% of gap after S4 | 3.76 / 14.12 | 14.20 / 14.89 | 0.0 / 0.0 |

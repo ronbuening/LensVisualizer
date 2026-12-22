@@ -61,3 +61,15 @@ Patent: US 6,621,643 B2, Example 1. Page locators below are one-based PDF pages.
 Reference basis: audit-resolved. The patent prints the distance without an explicit datum definition. The first-surface reference is identified by the conjugate audit, which discriminates the image-plane alternative. The declaration records `referenceBasis: audit-resolved` in its source string because the conjugate schema has no separate reference-basis field.
 
 All declared states are consistent within the audit’s 25-depth threshold. Existing published-state flags already include these keyframes; the spacings and authored image plane are retained.
+
+## 2026-12-22 — S24, defer
+
+US 6,621,643 B2, Example 1. S24 is fixed stop SF at the S23A vertex. A flat at the vertex and the adjacent
+asphere have different crossings. Establish a smaller effective opening and its physical support before adding
+a second limit.
+
+Wide-open exact traces at 0 mm after S23A give peak sampled axial / all-field radii of 8.40 / 9.30 mm.
+Illustrative circular limits of 8.66 / 9.08 mm reject at most 24.6% / 7.7% of otherwise passing off-axis cells
+on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+The wide close-focus corner chief was clipped. That point is excluded from the loss comparison.

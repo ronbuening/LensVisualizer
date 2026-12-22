@@ -74,3 +74,13 @@ Patent: US 4,210,388, Example 1
 ## 2026-11-10 — Metadata fill
 
 - `catalog.fNumber.design` = 2: `patents/US4210388.pdf` PDF p8, col. 3, line ~31, sole example header "f = 100 / Aperture ratio: 1:2 / Field angle: 92°" (claim restates "Aperture ratio; 1:2" at PDF p9). Stop `nominalFNumber` 2.0 is not faster.
+
+## 2026-12-22 — E in d8, defer
+
+US 4,210,388, Sole example. The coma-control ring E lies in d8. A disk sensitivity check can locate rays but
+cannot represent an annulus with a transmitting outer zone. Require the inner and outer boundaries, axial
+position and opaque side.
+
+Wide-open exact traces at 50% of gap after S8 give peak sampled axial / all-field radii of 5.58 / 7.61 mm.
+Illustrative circular limits of 5.75 / 6.03 mm reject at most 32.6% / 28.1% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

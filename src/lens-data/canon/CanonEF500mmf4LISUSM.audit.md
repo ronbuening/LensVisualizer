@@ -161,3 +161,12 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | L3c positive doublet member | 1.517417 / 52.4 | S-NSL36 | -0.000000 | +0.031 |
 | L3c negative meniscus | 1.72 / 43.7 | S-LAM52 | -0.000000 | -0.010 |
 | Drop-in filter FL | 1.51633 / 64.1 | S-BSL7 | -0.000000 | +0.042 |
+
+## 2026-12-22 — R32, defer
+
+US 6,115,188 A, Numerical Example 24. The 31.34 mm leg after R31 locates a possible FC at R32. The filter is
+integral. Preserve its faces and the 70.28 mm total until the opening is established.
+
+Wide-open exact traces at 31.34 mm after S31 give peak sampled axial / all-field radii of 4.80 / 19.47 mm.
+Illustrative circular limits of 16.43 / 17.23 mm reject at most 69.5% / 51.4% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

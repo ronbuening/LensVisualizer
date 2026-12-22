@@ -45,3 +45,12 @@ Patent: US 6,239,919 B1, Example 4, Fig. 10 (PDF page 11)
 - All original powered R/d, source Bf, internal focus-gap values, stop/aperture controls, old media coordinates and check tolerances remain unchanged. Every original material's C/d/F/g runtime channels are invariant. Both filters use qualified compatible J-BK7A curves; source indices remain authoritative and do not establish production suppliers/melts. No individual C/F/g or partial-dispersion datum is printed, and none is invented. All convex/concave/cemented/filter faces were inspected; apparent short straight ends cannot be separated reliably from ordinary shallow profiles/ink (and Fig. 10 ray contamination), so no inferred cut or extension is adopted. Geometry passing is not treated as source evidence.
 - Source-complete comparison: infinity EFL391.998755 mm and rear-filter BFL83.538620 mm invariant; fulltrack 377.767563→383.767563 mm. Existing reconstructed G2 travel12.3331402826 mm is retained; full physical finite endpoint3400.681435→3402.385021 mm, magnification−.133899198 unchanged. This remains qualified reconstructed focus, not a source 3.4 m row. Source focus-label errata d13/d18 versus actualvariable d11/d16 are preserved as previously disclosed. No aspheres.
 - Verification: surface/image-circle/aperture pass; independent batch checks confirm source 13 pairs, curve compatibility, exact added rows and unchanged controls. All9 focus/zoom SVG states finite/hidden trimzero and viewed. Public powered/fulltrack, plate-count, finite-conjugate and approximate-glass provenance synchronized. Shared dispersion/resolver parity2 files/93 tests pass.
+
+## 2026-12-22 — S24, defer
+
+US 6,239,919 B1, Example 4. S24 is a field stop within D23 + D24. Probe the 22 mm leg without changing the
+small reference-plane allowance. The source position gives no usable radius.
+
+Wide-open exact traces at 22 mm after S23 give peak sampled axial / all-field radii of 15.87 / 19.21 mm.
+Illustrative circular limits of 16.35 / 17.14 mm reject at most 24.2% / 15.8% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

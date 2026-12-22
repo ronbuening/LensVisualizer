@@ -68,3 +68,12 @@ Patent: US5745306-2, Example 3.
 Reference definition (PDF p. 23, printed col. 14): “D0 is a distance from the object to the first lens surface (object distance).”
 
 The text also prints R=6000, defining R as object-to-image distance on the same page. The trial uses tabulated D0 without conversion.
+
+## 2026-12-22 — S21, defer
+
+US 5,745,306 A, Example 3. The S2 field stop at S21 is distinct from the working iris. Probe 36.5 mm behind
+STO. An opening and evidence that it limits the image field are needed.
+
+Wide-open exact traces at 36.5 mm after STO give peak sampled axial / all-field radii of 14.41 / 19.66 mm.
+Illustrative circular limits of 14.84 / 15.56 mm reject at most 29.6% / 24.6% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

@@ -93,3 +93,13 @@ Catalog source reinspection: [OHARA official downloads](https://www.ohara-gmbh.c
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-22 — R16, defer
+
+JP 2007-108398 A, Numerical Example 1. R16 is a mechanical flare stop near the iris. Test the
+coincident-vertex interpretation of the zero interval. Resolve the edge in the source section before
+attributing peripheral shading to it.
+
+Wide-open exact traces at +0 mm from vertex after S15 give peak sampled axial / all-field radii of 9.21 / 9.41
+mm. Illustrative circular limits of 9.48 / 9.94 mm reject at most 0.0% / 0.0% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

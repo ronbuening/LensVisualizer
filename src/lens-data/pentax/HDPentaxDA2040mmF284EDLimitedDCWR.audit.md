@@ -24,3 +24,13 @@ No SD change was justified. The element-to-element taper agrees with Figure 1 af
 - Visually rechecked local `patents/JP2015011156A.pdf`, PDF page 9, Numerical Example 1 / Table 1. Aspherical L12 begins at surface 3 with `nd = 1.68900`, `νd = 52.8`.
 - Added Sumita K-VC80(M) from the first-party 2025-11-07 all-glass AGF. Its molding-state polynomial evaluates to `1.689834 / 52.880`.
 - Relabeled L12 to `K-VC80-M` as a catalog equivalent while retaining patent code `689528` and the unspecified production supplier. The base-family AGF code is not used as `code6` because it encodes a different nominal coordinate. No geometry changed.
+
+## 2026-12-22 — S19, defer
+
+JP 2015-11156 A, Numerical Example 1. S19 is a fixed rear flare aperture. Probe the recorded 37.02 mm image
+reference. Do not derive a diameter from the image circle. A measured opening would resolve the remaining
+ambiguity.
+
+Wide-open exact traces at 37.02 mm before image give peak sampled axial / all-field radii of 6.23 / 10.73 mm.
+Illustrative circular limits of 7.17 / 7.52 mm reject at most 52.8% / 47.7% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

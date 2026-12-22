@@ -182,3 +182,12 @@ with a 42.33 mm maximum travel, and the slider's far end reads 18 cm (the calcul
 
 Open: the model's g-line paraxial focus sits about 0.037 mm farther from the lens than Fig. 2 shows; the patent prints
 no line indices, so the catalog curves stand.
+
+## 2026-12-22 — S1, retain
+
+US 7,286,303 B2, Sole example. S1 establishes the front reference for the macro example. It carries no
+independently demonstrated rim.
+
+The baseline passes 262–368 of 448 wide-open pupil cells at the sampled format corner. Splitting a retained
+air path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with
+evidence of an opaque edge.

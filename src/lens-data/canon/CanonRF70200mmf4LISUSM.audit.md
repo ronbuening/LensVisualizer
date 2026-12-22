@@ -39,3 +39,14 @@ A geometry-identical 65-state diagnostic has zero z/sd/current-iris difference, 
 All 65 field states reach at least 99%; independent source-angle vector chiefs clear. Fixed-baseline 260-field grids with 193 pupil samples retain axial 193/193; source-station format-edge counts change 180/149/124 to 175/142/119. There are 139 unchanged fields, 45 improvements and 76 decreases, with at most twelve fewer samples. Source fidelity does not imply production illumination.
 
 Source infinity residuals are -0.012428/+0.008168/+0.013553 mm. The largest interpolated residual is +1.556956 mm at zoom 0.3125, actual EFL 108.364839 versus displayed 111.488750 mm. Three source stations do not certify a focus-preserving continuous zoom. Finite focus and moved IS remain unavailable. All 1,040 actual SVG paths are finite, closed and connected, with zero hidden trimming; wide/middle/tele renders were compared with native Figure 1. Source fidelity, sampled clearance and production correlation remain distinct.
+
+## 2026-12-22 — S6, defer
+
+US 2021/0033835 A1, Numerical Example 1. The flat S6 row is a possible FP, 1.55 mm before the next vertex. A
+common 13.55 mm radius moves the wide 90% lower 30 lp/mm from .421 to .453 and leaves tele .566. An 8.5 mm
+opening removes 260/448 axial cells at tele. Require evidence of a variable opening before using a smaller
+wide diameter.
+
+The wide-end 13.55 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.888 to 0.812 and
+relative illumination from 0.775 to 0.709. These are wide-open sensitivities. The positions come from the
+existing transcription or section readings. No fresh scan measurement was available.

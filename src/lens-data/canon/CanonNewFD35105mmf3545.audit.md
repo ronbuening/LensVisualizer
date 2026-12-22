@@ -83,3 +83,14 @@ Corner illumination at full aperture changes from 66.7% to 65.8% at 36.35 mm and
 - The factory edge profiles of L3 to L7 and L11 remain unknown. The lands at R5, R7, R8 and R20 follow the drawn outlines.
 - At a half-angle of 30.5°, the wide-end infinity trace gives −5.2% distortion and +0.34 mm meridional field curvature. Figure 11(A) gives about −1.7% and −0.85 mm near the outer field. At the 21.63 mm frame corner the traced half-angle is 32.2° and distortion is −5.5%. Advancing the front group by about 2.8 mm, corresponding to an object near 1.8 m, reproduces the plotted distortion to 0.1 percentage point at four image heights. Figure 3 draws D5 at about 4.25 mm beside a table value of 1.472 mm. The same offset in Example 2 argues against a misprint in either table. A finite-distance plot is an inference. The patent states no object distance.
 - The infinity trace agrees with Figure 11(B) through 70% of the telephoto field, where distortion is +1.90% against +1.87% plotted. Near the edge of the plotted field, the trace gives +4.2% distortion at 11.6° against about +3.6% plotted. At the 21.63 mm frame corner it gives +4.0% at 11.39°. Longitudinal spherical aberration also differs in both Japanese publications. At the modelled iris edge the d and g lines give +0.25 and +0.37 mm against about −0.10 and +0.11 mm plotted. Near the axis the g line lies +0.017 mm behind the d line in the model and about +0.06 mm behind it in the figure. The printed glass values and the curves do not isolate the cause.
+
+## 2026-12-22 — Behind R22, defer
+
+JP S61-212814 A, Example 3. Figure 3 indicates a possible separate stop behind R22 at wide. An assumed 9 mm
+ring 2.9 mm behind 22A overlaps S23 at short zoom settings. Reject that placement. A distinct 9 mm effective
+opening on L12 itself, retaining its 9.5 mm rim, changes the wide 90% lower 30 lp/mm only .0405 → .0434.
+Measure both position and radius independently of the L12 edge.
+
+The wide-end 9 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.661 to 0.598 and
+relative illumination from 0.429 to 0.403. These are wide-open sensitivities. The positions come from the
+existing transcription or section readings. No fresh scan measurement was available.

@@ -164,3 +164,14 @@ The figure is native 300 ppi, displayed at 600 dpi; the 179.214 mm front-to-last
 Twenty compatible catalog curves and the one unresolved 1.56093/36.6 resin fallback are retained. Every source nd/vd pair was checked; no per-material partial dispersion or C/F/g indices are printed. Curve/vendor names and ED/ASP-ED position flags now distinguish catalog spectral proxies and product-position inference from production identities. All source R/d, aspheric coefficients, stop and zoom/focus controls, air-plane spacings and tolerances remain unchanged. Public departures/slopes are synchronized with the adopted caps: S2A −2.2758 mm/47.0747°; S3A −.2451 mm/10.9321°.
 
 Surface, image-circle, aperture and field checks pass at all three nominal zoom stations (all ≥99% field coverage). Nine actual SVG focus/zoom states were inspected: finite outlines, zero hidden trim and a continuous hybrid compound. The shared glass suites pass 2 files/93 tests; source/curve invariants and duplicate-key checks pass. No inferred numeric cut is introduced.
+
+## 2026-12-22 — S19 and S40, defer
+
+US 2020/0142168 A1, Example 1. Table 1 places FC1 1.2 mm ahead of the iris and FC2 38.505/38.522/38.506 mm
+before the image. The wide-only 9.9 mm FC1 trial leaves the 90% lower 30 lp/mm value .443 but removes axial
+rays at longer settings. A separate 16.35 mm FC2 trial changes .443 → .516 at wide and leaves .482 at tele.
+Require independent radii for each stop and evidence of any moving opening.
+
+The wide-end 16.35 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.467 to 0.320 and
+relative illumination from 0.358 to 0.252. These are wide-open sensitivities. The positions come from the
+existing transcription or section readings. No fresh scan measurement was available.

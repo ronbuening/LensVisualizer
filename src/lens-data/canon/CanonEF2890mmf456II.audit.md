@@ -125,3 +125,12 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | Group 4 rear positive meniscus | 1.51633 / 64.1 | S-BSL7 | -0.000000 | +0.042 |
 
 The other medium has no exact catalog match and stays `Unmatched`: Group 4 negative asphere; material unresolved (1.58306 / 30.2).
+
+## 2026-12-22 — S20, defer
+
+JP 2009-282554 A, Numerical Example 6. S20 is a rear flare cutter. The tested 0/13.06/36.8 mm offsets depend
+on the reconstructed rear separation. Confirm that spacing and the clear radius separately.
+
+Wide-open exact traces at 0/13.06/36.8 mm after S19 give peak sampled axial / all-field radii of 5.05 / 14.92
+mm. Illustrative circular limits of 12.33 / 12.93 mm reject at most 60.2% / 44.4% of otherwise passing
+off-axis cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

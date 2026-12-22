@@ -200,3 +200,12 @@ The page was shot again at infinity and with the focus control at its far end at
 Open. The L2 material and the glass wording, as above. The engine's paraxial half-field estimate, as above. A site matter outside this lens: the distortion panel labels this lens's −11.58 % edge value "pincushion".
 
 Coordinator follow-up, same day — L2 line indices. The second review's table of Examples 1–5 shows L2's pair (1.53380 / 55.6) in four of the five examples, so it is a real material, not an optimised value. The same pair stands on double-aspherical elements in two other Panasonic patents already in the corpus, and US 2017/0059832 A1 prints its line indices in Table 23 (read from the page image: nC 1.53100, nF 1.54060, ng 1.54600, P_g,F 0.56232). L2 now carries `nC` 1.531, `nF` 1.5406, `ng` 1.546 and `dPgF` +0.01204 (0.56232 − (0.6438 − 0.001682 × 55.6)), so it traces on published line indices instead of the Abbe-number model. This rests on one inference, stated in the label and note: an identical five-digit nd and νd from the same applicant in the same role is the same material. The label stays `Unmatched` because no catalog row exists. The five remaining pairs (L4, L5, L6, L10, L14) differ in every example and stay as they were.
+
+## 2026-12-22 — S32, retain
+
+US 2024/0192475 A1, Numerical Example 1. S32 is a reference behind the cover glass. Its location describes the
+terminal distance. No separate field aperture is documented.
+
+The baseline passes 110–392 of 448 wide-open pupil cells at the sampled format corner. Splitting a retained
+air path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with
+evidence of an opaque edge.

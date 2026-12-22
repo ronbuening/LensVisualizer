@@ -25,3 +25,16 @@ S8 retains its 13.1 mm curved cap with a flat land to 14.2 mm. S9 retains its 13
 The S18 concave front has a clear flat-ended wing. The native upper/lower joins give q approximately 0.876, with about ±0.006 from one-pixel endpoint bands; drawing asymmetry is separate from this pixel band. Even a 4.60 mm inferred cut (cap 12.6537 mm, q 0.8911) blocks the modeled beam. The adopted 5.05 mm depth moves the cut outward to cap 13.17224 mm, q 0.92762, while retaining the 14.2 mm body. It is a drawing inference, so no numeric-source exemption is used. The full beam guard after every other rim change reaches 13.10311 mm at zoom 0.75, focus 0.4, field 6.7272°, leaving 0.06913 mm against the required 0.05 mm margin, with no untraced fields.
 
 The source R/d, authored gap reserve, stop station, reconstructed focus/zoom controls and f/3.5 aperture law are unchanged. Canonical/surface, image-circle, format-corner and nominal-aperture checks pass. All nine actual SVG states are finite with zero hidden trim. Field-edge clipping and factory-motion/throughput uncertainty remain qualified.
+
+## 2026-12-22 — Behind L10, defer
+
+US 4,398,807 A, Sole example. The [production
+section](https://imaging.nikon.com/imaging/information/story/0042/) suggests a second diaphragm behind L10.
+The recorded 728–1068 px interval represents 42 mm. The x≈891 mark and tips about 303/458 suggest a 20 + 22 mm
+split and roughly 9.7 mm radius. At 90% field the wide/tele lower 30 lp/mm changes .311/.317 → .473/.524 at
+9.7 and .412/.421 at 10.3. Both clear the sampled axis. A dimensioned drawing or independent illumination
+measurement is needed to confirm that the strokes define the clear opening.
+
+The wide-end 9.7 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.451 to 0.323 and
+relative illumination from 0.426 to 0.307. These are wide-open sensitivities. The positions come from the
+existing transcription or section readings. No fresh scan measurement was available.

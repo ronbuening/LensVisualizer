@@ -46,3 +46,17 @@ changed semi-diameters.
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 32. `fStops` lists f/22 and f/32, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-22 — fc1 and fc2, defer
+
+US 2003/0011895 A1, Example 4. The two flare apertures require separate evidence. The fc2 position follows G2,
+so a body-fixed substitute would be wrong. Check both offsets independently and obtain radii and a measured
+focus law before extending the model.
+
+Wide-open exact traces on a 24 × 24 pupil grid. Loss is the largest extra rejection among passing
+off-axis cells at either illustrative radius. The existing transcription supplies no measured openings.
+
+| Test location | Peak axial / all rays, mm | Trial radii, mm | Extra loss, % |
+| --- | ---: | ---: | ---: |
+| -6.81 mm from vertex after S11 | 9.42 / 10.31 | 9.70 / 10.17 | 3.1 / 0.6 |
+| -2.585 mm from vertex after STO | 8.77 / 9.17 | 9.03 / 9.47 | 0.0 / 0.0 |

@@ -75,3 +75,14 @@ At infinity the model gives 302.21, 500.70 and 775.24 mm effective focal length 
 The patent supplies no spacings for the retail 6 m setting or measured zoom and focus cams. Sigma gives the diaphragm blade count but no blade curvature. The factory glass melts, clear bores, precise land profiles, diameter of the r28 flare stop and optical stock of the polarizing filter remain unknown. These details limit an estimate of corner illumination from the section alone.
 
 The patent gives no individual partial dispersions to settle the remaining telephoto colour difference. At the 21.63 mm corner and telephoto infinity, the calculated sagittal and tangential image offsets are +0.026 and −0.129 mm. Figure 11 gives approximately +0.06 and −0.08 mm. Both indicate pincushion distortion, but the model gives +0.94% there and the printed ±0.2% scale implies about +0.10%. The reason for the scale difference is unresolved. [Figure 11, p. 13](https://patents.google.com/patent/JP2004085846A/ja)
+
+## 2026-12-22 — R28, defer
+
+JP 2004-085846 A, Numerical Example 2. Figure 8 and the gap transcription place fixed R28 at 36.5282 mm in the
+70.4470 mm space after R27. With the R31–32 filter retained, a diagnostic 15.15 mm radius changes 90% lower 30
+lp/mm from .652/.744/.672 to .662/.760/.695 at infinity and .725/.740/.667 to .727/.718/.666 at 7 m. Require a
+measured R28 diameter. The response even changes sign with focus.
+
+The wide-end 15.15 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.608 to 0.522 and
+relative illumination from 0.600 to 0.517. These are wide-open sensitivities. The positions come from the
+existing transcription or section readings. No fresh scan measurement was available.

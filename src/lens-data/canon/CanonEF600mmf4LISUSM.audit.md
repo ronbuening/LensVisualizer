@@ -170,3 +170,12 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | L3c cemented negative | 1.846658 / 23.9 | PBH53 | -0.000000 | -0.014 |
 
 The other medium has no exact catalog match and stays `Unmatched`: Drop-in filter FL (1.51633 / 64.4).
+
+## 2026-12-22 — R32, defer
+
+US 6,115,188 A, Numerical Example 22. R32 is the FC beyond the integral filter. Use this example’s 64.77 mm
+leg independently of the shorter siblings. No aperture can be transferred from their diagrams.
+
+Wide-open exact traces at 64.77 mm after S31 give peak sampled axial / all-field radii of 4.64 / 19.49 mm.
+Illustrative circular limits of 17.03 / 17.85 mm reject at most 55.7% / 33.0% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

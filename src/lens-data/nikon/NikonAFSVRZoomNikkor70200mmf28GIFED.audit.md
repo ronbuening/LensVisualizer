@@ -37,3 +37,16 @@ Patent: US20030133200A1, Example 1.
 | 2/1 | `focus.conjugates` | None | 1241.9566 mm, `first-surface` | PDF p. 64, Example 1, Table 1, Variable distance upon focusing and zooming, <Focused at closest distance>, Telephoto column, D0 row; D0 = 1241.9566; D5=4.43994 mm, D9=40.87095 mm, D16=1.96176 mm, D21=11.40223 mm. Image minus authored plane: +0.0001311226 mm (+0.01345266 diffraction depths), `consistent`. Alternate reference: 807.0329954648524 depths. |
 
 Reference definition (¶0110, PDF p. 63 (printed p. 5); units ¶0111): “D0 denotes the distance between an object and the object side surface of the lens L11 in the first lens group G1.”
+
+## 2026-12-22 — S28 and S34, defer
+
+US 2003/0133200 A1, Example 1. The rear S2 and S3 field stops occupy different spaces behind S27 and S33. Test
+the two spaces separately. Obtain both splits and radii before assigning the observed shading to either.
+
+Wide-open exact traces on a 24 × 24 pupil grid. Loss is the largest extra rejection among passing
+off-axis cells at either illustrative radius. The existing transcription supplies no measured openings.
+
+| Test location | Peak axial / all rays, mm | Trial radii, mm | Extra loss, % |
+| --- | ---: | ---: | ---: |
+| 50% of gap after S27 | 15.20 / 16.32 | 15.66 / 16.42 | 1.4 / 0.0 |
+| 50% of gap after S33 | 12.08 / 14.65 | 12.44 / 13.04 | 20.3 / 12.3 |

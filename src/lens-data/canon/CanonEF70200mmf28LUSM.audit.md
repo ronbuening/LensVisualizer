@@ -123,3 +123,12 @@ At the wide, middle and telephoto stations, effective focal length is 72.09, 134
 - Figure 2 draws the lands on r28 and r31 about twice as wide as the model's. Caps ending where the figure shows, near 13.6 and 15.8 mm, would cut into the full-aperture beams. The service drawing shows glass about 4 to 10 % taller than Figure 2 throughout, which is consistent with full glass diameters.
 - The factory glass grades, intermediate zoom cam and finite-focus spacings remain undocumented. The difference in optical track also limits identification of the exact production prescription.
 - The published index and Abbe pairs do not establish which element accounts for the violet focus difference. The cause of the telephoto meridional field-focus difference, about 0.24 mm at 6.36°, is also unresolved.
+
+## 2026-12-22 — Behind L15, defer
+
+US 5,537,259, Numerical Embodiment 1. Service Figure 1-5 places a fixed diaphragm behind L15. The middle of
+the following gap tests sensitivity only. Require the hardware diameter and axial distance for this version.
+
+Wide-open exact traces at 50% of gap after S28 give peak sampled axial / all-field radii of 13.65 / 16.02 mm.
+Illustrative circular limits of 14.06 / 14.74 mm reject at most 20.6% / 14.3% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
