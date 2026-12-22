@@ -24,19 +24,19 @@ All 21 glass surfaces, the iris location, the fixed and variable spacings, all h
 
 With the rounded first-surface distances, the paraxial images lie 0.0012 mm and 0.0049 mm behind the film plane at 1:2 and 1:1. At the slider distances, the infinity, 1:2 and 1:1 offsets are +0.0057, approximately 0 and +0.0139 mm.
 
-The surface geometry clears throughout the focus travel. The infinity aperture is iris-limited at f/4. The full-frame corner chief ray reaches 21.65 mm at each focus state, including at 1:2 and 1:1 with the printed working apertures. The minimum axial and chief-ray clearances across the focus rows are 0.14 mm and 5.61 mm with the corresponding iris openings. Estimated corner illumination relative to the axis is 53%, 62% and 60% at infinity, 1:2 and 1:1 from ray counts. The calculation excludes transmission losses in the glass.
+The surface geometry clears throughout the focus travel. The infinity aperture is iris-limited at f/4. The full-frame corner chief ray reaches 21.65 mm at each focus state, including at 1:2 and 1:1 with the printed working apertures. The minimum axial and chief-ray clearances across the focus rows are 0.14 mm and 6.06 mm with the corresponding iris openings. Estimated corner illumination relative to the axis is 53%, 62% and 60% at infinity, 1:2 and 1:1 from ray counts. The calculation excludes transmission losses in the glass.
 
 ## Values Not Printed in the Patent
 
 - **Clear radii.** Measurements from Fig. 25, scaled to the 176.719 mm glass span, give 27.5 mm at S1–2, 26.6 at S3–4, 24.8 at S5–6, 22.5 at S7–9, 19.55 at S10–12, 17.5 at S13–14, 17.3 at S15–17, 13.85 at S18–19, and 16.8 at S20–21. Their measurement uncertainty is about ±0.2 mm.
 - **Iris openings.** The diaphragm position is printed between G3 and G4. The calculated iris radii are 16.30, 12.54 and 10.51 mm for f/4, f/5.2 and f/6.2. At infinity the real axial ray admitted by the iris starts at a height of 24.52 mm and clears the rims. A 25.00 mm launch would clip rims at S7, S10 and S13–15 and would require a 16.63 mm iris radius.
-- **Intermediate focus.** Interpolating only the three printed rows puts the image up to 13.55 mm from the fixed plane at the distance indicated by the focus control. The 46 calculated rows vary d9 linearly with inverse object distance over each span and solve d17 for paraxial focus. The sum d9 + d14 + d17 stays 57.827 mm. After rounding calculated gaps to four decimals, the largest sampled image offset between rows is 0.01998 mm. The printed magnifications alone identify the published finite conjugates.
+- **Intermediate focus.** Interpolating only the three printed rows puts the image up to about 13.5 mm from the fixed plane at the distance indicated by the focus control. The 48 calculated rows take d17 as a quadratic in magnification through its three printed values and solve d9 for paraxial focus. d9 and d17 rise and d14 falls at every row, so G2 moves only toward the image and G3 only toward the object, as the patent describes. The sum d9 + d14 + d17 stays 57.827 mm. After rounding calculated gaps to four decimals, the largest sampled image offset between rows is 0.0195 mm. The printed magnifications alone identify the published finite conjugates.
 
 ## Product Identification
 
 Embodiment 5 strongly matches Ricoh’s FA* Macro section. The section shows the 12 elements, three cemented pairs, ED at L2 and L3, high-index low-dispersion glass at L6 and anomalous low-dispersion glass at L9. Vertex differences for Embodiments 1–6 are 2.81, 2.57, 0.96, 2.02, 0.31 and 1.62 mm RMS, respectively. Embodiments 1, 2 and 4 have different element counts, so only corresponding surfaces enter those comparisons. The drawn iris lies about 120.8 mm from the front vertex. Table 5 places it at 119.6 mm. Embodiments 3, 4 and 6 place it between 81 and 83 mm, ahead of G3. [Ricoh construction and product specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html)
 
-Ricoh specifies 12 elements in nine groups and life-size reproduction at 0.514 m. The manual also gives 0.7 m at 1:2, in agreement with the calculated distances. PentaxForums reports nine blades. A maker blade count was unavailable. The full-stop scale spans f/4–32. PentaxForums dates the FA* to 2000 and distinguishes it from the earlier manual-focus A* Macro. [Pentax Lens Operating Manual, p. 24](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=26) · [Pentax Lens Operating Manual, p. 8](https://manuals.plus/m/b487494767a348f773593bcc27a5552803d01695d642dc138b7180b2c531000f.pdf#page=10) · [PentaxForums lens database](https://www.pentaxforums.com/lensreviews/SMC-Pentax-FA-Star-200mm-F4-Macro-Lens.html)
+Ricoh specifies 12 elements in nine groups and life-size reproduction at 0.514 m. The manual also gives 0.7 m at 1:2, in agreement with the calculated distances. A maker blade count was unavailable. The full-stop scale spans f/4–32. [Pentax Lens Operating Manual, p. 24](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=26) · [Pentax Lens Operating Manual, p. 8](https://manuals.plus/m/b487494767a348f773593bcc27a5552803d01695d642dc138b7180b2c531000f.pdf#page=10)
 
 ## Corrections, 2026-12-22
 
@@ -60,5 +60,5 @@ Ricoh specifies 12 elements in nine groups and life-size reproduction at 0.514 m
 
 ## Remaining Questions
 
-- The factory clear radii, physical iris openings, blade count, focus cam and glass melts remain undocumented.
+- The release year, factory clear radii, physical iris openings, blade count, focus cam and glass melts remain undocumented.
 - Table 7 prints −0.23 for condition (4). The negative sign agrees with the traced change in G3 transverse magnification. The magnitude is close to the reciprocal of the ratio as written in the patent. The prescription retains the published spacings.
