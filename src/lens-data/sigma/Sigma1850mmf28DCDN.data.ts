@@ -6,7 +6,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * infinity and near spacings at 18.60, 30.00, and 48.50 mm. The other ten zoom
  * rows are calculated with the image plane fixed. The iris radius follows the
  * printed f/2.92. Clear radii follow Fig. 1, with S5 set just inside its
- * clearance against S6 and a flat land on S9.
+ * clearance against S6. Flat lands on S5 and S9 draw the figure's shoulders.
  *
  * Example 1 is the closest design in this patent to Sigma's section and is a
  * probable match. The drawing differs at L4, S15, and S16, and the closely
@@ -80,7 +80,7 @@ const LENS_DATA = {
       glass: "TAF3 (Hoya)",
       dPgF: -0.008287,
       cemented: "C1",
-      role: "Positive rear member supplying most of G1’s power",
+      role: "Positive rear member supplying G1’s positive power",
     },
     {
       id: 3,
@@ -273,6 +273,7 @@ const LENS_DATA = {
       R: 13.1547,
       d: 5.3647,
       sd: 9.2,
+      rimExtensionSd: 13,
     },
     {
       label: "6",
@@ -687,7 +688,7 @@ const LENS_DATA = {
     yScFill: 0.4,
   },
   checks: {
-    gapSagFrac: 0.97,
+    gapSagFrac: 0.985,
   },
 } satisfies LensDataV2Input;
 
