@@ -43,7 +43,7 @@ The prescription and all four variable spacings at each of the three printed pos
 
 2026-12-22 rim review:
 
-- The wide-end section in Figure 1 was measured again at the published 200 dpi resolution. The 99.34 mm span from surface 1 to surface 27 covers 593 pixels, or 5.97 pixels/mm.
+- The wide-end section in Figure 1 was measured again at its published resolution. The 99.34 mm span from surface 1 to surface 27 sets the scale.
 - Surface 2 changed from a 21.96 mm clear radius to 21.10 mm with a flat land out to 21.96 mm. Figure 1 ends the concave rear face of L1 at the edge of L2 and continues it square to the axis. Surface 3 already limits the beam there, so the land costs no light.
 - L6 and L11 regained their drawn heights. Surfaces 12 and 23 rose from 9.05 and 10.35 mm to 9.45 and 10.80 mm. Surfaces 11 and 22 keep their clear radii and gained lands to the same heights. Figure 1 draws L5 and L6 with one common edge, and L10 and L11 likewise. The drawn curves of these pairs meet at 9.31 and 10.64 mm, so the curved faces stop short of the edge.
 - Surfaces 3 and 4 stay at 20.50 mm against a drawn 21.1 mm, because surfaces 2 and 3 meet at 21.07 mm. The remaining clear radii and lands agree with the drawing within its reading error. Canon’s section also draws L1 taller than L2, with a bevel in place of the flat.
