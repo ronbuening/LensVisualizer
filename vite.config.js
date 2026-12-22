@@ -93,6 +93,7 @@ export default defineConfig(({ isSsrBuild }) => ({
       include: [
         "src/optics/**/*.{ts,tsx}",
         "src/utils/**/*.{ts,tsx}",
+        "src/i18n/**/*.ts",
         "src/pages/**/*.{ts,tsx}",
         "src/routes/**/*.{ts,tsx}",
         "src/components/**/*.{ts,tsx}",

@@ -3,6 +3,7 @@
  */
 
 import { Navigate, Link, useParams } from "react-router";
+import { msg } from "../i18n/msg.js";
 import SEOHead from "../components/SEOHead.js";
 import StaticPageShell from "../components/layout/StaticPageShell.js";
 import { LENS_MOUNT_BY_ID, isLensMountId } from "../utils/catalog/lensTaxonomy.js";
@@ -24,7 +25,7 @@ import { lensLinkFromMount } from "./lensIndex/clusterLinks.js";
 import { lensesForMount } from "./lensIndex/catalog.js";
 import type { LensSummary } from "../utils/catalog/lensSummaries.js";
 import { catalogCollator } from "../utils/catalog/collation.js";
-import { pluralize, textRun } from "../utils/text.js";
+import { textRun } from "../utils/text.js";
 
 /** Makers (slug + display label) that have lenses for this mount, alphabetically. */
 function makersForMount(lenses: { data: LensSummary }[]): { slug: string; label: string }[] {
@@ -52,27 +53,36 @@ export default function MountPage() {
   const mountMakers = makersForMount(lenses);
 
   const seoDescription = details
-    ? `${details.summary} Explore ${lenses.length} patent-derived ${mount.label} lens diagrams with optical analysis.`
-    : `Explore ${lenses.length} patent-derived ${mount.label} lens diagrams with ray tracing and optical analysis.`;
+    ? msg("pages.mount.descriptionWithSummary", {
+        summary: details.summary,
+        count: lenses.length,
+        mount: mount.label,
+      })
+    : msg("pages.mount.description", { count: lenses.length, mount: mount.label });
+  const heading = msg("pages.mount.heading", { mount: mount.label });
 
   return (
     <StaticPageShell
-      breadcrumbs={[{ label: "Home", to: "/" }, { label: "Mounts", to: "/mounts/" }, { label: mount.label }]}
+      breadcrumbs={[
+        { label: msg("nav.home"), to: "/" },
+        { label: msg("nav.mounts"), to: "/mounts/" },
+        { label: mount.label },
+      ]}
       seo={
         <SEOHead
-          title={`${mount.label} Lens Diagrams | ${SITE_NAME}`}
+          title={`${msg("pages.mount.title", { mount: mount.label })} | ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={mountCanonicalURL(mountId)}
           jsonLd={[
             collectionPageJsonLd({
-              name: `${mount.label} Lenses`,
+              name: heading,
               description: seoDescription,
               url: mountCanonicalURL(mountId),
               route: `/mounts/${mountId}`,
             }),
             breadcrumbJsonLd([
-              { name: "Home", url: SITE_URL },
-              { name: "Mounts", url: `${SITE_URL}/mounts` },
+              { name: msg("nav.home"), url: SITE_URL },
+              { name: msg("nav.mounts"), url: `${SITE_URL}/mounts` },
               { name: mount.label, url: mountCanonicalURL(mountId) },
             ]),
           ]}
@@ -81,9 +91,9 @@ export default function MountPage() {
     >
       {({ theme: t }) => (
         <>
-          <h1 style={H1_STYLE}>{textRun(mount.label, " Lenses")}</h1>
+          <h1 style={H1_STYLE}>{heading}</h1>
           <p style={{ fontSize: "0.875rem", color: t.muted, marginBottom: "1.5rem" }}>
-            {textRun(lenses.length, " interactive lens ", pluralize(lenses.length, "diagram"))}
+            {msg("pages.mount.diagramCount", { count: lenses.length })}
           </p>
 
           {details && (
@@ -111,8 +121,8 @@ export default function MountPage() {
             sidebar={
               mountMakers.length > 0 ? (
                 <LinkListSidebar
-                  title="Makers"
-                  ariaLabel="Makers with lenses for this mount"
+                  title={msg("nav.makers")}
+                  ariaLabel={msg("pages.mount.makersLabel")}
                   items={mountMakers.map((m) => ({ id: m.slug, label: m.label, to: `/makers/${m.slug}` }))}
                   theme={t}
                 />

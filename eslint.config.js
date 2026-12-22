@@ -146,6 +146,25 @@ export default [
     },
   },
 
+  // Workers run the engine, and a worker cannot see the page's language: text built there would always be English.
+  {
+    files: ["src/optics/**/*.ts", "src/**/*.worker.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["**/i18n/msg.js"],
+              message:
+                "Return a message key and its values; the component calls msg() (see agent_docs/architecture/localization.md).",
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   // TypeScript test files and report generators
   {
     files: ["__tests__/**/*.ts", "reports/**/*.ts"],

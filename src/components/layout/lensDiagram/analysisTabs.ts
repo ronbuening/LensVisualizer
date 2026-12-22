@@ -1,4 +1,5 @@
 import type { AnalysisTab } from "../AnalysisDrawer.js";
+import { msg } from "../../../i18n/msg.js";
 import { isFiniteOnlyFocus, isFixedFocus } from "../../../optics/optics.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 
@@ -7,58 +8,58 @@ import type { RuntimeLens } from "../../../types/optics.js";
 export const ANALYSIS_TABS = [
   {
     id: "summary",
-    label: "SUMMARY",
-    description: "Key first-order numbers and headline aberrations at the current focus, zoom, and aperture.",
+    label: msg("analysis.summary.label"),
+    description: msg("analysis.summary.description"),
   },
   {
     id: "aberrations",
-    label: "ABERRATIONS",
-    description: "Spherical aberration, field curvature, and astigmatism.",
+    label: msg("analysis.aberrations.label"),
+    description: msg("analysis.aberrations.description"),
   },
   {
     id: "chromatic",
-    label: "CHROMATIC",
-    description: "Longitudinal (LoCA) and lateral (TCA) color error, with per-wavelength focus and ray fans.",
+    label: msg("analysis.chromatic.label"),
+    description: msg("analysis.chromatic.description"),
   },
   {
     id: "coma",
-    label: "COMA",
-    description: "Off-axis ray footprints and fans showing comatic flare across the field.",
+    label: msg("analysis.coma.label"),
+    description: msg("analysis.coma.description"),
   },
   {
     id: "mtf",
-    label: "MTF",
-    description: "Simulated contrast transfer across image height and spatial frequency at the current lens settings.",
+    label: msg("analysis.mtf.label"),
+    description: msg("analysis.mtf.description"),
   },
   {
     id: "bokeh",
-    label: "BOKEH",
-    description: "Shape and structure of out-of-focus point images across the field.",
+    label: msg("analysis.bokeh.label"),
+    description: msg("analysis.bokeh.description"),
   },
   {
     id: "distortion",
-    label: "DISTORTION",
-    description: "Barrel or pincushion distortion: how straight lines bend toward the frame edges.",
+    label: msg("analysis.distortion.label"),
+    description: msg("analysis.distortion.description"),
   },
   {
     id: "breathing",
-    label: "BREATHING",
-    description: "How field of view and focal length shift as focus moves from infinity to close range.",
+    label: msg("analysis.breathing.label"),
+    description: msg("analysis.breathing.description"),
   },
   {
     id: "vignetting",
-    label: "VIGNETTING",
-    description: "Relative illumination and light falloff from the frame center to the corners.",
+    label: msg("analysis.vignetting.label"),
+    description: msg("analysis.vignetting.description"),
   },
   {
     id: "pupils",
-    label: "PUPILS",
-    description: "Entrance and exit pupil position and shift across the field.",
+    label: msg("analysis.pupils.label"),
+    description: msg("analysis.pupils.description"),
   },
   {
     id: "fieldMap",
-    label: "FIELD MAP",
-    description: "Two field measures drawn across the image frame as contour lines and color.",
+    label: msg("analysis.fieldMap.label"),
+    description: msg("analysis.fieldMap.description"),
     dock: "zoom-column",
   },
 ] as const satisfies readonly AnalysisTab[];
@@ -73,9 +74,9 @@ export function analysisTabsForLens(lens: RuntimeLens, otherLens?: RuntimeLens):
   if (!isFiniteOnlyFocus(lens) && (!otherLens || !isFiniteOnlyFocus(otherLens))) return ANALYSIS_TABS;
   const description =
     isFixedFocus(lens) && (!otherLens || isFixedFocus(otherLens))
-      ? "Fixed focus: no breathing to plot"
+      ? msg("analysis.breathing.descriptionFixedFocus")
       : otherLens
-        ? "How field of view and focal length shift across each lens’s focus range."
-        : "How field of view and focal length shift from far-end to close focus.";
+        ? msg("analysis.breathing.descriptionFinitePair")
+        : msg("analysis.breathing.descriptionFinite");
   return ANALYSIS_TABS.map((tab) => (tab.id === "breathing" ? { ...tab, description } : tab));
 }

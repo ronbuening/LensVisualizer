@@ -5,6 +5,7 @@
  */
 
 import { Link } from "react-router";
+import { msg } from "../i18n/msg.js";
 import SEOHead from "../components/SEOHead.js";
 import StaticPageShell from "../components/layout/StaticPageShell.js";
 import LinkListSidebar from "../components/content/LinkListSidebar.js";
@@ -14,30 +15,30 @@ import { collectionPageJsonLd, itemListJsonLd } from "../utils/seo/structuredDat
 import { getMountDetails } from "../utils/catalog/mountDetails.js";
 import { H1_STYLE, STICKY_NAV_SCROLL_MARGIN } from "../utils/style/pageStyles.js";
 import { MOUNT_OPTIONS } from "./lensIndex/catalog.js";
-import { pluralize, textRun } from "../utils/text.js";
 
 export default function MountsIndexPage() {
-  const seoDescription = `Browse patent-derived camera lens diagrams by mount, including ${MOUNT_OPTIONS.map(
-    (mount) => mount.label,
-  ).join(", ")}.`;
+  const seoDescription = msg("pages.mounts.description", {
+    mounts: MOUNT_OPTIONS.map((mount) => mount.label).join(", "),
+  });
+  const heading = msg("pages.mounts.heading");
 
   return (
     <StaticPageShell
-      breadcrumbs={[{ label: "Home", to: "/" }, { label: "Mounts" }]}
+      breadcrumbs={[{ label: msg("nav.home"), to: "/" }, { label: msg("nav.mounts") }]}
       seo={
         <SEOHead
-          title={`Lens Mounts — ${SITE_NAME}`}
+          title={`${heading} — ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={`${SITE_URL}/mounts`}
           jsonLd={[
             collectionPageJsonLd({
-              name: "Lens Mounts",
+              name: heading,
               description: seoDescription,
               url: `${SITE_URL}/mounts`,
               route: "/mounts",
             }),
             itemListJsonLd({
-              name: "Lens Mounts",
+              name: heading,
               url: `${SITE_URL}/mounts`,
               items: MOUNT_OPTIONS.map((mount) => ({
                 name: mount.label,
@@ -50,14 +51,14 @@ export default function MountsIndexPage() {
     >
       {({ theme: t }) => (
         <>
-          <h1 style={{ ...H1_STYLE, marginBottom: "1.5rem" }}>Lens Mounts</h1>
+          <h1 style={{ ...H1_STYLE, marginBottom: "1.5rem" }}>{heading}</h1>
 
           <SidebarLayout
             sidebar={
               MOUNT_OPTIONS.length > 0 ? (
                 <LinkListSidebar
-                  title="Mounts"
-                  ariaLabel="Jump to mounts"
+                  title={msg("nav.mounts")}
+                  ariaLabel={msg("pages.mounts.jumpLabel")}
                   items={MOUNT_OPTIONS.map((mount) => ({
                     id: mount.id,
                     label: `${mount.label} (${mount.count})`,
@@ -88,7 +89,7 @@ export default function MountsIndexPage() {
                     {mount.label}
                   </Link>
                   <span style={{ color: t.label, fontSize: "0.8rem", marginLeft: "0.5rem" }}>
-                    {textRun("(", mount.count, " ", pluralize(mount.count, "lens"), ")")}
+                    {msg("pages.mounts.lensCount", { count: mount.count })}
                   </span>
                   {details && (
                     <p style={{ fontSize: "0.8rem", color: t.subtitle, lineHeight: 1.5, marginTop: "0.5rem" }}>
