@@ -131,7 +131,7 @@ const LENS_DATA = {
   ],
   surfaces: [
     { label: "1", R: 14.066, sd: 7, medium: 1, d: 1.8 },
-    { label: "2", R: 23.926, sd: 6.3, d: 2.3 },
+    { label: "2", R: 23.926, sd: 7, d: 2.3 },
     { label: "3", R: -17.218, sd: 6.3, medium: 2, d: 0.7 },
     { label: "4", R: -34.249, sd: 6.3, d: 2.6 },
     {
@@ -155,9 +155,9 @@ const LENS_DATA = {
       asphere: { K: -0.14719, A4: 2.4055e-5, A6: 5.6614e-7, A8: -2.72e-9 },
     },
     { label: "10", R: -16.929, sd: 8.55, d: 1.8 },
-    { label: "11", R: -14.259, sd: 8.6, medium: 6, d: 0.8, rimExtensionSd: 10 },
+    { label: "11", R: -14.259, sd: 8.9, medium: 6, d: 0.8, rimExtensionSd: 10 },
     { label: "12", R: -44.115, sd: 10, d: 3.8 },
-    { label: "13", R: -13.698, sd: 10, medium: 7, d: 1, rimExtensionSd: 12.6 },
+    { label: "13", R: -13.698, sd: 10.4, medium: 7, d: 1, rimExtensionSd: 12.6 },
     { label: "14", R: -36.854, sd: 12.6 },
   ],
   zoom: {

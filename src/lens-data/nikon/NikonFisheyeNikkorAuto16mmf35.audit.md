@@ -21,7 +21,7 @@ The printed image plane is 0.0004 mm behind paraxial focus, and the track to tha
 
 ## Values Not Printed in the Patent
 
-The clear semi-diameters come from Nikon’s drawing. From front to back, including both filter faces, they are 26.8, 14.2, 14.1, 10.6, 9.7, 9.7, 7.1, 7.05, 7.05, 6.8, 6.8, 6.8, 8.8, 8.8 and 8.8 mm. The front rim follows the optical face inside the outer flange. The 14.2 mm rim at the steep second face subtends about 74° from the curvature center. Fig. 1 is more schematic at this face. [Nikon manual, p. 57](https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=59)
+The clear semi-diameters come from Nikon’s drawing. From front to back, including both filter faces, they are 26.8, 14.2, 14.1, 10.6, 9.7, 9.7, 7.1, 7.05, 7.05, 6.8, 6.8, 6.8, 8.8, 8.8 and 8.8 mm. The front rim follows the optical face inside the outer flange. Behind the curved rear faces of L1 and L2, flat lands continue to 18.4 and 11.8 mm as Nikon draws them. The 14.2 mm rim at the steep second face subtends about 74° from the curvature center. Fig. 1 is more schematic at this face. [Nikon manual, p. 57](https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=59)
 
 The iris is inferred to sit 5.80 mm behind the filter and 2.90 mm ahead of L5. Nikon’s diagram places it about 5.58 mm behind the filter, and Fig. 1 places it about 6.0 mm behind the filter. Its 5.64 mm radius is calculated for f/3.5.
 
@@ -36,6 +36,10 @@ Example I is a strong match to the Nikon 16 mm f/3.5 Auto. The five powered grou
 - The trace extends to a half-field of 87°. At 85° the chief ray lands 21.35 mm from center, compared with 21.62 mm for the equisolid reference and 23.74 mm for the equidistant reference. The trace follows an equisolid reference despite the manual’s equidistant description. [Nikon manual, p. 57](https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=59)
 - The catalog differences in nd and νd are 0 and −0.05 for J-SK16 (Hikari) on L1 and L2, 0 and 0 for LF7 (Sumita) on L3, and 0 and +0.08 for SF4 (Schott) on L8. L4 uses J-LASF016 (Hikari) at −0.00029 and +0.12, and L6 and L7 use J-PKH1 (Hikari) at −0.0014 and −0.21, as approximate dispersion curves with the printed values retained. L5 remains unmatched. The filter’s index alone leaves its dispersion unspecified.
 - The production 0.30 m focus limit comes from Nikon’s distance scale. The prescription covers infinity focus, the only state tabulated in the patent. [Nikon manual, p. 57](https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=59)
+
+2026-12-22 rim review:
+
+- The rims were compared again with Fig. 1 and the maker's drawing; none changed.
 
 ## Remaining Questions
 
