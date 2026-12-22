@@ -125,7 +125,7 @@ Verified in code on 2026-07-06 (pins re-checked 2026-09-09):
   vignetting, chromatic analysis, off-axis bokeh, the Field Map and geometric MTF run on folded and centrally obstructed
   lenses from design-path rays and the annulus reference pair (Mirror And Folded Optical Paths in
   `agent_docs/architecture/optics-engine.md`). A hidden moving-focus Cassegrain fixture sweeps focus in the
-  path-stability tests. (M2, M5.) Open follow-ups: diffraction MTF across a central obstruction (`MTF_ACCURACY_PLAN.md`
+  path-stability tests. (M2, and the focus half of M5.) Open follow-ups: diffraction MTF across a central obstruction (`MTF_ACCURACY_PLAN.md`
   C30), finite-conjugate launch and focus breathing on glass-bearing folded paths, teleconverters and rear plates on
   folded hosts.
 - **F8** (field-selectable coma fans) is the shipped row above; **F25** (patent relationship map,
@@ -316,6 +316,7 @@ F22; F12 and F14 share point-set inputs. F13 on an annular stop builds on the sh
 | F28 | T3 · L         | Field map follow-ups | Field map with tilt: sample the moved analyses on a 2D sensor grid through their `sensorUvs` option and trace contours across it (the radial profile no longer applies); then a comparison-aligned body with one control row, and a shift map for distortion once its moved result is sensor-locked. | `src/optics/analysis/fieldMap/shiftProfiles.ts`, `src/components/display/analysis/fieldMap/FieldMapSvg.tsx` |
 | M3  | Mirror · M     | ML                  | Optional per-surface mirror-coating / second-surface loss factor consumed by vignetting and bokeh intensity accumulation; `SurfaceData` schema + spec + validation change, default lossless; only when illumination or bokeh brightness needs it.                                                                                          | `src/lens-data/LENS_DATA_SPEC.md`, `src/types/optics.ts`                                                       |
 | M4  | Mirror · S-M   | ML                  | Display-only spider-vane metadata (count / angle) drawn on the annular stop display; schema addition and overlay change, explicitly no tracing change.                                                                                                                                                                                     | `src/components/diagram/DiagramOverlayLayer.tsx`, `src/lens-data/LENS_DATA_SPEC.md`                            |
+| M5  | Mirror · M     | ML                  | Folded zoom stations. `prescription/validate/schema.ts` rejects zoom stations on an `opticalPath` lens because the prepared and runtime layouts disagree there. Make the two layouts agree, author one hidden folded zoom fixture, then extend the `mode: "auto"` path-stability sweep to focusT × zoomT (the moving-focus Cassegrain fixture covers focus only). | `__tests__/src/optics/mirrorOptics.test.ts`, `src/lens-data/reference/`                                        |
 
 Deferred indefinitely (carried from the mirror backlog): 3D folded assemblies — the 2D meridional
 model is intentionally the scope until exhausted.
