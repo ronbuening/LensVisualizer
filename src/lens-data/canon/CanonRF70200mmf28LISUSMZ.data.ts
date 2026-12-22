@@ -202,7 +202,7 @@ const LENS_DATA = {
       vd: 46.5,
       indexReference: "d",
       focalLengthMm: 41.16,
-      glass: "S-LAH65 (OHARA)",
+      glass: "S-LAH65VS (OHARA)",
       role: "Positive glass substrate for the replica asphere in group 5b",
       cemented: "C2",
     },

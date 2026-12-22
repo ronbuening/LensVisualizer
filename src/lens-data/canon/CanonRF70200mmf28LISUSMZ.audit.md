@@ -2,7 +2,7 @@
 
 ## Source
 
-US 2025/0155694 A1, _Zoom lens and image pickup apparatus_, Junya Ichimura, Canon Inc., published May 15, 2025. Numerical Example 1 appears on pp. 17–18. Fig. 1 identifies the nine lens units, the iris and both focusing units. Tables 1 and 3 give the focus-travel ratios and real field angles. [US patent](https://patents.google.com/patent/US20250155694A1/en)
+US 2025/0155694 A1, _Zoom lens and image pickup apparatus_, Junya Ichimura, Canon Inc., published May 15, 2025. Numerical Example 1 appears on pp. 6–7. Fig. 1 identifies the nine lens units, the iris and both focusing units. Tables 1 and 3 give the focus-travel ratios and real field angles. [US patent](https://patents.google.com/patent/US20250155694A1/en)
 
 ## Transcription Check
 
@@ -20,7 +20,7 @@ All 35 surface radii, 26 fixed spacings, 19 index and Abbe-number pairs, five co
 | Front vertex to image plane     | 217.10 mm                         | 217.11 mm from the printed spacings |
 | Infinity half-angle to 21.64 mm | 16.72° / 10.04° / 6.22° (Table 3) | About 16.72° / 10.04° / 6.22°       |
 
-All 21 infinity zoom positions pass the surface geometry check and reach the full-frame corner. The axial marginal ray and the corner chief ray clear the refracting rims at each position. At wide zoom settings, a search extending far beyond the entrance pupil can return a second mathematical ray path outside the lens. Constraining the search to the region around the entrance pupil gives the corner chief ray at every position. The real-ray probe estimates f/2.900, f/2.904 and f/2.908 at the printed positions, consistent with the nominal f/2.90 result.
+All 21 infinity zoom positions pass the surface geometry check and reach the full-frame corner. The axial marginal ray and the corner chief ray clear the refracting rims at each position. The real-ray probe estimates f/2.900, f/2.904 and f/2.908 at the printed positions, consistent with the nominal f/2.90 result.
 
 ## Values Not Printed in the Patent
 
@@ -30,13 +30,13 @@ All 21 infinity zoom positions pass the surface geometry check and reach the ful
 
 ## Product Identification
 
-Canon’s optical section fits Numerical Example 1 to 0.19 mm RMS, with a maximum difference of 0.53 mm. The other five examples differ by 2.74–10.3 mm RMS at their best zoom positions. The 18/15 count, joined pairs, Super UD positions at L2 and L3, UD asphere at L9, two other aspherical elements and the stabilization unit at S21–S24 all support a strong match. Canon’s two floating focus units agree with the patent’s F1 and F2 layout. The production specifications are 70–200 mm, f/2.8–22, an 11-blade circular iris, and 0.49 m / 0.20× wide and 0.68 m / 0.30× telephoto. [Canon Japan optical section](https://personal.canon.jp/product/camera/rf/rf70-200-f28lz/spec) · [Canon USA technical specifications](https://www.usa.canon.com/support/p/rf70-200mm-f2-8-l-is-usm-z) · [Canon Camera Museum](https://global.canon/en/c-museum/product/rf544.html) · [Canon USA product description](https://www.usa.canon.com/shop/p/lens-rf70-200mm-f2-8-l-is-usm-z-white)
+Canon’s optical section fits Numerical Example 1 to 0.19 mm RMS, with a maximum difference of 0.53 mm. The other five examples differ by 2.74–10.3 mm RMS at their best zoom positions. The 18/15 count, joined pairs, Super UD positions at L2 and L3, UD asphere at L9, two other aspherical elements and the stabilization unit at S21–S24 all support a strong match. Canon’s two floating focus units agree with the patent’s F1 and F2 layout. The production specifications are 70–200 mm, f/2.8–22, an 11-blade circular iris, and 0.49 m / 0.20× wide and 0.68 m / 0.30× telephoto. [Canon Japan optical section](https://personal.canon.jp/product/camera/rf/rf70-200-f28lz/spec) · [Canon Camera Museum](https://global.canon/en/c-museum/product/rf544.html) · [Canon Japan product description](https://personal.canon.jp/product/camera/rf/rf70-200-f28lz/feature)
 
 ## Corrections, 2026-12-22
 
 - The surface table is reproduced as printed. Its effective-diameter column is halved for the 34 refracting clear radii. Paragraph [0064] calls the effective dimension a radius, but the table heading and the axial marginal heights at the long end support diameters. The S13–S14 clear rims occupy about 91.1% of their 3.46 mm axial gap. The geometry allowance of 91.2% preserves those printed radii with positive separation.
 - The half-angles of 16.72°, 10.21° and 6.36° in the summary table are the angles calculated from image height and focal length. Table 3 gives the real ray angles for the 21.64 mm image height.
-- The model uses the patent’s f/2.90 prescription and infinity spacings. The production stop scale runs from f/2.8 to f/22. Canon’s 0.49 m minimum distance is recorded as a product specification. [Canon USA technical specifications](https://www.usa.canon.com/support/p/rf70-200mm-f2-8-l-is-usm-z)
+- The model uses the patent’s f/2.90 prescription and infinity spacings. The production stop scale runs from f/2.8 to f/22. Canon’s 0.49 m minimum distance is recorded as a product specification. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf544.html)
 
 ## Remaining Questions
 
