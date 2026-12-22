@@ -1,0 +1,48 @@
+# NIKON AF NIKKOR 18mm f/2.8D — Audit Log
+
+## Source
+
+[WO 2021/039813 A1](https://patents.google.com/patent/WO2021039813A1/en), Example 1, Table 1 and Figs. 1–2. The same prescription appears in [US 2022/0269056 A1](https://patents.google.com/patent/US20220269056A1/en), Table 1 (PDF pp. 57–58).
+
+## Transcription Check
+
+The radii, thicknesses, helium d-line indices, Abbe numbers, surface 21 coefficients and all three D19 values agree with Table 1. All 13 glass records retain the printed partial dispersion as departures from the Schott normal line. The patent's κ = 1 corresponds to K = 0. The stop is surface 14, marked STO, 0.700 mm behind surface 13. The three cemented pairs are L5–L6, L8–L9 and L22–L23.
+
+Seven of the twelve distinct index/Abbe pairs match catalog rows. L2 and L8 match Ohara S-LAL7Q and S-TIM1. L5, L9/L23, L10, L21 and L22 match Hikari J-SK16, J-SFH2, J-BASF6, J-BK7A and J-PSKH1. The largest catalog differences among the matches are 0.000002 in nd and 0.13 in νd. L1, L3, L4, L6 and L7 remain unmatched.
+
+## First-Order Check
+
+| Quantity                                    |               Patent |                             Model |
+| ------------------------------------------- | -------------------: | --------------------------------: |
+| Infinity effective focal length (mm)        |               18.427 |                           18.4268 |
+| Infinity back focus from surface 24 (mm)    |               37.769 |                           37.7687 |
+| Infinity f-number                           |                2.925 |                             2.925 |
+| First vertex to image (mm)                  |              102.549 |                          102.5497 |
+| G1 focal length (mm)                        |               36.330 |                            36.329 |
+| G2 focal length (mm)                        |               61.320 |                            61.321 |
+| GF focal length (mm)                        |              332.090 |                            332.08 |
+| GR focal length (mm)                        |               33.732 |                            33.732 |
+| Intermediate magnification                  |               −0.033 |                          −0.03335 |
+| Near magnification                          |               −0.110 |                          −0.10980 |
+| Infinity diagonal half-field / image height | 50.3925° / 21.700 mm | 50.33° / 21.65 mm (format corner) |
+
+The surface geometry has no edge-thickness or overlap errors. The iris sets the maximum aperture at all five focus positions. The image circle covers the 43.30 mm diagonal. Exact ray tracing at the prescribed object distances gives clear chief rays at the 21.65 mm corner at 50.33°, 51.78°, 52.85°, 53.96° and 55.12°, in order from infinity to closest focus. Both axial marginal rays pass at each position. A separate scalar ray solve lost the marginal-ray solution and reached only 19.30–19.66 mm of image height. The exact surface trace reached the corner with the authored clear radii. Off-axis marginal rays can be vignetted even with full chief-ray coverage.
+
+## Values Not Printed in the Patent
+
+The clear radii were read from Fig. 1 using the printed vertex spacings. The drawing and the prescription agree to 0.07 mm RMS in the axial vertex positions. The S2/S3, S6/S7 and S8/S9 pairs are reduced to 19.80, 10.05 and 8.75 mm respectively to keep air clearance with the printed curves. The 5.637 mm iris radius follows from the prescribed f/2.925. Fig. 1 gives approximately 5.7 mm.
+
+The computed infinity image distance rounds to the printed BF. At both finite positions the gap behind surface 24 increases by the same amount that D19 decreases, keeping the image plane fixed. The printed D19 values are 3.681, 2.861 and 1.035 mm. The two calculated D19 values are 2.2681 and 1.6604 mm, between the intermediate and near printed positions. Distances from the first surface are 532.22 and 147.88 mm at the two finite printed positions. The corresponding paraxial image residuals are under 0.00005 mm. The largest residual across focus travel is 0.01996 mm.
+
+## Product Identification
+
+The patent example strongly matches the production section, with a 0.30 mm RMS axial vertex difference and a largest difference of 0.62 mm across 20 vertices. Element order, the three cemented pairs, the thick L7 and the rear asphere on L21 agree. Nikon's specifications give 13 elements in 10 groups, one asphere, rear focus with close-range correction, 0.25 m minimum focus and 1:9.1 maximum magnification. The 2019-priority filing re-lists the older layout. Nikon has not confirmed the match to the production prescription. The other ten examples are zooms. [Reproduced construction section](https://mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF18mm/AFNikkor18mmf28_optic.jpg), [Nikon specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_nikkor_18mm_f28d/spec.html), [Nikon manual, p. 1](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/AF/AF18mm_f2.8.pdf#page=1)
+
+## Corrections, 2026-12-22
+
+The table is reproduced as printed, with the fixed image plane and figure-derived clear radii described above. The diaphragm scale and seven-blade count follow the production lens. The maximum aperture in the optical model is f/2.925. Nikon marked the lens f/2.8. [Nikon specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_nikkor_18mm_f28d/spec.html), [Nikon manual, pp. 1–2](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/AF/AF18mm_f2.8.pdf)
+
+## Remaining Questions
+
+- The original production prescription, glass melts and measured clear radii remain undocumented. In particular, the historical lens may have used a different glass at L4.
+- MIR dates the announcement to October 1993. Nikon's later account dates Sato's development of the lens to 1994. [MIR history](https://mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF18mm/index.htm), [Nikon retrospective](https://imaging.nikon.com/imaging/information/story/0086/index.html)
