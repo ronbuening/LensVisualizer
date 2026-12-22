@@ -9,9 +9,12 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The clear radii of the rear doublet come from Figure 1. The model enlarges the drawn radii of
  * L1–L4 by 0.5–3.3 mm at S1–S8 to pass the axial f/5.6 beam. The iris stands 46.2 mm behind S11,
  * as drawn in Figure 1, with an opening calculated for f/5.6.
- * Canon counts seven elements in six groups, including one front protective glass. A 48 mm drop-in
- * filter sits behind the iris. The model follows the patent's six powered elements in five groups
- * and omits both flat glasses. Only the infinity spacings are published.
+ * Canon counts seven elements in six groups. The patent prints the six powered elements in five
+ * groups. The seventh element is the flat front protective glass in Canon's section, which the
+ * patent does not list. Its 7 mm thickness and 1.5 mm gap are read from that small section, and its
+ * index and Abbe number are assumed from the front plates in Canon's later telephoto patents. In the
+ * parallel light of an infinity subject the plate leaves the image unchanged. The 48 mm drop-in
+ * filter behind the iris is omitted. Only the infinity spacings are published.
  */
 const LENS_DATA = {
   schema: 2,
@@ -23,12 +26,12 @@ const LENS_DATA = {
   catalog: {
     imageFormat: "135-full-frame",
     lensMounts: ["canon-fd"],
-    elementCount: 6,
-    groupCount: 5,
+    elementCount: 7,
+    groupCount: 6,
     focalLengthMm: { marketing: 800, design: 800 },
     fNumber: { marketing: 5.6, design: 5.6 },
     closeFocusM: { marketing: 14 },
-    specs: ["6 ELEMENTS / 5 GROUPS", "ALL SPHERICAL", "1 UD ELEMENT", "REAR FOCUS"],
+    specs: ["7 ELEMENTS / 6 GROUPS", "ALL SPHERICAL", "1 UD ELEMENT", "REAR FOCUS"],
   },
   source: {
     patentNumber: "JP S55-100519 A",
@@ -40,6 +43,17 @@ const LENS_DATA = {
   elements: [
     {
       id: 1,
+      name: "PG",
+      label: "Protective glass",
+      type: "Plane-Parallel Plate",
+      nd: 1.51633,
+      vd: 64.1,
+      indexReference: "d",
+      glass: "S-BSL7 (assumed; Canon does not publish the glass)",
+      role: "Flat front protective glass drawn in Canon's section and absent from the patent. Its thickness, gap and glass are estimates.",
+    },
+    {
+      id: 2,
       name: "L1",
       label: "Element 1",
       type: "Biconvex Positive",
@@ -54,7 +68,7 @@ const LENS_DATA = {
       role: "Strong first converging element. Its low dispersion limits axial color at the largest ray heights.",
     },
     {
-      id: 2,
+      id: 3,
       name: "L2",
       label: "Element 2",
       type: "Biconcave Negative",
@@ -66,7 +80,7 @@ const LENS_DATA = {
       role: "Diverging borate flint that balances the dispersion of the two positive crowns.",
     },
     {
-      id: 3,
+      id: 4,
       name: "L3",
       label: "Element 3",
       type: "Biconvex Positive",
@@ -78,7 +92,7 @@ const LENS_DATA = {
       role: "Heavy phosphate crown that restores convergence after L2.",
     },
     {
-      id: 4,
+      id: 5,
       name: "L4",
       label: "Element 4",
       type: "Negative Meniscus",
@@ -90,7 +104,7 @@ const LENS_DATA = {
       role: "Fixed, weakly diverging meniscus that shapes the beam ahead of the focusing doublet.",
     },
     {
-      id: 5,
+      id: 6,
       name: "L5",
       label: "Element 5",
       type: "Positive Meniscus",
@@ -103,7 +117,7 @@ const LENS_DATA = {
       role: "High-dispersion positive meniscus cemented to L6 in the focusing doublet.",
     },
     {
-      id: 6,
+      id: 7,
       name: "L6",
       label: "Element 6",
       type: "Negative Meniscus",
@@ -117,16 +131,18 @@ const LENS_DATA = {
     },
   ],
   surfaces: [
-    { label: "1", R: 516.944, d: 17.888, sd: 71.6, medium: 1 },
+    { label: "PG1", R: "flat", d: 7, sd: 71.6, medium: 1 },
+    { label: "PG2", R: "flat", d: 1.5, sd: 71.6 },
+    { label: "1", R: 516.944, d: 17.888, sd: 71.6, medium: 2 },
     { label: "2", R: -247.504, d: 18.728, sd: 71.6 },
-    { label: "3", R: -217.304, d: 6.68, sd: 67.1, medium: 2 },
+    { label: "3", R: -217.304, d: 6.68, sd: 67.1, medium: 3 },
     { label: "4", R: 1151.784, d: 2.168, sd: 67.1 },
-    { label: "5", R: 308.032, d: 13.056, sd: 67.1, medium: 3 },
+    { label: "5", R: 308.032, d: 13.056, sd: 67.1, medium: 4 },
     { label: "6", R: -1078.832, d: 286.344, sd: 67.1 },
-    { label: "7", R: 46.464, d: 5.136, sd: 25.3, medium: 4 },
+    { label: "7", R: 46.464, d: 5.136, sd: 25.3, medium: 5 },
     { label: "8", R: 43.512, d: 22.808, sd: 25.3 },
-    { label: "9", R: 190.448, d: 4.112, sd: 26.3, medium: 5 },
-    { label: "10", R: 409.912, d: 3.08, sd: 26.3, medium: 6 },
+    { label: "9", R: 190.448, d: 4.112, sd: 26.3, medium: 6 },
+    { label: "10", R: 409.912, d: 3.08, sd: 26.3, medium: 7 },
     { label: "11", R: 112.184, d: 46.2, sd: 26.3 },
     { label: "STO", R: "flat", d: 183.272 },
   ],

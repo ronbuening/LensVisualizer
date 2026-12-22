@@ -19,11 +19,17 @@ Canon lists the same seven elements in six groups, 14 m minimum focus, 0.057× m
 
 Three air-spaced singlets make up the converging front group in positive–negative–positive order. A long air gap separates the front group from the rear group. The rear group consists of a fixed negative meniscus and a diverging cemented doublet. This distribution of power gives an 800 mm telephoto with a first-to-last glass vertex span of 380 mm. All refracting surfaces are spherical. [JP S55-100519 A, claim and Figure 1](https://patents.google.com/patent/JPS55100519A/en)
 
-The patent records six powered elements in five groups. Canon counts seven elements in six groups because its section includes a flat front protective glass about 7 mm thick, which the model omits. The model also omits the 48 mm drop-in filter behind the iris. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd235.html) · [Canon optical section and specifications reproduced by MIR](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/6800mm.htm)
+The patent records six powered elements in five groups. Canon counts seven elements in six groups because its section includes a flat front protective glass, and the model draws it. The patent does not list this plate. Its 7 mm thickness and 1.5 mm gap to L1 are estimates read from the small section, and Canon does not name the glass. The model leaves out the 48 mm drop-in filter behind the iris. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd235.html) · [Canon optical section and specifications reproduced by MIR](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/6800mm.htm)
 
 ## Element-by-Element Analysis
 
 The individual focal lengths describe each element in air.
+
+### PG — Front Protective Glass
+
+nd = 1.51633, νd = 64.1, assumed. Dispersion curve Ohara S-BSL7.
+
+The assumed pair is the one Canon’s later patents give for the front plates of the EF 500mm f/4L IS and EF 600mm f/4L IS. A flat plate in the parallel light from an infinity subject adds no power and no aberration, so these estimates do not affect the infinity image. [US 6,115,188 A](https://patents.google.com/patent/US6115188A/en)
 
 ### L1 — Biconvex Positive
 
