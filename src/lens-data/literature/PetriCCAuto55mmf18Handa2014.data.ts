@@ -8,7 +8,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The Sumita catalogue supplies the d-line indices and Abbe numbers. The listed back focus
  * is 0.033 mm longer than the calculated paraxial value of 38.461 mm.
  * Clear radii come from the FT section, with surfaces 5 and 6 extended within the drawn flat
- * edges to pass the f/1.8 axial beam. The iris radius is calculated for f/1.8.
+ * edges to pass the f/1.8 axial beam. Those flat edges end at 11.2 mm beside surface 5 and, with
+ * the small corner bevel left out, at 11.1 mm beside surface 6.
+ * The iris radius is calculated for f/1.8.
  */
 const LENS_DATA = {
   schema: 2,
@@ -122,9 +124,9 @@ const LENS_DATA = {
     { label: "2", R: 106.29, d: 0.11, sd: 16.2 },
     { label: "3", R: 23.31, d: 8.2, sd: 14.9, medium: 2 },
     { label: "4", R: -109.9, d: 1.3, sd: 14.9, medium: 3 },
-    { label: "5", R: 15.28, d: 6.6, sd: 10.7 },
+    { label: "5", R: 15.28, d: 6.6, sd: 10.7, rimExtensionSd: 11.2 },
     { label: "STO", R: "flat", d: 6.5 },
-    { label: "6", R: -17.42, d: 1.0, sd: 10.1, medium: 4 },
+    { label: "6", R: -17.42, d: 1.0, sd: 10.1, rimExtensionSd: 11.1, medium: 4 },
     { label: "7", R: 164.9, d: 7.5, sd: 11.1, medium: 5 },
     { label: "8", R: -25.43, d: 0.21, sd: 12.6 },
     { label: "9", R: 280.26, d: 3.57, sd: 13.7, medium: 6 },

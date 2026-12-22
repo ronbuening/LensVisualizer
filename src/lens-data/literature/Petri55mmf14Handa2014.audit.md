@@ -57,6 +57,10 @@ The prescription follows the table without numerical corrections. The catalog di
 groups and both cemented pairs. Each element carries its calculated thick-lens focal length in air and a description
 of its optical role.
 
+2026-12-22 rim review:
+
+- The rims were compared again with the FA-1 booklet section; none changed.
+
 ## Remaining Questions
 
 - The reading “Yoshiro” for 善朗 remains unconfirmed.
