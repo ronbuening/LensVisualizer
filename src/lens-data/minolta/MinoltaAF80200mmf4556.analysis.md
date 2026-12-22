@@ -69,7 +69,7 @@ Minolta identifies the production lens as front-focusing and specifies a 1.5 m m
 
 ## Aperture and Field Coverage
 
-The service drawing places the iris 1.05 mm behind surface 8, and Minolta specifies seven blades. The model calculates the iris radius from the design aperture at each zoom position and uses clear semi-diameters estimated from the same drawing. Small clearances are retained where the drawn rims nearly touch. The modeled chief ray reaches the 21.65 mm full-frame corner. Marginal rays vignette toward the corners. The service manual gives minimum aperture as f/22 at wide and f/27 at tele. The displayed stop series runs through f/27. (Minolta service manual 2604-100/-600, p. 1. [Minolta instruction manual, PDF p. 16](https://www.cameramanuals.org/minolta_pdf/minolta_af_zoom_lenses-1988.pdf#page=16))
+The service drawing places the iris 1.05 mm behind surface 8, and Minolta specifies seven blades. The model calculates the iris radius from the design aperture at each zoom position and uses clear semi-diameters estimated from the same drawing. L5 and L6 nearly touch at the rim, where a clear radius of 10.4 mm sits just inside the calculated contact height. Flat lands outside S2, S6, S10, S11 and S14 stand in for the square and bevelled glass edges in the drawing. The modeled chief ray reaches the 21.65 mm full-frame corner. Marginal rays vignette toward the corners. The service manual gives minimum aperture as f/22 at wide and f/27 at tele. The displayed stop series runs through f/27. (Minolta service manual 2604-100/-600, p. 1. [Minolta instruction manual, PDF p. 16](https://www.cameramanuals.org/minolta_pdf/minolta_af_zoom_lenses-1988.pdf#page=16))
 
 ## Sources
 

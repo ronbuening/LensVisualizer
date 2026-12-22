@@ -8,9 +8,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * infinity focus on the film. Back focus is calculated at the three printed
  * stations. Only D4 changes with focus. Finite positions are calculated
  * for front-group travel to the lens's 1.5 m minimum distance.
- * The iris position and glass rims come from the service drawing, with
- * small allowances at closely spaced faces. The iris radius is calculated
- * from the design f-number at each zoom position.
+ * The iris position and glass rims come from the service drawing. S10 and S11
+ * end just inside their contact height. Flat lands outside S2, S6, S10, S11
+ * and S14 stand in for the drawn square or bevelled edges. The iris radius is
+ * calculated from the design f-number at each zoom position.
  */
 const LENS_DATA = {
   schema: 2,
@@ -168,13 +169,14 @@ const LENS_DATA = {
     {
       label: "2",
       R: 37.275,
-      sd: 17.1,
+      sd: 17.4,
+      rimExtensionSd: 17.7,
       d: 0.36,
     },
     {
       label: "3",
       R: 40.05,
-      sd: 17.1,
+      sd: 17.4,
       medium: 2,
       d: 5.2,
     },
@@ -194,6 +196,7 @@ const LENS_DATA = {
       label: "6",
       R: 38.79,
       sd: 9.85,
+      rimExtensionSd: 10.3,
       d: 0.15,
     },
     {
@@ -223,13 +226,15 @@ const LENS_DATA = {
     {
       label: "10",
       R: 30.967,
-      sd: 9.95,
+      sd: 10.4,
+      rimExtensionSd: 11.1,
       d: 1.18,
     },
     {
       label: "11",
       R: 84.047,
-      sd: 9.95,
+      sd: 10.4,
+      rimExtensionSd: 11.1,
       medium: 6,
       d: 5.5,
     },
@@ -249,7 +254,8 @@ const LENS_DATA = {
     {
       label: "14",
       R: -40.995,
-      sd: 11.25,
+      sd: 10.9,
+      rimExtensionSd: 11.4,
     },
     {
       label: "15",
@@ -481,6 +487,9 @@ const LENS_DATA = {
         [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
       ],
     },
+  },
+  checks: {
+    gapSagFrac: 0.98,
   },
   aperture: {
     fStops: [4.5, 5.6, 8, 11, 16, 22, 27],
