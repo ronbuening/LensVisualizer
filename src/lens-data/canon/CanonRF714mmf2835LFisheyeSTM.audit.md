@@ -46,3 +46,5 @@ The bound amendment replaces the originally published 58.57° / 57.09° / 57.85�
 ## Remaining Questions
 
 Factory clear apertures, production glass melts and the rear plate prescription remain unpublished. The small wide-end chief-ray clearance depends on the drawn rim estimate. Differences of up to 1.2 mm around L2 in Canon’s section leave the exact production spacings uncertain. The patent does not tabulate finite focus.
+
+The publication names the third inventor as 田中 孝哲 without a Latin reading. Kotetsu Tanaka is the spelling given by Google Patents. The front page of the related international publication, WO 2026/028843 A1, would settle it. [Patent publication](https://patents.google.com/patent/JP2026024167A/en) · [International publication](https://patents.google.com/patent/WO2026028843A1/en)

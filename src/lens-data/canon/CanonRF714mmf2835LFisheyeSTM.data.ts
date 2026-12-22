@@ -49,6 +49,7 @@ const LENS_DATA = {
     patentYear: 2026,
     authors: ["Kenta Koiwai", "Makoto Nakahara", "Kotetsu Tanaka"],
     assignees: ["Canon Inc."],
+    sdSource: "figure-measured",
   },
   elements: [
     {

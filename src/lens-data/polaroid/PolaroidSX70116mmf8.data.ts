@@ -24,6 +24,7 @@ const LENS_DATA = {
     lensMounts: ["fixed-lens-camera"],
     focalLengthMm: { marketing: 116, design: 115.94 },
     fNumber: { marketing: 8, design: 8 },
+    closeFocusM: { marketing: 0.264 },
     imageCircleMm: 116,
   },
   source: {
@@ -116,7 +117,7 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { nominalFNumber: 8, fStops: [8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { nominalFNumber: 8, fStops: [8, 11, 16, 22, 32, 45, 64], maxFNumber: 74, blades: 2 },
   layout: { yScFill: 0.5 },
 } satisfies LensDataV2Input;
 

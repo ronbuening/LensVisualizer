@@ -2,7 +2,7 @@
 
 ## Source
 
-JP H01-223410 A, _Telephoto Zoom Lens System_, by Sho Fukushima for Minolta Camera Co., Ltd. Japanese application S63-50940 was filed March 3, 1988 and published September 6, 1989. Example 5 is on PDF p. 7. Figures 10 and 11 show its section and aberrations. [Publication lookup](https://worldwide.espacenet.com/patent/search?q=pn%3DJPH01223410A)
+JP H01-223410 A, _Telephoto Zoom Lens System_, by Sho Fukushima for Minolta Camera Co., Ltd. Japanese application S63-50940 was filed March 3, 1988 and published September 6, 1989. Example 5 is on PDF p. 7. Figures 10 and 11 show its section and aberrations. [Patent publication](https://patents.google.com/patent/JPH01223410A/en)
 
 Minolta's _Minolta AF Zoom 80–200mm F4.5(22)–5.6 (2604-100) / Minolta Maxxum AF Zoom 80–200mm F4.5(22)–5.6 (2604-600)_ service manual, p. 1, gives the section, four mechanical groups, 9 elements in 9 optical groups, front focusing, 1.5 m minimum distance, 1:6.4 magnification and the seven-blade diaphragm.
 
@@ -41,7 +41,7 @@ The service section matches Example 5 at wide to 0.028 mm RMS across 18 surface 
 
 ## Corrections, 2026-12-22
 
-The iris divides the original D8 into a 1.05 mm space behind surface 8 and the remainder ahead of surface 9. The radii, glass coordinates, fixed spacings and total printed zoom gaps are reproduced as printed. The full 35 mm frame defines the modeled field. The marked product range is 80–200 mm f/4.5–5.6, and the optical model uses the patent's design apertures. Stops are shown through f/22, the manual's wide-end minimum aperture. The service manual gives f/27 at tele.
+The iris divides the original D8 into a 1.05 mm space behind surface 8 and the remainder ahead of surface 9. The radii, glass coordinates, fixed spacings and total printed zoom gaps are reproduced as printed. The full 35 mm frame defines the modeled field. The marked product range is 80–200 mm f/4.5–5.6, and the optical model uses the patent's design apertures. Stops are shown through f/27, the service manual's minimum aperture at tele. The wide-end minimum is f/22.
 
 L1 and L5 use Hikari J-SF03 as a catalog equivalent (Δnd 0.00000, Δνd −0.03). L2 uses HOYA LAC8 (Δnd 0.00000, Δνd +0.01). L6 and L7 use HOYA BSC7 (Δnd 0.00000 and Δνd 0.00 at the printed precision). L3/L9 and L4/L8 retain their printed coordinates with unidentified glasses.
 

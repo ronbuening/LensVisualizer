@@ -289,6 +289,8 @@ export const MAKER_DETAILS: Record<string, MakerDetails> = {
   },
   // Company history: https://en.wikipedia.org/wiki/Polaroid_Corporation
   // 1937 reincorporation: https://library.harvard.edu/collections/polaroid-corporation-collection
+  // 1947 demonstration and 1948 Model 95 sale:
+  // https://www.library.hbs.edu/special-collections-and-archives/exhibits/polaroid-from-concept-to-product/a-polaroid-timeline-1932-1977
   // SX-70 introduction: https://spectrum.ieee.org/polaroid-sx-70
   // Plummer, Land and Baker: https://optica.org/history/biographies/bios/william_t_plummer
   // SX-70 four-element taking lens: https://www.wtpoptics.com/BRdocB.html

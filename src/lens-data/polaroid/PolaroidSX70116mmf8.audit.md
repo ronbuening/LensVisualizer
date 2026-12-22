@@ -35,10 +35,10 @@ Plummer cites US 3,695,750 for the SX-70 and describes four elements, a moving p
 ## Corrections, 2026-12-22
 
 - The model uses the computed paraxial back focus of 115.626 mm. The printed 0.9981 F is 0.154 mm longer, within the effect of rounding the indices to three decimals.
-- The model's 0.393 m close focus is measured from object to image. Polaroid's 10.4 inches (0.264 m) is a subject distance and agrees with the same printed state, so it is not listed as a separate minimum focus. The 116 mm image circle follows Baker's stated field diameter. The nominal 79 × 79 mm film frame sits inside it. [Wikipedia, Polaroid SX-70](https://en.wikipedia.org/wiki/Polaroid_SX-70)
+- The model's 0.393 m close focus is measured from object to image. Polaroid's 10.4 inches (0.264 m) is a subject distance and agrees with the same printed state. The catalog lists it as the maker's minimum focus. The 116 mm image circle follows Baker's stated field diameter. The film frame, 3⅛ × 3⅛ inches or nominally 79 × 79 mm, sits inside it. The catalog has no format of that size, so the file gives the image circle alone. [Polaroid SX-70 Sonar User Guide, p. 5](https://support.polaroid.com/hc/en-us/article_attachments/360003014647#page=5) · [Polaroid SX-70 User Guide, pp. 6–7](https://support.polaroid.com/hc/en-us/article_attachments/360002937468/Polaroid_SX-70_-_User_Guide.pdf#page=4)
 - Elements I to IV use the catalog dispersion curves of S-LAL12 (Ohara), K7 (Sumita), F1 (Sumita) and N-LAK22 (Schott). Their index differences from the printed values are −0.00010, +0.00012, −0.00012 and +0.00013 before rounding. Their Abbe-number differences are +0.14, +0.10, −0.10 and −0.01.
-- The f/8–22 scale samples the opening for optical comparisons. The camera sets its aperture automatically, from f/8 to f/74 on the Sonar model. [Polaroid SX-70 Sonar User Guide, p. 5](https://support.polaroid.com/hc/en-us/article_attachments/360003014647#page=5)
+- The aperture scale runs from f/8 to f/74 for optical comparisons. The camera sets its aperture automatically, and the f/74 limit is documented for the Sonar model. The two blades are the shutter blades, whose shaped cutouts form the opening. [SX-70 service manual, shutter description](https://cellphone.manualsonline.com/manuals/mfg/polaroid/sx70_1.html?p=9) · [Polaroid SX-70 Sonar User Guide, p. 5](https://support.polaroid.com/hc/en-us/article_attachments/360003014647#page=5)
 
 ## Remaining Questions
 
-Factory clear apertures, stop dimensions and the glass melts are undocumented.
+Factory clear apertures, stop dimensions and the glass melts are undocumented. No source was found for the smallest aperture of the original SX-70.

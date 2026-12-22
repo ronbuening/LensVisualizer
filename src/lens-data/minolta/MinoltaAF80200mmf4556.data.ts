@@ -45,6 +45,7 @@ const LENS_DATA = {
     patentYear: 1989,
     authors: ["Sho Fukushima"],
     assignees: ["Minolta Camera Co., Ltd."],
+    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -482,8 +483,8 @@ const LENS_DATA = {
     },
   },
   aperture: {
-    fStops: [4.5, 5.6, 8, 11, 16, 22],
-    maxFNumber: 22,
+    fStops: [4.5, 5.6, 8, 11, 16, 22, 27],
+    maxFNumber: 27,
     blades: 7,
   },
   groups: [
