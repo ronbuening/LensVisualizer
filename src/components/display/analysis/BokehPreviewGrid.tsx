@@ -9,7 +9,6 @@
 
 import type { ReactNode } from "react";
 import { describeBokehDefocusSide } from "../../../optics/analysis.js";
-import type { BokehBrightnessCharacter } from "../../../optics/analysis.js";
 import type { BokehFieldResult, BokehPreviewResult } from "../../hooks/analysisTransport.js";
 import type { Theme } from "../../../types/theme.js";
 
@@ -60,7 +59,19 @@ function tileGeometry(index: number): TileGeometry {
   };
 }
 
-function formatCharacterLabel(character: BokehBrightnessCharacter): string {
+type BrightnessCharacter = Extract<BokehFieldResult["brightnessCharacter"], string>;
+type BrightnessUnavailableReason = Exclude<BokehFieldResult["brightnessCharacter"], string>["unavailableReason"];
+
+const BRIGHTNESS_UNAVAILABLE_LABELS: Record<BrightnessUnavailableReason, string | [string, string]> = {
+  "reference-pair-incomplete": "Reference pair incomplete",
+  "field-reference-unavailable": "Field reference unavailable",
+  "preview-plane-unreachable": "Reference rays miss preview plane",
+  "too-few-profile-rays": "Too few profile rays",
+  "sampling-did-not-converge": "Sampling did not converge",
+  "class-boundary": ["Brightness is too close to a", "class boundary to call"],
+};
+
+function formatCharacterLabel(character: BrightnessCharacter): string {
   switch (character) {
     case "edge-bright":
       return "EDGE-BRIGHT";
@@ -71,9 +82,23 @@ function formatCharacterLabel(character: BokehBrightnessCharacter): string {
   }
 }
 
-function characterColor(character: BokehBrightnessCharacter, theme: Theme): string {
+function characterColor(character: BrightnessCharacter, theme: Theme): string {
   if (character === "neutral") return theme.muted;
   return theme.value;
+}
+
+function formatFoldedRatio([low, high]: readonly [number, number], classResolved: boolean): string {
+  // Two empty center samples can agree at zero even with faint central
+  // light. A dark rim likewise supplies no finite ratio.
+  if (high < 0.005) return "C/R < 0.05";
+  if (low > 100) return "C/R > 100";
+  if (!Number.isFinite(high)) return `C/R ${low.toFixed(2)}–∞`;
+  if (!classResolved) return `C/R ${low.toFixed(4)}–${high.toFixed(4)}`;
+
+  // Require agreement at the displayed precision independently of class.
+  // Round a range outwards so it contains both samples.
+  if (high - low <= 0.005 && low.toFixed(2) === high.toFixed(2)) return `C/R ${low.toFixed(2)}`;
+  return `C/R ${(Math.floor(low * 100) / 100).toFixed(2)}–${(Math.ceil(high * 100) / 100).toFixed(2)}`;
 }
 
 function circlePath(cx: number, cy: number, radius: number): string {
@@ -103,7 +128,7 @@ function TileShell({
   angleLabel: string;
   footerLine1: string;
   footerLine2: string;
-  footerLine3?: string;
+  footerLine3?: string | [string, string];
   footerLine1Color: string;
   t: Theme;
   children: ReactNode;
@@ -112,7 +137,15 @@ function TileShell({
 
   return (
     <g data-bokeh-tile={label}>
-      <rect x={tileX} y={tileY} width={TILE_W} height={TILE_H} rx={4} fill={t.panelBg} stroke={t.panelBorder} />
+      <rect
+        x={tileX}
+        y={tileY}
+        width={TILE_W}
+        height={TILE_H + (Array.isArray(footerLine3) ? 9 : 0)}
+        rx={4}
+        fill={t.panelBg}
+        stroke={t.panelBorder}
+      />
       <text x={tileX + 6} y={tileY + 12} fill={t.label} fontSize={9.5} fontFamily="inherit">
         {label}
       </text>
@@ -139,7 +172,16 @@ function TileShell({
       </text>
       {footerLine3 ? (
         <text x={plotCX} y={tileY + TILE_H - 2} textAnchor="middle" fill={t.muted} fontSize={7.2} fontFamily="inherit">
-          {footerLine3}
+          {Array.isArray(footerLine3) ? (
+            <>
+              {footerLine3[0]}{" "}
+              <tspan x={plotCX} dy={9}>
+                {footerLine3[1]}
+              </tspan>
+            </>
+          ) : (
+            footerLine3
+          )}
         </text>
       ) : null}
     </g>
@@ -280,7 +322,15 @@ export default function BokehPreviewGrid({ result, t }: BokehPreviewGridProps) {
         const transmissionPct = field.usable ? `${(field.transmission * 100).toFixed(0)}% T` : "T --";
         const shiftPct = field.usable ? `${(field.pupilFootprint.shiftRadius * 100).toFixed(0)}% shift` : "shift --";
         const missingProfile = field.usable && !field.radialProfile.bins.length;
-        const ratioLabel = field.usable && !missingProfile ? `C/R ${field.centerToRimRatio.toFixed(2)}` : "";
+        const character = field.brightnessCharacter;
+        const estimates = typeof field.label === "object" && field.label.ratioRange;
+        const ratioLabel =
+          field.usable && !missingProfile && typeof character === "string"
+            ? estimates
+              ? formatFoldedRatio(estimates, true)
+              : `C/R ${field.centerToRimRatio.toFixed(2)}`
+            : "";
+        const range = typeof character !== "string" && "ratioRange" in character ? character.ratioRange : null;
         // Rays no launch could be aimed at are left out of T; the tile says how many.
         const unaimedLabel = field.unaimedRays > 0 ? ` · ${field.unaimedRays} unaimed` : "";
 
@@ -288,12 +338,24 @@ export default function BokehPreviewGrid({ result, t }: BokehPreviewGridProps) {
           <TileShell
             key={field.fieldFraction}
             geometry={geometry}
-            label={field.label}
+            label={typeof field.label === "string" ? field.label : field.label.text}
             angleLabel={angleFmt}
-            footerLine1={missingProfile ? "Too few profile rays" : formatCharacterLabel(field.brightnessCharacter)}
+            footerLine1={
+              typeof character !== "string"
+                ? range
+                  ? formatFoldedRatio(range, false)
+                  : "Brightness unavailable"
+                : missingProfile
+                  ? "Too few profile rays"
+                  : formatCharacterLabel(character)
+            }
             footerLine2={`${transmissionPct} · ${shiftPct}`}
-            footerLine3={`${ratioLabel}${unaimedLabel}`}
-            footerLine1Color={characterColor(field.brightnessCharacter, t)}
+            footerLine3={
+              typeof character === "string"
+                ? `${ratioLabel}${unaimedLabel}`
+                : BRIGHTNESS_UNAVAILABLE_LABELS[character.unavailableReason]
+            }
+            footerLine1Color={typeof character === "string" ? characterColor(character, t) : t.muted}
             t={t}
           >
             <CircularizedBrightnessDisk field={field} geometry={geometry} theme={t} />

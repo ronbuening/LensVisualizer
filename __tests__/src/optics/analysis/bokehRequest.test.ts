@@ -1,5 +1,10 @@
 /** Request bokeh preserves separate source layouts, sampling and weighted best focus. */
 import { describe, expect, it } from "vitest";
+import Minolta250 from "../../../../src/lens-data/minolta/Minolta250mmf56RF.data.js";
+import MinoltaAF500 from "../../../../src/lens-data/minolta/MinoltaAFReflex500mmf8.data.js";
+import Nikon500New from "../../../../src/lens-data/nikon/NikonReflexNikkor500mmf8New.data.js";
+import MovingCassegrain from "../../../../src/lens-data/reference/ReferenceCassegrainMovingFocus.data.js";
+import Mangin from "../../../../src/lens-data/reference/ReferenceManginSecondSurfaceMirror.data.js";
 import { computeBestFocusZ } from "../../../../src/optics/analysis/aberration/bestFocus.js";
 import {
   computeBokehPreview,
@@ -18,9 +23,79 @@ import {
 import { sampleCircularPupil } from "../../../../src/optics/analysis/sampling.js";
 import { BOKEH_CIRCULAR_PUPIL_RING_SAMPLES } from "../../../../src/optics/analysis/aberration/types.js";
 import { constructionFixtureData } from "../constructionFixtures.js";
-import { analysisRequestAt, build, buildSimplePositiveElementLens } from "../testLensFixtures.js";
+import { analysisRequestAt, apertureAt, build, buildSimplePositiveElementLens } from "../testLensFixtures.js";
 
 describe("bokeh analysis requests", () => {
+  // The sparse drawing bundle alone gave edge-bright and neutral here.
+  // Independent 262,144-ray integrations resolve both as center-bright.
+  it.each([
+    [11, 0.75, 61.13],
+    [16, 0.5, 64.13],
+  ])("checks both brightness patterns on the clear Mangin stop at f/%s and field %s", (fNumber, field, dense) => {
+    const lens = build(Mangin);
+    const stopdownT = Math.log(fNumber / lens.FOPEN) / Math.log(lens.maxFstop / lens.FOPEN);
+    const request = analysisRequestAt(lens, {
+      ...apertureAt(lens, 0, stopdownT),
+      sampling: { bokehFieldFractions: [field] },
+    });
+    const [tile] = computeBokehPreviewPair(request).infinity!.fields;
+    expect(tile.brightnessCharacter).toBe("center-bright");
+    if (typeof tile.label === "string" || !tile.label.ratioRange) throw new Error("Expected both estimates");
+    const [low, high] = tile.label.ratioRange;
+    expect(low).toBeLessThan(dense);
+    expect(high).toBeGreaterThan(dense);
+  });
+
+  // Independent equal-area integrations put these tiles within 3% of a
+  // boundary. Neither the sparse profile nor a rounded ratio may decide it.
+  it.each([
+    [Nikon500New, 0.004683, 0.75, "infinity"],
+    [Nikon500New, 0.003028, 0.5, "infinity"],
+    [Nikon500New, 0.002924, 0.5, "infinity"],
+    [Nikon500New, 0.00452, 0.75, "infinity"],
+    [MovingCassegrain, 0.98995, 0.75, "nearFocus"],
+  ] as const)("keeps the footprint and reports both estimates for %s at focus %s", (data, focusT, field, grid) => {
+    const [tile] = computeBokehPreviewPair(
+      analysisRequestAt(build(data), { focusT, sampling: { bokehFieldFractions: [field] } }),
+    )[grid]!.fields;
+    expect(tile.usable).toBe(true);
+    expect(tile.points.length).toBeGreaterThan(0);
+    expect(tile.radialProfile.bins.length).toBeGreaterThan(0);
+    expect(tile.centerToRimRatio).toBeNaN();
+    const diagnostic = tile.brightnessCharacter;
+    if (typeof diagnostic === "string" || !("ratioRange" in diagnostic)) throw new Error("Expected a ratio range");
+    expect(diagnostic.unavailableReason).toBe("class-boundary");
+    const [low, high] = diagnostic.ratioRange;
+    expect(low).toBeGreaterThan(0);
+    expect(high).toBeGreaterThanOrEqual(low);
+    expect(high).toBeLessThan(1.2);
+  });
+
+  it.each([
+    [Nikon500New, 0.0045, 0.75, "center-bright", 1.206],
+    [MovingCassegrain, 0.00706, 0.5, "neutral", 1.042],
+  ] as const)("resolves the independent reference class for %s at focus %s", (data, focusT, field, expected, ratio) => {
+    const [tile] = computeBokehPreviewPair(
+      analysisRequestAt(build(data), { focusT, sampling: { bokehFieldFractions: [field] } }),
+    ).infinity!.fields;
+    expect(tile.usable).toBe(true);
+    expect(tile.brightnessCharacter).toBe(expected);
+    expect(Math.abs(tile.centerToRimRatio - ratio)).toBeLessThan(0.03);
+  });
+
+  it.each([
+    [MinoltaAF500, 1.83],
+    [Minolta250, 3.62],
+  ] as const)("keeps the field angle for %s when its annulus reference is incomplete", (data, fieldAngleDeg) => {
+    const preview = computeBokehPreviewPair(
+      analysisRequestAt(build(data), { sampling: { bokehFieldFractions: [0, 0.75] } }),
+    ).infinity!;
+    const tile = preview.fields[1];
+    expect(tile.usable).toBe(false);
+    expect(tile.fieldAngleDeg).toBeCloseTo(fieldAngleDeg, 2);
+    expect(tile.brightnessCharacter).toEqual({ unavailableReason: "reference-pair-incomplete" });
+  });
+
   it.each([null, { R: -90, sd: 30 }, { R: -90, sd: 30, cylindrical: true as const }])(
     "pairs previews at their own source focus layouts and preserves sampling overrides with image shape %j",
     (imageSurface) => {

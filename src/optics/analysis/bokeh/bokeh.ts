@@ -25,8 +25,8 @@ import {
   offAxisSensorIntercept,
   traceOffAxisBundleFromSamples,
 } from "../aberration/offAxis.js";
-import type { ProjectionAwareOffAxisFieldGeometry } from "../aberration/offAxis.js";
-import { transmittedAnnulus } from "../aberration/spherical.js";
+import { foldedBrightnessProfile } from "./annularBrightness.js";
+import type { BrightnessUncertainty } from "./annularBrightness.js";
 import { computeBestFocusZFromLayout, foldedBokehFocus } from "../aberration/bestFocus.js";
 import {
   buildBokehRadialProfile,
@@ -42,7 +42,6 @@ import type {
   BokehDensityCell,
   BokehFieldResult,
   BokehPoint,
-  BokehPreviewPair,
   BokehPreviewResult,
   BokehPupilFootprint,
   BokehPupilSample,
@@ -64,12 +63,42 @@ const BOKEH_MIN_VALID_SAMPLES = 5;
 /** Minimum shared half-range (mm) to prevent degenerate scaling on tiny spots. */
 const BOKEH_MIN_SHARED_HALF_RANGE_MM = 0.001;
 
+type BokehBrightnessUnavailableReason =
+  | "reference-pair-incomplete"
+  | "field-reference-unavailable"
+  | "preview-plane-unreachable"
+  | "too-few-profile-rays";
+
+interface BokehPreviewField extends Omit<BokehFieldResult, "label" | "brightnessCharacter"> {
+  // The worker projects the tile's display label as a whole.
+  label:
+    | string
+    | {
+        text: string;
+        source?: "distant-at-close-focus" | "fixed-focus";
+        ratioRange?: readonly [number, number];
+      };
+  brightnessCharacter:
+    | BokehFieldResult["brightnessCharacter"]
+    | BrightnessUncertainty
+    | { unavailableReason: BokehBrightnessUnavailableReason };
+}
+
+interface BokehGridResult extends Omit<BokehPreviewResult, "fields"> {
+  fields: BokehPreviewField[];
+}
+
+interface BokehGridPair {
+  infinity: BokehGridResult | null;
+  nearFocus: BokehGridResult | null;
+}
+
 interface BokehTraceContext {
   request: AnalysisRequest;
   layout: { imgZ: number };
   direction?: number;
   focusFitAvailable?: boolean;
-  previewMode?: "direct";
+  previewMode?: "direct" | "close-focus";
   bestFocusZ: number;
   fieldGeometryState: FieldGeometryState;
   circularPupilSamples: CircularPupilSample[];
@@ -136,7 +165,8 @@ function makeEmptyFieldResult(
   fieldAngleDeg: number,
   totalRays: number,
   transmission = 0,
-): BokehFieldResult {
+  unavailableReason?: BokehBrightnessUnavailableReason,
+): BokehPreviewField {
   return {
     fieldFraction,
     label: BOKEH_FIELD_LABELS[fieldFraction] ?? `${(fieldFraction * 100).toFixed(0)}%`,
@@ -153,8 +183,8 @@ function makeEmptyFieldResult(
     transmission,
     pupilFootprint: emptyPupilFootprint(transmission),
     radialProfile: emptyRadialProfile(),
-    brightnessCharacter: "neutral",
-    centerToRimRatio: 1,
+    brightnessCharacter: unavailableReason ? { unavailableReason } : "neutral",
+    centerToRimRatio: unavailableReason ? NaN : 1,
     usable: false,
   };
 }
@@ -186,68 +216,6 @@ function buildPupilFootprint(samples: readonly BokehPupilSample[], totalRays: nu
 
 /* ── Per-field footprint ── */
 
-// The drawing grid can leave only three distinct radii after obstruction.
-// Integrate brightness separately, with equal area per sample in stop space.
-function annularBrightnessProfile(
-  request: AnalysisRequest,
-  geometry: ProjectionAwareOffAxisFieldGeometry,
-  sensorZ: number,
-) {
-  const state = request.preparedGeometry;
-  const stop = annularStopZoneForState(state, request.aperture.stopSemiDiameterMm);
-  if (!stop) return emptyRadialProfile();
-  const axial = geometry.fieldAngleDeg === 0 && !state.surfaces.some((s) => s.profile.kind === "tilted-plane");
-  // Off axis the obstruction and outer clipping move with azimuth. Trace the
-  // active annulus and let the design path select the surviving parts of each ring.
-  const span = axial ? transmittedAnnulus(request) : null;
-  const inner = span?.inner ?? stop.blockedSemiDiameterMm / stop.stopSemiDiameterMm;
-  const outer = span?.outer ?? 1;
-  const rings = axial ? 1024 : 128;
-  const angles = axial ? 1 : 8;
-  const samples: CircularPupilSample[] = [];
-  const step = (outer * outer - inner * inner) / rings;
-  for (let i = 0; i < rings; i++) {
-    const radiusFraction = Math.sqrt(inner * inner + (i + 0.5) * step);
-    // Stagger successive half-rings by a golden-ratio fraction of a sector.
-    // Mirror symmetry across the meridian gives the other half exactly.
-    const phase = (0.5 + i * ((Math.sqrt(5) - 1) / 2)) % 1;
-    for (let j = 0; j < angles; j++) {
-      const angle = axial ? 0 : ((j + phase) * Math.PI) / angles;
-      samples.push({
-        index: samples.length,
-        xFraction: radiusFraction * Math.sin(angle),
-        yFraction: radiusFraction * Math.cos(angle),
-        radiusFraction,
-        azimuthRad: Math.PI / 2 - angle,
-        weight: 1 / (rings * angles),
-      });
-    }
-  }
-  const bundle = traceOffAxisBundleFromSamples(request, samples, geometry);
-  if (!bundle) return emptyRadialProfile();
-  const points: BokehPoint[] = [];
-  let totalWeight = 0;
-  let weightedY = 0;
-  for (const sample of bundle.samples) {
-    const p = offAxisSensorIntercept(sample, geometry, state, sensorZ);
-    if (!p) continue;
-    const weight = (sample.weight ?? 1) * (sample.trace.transmission ?? 1);
-    totalWeight += weight;
-    weightedY += p.y * weight;
-    points.push({
-      index: sample.index,
-      sagittalOffset: p.x,
-      tangentialOffset: p.y,
-      pupilRadius: sample.radiusFraction ?? 0,
-      pupilAzimuth: sample.azimuthRad ?? 0,
-      weight,
-    });
-  }
-  if (points.length < BOKEH_MIN_VALID_SAMPLES || !(totalWeight > 0)) return emptyRadialProfile();
-  // Each axial ray represents a whole ring. Away from the axis only x cancels.
-  return buildBokehRadialProfile(points, 0, axial ? 0 : weightedY / totalWeight);
-}
-
 /**
  * Compute a single bokeh ball at a given field position.
  *
@@ -267,7 +235,7 @@ function computeBokehFieldFootprintFromContext(
   currentPhysStopSD: number,
   fieldFraction: number,
   sensorZ: number,
-): BokehFieldResult | null {
+): BokehPreviewField | null {
   if (currentEPSD <= 0 || L.N < 1) return null;
 
   const geometry = computeOffAxisFieldGeometry(
@@ -278,11 +246,30 @@ function computeBokehFieldFootprintFromContext(
   if (geometry === null) return null;
 
   const bundle = traceOffAxisBundleFromSamples(context.request, context.circularPupilSamples, geometry, undefined);
-  if (bundle === null) return null;
+  if (bundle === null) {
+    if (!L.isFoldedOptics) return null;
+    const hasAnnularStop = annularStopZoneForState(context.request.preparedGeometry) !== null;
+    return makeEmptyFieldResult(
+      fieldFraction,
+      geometry.fieldAngleDeg,
+      context.circularPupilSamples.length,
+      0,
+      hasAnnularStop ? "reference-pair-incomplete" : "field-reference-unavailable",
+    );
+  }
 
   const state = context.request.preparedGeometry;
   const chiefDefocused = offAxisSensorIntercept(bundle.chiefRay, geometry, state, sensorZ);
-  if (chiefDefocused === null) return null;
+  if (chiefDefocused === null) {
+    if (!L.isFoldedOptics) return null;
+    return makeEmptyFieldResult(
+      fieldFraction,
+      geometry.fieldAngleDeg,
+      context.circularPupilSamples.length,
+      0,
+      "preview-plane-unreachable",
+    );
+  }
 
   const acceptedPupilSamples: BokehPupilSample[] = bundle.samples.map((sample) => ({
     index: sample.index,
@@ -313,7 +300,13 @@ function computeBokehFieldFootprintFromContext(
 
   if (points.length < BOKEH_MIN_VALID_SAMPLES) {
     return {
-      ...makeEmptyFieldResult(fieldFraction, geometry.fieldAngleDeg, bundle.sampleCount, pupilFootprint.transmission),
+      ...makeEmptyFieldResult(
+        fieldFraction,
+        geometry.fieldAngleDeg,
+        bundle.sampleCount,
+        pupilFootprint.transmission,
+        L.isFoldedOptics ? "too-few-profile-rays" : undefined,
+      ),
       unaimedRays: bundle.unaimedSampleCount,
       blockedRays: bundle.blockedSampleCount,
       pupilFootprint,
@@ -323,7 +316,13 @@ function computeBokehFieldFootprintFromContext(
   const totalWeight = points.reduce((sum, point) => sum + point.weight, 0);
   if (!Number.isFinite(totalWeight) || totalWeight <= 0) {
     return {
-      ...makeEmptyFieldResult(fieldFraction, geometry.fieldAngleDeg, bundle.sampleCount, pupilFootprint.transmission),
+      ...makeEmptyFieldResult(
+        fieldFraction,
+        geometry.fieldAngleDeg,
+        bundle.sampleCount,
+        pupilFootprint.transmission,
+        L.isFoldedOptics ? "too-few-profile-rays" : undefined,
+      ),
       unaimedRays: bundle.unaimedSampleCount,
       blockedRays: bundle.blockedSampleCount,
       pupilFootprint,
@@ -347,15 +346,18 @@ function computeBokehFieldFootprintFromContext(
       return Math.sqrt(dx * dx + dy * dy);
     }),
   );
-  const radialProfile =
-    L.isFoldedOptics && bundle.chiefRay.reference === "annulus-pair"
-      ? annularBrightnessProfile(context.request, geometry, sensorZ)
-      : buildBokehRadialProfile(points, centroidSagittal, centroidTangential);
-  const { brightnessCharacter, centerToRimRatio } = classifyBokehBrightnessCharacter(radialProfile);
+  const { radialProfile, unavailable, ratioRange } =
+    state.traceGeometry.traversal.kind === "generalized"
+      ? foldedBrightnessProfile(context.request, geometry, sensorZ, BOKEH_MIN_VALID_SAMPLES)
+      : { radialProfile: buildBokehRadialProfile(points, centroidSagittal, centroidTangential) };
+  const brightness = unavailable
+    ? { brightnessCharacter: unavailable, centerToRimRatio: NaN }
+    : classifyBokehBrightnessCharacter(radialProfile);
 
+  const text = BOKEH_FIELD_LABELS[fieldFraction] ?? `${(fieldFraction * 100).toFixed(0)}%`;
   return {
     fieldFraction,
-    label: BOKEH_FIELD_LABELS[fieldFraction] ?? `${(fieldFraction * 100).toFixed(0)}%`,
+    label: ratioRange ? { text, ratioRange } : text,
     fieldAngleDeg: geometry.fieldAngleDeg,
     totalRays: bundle.sampleCount,
     passedRays: points.length,
@@ -369,8 +371,7 @@ function computeBokehFieldFootprintFromContext(
     transmission: pupilFootprint.transmission,
     pupilFootprint,
     radialProfile,
-    brightnessCharacter,
-    centerToRimRatio,
+    ...brightness,
     usable: true,
   };
 }
@@ -392,7 +393,7 @@ export function computeBokehFieldFootprint(
   request: AnalysisRequest,
   fieldFraction: number,
   sensorZ: number,
-): BokehFieldResult | null {
+): BokehPreviewField | null {
   assertFiniteFocusAnalysisAvailable("bokeh", request.preparedGeometry.lens);
   const L = runtimeView(request.preparedGeometry.lens);
   const { entrancePupilSemiDiameterMm: currentEPSD, stopSemiDiameterMm: currentPhysStopSD } = request.aperture;
@@ -466,7 +467,7 @@ function computeBokehPreviewFromContext(
   currentPhysStopSD: number,
   label: string,
   sampling: AnalysisSamplingOptions = {},
-): BokehPreviewResult | null {
+): BokehGridResult | null {
   let defocusDelta: number;
   if (L.isFoldedOptics) {
     if (context.direction && !context.focusFitAvailable) {
@@ -487,7 +488,7 @@ function computeBokehPreviewFromContext(
   }
   const fieldFractions = sampling.bokehFieldFractions ?? BOKEH_PREVIEW_FIELD_FRACTIONS;
 
-  const fields: BokehFieldResult[] = fieldFractions.map((fieldFraction) => {
+  const fields = fieldFractions.map((fieldFraction) => {
     const result = computeBokehFieldFootprintFromContext(
       L,
       context,
@@ -501,7 +502,7 @@ function computeBokehPreviewFromContext(
   });
 
   const usableFields = fields.filter((field) => field.usable);
-  if (usableFields.length < 1) return null;
+  if (usableFields.length < 1 && context.previewMode !== "close-focus") return null;
 
   return {
     label,
@@ -509,6 +510,26 @@ function computeBokehPreviewFromContext(
     fields,
     sharedHalfRangeMm: Math.max(BOKEH_MIN_SHARED_HALF_RANGE_MM, ...usableFields.map((field) => field.maxRadiusMm)),
     usableFieldCount: usableFields.length,
+  };
+}
+
+function foldedConfigurationGrid(result: BokehGridResult | null, fixedFocus: boolean): BokehGridResult {
+  const fields = result?.fields.length
+    ? result.fields
+    : [makeEmptyFieldResult(0, 0, 0, 0, "field-reference-unavailable")];
+  return {
+    defocusDeltaMm: NaN,
+    sharedHalfRangeMm: BOKEH_MIN_SHARED_HALF_RANGE_MM,
+    usableFieldCount: 0,
+    ...result,
+    label: fixedFocus ? "Identical to Infinity" : "Close Focus Configuration",
+    fields: fields.map((field) => ({
+      ...field,
+      label: {
+        ...(typeof field.label === "string" ? { text: field.label } : field.label),
+        source: fixedFocus ? "fixed-focus" : "distant-at-close-focus",
+      },
+    })),
   };
 }
 
@@ -537,11 +558,7 @@ export function describeBokehDefocusSide(defocusDeltaMm: number): string {
  * @param label - display label for the grid ("Infinity" or "Near Focus")
  * @returns preview grid, or null when no fields are usable
  */
-export function computeBokehPreview(
-  request: AnalysisRequest,
-  sensorZ: number,
-  label: string,
-): BokehPreviewResult | null {
+export function computeBokehPreview(request: AnalysisRequest, sensorZ: number, label: string): BokehGridResult | null {
   assertFiniteFocusAnalysisAvailable("bokeh", request.preparedGeometry.lens);
   const L = runtimeView(request.preparedGeometry.lens);
   const { entrancePupilSemiDiameterMm: currentEPSD, stopSemiDiameterMm: currentPhysStopSD } = request.aperture;
@@ -559,7 +576,8 @@ export function computeBokehPreview(
 /* ── Paired computation (main entry point) ── */
 
 /**
- * Compute both infinity-source and near-source bokeh preview grids.
+ * Compute the paired bokeh preview grids. Both grids use a distant source
+ * for folded optics, with the second traced through the close-focus layout.
  *
  * Each grid traces through its reference optical configuration (fT=0 for
  * infinity, fT=1 for near) to maintain consistent SA and vignetting. The
@@ -577,12 +595,12 @@ export function computeBokehPreview(
  *   `sensorZ = conv(1) + imgZ(1−view) − imgZ(0) + conv(0) − conv(1−view)`
  *
  * @param request - view controls, apertures and preview sampling; each source gets its own layout
- * @returns infinity and near-focus previews, each null when no fields are usable
+ * @returns infinity and near-focus previews, with a diagnostic for an unavailable folded close-focus grid
  *
- * This ensures: at viewFocusT=0 the infinity grid shows an in-focus spot
- * and the near grid shows maximum defocus; at viewFocusT=1 they swap.
+ * The two grids place their best-focus estimate at opposite ends of the
+ * focus control. On a folded path a grid still requires forward landings.
  */
-export function computeBokehPreviewPair(request: AnalysisRequest): BokehPreviewPair {
+export function computeBokehPreviewPair(request: AnalysisRequest): BokehGridPair {
   assertFiniteFocusAnalysisAvailable("bokeh", request.preparedGeometry.lens);
   const { focusT } = request.preparedGeometry;
   const L = runtimeView(request.preparedGeometry.lens);
@@ -630,6 +648,7 @@ export function computeBokehPreviewPair(request: AnalysisRequest): BokehPreviewP
    *   sensorZ = bf(1) + [imgZ(1−view) − imgZ(0)] + [bf(0) − bf(1−view)]
    * At fT=1 → complementary=0: shifts are zero → sensorZ = bf(1) → minimum RMS.
    * At fT=0 → complementary=1: shifts are maximal → large defocus.
+   * Folded optics still launch a distant source through this layout.
    */
   const complementaryFocusT = 1 - focusT;
   const complementaryContext = getContext(complementaryFocusT);
@@ -640,11 +659,11 @@ export function computeBokehPreviewPair(request: AnalysisRequest): BokehPreviewP
   // Single-configuration reflex prescriptions have identical pupils and
   // landings in both grids. Avoid a second integration at the same plane.
   if (L.isFoldedOptics && nearSensorZ === infSensorZ && Object.keys(L.varByIdx).length === 0) {
-    return { infinity, nearFocus: infinity && { ...infinity, label: "Near Focus" } };
+    return { infinity, nearFocus: foldedConfigurationGrid(infinity, true) };
   }
   const nearFocus = computeBokehPreviewFromContext(
     L,
-    nearContext,
+    L.isFoldedOptics ? { ...nearContext, previewMode: "close-focus" } : nearContext,
     nearSensorZ,
     currentEPSD,
     currentPhysStopSD,
@@ -652,5 +671,5 @@ export function computeBokehPreviewPair(request: AnalysisRequest): BokehPreviewP
     sampling,
   );
 
-  return { infinity, nearFocus };
+  return { infinity, nearFocus: L.isFoldedOptics ? foldedConfigurationGrid(nearFocus, false) : nearFocus };
 }
