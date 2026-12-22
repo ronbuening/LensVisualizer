@@ -9,7 +9,7 @@
 **Published:** September 6, 1989\
 **Example details:** Example 5 on PDF p. 7, with the section in Figure 10 and aberration curves in Figure 11.
 
-Minolta's service section for the 2604-100 and 2604-600 versions strongly identifies Example 5 with the production lens. Both show nine air-spaced spherical elements in four mechanical groups, arranged 2–2–3–2. The wide-end section matches all 18 surface vertices to 0.028 mm RMS, with a maximum difference of 0.08 mm. Examples 4, 2 and 3 differ by 1.15, 1.99 and 2.25 mm RMS, respectively. Example 1 has ten elements and differs by 2.38 mm RMS over the first 14 vertices. The 2604 model uses the Minolta A mount and covers 35 mm film. Hohner lists the later xi lens under a separate model code. (Minolta service manual 2604-100/-600, p. 1. [Minolta and Sony Alpha lens data](https://www.mhohner.de/sony-minolta/lenses.php?lang=d))
+Minolta's service section for the 2604-100 and 2604-600 versions strongly identifies Example 5 with the production lens. Both show nine air-spaced elements in four mechanical groups, arranged 2–2–3–2. The wide-end section matches all 18 surface vertices to 0.028 mm RMS, with a maximum difference of 0.08 mm. Examples 4, 2 and 3 differ by 1.15, 1.99 and 2.25 mm RMS, respectively. Example 1 has ten elements and differs by 2.38 mm RMS over the first 14 vertices. The 2604 model uses the Minolta A mount and covers 35 mm film. Hohner lists the later xi lens under a separate model code. (Minolta service manual 2604-100/-600, p. 1. [Minolta and Sony Alpha lens data](https://www.mhohner.de/sony-minolta/lenses.php?lang=d))
 
 The patent gives 82.5, 140 and 195 mm at f/4.5, f/5.5 and f/5.8. Minolta sold the lens as an 80–200 mm f/4.5–5.6. The design starts 2.5 mm longer and ends 5 mm shorter than the marked range. The fully open telephoto setting in the patent is f/5.8. (Minolta service manual 2604-100/-600, p. 1.)
 
@@ -53,7 +53,7 @@ nd = 1.51680, νd = 64.20. Glass: HOYA BSC7 equivalent. f = +35.93 mm. The more 
 
 ### L8 — Positive Meniscus
 
-nd = 1.75000, νd = 25.14. Glass unidentified. f = +58.31 mm. The convex rear face provides most of this meniscus's positive power. L8 is separated from L9 by a 1.00 mm air space.
+nd = 1.75000, νd = 25.14. Glass unidentified. f = +58.31 mm. The convex rear face provides the positive power, and the shallow concave front subtracts a little. L8 is separated from L9 by a 1.00 mm air space.
 
 ### L9 — Biconcave Negative
 
@@ -69,11 +69,11 @@ Minolta identifies the production lens as front-focusing and specifies a 1.5 m m
 
 ## Aperture and Field Coverage
 
-The service drawing places the iris 1.05 mm behind surface 8, and Minolta specifies seven blades. The model calculates the iris radius from the design aperture at each zoom position and uses clear semi-diameters estimated from the same drawing. Small clearances are retained where the drawn rims nearly touch. The modeled chief ray reaches the 21.65 mm full-frame corner. Marginal rays vignette toward the corners. The service manual gives minimum aperture as f/22 at wide and f/27 at tele. The displayed stop series runs through f/22. (Minolta service manual 2604-100/-600, p. 1. [Minolta instruction manual, PDF p. 7](https://www.cameramanuals.org/minolta_pdf/minolta_af_zoom_lenses-1988.pdf#page=7))
+The service drawing places the iris 1.05 mm behind surface 8, and Minolta specifies seven blades. The model calculates the iris radius from the design aperture at each zoom position and uses clear semi-diameters estimated from the same drawing. Small clearances are retained where the drawn rims nearly touch. The modeled chief ray reaches the 21.65 mm full-frame corner. Marginal rays vignette toward the corners. The service manual gives minimum aperture as f/22 at wide and f/27 at tele. The displayed stop series runs through f/22. (Minolta service manual 2604-100/-600, p. 1. [Minolta instruction manual, PDF p. 16](https://www.cameramanuals.org/minolta_pdf/minolta_af_zoom_lenses-1988.pdf#page=16))
 
 ## Sources
 
 - Sho Fukushima, _Telephoto Zoom Lens System_, JP H01-223410 A, Example 5 (PDF p. 7) and Figures 10–11 (PDF p. 11). [Publication lookup](https://worldwide.espacenet.com/patent/search?q=pn%3DJPH01223410A)
 - Minolta, _Minolta AF Zoom 80–200mm F4.5(22)–5.6 (2604-100) / Minolta Maxxum AF Zoom 80–200mm F4.5(22)–5.6 (2604-600)_, service manual, p. 1.
-- Minolta, _AF Zoom Lenses Instruction Manual_, PDF pp. 2 and 6–7. [Instruction manual](https://www.cameramanuals.org/minolta_pdf/minolta_af_zoom_lenses-1988.pdf)
+- Minolta, _AF Zoom Lenses Instruction Manual_, PDF pp. 2, 6–7 and 16 (specifications). [Instruction manual](https://www.cameramanuals.org/minolta_pdf/minolta_af_zoom_lenses-1988.pdf)
 - Michael Hohner, _Minolta/Konica Minolta/Sony Alpha Lens Data_, 2604-100 and xi entries. [A-mount zoom specifications](https://www.mhohner.de/sony-minolta/lenses.php?lang=d)

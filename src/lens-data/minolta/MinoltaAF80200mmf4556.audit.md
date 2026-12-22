@@ -47,4 +47,6 @@ L1 and L5 use Hikari J-SF03 as a catalog equivalent (Δnd 0.00000, Δνd −0.03
 
 ## Remaining Questions
 
-The production glass suppliers, exact clear diameters and mechanical zoom and focus curves remain undocumented. Minolta's service sheet lists an overall length of 58 mm, while Hohner reports 78 mm. The dimensions are omitted. [A-mount zoom specifications](https://www.mhohner.de/sony-minolta/lenses.php?lang=d)
+The production glass suppliers, exact clear diameters and mechanical zoom and focus curves remain undocumented.
+
+Minolta's service sheet lists an overall length of 58 mm. The specification table in Minolta's instruction manual gives 67 × 78 mm for this lens and 65 × 58 mm for the AF Zoom 35-80mm f/4-5.6, so 78 mm is taken as the correct length. [Minolta instruction manual, PDF p. 16](https://www.cameramanuals.org/minolta_pdf/minolta_af_zoom_lenses-1988.pdf#page=16)
