@@ -4,7 +4,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * US 2025/0155694 A1, Numerical Example 1 (Canon / Junya Ichimura), in millimetres.
  * The wide, middle and telephoto rows at 72.00, 120.07 and 194.00 mm are printed.
  * The other 18 zoom positions are calculated for a fixed image plane 37.13 mm behind S35.
- * Clear radii are half the printed effective diameters. The iris position is printed as
+ * Clear radii are half the printed effective diameters. Fig. 1 draws the elements with square
+ * edges, so S5, S7, S9, S11, S18, S20, S26, S29 and S32 carry flat, opaque lands from the
+ * clear radius out to the other face of the same element. The iris position is printed as
  * S16, 0.40 mm ahead of S17; its opening is calculated for f/2.90 across the zoom.
  * The S23–S24 resin layer forms a replica asphere on L12 and counts with that glass
  * substrate as one element. The prescription covers infinity focus.
@@ -326,6 +328,7 @@ const LENS_DATA = {
       label: "5",
       R: 280.505,
       sd: 31.575,
+      rimExtensionSd: 32.035,
     },
     {
       label: "6",
@@ -339,6 +342,7 @@ const LENS_DATA = {
       R: -798.337,
       d: 0.2,
       sd: 22.35,
+      rimExtensionSd: 23.155,
     },
     {
       label: "8",
@@ -351,6 +355,7 @@ const LENS_DATA = {
       label: "9",
       R: 38.096,
       sd: 18.215,
+      rimExtensionSd: 20.91,
     },
     {
       label: "10",
@@ -363,6 +368,7 @@ const LENS_DATA = {
       label: "11",
       R: 61.389,
       sd: 16.52,
+      rimExtensionSd: 17.28,
     },
     {
       label: "12",
@@ -413,6 +419,7 @@ const LENS_DATA = {
       R: -70.106,
       d: 0.2,
       sd: 17.555,
+      rimExtensionSd: 17.94,
       asphere: {
         K: 0,
         A4: 0.00000338559,
@@ -433,6 +440,7 @@ const LENS_DATA = {
       R: 35.344,
       d: 4.34,
       sd: 16.05,
+      rimExtensionSd: 16.87,
     },
     {
       label: "21",
@@ -479,6 +487,7 @@ const LENS_DATA = {
       label: "26",
       R: -541.557,
       sd: 14.67,
+      rimExtensionSd: 15.155,
     },
     {
       label: "27",
@@ -498,6 +507,7 @@ const LENS_DATA = {
       label: "29",
       R: 26.939,
       sd: 12.9,
+      rimExtensionSd: 13.495,
     },
     {
       label: "30A",
@@ -532,6 +542,7 @@ const LENS_DATA = {
       R: -48.413,
       d: 1.3,
       sd: 15.625,
+      rimExtensionSd: 16.125,
       medium: 18,
     },
     {

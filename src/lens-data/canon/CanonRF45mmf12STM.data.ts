@@ -9,8 +9,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * unpublished variant.
  *
  * The infinity prescription, stop position and camera-side filter spacings are in millimetres as printed.
- * The lens and filter clear radii are half the printed effective diameters. The iris radius is calculated
- * from the Table 1 f-number of 1.224. The traced half-field reaches the printed 20.22 mm image height.
+ * The lens and filter clear radii are half the printed effective diameters. Fig. 3 draws the elements with
+ * square edges, so S3, S5, S7, S9, S12 and S14 carry flat, opaque lands from the clear radius out to the
+ * other face of the same element. The iris radius is calculated from the Table 1 f-number of 1.224.
+ * The traced half-field reaches the printed 20.22 mm image height.
  */
 const LENS_DATA = {
   schema: 2,
@@ -155,13 +157,13 @@ const LENS_DATA = {
   surfaces: [
     { label: "1", R: 63.146, d: 6.04, sd: 19.37, medium: 1 },
     { label: "2", R: -144.139, d: 1.45, sd: 18.64, medium: 2 },
-    { label: "3", R: 98.192, d: 0.2, sd: 17.05 },
+    { label: "3", R: 98.192, d: 0.2, sd: 17.05, rimExtensionSd: 18.64 },
     { label: "4", R: 22.941, d: 7.13, sd: 16.105, medium: 3 },
-    { label: "5", R: 36.161, d: 0.44, sd: 14.305 },
+    { label: "5", R: 36.161, d: 0.44, sd: 14.305, rimExtensionSd: 16.105 },
     { label: "6", R: 40.224, d: 1.25, sd: 14.245, medium: 4 },
-    { label: "7", R: 15.612, d: 8.59, sd: 12.06 },
+    { label: "7", R: 15.612, d: 8.59, sd: 12.06, rimExtensionSd: 14.245 },
     { label: "STO", R: "flat", d: 5.93 },
-    { label: "9", R: -20.715, d: 1, sd: 11.42, medium: 5 },
+    { label: "9", R: -20.715, d: 1, sd: 11.42, rimExtensionSd: 13, medium: 5 },
     { label: "10", R: 29.09, d: 8.1, sd: 13, medium: 6 },
     { label: "11", R: -38.091, d: 0.6, sd: 13.38 },
     {
@@ -169,6 +171,7 @@ const LENS_DATA = {
       R: -59.962,
       d: 3,
       sd: 13.295,
+      rimExtensionSd: 14.555,
       medium: 7,
       asphere: { K: 0, A4: -4.08513e-6, A6: 9.87225e-9, A8: -2.9101e-10, A10: 1.81417e-12, A12: -3.34519e-15 },
     },
@@ -179,7 +182,7 @@ const LENS_DATA = {
       sd: 14.555,
       asphere: { K: 0, A4: 1.68915e-6, A6: -1.66585e-9, A8: -1.15871e-10, A10: 9.95219e-13, A12: -1.82759e-15 },
     },
-    { label: "14", R: 278.856, d: 5.49, sd: 16.45, medium: 8 },
+    { label: "14", R: 278.856, d: 5.49, sd: 16.45, rimExtensionSd: 17, medium: 8 },
     { label: "15", R: -47.24, d: 2, sd: 17 },
     { label: "16", R: 53.158, d: 4.38, sd: 18.97, medium: 9 },
     { label: "17", R: 122.609, d: 22.14, sd: 18.895 },

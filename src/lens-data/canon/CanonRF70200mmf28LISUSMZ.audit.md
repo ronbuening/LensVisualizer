@@ -26,6 +26,20 @@ All 21 infinity zoom positions pass the surface geometry check and reach the ful
 
 - **Intermediate zoom positions.** The 72.00, 120.07 and 194.00 mm positions are printed in full. The 18 intermediate positions follow calculated travel at constant 217.11 mm track. B1, B5, B7 and B9 stay fixed, and B6 and B8 each reverse once. The fixed image plane follows the printed 37.13 mm back-focus spacing. The maximum paraxial residual is 0.0163 mm between positions with spacings rounded to 0.0001 mm.
 - **Iris opening.** S16 has a printed effective diameter of 34.39 mm. The model calculates its paraxial opening radius from f/2.90, giving approximately 16.91–16.96 mm through the zoom. The real axial marginal ray reaches 17.13–17.19 mm at the stop.
+- **Element edges.** The patent prints effective diameters and gives no outer diameters. Fig. 1 draws every element with one straight edge, 0.8–1.2 mm beyond the larger printed clear radius of its two faces. The model keeps the printed clear radii. Where the two faces of an element differ by more than 0.3 mm and the smaller one faces air, that face carries a flat, opaque land out to the height of the other. At the cemented L15–L16 pair the land ends at the 13.495 mm radius of the joint.
+
+| Surface | Element | Clear radius (mm) | Land to (mm) |
+| ------- | ------- | ----------------: | -----------: |
+| 5       | L3      |            31.575 |       32.035 |
+| 7       | L4      |            22.350 |       23.155 |
+| 9       | L5      |            18.215 |       20.910 |
+| 11      | L6      |            16.520 |       17.280 |
+| 18      | L9      |            17.555 |       17.940 |
+| 20      | L10     |            16.050 |       16.870 |
+| 26      | L14     |            14.670 |       15.155 |
+| 29      | L16     |            12.900 |       13.495 |
+| 32      | L18     |            15.625 |       16.125 |
+
 - **Dispersion.** The 18 glass media use catalog equivalents within 0.0001 in d-line index and 0.15 in Abbe number. Ohara S-FPL55 agrees with the printed 1.43875/94.7 to that precision. The 1.58946/30.6 resin has no matching catalog entry.
 
 ## Product Identification
@@ -37,6 +51,13 @@ Canon’s optical section fits Numerical Example 1 to 0.19 mm RMS, with a maximu
 - The surface table is reproduced as printed. Its effective-diameter column is halved for the 34 refracting clear radii. Paragraph [0064] calls the effective dimension a radius, but the table heading and the axial marginal heights at the long end support diameters. The S13–S14 clear rims occupy about 91.1% of their 3.46 mm axial gap. The geometry allowance of 91.2% preserves those printed radii with positive separation.
 - The half-angles of 16.72°, 10.21° and 6.36° in the summary table are the angles calculated from image height and focal length. Table 3 gives the real ray angles for the 21.64 mm image height.
 - The model uses the patent’s f/2.90 prescription and infinity spacings. The production stop scale runs from f/2.8 to f/22. Canon’s minimum distances of 0.49 m at 70 mm and 0.68 m at 200 mm are recorded as product specifications. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf544.html)
+
+2026-12-22 rim review:
+
+- The clear radii stay at half the printed effective diameters. Fig. 1 measures 8.1 pixels per mm on the original 300 dpi sheet from the first to the last lens vertex. The drawn curves follow the prescription at the same scale in both directions.
+- Surfaces 5, 7, 9, 11, 18, 20, 26, 29 and 32 gain flat lands to 32.035, 23.155, 20.91, 17.28, 17.94, 16.87, 15.155, 13.495 and 16.125 mm. The figure draws separate flats beside the curves of surfaces 9, 11, 20, 29 and 32. The longest, at surface 9, runs from about 18.9 to 21.8 mm. The other four faces belong to elements drawn with one straight edge, and their flats are too short to separate from the curve. Canon's optical section shows the same square edges, with L1 slightly taller than L2.
+- The front doublet and the stabilizing group keep their edges without lands, because a land beyond the cemented joint would leave a notch there. The differences of 0.16–0.27 mm at surfaces 3, 13, 14 and 30 are no wider than the figure's drawn line.
+- Corner illumination is unchanged at 42.4%, 41.4% and 38.5% of the pupil area at the wide, middle and telephoto positions. Every field at all 21 zoom positions matches the earlier rims. The aperture stays f/2.90 and the full-frame corner is reached throughout.
 
 ## Remaining Questions
 

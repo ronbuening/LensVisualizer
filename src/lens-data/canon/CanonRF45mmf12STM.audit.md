@@ -27,6 +27,17 @@ The surfaces show no edge interference or axial aperture limit at the stated f-n
 ## Values Not Printed in the Patent
 
 - **Iris radius.** Surface 8 is the printed stop position. The 23.43 mm effective diameter corresponds to an 11.715 mm radius. The calculated real axial marginal ray meets the stop at 11.716 mm at f/1.224. Paraxial stop sizing from the same f-number gives 11.909 mm. The model uses the latter iris sizing with the printed lens and filter clear radii.
+- **Element edges.** The patent prints effective diameters and gives no outer diameters. Fig. 3 draws every element with one straight edge, 0.9–1.1 mm beyond the larger printed clear radius of the element or cemented pair. The model keeps the printed clear radii. The smaller air-facing face of an element carries a flat, opaque land out to the height of the other face. At the two cemented pairs the land ends at the radius of the joint.
+
+| Surface | Element | Clear radius (mm) | Land to (mm) |
+| ------- | ------- | ----------------: | -----------: |
+| 3       | L2      |            17.050 |       18.640 |
+| 5       | L3      |            14.305 |       16.105 |
+| 7       | L4      |            12.060 |       14.245 |
+| 9       | L5      |            11.420 |       13.000 |
+| 12      | L7      |            13.295 |       14.555 |
+| 14      | L8      |            16.450 |       17.000 |
+
 - **Focus and magnification.** The patent describes forward motion of L1–L8 with the stop and a fixed L9. The only tabulated state is infinity. The magnification quoted for comparison with Canon is calculated at 0.45 m from object to image.
 - **Dispersion curves.** L1, L3 and L6 match Hoya TAFD35. L2 matches Ohara S-TIM28, L5 Hikari J-SFH5, L8 Ohara S-LAH55VS, L9 Ohara S-LAL14 and the filter Ohara S-BSL7. The L7 resin matches K26R-25. All seven catalog rows agree within 0.0001 in nd and 0.15 in νd. L4 retains its printed material pair without a catalog grade assignment.
 
@@ -39,6 +50,13 @@ Canon's nine elements in seven groups agree with the two cemented pairs in Fig. 
 ## Corrections, 2026-12-22
 
 The prescription is reproduced as printed. The field uses the traced angle that reaches the published image height. Canon's f/1.2–16 aperture range, nine blades and 0.45 m minimum focus describe the product. The printed design aperture and infinity spacings describe the example. [Canon specification sheet, p. 1](https://s7d1.scene7.com/is/content/canon/RF45-F12-STM-Lens-Spec-Sheetpdf)
+
+2026-12-22 rim review:
+
+- The clear radii stay at half the printed effective diameters. Fig. 3 measures 22.2 pixels per mm on the original sheet from the first to the last lens vertex. The drawn curves follow the prescription at the same scale in both directions.
+- Surfaces 3, 5, 7, 9, 12 and 14 gain flat lands to 18.64, 16.105, 14.245, 13.00, 14.555 and 17.00 mm. The figure draws flats beside the curves of surfaces 3, 5, 7, 9 and 12, running to 20.4, 17.1, 15.2, 14.4 and 15.5 mm. Surface 14 is nearly flat, and L8 is drawn with one straight edge. Canon's optical section shows the same square edges, with clear flats at surfaces 7 and 9 beside the diaphragm.
+- The front doublet still tapers from 19.37 mm at surface 1 to 18.64 mm at the joint, because a land beyond the joint would leave a notch there. L9 needs no land, as its two radii differ by 0.075 mm.
+- Transmission is unchanged at every field, with about 16% of the pupil area at the 26.04° field edge. The aperture stays f/1.224.
 
 ## Remaining Questions
 
