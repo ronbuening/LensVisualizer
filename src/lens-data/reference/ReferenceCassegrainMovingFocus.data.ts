@@ -16,7 +16,7 @@
 
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
-export default {
+const LENS_DATA = {
   schema: 2,
   key: "reference-cassegrain-moving-focus",
   maker: "Reference",
@@ -95,3 +95,5 @@ export default {
   ],
   layout: { scFill: 0.62, yScFill: 0.5 },
 } satisfies LensDataV2Input;
+
+export default LENS_DATA;
