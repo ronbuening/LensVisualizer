@@ -42,6 +42,7 @@ The optical table is reproduced as printed. The catalog gives Nikon's 18–135 m
 
 - The rims were compared again with Nikon's section, which governs the outlines, and with Fig. 11. Every clear radius is within 0.05 mm of Nikon's drawing except the 0.1 mm trim at S13. No clear radius changed.
 - Opaque flats were added where Nikon draws a vertical edge outside the curve: S10 from 10.2 to 10.5 mm, S13 from 9.4 to 9.8 mm, S20 from 7.5 to 7.7 mm and S21 from 7.7 to 8.0 mm.
+- Nikon draws a short vertical shoulder at L11's cemented joint, from about 25.3 to 26.0 mm from the optical axis, before the bevel. The model omits the shoulder. [Nikon, _NIKKOR Lenses_, 17 October 2006, p. 10 (PDF p. 6)](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
 - Nikon draws a short flat and then a cone behind L21, from the S8 rim out to 15.5 mm. A vertical flat at S8 would run into L22, whose front rim reaches the same plane, so the model joins the S8 rim to the front rim with a straight edge.
 - Nikon also draws a flat on L53 outside S28 and S29, from 11.0 to 12.3 mm. That edge belongs to the glass behind the resin layer. An extension of the resin face would draw a thin fin in its place, so it is left out.
 - Corner illumination is unchanged at 66.3% at 18.5 mm, 83.6% at 50 mm and 57.6% at 131 mm.

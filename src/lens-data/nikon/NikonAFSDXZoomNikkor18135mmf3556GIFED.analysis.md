@@ -6,7 +6,8 @@
 **Title:** Zoom lens system\
 **Inventor:** Satoshi Hayakawa\
 **Assignee:** Nikon Corporation\
-**Filed:** 31 August 2006 (US 11/513,123)\
+**Application Number:** 11/513,123\
+**Filed:** 31 August 2006\
 **Priority:** 28 September 2005 (JP 2005-282918)\
 **Published:** 29 March 2007 as US 2007/0070521 A1\
 **Granted:** 9 October 2007\
@@ -113,6 +114,15 @@ Both aspheres are on the subject-facing resin surfaces. Table 6 uses κ in the s
 | ----------- | -------------: | -------------: | --------------: | --------------: |
 | S6A (L21r)  |  7.2110 × 10⁻⁶ | −2.4658 × 10⁻⁸ |  4.8081 × 10⁻¹¹ | −4.1934 × 10⁻¹⁴ |
 | S28A (L53r) | −1.1950 × 10⁻⁵ | −1.9057 × 10⁻⁹ | −1.2060 × 10⁻¹⁰ |  6.8160 × 10⁻¹³ |
+
+## Conditional Expressions
+
+The two conditions relate the wide-to-telephoto travel $X_1$ of G1 toward the subject to the combined wide-end focal length $f_{12W}$ of G1 and G2 and to the wide-end focal length $f_W$ of the full lens. Example 6 satisfies both conditions, and the calculated ratios round to the values printed in Table 6. [US 7,280,286 B2, cols. 4–5 and Table 6](https://patents.google.com/patent/US7280286B2/en#description)
+
+| Condition         | Required value                | Example value |
+| ----------------- | ----------------------------- | ------------: |
+| (1) $f_{12W}/X_1$ | $-0.37 < f_{12W}/X_1 < -0.20$ |        −0.336 |
+| (2) $X_1/f_W$     | $2.32 < X_1/f_W$              |         3.105 |
 
 ## Sources
 
