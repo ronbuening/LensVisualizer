@@ -73,7 +73,7 @@ const LENS_DATA = {
       diagramLabel: "L3",
       focalLengthMm: 70.17,
       glass: "M-BACD5N (HOYA)",
-      role: "Weak positive meniscus with an aspherical front face that corrects spherical aberration in G1.",
+      role: "Weak positive meniscus with an aspherical front face that corrects outward coma and helps balance spherical aberration.",
     },
     {
       id: 4,

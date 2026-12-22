@@ -46,7 +46,7 @@ The concave front and high-dispersion glass give this element negative power tha
 
 nd = 1.58913, νd = 61.2. Glass equivalent M-BACD5N (Hoya). f = +70.17 mm.
 
-The weakest positive element in G1 carries the front unit's asphere. Its more negative front sag toward the edge thickens the element relative to the corresponding sphere and helps balance spherical aberration across the zoom.
+The weakest positive element in G1 carries the front unit's asphere. Its more negative front sag toward the edge thickens the element relative to the corresponding sphere. The patent uses this departure to correct the outward coma that arises in the front unit, and it also helps balance spherical aberration.
 
 ### L4 — Positive Meniscus
 
@@ -58,7 +58,7 @@ The sharply curved rear face supplies most of this element's power and completes
 
 nd = 1.58913, νd = 61.2. Glass equivalent M-BACD5N (Hoya). f = +46.28 mm.
 
-The first element of G2 has a positive aspheric departure on its front face, making the edge thinner than its spherical counterpart. The patent uses this surface to balance spherical aberration and reduce wide-end distortion.
+The first element of G2 has a positive aspheric departure on its front face, making the edge thinner than its spherical counterpart. The patent uses this surface to correct the positive distortion of the wide end. It adds that the two aspheres act in opposite directions on spherical aberration and astigmatism, so neither aberration is strongly affected.
 
 ### L6 — Negative Meniscus
 
@@ -78,11 +78,11 @@ The prescription gives helium d-line indices and Abbe numbers. The air-spaced cr
 
 ## Focus Mechanism
 
-The patent describes moving the front unit toward the subject for focusing and gives only infinity spacings. Konica describes a separate tele-macro position that moves the rear unit with the helicoid and moves the front unit through a combination of helicoid and cam motion. The reports give neither the minimum object-to-film distance nor the reproduction ratio. The modeled zoom is at infinity throughout. [Patent description](https://patents.google.com/patent/JPH04134410A/en) · [Konica Technical Report 6, p. 48, §3.2 and Fig. 8](https://research.konicaminolta.com/jp/pdf/technology_report/1993/pdf/7.pdf)
+The patent describes moving the front unit toward the subject for focusing and gives only infinity spacings. Konica describes a separate tele-macro position that moves the rear unit with the helicoid and moves the front unit through a combination of helicoid and cam motion. The reports give neither the minimum object-to-film distance nor the reproduction ratio. KAERU Camera Station, an independent reference, lists autofocus from 1 m to infinity and a macro range of 0.6–1 m fixed at 70 mm. The modeled zoom is at infinity throughout, with no focus travel. [Patent description](https://patents.google.com/patent/JPH04134410A/en) · [Konica Technical Report 6, p. 48, §3.2 and Fig. 8](https://research.konicaminolta.com/jp/pdf/technology_report/1993/pdf/7.pdf) · [KAERU Camera Station, BM-310Z focus ranges](https://kaerushashinki.co.jp/museum/film/konica-minolta-konica-big-mini-bm-310z/)
 
 ## Aspherical Surfaces
 
-S5A on L3 and S9A on L5 are the object-facing surfaces of Konica's two molded-glass elements. The patent's $kappa$ is the conic constant $K$, with $1+K$ inside the square root. The polynomial terms add even powers of the radial height to the conic sag. [Patent, p. 5](https://patents.google.com/patent/JPH04134410A/en) · [Konica Technical Report 6, §2.1–2.2](https://research.konicaminolta.com/jp/pdf/technology_report/1993/pdf/7.pdf)
+S5A on L3 and S9A on L5 are the object-facing surfaces of Konica's two molded-glass elements. The patent's $\kappa$ is the conic constant $K$, with $1+K$ inside the square root. The polynomial terms add even powers of the radial height to the conic sag. [Patent, p. 5](https://patents.google.com/patent/JPH04134410A/en) · [Konica Technical Report 6, §2.1–2.2](https://research.konicaminolta.com/jp/pdf/technology_report/1993/pdf/7.pdf)
 
 | Surface |        K |      A4 (mm⁻³) |     A6 (mm⁻⁵) |      A8 (mm⁻⁷) |
 | ------- | -------: | -------------: | ------------: | -------------: |
