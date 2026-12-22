@@ -3,17 +3,18 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * JP 2022-067732 A, Numerical Example 3, Yutaka Kamimura for Sigma Corporation.
  * The prescription is in millimetres as published. The 28.81, 40.01 and
- * 67.69 mm infinity positions are printed. The 5 intervening positions
+ * 67.69 mm infinity positions are printed. The 7 intervening positions
  * use calculated spacings for the fixed image plane. Figure 15 supplies the
  * clear radii, with small reductions where adjacent rims nearly touch.
  * The iris position is printed and its opening is calculated for f/2.92.
  *
  * Example 3 is the closest published design. The element count, order, glass
- * markings and fixed rear group agree with Sigma's section. Differences in
- * radii and spacings give 0.96 mm RMS across 28 axial vertices, including
- * differences at S1, S14 and S27 and in the S20–S21 air gap. The comparison
- * identifies a related design, and the exact production prescription remains
- * unconfirmed. Example 5 has a curved S18 and separates L15 and L16 on zooming.
+ * markings and L15–L16 rim contact agree with Sigma's section. After fitting
+ * the drawing's scale, the axial vertices differ by 0.96 mm RMS over 28 points,
+ * with clear differences at S1, S14 and S27 and in the S20–S21 air gap. The
+ * comparison identifies a related design, and the exact production prescription
+ * remains unconfirmed. Example 5 has a curved S18 and separates L15 and L16 on
+ * zooming.
  */
 
 const LENS_DATA = {
@@ -534,6 +535,14 @@ const LENS_DATA = {
         published: false,
       },
       {
+        focalLengthMm: 49.2223,
+        published: false,
+      },
+      {
+        focalLengthMm: 55.4387,
+        published: false,
+      },
+      {
         focalLengthMm: 61.9523,
         published: false,
       },
@@ -559,6 +568,8 @@ const LENS_DATA = {
         [6.6762, 6.6762],
         [8.93, 8.93],
         [11.214, 11.214],
+        [14.6653, 14.6653],
+        [18.1733, 18.1733],
         [21.4765, 21.4765],
         [24.1, 24.1],
       ],
@@ -572,6 +583,8 @@ const LENS_DATA = {
         [8.3663, 8.3663],
         [7.09, 7.09],
         [5.975, 5.975],
+        [4.5911, 4.5911],
+        [3.3698, 3.3698],
         [2.3154, 2.3154],
         [1.52, 1.52],
       ],
@@ -585,6 +598,8 @@ const LENS_DATA = {
         [5.6443, 5.6443],
         [5.15, 5.15],
         [4.7297, 4.7297],
+        [4.222, 4.222],
+        [3.7867, 3.7867],
         [3.4204, 3.4204],
         [3.15, 3.15],
       ],
@@ -598,6 +613,8 @@ const LENS_DATA = {
         [19.5912, 19.5912],
         [19.5884, 19.5884],
         [19.5885, 19.5885],
+        [19.5897, 19.5897],
+        [19.5925, 19.5925],
         [19.597, 19.597],
         [19.602, 19.602],
       ],
@@ -611,6 +628,8 @@ const LENS_DATA = {
         [2.4666, 2.4666],
         [2.5, 2.5],
         [2.5065, 2.5065],
+        [2.4417, 2.4417],
+        [2.3049, 2.3049],
         [2.1091, 2.1091],
         [1.9, 1.9],
       ],
@@ -624,6 +643,8 @@ const LENS_DATA = {
         [11.8274, 11.8274],
         [13.4638, 13.4638],
         [15.0246, 15.0246],
+        [17.2093, 17.2093],
+        [19.3581, 19.3581],
         [21.3837, 21.3837],
         [23.0231, 23.0231],
       ],
