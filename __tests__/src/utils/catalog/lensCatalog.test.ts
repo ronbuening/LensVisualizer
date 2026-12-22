@@ -18,6 +18,7 @@ import {
   TELECONVERTER_CATALOG,
   resolveLensSystemData,
   resolveTeleconverterKey,
+  teleconverterOptionsForLens,
 } from "../../../../src/utils/catalog/teleconverterCatalog.js";
 import type { LensDataV2Input, TeleconverterDataV2Input } from "../../../../src/types/lensDataV2.js";
 import { fileURLToPath } from "node:url";
@@ -215,5 +216,27 @@ describe("lensCatalog and teleconverterCatalog — canonical ingest", () => {
       }
     }
     expect(pairs).toBeGreaterThan(0);
+  });
+
+  it("fits converters to a lens whose prescription arrives after the first lookup", () => {
+    /* In the browser a lookup can come before the fetch; an empty answer must not be remembered. */
+    const pair = ALL_CATALOG_KEYS.flatMap((lensKey) =>
+      ALL_TELECONVERTER_KEYS.filter((key) => resolveTeleconverterKey(lensKey, key) === key).map((key) => [
+        lensKey,
+        key,
+      ]),
+    )[0];
+    const [hostKey, converterKey] = pair;
+    const lateKey = "lens-fetched-later";
+    expect(resolveTeleconverterKey(lateKey, converterKey)).toBeNull();
+    expect(teleconverterOptionsForLens(lateKey, converterKey)).toEqual([]);
+
+    LENS_CATALOG[lateKey] = LENS_CATALOG[hostKey];
+    try {
+      expect(resolveTeleconverterKey(lateKey, converterKey)).toBe(converterKey);
+      expect(teleconverterOptionsForLens(lateKey, converterKey).map((option) => option.key)).toContain(converterKey);
+    } finally {
+      Reflect.deleteProperty(LENS_CATALOG, lateKey);
+    }
   });
 });

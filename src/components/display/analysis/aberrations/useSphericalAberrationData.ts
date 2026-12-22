@@ -1,8 +1,8 @@
 import { useMemo } from "react";
-import { createAnalysisRequest, createAnalysisComputationContext } from "../../../../optics/analysis.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../../hooks/useAnalysisJob.js";
+import { createAnalysisRequest } from "../../../../optics/analysis.js";
 import { stateWithZ } from "../../../../optics/optics.js";
 import usePreparedAnalysisState from "../usePreparedAnalysisState.js";
-import { probe } from "../../../../utils/perfProbe.js";
 import type { PreparedOpticalState } from "../../../../optics/types.js";
 import type { AnalysisComputationContext } from "../../../../optics/analysis.js";
 import type { RuntimeLens } from "../../../../types/optics.js";
@@ -37,25 +37,21 @@ export default function useSphericalAberrationData({
     aberrationT,
     preparedState: analysisContext?.preparedState ?? preparedState,
   });
+  const sharedRequest = useTabAnalysisRequest(analysisContext);
   const request = useMemo(
     () =>
-      analysisContext?.request ??
+      sharedRequest ??
       createAnalysisRequest({
         preparedState: preparedState ? state : stateWithZ(state, zPos),
         dynamicEFL: L.EFL,
         currentEPSD,
         currentPhysStopSD,
       }),
-    [analysisContext, preparedState, state, zPos, L, currentEPSD, currentPhysStopSD],
+    [sharedRequest, preparedState, state, zPos, L, currentEPSD, currentPhysStopSD],
   );
-  const context = useMemo(
-    () => analysisContext ?? createAnalysisComputationContext(request),
-    [analysisContext, request],
-  );
-  return useMemo(() => {
-    const saResult = probe("computeSphericalAberration", () => context.computeSphericalAberration());
-    const saProfile = context.computeSAProfile();
-    const saBlurCharacter = context.computeSphericalAberrationBlurCharacter();
-    return { saResult, saProfile, saBlurCharacter };
-  }, [context]);
+  const context = analysisContext ?? request;
+  const { data: saResult } = useAnalysisJob("computeSphericalAberration", context);
+  const { data: saProfile } = useAnalysisJob("computeSAProfile", context);
+  const { data: saBlurCharacter } = useAnalysisJob("computeSphericalAberrationBlurCharacter", context);
+  return { saResult, saProfile, saBlurCharacter };
 }

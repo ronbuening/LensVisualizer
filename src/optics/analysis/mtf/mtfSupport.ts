@@ -1,5 +1,7 @@
 /** MTF capability checks are per optical state, not per-lens rollout flags. */
+import { isAxialImagePlane } from "../../prescription/interactions.js";
 import type {
+  MtfMethod,
   MtfOptions,
   MtfRequestOptions,
   MtfSpectralLine,
@@ -14,6 +16,7 @@ import { measuredLineAbbe } from "../../chromatic/materialResolver.js";
 import { LINE_NM } from "../../chromatic/spectralLines.js";
 import type { PreparedGeometry } from "../../types.js";
 import { mtfFiniteConjugate, mtfFiniteObjectPoint } from "./mtfConjugates.js";
+import { isFiniteOnlyFocus } from "../../state/focusDistance.js";
 import {
   MTF_DEFAULT_GRID_CAP,
   MTF_ESTIMATED_DISPERSION_MAX_VD,
@@ -60,8 +63,7 @@ const SCALE_NOTE_FRACTION = 0.1;
 const UNSUPPORTED_PATH_MESSAGES: Record<MtfUnsupportedPathReason, string> = {
   "fisheye-projection":
     "MTF is unavailable for fisheye projections; the field axis needs a projection mapping rather than image height along one meridian.",
-  "folded-path":
-    "MTF is unavailable for folded or mirror paths; diffraction needs optical-path lengths through the reflections.",
+  "folded-path": "Geometric MTF on a generalized path requires coaxial surfaces.",
   "annular-aperture":
     "MTF is unavailable for annular apertures; diffraction needs optical-path differences across the central obstruction.",
   "diffractive-surface":
@@ -335,8 +337,7 @@ export function resolveMtfOptions(request: AnalysisRequest, options: MtfRequestO
 }
 
 /**
- * Whether the MTF's pupil launch and footprint model the state's light path: centred, sequential and refractive, with
- * no fisheye projection, diffractive or annular surface, or mirror.
+ * Whether the sequential refractive pupil and footprint model applies. Shared with vignetting's fast path.
  *
  * @param state - prepared optical state
  * @returns true when `prepareMtfFieldLaunch` and `findMtfFieldFootprint` apply
@@ -350,6 +351,32 @@ export function mtfSequentialRefractivePath(state: PreparedGeometry): boolean {
   );
 }
 
+const FOLDED_DIFFRACTION_REASON =
+  "Diffraction-corrected MTF is unavailable here. The sheared-ray estimator reads phase from landings along the shear, which gives incorrect phase across a central obstruction. The estimator still needs validation on folded paths and optical-path capture through reflections.";
+
+/**
+ * Resolve the method for a display request without changing the stored choice.
+ *
+ * @param state - prepared optical state
+ * @param preferred - reader's preferred MTF method
+ * @returns the usable method and the reason to disable diffraction, when applicable
+ */
+export function resolveMtfMethod(
+  state: PreparedGeometry,
+  preferred: MtfMethod,
+): {
+  method: MtfMethod;
+  diffractionUnavailable: string | null;
+} {
+  const diffractionUnavailable =
+    state.traceGeometry.traversal.kind === "generalized"
+      ? FOLDED_DIFFRACTION_REASON
+      : (state.surfaces[state.lens.stop.surfaceIndex]?.innerSd ?? 0) > 0
+        ? "Diffraction-corrected MTF is unavailable because the sheared-ray estimator gives incorrect phase across a central obstruction."
+        : null;
+  return { method: diffractionUnavailable ? "geometric" : preferred, diffractionUnavailable };
+}
+
 /**
  * Whether the image plane is perpendicular to the optical axis, as image-space direction cosines assume.
  *
@@ -357,8 +384,7 @@ export function mtfSequentialRefractivePath(state: PreparedGeometry): boolean {
  * @returns true for an axial image plane
  */
 export function mtfAxialImagePlane(state: PreparedGeometry): boolean {
-  const [x, y, z] = state.imagePlane.normal;
-  return !(Math.abs(x) > 1e-10 || Math.abs(y) > 1e-10 || z <= 0);
+  return isAxialImagePlane(state.imagePlane);
 }
 
 /**
@@ -423,14 +449,22 @@ export function assessMtfSupport(
       `Single-wavelength MTF requires a finite wavelength from ${MTF_MIN_WAVELENGTH_NM} to ${MTF_MAX_WAVELENGTH_NM} nm.`,
     );
   }
+  const generalized = state.traceGeometry.traversal.kind === "generalized";
   const rejectPath = (): MtfSupport => {
     const pathReasons: MtfUnsupportedPathReason[] = [];
     if (lens.source.projection?.kind?.startsWith("fisheye")) pathReasons.push("fisheye-projection");
-    if (lens.flags.isFoldedOptics || state.surfaces.some((s) => s.interaction.type === "reflect"))
+    if (
+      (generalized && state.surfaces.some((s) => s.profile.kind === "tilted-plane")) ||
+      (!generalized && (lens.flags.isFoldedOptics || state.surfaces.some((s) => s.interaction.type === "reflect")))
+    )
       pathReasons.push("folded-path");
-    if (state.surfaces.some((s) => (s.innerSd ?? 0) > 0)) pathReasons.push("annular-aperture");
+    if (!generalized && state.surfaces.some((s, i) => i !== lens.stop.surfaceIndex && (s.innerSd ?? 0) > 0))
+      pathReasons.push("annular-aperture");
     if (state.surfaces.some((s) => s.diffractive)) pathReasons.push("diffractive-surface");
-    if (state.surfaces.some((s) => s.interaction.type !== "refract" && s.interaction.type !== "reflect"))
+    if (
+      !generalized &&
+      state.surfaces.some((s) => s.interaction.type !== "refract" && s.interaction.type !== "reflect")
+    )
       pathReasons.push("blocking-surface");
     const [x, y, z] = state.imagePlane.normal;
     if (Math.abs(x) > 1e-10 || Math.abs(y) > 1e-10) pathReasons.push("tilted-image-plane");
@@ -440,20 +474,42 @@ export function assessMtfSupport(
       pathReasons,
     };
   };
-  if (!mtfSequentialRefractivePath(state)) {
+  const needsPathCheck =
+    lens.source.projection?.kind?.startsWith("fisheye") ||
+    (generalized
+      ? state.surfaces.some((s) => s.diffractive || s.profile.kind === "tilted-plane")
+      : lens.flags.isFoldedOptics ||
+        state.surfaces.some(
+          (s, i) =>
+            s.diffractive || s.interaction.type !== "refract" || (i !== lens.stop.surfaceIndex && (s.innerSd ?? 0) > 0),
+        ));
+  if (needsPathCheck) {
     const path = rejectPath();
     // Axial conjugacy needs no field projection, but every other prerequisite still applies.
-    if (!checks.axialConjugateAudit || path.pathReasons!.some((reason) => reason !== "fisheye-projection")) return path;
+    if (path.pathReasons!.some((reason) => !checks.axialConjugateAudit || reason !== "fisheye-projection")) return path;
   }
   if (options.movementActive) return reject("active-movement", "MTF is unavailable while tilt or shift is active.");
   if (!mtfAxialImagePlane(state)) return rejectPath();
-  if (state.focusT !== 0) {
-    const conjugate = mtfFiniteConjugate(state);
+  if (options.method === "diffraction") {
+    const { diffractionUnavailable } = resolveMtfMethod(state, options.method);
+    if (diffractionUnavailable) return reject("method-unavailable", diffractionUnavailable);
+  }
+  const finiteOnly = isFiniteOnlyFocus(lens);
+  if (finiteOnly || state.focusT !== 0) {
+    if (generalized) {
+      return reject(
+        "finite-conjugate-unavailable",
+        "MTF on this optical path is available at infinity focus only: finite-distance launch is not modelled yet.",
+      );
+    }
+    const conjugate = (state.surfaces[lens.stop.surfaceIndex]?.innerSd ?? 0) > 0 ? null : mtfFiniteConjugate(state);
     // The audit validates both distance conventions after these shared eligibility checks.
     if (!conjugate || (!checks.axialConjugateAudit && !mtfFiniteObjectPoint(state, conjugate, 0)))
       return reject(
         "finite-conjugate-unavailable",
-        "Finite MTF requires an explicitly documented focus/zoom station and object-distance convention. Use infinity or a documented station; interpolated focus states are unavailable.",
+        finiteOnly
+          ? "MTF requires a source-certified finite focus station."
+          : "Finite MTF requires an explicitly documented focus/zoom station and object-distance convention. Use infinity or a documented station; interpolated focus states are unavailable.",
       );
     support.conjugate = conjugate;
     support.limitations.push(
@@ -544,6 +600,10 @@ export function assessMtfSupport(
       );
     }
   }
+  if (generalized)
+    support.limitations.push(
+      "Positive focus shifts follow the authored image-plane normal (+z). On a returning beam, a positive shift shortens the final ray leg.",
+    );
   if (options.method === "geometric")
     support.limitations.push(
       "Geometric MTF excludes diffraction and can overstate contrast for well-corrected lenses near the diffraction limit.",

@@ -1,0 +1,1 @@
+Made lens pages load about two-thirds less data by fetching only the lens on screen

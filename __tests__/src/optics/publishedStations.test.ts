@@ -5,6 +5,7 @@ import { attachFixtureTeleconverter as attachTeleconverter } from "./constructio
 import {
   isOnPublishedStation,
   nearestPublishedStation,
+  nearestStationInGrid,
   publishedFocusStations,
   publishedStationAvailability,
   publishedStationGrid,
@@ -17,6 +18,8 @@ import {
   build,
   buildSimplePositiveElementLens,
   buildVariableStopGapLens,
+  finiteFocusLensFile,
+  finiteFocusZoomFile,
   teleconverterFixture,
   teleconverterZoomHostData,
 } from "./testLensFixtures.js";
@@ -34,6 +37,68 @@ const CONJUGATE = {
   source: "Synthetic source table",
 };
 
+describe("published stations of a finite-only lens", () => {
+  it("admits an empty focus grid, then publishes only the explicitly listed or certified rows", () => {
+    const file = finiteFocusLensFile();
+    const empty = build(file);
+    expect(publishedStationGrid(empty.source).focusByZoomIndex).toEqual([[]]);
+    expect(publishedFocusStations(empty)).toEqual([]);
+    expect(isOnPublishedStation(empty, 0, 0)).toBe(false);
+    expect(nearestStationInGrid(publishedStationGrid(empty.source), 0, 0)).toBeNull();
+    expect(publishedStationAvailability(empty)).toMatchObject({
+      available: false,
+      maxFocusStationCount: 0,
+      limits: [{ kind: "no-published-focus", text: "No focus position is certified as source-tabulated" }],
+    });
+
+    const listed = build({ ...file, focus: { ...file.focus, published: [1] } });
+    expect(publishedFocusStations(listed).map((row) => row.index)).toEqual([1]);
+    expect(nearestPublishedStation(listed, 0, 0).focusT).toBe(1);
+    const withFar = build({
+      ...file,
+      focus: {
+        ...file.focus,
+        published: [1],
+        conjugates: [
+          {
+            zoomStation: 0,
+            keyframe: 0,
+            objectDistanceMm: 590,
+            distanceReference: "image-plane",
+            source: "Synthetic source table",
+          },
+        ],
+      },
+    });
+    expect(publishedFocusStations(withFar)).toMatchObject([
+      { index: 0, focusT: 0, isInfinity: false, distanceM: 0.6, certifiedDistanceM: 0.59 },
+      { index: 1, focusT: 1, isInfinity: false, distanceM: 0.3, certifiedDistanceM: null },
+    ]);
+    expect(publishedStationGrid(constructionFixtureData(withFar))).toEqual(publishedStationGrid(withFar.source));
+    expect(publishedStationAvailability(withFar).available).toBe(true);
+  });
+
+  it("keeps zoom provenance and snaps only to a zoom with a certified focus row", () => {
+    const file = finiteFocusZoomFile();
+    file.zoom!.stations[1].publishedFocus = [0];
+    const zoom = build(file);
+    expect(publishedZoomStations(zoom).map((row) => row.index)).toEqual([0, 1]);
+    expect(publishedFocusStations(zoom, 0)).toEqual([]);
+    expect(publishedFocusStations(zoom, 1)).toMatchObject([{ index: 0, isInfinity: false }]);
+    expect(publishedFocusStations(zoom, 1)[0].distanceM).toBeCloseTo(0.8, 14);
+    expect(nearestPublishedStation(zoom, 0, 0)).toMatchObject({ zoomIndex: 1, focusIndex: 0 });
+
+    const unpublished = finiteFocusZoomFile();
+    for (const station of unpublished.zoom!.stations) {
+      station.published = false;
+    }
+    const omitted = build(unpublished);
+    expect(publishedStationGrid(omitted.source).zoom).toEqual([]);
+    expect(publishedStationGrid(constructionFixtureData(omitted)).zoom).toEqual([]);
+    expect(publishedStationAvailability(omitted).maxFocusStationCount).toBe(0);
+  });
+});
+
 describe("published stations of a prime", () => {
   it("reports a single prescription when no gap moves", () => {
     const L = buildSimplePositiveElementLens("test-stations-fixed-prime");
@@ -46,6 +111,22 @@ describe("published stations of a prime", () => {
     expect(availability.available).toBe(false);
     expect(availability.limits.map((limit) => limit.kind)).toEqual(["single-prescription", "no-focus-travel"]);
     expect(nearestPublishedStation(L, 0.7, 0.9)).toEqual({ zoomIndex: 0, zoomT: 0, focusIndex: 0, focusT: 0 });
+  });
+
+  it.each([
+    ["patent", { patentNumber: "US 1,234,567", patentAuthors: [], patentAssignees: [] }],
+    ["maker-document", { sourceIssuer: "Fixture Optical Works" }],
+    [
+      "literature",
+      { sourceLiterature: { authors: ["Moritz von Rohr"], title: "Synthetic", year: 1899, locator: "p. 1" } },
+    ],
+    ["source", {}],
+  ])("says %s in the single-prescription note", (noun, source) => {
+    const L = buildVariableStopGapLens([1, 3], `test-stations-single-${noun}`, undefined, source);
+    expect(publishedStationAvailability(L).limits[0]).toEqual({
+      kind: "single-prescription",
+      text: `Single ${noun} prescription — no other tabulated positions`,
+    });
   });
 
   it("publishes infinity only until a focus keyframe is flagged", () => {

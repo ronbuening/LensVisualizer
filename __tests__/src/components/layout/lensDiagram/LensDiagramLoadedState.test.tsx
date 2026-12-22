@@ -120,6 +120,7 @@ function baseProps(overrides: Partial<LensDiagramLoadedStateProps> = {}): LensDi
       foldedHitOrderLabels: [],
     },
     rayData: {
+      chromaticSpreadStale: false,
       chromaticRayFanSpread: null,
       chromaticRayFanSpreads: { onAxis: null, offAxis: null },
       rays: [],
@@ -208,7 +209,9 @@ function baseProps(overrides: Partial<LensDiagramLoadedStateProps> = {}): LensDi
         handleTouchEnd: vi.fn(),
       },
       onZoomPanToggle: vi.fn(),
-      onSliderInteractionChange: vi.fn(),
+      beginInteraction: vi.fn(),
+      endInteraction: vi.fn(),
+      onChangeActivity: vi.fn(),
     },
     analysisContent: <div>Analysis</div>,
     groupMovementContent: <div>Movement</div>,

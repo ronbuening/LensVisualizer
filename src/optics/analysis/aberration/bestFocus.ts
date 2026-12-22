@@ -1,14 +1,24 @@
 /** Weighted axial best focus, preserving its own full layout coordinate system. */
 
+import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import type { LayoutResult } from "../../../types/optics.js";
 import { doLayout } from "../../state/layout.js";
 import { runtimeView } from "../../prescription/runtimeView.js";
 import type { AnalysisRequest } from "../request.js";
-import { computeRealRayHit, PROFILE_FRACS, prepareAxialZoneLaunch, symmetricZoneFractions } from "./shared.js";
-import type { RealRayHit } from "./shared.js";
+import {
+  computeRealRayHit,
+  PROFILE_FRACS,
+  prepareAxialFocusZones,
+  prepareAxialZoneLaunch,
+  symmetricZoneFractions,
+} from "./shared.js";
+import type { TransverseFocusHit } from "./shared.js";
 
 /** Least-squares focus, weighted by each ray's surviving optical intensity. */
-function photometricBestFocusPlane(hits: readonly RealRayHit[], lastSurfZ: number): number {
+function photometricBestFocusPlane(
+  hits: readonly (TransverseFocusHit & { transmission?: number })[],
+  lastSurfZ: number,
+): number {
   const denom = hits.reduce((sum, hit) => sum + (hit.transmission ?? 1) * hit.slope * hit.slope, 0);
   if (!Number.isFinite(denom) || denom <= 1e-12) return lastSurfZ;
 
@@ -21,16 +31,46 @@ function photometricBestFocusPlane(hits: readonly RealRayHit[], lastSurfZ: numbe
 
 /**
  * Compute the absolute image-plane Z position for a given focusT by performing
- * a full layout pass. This is the Z at which a perfectly focused image forms.
+ * a full layout pass for a sequential lens or reading the prepared folded plane.
+ *
+ * @param request - current prepared geometry
+ * @returns nominal image vertex in mm
  */
 export function computeImagePlaneZAtFocus(request: AnalysisRequest): number {
   const { focusT, zoomT } = request.preparedGeometry;
   const L = runtimeView(request.preparedGeometry.lens);
-  return doLayout(focusT, zoomT, L).imgZ;
+  return L.isFoldedOptics ? request.preparedGeometry.imgZ : doLayout(focusT, zoomT, L).imgZ;
 }
 
-/** Bokeh shares its already-computed layout so each preview keeps its own focus coordinates. */
+/**
+ * Keep Bokeh's full-stop grid and transmission weights. Only physical design
+ * encounters contribute to its line fit. This coordinate can be extrapolated
+ * for focus drift, but any actual preview sensor requires a forward landing.
+ *
+ * @param request - folded tracing state and aperture
+ * @returns fitted z or nominal landing vertex in mm, fit availability and final axial sign
+ */
+export function foldedBokehFocus(request: AnalysisRequest) {
+  const state = request.preparedGeometry;
+  const zones = prepareAxialFocusZones(request, state.imgZ);
+  const samples = zones?.traceZones(PROFILE_FRACS) ?? [];
+  const hits = samples.flatMap((zone) => zone.hits ?? []);
+  return {
+    bestFocusZ: hits.length < 4 ? state.imgZ : photometricBestFocusPlane(hits, state.imgZ),
+    focusFitAvailable: hits.length >= 4,
+    direction: samples.find((zone) => zone.direction)?.direction ?? 0,
+  };
+}
+
+/**
+ * Bokeh shares its layout so each preview keeps its own focus coordinates.
+ *
+ * @param request - tracing state and aperture
+ * @param layout - matching current layout
+ * @returns weighted best focus in global mm
+ */
 export function computeBestFocusZFromLayout(request: AnalysisRequest, layout: LayoutResult): number {
+  assertFiniteFocusAnalysisAvailable("spherical-aberration", request.preparedGeometry.lens);
   const L = runtimeView(request.preparedGeometry.lens);
   const lastSurfZ = layout.z[L.N - 1];
   const imagePlaneZ = layout.imgZ;
@@ -57,11 +97,18 @@ export function computeBestFocusZFromLayout(request: AnalysisRequest, layout: La
  * lenses with significant spherical aberration whose paraxial and marginal foci
  * differ substantially.
  *
- * Falls back to the layout imgZ if insufficient rays survive.
+ * Falls back to the image vertex if insufficient rays survive.
+ *
+ * @param request - prepared lens state and active aperture
+ * @returns absolute fitted z coordinate in mm
  */
 export function computeBestFocusZ(request: AnalysisRequest): number {
   const { focusT, zoomT, aberrationT } = request.preparedGeometry;
   const L = runtimeView(request.preparedGeometry.lens);
+  if (L.isFoldedOptics) {
+    assertFiniteFocusAnalysisAvailable("spherical-aberration", request.preparedGeometry.lens);
+    return foldedBokehFocus(request).bestFocusZ;
+  }
   const layout = doLayout(focusT, zoomT, L, aberrationT);
   return computeBestFocusZFromLayout(request, layout);
 }

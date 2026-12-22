@@ -11,7 +11,7 @@ import type { MtfPreferences } from "../../../../utils/state/mtfPreferences.js";
 import { mtfSweepLabel } from "./mtfPresentation.js";
 import { SITE_NAME } from "../../../../utils/catalog/lensMetadata.js";
 import { literatureCitation } from "../../../../utils/catalog/lensPatentMetadata.js";
-import { fopenAtZoomClamped, formatFNumber } from "../../../../optics/optics.js";
+import { fopenAtZoomClamped, formatFNumber, isFiniteOnlyFocus } from "../../../../optics/optics.js";
 
 export const MTF_EXPORT_DISCLAIMER =
   "Prescription estimate, not manufacturer MTF. Modeled rear cover/filter plates are included; any omitted sensor optics can substantially change these curves.";
@@ -27,6 +27,8 @@ interface MtfExportContextInput {
   zoomT: number;
   focusT: number;
   spectrumNote?: string | null;
+  limitations?: readonly string[];
+  diffractionUnavailable?: string | null;
   link: string;
   date: Date;
   partial?: boolean;
@@ -60,6 +62,12 @@ export function buildMtfExportContext(input: MtfExportContextInput): MtfExportCo
   const marketedLabel =
     lens.isZoom && typeof aperture?.marketing === "number" ? "catalog marketed" : "marketed wide-open";
   const conjugate = result.support.conjugate;
+  const finiteOnly = isFiniteOnlyFocus(lens);
+  const stationDistance = conjugate
+    ? `${conjugate.objectDistanceMm} mm from ${conjugate.distanceReference}`
+    : !finiteOnly && input.focusT === 0
+      ? "infinity"
+      : "focus distance not established";
   const focus = (value: MtfResult) =>
     value.focus
       ? `${value.focus.mode}; shift ${value.focus.appliedShiftMm} mm from authored plane (requested ${value.focus.requestedMode})`
@@ -78,7 +86,7 @@ export function buildMtfExportContext(input: MtfExportContextInput): MtfExportCo
       ]
         .filter(Boolean)
         .join("; ") || "not recorded",
-    station: `${input.focalLengthMm} mm; ${conjugate ? `${conjugate.objectDistanceMm} mm from ${conjugate.distanceReference}` : input.focusT === 0 ? "infinity" : "focus distance not established"}; zoom ${input.zoomT}; focus ${input.focusT}`,
+    station: `${input.focalLengthMm} mm; ${stationDistance}; zoom ${input.zoomT}; focus ${input.focusT}`,
     aperture: [
       input.fNumber ? `selected f/${input.fNumber}` : "selected f-number not recorded",
       `design wide-open f/${designFNumber}`,
@@ -95,11 +103,21 @@ export function buildMtfExportContext(input: MtfExportContextInput): MtfExportCo
       : {}),
     method: result.method === "diffraction" ? "Diffraction-corrected" : "Geometric",
     spectrum: `${result.spectrum}; ${result.support.spectralLines.map((line) => `${line.wavelengthNm} nm (weight ${line.weight})`).join("; ")}`,
+    ...(lens.isFoldedOptics && (result.spectrum === "photopic" || result.spectrum === "cdf")
+      ? { field_placement_wavelength: `${result.support.referenceWavelengthNm} nm` }
+      : {}),
     ...(result.spectrum !== preferences.spectrum
       ? {
           preferred_spectrum:
             preferences.spectrum === "single" ? `single; ${preferences.wavelengthNm} nm` : preferences.spectrum,
           spectrum_fallback_reason: input.spectrumNote ?? "not recorded",
+        }
+      : {}),
+    ...(input.diffractionUnavailable ? { diffraction_unavailable: input.diffractionUnavailable } : {}),
+    ...(input.limitations?.length ? { model_limits: input.limitations.join(" ") } : {}),
+    ...(lens.isFoldedOptics
+      ? {
+          shift_sign: "Positive follows the +z image-plane normal and shortens the final leg of a returning beam.",
         }
       : {}),
     focus: focus(result),
@@ -126,7 +144,7 @@ export function buildMtfExportContext(input: MtfExportContextInput): MtfExportCo
             .join("; "),
         }
       : {}),
-    ...(preferences.view === "zoom"
+    ...(preferences.view === "zoom" && !finiteOnly
       ? {
           station: `${(input.sweepSamples ?? []).map((sample) => `${sample.focalLengthMm} mm`).join(" / ")}; infinity`,
           aperture: "each station's own wide-open aperture",
@@ -190,6 +208,7 @@ export function mtfCaptionLines(context: MtfExportContext, maxLineLength: number
       : `${spectrum === "cdf" ? "C/d/F" : spectrum}, ${lines.length} lines ${spectrum === "photopic" ? "470–650" : `${Math.min(...wavelengths).toFixed(0)}–${Math.max(...wavelengths).toFixed(0)}`} nm`;
   const [comparisonAperture, ...comparisonFocus] = context.comparison.split("; ");
   const options = [
+    ...(context.field_placement_wavelength ? [`field placement at ${context.field_placement_wavelength}`] : []),
     ...(context.aperture_sweep ? [context.aperture_sweep] : []),
     ...(context.zoom_sweep ? [context.zoom_sweep] : []),
     ...(context.comparison === "off"

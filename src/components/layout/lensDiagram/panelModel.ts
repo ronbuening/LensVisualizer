@@ -1,4 +1,5 @@
-import type { PointerEvent, ReactNode, RefObject, TouchEvent, WheelEvent } from "react";
+import type { InteractionSignal } from "../../hooks/useInteractionSignal.js";
+import type { PointerEvent, ReactNode, Ref, TouchEvent, WheelEvent } from "react";
 import type { CardinalElements } from "../../../optics/analysis.js";
 import type { LensMovementTransform } from "../../../optics/perspective.js";
 import type { ParaxialWorkingFNumberResult } from "../../../optics/optics.js";
@@ -10,7 +11,7 @@ import type {
   ElementShape,
   RuntimeLens,
 } from "../../../types/optics.js";
-import type { AnalysisTabId, OffAxisMode } from "../../../types/state.js";
+import type { AnalysisTabId, OffAxisMode, PanelsSlice } from "../../../types/state.js";
 import type { Theme } from "../../../types/theme.js";
 import type { ImageSectionControl } from "../../diagram/ImageSectionBadge.js";
 import type { ChromaticRaySegment } from "../../hooks/useChromaticRays.js";
@@ -20,9 +21,37 @@ import type { RaySegment } from "../../hooks/useOnAxisRays.js";
  * Where the analysis drawer is launched from:
  * - "pill": mobile launcher pill + ZOOM button on the diagram; drawer has its own tab strip.
  * - "dock": desktop two-row AnalysisDock under the diagram (single-lens view).
- * - "shared": desktop comparison view; one SharedAnalysisDock under both panes drives every panel.
+ * - "shared": desktop comparison view; one SharedAnalysisDock under both panes opens the shared analysis workspace.
+ * - "sheet": mobile comparison view; the pane keeps its ZOOM button, and one launcher opens the shared bottom sheet.
  */
-export type AnalysisControlsMode = "pill" | "dock" | "shared";
+export type AnalysisControlsMode = "pill" | "dock" | "shared" | "sheet";
+
+/**
+ * Whether the desktop comparison analysis workspace replaces the diagrams. Zoom mode and the overlays a pane draws
+ * over its own diagram need the diagrams on screen, so they take precedence while they are open.
+ * @param panels - the shared panel flags
+ * @returns true when the workspace should be shown in place of both diagrams
+ */
+export function analysisWorkspaceOpen(
+  panels: Pick<
+    PanelsSlice,
+    | "analysisDrawerOpen"
+    | "zoomPanActive"
+    | "groupMovementOpen"
+    | "glassMapOpen"
+    | "chromaticOverlayOpen"
+    | "petzvalOverlayOpen"
+  >,
+): boolean {
+  return (
+    panels.analysisDrawerOpen &&
+    !panels.zoomPanActive &&
+    !panels.groupMovementOpen &&
+    !panels.glassMapOpen &&
+    !panels.chromaticOverlayOpen &&
+    !panels.petzvalOverlayOpen
+  );
+}
 
 export interface VarReadout {
   label: string;
@@ -65,6 +94,7 @@ export interface PanelComputedModel {
 }
 
 export interface PanelRayDataModel {
+  chromaticSpreadStale: boolean;
   chromaticRayFanSpread: ChromaticRayFanSpread | null;
   chromaticRayFanSpreads: ChromaticRayFanSpreadByAxis;
   rays: RaySegment[];
@@ -180,16 +210,15 @@ export interface PanelZoomHookModel {
   handleTouchEnd: (e: TouchEvent<SVGSVGElement>) => void;
 }
 
-export interface PanelInteractionsModel {
+export interface PanelInteractionsModel extends Omit<InteractionSignal, "interacting"> {
   onHover: (eid: number | null) => void;
   onSelect: (eid: number | null) => void;
   zoomHook: PanelZoomHookModel;
   onZoomPanToggle: (active: boolean) => void;
-  onSliderInteractionChange?: (interacting: boolean) => void;
 }
 
 export interface LensDiagramLoadedStateProps {
-  panelContainerRef: RefObject<HTMLDivElement>;
+  panelContainerRef: Ref<HTMLDivElement>;
   computed: PanelComputedModel;
   rayData: PanelRayDataModel;
   displayFlags: PanelDisplayFlagsModel;

@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DiagramOverlayLayer pupil markers > preserves the SVG markup on a folded lens with a clear stop 1`] = `
+"<line x1="626.4" y1="244.5686274509804" x2="626.4" y2="346.4313725490196" stroke="#28d8ff" stroke-width="1.2" stroke-dasharray="3,2" style="pointer-events:none"></line>
+<line x1="622.4" y1="244.5686274509804" x2="630.4" y2="244.5686274509804" stroke="#28d8ff" stroke-width="1.2" style="pointer-events:none"></line>
+<line x1="622.4" y1="346.4313725490196" x2="630.4" y2="346.4313725490196" stroke="#28d8ff" stroke-width="1.2" style="pointer-events:none"></line>
+<text x="626.4" y="240.9686274509804" text-anchor="middle" font-size="9.5" fill="#28d8ff" style="pointer-events:none;letter-spacing:0.1em">EP</text>
+<circle cx="626.4" cy="295.5" r="2" fill="#28d8ff" style="pointer-events:none"></circle>
+<text x="6" y="300.25" text-anchor="start" font-size="9.5" fill="#d98cff" style="pointer-events:none;letter-spacing:0.1em">← XP</text>"
+`;
+
+exports[`DiagramOverlayLayer pupil markers > preserves the SVG markup on a refractive lens 1`] = `
+"<line x1="526.7210194910331" y1="83.42052049699197" x2="526.7210194910331" y2="335.57947950300803" stroke="#28d8ff" stroke-width="1.2" stroke-dasharray="3,2" style="pointer-events:none"></line>
+<line x1="522.7210194910331" y1="83.42052049699197" x2="530.7210194910331" y2="83.42052049699197" stroke="#28d8ff" stroke-width="1.2" style="pointer-events:none"></line>
+<line x1="522.7210194910331" y1="335.57947950300803" x2="530.7210194910331" y2="335.57947950300803" stroke="#28d8ff" stroke-width="1.2" style="pointer-events:none"></line>
+<text x="526.7210194910331" y="81.08052049699197" text-anchor="middle" font-size="9.5" fill="#28d8ff" style="pointer-events:none;letter-spacing:0.1em">EP</text>
+<circle cx="526.7210194910331" cy="209.5" r="2" fill="#28d8ff" style="pointer-events:none"></circle>
+<line x1="436.67086840958655" y1="45.311023116382756" x2="436.67086840958655" y2="373.6889768836172" stroke="#d98cff" stroke-width="1.2" stroke-dasharray="3,2" style="pointer-events:none"></line>
+<line x1="432.67086840958655" y1="45.311023116382756" x2="440.67086840958655" y2="45.311023116382756" stroke="#d98cff" stroke-width="1.2" style="pointer-events:none"></line>
+<line x1="432.67086840958655" y1="373.6889768836172" x2="440.67086840958655" y2="373.6889768836172" stroke="#d98cff" stroke-width="1.2" style="pointer-events:none"></line>
+<text x="436.67086840958655" y="42.97102311638275" text-anchor="middle" font-size="9.5" fill="#d98cff" style="pointer-events:none;letter-spacing:0.1em">XP</text>
+<circle cx="436.67086840958655" cy="209.5" r="2" fill="#d98cff" style="pointer-events:none"></circle>"
+`;

@@ -13,11 +13,10 @@ import {
 import type { ChromaticChannel } from "../../../types/optics.js";
 import type { AimedPupilUnaimedReason } from "../pupils/aimedPupil.js";
 
-/** One sample point on the real-ray transverse SA profile curve. */
-export interface SAProfilePoint {
-  fraction: number;
-  transverseSaMm: number;
-}
+/** A real-ray profile sample, located by its fraction of the active stop radius. */
+export type SAProfilePoint =
+  | { fraction: number; reference?: undefined; transverseSaMm: number }
+  | { fraction: number; reference: "annulus-zone"; longitudinalSaMm: number };
 
 /** Standardized on-axis blur character derived from traced defocus disks. */
 export interface SphericalAberrationBlurCharacterSample {
@@ -27,38 +26,96 @@ export interface SphericalAberrationBlurCharacterSample {
 }
 
 /** Front/rear on-axis blur character preview tied to the current SA state. */
-export interface SphericalAberrationBlurCharacterResult {
-  defocusOffsetMm: number;
-  frontDefocus: SphericalAberrationBlurCharacterSample;
-  rearDefocus: SphericalAberrationBlurCharacterSample;
+export type SphericalAberrationBlurCharacterResult =
+  | { unavailableReason: string }
+  | {
+      defocusOffsetMm: number;
+      frontDefocus: SphericalAberrationBlurCharacterSample;
+      rearDefocus: SphericalAberrationBlurCharacterSample;
+    };
+
+/** Axial crossings and a forward landing at the least-squares plane are independent. */
+type LongitudinalSA =
+  | {
+      marginalFraction: number;
+      marginalRealIntercept: number;
+      longitudinalSaMm: number;
+      longitudinalSaUm: number;
+      unavailableReason?: undefined;
+    }
+  | {
+      marginalFraction: null;
+      marginalRealIntercept: null;
+      longitudinalSaMm: null;
+      longitudinalSaUm: null;
+      unavailableReason: string;
+    };
+
+type BestFocusSpread =
+  | {
+      bestFocusZ: number;
+      bestFocusShiftMm: number;
+      bestFocusRmsMm: number;
+      bestFocusRmsUm: number;
+      bestFocusPeakMm: number;
+      bestFocusPeakUm: number;
+      bestFocusUnavailableReason?: undefined;
+    }
+  | {
+      bestFocusZ: null;
+      bestFocusShiftMm: null;
+      bestFocusRmsMm: null;
+      bestFocusRmsUm: null;
+      bestFocusPeakMm: null;
+      bestFocusPeakUm: null;
+      bestFocusUnavailableReason: string;
+    };
+
+/** Fractions refer to the active stop radius. Crossings and plane positions are global z in mm. */
+type SphericalAberrationMetrics = LongitudinalSA &
+  BestFocusSpread & {
+    currentPlaneRmsMm: number;
+    currentPlaneRmsUm: number;
+    currentPlanePeakMm: number;
+    currentPlanePeakUm: number;
+    imagePlaneZ: number;
+    validSampleCount: number;
+    /** Profile zones with no ray aimed at their stop fraction on either side. */
+    unaimedZoneCount: number;
+    /** Profile zones whose ray a rim ahead of the stop blocks on either side (vignetted there). */
+    blockedZoneCount: number;
+  };
+
+export type SphericalAberrationResult = SphericalAberrationMetrics &
+  (
+    | {
+        reference?: undefined;
+        nearAxisFraction: number;
+        nearAxisRealIntercept: number | null;
+        nearAxisImageHeight: number;
+      }
+    | {
+        reference: "annulus-zone";
+        innerStopHeightMm: number;
+        outerStopHeightMm: number;
+        datumStopHeightMm: number;
+        datumFocusZ: number | null;
+        innerZoneFocusZ: number | null;
+      }
+  );
+
+/** Additional ray accounting for folded traces or an annulus-pair reference. */
+export interface ComaRayAccounting {
+  reference?: "annulus-pair";
+  obstructedSampleCount?: number;
+  straySampleCount?: number;
 }
 
-/** Result of a spherical aberration computation. Fractions are of the stop radius the zones are aimed at. */
-export interface SphericalAberrationResult {
-  nearAxisFraction: number;
-  /** Marginal candidate used: the first one no aperture vignettes. */
-  marginalFraction: number;
-  longitudinalSaMm: number;
-  longitudinalSaUm: number;
-  currentPlaneRmsMm: number;
-  currentPlaneRmsUm: number;
-  currentPlanePeakMm: number;
-  currentPlanePeakUm: number;
-  bestFocusRmsMm: number;
-  bestFocusRmsUm: number;
-  bestFocusPeakMm: number;
-  bestFocusPeakUm: number;
-  nearAxisRealIntercept: number;
-  marginalRealIntercept: number;
-  nearAxisImageHeight: number;
-  imagePlaneZ: number;
-  bestFocusZ: number;
-  bestFocusShiftMm: number;
-  validSampleCount: number;
-  /** Profile zones with no ray aimed at their stop fraction on either side. */
-  unaimedZoneCount: number;
-  /** Profile zones whose ray a rim ahead of the stop blocks on either side (vignetted there). */
-  blockedZoneCount: number;
+interface ComaFanOuterPair {
+  /** Positive stop-radius fraction of the matched pair. Null when no equal-radius pair survives. */
+  outerPairPupilFraction?: number | null;
+  /** Mean intercept of the outermost surviving equal-radius pair minus the annulus reference, in mm. */
+  evenOuterDeltaMm?: number | null;
 }
 
 /** One dense pupil sample for the meridional coma view. */
@@ -69,14 +126,14 @@ export interface MeridionalComaSample {
   launchHeight: number;
   imageHeight: number | null;
   relativeImageHeight: number | null;
-  /** Vignetted: an aperture blocked the aimed ray. */
+  /** Rejected after aiming, including obstruction and stray paths in folded fans. */
   clipped: boolean;
   /** Why no ray could be aimed at this sample's stop position, or null. */
   unaimedReason: AimedPupilUnaimedReason | null;
 }
 
 /** Dense meridional coma analysis result for the current lens state. */
-export interface MeridionalComaResult {
+export interface MeridionalComaResult extends ComaRayAccounting, ComaFanOuterPair {
   fieldFraction: number;
   fieldAngleDeg: number;
   sampleCount: number;
@@ -93,8 +150,10 @@ export interface MeridionalComaResult {
   maxRelativeIntercept: number;
   spanMm: number;
   spanUm: number;
-  signedOuterDeltaMm: number;
-  signedOuterDeltaUm: number;
+  /** Positive minus negative intercept, using the surviving endpoints or the matched annular pair. */
+  signedOuterDeltaMm: number | null;
+  signedOuterDeltaUm: number | null;
+  /** Negative endpoint intercept, in mm. */
   lowerIntercept: number;
   upperIntercept: number;
   lowerRelativeIntercept: number;
@@ -110,14 +169,14 @@ export interface SagittalComaSample {
   launchX: number;
   imageX: number | null;
   relativeImageX: number | null;
-  /** Vignetted: an aperture blocked the aimed ray. */
+  /** Rejected after aiming, including obstruction and stray paths in folded fans. */
   clipped: boolean;
   /** Why no ray could be aimed at this sample's stop position, or null. */
   unaimedReason: AimedPupilUnaimedReason | null;
 }
 
 /** Dense sagittal coma analysis result for the current lens state. */
-export interface SagittalComaResult {
+export interface SagittalComaResult extends ComaRayAccounting, ComaFanOuterPair {
   fieldFraction: number;
   fieldAngleDeg: number;
   sampleCount: number;
@@ -134,8 +193,10 @@ export interface SagittalComaResult {
   maxRelativeIntercept: number;
   spanMm: number;
   spanUm: number;
-  signedOuterDeltaMm: number;
-  signedOuterDeltaUm: number;
+  /** Positive minus negative intercept, using the surviving endpoints or the matched annular pair. */
+  signedOuterDeltaMm: number | null;
+  signedOuterDeltaUm: number | null;
+  /** Negative endpoint intercept, in mm. */
   lowerIntercept: number;
   upperIntercept: number;
   lowerRelativeIntercept: number;
@@ -144,7 +205,7 @@ export interface SagittalComaResult {
 }
 
 /** One field sample for the representative coma preview grid. */
-export interface ComaPreviewFieldResult {
+export interface ComaPreviewFieldResult extends ComaRayAccounting {
   fieldFraction: number;
   label: string;
   fieldAngleDeg: number;
@@ -183,7 +244,7 @@ export interface ComaPointCloudPoint {
 export type ComaTailDirection = "toward-edge" | "toward-center" | "balanced";
 
 /** One field tile in the real 2D coma point-cloud preview grid. */
-export interface ComaPointCloudPreviewFieldResult {
+export interface ComaPointCloudPreviewFieldResult extends ComaRayAccounting {
   fieldFraction: number;
   label: string;
   fieldAngleDeg: number;
@@ -228,6 +289,8 @@ export interface ComaPointCloudPreviewResult {
 
 /** Shared coma analysis bundle for the current lens state. */
 export interface ComaAnalysisResult {
+  /** Selects the folded worker projection even when the detail field has no result. */
+  pathAccounting?: true;
   meridionalComa: MeridionalComaResult | null;
   sagittalComa: SagittalComaResult | null;
   pointCloudPreview: ComaPointCloudPreviewResult | null;
@@ -291,8 +354,9 @@ export interface FieldCurvatureResult {
   sharedFocusShiftHalfRangeMm: number;
   maxAstigmaticDifferenceMm: number;
   maxAstigmaticDifferenceUm: number;
-  edgeTangentialShiftMm: number;
-  edgeSagittalShiftMm: number;
+  /** Folded results require a usable 100% sample for either edge shift. */
+  edgeTangentialShiftMm: number | null;
+  edgeSagittalShiftMm: number | null;
   chromaticFocusSpreadMm: number | null;
 }
 
@@ -433,6 +497,7 @@ export interface BokehDensityCell {
 /** Result for one bokeh grid (infinity or near focus). */
 export interface BokehPreviewResult {
   label: string;
+  /** Signed along the final beam, positive downstream (rear). NaN when the footprint has no focus fit. */
   defocusDeltaMm: number;
   fields: BokehFieldResult[];
   sharedHalfRangeMm: number;

@@ -1,9 +1,10 @@
-import { constructionFixtureData } from "./constructionFixtures.js";
+import { CATALOG_CONSTRUCTION_FIXTURES, constructionFixtureData } from "./constructionFixtures.js";
 import { buildCurvedImageLens } from "./testLensFixtures.js";
 import { analysisRequestForLens } from "./testLensFixtures.js";
 import { analysisRequestAt } from "./testLensFixtures.js";
 import { registerRuntimeFixture } from "./testLensFixtures.js";
-import { describe, it, expect } from "vitest";
+import * as axial from "../../../src/optics/analysis/aberration/shared.js";
+import { describe, it, expect, vi, onTestFinished } from "vitest";
 import {
   COMA_PREVIEW_CIRCULAR_PUPIL_RING_SAMPLES,
   COMA_PREVIEW_FIELD_FRACTIONS,
@@ -32,10 +33,16 @@ import {
 import {
   bestFocusPlaneForDirection,
   computeOffAxisFieldGeometryScalar,
+  computeOffAxisFieldGeometry,
   traceOffAxisChiefRay,
   traceCircularOffAxisBundle,
   traceOrthogonalOffAxisBundle,
 } from "../../../src/optics/analysis/aberration/offAxis.js";
+import { analysisSectionAvailability } from "../../../src/optics/analysis/analysisMovementSupport.js";
+import { annularFieldReference } from "../../../src/optics/field/annularFieldReference.js";
+import { annularReferenceImageHeight } from "../../../src/optics/field/imageHeight.js";
+import { foldedDesignPathForState } from "../../../src/optics/field/geometry.js";
+import { prepareAimedPupilHitTrace, prepareAimedPupilLaunch } from "../../../src/optics/analysis/pupils/aimedPupil.js";
 import { computeAnalysisFieldGeometryAtState, entrancePupilAtState } from "../../../src/optics/state/fieldAdapters.js";
 import {
   doLayoutForRuntimeLens as doLayout,
@@ -58,6 +65,47 @@ import {
   sharedNikkorZ70200,
   sharedSonnar50f15,
 } from "./testLensFixtures.js";
+
+import { buildLens } from "../../../src/optics/buildLens.js";
+import Planar50f14 from "../../../src/lens-data/carl-zeiss-oberkochen/CarlZeissPlanarT50mmf14.data.js";
+import Mirotar500 from "../../../src/lens-data/carl-zeiss-oberkochen/ZeissMirotarf45500mm.data.js";
+import Minolta250 from "../../../src/lens-data/minolta/Minolta250mmf56RF.data.js";
+import Minolta500 from "../../../src/lens-data/minolta/MinoltaAFReflex500mmf8.data.js";
+import Nikon1000 from "../../../src/lens-data/nikon/NikonReflexNikkor1000mmf11.data.js";
+import Nikon500C from "../../../src/lens-data/nikon/NikonReflexNikkorC500mmf8.data.js";
+import Nikon500New from "../../../src/lens-data/nikon/NikonReflexNikkor500mmf8New.data.js";
+import FoldedDiffractivePlate from "../../../src/lens-data/reference/ReferenceFoldedDiffractivePlate.data.js";
+import RingBlocker from "../../../src/lens-data/reference/ReferenceAnnularRingBlocker.data.js";
+import Maksutov from "../../../src/lens-data/reference/ReferenceMaksutovCassegrainMeniscus.data.js";
+import Newtonian from "../../../src/lens-data/reference/ReferenceNewtonianSideFocus.data.js";
+import {
+  createAnalysisComputationContext,
+  computeBestFocusZ,
+  computeBokehPreview,
+  computeBokehPreviewPair,
+  describeBokehDefocusSide,
+} from "../../../src/optics/analysis.js";
+import CurvedMirror from "../../../src/lens-data/reference/ReferenceConcentricMirrorCurvedFocus.data.js";
+import Mangin from "../../../src/lens-data/reference/ReferenceManginSecondSurfaceMirror.data.js";
+import Cassegrain from "../../../src/lens-data/reference/ReferenceCassegrainBackFocus.data.js";
+import SphericalMirror from "../../../src/lens-data/reference/ReferenceSphericalPrimaryMirror.data.js";
+import Vivitar450 from "../../../src/lens-data/vivitar/VivitarSeries1450mmf45.data.js";
+
+function obstructedConcentricMirror() {
+  const [stop, ...mirror] = SphericalMirror.surfaces;
+  return buildLens({
+    ...SphericalMirror,
+    key: "obstructed-concentric-sa-mirror",
+    projection: undefined,
+    surfaces: [{ ...stop, d: 1 }, { ...stop, label: "OBS", d: 199, sd: 6, interaction: { type: "block" } }, ...mirror],
+    opticalPath: {
+      ...SphericalMirror.opticalPath,
+      surfaceOrder: ["STO", "OBS", "M1"],
+      imagePlane: { z: 100, label: "IMG" },
+      maxInteractions: 4,
+    },
+  });
+}
 
 /* ── Helpers ── */
 
@@ -162,7 +210,340 @@ function mkVignettedSingleElement(elementSd: number): RuntimeLens {
   });
 }
 
+describe("annular-zone spherical aberration", () => {
+  const crossing = (heightMm: number) => 100 / Math.sqrt(1 - (heightMm / 200) ** 2);
+  const profileFractions = [
+    0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.88, 0.91, 0.93,
+    0.95, 0.97,
+  ];
+
+  it("matches every longitudinal zone and the headline to the exact spherical reflection", () => {
+    const request = analysisRequestForLens(obstructedConcentricMirror());
+    const result = computeSphericalAberration(request);
+    if (
+      result?.reference !== "annulus-zone" ||
+      result.datumFocusZ === null ||
+      result.longitudinalSaMm === null ||
+      result.bestFocusZ === null
+    )
+      throw new Error("Expected annular zonal SA");
+    const rho = 62 / 3;
+    expect(result.innerStopHeightMm).toBeCloseTo(6, 6);
+    expect(result.outerStopHeightMm).toBeCloseTo(30, 6);
+    expect(result.datumStopHeightMm).toBeCloseTo(rho, 10);
+    expect(Math.abs(result.datumFocusZ - 100.538202853)).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(result.longitudinalSaMm - (crossing(6) - crossing(30 * 0.97)))).toBeLessThanOrEqual(1e-6);
+    expect(result.longitudinalSaMm).toBeLessThan(0);
+    expect(result.validSampleCount).toBe(2 * profileFractions.length);
+    expect(result.bestFocusShiftMm).toBeCloseTo(100 - result.bestFocusZ, 12);
+
+    const profile = computeSAProfile(request);
+    expect(profile).toHaveLength(profileFractions.length);
+    for (const [index, point] of profile.entries()) {
+      if (point.reference !== "annulus-zone") throw new Error("Expected a longitudinal zone");
+      expect(Object.keys(point).sort()).toEqual(["fraction", "longitudinalSaMm", "reference"]);
+      const height = 6 + 24 * profileFractions[index];
+      expect(Math.abs(point.fraction * 30 - height)).toBeLessThanOrEqual(1e-6);
+      expect(Math.abs(point.longitudinalSaMm - (crossing(rho) - crossing(height)))).toBeLessThanOrEqual(1e-6);
+    }
+    const blur = computeSphericalAberrationBlurCharacter(request, result);
+    if (!blur || "unavailableReason" in blur) throw new Error("Expected annular blur");
+    expect(blur.defocusOffsetMm).toBe(Math.abs(result.longitudinalSaMm) / 2);
+    expect(blur.frontDefocus.brightnessCharacter).toBe("edge-bright");
+    expect(blur.rearDefocus.brightnessCharacter).toBe("center-bright");
+    const grid = computeBokehPreviewPair(request).infinity!;
+    expect(grid.defocusDeltaMm).toBeCloseTo(0, 9);
+    expect(describeBokehDefocusSide(grid.defocusDeltaMm)).toBe("Near focus plane");
+  });
+
+  it("keeps the classical definition on a clear returning mirror", () => {
+    const request = analysisRequestForLens(buildLens(SphericalMirror));
+    const result = computeSphericalAberration(request);
+    expect(result?.reference).toBeUndefined();
+    expect(result?.longitudinalSaMm).toBeCloseTo(crossing(30 * 0.1) - crossing(30 * 0.97), 6);
+    expect(computeSAProfile(request)).toHaveLength(profileFractions.length);
+  });
+
+  it("returns no annular profile when the active stop closes over the obstruction", () => {
+    const request = analysisRequestAt(obstructedConcentricMirror(), { currentPhysStopSD: 5 });
+    expect(computeSphericalAberration(request)).toBeNull();
+    expect(computeSAProfile(request)).toEqual([]);
+  });
+
+  it.each([2, 3])("enforces the three-pair minimum with %i surviving pairs", (count) => {
+    const request = analysisRequestForLens(obstructedConcentricMirror());
+    const zones = axial.prepareAxialFocusZones(request, request.preparedGeometry.imgZ)!;
+    // Keep the actual reference, edge searches and marginal ray intact.
+    const trace = vi.spyOn(axial, "prepareAxialFocusZones").mockReturnValue({
+      ...zones,
+      traceZones: (fractions) =>
+        zones.traceZones(fractions).map((zone, i) => (i < count ? zone : { ...zone, hits: null })),
+    });
+    onTestFinished(() => {
+      trace.mockRestore();
+    });
+    expect(computeSAProfile(request)).toHaveLength(count === 2 ? 0 : 3);
+    const result = computeSphericalAberration(request);
+    if (count === 2) expect(result).toBeNull();
+    else expect(result?.validSampleCount).toBe(6);
+  });
+
+  it("retains physical crossings when a transverse landing fails", () => {
+    const request = analysisRequestForLens(obstructedConcentricMirror());
+    const profile = computeSAProfile(request);
+    const zones = axial.prepareAxialFocusZones(request, request.preparedGeometry.imgZ)!;
+    const tracer = vi.spyOn(axial, "prepareAxialFocusZones").mockReturnValue({
+      ...zones,
+      traceZones(fractions) {
+        const samples = zones.traceZones(fractions);
+        const ray = samples[0]?.hits?.[0];
+        if (ray) ray.landAt = () => NaN;
+        return samples;
+      },
+    });
+    onTestFinished(() => {
+      tracer.mockRestore();
+    });
+    const result = computeSphericalAberration(request);
+    expect(result?.longitudinalSaMm).toBeCloseTo(crossing(6) - crossing(29.1), 6);
+    expect(result?.bestFocusZ).toBeNull();
+    expect(computeSAProfile(request)).toStrictEqual(profile);
+    expect(computeSphericalAberrationBlurCharacter(request, result)).toMatchObject({
+      unavailableReason: expect.stringMatching(/best-focus plane/),
+    });
+  });
+
+  it.each([Newtonian, FoldedDiffractivePlate])("refuses axial metrics on the side-facing plane of $key", (data) => {
+    const request = analysisRequestForLens(buildLens(data));
+    expect(computeSphericalAberration(request)).toBeNull();
+    expect(computeSAProfile(request)).toEqual([]);
+    expect(computeSphericalAberrationBlurCharacter(request)).toEqual({
+      unavailableReason: "Spherical aberration is unsupported on a side-facing image plane.",
+    });
+  });
+
+  it.each([0, 0.8])("shares the axial zones even if the M1 datum is blocked at stopdown %s", (stopdown) => {
+    const lens = buildLens(Maksutov);
+    const context = createAnalysisComputationContext(analysisRequestAt(lens, apertureAt(lens, 0, stopdown)));
+    const tracer = vi.spyOn(axial, "prepareAxialFocusZones");
+    onTestFinished(() => {
+      tracer.mockRestore();
+    });
+    const profile = context.computeSAProfile();
+    const result = context.computeSphericalAberration();
+    if (stopdown) {
+      expect(profile).toEqual([]);
+      expect(result).toBeNull();
+      expect(context.computeSphericalAberrationBlurCharacter()).toEqual({
+        unavailableReason: "The M1 annulus reference pair is blocked at this aperture.",
+      });
+    } else {
+      expect(profile).toHaveLength(profileFractions.length);
+      expect(result?.reference).toBe("annulus-zone");
+    }
+    expect(tracer).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the side-facing Bokeh preview at the nominal plane", () => {
+    const request = analysisRequestForLens(buildLens(FoldedDiffractivePlate));
+    const preview = computeBokehPreview(request, request.preparedGeometry.imgZ, "Nominal");
+    expect(preview?.defocusDeltaMm).toBe(0);
+    expect(preview?.usableFieldCount).toBe(4);
+    expect(
+      preview?.fields.map(({ totalRays, passedRays, transmission }) => [totalRays, passedRays, transmission]),
+    ).toEqual(Array.from({ length: 4 }, () => [337, 337, 1]));
+    expect(computeBokehPreview(request, request.preparedGeometry.imgZ + 1, "Shifted")).toBeNull();
+    expect(computeBokehPreviewPair(request).infinity).toBeNull();
+  });
+
+  // Independent meridional intersection, Snell/reflection and least-squares solve.
+  it.each([
+    [0, 143.216, 0.0030210065, 0.0048542323, -0.2984530378],
+    [0.25, 145.2285, 0.0001334699, 0.0002979364, -35.9932757785],
+    [0.5, 147.241, 0.0036642852, 0.0058621089, -56.4697301288],
+  ])("re-lands the Nikon New at the moving image plane at focus %s", (focus, z, rms, peak, shift) => {
+    const result = computeSphericalAberration(analysisRequestForLens(buildLens(Nikon500New), focus));
+    if (!result || result.bestFocusZ === null) throw new Error("Expected physical best focus");
+    expect(Math.abs(result.imagePlaneZ - z)).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(result.bestFocusRmsMm - rms)).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(result.bestFocusPeakMm - peak)).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(result.bestFocusShiftMm - shift)).toBeLessThanOrEqual(1e-6);
+  });
+
+  it.each([0.75, 1])("refuses virtual crossings upstream of the last encounter at focus %s", (focus) => {
+    const request = analysisRequestForLens(buildLens(Nikon500New), focus);
+    const result = computeSphericalAberration(request);
+    expect(result).toMatchObject({
+      longitudinalSaMm: null,
+      bestFocusZ: null,
+      unavailableReason: expect.stringMatching(/virtual/i),
+    });
+    expect(computeSAProfile(request)).toEqual([]);
+    expect(computeSphericalAberrationBlurCharacter(request, result)).toMatchObject({
+      unavailableReason: expect.stringMatching(/virtual/i),
+    });
+  });
+
+  it("explains a sub-threshold blur without losing the small longitudinal signal", () => {
+    const request = analysisRequestForLens(buildLens(Nikon500New), 0.26);
+    const result = computeSphericalAberration(request);
+    expect(result?.longitudinalSaMm).toBeCloseTo(0.000176552, 8);
+    expect(computeSphericalAberrationBlurCharacter(request, result)).toMatchObject({
+      unavailableReason: expect.stringMatching(/too small/i),
+    });
+  });
+
+  it("retains the longitudinal chart when no marginal candidate fits the narrow opening", () => {
+    const lens = buildLens(Cassegrain);
+    const request = analysisRequestAt(lens, apertureAt(lens, 0, 0.312));
+    expect(computeSAProfile(request)).toHaveLength(22);
+    expect(computeSphericalAberration(request)).toMatchObject({
+      reference: "annulus-zone",
+      longitudinalSaMm: null,
+      unavailableReason: expect.stringMatching(/marginal/i),
+    });
+  });
+
+  it.each([SphericalMirror, CurvedMirror, Mangin])("uses upstream front defocus on $key", (data) => {
+    const request = analysisRequestForLens(buildLens(data));
+    const blur = computeSphericalAberrationBlurCharacter(request);
+    if (!blur || "unavailableReason" in blur) throw new Error("Expected returning blur");
+    expect(blur.frontDefocus.centerToRimRatio).toBeCloseTo(0.1016414141, 6);
+    expect(blur.rearDefocus.centerToRimRatio).toBeCloseTo(33.130952381, 6);
+    const preview = computeBokehPreviewPair(request).infinity!;
+    expect(preview.defocusDeltaMm).toBeCloseTo(0, 9);
+    const bestFocusZ = computeBestFocusZ(request);
+    for (const [sensorZ, label] of [
+      [bestFocusZ + 0.5, "Front defocus"],
+      [bestFocusZ - 0.5, "Rear defocus"],
+    ] as const) {
+      const side = computeBokehPreview(request, sensorZ, label);
+      if (!side) throw new Error("Expected a physical defocus preview");
+      expect(side.defocusDeltaMm).toBeCloseTo(bestFocusZ - sensorZ, 9);
+      expect(describeBokehDefocusSide(side.defocusDeltaMm)).toBe(label);
+    }
+  });
+
+  it("reports a physical Mangin plane downstream of best focus as rear defocus", () => {
+    const request = analysisRequestForLens(buildLens(Mangin));
+    const preview = computeBokehPreview(request, 35.05, "Probe");
+    if (!preview) throw new Error("Expected a physical defocus preview");
+    expect(preview.defocusDeltaMm).toBeCloseTo(0.08772654, 9);
+    expect(describeBokehDefocusSide(preview.defocusDeltaMm)).toBe("Rear defocus");
+  });
+
+  it("keeps the nominal footprint without a focus fit for parallel design rays", () => {
+    const request = analysisRequestForLens(buildLens(RingBlocker));
+    const imageZ = request.preparedGeometry.imgZ;
+    expect(computeSphericalAberration(request)).toBeNull();
+    expect(computeSphericalAberrationBlurCharacter(request)).toEqual({
+      unavailableReason: "The transmitted rays are parallel, so there is no finite axial crossing.",
+    });
+    expect(computeBestFocusZ(request)).toBe(imageZ);
+    for (const grid of Object.values(computeBokehPreviewPair(request))) {
+      expect(grid?.usableFieldCount).toBe(4);
+      expect(grid?.fields[0].passedRays).toBe(277);
+      expect(grid?.defocusDeltaMm).toBeNaN();
+      expect(describeBokehDefocusSide(grid!.defocusDeltaMm)).toBe("Focus fit unavailable");
+    }
+    expect(computeBokehPreview(request, imageZ + 1, "Shifted")?.defocusDeltaMm).toBeNaN();
+  });
+
+  it("excludes the Nikon New stray at 0.55 of the stop from the weighted Bokeh datum", () => {
+    const request = analysisRequestForLens(buildLens(Nikon500New));
+    expect(Math.abs(computeBestFocusZ(request) - 142.92041441733454)).toBeLessThanOrEqual(1e-9);
+    const preview = computeBokehPreviewPair(request).infinity!;
+    expect(preview.defocusDeltaMm).toBeCloseTo(0, 9);
+    expect(describeBokehDefocusSide(preview.defocusDeltaMm)).toBe("Near focus plane");
+    // Independent transfer from the last physical hit to the filtered datum.
+    expect(Math.abs(preview.fields[0].rmsRadiusMm - 0.002630217259901164)).toBeLessThanOrEqual(1e-9);
+    expect(preview.fields[0].points).toHaveLength(216);
+    expect(preview.fields[0].brightnessCharacter).toBe("center-bright");
+    expect(Math.abs(preview.fields[0].centerToRimRatio / 35.28 - 1)).toBeLessThanOrEqual(0.02);
+  });
+
+  it("resolves the Nikon 1000's off-axis brightness change between half and three-quarter field", () => {
+    const request = analysisRequestForLens(buildLens(Nikon1000));
+    expect(computeBokehPreviewPair(request).infinity?.fields.map((field) => field.brightnessCharacter)).toEqual([
+      "center-bright",
+      "center-bright",
+      "center-bright",
+      "edge-bright",
+    ]);
+  });
+
+  // Equal-area integration with 32,768 radii independently resolved these central contributions.
+  it.each([
+    { data: Nikon500C, side: "rearDefocus", ratio: 2.48981 },
+    { data: Nikon500New, side: "frontDefocus", ratio: 2.38058 },
+    { data: Minolta250, side: "rearDefocus", ratio: 14.73711 },
+    { data: Vivitar450, side: "rearDefocus", ratio: 1.24323 },
+  ] as const)("resolves center-bright $side for $data.key", ({ data, side, ratio }) => {
+    const blur = computeSphericalAberrationBlurCharacter(analysisRequestForLens(buildLens(data)));
+    if (!blur || "unavailableReason" in blur) throw new Error("Expected annular blur");
+    expect(blur[side].brightnessCharacter).toBe("center-bright");
+    expect(Math.abs(blur[side].centerToRimRatio / ratio - 1)).toBeLessThanOrEqual(0.02);
+  });
+
+  it.each([Nikon1000, Nikon500C, Nikon500New, Minolta500, Minolta250, Mirotar500, Vivitar450])(
+    "returns finite zonal SA and blur for $key",
+    (data) => {
+      const request = analysisRequestForLens(buildLens(data));
+      const result = computeSphericalAberration(request);
+      if (
+        result?.reference !== "annulus-zone" ||
+        result.datumFocusZ === null ||
+        result.longitudinalSaMm === null ||
+        result.bestFocusZ === null
+      )
+        throw new Error("Expected annular zonal SA");
+      expect(
+        Object.values(result)
+          .filter((value) => typeof value === "number")
+          .every(Number.isFinite),
+      ).toBe(true);
+      expect(result.outerStopHeightMm).toBeGreaterThan(result.innerStopHeightMm);
+      const profile = computeSAProfile(request);
+      expect(profile.length).toBeGreaterThanOrEqual(3);
+      expect(
+        profile.every((point) => point.reference === "annulus-zone" && Number.isFinite(point.longitudinalSaMm)),
+      ).toBe(true);
+      const blur = computeSphericalAberrationBlurCharacter(request, result);
+      if (!blur || "unavailableReason" in blur) throw new Error("Expected annular blur");
+      expect(blur.defocusOffsetMm).toBe(Math.abs(result.longitudinalSaMm) / 2);
+      expect(Number.isFinite(blur.frontDefocus.centerToRimRatio)).toBe(true);
+      expect(Number.isFinite(blur.rearDefocus.centerToRimRatio)).toBe(true);
+    },
+  );
+});
+
 describe("computeSphericalAberration", () => {
+  it("preserves the complete classical Planar 50 mm f/1.4 result", () => {
+    expect(computeSphericalAberration(analysisRequestForLens(buildLens(Planar50f14)))).toStrictEqual({
+      nearAxisFraction: 0.1,
+      marginalFraction: 0.9,
+      longitudinalSaMm: 0.005672429067033136,
+      longitudinalSaUm: 5.672429067033136,
+      currentPlaneRmsMm: 0.01467197271422124,
+      currentPlaneRmsUm: 14.671972714221239,
+      currentPlanePeakMm: 0.025215703631282338,
+      currentPlanePeakUm: 25.215703631282338,
+      bestFocusRmsMm: 0.006506774498746475,
+      bestFocusRmsUm: 6.506774498746474,
+      bestFocusPeakMm: 0.0171379656763353,
+      bestFocusPeakUm: 17.1379656763353,
+      nearAxisRealIntercept: 76.47565565622753,
+      marginalRealIntercept: 76.48132808529456,
+      nearAxisImageHeight: 0,
+      imagePlaneZ: 76.481,
+      bestFocusZ: 76.41547513735371,
+      bestFocusShiftMm: -0.06552486264628499,
+      validSampleCount: 36,
+      unaimedZoneCount: 0,
+      blockedZoneCount: 0,
+    });
+  });
+
   /* ── Nominal computation ── */
 
   it("returns a finite SA result for Sonnar 50/1.5 at infinity focus", () => {
@@ -181,14 +562,14 @@ describe("computeSphericalAberration", () => {
       }),
     );
     expect(result).not.toBeNull();
-    expect(isFinite(result!.longitudinalSaUm)).toBe(true);
-    expect(isFinite(result!.longitudinalSaMm)).toBe(true);
-    expect(isFinite(result!.nearAxisRealIntercept)).toBe(true);
-    expect(isFinite(result!.marginalRealIntercept)).toBe(true);
-    expect(isFinite(result!.currentPlaneRmsUm)).toBe(true);
-    expect(isFinite(result!.currentPlanePeakUm)).toBe(true);
-    expect(isFinite(result!.bestFocusRmsUm)).toBe(true);
-    expect(isFinite(result!.bestFocusPeakUm)).toBe(true);
+    expect(Number.isFinite(result!.longitudinalSaUm)).toBe(true);
+    expect(Number.isFinite(result!.longitudinalSaMm)).toBe(true);
+    expect(result?.reference === undefined && Number.isFinite(result?.nearAxisRealIntercept)).toBe(true);
+    expect(Number.isFinite(result!.marginalRealIntercept)).toBe(true);
+    expect(Number.isFinite(result!.currentPlaneRmsUm)).toBe(true);
+    expect(Number.isFinite(result!.currentPlanePeakUm)).toBe(true);
+    expect(Number.isFinite(result!.bestFocusRmsUm)).toBe(true);
+    expect(Number.isFinite(result!.bestFocusPeakUm)).toBe(true);
   });
 
   it("returns a finite SA result for ApoLanthar 50/2 at infinity focus", () => {
@@ -206,7 +587,7 @@ describe("computeSphericalAberration", () => {
       }),
     );
     expect(result).not.toBeNull();
-    expect(isFinite(result!.longitudinalSaUm)).toBe(true);
+    expect(Number.isFinite(result!.longitudinalSaUm)).toBe(true);
   });
 
   it("handles exact-mode Sonnar clipping as a graceful nullable SA result", () => {
@@ -226,7 +607,7 @@ describe("computeSphericalAberration", () => {
     );
     if (result === null) return;
 
-    expect(isFinite(result.longitudinalSaUm)).toBe(true);
+    expect(Number.isFinite(result.longitudinalSaUm)).toBe(true);
     expect(result.validSampleCount).toBeGreaterThanOrEqual(4);
   });
 
@@ -247,7 +628,8 @@ describe("computeSphericalAberration", () => {
       }),
     );
     expect(result).not.toBeNull();
-    expect(result!.longitudinalSaUm).toBeCloseTo(result!.longitudinalSaMm * 1000, 6);
+    if (result?.longitudinalSaMm == null || result.bestFocusZ === null) throw new Error("Expected full SA metrics");
+    expect(result.longitudinalSaUm).toBeCloseTo(result!.longitudinalSaMm * 1000, 6);
     expect(result!.currentPlaneRmsUm).toBeCloseTo(result!.currentPlaneRmsMm * 1000, 6);
     expect(result!.currentPlanePeakUm).toBeCloseTo(result!.currentPlanePeakMm * 1000, 6);
     expect(result!.bestFocusRmsUm).toBeCloseTo(result!.bestFocusRmsMm * 1000, 6);
@@ -274,7 +656,8 @@ describe("computeSphericalAberration", () => {
     );
     expect(result).not.toBeNull();
     /* Fast lens should still have measurable SA at this stopdown */
-    expect(Math.abs(result!.longitudinalSaUm)).toBeGreaterThan(1);
+    if (result?.longitudinalSaUm == null) throw new Error("Expected longitudinal SA");
+    expect(Math.abs(result.longitudinalSaUm)).toBeGreaterThan(1);
   });
 
   it("simple positive element reports negative SA for undercorrected spherical aberration", () => {
@@ -316,8 +699,9 @@ describe("computeSphericalAberration", () => {
     const nearAxisIntercept = axialIntercept(nearAxisRay.y, nearAxisRay.u, lastSurfZ);
     const result = computeSphericalAberration(request);
     expect(result).not.toBeNull();
-    expect(result!.nearAxisFraction).toBe(NEAR_AXIS_REAL_FRAC);
-    expect(result!.nearAxisRealIntercept).toBeCloseTo(nearAxisIntercept, 6);
+    if (!result || result.reference !== undefined) throw new Error("Expected classical SA");
+    expect(result.nearAxisFraction).toBe(NEAR_AXIS_REAL_FRAC);
+    expect(result.nearAxisRealIntercept).toBeCloseTo(nearAxisIntercept, 6);
   });
 
   /* ── SA decreases with smaller aperture ── */
@@ -351,6 +735,13 @@ describe("computeSphericalAberration", () => {
 
     expect(saWide).not.toBeNull();
     expect(saStopped).not.toBeNull();
+    if (
+      saStopped?.longitudinalSaUm == null ||
+      saWide?.longitudinalSaUm == null ||
+      saWide.bestFocusZ === null ||
+      saStopped.bestFocusZ === null
+    )
+      throw new Error("Expected full SA metrics");
     expect(Math.abs(saStopped!.longitudinalSaUm)).toBeLessThan(Math.abs(saWide!.longitudinalSaUm));
     expect(saStopped!.currentPlaneRmsUm).toBeLessThanOrEqual(saWide!.currentPlaneRmsUm);
     expect(saStopped!.currentPlanePeakUm).toBeLessThanOrEqual(saWide!.currentPlanePeakUm);
@@ -375,7 +766,7 @@ describe("computeSphericalAberration", () => {
       }),
     );
     expect(result).not.toBeNull();
-    expect(isFinite(result!.longitudinalSaUm)).toBe(true);
+    expect(Number.isFinite(result!.longitudinalSaUm)).toBe(true);
   });
 
   it("longitudinal SA updates with focus changes", () => {
@@ -406,6 +797,8 @@ describe("computeSphericalAberration", () => {
 
     expect(atInfinity).not.toBeNull();
     expect(atClose).not.toBeNull();
+    if (atInfinity?.longitudinalSaMm == null || atClose?.longitudinalSaMm == null)
+      throw new Error("Expected longitudinal SA");
     expect(atClose!.longitudinalSaMm).not.toBeCloseTo(atInfinity!.longitudinalSaMm, 6);
   });
 
@@ -426,7 +819,7 @@ describe("computeSphericalAberration", () => {
       }),
     );
     expect(result).not.toBeNull();
-    expect(isFinite(result!.longitudinalSaUm)).toBe(true);
+    expect(Number.isFinite(result!.longitudinalSaUm)).toBe(true);
   });
 
   /* ── Symmetry: +Y and −Y averaging ── */
@@ -446,7 +839,10 @@ describe("computeSphericalAberration", () => {
       }),
     );
     expect(result).not.toBeNull();
-    expect(Math.abs(result!.marginalRealIntercept - result!.nearAxisRealIntercept)).toBeGreaterThan(1e-6);
+    if (!result || result.reference !== undefined) throw new Error("Expected classical SA");
+    if (result.marginalRealIntercept === null || result.nearAxisRealIntercept === null)
+      throw new Error("Expected real crossings");
+    expect(Math.abs(result.marginalRealIntercept - result.nearAxisRealIntercept)).toBeGreaterThan(1e-6);
   });
 
   it("current-plane spread metrics are finite for comparison lenses", () => {
@@ -466,10 +862,10 @@ describe("computeSphericalAberration", () => {
         }),
       );
       if (result === null) continue;
-      expect(isFinite(result.currentPlaneRmsUm)).toBe(true);
-      expect(isFinite(result.currentPlanePeakUm)).toBe(true);
-      expect(isFinite(result.bestFocusRmsUm)).toBe(true);
-      expect(isFinite(result.bestFocusPeakUm)).toBe(true);
+      expect(Number.isFinite(result.currentPlaneRmsUm)).toBe(true);
+      expect(Number.isFinite(result.currentPlanePeakUm)).toBe(true);
+      expect(Number.isFinite(result.bestFocusRmsUm)).toBe(true);
+      expect(Number.isFinite(result.bestFocusPeakUm)).toBe(true);
       expect(result.validSampleCount).toBeGreaterThanOrEqual(2);
     }
   });
@@ -519,6 +915,13 @@ describe("computeSphericalAberration", () => {
   });
 });
 
+function classicalProfile(request: AnalysisRequest) {
+  return computeSAProfile(request).map((point) => {
+    if (point.reference !== undefined) throw new Error("Expected a transverse profile");
+    return point;
+  });
+}
+
 describe("computeSAProfile", () => {
   /* ── Nominal computation ── */
 
@@ -527,7 +930,7 @@ describe("computeSAProfile", () => {
     const { z: zPos } = doLayout(0, 0, L);
     const { currentEPSD, currentPhysStopSD } = apertureAt(L, 0, 0);
 
-    const profile = computeSAProfile(
+    const profile = classicalProfile(
       analysisRequestAt(L, {
         zPos,
         focusT: 0,
@@ -544,7 +947,7 @@ describe("computeSAProfile", () => {
     const { z: zPos } = doLayout(0, 0, L);
     const { currentEPSD, currentPhysStopSD } = apertureAt(L, 0, 0);
 
-    const profile = computeSAProfile(
+    const profile = classicalProfile(
       analysisRequestAt(L, {
         zPos,
         focusT: 0,
@@ -564,7 +967,7 @@ describe("computeSAProfile", () => {
     const { z: zPos } = doLayout(0, 0, L);
     const { currentEPSD, currentPhysStopSD } = apertureAt(L, 0, 0);
 
-    const profile = computeSAProfile(
+    const profile = classicalProfile(
       analysisRequestAt(L, {
         zPos,
         focusT: 0,
@@ -583,7 +986,7 @@ describe("computeSAProfile", () => {
     const { z: zPos } = doLayout(0, 0, L);
     const { currentEPSD, currentPhysStopSD } = apertureAt(L, 0, 0);
 
-    const profile = computeSAProfile(
+    const profile = classicalProfile(
       analysisRequestAt(L, {
         zPos,
         focusT: 0,
@@ -617,7 +1020,7 @@ describe("computeSAProfile", () => {
         currentPhysStopSD,
       }),
     );
-    const profile = computeSAProfile(
+    const profile = classicalProfile(
       analysisRequestAt(L, {
         zPos,
         focusT: 0,
@@ -629,6 +1032,7 @@ describe("computeSAProfile", () => {
 
     expect(result).not.toBeNull();
     expect(profile.length).toBeGreaterThan(0);
+    if (result?.bestFocusPeakUm == null) throw new Error("Expected best focus");
     const maxProfileHeight = Math.max(...profile.map((point) => Math.abs(point.transverseSaMm * 1000)));
     expect(maxProfileHeight).toBeLessThanOrEqual(result!.bestFocusPeakUm * 2 + 1e-6);
   });
@@ -638,7 +1042,7 @@ describe("computeSAProfile", () => {
     const { z: zPos } = doLayout(0, 0, L);
     const { currentEPSD, currentPhysStopSD } = apertureAt(L, 0, 0);
 
-    const profile = computeSAProfile(
+    const profile = classicalProfile(
       analysisRequestAt(L, {
         zPos,
         focusT: 0,
@@ -657,7 +1061,7 @@ describe("computeSAProfile", () => {
     const L = mkSingleElement();
     const { z: zPos } = doLayout(0, 0, L);
 
-    const profile = computeSAProfile(
+    const profile = classicalProfile(
       analysisRequestAt(L, { zPos, focusT: 0, zoomT: 0, currentEPSD: 12, currentPhysStopSD: 15 }),
     );
     expect(profile.length).toBeGreaterThan(1);
@@ -681,7 +1085,7 @@ describe("computeSAProfile", () => {
         currentPhysStopSD,
       }),
     );
-    const profile = computeSAProfile(
+    const profile = classicalProfile(
       analysisRequestAt(L, {
         zPos,
         focusT: 0,
@@ -693,6 +1097,7 @@ describe("computeSAProfile", () => {
 
     expect(result).not.toBeNull();
     expect(profile.length).toBeGreaterThan(0);
+    if (result?.longitudinalSaMm == null) throw new Error("Expected longitudinal SA");
     const marginalPoint = profile[profile.length - 1];
     expect(Math.sign(marginalPoint.transverseSaMm)).toBe(Math.sign(result!.longitudinalSaMm));
   });
@@ -704,7 +1109,7 @@ describe("computeSAProfile", () => {
     const L = mkVignettedSingleElement(0.5);
     const { z: zPos } = doLayout(0, 0, L);
 
-    const profile = computeSAProfile(
+    const profile = classicalProfile(
       analysisRequestAt(L, { zPos, focusT: 0, zoomT: 0, currentEPSD: 12, currentPhysStopSD: 12 }),
     );
     expect(profile).toEqual([]);
@@ -719,7 +1124,7 @@ describe("computeSAProfile", () => {
     const wideOpen = apertureAt(L, 0, 0);
     const stoppedDown = apertureAt(L, 0, 0.8);
 
-    const stoppedProfile = computeSAProfile(
+    const stoppedProfile = classicalProfile(
       analysisRequestAt(L, {
         zPos,
         focusT: 0,
@@ -745,7 +1150,7 @@ describe("computeSAProfile", () => {
     const { z: zPos } = doLayout(0, 1, L);
     const { currentEPSD, currentPhysStopSD } = apertureAt(L, 1, 0);
 
-    const profile = computeSAProfile(
+    const profile = classicalProfile(
       analysisRequestAt(L, {
         zPos,
         focusT: 0,
@@ -772,7 +1177,8 @@ describe("computeSphericalAberrationBlurCharacter", () => {
 
     expect(baseResult).not.toBeNull();
     expect(blurCharacter).not.toBeNull();
-    expect(blurCharacter!.defocusOffsetMm).toBeGreaterThan(0);
+    if (!blurCharacter || "unavailableReason" in blurCharacter) throw new Error("Expected front/rear blur");
+    expect(blurCharacter.defocusOffsetMm).toBeGreaterThan(0);
     expect(blurCharacter!.frontDefocus.centerToRimRatio).toBeLessThan(1);
     expect(blurCharacter!.rearDefocus.centerToRimRatio).toBeGreaterThan(1);
     expect(blurCharacter!.frontDefocus.brightnessCharacter).toBe("edge-bright");
@@ -833,6 +1239,221 @@ describe("aperture-closed and degenerate-lens guards", () => {
     ["computeSAProfile", () => computeSAProfile(emptyRequest), []],
   ])("%s returns null/empty for a degenerate lens with no surfaces", (_name, run, expectedEmpty) => {
     expect(run()).toEqual(expectedEmpty);
+  });
+});
+
+describe("folded coma", () => {
+  const mirrorData = CATALOG_CONSTRUCTION_FIXTURES["reference-spherical-primary-mirror"];
+  // Spot obstruction and off-path counts independently measured at 0/25/50/75/100%.
+  // A null entry means the annulus reference is incomplete.
+  const reflexFields = [
+    [
+      "nikon-reflex-nikkor-1000mm-f11",
+      [
+        [25, 0],
+        [25, 0],
+        [25, 0],
+        [25, 0],
+        [25, 0],
+      ],
+    ],
+    // 25 of these samples leave the design sequence before a rim stops them, so they are off-path, not obstructed.
+    ["nikon-reflex-nikkor-c-500mm-f8", [[24, 25], [24, 25], [24, 25], [24, 30], null]],
+    [
+      "nikon-reflex-nikkor-500mm-f8-new",
+      [
+        [25, 24],
+        [31, 18],
+        [33, 12],
+        [35, 6],
+        [35, 4],
+      ],
+    ],
+    ["minolta-af-reflex-500mm-f8", [[9, 16], [9, 11], [14, 4], null, null]],
+    ["minolta-250mm-f56-rf", [[25, 0], [25, 10], [25, 16], null, null]],
+    ["carl-zeiss-mirotar-500f45", [[24, 1], [25, 0], [25, 0], [25, 0], null]],
+    [
+      "vivitar-s1-450-f45",
+      [
+        [49, 0],
+        [49, 0],
+        [49, 0],
+        [49, 0],
+        [49, 6],
+      ],
+    ],
+  ] as const;
+
+  function obstructedConcentricMirror() {
+    const [stop, ...mirror] = mirrorData.surfaces;
+    return build({
+      ...mirrorData,
+      projection: undefined,
+      surfaces: [
+        { ...stop, d: 1 },
+        { ...stop, label: "OBS", d: 199, sd: 6, interaction: { type: "block" } },
+        ...mirror,
+      ],
+      opticalPath: {
+        surfaceOrder: ["STO", "OBS", "M1"],
+        imagePlane: { z: 100, label: "IMG" },
+        maxInteractions: 4,
+      },
+    });
+  }
+
+  // Positive object field launches toward negative y. The reflected ray travels back toward decreasing z.
+  function concentricLanding(h: number, fieldDeg: number) {
+    const theta = (fieldDeg * Math.PI) / 180;
+    const delta = Math.asin((h * Math.cos(theta)) / 200);
+    const phi = delta - theta;
+    return 200 * Math.sin(phi) + (100 - 200 * Math.cos(phi)) * Math.tan(2 * delta - theta);
+  }
+
+  it("lands each usable meridional ray on the folded image and mirrors it under field reversal", () => {
+    const lens = obstructedConcentricMirror();
+    const fieldGeometry = { ...computeAnalysisFieldGeometryAtState(0, 0, lens), halfFieldDeg: 2 };
+    const request = analysisRequestAt(lens, { fieldGeometry, sampling: { comaDetailFieldFraction: 1 } });
+    const fan = computeMeridionalComa(request)!;
+    const state = request.preparedGeometry;
+    const geometry = computeOffAxisFieldGeometry(state, 1, fieldGeometry)! as OffAxisFieldGeometry;
+    // The public coma field control is a nonnegative radius. Reflect the same aimed fan's scalar field launch.
+    const reverse = traceOrthogonalOffAxisBundle(request, "tangential", fan.sampleCount, {
+      ...geometry,
+      fieldAngleDeg: -geometry.fieldAngleDeg,
+      uField: -geometry.uField,
+      yChief: -geometry.yChief,
+    })!;
+    expect(fan.validSampleCount).toBe(35);
+    expect(reverse.validSampleCount).toBe(fan.validSampleCount);
+    expect(Math.abs(fan.centerIntercept + reverse.chiefRay.imagePoint.y)).toBeLessThanOrEqual(1e-9);
+    for (const sample of fan.samples) {
+      if (sample.imageHeight === null) continue;
+      const h = sample.pupilFraction * lens.stopPhysSD;
+      const reflected = reverse.samples.find((ray) => ray.sourceSampleIndex === fan.sampleCount - 1 - sample.index)!;
+      expect(Math.abs(sample.imageHeight - concentricLanding(h, 2))).toBeLessThanOrEqual(1e-6);
+      expect(Math.abs(sample.imageHeight + reflected.imagePoint.y)).toBeLessThanOrEqual(1e-9);
+    }
+    expect(analysisSectionAvailability("coma", null, lens).available).toBe(true);
+  });
+
+  it("reports the even tangential component against the annulus pair mean", () => {
+    const lens = obstructedConcentricMirror();
+    const fieldGeometry = { ...computeAnalysisFieldGeometryAtState(0, 0, lens), halfFieldDeg: 2 };
+    const request = analysisRequestAt(lens, { fieldGeometry, sampling: { comaDetailFieldFraction: 1 } });
+    const fan = computeMeridionalComa(request)!;
+    const rho = 62 / 3;
+    const center = (concentricLanding(rho, 2) + concentricLanding(-rho, 2)) / 2;
+    const h = 22.8;
+    const lower = concentricLanding(-h, 2);
+    const upper = concentricLanding(h, 2);
+    const expected = (lower + upper) / 2 - center;
+    expect(fan.outerPairPupilFraction! * lens.stopPhysSD).toBeCloseTo(h, 12);
+    expect(Math.abs(fan.signedOuterDeltaMm! - (upper - lower))).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(fan.centerIntercept - center)).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(expected)).toBeGreaterThan(1e-6);
+    expect(fan.reference).toBe("annulus-pair");
+    expect(Math.abs(fan.evenOuterDeltaMm! - expected)).toBeLessThanOrEqual(1e-6);
+  });
+
+  it("reaches the Seidel tangential coma limit for a clear spherical mirror with a shifted stop", () => {
+    const radius = 200;
+    const stopDistance = 150;
+    const h = 2;
+    const fieldDeg = 0.2;
+    const [stop, mirror, backing] = mirrorData.surfaces;
+    const lens = build({
+      ...mirrorData,
+      surfaces: [{ ...stop, d: stopDistance, sd: h }, mirror, backing],
+      opticalPath: { ...mirrorData.opticalPath!, imagePlane: { z: stopDistance - radius / 2, label: "IMG" } },
+    });
+    const fieldGeometry = { ...computeAnalysisFieldGeometryAtState(0, 0, lens), halfFieldDeg: fieldDeg };
+    const fan = computeMeridionalComa(
+      analysisRequestAt(lens, {
+        currentPhysStopSD: h,
+        currentEPSD: h,
+        fieldGeometry,
+        sampling: { comaDetailFieldFraction: 1 },
+      }),
+    )!;
+    // Shaw, Reflector Telescopes, slide 39 (Smith ch. 10): tangential coma is 3 times CC*.
+    // https://www.montana.edu/jshaw/documents/17a%20EELE582_S15_TelescopeDesign.pdf#page=39
+    const expected = (-3 * h ** 2 * (radius - stopDistance) * ((fieldDeg * Math.PI) / 180)) / (2 * radius ** 2);
+    const traced = (fan.lowerRelativeIntercept + fan.upperRelativeIntercept) / 2;
+    expect(Math.abs(traced / expected - 1)).toBeLessThanOrEqual(0.02);
+    expect(fan.samples.find((sample) => sample.pupilFraction === 0)!.imageHeight).toBe(fan.centerIntercept);
+    expect(analysisSectionAvailability("coma", null, lens).available).toBe(true);
+  });
+
+  it("keeps side-focus folded coma outside the axial analysis", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["reference-newtonian-side-focus"]);
+    expect(analysisSectionAvailability("coma", null, lens)).toMatchObject({
+      available: false,
+      reason: "Coma analysis requires an axial image plane on a folded optical path.",
+    });
+  });
+
+  it("uses equal radii for both outer components when the Mirotar fan clips asymmetrically", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["carl-zeiss-mirotar-500f45"]);
+    const request = analysisRequestAt(lens, { sampling: { comaDetailFieldFraction: 0.5 } });
+    const fan = computeMeridionalComa(request)!;
+    const surviving = fan.samples.filter((sample) => sample.imageHeight !== null && !sample.clipped);
+    expect(surviving[0].pupilFraction).toBeCloseTo(-0.84, 12);
+    expect(surviving.at(-1)?.pupilFraction).toBe(1);
+    expect(fan.outerPairPupilFraction).toBeCloseTo(0.84, 12);
+    expect(fan.signedOuterDeltaMm).toBeCloseTo(0.10257, 6);
+    const lower = surviving[0].imageHeight!;
+    const upper = surviving.find((sample) => Math.abs(sample.pupilFraction - 0.84) < 1e-12)!.imageHeight!;
+    expect(fan.evenOuterDeltaMm).toBeCloseTo((lower + upper) / 2 - fan.centerIntercept, 12);
+  });
+
+  it.each(reflexFields)("pins the production annulus reference and spot accounting on %s", (key, counts) => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES[key]);
+    const fieldGeometry = computeAnalysisFieldGeometryAtState(0, 0, lens);
+    const fields = [0, 0.25, 0.5, 0.75, 1];
+    const request = analysisRequestAt(lens, { fieldGeometry, sampling: { comaFieldFractions: fields } });
+    const preview = computeComaPointCloudPreview(request)!;
+    fields.forEach((fieldFraction, index) => {
+      const fieldAngleDeg = fieldFraction * fieldGeometry.halfFieldDeg;
+      const reference = annularFieldReference(request.preparedGeometry, { fieldAngleDeg });
+      const detailRequest = analysisRequestAt(lens, {
+        fieldGeometry,
+        sampling: { comaDetailFieldFraction: fieldFraction },
+      });
+      const meridional = computeMeridionalComa(detailRequest);
+      const sagittal = computeSagittalComa(detailRequest);
+      const spot = preview.fields[index];
+      const expected = counts[index];
+      expect(reference?.whole).toBe(expected !== null);
+      expect(spot.usable).toBe(expected !== null);
+      if (expected === null) {
+        expect(meridional).toBeNull();
+        expect(sagittal).toBeNull();
+        return;
+      }
+      expect(spot.obstructedSampleCount).toBe(expected[0]);
+      expect(spot.straySampleCount).toBe(expected[1]);
+      const height = annularReferenceImageHeight(request.preparedGeometry, { fieldAngleDeg })!.heightMm;
+      expect(spot.chiefIntercept).toBe(height);
+      if (fieldFraction === 0) {
+        expect(meridional).toBeNull();
+        expect(sagittal).toBeNull();
+      } else {
+        expect(meridional?.centerIntercept).toBe(height);
+        expect(sagittal!.centerIntercept).toBe(reference!.imagePoint!.x);
+      }
+      for (const bundle of [meridional, sagittal, spot]) {
+        if (!bundle) continue;
+        expect(
+          bundle.validSampleCount +
+            bundle.clippedSampleCount +
+            bundle.unaimedSampleCount +
+            bundle.blockedSampleCount +
+            bundle.obstructedSampleCount! +
+            bundle.straySampleCount!,
+        ).toBe(bundle.sampleCount);
+      }
+    });
   });
 });
 
@@ -2003,8 +2624,8 @@ describe("computeFieldCurvature", () => {
     );
     expect(result).not.toBeNull();
     expect(isFinite(result!.maxAstigmaticDifferenceUm)).toBe(true);
-    expect(isFinite(result!.edgeTangentialShiftMm)).toBe(true);
-    expect(isFinite(result!.edgeSagittalShiftMm)).toBe(true);
+    expect(Number.isFinite(result!.edgeTangentialShiftMm)).toBe(true);
+    expect(Number.isFinite(result!.edgeSagittalShiftMm)).toBe(true);
   });
 
   it("matches the standardized parabasal solve at an off-axis field and keeps the dense real-ray solve as a diagnostic", () => {
@@ -2245,7 +2866,7 @@ describe("computeFieldCurvature", () => {
 
     expect(atInfinity).not.toBeNull();
     expect(atClose).not.toBeNull();
-    expect(atClose!.edgeTangentialShiftMm).not.toBeCloseTo(atInfinity!.edgeTangentialShiftMm, 6);
+    expect(atClose!.edgeTangentialShiftMm).not.toBeCloseTo(atInfinity!.edgeTangentialShiftMm!, 6);
   });
 
   it("changes with zoom", () => {
@@ -2276,7 +2897,7 @@ describe("computeFieldCurvature", () => {
 
     expect(atWide).not.toBeNull();
     expect(atTele).not.toBeNull();
-    expect(atTele!.edgeTangentialShiftMm).not.toBeCloseTo(atWide!.edgeTangentialShiftMm, 6);
+    expect(atTele!.edgeTangentialShiftMm).not.toBeCloseTo(atWide!.edgeTangentialShiftMm!, 6);
   });
 
   it("returns null for invalid inputs", () => {
@@ -2636,5 +3257,163 @@ describe("analytic chief-relative parabasal focus", () => {
       false,
     );
     expect(clipped).toBeNull();
+  });
+});
+
+describe("folded field curvature and astigmatism", () => {
+  const primaryData = CATALOG_CONSTRUCTION_FIXTURES["reference-spherical-primary-mirror"];
+  const manginData = CATALOG_CONSTRUCTION_FIXTURES["reference-mangin-second-surface-mirror"];
+
+  function requestAtField(lens: RuntimeLens, halfFieldDeg: number) {
+    const fieldGeometry = { ...computeAnalysisFieldGeometryAtState(0, 0, lens), halfFieldDeg };
+    return analysisRequestAt(lens, { fieldGeometry });
+  }
+
+  it("measures the concentric mirror's annulus-zone foci from the axial zone", () => {
+    const [stop, ...mirror] = primaryData.surfaces;
+    const lens = build({
+      ...primaryData,
+      surfaces: [
+        { ...stop, d: 1 },
+        { ...stop, label: "OBS", d: 199, sd: 6, interaction: { type: "block" } },
+        ...mirror,
+      ],
+      opticalPath: {
+        surfaceOrder: ["STO", "OBS", "M1"],
+        imagePlane: { z: 100, label: "IMG" },
+        maxInteractions: 4,
+      },
+    });
+    const request = requestAtField(lens, 2);
+    const bundle = computeFieldCurvatureBundle(request);
+    expect(bundle.fieldCurvature).not.toBeNull();
+    const [axial, ...fields] = bundle.fieldCurvature!.fields;
+    const last = fields.at(-1)!;
+    // In the incidence plane the entry and exit directions make equal angles with the sphere normal.
+    // For impact parameter b the reflected line crosses the field axis at R/(2 cos(asin(b/R))).
+    // A transverse stop offset projects perpendicular to the beam by cos(theta) only in the meridian.
+    const rho = 62 / 3;
+    const c = Math.cos(Math.PI / 90);
+    const q = (b: number) => 100 / Math.sqrt(1 - (b / 200) ** 2);
+    expect(Math.abs(axial.tangentialBestFocusZ - q(rho))).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(last.tangentialBestFocusZ - c * q(rho * c))).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(last.sagittalBestFocusZ - c * q(rho))).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(last.tangentialShiftMm - (q(rho) - c * q(rho * c)))).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(last.sagittalShiftMm - (q(rho) - c * q(rho)))).toBeLessThanOrEqual(1e-6);
+    expect(last.astigmaticDifferenceUm).toBeCloseTo(-0.66041, 5);
+    expect(last.diagnosticTangentialShiftMm).toBeUndefined();
+    const state = request.preparedGeometry;
+    const geometry = computeOffAxisFieldGeometryScalar(state, 1, request.fieldGeometry!)!;
+    const fraction = rho / request.aperture.stopSemiDiameterMm;
+    const launch = prepareAimedPupilLaunch(
+      request,
+      [
+        { xFraction: -fraction, yFraction: 0 },
+        { xFraction: fraction, yFraction: 0 },
+      ],
+      geometry,
+    )!;
+    const trace = prepareAimedPupilHitTrace(state, launch);
+    const path = foldedDesignPathForState(state)!;
+    const [minusX, plusX] = launch.rays.map((aimed) => {
+      if (aimed.status !== "aimed") throw new Error("Expected an aimed sagittal probe");
+      const ray = trace(aimed);
+      expect(path.classify(ray)).toBe("transmitted");
+      const [x, y, z] = ray.terminalPoint;
+      const [dx, dy, dz] = ray.terminalDirection;
+      const distance = -x / dx;
+      return { y: y + distance * dy, z: z + distance * dz };
+    });
+    expect(Math.hypot(minusX.y - plusX.y, minusX.z - plusX.z)).toBeLessThanOrEqual(1e-9);
+    expect(Math.abs(minusX.z - last.sagittalBestFocusZ)).toBeLessThanOrEqual(1e-9);
+    for (const field of [axial, ...fields, ...bundle.fieldCurvature!.curveFields]) {
+      expect(field.chiefImageHeight).toBe(
+        annularReferenceImageHeight(request.preparedGeometry, { fieldAngleDeg: field.fieldAngleDeg })!.heightMm,
+      );
+    }
+    expect(bundle.chromaticFieldCurvature?.chromaticFocusSpreadMm).toBeCloseTo(0, 9);
+  });
+
+  it.each([
+    ["reference-spherical-primary-mirror", 2 / -200],
+    ["reference-mangin-second-surface-mirror", 2 / (1.5 * -220)],
+    ["reference-gregorian-secondary", 2 / -100 - 2 / 80],
+  ])("sums the signed physical Petzval encounters on %s", async (key, expected) => {
+    const { foldedPetzvalSumForState } = await import("../../../src/optics/first-order/lensConstants.js");
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES[key]);
+    expect(
+      Math.abs(foldedPetzvalSumForState(requestAtField(lens, 2).preparedGeometry)! - expected),
+    ).toBeLessThanOrEqual(1e-12);
+  });
+
+  it("finds zero parabasal shift across the concentric mirror's curved image", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["reference-concentric-mirror-curved-focus"]);
+    const result = computeFieldCurvature(requestAtField(lens, 5));
+    expect(result).not.toBeNull();
+    for (const field of [...result!.fields, ...result!.curveFields]) {
+      expect(field.usable).toBe(true);
+      expect(Math.abs(field.tangentialShiftMm)).toBeLessThanOrEqual(1e-6);
+      expect(Math.abs(field.sagittalShiftMm)).toBeLessThanOrEqual(1e-6);
+    }
+  });
+
+  it.each([
+    ["spherical primary", primaryData, 200, 100, 100, 1, -0.015243682, -0.045697691],
+    ["Mangin", manginData, 220, 110, 100, 1.5, 33.331924323, 33.319631968],
+  ] as const)("recovers the %s parabasal focus on axis and at 2°", (_, data, radius, mirrorZ, frontZ, n, t, s) => {
+    const lens = build(data);
+    const request = requestAtField(lens, 2);
+    const result = computeFieldCurvature(request);
+    expect(result).not.toBeNull();
+    const axis = result!.fields[0];
+    const edge = result!.fields.at(-1)!;
+    expect(axis.usable).toBe(true);
+    expect(edge.usable).toBe(true);
+    expect(edge.fieldAngleDeg).toBe(2);
+    // On axis the plane entrance has zero incidence. The sphere normal is tilted by asin(h/R),
+    // then the returning ray bends at the plane exit according to sin(theta_air) = n sin(theta_glass).
+    const h =
+      standardizedParabasalFraction(request.aperture.entrancePupilSemiDiameterMm) * request.aperture.stopSemiDiameterMm;
+    const alpha = Math.asin(h / radius);
+    const hitZ = mirrorZ - radius * (1 - Math.cos(alpha));
+    const exitHeight = h - (hitZ - frontZ) * Math.tan(2 * alpha);
+    const focusZ = frontZ - exitHeight / Math.tan(Math.asin(n * Math.sin(2 * alpha)));
+    expect(Math.abs(axis.tangentialBestFocusZ - focusZ)).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(axis.sagittalBestFocusZ - focusZ)).toBeLessThanOrEqual(1e-6);
+    // Independent global ray/normal trace, fitting each terminal line to the chief by least squares.
+    expect(Math.abs(edge.tangentialBestFocusZ - t)).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(edge.sagittalBestFocusZ - s)).toBeLessThanOrEqual(1e-6);
+  });
+
+  it("measures the dispersive Nikon's axial chromatic foci against one annulus-zone datum", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["nikon-reflex-nikkor-1000mm-f11"]);
+    const result = computeFieldCurvature(requestAtField(lens, 2), true);
+    const shifts = result?.fields[0].chromaticFieldShifts;
+    expect(shifts?.map(({ channel }) => channel)).toEqual(["R", "G", "B", "V"]);
+    // Independent axial crossings with each channel's glass indices, relative to the d-line zone focus.
+    for (const [index, expected] of [0.030101, 0, 0.04255, 0.213752].entries()) {
+      expect(Math.abs(shifts![index].tangentialShiftMm - expected)).toBeLessThanOrEqual(1e-6);
+      expect(Math.abs(shifts![index].sagittalShiftMm - expected)).toBeLessThanOrEqual(1e-6);
+    }
+  });
+
+  it("retains the back-focus Cassegrain's first two usable samples", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["reference-cassegrain-back-focus"]);
+    const bundle = computeFieldCurvatureBundle(requestAtField(lens, 4));
+    for (const result of [bundle.fieldCurvature, bundle.chromaticFieldCurvature]) {
+      const usable = result?.fields.filter((field) => field.usable);
+      expect(usable?.map((field) => field.fieldFraction)).toEqual([0, 0.0625]);
+      expect(Math.abs(usable![1].tangentialShiftMm - 0.00023917)).toBeLessThanOrEqual(1e-6);
+      expect(Math.abs(usable![1].sagittalShiftMm - 0.00071526)).toBeLessThanOrEqual(1e-6);
+    }
+  });
+
+  it("refuses a side image plane in both monochrome and chromatic field focus", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["reference-newtonian-side-focus"]);
+    expect(analysisSectionAvailability("field-curvature", null, lens).available).toBe(false);
+    expect(computeFieldCurvatureBundle(requestAtField(lens, 2))).toEqual({
+      fieldCurvature: null,
+      chromaticFieldCurvature: null,
+    });
   });
 });

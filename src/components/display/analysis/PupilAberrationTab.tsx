@@ -2,23 +2,25 @@
  * PupilAberrationTab — Analysis drawer tab content showing how the entrance
  * pupil (EP) and exit pupil (XP) z-positions shift with field angle.
  *
- * Both profiles are computed in a single pass via computeBothPupilAberrationProfiles,
- * which shares the per-angle chief-ray bisection between the two computations.
+ * Clear stops share the per-angle chief-ray solve between the two profiles.
+ * Obstructed exit pupils use their own annulus reference pair.
  * The memoized result reacts to changes in focusT, zoomT, or aberrationT.
  */
 
 import { useMemo } from "react";
-import { createAnalysisRequest, createAnalysisComputationContext } from "../../../optics/analysis.js";
-import type { AnalysisRequest } from "../../../optics/analysis.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
+import { createAnalysisRequest } from "../../../optics/analysis.js";
+import { isFiniteOnlyFocus, stopInnerBlockedSemiDiameter } from "../../../optics/optics.js";
 import PupilAberrationChart from "./PupilAberrationChart.js";
-import { AnalysisMetricRow } from "./analysisUi.js";
+import { AnalysisPending, AnalysisMetricRow } from "./analysisUi.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
-import type { AnalysisComputationContext } from "../../../optics/analysis.js";
+import type { AnalysisComputationContext, AnalysisRequest } from "../../../optics/analysis.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
 import PerspectivePupilView from "./perspective/PerspectivePupilView.js";
+import { exitPupilCoverageNote } from "./pupilCoverageNote.js";
 
 interface PupilAberrationTabProps {
   L: RuntimeLens;
@@ -42,12 +44,13 @@ export default function PupilAberrationTab({
   analysisContext,
 }: PupilAberrationTabProps) {
   const preparedState = usePreparedAnalysisState({ L, focusT, zoomT, aberrationT, preparedState: preparedStateProp });
-  const perspectiveRequest = analysisContext?.request;
+  const perspectiveRequest = useTabAnalysisRequest(analysisContext);
   if (perspectiveRequest?.pose?.active) {
     return <MovedPupilContent request={perspectiveRequest} t={t} />;
   }
   return (
     <CenteredPupilContent
+      L={L}
       t={t}
       preparedState={preparedState}
       fieldGeometry={fieldGeometry}
@@ -57,24 +60,24 @@ export default function PupilAberrationTab({
 }
 
 function MovedPupilContent({ request, t }: { request: AnalysisRequest; t: Theme }) {
-  const analysis = useMemo(
-    () => createAnalysisComputationContext(request).computePerspectivePupilAnalysis(),
-    [request],
-  );
+  const { data: analysis } = useAnalysisJob("computePerspectivePupilAnalysis", request);
+  if (analysis === undefined) return <AnalysisPending t={t} />;
   return <PerspectivePupilView analysis={analysis} t={t} />;
 }
 
 interface CenteredPupilContentProps {
+  L: RuntimeLens;
   t: Theme;
   fieldGeometry?: FieldGeometryState | null;
   preparedState: PreparedOpticalState;
   analysisContext?: AnalysisComputationContext;
 }
 
-function CenteredPupilContent({ t, fieldGeometry, preparedState, analysisContext }: CenteredPupilContentProps) {
+function CenteredPupilContent({ L, t, fieldGeometry, preparedState, analysisContext }: CenteredPupilContentProps) {
+  const sharedRequest = useTabAnalysisRequest(analysisContext);
   const request = useMemo(
     () =>
-      analysisContext?.request ??
+      sharedRequest ??
       createAnalysisRequest({
         preparedState,
         dynamicEFL: 0,
@@ -82,10 +85,32 @@ function CenteredPupilContent({ t, fieldGeometry, preparedState, analysisContext
         currentPhysStopSD: 0,
         fieldGeometry,
       }),
-    [analysisContext, preparedState, fieldGeometry],
+    [sharedRequest, preparedState, fieldGeometry],
   );
-  const context = useMemo(() => createAnalysisComputationContext(request), [request]);
-  const profiles = useMemo(() => context.computeBothPupilAberrationProfiles(), [context]);
+  const { data: profiles } = useAnalysisJob("computeBothPupilAberrationProfiles", request);
+  if (!profiles) return <AnalysisPending t={t} />;
+
+  const { maxAbsXpShiftMm } = profiles;
+  const telecentricXP = maxAbsXpShiftMm !== null && !isFinite(profiles.xp.paraxialXpZRelLastSurf);
+  if (isFiniteOnlyFocus(request.preparedGeometry.lens)) {
+    return (
+      <div style={{ display: "grid", gap: 6, padding: "8px 0" }}>
+        <AnalysisMetricRow
+          label="Paraxial EP Z"
+          value={`${profiles.ep.paraxialEpZRelStop.toFixed(1)} mm`}
+          note="relative to the stop"
+          t={t}
+        />
+        <AnalysisMetricRow
+          label="Paraxial XP Z"
+          value={telecentricXP ? "∞ (telecentric)" : `${profiles.xp.paraxialXpZRelLastSurf.toFixed(1)} mm`}
+          note="relative to the last surface"
+          t={t}
+        />
+        <span style={{ color: t.muted, fontSize: 10 }}>Angular pupil shifts require a collimated object beam.</span>
+      </div>
+    );
+  }
 
   if (profiles.ep.samples.length < 2) {
     return (
@@ -95,8 +120,8 @@ function CenteredPupilContent({ t, fieldGeometry, preparedState, analysisContext
     );
   }
 
-  const telecentricXP = !isFinite(profiles.xp.paraxialXpZRelLastSurf);
-
+  const obstructedStop = stopInnerBlockedSemiDiameter(L) > 0;
+  const coverageNote = obstructedStop ? exitPupilCoverageNote(profiles.xp.samples) : null;
   return (
     <div>
       <div style={{ marginBottom: 8 }}>
@@ -104,7 +129,8 @@ function CenteredPupilContent({ t, fieldGeometry, preparedState, analysisContext
           Pupil aberration (EP &amp; XP shift vs field)
         </span>
       </div>
-      <PupilAberrationChart profiles={profiles} t={t} />
+      <PupilAberrationChart profiles={profiles} obstructedStop={obstructedStop} t={t} />
+      {coverageNote && <div style={{ marginTop: 6, color: t.muted, fontSize: 10 }}>{coverageNote}</div>}
       <div
         style={{
           display: "flex",
@@ -117,7 +143,9 @@ function CenteredPupilContent({ t, fieldGeometry, preparedState, analysisContext
         <AnalysisMetricRow label="Max EP shift" value={`${profiles.maxAbsEpShiftMm.toFixed(3)} mm`} t={t} />
         <AnalysisMetricRow
           label="Max XP shift"
-          value={telecentricXP ? "∞ (telecentric)" : `${profiles.maxAbsXpShiftMm.toFixed(3)} mm`}
+          value={
+            telecentricXP ? "∞ (telecentric)" : maxAbsXpShiftMm === null ? "—" : `${maxAbsXpShiftMm.toFixed(3)} mm`
+          }
           t={t}
         />
         <AnalysisMetricRow label="Field" value={`${profiles.halfFieldDeg.toFixed(1)}°`} t={t} />

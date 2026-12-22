@@ -17,6 +17,7 @@ import {
   xpZRelLastSurfAtZoom,
 } from "../../optics/optics.js";
 import { stopSideRimLands } from "../../optics/diagramGeometry.js";
+import { annularExitPupilAtState } from "../../optics/fieldGeometry.js";
 import ApertureStop from "./ApertureStop.js";
 import CardinalElementsOverlay from "./CardinalElementsOverlay.js";
 import ElementAnnotations from "./ElementAnnotations.js";
@@ -46,6 +47,7 @@ interface DiagramOverlayLayerProps {
   shapes: ElementShape[];
   stopZ: number;
   currentPhysStopSD: number;
+  chromaticSpreadStale?: boolean;
   chromaticRayFanSpread: ChromaticRayFanSpread | null;
   dispersionQuality?: DispersionQuality;
   showChromatic: boolean;
@@ -62,7 +64,9 @@ interface DiagramOverlayLayerProps {
   showCardinalTotalTrack?: boolean;
   cardinalElements?: CardinalElements | null;
   foldedHitOrderLabels?: string[];
+  focusT?: number;
   zoomT: number;
+  aberrationT?: number;
   act: number | null;
   flashVisible: boolean;
   flashKey: number;
@@ -88,6 +92,7 @@ const DiagramOverlayLayer = memo(function DiagramOverlayLayer({
   shapes,
   stopZ,
   currentPhysStopSD,
+  chromaticSpreadStale,
   chromaticRayFanSpread,
   dispersionQuality,
   showChromatic,
@@ -104,7 +109,9 @@ const DiagramOverlayLayer = memo(function DiagramOverlayLayer({
   showCardinalTotalTrack = true,
   cardinalElements,
   foldedHitOrderLabels = [],
+  focusT = 0,
   zoomT,
+  aberrationT = 0,
   act,
   flashVisible,
   flashKey,
@@ -115,6 +122,13 @@ const DiagramOverlayLayer = memo(function DiagramOverlayLayer({
 }: DiagramOverlayLayerProps) {
   const reducedMotion = usePrefersReducedMotion();
   const stopInnerBlockedSD = stopInnerBlockedSemiDiameter(L);
+  const annularExitPupil = useMemo(
+    () =>
+      showPupils && L.isFoldedOptics && stopInnerBlockedSD > 0
+        ? annularExitPupilAtState(focusT, zoomT, L, aberrationT)
+        : null,
+    [showPupils, L, stopInnerBlockedSD, focusT, zoomT, aberrationT],
+  );
   const stopSideLands = useMemo(() => stopSideRimLands(L, zPos), [L, zPos]);
   const movedScreenPoint = (z: number, y: number): [number, number] => {
     const [zz, yy] = lensPointTransform ? lensPointTransform(z, y) : [z, y];
@@ -142,6 +156,7 @@ const DiagramOverlayLayer = memo(function DiagramOverlayLayer({
 
       {showChromatic && chromaticRayFanSpread && Object.keys(chromaticRayFanSpread.axialIntercepts).length >= 2 && (
         <LocaInsetWidget
+          chromaticSpreadStale={chromaticSpreadStale}
           chromaticRayFanSpread={chromaticRayFanSpread}
           effectiveSC={effectiveSC}
           IMG_MM={IMG_MM}
@@ -208,21 +223,22 @@ const DiagramOverlayLayer = memo(function DiagramOverlayLayer({
         <>
           {(() => {
             const epSD = epAtZoom(zoomT, L);
-            const xpSD = xpAtZoom(zoomT, L);
             const epZRel = epZRelStopAtZoom(zoomT, L);
-            const xpZRel = xpZRelLastSurfAtZoom(zoomT, L);
+            const xpSD = annularExitPupil?.radiusMm ?? xpAtZoom(zoomT, L);
+            // The prepared state starts at z=0. The diagram can translate the stack to anchor the sensor.
+            const xpZ = annularExitPupil
+              ? zPos[0] + annularExitPupil.zMm
+              : zPos[L.N - 1] + xpZRelLastSurfAtZoom(zoomT, L);
             const epCenter = isFinite(epZRel)
               ? movedScreenPoint(zPos[L.stopIdx] + epZRel, 0)
               : ([NaN, NaN] as [number, number]);
-            const xpCenter = isFinite(xpZRel)
-              ? movedScreenPoint(zPos[L.N - 1] + xpZRel, 0)
-              : ([NaN, NaN] as [number, number]);
+            const xpCenter = isFinite(xpZ) ? movedScreenPoint(xpZ, 0) : ([NaN, NaN] as [number, number]);
             const epX = epCenter[0];
             const xpX = xpCenter[0];
             const epTop = isFinite(epZRel) ? movedScreenPoint(zPos[L.stopIdx] + epZRel, -epSD) : epCenter;
             const epBottom = isFinite(epZRel) ? movedScreenPoint(zPos[L.stopIdx] + epZRel, epSD) : epCenter;
-            const xpTop = isFinite(xpZRel) ? movedScreenPoint(zPos[L.N - 1] + xpZRel, -xpSD) : xpCenter;
-            const xpBottom = isFinite(xpZRel) ? movedScreenPoint(zPos[L.N - 1] + xpZRel, xpSD) : xpCenter;
+            const xpTop = isFinite(xpZ) ? movedScreenPoint(xpZ, -xpSD) : xpCenter;
+            const xpBottom = isFinite(xpZ) ? movedScreenPoint(xpZ, xpSD) : xpCenter;
             const midY = isFinite(epCenter[1]) ? epCenter[1] : sy(0);
             const tickLen = 4;
             const epColor = t.pupilEntrance;

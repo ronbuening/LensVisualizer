@@ -51,6 +51,10 @@ export function AnalysisEmptyState({ children, t }: AnalysisEmptyStateProps) {
   return <div style={{ color: t.muted, fontSize: 10, padding: 12, transition: "color 0.3s" }}>{children}</div>;
 }
 
+export function AnalysisPending({ t }: { t: Theme }) {
+  return <AnalysisEmptyState t={t}>Calculating…</AnalysisEmptyState>;
+}
+
 interface AberrationValueDisplayProps {
   label: string;
   value: string | number;

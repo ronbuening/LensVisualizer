@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo } from "react";
+import { memo, useCallback, useEffect, useId, useMemo } from "react";
 import type { ComponentProps, ReactNode } from "react";
 import DiagramSVG from "../../diagram/DiagramSVG.js";
 import ChromaticOverlayContent from "../../diagram/ChromaticOverlayContent.js";
@@ -6,7 +6,7 @@ import PetzvalOverlayContent from "../../diagram/PetzvalOverlayContent.js";
 import AnalysisDrawer from "../AnalysisDrawer.js";
 import AnalysisDock from "./AnalysisDock.js";
 import PanelOverlay from "../PanelOverlay.js";
-import { ANALYSIS_TABS } from "./analysisTabs.js";
+import { analysisTabsForLens } from "./analysisTabs.js";
 import { summarizeDispersionQuality } from "../../../optics/chromatic.js";
 import { lensChromaticReference } from "../../../optics/chromatic.js";
 import { elementHasAsphericSurface } from "../../display/asphericElementUtils.js";
@@ -58,6 +58,23 @@ interface DiagramViewportProps extends Omit<
   onOpenAsphericCompare?: (eid: number) => void;
 }
 
+interface ViewportControlsProps extends Pick<
+  DiagramViewportProps,
+  | "t"
+  | "zoomPanActive"
+  | "analysisDrawerOpen"
+  | "onOpenAsphericCompare"
+  | "onAnalysisDrawerToggle"
+  | "onAnalysisTabChange"
+  | "onZoomPanToggle"
+  | "zoomLevel"
+  | "onZoomReset"
+> {
+  showPillControls: boolean;
+  showZoomButton: boolean;
+  selectedAsphericElementId: number | null;
+}
+
 export default function DiagramViewport({
   L,
   t,
@@ -79,6 +96,7 @@ export default function DiagramViewport({
   offAxisRays,
   chromaticRays,
   chromaticRayFanSpread,
+  chromaticSpreadStale,
   chromaticRayFanSpreads,
   showOnAxis,
   showOffAxis,
@@ -96,6 +114,8 @@ export default function DiagramViewport({
   showCardinalTotalTrack,
   cardinalElements,
   foldedHitOrderLabels,
+  focusT,
+  aberrationT,
   act,
   onHover,
   onSelect,
@@ -149,9 +169,11 @@ export default function DiagramViewport({
      Cheap to recompute on every render — walks indexByIdx once. */
   const dispersionQuality = useMemo(() => summarizeDispersionQuality(L), [L]);
   const onAxisChromSpread = chromaticRayFanSpreads ? chromaticRayFanSpreads.onAxis : chromaticRayFanSpread;
-  const overlayChromSpread = chromaticRayFanSpreads ? chromaticRayFanSpreads.onAxis : chromaticRayFanSpread;
   const drawerId = useId();
+  const closeDrawer = useCallback(() => onAnalysisDrawerToggle(false), [onAnalysisDrawerToggle]);
   const showPillControls = analysisControls === "pill";
+  /* Comparison analysis is shared between the panes, so a pane mounts no launcher or drawer of its own. */
+  const sharedAnalysis = analysisControls === "shared" || analysisControls === "sheet";
   const selectedAsphericElementId = useMemo(() => {
     if (isWide || sel == null || !onOpenAsphericCompare) return null;
     return elementHasAsphericSurface(L, sel) ? sel : null;
@@ -235,6 +257,7 @@ export default function DiagramViewport({
       rays={rays}
       offAxisRays={offAxisRays}
       chromaticRays={chromaticRays}
+      chromaticSpreadStale={chromaticSpreadStale}
       chromaticRayFanSpread={onAxisChromSpread}
       dispersionQuality={dispersionQuality}
       showOnAxis={showOnAxis}
@@ -253,7 +276,9 @@ export default function DiagramViewport({
       showCardinalTotalTrack={showCardinalTotalTrack}
       cardinalElements={cardinalElements}
       foldedHitOrderLabels={foldedHitOrderLabels}
+      focusT={focusT}
       zoomT={zoomT}
+      aberrationT={aberrationT}
       act={act}
       onHover={onHover}
       onSelect={onSelect}
@@ -281,37 +306,127 @@ export default function DiagramViewport({
       onSvgTouchEnd={onSvgTouchEnd}
     />
   );
+  const petzvalOverlay = useMemo(
+    () =>
+      !zoomPanActive && showPetzvalOverlay ? (
+        <PanelOverlay onClose={onClosePetzvalOverlay} theme={t} ariaLabel="Petzval field curvature detail">
+          <PetzvalOverlayContent L={L} t={t} />
+        </PanelOverlay>
+      ) : null,
+    [zoomPanActive, showPetzvalOverlay, L, t, onClosePetzvalOverlay],
+  );
+  const movementOverlay = useMemo(
+    () =>
+      !zoomPanActive && showGroupMovement ? (
+        <PanelOverlay onClose={onGroupMovementClose} theme={t} ariaLabel="Group movement detail">
+          {groupMovementContent}
+        </PanelOverlay>
+      ) : null,
+    [zoomPanActive, showGroupMovement, onGroupMovementClose, t, groupMovementContent],
+  );
+  const analysisTabs = analysisTabsForLens(L);
   const stageContent = (
     <>
       {minDiagramHeight ? <div style={{ position: "absolute", inset: 0 }}>{diagram}</div> : diagram}
 
       {/* Overlays — hidden in zoom/pan mode */}
-      {!zoomPanActive && showChromaticOverlay && showChromatic && overlayChromSpread ? (
+      {!zoomPanActive && showChromaticOverlay && showChromatic && (onAxisChromSpread || chromaticSpreadStale) ? (
         <PanelOverlay onClose={onCloseChromaticOverlay} theme={t} ariaLabel="Chromatic aberration detail">
           <ChromaticOverlayContent
-            chromaticRayFanSpread={overlayChromSpread}
+            chromaticSpreadStale={chromaticSpreadStale}
+            chromaticRayFanSpread={onAxisChromSpread}
             chromaticRayFanSpreads={chromaticRayFanSpreads}
             effectiveSC={effectiveSC}
             IMG_MM={IMG_MM}
             t={t}
             dispersionQuality={dispersionQuality}
+            isFoldedOptics={L.isFoldedOptics}
             channelReference={lensChromaticReference(L.elements)}
           />
         </PanelOverlay>
       ) : null}
 
-      {!zoomPanActive && showPetzvalOverlay ? (
-        <PanelOverlay onClose={onClosePetzvalOverlay} theme={t} ariaLabel="Petzval field curvature detail">
-          <PetzvalOverlayContent L={L} t={t} />
-        </PanelOverlay>
-      ) : null}
+      {petzvalOverlay}
+      {movementOverlay}
 
-      {!zoomPanActive && showGroupMovement ? (
-        <PanelOverlay onClose={onGroupMovementClose} theme={t} ariaLabel="Group movement detail">
-          {groupMovementContent}
-        </PanelOverlay>
-      ) : null}
+      <ViewportControls
+        t={t}
+        showPillControls={showPillControls}
+        showZoomButton={showPillControls || analysisControls === "sheet"}
+        zoomPanActive={zoomPanActive}
+        analysisDrawerOpen={analysisDrawerOpen}
+        selectedAsphericElementId={selectedAsphericElementId}
+        onOpenAsphericCompare={onOpenAsphericCompare}
+        onAnalysisDrawerToggle={onAnalysisDrawerToggle}
+        onAnalysisTabChange={onAnalysisTabChange}
+        onZoomPanToggle={onZoomPanToggle}
+        zoomLevel={zoomLevel}
+        onZoomReset={onZoomReset}
+      />
 
+      {/* Analysis drawer — hidden in zoom/pan mode. Desktop comparison shows the shared workspace instead. */}
+      {!sharedAnalysis ? (
+        <AnalysisDrawer
+          open={!zoomPanActive && analysisDrawerOpen}
+          onClose={closeDrawer}
+          activeTab={analysisDrawerTab}
+          onTabChange={onAnalysisTabChange}
+          tabs={analysisTabs}
+          t={t}
+          showTabs={showPillControls}
+          id={drawerId}
+        >
+          {!zoomPanActive && analysisDrawerOpen ? analysisContent : null}
+        </AnalysisDrawer>
+      ) : null}
+    </>
+  );
+
+  if (analysisControls !== "dock") return <div style={viewportStyle}>{stageContent}</div>;
+
+  /* Desktop dock: the drawer and overlays cover only the stage, so the dock
+     below stays visible as the tab switcher. Zoom mode hands the dock's space
+     back to the diagram. */
+  const stageStyle = fillAvailableHeight
+    ? { position: "relative" as const, flex: "1 1 auto", minHeight: 0, overflow: "hidden" }
+    : { position: "relative" as const };
+
+  return (
+    <div style={{ ...viewportStyle, display: "flex", flexDirection: "column" }}>
+      <div style={stageStyle}>{stageContent}</div>
+      {!zoomPanActive ? (
+        <AnalysisDock
+          tabs={analysisTabs}
+          activeTab={analysisDrawerTab}
+          drawerOpen={analysisDrawerOpen}
+          onAnalysisTabChange={onAnalysisTabChange}
+          onAnalysisDrawerToggle={onAnalysisDrawerToggle}
+          onZoomPanToggle={onZoomPanToggle}
+          t={t}
+          drawerId={drawerId}
+          variant="inline"
+        />
+      ) : null}
+    </div>
+  );
+}
+
+const ViewportControls = memo(function ViewportControls({
+  t,
+  showPillControls,
+  showZoomButton,
+  zoomPanActive,
+  analysisDrawerOpen,
+  selectedAsphericElementId,
+  onOpenAsphericCompare,
+  onAnalysisDrawerToggle,
+  onAnalysisTabChange,
+  onZoomPanToggle,
+  zoomLevel,
+  onZoomReset,
+}: ViewportControlsProps) {
+  return (
+    <>
       {/* Analysis drawer toggle (mobile) — hidden in zoom/pan mode */}
       {showPillControls && !zoomPanActive && !analysisDrawerOpen ? (
         <button
@@ -370,34 +485,55 @@ export default function DiagramViewport({
         </button>
       ) : null}
 
-      {/* Zoom/pan toggle button (mobile) — bottom-right, hidden when zoom mode active */}
-      {showPillControls && !zoomPanActive ? (
-        <button
-          aria-label="Enter zoom and pan mode"
-          onClick={() => onZoomPanToggle(true)}
-          style={{
-            position: "absolute",
-            bottom: 10,
-            right: 10,
-            zIndex: 5,
-            borderRadius: 10,
-            cursor: "pointer",
-            padding: "4px 10px",
-            display: "flex",
-            alignItems: "center",
-            gap: 5,
-            fontSize: 9,
-            fontFamily: "inherit",
-            letterSpacing: "0.08em",
-            transition: "all 0.25s",
-            background: t.toggleBg,
-            border: `1px solid ${t.toggleBorder}`,
-            color: t.muted,
-          }}
-        >
-          <span style={{ fontSize: 12, lineHeight: 1 }}>{"\uD83D\uDD0D"}</span>
-          <span>ZOOM</span>
-        </button>
+      {/* Field map and zoom/pan buttons (mobile) — bottom-right, hidden when zoom mode active */}
+      {showZoomButton && !zoomPanActive ? (
+        <div style={{ position: "absolute", bottom: 10, right: 10, zIndex: 5, display: "flex", gap: 6 }}>
+          {showPillControls && !analysisDrawerOpen ? (
+            <button
+              aria-label="Open the field map"
+              onClick={() => {
+                onAnalysisTabChange("fieldMap");
+                onAnalysisDrawerToggle(true);
+              }}
+              style={{
+                borderRadius: 10,
+                cursor: "pointer",
+                padding: "4px 10px",
+                fontSize: 9,
+                fontFamily: "inherit",
+                letterSpacing: "0.08em",
+                transition: "all 0.25s",
+                background: t.toggleBg,
+                border: `1px solid ${t.toggleBorder}`,
+                color: t.muted,
+              }}
+            >
+              FIELD MAP
+            </button>
+          ) : null}
+          <button
+            aria-label="Enter zoom and pan mode"
+            onClick={() => onZoomPanToggle(true)}
+            style={{
+              borderRadius: 10,
+              cursor: "pointer",
+              padding: "4px 10px",
+              display: "flex",
+              alignItems: "center",
+              gap: 5,
+              fontSize: 9,
+              fontFamily: "inherit",
+              letterSpacing: "0.08em",
+              transition: "all 0.25s",
+              background: t.toggleBg,
+              border: `1px solid ${t.toggleBorder}`,
+              color: t.muted,
+            }}
+          >
+            <span style={{ fontSize: 12, lineHeight: 1 }}>{"\uD83D\uDD0D"}</span>
+            <span>ZOOM</span>
+          </button>
+        </div>
       ) : null}
 
       {/* Zoom/pan toolbar — persistent Reset + Cancel when zoom mode active */}
@@ -457,48 +593,6 @@ export default function DiagramViewport({
           </button>
         </div>
       ) : null}
-
-      {/* Analysis drawer — hidden in zoom/pan mode */}
-      <AnalysisDrawer
-        open={!zoomPanActive && analysisDrawerOpen}
-        onClose={() => onAnalysisDrawerToggle(false)}
-        activeTab={analysisDrawerTab}
-        onTabChange={onAnalysisTabChange}
-        tabs={ANALYSIS_TABS}
-        t={t}
-        showTabs={showPillControls}
-        id={drawerId}
-      >
-        {analysisContent}
-      </AnalysisDrawer>
     </>
   );
-
-  if (analysisControls !== "dock") return <div style={viewportStyle}>{stageContent}</div>;
-
-  /* Desktop dock: the drawer and overlays cover only the stage, so the dock
-     below stays visible as the tab switcher. Zoom mode hands the dock's space
-     back to the diagram. */
-  const stageStyle = fillAvailableHeight
-    ? { position: "relative" as const, flex: "1 1 auto", minHeight: 0, overflow: "hidden" }
-    : { position: "relative" as const };
-
-  return (
-    <div style={{ ...viewportStyle, display: "flex", flexDirection: "column" }}>
-      <div style={stageStyle}>{stageContent}</div>
-      {!zoomPanActive ? (
-        <AnalysisDock
-          tabs={ANALYSIS_TABS}
-          activeTab={analysisDrawerTab}
-          drawerOpen={analysisDrawerOpen}
-          onAnalysisTabChange={onAnalysisTabChange}
-          onAnalysisDrawerToggle={onAnalysisDrawerToggle}
-          onZoomPanToggle={onZoomPanToggle}
-          t={t}
-          drawerId={drawerId}
-          variant="inline"
-        />
-      ) : null}
-    </div>
-  );
-}
+});

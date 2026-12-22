@@ -1,7 +1,7 @@
 /** Bokeh tab selects fixed-sensor perspective focus or centered preview requests. */
 
-import { useMemo } from "react";
-import { createAnalysisComputationContext } from "../../../optics/analysis.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
+import { AnalysisPending } from "./analysisUi.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
 import type { AnalysisComputationContext } from "../../../optics/analysis.js";
 import type { RuntimeLens } from "../../../types/optics.js";
@@ -34,16 +34,14 @@ export default function BokehTab({
   preparedState: preparedStateProp,
   analysisContext,
 }: BokehTabProps) {
-  const perspectiveRequest = analysisContext?.request;
-  const perspectiveResult = useMemo(
-    () =>
-      perspectiveRequest?.pose?.active
-        ? createAnalysisComputationContext(perspectiveRequest).computePerspectiveFocusAnalysis()
-        : null,
-    [perspectiveRequest],
+  const perspectiveRequest = useTabAnalysisRequest(analysisContext);
+  const { data: perspectiveResult } = useAnalysisJob(
+    "computePerspectiveFocusAnalysis",
+    perspectiveRequest?.pose?.active ? perspectiveRequest : undefined,
   );
 
   if (perspectiveRequest?.pose?.active) {
+    if (perspectiveResult === undefined) return <AnalysisPending t={t} />;
     return (
       <div style={{ padding: "8px 0" }}>
         {perspectiveResult ? (
@@ -84,6 +82,7 @@ function CenteredBokehTab({
   const preparedState = usePreparedAnalysisState({ L, focusT, zoomT, aberrationT, preparedState: preparedStateProp });
   const pair = useBokehPreviewData(preparedState, currentEPSD, currentPhysStopSD, analysisContext);
 
+  if (!pair) return <AnalysisPending t={t} />;
   return (
     <div style={{ padding: "8px 0" }}>
       <BokehPreviewContent pair={pair} t={t} title="Bokeh / Defocused Point Image" />

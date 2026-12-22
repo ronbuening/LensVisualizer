@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 780" width="390" height="780" role="img">
+<title>Comparison analysis — mobile sheet</title>
+<desc>Mobile mockup: both diagrams stay visible above a single bottom sheet with the tab strip, an A, B, Both segmented control, the settings row once, an overlay MTF chart, and the shared sliders as a sticky footer.</desc>
+<style>
+:root{--bg:#fbfaf7;--panel:#ffffff;--ink:#1f1e1b;--mute:#6b6a64;--line:#dedbd1;--line2:#b9b6ac;--fill:#f1efe8;--a:#2a6db3;--b:#c05f17;--acc:#dfeaf8}
+@media (prefers-color-scheme:dark){:root{--bg:#191917;--panel:#22211f;--ink:#ecebe6;--mute:#a3a199;--line:#383733;--line2:#5a5851;--fill:#2c2b28;--a:#6ea9e8;--b:#f09a5c;--acc:#203450}}
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;fill:var(--ink)}
+.m{fill:var(--mute)}.h{font-weight:600}.fa{fill:var(--a)}.fb{fill:var(--b)}
+.bg{fill:var(--bg)}.panel{fill:var(--panel);stroke:var(--line2)}.band{fill:var(--fill)}.acc{fill:var(--acc)}
+.ln{stroke:var(--line)}.ln2{stroke:var(--line2)}.chip{fill:none;stroke:var(--line2)}.on{fill:var(--fill);stroke:var(--line2)}
+.sa{stroke:var(--a);fill:none}.sb{stroke:var(--b);fill:none}.note{fill:none;stroke:var(--line2);stroke-dasharray:4 3}
+.thumb{fill:var(--panel);stroke:var(--ink)}.track{stroke:var(--line2);stroke-width:2}
+</style>
+<rect x="0" y="0" width="390" height="780" class="bg"/>
+<text x="12" y="22" class="fa h">A Nikkor 85 ▾</text>
+<text x="120" y="22" class="m">⇄</text>
+<text x="144" y="22" class="fb h">B Color-Telinear 90 ▾</text>
+<text x="378" y="22" class="m" text-anchor="end">EXIT</text>
+<line x1="0" y1="34" x2="390" y2="34" class="ln2"/>
+<rect x="8" y="40" width="374" height="96" class="panel" rx="4"/>
+<text x="16" y="56" class="fa">A · 85.0 mm · f/4.0 · ∞</text>
+<ellipse cx="130" cy="94" rx="7" ry="26" class="sa" stroke-width="1.5"/><ellipse cx="152" cy="94" rx="5" ry="22" class="sa" stroke-width="1.5"/><ellipse cx="178" cy="94" rx="6" ry="18" class="sa" stroke-width="1.5"/><ellipse cx="200" cy="94" rx="8" ry="20" class="sa" stroke-width="1.5"/><line x1="70" y1="94" x2="280" y2="94" class="ln2" stroke-dasharray="2 3"/>
+<rect x="8" y="142" width="374" height="96" class="panel" rx="4"/>
+<text x="16" y="158" class="fb">B · 90.1 mm · f/4.0 · ∞</text>
+<ellipse cx="130" cy="196" rx="7" ry="26" class="sb" stroke-width="1.5"/><ellipse cx="152" cy="196" rx="5" ry="22" class="sb" stroke-width="1.5"/><ellipse cx="178" cy="196" rx="6" ry="18" class="sb" stroke-width="1.5"/><ellipse cx="200" cy="196" rx="8" ry="20" class="sb" stroke-width="1.5"/><line x1="70" y1="196" x2="280" y2="196" class="ln2" stroke-dasharray="2 3"/>
+<rect x="0" y="248" width="390" height="452" class="panel" rx="12"/>
+<rect x="175" y="256" width="40" height="4" class="band" rx="2"/>
+<text x="16" y="286" class="m">COMA</text>
+<rect x="54" y="272" width="40" height="20" class="acc" rx="4"/>
+<text x="74" y="286" class="h" text-anchor="middle">MTF</text>
+<text x="106" y="286" class="m">BOKEH</text>
+<text x="158" y="286" class="m">DISTORTION</text>
+<text x="242" y="286" class="m">BREATHING</text>
+<text x="318" y="286" class="m">VIGNET… ›</text>
+<rect x="16" y="302" width="358" height="24" class="chip" rx="4"/>
+<rect x="254.66666666666666" y="302" width="119.33333333333333" height="24" class="on" rx="4"/>
+<text x="75.66666666666666" y="318" class="fa h" text-anchor="middle">A</text>
+<text x="195" y="318" class="fb h" text-anchor="middle">B</text>
+<text x="314.3333333333333" y="318" class="h" text-anchor="middle">Both</text>
+<text x="16" y="350" class="m">10 · 30 lp/mm · Polychromatic</text>
+<text x="374" y="350" text-anchor="end">Settings ▾</text>
+<rect x="44" y="372" width="326" height="150" class="panel"/>
+<line x1="44" y1="409.5" x2="370" y2="409.5" class="ln"/>
+<line x1="44" y1="447" x2="370" y2="447" class="ln"/>
+<line x1="44" y1="484.5" x2="370" y2="484.5" class="ln"/>
+<text x="38" y="376" class="m" text-anchor="end">1.0</text>
+<text x="38" y="451" class="m" text-anchor="end">0.5</text>
+<text x="38" y="526" class="m" text-anchor="end">0</text>
+<text x="44" y="538" class="m" text-anchor="start">0</text>
+<text x="207" y="538" class="m" text-anchor="middle">10.8</text>
+<text x="370" y="538" class="m" text-anchor="end">21.6</text>
+<text x="207" y="552" class="m" text-anchor="middle">Image height (mm)</text>
+<path d="M44.0 378.0 L60.3 378.0 L76.6 378.2 L92.9 378.4 L109.2 378.8 L125.5 379.3 L141.8 379.9 L158.1 380.7 L174.4 381.6 L190.7 382.7 L207.0 383.9 L223.3 385.2 L239.6 386.8 L255.9 388.5 L272.2 390.3 L288.5 392.3 L304.8 394.5 L321.1 396.9 L337.4 399.4 L353.7 402.1 L370.0 405.0" class="sa" stroke-width="2"/>
+<circle cx="207" cy="383.87621630224885" r="3.5" class="fa"/>
+<circle cx="370" cy="405" r="3.5" class="fa"/>
+<path d="M44.0 378.0 L60.3 378.2 L76.6 378.8 L92.9 379.7 L109.2 380.9 L125.5 382.3 L141.8 384.0 L158.1 385.9 L174.4 388.1 L190.7 390.5 L207.0 393.1 L223.3 395.9 L239.6 398.9 L255.9 402.2 L272.2 405.6 L288.5 409.3 L304.8 413.1 L321.1 417.2 L337.4 421.4 L353.7 425.9 L370.0 430.5" class="sa" stroke-width="2" stroke-dasharray="5 3"/>
+<path d="M44.0 399.0 L60.3 399.2 L76.6 399.8 L92.9 400.7 L109.2 401.9 L125.5 403.4 L141.8 405.2 L158.1 407.4 L174.4 409.8 L190.7 412.5 L207.0 415.5 L223.3 418.7 L239.6 422.3 L255.9 426.1 L272.2 430.2 L288.5 434.6 L304.8 439.2 L321.1 444.2 L337.4 449.3 L353.7 454.8 L370.0 460.5" class="sa" stroke-width="1"/>
+<path d="M44.0 399.0 L60.3 400.0 L76.6 401.8 L92.9 404.2 L109.2 407.0 L125.5 410.3 L141.8 413.8 L158.1 417.6 L174.4 421.8 L190.7 426.2 L207.0 430.8 L223.3 435.7 L239.6 440.8 L255.9 446.2 L272.2 451.7 L288.5 457.5 L304.8 463.4 L321.1 469.5 L337.4 475.8 L353.7 482.3 L370.0 489.0" class="sa" stroke-width="1" stroke-dasharray="5 3"/>
+<path d="M44.0 382.5 L60.3 382.5 L76.6 382.6 L92.9 382.8 L109.2 383.0 L125.5 383.3 L141.8 383.7 L158.1 384.2 L174.4 384.7 L190.7 385.2 L207.0 385.9 L223.3 386.6 L239.6 387.4 L255.9 388.2 L272.2 389.1 L288.5 390.1 L304.8 391.1 L321.1 392.3 L337.4 393.4 L353.7 394.7 L370.0 396.0" class="sb" stroke-width="2"/>
+<rect x="203.5" y="382.375" width="7" height="7" class="fb"/>
+<rect x="366.5" y="392.5" width="7" height="7" class="fb"/>
+<path d="M44.0 382.5 L60.3 382.7 L76.6 383.1 L92.9 383.8 L109.2 384.5 L125.5 385.5 L141.8 386.6 L158.1 387.8 L174.4 389.1 L190.7 390.6 L207.0 392.2 L223.3 393.9 L239.6 395.7 L255.9 397.6 L272.2 399.7 L288.5 401.8 L304.8 404.1 L321.1 406.4 L337.4 408.8 L353.7 411.4 L370.0 414.0" class="sb" stroke-width="2" stroke-dasharray="5 3"/>
+<path d="M44.0 415.5 L60.3 415.6 L76.6 416.0 L92.9 416.4 L109.2 417.1 L125.5 417.9 L141.8 418.8 L158.1 419.8 L174.4 421.0 L190.7 422.3 L207.0 423.7 L223.3 425.2 L239.6 426.9 L255.9 428.6 L272.2 430.5 L288.5 432.5 L304.8 434.6 L321.1 436.8 L337.4 439.1 L353.7 441.5 L370.0 444.0" class="sb" stroke-width="1"/>
+<path d="M44.0 415.5 L60.3 416.4 L76.6 417.8 L92.9 419.5 L109.2 421.5 L125.5 423.7 L141.8 426.1 L158.1 428.6 L174.4 431.3 L190.7 434.1 L207.0 437.1 L223.3 440.2 L239.6 443.4 L255.9 446.7 L272.2 450.1 L288.5 453.6 L304.8 457.2 L321.1 460.9 L337.4 464.7 L353.7 468.6 L370.0 472.5" class="sb" stroke-width="1" stroke-dasharray="5 3"/>
+<circle cx="20" cy="576" r="3.5" class="fa"/>
+<text x="30" y="580" class="fa">A Nikkor 85</text>
+<rect x="120.5" y="572.5" width="7" height="7" class="fb"/>
+<text x="134" y="580" class="fb">B Color-Telinear 90</text>
+<line x1="8" y1="592" x2="382" y2="592" class="ln"/>
+<text x="16" y="612" class="h m">Field</text>
+<text x="136" y="612" class="h fa">A 30</text>
+<text x="216" y="612" class="h fb">B 30</text>
+<text x="296" y="612" class="h m">Δ</text>
+<text x="16" y="630">Centre</text>
+<text x="136" y="630">0.82</text>
+<text x="216" y="630">0.71</text>
+<text x="296" y="630">−0.11</text>
+<text x="16" y="648">Edge</text>
+<text x="136" y="648">0.41</text>
+<text x="216" y="648">0.52</text>
+<text x="296" y="648">+0.11</text>
+<text x="16" y="684" class="m">One sheet, one scroll</text>
+<rect x="0" y="700" width="390" height="80" class="band"/>
+<line x1="0" y1="700" x2="390" y2="700" class="ln2"/>
+<text x="16" y="722" class="m">FOCUS</text>
+<text x="60" y="722" class="h">∞</text>
+<text x="200" y="722" class="m">APERTURE</text>
+<text x="262" y="722" class="h">f/4.0</text>
+<text x="374" y="722" class="m" text-anchor="end">▴ more</text>
+<line x1="16" y1="748" x2="374" y2="748" class="track"/>
+<circle cx="16" cy="748" r="8" class="thumb"/>
+<text x="16" y="770" class="fa">A ∞</text>
+<text x="60" y="770" class="fb">B ∞</text>
+</svg>

@@ -43,6 +43,7 @@
  *               RF-mount throat clarification, USM/IS/DO/BR optical history),
  *               Nikon (NK founders, AF mount generations, Z-mount geometry),
  *               and Ricoh (GR Digital and GXR eras).
+ *   2026-11-17  Added the Projection Optics maker entry and Karl Martin's Omnar to the Busch entry.
  */
 
 export interface MakerDetails {
@@ -55,6 +56,32 @@ export interface MakerDetails {
 }
 
 export const MAKER_DETAILS: Record<string, MakerDetails> = {
+  // Company origins and Bolex chronology: https://www.letelepherique.org/expositions-rep%C3%A8res-chronologiques-pr%C3%A9cision-868-45-5-0.html
+  // Factory history: https://bolex.com/company/
+  // Projection lens and manufacturer: https://www.cinematheque.fr/fr/catalogues/appareils/collection/projecteur-de-film-8-mmap-00-2191-1-2.html
+  paillard: {
+    founded: 1814,
+    headquarters: "Sainte-Croix, Switzerland",
+    summary:
+      "Swiss precision manufacturer behind Bolex motion-picture cameras and projectors, with origins in watchmaking and music boxes and a lens range supplied by specialist optical makers.",
+    history:
+      "Paillard traces its origins to the watch-assembly business opened by Moïse Paillard in Sainte-Croix in 1814. The firm developed music-box production and opened its first factory in the town in 1875. E. Paillard & Cie. became a joint-stock company in 1920, and its Hermes typewriter business began in 1923.\n\nPaillard acquired the Geneva company Bolex in 1930 and introduced the Bolex model H camera in 1935. Cinematographic equipment became a major part of its production alongside the precision mechanisms from which the company had developed.\n\nThe Bolex optical range included lenses from specialist suppliers. The Cinémathèque française records a Paillard Bolex M8 projector made in Sainte-Croix with a Kern-Paillard 20mm f/1.6 lens.\n\nPaillard S.A. was the assignee of Arnold Werfeli's US 2,744,445 (1956), a four-element Petzval-type f/1.4 objective for photography and projection; no production Bolex lens is documented as using that prescription.",
+    notableDesigns: "Bolex H cameras and Bolex projectors, Hermes typewriters, music-box movements",
+  },
+  // Company origins and development: https://www.meopta.com/en/brief-history/
+  // Founders: https://www.meopta.com/en/persons
+  // Dated milestones: https://www.meopta.com/en/historical-milestones/
+  // Headquarters: https://www.meopta.com/en/contact/
+  // Historical products: https://www.meopta.com/en/products/
+  meopta: {
+    founded: 1933,
+    headquarters: "Přerov, Czech Republic",
+    summary:
+      "Czech optical manufacturer rooted in Optikotechna, known for photographic lenses, cameras, enlargers, cinema projectors and optical instruments.",
+    history:
+      "Meopta traces its origins to Optikotechna, established in Přerov in 1933 by Alois Beneš, with optical development by Alois Mazurek. Its early work included lenses and condensers, followed by darkroom equipment, enlargers, photographic cameras and other optical instruments. During the Second World War, production was redirected to military equipment for the German army.\n\nAfter the war the business was nationalized and renamed Meopta; the company's milestone chronology dates the change to 1946. Photographic and cinema equipment became major parts of its output. František Kupka's US 2,543,856, granted in 1951 and assigned to Meopta, describes a five-element objective especially suited to cinematography, without identifying a production lens.\n\nThe range included Flexaret and Mikroma cameras, Opemus enlargers and Meopton cinema projectors. In 1958 the Flexaret and Mikroma cameras received awards at the Brussels exhibition, while the Meopton 4 projector received a Grand Prix gold medal. Military production expanded again in the 1970s.\n\nA joint-stock company was established in 1991 during the transition from state ownership. Privatization followed, and the business developed further as a supplier of optical components and assemblies. The company's history spans complete photographic and projection equipment as well as the manufacture of precision optics.",
+    notableDesigns: "Flexaret and Mikroma cameras; Opemus enlargers; Meopton cinema projectors",
+  },
   // Company history: https://www.hkyongnuo.com/gsjj
   // Shenzhen assignee: https://patents.google.com/patent/CN110146970B/en
   // First lenses: https://petapixel.com/2014/09/25/yongnuo-50mm-f1-4-looks-like-near-perfect-clone-canon-50mm-f1-4/
@@ -269,6 +296,23 @@ export const MAKER_DETAILS: Record<string, MakerDetails> = {
     notableDesigns:
       "Trioplan 100mm f/2.8, Trioplan 50mm f/2.9, Primoplan 58mm f/1.9, Orestor 135mm f/2.8, Orestegor 200mm f/4, Lydith 30mm f/3.5, Domiplan 50mm f/2.8",
   },
+  // Founders, Crown Optical, Pro-Jex, Super-Lite series, Repp's 1938 exit, John R. Miles, Hilux, London, Beseler:
+  // https://deltalenses.com/the-projection-optics-story/
+  // 1918 founding by Repp, State Street and Lyell Avenue addresses, Beseler ownership (Kingslake, 1974):
+  // https://www.graflex.org/articles/kingslake/
+  // Repp's patents:
+  // https://patents.google.com/patent/US1415002A/en
+  // https://patents.google.com/patent/US1479251A/en
+  "projection-optics": {
+    founded: 1918,
+    headquarters: "Rochester, New York, United States (historical optical works)",
+    summary:
+      "American maker of motion-picture projection lenses, founded in Rochester, New York, in 1918 and known for the Super-Lite series and the later Hilux and Super-Hilux lenses.",
+    history:
+      "Projection Optics Company was founded in Rochester in 1918 by the lens designer William H. Repp with William Fouquet and a partner named Kirchgesser, who had worked together at the Crown Optical Company. The firm started at 203 State Street, Crown Optical's address from 1917, and moved to 330 Lyell Avenue in 1930. Its main products were projection lenses for professional motion-picture projectors.\n\nRepp designed the early lenses. His US 1,415,002, filed in 1920 and granted in 1922 with the company as assignee, describes a four-element f/2.2 projection objective arranged so that other focal lengths needed only two new curves; lenses sold as Pro-Jex were advertised from 1920. His second patent, US 1,479,251, filed in 1922 and granted to him in 1924, is an f/2.2 lens of two cemented doublets for motion-picture projectors and the design of the Super-Lite, a name first used in a 1922 advertisement for a series launched in 1923. The two patents are the sources of the Projection Optics entries in this catalog.\n\nThe Super-Lite was made in several diameters, from Series I to Series IV, and the Bi-Focal Super-Lite, a varifocal projection lens, followed at f/2.5 in 1929 and was later made at f/2. Repp sold his shares in 1938, and later designs came from the outside firm of John R. Miles. The uncemented f/1.8 Hilux succeeded the Super-Lite in the early 1950s, followed by the Super-Hilux in 1955 and an f/1.4 Super-Hilux announced at the end of 1957. The company also made anamorphic projection lenses, 8 mm and 16 mm projection lenses, slide-projector lenses and overhead projectors.\n\nProjection Optics opened a London subsidiary in 1955. It was later bought by Beseler and continued under its new owner as a largely autonomous business making projection lenses.",
+    notableDesigns:
+      "Pro-Jex, Super-Lite Series I–IV, Bi-Focal Super-Lite, Super-Lite III C, Hilux, Super-Hilux, Super-Hilux f/1.4",
+  },
   samyang: {
     founded: 1972,
     headquarters: "Changwon and Gwacheon, South Korea",
@@ -296,14 +340,18 @@ export const MAKER_DETAILS: Record<string, MakerDetails> = {
   // Emil Busch and the Duncker founding (NDB 3, 1957): https://www.deutsche-biographie.de/sfz11230.html
   // Company chronology: https://collection.sciencemuseumgroup.org.uk/people/cp105648/emil-busch-ag
   // 1872 company name and Pantoskop: https://stereoscopyhistory.net/compendium/emil-busch
+  // Karl Martin, Omnar and Bis-Telar (1911 Encyclopædia Britannica, "Photography"):
+  // https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Photography
+  // Martin's patent and its assignee: https://patents.google.com/patent/US759537A/en
   busch: {
     founded: 1800,
     headquarters: "Rathenow, Germany",
     summary:
       "German optical works in Rathenow, led from 1845 by Emil Busch, which made spectacle lenses, opera glasses, binoculars, cameras and photographic lenses, among them the Pantoskop wide-angle objective of 1865.",
     history:
-      "The firm descends from the Königlich Privilegierte Rathenowische Optische Industrie-Anstalt, which the Rathenow pastor Johann Heinrich August Duncker founded in 1800. His son Eduard Duncker led it after him, and in 1845 Eduard handed the management to his nephew Emil Busch (1820–1888), who had joined the firm in 1840. Busch turned the workshop into an industrial operation, introducing steam power in 1846 and building new machines for grinding spectacle and optical lenses. Its opera glasses gave the firm an international reputation.\n\nBusch began making photographic cameras in 1852. Production of the Pantoskop (also spelled Pantoscop), a wide-angle objective he developed, began in 1865, and the lens became widely praised. In 1872 Busch converted the company into a joint-stock company, the Rathenower Optische Industrie-Anstalt vormals Emil Busch AG. He also supported the founding of the Schott optical glassworks in Jena, and he died in Rathenow in 1888.\n\nThe company was renamed Emil Busch AG Optische Industrie in 1908. Carl Zeiss acquired a majority of its shares in the late 1920s, after which Busch stopped making photographic lenses but continued to make cameras. In 1946 the business became the state-owned Rathenower Optische Werke GmbH, and from 1948 VEB Rathenower Optische Werke, which later became part of VEB Carl Zeiss Jena.",
-    notableDesigns: "Pantoskop wide-angle objective, opera glasses, Galilean and prism binoculars",
+      "The firm descends from the Königlich Privilegierte Rathenowische Optische Industrie-Anstalt, which the Rathenow pastor Johann Heinrich August Duncker founded in 1800. His son Eduard Duncker led it after him, and in 1845 Eduard handed the management to his nephew Emil Busch (1820–1888), who had joined the firm in 1840. Busch turned the workshop into an industrial operation, introducing steam power in 1846 and building new machines for grinding spectacle and optical lenses. Its opera glasses gave the firm an international reputation.\n\nBusch began making photographic cameras in 1852. Production of the Pantoskop (also spelled Pantoscop), a wide-angle objective he developed, began in 1865, and the lens became widely praised. In 1872 Busch converted the company into a joint-stock company, the Rathenower Optische Industrie-Anstalt vormals Emil Busch AG. He also supported the founding of the Schott optical glassworks in Jena, and he died in Rathenow in 1888.\n\nKarl Martin of the Busch works showed in 1902 that separated lenses of the older optical glasses could give an objective corrected spherically, chromatically and for astigmatism, and the firm issued the Omnar anastigmat on that principle the same year, first at f/7.7 and later at f/5.5 and f/4.5. Martin's US 759,537, filed in 1901 and granted in 1904 with the firm as assignee, is the source of the Emil Busch 210mm f/11 entry in this catalog. The Bis-Telar telephoto followed at f/9 in 1905 and at f/7 in 1908.\n\nThe company was renamed Emil Busch AG Optische Industrie in 1908. Carl Zeiss acquired a majority of its shares in the late 1920s, after which Busch stopped making photographic lenses but continued to make cameras. In 1946 the business became the state-owned Rathenower Optische Werke GmbH, and from 1948 VEB Rathenower Optische Werke, which later became part of VEB Carl Zeiss Jena.",
+    notableDesigns:
+      "Pantoskop wide-angle objective, Omnar anastigmat, Bis-Telar telephoto, opera glasses, Galilean and prism binoculars",
   },
   // J. H. and T. R. Dallmeyer (1911 Britannica): https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Dallmeyer,_John_Henry
   // Lens dates (1911 Britannica, Photography): https://en.wikisource.org/wiki/Page:EB1911_-_Volume_21.djvu/533
@@ -344,6 +392,20 @@ export const MAKER_DETAILS: Record<string, MakerDetails> = {
       "Carl Paul Goerz (1854–1923) trained at Emil Busch's optical works in Rathenow from 1870 to 1873 and then travelled as a salesman for optical and precision-mechanics firms. In 1886 he started a mail-order business in Berlin for mathematical instruments and drawing equipment, and he added cameras to its range in 1887. In 1888 he took over F. A. Hintze's workshop in Schöneberg and began making cameras himself, and in 1889 he acquired the rights to Ottomar Anschütz's focal-plane shutter. From 1890 the firm traded as Optische Anstalt C. P. Goerz.\n\nIn 1892 Emil von Höegh (1865–1915) came to Goerz with the design for a new anastigmat, and the firm hired him at once. Goerz secured the patent in 1892 and issued the Doppel-Anastigmat in 1893, the first symmetrical anastigmat to combine a flat, astigmatism-free field with wide coverage; after 1904 it was sold as the Dagor. Licences went to Ross in London and Karl Fritsch in Vienna in 1893, and the firm completed its 100,000th lens in 1901. Von Höegh also designed the Hypergon, a 135-degree wide-angle patented in 1900, and the Celor, before leaving Goerz in 1902.\n\nThe company became a joint-stock company in 1903, with its works on Rheinstraße in Berlin-Friedenau, and set up a military department the same year. By then it had sales branches or factories in Paris (from 1893), London (from 1899) and New York, with St Petersburg and others to follow. A film factory in Berlin-Zehlendorf was added in 1908, and the workforce grew to about 2,500 by 1911 and roughly 10,000 by 1917, much of it making military optics.\n\nThe loss of military work after the First World War left the company in financial difficulty. In 1926 it merged with Ica, Contessa-Nettel and Ernemann to form Zeiss Ikon, and Goerz lens production largely ended. The New York company, the C. P. Goerz American Optical Company, was independent of the merger and continued to make lenses until Schneider Optics took it over in 1972.",
     notableDesigns:
       "Doppel-Anastigmat (Dagor), Hypergon wide-angle, Celor, Dogmar, Goerz-Anschütz focal-plane camera, Tenax cameras",
+  },
+  // Company chronology and works: Rudolf Kingslake, The Rochester Camera and Lens Companies (1974).
+  // https://www.graflex.net/articles/kingslake/
+  // Founding, lens manufacture and closure: https://collection.sciencemuseumgroup.org.uk/people/cp101684/wollensak
+  // Cine lens families and Bolex distribution: https://bolexcollector.org/original/lenses/40wollensak
+  // Velostigmat line: https://alphaxbetax.com/Wollensak%20Lens%20and%20Shutter%20Compendium/
+  wollensak: {
+    founded: 1899,
+    headquarters: "Rochester, New York, United States",
+    summary:
+      "American optical company founded in Rochester in 1899, maker of photographic shutters, still-camera lenses and the Cine Velostigmat and Cine Raptar motion-picture lens families.",
+    history:
+      "Andrew Wollensak worked as a machinist and foreman at Bausch & Lomb before founding Rauber and Wollensak in 1899 with his brother John and financial backing from Stephen Rauber. The Rochester firm initially made photographic shutters. After Rauber died in 1901 it became the Wollensak Optical Company, and in 1902 it added lens manufacture.\n\nThe purchase of the Rochester Lens Company in 1905 brought the Royal anastigmat line. Andrew Wollensak designed the Optimo shutter in 1909, and it remained on sale until 1930. The business moved to Clinton Avenue North in 1913, to Hudson Avenue in 1924 and into larger premises nearby in 1938.\n\nWollensak made lenses for still photography and introduced the Cine Velostigmat and Cine Raptar families for motion-picture cameras. After the Second World War the American Bolex Company offered Wollensak alongside Kern lenses. The cine range included lenses for both 8 mm and 16 mm cameras.\n\nThe company supplied military optical equipment during the Second World War and employed more than 1,200 people at its 1958 peak. Later ownership included Revere Camera Company and 3M. Wollensak ceased operations in 1972.",
+    notableDesigns: "Optimo shutters, Royal anastigmats, Velostigmat, Cine Velostigmat and Cine Raptar lenses",
   },
   // Andrew and Thomas Ross (Darwin Correspondence Project): https://epsilon.ac.uk/view/dcp-data/nameregs/nameregs_4081
   // https://epsilon.ac.uk/view/dcp-data/nameregs/nameregs_4085

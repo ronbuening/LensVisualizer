@@ -19,7 +19,7 @@ The two-part 90mm Macro story follows the same lens from optical design through 
 | Lens | Official feature | Surface & Stop |
 | --- | --- | --- |
 | M.Zuiko Digital ED 90mm f/3.5 Macro IS PRO | [Part 1, optical design](https://note.jp.omsystem.com/n/n01bd98421f43) · [Part 2, mechanical design and stabilization](https://note.jp.omsystem.com/n/nbba823d6a8cf) (Japanese) | [90mm f/3.5 Macro IS PRO](/lens/om-system-mzuiko-digital-ed-90mm-f35-macro-is-pro) |
-| M.Zuiko Digital ED 20mm f/1.4 PRO | [Photographer and developer discussion](https://jp.omsystem.com/showroom/contens/detail/19) (Japanese video) | — |
+| M.Zuiko Digital ED 20mm f/1.4 PRO | [Photographer and developer discussion](https://jp.omsystem.com/showroom/contens/detail/19) (Japanese video) | [20mm f/1.4 PRO](/lens/om-system-mzuiko-digital-ed-20mm-f14-pro) |
 | M.Zuiko Digital ED 150–400mm f/4.5 TC1.25× IS PRO | [Product development and manufacturing interview](https://jp.omsystem.com/product/dslr/om-omd/omd/em1x/interview/02.html) (Japanese) | [150–400mm f/4.5 TC1.25× IS PRO](/lens/olympus-mzuiko-150400mm-f45-tc125-is-pro) |
 
 ## Olympus XA

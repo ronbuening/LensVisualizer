@@ -12,10 +12,15 @@ const PW = VB_W - ML - MR;
 const PH = VB_H - MT - MB;
 const MIN_X_RANGE_UM = 5;
 
+function profileValue(point: SAProfilePoint): number {
+  return point.reference === "annulus-zone" ? point.longitudinalSaMm : point.transverseSaMm;
+}
+
 function buildPolylinePoints(profile: SAProfilePoint[], xMaxAbsUm: number): string {
   return profile
-    .map(({ fraction, transverseSaMm }) => {
-      const saUm = transverseSaMm * 1000;
+    .map((point) => {
+      const { fraction } = point;
+      const saUm = profileValue(point) * 1000;
       const px = ML + PW / 2 + (saUm / xMaxAbsUm) * (PW / 2);
       const py = MT + PH * (1 - fraction);
       return `${px.toFixed(1)},${py.toFixed(1)}`;
@@ -24,7 +29,8 @@ function buildPolylinePoints(profile: SAProfilePoint[], xMaxAbsUm: number): stri
 }
 
 export default function SADiagram({ profile, theme }: { profile: SAProfilePoint[]; theme: Theme }) {
-  const maxSaUm = Math.max(...profile.map((point) => Math.abs(point.transverseSaMm * 1000)));
+  const annular = profile[0]?.reference === "annulus-zone";
+  const maxSaUm = Math.max(...profile.map((point) => Math.abs(profileValue(point) * 1000)));
   const xMaxAbsUm = Math.max(MIN_X_RANGE_UM, maxSaUm * 1.2);
   const halfTickRaw = xMaxAbsUm / 2;
   const tickUm =
@@ -46,8 +52,9 @@ export default function SADiagram({ profile, theme }: { profile: SAProfilePoint[
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ display: "block", width: "100%", maxWidth: VB_W, height: "auto" }}>
       <title>
-        One-sided real-ray transverse spherical-aberration profile at the common best-focus plane versus pupil zone,
-        referenced to the near-axis real ray.
+        {annular
+          ? "Longitudinal focus by pupil zone, relative to the annulus datum and signed along the final ray direction."
+          : "One-sided real-ray transverse spherical-aberration profile at the common best-focus plane versus pupil zone, referenced to the near-axis real ray."}
       </title>
       <rect
         x={ML}
@@ -116,7 +123,7 @@ export default function SADiagram({ profile, theme }: { profile: SAProfilePoint[
       </text>
 
       <text x={ML + PW / 2} y={VB_H - 4} textAnchor="middle" fill={theme.muted} fontSize={9.5} fontFamily="inherit">
-        One-sided real-ray transverse SA at best focus (&micro;m)
+        {annular ? "Longitudinal SA from annulus datum (µm)" : "One-sided real-ray transverse SA at best focus (µm)"}
       </text>
     </svg>
   );

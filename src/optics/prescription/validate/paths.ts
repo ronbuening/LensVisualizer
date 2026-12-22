@@ -38,6 +38,15 @@ export function authoredMessages(
     if (!row.spread) names[row.v1Field] = row.path;
   }
   return errors.map((error) => {
+    if (/^(focusRange|closeFocusM|zoomFarFocusM|zoomCloseFocusM)\b/.test(error)) {
+      return error
+        .replace(/\bfocusRange\b/g, "focus.range")
+        .replace(/\bcloseFocusM\b/g, "focus.closeFocusM")
+        .replace(
+          /\bzoom(Far|Close)FocusM(?:\[(\d+)\])?/g,
+          (_match, endpoint: string, index = "") => `zoom.stations[${index}].${endpoint.toLowerCase()}FocusM`,
+        );
+    }
     let message = error.replace(
       /(^|field: )"([a-zA-Z]+)(\[\d+\])?"/g,
       (original, prefix: string, field: string, index: string = "") => {

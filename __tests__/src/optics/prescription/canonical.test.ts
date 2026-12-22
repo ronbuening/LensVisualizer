@@ -1,8 +1,8 @@
 /**
  * Canonical prescription: V1 ingest, schema defaults with provenance, and the V1 view.
  *
- * The corpus sweeps hold every catalog file to the round trip V1 → canonical → V1 view, to leaving its source
- * untouched and unshared, to the schema-default table, and to the stop-radius authority `buildLens` applies. The
+ * The corpus sweeps check source isolation for every catalog file and exercise V1 round trips, schema defaults,
+ * and the stop-radius authority `buildLens` applies on lenses V1 can represent. The
  * synthetic cases pin each rule on its own: which spellings ingest holds as one, what provenance records, and what
  * ingest refuses.
  */
@@ -24,7 +24,7 @@ import {
 import type { SchemaDefault } from "../../../../src/optics/prescription/defaults.js";
 import { isV1File } from "../../../../src/optics/prescription/ingestV2.js";
 import { ingestLensV1, ingestTeleconverterV1 } from "../../../../src/optics/prescription/v1/ingestV1.js";
-import { ingestLens, ingestTeleconverter } from "../../../../src/optics/lensDataConversion.js";
+import { ingestLens, ingestTeleconverter, toLensDataV2Input } from "../../../../src/optics/lensDataConversion.js";
 import { toLensData, toLensDataInput, toTeleconverterData } from "../../../../src/optics/prescription/v1/toLensData.js";
 import type { FiniteConjugate, LensData, LensDataInput } from "../../../../src/types/optics.js";
 import type { TeleconverterData } from "../../../../src/types/teleconverter.js";
@@ -54,9 +54,12 @@ function failureOf(check: () => void): string | null {
   }
 }
 
-/** Every catalog lens in V1 syntax, so field-level checks keep running after the last V1 file migrates. */
-const INGESTED = LENSES.map(({ file, data: authored }) => {
-  const data = toLensDataInput(ingestLens(authored), { stopRadius: 1 });
+// V1 cannot represent a finite focus range. Keep these V1 field checks for either authored version where it can.
+const V1_COMPATIBLE_LENSES = LENSES.map(({ file, data }) => ({ file, source: ingestLens(data) })).filter(
+  ({ source }) => !source.prescription.focus.range,
+);
+const INGESTED = V1_COMPATIBLE_LENSES.map(({ file, source }) => {
+  const data = toLensDataInput(source, { stopRadius: 1 });
   return { file, data, ingested: ingestLensV1(data) };
 });
 
@@ -220,7 +223,12 @@ describe("canonical prescription: catalog round trip", () => {
       });
       if (failure !== null) offenders.push(`${file}: ${failure}`);
     };
-    for (const { file, data } of LENSES) ingestFrozen(file, data, ingestLens, toLensData);
+    // Use the V2 writer for finite-only lenses, since V1 cannot represent them.
+    for (const { file, data } of LENSES) {
+      ingestFrozen(file, data, ingestLens, (result) =>
+        result.prescription.focus.range ? toLensDataV2Input(result) : toLensData(result),
+      );
+    }
     for (const { file, data } of TELECONVERTERS) ingestFrozen(file, data, ingestTeleconverter, toTeleconverterData);
     expect(offenders).toEqual([]);
   });
@@ -279,7 +287,7 @@ describe("canonical prescription: schema defaults", () => {
     expect(missing).toEqual([]);
   });
 
-  it("applies every lens, element and plate default exactly where a catalog file leaves the field out", () => {
+  it("applies every lens, element and plate default exactly where a V1-compatible lens leaves the field out", () => {
     const offenders: string[] = [];
     const check = (
       file: string,
@@ -329,18 +337,17 @@ describe("canonical prescription: schema defaults", () => {
       );
     }
     expect(offenders).toEqual([]);
-    /* Count default coverage on files of either version, independently of their V1 test spellings above. */
+    /* Count default coverage on V1-compatible files of either version, without the stop override above. */
     const ways = new Map<string, Set<boolean>>();
     const note = (row: SchemaDefault, record: object, scope: string) => {
       const id = `${scope}.${row.path}`;
       if (!ways.has(id)) ways.set(id, new Set());
       ways.get(id)!.add(takesDefault(row, (record as Record<string, unknown>)[row.v1Field]));
     };
-    for (const { data: authored } of LENSES) {
-      const result = ingestLens(authored);
-      const data = toLensDataInput(result);
+    for (const { source } of V1_COMPATIBLE_LENSES) {
+      const data = toLensDataInput(source);
       for (const row of LENS_SCHEMA_DEFAULTS) {
-        if (!row.path.startsWith("zoom.") || result.prescription.zoom) note(row, data, "lens");
+        if (!row.path.startsWith("zoom.") || source.prescription.zoom) note(row, data, "lens");
       }
       for (const element of data.elements) for (const row of ELEMENT_SCHEMA_DEFAULTS) note(row, element, "element");
       for (const plate of data.rearPlates ?? [])
@@ -665,7 +672,7 @@ describe("canonical prescription: stop radius", () => {
     ]);
   });
 
-  it("assigns every catalog lens the stop-radius authority buildLens applies", () => {
+  it("assigns every V1-compatible catalog lens the stop-radius authority buildLens applies", () => {
     /* What buildLens does, read from what it built: the authored radius kept (confirmed by shrinking it), the
      * published schedule's first station, or neither. */
     const offenders: string[] = [];

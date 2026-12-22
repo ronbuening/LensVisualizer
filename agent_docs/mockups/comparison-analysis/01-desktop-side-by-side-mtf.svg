@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" width="920" height="600" role="img">
+<title>Comparison analysis workspace — MTF, side by side</title>
+<desc>Desktop mockup with diagrams hidden: one tab strip, one MTF control row, sticky lens A and lens B column headers with live readouts, aligned rows on identical axes in a single scroller, and the shared slider bar pinned at the bottom.</desc>
+<style>
+:root{--bg:#fbfaf7;--panel:#ffffff;--ink:#1f1e1b;--mute:#6b6a64;--line:#dedbd1;--line2:#b9b6ac;--fill:#f1efe8;--a:#2a6db3;--b:#c05f17;--acc:#dfeaf8}
+@media (prefers-color-scheme:dark){:root{--bg:#191917;--panel:#22211f;--ink:#ecebe6;--mute:#a3a199;--line:#383733;--line2:#5a5851;--fill:#2c2b28;--a:#6ea9e8;--b:#f09a5c;--acc:#203450}}
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;fill:var(--ink)}
+.m{fill:var(--mute)}.h{font-weight:600}.fa{fill:var(--a)}.fb{fill:var(--b)}
+.bg{fill:var(--bg)}.panel{fill:var(--panel);stroke:var(--line2)}.band{fill:var(--fill)}.acc{fill:var(--acc)}
+.ln{stroke:var(--line)}.ln2{stroke:var(--line2)}.chip{fill:none;stroke:var(--line2)}.on{fill:var(--fill);stroke:var(--line2)}
+.sa{stroke:var(--a);fill:none}.sb{stroke:var(--b);fill:none}.note{fill:none;stroke:var(--line2);stroke-dasharray:4 3}
+.thumb{fill:var(--panel);stroke:var(--ink)}.track{stroke:var(--line2);stroke-width:2}
+</style>
+<rect x="0" y="0" width="920" height="600" class="bg"/>
+<text x="16" y="21" class="m">LENS A</text>
+<text x="62" y="21" class="h">Nikkor 85mm f/1.4G ▾</text>
+<text x="222" y="21" class="m">⇄</text>
+<text x="250" y="21" class="m">LENS B</text>
+<text x="296" y="21" class="h">Color-Telinear 90mm f/4 ▾</text>
+<text x="904" y="21" class="m" text-anchor="end">EXIT COMPARE</text>
+<line x1="0" y1="32" x2="920" y2="32" class="ln2"/>
+<text x="16" y="53" class="m">SUMMARY</text>
+<text x="81" y="53" class="m">ABERRATIONS</text>
+<text x="174" y="53" class="m">CHROMATIC</text>
+<text x="253" y="53" class="m">COMA</text>
+<rect x="291" y="39" width="35" height="20" class="acc" rx="4"/>
+<text x="297" y="53" class="h">MTF</text>
+<text x="334" y="53" class="m">BOKEH</text>
+<text x="385" y="53" class="m">DISTORTION</text>
+<text x="471" y="53" class="m">BREATHING</text>
+<text x="550" y="53" class="m">VIGNETTING</text>
+<text x="636" y="53" class="m">PUPILS</text>
+<rect x="704" y="39" width="168" height="20" class="chip" rx="4"/>
+<rect x="704" y="39" width="84" height="20" class="on" rx="4"/>
+<text x="746" y="53" text-anchor="middle">Side by side</text>
+<text x="830" y="53" text-anchor="middle">Overlay</text>
+<text x="898" y="54" class="m" text-anchor="middle">✕</text>
+<line x1="0" y1="64" x2="920" y2="64" class="ln"/>
+<text x="16" y="85" class="m">MTF</text>
+<rect x="48" y="71" width="96" height="20" class="chip" rx="4"/><text x="96" y="85" text-anchor="middle">10 · 30 lp/mm</text>
+<rect x="152" y="71" width="96" height="20" class="chip" rx="4"/><text x="200" y="85" text-anchor="middle">Polychromatic</text>
+<rect x="256" y="71" width="108" height="20" class="chip" rx="4"/><text x="310" y="85" text-anchor="middle">vs image height</text>
+<rect x="372" y="71" width="72" height="20" class="chip" rx="4"/><text x="408" y="85" text-anchor="middle">Sag + tan</text>
+<rect x="452" y="71" width="96" height="20" class="chip" rx="4"/><text x="500" y="85" text-anchor="middle">Shared axes ✓</text>
+<text x="904" y="85" class="m" text-anchor="end">More settings ▾</text>
+<text x="796" y="85" class="m" text-anchor="end">Copy link</text>
+<line x1="0" y1="98" x2="920" y2="98" class="ln"/>
+<rect x="0" y="98" width="920" height="28" class="band"/>
+<circle cx="22" cy="112" r="3.5" class="fa"/>
+<text x="34" y="116" class="fa h">A · Nikkor 85mm f/1.4G</text>
+<text x="184" y="116" class="m">85.0 mm · f/4.0 · ∞</text>
+<text x="444" y="116" class="m" text-anchor="end">⋯</text>
+<rect x="478.5" y="108.5" width="7" height="7" class="fb"/>
+<text x="494" y="116" class="fb h">B · Color-Telinear 90mm f/4</text>
+<text x="672" y="116" class="m">90.1 mm · f/4.0 · ∞</text>
+<text x="892" y="116" class="m" text-anchor="end">⋯</text>
+<line x1="0" y1="126" x2="920" y2="126" class="ln"/>
+<line x1="460" y1="98" x2="460" y2="520" class="ln"/>
+<text x="16" y="144" class="m">MTF VS IMAGE HEIGHT</text>
+<text x="476" y="144" class="m">MTF VS IMAGE HEIGHT</text>
+<rect x="56" y="154" width="384" height="150" class="panel"/>
+<line x1="56" y1="191.5" x2="440" y2="191.5" class="ln"/>
+<line x1="56" y1="229" x2="440" y2="229" class="ln"/>
+<line x1="56" y1="266.5" x2="440" y2="266.5" class="ln"/>
+<text x="50" y="158" class="m" text-anchor="end">1.0</text>
+<text x="50" y="233" class="m" text-anchor="end">0.5</text>
+<text x="50" y="308" class="m" text-anchor="end">0</text>
+<text x="56" y="320" class="m" text-anchor="start">0</text>
+<text x="248" y="320" class="m" text-anchor="middle">10.8</text>
+<text x="440" y="320" class="m" text-anchor="end">21.6</text>
+<text x="248" y="334" class="m" text-anchor="middle">Image height (mm)</text>
+<rect x="516" y="154" width="384" height="150" class="panel"/>
+<line x1="516" y1="191.5" x2="900" y2="191.5" class="ln"/>
+<line x1="516" y1="229" x2="900" y2="229" class="ln"/>
+<line x1="516" y1="266.5" x2="900" y2="266.5" class="ln"/>
+<text x="510" y="158" class="m" text-anchor="end">1.0</text>
+<text x="510" y="233" class="m" text-anchor="end">0.5</text>
+<text x="510" y="308" class="m" text-anchor="end">0</text>
+<text x="516" y="320" class="m" text-anchor="start">0</text>
+<text x="708" y="320" class="m" text-anchor="middle">10.8</text>
+<text x="900" y="320" class="m" text-anchor="end">21.6</text>
+<text x="708" y="334" class="m" text-anchor="middle">Image height (mm)</text>
+<path d="M56.0 160.0 L75.2 160.0 L94.4 160.2 L113.6 160.4 L132.8 160.8 L152.0 161.3 L171.2 161.9 L190.4 162.7 L209.6 163.6 L228.8 164.7 L248.0 165.9 L267.2 167.2 L286.4 168.8 L305.6 170.5 L324.8 172.3 L344.0 174.3 L363.2 176.5 L382.4 178.9 L401.6 181.4 L420.8 184.1 L440.0 187.0" class="sa" stroke-width="2"/>
+<circle cx="248" cy="165.87621630224885" r="3.5" class="fa"/>
+<circle cx="440" cy="187" r="3.5" class="fa"/>
+<path d="M56.0 160.0 L75.2 160.2 L94.4 160.8 L113.6 161.7 L132.8 162.9 L152.0 164.3 L171.2 166.0 L190.4 167.9 L209.6 170.1 L228.8 172.5 L248.0 175.1 L267.2 177.9 L286.4 180.9 L305.6 184.2 L324.8 187.6 L344.0 191.3 L363.2 195.1 L382.4 199.2 L401.6 203.4 L420.8 207.9 L440.0 212.5" class="sa" stroke-width="2" stroke-dasharray="5 3"/>
+<path d="M56.0 181.0 L75.2 181.2 L94.4 181.8 L113.6 182.7 L132.8 183.9 L152.0 185.4 L171.2 187.2 L190.4 189.4 L209.6 191.8 L228.8 194.5 L248.0 197.5 L267.2 200.7 L286.4 204.3 L305.6 208.1 L324.8 212.2 L344.0 216.6 L363.2 221.2 L382.4 226.2 L401.6 231.3 L420.8 236.8 L440.0 242.5" class="sa" stroke-width="1"/>
+<path d="M56.0 181.0 L75.2 182.0 L94.4 183.8 L113.6 186.2 L132.8 189.0 L152.0 192.3 L171.2 195.8 L190.4 199.6 L209.6 203.8 L228.8 208.2 L248.0 212.8 L267.2 217.7 L286.4 222.8 L305.6 228.2 L324.8 233.7 L344.0 239.5 L363.2 245.4 L382.4 251.5 L401.6 257.8 L420.8 264.3 L440.0 271.0" class="sa" stroke-width="1" stroke-dasharray="5 3"/>
+<path d="M516.0 164.5 L535.2 164.5 L554.4 164.6 L573.6 164.8 L592.8 165.0 L612.0 165.3 L631.2 165.7 L650.4 166.2 L669.6 166.7 L688.8 167.2 L708.0 167.9 L727.2 168.6 L746.4 169.4 L765.6 170.2 L784.8 171.1 L804.0 172.1 L823.2 173.1 L842.4 174.3 L861.6 175.4 L880.8 176.7 L900.0 178.0" class="sb" stroke-width="2"/>
+<rect x="704.5" y="164.375" width="7" height="7" class="fb"/>
+<rect x="896.5" y="174.5" width="7" height="7" class="fb"/>
+<path d="M516.0 164.5 L535.2 164.7 L554.4 165.1 L573.6 165.8 L592.8 166.5 L612.0 167.5 L631.2 168.6 L650.4 169.8 L669.6 171.1 L688.8 172.6 L708.0 174.2 L727.2 175.9 L746.4 177.7 L765.6 179.6 L784.8 181.7 L804.0 183.8 L823.2 186.1 L842.4 188.4 L861.6 190.8 L880.8 193.4 L900.0 196.0" class="sb" stroke-width="2" stroke-dasharray="5 3"/>
+<path d="M516.0 197.5 L535.2 197.6 L554.4 198.0 L573.6 198.4 L592.8 199.1 L612.0 199.9 L631.2 200.8 L650.4 201.8 L669.6 203.0 L688.8 204.3 L708.0 205.7 L727.2 207.2 L746.4 208.9 L765.6 210.6 L784.8 212.5 L804.0 214.5 L823.2 216.6 L842.4 218.8 L861.6 221.1 L880.8 223.5 L900.0 226.0" class="sb" stroke-width="1"/>
+<path d="M516.0 197.5 L535.2 198.4 L554.4 199.8 L573.6 201.5 L592.8 203.5 L612.0 205.7 L631.2 208.1 L650.4 210.6 L669.6 213.3 L688.8 216.1 L708.0 219.1 L727.2 222.2 L746.4 225.4 L765.6 228.7 L784.8 232.1 L804.0 235.6 L823.2 239.2 L842.4 242.9 L861.6 246.7 L880.8 250.6 L900.0 254.5" class="sb" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="0" y1="344" x2="906" y2="344" class="ln"/>
+<text x="16" y="362" class="m">FIELD SUMMARY</text>
+<text x="476" y="362" class="m">FIELD SUMMARY</text>
+<text x="16" y="382" class="h m">Field</text>
+<text x="126" y="382" class="h m">10 lp/mm S / T</text>
+<text x="266" y="382" class="h m">30 lp/mm S / T</text>
+<text x="16" y="400">Centre</text>
+<text x="126" y="400">0.96 / 0.96</text>
+<text x="266" y="400">0.82 / 0.82</text>
+<text x="16" y="418">Mid (60%)</text>
+<text x="126" y="418">0.91 / 0.85</text>
+<text x="266" y="418">0.68 / 0.55</text>
+<text x="16" y="436">Edge</text>
+<text x="126" y="436">0.78 / 0.61</text>
+<text x="266" y="436">0.41 / 0.22</text>
+<text x="476" y="382" class="h m">Field</text>
+<text x="586" y="382" class="h m">10 lp/mm S / T</text>
+<text x="726" y="382" class="h m">30 lp/mm S / T</text>
+<text x="476" y="400">Centre</text>
+<text x="586" y="400">0.93 / 0.93</text>
+<text x="726" y="400">0.71 / 0.71</text>
+<text x="476" y="418">Mid (60%)</text>
+<text x="586" y="418">0.90 / 0.86</text>
+<text x="726" y="418">0.64 / 0.57</text>
+<text x="476" y="436">Edge</text>
+<text x="586" y="436">0.84 / 0.72</text>
+<text x="726" y="436">0.52 / 0.33</text>
+<line x1="0" y1="448" x2="906" y2="448" class="ln"/>
+<text x="16" y="466" class="m">▸ VALUE TABLE</text>
+<text x="476" y="466" class="m">▸ VALUE TABLE</text>
+<text x="444" y="466" class="m" text-anchor="end">collapses on both sides together</text>
+<line x1="0" y1="478" x2="906" y2="478" class="ln"/>
+<text x="16" y="496" class="m">▸ ASSUMPTIONS</text>
+<text x="476" y="496" class="m">▸ ASSUMPTIONS</text>
+<rect x="910" y="130" width="4" height="386" class="band" rx="2"/>
+<rect x="910" y="130" width="4" height="173.70000000000002" rx="2" style="fill:var(--line2)"/>
+<rect x="0" y="520" width="920" height="80" class="band"/>
+<line x1="0" y1="520" x2="920" y2="520" class="ln2"/>
+<text x="16" y="548" class="m">FOCUS</text>
+<line x1="80" y1="544" x2="400" y2="544" class="track"/>
+<path d="M140 530 l5 7 l-10 0 z" class="m"/>
+<circle cx="80" cy="544" r="7" class="thumb"/>
+<text x="412" y="548" class="h">∞</text>
+<text x="80" y="570" class="fa">A ∞</text>
+<text x="170" y="570" class="fb">B ∞</text>
+<text x="480" y="548" class="m">APERTURE</text>
+<line x1="560" y1="544" x2="840" y2="544" class="track"/>
+<path d="M690 530 l5 7 l-10 0 z" class="m"/>
+<circle cx="690" cy="544" r="7" class="thumb"/>
+<text x="852" y="548" class="h">f/4.0</text>
+<text x="560" y="570" class="fa">A f/4.0</text>
+<text x="650" y="570" class="fb">B f/4.0 · wide open</text>
+<text x="16" y="590" class="m">Shared sliders are pinned below the panel; ▼ marks the common point.</text>
+</svg>

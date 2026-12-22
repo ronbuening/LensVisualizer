@@ -432,17 +432,21 @@ describe("lensJsonLd", () => {
     expect(((ld.isBasedOn as Record<string, unknown>) || {}).name).toBe("US Patent 2019/0234567");
   });
 
-  it("omits the manufacturer claim for an unattributed prescription", () => {
+  it("omits the maker for an unattributed prescription", () => {
     const ld = lensJsonLd({ ...makeLens(), maker: null }, "prototype");
-    expect(ld.about).not.toHaveProperty("manufacturer");
+    expect(ld).not.toHaveProperty("mentions");
   });
 
-  it("includes manufacturer derived from lens name", () => {
+  it("mentions the maker derived from the lens name", () => {
     const lens = makeLens();
     const ld = lensJsonLd(lens, "nikkor-z-50mm");
-    const about = ld.about as Record<string, unknown>;
-    const manufacturer = about.manufacturer as Record<string, unknown>;
-    expect(manufacturer.name).toBe("Nikon");
+    expect(ld.mentions).toEqual({ "@type": "Organization", name: "Nikon" });
+  });
+
+  it("describes the lens as a Thing, so Google finds no Product node to validate", () => {
+    const ld = lensJsonLd(makeLens(), "nikkor-z-50mm");
+    expect(ld.about).toEqual({ "@type": "Thing", name: "NIKON NIKKOR Z 50mm f/1.8 S", description: "Camera lens" });
+    expect(JSON.stringify(ld)).not.toContain('"Product"');
   });
 
   it("description matches lensPageDescription", () => {

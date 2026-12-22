@@ -3,6 +3,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ChromaticTab from "../../../../../src/components/display/analysis/ChromaticTab.js";
 import DistortionTab from "../../../../../src/components/display/analysis/DistortionTab.js";
+import FocusBreathingTab from "../../../../../src/components/display/analysis/FocusBreathingTab.js";
 import OpticalSummaryTab from "../../../../../src/components/display/analysis/OpticalSummaryTab.js";
 import PupilAberrationTab from "../../../../../src/components/display/analysis/PupilAberrationTab.js";
 import VignettingTab from "../../../../../src/components/display/analysis/VignettingTab.js";
@@ -10,6 +11,11 @@ import { createAnalysisComputationContext } from "../../../../../src/optics/anal
 import themes from "../../../../../src/utils/theme/themes.js";
 import type { PreparedOpticalState } from "../../../../../src/optics/types.js";
 import type { RuntimeLens } from "../../../../../src/types/optics.js";
+import { build } from "../../../optics/testLensFixtures.js";
+import { eflAtFocus } from "../../../../../src/optics/optics.js";
+import { prepareRuntimeState } from "../../../../../src/optics/state/runtimeAdapters.js";
+import ReferenceCassegrainMovingFocus from "../../../../../src/lens-data/reference/ReferenceCassegrainMovingFocus.data.js";
+import ReflexNikkorNew from "../../../../../src/lens-data/nikon/NikonReflexNikkor500mmf8New.data.js";
 
 const {
   mockComputeBothPupilAberrationProfiles,
@@ -31,7 +37,11 @@ const {
   mockComputeFieldCurvatureBundle: vi.fn(),
   mockComputeOpticalSummary: vi.fn(),
   mockComputeVignettingCurve: vi.fn(),
-  mockPreparedState: { cacheKey: "prepared-analysis-test", lens: {} },
+  mockPreparedState: {
+    cacheKey: "prepared-analysis-test",
+    lens: {},
+    traceGeometry: { traversal: { kind: "sequential" } },
+  },
   mockPrepareRuntimeState: vi.fn(),
 }));
 
@@ -52,9 +62,10 @@ vi.mock("../../../../../src/optics/analysis/chromatic/rayFan.js", async (importO
   return { ...actual, computeChromaticRayFanAnalysis: mockComputeChromaticRayFanAnalysis };
 });
 
-vi.mock("../../../../../src/optics/analysis/summary/summary.js", () => ({
-  computeOpticalSummary: mockComputeOpticalSummary,
-}));
+vi.mock("../../../../../src/optics/analysis/summary/summary.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../../../../../src/optics/analysis/summary/summary.js")>();
+  return { ...actual, computeOpticalSummary: mockComputeOpticalSummary };
+});
 
 vi.mock("../../../../../src/optics/analysis/aberration/fieldCurvature.js", async (importOriginal) => {
   const actual =
@@ -82,7 +93,16 @@ vi.mock("../../../../../src/optics/analysis/pupils/pupilAberration.js", async (i
 });
 
 const preparedState = mockPreparedState as PreparedOpticalState;
-const lens = { N: 2, EFL: 50, EP: { epSD: 5 }, isZoom: false, elements: [] } as unknown as RuntimeLens;
+const lens = {
+  N: 2,
+  EFL: 50,
+  EP: { epSD: 5 },
+  S: [{ sd: 5 }, { sd: 5 }],
+  stopIdx: 0,
+  isFoldedOptics: false,
+  isZoom: false,
+  elements: [],
+} as unknown as RuntimeLens;
 const fieldGeometry = { halfFieldDeg: 12, yRatio: 1, b: 1, epRatio: 1 };
 
 const distortionSamples = [
@@ -411,6 +431,28 @@ describe("prepared-state analysis tabs", () => {
     );
   });
 
+  it.each([
+    [ReferenceCassegrainMovingFocus, 0.5, "-1.0%"],
+    [ReflexNikkorNew, 1, "Focus breathing needs a first-order solve this folded path does not have yet."],
+  ] as const)("reports the same folded breathing in Distortion and Breathing for $0.key", (data, focusT, expected) => {
+    const L = build(data);
+    const state = prepareRuntimeState(L, focusT, 0);
+    mockPrepareRuntimeState.mockReturnValue(state);
+    const props = { L, t: themes.dark, focusT, zoomT: 0, dynamicEFL: eflAtFocus(focusT, 0, L) };
+    const html = renderToStaticMarkup(React.createElement(FocusBreathingTab, props));
+    if (L.source.key === ReferenceCassegrainMovingFocus.key) {
+      expect(html).toMatch(/>CURRENT<\/span><span[^>]*>-1\.0%<\/span>/);
+      expect(html).toMatch(/>CLOSE<\/span><span[^>]*>-2\.0%<\/span>/);
+    } else {
+      expect(html).toContain(expected);
+    }
+    expect(
+      renderToStaticMarkup(
+        React.createElement(DistortionTab, { ...props, currentPhysStopSD: L.stopPhysSD, preparedState: state }),
+      ),
+    ).toContain(expected);
+  });
+
   it("keeps an unavailable corner separate from the last traced height", () => {
     mockComputeDistortionCurve.mockReturnValue({
       samples: distortionSamples.map((sample) => ({
@@ -580,6 +622,85 @@ describe("prepared-state analysis tabs", () => {
         fieldGeometry,
       }),
     );
+  });
+
+  it("shows the authored obstruction, axial open fraction and off-path losses for an annular beam", () => {
+    mockComputeVignettingCurve.mockReturnValue({
+      ...vignettingSamples,
+      shareRelativeToAxis: true,
+      obstruction: { nominalObstructedFraction: 0.04, axialOpenFraction: 0.9616 },
+      samples: [
+        vignettingSamples.samples[0],
+        {
+          ...vignettingSamples.samples[1],
+          fieldAngleDeg: 2,
+          relativeIllumination: null,
+          relativeIlluminationReason: "no-annulus-reference",
+          designBeam: { obstructedCount: 15, offPathCount: 12, vignettedCount: 4, unresolvedNeighbourCount: 0 },
+        },
+      ],
+    });
+    const html = renderToStaticMarkup(
+      React.createElement(VignettingTab, {
+        L: lens,
+        t: themes.dark,
+        focusT: 0,
+        zoomT: 0,
+        currentEPSD: 30,
+        currentPhysStopSD: 30,
+        fieldGeometry,
+        preparedState,
+      }),
+    );
+
+    expect(html).toContain("Nominal obstruction");
+    expect(html).toContain("4.0%");
+    expect(html).toContain("AXIAL OPEN FRACTION");
+    expect(html).toContain("96.2%");
+    expect(html).toContain("authored blocker");
+    expect(html).toContain("Off-path rays are excluded from both curves");
+    expect(html).toContain("both annulus reference rays to reach the image");
+    expect(html.match(/>\d+(?:\.\d+)?°<\/text>/g)).toEqual([
+      ">0°</text>",
+      ">0.5°</text>",
+      ">1°</text>",
+      ">1.5°</text>",
+      ">2°</text>",
+    ]);
+  });
+
+  it("explains fully covered apertures while retaining the obstruction ratio", () => {
+    mockComputeVignettingCurve.mockReturnValue({
+      ...vignettingSamples,
+      shareRelativeToAxis: true,
+      obstruction: { nominalObstructedFraction: (9 / 3.125) ** 2, axialOpenFraction: 0 },
+      samples: vignettingSamples.samples.map((sample) => ({
+        ...sample,
+        transmittedCount: 0,
+        unvignettedFraction: null,
+        relativeIllumination: null,
+        unavailableReason: "axis-unavailable",
+        relativeIlluminationReason: "axis-unavailable",
+      })),
+    });
+    const html = renderToStaticMarkup(
+      React.createElement(VignettingTab, {
+        L: lens,
+        t: themes.dark,
+        focusT: 0,
+        zoomT: 0,
+        currentEPSD: 3.125,
+        currentPhysStopSD: 3.125,
+        fieldGeometry,
+        preparedState,
+      }),
+    );
+
+    expect(html).toContain("The authored blocker covers the entire current aperture on axis.");
+    expect(html).toContain("BLOCKER AREA RELATIVE TO APERTURE AREA");
+    expect(html).toContain("829.4%");
+    expect(html).toContain("0.0%");
+    expect(html).toContain("normalization needs a measured axial beam");
   });
 
   it("routes pupil work through one request and lazy context", () => {

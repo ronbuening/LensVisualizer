@@ -1,15 +1,16 @@
 /**
- * Coma data hook — reuses deferred requests and isolates detail-field variants.
+ * Coma data hook — shares drawer requests and isolates detail-field variants.
  * The context owns caching and centered/movement availability assertions.
  */
 
 import { useMemo } from "react";
-import { createAnalysisRequest, createAnalysisComputationContext } from "../../../../optics/analysis.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../../hooks/useAnalysisJob.js";
+import { createAnalysisRequest } from "../../../../optics/analysis.js";
 import { stateWithZ } from "../../../../optics/optics.js";
 import usePreparedAnalysisState from "../usePreparedAnalysisState.js";
-import { probe } from "../../../../utils/perfProbe.js";
 import type { PreparedOpticalState } from "../../../../optics/types.js";
 import type { AnalysisComputationContext } from "../../../../optics/analysis.js";
+import type { AnalysisResult } from "../../../hooks/analysisTransport.js";
 import type { RuntimeLens } from "../../../../types/optics.js";
 import type { FieldGeometryState } from "../../../../optics/fieldGeometry.js";
 
@@ -39,7 +40,7 @@ export default function useComaData({
   fieldGeometry,
   preparedState,
   analysisContext,
-}: Params) {
+}: Params): AnalysisResult<"computeComaAnalysis"> | undefined {
   const state = usePreparedAnalysisState({
     L,
     focusT,
@@ -47,8 +48,9 @@ export default function useComaData({
     aberrationT,
     preparedState: analysisContext?.preparedState ?? preparedState,
   });
+  const sharedRequest = useTabAnalysisRequest(analysisContext);
   const request = useMemo(() => {
-    if (analysisContext && detailFieldFraction === undefined) return analysisContext.request;
+    if (sharedRequest && (detailFieldFraction === undefined || !analysisContext)) return sharedRequest;
     // A detail field is its own request; retain the override path's supplied aperture/field.
     return createAnalysisRequest({
       preparedState: analysisContext || preparedState ? state : stateWithZ(state, zPos),
@@ -61,6 +63,7 @@ export default function useComaData({
     });
   }, [
     analysisContext,
+    sharedRequest,
     detailFieldFraction,
     preparedState,
     state,
@@ -70,19 +73,6 @@ export default function useComaData({
     currentPhysStopSD,
     fieldGeometry,
   ]);
-  const context = useMemo(
-    () =>
-      analysisContext && detailFieldFraction === undefined
-        ? analysisContext
-        : createAnalysisComputationContext(request),
-    [analysisContext, detailFieldFraction, request],
-  );
-  return useMemo(() => {
-    const {
-      meridionalComa: comaResult,
-      sagittalComa: sagittalComaResult,
-      pointCloudPreview: comaPreviewResult,
-    } = probe("computeComaAnalysis", () => context.computeComaAnalysis());
-    return { comaResult, sagittalComaResult, comaPreviewResult };
-  }, [context]);
+  const context = detailFieldFraction === undefined ? (analysisContext ?? request) : request;
+  return useAnalysisJob("computeComaAnalysis", context, detailFieldFraction).data;
 }

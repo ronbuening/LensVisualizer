@@ -11,12 +11,16 @@
  * Evidence. No dimensioned Minolta drawing, patent or service-manual page for the bayonet was found.
  * US4118726A (Minolta, 1977) is the MD patent: it states the two-lug scheme and shows both body followers
  * at the upper left of the mount seen from the front, but gives no angle and no dimension [msr-p1]. The
- * X-700 manual states the index alignment and the clockwise locking turn [msr-m1]. The 43.5 mm register,
- * the 44.97 mm throat and the 54 deg turn are unreferenced Wikipedia table values [msr-1, msr-3]. Every
- * angle and every other radius is scaled from two square-on Wikimedia Commons photographs of body mounts
- * (an SR-1 and an X-700) with the 44.97 mm figure taken as the bore the lugs pass through [msr-c1, msr-c2],
- * so they stay `photo_scaled` (about +/-3 deg, +/-0.5 mm). The lock position and a few lens-side sizes
- * still rest on the unsourced first draft [msr-2]. All of this is listed in openQuestions.
+ * X-700 manual states the index alignment and the clockwise locking turn [msr-m1]. An SR-T-era repair
+ * manual gives the four bayonet screws, an undimensioned front view of the body bayonet ring (Fig. 42)
+ * and the meter-coupling ring with its follower [msr-sm1]; Minolta's 1967 dealer pages place the lens-lock
+ * release button at the upper right of the mount and describe the MC meter coupler [msr-m2, msr-m3]. The
+ * 43.5 mm register, the 44.97 mm throat and the 54 deg turn are unreferenced Wikipedia table values
+ * [msr-1, msr-3]. Every angle and every other radius is scaled from two square-on Wikimedia Commons
+ * photographs of body mounts (an SR-1 and an X-700) with the 44.97 mm figure taken as the bore the lugs
+ * pass through [msr-c1, msr-c2], so they stay `photo_scaled` (about +/-3 deg, +/-0.5 mm). The lock pin
+ * position and a few lens-side sizes still rest on the unsourced first draft [msr-2]. All of this is
+ * listed in openQuestions.
  *
  * Drawing convention: `body-slot-n` is one of the three inward body flanges, not the open gap beside it,
  * and the lens is drawn as mounted, so lens-lug-n sits behind that flange. The index marks share one
@@ -25,8 +29,7 @@
  */
 
 import type { CameraSideFeature, LensSideFeature, MountSpecInput } from "../types/mount.js";
-import { dirV, naV, unknownV, v } from "../optics/mount/authoring.js";
-import { makeMountScrews } from "./mountAuthoringShared.js";
+import { degListV, dirV, naV, unknownV, v } from "../optics/mount/authoring.js";
 
 const WF = ["msr-1"]; // Wikipedia flange-focal-distance table
 const LEGACY = ["msr-2"]; // unsourced first-draft estimates that nothing better has replaced yet
@@ -39,6 +42,9 @@ const C2 = ["msr-c2"]; // Commons photo, X-700 body, camera-front view
 const C1W = ["msr-c1", "msr-3"]; // SR-1 photo scaled by the 44.97 mm bore
 const C2W = ["msr-c2", "msr-3"]; // X-700 photo scaled by the 44.97 mm bore
 const C2P = ["msr-c2"]; // X-700 photo for the position; the patent [msr-p1] supports the arrangement only
+const C2SM = ["msr-c2", "msr-sm1"]; // X-700 photo for the position; the SR-T repair manual shows the same ring and follower
+const SM = ["msr-sm1"]; // SR-T-era Minolta SLR repair manual (four bayonet screws, Fig. 42 bayonet ring)
+const DEALER = ["msr-m2", "msr-m3"]; // Minolta 1967 dealer notebook pages (cameras, lenses)
 
 const BASE = "minolta-sr/base";
 const SR = "minolta-sr/sr";
@@ -77,7 +83,7 @@ function bodySlot(index: number): CameraSideFeature {
     depthMm: v(LUG_DEPTH_MM, "photo_scaled", LEGACY),
     matesWith: `lens-lug-${index}`,
     shapeNotes:
-      "inward body flange that retains a lens lug, scaled from the square-on SR-1 body photo (camera-front view, no conversion). The open entry gaps sit between the flanges at about 33 to 85, 159 to 219 and 270 to 325 deg. Each flange end is filleted over 3 to 5 deg, and the edge is taken at mid-fillet. The X-700 photo gives the same edges within about 4 deg. Depth is an unsourced stand-in",
+      "inward body flange that retains a lens lug, scaled from the square-on SR-1 body photo (camera-front view, no conversion). The open entry gaps sit between the flanges at about 33 to 85, 159 to 219 and 270 to 325 deg. Each flange end is filleted over 3 to 5 deg, and the edge is taken at mid-fillet. The X-700 photo gives the same edges within about 4 deg. The SR-T repair manual's undimensioned front view of the bayonet ring (Fig. 42) agrees on the anticlockwise flange ends within about 8 deg but draws the clockwise ends of flanges 2 and 3 about 15 deg further round, at about 175 and 284 deg, and marks the end at 175 deg as a deep right-angle cut. Depth is an unsourced stand-in",
   };
 }
 
@@ -132,9 +138,9 @@ const MINOLTA_SR_MOUNT = {
           profileType: "base",
           appliesTo: "every Minolta SR-mount body and lens, 1958 to 2001 (SR, MC and MD generations)",
           adds: [
-            "three-lug bayonet on a 44.97 mm body bore",
+            "three-lug bayonet on a 44.97 mm body bore, the body ring fixed by four screws",
             "red mounting index",
-            "lens lock released by a button beside the mount",
+            "lens lock released by a button beside the mount at its upper right, seen from the front",
             "automatic-diaphragm lever inside the mirror box",
           ],
           removes: [],
@@ -142,7 +148,7 @@ const MINOLTA_SR_MOUNT = {
           cameraSideOverlayLayers: ["camera-side-variant-mechanical"],
           lensSideOverlayLayers: ["lens-side-variant-mechanical"],
           status: "partial",
-          sourceRefs: ["msr-1", "msr-3", "msr-4", "msr-m1", "msr-c1", "msr-c2"],
+          sourceRefs: ["msr-1", "msr-3", "msr-4", "msr-m1", "msr-m2", "msr-sm1", "msr-c1", "msr-c2"],
         },
         {
           profileId: SR,
@@ -162,11 +168,14 @@ const MINOLTA_SR_MOUNT = {
           appliesTo: "MC (meter-coupled) lenses and full-aperture-metering bodies, 1966 to 1977",
           adds: ["meter-coupling lug on the aperture ring", "its follower on a ring around the body mount"],
           removes: [],
-          changes: ["the lug reports how many stops the ring is set below full aperture"],
+          changes: [
+            "the lug reports how many stops the ring is set below full aperture",
+            "MC lenses still work as automatic-diaphragm lenses on earlier SR bodies",
+          ],
           cameraSideOverlayLayers: ["camera-side-variant-mechanical"],
           lensSideOverlayLayers: ["lens-side-variant-mechanical"],
           status: "partial",
-          sourceRefs: [...WA, ...PAT, ...C2],
+          sourceRefs: [...WA, ...DEALER, ...SM, ...PAT, ...C2],
         },
         {
           profileId: MD,
@@ -267,7 +276,7 @@ const MINOLTA_SR_MOUNT = {
       depthMm: v(LUG_DEPTH_MM, "photo_scaled", LEGACY),
       matesWith: "lens-lock-notch",
       shapeNotes:
-        "unsourced first-draft position, kept because neither body photo shows the latch. The manual names only a lens-release button; on the X-700 photo that button sits outside the ring at about 56 deg",
+        "unsourced first-draft position, kept because no source shows the latch itself. The release button that works it sits outside the ring at the upper right seen from the front: about 40 deg on the SR-T 101 and about 50 deg on the SR-7 in Minolta's 1967 dealer pages, and about 56 deg on the X-700 photo. The SR-T repair manual shows the lock button in the front cover but no pin position",
     },
   ],
 
@@ -375,12 +384,12 @@ const MINOLTA_SR_MOUNT = {
       featureId: "meter-coupling-tab",
       side: "both",
       profileId: MC,
-      centerAngleDeg: v(334, "photo_scaled", C2P),
+      centerAngleDeg: v(334, "photo_scaled", C2SM),
       radiusMm: v(31.3, "photo_scaled", C2W),
       sizeOrTravel: "follower tab about 7 deg wide at rest; travel per stop not sourced",
       function: "reports how many stops the aperture ring is set below full aperture",
       compatibilityNotes:
-        "position scaled from the follower at rest on an MD-era X-700 body, not from a 1966-era body; US4118726A states the lug sits at one fixed offset from the full-aperture mark on every lens and still works on earlier bodies. The lens lug is stored at the follower angle, where it sits at full aperture",
+        "position scaled from the follower at rest on an MD-era X-700 body, not from a 1966-era body; US4118726A states the lug sits at one fixed offset from the full-aperture mark on every lens and still works on earlier bodies. On the SR-T the follower is a pin on the aperture coupling ring (1063 set) behind the bayonet, drawn at the upper left in the repair manual's exploded view (Fig. 41) with no angle, which agrees with the X-700 arrangement; the manual's meter safety switch opens when that ring leaves the full-aperture position. The lens lug is stored at the follower angle, where it sits at full aperture",
     },
     {
       featureId: "meter-coupling-tab-md",
@@ -407,7 +416,18 @@ const MINOLTA_SR_MOUNT = {
     },
   ],
 
-  screwsGasketsBaffles: [makeMountScrews(C1W, 4, 53, 3.5, [45, 135, 225, 315])],
+  screwsGasketsBaffles: [
+    {
+      featureId: "body-mount-screws",
+      featureType: "mount_screws",
+      side: "body",
+      count: v(4, "service_manual", SM),
+      pcdMm: v(53, "photo_scaled", C1W),
+      diameterMm: v(3.5, "photo_scaled", C1W),
+      centerAnglesDeg: degListV([45, 135, 225, 315], "photo_scaled", C1),
+      shape: "round",
+    },
+  ],
 
   svgLayers: {
     mvpRequired: ["datum-axis", "camera-side-metal", "lens-side-metal", "axial-section", "uncertainty"],
@@ -419,11 +439,13 @@ const MINOLTA_SR_MOUNT = {
     {
       ref: "msr-1",
       sourceType: "secondary",
-      citation: "“Flange focal distance,” Wikipedia. Accessed 2026-06-06.",
+      citation:
+        "“Flange focal distance,” Wikipedia, revision of 2026-12-01. Accessed 2026-12-03. Second copy: the permanent link to that revision.",
       liveUrl: "https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveUrl: "http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveDate: "2026-05-26",
-      appliesTo: "43.5 mm Minolta SR register",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "Row “Minolta SR-mount, SLR, 43.50 mm, 24×36 mm, 1958–2001”: the 43.5 mm register. The row carries no reference",
       confidence: "medium",
     },
     {
@@ -498,6 +520,42 @@ const MINOLTA_SR_MOUNT = {
       confidence: "high",
     },
     {
+      ref: "msr-m2",
+      sourceType: "official",
+      citation:
+        "Minolta, Dealer Notebook Pages, SLR Cameras, 1967 (printed in U.S.A.), “Precision Features of the Minolta SR-T 101” and “… of the Minolta SR-7 (Model V)” (scan in the Pacific Rim Camera reference library, item 01950). Accessed 2026-12-03. Second copy: the PDF on the same site; no independent mirror was found.",
+      liveUrl: "https://www.pacificrimcamera.com/rl/rlMinoltaSR.htm",
+      archiveUrl: "https://www.pacificrimcamera.com/rl/01950/01950.pdf",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "Numbered front photographs with lenses mounted: item 8 “Lens Lock” on the SR-T 101 (PDF p. 2) and item 4 on the SR-7 (PDF p. 4) mark the lens-lock release button just outside the mount at its upper right, at about 40 and about 50 deg read from the photographs. No dimension, and the lock pin itself is not shown",
+      confidence: "medium",
+    },
+    {
+      ref: "msr-m3",
+      sourceType: "official",
+      citation:
+        "Minolta, Dealer Notebook Pages, SLR Lenses, 1967 (printed in U.S.A.; scan in the Pacific Rim Camera reference library, item 01951). Accessed 2026-12-03. Second copy: the PDF on the same site; no independent mirror was found.",
+      liveUrl: "https://www.pacificrimcamera.com/rl/rlMinoltaSR.htm",
+      archiveUrl: "https://www.pacificrimcamera.com/rl/01951/01951.pdf",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "“MC Rokkor Lenses”: designed for the SR-T 101 and equipped with a “Meter Coupler” for metering at full aperture, the aperture-ring setting reaching the finder's follow needle; on all earlier SR bodies (SR-1, SR-3, SR-7) they work as automatic-diaphragm lenses. No positions or dimensions",
+      confidence: "high",
+    },
+    {
+      ref: "msr-sm1",
+      sourceType: "service_manual",
+      citation:
+        "Minolta SLR repair manual, SR-T era, 68-page scan listed as “Romney Minolta SLR Repair Manual (SRT Era)” in the Pacific Rim Camera reference library (item 04459). Accessed 2026-12-03. Second copy: the PDF on the same site; butkus.org offers the same manual only by e-mail.",
+      liveUrl: "https://www.pacificrimcamera.com/rl/rlMinoltaSR.htm",
+      archiveUrl: "https://www.pacificrimcamera.com/rl/04459/04459.pdf",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "“Assembly of front base frame”, manual p. 33 (PDF p. 35): “Mount the bayonet (1061) at such a position as indicated in the figure by four bayonet setscrews (9152)”, then the lock button (1075). Fig. 42 is an undimensioned view of that ring as mounted (front view: its flanges match the SR-1 photo unmirrored), with three inward flanges, four screw holes and a “right angle cut deep” at about 175 deg. Fig. 41 (exploded perspective) shows the aperture coupling ring (1063 set) with its follower pin at the upper left and the lock button (1075) in the front cover (1006). PDF p. 48: the meter safety switch must open when the body's coupling ring leaves full aperture with an MC lens. Manual p. 21 (Fig. 18): the lens bayonet (1240 set) is fixed by four bayonet setscrews (1430). No bayonet dimension, angle or locking turn is stated",
+      confidence: "medium",
+    },
+    {
       ref: "msr-c1",
       sourceType: "secondary",
       citation:
@@ -540,11 +598,11 @@ const MINOLTA_SR_MOUNT = {
   openQuestions: [
     {
       issue:
-        "No dimensioned source for the bayonet was found. The body flanges come from one SR-1 photograph (about +/-3 deg), and the lens lugs are drawn behind them at the width of the gaps they enter through, an upper bound, because no usable lens-rear photograph was found, so true lug arcs, lug thickness and the flange ramp are unknown. The 1.8 mm depth and the axial lug plane still rest on the unsourced first draft [msr-2].",
+        "No dimensioned source for the bayonet was found. The body flanges come from one SR-1 photograph (about +/-3 deg), and the lens lugs are drawn behind them at the width of the gaps they enter through, an upper bound, because no usable lens-rear photograph was found, so true lug arcs, lug thickness and the flange ramp are unknown. The 1.8 mm depth and the axial lug plane still rest on the unsourced first draft [msr-2]. The SR-T repair manual's front view of the bayonet ring (Fig. 42) is undimensioned; it matches the photo's anticlockwise flange ends within about 8 deg but puts the clockwise ends of flanges 2 and 3 at about 175 and 284 deg against the photo's 159 and 270 (the SR-1 diaphragm lever also sits at 159 deg and may hide that end).",
       affectedFields: ["cameraSideFeatures", "lensSideFeatures", "axialStack"],
-      candidateValues: [],
+      candidateValues: [159, 175, 270, 284],
       resolution:
-        "A Minolta mount drawing, a patent with stated angles, or a calibrated measurement of a body ring and a lens bayonet.",
+        "A Minolta mount drawing, a patent with stated angles, or a calibrated measurement of a body ring and a lens bayonet. Searched in pass 2 (2026-12-03): the Pacific Rim Camera reference library (SR-T-era repair manual 04459, SRT-101 exploded parts list 02023 pp. 13-14, 1967 dealer notebook pages 01950 and 01951); the repair manual and parts list give only exploded views and Fig. 42. Butkus lists an SR-T 101 service manual and parts list by e-mail only. A web search for a 1958 to 1961 Chiyoda Kogaku bayonet patent found none; J-PlatPat was not searched.",
     },
     {
       issue:
@@ -557,7 +615,8 @@ const MINOLTA_SR_MOUNT = {
         "screwsGasketsBaffles",
       ],
       candidateValues: [44.97, 41.9, 41],
-      resolution: "A sourced bore and flange diameter.",
+      resolution:
+        "A sourced bore and flange diameter. Pass 2: neither the SR-T repair manual nor the SRT-101 parts list states a mount diameter.",
     },
     {
       issue:
@@ -565,25 +624,27 @@ const MINOLTA_SR_MOUNT = {
       affectedFields: ["lockAngleDeg", "lockRotationDeg"],
       candidateValues: [54, 60],
       resolution:
-        "A Minolta figure for the turn, or the angle between the red dot and the aperture index measured on a lens.",
+        "A Minolta figure for the turn, or the angle between the red dot and the aperture index measured on a lens. Pass 2: the SR-T repair manual, the SRT-101 parts list and the 1967 dealer pages state no turn.",
     },
     {
       issue:
-        "The lock pin and notch position (90 deg, 23.5 mm) still rests only on the unsourced first draft [msr-2]. Neither body photograph shows the latch. Two places would fit the flange geometry: the start of the right-hand flange at about 85 deg, and the pocket at the end of the top flange at about 30 to 35 deg.",
+        "The lock pin and notch position (90 deg, 23.5 mm) still rests only on the unsourced first draft [msr-2]. No source shows the latch itself. The release button that works it is placed at the upper right of the mount seen from the front in three sources: about 40 deg on the SR-T 101 and about 50 deg on the SR-7 (Minolta 1967 dealer pages), and about 56 deg on the X-700 photo; the SR-T repair manual shows the button in the front cover and a lock lever on the base plate, but no pin position. Two places would fit the flange geometry: the start of the right-hand flange at about 85 deg, and the pocket at the end of the top flange at about 30 to 35 deg, next to the buttons.",
       affectedFields: ["body-lock-pin", "lens-lock-notch"],
       candidateValues: [90, 85, 33],
-      resolution: "A service-manual exploded view of the mount, or a photograph with the latch visible.",
+      resolution:
+        "A service-manual front view of the mount with the lock pin, or a photograph with the latch visible. Pass 2 looked at the SR-T repair manual's front-base-frame pages (Figs. 41 and 42 and the text around them), the SRT-101 exploded parts list (pp. 13-14, part numbers only, no names) and the 1967 dealer pages; a web search for an SR-T lens-lock repair description found only forum threads.",
     },
     {
       issue:
         "Lens-side sizes still on the unsourced first draft [msr-2]: flange outer diameter 53 mm and index radius 27 mm. The lens rear opening is now unknown; its first-draft 21.5 mm radius could not pass the 41.9 mm clear opening.",
       affectedFields: ["lensMountOuterDiameterMm", "lens-throat", "lens-mount-ring", "lens-index-mark"],
       candidateValues: [],
-      resolution: "A square-on lens-rear photograph with a scale, or a lens service drawing.",
+      resolution:
+        "A square-on lens-rear photograph with a scale, or a lens service drawing. Pass 2: the SR-T repair manual shows the lens bayonet (1240 set, four screws) only in an exploded view (Fig. 18). The Wikimedia Commons category of Minolta 50 mm lenses has no file named as a rear view; checking further Commons files was stopped when upload.wikimedia.org began refusing downloads (HTTP 429).",
     },
     {
       issue:
-        "The meter-coupling and minimum-aperture followers are placed from one X-700 photograph at rest with no lens. The MC profile reuses that position because no square-on photo of a 1966-era body was found. Lug sizes, travel per stop and the three minimum-aperture offsets are not dimensioned; US4118726A states the scheme only.",
+        "The meter-coupling and minimum-aperture followers are placed from one X-700 photograph at rest with no lens. The MC profile reuses that position: the SR-T repair manual's exploded view shows the SR-T follower pin on the aperture coupling ring at the upper left too, but gives no angle. Lug sizes, travel per stop and the three minimum-aperture offsets are not dimensioned; US4118726A states the scheme only.",
       affectedFields: ["mechanicalCouplings"],
       candidateValues: [],
       resolution:
@@ -594,14 +655,16 @@ const MINOLTA_SR_MOUNT = {
         "The 43.5 mm register is a Wikipedia table value. The Minolta X-700 service manual gives a body back of 43.72 +0.01/-0.02 mm measured to the pressure-plate contact surface, which is a different plane; it was not added as a source because no second copy on another host was found.",
       affectedFields: ["flangeFocalDistanceMm", "axialStack"],
       candidateValues: [43.5, 43.72],
-      resolution: "A Minolta statement of the film-plane register.",
+      resolution:
+        "A Minolta statement of the film-plane register. Pass 2: the X-700 service manual is ManualsLib manual 1044106 (191 pages, 'Body Back Adjustment' on p. 101), but the site served no page text, page image or PDF to check the figure or to archive, so it is still not cited.",
     },
     {
       issue:
         "The body index is read from the X-700 only. The SR-1 photograph shows no index on the ring face, so its position on 1958-era bodies is not confirmed.",
       affectedFields: ["body-index-mark", "lens-index-mark"],
       candidateValues: [],
-      resolution: "A front photograph or manual figure of an SR-1, SR-2 or SR-7 showing the index.",
+      resolution:
+        "A front photograph or manual figure of an SR-1, SR-2 or SR-7 showing the index. Pass 2: the 1967 dealer photographs of the SR-7 and SR-T 101 have a lens mounted, which hides it.",
     },
   ],
 } satisfies MountSpecInput;

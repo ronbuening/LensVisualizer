@@ -13,6 +13,7 @@
  * consistent with how LensDiagramPanel and ControlsBar wire theme actions.
  */
 
+import { memo } from "react";
 import { Link, useLocation } from "react-router";
 import type { Theme } from "../../types/theme.js";
 import { headerSearchBtn, headerStrip } from "../../utils/style/styles.js";
@@ -89,7 +90,7 @@ function sourceFromSearch(search: string): LensBreadcrumbSource | null {
   return null;
 }
 
-export default function BreadcrumbBar({ theme: t, isWide, lensKey }: BreadcrumbBarProps) {
+function BreadcrumbBar({ theme: t, isWide, lensKey }: BreadcrumbBarProps) {
   const location = useLocation();
   const { state } = useLensCtx();
   const dispatch = useLensDispatch();
@@ -251,3 +252,5 @@ export default function BreadcrumbBar({ theme: t, isWide, lensKey }: BreadcrumbB
     </div>
   );
 }
+
+export default memo(BreadcrumbBar);

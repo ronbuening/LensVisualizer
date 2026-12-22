@@ -1,3 +1,17 @@
+import * as annularReference from "../../../../../src/optics/field/annularFieldReference.js";
+import { analysisSectionAvailability } from "../../../../../src/optics/analysis.js";
+import { computeFieldGeometry } from "../../../../../src/optics/field/geometry.js";
+import {
+  annularReferenceImageHeight,
+  computeAnalysisFieldGeometry,
+  invertChiefRayImageHeights,
+} from "../../../../../src/optics/field/imageHeight.js";
+import { LENS_CATALOG } from "../../../../../src/utils/catalog/lensCatalog.js";
+import {
+  buildFixtureLens,
+  CATALOG_CONSTRUCTION_FIXTURES,
+  obstructedConcentricMirror,
+} from "../../constructionFixtures.js";
 import { createAnalysisRequest } from "../../../../../src/optics/analysis/request.js";
 import { prepareRuntimeState } from "../../../../../src/optics/state/runtimeAdapters.js";
 import { stateWithZ } from "../../../../../src/optics/state/preparedGeometry.js";
@@ -21,6 +35,7 @@ import {
   thickOrZero as thick,
 } from "../../../../../src/optics/state/runtimeAdapters.js";
 import { eflAtFocus } from "../../../../../src/optics/first-order/focusBreathing.js";
+import { stopSemiDiameterForFNumber } from "../../../../../src/optics/optics.js";
 import { skewImagePlaneIntercept, traceSkewRay } from "../../../../../src/optics/trace/rayAdapters.js";
 import SigmaMacro180Raw from "../../../../../src/lens-data/sigma/SigmaAPOMacro180mmf28.data.js";
 import NikonZ135Raw from "../../../../../src/lens-data/nikon/NikonZ135f18.data.js";
@@ -821,4 +836,348 @@ describe("computeDistortionFieldGrid", () => {
     const centerPoint = centerLine!.points.find((p) => p.radiusNormalized < 1e-6);
     expect(centerPoint?.usable).toBe(true);
   });
+});
+
+const tanDeg = (angle: number) => Math.tan((angle * Math.PI) / 180);
+
+/** Intersect a collimated ray with the 200 mm sphere centred on the stop, reflect, and intersect z = 100. */
+function concentricMirrorHeight(angleDeg: number, rho = 62 / 3): number {
+  const angle = (angleDeg * Math.PI) / 180;
+  const dy = -Math.sin(angle);
+  const dz = Math.cos(angle);
+  const landing = (y: number) => {
+    const distance = -y * dy + Math.sqrt(200 ** 2 - (y * dz) ** 2);
+    const hitY = y + distance * dy;
+    const hitZ = distance * dz;
+    const twiceDot = (2 * (dy * hitY + dz * hitZ)) / 200 ** 2;
+    return hitY + ((100 - hitZ) * (dy - twiceDot * hitY)) / (dz - twiceDot * hitZ);
+  };
+  return (landing(rho) + landing(-rho)) / 2;
+}
+
+function foldedRequest(L: RuntimeLens, halfFieldDeg?: number, focusT = 0, stopSemiDiameterMm = L.stopPhysSD) {
+  const preparedState = prepareRuntimeState(L, focusT, 0);
+  return createAnalysisRequest({
+    preparedState,
+    dynamicEFL: L.EFL,
+    currentEPSD: L.EP.epSD,
+    currentPhysStopSD: stopSemiDiameterMm,
+    fieldGeometry: halfFieldDeg === undefined ? undefined : { ...computeFieldGeometry(preparedState), halfFieldDeg },
+  });
+}
+
+describe("folded distortion", () => {
+  it.each([0.5, 1, 2])("uses the independent annulus landing and distortion at %s°", (angle) => {
+    const request = foldedRequest(obstructedConcentricMirror(), angle);
+    const curve = computeDistortionCurve(request);
+    const edge = curve.samples.at(-1)!;
+    expect(curve.fieldReference?.kind).toBe("annulus-pair");
+    const probe = curve.fieldReference!.probeAngleDeg!;
+    const independentScale = concentricMirrorHeight(probe) / tanDeg(probe);
+    const independentIdeal = independentScale * tanDeg(angle);
+    const independentReal = concentricMirrorHeight(angle);
+    expect(Math.abs(edge.realHeight - independentReal)).toBeLessThan(1e-6);
+    expect(Math.abs(edge.distortionPercent / 100 - (independentReal / independentIdeal - 1))).toBeLessThan(1e-7);
+    expect(Math.abs(edge.realHeight + concentricMirrorHeight(-angle))).toBeLessThan(1e-9);
+    expect(curve.samples[0].distortionPercent).toBe(0);
+    const reverse = annularReferenceImageHeight(request.preparedGeometry, { fieldAngleDeg: -angle })!;
+    expect(Math.abs(edge.realHeight + reverse.heightMm)).toBeLessThan(1e-9);
+  });
+
+  it("limits the annulus inversion and field grid to the first whole branch", () => {
+    const request = foldedRequest(obstructedConcentricMirror(), 4);
+    const curve = computeDistortionCurve(request);
+    expect(curve.corner).toMatchObject({ status: "unreachable", reason: "field-limit" });
+    // The outgoing ray through +62/3 mm hits the 30 mm rim at this field.
+    const cutoffTan = (30 - 62 / 3) / Math.sqrt(200 ** 2 - 30 ** 2);
+    const rimCutoffDeg = (Math.atan(cutoffTan) * 180) / Math.PI;
+    const grid = computeDistortionFieldGrid(request);
+    const points = grid.lines.flatMap((line) => line.points);
+    const insideGap = points.filter((point) => point.insideImageCircle && !point.usable);
+    expect(insideGap.length).toBeGreaterThan(0);
+    expect(insideGap.every((point) => point.tracedX === null && point.tracedY === null)).toBe(true);
+    for (const point of points.filter((p) => p.insideImageCircle)) {
+      expect(point.usable).toBe(
+        Math.hypot(point.idealX, point.idealY) / curve.fieldReference!.plateScaleMm! <= cutoffTan,
+      );
+    }
+    const rotated = points.find((point) => point.usable && point.idealX > 0 && point.idealY > 0)!;
+    const radius = Math.hypot(rotated.idealX, rotated.idealY);
+    const angle = (Math.atan(radius / curve.fieldReference!.plateScaleMm!) * 180) / Math.PI;
+    const factor = Math.abs(concentricMirrorHeight(angle) / radius);
+    expect(Math.abs(rotated.tracedX! - rotated.idealX * factor)).toBeLessThan(1e-9);
+    expect(Math.abs(rotated.tracedY! - rotated.idealY * factor)).toBeLessThan(1e-9);
+
+    const state = request.preparedGeometry;
+    expect(Math.abs(curve.fieldReference!.limitFieldAngleDeg! - rimCutoffDeg)).toBeLessThan(1e-8);
+    const targets = [
+      ...curve.samples.map((sample) => sample.realHeight),
+      concentricMirrorHeight(rimCutoffDeg - 1e-5),
+      concentricMirrorHeight(rimCutoffDeg + 1e-5),
+    ];
+    const inversions = invertChiefRayImageHeights(state, {
+      targetImageHeights: targets,
+      zPos: state.z,
+      geometry: request.fieldGeometry ?? undefined,
+    });
+    for (const [index, sample] of curve.samples.entries()) {
+      const inversion = inversions[index];
+      expect(inversion.status).toBe("reached");
+      const height = annularReferenceImageHeight(state, { fieldAngleDeg: inversion.fieldAngleDeg! })!;
+      expect(height.partial).toBe(false);
+      expect(Math.abs(height.heightMm - sample.realHeight)).toBeLessThan(1e-4);
+    }
+    expect(inversions.at(-2)?.status).toBe("reached");
+    expect(inversions.at(-1)).toMatchObject({ status: "unreachable", reason: "field-limit" });
+  });
+
+  it.each([
+    ["reference-annular-obscured-mirror", 5.6],
+    ["reference-annular-obscured-mirror", 8],
+    ["reference-cassegrain-back-focus", 5.6],
+    ["reference-cassegrain-moving-focus", 11],
+  ] as const)("inverts %s at f/%s using the active annulus", (key, fNumber) => {
+    const lens = build(LENS_CATALOG[key]);
+    const stopSemiDiameterMm = stopSemiDiameterForFNumber(fNumber, 0, lens);
+    const request = foldedRequest(lens, undefined, 0, stopSemiDiameterMm);
+    const state = request.preparedGeometry;
+    const geometry = computeAnalysisFieldGeometry(state);
+    const { samples } = computeDistortionCurve(request);
+    expect(samples).toHaveLength(21);
+    const inversions = invertChiefRayImageHeights(state, {
+      targetImageHeights: samples.map((sample) => sample.realHeight),
+      zPos: state.z,
+      geometry,
+      stopSemiDiameterMm,
+    });
+    for (const [index, sample] of samples.entries()) {
+      expect(inversions[index].status).toBe("reached");
+      const pair = annularReference.annularFieldReference(state, {
+        fieldAngleDeg: inversions[index].fieldAngleDeg!,
+        geometry,
+        stopSemiDiameterMm,
+      })!;
+      expect(pair.whole).toBe(true);
+      expect(Math.abs(pair.heightMm - sample.realHeight)).toBeLessThan(1e-4);
+    }
+  });
+
+  it.each(["off-node interruption", "smooth turning point"])("shares the branch limit at an %s", (fault) => {
+    const trace = annularReference.annularFieldReference;
+    const interrupted = fault === "off-node interruption";
+    const spy = vi.spyOn(annularReference, "annularFieldReference").mockImplementation((state, request, design) => {
+      const pair = trace(state, request, design);
+      if (!pair?.whole) return pair;
+      const angle = request.fieldAngleDeg;
+      if (!interrupted) return { ...pair, heightMm: -angle * (1.98 - angle) };
+      if (angle < 1.105 || angle > 1.115) return pair;
+      return { ...pair, whole: false, partial: true, rays: [pair.rays[0], null], direction: null };
+    });
+    try {
+      const request = foldedRequest(obstructedConcentricMirror(), 2);
+      const state = request.preparedGeometry;
+      const curve = computeDistortionCurve(request);
+      const limit = interrupted ? 1.105 : 0.99;
+      const edge = curve.samples.at(-1)!;
+      expect(curve.samples).toHaveLength(21);
+      expect(edge.fieldAngleDeg).toBeCloseTo(limit, 7);
+      expect(curve.fieldReference!.limitFieldAngleDeg).toBe(edge.fieldAngleDeg);
+
+      const grid = computeDistortionFieldGrid(request);
+      const points = grid.lines.flatMap((line) => line.points).filter((point) => point.insideImageCircle);
+      for (const point of points) {
+        const tan = Math.hypot(point.idealX, point.idealY) / curve.fieldReference!.plateScaleMm!;
+        expect(point.usable).toBe(tan <= tanDeg(limit));
+      }
+
+      const lastReachable = interrupted ? edge.realHeight : 0.9801;
+      const beyond = interrupted ? trace(state, { fieldAngleDeg: 2 })!.heightMm : 0.98011;
+      const inversions = invertChiefRayImageHeights(state, {
+        targetImageHeights: [beyond, lastReachable, beyond],
+        zPos: state.z,
+        geometry: request.fieldGeometry ?? undefined,
+      });
+      expect(inversions.map((result) => result.status)).toEqual(["unreachable", "reached", "unreachable"]);
+      expect(inversions[1].fieldAngleDeg).toBeCloseTo(limit, 7);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it("uses the same limit for the curve, grid, and inversions across a narrow interruption", () => {
+    const request = foldedRequest(obstructedConcentricMirror(), 2);
+    const state = request.preparedGeometry;
+    const trace = annularReference.annularFieldReference;
+    const target = (fieldAngleDeg: number) => trace(state, { fieldAngleDeg })!.heightMm;
+    const spy = vi.spyOn(annularReference, "annularFieldReference").mockImplementation((state, request, design) => {
+      const pair = trace(state, request, design);
+      if (!pair?.whole || request.fieldAngleDeg < 1.098 || request.fieldAngleDeg > 1.102) return pair;
+      return { ...pair, whole: false, partial: true, rays: [pair.rays[0], null], direction: null };
+    });
+    try {
+      const options = {
+        zPos: state.z,
+        geometry: request.fieldGeometry ?? undefined,
+        stopSemiDiameterMm: request.aperture.stopSemiDiameterMm,
+      };
+      const single = invertChiefRayImageHeights(state, { ...options, targetImageHeights: [target(2)] });
+      expect(single[0]).toMatchObject({ status: "unreachable", reason: "field-limit" });
+
+      const curve = computeDistortionCurve(request);
+      expect(curve.samples).toHaveLength(21);
+      expect(curve.samples.at(-1)!.fieldAngleDeg).toBeCloseTo(1.098, 7);
+      const grid = computeDistortionFieldGrid(request);
+      const points = grid.lines.flatMap((line) => line.points).filter((point) => point.insideImageCircle);
+      expect(points.some((point) => point.usable)).toBe(true);
+      expect(points.some((point) => !point.usable)).toBe(true);
+      for (const point of points) {
+        const tangent = Math.hypot(point.idealX, point.idealY) / curve.fieldReference!.plateScaleMm!;
+        expect(point.usable).toBe(tangent <= tanDeg(1.098));
+      }
+
+      const inversions = invertChiefRayImageHeights(state, {
+        ...options,
+        targetImageHeights: [target(2), target(1.1), target(2), target(1)],
+      });
+      expect(inversions[0]).toEqual(single[0]);
+      expect(inversions.map((result) => result.status)).toEqual([
+        "unreachable",
+        "unreachable",
+        "unreachable",
+        "reached",
+      ]);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it.each(["partial pair", "reversed height"])("does not reopen the curve beyond a %s", (fault) => {
+    const trace = annularReference.annularFieldReference;
+    const spy = vi.spyOn(annularReference, "annularFieldReference").mockImplementation((state, request, design) => {
+      const pair = trace(state, request, design);
+      if (!pair?.whole || request.fieldAngleDeg < 1 || request.fieldAngleDeg > 1.25) return pair;
+      if (fault === "reversed height") return { ...pair, heightMm: pair.heightMm * 0.5 };
+      return {
+        ...pair,
+        whole: false,
+        partial: true,
+        rays: [pair.rays[0], null],
+        direction: null,
+      };
+    });
+    try {
+      const request = foldedRequest(obstructedConcentricMirror(), 2);
+      const state = request.preparedGeometry;
+      const curve = computeDistortionCurve(request);
+      expect(curve.corner).toMatchObject({ status: "unreachable", reason: "field-limit" });
+      expect(curve.samples.at(-1)!.fieldAngleDeg).toBeCloseTo(1, 7);
+      expect(curve.samples.at(-1)!.fieldAngleDeg).toBeLessThan(1);
+      const recovered = trace(state, { fieldAngleDeg: 2 })!;
+      expect(recovered.whole).toBe(true);
+      expect(
+        invertChiefRayImageHeights(state, {
+          targetImageHeights: [recovered.heightMm],
+          zPos: state.z,
+          geometry: request.fieldGeometry ?? undefined,
+        }),
+      ).toEqual([{ status: "unreachable", reason: "field-limit" }]);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it("uses a real chief on a clear concentric mirror and refuses the side image plane", () => {
+    const data = structuredClone(CATALOG_CONSTRUCTION_FIXTURES["reference-spherical-primary-mirror"]);
+    data.surfaces[0].d = 200;
+    data.opticalPath = { ...data.opticalPath!, imagePlane: { z: 100, label: "IMG" } };
+    const clear = buildFixtureLens(data);
+    const curve = computeDistortionCurve(foldedRequest(clear, 2));
+    expect(curve.fieldReference?.kind).toBe("chief-ray");
+    expect(Math.abs(curve.samples.at(-1)!.realHeight - concentricMirrorHeight(2, 0))).toBeLessThan(1e-6);
+    const side = build(LENS_CATALOG["reference-newtonian-side-focus"]);
+    expect(analysisSectionAvailability("distortion", null, side).available).toBe(false);
+    expect(computeDistortionCurve(foldedRequest(side)).samples).toEqual([]);
+    expect(computeDistortionFieldGrid(foldedRequest(side)).lines).toEqual([]);
+    const state = prepareRuntimeState(side, 0, 0);
+    expect(invertChiefRayImageHeights(state, { targetImageHeights: [1], zPos: state.z })).toEqual([
+      { status: "unreachable", reason: "field-limit" },
+    ]);
+  });
+
+  const reflex = [
+    "carl-zeiss-mirotar-500f45",
+    "minolta-250mm-f56-rf",
+    "minolta-af-reflex-500mm-f8",
+    "nikon-reflex-nikkor-1000mm-f11",
+    "nikon-reflex-nikkor-500mm-f8-new",
+    "nikon-reflex-nikkor-c-500mm-f8",
+    "vivitar-s1-450-f45",
+  ].map((key) => build(LENS_CATALOG[key]));
+
+  it.each(["nikon-reflex-nikkor-1000mm-f11", "nikon-reflex-nikkor-500mm-f8-new", "vivitar-s1-450-f45"])(
+    "agrees with the prepared inverse at the requested format corner on %s",
+    (key) => {
+      const lens = reflex.find((L) => L.source.key === key)!;
+      const focusPositions = key === "nikon-reflex-nikkor-500mm-f8-new" ? [0, 0.25, 0.5, 0.75, 1] : [0];
+      for (const focusT of focusPositions) {
+        const request = foldedRequest(lens, undefined, focusT);
+        const curve = computeDistortionCurve(request);
+        const state = request.preparedGeometry;
+        const [corner] = invertChiefRayImageHeights(state, {
+          targetImageHeights: [curve.cornerImageHeight],
+          zPos: state.z,
+          geometry: computeAnalysisFieldGeometry(state),
+        });
+        expect(curve.corner.status).toBe("reached");
+        expect(corner).toEqual(curve.corner);
+        expect(Math.abs(curve.samples.at(-1)!.realHeight + curve.cornerImageHeight)).toBeLessThan(1e-4);
+      }
+    },
+  );
+
+  it("bounds the Nikon 500 New grid to the solved format corner at close focus", () => {
+    const lens = reflex.find((L) => L.source.key === "nikon-reflex-nikkor-500mm-f8-new")!;
+    const request = foldedRequest(lens, undefined, 1);
+    const curve = computeDistortionCurve(request);
+    const edge = curve.samples.at(-1)!;
+    const grid = computeDistortionFieldGrid(request);
+    expect(grid.idealFieldRadius).toBe(Math.abs(edge.idealHeight));
+    const radii = grid.lines.flatMap((line) =>
+      line.points.filter((point) => point.usable).map((point) => Math.hypot(point.tracedX!, point.tracedY!)),
+    );
+    expect(Math.max(...radii)).toBeCloseTo(Math.abs(edge.realHeight), 10);
+    expect(Math.max(...radii)).toBeLessThanOrEqual(21.650057);
+  });
+
+  it.each([obstructedConcentricMirror(), ...reflex])(
+    "preserves the whole-reference height and plate scale on $source.key",
+    (L) => {
+      const request = foldedRequest(L);
+      const { fieldReference, samples } = computeDistortionCurve(request);
+      expect(fieldReference?.kind).toBe("annulus-pair");
+      const plateScaleMm = fieldReference!.plateScaleMm!;
+      const probeAngleDeg = fieldReference!.probeAngleDeg!;
+      const halfProbe = annularReferenceImageHeight(request.preparedGeometry, { fieldAngleDeg: probeAngleDeg / 2 })!;
+      expect(halfProbe.partial).toBe(false);
+      expect(Math.abs(Math.abs(halfProbe.heightMm / tanDeg(probeAngleDeg / 2)) / plateScaleMm - 1)).toBeLessThan(1e-4);
+      expect(samples.length).toBeGreaterThan(1);
+      const state = request.preparedGeometry;
+      const inversions = invertChiefRayImageHeights(state, {
+        targetImageHeights: samples.map((sample) => sample.realHeight),
+        zPos: state.z,
+        geometry: computeAnalysisFieldGeometry(state),
+      });
+      for (const [i, sample] of samples.entries()) {
+        const height = annularReferenceImageHeight(state, { fieldAngleDeg: sample.fieldAngleDeg })!;
+        expect(height.partial).toBe(false);
+        expect(sample.realHeight).toBe(height.heightMm);
+        expect(inversions[i].status).toBe("reached");
+        const inverseHeight = annularReferenceImageHeight(state, { fieldAngleDeg: inversions[i].fieldAngleDeg! })!;
+        expect(Math.abs(inverseHeight.heightMm - sample.realHeight)).toBeLessThan(1e-4);
+        const reverse = annularReferenceImageHeight(state, { fieldAngleDeg: -sample.fieldAngleDeg })!;
+        expect(reverse.partial).toBe(false);
+        expect(Math.abs(sample.realHeight + reverse.heightMm)).toBeLessThan(1e-9);
+      }
+    },
+  );
 });

@@ -17,6 +17,7 @@
  */
 
 import type { AsphericCoefficients } from "../../types/asphericSchema.js";
+import type { FocusV2Input } from "../../types/lensDataV2.js";
 import type {
   AnnotationData,
   DiffractivePhaseSurface,
@@ -139,13 +140,15 @@ export interface CanonicalZoomStation {
   stopSemiDiameter?: number;
   /** Object-to-image close distance in metres, overriding `focus.closeFocusM` at this station. */
   closeFocusM?: number;
+  /** Object-to-image far distance in metres, overriding the finite range's far end at this station. */
+  farFocusM?: number;
   label?: string;
   /**
-   * Whether the source tabulates this station's infinity row. A file that declares no published stations takes the
-   * schema default, every station published at infinity, and provenance records it as defaulted.
+   * Whether the source tabulates this station. The infinity row is implied only when `focus.range` is absent.
+   * When the file declares no station flags, every zoom station is eligible by default.
    */
   published: boolean;
-  /** Focus keyframe indices (>= 1) the source tabulates at this station; empty when only infinity is. */
+  /** Source-published focus indices. Index 0 may be listed for a far or fixed state. */
   publishedFocus: number[];
 }
 
@@ -160,7 +163,7 @@ export interface CanonicalZoom {
 export interface CanonicalConjugate {
   /** Index into `zoom.stations`; 0 on a prime. */
   zoomStation: number;
-  /** Index into `focus.keyframes`; never 0, which is infinity. */
+  /** Focus keyframe index. Index 0 certifies the far or sole fixed state when `focus.range` is present. */
   keyframe: number;
   objectDistanceMm: number;
   distanceReference: FiniteConjugate["distanceReference"];
@@ -170,15 +173,17 @@ export interface CanonicalConjugate {
 
 export interface CanonicalFocus {
   closeFocusM: number;
-  /** Normalized focus coordinate of each authored thickness, from 0 (infinity) to 1 (close focus). */
+  /** Finite-only range, in object-to-image metres. Keyframe 0 is the far or sole fixed state. */
+  range?: FocusV2Input["range"];
+  /** Normalized focus coordinates. Fixed focus uses `[0, 1]` internally with identical gap thicknesses. */
   keyframes: number[];
   /** Focus slider step. */
   step: number;
   description?: string;
   conjugates?: CanonicalConjugate[];
   /**
-   * On a prime: focus keyframe indices (>= 1) the source tabulates; empty when only infinity is, the schema default.
-   * Absent on a zoom, whose stations carry their own.
+   * Explicit source-published focus indices on a prime. Index 0 may be listed for a far or fixed state.
+   * A zoom's stations carry their own.
    */
   published?: number[];
 }

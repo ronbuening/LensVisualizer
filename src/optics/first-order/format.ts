@@ -4,11 +4,10 @@
  * Kept in the pure optics layer so analysis displays share unit conventions without importing React components.
  */
 
-import { focusDistanceAt } from "../state/focusDistance.js";
+import { focusDistanceAt, isFiniteOnlyFocus, isInfinityFocus } from "../state/focusDistance.js";
 import { modeledFocusDistanceAt } from "../state/fieldAdapters.js";
 import type { CanonicalLens } from "../prescription/canonical.js";
 import type { RuntimeLens } from "../../types/optics.js";
-import { FOCUS_INFINITY_CUTOFF } from "../state/focusDistance.js";
 import type { ParaxialWorkingFNumberResult, ParaxialWorkingFNumberUnavailableReason } from "./fNumber.js";
 
 /**
@@ -83,16 +82,18 @@ export function marketedApertureNote(
 
 /**
  * The object distance a focus label reports: where the prepared state is paraxially in focus, or the slider
- * convention (closeFocus / focusT) on a folded path or where the focus control moves no gap.
+ * convention where no modeled distance is available.
  *
- * @param t - normalized focus slider, 0=infinity and 1=close focus
+ * @param t - normalized focus slider, 0 at the far end and 1 at the close end
  * @param L - runtime lens object
  * @param zoomT - normalized zoom slider
+ * @param aberrationT - normalized aberration control position
  * @returns object-to-image distance in metres; `Infinity` at or beyond infinity; `null` when none is defined
  */
-export function focusLabelDistanceM(t: number, L: RuntimeLens, zoomT = 0): number | null {
-  if (t < FOCUS_INFINITY_CUTOFF) return Infinity;
-  return modeledFocusDistanceAt(t, L, zoomT) ?? focusDistanceAt(t, L, zoomT);
+export function focusLabelDistanceM(t: number, L: RuntimeLens, zoomT = 0, aberrationT = 0): number | null {
+  if (isInfinityFocus(L, t)) return Infinity;
+  const modeled = modeledFocusDistanceAt(t, L, zoomT, aberrationT);
+  return isFiniteOnlyFocus(L) ? modeled : (modeled ?? focusDistanceAt(t, L, zoomT));
 }
 
 /**
@@ -149,13 +150,14 @@ export function marketedCloseFocusNote(
 /**
  * Format a normalized focus slider as user-facing object distance.
  *
- * @param t - normalized focus slider, 0=infinity and 1=close focus
+ * @param t - normalized focus slider, 0 at the far end and 1 at the close end
  * @param L - runtime lens object
  * @param zoomT - normalized zoom slider
+ * @param aberrationT - normalized aberration control position
  * @returns compact distance string, infinity, or a dash when no distance is defined
  */
-export function formatDist(t: number, L: RuntimeLens, zoomT = 0): string {
-  const d = focusLabelDistanceM(t, L, zoomT);
+export function formatDist(t: number, L: RuntimeLens, zoomT = 0, aberrationT = 0): string {
+  const d = focusLabelDistanceM(t, L, zoomT, aberrationT);
   return d === null ? "\u2014" : formatDistanceM(d);
 }
 

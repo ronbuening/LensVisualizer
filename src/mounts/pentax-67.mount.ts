@@ -211,10 +211,10 @@ const PENTAX_67_MOUNT = {
     {
       ref: "p67-1",
       sourceType: "secondary",
-      citation: "“Flange focal distance,” Wikipedia. Accessed 2026-06-06.",
+      citation: "“Flange focal distance,” Wikipedia, revision 1389053397 (2026-12-01). Accessed 2026-12-03.",
       liveUrl: "https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveUrl: "http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveDate: "2026-05-26",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397",
+      archiveDate: "2026-12-03",
       appliesTo: "Pentax 67 register",
       confidence: "medium",
     },
@@ -260,7 +260,7 @@ const PENTAX_67_MOUNT = {
       archiveUrl: "https://www.cameramanuals.org/pentax_pdf/pentax_6x7.pdf",
       archiveDate: "2026-11-21",
       appliesTo:
-        "p. 14 text: match the red dots and turn the lens to the right to lock, to the left to remove; inner bayonet for 35 mm to 300 mm lenses, outer bayonet for 400 mm to 1000 mm lenses; pp. 2 and 15 photographs are camera-front and side views showing the lens release on the right-hand side seen from the front",
+        "p. 14 text: match the red dots and turn the lens to the right to lock, to the left to remove; inner bayonet for 35 mm to 300 mm lenses, outer bayonet for 400 mm to 1000 mm lenses; the p. 14 photograph (oblique, camera held tilted) labels the body red dot (J) on the left of the mount seen from the front, agreeing with the 67II figure; pp. 2 and 15 photographs are camera-front and side views showing the lens release on the right-hand side seen from the front",
       confidence: "high",
     },
     {
@@ -293,7 +293,7 @@ const PENTAX_67_MOUNT = {
       affectedFields: ["cameraSideFeatures.body-slot-1..3", "lensSideFeatures.lens-lug-1..3"],
       candidateValues: [],
       resolution:
-        "Measure a 6x7/67 body mount and an inner-bayonet lens rear, or find a dimensioned bayonet drawing. Searched on 2026-11-21: Google Patents for Asahi bayonet-mount filings from 1960 to 1985 (36 results); US3388647A and US3439600A (1965) turned out to be screw-mount patents, and none of the rest describes the 6x7 double bayonet.",
+        "Measure a 6x7/67 body mount and an inner-bayonet lens rear, or find a dimensioned bayonet drawing. Searched on 2026-11-21: Google Patents for Asahi bayonet-mount filings from 1960 to 1985 (36 results); US3388647A and US3439600A (1965) turned out to be screw-mount patents, and none of the rest describes the 6x7 double bayonet. Pass 2 (2026-12-03): web searches for Asahi double / inner-outer bayonet patents of 1966 to 1973 found only the Canon US3906534A / JPS4961529U / JPS544981Y2 family and the Asahi adapter family US4017878A / JPS518737U; Japanese utility models of that period carry no text or figures on Google Patents, so a J-PlatPat search (旭光学, バヨネット, 内側, 外側, 1966 to 1972) is still open. The pentaconsix.com page on Pentax 67 lenses on the Pentacon Six (TRA, 2020-21) has a near face-on photograph of a PENTAX 67-PK adapter's female 67 face (inner claws, lock button, red dot), but the adapter is screwed into an M68 thread so its clocking is arbitrary, its claw edges do not resolve at 850 px, and its maker is not stated; it gives no 67 dimension besides the 84.95 mm register. Commons File:Pentax 6×7.jpg shows a red dot at 12 o'clock on a chrome ring wearing a Hasselblad cap, apparently a lens adapter rather than the body mount; not used.",
     },
     {
       issue:
@@ -328,14 +328,15 @@ const PENTAX_67_MOUNT = {
       ],
       candidateValues: [],
       resolution:
-        "The Asahi Pentax 6x7 service manual (Product No. 23400) exploded views read page by page, or a measured body and lens rear.",
+        "The Asahi Pentax 6x7 service manual (Product No. 23400) exploded views read page by page, or a measured body and lens rear. Pass 2: no online copy of the 6x7 service manual was found; the 67II service manual on manualslib renders its exploded illustrations (from viewer p. 73) only as page images, whose text layer lists part numbers without positions.",
     },
     {
       issue:
         "The low-confidence imagery source [p67-2] still carries drawn features: the inner lug sectors, ring diameters, lock rotation angle, aperture lever, and screw pitch circle. Patent searches for the Asahi dual bayonet and its aperture coupling (1965 to 1972) found nothing; US4017878A and DE1900677A1 are Asahi screw-to-bayonet adapter patents that do not describe this mount.",
       affectedFields: ["sourceRefs.p67-2"],
       candidateValues: [],
-      resolution: "Replace [p67-2] once the values above have a dimensioned or measured source.",
+      resolution:
+        "Replace [p67-2] once the values above have a dimensioned or measured source. Not replaced in pass 2: the images found (the pentaconsix.com adapter photograph and the maker manuals' oblique photographs and drawings) cannot place the inner claws to better than the existing estimate.",
     },
   ],
 } satisfies MountSpecInput;

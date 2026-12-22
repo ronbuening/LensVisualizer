@@ -348,6 +348,7 @@ describe("MTF support census", () => {
   it("adds overlapping path-reason counts without changing the existing support totals", () => {
     const prime = FIXTURE_PAIRS.find((pair) => pair.family === "prime")!.v2;
     const mirror = FIXTURE_PAIRS.find((pair) => pair.family === "folded (auto)")!.v2;
+    const diffractive = FIXTURE_PAIRS.find((pair) => pair.family === "diffractive")!.v2;
     const fixtures = [
       { ...prime, key: "candidate" },
       {
@@ -360,7 +361,13 @@ describe("MTF support census", () => {
         key: "mirror",
         surfaces: mirror.surfaces.map((s, i) => (i === 1 ? { ...s, innerSd: 1 } : s)),
       },
-      { ...FIXTURE_PAIRS.find((pair) => pair.family === "diffractive")!.v2, key: "diffractive" },
+      { ...diffractive, key: "diffractive" },
+      // Two reasons on one lens: each is counted, and the lens is counted once.
+      {
+        ...diffractive,
+        key: "diffractive-fisheye",
+        projection: { kind: "fisheye-equidistant", focalLengthMm: 50, fullFieldDeg: 180 },
+      },
       { ...prime, key: "hidden", visible: false },
     ];
     const catalog = join(root, "src/lens-data");
@@ -375,13 +382,12 @@ describe("MTF support census", () => {
         { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
       ),
     );
+    // A coaxial folded path with an annular surface is a geometric MTF candidate.
     expect(report).toEqual({
-      candidate: 1,
+      candidate: 2,
       "unsupported-path": 3,
-      "unsupported-path:fisheye-projection": 1,
-      "unsupported-path:folded-path": 1,
-      "unsupported-path:annular-aperture": 1,
-      "unsupported-path:diffractive-surface": 1,
+      "unsupported-path:fisheye-projection": 2,
+      "unsupported-path:diffractive-surface": 2,
     });
     for (const fixture of fixtures)
       expect(readFileSync(join(catalog, `${fixture.key}.data.ts`), "utf8")).toBe(

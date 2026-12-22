@@ -125,3 +125,11 @@ Stage 3 preserved the exact Stage 2 data/evidence bytes. The verifier was extend
 Manual interpretive review checked every section against the patent pages and final data: no inference of isolated aberration contribution from glass/power sign, no production-confirmation claim, no pupil/throughput equivalence for annular aperture, and no reinterpretation of the negative station reset as propagation. Conventional primary-source links remain usable outside the conversation. The all-spherical asphere section is omitted, with a short applicability statement in Focus Mechanism.
 
 Stage 3 source/data/numerical/disclosure/section checks pass. READY_FOR_AUDIT remains pre-integration and awaits a fresh source-first independent Stage 4 review.
+
+## 2026-12-21 — Declared source field
+
+No prescription edit. Added `projection: { kind: "rectilinear", fullFieldDeg: 9.6667, maxTraceFieldDeg: 4.8333 }`:
+Fig. 4b and 4c plot astigmatism and distortion to ω = 4°50′ (reread in `patents/US_4264136_A.pdf`). The stop is
+centrally obstructed, so the field had collapsed to 0° until the engine took it from the annulus reference rays;
+traced, it ran to 5.94°. At 4°50′ the image height is 21.53 mm, from the upper reference ray alone; both rays reach the
+image at the 2.9° the diagram draws.

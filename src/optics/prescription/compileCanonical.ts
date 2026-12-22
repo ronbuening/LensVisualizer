@@ -110,6 +110,10 @@ export function completeCompilation(prescription: CompiledPrescription, constant
   return Object.freeze({
     ...records,
     constructionSurfaces: data.surfaces,
+    ...(data.focusRange && {
+      focusRange: Object.freeze({ ...data.focusRange }),
+      ...(data.zoomFarFocusM && { zoomFarFocusM: Object.freeze(data.zoomFarFocusM) }),
+    }),
     surfaces,
     constants,
     stop: Object.freeze({ ...prescription.stop, physicalSemiDiameter: constants.stopPhysSD }),
@@ -172,9 +176,20 @@ function compileRayFans(input: LensConstruction): AuthoredRayFans {
 }
 
 function compileFlags(input: LensConstruction): CompiledLensFlags {
+  // Focus, zoom and aberration controls change spacings and stop size, so these traits can be shared by every state.
+  let hasAnnularSurface = false;
+  let hasDiffractiveOrTiltedSurface = false;
+  for (const { innerSd, diffractive, profile } of input.surfaces) {
+    if ((innerSd ?? 0) > 0) hasAnnularSurface = true;
+    const normal = profile.planeNormal;
+    if (diffractive || (normal && (Math.abs(normal[0]) > 1e-10 || Math.abs(normal[1]) > 1e-10)))
+      hasDiffractiveOrTiltedSurface = true;
+  }
   return Object.freeze({
     isZoom: input.isZoom,
     isFoldedOptics: input.isFoldedOptics,
+    hasAnnularSurface,
+    hasDiffractiveOrTiltedSurface,
     hasPerspectiveControl: input.data.perspectiveControl != null,
     hasAberrationControl: input.aberrationControl !== null,
   });

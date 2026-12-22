@@ -8,6 +8,7 @@
 
 import { useMemo } from "react";
 import { conjugateKForRuntimeLens as conjugateK } from "../../optics/fieldGeometry.js";
+import { isFiniteOnlyFocus } from "../../optics/optics.js";
 import useOnAxisRays from "./useOnAxisRays.js";
 import useOffAxisRays from "./useOffAxisRays.js";
 import useChromaticRays from "./useChromaticRays.js";
@@ -16,8 +17,11 @@ import type { ChromaticRaySegment } from "./useChromaticRays.js";
 import type { RuntimeLens, ChromaticRayFanSpread, ChromaticRayFanSpreadByAxis } from "../../types/optics.js";
 import type { OffAxisMode, RayDensity } from "../../types/state.js";
 import type { PerspectiveTraceContext } from "../../optics/perspective.js";
+import type { AnalysisClient } from "./analysisWorkerClient.js";
 
 interface UseRayTracingParams {
+  analysisClient?: AnalysisClient | null;
+  sliderInteracting?: boolean;
   L: RuntimeLens | undefined;
   zPos: number[];
   IMG_MM: number;
@@ -43,17 +47,20 @@ interface UseRayTracingParams {
 }
 
 interface UseRayTracingResult {
+  chromaticSpreadStale: boolean;
   focusK: number;
   rays: RaySegment[];
   offAxisRays: RaySegment[];
   chromaticRays: ChromaticRaySegment[];
   chromaticRayFanSpread: ChromaticRayFanSpread | null;
   chromaticRayFanSpreads: ChromaticRayFanSpreadByAxis;
-  /** First ray-trace error across all three sub-hooks, or null if all succeeded. */
+  /** First error from a traced fan, or null. */
   rayError: unknown;
 }
 
 export default function useRayTracing({
+  analysisClient,
+  sliderInteracting,
   L,
   zPos,
   IMG_MM,
@@ -67,7 +74,7 @@ export default function useRayTracing({
   currentPhysStopSD,
   currentEPSD,
   rayDensity,
-  rayTracksF,
+  rayTracksF: requestedRayTracksF,
   showOnAxis,
   showOffAxis,
   showChromatic,
@@ -77,14 +84,21 @@ export default function useRayTracing({
   chromV,
   lensKey,
 }: UseRayTracingParams): UseRayTracingResult {
-  /* focusK = convergence curvature at the entrance pupil for "tracks focus"
-   * ray mode; 0 when rays arrive from infinity. */
+  const rayTracksF = requestedRayTracksF || (L !== undefined && isFiniteOnlyFocus(L));
+  /* Moved fans launch from camera-space scene directions. Only centered fans
+   * use the conjugate correction to set their entrance slopes. */
+  const needsFocusK =
+    rayTracksF &&
+    !perspectiveTraceContext?.pose.active &&
+    (showOnAxis || showOffAxis !== "off") &&
+    (!showChromatic || chromR || chromG || chromB || chromV);
   const focusK = useMemo(
-    () => (L && rayTracksF ? conjugateK(focusT, zoomT, L, aberrationT) : 0),
-    [focusT, zoomT, aberrationT, rayTracksF, L],
+    () => (L && needsFocusK ? conjugateK(focusT, zoomT, L, aberrationT) : 0),
+    [focusT, zoomT, aberrationT, needsFocusK, L],
   );
 
   const { segments: rays, error: onAxisError } = useOnAxisRays({
+    enabled: showOnAxis && !showChromatic,
     L,
     zPos,
     IMG_MM,
@@ -119,7 +133,7 @@ export default function useRayTracing({
     rayDensity,
     rayTracksF,
     focusK,
-    showOffAxis,
+    showOffAxis: showChromatic ? "off" : showOffAxis,
     lensKey,
   });
 
@@ -127,8 +141,11 @@ export default function useRayTracing({
     chromaticRays,
     chromaticRayFanSpread,
     chromaticRayFanSpreads,
+    chromaticSpreadStale,
     error: chromaticError,
   } = useChromaticRays({
+    analysisClient,
+    sliderInteracting,
     L,
     zPos,
     IMG_MM,
@@ -156,5 +173,14 @@ export default function useRayTracing({
 
   const rayError = onAxisError ?? offAxisError ?? chromaticError ?? null;
 
-  return { focusK, rays, offAxisRays, chromaticRays, chromaticRayFanSpread, chromaticRayFanSpreads, rayError };
+  return {
+    focusK,
+    rays,
+    offAxisRays,
+    chromaticRays,
+    chromaticRayFanSpread,
+    chromaticRayFanSpreads,
+    chromaticSpreadStale,
+    rayError,
+  };
 }

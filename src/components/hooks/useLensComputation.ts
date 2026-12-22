@@ -22,7 +22,7 @@ import { computeCardinalElements, computeFocusEFL, createAnalysisRequest } from 
 import { computeElementShapes, createCoordinateTransforms } from "../../optics/diagramGeometry.js";
 import { clampLensMovement, createLensMovementTransform } from "../../optics/perspective.js";
 import { prepareRuntimeState } from "../../optics/optics.js";
-import { nearestPublishedStation } from "../../optics/publishedStations.js";
+import { resolvePatentStation } from "../controls/patentStations.js";
 import { computePerspectiveMovementViewportExtent, createPerspectiveTraceContext } from "../../optics/perspective.js";
 import type { PerspectiveTraceContext } from "../../optics/perspective.js";
 import type { ParaxialWorkingFNumberResult } from "../../optics/optics.js";
@@ -30,13 +30,13 @@ import {
   anchorLayoutToCamera,
   doLayoutForRuntimeLens as doLayout,
   fopenAtZoomClamped as fopenAtZoom,
+  isFixedFocus,
   paraxialWorkingFNumberForRuntimeLens,
   thickOrZero as thick,
 } from "../../optics/optics.js";
-import { computeAnalysisFieldGeometryAtState, entrancePupilAtState } from "../../optics/fieldGeometry.js";
+import { computeFieldGeometryAtState, entrancePupilAtState } from "../../optics/fieldGeometry.js";
 import type { RuntimeLens, ElementShape, CoordinateTransforms, ImageSurfaceSection } from "../../types/optics.js";
 import type { LensMovementTransform, ResolvedLensMovement } from "../../optics/perspective.js";
-import type { FieldGeometryState } from "../../optics/fieldGeometry.js";
 
 interface UseLensComputationParams {
   lensKey: string;
@@ -51,10 +51,14 @@ interface UseLensComputationParams {
   tiltDeg?: number;
   scaleRatio: number | null;
   panelId: string;
+  showCardinalElements?: boolean;
+  showWorkingFNumber?: boolean;
   /** Patent-positions mode: land on the nearest published station, wide open, aberration control neutral. */
   snapToPublishedStations?: boolean;
   /** Frame direction a cylindrical image surface is drawn and analysed along; ignored with `runtimeLens`. */
   imageSection?: ImageSurfaceSection;
+  /** The diagram is not drawn (comparison analysis workspace): skip the element outlines, keep the optics state. */
+  skipDiagramGeometry?: boolean;
 }
 
 interface VarReadout {
@@ -90,7 +94,6 @@ interface UseLensComputationResult {
   currentPhysStopSD: number;
   baseEPSD: number;
   currentEPSD: number;
-  fieldGeometry: FieldGeometryState | null;
   cardinalElements: CardinalElements | null;
   varReadouts: VarReadout[];
   aberrationReadouts: VarReadout[];
@@ -112,8 +115,11 @@ export default function useLensComputation({
   tiltDeg = 0,
   scaleRatio,
   panelId,
+  showCardinalElements = false,
+  showWorkingFNumber = true,
   snapToPublishedStations = false,
   imageSection = "long",
+  skipDiagramGeometry = false,
 }: UseLensComputationParams): UseLensComputationResult {
   /* ── Build lens from catalog ── */
   const buildResult = useMemo((): { L: RuntimeLens; error?: undefined } | { L?: undefined; error: unknown } => {
@@ -128,19 +134,20 @@ export default function useLensComputation({
 
   const L = buildResult.L;
   const buildError = buildResult.error;
+  const focusControlT = L && isFixedFocus(L) ? 0 : requestedFocusT;
 
   /* ── Patent-positions resolution ── */
   const station = useMemo(
-    () => (snapToPublishedStations && L ? nearestPublishedStation(L, requestedZoomT, requestedFocusT) : null),
-    [snapToPublishedStations, L, requestedZoomT, requestedFocusT],
+    () => (snapToPublishedStations && L ? resolvePatentStation(L, requestedZoomT, focusControlT) : null),
+    [snapToPublishedStations, L, requestedZoomT, focusControlT],
   );
-  const focusT = station ? station.focusT : requestedFocusT;
+  const focusT = station ? station.focusT : focusControlT;
   const zoomT = station ? station.zoomT : requestedZoomT;
   const aberrationT = station ? 0 : requestedAberrationT;
   const stopdownT = station ? 0 : requestedStopdownT;
 
   /* ── Layout ──
-   * Compute surface z-positions with a fixed reference: infinity focus at the
+   * Compute surface z-positions with a fixed reference: the far focus endpoint at the
    * wide-end zoom position (focusT=0, zoomT=0). The difference `dz` shifts
    * the current layout so the image plane stays at a fixed SVG position
    * regardless of focus or zoom changes. */
@@ -196,13 +203,16 @@ export default function useLensComputation({
   );
 
   const fieldGeometry = useMemo(
-    () => (L ? computeAnalysisFieldGeometryAtState(focusT, zoomT, L, aberrationT) : null),
+    () => (L ? computeFieldGeometryAtState(focusT, zoomT, L, aberrationT) : null),
     [L, focusT, zoomT, aberrationT],
   );
 
   const cardinalElements = useMemo(
-    () => (firstOrderRequest ? computeCardinalElements(firstOrderRequest, { zPos, imagePlaneZ: IMG_MM }) : null),
-    [firstOrderRequest, zPos, IMG_MM],
+    () =>
+      showCardinalElements && firstOrderRequest
+        ? computeCardinalElements(firstOrderRequest, { zPos, imagePlaneZ: IMG_MM })
+        : null,
+    [showCardinalElements, firstOrderRequest, zPos, IMG_MM],
   );
 
   /* Folded paths can run surfaces behind the image plane, so the viewport widens to hold them.
@@ -268,14 +278,14 @@ export default function useLensComputation({
 
   /* ── Element shapes ── */
   const shapesResult = useMemo((): { shapes: ElementShape[]; error: unknown } => {
-    if (!L) return { shapes: [], error: null };
+    if (!L || skipDiagramGeometry) return { shapes: [], error: null };
     try {
       return { shapes: computeElementShapes(L, zPos, sx, sy, movementTransform.point), error: null };
     } catch (e) {
       console.error(`[useLensComputation] Element shape computation failed for "${lensKey}":`, e);
       return { shapes: [], error: e };
     }
-  }, [L, zPos, sx, sy, movementTransform, lensKey]);
+  }, [L, zPos, sx, sy, movementTransform, lensKey, skipDiagramGeometry]);
 
   const shapes = shapesResult.shapes;
   const shapeError = shapesResult.error;
@@ -320,10 +330,10 @@ export default function useLensComputation({
   /* ── Paraxial working f-number at the current object distance ── */
   const paraxialWorkingFNum = useMemo<ParaxialWorkingFNumberResult>(
     () =>
-      L
+      showWorkingFNumber && L
         ? paraxialWorkingFNumberForRuntimeLens(currentPhysStopSD, focusT, zoomT, L, aberrationT)
         : { status: "unavailable", reason: "no-stop" },
-    [L, currentPhysStopSD, focusT, zoomT, aberrationT],
+    [showWorkingFNumber, L, currentPhysStopSD, focusT, zoomT, aberrationT],
   );
 
   const filterId = `gl-${panelId}`;
@@ -355,7 +365,6 @@ export default function useLensComputation({
     currentPhysStopSD,
     baseEPSD,
     currentEPSD,
-    fieldGeometry,
     cardinalElements,
     varReadouts,
     aberrationReadouts,

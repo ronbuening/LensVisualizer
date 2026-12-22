@@ -1,12 +1,13 @@
 import { AberrationValueDisplay } from "../analysisUi.js";
 import ComaPreviewGrid from "../ComaPreviewGrid.js";
-import type { ComaPointCloudPreviewResult } from "../../../../optics/analysis.js";
+import type { ComaPointCloudPreviewResult } from "../../../hooks/analysisTransport.js";
 import type { Theme } from "../../../../types/theme.js";
 import { formatComaSpanUm } from "./format.js";
 import SectionHeader from "./SectionHeader.js";
 
 interface ComaPreviewSectionProps {
   result: ComaPointCloudPreviewResult | null;
+  annular?: boolean;
   expanded: boolean;
   onToggle: () => void;
   theme: Theme;
@@ -23,7 +24,7 @@ function formatTailDirection(direction: ComaPointCloudPreviewResult["fields"][nu
   }
 }
 
-export default function ComaPreviewSection({ result, expanded, onToggle, theme }: ComaPreviewSectionProps) {
+export default function ComaPreviewSection({ result, annular, expanded, onToggle, theme }: ComaPreviewSectionProps) {
   const outerField =
     result?.fields
       .filter((field) => field.usable && field.fieldFraction > 0)
@@ -40,9 +41,13 @@ export default function ComaPreviewSection({ result, expanded, onToggle, theme }
       }}
     >
       <SectionHeader
-        title="Chief-Ray Spot Footprints"
+        title={annular ? "Annulus-Referenced Spot Footprints" : "Chief-Ray Spot Footprints"}
         helpLabel="Spot footprint help"
-        helpText="The traced pane samples a fixed circular pattern of positions on the real aperture stop, evenly as in OpticStudio with ray aiming and in CODE V, at representative fields and plots each image-plane hit relative to the chief ray. These real-ray footprints include coma plus defocus, astigmatism, clipping, and higher-order aberrations. The schematic pane is not another trace; it converts the measured footprint extents into a textbook-style coma sketch for visual comparison."
+        helpText={
+          annular
+            ? "Each traced spot is plotted relative to the mean image point of the annulus reference rays. The schematic uses the traced spot extent."
+            : "The traced pane samples a fixed circular pattern of positions on the real aperture stop, evenly as in OpticStudio with ray aiming and in CODE V, at representative fields and plots each image-plane hit relative to the chief ray. These real-ray footprints include coma plus defocus, astigmatism, clipping, and higher-order aberrations. The schematic pane is not another trace; it converts the measured footprint extents into a textbook-style coma sketch for visual comparison."
+        }
         expanded={expanded}
         onToggle={onToggle}
         theme={theme}
@@ -51,8 +56,9 @@ export default function ComaPreviewSection({ result, expanded, onToggle, theme }
       {expanded ? (
         <>
           <span style={{ fontSize: 9, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-            Left: chief-ray-referenced real-ray spot footprints with equal tangential / sagittal scale, centroid, and
-            RMS radius cues. Right: a schematic coma comparison normalized to that same measured scale.
+            {annular
+              ? "Traced spot footprints show the sampled annulus on the same scale as the schematic."
+              : "Left: chief-ray-referenced real-ray spot footprints with equal tangential / sagittal scale, centroid, and RMS radius cues. Right: a schematic coma comparison normalized to that same measured scale."}
           </span>
 
           {result ? (
@@ -68,15 +74,30 @@ export default function ComaPreviewSection({ result, expanded, onToggle, theme }
                   <span style={{ fontSize: 8.5, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
                     Traced real-ray spot footprints
                   </span>
-                  <ComaPreviewGrid result={result} t={theme} mode="pointCloud" pointCloudStyle="traced" />
+                  <ComaPreviewGrid
+                    result={result}
+                    annular={annular}
+                    t={theme}
+                    mode="pointCloud"
+                    pointCloudStyle="traced"
+                  />
                 </div>
                 <div style={{ flex: "1 1 320px", minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
                   <span style={{ fontSize: 8.5, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
                     Schematic coma comparison
                   </span>
-                  <ComaPreviewGrid result={result} t={theme} mode="pointCloud" pointCloudStyle="idealized" />
+                  <ComaPreviewGrid
+                    result={result}
+                    annular={annular}
+                    t={theme}
+                    mode="pointCloud"
+                    pointCloudStyle="idealized"
+                  />
                 </div>
               </div>
+              {outerField?.obstructedSampleCount !== undefined && outerField.fieldFraction !== 0.75 ? (
+                <span style={{ color: theme.muted }}>{`Outer spot summaries at ${outerField.label} field`}</span>
+              ) : null}
               <div
                 style={{
                   display: "flex",
@@ -107,7 +128,13 @@ export default function ComaPreviewSection({ result, expanded, onToggle, theme }
                   </div>
                 ) : null}
                 {outerField ? (
-                  <div title="Outermost usable field tangential span from the chief-ray-referenced point cloud.">
+                  <div
+                    title={
+                      annular
+                        ? "Outermost usable field tangential span from the annulus-referenced point cloud."
+                        : "Outermost usable field tangential span from the chief-ray-referenced point cloud."
+                    }
+                  >
                     <AberrationValueDisplay
                       label="T SPAN"
                       value={formatComaSpanUm(outerField.tangentialSpanUm)}
@@ -116,7 +143,13 @@ export default function ComaPreviewSection({ result, expanded, onToggle, theme }
                   </div>
                 ) : null}
                 {outerField ? (
-                  <div title="Outermost usable field sagittal span from the chief-ray-referenced point cloud.">
+                  <div
+                    title={
+                      annular
+                        ? "Outermost usable field sagittal span from the annulus-referenced point cloud."
+                        : "Outermost usable field sagittal span from the chief-ray-referenced point cloud."
+                    }
+                  >
                     <AberrationValueDisplay
                       label="S SPAN"
                       value={formatComaSpanUm(outerField.sagittalSpanUm)}

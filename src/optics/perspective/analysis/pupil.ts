@@ -7,6 +7,7 @@
  */
 
 import { evenlySpacedSigned, signedVerticalSensorUvs } from "../../analysis/sampling.js";
+import { assertFiniteFocusAnalysisAvailable } from "../../analysis/analysisMovementSupport.js";
 
 import type { AnalysisRequest } from "../../analysis/request.js";
 import { perspectiveAnalysisSamplingPlan } from "../../analysis/perspectiveAnalysisSampling.js";
@@ -216,6 +217,7 @@ export function computePerspectivePupilAnalysis(
   request: AnalysisRequest,
   options: PerspectivePupilOptions = perspectiveAnalysisSamplingPlan(request).pupils,
 ): PerspectivePupilAnalysis {
+  assertFiniteFocusAnalysisAvailable("pupils", request.preparedGeometry.lens, true);
   const context = request.perspectiveTraceContext;
   if (!context) throw new Error("Movement-aware analysis requires a PerspectiveTraceContext");
   const { stopSemiDiameterMm, entrancePupilSemiDiameterMm: pupilSemiDiameterMm } = request.aperture;

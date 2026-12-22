@@ -3,6 +3,19 @@ import type { LiteratureSource, PatentExample } from "../../types/optics.js";
 
 type LensPatentDisplayData = Pick<CanonicalLens, "source" | "subtitle">;
 
+/** The kind of document a lens prescription comes from; a lens that records none has no kind. */
+export type LensSourceKind = "patent" | "maker-document" | "literature";
+
+/** The kind of document a source is: a patent, its maker's own document, or published literature. */
+export function sourceDocumentKind(
+  source: Pick<CanonicalLens["source"], "patentNumber" | "issuer" | "literature">,
+): LensSourceKind | null {
+  if (source.patentNumber?.trim()) return "patent";
+  if (source.issuer?.trim()) return "maker-document";
+  if (source.literature) return "literature";
+  return null;
+}
+
 export interface LensPatentAttribution {
   patentNumber: string;
   example?: PatentExample;

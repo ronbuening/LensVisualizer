@@ -8,7 +8,8 @@
  * Tooling projects partition the path-sorted corpus round-robin; every partition keeps all five legs and checks.
  *
  * Each leg type-checks every converted text where it is written, and a file the command line refuses is a case with
- * its reason; the leg then runs again without it, so the other files go on. Every catalog file must go through every
+ * its reason; the leg then runs again without it, so the other files go on. A finite-only lens has no V1 spelling
+ * and its expected refusal counts toward coverage. Every other catalog file must go through every
  * leg of its version's group: one that a leg neither writes nor refuses is a case. The sweep runs to the end and
  * fails with every case it found. A case is resolved by a data correction on `main`, never here.
  */
@@ -112,7 +113,14 @@ async function cli(argv: string[]) {
  * line refuses is a case, and the leg runs once more on a copy of `input` without it, since a run that refuses a file
  * writes none.
  */
-async function leg(name: string, input: string, target: 1 | 2, output: string, offenders: Offender[]) {
+async function leg(
+  name: string,
+  input: string,
+  target: 1 | 2,
+  output: string,
+  offenders: Offender[],
+  finiteOnly: Set<string>,
+) {
   let from = input;
   for (let attempt = 0; attempt < 2; attempt++) {
     const run = await cli(["--input", from, "--to-version", String(target), "--write", "--output", output]);
@@ -132,7 +140,10 @@ async function leg(name: string, input: string, target: 1 | 2, output: string, o
       offenders.push({ file: "", leg: name, check: "run", detail: run.stderr.trim() });
       return;
     }
-    for (const { file, reason } of refused) offenders.push({ file, leg: name, check: "refused", detail: reason });
+    for (const { file, reason } of refused) {
+      if (target === 1 && reason === conversion.V1_FINITE_FOCUS_REFUSAL) finiteOnly.add(file);
+      else offenders.push({ file, leg: name, check: "refused", detail: reason });
+    }
     const kept = mkdtempSync(join(dirname(output), "kept-"));
     const skipped = new Set(refused.map((entry) => entry.file));
     for (const file of lensDataFiles(from).filter((path) => !skipped.has(path))) {
@@ -156,6 +167,7 @@ async function sweep(catalog: string, work: string): Promise<Offender[]> {
     new Set(offenders.filter((entry) => entry.leg === legName && entry.check === "refused").map((entry) => entry.file));
   /* Each catalog file a group's first leg wrote or refused: every file must enter one group. */
   const entered = new Set<string>();
+  const finiteOnly = new Set<string>();
   for (const own of [1, 2] as const) {
     const other = own === 1 ? 2 : 1;
     const targets = [other, own, other, own, other] as const;
@@ -164,7 +176,7 @@ async function sweep(catalog: string, work: string): Promise<Offender[]> {
     let input = catalog;
     for (const [index, target] of targets.entries()) {
       const output = join(work, `v${own}-leg${index + 1}`);
-      await leg(names[index], input, target, output, offenders);
+      await leg(names[index], input, target, output, offenders, finiteOnly);
       outputs.push(output);
       if (lensDataFiles(output).length === 0) break;
       input = output;
@@ -208,7 +220,7 @@ async function sweep(catalog: string, work: string): Promise<Offender[]> {
       }
     }
   }
-  for (const file of lensDataFiles(catalog).filter((path) => !entered.has(path))) {
+  for (const file of lensDataFiles(catalog).filter((path) => !entered.has(path) && !finiteOnly.has(path))) {
     offenders.push({ file, leg: "leg 1", check: "coverage", detail: "neither group's first leg wrote or refused it" });
   }
   return offenders;
@@ -253,6 +265,10 @@ describe("the corpus conversion sweep", () => {
       const catalog = temp();
       put(join(catalog, "fixture", "Prime.data.ts"), v1LensFile(PRIME_MEMBERS));
       put(join(catalog, "fixture", "Hand.data.ts"), BUILDABLE_V2);
+      put(
+        join(catalog, "fixture", "Finite.data.ts"),
+        BUILDABLE_V2.replace("focus: { closeFocusM: 0.5 }", 'focus: { closeFocusM: 0.5, range: { kind: "fixed" } }'),
+      );
       put(join(catalog, "fixture", "Odd.data.ts"), v1LensFile(`${PRIME_MEMBERS}\n  mystery: 1,`));
       put(join(catalog, "fixture", "Converter.teleconverter.ts"), TELECONVERTER_FILE);
       const work = temp();

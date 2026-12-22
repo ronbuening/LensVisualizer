@@ -51,7 +51,8 @@ describe("translated lens views", () => {
       const state = {
         ...initial,
         rays: { ...initial.rays, showChromatic: stage !== 0, showOnAxis: stage !== 2 },
-        sliders: { ...initial.sliders, focusT: stage ? 0.5 : 0, stopdownT: stage ? 0.2 : 0 },
+        // Each stage moves the aperture so every pass has fresh text, whichever readouts the ray toggles remove.
+        sliders: { ...initial.sliders, focusT: stage ? 0.5 : 0, stopdownT: stage ? 0.1 + stage * 0.1 : 0 },
         panels: {
           ...initial.panels,
           analysisDrawerOpen: stage === 3,

@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { createAnalysisRequest, createAnalysisComputationContext } from "../../../../optics/analysis.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../../hooks/useAnalysisJob.js";
+import { createAnalysisRequest } from "../../../../optics/analysis.js";
 import { stateWithZ } from "../../../../optics/optics.js";
 import usePreparedAnalysisState from "../usePreparedAnalysisState.js";
 import type { PreparedOpticalState } from "../../../../optics/types.js";
@@ -39,9 +40,10 @@ export default function useFieldCurvatureData({
     aberrationT,
     preparedState: analysisContext?.preparedState ?? preparedState,
   });
+  const sharedRequest = useTabAnalysisRequest(analysisContext);
   const request = useMemo(
     () =>
-      analysisContext?.request ??
+      sharedRequest ??
       createAnalysisRequest({
         preparedState: preparedState ? state : stateWithZ(state, zPos),
         dynamicEFL: L.EFL,
@@ -49,17 +51,8 @@ export default function useFieldCurvatureData({
         currentPhysStopSD,
         fieldGeometry,
       }),
-    [analysisContext, preparedState, state, zPos, L, currentEPSD, currentPhysStopSD, fieldGeometry],
+    [sharedRequest, preparedState, state, zPos, L, currentEPSD, currentPhysStopSD, fieldGeometry],
   );
-  const context = useMemo(
-    () => analysisContext ?? createAnalysisComputationContext(request),
-    [analysisContext, request],
-  );
-  return useMemo(() => {
-    const bundle = context.computeFieldCurvatureBundle();
-    return {
-      fieldCurvatureResult: bundle.fieldCurvature,
-      chromaticFieldCurvatureResult: bundle.chromaticFieldCurvature,
-    };
-  }, [context]);
+  const context = analysisContext ?? request;
+  return useAnalysisJob("computeFieldCurvatureBundle", context).data;
 }

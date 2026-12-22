@@ -14,6 +14,7 @@ import {
   LENS_SUMMARIES,
 } from "../../utils/catalog/lensSummaries.js";
 import { deriveMaker } from "../../utils/catalog/lensMetadata.js";
+import { sourceDocumentKind } from "../../utils/catalog/lensPatentMetadata.js";
 import {
   IMAGE_FORMAT_BY_ID,
   LENS_MOUNT_BY_ID,
@@ -104,10 +105,11 @@ export function isLensSourceKind(value: string): value is LensSourceKind {
 
 /** The kind of document a lens comes from: a patent, its maker's own document, or published literature. */
 export function lensSourceKind(data: LensSummary): LensSourceKind | null {
-  if (data.patentNumber?.trim()) return "patent";
-  if (data.sourceIssuer?.trim()) return "maker-document";
-  if (data.sourceLiterature) return "literature";
-  return null;
+  return sourceDocumentKind({
+    patentNumber: data.patentNumber,
+    issuer: data.sourceIssuer,
+    literature: data.sourceLiterature,
+  });
 }
 
 function buildCatalogEntries(keys: readonly string[]): CatalogLensEntry[] {

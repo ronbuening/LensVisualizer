@@ -15,13 +15,18 @@ import { lastLensSurfaceIndex } from "./rearPlates.js";
 import { compileSurfaces } from "./surfaces.js";
 import type { LensProjectionConfig, ResolvedOpticalPath } from "../../types/optics.js";
 
+/** An explicit path or any non-refracting interaction selects the generalized tracer. */
+export function usesFoldedOptics(opticalPath: unknown, surfaces: readonly Pick<SurfaceData, "interaction">[]): boolean {
+  return Boolean(
+    opticalPath || surfaces.some((surface) => surface?.interaction && surface.interaction.type !== "refract"),
+  );
+}
+
 export function compileConstruction(data: LensConstructionData, source: Pick<LensData, "surfaces" | "elements">) {
   const S: SurfaceData[] = data.surfaces.map((s) => ({ ...s }));
   const N = S.length;
   const projection = resolveProjection(data);
-  const isFoldedOptics = Boolean(
-    data.opticalPath || data.surfaces.some((surface) => surface.interaction && surface.interaction.type !== "refract"),
-  );
+  const isFoldedOptics = usesFoldedOptics(data.opticalPath, data.surfaces);
 
   const isZoom = Array.isArray(data.zoomPositions) && data.zoomPositions.length >= 2;
   const labelIdx = buildSurfaceLabelMap(S);

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { constructionFixtureData } from "../optics/constructionFixtures.js";
 
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { renderHook } from "@testing-library/react";
 import useComparisonDisplayValues from "../../../src/comparison/useComparisonDisplayValues.js";
 import { buildFixtureLens as buildLens } from "../optics/constructionFixtures.js";
@@ -12,6 +12,7 @@ import SonnarRaw from "../../../src/lens-data/carl-zeiss-jena/ZeissSonnar50f15.d
 import ApoLantharRaw from "../../../src/lens-data/voigtlander/VoigtlanderApoLanthar50f2.data.js";
 import { build, buildVariableStopGapLens } from "../optics/testLensFixtures.js";
 import useLensComputation from "../../../src/components/hooks/useLensComputation.js";
+import * as optics from "../../../src/optics/optics.js";
 import type { ParaxialWorkingFNumberResult } from "../../../src/optics/optics.js";
 
 /** The computed paraxial working f-number; these refractive lenses always have one. */
@@ -33,6 +34,8 @@ function buildFixture() {
 }
 
 describe("useComparisonDisplayValues", () => {
+  afterEach(() => vi.restoreAllMocks());
+
   it("matches both panels through zoom, stop-down, and close-focus changes", () => {
     // Synthetic zooms guard the shared control/panel contract without freezing patent data.
     const base = buildVariableStopGapLens([
@@ -40,22 +43,46 @@ describe("useComparisonDisplayValues", () => {
       [1.2, 1.3],
       [1.4, 1.5],
     ]);
-    const LA = build({ ...constructionFixtureData(base), nominalFno: [2, 4, 8], maxFstop: 16 });
-    const LB = build({ ...constructionFixtureData(base), nominalFno: [4, 7, 10], maxFstop: 16 });
+    const data = constructionFixtureData(base);
+    const LA = build({
+      ...data,
+      var: {
+        ...data.var,
+        "1": [
+          [5, 6],
+          [6, 7],
+          [7, 8],
+        ],
+      },
+      nominalFno: [2, 4, 8],
+      maxFstop: 16,
+    });
+    const LB = build({ ...data, nominalFno: [4, 7, 10], maxFstop: 16 });
     const { result, rerender } = renderHook(
       ({ zoom, request, focus }) => {
         const sharedStopdownT = Math.log(request / 2) / Math.log(16 / 2);
         const aperturePair = computeAperturePair(sharedStopdownT, LA, LB, zoom, zoom);
+        const focusPair = computeFocusPair(focus, LA, LB, zoom, zoom);
         const display = useComparisonDisplayValues({
           comparisonLenses: { LA, LB },
           aperturePair,
-          focusPair: computeFocusPair(focus, LA, LB, zoom, zoom),
+          focusPair,
           zoomPair: { zoomA: zoom, zoomB: zoom, showZoom: true },
-          sharedStopdownT,
+          showEffectiveAperture: true,
         });
-        const params = { lensKey: "synthetic", focusT: focus, zoomT: zoom, scaleRatio: null, panelId: "test" };
-        const a = useLensComputation({ ...params, runtimeLens: LA, stopdownT: aperturePair.stopdownA });
-        const b = useLensComputation({ ...params, runtimeLens: LB, stopdownT: aperturePair.stopdownB });
+        const params = { lensKey: "synthetic", zoomT: zoom, scaleRatio: null, panelId: "test" };
+        const a = useLensComputation({
+          ...params,
+          runtimeLens: LA,
+          focusT: focusPair.focusA,
+          stopdownT: aperturePair.stopdownA,
+        });
+        const b = useLensComputation({
+          ...params,
+          runtimeLens: LB,
+          focusT: focusPair.focusB,
+          stopdownT: aperturePair.stopdownB,
+        });
         return { display, a, b };
       },
       { initialProps: { zoom: 0, request: 2, focus: 0 } },
@@ -65,20 +92,80 @@ describe("useComparisonDisplayValues", () => {
       for (const request of [2, 8, 11]) {
         for (const focus of [0, 0.5]) {
           rerender({ zoom, request, focus });
-          expect(value(result.current.display.paraxialWorkingFNumA)).toBeCloseTo(
-            value(result.current.a.paraxialWorkingFNum),
-            10,
-          );
-          expect(value(result.current.display.paraxialWorkingFNumB)).toBeCloseTo(
-            value(result.current.b.paraxialWorkingFNum),
-            10,
-          );
+          const { display, a, b } = result.current;
+          expect(display).toMatchObject({
+            dynamicEflA: a.dynamicEFL,
+            dynamicEflB: b.dynamicEFL,
+            paraxialWorkingFNumA: { status: "computed", value: value(a.paraxialWorkingFNum) },
+            paraxialWorkingFNumB: { status: "computed", value: value(b.paraxialWorkingFNum) },
+          });
         }
       }
     }
     rerender({ zoom: 1, request: 8, focus: 0 });
     expect(value(result.current.display.paraxialWorkingFNumA)).toBeCloseTo(8, 10);
     expect(value(result.current.display.paraxialWorkingFNumB)).toBeCloseTo(10, 10);
+  });
+
+  it("reuses EFL on aperture changes and the prime's readouts on zoom changes", () => {
+    const LA = buildVariableStopGapLens([
+      [1, 2],
+      [2, 3],
+      [3, 4],
+    ]);
+    const LB = buildVariableStopGapLens([1, 2]);
+    const efl = vi.spyOn(optics, "eflAtFocus");
+    const working = vi.spyOn(optics, "paraxialWorkingFNumberForRuntimeLens");
+    const { rerender } = renderHook(
+      ({ zoom, aperture }) => {
+        const zoomPair = computeZoomPair(zoom, LA, LB);
+        const { zoomA, zoomB } = zoomPair;
+        return useComparisonDisplayValues({
+          comparisonLenses: { LA, LB },
+          focusPair: computeFocusPair(0.5, LA, LB, zoomA, zoomB),
+          aperturePair: computeAperturePair(aperture, LA, LB, zoomA, zoomB),
+          zoomPair,
+          showEffectiveAperture: true,
+        });
+      },
+      { initialProps: { zoom: 0, aperture: 0 } },
+    );
+
+    efl.mockClear();
+    working.mockClear();
+    rerender({ zoom: 0, aperture: 0.5 });
+    expect(efl).not.toHaveBeenCalled();
+    expect(working).toHaveBeenCalledTimes(2);
+
+    working.mockClear();
+    rerender({ zoom: 0.5, aperture: 0.5 });
+    expect(efl).toHaveBeenCalledExactlyOnceWith(0.5, 0.5, LA);
+    expect(working).toHaveBeenCalledExactlyOnceWith(expect.any(Number), 0.5, 0.5, LA);
+  });
+
+  it("sizes the stops and solves the working f-numbers only when the readout is enabled", () => {
+    const { LA, LB, aperturePair, zoomPair } = buildFixture();
+    const stop = vi.spyOn(optics, "stopSemiDiameterForFNumber");
+    const working = vi.spyOn(optics, "paraxialWorkingFNumberForRuntimeLens");
+    const { result, rerender } = renderHook(
+      ({ focus, showEffectiveAperture }) =>
+        useComparisonDisplayValues({
+          comparisonLenses: { LA, LB },
+          focusPair: computeFocusPair(focus, LA, LB),
+          aperturePair,
+          zoomPair,
+          showEffectiveAperture,
+        }),
+      { initialProps: { focus: 0, showEffectiveAperture: false } },
+    );
+    rerender({ focus: 0.5, showEffectiveAperture: false });
+    expect(stop).not.toHaveBeenCalled();
+    expect(working).not.toHaveBeenCalled();
+
+    rerender({ focus: 0.5, showEffectiveAperture: true });
+    expect(working).toHaveBeenCalledTimes(2);
+    expect(result.current.paraxialWorkingFNumA.status).toBe("computed");
+    expect(result.current.paraxialWorkingFNumB.status).toBe("computed");
   });
 
   it("returns computed values for valid comparison lenses", () => {
@@ -90,7 +177,7 @@ describe("useComparisonDisplayValues", () => {
         focusPair,
         aperturePair,
         zoomPair,
-        sharedStopdownT: 0.3,
+        showEffectiveAperture: true,
       }),
     );
     expect(result.current.ok).toBe(true);
@@ -108,7 +195,7 @@ describe("useComparisonDisplayValues", () => {
         focusPair: null,
         aperturePair: null,
         zoomPair: null,
-        sharedStopdownT: 0,
+        showEffectiveAperture: true,
       }),
     );
     expect(result.current.ok).toBe(false);
@@ -128,7 +215,7 @@ describe("useComparisonDisplayValues", () => {
         focusPair: focusNear,
         aperturePair,
         zoomPair,
-        sharedStopdownT: 0,
+        showEffectiveAperture: true,
       }),
     );
     const { result: far } = renderHook(() =>
@@ -137,7 +224,7 @@ describe("useComparisonDisplayValues", () => {
         focusPair: focusFar,
         aperturePair,
         zoomPair,
-        sharedStopdownT: 0,
+        showEffectiveAperture: true,
       }),
     );
     // Internal-focusing lenses change EFL with focus

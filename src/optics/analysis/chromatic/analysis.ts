@@ -6,6 +6,15 @@
  * diagram rays, but return compact data contracts for analysis tabs.
  */
 
+import { annularFieldReference } from "../../field/annularFieldReference.js";
+import { annularStopZoneForState } from "../../field/geometry.js";
+import {
+  assertChromaticAnalysisAvailable,
+  AXIAL_CHROMATIC_FIELD,
+  chooseFoldedChromaticZone,
+  foldedChromaticSpread,
+  traceFoldedChromaticFan,
+} from "./rayFan.js";
 import type { PreparedGeometry } from "../../types.js";
 
 import type {
@@ -28,6 +37,7 @@ import {
 } from "../../chromatic/zoneSelection.js";
 import { CHROMATIC_CHANNEL_ORDER } from "../../chromatic/channels.js";
 
+import { stopInnerBlockedSemiDiameter } from "../../trace/stopObstruction.js";
 import { runtimeView } from "../../prescription/runtimeView.js";
 import { FULL_FIELD_FRACTIONS, MARGINAL_PUPIL_FRACTIONS } from "../sampling.js";
 import type { AnalysisRequest } from "../request.js";
@@ -44,7 +54,9 @@ export interface ChromaticAnalysisOptions {
 
 export interface LongitudinalChromaticFocusSample {
   channel: ChromaticChannel;
+  /** Global axial coordinate of the crossing. */
   focusZ: number | null;
+  /** From the prepared image vertex, positive along the final leg. */
   focusShiftMm: number | null;
   relativeFocusShiftMm: number | null;
   imageHeightMm: number | null;
@@ -92,12 +104,14 @@ export interface LateralColorFieldSample {
   lateralSpreadUm: number | null;
   samples: LateralColorChannelSample[];
   validChannelCount: number;
-  /** Requested channels with no chief-ray image height at this field, each with why. */
+  /** Requested channels without a usable reference at this field, each with why. */
   omittedChannels: ChromaticChannelOmission[];
   usable: boolean;
 }
 
 export interface LateralColorCurveResult {
+  /** Folded and annular curves compare only whole fields. */
+  reference?: "annulus-pair" | "folded-chief";
   channels: readonly ChromaticChannel[];
   referenceChannel: ChromaticChannel;
   fieldFractions: readonly number[];
@@ -105,7 +119,8 @@ export interface LateralColorCurveResult {
   usableFieldCount: number;
   /**
    * Largest spread over the fields that compare every requested channel, or null when none does. A field that loses a
-   * channel's chief ray is left out of the maximum; its partial spread stays on the field, with its `omittedChannels`.
+   * channel's reference is left out of the maximum. Ordinary sequential curves retain their historical partial
+   * spread; folded and annular curves leave the field blank.
    */
   maxLateralSpreadMm: number | null;
   maxLateralSpreadUm: number | null;
@@ -159,11 +174,49 @@ function currentImagePlaneZ(state: PreparedGeometry): number | null {
   const aberrationT = state.aberrationT;
 
   if (L.N < 1) return null;
-  if (L.imageSurface !== null) return isFinite(state.imgZ) ? state.imgZ : null;
+  if (L.isFoldedOptics || L.imageSurface !== null) return isFinite(state.imgZ) ? state.imgZ : null;
   const lastSurfaceZ = zPos[L.N - 1];
-  if (L.isFoldedOptics) return isFinite(L.imagePlane.z) ? L.imagePlane.z : null;
   const imagePlaneZ = lastSurfaceZ + thick(L.N - 1, focusT, zoomT, L, aberrationT);
   return isFinite(imagePlaneZ) ? imagePlaneZ : null;
+}
+
+function traceFoldedAxialZones(request: AnalysisRequest, fractions: readonly number[]) {
+  return new Map(
+    CHROMATIC_ZONE_CHANNELS.map((channel) => [
+      channel,
+      traceFoldedChromaticFan(request, AXIAL_CHROMATIC_FIELD, fractions, channel),
+    ]),
+  );
+}
+
+/** Keep the nominal marginal zone when it passes. A clipped zone calls for a sweep of the real axial beam. */
+function defaultFoldedAnnularAxialZone(request: AnalysisRequest) {
+  const nominal = [DEFAULT_LONGITUDINAL_CHROMATIC_FRACTIONS[0]];
+  const nominalRays = traceFoldedAxialZones(request, nominal);
+  const nominalSelection = chooseFoldedChromaticZone(nominalRays, nominal, true);
+  const canSearch = [...nominalRays.values()].every(([ray]) =>
+    ray.status === "transmitted" ? ray.focusZ !== null : ray.status === "obstructed" || ray.status === "vignetted",
+  );
+  if (nominalSelection.zone?.omittedChannels.length === 0 || !canSearch) return nominalSelection;
+
+  // The obstruction at the stop is only a geometric estimate. A shadow or an outer rim elsewhere in the
+  // path can move either end of the transmitted interval, so check the full positive radius including its rim.
+  const intervalSteps = 400;
+  const fractions = Array.from({ length: intervalSteps }, (_, index) => (intervalSteps - index) / intervalSteps);
+  const rays = traceFoldedAxialZones(request, fractions);
+  const spectra = [...rays.values()];
+  const common = fractions.map((_, index) =>
+    spectra.every((channel) => channel[index].status === "transmitted" && channel[index].focusZ !== null),
+  );
+  const start = common.indexOf(true);
+  if (start < 0) return { zone: undefined, searchEndedBy: undefined };
+  const end = common.indexOf(false, start);
+  // Prefer the outermost 5%-spaced zone inside the measured interval, or its outermost sample if it is narrower.
+  const zoneStep = intervalSteps / 20;
+  const rounded = Math.ceil(start / zoneStep) * zoneStep;
+  const selected = rounded < (end < 0 ? fractions.length : end) ? rounded : start;
+  const zoneRays = new Map([...rays].map(([channel, samples]) => [channel, [samples[selected]]]));
+  return chooseFoldedChromaticZone(zoneRays, [fractions[selected]], true);
 }
 
 /**
@@ -172,8 +225,10 @@ function currentImagePlaneZ(state: PreparedGeometry): number | null {
  * The result is a LoCA-style real-ray zonal focus summary for the requested channels. Each channel's zone is aimed at
  * the same fraction of the stop radius at that channel's indices. The zone is chosen from R, G, B and V whichever are
  * requested, so toggling channels never moves it. The search moves inward through the fractions, given outermost
- * first, only while another aperture vignettes a zone, and stops at a zone no ray could be aimed at (`searchEndedBy`).
+ * first, only while another aperture clips a zone, and stops at a zone no ray could be aimed at (`searchEndedBy`).
  * When no candidate passes all four, the first that two pass is used and requested channels left out are named.
+ * With no explicit fractions, a folded annulus keeps the nominal marginal zone when it passes and searches the
+ * common transmitted interval when it clips.
  *
  * @param request - current geometry, controls and both aperture radii in mm
  * @param options - optional ordered channels and marginal stop fractions
@@ -187,6 +242,7 @@ export function computeLongitudinalChromaticFocus(
   },
 ): LongitudinalChromaticFocusResult | null {
   const { preparedGeometry: state } = request;
+  assertChromaticAnalysisAvailable(state);
   const L = runtimeView(state.lens);
   const zPos = state.z as number[];
   const { entrancePupilSemiDiameterMm: currentEPSD } = request.aperture;
@@ -199,6 +255,30 @@ export function computeLongitudinalChromaticFocus(
   const fractions = normalizeFractions(options.longitudinalFractions, DEFAULT_LONGITUDINAL_CHROMATIC_FRACTIONS, {
     allowZero: false,
   });
+
+  if (L.isFoldedOptics) {
+    const { zone, searchEndedBy } =
+      options.longitudinalFractions === undefined && stopInnerBlockedSemiDiameter(L) > 0
+        ? defaultFoldedAnnularAxialZone(request)
+        : chooseFoldedChromaticZone(traceFoldedAxialZones(request, fractions), fractions, true);
+    if (!zone) return null;
+    const { marginalRays, omittedChannels } = requestedZoneChannels(zone, channels);
+    const validChannels = Object.keys(marginalRays) as ChromaticChannel[];
+    if (validChannels.length < 2) return null;
+    const spread = foldedChromaticSpread(marginalRays);
+    return longitudinalResult({
+      channels,
+      imagePlaneZ,
+      lastSurfaceZ,
+      spread,
+      validChannels,
+      omittedChannels,
+      marginalFraction: zone.fraction,
+      clippedByChannel: Object.fromEntries(channels.map((channel) => [channel, !marginalRays[channel]])),
+      searchEndedBy,
+      finalLegSign: marginalRays[validChannels[0]]!.finalLegSign,
+    });
+  }
 
   // Each wavelength's zone is aimed at the same stop fraction at its own indices, as lens-design programs aim. Every
   // zone channel is traced, requested or not, so the zone is the same whichever channels are shown.
@@ -260,51 +340,87 @@ export function computeLongitudinalChromaticFocus(
     const { marginalRays, omittedChannels } = requested;
     const validChannels = Object.keys(marginalRays) as ChromaticChannel[];
 
-    const spread = computeChromaticRayFanSpread(marginalRays, imagePlaneZ, lastSurfaceZ, L.imageSurface);
-    const referenceChannel = referenceChannelFor(channels);
-    const referenceFocusZ = spread.axialIntercepts[referenceChannel] ?? null;
-    const referenceImageHeight = spread.imagePlaneHeights[referenceChannel] ?? null;
-    const samples = channels.map((channel): LongitudinalChromaticFocusSample => {
-      const focusZ = spread.axialIntercepts[channel] ?? null;
-      const imageHeightMm = spread.imagePlaneHeights[channel] ?? null;
-      return {
-        channel,
-        focusZ,
-        focusShiftMm: focusZ === null ? null : focusZ - imagePlaneZ,
-        relativeFocusShiftMm: focusZ === null || referenceFocusZ === null ? null : focusZ - referenceFocusZ,
-        imageHeightMm,
-        relativeImageHeightMm:
-          imageHeightMm === null || referenceImageHeight === null ? null : imageHeightMm - referenceImageHeight,
-        usable: focusZ !== null,
-        clipped: clippedByChannel[channel] ?? true,
-      };
-    });
-
-    return {
+    return longitudinalResult({
       channels,
-      referenceChannel,
-      marginalFraction,
       imagePlaneZ,
       lastSurfaceZ,
-      longitudinalSpreadMm: spread.axialInterceptSpreadMm,
-      longitudinalSpreadUm: spread.axialInterceptSpreadMm * 1000,
-      transverseSpreadMm: spread.imagePlaneHeightSpreadMm,
-      transverseSpreadUm: spread.imagePlaneHeightSpreadMm * 1000,
-      spread: {
-        ...spread,
-        axis: "onAxis",
-        fraction: marginalFraction,
-        channels: validChannels,
-        omittedChannels,
-        ...(searchEndedBy ? { searchEndedBy } : {}),
-      },
-      samples,
-      validChannelCount: validChannels.length,
+      marginalFraction,
+      spread: computeChromaticRayFanSpread(marginalRays, imagePlaneZ, lastSurfaceZ, L.imageSurface),
+      validChannels,
       omittedChannels,
-    };
+      clippedByChannel,
+      searchEndedBy,
+      finalLegSign: 1,
+    });
   }
 
   return null;
+}
+
+function longitudinalResult({
+  channels,
+  imagePlaneZ,
+  lastSurfaceZ,
+  marginalFraction,
+  spread,
+  validChannels,
+  omittedChannels,
+  clippedByChannel,
+  searchEndedBy,
+  finalLegSign,
+}: {
+  channels: ChromaticChannel[];
+  imagePlaneZ: number;
+  lastSurfaceZ: number;
+  marginalFraction: number;
+  spread: ChromaticRayFanSpread;
+  validChannels: ChromaticChannel[];
+  omittedChannels: ChromaticChannelOmission[];
+  clippedByChannel: Partial<Record<ChromaticChannel, boolean>>;
+  searchEndedBy?: ChromaticZoneSearchEnd;
+  finalLegSign: number;
+}): LongitudinalChromaticFocusResult {
+  const referenceChannel = referenceChannelFor(channels);
+  const referenceFocusZ = spread.axialIntercepts[referenceChannel] ?? null;
+  const referenceImageHeight = spread.imagePlaneHeights[referenceChannel] ?? null;
+  const samples = channels.map((channel): LongitudinalChromaticFocusSample => {
+    const focusZ = spread.axialIntercepts[channel] ?? null;
+    const imageHeightMm = spread.imagePlaneHeights[channel] ?? null;
+    return {
+      channel,
+      focusZ,
+      focusShiftMm: focusZ === null ? null : (focusZ - imagePlaneZ) * finalLegSign,
+      relativeFocusShiftMm:
+        focusZ === null || referenceFocusZ === null ? null : (focusZ - referenceFocusZ) * finalLegSign,
+      imageHeightMm,
+      relativeImageHeightMm:
+        imageHeightMm === null || referenceImageHeight === null ? null : imageHeightMm - referenceImageHeight,
+      usable: focusZ !== null,
+      clipped: clippedByChannel[channel] ?? true,
+    };
+  });
+  return {
+    channels,
+    referenceChannel,
+    marginalFraction,
+    imagePlaneZ,
+    lastSurfaceZ,
+    longitudinalSpreadMm: spread.axialInterceptSpreadMm,
+    longitudinalSpreadUm: spread.axialInterceptSpreadMm * 1000,
+    transverseSpreadMm: spread.imagePlaneHeightSpreadMm,
+    transverseSpreadUm: spread.imagePlaneHeightSpreadMm * 1000,
+    spread: {
+      ...spread,
+      axis: "onAxis",
+      fraction: marginalFraction,
+      channels: validChannels,
+      omittedChannels,
+      ...(searchEndedBy ? { searchEndedBy } : {}),
+    },
+    samples,
+    validChannelCount: validChannels.length,
+    omittedChannels,
+  };
 }
 
 function emptyLateralField(
@@ -390,8 +506,55 @@ function computeLateralColorField(
   };
 }
 
+/** Compare whole annulus pairs at a common field, aperture and prepared image plane. */
+function computeAnnularLateralField(
+  request: AnalysisRequest,
+  fieldFraction: number,
+  referenceChannel: ChromaticChannel,
+  channels: readonly ChromaticChannel[],
+  geometry: FieldGeometryState,
+): LateralColorFieldSample {
+  const fieldAngleDeg = fieldFraction * geometry.halfFieldDeg;
+  const omittedChannels: ChromaticChannelOmission[] = [];
+  const heights = new Map<ChromaticChannel, number>();
+  for (const channel of channels) {
+    const reference = annularFieldReference(request.preparedGeometry, {
+      channel,
+      fieldAngleDeg,
+      geometry,
+      stopSemiDiameterMm: request.aperture.stopSemiDiameterMm,
+    });
+    if (reference?.whole) heights.set(channel, reference.heightMm);
+    else omittedChannels.push({ channel, reason: reference ? "vignetted" : "untraced" });
+  }
+  if (omittedChannels.length) {
+    return { ...emptyLateralField(fieldFraction, referenceChannel, channels), fieldAngleDeg, omittedChannels };
+  }
+  const referenceImageHeightMm = heights.get(referenceChannel)!;
+  const lateralSpreadMm = span([...heights.values()])!;
+  return {
+    fieldFraction,
+    fieldAngleDeg,
+    label: labelForFieldFraction(fieldFraction),
+    referenceChannel,
+    referenceImageHeightMm,
+    lateralSpreadMm,
+    lateralSpreadUm: lateralSpreadMm * 1000,
+    samples: channels.map((channel) => ({
+      channel,
+      imageHeightMm: heights.get(channel)!,
+      relativeHeightMm: heights.get(channel)! - referenceImageHeightMm,
+      usable: true,
+      clipped: false,
+    })),
+    validChannelCount: heights.size,
+    omittedChannels,
+    usable: true,
+  };
+}
+
 /**
- * Compute lateral color as chromatic chief-ray image-height spread across field.
+ * Compute lateral color from the spectral spread of chief-ray or whole annulus-pair image heights.
  *
  * Lateral color is evaluated independently from the axial LoCA ray. It measures
  * chromatic magnification change on the image surface rather than focus shift.
@@ -408,6 +571,7 @@ export function computeLateralColorCurve(
   },
 ): LateralColorCurveResult | null {
   const { preparedGeometry: state } = request;
+  assertChromaticAnalysisAvailable(state);
   const { focusT, zoomT, aberrationT } = state;
   const L = runtimeView(state.lens);
 
@@ -424,11 +588,19 @@ export function computeLateralColorCurve(
   const fieldFractions = normalizeFractions(options.fieldFractions, DEFAULT_LATERAL_COLOR_FIELD_FRACTIONS, {
     allowZero: true,
   });
-  const fields = fieldFractions.map((fieldFraction) =>
-    computeLateralColorField(request, fieldFraction, referenceChannel, channels, stateGeometry),
-  );
+  const annular = (L.isFoldedOptics || (L.S[L.stopIdx]?.innerSd ?? 0) > 0) && annularStopZoneForState(state) !== null;
+  const fields = fieldFractions.map((fieldFraction) => {
+    if (annular) return computeAnnularLateralField(request, fieldFraction, referenceChannel, channels, stateGeometry);
+    const field = computeLateralColorField(request, fieldFraction, referenceChannel, channels, stateGeometry);
+    if (!L.isFoldedOptics || field.omittedChannels.length === 0) return field;
+    return {
+      ...emptyLateralField(fieldFraction, referenceChannel, channels),
+      fieldAngleDeg: field.fieldAngleDeg,
+      omittedChannels: field.omittedChannels,
+    };
+  });
   const usableFields = fields.filter((field) => field.usable && field.lateralSpreadMm !== null);
-  if (usableFields.length === 0) return null;
+  if (usableFields.length === 0 && !annular && !L.isFoldedOptics) return null;
 
   // The headline compares every channel: a field that loses a channel's chief ray is named beside it instead.
   const completeFields = usableFields.filter((field) => field.omittedChannels.length === 0);
@@ -441,6 +613,11 @@ export function computeLateralColorCurve(
   const maxLateralSpreadMm = maxField?.lateralSpreadMm ?? null;
 
   return {
+    ...(annular
+      ? { reference: "annulus-pair" as const }
+      : L.isFoldedOptics
+        ? { reference: "folded-chief" as const }
+        : {}),
     channels,
     referenceChannel,
     fieldFractions,
