@@ -1,0 +1,143 @@
+import type { LensDataV2Input } from "../../types/lensDataV2.js";
+
+/**
+ * JP S55-100519 A, sole example, at infinity. All lengths are scaled ×8 from the printed f = 100
+ * to 800 mm. Radii, spacings, d-line indices and Abbe numbers follow the printed table, which the
+ * publication gives twice, in the claim and in the description, with the same values.
+ * The patent prints no back focus. The image plane is the calculated paraxial focus, 229.472 mm
+ * behind surface 11.
+ * The clear radii are measured from Figure 1. L1 to L4 are drawn 0.5 to 3.3 mm too small for the
+ * axial f/5.6 beam and are enlarged to pass it. The iris stands 46.2 mm behind surface 11, where
+ * Figure 1 draws it, and its opening is calculated for f/5.6.
+ * Canon counts seven elements in six groups, including one front protective glass. A 48 mm drop-in
+ * filter sits behind the iris. The patent gives no prescription for these flat glasses, so the model
+ * contains the six powered elements in five groups.
+ */
+const LENS_DATA = {
+  schema: 2,
+  key: "canon-new-fd-800mm-f56-l",
+  maker: "Canon",
+  name: "CANON NEW FD 800mm f/5.6 L",
+  visible: true,
+  subtitle: "JP S55-100519 A, sole example — Canon / Yamaguchi",
+  catalog: {
+    imageFormat: "135-full-frame",
+    lensMounts: ["canon-fd"],
+    elementCount: 6,
+    groupCount: 5,
+    focalLengthMm: { marketing: 800, design: 800 },
+    fNumber: { marketing: 5.6, design: 5.6 },
+    closeFocusM: { marketing: 14 },
+    specs: ["6 ELEMENTS / 5 GROUPS (CANON 7/6 INCL. FRONT PROTECTOR)", "ALL SPHERICAL", "1 UD ELEMENT", "REAR FOCUS"],
+  },
+  source: {
+    patentNumber: "JP S55-100519 A",
+    patentYear: 1980,
+    example: { label: "Sole example", id: null },
+    authors: ["Shin Yamaguchi"],
+    assignees: ["Canon Inc."],
+    sdSource: "figure-measured",
+  },
+  elements: [
+    {
+      id: 1,
+      name: "L1",
+      label: "Element 1",
+      type: "Biconvex Positive",
+      nd: 1.497,
+      vd: 81.6,
+      indexReference: "d",
+      glass: "FCD1 (Hoya catalog equivalent)",
+      apd: "inferred",
+      apdNote:
+        "Canon's optical section marks this lens as the UD element. The patent calls it fluor-crown glass with nd = 1.497 and νd = 81.6.",
+      role: "Supplies most of the front group's positive power. Its low dispersion limits axial color.",
+    },
+    {
+      id: 2,
+      name: "L2",
+      label: "Element 2",
+      type: "Biconcave Negative",
+      nd: 1.6134,
+      vd: 43.8,
+      indexReference: "d",
+      glass: "BPM4 (Ohara catalog equivalent)",
+      role: "Negative short-flint element that balances the color and spherical aberration of L1 and L3.",
+    },
+    {
+      id: 3,
+      name: "L3",
+      label: "Element 3",
+      type: "Biconvex Positive",
+      nd: 1.54771,
+      vd: 62.9,
+      indexReference: "d",
+      glass: "Unmatched (nd 1.54771 / νd 62.9)",
+      role: "Second positive element of the front group, in what the patent calls heavy phosphate crown glass.",
+    },
+    {
+      id: 4,
+      name: "L4",
+      label: "Element 4",
+      type: "Negative Meniscus",
+      nd: 1.58913,
+      vd: 61.1,
+      indexReference: "d",
+      glass: "S-BAL35 (Ohara catalog equivalent)",
+      role: "Weak fixed meniscus ahead of the focusing doublet.",
+    },
+    {
+      id: 5,
+      name: "L5",
+      label: "Element 5",
+      type: "Positive Meniscus",
+      nd: 1.7552,
+      vd: 27.5,
+      indexReference: "d",
+      glass: "E-FD4 (Hoya catalog equivalent)",
+      cemented: "C1",
+      role: "Positive high-dispersion member of the focusing doublet.",
+    },
+    {
+      id: 6,
+      name: "L6",
+      label: "Element 6",
+      type: "Negative Meniscus",
+      nd: 1.713,
+      vd: 53.9,
+      indexReference: "d",
+      glass: "LAC8 (Hoya catalog equivalent)",
+      cemented: "C1",
+      role: "Negative member of the focusing doublet. Its power makes the pair diverging.",
+    },
+  ],
+  surfaces: [
+    { label: "1", R: 516.944, d: 17.888, sd: 71.6, medium: 1 },
+    { label: "2", R: -247.504, d: 18.728, sd: 71.6 },
+    { label: "3", R: -217.304, d: 6.68, sd: 67.1, medium: 2 },
+    { label: "4", R: 1151.784, d: 2.168, sd: 67.1 },
+    { label: "5", R: 308.032, d: 13.056, sd: 67.1, medium: 3 },
+    { label: "6", R: -1078.832, d: 286.344, sd: 67.1 },
+    { label: "7", R: 46.464, d: 5.136, sd: 25.3, medium: 4 },
+    { label: "8", R: 43.512, d: 22.808, sd: 25.3 },
+    { label: "9", R: 190.448, d: 4.112, sd: 26.3, medium: 5 },
+    { label: "10", R: 409.912, d: 3.08, sd: 26.3, medium: 6 },
+    { label: "11", R: 112.184, d: 46.2, sd: 26.3 },
+    { label: "STO", R: "flat", d: 183.272 },
+  ],
+  focus: {
+    closeFocusM: 1e15,
+    description:
+      "The model is focused at infinity, the only position the patent tabulates. The patent focuses by moving the cemented doublet L5–L6 and gives no travel. The production lens focuses to 14 m.",
+  },
+  aperture: { nominalFNumber: 5.6, fStops: [5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 9 },
+  groups: [
+    { text: "Front group", fromSurface: "1", toSurface: "6" },
+    { text: "Fixed rear lens", fromSurface: "7", toSurface: "8" },
+    { text: "Focusing doublet", fromSurface: "9", toSurface: "11" },
+  ],
+  doublets: [{ text: "C1", fromSurface: "9", toSurface: "11" }],
+  layout: { yScFill: 0.68 },
+} satisfies LensDataV2Input;
+
+export default LENS_DATA;
