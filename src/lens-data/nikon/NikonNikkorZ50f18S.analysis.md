@@ -262,3 +262,15 @@ The inner-focus design also means the lens maintains a constant physical length 
 1. WO 2019/220618 A1. "Optical System, Optical Apparatus, and Method for Manufacturing Optical System." Nikon Corporation. Filed 2018-05-18, Published 2019-11-21.
 2. JP 2012-234169 A. Referenced as prior art (inner-focus single focal length optical system).
 3. Nikon Corporation. "NIKKOR Z 50mm f/1.8 S" product specifications. Nikon Imaging.
+
+## Clear apertures and off-axis performance
+
+Table 9 gives the position of a virtual plane 2.7 mm ahead of the moving second group.
+Its air distance is included in the gap behind the iris. The table gives no clear radius.
+The model estimates the lens openings, so predicted corner brightness and off-axis MTF
+are particularly sensitive to the assumed clearances.
+
+A trial with a 16 mm clear radius on surface 5 and a 10 mm limit at the virtual plane
+closely reproduces the published ray-fan endpoints. At 0.4 m that limit clips the axial
+cone, and a flat ring there would intersect the rim of the first focusing element.
+The model retains the original openings pending evidence of how Nikon shaped that boundary.

@@ -94,3 +94,93 @@ Reference basis: audit-resolved. The patent prints the distance without explicit
 The source gap columns match the authored keyframes. The declarations preserve all optical surfaces, gaps, rear plates and the authored image plane.
 
 Patent D12=2.409 mm plus dummy-plane gap d13=2.700 mm equals existing STO gap=5.109 mm; D19=14.267 mm, D26=1.000 mm in rearPlates.
+
+## 2026-12-22 — S5 and virtual S13, defer both effective openings
+
+WO 2019/220618 A1, Example 9, ¶0128, Table 9 (PDF pp. 51–52), Figures 17–18 (pp. 154–155).
+This is a numerical recheck against the existing transcription, section measurements and digitized fan endpoints.
+The original scans and live charts were unavailable for fresh measurement. Table 9 has no aperture column.
+Figure 17's 1,074 px over 48.767 mm give 22.02 px/mm. S5 appears about 17 mm in radius
+(about 20 in the production schematic), S14 about 12.2 outside and 10.8–10.9 at the cap.
+Neither drawing establishes a 16 mm opening on S5 or a 10 mm baffle at S13.
+Set `source.sdSource` from undeclared to `heuristic` to expose the existing entrance-pupil
+clearance estimates on the MTF chart. No numerical field changed.
+
+**Controlled geometry.** The separate Snell calculation and the engine use the same R, gaps, indices, Abbe
+numbers, aspheres and FL. S12 remains the f/1.85 iris, radius 11.125434 mm, entrance pupil radius
+13.946195 mm at infinity, EFL 51.600921 mm. Splitting 13.020 → 5.109 into 10.320 → 2.409
+plus 2.700 places S13 on G2. S19 opens 6.356 → 14.267. G2 travels 7.911 mm.
+D0 is 307.67 mm ahead of S1 at 0.4 m. S24 air 10.5, FL 1.6 at 1.5168/64.1 and final air 1.0
+stay fixed. All three trials preserved every physical vertex, cap, land and all 19 SVG paths at
+65 focus settings within 1e−10 mm. The 21.63 mm field solve succeeded throughout. An unlimited
+air opening preserved the baseline. A split flat with radius 11.5 also preserved the sampled fan endpoints.
+
+**Fan and pupil test.** Aim at the iris and bisect the connected transmitted interval from the chief,
+then subtract the chief intercept at the authored plane. Five fields and both signed endpoints per
+distance give the following d-line errors. The last two columns use the infinity 21.63 mm field,
+7,232 samples, wide open. Relative illumination includes the engine's weighting.
+
+| Trial | Infinity RMS µm | 0.4 m RMS µm | Joint RMS µm | Pupil passed | Relative illumination |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Catalog | 51.47 | 87.27 | 71.64 | .534 | .383 |
+| S5 curved hit, 16 | 44.66 | 63.18 | 54.71 | .399 | .294 |
+| S13 ideal flat, 10 | 25.60 | 60.21 | 46.26 | .492 | .352 |
+| Both | .955 | .709 | .841 | .365 | .268 |
+
+The largest combined endpoint miss is 2.69 µm. Separate fits give S5 15.945/15.977 and S13
+about 10.01/10.01 mm. The scan scale is about 1.4 µm per pixel. S4 at 15.6 with S13 also
+gives 0.928 µm joint RMS. A 10.05 mm S14 substitute gives 1.452 µm with S5 and changes the land.
+The normalized angular proxy still misses by 5.8 px RMS at close focus. Endpoint agreement alone
+does not locate a physical opening.
+
+**Axial contradiction.** The full-stop axial ray at S13 rises from 9.04544 to 10.76449 mm.
+S5 passes it. The 10 mm flat admits 0.92846 of near iris radius, or .862 of the area.
+The polychromatic near-axis grid passes 6,228 of 7,308 rays with zero failed or unaimed rays.
+Infinity NA stays .265415. Near NA falls from .267059 to .247273 and the axial fan endpoints
+from ±94.55 to ±50.20 µm against ±51. Forcing the reported .24 NA requires .90114 of the iris
+and gives ±44.63 µm. The residual exceeds ordinary rounding to two decimal places.
+At S14, R = −23.41799 gives 2.700 mm forward sag at radius 10.916 mm. Its 3.02 mm land extends
+0.32 mm past S13 out to the 12.3 mm edge. A continuous opaque annulus at S13 would intersect
+this glass. Testing only actual air crossings lets some outer rays bypass the plane and changes
+the 60% lower 30 lp/mm result from .815 to .790. A mathematical cutoff and a physical ring
+therefore give distinct predictions. Keep the original silhouette, 19 mm S5 and merged gap.
+Reconsider with independent evidence of the mask profile, effective boundary and near NA convention.
+
+**Independent illumination check.** Integrating the d-line image direction-cosine area on a
+0.03 mm launch grid gives DX 14.1 mm losses at design f/1.85, 2, 2.8 of .445/.301/.225 EV
+before and .875/.675/.228 with both. The corresponding FX 21.63 mm values are
+1.390/1.196/.673 and 1.905/1.687/.914. [LensTip](https://www.lenstip.com/577.8-Lens_review-Nikon_Nikkor_Z_50_mm_f_1.8_S_Vignetting.html)
+reports .83/.65/.22 and 2.20/1.89/.99 at nominal settings. Near-focus FX wide-open loss
+in the same geometric calculation moves from .882 to 1.062 EV. At half iris the infinity
+corner pupil fraction moves from .989 to .959. The full-field wide-open defocus footprint
+at +1 mm passes 178 → 121 of 337 rays with RMS radius .147 → .119 mm.
+
+**MTF.** Nine-line photopic diffraction, wide open, ten-percent steps through 21.63 mm, adaptive
+sampling through 256. All infinity trials choose the same best axial plane, −18.971 µm.
+Sagittal/tangential values at 60% field follow.
+
+| Trial | 10 lp/mm | 30 lp/mm | 45 lp/mm |
+| --- | --- | --- | --- |
+| Catalog | .859/.724 | .596/.598 | .489/.540 |
+| S5 | .896/.839 | .719/.722 | .583/.647 |
+| S13 | .914/.817 | .664/.683 | .551/.618 |
+| Both | .966/.959 | .815/.839 | .668/.755 |
+
+Weaker-direction mean absolute errors below pair 0–90% / 50–90% (10 / 5 points).
+The archived [Nikon](https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_50mmf18s/img/mtf.jpg)
+and [LABORI](https://labori.jp/en/reviews/nikkor-z-50mm-f18-s/) readings retain the lower
+curve only. Separate external S/T errors, 100%, Nikon 45 and corrected LABORI comparisons are
+unavailable. Uncorrected LABORI 30 is center only, .881 against .897 for all four trials.
+
+| Trial | Nikon 10 | Nikon 30 | LABORI 10 | LABORI 45 |
+| --- | --- | --- | --- | --- |
+| Catalog | .111/.180 | .097/.136 | .110/.174 | .095/.157 |
+| S5 | .054/.084 | .051/.037 | .052/.078 | .038/.056 |
+| S13 | .068/.115 | .068/.085 | .067/.109 | .059/.104 |
+| Both | .008/.011 | .074/.063 | .004/.003 | .020/.015 |
+| Both, design plane | .013/.009 | .033/.038 | .022/.022 | .147/.147 |
+| Both, −5 µm | .007/.005 | .023/.016 | .015/.016 | .084/.093 |
+
+At 60%, the lower 30 lp/mm curve moves from .455 to .652 at design focus and .500 to
+.707 at −5 µm. At 0.4 m, holding the baseline −175.221 µm gives .351 → .452.
+Reoptimizing to −173.023 µm gives .439. No focus shift or aperture fit enters the prescription.

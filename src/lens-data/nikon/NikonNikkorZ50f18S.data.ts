@@ -32,6 +32,7 @@ const LENS_DATA = {
 
   source: {
     patentNumber: "WO 2019/220618 A1",
+    sdSource: "heuristic",
     example: { label: "Example 9", id: "9" },
     patentYear: 2019,
     authors: ["Saburo Masugi", "Tomoyuki Sashima"],
