@@ -416,6 +416,12 @@ S under a day, M one to three days, L longer.
   0.00003). L each.
 - **C32 — RMS wavefront and Strehl per field.** Needs optical-path capture on the production bundles and the
   pairing fix of C13; a ratio of MTF to limit at one frequency is not Strehl. M to L.
+- **C33 — Folded MTF speed.** The default chart (11 fields, photopic, best axial focus) takes 13 s on the
+  Reflex-Nikkor 500mm f/8 New, 27 to 41 s on the Mirotar, 29 to 35 s on the Minolta AF Reflex 500mm and 86 to 119 s
+  on the Vivitar Series 1 450mm, against 1.5 s on a refractive 500mm: those fields need the 256-cell grid on all
+  nine spectral lines, and the folded phase-sampling check withholds several of them even then. Measured and
+  result-preserving, not yet applied: reuse the tangential transform for mirrored ray pairs (about 45 % off that
+  step). Also open: a finer or offset confirming lattice so that well-resolved fields are not withheld. M.
 
 ## External cross-check tool (optiland)
 
