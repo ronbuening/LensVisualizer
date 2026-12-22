@@ -7,6 +7,11 @@ import type { CardinalElements } from "../../../../../src/optics/first-order/car
 import type { RuntimeLens } from "../../../../../src/types/optics.js";
 import type { Theme } from "../../../../../src/types/theme.js";
 
+import MovingCassegrain from "../../../../../src/lens-data/reference/ReferenceCassegrainMovingFocus.data.js";
+import Newtonian from "../../../../../src/lens-data/reference/ReferenceNewtonianSideFocus.data.js";
+import { parseLensViewQuery } from "../../../../../src/utils/state/lensViewUrlState.js";
+import { build } from "../../../optics/testLensFixtures.js";
+
 const { mockAnalysisDrawer, mockChromaticOverlayContent, mockDiagramSVG, mockPanelOverlay } = vi.hoisted(() => ({
   mockAnalysisDrawer: vi.fn(),
   mockChromaticOverlayContent: vi.fn(),
@@ -46,9 +51,14 @@ vi.mock("../../../../../src/components/diagram/ChromaticOverlayContent.js", () =
   },
 }));
 
-vi.mock("../../../../../src/components/diagram/PetzvalOverlayContent.js", () => ({
-  default: () => <div>Petzval Overlay</div>,
-}));
+vi.mock("../../../../../src/components/diagram/PetzvalOverlayContent.js", async (importOriginal) => {
+  const { default: Overlay } =
+    await importOriginal<typeof import("../../../../../src/components/diagram/PetzvalOverlayContent.js")>();
+  return {
+    default: (props: { L: RuntimeLens; t: Theme }) =>
+      props.L.isFoldedOptics ? <Overlay {...props} /> : <div>Petzval Overlay</div>,
+  };
+});
 
 const baseProps = {
   L: { N: 2, elements: [] } as unknown as RuntimeLens,
@@ -419,6 +429,16 @@ describe("DiagramViewport", () => {
     render(<DiagramViewport {...baseProps} showPetzvalOverlay showChromatic={false} chromaticRayFanSpread={null} />);
 
     expect(screen.getByText("Petzval Overlay")).toBeTruthy();
+  });
+
+  it.each([
+    [MovingCassegrain, /See the Petzval reference in Field Curves/],
+    [Newtonian, /Field Curves is unavailable.*require an axial image plane/],
+  ])("opens the saved Petzval overlay on $0.key", (raw, message) => {
+    const saved = parseLensViewQuery("?v=1&ptz=1");
+    render(<DiagramViewport {...baseProps} L={build(raw)} showPetzvalOverlay={saved.petzvalOverlayOpen ?? false} />);
+    expect(screen.getByText(message)).toBeTruthy();
+    expect(screen.queryByText(/P = /)).toBeNull();
   });
 
   /* ── Zoom/pan mode ── */

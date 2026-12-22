@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { analysisJobs } from "../../../../../../src/optics/analysis.js";
-import { astigmatismPlotFields } from "../../../../../../src/components/display/analysis/AstigmatismPlot.js";
+import {
+  analysisJobs,
+  radialProfile,
+  radialProfileExtentMm,
+  readRadialProfile,
+} from "../../../../../../src/optics/analysis.js";
+import {
+  astigmatismPlotFields,
+  splitMagnitudeForMode,
+} from "../../../../../../src/components/display/analysis/AstigmatismPlot.js";
 import { fieldCurvaturePlotFields } from "../../../../../../src/components/display/analysis/FieldCurvaturePlot.js";
 import {
   FIELD_MAP_METRICS,
@@ -17,8 +25,112 @@ import {
   mtfFieldMapProfile,
   vignettingFieldMapProfile,
 } from "../../../../../../src/components/display/analysis/fieldMap/fieldMapMetrics.js";
-import { analysisRequestForLens, sharedNikkorZ50f18 } from "../../../../optics/testLensFixtures.js";
+import { analysisRequestForLens, build, sharedNikkorZ50f18 } from "../../../../optics/testLensFixtures.js";
 import { syntheticMtfResult } from "../mtfFixtures.js";
+
+import { obstructedConcentricMirror } from "../../../../optics/constructionFixtures.js";
+import ReflexNikkorRaw from "../../../../../../src/lens-data/nikon/NikonReflexNikkor500mmf8New.data.js";
+import MinoltaRfRaw from "../../../../../../src/lens-data/minolta/Minolta250mmf56RF.data.js";
+
+describe("coaxial folded field maps", () => {
+  it.each([
+    ["obstructed concentric mirror", obstructedConcentricMirror],
+    ["Reflex-Nikkor 500 New", () => build(ReflexNikkorRaw)],
+    ["Minolta RF 250", () => build(MinoltaRfRaw)],
+  ])("uses the Aberrations panel's annulus-zone curves and endpoints for %s", (_label, lens) => {
+    const result = analysisJobs.computeFieldCurvatureBundle(analysisRequestForLens(lens())).fieldCurvature!;
+    expect(result?.reference).toBe("annulus-zone");
+    const focus = fieldCurvaturePlotFields(result, "annulus-zone");
+    const split = astigmatismPlotFields(result, "annulus-zone");
+    for (const [metric, fields, value] of [
+      ["tangentialFocus", focus.plotFields, focus.tangentialShift],
+      ["sagittalFocus", focus.plotFields, focus.sagittalShift],
+      [
+        "astigmatism",
+        split.plotFields,
+        (field: (typeof result.fields)[number]) => splitMagnitudeForMode(field, "annulus-zone"),
+      ],
+    ] as const) {
+      const map = fieldCurvatureFieldMapProfile(result, metric);
+      expect(fields.length).toBeGreaterThan(1);
+      expect(map.nodes).toHaveLength(fields.length);
+      for (const field of fields) {
+        const expected = value(field);
+        const actual = readRadialProfile(map, Math.abs(field.chiefImageHeight))?.value;
+        expect(actual).not.toBeNull();
+        expect(Math.abs(actual! - expected)).toBeLessThanOrEqual(1e-9 * Math.abs(expected));
+      }
+      const edge = Math.abs(fields.at(-1)!.chiefImageHeight);
+      expect(map.nodes.at(-1)?.radiusMm).toBe(edge);
+      expect(readRadialProfile(map, edge + 1e-6)).toBeNull();
+    }
+  });
+
+  it.each([
+    ["obstructed concentric mirror", obstructedConcentricMirror, 0, 3.614511666783, 0.839432962539, 0.840206185567],
+    [
+      "Reflex-Nikkor 500 New at infinity",
+      () => build(ReflexNikkorRaw),
+      0,
+      10.741593854353,
+      0.99149577338,
+      1.003868471954,
+    ],
+    ["Reflex-Nikkor 500 New at close focus", () => build(ReflexNikkorRaw), 1, 20.08390422899, null, 0.985322896282],
+    ["Minolta RF 250", () => build(MinoltaRfRaw), 0, 14.219871317273, 0.784750747078, 0.815044247788],
+  ] as const)(
+    "keeps each measured vignetting radius and endpoint for %s",
+    (_label, lens, focusT, frozenRadius, illumination, share) => {
+      const request = analysisRequestForLens(lens(), focusT);
+      const distortion = analysisJobs.computeDistortionCurve(request);
+      const vignetting = analysisJobs.computeVignettingCurve(request);
+      const d = distortionFieldMapProfile(distortion);
+      const dEdge = d.nodes.at(-1)!.radiusMm;
+      for (const [measure, frozenValue] of [
+        ["unvignettedFraction", share],
+        ["relativeIllumination", illumination],
+      ] as const) {
+        const measured = vignetting.samples.filter(
+          (sample) => sample.imageHeightMm != null && sample.fieldAngleDeg <= distortion.samples.at(-1)!.fieldAngleDeg,
+        );
+        const byAngle = radialProfile(measured.map((s) => ({ radiusMm: s.fieldAngleDeg, value: s[measure] })));
+        const map = vignettingFieldMapProfile(vignetting, distortion, measure, true);
+        const last = measured.findLast((sample) => sample[measure] !== null);
+        const edge = last ? Math.abs(last.imageHeightMm!) : null;
+        expect(radialProfileExtentMm(map)).toBe(edge);
+        if (edge !== null) {
+          const frozenSample = measured.find(
+            (sample) => Math.abs(Math.abs(sample.imageHeightMm!) - frozenRadius) < 1e-10,
+          )!;
+          const value = readRadialProfile(map, Math.abs(frozenSample.imageHeightMm!))?.value;
+          expect(Math.abs(value! - frozenValue!)).toBeLessThanOrEqual(1e-9 * Math.abs(frozenValue!));
+          expect(readRadialProfile(map, edge + 1e-8)).toBeNull();
+          if (illumination === 0.784750747078) expect(readRadialProfile(map, 14.22)).toBeNull();
+        } else {
+          expect(frozenValue).toBeNull();
+        }
+        for (const sample of measured) {
+          expect(readRadialProfile(map, Math.abs(sample.imageHeightMm!))?.value ?? null).toBe(sample[measure]);
+        }
+        for (const sample of distortion.samples) {
+          if (edge === null || Math.abs(sample.realHeight) > edge) continue;
+          const expected = readRadialProfile(byAngle, sample.fieldAngleDeg)?.value ?? null;
+          const actual = readRadialProfile(map, Math.abs(sample.realHeight))?.value ?? null;
+          if (expected === null) {
+            expect(actual).toBeNull();
+          } else {
+            expect(Math.abs(actual! - expected)).toBeLessThanOrEqual(1e-9 * Math.abs(expected));
+          }
+        }
+      }
+      for (const index of [0, 10, 20]) {
+        const sample = distortion.samples[index];
+        expect(readRadialProfile(d, Math.abs(sample.realHeight))?.value).toBe(sample.distortionPercent);
+      }
+      expect(readRadialProfile(d, dEdge + 1e-6)).toBeNull();
+    },
+  );
+});
 
 /* The map must show the tabs' own numbers: each adapter's nodes are compared with the result the tab charts. */
 describe("field map measures read the tabs' results unchanged", () => {
@@ -81,6 +193,23 @@ describe("field map measures read the tabs' results unchanged", () => {
     expect(lateralColorFieldMapProfile(partial).nodes[1].value).toBeNull();
   });
 
+  it("breaks an annulus-zone lateral colour curve at a missing reference height", () => {
+    const lateral = analysisJobs.computeChromaticAnalysis(analysisRequestForLens(build(ReflexNikkorRaw))).lateralColor!;
+    const fields = lateral.fields.slice(0, 3);
+    const edge = Math.abs(fields[2].referenceImageHeightMm!);
+    const profile = lateralColorFieldMapProfile({
+      ...lateral,
+      fields: [fields[0], { ...fields[1], referenceImageHeightMm: null, usable: false }, fields[2]],
+    });
+    expect(profile.nodes.map(({ value }) => value)).toEqual([
+      fields[0].lateralSpreadUm,
+      null,
+      fields[2].lateralSpreadUm,
+    ]);
+    expect(readRadialProfile(profile, edge * 0.25)).toBeNull();
+    expect(readRadialProfile(profile, edge * 0.75)).toBeNull();
+  });
+
   it("reads MTF as the image-height chart does, withholding values beyond a field's converged band", () => {
     const result = syntheticMtfResult();
     const sagittal = mtfFieldMapProfile(result, 30, "sagittal");
@@ -90,13 +219,12 @@ describe("field map measures read the tabs' results unchanged", () => {
 
     result.fields[2] = { ...result.fields[2], convergedThroughLpMm: 10 };
     result.fields[3] = { ...result.fields[3], status: "unavailable" };
-    expect(mtfFieldMapProfile(result, 30, "sagittal").nodes.map((node) => node.value === null)).toEqual([
-      false,
-      false,
-      true,
-      true,
-      false,
-    ]);
+    for (const axis of ["sagittal", "tangential"] as const) {
+      const profile = mtfFieldMapProfile(result, 30, axis);
+      expect(profile.nodes.map((node) => node.value === null)).toEqual([false, false, true, true, false]);
+      expect(readRadialProfile(profile, 7.5)).toBeNull();
+      expect(readRadialProfile(profile, 17.5)).toBeNull();
+    }
     // A frequency the result does not carry has no values to place.
     expect(mtfFieldMapProfile(result, 20, "sagittal").nodes.every((node) => node.value === null)).toBe(true);
   });

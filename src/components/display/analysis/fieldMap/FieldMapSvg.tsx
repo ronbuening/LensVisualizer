@@ -29,6 +29,7 @@ import type {
 import {
   fieldMapBandAt,
   fieldMapBands,
+  fieldMapContourFormatter,
   fieldMapContours,
   fieldMapDomain,
   formatFieldMapValue,
@@ -175,12 +176,12 @@ export default function FieldMapSvg({
     return stops.sort((a, b) => a.radiusMm - b.radiusMm);
   })();
 
+  const levels = lines?.profile ? fieldMapContours(lines.metric, lines.profile, detail) : null;
   const contours =
-    lines?.profile && lines.profile.nodes.length
-      ? fieldMapContours(lines.metric, lines.profile, detail).levels.flatMap(({ level, index }) =>
-          contourRadii(lines.profile!, level).map((radiusMm) => ({ level, index, radiusMm })),
-        )
-      : [];
+    levels?.levels.flatMap(({ level, index }) =>
+      contourRadii(lines!.profile!, level).map((radiusMm) => ({ level, index, radiusMm })),
+    ) ?? [];
+  const contourLabel = lines && levels ? fieldMapContourFormatter(lines.metric, levels) : null;
   const indexContours = contours.filter((contour) => contour.index);
   // Rings that only cross the frame's corners are labelled toward a corner, after the fixed directions.
   const cornerAngles = frame.rect
@@ -190,7 +191,7 @@ export default function FieldMapSvg({
     : [];
   const labelAngles = [...LABEL_ANGLES_DEG.map((degrees) => (degrees * Math.PI) / 180), ...cornerAngles];
   const labels = indexContours.flatMap(({ level, radiusMm }, i) => {
-    const text = formatFieldMapValue(lines!.metric, level);
+    const text = contourLabel!(level);
     const width = text.length * 5.2 + 6;
     const fixed = LABEL_ANGLES_DEG.length;
     for (let k = 0; k < labelAngles.length; k++) {

@@ -48,6 +48,7 @@ import { STATION_COORDINATE_TOLERANCE } from "../../../optics/publishedStations.
 import { formatFNumber } from "../../../optics/optics.js";
 import { SvgChartFrame } from "./charts/SvgChartFrame.js";
 import { useChartCrosshair } from "./charts/useChartCrosshair.js";
+import { formatAnnulusCoverage } from "./vignettingCoverage.js";
 import {
   createPlotArea,
   gapPath,
@@ -78,6 +79,8 @@ interface MtfChartProps {
   advanced?: boolean;
   diffractionLimit?: boolean;
   frequencyField?: MtfFrequencyField;
+  labelActualField?: boolean;
+  obstructedStop?: boolean;
   pixelPitchUm?: MtfPixelPitch | null;
   /** Export adapters snapshot the rendered SVG and legend without rebuilding chart series. */
   exportRef?: Ref<HTMLElement>;
@@ -115,6 +118,8 @@ export default function MtfChart({
   advanced = false,
   diffractionLimit = false,
   frequencyField = "overview",
+  labelActualField = false,
+  obstructedStop = false,
   pixelPitchUm = null,
   exportRef,
   domain = null,
@@ -151,7 +156,7 @@ export default function MtfChart({
   const selectedField = resolveMtfFrequencyField(result, frequencyField);
   const buildSeries = (source: MtfResult, limit = false) =>
     view === "frequency"
-      ? frequencySeries(sortedFields(source), source, t, diagnostic, selectedField, limit)
+      ? frequencySeries(sortedFields(source), source, t, diagnostic, selectedField, limit, labelActualField)
       : fieldSeries(sortedFields(source), source, frequencies, t, diagnostic, limit);
   const series = isSweep
     ? sweepSeries(sweepSamples, sweepFields, frequencies, t, diagnostic, false)
@@ -175,6 +180,16 @@ export default function MtfChart({
       : fields.map((f) => fieldHeight(f));
   const edge = view === "field" ? result.geometry?.modeledEdgeHeightMm : undefined;
   const hatched = edge !== undefined && edge < ownMaxX - 1e-6;
+  let annularEdgeNote: string | null = null;
+  if (hatched && result.geometry?.annularPlateScaleMm !== undefined) {
+    const last = fields.findLast((_, i) =>
+      series.some((curve) => curve.sagittalPoints[i] || curve.tangentialPoints[i]),
+    );
+    annularEdgeNote = formatAnnulusCoverage({
+      lastMeasuredSampleDeg: last?.fieldAngleDeg ?? null,
+      completePairLimitDeg: result.geometry.modeledEdgeAngleDeg,
+    });
+  }
   const marked = view !== "field" || fields.length <= MAX_MARKED_FIELDS;
   const pending =
     fields.some((field) => field.status === "pending") ||
@@ -267,7 +282,12 @@ export default function MtfChart({
                 height={area.plotH}
                 fill={`url(#${patternId})`}
               >
-                <title>{`Outside the model: beyond ${edge.toFixed(1)} mm its clear apertures pass no light, or no chief ray to place it by.`}</title>
+                <title>
+                  {annularEdgeNote ??
+                    (obstructedStop
+                      ? `Outside the model: beyond ${edge.toFixed(1)} mm the annulus reference pair is incomplete.`
+                      : `Outside the model: beyond ${edge.toFixed(1)} mm its clear apertures pass no light, or no chief ray to place it by.`)}
+                </title>
               </rect>
               {xScale(ownMaxX) - xScale(edge) >= 44 ? (
                 <text
@@ -366,7 +386,10 @@ export default function MtfChart({
                   </g>
                 ) : null}
                 {view !== "field" && s.marker ? (
-                  <g data-testid={isSweep ? `mtf-${view}-markers` : "mtf-frequency-markers"} data-field={s.key}>
+                  <g
+                    data-testid={isSweep ? `mtf-${view}-markers` : "mtf-frequency-markers"}
+                    data-field={view === "frequency" && labelActualField ? s.label.split(" · ")[0] : s.key}
+                  >
                     {[s.sagittalPoints, s.tangentialPoints, s.sagittalDim ?? [], s.tangentialDim ?? []].map(
                       (points, axis) => (
                         <g key={axis} opacity={axis >= 2 ? DIM_OPACITY : 1}>

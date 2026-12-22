@@ -80,8 +80,9 @@ export default function OverlayComparison({ spec, readings, ...props }: OverlayC
   /** A lens's notices, guard or progress; null when it has nothing to say, so the row can drop out. */
   const state = ([column, reading]: (typeof columns)[number]) => {
     const reason = column.session.guard?.text ?? (reading && "unavailable" in reading ? reading.unavailable : null);
+    const notice = reading && "series" in reading && !column.session.guard ? reading.notice : null;
     const pending = !reason && reading === undefined;
-    if (!column.session.notices.length && !reason && !pending) return null;
+    if (!column.session.notices.length && !notice && !reason && !pending) return null;
     return (
       <>
         {column.session.notices.map((notice) => (
@@ -89,6 +90,7 @@ export default function OverlayComparison({ spec, readings, ...props }: OverlayC
             {notice}
           </AnalysisNotice>
         ))}
+        {notice ? <AnalysisNotice t={t}>{notice}</AnalysisNotice> : null}
         {reason ? <AnalysisNotice t={t}>{reason}</AnalysisNotice> : null}
         {pending ? <AnalysisPending t={t} /> : null}
       </>
@@ -120,11 +122,20 @@ export default function OverlayComparison({ spec, readings, ...props }: OverlayC
           full: drawn.length ? (
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 24px" }}>
               {spec.charts.map(({ id, ...axes }) => {
-                const lenses: ComparisonLineLens[] = drawn.flatMap(({ column, reading }) =>
-                  reading.series[id]?.length
-                    ? [{ side: column.side, name: column.feed.L.source.name, series: reading.series[id] }]
-                    : [],
-                );
+                const lenses: ComparisonLineLens[] = drawn.flatMap(({ column, reading }) => {
+                  const series = reading.series[id];
+                  if (!series?.length) return [];
+                  // Single-series charts show only the lens name in the legend.
+                  const name = column.feed.L.source.name;
+                  const range = reading.metrics.longitudinal?.annularRange;
+                  return [
+                    {
+                      side: column.side,
+                      name: id === "zonal" ? `${name} · Longitudinal SA${range ? " · " + range : ""}` : name,
+                      series,
+                    },
+                  ];
+                });
                 return lenses.length ? (
                   <div key={id} style={{ flex: "1 1 420px", minWidth: 0 }}>
                     <ComparisonLineChart {...axes} lenses={lenses} t={t} />

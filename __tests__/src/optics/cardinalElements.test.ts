@@ -195,6 +195,42 @@ describe("request cardinals", () => {
     expect(Math.abs(result!.distances.efl.valueMm)).toBeCloseTo(L.EFL, 8);
   });
 
+  it.each([
+    { focusT: 0, efl: 200, bfd: 80 },
+    { focusT: 1, efl: 196.02782128440887, bfd: 76.8222570275271 },
+  ])("follows the two physical reflections of the moving Cassegrain at focus $focusT", ({ focusT, efl, bfd }) => {
+    const L = buildLens(CATALOG_CONSTRUCTION_FIXTURES["reference-cassegrain-moving-focus"]);
+    const result = cardinalsFor(L, focusT);
+
+    /* The primary's f1 = 100 mm reduces a unit parallel ray's height at the
+     * secondary to A = 1 - d/100. The convex secondary (|R| = 160 mm) gives
+     * outgoing slope C = -1/100 + A/80, so EFL = -1/C and BFD = -A/C.
+     * The mirror separation d goes from 60 to 60.810533666 mm. */
+    expect(result).not.toBeNull();
+    expect.soft(Math.abs(result!.distances.efl.valueMm - efl)).toBeLessThanOrEqual(1e-6);
+    expect(Math.abs(result!.distances.bfd.valueMm - bfd)).toBeLessThanOrEqual(1e-6);
+  });
+
+  it.each([
+    { key: "reference-cassegrain-back-focus", efl: 100, bfd: 35 },
+    { key: "reference-concentric-mirror-curved-focus", efl: -100, bfd: -100 },
+    { key: "reference-gregorian-secondary", efl: -100, bfd: 120 },
+    { key: "reference-spherical-primary-mirror", efl: -100, bfd: -100 },
+  ])("preserves signed first-order distances for $key", ({ key, efl, bfd }) => {
+    const result = cardinalsFor(buildLens(CATALOG_CONSTRUCTION_FIXTURES[key]));
+
+    expect(result).not.toBeNull();
+    expect(Math.abs(result!.distances.efl.valueMm - efl)).toBeLessThanOrEqual(1e-9);
+    expect(Math.abs(result!.distances.bfd.valueMm - bfd)).toBeLessThanOrEqual(1e-9);
+  });
+
+  it.each(["reference-annular-obscured-mirror", "reference-maksutov-cassegrain-meniscus"])(
+    "keeps folded cardinals unavailable for %s",
+    (key) => {
+      expect(cardinalsFor(buildLens(CATALOG_CONSTRUCTION_FIXTURES[key]))).toBeNull();
+    },
+  );
+
   it("keeps auto-ordered folded cardinals consistent with the lens EFL across the catalog", () => {
     /* Auto-mode lenses without a surfaceOrder (production catadioptrics included) all run the sampled hit-order
      * inference. It must never throw, and any EFL it yields must match L.EFL — for folded lenses the authored

@@ -4,9 +4,11 @@
  * Builds on raw field geometry and chief solves, with bracketed image-height inversion.
  */
 
+import { isAxialImagePlane } from "../prescription/interactions.js";
 import type { RayTraceResult } from "../../types/optics.js";
 import { resolveImageFormatMetadata } from "../../utils/catalog/lensTaxonomy.js";
 import { landImageSurfaceMeridional, meridionalImageHeight } from "../geometry/imageSurface.js";
+import { wideOpenStop } from "../state/apertureStop.js";
 import { stateWithZ } from "../state/preparedGeometry.js";
 import { prepareRayTraceForState } from "../trace/rayAdapters.js";
 import type { PreparedRayTrace } from "../trace/rayAdapters.js";
@@ -14,15 +16,22 @@ import type { PreparedGeometry } from "../types.js";
 import type { FieldGeometryState } from "./launch.js";
 import {
   isFisheyeProjection,
+  launchSurfaceForFieldDeg,
   MAX_FIELD_LAUNCH_DEG,
   projectionLaunchSlopeForField,
   rectilinearProjectionMaxTraceField,
 } from "./projection.js";
 import { computeChiefRaySolve, solveChiefRay, solveChiefRayFromSeed, solvesChiefRay } from "./chiefRaySolve.js";
 import type { ChiefRaySolveResult } from "./chiefRaySolve.js";
-import { annularStopZoneForState, computeFieldGeometry, prepareStateSurfacesReal } from "./geometry.js";
-import type { RealSurfaceTraceResult } from "./geometry.js";
-import { traceAnnularReferenceRays } from "./annularReference.js";
+import {
+  annularStopZoneForState,
+  computeFieldGeometry,
+  foldedDesignPathForState,
+  prepareFoldedDesignPath,
+  prepareStateSurfacesReal,
+} from "./geometry.js";
+import { foldedImageLanding } from "../trace/foldedImageLanding.js";
+import { annularFieldReference } from "./annularFieldReference.js";
 
 /** Step bounds, in degrees, for walking the real chief ray out toward the format corner. */
 const ANALYSIS_FIELD_MIN_STEP_DEG = 0.25;
@@ -44,12 +53,20 @@ const CORNER_BRACKET_STEP_DOWN = 0.98;
 /** Includes the legacy first midpoint; replay bisection for failures and discontinuities. */
 const IMAGE_HEIGHT_SECANT_ITERATIONS = 8;
 
+/** Continuity probes are spaced below 0.004° without moving the height inversion's bracket nodes. */
+const COMPLETE_BRANCH_MAX_PROBE_STEP_DEG = 1 / 256;
+
+const COMPLETE_BRANCH_BY_STATE = new WeakMap<
+  PreparedGeometry,
+  { key: string; branch: ReturnType<typeof scanCompleteImageHeightBranch> }
+>();
+
 interface RealChiefRayProbe {
   clears: boolean;
   height: number;
 }
 
-/** Each target is validated independently; earlier failed samples do not exclude later fields. */
+/** A validated image-height target or the reason its inversion was unavailable. */
 export type ImageHeightInversionResult =
   | { status: "reached"; fieldAngleDeg: number }
   | { status: "unreachable"; reason: "trace-failure" | "height-miss" | "field-limit"; fieldAngleDeg?: number };
@@ -361,6 +378,13 @@ function chiefRayImageHeightAccurateWithTransfer(
       imagePlaneTransfer,
     });
     if (annular !== null) return annular.heightMm;
+    // Only an object-plane annulus solve can reject a missing design. Bounding-sphere
+    // launches retain their projection-specific chief solve.
+    if (
+      state.lens.flags.isFoldedOptics &&
+      launchSurfaceForFieldDeg(fieldAngleDeg, state.lens.projection.config) === "object-plane"
+    )
+      return NaN;
   }
   const launch = projectionLaunchSlopeForField({ projection: state.lens.projection.config }, fieldAngleDeg);
   const solve = solveChiefRay(state, { fieldAngleDeg, geometry });
@@ -414,7 +438,7 @@ export interface AnnularReferenceImageHeight {
  * @param geometry - optional raw field geometry
  * @param imagePlaneTransfer - distance from the last vertex to the image in mm; defaults to this state's
  * @returns the height and whether one ray carried it; null when the stop's centre is clear or the field has no
- *   object-plane launch
+ *   object-plane launch or trusted design
  */
 export function annularReferenceImageHeight(
   state: PreparedGeometry,
@@ -424,12 +448,13 @@ export function annularReferenceImageHeight(
     imagePlaneTransfer = lastThicknessAtState(state),
   }: { fieldAngleDeg: number; geometry?: FieldGeometryState; imagePlaneTransfer?: number },
 ): AnnularReferenceImageHeight | null {
-  const rays = traceAnnularReferenceRays(state, { fieldAngleDeg, geometry });
-  if (!rays) return null;
-  const heights = rays
-    .map(({ trace }) => (trace ? realTraceImageHeight(state, trace, imagePlaneTransfer) : NaN))
-    .filter((height) => Number.isFinite(height));
-  if (heights.length === 0) return { heightMm: NaN, partial: false };
+  const reference = annularFieldReference(state, { fieldAngleDeg, geometry });
+  if (!reference) return null;
+  if (state.lens.flags.isFoldedOptics || imagePlaneTransfer === lastThicknessAtState(state))
+    return { heightMm: reference.heightMm, partial: reference.partial };
+  const heights = reference.rays
+    .map((trace) => (trace ? imageHeightAfterTransfer(state, trace.y, trace.uy, imagePlaneTransfer) : NaN))
+    .filter(Number.isFinite);
   return { heightMm: heights.reduce((sum, height) => sum + height, 0) / heights.length, partial: heights.length === 1 };
 }
 
@@ -481,7 +506,7 @@ export function solveFieldAnglesForImageHeightsAccurate(
 /**
  * Invert within the original table brackets, then check the returned ray against the height tolerance.
  * @param state - prepared geometry for the current controls
- * @param options - target heights in mm, trace vertices and optional raw field geometry
+ * @param options - target heights in mm, trace vertices, optional field geometry and active stop radius in mm
  * @returns one reached angle or explicit unreachable result per target
  */
 export function invertChiefRayImageHeights(
@@ -490,7 +515,13 @@ export function invertChiefRayImageHeights(
     targetImageHeights,
     zPos,
     geometry,
-  }: { targetImageHeights: readonly number[]; zPos: readonly number[]; geometry?: FieldGeometryState },
+    stopSemiDiameterMm,
+  }: {
+    targetImageHeights: readonly number[];
+    zPos: readonly number[];
+    geometry?: FieldGeometryState;
+    stopSemiDiameterMm?: number;
+  },
 ): ImageHeightInversionResult[] {
   const geom = geometry ?? computeFieldGeometry(state);
   if (!Number.isFinite(geom.halfFieldDeg) || geom.halfFieldDeg <= 0) {
@@ -500,14 +531,16 @@ export function invertChiefRayImageHeights(
         : { status: "unreachable", reason: "field-limit" },
     );
   }
+  if (state.lens.flags.isFoldedOptics || (state.surfaces[state.lens.stop.surfaceIndex]?.innerSd ?? 0) > 0) {
+    const branch = prepareCompleteImageHeightBranch(stateWithZ(state, zPos), geom, stopSemiDiameterMm);
+    return targetImageHeights.map(branch.invert);
+  }
   const lookup = buildAccurateFieldHeightLookup(state, { zPos, geometry: geom });
   return targetImageHeights.map((target) => {
     if (solveTrivialImageHeightTarget(target) === 0) return { status: "reached", fieldAngleDeg: 0 };
     const angle = solveFieldAngleForImageHeightLookup(target, lookup);
     if (angle === null)
       return { status: "unreachable", reason: lookup.hasTraceFailure() ? "trace-failure" : "field-limit" };
-    // Folded distortion stays guarded in the UI; retain its existing inversion fallback.
-    if (state.lens.flags.isFoldedOptics) return { status: "reached", fieldAngleDeg: angle };
     // Successful refinements already traced this exact angle. Only the exhausted 40-step
     // fallback needs another ray.
     const ray = lookup.lastRay();
@@ -517,6 +550,208 @@ export function invertChiefRayImageHeights(
       return { status: "unreachable", reason: "height-miss", fieldAngleDeg: angle };
     return { status: "reached", fieldAngleDeg: angle };
   });
+}
+
+/**
+ * Prepare the continuous, monotonic image-height branch that starts on axis.
+ *
+ * A whole annulus pair or a transmitted folded chief is required. Scan outwards
+ * and refine the first broken bracket, so a later valid ray cannot reopen it.
+ * The M1 height lookup keeps its original partial-reference semantics.
+ *
+ * @param state - prepared geometry with the tracing vertices
+ * @param geometry - raw field geometry, bounded to the requested half-field
+ * @param stopSemiDiameterMm - active stop radius in mm, if specified
+ * @returns signed heights and validated inversions on the first complete branch
+ */
+export function prepareCompleteImageHeightBranch(
+  state: PreparedGeometry,
+  geometry: FieldGeometryState,
+  stopSemiDiameterMm?: number,
+) {
+  const stopRadius = stopSemiDiameterMm ?? wideOpenStop(state.lens, state.zoomT);
+  const { halfFieldDeg, yRatio, b, epRatio } = geometry;
+  const key = `${stopRadius}|${halfFieldDeg}|${yRatio}|${b}|${epRatio}`;
+  const cached = COMPLETE_BRANCH_BY_STATE.get(state);
+  if (cached?.key === key) return cached.branch;
+  const branch = scanCompleteImageHeightBranch(state, { halfFieldDeg, yRatio, b, epRatio }, stopRadius);
+  // Keep the last aperture and field per state, including when the iris is dragged through many values.
+  COMPLETE_BRANCH_BY_STATE.set(state, { key, branch });
+  return branch;
+}
+
+function scanCompleteImageHeightBranch(
+  state: PreparedGeometry,
+  geometry: FieldGeometryState,
+  stopSemiDiameterMm: number,
+) {
+  const axialImagePlane = state.traceGeometry.traversal.kind === "sequential" || isAxialImagePlane(state.imagePlane);
+  const annular = annularStopZoneForState(state) !== null;
+  const design = axialImagePlane && annular ? foldedDesignPathForState(state) : null;
+  const chiefPath =
+    axialImagePlane && !annular ? prepareFoldedDesignPath(state, { stopSemiDiameter: stopSemiDiameterMm }) : null;
+  const traceHeight = (fieldAngleDeg: number): number => {
+    if (!axialImagePlane) return NaN;
+    if (annular) {
+      const pair = annularFieldReference(state, { fieldAngleDeg, geometry, stopSemiDiameterMm }, design ?? undefined);
+      return pair?.whole ? pair.heightMm : NaN;
+    }
+    if (!chiefPath) return NaN;
+    const chief = solveChiefRay(state, { fieldAngleDeg, geometry });
+    if (chief.status !== "converged" || chief.vectorLaunch) return NaN;
+    const trace = chiefPath.traceSlope(chief.yLaunch, chief.uField);
+    if (chiefPath.classify(trace) !== "transmitted") return NaN;
+    const imagePoint = foldedImageLanding(state.traceGeometry, trace);
+    if (!imagePoint) return NaN;
+    // Use the signed meridional radius so a returning beam keeps the sensor orientation.
+    return imagePoint.y;
+  };
+
+  const heights = new Map<number, number>();
+  const sampleHeight = (angle: number): number => {
+    const height = heights.get(angle) ?? traceHeight(angle);
+    heights.set(angle, height);
+    return height;
+  };
+  const segmentAngles = [0];
+  const segmentHeights = [0];
+  let edgeAngleDeg = 0;
+  let edgeHeightMm = sampleHeight(0);
+  let limited = !Number.isFinite(edgeHeightMm);
+  let sign = 0;
+
+  const setEdge = (angle: number, height: number) => {
+    while (segmentAngles.at(-1)! > angle) {
+      segmentAngles.pop();
+      segmentHeights.pop();
+    }
+    if (segmentAngles.at(-1)! < angle) {
+      segmentAngles.push(angle);
+      segmentHeights.push(-sign * height);
+    }
+    edgeAngleDeg = angle;
+    edgeHeightMm = height;
+  };
+
+  const refineBreak = (lo: number, hi: number, firstMissingAngle = hi) => {
+    let height = sampleHeight(lo);
+    for (let step = 0; step < 24 && hi - lo > 1e-9; step++) {
+      const mid = (lo + hi) / 2;
+      // Bisect on the original bracket, stopping at the first observed interruption even if light returns after it.
+      const midHeight = mid < firstMissingAngle ? sampleHeight(mid) : NaN;
+      if (sign === 0 && Number.isFinite(midHeight)) sign = Math.sign(midHeight);
+      if (sign * (midHeight - height) > 0) {
+        lo = mid;
+        height = midHeight;
+      } else {
+        hi = mid;
+      }
+    }
+    limited = true;
+    setEdge(lo, height);
+  };
+
+  const refineTurn = (lo: number, hi: number) => {
+    // The neighboring samples bracket a radial maximum. Keep the earlier side on ties.
+    let angle = lo;
+    let height = sampleHeight(lo);
+    while (hi - lo > 1e-9) {
+      const left = lo + (hi - lo) / 3;
+      const right = hi - (hi - lo) / 3;
+      const leftHeight = sampleHeight(left);
+      const rightHeight = sampleHeight(right);
+      if (!Number.isFinite(leftHeight) || !Number.isFinite(rightHeight)) {
+        refineBreak(lo, Number.isFinite(leftHeight) ? right : left);
+        return;
+      }
+      if (sign * (leftHeight - rightHeight) >= 0) {
+        hi = right;
+        angle = left;
+        height = leftHeight;
+      } else {
+        lo = left;
+        angle = right;
+        height = rightHeight;
+      }
+    }
+    limited = true;
+    setEdge(angle, height);
+  };
+
+  if (!limited) {
+    const segments = Math.max(64, Math.ceil(geometry.halfFieldDeg));
+    let previousMid = 0;
+    for (let i = 1; i <= segments; i++) {
+      const angle = (i / segments) * geometry.halfFieldDeg;
+      // Check the midpoint without changing the inversion brackets on a continuous branch.
+      const mid = (edgeAngleDeg + angle) / 2;
+      const midHeight = sampleHeight(mid);
+      const height = sampleHeight(angle);
+      const steps = Math.ceil((angle - edgeAngleDeg) / COMPLETE_BRANCH_MAX_PROBE_STEP_DEG);
+      let firstMissingAngle = Number.isFinite(midHeight) ? angle : mid;
+      for (let step = 1; step < steps; step++) {
+        const probe = edgeAngleDeg + (step / steps) * (angle - edgeAngleDeg);
+        if (probe >= firstMissingAngle) break;
+        if (!Number.isFinite(heights.get(probe) ?? traceHeight(probe))) {
+          firstMissingAngle = probe;
+          break;
+        }
+      }
+      if (firstMissingAngle < angle || !Number.isFinite(height)) {
+        const hi = Number.isFinite(height) && !Number.isFinite(midHeight) ? mid : angle;
+        refineBreak(edgeAngleDeg, hi, firstMissingAngle);
+        break;
+      }
+      if (sign === 0) sign = Math.sign(midHeight);
+      if (!(sign * (midHeight - edgeHeightMm) > 0)) {
+        refineTurn(previousMid, mid);
+        break;
+      }
+      if (!(sign * (height - midHeight) > 0)) {
+        refineTurn(edgeAngleDeg, angle);
+        break;
+      }
+      setEdge(angle, height);
+      previousMid = mid;
+    }
+  }
+
+  const heightAt = (angle: number): number =>
+    angle <= edgeAngleDeg ? (heights.get(angle) ?? traceHeight(angle)) : NaN;
+
+  const unreachable = { status: "unreachable", reason: "field-limit" } as const;
+  const invert = (target: number): ImageHeightInversionResult => {
+    const radius = Math.abs(target);
+    const edgeRadius = Math.abs(edgeHeightMm);
+    if (radius === 0 && Number.isFinite(heightAt(0))) return { status: "reached", fieldAngleDeg: 0 };
+    if (!(radius > 0) || edgeAngleDeg === 0) return unreachable;
+    if (radius >= edgeRadius) {
+      return radius === edgeRadius || (!limited && radius - edgeRadius < ANALYSIS_FIELD_CORNER_TOLERANCE_MM)
+        ? { status: "reached", fieldAngleDeg: edgeAngleDeg }
+        : unreachable;
+    }
+
+    let lastRay = { fieldAngleDeg: NaN, imageHeight: NaN, failed: false };
+    let failed = false;
+    const angle = solveFieldAngleForImageHeightLookup(target, {
+      segmentAngles,
+      segmentHeights,
+      imageHeightAt(fieldAngleDeg) {
+        const imageHeight = -sign * heightAt(fieldAngleDeg);
+        failed ||= !Number.isFinite(imageHeight);
+        lastRay = { fieldAngleDeg, imageHeight, failed };
+        return imageHeight;
+      },
+      lastRay: () => lastRay,
+      hasTraceFailure: () => failed,
+      restoreTraceFailure: () => {},
+    });
+    if (failed || angle === null) return unreachable;
+    const height = lastRay.fieldAngleDeg === angle ? -lastRay.imageHeight : sign * heightAt(angle);
+    if (!(Math.abs(height - radius) < 1e-4)) return unreachable;
+    return { status: "reached", fieldAngleDeg: angle };
+  };
+  return { annular, edgeAngleDeg, limited, heightAt, invert };
 }
 
 function buildAccurateFieldHeightLookup(
@@ -760,15 +995,6 @@ function imageHeightAfterTransfer(state: PreparedGeometry, y: number, u: number,
   if (shape === null) return y + u * transfer;
   const landing = landImageSurfaceMeridional(shape, y, u, 0, transfer);
   return landing ? meridionalImageHeight(shape, landing.y) : NaN;
-}
-
-/** Image height of an exact slope-ray trace: the folded image-plane coordinate, or the transfer from the last vertex. */
-function realTraceImageHeight(state: PreparedGeometry, trace: RealSurfaceTraceResult, transfer: number): number {
-  if (!state.lens.flags.isFoldedOptics || !trace.reachedImagePlane)
-    return imageHeightAfterTransfer(state, trace.y, trace.u, transfer);
-  const plane = state.lens.constants.imagePlane;
-  const [, y, z] = trace.terminalPoint;
-  return (z - plane.z) * -plane.normal.y + (y - plane.y) * plane.normal.z;
 }
 
 function foldedRayImagePlaneCoordinate(state: PreparedGeometry, { trace }: { trace: RayTraceResult }): number {

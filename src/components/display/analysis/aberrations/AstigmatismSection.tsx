@@ -1,12 +1,14 @@
 import { AberrationValueDisplay } from "../analysisUi.js";
-import AstigmatismPlot from "../AstigmatismPlot.js";
-import type { FieldCurvatureResult } from "../../../../optics/analysis.js";
+import AstigmatismPlot, { astigmatismPlotFields } from "../AstigmatismPlot.js";
+import { annulusZoneCurveNote } from "../FieldCurvaturePlot.js";
+import type { FieldCurvatureBundleResult, FieldCurvatureResult } from "../../../../optics/analysis.js";
 import type { Theme } from "../../../../types/theme.js";
 import { formatSignedUm } from "./format.js";
 import SectionHeader from "./SectionHeader.js";
 
 interface AstigmatismSectionProps {
-  result: FieldCurvatureResult | null;
+  result: FieldCurvatureBundleResult["fieldCurvature"];
+  annulusZoneUnavailable?: boolean;
   expanded: boolean;
   onToggle: () => void;
   theme: Theme;
@@ -24,7 +26,15 @@ function fieldWithinImageCircle(field: FieldCurvatureResult["fields"][number], i
   return Math.abs(field.chiefImageHeight) <= imageCircleRadiusMm + 1e-9;
 }
 
-export default function AstigmatismSection({ result, expanded, onToggle, theme }: AstigmatismSectionProps) {
+export default function AstigmatismSection({
+  result,
+  annulusZoneUnavailable,
+  expanded,
+  onToggle,
+  theme,
+}: AstigmatismSectionProps) {
+  const annular = result?.reference === "annulus-zone";
+  const annularOuter = annular ? astigmatismPlotFields(result, "annulus-zone").plotFields.at(-1) : undefined;
   const usableFields = result?.fields.filter((field) => field.usable) ?? [];
   const imageCircleRadiusMm = Math.max(...usableFields.map((field) => Math.abs(field.chiefImageHeight)), 0);
   const inCircleFields = usableFields.filter((field) => fieldWithinImageCircle(field, imageCircleRadiusMm));
@@ -57,9 +67,15 @@ export default function AstigmatismSection({ result, expanded, onToggle, theme }
       }}
     >
       <SectionHeader
-        title="Astigmatism"
+        title={annular ? "Astigmatism · Annulus-zone focus" : "Astigmatism"}
         helpLabel="Astigmatism help"
-        helpText="Tangential-sagittal focus separation on its own scale. The upper chart uses parabasal rays; the lower chart uses dense real-ray bundle solves."
+        helpText={
+          annular
+            ? "Absolute tangential–sagittal separation from the same annulus-zone foci shown in Field Curves."
+            : annulusZoneUnavailable
+              ? "Annulus-zone astigmatism is unavailable for this lens state."
+              : "Tangential-sagittal focus separation on its own scale. The upper chart uses parabasal rays; the lower chart uses dense real-ray bundle solves."
+        }
         expanded={expanded}
         onToggle={onToggle}
         theme={theme}
@@ -67,21 +83,37 @@ export default function AstigmatismSection({ result, expanded, onToggle, theme }
 
       {expanded ? (
         <>
-          <span style={{ fontSize: 9, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-            These charts plot the tangential-sagittal best-focus difference on its own scale, keeping astigmatic split
-            readable even when field curves shift far from the image plane.
-          </span>
+          {!annulusZoneUnavailable && (
+            <span style={{ fontSize: 9, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
+              {annular
+                ? "The chart shows the annulus-zone astigmatic split. The central obstruction blocks parabasal rays."
+                : "These charts plot the tangential-sagittal best-focus difference on its own scale, keeping astigmatic split readable even when field curves shift far from the image plane."}
+            </span>
+          )}
 
           {result && hasAstigmatismPlots ? (
             <>
-              <AstigmatismPlot result={result} t={theme} mode="parabasal" />
-              <span style={{ fontSize: 8.5, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-                Parabasal tangential-sagittal split. Larger values indicate stronger astigmatic separation.
-              </span>
-              <AstigmatismPlot result={result} t={theme} mode="realRay" />
-              <span style={{ fontSize: 8.5, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-                Real-ray tangential-sagittal split from traced bundle solves.
-              </span>
+              {annular ? (
+                <>
+                  <AstigmatismPlot result={result} t={theme} mode="annulus-zone" />
+                  {annularOuter && (
+                    <span style={{ fontSize: 8.5, color: theme.muted, lineHeight: 1.4 }}>
+                      {annulusZoneCurveNote(annularOuter.fieldFraction, result.annulusZoneEndReason)}
+                    </span>
+                  )}
+                </>
+              ) : (
+                <>
+                  <AstigmatismPlot result={result} t={theme} mode="parabasal" />
+                  <span style={{ fontSize: 8.5, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
+                    Parabasal tangential-sagittal split. Larger values indicate stronger astigmatic separation.
+                  </span>
+                  <AstigmatismPlot result={result} t={theme} mode="realRay" />
+                  <span style={{ fontSize: 8.5, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
+                    Real-ray tangential-sagittal split from traced bundle solves.
+                  </span>
+                </>
+              )}
               <div
                 style={{
                   display: "flex",
@@ -95,14 +127,20 @@ export default function AstigmatismSection({ result, expanded, onToggle, theme }
                   value={`${inCircleFields.length}/${result.fields.length}`}
                   t={theme}
                 />
-                <div title="Maximum parabasal tangential-sagittal split across sampled field positions.">
+                <div
+                  title={
+                    annular
+                      ? "Maximum annulus-zone split across the plotted field."
+                      : "Maximum parabasal tangential-sagittal split across sampled field positions."
+                  }
+                >
                   <AberrationValueDisplay
-                    label="PARA MAX SPLIT"
-                    value={formatSignedUm(parabasalMaxSplitUm)}
+                    label={annular ? "ZONE MAX SPLIT" : "PARA MAX SPLIT"}
+                    value={formatSignedUm(annular ? result.maxAstigmaticDifferenceUm : parabasalMaxSplitUm)}
                     t={theme}
                   />
                 </div>
-                {showRealRayMetric ? (
+                {!annular && showRealRayMetric ? (
                   <div title="Maximum real-ray tangential-sagittal split across sampled field positions.">
                     <AberrationValueDisplay
                       label="REAL MAX SPLIT"
@@ -111,8 +149,20 @@ export default function AstigmatismSection({ result, expanded, onToggle, theme }
                     />
                   </div>
                 ) : null}
-                <div title="Outermost tangential-sagittal split. When the real-ray solve differs materially, both values are shown.">
-                  <AberrationValueDisplay label="OUTER SPLIT" value={edgeSplitLabel} t={theme} />
+                <div
+                  title={
+                    annular
+                      ? "Annulus-zone split at the last plotted field."
+                      : "Outermost tangential-sagittal split. When the real-ray solve differs materially, both values are shown."
+                  }
+                >
+                  <AberrationValueDisplay
+                    label="OUTER SPLIT"
+                    value={
+                      annularOuter ? formatSignedUm(Math.abs(annularOuter.astigmaticDifferenceUm)) : edgeSplitLabel
+                    }
+                    t={theme}
+                  />
                 </div>
               </div>
             </>

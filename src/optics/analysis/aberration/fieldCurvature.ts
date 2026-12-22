@@ -4,7 +4,7 @@
  * Keeps parabasal focus, real-ray diagnostics and the Petzval reference distinct, with chromatic focus reductions.
  */
 
-import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
+import { analysisSectionAvailability, assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import { traceChiefRelativeSkewRay, traceChiefRelativeSkewRayChromatic } from "../../trace/chiefRelative.js";
 import type { ChromaticChannel } from "../../../types/optics.js";
 import type {
@@ -34,14 +34,15 @@ import type { TransverseFocusHit } from "./shared.js";
 import { CHROMATIC_CHANNEL_ORDER } from "../../chromatic/channels.js";
 import { runtimeView } from "../../prescription/runtimeView.js";
 import type { AnalysisRequest } from "../request.js";
+import { annularStopZoneForState } from "../../field/geometry.js";
+import { foldedPetzvalSumForState } from "../../first-order/lensConstants.js";
+import { hasTwoSidedFieldCurvatureFan, solveFoldedFieldFocus, type FoldedFieldFocus } from "./foldedFieldFocus.js";
 
 const FIELD_CURVATURE_MIN_SHARED_HALF_RANGE_MM = 0.1;
-// A real-ray fan focus needs surviving rays out to this stop fraction on both sides of the chief. Defocus is odd in
-// the pupil and coma even, so a one-sided sliver of a vignetted fan fits coma as defocus.
-const FIELD_CURVATURE_MIN_FAN_HALF_SPAN = 0.25;
 const FIELD_CURVATURE_PARABASAL_RAY_HEIGHT_MM = 0.01;
 const FIELD_CURVATURE_PARABASAL_FRACTION_MIN = 1e-4;
 const FIELD_CURVATURE_PARABASAL_FRACTION_MAX = 0.02;
+const ANNULUS_ZONE_FIELD_FRACTIONS = [0, 0.0625, 0.25, 0.5, 0.75, 1] as const;
 
 const FIELD_CURVATURE_FIELD_LABELS: Record<(typeof FIELD_CURVATURE_FIELD_FRACTIONS)[number], string> = {
   0: "Center",
@@ -91,10 +92,16 @@ interface DiagnosticFieldFocus {
   astigmaticDifferenceUm: number;
 }
 
+/** Field-curvature result with the reference and sampling cutoff identified on folded paths. */
+type CurrentFieldCurvatureResult = FieldCurvatureResult & {
+  reference?: "annulus-zone" | "folded-parabasal";
+  annulusZoneEndReason?: "incomplete-reference-pair" | "focus-unavailable";
+};
+
 /** Paired monochrome and chromatic field-curvature results for one current state. */
 export interface FieldCurvatureBundleResult {
-  fieldCurvature: FieldCurvatureResult | null;
-  chromaticFieldCurvature: FieldCurvatureResult | null;
+  fieldCurvature: CurrentFieldCurvatureResult | null;
+  chromaticFieldCurvature: CurrentFieldCurvatureResult | null;
 }
 
 function labelForFieldFraction(fieldFraction: number): string {
@@ -277,10 +284,7 @@ function computeStandardizedFieldFocus(
 function fanGap(bundle: OffAxisBundle): FieldCurvatureDiagnosticGap | null {
   if (bundle.validSampleCount < 3) return "too-few-rays";
   const fractions = bundle.samples.map((sample) => sample.pupilFraction ?? 0);
-  const twoSided =
-    Math.min(...fractions) <= -FIELD_CURVATURE_MIN_FAN_HALF_SPAN &&
-    Math.max(...fractions) >= FIELD_CURVATURE_MIN_FAN_HALF_SPAN;
-  return twoSided ? null : "one-sided-fan";
+  return hasTwoSidedFieldCurvatureFan(fractions) ? null : "one-sided-fan";
 }
 
 function computeDiagnosticFieldFocus(
@@ -465,10 +469,139 @@ function buildFieldCurvatureResult(
   };
 }
 
+interface FoldedFocusDatum {
+  z: number;
+  sign: number;
+  petzvalSum: number;
+  pupilFraction: number;
+  annular: boolean;
+}
+
+function computeFoldedFieldCurvature(
+  request: AnalysisRequest,
+  stateGeometry: FieldGeometryState,
+  imagePlaneZ: number,
+): { result: CurrentFieldCurvatureResult | null; datum?: FoldedFocusDatum } {
+  const state = request.preparedGeometry;
+  if (!analysisSectionAvailability("field-curvature", null, state.lens).available) return { result: null };
+  const petzvalSum = foldedPetzvalSumForState(state);
+  if (petzvalSum === null) return { result: null };
+  const stopRadius = request.aperture.stopSemiDiameterMm;
+  const annular = annularStopZoneForState(state) !== null;
+  const zone = annular ? annularStopZoneForState(state, stopRadius) : null;
+  if (annular && !zone) return { result: null };
+  const pupilFraction = zone
+    ? zone.referenceHeightMm / stopRadius
+    : parabasalPupilFraction(request.aperture.entrancePupilSemiDiameterMm);
+  const sampledFields =
+    request.sampling.fieldCurvatureFieldFractions ??
+    (annular ? ANNULUS_ZONE_FIELD_FRACTIONS : FIELD_CURVATURE_FIELD_FRACTIONS);
+  const curveFractions = request.sampling.fieldCurvatureCurveFieldFractions ?? FIELD_CURVATURE_CURVE_FIELD_FRACTIONS;
+  const diagnosticSampleCount = annular
+    ? undefined
+    : (request.sampling.fieldCurvatureDiagnosticSampleCount ?? MERIDIONAL_COMA_SAMPLE_COUNT);
+  const solve = (fieldFraction: number, diagnosticSampleCount?: number) => {
+    const geometry = computeOffAxisFieldGeometryScalar(state, fieldFraction, stateGeometry);
+    return geometry && solveFoldedFieldFocus(request, geometry, pupilFraction, annular, diagnosticSampleCount);
+  };
+  const axial = solve(0, sampledFields.includes(0) || curveFractions.includes(0) ? diagnosticSampleCount : undefined);
+  if (!axial || axial === "incomplete-reference-pair") return { result: null };
+  const datum = {
+    z: annular ? axial.tangentialBestFocusZ : imagePlaneZ,
+    sign: axial.travelSign,
+    petzvalSum,
+    pupilFraction,
+    annular,
+  };
+  let annularLimit = Infinity;
+  let annulusZoneEndReason: CurrentFieldCurvatureResult["annulusZoneEndReason"];
+  const computeField = (meta: FieldCurvatureFieldMeta): FieldCurvatureFieldResult => {
+    const fieldAngleDeg = stateGeometry.halfFieldDeg * meta.fieldFraction;
+    const empty = { ...emptyFieldCurvatureFieldResult(meta), fieldAngleDeg };
+    if (meta.fieldFraction >= annularLimit) return empty;
+    const focus = meta.fieldFraction === 0 ? axial : solve(meta.fieldFraction, diagnosticSampleCount);
+    if (!focus || focus === "incomplete-reference-pair" || focus.travelSign !== datum.sign) {
+      if (annular) {
+        annularLimit = meta.fieldFraction;
+        annulusZoneEndReason = focus === "incomplete-reference-pair" ? focus : "focus-unavailable";
+      }
+      return empty;
+    }
+    return foldedFieldResult(meta, fieldAngleDeg, focus, datum, state.lens.imageSurface !== null);
+  };
+  const byFraction = new Map(
+    fieldCurvatureFieldMeta([...new Set([...sampledFields, ...curveFractions])].sort((a, b) => a - b)).map((meta) => [
+      meta.fieldFraction,
+      computeField(meta),
+    ]),
+  );
+  const fields = sampledFields.map((fraction) => byFraction.get(fraction)!);
+  const curveFields = curveFractions.map((fraction) => byFraction.get(fraction)!);
+  const result = buildFieldCurvatureResult(fields, curveFields, imagePlaneZ, false);
+  const edge = byFraction.get(1);
+  return {
+    result: result && {
+      ...result,
+      edgeTangentialShiftMm: edge?.usable ? edge.tangentialShiftMm : null,
+      edgeSagittalShiftMm: edge?.usable ? edge.sagittalShiftMm : null,
+      reference: annular ? "annulus-zone" : "folded-parabasal",
+      ...(annulusZoneEndReason && { annulusZoneEndReason }),
+    },
+    datum,
+  };
+}
+
+function foldedFieldResult(
+  meta: FieldCurvatureFieldMeta,
+  fieldAngleDeg: number,
+  focus: FoldedFieldFocus,
+  datum: FoldedFocusDatum,
+  curvedImage: boolean,
+): FieldCurvatureFieldResult {
+  const { tangentialBestFocusZ, sagittalBestFocusZ, validSampleCount, sampleCount, diagnostic } = focus;
+  const shift = (z: number) => datum.sign * (z - datum.z - focus.imageSagZ);
+  const split = (t: number, s: number) => datum.sign * (s - t);
+  const astigmaticDifferenceMm = split(tangentialBestFocusZ, sagittalBestFocusZ);
+  // With signed indices, the Petzval formula yields a sag along the final leg.
+  const petzvalSag = petzvalShiftAtImageHeight(focus.lateralHeight, datum.petzvalSum) ?? 0;
+  const petzvalBestFocusZ = datum.z + datum.sign * petzvalSag;
+  return {
+    ...meta,
+    fieldAngleDeg,
+    sampleCount,
+    validSampleCount,
+    clippedSampleCount: sampleCount - validSampleCount,
+    chiefImageHeight: focus.imageHeight,
+    tangentialBestFocusZ,
+    sagittalBestFocusZ,
+    petzvalBestFocusZ,
+    tangentialShiftMm: shift(tangentialBestFocusZ),
+    sagittalShiftMm: shift(sagittalBestFocusZ),
+    petzvalShiftMm: petzvalSag - datum.sign * focus.imageSagZ,
+    astigmaticDifferenceMm,
+    astigmaticDifferenceUm: astigmaticDifferenceMm * 1000,
+    ...(curvedImage ? { imageSurfaceSagMm: datum.sign * focus.imageSagZ } : {}),
+    ...(typeof diagnostic === "string"
+      ? { diagnosticUnavailableReason: diagnostic }
+      : diagnostic && {
+          diagnosticTangentialBestFocusZ: diagnostic.tangentialBestFocusZ,
+          diagnosticSagittalBestFocusZ: diagnostic.sagittalBestFocusZ,
+          diagnosticTangentialShiftMm: shift(diagnostic.tangentialBestFocusZ),
+          diagnosticSagittalShiftMm: shift(diagnostic.sagittalBestFocusZ),
+          diagnosticAstigmaticDifferenceMm: split(diagnostic.tangentialBestFocusZ, diagnostic.sagittalBestFocusZ),
+          diagnosticAstigmaticDifferenceUm:
+            1000 * split(diagnostic.tangentialBestFocusZ, diagnostic.sagittalBestFocusZ),
+        }),
+    chromaticFieldShifts: null,
+    usable: true,
+  };
+}
+
 function computeFieldCurvatureBase(request: AnalysisRequest): {
-  result: FieldCurvatureResult | null;
+  result: CurrentFieldCurvatureResult | null;
   stateGeometry: FieldGeometryState;
   imagePlaneZ: number;
+  datum?: FoldedFocusDatum;
 } {
   assertFiniteFocusAnalysisAvailable("field-curvature", request.preparedGeometry.lens);
   const fieldGeometry = request.fieldGeometry ?? undefined;
@@ -486,6 +619,12 @@ function computeFieldCurvatureBase(request: AnalysisRequest): {
       stateGeometry: fieldGeometry ?? EMPTY_FIELD_GEOMETRY,
       imagePlaneZ: 0,
     };
+  }
+
+  if (request.preparedGeometry.traceGeometry.traversal.kind === "generalized") {
+    const imagePlaneZ = request.preparedGeometry.imgZ;
+    const stateGeometry = fieldGeometry ?? computeAnalysisFieldGeometryAtState(focusT, zoomT, L, aberrationT);
+    return { ...computeFoldedFieldCurvature(request, stateGeometry, imagePlaneZ), stateGeometry, imagePlaneZ };
   }
 
   const lastSurfZ = zPos[L.N - 1];
@@ -524,10 +663,64 @@ function addChromaticShiftsToField(
 
 function buildChromaticFieldCurvatureFromBase(
   request: AnalysisRequest,
-  base: FieldCurvatureResult | null,
+  base: CurrentFieldCurvatureResult | null,
   stateGeometry: FieldGeometryState,
-): FieldCurvatureResult | null {
+  datum?: FoldedFocusDatum,
+): CurrentFieldCurvatureResult | null {
   if (base === null) return null;
+
+  if (datum) {
+    const channelsByField = new Map<number, ChromaticFieldShift[]>();
+    const fields = [...new Set([...base.fields, ...base.curveFields])];
+    if (datum.annular) fields.sort((a, b) => a.fieldFraction - b.fieldFraction);
+    for (const { fieldFraction, usable } of fields) {
+      if (!usable) {
+        if (datum.annular) break;
+        continue;
+      }
+      const geometry = computeOffAxisFieldGeometryScalar(request.preparedGeometry, fieldFraction, stateGeometry);
+      const shifts =
+        geometry &&
+        CHROMATIC_FIELD_CHANNELS.flatMap((channel) => {
+          const focus = solveFoldedFieldFocus(
+            request,
+            geometry,
+            datum.pupilFraction,
+            datum.annular,
+            undefined,
+            channel,
+          );
+          if (!focus || focus === "incomplete-reference-pair" || focus.travelSign !== datum.sign) return [];
+          const shift = (z: number) => datum.sign * (z - datum.z - focus.imageSagZ);
+          return [
+            {
+              channel,
+              tangentialShiftMm: shift(focus.tangentialBestFocusZ),
+              sagittalShiftMm: shift(focus.sagittalBestFocusZ),
+            },
+          ];
+        });
+      if (shifts?.length === CHROMATIC_FIELD_CHANNELS.length) channelsByField.set(fieldFraction, shifts);
+      else if (datum.annular) break;
+    }
+    const addShifts = (field: FieldCurvatureFieldResult): FieldCurvatureFieldResult =>
+      field.usable ? { ...field, chromaticFieldShifts: channelsByField.get(field.fieldFraction) ?? null } : field;
+    const result = buildFieldCurvatureResult(
+      base.fields.map(addShifts),
+      base.curveFields.map(addShifts),
+      base.imagePlaneZ,
+      true,
+    );
+    return (
+      result && {
+        ...result,
+        edgeTangentialShiftMm: base.edgeTangentialShiftMm,
+        edgeSagittalShiftMm: base.edgeSagittalShiftMm,
+        reference: base.reference,
+        ...(base.annulusZoneEndReason && { annulusZoneEndReason: base.annulusZoneEndReason }),
+      }
+    );
+  }
 
   const fields = base.fields.map((field) => addChromaticShiftsToField(request, field, stateGeometry));
   const curveFields = base.curveFields.map((field) => addChromaticShiftsToField(request, field, stateGeometry));
@@ -548,7 +741,7 @@ export function computeFieldCurvatureBundle(request: AnalysisRequest): FieldCurv
   const base = computeFieldCurvatureBase(request);
   return {
     fieldCurvature: base.result,
-    chromaticFieldCurvature: buildChromaticFieldCurvatureFromBase(request, base.result, base.stateGeometry),
+    chromaticFieldCurvature: buildChromaticFieldCurvatureFromBase(request, base.result, base.stateGeometry, base.datum),
   };
 }
 
@@ -562,10 +755,10 @@ export function computeFieldCurvatureBundle(request: AnalysisRequest): FieldCurv
  * @param chromatic - when true, return the chromatic R/G/B/V variant
  * @returns field-curvature result, or null when off-axis tracing is unusable
  */
-export function computeFieldCurvature(request: AnalysisRequest, chromatic = false): FieldCurvatureResult | null {
+export function computeFieldCurvature(request: AnalysisRequest, chromatic = false): CurrentFieldCurvatureResult | null {
   const base = computeFieldCurvatureBase(request);
   if (!chromatic) return base.result;
-  return buildChromaticFieldCurvatureFromBase(request, base.result, base.stateGeometry);
+  return buildChromaticFieldCurvatureFromBase(request, base.result, base.stateGeometry, base.datum);
 }
 
 export interface ChromaticChannelSpan {
@@ -641,7 +834,9 @@ function chromaticFieldSummary(field: FieldCurvatureFieldResult): ChromaticField
  * @param result - chromatic field-curvature result in mm, or an unavailable result
  * @returns ordered field spreads and their maximum, or null without usable channels
  */
-export function summarizeChromaticFieldFocus(result: FieldCurvatureResult | null): ChromaticFieldFocusSummary | null {
+export function summarizeChromaticFieldFocus(
+  result: CurrentFieldCurvatureResult | null,
+): ChromaticFieldFocusSummary | null {
   if (result === null) return null;
 
   const curveSummaries = result.curveFields
@@ -655,8 +850,11 @@ export function summarizeChromaticFieldFocus(result: FieldCurvatureResult | null
   if (fields.length === 0) return null;
 
   const maxFocusField = fields.reduce((best, field) => (field.maxFocusSpreadMm > best.maxFocusSpreadMm ? field : best));
-  const edgeFocusSpreadMm =
-    fieldSummaries.length > 0 ? fieldSummaries[fieldSummaries.length - 1].maxFocusSpreadMm : null;
+  const edgeFocusSpreadMm = result.reference
+    ? (fields.find((field) => field.fieldFraction === 1)?.maxFocusSpreadMm ??
+      fieldSummaries.find((field) => field.fieldFraction === 1)?.maxFocusSpreadMm ??
+      null)
+    : (fieldSummaries.at(-1)?.maxFocusSpreadMm ?? null);
 
   return {
     source,

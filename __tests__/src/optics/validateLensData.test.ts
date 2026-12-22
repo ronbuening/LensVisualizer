@@ -19,6 +19,7 @@ import {
 } from "./testLensFixtures.js";
 import { validateSourceProvenance } from "../../../src/optics/prescription/validate/references.js";
 import { parseSourceMagnification } from "../../../src/optics/prescription/sourceMagnification.js";
+import movingFocusCassegrain from "../../../src/lens-data/reference/ReferenceCassegrainMovingFocus.data.js";
 
 /* Passthrough mock so a single test can make buildAsphereIndex throw once.
  * buildAsphereIndex cannot be made to throw from plain lens data, so the
@@ -447,6 +448,17 @@ describe("validateLensData", () => {
         "focus.range requires a rectilinear projection",
       ]);
       expect(validateV2({ ...finiteFocusLensFile(), projection: { kind: "rectilinear" } })).toEqual([]);
+    });
+
+    it("accepts a hidden folded lens with infinity-capable moving focus", () => {
+      expect(movingFocusCassegrain.visible).toBe(false);
+      expect(validateV2(movingFocusCassegrain)).toEqual([]);
+      expect(
+        validateV2({
+          ...movingFocusCassegrain,
+          focus: { ...movingFocusCassegrain.focus, range: { kind: "finite", farFocusM: 20 } },
+        }),
+      ).toEqual(["focus.range cannot be combined with opticalPath"]);
     });
 
     it("refuses perspective-control movement and names both authored fields", () => {
@@ -1868,6 +1880,60 @@ describe("validateLensData", () => {
     expect(errors.some((error) => error.includes("must fit inside annular central opening"))).toBe(true);
   });
 
+  it.each(["front", "rear"] as const)("rejects an annular probe through a %s-active primary's hole", (incidentSide) => {
+    const data = structuredClone(CATALOG_CONSTRUCTION_FIXTURES["reference-annular-obscured-mirror"]);
+    const [stop, blocker, primary, backing] = data.surfaces;
+    stop.innerSd = 13;
+    blocker.sd = 13;
+    primary.innerSd = backing.innerSd = 24;
+    primary.interaction!.incidentSide = incidentSide;
+    data.opticalPath!.imagePlane!.z = 130;
+    // The five central probes are blocked. At ρ = 22.620155 mm only STO interacts.
+    expect(validateLensData(data)).toEqual([
+      '"opticalPath.imagePlane" is not reached by any conservative folded-path probe ray',
+    ]);
+  });
+
+  it("rejects an annular probe that reflects at the primary but skips another authored mirror", () => {
+    const data = structuredClone(CATALOG_CONSTRUCTION_FIXTURES["reference-annular-obscured-mirror"]);
+    const [stop, blocker] = data.surfaces;
+    stop.innerSd = 13;
+    blocker.sd = 13;
+    blocker.d = 40;
+    data.surfaces.splice(2, 0, {
+      label: "SKIP",
+      R: 1e15,
+      d: 40,
+      sd: 30,
+      nd: 1,
+      elemId: 0,
+      interaction: { type: "reflect", incidentSide: "rear", inactiveSide: "ignore" },
+    });
+    data.opticalPath!.surfaceOrder = ["STO", "OBS", "SKIP", "M1"];
+    data.opticalPath!.maxInteractions = 5;
+    data.opticalPath!.imagePlane!.z = 75;
+    expect(validateLensData(data)).toEqual([
+      '"opticalPath.imagePlane" is not reached by any conservative folded-path probe ray',
+    ]);
+  });
+
+  it("aims the annular probe at a downstream stop through a diffractive plate", () => {
+    const data = structuredClone(CATALOG_CONSTRUCTION_FIXTURES["reference-folded-diffractive-plate"]);
+    const [stop, plate, back, ...fold] = data.surfaces;
+    // A launch at ρ = 8.272727 mm reaches only 6.202909 mm at STO. Aiming
+    // through ρ requires an 11.035676 mm launch to clear the 7.5 mm blocker.
+    data.surfaces = [
+      plate,
+      { ...back, d: 49.5 },
+      { ...stop, d: 0.5, sd: 9 },
+      { label: "OBS", R: 1e15, d: 49.5, sd: 7.5, nd: 1, elemId: 0, interaction: { type: "block" } },
+      ...fold,
+    ];
+    data.opticalPath!.surfaceOrder = ["PF", "STO", "OBS", "FOLD"];
+    data.opticalPath!.imagePlane!.z = 100;
+    expect(validateLensData(data)).toEqual([]);
+  });
+
   it("reports malformed phase data before compiling the folded validation probe", () => {
     const data = makeValid({
       opticalPath: { surfaceOrder: ["1", "STO", "2"], imagePlane: { z: 60 } },
@@ -2913,6 +2979,16 @@ describe("validateLensData — rim slope check", () => {
 
 // These guards cover new shared data contracts, not per-lens prescription snapshots.
 describe("zoom source schedules", () => {
+  it.each([true, false])("rejects zoom stations on a folded path (explicit path: %s)", (explicit) => {
+    const folded = FIXTURE_PAIRS.find((pair) => pair.family === "folded (explicit)")!.v2 as LensDataV2Input;
+    const lens: LensDataV2Input = {
+      ...folded,
+      opticalPath: explicit ? folded.opticalPath : undefined,
+      zoom: { stations: [{ focalLengthMm: 100 }, { focalLengthMm: 120 }] },
+    };
+    expect(validateCanonicalLens(ingestLens(lens))).toEqual(["Folded optical paths do not support zoom stations"]);
+  });
+
   it("rejects malformed physical iris schedules and conflicting inferred schedules", () => {
     for (const zoomStopSemiDiameters of [[8], [8, 0, 12], [8, NaN, 12]]) {
       expect(

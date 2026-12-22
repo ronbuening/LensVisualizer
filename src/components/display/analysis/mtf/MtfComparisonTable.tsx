@@ -13,7 +13,7 @@ const OPEN_ROW_LIMIT = 21;
 
 export default function MtfComparisonTable({ model, t }: MtfComparisonTableProps) {
   const sides = model.curves.map((curve) => curve.lens.side.toUpperCase());
-  const paired = sides.length > 1;
+  const sameMethod = new Set(model.curves.map(({ lens }) => lens.result.method)).size === 1;
   const cell: CSSProperties = { padding: "2px 8px", textAlign: "right", fontWeight: "normal", whiteSpace: "nowrap" };
   const head: CSSProperties = { ...cell, color: t.muted };
   const number = (value: number | null | undefined) => (typeof value === "number" ? value.toFixed(3) : "—");
@@ -32,6 +32,8 @@ export default function MtfComparisonTable({ model, t }: MtfComparisonTableProps
     <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 32px", color: t.value, fontSize: 11 }}>
       {model.keys.map(({ key, label }) => {
         const rows = mtfOverlayRows(model, key);
+        const paired =
+          sides.length > 1 && sameMethod && model.curves.every(({ series }) => series.some((item) => item.key === key));
         return (
           <details key={key} open={rows.length <= OPEN_ROW_LIMIT} style={{ minWidth: 0 }}>
             <summary style={{ cursor: "pointer", color: t.muted }}>

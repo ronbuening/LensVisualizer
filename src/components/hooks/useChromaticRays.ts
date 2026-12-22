@@ -9,6 +9,7 @@
  */
 import type { ImageSurfaceShape } from "../../optics/types.js";
 import { useMemo, useState, useSyncExternalStore } from "react";
+import { analysisSectionAvailability } from "../../optics/analysis.js";
 import { summarizeDispersionQuality } from "../../optics/chromatic.js";
 import {
   CHROMATIC_ZONE_CHANNELS,
@@ -482,6 +483,7 @@ export default function useChromaticRays({
 
   const offAxisChromSpread = useMemo((): ChromaticRayFanSpread | null => {
     if (!L || !showChromatic || chromaticResult.error) return null;
+    if (L.isFoldedOptics && !analysisSectionAvailability("chromatic", null, L).available) return null;
     if (summarizeDispersionQuality(L) === "constant") return null;
     const channels = filterChannels(chromR, chromG, chromB, chromV);
     if (channels.length < 2) return null;

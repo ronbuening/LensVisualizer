@@ -90,7 +90,7 @@ the prepared state / slider inputs you actually use.
   its identity includes shift, tilt, pivot, focus and both aperture radii. Reuse its perspective trace context
   to retain one sensor-target solve per point across families, including failures. The shared policy in
   `analysis/perspectiveAnalysisSampling.ts` retains signed top/center/bottom interactive fields and denser
-  settled fields. Explicit standalone sampling keeps its own defaults. Preserve movement/folded guards;
+  settled fields. Explicit standalone sampling keeps its own defaults. Use the per-section availability registry;
   an unavailable fixed-sensor result must never fall back to centered analysis. Distortion stays scene-locked:
   its sensor solves are deliberately null. Chromatic locks only its reference channel to the sensor; other channels
   trace that shared scene direction. Vignetting must use the request's original perspective context and its
@@ -107,7 +107,7 @@ the prepared state / slider inputs you actually use.
   with scaled radii. `useMtfComputation` serializes controls for the worker, which reconstructs the request;
   do not serialize prepared geometry or its caches. Preserve the worker's debounce, cancellation, progress,
   field-cache and chart-only reuse behavior. MTF has no context accessor or job-table entry, and comparison
-  mode uses the shared renderer. Preserve its movement/folded guards and verified kernels.
+  mode uses the shared renderer. Use per-section availability and `assessMtfSupport` for MTF prerequisites.
 - Aspheric comparison is an element overlay, with no job/context accessor. Its request-facing element
   resolution lives in `analysis/asphericComparison/`; scalar/surface helpers stay request-free. Keep its
   `[L, info.id]`, `[surfaces, mode]` and `[departureBySurf]` dependencies and element-local construction
@@ -115,9 +115,8 @@ the prepared state / slider inputs you actually use.
   profile override and the separate overlay/profile sag arithmetic at coefficient-free spherical rims.
 - Slider-dependent values come from `preparedState`/`inputs` at render time — never bake them into
   `buildLens()`.
-- Folded/mirror lenses: check how existing tabs guard folded systems before computing (several
-  analyses are guarded until fixture-backed validation exists — see CLAUDE.md Core Working Rules).
-  Follow the same guard pattern; render an explanatory placeholder rather than wrong numbers.
+- Use `analysisSectionAvailability` in `analysis/analysisMovementSupport.ts` for folded and obstructed paths.
+  Render the section's reason when unavailable. See [Mirror And Folded Optical Paths](architecture/optics-engine.md#mirror-and-folded-optical-paths).
 - A tab whose result is one value per field height can also be a field map measure: add an id to
   `FIELD_MAP_METRIC_IDS` (`src/utils/state/fieldMapUrlState.ts`), a definition and an adapter in
   `src/components/display/analysis/fieldMap/fieldMapMetrics.ts`, and its job in `useFieldMapLayers.ts`. The adapter

@@ -12,6 +12,9 @@ import {
 import { createAnalysisRequest } from "../../../src/optics/analysis/request.js";
 import { describe, expect, it } from "vitest";
 import ReferenceNewtonianSideFocusRaw from "../../../src/lens-data/reference/ReferenceNewtonianSideFocus.data.js";
+import ReferenceCassegrainMovingFocus from "../../../src/lens-data/reference/ReferenceCassegrainMovingFocus.data.js";
+import ReflexNikkorC from "../../../src/lens-data/nikon/NikonReflexNikkorC500mmf8.data.js";
+import ReflexNikkorNew from "../../../src/lens-data/nikon/NikonReflexNikkor500mmf8New.data.js";
 import { computeOpticalSummary } from "../../../src/optics/analysis/summary/summary.js";
 import { focusLabelDistanceM, formatDist } from "../../../src/optics/first-order/format.js";
 import { prepareRuntimeState } from "../../../src/optics/state/runtimeAdapters.js";
@@ -198,6 +201,61 @@ describe("computeOpticalSummary", () => {
 });
 
 describe("request breathing", () => {
+  it("uses encounter-order cardinals at each folded focus station and for the breathing reference", () => {
+    const L = build(ReferenceCassegrainMovingFocus);
+    for (const [focusT, expected] of [
+      [0, 200],
+      [0.5, 197.994],
+      [1, 196.028],
+    ]) {
+      const request = analysisRequestForLens(L, focusT);
+      expect(computeFocusEFL(request)).toBeCloseTo(expected, 3);
+      expect(eflAtFocus(focusT, 0, L)).toBe(computeFocusEFL(request));
+    }
+    const close = analysisRequestForLens(L, 1);
+    const summary = computeOpticalSummary(close);
+    expect(summary.currentEFLMm).toBeCloseTo(196.028, 3);
+    expect(summary.breathingPercent).toBeCloseTo(-1.986, 3);
+    expect(computeFocusBreathingSeries(close)).toContainEqual(
+      expect.objectContaining({ focusT: 1, breathingPercent: expect.closeTo(-1.986, 3) }),
+    );
+  });
+
+  it("keeps the build EFL but withholds breathing and finite-conjugate working f-number without a folded solve", () => {
+    const L = build(ReflexNikkorNew);
+    for (const focusT of [0, 0.5, 1]) {
+      const request = analysisRequestForLens(L, focusT);
+      const summary = computeOpticalSummary(request);
+      expect(computeFocusEFL(request)).toBe(L.EFL);
+      expect(summary.breathingPercent).toBeNull();
+      const reason = "Focus breathing needs a first-order solve this folded path does not have yet.";
+      expect(summary).toHaveProperty("breathingUnavailableReason", reason);
+      expect(computeFocusBreathingSeries(request)).toEqual({ reason });
+      if (focusT === 0) {
+        expect(summary.workingFNumber).toEqual({
+          status: "traced",
+          value: expect.closeTo(6.68149548, 8),
+          indexLine: "d",
+        });
+      } else {
+        expect(summary.workingFNumber).toEqual({
+          status: "unavailable",
+          reason: "Finite-distance launch is not modelled on this optical path yet.",
+        });
+      }
+    }
+  });
+
+  it("uses the nominal folded fallback in the infinity detent and at non-zero focus without a solve", () => {
+    const L = build(ReflexNikkorC);
+    for (const focusT of [0.001, 0.5, 1]) {
+      const request = analysisRequestForLens(L, focusT);
+      expect(eflAtFocus(focusT, 0, L)).toBe(500);
+      expect(computeFocusEFL(request)).toBe(500);
+      expect(computeOpticalSummary(request).currentEFLMm).toBe(500);
+    }
+  });
+
   it("keeps the chart series independent of aberration while current EFL follows it", () => {
     const base = buildSimplePositiveElementLens();
     const L = build({
@@ -217,6 +275,7 @@ describe("request breathing", () => {
     expect(computeFocusEFL(request)).not.toBe(computeFocusEFL(corrected));
     const series = computeFocusBreathingSeries(request);
     expect(series).toEqual(computeFocusBreathingSeries(corrected));
+    if (!Array.isArray(series)) throw new Error(series.reason);
     expect(series.map((point) => point.focusT)).toEqual(
       [...Array.from({ length: 21 }, (_, i) => i / 20), 0.371].sort((a, b) => a - b),
     );
@@ -233,6 +292,8 @@ describe("request breathing", () => {
     const L = registerRuntimeFixture({ ...base, EFL: 35, zoomEFLs: [35, 50, 80] });
     const request = analysisRequestForLens(L, 0.001, 0.25);
     expect(computeFocusEFL(request)).toBe(42.5);
-    expect(computeFocusBreathingSeries(request)[0].efl).toBe(42.5);
+    const series = computeFocusBreathingSeries(request);
+    if (!Array.isArray(series)) throw new Error(series.reason);
+    expect(series[0].efl).toBe(42.5);
   });
 });

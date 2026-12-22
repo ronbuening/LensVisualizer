@@ -4,6 +4,10 @@
  * Centralizes the coordinate and best-focus conventions reused by spherical, coma, field-curvature, and bokeh modules.
  */
 
+import { annularFieldReference } from "../../field/annularFieldReference.js";
+import { foldedDesignPathForState } from "../../field/geometry.js";
+import { bulkTransmissionForTrace } from "../../trace/bulkAbsorption.js";
+import { foldedImageLanding } from "../../trace/foldedImageLanding.js";
 import { runtimeView } from "../../prescription/runtimeView.js";
 import {
   imageSurfaceLocalFrame,
@@ -11,12 +15,13 @@ import {
   landImageSurfaceMeridional,
   meridionalImageHeight,
 } from "../../geometry/imageSurface.js";
+import type { EngineTraceResult } from "../../trace/types.js";
 import type { ImageSurfaceShape, Vec3 } from "../../types.js";
 import type { AnalysisRequest } from "../request.js";
 
 import { MARGINAL_PUPIL_FRACTIONS } from "../sampling.js";
 import type { ChromaticChannel, RuntimeLens } from "../../../types/optics.js";
-import { prepareAimedPupilLaunch, prepareAimedPupilTrace } from "../pupils/aimedPupil.js";
+import { prepareAimedPupilHitTrace, prepareAimedPupilLaunch, prepareAimedPupilTrace } from "../pupils/aimedPupil.js";
 import type { AimedObjectPlaneField, AimedPupilLaunch, AimedPupilRay, AimedPupilTrace } from "../pupils/aimedPupil.js";
 
 /**
@@ -218,6 +223,140 @@ export function prepareAxialZoneLaunch(
 /** Signed zone list for symmetric pairs: +f then −f for every fraction. */
 export function symmetricZoneFractions(fractions: readonly number[]): number[] {
   return fractions.flatMap((fraction) => [fraction, -fraction]);
+}
+
+interface AxialFocusHit extends TransverseFocusHit {
+  intercept: number;
+  transmission?: number;
+  virtual: boolean;
+  imageHeight: number;
+  landAt(planeZ: number): number;
+}
+
+export type AxialFocusPair = [AxialFocusHit, AxialFocusHit];
+
+interface AxialFocusZone {
+  fraction: number;
+  /** Parallel design rays still define a direction even without a crossing. */
+  direction: number;
+  hits: AxialFocusPair | null;
+  parallel: boolean;
+  unaimed: boolean;
+  blocked: boolean;
+}
+
+/**
+ * Trace axial zone pairs for an obstructed stop or a folded path. Folded hits
+ * must follow the trusted physical encounters and land on the design sensor.
+ * Keep the line fit separate from physical crossings and forward landings.
+ *
+ * @param request - prepared optical state and active aperture
+ * @param imagePlaneZ - sequential image vertex in mm, ignored on folded paths
+ * @returns paired zone tracer and M1 datum resolver, or null without an axial design path
+ */
+export function prepareAxialFocusZones(request: AnalysisRequest, imagePlaneZ: number) {
+  const { preparedGeometry: state } = request;
+  const L = runtimeView(state.lens);
+  const lastSurfZ = state.z[L.N - 1];
+  const folded = state.traceGeometry.traversal.kind === "generalized";
+  const design = folded ? foldedDesignPathForState(state) : null;
+  if (folded && (!design || Math.abs(state.imagePlane.normal[2]) !== 1)) return null;
+
+  const foldedHit = (ray: EngineTraceResult<"hits" | "terminal">): AxialFocusHit | null => {
+    const [, coordinate, referenceZ] = ray.terminalPoint;
+    const [, dy, directionZ] = ray.terminalDirection;
+    const slope = dy / directionZ;
+    const intercept = axialIntercept(coordinate, slope, referenceZ);
+    const landing = foldedImageLanding(state.traceGeometry, ray);
+    if (intercept === null || !Number.isFinite(intercept) || !landing) return null;
+    const finalZ = ray.hits?.at(-1)?.point[2] ?? ray.input.origin[2];
+    return {
+      coordinate,
+      slope,
+      transmission: bulkTransmissionForTrace(state.lens, ray.hits),
+      virtual: (intercept - finalZ) * directionZ < 0,
+      referenceZ,
+      intercept,
+      imageHeight: landing.y,
+      landAt: (planeZ) =>
+        foldedImageLanding(state.traceGeometry, ray, (planeZ - state.imgZ) / state.imagePlane.normal[2])?.y ?? NaN,
+    };
+  };
+
+  const foldedSample = (ray: EngineTraceResult<"hits" | "terminal">) => {
+    const hit = foldedHit(ray);
+    const [, dy, directionZ] = ray.terminalDirection;
+    return { directionZ, hit, parallel: hit === null && Math.abs(dy / directionZ) < MIN_SLOPE };
+  };
+
+  const traceZones = (fractions: readonly number[]): AxialFocusZone[] => {
+    const signed = symmetricZoneFractions(fractions);
+    const sequential = design ? null : prepareAxialZoneLaunch(request, signed);
+    const launch =
+      sequential?.launch ??
+      (design &&
+        prepareAimedPupilLaunch(
+          request,
+          signed.map((yFraction) => ({ xFraction: 0, yFraction })),
+          AXIAL_FIELD,
+        ));
+    if (!launch) return [];
+    const trace = design && prepareAimedPupilHitTrace(state, launch);
+
+    const hitAt = (index: number) => {
+      if (sequential) {
+        const hit = computeRealRayHit(request, lastSurfZ, imagePlaneZ, signed[index], sequential);
+        return {
+          directionZ: 1,
+          parallel: false,
+          hit: hit && {
+            ...hit,
+            virtual: false,
+            landAt: (planeZ: number) => transverseCoordinateAtPlane(hit, lastSurfZ, planeZ, L.imageSurface),
+          },
+        };
+      }
+      const aimed = launch.rays[index];
+      if (!trace || !design || aimed.status !== "aimed") return null;
+      const ray = trace(aimed);
+      return design.classify(ray) === "transmitted" ? foldedSample(ray) : null;
+    };
+
+    return fractions.map((fraction, i) => {
+      const plus = hitAt(2 * i);
+      const minus = hitAt(2 * i + 1);
+      const upper = launch.rays[2 * i].status;
+      const lower = launch.rays[2 * i + 1].status;
+      return {
+        fraction,
+        direction: plus && minus ? Math.sign(plus.directionZ + minus.directionZ) : 0,
+        hits: plus?.hit && minus?.hit ? [plus.hit, minus.hit] : null,
+        parallel: plus?.parallel === true && minus?.parallel === true,
+        unaimed: upper === "unaimed" || lower === "unaimed",
+        blocked: upper === "blocked" || lower === "blocked",
+      };
+    });
+  };
+  const annularDatum = (fraction: number): AxialFocusZone | undefined => {
+    if (!design) return traceZones([fraction])[0];
+    const reference = annularFieldReference(
+      state,
+      { fieldAngleDeg: 0, stopSemiDiameterMm: request.aperture.stopSemiDiameterMm },
+      design,
+    );
+    if (!reference?.whole) return undefined;
+    const [plus, minus] = reference.rays.map(foldedSample);
+    return {
+      fraction,
+      direction: Math.sign(reference.direction?.[2] ?? 0),
+      hits: plus.hit && minus.hit ? [plus.hit, minus.hit] : null,
+      parallel: plus.parallel && minus.parallel,
+      unaimed: false,
+      blocked: false,
+    };
+  };
+
+  return { traceZones, annularDatum };
 }
 
 /**

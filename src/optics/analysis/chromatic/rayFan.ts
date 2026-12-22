@@ -2,7 +2,11 @@
  * Chromatic ray fans — request-facing ray-trace summaries at the outermost fraction all four channels pass.
  */
 
-import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
+import {
+  AnalysisSectionUnavailableError,
+  analysisSectionAvailability,
+  assertFiniteFocusAnalysisAvailable,
+} from "../analysisMovementSupport.js";
 import type { ImageSurfaceShape, PreparedGeometry } from "../../types.js";
 
 import { runtimeView } from "../../prescription/runtimeView.js";
@@ -14,13 +18,19 @@ import {
   selectChromaticZone,
 } from "../../chromatic/zoneSelection.js";
 import { CHROMATIC_CHANNEL_ORDER } from "../../chromatic/channels.js";
-import { computeOffAxisFieldGeometry } from "../aberration/offAxis.js";
+import { computeOffAxisFieldGeometry, traceOffAxisChiefRay } from "../aberration/offAxis.js";
 import { prepareAxialZoneLaunch } from "../aberration/shared.js";
-import { prepareAimedPupilLaunch, prepareAimedPupilTrace } from "../pupils/aimedPupil.js";
-import type { AimedPupilLaunch, AimedPupilTrace, AimedPupilUnaimedReason } from "../pupils/aimedPupil.js";
+import { prepareAimedPupilHitTrace, prepareAimedPupilLaunch, prepareAimedPupilTrace } from "../pupils/aimedPupil.js";
+import type {
+  AimedPupilFieldGeometry,
+  AimedPupilLaunch,
+  AimedPupilTrace,
+  AimedPupilUnaimedReason,
+} from "../pupils/aimedPupil.js";
 import { thick } from "../../state/layout.js";
-import { compiledLensFromRuntime } from "../../prescription/identity.js";
-import { prepareState } from "../../state/preparedGeometry.js";
+import { channelTraceOptions } from "../../field/chiefRaySolve.js";
+import { foldedDesignPathForState } from "../../field/geometry.js";
+import { foldedImageLanding } from "../../trace/foldedImageLanding.js";
 import type {
   ChromaticChannel,
   ChromaticChannelOmission,
@@ -48,12 +58,152 @@ export interface ChromaticRayFanAnalysis {
   /** The unaimed ray that ended each fan's search before any fraction passed every channel, or null. */
   searchEnds: { onAxis: ChromaticZoneSearchEnd | null; offAxis: ChromaticZoneSearchEnd | null };
   offAxisFieldAngleDeg: number;
+  /** Folded fan datum at the reference wavelength, in the sample coordinates. Null if the reference does not land. */
+  offAxisReferenceHeightMm?: number | null;
   onAxisAttemptedRayCount: number;
   offAxisAttemptedRayCount: number;
   /** Attempted rays no launch could be aimed at the stop for, on either axis. */
   unaimedRayCount: number;
   /** Attempted rays a rim ahead of the stop blocked before they reached their stop position, on either axis. */
   blockedRayCount: number;
+  /** Complete signed pupil sweep on generalized paths, with explicit breaks wherever a ray is lost. */
+  samples?: { onAxis: ChromaticRayFanSample[]; offAxis: ChromaticRayFanSample[] };
+}
+
+export interface ChromaticRayFanSample {
+  channel: ChromaticChannel;
+  fraction: number;
+  status: "transmitted" | "obstructed" | "off-path" | "vignetted" | "failed" | "unaimed";
+  imageHeightMm: number | null;
+}
+
+type FoldedChromaticRay = ChromaticRayFanSample & {
+  focusZ: number | null;
+  finalLegSign: number;
+  blocked: boolean;
+  unaimedReason?: AimedPupilUnaimedReason;
+};
+
+export function assertChromaticAnalysisAvailable(state: PreparedGeometry): void {
+  assertFiniteFocusAnalysisAvailable("chromatic", state.lens);
+  if (state.traceGeometry.traversal.kind !== "generalized") return;
+  const availability = analysisSectionAvailability("chromatic", null, state.lens);
+  if (!availability.available) throw new AnalysisSectionUnavailableError("chromatic", availability.reason!);
+}
+
+export const AXIAL_CHROMATIC_FIELD = { uField: 0, yChief: 0 };
+
+/**
+ * Aim a shared stop grid at one wavelength and keep only physical design-path landings.
+ * @param request - prepared geometry and active aperture
+ * @param field - launch geometry for this meridian
+ * @param fractions - signed fractions of the active stop radius, in caller order
+ * @param channel - spectral indices used for both aiming and tracing
+ * @returns one classified ray per fraction, with its landing and axial crossing in mm when available
+ */
+export function traceFoldedChromaticFan(
+  request: AnalysisRequest,
+  field: AimedPupilFieldGeometry,
+  fractions: readonly number[],
+  channel: ChromaticChannel,
+): FoldedChromaticRay[] {
+  const state = request.preparedGeometry;
+  const launch = prepareAimedPupilLaunch(
+    request,
+    fractions.map((yFraction) => ({ xFraction: 0, yFraction })),
+    field,
+    channel,
+  );
+  const path = foldedDesignPathForState(state, channelTraceOptions(state, channel));
+  const trace = launch && path ? prepareAimedPupilHitTrace(state, launch, channel) : null;
+  return fractions.map((fraction, i) => {
+    const aimed = launch?.rays[i];
+    const blocked = aimed?.status === "blocked";
+    const missing = { channel, fraction, imageHeightMm: null, focusZ: null, finalLegSign: 0, blocked };
+    if (!aimed || aimed.status === "unaimed") {
+      return { ...missing, status: "unaimed", unaimedReason: aimed?.reason };
+    }
+    if (!trace || !path) return { ...missing, status: "failed" };
+    const ray = trace(aimed);
+    const classification = path.classify(ray);
+    if (classification !== "transmitted") {
+      return { ...missing, status: classification === "stray-path" ? "off-path" : classification };
+    }
+    const landing = foldedImageLanding(state.traceGeometry, ray);
+    if (!landing) return { ...missing, status: "failed" };
+    const [, y, z] = ray.terminalPoint;
+    const [, dy, dz] = ray.terminalDirection;
+    const u = dy / dz;
+    return {
+      channel,
+      fraction,
+      status: "transmitted",
+      imageHeightMm: landing.y,
+      focusZ: Math.abs(u) > 1e-15 ? z - y / u : null,
+      finalLegSign: Math.sign(dz),
+      blocked,
+    };
+  });
+}
+
+/** Reduce the selected stop zone, preserving the actual landing and global axial intercept of each channel. */
+export function foldedChromaticSpread(
+  rays: Partial<Record<ChromaticChannel, FoldedChromaticRay>>,
+): ChromaticRayFanSpread {
+  const axialIntercepts: Partial<Record<ChromaticChannel, number>> = {};
+  const imagePlaneHeights: Partial<Record<ChromaticChannel, number>> = {};
+  for (const channel of CHROMATIC_CHANNEL_ORDER) {
+    const ray = rays[channel];
+    if (ray?.focusZ != null) axialIntercepts[channel] = ray.focusZ;
+    if (ray?.imageHeightMm != null) imagePlaneHeights[channel] = ray.imageHeightMm;
+  }
+  const span = (values: number[]) => (values.length < 2 ? 0 : Math.max(...values) - Math.min(...values));
+  return {
+    axialIntercepts,
+    imagePlaneHeights,
+    axialInterceptSpreadMm: span(Object.values(axialIntercepts)),
+    imagePlaneHeightSpreadMm: span(Object.values(imagePlaneHeights)),
+  };
+}
+
+/**
+ * The same all-channel zone search feeds folded fan summaries and axial focus.
+ * @param raysByChannel - design-path classifications in candidate order for each wavelength
+ * @param fractions - signed fractions of the stop radius, in summary search order
+ * @param requireFocus - require an axial crossing as well as an image landing
+ * @returns the selected zone and the first aiming failure that ended the search, if present
+ */
+export function chooseFoldedChromaticZone(
+  raysByChannel: ReadonlyMap<ChromaticChannel, readonly FoldedChromaticRay[]>,
+  fractions: readonly number[],
+  requireFocus: boolean,
+) {
+  let searchEndedBy: ChromaticZoneSearchEnd | undefined;
+  function* candidates() {
+    for (const [i, fraction] of fractions.entries()) {
+      const marginalRays: Partial<Record<ChromaticChannel, FoldedChromaticRay>> = {};
+      const omittedChannels: ChromaticChannelOmission[] = [];
+      for (const channel of CHROMATIC_ZONE_CHANNELS) {
+        const ray = raysByChannel.get(channel)?.[i];
+        if (ray?.status === "unaimed") {
+          if (ray.unaimedReason) searchEndedBy = { fraction, channel, reason: ray.unaimedReason };
+          return;
+        }
+        if (ray?.status === "failed" || ray?.status === "off-path") return;
+        if (ray?.status !== "transmitted") {
+          omittedChannels.push({ channel, reason: ray ? "vignetted" : "untraced" });
+        } else if (requireFocus && ray.focusZ === null) {
+          omittedChannels.push({ channel, reason: "no-axis-crossing" });
+        } else {
+          marginalRays[channel] = ray;
+        }
+      }
+      yield { fraction, marginalRays, omittedChannels };
+      if (omittedChannels.some(({ reason }) => reason !== "vignetted")) return;
+    }
+  }
+  const zone = selectChromaticZone(candidates(), CHROMATIC_ZONE_CHANNELS.length);
+  return { zone, searchEndedBy };
 }
 
 function normalizeChannels(channels: readonly ChromaticChannel[] | undefined): ChromaticChannel[] {
@@ -81,11 +231,6 @@ function currentImagePlaneZ(state: PreparedGeometry): number | null {
 
   if (L.N < 1) return null;
   if (L.imageSurface !== null) return isFinite(state.imgZ) ? state.imgZ : null;
-  if (L.isFoldedOptics) {
-    // Match the trace's plane: an inferred folded image plane follows the current focus spacing.
-    const imagePlaneZ = prepareState(compiledLensFromRuntime(L), focusT, zoomT, aberrationT).imgZ;
-    return isFinite(imagePlaneZ) ? imagePlaneZ : null;
-  }
   const imagePlaneZ = zPos[L.N - 1] + thick(L.N - 1, focusT, zoomT, L, aberrationT);
   return isFinite(imagePlaneZ) ? imagePlaneZ : null;
 }
@@ -192,6 +337,93 @@ function computeSpreadFromFractions(
   return { spread, searchEndedBy, attemptedRayCount, unaimedRayCount, blockedRayCount };
 }
 
+/** Include interior, centre and marginal rays, so the chart can show both sides of a blocked core. */
+function foldedFanFractions(requested: readonly number[] | undefined, candidates: readonly number[]): number[] {
+  const signedGrid = Array.from({ length: 41 }, (_, index) => (index - 20) / 20);
+  return [
+    ...new Set(
+      [...signedGrid, ...(requested ?? []), ...candidates]
+        .filter(Number.isFinite)
+        .map((f) => Math.max(-1, Math.min(1, f))),
+    ),
+  ];
+}
+
+function computeFoldedFanAnalysis(
+  request: AnalysisRequest,
+  channels: readonly ChromaticChannel[],
+  options: ChromaticRayFanAnalysisOptions,
+): ChromaticRayFanAnalysis {
+  const L = runtimeView(request.preparedGeometry.lens);
+  const offAxisFieldFraction = Math.max(0, Math.min(1, options.offAxisFieldFraction ?? L.offAxisFieldFrac));
+  const offAxisGeometry = computeOffAxisFieldGeometry(request.preparedGeometry, offAxisFieldFraction);
+  const sampleFan = (
+    axis: "onAxis" | "offAxis",
+    field: AimedPupilFieldGeometry | null,
+    fractions: readonly number[] | undefined,
+    fallback: readonly number[],
+  ) => {
+    const candidates = normalizeSignedFractions(fractions, fallback);
+    // Retain the summary's zonal sampling while the plotted fan records every point on its grid.
+    const grid = foldedFanFractions(fractions, candidates);
+    const byChannel = new Map(
+      CHROMATIC_ZONE_CHANNELS.map((channel) => [
+        channel,
+        field ? traceFoldedChromaticFan(request, field, grid, channel) : [],
+      ]),
+    );
+    const selected = new Map(
+      [...byChannel].map(([channel, rays]) => [
+        channel,
+        candidates.flatMap((fraction) => rays[grid.indexOf(fraction)] ?? []),
+      ]),
+    );
+    const { zone: chosen, searchEndedBy } = chooseFoldedChromaticZone(selected, candidates, false);
+    const compared = chosen && requestedZoneChannels(chosen, channels);
+    const valid = Object.keys(compared?.marginalRays ?? {}) as ChromaticChannel[];
+    const spread =
+      chosen && compared && valid.length >= 2
+        ? {
+            ...foldedChromaticSpread(compared.marginalRays),
+            axis,
+            fraction: chosen.fraction,
+            channels: valid,
+            omittedChannels: compared.omittedChannels,
+            ...(searchEndedBy ? { searchEndedBy } : {}),
+          }
+        : null;
+    const rays = [...byChannel.values()].flat();
+    const samples = channels.flatMap((channel) =>
+      (byChannel.get(channel) ?? []).map(({ fraction, imageHeightMm, status }) => ({
+        channel,
+        fraction,
+        imageHeightMm,
+        status,
+      })),
+    );
+    return { spread, rays, samples, searchEndedBy };
+  };
+  const onAxis = sampleFan("onAxis", AXIAL_CHROMATIC_FIELD, options.onAxisFractions, DEFAULT_ON_AXIS_FRACTIONS);
+  const offAxis = sampleFan("offAxis", offAxisGeometry, options.offAxisFractions, DEFAULT_OFF_AXIS_FRACTIONS);
+  const rays = [...onAxis.rays, ...offAxis.rays];
+  const referenceChannel = channels.includes("G") ? "G" : channels[0];
+  const reference = offAxisGeometry
+    ? traceOffAxisChiefRay({ ...request, fieldGeometry: null }, offAxisGeometry, referenceChannel)
+    : null;
+  return {
+    channels,
+    spreads: { onAxis: onAxis.spread, offAxis: offAxis.spread },
+    searchEnds: { onAxis: onAxis.searchEndedBy ?? null, offAxis: offAxis.searchEndedBy ?? null },
+    offAxisFieldAngleDeg: offAxisGeometry?.fieldAngleDeg ?? 0,
+    offAxisReferenceHeightMm: reference?.imagePoint.y ?? null,
+    onAxisAttemptedRayCount: onAxis.rays.length,
+    offAxisAttemptedRayCount: offAxis.rays.length,
+    unaimedRayCount: rays.filter((ray) => ray.status === "unaimed").length,
+    blockedRayCount: rays.filter((ray) => ray.blocked).length,
+    samples: { onAxis: onAxis.samples, offAxis: offAxis.samples },
+  };
+}
+
 /**
  * Trace axis-split chromatic fans at the outermost fraction all four traced channels pass.
  *
@@ -212,8 +444,8 @@ export function computeChromaticRayFanAnalysis(
     offAxisFractions: request.sampling.chromaticRayTraceOffAxisFractions,
   },
 ): ChromaticRayFanAnalysis {
-  assertFiniteFocusAnalysisAvailable("chromatic", request.preparedGeometry.lens);
   const { preparedGeometry: state } = request;
+  assertChromaticAnalysisAvailable(state);
   const L = runtimeView(state.lens);
   const zPos = state.z as number[];
   const { entrancePupilSemiDiameterMm: currentEPSD } = request.aperture;
@@ -229,6 +461,7 @@ export function computeChromaticRayFanAnalysis(
     blockedRayCount: 0,
   };
   if (channels.length < 2 || currentEPSD <= 0 || L.N < 1) return empty;
+  if (L.isFoldedOptics) return computeFoldedFanAnalysis(request, channels, options);
 
   const imagePlaneZ = currentImagePlaneZ(request.preparedGeometry);
   if (imagePlaneZ === null) return empty;
@@ -301,7 +534,7 @@ export function computeChromaticRayFanAnalysis(
                 };
               }
               const ray = trace.skew(aimed);
-              return { y: ray.y, u: ray.uy, z: L.isFoldedOptics ? imagePlaneZ : undefined, clipped: ray.clipped };
+              return { y: ray.y, u: ray.uy, z: undefined, clipped: ray.clipped };
             },
           ),
           L.imageSurface,

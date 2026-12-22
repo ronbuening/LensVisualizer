@@ -105,8 +105,8 @@ separate. Sagittal frequencies run along image X, tangential along Y; the field 
 image-height and frequency views share the same computed fields, one image plane and physical lp/mm units.
 
 **Field axis** (`mtfFields.ts`). Field fractions are fractions of a reference image height: the declared format-corner
-radius (`imageCircleMm`, else the canonical format diagonal), or the modeled edge when neither is declared. The
-modeled edge is first the largest height whose real, stop-aimed chief ray passes every authored clear aperture. It
+radius (`imageCircleMm`, else the canonical format diagonal), or the modeled edge when neither is declared. On an
+ordinary sequential path the modeled edge is first the largest height whose real, stop-aimed chief ray passes every authored clear aperture. It
 starts from the shared field geometry, which tests a paraxially launched chief and can stop short in wide-angle
 designs with strong pupil aberration, and walks outward; a chief that passes the format corner is solved back to it,
 so the edge angle always lands on the edge height. Where that edge falls short of a declared format corner the rest of
@@ -120,6 +120,10 @@ shared exact inversion (infinity) or a bracketed root solve on the aimed chief (
 heights up to the chief's own clip (`chiefEdgeHeightMm`); past it its chief ignores rims in its own way, so those
 heights take the root solve too. Heights beyond the modeled edge are `outside-modeled-field` and are not traced.
 Fields run center, corner, then coarse to fine.
+
+Generalized paths and obstructed sequential stops use an aperture-checked reference for the edge walk and height
+inversions. An obstructed stop uses the whole annulus pair's mean landing. The curve ends when the reference
+becomes incomplete, and all focus planes share the authored plane's image-height axis.
 
 **Pupil sampling** (`mtfTracing.ts`, `pupils/stopLattice.ts`, `pupils/aimedPupil.ts`). Pupil coordinates are positions
 on the real aperture stop, sampled evenly, as in OpticStudio with ray aiming on and in CODE V (see
@@ -141,14 +145,14 @@ blocked, is `aim-failed`, its message counting the aimer's reasons; it ends the 
 cells alike. No footprint scan or expansion runs where the stop defines the extent. What remains of launch-plane
 sampling: a field the aimed launch reaches only through the bounding sphere
 (`MtfFieldLaunch.aim` null) keeps the footprint scan, its guard-band expansion and equal launch-plane cells
-(`traceMtfLaunchPlaneBundle`), and reports `pupilSampling: "launch-plane"` with a note. No field does today: MTF
-refuses fisheye projections, folded or mirror paths, annular apertures, diffractive surfaces, blocking surfaces,
-tilted image planes and image planes without a forward-facing normal. `MtfSupport.pathReasons` lists every
-applicable prerequisite in that order, and the message explains why each prevents an estimate. Rectilinear fields
-stay below the 89° launch cap. The field axis also keeps one
-footprint scan, the lit-or-dark probe past the chief's own clip (`mtfBeamHeight`), which asks only whether any ray
-reaches the image. Full-beam results depend on authored clear apertures, so estimated semi-diameters that vignette less
-than the production lens lower off-axis curves.
+(`traceMtfLaunchPlaneBundle`), and reports `pupilSampling: "launch-plane"` with a note. No supported field uses it today.
+Geometric MTF accepts coaxial generalized paths with mirrors, annular surfaces or blockers, and sequential paths
+with a central hole at the stop. It refuses fisheye projections, diffractive or tilted optical surfaces, tilted or
+non-forward-facing image planes and active perspective movement. `MtfSupport.pathReasons` lists the applicable
+optical-path refusals. Rectilinear fields stay below the 89° launch cap. For clear sequential paths, the field
+axis also keeps the lit-or-dark footprint probe past the chief's own clip (`mtfBeamHeight`). Full-beam results
+depend on authored clear apertures, so estimated semi-diameters that vignette less than the production lens
+lower off-axis curves.
 
 **Axial vignetting / working f-number.** The chart is labelled with the marked f-number; the stop rule sizes the iris
 for it. `MtfResult.conjugate` records infinity or the certified station's object distance and distance reference.
@@ -176,10 +180,12 @@ line's incident spectral weight, matching the OTF mixture. Unresolved flux ε up
 geometric method's note bounds the MTF error at 2ε; the diffraction method's note reports the omitted flux share and
 states that the estimate does not account for it, without an error bound. A larger share makes that grid unavailable
 (`trace-failed`) and refinement goes on, since a finer lattice can resolve a beam edge a coarser one cannot. A coarser
-curve the ladder keeps because no finer grid gave one says why. The reference chief is traced without aperture
-checks, so a clipped chief still fixes the common image reference.
+curve the ladder keeps because no finer grid gave one says why. On ordinary sequential paths a chief traced
+without aperture checks fixes the common image reference. Generalized paths use the design path to count
+obstruction, off-path and clipped flux separately from unresolved flux.
 
-**Methods.** Geometric OTF is the normalized intensity-weighted Fourier sum of exact landing points. The diffraction
+**Methods.** Geometric OTF is the normalized intensity-weighted Fourier sum of exact landing points, evaluated
+independently in the sagittal and tangential directions on a generalized path. The diffraction
 method (`mtfShearedOtf.ts`, the tab's default, labelled "Diffraction-corrected") evaluates Hopkins' OTF from the same rays. At frequency ν the pupil
 overlaps itself sheared by λν, and each overlapping pair carries the phase exp(i2π[W(p+s) − W(p−s)]). That wavefront
 difference is the integral of the wavefront slope along the shear, which is what a ray's landing error measures
@@ -197,9 +203,10 @@ against the field's one image reference, so lateral color stays in the phase tha
 optical path, reference sphere or validity gate, and tends to the geometric OTF as ν → 0. Its kernel costs two to five
 times the geometric sum, which the ray trace dwarfs: request time did not rise. `MtfFieldResult.diffractionLimit` is the same overlap with zero phase: the response the traced pupil
 would give with no aberration. A pair whose rays straddle a gap in the beam has no landing errors between them, so its
-phase is right only for defocus. MTF rejects obstructed systems, which would need the optical-path route; on a
-refractive lens this happens only where a detached arc of rays transmits beside the main beam (13 of 5,723 catalog
-field bundles), and a field whose overlap is more than 1 % such pairs says so (`MTF_STRADDLING_NOTE_SHARE`).
+phase is right only for defocus. An explicit diffraction request on a generalized path or at an obstructed
+sequential stop returns `method-unavailable`. The tab, comparison and exports resolve the display method through
+`resolveMtfMethod`, preserving the stored preference. On a clear-stop refractive path a detached arc can transmit
+beside the main beam. A field whose overlap is more than 1 % straddling pairs says so (`MTF_STRADDLING_NOTE_SHARE`).
 
 `mtfWavefront.ts` is the reference the estimator is held against, not a product path. With `recordOpticalPath` the
 sequential trace accumulates incident-medium optical length; `rayOpticalPathToImageMm` carries it to the foot of the
@@ -249,8 +256,11 @@ is not yet dominated by aliasing noise. If none is in that band, all positive re
 A DC-only request is `unconverged` on its first successful grid and `converged` after its second, with `maxDelta: 0`.
 Each field reports `convergedThroughLpMm`, the highest requested frequency through which every change stays in
 tolerance, evaluated in frequency order. A finer grid that fails keeps the last good curve as unconverged.
+Generalized-path sampling also bounds the unwrapped landing phase step between neighbouring lit cells to a
+quarter cycle in each transform direction. A lone positive frequency in the convergence band needs two
+consecutive passing grid comparisons. Undersampling above the verified band leaves that band visible.
 The axial bundle is re-projected without retracing to find the image plane that maximizes mean axial MTF at
-10–50 lp/mm (a scan, then golden-section refinement). The scan spans the flux-weighted axial crossings of the rays
+10–50 lp/mm (a scan, then golden-section refinement). For sequential paths the scan spans the flux-weighted axial crossings of the rays
 with 2 % of the flux ignored at each end, so a stray ray cannot stretch its steps past the focus, and it counts the
 virtual crossing of a ray that is already diverging. No candidate plane lies in front of the rearmost point of the
 last surface (`mtfNearestImagePlaneZ`): gaps of hundredths of a millimetre exist, and a ray cannot land on a plane it
@@ -264,10 +274,13 @@ compares the authored plane with the prescription's paraxial focus at infinity: 
 depths of focus, 2λN² at the d line and the open f-number, the plane is flagged as inconsistent lens data.
 `focus: "auto"` applies best axial focus only to flagged lenses and keeps the design plane otherwise, so the
 spherical-aberration focus shift of fast classic designs stays visible there. `scripts/audit-mtf.mjs --focus` lists the
-flagged lenses, and Section E of `agent_docs/sd-audit-queue.md` queues them. Finite rays share one isotropic object
+flagged lenses, and Section E of `agent_docs/sd-audit-queue.md` queues them. On generalized paths best axial focus
+brackets the real axial crossings and re-lands each ray from its last physical hit along its own final leg.
+`mtfImagePlaneOffset` returns null there, so Auto keeps the authored plane. Finite rays share one isotropic object
 point, are aimed from it at the stop and include spherical launch phase; their weights are uniform on the stop like
 every field's.
-Finite-distance MTF requires a station that `mtfConjugates.ts` resolves as source-certified. `mtfSupport.ts`,
+Finite-distance MTF is unavailable on generalized paths and at obstructed sequential stops. Elsewhere it requires
+a station that `mtfConjugates.ts` resolves as source-certified. `mtfSupport.ts`,
 `mtfFields.ts` and `mtfFocus.ts` use the same finite path for a certified row 0 of a finite-only lens. At an
 uncertified state a finite-only lens reports “MTF requires a source-certified finite focus station.” The usual
 path and spectral prerequisites still apply.
@@ -941,13 +954,39 @@ and an ordinary sequential lens returns before any surface scan.
 
 Two rays through the stop at ± that height replace the chief ray:
 
-- **Field limit.** `solveFieldGeometry` aims the pair paraxially (`−epRatio·u ± ρ / yRatio`) and counts a field as
-  reached while either ray follows the designed path to the image. The sequential paraxial estimate treats a blocker's
-  radius as a clear aperture and does not follow a fold, so it is only a starting field: the search grows it by 1.25×
-  while the test passes, then bisects. A declared `maxTraceFieldDeg` still replaces the result.
-- **Designed path.** `prepareDesignPathTrace` accepts a ray only when its sequence of interacting surfaces equals the
-  on-axis reference ray's. An unclipped trace is not enough: past a few degrees a ray passes through the primary's
-  perforation and reaches the image plane without meeting a mirror.
+- **Field limit.** `solveFieldGeometry` aims the pair from the near-axis stop basis (`−epRatio·u ± ρ / yRatio`) and
+  counts a field as reached while either ray follows the designed path to the image. On generalized paths the basis
+  comes from exact stop crossings. If there is no declared `maxTraceFieldDeg`, the search starts at one degree, grows
+  by 1.25× while the test passes, then bisects. Sequential annular paths seed that search from the paraxial field estimate.
+- **Designed path.** An unclipped trace is not enough: a ray can pass through the primary's perforation, or take an
+  extra bounce, and still land on the image plane. A ray counts only when it reaches the image by the prescription's
+  sequence of *physical encounters* (`trace/designPath.ts`): face, interaction, incident side, entered index and
+  diffractive phase. Coincident radial zones of one face are one encounter, so a return through either zone of a split
+  face is the same path. `foldedDesignPathForState` (`field/geometry.ts`) resolves the sequence once per prepared
+  state and spectrum: the authored `surfaceOrder` where one is given (the first on-axis ray that completes it), else
+  the on-axis sequence that carries the most pupil area through the wide-open stop (512 midpoint bands per side,
+  with transitions refined when the margin is close). The active aperture never redefines it. A lens whose stray
+  light outweighs its imaging path on axis needs an authored order; the scan is meridional, so a tilted system whose
+  two sides disagree has no design path without one.
+- **Ray classes.** `DesignPath.classify` gives every generalized ray one class: `transmitted`, `obstructed` (a block
+  surface, a mirror's blocking back, or a central hole it should have reflected at), `stray-path`, `vignetted` (an
+  outer rim or TIR) or `failed`. The encounter prefix is checked before the termination status, so a ray that
+  leaves the sequence is a known off-path loss even if it later fails. Sequential lenses never build a design path.
+- **Field reference.** `annularFieldReference` (`field/annularFieldReference.ts`) returns the pair, its mean landing,
+  `whole` / `partial`, the unit bisector, and `landAt(shiftMm)`, which re-lands each ray on the shifted sensor and
+  averages again (the bisector is not the derivative of the mean landing). It takes a channel or an explicit
+  wavelength and index resolver, and the active stop radius; a reference ray off the design path makes the reference
+  unavailable for that ray. Analyses using the pair as their field datum require both landings. The image-height
+  and exit-pupil helpers below are callers.
+- **Landing.** A generalized trace ends on the image surface, so `foldedImageLanding` (`trace/foldedImageLanding.ts`)
+  reads that point and, for a shifted sensor, re-lands the final leg from the last physical hit in three dimensions.
+  A positive sensor translation follows the image-plane normal, which shortens the final leg of a beam returning
+  toward −z. Reported longitudinal aberrations and pupil shifts on folded paths are signed along the final leg's
+  direction of travel.
+- **Bundles.** `traceOffAxisBundleFromSamples` and `traceOffAxisChiefRay` stand the whole reference in for a blocked
+  chief (`chiefRay.reference: "annulus-pair"`), land every folded sample through the helper above, and count
+  `obstructedSampleCount` and `straySampleCount` apart from `clippedSampleCount` on generalized paths. Bokeh and
+  spherical blur re-land through `offAxisSensorIntercept`.
 - **Solve.** `solveAnnularReferenceRays` (`field/annularReference.ts`) finds each launch through the exact stop trace
   with `solveStopCrossingLaunch`, the bracket scan and refinement the object-plane chief ray uses, at a fixed
   1e-7 mm stop tolerance. It returns null for a clear stop and for bounding-sphere fields.
@@ -958,11 +997,8 @@ Two rays through the stop at ± that height replace the chief ray:
   height table inside it.
 - **Exit pupil.** The pupil profiles back-project the line through the pair's meeting point that bisects their
   directions, and take the baseline the same way at 1 % of the half-field. Averaging heights and slopes instead
-  misplaces the pupil by the square of the pair's convergence angle.
-
-The build-time folded constants in `first-order/lensConstants.ts` (`halfField`, `xpZRelLastSurf`) are still made from
-near-axis rays an obstruction blocks, so the legend's field angle and the diagram's pupil markers do not use these
-rays yet.
+  misplaces the pupil by the square of the pair's convergence angle. The diagram's obstructed-stop marker uses
+  `annularExitPupilAtState` to get the position and radius from that reference at the current state.
 
 ## Surface Geometry
 
@@ -1648,12 +1684,19 @@ Folded systems opt into the generalized exact tracer through lens data, not thro
 `trace/rayAdapters.ts` (`traceEngineRay`) or geometry traversal to inspect generalized-path details such as hit labels, terminal direction, final medium,
 and whether the explicit image plane was reached.
 
-Analysis support is deliberately incremental. Spherical aberration, pupil aberration, and mirror-safe blur/bokeh helpers
-use generalized image-plane intersections where valid, folded visible off-axis geometry uses generalized stop/chief-ray
-solves, centrally obstructed stops take their field from annulus reference rays ([Obstructed Stops](#obstructed-stops)),
-and axial folded reflective systems can report first-order cardinal overlays. Complex tabs that still need a
-settled folded interpretation, such as coma, distortion, vignetting, and field curvature, remain guarded in the UI until
-each tab has fixture-backed validation.
+Coaxial folded paths support spherical aberration, pupil aberration, Bokeh, Coma, Distortion, Vignetting, Chromatic,
+field curvature and astigmatism, and geometric MTF. The exact analyses follow the physical design path and use
+its image landings. Off-axis references use a real chief ray for a clear stop and the annulus pair for an obstructed stop
+([Obstructed Stops](#obstructed-stops)). Axial reflective paths with a first-order solve can also report cardinals.
+
+`analysisSectionAvailability` in `analysis/analysisMovementSupport.ts` owns the per-section registry shared by the
+drawer, comparison and worker transport. It distinguishes clear folded, obstructed folded and sequential
+obstructed stops. On a folded path it refuses Coma, Distortion, Vignetting, Chromatic, field curvature and MTF
+unless the normalized image plane faces along +z and its transverse normal and vertex components are within the
+shared axial-plane tolerance. Field Map uses these same section decisions. Summary also requires that plane for
+the real working f-number. Spherical aberration and field curvature are unavailable for sequential obstructed stops.
+Folded analysis uses collimated launch and has no perspective-movement solve. See [Simulated MTF](#simulated-mtf) for method and conjugate limits and
+[Distortion](#distortion) for the folded breathing readouts.
 
 ## Image Surface
 
@@ -2136,6 +2179,10 @@ supplied state and both apertures. Its standalone path preserves supplied surfac
 `stateWithZ`; a supplied prepared state or context remains authoritative. Blur character reuses the context's SA
 result. Null-result cache behavior, ghost/clipping rules and ordered profile fractions are unchanged.
 
+On a folded annulus, the spherical profile measures longitudinal focus across the transmitted zones relative to
+the area-mean reference zone's axial focus. The headline is the outer transmitted zone's shift from that same
+datum. Virtual or parallel rays without a usable focus leave the zonal result unavailable.
+
 Best focus deliberately recomputes its own full layout from the request's controls, rather than using camera-anchored
 request coordinates. It preserves the transmission-weighted least-squares reduction and nominal-layout image-plane
 fallback for insufficient hits. Bokeh reuses that solver with each preview state's own layout.
@@ -2149,14 +2196,26 @@ boolean contract; `computeFieldCurvatureBundle(request)` shares the monochrome b
 R/G/B/V focus shifts. The family owns `summarizeChromaticFieldFocus` and its types, preferring usable curve
 samples over named fields. Parabasal tangential/sagittal focus, real-ray diagnostic focus and the Petzval
 reference remain distinct. Both the aberration hook and Chromatic tab reuse the context request or construct
-one from their supplied geometry, apertures and field inputs. Folded guards and moved field-aberration
-replacement remain in the UI.
+one from their supplied geometry, apertures and field inputs. The UI selects the field-aberration section through
+the per-section registry.
+
+Clear folded stops retain parabasal and real-ray solves. On a folded annulus, tangential focus is the meridional
+reference pair's crossing and sagittal focus comes from the matched sagittal rays crossing the meridional plane. Both use the
+same zone's axial focus as the datum and account for image-surface sag. The annulus-zone chart omits parabasal
+curves. An incomplete pair ends the usable branch, parallel rays have no finite focus, and an unusable full-field
+sample leaves the edge result null. The folded Petzval reference sums `(1/n − 1/n′)/R` in design encounter order
+at the current state, using signed indices. The diagram's Petzval badge and overlay use the build-time
+`RuntimeLens.petzvalSum` on refractive lenses. On folded lenses the badge is hidden and a saved open overlay refers to
+Field Curves where available.
 
 Coma lives in `analysis/aberration/coma.ts`; its meridional, sagittal, compact-preview,
 point-cloud and aggregate entries take requests. The aggregate shares chief-relative field geometry
 and pupil samples across its diagnostics. Pupil samples are aimed at the real stop (see [Pupil Convention](#pupil-convention));
-a sample's `clipped` means vignetted and `unaimedReason` names an unaimed one, which every result counts separately. The Coma tab reuses the context's request for default
-sampling. A custom detail field creates a distinct request using the supplied apertures and field,
+a sample's `clipped` means vignetted and `unaimedReason` names an unaimed one, which every result counts separately.
+A whole annulus pair centres obstructed-stop coma at its mean landing. Folded fan and spot counts report
+obstructed and off-path rays separately from clipped rays, and fan lines break at missing samples. The annular
+fan derives its odd and even components from a matched equal-radius pair. The Coma tab reuses the context's
+request for default sampling. A custom detail field creates a distinct request using the supplied apertures and field,
 with the detail fraction retained in the memo dependencies. Standalone calls preserve supplied
 surface positions with `stateWithZ`. Every centered family consumes requests.
 Implementation leaves import lower-level engine sources directly, never cycle-sensitive public barrels such as
@@ -2169,8 +2228,8 @@ primers aligned to that convention.
 
 `analysis/distortion/distortion.ts`, exposed through `analysis.ts`, takes `AnalysisRequest` and computes:
 
-- `computeDistortionCurve()` - historical center-to-edge samples with independent ray validation.
-  The shared inversion selects the first neighboring table nodes straddling the target and evaluates the legacy first
+- `computeDistortionCurve()` - center-to-edge samples with independent ray validation. On the ordinary sequential path,
+  the shared inversion selects the first neighboring table nodes straddling the target and evaluates the legacy first
   midpoint, retaining its non-finite rejection or in-tolerance acceptance. Otherwise it seeds by inverse linear
   interpolation inside the half selected by that midpoint, then refines with safeguarded Illinois secants. The scalar
   inversion uses its existing field endpoints in the same way.
@@ -2191,7 +2250,7 @@ primers aligned to that convention.
   stops short. Fisheye Edge reporting keeps the historic last bracketed target. Ordinary
   design/aperture limits retain Edge reporting; no earlier failure vetoes a corner ray that reaches its target. No continuity scan or
   synthetic last-valid endpoint is used. Chief-solve fallback discontinuities remain independent of this per-sample validity guard. Scalar rim continuation,
-  vector aperture clipping and the Distortion-tab folded-system guard are retained. Residuals use the declared
+  and vector aperture clipping are retained. Residuals use the declared
   rectilinear/equidistant/equisolid projection; vector chief launches remain supported.
 - `computeDistortionFieldGrid()` - traced 2D chief-ray field grid. The internal `resolveDistortionGridLaunch`
   helper forks on `reference.projectionReference.kind`: rectilinear uses the image-space Cartesian sampler +
@@ -2209,6 +2268,16 @@ grid rescales each cell's slope launch so its chief ray starts from that object 
 chief ray off the paraxial pupil centre, so `scale × tan(theta)` is an infinity-conjugate reference that misreads
 close-focus distortion by several percent on wide-angles. Fisheyes keep their declared mapping at the object-space angle
 and folded paths keep the infinity reference.
+
+For folded and centrally obstructed paths, `prepareCompleteImageHeightBranch` owns the common boundary used by the
+curve, grid and both height inversions. It stops at the first incomplete reference or loss of monotonicity. At
+an obstructed stop the near-axis plate scale and real heights use zone-mean landings. Inversion uses the active
+stop radius. The grid solves an angle from the ideal radius and scales the image vector by real over ideal radius.
+
+The Distortion and Breathing tabs report breathing from the folded cardinal solve, or explain when the solve is
+unavailable. On sequential paths, state EFL reads the build-time value at infinity focus with default aberration.
+At every folded state, EFL uses the design encounter-order cardinals when supported and the build-time EFL or zoom
+table otherwise.
 
 The per-field pupil correction sample count halves on heavy lenses via `isHeavyLensForRayWork`. Both public jobs
 read optional precomputed field geometry from the request; the reference helper is private. The job-table keys and
@@ -2234,7 +2303,8 @@ pupil once for all its fields. `exitPupilZ`, `referenceSphere` and `referredDire
 cross-checker can restate Rimmer's sum from a field's cells.
 
 - **Vignetting** (`unvignettedFraction`): the share of the lattice's samples that reach the image, as OpticStudio's
-  Vignetting Diagram counts rays. Geometric (no absorption or coating loss), absolute and at most 1; the axis reads
+  Vignetting Diagram counts rays. On ordinary sequential paths it is geometric (no absorption or coating loss),
+  absolute and at most 1; the axis reads
   below 1 only where an aperture clips the axial beam. Blocked samples, and full traces `traceRayClassification` calls
   blocked (a rim, total internal reflection, a proven aperture miss), count as vignetted. Unaimed samples and full
   traces it calls failed, or that leave the last surface backward, are left out of both counts and counted
@@ -2269,32 +2339,43 @@ cross-checker can restate Rimmer's sum from a field's cells.
   is unknown; up to that share the figure stands and can read low by up to about it (high by the axis's). The bound
   counts the samples next to the beam, not further ones behind them. Their missing area, estimated from their
   transmitted neighbours, is 0.96–1.12 times their count share on the catalog's 14 fields where they occur (default
-  state, 64 cells, computed with the refusal off). States
-  `mtfSequentialRefractivePath` / `mtfAxialImagePlane` refuse and curves with a bounding-sphere field have no curve.
-  Each carries its reason, and the chart breaks its curve at a field without a figure.
+  state, 64 cells, computed with the refusal off). A bounding-sphere field suppresses the curve.
+  Each refusal carries a reason, and the chart breaks at a field without a figure.
+
+The independent `vignettingPath` gate accepts coaxial mirrors, blockers and annular surfaces with a forward-facing
+axial image plane. Only transmitted design-path rays contribute, with the encounter-prefix rule under
+[Obstructed Stops](#obstructed-stops). The folded or annular curve divides the transmitted count by the traced
+axial open beam, so its axis reads 100 % when available. The obstruction readout gives the nominal blocked area
+fraction and the axial fraction of the full stop lattice that transmits. At an obstructed stop the annulus
+reference sets the sphere centre and its bisector places the exit-pupil crossing. Relative illumination follows
+the actual final leg, including a returning beam.
 
 The job table and lazy context accessor dispatch the request directly. `VignettingTab` requests its curve through `useAnalysisJob`; standalone it memoizes a request from the
 prepared geometry, both aperture radii and field geometry. Dynamic EFL is unused by
-this family. The separate moved-content component still uses perspective analysis; movement/folded guards remain.
+this family. The separate moved-content component uses perspective analysis.
 
 ## Pupil Aberration
 
 `analysis/pupils/pupilAberration.ts`, exposed through `analysis.ts`, takes `AnalysisRequest` and provides
 `computePupilAberrationProfile()` (entrance pupil z-shift per field angle from the
 solved/paraxial chief-ray launch ratio), `computeExitPupilAberrationProfile()` (exit pupil z from full-system chief-ray
-back-projection), and `computeBothPupilAberrationProfiles()`, which shares one per-angle bisection across both. Prefer
+back-projection), and `computeBothPupilAberrationProfiles()`. At a clear stop the combined helper shares one per-angle
+chief-ray solve across both pupils. At an obstructed stop the exit pupil uses a separate annulus-pair pass. Prefer
 the combined helper in UI code. All read optional precomputed field geometry and the pupil field-sample count
 from the request, retaining the 17-sample default.
 Exit-pupil back-projection uses vector chief rays when available; entrance-pupil correction ratios remain tied
 to finite slope launches and fall back to neutral correction when no scalar reference exists.
+On a clear folded stop, the Gaussian baseline and chief-ray back-projection share the image vertex and final
+propagation direction as their longitudinal frame.
+On an obstructed stop the exit-pupil profile leaves a missing sample when the pair is incomplete. The plot
+breaks there, its maximum uses measured samples, and the tab and comparison overlay report the missing reference.
 
 The job table and lazy context accessor dispatch the request directly. `PupilAberrationTab` requests the paired result through `useAnalysisJob`; standalone it memoizes a request from prepared geometry
 and field geometry. Its standalone request leaves sampling
 unset and uses zero for the unused dynamic EFL and aperture radii; context requests retain supplied quality sampling.
 The kernels still reconstruct their own full layout, preserving pupil baselines independently of camera-anchored
-request coordinates. The separate moved-content component stays on perspective analysis, with movement/folded
-guards unchanged. For finite-only lenses, the Pupils tab keeps the paraxial pupil readouts and suppresses the
-angular profiles.
+request coordinates. The moved-content component uses perspective analysis, with availability from the section
+registry. For finite-only lenses, the Pupils tab keeps the paraxial pupil readouts and suppresses the angular profiles.
 
 ## Field Map
 
@@ -2325,12 +2406,17 @@ curve revolved about the optical axis and clipped by the declared format rectang
 - The measure adapters live with the tab (`components/display/analysis/fieldMap/fieldMapMetrics.ts`) and read each
   result through its tab's own selector: `fieldSeries`' `curveValue` for MTF, `astigmatismPlotFields` and
   `fieldCurvaturePlotFields` for real-ray astigmatism and focus, the vignetting and distortion curves' samples, and the
-  lateral-color fields' spread. The vignetting curve carries field angles only, so its samples are placed at the image
-  height the distortion curve's chief ray reaches for that angle. `useFieldMapLayers` requests each job with the tab's
+  lateral-color fields' spread. `useFieldMapLayers` requests each job with the tab's
   request, only while a selected measure reads it, and builds the MTF request with `useMtfChartRequest`, shared with
   the MTF tab. An MTF layer stays behind the MTF tab's data warning.
-- Availability is each measure's own section rule (`analysisSectionAvailability`). Folded systems guard the whole tab;
-  a cylindrical image surface has no map, since its field is not radial.
+- Availability is each measure's own section rule (`analysisSectionAvailability`). A cylindrical image surface has
+  no map, since its field is not radial.
+
+`useAnalysisSession` opens the Field Map on folded lenses with an axial image plane, and the layers follow the
+availability of their own sections. Folded vignetting preserves the tab's measured image heights on Distortion's
+complete reference branch and uses Distortion's traced knots with interpolated values within each metric's coverage.
+The MTF layer uses the MTF tab's chart request and convergence rules, including geometric fallback for a diffraction
+preference on supported folded paths and the tab's short-field reason.
 
 Shift keeps the lens symmetric about its own axis, which lands off the frame centre (`fieldMapShiftGeometry`).
 `shiftProfiles.ts` takes the moved tab's analysis for the request (its vertical sensor samples) and adds six sensor
@@ -2360,6 +2446,10 @@ Moved Bokeh uses the request-facing perspective focus analysis.
 
 The traced image-plane point cloud is the source of truth; radial profiles are derived summaries. Off-axis bokeh
 footprints use projection-aware field geometry and vector launches for fisheye/past-cap fields when available.
+Folded tiles use design-path rays and re-land the field reference on the tile's sensor, using both rays when the
+stop is obstructed. On a folded annulus, brightness character comes from equal-area stop samples of the
+transmitted annulus. A parallel beam or side-facing plane can still give a nominal-plane footprint, with no
+axial best-focus fit.
 
 Each displayed bokeh point uses `equalAreaSampleWeight × ray.transmission`. Reference and near-focus planes use the same
 transmission weights in their least-squares best-focus solve. The pupil-footprint inset deliberately retains the base
@@ -2399,6 +2489,13 @@ search that ends before any zone returns null without the reason. LoCA is a real
 axial-colour figure is the paraxial Chromatic Focal Shift, and its real-ray counterpart is the longitudinal aberration
 curve across zones. The fans report `unaimedRayCount`. LoCA retains its authored folded image plane, while the fan uses
 the current folded focus plane.
+
+At an obstructed stop, lateral color compares the pair-mean heights at each wavelength using common field angles,
+stop targets and image datum. A field with an incomplete pair is left blank. Folded axial color uses a common
+longitudinal datum and, when its default marginal zone clips on an obstructed stop, searches the axial interval
+transmitted by all channels. Folded fans classify design-path rays and break at missing samples, with markers for
+isolated samples. The on-axis fan plots image height in mm. Off axis it plots displacement in µm about the
+reference height, or image height in µm if that reference is absent.
 
 `ChromaticTab` reuses one request/context for its centered summary, fans and the chromatic field-focus bundle owned by
 `analysis/aberration/fieldCurvature.ts`. The context's intrinsic LoCA also takes that request and caches null explicitly.
@@ -2468,17 +2565,22 @@ Admission rules, exclusions and scanner limits live in [Testing Architecture](te
 | `prescription/identity.ts` | Weak authored/view → ingest and runtime → compiled associations; one value per owner |
 | `prescription/compile.ts` | Weak canonical identity → one successful immutable compilation |
 | `prescription/runtimeView.ts` | Compiled identity → one weak reference to its frozen UI view |
+| `state/apertureStop.ts` | Weak lens owner, up to 128 stop-rule geometry records keyed by clamped zoom |
+| `state/fieldAdapters.ts` | Weak compiled-lens owner, one table of station and focus-keyframe vergences |
 | `state/preparedGeometry.ts` | Two recent compiled identities, 96 exact clamped control tuples each; z overrides weakly keyed by immutable array identity, at most two plane modes per array |
 | `analysis/request.ts` / `analysisContext.ts` | Two recent compiled identities, two exact requests each; one weak lazy context per request |
 | `field/chiefRayCache.ts` | Weak prepared-geometry owner; 512 exact field/launch-domain/channel solves per owner |
+| `field/geometry.ts` | Weak prepared-geometry owner; one frozen raw field geometry and up to 64 design paths or misses keyed by wavelength and resolved indices |
+| `field/imageHeight.ts` | Weak prepared-geometry owner; one complete branch for the most recent stop radius and field geometry |
 | `diagnostics/chiefRay.ts` | 2,048 compiled owners; defensive status snapshots |
 | `trace/rayAdapters.ts` | Direction caches: `DIRECTION_CACHE_LIMIT` (4,096) each; trace options per prepared state: `TRACE_OPTIONS_CACHE_LIMIT` (256), keyed by stop radius, ghost, channel, normalization and capture |
 | `analysis/mtf/mtfTracing.ts` | Per prepared state, `MTF_INDEX_TABLE_CACHE_LIMIT` (64) wavelength index tables |
-| `analysis/pupils/aimedPupil.ts` | Per prepared state, `FIELD_MODEL_CACHE_LIMIT` (64) aim field models keyed by every launch input; a hit returns the bits a fresh build would |
+| `analysis/pupils/aimedPupil.ts` | Per prepared state, `FIELD_MODEL_CACHE_LIMIT` (64) aim field models keyed by every launch input. Each lattice weakly owns one model key and prepared-state association for safe reuse as a seed |
 | `perspective/analysis/vignetting.ts` | Per state, `MAX_REFERENCE_CACHE_ENTRIES_PER_STATE` (64) zero-center references, keyed by context, aperture, pupil/channel and chief sampling |
 | `trace/rayClassification.ts` | One reusable bounds record per compiled surface; aperture changes recompute it |
 | `geometry/surfaceProfile.ts` | Frozen coefficients weakly own one Horner compilation and the last-radius profile |
-| `chromatic/indexResolver.ts`, `trace/bulkAbsorption.ts` | Weak descriptor/lens identities; one coefficient vector or fixed per-element table per owner |
+| `chromatic/indexResolver.ts` | Weak dispersion descriptor → one coefficient vector. Weak compiled lens → one reference-line table by element |
+| `trace/bulkAbsorption.ts` | Weak compiled lens → one absorption table by element |
 
 Capped per-state maps evict the oldest insertion; eviction recomputes pure results without invalidating request-held records.
 Lookup tables in the registry are immutable after construction. Request-local stores live with their context:

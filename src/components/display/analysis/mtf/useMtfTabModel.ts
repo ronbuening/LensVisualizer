@@ -10,7 +10,12 @@ import type { MtfAxialVignetting, MtfRequestOptions, MtfResult } from "../../../
 import { createAnalysisRequest } from "../../../../optics/analysis.js";
 import type { AnalysisComputationContext, AnalysisRequest } from "../../../../optics/analysis.js";
 import type { PreparedOpticalState } from "../../../../optics/types.js";
-import { assessMtfDataLimitations, assessMtfSupport, resolveMtfSpectrum } from "../../../../optics/mtf.js";
+import {
+  assessMtfDataLimitations,
+  assessMtfSupport,
+  resolveMtfMethod,
+  resolveMtfSpectrum,
+} from "../../../../optics/mtf.js";
 import { isFiniteOnlyFocus } from "../../../../optics/optics.js";
 import { useMtfSweep } from "../../../hooks/useMtfApertureSweep.js";
 import { useMtfComputation } from "../../../hooks/useMtfComputation.js";
@@ -33,6 +38,7 @@ import { mtfSweepFields, mtfSweepLabel } from "./mtfPresentation.js";
 export interface MtfSharedOptions {
   zoomSweepAvailable: boolean;
   comparisonFNumbers: readonly MtfComparisonFNumber[];
+  diffractionUnavailable?: string | null;
 }
 
 export interface MtfTabModelInput {
@@ -94,14 +100,18 @@ export function useMtfChartRequest(
   request: AnalysisRequest,
   preferences: MtfPreferences,
   movementActive = false,
+  comparisonDiffractionUnavailable?: string | null,
 ) {
   const spectrum = useMemo(
     () => resolveMtfSpectrum(preparedState, preferences.spectrum, preferences.wavelengthNm),
     [preparedState, preferences.spectrum, preferences.wavelengthNm],
   );
+  const resolved = resolveMtfMethod(preparedState, preferences.method);
+  const diffractionUnavailable = comparisonDiffractionUnavailable ?? resolved.diffractionUnavailable;
+  const method = diffractionUnavailable ? "geometric" : resolved.method;
   const options: MtfRequestOptions = useMemo(
     () => ({
-      method: preferences.method,
+      method,
       ...(spectrum.spectrum === "single"
         ? { spectrum: "single" as const, wavelengthNm: preferences.wavelengthNm }
         : { spectrum: spectrum.spectrum }),
@@ -111,7 +121,7 @@ export function useMtfChartRequest(
       movementActive: request.pose?.active ?? movementActive,
     }),
     [
-      preferences.method,
+      method,
       preferences.focus,
       preferences.maxGridSize,
       preferences.fieldStepPercent,
@@ -122,7 +132,7 @@ export function useMtfChartRequest(
     ],
   );
   const support = useMemo(() => assessMtfSupport(request, options), [request, options]);
-  return { spectrum, options, support };
+  return { spectrum, options, support, diffractionUnavailable };
 }
 
 /**
@@ -158,7 +168,13 @@ export default function useMtfTabModel({
       }),
     [analysisContext, preparedState, focalLengthMm, currentEPSD, currentPhysStopSD],
   );
-  const { spectrum, options, support } = useMtfChartRequest(preparedState, request, preferences, movementActive);
+  const { spectrum, options, support, diffractionUnavailable } = useMtfChartRequest(
+    preparedState,
+    request,
+    preferences,
+    movementActive,
+    shared?.diffractionUnavailable,
+  );
   const comparisonFNumbers = shared?.comparisonFNumbers ?? mtfComparisonFNumbers(fNumber, L.maxFstop);
   const comparisonFNumber = preferences.comparisonFNumber;
   const comparisonAvailable = comparisonFNumbers.includes(comparisonFNumber);
@@ -318,7 +334,7 @@ export default function useMtfTabModel({
   const emptySweepResult: MtfResult | null =
     sweepSamples.length || mainShown
       ? {
-          method: preferences.method,
+          method: options.method,
           spectrum: spectrum.spectrum,
           support,
           frequenciesPerMm: [...preferences.frequencies],
@@ -394,6 +410,7 @@ export default function useMtfTabModel({
     preferences,
     updatePreferences,
     sharedSettings,
+    comparisonWorkspace: shared !== undefined,
     restoreStoredSettings,
     zoomSweepAvailable,
     chartRef,
@@ -403,6 +420,7 @@ export default function useMtfTabModel({
     spectrum,
     options,
     support,
+    diffractionUnavailable,
     comparisonFNumbers,
     comparisonFNumber,
     comparisonAperture,

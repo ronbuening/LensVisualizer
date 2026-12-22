@@ -10,6 +10,7 @@ import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJo
 import { AnalysisPending } from "./analysisUi.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
+import { isInfinityFocus } from "../../../optics/optics.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
 import type { AnalysisComputationContext } from "../../../optics/analysis.js";
 import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
@@ -123,6 +124,10 @@ function CenteredComaTab({
     sagittalComa: sagittalComaResult,
     pointCloudPreview: comaPreviewResult,
   } = analysis;
+  const annularPreview = comaPreviewResult?.fields.some(({ reference }) => reference === "annulus-pair") ?? false;
+  const annularMeridional = comaResult ? comaResult.reference === "annulus-pair" : annularPreview;
+  const annularSagittal = sagittalComaResult ? sagittalComaResult.reference === "annulus-pair" : annularPreview;
+  const annular = annularPreview || annularMeridional || annularSagittal;
   const defaultFieldLabel = `${Math.round(L.offAxisFieldFrac * 100)}%`;
 
   return (
@@ -137,7 +142,25 @@ function CenteredComaTab({
           />
         )}
 
+        {L.isFoldedOptics || annular ? (
+          <div style={{ color: t.muted, lineHeight: 1.5 }}>
+            {textRun(
+              annular
+                ? "The coma centre is the mean image point of two opposite rays at the annulus reference zone. Fields are unavailable wherever either reference ray is lost. "
+                : null,
+              L.isFoldedOptics ? "Rays that leave the design path are excluded as off-path. " : null,
+              L.isFoldedOptics && annular
+                ? "The model uses the authored blocker as its central obstruction. A ray may be excluded as off-path where the real secondary would have blocked it. "
+                : null,
+              L.isFoldedOptics && !isInfinityFocus(L, focusT)
+                ? "The object is still at infinity at this focus setting. The ray fans and spot footprints include defocus."
+                : null,
+            )}
+          </div>
+        ) : null}
+
         <ComaPreviewSection
+          annular={annularPreview}
           result={comaPreviewResult}
           expanded={sections.preview}
           onToggle={() => toggleSection("preview")}
@@ -145,6 +168,8 @@ function CenteredComaTab({
         />
 
         <MeridionalComaSection
+          annular={annularMeridional}
+          folded={L.isFoldedOptics}
           result={comaResult}
           expanded={sections.meridional}
           onToggle={() => toggleSection("meridional")}
@@ -152,6 +177,8 @@ function CenteredComaTab({
         />
 
         <SagittalComaSection
+          annular={annularSagittal}
+          folded={L.isFoldedOptics}
           result={sagittalComaResult}
           expanded={sections.sagittal}
           onToggle={() => toggleSection("sagittal")}

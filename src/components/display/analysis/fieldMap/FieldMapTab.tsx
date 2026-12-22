@@ -12,6 +12,7 @@ import {
   type AnalysisComputationContext,
   type FieldMapFrame,
 } from "../../../../optics/analysis.js";
+import { stopInnerBlockedSemiDiameter } from "../../../../optics/optics.js";
 import type { PreparedOpticalState } from "../../../../optics/types.js";
 import type { RuntimeLens } from "../../../../types/optics.js";
 import type { Theme } from "../../../../types/theme.js";
@@ -33,7 +34,7 @@ import { useFieldMapView } from "../../../../utils/state/useFieldMapView.js";
 import { textRun } from "../../../../utils/text.js";
 import type { AnalysisDrawerInputs } from "../../../layout/lensDiagram/analysisTabRenderers.js";
 import { AnalysisEmptyState } from "../analysisUi.js";
-import { formatCompactTick } from "../charts/chartMath.js";
+import { formatCompactTick, formatTickAtSpacing } from "../charts/chartMath.js";
 import MtfDataWarning from "../mtf/MtfDataWarning.js";
 import FieldMapSvg, { type FieldMapProbe } from "./FieldMapSvg.js";
 import { fieldMapRamp, rampColor, rampPosition } from "./fieldMapColor.js";
@@ -42,6 +43,7 @@ import {
   fieldMapBands,
   fieldMapContours,
   fieldMapDomain,
+  fieldMapMetric,
   formatFieldMapValue,
   type FieldMapMetricId,
 } from "./fieldMapMetrics.js";
@@ -106,6 +108,7 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
   );
   const drawable = layers.some((layer) => layer.profile);
   const usesMtf = [linesId, fillId].some((id) => id === "mtfSagittal" || id === "mtfTangential");
+  const obstructedStop = stopInnerBlockedSemiDiameter(L) > 0;
 
   const selectStyle: CSSProperties = {
     background: t.toggleBg,
@@ -133,7 +136,7 @@ export default function FieldMapTab({ L, t, preparedState, analysisContext, inpu
         <option value="">None</option>
         {FIELD_MAP_METRICS.map((metric) => (
           <option key={metric.id} value={metric.id}>
-            {metric.label}
+            {fieldMapMetric(metric.id, obstructedStop).label}
           </option>
         ))}
       </select>
@@ -343,8 +346,10 @@ function FieldMapLegend({
   t: Theme;
 }) {
   const spacing = lines?.profile ? fieldMapContours(lines.metric, lines.profile, detail) : null;
-  const step = (layer: FieldMapLayer, value: number) =>
-    `${formatCompactTick(value)}${layer.metric.unit === "%" ? "%" : layer.metric.unit ? ` ${layer.metric.unit}` : ""}`;
+  const step = (layer: FieldMapLayer, value: number, contour = false) => {
+    const text = contour && value < 0.01 ? formatTickAtSpacing(value, value) : formatCompactTick(value);
+    return `${text}${layer.metric.unit === "%" ? "%" : layer.metric.unit ? ` ${layer.metric.unit}` : ""}`;
+  };
   const domain = fill?.profile ? fieldMapDomain(fill.metric, fill.profile, scale) : null;
   const ramp = fieldMapRamp(t, palette, fill?.metric.signed ?? false);
   const banding = fill?.profile && shading === "bands" ? fieldMapBands(fill.metric, fill.profile, detail, scale) : null;
@@ -387,9 +392,9 @@ function FieldMapLegend({
           <span>
             {textRun(
               lines.label,
-              spacing?.indexStep ? ` contours every ${step(lines, spacing.indexStep)}` : " contours",
+              spacing?.indexStep ? ` contours every ${step(lines, spacing.indexStep, true)}` : " contours",
               spacing && spacing.lineStep < spacing.indexStep
-                ? `, finer lines every ${step(lines, spacing.lineStep)}`
+                ? `, finer lines every ${step(lines, spacing.lineStep, true)}`
                 : "",
             )}
           </span>

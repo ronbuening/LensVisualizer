@@ -1,15 +1,19 @@
 /** Panel readouts shared by the analysis worker and the synchronous fallback. */
 import {
+  AnalysisSectionUnavailableError,
+  analysisSectionAvailability,
   createAnalysisRequest,
   computeLongitudinalChromaticFocus,
   MARGINAL_PUPIL_FRACTIONS,
   type AnalysisComputationContext,
+  type AnalysisSectionId,
 } from "../../optics/analysis.js";
 import {
   isFiniteOnlyFocus,
   obstructionAwareRayFractionsForDensity,
   prepareRuntimeState,
   stateWithZ,
+  stopInnerBlockedSemiDiameter,
 } from "../../optics/optics.js";
 import type { ChromaticChannel, RuntimeLens } from "../../types/optics.js";
 
@@ -43,6 +47,7 @@ function longitudinalFractionsForDisplay(L: RuntimeLens, currentEPSD: number): n
  */
 export function computeDiagramLocaSpread(L: RuntimeLens, state: DiagramLocaState) {
   if (isFiniteOnlyFocus(L)) return null;
+  if (L.isFoldedOptics && !analysisSectionAvailability("chromatic", null, L).available) return null;
   const { focusT, zoomT, aberrationT, zPos, currentEPSD, currentPhysStopSD, channels } = state;
   return (
     computeLongitudinalChromaticFocus(
@@ -52,13 +57,49 @@ export function computeDiagramLocaSpread(L: RuntimeLens, state: DiagramLocaState
         currentEPSD,
         currentPhysStopSD,
       }),
-      { channels, longitudinalFractions: longitudinalFractionsForDisplay(L, currentEPSD) },
+      {
+        channels,
+        longitudinalFractions:
+          L.isFoldedOptics && stopInnerBlockedSemiDiameter(L) > 0
+            ? undefined
+            : longitudinalFractionsForDisplay(L, currentEPSD),
+      },
     )?.spread ?? null
   );
 }
 
 export type AnalysisMethod = Extract<keyof AnalysisComputationContext, `compute${string}`>;
 type FullResults = { [M in AnalysisMethod]: ReturnType<AnalysisComputationContext[M]> };
+type AnalysisAccessors = { [M in AnalysisMethod]: () => FullResults[M] };
+
+const JOB_SECTIONS: Record<AnalysisMethod, readonly AnalysisSectionId[]> = {
+  computeFocusBreathingSeries: ["breathing"],
+  computeOpticalSummary: ["summary"],
+  computeBothPupilAberrationProfiles: ["pupils"],
+  computeBokehPreviewPair: ["bokeh"],
+  computeBestFocusZ: ["spherical-aberration"],
+  computeSphericalAberration: ["spherical-aberration"],
+  computeSAProfile: ["spherical-aberration"],
+  computeSphericalAberrationBlurCharacter: ["spherical-aberration"],
+  computeFieldCurvatureBundle: ["field-curvature"],
+  computeChromaticFieldFocusSummary: ["chromatic", "field-curvature"],
+  computeChromaticAnalysis: ["chromatic"],
+  computeChromaticRayFanAnalysis: ["chromatic"],
+  computeIntrinsicLongitudinalChromaticFocus: ["chromatic"],
+  computeComaAnalysis: ["coma"],
+  computeDistortionCurve: ["distortion"],
+  computeDistortionFieldGrid: ["distortion"],
+  computeVignettingCurve: ["vignetting"],
+  computePerspectiveFocusAnalysis: [],
+  computePerspectiveFieldAberrations: ["field-curvature", "coma"],
+  computePerspectiveChromaticAnalysis: ["chromatic"],
+  computePerspectiveDistortionAnalysis: ["distortion"],
+  computePerspectiveVignettingAnalysis: ["vignetting"],
+  computePerspectivePupilAnalysis: ["pupils"],
+  computeFieldMapShiftFieldCurvature: ["field-curvature"],
+  computeFieldMapShiftVignetting: ["vignetting"],
+  computeFieldMapShiftChromatic: ["chromatic"],
+};
 
 // A leaf keeps the original value. A nested selection applies to each sample in array order.
 type Fields<T> =
@@ -111,37 +152,58 @@ const verticalDisplacement = { vMm: true } as const;
 const apparentPupil = { displacementFromPosedIntrinsic: verticalDisplacement } as const;
 const residual = { opticalResidual: verticalDisplacement } as const;
 
+const comaReply = {
+  meridionalComa: { ...comaFan, samples: { ...comaRay, imageHeight: true, relativeImageHeight: true } },
+  sagittalComa: { ...comaFan, samples: { ...comaRay, imageX: true, relativeImageX: true } },
+  pointCloudPreview: {
+    sharedSpotHalfRangeMm: true,
+    usableFieldCount: true,
+    fields: {
+      fieldFraction: true,
+      label: true,
+      fieldAngleDeg: true,
+      usable: true,
+      minRelativeTangentialImageHeight: true,
+      maxRelativeTangentialImageHeight: true,
+      minRelativeSagittalImageHeight: true,
+      maxRelativeSagittalImageHeight: true,
+      centroidTangentialImageHeight: true,
+      centroidSagittalImageHeight: true,
+      rmsRadiusMm: true,
+      rmsRadiusUm: true,
+      tangentialSpanUm: true,
+      sagittalSpanUm: true,
+      tailDirection: true,
+      tailSkewRatio: true,
+      sagittalToTangentialRatio: true,
+      points: { index: true, tangentialImageHeight: true, sagittalImageHeight: true, weight: true },
+    },
+  },
+} as const;
+
+const pathComaAccounting = {
+  reference: true,
+  obstructedSampleCount: true,
+  straySampleCount: true,
+  clippedSampleCount: true,
+  blockedSampleCount: true,
+  unaimedSampleCount: true,
+} as const;
+const pathComaFan = { ...pathComaAccounting, outerPairPupilFraction: true, evenOuterDeltaMm: true } as const;
+const pathComaSpot = { ...pathComaAccounting, sampleCount: true } as const;
+const pathComaReply = {
+  meridionalComa: { ...comaReply.meridionalComa, ...pathComaFan },
+  sagittalComa: { ...comaReply.sagittalComa, ...pathComaFan },
+  pointCloudPreview: {
+    ...comaReply.pointCloudPreview,
+    fields: { ...comaReply.pointCloudPreview.fields, ...pathComaSpot },
+  },
+} as const satisfies Fields<FullResults["computeComaAnalysis"]>;
+
 // Explicit selections keep new engine diagnostics from silently growing worker replies.
 const replyFields = {
   computeBokehPreviewPair: { infinity: bokehGrid, nearFocus: bokehGrid },
-  computeComaAnalysis: {
-    meridionalComa: { ...comaFan, samples: { ...comaRay, imageHeight: true, relativeImageHeight: true } },
-    sagittalComa: { ...comaFan, samples: { ...comaRay, imageX: true, relativeImageX: true } },
-    pointCloudPreview: {
-      sharedSpotHalfRangeMm: true,
-      usableFieldCount: true,
-      fields: {
-        fieldFraction: true,
-        label: true,
-        fieldAngleDeg: true,
-        usable: true,
-        minRelativeTangentialImageHeight: true,
-        maxRelativeTangentialImageHeight: true,
-        minRelativeSagittalImageHeight: true,
-        maxRelativeSagittalImageHeight: true,
-        centroidTangentialImageHeight: true,
-        centroidSagittalImageHeight: true,
-        rmsRadiusMm: true,
-        rmsRadiusUm: true,
-        tangentialSpanUm: true,
-        sagittalSpanUm: true,
-        tailDirection: true,
-        tailSkewRatio: true,
-        sagittalToTangentialRatio: true,
-        points: { index: true, tangentialImageHeight: true, sagittalImageHeight: true, weight: true },
-      },
-    },
-  },
+  computeComaAnalysis: comaReply,
   computePerspectiveFocusAnalysis: {
     usableSampleCount: true,
     samples: {
@@ -252,8 +314,26 @@ const replyFields = {
 } as const satisfies { [M in AnalysisMethod]?: Fields<FullResults[M]> };
 
 type ReplyFields = typeof replyFields;
+type ComaFull = FullResults["computeComaAnalysis"];
+type ComaSpot = NonNullable<ComaFull["pointCloudPreview"]>;
+type ComaFanReply<Fan, S> =
+  | (Selected<NonNullable<Fan>, S> & Partial<Selected<NonNullable<Fan>, typeof pathComaFan>>)
+  | null;
+type ComaSpotReply = Selected<ComaSpot["fields"][number], typeof comaReply.pointCloudPreview.fields> &
+  Partial<Selected<ComaSpot["fields"][number], typeof pathComaSpot>>;
+type ComaReply = {
+  meridionalComa: ComaFanReply<ComaFull["meridionalComa"], typeof comaReply.meridionalComa>;
+  sagittalComa: ComaFanReply<ComaFull["sagittalComa"], typeof comaReply.sagittalComa>;
+  pointCloudPreview:
+    | (Pick<ComaSpot, "sharedSpotHalfRangeMm" | "usableFieldCount"> & { fields: ComaSpotReply[] })
+    | null;
+};
 type WorkerResults = {
-  [K in AnalysisMethod]: K extends keyof ReplyFields ? Selected<FullResults[K], ReplyFields[K]> : FullResults[K];
+  [K in AnalysisMethod]: K extends "computeComaAnalysis"
+    ? ComaReply
+    : K extends keyof ReplyFields
+      ? Selected<FullResults[K], ReplyFields[K]>
+      : FullResults[K];
 } & { computeDiagramLocaSpread: ReturnType<typeof computeDiagramLocaSpread> };
 export type AnalysisWorkerMethod = keyof WorkerResults;
 export type AnalysisResult<M extends AnalysisWorkerMethod> = WorkerResults[M];
@@ -300,7 +380,11 @@ function selectFields(value: unknown, selection: FieldSelection): unknown {
  */
 export function projectAnalysisResult<M extends AnalysisMethod>(method: M, result: FullResults[M]): AnalysisResult<M> {
   const selections: Partial<Record<AnalysisMethod, FieldSelection>> = replyFields;
-  return selectFields(result, selections[method] ?? true) as AnalysisResult<M>;
+  const selection =
+    method === "computeComaAnalysis" && (result as ComaFull).pathAccounting
+      ? pathComaReply
+      : (selections[method] ?? true);
+  return selectFields(result, selection) as AnalysisResult<M>;
 }
 
 /**
@@ -310,8 +394,24 @@ export function projectAnalysisResult<M extends AnalysisMethod>(method: M, resul
  * @returns the projected reply for that accessor
  */
 export function computeAnalysisResult<M extends AnalysisMethod>(
-  context: { [K in AnalysisMethod]: () => FullResults[K] },
+  context: Pick<AnalysisComputationContext, "sectionAvailability" | "perspectiveTraceContext"> & AnalysisAccessors,
   method: M,
 ): AnalysisResult<M> {
-  return projectAnalysisResult(method, context[method]());
+  const sections = JOB_SECTIONS[method].map(context.sectionAvailability);
+  const refusal = sections.find((section) => section.unsupportedPath);
+  const combinedPerspectiveField = method === "computePerspectiveFieldAberrations";
+  // The perspective field job serves two independently displayed sections.
+  if (refusal?.reason && (!combinedPerspectiveField || sections.every((section) => section.unsupportedPath))) {
+    throw new AnalysisSectionUnavailableError(refusal.section, refusal.reason);
+  }
+  const trace = context.perspectiveTraceContext;
+  // Reopening a section for centered optics does not enable full moved-path tracing.
+  if (combinedPerspectiveField && trace?.pose.active && trace.state.traceGeometry.traversal.kind === "generalized") {
+    throw new AnalysisSectionUnavailableError(
+      "field-curvature",
+      "Fixed-sensor field analysis is not available for this optical path while tilt or shift is active.",
+    );
+  }
+  const accessors: AnalysisAccessors = context;
+  return projectAnalysisResult(method, accessors[method]());
 }

@@ -299,7 +299,8 @@ When refactoring:
   round trip byte-identical in both versions; it fails with every case it found. Run it alone with
   `npx vitest run --config vitest.tooling.config.js __tests__/scripts/convertLensDataCorpus.test.ts`.
 - Add fixture-backed optics tests whenever changing `SurfaceData.interaction`, `innerSd`, `opticalPath`, generalized
-  stop tracing, generalized image-plane intersection, obstruction-aware sampling, or folded analysis gating. Prefer
+  stop tracing, generalized image-plane intersection, obstruction-aware sampling, or the per-section availability
+  registry in `analysis/analysisMovementSupport.ts`. Prefer
   hidden reference fixtures under `src/lens-data/reference/` for canonical mirror/telescope behavior.
 - For folded off-axis changes, include chief-ray reachability, image-height magnitude against the expected small-field
   reference, positive/negative field symmetry, and a representative non-folded refractive snapshot so ordinary

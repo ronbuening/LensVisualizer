@@ -23,6 +23,18 @@ Non-obvious constraints and failure modes: one trap per bullet, with the full ru
   launch, which centres a pupil fan, but never trace it to the image as a field reference: use the annulus reference
   rays, and count a ray as reaching the image only when it follows the designed hit sequence, because a ray through the
   primary's perforation lands on the image plane too (`architecture/optics-engine.md`, Obstructed Stops).
+- A generalized (folded) trace already ends on the image surface. Adding `u·d` from the last array surface, as the
+  sequential helpers do, is wrong whenever the last authored gap is not zero, and the last array surface is often not
+  the last surface the ray meets. Land folded rays with `foldedImageLanding`, and re-land on a shifted sensor from the
+  final physical hit (`architecture/optics-engine.md`, Obstructed Stops).
+- A loop or interaction-limit exit can already be off-path. Use `DesignPath.classify` before charging a failed
+  trace to unresolved beam flux ([Obstructed Stops](architecture/optics-engine.md#obstructed-stops)).
+- The annulus pair's plate scale on a defocused plane varies with the sensor position. Keep it out of EFL and
+  focus-breathing readouts ([Distortion](architecture/optics-engine.md#distortion)).
+- `traceParaxialSurfaces` follows construction order and cannot measure folded power. Use the folded cardinal
+  solver where supported ([Cardinal Elements](architecture/optics-engine.md#cardinal-elements)).
+- A positive obstruction estimate can describe an iris closed over the obstruction. Use `annularStopZone` to
+  identify a usable annulus ([Obstructed Stops](architecture/optics-engine.md#obstructed-stops)).
 - Never reach the image with `y + u·d` or a bare `skewImagePlaneIntercept` transfer in new code: pass the lens's
   `imageSurface` (null when flat) so a curved sensor lands rays on its surface, and keep the flat branch verbatim
   (`architecture/optics-engine.md`, Image Surface).

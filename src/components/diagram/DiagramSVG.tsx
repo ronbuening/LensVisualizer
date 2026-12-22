@@ -67,7 +67,9 @@ interface DiagramSVGProps {
   showCardinalTotalTrack?: boolean;
   cardinalElements?: CardinalElements | null;
   foldedHitOrderLabels?: string[];
+  focusT?: number;
   zoomT: number;
+  aberrationT?: number;
   act: number | null;
   onHover: (eid: number | null) => void;
   onSelect: (eid: number | null) => void;
@@ -139,7 +141,9 @@ const DiagramSVG = memo(function DiagramSVG({
   showCardinalTotalTrack = true,
   cardinalElements,
   foldedHitOrderLabels = [],
+  focusT,
   zoomT,
+  aberrationT,
   act,
   onHover,
   onSelect,
@@ -302,7 +306,9 @@ const DiagramSVG = memo(function DiagramSVG({
         showCardinalTotalTrack={showCardinalTotalTrack}
         cardinalElements={cardinalElements}
         foldedHitOrderLabels={foldedHitOrderLabels}
+        focusT={focusT}
         zoomT={zoomT}
+        aberrationT={aberrationT}
         act={act}
         flashVisible={flashVisible}
         flashKey={flashKey}

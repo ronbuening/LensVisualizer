@@ -47,6 +47,7 @@ describe("chromatic analysis helpers", () => {
       currentEPSD: L.EP.epSD,
       currentPhysStopSD: L.EP.epSD,
     });
+    expect(computeLongitudinalChromaticFocus(request)?.imagePlaneZ).toBe(state.imgZ);
     const result = computeChromaticRayFanAnalysis(request);
     const offAxis = result.spreads.offAxis!;
     const onAxis = result.spreads.onAxis!;

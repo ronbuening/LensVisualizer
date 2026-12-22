@@ -24,6 +24,9 @@ interface MtfControlsProps {
   t: Theme;
   /** Effective settings from resolveMtfPreferences, including lens-specific view fallback. */
   preferences: MtfPreferences;
+  method: MtfMethod;
+  diffractionUnavailable?: string | null;
+  folded?: boolean | "mixed";
   onChange: (patch: Partial<MtfPreferences>) => void;
   /** Photopic sweeps at 1 % and 2 % steps trace nine wavelengths for up to 101 fields. */
   slowFieldSteps: boolean;
@@ -67,11 +70,16 @@ const SPECTRUM_HELP = [
   "Single wavelength (Advanced): one chosen line from 435.8 to 656.3 nm; other than the native reference, it needs glass dispersion data.",
   "Lenses without enough glass dispersion data use the reference line.",
 ].join("\n");
-const FOCUS_HELP = [
-  "Best axial focus: moves the image plane to where the on-axis image is sharpest, as focusing a real lens does.",
-  "Design plane (auto): keeps the source's image plane unless it contradicts the lens's own prescription.",
-  "Design plane (always): the source's image plane as authored, even when it is out of focus.",
-].join("\n");
+const focusHelp = (folded: NonNullable<MtfControlsProps["folded"]>) =>
+  [
+    "Best axial focus: moves the image plane to where the on-axis image is sharpest, as focusing a real lens does.",
+    folded === "mixed"
+      ? "Design plane (auto): keeps the authored image plane on folded paths. For the refractive lens, it keeps the source's image plane unless it contradicts the lens's own prescription."
+      : folded
+        ? "Design plane (auto): keeps the authored image plane on folded paths."
+        : "Design plane (auto): keeps the source's image plane unless it contradicts the lens's own prescription.",
+    "Design plane (always): the source's image plane as authored, even when it is out of focus.",
+  ].join("\n");
 const SAMPLING_HELP = [
   "Pupil samples are positions on the real aperture stop, evenly spaced, as in OpticStudio with ray aiming and in CODE V.",
   "Standard: grids of up to 256 samples across the stop. Most fields converge well before that; vignetted beams near the edge of fast lenses can need it.",
@@ -87,6 +95,9 @@ const HELP_HOVER_DELAY_MS = 300;
 export default function MtfControls({
   t,
   preferences,
+  method,
+  diffractionUnavailable,
+  folded = false,
   onChange,
   slowFieldSteps,
   comparisonFNumbers,
@@ -117,10 +128,11 @@ export default function MtfControls({
         <Select
           t={t}
           label="MTF method"
-          help={METHOD_HELP}
+          help={diffractionUnavailable ?? METHOD_HELP}
           touchHelp={touchHelp}
           style={selectStyle}
-          value={preferences.method}
+          value={method}
+          disabledOption={diffractionUnavailable ? "diffraction" : undefined}
           options={METHODS}
           onChange={(method) => onChange({ method })}
         />
@@ -137,7 +149,7 @@ export default function MtfControls({
         <Select
           t={t}
           label="MTF image plane"
-          help={FOCUS_HELP}
+          help={focusHelp(folded)}
           touchHelp={touchHelp}
           style={selectStyle}
           value={preferences.focus}
@@ -217,18 +229,16 @@ export default function MtfControls({
           <ToggleGroup label="Diffraction reference" t={t}>
             <Toggle
               t={t}
-              active={preferences.diffractionLimit && preferences.method === "diffraction"}
-              disabled={preferences.method === "geometric"}
-              title={preferences.method === "geometric" ? "Requires diffraction method." : undefined}
+              active={preferences.diffractionLimit && method === "diffraction"}
+              disabled={method === "geometric"}
+              title={method === "geometric" ? "Requires diffraction method." : undefined}
               last
               onClick={() => onChange({ diffractionLimit: !preferences.diffractionLimit })}
             >
               Diffraction limit
             </Toggle>
           </ToggleGroup>
-          {preferences.method === "geometric" ? (
-            <span style={{ color: t.muted }}>Requires diffraction method.</span>
-          ) : null}
+          {method === "geometric" ? <span style={{ color: t.muted }}>Requires diffraction method.</span> : null}
         </span>
         {view !== "field" ? (
           <>
@@ -405,6 +415,7 @@ function Select<T extends string | number>({
   value,
   options,
   placeholder,
+  disabledOption,
   onChange,
 }: {
   t: Theme;
@@ -416,6 +427,7 @@ function Select<T extends string | number>({
   options: ReadonlyArray<[T, string]>;
   /** An unavailable stored choice stays explicit instead of displaying the first option. */
   placeholder?: string;
+  disabledOption?: T;
   onChange: (value: T) => void;
 }) {
   const selectRef = useRef<HTMLSelectElement | null>(null);
@@ -476,7 +488,7 @@ function Select<T extends string | number>({
           </option>
         ) : null}
         {options.map(([v, text]) => (
-          <option key={v} value={v}>
+          <option key={v} value={v} disabled={v === disabledOption}>
             {text}
           </option>
         ))}

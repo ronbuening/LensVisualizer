@@ -10,6 +10,7 @@ import { stateWithZ } from "../../../../optics/optics.js";
 import usePreparedAnalysisState from "../usePreparedAnalysisState.js";
 import type { PreparedOpticalState } from "../../../../optics/types.js";
 import type { AnalysisComputationContext } from "../../../../optics/analysis.js";
+import type { AnalysisResult } from "../../../hooks/analysisTransport.js";
 import type { RuntimeLens } from "../../../../types/optics.js";
 import type { FieldGeometryState } from "../../../../optics/fieldGeometry.js";
 
@@ -39,7 +40,7 @@ export default function useComaData({
   fieldGeometry,
   preparedState,
   analysisContext,
-}: Params) {
+}: Params): AnalysisResult<"computeComaAnalysis"> | undefined {
   const state = usePreparedAnalysisState({
     L,
     focusT,

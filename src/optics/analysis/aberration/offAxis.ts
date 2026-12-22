@@ -5,7 +5,7 @@
  * field-curvature, distortion, and vignetting analysis.
  */
 
-import type { PreparedGeometry } from "../../types.js";
+import type { PreparedGeometry, Vec3 } from "../../types.js";
 
 import { runtimeView } from "../../prescription/runtimeView.js";
 import type { AnalysisRequest } from "../request.js";
@@ -21,7 +21,7 @@ import {
   computeFieldGeometryAtState,
   solveChiefRayForRuntimeLens as solveChiefRay,
 } from "../../state/fieldAdapters.js";
-import { solveChiefRay as solvePreparedChiefRay } from "../../field/chiefRaySolve.js";
+import { channelTraceOptions, solveChiefRay as solvePreparedChiefRay } from "../../field/chiefRaySolve.js";
 import type { ChiefRaySolveResult } from "../../field/chiefRaySolve.js";
 import type { FieldGeometryState, VectorFieldRayLaunch } from "../../field/launch.js";
 import { prepareRayTrace } from "../../trace/rayAdapters.js";
@@ -30,8 +30,16 @@ import { isFisheyeProjection, projectionLaunchSlopeForField } from "../../field/
 import type { ChromaticChannel } from "../../../types/optics.js";
 import { bestRelativeFocusPlane } from "./shared.js";
 import type { TransverseFocusHit } from "./shared.js";
-import { prepareAimedPupilLaunch, prepareAimedPupilTrace } from "../pupils/aimedPupil.js";
+import { prepareAimedPupilHitTrace, prepareAimedPupilLaunch, prepareAimedPupilTrace } from "../pupils/aimedPupil.js";
 import type { AimedPupilLaunch, AimedPupilUnaimedReason } from "../pupils/aimedPupil.js";
+
+import { annularFieldReference } from "../../field/annularFieldReference.js";
+import { annularStopZoneForState, foldedDesignPathForState } from "../../field/geometry.js";
+import { foldedImageLanding } from "../../trace/foldedImageLanding.js";
+import { engineTraceToRuntimeSkewResult } from "../../trace/runtimeRayResult.js";
+import type { DesignPath } from "../../trace/designPath.js";
+import type { EngineTraceResult } from "../../trace/types.js";
+import { directionSlopes } from "../../trace/utils.js";
 
 /** Orientation of an orthogonal off-axis pupil fan. */
 export type OffAxisFanOrientation = "tangential" | "sagittal";
@@ -64,14 +72,21 @@ export interface OffAxisVectorFieldGeometry {
 /** Off-axis geometry that may be scalar or vector depending on projection domain. */
 export type ProjectionAwareOffAxisFieldGeometry = OffAxisFieldGeometry | OffAxisVectorFieldGeometry;
 
-/** Traced chief-ray sample and its image-plane intercept. */
-export interface OffAxisChiefRaySample {
+interface OffAxisLanding {
   trace: SkewRayTraceResult;
   imagePoint: SkewImagePlaneIntercept;
+  /** Folded rays and annular references re-land along the image normal, in mm. */
+  landAt?: (shiftMm: number) => SkewImagePlaneIntercept | null;
+}
+
+/** Traced chief-ray sample or whole annulus pair and its nominal intercept. */
+export interface OffAxisChiefRaySample extends OffAxisLanding {
+  reference?: "annulus-pair";
+  trace: SkewRayTraceResult & { terminalDirection?: Vec3 };
 }
 
 /** One traced pupil sample relative to an off-axis chief ray. */
-export interface OffAxisTracedSample {
+export interface OffAxisTracedSample extends OffAxisLanding {
   index: number;
   sourceSampleIndex: number;
   xFraction: number;
@@ -82,8 +97,6 @@ export interface OffAxisTracedSample {
   weight: number | null;
   launchX: number;
   launchY: number;
-  trace: SkewRayTraceResult;
-  imagePoint: SkewImagePlaneIntercept;
 }
 
 /** A pupil sample no ray could be aimed at; it is reported, never traced. */
@@ -100,6 +113,10 @@ export interface OffAxisBundle {
   validSampleCount: number;
   /** Aimed samples a rim behind the stop vignetted, or whose image point failed. */
   clippedSampleCount: number;
+  /** Generalized rays stopped by a central obstruction. */
+  obstructedSampleCount: number;
+  /** Generalized rays that reached the sensor by another optical path. */
+  straySampleCount: number;
   /** Samples whose target only rays already outside a clear aperture ahead of the stop could reach (vignetted there). */
   blockedSampleCount: number;
   /** Samples with no aimed ray, which are neither traced nor counted as clipped. */
@@ -180,7 +197,7 @@ export function computeOffAxisFieldGeometryParaxial(
   const uField = launch.uField;
   const yChief = -(bAtZoom(zoomT, L) / yRatio) * uField;
   const lastSurfZ = zPos[L.N - 1];
-  const imagePlaneZ = lastSurfZ + (L.S[L.N - 1]?.d ?? 0);
+  const imagePlaneZ = L.isFoldedOptics ? state.imgZ : lastSurfZ + (L.S[L.N - 1]?.d ?? 0);
   if (!isFinite(uField) || !isFinite(yChief) || !isFinite(imagePlaneZ)) return null;
 
   return {
@@ -229,7 +246,7 @@ export function computeOffAxisFieldGeometryScalar(
   const uField = launch.uField;
   const yChief = solveChiefRay(fieldAngleDeg, focusT, zoomT, L, geometry, aberrationT).yLaunch;
   const lastSurfZ = zPos[L.N - 1];
-  const imagePlaneZ = lastSurfZ + thick(L.N - 1, focusT, zoomT, L, aberrationT);
+  const imagePlaneZ = L.isFoldedOptics ? state.imgZ : lastSurfZ + thick(L.N - 1, focusT, zoomT, L, aberrationT);
   if (!isFinite(uField) || !isFinite(yChief) || !isFinite(imagePlaneZ)) return null;
 
   return {
@@ -321,7 +338,7 @@ function offAxisFieldGeometry(
   if (!isFinite(fieldAngleDeg) || fieldAngleDeg < 0) return null;
 
   const lastSurfZ = zPos[L.N - 1];
-  const imagePlaneZ = lastSurfZ + thick(L.N - 1, focusT, zoomT, L, aberrationT);
+  const imagePlaneZ = L.isFoldedOptics ? state.imgZ : lastSurfZ + thick(L.N - 1, focusT, zoomT, L, aberrationT);
   if (!isFinite(imagePlaneZ)) return null;
 
   const launch = projectionLaunchSlopeForField(L, fieldAngleDeg);
@@ -380,13 +397,95 @@ function prepareOffAxisTrace(
   });
 }
 
+function annularChiefRay(
+  request: AnalysisRequest,
+  geometry: ProjectionAwareOffAxisFieldGeometry,
+  channel?: ChromaticChannel,
+  design?: DesignPath,
+): OffAxisChiefRaySample | null {
+  const state = request.preparedGeometry;
+  const reference = annularFieldReference(
+    state,
+    {
+      fieldAngleDeg: geometry.fieldAngleDeg,
+      geometry: request.fieldGeometry ?? undefined,
+      stopSemiDiameterMm: request.aperture.stopSemiDiameterMm,
+      channel,
+    },
+    design,
+  );
+  if (!reference?.whole || !reference.direction) return null;
+  const { imagePoint, direction } = reference;
+  const transmission =
+    reference.rays.reduce((sum, ray) => sum + engineTraceToRuntimeSkewResult(ray, state.lens).transmission, 0) / 2;
+  return {
+    reference: "annulus-pair",
+    imagePoint,
+    landAt: reference.landAt,
+    trace: {
+      x: imagePoint.x,
+      y: imagePoint.y,
+      ...directionSlopes(direction),
+      terminalDirection: direction,
+      clipped: false,
+      transmission,
+    },
+  };
+}
+
+function offAxisDesignPath(request: AnalysisRequest, channel?: ChromaticChannel): DesignPath | null {
+  const state = request.preparedGeometry;
+  return foldedDesignPathForState(state, channelTraceOptions(state, channel));
+}
+
+function foldedOffAxisRay(state: PreparedGeometry, ray: EngineTraceResult<"hits">): OffAxisChiefRaySample | null {
+  const landAt = (shiftMm: number) => foldedImageLanding(state.traceGeometry, ray, shiftMm);
+  const imagePoint = landAt(0);
+  return imagePoint ? { imagePoint, landAt, trace: engineTraceToRuntimeSkewResult(ray, state.lens) } : null;
+}
+
 /**
- * Trace the chief ray for a scalar or vector off-axis geometry.
+ * Intercept a bundle ray at a sensor vertex specified in global z.
+ * A folded ray already ends on the sensor. An annular reference must move
+ * both rays independently because the bisector does not track their mean.
  *
- * @param geometry - off-axis field geometry
- * @param state - prepared geometry
+ * @param sample - surviving pupil ray or field reference
+ * @param geometry - nominal field and vertex coordinates
+ * @param state - prepared sensor surface and unit normal
+ * @param sensorZ - requested vertex z in mm
+ * @returns image coordinates in mm, or null without a forward landing
+ */
+export function offAxisSensorIntercept(
+  sample: OffAxisLanding,
+  geometry: ProjectionAwareOffAxisFieldGeometry,
+  state: PreparedGeometry,
+  sensorZ: number,
+): SkewImagePlaneIntercept | null {
+  if (sample.landAt) {
+    const dz = sensorZ - geometry.imagePlaneZ;
+    // A side-facing plane cannot move to a different z along its normal.
+    return sample.landAt(dz === 0 ? 0 : dz / state.imagePlane.normal[2]);
+  }
+  const { trace } = sample;
+  return skewImagePlaneIntercept(
+    trace.x,
+    trace.y,
+    trace.ux,
+    trace.uy,
+    geometry.lastSurfZ,
+    sensorZ,
+    state.lens.imageSurface,
+  );
+}
+
+/**
+ * Trace a clear chief or the whole annular pair at the active aperture.
+ *
+ * @param request - prepared geometry and current apertures
+ * @param geometry - scalar or vector off-axis field geometry
  * @param channel - optional chromatic channel
- * @returns traced chief ray and image point, or null when clipped
+ * @param prepared - optional reusable sequential chief tracer
+ * @returns nominal reference and landing, or null if the reference is incomplete
  */
 export function traceOffAxisChiefRay(
   request: AnalysisRequest,
@@ -394,6 +493,16 @@ export function traceOffAxisChiefRay(
   channel?: ChromaticChannel,
   prepared?: PreparedRayTrace,
 ): OffAxisChiefRaySample | null {
+  const state = request.preparedGeometry;
+  if (annularStopZoneForState(state)) return annularChiefRay(request, geometry, channel);
+  if (state.traceGeometry.traversal.kind === "generalized") {
+    const launch = prepareAimedPupilLaunch(request, [], geometry, channel);
+    if (launch?.chief.status !== "aimed") return null;
+    const path = offAxisDesignPath(request, channel);
+    if (!path) return null;
+    const ray = prepareAimedPupilHitTrace(state, launch, channel)(launch.chief);
+    return path.classify(ray) === "transmitted" ? foldedOffAxisRay(state, ray) : null;
+  }
   const entrancePupilSemiDiameter = request.aperture.entrancePupilSemiDiameterMm;
 
   const adapter = prepared ?? prepareOffAxisTrace(request, geometry, channel);
@@ -467,63 +576,115 @@ export function traceOffAxisBundleFromSamples(
 
   if (entrancePupilSemiDiameter <= 0 || L.N < 1) return null;
 
+  const state = request.preparedGeometry;
+  const annular = annularStopZoneForState(state) !== null;
   const launch = prepareAimedPupilLaunch(request, samples, geometry, channel);
-  if (launch === null || launch.chief.status !== "aimed") return null;
-  const tracer = prepareAimedPupilTrace(request.preparedGeometry, launch, channel);
+  if (launch === null || (!annular && launch.chief.status !== "aimed")) return null;
+  const folded = state.traceGeometry.traversal.kind === "generalized";
+  const designPath = folded ? offAxisDesignPath(request, channel) : null;
+  if (folded && !designPath) return null;
+  const tracing = designPath
+    ? { kind: "generalized" as const, path: designPath, trace: prepareAimedPupilHitTrace(state, launch, channel) }
+    : { kind: "sequential" as const, trace: prepareAimedPupilTrace(state, launch, channel) };
   const vector = isOffAxisVectorFieldGeometry(geometry);
-  // The reference chief is the launch's own (0, 0) ray, re-aimed through the stop centre at the channel's indices.
-  const chiefTrace = tracer.skew(launch.chief);
-  if (chiefTrace.clipped) return null;
-  const chiefImagePoint = skewImagePlaneIntercept(
-    chiefTrace.x,
-    chiefTrace.y,
-    chiefTrace.ux,
-    chiefTrace.uy,
-    geometry.lastSurfZ,
-    geometry.imagePlaneZ,
-    L.imageSurface,
-  );
-  if (chiefImagePoint === null) return null;
-  const chiefRay: OffAxisChiefRaySample = { trace: chiefTrace, imagePoint: chiefImagePoint };
-
-  const unaimedSamples: OffAxisUnaimedSample[] = [];
-  let blockedSampleCount = 0;
-  const tracedSamples = samples.flatMap((sample, position) => {
-    const ray = launch.rays[position];
-    if (ray.status === "unaimed") {
-      unaimedSamples.push({ sourceSampleIndex: sample.index, reason: ray.reason });
-      return [];
-    }
-    // A blocked ray is stopped by the rim it names before it reaches the stop: vignetted ahead of the stop.
-    if (ray.status === "blocked") {
-      blockedSampleCount++;
-      return [];
-    }
-    const trace = tracer.skew(ray);
-    if (trace.clipped) return [];
-
-    const imagePoint = skewImagePlaneIntercept(
-      trace.x,
-      trace.y,
-      trace.ux,
-      trace.uy,
+  let chiefRay: OffAxisChiefRaySample | null;
+  if (annular) {
+    chiefRay = annularChiefRay(request, geometry, channel, designPath ?? undefined);
+  } else if (launch.chief.status !== "aimed") {
+    return null;
+  } else if (tracing.kind === "generalized") {
+    const ray = tracing.trace(launch.chief);
+    chiefRay = tracing.path.classify(ray) === "transmitted" ? foldedOffAxisRay(state, ray) : null;
+  } else {
+    // The reference chief is the launch's own (0, 0) ray, re-aimed through the stop centre at the channel's indices.
+    const chiefTrace = tracing.trace.skew(launch.chief);
+    if (chiefTrace.clipped) return null;
+    const chiefImagePoint = skewImagePlaneIntercept(
+      chiefTrace.x,
+      chiefTrace.y,
+      chiefTrace.ux,
+      chiefTrace.uy,
       geometry.lastSurfZ,
       geometry.imagePlaneZ,
       L.imageSurface,
     );
-    if (imagePoint === null) return [];
+    chiefRay = chiefImagePoint === null ? null : { trace: chiefTrace, imagePoint: chiefImagePoint };
+  }
+  if (!chiefRay) return null;
 
-    // Scalar launches report their first-vertex-plane coordinates, vector launches their origin.
-    const [launchX, launchY] = vector ? [ray.origin[0], ray.origin[1]] : ray.launch;
-    return [mapTracedSample(sample, trace, imagePoint, launchX, launchY)];
-  });
+  const traceAnnular =
+    annular && tracing.kind === "sequential" ? prepareAimedPupilHitTrace(state, launch, channel) : null;
+  const unaimedSamples: OffAxisUnaimedSample[] = [];
+  let blockedSampleCount = 0;
+  let obstructedSampleCount = 0;
+  let straySampleCount = 0;
+  const recordRejectedSample = (
+    ray: Exclude<AimedPupilLaunch["rays"][number], { status: "aimed" }>,
+    sample: SkewBundleSourceSample,
+  ): [] => {
+    if (ray.status === "unaimed") unaimedSamples.push({ sourceSampleIndex: sample.index, reason: ray.reason });
+    else blockedSampleCount++;
+    return [];
+  };
+  const tracedSamples = samples.flatMap(
+    tracing.kind === "generalized"
+      ? (sample, position) => {
+          const ray = launch.rays[position];
+          if (ray.status !== "aimed") return recordRejectedSample(ray, sample);
+          const traced = tracing.trace(ray);
+          const classification = tracing.path.classify(traced);
+          if (classification === "obstructed") obstructedSampleCount++;
+          if (classification === "stray-path") straySampleCount++;
+          if (classification !== "transmitted") return [];
+          const landing = foldedOffAxisRay(state, traced);
+          if (!landing) return [];
+          const [launchX, launchY] = vector ? ray.origin : ray.launch;
+          const mapped = mapTracedSample(sample, landing.trace, landing.imagePoint, launchX, launchY);
+          mapped.landAt = landing.landAt;
+          return [mapped];
+        }
+      : (sample, position) => {
+          const ray = launch.rays[position];
+          if (ray.status !== "aimed") return recordRejectedSample(ray, sample);
+          const result = traceAnnular?.(ray);
+          if (result?.hits.some((hit) => hit.clipReason === "inner-hole")) {
+            obstructedSampleCount++;
+            return [];
+          }
+          const trace = result ? engineTraceToRuntimeSkewResult(result, state.lens) : tracing.trace.skew(ray);
+          if (trace.clipped) return [];
+
+          const imagePoint = skewImagePlaneIntercept(
+            trace.x,
+            trace.y,
+            trace.ux,
+            trace.uy,
+            geometry.lastSurfZ,
+            geometry.imagePlaneZ,
+            L.imageSurface,
+          );
+          if (imagePoint === null) return [];
+
+          // Scalar launches report their first-vertex-plane coordinates, vector launches their origin.
+          const [launchX, launchY] = vector ? ray.origin : ray.launch;
+          return [mapTracedSample(sample, trace, imagePoint, launchX, launchY)];
+        },
+  );
 
   return {
     geometry,
     chiefRay,
     sampleCount: samples.length,
     validSampleCount: tracedSamples.length,
-    clippedSampleCount: samples.length - tracedSamples.length - unaimedSamples.length - blockedSampleCount,
+    clippedSampleCount:
+      samples.length -
+      tracedSamples.length -
+      unaimedSamples.length -
+      blockedSampleCount -
+      obstructedSampleCount -
+      straySampleCount,
+    obstructedSampleCount,
+    straySampleCount,
     blockedSampleCount,
     unaimedSampleCount: unaimedSamples.length,
     unaimedSamples,
@@ -538,7 +699,7 @@ export function traceOffAxisBundleFromSamples(
  * @param orientation - tangential or sagittal fan direction
  * @param sampleCount - requested fan sample count
  * @param geometry - scalar or vector off-axis field geometry
- * @param state - prepared geometry
+ * @param request - prepared geometry and current apertures
  * @param channel - optional chromatic channel
  * @returns traced off-axis bundle, or null when chief ray fails
  */
@@ -557,7 +718,7 @@ export function traceOrthogonalOffAxisBundle(
  *
  * @param ringSamples - number of samples per circular-pupil ring
  * @param geometry - scalar or vector off-axis field geometry
- * @param state - prepared geometry
+ * @param request - prepared geometry and current apertures
  * @param channel - optional chromatic channel
  * @returns traced off-axis bundle, or null when chief ray fails
  */

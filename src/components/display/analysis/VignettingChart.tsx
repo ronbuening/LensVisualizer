@@ -21,11 +21,18 @@ import { AnalysisEmptyState } from "./analysisUi.js";
 interface VignettingChartProps {
   samples: VignettingSample[];
   t: Theme;
+  fractionalAngleTicks?: boolean;
   width?: number;
   height?: number;
 }
 
-export default function VignettingChart({ samples, t, width = 320, height = 220 }: VignettingChartProps) {
+export default function VignettingChart({
+  samples,
+  t,
+  fractionalAngleTicks,
+  width = 320,
+  height = 220,
+}: VignettingChartProps) {
   if (samples.length < 2) {
     return <AnalysisEmptyState t={t}>Not enough data to plot vignetting curve.</AnalysisEmptyState>;
   }
@@ -59,6 +66,8 @@ export default function VignettingChart({ samples, t, width = 320, height = 220 
   /* ── Axis tick values ── */
   const yTicks = niceTicks(yMin, yMax, 5, [0.1, 0.2, 0.25, 0.5, 1]);
   const xTicks = angleTicks(maxAngle);
+  const xInterval = xTicks[1] ?? 0;
+  const xPrecision = fractionalAngleTicks && xInterval > 0 ? Math.max(0, -Math.floor(Math.log10(xInterval))) : 0;
 
   /* ── Legend layout ── */
   const legendX = margin.left + plotW - 4;
@@ -72,7 +81,7 @@ export default function VignettingChart({ samples, t, width = 320, height = 220 
       yTicks={yTicks}
       xScale={xScale}
       yScale={yScale}
-      xTickLabel={(tick) => `${tick.toFixed(0)}°`}
+      xTickLabel={(tick) => `${Number(tick.toFixed(xPrecision))}°`}
       yTickLabel={formatUnitIntervalTick}
       xLabel="Field angle (°)"
       yLabel="Illumination"

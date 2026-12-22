@@ -94,9 +94,11 @@ Read the smallest relevant doc before changing an area. `agent_docs/README.md` i
 - Mirror/folded systems opt into `LensDataV2Input.opticalPath` and per-surface `interaction` / `innerSd`. Keep ordinary
   sequential defaults for refractive lenses, use explicit `surfaceOrder` when hit order is known, and route folded
   stop/chief-ray solves through the generalized tracer instead of sequential `stopAt` partial traces.
-- Folded-system complex analysis stays guarded until the specific path is mirror-safe: the drawer guards coma,
-  distortion, vignetting, and pupils, and field curvature/astigmatism stays section-guarded inside the Aberrations tab.
-  Details in `agent_docs/architecture/optics-engine.md`.
+- Folded and centrally obstructed analyses count design-path rays only (`foldedDesignPathForState`), take their field
+  reference from the annulus pair on an obstructed stop (`annularFieldReference`; no virtual chief ray) and land rays
+  with `foldedImageLanding`. Availability is per section in `analysis/analysisMovementSupport.ts`: side or tilted image
+  planes, diffraction MTF and finite-conjugate launch stay refused. Never run the sequential paraxial tracer or add the
+  last authored gap on a folded path (`agent_docs/architecture/optics-engine.md`, Mirror And Folded Optical Paths).
 - A curved sensor, film gate or focal surface is `LensDataV2Input.imageSurface` (shape only; flat is `null`). Reach the
   image through `skewImagePlaneIntercept(..., imageSurface)` or `landImageSurface*`, never `y + u·d`, and keep the flat
   branch verbatim (`agent_docs/architecture/optics-engine.md`, Image Surface).

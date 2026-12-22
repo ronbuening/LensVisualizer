@@ -23,7 +23,11 @@ import {
 import type { OffAxisFieldGeometry } from "../../../../src/optics/analysis/aberration/offAxis.js";
 import { CHROMATIC_CHANNEL_WAVELENGTH_NM } from "../../../../src/optics/chromatic/channels.js";
 import { computeAnalysisFieldGeometryAtState } from "../../../../src/optics/state/fieldAdapters.js";
+import { stopSemiDiameterForFNumber } from "../../../../src/optics/optics.js";
 import { runtimeView } from "../../../../src/optics/prescription/runtimeView.js";
+import { annularFieldReference } from "../../../../src/optics/field/annularFieldReference.js";
+import { annularReferenceImageHeight } from "../../../../src/optics/field/imageHeight.js";
+import { analysisSectionAvailability } from "../../../../src/optics/analysis/analysisMovementSupport.js";
 import { prepareStateSurfacesReal } from "../../../../src/optics/field/geometry.js";
 import SonyFE20Raw from "../../../../src/lens-data/sony/SonyFE20mmf18G.data.js";
 import PentaxFA31Raw from "../../../../src/lens-data/pentax/PentaxFA31mmf18ALLtd.data.js";
@@ -31,7 +35,11 @@ import type { ChromaticChannel, ImageSurfaceData } from "../../../../src/types/o
 import { computeChromaticRayFanAnalysis } from "../../../../src/optics/analysis/chromatic/rayFan.js";
 import { chromaticSpreadFromRays } from "../../../../src/optics/chromatic/zoneSelection.js";
 import { formatChromaticZone } from "../../../../src/components/display/analysis/chromaticChartUtils.js";
-import { constructionFixtureData } from "../constructionFixtures.js";
+import {
+  CATALOG_CONSTRUCTION_FIXTURES,
+  constructionFixtureData,
+  obstructedConcentricMirror,
+} from "../constructionFixtures.js";
 import {
   analysisRequestForLens,
   apertureAt,
@@ -514,7 +522,7 @@ describe("chromatic analysis on curved image surfaces", () => {
     const loca = computeLongitudinalChromaticFocus(request, { channels, longitudinalFractions: [fraction] })!;
     const green = loca.samples.find((sample) => sample.channel === "G")!;
     expect(green.imageHeightMm).toBe(axialRay.terminalPoint[1]);
-    expect(green.focusShiftMm).toBe(axialRay.terminalPoint[2] - axialRay.y / axialRay.uy - state.imgZ);
+    expect(green.focusShiftMm).toBe(-(axialRay.terminalPoint[2] - axialRay.y / axialRay.uy - state.imgZ));
   });
 
   it.each([false, undefined])(
@@ -559,5 +567,351 @@ describe("chromatic analysis on curved image surfaces", () => {
     expect(computeChromaticRayFanSpread(marginalRays, 50, 40, null)).toEqual(
       computeChromaticRayFanSpread(marginalRays, 50, 40),
     );
+  });
+});
+
+type MeridionalLine = { y: number; z: number; dy: number; dz: number };
+
+function atPlane(ray: MeridionalLine, z: number): MeridionalLine {
+  return { ...ray, y: ray.y + ((z - ray.z) * ray.dy) / ray.dz, z };
+}
+
+/** Intersect the vertex hemisphere directly, then use vector Snell or specular reflection. */
+function encounter(ray: MeridionalLine, vertex: number, radius: number, ratio?: number): MeridionalLine {
+  let hit = atPlane(ray, vertex);
+  let ny = 0;
+  let nz = 1;
+  if (Number.isFinite(radius)) {
+    const centre = vertex + radius;
+    const b = ray.y * ray.dy + (ray.z - centre) * ray.dz;
+    const root = Math.sqrt(b * b - (ray.y ** 2 + (ray.z - centre) ** 2 - radius ** 2));
+    const t = [-b - root, -b + root].find((t) => Math.sign(ray.z + t * ray.dz - centre) === -Math.sign(radius))!;
+    hit = { ...ray, y: ray.y + t * ray.dy, z: ray.z + t * ray.dz };
+    ny = hit.y / Math.abs(radius);
+    nz = (hit.z - centre) / Math.abs(radius);
+  }
+  let cosine = hit.dy * ny + hit.dz * nz;
+  if (ratio === undefined) return { ...hit, dy: hit.dy - 2 * cosine * ny, dz: hit.dz - 2 * cosine * nz };
+  if (cosine > 0) {
+    ny = -ny;
+    nz = -nz;
+    cosine = -cosine;
+  }
+  const normalFactor = ratio * cosine + Math.sqrt(1 - ratio ** 2 * (1 - cosine ** 2));
+  return { ...hit, dy: ratio * hit.dy - normalFactor * ny, dz: ratio * hit.dz - normalFactor * nz };
+}
+
+const spectralChannels = ["R", "G", "B", "V"] as const;
+const manginKey = "reference-mangin-second-surface-mirror";
+const maksutovKey = "reference-maksutov-cassegrain-meniscus";
+
+function independentFoldedRay(
+  key: typeof manginKey | typeof maksutovKey,
+  n: number,
+  stopHeight: number,
+  fieldDeg: number,
+): MeridionalLine {
+  const theta = (fieldDeg * Math.PI) / 180;
+  const incident = { y: stopHeight, z: 0, dy: -Math.sin(theta), dz: Math.cos(theta) };
+  if (key === manginKey) {
+    const glass = encounter(incident, 100, Infinity, 1 / n);
+    const reflected = encounter(glass, 110, -220);
+    return encounter(reflected, 100, Infinity, n);
+  }
+  const glass = encounter(incident, 10, 300, 1 / n);
+  const air = encounter(glass, 14, 218.276209663094, n);
+  return encounter(encounter(air, 100, -197.475701279528), 65, Infinity);
+}
+
+describe("folded chromatic evidence", () => {
+  const pureMirrors = [
+    ["annular obscured", () => build(CATALOG_CONSTRUCTION_FIXTURES["reference-annular-obscured-mirror"])],
+    ["obstructed concentric", obstructedConcentricMirror],
+  ] as const;
+
+  it.each(pureMirrors)("has zero longitudinal colour on the %s mirror", (_name, lens) => {
+    const focus = computeLongitudinalChromaticFocus(analysisRequestForLens(lens()));
+    assert(focus);
+    expect(focus.validChannelCount).toBe(4);
+    expect(focus.longitudinalSpreadMm).toBeLessThan(1e-6);
+    expect(focus.transverseSpreadMm).toBeLessThan(1e-6);
+  });
+
+  it.each(pureMirrors)("has zero lateral colour at every whole field on the %s mirror", (_name, lens) => {
+    const request = analysisRequestForLens(lens());
+    const result = computeLateralColorCurve(request, { fieldFractions: [0, 0.02, 0.04, 0.06] });
+    assert(result);
+    expect(result.usableFieldCount).toBe(4);
+    for (const field of result.fields) {
+      expect(field.validChannelCount).toBe(4);
+      expect(field.lateralSpreadMm).toBeLessThan(1e-6);
+    }
+  });
+
+  it.each(pureMirrors)("has identical spectral fans and labels the blocked core on the %s mirror", (_name, lens) => {
+    const fans = computeChromaticRayFanAnalysis(analysisRequestForLens(lens()), {
+      onAxisFractions: [-0.8, 0.1, 0.8],
+      offAxisFractions: [-0.8, 0.1, 0.8],
+      offAxisFieldFraction: 0.02,
+    });
+    for (const axis of ["onAxis", "offAxis"] as const) {
+      expect(fans.spreads[axis]?.imagePlaneHeightSpreadMm).toBeLessThan(1e-6);
+      expect(fans.spreads[axis]?.axialInterceptSpreadMm).toBeLessThan(1e-6);
+      const samples = fans.samples?.[axis];
+      assert(samples);
+      const transmitted = samples.filter((sample) => sample.status === "transmitted");
+      expect(transmitted.length).toBeGreaterThan(0);
+      for (const fraction of new Set(transmitted.map((sample) => sample.fraction))) {
+        const zone = transmitted.filter((sample) => sample.fraction === fraction);
+        expect(zone.map((sample) => sample.channel)).toEqual(spectralChannels);
+        const heights = zone.map((sample) => sample.imageHeightMm);
+        expect(heights.every((height) => height !== null)).toBe(true);
+        expect(finiteSpan(heights as number[])).toBeLessThan(1e-6);
+      }
+      expect(fans).toMatchObject({
+        samples: {
+          [axis]: expect.arrayContaining(
+            spectralChannels.map((channel) =>
+              expect.objectContaining({ channel, fraction: 0.1, status: "obstructed", imageHeightMm: null }),
+            ),
+          ),
+        },
+      });
+    }
+  });
+
+  it("labels direct arrivals through the Cassegrain perforation off-path", () => {
+    const request = analysisRequestForLens(build(CATALOG_CONSTRUCTION_FIXTURES["reference-cassegrain-back-focus"]));
+    const fans = computeChromaticRayFanAnalysis(request, {
+      offAxisFractions: Array.from({ length: 101 }, (_, i) => i / 50 - 1),
+      offAxisFieldFraction: 0.5,
+    });
+    expect(fans).toMatchObject({
+      samples: {
+        offAxis: expect.arrayContaining([expect.objectContaining({ status: "off-path", imageHeightMm: null })]),
+      },
+    });
+  });
+
+  it.each([manginKey, maksutovKey] as const)("matches independent signed axial focus on %s", (key) => {
+    const request = analysisRequestForLens(build(CATALOG_CONSTRUCTION_FIXTURES[key]));
+    const state = request.preparedGeometry;
+    const result = computeLongitudinalChromaticFocus(request, { longitudinalFractions: [0.9] });
+    assert(result);
+    const expected = spectralChannels.map((channel) => {
+      const n = state.lens.dispersion[1].indexAt(channel);
+      const ray = independentFoldedRay(key, n, 0.9 * request.aperture.stopSemiDiameterMm, 0);
+      return (ray.z - (ray.y * ray.dz) / ray.dy - state.imgZ) * Math.sign(ray.dz);
+    });
+    for (const [i, sample] of result.samples.entries()) {
+      expect(Math.abs(sample.focusShiftMm! - expected[i])).toBeLessThan(1e-6);
+    }
+    expect(Math.abs(result.longitudinalSpreadMm - finiteSpan(expected))).toBeLessThan(1e-6);
+    // Violet focuses sooner along the returning Mangin beam and later along the forward Maksutov beam.
+    const violetMinusRed = result.samples[3].focusShiftMm! - result.samples[0].focusShiftMm!;
+    expect(Math.sign(violetMinusRed)).toBe(key === manginKey ? -1 : 1);
+  });
+
+  it.each([manginKey, maksutovKey] as const)("matches independent lateral image heights on %s", (key) => {
+    const request = analysisRequestForLens(build(CATALOG_CONSTRUCTION_FIXTURES[key]));
+    const state = request.preparedGeometry;
+    // The Mangin has a clear chief. The Maksutov's authored stop and primary hole have radii of 12.5 and 8.1 mm.
+    const rho = key === manginKey ? 0 : (2 * (12.5 ** 3 - 8.1 ** 3)) / (3 * (12.5 ** 2 - 8.1 ** 2));
+    const result = computeLateralColorCurve(request, { fieldFractions: [0, 0.1, 0.2] });
+    assert(result);
+    expect(result.usableFieldCount).toBe(3);
+    for (const [index, field] of result.fields.entries()) {
+      const fieldAngleDeg = [0, 0.4, 0.8][index]; // 0%, 10%, and 20% of the prescribed 4° half field.
+      expect(field.fieldAngleDeg).toBeCloseTo(fieldAngleDeg, 12);
+      const expected = field.samples.map((sample) => {
+        const n = state.lens.dispersion[1].indexAt(sample.channel);
+        const heights = [-rho, rho].map(
+          (target) => atPlane(independentFoldedRay(key, n, target, fieldAngleDeg), state.imgZ).y,
+        );
+        const mean = (heights[0] + heights[1]) / 2;
+        expect(Math.abs(sample.imageHeightMm! - mean)).toBeLessThan(1e-6);
+        expect(sample.usable).toBe(true);
+        return mean;
+      });
+      expect(Math.abs(field.lateralSpreadMm! - finiteSpan(expected))).toBeLessThan(1e-6);
+    }
+  });
+
+  it.each([
+    { key: "reference-cassegrain-back-focus", fNumber: undefined, zone: 0.75, spreadUm: 0 },
+    { key: maksutovKey, fNumber: 5.5, zone: 1, spreadUm: 150.183739 },
+  ])("finds the common transmitted axial zone on $key at f/$fNumber", ({ key, fNumber, zone, spreadUm }) => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES[key]);
+    const request = createAnalysisRequest({
+      preparedState: prepareRuntimeState(lens, 0, 0),
+      currentEPSD: lens.EP.epSD,
+      currentPhysStopSD: fNumber === undefined ? lens.stopPhysSD : stopSemiDiameterForFNumber(fNumber, 0, lens),
+      dynamicEFL: lens.EFL,
+    });
+    const result = computeChromaticAnalysis(request).longitudinalFocus;
+    assert(result);
+    expect(result.marginalFraction).toBe(zone);
+    expect(result.spread.channels).toEqual(spectralChannels);
+    if (spreadUm === 0) expect(result.longitudinalSpreadUm).toBe(0);
+    else expect(Math.abs(result.longitudinalSpreadMm - spreadUm / 1000)).toBeLessThan(1e-6);
+    expect(result).toStrictEqual(computeLongitudinalChromaticFocus(request, { longitudinalFractions: [zone] }));
+    expect(computeLongitudinalChromaticFocus(request, { longitudinalFractions: [0.97] })).toBeNull();
+  });
+
+  it("ends the folded summary on an unreachable stop target and retains the diagnostic grid", () => {
+    const request = analysisRequestForLens(build(CATALOG_CONSTRUCTION_FIXTURES["minolta-af-reflex-500mm-f8"]));
+    const fractions = [1, 0.95];
+    expect(computeLongitudinalChromaticFocus(request, { longitudinalFractions: fractions })).toBeNull();
+    const fan = computeChromaticRayFanAnalysis(request, { onAxisFractions: fractions });
+    expect(fan.spreads.onAxis).toBeNull();
+    expect(fan.searchEnds.onAxis).toEqual({ fraction: 1, channel: "R", reason: "stop-unreachable" });
+    expect(
+      fan.samples?.onAxis
+        .filter(({ fraction, status }) => fraction === 0.95 && status === "transmitted")
+        .map(({ channel }) => channel),
+    ).toEqual(spectralChannels);
+  });
+
+  it("keeps the nonzero Mangin focus separation when every axial focus moves by 2 mm", () => {
+    const request = analysisRequestForLens(build(CATALOG_CONSTRUCTION_FIXTURES[manginKey]));
+    const state = request.preparedGeometry;
+    const options = { longitudinalFractions: [0.9] };
+    const nominal = computeLongitudinalChromaticFocus(request, options)!;
+    const shifted = computeLongitudinalChromaticFocus(
+      {
+        ...request,
+        preparedGeometry: stateWithZ(
+          state,
+          state.z.map((z) => z + 2),
+        ),
+      },
+      options,
+    )!;
+    const spectralFocus = spectralChannels.map((channel) => {
+      const ray = independentFoldedRay(
+        manginKey,
+        state.lens.dispersion[1].indexAt(channel),
+        0.9 * request.aperture.stopSemiDiameterMm,
+        0,
+      );
+      return ray.z - (ray.y * ray.dz) / ray.dy;
+    });
+    const knownSpan = finiteSpan(spectralFocus);
+    expect(knownSpan).toBeGreaterThan(0.5);
+    expect(Math.abs(nominal.longitudinalSpreadMm - knownSpan)).toBeLessThan(1e-6);
+    expect(Math.abs(shifted.longitudinalSpreadMm - nominal.longitudinalSpreadMm)).toBeLessThan(1e-6);
+    for (const [index, sample] of shifted.samples.entries()) {
+      expect(Math.abs(sample.focusZ! - nominal.samples[index].focusZ! - 2)).toBeLessThan(1e-6);
+      expect(Math.abs(sample.focusShiftMm! - nominal.samples[index].focusShiftMm! + 2)).toBeLessThan(1e-6);
+    }
+  });
+});
+
+describe("production reflex chromatic checkpoints", () => {
+  // Independent meridional trace at infinity and wide open. Focus shifts are in mm, lateral spreads in µm.
+  it.each([
+    {
+      key: "nikon-reflex-nikkor-1000mm-f11",
+      focus: [-0.018036, -0.030182, 0.054084, 0.258614],
+      lateral: [0, 2.501, 4.433, 5.894, 7.969],
+    },
+    {
+      key: "nikon-reflex-nikkor-c-500mm-f8",
+      focus: [0.017947, -0.006001, 0.01076, 0.090831],
+      lateral: [0, 1.637, 3.323, 5.108, null],
+    },
+    {
+      key: "nikon-reflex-nikkor-500mm-f8-new",
+      focus: [-0.40239, -0.352048, -0.286992, -0.278317],
+      lateral: [0, 1.47, 1.65, 7.235, 23.947],
+    },
+    {
+      key: "minolta-af-reflex-500mm-f8",
+      focus: [0.13131, 0.147171, 0.171325, 0.171521],
+      lateral: [0, 6.768, 16.82, null, null],
+    },
+    {
+      key: "minolta-250mm-f56-rf",
+      focus: [0.179446, 0.207132, 0.183424, 0.092699],
+      lateral: [0, 1.282, 2.597, null, null],
+    },
+    {
+      key: "carl-zeiss-mirotar-500f45",
+      focus: [0.534105, 0.561834, 0.625501, 0.671157],
+      lateral: [0, 1.585, 3.044, 4.241, null],
+    },
+    {
+      key: "vivitar-s1-450-f45",
+      focus: [3.809228, 4.503637, 6.237445, 7.641484],
+      lateral: [0, 27.205, 54.679, 82.693, 111.529],
+    },
+  ])("retains the independent checkpoints for $key", ({ key, focus, lateral }) => {
+    const request = analysisRequestForLens(build(CATALOG_CONSTRUCTION_FIXTURES[key]));
+    const { longitudinalFocus, lateralColor } = computeChromaticAnalysis(request);
+    assert(longitudinalFocus && lateralColor);
+    expect(longitudinalFocus.marginalFraction).toBe(0.97);
+    expect(longitudinalFocus.samples.map(({ channel }) => channel)).toEqual(spectralChannels);
+    for (const [index, sample] of longitudinalFocus.samples.entries()) {
+      assert(sample.focusShiftMm !== null);
+      expect(Math.abs(sample.focusShiftMm - focus[index])).toBeLessThan(1e-6);
+    }
+    expect(lateralColor.fields.map(({ fieldFraction }) => fieldFraction)).toEqual([0, 0.25, 0.5, 0.75, 1]);
+    for (const [index, field] of lateralColor.fields.entries()) {
+      const expected = lateral[index];
+      if (expected === null) {
+        expect(field).toMatchObject({ usable: false, lateralSpreadMm: null });
+      } else {
+        assert(field.usable && field.lateralSpreadMm !== null);
+        expect(Math.abs(field.lateralSpreadMm - expected / 1000)).toBeLessThan(1e-6);
+      }
+    }
+  });
+});
+
+describe("whole-field chromatic comparison", () => {
+  it("omits the entire Mirotar edge when any plotted wavelength loses a reference ray", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["carl-zeiss-mirotar-500f45"]);
+    const request = analysisRequestForLens(lens);
+    const result = computeLateralColorCurve(request, { fieldFractions: [0, 0.25, 0.5, 0.75, 1] });
+    assert(result);
+    const edge = result.fields.at(-1)!;
+    const surviving = spectralChannels.filter(
+      (channel) =>
+        annularFieldReference(request.preparedGeometry, {
+          channel,
+          fieldAngleDeg: edge.fieldAngleDeg,
+          stopSemiDiameterMm: request.aperture.stopSemiDiameterMm,
+        })?.whole,
+    );
+    expect(surviving).toEqual(["B", "V"]);
+    expect(edge).toMatchObject({ usable: false, validChannelCount: 0, lateralSpreadMm: null });
+    expect(edge.samples.every((sample) => sample.imageHeightMm === null && !sample.usable)).toBe(true);
+    expect(edge.omittedChannels.map(({ channel }) => channel)).toEqual(
+      spectralChannels.filter((c) => !surviving.includes(c)),
+    );
+  });
+
+  it("agrees with the G-channel annulus image height at every whole field", () => {
+    const request = analysisRequestForLens(build(CATALOG_CONSTRUCTION_FIXTURES[maksutovKey]));
+    const curve = computeLateralColorCurve(request, { fieldFractions: [0, 0.1, 0.2] });
+    assert(curve);
+    expect(curve.usableFieldCount).toBe(3);
+    for (const field of curve.fields) {
+      const point = annularReferenceImageHeight(request.preparedGeometry, { fieldAngleDeg: field.fieldAngleDeg });
+      assert(point && !point.partial);
+      expect(Math.abs(field.referenceImageHeightMm! - point.heightMm)).toBeLessThan(1e-6);
+    }
+  });
+
+  it("enables axial folded paths and refuses tilted and side image planes", () => {
+    const data = CATALOG_CONSTRUCTION_FIXTURES[manginKey];
+    const lens = build(data);
+    expect(analysisSectionAvailability("chromatic", null, lens).available).toBe(true);
+    for (const imagePlane of [
+      { ...lens.imagePlane, normal: { y: 0.6, z: 0.8 } },
+      { ...lens.imagePlane, y: 2 },
+    ]) {
+      expect(analysisSectionAvailability("chromatic", null, { ...lens, imagePlane }).available).toBe(false);
+    }
   });
 });

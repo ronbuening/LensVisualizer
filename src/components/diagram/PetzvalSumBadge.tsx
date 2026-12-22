@@ -17,6 +17,8 @@ interface PetzvalSumBadgeProps {
 }
 
 const PetzvalSumBadge = memo(function PetzvalSumBadge({ L, t, onClick }: PetzvalSumBadgeProps) {
+  // Folded Petzval is defined by the current imaging path, which this badge does not receive.
+  if (L.isFoldedOptics) return null;
   const P = L.petzvalSum;
   const sign = P >= 0 ? "+" : "\u2212";
   const pStr = `${sign}${Math.abs(P).toFixed(4)} mm\u207b\u00b9`;

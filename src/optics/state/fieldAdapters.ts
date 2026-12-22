@@ -6,12 +6,13 @@ import { focusDistanceAt, isFiniteOnlyFocus, isFixedFocus, isInfinityFocus } fro
 import { compiledLensFromRuntime, findCompiledLens } from "../prescription/identity.js";
 import { prepareState, prepareStateUncached } from "./preparedGeometry.js";
 import { clampStationControl, focusInterpolationSegment, stationSegment } from "./stationTables.js";
-import type { CompiledLens } from "../types.js";
+import type { CompiledLens, PreparedGeometry } from "../types.js";
 import type { PreparedRayTrace } from "../trace/rayAdapters.js";
 import type { ChiefRaySolveResult } from "../field/chiefRaySolve.js";
 import { solveChiefRay, solveChiefRayBoundingSphere } from "../field/chiefRaySolve.js";
 import type { EntrancePupilState } from "../field/geometry.js";
 import {
+  annularStopZoneForState,
   axialFanSemiDiameter,
   computeFieldGeometry,
   conjugateK,
@@ -33,6 +34,7 @@ import {
   solveFieldAnglesForImageHeightsAccurate,
   traceChiefRayAtAngle,
 } from "../field/imageHeight.js";
+import { annularFieldReference } from "../field/annularFieldReference.js";
 import { computeBoundingSphereLaunchRadiusMm, computeBoundingSphereVectorFieldLaunch } from "../field/launch.js";
 
 /**
@@ -359,6 +361,79 @@ export function entrancePupilAtState(
   aberrationT = 0,
 ): EntrancePupilState {
   return entrancePupil(prepareState(compiledLensFromRuntime(L), focusT, zoomT, aberrationT), { stopSD, geometry });
+}
+
+/** Share of the half-field at which an obstructed stop's exit-pupil baseline is back-projected. */
+const ANNULAR_EXIT_PUPIL_BASELINE_FIELD_FRACTION = 0.01;
+
+/**
+ * Back-project an obstructed stop's exit pupil along the bisector through the two rays' crossing.
+ * Averaging ray heights and slopes would misplace the pupil by the square of the pair's convergence angle.
+ *
+ * @param state - prepared geometry for the current controls
+ * @param geometry - optional field geometry whose half-field the samples span
+ * @returns the stop zone, near-axis baseline and per-field pair completeness and projection, or null for a clear
+ *   stop. A projection requires both rays and gives the position relative to their reporting plane (the image
+ *   plane for a folded path).
+ */
+export function prepareAnnularExitPupil(state: PreparedGeometry, geometry?: FieldGeometryState) {
+  const zone = annularStopZoneForState(state);
+  if (!zone) return null;
+  const fieldGeometry = geometry ?? computeAnalysisFieldGeometry(state);
+  const evaluate = (fieldAngleDeg: number) => {
+    const reference = annularFieldReference(state, { fieldAngleDeg, geometry: fieldGeometry });
+    if (!reference?.whole) return { whole: false, sample: null };
+    const [upper, lower] = reference.rays;
+    // eslint-disable-next-line no-restricted-syntax -- slope of the bisector of two traced rays, not a field launch
+    const bisectorSlope = Math.tan((Math.atan(upper.uy) + Math.atan(lower.uy)) / 2);
+    if (!(Math.abs(upper.uy - lower.uy) > 1e-12) || !(Math.abs(bisectorSlope) > 1e-9)) {
+      return { whole: true, sample: null };
+    }
+    const crossing = (lower.y - upper.y) / (upper.uy - lower.uy);
+    const position = crossing - (upper.y + upper.uy * crossing) / bisectorSlope;
+    return { whole: true, sample: Number.isFinite(position) ? { position, rays: reference.rays } : null };
+  };
+  const at = (fieldAngleDeg: number) => evaluate(fieldAngleDeg).sample;
+  return { zone, baseline: at(fieldGeometry.halfFieldDeg * ANNULAR_EXIT_PUPIL_BASELINE_FIELD_FRACTION), at, evaluate };
+}
+
+/**
+ * Place a folded lens's exit-pupil marker from the wide-open annulus pair at 1% of the analysis half-field.
+ * Add the bisector's image-relative offset to the image vertex once. The offset follows global z because the
+ * slopes are dy/dz, including on a returning leg. The radius is the annulus pair's half-separation at the
+ * bisector pupil plane, scaled by r_s/ρ (stop radius / reference height). The marker implies the working
+ * f-number only when the pair crosses on the image plane and represents the marginal ray cone. Defocus
+ * or aberration can make the two values differ, by about 3% on the Vivitar Series 1 450 mm.
+ * An obstructed stop has no paraxial ray from which to form a paraxial image of the stop.
+ *
+ * @param focusT - normalized focus position
+ * @param zoomT - normalized zoom position
+ * @param L - runtime lens prescription
+ * @param aberrationT - normalized aberration control position
+ * @returns global axial position and marker radius in mm, or null when the annular pupil is unavailable
+ */
+export function annularExitPupilAtState(
+  focusT: number,
+  zoomT: number,
+  L: RuntimeLens,
+  aberrationT = 0,
+): { zMm: number; radiusMm: number } | null {
+  if (!L.isFoldedOptics) return null;
+  const state = prepareState(compiledLensFromRuntime(L), focusT, zoomT, aberrationT);
+  const pupil = prepareAnnularExitPupil(state);
+  if (!pupil?.baseline) return null;
+
+  const {
+    position,
+    rays: [upper, lower],
+  } = pupil.baseline;
+  const zMm = state.imgZ + position;
+  // Extend the two final legs to the pupil plane, in the same global coordinates as their terminal points.
+  const upperY = upper.y + upper.uy * (zMm - upper.terminalPoint[2]);
+  const lowerY = lower.y + lower.uy * (zMm - lower.terminalPoint[2]);
+  const { stopSemiDiameterMm, referenceHeightMm } = pupil.zone;
+  const radiusMm = (Math.abs(upperY - lowerY) / 2) * (stopSemiDiameterMm / referenceHeightMm);
+  return Number.isFinite(zMm) && Number.isFinite(radiusMm) ? { zMm, radiusMm } : null;
 }
 
 /**
