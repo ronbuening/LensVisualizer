@@ -12,18 +12,18 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1378** lenses scanned
-- **14518** glass elements examined
-- **2708** elements have multiple coordinate-compatible candidates
+- **1381** lenses scanned
+- **14556** glass elements examined
+- **2711** elements have multiple coordinate-compatible candidates
 - **496** lens files are affected
 - **276** ambiguous elements retain authored dPgF at the runtime g-line, independent of the selected catalog row
 - **118** ambiguous elements provide complete C/F/g indices and bypass catalog dispersion entirely
 
 | Selection criterion | Elements |
 |---|---:|
-| Smallest reference-index residual | 1581 |
-| Evidence-source priority | 827 |
-| Vendor context | 286 |
+| Smallest reference-index residual | 1582 |
+| Evidence-source priority | 828 |
+| Vendor context | 287 |
 | Stable canonical-name order | 12 |
 | Smallest Abbe residual | 2 |
 
@@ -979,6 +979,7 @@ resolves for. Per-candidate residuals are one `explainCompatibleGlassResolution`
 | `J-LASF017 catalog proxy (HIKARI, 795/453; source 1.79668/45.4, nonidentical)` | 1.79668 / 45.40 (d) | J-LASF017 — direct name evidence outranks six-digit code evidence. | Q-LASFPH3S (Hikari, code, vendor ✓, alternate code row) | 1 | [NIKON AI NIKKOR 180mm f/2.8 ED](../../src/lens-data/nikon/NikonAINikkor180mmf28.data.ts) L5 |
 | `N-SSK5 catalog proxy (SCHOTT; S-BSM25/BACED5 class)` | 1.65844 / 50.80 (d) | N-SSK5 — Annotation vendor context matches Schott. | S-BSM25 (Ohara, name, vendor ✗)<br>BACED5 (Hoya, name, vendor ✗) | 2 | [NIKON AI NIKKOR 24mm f/2](../../src/lens-data/nikon/NikonAINikkor24mmf2.data.ts) L1 |
 | `750350 lanthanum flint class (S-LAM7 close, OHARA)` | 1.74950 / 35.00 (d) | S-LAM7 — direct name evidence outranks six-digit code evidence. | H-LaF4 (CDGM, code, vendor ✗, preferred code row)<br>E-LAF7 (Hoya, code, vendor ✗, alternate code row)<br>LAFN7 (Schott, code, vendor ✗, alternate code row) | 1 | [NIKON AI NIKKOR 24mm f/2](../../src/lens-data/nikon/NikonAINikkor24mmf2.data.ts) L6 |
+| `N-SK11 catalog proxy (SCHOTT; BACD11 class)` | 1.56384 / 60.80 (d) | N-SK11 — Annotation vendor context matches Schott. | BACD11 (Hoya, name, vendor ✗) | 1 | [NIKON AI NIKKOR 24mm f/2](../../src/lens-data/nikon/NikonAINikkor24mmf2.data.ts) L7 |
 | `743494 lanthanum flint class (S-LAM60 close, OHARA)` | 1.74443 / 49.40 (d) | S-LAM60 — direct name evidence outranks six-digit code evidence. | N-LAF35 (Schott, code, vendor ✗, preferred code row) | 2 | [NIKON AI NIKKOR 24mm f/2](../../src/lens-data/nikon/NikonAINikkor24mmf2.data.ts) L8a |
 | `S-TIH6 catalog proxy (OHARA; SF6 class)` | 1.80518 / 25.50 (d) | S-TIH6 — Annotation vendor context matches Ohara. | SF6 (Schott, name, vendor ✗) | 1 | [NIKON AI NIKKOR 24mm f/2](../../src/lens-data/nikon/NikonAINikkor24mmf2.data.ts) L8b |
 | `J-SK16 spectral proxy (patent 620603; production supplier unconfirmed)` | 1.62041 / 60.30 (d) | J-SK16 — direct name evidence outranks six-digit code evidence. | N-SK16 (Schott, code, preferred code row)<br>S-BSM16 (Ohara, code, alternate code row) | 2 | [NIKON AI NIKKOR 28mm f/3.5](../../src/lens-data/nikon/NikonAI28mmf35.data.ts) L2 |
@@ -1186,6 +1187,7 @@ resolves for. Per-candidate residuals are one `explainCompatibleGlassResolution`
 | `S-FSL5 (OHARA) / FK5 class` | 1.48749 / 70.20 (d) | S-FSL5 — Annotation vendor context matches Ohara. | FK5 (Sumita, name, vendor ✗) | 1 | [OLYMPUS ZUIKO AUTO-ZOOM 85-250mm f/5](../../src/lens-data/olympus/OlympusZuikoAutoZoom85250mmf5.data.ts) L1 |
 | `S-BSM16 (OHARA) / N-SK16 class` | 1.62041 / 60.30 (d) | S-BSM16 — Annotation vendor context matches Ohara. | N-SK16 (Schott, name, vendor ✗) | 1 | [OLYMPUS ZUIKO AUTO-ZOOM 85-250mm f/5](../../src/lens-data/olympus/OlympusZuikoAutoZoom85250mmf5.data.ts) L2 |
 | `S-TIH11 (OHARA) / SF11 class` | 1.78472 / 25.70 (d) | S-TIH11 — Annotation vendor context matches Ohara. | SF11 (Schott, name, vendor ✗) | 1 | [OLYMPUS ZUIKO AUTO-ZOOM 85-250mm f/5](../../src/lens-data/olympus/OlympusZuikoAutoZoom85250mmf5.data.ts) L3 |
+| `N-SK11 (SCHOTT) / BACD11 (HOYA) class` | 1.56384 / 60.80 (d) | BACD11 — smallest d-line \|Δn\| (1.4e-7 vs 2.6e-7) | N-SK11 (Schott, name, vendor ✓) | 1 | [OLYMPUS ZUIKO AUTO-ZOOM 85-250mm f/5](../../src/lens-data/olympus/OlympusZuikoAutoZoom85250mmf5.data.ts) L15 |
 | `S-FPL51 / FCD1-class moldable ED (exact public catalog match not found)` | 1.49640 / 81.24 (d) | S-FPL51 — smallest d-line \|Δn\| (6.0e-4 vs 6.0e-4) | FCD1 (Hoya, name) | 1 | [OLYMPUS ZUIKO DIGITAL ED 14-35mm f/2.0 SWD](../../src/lens-data/olympus/OlympusMZuiko1435mmf2ED.data.ts) L17 |
 | `SK5 (Sumita catalog equivalent to patent 589612; production supplier unspecified)` | 1.58900 / 61.20 (d) | SK5 — direct name evidence outranks six-digit code evidence. | S-BAL35 (Ohara, code, vendor ✗, preferred code row)<br>J-SK5 (Hikari, code, vendor ✗, alternate code row) | 1 | [P. ANGÉNIEUX DEM 180mm f/2.3 APO](../../src/lens-data/angenieux/AngenieuxDEM180mmf23APO.data.ts) L1 |
 | `S-FPL51 (OHARA catalog equivalent to patent 497816; production supplier unspecified)` | 1.49700 / 81.60 (d) | S-FPL51 — direct name evidence outranks six-digit code evidence. | H-FK61 (CDGM, code, vendor ✗, alternate code row)<br>FCD1 (Hoya, code, vendor ✗, alternate code row)<br>M-FCD1 (Hoya, code, vendor ✗, alternate code row) | 1 | [P. ANGÉNIEUX DEM 180mm f/2.3 APO](../../src/lens-data/angenieux/AngenieuxDEM180mmf23APO.data.ts) L2 |
@@ -1431,6 +1433,7 @@ resolves for. Per-candidate residuals are one `explainCompatibleGlassResolution`
 | `923209 - very-high-index dense flint class` | 1.92286 / 20.88 (d) | N-SF66 — smallest d-line \|Δn\| (8.8e-8 vs 4.0e-7) | E-FDS1 (Hoya, code, alternate code row)<br>PBH21 (Ohara, code, alternate code row) | 1 | [SAMYANG AF 14mm f/2.8 FE](../../src/lens-data/samyang/SamyangAF14mmf28FE.data.ts) L61 |
 | `717295 - SF1/FD1-class dense flint` | 1.71736 / 29.50 (d) | SF1 — direct name evidence outranks six-digit code evidence. | S-TIH1 (Ohara, code, alternate code row) | 1 | [SAMYANG AF 14mm f/2.8 FE](../../src/lens-data/samyang/SamyangAF14mmf28FE.data.ts) L81 |
 | `603380 - F5/F1-class flint` | 1.60342 / 38.01 (d) | F5 — direct name evidence outranks six-digit code evidence. | J-F5 (Hikari, code, alternate code row)<br>E-F5 (Hoya, code, alternate code row) | 1 | [SAMYANG AF 14mm f/2.8 FE](../../src/lens-data/samyang/SamyangAF14mmf28FE.data.ts) L91 |
+| `564608 - SK11/BACD11-class crown` | 1.56384 / 60.83 (d) | BACD11 — direct name evidence outranks six-digit code evidence. | N-SK11 (Schott, code, preferred code row) | 1 | [SAMYANG AF 14mm f/2.8 FE](../../src/lens-data/samyang/SamyangAF14mmf28FE.data.ts) L111 |
 | `923209 dense flint (E-FDS1 / N-SF66 / H-ZF62 equivalent)` | 1.92286 / 20.88 (d) | H-ZF62 — smallest d-line \|Δn\| (7.9e-8 vs 8.8e-8) | N-SF66 (Schott, name)<br>E-FDS1 (Hoya, name)<br>PBH21 (Ohara, code, alternate code row) | 1 | [SAMYANG AF 18mm f/2.8 FE](../../src/lens-data/samyang/SamyangAF18mmf28.data.ts) L11 |
 | `S-FPL51 / FCD1 class (ED fluorophosphate)` | 1.49700 / 81.61 (d) | FCD1 — smallest d-line \|Δn\| (1.6e-7 vs 7.1e-7) | S-FPL51 (Ohara, name) | 3 | [SAMYANG AF 18mm f/2.8 FE](../../src/lens-data/samyang/SamyangAF18mmf28.data.ts) L31 |
 | `001291 high-index lanthanum flint (TAFD55 / S-LAH99 class)` | 2.00100 / 29.13 (d) | S-LAH99 — smallest d-line \|Δn\| (3.6e-10 vs 3.0e-6) | TAFD55 (Hoya, name)<br>J-LASFH16 (Hikari, code, alternate code row) | 1 | [SAMYANG AF 18mm f/2.8 FE](../../src/lens-data/samyang/SamyangAF18mmf28.data.ts) L41 |
