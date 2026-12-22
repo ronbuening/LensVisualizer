@@ -19,9 +19,22 @@ Non-obvious constraints and failure modes: one trap per bullet, with the full ru
   refinement and scan fallback, and returns a typed status plus `vectorLaunch` when applicable. Near the axis a long
   lens's pupil moves a long way for a tiny launch change, so a fixed stop-height tolerance accepts the paraxial seed
   there (the Sony FE 400 mm at 0.01° and below); the tolerance shrinks with the field below 1° instead.
-- Centrally obstructed reflex lenses need annular stop/field reasoning through the shared `stopInnerBlockedSemiDiameter()`
-  helper. Never treat the blocked central chief ray as a valid off-axis field solve; on the Nikon Reflex-Nikkor 1000mm
-  f/11 that collapses field geometry to zero.
+- A centrally obstructed stop blocks its stop-centre chief ray at every field. `solveChiefRay` still returns that
+  launch, which centres a pupil fan, but never trace it to the image as a field reference: use the annulus reference
+  rays, and count a ray as reaching the image only when it follows the designed hit sequence, because a ray through the
+  primary's perforation lands on the image plane too (`architecture/optics-engine.md`, Obstructed Stops).
+- A generalized (folded) trace already ends on the image surface. Adding `u·d` from the last array surface, as the
+  sequential helpers do, is wrong whenever the last authored gap is not zero, and the last array surface is often not
+  the last surface the ray meets. Land folded rays with `foldedImageLanding`, and re-land on a shifted sensor from the
+  final physical hit (`architecture/optics-engine.md`, Obstructed Stops).
+- A loop or interaction-limit exit can already be off-path. Use `DesignPath.classify` before charging a failed
+  trace to unresolved beam flux ([Obstructed Stops](architecture/optics-engine.md#obstructed-stops)).
+- The annulus pair's plate scale on a defocused plane varies with the sensor position. Keep it out of EFL and
+  focus-breathing readouts ([Distortion](architecture/optics-engine.md#distortion)).
+- `traceParaxialSurfaces` follows construction order and cannot measure folded power. Use the folded cardinal
+  solver where supported ([Cardinal Elements](architecture/optics-engine.md#cardinal-elements)).
+- A positive obstruction estimate can describe an iris closed over the obstruction. Use `annularStopZone` to
+  identify a usable annulus ([Obstructed Stops](architecture/optics-engine.md#obstructed-stops)).
 - Never reach the image with `y + u·d` or a bare `skewImagePlaneIntercept` transfer in new code: pass the lens's
   `imageSurface` (null when flat) so a curved sensor lands rays on its surface, and keep the flat branch verbatim
   (`architecture/optics-engine.md`, Image Surface).
@@ -61,11 +74,15 @@ Non-obvious constraints and failure modes: one trap per bullet, with the full ru
 - `vite.config.js` sets `base: '/'`; Cloudflare Pages serves production from the domain root.
 - `tsconfig.json` is `strict: true` with `allowJs: false`; `.data.ts` lens files are type-checked through the `"src"`
   include. Test files are `.ts`, and Vitest resolves `.js` import specifiers to `.ts` sources automatically.
-- The report generators in `reports/*.report.ts` rewrite `agent_docs/generated/` and never run in `npm test`; they run
-  through `vitest.reports.config.js` (`npm run generate:reports`, or the `generate:glass-reports` /
-  `generate:mirror-reports` / `generate:mount-svgs` subsets). The six-digit and glass-coverage-opportunities scans skip
-  the rewrite when the untracked local `patents/` inventory is empty — regenerate from a checkout with `patents/`
-  populated.
+- The report generators in `reports/*.report.ts` never run in `npm test` and, outside the post-merge refresh, write
+  only the gitignored `.reports/` preview, which each run clears first; a `git diff` of `agent_docs/generated/` after
+  `npm run generate:reports` therefore shows nothing — use `npm run reports:diff`. The six-digit and
+  glass-coverage-opportunities scans skip their rewrite when the patent inventory is empty
+  (`agent_docs/README.md` § Generated reports and benchmarks).
+- GitHub starts no `push` or `pull_request` workflow, not even a failed run, when the pushed commit's message, or a pull
+  request's head commit message, contains a skip marker (`[skip ci]`, `[ci skip]`, `[no ci]`, `[skip actions]`,
+  `[actions skip]`) anywhere, body included. Only the report refresh bot's commits should carry one; a commit that merely
+  describes the bot must not quote it, or its pull request shows no checks until a later commit lands on top.
 - `.git-blame-ignore-revs` lists the initial Prettier commit. GitHub honors it automatically; locally run
   `git config blame.ignoreRevsFile .git-blame-ignore-revs`.
 - Keep `react`, `react-dom`, `@types/react`, and `@types/react-dom` on the same React 19 line. `react-helmet-async` 3

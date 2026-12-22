@@ -7,6 +7,7 @@
  * the chart behind a warning; term/equation assumptions, aperture provenance and source errata leave it readable.
  */
 import type { MtfDataLimitation, MtfResult, MtfSpectrum } from "../../../types/mtf.js";
+import { annularStopZoneForState } from "../../field/geometry.js";
 import type { PreparedGeometry } from "../../types.js";
 import { channelWavelengths, CHROMATIC_CHANNEL_ORDER } from "../../chromatic/channels.js";
 import {
@@ -87,6 +88,37 @@ export function assessMtfDataLimitations(state: PreparedGeometry, input: MtfData
           ? "Off-axis curves depend on clear apertures that are estimated or reconstructed rather than listed by the source."
           : "Clear apertures measured from source figures carry measurement uncertainty; off-axis curves depend on those measurements.",
     });
+  }
+
+  if (state.traceGeometry.traversal.kind === "generalized") {
+    const radius = annularStopZoneForState(state)?.blockedSemiDiameterMm;
+    const disc = state.surfaces.find(
+      ({ interaction, sd, innerSd }) => interaction.type === "block" && sd === radius && !(innerSd && innerSd > 0),
+    );
+    limitations.push({
+      kind: "folded-model",
+      blocking: false,
+      text: [
+        "Clear radii are estimates. The model excludes baffles, stray light and mirror reflectance.",
+        disc
+          ? `The authored ${disc.label} disc sets the central obstruction at a radius of ${disc.sd} mm.`
+          : radius
+            ? `The trace uses the authored blocking geometry. The annulus reference takes ${radius} mm as its inner radius.`
+            : "",
+      ]
+        .filter(Boolean)
+        .join(" "),
+    });
+    const traced = input.result?.geometry?.annularPlateScaleMm;
+    const design = source.catalog.focalLengthMm?.design;
+    const declared = typeof design === "number" ? design : design?.[Math.round(state.zoomT * (design.length - 1))];
+    if (traced && declared && Math.abs(traced / declared - 1) > 0.03) {
+      limitations.push({
+        kind: "traced-scale",
+        blocking: false,
+        text: `The traced annulus-pair plate scale (${traced.toFixed(1)} mm) differs from the declared design focal length (${declared.toFixed(1)} mm) by ${(Math.abs(traced / declared - 1) * 100).toFixed(1)}%. Frequencies use the traced image scale.`,
+      });
+    }
   }
 
   if (!mtfUsesReferenceIndices(state, input.preferredSpectrum, input.wavelengthNm)) {
@@ -184,10 +216,14 @@ export function assessMtfDataLimitations(state: PreparedGeometry, input: MtfData
   const fieldCount = input.fieldFractions?.length ?? fields.length;
   if (geometry && uncharted > 0) {
     const mm = formatHeights(geometry.referenceHeightMm - geometry.modeledEdgeHeightMm);
+    const edgeReason =
+      geometry.annularPlateScaleMm !== undefined
+        ? "The modeled field ends where the annulus reference pair ceases to be whole"
+        : "The modeled clear apertures end the field";
     limitations.push({
       kind: "short-field",
       blocking: true,
-      text: `The modeled clear apertures end the field at ${mm(geometry.modeledEdgeHeightMm)} mm, short of the ${mm(geometry.referenceHeightMm)} mm format corner. ${uncharted} of ${fieldCount} field positions ${uncharted === 1 ? "lies beyond it and is" : "lie beyond it and are"} not charted.`,
+      text: `${edgeReason} at ${mm(geometry.modeledEdgeHeightMm)} mm, short of the ${mm(geometry.referenceHeightMm)} mm format corner. ${uncharted} of ${fieldCount} field positions ${uncharted === 1 ? "lies beyond it and is" : "lie beyond it and are"} not charted.`,
     });
   }
 
@@ -218,7 +254,7 @@ export function assessMtfDataLimitations(state: PreparedGeometry, input: MtfData
       blocking: false,
       text:
         corrected.length === 1
-          ? `A printed value (${values}) contradicts the source's own data and is corrected here: the source prints ${corrected[0].printed}, this prescription uses ${corrected[0].applied}.`
+          ? `A printed value (${values}) contradicts the source's own data and is corrected here: the source prints ${erratumValue(corrected[0].printed)}, this prescription uses ${erratumValue(corrected[0].applied)}.`
           : `${corrected.length} printed values (${values}) contradict the source's own data and are corrected here.`,
     });
   }
@@ -232,4 +268,9 @@ export function assessMtfDataLimitations(state: PreparedGeometry, input: MtfData
   }
 
   return limitations;
+}
+
+/** Lens files author a plane as a huge radius; name the plane instead of printing that sentinel. */
+function erratumValue(value: number): string {
+  return Math.abs(value) >= 1e10 ? "a plane (infinite radius)" : String(value);
 }

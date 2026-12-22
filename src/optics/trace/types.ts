@@ -56,6 +56,10 @@ export interface EngineTraceResult<C extends TraceCapture = "diagnostics"> {
   status: "ok" | "clipped" | "failed";
   failureReason: TraceFailureReason | null;
   reachedImagePlane: boolean;
+  /** The last generalized candidate was skipped through its central hole and the ray did not land. */
+  endedInInnerHole?: boolean;
+  /** Full authored order reached the image without skipping an active surface or adding a bounce. */
+  completedAuthoredOrder?: true;
   diagnostics: C extends "diagnostics" ? FoldedPathTraceDiagnostics : undefined;
   heights: readonly number[] | null;
   x: number;

@@ -8,6 +8,11 @@
  * so page components become route-level code-split chunks in the client build.
  * The client router resolves loaders lazily per navigation; the SSR entry
  * awaits every loader up front and then renders synchronously.
+ *
+ * A page that reads lens prescriptions also names a `preload`. The browser
+ * fetches one prescription per lens, and the page reads them synchronously, so
+ * the client router awaits `preload` before it commits the route. The SSR
+ * entry has every prescription in memory and never calls it.
  */
 
 import type { ComponentType } from "react";
@@ -16,15 +21,38 @@ import { ENABLE_LENS_BUILDER } from "../utils/featureFlags.js";
 export interface RouteManifestEntry {
   path: string;
   load: () => Promise<{ default: ComponentType }>;
+  /** Fetch what the page reads synchronously for these route params and this URL. */
+  preload?: (params: Readonly<Record<string, string | undefined>>, url: URL) => Promise<unknown>;
 }
+
+/* Imported on demand: the catalog module must not ride in the entry chunk every page loads. */
+const lensCatalog = () => import("../utils/catalog/lensCatalog.js");
 
 const routeManifest: RouteManifestEntry[] = [
   { path: "/", load: () => import("../pages/HomePage.js") },
-  ...(ENABLE_LENS_BUILDER ? [{ path: "/lens-builder", load: () => import("../pages/LensBuilderPage.js") }] : []),
+  ...(ENABLE_LENS_BUILDER
+    ? [
+        {
+          path: "/lens-builder",
+          load: () => import("../pages/LensBuilderPage.js"),
+          /* `from` names the catalog lens a new draft is copied from. */
+          preload: async (_params: unknown, url: URL) =>
+            (await lensCatalog()).loadLenses(url.searchParams.getAll("from")),
+        },
+      ]
+    : []),
   { path: "/search", load: () => import("../pages/SearchPage.js") },
   { path: "/lenses", load: () => import("../pages/LensIndexPage.js") },
-  { path: "/lens/:slug", load: () => import("../pages/LensPage.js") },
-  { path: "/compare/:slugA/:slugB", load: () => import("../pages/ComparePage.js") },
+  {
+    path: "/lens/:slug",
+    load: () => import("../pages/LensPage.js"),
+    preload: async ({ slug }) => (await lensCatalog()).loadViewerLenses([slug]),
+  },
+  {
+    path: "/compare/:slugA/:slugB",
+    load: () => import("../pages/ComparePage.js"),
+    preload: async ({ slugA, slugB }) => (await lensCatalog()).loadViewerLenses([slugA, slugB]),
+  },
   { path: "/makers", load: () => import("../pages/MakersIndexPage.js") },
   { path: "/makers/:maker", load: () => import("../pages/MakerPage.js") },
   { path: "/authors", load: () => import("../pages/AuthorsIndexPage.js") },

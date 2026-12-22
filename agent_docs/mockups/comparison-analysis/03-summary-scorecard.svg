@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" width="920" height="600" role="img">
+<title>Comparison analysis workspace — Summary scorecard</title>
+<desc>Desktop mockup of the Summary tab in comparison mode: a metric table with lens A, lens B and delta columns computed at the shared slider state, with heavier metrics behind a collapsed row.</desc>
+<style>
+:root{--bg:#fbfaf7;--panel:#ffffff;--ink:#1f1e1b;--mute:#6b6a64;--line:#dedbd1;--line2:#b9b6ac;--fill:#f1efe8;--a:#2a6db3;--b:#c05f17;--acc:#dfeaf8}
+@media (prefers-color-scheme:dark){:root{--bg:#191917;--panel:#22211f;--ink:#ecebe6;--mute:#a3a199;--line:#383733;--line2:#5a5851;--fill:#2c2b28;--a:#6ea9e8;--b:#f09a5c;--acc:#203450}}
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;fill:var(--ink)}
+.m{fill:var(--mute)}.h{font-weight:600}.fa{fill:var(--a)}.fb{fill:var(--b)}
+.bg{fill:var(--bg)}.panel{fill:var(--panel);stroke:var(--line2)}.band{fill:var(--fill)}.acc{fill:var(--acc)}
+.ln{stroke:var(--line)}.ln2{stroke:var(--line2)}.chip{fill:none;stroke:var(--line2)}.on{fill:var(--fill);stroke:var(--line2)}
+.sa{stroke:var(--a);fill:none}.sb{stroke:var(--b);fill:none}.note{fill:none;stroke:var(--line2);stroke-dasharray:4 3}
+.thumb{fill:var(--panel);stroke:var(--ink)}.track{stroke:var(--line2);stroke-width:2}
+</style>
+<rect x="0" y="0" width="920" height="600" class="bg"/>
+<text x="16" y="21" class="m">LENS A</text>
+<text x="62" y="21" class="h">Nikkor 85mm f/1.4G ▾</text>
+<text x="222" y="21" class="m">⇄</text>
+<text x="250" y="21" class="m">LENS B</text>
+<text x="296" y="21" class="h">Color-Telinear 90mm f/4 ▾</text>
+<text x="904" y="21" class="m" text-anchor="end">EXIT COMPARE</text>
+<line x1="0" y1="32" x2="920" y2="32" class="ln2"/>
+<rect x="10" y="39" width="63" height="20" class="acc" rx="4"/>
+<text x="16" y="53" class="h">SUMMARY</text>
+<text x="81" y="53" class="m">ABERRATIONS</text>
+<text x="174" y="53" class="m">CHROMATIC</text>
+<text x="253" y="53" class="m">COMA</text>
+<text x="297" y="53" class="m">MTF</text>
+<text x="334" y="53" class="m">BOKEH</text>
+<text x="385" y="53" class="m">DISTORTION</text>
+<text x="471" y="53" class="m">BREATHING</text>
+<text x="550" y="53" class="m">VIGNETTING</text>
+<text x="636" y="53" class="m">PUPILS</text>
+<rect x="704" y="39" width="168" height="20" class="chip" rx="4"/>
+<rect x="704" y="39" width="84" height="20" class="on" rx="4"/>
+<text x="746" y="53" text-anchor="middle">Side by side</text>
+<text x="830" y="53" class="m" text-anchor="middle">Overlay</text>
+<text x="898" y="54" class="m" text-anchor="middle">✕</text>
+<line x1="0" y1="64" x2="920" y2="64" class="ln"/>
+<text x="16" y="85" class="m">Scorecard at the shared slider state</text>
+<text x="904" y="85" class="m" text-anchor="end">Δ = B − A · muted when below the metric's threshold</text>
+<line x1="0" y1="98" x2="920" y2="98" class="ln"/>
+<rect x="0" y="98" width="920" height="28" class="band"/>
+<text x="96" y="116" class="m h">METRIC</text>
+<circle cx="376" cy="112" r="3.5" class="fa"/>
+<text x="386" y="116" class="fa h">A · Nikkor 85mm</text>
+<rect x="522.5" y="108.5" width="7" height="7" class="fb"/>
+<text x="536" y="116" class="fb h">B · Color-Telinear 90mm</text>
+<text x="726" y="116" class="m h">Δ (B − A)</text>
+<line x1="0" y1="126" x2="920" y2="126" class="ln"/>
+<text x="96" y="150">Effective focal length</text>
+<text x="386" y="150" class="h">85.0 mm</text>
+<text x="536" y="150" class="h">90.1 mm</text>
+<text x="726" y="150" class="h">+5.1 mm</text>
+<line x1="96" y1="160" x2="836" y2="160" class="ln"/>
+<text x="96" y="180">Effective f-number</text>
+<text x="386" y="180" class="h">f/4.00</text>
+<text x="536" y="180" class="h">f/4.00</text>
+<text x="726" y="180" class="m">0.00</text>
+<line x1="96" y1="190" x2="836" y2="190" class="ln"/>
+<text x="96" y="210">Total track</text>
+<text x="386" y="210" class="h">137.2 mm</text>
+<text x="536" y="210" class="h">98.4 mm</text>
+<text x="726" y="210" class="h">−38.8 mm</text>
+<line x1="96" y1="220" x2="836" y2="220" class="ln"/>
+<text x="96" y="240">Back focal distance</text>
+<text x="386" y="240" class="h">38.4 mm</text>
+<text x="536" y="240" class="h">52.1 mm</text>
+<text x="726" y="240" class="h">+13.7 mm</text>
+<line x1="96" y1="250" x2="836" y2="250" class="ln"/>
+<text x="96" y="270">Half-field angle</text>
+<text x="386" y="270" class="h">14.2°</text>
+<text x="536" y="270" class="h">13.4°</text>
+<text x="726" y="270" class="h">−0.8°</text>
+<line x1="96" y1="280" x2="836" y2="280" class="ln"/>
+<text x="96" y="300">Focus breathing</text>
+<text x="386" y="300" class="h">6.1 %</text>
+<text x="536" y="300" class="h">2.3 %</text>
+<text x="726" y="300" class="h">−3.8 %</text>
+<line x1="96" y1="310" x2="836" y2="310" class="ln"/>
+<text x="96" y="330">Telephoto ratio</text>
+<text x="386" y="330" class="h">1.61</text>
+<text x="536" y="330" class="h">1.09</text>
+<text x="726" y="330" class="h">−0.52</text>
+<line x1="96" y1="340" x2="836" y2="340" class="ln"/>
+<text x="96" y="366" class="m h">▸ MORE METRICS</text>
+<text x="386" y="366" class="m">edge distortion · edge relative illumination · SA · coma span · pupil shift — computed on expand</text>
+<text x="96" y="420" class="m">A guarded lens shows “—” in its column with the reason in a tooltip. Values here are illustrative.</text>
+<rect x="0" y="520" width="920" height="80" class="band"/>
+<line x1="0" y1="520" x2="920" y2="520" class="ln2"/>
+<text x="16" y="548" class="m">FOCUS</text>
+<line x1="80" y1="544" x2="400" y2="544" class="track"/>
+<path d="M140 530 l5 7 l-10 0 z" class="m"/>
+<circle cx="80" cy="544" r="7" class="thumb"/>
+<text x="412" y="548" class="h">∞</text>
+<text x="80" y="570" class="fa">A ∞</text>
+<text x="170" y="570" class="fb">B ∞</text>
+<text x="480" y="548" class="m">APERTURE</text>
+<line x1="560" y1="544" x2="840" y2="544" class="track"/>
+<path d="M690 530 l5 7 l-10 0 z" class="m"/>
+<circle cx="690" cy="544" r="7" class="thumb"/>
+<text x="852" y="548" class="h">f/4.0</text>
+<text x="560" y="570" class="fa">A f/4.0</text>
+<text x="650" y="570" class="fb">B f/4.0 · wide open</text>
+<text x="16" y="590" class="m">Shared sliders are pinned below the panel; ▼ marks the common point.</text>
+</svg>

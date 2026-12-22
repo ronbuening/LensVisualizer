@@ -21,7 +21,7 @@ export function mtfStableThroughLabel(field: MtfFieldResult): string {
   return field.convergedThroughLpMm === null ? "Not established" : `${field.convergedThroughLpMm} lp/mm`;
 }
 
-/** A field's status alone does not establish stability beyond its tested frequency band. */
+/** Show the verified band of a converged field, including when higher frequencies fail the phase check. */
 export function mtfValueVisible(field: MtfFieldResult, frequency: number, diagnostic = false): boolean {
   if (field.status !== "converged" && field.status !== "unconverged") return false;
   if (diagnostic) return true;
@@ -62,6 +62,30 @@ export function resolveMtfFrequencyField(result: MtfResult | null, choice: MtfFr
     : "overview";
 }
 
+/** Keep the overview's center, half-height and outermost fields in fixed series slots. */
+export function mtfFrequencyFields(
+  fields: readonly MtfFieldResult[],
+  choice: MtfFrequencyField,
+): readonly (MtfFieldResult | undefined)[] {
+  if (typeof choice === "number") return [fields.find((field) => field.fieldFraction === choice)];
+  const available = fields.filter((field) => field.status === "converged" || field.status === "unconverged");
+  const outermost = available.reduce<MtfFieldResult | undefined>(
+    (outer, field) => (!outer || field.fieldFraction > outer.fieldFraction ? field : outer),
+    undefined,
+  );
+  return [
+    available.find((field) => field.fieldFraction === 0),
+    available.find((field) => Math.abs(field.fieldFraction - 0.5) < 1e-9),
+    outermost && outermost.fieldFraction > 0.5 ? outermost : undefined,
+  ];
+}
+
+export function mtfFrequencyFieldLabel(fraction: number, overview: boolean): string {
+  if (overview && fraction === 0) return "Center";
+  if (overview && fraction === 1) return "Edge";
+  return `${(fraction * 100).toFixed(0)} %`;
+}
+
 /**
  * Match the frequency view's overview at the charted aperture, keeping its fields fixed during a sweep.
  * @param result - charted result used to identify the outermost available field
@@ -71,11 +95,8 @@ export function resolveMtfFrequencyField(result: MtfResult | null, choice: MtfFr
 export function mtfSweepFields(result: MtfResult | null, choice: MtfFrequencyField): number[] {
   const selected = resolveMtfFrequencyField(result, choice);
   if (typeof selected === "number") return [selected];
-  const available = (result?.fields ?? [])
-    .filter((f) => f.status === "converged" || f.status === "unconverged")
-    .sort((a, b) => a.fieldFraction - b.fieldFraction);
-  const edge = available.at(-1);
-  return [0, 0.5, ...(edge && edge.fieldFraction > 0.5 ? [edge.fieldFraction] : [])];
+  const edge = mtfFrequencyFields(result?.fields ?? [], selected)[2];
+  return [0, 0.5, ...(edge ? [edge.fieldFraction] : [])];
 }
 
 /**

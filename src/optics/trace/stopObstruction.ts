@@ -47,3 +47,35 @@ export function stopInnerBlockedSemiDiameter(L: StopObstructionLens): number {
 
   return L.S.reduce((max, surface) => Math.max(max, fallbackInactiveMirrorObstructionFromSurface(surface)), 0);
 }
+
+/** Open zone of a centrally obstructed stop, and the height its reference rays cross the stop at. */
+export interface AnnularStopZone {
+  /** Radius of the blocked centre in mm. */
+  blockedSemiDiameterMm: number;
+  /** Outer stop radius in mm. */
+  stopSemiDiameterMm: number;
+  /** Area-weighted mean radius of the open annulus in mm; always inside it. */
+  referenceHeightMm: number;
+}
+
+/**
+ * Describe the open annulus of a centrally obstructed stop.
+ *
+ * The stop-centre chief ray of such a stop is blocked, so field solves follow a pair of reference rays through the
+ * stop at ±`referenceHeightMm` instead: the mean radius of the annulus weighted by area,
+ * (2/3)(r_s³ − r_b³)/(r_s² − r_b²).
+ *
+ * @param L - lens fields that locate the stop and its obstruction
+ * @param stopSemiDiameterMm - outer stop radius in mm
+ * @returns the zone, or null when the stop has no blocked centre or the centre covers the whole stop
+ */
+export function annularStopZone(L: StopObstructionLens, stopSemiDiameterMm: number): AnnularStopZone | null {
+  if (!finitePositive(stopSemiDiameterMm)) return null;
+  const blocked = stopInnerBlockedSemiDiameter(L);
+  if (!finitePositive(blocked) || blocked >= stopSemiDiameterMm) return null;
+  // (r_s³ − r_b³)/(r_s² − r_b²) with the common factor divided out, which stays exact as r_b nears r_s.
+  const referenceHeightMm =
+    (2 * (stopSemiDiameterMm ** 2 + stopSemiDiameterMm * blocked + blocked ** 2)) /
+    (3 * (stopSemiDiameterMm + blocked));
+  return { blockedSemiDiameterMm: blocked, stopSemiDiameterMm, referenceHeightMm };
+}

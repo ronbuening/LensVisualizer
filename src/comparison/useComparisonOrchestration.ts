@@ -21,6 +21,7 @@ import {
 } from "./comparisonReducer.js";
 import type { FocusPairResult, AperturePairResult, ZoomPairResult, MovementPairResult } from "./comparisonSliders.js";
 import type { LensState, LensAction } from "../types/state.js";
+import useAfterLensLoad from "../components/hooks/useAfterLensLoad.js";
 import { buildLensViewQuery } from "../utils/state/lensViewUrlState.js";
 import { buildLensNavigationUrl } from "../utils/state/mtfUrlState.js";
 
@@ -117,12 +118,10 @@ export default function useComparisonOrchestration({
     dispatch({ type: SET_SHARED_STOPDOWN_T, value: cp });
   }, [aperturePair, dispatch, prevStopdownT]);
 
-  /* ── Enter/exit comparison mode ── */
+  /* ── Enter/exit comparison mode ── Entering waits for pane B's prescription, which the single view never read. */
+  const afterLensLoad = useAfterLensLoad();
   const toggleCompare = useCallback(() => {
     if (!comparing) {
-      dispatch({ type: ENTER_COMPARE, catalogKeys });
-      resetSticky();
-      justEnteredCompare.current = true;
       const comparisonKeyA = lens.selectedConfigurationKey;
       /* Mirrors ENTER_COMPARE: a mounted converter is compared against its own bare host. */
       const autoB =
@@ -131,11 +130,16 @@ export default function useComparisonOrchestration({
           : comparisonKeyA === lensKeyB && catalogKeys.length > 1
             ? catalogKeys[(catalogKeys.indexOf(comparisonKeyA) + 1) % catalogKeys.length]
             : lensKeyB;
-      /* The compare route mounts a fresh viewer that initializes from the URL, so a mounted converter has to
-         travel in the navigation itself; the debounced URL writer would run too late to carry it across. */
-      const params = buildLensViewQuery({ comparing: true, teleconverterKeyA });
-      void navigate(buildLensNavigationUrl(`/compare/${comparisonKeyA}/${autoB}`, window.location.search, params), {
-        replace: false,
+      afterLensLoad([comparisonKeyA, autoB], () => {
+        dispatch({ type: ENTER_COMPARE, catalogKeys });
+        resetSticky();
+        justEnteredCompare.current = true;
+        /* The compare route mounts a fresh viewer that initializes from the URL, so a mounted converter has to
+           travel in the navigation itself; the debounced URL writer would run too late to carry it across. */
+        const params = buildLensViewQuery({ comparing: true, teleconverterKeyA });
+        void navigate(buildLensNavigationUrl(`/compare/${comparisonKeyA}/${autoB}`, window.location.search, params), {
+          replace: false,
+        });
       });
     } else {
       dispatch({
@@ -161,6 +165,7 @@ export default function useComparisonOrchestration({
     resetSticky,
     navigate,
     catalogKeys,
+    afterLensLoad,
   ]);
 
   return {

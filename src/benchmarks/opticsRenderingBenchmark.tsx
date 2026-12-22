@@ -41,7 +41,7 @@ export {
 } from "./benchmarkReport.js";
 import { stopSemiDiameterForFNumber, wideOpenStopAtZoom } from "../optics/optics.js";
 import { buildLens } from "../optics/buildLens.js";
-import { createAnalysisComputationContext } from "../optics/analysis.js";
+import { createAnalysisComputationContext, type AnalysisSectionId } from "../optics/analysis.js";
 import { prepareRuntimeState } from "../optics/buildLens.js";
 import {
   anchorLayoutToCamera,
@@ -87,8 +87,8 @@ import FieldCurvatureSection from "../components/display/analysis/aberrations/Fi
 import MeridionalComaSection from "../components/display/analysis/aberrations/MeridionalComaSection.js";
 import SagittalComaSection from "../components/display/analysis/aberrations/SagittalComaSection.js";
 import SphericalAberrationSection from "../components/display/analysis/aberrations/SphericalAberrationSection.js";
-import { computeOffAxisTraceGeometry } from "../components/hooks/offAxisRayUtils.js";
-import { compileRaySegment, filterChannels } from "../components/hooks/raySegmentUtils.js";
+import { computeOffAxisTraceGeometry, offAxisFanLaunchSemiDiameter } from "../components/hooks/offAxisRayUtils.js";
+import { fanLaunchSemiDiameter, compileRaySegment, filterChannels } from "../components/hooks/raySegmentUtils.js";
 import type { ChromaticRaySegment } from "../components/hooks/useChromaticRays.js";
 import type { RaySegment } from "../components/hooks/useOnAxisRays.js";
 import type { FieldGeometryState } from "../optics/fieldGeometry.js";
@@ -963,6 +963,17 @@ function buildScenarioSnapshot(L: RuntimeLens, scenario: ScenarioConfig): Scenar
 function computeRayWork(snapshot: ScenarioSnapshot): RayWorkResult {
   const { L, scenario, zPos, IMG_MM, focusT, zoomT, aberrationT, currentPhysStopSD, currentEPSD } = snapshot;
   const focusK = scenario.rayTracksF ? conjugateK(focusT, zoomT, L, aberrationT) : 0;
+  const fanLaunchInput = {
+    L,
+    focusT,
+    zoomT,
+    aberrationT,
+    currentPhysStopSD,
+    currentEPSD,
+    rayTracksF: scenario.rayTracksF,
+    focusK,
+  };
+  const onAxisLaunchSD = fanLaunchSemiDiameter(fanLaunchInput);
   const rays: RaySegment[] = [];
   const offAxisRays: RaySegment[] = [];
   const chromaticRays: ChromaticRaySegment[] = [];
@@ -995,7 +1006,7 @@ function computeRayWork(snapshot: ScenarioSnapshot): RayWorkResult {
       }
     } else {
       for (const f of fractions) {
-        const h = f * currentEPSD;
+        const h = f * onAxisLaunchSD;
         const uIn = scenario.rayTracksF ? h * focusK : 0;
         const result = traceRay(h, uIn, zPos, focusT, zoomT, currentPhysStopSD, true, L, aberrationT);
         rays.push(compileTraceSegment(snapshot, result));
@@ -1026,8 +1037,9 @@ function computeRayWork(snapshot: ScenarioSnapshot): RayWorkResult {
         offAxisRays.push(compilePerspectiveTraceSegment(snapshot, sample));
       }
     } else {
+      const offAxisLaunchSD = offAxisFanLaunchSemiDiameter(offAxisGeometry, fanLaunchInput);
       for (const f of fractions) {
-        const h = f * currentEPSD;
+        const h = f * offAxisLaunchSD;
         const uConverge = scenario.rayTracksF ? h * focusK : 0;
         const result =
           offAxisGeometry.kind === "vector"
@@ -1074,7 +1086,7 @@ function computeRayWork(snapshot: ScenarioSnapshot): RayWorkResult {
       }
     } else {
       for (const f of onAxisFractions) {
-        const h = f * currentEPSD;
+        const h = f * onAxisLaunchSD;
         const uIn = scenario.rayTracksF ? h * focusK : 0;
         for (const channel of channels) {
           const result = traceRayChromatic(
@@ -1113,8 +1125,9 @@ function computeRayWork(snapshot: ScenarioSnapshot): RayWorkResult {
           }
         }
       } else {
+        const offAxisLaunchSD = offAxisFanLaunchSemiDiameter(offAxisGeometry, fanLaunchInput);
         for (const f of offAxisFractions) {
-          const h = f * currentEPSD;
+          const h = f * offAxisLaunchSD;
           const uConverge = scenario.rayTracksF ? h * focusK : 0;
           for (const channel of channels) {
             const result =
@@ -1191,7 +1204,7 @@ function computeRayWork(snapshot: ScenarioSnapshot): RayWorkResult {
  * centered and folded scenarios retain the established fast paths and guardrails.
  */
 function computeAnalysisWork(snapshot: ScenarioSnapshot): BenchmarkOutput {
-  const { L, analysisContext } = snapshot;
+  const { analysisContext } = snapshot;
   const output: BenchmarkOutput = {};
   const summary = completed("summary", analysisContext.computeOpticalSummary());
   output.summarySurfaceCount = summary.surfaceCount;
@@ -1221,12 +1234,12 @@ function computeAnalysisWork(snapshot: ScenarioSnapshot): BenchmarkOutput {
 
   output.perspectiveAnalysisJobs = 0;
 
-  if (!L.isFoldedOptics) {
+  if (analysisContext.sectionAvailability("distortion").available) {
     output.distortionSamples = completed("distortionCurve", analysisContext.computeDistortionCurve().samples).length;
     output.distortionGridLines = completed("distortionGrid", analysisContext.computeDistortionFieldGrid()).lines.length;
+  }
+  if (analysisContext.sectionAvailability("vignetting").available) {
     output.vignettingSamples = completed("vignetting", analysisContext.computeVignettingCurve()).samples.length;
-  } else {
-    output.foldedSequentialAnalysisSkipped = true;
   }
 
   const pupilProfiles = completed("pupils", analysisContext.computeBothPupilAberrationProfiles());
@@ -1240,8 +1253,7 @@ function computeAnalysisWork(snapshot: ScenarioSnapshot): BenchmarkOutput {
 
 /**
  * Measures individual analysis jobs so regressions can be attributed below the coarse
- * `analysis` category. Categories that are guarded for folded systems are recorded as
- * skips instead of errors to keep reports honest about coverage.
+ * `analysis` category. The section registry supplies the reasons for unavailable jobs.
  */
 function measureAnalysisBreakdown(
   lensKey: string,
@@ -1255,21 +1267,19 @@ function measureAnalysisBreakdown(
     inspect?: () => void,
   ): BenchmarkEntry => plan.measure(`${lensKey}:${scenario.id}:analysis.${category}`, fn, inspect);
   const inspectFocus = bestFocusInspection(snapshot);
-  const foldedSkip = (category: AnalysisBenchmarkCategory): BenchmarkEntry =>
-    skippedEntry(`${category} uses sequential field analysis guarded for folded optics`);
   const movementSkip = (category: AnalysisBenchmarkCategory): BenchmarkEntry =>
     skippedEntry(`${category} is replaced by movement-aware perspective analysis`);
   const centeredSkip = (category: AnalysisBenchmarkCategory): BenchmarkEntry =>
     skippedEntry(`${category} is not scheduled on the centered fast path`);
-  const centeredOrFolded = (
+  const centered = (
+    section: AnalysisSectionId,
     category: AnalysisBenchmarkCategory,
     work: () => BenchmarkOutput,
     inspect?: () => void,
   ): BenchmarkEntry => {
+    const availability = snapshot.analysisContext.sectionAvailability(section);
+    if (!availability.available) return skippedEntry(availability.reason!);
     if (snapshot.movement.active) return movementSkip(category);
-    if (snapshot.L.isFoldedOptics && ["distortionCurve", "distortionGrid", "vignetting"].includes(category)) {
-      return foldedSkip(category);
-    }
     return measure(category, work, inspect);
   };
   const perspective = (category: AnalysisBenchmarkCategory, work: () => BenchmarkOutput): BenchmarkEntry =>
@@ -1277,12 +1287,17 @@ function measureAnalysisBreakdown(
 
   return {
     summary: measure("summary", () => computeAnalysisSummaryWork(snapshot)),
-    distortionCurve: centeredOrFolded("distortionCurve", () => computeAnalysisDistortionCurveWork(snapshot)),
-    distortionGrid: centeredOrFolded("distortionGrid", () => computeAnalysisDistortionGridWork(snapshot)),
-    vignetting: centeredOrFolded("vignetting", () => computeAnalysisVignettingWork(snapshot)),
-    pupils: centeredOrFolded("pupils", () => computeAnalysisPupilsWork(snapshot)),
-    bokehPair: centeredOrFolded("bokehPair", () => computeAnalysisBokehPairWork(snapshot), inspectFocus),
-    bestFocus: centeredOrFolded("bestFocus", () => computeAnalysisBestFocusWork(snapshot), inspectFocus),
+    distortionCurve: centered("distortion", "distortionCurve", () => computeAnalysisDistortionCurveWork(snapshot)),
+    distortionGrid: centered("distortion", "distortionGrid", () => computeAnalysisDistortionGridWork(snapshot)),
+    vignetting: centered("vignetting", "vignetting", () => computeAnalysisVignettingWork(snapshot)),
+    pupils: centered("pupils", "pupils", () => computeAnalysisPupilsWork(snapshot)),
+    bokehPair: centered("bokeh", "bokehPair", () => computeAnalysisBokehPairWork(snapshot), inspectFocus),
+    bestFocus: centered(
+      "spherical-aberration",
+      "bestFocus",
+      () => computeAnalysisBestFocusWork(snapshot),
+      inspectFocus,
+    ),
     perspectiveFocus: perspective("perspectiveFocus", () => computePerspectiveFocusWork(snapshot)),
     perspectiveFieldAberrations: perspective("perspectiveFieldAberrations", () =>
       computePerspectiveFieldAberrationsWork(snapshot),
@@ -1372,7 +1387,7 @@ function computeAnalysisSummaryWork(snapshot: ScenarioSnapshot): BenchmarkOutput
   return { summarySurfaceCount: summary.surfaceCount };
 }
 
-/** Measures distortion-curve sampling for non-folded systems. */
+/** Measures distortion-curve sampling for paths that support distortion. */
 function computeAnalysisDistortionCurveWork(snapshot: ScenarioSnapshot): BenchmarkOutput {
   const samples = analysisJobs.computeDistortionCurve(
     createAnalysisRequest({
@@ -1405,7 +1420,7 @@ function computeAnalysisDistortionGridWork(snapshot: ScenarioSnapshot): Benchmar
   return { distortionGridLines: grid.lines.length };
 }
 
-/** Measures vignetting sampling for non-folded sequential systems. */
+/** Measures vignetting sampling for supported paths. */
 function computeAnalysisVignettingWork(snapshot: ScenarioSnapshot): BenchmarkOutput {
   const curve = analysisJobs.computeVignettingCurve(
     createAnalysisRequest({
@@ -1418,7 +1433,7 @@ function computeAnalysisVignettingWork(snapshot: ScenarioSnapshot): BenchmarkOut
     }),
   );
   completed("vignetting", curve);
-  return { vignettingSamples: curve.samples.length };
+  return { vignettingSamples: curve.samples.length, ...(curve.reason && { refusal: curve.reason }) };
 }
 
 /** Measures entrance/exit pupil aberration profile generation. */
@@ -1505,8 +1520,7 @@ function bestFocusInspection(snapshot: ScenarioSnapshot): (() => void) | undefin
  * Measures aberration drawer data jobs and server-rendered panel/section trees.
  *
  * Data and render categories are kept separate because analysis cost and React markup
- * cost regress for different reasons. Folded systems record explicit skips for field
- * curvature/coma paths that are still guarded in the UI.
+ * cost regress for different reasons. Record each refused section with its registry reason.
  */
 function measureAberrationPanels(
   lensKey: string,
@@ -1520,59 +1534,79 @@ function measureAberrationPanels(
   const measure = (group: "data" | "render", category: string, fn: () => BenchmarkOutput): BenchmarkEntry =>
     plan.measure(`${lensKey}:${scenario.id}:aberrationPanels:${group}.${category}`, fn);
 
-  data.sphericalAberration = measure("data", "sphericalAberration", () => {
+  const measureSection = (
+    section: AnalysisSectionId,
+    group: "data" | "render",
+    category: string,
+    work: () => BenchmarkOutput,
+    centeredOnly = false,
+  ) => {
+    const availability = snapshot.analysisContext.sectionAvailability(section);
+    const reason = availability.available
+      ? centeredOnly && availability.mode === "perspective"
+        ? "Active movement uses the perspective field-aberration accessor"
+        : null
+      : availability.reason;
+    if (reason) {
+      skips.push({ lensKey, scenarioId: scenario.id, category, reason });
+      return;
+    }
+    (group === "data" ? data : render)[category] = measure(group, category, work);
+  };
+  measureSection("spherical-aberration", "data", "sphericalAberration", () => {
     const result = analysisJobs.computeSphericalAberration(createAnalysisRequest(sphericalRequest(snapshot)));
     return describeComputationOutput(result);
   });
-  data.saProfile = measure("data", "saProfile", () => {
+  measureSection("spherical-aberration", "data", "saProfile", () => {
     const result = analysisJobs.computeSAProfile(createAnalysisRequest(sphericalRequest(snapshot)));
     completed("result", result);
     return { points: Array.isArray(result) ? result.length : 0 };
   });
-  data.saBlurCharacter = measure("data", "saBlurCharacter", () => {
-    const base = analysisJobs.computeSphericalAberration(createAnalysisRequest(sphericalRequest(snapshot)));
-    const result = analysisJobs.computeSphericalAberrationBlurCharacter(
-      createAnalysisRequest(sphericalRequest(snapshot)),
-      base,
-    );
-    return describeComputationOutput(result);
+  measureSection("spherical-aberration", "data", "saBlurCharacter", () => {
+    const request = createAnalysisRequest(sphericalRequest(snapshot));
+    const base = analysisJobs.computeSphericalAberration(request);
+    return describeComputationOutput(analysisJobs.computeSphericalAberrationBlurCharacter(request, base));
   });
-
-  if (snapshot.L.isFoldedOptics) {
-    for (const category of ["fieldCurvature", "chromaticFieldCurvature", "fieldCurvatureBundle", "coma", "comaTab"]) {
-      skips.push({ lensKey, scenarioId: scenario.id, category, reason: "Folded optics guard" });
-    }
-  } else if (snapshot.movement.active) {
-    for (const category of ["fieldCurvature", "chromaticFieldCurvature", "fieldCurvatureBundle", "coma"]) {
-      skips.push({
-        lensKey,
-        scenarioId: scenario.id,
-        category,
-        reason: "Active movement uses the perspective field-aberration accessor",
-      });
-    }
-  } else {
-    data.fieldCurvature = measure("data", "fieldCurvature", () =>
+  measureSection(
+    "field-curvature",
+    "data",
+    "fieldCurvature",
+    () =>
       describeComputationOutput(
         analysisJobs.computeFieldCurvature(createAnalysisRequest(fieldCurvatureRequest(snapshot)), false),
       ),
-    );
-    data.chromaticFieldCurvature = measure("data", "chromaticFieldCurvature", () =>
+    true,
+  );
+  measureSection(
+    "field-curvature",
+    "data",
+    "chromaticFieldCurvature",
+    () =>
       describeComputationOutput(
         analysisJobs.computeFieldCurvature(createAnalysisRequest(fieldCurvatureRequest(snapshot)), true),
       ),
-    );
-    data.fieldCurvatureBundle = measure("data", "fieldCurvatureBundle", () =>
+    true,
+  );
+  measureSection(
+    "field-curvature",
+    "data",
+    "fieldCurvatureBundle",
+    () =>
       describeComputationOutput(
         analysisJobs.computeFieldCurvatureBundle(createAnalysisRequest(fieldCurvatureRequest(snapshot))),
       ),
-    );
-    data.coma = measure("data", "coma", () =>
+    true,
+  );
+  measureSection(
+    "coma",
+    "data",
+    "coma",
+    () =>
       describeComputationOutput(
         analysisJobs.computeComaAnalysis(createAnalysisRequest(fieldCurvatureRequest(snapshot))),
       ),
-    );
-  }
+    true,
+  );
 
   /* Computed once the data categories above have been sampled, as the render categories find it in the viewer. */
   let values: AberrationDataValues = {};
@@ -1580,72 +1614,49 @@ function measureAberrationPanels(
     values = computeAberrationDataValues(snapshot);
   });
   render.aberrationsTab = measure("render", "aberrationsTab", () => renderAberrationsTab(snapshot));
-  render.sphericalSection = measure("render", "sphericalSection", () => renderSphericalSection(snapshot, values));
-
-  if (!snapshot.L.isFoldedOptics && !snapshot.movement.active) {
-    render.fieldCurvatureSection = measure("render", "fieldCurvatureSection", () =>
-      renderFieldCurvatureSection(snapshot, values),
-    );
-    render.astigmatismSection = measure("render", "astigmatismSection", () =>
-      renderAstigmatismSection(snapshot, values),
-    );
-    render.comaTab = measure("render", "comaTab", () => renderComaTab(snapshot));
-    render.comaPreviewSection = measure("render", "comaPreviewSection", () =>
-      renderComaPreviewSection(snapshot, values),
-    );
-    render.meridionalComaSection = measure("render", "meridionalComaSection", () =>
-      renderMeridionalComaSection(snapshot, values),
-    );
-    render.sagittalComaSection = measure("render", "sagittalComaSection", () =>
-      renderSagittalComaSection(snapshot, values),
-    );
-  } else if (snapshot.movement.active) {
-    for (const category of [
-      "fieldCurvatureSection",
-      "astigmatismSection",
-      "comaPreviewSection",
-      "meridionalComaSection",
-      "sagittalComaSection",
-    ]) {
-      skips.push({
-        lensKey,
-        scenarioId: scenario.id,
-        category,
-        reason: "Legacy section props are replaced by movement-aware panel data",
-      });
-    }
-    render.comaTab = measure("render", "comaTab", () => renderComaTab(snapshot));
-  }
+  measureSection("spherical-aberration", "render", "sphericalSection", () => renderSphericalSection(snapshot, values));
+  measureSection(
+    "field-curvature",
+    "render",
+    "fieldCurvatureSection",
+    () => renderFieldCurvatureSection(snapshot, values),
+    true,
+  );
+  measureSection(
+    "field-curvature",
+    "render",
+    "astigmatismSection",
+    () => renderAstigmatismSection(snapshot, values),
+    true,
+  );
+  measureSection("coma", "render", "comaTab", () => renderComaTab(snapshot));
+  measureSection("coma", "render", "comaPreviewSection", () => renderComaPreviewSection(snapshot, values), true);
+  measureSection("coma", "render", "meridionalComaSection", () => renderMeridionalComaSection(snapshot, values), true);
+  measureSection("coma", "render", "sagittalComaSection", () => renderSagittalComaSection(snapshot, values), true);
 
   return { data, render, skips };
 }
 
-/**
- * Precomputes data shared by section render benchmarks.
- *
- * Field-curvature and coma data are omitted for folded optics for the same reason the
- * corresponding render sections are skipped: those analysis paths are intentionally
- * guarded until fixture-backed validation says they are mirror-safe.
- */
+/** Precompute supported section data once for the render benchmarks. */
 function computeAberrationDataValues(snapshot: ScenarioSnapshot): AberrationDataValues {
-  const sphericalAberration = analysisJobs.computeSphericalAberration(
-    createAnalysisRequest(sphericalRequest(snapshot)),
-  );
-  const saProfile = analysisJobs.computeSAProfile(createAnalysisRequest(sphericalRequest(snapshot)));
-  const saBlurCharacter = analysisJobs.computeSphericalAberrationBlurCharacter(
-    createAnalysisRequest(sphericalRequest(snapshot)),
-    sphericalAberration,
-  );
-  if (snapshot.L.isFoldedOptics || snapshot.movement.active) {
-    return { sphericalAberration, saProfile, saBlurCharacter };
+  const { analysisContext } = snapshot;
+  const values: AberrationDataValues = {};
+  if (analysisContext.sectionAvailability("spherical-aberration").available) {
+    const request = createAnalysisRequest(sphericalRequest(snapshot));
+    const sphericalAberration = analysisJobs.computeSphericalAberration(request);
+    values.sphericalAberration = sphericalAberration;
+    values.saProfile = analysisJobs.computeSAProfile(request);
+    values.saBlurCharacter = analysisJobs.computeSphericalAberrationBlurCharacter(request, sphericalAberration);
   }
-  const fieldCurvatureBundle = analysisJobs.computeFieldCurvatureBundle(
-    createAnalysisRequest(fieldCurvatureRequest(snapshot)),
-  );
-  const fieldCurvature = fieldCurvatureBundle.fieldCurvature;
-  const chromaticFieldCurvature = fieldCurvatureBundle.chromaticFieldCurvature;
-  const coma = analysisJobs.computeComaAnalysis(createAnalysisRequest(fieldCurvatureRequest(snapshot)));
-  return { sphericalAberration, saProfile, saBlurCharacter, fieldCurvature, chromaticFieldCurvature, coma };
+  if (analysisContext.sectionAvailability("field-curvature").mode === "centered") {
+    const bundle = analysisJobs.computeFieldCurvatureBundle(createAnalysisRequest(fieldCurvatureRequest(snapshot)));
+    values.fieldCurvature = bundle.fieldCurvature;
+    values.chromaticFieldCurvature = bundle.chromaticFieldCurvature;
+  }
+  if (analysisContext.sectionAvailability("coma").mode === "centered") {
+    values.coma = analysisJobs.computeComaAnalysis(createAnalysisRequest(fieldCurvatureRequest(snapshot)));
+  }
+  return values;
 }
 
 /**

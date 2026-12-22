@@ -12,6 +12,7 @@
  * current state in a hook rather than embedding in a component.
  */
 
+import { analysisSectionAvailability, assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import { evenlySpacedSigned, uniformFieldFraction } from "../sampling.js";
 
 import { prepareRayTrace } from "../../trace/rayAdapters.js";
@@ -26,7 +27,8 @@ import {
   solveChiefRayForRuntimeLens as solveChiefRay,
   invertChiefRayImageHeights,
 } from "../../state/fieldAdapters.js";
-import type { ImageHeightInversionResult } from "../../field/imageHeight.js";
+import { prepareCompleteImageHeightBranch, type ImageHeightInversionResult } from "../../field/imageHeight.js";
+import { annularStopZoneForState } from "../../field/geometry.js";
 import {
   distortionProjectionReferenceForLens,
   isFisheyeProjection,
@@ -55,7 +57,7 @@ export interface DistortionSample {
   imageHeight: number;
   /** Distortion/residual as a percentage: 100 × (real − ideal) / ideal. */
   distortionPercent: number;
-  /** Traced chief-ray image height (mm, signed). */
+  /** Signed image height of the real chief ray or the whole annulus pair mean (mm). */
   realHeight: number;
   /** Ideal projection image height (mm, signed); the paraxial object-point image at finite rectilinear focus. */
   idealHeight: number;
@@ -67,11 +69,22 @@ export interface DistortionSample {
   referenceLabel?: string;
 }
 
-/** Independently validated historical edge samples and corner inversion status. */
+/** An empty annular curve can identify its reference without a measured scale or limit. */
+interface DistortionFieldReference {
+  kind: "chief-ray" | "annulus-pair";
+  /** Positive rectilinear scale, in mm per unit tangent. */
+  plateScaleMm?: number;
+  probeAngleDeg?: number;
+  /** Last field on the complete branch before a loss of reference or the requested half-field. */
+  limitFieldAngleDeg?: number;
+}
+
+/** Validated curve samples and the separate format corner inversion status. */
 export interface DistortionCurveResult {
   samples: DistortionSample[];
   corner: ImageHeightInversionResult;
   cornerImageHeight: number;
+  fieldReference?: DistortionFieldReference;
 }
 
 /** One point in the traced 2D distortion field grid. */
@@ -98,6 +111,7 @@ export interface DistortionFieldGridResult {
   idealFieldRadius: number;
   referenceKind: ProjectionReferenceKind;
   referenceLabel: string;
+  fieldReference?: DistortionFieldReference["kind"];
 }
 
 /** Number of evenly-spaced field samples (including center and edge). */
@@ -122,7 +136,11 @@ interface DistortionReference {
   imagePlaneZ: number;
 }
 
-function computeDistortionReference(request: AnalysisRequest, allowFailedEdge = false): DistortionReference | null {
+// Historical sequential curve samples can survive a failed edge. The sequential grid still requires a traced edge.
+function computeSequentialDistortionReference(
+  request: AnalysisRequest,
+  purpose: "curve" | "grid",
+): DistortionReference | null {
   const { preparedGeometry: state } = request;
   const { focusT, zoomT, aberrationT } = state;
   const L = runtimeView(state.lens);
@@ -173,7 +191,7 @@ function computeDistortionReference(request: AnalysisRequest, allowFailedEdge = 
     geometry,
     aberrationT,
   );
-  if (!allowFailedEdge && (!isFinite(edgeImageHeight) || Math.abs(edgeImageHeight) < 1e-9)) return null;
+  if (purpose === "grid" && (!isFinite(edgeImageHeight) || Math.abs(edgeImageHeight) < 1e-9)) return null;
 
   const scaleProbeAngleDeg = Math.min(Math.max(geometry.halfFieldDeg * 0.01, 0.02), 0.5);
   const probeImageHeight = chiefRayImageHeight(scaleProbeAngleDeg, zPos, focusT, zoomT, L, geometry, aberrationT);
@@ -231,14 +249,14 @@ function paraxialObjectTangent(reference: DistortionReference, yLaunch: number, 
  * @returns valid historical edge samples and independent corner status
  */
 export function computeDistortionCurve(request: AnalysisRequest): DistortionCurveResult {
+  assertFiniteFocusAnalysisAvailable("distortion", request.preparedGeometry.lens);
   const { preparedGeometry: state, sampling } = request;
   const { focusT, zoomT, aberrationT } = state;
   const L = runtimeView(state.lens);
   const zPos = state.z as number[];
-  const cornerImageHeight =
-    L.imageSurface?.fieldExtentMm ??
-    (L.source?.catalog.imageCircleMm ?? resolveImageFormatMetadata(L.source?.catalog.imageFormat).diagonalMm) / 2;
-  const reference = computeDistortionReference(request, !L.isFoldedOptics);
+  const cornerImageHeight = distortionCornerImageHeight(L);
+  if (usesCompleteDistortionReference(state)) return computeCompleteDistortionCurve(request, L, cornerImageHeight);
+  const reference = computeSequentialDistortionReference(request, "curve");
   if (reference === null)
     return {
       samples: [],
@@ -340,6 +358,197 @@ export function computeDistortionCurve(request: AnalysisRequest): DistortionCurv
   }
 
   return { samples, corner, cornerImageHeight };
+}
+
+function usesCompleteDistortionReference(state: AnalysisRequest["preparedGeometry"]): boolean {
+  return state.lens.flags.isFoldedOptics || (state.surfaces[state.lens.stop.surfaceIndex]?.innerSd ?? 0) > 0;
+}
+
+const FIELD_LIMIT = { status: "unreachable", reason: "field-limit" } as const;
+const UNIT_RECTILINEAR_REFERENCE: ProjectionReference = {
+  kind: "rectilinear",
+  label: "Rectilinear distortion",
+  shortLabel: "rectilinear",
+  focalScaleMm: 1,
+};
+const RADIANS_PER_DEGREE = Math.PI / 180;
+
+function distortionCornerImageHeight(L: ReturnType<typeof runtimeView>): number {
+  return (
+    L.imageSurface?.fieldExtentMm ??
+    (L.source?.catalog.imageCircleMm ?? resolveImageFormatMetadata(L.source?.catalog.imageFormat).diagonalMm) / 2
+  );
+}
+
+interface CompleteDistortionReference {
+  branch: ReturnType<typeof prepareCompleteImageHeightBranch>;
+  corner: ImageHeightInversionResult;
+  projectionReference: ProjectionReference;
+  fieldReference: DistortionFieldReference;
+  halfFieldDeg: number;
+}
+
+function computeCompleteDistortionReference(
+  request: AnalysisRequest,
+  L: ReturnType<typeof runtimeView>,
+  cornerImageHeight: number,
+): CompleteDistortionReference | null {
+  if (!analysisSectionAvailability("distortion", request.perspectiveTraceContext, L).available) return null;
+  const state = request.preparedGeometry;
+  const { focusT, zoomT, aberrationT } = state;
+  const geometry = request.fieldGeometry ?? computeAnalysisFieldGeometryAtState(focusT, zoomT, L, aberrationT);
+  if (!(geometry.halfFieldDeg > 0) || !Number.isFinite(geometry.halfFieldDeg)) return null;
+
+  // A failed edge bounds the axis-connected branch. It supplies neither a height nor a plate-scale fallback.
+  const branch = prepareCompleteImageHeightBranch(state, geometry, request.aperture.stopSemiDiameterMm);
+  const limitFieldAngleDeg = branch.edgeAngleDeg;
+  if (!(limitFieldAngleDeg > 0)) return null;
+  const probeAngleDeg = Math.min(0.02, limitFieldAngleDeg * 0.01);
+  const probeTangent = projectionImageHeightForAngle(UNIT_RECTILINEAR_REFERENCE, probeAngleDeg * RADIANS_PER_DEGREE);
+  const plateScaleMm = Math.abs(branch.heightAt(probeAngleDeg) / probeTangent);
+  if (!Number.isFinite(plateScaleMm) || plateScaleMm <= 0) return null;
+  return {
+    branch,
+    corner: branch.invert(cornerImageHeight),
+    projectionReference: { ...UNIT_RECTILINEAR_REFERENCE, focalScaleMm: plateScaleMm },
+    fieldReference: {
+      kind: branch.annular ? "annulus-pair" : "chief-ray",
+      plateScaleMm,
+      probeAngleDeg,
+      limitFieldAngleDeg,
+    },
+    halfFieldDeg: geometry.halfFieldDeg,
+  };
+}
+
+function computeCompleteDistortionCurve(
+  request: AnalysisRequest,
+  L: ReturnType<typeof runtimeView>,
+  cornerImageHeight: number,
+): DistortionCurveResult {
+  const reference = computeCompleteDistortionReference(request, L, cornerImageHeight);
+  if (reference) return sampleCompleteDistortionCurve(request, reference, cornerImageHeight);
+  const annular = annularStopZoneForState(request.preparedGeometry) !== null;
+  return {
+    samples: [],
+    corner: FIELD_LIMIT,
+    cornerImageHeight,
+    ...(annular && { fieldReference: { kind: "annulus-pair" } }),
+  };
+}
+
+function sampleCompleteDistortionCurve(
+  request: AnalysisRequest,
+  { branch, corner, projectionReference, fieldReference }: CompleteDistortionReference,
+  cornerImageHeight: number,
+): DistortionCurveResult {
+  const edgeAngleDeg = corner.status === "reached" ? corner.fieldAngleDeg : branch.edgeAngleDeg;
+  const edgeHeight = branch.heightAt(edgeAngleDeg);
+  const edgeRadius = Math.abs(edgeHeight);
+  const normRadius =
+    branch.limited && corner.status === "unreachable" ? Math.max(edgeRadius, cornerImageHeight) : edgeRadius;
+  const sign = Math.sign(edgeHeight);
+  const sampleCount = clampedSampleCount(request.sampling.distortionCurveSampleCount, SAMPLE_COUNT, 3);
+  const samples: DistortionSample[] = [];
+  for (let i = 0; i < sampleCount; i++) {
+    const radius = edgeRadius * uniformFieldFraction(i, sampleCount);
+    const inversion =
+      i === sampleCount - 1 ? ({ status: "reached", fieldAngleDeg: edgeAngleDeg } as const) : branch.invert(radius);
+    if (inversion.status === "unreachable") {
+      return { samples, corner: FIELD_LIMIT, cornerImageHeight, fieldReference };
+    }
+    const fieldAngleDeg = inversion.fieldAngleDeg;
+    const realHeight = branch.heightAt(fieldAngleDeg);
+    const idealHeight =
+      i === 0 ? 0 : sign * projectionImageHeightForAngle(projectionReference, fieldAngleDeg * RADIANS_PER_DEGREE);
+    samples.push({
+      fieldAngleDeg,
+      normalizedImageHeight: i === 0 ? 0 : Math.abs(realHeight) / normRadius,
+      imageHeight: realHeight,
+      realHeight,
+      idealHeight,
+      distortionPercent: i === 0 ? 0 : (100 * (realHeight - idealHeight)) / idealHeight,
+      idealFieldAngleDeg: projectionFieldAngleForImageHeight(projectionReference, realHeight) / RADIANS_PER_DEGREE,
+      referenceKind: projectionReference.kind,
+      referenceLabel: projectionReference.label,
+    });
+  }
+  return { samples, corner, cornerImageHeight, fieldReference };
+}
+
+function computeCompleteDistortionGrid(
+  request: AnalysisRequest,
+  L: ReturnType<typeof runtimeView>,
+): DistortionFieldGridResult {
+  const reference = computeCompleteDistortionReference(request, L, distortionCornerImageHeight(L));
+  if (reference) return sampleCompleteDistortionGrid(request, reference);
+  return {
+    lines: [],
+    idealFieldRadius: 0,
+    referenceKind: UNIT_RECTILINEAR_REFERENCE.kind,
+    referenceLabel: UNIT_RECTILINEAR_REFERENCE.label,
+  };
+}
+
+function sampleCompleteDistortionGrid(
+  request: AnalysisRequest,
+  { branch, corner, halfFieldDeg, projectionReference, fieldReference }: CompleteDistortionReference,
+): DistortionFieldGridResult {
+  const gridEdgeAngle = corner.status === "reached" ? corner.fieldAngleDeg : halfFieldDeg;
+  const idealFieldRadius = projectionImageHeightForAngle(projectionReference, gridEdgeAngle * RADIANS_PER_DEGREE);
+  const lineCoordinates = request.sampling.distortionGridLineCoordinates ?? DISTORTION_GRID_LINE_COORDINATES;
+  const axisSamples = evenlySpacedSigned(
+    clampedSampleCount(request.sampling.distortionGridSegmentCount, DISTORTION_GRID_SEGMENT_COUNT, 3),
+  );
+  const radii = new Set<number>();
+  for (const coordinate of lineCoordinates) {
+    for (const sample of axisSamples) {
+      const radius = Math.hypot(coordinate, sample);
+      if (radius <= 1 + 1e-9) radii.add(radius);
+    }
+  }
+  const magnifications = new Map<number, number>([[0, 1]]);
+  let previousHeight = 0;
+  for (const radius of [...radii].sort((a, b) => a - b)) {
+    if (radius === 0) continue;
+    const idealRadius = radius * idealFieldRadius;
+    const angle =
+      radius === 1 || (radius > 1 && corner.status === "reached")
+        ? gridEdgeAngle
+        : projectionFieldAngleForImageHeight(projectionReference, idealRadius) / RADIANS_PER_DEGREE;
+    if (angle > branch.edgeAngleDeg) break;
+    const realRadius = Math.abs(branch.heightAt(angle));
+    // Equal radii can differ by an ulp after rotating the grid coordinates.
+    if (!Number.isFinite(realRadius) || realRadius < previousHeight - 1e-9) break;
+    magnifications.set(radius, realRadius / idealRadius);
+    previousHeight = realRadius;
+  }
+
+  const cell = (x: number, y: number): DistortionGridPoint => {
+    const radiusNormalized = Math.hypot(x, y);
+    const idealX = x * idealFieldRadius;
+    const idealY = y * idealFieldRadius;
+    const magnification = magnifications.get(radiusNormalized);
+    return {
+      idealX,
+      idealY,
+      tracedX: magnification === undefined ? null : idealX * magnification,
+      tracedY: magnification === undefined ? null : idealY * magnification,
+      radiusNormalized,
+      insideImageCircle: radiusNormalized <= 1 + 1e-9,
+      usable: magnification !== undefined,
+    };
+  };
+  return {
+    idealFieldRadius,
+    referenceKind: projectionReference.kind,
+    referenceLabel: projectionReference.label,
+    fieldReference: fieldReference.kind,
+    lines: lineCoordinates.flatMap((coordinate) => [
+      { orientation: "vertical", idealCoordinate: coordinate, points: axisSamples.map((y) => cell(coordinate, y)) },
+      { orientation: "horizontal", idealCoordinate: coordinate, points: axisSamples.map((x) => cell(x, coordinate)) },
+    ]),
+  };
 }
 
 /**
@@ -616,12 +825,14 @@ function traceDistortionGridPoint(
  * @returns traced horizontal/vertical distortion grid lines
  */
 export function computeDistortionFieldGrid(request: AnalysisRequest): DistortionFieldGridResult {
+  assertFiniteFocusAnalysisAvailable("distortion", request.preparedGeometry.lens);
   const { preparedGeometry: state, sampling } = request;
   const { focusT, zoomT, aberrationT } = state;
   const L = runtimeView(state.lens);
   const zPos = state.z as number[];
   const currentPhysStopSD = request.aperture.stopSemiDiameterMm;
-  const reference = computeDistortionReference(request);
+  if (usesCompleteDistortionReference(state)) return computeCompleteDistortionGrid(request, L);
+  const reference = computeSequentialDistortionReference(request, "grid");
   if (reference === null) {
     return {
       lines: [],

@@ -1,39 +1,37 @@
 /**
- * React Context for LensViewer state, eliminating prop drilling.
- *
- * Two contexts split state from dispatch so that components that only
- * dispatch (buttons, toggles) avoid re-rendering when state changes.
- *
- * Sub-components (DiagramHeader, DiagramControls, etc.) remain
- * context-unaware — only LensDiagramPanel reads from context.
+ * Slider and panel updates have separate subscribers so diagram changes can
+ * bypass the viewer chrome. The lens builder also hosts panels with full state.
  */
 
 import { createContext, useContext, type Dispatch } from "react";
-import type { LensState, LensAction, PanelsSlice } from "../../types/state.js";
+import type { LensState, LensAction, PanelsSlice, SlidersSlice } from "../../types/state.js";
 import type { Theme } from "../../types/theme.js";
 
 export interface LensCtxValue {
-  state: LensState;
+  state: Pick<LensState, "lens" | "display" | "rays" | "panels"> | LensState;
   theme: Theme;
   isWide: boolean;
   updateURLWithSliders: () => void;
 }
 
-/**
- * Carries: { state, theme, isWide, updateURLWithSliders }
- * - state: full reducer state from useLensState
- * - theme: derived theme object (t)
- * - isWide: boolean from useMediaQuery
- * - updateURLWithSliders: debounced URL update callback
- */
 export const LensStateContext = createContext<LensCtxValue | null>(null);
+
+export const SliderStateContext = createContext<SlidersSlice | null>(null);
+
+/** Embedded panels in the lens builder receive their sliders with the host's full state. */
+export function useSliderCtx(state: LensCtxValue["state"]): SlidersSlice {
+  const sliders = useContext(SliderStateContext);
+  if (sliders) return sliders;
+  if ("sliders" in state) return state.sliders;
+  throw new Error("useSliderCtx must be used within a SliderStateContext.Provider");
+}
 
 /**
  * Carries: dispatch (stable ref from useReducer)
  */
 export const LensDispatchContext = createContext<Dispatch<LensAction> | null>(null);
 
-/** Read the full context value (state + derived). */
+/** Read shared viewer settings and derived layout values. */
 export function useLensCtx(): LensCtxValue {
   const ctx = useContext(LensStateContext);
   if (!ctx) throw new Error("useLensCtx must be used within a LensStateContext.Provider");

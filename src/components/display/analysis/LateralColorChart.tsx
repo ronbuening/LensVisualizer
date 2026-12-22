@@ -8,6 +8,7 @@ import {
   fieldFractionTicks,
   formatFieldFractionTick,
   formatSignedCompactTick,
+  gapPath,
   linearScale,
   niceTicks,
   svgPath,
@@ -58,7 +59,11 @@ export default function LateralColorChart({
   const plottedChannels = result.channels.filter((channel) => (channelPoints.get(channel)?.length ?? 0) >= 2);
   if (plottedChannels.length < 2) {
     return (
-      <AnalysisEmptyState t={t}>Not enough usable chromatic chief-ray data to plot lateral color.</AnalysisEmptyState>
+      <AnalysisEmptyState t={t}>
+        {result.reference
+          ? "Not enough whole fields to plot lateral color."
+          : "Not enough usable chromatic chief-ray data to plot lateral color."}
+      </AnalysisEmptyState>
     );
   }
 
@@ -88,11 +93,20 @@ export default function LateralColorChart({
     >
       {plottedChannels.map((channel) => {
         const points = channelPoints.get(channel)!;
-        const pathD = svgPath(
-          points,
-          (point) => xScale(point.fieldFraction),
-          (point) => yScale(point.shiftUm),
-        );
+        const pathD = result.reference
+          ? gapPath(
+              result.fields.map((field) => {
+                const point = points.find((point) => point.fieldFraction === field.fieldFraction);
+                return point ? { x: point.fieldFraction, y: point.shiftUm } : null;
+              }),
+              xScale,
+              yScale,
+            )
+          : svgPath(
+              points,
+              (point) => xScale(point.fieldFraction),
+              (point) => yScale(point.shiftUm),
+            );
         const color = chromaticChannelColor(t, channel);
         return (
           <g key={channel}>

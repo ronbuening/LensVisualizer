@@ -1,13 +1,51 @@
 /**
- * Shared ray-segment compilation utilities used by the on-axis, off-axis,
+ * Shared ray-segment compilation and fan-launch utilities used by the on-axis, off-axis,
  * and chromatic ray-tracing hooks.
  *
  * Pure functions — no React dependencies.
  */
 
 import { CHROMATIC_CHANNEL_ORDER } from "../../optics/chromatic.js";
+import { axialFanSemiDiameterForRuntimeLens } from "../../optics/fieldGeometry.js";
 import type { RaySegment } from "./useOnAxisRays.js";
-import type { ChromaticChannel } from "../../types/optics.js";
+import type { ChromaticChannel, RuntimeLens } from "../../types/optics.js";
+
+export interface FanLaunchInput {
+  L: RuntimeLens;
+  focusT: number;
+  zoomT: number;
+  aberrationT: number;
+  currentPhysStopSD: number;
+  currentEPSD: number;
+  rayTracksF: boolean;
+  focusK: number;
+}
+
+/**
+ * Launch semi-height at the first vertex for a diagram fan whose fractions scale it: the on-axis fan's heights, or an
+ * off-axis slope fan's offsets about its chief.
+ *
+ * Tracks Focus launches a ray at height h with slope h × focusK, so the fan leaves the axial object point. Its height
+ * is then where that fan meets the stop rim (`axialFanSemiDiameterForRuntimeLens`), not the collimated paraxial entrance
+ * pupil, which can recede to infinity near 1:1 on a macro lens and put every launch outside the front rim. The paraxial
+ * offset of a ray from its chief maps to the stop the same way off axis. Parallel rays, infinity focus and folded paths
+ * keep the paraxial entrance pupil.
+ *
+ * @returns launch semi-height in mm
+ */
+export function fanLaunchSemiDiameter({
+  L,
+  focusT,
+  zoomT,
+  aberrationT,
+  currentPhysStopSD,
+  currentEPSD,
+  rayTracksF,
+  focusK,
+}: FanLaunchInput): number {
+  if (!rayTracksF || focusK === 0) return currentEPSD;
+  return axialFanSemiDiameterForRuntimeLens(currentPhysStopSD, focusK, focusT, zoomT, L, aberrationT) ?? currentEPSD;
+}
 
 function polylinePoints(points: number[][]): string {
   return points.map((point) => `${point[0]},${point[1]}`).join(" ");

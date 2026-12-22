@@ -211,7 +211,6 @@ describe("perspective-control diagram ray hooks", () => {
     const { result } = renderHook(() =>
       useRayTracing({
         ...commonRayProps(),
-        rayTracksF: false,
         clampedRayEnd: vi.fn((): [number, number] => [777, 777]),
         showOnAxis: true,
         showOffAxis: "trueAngle",
@@ -224,6 +223,7 @@ describe("perspective-control diagram ray hooks", () => {
     );
 
     expect(result.current.rayError).toBeNull();
+    expect(result.current.focusK).toBe(0);
     expect(mocks.traceFan).toHaveBeenCalledTimes(2);
     expect(result.current.rays).toHaveLength(lens.rayFractions.length);
     expect(result.current.offAxisRays).toHaveLength(lens.offAxisFractions.length);

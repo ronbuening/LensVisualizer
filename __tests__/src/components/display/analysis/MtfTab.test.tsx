@@ -1,10 +1,17 @@
 // @vitest-environment jsdom
-import { apertureRangeFixtureData, constructionFixtureData } from "../../../optics/constructionFixtures.js";
+import {
+  apertureRangeFixtureData,
+  constructionFixtureData,
+  obstructedConcentricMirror,
+} from "../../../optics/constructionFixtures.js";
 import { createAnalysisComputationContext } from "../../../../../src/optics/analysis/analysisContext.js";
 import { mtfInputs } from "../../../optics/testLensFixtures.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, renderHook, screen, within } from "@testing-library/react";
 import MtfTab from "../../../../../src/components/display/analysis/MtfTab.js";
+import MtfComparison from "../../../../../src/comparison/analysis/MtfComparison.js";
+import type { ComparisonLensColumn } from "../../../../../src/comparison/analysis/comparisonTabs.js";
+import useFieldMapLayers from "../../../../../src/components/display/analysis/fieldMap/useFieldMapLayers.js";
 import { mtfCsv } from "../../../../../src/components/display/analysis/mtf/mtfCsv.js";
 import MtfActions from "../../../../../src/components/display/analysis/mtf/MtfActions.js";
 import MtfFieldSummary from "../../../../../src/components/display/analysis/mtf/MtfFieldSummary.js";
@@ -43,7 +50,11 @@ import useLensComputation from "../../../../../src/components/hooks/useLensCompu
 import { MtfWorkerClient, mtfJobForRequest } from "../../../../../src/components/hooks/mtfWorkerClient.js";
 import { createAnalysisRequest } from "../../../../../src/optics/analysis.js";
 import { mtfSweepFields } from "../../../../../src/components/display/analysis/mtf/mtfPresentation.js";
-import { MTF_EXPORT_DISCLAIMER } from "../../../../../src/components/display/analysis/mtf/mtfExportContext.js";
+import {
+  buildMtfExportContext,
+  MTF_EXPORT_DISCLAIMER,
+} from "../../../../../src/components/display/analysis/mtf/mtfExportContext.js";
+import { createTemplate } from "../../../../../src/lensBuilder/draft.js";
 
 // The fixture's authored image plane sits far from its paraxial focus, so Auto refocuses it.
 const L = buildSimplePositiveElementLens();
@@ -2024,6 +2035,105 @@ describe("MTF download actions", () => {
     });
   }
 
+  it("computes and exports geometric MTF for a mirror without changing the saved diffraction preference", async () => {
+    const { blobs } = downloads();
+    const lens = obstructedConcentricMirror();
+    const preparedState = prepareRuntimeState(lens, 0, 0);
+    const stop = lens.stopPhysSD;
+    const saved = JSON.stringify({ method: "diffraction", spectrum: "reference" });
+    localStorage.setItem(MTF_PREFERENCES_KEY, saved);
+    const { calls } = stubWorker({ target: preparedState });
+    render(<MtfTab L={lens} t={mockTheme} preparedState={preparedState} currentEPSD={stop} currentPhysStopSD={stop} />);
+    await vi.waitFor(() => expect(calls.jobs.at(-1)?.options.method).toBe("geometric"));
+    const method = screen.getByRole("combobox", { name: "MTF method" }) as HTMLSelectElement;
+    expect(method.value).toBe("geometric");
+    expect(within(method).getByRole("option", { name: "Diffraction-corrected" })).toHaveProperty("disabled", true);
+    const plane = screen.getByRole("combobox", { name: "MTF image plane" });
+    expect(plane).toHaveProperty("value", "best-axial");
+    await screen.findByRole("figure", { name: /image height/ });
+    expect(screen.getByText(/positive shift follows the \+z image-plane normal/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Export" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "CSV — this view" }));
+    await vi.waitFor(() => expect(blobs).toHaveLength(1));
+    expect(await readBlob(blobs[0])).toMatch(/# method: geometric/i);
+    expect(localStorage.getItem(MTF_PREFERENCES_KEY)).toBe(saved);
+  });
+
+  it("requests geometric MTF for folded comparison panes and the Field Map adapter", async () => {
+    const saved = JSON.stringify({ method: "diffraction", spectrum: "reference" });
+    localStorage.setItem(MTF_PREFERENCES_KEY, saved);
+    const lens = obstructedConcentricMirror();
+    const preparedState = prepareRuntimeState(lens, 0, 0);
+    const inputs = {
+      focusT: 0,
+      zoomT: 0,
+      aberrationT: 0,
+      dynamicEFL: lens.EFL,
+      currentEPSD: lens.stopPhysSD,
+      currentPhysStopSD: lens.stopPhysSD,
+    };
+    const { calls } = stubWorker({ target: preparedState });
+    const column = (side: "a" | "b", columnLens = lens): ComparisonLensColumn => {
+      const prepared = columnLens === lens ? preparedState : state;
+      const zPos = [...prepared.z];
+      const columnInputs = {
+        ...inputs,
+        dynamicEFL: columnLens.EFL,
+        currentEPSD: columnLens.stopPhysSD,
+        currentPhysStopSD: columnLens.stopPhysSD,
+      };
+      return {
+        side,
+        feed: { L: columnLens, zPos, systemKey: columnLens.source.key, ...columnInputs },
+        session: {
+          renderer: { L: columnLens, preparedState: prepared, zPos, inputs: columnInputs },
+          jobSource: null,
+          held: false,
+          busy: false,
+          notices: [],
+          guard: null,
+        },
+      };
+    };
+    const renderComparison = (b = lens) => (
+      <MtfComparison
+        a={column("a")}
+        b={column("b", b)}
+        t={mockTheme}
+        activeTab="mtf"
+        presentation="side"
+        aberrationsExpanded={false}
+        onAberrationsExpandedChange={() => {}}
+      />
+    );
+    const comparison = render(renderComparison());
+    await vi.waitFor(() => expect(calls.jobs).toHaveLength(2));
+    expect(calls.jobs.every(({ options }) => options.method === "geometric")).toBe(true);
+    const plane = screen.getByRole("combobox", { name: "MTF image plane" });
+    fireEvent.focus(plane);
+    expect(screen.getByRole("tooltip").textContent).toContain("keeps the authored image plane on folded paths");
+    expect(screen.getByRole("tooltip").textContent).not.toContain("unless it contradicts");
+    fireEvent.keyDown(plane, { key: "Escape" });
+    comparison.unmount();
+    const map = renderHook(() =>
+      useFieldMapLayers({ L: lens, preparedState, inputs }, ["mtfSagittal", "mtfTangential"], 10),
+    );
+    await vi.waitFor(() => expect(calls.jobs).toHaveLength(3));
+    expect(calls.jobs.at(-1)?.options.method).toBe("geometric");
+    expect(map.result.current.layers.every((layer) => layer?.label.endsWith("Geometric"))).toBe(true);
+    expect(localStorage.getItem(MTF_PREFERENCES_KEY)).toBe(saved);
+    map.unmount();
+    render(renderComparison(L));
+    await vi.waitFor(() => expect(calls.jobs).toHaveLength(5));
+    expect(calls.jobs.slice(-2).map(({ options }) => options.method)).toEqual(["geometric", "geometric"]);
+    expect(screen.getAllByText(/uses geometric MTF for both lenses/).length).toBeGreaterThan(0);
+    expect(localStorage.getItem(MTF_PREFERENCES_KEY)).toBe(saved);
+    fireEvent.focus(screen.getByRole("combobox", { name: "MTF image plane" }));
+    const mixedHelp = screen.getByRole("tooltip").textContent;
+    expect(mixedHelp).toContain("keeps the authored image plane on folded paths");
+    expect(mixedHelp).toContain("unless it contradicts the lens's own prescription");
+  });
+
   it.each([
     { visit: "stored", sweep: "aperture" },
     { visit: "shared", sweep: "aperture" },
@@ -2979,6 +3089,38 @@ describe("MTF aperture sweeps", () => {
 });
 
 describe("MTF zoom sweeps", () => {
+  it("disables the infinity zoom sweep and export label for a finite-only zoom", () => {
+    const preferences = { ...DEFAULT_MTF_PREFERENCES, advanced: true, view: "zoom" } as const;
+    localStorage.setItem(MTF_PREFERENCES_KEY, JSON.stringify(preferences));
+    const lens = build({
+      ...createTemplate(),
+      focus: { closeFocusM: 1, range: { kind: "fixed" } },
+      zoom: { stations: [{ focalLengthMm: 48 }, { focalLengthMm: 50 }] },
+      gaps: { "6": { label: "BF", values: [[43.29], [43.29]] } },
+    });
+    const preparedState = prepareRuntimeState(lens, 0, 0);
+    const [request, settings] = mtfInputs(preparedState, referenceOptions);
+    expect(lens.isZoom).toBe(true);
+    expect(mtfZoomRequests(lens, request)).toEqual([]);
+    render(<MtfTab L={lens} t={mockTheme} preparedState={preparedState} currentEPSD={1} currentPhysStopSD={1} />);
+    expect(
+      screen.getByText("MTF requires a source-certified finite focus station.", { selector: '[role="status"]' }),
+    ).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Zoom" })).toBeNull();
+    const context = buildMtfExportContext({
+      lens,
+      result: computeMtf(request, settings),
+      preferences,
+      focalLengthMm: lens.EFL,
+      zoomT: 0,
+      focusT: 0,
+      link: "https://example.com",
+      date: new Date(0),
+    });
+    expect(context.station).toContain("focus distance not established");
+    expect(context.zoom_sweep).toBeUndefined();
+  });
+
   it.each([
     { view: "zoom", entry: "switch" },
     { view: "aperture", entry: "switch" },

@@ -1,6 +1,11 @@
 /** Aperture and zoom sweeps build ordinary requests from the viewer's physical controls. */
 import { computeFocusEFL, createAnalysisRequest, type AnalysisRequest } from "../../../../optics/analysis.js";
-import { fopenAtZoomClamped, prepareRuntimeState, stopSemiDiameterForFNumber } from "../../../../optics/optics.js";
+import {
+  fopenAtZoomClamped,
+  isFiniteOnlyFocus,
+  prepareRuntimeState,
+  stopSemiDiameterForFNumber,
+} from "../../../../optics/optics.js";
 import { computeAnalysisFieldGeometryAtState, entrancePupilAtState } from "../../../../optics/fieldGeometry.js";
 import { publishedZoomStations } from "../../../../optics/publishedStations.js";
 import type { RuntimeLens } from "../../../../types/optics.js";
@@ -70,10 +75,10 @@ export function mtfApertureRequests(lens: RuntimeLens, request: AnalysisRequest,
  * Build the same wide-open controls as the viewer at each published infinity station.
  * @param lens - zoom lens with source-declared station provenance
  * @param request - current controls; only zoom, focus and aperture are replaced
- * @returns design focal lengths and ordinary station requests; no stations for a prime
+ * @returns design focal lengths and ordinary station requests for an infinity-capable zoom
  */
 export function mtfZoomRequests(lens: RuntimeLens, request: AnalysisRequest) {
-  if (!lens.isZoom) return [];
+  if (!lens.isZoom || isFiniteOnlyFocus(lens)) return [];
   return publishedZoomStations(lens).map(({ zoomT, focalLengthMm }) => {
     const aberrationT = request.preparedGeometry.aberrationT;
     const preparedState = prepareRuntimeState(lens, 0, zoomT, aberrationT);

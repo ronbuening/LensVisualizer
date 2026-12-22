@@ -187,6 +187,26 @@ const CACHE_REGISTRY: Readonly<Record<string, CacheRecord>> = {
     capacity: 512,
     limit: "CHIEF_RAY_CACHE_LIMIT",
   },
+  "src/optics/field/geometry.ts#DESIGN_PATH_BY_STATE": {
+    kind: "weak-owner",
+    owner: "PreparedGeometry",
+    key: "owner identity, then exact wavelength and surface indices",
+    perOwner: "at most 64 trusted design paths or misses, evicting the oldest insertion",
+    capacity: 64,
+    limit: "DESIGN_PATH_CACHE_LIMIT",
+  },
+  "src/optics/field/geometry.ts#FIELD_GEOMETRY_BY_STATE": {
+    kind: "weak-owner",
+    owner: "PreparedGeometry",
+    key: "owner identity",
+    perOwner: "one frozen raw field geometry (half-field and entrance-pupil ratios)",
+  },
+  "src/optics/field/imageHeight.ts#COMPLETE_BRANCH_BY_STATE": {
+    kind: "weak-owner",
+    owner: "PreparedGeometry",
+    key: "owner identity, then exact stop radius and field geometry",
+    perOwner: "one complete image-height branch for the most recent aperture and field geometry",
+  },
   "src/optics/geometry/surfaceProfile.ts#COMPILED_ASPHERES": {
     kind: "weak-owner",
     owner: "frozen AsphericCoefficients",
@@ -277,6 +297,18 @@ const CACHE_REGISTRY: Readonly<Record<string, CacheRecord>> = {
     owner: "CompiledLens",
     key: "owner identity",
     perOwner: "one read-only map with a row per absorbing element, built once",
+  },
+  "src/optics/trace/designPath.ts#DESIGN_FACES": {
+    kind: "weak-owner",
+    owner: "TraceGeometry",
+    key: "owner identity",
+    perOwner: "one physical-face map and its normal orientations",
+  },
+  "src/optics/trace/generalizedTrace.ts#GENERALIZED_SEARCH": {
+    kind: "weak-owner",
+    owner: "TraceGeometry",
+    key: "owner identity",
+    perOwner: "one record of search bounds and explicit traversal reflector indices",
   },
   "src/optics/trace/rayAdapters.ts#MERIDIONAL_DIRECTION_BY_SLOPE": {
     kind: "bounded",

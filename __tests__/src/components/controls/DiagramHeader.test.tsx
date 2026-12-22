@@ -51,9 +51,7 @@ function renderHeader(overrides: Partial<ComponentProps<typeof DiagramHeader>> =
     t: themes.dark,
     compact: false,
     isWide: true,
-    focusT: 0,
-    zoomT: 0,
-    fNumber: 2,
+    compactReadouts: { focusT: 0, zoomT: 0, fNumber: 2 },
     showOnAxis: true,
     showOffAxis: "off",
     rayDensity: "normal",
@@ -85,6 +83,12 @@ function renderHeader(overrides: Partial<ComponentProps<typeof DiagramHeader>> =
 }
 
 describe("DiagramHeader", () => {
+  it("shows a static object source for finite-only rays", () => {
+    renderHeader({ L: lens({ focusRange: { kind: "fixed" } }) });
+    expect(screen.getByText("FROM OBJECT")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /FROM ∞|TRACKS FOCUS/ })).toBeNull();
+  });
+
   it("places taxonomy-labelled mount and format links after Flickr with canonical paths", () => {
     renderHeader({ L: lensWithCatalog({ lensMounts: ["leica-m"], imageFormat: "135-full-frame" }) });
 
@@ -161,7 +165,7 @@ describe("DiagramHeader", () => {
     expect(link.getAttribute("target")).toBe("_blank");
   });
   it("preserves the same aperture precision as the sliders", () => {
-    renderHeader({ compact: true, fNumber: 9.18 });
+    renderHeader({ compact: true, compactReadouts: { focusT: 0, zoomT: 0, fNumber: 9.18 } });
     expect(screen.getByText("f/9.18")).toBeTruthy();
     expect(screen.queryByText("f/9.2")).toBeNull();
   });

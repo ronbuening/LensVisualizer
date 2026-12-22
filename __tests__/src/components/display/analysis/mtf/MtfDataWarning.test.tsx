@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import MtfDataWarning from "../../../../../../src/components/display/analysis/mtf/MtfDataWarning.js";
+import MtfDataWarning, {
+  MtfWarningCover,
+  mtfWarningShowsNotes,
+} from "../../../../../../src/components/display/analysis/mtf/MtfDataWarning.js";
 import type { MtfDataLimitation } from "../../../../../../src/types/mtf.js";
 import {
   dismissMtfDataWarnings,
@@ -86,5 +89,35 @@ describe("MTF data warning", () => {
     renderWarning([GAP, NOTE], true);
     expect(screen.queryByRole("note")).toBeNull();
     expect(screen.getByText(/Limited data for this chart \(2\)/)).toBeTruthy();
+  });
+
+  it("keeps a chart level with one beside it and covers details placed apart from the chart", () => {
+    expect(mtfWarningShowsNotes({ limitations: [NOTE], acknowledged: false })).toBe(true);
+    expect(mtfWarningShowsNotes({ limitations: [GAP], acknowledged: false })).toBe(false);
+    expect(mtfWarningShowsNotes({ limitations: [], acknowledged: false })).toBe(false);
+
+    const { container } = render(
+      <MtfDataWarning limitations={[]} acknowledged={false} onAcknowledge={vi.fn()} t={mockTheme} reserveNotes>
+        <figure aria-label="chart" />
+      </MtfDataWarning>,
+    );
+    const spacer = container.querySelector<HTMLElement>('[aria-hidden="true"]')!;
+    expect(spacer.style.height).toBe("16px");
+    expect(container.querySelector("details")).toBeNull();
+    cleanup();
+
+    const cover = (acknowledged: boolean, withholdChart = true) => {
+      render(
+        <MtfWarningCover limitations={[GAP]} acknowledged={acknowledged} withholdChart={withholdChart}>
+          <table aria-label="values" />
+        </MtfWarningCover>,
+      );
+      const covered = screen.getByRole("table", { hidden: true }).parentElement!.hasAttribute("inert");
+      cleanup();
+      return covered;
+    };
+    expect(cover(false)).toBe(true);
+    expect(cover(true)).toBe(false);
+    expect(cover(false, false)).toBe(false);
   });
 });

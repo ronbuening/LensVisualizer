@@ -12,7 +12,8 @@
  * angle, no dimension and no lug count; it supports the arrangement and the clockwise locking twist
  * only [exa-p1]. Scalars come from JAPB [exa-2]. Every angle and most radii are scaled from JAPB's
  * photos and, for the Kine profile, from the patent's undimensioned figures, so they stay
- * `photo_scaled` (about +/-5 deg, +/-1 mm) and are listed in openQuestions.
+ * `photo_scaled` (about +/-5 deg, +/-1 mm) and are listed in openQuestions. A photograph of a detached
+ * Varex IIa fixing flange [exa-ph1] cross-checks the index dot, mount screws and release-lever pivot.
  *
  * Drawing convention: the camera-front view shows the body as it is, so `body-slot-n` is one of the
  * three inward body flanges, not the open gap beside it. The lens is drawn as mounted and locked, so
@@ -30,6 +31,7 @@ const P = ["exa-p1"]; // US2136149A
 const PF = ["exa-p1f"]; // US2136149A Figs. 1, 3 and 5, scaled
 const JP = ["exa-2", "exa-p1f"];
 const JW = ["exa-2", "exa-4"]; // JAPB photo + Westin/Markerink "46" diameter
+const JR = ["exa-2", "exa-ph1"]; // JAPB photo, checked on the detached Varex IIa ring photo
 
 const BASE = "exakta/base";
 const KINE = "exakta/kine";
@@ -204,7 +206,7 @@ const EXAKTA_MOUNT = {
           cameraSideOverlayLayers: ["camera-side-variant-mechanical"],
           lensSideOverlayLayers: ["lens-side-variant-mechanical"],
           status: "partial",
-          sourceRefs: ["exa-2", "exa-4", "exa-m1"],
+          sourceRefs: ["exa-2", "exa-4", "exa-m1", "exa-ph1"],
         },
         {
           profileId: OUTER,
@@ -322,7 +324,7 @@ const EXAKTA_MOUNT = {
       featureType: "index_mark",
       profileId: BASE,
       count: 1,
-      centerAngleDeg: v(0, "photo_scaled", J),
+      centerAngleDeg: v(0, "photo_scaled", JR),
       startAngleDeg: unknownV(J),
       endAngleDeg: unknownV(J),
       innerRadiusMm: unknownV(J),
@@ -330,7 +332,7 @@ const EXAKTA_MOUNT = {
       depthMm: naV(),
       matesWith: "lens-index-mark",
       shapeNotes:
-        "red aligning dot at 12 o'clock on the fixing flange (JAPB Varex VX front photo); the VX 1000 manual names it but gives no position",
+        "red aligning dot at 12 o'clock on the fixing flange (JAPB Varex VX front photo); the VX 1000 manual names it but gives no position. The detached Varex IIa flange [exa-ph1] puts it at 0.6 deg and 0.92 of the flange radius (about 25.8 mm on the stored 28 mm), against 27 mm read here",
     },
     {
       featureId: "body-lock-latch",
@@ -506,11 +508,12 @@ const EXAKTA_MOUNT = {
       featureId: "lens-release-lever-pivot",
       side: "body",
       profileId: VAREX,
-      centerAngleDeg: v(88, "photo_scaled", J),
-      radiusMm: v(25, "photo_scaled", J),
+      centerAngleDeg: v(88, "photo_scaled", JR),
+      radiusMm: v(25, "photo_scaled", JR),
       sizeOrTravel: "pivot screw of the spring-loaded release lever",
       function: "pivot of the lens release lever on the fixing flange",
-      compatibilityNotes: "JAPB Varex VX front photo",
+      compatibilityNotes:
+        "JAPB Varex VX front photo; the detached Varex IIa flange [exa-ph1] shows the pivot boss at about 85 to 90 deg and 0.89 of the flange radius (25 mm on the stored 28 mm)",
     },
     {
       featureId: "lens-release-lever-knob",
@@ -609,7 +612,7 @@ const EXAKTA_MOUNT = {
     },
   ],
 
-  screwsGasketsBaffles: [makeMountScrews(J, 4, 50, 3, [47, 128, 233, 312])],
+  screwsGasketsBaffles: [makeMountScrews(JR, 4, 50, 3, [47, 128, 233, 312])],
 
   svgLayers: {
     mvpRequired: ["datum-axis", "camera-side-metal", "lens-side-metal", "axial-section", "uncertainty"],
@@ -623,9 +626,9 @@ const EXAKTA_MOUNT = {
       sourceType: "secondary",
       citation: "“Flange focal distance,” Wikipedia. Accessed 2026-06-06.",
       liveUrl: "https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveUrl: "http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveDate: "2026-05-26",
-      appliesTo: "44.7 mm Exakta register",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397",
+      archiveDate: "2026-12-03",
+      appliesTo: "44.7 mm Exakta register (row “Exakta”, revision 1389053397 of 2026-12-01, re-read 2026-12-03)",
       confidence: "medium",
     },
     {
@@ -697,6 +700,20 @@ const EXAKTA_MOUNT = {
         "Row “Exakta/Topcon RE, bayonet, 44.7, 46”. The diameter column is not defined on the page; 46 mm agrees with the photo-scaled circle over the outer bayonet lugs and is cited only as support for it",
       confidence: "low",
     },
+    {
+      ref: "exa-ph1",
+      sourceType: "secondary",
+      citation:
+        "Plenuska (Wikimedia Commons user), “Die Explosivdarstellung einer Spiegelreflexkamera EXAKTA Varex IIa 01,” photograph of the Exakta Varex IIa exploded-view display (Foto-Service B. Tröster, 2012) at the Technische Sammlungen Dresden, taken 2016-03-05, CC BY-SA 4.0. Accessed 2026-12-03. Second copy: the 3840 px rendition on upload.wikimedia.org.",
+      liveUrl:
+        "https://commons.wikimedia.org/wiki/File:Die_Explosivdarstellung_einer_Spiegelreflexkamera_EXAKTA_Varex_IIa_01.jpg",
+      archiveUrl:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Die_Explosivdarstellung_einer_Spiegelreflexkamera_EXAKTA_Varex_IIa_01.jpg/3840px-Die_Explosivdarstellung_einer_Spiegelreflexkamera_EXAKTA_Varex_IIa_01.jpg",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "the Varex IIa fixing flange with its bayonet ring, detached and laid front face up (bottom centre of the display, about 282 px across in the 3840 px rendition), red dot at the top and release-lever pivot boss on the right, so a camera-front view. The outer edge was fitted as a circle (residual 0.7 px) and angles taken from the red dot. Read on the front face: red dot at 0.6 deg and 0.92 of the flange radius; four countersunk screw holes at about 52, 131, 229 and 310 deg on 0.90 of the flange radius; pivot boss at about 85 to 90 deg on 0.89 of the flange radius. Through the bore, seen at an angle, the inward flanges show only in part (about 87 to 118 and 212 to 233 deg); the top one is hidden by the perspective. Ratios and angles only, about +/-3 deg: photographed through glass from above the ring",
+      confidence: "low",
+    },
   ],
 
   openQuestions: [
@@ -720,7 +737,7 @@ const EXAKTA_MOUNT = {
       ],
       candidateValues: ["flange centres 345/105/225 deg (photos)", "flange centres 4/125/242 deg (patent Fig. 3)"],
       resolution:
-        "Find an Ihagee or Pentacon workshop drawing or repair manual (Upton's Exakta repair book and the Pentacon Exa repair manual were named in forums but not obtainable), or measure a body and lens.",
+        "Find an Ihagee or Pentacon workshop drawing or repair manual (Upton's Exakta repair book and the Pentacon Exa repair manual were named in forums but not obtainable), or measure a body and lens. Pass 2 (2026-12-03), without result: German web search (Exakta Bajonett Maße Zeichnung Reparaturanleitung Varex), which returned museum-digital catalogue records and instruction manuals only; Google Patents searches for Ihagee bayonet patents and for VEB Pentacon Bajonett / Springblende / Innenauslösung patents (nothing beyond US2136149A; DE975518C is a Compur shutter-bayonet patent); de.wikipedia “Exakta-Bajonett” and exaktapages.com (no dimensions). The detached Varex IIa flange photo [exa-ph1] shows the second and third inward flanges only in part, about 87 to 118 and 212 to 233 deg, whose centres lie within about 3 deg of the stored 105 and 225 deg; it cannot check the 40 deg span or the top flange, so the values are unchanged.",
     },
     {
       issue:
@@ -741,18 +758,18 @@ const EXAKTA_MOUNT = {
       ],
       candidateValues: [46],
       resolution:
-        "No Ihagee outer-bayonet patent was found by search; needs an Espacenet/DEPATISnet assignee search or a measured body.",
+        "No Ihagee outer-bayonet patent was found by search; needs an Espacenet/DEPATISnet assignee search or a measured body. Pass 2 (2026-12-03): a Google Patents search (Ihagee, bayonet, lens mount, outer bayonet) again returned only US2136149A; German applications by Ihagee Kamerawerk (Dresden) or Ihagee West of about 1950 to 1953 are not indexed with text there and need DEPATISnet.",
     },
     {
       issue:
-        "Mount screws, fixing-flange diameters, release-lever pivot and knob, and the front shutter release are photo-scaled from one Varex VX body. Topcon RE bodies clock their four screws differently (about 55/125/235/305 deg on about 53 mm) and screws are not profile-scoped, so only the Ihagee pattern is drawn. The Kine profile is scaled from undimensioned patent figures.",
+        "Mount screws, fixing-flange diameters, release-lever pivot and knob, and the front shutter release are photo-scaled from one Varex VX body. Topcon RE bodies clock their four screws differently (about 55/125/235/305 deg on about 53 mm) and screws are not profile-scoped, so only the Ihagee pattern is drawn. The Kine profile is scaled from undimensioned patent figures. A detached Varex IIa flange [exa-ph1] reads the screws at about 52/131/229/310 deg on 0.90 of the flange radius (the stored 50 mm circle on a 56 mm flange is 0.89), the pivot boss at 85 to 90 deg and the index dot at 0.92 of the flange radius (27 mm stored is 0.96); the stored angles were not changed. On that photo the inward flange tips sit at about 0.65 and the front bore edge at 0.69 to 0.72 of the flange radius, which against JAPB's 33.8 mm throat would make the fixing flange about 52 to 55 mm across rather than 56 mm; the flange tips are seen through the bore at an angle, so this is a lead, not a correction.",
       affectedFields: [
         "screwsGasketsBaffles",
         "coreDimensions.cameraMountOuterDiameterMm",
         "coreDimensions.lensMountOuterDiameterMm",
         "mechanicalCouplings",
       ],
-      candidateValues: [],
+      candidateValues: [56, "52 to 55 (exa-ph1 ratios against the 33.8 mm throat)"],
       resolution: "Measure sample bodies of each generation.",
     },
     {
@@ -765,14 +782,16 @@ const EXAKTA_MOUNT = {
         "body-topcon-mount-plate",
       ],
       candidateValues: [],
-      resolution: "Find the RE Super repair manual or a Tokyo Kogaku mount patent (J-PlatPat assignee search).",
+      resolution:
+        "Find the RE Super repair manual or a Tokyo Kogaku mount patent (J-PlatPat assignee search). Pass 2 (2026-12-03): the Topcon Club site (topconclub.com), tried for Topcon service documents, no longer resolves; no other Topcon search was made.",
     },
     {
       issue:
         "Exakta RTL 1000: the body-side internal release plunger and the RTL body's flange and outer-bayonet geometry were not seen; only the lens-side pin and cut-out are placed. Mamiya Prismat bodies are declared as a profile with no drawn geometry because no photo or drawing of their body pin was found.",
       affectedFields: ["rtl-internal-stop-down-pin", "rtl-release-lever-cutout", "exakta/mamiya-prismat"],
       candidateValues: [],
-      resolution: "Find Pentacon RTL 1000 service documents and a Mamiya Prismat mount photo or patent.",
+      resolution:
+        "Find Pentacon RTL 1000 service documents and a Mamiya Prismat mount photo or patent. Pass 2 (2026-12-03): Camera-wiki's Mamiya Prismat page says firing the shutter makes a pin emerge from the body to trip a release on a lens outrigger, but gives no position and shows no bare mount; the Wikimedia Commons categories Mamiya SLR cameras and Exakta RTL 1000 list no file named or described as a lensless body (the files were not opened); a Google Patents search for VEB Pentacon internal-release patents found none. DD patents of 1968 to 1970 for the RTL 1000 release would need a DEPATISnet search.",
     },
   ],
 } satisfies MountSpecInput;

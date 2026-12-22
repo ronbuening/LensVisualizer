@@ -6,12 +6,14 @@
  * and astigmatism sections, each on its own scale.
  */
 
-import { useEffect, useMemo, useState } from "react";
-import { createAnalysisComputationContext } from "../../../optics/analysis.js";
+import { useEffect, useState } from "react";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
+import { AnalysisPending } from "./analysisUi.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
-import type { AnalysisComputationContext } from "../../../optics/analysis.js";
+import { analysisSectionAvailability, type AnalysisComputationContext } from "../../../optics/analysis.js";
+import { annularStopZone, wideOpenStopAtZoom } from "../../../optics/optics.js";
 import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
 import AstigmatismSection from "./aberrations/AstigmatismSection.js";
 import FieldCurvatureSection from "./aberrations/FieldCurvatureSection.js";
@@ -62,13 +64,17 @@ export default function AberrationsPanel({
     preparedState,
     analysisContext,
   });
-  const perspectiveRequest = analysisContext?.request;
-  const perspectiveFieldResult = useMemo(
-    () =>
-      perspectiveRequest?.pose?.active
-        ? createAnalysisComputationContext(perspectiveRequest).computePerspectiveFieldAberrations()
-        : null,
-    [perspectiveRequest],
+  const perspectiveRequest = useTabAnalysisRequest(analysisContext);
+  const fieldAvailability = analysisSectionAvailability(
+    "field-curvature",
+    perspectiveRequest?.perspectiveTraceContext,
+    L,
+  );
+  const movedRequest = perspectiveRequest?.pose?.active ? perspectiveRequest : undefined;
+  const perspectiveFieldRequest = fieldAvailability.available ? movedRequest : undefined;
+  const { data: perspectiveFieldResult } = useAnalysisJob(
+    "computePerspectiveFieldAberrations",
+    perspectiveFieldRequest,
   );
 
   const [saChartExpanded, setSaChartExpanded] = useState(expanded);
@@ -82,7 +88,7 @@ export default function AberrationsPanel({
   return (
     <div style={{ padding: "8px 0" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 16, fontSize: 9.5 }}>
-        {perspectiveRequest?.pose?.active ? (
+        {movedRequest ? (
           <div
             style={{
               padding: "7px 9px",
@@ -97,31 +103,39 @@ export default function AberrationsPanel({
               Intrinsic Lens-Axis Spherical Aberration (Classical)
             </span>
             <span style={{ color: t.muted, fontSize: 8.5, lineHeight: 1.4 }}>
-              This established SA result stays in the lens frame and describes the lens itself. The fixed-sensor field
-              result below is recomputed for the active tilt/shift pose.
+              {"This established SA result stays in the lens frame and describes the lens itself." +
+                (perspectiveFieldRequest
+                  ? " The fixed-sensor field result below is recomputed for the active tilt/shift pose."
+                  : "")}
             </span>
           </div>
         ) : null}
-        <SphericalAberrationSection
-          result={saResult}
-          profile={saProfile}
-          blurCharacter={saBlurCharacter}
-          expanded={saChartExpanded}
-          onToggle={() => {
-            const next = !saChartExpanded;
-            setSaChartExpanded(next);
-            onExpandedChange?.(next);
-          }}
-          theme={t}
-        />
+        {saResult === undefined || saProfile === undefined || saBlurCharacter === undefined ? (
+          <AnalysisPending t={t} />
+        ) : (
+          <SphericalAberrationSection
+            result={saResult}
+            profile={saProfile}
+            blurCharacter={saBlurCharacter}
+            expanded={saChartExpanded}
+            onToggle={() => {
+              const next = !saChartExpanded;
+              setSaChartExpanded(next);
+              onExpandedChange?.(next);
+            }}
+            theme={t}
+          />
+        )}
 
-        {perspectiveRequest?.pose?.active ? (
-          perspectiveFieldResult ? (
+        {perspectiveFieldRequest ? (
+          perspectiveFieldResult === undefined ? (
+            <AnalysisPending t={t} />
+          ) : perspectiveFieldResult ? (
             <PerspectiveFieldCurves result={perspectiveFieldResult} t={t} />
           ) : (
             <div style={{ color: t.muted, fontSize: 10 }}>Movement-aware field analysis is unavailable.</div>
           )
-        ) : L.isFoldedOptics ? (
+        ) : !fieldAvailability.available ? (
           <div
             style={{
               padding: "8px 10px",
@@ -132,8 +146,7 @@ export default function AberrationsPanel({
               lineHeight: 1.5,
             }}
           >
-            Field curvature and astigmatism remain hidden for folded mirror systems because those sections still assume
-            a sequential paraxial field model.
+            {fieldAvailability.reason}
           </div>
         ) : (
           <CenteredFieldSections
@@ -196,7 +209,7 @@ function CenteredFieldSections({
   astigmatismExpanded,
   onAstigmatismToggle,
 }: CenteredFieldSectionsProps) {
-  const { fieldCurvatureResult, chromaticFieldCurvatureResult } = useFieldCurvatureData({
+  const bundle = useFieldCurvatureData({
     L,
     zPos,
     focusT,
@@ -208,16 +221,26 @@ function CenteredFieldSections({
     preparedState,
     analysisContext,
   });
-  const result = chromaticFieldCurvatureResult ?? fieldCurvatureResult;
+  if (!bundle) return <AnalysisPending t={t} />;
+  const result = bundle.chromaticFieldCurvature ?? bundle.fieldCurvature;
+  const annulusZoneUnavailable =
+    !result && L.isFoldedOptics && annularStopZone(L, wideOpenStopAtZoom(zoomT, L)) !== null;
   return (
     <>
       <FieldCurvatureSection
         result={result}
+        annulusZoneUnavailable={annulusZoneUnavailable}
         expanded={fieldCurvatureExpanded}
         onToggle={onFieldCurvatureToggle}
         theme={t}
       />
-      <AstigmatismSection result={result} expanded={astigmatismExpanded} onToggle={onAstigmatismToggle} theme={t} />
+      <AstigmatismSection
+        result={result}
+        annulusZoneUnavailable={annulusZoneUnavailable}
+        expanded={astigmatismExpanded}
+        onToggle={onAstigmatismToggle}
+        theme={t}
+      />
     </>
   );
 }

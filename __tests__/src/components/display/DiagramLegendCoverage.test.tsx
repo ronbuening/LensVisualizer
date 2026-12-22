@@ -5,6 +5,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import DiagramLegend from "../../../../src/components/display/DiagramLegend.js";
 import themes from "../../../../src/utils/theme/themes.js";
 import type { RuntimeLens } from "../../../../src/types/optics.js";
+import { buildLens } from "../../../../src/optics/buildLens.js";
+import { formatDist } from "../../../../src/optics/optics.js";
+import { createTemplate, setDraftFocusKind } from "../../../../src/lensBuilder/draft.js";
+import { finiteFocusZoomFile } from "../../optics/testLensFixtures.js";
 
 vi.mock("../../../../src/utils/featureFlags.js", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../../../../src/utils/featureFlags.js")>();
@@ -48,6 +52,7 @@ function renderLegend({
   chromB = true,
   chromV = false,
   rayTracksF = true,
+  chromaticSpreadStale = false,
   chromaticRayFanSpread = defaultAxialSpread,
   chromaticRayFanSpreads = chromaticRayFanSpread
     ? {
@@ -73,6 +78,7 @@ function renderLegend({
         chromG={chromG}
         chromB={chromB}
         chromV={chromV}
+        chromaticSpreadStale={chromaticSpreadStale}
         chromaticRayFanSpread={chromaticRayFanSpread}
         chromaticRayFanSpreads={chromaticRayFanSpreads}
         rayTracksF={rayTracksF}
@@ -87,6 +93,27 @@ function renderLegend({
 
 describe("DiagramLegend", () => {
   afterEach(() => cleanup());
+
+  it("labels both finite fans with their object distance", () => {
+    const template = createTemplate();
+    const L = buildLens({
+      ...setDraftFocusKind(template, "fixed"),
+      focus: { closeFocusM: 1, range: { kind: "fixed" } },
+      gaps: { "6": { values: [[43.29]] } },
+      catalog: { imageCircleMm: 5 },
+    });
+    renderLegend({ L, rayTracksF: false, showChromatic: false });
+    const source = `from object at ${formatDist(0, L)}`;
+    expect(screen.getByText(`On-axis rays (${source})`)).toBeTruthy();
+    expect(screen.getByText(`Off-axis rays (1.7°) ${source}`)).toBeTruthy();
+    expect(screen.queryByText(/∞/)).toBeNull();
+  });
+
+  it.each([false, true])("shows the solved finite angle with chromatic mode %s", (showChromatic) => {
+    const L = buildLens({ ...finiteFocusZoomFile(), catalog: { imageCircleMm: 5 } });
+    renderLegend({ L, showChromatic });
+    expect(screen.getByText(`Off-axis rays (1.6°) from object at ${formatDist(0, L)}`)).toBeTruthy();
+  });
 
   it("collapses on mobile and expands through the legend toggle", () => {
     const { callbacks } = renderLegend({ isWide: false, legendExpanded: false });
@@ -131,6 +158,7 @@ describe("DiagramLegend", () => {
 
   it("keeps LoCA and off-axis fan-spread readouts on their own axis spreads", () => {
     renderLegend({
+      chromaticSpreadStale: true,
       chromaticRayFanSpread: {
         axialInterceptSpreadMm: 0.099,
         imagePlaneHeightSpreadMm: 0.088,
@@ -155,8 +183,13 @@ describe("DiagramLegend", () => {
 
     expect(screen.getByText("LoCA / Axial color")).toBeTruthy();
     expect(screen.getByText("Off-axis fan spread")).toBeTruthy();
-    expect(screen.getAllByText("1 µm").length).toBeGreaterThan(0);
-    expect(screen.getByText("0.4 µm")).toBeTruthy();
+    for (const value of [screen.getByText("1 µm"), screen.getByText(/LoCA 1 µm/)]) {
+      expect(value.getAttribute("aria-busy")).toBe("true");
+      expect(value.style.opacity).toBe("0.65");
+    }
+    for (const value of [screen.getByText("0.4 µm"), screen.getByText(/off-axis fan spread 0.4 µm/)]) {
+      expect(value.closest("[aria-busy], [style*='opacity']")).toBeNull();
+    }
     expect(screen.queryByText("99 µm")).toBeNull();
     expect(screen.queryByText("88 µm")).toBeNull();
   });

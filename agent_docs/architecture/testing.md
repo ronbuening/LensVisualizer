@@ -62,7 +62,8 @@ needs no test of its own.
   departures. Restating a transcription in a test does not verify it against the source; it only freezes it and adds
   a second place to edit on every correction.
 - Verify a batch with the existing tools instead: `npm run test` for the corpus sweeps, `npm run audit:image-circle`,
-  `npm run audit:patent-figure`, `npm run audit:surface`, and `npm run generate:glass-reports`. Record sources,
+  `npm run audit:patent-figure`, `npm run audit:surface`, and a glass report preview (`npm run generate:glass-reports`
+  then `npm run reports:diff`). Record sources,
   calculations, results, and limitations in the companion `*.audit.md` and the task record. Historical test counts in
   audit logs describe the checks run at that time.
 - Keep a test only when it guards shared engine, UI, or data-contract behavior that existing suites cannot cover. Add
@@ -244,17 +245,23 @@ walks expand to current files; generated bundles are checked at their source ent
 
 `npm run test` runs only product, data-contract, and build-pipeline tests. Two kinds of Vitest files stay out of it:
 
-- **Report generators** in `reports/*.report.ts` rewrite the committed files under `agent_docs/generated/`. They use
+- **Report generators** in `reports/*.report.ts` produce the files under `agent_docs/generated/`. They use
   `import.meta.glob`, so they run under Vitest through `vitest.reports.config.js`: `npm run generate:reports` (all), or
   `generate:glass-reports`, `generate:mirror-reports`, `generate:mount-svgs`, or `npm run generate:reports -- <name>`.
+  Those runs write the gitignored `.reports/` preview (compare with `npm run reports:diff`); only the post-merge
+  `npm run refresh:reports` on `main` rewrites the committed files (`reports/reportOutput.ts`).
   An invariant a report depends on belongs in the suite as its own test, not as an `expect` inside the generator.
 - **Tooling tests** for manual-only dev tools (the benchmark harness and its drivers, and the audit-script npm entries) are listed in `TOOLING_TESTS` in `vite.config.js` and run with
-  `npm run test:tooling`. CI runs ordinary tests, eight pairs of rim projects and tooling in separate jobs; the
-  existing required `test` check succeeds only after every group passes. New pushes cancel superseded quality runs.
-  On a pull request the rim jobs add `--changed origin/<base>`, so a diff that no file in the rim test's import graph
-  (the catalog glob included) reaches skips the corpus; a diff touching `package.json`, the lockfile, Vite/Vitest or
-  TypeScript configs or `quality.yml`, which that graph cannot see, and every push run all of it. `build` runs beside
-  the checks; `deploy.yml` waits for the whole workflow.
+  `npm run test:tooling`. CI runs ordinary tests, eight pairs of rim projects and
+  tooling in separate jobs; the `test` check succeeds only after every group passes. New pushes cancel superseded
+  quality runs. On a pull request the rim jobs add `--changed origin/<base>`, so a diff that no file in the rim test's
+  import graph (the catalog glob included) reaches skips the corpus; a diff touching `package.json`, the lockfile,
+  Vite/Vitest or TypeScript configs, `quality.yml` or `.github/actions/`, which that graph cannot see, and every push
+  run all of it. Lint, format, typecheck, the dependency audit and `build` share the `static` job, where each check
+  still runs after an earlier one fails. A draft pull request runs only `static` and the unit job
+  (`agent_docs/workflow.md`, Pre-Commit Checks). Jobs install through `.github/actions/setup`, which restores
+  `node_modules` from a cache keyed on the lockfile and saves it straight after `npm ci`, before any job can write the
+  Vite cache under `node_modules/.vite`.
   Only the unit job generates metadata, through `pretest`. The rim corpus and the tooling suite import nothing from
   `src/generated/`, so their jobs add `--ignore-scripts`, which skips that hook and still runs the script. A rim or
   tooling test that comes to need generated metadata fails in CI on the missing file; give its job a metadata step then.
@@ -292,7 +299,8 @@ When refactoring:
   round trip byte-identical in both versions; it fails with every case it found. Run it alone with
   `npx vitest run --config vitest.tooling.config.js __tests__/scripts/convertLensDataCorpus.test.ts`.
 - Add fixture-backed optics tests whenever changing `SurfaceData.interaction`, `innerSd`, `opticalPath`, generalized
-  stop tracing, generalized image-plane intersection, obstruction-aware sampling, or folded analysis gating. Prefer
+  stop tracing, generalized image-plane intersection, obstruction-aware sampling, or the per-section availability
+  registry in `analysis/analysisMovementSupport.ts`. Prefer
   hidden reference fixtures under `src/lens-data/reference/` for canonical mirror/telescope behavior.
 - For folded off-axis changes, include chief-ray reachability, image-height magnitude against the expected small-field
   reference, positive/negative field symmetry, and a representative non-folded refractive snapshot so ordinary

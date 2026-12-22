@@ -10,7 +10,7 @@ import DistortionTab from "../../../../../src/components/display/analysis/Distor
 import VignettingTab from "../../../../../src/components/display/analysis/VignettingTab.js";
 import PupilAberrationTab from "../../../../../src/components/display/analysis/PupilAberrationTab.js";
 import ComaTab from "../../../../../src/components/display/analysis/ComaTab.js";
-import { buildFixtureLens as buildLens } from "../../../optics/constructionFixtures.js";
+import { buildFixtureLens as buildLens, obstructedConcentricMirror } from "../../../optics/constructionFixtures.js";
 import { createAnalysisComputationContext } from "../../../../../src/optics/analysis/analysisContext.js";
 import { prepareRuntimeState } from "../../../../../src/optics/state/runtimeAdapters.js";
 import { createPerspectiveTraceContext } from "../../../../../src/optics/perspective/trace.js";
@@ -149,5 +149,54 @@ describe("movement-aware perspective analysis tabs", () => {
     expect(html).toContain('data-perspective-chromatic-v="1"');
     expect(html).toContain('data-chromatic-channel="R"');
     expect(html).toContain('data-chromatic-channel="G"');
+  });
+});
+
+describe("centered distortion display", () => {
+  function renderDistortion(lens: typeof L, focusT = 0) {
+    return renderToStaticMarkup(
+      React.createElement(DistortionTab, {
+        L: lens,
+        t: themes.dark,
+        focusT,
+        zoomT: 0,
+        dynamicEFL: lens.EFL,
+        currentPhysStopSD: lens.stopPhysSD,
+      }),
+    );
+  }
+
+  it("labels the zone mean, coma term and rotated field grid", () => {
+    const html = renderDistortion(obstructedConcentricMirror());
+    expect(html).toContain("Zone-mean distortion");
+    expect(html).toContain("includes the zone’s coma term");
+    expect(html).toContain("Radial zone-mean field grid");
+    expect(html).toContain("Last traced:");
+  });
+
+  it("names each fisheye's own projection reference", () => {
+    const equisolid = renderDistortion(buildLens(LENS_CATALOG["canon-ef-15mm-f28-fisheye"]));
+    expect(equisolid).toContain("Equisolid-angle projection residual");
+    expect(equisolid).toContain("declared equisolid-angle fisheye projection");
+    expect(equisolid).not.toContain("quidistant");
+    const equidistant = renderDistortion(buildLens(LENS_CATALOG["aeg-weitwinkelobjektiv-17mm-f63"]));
+    expect(equidistant).toContain("Equidistant projection residual");
+    expect(equidistant).toContain("ideal equidistant projection grid");
+  });
+
+  it("keeps the centered refractive chart and chief-ray grid copy", () => {
+    const html = renderDistortion(L);
+    expect(html).toContain("Rectilinear distortion (F-Tan(theta))");
+    expect(html).toContain("Solid = traced chief-ray field");
+    expect(html).not.toContain("Zone-mean distortion");
+    expect(html).toContain("BREATHING");
+  });
+
+  it("shows why breathing is unavailable on a folded lens without a first-order solve", () => {
+    const lens = buildLens(LENS_CATALOG["nikon-reflex-nikkor-500mm-f8-new"]);
+    const html = renderDistortion(lens, 1);
+    expect(html).toContain("Zone-mean distortion");
+    expect(html).toContain("BREATHING");
+    expect(html).toContain("Focus breathing needs a first-order solve this folded path does not have yet.");
   });
 });

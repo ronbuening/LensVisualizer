@@ -1,10 +1,11 @@
 /**
  * Coma analysis — meridional, sagittal, and point-cloud previews for off-axis ray bundles.
  *
- * Builds on chief-ray-relative sampling to separate tail direction, asymmetry, and
+ * Builds on field-reference-relative sampling to separate tail direction, asymmetry, and
  * preview footprints without UI dependencies.
  */
 
+import { analysisSectionAvailability, assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import { evenlySpacedSigned, sampleCircularPupil, sampleOrthogonalPupilFan } from "../sampling.js";
 import type { CircularPupilSample, OrthogonalPupilSample } from "../sampling.js";
 import { computeAnalysisFieldGeometryAtState } from "../../state/fieldAdapters.js";
@@ -19,6 +20,7 @@ import type {
   ComaPointCloudPreviewResult,
   ComaPreviewFieldResult,
   ComaPreviewResult,
+  ComaRayAccounting,
   ComaTailDirection,
   MeridionalComaResult,
   MeridionalComaSample,
@@ -64,27 +66,7 @@ interface MeridionalComaFieldSample extends MeridionalComaSample {
   relativeImageHeight: number | null;
 }
 
-interface MeridionalComaFieldFootprint {
-  fieldFraction: number;
-  fieldAngleDeg: number;
-  sampleCount: number;
-  validSampleCount: number;
-  clippedSampleCount: number;
-  unaimedSampleCount: number;
-  blockedSampleCount: number;
-  centerIntercept: number;
-  minIntercept: number;
-  maxIntercept: number;
-  minRelativeIntercept: number;
-  maxRelativeIntercept: number;
-  lowerIntercept: number;
-  upperIntercept: number;
-  lowerRelativeIntercept: number;
-  upperRelativeIntercept: number;
-  spanMm: number;
-  spanUm: number;
-  signedOuterDeltaMm: number;
-  signedOuterDeltaUm: number;
+interface MeridionalComaFieldFootprint extends MeridionalComaResult {
   samples: MeridionalComaFieldSample[];
 }
 
@@ -94,34 +76,7 @@ interface FixedComaPreviewFootprint {
   footprint: MeridionalComaFieldFootprint | null;
 }
 
-interface ComaPointCloudFieldFootprint {
-  fieldFraction: number;
-  fieldAngleDeg: number;
-  sampleCount: number;
-  validSampleCount: number;
-  clippedSampleCount: number;
-  unaimedSampleCount: number;
-  blockedSampleCount: number;
-  chiefIntercept: number;
-  minRelativeTangentialImageHeight: number;
-  maxRelativeTangentialImageHeight: number;
-  minRelativeSagittalImageHeight: number;
-  maxRelativeSagittalImageHeight: number;
-  centroidTangentialImageHeight: number;
-  centroidSagittalImageHeight: number;
-  rmsRadiusMm: number;
-  rmsRadiusUm: number;
-  tangentialSpanMm: number;
-  tangentialSpanUm: number;
-  sagittalSpanMm: number;
-  sagittalSpanUm: number;
-  centroidOffsetMm: number;
-  centroidOffsetUm: number;
-  tailDirection: ComaTailDirection;
-  tailSkewRatio: number;
-  sagittalToTangentialRatio: number;
-  points: ComaPointCloudPoint[];
-}
+type ComaPointCloudFieldFootprint = Omit<ComaPointCloudPreviewFieldResult, "label" | "usable">;
 
 interface FixedComaPointCloudPreviewFootprint {
   fieldFraction: number;
@@ -210,6 +165,7 @@ function traceComaFieldBundle(
   const currentEPSD = request.aperture.entrancePupilSemiDiameterMm;
 
   if (currentEPSD <= 0 || L.N < 1) return null;
+  if (L.isFoldedOptics && !analysisSectionAvailability("coma", null, L).available) return null;
 
   const geometry = computeOffAxisFieldGeometry(
     request.preparedGeometry,
@@ -230,10 +186,36 @@ function launchCoordinate(geometry: ProjectionAwareOffAxisFieldGeometry, ray: Ai
   return isOffAxisVectorFieldGeometry(geometry) ? ray.origin[axis] : ray.launch[axis];
 }
 
+function comaRayAccounting(bundle: OffAxisBundle): ComaRayAccounting {
+  return {
+    ...(bundle.chiefRay.reference && { reference: bundle.chiefRay.reference }),
+    obstructedSampleCount: bundle.obstructedSampleCount,
+    straySampleCount: bundle.straySampleCount,
+  };
+}
+
+function outerAnnulusPair<T extends { pupilFraction: number }>(
+  samples: readonly T[],
+  relativeIntercept: (sample: T) => number | null,
+) {
+  // The original symmetric sample indices pair equal stop radii even when one rim clips.
+  for (let upper = samples.length - 1; samples[upper]?.pupilFraction > 0; upper--) {
+    const positive = relativeIntercept(samples[upper]);
+    const negative = relativeIntercept(samples[samples.length - 1 - upper]);
+    if (positive !== null && negative !== null) {
+      return {
+        outerPairPupilFraction: samples[upper].pupilFraction,
+        signedOuterDeltaMm: positive - negative,
+        evenOuterDeltaMm: (positive + negative) / 2,
+      };
+    }
+  }
+  return { outerPairPupilFraction: null, signedOuterDeltaMm: null, evenOuterDeltaMm: null };
+}
+
 function buildMeridionalComaFieldFootprintFromBundle(
   geometry: ProjectionAwareOffAxisFieldGeometry,
   bundle: OffAxisBundle,
-  currentEPSD: number,
   samples: readonly OrthogonalPupilSample[],
 ): MeridionalComaFieldFootprint | null {
   const centerIntercept = bundle.chiefRay.imagePoint.y;
@@ -268,7 +250,12 @@ function buildMeridionalComaFieldFootprintFromBundle(
   const maxRelativeIntercept = Math.max(...relativeIntercepts);
   const lowerRelativeIntercept = lowerSample.imageHeight - centerIntercept;
   const upperRelativeIntercept = upperSample.imageHeight - centerIntercept;
-  const signedOuterDeltaMm = upperRelativeIntercept - lowerRelativeIntercept;
+  const annulusPair = bundle.chiefRay.reference
+    ? outerAnnulusPair(resolvedSamples, (sample) => sample.relativeImageHeight)
+    : null;
+  const signedOuterDeltaMm = annulusPair
+    ? annulusPair.signedOuterDeltaMm
+    : upperRelativeIntercept - lowerRelativeIntercept;
   const spanMm = maxRelativeIntercept - minRelativeIntercept;
 
   return {
@@ -284,22 +271,26 @@ function buildMeridionalComaFieldFootprintFromBundle(
     maxIntercept: Math.max(...intercepts),
     minRelativeIntercept,
     maxRelativeIntercept,
+    spanMm,
+    spanUm: spanMm * 1000,
+    signedOuterDeltaMm,
+    signedOuterDeltaUm: signedOuterDeltaMm === null ? null : signedOuterDeltaMm * 1000,
     lowerIntercept: lowerSample.imageHeight,
     upperIntercept: upperSample.imageHeight,
     lowerRelativeIntercept,
     upperRelativeIntercept,
-    spanMm,
-    spanUm: spanMm * 1000,
-    signedOuterDeltaMm,
-    signedOuterDeltaUm: signedOuterDeltaMm * 1000,
     samples: resolvedSamples,
+    ...(bundle.chiefRay.landAt && comaRayAccounting(bundle)),
+    ...(annulusPair && {
+      outerPairPupilFraction: annulusPair.outerPairPupilFraction,
+      evenOuterDeltaMm: annulusPair.evenOuterDeltaMm,
+    }),
   };
 }
 
 function buildSagittalComaResultFromBundle(
   geometry: ProjectionAwareOffAxisFieldGeometry,
   bundle: OffAxisBundle,
-  currentEPSD: number,
   samples: readonly OrthogonalPupilSample[],
 ): SagittalComaResult | null {
   const centerIntercept = bundle.chiefRay.imagePoint.x;
@@ -333,7 +324,12 @@ function buildSagittalComaResultFromBundle(
   const maxRelativeIntercept = Math.max(...relativeIntercepts);
   const lowerRelativeIntercept = lowerSample.imageX - centerIntercept;
   const upperRelativeIntercept = upperSample.imageX - centerIntercept;
-  const signedOuterDeltaMm = upperRelativeIntercept - lowerRelativeIntercept;
+  const annulusPair = bundle.chiefRay.reference
+    ? outerAnnulusPair(resolvedSamples, (sample) => sample.relativeImageX)
+    : null;
+  const signedOuterDeltaMm = annulusPair
+    ? annulusPair.signedOuterDeltaMm
+    : upperRelativeIntercept - lowerRelativeIntercept;
   const spanMm = maxRelativeIntercept - minRelativeIntercept;
 
   return {
@@ -352,12 +348,17 @@ function buildSagittalComaResultFromBundle(
     spanMm,
     spanUm: spanMm * 1000,
     signedOuterDeltaMm,
-    signedOuterDeltaUm: signedOuterDeltaMm * 1000,
+    signedOuterDeltaUm: signedOuterDeltaMm === null ? null : signedOuterDeltaMm * 1000,
     lowerIntercept: lowerSample.imageX,
     upperIntercept: upperSample.imageX,
     lowerRelativeIntercept,
     upperRelativeIntercept,
     samples: resolvedSamples,
+    ...(bundle.chiefRay.landAt && comaRayAccounting(bundle)),
+    ...(annulusPair && {
+      outerPairPupilFraction: annulusPair.outerPairPupilFraction,
+      evenOuterDeltaMm: annulusPair.evenOuterDeltaMm,
+    }),
   };
 }
 
@@ -434,6 +435,7 @@ function buildComaPointCloudFieldFootprintFromBundle(
     tailSkewRatio,
     sagittalToTangentialRatio,
     points,
+    ...(bundle.chiefRay.landAt && comaRayAccounting(bundle)),
   };
 }
 
@@ -490,6 +492,11 @@ function comaPreviewFieldResultFromFootprint({
     maxRelativeIntercept: footprint.maxRelativeIntercept,
     samples: footprint.samples,
     usable: true,
+    ...(footprint.obstructedSampleCount !== undefined && {
+      obstructedSampleCount: footprint.obstructedSampleCount,
+      straySampleCount: footprint.straySampleCount,
+      ...(footprint.reference && { reference: footprint.reference }),
+    }),
   };
 }
 
@@ -567,6 +574,11 @@ function comaPointCloudPreviewFieldResultFromFootprint({
     sagittalToTangentialRatio: footprint.sagittalToTangentialRatio,
     points: footprint.points,
     usable: true,
+    ...(footprint.obstructedSampleCount !== undefined && {
+      obstructedSampleCount: footprint.obstructedSampleCount,
+      straySampleCount: footprint.straySampleCount,
+      ...(footprint.reference && { reference: footprint.reference }),
+    }),
   };
 }
 
@@ -575,7 +587,6 @@ function computeMeridionalComaFieldFootprint(
   fieldFraction: number,
   traceContextInput: ComaTraceContext | undefined = undefined,
 ): MeridionalComaFieldFootprint | null {
-  const currentEPSD = request.aperture.entrancePupilSemiDiameterMm;
   const traceContext = traceContextInput ?? buildComaTraceContext(request);
 
   const tracedField = traceComaFieldBundle(request, fieldFraction, traceContext, traceContext.tangentialPupilSamples);
@@ -584,7 +595,6 @@ function computeMeridionalComaFieldFootprint(
   return buildMeridionalComaFieldFootprintFromBundle(
     tracedField.geometry,
     tracedField.bundle,
-    currentEPSD,
     traceContext.tangentialPupilSamples,
   );
 }
@@ -594,18 +604,12 @@ function computeSagittalComaResultAtField(
   fieldFraction: number,
   traceContextInput: ComaTraceContext | undefined = undefined,
 ): SagittalComaResult | null {
-  const currentEPSD = request.aperture.entrancePupilSemiDiameterMm;
   const traceContext = traceContextInput ?? buildComaTraceContext(request);
 
   const tracedField = traceComaFieldBundle(request, fieldFraction, traceContext, traceContext.sagittalPupilSamples);
   if (tracedField === null || tracedField.geometry.fieldAngleDeg <= 0) return null;
 
-  return buildSagittalComaResultFromBundle(
-    tracedField.geometry,
-    tracedField.bundle,
-    currentEPSD,
-    traceContext.sagittalPupilSamples,
-  );
+  return buildSagittalComaResultFromBundle(tracedField.geometry, tracedField.bundle, traceContext.sagittalPupilSamples);
 }
 
 function computeComaPointCloudFieldFootprint(
@@ -706,12 +710,13 @@ function computeComaPointCloudPreviewFromContext(
  * Compute meridional coma at the lens-authored representative off-axis field.
  *
  * The fan samples across the meridional pupil and reports image-height spread
- * relative to the chief ray for the current focus, zoom, and aperture state.
+ * relative to the field reference for the current focus, zoom, and aperture state.
  *
  * @param request - current geometry, controls, apertures, field and sampling
  * @returns meridional coma fan metrics, or null when off-axis field is unusable
  */
 export function computeMeridionalComa(request: AnalysisRequest): MeridionalComaResult | null {
+  assertFiniteFocusAnalysisAvailable("coma", request.preparedGeometry.lens);
   const { preparedGeometry: state } = request;
 
   const L = runtimeView(state.lens);
@@ -720,31 +725,7 @@ export function computeMeridionalComa(request: AnalysisRequest): MeridionalComaR
 
   const traceContext = buildComaTraceContext(request);
   const footprint = computeMeridionalComaFieldFootprint(request, comaDetailFieldFraction(L, sampling), traceContext);
-  if (footprint === null || footprint.fieldAngleDeg <= 0) return null;
-
-  return {
-    fieldFraction: footprint.fieldFraction,
-    fieldAngleDeg: footprint.fieldAngleDeg,
-    sampleCount: footprint.sampleCount,
-    validSampleCount: footprint.validSampleCount,
-    clippedSampleCount: footprint.clippedSampleCount,
-    unaimedSampleCount: footprint.unaimedSampleCount,
-    blockedSampleCount: footprint.blockedSampleCount,
-    centerIntercept: footprint.centerIntercept,
-    minIntercept: footprint.minIntercept,
-    maxIntercept: footprint.maxIntercept,
-    minRelativeIntercept: footprint.minRelativeIntercept,
-    maxRelativeIntercept: footprint.maxRelativeIntercept,
-    spanMm: footprint.spanMm,
-    spanUm: footprint.spanUm,
-    signedOuterDeltaMm: footprint.signedOuterDeltaMm,
-    signedOuterDeltaUm: footprint.signedOuterDeltaUm,
-    lowerIntercept: footprint.lowerIntercept,
-    upperIntercept: footprint.upperIntercept,
-    lowerRelativeIntercept: footprint.lowerRelativeIntercept,
-    upperRelativeIntercept: footprint.upperRelativeIntercept,
-    samples: footprint.samples,
-  };
+  return footprint === null || footprint.fieldAngleDeg <= 0 ? null : footprint;
 }
 
 /**
@@ -754,6 +735,7 @@ export function computeMeridionalComa(request: AnalysisRequest): MeridionalComaR
  * @returns coma preview fields, or null when insufficient fields trace
  */
 export function computeComaPreview(request: AnalysisRequest): ComaPreviewResult | null {
+  assertFiniteFocusAnalysisAvailable("coma", request.preparedGeometry.lens);
   return computeComaPreviewFromContext(request, buildComaTraceContext(request));
 }
 
@@ -764,6 +746,7 @@ export function computeComaPreview(request: AnalysisRequest): ComaPreviewResult 
  * @returns sagittal coma fan metrics, or null when off-axis field is unusable
  */
 export function computeSagittalComa(request: AnalysisRequest): SagittalComaResult | null {
+  assertFiniteFocusAnalysisAvailable("coma", request.preparedGeometry.lens);
   const { preparedGeometry: state } = request;
 
   const L = runtimeView(state.lens);
@@ -780,13 +763,14 @@ export function computeSagittalComa(request: AnalysisRequest): SagittalComaResul
 /**
  * Compute real 2D coma point-cloud previews across representative fields.
  *
- * Points are chief-ray centered with sagittal on x and tangential on y, matching
+ * Points are centered on the field reference with sagittal on x and tangential on y, matching
  * the display convention for industry coma spot diagrams.
  *
  * @param request - current geometry, controls, apertures, field and sampling
  * @returns point-cloud preview, or null when insufficient fields trace
  */
 export function computeComaPointCloudPreview(request: AnalysisRequest): ComaPointCloudPreviewResult | null {
+  assertFiniteFocusAnalysisAvailable("coma", request.preparedGeometry.lens);
   return computeComaPointCloudPreviewFromContext(request, buildComaTraceContext(request));
 }
 
@@ -794,12 +778,13 @@ export function computeComaPointCloudPreview(request: AnalysisRequest): ComaPoin
  * Compute all coma diagnostics for the current state.
  *
  * Shares field geometry and trace context across meridional, sagittal, and
- * point-cloud outputs so the diagnostics agree on chief-ray centering.
+ * point-cloud outputs so the diagnostics agree on the field reference.
  *
  * @param request - current geometry, controls, apertures, field and sampling
  * @returns combined coma analysis result with nullable subdiagnostics
  */
 export function computeComaAnalysis(request: AnalysisRequest): ComaAnalysisResult {
+  assertFiniteFocusAnalysisAvailable("coma", request.preparedGeometry.lens);
   const { preparedGeometry: state } = request;
 
   const L = runtimeView(state.lens);
@@ -811,32 +796,9 @@ export function computeComaAnalysis(request: AnalysisRequest): ComaAnalysisResul
   const meridionalFootprint = computeMeridionalComaFieldFootprint(request, detailedFieldFraction, traceContext);
 
   return {
-    meridionalComa:
-      meridionalFootprint === null || meridionalFootprint.fieldAngleDeg <= 0
-        ? null
-        : {
-            fieldFraction: meridionalFootprint.fieldFraction,
-            fieldAngleDeg: meridionalFootprint.fieldAngleDeg,
-            sampleCount: meridionalFootprint.sampleCount,
-            validSampleCount: meridionalFootprint.validSampleCount,
-            clippedSampleCount: meridionalFootprint.clippedSampleCount,
-            unaimedSampleCount: meridionalFootprint.unaimedSampleCount,
-            blockedSampleCount: meridionalFootprint.blockedSampleCount,
-            centerIntercept: meridionalFootprint.centerIntercept,
-            minIntercept: meridionalFootprint.minIntercept,
-            maxIntercept: meridionalFootprint.maxIntercept,
-            minRelativeIntercept: meridionalFootprint.minRelativeIntercept,
-            maxRelativeIntercept: meridionalFootprint.maxRelativeIntercept,
-            spanMm: meridionalFootprint.spanMm,
-            spanUm: meridionalFootprint.spanUm,
-            signedOuterDeltaMm: meridionalFootprint.signedOuterDeltaMm,
-            signedOuterDeltaUm: meridionalFootprint.signedOuterDeltaUm,
-            lowerIntercept: meridionalFootprint.lowerIntercept,
-            upperIntercept: meridionalFootprint.upperIntercept,
-            lowerRelativeIntercept: meridionalFootprint.lowerRelativeIntercept,
-            upperRelativeIntercept: meridionalFootprint.upperRelativeIntercept,
-            samples: meridionalFootprint.samples,
-          },
+    ...((state.traceGeometry.traversal.kind === "generalized" ||
+      (state.surfaces[state.lens.stop.surfaceIndex]?.innerSd ?? 0) > 0) && { pathAccounting: true }),
+    meridionalComa: meridionalFootprint === null || meridionalFootprint.fieldAngleDeg <= 0 ? null : meridionalFootprint,
     sagittalComa: computeSagittalComaResultAtField(request, detailedFieldFraction, traceContext),
     pointCloudPreview: computeComaPointCloudPreviewFromContext(request, traceContext),
   };

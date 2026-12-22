@@ -182,8 +182,15 @@ const erratum = variant("status", {
       printed: number,
       applied: number,
       evidence: array(
-        literal("source-summary", "sibling-example", "aberration-figure", "claims", "family-publication"),
-        5,
+        literal(
+          "source-summary",
+          "sibling-example",
+          "source-reprint",
+          "aberration-figure",
+          "claims",
+          "family-publication",
+        ),
+        6,
       ),
       note: freeText,
     },
@@ -338,7 +345,7 @@ const schema = object(
         stations: array(
           object(
             {
-              ...numericFields("focalLengthMm", "nominalFNumber", "stopSemiDiameter", "closeFocusM"),
+              ...numericFields("focalLengthMm", "nominalFNumber", "stopSemiDiameter", "closeFocusM", "farFocusM"),
               label,
               published: boolean,
               publishedFocus: array(number, 24),
@@ -355,6 +362,10 @@ const schema = object(
     focus: object(
       {
         closeFocusM: number,
+        range: variant("kind", {
+          finite: object({ kind: literal("finite"), farFocusM: number }, ["kind", "farFocusM"]),
+          fixed: object({ kind: literal("fixed") }, ["kind"]),
+        }),
         keyframes: array(number, MAX_FOCUS_KEYFRAMES),
         step: number,
         description: freeText,

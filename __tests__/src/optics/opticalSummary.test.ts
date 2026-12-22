@@ -1,23 +1,104 @@
 import { constructionFixtureData } from "./constructionFixtures.js";
 import { computeFocusEFL, computeFocusBreathingSeries } from "../../../src/optics/analysis/summary/breathing.js";
 import {
+  analysisRequestAt,
   analysisRequestForLens,
   buildSimplePositiveElementLens,
   buildVariableStopGapLens,
+  finiteFocusLensFile,
   registerRuntimeFixture,
+  virtualInteriorFocusFile,
 } from "./testLensFixtures.js";
 import { createAnalysisRequest } from "../../../src/optics/analysis/request.js";
 import { describe, expect, it } from "vitest";
 import ReferenceNewtonianSideFocusRaw from "../../../src/lens-data/reference/ReferenceNewtonianSideFocus.data.js";
+import ReferenceCassegrainMovingFocus from "../../../src/lens-data/reference/ReferenceCassegrainMovingFocus.data.js";
+import ReflexNikkorC from "../../../src/lens-data/nikon/NikonReflexNikkorC500mmf8.data.js";
+import ReflexNikkorNew from "../../../src/lens-data/nikon/NikonReflexNikkor500mmf8New.data.js";
 import { computeOpticalSummary } from "../../../src/optics/analysis/summary/summary.js";
-import { focusLabelDistanceM } from "../../../src/optics/first-order/format.js";
+import { focusLabelDistanceM, formatDist } from "../../../src/optics/first-order/format.js";
 import { prepareRuntimeState } from "../../../src/optics/state/runtimeAdapters.js";
 import { computeAnalysisFieldGeometryAtState } from "../../../src/optics/state/fieldAdapters.js";
 import { eflAtFocus } from "../../../src/optics/first-order/focusBreathing.js";
 import { imageSpaceFNumber, paraxialWorkingFNumber } from "../../../src/optics/first-order/fNumber.js";
 import { apertureAt, build, buildRearPlateLens, REAR_PLATE_FIXTURE, sharedSonnar50f15 } from "./testLensFixtures.js";
+import { createTemplate } from "../../../src/lensBuilder/draft.js";
+import { ingestLens } from "../../../src/optics/buildLens.js";
+import { compileCanonicalUncached } from "../../../src/optics/prescription/compileCanonical.js";
+import { runtimeView } from "../../../src/optics/prescription/runtimeView.js";
 
 describe("computeOpticalSummary", () => {
+  it("reports the modeled fixed object distance, signed magnification, working aperture and far-end EFL at zero", () => {
+    const template = createTemplate();
+    const L = build({
+      ...template,
+      focus: { closeFocusM: 1, range: { kind: "fixed" } },
+      gaps: undefined,
+      surfaces: template.surfaces.map((surface) => (surface.label === "6" ? { ...surface, d: 43.29 } : surface)),
+    });
+    const summary = computeOpticalSummary(
+      createAnalysisRequest({
+        preparedState: prepareRuntimeState(L, 0, 0),
+        dynamicEFL: L.EFL,
+        currentEPSD: 1,
+        currentPhysStopSD: 1,
+      }),
+    );
+    expect(summary.focusDistanceM).toBeCloseTo(1.003614, 6);
+    expect(summary.focusDistanceM).toBe(focusLabelDistanceM(0, L));
+    expect(summary.paraxialMagnification).toBeCloseTo(-0.054159, 6);
+    expect(summary.farEndEFLMm).toBeCloseTo(48.915729, 6);
+    expect(summary.infinityEFLMm).toBeNull();
+    expect(summary.paraxialWorkingFNumber!).toBeGreaterThan(summary.imageSpaceFNumber!);
+    expect(summary.workingFNumber).toEqual({ status: "traced", value: expect.closeTo(21.663, 3), indexLine: "d" });
+  });
+
+  it("reports the slider distance between finite focus endpoints", () => {
+    const L = build(finiteFocusLensFile());
+    const summary = computeOpticalSummary(analysisRequestForLens(L, 0.5, 0));
+
+    expect(formatDist(0.5, L)).toBe("40 cm");
+    expect(summary.focusDistanceM).toBe(focusLabelDistanceM(0.5, L));
+  });
+
+  it("withholds focus distance and magnification when interpolated geometry has a virtual object", () => {
+    // Bypass validation to exercise the runtime guard independently of the sampled validator.
+    const { prescription, provenance } = ingestLens(virtualInteriorFocusFile());
+    const L = runtimeView(compileCanonicalUncached(prescription, provenance));
+    const summary = computeOpticalSummary(analysisRequestForLens(L, 0.5, 0));
+    expect(focusLabelDistanceM(0.5, L)).toBeNull();
+    expect(formatDist(0.5, L)).toBe("—");
+    expect(summary.focusDistanceM).toBeNull();
+    expect(summary.paraxialMagnification).toBeNull();
+  });
+
+  it("finds the finite field transmitted through a narrow field stop", () => {
+    const file = finiteFocusLensFile();
+    file.surfaces.push({ label: "FIELD", R: "flat", sd: 0.5, d: 1 });
+    file.gaps!["2"].values = [[51.5, 59]];
+    file.projection = { kind: "rectilinear", maxTraceFieldDeg: 20 };
+    const L = build(file);
+    const summary = computeOpticalSummary(analysisRequestForLens(L, 0, 0));
+    expect(summary.halfFieldDeg).toBeGreaterThan(0.25);
+    expect(summary.halfFieldDeg).toBeLessThan(20 / 24);
+  });
+
+  it("reports the field whose finite chief ray reaches the stated image circle", () => {
+    const template = createTemplate();
+    const L = build({
+      ...template,
+      focus: { closeFocusM: 1, range: { kind: "fixed" } },
+      catalog: { imageCircleMm: 5 },
+      gaps: undefined,
+      surfaces: template.surfaces.map((surface) => (surface.label === "6" ? { ...surface, d: 43.29 } : surface)),
+    });
+    const request = analysisRequestAt(L, { fieldGeometry: computeAnalysisFieldGeometryAtState(0, 0, L) });
+    const summary = computeOpticalSummary(request);
+    // The finite stop-centered ray from the 940.324 mm object plane reaches 2.5 mm at 2.810°.
+    expect(summary.halfFieldDeg).toBeCloseTo(2.81, 2);
+    expect(summary.fullFieldDeg).toBe(2 * summary.halfFieldDeg!);
+  });
+
   it("summarizes current refractive lens state from prepared optics data", () => {
     const L = sharedSonnar50f15();
     const focusT = 0.5;
@@ -120,6 +201,61 @@ describe("computeOpticalSummary", () => {
 });
 
 describe("request breathing", () => {
+  it("uses encounter-order cardinals at each folded focus station and for the breathing reference", () => {
+    const L = build(ReferenceCassegrainMovingFocus);
+    for (const [focusT, expected] of [
+      [0, 200],
+      [0.5, 197.994],
+      [1, 196.028],
+    ]) {
+      const request = analysisRequestForLens(L, focusT);
+      expect(computeFocusEFL(request)).toBeCloseTo(expected, 3);
+      expect(eflAtFocus(focusT, 0, L)).toBe(computeFocusEFL(request));
+    }
+    const close = analysisRequestForLens(L, 1);
+    const summary = computeOpticalSummary(close);
+    expect(summary.currentEFLMm).toBeCloseTo(196.028, 3);
+    expect(summary.breathingPercent).toBeCloseTo(-1.986, 3);
+    expect(computeFocusBreathingSeries(close)).toContainEqual(
+      expect.objectContaining({ focusT: 1, breathingPercent: expect.closeTo(-1.986, 3) }),
+    );
+  });
+
+  it("keeps the build EFL but withholds breathing and finite-conjugate working f-number without a folded solve", () => {
+    const L = build(ReflexNikkorNew);
+    for (const focusT of [0, 0.5, 1]) {
+      const request = analysisRequestForLens(L, focusT);
+      const summary = computeOpticalSummary(request);
+      expect(computeFocusEFL(request)).toBe(L.EFL);
+      expect(summary.breathingPercent).toBeNull();
+      const reason = "Focus breathing needs a first-order solve this folded path does not have yet.";
+      expect(summary).toHaveProperty("breathingUnavailableReason", reason);
+      expect(computeFocusBreathingSeries(request)).toEqual({ reason });
+      if (focusT === 0) {
+        expect(summary.workingFNumber).toEqual({
+          status: "traced",
+          value: expect.closeTo(6.68149548, 8),
+          indexLine: "d",
+        });
+      } else {
+        expect(summary.workingFNumber).toEqual({
+          status: "unavailable",
+          reason: "Finite-distance launch is not modelled on this optical path yet.",
+        });
+      }
+    }
+  });
+
+  it("uses the nominal folded fallback in the infinity detent and at non-zero focus without a solve", () => {
+    const L = build(ReflexNikkorC);
+    for (const focusT of [0.001, 0.5, 1]) {
+      const request = analysisRequestForLens(L, focusT);
+      expect(eflAtFocus(focusT, 0, L)).toBe(500);
+      expect(computeFocusEFL(request)).toBe(500);
+      expect(computeOpticalSummary(request).currentEFLMm).toBe(500);
+    }
+  });
+
   it("keeps the chart series independent of aberration while current EFL follows it", () => {
     const base = buildSimplePositiveElementLens();
     const L = build({
@@ -139,6 +275,7 @@ describe("request breathing", () => {
     expect(computeFocusEFL(request)).not.toBe(computeFocusEFL(corrected));
     const series = computeFocusBreathingSeries(request);
     expect(series).toEqual(computeFocusBreathingSeries(corrected));
+    if (!Array.isArray(series)) throw new Error(series.reason);
     expect(series.map((point) => point.focusT)).toEqual(
       [...Array.from({ length: 21 }, (_, i) => i / 20), 0.371].sort((a, b) => a - b),
     );
@@ -155,6 +292,8 @@ describe("request breathing", () => {
     const L = registerRuntimeFixture({ ...base, EFL: 35, zoomEFLs: [35, 50, 80] });
     const request = analysisRequestForLens(L, 0.001, 0.25);
     expect(computeFocusEFL(request)).toBe(42.5);
-    expect(computeFocusBreathingSeries(request)[0].efl).toBe(42.5);
+    const series = computeFocusBreathingSeries(request);
+    if (!Array.isArray(series)) throw new Error(series.reason);
+    expect(series[0].efl).toBe(42.5);
   });
 });

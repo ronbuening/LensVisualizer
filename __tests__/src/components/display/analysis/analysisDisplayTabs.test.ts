@@ -8,6 +8,7 @@
  * formatting helpers (verified 2026-08-10 during the test-rationalization
  * branch). Treat it as the real-data integration layer, not duplication.
  */
+import { createHash } from "node:crypto";
 import { describe, it, expect } from "vitest";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -23,16 +24,19 @@ import {
 import { eflAtFocus } from "../../../../../src/optics/first-order/focusBreathing.js";
 import AberrationsPanel from "../../../../../src/components/display/analysis/AberrationsPanel.js";
 import ChromaticTab from "../../../../../src/components/display/analysis/ChromaticTab.js";
-import ComaTab from "../../../../../src/components/display/analysis/ComaTab.js";
+import ComaTab, { ComaSharedStateContext } from "../../../../../src/components/display/analysis/ComaTab.js";
 import DistortionChart from "../../../../../src/components/display/analysis/DistortionChart.js";
 import DistortionTab from "../../../../../src/components/display/analysis/DistortionTab.js";
 import FocusBreathingTab from "../../../../../src/components/display/analysis/FocusBreathingTab.js";
 import OpticalSummaryTab from "../../../../../src/components/display/analysis/OpticalSummaryTab.js";
+import PupilAberrationChart from "../../../../../src/components/display/analysis/PupilAberrationChart.js";
 import PupilAberrationTab from "../../../../../src/components/display/analysis/PupilAberrationTab.js";
 import VignettingTab from "../../../../../src/components/display/analysis/VignettingTab.js";
 import themes from "../../../../../src/utils/theme/themes.js";
 import Sonnar50f15Raw from "../../../../../src/lens-data/carl-zeiss-jena/ZeissSonnar50f15.data.js";
 import NikonFisheye6mmf28Raw from "../../../../../src/lens-data/nikon/NikonFisheyeNikkor6mmf28.data.js";
+import type { BothPupilAberrationProfiles } from "../../../../../src/optics/analysis.js";
+import NikonReflexC500Raw from "../../../../../src/lens-data/nikon/NikonReflexNikkorC500mmf8.data.js";
 import type { DistortionSample } from "../../../../../src/optics/analysis/distortion/distortion.js";
 import type { RuntimeLens } from "../../../../../src/types/optics.js";
 import { createAnalysisComputationContext } from "../../../../../src/optics/analysis/analysisContext.js";
@@ -40,6 +44,7 @@ import { prepareRuntimeState } from "../../../../../src/optics/state/runtimeAdap
 import { INTERACTIVE_ANALYSIS_SAMPLING } from "../../../../../src/optics/analysis/analysisQuality.js";
 import { createPerspectiveTraceContext } from "../../../../../src/optics/perspective/trace.js";
 import { LENS_CATALOG } from "../../../../../src/utils/catalog/lensCatalog.js";
+import { createTemplate } from "../../../../../src/lensBuilder/draft.js";
 
 function build(raw: object): RuntimeLens {
   return buildLens(catalogLensData(raw));
@@ -55,6 +60,39 @@ function apertureAt(L: RuntimeLens, zoomT: number, stopdownT: number) {
 }
 
 describe("analysis display tabs", () => {
+  it("labels finite breathing endpoints and keeps only the paraxial pupil readouts", () => {
+    const L = buildLens({
+      ...createTemplate(),
+      focus: { closeFocusM: 0.3, range: { kind: "finite", farFocusM: 0.6 } },
+      gaps: { "6": { label: "BF", values: [[45.45, 53.2]] } },
+    });
+    const props = { L, t: themes.dark, focusT: 0.5, zoomT: 0, dynamicEFL: L.EFL };
+    const breathing = renderToStaticMarkup(React.createElement(FocusBreathingTab, props));
+    expect(breathing).toMatch(/>60 cm<\/text>/);
+    expect(breathing).toMatch(/>30 cm<\/text>/);
+    expect(breathing).not.toContain("∞");
+    const pupils = renderToStaticMarkup(React.createElement(PupilAberrationTab, props));
+    expect(pupils).toContain("PARAXIAL EP Z");
+    expect(pupils).toContain("PARAXIAL XP Z");
+    expect(pupils).toContain("Angular pupil shifts require a collimated object beam.");
+    expect(pupils).not.toContain("<svg");
+  });
+
+  it("shows no breathing plot for a fixed-focus lens", () => {
+    const template = createTemplate();
+    const L = buildLens({
+      ...template,
+      focus: { closeFocusM: 1, range: { kind: "fixed" } },
+      gaps: undefined,
+      surfaces: template.surfaces.map((surface) => (surface.label === "6" ? { ...surface, d: 43.29 } : surface)),
+    });
+    const html = renderToStaticMarkup(
+      React.createElement(FocusBreathingTab, { L, t: themes.dark, focusT: 0, zoomT: 0, dynamicEFL: L.EFL }),
+    );
+    expect(html).toContain("Fixed focus: no breathing to plot");
+    expect(html).not.toContain("<svg");
+  });
+
   it("renders moved distortion, vignetting, pupils, and summary in the fixed camera frame", () => {
     const L = buildLens(LENS_CATALOG["fujifilm-gf-30mm-f56-ts"]);
     const focusT = 0;
@@ -326,6 +364,31 @@ describe("analysis display tabs", () => {
     expect(html).not.toContain("Meridional Coma");
   });
 
+  it("ComaTab leaves its field control to an owner that shares the choice between two lenses", () => {
+    const L = build(Sonnar50f15Raw);
+    const { z: zPos } = doLayout(0, 0, L);
+    const { currentPhysStopSD, currentEPSD } = apertureAt(L, 0, 0);
+    const tab = React.createElement(ComaTab, {
+      L,
+      t: themes.dark,
+      zPos,
+      focusT: 0,
+      zoomT: 0,
+      currentEPSD,
+      currentPhysStopSD,
+    });
+    const shared = {
+      detailField: 0.5 as const,
+      sections: { preview: true, meridional: true, sagittal: true },
+      setSection: () => {},
+    };
+
+    expect(renderToStaticMarkup(tab)).toContain("Detailed fan field");
+    const html = renderToStaticMarkup(React.createElement(ComaSharedStateContext, { value: shared }, tab));
+    expect(html).not.toContain("Detailed fan field");
+    expect(html).toContain("Tangential Ray Fan");
+  });
+
   it("ComaTab renders the spot-grid and ray-fan coma content", () => {
     const L = build(Sonnar50f15Raw);
     const focusT = 0;
@@ -442,6 +505,9 @@ describe("analysis display tabs", () => {
       }),
     );
 
+    expect(createHash("sha256").update(html).digest("hex")).toBe(
+      "2f16f09d8aed22ea4b9aa64d7f8f7bd2d4b3b18dfc7dc57e2194b3d9c242420c",
+    );
     expect(html).toContain("Pupil aberration");
     expect(html).toContain("EP");
     expect(html).toContain("XP");
@@ -455,5 +521,63 @@ describe("analysis display tabs", () => {
     expect(html).toContain("XP shift");
     expect(html).not.toContain("BREATHING");
     expect(html).not.toContain("Distortion");
+  });
+
+  it("restarts the exit-pupil SVG path after a missing sample and omits its dot", () => {
+    const fields = [0, 1, 2, 3, 4].map((fieldDeg) => ({ fieldDeg, fieldFrac: fieldDeg / 4 }));
+    const profiles = {
+      halfFieldDeg: 4,
+      maxAbsEpShiftMm: 0,
+      maxAbsXpShiftMm: 1,
+      ep: {
+        halfFieldDeg: 4,
+        paraxialEpZRelStop: 0,
+        maxAbsShiftMm: 0,
+        samples: fields.map((field) => ({ ...field, chiefRayCorrection: 1, epShiftMm: 0 })),
+      },
+      xp: {
+        halfFieldDeg: 4,
+        paraxialXpZRelLastSurf: -20,
+        maxAbsShiftMm: 1,
+        samples: fields.map((field, i) =>
+          i === 2
+            ? { ...field, xpZRelLastSurf: null, xpShiftMm: null, reason: "incomplete-annulus-pair" }
+            : { ...field, xpZRelLastSurf: -20 + (i % 3), xpShiftMm: i % 3 },
+        ),
+      },
+    } as BothPupilAberrationProfiles;
+    const html = renderToStaticMarkup(
+      React.createElement(PupilAberrationChart, { profiles, obstructedStop: true, t: themes.dark }),
+    );
+    expect([...html.matchAll(/>([\d.]+°)<\/text>/g)].map((match) => match[1])).toEqual(["0°", "1°", "2°", "3°", "4°"]);
+    const narrow = renderToStaticMarkup(
+      React.createElement(PupilAberrationChart, {
+        profiles: { ...profiles, halfFieldDeg: 2 },
+        obstructedStop: true,
+        t: themes.dark,
+      }),
+    );
+    expect([...narrow.matchAll(/>([\d.]+°)<\/text>/g)].map((match) => match[1])).toEqual([
+      "0°",
+      "0.5°",
+      "1°",
+      "1.5°",
+      "2°",
+    ]);
+    expect(html).toContain('<path d="M48.0,104.0 L111.0,37.3 M237.0,104.0 L300.0,37.3" fill="none"');
+    const exitDots = [...html.matchAll(/<circle cx="([^"]+)"[^>]*fill="([^"]+)"[^>]*>/g)]
+      .filter((dot) => dot[2] === themes.dark.chartSeries[1])
+      .map((dot) => Number(dot[1]));
+    expect(exitDots).toEqual([48, 111, 237, 300]);
+  });
+
+  it("reports the last measured exit-pupil field and the reason the curve ends", () => {
+    const L = build(NikonReflexC500Raw);
+    const html = renderToStaticMarkup(
+      React.createElement(PupilAberrationTab, { L, t: themes.dark, focusT: 0, zoomT: 0 }),
+    );
+    expect(html).toContain("Exit-pupil profile ends at 2.15° (87.5% of the half-field).");
+    expect(html).toContain("The first missing sample is at 2.31° (93.75%), where the annulus ray pair is incomplete.");
+    expect(html).toContain("0.082 mm");
   });
 });

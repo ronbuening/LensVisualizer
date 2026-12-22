@@ -13,10 +13,10 @@ import { cameraDirectionForDiagramField, tracePerspectiveDiagramFan } from "../.
 import type { PerspectiveTraceContext } from "../../optics/perspective.js";
 import { obstructionAwareRayFractionsForDensity } from "../../optics/optics.js";
 import type { RuntimeLens } from "../../types/optics.js";
-import type { RaySegment } from "./useOnAxisRays.js";
+import { EMPTY_RAY_FAN, type RaySegment } from "./useOnAxisRays.js";
 import type { OffAxisMode, RayDensity } from "../../types/state.js";
 import { compileRaySegment } from "./raySegmentUtils.js";
-import { computeOffAxisTraceGeometry } from "./offAxisRayUtils.js";
+import { computeOffAxisTraceGeometry, offAxisFanLaunchSemiDiameter } from "./offAxisRayUtils.js";
 
 interface UseOffAxisRaysParams {
   L: RuntimeLens | undefined;
@@ -63,7 +63,7 @@ export default function useOffAxisRays({
   lensKey,
 }: UseOffAxisRaysParams): UseOffAxisRaysResult {
   return useMemo((): UseOffAxisRaysResult => {
-    if (!L || showOffAxis === "off") return { segments: [], error: null };
+    if (!L || showOffAxis === "off") return EMPTY_RAY_FAN;
     try {
       const out: RaySegment[] = [];
       const geometry = computeOffAxisTraceGeometry({
@@ -77,7 +77,7 @@ export default function useOffAxisRays({
         sy,
         showOffAxis,
       });
-      if (geometry === null) return { segments: [], error: null };
+      if (geometry === null) return EMPTY_RAY_FAN;
       const fractions = obstructionAwareRayFractionsForDensity(L, L.offAxisFractions, rayDensity, currentEPSD);
       if (perspectiveTraceContext?.pose.active) {
         const fan = tracePerspectiveDiagramFan({
@@ -108,8 +108,18 @@ export default function useOffAxisRays({
         return { segments: out, error: null };
       }
 
+      const launchSD = offAxisFanLaunchSemiDiameter(geometry, {
+        L,
+        focusT,
+        zoomT,
+        aberrationT,
+        currentPhysStopSD,
+        currentEPSD,
+        rayTracksF,
+        focusK,
+      });
       for (const f of fractions) {
-        const h = f * currentEPSD;
+        const h = f * launchSD;
         const uConverge = rayTracksF ? h * focusK : 0;
         const vectorInput =
           geometry.kind === "vector" ? offsetVectorFieldRay(geometry.vectorLaunch, 0, h, uConverge) : null;

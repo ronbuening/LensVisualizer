@@ -246,7 +246,7 @@ export function intersectStateSurface(
 export function intersectImagePlane(
   origin: Vec3,
   direction: Vec3,
-  geometry: TraceGeometry,
+  geometry: Pick<TraceGeometry, "imagePlane" | "imageSurface">,
 ): ImagePlaneIntersection | null {
   return geometry.imageSurface === null
     ? intersectRayPlane({ origin, direction }, geometry.imagePlane)

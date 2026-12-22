@@ -3,7 +3,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildFixtureLens as buildLens } from "../../../optics/constructionFixtures.js";
-import { catalogLensData } from "../../../optics/testLensFixtures.js";
+import { catalogLensData, finiteFocusZoomFile } from "../../../optics/testLensFixtures.js";
 import LensGroupMovementOverlay from "../../../../../src/components/display/overlays/LensGroupMovementOverlay.js";
 import NikonAfpDx70300Raw from "../../../../../src/lens-data/nikon/NikonAFPDX70300mmf4563G.data.js";
 import NikonZ100400Raw from "../../../../../src/lens-data/nikon/NikonNikkorZ100400f4556.data.js";
@@ -52,5 +52,19 @@ describe("LensGroupMovementOverlay", () => {
     expect((screen.getByRole("radio", { name: /zoom/i }) as HTMLInputElement).disabled).toBe(false);
     expect((screen.getByRole("radio", { name: /combined/i }) as HTMLInputElement).disabled).toBe(false);
     expect(screen.getByText("MAX TRAVEL")).toBeTruthy();
+  });
+
+  it("labels the far-focus reference of a finite-only zoom", () => {
+    const props = {
+      L: buildLens(finiteFocusZoomFile()),
+      t: themes.dark,
+      focusT: 0.5,
+      zoomT: 0,
+      onModeChange: vi.fn(),
+    };
+    const { rerender } = render(<LensGroupMovementOverlay {...props} mode="combined" />);
+    expect(screen.getByText("Solid line = far focus across zoom")).toBeTruthy();
+    rerender(<LensGroupMovementOverlay {...props} mode="focus" />);
+    expect(screen.getByText("Open circle = far focus")).toBeTruthy();
   });
 });

@@ -53,6 +53,13 @@ const TELECONVERTER_DATA = {
   magnification: 2,
   masterImageDistanceMm: 48.89010593631456,
   minHostFNumber: 2.8, // Nikon: AF with f/2.8-or-faster AF-S/AF-I lenses; the rims pass axial beams to about F/2.05
+  incompatibleLensKeys: [
+    "nikon-zoom-nikkor-ed-180-600mm-f8",
+    "nikon-nikkor-300mm-f45-ed",
+    "nikon-ai-nikkor-600mm-f56-if-ed",
+    "nikon-ai-zoom-nikkor-360-1200mm-f11-ed",
+    "nikon-ai-nikkor-135f28"
+  ],
 
   elements: [
     {
@@ -109,7 +116,7 @@ const TELECONVERTER_DATA = {
       nd: 1.57501,
       vd: 41.49,
       focalLengthMm: 31.930231961117727,
-      glass: "575415 — light-flint class (S-TIL27 / LF7 compatible; supplier unproven)",
+      glass: "S-TIL27 (catalog equivalent; supplier unconfirmed)",
       role: "Equiconvex positive rear element of the cemented triplet.",
       cemented: "T1",
     },

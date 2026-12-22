@@ -7,11 +7,14 @@ import type {
   ResolvedImageSurfaceData,
   SurfaceData,
 } from "../../../types/optics.js";
-import type { ImageSurfaceShape } from "../../types.js";
+import type { ImageSurfaceShape, Ray3 } from "../../types.js";
+import { CHIEF_RAY_RESIDUAL_TOLERANCE, solveStopCrossingLaunch } from "../../field/stopCrossingSolve.js";
 import { createImageSurfaceShape } from "../../geometry/imageSurface.js";
 import { FLAT_R_THRESHOLD } from "../../geometry/surfaceProfile.js";
 import { buildAsphereIndex } from "../compileAspheres.js";
 import { compileSurfaces } from "../surfaces.js";
+import { annularStopZone } from "../../trace/stopObstruction.js";
+import { traceGeometryToStop } from "../../trace/stopTrace.js";
 import { createTraceGeometry } from "../../trace/geometry.js";
 import { resolvedImagePlaneToPlane3 } from "../interactions.js";
 
@@ -238,16 +241,39 @@ export function validateFoldedImagePlaneReachability(
 
   const stopSd = typeof S[labelToIdx.STO]?.sd === "number" && isFinite(S[labelToIdx.STO].sd) ? S[labelToIdx.STO].sd : 1;
   const probeHeights = [...new Set([0, 0.2 * stopSd, -0.2 * stopSd, 0.4 * stopSd, -0.4 * stopSd])];
-  const reachesImagePlane = probeHeights.some((y0) => {
-    const result = geometry.traversal.full(
-      geometry,
-      { origin: [0, y0, z[0]], direction: [0, 0, 1] },
-      { checkSemiDiameter: true },
-    );
+  const axialRay = (y: number): Ray3 => ({ origin: [0, y, z[0]], direction: [0, 0, 1] });
+  const reachesImagePlane = (y0: number) => {
+    const result = geometry.traversal.full(geometry, axialRay(y0), { checkSemiDiameter: true });
     return result.reachedImagePlane && result.failureReason === null && result.status === "ok";
-  });
-
-  if (!reachesImagePlane) {
-    errors.push(`"opticalPath.imagePlane" is not reached by any conservative folded-path probe ray`);
+  };
+  if (probeHeights.some(reachesImagePlane)) return;
+  // When the five central probes miss, aim through the annulus on the actual
+  // stop plane. A ray through a required mirror's hole can also reach the image.
+  const zone = annularStopZone({ isFoldedOptics: true, S: S as SurfaceData[], stopIdx: labelToIdx.STO }, stopSd);
+  if (zone && surfaceOrder) {
+    const reflectors = new Set(surfaceOrder.filter((index) => surfaces[index].interaction.type === "reflect"));
+    for (const target of [zone.referenceHeightMm, -zone.referenceHeightMm]) {
+      const residual = (y: number) => {
+        const stop = traceGeometryToStop(geometry, axialRay(y), labelToIdx.STO);
+        return stop.found ? stop.y - target : null;
+      };
+      const solve = solveStopCrossingLaunch(residual, target, CHIEF_RAY_RESIDUAL_TOLERANCE);
+      if (solve.status !== "converged") continue;
+      const stop = traceGeometryToStop(geometry, axialRay(solve.yLaunch), labelToIdx.STO, { checkSemiDiameter: true });
+      const { trace } = stop;
+      if (
+        stop.found &&
+        Math.abs(stop.y - target) <= CHIEF_RAY_RESIDUAL_TOLERANCE &&
+        trace.status === "ok" &&
+        trace.failureReason === null &&
+        trace.reachedImagePlane &&
+        trace.completedAuthoredOrder &&
+        [...reflectors].every((index) =>
+          trace.hits.some((hit) => hit.surfaceIndex === index && !hit.clipped && hit.outgoingDirection),
+        )
+      )
+        return;
+    }
   }
+  errors.push(`"opticalPath.imagePlane" is not reached by any conservative folded-path probe ray`);
 }

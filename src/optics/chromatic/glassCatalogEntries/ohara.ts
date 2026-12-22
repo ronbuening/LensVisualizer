@@ -74,6 +74,16 @@ export const OHARA_GLASS_ENTRIES: readonly GlassEntry[] = [
       "OHARA_260701.AGF, L-BSL7 low-softening-temperature row, formula 2; https://oharacorp.com/wp-content/uploads/catalogs/OHARA_260701_CATALOG.zip (accessed 2026-09-15).",
   },
   {
+    name: "L-BAL35",
+    vendor: "Ohara",
+    B: [1.1626263, 0.325661051, 1.35132486],
+    C: [0.0125957437, -0.0032691105, 119.214596],
+    nd: 1.58913,
+    vd: 61.152601,
+    source:
+      "OHARA_260701.AGF, L-BAL35 low-softening-temperature row, formula 2; code 589-612 omitted so bare-code annotations keep their existing row; https://oharacorp.com/wp-content/uploads/catalogs/OHARA_260701_CATALOG.zip (accessed 2026-11-25).",
+  },
+  {
     name: "L-BAL42",
     vendor: "Ohara",
     B: [1.39528097, 0.072551952, 1.66335848],
@@ -1955,6 +1965,16 @@ export const OHARA_GLASS_ENTRIES: readonly GlassEntry[] = [
    * rounded six-digit coordinate.
    */
   {
+    name: "BAH32",
+    vendor: "Ohara",
+    B: [1.498643, 0.2175678, 1.559728],
+    C: [0.009643255, 0.04511666, 171.1121],
+    nd: 1.669979,
+    vd: 39.279752,
+    source:
+      "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor Sellmeier coefficients for the discontinued BAH32. It shares a six-digit code with S-BAH32, so code6 is omitted.",
+  },
+  {
     name: "BPH5",
     vendor: "Ohara",
     B: [1.44845677, 0.22044806, 0.99476362],
@@ -1982,6 +2002,16 @@ export const OHARA_GLASS_ENTRIES: readonly GlassEntry[] = [
     vd: 23.885544,
     code6: "847239",
     source: "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF), vendor-published discontinued-glass data.",
+  },
+  {
+    name: "BAM21",
+    vendor: "Ohara",
+    polynomial: [2.579457, -0.0094225577, 0.021195926, 0.0008094349, -0.000024922189, 0.0000039861235],
+    nd: 1.626059,
+    vd: 39.215631,
+    code6: "626392",
+    source:
+      "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); discontinued BAM21, vendor formula-1 polynomial.",
   },
   {
     name: "BPM4",
@@ -2311,6 +2341,16 @@ export const OHARA_GLASS_ENTRIES: readonly GlassEntry[] = [
       "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor coefficients for discontinued PBH6. It shares a six-digit code with a current row, so code6 is omitted.",
   },
   {
+    name: "PBL22",
+    vendor: "Ohara",
+    polynomial: [2.466622, -0.0076071728, 0.02016524, 0.00028279173, 0.000030879156, 6.6471743e-7],
+    nd: 1.589206,
+    vd: 41.07921,
+    code6: "589411",
+    source:
+      "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); discontinued PBL22, vendor formula-1 polynomial.",
+  },
+  {
     name: "BSM18",
     vendor: "Ohara",
     polynomial: [2.6385199, -0.010968446, 0.01597395, 0.00053519299, -0.000035705726, 2.6035403e-6],
@@ -2392,6 +2432,16 @@ export const OHARA_GLASS_ENTRIES: readonly GlassEntry[] = [
     code6: "651562",
     source:
       "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor Sellmeier coefficients for S-LAL54Q.",
+  },
+  {
+    name: "S-LAL54",
+    vendor: "Ohara",
+    B: [1.41910189, 0.258416881, 1.07385537],
+    C: [0.00726647428, 0.0263842499, 102.555463],
+    nd: 1.650996,
+    vd: 56.163717,
+    source:
+      "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor Sellmeier coefficients for the discontinued S-LAL54. It shares a six-digit code with S-LAL54Q, so code6 is omitted.",
   },
   /* Historical flint alternative for the native e-line coordinates of the Leica Mini II patent. */
   {

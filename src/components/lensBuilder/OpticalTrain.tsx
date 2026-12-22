@@ -23,6 +23,7 @@ import {
   type ToModelResult,
 } from "../../lensBuilder/elementModel.js";
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
+import type { DraftFocusKind } from "../../lensBuilder/draft.js";
 import type { Theme } from "../../types/theme.js";
 import CommitInput, { builderCaptionStyle, sectionTitle } from "./CommitInput.js";
 import GroupCard from "./GroupCard.js";
@@ -123,12 +124,13 @@ interface GapRowProps {
   model: BuilderModel;
   index: number;
   zoom: boolean;
+  focusKind: DraftFocusKind;
   keyframes: number[];
   stationLabels: string[];
   onOpenAdvanced: () => void;
 }
 
-function GapRow({ ctx, model, index, zoom, keyframes, stationLabels, onOpenAdvanced }: GapRowProps) {
+function GapRow({ ctx, model, index, zoom, focusKind, keyframes, stationLabels, onOpenAdvanced }: GapRowProps) {
   const { t, touch, edit } = ctx;
   const gap: BuilderGap = model.gaps[index];
   const item = model.items[index];
@@ -159,9 +161,25 @@ function GapRow({ ctx, model, index, zoom, keyframes, stationLabels, onOpenAdvan
     </span>
   );
   const keyframeCaption = (k: number, count: number) =>
-    k === 0 ? "∞" : k === count - 1 ? "close" : `@${keyframes[k] ?? k}`;
+    k === 0
+      ? focusKind === "infinity"
+        ? "∞"
+        : focusKind === "finite"
+          ? "far"
+          : "fixed"
+      : k === count - 1
+        ? "close"
+        : `@${keyframes[k] ?? k}`;
   const keyframeName = (k: number, count: number) =>
-    k === 0 ? "at infinity" : k === count - 1 ? "at close focus" : `at focus keyframe ${k}`;
+    k === 0
+      ? focusKind === "infinity"
+        ? "at infinity"
+        : focusKind === "finite"
+          ? "at far focus"
+          : "at fixed focus"
+      : k === count - 1
+        ? "at close focus"
+        : `at focus keyframe ${k}`;
 
   let spacing;
   if (editableSchedule) {
@@ -197,7 +215,7 @@ function GapRow({ ctx, model, index, zoom, keyframes, stationLabels, onOpenAdvan
         <span aria-hidden style={{ color: t.muted, fontSize: 10 }}>
           mm
         </span>
-        {badge("focus", "This spacing changes with focus; both ends are editable")}
+        {focusKind !== "fixed" && badge("focus", "This spacing changes with focus; both ends are editable")}
       </span>
     );
   } else if (schedule || gap.aberrationControlled) {
@@ -206,7 +224,11 @@ function GapRow({ ctx, model, index, zoom, keyframes, stationLabels, onOpenAdvan
       <span style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 4 }}>
         <output
           aria-label={name}
-          title={schedule ? "Per zoom station at infinity focus" : undefined}
+          title={
+            schedule
+              ? `Per zoom station ${focusKind === "infinity" ? "at infinity focus" : keyframeName(0, keyframes.length)}`
+              : undefined
+          }
           style={{ color: t.spacingVal, fontVariantNumeric: "tabular-nums", fontSize: "0.78rem" }}
         >
           {values
@@ -397,7 +419,8 @@ export default function OpticalTrain({
   }, [selectedElementId, touch]);
 
   const zoom = !!draft.zoom;
-  const keyframes = draft.focus.keyframes ?? [0, 1];
+  const focusKind = draft.focus.range?.kind ?? "infinity";
+  const keyframes = focusKind === "fixed" ? [0] : (draft.focus.keyframes ?? [0, 1]);
   const stationLabels = draft.zoom?.stations.map((s) => s.label ?? `${formatMm(s.focalLengthMm)}mm`) ?? [];
   const end: CSSProperties = {
     display: "flex",
@@ -443,6 +466,7 @@ export default function OpticalTrain({
               model={model}
               index={i}
               zoom={zoom}
+              focusKind={focusKind}
               keyframes={keyframes}
               stationLabels={stationLabels}
               onOpenAdvanced={onOpenAdvanced}

@@ -51,6 +51,21 @@ the dark-mode lightness band, and brighter candidates fail it. No five-hue set k
 color-vision deficiencies, so charts pair these colors with direct labels or marker shapes. `themes.test.ts` checks
 five distinct slots with 3:1 panel contrast in every variant; holiday themes leave the token alone.
 
+`compareSeries` is the lens A / lens B pair for lens comparison. It reuses `chartSeries` slots 0 and 1 in every variant,
+so the pair inherits their validation; lens B always carries a second cue (a square marker against A's round one).
+
+## Field Map Ramps (`fieldMapRamp`, `fieldMapDivergingRamp`)
+
+Five-stop ramps for the field map's color fill, sampled linearly between stops (`fieldMap/fieldMapColor.ts`).
+`fieldMapRamp` runs lowest to highest for unsigned measures and stays one hue; `fieldMapDivergingRamp` runs negative,
+neutral at zero, positive for signed measures, with the neutral stop close to the panel. Contour rings and labels use
+`value` over a `panelBg` casing, so they read on any stop. Holiday themes leave both tokens alone.
+
+`fieldMapPalettes` holds the alternatives the reader can pick (viridis, heat, gray), each a ramp and a diverging ramp
+of the same five-stop shape. Viridis and heat keep their conventional direction, dark for low, in every theme; gray
+runs from the panel outward like `fieldMapRamp`; diverging neutrals stay close to the panel. A new palette needs its id
+in `FIELD_MAP_PALETTES` (`fieldMapUrlState.ts`) and a label in `FieldMapTab`.
+
 ## Steps to Change an Existing Color
 
 Change it in all variants where it appears, including `holidayThemes.ts` overrides. Search the

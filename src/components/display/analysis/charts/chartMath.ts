@@ -45,6 +45,28 @@ export function symmetricDomain(maxAbsValue: number, padding = 1.2, minHalfRange
   return [-halfRange, halfRange];
 }
 
+/**
+ * The round step `niceTicks` spaces its ticks by.
+ *
+ * @param min - range start
+ * @param max - range end, above `min`
+ * @param targetCount - ticks aimed for across the range
+ * @param niceSteps - allowed leading digits of the step
+ * @returns step in the range's unit
+ */
+export function niceStep(
+  min: number,
+  max: number,
+  targetCount = 6,
+  niceSteps: readonly number[] = DEFAULT_NICE_STEPS,
+): number {
+  const rawStep = (max - min) / Math.max(targetCount, 1);
+  const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  return (
+    (niceSteps.find((candidate) => candidate * magnitude >= rawStep) ?? niceSteps[niceSteps.length - 1]) * magnitude
+  );
+}
+
 export function niceTicks(
   min: number,
   max: number,
@@ -54,10 +76,7 @@ export function niceTicks(
   if (!isFinite(min) || !isFinite(max) || max < min) return [];
   if (Math.abs(max - min) < 1e-12) return [roundTick(min)];
 
-  const rawStep = (max - min) / Math.max(targetCount, 1);
-  const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
-  const step =
-    (niceSteps.find((candidate) => candidate * magnitude >= rawStep) ?? niceSteps[niceSteps.length - 1]) * magnitude;
+  const step = niceStep(min, max, targetCount, niceSteps);
 
   const ticks: number[] = [];
   const first = Math.ceil(min / step) * step;
@@ -169,6 +188,22 @@ export function formatShiftTick(value: number): string {
   return value.toFixed(2);
 }
 
+/** Format a tick with enough decimals for its spacing, which is rounded to the chart's tick grid. */
+export function formatTickAtSpacing(value: number, spacing: number): string {
+  const decimals = roundTick(spacing).toString().split(".")[1]?.length ?? 0;
+  return value === 0 ? "0" : value.toFixed(decimals);
+}
+
+/** Keep existing labels when they already distinguish every tick. */
+export function distinctTickFormatter(
+  ticks: readonly number[],
+  spacing: number,
+  compact: (tick: number) => string,
+): (tick: number) => string {
+  const values = new Set(ticks.map((tick) => Number(compact(tick))));
+  return values.size === ticks.length ? compact : (tick) => formatTickAtSpacing(tick, spacing);
+}
+
 export function formatUnitIntervalTick(value: number): string {
   if (Math.abs(value) < 1e-12) return "0";
   if (Math.abs(value - 1) < 1e-12) return "1.0";
@@ -177,4 +212,45 @@ export function formatUnitIntervalTick(value: number): string {
 
 export function roundTick(value: number): number {
   return Math.round(value * 1e6) / 1e6;
+}
+
+/** The x or y range a chart draws. */
+export interface ChartDomain {
+  min: number;
+  max: number;
+}
+
+/**
+ * The smallest range covering every given range, so charts side by side share an axis.
+ *
+ * @param domains - each chart's own range; charts with nothing to draw pass null
+ * @returns the covering range, or null when no chart has one
+ */
+export function unionDomains(domains: ReadonlyArray<ChartDomain | null | undefined>): ChartDomain | null {
+  const present = domains.filter((domain): domain is ChartDomain => !!domain);
+  if (!present.length) return null;
+  return {
+    min: Math.min(...present.map((domain) => domain.min)),
+    max: Math.max(...present.map((domain) => domain.max)),
+  };
+}
+
+/**
+ * The sample a crosshair at `x` reads, for a crosshair driven from another chart.
+ *
+ * @param samples - x of every sample in ascending order; null where a sample has no position
+ * @param x - position in the same units
+ * @returns the nearest sample's index, or null when `x` lies more than half a sample step outside the samples
+ */
+export function nearestSampleIndex(samples: ReadonlyArray<number | null | undefined>, x: number): number | null {
+  const placed = samples.flatMap((sample, index) => (typeof sample === "number" ? [{ sample, index }] : []));
+  if (!placed.length || !Number.isFinite(x)) return null;
+  let best = 0;
+  placed.forEach(({ sample }, i) => {
+    if (Math.abs(sample - x) < Math.abs(placed[best].sample - x)) best = i;
+  });
+  const toward =
+    placed[best + (x >= placed[best].sample ? 1 : -1)] ?? placed[best + (x >= placed[best].sample ? -1 : 1)];
+  const step = toward ? Math.abs(toward.sample - placed[best].sample) : 0;
+  return Math.abs(placed[best].sample - x) <= step / 2 + 1e-9 ? placed[best].index : null;
 }

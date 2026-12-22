@@ -37,8 +37,9 @@ On `npm run build`, every visible lens is also eligible for `/feeds/lenses.xml` 
 - **Annotated template:** `src/lens-data/TEMPLATE.data.ts.template` (includes the semi-diameter guidelines)
 - **Shared defaults:** `src/optics/prescription/defaults.ts` (the schema defaults canonical ingest applies)
 - **Mirror/folded reference fixtures:** `src/lens-data/reference/*.data.ts` — hidden synthetic examples listed under
-  [Reference fixtures](../src/lens-data/LENS_DATA_SPEC.md#reference-fixtures) in the spec; regenerate
-  `agent_docs/generated/mirror-fixtures.generated.md` with `npm run generate:mirror-reports` after changing them
+  [Reference fixtures](../src/lens-data/LENS_DATA_SPEC.md#reference-fixtures) in the spec; preview
+  `agent_docs/generated/mirror-fixtures.generated.md` with `npm run generate:mirror-reports` and `npm run reports:diff`
+  after changing them (`main` refreshes the committed report after merge)
 - **Mount/format backfill status:** [lens-mount-format-backfill.md](lens-mount-format-backfill.md)
 - **Re-auditing an existing lens against its patent:** [lens-patent-audit.md](lens-patent-audit.md) — for data files
   already in the catalog, not for authoring a new one
@@ -50,7 +51,8 @@ On `npm run build`, every visible lens is also eligible for `/feeds/lenses.xml` 
 `src/utils/catalog/lensCatalog.ts` uses `import.meta.glob` to discover all `*.data.ts` files anywhere under
 `src/lens-data/`. Each file must default-export a `LENS_DATA` object with a unique `key` and use
 `satisfies LensDataV2Input` for compile-time type checking. Analysis files are matched by the same relative stem path with
-a `.analysis.md` suffix. Set `visible: false` in the data object to hide a lens from the UI.
+a `.analysis.md` suffix. Set `visible: false` in the data object to hide a lens from the UI. The browser finds a
+lens's file through the generated `src/generated/lens-files.json`, which `npm run generate:metadata` refreshes.
 
 ### Field Semantics
 
@@ -88,6 +90,7 @@ most often while authoring:
   When a patent omits close-focus rows, follow the inference rule in `agent_docs/gotchas.md`.
 - **Source-tabulated stations** — [Published Stations](../src/lens-data/LENS_DATA_SPEC.md#published-stations):
   `zoom.stations[].published` / `.publishedFocus` and `focus.published` drive patent-positions mode.
+- **Finite-only lenses** — [Focus](../src/lens-data/LENS_DATA_SPEC.md#focus-focus) describes fixed distances and finite focus ranges.
 - **Line indices (`nC` / `nF` / `ng` / `dPgF`)** —
   [Elements](../src/lens-data/LENS_DATA_SPEC.md#elements-elements) spectral-data notes: fields on `ElementV2Input`.
   The backlog is [proprietary-glass-backfill.md](proprietary-glass-backfill.md).

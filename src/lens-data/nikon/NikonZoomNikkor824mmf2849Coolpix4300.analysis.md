@@ -175,7 +175,7 @@ same element instead of treating a glass type as the criterion for coating suita
 
 ### L5 — Biconvex Positive (1x Asph)
 
-nd = 1.60602, νd = 57.44. Glass: BACD2 — coordinate-compatible spectral proxy (supplier unresolved). f = +17.495567 mm.
+nd = 1.60602, νd = 57.44. Glass: unmatched; no catalog glass lies within the spectral-proxy tolerance. f = +17.495567 mm.
 
 L5 begins the positive second group immediately behind the stop. Its front surface, labeled 10A in the data,
 is the only geometric asphere in the selected example. The rear surface is spherical. The asphere changes the finite-height shape while retaining the published vertex radius and the element's paraxial power. [P1, pp.5–6, ¶0036 and Table 1][P1]; [R1]
@@ -251,7 +251,7 @@ class and family wording is intentional. None of these labels establishes the su
 | L2 | 1.83500 | 42.97 | TAFD5 — coordinate-compatible spectral proxy (supplier unresolved) |
 | L3 | 1.51680 | 64.20 | 517642 class (BK7 family) |
 | L4, L7 | 1.84666 | 23.78 | 847238 class (SF57 / S-TIH53 / FDS90 / H-ZF52 family) |
-| L5 | 1.60602 | 57.44 | BACD2 — coordinate-compatible spectral proxy (supplier unresolved) |
+| L5 | 1.60602 | 57.44 | Unmatched (nearest: HOYA BACD2, Δνd −0.72) |
 | L6 | 1.67790 | 55.52 | 678555 class |
 | L9 | 1.48749 | 70.45 | 487705 / FC5-class |
 
@@ -266,7 +266,7 @@ are not interchangeable names, and the aspheric shape of L5 does not identify a 
 
 The repeated coordinates link L1 with L8 and L4 with L7, while L6 and L7 retain distinct media at their cemented boundary.
 These relationships support comparisons of primary dispersion, but not assignment of a unique chromatic-correction
-contribution to any element. L5 uses the coefficient-backed HOYA BACD2 curve as a qualified spectral proxy (Δnd = +0.001365, Δνd = −0.72), within the shared compatibility guard; its production glass remains unidentified.
+contribution to any element. L5 has no catalog glass within the site’s spectral-proxy tolerance: the nearest, HOYA BACD2, differs by Δnd = +0.001365 and Δνd = −0.72. Its dispersion is estimated from the printed index and Abbe number. That estimate reproduces, within 0.0001, the g-line index of 1.61910 that Nikon’s TC-E3ED patent (US 6,563,644 B2, Table 1, surface 28) prints for the same glass. The production glass remains unidentified.
 [P1, Table 1][P1]
 
 There are no authored `nC`, `nF`, `ng` or `dPgF` values. Any catalog dispersion curve selected from a class-compatible

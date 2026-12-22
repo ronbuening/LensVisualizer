@@ -8,10 +8,10 @@ import {
   doLayoutForRuntimeLens as doLayout,
   fopenAtZoomClamped as fopenAtZoom,
 } from "../../../../src/optics/state/runtimeAdapters.js";
-import { entrancePupilAtState } from "../../../../src/optics/state/fieldAdapters.js";
+import { conjugateKForRuntimeLens, entrancePupilAtState } from "../../../../src/optics/state/fieldAdapters.js";
 import { createCoordinateTransforms } from "../../../../src/optics/diagram/coordinateTransforms.js";
 import { raySampleCountForDensity } from "../../../../src/optics/trace/raySampling.js";
-import { catalogLensData } from "../../optics/testLensFixtures.js";
+import { buildRecedingPupilFocusLens, catalogLensData } from "../../optics/testLensFixtures.js";
 import type { RuntimeLens } from "../../../../src/types/optics.js";
 import SonnarRaw from "../../../../src/lens-data/carl-zeiss-jena/ZeissSonnar50f15.data.js";
 
@@ -166,6 +166,48 @@ describe("useOnAxisRays", () => {
     );
     expect(result.current.error).toBeNull();
     expect(result.current.segments.length).toBe(L.rayFractions.length);
+  });
+
+  /* Guards the Tracks Focus launch where the paraxial entrance pupil recedes to infinity, as on macro lenses near 1:1:
+   * a fan scaled by that pupil starts every ray outside the front rim, and its conjugate reference ray misses the lens. */
+  it("launches a Tracks Focus fan from the object point to the stop when the entrance pupil is at infinity", () => {
+    const L = buildRecedingPupilFocusLens();
+    const focusT = 1;
+    const IMG_MM = doLayout(0, 0, L).imgZ;
+    const cur = doLayout(focusT, 0, L);
+    const zPos = cur.z.map((z) => z + IMG_MM - cur.imgZ);
+    const currentPhysStopSD = L.stopPhysSD;
+    const currentEPSD = entrancePupilAtState(currentPhysStopSD, focusT, 0, L).epSD;
+    const focusK = conjugateKForRuntimeLens(focusT, 0, L);
+    expect(currentEPSD).toBeGreaterThan(1000 * L.S[0].sd);
+    expect(focusK).toBeGreaterThan(0);
+
+    const { result } = renderHook(() =>
+      useOnAxisRays({
+        L,
+        zPos,
+        IMG_MM,
+        focusT,
+        zoomT: 0,
+        sx: (z) => z,
+        sy: (y) => y,
+        clampedRayEnd: (z, y) => [z, y],
+        currentPhysStopSD,
+        currentEPSD,
+        rayDensity: "normal",
+        rayTracksF: true,
+        focusK,
+        lensKey: "test-receding-pupil-focus",
+      }),
+    );
+    expect(result.current.segments).toHaveLength(L.rayFractions.length);
+    result.current.segments.forEach((segment, index) => {
+      expect(segment.gp).toEqual([]);
+      /* sp[0] is the launch, so the stop is sp[stopIdx + 1]. The aim is paraxial and the trace exact, so each ray
+       * crosses the stop near, not at, its fraction of the stop radius. */
+      const stopHeight = segment.sp[L.stopIdx + 1][1];
+      expect(Math.abs(stopHeight / (L.rayFractions[index] * currentPhysStopSD) - 1)).toBeLessThan(0.15);
+    });
   });
 
   it("catches errors and returns them", () => {

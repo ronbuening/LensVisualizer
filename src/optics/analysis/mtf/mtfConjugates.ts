@@ -5,6 +5,11 @@ import type { FiniteConjugate } from "../../../types/optics.js";
 import type { PreparedGeometry, Vec3 } from "../../types.js";
 import { projectionLaunchSlopeForField } from "../../field/projection.js";
 
+/**
+ * Read the source's certified object at the exact authored station, including keyframe 0 on finite-only lenses.
+ * @param state - prepared optical state
+ * @returns source conjugate if both controls match and the aberration control is at its reference
+ */
 export function mtfFiniteConjugate(state: PreparedGeometry): FiniteConjugate | undefined {
   if (state.aberrationT !== 0) return undefined;
   const source = state.lens.source;

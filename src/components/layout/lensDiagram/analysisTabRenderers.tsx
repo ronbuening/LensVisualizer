@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
+import type { AnalysisControls } from "../../hooks/analysisWorkerClient.js";
 import MtfTab from "../../display/analysis/MtfTab.js";
 import AberrationsPanel from "../../display/analysis/AberrationsPanel.js";
 import BokehTab from "../../display/analysis/BokehTab.js";
 import ChromaticTab from "../../display/analysis/ChromaticTab.js";
 import ComaTab from "../../display/analysis/ComaTab.js";
 import DistortionTab from "../../display/analysis/DistortionTab.js";
+import FieldMapTab from "../../display/analysis/fieldMap/FieldMapTab.js";
 import FocusBreathingTab from "../../display/analysis/FocusBreathingTab.js";
 import OpticalSummaryTab from "../../display/analysis/OpticalSummaryTab.js";
 import PupilAberrationTab from "../../display/analysis/PupilAberrationTab.js";
@@ -16,15 +18,7 @@ import type { RuntimeLens } from "../../../types/optics.js";
 import type { AnalysisTabId } from "../../../types/state.js";
 import type { Theme } from "../../../types/theme.js";
 
-export interface AnalysisDrawerInputs {
-  focusT: number;
-  zoomT: number;
-  aberrationT: number;
-  currentEPSD: number;
-  currentPhysStopSD: number;
-  dynamicEFL: number;
-  /** Marked f-number of the aperture control, when the host knows it. */
-  fNumber?: number;
+export interface AnalysisDrawerInputs extends AnalysisControls {
   fieldGeometry?: FieldGeometryState | null;
 }
 
@@ -181,5 +175,8 @@ export const ANALYSIS_TAB_RENDERERS: Record<AnalysisTabId, AnalysisTabRenderer> 
       preparedState={preparedState}
       analysisContext={analysisContext}
     />
+  ),
+  fieldMap: ({ L, t, preparedState, analysisContext, inputs }) => (
+    <FieldMapTab L={L} t={t} preparedState={preparedState} analysisContext={analysisContext} inputs={inputs} />
   ),
 };

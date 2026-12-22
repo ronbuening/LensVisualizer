@@ -172,6 +172,9 @@ const LENS_DATA = {
 
   aperture: { nominalFNumber: 11, fStops: [11], maxFNumber: 11 },
 
+  // US 3,507,556 Fig. 3 plots astigmatism and distortion to a 1.23° half-field.
+  projection: { kind: "rectilinear", fullFieldDeg: 2.46, maxTraceFieldDeg: 1.23 },
+
   opticalPath: {
     surfaceOrder: ["STO", "OBS", "1", "2", "M1F", "M1R", "M1F", "M2F", "M2R", "M2F", "L2F", "L2R", "L3F", "L3R"],
     imagePlane: { z: 263.8236, label: "IMG" },

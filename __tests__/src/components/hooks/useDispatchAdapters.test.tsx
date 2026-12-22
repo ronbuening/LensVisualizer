@@ -13,6 +13,7 @@ import {
   SET_RAY_TOGGLE,
   SET_PANEL_EXPANDED,
   SET_ANALYSIS_TAB,
+  SET_ANALYSIS_PRESENTATION,
   SET_GROUP_MOVEMENT,
 } from "../../../../src/utils/state/lensReducer.js";
 import { renderWithLensContext } from "../../../testUtils.js";
@@ -147,6 +148,11 @@ const DISPATCH_CASES: Array<{ adapter: AdapterName; args: unknown[]; expected: R
   },
   /* ── Analysis tab ── */
   { adapter: "onAnalysisTabChange", args: ["distortion"], expected: { type: SET_ANALYSIS_TAB, tab: "distortion" } },
+  {
+    adapter: "onAnalysisPresentationChange",
+    args: ["overlay"],
+    expected: { type: SET_ANALYSIS_PRESENTATION, presentation: "overlay" },
+  },
   /* ── Patent-positions mode ── */
   { adapter: "onPatentPositionsChange", args: [true], expected: { type: SET_PATENT_POSITIONS, enabled: true } },
   {
@@ -189,6 +195,7 @@ describe("useDispatchAdapters", () => {
       "onAberrationsExpandedChange",
       "onAnalysisDrawerToggle",
       "onAnalysisTabChange",
+      "onAnalysisPresentationChange",
       "onGroupMovementOpen",
       "onGroupMovementClose",
       "onGroupMovementModeChange",

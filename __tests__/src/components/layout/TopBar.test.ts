@@ -59,6 +59,20 @@ describe("TopBar", () => {
     cleanup();
   });
 
+  it("shares catalog options across comparison panes and rebuilds them when the catalog changes", () => {
+    const catalogKeys = [...baseProps.catalogKeys];
+    const map = vi.spyOn(catalogKeys, "map");
+    const props = { ...baseProps, catalogKeys };
+    const { rerender } = render(createElement(TopBar, props));
+    rerender(createElement(TopBar, { ...props, showCompareBtn: false }));
+    expect(map).toHaveBeenCalledTimes(1);
+
+    const catalogNames = { ...props.catalogNames, "lens-b": "Renamed Lens" };
+    rerender(createElement(TopBar, { ...props, catalogNames }));
+    expect(map).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole("button", { name: "Renamed Lens" })).toBeTruthy();
+  });
+
   it("wires selector, swap, compare, and about callbacks in compare mode", () => {
     render(createElement(TopBar, baseProps));
 

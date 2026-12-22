@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi, beforeEach } from "vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { flushSync } from "react-dom";
 import AnalysisDrawerContent from "../../../../../src/components/layout/lensDiagram/AnalysisDrawerContent.js";
 import { ANALYSIS_TAB_RENDERERS } from "../../../../../src/components/layout/lensDiagram/analysisTabRenderers.js";
 import { ANALYSIS_TABS } from "../../../../../src/components/layout/lensDiagram/analysisTabs.js";
@@ -11,13 +12,25 @@ import type { Theme } from "../../../../../src/types/theme.js";
 import type { PerspectiveTraceContext } from "../../../../../src/optics/perspective/trace.js";
 import type { AnalysisComputationContext } from "../../../../../src/optics/analysis/analysisContext.js";
 
+import {
+  AnalysisWorkerClient,
+  type AnalysisComputeMessage,
+  type AnalysisWorkerRequest,
+  type AnalysisWorkerReply,
+} from "../../../../../src/components/hooks/analysisWorkerClient.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../../../../src/components/hooks/useAnalysisJob.js";
+import { buildSimplePositiveElementLens } from "../../../optics/testLensFixtures.js";
+import { analysisJobs, analysisSectionAvailability } from "../../../../../src/optics/analysis.js";
+
 const {
   mockAberrationsPanel,
+  mockAnalysisFieldGeometry,
   mockBokehTab,
   mockChromaticTab,
   mockComaTab,
   mockMtfTab,
   mockDistortionTab,
+  mockFieldMapTab,
   mockFocusBreathingTab,
   mockPupilAberrationTab,
   mockPrepareRuntimeState,
@@ -26,23 +39,30 @@ const {
   mockVignettingTab,
 } = vi.hoisted(() => ({
   mockAberrationsPanel: vi.fn(),
+  mockAnalysisFieldGeometry: vi.fn(),
   mockBokehTab: vi.fn(),
   mockChromaticTab: vi.fn(),
   mockComaTab: vi.fn(),
   mockMtfTab: vi.fn(),
   mockDistortionTab: vi.fn(),
+  mockFieldMapTab: vi.fn(),
   mockFocusBreathingTab: vi.fn(),
   mockPupilAberrationTab: vi.fn(),
   mockOpticalSummaryTab: vi.fn(),
   mockPreparedState: {
     cacheKey: "test:0:0:0",
     lens: { key: "test-lens" },
+    traceGeometry: { traversal: { kind: "sequential" } },
     focusT: 0,
     zoomT: 0,
     aberrationT: 0,
   },
   mockPrepareRuntimeState: vi.fn(),
   mockVignettingTab: vi.fn(),
+}));
+
+vi.mock("../../../../../src/optics/fieldGeometry.js", () => ({
+  computeAnalysisFieldGeometryAtState: mockAnalysisFieldGeometry,
 }));
 
 vi.mock("../../../../../src/optics/optics.js", async () => {
@@ -109,6 +129,13 @@ vi.mock("../../../../../src/components/display/analysis/OpticalSummaryTab.js", (
   },
 }));
 
+vi.mock("../../../../../src/components/display/analysis/fieldMap/FieldMapTab.js", () => ({
+  default: (props: Record<string, unknown>) => {
+    mockFieldMapTab(props);
+    return <div>Field map</div>;
+  },
+}));
+
 vi.mock("../../../../../src/components/display/analysis/PupilAberrationTab.js", () => ({
   default: (props: Record<string, unknown>) => {
     mockPupilAberrationTab(props);
@@ -123,9 +150,12 @@ vi.mock("../../../../../src/components/display/analysis/VignettingTab.js", () =>
   },
 }));
 
+const foldedPathNotice =
+  "Folded mirror optical path. Analyses count only rays on the design path; stray light, baffles and mirror reflectance are not modelled.";
+
 const baseProps = {
   activeTab: "aberrations",
-  L: { N: 2, isFoldedOptics: false } as RuntimeLens,
+  L: { N: 2, isFoldedOptics: false, S: [], stopIdx: 0 } as unknown as RuntimeLens,
   t: { value: "#0f0", panelDivider: "#333", panelBg: "#111", desc: "#aaa" } as Theme,
   zPos: [0, 5],
   focusT: 0,
@@ -166,11 +196,18 @@ describe("AnalysisDrawerContent", () => {
 
   beforeEach(() => {
     mockAberrationsPanel.mockReset();
+    mockAnalysisFieldGeometry.mockReset().mockImplementation((focusT: number) => ({
+      halfFieldDeg: 10 + focusT,
+      yRatio: 1,
+      b: 2,
+      epRatio: 3,
+    }));
     mockBokehTab.mockReset();
     mockChromaticTab.mockReset();
     mockComaTab.mockReset();
     mockMtfTab.mockReset();
     mockDistortionTab.mockReset();
+    mockFieldMapTab.mockReset();
     mockFocusBreathingTab.mockReset();
     mockPupilAberrationTab.mockReset();
     mockOpticalSummaryTab.mockReset();
@@ -179,22 +216,78 @@ describe("AnalysisDrawerContent", () => {
     mockVignettingTab.mockReset();
   });
 
-  it("shows a folded-optics guard instead of invoking sequential analysis tabs", () => {
+  it("opens Field Map on an axial folded path", () => {
+    render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="fieldMap" />);
+
+    expect(screen.getByText(foldedPathNotice)).toBeTruthy();
+    expect(screen.getByText("Field map")).toBeTruthy();
+    expect(mockFieldMapTab).toHaveBeenCalled();
+  });
+
+  it("opens Chromatic on an axial folded path", () => {
+    render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="chromatic" />);
+
+    expect(screen.getByText("Chromatic")).toBeTruthy();
+    expect(mockChromaticTab).toHaveBeenCalled();
+  });
+
+  it("opens Coma on folded optics", () => {
+    render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="coma" />);
+
+    expect(screen.getByText("Coma")).toBeTruthy();
+    expect(mockComaTab).toHaveBeenCalled();
+  });
+
+  it("opens Vignetting in the folded drawer", () => {
     render(
       <AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="vignetting" />,
     );
-
-    expect(screen.getByText(/Folded mirror optical path detected/)).toBeTruthy();
-    expect(screen.getByText(/not available for folded mirror systems yet/)).toBeTruthy();
-    expect(mockVignettingTab).not.toHaveBeenCalled();
+    expect(screen.getByText("Vignetting")).toBeTruthy();
+    expect(mockVignettingTab).toHaveBeenCalled();
   });
 
-  it("guards the chromatic tab for folded optics until mirror validation is added", () => {
-    render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="chromatic" />);
+  it.each([
+    ["aberrations", mockAberrationsPanel],
+    ["chromatic", mockChromaticTab],
+    ["coma", mockComaTab],
+    ["distortion", mockDistortionTab],
+    ["vignetting", mockVignettingTab],
+    ["bokeh", mockBokehTab],
+  ] as const)("guards the %s tab for finite-only focus", (activeTab, tab) => {
+    render(
+      <AnalysisDrawerContent
+        {...baseProps}
+        L={{ ...baseProps.L, focusRange: { kind: "fixed" } }}
+        activeTab={activeTab}
+      />,
+    );
+    expect(
+      screen.getByText("Not available for finite-focus lenses yet: this analysis traces an object at infinity."),
+    ).toBeTruthy();
+    expect(tab).not.toHaveBeenCalled();
+  });
 
-    expect(screen.getByText(/Folded mirror optical path detected/)).toBeTruthy();
-    expect(screen.getByText(/not available for folded mirror systems yet/)).toBeTruthy();
-    expect(mockChromaticTab).not.toHaveBeenCalled();
+  it("opens distortion on both coaxial folded path classes and refuses a side sensor", () => {
+    const clear = { ...baseProps.L, isFoldedOptics: true };
+    const annular = { ...clear, S: [{ innerSd: 2 }] } as unknown as RuntimeLens;
+    const side = { ...clear, imagePlane: { z: 0, y: 20, normal: { z: 0, y: 1 }, label: "IMG" } };
+    expect(analysisSectionAvailability("distortion", null, clear).available).toBe(true);
+    const { rerender } = render(<AnalysisDrawerContent {...baseProps} L={clear} activeTab="distortion" />);
+    expect(screen.getByText("Distortion")).toBeTruthy();
+
+    rerender(<AnalysisDrawerContent {...baseProps} L={annular} activeTab="distortion" />);
+    expect(screen.getByText("Distortion")).toBeTruthy();
+
+    rerender(<AnalysisDrawerContent {...baseProps} L={side} activeTab="distortion" />);
+    expect(screen.getByText(/axial image plane/)).toBeTruthy();
+    expect(screen.queryByText("Distortion")).toBeNull();
+
+    rerender(<AnalysisDrawerContent {...baseProps} L={side} activeTab="fieldMap" />);
+    expect(screen.getByText(/axial image plane/)).toBeTruthy();
+    expect(mockFieldMapTab).not.toHaveBeenCalled();
+
+    rerender(<AnalysisDrawerContent {...baseProps} L={clear} activeTab="mtf" />);
+    expect(screen.getByText("MTF")).toBeTruthy();
   });
 
   it("allows folded optics to use the mirror-safe aberrations tab", () => {
@@ -202,7 +295,7 @@ describe("AnalysisDrawerContent", () => {
       <AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="aberrations" />,
     );
 
-    expect(screen.getByText(/Folded mirror optical path detected/)).toBeTruthy();
+    expect(screen.getByText(foldedPathNotice)).toBeTruthy();
     expect(screen.getByText("Aberrations:true")).toBeTruthy();
     expect(mockAberrationsPanel).toHaveBeenCalledTimes(1);
   });
@@ -210,7 +303,7 @@ describe("AnalysisDrawerContent", () => {
   it("allows folded optics to use the metadata-only focus breathing tab", () => {
     render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="breathing" />);
 
-    expect(screen.getByText(/Folded mirror optical path detected/)).toBeTruthy();
+    expect(screen.getByText(foldedPathNotice)).toBeTruthy();
     expect(screen.getByText("Breathing")).toBeTruthy();
     expect(mockFocusBreathingTab).toHaveBeenCalledTimes(1);
   });
@@ -218,7 +311,7 @@ describe("AnalysisDrawerContent", () => {
   it("allows folded optics to use the mirror-safe pupils tab", () => {
     render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="pupils" />);
 
-    expect(screen.getByText(/Folded mirror optical path detected/)).toBeTruthy();
+    expect(screen.getByText(foldedPathNotice)).toBeTruthy();
     expect(screen.getByText("Pupils")).toBeTruthy();
     expect(mockPupilAberrationTab).toHaveBeenCalledTimes(1);
   });
@@ -234,29 +327,60 @@ describe("AnalysisDrawerContent", () => {
     expect(context.sectionAvailability("distortion")).toMatchObject({ available: true, mode: "perspective" });
   });
 
-  it("uses interactive perspective quality only while a slider is moving", () => {
-    const moved = perspectiveContext("perspective:shift=3:tilt=2", true);
-    const { rerender } = render(
-      <AnalysisDrawerContent {...baseProps} activeTab="distortion" perspectiveTraceContext={moved} sliderInteracting />,
-    );
+  it("holds the settled analysis during a drag and releases the final inputs once", () => {
+    const props = {
+      ...baseProps,
+      activeTab: "distortion" as const,
+      perspectiveTraceContext: perspectiveContextAt("pose:0", 0),
+    };
+    const { rerender } = render(<AnalysisDrawerContent {...props} />);
+    const initial = mockDistortionTab.mock.calls[0][0].analysisContext as AnalysisComputationContext;
+    expect(initial.analysisQuality).toBe("settled");
+    expect(initial.sampling).toEqual({});
+    mockPrepareRuntimeState.mockImplementation((_lens, focusT: number) => preparedStateAt(focusT));
 
-    const interactiveContext = mockDistortionTab.mock.calls.at(-1)?.[0].analysisContext as AnalysisComputationContext;
-    expect(interactiveContext.analysisQuality).toBe("interactive");
-    expect(interactiveContext.sampling).toMatchObject({ distortionCurveSampleCount: 9 });
-
+    rerender(<AnalysisDrawerContent {...props} sliderInteracting />);
     rerender(
       <AnalysisDrawerContent
-        {...baseProps}
-        activeTab="distortion"
-        perspectiveTraceContext={moved}
-        sliderInteracting={false}
+        {...props}
+        focusT={0.25}
+        perspectiveTraceContext={perspectiveContextAt("pose:0.25", 0.25)}
+        sliderInteracting
       />,
     );
+    const finalProps = { ...props, focusT: 0.75, perspectiveTraceContext: perspectiveContextAt("pose:0.75", 0.75) };
+    rerender(<AnalysisDrawerContent {...finalProps} sliderInteracting />);
 
-    const settledContext = mockDistortionTab.mock.calls.at(-1)?.[0].analysisContext as AnalysisComputationContext;
-    expect(settledContext.analysisQuality).toBe("settled");
-    expect(settledContext.sampling).toEqual({});
-    expect(settledContext.cacheKey).not.toBe(interactiveContext.cacheKey);
+    for (const [tab] of mockDistortionTab.mock.calls) {
+      expect(tab.focusT).toBe(0);
+      expect(tab.analysisContext).toBe(initial);
+    }
+    expect(screen.getByText("Updates when the slider stops.")).toBeTruthy();
+    expect(screen.getByText("Distortion").closest('[aria-busy="true"]')).toBeTruthy();
+    expect(mockPrepareRuntimeState).toHaveBeenCalledTimes(1);
+    expect(mockAnalysisFieldGeometry).toHaveBeenCalledExactlyOnceWith(0, 0, baseProps.L, 0);
+
+    act(() => {
+      // Inspect the release before React flushes the deferred analysis.
+      flushSync(() => rerender(<AnalysisDrawerContent {...finalProps} sliderInteracting={false} />));
+      expect(screen.getByText("Updates when the slider stops.")).toBeTruthy();
+      expect(screen.getByText("Distortion").closest('[aria-busy="true"]')).toBeTruthy();
+    });
+
+    const updatedTabs = mockDistortionTab.mock.calls.filter(([tab]) => tab.analysisContext !== initial);
+    expect(updatedTabs).toHaveLength(1);
+    expect(updatedTabs[0][0].focusT).toBe(finalProps.focusT);
+    const updated = updatedTabs[0][0].analysisContext as AnalysisComputationContext;
+    expect(updated.analysisQuality).toBe("settled");
+    expect(updated.perspectiveTraceContext).toBe(finalProps.perspectiveTraceContext);
+    expect(mockPrepareRuntimeState).toHaveBeenCalledTimes(2);
+    expect(mockAnalysisFieldGeometry).toHaveBeenCalledTimes(2);
+    expect(mockAnalysisFieldGeometry).toHaveBeenLastCalledWith(finalProps.focusT, 0, baseProps.L, 0);
+    const releasedField = mockAnalysisFieldGeometry.mock.results[1].value;
+    expect(updatedTabs[0][0].fieldGeometry).toBe(releasedField);
+    expect(updated.request.fieldGeometry).toEqual(releasedField);
+    expect(screen.queryByText("Updates when the slider stops.")).toBeNull();
+    expect(screen.getByText("Distortion").closest('[aria-busy="false"]')).toBeTruthy();
   });
 
   it("retains the analysis context cache across unrelated rerenders", () => {
@@ -279,22 +403,19 @@ describe("AnalysisDrawerContent", () => {
     expect(second).toBe(first);
   });
 
-  it("retains request identity when equal optical inputs arrive in new render objects", async () => {
-    const fieldGeometry = { halfFieldDeg: 10, yRatio: 1, b: 2, epRatio: 3 };
-    const { rerender } = render(
-      <AnalysisDrawerContent {...baseProps} activeTab="summary" fieldGeometry={fieldGeometry} />,
-    );
+  it("reuses the analysis field across layout and aperture changes", () => {
+    const props = { ...baseProps, activeTab: "summary" as const, zoomT: 0.5, aberrationT: 0.3 };
+    const { rerender } = render(<AnalysisDrawerContent {...props} />);
     const first = mockOpticalSummaryTab.mock.calls.at(-1)?.[0].analysisContext as AnalysisComputationContext;
-    const nextField = { ...fieldGeometry };
-    rerender(
-      <AnalysisDrawerContent {...baseProps} activeTab="summary" fieldGeometry={nextField} zPos={[...baseProps.zPos]} />,
-    );
-    await waitFor(() => {
-      expect(mockOpticalSummaryTab.mock.calls.at(-1)?.[0].fieldGeometry).toBe(nextField);
-    });
+    rerender(<AnalysisDrawerContent {...props} zPos={[...baseProps.zPos]} />);
     const repeated = mockOpticalSummaryTab.mock.calls.at(-1)?.[0].analysisContext as AnalysisComputationContext;
     expect(repeated.request).toBe(first.request);
     expect(repeated).toBe(first);
+    rerender(<AnalysisDrawerContent {...props} currentPhysStopSD={3} currentEPSD={6} />);
+    expect(mockAnalysisFieldGeometry).toHaveBeenCalledExactlyOnceWith(0, props.zoomT, props.L, props.aberrationT);
+    const tab = mockOpticalSummaryTab.mock.calls.at(-1)?.[0];
+    expect(tab.fieldGeometry).toBe(mockAnalysisFieldGeometry.mock.results[0].value);
+    expect(tab.analysisContext.request.fieldGeometry).toEqual(tab.fieldGeometry);
   });
 
   it("keeps intrinsic summary available and invalidates its context on shift/tilt-only changes", async () => {
@@ -362,42 +483,53 @@ describe("AnalysisDrawerContent", () => {
     });
   });
 
-  it("defers a lens replaced in place together with its perspective context", async () => {
-    // A converter or optical-configuration switch swaps L without remounting the drawer. Pairing the new lens
-    // with the previous lens's deferred perspective context throws in createAnalysisComputationContext.
+  it("immediately adopts each replacement lens with its own sliders and perspective context during a drag", () => {
     const lensA = baseProps.L;
     const lensB = { ...baseProps.L } as RuntimeLens;
-    const stateFor = (lens: RuntimeLens) => {
+    const stateFor = (lens: RuntimeLens, focusT: number) => {
       const key = lens === lensB ? "lens-b" : "lens-a";
-      return { ...mockPreparedState, cacheKey: `${key}:0:0:0`, lens: { key } };
+      return { ...mockPreparedState, focusT, cacheKey: `${key}:${focusT}:0:0`, lens: { key } };
     };
-    const contextFor = (lens: RuntimeLens) =>
-      ({ cacheKey: "centered", pose: { active: false }, state: stateFor(lens) }) as unknown as PerspectiveTraceContext;
-    mockPrepareRuntimeState.mockImplementation((lens: RuntimeLens) => stateFor(lens));
-    const { rerender } = render(
-      <AnalysisDrawerContent
-        {...baseProps}
-        activeTab="summary"
-        L={lensA}
-        perspectiveTraceContext={contextFor(lensA)}
-      />,
-    );
+    const drawer = (L: RuntimeLens, focusT: number) => {
+      const perspectiveTraceContext = {
+        cacheKey: "centered",
+        pose: { active: false },
+        state: stateFor(L, focusT),
+      } as unknown as PerspectiveTraceContext;
+      return (
+        <AnalysisDrawerContent
+          {...baseProps}
+          activeTab="summary"
+          L={L}
+          focusT={focusT}
+          perspectiveTraceContext={perspectiveTraceContext}
+          sliderInteracting
+        />
+      );
+    };
+    mockPrepareRuntimeState.mockImplementation(stateFor);
+    const { rerender } = render(drawer(lensA, 0));
 
-    rerender(
-      <AnalysisDrawerContent
-        {...baseProps}
-        activeTab="summary"
-        L={lensB}
-        perspectiveTraceContext={contextFor(lensB)}
-      />,
-    );
-
-    await waitFor(() => expect(mockOpticalSummaryTab.mock.calls.at(-1)?.[0].L).toBe(lensB));
-    for (const [props] of mockOpticalSummaryTab.mock.calls) {
-      const context = props.analysisContext as AnalysisComputationContext;
-      expect(context.perspectiveTraceContext?.state.lens.key).toBe(context.preparedState.lens.key);
-      expect(context.preparedState.lens.key).toBe(props.L === lensB ? "lens-b" : "lens-a");
-    }
+    act(() => {
+      // Both switches can commit before the deferred value catches up to the first.
+      for (const [lens, focusT] of [
+        [lensB, 0.5],
+        [lensA, 0.75],
+      ] as const) {
+        mockOpticalSummaryTab.mockClear();
+        flushSync(() => rerender(drawer(lens, focusT)));
+        expect(mockOpticalSummaryTab).toHaveBeenCalled();
+        for (const [tab] of mockOpticalSummaryTab.mock.calls) {
+          expect(tab.L).toBe(lens);
+          expect(tab.focusT).toBe(focusT);
+          const context = tab.analysisContext as AnalysisComputationContext;
+          expect(context.preparedState).toEqual(stateFor(lens, focusT));
+          expect(context.perspectiveTraceContext?.state).toEqual(context.preparedState);
+        }
+      }
+    });
+    rerender(drawer(lensA, 1));
+    expect(mockOpticalSummaryTab.mock.calls.at(-1)?.[0].focusT).toBe(0.75);
   });
 
   it("has exactly one renderer for every registered analysis tab and maps each tab to its component", () => {
@@ -427,6 +559,7 @@ describe("AnalysisDrawerContent", () => {
         text: "Pupils",
         props: { aberrationT: 0.37, preparedState: mockPreparedState },
       },
+      fieldMap: { mock: mockFieldMapTab, text: "Field map", props: { preparedState: mockPreparedState } },
     };
     const registeredTabIds = ANALYSIS_TABS.map((tab) => tab.id).sort();
     expect(Object.keys(ANALYSIS_TAB_RENDERERS).sort()).toEqual(registeredTabIds);
@@ -446,5 +579,136 @@ describe("AnalysisDrawerContent", () => {
       cleanup();
       Object.values(expectations).forEach((expectation) => expectation.mock.mockClear());
     }
+  });
+});
+
+function BestFocusReadout({ context }: { context?: AnalysisComputationContext }) {
+  const request = useTabAnalysisRequest(context);
+  const { data, pending } = useAnalysisJob("computeBestFocusZ", request);
+  return <output data-pending={pending}>{data ?? "First result pending"}</output>;
+}
+
+function workerPort() {
+  const port = {
+    postMessage: vi.fn<(message: AnalysisWorkerRequest) => void>(),
+    terminate: vi.fn(),
+    onmessage: (_event: MessageEvent<AnalysisWorkerReply>) => {},
+  };
+  const jobs = () =>
+    port.postMessage.mock.calls.map(([message]) => message).filter((message) => message.type === "compute");
+  const reply = ({ id, method }: AnalysisComputeMessage, value: number | Error) => {
+    const data: AnalysisWorkerReply =
+      value instanceof Error
+        ? { type: "error", id, method, name: value.name, message: value.message }
+        : { type: "result", id, method, data: value };
+    act(() => port.onmessage(new MessageEvent("message", { data })));
+  };
+  return { port, jobs, reply };
+}
+
+describe("live analysis drawer", () => {
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it("advances through completed states during a drag and clears the readout on a lens switch", () => {
+    const { port, jobs, reply } = workerPort();
+    const createWorker = vi.fn(() => port as unknown as Worker);
+    const lens = buildSimplePositiveElementLens();
+    const client = new AnalysisWorkerClient(lens, createWorker);
+    const submit = vi.spyOn(client, "compute");
+    const fallback = vi.spyOn(analysisJobs, "computeBestFocusZ");
+    mockAnalysisFieldGeometry.mockClear();
+    vi.spyOn(ANALYSIS_TAB_RENDERERS, "summary").mockImplementation(({ analysisContext }) => (
+      <BestFocusReadout context={analysisContext} />
+    ));
+    mockPrepareRuntimeState.mockReturnValue(mockPreparedState);
+    const props = { ...baseProps, L: lens, activeTab: "summary" as const, workerClient: client };
+    expect(createWorker).not.toHaveBeenCalled();
+    const { rerender, unmount } = render(<AnalysisDrawerContent {...props} />);
+    expect(screen.getByText("First result pending").closest('[aria-busy="true"]')).toBeTruthy();
+    rerender(<AnalysisDrawerContent {...props} focusT={0.25} sliderInteracting />);
+    rerender(<AnalysisDrawerContent {...props} focusT={0.75} sliderInteracting />);
+    const [first, older, latest] = jobs();
+    expect(jobs().map((job) => job.state.focusT)).toEqual([0, 0.25, 0.75]);
+    expect(new Set(submit.mock.calls.map(([, , receive]) => receive)).size).toBe(1);
+    expect(port.postMessage.mock.calls.filter(([message]) => message.type === "init")).toHaveLength(1);
+    reply(first, 10);
+    expect(screen.getByText("10").dataset.pending).toBe("true");
+    reply(older, 20);
+    expect(screen.getByText("20").dataset.pending).toBe("true");
+    expect(screen.getByText("20").closest('[aria-busy="true"]')).toBeTruthy();
+    expect(screen.queryByText("Updates when the slider stops.")).toBeNull();
+    reply(latest, 30);
+    expect(screen.getByText("30").dataset.pending).toBe("false");
+    expect(screen.getByText("30").closest('[aria-busy="false"]')).toBeTruthy();
+
+    rerender(<AnalysisDrawerContent {...props} focusT={1} sliderInteracting />);
+    expect(screen.getByText("30").dataset.pending).toBe("true");
+    const outstanding = jobs().at(-1)!;
+    const nextLens = buildSimplePositiveElementLens("next-analysis-lens");
+    const next = workerPort();
+    const nextProps = {
+      ...props,
+      L: nextLens,
+      workerClient: new AnalysisWorkerClient(nextLens, () => next.port as unknown as Worker),
+    };
+    rerender(<AnalysisDrawerContent {...nextProps} sliderInteracting />);
+    expect(port.postMessage).toHaveBeenLastCalledWith({
+      type: "cancel",
+      id: outstanding.id,
+      method: outstanding.method,
+    });
+    reply(outstanding, 40);
+    expect(screen.getByText("First result pending")).toBeTruthy();
+    expect(screen.queryByText("30")).toBeNull();
+    expect(mockAnalysisFieldGeometry).not.toHaveBeenCalled();
+    expect(fallback).not.toHaveBeenCalled();
+
+    rerender(<AnalysisDrawerContent {...nextProps} focusT={0.5} sliderInteracting />);
+    unmount();
+    const cancels = next.port.postMessage.mock.calls
+      .map(([message]) => message)
+      .filter((message) => message.type === "cancel");
+    expect(cancels).toEqual(next.jobs().map(({ id, method }) => ({ type: "cancel", id, method })));
+  });
+
+  it("throws only an error computed for the live key", () => {
+    const { port, jobs, reply } = workerPort();
+    const L = buildSimplePositiveElementLens();
+    const client = new AnalysisWorkerClient(L, () => port as unknown as Worker);
+    vi.spyOn(ANALYSIS_TAB_RENDERERS, "summary").mockImplementation(({ analysisContext }) => (
+      <BestFocusReadout context={analysisContext} />
+    ));
+    mockPrepareRuntimeState.mockReturnValue(mockPreparedState);
+    const props = { ...baseProps, L, activeTab: "summary" as const, workerClient: client };
+    const { rerender } = render(<AnalysisDrawerContent {...props} />);
+    reply(jobs()[0], 10);
+    rerender(<AnalysisDrawerContent {...props} focusT={0.25} sliderInteracting />);
+    rerender(<AnalysisDrawerContent {...props} focusT={0.5} sliderInteracting />);
+    const [, older, current] = jobs();
+    reply(older, new Error("superseded state"));
+    expect(screen.getByText("10").dataset.pending).toBe("true");
+    expect(() => reply(current, new Error("current state"))).toThrow("current state");
+  });
+
+  it("falls back to the held synchronous snapshot when the worker cannot start", () => {
+    const L = buildSimplePositiveElementLens();
+    const fallback = vi.spyOn(analysisJobs, "computeBestFocusZ").mockReturnValue(12);
+    const client = new AnalysisWorkerClient(L, () => {
+      throw new Error("Worker unavailable");
+    });
+    vi.spyOn(ANALYSIS_TAB_RENDERERS, "summary").mockImplementation(({ analysisContext }) => (
+      <BestFocusReadout context={analysisContext} />
+    ));
+    mockPrepareRuntimeState.mockReturnValue(mockPreparedState);
+    const props = { ...baseProps, L, activeTab: "summary" as const, workerClient: client };
+    const { rerender } = render(<AnalysisDrawerContent {...props} />);
+    expect(screen.getByText("12")).toBeTruthy();
+    rerender(<AnalysisDrawerContent {...props} focusT={0.5} sliderInteracting />);
+    expect(screen.getByText("Updates when the slider stops.")).toBeTruthy();
+    expect(fallback).toHaveBeenCalledTimes(1);
+    expect(client.getStatus()).toBe("unavailable");
   });
 });

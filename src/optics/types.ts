@@ -278,6 +278,8 @@ export interface AuthoredRayFans {
 export interface CompiledLensFlags {
   isZoom: boolean;
   isFoldedOptics: boolean;
+  hasAnnularSurface: boolean;
+  hasDiffractiveOrTiltedSurface: boolean;
   hasPerspectiveControl: boolean;
   hasAberrationControl: boolean;
 }
@@ -307,6 +309,9 @@ export type LensConstants = Omit<
   | "imageSurface"
   | "stopIdx"
   | "labelIdx"
+  | "focusRange"
+  | "farFocusM"
+  | "zoomFarFocusM"
 >;
 
 /** Shared compiled indices; material callbacks are resolved once per medium identity. */
@@ -348,6 +353,8 @@ export interface CompiledPrescription {
 export interface CompiledLens extends Omit<CompiledPrescription, "data"> {
   /** Canonical surface rows needed by the compatibility view; the remaining construction data is released. */
   constructionSurfaces: readonly SurfaceData[];
+  focusRange?: RuntimeLens["focusRange"];
+  zoomFarFocusM?: RuntimeLens["zoomFarFocusM"];
   imagePlane: Plane3;
   display: DisplaySpec;
   constants: LensConstants;

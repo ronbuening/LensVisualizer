@@ -3,6 +3,15 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import MtfChart from "../../../../../src/components/display/analysis/MtfChart.js";
+import { mtfChartDomain } from "../../../../../src/components/display/analysis/mtf/mtfChartSeries.js";
+import MtfComparisonChart from "../../../../../src/components/display/analysis/mtf/MtfComparisonChart.js";
+import MtfComparisonTable from "../../../../../src/components/display/analysis/mtf/MtfComparisonTable.js";
+import {
+  buildMtfOverlay,
+  mtfOverlayRows,
+  type MtfOverlayLens,
+} from "../../../../../src/components/display/analysis/mtf/mtfOverlay.js";
+import { syntheticMtfResult } from "./mtfFixtures.js";
 import type { MtfSweepSample, MtfResult } from "../../../../../src/types/mtf.js";
 import { mockTheme } from "../../../../testUtils.js";
 import type { RuntimeLens } from "../../../../../src/types/optics.js";
@@ -28,58 +37,7 @@ import {
   snapshotMtfChart,
 } from "../../../../../src/components/display/analysis/mtf/mtfDownload.js";
 
-function syntheticResult(): MtfResult {
-  return {
-    method: "diffraction",
-    spectrum: "reference",
-    support: {
-      available: true,
-      reason: null,
-      message: "",
-      referenceWavelengthNm: 550,
-      useResolvedReference: false,
-      spectralLines: [{ wavelengthNm: 550, weight: 1 }],
-      limitations: [],
-    },
-    frequenciesPerMm: [0, 10, 30, 50, 100],
-    fields: [0, 0.25, 0.5, 0.75, 1].map((fraction) => ({
-      fieldFraction: fraction,
-      targetImageHeightMm: 20 * fraction,
-      imageHeightMm: 20 * fraction,
-      fieldAngleDeg: 10 * fraction,
-      sagittal: [1, 0.9 - 0.2 * fraction, 0.7 - 0.2 * fraction, 0.5 - 0.2 * fraction, 0.1],
-      tangential: [1, 0.8 - 0.2 * fraction, 0.6 - 0.2 * fraction, 0.4 - 0.2 * fraction, 0.05],
-      status: "converged",
-      reason: null,
-      message: "",
-      notes: [],
-      pupilSampling: "stop",
-      gridSize: 32,
-      validRays: 100,
-      blockedRays: 0,
-      failedRays: 0,
-      unaimedRays: 0,
-      unresolvedInBeamRays: 0,
-      unknownFluxFraction: 0,
-      maxDelta: 0,
-      convergedThroughLpMm: 100,
-      diffractionLimit: { sagittal: [1, 0.95, 0.85, 0.75, 0.5], tangential: [1, 0.94, 0.84, 0.74, 0.49] },
-    })),
-    geometry: {
-      referenceHeightMm: 20,
-      modeledEdgeHeightMm: 20,
-      modeledEdgeAngleDeg: 10,
-      chiefEdgeHeightMm: 20,
-      chiefEdgeAngleDeg: 10,
-      basis: "format-corner",
-    },
-    focus: null,
-    axialVignetting: null,
-    conjugate: { kind: "infinity" },
-    workingFNumber: 5.7,
-    magnification: null,
-  };
-}
+const syntheticResult = syntheticMtfResult;
 
 function parseCsv(csv: string): string[][] {
   const rows: string[][] = [];
@@ -626,10 +584,14 @@ describe("MTF export builders", () => {
     expect(mtfCsv(result, [10], false, comparison, true, 8)).toBe(legacy);
     // A changed prefix leaves the established f/8 schema, values and column order intact.
     expect(mtfCsv(result, [10], false, comparison, true, 5.6)).toBe(legacy.replaceAll("f/8 ", "f/5.6 "));
-    for (const csv of [mtfViewCsv(options), mtfViewCsv({ ...options, view: "frequency" }), mtfAllSamplesCsv(options)]) {
+    for (const [csv, notes] of [
+      [mtfViewCsv(options), "notes"],
+      [mtfViewCsv({ ...options, view: "frequency" }), "field notes"],
+      [mtfAllSamplesCsv(options), "field notes"],
+    ]) {
       const [header, ...rows] = dataRows(csv);
       expect(header.some((column) => column.startsWith("f/5.6 "))).toBe(true);
-      expect(header.map((column) => column.toLowerCase())).toContain("f/5.6 notes");
+      expect(header.map((column) => column.toLowerCase())).toContain(`f/5.6 ${notes}`);
       expect(header.some((column) => column.startsWith("f/8 "))).toBe(false);
       expect(rows.length).toBeGreaterThan(0);
       expect(csv).toContain("# comparison: f/5.6; best-axial;");
@@ -685,11 +647,15 @@ describe("MTF export builders", () => {
     const comparison = syntheticResult();
     comparison.fields[0].message = text;
     const options = { result, comparison, context: contextFor(result), view: "field" as const, frequencies: [10] };
-    for (const csv of [mtfViewCsv(options), mtfViewCsv({ ...options, view: "frequency" }), mtfAllSamplesCsv(options)]) {
+    for (const [csv, notes] of [
+      [mtfViewCsv(options), "Notes"],
+      [mtfViewCsv({ ...options, view: "frequency" }), "Field notes"],
+      [mtfAllSamplesCsv(options), "Field notes"],
+    ]) {
       const [header, ...rows] = dataRows(csv);
       expect(rows.every((row) => row.length === header.length)).toBe(true);
-      expect(rows[0][header.indexOf("Notes")]).toBe(`'${text}`);
-      expect(rows[0][header.findIndex((name) => name.toLowerCase() === "f/8 notes")]).toBe(`'${text}`);
+      expect(rows[0][header.indexOf(notes)]).toBe(`'${text}`);
+      expect(rows[0][header.findIndex((name) => name.toLowerCase() === `f/8 ${notes.toLowerCase()}`)]).toBe(`'${text}`);
     }
   });
 
@@ -708,7 +674,7 @@ describe("MTF export builders", () => {
       const row = rows.find((row) => row[0] === "0" && row[1] === "10")!;
       expect(row[header.indexOf("Image height (mm)")]).toBe("-1.25");
       expect(row[header.indexOf("Sagittal")]).toBe("-0.2500");
-      expect(row[header.indexOf("Notes")]).toBe("'-1.25");
+      expect(row[header.indexOf("Field notes")]).toBe("'-1.25");
     }
   });
 
@@ -933,6 +899,27 @@ describe("MTF export builders", () => {
 });
 
 describe("MTF chart presentation", () => {
+  it("keeps the last plotted MTF sample separate from the complete-pair limit", () => {
+    const result = syntheticResult();
+    result.geometry = {
+      ...result.geometry!,
+      modeledEdgeHeightMm: 18,
+      modeledEdgeAngleDeg: 2.459,
+      chiefEdgeHeightMm: 18,
+      chiefEdgeAngleDeg: 2.459,
+      annularPlateScaleMm: 500,
+    };
+    result.fields = result.fields.map((field) =>
+      field.fieldFraction === 1
+        ? { ...field, fieldAngleDeg: null, imageHeightMm: null, status: "unavailable" }
+        : { ...field, fieldAngleDeg: 2.4 * field.fieldFraction },
+    );
+    render(<MtfChart result={result} view="field" frequencies={[10]} t={mockTheme} />);
+    expect(
+      screen.getByText("The last measured sample is at 1.80°. The complete annulus-pair limit is 2.459°."),
+    ).toBeTruthy();
+  });
+
   it("identifies frequency-view fields by distinct curve and legend marker shapes", () => {
     const result = syntheticResult();
     const props = { result, view: "frequency" as const, frequencies: [10] as const, t: mockTheme };
@@ -1538,4 +1525,228 @@ it("labels no-format fractions by each station's modeled field and shows the sel
   expect(screen.getByText(/10 lp\/mm · 50 % of each station's modeled field/)).toBeTruthy();
   fireEvent.keyDown(screen.getByRole("group", { name: /MTF chart values/ }), { key: "Home" });
   expect(container.querySelector('[aria-live="polite"]')!.textContent).toContain("(50 % · 10.000 mm)");
+});
+
+describe("MTF charts side by side", () => {
+  const crosshairX = () => screen.queryByTestId("mtf-crosshair")?.querySelector("line")?.getAttribute("x1") ?? null;
+
+  it("draws on a shared axis wider than the lens's own range", () => {
+    render(
+      <MtfChart
+        result={syntheticResult()}
+        view="field"
+        frequencies={[10, 30]}
+        t={mockTheme}
+        domain={{ min: 0, max: 40 }}
+      />,
+    );
+    const chart = screen.getByRole("group", { name: /MTF chart values/ });
+    fireEvent.keyDown(chart, { key: "Home" });
+    fireEvent.keyDown(chart, { key: "ArrowRight" });
+    // 5 mm of a 40 mm axis; the lens's own 20 mm axis puts it at 117.5.
+    expect(crosshairX()).toBe("78.75");
+    expect(mtfChartDomain(syntheticResult(), "field")).toEqual({ min: 0, max: 20 });
+    expect(mtfChartDomain(syntheticResult(), "frequency")).toEqual({ min: 0, max: 100 });
+    expect(mtfChartDomain(syntheticResult(), "aperture")).toBeNull();
+  });
+
+  it("reports its own crosshair and follows one reported by the chart beside it", () => {
+    const onCrosshairChange = vi.fn();
+    const chartFor = (linked: number | null) => (
+      <MtfChart
+        result={syntheticResult()}
+        view="field"
+        frequencies={[10, 30]}
+        t={mockTheme}
+        crosshairX={linked}
+        onCrosshairChange={onCrosshairChange}
+      />
+    );
+    const { rerender } = render(chartFor(null));
+    const chart = screen.getByRole("group", { name: /MTF chart values/ });
+    fireEvent.keyDown(chart, { key: "Home" });
+    fireEvent.keyDown(chart, { key: "ArrowRight" });
+    fireEvent.keyDown(chart, { key: "Escape" });
+    expect(onCrosshairChange.mock.calls).toEqual([[0], [5], [null]]);
+
+    rerender(chartFor(10.4));
+    expect(crosshairX()).toBe("195");
+    expect(screen.getByText(/^10\.00 mm/).getAttribute("aria-live")).toBe("off");
+    // More than half a field step beyond this lens's last sample: nothing to read.
+    rerender(chartFor(31));
+    expect(crosshairX()).toBeNull();
+  });
+});
+
+describe("MTF overlay of two lenses", () => {
+  /** Lens B: the same fields on an image circle `scale` times as large, with every value lowered by `drop`. */
+  function lensB(scale: number, drop: number): MtfResult {
+    const result = syntheticResult();
+    return {
+      ...result,
+      fields: result.fields.map((field) => ({
+        ...field,
+        targetImageHeightMm: field.targetImageHeightMm === null ? null : field.targetImageHeightMm * scale,
+        imageHeightMm: field.imageHeightMm === null ? null : field.imageHeightMm * scale,
+        sagittal: field.sagittal.map((value) => value - drop),
+        tangential: field.tangential.map((value) => value - drop),
+      })),
+      geometry: { ...result.geometry!, referenceHeightMm: 20 * scale, modeledEdgeHeightMm: 20 * scale },
+    };
+  }
+  const lens = (side: "a" | "b", result: MtfResult): MtfOverlayLens => ({
+    side,
+    name: `Lens ${side}`,
+    result,
+    diagnostic: false,
+    stale: false,
+  });
+  const overlay = (scale: number, view: "field" | "frequency" = "field") =>
+    buildMtfOverlay(
+      [lens("a", syntheticResult()), lens("b", lensB(scale, 0.1))],
+      view,
+      [10, 30],
+      "overview",
+      mockTheme,
+    );
+
+  it("keeps millimetres for one format and places lenses of different formats by share of image height", () => {
+    const same = overlay(1);
+    expect(same.unit).toBe("mm");
+    expect(same.maxX).toBe(20);
+    expect(same.curves.map((curve) => curve.samples)).toEqual([
+      [0, 5, 10, 15, 20],
+      [0, 5, 10, 15, 20],
+    ]);
+    expect(same.keys).toEqual([
+      { key: "f10", label: "10 lp/mm" },
+      { key: "f30", label: "30 lp/mm" },
+    ]);
+    expect(same.curves.map((curve) => [curve.color, curve.marker])).toEqual([
+      [mockTheme.compareSeries[0], "circle"],
+      [mockTheme.compareSeries[1], "square"],
+    ]);
+
+    const mixed = overlay(0.5);
+    expect(mixed.unit).toBe("percent");
+    expect(mixed.maxX).toBe(100);
+    expect(mixed.curves.map((curve) => curve.samples)).toEqual([
+      [0, 25, 50, 75, 100],
+      [0, 25, 50, 75, 100],
+    ]);
+    expect(mixed.curves[1].heightsMm).toEqual([0, 2.5, 5, 7.5, 10]);
+    expect(mixed.curves[1].series[0].sagittalPoints.at(-1)).toEqual({ x: 100, y: expect.closeTo(0.6, 9) });
+
+    const frequency = overlay(0.5, "frequency");
+    expect(frequency.unit).toBe("lpmm");
+    expect(frequency.maxX).toBe(100);
+    expect(frequency.keys).toEqual([
+      { key: "0", label: "Center" },
+      { key: "0.5", label: "50 %" },
+      { key: "1", label: "Edge" },
+    ]);
+  });
+
+  it("keeps the incomplete overview field and the full edge in separate rows", () => {
+    const full = syntheticResult();
+    const short = {
+      ...full,
+      fields: full.fields.map((field) =>
+        field.fieldFraction === 1
+          ? { ...field, status: "unavailable" as const, reason: "outside-modeled-field" as const }
+          : field,
+      ),
+    };
+    const lenses = [lens("a", short), lens("b", lensB(1, 0.1))];
+    const overview = buildMtfOverlay(lenses, "frequency", [10], "overview", mockTheme);
+    expect(overview.keys).toContainEqual({ key: "0.75", label: "75 %" });
+    expect(overview.keys).toContainEqual({ key: "1", label: "Edge" });
+    for (const key of ["0.75", "1"]) {
+      expect(mtfOverlayRows(overview, key).find(({ label }) => label === "10 lp/mm")?.delta).toBeNull();
+    }
+    const sameField = buildMtfOverlay(lenses, "frequency", [10], 0.75, mockTheme);
+    expect(mtfOverlayRows(sameField, "0.75").find(({ label }) => label === "10 lp/mm")?.delta).toEqual({
+      sagittal: expect.closeTo(-0.1),
+      tangential: expect.closeTo(-0.1),
+    });
+  });
+
+  it("pairs each field's values and reports lens B minus lens A", () => {
+    const rows = mtfOverlayRows(overlay(0.5), "f10");
+    expect(rows.map((row) => row.label)).toEqual(["0 %", "25 %", "50 %", "75 %", "100 %"]);
+    expect(rows[2].values).toEqual([
+      { sagittal: expect.closeTo(0.8, 9), tangential: expect.closeTo(0.7, 9) },
+      { sagittal: expect.closeTo(0.7, 9), tangential: expect.closeTo(0.6, 9) },
+    ]);
+    expect(rows[2].delta).toEqual({ sagittal: expect.closeTo(-0.1, 9), tangential: expect.closeTo(-0.1, 9) });
+
+    const alone = buildMtfOverlay([lens("b", syntheticResult())], "field", [10], "overview", mockTheme);
+    expect(mtfOverlayRows(alone, "f10")[0].delta).toBeNull();
+  });
+
+  it("draws every series for both lenses and reads both at one crosshair", () => {
+    const model = buildMtfOverlay(
+      [lens("a", syntheticResult()), lens("b", lensB(1, 0.1))],
+      "field",
+      [10, 30, 50],
+      "overview",
+      mockTheme,
+    );
+    const { container } = render(
+      <>
+        <MtfComparisonChart model={model} t={mockTheme} />
+        <MtfComparisonTable model={model} t={mockTheme} />
+      </>,
+    );
+    // Two series share a plot; the third gets its own, and each is drawn once per lens.
+    const plots = screen.getAllByRole("group", { name: /^MTF values for / });
+    expect(plots.map((plot) => plot.getAttribute("aria-label"))).toEqual([
+      expect.stringContaining("10 lp/mm and 30 lp/mm"),
+      expect.stringContaining("50 lp/mm"),
+    ]);
+    const curves = [...container.querySelectorAll('[data-testid="mtf-overlay-curve"]')];
+    expect(curves.map((curve) => `${curve.getAttribute("data-series")}/${curve.getAttribute("data-lens")}`)).toEqual([
+      "f10/a",
+      "f10/b",
+      "f30/a",
+      "f30/b",
+      "f50/a",
+      "f50/b",
+    ]);
+    expect(curves[0].querySelector("path")!.getAttribute("stroke")).toBe(mockTheme.compareSeries[0]);
+    expect(curves[1].querySelector("path")!.getAttribute("stroke")).toBe(mockTheme.compareSeries[1]);
+    expect(within(plots[0]).getByText("10 A")).toBeTruthy();
+    expect(within(plots[0]).getByText("30 B")).toBeTruthy();
+
+    fireEvent.keyDown(plots[0], { key: "Home" });
+    fireEvent.keyDown(plots[0], { key: "ArrowRight" });
+    // The crosshair set in one plot runs through the other.
+    expect(screen.getAllByTestId("mtf-overlay-crosshair")).toHaveLength(2);
+    expect(container.querySelector('[aria-live="polite"]')!.textContent).toBe(
+      "5.00 mm — A: 10 lp/mm S 0.850 T 0.750 · 30 lp/mm S 0.650 T 0.550 · 50 lp/mm S 0.450 T 0.350 | " +
+        "B: 10 lp/mm S 0.750 T 0.650 · 30 lp/mm S 0.550 T 0.450 · 50 lp/mm S 0.350 T 0.250",
+    );
+    fireEvent.keyDown(plots[0], { key: "Escape" });
+    expect(screen.queryByTestId("mtf-overlay-crosshair")).toBeNull();
+
+    const table = screen.getByRole("table", { name: "10 lp/mm, both lenses" });
+    expect([...table.querySelectorAll("thead th")].map((cell) => cell.textContent)).toEqual([
+      "Field",
+      "A S",
+      "B S",
+      "Δ S",
+      "A T",
+      "B T",
+      "Δ T",
+    ]);
+    expect([...table.querySelectorAll("tbody tr")[1].children].map((cell) => cell.textContent)).toEqual([
+      "25 %",
+      "0.850",
+      "0.750",
+      "−0.100",
+      "0.750",
+      "0.650",
+      "−0.100",
+    ]);
+  });
 });

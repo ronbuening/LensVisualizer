@@ -368,19 +368,26 @@ function writeLens(write: Writer, lens: CanonicalLens): Untyped {
       stations.push(record);
       write.item("zoom.stations", index, at);
       write.copy(record, at, station, at, ["focalLengthMm", "nominalFNumber", "stopSemiDiameter", "closeFocusM"]);
+      if (lens.focus.range) write.copy(record, at, station, at, ["farFocusM"]);
       write.copy(record, at, station, at, ["label"]);
       /* V1 reads a published list left out as every station; V2 states each station's flag. */
       if (publishedDefaulted) return;
-      write.copy(record, at, station, at, ["published"]);
-      if (station.publishedFocus.length > 0) write.copy(record, at, station, at, ["publishedFocus"]);
+      if (lens.focus.range) {
+        write.defaulted(record, at, "published", station.published, `${at}.published`);
+        write.defaulted(record, at, "publishedFocus", station.publishedFocus, `${at}.publishedFocus`);
+      } else {
+        write.copy(record, at, station, at, ["published"]);
+        if (station.publishedFocus.length > 0) write.copy(record, at, station, at, ["publishedFocus"]);
+      }
     });
     write.defaulted(zoom, "zoom", "apertureModel", lens.zoom.apertureModel, "zoom.apertureModel");
     write.defaulted(zoom, "zoom", "step", lens.zoom.step, "zoom.step");
   }
 
   const focus = write.record(out, "", "focus", "focus");
-  write.copy(focus, "focus", lens.focus, "focus", ["closeFocusM"]);
-  write.defaulted(focus, "focus", "keyframes", lens.focus.keyframes, "focus.keyframes");
+  write.copy(focus, "focus", lens.focus, "focus", ["closeFocusM", "range"]);
+  const fixedFocus = lens.focus.range?.kind === "fixed";
+  if (!fixedFocus) write.defaulted(focus, "focus", "keyframes", lens.focus.keyframes, "focus.keyframes");
   write.defaulted(focus, "focus", "step", lens.focus.step, "focus.step");
   write.copy(focus, "focus", lens.focus, "focus", ["description"]);
   if (lens.focus.conjugates) {
@@ -396,7 +403,12 @@ function writeLens(write: Writer, lens: CanonicalLens): Untyped {
   }
   if (!lens.zoom && !publishedDefaulted) write.copy(focus, "focus", lens.focus, "focus", ["published"]);
 
-  if (lens.gaps.length > 0) writeGaps(write, out, "", "gaps", lens.gaps);
+  if (lens.gaps.length > 0) {
+    const gaps = fixedFocus
+      ? lens.gaps.map((gap) => ({ ...gap, values: gap.values.map(([thickness]) => [thickness]) }))
+      : lens.gaps;
+    writeGaps(write, out, "", "gaps", gaps);
+  }
 
   const aperture = write.record(out, "", "aperture", "aperture");
   write.copy(aperture, "aperture", lens.aperture, "aperture", ["nominalFNumber", "fStops"]);

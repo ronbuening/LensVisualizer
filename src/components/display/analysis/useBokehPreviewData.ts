@@ -1,18 +1,18 @@
-/** Bokeh preview hook shares request identity across deferred controls and aperture changes. */
+/** Bokeh previews share the drawer job while retaining the standalone prepared-state path. */
 
 import { useMemo } from "react";
-import { createAnalysisRequest, createAnalysisComputationContext } from "../../../optics/analysis.js";
+import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
+import { createAnalysisRequest } from "../../../optics/analysis.js";
 import type { AnalysisComputationContext } from "../../../optics/analysis.js";
-import { probe } from "../../../utils/perfProbe.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
 
 /**
- * Reuse the deferred context or snapshot standalone bokeh inputs.
+ * Use the shared drawer request or snapshot standalone bokeh inputs.
  * @param preparedState - geometry owning focus, zoom and aberration controls
  * @param currentEPSD - entrance-pupil semi-diameter in mm
  * @param currentPhysStopSD - physical stop semi-diameter in mm
  * @param analysisContext - optional shared drawer context
- * @returns cached infinity and near-focus previews
+ * @returns the paired previews, or undefined until the first worker reply
  */
 export default function useBokehPreviewData(
   preparedState: PreparedOpticalState,
@@ -20,20 +20,18 @@ export default function useBokehPreviewData(
   currentPhysStopSD: number,
   analysisContext?: AnalysisComputationContext,
 ) {
+  const sharedRequest = useTabAnalysisRequest(analysisContext);
   const request = useMemo(
     () =>
-      analysisContext?.request ??
+      sharedRequest ??
       createAnalysisRequest({
         preparedState,
         dynamicEFL: 0,
         currentEPSD,
         currentPhysStopSD,
       }),
-    [analysisContext, preparedState, currentEPSD, currentPhysStopSD],
+    [sharedRequest, preparedState, currentEPSD, currentPhysStopSD],
   );
-  const context = useMemo(
-    () => analysisContext ?? createAnalysisComputationContext(request),
-    [analysisContext, request],
-  );
-  return useMemo(() => probe("computeBokehPreviewPair", () => context.computeBokehPreviewPair()), [context]);
+  const context = analysisContext ?? request;
+  return useAnalysisJob("computeBokehPreviewPair", context).data;
 }

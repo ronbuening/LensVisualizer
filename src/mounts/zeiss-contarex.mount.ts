@@ -476,7 +476,7 @@ const ZEISS_CONTAREX_MOUNT = makeSimpleMountSpec({
       ],
       candidateValues: [],
       resolution:
-        "Needs the Zeiss Ikon factory service manual (a German-language Contarex service manual is sold by learncamerarepair.com; not obtained) or a calibrated measurement. Searched without result: Zeiss Ikon patents DE1230309B, DE1047005B, US2830513A, US3034411A, US2926576A, US3074331A, US3075442A, US3075444A; Carl Zeiss DE1179101B; Zeiss Ikon catalogues at pacificrimcamera.com (rl/00079, 00252, 02113, 02114); JAPB; Westin; Camera-wiki; Wikipedia.",
+        "Needs the Zeiss Ikon factory service manual (a German-language Contarex service manual is sold by learncamerarepair.com; not obtained) or a calibrated measurement. Searched without result: Zeiss Ikon patents DE1230309B, DE1047005B, US2830513A, US3034411A, US2926576A, US3074331A, US3075442A, US3075444A; Carl Zeiss DE1179101B; Zeiss Ikon catalogues at pacificrimcamera.com (rl/00079, 00252, 02113, 02114); JAPB; Westin; Camera-wiki; Wikipedia. Pass 2 (2026-12-03), without result: a German web search (Contarex Bajonett Durchmesser mm Objektivanschluss Zeiss Ikon Reparatur Anleitung), which returned dealer listings and museum records; a Google Patents search for Zeiss Ikon 1955 to 1960 SLR bayonet and diaphragm-coupling patents (only the patents above, plus Compur's US3049065A, a lens-shutter camera with a body setting ring, and US2912913A / US2912914A, seen by title only); the English Wikipedia Contarex and Contarex lenses articles (no mount dimensions; their only repair-site reference, zeisscamera.com, survives only on archive.org and was not used); the Wikimedia Commons Contarex, Contarex I and Contarex Super categories (no lensless body or lens-rear photograph; the Professional photo has a lens fitted); lens-db.com timed out. A DEPATISnet search of Zeiss Ikon AG applications of 1956 to 1960 on the bayonet (Bajonettverschluss, Wechselobjektiv, Blendenkupplung) is still open.",
     },
     {
       issue:
@@ -497,7 +497,8 @@ const ZEISS_CONTAREX_MOUNT = makeSimpleMountSpec({
         "Aperture coupling: the stored angle is the notch as photographed on a detached lens (diaphragm closed), in the locked frame; the ring turns with the aperture setting and shutter cocking, and the body-side driver is not shown in any source used. The lens-speed nose is drawn at the body lever's mid position; its angle per lens speed is not dimensioned.",
       affectedFields: ["mechanicalCouplings"],
       candidateValues: [],
-      resolution: "Needs the service manual or a patent on the bayonet coupling itself; none was found.",
+      resolution:
+        "Needs the service manual or a patent on the bayonet coupling itself; none was found, in pass 2 either (Google Patents; DEPATISnet not searched by agents).",
     },
     {
       issue:

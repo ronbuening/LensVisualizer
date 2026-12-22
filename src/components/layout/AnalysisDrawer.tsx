@@ -7,7 +7,16 @@
  * the diagram is the tab switcher.
  */
 
-import { useEffect, useCallback, useLayoutEffect, useRef, type CSSProperties, type ReactNode, type Ref } from "react";
+import {
+  memo,
+  useEffect,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  type CSSProperties,
+  type ReactNode,
+  type Ref,
+} from "react";
 import usePrefersReducedMotion from "../../utils/usePrefersReducedMotion.js";
 import type { Theme } from "../../types/theme.js";
 import { panelCard } from "../../utils/style/styles.js";
@@ -21,6 +30,8 @@ export interface AnalysisTab {
   label: string;
   /** One-sentence explanation shown as the desktop dock button's tooltip. */
   description: string;
+  /** Desktop dock: `"zoom-column"` places the button under ZOOM instead of in the two tab rows. */
+  dock?: "zoom-column";
 }
 
 interface AnalysisDrawerProps {
@@ -37,7 +48,7 @@ interface AnalysisDrawerProps {
   children: ReactNode;
 }
 
-export default function AnalysisDrawer({
+const AnalysisDrawer = memo(function AnalysisDrawer({
   open,
   onClose,
   activeTab,
@@ -172,7 +183,9 @@ export default function AnalysisDrawer({
       </div>
     </div>
   );
-}
+});
+
+export default AnalysisDrawer;
 
 /**
  * Horizontal scroll that brings a tab fully into its strip with TAB_SCROLL_MARGIN to spare.
@@ -181,7 +194,7 @@ export default function AnalysisDrawer({
  * @param tab - rectangle of the tab to reveal
  * @returns scrollLeft change, 0 when the tab already sits inside the margins
  */
-function tabScrollDelta(strip: DOMRect, tab: DOMRect): number {
+export function tabScrollDelta(strip: DOMRect, tab: DOMRect): number {
   if (tab.left < strip.left + TAB_SCROLL_MARGIN) return tab.left - strip.left - TAB_SCROLL_MARGIN;
   if (tab.right > strip.right - TAB_SCROLL_MARGIN) return tab.right - strip.right + TAB_SCROLL_MARGIN;
   return 0;

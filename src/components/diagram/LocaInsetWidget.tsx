@@ -23,6 +23,7 @@ function referenceIntercept(axialIntercepts: Partial<Record<ChromaticChannel, nu
 }
 
 interface LocaInsetWidgetProps {
+  chromaticSpreadStale?: boolean;
   chromaticRayFanSpread: ChromaticRayFanSpread;
   effectiveSC: number;
   IMG_MM: number;
@@ -47,6 +48,7 @@ interface LocaInsetWidgetProps {
 }
 
 const LocaInsetWidget = memo(function LocaInsetWidget({
+  chromaticSpreadStale,
   chromaticRayFanSpread,
   effectiveSC,
   IMG_MM,
@@ -103,6 +105,8 @@ const LocaInsetWidget = memo(function LocaInsetWidget({
 
   return (
     <g
+      aria-busy={chromaticSpreadStale || undefined}
+      opacity={chromaticSpreadStale ? 0.65 : undefined}
       onClick={onClick}
       role={onClick ? "button" : undefined}
       aria-label={onClick ? "Open chromatic aberration detail" : undefined}

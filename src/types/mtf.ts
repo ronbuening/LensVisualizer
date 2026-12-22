@@ -133,6 +133,8 @@ export interface MtfFieldGeometry {
   /** Chief-ray field angle at `chiefEdgeHeightMm`, in degrees. */
   chiefEdgeAngleDeg: number;
   basis: "format-corner" | "modeled-edge";
+  /** Near-axis image height per unit launch slope of the annulus pair, in mm. */
+  annularPlateScaleMm?: number;
 }
 
 /** Image plane used for the result, with the axial best-focus diagnostic. */
@@ -140,14 +142,14 @@ export interface MtfFocus {
   requestedMode: MtfFocusMode;
   /** Plane actually applied to every field. */
   mode: Exclude<MtfFocusMode, "auto"> | "held";
-  /** Plane shift from the authored image plane applied to every field, in mm (positive away from the lens). */
+  /** Plane shift from the authored image plane applied to every field, in mm (positive along the authored image-plane normal). */
   appliedShiftMm: number;
   /** Axial best-focus shift from the authored plane; null when the axial bundle could not be scored. */
   bestAxialShiftMm: number | null;
   /** Mean axial geometric MTF over the focus-scoring frequencies at the authored plane and at best focus. */
   designScore: number | null;
   bestScore: number | null;
-  /** Prescription paraxial focus minus the authored image plane, in mm; null for finite conjugates. */
+  /** Prescription paraxial focus minus the authored image plane, in mm; null for finite conjugates and generalized paths. */
   imagePlaneOffsetMm: number | null;
   /** True when that offset exceeds `MTF_IMAGE_PLANE_DEPTHS` depths of focus. */
   imagePlaneInconsistent: boolean;
@@ -174,7 +176,9 @@ export type MtfDataLimitationKind =
   | "incomplete-prescription"
   | "estimated-apertures"
   | "source-erratum"
-  | "source-inconsistent";
+  | "source-inconsistent"
+  | "folded-model"
+  | "traced-scale";
 
 /** One data gap or note, worded for the reader of the chart it qualifies. */
 export interface MtfDataLimitation {
@@ -210,6 +214,8 @@ export interface MtfFieldResult {
   gridSize: number;
   validRays: number;
   blockedRays: number;
+  /** Subclasses of blocked rays on a generalized path. */
+  designPathBlocks?: { obstructed: number; vignetted: number; offPath: number };
   /** Aimed samples whose full trace failed or never reached the image plane. */
   failedRays: number;
   /** Stop samples no ray could be aimed at. */

@@ -1,0 +1,1 @@
+Fixed on-axis and off-axis rays vanishing near 1:1 on macro lenses; the off-axis field now narrows at close focus

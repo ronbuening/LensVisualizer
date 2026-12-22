@@ -60,7 +60,9 @@ const DiagramElementLayer = memo(function DiagramElementLayer({
             tabIndex={zoomPanActive ? -1 : 0}
             style={{
               cursor: zoomPanActive ? undefined : "pointer",
-              transition: "all 0.12s",
+              /* Paint properties only: `all` would also animate the outline's `d` (a CSS property in Chromium
+                 and Firefox), so the glass would trail its asphere marks, accents and rays during a slider drag. */
+              transition: "fill 0.12s, stroke 0.12s, stroke-width 0.12s",
               filter: highlighted ? `url(#${filterId})` : "none",
               pointerEvents: zoomPanActive ? "none" : undefined,
             }}
