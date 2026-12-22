@@ -33,7 +33,7 @@ The focal lengths below describe each element in air.
 | L1      | Negative meniscus             | 1.84042 | 43.34 | Unmatched      |  −70.29 | Large front element that spreads the field beam                |
 | L2      | Positive meniscus             | 1.65160 | 58.54 | Schott N-LAK7  |  +63.62 | Positive partner behind L1                                     |
 | L3      | Negative meniscus             | 1.79668 | 45.37 | ≈ J-LASF017    |  −36.45 | Adds negative power ahead of the diaphragm                     |
-| L4      | Negative meniscus             | 1.62731 | 59.30 | ≈ J-PSKH8      |  −40.85 | Anomalous partial dispersion for secondary-spectrum correction |
+| L4      | Negative meniscus             | 1.62731 | 59.30 | Unmatched      |  −40.85 | Anomalous partial dispersion for secondary-spectrum correction |
 | L5      | Negative meniscus             | 1.62041 | 60.12 | Hikari J-SK16  |  −18.59 | Negative crown of the L5–L6 doublet                            |
 | L6      | Positive meniscus             | 1.59507 | 35.51 | ≈ Hoya FF5     |  +32.65 | Positive, more dispersive member of the L5–L6 doublet          |
 | L7      | Biconvex positive             | 1.69911 | 27.83 | Unmatched      |  +18.82 | Thick positive element ahead of the diaphragm                  |
@@ -46,7 +46,7 @@ The focal lengths below describe each element in air.
 
 ## Glass Identification and Selection
 
-The glass names are catalog matches by helium d-line index and Abbe number. L3, L4 and L6 have no exact match and use approximate catalog rows, marked ≈, for the shape of the dispersion curve. The catalog partial dispersion values for L2 and L8 are within 0.0004 of the printed values. The prescription retains the published partial dispersion of all 13 elements. The catalog matches leave production suppliers and melts undetermined. The positive, low-dispersion L22 and the negative dense-flint L23 give the moving doublet positive power while balancing chromatic power.
+The glass names are catalog matches by helium d-line index and Abbe number. L3 and L6 have no exact match and use approximate catalog rows, marked ≈, for the shape of the dispersion curve. The catalog partial dispersion values for L2 and L8 are within 0.0004 of the printed values. The prescription retains the published partial dispersion of all 13 elements. The catalog matches leave production suppliers and melts undetermined. The positive, low-dispersion L22 and the negative dense-flint L23 give the moving doublet positive power while balancing chromatic power.
 
 L4 is the negative element that satisfies the patent's anomalous-dispersion conditions. Its θgF is 0.5584, about 0.0143 above the Schott normal line at νd = 59.30. Whether the earlier lens used the glass printed for L4 in the later filing remains open. [Patent Example 1 and Table 1](https://patents.google.com/patent/US20220269056A1/en)
 

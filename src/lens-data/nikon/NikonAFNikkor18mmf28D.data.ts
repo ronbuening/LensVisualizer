@@ -109,7 +109,7 @@ const LENS_DATA = {
       vd: 59.3,
       dPgF: 0.0143426,
       indexReference: "d",
-      glass: "J-PSKH8 (approximate catalog match)",
+      glass: "Unmatched (nd 1.62731 / νd 59.30)",
       focalLengthMm: -40.85,
       role: "Anomalous partial dispersion for secondary-spectrum correction",
       apd: "patent",
