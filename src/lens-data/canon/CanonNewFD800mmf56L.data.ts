@@ -7,7 +7,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The patent prints no back focus. The image plane is the calculated paraxial focus, 229.472 mm
  * behind surface 11.
  * The clear radii of the rear doublet come from Figure 1. The model enlarges the drawn radii of
- * L1–L4 by 0.5–3.3 mm at S1–S8 to pass the axial f/5.6 beam. The iris stands 46.2 mm behind S11,
+ * L1–L4 by 0.5–3.2 mm at S1–S8 to pass the axial f/5.6 beam. The iris stands 46.2 mm behind S11,
  * as drawn in Figure 1, with an opening calculated for f/5.6.
  * Canon counts seven elements in six groups. The patent prints the six powered elements in five
  * groups. The seventh element is the flat front protective glass in Canon's section, which the
@@ -131,14 +131,14 @@ const LENS_DATA = {
     },
   ],
   surfaces: [
-    { label: "PG1", R: "flat", d: 7, sd: 71.6, medium: 1 },
-    { label: "PG2", R: "flat", d: 1.5, sd: 71.6 },
-    { label: "1", R: 516.944, d: 17.888, sd: 71.6, medium: 2 },
-    { label: "2", R: -247.504, d: 18.728, sd: 71.6 },
+    { label: "PG1", R: "flat", d: 7, sd: 71.5, medium: 1 },
+    { label: "PG2", R: "flat", d: 1.5, sd: 71.5 },
+    { label: "1", R: 516.944, d: 17.888, sd: 71.5, medium: 2 },
+    { label: "2", R: -247.504, d: 18.728, sd: 71.5 },
     { label: "3", R: -217.304, d: 6.68, sd: 67.1, medium: 3 },
     { label: "4", R: 1151.784, d: 2.168, sd: 67.1 },
-    { label: "5", R: 308.032, d: 13.056, sd: 67.1, medium: 4 },
-    { label: "6", R: -1078.832, d: 286.344, sd: 67.1 },
+    { label: "5", R: 308.032, d: 13.056, sd: 67, medium: 4 },
+    { label: "6", R: -1078.832, d: 286.344, sd: 67 },
     { label: "7", R: 46.464, d: 5.136, sd: 25.3, medium: 5 },
     { label: "8", R: 43.512, d: 22.808, sd: 25.3 },
     { label: "9", R: 190.448, d: 4.112, sd: 26.3, medium: 6 },

@@ -17,7 +17,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * Clear radii follow the glass outlines in Nikon's section. L21 and L22 nearly touch at the rim there,
  * as do L23 and L24. Allowing 98% of the axial air gap for surface sag preserves
- * these clear radii with about 0.15 mm and 0.01 mm of air at the respective rims.
+ * these clear radii with about 0.15 mm and 0.01 mm of air at the respective rims. Short opaque flats outside
+ * the clear radii at S10, S13, S20 and S21 follow the same section.
  * The prescription covers infinity focus.
  */
 const LENS_DATA = {
@@ -271,10 +272,10 @@ const LENS_DATA = {
     { label: "7", R: 59.8339, d: 1.2, sd: 15.3, medium: 5 },
     { label: "8", R: 13.3582, d: 6.5, sd: 10.1 },
     { label: "9", R: -30.3165, d: 1, sd: 11, medium: 6 },
-    { label: "10", R: 63.2494, d: 0.3, sd: 10.2 },
+    { label: "10", R: 63.2494, d: 0.3, sd: 10.2, rimExtensionSd: 10.5 },
     { label: "11", R: 32.1581, d: 4.3, sd: 9.8, medium: 7 },
     { label: "12", R: -32.1581, d: 0.4, sd: 9.8 },
-    { label: "13", R: -25.5055, d: 1, sd: 9.4, medium: 8 },
+    { label: "13", R: -25.5055, d: 1, sd: 9.4, rimExtensionSd: 9.8, medium: 8 },
     { label: "14", R: 2360.3162, sd: 9.5 },
     { label: "STO", R: "flat", d: 0.4 },
     { label: "15", R: 49.7499, d: 2.7, sd: 7.7, medium: 9 },
@@ -282,8 +283,8 @@ const LENS_DATA = {
     { label: "17", R: 27.6293, d: 3.7, sd: 7.8, medium: 10 },
     { label: "18", R: -27.6293, d: 1, sd: 7.8, medium: 11 },
     { label: "19", R: -539.4372, sd: 7.7 },
-    { label: "20", R: -36.7502, d: 1, sd: 7.5, medium: 12 },
-    { label: "21", R: 23.2312, d: 0.09, sd: 7.7 },
+    { label: "20", R: -36.7502, d: 1, sd: 7.5, rimExtensionSd: 7.7, medium: 12 },
+    { label: "21", R: 23.2312, d: 0.09, sd: 7.7, rimExtensionSd: 8 },
     { label: "22", R: 23.887, d: 2.1, sd: 8, medium: 13 },
     { label: "23", R: 92.1856, sd: 8 },
     { label: "24", R: 106.3941, d: 4.6, sd: 11, medium: 14 },
