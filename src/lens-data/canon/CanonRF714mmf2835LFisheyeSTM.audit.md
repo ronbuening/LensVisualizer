@@ -1,0 +1,47 @@
+# CANON RF 7-14mm f/2.8-3.5 L FISHEYE STM — Audit Log
+
+## Source
+
+JP 2026-024167 A, _Lens apparatus and image pickup apparatus including the same_, was filed by Canon Inc. on August 2, 2024 and published February 13, 2026. Numerical Example 1 appears on pp. 16–17. The July 18, 2025 amendment is bound into the publication and reproduces the example on pp. 36–37. Fig. 1 shows its optical section and unit motion. [Patent publication](https://patents.google.com/patent/JP2026024167A/en)
+
+## Transcription Check
+
+All 28 surface rows agree with the patent, including the iris at surface 18, the 17 d-line index and Abbe pairs, and both aspheres with their coefficients through A12. Dimensions are in millimetres. The wide, middle and telephoto values for d4, d13, d20, d25 and back focus are carried through at printed precision.
+
+## First-Order Check
+
+Values separated by slashes are wide, middle and telephoto.
+
+| Quantity at infinity                    | Patent                   | Model                              |
+| --------------------------------------- | ------------------------ | ---------------------------------- |
+| Effective focal length (mm)             | 6.81 / 9.58 / 13.60      | 6.816 / 9.582 / 13.598             |
+| Full aperture                           | f/2.85 / 3.23 / 3.60     | f/2.85 / 3.23 / 3.60               |
+| Back focus (mm)                         | 30.73 / 40.08 / 49.42    | 30.741 / 40.080 / 49.424, paraxial |
+| First vertex to image plane (mm)        | 127.71 / 127.71 / 127.71 | 127.69 / 127.70 / 127.70           |
+| Image height at amended half-field (mm) | 11.15 / 14.80 / 21.64    | 11.150 / 14.804 / 21.635           |
+
+The signed axial residuals (printed image plane minus paraxial focus) are −0.0113, −0.0002 and −0.0038 mm. Across the rounded zoom spacings and between positions, the absolute residual is below 0.020 mm. Surface geometry has no overlaps and the rims clear the axial cone at full aperture throughout the zoom.
+
+Vector chief rays at the specified field edges clear the rims at all 13 zoom positions. The narrowest chief-ray clearance is about 0.06 mm at the rear face of E1 at the wide end. The wide and middle image circles lie inside the 21.633 mm full-frame corner radius. At the telephoto end the chief ray reaches the corner. Estimated pupil transmission at the three printed edge fields is 55%, 71% and 54%.
+
+## Values Not Printed in the Patent
+
+- **Clear radii.** Fig. 1 supplies the rim estimates. The wide chief ray reaches S2 at 19.64 mm, just inside its 19.7 mm clear radius. Its steep cap ends in a land extending to 33.1 mm. The S6 resin interface uses the 11.7 mm cap radius of the replica, inside the drawn 13.7 mm blank. At S10 and S11, 8.30 mm leaves adequate clearance between the groups within the precision of the 8.4 mm figure readings.
+- **Iris radius.** The patent places the iris 0.91 mm behind S17 and 2.09 mm ahead of S19. The specified f-numbers imply calculated wide-open radii of 6.39, 6.53 and 6.69 mm at the three printed positions.
+- **Intermediate zoom positions.** The wide, middle and telephoto spacings are printed. The ten intervening rows use linear travel for L3 and L5 between those positions. A quadratic path for L2 follows the reversal in Fig. 1. Translating L4 solves for paraxial focus while preserving the span between L3 and L5. The calculated air gaps are rounded to 0.0001 mm.
+- **Focus.** Fig. 1 shows L4 moving toward the object for close focus. The numerical example supplies infinity data only.
+- **Materials.** Ten distinct glass pairs have compatible catalog equivalents. The 1.66565/35.6 glass and the 1.53344/52.7 replica resin remain unidentified.
+
+## Product Identification
+
+Example 1 closely matches Canon’s section, including the pre-stop triplet, three glass doublets, five UD positions and two replica aspheres. Its 0.52 mm RMS vertex difference is lower than Example 2’s 0.66 mm. Allowing the units to shift independently gives comparable fits for the two examples. The triplet and element count distinguish Example 1. Examples 3–6 have residuals of 2.00–3.63 mm. The separate US application’s Example 7 differs by 2.65 mm RMS. [Canon optical section](https://personal.canon.jp/product/camera/rf/rf7-14-f28-35l-fe/spec) · [Related US publication](https://patents.google.com/patent/US20260202650A1/en)
+
+Canon specifies 7–14 mm, f/2.8–3.5, nine diaphragm blades, 0.15 m minimum focus and 0.35× centre magnification at 14 mm. The production count is 16 elements in 11 groups. Example 1 has 15 glass elements in 10 groups, with two resin layers on their substrates. The plate visible behind the last powered group accounts for the extra element and group in Canon’s drawing. Canon’s specifications require a rear drop-in filter. The example gives no prescription for that plate, which is omitted from the model. [Canon technical specifications](https://s7d1.scene7.com/is/content/canon/RF7-14mm_f2.8-3.5_L_FISHEYE_Specspdf#page=1)
+
+## Corrections, 2026-12-22
+
+The bound amendment replaces the originally published 58.57° / 57.09° / 57.85° half-fields with 94.94° / 87.43° / 89.96° in the table and updates Fig. 2. The model uses the amended fields and the printed back-focus distances. The production aperture range, minimum focus and construction count follow Canon’s specifications. [Patent publication](https://patents.google.com/patent/JP2026024167A/en) · [Canon technical specifications](https://s7d1.scene7.com/is/content/canon/RF7-14mm_f2.8-3.5_L_FISHEYE_Specspdf#page=1)
+
+## Remaining Questions
+
+Factory clear apertures, production glass melts and the rear plate prescription remain unpublished. The small wide-end chief-ray clearance depends on the drawn rim estimate. Differences of up to 1.2 mm around L2 in Canon’s section leave the exact production spacings uncertain. The patent does not tabulate finite focus.
