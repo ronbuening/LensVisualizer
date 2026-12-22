@@ -8,7 +8,7 @@ JP S57-161804 A, _Zoom Lens System_, by Kinji Takabayashi, Masakuni Tai and Tomo
 
 All 29 radii, 25 fixed spacings, 16 d-line index and Abbe-number pairs and both sets of d6, d14, d20 and back-focus values agree with the Example 1 page image. The gazette’s hand-corrected R20 reads −156.9. That value reproduces the printed focal lengths and back focuses. The length conversion is 21.6/25.88 = 0.83462, from the printed image height to the nominal 35 mm frame half-diagonal.
 
-The optical section and the media on either side of S10, S13 and S28 confirm cemented pairs at S9–S11, S12–S14 and S27–S29. The patent’s terms are 実施例1 in the table’s heading and groups I–IV in the section.
+The optical section and the media on either side of S10, S13 and S28 confirm cemented pairs at S9–S11, S12–S14 and S27–S29. The patent’s terms are 実施例1 in the table’s heading and 第1–第4レンズグループ in the text.
 
 ## First-Order Check
 
@@ -20,15 +20,15 @@ The optical section and the media on either side of S10, S13 and S28 confirm cem
 | S29 to film                |       67.787 / 107.34 |          56.576 / 89.588 mm |
 | First glass vertex to film | 201.80 / 241.35 (sum) |        168.423 / 201.435 mm |
 
-The two printed rows differ from paraxial focus by +0.00065 mm and +0.00008 mm. The largest absolute residual is 0.00066 mm at a station and 0.01921 mm between stations, including rounding of the calculated spacings.
+The two printed rows differ from paraxial focus by +0.00065 mm and +0.00008 mm. The largest absolute residual is 0.00065 mm at a station and 0.0190 mm between stations, including rounding of the calculated spacings. Between stations the interpolated focal-length readout stays within 0.10 mm of the traced focal length.
 
-All 25 stations clear the surface-spacing and edge-thickness checks. Wide-open traces find no rim-limited station. The aperture check places every station within 3% of its stated f-number, and the format check gives the full 21.60 mm image height at each station. The axial marginal and corner chief rays also pass at the 21.65 mm full-frame check height. The smallest corner chief-ray clearance across all stations is 1.09 mm at S29, at the wide end.
+All 28 stations clear the surface-spacing and edge-thickness checks. Wide-open traces find no rim-limited station. The aperture check places every station within 3% of its stated f-number, and the format check gives the full 21.60 mm image height at each station. The axial marginal and corner chief rays also pass at the 21.65 mm full-frame check height. The smallest corner chief-ray clearance across all stations is 1.09 mm at S29, at the wide end.
 
 ## Values Not Printed in the Patent
 
 - **Clear radii.** The clear edges of Fig. 1 give the surface semi-diameters. S8 and S9 each use 11.05 mm to keep the faces clear of one another. The section draws about 13.1 mm and 11.7 mm respectively, which would make the two faces intersect.
 - **Diaphragm.** The iris sits an inferred 0.30 mm ahead of S15 and rides with G3. Its radius is derived from the entrance pupil required by the design f-number, giving 10.35 mm at wide and 10.82 mm at tele. The patent prints f/3.6 and f/4.65 only at those ends. Intermediate f-numbers interpolate with group travel.
-- **Zoom travel.** Only the wide and telephoto rows are printed. Twenty-three calculated rows retain the linear travel of G1, G2 and G4 described in the patent. G3’s axial position is solved to hold paraxial infinity focus on the same image plane. The calculated gaps are rounded to 0.0001 mm.
+- **Zoom travel.** Only the wide and telephoto rows are printed. Twenty-six calculated rows retain the linear travel of G1, G2 and G4 described in the patent. G3’s axial position is solved to hold paraxial infinity focus on the same image plane. The calculated gaps are rounded to 0.0001 mm.
 - **Focus.** The patent identifies G1 as the focusing group and includes plots at 1:40. It gives no finite-focus spacing table. The optical model covers infinity. Tokina lists a 1.6 m minimum focus distance and 1:4 macro. [Tokina AT-X 352](https://tokinalens.com/product/at_x_352/)
 - **Glass.** The twelve catalog equivalents agree within 0.0001 in nd and 0.15 in νd. The catalog entries supply dispersion curves, while the model retains the printed d-line pairs.
 

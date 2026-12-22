@@ -23,7 +23,7 @@ The agreements support a strong identification. The factory prescription, includ
 
 The four moving groups have positive, negative, positive and positive power. G1 is the front focusing group. G2 is the variator and contains two of the three cemented pairs. G3 compensates for image shift during zoom, and G4 is the rear relay. The groups contain 3, 5, 3 and 5 elements respectively. All surfaces are spherical. The patent shows cemented pairs at S9–S11, S12–S14 and S27–S29.
 
-Lengths in the patent are scaled by 21.6/25.88 = 0.83462, using its printed 25.88 mm image height and the nominal 21.6 mm half-diagonal of the 35 mm frame. The resulting image circle is 43.2 mm. The table gives the wide and telephoto gaps and f-numbers. From wide to telephoto G1 and G4 move linearly toward the object and G2 moves linearly toward the image. The 23 intermediate rows calculate G3’s position to keep the paraxial image on the fixed film plane. Estimated intermediate f-numbers interpolate between the printed values along that travel.
+Lengths in the patent are scaled by 21.6/25.88 = 0.83462, using its printed 25.88 mm image height and the nominal 21.6 mm half-diagonal of the 35 mm frame. The resulting image circle is 43.2 mm. The table gives the wide and telephoto gaps and f-numbers. From wide to telephoto G1 and G4 move linearly toward the object and G2 moves linearly toward the image. The 26 intermediate rows calculate G3’s position to keep the paraxial image on the fixed film plane. Estimated intermediate f-numbers interpolate between the printed values along that travel.
 
 The diaphragm is placed an estimated 0.30 mm ahead of S15 and moves with G3. Its calculated wide-open radius varies from about 10.30 to 10.82 mm. The clear radii follow Fig. 1, with the S8–S9 gap limiting those two faces to 11.05 mm.
 
@@ -38,7 +38,7 @@ The focal lengths are thick-lens values in air, including for elements that form
 | L3      | Positive meniscus  | 1.62041 / 60.3 | S-BSM16 (Ohara)    | +128.87 | Adds positive power at the rear of G1.                              |
 | L4      | Negative meniscus  | 1.80420 / 46.5 | TAF3 (Hoya)        |  −29.39 | Provides the first strong negative power in G2.                     |
 | L5      | Biconvex positive  | 1.80518 / 25.5 | PBH6 (Ohara)       |  +30.21 | Positive flint in C1, cemented to L6 at S10.                        |
-| L6      | Biconcave negative | 1.77250 / 49.6 | LAH66 (Ohara)      |  −29.23 | Negative crown of the weakly negative C1 pair.                      |
+| L6      | Biconcave negative | 1.77250 / 49.6 | LAH66 (Ohara)      |  −29.23 | Negative lanthanum flint of the weakly negative C1 pair.            |
 | L7      | Biconcave negative | 1.70154 / 41.2 | S-BAH27 (Ohara)    |  −18.51 | Strong negative member of C2 at the rear of the variator.           |
 | L8      | Positive meniscus  | 1.84666 / 23.8 | S-TIH53 (Ohara)    |  +33.07 | Positive flint of C2, cemented to L7 at S13.                        |
 | L9      | Biconvex positive  | 1.51680 / 64.2 | BSC7 (Hoya)        |  +51.75 | First converging element of G3, immediately behind the iris.        |
