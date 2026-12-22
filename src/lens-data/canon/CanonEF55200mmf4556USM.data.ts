@@ -24,7 +24,7 @@ const LENS_DATA = {
     groupCount: 13,
     focalLengthMm: {
       marketing: [55, 200],
-      design: [56.94, 193.06],
+      design: [56.93, 193.02],
     },
     fNumber: {
       marketing: 4.5,
@@ -43,6 +43,7 @@ const LENS_DATA = {
     patentYear: 1999,
     authors: ["Makoto Misaka"],
     assignees: ["Canon Inc."],
+    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -701,8 +702,8 @@ const LENS_DATA = {
     },
   },
   aperture: {
-    fStops: [4.5, 5.6, 8, 11, 16, 22],
-    maxFNumber: 22,
+    fStops: [4.5, 5.6, 8, 11, 16, 22, 27],
+    maxFNumber: 27,
     blades: 6,
   },
   groups: [

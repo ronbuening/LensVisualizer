@@ -3,6 +3,7 @@
 ## Patent Reference and Design Identification
 
 **Patent:** US 2026/0194735 A1\
+**Application Number:** US 19/434,211\
 **Inventors:** Natsuki Abe\
 **Assignee:** Canon Inc.\
 **Published:** July 9, 2026\
@@ -12,7 +13,7 @@
 
 The patent family clearly describes this lens. Numerical Embodiment 2 is a representative published design and not an exact match. Its 44.29 mm focal length and calculated 0.129× magnification at Canon's 0.45 m minimum focus are the closest among the published embodiments to Canon's 45 mm and 0.13× specifications. Canon's specification sheet also gives a 263 × 175 mm subject field at maximum magnification, which corresponds to about 0.137× on a 36 × 24 mm frame, the value calculated for Embodiments 1 and 3. Numerical Embodiment 1 (46.35 mm, 0.137×) follows Canon's drawn contours more closely, with a 0.10 mm RMS difference against 0.23 mm for Embodiment 2. Embodiment 3 also has a 46.35 mm focal length and a calculated 0.137× magnification. It falls between the first two in contour agreement at 0.11–0.12 mm RMS across Canon's two drawings. The production lens is probably an unpublished variant. [US publication](https://patents.google.com/patent/US20260194735A1/en) · [Canon specification sheet, p. 1](https://s7d1.scene7.com/is/content/canon/RF45-F12-STM-Lens-Spec-Sheetpdf) · [Canon specifications and optical section](https://personal.canon.jp/product/camera/rf/rf45-f12/spec) · [Canon Camera Museum](https://global.canon/ja/c-museum/product/rf554.html)
 
-Canon lists nine elements in seven groups, a 45 mm focal length, a nine-blade diaphragm and an f/1.2–16 aperture range. Its optical section shows the two cemented pairs, one on each side of the stop, and marks the seventh element as the plastic-moulded asphere. Those positions agree with Fig. 3 and the surface table. Canon's diagonal angle of view is 51°20′. The patent example specifies f/1.22, given as f/1.224 in Table 1. [Canon specification sheet, p. 1](https://s7d1.scene7.com/is/content/canon/RF45-F12-STM-Lens-Spec-Sheetpdf) · [Canon Camera Museum](https://global.canon/ja/c-museum/product/rf554.html)
+Canon released the lens in November 2025 and lists nine elements in seven groups, a 45 mm focal length, a circular nine-blade diaphragm, an f/1.2–16 aperture range and a 67 mm filter thread. Its optical section shows the two cemented pairs, one on each side of the stop, and marks the seventh element as the plastic-moulded asphere. Those positions agree with Fig. 3 and the surface table. Canon's diagonal angle of view is 51°20′. The patent example specifies f/1.22, given as f/1.224 in Table 1. [Canon specification sheet, p. 1](https://s7d1.scene7.com/is/content/canon/RF45-F12-STM-Lens-Spec-Sheetpdf) · [Canon Camera Museum](https://global.canon/ja/c-museum/product/rf554.html) · [Canon Hong Kong, circular diaphragm](https://hk.canon/en/business/rf45mm-f1-2-stm-sales-start/news)
 
 ## Optical Architecture
 
@@ -61,4 +62,5 @@ L7 has a spherical base on both faces ($K = 0$ in the patent's sag equation) and
 - [Canon RF45mm F1.2 STM detailed specifications](https://s7d1.scene7.com/is/content/canon/RF45-F12-STM-Lens-Spec-Sheetpdf). Optical and mechanical specifications, p. 1.
 - [Canon Japan specifications and optical section](https://personal.canon.jp/product/camera/rf/rf45-f12/spec) and [Canon Camera Museum optical section](https://global.canon/ja/c-museum/wp-content/uploads/2026/12/rf554-lens-construction.png). Lens layout and asphere placement.
 - [Canon Camera Museum product record](https://global.canon/ja/c-museum/product/rf554.html). Product specifications and plastic-moulded asphere.
+- [Canon Hong Kong sales announcement](https://hk.canon/en/business/rf45mm-f1-2-stm-sales-start/news). Circular nine-blade diaphragm.
 - [OpticalLimits review](https://opticallimits.com/canon/canon-rf/canon-rf-45mm-f-1-2-stm-review/). Wide-open shading measurements.

@@ -36,7 +36,7 @@ The drawing suggests L4 is about 1.19 mm thick, compared with 1.82 mm in the tab
 
 ## Corrections, 2026-12-22
 
-The prescription tables are reproduced as printed. The model follows the full f/2.92 design aperture and the APS-C field, with clear radii from the optical section and the S5 clearance allowance described above. Sigma's f/2.8–22 range, seven blades and 0.121 m wide-end minimum are product specifications. The modeled near limit follows the patent and runs from approximately 0.809 m at wide to 2.004 m at tele. [Sigma specifications](https://www.sigma-global.com/en/lenses/c021_18_50_28/)
+The prescription tables are reproduced as printed. The model follows the full f/2.92 design aperture and the APS-C field, with clear radii from the optical section and the S5 clearance allowance described above. Sigma's f/2.8–22 range, seven blades and minimum focus of 0.121 m wide and 0.30 m telephoto are product specifications. The modeled near limit follows the patent and runs from approximately 0.809 m at wide to 2.004 m at tele. [Sigma specifications](https://www.sigma-global.com/en/lenses/c021_18_50_28/)
 
 ## Remaining Questions
 

@@ -40,7 +40,7 @@ const LENS_DATA = {
       design: 2.92,
     },
     closeFocusM: {
-      marketing: 0.121,
+      marketing: [0.121, 0.3],
     },
   },
   source: {
@@ -52,6 +52,7 @@ const LENS_DATA = {
     patentYear: 2022,
     authors: ["Keigo Ikeda"],
     assignees: ["Sigma Corporation"],
+    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -634,6 +635,7 @@ const LENS_DATA = {
     fStops: [2.8, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
     blades: 7,
+    bladeRoundedness: 1,
   },
   groups: [
     {

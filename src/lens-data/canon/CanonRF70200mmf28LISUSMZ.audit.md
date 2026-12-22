@@ -36,7 +36,7 @@ Canon’s optical section fits Numerical Example 1 to 0.19 mm RMS, with a maximu
 
 - The surface table is reproduced as printed. Its effective-diameter column is halved for the 34 refracting clear radii. Paragraph [0064] calls the effective dimension a radius, but the table heading and the axial marginal heights at the long end support diameters. The S13–S14 clear rims occupy about 91.1% of their 3.46 mm axial gap. The geometry allowance of 91.2% preserves those printed radii with positive separation.
 - The half-angles of 16.72°, 10.21° and 6.36° in the summary table are the angles calculated from image height and focal length. Table 3 gives the real ray angles for the 21.64 mm image height.
-- The model uses the patent’s f/2.90 prescription and infinity spacings. The production stop scale runs from f/2.8 to f/22. Canon’s 0.49 m minimum distance is recorded as a product specification. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf544.html)
+- The model uses the patent’s f/2.90 prescription and infinity spacings. The production stop scale runs from f/2.8 to f/22. Canon’s minimum distances of 0.49 m at 70 mm and 0.68 m at 200 mm are recorded as product specifications. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf544.html)
 
 ## Remaining Questions
 

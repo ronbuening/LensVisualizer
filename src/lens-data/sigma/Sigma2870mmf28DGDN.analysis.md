@@ -37,7 +37,7 @@ The prescription is in millimetres. The three printed infinity positions are 28.
 | Patent aperture              |     f/2.92 |     f/2.92 |     f/2.92 |
 | Patent full diagonal field   |     75.92° |     56.06° |     33.85° |
 
-The patent gives a 21.63 mm image height, the full-frame corner to the precision of the table. The axial marginal ray and the corner chief ray clear the model’s rims at every zoom position checked. Some of the off-axis pupil is vignetted. Sigma specifies the production lens as 28–70 mm at f/2.8, with a 75.4°–34.3° angle of view and a rounded nine-blade diaphragm that closes to f/22. [Sigma specifications](https://www.sigma-global.com/en/lenses/c021_28_70_28/)
+The patent gives a 21.63 mm image height, the full-frame corner to the precision of the table. The axial marginal ray and the corner chief ray clear the model’s rims at every zoom position checked. Some of the off-axis pupil is vignetted. Sigma specifies the production lens as 28–70 mm at f/2.8, with a 75.4°–34.3° angle of view, a rounded nine-blade diaphragm that closes to f/22 and a 67 mm filter. It went on sale in L-Mount and Sony E on March 12, 2021. [Sigma specifications](https://www.sigma-global.com/en/lenses/c021_28_70_28/) · [Sigma announcement](https://www.sigma-global.com/jp/news/2021/02/24/13500/)
 
 ## Element-by-Element Analysis
 
@@ -184,5 +184,5 @@ Both faces of L4, L12 and L13 are aspherical. The patent tabulates $K$ directly 
 ## Sources
 
 - Yutaka Kamimura, _Large-aperture Zoom Lens_, ¶0100–0109, ¶0141–0154 and Figs. 15–21. [JP 2022-067732 A](https://patents.google.com/patent/JP2022067732A/en)
-- Sigma, 28–70mm F2.8 DG DN Contemporary. [Product specifications](https://www.sigma-global.com/en/lenses/c021_28_70_28/) · [Construction drawing](https://www.sigma-global.com/lenses/images/c021_28_70_28_specification_01.png)
+- Sigma, 28–70mm F2.8 DG DN Contemporary. [Product specifications](https://www.sigma-global.com/en/lenses/c021_28_70_28/) · [Construction drawing](https://www.sigma-global.com/lenses/images/c021_28_70_28_specification_01.png) · [Announcement](https://www.sigma-global.com/jp/news/2021/02/24/13500/)
 - Yutaka Kamimura, _Large-aperture Zoom Lens and Image Capturing Device Having the Same_, Examples 5 and 6. [JP 2021-071677 A](https://patents.google.com/patent/JP2021071677A/en)

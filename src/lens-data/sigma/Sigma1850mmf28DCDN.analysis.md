@@ -28,7 +28,9 @@ The patent divides the optics into six zoom groups with positive, negative, posi
 
 From wide to tele, the G1–G2 gap grows from 1.2000 to 18.0097 mm and the gap between G2 and the iris shrinks from 12.5837 to 1.7000 mm. G2 reverses once during zooming. G3 and G5 share a path and their axial separation is constant. G6 stays fixed relative to the image plane. The full track grows from 91.81 to 114.15 mm. The iris lies 1.20 mm in front of S12 and moves with G3. [Patent, ¶0067 and pp. 17–19](https://patents.google.com/patent/JP2022138408A/en)
 
-The patent gives focal lengths of 18.60, 30.00 and 48.50 mm, all at f/2.92. Sigma specifies 18–50 mm at f/2.8, stopping down to f/22 with a seven-blade rounded diaphragm. The patent's full fields at an image height of 14.20 mm are 79.10°, 49.37° and 31.20°. Sigma states 76.5°–31.7° for L, Sony E and Fujifilm X mounts and 73.4°–30.0° for Canon RF. The model uses the printed back focus of 17.6476 mm and covers the 14.175 mm APS-C corner. [Patent](https://patents.google.com/patent/JP2022138408A/en) · [Sigma specifications](https://www.sigma-global.com/en/lenses/c021_18_50_28/)
+The patent gives focal lengths of 18.60, 30.00 and 48.50 mm, all at f/2.92. Sigma specifies 18–50 mm at f/2.8, stopping down to f/22 with a seven-blade rounded diaphragm and a 55 mm filter. The patent's full fields at an image height of 14.20 mm are 79.10°, 49.37° and 31.20°. Sigma states 76.5°–31.7° for L, Sony E and Fujifilm X mounts and 73.4°–30.0° for Canon RF. The model uses the printed back focus of 17.6476 mm and covers the 14.175 mm APS-C corner. [Patent](https://patents.google.com/patent/JP2022138408A/en) · [Sigma specifications](https://www.sigma-global.com/en/lenses/c021_18_50_28/)
+
+Sigma released the L-Mount and Sony E versions on October 29, 2021. The Fujifilm X version followed in December 2022 and the Canon RF version on July 11, 2024. [2021 announcement](https://www.sigma-global.com/jp/news/2021/10/19/16933/) · [Fujifilm X announcement](https://www.sigma-global.com/en/news/2022/11/14/19300/) · [Canon RF announcement](https://www.sigma-global.com/en/news/2024/06/25/010448/)
 
 ## Element-by-Element Breakdown
 
@@ -120,5 +122,5 @@ Figure 1 gives the clear radii. The iris radius is calculated for f/2.92, and S5
 ## Sources
 
 - Keigo Ikeda, _Image-forming optical system_, JP 2022-138408 A, Fig. 1 and Numerical Example 1. [Publication](https://patents.google.com/patent/JP2022138408A/en)
-- Sigma Corporation, _18–50mm F2.8 DC DN | Contemporary_. [Specifications](https://www.sigma-global.com/en/lenses/c021_18_50_28/) · [Construction diagram](https://www.sigma-global.com/lenses/c021_18_50_28_specification_01.png)
+- Sigma Corporation, _18–50mm F2.8 DC DN | Contemporary_. [Specifications](https://www.sigma-global.com/en/lenses/c021_18_50_28/) · [Construction diagram](https://www.sigma-global.com/lenses/c021_18_50_28_specification_01.png) · [2021 announcement](https://www.sigma-global.com/jp/news/2021/10/19/16933/) · [Fujifilm X announcement](https://www.sigma-global.com/en/news/2022/11/14/19300/) · [Canon RF announcement](https://www.sigma-global.com/en/news/2024/06/25/010448/)
 - Keigo Ikeda, _Imaging optical system_, JP 2022-158386 A, Numerical Example 1, for comparison. [Publication](https://patents.google.com/patent/JP2022158386A/en)

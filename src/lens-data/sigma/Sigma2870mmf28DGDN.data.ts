@@ -27,7 +27,13 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["l-mount", "sony-fe"],
     imageFormat: "135-full-frame",
-    specs: ["16 ELEMENTS / 12 GROUPS", "3 ASPHERICAL ELEMENTS", "DESIGN f = 28.81–67.69 mm", "DESIGN F/2.92"],
+    specs: [
+      "16 ELEMENTS / 12 GROUPS",
+      "3 ASPHERICAL ELEMENTS",
+      "2 FLD / 2 SLD ELEMENTS",
+      "DESIGN f = 28.81–67.69 mm",
+      "DESIGN F/2.92",
+    ],
     elementCount: 16,
     groupCount: 12,
     focalLengthMm: {
@@ -39,7 +45,7 @@ const LENS_DATA = {
       design: 2.92,
     },
     closeFocusM: {
-      marketing: 0.19,
+      marketing: [0.19, 0.38],
     },
   },
   source: {
@@ -655,6 +661,7 @@ const LENS_DATA = {
     fStops: [2.8, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
     blades: 9,
+    bladeRoundedness: 1,
   },
   checks: {
     gapSagFrac: 0.995,

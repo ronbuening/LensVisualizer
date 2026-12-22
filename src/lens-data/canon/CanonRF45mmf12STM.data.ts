@@ -119,7 +119,7 @@ const LENS_DATA = {
       id: 7,
       name: "L7",
       label: "L7 Aspherical",
-      type: "Negative Meniscus",
+      type: "Negative Meniscus (2× Asph)",
       role: "Weak negative corrector with two aspherical faces",
       nd: 1.53504,
       vd: 55.7,
@@ -200,12 +200,13 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 1e15,
     description:
-      "Infinity focus only. The patent describes the movement of L1–L8 and the stop and gives no near-focus spacings.",
+      "Infinity focus only. L1–L8 and the stop move toward the subject for close focus while L9 stays fixed. The patent gives no near-focus spacings.",
   },
   aperture: {
     nominalFNumber: 1.224,
     fStops: [1.2, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16],
     blades: 9,
+    bladeRoundedness: 1,
   },
   projection: { kind: "rectilinear", fullFieldDeg: 52.08, maxTraceFieldDeg: 26.04 },
   groups: [

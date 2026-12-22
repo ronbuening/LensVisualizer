@@ -35,7 +35,7 @@ The printed apertures determine the iris radii of 8.73, 8.82 and 8.94 mm at the 
 
 Numerical Example 1 strongly matches the section in Canon’s entry for the March 1998 EF 55–200 mm USM. The section agrees to 0.24 mm RMS in axial vertex position at wide, with a scale consistent with Canon’s 97 mm length. The next closest drawing by position, Example 3, differs by 1.08 mm RMS and has 12 elements. Example 2 gives 1.25 mm RMS and Example 4 gives 1.79 mm RMS with 11 elements. Canon’s 13 air-spaced elements and five zoom groups with three moving groups support the identification. [Canon Camera Museum, specifications and block diagram](https://global.canon/en/c-museum/product/ef343.html)
 
-Each published index matches the corresponding Ohara catalog value to the printed digits. The largest absolute Abbe-number difference is 0.04. The matches establish equivalent catalog dispersion. Canon specifies lead-free glass, six diaphragm blades, 1.2 m closest focus, 0.21× maximum magnification and a minimum aperture range of f/22–27. The listed stops run through f/22. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef343.html)
+Each published index matches the corresponding Ohara catalog value to the printed digits. The largest absolute Abbe-number difference is 0.04. The matches establish equivalent catalog dispersion. Canon specifies lead-free glass, six diaphragm blades, 1.2 m closest focus, 0.21× maximum magnification and a minimum aperture range of f/22–27. The listed stops run through f/27. [Canon Camera Museum](https://global.canon/en/c-museum/product/ef343.html)
 
 ## Corrections, 2026-12-22
 

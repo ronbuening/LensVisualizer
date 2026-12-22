@@ -24,14 +24,14 @@ const LENS_DATA = {
     specs: [
       "16 ELEMENTS / 10 GROUPS",
       "4 ASPHERICAL ELEMENTS",
-      "3 ED ELEMENTS",
-      "DESIGN f = 16.46–48.58 mm",
+      "3 ED + 1 ANOMALOUS-DISPERSION ELEMENT",
+      "DESIGN f = 16.5–48.6 mm",
       "DESIGN F/2.9",
     ],
     elementCount: 16,
     groupCount: 10,
     focalLengthMm: {
-      design: [16.46, 48.58],
+      design: [16.5, 48.6],
       marketing: [16, 50],
     },
     fNumber: {
@@ -52,6 +52,7 @@ const LENS_DATA = {
     patentYear: 2021,
     authors: ["Takahiro Nakayama", "Tomoya Koga"],
     assignees: ["Ricoh Co., Ltd."],
+    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -680,7 +681,7 @@ const LENS_DATA = {
     ],
   },
   focus: {
-    closeFocusM: 0.3,
+    closeFocusM: 1e15,
     keyframes: [0, 1],
     description:
       "Infinity only. The patent moves G3 toward the object for closer focus and prints only infinity spacings. Ricoh specifies a minimum focusing distance of 0.30 m.",
@@ -920,6 +921,7 @@ const LENS_DATA = {
     fStops: [2.8, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
     blades: 9,
+    bladeRoundedness: 1,
   },
   groups: [
     {

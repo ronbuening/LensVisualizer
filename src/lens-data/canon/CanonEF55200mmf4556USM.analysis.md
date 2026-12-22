@@ -3,6 +3,7 @@
 ## Patent Reference and Design Identification
 
 **Patent:** JP H11-133304 A\
+**Application Number:** 特願平9-316068\
 **Title:** Zoom Lens (ズームレンズ)\
 **Filed:** October 30, 1997\
 **Published:** May 21, 1999\
@@ -10,7 +11,7 @@
 **Assignee:** Canon Inc.\
 **Example details:** 数値実施例1, prescription on page 5, Figure 1 and Figures 5–8
 
-Canon introduced the original EF 55–200 mm f/4.5–5.6 USM in March 1998 for the EOS IX series and lists it as compatible with 35 mm EOS cameras. The model represents that version. Canon lists the II USM as a separate September 2003 release. [Canon Camera Museum, original lens](https://global.canon/en/c-museum/product/ef343.html) · [Canon Camera Museum, II USM](https://global.canon/en/c-museum/product/ef375.html)
+Canon introduced the original EF 55–200 mm f/4.5–5.6 USM in March 1998 for the EOS IX series and lists it as compatible with 35 mm EOS cameras. That lens has six diaphragm blades, a minimum aperture of f/22–27 and a 52 mm filter thread. The model represents that version. Canon lists the II USM as a separate September 2003 release. [Canon Camera Museum, original lens](https://global.canon/en/c-museum/product/ef343.html) · [Canon Camera Museum, II USM](https://global.canon/en/c-museum/product/ef375.html)
 
 1. Canon’s section and Numerical Example 1 show 13 spherical, air-spaced elements in five zoom groups. Canon lists 13 elements in 13 groups because each element is a separate optical component. The iris sits in front of the middle moving group in both drawings.
 2. At the wide end, the axial positions in the example agree with Canon’s section to 0.24 mm RMS after aligning and scaling the drawings. Example 2 also has 13 elements, with 1.25 mm RMS disagreement. Examples 3 and 4 have 12 and 11 elements and give 1.08 and 1.79 mm RMS disagreement, respectively.
@@ -26,7 +27,7 @@ From wide to tele, G1, G3 and G5 move toward the object while G2 and G4 stay ess
 
 The patent prints four variable gaps at 56.93, 96.79 and 193.02 mm. The model uses those gaps as printed. At the 27 intermediate positions, the first three gaps follow a smooth path through the printed values, and the G4–G5 spacing is solved for infinity focus with G4’s distance from the image plane carried through from the printed positions. The paraxial image plane is within 0.02 mm of its fixed position across the zoom after rounding. The lens-to-image distances at the three printed positions are 40.55, 46.74 and 64.40 mm from the rear glass vertex.
 
-The table gives f/4.68 and f/5.88 at the ends, and Figure 5B gives f/5.1 at the intermediate position. The iris radius is calculated from those apertures and varies smoothly between them. Clear radii come from Figure 1, with reductions for clearance between adjacent surfaces and a small extension of the curved aperture at surface 14 to clear the axial beam. The full-frame corner chief ray clears the glass at all zoom positions shown. The computed focal lengths at the printed positions are 56.94, 96.82 and 193.06 mm.
+The table gives f/4.68 and f/5.88 at the ends, and Figure 5B gives f/5.1 at the intermediate position. The iris radius is calculated from those apertures and varies smoothly between them. Clear radii come from Figure 1, with reductions for clearance between adjacent surfaces and a small extension of the curved aperture at surface 14 to clear the axial beam. The full-frame corner chief ray clears the glass at all zoom positions shown. At the printed positions the model traces to 56.94, 96.82 and 193.06 mm.
 
 ## Element-by-Element Analysis
 
