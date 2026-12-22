@@ -42,6 +42,8 @@ The patent example strongly matches the production section, with a 0.30 mm RMS a
 
 The table is reproduced as printed, with the fixed image plane and figure-derived clear radii described above. The diaphragm scale and seven-blade count follow the production lens. The maximum aperture in the optical model is f/2.925. Nikon marked the lens f/2.8. [Nikon specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_nikkor_18mm_f28d/spec.html), [Nikon manual, pp. 1–2](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/AF/AF18mm_f2.8.pdf)
 
+The lens accepts teleconverters. Nikon's chart lists the TC-14, TC-14A, TC-200 and TC-201 as usable without autofocus, and the manual names the TC-201 and TC-14A. With the modeled TC-200 the smallest air gap between lens and converter is 0.90 mm, and the format corner is reached at infinity. The modeled TC-14 does not fit, because it needs the lens image 48.97 mm behind its first vertex and the lens has 37.77 mm of back focus. [Nikon teleconverter chart, p. 1](https://service.nikonrepair.eu/article_files/46818/TC_EN.pdf#page=1), [Nikon manual, p. 1](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/AF/AF18mm_f2.8.pdf#page=1)
+
 ## Remaining Questions
 
 - The original production prescription, glass melts and measured clear radii remain undocumented. In particular, the historical lens may have used a different glass at L4.

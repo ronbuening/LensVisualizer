@@ -38,9 +38,10 @@ No public Tokina section drawing was found for comparison with the 16-element co
 
 ## Corrections, 2026-12-22
 
-The prescription table is reproduced as printed after the length conversion. The f/3.5–4.5 product aperture range, f/22 minimum aperture, six-blade diaphragm, 1.6 m minimum focus distance, full-frame format and seven SLR mounts are Tokina’s specifications. The optical calculation uses the patent’s f/3.6–4.65 and infinity spacings. The aperture buttons between the published limits use standard whole-stop values. [Tokina AT-X 352](https://tokinalens.com/product/at_x_352/)
+The prescription table is reproduced as printed after the length conversion. The f/3.5–4.5 product aperture range, f/22 minimum aperture, six-blade diaphragm, 1.6 m minimum focus distance, full-frame format and seven SLR mounts are Tokina’s specifications. The optical calculation uses the patent’s f/3.6–4.65 and infinity spacings. The 1.6 m distance is recorded as product data, and the near end of the focus scale is left unmodeled. The aperture buttons between the published limits use standard whole-stop values. [Tokina AT-X 352](https://tokinalens.com/product/at_x_352/)
 
 ## Remaining Questions
 
 - A factory section would establish the production radii, clear apertures, iris position and cemented interfaces.
+- Tokina dates the AT-X series to 1981 and names this lens among its representative models. The lens’s own release year remains undocumented. [Tokina company history](https://tokinalens.com/about/)
 - The production glass melts, factory zoom cam and macro-group spacings remain undocumented. The maker’s specifications give the aperture limits and leave the intermediate ring markings unspecified.

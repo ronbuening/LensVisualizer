@@ -23,6 +23,7 @@ const LENS_DATA = {
     imageFormat: "135-full-frame",
     elementCount: 13,
     groupCount: 10,
+    acceptsTeleconverters: true,
     focalLengthMm: {
       marketing: 18,
       design: 18.43,

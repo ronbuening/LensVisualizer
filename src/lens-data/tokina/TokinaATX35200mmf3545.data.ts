@@ -721,7 +721,7 @@ const LENS_DATA = {
     ],
   },
   focus: {
-    closeFocusM: 1.6,
+    closeFocusM: 1e15,
     description:
       "Infinity focus only. The patent identifies G1 as the focusing group and gives no near-focus spacings. Tokina specifies a minimum focus distance of 1.6 m.",
   },

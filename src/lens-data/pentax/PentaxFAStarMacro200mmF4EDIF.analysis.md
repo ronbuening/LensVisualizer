@@ -3,11 +3,12 @@
 ## Patent Reference and Design Identification
 
 **Patent:** [US 6,359,739 B1](https://patents.google.com/patent/US6359739B1/en)\
+**Application Number:** 09/608,009\
 **Title:** Macro lens system\
-**Inventors:** Takayuki Sensui\
+**Inventor:** Takayuki Sensui\
 **Assignee:** Asahi Kogaku Kogyo Co., Ltd.\
 **Filed:** June 30, 2000, claiming Japanese priority of July 2, 1999\
-**Published:** March 19, 2002\
+**Granted:** March 19, 2002\
 **Example details:** Table 5 in column 9 and Figs. 25–30
 
 Embodiment 5 is a strong match for the FA* Macro. It has the same 12 elements in nine air-spaced groups as Ricoh’s section, including three cemented pairs and the iris immediately behind the third optical group at infinity. Across 21 glass vertices it differs from the section by 0.31 mm RMS. Embodiment 3 is the next closest at 0.96 mm RMS, and it puts the iris ahead of the third group. The calculated focus distances of 0.69886 m at 1:2 and 0.51401 m at 1:1 agree with the 0.7 m and 0.514 m in the Pentax manual. [Ricoh’s construction and specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [Pentax Lens Operating Manual, p. 24](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=26)
@@ -89,7 +90,7 @@ Between the printed states, the model takes d17 as a quadratic in magnification 
 
 ## Diaphragm and Field
 
-Table 5 places the iris 38.984 mm ahead of surface 18 and the film plane 57.28 mm behind surface 21. Paraxial infinity focus lies 0.006 mm behind the printed plane. The iris openings are calculated. Set approximately f/5.2 at 1:2 and f/6.2 at 1:1 to reproduce the patent’s working apertures. The model’s aperture control is independent of focus. Ricoh lists f/4 with a minimum aperture of f/32. [Ricoh specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html)
+Table 5 places the iris 38.984 mm ahead of surface 18 and the film plane 57.28 mm behind surface 21. Paraxial infinity focus lies 0.006 mm behind the printed plane. The iris openings are calculated. Set approximately f/5.2 at 1:2 and f/6.2 at 1:1 to reproduce the patent’s working apertures. The model’s aperture control is independent of focus. Ricoh lists f/4 with a minimum aperture of f/32 and a 67 mm filter. [Ricoh specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html)
 
 The clear radii follow Fig. 25. The 21.65 mm full-frame corner is reached at a 6.16° half-field at infinity, close to the patent’s 6.17°. The corner chief ray also clears the lens at both printed close-focus states. The clear radii support useful estimates of mechanical vignetting, with the precision limited by the drawing.
 
@@ -97,4 +98,4 @@ The clear radii follow Fig. 25. The 21.65 mm full-frame corner is reached at a 6
 
 - [US 6,359,739 B1, *Macro lens system*](https://patents.google.com/patent/US6359739B1/en), Table 5, Figs. 25–30 and Table 7.
 - [Ricoh Imaging, discontinued 35 mm lenses](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html), FA* Macro 200 mm section and [construction drawing](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/m-fam200f4.jpg).
-- Pentax, [*Lens Operating Manual*, p. 24](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=26) for focus distances and [p. 8](https://manuals.plus/m/b487494767a348f773593bcc27a5552803d01695d642dc138b7180b2c531000f.pdf#page=10) for the full-stop scale.
+- Pentax, [*Lens Operating Manual*, p. 24](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=26) for focus distances and [p. 8](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=10) for the full-stop scale.

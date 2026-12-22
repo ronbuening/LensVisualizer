@@ -36,7 +36,7 @@ The surface geometry clears throughout the focus travel. The infinity aperture i
 
 Embodiment 5 strongly matches Ricoh’s FA* Macro section. The section shows the 12 elements, three cemented pairs, ED at L2 and L3, high-index low-dispersion glass at L6 and anomalous low-dispersion glass at L9. Vertex differences for Embodiments 1–6 are 2.81, 2.57, 0.96, 2.02, 0.31 and 1.62 mm RMS, respectively. Embodiments 1, 2 and 4 have different element counts, so only corresponding surfaces enter those comparisons. The drawn iris lies about 120.8 mm from the front vertex. Table 5 places it at 119.6 mm. Embodiments 3, 4 and 6 place it between 81 and 83 mm, ahead of G3. [Ricoh construction and product specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html)
 
-Ricoh specifies 12 elements in nine groups and life-size reproduction at 0.514 m. The manual also gives 0.7 m at 1:2, in agreement with the calculated distances. A maker blade count was unavailable. The full-stop scale spans f/4–32. [Pentax Lens Operating Manual, p. 24](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=26) · [Pentax Lens Operating Manual, p. 8](https://manuals.plus/m/b487494767a348f773593bcc27a5552803d01695d642dc138b7180b2c531000f.pdf#page=10)
+Ricoh specifies 12 elements in nine groups and life-size reproduction at 0.514 m. The manual also gives 0.7 m at 1:2, in agreement with the calculated distances. A maker blade count was unavailable. The full-stop scale spans f/4–32. [Pentax Lens Operating Manual, p. 24](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=26) · [Pentax Lens Operating Manual, p. 8](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=10)
 
 ## Corrections, 2026-12-22
 

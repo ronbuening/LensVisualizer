@@ -19,6 +19,8 @@ No public Tokina section drawing was found for comparison with the 16-element co
 
 The agreements support a strong identification. The factory prescription, including the doublet positions and glass specifications, remains unconfirmed. [Tokina AT-X 352](https://tokinalens.com/product/at_x_352/) · [Tokina AT-X 525](https://tokinalens.com/product/at_x_525/)
 
+Tokina’s company history dates the AT-X series to 1981 and names the 35–200 mm f/3.5–4.5 among its representative models. The AT-X 352 has a six-blade diaphragm, a minimum aperture of f/22 and a 67 mm filter. [Tokina company history](https://tokinalens.com/about/) · [Tokina AT-X 352](https://tokinalens.com/product/at_x_352/)
+
 ## Optical Architecture
 
 The four moving groups have positive, negative, positive and positive power. G1 is the front focusing group. G2 is the variator and contains two of the three cemented pairs. G3 compensates for image shift during zoom, and G4 is the rear relay. The groups contain 3, 5, 3 and 5 elements respectively. All surfaces are spherical. The patent shows cemented pairs at S9–S11, S12–S14 and S27–S29.
@@ -63,3 +65,4 @@ The patent specifies focusing with the front group, G1. Figures 2–3 include ab
 - [JP S57-161804 A, Zoom Lens System](https://patents.google.com/patent/JPS57161804A/en), Example 1 and Figs. 1–3. The family record lists only the Japanese application and grant.
 - [Tokina AT-X 352](https://tokinalens.com/product/at_x_352/), full-frame format, seven SLR mounts, construction, focal range, aperture range, diaphragm, angle of view, focus and dimensions.
 - [Tokina AT-X 525](https://tokinalens.com/product/at_x_525/), construction, size and optical specifications for the Example 2 comparison.
+- [Tokina company history](https://tokinalens.com/about/), start of the AT-X series.
