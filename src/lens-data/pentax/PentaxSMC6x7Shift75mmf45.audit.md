@@ -25,11 +25,11 @@ All 17 signed radii, 16 axial spacings and nine d-line index and Abbe-number pai
 
 The film plane sits 0.0047 mm behind paraxial focus. The normalized Petzval sum is 0.109, matching the table, and calculated distortion at 42° is −0.88%, close to −0.9% in Fig. 2.
 
-The surface geometry clears the edge-thickness and air-gap checks. The aperture check reaches f/4.5 without a rim or iris limit. The image-circle check finds no undersizing, and the field check reaches 100% of the centered 6×7 corner at 31.2°. At the exact 44.82 mm corner height, the axial marginal ray and corner chief ray clear every glass rim. The traced centered corner transmits 85.7% of the pupil area at f/4.5. At the farthest shifted corner, 64.82 mm from the lens axis, the chief ray passes at 41.1° at f/4.5 and f/8. The meridional ray search did not resolve the lower marginal ray at either corner. The glass rims vignette portions of the off-axis bundle.
+The surface geometry clears the edge-thickness and air-gap checks. The aperture check reaches f/4.5 without a rim or iris limit. The image-circle check finds no undersizing, and the field check reaches 100% of the centered 6×7 corner at 31.2°. At the exact 44.82 mm corner height, the axial marginal ray and corner chief ray clear every glass rim. The traced centered corner transmits 86.5% of the pupil area at f/4.5. At the farthest shifted corner, 64.82 mm from the lens axis, the chief ray passes at 41.1° at f/4.5 and f/8. The meridional ray search did not resolve the lower marginal ray at either corner. The glass rims vignette portions of the off-axis bundle.
 
 ## Values Not Printed in the Patent
 
-- The clear radii are measured from the outlines in Fig. 1. Pentax's section is within about 0.8 mm at most surfaces, with larger differences at surfaces 4, 6 and 12. The drawing also shows edge grooves in L4 and L7 near the full-aperture beam. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7)
+- The clear radii are measured from the outlines in Fig. 1. The drawn arcs match the tabulated radii best if heights in the printed figure are about 2.4% short of the axial scale. Allowing for that would add 0.3 to 0.7 mm to every rim and would bring S1, S2, S13, S14, S16 and S17 within about 0.2 mm of Pentax's section. The radii are kept as read. Pentax's section is within about 0.8 mm at most surfaces, with larger differences at surfaces 4, 6 and 12. The drawing also shows edge grooves in L4 and L7 near the full-aperture beam. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7)
 - The printed entrance-pupil position, EP = 0.466 f, implies an iris 1.014 mm behind surface 8 and 0.786 mm ahead of surface 9. The calculated paraxial iris radius is 11.35 mm at f/4.5.
 - The patent supplies a single infinity state, with no near-focus spacings or travel. The 0.7 m minimum describes the production lens. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7)
 
@@ -41,7 +41,7 @@ Pentax's drawing shows nine elements in eight groups, the same one cemented doub
 
 - The catalog identifies the Pentax 6×7 shift lens with its Pentax 67 mount, 6×7 format, nine elements in eight groups, 75 mm f/4.5 designation and 0.7 m minimum focus. The source names Koichi Kobayashi and Asahi Kogaku Kogyo Co., Ltd. The modeled aperture range extends through the marked f/32 stop. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [Japanese publication](https://patents.google.com/patent/JPS5499427A/en)
 - The symmetric 0.9 mm iris split is replaced by 1.014 mm followed by 0.786 mm to reproduce the printed pupil position. The film plane follows the printed back focus.
-- The earlier estimated radii are replaced by the Fig. 1 values on all 17 glass surfaces. S2 is 24.4 mm. At 24.8 mm, the geometry fails the edge-clearance check against S3. S1 is 29.6 mm, S6 is 17.4 mm and S7 and S8 are 14.8 and 14.7 mm, respectively.
+- The earlier estimated radii are replaced by the Fig. 1 values on all 17 glass surfaces. S2 and S3 are both 24.4 mm, where Fig. 1 draws the two faces meeting. Raising both to 24.6 mm fails the air-gap check. S1 is 29.6 mm, S6 is 17.4 mm and S7 is 14.8 mm.
 - The section labels identify the patent's eight groups and the L6–L7 doublet. L7 is biconcave negative, with a focal length of −25.28 mm in air. All nine element focal lengths follow from the tabulated radii, thicknesses and indices.
 - The rectilinear field follows the patent's ±42° design field. The optical assembly can shift from −20 to +20 mm parallel to the film. Pentax's 61° specification describes the centered diagonal. The infinity prescription is the sole focus state. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [Japanese publication](https://patents.google.com/patent/JPS5499427A/en)
 - The catalog equivalents below supply dispersion curves. Differences are catalog minus patent. The prescription retains the printed indices and Abbe numbers.
@@ -57,6 +57,11 @@ Pentax's drawing shows nine elements in eight groups, the same one cemented doub
 | L7 | Hoya NBFD9 | 0 | 0 |
 | L8 | Ohara S-LAH65 | 0 | −0.030 |
 | L9 | Ohara S-LAL59 | −0.000003 | −0.029 |
+
+2026-12-22 rim review:
+
+- Fig. 1 draws the edges of L4, L7 and L9 as single lines parallel to the axis, at 14.8, 14.3 and 18.35 mm. Both faces of each element now share one clear radius. S8 goes from 14.7 to 14.8 mm, S13 from 14.2 to 14.3 mm and S17 from 18.35 to 18.4 mm. At f/4.5 the centered corner transmits 86.5% of the pupil area, up from 85.7%. The farthest shifted corner still transmits about 55% at f/4.5 and 98% at f/8.
+- Fig. 1 bevels the rear edges of L1 and L3 and the front edge of L6. The diagram joins the two faces of each element with a straight line, so the short flat beside each bevel is not drawn. A vertical flat would add a step that the figure does not show. The other rims agree with a second reading of the figure to about 0.4 mm and are unchanged.
 
 ## Remaining Questions
 
