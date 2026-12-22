@@ -12,11 +12,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Table 6 gives f/3.6, f/4.9 and f/5.9. The intermediate f-numbers follow a smoothly changing iris.
  * The iris radius at each station is calculated from its f-number.
  * The patent places the iris 0.4 mm ahead of S15, moving with G3, so D14 is split at the iris.
- * G2 first moves 0.66 mm toward the image, then toward the subject, as its curved arrow in Fig. 11 shows;
- * the printed widening of the G3–G4 gap requires that turn to hold focus near the wide end.
+ * In the calculated path G2 first moves 0.66 mm toward the image, then toward the subject. The printed
+ * widening of the G3–G4 gap requires such a turn near the wide end, and the arrow in Fig. 11 curves that way.
  *
- * Clear radii follow the glass outlines in Nikon's section. L22 nests in the rear hollow of L21, and L23
- * and L24 nearly touch at the rim there. Allowing 98% of the axial air gap for surface sag preserves
+ * Clear radii follow the glass outlines in Nikon's section. L21 and L22 nearly touch at the rim there,
+ * as do L23 and L24. Allowing 98% of the axial air gap for surface sag preserves
  * these clear radii with about 0.15 mm and 0.01 mm of air at the respective rims.
  * The prescription covers infinity focus.
  */
@@ -123,7 +123,7 @@ const LENS_DATA = {
       vd: 44.2,
       focalLengthMm: -25.955,
       glass: "S-LAH51 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Adds negative power to G2 and nests inside the concave rear face of L21.",
+      role: "Adds negative power to G2 close behind L21.",
     },
     {
       id: 7,

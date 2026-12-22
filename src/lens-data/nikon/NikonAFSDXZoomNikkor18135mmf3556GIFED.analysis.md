@@ -20,9 +20,9 @@ Nikon announced the lens on 9 August 2006 and listed September 2006 availability
 
 The five moving groups have positive, negative, positive, negative and positive power, in that order. G1 converges the incoming beam. G2 varies the focal length and provides internal focusing. G3 reconverges the beam behind the iris. Negative G4 moves between the linked positive groups G3 and G5, and G5 brings the beam to focus. The iris travels with G3, 0.4 mm ahead of S15. The spacing between G3 and G5 stays constant while G4 moves between them, with D19 + D23 equal to 15.37 mm.
 
-Table 6 prints infinity spacings at 18.5, 50 and 131 mm. The 24 intermediate stations and all rear-vertex-to-image distances are calculated for a fixed image plane. G2 first moves 0.66 mm toward the image, reaches its turning point at about 22 mm, then moves toward the subject. The printed gaps and their specified directions of change require that turn near the wide end to hold focus. Fig. 11 shows the same turn with a curved arrow. [US 7,280,286 B2, Example 6](https://patents.google.com/patent/US7280286B2/en#description)
+Table 6 prints infinity spacings at 18.5, 50 and 131 mm. The 24 intermediate stations and all rear-vertex-to-image distances are calculated for a fixed image plane. In the calculated path G2 first moves 0.66 mm toward the image, reaches its turning point at about 22 mm, then moves toward the subject. The printed gaps and their specified directions of change require a turn near the wide end to hold focus. Fig. 11's undimensioned arrow for G2 curves the same way. [US 7,280,286 B2, Example 6](https://patents.google.com/patent/US7280286B2/en#description)
 
-The clear radii follow Nikon's optical outlines, with a small clearance trim at S13. The iris openings are calculated from the patent's f-numbers at the three printed stations, with intermediate values following a smoothly varying iris. At full aperture, the axial beam and the DX corner chief ray pass at every station. The outer part of the corner beam is vignetted. Estimated geometric corner transmission is about 66% at 18.5 mm, 84% at 50 mm and 58% at 131 mm. [Nikon, _NIKKOR Lenses_, p. 10](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
+The clear radii follow Nikon's optical outlines, with a small clearance trim at S13. [Nikon, _NIKKOR Lenses_, p. 10](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6) The iris openings are calculated from the patent's f-numbers at the three printed stations, with intermediate values following a smoothly varying iris. At full aperture, the axial beam and the DX corner chief ray pass at every station. The outer part of the corner beam is vignetted. Estimated geometric corner transmission is about 66% at 18.5 mm, 84% at 50 mm and 58% at 131 mm.
 
 ## Element-by-Element Analysis
 
@@ -44,7 +44,7 @@ nd = 1.69680, νd = 55.5. Glass equivalent J-LAK14 (Hikari). f = +92.19 mm. L12 
 
 ### L22 — biconcave negative
 
-nd = 1.78590, νd = 44.2. Glass equivalent S-LAH51 (Ohara). f = −25.95 mm. The element adds negative power and nests inside the concave rear face of L21.
+nd = 1.78590, νd = 44.2. Glass equivalent S-LAH51 (Ohara). f = −25.95 mm. The element adds negative power. Its rim nearly touches that of L21.
 
 ### L23 — biconvex positive
 
