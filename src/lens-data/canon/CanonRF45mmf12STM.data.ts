@@ -124,7 +124,7 @@ const LENS_DATA = {
       nd: 1.53504,
       vd: 55.7,
       indexReference: "d",
-      glass: "Unmatched (resin, nd 1.53504 / νd 55.7)",
+      glass: "K26R-25 (catalog equivalent; supplier unconfirmed)",
       focalLengthMm: -2104.04,
     },
     {

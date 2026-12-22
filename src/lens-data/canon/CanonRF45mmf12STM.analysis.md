@@ -27,21 +27,21 @@ The patent's tabulated 24.54° half-angle is the angle obtained from $\arctan(20
 
 The focal lengths below are for isolated elements in air at the d line.
 
-| Element | Shape                  | nd / νd        | Catalog equivalent |                                    Focal length (mm) | Optical role                                                                                                        |
-| ------- | ---------------------- | -------------- | ------------------ | ---------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------- |
-| L1      | Biconvex positive      | 1.91082 / 35.3 | Hoya TAFD35        |                                               +48.89 | Converging front member of the first cemented pair.                                                                 |
-| L2      | Biconcave negative     | 1.68893 / 31.1 | Ohara S-TIM28      |                                               −84.57 | More dispersive member of the front pair, which the patent associates with correction of lateral colour.            |
-| L3      | Positive meniscus      | 1.91082 / 35.3 | Hoya TAFD35        |                                               +54.81 | Adds positive power ahead of the negative meniscus by the stop.                                                     |
-| L4 | Negative meniscus | 1.71338 / 26.0 | Unmatched | −36.54 | Forms the object-side wall of the central air space. |
-| L5      | Biconcave negative     | 1.75575 / 24.7 | Hikari J-SFH5      |                                               −15.87 | Forms the image-side wall of the central air space and supplies the strongly dispersive half of the second doublet. |
-| L6      | Biconvex positive      | 1.91082 / 35.3 | Hoya TAFD35        |                                               +19.21 | Converging member of the rear doublet, which the patent associates with correcting axial colour.                    |
-| L7      | Weak negative meniscus | 1.53504 / 55.7 | Unmatched resin    |                                             −2104.04 | Carries both aspherical surfaces with little paraxial power.                                                        |
-| L8      | Biconvex positive      | 1.83481 / 42.7 | Ohara S-LAH55VS    |                                               +48.76 | Supplies positive power at the back of B2a.                                                                         |
-| L9 (Lr) | Positive meniscus      | 1.69680 / 55.5 | Ohara S-LAL14      |                                              +131.28 | Forms the fixed rear unit B2b.                                                                                      |
+| Element | Shape                  | nd / νd        | Catalog equivalent | Focal length (mm) | Optical role                                                                                                        |
+| ------- | ---------------------- | -------------- | ------------------ | ----------------: | ------------------------------------------------------------------------------------------------------------------- |
+| L1      | Biconvex positive      | 1.91082 / 35.3 | Hoya TAFD35        |            +48.89 | Converging front member of the first cemented pair.                                                                 |
+| L2      | Biconcave negative     | 1.68893 / 31.1 | Ohara S-TIM28      |            −84.57 | More dispersive member of the front pair, which the patent associates with correction of lateral colour.            |
+| L3      | Positive meniscus      | 1.91082 / 35.3 | Hoya TAFD35        |            +54.81 | Adds positive power ahead of the negative meniscus by the stop.                                                     |
+| L4      | Negative meniscus      | 1.71338 / 26.0 | Unmatched          |            −36.54 | Forms the object-side wall of the central air space.                                                                |
+| L5      | Biconcave negative     | 1.75575 / 24.7 | Hikari J-SFH5      |            −15.87 | Forms the image-side wall of the central air space and supplies the strongly dispersive half of the second doublet. |
+| L6      | Biconvex positive      | 1.91082 / 35.3 | Hoya TAFD35        |            +19.21 | Converging member of the rear doublet, which the patent associates with correcting axial colour.                    |
+| L7      | Weak negative meniscus | 1.53504 / 55.7 | K26R-25 resin      |          −2104.04 | Carries both aspherical surfaces with little paraxial power.                                                        |
+| L8      | Biconvex positive      | 1.83481 / 42.7 | Ohara S-LAH55VS    |            +48.76 | Supplies positive power at the back of B2a.                                                                         |
+| L9 (Lr) | Positive meniscus      | 1.69680 / 55.5 | Ohara S-LAL14      |           +131.28 | Forms the fixed rear unit B2b.                                                                                      |
 
 ## Glass Identification
 
-The patent gives helium d-line indices and Abbe numbers. Hoya TAFD35 occurs at three positive elements, including one member of each cemented pair. L5 has the lowest Abbe number and provides a large dispersion difference against L6. The filter block's 1.51633 / 64.1 pair matches Ohara S-BSL7. The catalog curves estimate wavelength-dependent refraction from those published coordinates. Canon's production suppliers, melts and resin grade remain unconfirmed.
+The patent gives helium d-line indices and Abbe numbers. Hoya TAFD35 occurs at three positive elements, including one member of each cemented pair. L5 has the lowest Abbe number and provides a large dispersion difference against L6. The filter block's 1.51633 / 64.1 pair matches Ohara S-BSL7. The L7 pair matches the published curve of the optical resin K26R-25. The catalog curves estimate wavelength-dependent refraction from those published coordinates. Canon's production suppliers, melts and resin grade remain unconfirmed.
 
 ## Focus Mechanism
 

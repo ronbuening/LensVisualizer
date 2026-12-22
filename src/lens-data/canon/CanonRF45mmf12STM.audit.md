@@ -28,7 +28,7 @@ The surfaces show no edge interference or axial aperture limit at the stated f-n
 
 - **Iris radius.** Surface 8 is the printed stop position. The 23.43 mm effective diameter corresponds to an 11.715 mm radius. The calculated real axial marginal ray meets the stop at 11.716 mm at f/1.224. Paraxial stop sizing from the same f-number gives 11.909 mm. The model uses the latter iris sizing with the printed lens and filter clear radii.
 - **Focus and magnification.** The patent describes forward motion of L1–L8 with the stop and a fixed L9. The only tabulated state is infinity. The magnification quoted for comparison with Canon is calculated at 0.45 m from object to image.
-- **Dispersion curves.** L1, L3 and L6 match Hoya TAFD35. L2 matches Ohara S-TIM28, L5 Hikari J-SFH5, L8 Ohara S-LAH55VS, L9 Ohara S-LAL14 and the filter Ohara S-BSL7. All six catalog rows agree within 0.0001 in nd and 0.15 in νd. L4 and the L7 resin retain their printed material pairs without a catalog grade assignment.
+- **Dispersion curves.** L1, L3 and L6 match Hoya TAFD35. L2 matches Ohara S-TIM28, L5 Hikari J-SFH5, L8 Ohara S-LAH55VS, L9 Ohara S-LAL14 and the filter Ohara S-BSL7. The L7 resin matches K26R-25. All seven catalog rows agree within 0.0001 in nd and 0.15 in νd. L4 retains its printed material pair without a catalog grade assignment.
 
 ## Product Identification
 
