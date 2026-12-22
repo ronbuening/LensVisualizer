@@ -2192,4 +2192,24 @@ export const HOYA_GLASS_ENTRIES: readonly GlassEntry[] = [
     source:
       "HOYA Zemax OpticStudio DATA 2026-07-07 including obsolete glasses, C10 NM/CD row; vendor formula-1 polynomial. https://www.hoya-opticalworld.com/common/agf/HOYA20260707_include_obsolete.agf (accessed 2026-11-25).",
   },
+  {
+    name: "FCD10",
+    vendor: "Hoya",
+    polynomial: [2.103249, -0.0050247988, 0.0065323077, 0.00013078405, -6.3652072e-6, 1.9254745e-7],
+    nd: 1.4565,
+    vd: 90.27,
+    PgF: 0.5348,
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707_include_obsolete.agf), discontinued FCD10 fluorocrown row; vendor formula-1 polynomial. Product code 457-903 omitted so bare-code annotations stay on H-FK71.",
+  },
+  {
+    name: "BACD11",
+    vendor: "Hoya",
+    polynomial: [2.4095163, -0.0091904415, 0.012939968, 0.0002346143, -1.1130589e-5, 1.0131863e-6],
+    nd: 1.56384,
+    vd: 60.83,
+    PgF: 0.5408,
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707_include_obsolete.agf), discontinued BACD11 barium crown row; vendor formula-1 polynomial. Product code 564-608 omitted so bare-code annotations stay on N-SK11.",
+  },
 ];
