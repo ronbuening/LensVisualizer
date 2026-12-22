@@ -17,11 +17,12 @@ const LENS_DATA = {
   key: "pentax-smc-6x7-shift-75mm-f45",
   maker: "Pentax",
   name: "PENTAX SMC 6x7 SHIFT 75mm f/4.5",
-  visible: true,
   subtitle: "JP S54-99427 A, Example 1 — Asahi / Kobayashi",
+  visible: true,
   catalog: {
     lensMounts: ["pentax-67"],
     imageFormat: "6x7",
+    specs: ["9 ELEMENTS / 8 GROUPS", "ALL SPHERICAL", "20 mm SHIFT"],
     elementCount: 9,
     groupCount: 8,
     focalLengthMm: {
@@ -32,7 +33,6 @@ const LENS_DATA = {
       marketing: 4.5,
       design: 4.5,
     },
-    specs: ["9 ELEMENTS / 8 GROUPS", "ALL SPHERICAL", "20 mm SHIFT"],
     closeFocusM: {
       marketing: 0.7,
     },
@@ -132,7 +132,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -25.28,
       glass: "NBFD9 (HOYA)",
-      role: "Negative member of the rear doublet, with a strongly powered rear surface.",
+      role: "Negative member of the rear doublet; its strongly curved front face is cemented to L6.",
       cemented: "C1",
     },
     {
@@ -293,13 +293,6 @@ const LENS_DATA = {
     fullFieldDeg: 84,
     maxTraceFieldDeg: 42,
   },
-  doublets: [
-    {
-      text: "C1",
-      fromSurface: "11",
-      toSurface: "13",
-    },
-  ],
   perspectiveControl: {
     shiftRangeMm: [-20, 20],
     tiltRangeDeg: [0, 0],
@@ -345,6 +338,13 @@ const LENS_DATA = {
       text: "G8",
       fromSurface: "16",
       toSurface: "17",
+    },
+  ],
+  doublets: [
+    {
+      text: "C1",
+      fromSurface: "11",
+      toSurface: "13",
     },
   ],
   layout: {

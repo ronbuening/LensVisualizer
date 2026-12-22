@@ -13,7 +13,7 @@
 
 The patent gives 17 spherical radii, 16 axial spacings and nine d-line index and Abbe-number pairs. It specifies f = 100, f/4.5, a field of about ±42° and a back focus of 128.5 in the same units. On a scale of ×0.75, the nominal focal length is 75 mm and the printed back focus places the film plane 96.375 mm behind the last surface. The calculated effective focal length is 75.012 mm and the paraxial back focus is 96.370 mm. Fig. 1 supplies the clear radii. The iris position follows from the entrance-pupil position printed on p. 219. [JP S54-99427 A](https://patents.google.com/patent/JPS5499427A/en)
 
-Pentax lists nine elements in eight groups, a 75 mm focal length, an f/4.5–32 aperture range and a 61° centered diagonal field. Its optical section shows the same sequence of element shapes, including the single cemented pair at L6–L7. Across 15 measured surface vertices, Example 1 fits Pentax's drawing to 0.12 mm RMS. Examples 2 and 3 differ by 2.02 and 2.51 mm RMS, respectively. The dimensional agreement strongly links Example 1 to the production lens. The brochure gives no factory prescription. [Pentax 6x7 System, p. 6x7-6 B](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7)
+Pentax lists nine elements in eight groups, a 75 mm focal length, an f/4.5–32 aperture range and a 61° centered diagonal field. Its optical section shows the same sequence of element shapes, including the single cemented pair at L6–L7. Across 15 measured surface vertices, Example 1 fits Pentax's drawing to 0.12 mm RMS. Examples 2 and 3 differ by 2.02 and 2.51 mm RMS, respectively. The dimensional agreement strongly links Example 1 to the production lens. The brochure gives no factory prescription. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7)
 
 ## Optical Architecture
 
@@ -21,7 +21,7 @@ The patent divides the lens into eight air-separated groups. The first three sin
 
 The diaphragm lies in the 1.80 mm air gap between surfaces 8 and 9. The patent's entrance-pupil position of 0.466 times focal length places it 1.014 mm behind surface 8. Both drawn sections leave the mechanical iris position unmarked.
 
-The complete optical assembly shifts up to 20 mm parallel to the film. The barrel rotates through 360° to select the direction, with detents at 30° intervals. The shift scale marks each millimetre. The modeled ±42° field accommodates the farthest shifted corner. On a 70 × 56 mm frame the corner is 44.82 mm from the centered axis and can be 64.82 mm from the shifted axis, where its chief ray arrives at a 41.1° field angle. Marginal rays vignette at large shifts. Pentax recommends f/8 or f/11 when shooting shifted. [Pentax 6x7 System, p. 6x7-6 B](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [Pentax shift-lens instructions, PDF pp. 3–4](https://www.cameramanuals.org/pentax_pdf/pentax_6x7_shift-75mm.pdf)
+The complete optical assembly shifts up to 20 mm parallel to the film. The barrel rotates through 360° to select the direction, with detents at 30° intervals. The shift scale marks each millimetre. The modeled ±42° field accommodates the farthest shifted corner. On a 70 × 56 mm frame the corner is 44.82 mm from the centered axis and can be 64.82 mm from the shifted axis, where its chief ray arrives at a 41.1° field angle. Marginal rays vignette at large shifts. Pentax recommends f/8 or f/11 when shooting shifted. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [Pentax shift-lens instructions, PDF pp. 3–4](https://www.cameramanuals.org/pentax_pdf/pentax_6x7_shift-75mm.pdf)
 
 ## Element-by-Element Analysis
 
@@ -95,11 +95,10 @@ The printed d-line index and Abbe-number pairs define the prescription. The matc
 
 ## Focus Mechanism
 
-The patent describes the retrofocus layout and gives a single infinity prescription. It specifies neither a focusing motion nor a near-focus spacing or reproduction ratio. The model uses the infinity state for all shift positions. Pentax specifies manual focus and a 0.7 m minimum. The PentaxForums lens database reports 0.14× maximum magnification. [Pentax shift-lens instructions, PDF pp. 1–2](https://www.cameramanuals.org/pentax_pdf/pentax_6x7_shift-75mm.pdf) · [Pentax 6x7 System, p. 6x7-6 B](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [PentaxForums lens database](https://www.pentaxforums.com/lensreviews/SMC-Pentax-67-75mm-F4.5-Shift-Lens.html)
+The patent describes the retrofocus layout and gives a single infinity prescription. It specifies neither a focusing motion nor a near-focus spacing or reproduction ratio. The model uses the infinity state for all shift positions. Pentax specifies manual focus and a 0.7 m minimum. [Pentax shift-lens instructions, PDF pp. 1–2](https://www.cameramanuals.org/pentax_pdf/pentax_6x7_shift-75mm.pdf) · [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7)
 
 ## Sources
 
 - [JP S54-99427 A, Retrofocus lens](https://patents.google.com/patent/JPS5499427A/en), pp. 217–220.
-- [Pentax 6x7 System](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7), p. 6x7-6 B, optical section and specifications.
+- [Pentax 6x7 System](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7), PDF p. 7, optical section and specifications.
 - [SMC Pentax 6x7 Shift 75mm f/4.5 instructions](https://www.cameramanuals.org/pentax_pdf/pentax_6x7_shift-75mm.pdf), PDF pp. 1–4, controls and operation.
-- [PentaxForums lens database](https://www.pentaxforums.com/lensreviews/SMC-Pentax-67-75mm-F4.5-Shift-Lens.html), reproduction ratio.

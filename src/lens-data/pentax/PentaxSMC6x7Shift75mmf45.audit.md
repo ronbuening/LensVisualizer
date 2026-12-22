@@ -2,7 +2,7 @@
 
 ## Source
 
-Koichi Kobayashi's _Retrofocus lens_ (レトロフォーカスレンズ), JP S54-99427 A, was filed on January 21, 1978 by Asahi Kogaku Kogyo Co., Ltd. and published on August 6, 1979. Example 1 is on p. 218, with its pupil position and Seidel coefficients on p. 219. Figures 1 and 2 on p. 220 show the optical section and aberrations. Pentax's dealer brochure provides the production section and dimensions. [Japanese publication](https://patents.google.com/patent/JPS5499427A/en) · [Pentax 6x7 System, p. 6x7-6 B](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7)
+Koichi Kobayashi's _Retrofocus lens_ (レトロフォーカスレンズ), JP S54-99427 A, was filed on January 21, 1978 by Asahi Kogaku Kogyo Co., Ltd. and published on August 6, 1979. Example 1 is on p. 218, with its pupil position and Seidel coefficients on p. 219. Figures 1 and 2 on p. 220 show the optical section and aberrations. Pentax's dealer brochure provides the production section and dimensions. [Japanese publication](https://patents.google.com/patent/JPS5499427A/en) · [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7)
 
 ## Transcription Check
 
@@ -29,21 +29,21 @@ The surface geometry clears the edge-thickness and air-gap checks. The aperture 
 
 ## Values Not Printed in the Patent
 
-- The clear radii are measured from the outlines in Fig. 1. Pentax's section is within about 0.8 mm at most surfaces, with larger differences at surfaces 4, 6 and 12. The drawing also shows edge grooves in L4 and L7 near the full-aperture beam. [Pentax 6x7 System, p. 6x7-6 B](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7)
+- The clear radii are measured from the outlines in Fig. 1. Pentax's section is within about 0.8 mm at most surfaces, with larger differences at surfaces 4, 6 and 12. The drawing also shows edge grooves in L4 and L7 near the full-aperture beam. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7)
 - The printed entrance-pupil position, EP = 0.466 f, implies an iris 1.014 mm behind surface 8 and 0.786 mm ahead of surface 9. The calculated paraxial iris radius is 11.35 mm at f/4.5.
-- The patent supplies a single infinity state, with no near-focus spacings or travel. The 0.7 m minimum describes the production lens. [Pentax 6x7 System, p. 6x7-6 B](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7)
+- The patent supplies a single infinity state, with no near-focus spacings or travel. The 0.7 m minimum describes the production lens. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7)
 
 ## Product Identification
 
-Pentax's drawing shows nine elements in eight groups, the same one cemented doublet and closely matching curvatures and spacings. The axial vertex fit over 15 points gives 0.12 mm RMS for Example 1, with a maximum discrepancy of 0.24 mm. The RMS rises to 2.02 and 2.51 mm for Examples 2 and 3. Fig. 1 likewise fits Example 1 to 0.17 mm RMS. The section and the 75 mm f/4.5 specification provide strong evidence for the link to the production lens. [Pentax 6x7 System, p. 6x7-6 B](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [Japanese publication](https://patents.google.com/patent/JPS5499427A/en)
+Pentax's drawing shows nine elements in eight groups, the same one cemented doublet and closely matching curvatures and spacings. The axial vertex fit over 15 points gives 0.12 mm RMS for Example 1, with a maximum discrepancy of 0.24 mm. The RMS rises to 2.02 and 2.51 mm for Examples 2 and 3. Fig. 1 likewise fits Example 1 to 0.17 mm RMS. The section and the 75 mm f/4.5 specification provide strong evidence for the link to the production lens. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [Japanese publication](https://patents.google.com/patent/JPS5499427A/en)
 
 ## Corrections, 2026-12-22
 
-- The catalog identifies the Pentax 6×7 shift lens with its Pentax 67 mount, 6×7 format, nine elements in eight groups, 75 mm f/4.5 designation and 0.7 m minimum focus. The source names Koichi Kobayashi and Asahi Kogaku Kogyo Co., Ltd. The modeled aperture range extends through the marked f/32 stop. [Pentax 6x7 System, p. 6x7-6 B](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [Japanese publication](https://patents.google.com/patent/JPS5499427A/en)
+- The catalog identifies the Pentax 6×7 shift lens with its Pentax 67 mount, 6×7 format, nine elements in eight groups, 75 mm f/4.5 designation and 0.7 m minimum focus. The source names Koichi Kobayashi and Asahi Kogaku Kogyo Co., Ltd. The modeled aperture range extends through the marked f/32 stop. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [Japanese publication](https://patents.google.com/patent/JPS5499427A/en)
 - The symmetric 0.9 mm iris split is replaced by 1.014 mm followed by 0.786 mm to reproduce the printed pupil position. The film plane follows the printed back focus.
 - The earlier estimated radii are replaced by the Fig. 1 values on all 17 glass surfaces. S2 is 24.4 mm. At 24.8 mm, the geometry fails the edge-clearance check against S3. S1 is 29.6 mm, S6 is 17.4 mm and S7 and S8 are 14.8 and 14.7 mm, respectively.
 - The section labels identify the patent's eight groups and the L6–L7 doublet. L7 is biconcave negative, with a focal length of −25.28 mm in air. All nine element focal lengths follow from the tabulated radii, thicknesses and indices.
-- The rectilinear field follows the patent's ±42° design field. The optical assembly can shift from −20 to +20 mm parallel to the film. Pentax's 61° specification describes the centered diagonal. The infinity prescription is the sole focus state. [Pentax 6x7 System, p. 6x7-6 B](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [Japanese publication](https://patents.google.com/patent/JPS5499427A/en)
+- The rectilinear field follows the patent's ±42° design field. The optical assembly can shift from −20 to +20 mm parallel to the film. Pentax's 61° specification describes the centered diagonal. The infinity prescription is the sole focus state. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [Japanese publication](https://patents.google.com/patent/JPS5499427A/en)
 - The catalog equivalents below supply dispersion curves. Differences are catalog minus patent. The prescription retains the printed indices and Abbe numbers.
 
 | Element | Catalog equivalent | Δnd | Δνd |
