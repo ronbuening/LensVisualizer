@@ -282,10 +282,11 @@ export const BREATHING_OVERLAY: TabOverlaySpec = {
 };
 
 /**
- * @param samples - one lens's breathing series; empty for a fixed-focus lens
+ * @param samples - one lens's breathing series or unavailable result; empty for a fixed-focus lens
  * @returns its focal-length change across the focus range
  */
 export function readBreathingOverlay(samples: AnalysisResult<"computeFocusBreathingSeries">): TabOverlayReading {
+  if ("reason" in samples) return { unavailable: samples.reason };
   const near = samples.at(-1);
   if (!near || samples.length < 2) return { unavailable: "This lens does not focus, so it has no breathing." };
   return {

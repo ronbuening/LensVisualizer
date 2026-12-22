@@ -188,6 +188,22 @@ export function formatShiftTick(value: number): string {
   return value.toFixed(2);
 }
 
+/** Format a tick with enough decimals for its spacing, which is rounded to the chart's tick grid. */
+export function formatTickAtSpacing(value: number, spacing: number): string {
+  const decimals = roundTick(spacing).toString().split(".")[1]?.length ?? 0;
+  return value === 0 ? "0" : value.toFixed(decimals);
+}
+
+/** Keep existing labels when they already distinguish every tick. */
+export function distinctTickFormatter(
+  ticks: readonly number[],
+  spacing: number,
+  compact: (tick: number) => string,
+): (tick: number) => string {
+  const values = new Set(ticks.map((tick) => Number(compact(tick))));
+  return values.size === ticks.length ? compact : (tick) => formatTickAtSpacing(tick, spacing);
+}
+
 export function formatUnitIntervalTick(value: number): string {
   if (Math.abs(value) < 1e-12) return "0";
   if (Math.abs(value - 1) < 1e-12) return "1.0";

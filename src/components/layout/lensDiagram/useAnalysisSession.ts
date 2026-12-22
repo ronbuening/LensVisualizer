@@ -12,7 +12,6 @@ import {
   analysisSectionAvailability,
   createAnalysisComputationContext,
   createAnalysisRequest,
-  FOLDED_ANALYSIS_GUARD_TEXT,
   type AnalysisComputationContext,
   type AnalysisSectionId,
 } from "../../../optics/analysis.js";
@@ -84,7 +83,7 @@ const ANALYSIS_TAB_SECTIONS: Record<AnalysisTabId, readonly AnalysisSectionId[]>
 };
 
 const FOLDED_PATH_NOTICE =
-  "Folded mirror optical path detected. Ray drawing uses the generalized folded tracer; sequential paraxial diagnostics are guarded until mirror-safe analysis is enabled for each tab.";
+  "Folded mirror optical path. Analyses count only rays on the design path; stray light, baffles and mirror reflectance are not modelled.";
 const MOVEMENT_GUARD_TEXT =
   "This analysis tab is not available while tilt or shift is active. Its centered-lens computation is suppressed until each section uses the fixed-sensor perspective trace context.";
 
@@ -255,15 +254,18 @@ export default function useAnalysisSession(
   const sections = ANALYSIS_TAB_SECTIONS[activeTab];
   const centeredSections = sections.map((section) => analysisSectionAvailability(section, null, L));
   const centeredGuard = centeredSections.every((section) => !section.available) ? centeredSections[0] : null;
-  // MTF handles its own optical-path refusal. Its presence alone cannot open the map before folded layers are integrated.
-  const foldedFieldMap = activeTab === "fieldMap" && L.isFoldedOptics;
+  const foldedFieldMap =
+    activeTab === "fieldMap" &&
+    L.isFoldedOptics &&
+    L.imagePlane &&
+    (Math.abs(L.imagePlane.normal.y) > 1e-9 || Math.abs(L.imagePlane.y) > 1e-9);
   const movementUnsupported =
     analysisRequest.pose?.active &&
     sections.every((section) => !analysisSectionAvailability(section, snapshotPerspectiveContext, L).available);
   const guard: AnalysisSession["guard"] = centeredGuard?.reason
     ? { kind: centeredGuard.unsupportedPath ? "optical-path" : "finite-focus", text: centeredGuard.reason }
     : foldedFieldMap
-      ? { kind: "optical-path", text: FOLDED_ANALYSIS_GUARD_TEXT }
+      ? { kind: "optical-path", text: "Field Map requires an axial image plane on a folded optical path." }
       : movementUnsupported
         ? { kind: "movement", text: MOVEMENT_GUARD_TEXT }
         : null;

@@ -1,3 +1,4 @@
+import type { LateralColorCurveResult } from "../../../optics/analysis.js";
 import { chromaticChannelIndexLabel } from "../../../optics/chromatic.js";
 import type {
   ChromaticChannel,
@@ -94,4 +95,26 @@ const UNAIMED_REASON_LABEL: Record<ChromaticZoneSearchEnd["reason"], string> = {
 /** State the unaimed ray that ended a zone search: "0.75 R: B unaimed (stop unreachable)". */
 export function formatZoneSearchEnd(end: ChromaticZoneSearchEnd, radius: "R" | "EP" = "R"): string {
   return `${end.fraction.toFixed(2)} ${radius}: ${end.channel} unaimed (${UNAIMED_REASON_LABEL[end.reason]})`;
+}
+
+/**
+ * @param lateral - the measured lateral-colour curve
+ * @returns the excluded fields and why the maximum omits them
+ */
+export function formatLateralColorCoverage(lateral: LateralColorCurveResult): string[] {
+  if (lateral.reference) {
+    return lateral.fields
+      .filter((field) => !field.usable && field.omittedChannels.length)
+      .map(
+        (field) =>
+          `${field.label} omitted (${field.omittedChannels.map(({ channel }) => channel).join("/")} incomplete)`,
+      );
+  }
+  return lateral.fields
+    .filter((field) => field.usable && field.omittedChannels.length > 0 && field.lateralSpreadUm !== null)
+    .map((field) => {
+      const compared = field.samples.filter((sample) => sample.usable).map((sample) => sample.channel);
+      const omitted = formatOmittedChannels(field.omittedChannels);
+      return `${field.label}: ${omitted} (${compared.join("–")} ${formatUmMagnitude(field.lateralSpreadUm ?? NaN)} µm)`;
+    });
 }

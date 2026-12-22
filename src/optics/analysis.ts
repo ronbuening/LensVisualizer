@@ -208,7 +208,7 @@ export {
   sampleOrthogonalPupilFan,
 } from "./analysis/sampling.js";
 export type { CircularPupilSample, OrthogonalPupilSample } from "./analysis/sampling.js";
-export { computeFocusBreathingSeries, computeFocusEFL } from "./analysis/summary/breathing.js";
+export { computeFocusBreathingSeries, computeFocusEFL, foldedBreathingAtState } from "./analysis/summary/breathing.js";
 export type { BreathingSample } from "./analysis/summary/breathing.js";
 export { computeCardinalElements } from "./analysis/summary/cardinals.js";
 export {
@@ -219,7 +219,7 @@ export {
   isGroupMovementModeAvailable,
 } from "./analysis/summary/groupMovement.js";
 export type { GroupMovementPoint, GroupMovementProfile } from "./analysis/summary/groupMovement.js";
-export { computeOpticalSummary } from "./analysis/summary/summary.js";
+export { computeOpticalSummary, FINITE_LAUNCH_UNAVAILABLE } from "./analysis/summary/summary.js";
 export type { OpticalSummaryMetrics } from "./analysis/summary/summary.js";
 export { computeWorkingFNumber } from "./analysis/summary/fNumbers.js";
 export type { WorkingFNumberResult } from "./analysis/summary/fNumbers.js";

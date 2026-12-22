@@ -243,6 +243,7 @@ function ColumnHeader({
         focusT={feed.focusT}
         zoomT={feed.zoomT}
         aberrationT={feed.aberrationT}
+        dynamicEFL={feed.dynamicEFL}
         fNumber={feed.fNumber ?? feed.L.FOPEN}
       />
     </div>

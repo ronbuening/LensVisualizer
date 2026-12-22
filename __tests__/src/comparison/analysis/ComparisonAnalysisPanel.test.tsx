@@ -10,7 +10,12 @@ import { createComparisonAnalysisStore } from "../../../../src/comparison/analys
 import type { PaneAnalysisFeed } from "../../../../src/components/layout/lensDiagram/useAnalysisSession.js";
 import { analysisJobs, analysisSectionAvailability } from "../../../../src/optics/analysis.js";
 import * as movementSupport from "../../../../src/optics/analysis/analysisMovementSupport.js";
-import { prepareRuntimeState, stopSemiDiameterForFNumber, wideOpenStopAtZoom } from "../../../../src/optics/optics.js";
+import {
+  eflAtFocus,
+  prepareRuntimeState,
+  stopSemiDiameterForFNumber,
+  wideOpenStopAtZoom,
+} from "../../../../src/optics/optics.js";
 import {
   LensDispatchContext,
   LensStateContext,
@@ -29,6 +34,7 @@ import { syntheticMtfResult } from "../../components/display/analysis/mtfFixture
 import { obstructedConcentricMirror } from "../../optics/constructionFixtures.js";
 import { resetMtfDataWarnings } from "../../../../src/utils/state/mtfDataWarnings.js";
 import { CATALOG_CONSTRUCTION_FIXTURES } from "../../optics/constructionFixtures.js";
+import MovingCassegrain from "../../../../src/lens-data/reference/ReferenceCassegrainMovingFocus.data.js";
 import RingBlocker from "../../../../src/lens-data/reference/ReferenceAnnularRingBlocker.data.js";
 import {
   build,
@@ -105,6 +111,27 @@ function renderPanel(LA: RuntimeLens, LB: RuntimeLens, panels: Partial<PanelsSli
   );
   return { dispatch, store };
 }
+
+it("uses the solved folded EFL in the compact comparison header and scorecard", () => {
+  const folded = build(MovingCassegrain);
+  const sequential = buildSimplePositiveElementLens();
+  const { store } = renderPanel(folded, sequential, { analysisDrawerTab: "summary" });
+  act(() => {
+    store.publish("a", { ...feedFor(folded, 1), dynamicEFL: eflAtFocus(1, 0, folded) });
+    store.publish("b", feedFor(sequential));
+  });
+  expect(within(screen.getByRole("group", { name: "Lens A" })).getByText("EFL 196.03 mm")).toBeTruthy();
+  expect(
+    within(screen.getByRole("group", { name: "Lens B" })).getByText(`EFL ${sequential.EFL.toFixed(1)}`),
+  ).toBeTruthy();
+  const row = screen.getByRole("row", { name: /^Focal length/ });
+  expect(
+    within(row)
+      .getAllByRole("cell")
+      .slice(0, 2)
+      .map((cell) => cell.textContent),
+  ).toEqual(["196.03 mm", `${sequential.EFL.toFixed(1)} mm`]);
+});
 
 afterEach(() => {
   realAberrationsTab.enabled = false;

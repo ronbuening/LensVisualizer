@@ -182,10 +182,11 @@ describe("centered distortion display", () => {
     expect(html).toContain("BREATHING");
   });
 
-  it("omits the breathing row on a folded lens at close focus", () => {
+  it("shows why breathing is unavailable on a folded lens without a first-order solve", () => {
     const lens = buildLens(LENS_CATALOG["nikon-reflex-nikkor-500mm-f8-new"]);
     const html = renderDistortion(lens, 1);
     expect(html).toContain("Zone-mean distortion");
-    expect(html).not.toContain("BREATHING");
+    expect(html).toContain("BREATHING");
+    expect(html).toContain("Focus breathing needs a first-order solve this folded path does not have yet.");
   });
 });

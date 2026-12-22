@@ -722,13 +722,13 @@ function headerLine(
   // Label the plane actually applied: auto may refocus a lens whose image plane is inconsistent.
   const focus = result?.focus;
   const bestAxial = focus ? focus.mode === "best-axial" : options.focus === "best-axial";
-  const shift = focus?.appliedShiftMm ?? 0;
-  const shiftLabel = `${shift >= 0 ? "+" : "−"}${Math.abs(shift).toFixed(3)} mm`;
+  const shift = focus?.appliedShiftMm;
+  const shiftLabel = shift === undefined ? null : `${shift >= 0 ? "+" : "−"}${Math.abs(shift).toFixed(3)} mm`;
   parts.push(
     focus?.mode === "held"
       ? `Held image plane (${shiftLabel} from authored plane)`
       : bestAxial
-        ? `Best axial focus estimate (${shiftLabel})`
+        ? `Best axial focus estimate${shiftLabel ? ` (${shiftLabel})` : ""}`
         : "Design image plane",
   );
   return parts.join(" · ");

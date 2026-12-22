@@ -7,7 +7,7 @@
 
 import { useMemo } from "react";
 import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
-import { createAnalysisRequest } from "../../../optics/analysis.js";
+import { createAnalysisRequest, foldedBreathingAtState } from "../../../optics/analysis.js";
 import { eflAtZoomClamped as eflAtZoom } from "../../../optics/optics.js";
 import DistortionChart from "./DistortionChart.js";
 import DistortionFieldGrid from "./DistortionFieldGrid.js";
@@ -120,12 +120,35 @@ function CenteredDistortionContent({
   const referenceLimit = zoneMean
     ? distortionCornerUnavailableReason(result)
     : "The chief ray does not reach the corner on the design path.";
+  const foldedBreathing = L.isFoldedOptics ? foldedBreathingAtState(preparedState) : null;
+  let breathingRow;
+  if (foldedBreathing) {
+    breathingRow =
+      "reason" in foldedBreathing ? (
+        <AnalysisMetricRow label="Breathing" value="n/a" note={foldedBreathing.reason} t={t} />
+      ) : (
+        <AnalysisMetricRow
+          label="Breathing"
+          value={`${foldedBreathing.percent >= 0 ? "+" : ""}${foldedBreathing.percent.toFixed(1)}%`}
+          t={t}
+        />
+      );
+  }
   if (samples.length < 2) {
+    const message =
+      cornerAvailable || cornerReason === "field-limit"
+        ? "Unable to compute distortion curve for this lens state."
+        : `Corner distortion unavailable — ${cornerReason === "trace-failure" ? "chief-ray trace failed" : "chief ray missed its target height"} at the corner.`;
     return (
       <div style={{ color: t.muted, fontSize: 10, padding: "8px 0", transition: "color 0.3s" }}>
-        {cornerAvailable || cornerReason === "field-limit"
-          ? "Unable to compute distortion curve for this lens state."
-          : `Corner distortion unavailable — ${cornerReason === "trace-failure" ? "chief-ray trace failed" : "chief ray missed its target height"} at the corner.`}
+        {foldedBreathing ? (
+          <>
+            <span>{message}</span>
+            {breathingRow}
+          </>
+        ) : (
+          message
+        )}
       </div>
     );
   }
@@ -144,7 +167,6 @@ function CenteredDistortionContent({
           ? "inward residual"
           : "barrel"
         : "negligible";
-  let breathingRow = null;
   if (!L.isFoldedOptics) {
     const infinityEFL = L.isZoom ? eflAtZoom(zoomT, L) : L.EFL;
     const breathingPercent = Math.abs(infinityEFL) > 1e-9 ? (100 * (dynamicEFL - infinityEFL)) / infinityEFL : 0;

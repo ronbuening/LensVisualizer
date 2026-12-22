@@ -496,8 +496,13 @@ export function assessMtfSupport(
   }
   const finiteOnly = isFiniteOnlyFocus(lens);
   if (finiteOnly || state.focusT !== 0) {
-    const conjugate =
-      generalized || (state.surfaces[lens.stop.surfaceIndex]?.innerSd ?? 0) > 0 ? null : mtfFiniteConjugate(state);
+    if (generalized) {
+      return reject(
+        "finite-conjugate-unavailable",
+        "MTF on this optical path is available at infinity focus only: finite-distance launch is not modelled yet.",
+      );
+    }
+    const conjugate = (state.surfaces[lens.stop.surfaceIndex]?.innerSd ?? 0) > 0 ? null : mtfFiniteConjugate(state);
     // The audit validates both distance conventions after these shared eligibility checks.
     if (!conjugate || (!checks.axialConjugateAudit && !mtfFiniteObjectPoint(state, conjugate, 0)))
       return reject(

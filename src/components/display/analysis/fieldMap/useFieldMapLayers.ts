@@ -16,7 +16,7 @@ import {
   type RadialProfile,
 } from "../../../../optics/analysis.js";
 import { assessMtfDataLimitations } from "../../../../optics/mtf.js";
-import { isFiniteOnlyFocus } from "../../../../optics/optics.js";
+import { isFiniteOnlyFocus, stopInnerBlockedSemiDiameter } from "../../../../optics/optics.js";
 import type { PreparedOpticalState } from "../../../../optics/types.js";
 import type { MtfDataLimitation } from "../../../../types/mtf.js";
 import type { RuntimeLens } from "../../../../types/optics.js";
@@ -26,6 +26,10 @@ import { useAnalysisJob, useTabAnalysisRequest } from "../../../hooks/useAnalysi
 import { useMtfComputation } from "../../../hooks/useMtfComputation.js";
 import { useMtfDataWarning } from "../../../hooks/useMtfDataWarning.js";
 import type { AnalysisDrawerInputs } from "../../../layout/lensDiagram/analysisTabRenderers.js";
+import { distortionCornerUnavailableReason } from "../distortionCorner.js";
+import { annulusZoneCurveNote, fieldCurvaturePlotFields, FIELD_CURVATURE_UNAVAILABLE } from "../FieldCurvaturePlot.js";
+import { formatLateralColorCoverage } from "../chromaticChartUtils.js";
+import { vignettingCoverageNote, vignettingUnavailableNote } from "../vignettingCoverage.js";
 import { useMtfChartRequest } from "../mtf/useMtfTabModel.js";
 import {
   distortionFieldMapProfile,
@@ -109,7 +113,8 @@ export default function useFieldMapLayers(
       inputs.fieldGeometry,
     ],
   );
-  const metrics = metricIds.map((id) => (id ? fieldMapMetric(id) : null));
+  const obstructedStop = stopInnerBlockedSemiDiameter(L) > 0;
+  const metrics = metricIds.map((id) => (id ? fieldMapMetric(id, obstructedStop) : null));
   const perspectiveContext = request.perspectiveTraceContext;
   const moved = request.pose?.active ?? false;
   // A pure shift keeps the field radial about the axis, which lands off the frame centre.
@@ -129,7 +134,7 @@ export default function useFieldMapLayers(
   const shiftedRequest = (needed: boolean) => (needed && moved ? request : undefined);
 
   const vignetting = useAnalysisJob("computeVignettingCurve", centredRequest(wanted("vignetting")));
-  // The vignetting curve has no image heights of its own; the distortion curve's chief rays place its fields.
+  // Place the vignetting tab's angle samples on the same height branch as the distortion tab.
   const distortion = useAnalysisJob(
     "computeDistortionCurve",
     centredRequest(wanted("distortion") || wanted("vignetting")),
@@ -173,6 +178,20 @@ export default function useFieldMapLayers(
     ],
   );
   const [acknowledged, acknowledge] = useMtfDataWarning(L.source.key, mtfLimitations);
+
+  const distortionResult = distortion.data;
+  const fieldCurvatureResult = fieldCurvature.data?.fieldCurvature;
+  const annularFieldEnd =
+    fieldCurvatureResult?.reference === "annulus-zone"
+      ? fieldCurvaturePlotFields(fieldCurvatureResult, "annulus-zone").plotFields.at(-1)
+      : undefined;
+  const fieldCurvatureLimit = annularFieldEnd
+    ? annulusZoneCurveNote(annularFieldEnd.fieldFraction, fieldCurvatureResult?.annulusZoneEndReason)
+    : null;
+  const referenceLimit =
+    L.isFoldedOptics && distortionResult?.fieldReference && distortionResult.corner.status !== "reached"
+      ? distortionCornerUnavailableReason(distortionResult)
+      : null;
 
   const layers = metrics.map((metric): FieldMapLayer | null => {
     if (!metric) return null;
@@ -218,34 +237,58 @@ export default function useFieldMapLayers(
           mtf.stale,
         );
         // While fields are still arriving, too few samples is a state in progress, not a result.
-        return { ...layer, label, ...(mtf.running && !layer.profile ? { pending: true, note: null } : {}) };
+        const coverage = L.isFoldedOptics ? mtfLimitations.find(({ kind }) => kind === "short-field")?.text : undefined;
+        return { ...layer, label, note: mtf.running && !layer.profile ? null : (coverage ?? layer.note) };
       }
       case "astigmatism":
       case "tangentialFocus":
       case "sagittalFocus": {
         if (moved) return shifted(shiftFieldCurvature, metric.id);
-        const result = fieldCurvature.data?.fieldCurvature;
-        if (fieldCurvature.data && !result) return unavailable(NO_USABLE_SAMPLES);
-        return drawn(result ? fieldCurvatureFieldMapProfile(result, metric.id) : undefined, fieldCurvature.pending);
+        if (fieldCurvature.data && !fieldCurvatureResult) {
+          return unavailable(L.isFoldedOptics ? FIELD_CURVATURE_UNAVAILABLE : NO_USABLE_SAMPLES);
+        }
+        const layer = drawn(
+          fieldCurvatureResult ? fieldCurvatureFieldMapProfile(fieldCurvatureResult, metric.id) : undefined,
+          fieldCurvature.pending,
+        );
+        return fieldCurvatureLimit ? { ...layer, note: fieldCurvatureLimit } : layer;
       }
       case "illumination":
       case "unvignetted": {
         if (moved) return shifted(shiftVignetting, metric.id);
         const curve = vignetting.data;
-        if (curve && !curve.available) return unavailable(NO_USABLE_SAMPLES);
+        if (curve && !curve.available) {
+          return unavailable(L.isFoldedOptics ? vignettingUnavailableNote(curve, true) : NO_USABLE_SAMPLES);
+        }
+        if (L.isFoldedOptics && (vignetting.pending || distortion.pending)) {
+          // The two worker replies can arrive separately, so wait for their common optical state.
+          return drawn(undefined, true);
+        }
         const measure = metric.id === "illumination" ? "relativeIllumination" : "unvignettedFraction";
-        return drawn(
-          curve && distortion.data ? vignettingFieldMapProfile(curve, distortion.data, measure) : undefined,
+        const layer = drawn(
+          curve && distortionResult
+            ? vignettingFieldMapProfile(curve, distortionResult, measure, L.isFoldedOptics)
+            : undefined,
           vignetting.pending || distortion.pending,
         );
+        if (!L.isFoldedOptics || !curve || !distortionResult) return layer;
+        const note = vignettingCoverageNote(curve, metric.id === "illumination");
+        return { ...layer, note: [referenceLimit, note].filter(Boolean).join(" ") || layer.note };
       }
-      case "distortion":
-        return drawn(distortion.data ? distortionFieldMapProfile(distortion.data) : undefined, distortion.pending);
+      case "distortion": {
+        const layer = drawn(
+          distortionResult ? distortionFieldMapProfile(distortionResult) : undefined,
+          distortion.pending,
+        );
+        return referenceLimit ? { ...layer, note: referenceLimit } : layer;
+      }
       case "lateralColor": {
         if (moved) return shifted(shiftChromatic, metric.id);
         const lateral = chromatic.data?.lateralColor;
         if (chromatic.data && !lateral) return unavailable(NO_USABLE_SAMPLES);
-        return drawn(lateral ? lateralColorFieldMapProfile(lateral) : undefined, chromatic.pending);
+        const layer = drawn(lateral ? lateralColorFieldMapProfile(lateral) : undefined, chromatic.pending);
+        const coverage = lateral?.reference ? formatLateralColorCoverage(lateral) : [];
+        return coverage.length ? { ...layer, note: `${coverage.join("; ")}.` } : layer;
       }
       default:
         return unavailable(NO_USABLE_SAMPLES);

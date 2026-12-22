@@ -549,6 +549,21 @@ describe("analysis display tabs", () => {
     const html = renderToStaticMarkup(
       React.createElement(PupilAberrationChart, { profiles, obstructedStop: true, t: themes.dark }),
     );
+    expect([...html.matchAll(/>([\d.]+°)<\/text>/g)].map((match) => match[1])).toEqual(["0°", "1°", "2°", "3°", "4°"]);
+    const narrow = renderToStaticMarkup(
+      React.createElement(PupilAberrationChart, {
+        profiles: { ...profiles, halfFieldDeg: 2 },
+        obstructedStop: true,
+        t: themes.dark,
+      }),
+    );
+    expect([...narrow.matchAll(/>([\d.]+°)<\/text>/g)].map((match) => match[1])).toEqual([
+      "0°",
+      "0.5°",
+      "1°",
+      "1.5°",
+      "2°",
+    ]);
     expect(html).toContain('<path d="M48.0,104.0 L111.0,37.3 M237.0,104.0 L300.0,37.3" fill="none"');
     const exitDots = [...html.matchAll(/<circle cx="([^"]+)"[^>]*fill="([^"]+)"[^>]*>/g)]
       .filter((dot) => dot[2] === themes.dark.chartSeries[1])

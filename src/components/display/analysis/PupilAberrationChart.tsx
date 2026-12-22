@@ -10,6 +10,7 @@ import { ChartLegend, SvgChartFrame } from "./charts/SvgChartFrame.js";
 import {
   angleTicks,
   createPlotArea,
+  distinctTickFormatter,
   formatShiftTick,
   gapPath,
   linearScale,
@@ -82,7 +83,10 @@ export default function PupilAberrationChart({
 
   /* ── Axis tick values ── */
   const yTicks = niceTicks(yMin, yMax, 6, [0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10]);
+  const yTickLabel = distinctTickFormatter(yTicks, (yTicks[1] ?? 0) - (yTicks[0] ?? 0), formatShiftTick);
   const xTicks = angleTicks(halfFieldDeg);
+  const xInterval = xTicks[1] ?? 0;
+  const xPrecision = xInterval > 0 ? Math.max(0, -Math.floor(Math.log10(xInterval))) : 0;
 
   /* ── Legend layout ── */
   const legendX = margin.left + plotW - 4;
@@ -96,8 +100,8 @@ export default function PupilAberrationChart({
       yTicks={yTicks}
       xScale={xScale}
       yScale={yScale}
-      xTickLabel={(tick) => `${tick.toFixed(0)}°`}
-      yTickLabel={formatShiftTick}
+      xTickLabel={(tick) => `${Number(tick.toFixed(xPrecision))}°`}
+      yTickLabel={yTickLabel}
       xLabel="Field angle (°)"
       yLabel="Shift (mm)"
       referenceLines={[{ value: 0, opacity: 0.5 }]}

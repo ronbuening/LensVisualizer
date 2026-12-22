@@ -3,11 +3,11 @@
 import { useMemo, type ReactNode } from "react";
 import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
 import { formatFNumber as formatMarkedFNumber, isFiniteOnlyFocus } from "../../../optics/optics.js";
-import { createAnalysisRequest } from "../../../optics/analysis.js";
+import { createAnalysisRequest, FINITE_LAUNCH_UNAVAILABLE } from "../../../optics/analysis.js";
 import { AnalysisPending, AnalysisMetricRow } from "./analysisUi.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
-import type { AnalysisComputationContext, WorkingFNumberResult } from "../../../optics/analysis.js";
+import type { AnalysisComputationContext, OpticalSummaryMetrics } from "../../../optics/analysis.js";
 import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
 import type { RuntimeLens, TiltPivot } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
@@ -119,7 +119,11 @@ export default function OpticalSummaryTab({
         <span style={{ color: t.muted, fontSize: 9, lineHeight: 1.45 }}>
           Rigid perspective movement does not change focal length, paraxial cardinals, Petzval sum, or focus breathing.
         </span>
-        <AnalysisMetricRow label="Current EFL" value={formatMm(summary.currentEFLMm)} t={t} />
+        <AnalysisMetricRow
+          label="Current EFL"
+          value={formatMm(summary.currentEFLMm, summary.opticalPath === "folded" ? 2 : 1)}
+          t={t}
+        />
         <AnalysisMetricRow
           label={finiteOnly ? "Far-end EFL" : "Infinity EFL"}
           value={formatMm(finiteOnly ? (summary.farEndEFLMm ?? null) : summary.infinityEFLMm)}
@@ -132,7 +136,12 @@ export default function OpticalSummaryTab({
             t={t}
           />
         ) : null}
-        <AnalysisMetricRow label="Breathing" value={formatSignedPercent(summary.breathingPercent)} t={t} />
+        <AnalysisMetricRow
+          label="Breathing"
+          value={formatSignedPercent(summary.breathingPercent)}
+          note={summary.breathingUnavailableReason}
+          t={t}
+        />
         <AnalysisMetricRow label="FFD" value={formatMm(summary.ffdMm)} t={t} />
         <AnalysisMetricRow label="Hiatus" value={formatMm(summary.principalHiatusMm)} t={t} />
       </SummarySection>
@@ -257,7 +266,7 @@ function formatFNumber(value: number | null): string {
   return value === null ? "n/a" : `f/${value.toFixed(2)}`;
 }
 
-function formatWorkingFNumber(working: WorkingFNumberResult): string {
+function formatWorkingFNumber(working: OpticalSummaryMetrics["workingFNumber"]): string {
   switch (working.status) {
     case "traced":
       return formatFNumber(working.value);
@@ -270,7 +279,7 @@ function formatWorkingFNumber(working: WorkingFNumberResult): string {
   }
 }
 
-function workingFNumberNote(working: WorkingFNumberResult): string | undefined {
+function workingFNumberNote(working: OpticalSummaryMetrics["workingFNumber"]): string | undefined {
   switch (working.status) {
     case "traced":
       return `real marginal ray, ${working.indexLine} line`;
@@ -279,7 +288,9 @@ function workingFNumberNote(working: WorkingFNumberResult): string | undefined {
     case "unaimed":
       return `no ray reaches the stop rim (${working.reason})`;
     case "unavailable":
-      return `marginal ray not traced (${working.reason})`;
+      return working.reason === FINITE_LAUNCH_UNAVAILABLE
+        ? working.reason
+        : `marginal ray not traced (${working.reason})`;
   }
 }
 

@@ -8,9 +8,19 @@ import {
   scorecardDeltaSignificant,
   type ScorecardHeavyInputs,
 } from "../../../../src/comparison/analysis/scorecard.js";
-import { ABERRATIONS_OVERLAY, readAberrationsOverlay } from "../../../../src/comparison/analysis/tabOverlays.js";
-import { computeOpticalSummary, type OpticalSummaryMetrics } from "../../../../src/optics/analysis.js";
-import { analysisRequestForLens, buildSimplePositiveElementLens } from "../../optics/testLensFixtures.js";
+import {
+  ABERRATIONS_OVERLAY,
+  readAberrationsOverlay,
+  readBreathingOverlay,
+} from "../../../../src/comparison/analysis/tabOverlays.js";
+import {
+  computeOpticalSummary,
+  computeFocusBreathingSeries,
+  type OpticalSummaryMetrics,
+} from "../../../../src/optics/analysis.js";
+import { analysisRequestForLens, build, buildSimplePositiveElementLens } from "../../optics/testLensFixtures.js";
+import ReferenceCassegrainMovingFocus from "../../../../src/lens-data/reference/ReferenceCassegrainMovingFocus.data.js";
+import ReflexNikkorNew from "../../../../src/lens-data/nikon/NikonReflexNikkor500mmf8New.data.js";
 
 const base = computeOpticalSummary(analysisRequestForLens(buildSimplePositiveElementLens()));
 const summary = (changes: Partial<OpticalSummaryMetrics>): OpticalSummaryMetrics => ({ ...base, ...changes });
@@ -50,6 +60,25 @@ describe("comparison scorecard rows", () => {
     expect(scorecardDeltaSignificant(focal)).toBe(false);
     const [wider] = buildScorecardRows(summary({ currentEFLMm: 50 }), summary({ currentEFLMm: 50.2 }));
     expect(scorecardDeltaSignificant(wider)).toBe(true);
+  });
+
+  it("shows folded availability per lens for both the breathing comparison and scorecard", () => {
+    const unavailable = analysisRequestForLens(build(ReflexNikkorNew), 1);
+    const solved = analysisRequestForLens(build(ReferenceCassegrainMovingFocus), 1);
+    const reason = "Focus breathing needs a first-order solve this folded path does not have yet.";
+    const rows = buildScorecardRows(computeOpticalSummary(unavailable), computeOpticalSummary(solved));
+    expect(rows.find((row) => row.id === "breathing")).toMatchObject({
+      a: null,
+      b: expect.closeTo(-1.986, 3),
+      reasons: { a: reason },
+    });
+    expect(rows.find((row) => row.id === "workingFNumber")?.reasons?.a).toBe(
+      "Finite-distance launch is not modelled on this optical path yet.",
+    );
+    expect(readBreathingOverlay(computeFocusBreathingSeries(unavailable))).toEqual({ unavailable: reason });
+    expect(readBreathingOverlay(computeFocusBreathingSeries(solved))).toMatchObject({
+      metrics: { near: { value: expect.closeTo(-1.986, 3) } },
+    });
   });
 
   it("leaves a side without a value, and its row's difference, empty with the reason", () => {

@@ -149,6 +149,9 @@ vi.mock("../../../../../src/components/display/analysis/VignettingTab.js", () =>
   },
 }));
 
+const foldedPathNotice =
+  "Folded mirror optical path. Analyses count only rays on the design path; stray light, baffles and mirror reflectance are not modelled.";
+
 const baseProps = {
   activeTab: "aberrations",
   L: { N: 2, isFoldedOptics: false, S: [], stopIdx: 0 } as unknown as RuntimeLens,
@@ -212,12 +215,12 @@ describe("AnalysisDrawerContent", () => {
     mockVignettingTab.mockReset();
   });
 
-  it.each([["fieldMap", mockFieldMapTab]] as const)("shows the folded-optics guard for %s", (activeTab, tab) => {
-    render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab={activeTab} />);
+  it("opens Field Map on an axial folded path", () => {
+    render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="fieldMap" />);
 
-    expect(screen.getByText(/Folded mirror optical path detected/)).toBeTruthy();
-    expect(screen.getByText(/not available for folded mirror systems yet/)).toBeTruthy();
-    expect(tab).not.toHaveBeenCalled();
+    expect(screen.getByText(foldedPathNotice)).toBeTruthy();
+    expect(screen.getByText("Field map")).toBeTruthy();
+    expect(mockFieldMapTab).toHaveBeenCalled();
   });
 
   it("opens Chromatic on an axial folded path", () => {
@@ -278,8 +281,8 @@ describe("AnalysisDrawerContent", () => {
     expect(screen.getByText(/axial image plane/)).toBeTruthy();
     expect(screen.queryByText("Distortion")).toBeNull();
 
-    rerender(<AnalysisDrawerContent {...baseProps} L={clear} activeTab="fieldMap" />);
-    expect(screen.getByText(/not available for folded mirror systems yet/)).toBeTruthy();
+    rerender(<AnalysisDrawerContent {...baseProps} L={side} activeTab="fieldMap" />);
+    expect(screen.getByText(/axial image plane/)).toBeTruthy();
     expect(mockFieldMapTab).not.toHaveBeenCalled();
 
     rerender(<AnalysisDrawerContent {...baseProps} L={clear} activeTab="mtf" />);
@@ -291,7 +294,7 @@ describe("AnalysisDrawerContent", () => {
       <AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="aberrations" />,
     );
 
-    expect(screen.getByText(/Folded mirror optical path detected/)).toBeTruthy();
+    expect(screen.getByText(foldedPathNotice)).toBeTruthy();
     expect(screen.getByText("Aberrations:true")).toBeTruthy();
     expect(mockAberrationsPanel).toHaveBeenCalledTimes(1);
   });
@@ -299,7 +302,7 @@ describe("AnalysisDrawerContent", () => {
   it("allows folded optics to use the metadata-only focus breathing tab", () => {
     render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="breathing" />);
 
-    expect(screen.getByText(/Folded mirror optical path detected/)).toBeTruthy();
+    expect(screen.getByText(foldedPathNotice)).toBeTruthy();
     expect(screen.getByText("Breathing")).toBeTruthy();
     expect(mockFocusBreathingTab).toHaveBeenCalledTimes(1);
   });
@@ -307,7 +310,7 @@ describe("AnalysisDrawerContent", () => {
   it("allows folded optics to use the mirror-safe pupils tab", () => {
     render(<AnalysisDrawerContent {...baseProps} L={{ ...baseProps.L, isFoldedOptics: true }} activeTab="pupils" />);
 
-    expect(screen.getByText(/Folded mirror optical path detected/)).toBeTruthy();
+    expect(screen.getByText(foldedPathNotice)).toBeTruthy();
     expect(screen.getByText("Pupils")).toBeTruthy();
     expect(mockPupilAberrationTab).toHaveBeenCalledTimes(1);
   });

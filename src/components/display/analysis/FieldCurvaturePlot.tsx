@@ -52,6 +52,8 @@ export function fieldCurvaturePlotFields(
   };
 }
 
+export const FIELD_CURVATURE_UNAVAILABLE = "Unable to compute usable field-curve diagnostics for this lens state.";
+
 /**
  * Describe the sampled endpoint of an annulus-zone curve.
  * @param lastFraction - last plotted field as a fraction of the current half-field

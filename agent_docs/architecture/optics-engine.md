@@ -2202,8 +2202,9 @@ reference pair's crossing and sagittal focus comes from the matched sagittal ray
 same zone's axial focus as the datum and account for image-surface sag. The annulus-zone chart omits parabasal
 curves. An incomplete pair ends the usable branch, parallel rays have no finite focus, and an unusable full-field
 sample leaves the edge result null. The folded Petzval reference sums `(1/n − 1/n′)/R` in design encounter order
-at the current state, using signed indices. The diagram's Petzval badge and overlay read the build-time
-`RuntimeLens.petzvalSum`.
+at the current state, using signed indices. The diagram's Petzval badge and overlay use the build-time
+`RuntimeLens.petzvalSum` on refractive lenses. On folded lenses the badge is hidden and a saved open overlay refers to
+Field Curves where available.
 
 Coma lives in `analysis/aberration/coma.ts`; its meridional, sagittal, compact-preview,
 point-cloud and aggregate entries take requests. The aggregate shares chief-relative field geometry
@@ -2271,9 +2272,10 @@ curve, grid and both height inversions. It stops at the first incomplete referen
 an obstructed stop the near-axis plate scale and real heights use zone-mean landings. Inversion uses the active
 stop radius. The grid solves an angle from the ideal radius and scales the image vector by real over ideal radius.
 
-The Distortion tab omits its breathing row on folded lenses. The Breathing tab still requests a series when a
-folded lens has focus travel. State EFL reads the cached lens value at infinity focus with default aberration.
-Other folded states can reach the sequential paraxial tracer, which cannot measure folded power.
+The Distortion and Breathing tabs report breathing from the folded cardinal solve, or explain when the solve is
+unavailable. On sequential paths, state EFL reads the build-time value at infinity focus with default aberration.
+At every folded state, EFL uses the design encounter-order cardinals when supported and the build-time EFL or zoom
+table otherwise.
 
 The per-field pupil correction sample count halves on heavy lenses via `isHeavyLensForRayWork`. Both public jobs
 read optional precomputed field geometry from the request; the reference helper is private. The job-table keys and
@@ -2360,6 +2362,8 @@ the combined helper in UI code. All read optional precomputed field geometry and
 from the request, retaining the 17-sample default.
 Exit-pupil back-projection uses vector chief rays when available; entrance-pupil correction ratios remain tied
 to finite slope launches and fall back to neutral correction when no scalar reference exists.
+On a clear folded stop, the Gaussian baseline and chief-ray back-projection share the image vertex and final
+propagation direction as their longitudinal frame.
 On an obstructed stop the exit-pupil profile leaves a missing sample when the pair is incomplete. The plot
 breaks there, its maximum uses measured samples, and the tab and comparison overlay report the missing reference.
 
@@ -2405,9 +2409,11 @@ curve revolved about the optical axis and clipped by the declared format rectang
 - Availability is each measure's own section rule (`analysisSectionAvailability`). A cylindrical image surface has
   no map, since its field is not radial.
 
-`useAnalysisSession` blocks the whole Field Map tab on folded lenses before its layers run. The vignetting layer
-places samples by interpolating Distortion's real heights at their field angles and drops angles outside that curve.
-The MTF layer resolves the effective method through the same chart request as the MTF tab.
+`useAnalysisSession` opens the Field Map on folded lenses with an axial image plane, and the layers follow the
+availability of their own sections. Folded vignetting preserves the tab's measured image heights on Distortion's
+complete reference branch and uses Distortion's traced knots with interpolated values within each metric's coverage.
+The MTF layer uses the MTF tab's chart request and convergence rules, including geometric fallback for a diffraction
+preference on supported folded paths and the tab's short-field reason.
 
 Shift keeps the lens symmetric about its own axis, which lands off the frame centre (`fieldMapShiftGeometry`).
 `shiftProfiles.ts` takes the moved tab's analysis for the request (its vertical sensor samples) and adds six sensor

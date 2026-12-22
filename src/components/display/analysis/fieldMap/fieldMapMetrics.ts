@@ -7,10 +7,12 @@
 
 import {
   radialProfile,
+  radialProfileExtentMm,
+  readRadialProfile,
   radialProfileRange,
   type AnalysisSectionId,
   type DistortionCurveResult,
-  type FieldCurvatureResult,
+  type FieldCurvatureBundleResult,
   type LateralColorCurveResult,
   type RadialProfile,
   type RadialProfileNode,
@@ -19,7 +21,13 @@ import {
 import type { MtfResult } from "../../../../types/mtf.js";
 import { astigmatismPlotFields, splitMagnitudeForMode } from "../AstigmatismPlot.js";
 import { fieldCurvaturePlotFields } from "../FieldCurvaturePlot.js";
-import { formatCompactTick, formatSignedCompactTick, niceStep, roundTick } from "../charts/chartMath.js";
+import {
+  distinctTickFormatter,
+  formatCompactTick,
+  formatSignedCompactTick,
+  niceStep,
+  roundTick,
+} from "../charts/chartMath.js";
 import { curveValue, fieldHeight, sortedFields } from "../mtf/mtfChartSeries.js";
 import type { FieldMapDetail, FieldMapMetricId, FieldMapScale } from "../../../../utils/state/fieldMapUrlState.js";
 import { rampPosition } from "./fieldMapColor.js";
@@ -136,8 +144,9 @@ export type { FieldMapMetricId };
  * @param id - measure id
  * @returns the measure's definition
  */
-export function fieldMapMetric(id: FieldMapMetricId): FieldMapMetric {
-  return FIELD_MAP_METRICS.find((metric) => metric.id === id)!;
+export function fieldMapMetric(id: FieldMapMetricId, obstructedStop = false): FieldMapMetric {
+  const metric = FIELD_MAP_METRICS.find((metric) => metric.id === id)!;
+  return id === "astigmatism" && obstructedStop ? { ...metric, label: "Astigmatism (annulus-zone)" } : metric;
 }
 
 /**
@@ -184,26 +193,31 @@ export function mtfFieldMapProfile(
 }
 
 /**
- * Real-ray astigmatism or focus shift across the field, from the fields the Aberrations tab plots.
+ * Measured astigmatism or focus shift across the field, from the fields the Aberrations tab plots.
  *
  * @param result - the tab's field-curvature result
  * @param measure - astigmatic split, or the tangential or sagittal best-focus shift
- * @returns profile over the fields' chief-ray image heights, in mm
+ * @returns profile over the chief-ray or annulus-pair image heights, in mm
  */
 export function fieldCurvatureFieldMapProfile(
-  result: FieldCurvatureResult,
+  result: NonNullable<FieldCurvatureBundleResult["fieldCurvature"]>,
   measure: "astigmatism" | "tangentialFocus" | "sagittalFocus",
 ): RadialProfile {
+  const annular = result.reference === "annulus-zone";
   if (measure === "astigmatism") {
+    const mode = annular ? "annulus-zone" : "realRay";
     return radialProfile(
-      astigmatismPlotFields(result, "realRay").plotFields.map((field) => ({
+      astigmatismPlotFields(result, mode).plotFields.map((field) => ({
         radiusMm: Math.abs(field.chiefImageHeight),
-        value: splitMagnitudeForMode(field, "realRay"),
+        value: splitMagnitudeForMode(field, mode),
         fieldAngleDeg: field.fieldAngleDeg,
       })),
     );
   }
-  const { measuredPlotFields, tangentialShift, sagittalShift } = fieldCurvaturePlotFields(result, "diagnostic");
+  const { measuredPlotFields, tangentialShift, sagittalShift } = fieldCurvaturePlotFields(
+    result,
+    annular ? "annulus-zone" : "diagnostic",
+  );
   const shift = measure === "tangentialFocus" ? tangentialShift : sagittalShift;
   return radialProfile(
     measuredPlotFields.map((field) => ({
@@ -237,19 +251,47 @@ export function imageHeightAtFieldAngle(distortion: DistortionCurveResult, field
 /**
  * Relative illumination or the unvignetted share across the field, from the Vignetting tab's curve.
  *
- * The curve is sampled by field angle and carries no image height, so each sample is placed at the height the
- * distortion curve's chief ray reaches for that angle. A sample beyond the distortion curve's angles is left out.
+ * On folded paths, measured vignetting heights and traced distortion knots share the complete reference branch.
+ * For sequential paths the distortion curve maps field angle to image height.
  *
  * @param curve - the tab's vignetting curve
  * @param distortion - the Distortion tab's curve, for the angle-to-height mapping
  * @param measure - which of the tab's two curves to read
+ * @param folded - whether the map uses the folded distortion branch
  * @returns profile over image height, as a fraction of the axis
  */
 export function vignettingFieldMapProfile(
   curve: VignettingCurve,
   distortion: DistortionCurveResult,
   measure: "relativeIllumination" | "unvignettedFraction",
+  folded = false,
 ): RadialProfile {
+  if (folded && curve.shareRelativeToAxis && distortion.fieldReference) {
+    const measured = radialProfile(
+      curve.samples.flatMap((sample): RadialProfileNode[] => {
+        const fieldAngleDeg = sample.fieldAngleDeg;
+        const branchHeight = imageHeightAtFieldAngle(distortion, fieldAngleDeg);
+        if (branchHeight === null) return [];
+        return [
+          {
+            radiusMm: sample.imageHeightMm == null ? branchHeight : Math.abs(sample.imageHeightMm),
+            value: sample.imageHeightMm == null ? null : sample[measure],
+            fieldAngleDeg,
+          },
+        ];
+      }),
+    );
+    const byAngle = radialProfile(measured.nodes.map((node) => ({ radiusMm: node.fieldAngleDeg!, value: node.value })));
+    const measuredRadii = new Set(measured.nodes.map((node) => node.radiusMm));
+    const end = radialProfileExtentMm(measured);
+    // Preserve the tab's traced knots from both curves within this metric's measured reach.
+    const knots = distortion.samples.flatMap(({ fieldAngleDeg, realHeight }): RadialProfileNode[] => {
+      const radiusMm = Math.abs(realHeight);
+      if (end === null || radiusMm > end || measuredRadii.has(radiusMm)) return [];
+      return [{ radiusMm, value: readRadialProfile(byAngle, fieldAngleDeg)?.value ?? null, fieldAngleDeg }];
+    });
+    return radialProfile([...measured.nodes, ...knots]);
+  }
   return radialProfile(
     curve.samples.flatMap((sample): RadialProfileNode[] => {
       const radiusMm = imageHeightAtFieldAngle(distortion, sample.fieldAngleDeg);
@@ -262,7 +304,7 @@ export function vignettingFieldMapProfile(
  * Distortion across the field, from the Distortion tab's curve.
  *
  * @param distortion - the tab's distortion curve
- * @returns profile over the traced chief-ray image heights, in percent
+ * @returns profile over the traced reference image heights, in percent
  */
 export function distortionFieldMapProfile(distortion: DistortionCurveResult): RadialProfile {
   return radialProfile(
@@ -284,19 +326,27 @@ export function distortionFieldMapProfile(distortion: DistortionCurveResult): Ra
  * @returns profile over the reference channel's image heights, in µm
  */
 export function lateralColorFieldMapProfile(lateral: LateralColorCurveResult): RadialProfile {
-  return radialProfile(
-    lateral.fields.flatMap((field): RadialProfileNode[] =>
-      field.referenceImageHeightMm === null
-        ? []
-        : [
-            {
-              radiusMm: Math.abs(field.referenceImageHeightMm),
-              value: field.usable && field.omittedChannels.length === 0 ? field.lateralSpreadUm : null,
-              fieldAngleDeg: field.fieldAngleDeg,
-            },
-          ],
-    ),
-  );
+  const nodes: RadialProfileNode[] = [];
+  let missingHeight = false;
+  for (const field of lateral.fields) {
+    if (field.referenceImageHeightMm === null) {
+      missingHeight = Boolean(lateral.reference);
+      continue;
+    }
+    const radiusMm = Math.abs(field.referenceImageHeightMm);
+    const previous = nodes.at(-1);
+    // A missing reference supplies no radius, so break the span between the surrounding measurements.
+    if (missingHeight && previous && previous.radiusMm !== radiusMm) {
+      nodes.push({ radiusMm: (previous.radiusMm + radiusMm) / 2, value: null });
+    }
+    nodes.push({
+      radiusMm,
+      value: field.usable && field.omittedChannels.length === 0 ? field.lateralSpreadUm : null,
+      fieldAngleDeg: field.fieldAngleDeg,
+    });
+    missingHeight = false;
+  }
+  return radialProfile(nodes);
 }
 
 /**
@@ -335,6 +385,20 @@ export interface FieldMapContours {
   lineStep: number;
 }
 
+/** Label the index lines without rounding distinct levels to the same value. */
+export function fieldMapContourFormatter(
+  metric: FieldMapMetric,
+  { levels, indexStep }: FieldMapContours,
+): (level: number) => string {
+  const displayed = (level: number) => roundTick(level * metric.displayScale);
+  const ticks = levels.filter(({ index }) => index).map(({ level }) => displayed(level));
+  const format = distinctTickFormatter(ticks, indexStep, formatCompactTick);
+  return (level) => {
+    const value = displayed(level);
+    return `${metric.signed && value > 0 ? "+" : ""}${format(value)}`;
+  };
+}
+
 /** Index lines aimed for across a profile's range, and how many lines each index interval is split into. */
 const CONTOUR_DETAIL: Record<FieldMapDetail, { target: number; split: (leadingDigit: number) => number }> = {
   coarse: { target: 3, split: () => 1 },
@@ -371,6 +435,8 @@ export function fieldMapContours(
   const leadingDigit = Math.round(indexStep / Math.pow(10, Math.floor(Math.log10(indexStep) + 1e-9)));
   const parts = split(leadingDigit);
   const lineStep = indexStep / parts;
+  // A step smaller than the contour grid can collapse several levels onto the same value.
+  if (lineStep < 1e-6) return { levels: [], indexStep: 0, lineStep: 0 };
   const levels: FieldMapContourLevel[] = [];
   for (let k = Math.ceil(min / lineStep - 1e-9); k * lineStep <= max + lineStep * 1e-9; k++) {
     const level = roundTick(k * lineStep) / scale;

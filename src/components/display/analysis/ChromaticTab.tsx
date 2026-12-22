@@ -15,17 +15,14 @@ import LongitudinalChromaticFocusChart from "./LongitudinalChromaticFocusChart.j
 import { AnalysisPending, AnalysisEmptyState, AnalysisMetricRow } from "./analysisUi.js";
 import {
   formatChromaticZone,
+  formatLateralColorCoverage,
   formatOmittedChannels,
   formatUmMagnitude,
   formatZoneSearchEnd,
 } from "./chromaticChartUtils.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import PerspectiveChromaticAnalysis from "./perspective/PerspectiveChromaticAnalysis.js";
-import type {
-  AnalysisComputationContext,
-  LateralColorCurveResult,
-  LateralColorFieldSample,
-} from "../../../optics/analysis.js";
+import type { AnalysisComputationContext, LateralColorFieldSample } from "../../../optics/analysis.js";
 import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
 import type { RuntimeLens } from "../../../types/optics.js";
@@ -79,21 +76,6 @@ const metricsStyle = {
 /** A lateral-colour field's left-out channels, as "; R vignetted", or "" when it compares them all. */
 function lateralOmissionNote(field: LateralColorFieldSample | undefined): string {
   return field?.omittedChannels.length ? `; ${formatOmittedChannels(field.omittedChannels)}` : "";
-}
-
-/**
- * The fields the lateral-colour maximum leaves out, each named with its partial spread so the edge stays visible:
- * "; 100%: R vignetted (G–B–V 15.2 µm)".
- */
-function partialLateralFieldsNote(lateral: LateralColorCurveResult): string {
-  return lateral.fields
-    .filter((field) => field.usable && field.omittedChannels.length > 0 && field.lateralSpreadUm !== null)
-    .map((field) => {
-      const compared = field.samples.filter((sample) => sample.usable).map((sample) => sample.channel);
-      const omitted = formatOmittedChannels(field.omittedChannels);
-      return `; ${field.label}: ${omitted} (${compared.join("–")} ${formatUmMagnitude(field.lateralSpreadUm ?? NaN)} µm)`;
-    })
-    .join("");
 }
 
 export default function ChromaticTab(props: ChromaticTabProps) {
@@ -192,17 +174,11 @@ function CenteredChromaticTab({
   const edgeLateral = lateral?.reference
     ? lateral.fields.at(-1)
     : lateral?.fields.filter((field) => field.usable && field.lateralSpreadUm !== null).at(-1);
-  const lateralCoverageNote = lateral?.reference
-    ? lateral.fields
-        .filter((field) => !field.usable && field.omittedChannels.length)
-        .map(
-          (field) =>
-            `; ${field.label} omitted (${field.omittedChannels.map(({ channel }) => channel).join("/")} incomplete)`,
-        )
+  const lateralCoverageNote = lateral
+    ? formatLateralColorCoverage(lateral)
+        .map((note) => `; ${note}`)
         .join("")
-    : lateral
-      ? partialLateralFieldsNote(lateral)
-      : "";
+    : "";
   const edgeOmission = lateral?.reference
     ? edgeLateral?.omittedChannels.length
       ? ` (${edgeLateral.omittedChannels.map(({ channel }) => channel).join("/")} incomplete)`

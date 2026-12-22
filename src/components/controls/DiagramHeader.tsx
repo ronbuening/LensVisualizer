@@ -15,7 +15,13 @@ import { forwardRef, memo } from "react";
 import InventorLinks from "../content/InventorLinks.js";
 import LiteratureCitation from "../content/LiteratureCitation.js";
 import PatentNumberLink from "../content/PatentNumberLink.js";
-import { eflAtZoomClamped as eflAtZoom, formatDist, formatFNumber, isFiniteOnlyFocus } from "../../optics/optics.js";
+import {
+  eflAtFocus,
+  eflAtZoomClamped as eflAtZoom,
+  formatDist,
+  formatFNumber,
+  isFiniteOnlyFocus,
+} from "../../optics/optics.js";
 import { fisheyeProjectionFocalLengthAtZoom, isFisheyeProjection } from "../../optics/projection.js";
 import { toggleGroup, toggleBtn, headerStrip } from "../../utils/style/styles.js";
 import CollapseButton from "./CollapseButton.js";
@@ -41,6 +47,7 @@ interface CompactReadoutsProps {
   focusT: number;
   zoomT: number;
   aberrationT?: number;
+  dynamicEFL?: number;
   fNumber: number;
 }
 
@@ -458,11 +465,13 @@ const DiagramHeader = memo(
   }),
 );
 
-export function CompactReadouts({ L, t, focusT, zoomT, aberrationT, fNumber }: CompactReadoutsProps) {
+export function CompactReadouts({ L, t, focusT, zoomT, aberrationT, dynamicEFL, fNumber }: CompactReadoutsProps) {
   const projection = L.projection ?? { kind: "rectilinear" };
   const compactFocalReadout = isFisheyeProjection(projection)
     ? `Proj f ${(fisheyeProjectionFocalLengthAtZoom(projection, zoomT) ?? L.apertureReferenceFocalLength).toFixed(1)}`
-    : `EFL ${L.isZoom ? eflAtZoom(zoomT, L).toFixed(1) : L.EFL.toFixed(1)}`;
+    : L.isFoldedOptics
+      ? `EFL ${(dynamicEFL ?? eflAtFocus(focusT, zoomT, L, aberrationT)).toFixed(2)} mm`
+      : `EFL ${L.isZoom ? eflAtZoom(zoomT, L).toFixed(1) : L.EFL.toFixed(1)}`;
 
   return (
     <div

@@ -30,6 +30,37 @@ import ReferenceNewtonianSideFocusRaw from "../../../../../src/lens-data/referen
 import SonyFE400Raw from "../../../../../src/lens-data/sony/SonyFE400mmF28GMOSS.data.js";
 import { analysisRequestAt, build, sharedNikkorZ70200, sharedSonnar50f15 } from "../../testLensFixtures.js";
 
+import RingBlocker from "../../../../../src/lens-data/reference/ReferenceAnnularRingBlocker.data.js";
+import ConcentricMirror from "../../../../../src/lens-data/reference/ReferenceConcentricMirrorCurvedFocus.data.js";
+import ManginMirror from "../../../../../src/lens-data/reference/ReferenceManginSecondSurfaceMirror.data.js";
+import SphericalPrimary from "../../../../../src/lens-data/reference/ReferenceSphericalPrimaryMirror.data.js";
+
+describe("coaxial folded exit-pupil shift with a clear stop", () => {
+  it.each([
+    ["ring blocker", RingBlocker, -120, 0],
+    ["concentric mirror", ConcentricMirror, 100, 0],
+    ["Mangin mirror", ManginMirror, 163, -0.778073117],
+    ["spherical primary", SphericalPrimary, Infinity, 0],
+  ] as const)("projects the baseline and chief from a common frame for the %s", (_name, raw, baseline, shift) => {
+    const request = analysisRequestAt(build(raw), {});
+    const combined = computeBothPupilAberrationProfiles(request).xp;
+    expect(computeExitPupilAberrationProfile(request)).toEqual(combined);
+    expect(combined.samples.length).toBeGreaterThan(1);
+    if (baseline === Infinity) {
+      expect(combined.paraxialXpZRelLastSurf).toBe(Infinity);
+      expect(combined.maxAbsShiftMm).toBe(0);
+    } else {
+      expect(Math.abs(combined.paraxialXpZRelLastSurf - baseline)).toBeLessThanOrEqual(1e-9 * Math.abs(baseline));
+      const edge = combined.samples.at(-1)!;
+      expect(Math.abs(edge.xpZRelLastSurf! - (baseline + shift))).toBeLessThanOrEqual(
+        1e-9 * Math.abs(baseline + shift),
+      );
+      expect(edge.xpShiftMm).toBeCloseTo(shift, 7);
+      expect(combined.maxAbsShiftMm).toBeCloseTo(Math.abs(shift), 7);
+    }
+  });
+});
+
 type Lens = ReturnType<typeof sharedSonnar50f15>;
 
 describe("pupil aberration profiles — sampleCount handling", () => {

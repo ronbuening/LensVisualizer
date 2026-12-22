@@ -3,6 +3,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ChromaticTab from "../../../../../src/components/display/analysis/ChromaticTab.js";
 import DistortionTab from "../../../../../src/components/display/analysis/DistortionTab.js";
+import FocusBreathingTab from "../../../../../src/components/display/analysis/FocusBreathingTab.js";
 import OpticalSummaryTab from "../../../../../src/components/display/analysis/OpticalSummaryTab.js";
 import PupilAberrationTab from "../../../../../src/components/display/analysis/PupilAberrationTab.js";
 import VignettingTab from "../../../../../src/components/display/analysis/VignettingTab.js";
@@ -10,6 +11,11 @@ import { createAnalysisComputationContext } from "../../../../../src/optics/anal
 import themes from "../../../../../src/utils/theme/themes.js";
 import type { PreparedOpticalState } from "../../../../../src/optics/types.js";
 import type { RuntimeLens } from "../../../../../src/types/optics.js";
+import { build } from "../../../optics/testLensFixtures.js";
+import { eflAtFocus } from "../../../../../src/optics/optics.js";
+import { prepareRuntimeState } from "../../../../../src/optics/state/runtimeAdapters.js";
+import ReferenceCassegrainMovingFocus from "../../../../../src/lens-data/reference/ReferenceCassegrainMovingFocus.data.js";
+import ReflexNikkorNew from "../../../../../src/lens-data/nikon/NikonReflexNikkor500mmf8New.data.js";
 
 const {
   mockComputeBothPupilAberrationProfiles,
@@ -52,9 +58,10 @@ vi.mock("../../../../../src/optics/analysis/chromatic/rayFan.js", async (importO
   return { ...actual, computeChromaticRayFanAnalysis: mockComputeChromaticRayFanAnalysis };
 });
 
-vi.mock("../../../../../src/optics/analysis/summary/summary.js", () => ({
-  computeOpticalSummary: mockComputeOpticalSummary,
-}));
+vi.mock("../../../../../src/optics/analysis/summary/summary.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../../../../../src/optics/analysis/summary/summary.js")>();
+  return { ...actual, computeOpticalSummary: mockComputeOpticalSummary };
+});
 
 vi.mock("../../../../../src/optics/analysis/aberration/fieldCurvature.js", async (importOriginal) => {
   const actual =
@@ -418,6 +425,28 @@ describe("prepared-state analysis tabs", () => {
         sampling: {},
       }),
     );
+  });
+
+  it.each([
+    [ReferenceCassegrainMovingFocus, 0.5, "-1.0%"],
+    [ReflexNikkorNew, 1, "Focus breathing needs a first-order solve this folded path does not have yet."],
+  ] as const)("reports the same folded breathing in Distortion and Breathing for $0.key", (data, focusT, expected) => {
+    const L = build(data);
+    const state = prepareRuntimeState(L, focusT, 0);
+    mockPrepareRuntimeState.mockReturnValue(state);
+    const props = { L, t: themes.dark, focusT, zoomT: 0, dynamicEFL: eflAtFocus(focusT, 0, L) };
+    const html = renderToStaticMarkup(React.createElement(FocusBreathingTab, props));
+    if (L.source.key === ReferenceCassegrainMovingFocus.key) {
+      expect(html).toMatch(/>CURRENT<\/span><span[^>]*>-1\.0%<\/span>/);
+      expect(html).toMatch(/>CLOSE<\/span><span[^>]*>-2\.0%<\/span>/);
+    } else {
+      expect(html).toContain(expected);
+    }
+    expect(
+      renderToStaticMarkup(
+        React.createElement(DistortionTab, { ...props, currentPhysStopSD: L.stopPhysSD, preparedState: state }),
+      ),
+    ).toContain(expected);
   });
 
   it("keeps an unavailable corner separate from the last traced height", () => {

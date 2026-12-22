@@ -6,7 +6,7 @@
  * results passed in; nothing is computed here.
  */
 import type { AnalysisResult } from "../../components/hooks/analysisWorkerClient.js";
-import type { OpticalSummaryMetrics } from "../../optics/analysis.js";
+import { FINITE_LAUNCH_UNAVAILABLE, type OpticalSummaryMetrics } from "../../optics/analysis.js";
 import {
   distortionCornerAvailable,
   distortionCornerUnavailableReason,
@@ -25,6 +25,7 @@ export interface ScorecardRow {
   format: ScorecardFormat;
   /** Decimal places shown; the format's own when omitted. */
   digits?: number;
+  digitsBySide?: { a?: number; b?: number };
   /** Why a side has no value, when there is a reason to give. */
   reasons?: { a?: string; b?: string };
   /** True while a side's value is still being computed. */
@@ -75,8 +76,14 @@ export function buildScorecardRows(a: OpticalSummaryMetrics | null, b: OpticalSu
   const pair = (read: (summary: OpticalSummaryMetrics) => ScorecardMetric) =>
     [a, b].map((summary) => (summary ? read(summary) : undefined)) as [ScorecardMetric, ScorecardMetric];
   const plain = (key: NumericSummaryKey) => pair((summary) => ({ value: summary[key] ?? null }));
+  const focal = buildScorecardRow("currentEfl", "Focal length", plain("currentEFLMm"), "mm");
+  const foldedA = a?.opticalPath === "folded";
+  const foldedB = b?.opticalPath === "folded";
+  if (foldedA || foldedB) {
+    focal.digitsBySide = { a: foldedA ? 2 : undefined, b: foldedB ? 2 : undefined };
+  }
   return [
-    buildScorecardRow("currentEfl", "Focal length", plain("currentEFLMm"), "mm"),
+    focal,
     buildScorecardRow("imageSpaceFNumber", "Image-space f/#", plain("imageSpaceFNumber"), "fNumber"),
     buildScorecardRow(
       "workingFNumber",
@@ -84,13 +91,24 @@ export function buildScorecardRows(a: OpticalSummaryMetrics | null, b: OpticalSu
       pair(({ workingFNumber }) =>
         workingFNumber.status === "traced"
           ? { value: workingFNumber.value }
-          : { value: null, reason: WORKING_F_NUMBER_REASONS[workingFNumber.status] },
+          : {
+              value: null,
+              reason:
+                workingFNumber.status === "unavailable" && workingFNumber.reason === FINITE_LAUNCH_UNAVAILABLE
+                  ? workingFNumber.reason
+                  : WORKING_F_NUMBER_REASONS[workingFNumber.status],
+            },
       ),
       "fNumber",
     ),
     buildScorecardRow("entrancePupil", "Entrance pupil", plain("entrancePupilDiameterMm"), "mm"),
     buildScorecardRow("halfField", "Half field", plain("halfFieldDeg"), "deg"),
-    buildScorecardRow("breathing", "Focus breathing", plain("breathingPercent"), "percent"),
+    buildScorecardRow(
+      "breathing",
+      "Focus breathing",
+      pair((summary) => ({ value: summary.breathingPercent, reason: summary.breathingUnavailableReason })),
+      "percent",
+    ),
     buildScorecardRow("totalTrack", "Total track", plain("totalTrackMm"), "mm"),
     buildScorecardRow("backFocus", "Back focal distance", plain("bfdMm"), "mm"),
     buildScorecardRow(

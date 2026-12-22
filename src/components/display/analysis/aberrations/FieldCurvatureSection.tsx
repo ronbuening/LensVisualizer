@@ -1,6 +1,10 @@
 import { AberrationValueDisplay } from "../analysisUi.js";
 import ChromaticFieldCurvaturePlot from "../ChromaticFieldCurvaturePlot.js";
-import FieldCurvaturePlot, { annulusZoneCurveNote, fieldCurvaturePlotFields } from "../FieldCurvaturePlot.js";
+import FieldCurvaturePlot, {
+  annulusZoneCurveNote,
+  fieldCurvaturePlotFields,
+  FIELD_CURVATURE_UNAVAILABLE,
+} from "../FieldCurvaturePlot.js";
 import StandardFieldCurvaturePlot from "../StandardFieldCurvaturePlot.js";
 import type { FieldCurvatureBundleResult } from "../../../../optics/analysis.js";
 import type { Theme } from "../../../../types/theme.js";
@@ -147,7 +151,7 @@ export default function FieldCurvatureSection({
             </>
           ) : (
             <div style={{ color: theme.muted, fontSize: 10, lineHeight: 1.5, transition: "color 0.3s" }}>
-              Unable to compute usable field-curve diagnostics for this lens state.
+              {FIELD_CURVATURE_UNAVAILABLE}
             </div>
           )}
         </>
