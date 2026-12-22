@@ -221,12 +221,19 @@ describe("analysis worker scheduler", () => {
       movement: { shiftMm: 1, tiltDeg: 0 },
     });
     const refused = ["field-curvature", "chromatic", "distortion", "vignetting"] as const;
-    vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) =>
-      movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
-        "folded-annular": refused,
-        "folded-clear": refused,
-      }),
-    );
+    const realAvailability = movementSupport.analysisSectionAvailability;
+    vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) => {
+      const availability = realAvailability(section, pose, lens);
+      return refused.some((id) => id === section)
+        ? {
+            ...availability,
+            available: false,
+            mode: "unavailable",
+            unsupportedPath: "folded-clear",
+            reason: "Fixture refusal",
+          }
+        : availability;
+    });
     expect(analysisSectionAvailability("coma", pose, lens)).toMatchObject({ available: true, mode: "perspective" });
     expect(analysisSectionAvailability("field-curvature", pose, lens).available).toBe(false);
 
@@ -242,24 +249,19 @@ describe("analysis worker scheduler", () => {
   });
 
   it("refuses only the annular stop when sequential worker lenses are rebuilt from their canonical input", () => {
-    vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) =>
-      movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
-        "sequential-annular": ["coma"],
-      }),
-    );
     const handleLens = (innerSd: number) => {
       const draft = createTemplate();
       draft.surfaces = draft.surfaces.map((surface) => (surface.label === "STO" ? { ...surface, innerSd } : surface));
       const canonical = canonicalLensFromRuntime(buildLens(draft));
       return createAnalysisJobHandler(buildCanonicalLens(structuredClone(canonical)));
     };
-    const compute = vi.spyOn(analysisJobs, "computeComaAnalysis");
-    const coma = job(1, "computeComaAnalysis", 0);
-    expect(() => handleLens(2)(coma)).toThrow(
+    const compute = vi.spyOn(analysisJobs, "computeSphericalAberration");
+    const spherical = job(1, "computeSphericalAberration", 0);
+    expect(() => handleLens(2)(spherical)).toThrow(
       "This analysis section is not available for a centrally obstructed stop yet.",
     );
     expect(compute).not.toHaveBeenCalled();
-    handleLens(0)(coma);
+    handleLens(0)(spherical);
     expect(compute).toHaveBeenCalledOnce();
     expect(compute.mock.calls[0][0].preparedGeometry.lens.flags.isFoldedOptics).toBe(false);
   });
@@ -267,11 +269,19 @@ describe("analysis worker scheduler", () => {
   it.each(["chromatic", "field-curvature"] as const)(
     "requires %s before requesting chromatic field focus",
     (refused) => {
-      vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) =>
-        movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
-          "folded-annular": [refused],
-        }),
-      );
+      const realAvailability = movementSupport.analysisSectionAvailability;
+      vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) => {
+        const availability = realAvailability(section, pose, lens);
+        return section === refused
+          ? {
+              ...availability,
+              available: false,
+              mode: "unavailable",
+              unsupportedPath: "folded-annular",
+              reason: "Fixture refusal",
+            }
+          : availability;
+      });
       const lens = buildFacingFlatMirrorsLens();
       const compute = vi.spyOn(analysisJobs, "computeFieldCurvatureBundle");
       const handle = createAnalysisJobHandler(lens);

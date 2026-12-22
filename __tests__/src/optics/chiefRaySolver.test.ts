@@ -180,7 +180,6 @@ describe("prepared field geometry", () => {
         epRatio: 177.79994861817545,
       },
     ],
-    ["folded mirror", buildFoldedTirLens, 0, 0, { halfFieldDeg: 6.1883698970325085, yRatio: 1, b: 0, epRatio: 0 }],
   ] as const)("preserves the raw field and pupil ratios for a %s", (_name, build, focusT, zoomT, expected) => {
     const state = prepareStateUncached(compiledLensFromRuntime(build()), focusT, zoomT);
     const trace = vi.spyOn(paraxial, "traceParaxialSurfaces");
@@ -189,6 +188,19 @@ describe("prepared field geometry", () => {
     expect(Object.isFrozen(field)).toBe(true);
     expect(computePreparedFieldGeometry(state)).toBe(field);
     expect(trace).toHaveBeenCalledTimes(4);
+  });
+
+  it("uses the design path for an undeclared folded field without a sequential paraxial trace", () => {
+    const state = prepareStateUncached(compiledLensFromRuntime(buildFoldedTirLens()), 0, 0);
+    const trace = vi.spyOn(paraxial, "traceParaxialSurfaces");
+    const field = computePreparedFieldGeometry(state);
+    const { halfFieldDeg, ...stopBasis } = field;
+    // A different search bracket can move the final bisection by a fraction of a microdegree.
+    expect(halfFieldDeg).toBeCloseTo(6.188371, 6);
+    expect(stopBasis).toStrictEqual({ yRatio: 1, b: 0, epRatio: 0 });
+    expect(Object.isFrozen(field)).toBe(true);
+    expect(computePreparedFieldGeometry(state)).toBe(field);
+    expect(trace).not.toHaveBeenCalled();
   });
 
   it("isolates changed controls and vertex overrides", () => {

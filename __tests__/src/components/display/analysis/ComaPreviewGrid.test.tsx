@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { describe, it, expect, afterEach } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import ComaTab from "../../../../../src/components/display/analysis/ComaTab.js";
 import { prepareRuntimeState } from "../../../../../src/optics/optics.js";
 import { CATALOG_CONSTRUCTION_FIXTURES } from "../../../optics/constructionFixtures.js";
@@ -12,6 +12,7 @@ import type {
   ComaPreviewResult,
 } from "../../../../../src/optics/analysis/aberration/types.js";
 import type { Theme } from "../../../../../src/types/theme.js";
+import CanonRf50 from "../../../../../src/lens-data/canon/CanonRF50mmf12L.data.js";
 
 const theme = {
   panelBg: "#111",
@@ -416,7 +417,10 @@ describe("ComaPreviewGrid", () => {
 });
 
 function renderFoldedComa(key: string, focusT = 0) {
-  const L = build(CATALOG_CONSTRUCTION_FIXTURES[key]);
+  return renderComa(build(CATALOG_CONSTRUCTION_FIXTURES[key]), focusT);
+}
+
+function renderComa(L: ReturnType<typeof build>, focusT = 0) {
   const preparedState = prepareRuntimeState(L, focusT, 0);
   return render(
     <ComaTab
@@ -431,6 +435,28 @@ function renderFoldedComa(key: string, focusT = 0) {
     />,
   );
 }
+
+it("uses the sequential annulus spot reference across changes to the detailed fan field", async () => {
+  const data = structuredClone(CanonRf50);
+  const L = build({
+    ...data,
+    surfaces: data.surfaces.map((surface) => (surface.label === "STO" ? { ...surface, innerSd: 2 } : surface)),
+  });
+  const { container } = renderComa(L);
+  const spotTiles = () => Array.from(container.querySelectorAll("[data-coma-tile]"), (tile) => tile.outerHTML);
+
+  fireEvent.click(await screen.findByRole("button", { name: "25%" }));
+  expect(screen.getByText("Annulus-Referenced Spot Footprints")).toBeTruthy();
+  expect(screen.getByText(/annulus reference zone/)).toBeTruthy();
+  expect(screen.queryByText(/real secondary/)).toBeNull();
+  const quarterFieldTiles = spotTiles();
+  expect(quarterFieldTiles.length).toBeGreaterThan(0);
+
+  fireEvent.click(screen.getByRole("button", { name: "75%" }));
+  expect(screen.getByText("Annulus-Referenced Spot Footprints")).toBeTruthy();
+  expect(screen.queryByText(/real secondary/)).toBeNull();
+  expect(spotTiles()).toEqual(quarterFieldTiles);
+});
 
 it("fits both lines of Nikon spot counts inside each tile and breaks both fans at rejected intervals", async () => {
   const { container } = renderFoldedComa("nikon-reflex-nikkor-500mm-f8-new");

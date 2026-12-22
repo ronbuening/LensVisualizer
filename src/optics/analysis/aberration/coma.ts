@@ -796,7 +796,8 @@ export function computeComaAnalysis(request: AnalysisRequest): ComaAnalysisResul
   const meridionalFootprint = computeMeridionalComaFieldFootprint(request, detailedFieldFraction, traceContext);
 
   return {
-    ...(L.isFoldedOptics && { folded: true }),
+    ...((state.traceGeometry.traversal.kind === "generalized" ||
+      (state.surfaces[state.lens.stop.surfaceIndex]?.innerSd ?? 0) > 0) && { pathAccounting: true }),
     meridionalComa: meridionalFootprint === null || meridionalFootprint.fieldAngleDeg <= 0 ? null : meridionalFootprint,
     sagittalComa: computeSagittalComaResultAtField(request, detailedFieldFraction, traceContext),
     pointCloudPreview: computeComaPointCloudPreviewFromContext(request, traceContext),

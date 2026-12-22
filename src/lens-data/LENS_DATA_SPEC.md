@@ -1739,7 +1739,8 @@ imageSurface: {
   against field) follow one frame direction, out to the frame's edge in that direction: the long edge by default, and
   the short edge or the corner in the viewer.
 - Not with `perspectiveControl`. With `rearPlates`, the surface follows the last plate. On a folded path the trace ends
-  on the surface and the diagram draws it; folded analysis tabs stay guarded as for a flat plane.
+  on the surface and the diagram draws it. Folded sections use the same per-section path requirements as for a flat
+  image surface, including a centred axial vertex and normal where the section requires an axial image plane.
 - A source that gives only a flat image with a field-flattener, or only a Petzval radius, has no image surface: do not
   infer one.
 

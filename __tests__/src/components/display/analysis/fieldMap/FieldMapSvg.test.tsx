@@ -38,8 +38,11 @@ import {
 import { useMtfChartRequest } from "../../../../../../src/components/display/analysis/mtf/useMtfTabModel.js";
 import { DEFAULT_MTF_PREFERENCES, resolveMtfPreferences } from "../../../../../../src/utils/state/mtfPreferences.js";
 import themes from "../../../../../../src/utils/theme/themes.js";
+import { syntheticMtfResult } from "../mtfFixtures.js";
 
+import Mirotar from "../../../../../../src/lens-data/carl-zeiss-oberkochen/ZeissMirotarf45500mm.data.js";
 import Nikon1000 from "../../../../../../src/lens-data/nikon/NikonReflexNikkor1000mmf11.data.js";
+import Cassegrain from "../../../../../../src/lens-data/reference/ReferenceCassegrainBackFocus.data.js";
 import Gregorian from "../../../../../../src/lens-data/reference/ReferenceGregorianSecondary.data.js";
 import ReflexNikkorRaw from "../../../../../../src/lens-data/nikon/NikonReflexNikkor500mmf8New.data.js";
 import MinoltaRfRaw from "../../../../../../src/lens-data/minolta/Minolta250mmf56RF.data.js";
@@ -346,7 +349,7 @@ describe("folded Field Map layers", () => {
         expect(curvature.annulusZoneEndReason).toBe(endReason);
         expect(layer.pending).toBe(false);
         expect(layer.profile?.nodes.at(-1)?.radiusMm).toBe(Math.abs(last.chiefImageHeight));
-        expect(layer.note).toBe(annulusZoneCurveNote(last.fieldFraction, curvature.annulusZoneEndReason));
+        expect(layer.note).toContain(annulusZoneCurveNote(last.fieldFraction, curvature.annulusZoneEndReason));
       } else if (
         layer.metric.family === "vignetting" ||
         layer.metric.family === "distortion" ||
@@ -377,6 +380,28 @@ describe("folded Field Map layers", () => {
     expect(screen.getByText(/relative illumination needs both annulus reference rays to reach the image/)).toBeTruthy();
   });
 
+  it("reports the last measured share and the complete-pair limit separately", () => {
+    const L = build(Mirotar);
+    const props = mapInput(L, analysisRequestForLens(L));
+    const { result } = renderHook(() => useFieldMapLayers(props, ["unvignetted"], 30));
+    const layer = result.current.layers[0];
+    expect(layer?.note).toContain("The last measured sample is at 2.05°.");
+    expect(layer?.note).toContain("The complete annulus-pair limit is 2.459°.");
+    expect(layer?.profile?.nodes.at(-1)?.fieldAngleDeg).toBeCloseTo(2.05, 8);
+  });
+
+  it("reports a single measured vignetting point even when it cannot draw a profile", () => {
+    const L = build(Cassegrain);
+    const props = mapInput(L, analysisRequestForLens(L));
+    const { result } = renderHook(() => useFieldMapLayers(props, ["illumination", "unvignetted"], 30));
+    for (const layer of result.current.layers) {
+      expect(layer?.profile).toBeNull();
+      expect(layer?.note).toContain("100% measured on axis.");
+      expect(layer?.note).toContain("The complete annulus-pair limit is 0.339°.");
+      expect(layer?.note).not.toContain("No measured sample is available");
+    }
+  });
+
   it("shows the Field Curves diagnostic explanation when the stopped-down Gregorian has no result", () => {
     const L = build(Gregorian);
     const request = analysisRequestAt(L, { currentEPSD: 0.6 * L.EP.epSD, currentPhysStopSD: 0.6 * L.stopPhysSD });
@@ -389,7 +414,7 @@ describe("folded Field Map layers", () => {
     [Nikon1000, 21.65, 21.649942205],
     [MinoltaRfRaw, 15.331130591, 15.154999959],
   ])(
-    "maps both geometric MTF chart series at the same heights for $0.key",
+    "maps both MTF chart series and explains the end of coverage for $0.key",
     (data, modeledEdge, lastSample) => {
       const L = build(data);
       const request = analysisRequestForLens(L);
@@ -426,8 +451,12 @@ describe("folded Field Map layers", () => {
         expect(readRadialProfile(profile, edge + 1e-8)).toBeNull();
         const warning = result.current.map.mtfWarning?.limitations.find(({ kind }) => kind === "short-field");
         if (data === MinoltaRfRaw) {
+          expect(fields.slice(-3).map(({ reason }) => reason)).toEqual(Array(3).fill("outside-modeled-field"));
           expect(warning?.text).toMatch(/annulus reference pair ceases to be whole at 15.3 mm/);
-          expect(layer.note).toBe(warning?.text);
+          expect(layer.note).toContain(warning?.text);
+          expect(layer.note).toContain("The last measured sample is at 3.43°.");
+          expect(layer.note).toContain("The complete annulus-pair limit is 3.469°.");
+          expect(layer.note).not.toContain("stable result");
         } else {
           expect(layer.note).toBeNull();
         }
@@ -435,6 +464,51 @@ describe("folded Field Map layers", () => {
     },
     30_000,
   );
+
+  it.each([
+    [ReflexNikkorRaw, 1.73, 2.456],
+    [Mirotar, 1.72, 2.458],
+  ])("reports unconverged outer MTF without a pair limit for $0.key", (data, lastMeasuredAngle, cornerAngle) => {
+    const L = build(data);
+    const props = mapInput(L, analysisRequestForLens(L));
+    // Model the default photopic reply at the last visible field and the corner without refining a full pupil grid.
+    const mtf = syntheticMtfResult();
+    const [center, measured, outer] = [mtf.fields[0], mtf.fields[3], mtf.fields[4]];
+    const cornerHeight = 21.65;
+    mtfWorker.result = {
+      ...mtf,
+      method: "geometric",
+      spectrum: "photopic",
+      geometry: {
+        basis: "format-corner",
+        referenceHeightMm: cornerHeight,
+        modeledEdgeHeightMm: cornerHeight,
+        modeledEdgeAngleDeg: cornerAngle,
+        chiefEdgeHeightMm: cornerHeight,
+        chiefEdgeAngleDeg: cornerAngle,
+        annularPlateScaleMm: 500,
+      },
+      fields: [
+        center,
+        { ...measured, fieldFraction: 0.7, fieldAngleDeg: lastMeasuredAngle },
+        {
+          ...outer,
+          targetImageHeightMm: cornerHeight,
+          imageHeightMm: cornerHeight,
+          fieldAngleDeg: cornerAngle,
+          status: "unconverged",
+          convergedThroughLpMm: 34,
+        },
+      ],
+    };
+    const { result } = renderHook(() => useFieldMapLayers(props, ["mtfSagittal", "mtfTangential"], 30));
+    for (const layer of result.current.layers) {
+      expect(layer?.note).toBe(
+        `The last measured sample is at ${lastMeasuredAngle.toFixed(2)}°. The outer fields did not reach a stable result.`,
+      );
+      expect(readRadialProfile(layer!.profile!, cornerHeight)).toBeNull();
+    }
+  });
 
   it("shows the MTF tab's close-focus support explanation in place of a working f-number", () => {
     installMatchMediaMock();

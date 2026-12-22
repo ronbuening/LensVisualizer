@@ -29,12 +29,20 @@ import type { AnalysisDrawerInputs } from "../../../layout/lensDiagram/analysisT
 import { distortionCornerUnavailableReason } from "../distortionCorner.js";
 import { annulusZoneCurveNote, fieldCurvaturePlotFields, FIELD_CURVATURE_UNAVAILABLE } from "../FieldCurvaturePlot.js";
 import { formatLateralColorCoverage } from "../chromaticChartUtils.js";
-import { vignettingCoverageNote, vignettingUnavailableNote } from "../vignettingCoverage.js";
+import {
+  annulusCoverageReason,
+  formatAnnulusCoverage,
+  vignettingAnnulusCoverage,
+  vignettingCoverageNote,
+  vignettingUnavailableNote,
+} from "../vignettingCoverage.js";
+import { mtfValueVisible } from "../mtf/mtfPresentation.js";
 import { useMtfChartRequest } from "../mtf/useMtfTabModel.js";
 import {
   distortionFieldMapProfile,
   fieldCurvatureFieldMapProfile,
   fieldMapMetric,
+  formatFieldMapValue,
   lateralColorFieldMapProfile,
   mtfFieldMapProfile,
   vignettingFieldMapProfile,
@@ -134,10 +142,11 @@ export default function useFieldMapLayers(
   const shiftedRequest = (needed: boolean) => (needed && moved ? request : undefined);
 
   const vignetting = useAnalysisJob("computeVignettingCurve", centredRequest(wanted("vignetting")));
-  // Place the vignetting tab's angle samples on the same height branch as the distortion tab.
+  // Place vignetting samples on the distortion branch. Its complete-pair limit also explains shortened maps.
+  const needsPairLimit = L.isFoldedOptics && obstructedStop && (wanted("fieldCurvature") || wanted("chromatic"));
   const distortion = useAnalysisJob(
     "computeDistortionCurve",
-    centredRequest(wanted("distortion") || wanted("vignetting")),
+    centredRequest(wanted("distortion") || wanted("vignetting") || needsPairLimit),
   );
   const fieldCurvature = useAnalysisJob("computeFieldCurvatureBundle", centredRequest(wanted("fieldCurvature")));
   const chromatic = useAnalysisJob("computeChromaticAnalysis", centredRequest(wanted("chromatic")));
@@ -180,6 +189,14 @@ export default function useFieldMapLayers(
   const [acknowledged, acknowledge] = useMtfDataWarning(L.source.key, mtfLimitations);
 
   const distortionResult = distortion.data;
+  const completePairLimitDeg =
+    distortionResult?.fieldReference?.kind === "annulus-pair"
+      ? distortionResult.fieldReference.limitFieldAngleDeg
+      : undefined;
+  const sampledCoverage = (profile: RadialProfile | null, limit = completePairLimitDeg) => {
+    const last = profile?.nodes.findLast((node) => node.value !== null);
+    return last?.fieldAngleDeg == null ? null : formatAnnulusCoverage(annulusCoverageReason(limit, last.fieldAngleDeg));
+  };
   const fieldCurvatureResult = fieldCurvature.data?.fieldCurvature;
   const annularFieldEnd =
     fieldCurvatureResult?.reference === "annulus-zone"
@@ -231,14 +248,40 @@ export default function useFieldMapLayers(
         if (!support.available) return { ...unavailable(support.message), label };
         if (mtf.error) return { ...unavailable(mtf.error), label };
         const axis = metric.id === "mtfSagittal" ? "sagittal" : "tangential";
-        const layer = drawn(
-          mtfResult ? mtfFieldMapProfile(mtfResult, mtfFrequency, axis) : undefined,
-          mtf.running,
-          mtf.stale,
-        );
-        // While fields are still arriving, too few samples is a state in progress, not a result.
+        const profile = mtfResult ? mtfFieldMapProfile(mtfResult, mtfFrequency, axis) : undefined;
+        const layer = drawn(profile, mtf.running, mtf.stale);
+        // While fields are still arriving, an unfinished field can still converge.
+        if (mtf.running && !layer.profile) return { ...layer, label, note: null };
         const coverage = L.isFoldedOptics ? mtfLimitations.find(({ kind }) => kind === "short-field")?.text : undefined;
-        return { ...layer, label, note: mtf.running && !layer.profile ? null : (coverage ?? layer.note) };
+        const geometry = mtfResult?.geometry;
+        const lastMeasured = profile?.nodes.findLast((node) => node.value !== null)?.fieldAngleDeg;
+        // The MTF axis is capped at the format corner even if the optical pair still reaches farther.
+        const pairLimit =
+          geometry?.annularPlateScaleMm !== undefined &&
+          geometry.basis === "format-corner" &&
+          geometry.referenceHeightMm - geometry.modeledEdgeHeightMm > geometry.modeledEdgeHeightMm * 1e-9 + 1e-9
+            ? formatAnnulusCoverage(annulusCoverageReason(geometry.modeledEdgeAngleDeg, lastMeasured ?? undefined))
+            : null;
+        const unconvergedOuterFields =
+          L.isFoldedOptics &&
+          !mtf.running &&
+          mtfResult?.fields.some(
+            (field) =>
+              field.fieldAngleDeg !== null &&
+              field.fieldAngleDeg > (lastMeasured ?? -Infinity) &&
+              (field.status === "unconverged" || field.status === "converged") &&
+              !mtfValueVisible(field, mtfFrequency),
+          );
+        const convergence = unconvergedOuterFields ? "The outer fields did not reach a stable result." : null;
+        const measured =
+          convergence && !pairLimit && lastMeasured != null
+            ? `The last measured sample is at ${lastMeasured.toFixed(2)}°.`
+            : null;
+        return {
+          ...layer,
+          label,
+          note: [coverage, pairLimit, measured, convergence].filter(Boolean).join(" ") || layer.note,
+        };
       }
       case "astigmatism":
       case "tangentialFocus":
@@ -251,29 +294,51 @@ export default function useFieldMapLayers(
           fieldCurvatureResult ? fieldCurvatureFieldMapProfile(fieldCurvatureResult, metric.id) : undefined,
           fieldCurvature.pending,
         );
-        return fieldCurvatureLimit ? { ...layer, note: fieldCurvatureLimit } : layer;
+        return {
+          ...layer,
+          note: [fieldCurvatureLimit, sampledCoverage(layer.profile)].filter(Boolean).join(" ") || layer.note,
+        };
       }
       case "illumination":
       case "unvignetted": {
         if (moved) return shifted(shiftVignetting, metric.id);
         const curve = vignetting.data;
         if (curve && !curve.available) {
-          return unavailable(L.isFoldedOptics ? vignettingUnavailableNote(curve, true) : NO_USABLE_SAMPLES);
+          return unavailable(L.isFoldedOptics ? vignettingUnavailableNote(curve) : NO_USABLE_SAMPLES);
         }
         if (L.isFoldedOptics && (vignetting.pending || distortion.pending)) {
           // The two worker replies can arrive separately, so wait for their common optical state.
           return drawn(undefined, true);
         }
         const measure = metric.id === "illumination" ? "relativeIllumination" : "unvignettedFraction";
-        const layer = drawn(
+        const profile =
           curve && distortionResult
             ? vignettingFieldMapProfile(curve, distortionResult, measure, L.isFoldedOptics)
-            : undefined,
-          vignetting.pending || distortion.pending,
-        );
-        if (!L.isFoldedOptics || !curve || !distortionResult) return layer;
+            : undefined;
+        const pending = vignetting.pending || distortion.pending;
+        if (!L.isFoldedOptics || !curve || !profile) return drawn(profile, pending);
         const note = vignettingCoverageNote(curve, metric.id === "illumination");
-        return { ...layer, note: [referenceLimit, note].filter(Boolean).join(" ") || layer.note };
+        const coverage = vignettingAnnulusCoverage(
+          curve,
+          measure,
+          (sample) =>
+            sample.imageHeightMm != null &&
+            profile.nodes.some((node) => node.fieldAngleDeg === sample.fieldAngleDeg && node.value !== null),
+        );
+        const layer = drawn(profile, pending);
+        const single = layer.profile ? undefined : profile.nodes.find((node) => node.value !== null);
+        const measured =
+          single?.value != null && single.fieldAngleDeg != null
+            ? `${formatFieldMapValue(metric, single.value, true)} measured ${single.fieldAngleDeg === 0 ? "on axis" : `at ${single.fieldAngleDeg.toFixed(2)}°`}.`
+            : null;
+        const coverageNote =
+          measured && coverage
+            ? `The complete annulus-pair limit is ${coverage.completePairLimitDeg.toFixed(3)}°.`
+            : (formatAnnulusCoverage(coverage) ?? referenceLimit);
+        return {
+          ...layer,
+          note: [measured, coverageNote, note].filter(Boolean).join(" ") || layer.note,
+        };
       }
       case "distortion": {
         const layer = drawn(
@@ -288,7 +353,13 @@ export default function useFieldMapLayers(
         if (chromatic.data && !lateral) return unavailable(NO_USABLE_SAMPLES);
         const layer = drawn(lateral ? lateralColorFieldMapProfile(lateral) : undefined, chromatic.pending);
         const coverage = lateral?.reference ? formatLateralColorCoverage(lateral) : [];
-        return coverage.length ? { ...layer, note: `${coverage.join("; ")}.` } : layer;
+        return {
+          ...layer,
+          note:
+            [coverage.length ? `${coverage.join("; ")}.` : null, sampledCoverage(layer.profile)]
+              .filter(Boolean)
+              .join(" ") || layer.note,
+        };
       }
       default:
         return unavailable(NO_USABLE_SAMPLES);

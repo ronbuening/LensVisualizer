@@ -290,7 +290,7 @@ export interface ComaPointCloudPreviewResult {
 /** Shared coma analysis bundle for the current lens state. */
 export interface ComaAnalysisResult {
   /** Selects the folded worker projection even when the detail field has no result. */
-  folded?: true;
+  pathAccounting?: true;
   meridionalComa: MeridionalComaResult | null;
   sagittalComa: SagittalComaResult | null;
   pointCloudPreview: ComaPointCloudPreviewResult | null;

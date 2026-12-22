@@ -4,6 +4,7 @@
  * Builds on raw field geometry and chief solves, with bracketed image-height inversion.
  */
 
+import { isAxialImagePlane } from "../prescription/interactions.js";
 import type { RayTraceResult } from "../../types/optics.js";
 import { resolveImageFormatMetadata } from "../../utils/catalog/lensTaxonomy.js";
 import { landImageSurfaceMeridional, meridionalImageHeight } from "../geometry/imageSurface.js";
@@ -584,10 +585,7 @@ function scanCompleteImageHeightBranch(
   geometry: FieldGeometryState,
   stopSemiDiameterMm: number,
 ) {
-  const axialImagePlane =
-    !state.lens.flags.isFoldedOptics ||
-    (Math.hypot(state.imagePlane.normal[0], state.imagePlane.normal[1]) <= 1e-9 &&
-      Math.hypot(state.imagePlane.point[0], state.imagePlane.point[1]) <= 1e-9);
+  const axialImagePlane = state.traceGeometry.traversal.kind === "sequential" || isAxialImagePlane(state.imagePlane);
   const annular = annularStopZoneForState(state) !== null;
   const design = axialImagePlane && annular ? foldedDesignPathForState(state) : null;
   const chiefPath =

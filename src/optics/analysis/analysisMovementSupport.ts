@@ -3,6 +3,7 @@
 import type { PerspectiveTraceContext } from "../perspective/trace.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { CompiledLens } from "../types.js";
+import { isAxialImagePlane, resolvedImagePlaneToPlane3 } from "../prescription/interactions.js";
 import { runtimeView } from "../prescription/runtimeView.js";
 import { isFiniteOnlyFocus } from "../state/focusDistance.js";
 import { stopInnerBlockedSemiDiameter } from "../trace/stopObstruction.js";
@@ -36,17 +37,14 @@ export interface AnalysisSectionAvailability {
   unsupportedPath?: AnalysisPathClass;
 }
 
-type PathRefusals = Readonly<Record<AnalysisPathClass, readonly AnalysisSectionId[]>>;
-
-// Remove a section from its path's list once that analysis has fixture-backed results for the path.
-const UNSUPPORTED_SECTIONS_BY_PATH: PathRefusals = Object.freeze({
-  "folded-clear": Object.freeze([]),
-  "folded-annular": Object.freeze([]),
-  "sequential-annular": Object.freeze([]),
-});
-
-export const FOLDED_ANALYSIS_GUARD_TEXT =
-  "This analysis tab is not available for folded mirror systems yet. Its current math assumes a front-to-rear refractive sequence, so the tab is hidden here instead of showing misleading pupil, field, or off-axis results.";
+const AXIAL_PLANE_REASONS: Partial<Record<AnalysisSectionId, string>> = {
+  "field-curvature": "Field curvature and astigmatism require an axial image plane on a folded optical path.",
+  coma: "Coma analysis requires an axial image plane on a folded optical path.",
+  chromatic: "Chromatic analysis requires an axial image plane on a folded optical path.",
+  distortion: "Folded distortion requires an axial image plane.",
+  vignetting: "Vignetting requires an axial image plane on a folded optical path.",
+  mtf: "MTF requires an axial image plane on a folded optical path.",
+};
 
 /**
  * Sections whose values describe the intrinsic lens and remain valid while
@@ -102,7 +100,7 @@ function finiteFocusAnalysisReason(
   }
 }
 
-function opticalPathClass(lens: AnalysisAvailabilityLens | undefined): AnalysisPathClass | null {
+export function opticalPathClass(lens: AnalysisAvailabilityLens | undefined): AnalysisPathClass | null {
   if (!lens) return null;
   if ("constructionSurfaces" in lens) {
     if (lens.flags.isFoldedOptics) return opticalPathClass(runtimeView(lens));
@@ -144,92 +142,37 @@ export function analysisSectionAvailability(
   perspectiveTraceContext: PerspectiveTraceContext | null | undefined,
   lens?: AnalysisAvailabilityLens,
 ): AnalysisSectionAvailability {
-  return analysisSectionAvailabilityWithPathRefusals(
-    section,
-    perspectiveTraceContext,
-    lens,
-    UNSUPPORTED_SECTIONS_BY_PATH,
-  );
-}
-
-/**
- * Exercise prospective path policies without changing the production registry.
- * @param section - analysis the caller would like to run
- * @param perspectiveTraceContext - fixed-sensor trace context when tilt or shift is active
- * @param lens - runtime or compiled lens, or just its focus range for focus-only checks
- * @param pathRefusals - replacement lists for paths under test
- * @returns the supported computation mode or the reason the section is refused
- */
-export function analysisSectionAvailabilityWithPathRefusals(
-  section: AnalysisSectionId,
-  perspectiveTraceContext: PerspectiveTraceContext | null | undefined,
-  lens: AnalysisAvailabilityLens | undefined,
-  pathRefusals: Partial<PathRefusals>,
-): AnalysisSectionAvailability {
   const movementActive = perspectiveTraceContext?.pose.active ?? false;
   const reason = finiteFocusAnalysisReason(section, lens, movementActive);
   if (reason) return { section, available: false, movementActive, mode: "unavailable", reason };
   const path = opticalPathClass(lens);
-  if (section === "field-curvature" && (path === "folded-clear" || path === "folded-annular") && lens) {
-    const imagePlane =
-      "constructionSurfaces" in lens ? runtimeView(lens).imagePlane : "imagePlane" in lens ? lens.imagePlane : null;
-    if (movementActive || (imagePlane && (imagePlane.normal.y !== 0 || imagePlane.y !== 0))) {
+  const axialReason = AXIAL_PLANE_REASONS[section];
+  if (axialReason && (path === "folded-clear" || path === "folded-annular") && lens) {
+    const plane =
+      "constructionSurfaces" in lens
+        ? lens.imagePlane
+        : "imagePlane" in lens && lens.imagePlane
+          ? resolvedImagePlaneToPlane3(lens.imagePlane)
+          : null;
+    if ((plane && !isAxialImagePlane(plane)) || (section === "field-curvature" && movementActive)) {
       return {
         section,
         available: false,
         movementActive,
         mode: "unavailable",
         unsupportedPath: path,
-        reason: "Field curvature and astigmatism require an axial image plane on a folded optical path.",
+        reason: axialReason,
       };
     }
   }
-  if (
-    (section === "coma" || section === "chromatic") &&
-    (path === "folded-clear" || path === "folded-annular") &&
-    lens
-  ) {
-    const imagePlane =
-      "constructionSurfaces" in lens ? runtimeView(lens).imagePlane : "imagePlane" in lens ? lens.imagePlane : null;
-    if (imagePlane && (imagePlane.normal.y !== 0 || imagePlane.y !== 0)) {
-      return {
-        section,
-        available: false,
-        movementActive,
-        mode: "unavailable",
-        unsupportedPath: path,
-        reason:
-          section === "coma"
-            ? "Coma analysis requires an axial image plane on a folded optical path."
-            : "Chromatic analysis requires an axial image plane on a folded optical path.",
-      };
-    }
-  }
-  if (section === "distortion" && (path === "folded-clear" || path === "folded-annular") && lens) {
-    const runtime = "constructionSurfaces" in lens ? runtimeView(lens) : "S" in lens ? lens : null;
-    const plane = runtime?.imagePlane;
-    if (plane && (Math.abs(plane.normal.y) > 1e-9 || Math.abs(plane.y) > 1e-9)) {
-      return {
-        section,
-        available: false,
-        movementActive,
-        mode: "unavailable",
-        unsupportedPath: path,
-        reason: "Folded distortion requires an axial image plane.",
-      };
-    }
-  }
-  if (path && (pathRefusals[path] ?? UNSUPPORTED_SECTIONS_BY_PATH[path]).includes(section)) {
+  if (path === "sequential-annular" && (section === "spherical-aberration" || section === "field-curvature")) {
     return {
       section,
       available: false,
       movementActive,
       mode: "unavailable",
       unsupportedPath: path,
-      reason:
-        path === "sequential-annular"
-          ? "This analysis section is not available for a centrally obstructed stop yet."
-          : FOLDED_ANALYSIS_GUARD_TEXT,
+      reason: "This analysis section is not available for a centrally obstructed stop yet.",
     };
   }
   if (movementActive && path && path !== "sequential-annular" && section === "vignetting") {
@@ -265,8 +208,9 @@ export function analysisSectionAvailabilityWithPathRefusals(
 export function assertAnalysisSectionAvailable(
   section: AnalysisSectionId,
   perspectiveTraceContext: PerspectiveTraceContext | null | undefined,
+  lens?: AnalysisAvailabilityLens,
 ): AnalysisSectionAvailability {
-  const availability = analysisSectionAvailability(section, perspectiveTraceContext);
+  const availability = analysisSectionAvailability(section, perspectiveTraceContext, lens);
   if (!availability.available) {
     throw new AnalysisSectionUnavailableError(section, availability.reason!);
   }
@@ -283,8 +227,9 @@ export function assertAnalysisSectionAvailable(
 export function assertCenteredAnalysisSectionAvailable(
   section: AnalysisSectionId,
   perspectiveTraceContext: PerspectiveTraceContext | null | undefined,
+  lens?: AnalysisAvailabilityLens,
 ): AnalysisSectionAvailability {
-  const availability = assertAnalysisSectionAvailable(section, perspectiveTraceContext);
+  const availability = assertAnalysisSectionAvailable(section, perspectiveTraceContext, lens);
   if (availability.mode === "perspective") {
     throw new AnalysisSectionUnavailableError(
       section,

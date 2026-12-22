@@ -899,6 +899,27 @@ describe("MTF export builders", () => {
 });
 
 describe("MTF chart presentation", () => {
+  it("keeps the last plotted MTF sample separate from the complete-pair limit", () => {
+    const result = syntheticResult();
+    result.geometry = {
+      ...result.geometry!,
+      modeledEdgeHeightMm: 18,
+      modeledEdgeAngleDeg: 2.459,
+      chiefEdgeHeightMm: 18,
+      chiefEdgeAngleDeg: 2.459,
+      annularPlateScaleMm: 500,
+    };
+    result.fields = result.fields.map((field) =>
+      field.fieldFraction === 1
+        ? { ...field, fieldAngleDeg: null, imageHeightMm: null, status: "unavailable" }
+        : { ...field, fieldAngleDeg: 2.4 * field.fieldFraction },
+    );
+    render(<MtfChart result={result} view="field" frequencies={[10]} t={mockTheme} />);
+    expect(
+      screen.getByText("The last measured sample is at 1.80°. The complete annulus-pair limit is 2.459°."),
+    ).toBeTruthy();
+  });
+
   it("identifies frequency-view fields by distinct curve and legend marker shapes", () => {
     const result = syntheticResult();
     const props = { result, view: "frequency" as const, frequencies: [10] as const, t: mockTheme };

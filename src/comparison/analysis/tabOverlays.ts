@@ -5,6 +5,11 @@
  * a share of each lens's own field, so centre, mid-field and edge line up between lenses of different coverage.
  * Nothing is computed here beyond picking values out of the results.
  */
+import {
+  vignettingEdgeReason,
+  vignettingUnavailableNote,
+} from "../../components/display/analysis/vignettingCoverage.js";
+import { annulusZoneCurveNote } from "../../components/display/analysis/FieldCurvaturePlot.js";
 import type { AnalysisResult } from "../../components/hooks/analysisWorkerClient.js";
 import type {
   ComparisonLineAxes,
@@ -161,7 +166,12 @@ export function vignettingOverlaySpec(
 export function readVignettingOverlay(curve: AnalysisResult<"computeVignettingCurve">): TabOverlayReading {
   const edge = curve.samples.at(-1);
   if (!curve.available || !edge || curve.samples.length < 2) {
-    return { unavailable: "Vignetting is not computed for this lens state." };
+    return {
+      unavailable:
+        curve.reason === "tilted-image-plane"
+          ? vignettingUnavailableNote(curve)
+          : "Vignetting is not computed for this lens state.",
+    };
   }
   const points = (read: (sample: (typeof curve.samples)[number]) => number | null): ChartPoint[] =>
     curve.samples.map((sample) => {
@@ -185,9 +195,7 @@ export function readVignettingOverlay(curve: AnalysisResult<"computeVignettingCu
       axialShare: axial ? share(edge.unvignettedFraction) : unavailable,
       relative: share(
         edge.relativeIllumination,
-        edge.relativeIlluminationReason === "no-annulus-reference"
-          ? "Both annulus reference rays must reach the image."
-          : undefined,
+        axial && edge.relativeIllumination === null ? vignettingEdgeReason(curve) : undefined,
       ),
       nominalObstruction: curve.obstruction ? share(curve.obstruction.nominalObstructedFraction) : unavailable,
       axialOpen: curve.obstruction ? share(curve.obstruction.axialOpenFraction) : unavailable,
@@ -401,9 +409,12 @@ export function readAberrationsOverlay({
       ]
     : [];
   const curve = curvature?.reference ? curvature.curveFields.filter((field) => field.usable) : curvature?.curveFields;
+  const lastField = curve?.at(-1);
   const edgeReason =
     curvature?.reference && curvature.edgeTangentialShiftMm === null
-      ? "No usable focus at 100% field."
+      ? ((curvature.reference === "annulus-zone" && lastField
+          ? annulusZoneCurveNote(lastField.fieldFraction, curvature.annulusZoneEndReason)
+          : null) ?? "No usable focus at 100% field.")
       : fieldCurvatureReason;
   return {
     series: {

@@ -115,7 +115,7 @@ function buildBokehTraceContext(
   const { zoomT, aberrationT } = request.preparedGeometry;
   const L = runtimeView(request.preparedGeometry.lens);
   const { entrancePupilSemiDiameterMm: currentEPSD, stopSemiDiameterMm: currentPhysStopSD } = request.aperture;
-  if (L.isFoldedOptics) {
+  if (request.preparedGeometry.traceGeometry.traversal.kind === "generalized") {
     const traceRequest = createAnalysisRequest({
       preparedState: prepareState(request.preparedGeometry.lens, focusT, zoomT, aberrationT),
       dynamicEFL: L.EFL,
@@ -237,6 +237,11 @@ function computeBokehFieldFootprintFromContext(
   sensorZ: number,
 ): BokehPreviewField | null {
   if (currentEPSD <= 0 || L.N < 1) return null;
+  if (
+    context.request.preparedGeometry.traceGeometry.traversal.kind === "generalized" &&
+    context.fieldGeometryState.yRatio === 0
+  )
+    return null;
 
   const geometry = computeOffAxisFieldGeometry(
     context.request.preparedGeometry,

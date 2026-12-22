@@ -33,10 +33,8 @@ import type { EngineTraceResult, TraceOptions } from "../trace/types.js";
 import { CHIEF_RAY_RESIDUAL_TOLERANCE, solveStopCrossingLaunch } from "./stopCrossingSolve.js";
 
 const CONJUGATE_REFERENCE_PUPIL_FRACTION = 0.1;
-/** Field (deg) an annular field search starts from when the paraxial estimate gives none. */
-const ANNULAR_FIELD_SEARCH_START_DEG = 1;
-/** Factor an annular field search grows by while its reference rays still reach the image. */
-const ANNULAR_FIELD_SEARCH_GROWTH = 1.25;
+/** Angular scan resolution for detecting disconnected coverage before refining the first break. */
+const ANNULAR_FIELD_SCAN_STEP_DEG = 0.05;
 const FIELD_LIMIT_BISECTION_STEPS = 20;
 const DESIGN_PATH_CACHE_LIMIT = 64;
 const DESIGN_PATH_BY_STATE = new WeakMap<PreparedGeometry, Map<string, DesignPath | null>>();
@@ -68,6 +66,8 @@ export function computeFieldGeometry(state: PreparedGeometry): Readonly<FieldGeo
 }
 
 function solveFieldGeometry(state: PreparedGeometry): FieldGeometryState {
+  if (state.traceGeometry.traversal.kind === "generalized") return solveGeneralizedFieldGeometry(state);
+
   const stopIndex = state.lens.stop.surfaceIndex;
   const delta = 1e-4;
 
@@ -107,7 +107,6 @@ function solveFieldGeometry(state: PreparedGeometry): FieldGeometryState {
     /* A declared field replaces the search below, as it replaces the bisection of an open stop. */
     if (rectilinearProjectionMaxTraceField(state.lens.projection.config) === undefined) {
       halfFieldDeg = annularHalfFieldDeg(state, {
-        seedDeg: halfFieldDeg,
         stopHeight: zone.referenceHeightMm,
         yRatio,
         epRatio,
@@ -142,6 +141,26 @@ function solveFieldGeometry(state: PreparedGeometry): FieldGeometryState {
   return { halfFieldDeg, yRatio, b, epRatio };
 }
 
+/** Use exact stop crossings for the launch basis and only the imaging path to search for coverage. */
+function solveGeneralizedFieldGeometry(state: PreparedGeometry): FieldGeometryState {
+  const delta = 1e-4;
+  const traceStop = prepareStateSurfacesReal(state, { stopAt: state.lens.stop.surfaceIndex });
+  const yRatio = traceStop(delta, 0).y / delta;
+  const b = traceStop(0, delta).y / delta;
+  if (!Number.isFinite(yRatio) || Math.abs(yRatio) <= 1e-9 || !Number.isFinite(b)) {
+    return { halfFieldDeg: 0, yRatio: 0, b: 0, epRatio: 0 };
+  }
+  const epRatio = b / yRatio;
+  const projection = state.lens.projection.config;
+  const declared = isFisheyeProjection(projection)
+    ? fisheyeProjectionMaxTraceFieldAtZoom(projection, state.zoomT)
+    : rectilinearProjectionMaxTraceField(projection);
+  const stopHeight = annularStopZoneForState(state)?.referenceHeightMm ?? 0;
+  const halfFieldDeg = declared ?? annularHalfFieldDeg(state, { stopHeight, yRatio, epRatio });
+  const ceiling = isFisheyeProjection(projection) ? ABSOLUTE_HALF_FIELD_CEILING : MAX_FIELD_LAUNCH_DEG - 1e-3;
+  return { halfFieldDeg: Math.min(halfFieldDeg, ceiling), yRatio, b, epRatio };
+}
+
 /**
  * Open annulus of the requested stop when its centre is blocked.
  *
@@ -166,16 +185,13 @@ function stopObstructionLens(state: PreparedGeometry) {
 }
 
 /**
- * Largest field at which light still reaches the image through a centrally obstructed stop.
+ * End of the continuous on-axis field for an undeclared annular or generalized path.
  *
- * The stop-centre chief ray is blocked at every field, so the field is tested with the two rays aimed through the stop
- * at ± the annulus reference height: it counts as reached while either follows the designed path to the image
- * (`prepareDesignPathTrace`). The sequential paraxial estimate is only a starting field here. It treats a central
- * blocker's radius as a clear aperture and does not follow a folded path, so it can lie on either side of the limit:
- * the search grows from it while the test passes and then bisects, instead of only bisecting down.
+ * At an obstructed stop, either ray aimed at ± the annulus reference height can reach the image along the design
+ * path. At a clear stop, both probes reduce to the same stop-centre ray. Scan from the axis with a bounded angular
+ * step because transmission can resume beyond a blocker, then bisect the first detected transition.
  *
  * @param state - prepared geometry for the current controls
- * @param seedDeg - paraxial field estimate in degrees; any non-positive or non-finite value starts at one degree
  * @param stopHeight - annulus reference height in mm
  * @param yRatio - near-axis stop height per unit first-vertex launch height
  * @param epRatio - near-axis launch height of the stop-centre ray per unit launch slope
@@ -183,7 +199,7 @@ function stopObstructionLens(state: PreparedGeometry) {
  */
 function annularHalfFieldDeg(
   state: PreparedGeometry,
-  { seedDeg, stopHeight, yRatio, epRatio }: { seedDeg: number; stopHeight: number; yRatio: number; epRatio: number },
+  { stopHeight, yRatio, epRatio }: { stopHeight: number; yRatio: number; epRatio: number },
 ): number {
   const bandOffset = stopHeight / yRatio;
   const traceBand = prepareDesignPathTrace(state, stopHeight, yRatio);
@@ -197,22 +213,24 @@ function annularHalfFieldDeg(
     );
   };
 
-  if (state.traceGeometry.traversal.kind === "generalized" && !reaches(0)) return 0;
+  if (!reaches(0)) return 0;
 
   const cap = MAX_FIELD_LAUNCH_DEG - 1e-3;
   let lo = 0;
-  let hi = Number.isFinite(seedDeg) && seedDeg > 0 ? Math.min(seedDeg, cap) : ANNULAR_FIELD_SEARCH_START_DEG;
-  while (reaches(hi)) {
-    if (hi >= cap) return cap;
-    lo = hi;
-    hi = Math.min(hi * ANNULAR_FIELD_SEARCH_GROWTH, cap);
+  while (lo < cap) {
+    let hi = Math.min(lo + ANNULAR_FIELD_SCAN_STEP_DEG, cap);
+    if (reaches(hi)) {
+      lo = hi;
+      continue;
+    }
+    for (let i = 0; i < FIELD_LIMIT_BISECTION_STEPS; i++) {
+      const mid = (lo + hi) / 2;
+      if (reaches(mid)) lo = mid;
+      else hi = mid;
+    }
+    return lo;
   }
-  for (let i = 0; i < FIELD_LIMIT_BISECTION_STEPS; i++) {
-    const mid = (lo + hi) / 2;
-    if (reaches(mid)) lo = mid;
-    else hi = mid;
-  }
-  return lo;
+  return cap;
 }
 
 type DesignTraceOptions = Pick<TraceOptions, "indexAtSurface" | "wavelengthNm" | "stopSemiDiameter">;
@@ -636,7 +654,7 @@ export function prepareStateSurfacesReal(
   traceOptions: TraceOptions,
 ): (y0: number, u0: number) => RealSurfaceTraceResult {
   const lead = inferLeadDistance(state);
-  if (state.lens.flags.isFoldedOptics && traceOptions.stopAt !== undefined) {
+  if (state.traceGeometry.traversal.kind === "generalized" && traceOptions.stopAt !== undefined) {
     const stopIndex = traceOptions.stopAt;
     const stopOptions = {
       checkSemiDiameter: traceOptions.checkSemiDiameter,

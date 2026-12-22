@@ -254,21 +254,14 @@ export default function useAnalysisSession(
   const sections = ANALYSIS_TAB_SECTIONS[activeTab];
   const centeredSections = sections.map((section) => analysisSectionAvailability(section, null, L));
   const centeredGuard = centeredSections.every((section) => !section.available) ? centeredSections[0] : null;
-  const foldedFieldMap =
-    activeTab === "fieldMap" &&
-    L.isFoldedOptics &&
-    L.imagePlane &&
-    (Math.abs(L.imagePlane.normal.y) > 1e-9 || Math.abs(L.imagePlane.y) > 1e-9);
   const movementUnsupported =
     analysisRequest.pose?.active &&
     sections.every((section) => !analysisSectionAvailability(section, snapshotPerspectiveContext, L).available);
   const guard: AnalysisSession["guard"] = centeredGuard?.reason
     ? { kind: centeredGuard.unsupportedPath ? "optical-path" : "finite-focus", text: centeredGuard.reason }
-    : foldedFieldMap
-      ? { kind: "optical-path", text: "Field Map requires an axial image plane on a folded optical path." }
-      : movementUnsupported
-        ? { kind: "movement", text: MOVEMENT_GUARD_TEXT }
-        : null;
+    : movementUnsupported
+      ? { kind: "movement", text: MOVEMENT_GUARD_TEXT }
+      : null;
 
   return { renderer, jobSource, held, busy, notices, guard };
 }

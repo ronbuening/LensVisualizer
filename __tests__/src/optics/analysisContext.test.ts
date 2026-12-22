@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   analysisSectionAvailability,
-  analysisSectionAvailabilityWithPathRefusals,
+  opticalPathClass,
   AnalysisSectionUnavailableError,
 } from "../../../src/optics/analysis/analysisMovementSupport.js";
 import * as chiefRayCache from "../../../src/optics/field/chiefRayCache.js";
@@ -18,14 +18,20 @@ import { computeAnalysisFieldGeometryAtState } from "../../../src/optics/state/f
 import { eflAtFocus } from "../../../src/optics/first-order/focusBreathing.js";
 import { apertureAt, buildChromaticPositiveElementLens, sharedSonnar50f15 } from "./testLensFixtures.js";
 
+import canonRf50 from "../../../src/lens-data/canon/CanonRF50mmf12L.data.js";
+import { buildLens } from "../../../src/optics/buildLens.js";
+import { computeAnalysisResult } from "../../../src/components/hooks/analysisTransport.js";
+import { isAxialImagePlane } from "../../../src/optics/prescription/interactions.js";
+
 describe("optical path section availability", () => {
   it.each([
     { name: "clear folded", isFoldedOptics: true, innerSd: 0, path: "folded-clear" },
     { name: "annular folded", isFoldedOptics: true, innerSd: 2, path: "folded-annular" },
     { name: "annular sequential", isFoldedOptics: false, innerSd: 2, path: "sequential-annular" },
-    { name: "clear sequential", isFoldedOptics: false, innerSd: 0, path: undefined },
+    { name: "clear sequential", isFoldedOptics: false, innerSd: 0, path: null },
   ])("classifies a $name stop and preserves its default refusals", ({ isFoldedOptics, innerSd, path }) => {
     const lens = { isFoldedOptics, stopIdx: 0, S: [{ innerSd }] } as unknown as RuntimeLens;
+    expect(opticalPathClass(lens)).toBe(path);
     for (const section of [
       "summary",
       "spherical-aberration",
@@ -39,14 +45,58 @@ describe("optical path section availability", () => {
       "distortion",
       "field-curvature",
     ] as const) {
-      expect(analysisSectionAvailability(section, null, lens).available).toBe(true);
+      const result = analysisSectionAvailability(section, null, lens);
+      const refused = path === "sequential-annular" && ["spherical-aberration", "field-curvature"].includes(section);
+      expect(result.available).toBe(!refused);
+      expect(result.unsupportedPath).toBe(refused ? path : undefined);
     }
-    const availability = analysisSectionAvailabilityWithPathRefusals("coma", null, lens, {
-      "sequential-annular": ["coma"],
+  });
+
+  it("refuses sequential annular zone solvers and keeps the coma accounting in the projected result", () => {
+    const L = buildLens({
+      ...canonRf50,
+      surfaces: canonRf50.surfaces.map((surface) => (surface.label === "STO" ? { ...surface, innerSd: 2 } : surface)),
     });
-    const refusedPath = path === "sequential-annular" ? path : undefined;
-    expect(availability.unsupportedPath).toBe(refusedPath);
-    expect(availability.available).toBe(refusedPath === undefined);
+    const context = createAnalysisComputationContext({
+      preparedState: prepareRuntimeState(L, 0, 0),
+      dynamicEFL: L.EFL,
+      ...apertureAt(L, 0),
+    });
+    for (const compute of [context.computeSphericalAberration, context.computeFieldCurvatureBundle]) {
+      expect(compute).toThrow("This analysis section is not available for a centrally obstructed stop yet.");
+    }
+    const result = computeAnalysisResult(context, "computeComaAnalysis");
+    expect(result.meridionalComa?.reference).toBe("annulus-pair");
+    expect(result.meridionalComa?.obstructedSampleCount).toBeGreaterThan(0);
+    expect(result.pointCloudPreview?.fields.some((field) => field.reference === "annulus-pair")).toBe(true);
+  });
+
+  it("uses identical limits for both transverse axes of the normal and the vertex", () => {
+    expect(isAxialImagePlane({ normal: [0, 0, 1], point: [1e-10, -1e-10, 20], label: "IMG" })).toBe(true);
+    for (const [normal, point] of [
+      [
+        [0, 0, 1],
+        [0, 2e-10, 20],
+      ],
+      [
+        [0, 0, 1],
+        [2e-10, 0, 20],
+      ],
+      [
+        [2e-10, 0, 1],
+        [0, 0, 20],
+      ],
+      [
+        [0, 2e-10, 1],
+        [0, 0, 20],
+      ],
+      [
+        [0, 0, -1],
+        [0, 0, 20],
+      ],
+    ] as const) {
+      expect(isAxialImagePlane({ normal, point, label: "IMG" })).toBe(false);
+    }
   });
 });
 

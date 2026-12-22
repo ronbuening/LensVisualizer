@@ -5,6 +5,7 @@
  * lens, guarded, or not computed yet) is null, and so is its row's delta. All optics come from the analysis
  * results passed in; nothing is computed here.
  */
+import { vignettingEdgeReason } from "../../components/display/analysis/vignettingCoverage.js";
 import type { AnalysisResult } from "../../components/hooks/analysisWorkerClient.js";
 import { FINITE_LAUNCH_UNAVAILABLE, type OpticalSummaryMetrics } from "../../optics/analysis.js";
 import {
@@ -189,7 +190,12 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
         if (!vignetting) return undefined;
         const value = vignetting.available ? (vignetting.samples.at(-1)?.relativeIllumination ?? null) : null;
         return value === null
-          ? { value: null, reason: "Relative illumination is not available for this lens state." }
+          ? {
+              value: null,
+              reason:
+                (vignetting.shareRelativeToAxis ? vignettingEdgeReason(vignetting) : undefined) ??
+                "Relative illumination is not available for this lens state.",
+            }
           : { value: value * 100 };
       }),
       "share",

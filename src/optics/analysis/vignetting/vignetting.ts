@@ -46,6 +46,7 @@
  * embedding in a component.
  */
 
+import { isAxialImagePlane } from "../../prescription/interactions.js";
 import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import { uniformFieldFraction } from "../sampling.js";
 import {
@@ -245,6 +246,8 @@ export interface VignettingCurve {
   /** Folded and annular shares use the actual axial open beam as their denominator. */
   shareRelativeToAxis?: true;
   obstruction?: { nominalObstructedFraction: number; axialOpenFraction: number | null };
+  /** The analysis context supplies the limit of the complete annulus-pair branch for display. */
+  completePairLimitDeg?: number;
 }
 
 /**
@@ -498,10 +501,8 @@ type VignettingPathRefusal = "unsupported-path" | "tilted-image-plane";
 
 /** The stop lattice needs a coaxial prescription and image vertex. Curved sensors use their local tangent. */
 function vignettingPath(state: PreparedGeometry): VignettingPath | VignettingPathRefusal {
-  const offAxis = ([x, y]: Vec3) => Math.abs(x) > 1e-10 || Math.abs(y) > 1e-10;
   if (state.lens.source.projection?.kind?.startsWith("fisheye")) return "unsupported-path";
-  if (offAxis(state.imagePlane.normal) || offAxis(state.imagePlane.point) || state.imagePlane.normal[2] <= 0)
-    return "tilted-image-plane";
+  if (!isAxialImagePlane(state.imagePlane)) return "tilted-image-plane";
   if (state.lens.flags.hasDiffractiveOrTiltedSurface) return "unsupported-path";
   if (state.traceGeometry.traversal.kind === "generalized") return "folded";
   return state.lens.flags.hasAnnularSurface ? "annular" : "refractive";

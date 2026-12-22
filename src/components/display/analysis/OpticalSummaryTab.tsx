@@ -3,7 +3,11 @@
 import { useMemo, type ReactNode } from "react";
 import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
 import { formatFNumber as formatMarkedFNumber, isFiniteOnlyFocus } from "../../../optics/optics.js";
-import { createAnalysisRequest, FINITE_LAUNCH_UNAVAILABLE } from "../../../optics/analysis.js";
+import {
+  createAnalysisRequest,
+  FINITE_LAUNCH_UNAVAILABLE,
+  WORKING_F_NUMBER_AXIAL_PLANE_REASON,
+} from "../../../optics/analysis.js";
 import { AnalysisPending, AnalysisMetricRow } from "./analysisUi.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
@@ -288,7 +292,7 @@ function workingFNumberNote(working: OpticalSummaryMetrics["workingFNumber"]): s
     case "unaimed":
       return `no ray reaches the stop rim (${working.reason})`;
     case "unavailable":
-      return working.reason === FINITE_LAUNCH_UNAVAILABLE
+      return working.reason === FINITE_LAUNCH_UNAVAILABLE || working.reason === WORKING_F_NUMBER_AXIAL_PLANE_REASON
         ? working.reason
         : `marginal ray not traced (${working.reason})`;
   }

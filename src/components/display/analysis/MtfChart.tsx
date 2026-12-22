@@ -48,6 +48,7 @@ import { STATION_COORDINATE_TOLERANCE } from "../../../optics/publishedStations.
 import { formatFNumber } from "../../../optics/optics.js";
 import { SvgChartFrame } from "./charts/SvgChartFrame.js";
 import { useChartCrosshair } from "./charts/useChartCrosshair.js";
+import { formatAnnulusCoverage } from "./vignettingCoverage.js";
 import {
   createPlotArea,
   gapPath,
@@ -179,6 +180,16 @@ export default function MtfChart({
       : fields.map((f) => fieldHeight(f));
   const edge = view === "field" ? result.geometry?.modeledEdgeHeightMm : undefined;
   const hatched = edge !== undefined && edge < ownMaxX - 1e-6;
+  let annularEdgeNote: string | null = null;
+  if (hatched && result.geometry?.annularPlateScaleMm !== undefined) {
+    const last = fields.findLast((_, i) =>
+      series.some((curve) => curve.sagittalPoints[i] || curve.tangentialPoints[i]),
+    );
+    annularEdgeNote = formatAnnulusCoverage({
+      lastMeasuredSampleDeg: last?.fieldAngleDeg ?? null,
+      completePairLimitDeg: result.geometry.modeledEdgeAngleDeg,
+    });
+  }
   const marked = view !== "field" || fields.length <= MAX_MARKED_FIELDS;
   const pending =
     fields.some((field) => field.status === "pending") ||
@@ -272,9 +283,10 @@ export default function MtfChart({
                 fill={`url(#${patternId})`}
               >
                 <title>
-                  {obstructedStop
-                    ? `Outside the model: beyond ${edge.toFixed(1)} mm the annulus reference pair is incomplete.`
-                    : `Outside the model: beyond ${edge.toFixed(1)} mm its clear apertures pass no light, or no chief ray to place it by.`}
+                  {annularEdgeNote ??
+                    (obstructedStop
+                      ? `Outside the model: beyond ${edge.toFixed(1)} mm the annulus reference pair is incomplete.`
+                      : `Outside the model: beyond ${edge.toFixed(1)} mm its clear apertures pass no light, or no chief ray to place it by.`)}
                 </title>
               </rect>
               {xScale(ownMaxX) - xScale(edge) >= 44 ? (

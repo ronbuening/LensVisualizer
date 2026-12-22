@@ -181,7 +181,7 @@ const comaReply = {
   },
 } as const;
 
-const foldedComaAccounting = {
+const pathComaAccounting = {
   reference: true,
   obstructedSampleCount: true,
   straySampleCount: true,
@@ -189,14 +189,14 @@ const foldedComaAccounting = {
   blockedSampleCount: true,
   unaimedSampleCount: true,
 } as const;
-const foldedComaFan = { ...foldedComaAccounting, outerPairPupilFraction: true, evenOuterDeltaMm: true } as const;
-const foldedComaSpot = { ...foldedComaAccounting, sampleCount: true } as const;
-const foldedComaReply = {
-  meridionalComa: { ...comaReply.meridionalComa, ...foldedComaFan },
-  sagittalComa: { ...comaReply.sagittalComa, ...foldedComaFan },
+const pathComaFan = { ...pathComaAccounting, outerPairPupilFraction: true, evenOuterDeltaMm: true } as const;
+const pathComaSpot = { ...pathComaAccounting, sampleCount: true } as const;
+const pathComaReply = {
+  meridionalComa: { ...comaReply.meridionalComa, ...pathComaFan },
+  sagittalComa: { ...comaReply.sagittalComa, ...pathComaFan },
   pointCloudPreview: {
     ...comaReply.pointCloudPreview,
-    fields: { ...comaReply.pointCloudPreview.fields, ...foldedComaSpot },
+    fields: { ...comaReply.pointCloudPreview.fields, ...pathComaSpot },
   },
 } as const satisfies Fields<FullResults["computeComaAnalysis"]>;
 
@@ -317,10 +317,10 @@ type ReplyFields = typeof replyFields;
 type ComaFull = FullResults["computeComaAnalysis"];
 type ComaSpot = NonNullable<ComaFull["pointCloudPreview"]>;
 type ComaFanReply<Fan, S> =
-  | (Selected<NonNullable<Fan>, S> & Partial<Selected<NonNullable<Fan>, typeof foldedComaFan>>)
+  | (Selected<NonNullable<Fan>, S> & Partial<Selected<NonNullable<Fan>, typeof pathComaFan>>)
   | null;
 type ComaSpotReply = Selected<ComaSpot["fields"][number], typeof comaReply.pointCloudPreview.fields> &
-  Partial<Selected<ComaSpot["fields"][number], typeof foldedComaSpot>>;
+  Partial<Selected<ComaSpot["fields"][number], typeof pathComaSpot>>;
 type ComaReply = {
   meridionalComa: ComaFanReply<ComaFull["meridionalComa"], typeof comaReply.meridionalComa>;
   sagittalComa: ComaFanReply<ComaFull["sagittalComa"], typeof comaReply.sagittalComa>;
@@ -381,7 +381,9 @@ function selectFields(value: unknown, selection: FieldSelection): unknown {
 export function projectAnalysisResult<M extends AnalysisMethod>(method: M, result: FullResults[M]): AnalysisResult<M> {
   const selections: Partial<Record<AnalysisMethod, FieldSelection>> = replyFields;
   const selection =
-    method === "computeComaAnalysis" && (result as ComaFull).folded ? foldedComaReply : (selections[method] ?? true);
+    method === "computeComaAnalysis" && (result as ComaFull).pathAccounting
+      ? pathComaReply
+      : (selections[method] ?? true);
   return selectFields(result, selection) as AnalysisResult<M>;
 }
 

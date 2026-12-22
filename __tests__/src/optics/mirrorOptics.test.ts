@@ -1980,6 +1980,28 @@ describe("mirror optics support", () => {
     });
   });
 
+  it("ends an undeclared field at the first blocked interval even when the same ray passes farther out", () => {
+    const data = structuredClone(ringBlockerData);
+    delete data.projection;
+    data.surfaces = data.surfaces.map((surface) =>
+      surface.label === "STO" ? surface : { ...surface, innerSd: 3, sd: 3.2 },
+    );
+    expect(validateLensData(data)).toEqual([]);
+    const L = buildLens(data);
+    const state = prepareRuntimeState(L, 0, 0);
+    const path = prepareFoldedDesignPath(state)!;
+    const rayStatus = (angle: number) => {
+      const { uField } = projectionLaunchSlopeForField({ projection: state.lens.projection.config }, angle);
+      return path.classify(path.traceSlope(0, uField));
+    };
+    expect(rayStatus(5.96)).toBe("transmitted");
+    expect(rayStatus(7)).toBe("obstructed");
+    expect(rayStatus(7.45)).toBe("transmitted");
+    const firstRingEdgeDeg = (Math.atan(3 / 25) * 180) / Math.PI;
+    expect(computeFieldGeometry(state).halfFieldDeg).toBeCloseTo(firstRingEdgeDeg, 6);
+    expect(computeAnalysisFieldGeometryAtState(0, 0, L).halfFieldDeg).toBeCloseTo(firstRingEdgeDeg, 6);
+  });
+
   it("selects repeated stop-surface occurrences in generalized stop traces", () => {
     const L = buildLens({
       ...mirrorData,

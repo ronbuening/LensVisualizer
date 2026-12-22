@@ -37,7 +37,11 @@ const {
   mockComputeFieldCurvatureBundle: vi.fn(),
   mockComputeOpticalSummary: vi.fn(),
   mockComputeVignettingCurve: vi.fn(),
-  mockPreparedState: { cacheKey: "prepared-analysis-test", lens: {} },
+  mockPreparedState: {
+    cacheKey: "prepared-analysis-test",
+    lens: {},
+    traceGeometry: { traversal: { kind: "sequential" } },
+  },
   mockPrepareRuntimeState: vi.fn(),
 }));
 
@@ -693,6 +697,7 @@ describe("prepared-state analysis tabs", () => {
     );
 
     expect(html).toContain("The authored blocker covers the entire current aperture on axis.");
+    expect(html).toContain("BLOCKER AREA RELATIVE TO APERTURE AREA");
     expect(html).toContain("829.4%");
     expect(html).toContain("0.0%");
     expect(html).toContain("normalization needs a measured axial beam");

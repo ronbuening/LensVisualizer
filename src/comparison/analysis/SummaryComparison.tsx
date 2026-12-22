@@ -103,12 +103,7 @@ function useHeavyInputs({ session, feed }: ComparisonLensColumn, enabled: boolea
   const unavailable: Partial<Record<ScorecardHeavyId, string>> = {};
   for (const id of HEAVY_IDS) {
     const availability = analysisSectionAvailability(HEAVY_SECTIONS[id], null, feed.L);
-    const reason =
-      id !== "edgeDistortion" && availability.unsupportedPath && availability.unsupportedPath !== "sequential-annular"
-        ? "Not available for folded mirror systems yet."
-        : request?.pose?.active
-          ? MOVEMENT_REASON
-          : (availability.reason ?? session.guard?.text);
+    const reason = availability.reason ?? (request?.pose?.active ? MOVEMENT_REASON : session.guard?.text);
     if (reason) unavailable[id] = reason;
   }
   const wanted = (id: ScorecardHeavyId) => enabled && !unavailable[id];

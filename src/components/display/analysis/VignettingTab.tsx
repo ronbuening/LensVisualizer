@@ -9,7 +9,12 @@
 import { useMemo } from "react";
 import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
 import { createAnalysisRequest } from "../../../optics/analysis.js";
-import { vignettingCoverageNote, vignettingUnavailableNote } from "./vignettingCoverage.js";
+import {
+  vignettingAnnulusCoverage,
+  formatAnnulusCoverage,
+  vignettingCoverageNote,
+  vignettingUnavailableNote,
+} from "./vignettingCoverage.js";
 import HelpTooltipButton from "../../controls/HelpTooltipButton.js";
 import VignettingChart from "./VignettingChart.js";
 import { AnalysisPending, AnalysisMetricRow } from "./analysisUi.js";
@@ -106,7 +111,7 @@ function CenteredVignettingContent({
   if (!curve.available || curve.samples.length < 2) {
     return (
       <div style={{ color: t.muted, fontSize: 10, padding: "8px 0", transition: "color 0.3s" }}>
-        {vignettingUnavailableNote(curve, preparedState.lens.flags?.isFoldedOptics)}
+        {vignettingUnavailableNote(curve)}
       </div>
     );
   }
@@ -116,7 +121,10 @@ function CenteredVignettingContent({
   const percent = (value: number | null) => (value === null ? "—" : `${(value * 100).toFixed(1)}%`);
   const unaimed = samples.reduce((sum, sample) => sum + sample.unaimedCount, 0);
   const failed = samples.reduce((sum, sample) => sum + sample.failedCount, 0);
-  const coverageNote = vignettingCoverageNote(curve);
+  const coverageNote =
+    [vignettingCoverageNote(curve), formatAnnulusCoverage(vignettingAnnulusCoverage(curve, "relativeIllumination"))]
+      .filter(Boolean)
+      .join(" ") || null;
 
   return (
     <div>
@@ -146,7 +154,11 @@ function CenteredVignettingContent({
         {curve.obstruction && (
           <>
             <AnalysisMetricRow
-              label="Nominal obstruction"
+              label={
+                curve.obstruction.nominalObstructedFraction > 1
+                  ? "Blocker area relative to aperture area"
+                  : "Nominal obstruction"
+              }
               value={percent(curve.obstruction.nominalObstructedFraction)}
               t={t}
             />

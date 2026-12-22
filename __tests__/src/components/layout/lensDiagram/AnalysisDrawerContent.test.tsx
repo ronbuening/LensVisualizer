@@ -52,6 +52,7 @@ const {
   mockPreparedState: {
     cacheKey: "test:0:0:0",
     lens: { key: "test-lens" },
+    traceGeometry: { traversal: { kind: "sequential" } },
     focusT: 0,
     zoomT: 0,
     aberrationT: 0,

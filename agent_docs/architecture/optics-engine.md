@@ -954,10 +954,10 @@ and an ordinary sequential lens returns before any surface scan.
 
 Two rays through the stop at ± that height replace the chief ray:
 
-- **Field limit.** `solveFieldGeometry` aims the pair paraxially (`−epRatio·u ± ρ / yRatio`) and counts a field as
-  reached while either ray follows the designed path to the image. The sequential paraxial estimate treats a blocker's
-  radius as a clear aperture and does not follow a fold, so it is only a starting field: the search grows it by 1.25×
-  while the test passes, then bisects. A declared `maxTraceFieldDeg` still replaces the result.
+- **Field limit.** `solveFieldGeometry` aims the pair from the near-axis stop basis (`−epRatio·u ± ρ / yRatio`) and
+  counts a field as reached while either ray follows the designed path to the image. On generalized paths the basis
+  comes from exact stop crossings. If there is no declared `maxTraceFieldDeg`, the search starts at one degree, grows
+  by 1.25× while the test passes, then bisects. Sequential annular paths seed that search from the paraxial field estimate.
 - **Designed path.** An unclipped trace is not enough: a ray can pass through the primary's perforation, or take an
   extra bounce, and still land on the image plane. A ray counts only when it reaches the image by the prescription's
   sequence of *physical encounters* (`trace/designPath.ts`): face, interaction, incident side, entered index and
@@ -1691,9 +1691,11 @@ its image landings. Off-axis references use a real chief ray for a clear stop an
 
 `analysisSectionAvailability` in `analysis/analysisMovementSupport.ts` owns the per-section registry shared by the
 drawer, comparison and worker transport. It distinguishes clear folded, obstructed folded and sequential
-obstructed stops. Coma, Distortion, Vignetting, Chromatic, field curvature and MTF each require an axial image
-plane. Folded analysis uses collimated launch and has no
-perspective-movement solve. See [Simulated MTF](#simulated-mtf) for method and conjugate limits and
+obstructed stops. On a folded path it refuses Coma, Distortion, Vignetting, Chromatic, field curvature and MTF
+unless the normalized image plane faces along +z and its transverse normal and vertex components are within the
+shared axial-plane tolerance. Field Map uses these same section decisions. Summary also requires that plane for
+the real working f-number. Spherical aberration and field curvature are unavailable for sequential obstructed stops.
+Folded analysis uses collimated launch and has no perspective-movement solve. See [Simulated MTF](#simulated-mtf) for method and conjugate limits and
 [Distortion](#distortion) for the folded breathing readouts.
 
 ## Image Surface
@@ -2357,7 +2359,8 @@ this family. The separate moved-content component uses perspective analysis.
 `analysis/pupils/pupilAberration.ts`, exposed through `analysis.ts`, takes `AnalysisRequest` and provides
 `computePupilAberrationProfile()` (entrance pupil z-shift per field angle from the
 solved/paraxial chief-ray launch ratio), `computeExitPupilAberrationProfile()` (exit pupil z from full-system chief-ray
-back-projection), and `computeBothPupilAberrationProfiles()`, which shares one per-angle bisection across both. Prefer
+back-projection), and `computeBothPupilAberrationProfiles()`. At a clear stop the combined helper shares one per-angle
+chief-ray solve across both pupils. At an obstructed stop the exit pupil uses a separate annulus-pair pass. Prefer
 the combined helper in UI code. All read optional precomputed field geometry and the pupil field-sample count
 from the request, retaining the 17-sample default.
 Exit-pupil back-projection uses vector chief rays when available; entrance-pupil correction ratios remain tied

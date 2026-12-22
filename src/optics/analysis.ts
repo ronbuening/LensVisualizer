@@ -81,7 +81,6 @@ export { modeledFiniteHalfField, solveModeledFiniteChiefRay } from "./analysis/p
 export type { AnalysisComputationContext, AnalysisComputationContextParams } from "./analysis/analysisContext.js";
 export { analysisJobs, analysisPreviewJobs } from "./analysis/analysisJobs.js";
 export {
-  FOLDED_ANALYSIS_GUARD_TEXT,
   AnalysisSectionUnavailableError,
   analysisSectionAvailability,
   assertAnalysisSectionAvailable,
@@ -221,7 +220,7 @@ export {
 export type { GroupMovementPoint, GroupMovementProfile } from "./analysis/summary/groupMovement.js";
 export { computeOpticalSummary, FINITE_LAUNCH_UNAVAILABLE } from "./analysis/summary/summary.js";
 export type { OpticalSummaryMetrics } from "./analysis/summary/summary.js";
-export { computeWorkingFNumber } from "./analysis/summary/fNumbers.js";
+export { computeWorkingFNumber, WORKING_F_NUMBER_AXIAL_PLANE_REASON } from "./analysis/summary/fNumbers.js";
 export type { WorkingFNumberResult } from "./analysis/summary/fNumbers.js";
 export {
   BEAM_GRID_CELLS,

@@ -1,4 +1,5 @@
 /** MTF capability checks are per optical state, not per-lens rollout flags. */
+import { isAxialImagePlane } from "../../prescription/interactions.js";
 import type {
   MtfMethod,
   MtfOptions,
@@ -383,8 +384,7 @@ export function resolveMtfMethod(
  * @returns true for an axial image plane
  */
 export function mtfAxialImagePlane(state: PreparedGeometry): boolean {
-  const [x, y, z] = state.imagePlane.normal;
-  return !(Math.abs(x) > 1e-10 || Math.abs(y) > 1e-10 || z <= 0);
+  return isAxialImagePlane(state.imagePlane);
 }
 
 /**

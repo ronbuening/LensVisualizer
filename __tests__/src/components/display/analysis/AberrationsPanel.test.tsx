@@ -4,12 +4,11 @@ import minoltaRf250 from "../../../../../src/lens-data/minolta/Minolta250mmf56RF
 import { CATALOG_CONSTRUCTION_FIXTURES } from "../../../optics/constructionFixtures.js";
 import { build, buildSimplePositiveElementLens, registerRuntimeFixture } from "../../../optics/testLensFixtures.js";
 
-import { associateRuntimeView, runtimeView } from "../../../../../src/optics/prescription/runtimeView.js";
+import { runtimeView } from "../../../../../src/optics/prescription/runtimeView.js";
 
 import { afterEach, describe, it, expect, beforeEach, onTestFinished, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createAnalysisRequest, type AnalysisRequest } from "../../../../../src/optics/analysis/request.js";
-import * as movementSupport from "../../../../../src/optics/analysis/analysisMovementSupport.js";
 import { createAnalysisComputationContext } from "../../../../../src/optics/analysis/analysisContext.js";
 import AberrationsPanel from "../../../../../src/components/display/analysis/AberrationsPanel.js";
 import ChromaticTab from "../../../../../src/components/display/analysis/ChromaticTab.js";
@@ -19,7 +18,7 @@ import { analysisJobs } from "../../../../../src/optics/analysis.js";
 import { computeFieldGeometryAtState, entrancePupilAtState } from "../../../../../src/optics/fieldGeometry.js";
 import { prepareRuntimeState, stopSemiDiameterForFNumber } from "../../../../../src/optics/optics.js";
 import { createPerspectiveTraceContext } from "../../../../../src/optics/perspective.js";
-import type { CompiledLens, PreparedOpticalState } from "../../../../../src/optics/types.js";
+import type { PreparedOpticalState } from "../../../../../src/optics/types.js";
 import type { RuntimeLens } from "../../../../../src/types/optics.js";
 import type { Theme } from "../../../../../src/types/theme.js";
 
@@ -120,17 +119,8 @@ async function renderFoldedFieldPanel(key: string, fNumber?: number) {
   return render(<AberrationsPanel {...baseProps} L={L} {...{ preparedState, currentEPSD, currentPhysStopSD }} />);
 }
 
-function makePreparedState(overrides: Partial<PreparedOpticalState> = {}): PreparedOpticalState {
-  const lens = { key: "prepared-runtime" } as CompiledLens;
-  associateRuntimeView(lens, { N: 2, key: "prepared-runtime" } as unknown as RuntimeLens);
-  return {
-    lens,
-    z: [0, 7],
-    focusT: 0.23,
-    zoomT: 0.11,
-    aberrationT: 0.58,
-    ...overrides,
-  } as PreparedOpticalState;
+function makePreparedState(): PreparedOpticalState {
+  return prepareRuntimeState(baseProps.L, 0.23, 0.11, 0.58);
 }
 
 function withCurveFields<T extends { fieldFractions: readonly number[]; fields: Array<Record<string, unknown>> }>(
@@ -662,15 +652,6 @@ describe("AberrationsPanel", () => {
     }
     expect(screen.getByTitle(/widest separation between any two channels/i)).toBeTruthy();
 
-    // The dedicated Chromatic tab opens in a later stage. Exercise its field-focus reader with that guard lifted.
-    const availability = vi
-      .spyOn(movementSupport, "analysisSectionAvailability")
-      .mockImplementation((section, pose, lens) =>
-        movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
-          "folded-annular": ["distortion", "vignetting"],
-        }),
-      );
-    onTestFinished(() => availability.mockRestore());
     render(
       <ChromaticTab
         {...baseProps}
@@ -687,11 +668,6 @@ describe("AberrationsPanel", () => {
   });
 
   it("renders both field sections after the clear folded path is enabled", () => {
-    vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) =>
-      movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
-        "folded-clear": ["chromatic", "coma", "distortion", "vignetting"],
-      }),
-    );
     render(<AberrationsPanel {...baseProps} L={registerRuntimeFixture({ ...baseProps.L, isFoldedOptics: true })} />);
     expect(screen.getByText("Field Curves")).toBeTruthy();
     expect(screen.getByText("Astigmatism")).toBeTruthy();
@@ -1330,15 +1306,9 @@ describe("AberrationsPanel", () => {
 });
 
 it("renders the available chromatic diagnostics while field curvature is refused", () => {
-  const override = vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) =>
-    movementSupport.analysisSectionAvailabilityWithPathRefusals(section, pose, lens, {
-      "sequential-annular": ["field-curvature"],
-    }),
-  );
   const fieldCurvature = vi.spyOn(analysisJobs, "computeFieldCurvatureBundle");
   onTestFinished(() => {
     cleanup();
-    override.mockRestore();
     fieldCurvature.mockRestore();
   });
   const draft = createTemplate();

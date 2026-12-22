@@ -612,6 +612,8 @@ export function traceOffAxisBundleFromSamples(
   }
   if (!chiefRay) return null;
 
+  const traceAnnular =
+    annular && tracing.kind === "sequential" ? prepareAimedPupilHitTrace(state, launch, channel) : null;
   const unaimedSamples: OffAxisUnaimedSample[] = [];
   let blockedSampleCount = 0;
   let obstructedSampleCount = 0;
@@ -644,7 +646,12 @@ export function traceOffAxisBundleFromSamples(
       : (sample, position) => {
           const ray = launch.rays[position];
           if (ray.status !== "aimed") return recordRejectedSample(ray, sample);
-          const trace = tracing.trace.skew(ray);
+          const result = traceAnnular?.(ray);
+          if (result?.hits.some((hit) => hit.clipReason === "inner-hole")) {
+            obstructedSampleCount++;
+            return [];
+          }
+          const trace = result ? engineTraceToRuntimeSkewResult(result, state.lens) : tracing.trace.skew(ray);
           if (trace.clipped) return [];
 
           const imagePoint = skewImagePlaneIntercept(

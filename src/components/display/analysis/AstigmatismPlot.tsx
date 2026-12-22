@@ -4,6 +4,7 @@ import {
   fieldFractionScale,
   fieldFractionTicks,
   formatFieldFractionTick,
+  distinctTickFormatter,
   formatMmTick,
   positiveMmScale,
   positiveMmTicks,
@@ -79,6 +80,7 @@ export default function AstigmatismPlot({ result, t, mode }: AstigmatismPlotProp
   const yScale = positiveMmScale(MT, PH, yMax);
   const zeroY = yScale(0);
   const tickValues = positiveMmTicks(yMax);
+  const formatTick = distinctTickFormatter(tickValues, tickValues[1] - tickValues[0], formatMmTick);
   const splitPoints = plotFields
     .map(
       (field) => `${xScale(field.fieldFraction).toFixed(1)},${yScale(splitMagnitudeForMode(field, mode)).toFixed(1)}`,
@@ -107,7 +109,7 @@ export default function AstigmatismPlot({ result, t, mode }: AstigmatismPlotProp
           <g key={tick}>
             <line x1={ML - 4} y1={y} x2={ML} y2={y} stroke={t.muted} strokeWidth={0.75} />
             <text x={ML - 7} y={y + 4} textAnchor="end" fill={t.muted} fontSize={9} fontFamily="inherit">
-              {formatMmTick(tick)}
+              {formatTick(tick)}
             </text>
           </g>
         );
