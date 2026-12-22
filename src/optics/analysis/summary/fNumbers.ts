@@ -94,7 +94,11 @@ export function traceWorkingFNumber(
   const marginal = launch.rays[0];
   if (marginal.status === "unaimed") return { status: "unaimed", reason: marginal.reason };
   if (marginal.status === "blocked") {
-    return { status: "vignetted", surfaceLabel: surfaceLabel(state, marginal.blockedAtSurfaceIndex), beforeStop: true };
+    return {
+      status: "vignetted",
+      surfaceLabel: marginal.blockedByAperture ?? surfaceLabel(state, marginal.blockedAtSurfaceIndex),
+      beforeStop: true,
+    };
   }
   if (generalized) {
     const spectral = spectralTraceOptions(state, spectrum);
@@ -130,7 +134,11 @@ export function traceWorkingFNumber(
     // A clip or total internal reflection ends on its own surface; a proven miss ends before the next one.
     const missed = trace.failureReason === "noBracket" || trace.failureReason === "noConvergedIntersection";
     const index = trace.terminalSurfaceIndex + (missed ? 1 : 0);
-    return { status: "vignetted", surfaceLabel: surfaceLabel(state, index), beforeStop: false };
+    return {
+      status: "vignetted",
+      surfaceLabel: trace.blockedByAperture ?? surfaceLabel(state, index),
+      beforeStop: trace.blockedByAperture !== undefined && index < launch.stopSurfaceIndex,
+    };
   }
   if (outcome === "failed") return { status: "unavailable", reason: trace.failureReason ?? "trace-failed" };
   return workingFNumber(trace.terminalDirection, trace.finalMedium, state.imagePlane.normal);

@@ -1,6 +1,6 @@
 # Lens Data Specification
 
-Reference for writing `*.data.ts` lens files in `src/lens-data/`, in lens-data format V2.1 (`schema: 2`). The sections
+Reference for writing `*.data.ts` lens files in `src/lens-data/`, in lens-data format V2.2 (`schema: 2`). The sections
 follow the order a file is written in. Teleconverters have their own spec,
 [TELECONVERTER_DATA_SPEC.md](TELECONVERTER_DATA_SPEC.md); the optional `*.analysis.md` companion follows
 [LENS_ANALYSIS_SPEC.md](LENS_ANALYSIS_SPEC.md).
@@ -28,6 +28,7 @@ between spec revisions requires no file changes.
 | --- | --- |
 | V2.0 (2026-10-16) | Baseline as of 2026-10-16, including [rear plates](#rear-plates), plus optional fields added in place before V2.1: [rear-plate gap schedules](#rear-plates), [image surfaces](#image-surface), [`source.literature`](#literature-reconstructions-sourceliterature), [`source.issuer`](#patent-metadata-source), [`source.example`](#the-transcribed-example-sourceexample), [`source.omissions`](#surface-definition-omissions-sourceomissions), [`source.sdSource`](#clear-aperture-provenance-sourcesdsource), [`sourceMagnification`](#finite-conjugates-focusconjugates), [`rimCutDepthMm` and `rimCutDepthSource`](#rim-cuts-rimcutdepthmm), [`rimExtensionSd`](#rim-extensions-rimextensionsd), [native sodium D](#elements-elements), [`catalog.closeFocusM.marketing`](#catalog-catalog) and [teleconverter image formats](TELECONVERTER_DATA_SPEC.md#optional). |
 | V2.1 (2026-12-02) | [Finite-only focus](#focus-focus), including fixed focus and [zoom station far distances](#zoom-zoom). |
+| V2.2 (2026-12-22) | [Independent clear apertures](#independent-clear-apertures) on a face or in an air interval. |
 
 ## Quick Start
 
@@ -710,7 +711,9 @@ in particular, choose either a rim cut or a rim extension on one face.
 | `R < 0` | Center of curvature to the left. |
 | `R: "flat"` | A flat surface. Ingest also reads a number past `1e10` as flat and keeps the number as provenance; new files write `"flat"`. |
 | `d` | Axial displacement to the next listed surface. Non-negative for ordinary sequential lenses; folded models may use negative values for a return toward object space and `0` for coincident or passive planes. |
-| `sd` | Clear semi-diameter: a hard clip. A ray beyond it is clipped, with no margin. |
+| `sd` | Cap semi-diameter in mm. This is the outer clip unless a rim cut or independent opening limits it further. |
+| `clearSd` | Optional smaller clear radius at the exact surface hit. Leaves the drawn cap and its land intact. |
+| `airAperture` | Optional circular diaphragm in the following sequential air interval. See [Independent clear apertures](#independent-clear-apertures). |
 | `medium` left out | Air after the surface. |
 | `medium: <element id>` | That element's glass after the surface. |
 | `medium: "<media id>"` | That undrawn medium after the surface. |
@@ -855,6 +858,39 @@ as published; do not convert them to aspheric terms or fold diffractive power in
 Surfaces refract by default. `interaction` and `innerSd` are for mirrors, blockers, side-specific behavior, tilted
 planes and annular apertures; they are described with the folded-path model in [Folded Paths](#folded-paths). Leave
 them off ordinary refractive lenses.
+
+### Independent clear apertures
+
+Use `clearSd` when a source distinguishes the useful opening on a face from the physical cap.
+The positive radius in mm must exceed `innerSd` and fit inside both `sd` and any rim cut.
+It applies at the exact curved hit. A flat mask at the vertex can intercept a different ray.
+Keep the blank, rim cut, extension and sag as measured. The primary `STO` has its own aperture rule.
+
+Use `airAperture` for one thin, centered circular diaphragm between consecutive sequential
+surfaces. Put the record on the row that starts the air gap and keep the full vertex-to-vertex
+spacing in `d` or `gaps`. For example, Canon RF 15–35 mm S20 carries the following record.
+
+```ts
+airAperture: {
+  label: "21",
+  from: "current",
+  offsetMm: 3.52,
+  sd: [12.965, 11.245, 10.955],
+},
+```
+
+- Give the aperture a unique source label. It adds no surface index, optical power or optical path.
+- Measure the signed offset from the host vertex (`"current"`) or the following vertex (`"next"`).
+  Positive is imageward. The opening moves with its anchor through focus and zoom.
+- Supply a positive radius in mm or one radius per zoom station in station order. Divide printed
+  diameters by two. Linear interpolation follows the zoom control. Stopping down changes only `STO`.
+- A vertex can project through the opening. Verify that the opaque annulus clears both complete
+  outlines throughout travel, including at intermediate zooms. The validator samples these outlines.
+  A ray encounters the diaphragm only where it crosses its plane in air between the two actual hits.
+  This rule preserves the order of refractions and the nonnegative sequential gap requirement.
+- Use this form only for an internal air gap in a sequential path. Folded paths, noncircular masks,
+  multiple masks in one gap and terminal baffles require separate modeling. A same-index reference
+  without a demonstrated clipping boundary can remain folded into the adjoining air space.
 
 ### Rim cuts (`rimCutDepthMm`)
 

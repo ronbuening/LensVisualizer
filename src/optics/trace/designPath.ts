@@ -77,7 +77,7 @@ function physicalFaces(surfaces: readonly CompiledStateSurface[]): number[] {
     .map((surface, index) => ({
       index,
       inner: surface.innerSd ?? 0,
-      outer: clearSemiDiameter(surface.sd, surface.rimCut),
+      outer: clearSemiDiameter(surface.clearSd ?? surface.sd, surface.rimCut),
     }))
     .sort((a, b) => a.inner - b.inner);
   const faces = new Array<number>(surfaces.length);

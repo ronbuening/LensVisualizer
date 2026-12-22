@@ -171,6 +171,8 @@ export interface CompiledSurface {
   nd: number;
   sd: number;
   innerSd: number | null;
+  clearSd?: number;
+  airApertureSchedule?: SurfaceData["airAperture"];
   /** Flat land cutting the rim: tracing clips beyond its radius, drawing follows it; null on an uncut surface. */
   rimCut: RimCut | null;
   /** Shared drawn boundary of a rim cut or extension; null on an ordinary face. */
@@ -362,6 +364,8 @@ export interface CompiledLens extends Omit<CompiledPrescription, "data"> {
 
 /** Surface state after current focus/zoom/aberration thicknesses and z positions are applied. */
 export interface CompiledStateSurface extends Omit<CompiledSurface, "d"> {
+  /** Radius at this zoom. The anchor stays relative so diagram translations move it too. */
+  airAperture?: Readonly<{ label: string; from: "current" | "next"; offsetMm: number; sd: number }>;
   base: CompiledSurface;
   d: number;
   z: number;

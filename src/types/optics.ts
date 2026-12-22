@@ -27,6 +27,15 @@ export interface DiffractivePhaseSurface {
   terms: RadialPhaseTerm[];
 }
 
+/** A circular mask in the air interval following its host. Offsets increase imageward. */
+export interface AirAperture {
+  label: string;
+  from: "current" | "next";
+  offsetMm: number;
+  /** Clear radius in mm, fixed or one value per zoom station. */
+  sd: number | readonly number[];
+}
+
 export interface SurfaceData {
   label: string;
   R: number;
@@ -34,6 +43,9 @@ export interface SurfaceData {
   nd: number;
   sd: number;
   innerSd?: number;
+  /** Effective radius at the exact hit, independent of the drawn cap. */
+  clearSd?: number;
+  airAperture?: AirAperture;
   /** Depth of a flat rim cut from the vertex in mm; see `RimCut` in `optics/geometry/rimCut.ts`. */
   rimCutDepthMm?: number;
   /** Source of a rim cut's depth; absent on an inferred cut. */
@@ -171,6 +183,7 @@ export type FoldedPathTraceTermination =
   | "sequential-return";
 
 export type FoldedPathClipReason =
+  | "air-aperture"
   | "semi-diameter"
   | "inner-hole"
   | "block-surface"

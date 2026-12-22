@@ -18,6 +18,7 @@ import type { AsphericCoefficients } from "./asphericSchema.js";
 import type {
   AberrationVarRange,
   AnnotationData,
+  AirAperture,
   DiffractivePhaseSurface,
   FiniteConjugate,
   ImageSurfaceData,
@@ -58,6 +59,9 @@ export interface SurfaceV2Input {
    */
   sd?: number;
   innerSd?: number;
+  /** Effective radius at the exact hit, independent of the drawn cap. */
+  clearSd?: number;
+  airAperture?: AirAperture;
   /**
    * Depth in mm, from the vertex, of a flat opaque land that cuts the rim where it bends into the air beside the
    * surface. The cap ends where its sag reaches the land, which is the surface's clear radius for tracing.

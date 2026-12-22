@@ -539,6 +539,7 @@ export function validateTopLevel(data: UntrustedLensData, errors: string[]): voi
 export function validateSurfaces(data: UntrustedLensData, errors: string[]): Set<string> {
   /* ── Surface labels: unique, exactly one STO ── */
   const surfaceLabels = new Set<string>();
+  const apertureLabels = new Set<string>();
   let stoCount = 0;
   /* A stop whose radius the engine derives from the f-number or takes from a station schedule never reads its own
    * `sd`, so the file may leave it out. */
@@ -579,6 +580,52 @@ export function validateSurfaces(data: UntrustedLensData, errors: string[]): Set
       }
     } else if (!isFinite(s.sd) || s.sd <= 0)
       errors.push(`surfaces[${i}] ("${s.label}"): sd must be a positive finite number`);
+    if (s.clearSd !== undefined) {
+      if (
+        s.label === "STO" ||
+        s.clips === false ||
+        !Number.isFinite(s.clearSd) ||
+        !(s.clearSd > (s.innerSd ?? 0) && s.clearSd <= s.sd)
+      ) {
+        errors.push(`surfaces[${i}].clearSd requires a non-stop surface and innerSd < clearSd <= sd`);
+      }
+    }
+    if (s.airAperture !== undefined) {
+      const a = s.airAperture;
+      const at = `surfaces[${i}].airAperture`;
+      if (
+        !a ||
+        typeof a !== "object" ||
+        Array.isArray(a) ||
+        Object.keys(a).some((key) => !["label", "from", "sd", "offsetMm"].includes(key))
+      ) {
+        errors.push(`${at} must specify label, from, offsetMm and sd`);
+      } else {
+        if (
+          typeof a.label !== "string" ||
+          !a.label.trim() ||
+          a.label === "IMG" ||
+          REAR_PLATE_LABEL_PATTERN.test(a.label) ||
+          apertureLabels.has(a.label) ||
+          data.surfaces.some((other: SurfaceData) => other?.label === a.label)
+        )
+          errors.push(`${at}.label must be a distinct, nonempty source label`);
+        apertureLabels.add(a.label);
+        if ((a.from !== "current" && a.from !== "next") || !Number.isFinite(a.offsetMm))
+          errors.push(`${at} needs a finite offsetMm from "current" or "next"`);
+        const positive = (value: number) => Number.isFinite(value) && value > 0;
+        if (
+          Array.isArray(a.sd)
+            ? !Array.isArray(data.zoomPositions) ||
+              a.sd.length !== data.zoomPositions.length ||
+              !Array.from<number>(a.sd).every(positive)
+            : !positive(a.sd)
+        )
+          errors.push(`${at}.sd must be a positive radius or one positive radius per zoom station`);
+      }
+      if (s.nd !== 1 || s.elemId !== 0 || !data.surfaces[i + 1] || usesFoldedOptics(data.opticalPath, data.surfaces))
+        errors.push(`${at} requires an internal sequential air gap`);
+    }
     if (s.innerSd !== undefined) {
       if (typeof s.innerSd !== "number" || !isFinite(s.innerSd) || s.innerSd < 0) {
         errors.push(`surfaces[${i}] ("${s.label}"): innerSd must be a finite non-negative number when provided`);

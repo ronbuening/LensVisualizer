@@ -30,6 +30,73 @@ const flatSurfaces = [
 ] satisfies SurfaceData[];
 
 describe("production sequential traversal", () => {
+  it("clips at a curved hit without shrinking the cap or changing the iris", () => {
+    const original = FIXTURE_PAIRS.find((pair) => pair.family === "prime")!.v2;
+    const before = prepareRuntimeState(build(original), 0, 0);
+    const lens = structuredClone(original);
+    lens.surfaces[1].clearSd = 4;
+    const state = prepareRuntimeState(build(structuredClone(lens)), 0, 0);
+    expect(state.surfaces[1].sd).toBe(before.surfaces[1].sd);
+    expect(state.surfaces[0].sd).toBe(before.surfaces[0].sd);
+    const ray: Ray3 = { origin: [0, 3.7, 0], direction: [0, 0.28, 1] };
+    const options = { checkSemiDiameter: true, stopOnClip: true };
+    const hit = traceEngineRay(state, ray, options);
+    expect(hit.status).toBe("clipped");
+    expect(hit.hits[1].radius).toBeGreaterThan(4);
+    expect(traceEngineRay(before, ray, options).status).toBe("ok");
+    expect(traceEngineRay(state, ray).status).toBe("ok");
+    lens.surfaces[1].clearSd = 16;
+    expect(() => build(structuredClone(lens))).toThrow(/clearSd/);
+  });
+
+  it("moves a secondary diaphragm with its anchor and clips skew rays only on the air segment", () => {
+    const original = FIXTURE_PAIRS.find((pair) => pair.family === "zoom")!.v2;
+    const open = build(original);
+    const lens = structuredClone(original);
+    // The vertex is inside the opening. At r = 4 the glass starts 0.16 mm past it.
+    const mask = { label: "FS", from: "next" as const, offsetMm: 0.1, sd: [6, 5, 4] };
+    lens.surfaces[0].airAperture = mask;
+    const L = build(structuredClone(lens));
+    const ray: Ray3 = { origin: [3, 4, -1], direction: [0, 0, 1] };
+    const opts = { checkSemiDiameter: true, stopOnClip: true, recordOpticalPath: true };
+    for (const z of [0, 0.25, 0.5, 0.75, 1]) {
+      const state = prepareRuntimeState(L, 0, z);
+      const base = prepareRuntimeState(open, 0, z);
+      expect(state.surfaces[0].airAperture?.sd).toBe(6 - 2 * z);
+      expect(state.z).toEqual(base.z);
+      expect(state.surfaces[0].sd).toBe(base.surfaces[0].sd);
+      const traced = traceEngineRay(state, ray, opts);
+      if (z <= 0.5) expect(traced).toEqual(traceEngineRay(base, ray, opts));
+      else {
+        expect(traced.blockedByAperture).toBe("FS");
+        expect(traced.terminalPoint[2]).toBeCloseTo(state.z[1] + 0.1, 12);
+        expect(traced.opticalPathLengthMm).toBeCloseTo(state.z[1] + 1.1, 12);
+        expect(traced.hits).toHaveLength(1);
+        expect(traceRayClassification(traced)).toBe("blocked");
+        const ghost = traceEngineRay(state, ray, { ...opts, ghost: true });
+        expect(ghost.hits[1].airClip).toEqual({ label: "FS", point: traced.terminalPoint });
+        expect(ghost.diagnostics?.clipEvents).toContainEqual({
+          surfaceIdx: null,
+          surfaceLabel: "FS",
+          reason: "air-aperture",
+        });
+        const terminal = traceEngineRay(state, ray, { ...opts, capture: "terminal" });
+        expect(terminal.terminalPoint).toEqual(traced.terminalPoint);
+        expect(terminal.blockedByAperture).toEqual("FS");
+      }
+      expect(traceEngineRay(state, ray, { ...opts, stopSemiDiameter: 3 })).toMatchObject({
+        status: "clipped",
+        terminalPoint: [3, 4, 0],
+      });
+      expect(traceEngineRay(state, { origin: [0, 0, -1], direction: ray.direction }, opts).status).toBe("ok");
+    }
+    mask.sd = [4, 4];
+    expect(() => build(structuredClone(lens))).toThrow(/airAperture.sd/);
+    mask.sd = [4, 4, 4];
+    mask.offsetMm = 0.2;
+    expect(() => build(structuredClone(lens))).toThrow(/overlaps/);
+  });
+
   it("matches vertex-plane transfer through flat air surfaces", () => {
     const result = traceFixtureSlope({ S: flatSurfaces, asphByIdx: {} }, { y0: 1, uy0: 0.2 }, { stopAt: 1 });
 

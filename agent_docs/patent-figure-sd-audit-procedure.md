@@ -10,7 +10,31 @@ Work queue: [sd-audit-queue.md](sd-audit-queue.md).
 ## What you are deciding
 
 `sd` is the outer semi-diameter (half clear aperture) of one surface, in mm. The renderer draws each element's
-silhouette out to it, so `sd` controls both the physics (where rays clip) and the picture.
+silhouette out to it unless a land extends the blank. A rim cut or independent clear opening can
+limit the transmitted beam inside that outline.
+
+### Check numbering gaps and secondary stops
+
+1. Reconcile every source row with the authored media, gap sums and group travel. Distinguish a
+   datum, an iris bracket, a mechanical stop, a curved clear boundary and a rear plate. Record
+   the example, figure, page, conjugate, scale and uncertainty. Keep signed vertex offsets.
+2. Establish position, radius and movement separately. Prefer explicit effective diameters. A
+   barrel edge, leader or fan endpoint alone cannot establish all three. Document plausible
+   alternatives and any unverified source access in the audit sidecar.
+3. Trace an unlimited control first, then isolate each opening and their combination. Compare
+   [independent apertures](../src/lens-data/LENS_DATA_SPEC.md#independent-clear-apertures)
+   with a literal flat in positive air where possible. Check the annulus against the whole
+   cap and land, including intermediate travel. Verify all physical vertices and SVG paths.
+4. At source conjugates and zoom stations compare aimed axial NA, primary iris, admitted pupil,
+   field coverage, weighted illumination and stopped-down footprints. Separate rejected rays,
+   misses and failed aims. Report trials with unknown dimensions as sensitivity bounds.
+5. Pair only supported chart fields and frequencies. Record both model orientations, the lower
+   curve, target and achieved height, sampling convergence and full and peripheral errors.
+   Hold the image plane fixed for aperture comparisons and report refocusing separately.
+   Improved chart agreement cannot supply a missing dimension. Keep unverified masks out of
+   the prescription and state which evidence could resolve them.
+
+### Assess the glass outline
 
 Almost no patent publishes a per-surface effective-radius column, so nearly every `sd` in this repo is an estimate.
 Your job is to find the ones that are **wrong**, not to repaint the ones that are merely approximate.

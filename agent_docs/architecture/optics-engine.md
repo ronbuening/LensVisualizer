@@ -1623,6 +1623,18 @@ authored prescription. The model is geometric-ray only: it does not simulate bla
 interference, PSF/MTF, scatter, or characteristic PF flare, and it has no freeform, decentered, or user-selectable-order
 surfaces.
 
+## Independent apertures
+
+See [the prescription contract](../../src/lens-data/LENS_DATA_SPEC.md#independent-clear-apertures).
+`compileSurfaces` keeps the physical outline and the narrower `clearSd` on the same face.
+`evaluateAperture` uses the latter for the exact hit. The stop override remains local to the iris.
+An `airApertureSchedule` resolves to a radius in both station calculations and prepared states.
+`traceSequential` bounds the plane crossing by the two physical hits, before interacting with the
+next face. A terminal clip ends on the plane with the last real surface index and a separate
+`blockedByAperture` label. Ghost traces record the crossing before continuing. Surviving rays
+retain the original hits, dispersion and path lengths. Chief aiming can still disable clipping.
+The diaphragm has no glass span, synthetic medium or independent refraction.
+
 ## Rim Lands: Cuts And Extensions
 
 `rimCutDepthMm` (`src/lens-data/LENS_DATA_SPEC.md`, Rim cuts) is resolved once, in `compileSurfaces`, into
