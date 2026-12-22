@@ -26,6 +26,7 @@ import {
   TRANSLATION_IDS,
   allLocalizedRoutes,
   englishRoute,
+  htmlTag,
   localePrefix,
   localizedRoutes,
 } from "./localized-pages.mjs";
@@ -702,7 +703,7 @@ function auditTranslation(locale, routes) {
       continue;
     }
     const html = readFileSync(routeToFile(route), "utf-8");
-    if (!html.includes(`<html lang="${locale}">`)) error(`${route}: <html> does not declare "${locale}"`);
+    if (!html.includes(htmlTag(locale))) error(`${route}: <html> does not declare "${locale}"`);
 
     /* The messages have to be set before the app's modules run, or the page turns English once it mounts. */
     const messages = html.match(
@@ -717,7 +718,14 @@ function auditTranslation(locale, routes) {
     const isIndexed = route !== shell && INDEXED_TRANSLATIONS.includes(locale);
     if (!isIndexed && !htmlHasNoindexDirective(html)) error(`${route}: must be noindex`);
 
-    for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"/][^"]*|\/)"/g)) {
+    for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"/][^"]*|\/)"[^>]*>/g)) {
+      /* A link that names a language is the switcher's: it leaves on purpose, to the same page. */
+      const language = tag.match(/\bhreflang="([^"]+)"/i)?.[1];
+      if (language) {
+        const samePage = canonicalPagePath(`${localePrefix(language)}${englishRoute(route)}`);
+        if (href !== samePage) error(`${route}: the "${language}" link is ${href}; expected ${samePage}`);
+        continue;
+      }
       if (canonicalPagePath(href) === href && !href.endsWith("/") && !/[?#]/.test(href)) continue; // a static file
       if (!href.startsWith(`${prefix}/`)) error(`${route}: link leaves the "${locale}" pages: ${href}`);
     }

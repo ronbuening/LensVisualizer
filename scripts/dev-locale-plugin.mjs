@@ -1,6 +1,7 @@
 /** Dev-server counterpart of the language handling in prerender.mjs: gives `/ja/…` pages their language and messages. */
 
 import { localeOfPath, DEFAULT_LOCALE } from "../src/i18n/locales.ts";
+import { htmlTag } from "./localized-pages.mjs";
 import { messagesScript } from "./translation-messages.mjs";
 
 export function devLocalePlugin() {
@@ -15,7 +16,7 @@ export function devLocalePlugin() {
         /* Through Vite, so an edited translation shows on the next reload. */
         const messages = (await server.ssrLoadModule(`/src/i18n/messages/${locale}/index.ts`))[locale];
         return {
-          html: html.replace('<html lang="en">', `<html lang="${locale}">`),
+          html: html.replace('<html lang="en">', htmlTag(locale)),
           tags: [{ tag: "script", children: messagesScript(messages), injectTo: "head-prepend" }],
         };
       },
