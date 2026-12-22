@@ -10,7 +10,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The clear radii follow Fig. 1 and the rear entries in the surface table,
  * with adjacent rims reduced where the drawn edges would nearly touch.
  * The printed half-fields are 53.0°, 44.3° and 38.0°, at image heights of
- * 11.28, 12.50 and 12.95 mm. The catalog diameter records the wide position.
+ * 11.28, 12.50 and 12.95 mm, all inside the generic APS-C corner.
  */
 
 const LENS_DATA = {
@@ -32,10 +32,9 @@ const LENS_DATA = {
     ],
     elementCount: 12,
     groupCount: 10,
-    imageCircleMm: 22.56,
     focalLengthMm: {
       marketing: [10, 18],
-      design: [10.3, 17.51],
+      design: [10.3, 17.5],
     },
     fNumber: {
       marketing: 4.5,

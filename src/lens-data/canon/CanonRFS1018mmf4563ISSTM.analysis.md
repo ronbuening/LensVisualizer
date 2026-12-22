@@ -12,7 +12,7 @@
 
 Numerical Example 1 is a strong match for the Canon RF-S 10–18mm introduced in November 2023. The section agrees with Canon’s drawing in its 12 elements, 10 air-separated components, two cemented pairs, UD positions at L3 and L9, molded asphere at L11 and stabilizing singlet at L5 immediately ahead of the iris. After aligning 21 axial surface vertices, the wide prescription differs from Canon’s two drawings by 0.23–0.25 mm RMS. Examples 2, 3, 4 and 5 differ by approximately 2.7, 1.8, 1.5 and 1.8 mm respectively, with a partial comparison for Example 5. Examples 2, 3 and 5 also have different element counts. The drawings strongly identify the design family and leave the exact production prescription unconfirmed. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf529.html) · [Canon Japan specifications and section](https://personal.canon.jp/product/camera/rf/rf-s10-18-f45-63/spec)
 
-Canon lists the RF-mount APS-C zoom as 10–18 mm at f/4.5–6.3. The design table gives 10.30–17.50 mm at f/4.63–6.13. Canon specifies seven diaphragm blades, a minimum aperture that varies from f/22 to f/32, a 49 mm filter thread and a mass of approximately 150 g. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf529.html) · [Canon U.S.A. specifications](https://www.usa.canon.com/support/p/rf-s10-18mm-f4-5-6-3-is-stm)
+Canon lists the RF-mount APS-C zoom as 10–18 mm at f/4.5–6.3. The design table gives 10.30–17.50 mm at f/4.63–6.13. Canon specifies seven diaphragm blades, a minimum aperture that varies from f/22 to f/32, a 49 mm filter thread and a mass of approximately 150 g. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf529.html)
 
 ## Optical Architecture
 
@@ -73,10 +73,10 @@ Canon identifies L11 as a plastic-molded aspherical element. [Canon Camera Museu
 | Chief-ray height at the printed angle, model (mm) |  11.30 |  12.51 |     12.96 |
 | Paraxial back focus, model (mm)                   | 10.971 | 10.986 |    10.996 |
 
-The patent defines the optical field edge at 10% of on-axis illumination (¶0036, ¶0045, ¶0047). Its image heights correspond to diameters of 22.56, 25.00 and 25.90 mm, below the 28.35 mm generic APS-C diagonal. The catalog’s 22.56 mm circle records the wide setting. The trace reaches all three printed angles. The estimated clear apertures limit the generic corner at wide and clip it slightly at telephoto. Canon states that the compact production design makes use of the camera’s electronic distortion correction. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf529.html)
+The patent defines the optical field edge at 10% of on-axis illumination (¶0036, ¶0045, ¶0047). Its image heights correspond to diameters of 22.56, 25.00 and 25.90 mm, below the 28.35 mm generic APS-C diagonal. The trace reaches all three printed angles. The estimated clear apertures limit the generic corner at wide and clip it slightly at telephoto. Canon states that the compact production design makes use of the camera’s electronic distortion correction. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf529.html)
 
 ## Sources
 
 - [JP 2024-007656 A](https://patents.google.com/patent/JP2024007656A/en), ¶0036, ¶0045, ¶0047, ¶0054 and ¶0061–0063, pp. 11–13 and Figs. 1–2.
 - [Canon Camera Museum](https://global.canon/en/c-museum/product/rf529.html) and [Canon optical section](https://global.canon/ja/c-museum/wp-content/uploads/2024/12/rf529-lens-construction.png).
-- [Canon Japan specifications and construction diagram](https://personal.canon.jp/product/camera/rf/rf-s10-18-f45-63/spec) and [Canon U.S.A. specifications](https://www.usa.canon.com/support/p/rf-s10-18mm-f4-5-6-3-is-stm).
+- [Canon Japan specifications and construction diagram](https://personal.canon.jp/product/camera/rf/rf-s10-18-f45-63/spec).

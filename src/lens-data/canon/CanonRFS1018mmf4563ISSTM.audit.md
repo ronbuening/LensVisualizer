@@ -21,13 +21,13 @@ The radii, thicknesses, d-line indices and Abbe numbers, both sets of aspherical
 
 The model uses a last-surface-to-image gap of 10.97 mm throughout the zoom. Its paraxial image lies 0.001, 0.016 and 0.026 mm behind that plane at the printed states.
 
-The rims and surface edges clear their neighbors and pass the axial beam at all eight zoom positions. The image-circle and field checks cover the full 22.56 mm wide-end circle at each position. At the printed angles there is no chief-ray or axial clipping. The generic APS-C corner at 14.175 mm lies beyond all three patent heights. Against that larger target the wide, middle and telephoto configurations reach 90%, 100% and 99% of the target height. The first two intermediate configurations reach 94% and 98%. The generic corner ray at the widest position is blocked, and rays aimed at the larger corner exceed the clear radii of S21A, S22 or S23 at some positions.
+The rims and surface edges clear their neighbors and pass the axial beam at all eight zoom positions. At the printed angles there is no chief-ray or axial clipping. The generic APS-C corner at 14.175 mm lies beyond all three patent heights. Against that larger target the wide, middle and telephoto configurations reach 90%, 100% and 99% of the target height. The first two intermediate configurations reach 94% and 98%. The generic corner ray at the widest position is blocked, and rays aimed at the larger corner exceed the clear radii of S21A, S22 or S23 at some positions.
 
 ## Values Not Printed in the Patent
 
 - **Clear radii.** Figure 1 is scaled to the 63.65 mm first-to-last vertex distance at wide. The adjacent rims at S2/S3 are 8.00 mm each and those at S4/S5 are 6.90 mm each to keep air between their drawn edges. S20A shares the 7.20 mm rear radius of the asphere. S22 and S23 are 11.195 and 11.70 mm respectively.
 - **Iris radius.** Figure 1 measures about 3.55 mm at wide. The radius calculated from the printed wide f-number is 3.45 mm, with the opening recalculated at each zoom position.
-- **Zoom motion.** The wide, middle and telephoto gaps are reproduced as printed. Five intermediate settings use quadratic paths through the printed positions of G2 and G4 together and G3 separately. The gap after S8 is solved at each of those settings for infinity with the 10.97 mm back focus. After rounding the calculated gaps to 0.0001 mm, the calculated rows place the paraxial image within 0.00003 mm of the specified plane. Between rows the residual stays below 0.020 mm through approximately 16.53 mm EFL, then rises to the retained 0.026 mm telephoto residual. G1 reverses once, at the middle row.
+- **Zoom motion.** The wide, middle and telephoto gaps are reproduced as printed. Five intermediate settings use quadratic paths through the printed positions of G2 and G4 together and G3 separately. The gap after S8 is solved at each of those settings for infinity with the 10.97 mm back focus. After rounding the calculated gaps to 0.0001 mm, the calculated rows place the paraxial image within 0.00003 mm of the specified plane. Between rows the residual stays within 0.022 mm. The printed telephoto row keeps its 0.026 mm. G1 reverses once, at the middle row.
 - **Focus.** The model has one optical focus state, infinity. Figure 1 and ¶0054 describe G3 moving toward the image for near focus. Canon’s 0.14 m autofocus minimum is the product figure. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf529.html)
 - **Dispersion.** Catalog curves agree with the printed d-line index to within 0.00003 and νd to within 0.07 for the chosen materials. K26R-25 is a published polymer curve listed under specialty materials. The named curves describe dispersion, with production material identity unresolved.
 
@@ -35,11 +35,11 @@ The rims and surface edges clear their neighbors and pass the axial beam at all 
 
 Canon’s drawings agree in optical order, both cemented pairs, the UD positions L3 and L9, the molded asphere at L11, and the stabilization element L5 directly ahead of the diaphragm. The wide design is within 0.23–0.25 mm RMS across 21 surface vertices in the two drawings. The other four examples give approximately 2.7, 1.8, 1.5 and 1.8 mm, with fewer comparable vertices for Example 5. The drawings support a strong identification with the RF-S 10–18mm. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf529.html) · [Canon Japan specifications and section](https://personal.canon.jp/product/camera/rf/rf-s10-18-f45-63/spec)
 
-Canon specifies 10–18 mm, f/4.5–6.3 and seven blades with a variable minimum of f/22–32. The production lens uses in-camera electronic distortion correction as part of Canon’s compact design. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf529.html) · [Canon U.S.A. specifications](https://www.usa.canon.com/support/p/rf-s10-18mm-f4-5-6-3-is-stm)
+Canon specifies 10–18 mm, f/4.5–6.3 and seven blades with a variable minimum of f/22–32. The production lens uses in-camera electronic distortion correction as part of Canon’s compact design. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf529.html)
 
 ## Corrections, 2026-12-22
 
-The printed optical prescription is reproduced as listed. The model uses the tabulated optical f-numbers independently of the production opening specifications. The 22.56 mm catalog diameter is twice the wide-end image height. The larger middle and telephoto diameters are 25.00 and 25.90 mm. All three figures use the patent’s 10% illumination definition.
+The printed optical prescription is reproduced as listed. The model uses the tabulated optical f-numbers independently of the production opening specifications. The printed image heights correspond to diameters of 22.56, 25.00 and 25.90 mm under the patent’s 10% illumination definition. The model’s field target is the generic APS-C diagonal.
 
 ## Remaining Questions
 
