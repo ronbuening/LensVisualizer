@@ -28,6 +28,30 @@ export interface DesignPath {
   classify(trace: EngineTraceResult<"hits">): GeneralizedRayClass;
 }
 
+const DESIGN_FACES = new WeakMap<
+  TraceGeometry,
+  {
+    faces: readonly number[];
+    normals: readonly (Vec3 | null)[];
+  }
+>();
+
+function designFaces(geometry: TraceGeometry) {
+  let result = DESIGN_FACES.get(geometry);
+  if (!result) {
+    const { surfaces } = geometry;
+    const faces = physicalFaces(surfaces);
+    result = {
+      faces,
+      normals: surfaces.map(
+        (surface, i) => surfaces[faces[i]].profile.planeNormal ?? (surface.profile.planeNormal ? AXIAL_NORMAL : null),
+      ),
+    };
+    DESIGN_FACES.set(geometry, result);
+  }
+  return result;
+}
+
 type IndexResolver = TraceOptions["indexAtSurface"];
 
 const FACE_POSITION_TOLERANCE_MM = 1e-9;
@@ -240,29 +264,24 @@ export function prepareDesignPath(
   const authored = geometry.pathPlan.mode !== "auto" ? geometry.pathPlan.surfaceOrder : null;
   if (!authored && "status" in axial) return null;
   const { surfaces } = geometry;
-  const faces = physicalFaces(surfaces);
-  const encountersFor = (trace: EngineTraceResult<"hits">, includeLoopEnding = false): PhysicalEncounter[] => {
+  const { faces, normals: faceNormals } = designFaces(geometry);
+  const encountersFor = (trace: EngineTraceResult<"hits">): PhysicalEncounter[] => {
     let enteredIndex = 1;
-    return trace.hits.flatMap((hit) => {
-      if (!hit.incidentDirection || !hit.outgoingDirection) return [];
-      if (hit.clipped && !(includeLoopEnding && hit.clipReason === "loop-detected" && !hit.failureReason)) return [];
+    const encounters: PhysicalEncounter[] = [];
+    for (const hit of trace.hits) {
+      if (!hit.incidentDirection || !hit.outgoingDirection || hit.clipped) continue;
       const i = hit.surfaceIndex;
       const surface = surfaces[i];
       const interaction = surface.interaction.type;
       const incident = incidentSideFor(hit.incidentDirection, hit.normal);
       if (interaction === "refract") enteredIndex = resolvedNextIndex(i, incident, surface, surfaces, indexAtSurface);
-      const face = faces[i];
-      // Index changes use each zone's authored normal. Compare travel relative
-      // to one common plane orientation even if a zone reverses that normal.
-      const faceNormal = surfaces[face].profile.planeNormal;
-      const side =
-        faceNormal || surface.profile.planeNormal
-          ? incidentSideFor(hit.incidentDirection, faceNormal ?? AXIAL_NORMAL)
-          : incident;
-      return surface.diffractive
-        ? [{ face, interaction, side, enteredIndex, phase: surface.diffractive }]
-        : [{ face, interaction, side, enteredIndex }];
-    });
+      // A zone can reverse its authored normal; compare travel against one orientation for the whole face.
+      const side = faceNormals[i] ? incidentSideFor(hit.incidentDirection, faceNormals[i]) : incident;
+      const encounter = { face: faces[i], interaction, side, enteredIndex };
+      if (surface.diffractive) encounters.push({ ...encounter, phase: surface.diffractive });
+      else encounters.push(encounter);
+    }
+    return encounters;
   };
   const candidate = (trace: EngineTraceResult<"hits"> | null) => {
     if (trace?.status !== "ok" || !trace.reachedImagePlane || (authored && !trace.completedAuthoredOrder)) return null;
@@ -286,11 +305,29 @@ export function prepareDesignPath(
     encounters,
     encountersFor,
     classify(trace) {
-      // Loop detection marks the hit clipped after its outgoing direction has been recorded.
-      const path = encountersFor(trace, true);
-      // Once the ray has left the design sequence, its termination cannot make it an unresolved design ray.
-      const prefix = path.length < encounters.length ? encounters.slice(0, path.length) : encounters;
-      if (!sameEncounters(path, prefix)) return "stray-path";
+      let length = 0;
+      let enteredIndex = 1;
+      for (const hit of trace.hits) {
+        if (!hit.incidentDirection || !hit.outgoingDirection) continue;
+        // Loop detection marks the hit clipped after recording its outgoing direction.
+        if (hit.clipped && (hit.clipReason !== "loop-detected" || hit.failureReason)) continue;
+        const expected = encounters[length++];
+        const i = hit.surfaceIndex;
+        const surface = surfaces[i];
+        const interaction = surface.interaction.type;
+        // Once a ray leaves the design sequence, its termination cannot make it an unresolved design ray.
+        if (
+          !expected ||
+          faces[i] !== expected.face ||
+          interaction !== expected.interaction ||
+          !samePhase(surface.diffractive ?? undefined, expected.phase)
+        )
+          return "stray-path";
+        const incident = incidentSideFor(hit.incidentDirection, hit.normal);
+        if (interaction === "refract") enteredIndex = resolvedNextIndex(i, incident, surface, surfaces, indexAtSurface);
+        const side = faceNormals[i] ? incidentSideFor(hit.incidentDirection, faceNormals[i]) : incident;
+        if (side !== expected.side || enteredIndex !== expected.enteredIndex) return "stray-path";
+      }
       if (trace.status !== "ok") {
         const reason = trace.hits.find((hit) => hit.clipped)?.clipReason;
         if (reason === "block-surface" || reason === "inactive-side-block" || reason === "inner-hole")
@@ -299,13 +336,13 @@ export function prepareDesignPath(
         if (trace.endedInInnerHole && trace.failureReason === "noBracket") {
           // Refractive zones of the same annular mirror body may already have
           // been missed before the ray reaches the coating's hole.
-          const next = encounters.slice(path.length).find((entry) => entry.interaction === "reflect");
+          const next = encounters.find((entry, i) => i >= length && entry.interaction === "reflect");
           if (next?.interaction === "reflect" && next.face === faces[trace.terminalSurfaceIndex]) return "obstructed";
         }
         return "failed";
       }
       if (!trace.reachedImagePlane) return trace.endedInInnerHole ? "obstructed" : "failed";
-      return path.length === encounters.length ? "transmitted" : "stray-path";
+      return length === encounters.length ? "transmitted" : "stray-path";
     },
   });
 }

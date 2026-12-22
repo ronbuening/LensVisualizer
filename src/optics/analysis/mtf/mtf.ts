@@ -30,15 +30,18 @@ import {
 import { combineOtfs, geometricOtf, otfMagnitude } from "./mtfMath.js";
 import type { ComplexOtf, MtfSpot } from "./mtfMath.js";
 import {
+  aimMtfStopLattice,
   findMtfFieldFootprint,
   prepareMtfFieldLaunch,
   traceMtfStopBundle,
+  traceMtfLattice,
   traceMtfLaunchPlaneBundle,
   mtfAimSpectrum,
   mtfImagePoint,
   mtfLaunchRay,
   mtfTraceOptions,
   mtfUsesDesignReference,
+  mtfStopAimIsAchromatic,
 } from "./mtfTracing.js";
 import type { MtfBundle, MtfFieldLaunch, MtfOpenBorders } from "./mtfTracing.js";
 import type { AimedStopLattice } from "../pupils/aimedPupil.js";
@@ -104,6 +107,7 @@ interface MtfJobContext {
   imagePlaneZ: number;
   /** Folded stop bundles from this job's axial focus search, in spectral order. */
   axialFocusBundles?: readonly MtfFocusBundle[];
+  achromaticStopAim: boolean;
 }
 
 /**
@@ -346,6 +350,9 @@ function* fieldAtGrid(
   /** Wavelengths no ray reaches at this grid. */
   let darkLines = 0;
   let maxLandingStepMm = 0;
+  const shareAim = context.achromaticStopAim && launch.aim && "annularSeed" in launch.aim && launch.aim.annularSeed;
+  const designHeight = folded ? launch.referenceAt?.(0) : null;
+  let sharedLattice: AimedStopLattice | null | undefined;
   const radial =
     !folded &&
     target.fieldAngleDeg === 0 &&
@@ -355,14 +362,23 @@ function* fieldAtGrid(
     yield { kind: "field", ...phase, gridSize: size, lineIndex: index + 1, lineCount: support.spectralLines.length };
     let bundle: MtfBundle | null;
     if (sampling.kind === "stop") {
+      const reused = reuseAxialFocusBundle(context, launch, size, index, commonReference);
+      const aimIndex = shareAim ? 0 : index;
+      const focusLattice = launch.fieldAngleDeg === 0 ? context.axialFocusBundles?.[index]?.bundle.lattice : null;
+      const lattice =
+        reused?.lattice ??
+        (shareAim ? sharedLattice : null) ??
+        (focusLattice?.cellsAcross === size ? focusLattice : null) ??
+        aimMtfStopLattice(state, options, support, launch, size, line, sampling.lattices.get(aimIndex));
+      if (shareAim) sharedLattice ??= lattice;
+      if (lattice) sampling.lattices.set(aimIndex, lattice);
       bundle =
-        reuseAxialFocusBundle(context, launch, size, index, commonReference) ??
-        traceMtfStopBundle(state, options, support, launch, size, line, context.imagePlaneZ, {
-          reference: commonReference,
-          coarse: sampling.lattices.get(index),
-          retainFinalLegs: false,
-        });
-      if (bundle?.lattice) sampling.lattices.set(index, bundle.lattice);
+        reused ??
+        (lattice &&
+          traceMtfLattice(state, options, support, launch, lattice, line, context.imagePlaneZ, {
+            reference: commonReference,
+            retainFinalLegs: false,
+          }));
     } else {
       bundle = traceMtfLaunchPlaneBundle(
         state,
@@ -379,7 +395,7 @@ function* fieldAtGrid(
     if (!bundle) return unavailable("chief-ray-failed", noImageReferenceMessage(state));
     chiefClipped ??= bundle.chiefClipped;
     commonReference ??= bundle.chief;
-    const designReference = launch.referenceAt?.(0) ?? commonReference;
+    const designReference = designHeight ?? (folded ? null : launch.referenceAt?.(0)) ?? commonReference;
     field.imageHeightMm = Math.hypot(designReference.x, designReference.y);
     if (bundle.cellClasses) {
       const blocks = (field.designPathBlocks ??= { obstructed: 0, vignetted: 0, offPath: 0 });
@@ -628,6 +644,8 @@ function* refineMtfFieldSteps(
         previousComparisonPassed = passed;
       }
     }
+    // Landing steps describe the sampled grids only. A failed phase check at one frequency
+    // can still leave lower frequencies to certify, and finer grids can change those values.
     yield outcome.field;
     if (outcome.field.status === "converged") return;
     previous = outcome.field;
@@ -797,14 +815,19 @@ function* resolveMtfFocus(context: MtfJobContext, axial: MtfAxialBeam | null): G
   const size = Math.min(MTF_FOCUS_GRID, context.ladder.at(-1) ?? MTF_FOCUS_GRID);
   const bundles: MtfFocusBundle[] = [];
   const folded = state.traceGeometry.traversal.kind === "generalized";
+  const shareAim = context.achromaticStopAim && launch.aim && "annularSeed" in launch.aim && launch.aim.annularSeed;
+  const lattice = shareAim ? aimMtfStopLattice(state, options, support, launch, size, support.spectralLines[0]) : null;
   for (const [index, line] of support.spectralLines.entries()) {
     const bundle = footprint
       ? traceMtfLaunchPlaneBundle(state, options, support, launch, footprint, size, line, state.imgZ)
-      : traceMtfStopBundle(state, options, support, launch, size, line, state.imgZ);
+      : lattice
+        ? traceMtfLattice(state, options, support, launch, lattice, line)
+        : traceMtfStopBundle(state, options, support, launch, size, line, state.imgZ);
     yield { kind: "focus", lineIndex: index + 1, lineCount: support.spectralLines.length };
     if (!bundle) return checkedFocus();
     bundles.push({ bundle, weight: line.weight });
   }
+  if (folded && !footprint && options.heldFocusShiftMm === undefined) context.axialFocusBundles = bundles;
   if (
     folded &&
     bundles.some(
@@ -820,7 +843,7 @@ function* resolveMtfFocus(context: MtfJobContext, axial: MtfAxialBeam | null): G
     )
   )
     return checkedFocus(bundles);
-  if (folded && !footprint && options.heldFocusShiftMm === undefined) context.axialFocusBundles = bundles;
+
   const bounds = folded ? mtfFoldedImagePlaneBounds(bundles) : undefined;
   const best = findAxialBestFocus(
     bundles,
@@ -932,6 +955,7 @@ export function* computeMtfSteps(
     frequencies,
     ladder: MTF_GRID_LADDER.filter((size) => size <= cap),
     imagePlaneZ: state.imgZ,
+    achromaticStopAim: state.traceGeometry.traversal.kind === "generalized" && mtfStopAimIsAchromatic(state),
   };
   // Heights past the chief's own clip are placed by the chief traced through every surface.
   const referenceHeight = mtfChiefHeight(state, options, support, false);

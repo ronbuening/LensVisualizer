@@ -38,6 +38,7 @@ import { mtfSweepFields, mtfSweepLabel } from "./mtfPresentation.js";
 export interface MtfSharedOptions {
   zoomSweepAvailable: boolean;
   comparisonFNumbers: readonly MtfComparisonFNumber[];
+  diffractionUnavailable?: string | null;
 }
 
 export interface MtfTabModelInput {
@@ -99,12 +100,15 @@ export function useMtfChartRequest(
   request: AnalysisRequest,
   preferences: MtfPreferences,
   movementActive = false,
+  comparisonDiffractionUnavailable?: string | null,
 ) {
   const spectrum = useMemo(
     () => resolveMtfSpectrum(preparedState, preferences.spectrum, preferences.wavelengthNm),
     [preparedState, preferences.spectrum, preferences.wavelengthNm],
   );
-  const { method, diffractionUnavailable } = resolveMtfMethod(preparedState, preferences.method);
+  const resolved = resolveMtfMethod(preparedState, preferences.method);
+  const diffractionUnavailable = comparisonDiffractionUnavailable ?? resolved.diffractionUnavailable;
+  const method = diffractionUnavailable ? "geometric" : resolved.method;
   const options: MtfRequestOptions = useMemo(
     () => ({
       method,
@@ -169,6 +173,7 @@ export default function useMtfTabModel({
     request,
     preferences,
     movementActive,
+    shared?.diffractionUnavailable,
   );
   const comparisonFNumbers = shared?.comparisonFNumbers ?? mtfComparisonFNumbers(fNumber, L.maxFstop);
   const comparisonFNumber = preferences.comparisonFNumber;
@@ -405,6 +410,7 @@ export default function useMtfTabModel({
     preferences,
     updatePreferences,
     sharedSettings,
+    comparisonWorkspace: shared !== undefined,
     restoreStoredSettings,
     zoomSweepAvailable,
     chartRef,

@@ -35,6 +35,7 @@ import useMtfTabModel, {
   type MtfTabModel,
   type MtfTabModelInput,
 } from "../../components/display/analysis/mtf/useMtfTabModel.js";
+import { resolveMtfMethod } from "../../optics/mtf.js";
 import type { ComparisonSide } from "./comparisonAnalysisStore.js";
 import type { ComparisonLensColumn, ComparisonTabProps } from "./comparisonTabs.js";
 import ComparisonTabFrame, { type ComparisonRow } from "./ComparisonTabFrame.js";
@@ -50,13 +51,22 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
   const lensB = b.feed.L;
   const fNumberA = a.session.renderer.inputs.fNumber;
   const fNumberB = b.session.renderer.inputs.fNumber;
+  const stateA = a.session.renderer.preparedState;
+  const stateB = b.session.renderer.preparedState;
+  const diffractionUnavailable =
+    resolveMtfMethod(stateA, "diffraction").diffractionUnavailable ||
+    resolveMtfMethod(stateB, "diffraction").diffractionUnavailable
+      ? "This comparison uses geometric MTF for both lenses because one or both lenses have no diffraction estimate."
+      : null;
   const shared = useMemo(
-    () =>
-      mtfSharedOptions([
+    () => ({
+      ...mtfSharedOptions([
         { L: lensA, fNumber: fNumberA },
         { L: lensB, fNumber: fNumberB },
       ]),
-    [lensA, fNumberA, lensB, fNumberB],
+      diffractionUnavailable,
+    }),
+    [lensA, fNumberA, lensB, fNumberB, diffractionUnavailable],
   );
   const modelA = useMtfTabModel(modelInput(a, shared));
   const modelB = useMtfTabModel(modelInput(b, shared));
@@ -97,9 +107,6 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
         <>
           <MtfLensHeader model={model} t={t} />
           <MtfStatus model={model} t={t} />
-          {model.diffractionUnavailable && model.preferences.method === "diffraction" ? (
-            <p style={{ color: t.muted, margin: "4px 0" }}>{model.diffractionUnavailable}</p>
-          ) : null}
         </>
       )}
     </>
@@ -144,7 +151,6 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
         t,
       )
     : null;
-  const diffractionUnavailable = modelA.diffractionUnavailable && modelB.diffractionUnavailable;
   const sideOnly = [
     ...(lenses.some(({ model }) => model.comparisonEnabled) ? [`the f/${modelA.comparisonFNumber} comparison`] : []),
     ...(modelA.preferences.diffractionLimit && lenses.some(({ model }) => model.options.method === "diffraction")
@@ -199,10 +205,15 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
       controls={
         <div style={{ color: t.value, fontSize: 12 }}>
           <MtfSettingsNotice model={modelA} t={t} />
+          {diffractionUnavailable ? (
+            <p role="note" style={{ color: t.muted, margin: "4px 0" }}>
+              {diffractionUnavailable}
+            </p>
+          ) : null}
           <MtfControls
             t={t}
             preferences={modelA.preferences}
-            method={diffractionUnavailable ? "geometric" : modelA.preferences.method}
+            method={modelA.options.method ?? modelA.preferences.method}
             diffractionUnavailable={diffractionUnavailable}
             folded={lensA.isFoldedOptics === lensB.isFoldedOptics ? lensA.isFoldedOptics : "mixed"}
             onChange={modelA.updatePreferences}

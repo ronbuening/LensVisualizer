@@ -298,6 +298,18 @@ const CACHE_REGISTRY: Readonly<Record<string, CacheRecord>> = {
     key: "owner identity",
     perOwner: "one read-only map with a row per absorbing element, built once",
   },
+  "src/optics/trace/designPath.ts#DESIGN_FACES": {
+    kind: "weak-owner",
+    owner: "TraceGeometry",
+    key: "owner identity",
+    perOwner: "one physical-face map and its normal orientations",
+  },
+  "src/optics/trace/generalizedTrace.ts#GENERALIZED_SEARCH": {
+    kind: "weak-owner",
+    owner: "TraceGeometry",
+    key: "owner identity",
+    perOwner: "one record of search bounds and explicit traversal reflector indices",
+  },
   "src/optics/trace/rayAdapters.ts#MERIDIONAL_DIRECTION_BY_SLOPE": {
     kind: "bounded",
     owner: "module",

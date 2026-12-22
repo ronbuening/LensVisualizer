@@ -3,6 +3,7 @@ import type { MtfSweepSample, MtfFieldResult, MtfResult } from "../../../../type
 import type { MtfChartView, MtfFrequencyField } from "../../../../utils/state/mtfPreferences.js";
 import { mtfCsv } from "./mtfCsv.js";
 import {
+  mtfFrequencyFields,
   mtfSweepPointStatus,
   mtfSweepField,
   mtfLimitValue,
@@ -33,17 +34,6 @@ function textCell(value: string): string {
 
 function notes(field: MtfFieldResult | undefined): string {
   return field ? [...field.notes, field.message].filter(Boolean).join("; ") : "";
-}
-
-function shownFields(result: MtfResult, choice: MtfFrequencyField): MtfFieldResult[] {
-  if (typeof choice === "number") return result.fields.filter((f) => f.fieldFraction === choice);
-  const available = result.fields
-    .filter((f) => f.status === "converged" || f.status === "unconverged")
-    .sort((a, b) => a.fieldFraction - b.fieldFraction);
-  const edge = available.at(-1);
-  return available.filter(
-    (f) => f.fieldFraction === 0 || Math.abs(f.fieldFraction - 0.5) < 1e-9 || (f === edge && f.fieldFraction > 0.5),
-  );
 }
 
 /**
@@ -170,8 +160,12 @@ export function mtfSweepCsv(
 function sampledCsv(options: MtfCsvExportOptions, all: boolean): string {
   const { result, comparison, diagnostic = false, diffractionLimit = false } = options;
   const selected = resolveMtfFrequencyField(result, options.frequencyField ?? "overview");
-  const main = all ? result.fields : shownFields(result, selected);
-  const compared = comparison ? (all ? comparison.fields : shownFields(comparison, selected)) : [];
+  const main = all ? result.fields : mtfFrequencyFields(result.fields, selected).filter((field) => field !== undefined);
+  const compared = comparison
+    ? all
+      ? comparison.fields
+      : mtfFrequencyFields(comparison.fields, selected).filter((field) => field !== undefined)
+    : [];
   const fractions = [...new Set([...main, ...compared].map((f) => f.fieldFraction))].sort((a, b) => a - b);
   const frequencies = [...new Set([...result.frequenciesPerMm, ...(comparison?.frequenciesPerMm ?? [])])].sort(
     (a, b) => a - b,

@@ -12,13 +12,12 @@ import type { MtfSupport } from "../../../types/mtf.js";
 import { computeCardinalElementsFromState } from "../../first-order/cardinals.js";
 import { fopenAtZoom } from "../../state/stationTables.js";
 import { isFiniteOnlyFocus } from "../../state/focusDistance.js";
-import { foldedImageLanding } from "../../trace/foldedImageLanding.js";
 import { LINE_NM } from "../../chromatic/spectralLines.js";
 import type { PreparedGeometry } from "../../types.js";
 import { MTF_IMAGE_PLANE_DEPTHS } from "./mtfConstants.js";
 import { combineOtfs, geometricOtf, otfMagnitude } from "./mtfMath.js";
 import type { MtfSpot } from "./mtfMath.js";
-import { mtfCurvedLanding } from "./mtfTracing.js";
+import { mtfCurvedLanding, prepareMtfFoldedLanding } from "./mtfTracing.js";
 import type { MtfBundle } from "./mtfTracing.js";
 
 /** One wavelength's traced axial bundle and its incident weight. */
@@ -267,10 +266,10 @@ function foldedSearchRange(
 export function landingPoints(bundle: MtfBundle, planeZ: number): MtfSpot[] {
   const geometry = bundle.foldedGeometry;
   if (geometry) {
-    const shift = planeZ - geometry.imagePlane.point[2];
+    const land = prepareMtfFoldedLanding(geometry, planeZ - geometry.imagePlane.point[2]);
     const points: MtfSpot[] = [];
     for (const { foldedTrace, weight } of bundle.rays) {
-      const point = foldedTrace && foldedImageLanding(geometry, foldedTrace, shift);
+      const point = foldedTrace && land(foldedTrace);
       if (!point) return [];
       points.push({ ...point, weight });
     }

@@ -78,6 +78,8 @@ interface MtfChartProps {
   advanced?: boolean;
   diffractionLimit?: boolean;
   frequencyField?: MtfFrequencyField;
+  labelActualField?: boolean;
+  obstructedStop?: boolean;
   pixelPitchUm?: MtfPixelPitch | null;
   /** Export adapters snapshot the rendered SVG and legend without rebuilding chart series. */
   exportRef?: Ref<HTMLElement>;
@@ -115,6 +117,8 @@ export default function MtfChart({
   advanced = false,
   diffractionLimit = false,
   frequencyField = "overview",
+  labelActualField = false,
+  obstructedStop = false,
   pixelPitchUm = null,
   exportRef,
   domain = null,
@@ -151,7 +155,7 @@ export default function MtfChart({
   const selectedField = resolveMtfFrequencyField(result, frequencyField);
   const buildSeries = (source: MtfResult, limit = false) =>
     view === "frequency"
-      ? frequencySeries(sortedFields(source), source, t, diagnostic, selectedField, limit)
+      ? frequencySeries(sortedFields(source), source, t, diagnostic, selectedField, limit, labelActualField)
       : fieldSeries(sortedFields(source), source, frequencies, t, diagnostic, limit);
   const series = isSweep
     ? sweepSeries(sweepSamples, sweepFields, frequencies, t, diagnostic, false)
@@ -267,7 +271,11 @@ export default function MtfChart({
                 height={area.plotH}
                 fill={`url(#${patternId})`}
               >
-                <title>{`Outside the model: beyond ${edge.toFixed(1)} mm its clear apertures pass no light, or no chief ray to place it by.`}</title>
+                <title>
+                  {obstructedStop
+                    ? `Outside the model: beyond ${edge.toFixed(1)} mm the annulus reference pair is incomplete.`
+                    : `Outside the model: beyond ${edge.toFixed(1)} mm its clear apertures pass no light, or no chief ray to place it by.`}
+                </title>
               </rect>
               {xScale(ownMaxX) - xScale(edge) >= 44 ? (
                 <text
@@ -366,7 +374,10 @@ export default function MtfChart({
                   </g>
                 ) : null}
                 {view !== "field" && s.marker ? (
-                  <g data-testid={isSweep ? `mtf-${view}-markers` : "mtf-frequency-markers"} data-field={s.key}>
+                  <g
+                    data-testid={isSweep ? `mtf-${view}-markers` : "mtf-frequency-markers"}
+                    data-field={view === "frequency" && labelActualField ? s.label.split(" · ")[0] : s.key}
+                  >
                     {[s.sagittalPoints, s.tangentialPoints, s.sagittalDim ?? [], s.tangentialDim ?? []].map(
                       (points, axis) => (
                         <g key={axis} opacity={axis >= 2 ? DIM_OPACITY : 1}>

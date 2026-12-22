@@ -1619,7 +1619,35 @@ describe("MTF overlay of two lenses", () => {
     const frequency = overlay(0.5, "frequency");
     expect(frequency.unit).toBe("lpmm");
     expect(frequency.maxX).toBe(100);
-    expect(frequency.keys.map(({ key }) => key)).toEqual(["Center", "50 %", "Edge"]);
+    expect(frequency.keys).toEqual([
+      { key: "0", label: "Center" },
+      { key: "0.5", label: "50 %" },
+      { key: "1", label: "Edge" },
+    ]);
+  });
+
+  it("keeps the incomplete overview field and the full edge in separate rows", () => {
+    const full = syntheticResult();
+    const short = {
+      ...full,
+      fields: full.fields.map((field) =>
+        field.fieldFraction === 1
+          ? { ...field, status: "unavailable" as const, reason: "outside-modeled-field" as const }
+          : field,
+      ),
+    };
+    const lenses = [lens("a", short), lens("b", lensB(1, 0.1))];
+    const overview = buildMtfOverlay(lenses, "frequency", [10], "overview", mockTheme);
+    expect(overview.keys).toContainEqual({ key: "0.75", label: "75 %" });
+    expect(overview.keys).toContainEqual({ key: "1", label: "Edge" });
+    for (const key of ["0.75", "1"]) {
+      expect(mtfOverlayRows(overview, key).find(({ label }) => label === "10 lp/mm")?.delta).toBeNull();
+    }
+    const sameField = buildMtfOverlay(lenses, "frequency", [10], 0.75, mockTheme);
+    expect(mtfOverlayRows(sameField, "0.75").find(({ label }) => label === "10 lp/mm")?.delta).toEqual({
+      sagittal: expect.closeTo(-0.1),
+      tangential: expect.closeTo(-0.1),
+    });
   });
 
   it("pairs each field's values and reports lens B minus lens A", () => {

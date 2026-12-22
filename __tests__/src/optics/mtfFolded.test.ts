@@ -268,6 +268,16 @@ describe("folded MTF analytic controls", () => {
     60_000,
   );
 
+  it("refines a folded field when the capped grid can recover part of its certified band", () => {
+    const lens = buildLens(ringBlocker);
+    const state = prepareRuntimeState(lens, 0, 0);
+    const settings = { ...options(lens), fieldFractions: [0], frequenciesPerMm: [0, 0.5, 40] };
+    const [coarse] = computeMtf(...mtfInputs(state, { ...settings, maxGridSize: 128 })).fields;
+    const [capped] = computeMtf(...mtfInputs(state, settings)).fields;
+    expect(coarse).toMatchObject({ status: "unconverged", gridSize: 128, convergedThroughLpMm: 0 });
+    expect(capped).toMatchObject({ status: "unconverged", gridSize: 256, convergedThroughLpMm: 0.5 });
+  });
+
   it("searches the physical back focus of a Cassegrain and rejects a window outside the crossings", () => {
     const lens = buildLens(backFocus);
     const state = prepareRuntimeState(lens, 0, 0);

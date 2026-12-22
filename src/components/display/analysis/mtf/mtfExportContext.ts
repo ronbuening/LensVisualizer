@@ -103,6 +103,9 @@ export function buildMtfExportContext(input: MtfExportContextInput): MtfExportCo
       : {}),
     method: result.method === "diffraction" ? "Diffraction-corrected" : "Geometric",
     spectrum: `${result.spectrum}; ${result.support.spectralLines.map((line) => `${line.wavelengthNm} nm (weight ${line.weight})`).join("; ")}`,
+    ...(lens.isFoldedOptics && (result.spectrum === "photopic" || result.spectrum === "cdf")
+      ? { field_placement_wavelength: `${result.support.referenceWavelengthNm} nm` }
+      : {}),
     ...(result.spectrum !== preferences.spectrum
       ? {
           preferred_spectrum:
@@ -205,6 +208,7 @@ export function mtfCaptionLines(context: MtfExportContext, maxLineLength: number
       : `${spectrum === "cdf" ? "C/d/F" : spectrum}, ${lines.length} lines ${spectrum === "photopic" ? "470–650" : `${Math.min(...wavelengths).toFixed(0)}–${Math.max(...wavelengths).toFixed(0)}`} nm`;
   const [comparisonAperture, ...comparisonFocus] = context.comparison.split("; ");
   const options = [
+    ...(context.field_placement_wavelength ? [`field placement at ${context.field_placement_wavelength}`] : []),
     ...(context.aperture_sweep ? [context.aperture_sweep] : []),
     ...(context.zoom_sweep ? [context.zoom_sweep] : []),
     ...(context.comparison === "off"

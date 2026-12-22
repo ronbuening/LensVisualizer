@@ -15,7 +15,7 @@ import type {
 import { createAnalysisRequest } from "../../../../optics/analysis.js";
 import type { Theme } from "../../../../types/theme.js";
 import { assessMtfSupport } from "../../../../optics/mtf.js";
-import { formatFNumber, prepareRuntimeState } from "../../../../optics/optics.js";
+import { formatFNumber, prepareRuntimeState, stopInnerBlockedSemiDiameter } from "../../../../optics/optics.js";
 import { publishedFocusStations, publishedZoomStations } from "../../../../optics/publishedStations.js";
 import { LensDispatchContext, LensStateContext } from "../../../../utils/state/LensContext.js";
 import { SET_PATENT_STATION } from "../../../../utils/state/lensReducer.js";
@@ -111,6 +111,11 @@ export function MtfLensHeader({ model, t }: MtfSectionProps) {
           : headerLine(options, support.referenceWavelengthNm, fNumber, focalLengthMm, shown, vignetting)}
       </p>
       {view !== "zoom" && spectrum.note ? <p style={muted}>{spectrum.note}</p> : null}
+      {L.isFoldedOptics && support.available && (options.spectrum === "photopic" || options.spectrum === "cdf") ? (
+        <p style={muted}>
+          {`Field heights are placed at ${support.referenceWavelengthNm} nm, the MTF spectrum’s reference wavelength.`}
+        </p>
+      ) : null}
       {L.isFoldedOptics && shown?.focus ? (
         <p style={muted}>
           A positive shift follows the +z image-plane normal and shortens the final leg of a returning beam.
@@ -418,6 +423,8 @@ export function MtfModelChart({ model, t, domain, crosshairX, onCrosshairChange 
       advanced={preferences.advanced}
       diffractionLimit={preferences.diffractionLimit && model.options.method === "diffraction"}
       frequencyField={preferences.frequencyField}
+      labelActualField={model.comparisonWorkspace}
+      obstructedStop={stopInnerBlockedSemiDiameter(model.L) > 0}
       pixelPitchUm={preferences.pixelPitchUm}
       domain={domain}
       crosshairX={crosshairX}

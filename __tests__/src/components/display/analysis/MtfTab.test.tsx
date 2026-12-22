@@ -2124,6 +2124,10 @@ describe("MTF download actions", () => {
     expect(localStorage.getItem(MTF_PREFERENCES_KEY)).toBe(saved);
     map.unmount();
     render(renderComparison(L));
+    await vi.waitFor(() => expect(calls.jobs).toHaveLength(5));
+    expect(calls.jobs.slice(-2).map(({ options }) => options.method)).toEqual(["geometric", "geometric"]);
+    expect(screen.getAllByText(/uses geometric MTF for both lenses/).length).toBeGreaterThan(0);
+    expect(localStorage.getItem(MTF_PREFERENCES_KEY)).toBe(saved);
     fireEvent.focus(screen.getByRole("combobox", { name: "MTF image plane" }));
     const mixedHelp = screen.getByRole("tooltip").textContent;
     expect(mixedHelp).toContain("keeps the authored image plane on folded paths");

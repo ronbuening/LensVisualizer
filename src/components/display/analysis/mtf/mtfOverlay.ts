@@ -17,7 +17,7 @@ import {
   type MarkerShape,
   type MtfSeries,
 } from "./mtfChartSeries.js";
-import { resolveMtfFrequencyField } from "./mtfPresentation.js";
+import { mtfFrequencyFieldLabel } from "./mtfPresentation.js";
 
 export type MtfOverlayView = "field" | "frequency";
 
@@ -94,20 +94,18 @@ export function buildMtfOverlay(
     view === "field" &&
     known.length > 1 &&
     Math.max(...known) - Math.min(...known) > SAME_FORMAT_TOLERANCE * Math.max(...known);
+  const selected =
+    typeof frequencyField === "number" &&
+    !lenses.some(({ result }) => result.fields.some((field) => field.fieldFraction === frequencyField))
+      ? "overview"
+      : frequencyField;
   const curves = lenses.map((lens, index): MtfOverlayCurve => {
     const fields = sortedFields(lens.result);
     const reference = references[index];
     const scale = percent && reference ? 100 / reference : 1;
     const series =
       view === "frequency"
-        ? frequencySeries(
-            fields,
-            lens.result,
-            t,
-            lens.diagnostic,
-            resolveMtfFrequencyField(lens.result, frequencyField),
-            false,
-          )
+        ? frequencySeries(fields, lens.result, t, lens.diagnostic, selected, false, true)
         : fieldSeries(fields, lens.result, frequencies, t, lens.diagnostic, false);
     const heightsMm = fields.map((field) => fieldHeight(field));
     return {
@@ -128,7 +126,11 @@ export function buildMtfOverlay(
   for (const curve of curves)
     for (const item of curve.series)
       if (!keys.some(({ key }) => key === item.key))
-        keys.push({ key: item.key, label: view === "field" ? item.label : item.key });
+        keys.push({
+          key: item.key,
+          label: item.field ? mtfFrequencyFieldLabel(item.field.fieldFraction, selected === "overview") : item.label,
+        });
+  if (view === "frequency") keys.sort((a, b) => Number(a.key) - Number(b.key));
   return {
     view,
     unit: view === "frequency" ? "lpmm" : percent ? "percent" : "mm",
@@ -144,6 +146,7 @@ export function buildMtfOverlay(
  * @returns one row per field or frequency, with each lens's values and lens B minus lens A
  */
 export function mtfOverlayRows(model: MtfOverlayModel, key: string): MtfOverlayRow[] {
+  const sameMethod = new Set(model.curves.map(({ lens }) => lens.result.method)).size === 1;
   const ids = [...new Set(model.curves.flatMap((curve) => curve.rowIds))].sort((a, b) => a - b);
   return ids.map((id) => {
     const values = model.curves.map((curve): MtfOverlayValue | null => {
@@ -162,7 +165,10 @@ export function mtfOverlayRows(model: MtfOverlayModel, key: string): MtfOverlayR
     return {
       label: model.view === "frequency" ? `${id} lp/mm` : `${(id * 100).toFixed(0)} %`,
       values,
-      delta: first && second ? { sagittal: difference("sagittal"), tangential: difference("tangential") } : null,
+      delta:
+        sameMethod && first && second
+          ? { sagittal: difference("sagittal"), tangential: difference("tangential") }
+          : null,
     };
   });
 }

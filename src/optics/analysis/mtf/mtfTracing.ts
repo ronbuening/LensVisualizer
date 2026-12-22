@@ -11,8 +11,8 @@
 import { runtimeView } from "../../prescription/runtimeView.js";
 import type { MtfOptions, MtfSpectralLine, MtfSupport } from "../../../types/mtf.js";
 import type { ImageSurfaceShape, PreparedGeometry, Ray3, Vec3 } from "../../types.js";
-import { landImageSurfaceLine } from "../../geometry/imageSurface.js";
-import type { EngineTraceResult, TraceOptions } from "../../trace/types.js";
+import { imageSurfaceLocalFrame, landImageSurfaceLine } from "../../geometry/imageSurface.js";
+import type { EngineTraceResult, TraceGeometry, TraceOptions } from "../../trace/types.js";
 import { solveChiefRayForRuntimeLens } from "../../state/fieldAdapters.js";
 import { solveScalarRoot } from "../../math/rootSolve.js";
 import { prepareEngineTrace, traceEngineRay } from "../../trace/rayAdapters.js";
@@ -27,6 +27,8 @@ import { imageMirrorSymmetricAboutMeridian } from "../../trace/symmetry.js";
 import { annularFieldReference } from "../../field/annularFieldReference.js";
 import { annularStopZoneForState, foldedDesignPathForState } from "../../field/geometry.js";
 import { foldedImageLanding } from "../../trace/foldedImageLanding.js";
+import { intersectImagePlane } from "../../trace/pathPlanner.js";
+import { add, dot, scale, subtract } from "../../math/vector.js";
 import type { GeneralizedRayClass } from "../../trace/designPath.js";
 import { launchSurfaceForFieldDeg } from "../../field/projection.js";
 import { prepareAimedPupilLaunchForState, prepareAimedStopLatticeForState } from "../pupils/aimedPupil.js";
@@ -129,6 +131,29 @@ export function mtfImagePoint(
   return state.lens.imageSurface === null
     ? mtfFlatImagePoint(state, trace, imagePlaneZ)
     : mtfCurvedImagePoint(state, trace, imagePlaneZ);
+}
+
+/** Bind a flat image plane and its frame once for a folded bundle on one focus plane. */
+export function prepareMtfFoldedLanding(geometry: TraceGeometry, shift: number) {
+  const { imagePlane, imageSurface } = geometry;
+  if (imageSurface !== null)
+    return (trace: EngineTraceResult<"hits" | "diagnostics">) => foldedImageLanding(geometry, trace, shift);
+  const frame = imageSurfaceLocalFrame(imagePlane);
+  const plane =
+    shift === 0 || !frame ? imagePlane : { ...imagePlane, point: add(imagePlane.point, scale(frame.ez, shift)) };
+  const shifted = { imagePlane: plane, imageSurface };
+  return (trace: EngineTraceResult<"hits" | "diagnostics">) => {
+    if (trace.status !== "ok" || !trace.reachedImagePlane || !Number.isFinite(shift) || !frame) return null;
+    const point =
+      shift === 0
+        ? trace.terminalPoint
+        : intersectImagePlane(trace.hits.at(-1)?.point ?? trace.input.origin, trace.terminalDirection, shifted)?.point;
+    if (!point) return null;
+    const offset = subtract(point, plane.point);
+    const x = dot(offset, frame.ex);
+    const y = dot(offset, frame.ey);
+    return Number.isFinite(x) && Number.isFinite(y) ? { x, y, z: point[2] } : null;
+  };
 }
 
 function mtfFoldedImagePoint(
@@ -529,6 +554,23 @@ export function mtfAimSpectrum(
     : undefined;
 }
 
+/** The annular aimer uses an identity map at a leading planar stop, with no index-dependent path to trace. */
+export function mtfStopAimIsAchromatic(state: PreparedGeometry): boolean {
+  const stop = state.surfaces[0];
+  if (state.lens.stop.surfaceIndex !== 0 || stop?.profile.kind !== "flat") return false;
+  return state.surfaces.slice(1).every(({ z, sd, profile }) => {
+    if (profile.kind === "tilted-plane") return false;
+    if (!profile.hasPolynomial) return z + Math.min(0, profile.sag(sd)) >= stop.z;
+    // Match the aim model's clearance test for a polynomial cap, including a non-monotone profile.
+    const step = sd / 16;
+    for (let i = 1; i <= 16; i++) {
+      const radius = step * i;
+      if (!(z + (profile.sag(radius) - step * (profile.maxAbsSlope?.(radius) ?? Infinity)) >= stop.z)) return false;
+    }
+    return true;
+  });
+}
+
 /**
  * Aim one wavelength's stop lattice for a field: `gridSize` cells across the stop's diameter (`stopLattice`), each a
  * ray from the field's object point to its position on the real stop at this wavelength.
@@ -746,6 +788,7 @@ export function traceMtfLattice(
       if (mirror) bundle.rays.push(mirrorPupilRay(ray0, n));
     });
   } else {
+    const land = prepareMtfFoldedLanding(state.traceGeometry, imagePlaneZ - state.imgZ);
     lattice.cells.forEach((cell, i) => {
       if (mirror && cell.xFraction < 0) return;
       const { row, column } = cell;
@@ -759,7 +802,7 @@ export function traceMtfLattice(
         trace = traceFolded!(ray);
         classification = design!.classify(trace);
       }
-      const point = classification === "transmitted" && trace ? mtfFoldedImagePoint(state, trace, imagePlaneZ) : null;
+      const point = classification === "transmitted" && trace ? land(trace) : null;
       if (classification === "transmitted" && !point) {
         if (heldPlane) throw new RangeError("Held MTF image plane is outside the final physical ray legs.");
         classification = "failed";
@@ -784,7 +827,13 @@ export function traceMtfLattice(
         finalMedium: trace.finalMedium,
         opticalPathLengthMm: trace.opticalPathLengthMm,
       };
-      const ray0: MtfPupilRay = { ...point, column, row, trace: record };
+      const ray0: MtfPupilRay = {
+        ...point,
+        weight: bulkTransmissionForTrace(state.lens, trace.hits),
+        column,
+        row,
+        trace: record,
+      };
       if (extras.retainFinalLegs !== false) ray0.foldedTrace = { ...trace, hits: trace.hits.slice(-1) };
       bundle.rays.push(ray0);
       if (mirror) {
