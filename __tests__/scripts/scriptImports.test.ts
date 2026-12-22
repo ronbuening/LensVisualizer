@@ -100,6 +100,12 @@ const runtimeInputs: Record<string, Record<string, { pattern?: string; generated
       reason: "Vite builds src/entry-server.tsx immediately above",
     },
   },
+  "scripts/translation-messages.mjs": {
+    "new URL(`../src/i18n/messages/${locale}/index.ts`, import.meta.url)": {
+      pattern: "src/i18n/messages/*/index.ts",
+      reason: "registered language ids",
+    },
+  },
 };
 
 function filesUnder(dir: string): string[] {

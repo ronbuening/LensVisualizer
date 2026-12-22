@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import react from "@vitejs/plugin-react";
 import { configDefaults, defineConfig } from "vitest/config";
+import { devLocalePlugin } from "./scripts/dev-locale-plugin.mjs";
 
 /* Tests of manual-only dev tooling (the benchmark harness and its drivers, the audit-script npm
  * entries, and where-used). `npm test` skips them; `npm run test:tooling` (vitest.tooling.config.js) runs them. */
@@ -28,7 +29,7 @@ const CACHE_DIR = `node_modules/.vite/${createHash("sha1")
   .slice(0, 8)}`;
 
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react()],
+  plugins: [react(), devLocalePlugin()],
   base: "/",
   cacheDir: CACHE_DIR,
   /* Cloudflare Pages (CF_PAGES=1) has dropped the ~900-line per-asset build
