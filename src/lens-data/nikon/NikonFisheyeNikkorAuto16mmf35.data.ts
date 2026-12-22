@@ -111,7 +111,6 @@ const LENS_DATA = {
       type: "Plane-Parallel Plate",
       nd: 1.51823,
       indexReference: "d",
-      focalLengthMm: Infinity,
       glass: "Unmatched (nd 1.51823 / νd unpublished)",
       role: "Plane-parallel plate ahead of the iris, in the position of the neutral filter.",
     },
