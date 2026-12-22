@@ -30,7 +30,7 @@ The surface geometry has no edge-thickness or overlap errors. The iris sets the 
 
 ## Values Not Printed in the Patent
 
-The clear radii were read from Fig. 1 using the printed vertex spacings. The drawing and the prescription agree to 0.07 mm RMS in the axial vertex positions. The S2/S3, S6/S7 and S8/S9 pairs are reduced to 19.80, 10.05 and 8.75 mm respectively to keep air clearance with the printed curves. The 5.637 mm iris radius follows from the prescribed f/2.925. Fig. 1 gives approximately 5.7 mm.
+The clear radii were read from Fig. 1 using the printed vertex spacings. The drawing and the prescription agree to 0.07 mm RMS in the axial vertex positions. S2 and S3 are 20.3 mm, against 20.9 mm drawn, because the printed curves meet at 20.5 mm. S6 and S7 are 10.3 mm, against 10.85 and 11.4 mm drawn, because those curves meet at 10.4 mm. The two pairs clear by 0.11 and 0.13 mm at their rims. The flat faces drawn outside the curves of S2, S6, S8, S11, S20, S21 and S22 are modeled as opaque. S3 and S7 have short flats that complete the drawn rims of L2 and L4. At the cemented surfaces S10, S16 and S23 the drawn step becomes a straight slope between the two rims. The 5.637 mm iris radius follows from the prescribed f/2.925. Fig. 1 gives approximately 5.7 mm.
 
 The computed infinity image distance rounds to the printed BF. At both finite positions the gap behind surface 24 increases by the same amount that D19 decreases, keeping the image plane fixed. The printed D19 values are 3.681, 2.861 and 1.035 mm. The two calculated D19 values are 2.2681 and 1.6604 mm, between the intermediate and near printed positions. Distances from the first surface are 532.22 and 147.88 mm at the two finite printed positions. The corresponding paraxial image residuals are under 0.00005 mm. The largest residual across focus travel is 0.01996 mm.
 
@@ -43,6 +43,15 @@ The patent example strongly matches the production section, with a 0.30 mm RMS a
 The table is reproduced as printed, with the fixed image plane and figure-derived clear radii described above. The diaphragm scale and seven-blade count follow the production lens. The maximum aperture in the optical model is f/2.925. Nikon marked the lens f/2.8. [Nikon specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_nikkor_18mm_f28d/spec.html), [Nikon manual, pp. 1–2](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/AF/AF18mm_f2.8.pdf)
 
 The lens accepts teleconverters. Nikon's chart lists the TC-14, TC-14A, TC-200 and TC-201 as usable without autofocus, and the manual names the TC-201 and TC-14A. With the modeled TC-200 the smallest air gap between lens and converter is 0.90 mm, and the format corner is reached at infinity. The modeled TC-14 does not fit, because it needs the lens image 48.97 mm behind its first vertex and the lens has 37.77 mm of back focus. [Nikon teleconverter chart, p. 1](https://service.nikonrepair.eu/article_files/46818/TC_EN.pdf#page=1), [Nikon manual, p. 1](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/AF/AF18mm_f2.8.pdf#page=1)
+
+2026-12-22 rim review:
+
+- The scale of Fig. 1 is 16.239 pixels per millimeter, from the first to the last lens vertex. Apart from the two pairs below, the drawn element heights agree with the clear radii to about 0.05 mm on both sides of the axis.
+- S2 and S3 change from 19.8 to 20.3 mm, and S6 and S7 from 10.05 to 10.3 mm, toward the drawn rims. The gap limit is 0.98, the smallest two-decimal value that admits both pairs. S8 and S9 change from 8.75 to the drawn 8.8 mm.
+- S11 changes from 7.4 to 7.0 mm. The figure ends its curve there and draws a flat out to L6's 7.4 mm rim.
+- Flats now follow the figure: S2 to 25.05 mm, S6 to 13.6 mm, S8 to 11.4 mm, S11 to 7.4 mm, S20 and S21 to 9.7 mm and S22 to 11.15 mm. S3 and S7 carry flats to 20.9 and 11.4 mm. The reproduced construction section shows the same flat rears on L1, L3 and L4 and the square edges of L21.
+- Wide-open illumination at the frame corner rises from 24.8% to 31.8% at infinity, from 26.8% to 33.5% at the −0.033 magnification and from 26.3% to 34.0% at −0.110. The largest loss at any other field is 0.5 percentage points, near 44°.
+- With the modeled TC-200 the smallest air gap and the corner coverage at infinity are unchanged.
 
 ## Remaining Questions
 

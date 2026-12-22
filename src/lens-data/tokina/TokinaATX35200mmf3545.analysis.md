@@ -27,7 +27,7 @@ The four moving groups have positive, negative, positive and positive power. G1 
 
 Lengths in the patent are scaled by 21.6/25.88 = 0.83462, using its printed 25.88 mm image height and the nominal 21.6 mm half-diagonal of the 35 mm frame. The resulting image circle is 43.2 mm. The table gives the wide and telephoto gaps and f-numbers. From wide to telephoto G1 and G4 move linearly toward the object and G2 moves linearly toward the image. The 26 intermediate rows calculate G3’s position to keep the paraxial image on the fixed film plane. Estimated intermediate f-numbers interpolate between the printed values along that travel.
 
-The diaphragm is placed an estimated 0.30 mm ahead of S15 and moves with G3. Its calculated wide-open radius varies from about 10.30 to 10.82 mm. The clear radii follow Fig. 1, with the S8–S9 gap limiting those two faces to 11.05 mm.
+The diaphragm is placed an estimated 0.30 mm ahead of S15 and moves with G3. Its calculated wide-open radius varies from about 10.30 to 10.82 mm. The clear radii follow Fig. 1. The front rim of L5 (S9) is 11.5 mm, slightly smaller than drawn, because the printed curves of S8 and S9 would otherwise touch. The concave rear face of L4 (S8) reaches past it to 13.1 mm, so L5 nests inside L4 as the figure shows.
 
 ## Element-by-Element Analysis
 

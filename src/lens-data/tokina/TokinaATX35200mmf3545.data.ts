@@ -7,7 +7,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The wide and telephoto rows use the printed gaps and f-numbers.
  * The intermediate rows follow the patent's group motion with G3 solved
  * for infinity focus. Their f-numbers interpolate between the printed ends.
- * Clear radii follow Figure 1 with S8 and S9 limited by the air gap.
+ * Clear radii follow Figure 1. S9 stops at 11.5 mm, short of the drawn
+ * 11.7 mm, because the printed S8 and S9 curves would meet at 11.6 mm. The
+ * 0.98 gap limit is the smallest that admits it. S8 keeps its drawn 13.1 mm
+ * curve around the smaller L5. Square flats on S8 and S12 stand in for the
+ * small bevels that the figure draws at those two edges.
  * The inferred iris sits 0.30 mm ahead of S15, with radii calculated from
  * the design f-numbers.
  */
@@ -296,13 +300,14 @@ const LENS_DATA = {
     {
       label: "8",
       R: 21.91715611,
-      sd: 11.05,
+      sd: 13.1,
+      rimExtensionSd: 14,
       d: 3.31511592,
     },
     {
       label: "9",
       R: 3245.18800618,
-      sd: 11.05,
+      sd: 11.5,
       medium: 5,
       d: 4.49360124,
     },
@@ -323,6 +328,7 @@ const LENS_DATA = {
       label: "12",
       R: -24.66306028,
       sd: 9.75,
+      rimExtensionSd: 11.2,
       medium: 7,
       d: 0.94896445,
     },
@@ -729,6 +735,9 @@ const LENS_DATA = {
     fStops: [3.5, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
     blades: 6,
+  },
+  checks: {
+    gapSagFrac: 0.98,
   },
   layout: {
     yScFill: 0.35,

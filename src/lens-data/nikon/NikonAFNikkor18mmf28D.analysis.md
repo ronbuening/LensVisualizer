@@ -22,7 +22,7 @@ The focusing behavior agrees as well. At 0.25, 0.3, 0.4, 0.5, 0.7 and 1.0 m, Nik
 
 The front negative menisci and the strong positive power farther back form a retrofocus wide-angle system. The two positive groups named by the patent are the fixed G1 (36.33 mm focal length) and the moving G2 (61.32 mm). In the patent's other division, GF contains everything ahead of the stop and has a focal length of about 332.1 mm, while GR contains everything behind it and has a focal length of 33.73 mm. GR includes the fixed L8–L10 as well as the moving group. The diaphragm is 0.700 mm behind surface 13, as printed.
 
-The clear radii are estimated from Fig. 1. Three neighboring rim pairs are smaller than drawn to retain air clearance with the printed curves. The iris radius of 5.64 mm follows from the printed f-number.
+The clear radii are estimated from Fig. 1. The facing rims of L1 and L2 (20.3 mm) and of L3 and L4 (10.3 mm) are slightly smaller than drawn, because the printed curves would otherwise touch. The flat faces that Fig. 1 draws outside the curves of L1, L3, L4, L6, L21 and L22 are included, and they block light. The iris radius of 5.64 mm follows from the printed f-number.
 
 ## Element-by-Element Analysis
 

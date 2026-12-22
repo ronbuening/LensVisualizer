@@ -26,7 +26,7 @@ All 28 stations clear the surface-spacing and edge-thickness checks. Wide-open t
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** The clear edges of Fig. 1 give the surface semi-diameters. S8 and S9 each use 11.05 mm to keep the faces clear of one another. The section draws about 13.1 mm and 11.7 mm respectively, which would make the two faces intersect.
+- **Clear radii.** The clear edges of Fig. 1 give the surface semi-diameters. S8 is 13.1 mm as drawn. S9 is 11.5 mm, against 11.7 mm in the section, because the printed S8 and S9 curves meet at 11.6 mm. They clear by 0.08 mm at S9’s rim. The figure draws small bevels from the S8 curve out to L4’s 14.0 mm rim and from the S12 curve at 9.75 mm out to L7’s 11.2 mm rim. The model draws both as opaque flats square to the axis.
 - **Diaphragm.** The iris sits an inferred 0.30 mm ahead of S15 and rides with G3. Its radius is derived from the entrance pupil required by the design f-number, giving 10.35 mm at wide and 10.82 mm at tele. The patent prints f/3.6 and f/4.65 only at those ends. Intermediate f-numbers interpolate with group travel.
 - **Zoom travel.** Only the wide and telephoto rows are printed. Twenty-six calculated rows retain the linear travel of G1, G2 and G4 described in the patent. G3’s axial position is solved to hold paraxial infinity focus on the same image plane. The calculated gaps are rounded to 0.0001 mm.
 - **Focus.** The patent identifies G1 as the focusing group and includes plots at 1:40. It gives no finite-focus spacing table. The optical model covers infinity. Tokina lists a 1.6 m minimum focus distance and 1:4 macro. [Tokina AT-X 352](https://tokinalens.com/product/at_x_352/)
@@ -39,6 +39,14 @@ No public Tokina section drawing was found for comparison with the 16-element co
 ## Corrections, 2026-12-22
 
 The prescription table is reproduced as printed after the length conversion. The f/3.5–4.5 product aperture range, f/22 minimum aperture, six-blade diaphragm, 1.6 m minimum focus distance, full-frame format and seven SLR mounts are Tokina’s specifications. The optical calculation uses the patent’s f/3.6–4.65 and infinity spacings. The 1.6 m distance is recorded as product data, and the near end of the focus scale is left unmodeled. The aperture buttons between the published limits use standard whole-stop values. [Tokina AT-X 352](https://tokinalens.com/product/at_x_352/)
+
+2026-12-22 rim review:
+
+- The scale of Fig. 1 is 8.757 pixels per millimeter of the model, from the first to the last lens vertex. Half of each element's drawn height agrees with the clear radii used for the other surfaces to about 0.1 mm.
+- S8 changes from 11.05 to 13.1 mm. The figure draws the curve to 13.1 mm on both sides of the axis, reaching past the edge of L5. A flat continues it to L4's 14.0 mm rim.
+- S9 changes from 11.05 to 11.5 mm, toward the drawn 11.7 mm. The gap limit is 0.98, the smallest two-decimal value that admits this rim.
+- S12 keeps its 9.75 mm curve and gains a flat out to L7's 11.2 mm rim.
+- Wide-open illumination at the frame corner rises from 32.8% to 40.0% at the wide end. It stays at 42.0% at the telephoto end, and no field loses light at any of the ten zoom positions compared.
 
 ## Remaining Questions
 

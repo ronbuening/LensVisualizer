@@ -5,8 +5,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * filing depicts a layout that closely matches the older AF Nikkor
  * 18mm f/2.8D. Nikon has not confirmed the prescription.
  * Table 1 gives the iris position, infinity back focus and three D19
- * values. The iris radius is calculated for f/2.925, and the rims are
- * estimated from Fig. 1 with three pairs reduced for air clearance.
+ * values. The iris radius is calculated for f/2.925. The rims and the
+ * flats beside the curves are read from Fig. 1. S2/S3 and S6/S7 stop at
+ * 20.3 and 10.3 mm, short of the drawn 20.9 and 10.85/11.4 mm, because
+ * the printed curves would touch at 20.5 and 10.4 mm. The 0.98 gap limit
+ * is the smallest that admits both pairs, which clear by at least 0.11 mm.
  * The finite back-focus gaps follow from the fixed image plane.
  * Two calculated focus rows supplement the three printed spacings.
  */
@@ -247,14 +250,16 @@ const LENS_DATA = {
     {
       label: "2",
       R: 25.8235,
-      sd: 19.8,
+      sd: 20.3,
+      rimExtensionSd: 25.05,
       d: 4,
     },
     {
       label: "3",
       R: 37.4875,
       medium: 2,
-      sd: 19.8,
+      sd: 20.3,
+      rimExtensionSd: 20.9,
       d: 6.9,
     },
     {
@@ -273,27 +278,30 @@ const LENS_DATA = {
     {
       label: "6",
       R: 12.3983,
-      sd: 10.05,
+      sd: 10.3,
+      rimExtensionSd: 13.6,
       d: 3.9,
     },
     {
       label: "7",
       R: 31.6092,
       medium: 4,
-      sd: 10.05,
+      sd: 10.3,
+      rimExtensionSd: 11.4,
       d: 1.15,
     },
     {
       label: "8",
       R: 13.9537,
-      sd: 8.75,
+      sd: 8.8,
+      rimExtensionSd: 11.4,
       d: 2.5,
     },
     {
       label: "9",
       R: 45.7185,
       medium: 5,
-      sd: 8.75,
+      sd: 8.8,
       d: 1,
     },
     {
@@ -306,7 +314,8 @@ const LENS_DATA = {
     {
       label: "11",
       R: 15.1245,
-      sd: 7.4,
+      sd: 7.0,
+      rimExtensionSd: 7.4,
       d: 1,
     },
     {
@@ -364,12 +373,14 @@ const LENS_DATA = {
       R: -33.1936,
       medium: 11,
       sd: 8.7,
+      rimExtensionSd: 9.7,
       d: 2,
     },
     {
       label: "21A",
       R: -30.0403,
       sd: 9.0,
+      rimExtensionSd: 9.7,
       asphere: {
         K: 0,
         A4: 5.091e-5,
@@ -385,6 +396,7 @@ const LENS_DATA = {
       R: -26.8195,
       medium: 12,
       sd: 9.75,
+      rimExtensionSd: 11.15,
       d: 5,
     },
     {
@@ -442,6 +454,9 @@ const LENS_DATA = {
     fStops: [2.8, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
     blades: 7,
+  },
+  checks: {
+    gapSagFrac: 0.98,
   },
   layout: {
     yScFill: 0.45,
