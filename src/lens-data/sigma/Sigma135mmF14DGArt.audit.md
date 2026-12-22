@@ -1,12 +1,14 @@
 # Sigma 135mm F1.4 DG | Art: independent audit
 
-## Job and reference versions
+## Historical audits prior to 2026-10-08
 
-The original card fixes US20260086332A1, Numerical Example 1, and output stem Sigma135mmF14DGArt. The original patent and card are retained byte-for-byte. The controlling Lens Patent Chat Protocol and Dossier Contract are CHAT-1.0, dated September 11, 2026.
+US 2026/0086332 A1, Numerical Example 1. The initial review retained 17 elements in 13
+assemblies and the native 131.00 mm f/1.46 prescription. The exact infinity entrance ray
+gave an inferred 22.411831 mm iris radius. Published finite conditions and image-cone
+f-numbers remain separate from the infinity calibration. All lens radii of opening are
+estimated. The source equation and residuals were recorded as follows.
 
-The current LensVisualizer reference was independently rechecked on October 5, 2026 at 17:09 UTC: commit `3f00f21094afdbee2e1b8551b96d2734b7f0d0f1`. All 151 source-reference hashes matched manifest SHA-256 `248fb6bfb3fad7f19beaca5486513cafe7a718bd6c97f7c13219378fbf40b705`. Current data/analysis specifications, template, defaults, taxonomy and optical-engine rules govern this audit. The current asphere-cap root-selection implementation is included in the native checks.
-
-## Extraction and conventions
+[Detailed source readings and superseded decisions](https://github.com/ronbuening/LensVisualizer/blob/aa4fb6b789ad30f0f2c2986e555d946498cca5cc/src/lens-data/sigma/Sigma135mmF14DGArt.audit.md#L3-L95)
 
 Fresh visual extraction used the supplied 84-page image-only US publication: attribution on PDF page 1; Figure 1 on page 2; prescription, all three focus states and all four asphere columns on pages 66–67; condition definitions on pages 60–65 and values on page 77. No author prescription, calculations, glass labels, audit, analysis or previous independent baseline was opened before the new baseline was frozen.
 
@@ -15,14 +17,6 @@ There are 17 physical elements, 13 air-separated components and four functional 
 Lengths are millimeters; the optical axis increases imageward; a positive radius has its curvature center imageward. Refractive indices and Abbe numbers are d-line values. The source supplies absolute PgF, but does not uniquely specify absolute nC, nF and ng from those coordinates alone.
 
 The US equation in paragraph 0205 literally prints `(y/z)^2` inside its radicand. Independently inspected primary Japanese equation pixels from JP2026-056718A paragraph 0097 print `(y/r)^2` and `1+K`. The official family record identifies JP2024-163217, matching the US priority application, applicant and inventor. This supports the explicitly disclosed equation correction. All US numerical coefficients remain unchanged; K is used directly and each A_p has units mm^(1-p).
-
-## Model transformations
-
-The 131.00 mm/F1.46 prescription is unscaled. Marketing values 135 mm/F1.4 remain separate. The published finite first-vertex object distances are 2254.5496 and 951.4780 mm. Adding the unchanged track gives 2407.0992 and 1104.0276 mm object-to-image. All three source gap columns are preserved; normalized intermediate focus is 0.4586547991042496. Between-state linear interpolation is illustrative, not a published cam law.
-
-The physical iris radius 22.41183100978485 mm is inferred by exact tracing of the nominal infinity entrance-pupil radius, not independently published or measured. The paraxial radius for the same nominal calibration would be 20.902853476244 mm; pupil aberration explains why those quantities differ. Agreement with the chosen F-number is calibration evidence only.
-
-All lens semi-diameters are inferred. Prior construction candidates failed actual gap or downstream-entry checks: L16 changed from 18.5 to 16.4 mm, L17 from 18.5 to 17.0 mm, and D4 surfaces 25–27 from 19.5 to 19.0 mm. These changes are disclosed aperture-model choices; radii, axial spacings, indices, polynomial coefficients and geometry thresholds were not altered. Figure 1 gives coarse silhouette support rather than published clear apertures. The final silhouette was inspected at equal axial/transverse scale and is consistent with the source architecture.
 
 ## Glass review
 
@@ -43,18 +37,6 @@ Fresh source-first matrix and reduced-angle computations agree to floating-point
 | EFL (mm) | 131.001861 | 127.098179 | 118.920978 |
 | Collimated BFD from surface 31 (mm) | 28.444780 | 20.886651 | 11.177598 |
 | Physical track to unchanged image (mm) | 152.549600 | 152.549600 | 152.549600 |
-| Fixed-iris exact image-cone F-number | 1.459785 | 1.552044 | 1.678115 |
-| Finite transverse magnification | — | -0.059458 | -0.145190 |
-
-At infinity the four functional-group EFLs are +93.785380, −53.348088, −243.219687 and +55.416077 mm. The d-line Petzval sum is +0.000892776967 mm⁻¹, computed at every actual glass interface. Principal planes and pupils retain explicit first/last-vertex reference planes. Optical track/EFL is 1.164484, so the source is not a strict TL/EFL<1 telephoto layout; BFD/EFL is 0.217133, so it is not retrofocus either.
-
-All standalone element powers, cemented-component net powers, group magnifications, 16 source conditions and primed conditions were checked. Focus motion is +11.2249 mm for GrFC1 and −2.1182 mm for GrFC2 from infinity to close focus. Total track stays constant; no reversal appears among the published states.
-
-Independent geometry used 2001 radial samples per material or shared boundary at each published state. Minimum sampled element thickness is 0.385549 mm, maximum actual rim angle is 51.018864°, and maximum shared-band intrusion is 0.872227 of the axial gap, below the unmodified 0.90 rule. Complete asphere profiles have real conic domains. Full-rim departures in the analysis reproduce at their actual stored semi-diameters.
-
-Independent exact stop-centered chiefs reach image height 21.63 mm at all three published states, with incoming half-angles 9.080779°, 8.447795° and 7.673806°. Chiefs at zero, 60% and 100% image height remain within all authored apertures. These are solved ray directions, not an undocumented interpretation of finite field labels.
-
-Actual current `buildLens` and `validateLensData` pass. A separately invoked native render loop covers 102 focus positions, including every hundredth of the interval and the published intermediate keyframe; maximum hidden material trim is zero. The packaged 12-state native ray/glass/render record was independently reproduced exactly. All default rays either transmit or clip at an air-entry edge; some outer off-axis rays vignette. Exact on-axis finite-object rays reach 0.999999 of the calibrated iris. Corner chiefs reach the declared image semi-height at every native state. Outer full-field stress probes preserve physical misses and unresolved aims. They do not certify full-cone transmission or photometric vignetting. Finite sampling is not a continuum proof.
 
 ## Correction and discrepancy register
 
@@ -65,33 +47,6 @@ Actual current `buildLens` and `validateLensData` pass. A separately invoked nat
 5. **Source-rounded conjugates:** the unchanged image plane retains approximately +0.001080 mm infinity residual and +0.001137/+0.001221 mm finite best-focus shifts. No image plane was optimized to remove them.
 
 The raw failed observations and their evidence-supported resolutions are separate records. None is relabeled as exact numerical reproduction.
-
-## Independence and replay
-
-The fresh Stage 4 source/code/result fingerprint was frozen before candidate exposure: `0dc638f2a1e0433722bac3006c1ebab3d0fb3fcfb4991fb25089349389132c6e`. The candidate archive fingerprint was `ee35ad634d13a2e08b6455c8b2d376e0b30d15dbe0fa539cd0feccccb5613db4`. Original candidate hashes, fresh source inputs, original numerical baseline and exposure disclosure are retained under `independentPass.stage4`; the older construction review is explicitly separate.
-
-The frozen path originally used NumPy and SciPy. Its consolidated portable section uses explicit scalar ABCD operations and a residual-checked local chief-ray solve, while retaining separate independently authored Snell/sag logic. That adaptation occurred after candidate exposure and is not mislabeled as pre-exposure code. The original fingerprint is evidence of what was frozen, not cryptographic proof of psychological independence.
-
-Portable replay reads the actual final TypeScript with a strict literal parser and rejects malformed/duplicate/unsupported syntax. Both source and independently extracted branches remain distinct. The clean-extraction replay compares stable numerical output separately from run timestamps. Native replay additionally requires Node 24 and the identified current project sources; Python replay does not substitute for that execution.
-
-## Quantitative claim map and manual review
-
-- Identity, counts, marketing and metadata: original card/patent, primary Sigma specifications and model metadata checks.
-- Architecture, cardinal values and telephoto/retrofocus tests: `implementedModel.states` and `independentBaseline.states.cardinal`.
-- Individual and cemented-component powers: `facts.modelElements`, implemented element/cemented EFLs and independent element-power checks.
-- Material coordinates and dPgF: `sourceModel.glassCalculated`, final elements and independent fresh-material checks.
-- Focus distances, motions and conservation: source gap columns, `facts.focusMotionMm`, independent finite-conjugate and gap checks.
-- Complete asphere coefficients, rim sags and departures: final `asph`, `facts.asphereRims` and independent geometry records.
-- Conditions and rounding limitations: raw `comparisons`, independent conditions and independent aperture sweep.
-- Aperture/trace/render claims: packaged native record, its successful exact replay, expanded native summary and independent ray/geometry checks.
-
-All analysis sections, numerical statements, figure interpretation, patent citations, equivalence caveats and third-person technical prose were manually reviewed. Glass identities, physical apertures and production-to-patent correlation remain appropriately qualified.
-
-## Gate disposition and pending technical checks
-
-The final portable audit has 409 PASS checks, zero mandatory FAIL checks and three integration-scope NOT_RUN entries. Five raw source-comparison FAIL observations remain visible with separate supported resolutions. The data prescription is unchanged from the audited candidate; the analysis receives only the table-format correction.
-
-READY_FOR_BATCH. INTEGRATION_PENDING. Static TypeScript compilation, Prettier execution, complete corpus/policy sweeps and the full production build remain NOT_RUN. Targeted native construction, glass resolution, exact rays and element-render diagnostics were executed against the identified current reference.
 
 ## 2026-10-08 — Deployment validation against patent and maker diagram
 
