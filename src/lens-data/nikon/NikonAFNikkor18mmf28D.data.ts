@@ -15,7 +15,7 @@ const LENS_DATA = {
   schema: 2,
   key: "nikon-af-nikkor-18mm-f28d",
   maker: "Nikon",
-  name: "NIKON AF NIKKOR 18mm f/2.8D",
+  name: "NIKON AF NIKKOR 18mm f/2.8 D",
   subtitle: "WO 2021/039813 A1, Example 1 — Nikon / Yamashita et al.",
   visible: true,
   catalog: {

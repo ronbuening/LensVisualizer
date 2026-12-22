@@ -1,4 +1,4 @@
-# NIKON AF NIKKOR 18mm f/2.8D
+# NIKON AF NIKKOR 18mm f/2.8 D
 
 ## Patent Reference and Design Identification
 
@@ -12,7 +12,9 @@
 
 The 2019-priority filing re-lists an older lens layout. MIR dates its announcement to October 1993, and Nikon's retrospective dates Haruo Sato's development of the lens to 1994. The public construction section is a strong match for Example 1, with a 0.30 mm RMS axial vertex difference across 20 points and a largest difference of 0.62 mm. The section agrees in element order, all three cemented pairs, the thick element ahead of the diaphragm and the position of the rear asphere. Nikon's manual describes rear focusing with close-range correction. Nikon has not confirmed this prescription as the production formula. Examples 2–11 are zooms. [MIR history and construction section](https://mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF18mm/index.htm), [Nikon retrospective](https://imaging.nikon.com/imaging/information/story/0086/index.html), [Nikon manual, p. 1](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/AF/AF18mm_f2.8.pdf#page=1)
 
-Nikon specifies 18 mm, f/2.8–22, seven blades, a 100° diagonal field and 13 elements in 10 groups for the F-mount lens. The prescription gives 18.43 mm, f/2.925 and 37.769 mm of back focus at infinity. The modeled chief ray reaches the 21.65 mm full-frame corner at a half-angle of 50.33°. Table 1 gives a half-angle of 50.3925° and an image height of 21.70 mm. [Nikon Japan specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_nikkor_18mm_f28d/spec.html), [Nikon USA](https://www.nikonusa.com/p/af-nikkor-18mm-f28d/1911/overview), [Patent Table 1](https://patents.google.com/patent/US20220269056A1/en)
+Nikon specifies 18 mm, f/2.8–22, seven blades, a 100° diagonal field and 13 elements in 10 groups for the F-mount lens. The prescription gives 18.43 mm, f/2.925 and 37.769 mm of back focus at infinity. The modeled chief ray reaches the 21.65 mm full-frame corner at a half-angle of 50.33°. Table 1 gives a full angle of view (2ω) of 100.785° and an image height of 21.70 mm. [Nikon Japan specifications](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_nikkor_18mm_f28d/spec.html), [Nikon USA](https://www.nikonusa.com/p/af-nikkor-18mm-f28d/1911/overview), [Patent Table 1](https://patents.google.com/patent/US20220269056A1/en)
+
+The focusing behavior agrees as well. At 0.25, 0.3, 0.4, 0.5, 0.7 and 1.0 m, Nikon's manual prints reproduction ratios of 1/9.1, 1/11.8, 1/17.3, 1/22.7, 1/33.6 and 1/49.8. The model gives 1/9.1, 1/11.8, 1/17.2, 1/22.7, 1/33.5 and 1/49.8. [Nikon, AF Nikkor 18mm f/2.8D instruction manual, p. 2](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/AF/AF18mm_f2.8.pdf#page=2)
 
 ## Optical Architecture
 
