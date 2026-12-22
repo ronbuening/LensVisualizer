@@ -13,7 +13,7 @@
 
 The patent gives 17 spherical radii, 16 axial spacings and nine d-line index and Abbe-number pairs. It specifies f = 100, f/4.5, a field of about ±42° and a back focus of 128.5 in the same units. On a scale of ×0.75, the nominal focal length is 75 mm and the printed back focus places the film plane 96.375 mm behind the last surface. The calculated effective focal length is 75.012 mm and the paraxial back focus is 96.370 mm. Fig. 1 supplies the clear radii. The iris position follows from the entrance-pupil position printed on p. 219. [JP S54-99427 A](https://patents.google.com/patent/JPS5499427A/en)
 
-Pentax lists nine elements in eight groups, a 75 mm focal length, an f/4.5–32 aperture range and a 61° centered diagonal field. Its optical section shows the same sequence of element shapes, including the single cemented pair at L6–L7. Across 15 measured surface vertices, Example 1 fits Pentax's drawing to 0.12 mm RMS. Examples 2 and 3 differ by 2.02 and 2.51 mm RMS, respectively. The dimensional agreement strongly links Example 1 to the production lens. The brochure gives no factory prescription. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7)
+Pentax lists nine elements in eight groups, a 75 mm focal length, an f/4.5–32 aperture range, a 61° centered diagonal field and 82 mm filters. Ricoh Imaging gives the same figures for the later 67 version. Cinelenswiki dates the lens to 1979 and lists ten diaphragm blades. Pentax's optical section shows the same sequence of element shapes, including the single cemented pair at L6–L7. Across 15 measured surface vertices, Example 1 fits Pentax's drawing to 0.12 mm RMS. Examples 2 and 3 differ by 2.02 and 2.51 mm RMS, respectively. The dimensional agreement strongly links Example 1 to the production lens. The brochure gives no factory prescription. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [Ricoh Imaging, 67 special lenses](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index672_special.html) · [Cinelenswiki](https://cinelenswiki.com/lens:pensmctak6x775mmf4.5_shift)
 
 ## Optical Architecture
 
@@ -102,3 +102,5 @@ The patent describes the retrofocus layout and gives a single infinity prescript
 - [JP S54-99427 A, Retrofocus lens](https://patents.google.com/patent/JPS5499427A/en), pp. 217–220.
 - [Pentax 6x7 System](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7), PDF p. 7, optical section and specifications.
 - [SMC Pentax 6x7 Shift 75mm f/4.5 instructions](https://www.cameramanuals.org/pentax_pdf/pentax_6x7_shift-75mm.pdf), PDF pp. 1–4, controls and operation.
+- [Ricoh Imaging, smc PENTAX67 75mm f/4.5 Shift](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index672_special.html), specifications of the later version.
+- [Cinelenswiki, 75mm f/4.5 Shift](https://cinelenswiki.com/lens:pensmctak6x775mmf4.5_shift), dates and diaphragm blade count.

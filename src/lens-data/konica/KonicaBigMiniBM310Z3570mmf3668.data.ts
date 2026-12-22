@@ -34,6 +34,7 @@ const LENS_DATA = {
     patentYear: 1992,
     authors: ["Kohei Ota"],
     assignees: ["Konica Corporation"],
+    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -227,7 +228,7 @@ const LENS_DATA = {
     },
   },
   focus: {
-    closeFocusM: 1,
+    closeFocusM: 1e15,
     description:
       "Infinity focus only. The patent describes extending the front group toward the subject and gives no near-focus spacings.",
   },

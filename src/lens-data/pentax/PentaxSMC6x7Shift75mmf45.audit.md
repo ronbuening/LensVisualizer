@@ -60,5 +60,5 @@ Pentax's drawing shows nine elements in eight groups, the same one cemented doub
 
 ## Remaining Questions
 
-- The factory clear-aperture dimensions, original glass melts and physical iris position are undocumented in the maker's literature consulted. The brochure and instructions specify a manual diaphragm. The maker's blade count and blade curvature remain unverified.
+- The factory clear-aperture dimensions, original glass melts and physical iris position are undocumented in the maker's literature consulted. The brochure and instructions specify a manual diaphragm. The ten-blade count comes from Cinelenswiki. No maker source for it was found, and the blade curvature is unknown. [Cinelenswiki](https://cinelenswiki.com/lens:pensmctak6x775mmf4.5_shift)
 - The optical travel and spacings at the production lens's minimum distance are undocumented. The corner transmission estimates describe the drawn glass rims and inferred iris.

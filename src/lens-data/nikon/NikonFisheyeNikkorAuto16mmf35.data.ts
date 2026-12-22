@@ -191,7 +191,7 @@ const LENS_DATA = {
   ],
   focus: {
     closeFocusM: 1e15,
-    description: "Infinity prescription only. The patent gives no finite-focus spacings.",
+    description: "Infinity focus only. The patent gives no finite-focus spacings.",
   },
   aperture: {
     nominalFNumber: 3.5,

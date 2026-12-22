@@ -12,7 +12,7 @@
 
 Example I is a strong match to Nikon’s construction drawing. It has the same eight powered elements in five groups, the same three cemented pairs, and a plane-parallel filter in front of the iris. The fifteen axial vertices differ by 0.12 mm RMS. The largest discrepancy, 0.32 mm, is around the 0.10 mm air gap between the rear doublets. Nikon’s drawing gives a final element about 0.90 mm thick, matching Example I. Example IV is the next closest at 0.33 mm RMS, but its last element is 0.53 mm thick. Examples II and III end in a triplet and a singlet and differ from the drawing by 2.25 mm and 2.41 mm RMS, respectively. [U.S. patent](https://patents.google.com/patent/US3734600A/en) · [Nikon, _Nikkor Interchangeable Lenses_, p. 57](https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=59)
 
-The patent specifies f/2.8 and a 180° field. Nikon lists the production lens at f/3.5 with a 170° picture angle. The model opens to the production f/3.5 with clear apertures taken from Nikon’s drawing. Its effective focal length is 16.00 mm, and the paraxial back focus is 37.9804 mm. [U.S. patent](https://patents.google.com/patent/US3734600A/en) · [Nikon manual, p. 57](https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=59)
+The patent specifies f/2.8 and a 180° field. Nikon lists the production lens, sold from 1973, at f/3.5 with a 170° picture angle. The model opens to the production f/3.5 with clear apertures taken from Nikon’s drawing. Its effective focal length is 16.00 mm, and the paraxial back focus is 37.9804 mm. [U.S. patent](https://patents.google.com/patent/US3734600A/en) · [Nikon manual, p. 57](https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=59) · [Richard Haw’s repair account](https://richardhaw.com/2021/02/22/repair-fisheye-nikkor-16mm-f-3-5-auto/)
 
 ## Optical Architecture
 
@@ -70,4 +70,4 @@ Nikon’s manual shows a 0.30 m minimum distance on the manual focus scale. A re
 - Yoshiyuki Shimizu, _Fisheye lens systems_, Fig. 1, Example I and Claim 1. [US 3,734,600](https://patents.google.com/patent/US3734600A/en)
 - Nikon, _Nikkor Interchangeable Lenses_, printed p. 57. Construction section, Nikon F system, 35 mm coverage, aperture scale, focus scale and built-in filters. [Nikon manual](https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=59)
 - Richard de Stoutz, production lens serial 272714. Seven iris blades and a documented 1973 specimen. [Fisheye-Nikkor Auto 16 mm f/3.5](https://destoutz.ch/lens_16mm_f3.5_272714.html)
-- Richard Haw, repair photographs of the filter turret, front and rear optical blocks, and the focusing helicoid. [Repair article](https://richardhaw.com/2021/02/22/repair-fisheye-nikkor-16mm-f-3-5-auto/)
+- Richard Haw, sales dates and repair photographs of the filter turret, front and rear optical blocks, and the focusing helicoid. [Repair article](https://richardhaw.com/2021/02/22/repair-fisheye-nikkor-16mm-f-3-5-auto/)
