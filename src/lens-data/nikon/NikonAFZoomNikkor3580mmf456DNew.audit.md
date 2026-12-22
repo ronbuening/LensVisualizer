@@ -29,7 +29,7 @@ The surfaces clear one another. At every zoom station the traced axial aperture 
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** The three drawings in Fig. 1 give the clear radii after scaling the axial distances to the printed track and using the drawn curvatures to estimate the radial scale. S2 is 13.8 mm in place of the 14.0 mm figure reading. The 0.98 gap sag fraction allows the close approach shown where L1 and L2 touch at the rim, with about 0.16 mm clearance in the model. The S2 land continues to 16.7 mm. S13 is 6.65 mm in place of the 6.3 mm height reading to clear the axial f/5.9 beam, with a land to 9.5 mm.
+- **Clear radii.** The three drawings in Fig. 1 give the clear radii after scaling the axial distances to the printed track and using the drawn curvatures to estimate the radial scale. The figure is drawn too tall for its length, and its heights are multiplied by 0.925 ± 0.03. S2 is 13.8 mm in place of the 14.0 mm figure reading. The 0.98 gap sag fraction allows the close approach shown where L1 and L2 touch at the rim, with about 0.16 mm clearance in the model. The S2 land continues to 16.7 mm. The drawn S13 curve ends between 6.3 and 6.8 mm, depending on how its end is read. S13 is 6.65 mm, which clears the axial f/5.9 beam at 6.63 mm, with a land to 9.5 mm.
 - **Iris and zoom.** The iris sits 0.5 mm ahead of L4, as estimated from Fig. 1, and moves with G2. The gap from S6 to the iris plus this 0.5 mm reproduces the printed d6. The 17 calculated rows bring paraxial focus to the fixed film plane between the three printed rows. Only f/3.9 and f/5.9 are printed. The intermediate f-numbers include calculated f/4.57 at 50 mm. The iris radius is derived from the chosen f-number, about 8.90 mm at wide and 8.83 mm at tele.
 - **Focus and dispersion.** The model uses infinity focus. The patent gives no near-focus spacings and does not state which group focuses. Catalog equivalents supply dispersion curves for the eight elements. Their differences from the printed pairs are no greater than 0.00001 in nd and 0.10 in νd.
 
@@ -41,6 +41,7 @@ The patent is a probable source for Sato’s 1995 lens. Its first three examples
 
 - The zoom record identifies the 36, 50 and 77.6 mm positions as the printed rows. The design range in the catalog is the printed 36–77.6 mm. The model traces to 35.995–77.590 mm. The marked range is 35–80 mm.
 - The aperture scale starts at the marked f/4 and ends at f/22. The seven-blade diaphragm and 0.35 m minimum focus are production specifications for the Nikon F lens on 35 mm film. [Production specifications](https://allphotolenses.com/lenses/item/c_1152.html)
+- 2026-12-22 rim review: The rims were compared again with the three drawings in Fig. 1 and the small section on MIR; none changed.
 
 ## Remaining Questions
 
