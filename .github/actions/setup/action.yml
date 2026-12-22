@@ -1,0 +1,32 @@
+name: Set up Node and node_modules
+description: >
+  Installs the pinned Node version and restores node_modules from a cache keyed on the lockfile, running `npm ci` only
+  when that exact key is missing. Call it after actions/checkout.
+
+inputs:
+  node-version:
+    description: Node version to install; part of the cache key.
+    default: "24.15.0"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+    # An exact key and no restore-keys: a changed lockfile always reinstalls rather than starting from an older tree.
+    - id: modules
+      uses: actions/cache/restore@v4
+      with:
+        path: node_modules
+        key: node-modules-${{ runner.os }}-${{ runner.arch }}-node-${{ inputs.node-version }}-${{ hashFiles('package-lock.json') }}
+    - if: steps.modules.outputs.cache-hit != 'true'
+      shell: bash
+      run: npm ci
+    # Saved straight after the install, not in a post-job step: the Vite and Vitest caches live under
+    # node_modules/.vite and must not be captured once a job has run.
+    - if: steps.modules.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: node_modules
+        key: ${{ steps.modules.outputs.cache-primary-key }}

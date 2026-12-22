@@ -7,10 +7,11 @@
 
 import { useMemo } from "react";
 import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
-import { createAnalysisRequest } from "../../../optics/analysis.js";
+import { createAnalysisRequest, foldedBreathingAtState } from "../../../optics/analysis.js";
 import { eflAtZoomClamped as eflAtZoom } from "../../../optics/optics.js";
 import DistortionChart from "./DistortionChart.js";
 import DistortionFieldGrid from "./DistortionFieldGrid.js";
+import { distortionCornerAvailable, distortionCornerUnavailableReason } from "./distortionCorner.js";
 import { AnalysisPending, AnalysisMetricRow } from "./analysisUi.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { PreparedOpticalState } from "../../../optics/types.js";
@@ -112,14 +113,44 @@ function CenteredDistortionContent({
   const { data: fieldGrid } = useAnalysisJob("computeDistortionFieldGrid", request);
   if (!result || !fieldGrid) return <AnalysisPending t={t} />;
 
-  const { samples, corner } = result;
-  const cornerAvailable = corner.status === "reached" || corner.reason === "field-limit";
+  const { samples, corner, fieldReference } = result;
+  const zoneMean = fieldReference?.kind === "annulus-pair";
+  const cornerAvailable = distortionCornerAvailable(result);
+  const cornerReason = corner.status === "unreachable" ? corner.reason : undefined;
+  const referenceLimit = zoneMean
+    ? distortionCornerUnavailableReason(result)
+    : "The chief ray does not reach the corner on the design path.";
+  const foldedBreathing = L.isFoldedOptics ? foldedBreathingAtState(preparedState) : null;
+  let breathingRow;
+  if (foldedBreathing) {
+    breathingRow =
+      "reason" in foldedBreathing ? (
+        <AnalysisMetricRow label="Breathing" value="n/a" note={foldedBreathing.reason} t={t} />
+      ) : (
+        <AnalysisMetricRow
+          label="Breathing"
+          value={`${foldedBreathing.percent >= 0 ? "+" : ""}${foldedBreathing.percent.toFixed(1)}%`}
+          t={t}
+        />
+      );
+  }
   if (samples.length < 2) {
+    const message =
+      cornerAvailable || cornerReason === "field-limit"
+        ? "Unable to compute distortion curve for this lens state."
+        : zoneMean
+          ? referenceLimit
+          : `Corner distortion unavailable — ${cornerReason === "trace-failure" ? "chief-ray trace failed" : "chief ray missed its target height"} at the corner.`;
     return (
       <div style={{ color: t.muted, fontSize: 10, padding: "8px 0", transition: "color 0.3s" }}>
-        {cornerAvailable
-          ? "Unable to compute distortion curve for this lens state."
-          : `Corner distortion unavailable — ${corner.reason === "trace-failure" ? "chief-ray trace failed" : "chief ray missed its target height"} at the corner.`}
+        {foldedBreathing ? (
+          <>
+            <span>{message}</span>
+            {breathingRow}
+          </>
+        ) : (
+          message
+        )}
       </div>
     );
   }
@@ -127,6 +158,7 @@ function CenteredDistortionContent({
   const edgeSample = samples[samples.length - 1];
   const isProjectionResidual =
     edgeSample.referenceKind === "fisheye-equidistant" || edgeSample.referenceKind === "fisheye-equisolid";
+  const projectionName = edgeSample.referenceKind === "fisheye-equisolid" ? "equisolid-angle" : "equidistant";
   /* Positive (real − ideal) is pincushion, negative is barrel; keep in step with DistortionChart. */
   const directionLabel =
     edgeSample.distortionPercent > 0.01
@@ -138,21 +170,39 @@ function CenteredDistortionContent({
           ? "inward residual"
           : "barrel"
         : "negligible";
-  const infinityEFL = L.isZoom ? eflAtZoom(zoomT, L) : L.EFL;
-  const breathingPercent = Math.abs(infinityEFL) > 1e-9 ? (100 * (dynamicEFL - infinityEFL)) / infinityEFL : 0;
-  const breathingLabel =
-    Math.abs(breathingPercent) < 0.05 ? "negligible" : breathingPercent < 0 ? "narrower FOV" : "wider FOV";
+  if (!L.isFoldedOptics) {
+    const infinityEFL = L.isZoom ? eflAtZoom(zoomT, L) : L.EFL;
+    const breathingPercent = Math.abs(infinityEFL) > 1e-9 ? (100 * (dynamicEFL - infinityEFL)) / infinityEFL : 0;
+    const breathingLabel =
+      Math.abs(breathingPercent) < 0.05 ? "negligible" : breathingPercent < 0 ? "narrower FOV" : "wider FOV";
+    breathingRow = (
+      <AnalysisMetricRow
+        label="Breathing"
+        value={`${breathingPercent >= 0 ? "+" : ""}${breathingPercent.toFixed(1)}%`}
+        note={`(${breathingLabel})`}
+        t={t}
+      />
+    );
+  }
 
   return (
     <div>
       <div style={{ marginBottom: 8, display: "grid", gap: 4 }}>
         <span style={{ fontSize: 10.5, color: t.muted, transition: "color 0.3s" }}>
-          {isProjectionResidual ? "Equidistant projection residual" : "Rectilinear distortion (F-Tan(theta))"}
+          {zoneMean
+            ? "Zone-mean distortion (F-Tan(theta))"
+            : isProjectionResidual
+              ? (edgeSample.referenceLabel ?? "Equidistant projection residual")
+              : "Rectilinear distortion (F-Tan(theta))"}
         </span>
         <span style={{ fontSize: 9, color: t.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-          {isProjectionResidual
-            ? "Computed against the declared equidistant fisheye projection at fixed image height. The curve reports residual mapping error rather than treating the intended fisheye projection as rectilinear barrel distortion."
-            : "Computed against a near-axis rectilinear reference at fixed image height; at finite focus that reference is the paraxial image of each chief ray's object point. The curve stays 1D, while the field grid below now traces real chief-ray image positions across the current image circle against that same rectilinear reference. Focus breathing is reported separately from distortion."}
+          {zoneMean
+            ? "The mean landing of two rays through the open annulus includes the zone’s coma term. The ideal height uses the near-axis plate scale and the tangent of the collimated field angle."
+            : fieldReference
+              ? "The real chief ray follows the folded design path to the image. The ideal height uses the near-axis plate scale and the tangent of the collimated field angle."
+              : isProjectionResidual
+                ? `Computed against the declared ${projectionName} fisheye projection at fixed image height. The curve reports residual mapping error rather than treating the intended fisheye projection as rectilinear barrel distortion.`
+                : "Computed against a near-axis rectilinear reference at fixed image height; at finite focus that reference is the paraxial image of each chief ray's object point. The curve stays 1D, while the field grid below now traces real chief-ray image positions across the current image circle against that same rectilinear reference. Focus breathing is reported separately from distortion."}
         </span>
       </div>
       <DistortionChart partial={!cornerAvailable} samples={samples} t={t} />
@@ -162,9 +212,11 @@ function CenteredDistortionContent({
         </span>
         <DistortionFieldGrid grid={fieldGrid} t={t} />
         <span style={{ fontSize: 8.5, color: t.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-          {isProjectionResidual
-            ? "Dashed lines show the ideal equidistant projection grid clipped to the current trace field. Solid lines show traced chief-ray image positions for those same 2D field samples."
-            : "Dashed lines show the ideal rectilinear field grid clipped to the current image circle. Solid lines show the traced chief-ray image positions for those same 2D field samples, so this view is now a real field trace rather than a radial approximation."}
+          {fieldReference
+            ? "Dashed lines show the ideal rectilinear grid. Solid lines rotate the measured radial mapping to each cell’s azimuth and stop where the reference is unavailable."
+            : isProjectionResidual
+              ? `Dashed lines show the ideal ${projectionName} projection grid clipped to the current trace field. Solid lines show traced chief-ray image positions for those same 2D field samples.`
+              : "Dashed lines show the ideal rectilinear field grid clipped to the current image circle. Solid lines show the traced chief-ray image positions for those same 2D field samples, so this view is now a real field trace rather than a radial approximation."}
         </span>
       </div>
       <div
@@ -186,9 +238,11 @@ function CenteredDistortionContent({
           note={
             cornerAvailable
               ? `(${directionLabel})`
-              : corner.reason === "trace-failure"
-                ? "No complete chief ray reaches the corner"
-                : "Chief ray missed its target height at the corner"
+              : fieldReference
+                ? referenceLimit
+                : cornerReason === "trace-failure"
+                  ? "No complete chief ray reaches the corner"
+                  : "Chief ray missed its target height at the corner"
           }
           t={t}
         />
@@ -198,12 +252,7 @@ function CenteredDistortionContent({
           t={t}
         />
         <AnalysisMetricRow label="Angle" value={`${edgeSample.fieldAngleDeg.toFixed(1)}°`} t={t} />
-        <AnalysisMetricRow
-          label="Breathing"
-          value={`${breathingPercent >= 0 ? "+" : ""}${breathingPercent.toFixed(1)}%`}
-          note={`(${breathingLabel})`}
-          t={t}
-        />
+        {breathingRow}
       </div>
     </div>
   );

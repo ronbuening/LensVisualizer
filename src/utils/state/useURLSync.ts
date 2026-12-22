@@ -164,6 +164,7 @@ export default function useURLSync(
     panels.glassMapOpen,
     panels.analysisDrawerOpen,
     panels.analysisDrawerTab,
+    panels.analysisPresentation,
     panels.groupMovementOpen,
     panels.groupMovementMode,
     panels.patentPositions,

@@ -12,10 +12,21 @@ with cross-module contracts.
 
 | Module | Purpose |
 | --- | --- |
-| `ComparisonContent.tsx` | Full comparison-mode content area. Wires `ComparisonLayout`, `SharedAnalysisDock` (desktop), and `SharedSlidersBar`; surfaces errors. |
-| `ComparisonLayout.tsx` | Side-by-side desktop or stacked mobile comparison panels. Passes each pane its prebuilt runtime lens and the interaction flag from the shared slider bar. |
+| `ComparisonContent.tsx` | Full comparison-mode content area. Wires `ComparisonLayout`, `SharedAnalysisDock` or the analysis workspace (desktop), and `SharedSlidersBar`; surfaces errors. Owns the pane feed store. |
+| `ComparisonLayout.tsx` | Side-by-side desktop or stacked mobile comparison panels. Passes each pane its prebuilt runtime lens, the interaction flag from the shared slider bar, and the callback that publishes its analysis feed. |
 | `SharedSlidersBar.tsx` | Shared focus/aperture/zoom and perspective-movement controls for comparison mode, including independent shift/tilt reset actions. |
-| `SharedAnalysisDock.tsx` | Desktop-only analysis/ZOOM button dock under both panes. Drawer and zoom state are shared, so one dock opens the same tab in both panes; each pane's drawer is tabless (`analysisControls: "shared"`). |
+| `SharedAnalysisDock.tsx` | Desktop-only analysis/ZOOM button dock under both panes while analysis is closed. Opening a tab opens the analysis workspace. |
+| `analysis/ComparisonAnalysisPanel.tsx` | The desktop analysis workspace: tab strip, close button, and one `useAnalysisSession` per lens above the tab body. |
+| `analysis/ComparisonTabFrame.tsx` | The workspace's single scroller: sticky lens A / lens B headers with live readouts over aligned two-column rows, under an optional settings band that does not scroll. On a narrow screen it shows one lens, or lens A's cells above lens B's. |
+| `analysis/ComparisonAnalysisSheet.tsx` | Comparison analysis on a narrow screen: one bottom sheet with a scrolling tab strip, an A / B / Both choice and the shared sliders in a folding footer. |
+| `analysis/MtfComparison.tsx` | MTF for two lenses: one `useMtfTabModel` per lens, one control row, and the MTF tab's sections as aligned rows, or one overlay chart with a difference table. |
+| `analysis/SummaryComparison.tsx` | The Summary tab for two lenses: a scorecard built by the pure `analysis/scorecard.ts` and drawn by `analysis/ComparisonMetricsTable.tsx`. |
+| `analysis/useLensAnalysisJob.ts` | Reads one lens's analysis result from its session, for bodies that draw both lenses. |
+| `analysis/comparisonTabs.ts` | Registry of tabs that render both lenses themselves. A tab without an entry uses `analysis/FallbackComparison.tsx`: its single-lens renderer once per lens. |
+| `analysis/OverlayComparison.tsx` | Shared layout of a tab drawn as lines: the fallback side by side; in overlay, one `charts/ComparisonLineChart.tsx` per quantity and a table of headline numbers. |
+| `analysis/tabOverlays.ts` | Pure readers that turn one lens's analysis result into overlay series and headline values, per tab. |
+| `analysis/tabComparisons.tsx` | The bodies registered for distortion, vignetting, pupils, breathing, aberrations, chromatic and coma. |
+| `analysis/comparisonAnalysisStore.ts` | Per-comparison store each pane publishes its `PaneAnalysisFeed` to; the workspace reads it with `useSyncExternalStore`. |
 | `useComparisonOrchestration.ts` | LensViewer integration hook: comparison mode, sticky sliders, enter/exit, and default-aperture effect. |
 | `useComparisonMode.ts` | Runtime lens building, per-lens slider mapping, normalized scale ratios, and header-height alignment. |
 | `useStickySliders.ts` | Sticky shared-slider state machine. |
@@ -90,6 +101,69 @@ converter, and a swap carries each converter with its lens. A compare-route lens
 the query, so `LensViewer` reschedules the URL writer after it; otherwise the other pane's `a_tc` / `b_tc` would be
 missing from the address bar until some unrelated view state changed.
 
+## Analysis Workspace
+
+On desktop, opening analysis replaces both diagrams with one workspace (`analysisWorkspaceOpen` in
+`src/components/layout/lensDiagram/panelModel.ts`): a one-row tab strip, sticky lens A / lens B column headers, and
+aligned rows in a single scroller, with the shared slider bar pinned beneath. Zoom mode and the overlays a pane draws
+over its own diagram (group movement, chromatic, Petzval, glass map) take precedence, because they need the diagrams.
+
+Both panes stay mounted while the workspace is open. A pane in that state is suspended: it keeps
+`useLensComputation` and its analysis worker, skips element outlines, cardinal elements and ray fans, renders
+nothing, and publishes its analysis inputs as a `PaneAnalysisFeed`. The workspace never derives lens inputs itself.
+The feed is withdrawn only when the pane unmounts; clearing it between updates would remount the tabs.
+
+`ComparisonAnalysisPanel` runs both sessions above the tab body, so one slider drag holds and releases both lenses
+together and a later presentation switch cannot restart a lens. Guards are per lens: a guarded lens shows its notice
+in its own column while the other lens keeps its tab.
+
+A tab registered in `COMPARISON_TABS` lays out both lenses itself. MTF is the first: its settings render once in the
+frame's settings band, offering only what both lenses support (the zoom sweep when both are zooms, the comparison
+f-numbers both can reach). Its rows are lens state, chart, actions, details and assumptions. With Shared axes on
+(the default), both charts use the union of the two lenses' x ranges, and a crosshair on one chart reads the nearest
+sample on the other. Column markers use `compareSeries` with a round marker for A and a square one for B.
+
+A body that draws both lenses reads each lens's results with `useLensAnalysisJob`, which passes that lens's job
+source to `useAnalysisJob` explicitly; `AnalysisJobContext` can name only one lens. Summary is a scorecard: metric,
+lens A, lens B and lens B minus lens A, with differences below a per-unit threshold muted. Its first table comes from
+each lens's `computeOpticalSummary`. Edge distortion, edge relative illumination, spherical aberration, coma span and
+pupil shift are requested only once More metrics is opened, and stay empty, with the reason as a tooltip, for a
+folded or finite-only lens or while shift or tilt is applied.
+
+Distortion, vignetting, pupils, breathing, aberrations and chromatic share `OverlayComparison`. Side by side they are
+the fallback. In overlay each requests its analysis per lens through `useOverlayJob`, which asks only while the
+overlay is on screen, so the fallback's own tab bodies and the overlay never subscribe to one worker method at the
+same time. Field positions are a share of each lens's own field, so the edges line up between lenses of different
+coverage. Aberrations draws transverse spherical aberration by pupil zone and sagittal and tangential focus shift by
+field; chromatic draws the lateral spread between channels. A lens behind a guard, or one whose reader reports it
+unavailable, shows the reason in its column and contributes no curve. While shift or tilt is applied the lenses are
+shown side by side with a note, because each lens's moved-field analysis has no axis in common with the other's.
+
+Coma and bokeh are side by side only. Coma's detailed-fan field and its open sections are held by its comparison
+body and reach both `ComaTab`s through `ComaSharedStateContext`, so the control appears once.
+
+The strip's Side by side / Overlay toggle sets `panels.analysisPresentation` (URL `cmp=ov`, written only while
+comparing with analysis open; not a stored preference). It is enabled for tabs whose registry entry sets `overlay`,
+and the choice is kept while another tab is open. In MTF's overlay, `mtf/mtfOverlay.ts` puts both lenses' curves on
+one axis and `mtf/MtfComparisonChart.tsx` draws them: colour and marker mean lens, solid and dashed mean sagittal and
+tangential, and each plot carries two series by line weight, with further series in further plots. Image height is in
+millimetres while the two reference heights agree within 1%, otherwise in percent of each lens's own.
+`mtf/MtfComparisonTable.tsx` lists both lenses' values with lens B minus lens A. A lens behind a guard or an
+unacknowledged data warning contributes no curve. Each lens's own chart stays mounted out of view so its warning and
+its SVG and PNG export keep working. Aperture and zoom sweeps, the f/N comparison and the diffraction limit are drawn
+side by side only.
+
+Below 900px the diagrams stay stacked and live, and one launcher under them opens `ComparisonAnalysisSheet` over
+the bottom 62% of the viewport; the page gains the same bottom padding so both diagrams can scroll clear of it. A
+pane then runs in `sheet` mode: it keeps its ZOOM button, mounts no pill or drawer, and publishes its feed while it
+goes on drawing. The sheet's A / B / Both choice sets `ComparisonFrameLayoutContext`: A and B show one lens's cells
+under its header, and Both asks the tab for its overlay, or stacks lens A's cells above lens B's where it has none.
+A tab's settings fold into a Settings disclosure inside the scroller. The shared sliders move into the sheet's
+footer, folded to a one-line readout until opened. The A / B / Both choice and the footer are local state. Zoom mode
+hides the sheet and returns the sliders to the page until it ends.
+
+Remaining items are in `COMPARISON_ANALYSIS_PLAN.md`.
+
 ## Header Details And Vertical Space
 
 Desktop comparison panes expose an independent Details disclosure for specifications and current optical readouts.
@@ -97,8 +171,9 @@ The lens name, mount/format links (shared with the single-lens header), patent l
 Details default to collapsed at viewport heights up to 800px, and expanded above that height. Manual choices survive resizing and slider changes; replacing a lens resets only its
 pane's choice. Mobile retains the existing header preference.
 
-The comparison content owns vertical scrolling. Each desktop diagram reserves at least 280px and grows into additional
-space; analysis controls and shared sliders follow in the same scroll region. The header measurement observes natural
+The comparison content owns vertical scrolling while analysis is closed. Each desktop diagram reserves at least 280px
+and grows into additional space; analysis controls and shared sliders follow in the same scroll region. With the
+analysis workspace open, the workspace body is the only scroller and the sliders sit outside it. The header measurement observes natural
 content inside the alignment spacer, allowing both panes to shrink after details collapse.
 
 Desktop comparison toolbar groups use their natural label widths, with cardinal and dimension controls side by side.

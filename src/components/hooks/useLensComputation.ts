@@ -57,6 +57,8 @@ interface UseLensComputationParams {
   snapToPublishedStations?: boolean;
   /** Frame direction a cylindrical image surface is drawn and analysed along; ignored with `runtimeLens`. */
   imageSection?: ImageSurfaceSection;
+  /** The diagram is not drawn (comparison analysis workspace): skip the element outlines, keep the optics state. */
+  skipDiagramGeometry?: boolean;
 }
 
 interface VarReadout {
@@ -117,6 +119,7 @@ export default function useLensComputation({
   showWorkingFNumber = true,
   snapToPublishedStations = false,
   imageSection = "long",
+  skipDiagramGeometry = false,
 }: UseLensComputationParams): UseLensComputationResult {
   /* ── Build lens from catalog ── */
   const buildResult = useMemo((): { L: RuntimeLens; error?: undefined } | { L?: undefined; error: unknown } => {
@@ -275,14 +278,14 @@ export default function useLensComputation({
 
   /* ── Element shapes ── */
   const shapesResult = useMemo((): { shapes: ElementShape[]; error: unknown } => {
-    if (!L) return { shapes: [], error: null };
+    if (!L || skipDiagramGeometry) return { shapes: [], error: null };
     try {
       return { shapes: computeElementShapes(L, zPos, sx, sy, movementTransform.point), error: null };
     } catch (e) {
       console.error(`[useLensComputation] Element shape computation failed for "${lensKey}":`, e);
       return { shapes: [], error: e };
     }
-  }, [L, zPos, sx, sy, movementTransform, lensKey]);
+  }, [L, zPos, sx, sy, movementTransform, lensKey, skipDiagramGeometry]);
 
   const shapes = shapesResult.shapes;
   const shapeError = shapesResult.error;

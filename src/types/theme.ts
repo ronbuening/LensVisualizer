@@ -24,6 +24,14 @@ export interface ThemeInternalTokens {
 }
 
 /** Public color tokens exposed on every theme */
+/** One field map palette: its ramp for unsigned measures and its diverging ramp for signed ones. */
+export interface FieldMapPaletteRamps {
+  /** Lowest to highest value. */
+  ramp: [string, string, string, string, string];
+  /** Negative, neutral at zero, positive. */
+  diverging: [string, string, string, string, string];
+}
+
 export interface ThemeColorTokens extends ThemeInternalTokens {
   /** Invalid editable fields and authoring errors. */
   error: string;
@@ -96,6 +104,14 @@ export interface ThemeColorTokens extends ThemeInternalTokens {
    * Validated for color-vision separation and 3:1 contrast against `panelBg`; see agent_docs/theme_tokens.md.
    */
   chartSeries: [string, string, string, string, string];
+  /** Lens A and lens B wherever a comparison marks or draws the two lenses. */
+  compareSeries: [string, string];
+  /** Field map colour fill for unsigned measures, lowest to highest value. */
+  fieldMapRamp: [string, string, string, string, string];
+  /** Field map colour fill for signed measures: negative, neutral at zero, positive. */
+  fieldMapDivergingRamp: [string, string, string, string, string];
+  /** Alternative field map palettes the reader can pick in place of the two ramps above. */
+  fieldMapPalettes: Record<"viridis" | "heat" | "gray", FieldMapPaletteRamps>;
   asphStroke: string;
   asphLabel: string;
   asphStrokeWidth: number;

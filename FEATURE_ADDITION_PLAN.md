@@ -6,7 +6,7 @@ marked (AO#n) came from the analysis-options roadmap; M1–M5 came from the mirr
 Efficiency and performance work lives in `EFFICIENCY_IMPROVEMENT_PLAN.md`.
 
 Every feature here is implementable from data and engine capability already in the repo unless it
-sits in the final "Blocked on new data" section. F4, F5 and F13 carry full specs;
+sits in the final "Blocked on new data" section. F5 and F13 carry full specs;
 other open items are rows in the Open Items Register. Signatures and file references were
 re-verified against the working tree on 2026-09-09; re-locate by symbol name if a line has drifted,
 and stop if reality contradicts the description (the feature may have shipped — check the Shipped
@@ -25,9 +25,10 @@ list and git log first).
   UI components only format and render; import through the public barrels listed in
   `agent_docs/architecture/public-functions.md`. Slider-dependent values come from the current
   request, never from `buildLens()`.
-- Folded/mirror lenses: any new analysis must be guarded the way existing tabs guard folded
-  systems until fixture-backed validation exists. Copy the guard pattern from an existing gated
-  tab; render an explanatory placeholder, never wrong numbers.
+- Folded/mirror lenses: a new analysis section starts refused on folded and obstructed paths in the
+  availability registry (`src/optics/analysis/analysisMovementSupport.ts`) and opens only with
+  fixture-backed validation of its design-path and annulus-reference behaviour; render the refusal
+  reason, never wrong numbers.
 - Gate before PR: `npm run typecheck && npm run format:check && npm run lint && npm run test`,
   plus `npm run build` if routes/metadata/SEO are touched. User-visible features get a changelog
   entry per `agent_docs/changelog.md`.
@@ -44,8 +45,8 @@ Effort scale (inherited from the analysis roadmap): **S** 0.5–1 day · **M** 2
 Items in this plan (and in `TRACE_MODEL_IMPROVEMENT_PLAN.md`) should carry the sections below so a
 weaker model or junior engineer can execute them without further research.
 `EFFICIENCY_IMPROVEMENT_PLAN.md` already mostly follows this shape. New items MUST include every
-section; existing items are upgraded opportunistically — F4 and F5 below are fully templated
-examples.
+section; existing items are upgraded opportunistically — F5 below is a fully templated
+example.
 
 - **Files to touch** — every file, each marked **new** or **modified**.
 - **Reference to mimic** — an existing file + symbol doing the closest thing; read it before
@@ -108,6 +109,25 @@ Verified in code on 2026-07-06 (pins re-checked 2026-09-09):
   source-published stations with the aperture held wide open (`panels.patentPositions`, URL `pp`, stored
   preference). Stations come from `LensData.publishedStations` via `src/optics/publishedStations.ts`. Open
   follow-up: stepping in comparison mode.
+- **Compare-mode optical scorecard** — the Summary tab in comparison mode: metric, lens A, lens B and B − A at the
+  shared slider state, with the heavier rows computed when More metrics is opened
+  (`src/comparison/analysis/scorecard.ts`, `SummaryComparison.tsx`). (F4, AO#2.)
+- **Field map** — the FIELD MAP drawer tab (docked under ZOOM) draws two field measures across the image frame as
+  contour rings and a color fill, from the other tabs' own results (`src/optics/analysis/fieldMap/`,
+  `src/components/display/analysis/fieldMap/`, URL `fm`). Shift is mapped about the shifted axis. Open follow-up: F28.
+- **Annular-aware field reference** — a centrally obstructed stop takes its field limit, image heights and exit-pupil
+  positions from two rays through the stop at ± the area-mean radius of its open annulus, since the stop-centre chief
+  ray is blocked (`src/optics/field/annularReference.ts`; Obstructed Stops in
+  `agent_docs/architecture/optics-engine.md`). (M1.) Open follow-up: the folded build constants
+  (`first-order/lensConstants.ts`) still take the default half-field of a lens that declares none from near-axis
+  rays the obstruction blocks.
+- **Mirror-lens analysis** — coma, annular-zone spherical aberration, field curvature and astigmatism, distortion,
+  vignetting, chromatic analysis, off-axis bokeh, the Field Map and geometric MTF run on folded and centrally obstructed
+  lenses from design-path rays and the annulus reference pair (Mirror And Folded Optical Paths in
+  `agent_docs/architecture/optics-engine.md`). A hidden moving-focus Cassegrain fixture sweeps focus in the
+  path-stability tests. (M2, and the focus half of M5.) Open follow-ups: diffraction MTF across a central obstruction (`MTF_ACCURACY_PLAN.md`
+  C30), finite-conjugate launch and focus breathing on glass-bearing folded paths, teleconverters and rear plates on
+  folded hosts.
 - **F8** (field-selectable coma fans) is the shipped row above; **F25** (patent relationship map,
   `/relationships`) shipped 2026-07-22 — outcome record
   `agent_docs/records/relationship-map-2026-07-22.md`; its original spec lives in git history as
@@ -116,88 +136,6 @@ Verified in code on 2026-07-06 (pins re-checked 2026-09-09):
 ---
 
 ## Fully Specified Items
-
-### F4. Compare-mode optical scorecard (AO#2 — top roadmap priority)
-
-- [ ] Effort: M · Tier 2
-
-What: a metrics table in comparison mode — metric | lens A | lens B | delta — computed at the
-shared slider state. First version: cheap rows only (EFL, effective f-number, total track, BFD,
-half-field angle, focus-breathing %, telephoto ratio (total track ÷ |current EFL|)). Heavier rows
-(edge distortion, edge relative illumination, SA, coma span, EP/XP shift) go behind a collapsed
-"More metrics" section computed lazily on expand.
-
-Files to touch:
-
-- **New:** `useComparisonScorecard.ts` and `ComparisonMetricsTable.tsx` in `src/comparison/`, plus
-  a hook test and a component smoke test under `__tests__/src/comparison/` (match neighbor naming:
-  `useComparisonDisplayValues.test.ts`, `ComparisonContent.test.tsx`).
-- **Modified:** `src/comparison/ComparisonContent.tsx` (mount the table below the dual diagrams).
-
-Reference to mimic: `useComparisonDisplayValues` (default export,
-`src/comparison/useComparisonDisplayValues.ts`) already derives per-side display values from the
-comparison build result — copy its guard-then-`useMemo`-per-side structure.
-`computeOpticalSummary(request: AnalysisRequest)` (`src/optics/analysis/summary/summary.ts`)
-provides the cheap metrics for each side; UI imports it and `createAnalysisRequest` from
-`src/optics/analysis.ts`.
-
-Data-type contract: per-side inputs flow through `useComparisonOrchestration`
-(`src/comparison/useComparisonOrchestration.ts`) — the single wiring hook `LensViewer` already
-uses for comparison mode. It wraps `useComparisonMode`, which builds the per-side runtime lenses
-(`comparisonLenses.LA` / `.LB` via `buildLens`, guarded by `isComparisonOk(comparisonLenses)`)
-and maps the shared sliders to per-side slider values (`focusPair.focusA/.focusB`,
-`aperturePair.stopdownA/.stopdownB`, `zoomPair.zoomA/.zoomB`). Both sides are driven by the single
-`SharedSlidersSlice` (`state.sharedSliders`: `sharedFocusT`, `sharedStopdownT`, `sharedZoomT`,
-`sharedShiftMm`, `sharedTiltDeg` — declared in `src/comparison/comparisonTypes.ts`); there is no
-per-side slider state, so the scorecard recomputes exactly when the shared slice or a lens key
-changes. Build per-side geometry with `prepareRuntimeState(LA, focusA, zoomA)` /
-`prepareRuntimeState(LB, focusB, zoomB)` from `src/optics/optics.ts`, then snapshot it with
-`createAnalysisRequest({ preparedState, dynamicEFL, currentEPSD, currentPhysStopSD, fieldGeometry })`.
-Use each side's current EFL and zoom/aperture-dependent pupil and stop radii, following
-`src/components/hooks/useLensComputation.ts`; the comparison hook's wide-open request is only
-a reference for computing focus EFL. The result is one `AnalysisRequest` per side. One filled example
-row of the hook's return shape:
-
-```ts
-{ id: "totalTrack", label: "TOTAL TRACK", a: 92.4, b: 118.7, delta: 26.3, format: "mm" }
-// a/b/delta in the metric's native unit; delta = b − a (signed, B relative to A) —
-// document the sign convention in the hook header comment.
-```
-
-Steps:
-
-1. New hook `useComparisonScorecard.ts`: takes both sides' `AnalysisRequest` snapshots, returns
-   `Array<{ id, label, a, b, delta, format }>`.
-   All optics math stays in `src/optics/analysis/` helpers; the hook orchestrates and memoizes per
-   request pair.
-2. New `ComparisonMetricsTable.tsx`: theme-token table; delta column signed, muted color when
-   |delta| is below a per-metric significance threshold (define thresholds as named constants in
-   the hook, e.g. 0.1 mm for lengths, 0.01 for f-number).
-3. Wire into `ComparisonContent.tsx` below the dual diagrams, collapsible, default open.
-4. "More metrics": a `useState` expand flag; the expensive rows' `useMemo` runs only once expanded
-   (guard folded systems the same way the source tabs do — show "—" with a tooltip).
-5. Tests: hook test with two known catalog lenses asserting cheap-row values and delta signs;
-   component smoke test; folded lens renders dashes not numbers.
-
-Gotchas: `agent_docs/gotchas.md:51-53` — "`analysisDrawerOpen` is NOT persisted to localStorage …
-The drawer also closes on `SET_LENS_A` and `ENTER_COMPARE` so stale analysis never shows for a new
-lens". The scorecard therefore must NOT live in or read the analysis drawer; it renders inside
-`ComparisonContent.tsx` with its own expand state. Also the folded-guard rule in CLAUDE.md Core
-Working Rules ("Keep folded-system complex analysis guarded until the specific path is
-mirror-safe") — heavy rows show "—" for any side with `L.isFoldedOptics`
-(`src/optics/types.ts`, `RuntimeLens`).
-
-Verification: gate (`npm run typecheck && npm run format:check && npm run lint && npm run test`);
-hook test pins the cheap-row values for the two chosen catalog lenses to the same precision the
-summary tab displays (2 decimals) and asserts every delta equals `b − a`; dragging a shared slider
-in `npm run dev` updates cheap rows live while collapsed heavy rows compute nothing (verify with a
-temporary `console.count` inside the heavy `useMemo` — zero counts until expand; remove before
-commit). Changelog entry added.
-
-Out of scope: per-frame recompute of heavy rows; URL state for the expand flag; a scorecard on the
-single-lens page.
-
-Rollback: revert the branch — no schema, generated-file, or URL-state changes are involved.
 
 ### F5. Prescription & power ledger analysis tab (AO#8)
 
@@ -266,7 +204,7 @@ Steps:
 Gotchas: `agent_docs/gotchas.md:9-11` — "Rebuilding the same canonical identity reuses its
 compiled/runtime owners"; the ledger must read geometry from `request.preparedGeometry`, never
 rebuild its own. Lines 15–17: "A prepared geometry does not include stop-down" — reuse the
-current drawer request and replace it when aperture or sampling changes. The folded-guard rule
+current drawer request and replace it when aperture or sampling changes. The folded-path rule
 in CLAUDE.md Core Working Rules also applies: whatever mirror-row decision step 5 takes, an
 `L.isFoldedOptics` lens must not silently show refractive math for mirror surfaces.
 
@@ -334,9 +272,9 @@ Steps:
 4. Consistency check built into tests: the on-axis tile's `transmission` must match
    `geometricTransmission` at field 0 from the 1D curve within a few percent (different sampling,
    same physics). Codify as a unit test comparing both helpers on the same lens/state.
-5. Folded/annular systems: gate the section exactly like the vignetting tab's existing folded
-   guard; annular pupils (mirror lenses) are excluded until M1 lands — check `L.isFoldedOptics`
-   plus `stopInnerBlockedSemiDiameter()` (`src/optics/trace/stopObstruction.ts`).
+5. Folded/annular systems: register the section in the availability registry
+   (`analysisMovementSupport.ts`), refused on folded and obstructed paths until it follows the
+   vignetting tab's design-path and axial-open-beam treatment.
 6. Performance: 5 fields × 337 samples ≈ 1,700 traces per recompute — comparable to what the bokeh
    tab already does. If drag stutters with the tab open, pass a lighter ring count through
    `sampling.bokehRingSamples` and note the chosen number here.
@@ -353,7 +291,7 @@ field; numbers reconcile with the 1D curve; sliders stay responsive; gate passes
 One row per remaining open item. Tier: T1 quick wins · T2 core · T3 depth · T4 formerly deferred,
 now specified · T5 absorbed from the analysis roadmap · Mirror = the Mirror/Folded backlog
 (engineering-heavy; each needs optics-fixture work, not just UI). Ordering constraints: F7 before
-F22; F12 and F14 share point-set inputs; M1 before F13-on-annular and M2.
+F22; F12 and F14 share point-set inputs. F13 on an annular stop builds on the shipped annulus reference rays.
 
 | Id  | Tier / effort  | Source              | What (one sentence)                                                                                                                                                                                                                                                                                                                         | Start here                                                                                                     |
 | --- | -------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -375,11 +313,10 @@ F22; F12 and F14 share point-set inputs; M1 before F13-on-annular and M2.
 | F23 | T5 · S-M       | AO#24               | Article deep links to lens pages with `?ad=1&tab=<id>&v=1` as plain markdown links (no React-in-markdown), pilot on 2–3 articles, optional metadata-driven "Related diagnostics" block; document the pattern in the article recipe.                                                                                                        | `agent_docs/adding_an_article.md`, `src/utils/state/lensViewUrlState.ts`                                       |
 | F24 | T5 · M         | AO#18 follow-ups    | Bokeh preview controls (source-plane toggle, field position, scale lock) as local component state via the shared-controls recipe, using `computeBokehPreviewPair(request: AnalysisRequest)` and `request.sampling.bokehFieldFractions` for field selection; source selection and scale lock stay in the UI.                                                                                                                                          | `src/components/display/analysis/useBokehPreviewData.ts`, `src/optics/analysis/bokeh/bokeh.ts`                       |
 | F27 | T3 · L         | Finite-only focus   | Add finite-object launch for the six [guarded analysis tabs](agent_docs/decisions.md#standing-maintainer-decisions) and migrate enlarger and projection lenses once sourced conjugates are available. | [Focus](src/lens-data/LENS_DATA_SPEC.md#focus-focus), `src/components/layout/lensDiagram/AnalysisDrawerContent.tsx` |
-| M1  | Mirror · L     | ML (highest value)  | Annular-aware chief-ray solve: on centrally obstructed stops (e.g. Reflex-Nikkor 1000mm f/11) solve a displaced-pupil (annulus-centroid) reference ray via `stopInnerBlockedSemiDiameter()` through the generalized tracer, with assertions on the hidden reflex fixtures and `npm run generate:mirror-reports` regenerated.               | `src/optics/trace/stopObstruction.ts`, `src/optics/field/chiefRaySolve.ts`                                                |
-| M2  | Mirror · M-L   | AO#14 + ML          | Folded/annular chromatic fixtures with known image-plane behavior, then lift the chromatic drawer guards one analysis at a time, each behind its own fixture-backed test; never lift a guard without a fixture asserting the physical result.                                                                                             | `src/optics/analysis/chromatic/analysis.ts`, `src/lens-data/reference/`                                                 |
+| F28 | T3 · L         | Field map follow-ups | Field map with tilt: sample the moved analyses on a 2D sensor grid through their `sensorUvs` option and trace contours across it (the radial profile no longer applies); then a comparison-aligned body with one control row, and a shift map for distortion once its moved result is sensor-locked. | `src/optics/analysis/fieldMap/shiftProfiles.ts`, `src/components/display/analysis/fieldMap/FieldMapSvg.tsx` |
 | M3  | Mirror · M     | ML                  | Optional per-surface mirror-coating / second-surface loss factor consumed by vignetting and bokeh intensity accumulation; `SurfaceData` schema + spec + validation change, default lossless; only when illumination or bokeh brightness needs it.                                                                                          | `src/lens-data/LENS_DATA_SPEC.md`, `src/types/optics.ts`                                                       |
 | M4  | Mirror · S-M   | ML                  | Display-only spider-vane metadata (count / angle) drawn on the annular stop display; schema addition and overlay change, explicitly no tracing change.                                                                                                                                                                                     | `src/components/diagram/DiagramOverlayLayer.tsx`, `src/lens-data/LENS_DATA_SPEC.md`                            |
-| M5  | Mirror · M     | ML                  | Author one hidden folded zoom/focus fixture with a variable gap, then extend the `mode: "auto"` path-stability tests to sweep focusT/zoomT (only ray-height/aperture perturbations are covered today).                                                                                                                                     | `__tests__/src/optics/mirrorOptics.test.ts`, `src/lens-data/reference/`                                        |
+| M5  | Mirror · M     | ML                  | Folded zoom stations. `prescription/validate/schema.ts` rejects zoom stations on an `opticalPath` lens because the prepared and runtime layouts disagree there. Make the two layouts agree, author one hidden folded zoom fixture, then extend the `mode: "auto"` path-stability sweep to focusT × zoomT (the moving-focus Cassegrain fixture covers focus only). | `__tests__/src/optics/mirrorOptics.test.ts`, `src/lens-data/reference/`                                        |
 
 Deferred indefinitely (carried from the mirror backlog): 3D folded assemblies — the 2D meridional
 model is intentionally the scope until exhausted.

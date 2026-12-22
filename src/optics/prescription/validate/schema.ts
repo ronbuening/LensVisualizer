@@ -702,6 +702,9 @@ export function validateElements(data: UntrustedLensData, errors: string[]): Set
       (surface: SurfaceData) => surface.interaction !== undefined && surface.interaction.type !== "refract",
     ),
   );
+  if (usesGeneralizedOpticalPath && data.zoomPositions !== undefined) {
+    errors.push("Folded optical paths do not support zoom stations");
+  }
   for (let i = 0; i < data.elements.length; i++) {
     const e = data.elements[i];
     validatePartialLineSpan(e, `elements[${i}]`, errors);

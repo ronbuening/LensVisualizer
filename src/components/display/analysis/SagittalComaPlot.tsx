@@ -1,11 +1,12 @@
 /**
  * SagittalComaPlot — Compact sagittal coma visualization for the Aberrations drawer.
  *
- * Plots chief-ray-relative x-coordinate image-plane intercepts against pupil
+ * Plots image-plane x-intercepts relative to the field reference against pupil
  * fraction for the sagittal fan. Mirrors the structure of MeridionalComaPlot
  * but uses sagittal (x-axis) data instead of tangential (y-axis).
  */
 
+import { comaFanPolylines } from "./MeridionalComaPlot.js";
 import type { SagittalComaResult } from "../../hooks/analysisTransport.js";
 import type { Theme } from "../../../types/theme.js";
 import { centeredMmScale, fieldFractionScale, symmetricMmTicks } from "./charts/chartMath.js";
@@ -13,6 +14,8 @@ import { centeredMmScale, fieldFractionScale, symmetricMmTicks } from "./charts/
 interface SagittalComaPlotProps {
   result: SagittalComaResult;
   t: Theme;
+  annular?: boolean;
+  folded?: boolean;
 }
 
 const VB_W = 300;
@@ -25,7 +28,12 @@ const PW = VB_W - ML - MR;
 const PH = VB_H - MT - MB;
 const MIN_Y_RANGE_MM = 0.02;
 
-export default function SagittalComaPlot({ result, t }: SagittalComaPlotProps) {
+export default function SagittalComaPlot({
+  result,
+  t,
+  annular = result.reference === "annulus-pair",
+  folded,
+}: SagittalComaPlotProps) {
   const yHalfRange = Math.max(
     MIN_Y_RANGE_MM,
     Math.max(Math.abs(result.minRelativeIntercept), Math.abs(result.maxRelativeIntercept)) * 1.1,
@@ -40,9 +48,12 @@ export default function SagittalComaPlot({ result, t }: SagittalComaPlotProps) {
       sample.imageX !== null && sample.relativeImageX !== null && !sample.clipped,
   );
 
-  const polylinePoints = validSamples
-    .map((sample) => `${xScale(sample.pupilFraction).toFixed(1)},${yScale(sample.relativeImageX).toFixed(1)}`)
-    .join(" ");
+  const showSampleGaps = annular || folded === true || result.obstructedSampleCount !== undefined;
+  const polylines = comaFanPolylines(
+    validSamples,
+    showSampleGaps,
+    (sample) => `${xScale(sample.pupilFraction).toFixed(1)},${yScale(sample.relativeImageX).toFixed(1)}`,
+  );
 
   const tickValues = symmetricMmTicks(yHalfRange).filter((tick) => Math.abs(tick) < yHalfRange);
 
@@ -51,8 +62,9 @@ export default function SagittalComaPlot({ result, t }: SagittalComaPlotProps) {
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ display: "block", width: "100%", maxWidth: VB_W, height: "auto" }}>
       <title>
-        Sagittal ray fan. Dense off-axis sagittal pupil samples show chief-ray-relative x-intercept spread on the image
-        plane.
+        {annular
+          ? "Ray fan plotted relative to the mean image point of the annulus reference rays."
+          : "Sagittal ray fan. Dense off-axis sagittal pupil samples show chief-ray-relative x-intercept spread on the image plane."}
       </title>
       <rect x={ML} y={MT} width={PW} height={PH} rx={3} fill={t.panelBg} stroke={t.panelBorder} strokeWidth={0.75} />
 
@@ -67,7 +79,7 @@ export default function SagittalComaPlot({ result, t }: SagittalComaPlotProps) {
         strokeDasharray="3,3"
       />
       <text x={ML + PW - 4} y={zeroY - 5} textAnchor="end" fill={t.muted} fontSize={8} fontFamily="inherit">
-        Chief ray
+        {annular ? "Annulus reference" : "Chief ray"}
       </text>
       <text x={ML + PW / 2 + 4} y={MT + 10} fill={t.muted} fontSize={8} fontFamily="inherit">
         Pupil center
@@ -92,19 +104,20 @@ export default function SagittalComaPlot({ result, t }: SagittalComaPlotProps) {
         fontFamily="inherit"
         transform={`rotate(-90) translate(${-(MT + PH / 2)}, 12)`}
       >
-        Chief-ray-relative image x (mm)
+        {annular ? "Annulus-relative image x (mm)" : "Chief-ray-relative image x (mm)"}
       </text>
 
-      {polylinePoints && (
+      {polylines.map((points) => (
         <polyline
-          points={polylinePoints}
+          key={points}
+          points={points}
           fill="none"
           stroke={sagittalColor}
           strokeWidth={2}
           strokeLinejoin="round"
           strokeDasharray="5,3"
         />
-      )}
+      ))}
 
       {validSamples.map((sample) => (
         <rect
@@ -118,19 +131,20 @@ export default function SagittalComaPlot({ result, t }: SagittalComaPlotProps) {
         />
       ))}
 
-      {result.samples
-        .filter((sample) => sample.clipped)
-        .map((sample) => (
-          <line
-            key={`clipped-${sample.index}`}
-            x1={xScale(sample.pupilFraction) - 3}
-            y1={MT + PH - 10}
-            x2={xScale(sample.pupilFraction) + 3}
-            y2={MT + PH - 4}
-            stroke={t.muted}
-            strokeWidth={1}
-          />
-        ))}
+      {!showSampleGaps &&
+        result.samples
+          .filter((sample) => sample.clipped)
+          .map((sample) => (
+            <line
+              key={`clipped-${sample.index}`}
+              x1={xScale(sample.pupilFraction) - 3}
+              y1={MT + PH - 10}
+              x2={xScale(sample.pupilFraction) + 3}
+              y2={MT + PH - 4}
+              stroke={t.muted}
+              strokeWidth={1}
+            />
+          ))}
 
       <text x={ML + PW / 2} y={VB_H - 4} textAnchor="middle" fill={t.muted} fontSize={9.5} fontFamily="inherit">
         Sagittal pupil coordinate (−1 to +1)

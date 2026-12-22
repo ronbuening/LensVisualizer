@@ -4,16 +4,16 @@
  * Uses the prepared system matrix and current image-plane geometry to feed the diagram's axial first-order overlays.
  */
 
-import { traceParaxialSurfaces, transferParaxialRay } from "../math/paraxial.js";
+import { foldedDesignPathForState } from "../field/geometry.js";
+import { interactParaxialSurface, transferParaxialRay } from "../math/paraxial.js";
 import type { ParaxialState } from "../math/paraxial.js";
+import type { PhysicalEncounter } from "../trace/designPath.js";
 import { createTraceGeometry } from "../trace/geometry.js";
 import type { PreparedOpticalState } from "../types.js";
-import { prepareEngineTrace } from "../trace/rayAdapters.js";
 import { computeSystemMatrix } from "./systemMatrix.js";
 import type { FirstOrderSystemMatrix } from "./systemMatrix.js";
 
 const CARDINAL_EPSILON = 1e-12;
-const FOLDED_PARAXIAL_SAMPLE_FRACTIONS = [0.04, 0.08, 0.16, 0.32, 0.5, 0.7, 0.9] as const;
 
 /** One axial cardinal point in optical coordinates, measured in mm along z. */
 export interface CardinalPoint {
@@ -245,12 +245,24 @@ export function computeFoldedSystemMatrix(
   if (state.z.length < state.surfaces.length) return null;
   if (Math.abs(state.imagePlane.normal[1]) > 1e-9) return null;
 
-  const order = resolveFoldedParaxialSurfaceOrder(state);
-  if (order.length === 0) return null;
-  if (!order.every((surfaceIndex) => isFoldedParaxialSurfaceSupported(state, surfaceIndex))) return null;
+  /* Keep the authored-path guard even when the design ray clears a blocker or another unsupported target. */
+  const targets = state.lens.opticalPath.surfaceOrder;
+  if (targets && !targets.every((surfaceIndex) => isFoldedParaxialSurfaceSupported(state, surfaceIndex))) return null;
 
-  const marginal = traceFoldedReflectiveParaxialPath(state, order, 1, 0);
-  const chief = traceFoldedReflectiveParaxialPath(state, order, 0, 1);
+  const path = foldedDesignPathForState(state);
+  if (!path?.encounters.length) return null;
+  const { encounters } = path;
+  if (path.source === "scan" && !encounters.some(({ interaction }) => interaction === "reflect")) return null;
+  if (
+    !encounters.every(
+      ({ face, enteredIndex, interaction }) =>
+        !state.surfaces[face].interaction.normal && Math.abs(enteredIndex - 1) <= 1e-12 && interaction !== "block",
+    )
+  )
+    return null;
+
+  const marginal = traceFoldedReflectiveParaxialPath(state, encounters, 1, 0);
+  const chief = traceFoldedReflectiveParaxialPath(state, encounters, 0, 1);
   if (marginal === null || chief === null) return null;
 
   const imageIndex = marginal.n;
@@ -261,46 +273,8 @@ export function computeFoldedSystemMatrix(
     D: imageIndex * chief.u,
     objectIndex: 1,
     imageIndex,
-    rearSurfaceIndex: order[order.length - 1],
+    rearSurfaceIndex: encounters[encounters.length - 1].face,
   };
-}
-
-function resolveFoldedParaxialSurfaceOrder(state: PreparedOpticalState): number[] {
-  if (state.lens.opticalPath.surfaceOrder?.length) return [...state.lens.opticalPath.surfaceOrder];
-
-  /* Auto folded fixtures need a real trace to discover the actual reflective hit order. */
-  const constants = state.lens.constants;
-  const candidateFractions = new Set<number>([
-    0,
-    ...state.lens.authoredRayFans.rayFractions.map((fraction) => Math.abs(fraction)),
-  ]);
-  for (const fraction of FOLDED_PARAXIAL_SAMPLE_FRACTIONS) candidateFractions.add(fraction);
-
-  const candidateHeights = [...candidateFractions]
-    .filter((fraction) => Number.isFinite(fraction) && fraction >= 0)
-    .sort((a, b) => a - b)
-    .map((fraction) => fraction * constants.EP.epSD);
-
-  const trace = prepareEngineTrace(state, {
-    checkSemiDiameter: true,
-    stopSemiDiameter: constants.stopPhysSD,
-    stopOnClip: true,
-  });
-  for (const y0 of candidateHeights) {
-    const result = trace({ origin: [0, y0, state.z[0] ?? 0], direction: [0, 0, 1] });
-    if (!result.reachedImagePlane || result.status !== "ok") continue;
-    const opticalHits = result.hits
-      .map((hit) => hit.surfaceIndex)
-      .filter((surfaceIndex) => {
-        const interaction = state.surfaces[surfaceIndex]?.interaction;
-        return interaction?.type === "reflect" || (interaction?.type ?? "refract") === "refract";
-      });
-    if (opticalHits.some((surfaceIndex) => state.surfaces[surfaceIndex]?.interaction.type === "reflect")) {
-      return opticalHits;
-    }
-  }
-
-  return [];
 }
 
 function isFoldedParaxialSurfaceSupported(state: PreparedOpticalState, surfaceIndex: number): boolean {
@@ -317,27 +291,29 @@ function isFoldedParaxialSurfaceSupported(state: PreparedOpticalState, surfaceIn
 
 function traceFoldedReflectiveParaxialPath(
   state: PreparedOpticalState,
-  order: readonly number[],
+  encounters: readonly PhysicalEncounter[],
   y0: number,
   u0: number,
 ): ParaxialState | null {
   let rayState: ParaxialState = { y: y0, u: u0, n: 1 };
   let currentZ = state.z[0];
 
-  for (const surfaceIndex of order) {
-    const surface = state.surfaces[surfaceIndex];
-    const targetZ = state.z[surfaceIndex];
+  for (const { face, enteredIndex, interaction, phase } of encounters) {
+    const surface = state.surfaces[face];
+    const targetZ = state.z[face];
     if (!surface || !Number.isFinite(targetZ)) return null;
 
     rayState = transferParaxialRay(rayState, targetZ - currentZ);
     currentZ = targetZ;
 
-    const nextState = traceParaxialSurfaces([surface], rayState.y, rayState.u, {
-      allowReflect: true,
-      requireSameIndexRefraction: true,
-      skipLastTransfer: true,
-    });
-    rayState = { y: nextState.y, u: nextState.u, n: nextState.n };
+    /* Split zones can share a profile and vertex while applying different interactions. */
+    const nextState = interactParaxialSurface(
+      rayState,
+      { R: surface.R, nd: enteredIndex, interaction: { type: interaction }, diffractive: phase },
+      { allowReflect: true, requireSameIndexRefraction: true },
+    );
+    if (!nextState) return null;
+    rayState = nextState;
   }
 
   return rayState;

@@ -1,13 +1,18 @@
 // @vitest-environment jsdom
 
 import { describe, it, expect, afterEach } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import ComaTab from "../../../../../src/components/display/analysis/ComaTab.js";
+import { prepareRuntimeState } from "../../../../../src/optics/optics.js";
+import { CATALOG_CONSTRUCTION_FIXTURES } from "../../../optics/constructionFixtures.js";
+import { build } from "../../../optics/testLensFixtures.js";
 import ComaPreviewGrid from "../../../../../src/components/display/analysis/ComaPreviewGrid.js";
 import type {
   ComaPointCloudPreviewResult,
   ComaPreviewResult,
 } from "../../../../../src/optics/analysis/aberration/types.js";
 import type { Theme } from "../../../../../src/types/theme.js";
+import CanonRf50 from "../../../../../src/lens-data/canon/CanonRF50mmf12L.data.js";
 
 const theme = {
   panelBg: "#111",
@@ -409,4 +414,119 @@ describe("ComaPreviewGrid", () => {
 
     expect(screen.getByText("Insufficient data")).toBeTruthy();
   });
+});
+
+function renderFoldedComa(key: string, focusT = 0) {
+  return renderComa(build(CATALOG_CONSTRUCTION_FIXTURES[key]), focusT);
+}
+
+function renderComa(L: ReturnType<typeof build>, focusT = 0) {
+  const preparedState = prepareRuntimeState(L, focusT, 0);
+  return render(
+    <ComaTab
+      L={L}
+      t={theme}
+      zPos={[...preparedState.z]}
+      focusT={focusT}
+      zoomT={0}
+      currentEPSD={L.EP.epSD}
+      currentPhysStopSD={L.stopPhysSD}
+      preparedState={preparedState}
+    />,
+  );
+}
+
+it("uses the sequential annulus spot reference across changes to the detailed fan field", async () => {
+  const data = structuredClone(CanonRf50);
+  const L = build({
+    ...data,
+    surfaces: data.surfaces.map((surface) => (surface.label === "STO" ? { ...surface, innerSd: 2 } : surface)),
+  });
+  const { container } = renderComa(L);
+  const spotTiles = () => Array.from(container.querySelectorAll("[data-coma-tile]"), (tile) => tile.outerHTML);
+
+  fireEvent.click(await screen.findByRole("button", { name: "25%" }));
+  expect(screen.getByText("Annulus-Referenced Spot Footprints")).toBeTruthy();
+  expect(screen.getByText(/annulus reference zone/)).toBeTruthy();
+  expect(screen.queryByText(/real secondary/)).toBeNull();
+  const quarterFieldTiles = spotTiles();
+  expect(quarterFieldTiles.length).toBeGreaterThan(0);
+
+  fireEvent.click(screen.getByRole("button", { name: "75%" }));
+  expect(screen.getByText("Annulus-Referenced Spot Footprints")).toBeTruthy();
+  expect(screen.queryByText(/real secondary/)).toBeNull();
+  expect(spotTiles()).toEqual(quarterFieldTiles);
+});
+
+it("fits both lines of Nikon spot counts inside each tile and breaks both fans at rejected intervals", async () => {
+  const { container } = renderFoldedComa("nikon-reflex-nikkor-500mm-f8-new");
+
+  expect(await screen.findByText(/annulus reference zone/)).toBeTruthy();
+  expect(screen.getByText(/Rays that leave the design path are excluded/)).toBeTruthy();
+  expect(screen.getByText(/where the real secondary would have blocked it/)).toBeTruthy();
+  expect(screen.queryByText(/object is still at infinity/)).toBeNull();
+  expect(screen.getAllByText("Annulus reference")).toHaveLength(2);
+  expect(screen.getAllByText("EVEN OUTER DELTA")).toHaveLength(2);
+
+  const footer = screen.getByText("25 obstructed / 121").parentElement!;
+  expect(Array.from(footer.children, (line) => line.textContent)).toEqual([
+    "25 obstructed / 121",
+    "24 off-path · 0 clipped",
+  ]);
+  const tracedGrid = footer.closest("svg")!;
+  const tiles = tracedGrid.querySelectorAll("[data-coma-tile]");
+  expect(tiles).toHaveLength(4);
+  for (const tile of tiles) {
+    const rect = tile.querySelector("rect")!;
+    const left = Number(rect.getAttribute("x"));
+    const width = Number(rect.getAttribute("width"));
+    const lines = tile.querySelectorAll("tspan");
+    expect(lines).toHaveLength(2);
+    for (const line of lines) {
+      const text = line.parentElement!;
+      expect(text.getAttribute("text-anchor")).toBe("middle");
+      const center = Number(line.getAttribute("x"));
+      expect(center).toBe(left + width / 2);
+      // Menlo's monospace advance from hmtx, scaled by the rendered SVG font size.
+      const advance = (1233 / 2048) * Number(text.getAttribute("font-size"));
+      const halfExtent = (Array.from(line.textContent ?? "").length * advance) / 2;
+      expect(center - halfExtent).toBeGreaterThanOrEqual(left);
+      expect(center + halfExtent).toBeLessThanOrEqual(left + width);
+    }
+  }
+
+  const fans = [...container.querySelectorAll("svg")].filter((svg) => svg.querySelector("polyline"));
+  expect(
+    fans.map((fan) =>
+      [...fan.querySelectorAll("polyline")].map((line) => {
+        const points = line.getAttribute("points")!.split(" ");
+        return [points.length, points[0], points.at(-1)];
+      }),
+    ),
+  ).toEqual([
+    [
+      [12, "44.0,27.1", "96.8,94.9"],
+      [8, "250.4,119.4", "284.0,116.4"],
+    ],
+    [
+      [11, "44.0,27.1", "92.0,76.1"],
+      [11, "236.0,119.9", "284.0,168.9"],
+    ],
+  ]);
+});
+
+it("points the Minolta AF 50% schematic toward centre and labels the outer spot field", async () => {
+  const { container } = renderFoldedComa("minolta-af-reflex-500mm-f8");
+  expect(await screen.findByText("toward center 5.14×")).toBeTruthy();
+  expect(screen.getByText("Outer spot summaries at 50% field")).toBeTruthy();
+  const tiles = container.querySelectorAll('[data-coma-tile="50%"]');
+  const sketch = tiles[1].querySelector('path[stroke-width="1.4"]')!.getAttribute("d")!;
+  const [, rearY, tipY] = sketch.match(/^M [\d.]+ ([\d.]+)\s+C (?:[\d.]+ ){5}([\d.]+)/)!;
+  // Positive tangential displacement is toward centre here and maps to smaller SVG y.
+  expect(Number(tipY)).toBeLessThan(Number(rearY));
+});
+
+it("discloses the collimated object and defocus at the folded close-focus setting", async () => {
+  renderFoldedComa("nikon-reflex-nikkor-500mm-f8-new", 1);
+  expect(await screen.findByText(/object is still at infinity.*footprints include defocus/)).toBeTruthy();
 });

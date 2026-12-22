@@ -1,0 +1,1 @@
+Fixed the exit-pupil marker and the Pupils tab's exit-pupil curve on mirror lenses

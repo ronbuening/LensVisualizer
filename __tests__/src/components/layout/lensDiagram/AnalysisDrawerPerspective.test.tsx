@@ -24,6 +24,7 @@ import { createAnalysisJobHandler } from "../../../../../src/components/hooks/an
 import { useAnalysisJob } from "../../../../../src/components/hooks/useAnalysisJob.js";
 import {
   analysisJobState,
+  type AnalysisInvocation,
   type AnalysisMethod,
   type AnalysisWorkerMethod,
   type AnalysisResult,
@@ -53,6 +54,7 @@ const EXPECTED_TAB_CONTENT = {
   breathing: ["Focus breathing — intrinsic / lens-local"],
   vignetting: ["Perspective vignetting — absolute fixed-sensor flux"],
   pupils: ["Perspective pupil analysis — lens and camera frames"],
+  fieldMap: ["Field map", "not available with tilt yet"],
 } as const satisfies Record<AnalysisTabId, readonly string[]>;
 
 const EXPECTED_COMPACT_CHART_LABELS = {
@@ -211,7 +213,8 @@ describe("analysis worker request reconstruction", () => {
       unread: (data: AnalysisResult<M>) => unknown,
     ) {
       const expected = withoutFields(context[method](), omissions);
-      const reply = structuredClone(compute({ method, state }));
+      // TypeScript stops matching a generic `method` against the per-method invocation union past 25 methods.
+      const reply = structuredClone(compute({ method, state } as AnalysisInvocation));
       expect(reply).toEqual(expected);
       const fallback = renderHook(() => useAnalysisJob(method, context));
       expect(fallback.result.current).toStrictEqual({ data: expected, pending: false });

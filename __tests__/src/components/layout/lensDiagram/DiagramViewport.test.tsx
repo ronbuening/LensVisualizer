@@ -7,6 +7,11 @@ import type { CardinalElements } from "../../../../../src/optics/first-order/car
 import type { RuntimeLens } from "../../../../../src/types/optics.js";
 import type { Theme } from "../../../../../src/types/theme.js";
 
+import MovingCassegrain from "../../../../../src/lens-data/reference/ReferenceCassegrainMovingFocus.data.js";
+import Newtonian from "../../../../../src/lens-data/reference/ReferenceNewtonianSideFocus.data.js";
+import { parseLensViewQuery } from "../../../../../src/utils/state/lensViewUrlState.js";
+import { build } from "../../../optics/testLensFixtures.js";
+
 const { mockAnalysisDrawer, mockChromaticOverlayContent, mockDiagramSVG, mockPanelOverlay } = vi.hoisted(() => ({
   mockAnalysisDrawer: vi.fn(),
   mockChromaticOverlayContent: vi.fn(),
@@ -46,9 +51,14 @@ vi.mock("../../../../../src/components/diagram/ChromaticOverlayContent.js", () =
   },
 }));
 
-vi.mock("../../../../../src/components/diagram/PetzvalOverlayContent.js", () => ({
-  default: () => <div>Petzval Overlay</div>,
-}));
+vi.mock("../../../../../src/components/diagram/PetzvalOverlayContent.js", async (importOriginal) => {
+  const { default: Overlay } =
+    await importOriginal<typeof import("../../../../../src/components/diagram/PetzvalOverlayContent.js")>();
+  return {
+    default: (props: { L: RuntimeLens; t: Theme }) =>
+      props.L.isFoldedOptics ? <Overlay {...props} /> : <div>Petzval Overlay</div>,
+  };
+});
 
 const baseProps = {
   L: { N: 2, elements: [] } as unknown as RuntimeLens,
@@ -220,6 +230,18 @@ describe("DiagramViewport", () => {
     expect(mockAnalysisDrawer.mock.calls[0][0].showTabs).toBe(true);
   });
 
+  it("opens the drawer on the field map from the pill beside ZOOM", () => {
+    const { rerender } = render(<DiagramViewport {...baseProps} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Open the field map" }));
+    expect(baseProps.onAnalysisTabChange).toHaveBeenCalledWith("fieldMap");
+    expect(baseProps.onAnalysisDrawerToggle).toHaveBeenCalledWith(true);
+
+    rerender(<DiagramViewport {...baseProps} analysisDrawerOpen />);
+    expect(screen.queryByRole("button", { name: "Open the field map" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Enter zoom and pan mode" })).toBeTruthy();
+  });
+
   /* ── Desktop analysis dock ── */
 
   it("replaces the pill and zoom button with a dock under the diagram stage in dock mode", () => {
@@ -227,7 +249,7 @@ describe("DiagramViewport", () => {
 
     expect(screen.queryByRole("button", { name: /ABERRATIONS & DISTORTIONS/i })).toBeNull();
     const dock = screen.getByRole("group", { name: "Aberrations & distortions" });
-    expect(dock.querySelectorAll("button")).toHaveLength(11);
+    expect(dock.querySelectorAll("button")).toHaveLength(12);
 
     const stage = screen.getByTestId("diagram-svg").parentElement;
     const viewport = stage?.parentElement;
@@ -259,13 +281,21 @@ describe("DiagramViewport", () => {
     expect(screen.getByRole("button", { name: /exit zoom and pan mode/i })).toBeTruthy();
   });
 
-  it("leaves launch controls to the shared comparison dock in shared mode", () => {
-    render(<DiagramViewport {...baseProps} analysisControls="shared" />);
+  it("leaves launch controls and the drawer to the shared comparison dock and workspace in shared mode", () => {
+    render(<DiagramViewport {...baseProps} analysisControls="shared" analysisDrawerOpen />);
 
     expect(screen.queryByRole("button", { name: /ABERRATIONS & DISTORTIONS/i })).toBeNull();
     expect(screen.queryByRole("button", { name: /enter zoom and pan mode/i })).toBeNull();
     expect(screen.queryByRole("group", { name: "Aberrations & distortions" })).toBeNull();
-    expect(mockAnalysisDrawer.mock.calls[0][0].showTabs).toBe(false);
+    expect(mockAnalysisDrawer).not.toHaveBeenCalled();
+  });
+
+  it("keeps only the zoom button on a pane whose analysis opens in the shared mobile sheet", () => {
+    render(<DiagramViewport {...baseProps} analysisControls="sheet" analysisDrawerOpen />);
+
+    expect(screen.getByRole("button", { name: /enter zoom and pan mode/i })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /ABERRATIONS & DISTORTIONS/i })).toBeNull();
+    expect(mockAnalysisDrawer).not.toHaveBeenCalled();
   });
 
   it("shows a mobile aspheric compare button for a selected aspheric element", () => {
@@ -399,6 +429,16 @@ describe("DiagramViewport", () => {
     render(<DiagramViewport {...baseProps} showPetzvalOverlay showChromatic={false} chromaticRayFanSpread={null} />);
 
     expect(screen.getByText("Petzval Overlay")).toBeTruthy();
+  });
+
+  it.each([
+    [MovingCassegrain, /See the Petzval reference in Field Curves/],
+    [Newtonian, /Field Curves is unavailable.*require an axial image plane/],
+  ])("opens the saved Petzval overlay on $0.key", (raw, message) => {
+    const saved = parseLensViewQuery("?v=1&ptz=1");
+    render(<DiagramViewport {...baseProps} L={build(raw)} showPetzvalOverlay={saved.petzvalOverlayOpen ?? false} />);
+    expect(screen.getByText(message)).toBeTruthy();
+    expect(screen.queryByText(/P = /)).toBeNull();
   });
 
   /* ── Zoom/pan mode ── */

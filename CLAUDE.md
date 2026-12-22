@@ -77,7 +77,8 @@ Read the smallest relevant doc before changing an area. `agent_docs/README.md` i
 - Patent and semi-diameter audits: `agent_docs/lens-patent-audit.md`, `agent_docs/patent-figure-sd-audit-procedure.md`;
   open queues: `agent_docs/sd-audit-queue.md`, `agent_docs/lens-mount-format-backfill.md`, glass queues via the index
 - Planned features: `FEATURE_ADDITION_PLAN.md`; open efficiency items: `EFFICIENCY_IMPROVEMENT_PLAN.md`; trace-model status
-  and deferred work: `TRACE_MODEL_IMPROVEMENT_PLAN.md`; MTF accuracy findings and open stages: `MTF_ACCURACY_PLAN.md`
+  and deferred work: `TRACE_MODEL_IMPROVEMENT_PLAN.md`; MTF accuracy findings and open stages: `MTF_ACCURACY_PLAN.md`;
+  comparison-mode analysis workspace: `COMPARISON_ANALYSIS_PLAN.md`
 - Standing "do not rebuild / do not fix" decisions: `agent_docs/decisions.md`; failure modes: `agent_docs/gotchas.md`
 - Conventions and process: `agent_docs/code_conventions.md`, `agent_docs/commenting_guide.md`, `agent_docs/workflow.md`,
   `agent_docs/changelog.md`, `agent_docs/article_formatting.md`; what to document where: `agent_docs/documentation-policy.md`
@@ -93,9 +94,11 @@ Read the smallest relevant doc before changing an area. `agent_docs/README.md` i
 - Mirror/folded systems opt into `LensDataV2Input.opticalPath` and per-surface `interaction` / `innerSd`. Keep ordinary
   sequential defaults for refractive lenses, use explicit `surfaceOrder` when hit order is known, and route folded
   stop/chief-ray solves through the generalized tracer instead of sequential `stopAt` partial traces.
-- Folded-system complex analysis stays guarded until the specific path is mirror-safe: the drawer guards coma,
-  distortion, vignetting, and pupils, and field curvature/astigmatism stays section-guarded inside the Aberrations tab.
-  Details in `agent_docs/architecture/optics-engine.md`.
+- Folded and centrally obstructed analyses count design-path rays only (`foldedDesignPathForState`), take their field
+  reference from the annulus pair on an obstructed stop (`annularFieldReference`; no virtual chief ray) and land rays
+  with `foldedImageLanding`. Availability is per section in `analysis/analysisMovementSupport.ts`: side or tilted image
+  planes, diffraction MTF and finite-conjugate launch stay refused. Never run the sequential paraxial tracer or add the
+  last authored gap on a folded path (`agent_docs/architecture/optics-engine.md`, Mirror And Folded Optical Paths).
 - A curved sensor, film gate or focal surface is `LensDataV2Input.imageSurface` (shape only; flat is `null`). Reach the
   image through `skewImagePlaneIntercept(..., imageSurface)` or `landImageSurface*`, never `y + u·d`, and keep the flat
   branch verbatim (`agent_docs/architecture/optics-engine.md`, Image Surface).

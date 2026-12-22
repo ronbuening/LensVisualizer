@@ -1,0 +1,1 @@
+Fixed spherical aberration and off-axis bokeh tiles reading empty or edge-bright on mirror lenses

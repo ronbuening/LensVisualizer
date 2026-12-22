@@ -2,6 +2,7 @@
  * Explicit MTF sharing, separate from ordinary lens-view synchronization and stored preferences.
  * A versioned base64url JSON object carries only non-default settings; disclosure is never included.
  */
+import { preserveFieldMapView } from "./fieldMapUrlState.js";
 import {
   DEFAULT_MTF_PREFERENCES,
   MTF_CHART_FREQUENCIES,
@@ -162,6 +163,8 @@ export function buildLensNavigationUrl(
 ): string {
   const nextParams = new URLSearchParams(params);
   preserveSharedMtfSettings(currentSearch, nextParams);
+  // The field map's selection follows the reader to the next lens too.
+  preserveFieldMapView(currentSearch, nextParams);
   const search = nextParams.toString();
   return canonicalPagePath(`${pathname}${search ? `?${search}` : ""}`);
 }

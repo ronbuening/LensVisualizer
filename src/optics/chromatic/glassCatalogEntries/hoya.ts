@@ -960,6 +960,15 @@ export const HOYA_GLASS_ENTRIES: readonly GlassEntry[] = [
       "Legacy HOYA glass library (HOYA.DAT, BASF10 / BAFD10 record) distributed with the open-source Koko / KDP-2 lens design program, https://github.com/dinosauria123/Koko (accessed 2026-10-04); six-term A0-A5 dispersion formula for the discontinued glass, not a current HOYA publication.",
   },
   {
+    name: "BAFD1",
+    vendor: "Hoya",
+    polynomial: [2.5793303, -0.0082532442, 0.020375432, 0.0012337857, -9.7835886e-5, 8.337882e-6],
+    nd: 1.626057,
+    vd: 39.085725,
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 including obsolete glasses, BAFD1 NM/CD row; vendor formula-1 polynomial; code 626-391 omitted so bare-code annotations keep their existing row. https://www.hoya-opticalworld.com/common/agf/HOYA20260707_include_obsolete.agf (accessed 2026-11-29).",
+  },
+  {
     name: "SBF2",
     vendor: "Hoya",
     polynomial: [2.3022457, -0.010737695, 0.012895507, 0.00043069639, -0.000016622236, 0.0000011994611],
@@ -1637,6 +1646,15 @@ export const HOYA_GLASS_ENTRIES: readonly GlassEntry[] = [
       "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707_include_obsolete.agf), vendor-published obsolete catalog row.",
   },
   {
+    name: "FD20",
+    vendor: "Hoya",
+    polynomial: [2.848043, -0.0070130368, 0.037219067, 0.00029744822, 0.00012767696, 2.0143407e-6],
+    nd: 1.720225,
+    vd: 29.300359,
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 including obsolete glasses, FD20 NM/CD row; vendor formula-1 polynomial; code 720-293 omitted so bare-code annotations keep their existing row. https://www.hoya-opticalworld.com/common/agf/HOYA20260707_include_obsolete.agf (accessed 2026-11-24).",
+  },
+  {
     name: "FC3",
     vendor: "Hoya",
     polynomial: [2.1275277, -0.012433999, 0.0044860639, 0.001429459, -0.00016434517, 0.0000076448653],
@@ -2163,5 +2181,35 @@ export const HOYA_GLASS_ENTRIES: readonly GlassEntry[] = [
     vd: 55.51,
     source:
       "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707.agf), MP-LAC14-80 precision-moulding preform row; vendor formula-1 polynomial. Added as the LaK14-class row nearest a two-decimal patent index (1.70 / 55.5); code6 is omitted.",
+  },
+  {
+    name: "C10",
+    vendor: "Hoya",
+    polynomial: [2.2249782, -0.010359114, 0.0094260408, 0.0008284716, -7.4517678e-5, 3.7903933e-6],
+    nd: 1.50137,
+    vd: 56.296772,
+    code6: "501563",
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 including obsolete glasses, C10 NM/CD row; vendor formula-1 polynomial. https://www.hoya-opticalworld.com/common/agf/HOYA20260707_include_obsolete.agf (accessed 2026-11-25).",
+  },
+  {
+    name: "FCD10",
+    vendor: "Hoya",
+    polynomial: [2.103249, -0.0050247988, 0.0065323077, 0.00013078405, -6.3652072e-6, 1.9254745e-7],
+    nd: 1.4565,
+    vd: 90.27,
+    PgF: 0.5348,
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707_include_obsolete.agf), discontinued FCD10 fluorocrown row; vendor formula-1 polynomial. Product code 457-903 omitted so bare-code annotations stay on H-FK71.",
+  },
+  {
+    name: "BACD11",
+    vendor: "Hoya",
+    polynomial: [2.4095163, -0.0091904415, 0.012939968, 0.0002346143, -1.1130589e-5, 1.0131863e-6],
+    nd: 1.56384,
+    vd: 60.83,
+    PgF: 0.5408,
+    source:
+      "HOYA Zemax OpticStudio DATA 2026-07-07 (HOYA20260707_include_obsolete.agf), discontinued BACD11 barium crown row; vendor formula-1 polynomial. Product code 564-608 omitted so bare-code annotations stay on N-SK11.",
   },
 ];

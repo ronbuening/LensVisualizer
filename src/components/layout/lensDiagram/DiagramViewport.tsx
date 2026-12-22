@@ -65,11 +65,13 @@ interface ViewportControlsProps extends Pick<
   | "analysisDrawerOpen"
   | "onOpenAsphericCompare"
   | "onAnalysisDrawerToggle"
+  | "onAnalysisTabChange"
   | "onZoomPanToggle"
   | "zoomLevel"
   | "onZoomReset"
 > {
   showPillControls: boolean;
+  showZoomButton: boolean;
   selectedAsphericElementId: number | null;
 }
 
@@ -112,6 +114,8 @@ export default function DiagramViewport({
   showCardinalTotalTrack,
   cardinalElements,
   foldedHitOrderLabels,
+  focusT,
+  aberrationT,
   act,
   onHover,
   onSelect,
@@ -168,6 +172,8 @@ export default function DiagramViewport({
   const drawerId = useId();
   const closeDrawer = useCallback(() => onAnalysisDrawerToggle(false), [onAnalysisDrawerToggle]);
   const showPillControls = analysisControls === "pill";
+  /* Comparison analysis is shared between the panes, so a pane mounts no launcher or drawer of its own. */
+  const sharedAnalysis = analysisControls === "shared" || analysisControls === "sheet";
   const selectedAsphericElementId = useMemo(() => {
     if (isWide || sel == null || !onOpenAsphericCompare) return null;
     return elementHasAsphericSurface(L, sel) ? sel : null;
@@ -270,7 +276,9 @@ export default function DiagramViewport({
       showCardinalTotalTrack={showCardinalTotalTrack}
       cardinalElements={cardinalElements}
       foldedHitOrderLabels={foldedHitOrderLabels}
+      focusT={focusT}
       zoomT={zoomT}
+      aberrationT={aberrationT}
       act={act}
       onHover={onHover}
       onSelect={onSelect}
@@ -332,6 +340,7 @@ export default function DiagramViewport({
             IMG_MM={IMG_MM}
             t={t}
             dispersionQuality={dispersionQuality}
+            isFoldedOptics={L.isFoldedOptics}
             channelReference={lensChromaticReference(L.elements)}
           />
         </PanelOverlay>
@@ -343,29 +352,33 @@ export default function DiagramViewport({
       <ViewportControls
         t={t}
         showPillControls={showPillControls}
+        showZoomButton={showPillControls || analysisControls === "sheet"}
         zoomPanActive={zoomPanActive}
         analysisDrawerOpen={analysisDrawerOpen}
         selectedAsphericElementId={selectedAsphericElementId}
         onOpenAsphericCompare={onOpenAsphericCompare}
         onAnalysisDrawerToggle={onAnalysisDrawerToggle}
+        onAnalysisTabChange={onAnalysisTabChange}
         onZoomPanToggle={onZoomPanToggle}
         zoomLevel={zoomLevel}
         onZoomReset={onZoomReset}
       />
 
-      {/* Analysis drawer — hidden in zoom/pan mode */}
-      <AnalysisDrawer
-        open={!zoomPanActive && analysisDrawerOpen}
-        onClose={closeDrawer}
-        activeTab={analysisDrawerTab}
-        onTabChange={onAnalysisTabChange}
-        tabs={analysisTabs}
-        t={t}
-        showTabs={showPillControls}
-        id={drawerId}
-      >
-        {!zoomPanActive && analysisDrawerOpen ? analysisContent : null}
-      </AnalysisDrawer>
+      {/* Analysis drawer — hidden in zoom/pan mode. Desktop comparison shows the shared workspace instead. */}
+      {!sharedAnalysis ? (
+        <AnalysisDrawer
+          open={!zoomPanActive && analysisDrawerOpen}
+          onClose={closeDrawer}
+          activeTab={analysisDrawerTab}
+          onTabChange={onAnalysisTabChange}
+          tabs={analysisTabs}
+          t={t}
+          showTabs={showPillControls}
+          id={drawerId}
+        >
+          {!zoomPanActive && analysisDrawerOpen ? analysisContent : null}
+        </AnalysisDrawer>
+      ) : null}
     </>
   );
 
@@ -401,11 +414,13 @@ export default function DiagramViewport({
 const ViewportControls = memo(function ViewportControls({
   t,
   showPillControls,
+  showZoomButton,
   zoomPanActive,
   analysisDrawerOpen,
   selectedAsphericElementId,
   onOpenAsphericCompare,
   onAnalysisDrawerToggle,
+  onAnalysisTabChange,
   onZoomPanToggle,
   zoomLevel,
   onZoomReset,
@@ -470,34 +485,55 @@ const ViewportControls = memo(function ViewportControls({
         </button>
       ) : null}
 
-      {/* Zoom/pan toggle button (mobile) — bottom-right, hidden when zoom mode active */}
-      {showPillControls && !zoomPanActive ? (
-        <button
-          aria-label="Enter zoom and pan mode"
-          onClick={() => onZoomPanToggle(true)}
-          style={{
-            position: "absolute",
-            bottom: 10,
-            right: 10,
-            zIndex: 5,
-            borderRadius: 10,
-            cursor: "pointer",
-            padding: "4px 10px",
-            display: "flex",
-            alignItems: "center",
-            gap: 5,
-            fontSize: 9,
-            fontFamily: "inherit",
-            letterSpacing: "0.08em",
-            transition: "all 0.25s",
-            background: t.toggleBg,
-            border: `1px solid ${t.toggleBorder}`,
-            color: t.muted,
-          }}
-        >
-          <span style={{ fontSize: 12, lineHeight: 1 }}>{"\uD83D\uDD0D"}</span>
-          <span>ZOOM</span>
-        </button>
+      {/* Field map and zoom/pan buttons (mobile) — bottom-right, hidden when zoom mode active */}
+      {showZoomButton && !zoomPanActive ? (
+        <div style={{ position: "absolute", bottom: 10, right: 10, zIndex: 5, display: "flex", gap: 6 }}>
+          {showPillControls && !analysisDrawerOpen ? (
+            <button
+              aria-label="Open the field map"
+              onClick={() => {
+                onAnalysisTabChange("fieldMap");
+                onAnalysisDrawerToggle(true);
+              }}
+              style={{
+                borderRadius: 10,
+                cursor: "pointer",
+                padding: "4px 10px",
+                fontSize: 9,
+                fontFamily: "inherit",
+                letterSpacing: "0.08em",
+                transition: "all 0.25s",
+                background: t.toggleBg,
+                border: `1px solid ${t.toggleBorder}`,
+                color: t.muted,
+              }}
+            >
+              FIELD MAP
+            </button>
+          ) : null}
+          <button
+            aria-label="Enter zoom and pan mode"
+            onClick={() => onZoomPanToggle(true)}
+            style={{
+              borderRadius: 10,
+              cursor: "pointer",
+              padding: "4px 10px",
+              display: "flex",
+              alignItems: "center",
+              gap: 5,
+              fontSize: 9,
+              fontFamily: "inherit",
+              letterSpacing: "0.08em",
+              transition: "all 0.25s",
+              background: t.toggleBg,
+              border: `1px solid ${t.toggleBorder}`,
+              color: t.muted,
+            }}
+          >
+            <span style={{ fontSize: 12, lineHeight: 1 }}>{"\uD83D\uDD0D"}</span>
+            <span>ZOOM</span>
+          </button>
+        </div>
       ) : null}
 
       {/* Zoom/pan toolbar — persistent Reset + Cancel when zoom mode active */}

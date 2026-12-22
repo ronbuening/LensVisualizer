@@ -35,6 +35,8 @@ The fifth edition covers five F1.8 primes. Its Surface & Stop link points specif
 
 The series first appears in Japanese as [こちら、光学設計部](https://note.com/lumix_magazine/m/m51d8dc7670a0) on Panasonic's official _LUMIX Magazine_. Editions 12 to 14, published there between September 2025 and July 2026, are linked to those Japanese originals because no English edition could be confirmed.
 
+In [edition 11](https://www.panasonic.com/in/consumer/cameras-camcorders/lenses-learn/article/this-is-the-optical-design-department-eleventh-edition.html), Kurioka explains that the Leica DG 12–60mm f/2.8–4 uses the basic optical layout of the earlier [LUMIX G Vario 12–60mm f/3.5–5.6](/lens/panasonic-lumix-g-vario-12-60mm-f35-56). The catalog diagram shows that earlier lens.
+
 ## LUMIX S 20–60mm Development Story
 
 The global LUMIX Blog also devoted a three-part development story to the LUMIX S 20–60mm F3.5–5.6. These chapters cover product planning, optical and mechanical design, and video-oriented engineering.

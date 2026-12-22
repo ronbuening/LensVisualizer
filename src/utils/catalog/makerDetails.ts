@@ -56,6 +56,32 @@ export interface MakerDetails {
 }
 
 export const MAKER_DETAILS: Record<string, MakerDetails> = {
+  // Company origins and Bolex chronology: https://www.letelepherique.org/expositions-rep%C3%A8res-chronologiques-pr%C3%A9cision-868-45-5-0.html
+  // Factory history: https://bolex.com/company/
+  // Projection lens and manufacturer: https://www.cinematheque.fr/fr/catalogues/appareils/collection/projecteur-de-film-8-mmap-00-2191-1-2.html
+  paillard: {
+    founded: 1814,
+    headquarters: "Sainte-Croix, Switzerland",
+    summary:
+      "Swiss precision manufacturer behind Bolex motion-picture cameras and projectors, with origins in watchmaking and music boxes and a lens range supplied by specialist optical makers.",
+    history:
+      "Paillard traces its origins to the watch-assembly business opened by Moïse Paillard in Sainte-Croix in 1814. The firm developed music-box production and opened its first factory in the town in 1875. E. Paillard & Cie. became a joint-stock company in 1920, and its Hermes typewriter business began in 1923.\n\nPaillard acquired the Geneva company Bolex in 1930 and introduced the Bolex model H camera in 1935. Cinematographic equipment became a major part of its production alongside the precision mechanisms from which the company had developed.\n\nThe Bolex optical range included lenses from specialist suppliers. The Cinémathèque française records a Paillard Bolex M8 projector made in Sainte-Croix with a Kern-Paillard 20mm f/1.6 lens.\n\nPaillard S.A. was the assignee of Arnold Werfeli's US 2,744,445 (1956), a four-element Petzval-type f/1.4 objective for photography and projection; no production Bolex lens is documented as using that prescription.",
+    notableDesigns: "Bolex H cameras and Bolex projectors, Hermes typewriters, music-box movements",
+  },
+  // Company origins and development: https://www.meopta.com/en/brief-history/
+  // Founders: https://www.meopta.com/en/persons
+  // Dated milestones: https://www.meopta.com/en/historical-milestones/
+  // Headquarters: https://www.meopta.com/en/contact/
+  // Historical products: https://www.meopta.com/en/products/
+  meopta: {
+    founded: 1933,
+    headquarters: "Přerov, Czech Republic",
+    summary:
+      "Czech optical manufacturer rooted in Optikotechna, known for photographic lenses, cameras, enlargers, cinema projectors and optical instruments.",
+    history:
+      "Meopta traces its origins to Optikotechna, established in Přerov in 1933 by Alois Beneš, with optical development by Alois Mazurek. Its early work included lenses and condensers, followed by darkroom equipment, enlargers, photographic cameras and other optical instruments. During the Second World War, production was redirected to military equipment for the German army.\n\nAfter the war the business was nationalized and renamed Meopta; the company's milestone chronology dates the change to 1946. Photographic and cinema equipment became major parts of its output. František Kupka's US 2,543,856, granted in 1951 and assigned to Meopta, describes a five-element objective especially suited to cinematography, without identifying a production lens.\n\nThe range included Flexaret and Mikroma cameras, Opemus enlargers and Meopton cinema projectors. In 1958 the Flexaret and Mikroma cameras received awards at the Brussels exhibition, while the Meopton 4 projector received a Grand Prix gold medal. Military production expanded again in the 1970s.\n\nA joint-stock company was established in 1991 during the transition from state ownership. Privatization followed, and the business developed further as a supplier of optical components and assemblies. The company's history spans complete photographic and projection equipment as well as the manufacture of precision optics.",
+    notableDesigns: "Flexaret and Mikroma cameras; Opemus enlargers; Meopton cinema projectors",
+  },
   // Company history: https://www.hkyongnuo.com/gsjj
   // Shenzhen assignee: https://patents.google.com/patent/CN110146970B/en
   // First lenses: https://petapixel.com/2014/09/25/yongnuo-50mm-f1-4-looks-like-near-perfect-clone-canon-50mm-f1-4/
@@ -366,6 +392,20 @@ export const MAKER_DETAILS: Record<string, MakerDetails> = {
       "Carl Paul Goerz (1854–1923) trained at Emil Busch's optical works in Rathenow from 1870 to 1873 and then travelled as a salesman for optical and precision-mechanics firms. In 1886 he started a mail-order business in Berlin for mathematical instruments and drawing equipment, and he added cameras to its range in 1887. In 1888 he took over F. A. Hintze's workshop in Schöneberg and began making cameras himself, and in 1889 he acquired the rights to Ottomar Anschütz's focal-plane shutter. From 1890 the firm traded as Optische Anstalt C. P. Goerz.\n\nIn 1892 Emil von Höegh (1865–1915) came to Goerz with the design for a new anastigmat, and the firm hired him at once. Goerz secured the patent in 1892 and issued the Doppel-Anastigmat in 1893, the first symmetrical anastigmat to combine a flat, astigmatism-free field with wide coverage; after 1904 it was sold as the Dagor. Licences went to Ross in London and Karl Fritsch in Vienna in 1893, and the firm completed its 100,000th lens in 1901. Von Höegh also designed the Hypergon, a 135-degree wide-angle patented in 1900, and the Celor, before leaving Goerz in 1902.\n\nThe company became a joint-stock company in 1903, with its works on Rheinstraße in Berlin-Friedenau, and set up a military department the same year. By then it had sales branches or factories in Paris (from 1893), London (from 1899) and New York, with St Petersburg and others to follow. A film factory in Berlin-Zehlendorf was added in 1908, and the workforce grew to about 2,500 by 1911 and roughly 10,000 by 1917, much of it making military optics.\n\nThe loss of military work after the First World War left the company in financial difficulty. In 1926 it merged with Ica, Contessa-Nettel and Ernemann to form Zeiss Ikon, and Goerz lens production largely ended. The New York company, the C. P. Goerz American Optical Company, was independent of the merger and continued to make lenses until Schneider Optics took it over in 1972.",
     notableDesigns:
       "Doppel-Anastigmat (Dagor), Hypergon wide-angle, Celor, Dogmar, Goerz-Anschütz focal-plane camera, Tenax cameras",
+  },
+  // Company chronology and works: Rudolf Kingslake, The Rochester Camera and Lens Companies (1974).
+  // https://www.graflex.net/articles/kingslake/
+  // Founding, lens manufacture and closure: https://collection.sciencemuseumgroup.org.uk/people/cp101684/wollensak
+  // Cine lens families and Bolex distribution: https://bolexcollector.org/original/lenses/40wollensak
+  // Velostigmat line: https://alphaxbetax.com/Wollensak%20Lens%20and%20Shutter%20Compendium/
+  wollensak: {
+    founded: 1899,
+    headquarters: "Rochester, New York, United States",
+    summary:
+      "American optical company founded in Rochester in 1899, maker of photographic shutters, still-camera lenses and the Cine Velostigmat and Cine Raptar motion-picture lens families.",
+    history:
+      "Andrew Wollensak worked as a machinist and foreman at Bausch & Lomb before founding Rauber and Wollensak in 1899 with his brother John and financial backing from Stephen Rauber. The Rochester firm initially made photographic shutters. After Rauber died in 1901 it became the Wollensak Optical Company, and in 1902 it added lens manufacture.\n\nThe purchase of the Rochester Lens Company in 1905 brought the Royal anastigmat line. Andrew Wollensak designed the Optimo shutter in 1909, and it remained on sale until 1930. The business moved to Clinton Avenue North in 1913, to Hudson Avenue in 1924 and into larger premises nearby in 1938.\n\nWollensak made lenses for still photography and introduced the Cine Velostigmat and Cine Raptar families for motion-picture cameras. After the Second World War the American Bolex Company offered Wollensak alongside Kern lenses. The cine range included lenses for both 8 mm and 16 mm cameras.\n\nThe company supplied military optical equipment during the Second World War and employed more than 1,200 people at its 1958 peak. Later ownership included Revere Camera Company and 3M. Wollensak ceased operations in 1972.",
+    notableDesigns: "Optimo shutters, Royal anastigmats, Velostigmat, Cine Velostigmat and Cine Raptar lenses",
   },
   // Andrew and Thomas Ross (Darwin Correspondence Project): https://epsilon.ac.uk/view/dcp-data/nameregs/nameregs_4081
   // https://epsilon.ac.uk/view/dcp-data/nameregs/nameregs_4085

@@ -9,7 +9,7 @@ import { useMemo } from "react";
 import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
 import { AnalysisEmptyState, AnalysisPending } from "./analysisUi.js";
 import { eflAtZoomClamped as eflAtZoom, formatDist, isFiniteOnlyFocus, isFixedFocus } from "../../../optics/optics.js";
-import { createAnalysisRequest } from "../../../optics/analysis.js";
+import { createAnalysisRequest, foldedBreathingAtState } from "../../../optics/analysis.js";
 import type { BreathingSample } from "../../../optics/analysis.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import type { RuntimeLens } from "../../../types/optics.js";
@@ -239,10 +239,27 @@ export default function FocusBreathingTab({ L, t, focusT, zoomT, dynamicEFL }: F
   const { data: samples } = useAnalysisJob("computeFocusBreathingSeries", fixedFocus ? undefined : request);
   if (fixedFocus) return <AnalysisEmptyState t={t}>Fixed focus: no breathing to plot</AnalysisEmptyState>;
   if (!samples) return <AnalysisPending t={t} />;
+  const foldedBreathing = L.isFoldedOptics ? foldedBreathingAtState(preparedState) : null;
+  if ("reason" in samples || (foldedBreathing && "reason" in foldedBreathing)) {
+    const note =
+      "reason" in samples
+        ? samples.reason
+        : foldedBreathing && "reason" in foldedBreathing
+          ? foldedBreathing.reason
+          : null;
+    return (
+      <AnalysisEmptyState t={t}>
+        {foldedBreathing && "percent" in foldedBreathing
+          ? `Current breathing: ${foldedBreathing.percent.toFixed(1)}%. ${note}`
+          : note}
+      </AnalysisEmptyState>
+    );
+  }
   const finiteOnly = isFiniteOnlyFocus(L);
   const referenceEFL = finiteOnly ? samples[0].efl : L.isZoom ? eflAtZoom(zoomT, L) : L.EFL;
   const currentBreathingPercent =
-    Math.abs(referenceEFL) > 1e-9 ? (100 * (dynamicEFL - referenceEFL)) / referenceEFL : 0;
+    foldedBreathing?.percent ??
+    (Math.abs(referenceEFL) > 1e-9 ? (100 * (dynamicEFL - referenceEFL)) / referenceEFL : 0);
   const closeSample = samples[samples.length - 1];
   const breathingLabel =
     Math.abs(currentBreathingPercent) < 0.05
@@ -287,7 +304,9 @@ export default function FocusBreathingTab({ L, t, focusT, zoomT, dynamicEFL }: F
           >
             {`${currentBreathingPercent >= 0 ? "+" : ""}${currentBreathingPercent.toFixed(1)}%`}
           </span>
-          <span style={{ fontSize: 9, color: t.muted, transition: "color 0.3s" }}>{`(${breathingLabel})`}</span>
+          {L.isFoldedOptics ? null : (
+            <span style={{ fontSize: 9, color: t.muted, transition: "color 0.3s" }}>{`(${breathingLabel})`}</span>
+          )}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <span style={{ fontSize: 10, color: t.label, letterSpacing: "0.1em", transition: "color 0.3s" }}>EFL</span>

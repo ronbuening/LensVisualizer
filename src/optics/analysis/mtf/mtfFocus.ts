@@ -17,7 +17,7 @@ import type { PreparedGeometry } from "../../types.js";
 import { MTF_IMAGE_PLANE_DEPTHS } from "./mtfConstants.js";
 import { combineOtfs, geometricOtf, otfMagnitude } from "./mtfMath.js";
 import type { MtfSpot } from "./mtfMath.js";
-import { mtfCurvedLanding } from "./mtfTracing.js";
+import { mtfCurvedLanding, prepareMtfFoldedLanding } from "./mtfTracing.js";
 import type { MtfBundle } from "./mtfTracing.js";
 
 /** One wavelength's traced axial bundle and its incident weight. */
@@ -27,7 +27,7 @@ export interface MtfFocusBundle {
 }
 
 export interface MtfBestFocus {
-  /** Plane shift from the authored image plane, in mm (negative toward the lens). */
+  /** Plane shift from the authored image plane, in mm (positive along the authored image normal). */
   shiftMm: number;
   /** Mean axial MTF over the scored frequencies at the authored plane and at best focus. */
   designScore: number;
@@ -55,7 +55,8 @@ export interface MtfImagePlaneOffset {
  * @returns offset and verdict, or null when there is no infinity focus to compare
  */
 export function mtfImagePlaneOffset(state: PreparedGeometry, support: MtfSupport): MtfImagePlaneOffset | null {
-  if (support.conjugate || isFiniteOnlyFocus(state.lens)) return null;
+  if (support.conjugate || state.traceGeometry.traversal.kind === "generalized" || isFiniteOnlyFocus(state.lens))
+    return null;
   const rearFocalZ = computeCardinalElementsFromState(state)?.points.rearFocal.z;
   const fNumber = fopenAtZoom(state.zoomT, runtimeView(state.lens));
   if (rearFocalZ === undefined || !Number.isFinite(rearFocalZ) || !(fNumber > 0)) return null;
@@ -115,12 +116,34 @@ export function mtfNearestImagePlaneZ(state: PreparedGeometry, bundles?: readonl
 }
 
 /**
+ * @param bundles - aperture-checked axial rays at every sampled wavelength
+ * @returns vertex bounds keeping the plane downstream of every ray's final interaction
+ */
+export function mtfFoldedImagePlaneBounds(bundles?: readonly MtfFocusBundle[]): { min: number; max: number } {
+  let min = -Infinity;
+  let max = Infinity;
+  for (const { bundle } of bundles ?? []) {
+    const plane = bundle.foldedGeometry?.imagePlane;
+    if (!plane) continue;
+    for (const { foldedTrace: trace } of bundle.rays) {
+      if (!trace) continue;
+      const [x, y, z] = trace.hits.at(-1)?.point ?? trace.input.origin;
+      const vertexZ = z - (bundle.imageSurface?.sagAt(x - plane.point[0], y - plane.point[1]) ?? 0);
+      if (trace.terminalDirection[2] > 0) min = Math.max(min, Math.min(plane.point[2], vertexZ));
+      else max = Math.min(max, Math.max(plane.point[2], vertexZ));
+    }
+  }
+  return { min, max };
+}
+
+/**
  * Maximise the mean axial MTF over the scored frequencies by moving one image plane.
  *
  * @param bundles - traced axial bundles (reference wavelength first)
  * @param imagePlaneZ - authored axial image-plane position in mm
  * @param frequencies - scored frequencies in lp/mm (DC is ignored)
  * @param nearestPlaneZ - nearest plane the rays can land on (see `mtfNearestImagePlaneZ`)
+ * @param farthestPlaneZ - upper z bound for a returning beam
  * @returns best plane shift and the scores that justify it, or null when nothing can be scored
  */
 export function findAxialBestFocus(
@@ -128,12 +151,13 @@ export function findAxialBestFocus(
   imagePlaneZ: number,
   frequencies: readonly number[],
   nearestPlaneZ = -Infinity,
+  farthestPlaneZ = Infinity,
 ): MtfBestFocus | null {
   const scored = frequencies.filter((f) => f > 0);
   if (!scored.length || !bundles.length || bundles.some(({ bundle }) => bundle.rays.length < 4)) return null;
   const score = (shift: number) => {
     const reference = landingPoints(bundles[0].bundle, imagePlaneZ + shift);
-    const center = centroid(reference);
+    const center = bundles[0].bundle.referenceAt?.(shift) ?? centroid(reference);
     let missingLanding = false;
     const otfs = bundles.map(({ bundle, weight }, i) => {
       const points = (i === 0 ? reference : landingPoints(bundle, imagePlaneZ + shift)).map((p) => ({
@@ -141,7 +165,7 @@ export function findAxialBestFocus(
         y: p.y - center.y,
         weight: p.weight,
       }));
-      if (bundle.imageSurface && points.length !== bundle.rays.length) missingLanding = true;
+      if ((bundle.imageSurface || bundle.foldedGeometry) && points.length !== bundle.rays.length) missingLanding = true;
       const transmitted = points.reduce((sum, p) => sum + p.weight, 0);
       return { otf: geometricOtf(points, scored, "x"), weight: weight * transmitted };
     });
@@ -149,13 +173,19 @@ export function findAxialBestFocus(
     const values = otfMagnitude(combineOtfs(otfs));
     return values.reduce((sum, v) => sum + v, 0) / values.length;
   };
-  const range = searchRange(bundles, imagePlaneZ);
-  // The authored plane is always a candidate, so the nearest plane never excludes a zero shift.
-  const nearest = Math.max(range.nearest, Math.min(0, nearestPlaneZ - imagePlaneZ));
+  const folded = bundles[0].bundle.foldedGeometry !== undefined;
+  const minShift = folded ? nearestPlaneZ - imagePlaneZ : Math.min(0, nearestPlaneZ - imagePlaneZ);
+  const maxShift = folded ? farthestPlaneZ - imagePlaneZ : Math.max(0, farthestPlaneZ - imagePlaneZ);
+  const range = folded
+    ? foldedSearchRange(bundles, imagePlaneZ, minShift, maxShift)
+    : searchRange(bundles, imagePlaneZ);
+  if (!range) return null;
+  const nearest = Math.max(range.nearest, minShift);
+  const farthest = Math.min(range.farthest, maxShift);
   const designScore = score(0);
   // Scan the whole range first: spherical aberration can split the score into separate peaks.
-  const step = (range.farthest - nearest) / (SCAN_SAMPLES - 1);
-  let best = { shift: 0, value: designScore };
+  const step = (farthest - nearest) / (SCAN_SAMPLES - 1);
+  let best = folded ? { shift: nearest, value: -Infinity } : { shift: 0, value: designScore };
   for (let i = 0; i < SCAN_SAMPLES; i++) {
     const shift = nearest + i * step;
     const value = score(shift);
@@ -163,7 +193,7 @@ export function findAxialBestFocus(
   }
   // Golden-section refinement inside the best sample's neighborhood.
   let lo = Math.max(best.shift - step, nearest);
-  let hi = Math.min(best.shift + step, range.farthest);
+  let hi = Math.min(best.shift + step, farthest);
   let a = hi - GOLDEN * (hi - lo);
   let b = lo + GOLDEN * (hi - lo);
   let fa = score(a);
@@ -186,10 +216,45 @@ export function findAxialBestFocus(
   const refinedShift = (lo + hi) / 2;
   const refinedValue = score(refinedShift);
   if (refinedValue > best.value) best = { shift: refinedShift, value: refinedValue };
+  if (folded && !Number.isFinite(best.value)) return null;
   // Never report a plane worse than the authored one.
   return best.value > designScore
     ? { shiftMm: best.shift, designScore, bestScore: best.value }
     : { shiftMm: 0, designScore, bestScore: designScore };
+}
+
+/** Search about the real crossings of the final physical legs, without stretching the scan to the authored plane. */
+function foldedSearchRange(
+  bundles: readonly MtfFocusBundle[],
+  imagePlaneZ: number,
+  minShift: number,
+  maxShift: number,
+): { nearest: number; farthest: number } | null {
+  let first = Infinity;
+  let last = -Infinity;
+  for (const { bundle } of bundles) {
+    const plane = bundle.foldedGeometry?.imagePlane;
+    if (!plane) continue;
+    for (const { foldedTrace: trace } of bundle.rays) {
+      if (!trace) continue;
+      const hit = trace.hits.at(-1)?.point ?? trace.input.origin;
+      const x = hit[0] - plane.point[0];
+      const y = hit[1] - plane.point[1];
+      const [dx, dy, dz] = trace.terminalDirection;
+      const transverseSpeedSquared = dx ** 2 + dy ** 2;
+      if (!(transverseSpeedSquared > 1e-18)) continue;
+      const distance = -(x * dx + y * dy) / transverseSpeedSquared;
+      if (!(distance >= 0)) continue;
+      const sag = bundle.imageSurface?.sagAt(x + distance * dx, y + distance * dy) ?? 0;
+      const shift = hit[2] + distance * dz - sag - imagePlaneZ;
+      if (!(shift >= minShift && shift <= maxShift) || !Number.isFinite(shift)) continue;
+      first = Math.min(first, shift);
+      last = Math.max(last, shift);
+    }
+  }
+  if (first > last) return null;
+  const margin = Math.max(MIN_SEARCH_MARGIN_MM, 0.25 * (last - first));
+  return { nearest: first - margin, farthest: last + margin };
 }
 
 /**
@@ -199,6 +264,17 @@ export function findAxialBestFocus(
  * @returns projected x/y points, or an empty array if any curved landing is missing or behind its ray
  */
 export function landingPoints(bundle: MtfBundle, planeZ: number): MtfSpot[] {
+  const geometry = bundle.foldedGeometry;
+  if (geometry) {
+    const land = prepareMtfFoldedLanding(geometry, planeZ - geometry.imagePlane.point[2]);
+    const points: MtfSpot[] = [];
+    for (const { foldedTrace, weight } of bundle.rays) {
+      const point = foldedTrace && land(foldedTrace);
+      if (!point) return [];
+      points.push({ ...point, weight });
+    }
+    return points;
+  }
   const shape = bundle.imageSurface ?? null;
   if (shape !== null) {
     const points: MtfSpot[] = [];

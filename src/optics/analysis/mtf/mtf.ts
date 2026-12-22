@@ -30,21 +30,32 @@ import {
 import { combineOtfs, geometricOtf, otfMagnitude } from "./mtfMath.js";
 import type { ComplexOtf, MtfSpot } from "./mtfMath.js";
 import {
+  aimMtfStopLattice,
   findMtfFieldFootprint,
   prepareMtfFieldLaunch,
   traceMtfStopBundle,
+  traceMtfLattice,
   traceMtfLaunchPlaneBundle,
   mtfAimSpectrum,
   mtfImagePoint,
   mtfLaunchRay,
   mtfTraceOptions,
+  mtfUsesDesignReference,
+  mtfStopAimIsAchromatic,
 } from "./mtfTracing.js";
 import type { MtfBundle, MtfFieldLaunch, MtfOpenBorders } from "./mtfTracing.js";
 import type { AimedStopLattice } from "../pupils/aimedPupil.js";
 import { expandMtfFootprint } from "./mtfFootprint.js";
 import type { MtfFootprint } from "./mtfFootprint.js";
 import { shearedOtf } from "./mtfShearedOtf.js";
-import { findAxialBestFocus, mtfImagePlaneOffset, mtfNearestImagePlaneZ } from "./mtfFocus.js";
+import {
+  findAxialBestFocus,
+  mtfImagePlaneOffset,
+  mtfNearestImagePlaneZ,
+  mtfFoldedImagePlaneBounds,
+  landingPoints,
+} from "./mtfFocus.js";
+import type { MtfFocusBundle } from "./mtfFocus.js";
 import { traceWorkingFNumber } from "../summary/fNumbers.js";
 import { traceEngineRay } from "../../trace/rayAdapters.js";
 import {
@@ -94,6 +105,9 @@ interface MtfJobContext {
   ladder: readonly number[];
   /** Axial image-plane position every field is evaluated on, in mm. */
   imagePlaneZ: number;
+  /** Folded stop bundles from this job's axial focus search, in spectral order. */
+  axialFocusBundles?: readonly MtfFocusBundle[];
+  achromaticStopAim: boolean;
 }
 
 /**
@@ -198,13 +212,16 @@ export function assessUnresolvedFlux(
   unknownFluxFraction: number,
   method: MtfMethod,
   inBeam: number | null = null,
+  folded = false,
 ): MtfUnresolvedFlux {
   if (unknownFluxFraction > MTF_MAX_UNKNOWN_FLUX) return { acceptable: false, note: null };
   if (unresolvedRays === 0) return { acceptable: true, note: null };
   const share = `${(unknownFluxFraction * 100).toFixed(2)}% of flux`;
   const qualification =
     method === "geometric"
-      ? `MTF error ≤ ${(2 * unknownFluxFraction).toFixed(3)}`
+      ? folded
+        ? `MTF error from omitted flux ≤ ${(Math.ceil(2000 * unknownFluxFraction) / 1000).toFixed(3)}`
+        : `MTF error ≤ ${(2 * unknownFluxFraction).toFixed(3)}`
       : "the diffraction estimate does not account for this flux";
   if (inBeam === null)
     return {
@@ -231,7 +248,7 @@ interface WeightedOtf {
 }
 
 export type MtfGridOutcome =
-  | { kind: "curves"; field: MtfFieldResult; openBorders?: MtfOpenBorders }
+  | { kind: "curves"; field: MtfFieldResult; openBorders?: MtfOpenBorders; maxLandingStepMm?: number }
   | { kind: "unavailable"; field: MtfFieldResult; refine: boolean };
 
 /** Real per-frequency response on both cuts, with the weight it carries in a spectral mean. */
@@ -256,9 +273,50 @@ type MtfFieldSampling =
   /** On the launch plane over a footprint, for a field launched from the bounding sphere. */
   | { kind: "launch-plane"; footprint: MtfFootprint };
 
+function messageWithOffPath(field: MtfFieldResult, message: string): string {
+  const offPath = field.designPathBlocks?.offPath ?? 0;
+  return offPath ? `${message} ${offPath} off-path pupil samples were excluded from the transmitted beam.` : message;
+}
+
+/** Largest landing difference along either OTF cut between edge-adjacent lit cells. */
+function maxLandingStep(bundle: MtfBundle): number {
+  const { columns, rows, rays } = bundle;
+  const cells = new Array<MtfSpot | undefined>(columns * rows);
+  for (const ray of rays) if (ray.weight > 0) cells[ray.row * columns + ray.column] = ray;
+  let step = 0;
+  for (const ray of rays) {
+    if (!(ray.weight > 0)) continue;
+    const i = ray.row * columns + ray.column;
+    const right = ray.column + 1 < columns ? cells[i + 1] : undefined;
+    const above = ray.row + 1 < rows ? cells[i + columns] : undefined;
+    if (right) step = Math.max(step, Math.abs(ray.x - right.x), Math.abs(ray.y - right.y));
+    if (above) step = Math.max(step, Math.abs(ray.x - above.x), Math.abs(ray.y - above.y));
+  }
+  return step;
+}
+
 /** Field note for a field sampled on the launch plane. */
 const MTF_LAUNCH_PLANE_NOTE =
   "This field launches from the bounding sphere, which the stop lattice does not cover: its pupil is sampled in equal cells of the launch plane, not evenly on the stop.";
+
+function reuseAxialFocusBundle(
+  context: MtfJobContext,
+  launch: MtfFieldLaunch,
+  size: number,
+  lineIndex: number,
+  reference?: MtfSpot,
+): MtfBundle | null {
+  const bundle = context.axialFocusBundles?.[lineIndex]?.bundle;
+  if (launch.fieldAngleDeg !== 0 || bundle?.columns !== size) return null;
+  if (context.imagePlaneZ === context.state.imgZ) return bundle;
+  // A different plane may recover a failed landing. Retrace when the set of lit cells could change.
+  if (bundle.failed) return null;
+  const chief = reference ?? launch.referenceAt?.(context.imagePlaneZ - context.state.imgZ);
+  if (!chief) return null;
+  const points = landingPoints(bundle, context.imagePlaneZ);
+  if (points.length !== bundle.rays.length) return null;
+  return { ...bundle, chief, rays: bundle.rays.map((ray, index) => ({ ...ray, ...points[index] })) };
+}
 
 function* fieldAtGrid(
   context: MtfJobContext,
@@ -269,13 +327,14 @@ function* fieldAtGrid(
   phase: Pick<Extract<MtfPhase, { kind: "field" }>, "fieldIndex" | "fieldCount">,
 ): Generator<MtfPhase, MtfGridOutcome> {
   const { state, options, support } = context;
+  const folded = state.traceGeometry.traversal.kind === "generalized";
   const field = emptyMtfField(target.fraction, target);
   field.gridSize = size;
   field.pupilSampling = sampling.kind;
   if (sampling.kind === "launch-plane") field.notes.push(MTF_LAUNCH_PLANE_NOTE);
   const unavailable = (reason: MtfUnavailableReason, message: string, refine = false): MtfGridOutcome => ({
     kind: "unavailable",
-    field: markUnavailable(field, reason, message),
+    field: markUnavailable(field, reason, messageWithOffPath(field, message)),
     refine,
   });
   const openBorders: MtfOpenBorders = { x: false, y0: false, y1: false };
@@ -290,15 +349,36 @@ function* fieldAtGrid(
   const fluxWeights = [];
   /** Wavelengths no ray reaches at this grid. */
   let darkLines = 0;
+  let maxLandingStepMm = 0;
+  const shareAim = context.achromaticStopAim && launch.aim && "annularSeed" in launch.aim && launch.aim.annularSeed;
+  const designHeight = folded ? launch.referenceAt?.(0) : null;
+  let sharedLattice: AimedStopLattice | null | undefined;
+  const radial =
+    !folded &&
+    target.fieldAngleDeg === 0 &&
+    mtfUsesDesignReference(state) &&
+    state.lens.imageSurface?.kind !== "cylindrical";
   for (const [index, line] of support.spectralLines.entries()) {
     yield { kind: "field", ...phase, gridSize: size, lineIndex: index + 1, lineCount: support.spectralLines.length };
     let bundle: MtfBundle | null;
     if (sampling.kind === "stop") {
-      bundle = traceMtfStopBundle(state, options, support, launch, size, line, context.imagePlaneZ, {
-        reference: commonReference,
-        coarse: sampling.lattices.get(index),
-      });
-      if (bundle?.lattice) sampling.lattices.set(index, bundle.lattice);
+      const reused = reuseAxialFocusBundle(context, launch, size, index, commonReference);
+      const aimIndex = shareAim ? 0 : index;
+      const focusLattice = launch.fieldAngleDeg === 0 ? context.axialFocusBundles?.[index]?.bundle.lattice : null;
+      const lattice =
+        reused?.lattice ??
+        (shareAim ? sharedLattice : null) ??
+        (focusLattice?.cellsAcross === size ? focusLattice : null) ??
+        aimMtfStopLattice(state, options, support, launch, size, line, sampling.lattices.get(aimIndex));
+      if (shareAim) sharedLattice ??= lattice;
+      if (lattice) sampling.lattices.set(aimIndex, lattice);
+      bundle =
+        reused ??
+        (lattice &&
+          traceMtfLattice(state, options, support, launch, lattice, line, context.imagePlaneZ, {
+            reference: commonReference,
+            retainFinalLegs: false,
+          }));
     } else {
       bundle = traceMtfLaunchPlaneBundle(
         state,
@@ -312,10 +392,19 @@ function* fieldAtGrid(
         { reference: commonReference },
       );
     }
-    if (!bundle) return unavailable("chief-ray-failed", "No valid chief ray reaches the image plane.");
+    if (!bundle) return unavailable("chief-ray-failed", noImageReferenceMessage(state));
     chiefClipped ??= bundle.chiefClipped;
     commonReference ??= bundle.chief;
-    field.imageHeightMm = Math.hypot(commonReference.x, commonReference.y);
+    const designReference = designHeight ?? (folded ? null : launch.referenceAt?.(0)) ?? commonReference;
+    field.imageHeightMm = Math.hypot(designReference.x, designReference.y);
+    if (bundle.cellClasses) {
+      const blocks = (field.designPathBlocks ??= { obstructed: 0, vignetted: 0, offPath: 0 });
+      for (const value of bundle.cellClasses) {
+        if (value === "obstructed") blocks.obstructed++;
+        else if (value === "vignetted") blocks.vignetted++;
+        else if (value === "stray-path") blocks.offPath++;
+      }
+    }
     field.validRays += bundle.rays.length;
     field.blockedRays += bundle.blocked;
     field.failedRays += bundle.failed;
@@ -357,11 +446,15 @@ function* fieldAtGrid(
       continue;
     }
     // One translation for the entire spectrum preserves lateral color and a common physical plane.
+    if (folded) maxLandingStepMm = Math.max(maxLandingStepMm, maxLandingStep(bundle));
     const reference = commonReference;
     const points = bundle.rays.map((p) => ({ x: p.x - reference.x, y: p.y - reference.y, weight: p.weight }));
-    sagittal.push({ otf: geometricOtf(points, context.frequencies, "x"), weight });
-    tangential.push({ otf: geometricOtf(points, context.frequencies, "y"), weight });
+    const otf = geometricOtf(points, context.frequencies, "x");
+    sagittal.push({ otf, weight });
+    tangential.push({ otf: radial ? otf : geometricOtf(points, context.frequencies, "y"), weight });
   }
+  const offPathNote = messageWithOffPath(field, "").trim();
+  if (offPathNote) field.notes.push(offPathNote);
   // No ray at all reaches the image at any wavelength: a finer grid may still find a thin beam. Light at some wavelengths
   // and none at others is too little pupil for this grid.
   if (darkLines === support.spectralLines.length)
@@ -374,6 +467,7 @@ function* fieldAtGrid(
     field.unknownFluxFraction,
     options.method,
     field.unresolvedInBeamRays,
+    folded,
   );
   // A finer grid can resolve a beam edge this one cannot, so the ladder goes on.
   if (!unresolved.acceptable) {
@@ -393,7 +487,7 @@ function* fieldAtGrid(
   field.sagittal = otfMagnitude(combineOtfs(sagittal));
   field.tangential = otfMagnitude(combineOtfs(tangential));
   if (limits.length) field.diffractionLimit = combineLimits(limits);
-  return { kind: "curves", field, openBorders };
+  return folded ? { kind: "curves", field, openBorders, maxLandingStepMm } : { kind: "curves", field, openBorders };
 }
 
 /* ── Convergence ── */
@@ -404,7 +498,12 @@ function* fieldAtGrid(
  * The highest frequency whose running maximum change stays in tolerance is reported in
  * frequency order so higher-frequency charts can show where sampling noise begins.
  */
-function applyConvergence(field: MtfFieldResult, previous: MtfFieldResult | null, frequencies: readonly number[]) {
+function applyConvergence(
+  field: MtfFieldResult,
+  previous: MtfFieldResult | null,
+  frequencies: readonly number[],
+  boundedBand: boolean,
+) {
   const tolerance = formatMtfTolerance();
   if (!previous) {
     field.status = "unconverged";
@@ -418,12 +517,17 @@ function applyConvergence(field: MtfFieldResult, previous: MtfFieldResult | null
     ),
   );
   let band = deltas.filter((_, i) => frequencies[i] > 0 && frequencies[i] <= MTF_CONVERGENCE_BAND_LPMM);
+  if (!band.length && boundedBand && frequencies.some((f) => f > 0)) {
+    field.status = "unconverged";
+    field.message = `No requested positive frequency is in the convergence band (through ${MTF_CONVERGENCE_BAND_LPMM} lp/mm).`;
+    return;
+  }
   if (!band.length) band = deltas.filter((_, i) => frequencies[i] > 0);
   field.maxDelta = Math.max(...(band.length ? band : deltas));
   let through: number | null = null;
   const orderedIndices = frequencies.map((_, i) => i).sort((a, b) => frequencies[a] - frequencies[b]);
   for (const i of orderedIndices) {
-    if (!(deltas[i] <= MTF_CONVERGENCE_TOLERANCE)) break;
+    if ((boundedBand && frequencies[i] > MTF_CONVERGENCE_BAND_LPMM) || !(deltas[i] <= MTF_CONVERGENCE_TOLERANCE)) break;
     through = frequencies[i];
   }
   field.convergedThroughLpMm = through;
@@ -432,6 +536,42 @@ function applyConvergence(field: MtfFieldResult, previous: MtfFieldResult | null
     field.status === "converged"
       ? `Sampling converged within ${tolerance} MTF.`
       : `Sampling has not converged within ${tolerance} MTF.`;
+}
+
+/** Require four samples per phase cycle on both grids used to confirm convergence. */
+function applyFoldedSampling(
+  field: MtfFieldResult,
+  frequencies: readonly number[],
+  currentStep: number,
+  previousStep: number,
+) {
+  // Use the unwrapped phase 2πνΔx (or 2πνΔy), including steps that are whole cycles.
+  // The quarter-cycle threshold leaves room for curvature between cell centers.
+  let firstUnderSampled = Infinity;
+  let firstUnconfirmed = Infinity;
+  for (const frequency of frequencies) {
+    if (2 * Math.PI * frequency * currentStep > Math.PI / 2) firstUnderSampled = Math.min(firstUnderSampled, frequency);
+    if (frequency <= MTF_CONVERGENCE_BAND_LPMM && 2 * Math.PI * frequency * previousStep > Math.PI / 2)
+      firstUnconfirmed = Math.min(firstUnconfirmed, frequency);
+  }
+  const first = Math.min(firstUnderSampled, firstUnconfirmed);
+  if (!Number.isFinite(first)) return;
+  if (field.convergedThroughLpMm !== null && field.convergedThroughLpMm >= first) {
+    const resolved = frequencies.filter((f) => f < first);
+    field.convergedThroughLpMm = resolved.length ? Math.max(...resolved) : null;
+  }
+  if (first <= MTF_CONVERGENCE_BAND_LPMM) {
+    field.status = "unconverged";
+    field.message = "Pupil sampling has not resolved the requested phase variation.";
+  }
+  if (Number.isFinite(firstUnderSampled))
+    field.notes.push(
+      `Unwrapped phase changes by more than a quarter cycle between neighboring lit pupil cells at ${firstUnderSampled} lp/mm and above.`,
+    );
+  if (firstUnconfirmed < firstUnderSampled)
+    field.notes.push(
+      `The preceding grid undersampled phase at ${firstUnconfirmed} lp/mm and above, so it cannot confirm convergence there.`,
+    );
 }
 
 /**
@@ -460,8 +600,12 @@ function* refineMtfFieldSteps(
   ladder: readonly number[],
   evaluate: (size: number) => MtfGridOutcome | Generator<MtfPhase, MtfGridOutcome>,
   frequencies: readonly number[],
+  boundedBand = false,
 ): Generator<MtfFieldStep, void> {
+  const sparseBand = new Set(frequencies.filter((f) => f > 0 && f <= MTF_CONVERGENCE_BAND_LPMM)).size === 1;
   let previous: MtfFieldResult | null = null;
+  let previousLandingStep = 0;
+  let previousComparisonPassed = false;
   /** The last failed level since the last curve. */
   let failed: { size: number; message: string } | null = null;
   const explain = (field: MtfFieldResult) => {
@@ -474,6 +618,7 @@ function* refineMtfFieldSteps(
     const evaluation = evaluate(size);
     const outcome = "kind" in evaluation ? evaluation : yield* evaluation;
     if (outcome.kind === "unavailable") {
+      previousComparisonPassed = false;
       failed = { size, message: outcome.field.message };
       if (!outcome.refine) {
         if (previous) explain(previous);
@@ -483,8 +628,24 @@ function* refineMtfFieldSteps(
       yield previous ?? outcome.field;
       continue;
     }
+    const adjacent = previous !== null && failed === null;
     failed = null;
-    applyConvergence(outcome.field, previous, frequencies);
+    applyConvergence(outcome.field, previous, frequencies, boundedBand);
+    if (outcome.maxLandingStepMm !== undefined) {
+      applyFoldedSampling(outcome.field, frequencies, outcome.maxLandingStepMm, previousLandingStep);
+      previousLandingStep = outcome.maxLandingStepMm;
+      if (sparseBand) {
+        const passed = adjacent && outcome.field.status === "converged";
+        if (outcome.field.status === "converged" && !(passed && previousComparisonPassed)) {
+          outcome.field.status = "unconverged";
+          outcome.field.convergedThroughLpMm = frequencies.includes(0) ? 0 : null;
+          outcome.field.message = "Sparse-frequency convergence needs a second consecutive grid comparison.";
+        }
+        previousComparisonPassed = passed;
+      }
+    }
+    // Landing steps describe the sampled grids only. A failed phase check at one frequency
+    // can still leave lower frequencies to certify, and finer grids can change those values.
     yield outcome.field;
     if (outcome.field.status === "converged") return;
     previous = outcome.field;
@@ -512,7 +673,7 @@ function* traceField(
     yield markUnavailable(
       emptyMtfField(target.fraction, target),
       "chief-ray-failed",
-      "No valid chief ray reaches this image height.",
+      mtfUsesDesignReference(state) ? noImageReferenceMessage(state) : "No valid chief ray reaches this image height.",
     );
     return;
   }
@@ -522,6 +683,7 @@ function* traceField(
       context.ladder,
       (size) => fieldAtGrid(context, target, launch, sampling, size, phase),
       context.frequencies,
+      mtfUsesDesignReference(state),
     );
     return;
   }
@@ -634,28 +796,62 @@ function* resolveMtfFocus(context: MtfJobContext, axial: MtfAxialBeam | null): G
       const planeZ = state.imgZ + options.heldFocusShiftMm;
       if (!Number.isFinite(options.heldFocusShiftMm) || !Number.isFinite(planeZ))
         throw new RangeError("Held MTF image-plane shift must be finite.");
-      if (planeZ < mtfNearestImagePlaneZ(state, bundles))
+      if (state.traceGeometry.traversal.kind === "generalized") {
+        const bounds = mtfFoldedImagePlaneBounds(bundles);
+        if (
+          planeZ < bounds.min ||
+          planeZ > bounds.max ||
+          bundles?.some(({ bundle }) => landingPoints(bundle, planeZ).length !== bundle.rays.length)
+        )
+          throw new RangeError("Held MTF image plane is outside the final physical ray legs.");
+      } else if (planeZ < mtfNearestImagePlaneZ(state, bundles)) {
         throw new RangeError("Held MTF image plane lies in front of the last surface.");
+      }
     }
     return focus;
   };
   if (!axial) return checkedFocus();
   const { launch, footprint } = axial;
   const size = Math.min(MTF_FOCUS_GRID, context.ladder.at(-1) ?? MTF_FOCUS_GRID);
-  const bundles = [];
+  const bundles: MtfFocusBundle[] = [];
+  const folded = state.traceGeometry.traversal.kind === "generalized";
+  const shareAim = context.achromaticStopAim && launch.aim && "annularSeed" in launch.aim && launch.aim.annularSeed;
+  const lattice = shareAim ? aimMtfStopLattice(state, options, support, launch, size, support.spectralLines[0]) : null;
   for (const [index, line] of support.spectralLines.entries()) {
     const bundle = footprint
       ? traceMtfLaunchPlaneBundle(state, options, support, launch, footprint, size, line, state.imgZ)
-      : traceMtfStopBundle(state, options, support, launch, size, line, state.imgZ);
+      : lattice
+        ? traceMtfLattice(state, options, support, launch, lattice, line)
+        : traceMtfStopBundle(state, options, support, launch, size, line, state.imgZ);
     yield { kind: "focus", lineIndex: index + 1, lineCount: support.spectralLines.length };
     if (!bundle) return checkedFocus();
     bundles.push({ bundle, weight: line.weight });
   }
+  if (folded && !footprint && options.heldFocusShiftMm === undefined) context.axialFocusBundles = bundles;
+  if (
+    folded &&
+    bundles.some(
+      ({ bundle }) =>
+        bundle.rays.length < MTF_MIN_RAYS ||
+        mtfUnresolvedFluxFraction([
+          {
+            weight: 1,
+            transmittedWeight: bundle.rays.reduce((sum, ray) => sum + ray.weight, 0),
+            unresolvedInBeamWeight: bundle.unresolvedInBeamWeight,
+          },
+        ]) > MTF_MAX_UNKNOWN_FLUX,
+    )
+  )
+    return checkedFocus(bundles);
+
+  const bounds = folded ? mtfFoldedImagePlaneBounds(bundles) : undefined;
   const best = findAxialBestFocus(
     bundles,
     state.imgZ,
     MTF_FOCUS_FREQUENCIES,
-    state.lens.imageSurface === null ? mtfNearestImagePlaneZ(state) : mtfNearestImagePlaneZ(state, bundles),
+    bounds?.min ??
+      (state.lens.imageSurface === null ? mtfNearestImagePlaneZ(state) : mtfNearestImagePlaneZ(state, bundles)),
+    bounds?.max,
   );
   if (!best) return checkedFocus(bundles);
   focus.bestAxialShiftMm = best.shiftMm;
@@ -673,7 +869,15 @@ function* resolveMtfFocus(context: MtfJobContext, axial: MtfAxialBeam | null): G
 
 /* ── Job ── */
 
-function outsideModelMessage(geometry: MtfFieldGeometry): string {
+function noImageReferenceMessage(state: PreparedGeometry): string {
+  return mtfUsesDesignReference(state)
+    ? "No complete field reference reaches the image plane along the design path."
+    : "No valid chief ray reaches the image plane.";
+}
+
+function outsideModelMessage(state: PreparedGeometry, geometry: MtfFieldGeometry): string {
+  if (mtfUsesDesignReference(state))
+    return `Outside the modeled field: the complete field reference reaches ${geometry.modeledEdgeHeightMm.toFixed(1)} mm.`;
   return `Outside the modeled field: beyond ${geometry.modeledEdgeHeightMm.toFixed(1)} mm the model's clear apertures pass no light, or no chief ray to place it by.`;
 }
 
@@ -690,10 +894,17 @@ export function resolveMtfGeometry(request: AnalysisRequest, settings: MtfReques
   const options = resolveMtfOptions(request, settings);
   const support = assessMtfSupport(request, settings);
   if (!support.available) return null;
-  return resolveMtfFieldGeometry(state, mtfModeledHalfField(state), mtfChiefHeight(state, options, support), {
-    reference: mtfChiefHeight(state, options, support, false),
-    beam: mtfBeamHeight(state, options, support),
-  });
+  return resolveMtfFieldGeometry(
+    state,
+    mtfModeledHalfField(state),
+    mtfChiefHeight(state, options, support),
+    mtfUsesDesignReference(state)
+      ? undefined
+      : {
+          reference: mtfChiefHeight(state, options, support, false),
+          beam: mtfBeamHeight(state, options, support),
+        },
+  );
 }
 
 /**
@@ -744,6 +955,7 @@ export function* computeMtfSteps(
     frequencies,
     ladder: MTF_GRID_LADDER.filter((size) => size <= cap),
     imagePlaneZ: state.imgZ,
+    achromaticStopAim: state.traceGeometry.traversal.kind === "generalized" && mtfStopAimIsAchromatic(state),
   };
   // Heights past the chief's own clip are placed by the chief traced through every surface.
   const referenceHeight = mtfChiefHeight(state, options, support, false);
@@ -751,23 +963,34 @@ export function* computeMtfSteps(
   const geometry =
     cache?.geometry !== undefined
       ? cache.geometry
-      : resolveMtfFieldGeometry(state, mtfModeledHalfField(state), mtfChiefHeight(state, options, support), {
-          reference: referenceHeight,
-          beam: mtfBeamHeight(state, options, support),
-        });
+      : resolveMtfFieldGeometry(
+          state,
+          mtfModeledHalfField(state),
+          mtfChiefHeight(state, options, support),
+          mtfUsesDesignReference(state)
+            ? undefined
+            : {
+                reference: referenceHeight,
+                beam: mtfBeamHeight(state, options, support),
+              },
+        );
   if (cache) cache.geometry = geometry;
   result.geometry = geometry;
   yield { phase: { kind: "geometry" } };
   if (!geometry) {
     result.fields = fractions.map((fraction) =>
-      markUnavailable(emptyMtfField(fraction), "chief-ray-failed", "No valid chief ray reaches the image plane."),
+      markUnavailable(emptyMtfField(fraction), "chief-ray-failed", noImageReferenceMessage(state)),
     );
     return result;
   }
   const targets = resolveMtfFieldTargets(state, geometry, fractions, referenceHeight, !support.conjugate);
   result.fields = targets.map((target) =>
     target.outsideModel
-      ? markUnavailable(emptyMtfField(target.fraction, target), "outside-modeled-field", outsideModelMessage(geometry))
+      ? markUnavailable(
+          emptyMtfField(target.fraction, target),
+          "outside-modeled-field",
+          outsideModelMessage(state, geometry),
+        )
       : emptyMtfField(target.fraction, target),
   );
   yield { phase: { kind: "focus", lineIndex: 0, lineCount: support.spectralLines.length } };

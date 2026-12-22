@@ -162,10 +162,10 @@ export default function SharedSlidersBar({
   const focusedEflDiffersA = Math.abs(dynamicEflA - infinityEflA) > 0.1;
   const focusedEflDiffersB = Math.abs(dynamicEflB - infinityEflB) > 0.1;
   const zoomReadoutA = LA.isZoom
-    ? `${infinityEflA.toFixed(0)} mm${showEffectiveFocalLength && focusedEflDiffersA ? ` (eff. ${dynamicEflA.toFixed(1)} mm)` : ""}`
+    ? `${infinityEflA.toFixed(0)} mm${showEffectiveFocalLength && focusedEflDiffersA ? ` (eff. ${dynamicEflA.toFixed(LA.isFoldedOptics ? 2 : 1)} mm)` : ""}`
     : "\u2014";
   const zoomReadoutB = LB.isZoom
-    ? `${infinityEflB.toFixed(0)} mm${showEffectiveFocalLength && focusedEflDiffersB ? ` (eff. ${dynamicEflB.toFixed(1)} mm)` : ""}`
+    ? `${infinityEflB.toFixed(0)} mm${showEffectiveFocalLength && focusedEflDiffersB ? ` (eff. ${dynamicEflB.toFixed(LB.isFoldedOptics ? 2 : 1)} mm)` : ""}`
     : "\u2014";
   const bothZoom = LA.isZoom && LB.isZoom;
   const zoomLens = LA.isZoom ? LA : LB.isZoom ? LB : null;
@@ -411,7 +411,9 @@ export default function SharedSlidersBar({
                 {movementAvailabilityA.focus &&
                   (finiteA || focusPair.focusA > FOCUS_INFINITY_CUTOFF) &&
                   focusedEflDiffersA && (
-                    <span style={{ opacity: 0.7 }}>{textRun(" (", dynamicEflA.toFixed(1), " mm)")}</span>
+                    <span style={{ opacity: 0.7 }}>
+                      {textRun(" (", dynamicEflA.toFixed(LA.isFoldedOptics ? 2 : 1), " mm)")}
+                    </span>
                   )}
               </span>
               <span>
@@ -426,7 +428,9 @@ export default function SharedSlidersBar({
                 {movementAvailabilityB.focus &&
                   (finiteB || focusPair.focusB > FOCUS_INFINITY_CUTOFF) &&
                   focusedEflDiffersB && (
-                    <span style={{ opacity: 0.7 }}>{textRun(" (", dynamicEflB.toFixed(1), " mm)")}</span>
+                    <span style={{ opacity: 0.7 }}>
+                      {textRun(" (", dynamicEflB.toFixed(LB.isFoldedOptics ? 2 : 1), " mm)")}
+                    </span>
                   )}
               </span>
             </>

@@ -13,7 +13,8 @@ enforced by the type system — if `npm run typecheck` passes, the wiring is com
    `{ id: "yourTab", label: "YOUR TAB", description: "…" }` to `ANALYSIS_TABS` (labels are ALL
    CAPS; order in this array is display order). `description` is the one-sentence tooltip on the
    desktop dock button. The dock distributes analysis tabs across two rows and reserves the final
-   column for a double-height ZOOM button (currently five analysis columns plus ZOOM).
+   column for ZOOM (currently five analysis columns plus that column). A tab with `dock: "zoom-column"` sits under
+   ZOOM instead of in the rows, as FIELD MAP does; only one tab can, and the one-row `strip` lists it with the rest.
 3. **Display component** — new file `src/components/display/analysis/YourTab.tsx`. Copy the
    structure of an existing simple tab (`FocusBreathingTab.tsx` or `VignettingTab.tsx` are good
    models; `OpticalSummaryTab.tsx` shows the metric-row pattern via `AnalysisMetricRow` from
@@ -21,9 +22,20 @@ enforced by the type system — if `npm run typecheck` passes, the wiring is com
 4. **Renderer** — `src/components/layout/lensDiagram/analysisTabRenderers.tsx`: add an entry to
    `ANALYSIS_TAB_RENDERERS`. It is a `Record<AnalysisTabId, AnalysisTabRenderer>`, so typecheck
    FAILS until you add your entry — this is the safety net.
-5. **Movement support** — register its analysis sections in `AnalysisDrawerContent.tsx` and add
+5. **Movement support** — register its analysis sections in `useAnalysisSession.ts` and add
    new section ids to `analysisMovementSupport.ts`. Only register movement-aware support after
    fixed-sensor fixtures pass; otherwise the drawer suppresses the tab during active movement.
+
+## Optional: A Comparison Layout
+
+The comparison workspace shows any tab as its single-lens renderer once per lens. To give a tab one control row and
+aligned rows instead, add a `Body` to `COMPARISON_TABS` in `src/comparison/analysis/comparisonTabs.ts`. It receives
+both lenses' feeds and sessions and returns a `ComparisonTabFrame`. Split the tab into a per-lens model hook and
+section components first, as MTF does (`mtf/useMtfTabModel.ts`, `mtf/MtfSections.tsx`), and call both lenses' data
+hooks at the top of the body (`COMPARISON_ANALYSIS_PLAN.md`, Constraints). Set `overlay: true` only when the body
+draws both lenses on one chart for `presentation === "overlay"`; the workspace then enables the Overlay toggle. A tab
+whose result is lines against one x value needs only a reader in `tabOverlays.ts` and a three-line body in
+`tabComparisons.tsx` on `OverlayComparison`.
 
 ## What Your Renderer Receives
 
@@ -78,7 +90,7 @@ the prepared state / slider inputs you actually use.
   its identity includes shift, tilt, pivot, focus and both aperture radii. Reuse its perspective trace context
   to retain one sensor-target solve per point across families, including failures. The shared policy in
   `analysis/perspectiveAnalysisSampling.ts` retains signed top/center/bottom interactive fields and denser
-  settled fields. Explicit standalone sampling keeps its own defaults. Preserve movement/folded guards;
+  settled fields. Explicit standalone sampling keeps its own defaults. Use the per-section availability registry;
   an unavailable fixed-sensor result must never fall back to centered analysis. Distortion stays scene-locked:
   its sensor solves are deliberately null. Chromatic locks only its reference channel to the sensor; other channels
   trace that shared scene direction. Vignetting must use the request's original perspective context and its
@@ -95,7 +107,7 @@ the prepared state / slider inputs you actually use.
   with scaled radii. `useMtfComputation` serializes controls for the worker, which reconstructs the request;
   do not serialize prepared geometry or its caches. Preserve the worker's debounce, cancellation, progress,
   field-cache and chart-only reuse behavior. MTF has no context accessor or job-table entry, and comparison
-  mode uses the shared renderer. Preserve its movement/folded guards and verified kernels.
+  mode uses the shared renderer. Use per-section availability and `assessMtfSupport` for MTF prerequisites.
 - Aspheric comparison is an element overlay, with no job/context accessor. Its request-facing element
   resolution lives in `analysis/asphericComparison/`; scalar/surface helpers stay request-free. Keep its
   `[L, info.id]`, `[surfaces, mode]` and `[departureBySurf]` dependencies and element-local construction
@@ -103,9 +115,13 @@ the prepared state / slider inputs you actually use.
   profile override and the separate overlay/profile sag arithmetic at coefficient-free spherical rims.
 - Slider-dependent values come from `preparedState`/`inputs` at render time — never bake them into
   `buildLens()`.
-- Folded/mirror lenses: check how existing tabs guard folded systems before computing (several
-  analyses are guarded until fixture-backed validation exists — see CLAUDE.md Core Working Rules).
-  Follow the same guard pattern; render an explanatory placeholder rather than wrong numbers.
+- Use `analysisSectionAvailability` in `analysis/analysisMovementSupport.ts` for folded and obstructed paths.
+  Render the section's reason when unavailable. See [Mirror And Folded Optical Paths](architecture/optics-engine.md#mirror-and-folded-optical-paths).
+- A tab whose result is one value per field height can also be a field map measure: add an id to
+  `FIELD_MAP_METRIC_IDS` (`src/utils/state/fieldMapUrlState.ts`), a definition and an adapter in
+  `src/components/display/analysis/fieldMap/fieldMapMetrics.ts`, and its job in `useFieldMapLayers.ts`. The adapter
+  reads the tab's own result through the tab's own selector and computes nothing
+  (`agent_docs/architecture/optics-engine.md`, Field Map).
 - Default tab is `"aberrations"`; don't change that without direction.
 
 ## Verification

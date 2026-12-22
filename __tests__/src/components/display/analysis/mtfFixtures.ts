@@ -1,0 +1,55 @@
+/** A small hand-built MTF result: five fields to 20 mm, five frequencies, every field converged. */
+import type { MtfResult } from "../../../../../src/types/mtf.js";
+
+export function syntheticMtfResult(): MtfResult {
+  return {
+    method: "diffraction",
+    spectrum: "reference",
+    support: {
+      available: true,
+      reason: null,
+      message: "",
+      referenceWavelengthNm: 550,
+      useResolvedReference: false,
+      spectralLines: [{ wavelengthNm: 550, weight: 1 }],
+      limitations: [],
+    },
+    frequenciesPerMm: [0, 10, 30, 50, 100],
+    fields: [0, 0.25, 0.5, 0.75, 1].map((fraction) => ({
+      fieldFraction: fraction,
+      targetImageHeightMm: 20 * fraction,
+      imageHeightMm: 20 * fraction,
+      fieldAngleDeg: 10 * fraction,
+      sagittal: [1, 0.9 - 0.2 * fraction, 0.7 - 0.2 * fraction, 0.5 - 0.2 * fraction, 0.1],
+      tangential: [1, 0.8 - 0.2 * fraction, 0.6 - 0.2 * fraction, 0.4 - 0.2 * fraction, 0.05],
+      status: "converged",
+      reason: null,
+      message: "",
+      notes: [],
+      pupilSampling: "stop",
+      gridSize: 32,
+      validRays: 100,
+      blockedRays: 0,
+      failedRays: 0,
+      unaimedRays: 0,
+      unresolvedInBeamRays: 0,
+      unknownFluxFraction: 0,
+      maxDelta: 0,
+      convergedThroughLpMm: 100,
+      diffractionLimit: { sagittal: [1, 0.95, 0.85, 0.75, 0.5], tangential: [1, 0.94, 0.84, 0.74, 0.49] },
+    })),
+    geometry: {
+      referenceHeightMm: 20,
+      modeledEdgeHeightMm: 20,
+      modeledEdgeAngleDeg: 10,
+      chiefEdgeHeightMm: 20,
+      chiefEdgeAngleDeg: 10,
+      basis: "format-corner",
+    },
+    focus: null,
+    axialVignetting: null,
+    conjugate: { kind: "infinity" },
+    workingFNumber: 5.7,
+    magnification: null,
+  };
+}

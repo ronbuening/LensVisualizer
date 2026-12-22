@@ -170,6 +170,9 @@ const LENS_DATA = {
 
   aperture: { nominalFNumber: 4.003594320334015, fStops: [4.003594320334015], maxFNumber: 4.003594320334015 },
 
+  // GB 975,446 prints no field angle; this is the 24 × 36 mm diagonal at the 502.96 mm design focal length.
+  projection: { kind: "rectilinear", fullFieldDeg: 4.92, maxTraceFieldDeg: 2.46 },
+
   opticalPath: {
     mode: "auto",
     imagePlane: { z: 254.3, y: 0, normal: { z: 1, y: 0 }, label: "IMG" },

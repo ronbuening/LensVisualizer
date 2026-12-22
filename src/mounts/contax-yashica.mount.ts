@@ -20,9 +20,12 @@
  * tab and the clock positions of the links are from the Wikipedia C/Y article and Yashica's own manuals
  * [cy-4, cy-m1, cy-m2]. Slot, screw and coupling angles are scaled from a straight-on photograph of a
  * Yashica FX-3 body flange [cy-ph1]; the Contax 159MM repair manual's front-view drawing (Fig. 21)
- * agrees with the flange edges to a few degrees and names the aperture follower [cy-sm1]. No source gives
- * a dimensioned drawing of the bayonet, so those values are `photo_scaled`. A few stand-in values with
- * no located source still rest on the label-only reference [cy-2]; `openQuestions` lists them.
+ * agrees with the flange edges to a few degrees and names the aperture follower [cy-sm1]. The RTS and
+ * 167MT assembling charts give the four mount screws, the three mount springs and the lens lock lever,
+ * and the 159MM chart puts the Theta lever cover on the front cover beside the mount [cy-sm3, cy-sm4,
+ * cy-sm5]; they are exploded perspective views with no dimensions. No source gives a dimensioned drawing
+ * of the bayonet, so those values are `photo_scaled`. A few stand-in values with no located source still
+ * rest on the label-only reference [cy-2]; `openQuestions` lists them.
  */
 
 import type { CameraSideFeature, LensSideFeature, MountSpecInput } from "../types/mount.js";
@@ -38,6 +41,8 @@ const THROAT = ["cy-3"]; // Wikipedia, lens mount table (48 mm throat)
 const WIKI = ["cy-4"]; // Wikipedia, Contax/Yashica SLRs (lens mount section)
 const MANUALS = ["cy-m1", "cy-m2"]; // Contax RTS and Yashica FR owner manuals
 const SM159 = ["cy-sm1"]; // Contax 159MM repair manual
+const CHARTS = ["cy-sm3", "cy-sm4"]; // Contax RTS and 167MT assembling charts (parts lists)
+const CHART159 = ["cy-sm5"]; // Contax 159MM assembling chart (Theta lever cover)
 const BODY_PHOTO = ["cy-ph1"]; // Yashica FX-3 body flange photograph
 const LENS_PHOTO = ["cy-ph2"]; // Yashica ML 50 mm f/2 rear photograph
 
@@ -76,7 +81,7 @@ function bodySlot(slot: (typeof SLOTS)[number]): CameraSideFeature {
     depthMm: v(1.8, "photo_scaled", LABEL),
     matesWith: `lens-lug-${slot.index}`,
     shapeNotes:
-      "retaining flange of the stainless body ring, the solid part that holds a lens claw; the open entry gaps sit between the flanges. Edges read off a straight-on Yashica FX-3 flange photo (camera-front view, about +/-2 deg); the Contax 159MM repair manual Fig. 21 front-view drawing shows the same three unequal gaps. Depth is a stand-in",
+      "retaining flange of the stainless body ring, the solid part that holds a lens claw; the open entry gaps sit between the flanges. Edges read off a straight-on Yashica FX-3 flange photo (camera-front view, about +/-2 deg); the Contax 159MM repair manual Fig. 21 front-view drawing shows the same three unequal gaps. The RTS and 167MT assembling charts list three mount springs, each held by two screws, fitted with the lens mount ring; their positions are not given. Depth is a stand-in",
   };
 }
 
@@ -131,8 +136,8 @@ const CONTAX_YASHICA_MOUNT = {
           profileType: "base",
           appliesTo: "every Contax/Yashica manual-focus SLR body and lens, 1975 to 2005",
           adds: [
-            "three-claw bayonet with three unequal flanges and gaps",
-            "body lock tab and lens claw notch",
+            "three-claw bayonet with three unequal flanges and gaps; the body ring fixed by four screws, with three mount springs",
+            "body lock tab on a sprung lens lock lever, and lens claw notch",
             "red-dot index at 12 o'clock",
             "aperture-ring coupling to the body's F-stop connecting ring",
             "maximum-aperture (aperture scale) pin",
@@ -143,7 +148,7 @@ const CONTAX_YASHICA_MOUNT = {
           cameraSideOverlayLayers: ["camera-side-variant-mechanical"],
           lensSideOverlayLayers: ["lens-side-variant-mechanical"],
           status: "partial",
-          sourceRefs: [...FFD, ...THROAT, ...WIKI, ...MANUALS, ...SM159, "cy-sm2", ...PHOTOS],
+          sourceRefs: [...FFD, ...THROAT, ...WIKI, ...MANUALS, ...SM159, "cy-sm2", ...CHARTS, ...PHOTOS],
         },
         {
           profileId: AE,
@@ -162,7 +167,9 @@ const CONTAX_YASHICA_MOUNT = {
           profileId: MM,
           profileType: "variant",
           appliesTo: "MM lenses (introduced with the Contax 159MM, mid-1980s) on program-capable bodies",
-          adds: ["program coupling pin on the lens, read by the body's Theta lever outside the bayonet"],
+          adds: [
+            "program coupling pin on the lens, read by the body's Theta lever outside the bayonet, under a cover on the front cover",
+          ],
           removes: [],
           changes: [
             "program exposure modes, in which the body sets the aperture; MM lenses mark the minimum aperture in green",
@@ -171,7 +178,7 @@ const CONTAX_YASHICA_MOUNT = {
           cameraSideOverlayLayers: ["camera-side-variant-mechanical"],
           lensSideOverlayLayers: ["lens-side-variant-mechanical"],
           status: "partial",
-          sourceRefs: [...WIKI, ...SM159],
+          sourceRefs: [...WIKI, ...SM159, ...CHART159],
         },
       ],
     },
@@ -243,7 +250,7 @@ const CONTAX_YASHICA_MOUNT = {
       featureType: "lock_pin",
       profileId: BASE,
       count: 1,
-      centerAngleDeg: v(15, "secondary", WIKI),
+      centerAngleDeg: v(15, "secondary", [...WIKI, ...CHARTS]),
       startAngleDeg: unknownV(BODY_PHOTO),
       endAngleDeg: unknownV(BODY_PHOTO),
       innerRadiusMm: unknownV(BODY_PHOTO),
@@ -251,7 +258,7 @@ const CONTAX_YASHICA_MOUNT = {
       depthMm: v(1.8, "photo_scaled", LABEL),
       matesWith: "lens-lock-notch",
       shapeNotes:
-        "spring-loaded lock tab at about 12:30, at the clockwise end of the top retaining flange; it drops into a notch in one lens claw and is withdrawn by the release button on the body front. Clock position from the Wikipedia article; the FX-3 photo shows a small tab there, which gives the radius. Depth is a stand-in",
+        "spring-loaded lock tab at about 12:30, at the clockwise end of the top retaining flange; it drops into a notch in one lens claw and is withdrawn by the release button on the body front. Clock position from the Wikipedia article; the FX-3 photo shows a small tab there, which gives the radius. The RTS assembling chart (No. 3) draws the tab's part, the Lens Lock Lever with its spring and shaft, at the top of the mount base, and the 167MT chart (No. 12) lists the same lever; neither gives an angle. Depth is a stand-in",
     },
   ],
 
@@ -350,7 +357,7 @@ const CONTAX_YASHICA_MOUNT = {
         "pin on a spring-loaded ring; rests against its f/1.2 stop and is pushed clockwise (camera front) by the lens; travel per stop not given by any source",
       function: "set-aperture input: a lug on the lens aperture ring positions the body's F-stop connecting ring",
       compatibilityNotes:
-        "Same on AE and MM. Angle is the pin at rest (no lens) in the FX-3 photo; the 159MM repair manual Fig. 21 draws it at about 45 deg and the Wikipedia article says about 2 o'clock. The radius is the apparent one in a front photo; the pin sits behind the flange plane",
+        "Same on AE and MM. Angle is the pin at rest (no lens) in the FX-3 photo; the 159MM repair manual Fig. 21 draws it at about 45 deg and the Wikipedia article says about 2 o'clock. The radius is the apparent one in a front photo; the pin sits behind the flange plane. The RTS assembling chart (No. 3) shows the F Stop Connecting Ring running on twelve steel balls with six spacer rings, beside the F Stop Resistor Ring that reads it",
     },
     {
       featureId: "maximum-aperture-pin",
@@ -378,12 +385,12 @@ const CONTAX_YASHICA_MOUNT = {
       featureId: "mm-program-coupling",
       side: "both",
       profileId: MM,
-      centerAngleDeg: v(150, "secondary", WIKI),
+      centerAngleDeg: v(150, "secondary", [...WIKI, ...CHART159]),
       radiusMm: unknownV(SM159),
       sizeOrTravel: "pin on the lens and a lever (Theta lever) on the body; size and radius not given by any source",
       function: "tells a program-capable body that an MM lens is mounted",
       compatibilityNotes:
-        "MM lenses and program-capable bodies (Contax 159MM onward) only. Position is the article's 'about 5 o'clock on the body, outside the bayonet'. The 159MM repair manual names the parts (program coupling pin, Theta lever, Theta base) without a position; its Fig. 21 draws an unlabelled lever outside the ring at about 138 deg",
+        "MM lenses and program-capable bodies (Contax 159MM onward) only. Position is the article's 'about 5 o'clock on the body, outside the bayonet'. The 159MM repair manual names the parts (program coupling pin, Theta lever, Theta base) without a position; its Fig. 21 draws an unlabelled lever outside the ring at about 138 deg. The 159MM assembling chart (No. 3) fixes the Theta Lever Cover to the front cover piece on the right of the mount seen from the front, which agrees with both but gives no angle",
     },
   ],
 
@@ -392,7 +399,7 @@ const CONTAX_YASHICA_MOUNT = {
       featureId: "body-mount-screws",
       featureType: "mount_screws",
       side: "body",
-      count: v(4, "secondary", PHOTO_SM),
+      count: v(4, "service_manual", CHARTS),
       pcdMm: v(54.7, "photo_scaled", BODY_PHOTO),
       diameterMm: v(2, "photo_scaled", LABEL),
       centerAnglesDeg: degListV([55, 124, 240, 305], "photo_scaled", BODY_PHOTO),
@@ -410,11 +417,13 @@ const CONTAX_YASHICA_MOUNT = {
     {
       ref: "cy-1",
       sourceType: "secondary",
-      citation: "“Flange focal distance,” Wikipedia. Accessed 2026-06-06.",
+      citation:
+        "“Flange focal distance,” Wikipedia, revision of 2026-12-01. Accessed 2026-12-03. Second copy: the permanent link to that revision.",
       liveUrl: "https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveUrl: "http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveDate: "2026-05-26",
-      appliesTo: "45.5 mm Contax/Yashica register",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "Row “Contax C/Y-mount, SLR, 45.50 mm, 24×36 mm, 1974–2005”: the 45.5 mm register. The row carries no reference",
       confidence: "medium",
     },
     {
@@ -498,6 +507,42 @@ const CONTAX_YASHICA_MOUNT = {
       confidence: "high",
     },
     {
+      ref: "cy-sm3",
+      sourceType: "service_manual",
+      citation:
+        "Contax RTS Repair Manual with the Contax RTS Body Assembling Chart, Yashica Co., Ltd., c. 1975 (scan listed on the Contax 139 Resource documents page). Accessed 2026-12-03.",
+      liveUrl: "https://www.contax139.co.uk/documentation",
+      archiveUrl: "https://drive.google.com/file/d/13PXG6yF5QdU0vrML-MvwJc6zdNWGZhzG/view",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "Assembling chart No. 2 (parts list): Lens Mount (15) fixed by four Lens Mount S.S. (16); three Mount Springs (11) with six Mount Spring S.S. (12); Lens Lock Button (34) and its spring (33). No. 3: Lens Lock Lever (19) with Lens Lock Spring (5) on the Lock Lever Shaft (18), drawn at the top of the mount base; F Stop Connecting Ring Ass'y (20) on twelve steel balls (33) with six spacer rings (22), and the F Stop Resistor Ring Ass'y (21). Exploded perspective views; no dimensions or angles",
+      confidence: "high",
+    },
+    {
+      ref: "cy-sm4",
+      sourceType: "service_manual",
+      citation:
+        "Contax 167MT Assembling Chart, Kyocera Corporation, c. 1986 (scan listed on the Contax 139 Resource documents page). Accessed 2026-12-03.",
+      liveUrl: "https://www.contax139.co.uk/documentation",
+      archiveUrl: "https://drive.google.com/open?id=111fvpekkwkv5RaZqPQ0b4_uuPbZQY9w4",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "Chart No. 12 (parts list): Body Mount (23) fixed by four Body Mount S.S. (24); three Mount Springs (4) with six screws (3); Mount Stopper (5); Lock Lever (20) with Lock Lever Spring (21) and Lock Lever Shaft (22); FC Ring Ass'y (15). Exploded perspective view; no dimensions or angles",
+      confidence: "high",
+    },
+    {
+      ref: "cy-sm5",
+      sourceType: "service_manual",
+      citation:
+        "Contax 159MM Assembling Chart, Kyocera Corporation, mid-1980s (scan listed on the Contax 139 Resource documents page). Accessed 2026-12-03.",
+      liveUrl: "https://www.contax139.co.uk/documentation",
+      archiveUrl: "https://drive.google.com/open?id=0B4O3Tuo7UDz3Uk1wSGNXejdsWW8",
+      archiveDate: "2026-12-03",
+      appliesTo:
+        "Chart No. 3 (parts list): Theta Lever Cover (8) fixed to the Front Cover (13), the cover piece on the right of the mount in this front three-quarter view (the grip is on the left). Exploded perspective view; no angle",
+      confidence: "medium",
+    },
+    {
       ref: "cy-ph1",
       sourceType: "field_photo",
       citation:
@@ -530,7 +575,7 @@ const CONTAX_YASHICA_MOUNT = {
       affectedFields: ["cameraSideFeatures", "lensSideFeatures"],
       candidateValues: [],
       resolution:
-        "A factory mount drawing, a service manual with mount dimensions, or calibrated measurement of a body and lens. Searched on 2026-11-21: Google Patents for Yashica bayonet, mount and interchangeable-lens filings from 1971 to 1986 (28 results); none describes the bayonet itself.",
+        "A factory mount drawing, a service manual with mount dimensions, or calibrated measurement of a body and lens. Searched on 2026-11-21: Google Patents for Yashica bayonet, mount and interchangeable-lens filings from 1971 to 1986 (28 results); none describes the bayonet itself. Pass 2 (2026-12-03): the other Contax 139 Resource scans were skimmed for a front view or mount dimensions (RTS repair manual and assembling chart, 167MT repair manual parts A and B and assembling chart, 159MM assembling chart, 137 MA repair manual, Yashica FX-3 repair manual); they give the four mount screws, three mount springs and the lock lever as exploded perspective views only. JPH0136923B2 (Kyocera, 1981, the grant of JPS58100837A) has no mount geometry, and a web search for 1975 to 1976 Yashica bayonet patents found none. No Zeiss C/Y lens repair manual was found online.",
     },
     {
       issue:
@@ -545,25 +590,28 @@ const CONTAX_YASHICA_MOUNT = {
         "Coupling angles are photo-scaled and their radii are the apparent ones in a front photo (the parts sit behind the flange). The maximum-aperture pin has no radius, and no source gives the aperture follower's travel per stop or the diaphragm lever's stroke.",
       affectedFields: ["mechanicalCouplings"],
       candidateValues: [],
-      resolution: "A lens or body service manual with coupling dimensions, or calibrated measurement.",
+      resolution:
+        "A lens or body service manual with coupling dimensions, or calibrated measurement. Pass 2: the RTS assembling chart shows the F Stop Connecting Ring on twelve steel balls with no travel or radius.",
     },
     {
       issue:
         "The MM program coupling is placed only by the Wikipedia article's 'about 5 o'clock on the body, outside the bayonet'; its radius is unknown. The 159MM repair manual names the parts without a position, and its Fig. 21 draws an unlabelled lever outside the ring at about 138 deg. The MM stop-down lever's proportional stroke is not dimensioned by any source found.",
       affectedFields: ["mechanicalCouplings.mm-program-coupling"],
       candidateValues: [150, 138],
-      resolution: "A Contax 159MM or 167MT service drawing of the Theta lever, or an MM lens repair manual.",
+      resolution:
+        "A Contax 159MM or 167MT service drawing of the Theta lever, or an MM lens repair manual. Pass 2: the 159MM assembling chart fixes the Theta Lever Cover to the front cover piece on the right of the mount seen from the front, which agrees with both candidates; the 167MT repair manual's mechanism and disassembly sections were skimmed without finding a Theta lever figure.",
     },
     {
       issue:
         "The lock tab is placed by the Wikipedia article's clock position (about 12:30) and its radius by the FX-3 photo. The lens release button on the body front is not modelled.",
       affectedFields: ["cameraSideFeatures.body-lock-pin", "lensSideFeatures.lens-lock-notch"],
       candidateValues: [],
-      resolution: "A service manual drawing of the lock tab and the notch in the lens claw.",
+      resolution:
+        "A service manual drawing of the lock tab and the notch in the lens claw. Pass 2: the RTS assembling chart draws the Lens Lock Lever at the top of the mount base and the 167MT chart lists a Lock Lever and a Mount Stopper, all as exploded perspective views without angles.",
     },
     {
       issue:
-        "Mount screw positions and pitch circle are photo-scaled from the FX-3 photo (four screws; the 159MM drawing shows four in similar positions). Screw diameter is a stand-in.",
+        "Mount screw positions and pitch circle are photo-scaled from the FX-3 photo; the count of four is now from the RTS and 167MT parts lists, and the 159MM drawing shows four in similar positions. Screw diameter is a stand-in: the parts lists give part numbers but no sizes.",
       affectedFields: ["screwsGasketsBaffles.body-mount-screws"],
       candidateValues: [],
       resolution: "A parts list or assembly chart with the screw size and positions.",
@@ -579,7 +627,8 @@ const CONTAX_YASHICA_MOUNT = {
         "axialStack.bayonet_lug_engagement",
       ],
       candidateValues: [],
-      resolution: "Measurement of a C/Y lens rear and a body mount ring section, or a lens service manual.",
+      resolution:
+        "Measurement of a C/Y lens rear and a body mount ring section, or a lens service manual. Pass 2: no Zeiss or Yashica lens repair manual was found; the Yashica ML 50 mm f/2 rear photo [cy-ph2] has no scale reference on the lens, so it was not used to scale these sizes.",
     },
   ],
 } satisfies MountSpecInput;

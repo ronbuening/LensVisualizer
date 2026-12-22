@@ -26,7 +26,9 @@
  *
  * JP H04-242732 A (Sigma, filed 1990) describes a three-claw mount with an axial spring-loaded lock pin
  * in the camera mount face and a tapered groove in the lens mount face [ssa-p1]. It states no angles or
- * dimensions and does not name the SA mount, so no value carries `patent` status.
+ * dimensions and does not name the SA mount, so no value carries `patent` status. Its Figs. 2 and 3
+ * (viewed 2026-12-03) are a schematic layout whose claw and lock clocking does not match the production
+ * photographs, so nothing is scaled from them.
  */
 
 import type { ContactFeature, MountSpecInput } from "../types/mount.js";
@@ -420,11 +422,11 @@ const SIGMA_SA_MOUNT = {
     {
       ref: "ssa-1",
       sourceType: "secondary",
-      citation: "“Flange focal distance,” Wikipedia. Accessed 2026-06-06.",
+      citation: "“Flange focal distance,” Wikipedia, revision of 2026-12-01 (oldid 1389053397). Accessed 2026-12-03.",
       liveUrl: "https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveUrl: "http://web.archive.org/web/20260526152456/https://en.wikipedia.org/wiki/Flange_focal_distance",
-      archiveDate: "2026-05-26",
-      appliesTo: "44 mm Sigma SA register",
+      archiveUrl: "https://en.wikipedia.org/w/index.php?title=Flange_focal_distance&oldid=1389053397",
+      archiveDate: "2026-12-03",
+      appliesTo: "44.00 mm Sigma SA register (SLR mount table row)",
       confidence: "medium",
     },
     {
@@ -519,7 +521,7 @@ const SIGMA_SA_MOUNT = {
       archiveUrl: "https://www.j-platpat.inpit.go.jp/c1801/PU/JP-H04-242732/11/en",
       archiveDate: "2026-11-21",
       appliesTo:
-        "paragraphs 0009-0011: three bayonet claws on each mount, a spring-loaded lock pin projecting axially from the camera mount face, a tapered lock groove in the lens mount face and a release button. Text only; no angles or dimensions, the SA mount is not named, and the stated left/right sides are opposite to the production photographs",
+        "paragraphs 0009-0011: three bayonet claws on each mount, a spring-loaded lock pin projecting axially from the camera mount face, a tapered lock groove in the lens mount face and a release button. Text only; no angles or dimensions, the SA mount is not named, and the stated left/right sides are opposite to the production photographs. Figs. 2 (lens mount, seen from its mounting face, i.e. a lens-rear view) and 3 (camera mount, front view), viewed on J-PlatPat 2026-12-03, are undimensioned schematics: lock groove about 88 deg and lock pin about 90 deg camera-front, camera claws about 335-25, 80-140 and 220-280 deg. That layout does not match the production clocking (pin near 252 deg), so no value is scaled from them",
       confidence: "low",
     },
   ],
@@ -531,28 +533,30 @@ const SIGMA_SA_MOUNT = {
       affectedFields: ["cameraSideFeatures", "lensSideFeatures"],
       candidateValues: ["lug 1: 303-350", "lug 2: 72-123", "lug 3: 181-226"],
       resolution:
-        "Replace with a Sigma service drawing or a calibrated measurement of a body and lens. Searched: Google Patents (Sigma Corp, bayonet/mount, 1988-1996), J-PlatPat, Espacenet, Sigma support manuals, JAPB, Westin's mount pages, Wikimedia Commons.",
+        "Replace with a Sigma service drawing or a calibrated measurement of a body and lens. Searched: Google Patents (Sigma Corp, bayonet/mount, 1988-1996), J-PlatPat, Espacenet, Sigma support manuals, JAPB, Westin's mount pages, Wikimedia Commons. Searched in this pass (2026-12-03): Google Patents family, citation and similar-document lists of JP H04-242732 A / JP 3062957 B2 (no other Sigma mount filing listed), web searches in Japanese and English for a Sigma dual-bayonet patent (シグマ 内側バヨネット 外側バヨネット 爪; none found), Sigma SA-7/SA-9/SA-300/SD9/SD10/SD14 service or repair manuals (only an SD9 parts list on elektrotanya.com, whose download could not be fetched). JAPB's unmarked 30 mm F1.4 rear photograph shows the lug 1 edge that the 18-50 mm photo hides at about 48° camera-front (±3°), consistent with the stored 50°.",
     },
     {
       issue:
-        "Lock pin position (252°, radius 26.5 mm), the 60° lock rotation and the index position are photo-scaled. JP H04-242732 A describes the lock but gives no angles, and its figures could not be viewed (J-PlatPat document display was under maintenance and Espacenet was behind a bot check on 2026-11-21).",
+        "Lock pin position (252°, radius 26.5 mm), the 60° lock rotation and the index position are photo-scaled. JP H04-242732 A describes the lock but gives no angles. Its Figs. 2 and 3, viewed on J-PlatPat on 2026-12-03, are an undimensioned schematic with the lock pin at about 90° and the claws at about 335-25, 80-140 and 220-280° camera-front; that layout does not match the production clocking, so the figures neither confirm nor move the lock pin.",
       affectedFields: ["lockGeometry", "cameraSideFeatures", "lensSideFeatures"],
       candidateValues: [60],
-      resolution: "Confirm against a dimensioned drawing or measured sample; view the patent figures 2 and 3.",
+      resolution: "Confirm against a dimensioned drawing or measured sample.",
     },
     {
       issue:
-        "Contact pitch (about 5.8° in the five-group, 8.5° in the pair), radius (about 20.2 mm) and pad size are photo-scaled; the pinout is unknown. JAPB's text gives late lenses a 7 + 2 grouping but its 30 mm F1.4 photograph shows 8 + 2, so the late-lens pad count is unsettled. The two extra SA-300 body pins are placed from one oblique photograph.",
+        "Contact pitch (about 5.8° in the five-group, 8.5° in the pair), radius (about 20.2 mm) and pad size are photo-scaled; the pinout is unknown. JAPB's text gives late lenses a 7 + 2 grouping, but its straight-on 30 mm f/1.4 EX HSM photograph [ssa-4], re-counted on an enlarged crop on 2026-12-03, clearly shows eight pads in the long group plus the pair (8 + 2 = 10), so the variant draws three extra pads. Whether every late lens carries ten pads, or some carry nine as JAPB's text says, is not settled by a second lens. The two extra SA-300 body pins are placed from one oblique photograph.",
       affectedFields: ["contacts", "coreDimensions.contactCount", "axialStack"],
-      candidateValues: ["7 shared", "9 body pins on SA-300", "9 or 10 pads on late lenses"],
-      resolution: "Measure a body and an early and a late lens; document the signal on each contact.",
+      candidateValues: ["7 shared", "9 body pins on SA-300", "10 pads on the 30 mm f/1.4 EX HSM"],
+      resolution:
+        "Measure a body and an early and a late lens; document the signal on each contact. Searched in this pass for a second straight-on late SA lens rear photograph: Wikimedia Commons media search (no SA lens rear), Sigma's MC-11 and MC-21 converter pages (images not labelled), B&H (blocked).",
     },
     {
       issue:
         "The outer bayonet (SA-OB) of the SA-300 to SD10 bodies has no dimensioned source. JAPB's SA-300 photograph shows relief around the ring periphery near 45-130°, 205-245° and 295-325°, but the view is too oblique to store as geometry.",
       affectedFields: ["cameraSideFeatures"],
       candidateValues: [],
-      resolution: "Measure a dual-bayonet body or find a Sigma drawing of the SA-OB flange.",
+      resolution:
+        "Measure a dual-bayonet body or find a Sigma drawing of the SA-OB flange. Searched in this pass: Sigma patents on the dual bayonet (none found on Google Patents or by web search), the Sigma SD9 parts list on elektrotanya.com (54 pages, download not fetchable), JTAT's SA-OB Nikon F adapter page cited by Wikipedia (live site has an expired certificate; only an archive.org copy exists, so it is not cited).",
     },
     {
       issue:

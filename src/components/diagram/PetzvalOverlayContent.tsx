@@ -7,6 +7,7 @@
  */
 
 import { memo } from "react";
+import { analysisSectionAvailability } from "../../optics/analysis.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import { formatPetzvalRadius } from "../../optics/optics.js";
@@ -20,6 +21,17 @@ const SVG_W = 340;
 const SVG_H = 180;
 
 const PetzvalOverlayContent = memo(function PetzvalOverlayContent({ L, t }: PetzvalOverlayContentProps) {
+  if (L.isFoldedOptics) {
+    // A saved view can still open this overlay without a badge.
+    const fieldCurves = analysisSectionAvailability("field-curvature", null, L);
+    return (
+      <div style={{ padding: "8px 20px 20px", color: t.muted }}>
+        {fieldCurves.available
+          ? "See the Petzval reference in Field Curves when field-curve diagnostics are available for this lens state."
+          : `Field Curves is unavailable. ${fieldCurves.reason}`}
+      </div>
+    );
+  }
   const P = L.petzvalSum;
   const sign = P >= 0 ? "+" : "\u2212";
   const pStr = `P = ${sign}${Math.abs(P).toFixed(4)} mm\u207b\u00b9`;
