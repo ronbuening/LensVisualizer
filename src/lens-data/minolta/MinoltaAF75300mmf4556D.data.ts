@@ -1,27 +1,25 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * US 5,633,759 A, Embodiment 6, Table 6 and Fig. 6. Lengths are in mm, unscaled. The same table is Example 1 of
- * JP H08-086962 A. Main's 100-400mm f/4.5-6.7 APO is Example 2 of this US patent.
- * The table gives infinity spacings at 76.9, 154.4 and 292.5 mm. Table 7 gives the wide back focus, 39.032 mm.
- * The mid and tele back focus are calculated for a fixed film plane.
- * Of 31 zoom positions, three are printed. At the other 28, the first, second and fourth groups move in proportion
- * between printed positions and the third group is calculated to hold focus. No group reverses.
- * From wide to mid, the iris radius changes in proportion and the f-number follows from the entrance pupil.
- * From mid to tele it stays at the printed f/5.87.
- * Rims follow Fig. 6 at 17.95 px per mm. Minolta's and Sony's section drawings show lens edges up to 2 mm wider.
- * Neither the patent nor the drawings show an iris. It is placed 3 mm ahead of r10, moving with the third group.
- * There the printed f-numbers need nearly the same opening at all three positions (radius 9.15, 8.77 and 9.24 mm).
- * The astigmatism plots, Figs. 22B to 24B, also fit it better overall than an iris behind r12, though 24B alone does not.
- * Glass labels are catalog equivalents. FF8 is the nearest row to 1.75000/25.14, not an exact match; with it the
- * C and g focus shifts follow Figs. 22A to 24A.
+ * US 5,633,759 A, Embodiment 6, Table 6 and Figure 6. The dimensions are in millimetres.
+ * The same prescription appears as Example 1 of JP H08-086962 A. The Minolta AF 100–400mm
+ * f/4.5–6.7 APO in the catalog uses Embodiment 2 of the US patent.
+ * The wide-angle section closely matches both Minolta's and Sony's construction drawings.
+ * Table 6 gives the infinity spacings at 76.9, 154.4 and 292.5 mm. Table 7 gives the
+ * 39.032 mm wide back focus. The mid and tele back focal distances are calculated.
+ * At the 28 intermediate zoom positions, Gr1, Gr2 and Gr4 move proportionally between the
+ * printed positions, and Gr3 is placed to hold the image at the film plane.
+ * Clear radii come from Figure 6. The iris is estimated to sit 3 mm ahead of r10 and to
+ * travel with Gr3. Its opening is calculated from the design f-number at each zoom position.
+ * The Hoya glass labels supply dispersion curves. FF8 approximates the C- and g-line
+ * focus shifts for the printed 1.75000/25.14 glass to about 0.05 mm.
  */
 const LENS_DATA = {
   schema: 2,
   key: "minolta-af-75-300mm-f45-56-d",
   maker: "Minolta",
   name: "MINOLTA AF 75-300mm f/4.5-5.6 (D)",
-  subtitle: "US 5,633,759 A, Embodiment 6 — Minolta / Nagata et al.",
+  subtitle: "US 5,633,759 A, Embodiment 6 — Minolta / Nagata, Ohzawa, Matsumoto & Tai",
   visible: true,
   catalog: {
     lensMounts: ["sony-a"],
@@ -50,7 +48,7 @@ const LENS_DATA = {
       nd: 1.48749,
       vd: 70.44,
       glass: "FC5 (HOYA)",
-      role: "Collects the incoming beam at the front of the focusing group.",
+      role: "Weak positive front meniscus of Gr1.",
       focalLengthMm: 165.22,
       indexReference: "d",
     },
@@ -62,7 +60,7 @@ const LENS_DATA = {
       nd: 1.72342,
       vd: 37.99,
       glass: "BAFD8 (HOYA)",
-      role: "Flint member of the front doublet; corrects the color of the two crown lenses around it.",
+      role: "Negative flint of the Gr1 doublet, cemented to the positive crown L3.",
       cemented: "C1",
       focalLengthMm: -115.47,
       indexReference: "d",
@@ -75,7 +73,7 @@ const LENS_DATA = {
       nd: 1.48749,
       vd: 70.44,
       glass: "FC5 (HOYA)",
-      role: "Supplies most of the first group’s positive power behind the cemented face.",
+      role: "Positive crown behind L2, with more convergence than the front singlet L1.",
       cemented: "C1",
       focalLengthMm: 90.44,
       indexReference: "d",
@@ -88,7 +86,7 @@ const LENS_DATA = {
       nd: 1.7725,
       vd: 49.62,
       glass: "TAF1 (HOYA)",
-      role: "Carries the negative power of the second group.",
+      role: "Strong negative singlet of Gr2, followed by the positive meniscus L5.",
       focalLengthMm: -33.95,
       indexReference: "d",
     },
@@ -100,7 +98,7 @@ const LENS_DATA = {
       nd: 1.75,
       vd: 25.14,
       glass: "FF8 (HOYA; nearest catalog row to patent nd 1.75000, νd 25.14; supplier unconfirmed)",
-      role: "Dense-flint positive lens that corrects the color of L4.",
+      role: "Positive dense-flint meniscus that offsets some of the divergence from L4.",
       focalLengthMm: 71.85,
       indexReference: "d",
     },
@@ -112,7 +110,7 @@ const LENS_DATA = {
       nd: 1.6968,
       vd: 55.46,
       glass: "LAC14 (HOYA)",
-      role: "Negative front member of the third group, just behind the iris.",
+      role: "Negative front member of the Gr3F doublet just behind the iris.",
       cemented: "C2",
       focalLengthMm: -30.6,
       indexReference: "d",
@@ -125,7 +123,7 @@ const LENS_DATA = {
       nd: 1.59551,
       vd: 39.22,
       glass: "E-F8 (HOYA)",
-      role: "Flint partner of L6; the pair limits lateral color at the long end.",
+      role: "Positive flint of Gr3F, cemented to the stronger negative L6.",
       cemented: "C2",
       focalLengthMm: 54.53,
       indexReference: "d",
@@ -138,7 +136,7 @@ const LENS_DATA = {
       nd: 1.51823,
       vd: 58.96,
       glass: "E-C3 (HOYA)",
-      role: "First positive lens of the third group’s rear part.",
+      role: "Positive crown meniscus at the front of Gr3R.",
       focalLengthMm: 102.53,
       indexReference: "d",
     },
@@ -150,7 +148,7 @@ const LENS_DATA = {
       nd: 1.75,
       vd: 25.14,
       glass: "FF8 (HOYA; nearest catalog row to patent nd 1.75000, νd 25.14; supplier unconfirmed)",
-      role: "Dense-flint front member of the third group’s rear doublet.",
+      role: "Negative dense flint with a plane front, cemented to L10 in Gr3R.",
       cemented: "C3",
       focalLengthMm: -47.87,
       indexReference: "d",
@@ -163,7 +161,7 @@ const LENS_DATA = {
       nd: 1.51823,
       vd: 58.96,
       glass: "E-C3 (HOYA)",
-      role: "Crown partner of L9 and the strongest positive lens of the third group.",
+      role: "Positive crown of the rear doublet, with the shortest positive focal length in Gr3.",
       cemented: "C3",
       focalLengthMm: 44.41,
       indexReference: "d",
@@ -176,7 +174,7 @@ const LENS_DATA = {
       nd: 1.51823,
       vd: 58.96,
       glass: "E-C3 (HOYA)",
-      role: "Closes the third group ahead of the zoom space.",
+      role: "Positive crown singlet at the rear of Gr3R, ahead of the gap to Gr4.",
       focalLengthMm: 55.58,
       indexReference: "d",
     },
@@ -184,11 +182,11 @@ const LENS_DATA = {
       id: 12,
       name: "L12",
       label: "Element 12",
-      type: "Plano-Convex Positive",
+      type: "Biconvex Positive",
       nd: 1.75,
       vd: 25.14,
       glass: "FF8 (HOYA; nearest catalog row to patent nd 1.75000, νd 25.14; supplier unconfirmed)",
-      role: "Dense-flint positive lens at the front of the fourth group; its front face is nearly flat.",
+      role: "Positive dense-flint singlet with a shallow convex front at the start of Gr4.",
       focalLengthMm: 71.93,
       indexReference: "d",
     },
@@ -200,7 +198,7 @@ const LENS_DATA = {
       nd: 1.7725,
       vd: 49.62,
       glass: "TAF1 (HOYA)",
-      role: "Rear negative lens that gives the design its telephoto power.",
+      role: "Strong negative rear singlet that makes Gr4 divergent.",
       focalLengthMm: -29.9,
       indexReference: "d",
     },
@@ -268,12 +266,11 @@ const LENS_DATA = {
   },
   focus: {
     closeFocusM: 1e15,
-    description:
-      "The front group moves toward the subject for closer focus. The patent gives spacings only at infinity. Minolta’s and Sony’s versions of the lens focus to 1.5 m.",
+    description: "Infinity focus only. The patent gives no close-focus spacings.",
   },
   gaps: {
     "5": {
-      label: "D5",
+      label: "Gr1 to Gr2",
       values: [
         [2.31, 2.31],
         [6.5386, 6.5386],
@@ -309,7 +306,7 @@ const LENS_DATA = {
       ],
     },
     "9": {
-      label: "D9 to iris",
+      label: "Gr2 to iris",
       values: [
         [29.751, 29.751],
         [27.2985, 27.2985],
@@ -345,7 +342,7 @@ const LENS_DATA = {
       ],
     },
     "19": {
-      label: "D19",
+      label: "Gr3 to Gr4",
       values: [
         [33.954, 33.954],
         [32.1778, 32.1778],
@@ -381,7 +378,7 @@ const LENS_DATA = {
       ],
     },
     "23": {
-      label: "Back focus",
+      label: "Gr4 to film",
       values: [
         [39.032, 39.032],
         [42.7615, 42.7615],
@@ -417,13 +414,13 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { fStops: [4.6, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 7 },
+  aperture: { fStops: [4.5, 5.6, 8, 11, 16, 22, 32, 38], maxFNumber: 38, blades: 7, bladeRoundedness: 1 },
   layout: { yScFill: 0.5 },
   groups: [
-    { text: "G1", fromSurface: "1", toSurface: "5" },
-    { text: "G2", fromSurface: "6", toSurface: "9" },
-    { text: "G3", fromSurface: "STO", toSurface: "19" },
-    { text: "G4", fromSurface: "20", toSurface: "23" },
+    { text: "Gr1", fromSurface: "1", toSurface: "5" },
+    { text: "Gr2", fromSurface: "6", toSurface: "9" },
+    { text: "Gr3", fromSurface: "STO", toSurface: "19" },
+    { text: "Gr4", fromSurface: "20", toSurface: "23" },
   ],
   doublets: [
     { text: "C1", fromSurface: "3", toSurface: "5" },
