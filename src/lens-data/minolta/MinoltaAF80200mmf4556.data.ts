@@ -93,7 +93,7 @@ const LENS_DATA = {
       vd: 25.14,
       indexReference: "d",
       focalLengthMm: 57.7,
-      glass: "Unmatched (nd 1.75000 / νd 25.14)",
+      glass: "FF8 (HOYA; nearest catalog row, approximate)",
       role: "Positive meniscus ahead of the iris",
     },
     {
@@ -141,7 +141,7 @@ const LENS_DATA = {
       vd: 25.14,
       indexReference: "d",
       focalLengthMm: 58.31,
-      glass: "Unmatched (nd 1.75000 / νd 25.14)",
+      glass: "FF8 (HOYA; nearest catalog row, approximate)",
       role: "Positive meniscus in the moving rear group",
     },
     {

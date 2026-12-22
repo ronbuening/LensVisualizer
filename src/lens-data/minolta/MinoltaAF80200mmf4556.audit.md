@@ -43,7 +43,7 @@ The service section matches Example 5 at wide to 0.028 mm RMS across 18 surface 
 
 The iris divides the original D8 into a 1.05 mm space behind surface 8 and the remainder ahead of surface 9. The radii, glass coordinates, fixed spacings and total printed zoom gaps are reproduced as printed. The full 35 mm frame defines the modeled field. The marked product range is 80–200 mm f/4.5–5.6, and the optical model uses the patent's design apertures. Stops are shown through f/27, the service manual's minimum aperture at tele. The wide-end minimum is f/22.
 
-L1 and L5 use Hikari J-SF03 as a catalog equivalent (Δnd 0.00000, Δνd −0.03). L2 uses HOYA LAC8 (Δnd 0.00000, Δνd +0.01). L6 and L7 use HOYA BSC7 (Δnd 0.00000 and Δνd 0.00 at the printed precision). L3/L9 and L4/L8 retain their printed coordinates with unidentified glasses.
+L1 and L5 use Hikari J-SF03 as a catalog equivalent (Δnd 0.00000, Δνd −0.03). L2 uses HOYA LAC8 (Δnd 0.00000, Δνd +0.01). L6 and L7 use HOYA BSC7 (Δnd 0.00000 and Δνd 0.00 at the printed precision). L4 and L8 keep their printed 1.75000/25.14 and take the dispersion of HOYA FF8 as the nearest row (Δnd +0.00211, Δνd −0.09). L3 and L9 retain their printed coordinates with an unidentified glass.
 
 ## Remaining Questions
 

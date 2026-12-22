@@ -37,7 +37,7 @@ nd = 1.75450, νd = 51.57. Glass unidentified. f = −29.54 mm. The two concave 
 
 ### L4 — Positive Meniscus
 
-nd = 1.75000, νd = 25.14. Glass unidentified. f = +57.70 mm. The dispersive meniscus offsets part of L3's divergence before the diaphragm. Its rear surface is nearly flat.
+nd = 1.75000, νd = 25.14. Dispersion approximated by HOYA FF8. f = +57.70 mm. The dispersive meniscus offsets part of L3's divergence before the diaphragm. Its rear surface is nearly flat.
 
 ### L5 — Negative Meniscus
 
@@ -53,7 +53,7 @@ nd = 1.51680, νd = 64.20. Glass: HOYA BSC7 equivalent. f = +35.93 mm. The more 
 
 ### L8 — Positive Meniscus
 
-nd = 1.75000, νd = 25.14. Glass unidentified. f = +58.31 mm. The convex rear face provides the positive power, and the shallow concave front subtracts a little. L8 is separated from L9 by a 1.00 mm air space.
+nd = 1.75000, νd = 25.14. Dispersion approximated by HOYA FF8. f = +58.31 mm. The convex rear face provides the positive power, and the shallow concave front subtracts a little. L8 is separated from L9 by a 1.00 mm air space.
 
 ### L9 — Biconcave Negative
 
@@ -61,7 +61,7 @@ nd = 1.75450, νd = 51.57. Glass unidentified. f = −21.72 mm. The final elemen
 
 ## Glass Identification
 
-The patent gives helium d-line indices and Abbe numbers. Five elements have matching catalog coordinates. Those catalog glasses supply dispersion curves, and the production glass suppliers remain unknown. The two unmatched pairs, 1.75450/51.57 and 1.75000/25.14, retain their printed values. The negative dense flints in Groups I and III accompany less dispersive positive crowns. In Group IV the higher-dispersion glass is on the positive side of the air-spaced pair.
+The patent gives helium d-line indices and Abbe numbers. Five elements have matching catalog coordinates. Those catalog glasses supply dispersion curves, and the production glass suppliers remain unknown. For the 1.75000/25.14 pair the model uses the dispersion curve of HOYA FF8 (1.75211/25.05), the nearest catalog glass, as an approximation. The 1.75450/51.57 pair retains its printed values without a catalog curve. The negative dense flints in Groups I and III accompany less dispersive positive crowns. In Group IV the higher-dispersion glass is on the positive side of the air-spaced pair.
 
 ## Focus Mechanism
 
