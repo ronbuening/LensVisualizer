@@ -11,6 +11,7 @@ import type { Theme } from "../../types/theme.js";
 import type { TeleconverterOption } from "../../utils/catalog/teleconverterCatalog.js";
 import { labelStyle as makeLabelStyle, toggleBtn, toggleGroup } from "../../utils/style/styles.js";
 import LensSelector from "./LensSelector.js";
+import { msg } from "../../i18n/msg.js";
 
 interface TeleconverterControlProps {
   theme: Theme;
@@ -36,7 +37,7 @@ export default function TeleconverterControl({
   options,
   activeKey,
   onChange,
-  ariaLabel = "Teleconverter",
+  ariaLabel = msg("viewer.teleconverter"),
   selectorStyle,
 }: TeleconverterControlProps) {
   if (options.length === 0) return null;
@@ -44,7 +45,7 @@ export default function TeleconverterControl({
   const distinctLabels = new Set(options.map((option) => option.label)).size === options.length;
   const useToggle = options.length <= MAX_TOGGLE_OPTIONS && distinctLabels;
   const choices: { key: string | null; label: string; title: string }[] = [
-    { key: null, label: "NONE", title: "No teleconverter" },
+    { key: null, label: msg("viewer.teleconverterNone"), title: msg("viewer.teleconverterNoneTitle") },
     ...options.map((option) => ({ key: option.key, label: option.label, title: option.name })),
   ];
 

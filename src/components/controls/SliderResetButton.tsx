@@ -1,21 +1,23 @@
 import type { Theme } from "../../types/theme.js";
+import { msg } from "../../i18n/msg.js";
 
 interface SliderResetButtonProps {
-  axisLabel: string;
+  /** The whole action, e.g. "Reset shift to center". */
+  label: string;
   value: number;
   onReset: () => void;
   t: Theme;
 }
 
 /** Compact per-axis reset action shared by single-lens and comparison sliders. */
-export default function SliderResetButton({ axisLabel, value, onReset, t }: SliderResetButtonProps) {
+export default function SliderResetButton({ label, value, onReset, t }: SliderResetButtonProps) {
   const centered = Math.abs(value) <= 1e-9;
 
   return (
     <button
       type="button"
-      aria-label={`Reset ${axisLabel.toLowerCase()} to center`}
-      title={`Reset ${axisLabel.toLowerCase()} to center`}
+      aria-label={label}
+      title={label}
       disabled={centered}
       onClick={onReset}
       style={{
@@ -32,7 +34,7 @@ export default function SliderResetButton({ axisLabel, value, onReset, t }: Slid
         transition: "opacity 0.2s",
       }}
     >
-      RESET
+      {msg("viewer.reset")}
     </button>
   );
 }

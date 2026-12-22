@@ -34,7 +34,6 @@ import type { FocusPairResult, AperturePairResult, ZoomPairResult, MovementPairR
 import {
   formatDist,
   formatFNumber,
-  formatParaxialWorkingFNumber,
   eflAtZoomClamped as eflAtZoom,
   FOCUS_INFINITY_CUTOFF,
   isFiniteOnlyFocus,
@@ -50,9 +49,11 @@ import type { Theme } from "../types/theme.js";
 import type { GroupMovementMode } from "../types/groupMovement.js";
 import SharedSliderSection from "./SharedSliderSection.js";
 import SharedFStopQuickSelect from "./SharedFStopQuickSelect.js";
+import { formatParaxialWorkingFNumber } from "../components/controls/paraxialWorkingText.js";
 import SliderResetButton from "../components/controls/SliderResetButton.js";
 import useInteractionSignal from "../components/hooks/useInteractionSignal.js";
 import { textRun } from "../utils/text.js";
+import { msg } from "../i18n/msg.js";
 
 interface SharedSlidersBarProps {
   LA: RuntimeLens;
@@ -313,7 +314,12 @@ export default function SharedSlidersBar({
             onSliderChange={handleSharedShiftChange}
             {...sliderEvents}
             action={
-              <SliderResetButton axisLabel="shift" value={sharedShiftMm} onReset={handleSharedShiftReset} t={t} />
+              <SliderResetButton
+                label={msg("viewer.shift.reset")}
+                value={sharedShiftMm}
+                onReset={handleSharedShiftReset}
+                t={t}
+              />
             }
             readouts={
               <>
@@ -351,7 +357,14 @@ export default function SharedSlidersBar({
             sliderStep={movementPair.tiltStepDeg}
             onSliderChange={handleSharedTiltChange}
             {...sliderEvents}
-            action={<SliderResetButton axisLabel="tilt" value={sharedTiltDeg} onReset={handleSharedTiltReset} t={t} />}
+            action={
+              <SliderResetButton
+                label={msg("viewer.tilt.reset")}
+                value={sharedTiltDeg}
+                onReset={handleSharedTiltReset}
+                t={t}
+              />
+            }
             readouts={
               <>
                 <span>
@@ -386,7 +399,7 @@ export default function SharedSlidersBar({
           }
           sliderValue={focusEnabled ? sharedFocusT : 0}
           disabled={!focusEnabled}
-          disabledReason={hasFixedFocus ? "Fixed focus distance" : "No modeled focus travel data"}
+          disabledReason={hasFixedFocus ? msg("viewer.focus.fixedReason") : msg("viewer.focus.noTravelReason")}
           onSliderChange={onSharedFocusChange}
           onDirectChange={(value) => onSharedFocusChange(value, true)}
           onDetentStart={onFocusPointerDown}

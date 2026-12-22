@@ -14,11 +14,11 @@ import PortalTooltip from "../../controls/PortalTooltip.js";
 import type { AnalysisTab } from "../AnalysisDrawer.js";
 import type { AnalysisTabId } from "../../../types/state.js";
 import type { Theme } from "../../../types/theme.js";
+import { msg } from "../../../i18n/msg.js";
 
 const TOOLTIP_HOVER_DELAY_MS = 300;
 
-export const ZOOM_DOCK_DESCRIPTION =
-  "Magnify and pan the diagram. Scroll or +/− to zoom, drag or arrow keys to pan, Esc to exit.";
+export const ZOOM_DOCK_DESCRIPTION = msg("viewer.tools.zoomHelp");
 
 interface AnalysisDockProps {
   tabs: readonly AnalysisTab[];
@@ -110,11 +110,11 @@ const AnalysisDock = memo(function AnalysisDock({
   };
 
   return (
-    <div role="group" aria-label="Aberrations & distortions" style={containerStyle}>
+    <div role="group" aria-label={msg("viewer.tools.analysisLabel")} style={containerStyle}>
       {gridTabs.map((tab) => tabButton(tab))}
       {strip ? null : (
         <DockButton
-          ariaLabel="Enter zoom and pan mode"
+          ariaLabel={msg("viewer.tools.zoomLabel")}
           description={ZOOM_DOCK_DESCRIPTION}
           active={false}
           zoomColumn={zoomColumnTab ? "top" : "full"}
@@ -124,7 +124,7 @@ const AnalysisDock = memo(function AnalysisDock({
           <span aria-hidden="true" style={{ fontSize: zoomColumnTab ? 12 : 16 }}>
             {"\uD83D\uDD0D"}
           </span>
-          <span>ZOOM</span>
+          <span>{msg("viewer.tools.zoom")}</span>
         </DockButton>
       )}
       {zoomColumnTab ? tabButton(zoomColumnTab, "bottom") : null}

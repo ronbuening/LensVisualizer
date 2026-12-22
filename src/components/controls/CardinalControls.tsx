@@ -1,5 +1,6 @@
 import { toggleBtn, toggleGroup } from "../../utils/style/styles.js";
 import type { Theme } from "../../types/theme.js";
+import { msg } from "../../i18n/msg.js";
 
 interface CardinalControlsProps {
   t: Theme;
@@ -92,7 +93,7 @@ export default function CardinalControls({
             padding: masterPadding,
           })}
         >
-          <span>{compact ? "CARD" : "CARDINALS"}</span>
+          <span>{compact ? msg("viewer.cardinalsShort") : msg("viewer.cardinals")}</span>
         </button>
         {showCardinals &&
           cardinalLayers.map(({ label, active, onClick }, idx) => (
@@ -118,7 +119,7 @@ export default function CardinalControls({
             padding: masterPadding,
           })}
         >
-          <span>{showCardinalDimensions ? "DIMS" : compact ? "DIMS" : "DIMENSIONS"}</span>
+          <span>{showCardinalDimensions || compact ? msg("viewer.dimensionsShort") : msg("viewer.dimensions")}</span>
         </button>
         {showCardinalDimensions &&
           dimensionLayers.map(({ label, active, onClick }, idx) => (

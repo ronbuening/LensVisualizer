@@ -10,6 +10,7 @@
  */
 import { toggleBtn, toggleGroup } from "../../utils/style/styles.js";
 import type { Theme } from "../../types/theme.js";
+import { msg } from "../../i18n/msg.js";
 
 interface PositionModeToggleProps {
   t: Theme;
@@ -21,8 +22,8 @@ interface PositionModeToggleProps {
   width?: number | string;
 }
 
-const GROUP_LABEL = "Zoom and focus positions";
-const PATENT_TITLE = "Step through the zoom and focus positions the patent tabulates";
+const GROUP_LABEL = msg("viewer.positions.label");
+const PATENT_TITLE = msg("viewer.positions.patentTitle");
 
 export default function PositionModeToggle({
   t,
@@ -43,15 +44,15 @@ export default function PositionModeToggle({
           onClick={() => onChange(!patentPositions)}
           style={toggleBtn(t, patentPositions, { hasRightBorder: false, gap: 4 })}
         >
-          PATENT
+          {msg("viewer.positions.patentShort")}
         </button>
       </div>
     );
   }
 
   const modes = [
-    { value: false, label: "SLIDERS", title: "Continuous zoom and focus sliders" },
-    { value: true, label: "PATENT POSITIONS", title: PATENT_TITLE },
+    { value: false, label: msg("viewer.positions.sliders"), title: msg("viewer.positions.slidersTitle") },
+    { value: true, label: msg("viewer.positions.patent"), title: PATENT_TITLE },
   ];
   return (
     <div role="group" aria-label={GROUP_LABEL} style={groupStyle}>

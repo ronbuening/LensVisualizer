@@ -18,6 +18,7 @@ import { Component } from "react";
 import type { ReactNode, ErrorInfo, CSSProperties } from "react";
 import { buildIssueURL, REPO_URL } from "../../utils/errorReporting.js";
 import { reportErrorBeacon } from "../../utils/errorBeacon.js";
+import { msg } from "../../i18n/msg.js";
 
 interface ErrorDisplayProps {
   error: Error | null;
@@ -122,7 +123,7 @@ const BOUNDARY_WRAPPER: CSSProperties = {
  *                                     resets error state in the parent boundary
  * @param {string}   [props.title]   — heading text shown above the error message
  */
-export function ErrorDisplay({ error, context, onRetry, title = "Rendering Error" }: ErrorDisplayProps) {
+export function ErrorDisplay({ error, context, onRetry, title = msg("viewer.error.rendering") }: ErrorDisplayProps) {
   /* Build a pre-filled GitHub issue URL; fall back to bare /issues/new on failure */
   let issueURL;
   try {
@@ -150,7 +151,7 @@ export function ErrorDisplay({ error, context, onRetry, title = "Rendering Error
       {error?.stack && (
         <details style={{ textAlign: "left", marginBottom: 14 }}>
           <summary style={{ cursor: "pointer", fontSize: 11, color: FALLBACK.mutedText, marginBottom: 6 }}>
-            Stack trace
+            {msg("viewer.error.trace")}
           </summary>
           <pre style={{ ...ERROR_PRE_BASE, padding: 10, fontSize: 10, color: FALLBACK.mutedText, maxHeight: 200 }}>
             {error.stack}
@@ -161,11 +162,11 @@ export function ErrorDisplay({ error, context, onRetry, title = "Rendering Error
       <div style={ERROR_ACTIONS_ROW}>
         {onRetry && (
           <button onClick={onRetry} style={RETRY_BTN_STYLE}>
-            Retry
+            {msg("viewer.error.retry")}
           </button>
         )}
         <a href={issueURL} target="_blank" rel="noopener noreferrer" style={REPORT_LINK_STYLE}>
-          Report Issue on GitHub
+          {msg("viewer.error.report")}
         </a>
       </div>
     </div>
@@ -214,7 +215,6 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
           component: "ErrorBoundary (top-level)",
           componentStack: this.state.componentStack || undefined,
         }}
-        title="Rendering Error"
         onRetry={() => this.setState({ error: null, componentStack: null })}
       />
     );

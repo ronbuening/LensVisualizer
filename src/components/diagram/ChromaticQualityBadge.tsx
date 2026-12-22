@@ -1,11 +1,12 @@
+import { msg } from "../../i18n/msg.js";
 import type { DispersionQuality } from "../../optics/chromatic.js";
 import type { Theme } from "../../types/theme.js";
 
 export const CHROMATIC_QUALITY_BADGE_LABEL: Record<DispersionQuality, string> = {
-  sellmeier: "Catalog curves",
-  lineIndices: "Line indices",
-  abbe: "Abbe approx",
-  constant: "No dispersion data",
+  sellmeier: msg("diagram.dispersion.curves"),
+  lineIndices: msg("diagram.dispersion.lines"),
+  abbe: msg("diagram.dispersion.approx"),
+  constant: msg("diagram.dispersion.none"),
   air: "",
 };
 

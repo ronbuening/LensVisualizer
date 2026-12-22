@@ -12,6 +12,8 @@
 import type { CSSProperties } from "react";
 import ThemedMarkdown from "../markdown/ThemedMarkdown.js";
 import type { Theme } from "../../types/theme.js";
+import { msg } from "../../i18n/msg.js";
+import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 interface DescriptionPanelProps {
   markdown: string | null | undefined;
@@ -24,13 +26,13 @@ const EMPTY_STATE_STYLE: CSSProperties = { padding: 32, fontSize: 12, fontStyle:
 export default function DescriptionPanel({ markdown, theme: t }: DescriptionPanelProps) {
   /* undefined = analysis exists but its code-split chunk is still loading */
   if (markdown === undefined) {
-    return <div style={{ ...EMPTY_STATE_STYLE, color: t.muted }}>Loading analysis…</div>;
+    return <div style={{ ...EMPTY_STATE_STYLE, color: t.muted }}>{msg("viewer.description.loading")}</div>;
   }
   if (!markdown) {
-    return <div style={{ ...EMPTY_STATE_STYLE, color: t.muted }}>No description available for this lens.</div>;
+    return <div style={{ ...EMPTY_STATE_STYLE, color: t.muted }}>{msg("viewer.description.none")}</div>;
   }
   return (
-    <div style={WRAPPER_STYLE}>
+    <div lang={ENGLISH_CONTENT_LANG} style={WRAPPER_STYLE}>
       <ThemedMarkdown markdown={markdown} theme={t} variant="description" />
     </div>
   );

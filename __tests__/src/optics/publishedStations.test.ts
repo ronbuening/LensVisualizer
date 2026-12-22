@@ -48,7 +48,7 @@ describe("published stations of a finite-only lens", () => {
     expect(publishedStationAvailability(empty)).toMatchObject({
       available: false,
       maxFocusStationCount: 0,
-      limits: [{ kind: "no-published-focus", text: "No focus position is certified as source-tabulated" }],
+      limits: [{ kind: "no-published-focus" }],
     });
 
     const listed = build({ ...file, focus: { ...file.focus, published: [1] } });
@@ -120,13 +120,10 @@ describe("published stations of a prime", () => {
       "literature",
       { sourceLiterature: { authors: ["Moritz von Rohr"], title: "Synthetic", year: 1899, locator: "p. 1" } },
     ],
-    ["source", {}],
-  ])("says %s in the single-prescription note", (noun, source) => {
-    const L = buildVariableStopGapLens([1, 3], `test-stations-single-${noun}`, undefined, source);
-    expect(publishedStationAvailability(L).limits[0]).toEqual({
-      kind: "single-prescription",
-      text: `Single ${noun} prescription — no other tabulated positions`,
-    });
+    [undefined, {}],
+  ])("names %s as the source of a single prescription", (kind, source) => {
+    const L = buildVariableStopGapLens([1, 3], `test-stations-single-${kind}`, undefined, source);
+    expect(publishedStationAvailability(L).limits[0]).toEqual({ kind: "single-prescription", source: kind });
   });
 
   it("publishes infinity only until a focus keyframe is flagged", () => {

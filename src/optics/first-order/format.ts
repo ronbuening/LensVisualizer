@@ -8,7 +8,7 @@ import { focusDistanceAt, isFiniteOnlyFocus, isInfinityFocus } from "../state/fo
 import { modeledFocusDistanceAt } from "../state/fieldAdapters.js";
 import type { CanonicalLens } from "../prescription/canonical.js";
 import type { RuntimeLens } from "../../types/optics.js";
-import type { ParaxialWorkingFNumberResult, ParaxialWorkingFNumberUnavailableReason } from "./fNumber.js";
+import type { ParaxialWorkingFNumberResult } from "./fNumber.js";
 
 /**
  * Format an f-number as the aperture control shows it: hundredth-stop patent apertures keep their
@@ -25,24 +25,6 @@ export function formatFNumber(f: number): string {
 
 /** Difference from the marked f-number past which a readout names the paraxial working one. */
 const PARAXIAL_WORKING_NOTE_DIFFERENCE = 0.05;
-
-const PARAXIAL_WORKING_UNAVAILABLE_TEXT: Record<ParaxialWorkingFNumberUnavailableReason, string> = {
-  "folded-path": "not defined on a folded path",
-  "no-stop": "no stop",
-  "degenerate-trace": "degenerate paraxial trace",
-};
-
-/**
- * Format a paraxial working f-number, or say why the state has none.
- *
- * @param result - paraxial working f-number result
- * @returns e.g. "f/3.2", or "f/# unavailable (not defined on a folded path)"
- */
-export function formatParaxialWorkingFNumber(result: ParaxialWorkingFNumberResult): string {
-  return result.status === "computed"
-    ? `f/${formatFNumber(result.value)}`
-    : `f/# unavailable (${PARAXIAL_WORKING_UNAVAILABLE_TEXT[result.reason]})`;
-}
 
 /**
  * Whether a readout should name the paraxial working f-number beside the marked one: it differs from it, or the
@@ -66,7 +48,7 @@ const MARKETED_APERTURE_NOTE_FRACTION = 0.005;
  * @param data - lens data carrying `apertureMarketing` and `nominalFno`
  * @param fNumber - current f-number
  * @param wideOpen - wide-open f-number at the current zoom
- * @returns secondary label, empty when stopped down or when the two agree
+ * @returns the f-number to name, e.g. "f/1.2"; empty when stopped down or when the two agree
  */
 export function marketedApertureNote(
   data: Pick<CanonicalLens, "catalog" | "aperture" | "zoom">,
@@ -77,7 +59,7 @@ export function marketedApertureNote(
   if (marketed === undefined || (data.aperture.nominalFNumber === undefined && data.zoom !== undefined)) return "";
   if (Math.abs(fNumber - wideOpen) > 1e-6 * wideOpen) return "";
   if (Math.abs(wideOpen / marketed - 1) <= MARKETED_APERTURE_NOTE_FRACTION) return "";
-  return `marketed f/${formatFNumber(marketed)}`;
+  return `f/${formatFNumber(marketed)}`;
 }
 
 /**
@@ -124,7 +106,7 @@ const MARKETED_CLOSE_FOCUS_NOTE_FRACTION = 0.02;
  * @param focusT - current focus slider position
  * @param labelDistanceM - the close-focus label distance in metres, from `focusLabelDistanceM`
  * @param zoomT - normalized zoom slider, 0=wide and 1=tele
- * @returns secondary label, empty away from the close end or when the two agree
+ * @returns the distance to name, e.g. "10 cm"; empty away from the close end or when the two agree
  */
 export function marketedCloseFocusNote(
   data: Pick<CanonicalLens, "catalog">,
@@ -136,7 +118,7 @@ export function marketedCloseFocusNote(
   if (marketed === undefined || focusT < 1 - 1e-9 || labelDistanceM === null || !Number.isFinite(labelDistanceM))
     return "";
   const agrees = (value: number) => Math.abs(value / labelDistanceM - 1) <= MARKETED_CLOSE_FOCUS_NOTE_FRACTION;
-  const note = (value: number) => (agrees(value) ? "" : `marketed ${formatDistanceM(value)}`);
+  const note = (value: number) => (agrees(value) ? "" : formatDistanceM(value));
   if (!Array.isArray(marketed)) return note(marketed);
   const [wide, tele] = marketed;
   if (zoomT <= 1e-9) return note(wide);
@@ -144,7 +126,7 @@ export function marketedCloseFocusNote(
   const low = Math.min(wide, tele) * (1 - MARKETED_CLOSE_FOCUS_NOTE_FRACTION);
   const high = Math.max(wide, tele) * (1 + MARKETED_CLOSE_FOCUS_NOTE_FRACTION);
   if (labelDistanceM >= low && labelDistanceM <= high) return "";
-  return `marketed ${formatDistanceM(wide)}–${formatDistanceM(tele)}`;
+  return `${formatDistanceM(wide)}–${formatDistanceM(tele)}`;
 }
 
 /**

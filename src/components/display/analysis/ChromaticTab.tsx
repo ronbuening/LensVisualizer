@@ -5,7 +5,6 @@ import { analysisSectionAvailability, createAnalysisRequest } from "../../../opt
 import {
   CHROMATIC_CHANNEL_ORDER,
   chromaticChannelLineList,
-  chromaticChannelWavelengthLabel,
   lensChromaticReference,
 } from "../../../optics/chromatic.js";
 import ChromaticRayFanPlot from "./ChromaticRayFanPlot.js";
@@ -28,6 +27,7 @@ import type { PreparedOpticalState } from "../../../optics/types.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import { textRun } from "../../../utils/text.js";
+import { chromaticChannelWavelengthLabel } from "../chromaticChannelText.js";
 
 interface ChromaticTabProps {
   L: RuntimeLens;

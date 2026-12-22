@@ -27,6 +27,8 @@ import type { Theme } from "../../types/theme.js";
 import type { ImageSectionControl } from "./ImageSectionBadge.js";
 import type { ChromaticRaySegment, RaySegment } from "./diagramSvgTypes.js";
 import type { OffAxisMode } from "../../types/state.js";
+import { msg } from "../../i18n/msg.js";
+import { displayList } from "../../i18n/lists.js";
 
 interface DiagramSVGProps {
   L: RuntimeLens;
@@ -190,20 +192,20 @@ const DiagramSVG = memo(function DiagramSVG({
   const name = L.source.name?.trim();
   const nameIncludesMaker = maker && name?.toLocaleLowerCase().startsWith(maker.toLocaleLowerCase());
   const lensDisplayName = nameIncludesMaker ? name : [maker, name].filter(Boolean).join(" ");
-  const ariaLabel = `Lens cross-section diagram of ${lensDisplayName}`;
+  const ariaLabel = msg("diagram.label", { lens: lensDisplayName ?? "" });
   const shownLayers = [
-    showOnAxis ? "on-axis rays" : null,
-    showOffAxis !== "off" ? "off-axis rays" : null,
-    showChromatic ? "chromatic rays" : null,
-    showPupils ? "pupil overlays" : null,
-    showCardinals ? "cardinal element markers" : null,
+    showOnAxis ? msg("diagram.layer.onAxis") : null,
+    showOffAxis !== "off" ? msg("diagram.layer.offAxis") : null,
+    showChromatic ? msg("diagram.layer.chromatic") : null,
+    showPupils ? msg("diagram.layer.pupils") : null,
+    showCardinals ? msg("diagram.layer.cardinals") : null,
   ].filter((layer): layer is string => layer !== null);
-  const description =
-    `Cross-section of the ${L.source.catalog.elementCount ?? L.elements.length}-element ${lensDisplayName} with ray tracing` +
-    (shownLayers.length > 0 ? `, showing ${shownLayers.join(", ")}.` : "; all ray layers hidden.") +
-    (lensAxis
-      ? " The horizontal reference is the fixed camera axis; the secondary dashed line is the moved lens optical axis."
-      : "");
+  const subject = { count: L.source.catalog.elementCount ?? L.elements.length, lens: lensDisplayName ?? "" };
+  const layerDescription =
+    shownLayers.length > 0
+      ? msg("diagram.description", { ...subject, layers: displayList(shownLayers) })
+      : msg("diagram.descriptionNoRays", subject);
+  const description = lensAxis ? `${layerDescription} ${msg("diagram.movedAxisNote")}` : layerDescription;
 
   return (
     <svg
@@ -240,7 +242,7 @@ const DiagramSVG = memo(function DiagramSVG({
       <DiagramGridAxisLayer lens={L} theme={t} CX={CX} effectiveSC={effectiveSC} sy={sy} />
       {lensAxis && (
         <line
-          aria-label="Moved lens optical axis"
+          aria-label={msg("diagram.movedAxis")}
           x1={sx(lensAxis[0][0])}
           y1={sy(lensAxis[0][1])}
           x2={sx(lensAxis[1][0])}

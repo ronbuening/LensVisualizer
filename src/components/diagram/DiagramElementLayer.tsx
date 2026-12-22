@@ -9,6 +9,7 @@ import { memo, useMemo } from "react";
 import { ENABLE_ASPH_DIAMOND_FILL } from "../../utils/featureFlags.js";
 import type { RuntimeLens, ElementShape, SurfaceAccentPathData } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
+import { msg } from "../../i18n/msg.js";
 
 interface DiagramElementLayerProps {
   lens: RuntimeLens;
@@ -55,7 +56,7 @@ const DiagramElementLayer = memo(function DiagramElementLayer({
             stroke={t.elemStroke(element, highlighted)}
             strokeWidth={highlighted ? t.elemStrokeActive : t.elemStrokeIdle}
             role="button"
-            aria-label={`Select lens element ${element.name}`}
+            aria-label={msg("diagram.selectElement", { name: element.name })}
             aria-pressed={selected}
             tabIndex={zoomPanActive ? -1 : 0}
             style={{

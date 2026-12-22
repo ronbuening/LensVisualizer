@@ -10,7 +10,6 @@
  * height measurement and alignment in comparison mode.
  */
 
-import { textRun } from "../../utils/text.js";
 import { forwardRef, memo } from "react";
 import InventorLinks from "../content/InventorLinks.js";
 import LiteratureCitation from "../content/LiteratureCitation.js";
@@ -40,6 +39,8 @@ import {
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import type { OffAxisMode, RayDensity } from "../../types/state.js";
+import { msg } from "../../i18n/msg.js";
+import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 interface CompactReadoutsProps {
   L: RuntimeLens;
@@ -215,7 +216,7 @@ const DiagramHeader = memo(
                   href={`https://www.flickr.com/search/?text=${encodeURIComponent(photoSearchName)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title={`Search Flickr for "${photoSearchName}"`}
+                  title={msg("viewer.photoSearch", { lens: photoSearchName })}
                   style={{
                     fontSize: 11,
                     color: t.descLinkColor,
@@ -257,7 +258,7 @@ const DiagramHeader = memo(
                           <InventorLinks
                             names={patentAttribution.authors}
                             theme={t}
-                            titleForName={(author) => `View patents by ${author}`}
+                            titleForName={(author) => msg("viewer.authorPatents", { author })}
                             linkStyle={{
                               borderBottom: `1px solid ${t.descLinkColor}60`,
                               transition: "color 0.3s, border-color 0.3s",
@@ -286,7 +287,7 @@ const DiagramHeader = memo(
                           <InventorLinks
                             names={teleconverterPatent.authors}
                             theme={t}
-                            titleForName={(author) => `View patents by ${author}`}
+                            titleForName={(author) => msg("viewer.authorPatents", { author })}
                             linkStyle={{
                               borderBottom: `1px solid ${t.descLinkColor}60`,
                               transition: "color 0.3s, border-color 0.3s",
@@ -301,7 +302,7 @@ const DiagramHeader = memo(
               {(comparisonDetails || !isWide) && (
                 <CollapseButton
                   expanded={detailsExpanded}
-                  label={comparisonDetails ? "DETAILS" : undefined}
+                  label={comparisonDetails ? msg("viewer.details") : undefined}
                   onToggle={() =>
                     comparisonDetails
                       ? comparisonDetails.onChange(!detailsExpanded)
@@ -325,16 +326,18 @@ const DiagramHeader = memo(
                 }}
               >
                 {L.source.catalog.specs?.map((s, i) => (
-                  <span key={i}>{s}</span>
+                  <span key={i} lang={ENGLISH_CONTENT_LANG}>
+                    {s}
+                  </span>
                 ))}
               </div>
             )}
             {L.source.source.errata?.length ? (
               <details style={{ marginTop: 6, fontSize: compact ? 9 : 10.5, color: t.subtitle }}>
                 <summary style={{ cursor: "pointer" }}>
-                  {textRun("Source prescription notes (", L.source.source.errata.length, ")")}
+                  {msg("viewer.errata", { count: L.source.source.errata.length })}
                 </summary>
-                <ul style={{ margin: "6px 0", paddingLeft: 18, lineHeight: 1.5 }}>
+                <ul lang={ENGLISH_CONTENT_LANG} style={{ margin: "6px 0", paddingLeft: 18, lineHeight: 1.5 }}>
                   {L.source.source.errata.map((entry, index) => (
                     <li key={index}>{entry.note}</li>
                   ))}
@@ -397,11 +400,11 @@ const DiagramHeader = memo(
                 {/* Ray mode */}
                 <div style={toggleGroup(t, { width: "100%" })}>
                   {isFiniteOnlyFocus(L) ? (
-                    <span style={{ ...toggleBtn(t, true), cursor: "default" }}>FROM OBJECT</span>
+                    <span style={{ ...toggleBtn(t, true), cursor: "default" }}>{msg("viewer.rays.fromObject")}</span>
                   ) : (
                     [
-                      { label: "FROM \u221e", val: false, icon: "\u2225" },
-                      { label: "TRACKS FOCUS", val: true, icon: "\u27e9" },
+                      { label: msg("viewer.rays.fromInfinity"), val: false, icon: "\u2225" },
+                      { label: msg("viewer.rays.tracksFocus"), val: true, icon: "\u27e9" },
                     ].map(({ label, val, icon }) => (
                       <button
                         key={label}
@@ -427,9 +430,9 @@ const DiagramHeader = memo(
                 <div style={toggleGroup(t, { width: "100%" })}>
                   {(
                     [
-                      { label: "NORMAL", val: "normal" },
-                      { label: "DENSE", val: "dense" },
-                      { label: "DIAGNOSTIC", val: "diagnostic" },
+                      { label: msg("viewer.rays.normal"), val: "normal" },
+                      { label: msg("viewer.rays.dense"), val: "dense" },
+                      { label: msg("viewer.rays.diagnostic"), val: "diagnostic" },
                     ] as const
                   ).map(({ label, val }, idx) => (
                     <button
@@ -468,7 +471,9 @@ const DiagramHeader = memo(
 export function CompactReadouts({ L, t, focusT, zoomT, aberrationT, dynamicEFL, fNumber }: CompactReadoutsProps) {
   const projection = L.projection ?? { kind: "rectilinear" };
   const compactFocalReadout = isFisheyeProjection(projection)
-    ? `Proj f ${(fisheyeProjectionFocalLengthAtZoom(projection, zoomT) ?? L.apertureReferenceFocalLength).toFixed(1)}`
+    ? msg("viewer.projectionFocalShort", {
+        value: (fisheyeProjectionFocalLengthAtZoom(projection, zoomT) ?? L.apertureReferenceFocalLength).toFixed(1),
+      })
     : L.isFoldedOptics
       ? `EFL ${(dynamicEFL ?? eflAtFocus(focusT, zoomT, L, aberrationT)).toFixed(2)} mm`
       : `EFL ${L.isZoom ? eflAtZoom(zoomT, L).toFixed(1) : L.EFL.toFixed(1)}`;

@@ -9,6 +9,7 @@ import { ENABLE_EDGE_PROJECTION } from "../../utils/featureFlags.js";
 import { toggleGroup, toggleBtn } from "../../utils/style/styles.js";
 import type { Theme } from "../../types/theme.js";
 import type { OffAxisMode } from "../../types/state.js";
+import { msg } from "../../i18n/msg.js";
 
 interface RayTogglesProps {
   t: Theme;
@@ -43,8 +44,8 @@ export default function RayToggles({
       ? "EDGE PROJ"
       : showOffAxis === "trueAngle"
         ? "TRUE \u2220"
-        : "OFF-AXIS"
-    : "OFF-AXIS";
+        : msg("viewer.rays.offAxis")
+    : msg("viewer.rays.offAxis");
 
   type ButtonDef = {
     label: string;
@@ -55,7 +56,7 @@ export default function RayToggles({
 
   const buttons: ButtonDef[] = [
     {
-      label: "ON-AXIS",
+      label: msg("viewer.rays.onAxis"),
       active: showOnAxis,
       onClick: () => onShowOnAxisChange?.(!showOnAxis),
       icon: (active: boolean) => (
@@ -93,7 +94,7 @@ export default function RayToggles({
   ];
 
   buttons.push({
-    label: "PUPILS",
+    label: msg("viewer.rays.pupils"),
     active: showPupils,
     onClick: () => onShowPupilsChange?.(!showPupils),
     icon: (active: boolean) => (

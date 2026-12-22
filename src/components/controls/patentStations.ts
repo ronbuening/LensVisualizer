@@ -15,9 +15,28 @@ import {
   publishedZoomStations,
   STATION_COORDINATE_TOLERANCE,
   type PublishedStationCoordinate,
+  type PublishedStationLimit,
+  type PublishedStationLimitKind,
 } from "../../optics/publishedStations.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { StationOption } from "./StationStepper.js";
+import { msg } from "../../i18n/msg.js";
+
+const SINGLE_PRESCRIPTION_NOTE: Record<NonNullable<PublishedStationLimit["source"]> | "unrecorded", string> = {
+  patent: msg("viewer.station.singlePatent"),
+  "maker-document": msg("viewer.station.singleMakerDocument"),
+  literature: msg("viewer.station.singleLiterature"),
+  unrecorded: msg("viewer.station.singleSource"),
+};
+
+/** `single-zoom-station` has no note: the zoom row then shows its one station. */
+const LIMIT_NOTE: Record<Exclude<PublishedStationLimitKind, "single-prescription">, string | undefined> = {
+  "no-published-focus": msg("viewer.station.noPublishedFocus"),
+  "focus-infinity-only": msg("viewer.station.infinityOnly"),
+  "no-focus-travel": msg("viewer.station.focusNotModeled"),
+  "focus-fixed": msg("viewer.station.focusFixed"),
+  "single-zoom-station": undefined,
+};
 
 /** Focal length in mm, to the authored precision used by the zoom slider's endpoint labels. */
 function focalLengthLabel(focalLengthMm: number): string {
@@ -38,7 +57,7 @@ export function zoomStationOptions(L: RuntimeLens): StationOption[] {
     .map((station) => ({
       id: station.index,
       label: focalLengthLabel(station.focalLengthMm),
-      ariaLabel: `Zoom ${focalLengthLabel(station.focalLengthMm)}`,
+      ariaLabel: msg("viewer.station.zoomAt", { value: focalLengthLabel(station.focalLengthMm) }),
     }));
 }
 
@@ -77,14 +96,14 @@ export function focusStationOptions(L: RuntimeLens, zoomIndex: number, zoomT: nu
     return {
       id: station.index,
       label,
-      ariaLabel: isInfinity ? "Focus infinity" : `Focus ${label}`,
+      ariaLabel: isInfinity ? msg("viewer.station.focusInfinity") : msg("viewer.station.focusAt", { value: label }),
       title: isInfinity
-        ? "Infinity focus"
+        ? msg("viewer.station.infinityTitle")
         : station.conjugate
           ? station.conjugate.sourceMagnification !== undefined
-            ? `Source-certified conjugate; the distance is solved from the source's magnification: ${station.conjugate.source}`
-            : `Source-certified conjugate; the distance is the source's: ${station.conjugate.source}`
-          : "Source-tabulated focus row; the distance is the focus slider's label for it",
+            ? msg("viewer.station.solvedTitle", { source: station.conjugate.source })
+            : msg("viewer.station.certifiedTitle", { source: station.conjugate.source })
+          : msg("viewer.station.rowTitle"),
     };
   });
 }
@@ -122,16 +141,22 @@ export interface PatentStationNotes {
  */
 export function patentStationNotes(L: RuntimeLens, zoomIndex: number | undefined): PatentStationNotes {
   const availability = publishedStationAvailability(L);
-  const limit = (kind: (typeof availability.limits)[number]["kind"]) =>
-    availability.limits.find((entry) => entry.kind === kind)?.text;
+  const limit = (kind: PublishedStationLimitKind) => {
+    const found = availability.limits.find((entry) => entry.kind === kind);
+    if (!found) return undefined;
+    return found.kind === "single-prescription"
+      ? SINGLE_PRESCRIPTION_NOTE[found.source ?? "unrecorded"]
+      : LIMIT_NOTE[found.kind];
+  };
   if (zoomIndex === undefined) return { focus: limit("no-published-focus") };
-  const composed = availability.composed
-    ? "Teleconverter mounted — host-lens stations, combined focal length and f-number"
-    : undefined;
+  const composed = availability.composed ? msg("viewer.station.composed") : undefined;
 
   const zoomParts = [
     availability.zoomStationCount < availability.authoredZoomCount
-      ? `${availability.zoomStationCount} of ${availability.authoredZoomCount} modeled zoom positions are source rows`
+      ? msg("viewer.station.zoomRows", {
+          rows: availability.zoomStationCount,
+          total: availability.authoredZoomCount,
+        })
       : undefined,
     composed,
   ].filter(Boolean);
@@ -144,9 +169,10 @@ export function patentStationNotes(L: RuntimeLens, zoomIndex: number | undefined
     (isFiniteOnlyFocus(L) ? undefined : limit("focus-infinity-only")) ??
     (!L.isZoom ? limit("single-prescription") : undefined) ??
     limit("no-focus-travel") ??
+    limit("focus-fixed") ??
     limit("no-published-focus") ??
     (closeIsMissing && L.isZoom
-      ? `Close focus is not tabulated at ${focalLengthLabel(L.zoomPositions![zoomIndex])}`
+      ? msg("viewer.station.closeMissing", { focal: focalLengthLabel(L.zoomPositions![zoomIndex]) })
       : undefined);
 
   return {
