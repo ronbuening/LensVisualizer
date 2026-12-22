@@ -7,8 +7,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * surface 11. Iris radii are calculated from the listed f-numbers.
  * Five intermediate zoom positions follow smooth paths for G2 and G4
  * together and for G3, with D8 solved for infinity at the fixed image plane.
- * The clear radii follow Fig. 1 and the rear entries in the surface table,
- * with adjacent rims reduced where the drawn edges would nearly touch.
+ * The clear radii follow Fig. 1 and the rear entries in the surface table.
+ * Surface 4 is reduced where the drawn curves of L2 and L3 meet at the rim.
+ * Flat lands carry the drawn edges of L1, L2 and L11 and square off L12.
  * The printed half-fields are 53.0°, 44.3° and 38.0°, at image heights of
  * 11.28, 12.50 and 12.95 mm, all inside the generic APS-C corner.
  */
@@ -220,13 +221,14 @@ const LENS_DATA = {
       label: "2",
       R: 11.001,
       d: 3.25,
-      sd: 8,
+      sd: 8.36,
+      rimExtensionSd: 10.77,
     },
     {
       label: "3",
       R: 57.497,
       d: 0.95,
-      sd: 8,
+      sd: 8.15,
       medium: 2,
     },
     {
@@ -234,12 +236,13 @@ const LENS_DATA = {
       R: 12.427,
       d: 3.59,
       sd: 6.9,
+      rimExtensionSd: 8.15,
     },
     {
       label: "5",
       R: -21.606,
       d: 0.92,
-      sd: 6.9,
+      sd: 7.4,
       medium: 3,
     },
     {
@@ -335,6 +338,7 @@ const LENS_DATA = {
       d: 2,
       sd: 7.2,
       medium: 11,
+      rimExtensionSd: 7.93,
       asphere: {
         K: 0,
         A4: -0.000102346,
@@ -347,6 +351,7 @@ const LENS_DATA = {
       label: "21A",
       R: -21.043,
       sd: 7.2,
+      rimExtensionSd: 7.93,
       asphere: {
         K: 0,
         A4: 0.0000140335,
@@ -361,6 +366,7 @@ const LENS_DATA = {
       d: 4.12,
       sd: 11.195,
       medium: 12,
+      rimExtensionSd: 11.7,
     },
     {
       label: "23",
@@ -533,6 +539,9 @@ const LENS_DATA = {
       toSurface: "17",
     },
   ],
+  checks: {
+    gapSagFrac: 0.95,
+  },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;

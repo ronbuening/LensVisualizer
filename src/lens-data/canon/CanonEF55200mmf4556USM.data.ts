@@ -7,7 +7,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The other zoom spacings and all back-focus distances are calculated for
  * a fixed image plane. The iris follows the printed apertures and a smooth
  * radius between them. Clear radii and lands are read from Figure 1 and
- * adjusted where needed for glass clearance or the full axial beam.
+ * adjusted where needed for glass clearance or the full axial beam. At
+ * surfaces 11 and 22 a narrow land carries the element to its drawn edge.
  */
 const LENS_DATA = {
   schema: 2,
@@ -202,7 +203,8 @@ const LENS_DATA = {
       label: "2",
       R: 58.246,
       d: 0.42,
-      sd: 21.96,
+      sd: 21.1,
+      rimExtensionSd: 21.96,
     },
     {
       label: "3",
@@ -262,11 +264,12 @@ const LENS_DATA = {
       d: 0.95,
       sd: 9.05,
       medium: 6,
+      rimExtensionSd: 9.45,
     },
     {
       label: "12",
       R: 131.206,
-      sd: 9.05,
+      sd: 9.45,
     },
     {
       label: "STO",
@@ -331,11 +334,12 @@ const LENS_DATA = {
       d: 1.1,
       sd: 10.35,
       medium: 11,
+      rimExtensionSd: 10.8,
     },
     {
       label: "23",
       R: -97.206,
-      sd: 10.35,
+      sd: 10.8,
     },
     {
       label: "24",

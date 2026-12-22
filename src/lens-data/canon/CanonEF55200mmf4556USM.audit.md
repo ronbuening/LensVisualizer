@@ -23,9 +23,9 @@ The five group focal lengths relative to the wide-end focal length agree with th
 
 ## Values Not Printed in the Patent
 
-Figure 1 provides the clear radii. The drawing scale follows the 99.34 mm distance from the first to the last glass vertex at the wide setting. Estimated reading uncertainty is ±0.1 mm. The paired clear radii at surfaces 3 and 4, 11 and 12, and 22 and 23 are 20.50, 9.05 and 10.35 mm, respectively. These values give clearance where the drawing shows close approaches at the rims of surfaces 2 and 3, 10 and 11, and 21 and 22. The separation check allows sag to consume up to 95% of the axial air gap. The telephoto axial ray reaches about 9.00 mm at surface 11.
+Figure 1 provides the clear radii. The drawing scale follows the 99.34 mm distance from the first to the last glass vertex at the wide setting. Estimated reading uncertainty is ±0.1 mm. Surfaces 3 and 4 have clear radii of 20.50 mm, surface 11 has 9.05 mm and surface 22 has 10.35 mm. These values give clearance where the drawing shows close approaches at the rims of surfaces 2 and 3, 10 and 11, and 21 and 22. Narrow lands carry surfaces 11 and 22 out to the drawn element heights of 9.45 and 10.80 mm, which are also the clear radii of surfaces 12 and 23. The separation check allows sag to consume up to 95% of the axial air gap. The telephoto axial ray reaches about 9.00 mm at surface 11.
 
-Surface 8 has a 9.35 mm clear radius and a flat land to 10.69 mm. At surface 14 the drawing’s 9.26 mm curve endpoint is extended to 9.45 mm to preserve axial clearance at the telephoto end, and the flat land continues to the drawn outer radius of 10.12 mm. Clear radii therefore combine figure readings with clearance adjustments.
+Surface 2 has a 21.10 mm clear radius and a flat land to 21.96 mm. Surface 8 has a 9.35 mm clear radius and a flat land to 10.69 mm. At surface 14 the drawing’s 9.26 mm curve endpoint is extended to 9.45 mm to preserve axial clearance at the telephoto end, and the flat land continues to the drawn outer radius of 10.12 mm. Clear radii therefore combine figure readings with clearance adjustments.
 
 The example prints the four moving gaps only at 56.93, 96.79 and 193.02 mm. The remaining 27 positions follow the motion of G1, G3 and G5 with the nearly fixed positions of G2 and G4 retained to the precision of the table. The G4–G5 spacing is solved with the paraxial image at infinity focus, and the rear glass-to-image gap is the resulting back focal distance. The maximum residual at the rounded stations is 0.000049 mm. Between stations the shift is at most 0.019994 mm to the precision of the calculation.
 
@@ -40,6 +40,14 @@ Each published index matches the corresponding Ohara catalog value to the printe
 ## Corrections, 2026-12-22
 
 The prescription and all four variable spacings at each of the three printed positions are reproduced as printed. Figure 5 gives 21.6° for the wide-end half-field, while the table and Figures 6–8 imply or state 20.8°. The field trace uses the full-frame corner as its reference.
+
+2026-12-22 rim review:
+
+- The wide-end section in Figure 1 was measured again at the published 200 dpi resolution. The 99.34 mm span from surface 1 to surface 27 covers 593 pixels, or 5.97 pixels/mm.
+- Surface 2 changed from a 21.96 mm clear radius to 21.10 mm with a flat land out to 21.96 mm. Figure 1 ends the concave rear face of L1 at the edge of L2 and continues it square to the axis. Surface 3 already limits the beam there, so the land costs no light.
+- L6 and L11 regained their drawn heights. Surfaces 12 and 23 rose from 9.05 and 10.35 mm to 9.45 and 10.80 mm. Surfaces 11 and 22 keep their clear radii and gained lands to the same heights. Figure 1 draws L5 and L6 with one common edge, and L10 and L11 likewise. The drawn curves of these pairs meet at 9.31 and 10.64 mm, so the curved faces stop short of the edge.
+- Surfaces 3 and 4 stay at 20.50 mm against a drawn 21.1 mm, because surfaces 2 and 3 meet at 21.07 mm. The remaining clear radii and lands agree with the drawing within its reading error. Canon’s section also draws L1 taller than L2, with a bevel in place of the flat.
+- Geometric corner transmission changes from 33.1% to 33.3% at 56.93 mm, from 49.1% to 49.5% at 96.79 mm and from 41.1% to 41.6% at 193.02 mm. No zoom position loses light. The apertures and the reach to the full-frame corner are unchanged.
 
 ## Remaining Questions
 

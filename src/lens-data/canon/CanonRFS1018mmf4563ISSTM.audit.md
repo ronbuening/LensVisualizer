@@ -25,7 +25,7 @@ The rims and surface edges clear their neighbors and pass the axial beam at all 
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** Figure 1 is scaled to the 63.65 mm first-to-last vertex distance at wide. The adjacent rims at S2/S3 are 8.00 mm each and those at S4/S5 are 6.90 mm each to keep air between their drawn edges. S20A shares the 7.20 mm rear radius of the asphere. S22 and S23 are 11.195 and 11.70 mm respectively.
+- **Clear radii.** Figure 1 is scaled to the 63.65 mm first-to-last vertex distance at wide. S2, S3 and S5 follow the drawing at 8.36, 8.15 and 7.40 mm. S4 is 6.90 mm against a drawn 7.38 mm, because the printed curves of S4 and S5 meet at 7.25 mm. The separation check allows sag to consume up to 95% of the axial air gap. S20A shares the 7.20 mm rear radius of the asphere. S22 and S23 are 11.195 and 11.70 mm respectively. Flat lands continue S2 to 10.77 mm, S4 to 8.15 mm and both faces of L11 to 7.93 mm, the drawn element heights. A 0.5 mm land brings S22 level with S23.
 - **Iris radius.** Figure 1 measures about 3.55 mm at wide. The radius calculated from the printed wide f-number is 3.45 mm, with the opening recalculated at each zoom position.
 - **Zoom motion.** The wide, middle and telephoto gaps are reproduced as printed. Five intermediate settings use quadratic paths through the printed positions of G2 and G4 together and G3 separately. The gap after S8 is solved at each of those settings for infinity with the 10.97 mm back focus. After rounding the calculated gaps to 0.0001 mm, the calculated rows place the paraxial image within 0.00003 mm of the specified plane. Between rows the residual stays within 0.022 mm. The printed telephoto row keeps its 0.026 mm. G1 reverses once, at the middle row.
 - **Focus.** The model has one optical focus state, infinity. Figure 1 and ¶0054 describe G3 moving toward the image for near focus. Canon’s 0.14 m autofocus minimum is the product figure. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf529.html)
@@ -40,6 +40,16 @@ Canon specifies 10–18 mm, f/4.5–6.3 and seven blades with a variable minimum
 ## Corrections, 2026-12-22
 
 The printed optical prescription is reproduced as listed. The model uses the tabulated optical f-numbers independently of the production opening specifications. The printed image heights correspond to diameters of 22.56, 25.00 and 25.90 mm under the patent’s 10% illumination definition. The model’s field target is the generic APS-C diagonal.
+
+2026-12-22 rim review:
+
+- The wide-end section in Figure 1 was measured again at its full resolution. The 63.65 mm span from S1 to S23 covers 851 pixels, or 13.37 pixels/mm. Most of the strongly curved arcs give a scale across the axis within 2% of that.
+- S2 rose from 8.00 to 8.36 mm and gained a flat land to 10.77 mm. Figure 1 ends the concave rear face of L1 there and continues it square to the axis up to the height of S1. Both Canon drawings show the same flat.
+- S3 rose from 8.00 to 8.15 mm, as drawn. S4 keeps its 6.90 mm clear radius and gained a flat land to 8.15 mm, the drawn rear edge of L2.
+- S5 rose from 6.90 to 7.40 mm. Figure 1 draws L3 with a square edge at that height, equal to S6. The allowed sag share of the air gap rose from 90% to 95% to admit S2, S3 and S5 at their drawn radii.
+- S20A and S21A keep the 7.20 mm radius taken from the table and gained lands to 7.93 mm, the height of L11 in Figure 1. The figure continues the curves to that edge. Canon’s section draws flats beyond about 7.3 mm.
+- S22 keeps its table radius of 11.195 mm and gained a land to 11.70 mm, so both faces of L12 end at one height as drawn. Figure 1 draws L12 to 12.79 mm. The model stops at the table radius, because both drawings continue the curved rear face to the edge without a flat.
+- Geometric transmission at 57.3° at the wide end rises from 9.9% to 12.3%. At the other fields and zoom positions it is unchanged to within 0.1 point. The apertures and the field reached at the printed angles are unchanged.
 
 ## Remaining Questions
 
