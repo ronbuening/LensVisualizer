@@ -117,7 +117,7 @@ Example 1 satisfies the nine conditions tabulated in ¶0100. The ratios constrai
 
 ## Model Scope
 
-Figure 1 gives the clear radii. The iris radius is calculated for f/2.92, and S5 has a 9.20 mm clear radius to leave clearance to S6, with a flat land drawn out to L3's 13.00 mm rim. The S9 curve ends at 7.40 mm and its flat land extends to 8.25 mm. Rims transmit the axial and corner chief rays, with some clipping of the off-axis marginal bundle. Production clear diameters and glass suppliers remain uncertain.
+Figure 1 gives the clear radii. The iris radius is calculated for f/2.92, and S5 has a 9.20 mm clear radius to leave clearance to S6, with a flat land drawn out to L3's 13.00 mm rim. The curves of S6, S9 and S16 end at 9.10, 7.40 and 8.50 mm, and their flat lands extend to 9.65, 8.25 and 9.50 mm. Rims transmit the axial and corner chief rays, with some clipping of the off-axis marginal bundle. Production clear diameters and glass suppliers remain uncertain.
 
 ## Sources
 

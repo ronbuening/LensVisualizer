@@ -23,7 +23,7 @@ The model meets its f/2.9 axial cone at every zoom station. The surface geometry
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** Figure 1 supplies the refracting semi-diameters. S6A and S7 use 18.2 mm because the two faces of the 0.10 mm resin layer meet near 18.3 mm. S8–S12A use 13.3 mm, close to the drawn edge, where S8 and S9 meet at about 13.35 mm. The allowed gap sag fraction is 0.99 to represent that narrow edge clearance. Reducing these five radii to 12.8 mm would lower the estimated wide-end corner pupil transmission from 63% to 46%. The estimates at the middle and telephoto positions are 93% and 69%, respectively, at the patent's 14.24 mm image height.
+- **Clear radii.** Figure 1 supplies the refracting semi-diameters. S6A and S7 use 18.2 mm because the two faces of the 0.10 mm resin layer meet near 18.3 mm. The curve of S8 ends at 13.8 mm, and a flat land continues to the 18.2 mm rim of L21, as drawn. S9–S12A use 13.3 mm, just inside the drawn 13.5 mm edge, because S8 and S9 meet at a height of about 13.35 mm. L22 and L23 therefore sit inside the rear recess of L21. The allowed gap sag fraction is 0.99 to represent that narrow edge clearance. Reducing S9–S12A to 12.8 mm would lower the estimated wide-end corner pupil transmission from 65% to 56%. The estimates at the middle and telephoto positions are 93% and 70%, all at the 14.175 mm APS-C corner.
 - **Iris radius.** The axial stop position is printed. The paraxial iris radii for f/2.9 at the three printed positions are 8.83, 10.35 and 12.03 mm. The corresponding openings read from Fig. 1 are about 8.9, 10.7 and 12.6 mm in radius.
 - **Zoom motion.** The 16.5, 28.0 and 48.6 mm positions use the printed gaps and back focus. For the other 30 positions, D2, D4, D5 and BF follow quadratic curves, total track increases monotonically, and G2 and G3 shift together by varying D1 and D3 to keep focus on the fixed plane. The maximum paraxial image-plane offset is 0.0007 mm at the stations and 0.0113 mm between them.
 - **Focus.** Paragraph 0032 identifies G3 as the sole focus mover and says it moves toward the object for nearer subjects. The only tabulated conjugate is infinity.
@@ -43,6 +43,12 @@ Table 3 labels its middle and telephoto rows 28.1 and 48.5 mm, while their print
 Table 5 gives L23 an Abbe number of 32.32, while Table 1 gives 32.33 and the named Ohara glass is 32.3266.
 
 Table 4's entries labeled telephoto for the front and rear assemblies, −20.54 and +37.44 mm, correspond to the middle position, while the printed telephoto spacings give −26.22 and +35.30 mm.
+
+2026-12-22 rim review:
+
+- S8 changes from 13.3 to 13.8 mm and gains a flat land out to 18.2 mm. All three zoom positions in Fig. 1 draw L21 with a square rear shoulder about 7.5 mm behind the vertex of S8, the depth its curve reaches at a height of about 13.85 mm. Ricoh's section also draws a flat shoulder outside this curve.
+- Corner illumination changes from 63.8% to 64.8% at the wide end and stays at 93.1% at the middle position and 70.1% at telephoto. No field at any of the 33 zoom positions loses light.
+- The other rims agree with all three drawn positions to within 0.2 mm and are unchanged.
 
 ## Remaining Questions
 

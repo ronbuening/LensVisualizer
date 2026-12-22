@@ -7,7 +7,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * stations, D2, D4, D5, and back focus follow quadratic curves, total length
  * varies monotonically, and G2 and G3 shift together to hold infinity focus.
  * Clear radii come from Fig. 1, with reductions where adjacent surfaces nearly
- * meet. The iris radius is calculated for f/2.9. The patent gives no near state.
+ * meet. A flat land on S8 draws the rear shoulder of L21. The iris radius is
+ * calculated for f/2.9. The patent gives no near state.
  * The two bonded resin layers carry the aspheres of L21 and L23 and are counted
  * with their substrates in the total of 16 elements in 10 optical components.
  */
@@ -371,7 +372,8 @@ const LENS_DATA = {
       label: "8",
       R: 16.537,
       d: 8.56,
-      sd: 13.3,
+      sd: 13.8,
+      rimExtensionSd: 18.2,
     },
     {
       label: "9",
