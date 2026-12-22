@@ -44,7 +44,7 @@ const LENS_DATA = {
         printed: -93,
         applied: 93,
         evidence: ["claims", "source-summary"],
-        note: "Claim 1 gives +581.25 before scaling. It reproduces the stated f = 100.0 and back focus = 237.38. The negative sign gives f = 87.18 and back focus = 255.99.",
+        note: "The Example I table prints −581.25 (−93 at this scale) and Claim 1 gives +581.25. It reproduces the stated f = 100.0 and back focus = 237.38. The negative sign gives f = 87.18 and back focus = 255.99.",
       },
     ],
   },
@@ -174,9 +174,9 @@ const LENS_DATA = {
   ],
   surfaces: [
     { label: "1", R: 93, d: 2.8, sd: 26.8, medium: 1 },
-    { label: "2", R: 14.78, d: 11.2, sd: 14.2 },
+    { label: "2", R: 14.78, d: 11.2, sd: 14.2, rimExtensionSd: 18.4 },
     { label: "3", R: 87.5, d: 1.8, sd: 14.1, medium: 2 },
-    { label: "4", R: 15.3, d: 9.7008, sd: 10.6 },
+    { label: "4", R: 15.3, d: 9.7008, sd: 10.6, rimExtensionSd: 11.8 },
     { label: "5", R: 23, d: 7.2992, sd: 9.7, medium: 3 },
     { label: "6", R: -21.33008, d: 1.6, sd: 9.7, medium: 4 },
     { label: "7", R: -51.41008, d: 0.5008, sd: 7.1 },
@@ -203,7 +203,7 @@ const LENS_DATA = {
   projection: {
     kind: "fisheye-equisolid",
     focalLengthMm: 16,
-    fullFieldDeg: 180,
+    fullFieldDeg: 170,
     maxTraceFieldDeg: 87,
   },
   layout: {
