@@ -22,11 +22,11 @@ Values separated by slashes are wide, middle and telephoto.
 
 The signed axial residuals (printed image plane minus paraxial focus) are −0.0113, −0.0002 and −0.0038 mm. Across the rounded zoom spacings and between positions, the absolute residual is below 0.020 mm. Surface geometry has no overlaps and the rims clear the axial cone at full aperture throughout the zoom.
 
-Vector chief rays at the specified field edges clear the rims at all 13 zoom positions. The narrowest chief-ray clearance is about 0.06 mm at the rear face of E1 at the wide end. The wide and middle image circles lie inside the 21.633 mm full-frame corner radius. At the telephoto end the chief ray reaches the corner. Estimated pupil transmission at the three printed edge fields is 55%, 71% and 54%.
+Vector chief rays at the specified field edges clear the rims at all 13 zoom positions. The narrowest chief-ray clearance is about 0.46 mm at the rear face of E1 at the wide end. The wide and middle image circles lie inside the 21.633 mm full-frame corner radius. At the telephoto end the chief ray reaches the corner. Estimated pupil transmission at the three printed edge fields is 61%, 74% and 55%.
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** Fig. 1 supplies the rim estimates. The wide chief ray reaches S2 at 19.64 mm, just inside its 19.7 mm clear radius. Its steep cap ends in a land extending to 33.1 mm. The S6 resin interface and S7A share the 11.7 mm cap radius read from the figure. The drawn 13.7 mm blank edge is carried by S5 only, and the edge of E3 slopes between them. At S10 and S11, 8.30 mm leaves adequate clearance between the groups within the precision of the 8.4 mm figure readings.
+- **Clear radii.** Fig. 1 supplies the rim estimates. The land behind E1 is drawn 17.55 mm from the S2 vertex, which places the end of the steep cap at 20.1 mm. The land extends to 33.1 mm and lies behind the front vertex of E2, as drawn. The wide chief ray reaches S2 at 19.64 mm. The S6 resin interface and S7A share the 11.7 mm cap radius read from the figure. The drawn 13.7 mm blank edge is carried by S5 only, and the edge of E3 slopes between them. S10 to S13 share the drawn 8.4 mm radius. The two doublets then stand about 0.35 mm apart at the rim, as in the figure.
 - **Iris radius.** The patent places the iris 0.91 mm behind S17 and 2.09 mm ahead of S19. The specified f-numbers imply calculated wide-open radii of 6.39, 6.53 and 6.69 mm at the three printed positions.
 - **Intermediate zoom positions.** The wide, middle and telephoto spacings are printed. The ten intervening rows use linear travel for L3 and L5 between those positions. A quadratic path for L2 follows the reversal in Fig. 1. Translating L4 solves for paraxial focus while preserving the span between L3 and L5. The calculated air gaps are rounded to 0.0001 mm.
 - **Intermediate apertures and fields.** The f-numbers and field angles of the ten intervening rows are interpolated between the printed values. Their image-circle diameters are twice the traced chief-ray height at those field angles.
@@ -43,8 +43,15 @@ Canon specifies 7–14 mm, f/2.8–3.5, nine diaphragm blades, 0.15 m minimum fo
 
 The bound amendment replaces the originally published 58.57° / 57.09° / 57.85° half-fields with 94.94° / 87.43° / 89.96° in the table and updates Fig. 2. The model uses the amended fields and the printed back-focus distances. The production aperture range, minimum focus and construction count follow Canon’s specifications. [Patent publication](https://patents.google.com/patent/JP2026024167A/en) · [Canon technical specifications](https://s7d1.scene7.com/is/content/canon/RF7-14mm_f2.8-3.5_L_FISHEYE_Specspdf#page=1)
 
+2026-12-22 rim review:
+
+- **S2, 19.7 → 20.1 mm.** Fig. 1 places the land 17.55 mm behind the vertex, within about 0.2 mm. A 20.284 mm radius reaches that depth at 20.1 mm. The end of the arc itself reads 19.7–20.1 mm. Canon's section also draws the land level with the front of E2, about 16 mm from the vertex.
+- **S10 and S11, 8.3 → 8.4 mm.** The figure reads 8.4 mm and draws the edge of the E6 and E7 doublet square, with the two doublets almost touching at the rim.
+- **Edge illumination.** The estimated pupil transmission at the edge field rises from 55%, 71% and 54% to 61%, 74% and 55% at the wide, middle and telephoto positions. It falls at no field or zoom position checked.
+- **Unchanged rims.** The other rims agree with the figure within its reading error.
+
 ## Remaining Questions
 
-Factory clear apertures, production glass melts and the rear plate prescription remain unpublished. The small wide-end chief-ray clearance depends on the drawn rim estimate. Differences of up to 1.2 mm around L2 in Canon’s section leave the exact production spacings uncertain. The patent does not tabulate finite focus.
+Factory clear apertures, production glass melts and the rear plate prescription remain unpublished. Differences of up to 1.2 mm around L2 in Canon’s section leave the exact production spacings uncertain. The patent does not tabulate finite focus.
 
 The publication names the third inventor as 田中 孝哲 without a Latin reading. Kotetsu Tanaka is the spelling given by Google Patents. The front page of the related international publication, WO 2026/028843 A1, would settle it. [Patent publication](https://patents.google.com/patent/JP2026024167A/en) · [International publication](https://patents.google.com/patent/WO2026028843A1/en)

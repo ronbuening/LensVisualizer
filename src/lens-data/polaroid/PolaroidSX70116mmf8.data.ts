@@ -5,8 +5,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Lengths are scaled by 116 mm from F = 1. The patent prints the radii, glass data, axial
  * spacings and both limits of s1. The intermediate gaps are calculated for the fixed
  * paraxial image plane, including the gap at the patent's 9.2F correction distance.
- * Figure 1 guides the clear radii and placement of the f/8 stop, whose radius is calculated. The front clear radii
- * allow the full axial beam at the closest printed setting.
+ * Figure 1 guides the clear radii, the lands and the placement of the f/8 stop, whose radius is
+ * calculated. R4 and R5 nearly meet at the rim, as drawn. The front clear radii allow the full
+ * axial beam at the closest printed setting.
  * Plummer's account and Polaroid's guide identify the taking lens. The model follows its
  * straight optical path through the four elements to the image plane.
  */
@@ -86,11 +87,11 @@ const LENS_DATA = {
   ],
   surfaces: [
     { label: "1", R: 25.3112, d: 2.1808, sd: 8.44, medium: 1 },
-    { label: "2", R: "flat", sd: 8.35 },
-    { label: "3", R: -66.9552, d: 0.9164, sd: 7.35, medium: 2 },
-    { label: "4", R: 37.8972, d: 1.218, sd: 7.13 },
-    { label: "5", R: -61.5032, d: 0.9164, sd: 7.13, medium: 3 },
-    { label: "6", R: 39.266, d: 2, sd: 7 },
+    { label: "2", R: "flat", sd: 8.44 },
+    { label: "3", R: -66.9552, d: 0.9164, sd: 7.35, rimExtensionSd: 7.8, medium: 2 },
+    { label: "4", R: 37.8972, d: 1.218, sd: 7.4, rimExtensionSd: 7.8 },
+    { label: "5", R: -61.5032, d: 0.9164, sd: 7.4, rimExtensionSd: 7.8, medium: 3 },
+    { label: "6", R: 39.266, d: 2, sd: 7, rimExtensionSd: 7.8 },
     { label: "STO", R: "flat", d: 1.132 },
     { label: "7", R: 130.1172, d: 1.9372, sd: 7.85, medium: 4 },
     { label: "8", R: -30.9024, d: 115.62607244, sd: 7.85 },
@@ -119,6 +120,7 @@ const LENS_DATA = {
   },
   aperture: { nominalFNumber: 8, fStops: [8, 11, 16, 22, 32, 45, 64], maxFNumber: 74, blades: 2 },
   layout: { yScFill: 0.5 },
+  checks: { gapSagFrac: 0.97 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;

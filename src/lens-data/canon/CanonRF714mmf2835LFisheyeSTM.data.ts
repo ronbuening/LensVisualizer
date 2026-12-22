@@ -4,8 +4,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * JP 2026-024167 A, Numerical Example 1, pp. 16–17 and amendment pp. 36–37. Dimensions are in mm.
  * The wide, middle and telephoto rows are printed. Between them L3 and L5 follow linear travel,
  * L2 follows the turn in Fig. 1, and L4 is calculated for infinity focus on the fixed image plane.
- * Clear radii and lands are read from Fig. 1. The iris is at printed surface S18, with a radius
- * calculated from the design f-number at each zoom position. The field angles follow the amendment.
+ * Clear radii and lands are read from Fig. 1, where S10 and S11 nearly meet at the rim. The iris is
+ * at printed surface S18, with a radius calculated from the design f-number at each zoom position.
+ * The field angles follow the amendment.
  * The 15 elements in 10 groups include two replica layers on their substrates. Canon counts the
  * rear plate as a 16th element and 11th group. The prescription contains no rear plate dimensions.
  */
@@ -292,7 +293,7 @@ const LENS_DATA = {
       label: "S2",
       R: 20.284,
       d: 16.25,
-      sd: 19.7,
+      sd: 20.1,
       rimExtensionSd: 33.1,
     },
     {
@@ -354,7 +355,7 @@ const LENS_DATA = {
       label: "S10",
       R: 22.129,
       d: 4.34,
-      sd: 8.3,
+      sd: 8.4,
       rimExtensionSd: 12,
     },
     {
@@ -362,7 +363,7 @@ const LENS_DATA = {
       R: -16.265,
       d: 0.8,
       medium: 7,
-      sd: 8.3,
+      sd: 8.4,
     },
     {
       label: "S12",
@@ -662,9 +663,7 @@ const LENS_DATA = {
       189.88, 186.9962, 184.5328, 182.0696, 179.6664, 177.2632, 174.86, 175.71, 176.55, 177.39, 178.23, 179.0598,
       179.92,
     ],
-    imageCircleMm: [
-      22.3, 23.59, 24.73, 25.91, 27.1, 28.34, 29.6, 31.58, 33.65, 35.84, 38.16, 40.59, 43.28,
-    ],
+    imageCircleMm: [22.3, 23.59, 24.73, 25.91, 27.1, 28.34, 29.6, 31.58, 33.65, 35.84, 38.16, 40.59, 43.28],
     maxTraceFieldDeg: [
       94.94, 93.4981, 92.2664, 91.0348, 89.8332, 88.6316, 87.43, 87.855, 88.275, 88.695, 89.115, 89.5299, 89.96,
     ],
@@ -732,7 +731,8 @@ const LENS_DATA = {
     yScFill: 0.75,
   },
   checks: {
-    maxRimAngleDeg: 77,
+    gapSagFrac: 0.93,
+    maxRimAngleDeg: 83,
   },
 } satisfies LensDataV2Input;
 
