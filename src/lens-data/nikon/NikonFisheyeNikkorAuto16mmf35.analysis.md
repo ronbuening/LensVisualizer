@@ -39,7 +39,7 @@ The second object-facing meniscus shares the negative power of the front section
 ### L3 and L4 — Positive Doublet
 
 - **L3, Biconvex Positive.** nd = 1.57501, νd = 41.3. Glass equivalent: LF7 (Sumita). f = +20.48 mm. This is the converging member of the front doublet.
-- **L4, Negative Meniscus.** nd = 1.77279, νd = 49.5. Glass unmatched. f = −48.29 mm. Its high-index glass meets L3 at the shared curved interface and supplies negative power ahead of the filter.
+- **L4, Negative Meniscus.** nd = 1.77279, νd = 49.5. Dispersion approximated by J-LASF016 (Hikari). f = −48.29 mm. Its high-index glass meets L3 at the shared curved interface and supplies negative power ahead of the filter.
 
 ### Filter — Plane-Parallel Plate
 
@@ -48,16 +48,16 @@ nd = 1.51823. Glass unmatched. The patent supplies no Abbe number. The plate has
 ### L5 and L6 — First Rear Doublet
 
 - **L5, Negative Meniscus.** nd = 1.52682, νd = 51.1. Glass unmatched. f = −64.69 mm. The weak negative member sits just behind the iris.
-- **L6, Biconvex Positive.** nd = 1.5200, νd = 70.1. Glass unmatched. f = +29.46 mm. This low-dispersion element supplies the pair’s positive power.
+- **L6, Biconvex Positive.** nd = 1.5200, νd = 70.1. Dispersion approximated by J-PKH1 (Hikari). f = +29.46 mm. This low-dispersion element supplies the pair’s positive power.
 
 ### L7 and L8 — Final Doublet
 
-- **L7, Biconvex Positive.** nd = 1.5200, νd = 70.1. Glass unmatched. f = +22.13 mm. The positive element uses the same index and Abbe number as L6.
+- **L7, Biconvex Positive.** nd = 1.5200, νd = 70.1. Dispersion approximated by J-PKH1 (Hikari). f = +22.13 mm. The positive element uses the same index and Abbe number as L6.
 - **L8, Negative Meniscus.** nd = 1.7552, νd = 27.5. Glass equivalent: SF4 (Schott). f = −28.78 mm. The higher dispersion of L8 balances the positive crown at the steep cemented interface.
 
 ## Glass Identification
 
-The patent’s νd notation and the catalog matches support the helium d-line reference. The catalog entries for L1–L3 and L8 provide dispersion curves at the printed index and Abbe coordinates. The patent identifies no supplier or melt. L4–L7 retain their printed values without catalog assignments. The filter index agrees with K3, but without a printed Abbe number the filter glass remains unidentified.
+The patent’s νd notation and the catalog matches support the helium d-line reference. The catalog entries for L1–L3 and L8 provide dispersion curves at the printed index and Abbe coordinates. The patent identifies no supplier or melt. L4 and the L6 and L7 glass have no exact catalog match. They keep their printed values and take the dispersion of the nearest rows, Hikari J-LASF016 (1.77250/49.62) and J-PKH1 (1.51860/69.89). L5 retains its printed values without a catalog assignment. The filter index agrees with K3, but without a printed Abbe number the filter glass remains unidentified.
 
 The two rear doublets combine lower-dispersion positive elements with more dispersive negative partners. For the last doublet the contrast is particularly strong, with νd = 70.1 for L7 and νd = 27.5 for L8.
 
