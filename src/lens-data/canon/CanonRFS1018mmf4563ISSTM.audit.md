@@ -43,7 +43,7 @@ The printed optical prescription is reproduced as listed. The model uses the tab
 
 2026-12-22 rim review:
 
-- The wide-end section in Figure 1 was measured again at its full resolution. The 63.65 mm span from S1 to S23 covers 851 pixels, or 13.37 pixels/mm. Most of the strongly curved arcs give a scale across the axis within 2% of that.
+- The wide-end section in Figure 1 was measured again at its full resolution. The 63.65 mm span from S1 to S23 sets the scale. Most of the strongly curved arcs give a scale across the axis within 2% of that.
 - S2 rose from 8.00 to 8.36 mm and gained a flat land to 10.77 mm. Figure 1 ends the concave rear face of L1 there and continues it square to the axis up to the height of S1. Both Canon drawings show the same flat.
 - S3 rose from 8.00 to 8.15 mm, as drawn. S4 keeps its 6.90 mm clear radius and gained a flat land to 8.15 mm, the drawn rear edge of L2.
 - S5 rose from 6.90 to 7.40 mm. Figure 1 draws L3 with a square edge at that height, equal to S6. The allowed sag share of the air gap rose from 90% to 95% to admit S2, S3 and S5 at their drawn radii.

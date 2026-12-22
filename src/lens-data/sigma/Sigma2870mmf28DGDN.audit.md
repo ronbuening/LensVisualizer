@@ -22,7 +22,7 @@ The axial marginal ray clears every surface at f/2.92 at all ten positions. Ther
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** Figure 15 was scaled to its 100.41 mm wide-end glass span from S1 to S29 (5.65 pixels per millimetre), and the same scale fits the drawn curves radially. The drawing ends some curves inside the glass edge and continues them as flat lands, which are modeled as lands. The table lists those faces and L6. The other rims are read directly from the drawing. Lands take the drawn edge. S8, S11 and S24 stay 0.3 mm above the drawn curve ends because each drawn value costs about 4 to 6 points of illumination toward the wide-end corner. The L5 and L6 rims end 0.1 mm below the drawn 12.2 mm so that S7 and S8 stay apart. The allowable sag difference is 99% of the axial gap, which admits the nearly touching S7/S8 and S27/S28 rims.
+- **Clear radii.** Figure 15 was scaled to its 100.41 mm wide-end glass span from S1 to S29, and the same scale fits the drawn curves radially. The drawing ends some curves inside the glass edge and continues them as flat lands, which are modeled as lands. The table lists those faces and L6. The other rims are read directly from the drawing. Lands take the drawn edge. S8, S11 and S24 stay 0.3 mm above the drawn curve ends because each drawn value costs about 4 to 6 points of illumination toward the wide-end corner. The L5 and L6 rims end 0.1 mm below the drawn 12.2 mm so that S7 and S8 stay apart. The allowable sag difference is 99% of the axial gap, which admits the nearly touching S7/S8 and S27/S28 rims.
 
   | Face    | Drawn curve end, mm | Drawn edge, mm | Clear radius, mm | Land to, mm |
   | ------- | ------------------: | -------------: | ---------------: | ----------: |

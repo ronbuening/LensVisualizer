@@ -53,7 +53,7 @@ The prescription is reproduced as printed. The field uses the traced angle that 
 
 2026-12-22 rim review:
 
-- The clear radii stay at half the printed effective diameters. Fig. 3 measures 22.2 pixels per mm on the original sheet from the first to the last lens vertex. The drawn curves follow the prescription at the same scale in both directions.
+- The clear radii stay at half the printed effective diameters. Fig. 3 was scaled from the first to the last lens vertex, and its drawn curves follow the prescription at the same scale in both directions.
 - Surfaces 3, 5, 7, 9, 12 and 14 gain flat lands to 18.64, 16.105, 14.245, 13.00, 14.555 and 17.00 mm. The figure draws flats beside the curves of surfaces 3, 5, 7, 9 and 12, running to 20.4, 17.1, 15.2, 14.4 and 15.5 mm. Surface 14 is nearly flat, and L8 is drawn with one straight edge. Canon's optical section shows the same square edges, with clear flats at surfaces 7 and 9 beside the diaphragm.
 - The front doublet still tapers from 19.37 mm at surface 1 to 18.64 mm at the joint, because a land beyond the joint would leave a notch there. L9 needs no land, as its two radii differ by 0.075 mm.
 - Transmission is unchanged at every field, with about 16% of the pupil area at the 26.04° field edge. The aperture stays f/1.224.

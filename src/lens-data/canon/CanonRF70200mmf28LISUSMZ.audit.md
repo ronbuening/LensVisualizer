@@ -54,7 +54,7 @@ Canon’s optical section fits Numerical Example 1 to 0.19 mm RMS, with a maximu
 
 2026-12-22 rim review:
 
-- The clear radii stay at half the printed effective diameters. Fig. 1 measures 8.1 pixels per mm on the original 300 dpi sheet from the first to the last lens vertex. The drawn curves follow the prescription at the same scale in both directions.
+- The clear radii stay at half the printed effective diameters. Fig. 1 was scaled from the first to the last lens vertex, and its drawn curves follow the prescription at the same scale in both directions.
 - Surfaces 5, 7, 9, 11, 18, 20, 26, 29 and 32 gain flat lands to 32.035, 23.155, 20.91, 17.28, 17.94, 16.87, 15.155, 13.495 and 16.125 mm. The figure draws separate flats beside the curves of surfaces 9, 11, 20, 29 and 32. The longest, at surface 9, runs from about 18.9 to 21.8 mm. The other four faces belong to elements drawn with one straight edge, and their flats are too short to separate from the curve. Canon's optical section shows the same square edges, with L1 slightly taller than L2.
 - The front doublet and the stabilizing group keep their edges without lands, because a land beyond the cemented joint would leave a notch there. The differences of 0.16–0.27 mm at surfaces 3, 13, 14 and 30 are no wider than the figure's drawn line.
 - Corner illumination is unchanged at 42.4%, 41.4% and 38.5% of the pupil area at the wide, middle and telephoto positions. Every field at all 21 zoom positions matches the earlier rims. The aperture stays f/2.90 and the full-frame corner is reached throughout.
