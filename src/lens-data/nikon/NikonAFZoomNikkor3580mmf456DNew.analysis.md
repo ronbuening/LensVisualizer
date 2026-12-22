@@ -11,7 +11,7 @@
 **Published:** July 23, 1996\
 **Example details:** Table 1 and Fig. 1
 
-US 5,539,581 is a probable source for the lens Haruo Sato says he developed in 1995. The new lens has eight spherical elements in seven groups, whereas Nikon’s 1993 version used six elements and an asphere. The first three examples share the eight-element, seven-group construction. In Example 1, L6 and L7 form the only cemented pair, in the position shown in the small section on MIR. [Nikon’s account of the two versions](https://imaging.nikon.com/imaging/information/story/0063/index.html) · [MIR specifications and section](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF3580mm/index.htm)
+US 5,539,581 is a probable source for the lens Haruo Sato says he developed in 1995. The new lens has eight elements in seven groups and no aspherical surface, whereas Nikon’s 1993 version used six elements and an asphere. The first three examples share the eight-element, seven-group, all-spherical construction. In Example 1, L6 and L7 form the only cemented pair, in the position shown in the small section on MIR. [Nikon’s account of the two versions](https://imaging.nikon.com/imaging/information/story/0063/index.html) · [Richard Haw’s repair notes on the later version](https://richardhaw.com/2021/03/08/repair-af-zoom-nikkor-35-80mm-f-4-5-6d/) · [MIR specifications and section](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF3580mm/index.htm)
 
 Example 1 comes closest to the MIR section when the drawing’s zoom position is allowed to vary. The differences in surface vertex positions are about 0.3 mm RMS for Example 1, 0.4 mm for Example 3 and 0.7 mm for Example 2. The section carries no Nikon credit and is too small to rule out Example 3, which fits better if the drawing shows the wide end. Nikon’s account leaves the production example unidentified. [MIR specifications and section](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF3580mm/index.htm) · [Nikon’s account](https://imaging.nikon.com/imaging/information/story/0063/index.html)
 
@@ -33,7 +33,7 @@ Clear radii follow Fig. 1, with small adjustments at S2 for clearance between L1
 
 nd = 1.83400, νd = 37.2. Glass equivalent J-LASF010 (Hikari). f = −39.33 mm.
 
-The convex front face admits the wide field. The steeper rear face supplies most of the meniscus’s negative power.
+The convex front face admits the wide field and is weakly positive. The steeper rear face supplies the meniscus’s negative power.
 
 ### L2 — Biconcave Negative
 
@@ -65,7 +65,7 @@ L6 is biconvex. nd = 1.51680, νd = 64.1. Glass equivalent J-BK7A (Hikari). f = 
 
 L7 is biconcave. nd = 1.80610, νd = 33.3. Glass equivalent J-LASFH6 (Hikari). f = −15.22 mm.
 
-The two glasses share S12 and give the pair a focal length of −37.72 mm. The patent uses the substantial differences in index and dispersion across this pair to balance chromatic variation in the rear group. The 6.25 mm air gap to L8 is part of the patent’s balance of coma and spherical aberration.
+The two glasses share S12 and give the pair a focal length of −37.72 mm. The patent uses the difference in dispersion across this pair to correct chromatic aberration in the rear group, and the difference in index to control the Petzval sum, field curvature and astigmatism. The 6.25 mm air gap to L8 is part of the patent’s balance of coma and spherical aberration.
 
 ### L8 — Biconvex Positive
 
@@ -96,4 +96,5 @@ The model covers infinity focus throughout the zoom range. The patent gives no n
 - [Haruo Sato, US 5,539,581, _Zoom Lens System_, Example 1, Table 1 and Figs. 1–4](https://patents.google.com/patent/US5539581A/en)
 - [Nikon, _NIKKOR — The Thousand and One Nights_, Tale 63, section II](https://imaging.nikon.com/imaging/information/story/0063/index.html)
 - [MIR, _Nikon Autofocus Zoom Nikkor 35-80mm f/4–5.6D_, specifications and optical section](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF3580mm/index.htm)
+- [Richard Haw, _Repair: AF Zoom-Nikkor 35-80mm f/4-5.6D_, construction of the later version](https://richardhaw.com/2021/03/08/repair-af-zoom-nikkor-35-80mm-f-4-5-6d/)
 - [AllPhotoLenses, _The Nikon AF Nikkor 35-80 mm f/4–5.6 D (II) Lens_, specifications](https://allphotolenses.com/lenses/item/c_1152.html)

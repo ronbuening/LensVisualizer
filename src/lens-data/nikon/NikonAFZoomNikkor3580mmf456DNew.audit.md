@@ -35,7 +35,7 @@ The surfaces clear one another. At every zoom station the traced axial aperture 
 
 ## Product Identification
 
-The patent is a probable source for Sato’s 1995 lens. Its first three examples use the product’s eight spherical elements in seven groups. With zoom position free, the differences from the small MIR section are about 0.3 mm RMS for Example 1, 0.4 mm for Example 3 and 0.7 mm for Example 2. MIR does not credit the section to Nikon. Example 3 fits better if the section shows the wide end, and the drawing is too small to rule it out. [Nikon’s design history](https://imaging.nikon.com/imaging/information/story/0063/index.html) · [MIR specifications and section](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF3580mm/index.htm)
+The patent is a probable source for Sato’s 1995 lens. Its first three examples use the product’s eight elements in seven groups, all spherical. [Richard Haw’s repair notes](https://richardhaw.com/2021/03/08/repair-af-zoom-nikkor-35-80mm-f-4-5-6d/) state that the later version has no aspherical element. With zoom position free, the differences from the small MIR section are about 0.3 mm RMS for Example 1, 0.4 mm for Example 3 and 0.7 mm for Example 2. MIR does not credit the section to Nikon. Example 3 fits better if the section shows the wide end, and the drawing is too small to rule it out. [Nikon’s design history](https://imaging.nikon.com/imaging/information/story/0063/index.html) · [MIR specifications and section](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF3580mm/index.htm)
 
 ## Corrections, 2026-12-22
 
