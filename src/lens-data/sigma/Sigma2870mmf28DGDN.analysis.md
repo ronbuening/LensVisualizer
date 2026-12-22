@@ -28,7 +28,7 @@ Example 3 is a positive-lead, six-unit zoom. Four cemented pairs account for the
 | G5   | L13      |          −50.00 mm | Single-element inner-focus group. Moves toward the object during zooming and toward the image for near focus. |
 | G6   | L14–L16  |         −341.49 mm | Weakly negative rear group, described as fixed during zooming.                                                |
 
-The prescription is in millimetres. The three printed infinity positions are 28.81, 40.01 and 67.69 mm. Seven calculated positions between them keep the paraxial image within 0.018 mm of the image plane throughout the zoom. The back-focus column varies by 0.041 mm across the three printed positions, which the model preserves. First-to-image length grows from 120.04 to 142.66 mm. Figure 15 supplies the clear radii, with small reductions at S8 and S27–S28 to preserve clearance between adjacent surfaces.
+The prescription is in millimetres. The three printed infinity positions are 28.81, 40.01 and 67.69 mm. Seven calculated positions between them keep the paraxial image within 0.018 mm of the image plane throughout the zoom. The back-focus column varies by 0.041 mm across the three printed positions, which the model preserves. First-to-image length grows from 120.04 to 142.66 mm. Figure 15 supplies the clear radii and the flat lands around S7, S8, S11, S24, S27, S28 and S29. The rims of L4 and L5 nearly touch, as do the flat rims of L15 and L16, where the drawn curves end about 15.9 mm from the axis.
 
 | Quantity                     |       Wide |     Middle |  Telephoto |
 | ---------------------------- | ---------: | ---------: | ---------: |

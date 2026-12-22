@@ -22,7 +22,19 @@ The axial marginal ray clears every surface at f/2.92 at all ten positions. Ther
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** Figure 15 was scaled to its 100.41 mm wide-end glass span from S1 to S29. The first three surfaces have clear radii of 30.3 mm. S7 takes the 12.4 mm inner edge of L4’s flange. S8 is 11.95 mm against approximately 12.2 mm in the drawing. S27 and S28 are 15.9 mm against approximately 17.35 mm drawn. The reductions keep the adjacent curved surfaces inside their contact heights. The allowable sag difference is 99.5% of the axial gap to accommodate the resulting small positive separations. The clear radii therefore include both measurements and clearance adjustments.
+- **Clear radii.** Figure 15 was scaled to its 100.41 mm wide-end glass span from S1 to S29 (5.65 pixels per millimetre), and the same scale fits the drawn curves radially. The drawing ends some curves inside the glass edge and continues them as flat lands, which are modeled as lands. The table lists those faces and L6. The other rims are read directly from the drawing. Lands take the drawn edge. S8, S11 and S24 stay 0.3 mm above the drawn curve ends because each drawn value costs about 4 to 6 points of illumination toward the wide-end corner. The L5 and L6 rims end 0.1 mm below the drawn 12.2 mm so that S7 and S8 stay apart. The allowable sag difference is 99% of the axial gap, which admits the nearly touching S7/S8 and S27/S28 rims.
+
+  | Face    | Drawn curve end, mm | Drawn edge, mm | Clear radius, mm | Land to, mm |
+  | ------- | ------------------: | -------------: | ---------------: | ----------: |
+  | S7      |                12.3 |           15.8 |             12.4 |        15.8 |
+  | S8      |                11.5 |           12.2 |             11.8 |        12.1 |
+  | S9, S10 |                12.2 |           12.2 |             12.1 |           — |
+  | S11     |                 9.9 |           11.0 |             10.2 |        11.0 |
+  | S24     |                11.6 |           12.2 |             11.9 |        12.2 |
+  | S27     |                15.8 |          17.35 |             15.9 |       17.35 |
+  | S28     |                15.9 |          17.35 |             15.9 |       17.35 |
+  | S29     |                16.3 |          17.35 |             16.3 |       17.35 |
+
 - **Iris opening.** The patent places the iris 1.20 mm before S14. Its paraxial clear radius is calculated for f/2.92, giving 7.966, 8.849 and 10.187 mm at the printed wide, middle and telephoto positions.
 - **Zoom interpolation.** The 28.81, 40.01 and 67.69 mm stations reproduce all six printed spacings. The 30.9357, 33.4713, 36.5635, 43.6067, 49.2223, 55.4387 and 61.9523 mm stations use calculated spacings along the same zoom path. The peak paraxial departure from the image plane between the rounded rows is 0.0173 mm. The residual at any authored station is below 0.0003 mm. Focal length interpolated between the rows stays within 0.12 mm of the traced value.
 - **Focus.** G5 travels toward the image for near focus. The model contains only the printed infinity conjugate.
@@ -37,9 +49,21 @@ Example 5 is the runner-up. Its vertex RMS is 0.84 mm, and the surface contours 
 ## Corrections, 2026-12-22
 
 - The prescription retains the printed surface data, iris position and back-focus spacings. Telephoto d12 is expressed as 1.52 mm. The lens is identified by its product name with the patent association stated in the subtitle. G1–G6 follow Fig. 15. The four cemented pairs are L1/L2, L5/L6, L9/L10 and L14/L15. L4, L12 and L13 each have two aspherical faces.
-- The clear radii follow Fig. 15 with the contact adjustments described above. The full-frame format sets the field at the corner. The seven calculated zoom positions preserve infinity focus to within 0.02 mm and keep all three printed spacing rows intact.
+- The clear radii and lands follow Fig. 15 with the adjustments described above. The full-frame format sets the field at the corner. The seven calculated zoom positions preserve infinity focus to within 0.02 mm and keep all three printed spacing rows intact.
 - Sigma’s product specification supplies L-Mount and Sony E, full frame, the 28–70 mm f/2.8 markings, minimum focus of 0.19 m wide and 0.38 m telephoto, and a rounded nine-blade diaphragm through f/22. The production minimums at both ends are recorded alongside the infinity-only patent design. [Sigma specifications](https://www.sigma-global.com/en/lenses/c021_28_70_28/)
 - Hoya equivalents are FDS18 (L1), FC5 (L2/L3), M-TAFD305 (L4), FCD515 (L5), NBFD29 (L6), FCD1 (L7), LAC14 (L8), FCD100 (L9/L11), TAFD35 (L10), M-PCD51 (L12), M-LAC130 (L13) and TAFD30 (L14). Ohara equivalents are S-TIL6 (L15) and S-NBH52V (L16). The equivalent d-line indices differ by at most 0.000006 and the Abbe numbers by at most 0.01. The special-glass markings are inferred from Sigma’s section and the printed Abbe numbers at L5/L7 (SLD) and L9/L11 (FLD). [Sigma construction drawing](https://www.sigma-global.com/lenses/images/c021_28_70_28_specification_01.png)
+
+2026-12-22 rim review:
+
+- L4 has a flat land on S7 from 12.4 to 15.8 mm, as drawn.
+- L5 and L6 share one drawn edge. S9 and S10 changed from 11.6 to 12.1 mm. S8 changed from 11.95 to 11.8 mm with a land to 12.1 mm, because the drawn curve ends near 11.5 mm and a flat continues to the edge.
+- S11 changed from 11.0 to 10.2 mm with a land to 11.0 mm. The drawn curve ends near 9.9 mm.
+- S24 changed from 12.2 to 11.9 mm with a land to 12.2 mm.
+- S27 and S28 keep 15.9 mm, which is where the drawn curves end, and gain lands to 17.35 mm. L15 and L16 meet along these flats in the drawing.
+- S29 changed from 17.35 to 16.3 mm with a land to 17.35 mm.
+- The allowable sag difference between facing surfaces fell from 99.5% to 99% of the gap.
+- Sigma's construction drawing shows flats at the rear of L4, the front of L7, the rear of L13 and on L16.
+- Corner illumination wide open changed from 52.9% to 50.7% at 28.81 mm and from 54.5% to 53.9% at 67.69 mm. It stayed at 68.9% at 40.01 mm. The largest loss at any field or zoom position is 2.2 points. The field and f-number did not change.
 
 ## Remaining Questions
 

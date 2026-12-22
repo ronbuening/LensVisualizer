@@ -5,8 +5,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The prescription is in millimetres as published. The 28.81, 40.01 and
  * 67.69 mm infinity positions are printed. The 7 intervening positions
  * use calculated spacings for the fixed image plane. Figure 15 supplies the
- * clear radii, with small reductions where adjacent rims nearly touch.
- * The iris position is printed and its opening is calculated for f/2.92.
+ * clear radii and the flat lands drawn outside S7, S8, S11, S24, S27, S28 and
+ * S29. S8, S11 and S24 stay 0.3 mm above the drawn curve ends to keep corner
+ * light, and L5 and L6 end 0.1 mm below the drawn edge, where S7 and S8 nearly
+ * touch. The iris position is printed and its opening is calculated for f/2.92.
  *
  * Example 3 is the closest published design. The element count, order, glass
  * markings and L15–L16 rim contact agree with Sigma's section. After fitting
@@ -323,6 +325,7 @@ const LENS_DATA = {
       R: 20.94,
       d: 5.92,
       sd: 12.4,
+      rimExtensionSd: 15.8,
       asphere: {
         K: -1,
         A4: 0.000031448,
@@ -338,27 +341,29 @@ const LENS_DATA = {
       label: "8",
       R: -43.91,
       d: 0.9,
-      sd: 11.95,
+      sd: 11.8,
+      rimExtensionSd: 12.1,
       medium: 5,
     },
     {
       label: "9",
       R: 19.64,
       d: 5.42,
-      sd: 11.6,
+      sd: 12.1,
       medium: 6,
     },
     {
       label: "10",
       R: -69.09,
       d: 2.56,
-      sd: 11.6,
+      sd: 12.1,
     },
     {
       label: "11",
       R: -23.07,
       d: 0.9,
-      sd: 11,
+      sd: 10.2,
+      rimExtensionSd: 11,
       medium: 7,
     },
     {
@@ -468,7 +473,8 @@ const LENS_DATA = {
     {
       label: "24A",
       R: 29.48,
-      sd: 12.2,
+      sd: 11.9,
+      rimExtensionSd: 12.2,
       asphere: {
         K: 0,
         A4: 0.000025769,
@@ -499,18 +505,21 @@ const LENS_DATA = {
       R: 79.44,
       d: 4.43,
       sd: 15.9,
+      rimExtensionSd: 17.35,
     },
     {
       label: "28",
       R: -46.96,
       d: 1,
       sd: 15.9,
+      rimExtensionSd: 17.35,
       medium: 16,
     },
     {
       label: "29",
       R: 100,
-      sd: 17.35,
+      sd: 16.3,
+      rimExtensionSd: 17.35,
     },
   ],
   zoom: {
@@ -664,7 +673,7 @@ const LENS_DATA = {
     bladeRoundedness: 1,
   },
   checks: {
-    gapSagFrac: 0.995,
+    gapSagFrac: 0.99,
   },
   groups: [
     {
