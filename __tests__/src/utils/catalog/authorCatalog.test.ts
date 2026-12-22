@@ -70,10 +70,11 @@ describe("author lookups", () => {
     if (!author) return;
 
     expect(getAuthorByName("Motohisa Mori")).toBeUndefined();
-    expect(author.patentCount).toBe(3);
+    expect(author.patentCount).toBe(4);
     expect(patentsForAuthor(author.name).map((patent) => patent.patentNumber)).toEqual([
       "US 5,528,428",
       "US 5,579,169",
+      "JP 4395913 B2",
       "US 2011/0176215 A1",
     ]);
   });
