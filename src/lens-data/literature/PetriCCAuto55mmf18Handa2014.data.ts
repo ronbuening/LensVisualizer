@@ -100,7 +100,7 @@ const LENS_DATA = {
       nd: 1.743,
       vd: 49.2,
       indexReference: "d",
-      glass: "Unmatched (nd 1.743 / νd 49.2)",
+      glass: "LAFN5 (SUMITA)",
       cemented: "C2",
     },
     {
@@ -113,7 +113,7 @@ const LENS_DATA = {
       nd: 1.743,
       vd: 49.2,
       indexReference: "d",
-      glass: "Unmatched (nd 1.743 / νd 49.2)",
+      glass: "LAFN5 (SUMITA)",
     },
   ],
 

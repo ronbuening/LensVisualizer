@@ -61,9 +61,8 @@ The focal lengths in the table describe each thick element in air.
 The two doublets pair negative flints with higher-Abbe positive crowns. The positive BASF8 front meniscus is a
 barium dense flint, and the two positive rear singlets use lanthanum crowns.
 
-The model uses Sumita rows for BASF8, SF15 and LAKN12 and a Schott row for SF2. Hoya LAC13 is the dispersion proxy
-for the two LAK13 elements. Its d-line index and Abbe number are close, while its partial dispersion differs from
-Sumita LAK13. LAKN10 uses the Sumita index and Abbe number, with no matched catalog curve.
+The model takes the dispersion of BASF8, LAK13, SF15, LAKN12 and LAKN10 from Sumita’s catalog and that of SF2 from
+Schott’s.
 
 ## Focus
 

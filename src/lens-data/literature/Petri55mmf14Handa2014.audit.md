@@ -26,10 +26,8 @@ The listed image plane lies 0.0025 mm behind the paraxial focus. Infinity is the
 
 ## Values Not Printed in the Source Table
 
-The d-line indices and Abbe numbers come from Sumita catalog data for the listed glasses. Sumita BASF8, SF15 and
-LAKN12 and Schott SF2 resolve to catalog curves. On L2 and L7 the Hoya LAC13 curve approximates LAK13. Its Abbe
-number is 53.34 versus 53.4 and its relative partial dispersion PgF is 0.5457 versus 0.5505. L6 retains the
-LAKN10 index and Abbe number and has no matched catalog curve.
+The d-line indices and Abbe numbers come from Sumita catalog data for the listed glasses. All seven
+elements resolve to catalog curves: Sumita BASF8, LAK13, SF15, LAKN12 and LAKN10, and Schott SF2.
 
 The clear semi-diameters in surface order are 20.5, 20.5, 18.6, 18.6, 13.3, 12.8, 16.1, 16.1, 16.7, 16.7, 18.0,
 and 18.0 mm. They come from the FA-1 booklet section, with a reading uncertainty of about 0.15 mm. The greatest

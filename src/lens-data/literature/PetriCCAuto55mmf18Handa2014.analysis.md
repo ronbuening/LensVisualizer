@@ -59,7 +59,7 @@ The rear singlet adds convergence before the image plane. Its front face is more
 
 The article describes an all-flint design. In both doublets, the positive member has the higher Abbe number. The front pair combines barium dense flint BASF7 with dense flint SF1. The rear pair combines dense flint SF2 with lanthanum flint LAFN5, which also forms the rear singlet.
 
-Available dispersion curves for BASF8 and BASF7 come from Sumita, and those for SF1 and SF2 come from Schott. LAFN5 uses its catalogue nd and νd without a matched dispersion curve.
+The dispersion curves for BASF8, BASF7 and LAFN5 come from Sumita, and those for SF1 and SF2 come from Schott.
 
 ## Focus
 
