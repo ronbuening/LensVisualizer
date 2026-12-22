@@ -4,15 +4,16 @@ Read this before adding or changing interface text, or adding a language.
 
 ## Status
 
-`msg()` and the Japanese messages exist; no page is served in another language yet, because nothing sets
-`globalThis.__SITE_MESSAGES__` and no route has a language prefix. The remaining stages and the conversion order are
-row F29 in `FEATURE_ADDITION_PLAN.md`. Text that is not in `src/i18n/messages/` is still written in the components.
+Japanese pages are built and work at `/ja/`, but nothing links to them and all of them are `noindex`:
+`INDEXED_TRANSLATIONS` is empty until a fluent reader has reviewed them. Text that is not in `src/i18n/messages/` is
+still written in the components and shows in English. Remaining stages are row F29 in `FEATURE_ADDITION_PLAN.md`.
 
 ## How A Message Is Found
 
 | Module in `src/i18n/` | Purpose |
 | --- | --- |
-| `locales.ts` | The language ids and `localeOfPath`. Import-free, so build scripts can load it under plain Node. |
+| `locales.ts` | Language ids, path prefixes, which routes have translated pages and which languages are indexed. Import-free, so build scripts can load it under plain Node. |
+| `pageLocale.ts` | `LOCALE` and the router `BASENAME` of the current page. |
 | `messages/en/*.ts` | English source messages, one file per area. The file name is the key prefix (`nav.ts` holds `nav.*`). |
 | `messages/<id>/*.ts` | The same files in another language, each `satisfies TranslationOf<typeof source>`. |
 | `types.ts` | Keys, placeholder values and translation shapes, derived from the English messages. |
@@ -24,7 +25,38 @@ another page. `msg()` is therefore a plain function with no React context, safe 
 
 English is bundled with the app because it is also the fallback: a key missing from a translation shows its English
 text, counted by English plural rules. Another language's messages are never imported by app code; they reach `msg.ts`
-through `globalThis.__SITE_MESSAGES__`, which has to be set before the app's modules run.
+through `globalThis.__SITE_MESSAGES__`, which one deferred script per language (`/assets/messages-ja-<hash>.js`) sets
+before the app's modules run. If that script fails to load, the page works in English at the same address.
+
+## Addresses
+
+English URLs have no prefix; a translation's start with its id. `BASENAME` ends in a slash, so a link to `/` becomes
+`/ja/` and not `/ja`, which Cloudflare would redirect.
+
+- `Link`, `navigate`, `useLocation` and route params never see the prefix: write router paths as if the site were
+  English. `window.location` does contain it.
+- Absolute URLs (canonical, Open Graph, JSON-LD) come from `canonicalPageUrl` and `normalizeSitePageUrl` in
+  `src/utils/seo/siteUrls.ts`, which add the prefix. A plain same-site `<a>` takes its path from `localizedPagePath`.
+
+## Which Pages Each Language Has
+
+`LOCALIZED_ROUTES` in `locales.ts` decides per route pattern:
+
+| Route | Built as | Search engines |
+| --- | --- | --- |
+| In `LOCALIZED_ROUTES` | Its own prerendered page | `noindex` until the language is in `INDEXED_TRANSLATIONS`; then indexed, in the sitemap, with `hreflang` links on every version |
+| Any other | One empty shell per language (`/ja/app-shell/`) that the app fills in at the requested URL | Always `noindex` |
+
+A pattern joins `LOCALIZED_ROUTES` when its main content is translated: maker, mount and format pages are mostly
+English prose until their descriptions are. This also keeps the lens pages, which grow with the catalog, from being
+multiplied by the number of languages against the host's file limit.
+
+`scripts/prerender.mjs` renders each language in a child process, because the app reads its language once, as its
+modules load. It also appends the shell rules to `dist/_redirects`. Cloudflare Pages applies a rule even where a file
+exists, so there is one rule per unlocalized pattern and never a `/ja/*` rule. The rules do nothing on the GitHub Pages
+mirror, where those URLs get the English 404 page and show English text. To try the rules locally, serve `dist/` with
+`npx wrangler pages dev dist`; `npm run preview` ignores them. The dev server handles `/ja/` through
+`scripts/dev-locale-plugin.mjs`.
 
 ## Rules For Messages
 
@@ -43,9 +75,20 @@ through `globalThis.__SITE_MESSAGES__`, which has to be set before the app's mod
 TypeScript rejects unknown keys and missing or misspelled values. `__tests__/src/i18n/translations.test.ts` checks what
 types cannot: that every translation keeps its placeholders and has its language's plural forms.
 
+## Keeping Translations Current
+
+English text may change without touching a translation; the old translation stays in use. Each language folder has a
+`translated-from.json` with the English text every entry was translated from, never shipped to the browser.
+
+- `npm run i18n:status` lists missing entries, and outdated ones with the English before and after.
+- `npm run i18n:record -- ja` records new entries. After updating an outdated translation, name its keys:
+  `npm run i18n:record -- ja nav.home`. A test fails when an entry has no record.
+
 ## Adding A Language
 
 1. Add its BCP 47 id to `LOCALES` in `src/i18n/locales.ts`.
-2. Copy `src/i18n/messages/ja/` to a folder named after the id, and translate it. Leave out what is not ready.
-3. Add it to `TRANSLATIONS` in `__tests__/src/i18n/translations.test.ts`; the test names a language that is missing.
-4. Have a fluent reader who knows optics review it before the pages are offered to search engines.
+2. Copy `src/i18n/messages/ja/` to a folder named after the id, without `translated-from.json`, and translate it.
+   Leave out what is not ready. Then run `npm run i18n:record -- <id>`.
+3. Add it to `TRANSLATIONS` and `RECORDS` in `__tests__/src/i18n/translations.test.ts`.
+4. Run `npm run build && npm run seo:audit`, which checks the new pages, shell and redirect rules.
+5. Have a fluent reader who knows optics review the pages, then add the id to `INDEXED_TRANSLATIONS`.

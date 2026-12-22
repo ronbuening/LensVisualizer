@@ -16,6 +16,7 @@ import { StaticRouter } from "react-router";
 import { HelmetProvider } from "react-helmet-async";
 import ErrorBoundary from "./components/errors/ErrorBoundary.js";
 import routeManifest from "./routes/routeManifest.js";
+import { BASENAME } from "./i18n/pageLocale.js";
 import RouteLayout from "./routes/RouteLayout.js";
 import { markPrerenderedHeadTags } from "./utils/seo/prerenderedHead.js";
 import { Routes, Route } from "react-router";
@@ -76,11 +77,16 @@ function splitPrerenderMarkup(markup: string): RenderResult {
   };
 }
 
+/**
+ * Render one route in this process's language.
+ *
+ * @param url - path without a language prefix
+ */
 export function render(url: string): RenderResult {
   const html = renderToString(
     <ErrorBoundary>
       <HelmetProvider>
-        <StaticRouter location={url}>
+        <StaticRouter basename={BASENAME} location={`${BASENAME}${url.slice(1)}`}>
           <template data-prerender-body="" />
           <Routes>
             <Route element={<RouteLayout />}>

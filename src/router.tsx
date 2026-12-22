@@ -15,6 +15,7 @@
 import { createBrowserRouter } from "react-router";
 import RouteErrorBoundary from "./components/errors/RouteErrorBoundary.js";
 import routeManifest from "./routes/routeManifest.js";
+import { BASENAME } from "./i18n/pageLocale.js";
 import RouteLayout from "./routes/RouteLayout.js";
 import { loadChunkWithReload } from "./utils/chunkLoadRetry.js";
 
@@ -28,29 +29,32 @@ function failedPage(error: unknown) {
   };
 }
 
-const router = createBrowserRouter([
-  {
-    Component: RouteLayout,
-    children: routeManifest.map(({ path, load, preload }) => ({
-      path,
-      ErrorBoundary: RouteErrorBoundary,
-      lazy: async () => {
-        try {
-          return { Component: (await loadChunkWithReload(load)).default };
-        } catch (error) {
-          pageChunkFailure ??= error;
-          return { Component: failedPage(error) };
-        }
-      },
-      loader:
-        preload &&
-        (async ({ params, request }: { params: Readonly<Record<string, string | undefined>>; request: Request }) => {
-          await loadChunkWithReload(() => preload(params, new URL(request.url)));
-          return null;
-        }),
-    })),
-  },
-]);
+const router = createBrowserRouter(
+  [
+    {
+      Component: RouteLayout,
+      children: routeManifest.map(({ path, load, preload }) => ({
+        path,
+        ErrorBoundary: RouteErrorBoundary,
+        lazy: async () => {
+          try {
+            return { Component: (await loadChunkWithReload(load)).default };
+          } catch (error) {
+            pageChunkFailure ??= error;
+            return { Component: failedPage(error) };
+          }
+        },
+        loader:
+          preload &&
+          (async ({ params, request }: { params: Readonly<Record<string, string | undefined>>; request: Request }) => {
+            await loadChunkWithReload(() => preload(params, new URL(request.url)));
+            return null;
+          }),
+      })),
+    },
+  ],
+  { basename: BASENAME },
+);
 
 /**
  * What kept the current page from loading: its chunk, or the data its route preloads.

@@ -1,0 +1,24 @@
+/** Dev-server counterpart of the language handling in prerender.mjs: gives `/ja/…` pages their language and messages. */
+
+import { localeOfPath, DEFAULT_LOCALE } from "../src/i18n/locales.ts";
+import { messagesScript } from "./translation-messages.mjs";
+
+export function devLocalePlugin() {
+  return {
+    name: "dev-locale",
+    apply: "serve",
+    transformIndexHtml: {
+      order: "pre",
+      async handler(html, { originalUrl = "/", server }) {
+        const locale = localeOfPath(originalUrl.split(/[?#]/, 1)[0]);
+        if (locale === DEFAULT_LOCALE || !server) return html;
+        /* Through Vite, so an edited translation shows on the next reload. */
+        const messages = (await server.ssrLoadModule(`/src/i18n/messages/${locale}/index.ts`))[locale];
+        return {
+          html: html.replace('<html lang="en">', `<html lang="${locale}">`),
+          tags: [{ tag: "script", children: messagesScript(messages), injectTo: "head-prepend" }],
+        };
+      },
+    },
+  };
+}

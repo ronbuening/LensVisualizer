@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_LOCALE, LOCALES, type LocaleId } from "../../../src/i18n/locales.js";
+import { translationStatus, updatedRecord } from "../../../scripts/translation-status.mjs";
+import { DEFAULT_LOCALE, LOCALES, type LocaleId, type TranslationId } from "../../../src/i18n/locales.js";
 import { en } from "../../../src/i18n/messages/en/index.js";
 import { ja } from "../../../src/i18n/messages/ja/index.js";
+import jaRecord from "../../../src/i18n/messages/ja/translated-from.json";
 import type { Message, Translation } from "../../../src/i18n/types.js";
 
 /* TypeScript checks the keys. Placeholders and plural forms inside the text are checked here. */
-const TRANSLATIONS: Record<Exclude<LocaleId, typeof DEFAULT_LOCALE>, Translation> = { ja };
+const TRANSLATIONS: Record<TranslationId, Translation> = { ja };
+const RECORDS: Record<TranslationId, Record<string, Message>> = { ja: jaRecord };
 
 const source: Record<string, Message> = en;
 
@@ -47,4 +50,33 @@ describe("messages", () => {
       expect(pluralProblems(locale, translation)).toEqual([]);
     },
   );
+
+  it.each(Object.keys(TRANSLATIONS) as TranslationId[])(
+    "%s records the English text behind every entry (npm run i18n:record)",
+    (locale) => {
+      /* Outdated entries are allowed: English may change first, and `npm run i18n:status` lists what to update. */
+      expect(translationStatus(source, TRANSLATIONS[locale], RECORDS[locale]).unrecorded).toEqual([]);
+    },
+  );
+});
+
+describe("translation records", () => {
+  const english = { a: "One", b: "Two, reworded", c: { one: "{count} lens", other: "{count} lenses" }, d: "New" };
+  const translation = { a: "1", b: "2", c: { other: "3" } };
+  const record = { a: "One", b: "Two", removed: "Gone" };
+
+  it("tells missing, unrecorded and outdated entries apart", () => {
+    expect(translationStatus(english, translation, record)).toEqual({
+      total: 4,
+      missing: ["d"],
+      unrecorded: ["c"],
+      outdated: ["b"],
+    });
+  });
+
+  it("records new entries and drops removed ones, but clears an outdated entry only when it is named", () => {
+    expect(updatedRecord(english, translation, record)).toEqual({ a: "One", b: "Two", c: english.c });
+    expect(updatedRecord(english, translation, record, ["b"])).toMatchObject({ b: "Two, reworded" });
+    expect(() => updatedRecord(english, translation, record, ["d"])).toThrow("d");
+  });
 });
