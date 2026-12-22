@@ -12,12 +12,12 @@ function openAt(path: string) {
   globalThis.__SITE_MESSAGES__ = path.startsWith("/ja/") ? ja : undefined;
 }
 
-/** Render the switcher on a page, with the given languages reviewed. */
-async function renderSwitcher(path: string, indexed: TranslationId[]) {
+/** Render the switcher on a page, with the given languages offered. */
+async function renderSwitcher(path: string, offeredTranslations: TranslationId[]) {
   openAt(path);
   vi.doMock("../../../src/i18n/locales.js", async (load) => ({
     ...(await load<object>()),
-    INDEXED_TRANSLATIONS: indexed,
+    OFFERED_TRANSLATIONS: offeredTranslations,
   }));
   const { default: LanguageSwitcher } = await import("../../../src/components/layout/LanguageSwitcher.js");
   const { default: themes } = await import("../../../src/utils/theme/themes.js");
@@ -40,12 +40,12 @@ afterEach(() => {
 });
 
 describe("LanguageSwitcher", () => {
-  it("shows nothing on English pages until a translation is reviewed", async () => {
+  it("shows nothing on English pages while no translation is offered", async () => {
     await renderSwitcher("/mounts/", []);
     expect(offered()).toEqual([]);
   });
 
-  it("offers a reviewed translation of the same page", async () => {
+  it("leads to the same page in an offered translation", async () => {
     await renderSwitcher("/mounts/nikon-z/", ["ja"]);
     expect(offered()).toEqual([["ja", "/ja/mounts/nikon-z/"]]);
   });
@@ -58,6 +58,45 @@ describe("LanguageSwitcher", () => {
     link.addEventListener("click", (event) => event.preventDefault());
     fireEvent.click(link);
     expect(link.getAttribute("href")).toBe("/lens/example/?focus=0.5#notes");
+  });
+});
+
+/** Render the notice on a page, with the given languages reviewed. */
+async function renderNotice(path: string, reviewed: TranslationId[]) {
+  openAt(path);
+  vi.doMock("../../../src/i18n/locales.js", async (load) => ({
+    ...(await load<object>()),
+    INDEXED_TRANSLATIONS: reviewed,
+  }));
+  const { default: DraftTranslationNotice } = await import("../../../src/components/layout/DraftTranslationNotice.js");
+  render(<DraftTranslationNotice />);
+}
+
+const notice = () => screen.queryByRole("complementary", { name: ja["common.draft.label"] });
+
+describe("DraftTranslationNotice", () => {
+  beforeEach(() => localStorage.clear());
+
+  it("stands above a translation until it is reviewed, and never above English", async () => {
+    await renderNotice("/ja/mounts/", []);
+    expect(notice()?.textContent).toContain(ja["common.draft.text"]);
+    expect(document.documentElement.style.getPropertyValue("--notice-height")).toBe("0px"); // jsdom has no layout
+    cleanup();
+    await renderNotice("/ja/mounts/", ["ja"]);
+    expect(notice()).toBeNull();
+    cleanup();
+    await renderNotice("/mounts/", []);
+    expect(screen.queryByRole("complementary")).toBeNull();
+  });
+
+  it("stays closed on later pages once closed", async () => {
+    await renderNotice("/ja/mounts/", []);
+    fireEvent.click(screen.getByRole("button", { name: ja["common.draft.dismiss"] }));
+    expect(notice()).toBeNull();
+    expect(document.documentElement.style.getPropertyValue("--notice-height")).toBe("");
+    cleanup();
+    await renderNotice("/ja/lenses/", []);
+    expect(notice()).toBeNull();
   });
 });
 

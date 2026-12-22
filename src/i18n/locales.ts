@@ -15,9 +15,12 @@ export type TranslationId = Exclude<LocaleId, typeof DEFAULT_LOCALE>;
 /** Every language but English. */
 export const TRANSLATION_IDS: readonly TranslationId[] = LOCALES.filter((id) => id !== DEFAULT_LOCALE);
 
+/** Languages the header links to from every page. Being listed here does not let search engines index a language. */
+export const OFFERED_TRANSLATIONS: readonly TranslationId[] = ["ja"];
+
 /**
- * Languages offered to search engines. A language joins once a fluent reader has reviewed its pages; until then all
- * of them are `noindex`, and no other page announces them.
+ * Languages search engines may index. A language joins once a fluent reader has reviewed its pages; until then all of
+ * them are `noindex` and have no `hreflang` links. Every language here must be offered too.
  */
 export const INDEXED_TRANSLATIONS: readonly TranslationId[] = [];
 

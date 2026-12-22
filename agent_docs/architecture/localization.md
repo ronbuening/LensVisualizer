@@ -4,7 +4,7 @@ Read this before adding or changing interface text, or adding a language.
 
 ## Status
 
-Japanese pages are built and work at `/ja/`, but no English page links to them and all of them are `noindex`:
+Japanese pages are built, work at `/ja/` and are linked from every page's header, but all of them are `noindex`:
 `INDEXED_TRANSLATIONS` is empty until a fluent reader has reviewed them. Text that is not in `src/i18n/messages/` is
 still written in the components and shows in English. Remaining stages are row F29 in `FEATURE_ADDITION_PLAN.md`.
 
@@ -41,9 +41,14 @@ English URLs have no prefix; a translation's start with its id. `BASENAME` ends 
 - Absolute URLs (canonical, Open Graph, JSON-LD) come from `canonicalPageUrl` and `normalizeSitePageUrl` in
   `src/utils/seo/siteUrls.ts`, which add the prefix. A plain same-site `<a>` takes its path from `localizedPagePath`.
 
-`LanguageSwitcher` in the page header links to the same page in the other languages. It offers a translation once it is
-in `INDEXED_TRANSLATIONS`, and always offers English, so on English pages it shows nothing until then. It links with a
-plain `<a>`, because another language is another document, and carries over the current query and fragment.
+`LanguageSwitcher` in the page header links to the same page in the other languages: those in `OFFERED_TRANSLATIONS`,
+and always English. It links with a plain `<a>`, because another language is another document, and carries over the
+current query and fragment.
+
+Two lists in `locales.ts` release a language in steps. `OFFERED_TRANSLATIONS` shows it to readers;
+`INDEXED_TRANSLATIONS` lets search engines index it. The second must be a subset of the first. Until a language is in the
+second, `DraftTranslationNotice` says above each of its pages that the translation is a draft; a reader can close it,
+and it stays closed on that device.
 
 ## Which Pages Each Language Has
 
@@ -104,4 +109,5 @@ English text may change without touching a translation; the old translation stay
    Leave out what is not ready. Then run `npm run i18n:record -- <id>`.
 3. Add it to `TRANSLATIONS` and `RECORDS` in `__tests__/src/i18n/translations.test.ts`.
 4. Run `npm run build && npm run seo:audit`, which checks the new pages, shell and redirect rules.
-5. Have a fluent reader who knows optics review the pages, then add the id to `INDEXED_TRANSLATIONS`.
+5. Add the id to `OFFERED_TRANSLATIONS` when readers should see the language in the header.
+6. Have a fluent reader who knows optics review the pages, then add the id to `INDEXED_TRANSLATIONS`.

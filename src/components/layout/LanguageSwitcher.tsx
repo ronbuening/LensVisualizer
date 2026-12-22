@@ -2,15 +2,14 @@
  * LanguageSwitcher — links to the current page in the site's other languages.
  *
  * Plain links, not router links: the page's language is fixed when it loads, so changing it loads another document.
- * A language is offered once it is reviewed (INDEXED_TRANSLATIONS). English is always offered, so a reader on an
- * unreviewed page can leave it.
+ * OFFERED_TRANSLATIONS decides which translations are shown. English always is, so a reader can leave any of them.
  */
 
 import type { SyntheticEvent } from "react";
 import { useLocation } from "react-router";
 import {
   DEFAULT_LOCALE,
-  INDEXED_TRANSLATIONS,
+  OFFERED_TRANSLATIONS,
   LOCALES,
   localePrefix,
   routeOfPath,
@@ -28,7 +27,7 @@ const LANGUAGE_NAMES: Record<LocaleId, { full: string; short: string }> = {
   ja: { full: "日本語", short: "日本語" },
 };
 
-const OFFERED = LOCALES.filter((id) => id !== LOCALE && (id === DEFAULT_LOCALE || INDEXED_TRANSLATIONS.includes(id)));
+const OFFERED = LOCALES.filter((id) => id !== LOCALE && (id === DEFAULT_LOCALE || OFFERED_TRANSLATIONS.includes(id)));
 
 interface LanguageSwitcherProps {
   theme: Theme;

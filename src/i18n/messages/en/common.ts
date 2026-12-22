@@ -17,6 +17,11 @@ export const common = {
   "common.articleTag.article": "article",
   "common.articleTag.guide": "guide",
   "common.articleTag.announcement": "announcement",
+  /* Notice above every page of a translation that nobody has reviewed yet. */
+  "common.draft.label": "Draft translation",
+  "common.draft.text":
+    "This translation is a draft that has not been reviewed yet. Some of it may be wrong, and some text is still in English.",
+  "common.draft.dismiss": "Close",
   "common.noNamedInventor": "No named inventor",
   "common.noNamedAssignee": "No named assignee or applicant",
   "common.noPatentMetadata": "No patent metadata",

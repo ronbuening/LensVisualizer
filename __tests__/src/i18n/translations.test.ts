@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { translationStatus, updatedRecord } from "../../../scripts/translation-status.mjs";
-import { DEFAULT_LOCALE, LOCALES, type LocaleId, type TranslationId } from "../../../src/i18n/locales.js";
+import {
+  DEFAULT_LOCALE,
+  INDEXED_TRANSLATIONS,
+  LOCALES,
+  OFFERED_TRANSLATIONS,
+  type LocaleId,
+  type TranslationId,
+} from "../../../src/i18n/locales.js";
 import { en } from "../../../src/i18n/messages/en/index.js";
 import { taxonomy } from "../../../src/i18n/messages/en/taxonomy.js";
 import { ja } from "../../../src/i18n/messages/ja/index.js";
@@ -34,6 +41,10 @@ function pluralProblems(locale: LocaleId, messages: Readonly<Record<string, Mess
 describe("messages", () => {
   it("gives every English plural message exactly the English plural forms", () => {
     expect(pluralProblems(DEFAULT_LOCALE, source)).toEqual([]);
+  });
+
+  it("lets search engines index only languages that readers are offered", () => {
+    expect(INDEXED_TRANSLATIONS.filter((id) => !OFFERED_TRANSLATIONS.includes(id))).toEqual([]);
   });
 
   it("covers every registered language", () => {

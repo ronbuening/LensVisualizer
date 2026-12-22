@@ -14,6 +14,10 @@ export const common = {
   "common.articleTag.article": "記事",
   "common.articleTag.guide": "ガイド",
   "common.articleTag.announcement": "お知らせ",
+  "common.draft.label": "下書きの翻訳",
+  "common.draft.text":
+    "この日本語訳は、まだ確認を受けていない下書きです。誤りがある場合や、英語のまま表示される箇所があります。",
+  "common.draft.dismiss": "閉じる",
   "common.noNamedInventor": "発明者の記載なし",
   "common.noNamedAssignee": "出願人・譲受人の記載なし",
   "common.noPatentMetadata": "特許情報なし",

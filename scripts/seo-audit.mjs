@@ -366,10 +366,16 @@ function auditCanonicalInternalLinks(routes) {
     if (!existsSync(pagePath)) continue;
     const html = readFileSync(pagePath, "utf-8");
 
-    for (const match of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
-      const href = match[1];
+    for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)) {
       if (!href.startsWith("/") || href.startsWith("//")) continue;
       checked++;
+
+      /* A link that names a language is the language switcher's, and leads to the same page in that language. */
+      const language = tag.match(/\bhreflang="([^"]+)"/i)?.[1];
+      if (language) {
+        const samePage = canonicalPagePath(`${localePrefix(language)}${englishRoute(route)}`);
+        if (href !== samePage) error(`${route}: the "${language}" link is ${href}; expected ${samePage}`);
+      }
 
       if (canonicalPagePath(href) !== href) {
         error(`${route}: Internal link would redirect on Cloudflare Pages: ${href}`);
@@ -719,13 +725,7 @@ function auditTranslation(locale, routes) {
     if (!isIndexed && !htmlHasNoindexDirective(html)) error(`${route}: must be noindex`);
 
     for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"/][^"]*|\/)"[^>]*>/g)) {
-      /* A link that names a language is the switcher's: it leaves on purpose, to the same page. */
-      const language = tag.match(/\bhreflang="([^"]+)"/i)?.[1];
-      if (language) {
-        const samePage = canonicalPagePath(`${localePrefix(language)}${englishRoute(route)}`);
-        if (href !== samePage) error(`${route}: the "${language}" link is ${href}; expected ${samePage}`);
-        continue;
-      }
+      if (/\bhreflang=/i.test(tag)) continue; // the language switcher's, checked with every page's links
       if (canonicalPagePath(href) === href && !href.endsWith("/") && !/[?#]/.test(href)) continue; // a static file
       if (!href.startsWith(`${prefix}/`)) error(`${route}: link leaves the "${locale}" pages: ${href}`);
     }
