@@ -3,8 +3,9 @@
 ## Patent Reference and Design Identification
 
 **Patent:** JP H01-223410 A, _Telephoto Zoom Lens System_ (望遠ズームレンズ系)\
-**Inventors:** Sho Fukushima\
+**Inventor:** Sho Fukushima\
 **Assignee:** Minolta Camera Co., Ltd.\
+**Application Number:** S63-50940\
 **Filed:** March 3, 1988\
 **Published:** September 6, 1989\
 **Example details:** Example 5 on PDF p. 7, with the section in Figure 10 and aberration curves in Figure 11.
@@ -67,9 +68,24 @@ The patent gives helium d-line indices and Abbe numbers. Five elements have matc
 
 Minolta identifies the production lens as front-focusing and specifies a 1.5 m minimum distance and maximum reproduction of 1:6.4. The patent gives infinity spacings only. For closer subjects, the model moves Group I toward the subject by 6.12–6.30 mm at minimum focus, depending on zoom, with the other groups and iris held stationary at the chosen zoom setting. This brings an object 1.5 m from the film into paraxial focus. The calculated telephoto magnification at that distance is 0.156× (about 1:6.43). (Minolta service manual 2604-100/-600, p. 1.)
 
+## Conditional Expressions
+
+Conditions (1)–(3) constrain the powers of Groups I, III and IV relative to the wide and telephoto focal lengths. Conditions (4)–(6) constrain the facing surfaces of L8 and L9 in Group IV, where $r_a$ is the rear radius of L8, $r_b$ is the front radius of L9 and $T$ is the axial air gap. [Patent, PDF pp. 3–4 and Table 1 on p. 8](https://patents.google.com/patent/JPH01223410A/en)
+
+| Condition                   | Required value            | Example 5 |
+| --------------------------- | ------------------------- | --------: |
+| (1) $f_1/f_T$               | 0.35–0.50                 |     0.456 |
+| (2) $f_3/f_W$               | 0.35–0.45                 |     0.432 |
+| (3) $\lvert f_4/f_T \rvert$ | 0.10–0.20, with $f_4 < 0$ |     0.183 |
+| (4) $r_a/r_b$               | 0.7–1.2                   |     0.986 |
+| (5) $r_b/f_4$               | 0.7–1.2                   |     1.015 |
+| (6) $\lvert T/f_4 \rvert$   | 0.003–0.035               |    0.0281 |
+
+The model satisfies all six conditions and reproduces the values in Table 1 to their printed precision.
+
 ## Aperture and Field Coverage
 
-The service drawing places the iris 1.05 mm behind surface 8, and Minolta specifies seven blades. The model calculates the iris radius from the design aperture at each zoom position and uses clear semi-diameters estimated from the same drawing. L5 and L6 nearly touch at the rim, where a clear radius of 10.4 mm sits just inside the calculated contact height. Flat lands outside S2, S6, S10, S11 and S14 stand in for the square and bevelled glass edges in the drawing. The modeled chief ray reaches the 21.65 mm full-frame corner. Marginal rays vignette toward the corners. The service manual gives minimum aperture as f/22 at wide and f/27 at tele. The displayed stop series runs through f/27. (Minolta service manual 2604-100/-600, p. 1. [Minolta instruction manual, PDF p. 16](https://www.cameramanuals.org/minolta_pdf/minolta_af_zoom_lenses-1988.pdf#page=16))
+The service drawing places the iris 1.05 mm behind surface 8, and Minolta specifies seven blades. The model calculates the iris radius from the design aperture at each zoom position and uses clear semi-diameters estimated from the same drawing. L5 and L6 nearly touch at the rim, where a clear radius of 10.4 mm sits just inside the calculated contact height. Flat lands outside S2, S6, S9–S11 and S14 stand in for the square and bevelled glass edges in the drawing. The lands at S9 and S10 give L5 an outer radius of 11.35 mm, about 0.25 mm larger than L6's. The modeled chief ray reaches the 21.65 mm full-frame corner. Marginal rays vignette toward the corners. The service manual gives minimum aperture as f/22 at wide and f/27 at tele. The displayed stop series runs through f/27. (Minolta service manual 2604-100/-600, p. 1. [Minolta instruction manual, PDF p. 16](https://www.cameramanuals.org/minolta_pdf/minolta_af_zoom_lenses-1988.pdf#page=16))
 
 ## Sources
 

@@ -9,9 +9,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * stations. Only D4 changes with focus. Finite positions are calculated
  * for front-group travel to the lens's 1.5 m minimum distance.
  * The iris position and glass rims come from the service drawing. S10 and S11
- * end just inside their contact height. Flat lands outside S2, S6, S10, S11
- * and S14 stand in for the drawn square or bevelled edges. The iris radius is
- * calculated from the design f-number at each zoom position.
+ * end just inside their contact height. Flat lands outside S2, S6, S9–S11
+ * and S14 stand in for the drawn square or bevelled edges. The lands at S9
+ * and S10 give L5 an outer radius 0.25 mm larger than L6's. The iris radius
+ * is calculated from the design f-number at each zoom position.
  */
 const LENS_DATA = {
   schema: 2,
@@ -27,7 +28,7 @@ const LENS_DATA = {
     groupCount: 9,
     focalLengthMm: {
       marketing: [80, 200],
-      design: [82.5, 194.99],
+      design: [82.5, 195],
     },
     fNumber: {
       marketing: 4.5,
@@ -220,6 +221,7 @@ const LENS_DATA = {
       label: "9",
       R: 99.36,
       sd: 11.1,
+      rimExtensionSd: 11.35,
       medium: 5,
       d: 2.4,
     },
@@ -227,7 +229,7 @@ const LENS_DATA = {
       label: "10",
       R: 30.967,
       sd: 10.4,
-      rimExtensionSd: 11.1,
+      rimExtensionSd: 11.35,
       d: 1.18,
     },
     {

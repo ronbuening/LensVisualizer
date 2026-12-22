@@ -23,7 +23,7 @@ const LENS_DATA = {
     elementCount: 4,
     groupCount: 4,
     lensMounts: ["fixed-lens-camera"],
-    focalLengthMm: { marketing: 116, design: 115.94 },
+    focalLengthMm: { marketing: 116, design: 116 },
     fNumber: { marketing: 8, design: 8 },
     closeFocusM: { marketing: 0.264 },
     imageCircleMm: 116,
@@ -118,7 +118,7 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { nominalFNumber: 8, fStops: [8, 11, 16, 22, 32, 45, 64], maxFNumber: 74, blades: 2 },
+  aperture: { nominalFNumber: 8, fStops: [8, 11, 16, 22, 32, 45, 64, 74], maxFNumber: 74, blades: 2 },
   layout: { yScFill: 0.5 },
   checks: { gapSagFrac: 0.97 },
 } satisfies LensDataV2Input;

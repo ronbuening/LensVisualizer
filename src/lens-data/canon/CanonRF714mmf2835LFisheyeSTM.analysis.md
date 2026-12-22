@@ -30,6 +30,8 @@ During a wide-to-telephoto zoom, L2 first moves toward the image and then revers
 
 The equidistant reference uses image height $y = f\theta$, with $\theta$ in radians. The extreme field is circular at the wide end and reaches the full-frame corner at the long end. Canon specifies 190° circular coverage at 7 mm, 180° diagonal coverage at 14 mm and maximum apertures of f/2.8 and f/3.5 at those ends. [Canon specifications](https://s7d1.scene7.com/is/content/canon/RF7-14mm_f2.8-3.5_L_FISHEYE_Specspdf#page=1)
 
+The nine-blade diaphragm stops down to f/22 at 7 mm and f/29 at 14 mm. [Canon Japan specifications](https://personal.canon.jp/product/camera/rf/rf7-14-f28-35l-fe/spec)
+
 ## Element-by-Element Analysis
 
 Focal lengths below are the individual media calculated in air. The two replica layers act as parts of the lenses that carry them.
@@ -95,6 +97,27 @@ S7A and S23A are the rear surfaces of 0.10 mm resin layers bonded to E3 and E12.
 | ------- | --: | ---------: | ---------: | -----------: | -----------: | -----------: |
 | S7A     |   0 | 4.48181e−7 | 3.99220e−8 | −9.08985e−11 |  1.59194e−12 | −4.38981e−15 |
 | S23A    |   0 | 6.12566e−5 | 1.17826e−7 |   2.22470e−9 | −3.70114e−11 |  2.37590e−13 |
+
+## Conditional Expressions
+
+The twelve conditions in Table 1 constrain power distribution, rear clearance, the front lens’s glass and shape, and the change in image height through the zoom. The patent’s G1 and G2 are E1 and E2, its focus group LF is L4, and its rear group LR comprises L2 through L5. [Patent, ¶¶0050–0065 and Table 1](https://patents.google.com/patent/JP2026024167A/en)
+
+| Condition                         | Required value   | Example value |
+| --------------------------------- | ---------------- | ------------: |
+| (1) $f_{L1}/f_w$                  | $(-3.0, -1.7)$   |         −2.43 |
+| (2) $\lvert f_{L2} \rvert/f_{L1}$ | $(-5.0, -1.1)$   |         −2.55 |
+| (3) $f_{G1}/f_{L1}$               | $(1.4, 3.0)$     |          2.54 |
+| (4) $f_{G1}/f_{G2}$               | $(0.40, 1.60)$   |          1.11 |
+| (5) $f_{LF}/f_w$                  | $(3.5, 15.0)$    |          7.00 |
+| (6) $f_{LF}/f_{L1}$               | $(-4.1, -1.8)$   |         −2.88 |
+| (7) $f_{L1}/f_{LRw}$              | $(-1.30, -0.55)$ |         −0.89 |
+| (8) $S_{kw}/f_w$                  | $(2.0, 6.0)$     |          4.51 |
+| (9) $D_{SPw}/S_{kw}$              | $(0.40, 1.00)$   |          0.77 |
+| (10) $n_{d,G1}$                   | $(1.65, 2.20)$   |          1.85 |
+| (11) $(R_1+R_2)/(R_1-R_2)$        | $(1.3, 3.0)$     |          2.42 |
+| (12) $Y_{ta}/Y_{wa}$              | $(1.5, 3.0)$     |          1.94 |
+
+The recalculated values for (1)–(11) fall within the stated bounds. For (9), the 23.50 mm stop-to-last-surface distance and 30.741 mm paraxial back focus give 0.7644, which rounds to 0.76. Table 1 prints 23.51 mm, 30.73 mm and 0.77. For (12), chief rays at the amended wide and telephoto half-fields give image heights of 11.150 mm and 21.635 mm, reproducing the ratio of 1.94. The 15% relative illumination threshold in ¶0064 remains unverified because the relative illumination calculation supports only object-plane launch. [Patent, ¶0064, Table 1 and p. 37](https://patents.google.com/patent/JP2026024167A/en)
 
 ## Chromatic Correction
 

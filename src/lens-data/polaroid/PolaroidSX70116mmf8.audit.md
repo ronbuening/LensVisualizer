@@ -2,7 +2,7 @@
 
 ## Source
 
-James G. Baker's _Compact Four Element Objective Lens_, US 3,695,750, was assigned to Polaroid Corporation and granted October 3, 1972. Figure 2 and column 5 give the sole numerical example. All lengths are scaled by 116 mm from F = 1. [US 3,695,750](https://patents.google.com/patent/US3695750A/en)
+James G. Baker's _Compact Four Element Objective Lens_, US 3,695,750, was assigned to Polaroid Corporation and granted October 3, 1972. Figure 2 and column 5 give the sole numerical example. The 116 mm design focal length sets the scale for the patent's F = 1 prescription. [US 3,695,750](https://patents.google.com/patent/US3695750A/en)
 
 ## Transcription Check
 

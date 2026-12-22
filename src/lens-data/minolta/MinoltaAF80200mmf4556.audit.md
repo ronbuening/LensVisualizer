@@ -29,7 +29,7 @@ The surface geometry has no edge-thickness or overlap errors. The iris limits th
 
 ## Values Not Printed in the Patent
 
-The service drawing places the iris 1.05 ± 0.05 mm behind surface 8, attached to Group II. Its clear radius is calculated from the design f-number. The glass rims are measured from that drawing. S2 and S3 use the drawn 17.4 mm, where the two faces nearly touch. S10 and S11 are drawn to about 11.0 mm. The calculated curves meet at 10.5 mm, so both stop at 10.4 mm. The allowable sag difference is 98% of the axial gap to admit that pair. Flat lands continue S2 to 17.7 mm, S6 to 10.3 mm, S10 and S11 to 11.1 mm and S14 to 11.4 mm. They stand in for the square and bevelled edges in the drawing. The drawn S14 curve ends at 10.9 mm and a bevel continues to the 11.9 mm edge of L7, so its land stops at the middle of the bevel. The patent's Figure 10 shows generally smaller outer half-heights and supplies no clear diameters.
+The service drawing places the iris 1.05 ± 0.05 mm behind surface 8, attached to Group II. Its clear radius is calculated from the design f-number. The glass rims are measured from that drawing. S2 and S3 use the drawn 17.4 mm, where the two faces nearly touch. S10 and S11 are drawn to about 11.0 mm. The calculated curves meet at 10.5 mm, so both stop at 10.4 mm. The allowable sag difference is 98% of the axial gap to admit that pair. Flat lands continue S2 to 17.7 mm, S6 to 10.3 mm, S9 and S10 to 11.35 mm, S11 to 11.1 mm and S14 to 11.4 mm. They stand in for the square and bevelled edges in the drawing. The drawn S14 curve ends at 10.9 mm and a bevel continues to the 11.9 mm edge of L7, so its land stops at the middle of the bevel. The patent's Figure 10 shows generally smaller outer half-heights and supplies no clear diameters.
 
 The three infinity back focal distances are derived from the paraxial prescription. The 82.5, 140 and 195 mm zoom stations retain the printed spacings. At the other 16 stations, Groups I and IV follow their linked motion, Group II stays fixed to within 0.005 mm, and the position of Group III is solved for a fixed film plane. The intermediate f-numbers follow the printed apertures by interpolation.
 
@@ -49,10 +49,10 @@ L1 and L5 use Hikari J-SF03 as a catalog equivalent (Δnd 0.00000, Δνd −0.03
 
 - S2 and S3 changed from 17.1 to the drawn 17.4 mm. S2 has a land to 17.7 mm, level with the front of L1.
 - S6 has a land from 9.85 to 10.3 mm, level with the front of L3.
-- S10 and S11 changed from 9.95 to 10.4 mm, with lands to 11.1 mm level with the outer faces of L5 and L6. The drawing shows both elements square, touching near the rim.
+- S10 and S11 changed from 9.95 to 10.4 mm. Minolta's service drawing shows square edges that appear to touch near the rim, with L5 extending about 0.25 mm farther from the axis than L6. The lands at S9 and S10 extend to 11.35 mm for L5, and the S11 land extends to 11.1 mm for L6.
 - S14 changed from 11.25 to 10.9 mm with a land to 11.4 mm. The drawn curve ends at 10.9 mm on both sides of the axis. The earlier value included part of the bevel.
 - The allowable sag difference between facing surfaces is set to 98% of the gap for S10/S11.
-- Corner illumination wide open at infinity changed from 52.7% to 51.7% at 82.5 mm and from 84.3% to 82.7% at 140 mm. It stayed at 65.2% at 195 mm. At 1.5 m it changed from 53.8% to 52.6% at the wide end and stayed at 54.8% at the long end. The largest loss measured at any field is 2.7 points, at 121.8 mm. The field and f-number did not change.
+- Corner illumination wide open at infinity changed from 52.7% to 51.7% at 82.5 mm and from 84.3% to 82.7% at 140 mm. It stayed at 65.2% at 195 mm. Tracing rays from a subject 1.5 m from the film with the lens focused at that distance gives about 51.8% corner transmission at the wide end and 57.5% at the long end. Traced with parallel light over the zoom and focus range, the largest loss relative to the earlier rims is 2.9 percentage points, at 121.8 mm near minimum focus. The field and f-number did not change.
 
 ## Remaining Questions
 
