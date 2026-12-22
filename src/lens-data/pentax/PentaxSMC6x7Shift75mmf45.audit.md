@@ -10,18 +10,18 @@ All 17 signed radii, 16 axial spacings and nine d-line index and Abbe-number pai
 
 ## First-Order Check
 
-| Quantity at infinity | Patent at 75 mm scale | Model |
-| --- | ---: | ---: |
-| Effective focal length | 75.000 mm | 75.012 mm |
-| Full aperture | f/4.5 | f/4.50 |
-| Last glass vertex to image plane | 96.375 mm | 96.375 mm |
-| Paraxial back focus | 96.375 mm | 96.370 mm |
-| First glass vertex to image plane | 189.660 mm, summed | 189.660 mm |
-| Entrance-pupil position from surface 1 | 34.950 mm | 34.950 mm |
-| f/f₆ | −1.423 | −1.424 |
-| f/f₁₀ | 0.763 | 0.763 |
-| f/f₁₃ | −0.431 | −0.431 |
-| Design half-field | About 42° | 42° field limit |
+| Quantity at infinity                   | Patent at 75 mm scale |           Model |
+| -------------------------------------- | --------------------: | --------------: |
+| Effective focal length                 |             75.000 mm |       75.012 mm |
+| Full aperture                          |                 f/4.5 |          f/4.50 |
+| Last glass vertex to image plane       |             96.375 mm |       96.375 mm |
+| Paraxial back focus                    |             96.375 mm |       96.370 mm |
+| First glass vertex to image plane      |    189.660 mm, summed |      189.660 mm |
+| Entrance-pupil position from surface 1 |             34.950 mm |       34.950 mm |
+| f/f₆                                   |                −1.423 |          −1.424 |
+| f/f₁₀                                  |                 0.763 |           0.763 |
+| f/f₁₃                                  |                −0.431 |          −0.431 |
+| Design half-field                      |             About 42° | 42° field limit |
 
 The film plane sits 0.0047 mm behind paraxial focus. The normalized Petzval sum is 0.109, matching the table, and calculated distortion at 42° is −0.88%, close to −0.9% in Fig. 2.
 
@@ -46,21 +46,21 @@ Pentax's drawing shows nine elements in eight groups, the same one cemented doub
 - The rectilinear field follows the patent's ±42° design field. The optical assembly can shift from −20 to +20 mm parallel to the film. Pentax's 61° specification describes the centered diagonal. The infinity prescription is the sole focus state. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [Japanese publication](https://patents.google.com/patent/JPS5499427A/en)
 - The catalog equivalents below supply dispersion curves. Differences are catalog minus patent. The prescription retains the printed indices and Abbe numbers.
 
-| Element | Catalog equivalent | Δnd | Δνd |
-| --- | --- | ---: | ---: |
-| L1 | Ohara S-BSM14 | +0.000002 | −0.059 |
-| L2 | Ohara S-BAM12 | 0 | −0.027 |
-| L3 | Ohara S-PHM52 | 0 | −0.067 |
-| L4 | Ohara S-LAM2 | −0.000003 | +0.090 |
-| L5 | Ohara S-TIH6 | +0.000001 | +0.025 |
-| L6 | Ohara S-LAM3 | +0.000004 | +0.028 |
-| L7 | Hoya NBFD9 | 0 | 0 |
-| L8 | Ohara S-LAH65 | 0 | −0.030 |
-| L9 | Ohara S-LAL59 | −0.000003 | −0.029 |
+| Element | Catalog equivalent |       Δnd |    Δνd |
+| ------- | ------------------ | --------: | -----: |
+| L1      | Ohara S-BSM14      | +0.000002 | −0.059 |
+| L2      | Ohara S-BAM12      |         0 | −0.027 |
+| L3      | Ohara S-PHM52      |         0 | −0.067 |
+| L4      | Ohara S-LAM2       | −0.000003 | +0.090 |
+| L5      | Ohara S-TIH6       | +0.000001 | +0.025 |
+| L6      | Ohara S-LAM3       | +0.000004 | +0.028 |
+| L7      | Hoya NBFD9         |         0 |      0 |
+| L8      | Ohara S-LAH65      |         0 | −0.030 |
+| L9      | Ohara S-LAL59      | −0.000003 | −0.029 |
 
 2026-12-22 rim review:
 
-- Fig. 1 draws the edges of L4, L7 and L9 as single lines parallel to the axis, at 14.8, 14.3 and 18.35 mm. Both faces of each element now share one clear radius. S8 goes from 14.7 to 14.8 mm, S13 from 14.2 to 14.3 mm and S17 from 18.35 to 18.4 mm. At f/4.5 the centered corner transmits 86.5% of the pupil area, up from 85.7%. The farthest shifted corner still transmits about 55% at f/4.5 and 98% at f/8.
+- Fig. 1 draws the edges of L4, L7 and L9 as single lines parallel to the axis, at 14.8, 14.3 and 18.35 mm. Both faces of each element now share one clear radius. S8 goes from 14.7 to 14.8 mm, S13 from 14.2 to 14.3 mm and S17 from 18.35 to 18.4 mm. At f/4.5 the centered corner transmits 86.5% of the pupil area, up from 85.7%. With the paraxial iris opening, the model transmits about 56% of the pupil area at f/4.5 and 99% at f/8 at the farthest shifted corner.
 - Fig. 1 bevels the rear edges of L1 and L3 and the front edge of L6. The diagram joins the two faces of each element with a straight line, so the short flat beside each bevel is not drawn. A vertical flat would add a step that the figure does not show. The other rims agree with a second reading of the figure to about 0.4 mm and are unchanged.
 
 ## Remaining Questions

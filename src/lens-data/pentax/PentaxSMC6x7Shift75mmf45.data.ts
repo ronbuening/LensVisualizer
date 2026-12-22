@@ -27,7 +27,7 @@ const LENS_DATA = {
     groupCount: 8,
     focalLengthMm: {
       marketing: 75,
-      design: 75.01,
+      design: 75,
     },
     fNumber: {
       marketing: 4.5,

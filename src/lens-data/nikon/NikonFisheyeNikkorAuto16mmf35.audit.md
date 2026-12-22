@@ -2,7 +2,7 @@
 
 ## Source
 
-Yoshiyuki Shimizu, _Fisheye lens systems_, US 3,734,600, assigned to Nippon Kogaku K.K. and published May 22, 1973. Example I is shown in Fig. 1 and tabulated in column 3 and Claim 1. The normalized lengths are multiplied by 0.16 for the 16 mm lens. [U.S. patent](https://patents.google.com/patent/US3734600A/en)
+Yoshiyuki Shimizu, _Fisheye lens systems_, US 3,734,600, assigned to Nippon Kogaku K.K. and granted May 22, 1973. Example I is shown in Fig. 1 and tabulated in column 3 and Claim 1. The normalized lengths are multiplied by 0.16 for the 16 mm lens. [U.S. patent](https://patents.google.com/patent/US3734600A/en)
 
 ## Transcription Check
 
@@ -34,12 +34,13 @@ Example I is a strong match to the Nikon 16 mm f/3.5 Auto. The five powered grou
 - Claim 1 gives R1 = +581.25, or +93.00 mm. The table’s −581.25 would give f = 87.18 and back focus = 255.99 in normalized units. The positive sign gives f = 99.996 and back focus = 237.378, reproducing the stated 100.0 and 237.38.
 - The aperture opens to Nikon’s f/3.5 at the drawn clear apertures. Opening the model to the patent’s f/2.8 would encounter a rim limit at about f/2.96. The production aperture scale ends at f/22. The seven-blade count comes from a documented production lens. [Nikon manual, p. 57](https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=59) · [Production lens serial 272714](https://destoutz.ch/lens_16mm_f3.5_272714.html)
 - The trace extends to a half-field of 87°. At 85° the chief ray lands 21.35 mm from center, compared with 21.62 mm for the equisolid reference and 23.74 mm for the equidistant reference. The trace follows an equisolid reference despite the manual’s equidistant description. [Nikon manual, p. 57](https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=59)
-- The catalog differences in nd and νd are 0 and −0.05 for J-SK16 (Hikari) on L1 and L2, 0 and 0 for LF7 (Sumita) on L3, and 0 and +0.08 for SF4 (Schott) on L8. L4 uses J-LASF016 (Hikari) at −0.00029 and +0.12, and L6 and L7 use J-PKH1 (Hikari) at −0.0014 and −0.21, as approximate dispersion curves with the printed values retained. L5 remains unmatched. The filter’s index alone leaves its dispersion unspecified.
+- The catalog differences in nd and νd are 0 and −0.05 for J-SK16 (Hikari) on L1 and L2, 0 and 0 for LF7 (Sumita) on L3, and 0 and +0.08 for SF4 (Schott) on L8. L4 uses J-LASF016 (Hikari) at −0.00029 and +0.12, and L6 and L7 use J-PKH1 (Hikari) at −0.0014 and −0.21, as approximate dispersion curves with the printed values retained. Hoya CF2 (1.52630/51.05) is close to L5, but its index falls outside the tolerance for an exact catalog match, so L5 remains unmatched. The filter’s index alone leaves its dispersion unspecified.
 - The production 0.30 m focus limit comes from Nikon’s distance scale. The prescription covers infinity focus, the only state tabulated in the patent. [Nikon manual, p. 57](https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=59)
 
 2026-12-22 rim review:
 
-- The rims were compared again with Fig. 1 and the maker's drawing; none changed.
+- The rims were compared again with Fig. 1 and the maker’s drawing; none changed.
+- Nikon’s drawing shows short sections parallel to the optical axis before the bevels on L1, L2 and L4. The model uses a single sloping edge on each of those elements. [Nikon manual, p. 57](https://cameramanuals.org/lenses/nikon_nikkor_manual_lenses.pdf#page=59)
 
 ## Remaining Questions
 

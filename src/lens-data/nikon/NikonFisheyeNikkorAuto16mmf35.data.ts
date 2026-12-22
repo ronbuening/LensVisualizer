@@ -1,7 +1,7 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * US 3,734,600, Example I (Fig. 1, columns 3–4, and Claim 1), by Yoshiyuki Shimizu
+ * US 3,734,600, Example I (Fig. 1, column 3, and Claim 1), by Yoshiyuki Shimizu
  * for Nippon Kogaku K.K. The normalized lengths are multiplied by 0.16 for a
  * 16 mm lens. Claim 1's positive R1 reproduces the stated focal length and back
  * focus. The example table's negative sign is a misprint.
@@ -99,7 +99,7 @@ const LENS_DATA = {
       vd: 49.5,
       indexReference: "d",
       focalLengthMm: -48.29,
-      glass: "J-LASF016 (Hikari; nearest catalog row, approximate)",
+      glass: "J-LASF016 (Hikari; approximate)",
       cemented: "C1",
       role: "High-index negative partner of L3.",
     },
@@ -138,7 +138,7 @@ const LENS_DATA = {
       vd: 70.1,
       indexReference: "d",
       focalLengthMm: 29.46,
-      glass: "J-PKH1 (Hikari; nearest catalog row, approximate)",
+      glass: "J-PKH1 (Hikari; approximate)",
       cemented: "C2",
       role: "Low-dispersion positive member of the first rear doublet.",
     },
@@ -152,7 +152,7 @@ const LENS_DATA = {
       vd: 70.1,
       indexReference: "d",
       focalLengthMm: 22.13,
-      glass: "J-PKH1 (Hikari; nearest catalog row, approximate)",
+      glass: "J-PKH1 (Hikari; approximate)",
       cemented: "C3",
       role: "Low-dispersion positive member of the final doublet.",
     },

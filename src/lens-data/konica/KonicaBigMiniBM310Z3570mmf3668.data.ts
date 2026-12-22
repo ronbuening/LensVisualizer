@@ -24,9 +24,9 @@ const LENS_DATA = {
     imageFormat: "135-full-frame",
     elementCount: 7,
     groupCount: 7,
-    focalLengthMm: { marketing: [35, 70], design: [36.09, 68.32] },
+    focalLengthMm: { marketing: [35, 70], design: [36.1, 68.3] },
     fNumber: { marketing: 3.6, design: 3.7 },
-    specs: ["7 ELEMENTS / 7 GROUPS", "2 ASPHERICAL ELEMENTS", "DESIGN f = 36.09–68.32 mm", "DESIGN F/3.7–7.0"],
+    specs: ["7 ELEMENTS / 7 GROUPS", "2 ASPHERICAL ELEMENTS", "DESIGN f = 36.1–68.3 mm", "DESIGN F/3.7–7.0"],
   },
   source: {
     patentNumber: "JP H04-134410 A",

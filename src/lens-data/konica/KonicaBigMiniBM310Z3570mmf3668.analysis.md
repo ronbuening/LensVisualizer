@@ -6,13 +6,15 @@
 **Application Number:** JP H02-255292\
 **Filed:** September 27, 1990\
 **Published:** May 8, 1992\
-**Inventors:** Kohei Ota\
+**Inventor:** Kohei Ota\
 **Assignee:** Konica Corporation\
 **Example details:** 第1実施例, gazette p. 5 and Figs. 1–2
 
 Konica introduced the fixed-lens, 35 mm Big Mini Zoom BM-310Z in November 1991. Its 1993 report, co-written by the inventor, gives the production specification as 35–70 mm f/3.6–6.8 and shows the wide and telephoto sections. The sections agree with Example 1's seven air-spaced elements, two moving units, rear-of-front-group diaphragm and aspheres on L3 and L5. There are seven air-separated groups and no cemented pairs. [Konica Technical Report 6, pp. 46–48](https://research.konicaminolta.com/jp/pdf/technology_report/1993/pdf/7.pdf) · [KAERU Camera Station, BM-310Z format and mount](https://kaerushashinki.co.jp/museum/film/konica-minolta-konica-big-mini-bm-310z/) · [Patent publication](https://patents.google.com/patent/JPH04134410A/en)
 
 A common-scale comparison of both sections gives an RMS axial vertex difference of 0.16 mm for Example 1 and 0.77 mm for Example 2. Konica's later report describes seven elements in seven groups and shows trial composite replacements for L3 and L5. Their asphere radii have magnitudes of 180 and 40.9 mm and their combined center thicknesses are 2.4 and 3.8 mm. These dimensions agree with Example 1, and Example 2 has different radii and thicknesses at those positions. Together the dimensions and sections strongly identify Example 1 with the BM-310Z. [Konica Technical Report 6, Fig. 2](https://research.konicaminolta.com/jp/pdf/technology_report/1993/pdf/7.pdf) · [Konica Technical Report 8, p. 132, §4 and Fig. 5](https://research.konicaminolta.com/jp/pdf/technology_report/1995/pdf/34.pdf)
+
+Neither Konica report gives the filter size, diaphragm blade count or smallest aperture. [Konica Technical Report 6](https://research.konicaminolta.com/jp/pdf/technology_report/1993/pdf/7.pdf) · [Konica Technical Report 8](https://research.konicaminolta.com/jp/pdf/technology_report/1995/pdf/34.pdf)
 
 ## Optical Architecture
 
@@ -88,6 +90,24 @@ S5A on L3 and S9A on L5 are the object-facing surfaces of Konica's two molded-gl
 | ------- | -------: | -------------: | ------------: | -------------: |
 | S5A     |  −1326.5 | −1.0389 × 10⁻⁴ | 5.8464 × 10⁻⁸ | −2.9351 × 10⁻⁹ |
 | S9A     | −0.14719 |  2.4055 × 10⁻⁵ | 5.6614 × 10⁻⁷ | −2.7200 × 10⁻⁹ |
+
+## Conditional Expressions
+
+The conditions constrain the aspheric departures of L3 and L5, the power balance between G1 and G2, the bending of L6, and the glass of L5–L7. The ratios use the wide-end focal length $f_w$ and group focal lengths $f_1$ and $f_2$, with each aspheric departure measured at half the surface's effective radius from a sphere with the same vertex curvature. [Patent, pp. 3–5](https://patents.google.com/patent/JPH04134410A/en)
+
+| Condition                         | Required value                        | Example value                           |
+| --------------------------------- | ------------------------------------- | --------------------------------------- |
+| (1) $\lvert\Delta X_1\rvert/f_w$  | $2 \times 10^{-5}$–$2 \times 10^{-4}$ | $7.2 \times 10^{-5}$ ($\Delta X_1 < 0$) |
+| (2) $\lvert\Delta X_2\rvert/f_w$  | $7 \times 10^{-5}$–$7 \times 10^{-4}$ | $2.1 \times 10^{-4}$ ($\Delta X_2 > 0$) |
+| (3) $f_w/f_1$                     | 1.2–1.6                               | 1.33                                    |
+| (4) $\lvert f_2\rvert/f_1$        | 0.8–1.1                               | 0.94                                    |
+| (5) $(R_a+R_b)/(R_a-R_b)$ on L6   | −2.5 to −1.0                          | −1.96                                   |
+| (6) Abbe number of L5             | 56–65                                 | 61.2                                    |
+| (7) Mean Abbe number of L6 and L7 | Above 52                              | 58.1                                    |
+| (8) Refractive index of L6        | 1.55–1.80                             | 1.60311 (from the prescription)         |
+| (9) Refractive index of L7        | 1.55–1.80                             | 1.69680 (from the prescription)         |
+
+All nine calculated values fall within the stated bounds. At half the modeled clear radii (2.50 mm on S5A and 4.275 mm on S9A), conditions (1) and (2) give $8.48 \times 10^{-5}$ and $3.12 \times 10^{-4}$, respectively. Both ratios are larger than the printed values, with the same signs of departure. The patent does not state the effective radii used for its ratios. [Patent, pp. 3 and 5](https://patents.google.com/patent/JPH04134410A/en)
 
 ## Sources / References
 

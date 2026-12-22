@@ -7,7 +7,7 @@
 **Application Number:** S53-5682\
 **Filed:** January 21, 1978\
 **Published:** August 6, 1979\
-**Inventors:** Koichi Kobayashi\
+**Inventor:** Koichi Kobayashi\
 **Assignee:** Asahi Kogaku Kogyo Co., Ltd.\
 **Example details:** 実施例1, prescription on p. 218, optical section in Fig. 1 and aberrations in Fig. 2
 
@@ -21,7 +21,7 @@ The patent divides the lens into eight air-separated groups. The first three sin
 
 The diaphragm lies in the 1.80 mm air gap between surfaces 8 and 9. The patent's entrance-pupil position of 0.466 times focal length places it 1.014 mm behind surface 8. Both drawn sections leave the mechanical iris position unmarked.
 
-The complete optical assembly shifts up to 20 mm parallel to the film. The barrel rotates through 360° to select the direction, with detents at 30° intervals. The shift scale marks each millimetre. The modeled ±42° field accommodates the farthest shifted corner. On a 70 × 56 mm frame the corner is 44.82 mm from the centered axis and can be 64.82 mm from the shifted axis, where its chief ray arrives at a 41.1° field angle. Marginal rays vignette at large shifts. Pentax recommends f/8 or f/11 when shooting shifted. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [Pentax shift-lens instructions, PDF pp. 3–4](https://www.cameramanuals.org/pentax_pdf/pentax_6x7_shift-75mm.pdf)
+The complete optical assembly shifts up to 20 mm parallel to the film. The barrel rotates through 360° to select the direction, with detents at 30° intervals. The shift scale marks each millimetre. The modeled ±42° field accommodates the farthest shifted corner. On a 70 × 56 mm frame the corner is 44.82 mm from the centered axis and can be 64.82 mm from the shifted axis, where its chief ray arrives at a 41.1° field angle. With the paraxial iris opening, the model transmits about 56% of the pupil area at f/4.5 and 99% at f/8 at that farthest corner. Pentax recommends f/8 or f/11 when shooting shifted. [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7) · [Pentax shift-lens instructions, PDF pp. 3–4](https://www.cameramanuals.org/pentax_pdf/pentax_6x7_shift-75mm.pdf)
 
 ## Element-by-Element Analysis
 
@@ -85,17 +85,30 @@ The last meniscus also faces concave toward the object. A 0.2025 mm axial air ga
 
 The printed d-line index and Abbe-number pairs define the prescription. The matching Ohara and Hoya entries provide dispersion curves for tracing. The original suppliers and melts remain unverified.
 
-| Elements | Catalog equivalence | Optical placement |
-| --- | --- | --- |
-| L1, L3 | Ohara S-BSM14, S-PHM52 | Lower-dispersion negative front menisci |
-| L2 | Ohara S-BAM12 | Positive meniscus between L1 and L3 |
-| L4, L5 | Ohara S-LAM2, S-TIH6 | Strong positive singlet and high-dispersion weak meniscus at the stop |
-| L6, L7 | Ohara S-LAM3, Hoya NBFD9 | Positive and negative members of the cemented doublet |
-| L8, L9 | Ohara S-LAH65, S-LAL59 | Positive rear menisci |
+| Elements | Catalog equivalence      | Optical placement                                                     |
+| -------- | ------------------------ | --------------------------------------------------------------------- |
+| L1, L3   | Ohara S-BSM14, S-PHM52   | Lower-dispersion negative front menisci                               |
+| L2       | Ohara S-BAM12            | Positive meniscus between L1 and L3                                   |
+| L4, L5   | Ohara S-LAM2, S-TIH6     | Strong positive singlet and high-dispersion weak meniscus at the stop |
+| L6, L7   | Ohara S-LAM3, Hoya NBFD9 | Positive and negative members of the cemented doublet                 |
+| L8, L9   | Ohara S-LAH65, S-LAL59   | Positive rear menisci                                                 |
 
 ## Focus Mechanism
 
 The patent describes the retrofocus layout and gives a single infinity prescription. It specifies neither a focusing motion nor a near-focus spacing or reproduction ratio. The model uses the infinity state for all shift positions. Pentax specifies manual focus and a 0.7 m minimum. [Pentax shift-lens instructions, PDF pp. 1–2](https://www.cameramanuals.org/pentax_pdf/pentax_6x7_shift-75mm.pdf) · [Pentax 6x7 System, PDF p. 7](https://www.pacificrimcamera.com/rl/01236/01236.pdf#page=7)
+
+## Conditional Expressions
+
+The four conditions constrain the span from the rear of L5 to the front of L8 across the L6–L7 doublet, and the cumulative powers through the rear faces of L3, L5 and L7. Here $f$ is the whole lens's focal length, $f_i$ is the focal length from S1 through surface $i$, and $d_i$ is the spacing after surface $i$. [JP S54-99427 A, pp. 217–218](https://patents.google.com/patent/JPS5499427A/en)
+
+| Condition | Required value                                       | Example 1                             |
+| --------- | ---------------------------------------------------- | ------------------------------------- |
+| (1)       | $0.17f < d_{10}+d_{11}+d_{12}+d_{13} < 0.34f$        | 23.52 mm (calculated, about $0.314f$) |
+| (2)       | $1.25 < \lvert f/f_6 \rvert < 1.5$, $f_6 < 0$        | $f/f_6=-1.423$                        |
+| (3)       | $0.45 < f/f_{10} < 0.8$                              | $f/f_{10}=0.763$                      |
+| (4)       | $0.20 < \lvert f/f_{13} \rvert < 0.46$, $f_{13} < 0$ | $f/f_{13}=-0.431$                     |
+
+The prescription satisfies all four conditions. The traced 75.012 mm focal length gives $f/f_6=-1.424$ at the printed precision. Using the patent's nominal 75 mm gives the printed $-1.423$.
 
 ## Sources
 
