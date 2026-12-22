@@ -13,7 +13,7 @@ The signed radii, axial distances, d-line material pairs, aspherical coefficient
 | Quantity at infinity                |                      Patent |                                       Model |
 | ----------------------------------- | --------------------------: | ------------------------------------------: |
 | Effective focal length              |                    44.29 mm |                                   44.290 mm |
-| Full aperture                       | f/1.22 (f/1.224 in Table 1) |                                     f/1.224 |
+| Nominal full aperture               | f/1.22 (f/1.224 in Table 1) |                                     f/1.224 |
 | First to last lens vertex           |                    56.19 mm |                                    56.20 mm |
 | Air-equivalent back focus           |                    24.26 mm |                          24.252 mm paraxial |
 | Physical back focus with the filter |  24.94 mm from the spacings |                          24.933 mm paraxial |
@@ -22,7 +22,7 @@ The signed radii, axial distances, d-line material pairs, aspherical coefficient
 
 The image plane from the printed gaps is 0.007 mm behind paraxial focus. The individual focal lengths agree to 0.02 mm, with the largest difference at the nearly afocal L7. The traced spherical aberration agrees with Fig. 4.
 
-The surfaces show no edge interference or axial aperture limit at the stated f-number. The 40.44 mm patent image circle is reached without chief-ray clipping. At the 36 × 24 mm format corner (21.63 mm image height), the axial marginal ray still clears and the chief ray passes at 27.74°. That angle lies outside the modeled field. Neither outer meridional iris ray reaches the image at either edge. At the patent field edge, about 16% of the geometric pupil area transmits wide open.
+The surfaces show no edge interference. At the printed clear radii, S3 (17.05 mm) and S6 (14.245 mm) lie at the axial marginal ray. They limit the full iris beam to about f/1.246, and the wide-open trace transmits about 95.9% of the axial pupil area. The 40.44 mm patent image circle is reached without chief-ray clipping. The chief ray also passes at the 36 × 24 mm format corner (21.63 mm image height) at 27.74°, outside the modeled field. Neither outer meridional iris ray reaches the image at either edge. At the patent field edge, about 16% of the geometric pupil area transmits wide open.
 
 ## Values Not Printed in the Patent
 
@@ -55,8 +55,8 @@ The prescription is reproduced as printed. The field uses the traced angle that 
 
 - The clear radii stay at half the printed effective diameters. Fig. 3 was scaled from the first to the last lens vertex, and its drawn curves follow the prescription at the same scale in both directions.
 - Surfaces 3, 5, 7, 9, 12 and 14 gain flat lands to 18.64, 16.105, 14.245, 13.00, 14.555 and 17.00 mm. The figure draws flats beside the curves of surfaces 3, 5, 7, 9 and 12, running to 20.4, 17.1, 15.2, 14.4 and 15.5 mm. Surface 14 is nearly flat, and L8 is drawn with one straight edge. Canon's optical section shows the same square edges, with clear flats at surfaces 7 and 9 beside the diaphragm.
-- The front doublet still tapers from 19.37 mm at surface 1 to 18.64 mm at the joint, because a land beyond the joint would leave a notch there. L9 needs no land, as its two radii differ by 0.075 mm.
-- Transmission is unchanged at every field, with about 16% of the pupil area at the 26.04° field edge. The aperture stays f/1.224.
+- Fig. 3 draws each cemented doublet with one straight outer edge, at about 20.4 mm from the axis for L1–L2 and 14.4 mm for L5–L6. The model joins the faces and cemented joints with sloping edges. The front doublet tapers from 19.37 mm at surface 1 to 18.64 mm at the joint, because a land beyond the joint would leave a notch there. L9 needs no land, as its two radii differ by 0.075 mm.
+- The lands leave transmission unchanged across the field. About 16% of the pupil area passes at the 26.04° field edge.
 
 ## Remaining Questions
 

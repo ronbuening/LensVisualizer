@@ -11,7 +11,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The infinity prescription, stop position and camera-side filter spacings are in millimetres as printed.
  * The lens and filter clear radii are half the printed effective diameters. Fig. 3 draws the elements with
  * square edges, so S3, S5, S7, S9, S12 and S14 carry flat, opaque lands from the clear radius out to the
- * other face of the same element. The iris radius is calculated from the Table 1 f-number of 1.224.
+ * other face of the same element. The two cemented doublets have sloping edges between their modeled
+ * rim heights. The iris radius is calculated from the Table 1 f-number of 1.224, and the printed clear
+ * radii at surfaces 3 and 6 limit the full axial beam to about f/1.246.
  * The traced half-field reaches the printed 20.22 mm image height.
  */
 const LENS_DATA = {

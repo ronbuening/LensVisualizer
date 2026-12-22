@@ -6,7 +6,7 @@
 **Application Number:** JP 2022-108871\
 **Filed:** July 6, 2022\
 **Published:** January 19, 2024\
-**Inventors:** Tatsuro Watanabe\
+**Inventor:** Tatsuro Watanabe\
 **Assignee:** Canon Inc.\
 **Example details:** 数値実施例1, pp. 11–13 and Figs. 1–2
 
@@ -61,6 +61,28 @@ The two faces of L11 use the conic sag plus even powers of radial height (¶0062
 | 21A     |   0 |  1.40335e−5 | 6.78525e−7 | 9.83557e−9 | −4.69792e−11 |
 
 Canon identifies L11 as a plastic-molded aspherical element. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf529.html)
+
+## Conditional Expressions
+
+The conditions set strict bounds on the wide-end track relative to back focus, the thickness and powers of the front groups, and the entrance-pupil position, field angle and distortion. Here $f_1$ and $f_2$ are the focal lengths of G1 and G2, $T_1$ is the axial thickness of G1, $N_{\mathrm{L1N1}}$ is the index of L1, and $r_{\mathrm{L1N1}}$ and $r_{\mathrm{L1N2}}$ are the rear radii of L1 and L2. [Patent, ¶0024–0025, ¶0035–0036 and Table 1](https://patents.google.com/patent/JP2024007656A/en)
+
+| Condition                   | Required value   | Example value |
+| --------------------------- | ---------------- | ------------: |
+| (1) $L_w/sk_w$              | 5.90–10.00       |          6.80 |
+| (2) $T_1/f_1$               | −1.135 to −0.200 |        −1.005 |
+| (3) $N_{\mathrm{L1N1}}$     | Above 1.840      |        2.0010 |
+| (4) $f_2/f_1$               | −5.00 to −0.60   |         −0.90 |
+| (5) $r_{\mathrm{L1N1}}/f_1$ | −6.000 to −0.100 |        −0.761 |
+| (6) $r_{\mathrm{L1N2}}/f_1$ | −6.000 to −0.100 |        −0.859 |
+| (7) $\mathrm{ENP}_w/f_w$    | 0.700–3.000      |         0.942 |
+| (8) $f_1/f_w$               | −3.000 to −0.500 |        −1.404 |
+| (9) $f_1/f_t$               | −3.000 to −0.300 |        −0.826 |
+| (10) $\omega_w$             | 35.0–70.0°       |         53.0° |
+| (11) $\mathrm{dist}_w$      | −25.0% to −5.0%  |        −17.4% |
+
+The modeled prescription meets all eleven bounds. In (4), the traced group focal lengths give $f_2/f_1=-1.11$. The printed −0.90 matches the reciprocal $f_1/f_2$. In (8), the traced 10.3046 mm wide focal length gives −1.403, while the printed 10.30 mm gives −1.404.
+
+For (10) and (11), the model’s relative illumination falls to 10% at about 56.7°, where the distortion is about −20.0%. At the printed 53.0° field, the traced distortion rounds to the printed −17.4%.
 
 ## Optical Field
 

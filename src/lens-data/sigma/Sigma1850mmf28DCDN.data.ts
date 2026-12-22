@@ -5,9 +5,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * prescription in millimetres, the iris position and fixed back focus, and
  * infinity and near spacings at 18.60, 30.00, and 48.50 mm. The other ten zoom
  * rows are calculated with the image plane fixed. The iris radius follows the
- * printed f/2.92. Clear radii follow Fig. 1, with S5 set just inside its
- * clearance against S6. Flat lands on S5, S6, S9, and S16 draw the figure's
- * shoulders.
+ * printed f/2.92. Most clear radii follow Fig. 1. S3 keeps a 20.40 mm clear
+ * radius to preserve off-axis light. Fig. 1 ends its curve near 17 mm. S5
+ * is set just inside its clearance against S6. Flat lands on S5, S6, S9,
+ * and S16 approximate the figure's edge profiles.
  *
  * Example 1 is the closest design in this patent to Sigma's section and is a
  * probable match. The drawing differs at L4, S15, and S16, and the closely
@@ -53,7 +54,6 @@ const LENS_DATA = {
     patentYear: 2022,
     authors: ["Keigo Ikeda"],
     assignees: ["Sigma Corporation"],
-    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -79,7 +79,7 @@ const LENS_DATA = {
       vd: 46.5,
       indexReference: "d",
       focalLengthMm: 45.52,
-      glass: "TAF3 (Hoya)",
+      glass: "TAF3D (Hoya)",
       dPgF: -0.008287,
       cemented: "C1",
       role: "Positive rear member supplying G1’s positive power",

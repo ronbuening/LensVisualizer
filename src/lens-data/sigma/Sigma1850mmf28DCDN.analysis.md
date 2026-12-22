@@ -3,7 +3,8 @@
 ## Patent Reference and Design Identification
 
 **Patent:** JP 2022-138408 A, _Image-forming optical system_\
-**Inventors:** Keigo Ikeda\
+**Application Number:** 特願2021-38281 (P2021-38281)\
+**Inventor:** Keigo Ikeda\
 **Assignee:** Sigma Corporation\
 **Filed:** March 10, 2021\
 **Published:** September 26, 2022\
@@ -52,12 +53,12 @@ Sigma released the L-Mount and Sony E versions on October 29, 2021. The Fujifilm
 
 ## Glass Identification
 
-The patent gives helium-d indices, Abbe numbers and relative partial dispersion $P_{gF}$ for all thirteen elements. Catalog designations describe glasses with matching index and Abbe number. The tabulated partial ratios are retained relative to the normal line $0.6438 - 0.001682\nu_d$. [Patent, pp. 16–18](https://patents.google.com/patent/JP2022138408A/en)
+The patent gives helium-d indices, Abbe numbers and relative partial dispersion $P_{gF}$ for all thirteen elements. Catalog designations describe glasses with matching index and Abbe number. For L2, Hoya TAF3D has a partial dispersion of 0.5572, close to the printed 0.5573. The tabulated partial ratios are retained relative to the normal line $0.6438 - 0.001682\nu_d$. [Patent, pp. 16–18](https://patents.google.com/patent/JP2022138408A/en)
 
 | Element | Catalog glass    |   $n_d$ | $\nu_d$ | $P_{gF}$ |
 | ------- | ---------------- | ------: | ------: | -------: |
 | L1      | Hoya FDS18       | 1.94594 |   17.98 |   0.6546 |
-| L2      | Hoya TAF3        | 1.80420 |   46.50 |   0.5573 |
+| L2      | Hoya TAF3D       | 1.80420 |   46.50 |   0.5573 |
 | L3      | Hoya M-NBFD130   | 1.80610 |   40.73 |   0.5694 |
 | L4      | Ohara S-NBM51    | 1.61340 |   44.27 |   0.5633 |
 | L5      | Hoya FDS24       | 1.92119 |   23.96 |   0.6202 |
@@ -117,7 +118,7 @@ Example 1 satisfies the nine conditions tabulated in ¶0100. The ratios constrai
 
 ## Model Scope
 
-Figure 1 gives the clear radii. The iris radius is calculated for f/2.92, and S5 has a 9.20 mm clear radius to leave clearance to S6, with a flat land drawn out to L3's 13.00 mm rim. The curves of S6, S9 and S16 end at 9.10, 7.40 and 8.50 mm, and their flat lands extend to 9.65, 8.25 and 9.50 mm. Rims transmit the axial and corner chief rays, with some clipping of the off-axis marginal bundle. Production clear diameters and glass suppliers remain uncertain.
+Most clear radii follow Fig. 1. The model keeps S3 at 20.40 mm to preserve off-axis light. Fig. 1 ends the curve near 17 mm. The iris radius is calculated for f/2.92, and S5 has a 9.20 mm clear radius to leave clearance to S6, with a flat land drawn out to L3's 13.00 mm rim. The curves of S6, S9 and S16 end at 9.10, 7.40 and 8.50 mm, and their flat lands extend to 9.65, 8.25 and 9.50 mm. Rims transmit the axial and corner chief rays, with some clipping of the off-axis marginal bundle. Production clear diameters and glass suppliers remain uncertain. [Patent, Fig. 1](https://patents.google.com/patent/JP2022138408A/en)
 
 ## Sources
 

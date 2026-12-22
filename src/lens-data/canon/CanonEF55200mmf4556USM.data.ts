@@ -6,9 +6,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * 96.79 and 193.02 mm and locates the diaphragm 6.48 mm ahead of surface 14.
  * The other zoom spacings and all back-focus distances are calculated for
  * a fixed image plane. The iris follows the printed apertures and a smooth
- * radius between them. Clear radii and lands are read from Figure 1 and
- * adjusted where needed for glass clearance or the full axial beam. At
- * surfaces 11 and 22 a narrow land carries the element to its drawn edge.
+ * radius between them. Figure 1 guides the clear radii and lands. Several
+ * radii are reduced for glass clearance, and surface 14 extends beyond the
+ * drawn curve to give the axial beam clearance at telephoto. At surfaces 11 and
+ * 22 a narrow land carries each element to its drawn edge.
  */
 const LENS_DATA = {
   schema: 2,
@@ -44,7 +45,6 @@ const LENS_DATA = {
     patentYear: 1999,
     authors: ["Makoto Misaka"],
     assignees: ["Canon Inc."],
-    sdSource: "figure-measured",
   },
   elements: [
     {

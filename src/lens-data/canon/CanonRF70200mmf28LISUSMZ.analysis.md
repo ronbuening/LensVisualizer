@@ -3,8 +3,8 @@
 ## Patent Reference and Design Identification
 
 **Patent:** US 2025/0155694 A1, _Zoom lens and image pickup apparatus_\
-**Application Number:** US 18/915,438\
-**Inventors:** Junya Ichimura\
+**Application Number:** 18/915,438\
+**Inventor:** Junya Ichimura\
 **Assignee:** Canon Inc.\
 **Filed:** October 15, 2024, with Japanese priority of November 14, 2023\
 **Published:** May 15, 2025\
@@ -18,31 +18,31 @@ The section agrees with the three joined glass pairs at S1–S3, S21–S24 and S
 
 Nine mechanical units form an internal telephoto zoom. The front section contains positive B1, negative B2 and B3, and nearly afocal B4. At infinity, B2, B3 and B4 move toward the image from wide to telephoto. B1 and the positive B5 stay fixed to the image plane, as do the positive relay B7 and the positive rear singlet B9. Negative units B6 and B8 each reverse their zoom motion once. B5 carries the iris ahead of S17, with stabilization confined to subunit 5b.
 
-The printed infinity rows are 72.00, 120.07 and 194.00 mm at f/2.90. At those rows the model traces to 72.00, 120.06 and 193.99 mm. The 18 intermediate positions follow a calculated zoom path and hold the paraxial image within 0.0163 mm of the plane 37.13 mm behind the last surface. The clear radii are half the printed effective diameters, and the iris opening at each zoom position is calculated for f/2.90. Flat lands outside the clear radius of nine faces give the elements the square edges drawn in Fig. 1. They block no light that the clear radii admit. The patent gives an image height of 21.64 mm and real infinity half-angles of 16.72°, 10.04° and 6.22°. Canon’s production specification is 70–200 mm at f/2.8, with a minimum aperture of f/22, a circular 11-blade diaphragm and an 82 mm filter thread. [US patent](https://patents.google.com/patent/US20250155694A1/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/rf544.html) · [Canon Japan product description](https://personal.canon.jp/product/camera/rf/rf70-200-f28lz/feature)
+The printed infinity rows are 72.00, 120.07 and 194.00 mm at f/2.90. At those rows the model traces to 72.00, 120.06 and 193.99 mm. The 18 intermediate positions follow a calculated zoom path and hold the paraxial image within 0.0163 mm of the plane 37.13 mm behind the last surface. The clear radii are half the printed effective diameters, and the iris opening at each zoom position is calculated for f/2.90. Flat lands outside the clear radius of nine faces approximate the square edges in Fig. 1, which lie about 1 mm beyond the larger printed clear radius of each singlet or cemented pair. They block no light that the clear radii admit. The patent gives an image height of 21.64 mm and real infinity half-angles of 16.72°, 10.04° and 6.22°. Canon’s production specification is 70–200 mm at f/2.8, with a minimum aperture of f/22, a circular 11-blade diaphragm and an 82 mm filter thread. [US patent](https://patents.google.com/patent/US20250155694A1/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/rf544.html) · [Canon Japan product description](https://personal.canon.jp/product/camera/rf/rf70-200-f28lz/feature)
 
 ## Element-by-Element Analysis
 
-| Element | Unit    | Optical role                                                             |
-| ------- | ------- | ------------------------------------------------------------------------ |
-| L1      | B1      | Negative meniscus paired with the positive low-dispersion front glass.   |
-| L2      | B1      | Biconvex Super UD member of the front doublet.                           |
-| L3      | B1      | Air-spaced Super UD positive meniscus that adds convergence.             |
-| L4      | B2      | Biconvex front lens of the negative moving unit.                         |
-| L5      | B2      | Negative meniscus supplying the net negative power of B2.                |
-| L6      | B3      | Biconcave singlet in the third moving unit.                              |
-| L7      | B4      | Positive meniscus in the nearly afocal fourth unit.                      |
-| L8      | B4      | Biconcave lens that nearly cancels L7’s power at the unit spacing.       |
-| L9      | 5a      | Positive, double-sided UD asphere just behind the iris.                  |
-| L10     | 5a      | Negative meniscus behind the UD asphere.                                 |
-| L11     | 5b      | Negative meniscus at the front of the stabilizing doublet.               |
-| L12     | 5b      | Biconvex glass substrate of the stabilizing doublet’s rear lens.         |
-| L13r    | 5b      | Bonded resin that supplies the aspherical rear face of L12.              |
-| L14     | 5c      | Positive singlet completing the fixed fifth unit.                        |
-| L15     | B6 / F1 | Positive front member of the first focusing doublet.                     |
-| L16     | B6 / F1 | Biconcave member that gives the focusing doublet its net negative power. |
-| L17     | B7      | Double-sided positive meniscus asphere in the fixed rear relay.          |
-| L18     | B8 / F2 | Plano-concave singlet in the second focusing unit.                       |
-| L19     | B9      | Biconvex high-index lens in the fixed rear unit.                         |
+| Element | Unit    | Focal length (mm) | Optical role                                                             |
+| ------- | ------- | ----------------: | ------------------------------------------------------------------------ |
+| L1      | B1      |           −284.26 | Negative meniscus paired with the positive low-dispersion front glass.   |
+| L2      | B1      |            155.79 | Biconvex Super UD member of the front doublet.                           |
+| L3      | B1      |            227.30 | Air-spaced Super UD positive meniscus that adds convergence.             |
+| L4      | B2      |            115.83 | Biconvex front lens of the negative moving unit.                         |
+| L5      | B2      |            −70.07 | Negative meniscus supplying the net negative power of B2.                |
+| L6      | B3      |            −62.48 | Biconcave singlet in the third moving unit.                              |
+| L7      | B4      |             93.09 | Positive meniscus in the nearly afocal fourth unit.                      |
+| L8      | B4      |            −86.67 | Biconcave lens that nearly cancels L7’s power at the unit spacing.       |
+| L9      | 5a      |             45.00 | Positive, double-sided UD asphere just behind the iris.                  |
+| L10     | 5a      |            −51.66 | Negative meniscus behind the UD asphere.                                 |
+| L11     | 5b      |            −90.19 | Negative meniscus at the front of the stabilizing doublet.               |
+| L12     | 5b      |             41.16 | Biconvex glass substrate of the stabilizing doublet’s rear lens.         |
+| L13r    | 5b      |           4980.24 | Bonded resin that supplies the aspherical rear face of L12.              |
+| L14     | 5c      |             69.70 | Positive singlet completing the fixed fifth unit.                        |
+| L15     | B6 / F1 |             84.43 | Positive front member of the first focusing doublet.                     |
+| L16     | B6 / F1 |            −32.83 | Biconcave member that gives the focusing doublet its net negative power. |
+| L17     | B7      |             95.23 | Double-sided positive meniscus asphere in the fixed rear relay.          |
+| L18     | B8 / F2 |            −62.84 | Plano-concave singlet in the second focusing unit.                       |
+| L19     | B9      |            118.50 | Biconvex high-index lens in the fixed rear unit.                         |
 
 The prescription has 19 optical media. Canon’s physical count of 18 includes the bonded replica asphere as part of its glass substrate. [US patent](https://patents.google.com/patent/US20250155694A1/en) · [Canon Japan optical section](https://personal.canon.jp/product/camera/rf/rf70-200-f28lz/spec)
 
@@ -86,6 +86,31 @@ The patent uses the standard conic sag with `1 + K` under the square root and ad
 | S24A    | L13r    |  5.60156e−7 |  5.19683e−10 | −2.15534e−13 | −1.04557e−15 |           — |
 | S30A    | L17     |  7.95991e−6 |  −1.42359e−8 |  1.09768e−10 | −4.12759e−13 | 5.90882e−16 |
 | S31A    | L17     |  6.06354e−6 |  −1.52294e−8 |  1.08850e−10 | −4.00403e−13 | 5.48878e−16 |
+
+## Conditional Expressions
+
+The conditions constrain power across the front group LF (B1–B4) and rear group LR (B5–B9), along with focus behavior, iris position, overall length and back focus. The focus units F1 and F2 are B6 and the L18 singlet in B8, respectively, and the other rear units named in the ratios are B5 ($R_a$), B7 ($R_b$) and B9 (final unit $i$). [US patent, ¶0030–0056 and Table 1](https://patents.google.com/patent/US20250155694A1/en)
+
+| Condition                                                               | Required value                                                                      | Example 1 |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | --------: |
+| (1) $f_{F2}/f_{F1}$                                                     | $0.2 \le f_{F2}/f_{F1} \le 2.0$                                                     |     1.155 |
+| (2) $f_{Fw}/f_w$                                                        | $-3 \le f_{Fw}/f_w < 0$                                                             |    −1.278 |
+| (3) $f_{Ft}/f_t$                                                        | $-6.5 \le f_{Ft}/f_t < 0.0$                                                         |    −1.392 |
+| (4) $f_{F1}/f_{Ra}$                                                     | $-2.0 \le f_{F1}/f_{Ra} \le -0.5$                                                   |    −1.468 |
+| (5) $f_{F1}/f_i$                                                        | $-2.0 \le f_{F1}/f_i < 0.0$                                                         |    −0.459 |
+| (6) $f_{F2}/f_{Rb}$                                                     | $-2.0 \le f_{F2}/f_{Rb} \le -0.2$                                                   |    −0.660 |
+| (7) $\beta_{F1t}/\beta_{F2t}$                                           | $0.5 \le \beta_{F1t}/\beta_{F2t} \le 3.0$                                           |     1.134 |
+| (8) $\lvert \mathrm{bes}_{F1t} \rvert/\lvert \mathrm{bes}_{F2t} \rvert$ | $1.5 \le \lvert \mathrm{bes}_{F1t} \rvert/\lvert \mathrm{bes}_{F2t} \rvert \le 5.0$ |     2.512 |
+| (9) $\mathrm{ST}/\mathrm{TTL}$                                          | $0.4 \le \mathrm{ST}/\mathrm{TTL} \le 0.7$                                          |     0.546 |
+| (10) $f_{Ft}/f_{Rt}$                                                    | $-30 \le f_{Ft}/f_{Rt} < 0$                                                         |    −4.285 |
+| (11) $\lvert m_{F2w} \rvert/\lvert m_{F1w} \rvert$                      | $0.4 \le \lvert m_{F2w} \rvert/\lvert m_{F1w} \rvert \le 2.0$                       |     1.025 |
+| (12) $\lvert m_{F2t} \rvert/\lvert m_{F1t} \rvert$                      | $0.3 \le \lvert m_{F2t} \rvert/\lvert m_{F1t} \rvert \le 2.0$                       |     0.757 |
+| (13) $\mathrm{SF}_2$                                                    | $0.3 \le \mathrm{SF}_2 \le 3.0$                                                     |         1 |
+| (14) $n_{d,F2}$                                                         | $1.6 \le n_{d,F2} \le 2.0$                                                          |     1.770 |
+| (15) $\mathrm{TTL}/f_t$                                                 | $0.5 \le \mathrm{TTL}/f_t \le 1.5$                                                  |     1.119 |
+| (16) $\mathrm{BF}/f_i$                                                  | $0.2 \le \mathrm{BF}/f_i \le 0.6$                                                   |     0.313 |
+
+All 16 printed values satisfy the bounds. The 14 values calculable from the infinity prescription agree with Table 1 to the printed precision. Recalculating the travel ratios in (11) and (12) requires finite-focus spacings, which the application does not give.
 
 ## Sources
 

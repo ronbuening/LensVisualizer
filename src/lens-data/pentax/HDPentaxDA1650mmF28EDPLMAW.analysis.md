@@ -5,11 +5,12 @@
 **Patent:** JP 2021-192088 A, _Zoom Lens, Lens Barrel, Interchangeable Lens and Image Pickup Device_\
 **Inventors:** Takahiro Nakayama and Tomoya Koga\
 **Assignee:** Ricoh Co., Ltd.\
+**Application Number:** 特願2020-120379 (P2020-120379)\
 **Filed:** July 14, 2020, with priority of June 5, 2020\
 **Published:** December 16, 2021\
 **Example details:** 数値実施例1, Tables 1–5, Fig. 1 and Figs. 11–13
 
-Numerical Example 1 is a strong match for the PLM lens Ricoh announced on July 15, 2021. Ricoh's development interview identifies Nakayama as the optical designer. The PLM lens is the successor to the smc DA\* 16–50 mm SDM introduced in 2007 and has a redesigned optical system. [Ricoh's announcement](https://news.ricoh-imaging.co.jp/rim_info/2021/20210715_021094.html) · [Development story](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/interview/) · [Pentax's 2007 release](https://www.imaging-resource.com/news/pentax-delivers-two-digital-sdm-zoom-lenses/)
+Numerical Example 1 is a strong match for the PLM lens. Ricoh announced it on July 15, 2021, and it went on sale in Japan on August 27, 2021. Ricoh's development interview identifies Nakayama as the optical designer. The PLM lens is the successor to the smc DA\* 16–50 mm SDM introduced in 2007 and has a redesigned optical system. [Ricoh's announcement](https://news.ricoh-imaging.co.jp/rim_info/2021/20210715_021094.html) · [Ricoh's Japanese store listing](https://ricohimagingstore.com/Form/Product/ProductDetail.aspx?pid=S0028030&shop=0) · [Development story](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/interview/) · [Pentax's 2007 release](https://www.imaging-resource.com/news/pentax-delivers-two-digital-sdm-zoom-lenses/)
 
 1. The drawing agrees with the example's 16 glass elements in 10 air-separated components, including the six cemented glass pairs. The paired resin layers belong to their glass substrates in that count. [Ricoh's construction drawing](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/img/a5_img_01.jpg)
 2. The marked elements agree in position. L21 and L23 carry the first two aspheres, L41 and L63 are ED aspheres, L62 is ED glass, and L42 is anomalous-dispersion glass. The drawing highlights the same G3 focusing doublet as the patent. [Ricoh's construction drawing](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/img/a5_img_01.jpg)
@@ -28,7 +29,7 @@ The patent gives three infinity spacings, including the rear-vertex-to-image dis
 | Printed back focus                              | 39.247 mm | 50.002 mm | 61.927 mm |
 | Diagonal half-field at the modeled APS-C corner |     41.9° |     26.9° |     16.0° |
 
-The patent gives a maximum image height of 14.24 mm. Ricoh rates the KAF4-mount APS-C lens at 16–50 mm, f/2.8–22 and 83°–31.5° across the diagonal. It uses a nine-blade electromagnetic diaphragm and takes a 77 mm filter. Ricoh describes a rounded opening through f/5.6 at 16 mm and through f/8 at 50 mm. [Ricoh's specifications](https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/hdpentax-da-16-50/index.html)
+The patent gives a maximum image height of 14.24 mm. Ricoh rates the KAF4-mount APS-C lens at 16–50 mm with a constant f/2.8 maximum aperture, an f/22 minimum aperture and a diagonal angle of view of 83°–31.5°. It uses a nine-blade electromagnetic diaphragm and takes a 77 mm filter. Ricoh describes a rounded opening through f/5.6 at 16 mm and through f/8 at 50 mm. [Ricoh's specifications](https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/hdpentax-da-16-50/index.html)
 
 ## Element-by-Element Analysis
 
@@ -97,6 +98,36 @@ The patent uses the standard conic sag with $K=0$ at all six surfaces, plus the 
 | 28A     | L63 front       | −3.22716e−6 |  5.53584e−9 | −3.85931e−11 |  8.74751e−14 |
 | 29A     | L63 rear        |  1.10134e−6 | −1.08719e−8 |  2.37398e−12 | −1.65988e−13 |
 
+## Conditional Expressions
+
+The 21 conditions constrain glass selection, group powers and spacing, back focus, and focus sensitivity. The positive elements $G_p$ are L23 in G2 and L32 in the G3 focusing doublet, whose negative member is L31, and the negative group $G_N$ is G5 in the rear assembly G4–G6. [Patent, ¶0036–¶0094 and Table 5](https://patents.google.com/patent/JP2021192088A/en)
+
+| Condition                             | Required value | Example value                |
+| ------------------------------------- | -------------- | ---------------------------- |
+| (1) $\nu_{d,Gp}$                      | Above 26       | 32.32 (L23), 30.00 (L32)     |
+| (2) $N_{d,3p}$                        | Above 1.8      | 1.85883                      |
+| (3) $N_{d,Gp}$                        | Above 1.65     | 1.73800 (L23), 1.85883 (L32) |
+| (4) $f_2/f_3$                         | 0.1–1.0        | 0.44                         |
+| (5) $R_{3gf}/R_{2gl}$                 | 0.1–10.0       | 0.76                         |
+| (6) $N_{dp}/N_{dn}$                   | 1–1.5          | 1.07                         |
+| (7) Mean G3 index $N_{3a}$            | Above 1.7      | 1.796                        |
+| (8) $\lvert f_N/f_{rm} \rvert$        | 0.5–2.5        | 1.53                         |
+| (9) $D_1/D_2$ (G1 and G2 thicknesses) | 0.6–1.0        | 0.78                         |
+| (10) $f_1/f_{23t}$                    | −20 to −6      | −9.47                        |
+| (11) $D_{(2R-3F)T}/D_{(2F-3R)T}$      | 0.20–0.60      | 0.281                        |
+| (12) $\lvert f_3/f_{fw} \rvert$       | 2.0–5.0        | 3.27                         |
+| (13) $\lvert f_3/f_{ft} \rvert$       | 1.0–4.0        | 2.38                         |
+| (14) $B_{fw}/Y_a$                     | 1.5–4.0        | 2.76                         |
+| (15) $B_{fw}/f_w$                     | 1.5–4.0        | 2.39                         |
+| (16) $f_4/f_6$                        | 0.3–0.9        | 0.544                        |
+| (17) $\nu_{3n}/\nu_{3p}$              | 1.4–3.0        | 1.72                         |
+| (18) $f_1/f_w$                        | 2.5–6.0        | 3.60                         |
+| (19) $f_{rw}/Y_a$                     | 2.0–3.5        | 2.78                         |
+| (20) $M_1/f_1$                        | 0.2–0.6        | 0.24                         |
+| (21) $(1-M_t^2)M_{Rt}^2$              | 1.00–8.00      | 2.545                        |
+
+Table 5 prints the values above and gives strict bounds. Recalculation gives 32.33 for L23 in (1), as listed in Table 1, and 0.282 for the telephoto G2–G3 spacing ratio in (11). In (18), dividing G1's 142.64 mm focal length by the whole lens's 16.455 mm wide-end focal length gives 8.67, above the upper bound of 6.0. The printed 3.60 matches the ratio obtained using the rear assembly's 39.58 mm wide-end focal length as the denominator. The other recalculated values agree at the printed precision, and only (18) falls outside its stated bounds.
+
 ## Sources
 
 - [JP 2021-192088 A, Numerical Example 1 and Figures 1 and 11–13](https://patents.google.com/patent/JP2021192088A/en)
@@ -104,4 +135,5 @@ The patent uses the standard conic sag with $K=0$ at all six surfaces, plus the 
 - [Ricoh's annotated optical section](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/img/a5_img_01.jpg)
 - [Ricoh's development interview with Takahiro Nakayama](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/interview/)
 - [Ricoh's July 2021 launch announcement](https://news.ricoh-imaging.co.jp/rim_info/2021/20210715_021094.html)
+- [Ricoh's Japanese store listing with the August 2021 on-sale date](https://ricohimagingstore.com/Form/Product/ProductDetail.aspx?pid=S0028030&shop=0)
 - [Pentax's 2007 announcement of the SDM lens, reproduced by Imaging Resource](https://www.imaging-resource.com/news/pentax-delivers-two-digital-sdm-zoom-lenses/)

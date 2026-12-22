@@ -6,7 +6,7 @@
 **Application Number:** 2020-176481\
 **Filed:** October 21, 2020\
 **Published:** May 9, 2022\
-**Inventors:** Yutaka Kamimura\
+**Inventor:** Yutaka Kamimura\
 **Assignee:** Sigma Corporation\
 **Title:** Large-aperture Zoom Lens\
 **Example details:** 数値実施例3, ¶0154, pp. 23–24 and Fig. 15
@@ -180,6 +180,26 @@ Both faces of L4, L12 and L13 are aspherical. The patent tabulates $K$ directly 
 | A12  |  2.85710e−16 |  1.40870e−13 |            0 |            0 |           0 |           0 |
 | A14  |            0 | −3.39560e−16 |            0 |            0 |           0 |           0 |
 | A16  |            0 |            0 |            0 |            0 |           0 |           0 |
+
+## Conditional Expressions
+
+The conditions constrain the distribution of optical power and the choice of glass in G1, where $\nu_{d,1n}$ is the Abbe number of L1 and $\nu_{d,1p}$ is that of the least dispersive positive element (L2 and L3 have the same value). G41 and G42 are L11 and L12, and the rear group G6 contains RF1 (L14–L15) and RR1 (L16). [Patent, ¶0032–0078 and ¶0158](https://patents.google.com/patent/JP2022067732A/en)
+
+| Condition                                | Required value | Example 3 |
+| ---------------------------------------- | -------------- | --------: |
+| (1) $f_5/f_4$                            | −3.0 to −1.0   |      −2.1 |
+| (2) $f_3/f_4$                            | 1.0 to 5.0     |       3.3 |
+| (3) $f_1/f_2$                            | −10.0 to −3.0  |      −4.7 |
+| (4) $\nu_{d,1n}$                         | Below 30.0     |     17.98 |
+| (5) $\nu_{d,1p}$                         | Above 65.0     |     70.44 |
+| (6) $\nu_{d,1p}/\nu_{d,1n}$              | Above 3.0      |       3.9 |
+| (7) $f_{41}/f_{42}$                      | 0.3 to 0.6     |      0.45 |
+| (8) $1/f_{\mathrm{RW}}$ (mm⁻¹)           | −0.3 to 0.0    |    −0.003 |
+| (9) $f_{\mathrm{RF1}}/f_{\mathrm{RR1}}$  | −2.0 to 0.0    |      −1.4 |
+| (10) $f_{\mathrm{RF2}}/f_{\mathrm{RR2}}$ | −2.0 to 0.0    |         — |
+| (11) $\mathrm{RWD}/\mathrm{RTD}$         | 0.5 to 1.0     |         — |
+
+The prescription reproduces all nine printed values at the stated precision, and each lies within its strict bounds. Conditions (10) and (11) cover designs with a changing gap between rear groups RF2 and RR2 and compare their focal lengths and the rear section's wide and telephoto lengths. Example 3 has a single rear group, so the patent leaves those entries blank.
 
 ## Sources
 

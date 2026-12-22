@@ -22,7 +22,7 @@ The axial marginal ray clears every surface at f/2.92 at all ten positions. Ther
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** Figure 15 was scaled to its 100.41 mm wide-end glass span from S1 to S29, and the same scale fits the drawn curves radially. The drawing ends some curves inside the glass edge and continues them as flat lands, which are modeled as lands. The table lists those faces and L6. The other rims are read directly from the drawing. Lands take the drawn edge. S8, S11 and S24 stay 0.3 mm above the drawn curve ends because each drawn value costs about 4 to 6 points of illumination toward the wide-end corner. The L5 and L6 rims end 0.1 mm below the drawn 12.2 mm so that S7 and S8 stay apart. The allowable sag difference is 99% of the axial gap, which admits the nearly touching S7/S8 and S27/S28 rims.
+- **Clear radii.** Figure 15 was scaled to its 100.41 mm wide-end glass span from S1 to S29, and the same scale fits the drawn curves radially. The drawing ends some curves inside the glass edge and continues them as flat lands, which are modeled as lands. The table lists those faces and L6. The other rims are read directly from the drawing. Lands take the drawn edge. S8, S11 and S24 stay 0.3 mm above the drawn curve ends to retain light toward the wide-end corner. Starting from the prior rims, substituting any one of the three drawn radii on its own reduced illumination there by about 4 to 6 percentage points. The L5 and L6 rims end 0.1 mm below the drawn 12.2 mm so that S7 and S8 stay apart. The allowable sag difference is 99% of the axial gap, which admits the nearly touching S7/S8 and S27/S28 rims.
 
   | Face    | Drawn curve end, mm | Drawn edge, mm | Clear radius, mm | Land to, mm |
   | ------- | ------------------: | -------------: | ---------------: | ----------: |
@@ -56,7 +56,7 @@ Example 5 is the runner-up. Its vertex RMS is 0.84 mm, and the surface contours 
 2026-12-22 rim review:
 
 - L4 has a flat land on S7 from 12.4 to 15.8 mm, as drawn.
-- L5 and L6 share one drawn edge. S9 and S10 changed from 11.6 to 12.1 mm. S8 changed from 11.95 to 11.8 mm with a land to 12.1 mm, because the drawn curve ends near 11.5 mm and a flat continues to the edge.
+- L5 and L6 share a rim in the model. S9 and S10 changed from 11.6 to 12.1 mm. S8 changed from 11.95 to 11.8 mm with a land to 12.1 mm, because the drawn curve ends near 11.5 mm and a flat continues to the edge. Figure 15 shows a short shoulder at the rear cemented face of L5 (S9), which the model omits. [Patent, Fig. 15](https://patents.google.com/patent/JP2022067732A/en)
 - S11 changed from 11.0 to 10.2 mm with a land to 11.0 mm. The drawn curve ends near 9.9 mm.
 - S24 changed from 12.2 to 11.9 mm with a land to 12.2 mm.
 - S27 and S28 keep 15.9 mm, which is where the drawn curves end, and gain lands to 17.35 mm. L15 and L16 meet along these flats in the drawing.

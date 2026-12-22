@@ -13,20 +13,20 @@ All 35 surface radii, 26 fixed spacings, 19 index and Abbe-number pairs, five co
 | Quantity                        | Patent, wide / middle / tele      | Model, wide / middle / tele         |
 | ------------------------------- | --------------------------------- | ----------------------------------- |
 | Effective focal length          | 72.00 / 120.07 / 194.00 mm        | 71.995 / 120.055 / 193.985 mm       |
-| Wide-open f-number              | f/2.90 throughout                 | f/2.90 throughout                   |
+| Wide-open f-number              | f/2.90 / f/2.90 / f/2.90          | f/2.90 / f/2.90 / f/2.90            |
 | Rear vertex to image plane      | 37.13 mm throughout               | 37.13 mm throughout                 |
 | Paraxial back focus             | 37.13 mm reported throughout      | 37.131 / 37.123 / 37.119 mm         |
 | Signed image-plane residual     | —                                 | −0.0015 / +0.0073 / +0.0112 mm      |
 | Front vertex to image plane     | 217.10 mm                         | 217.11 mm from the printed spacings |
 | Infinity half-angle to 21.64 mm | 16.72° / 10.04° / 6.22° (Table 3) | About 16.72° / 10.04° / 6.22°       |
 
-All 21 infinity zoom positions pass the surface geometry check and reach the full-frame corner. The axial marginal ray and the corner chief ray clear the refracting rims at each position. The real-ray probe estimates f/2.900, f/2.904 and f/2.908 at the printed positions, consistent with the nominal f/2.90 result.
+All 21 infinity zoom positions pass the surface geometry check and reach the full-frame corner. The axial marginal ray and the corner chief ray clear the refracting rims at each position. The iris opening is calculated separately at each zoom position for f/2.90.
 
 ## Values Not Printed in the Patent
 
 - **Intermediate zoom positions.** The 72.00, 120.07 and 194.00 mm positions are printed in full. The 18 intermediate positions follow calculated travel at constant 217.11 mm track. B1, B5, B7 and B9 stay fixed, and B6 and B8 each reverse once. The fixed image plane follows the printed 37.13 mm back-focus spacing. The maximum paraxial residual is 0.0163 mm between positions with spacings rounded to 0.0001 mm.
 - **Iris opening.** S16 has a printed effective diameter of 34.39 mm. The model calculates its paraxial opening radius from f/2.90, giving approximately 16.91–16.96 mm through the zoom. The real axial marginal ray reaches 17.13–17.19 mm at the stop.
-- **Element edges.** The patent prints effective diameters and gives no outer diameters. Fig. 1 draws every element with one straight edge, 0.8–1.2 mm beyond the larger printed clear radius of its two faces. The model keeps the printed clear radii. Where the two faces of an element differ by more than 0.3 mm and the smaller one faces air, that face carries a flat, opaque land out to the height of the other. At the cemented L15–L16 pair the land ends at the 13.495 mm radius of the joint.
+- **Element edges.** The patent prints effective diameters and gives no outer diameters. Fig. 1 draws square edges 0.8–1.2 mm beyond the larger printed clear radius of each singlet or cemented pair. The flat lands approximate those edges using the printed clear radii. Where the two faces of an element differ by more than 0.3 mm and the smaller one faces air, that face carries a flat, opaque land out to the height of the other. At the cemented L15–L16 pair the land ends at the 13.495 mm radius of the joint.
 
 | Surface | Element | Clear radius (mm) | Land to (mm) |
 | ------- | ------- | ----------------: | -----------: |

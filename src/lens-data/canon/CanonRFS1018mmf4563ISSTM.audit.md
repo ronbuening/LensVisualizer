@@ -49,7 +49,7 @@ The printed optical prescription is reproduced as listed. The model uses the tab
 - S5 rose from 6.90 to 7.40 mm. Figure 1 draws L3 with a square edge at that height, equal to S6. The allowed sag share of the air gap rose from 90% to 95% to admit S2, S3 and S5 at their drawn radii.
 - S20A and S21A keep the 7.20 mm radius taken from the table and gained lands to 7.93 mm, the height of L11 in Figure 1. The figure continues the curves to that edge. Canon’s section draws flats beyond about 7.3 mm.
 - S22 keeps its table radius of 11.195 mm and gained a land to 11.70 mm, so both faces of L12 end at one height as drawn. Figure 1 draws L12 to 12.79 mm. The model stops at the table radius, because both drawings continue the curved rear face to the edge without a flat.
-- Geometric transmission at 57.3° at the wide end rises from 9.9% to 12.3%. At the other fields and zoom positions it is unchanged to within 0.1 point. The apertures and the field reached at the printed angles are unchanged.
+- Geometric transmission at 57.3° at the wide end rises from 9.9% to 12.3%. Across the other sampled fields and zoom positions, the change stays within 0.1 percentage point at equal field angles and equal image heights. The apertures and the field reached at the printed angles are unchanged.
 
 ## Remaining Questions
 

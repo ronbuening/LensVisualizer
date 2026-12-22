@@ -4,10 +4,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * US 2025/0155694 A1, Numerical Example 1 (Canon / Junya Ichimura), in millimetres.
  * The wide, middle and telephoto rows at 72.00, 120.07 and 194.00 mm are printed.
  * The other 18 zoom positions are calculated for a fixed image plane 37.13 mm behind S35.
- * Clear radii are half the printed effective diameters. Fig. 1 draws the elements with square
- * edges, so S5, S7, S9, S11, S18, S20, S26, S29 and S32 carry flat, opaque lands from the
- * clear radius out to the other face of the same element. The iris position is printed as
- * S16, 0.40 mm ahead of S17; its opening is calculated for f/2.90 across the zoom.
+ * Clear radii are half the printed effective diameters. Fig. 1 draws square edges about 1 mm
+ * beyond the larger printed clear radius of each singlet or cemented pair. Flat, opaque lands on S5, S7, S9,
+ * S11, S18, S20, S26, S29 and S32 approximate these edges by extending the smaller face
+ * to the clear radius of the other face. The iris is at S16, 0.40 mm ahead of S17.
+ * Its opening is calculated at each zoom position for f/2.90.
  * The S23–S24 resin layer forms a replica asphere on L12 and counts with that glass
  * substrate as one element. The prescription covers infinity focus.
  */
