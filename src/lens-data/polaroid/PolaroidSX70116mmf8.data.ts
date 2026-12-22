@@ -24,7 +24,6 @@ const LENS_DATA = {
     lensMounts: ["fixed-lens-camera"],
     focalLengthMm: { marketing: 116, design: 115.94 },
     fNumber: { marketing: 8, design: 8 },
-    closeFocusM: { marketing: 0.264 },
     imageCircleMm: 116,
   },
   source: {
@@ -44,7 +43,7 @@ const LENS_DATA = {
       vd: 55.2,
       indexReference: "d",
       focalLengthMm: 37.33,
-      glass: "Unmatched (nd 1.678 / νd 55.2)",
+      glass: "S-LAL12 (Ohara)",
       role: "Positive front element that moves toward the object to focus closer.",
     },
     {
@@ -104,7 +103,7 @@ const LENS_DATA = {
     ],
     published: [21],
     description:
-      "PUBLISHED front-element focus. Element I moves 6.264 mm toward the object while the rear three elements stay fixed. The patent gives both endpoint gaps and the intermediate gaps are calculated. The printed near gap focuses at 0.393 m from the image plane. Polaroid specifies a minimum of 0.264 m for the camera.",
+      "PUBLISHED front-element focus. Element I moves 6.264 mm toward the object while the rear three elements stay fixed. The patent gives both endpoint gaps and the intermediate gaps are calculated. The printed near gap focuses at 0.393 m from the image plane. That puts the subject 0.260 m from the front of the lens, in line with the camera's 10.4-inch (0.264 m) minimum subject distance.",
   },
   gaps: {
     "2": {
