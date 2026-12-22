@@ -391,7 +391,8 @@ describe("ComparisonAnalysisPanel", () => {
     const row = screen.getByRole("row", { name: /^Longitudinal spherical aberration/ });
     const [a, b] = within(row).getAllByRole("cell");
     expect(a.textContent).toBe("—");
-    expect(a.title).toBe("No result for this optical path yet.");
+    // A folded path gives the reason its own Aberrations tab gives.
+    expect(a.title).toBe("Too few paired rays follow the design path for spherical aberration.");
     expect(b.textContent).toBe("—");
     expect(b.title).toBe("No marginal ray reaches the image.");
   });
@@ -478,8 +479,10 @@ describe("ComparisonAnalysisPanel", () => {
     expect(screen.getByRole("figure", { name: "Distortion, both lenses" })).toBeTruthy();
     expect(document.querySelectorAll('[data-testid="comparison-curve"]')).toHaveLength(2);
     expect(screen.getByText(/Zone-mean distortion includes coma/)).toBeTruthy();
+    expect(screen.getByRole("rowheader", { name: "Edge distortion (A chief ray, B zone mean)" })).toBeTruthy();
     const edge = within(screen.getByRole("row", { name: /^Edge distortion/ })).getAllByRole("cell");
     expect(edge[1].textContent).toBe("+1.35%");
+    expect(edge[2].textContent).toBe("—");
   });
 
   it("explains why an annular production lens has no corner distortion", () => {
@@ -490,6 +493,7 @@ describe("ComparisonAnalysisPanel", () => {
       store.publish("a", feed);
       store.publish("b", feed);
     });
+    expect(screen.getByRole("rowheader", { name: "Edge distortion (zone mean for obstructed stops)" })).toBeTruthy();
     const edge = within(screen.getByRole("row", { name: /^Edge distortion/ })).getAllByRole("cell");
     expect(edge[0].textContent).toBe("—");
     expect(edge[0].getAttribute("title")).toBe("The whole annulus pair does not reach the corner.");
@@ -684,7 +688,16 @@ describe("ComparisonAnalysisPanel", () => {
     expect(
       within(plot)
         .getAllByTestId("comparison-curve")
-        .map((curve) => curve.getAttribute("data-lens")),
-    ).toEqual(["a", "b"]);
+        .map((curve) => [curve.getAttribute("data-lens"), curve.getAttribute("data-series")]),
+    ).toEqual([
+      ["a", "zoneSpread"],
+      ["b", "spread"],
+    ]);
+    const legend = within(plot.querySelector("figcaption")!);
+    expect(legend.getByText("Zone-mean lateral color")).toBeTruthy();
+    expect(legend.getByText("Lateral color")).toBeTruthy();
+    expect(legend.getByText(/Zone-mean lateral color includes the annulus pair's chromatic coma/)).toBeTruthy();
+    const lateral = within(screen.getByRole("row", { name: /^Max lateral color/ })).getAllByRole("cell");
+    expect(lateral[2].textContent).toBe("—");
   });
 });

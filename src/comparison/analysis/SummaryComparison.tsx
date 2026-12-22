@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { AnalysisNotice } from "../../components/layout/lensDiagram/AnalysisDrawerContent.js";
 import { analysisSectionAvailability, type AnalysisSectionId } from "../../optics/analysis.js";
+import { annularStopZone, wideOpenStopAtZoom } from "../../optics/optics.js";
 import type { ComparisonLensColumn, ComparisonTabProps } from "./comparisonTabs.js";
 import ComparisonMetricsTable from "./ComparisonMetricsTable.js";
 import ComparisonTabFrame from "./ComparisonTabFrame.js";
@@ -107,11 +108,23 @@ function useHeavyInputs({ session, feed }: ComparisonLensColumn, enabled: boolea
     if (reason) unavailable[id] = reason;
   }
   const wanted = (id: ScorecardHeavyId) => enabled && !unavailable[id];
+  const sphericalAberration = useLensAnalysisJob(
+    session,
+    "computeSphericalAberration",
+    wanted("sphericalAberration"),
+  ).data;
+  // A folded path with no spherical-aberration figure says why through the blur analysis, as the Aberrations tab does.
+  const blur = useLensAnalysisJob(
+    session,
+    "computeSphericalAberrationBlurCharacter",
+    wanted("sphericalAberration") && feed.L.isFoldedOptics && sphericalAberration === null,
+  ).data;
   return {
-    isFoldedOptics: feed.L.isFoldedOptics,
+    annularStop: feed.L.isFoldedOptics && annularStopZone(feed.L, wideOpenStopAtZoom(feed.zoomT, feed.L)) !== null,
     distortion: useLensAnalysisJob(session, "computeDistortionCurve", wanted("edgeDistortion")).data,
     vignetting: useLensAnalysisJob(session, "computeVignettingCurve", wanted("edgeIllumination")).data,
-    sphericalAberration: useLensAnalysisJob(session, "computeSphericalAberration", wanted("sphericalAberration")).data,
+    sphericalAberration,
+    sphericalAberrationReason: blur && "unavailableReason" in blur ? blur.unavailableReason : undefined,
     coma: useLensAnalysisJob(session, "computeComaAnalysis", wanted("comaSpan")).data,
     pupils: useLensAnalysisJob(session, "computeBothPupilAberrationProfiles", wanted("pupilShift")).data,
     unavailable,

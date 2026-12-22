@@ -169,6 +169,8 @@ export interface ExitPupilAberrationProfile {
   maxAbsShiftMm: number | null;
   /** Vignetting-limited half-field angle used for sampling (degrees). */
   halfFieldDeg: number;
+  /** Set when an obstructed stop's annulus-pair bisector stands in for the chief ray; absent for a chief-ray profile. */
+  reference?: "annulus-pair";
 }
 
 // ─── Constants ───────────────────────────────────────────────────────────────
@@ -385,7 +387,7 @@ function computeAnnularExitPupilProfile(
     maxAbsShiftMm = Math.max(maxAbsShiftMm ?? 0, Math.abs(xpShiftMm));
     samples.push({ fieldFrac, fieldDeg, xpZRelLastSurf, xpShiftMm });
   }
-  return { samples, paraxialXpZRelLastSurf, maxAbsShiftMm, halfFieldDeg };
+  return { samples, paraxialXpZRelLastSurf, maxAbsShiftMm, halfFieldDeg, reference: "annulus-pair" };
 }
 
 /**

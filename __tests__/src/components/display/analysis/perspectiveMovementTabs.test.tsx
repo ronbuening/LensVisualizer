@@ -174,6 +174,16 @@ describe("centered distortion display", () => {
     expect(html).toContain("Last traced:");
   });
 
+  it("names each fisheye's own projection reference", () => {
+    const equisolid = renderDistortion(buildLens(LENS_CATALOG["canon-ef-15mm-f28-fisheye"]));
+    expect(equisolid).toContain("Equisolid-angle projection residual");
+    expect(equisolid).toContain("declared equisolid-angle fisheye projection");
+    expect(equisolid).not.toContain("quidistant");
+    const equidistant = renderDistortion(buildLens(LENS_CATALOG["aeg-weitwinkelobjektiv-17mm-f63"]));
+    expect(equidistant).toContain("Equidistant projection residual");
+    expect(equidistant).toContain("ideal equidistant projection grid");
+  });
+
   it("keeps the centered refractive chart and chief-ray grid copy", () => {
     const html = renderDistortion(L);
     expect(html).toContain("Rectilinear distortion (F-Tan(theta))");

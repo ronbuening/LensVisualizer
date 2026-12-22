@@ -14,6 +14,7 @@ import { analysisSectionAvailability } from "../../optics/analysis.js";
 import type { ComparisonTabProps } from "./comparisonTabs.js";
 import FallbackComparison from "./FallbackComparison.js";
 import OverlayComparison, { useOverlayJob } from "./OverlayComparison.js";
+import { edgeDistortionLabel } from "./scorecard.js";
 import {
   ABERRATIONS_OVERLAY,
   ANNULUS_ZONE_ABERRATIONS_OVERLAY,
@@ -34,7 +35,9 @@ import {
 export function DistortionComparison(props: ComparisonTabProps) {
   const a = useOverlayJob(props, "a", "computeDistortionCurve");
   const b = useOverlayJob(props, "b", "computeDistortionCurve");
+  const readings = [a && readDistortionOverlay(a), b && readDistortionOverlay(b)] as const;
   const zoneMean = [a, b].some((curve) => curve?.fieldReference?.kind === "annulus-pair");
+  const edge = readings.map((reading) => (reading && "metrics" in reading ? reading.metrics.edge : undefined));
   const spec = zoneMean
     ? {
         ...DISTORTION_OVERLAY,
@@ -42,15 +45,12 @@ export function DistortionComparison(props: ComparisonTabProps) {
           ...chart,
           caption: `${chart.caption} Zone-mean distortion includes coma from the two annulus rays. Clear stops use the real chief ray.`,
         })),
+        metrics: DISTORTION_OVERLAY.metrics.map((metric) =>
+          metric.id === "edge" ? { ...metric, label: edgeDistortionLabel(true, [edge[0], edge[1]]) } : metric,
+        ),
       }
     : DISTORTION_OVERLAY;
-  return (
-    <OverlayComparison
-      {...props}
-      spec={spec}
-      readings={[a && readDistortionOverlay(a), b && readDistortionOverlay(b)]}
-    />
-  );
+  return <OverlayComparison {...props} spec={spec} readings={readings} />;
 }
 
 export function VignettingComparison(props: ComparisonTabProps) {
@@ -92,12 +92,18 @@ export function BreathingComparison(props: ComparisonTabProps) {
 export function ChromaticComparison(props: ComparisonTabProps) {
   const a = useOverlayJob(props, "a", "computeChromaticAnalysis");
   const b = useOverlayJob(props, "b", "computeChromaticAnalysis");
+  const zoneMean = [a, b].some((analysis) => analysis?.lateralColor?.reference === "annulus-pair");
+  const spec = zoneMean
+    ? {
+        ...CHROMATIC_OVERLAY,
+        charts: CHROMATIC_OVERLAY.charts.map((chart) => ({
+          ...chart,
+          caption: `${chart.caption} Zone-mean lateral color includes the annulus pair's chromatic coma. Clear stops use the chief ray.`,
+        })),
+      }
+    : CHROMATIC_OVERLAY;
   return (
-    <OverlayComparison
-      {...props}
-      spec={CHROMATIC_OVERLAY}
-      readings={[a && readChromaticOverlay(a), b && readChromaticOverlay(b)]}
-    />
+    <OverlayComparison {...props} spec={spec} readings={[a && readChromaticOverlay(a), b && readChromaticOverlay(b)]} />
   );
 }
 

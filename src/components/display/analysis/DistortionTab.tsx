@@ -138,7 +138,9 @@ function CenteredDistortionContent({
     const message =
       cornerAvailable || cornerReason === "field-limit"
         ? "Unable to compute distortion curve for this lens state."
-        : `Corner distortion unavailable — ${cornerReason === "trace-failure" ? "chief-ray trace failed" : "chief ray missed its target height"} at the corner.`;
+        : zoneMean
+          ? referenceLimit
+          : `Corner distortion unavailable — ${cornerReason === "trace-failure" ? "chief-ray trace failed" : "chief ray missed its target height"} at the corner.`;
     return (
       <div style={{ color: t.muted, fontSize: 10, padding: "8px 0", transition: "color 0.3s" }}>
         {foldedBreathing ? (
@@ -156,6 +158,7 @@ function CenteredDistortionContent({
   const edgeSample = samples[samples.length - 1];
   const isProjectionResidual =
     edgeSample.referenceKind === "fisheye-equidistant" || edgeSample.referenceKind === "fisheye-equisolid";
+  const projectionName = edgeSample.referenceKind === "fisheye-equisolid" ? "equisolid-angle" : "equidistant";
   /* Positive (real − ideal) is pincushion, negative is barrel; keep in step with DistortionChart. */
   const directionLabel =
     edgeSample.distortionPercent > 0.01
@@ -189,7 +192,7 @@ function CenteredDistortionContent({
           {zoneMean
             ? "Zone-mean distortion (F-Tan(theta))"
             : isProjectionResidual
-              ? "Equidistant projection residual"
+              ? (edgeSample.referenceLabel ?? "Equidistant projection residual")
               : "Rectilinear distortion (F-Tan(theta))"}
         </span>
         <span style={{ fontSize: 9, color: t.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
@@ -198,7 +201,7 @@ function CenteredDistortionContent({
             : fieldReference
               ? "The real chief ray follows the folded design path to the image. The ideal height uses the near-axis plate scale and the tangent of the collimated field angle."
               : isProjectionResidual
-                ? "Computed against the declared equidistant fisheye projection at fixed image height. The curve reports residual mapping error rather than treating the intended fisheye projection as rectilinear barrel distortion."
+                ? `Computed against the declared ${projectionName} fisheye projection at fixed image height. The curve reports residual mapping error rather than treating the intended fisheye projection as rectilinear barrel distortion.`
                 : "Computed against a near-axis rectilinear reference at fixed image height; at finite focus that reference is the paraxial image of each chief ray's object point. The curve stays 1D, while the field grid below now traces real chief-ray image positions across the current image circle against that same rectilinear reference. Focus breathing is reported separately from distortion."}
         </span>
       </div>
@@ -212,7 +215,7 @@ function CenteredDistortionContent({
           {fieldReference
             ? "Dashed lines show the ideal rectilinear grid. Solid lines rotate the measured radial mapping to each cell’s azimuth and stop where the reference is unavailable."
             : isProjectionResidual
-              ? "Dashed lines show the ideal equidistant projection grid clipped to the current trace field. Solid lines show traced chief-ray image positions for those same 2D field samples."
+              ? `Dashed lines show the ideal ${projectionName} projection grid clipped to the current trace field. Solid lines show traced chief-ray image positions for those same 2D field samples.`
               : "Dashed lines show the ideal rectilinear field grid clipped to the current image circle. Solid lines show the traced chief-ray image positions for those same 2D field samples, so this view is now a real field trace rather than a radial approximation."}
         </span>
       </div>

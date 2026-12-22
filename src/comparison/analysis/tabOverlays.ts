@@ -17,7 +17,13 @@ import type {
 } from "../../components/display/analysis/charts/ComparisonLineChart.js";
 import type { ChartPoint } from "../../components/display/analysis/charts/chartMath.js";
 import { exitPupilCoverageNote } from "../../components/display/analysis/pupilCoverageNote.js";
-import { sphericalAberrationMetric, type ScorecardFormat, type ScorecardMetric } from "./scorecard.js";
+import {
+  distortionBasis,
+  distortionEdgeCoverage,
+  sphericalAberrationMetric,
+  type ScorecardFormat,
+  type ScorecardMetric,
+} from "./scorecard.js";
 import {
   distortionCornerAvailable,
   distortionCornerUnavailableReason,
@@ -46,10 +52,22 @@ const percentTick = (value: number) => `${value.toFixed(0)}%`;
 const signed = (digits: number, unit: string) => (value: number) =>
   `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value).toFixed(digits)}${unit}`;
 const plain = (digits: number, unit: string) => (value: number) => `${value.toFixed(digits)}${unit}`;
-const value = (number: number | null | undefined, reason?: string): ScorecardMetric => ({
+const value = (number: number | null | undefined, reason?: string): NonNullable<ScorecardMetric> => ({
   value: typeof number === "number" && Number.isFinite(number) ? number : null,
   reason,
 });
+/**
+ * @param metric - a maximum over field samples
+ * @param maxima - the magnitude at each field the maximum is taken over
+ * @returns the metric with the farthest of those fields as its coverage; unchanged when it has no value
+ */
+const coveredMaximum = (
+  metric: ScorecardMetric,
+  maxima: ReadonlyArray<{ fraction: number; value: number }>,
+): ScorecardMetric =>
+  !metric || metric.value === null || !maxima.length
+    ? metric
+    : { ...metric, coverage: { fraction: Math.max(...maxima.map((field) => field.fraction)), maxima } };
 
 export const DISTORTION_OVERLAY: TabOverlaySpec = {
   charts: [
@@ -81,6 +99,8 @@ export function readDistortionOverlay(curve: AnalysisResult<"computeDistortionCu
   if (!edge || curve.samples.length < 2) return { unavailable: "No distortion curve for this lens state." };
   const reached = distortionCornerAvailable(curve);
   const reason = distortionCornerUnavailableReason(curve);
+  const basis = distortionBasis(curve);
+  const coverage = distortionEdgeCoverage(curve);
   return {
     series: {
       distortion: [
@@ -95,9 +115,16 @@ export function readDistortionOverlay(curve: AnalysisResult<"computeDistortionCu
       ],
     },
     metrics: {
-      edge: reached ? value(edge.distortionPercent) : value(null, reason),
-      angle: reached || !curve.fieldReference ? value(edge.fieldAngleDeg) : value(null, reason),
-      height: reached || !curve.fieldReference ? value(Math.abs(edge.imageHeight)) : value(null, reason),
+      edge: reached ? { ...value(edge.distortionPercent), basis, coverage } : value(null, reason),
+      // The edge sample's angle and height follow the same ray, but not the ideal projection.
+      angle:
+        reached || !curve.fieldReference
+          ? { ...value(edge.fieldAngleDeg), basis: basis[0], coverage }
+          : value(null, reason),
+      height:
+        reached || !curve.fieldReference
+          ? { ...value(Math.abs(edge.imageHeight)), basis: basis[0], coverage }
+          : value(null, reason),
     },
   };
 }
@@ -151,7 +178,13 @@ export function vignettingOverlaySpec(
       AXIAL_SHARE_METRIC,
       ...(curves.some((curve) => curve?.obstruction)
         ? ([
-            { id: "nominalObstruction", label: "Nominal obstruction", format: "share" },
+            {
+              id: "nominalObstruction",
+              label: curves.some((curve) => (curve?.obstruction?.nominalObstructedFraction ?? 0) > 1)
+                ? "Blocker area relative to aperture area"
+                : "Nominal obstruction",
+              format: "share",
+            },
             { id: "axialOpen", label: "Axial open fraction", format: "share" },
           ] as const)
         : []),
@@ -262,7 +295,15 @@ export function readPupilOverlay(profiles: AnalysisResult<"computeBothPupilAberr
         ? value(null, "The exit pupil is at infinity (telecentric).")
         : maxAbsXpShiftMm === null
           ? value(null, "The annulus ray pair does not define an exit-pupil shift at any sampled field.")
-          : value(maxAbsXpShiftMm),
+          : coveredMaximum(
+              {
+                ...value(maxAbsXpShiftMm),
+                basis: profiles.xp.reference === "annulus-pair" ? "annulus-pair bisector" : "chief ray",
+              },
+              profiles.xp.samples.flatMap(({ fieldFrac, xpShiftMm }) =>
+                xpShiftMm === null ? [] : [{ fraction: fieldFrac, value: Math.abs(xpShiftMm) }],
+              ),
+            ),
       position: value(profiles.ep.paraxialEpZRelStop),
     },
   };
@@ -408,7 +449,8 @@ export function readAberrationsOverlay({
         },
       ]
     : [];
-  const curve = curvature?.reference ? curvature.curveFields.filter((field) => field.usable) : curvature?.curveFields;
+  const curve = curvature?.curveFields.filter((field) => field.usable);
+  const usableFields = curvature?.fields.filter((field) => field.usable) ?? [];
   const lastField = curve?.at(-1);
   const edgeReason =
     curvature?.reference && curvature.edgeTangentialShiftMm === null
@@ -416,11 +458,20 @@ export function readAberrationsOverlay({
           ? annulusZoneCurveNote(lastField.fieldFraction, curvature.annulusZoneEndReason)
           : null) ?? "No usable focus at 100% field.")
       : fieldCurvatureReason;
+  // A folded edge figure exists only with a usable 100% sample. A sequential one comes from the last usable field
+  // in sampling order, which can fall short of 100%.
+  const edgeFraction = curvature?.reference ? 1 : usableFields.at(-1)?.fieldFraction;
+  const edgeValue = (shift: number | null | undefined): ScorecardMetric => {
+    const metric = value(shift, edgeReason);
+    return metric.value !== null && edgeFraction !== undefined
+      ? { ...metric, coverage: { fraction: edgeFraction, single: true, edge: true } }
+      : metric;
+  };
   return {
     series: {
       spherical: annular ? [] : series,
       zonal: annular ? series : [],
-      fieldCurvature: curve
+      fieldCurvature: curvature
         ? (
             [
               ["sagittal", "Sagittal", "sagittalShiftMm"],
@@ -429,16 +480,24 @@ export function readAberrationsOverlay({
           ).map(([key, label, field]) => ({
             key,
             label,
-            points: curve.map((sample) => ({ x: sample.fieldFraction * 100, y: sample[field] })),
+            points: curvature.curveFields.map((sample) =>
+              sample.usable ? { x: sample.fieldFraction * 100, y: sample[field] } : null,
+            ),
           }))
         : [],
     },
     metrics: {
       longitudinal: sphericalAberrationMetric(spherical, noRay),
       bestFocusRms: value(spherical?.bestFocusRmsUm, spherical?.bestFocusUnavailableReason ?? noRay),
-      astigmatism: value(curvature?.maxAstigmaticDifferenceUm, fieldCurvatureReason),
-      edgeSagittal: value(curvature?.edgeSagittalShiftMm, edgeReason),
-      edgeTangential: value(curvature?.edgeTangentialShiftMm, edgeReason),
+      astigmatism: coveredMaximum(
+        value(curvature?.maxAstigmaticDifferenceUm, fieldCurvatureReason),
+        (curve?.length ? curve : usableFields).map((field) => ({
+          fraction: field.fieldFraction,
+          value: Math.abs(field.astigmaticDifferenceUm),
+        })),
+      ),
+      edgeSagittal: edgeValue(curvature?.edgeSagittalShiftMm),
+      edgeTangential: edgeValue(curvature?.edgeTangentialShiftMm),
     },
   };
 }
@@ -471,13 +530,37 @@ export const CHROMATIC_OVERLAY: TabOverlaySpec = {
 export function readChromaticOverlay(analysis: AnalysisResult<"computeChromaticAnalysis">): TabOverlayReading {
   const { lateralColor, longitudinalFocus } = analysis;
   if (!lateralColor && !longitudinalFocus) return { unavailable: "No chromatic analysis for this lens state." };
+  const zoneMean = lateralColor?.reference === "annulus-pair";
+  // The fields the maximum is taken over: every channel compared there.
+  const complete = (lateralColor?.fields ?? []).flatMap((field) =>
+    field.usable && field.lateralSpreadUm !== null && field.omittedChannels.length === 0
+      ? [{ fraction: field.fieldFraction, value: field.lateralSpreadUm }]
+      : [],
+  );
+  // Both axial spreads are read at one marginal zone of the stop.
+  const zoneValue = (spread: number | undefined): ScorecardMetric => {
+    const metric = value(spread, "No common marginal zone for the channels.");
+    return metric.value !== null && longitudinalFocus
+      ? {
+          ...metric,
+          coverage: { fraction: longitudinalFocus.marginalFraction, single: true, extent: "stop radius" },
+        }
+      : metric;
+  };
+  const lateral = coveredMaximum(
+    value(
+      lateralColor?.maxLateralSpreadUm,
+      zoneMean ? "No field has both zone rays in every channel." : "No field compares every channel.",
+    ),
+    complete,
+  );
   return {
     series: {
       lateral: lateralColor
         ? [
             {
-              key: "spread",
-              label: lateralColor.reference === "annulus-pair" ? "Lateral color (zone means)" : "Lateral color",
+              key: zoneMean ? "zoneSpread" : "spread",
+              label: zoneMean ? "Zone-mean lateral color" : "Lateral color",
               points: lateralColor.fields.map((field) =>
                 field.usable && field.lateralSpreadUm !== null
                   ? { x: field.fieldFraction * 100, y: field.lateralSpreadUm }
@@ -488,14 +571,10 @@ export function readChromaticOverlay(analysis: AnalysisResult<"computeChromaticA
         : [],
     },
     metrics: {
-      lateral: value(
-        lateralColor?.maxLateralSpreadUm,
-        lateralColor?.reference === "annulus-pair"
-          ? "No field has both zone rays in every channel."
-          : "No field compares every channel.",
-      ),
-      longitudinal: value(longitudinalFocus?.longitudinalSpreadUm, "No common marginal zone for the channels."),
-      transverse: value(longitudinalFocus?.transverseSpreadUm, "No common marginal zone for the channels."),
+      lateral:
+        lateral && lateral.value !== null ? { ...lateral, basis: zoneMean ? "zone mean" : "chief ray" } : lateral,
+      longitudinal: zoneValue(longitudinalFocus?.longitudinalSpreadUm),
+      transverse: zoneValue(longitudinalFocus?.transverseSpreadUm),
     },
   };
 }
