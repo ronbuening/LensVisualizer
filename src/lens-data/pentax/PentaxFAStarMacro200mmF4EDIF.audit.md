@@ -58,6 +58,8 @@ Ricoh specifies 12 elements in nine groups and life-size reproduction at 0.514 m
 | L9 | Hoya PCD4 | 0 | 0 |
 | L12 | Ohara LAH66 | −0.000001 | +0.0013 |
 
+The rims were compared again with Fig. 25 and the maker’s drawing; none changed. The drawn edges, averaged across the axis, are within 0.1 mm of the clear radii. Fig. 25 ends the rear faces of L1, L5 and L7 with short upright strokes, but their outer corners lie on the tabulated spheres, so no flat edge is added.
+
 ## Remaining Questions
 
 - The release year, factory clear radii, physical iris openings, blade count, focus cam and glass melts remain undocumented.
