@@ -32,7 +32,7 @@ const LENS_DATA = {
       authors: ["Yoshiro Handa"],
       title: "レンズ計算で見るペトリのレンズ",
       year: 2014,
-      publisher: "petri @ ウィキ (AtWiki)",
+      publisher: "petri @ ウィキ",
       locator: "55mm F1.4 table",
       url: "https://w.atwiki.jp/petri/pages/243.html",
     },

@@ -9,7 +9,7 @@
 
 The unsigned article says its editor received detailed lens data from Handa and used them for the radii and thicknesses. The entry is headed “55mm F1.8” and gives no production version. [petri @ ウィキ](https://w.atwiki.jp/petri/pages/243.html)
 
-The surface vertices agree with the section in Petri’s FT instruction book to 0.05 mm RMS and 0.13 mm at worst in a higher-resolution copy of the drawing. The book identifies the f/1.8 as a six-element, four-group lens with a 52 mm filter. The rear doublet and central air gap in the Petri V6 manual’s cover drawing differ from the table by about 0.9 mm and 0.6 mm, respectively. The geometry identifies the table with the revised lens shown in the FT book. [Petri FT Instruction Book, PDF p. 4](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf#page=4) · [Petri Flex V6 Instruction Book, cover](https://www.cameramanuals.org/petri_pdf/petri_v6.pdf#page=1)
+The surface vertices agree with the section in Petri’s FT instruction book to 0.09 mm RMS and 0.17 mm at worst. The book identifies the f/1.8 as a six-element, four-group lens with a 52 mm filter. The rear doublet and central air gap in the Petri V6 manual’s cover drawing differ from the table by about 0.9 mm and 0.6 mm, respectively. The geometry identifies the table with the revised lens shown in the FT book. [Petri FT Instruction Book, PDF p. 4](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf#page=4) · [Petri Flex V6 Instruction Book, cover](https://www.cameramanuals.org/petri_pdf/petri_v6.pdf#page=1)
 
 M42 MOUNT SPIRAL, citing the Petri wiki, credits the revised design to Kunio Shimada (島田邦夫). The date in the lens name refers to the source page. [M42 MOUNT SPIRAL](https://spiral-m42.blogspot.com/2017/04/petri-camera-petri-55mm-f18.html)
 

@@ -3,7 +3,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * The "55mm F1.8" table in レンズ計算で見るペトリのレンズ (petri @ ウィキ, 2014) lists data
  * supplied by former Petri engineer Handa (半田善朗). The table does not identify a version.
- * Its vertices match the revised, 52 mm-filter lens drawn in Petri's FT manual to 0.05 mm rms.
+ * Its vertices match the revised, 52 mm-filter lens drawn in Petri's FT manual to 0.09 mm rms.
  * The radii, spacings, glass names, iris position and 38.494 mm rear gap are as listed.
  * The Sumita catalogue supplies the d-line indices and Abbe numbers. The listed back focus
  * is 0.033 mm longer than the calculated paraxial value of 38.461 mm.
@@ -27,6 +27,7 @@ const LENS_DATA = {
   },
 
   source: {
+    sdSource: "figure-measured",
     literature: {
       authors: ["Yoshiro Handa"],
       title: "レンズ計算で見るペトリのレンズ",

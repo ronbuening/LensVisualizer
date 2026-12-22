@@ -26,7 +26,7 @@ The clear radii follow the optical edges in the Petri FT section. The two surfac
 
 ## Product Identification
 
-The article leaves the production version unspecified. In a higher-resolution copy of the Petri FT section, the table’s vertices agree to 0.05 mm RMS and 0.13 mm at worst. The FT book specifies a 52 mm filter for its six-element, four-group f/1.8. The central air gap in the Petri V6 cover section is about 0.6 mm longer than the table’s and its rear doublet is about 0.9 mm thinner. These differences identify the table with the revised lens drawn in the FT book. [Petri FT Instruction Book, PDF p. 4](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf#page=4) · [Petri Flex V6 Instruction Book, cover](https://www.cameramanuals.org/petri_pdf/petri_v6.pdf#page=1)
+The article leaves the production version unspecified. The table’s vertices agree with the Petri FT section to 0.09 mm RMS and 0.17 mm at worst. The FT book specifies a 52 mm filter for its six-element, four-group f/1.8. The central air gap in the Petri V6 cover section is about 0.6 mm longer than the table’s and its rear doublet is about 0.9 mm thinner. These differences identify the table with the revised lens drawn in the FT book. [Petri FT Instruction Book, PDF p. 4](https://www.cameramanuals.org/petri_pdf/petri_ft.pdf#page=4) · [Petri Flex V6 Instruction Book, cover](https://www.cameramanuals.org/petri_pdf/petri_v6.pdf#page=1)
 
 ## Corrections, 2026-12-22
 

@@ -13,7 +13,7 @@ The unnamed editor transcribed the prescription from data supplied by Handa. The
 The twelve glass-surface vertices agree with the section in Petri’s FA-1 booklet to 0.11 mm RMS, with a maximum
 difference of 0.24 mm. Both show seven elements in five groups with a cemented pair on either side of the stop.
 The FT and FA-1 manuals each list a seven-element, five-group 55 mm f/1.4 with a 55 mm filter. Petri’s accessory
-guide lists both automatic and Electric Eye versions. Whether the 1967 C.C. Auto and the later EE lens for the FA-1
+guide lists the lens as an automatic version, and the FA-1 manual describes a 55 mm Electric Eye standard lens. Whether the 1967 C.C. Auto and the later EE lens for the FA-1
 share this prescription remains unresolved. [FA-1 booklet][booklet] · [FT manual][ft] ·
 [FA-1 manual][fa1] · [Petri accessory guide][accessories]
 
@@ -26,7 +26,7 @@ and an interview with a former employee. The blog’s section is traced from the
   and air spaces, glass names, stop position and 37.9738 mm back focus. The accompanying full-aperture plots cover
   incident angles from 0° to 20°.
 - **Values chosen by the editor.** The editor says the radii and thicknesses follow Handa’s data and the editor
-  selected the element diameters used in the published calculations.
+  selected the lens diameters, so the published drawings differ from the real lenses.
 - **Values added to the model.** The d-line indices and Abbe numbers come from Sumita’s catalog data for the listed
   glasses. The clear radii were measured on the FA-1 booklet section. The aperture radius is calculated for f/1.4,
   and the f-stop list follows the f/1.4 column and shared stops in the FA-1 manual’s depth-of-field table.
@@ -83,7 +83,7 @@ focusing and gives depth-of-field figures down to 0.6 m for the standard lenses.
 [table]: https://w.atwiki.jp/petri/pages/243.html
 [booklet]: https://www.cameramanuals.org/petri_pdf/petri_fa-1-booklet.pdf#page=3
 [fa1]: https://www.cameramanuals.org/petri_pdf/petri_fa-1.pdf#page=4
-[stops]: https://www.cameramanuals.org/petri_pdf/petri_fa-1.pdf#page=23
+[stops]: https://www.cameramanuals.org/petri_pdf/petri_fa-1.pdf#page=24
 [ft]: https://www.cameramanuals.org/petri_pdf/petri_ft.pdf#page=4
 [accessories]: https://cameramanuals.org/lenses/petri_accessories.pdf#page=9
 [spiral]: https://spiral-m42.blogspot.com/2017/06/petri-camera-co-high-speed-petri-part-5.html

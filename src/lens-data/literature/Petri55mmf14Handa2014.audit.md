@@ -68,4 +68,4 @@ of its optical role.
 
 [table]: https://w.atwiki.jp/petri/pages/243.html
 [booklet]: https://www.cameramanuals.org/petri_pdf/petri_fa-1-booklet.pdf#page=3
-[stops]: https://www.cameramanuals.org/petri_pdf/petri_fa-1.pdf#page=23
+[stops]: https://www.cameramanuals.org/petri_pdf/petri_fa-1.pdf#page=24
