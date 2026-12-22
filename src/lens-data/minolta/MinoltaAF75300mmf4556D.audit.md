@@ -21,7 +21,7 @@ All 31 infinity positions clear the axial beam at full aperture and pass the chi
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** The wide-end rims were read from Figure 6 using the horizontal span from r1 to r23. The curvature at r4 gives a vertical scale within 1.5% of the axial scale. The estimated rim uncertainty is about 0.15 mm. The clear radii in the model run from 10.5 to 25.1 mm. The wider outer edges of the maker drawings include bevels and are not used as clear radii.
+- **Clear radii.** The wide-end rims were read from Figure 6 using the horizontal span from r1 to r23. The curvature at r4 gives a vertical scale within 1.5% of the axial scale. The estimated rim uncertainty is about 0.15 mm. The clear radii in the model run from 10.5 to 25.1 mm. Figure 6 draws the edge of L2 flat at 24.8 mm, with a bevel at the rear down to the 23.4 mm r4 junction. The model joins the two radii with one sloping edge. The wider outer edges of the maker drawings include bevels and are not used as clear radii. Both maker drawings bevel L6 at r10, to about 10.0 mm in Minolta’s and 8.9 mm in Sony’s. Figure 6 draws a sharp corner there, and the model follows it.
 - **Diaphragm.** Neither the patent section nor the two maker drawings shows an iris. Placing it 3 mm ahead of r10 gives paraxial radii of 9.15, 8.77 and 9.24 mm at the printed apertures. This position gives less variation in the calculated opening than a stop behind r12 and better overall agreement with the astigmatism plots. Figure 24B alone favors the position behind r12.
 - **Zoom.** Table 6 prints the glass spacings at 76.9, 154.4 and 292.5 mm. The model calculates the middle and telephoto image gaps paraxially. Of the 31 zoom positions, 28 are calculated by moving Gr1, Gr2 and Gr4 proportionally between the printed positions and solving Gr3 for the film plane. The paraxial image is within 0.001 mm of the specified plane at the stations and within 0.02 mm between them.
 - **Focus.** The patent prints no finite conjugate or focusing travel. All positions model infinity. The specified 1.5 m closest focus and 0.25× magnification describe the production lens. [Hohner, (D)](https://mhohner.de/sony-minolta/onelens/af75-300f45d)
@@ -35,6 +35,7 @@ Embodiment 6 agrees closely with the wide-end construction drawings. The surface
 
 - The glass prescription in Table 6 is reproduced as printed. The biconvex label for L12 follows the two finite curvatures in the table.
 - The production aperture scale starts at the marked f/4.5, and its upper f-number is the f/38 telephoto minimum. The design aperture follows Table 6. The seven blades are modeled with rounded edges. Hohner lists a circular diaphragm for the (D), and Sony states one for the SAL75300. [Hohner, (D)](https://mhohner.de/sony-minolta/onelens/af75-300f45d) · [Sony’s 2006 announcement](https://www.sony.jp/CorporateCruise/Press/200606/06-0606/lens.html)
+- 2026-12-22 rim review: The rims were compared again with Figure 6 and the two maker drawings; none changed.
 
 ## Remaining Questions
 
