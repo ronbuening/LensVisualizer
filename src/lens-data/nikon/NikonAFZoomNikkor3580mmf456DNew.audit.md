@@ -39,7 +39,7 @@ The patent is a probable source for Sato’s 1995 lens. Its first three examples
 
 ## Corrections, 2026-12-22
 
-- The zoom record identifies the 36, 50 and 77.6 mm positions as the printed rows. The design range in the catalog follows the traced focal lengths, rounded to 35.99–77.59 mm. The marked range is 35–80 mm.
+- The zoom record identifies the 36, 50 and 77.6 mm positions as the printed rows. The design range in the catalog is the printed 36–77.6 mm. The model traces to 35.995–77.590 mm. The marked range is 35–80 mm.
 - The aperture scale starts at the marked f/4 and ends at f/22. The seven-blade diaphragm and 0.35 m minimum focus are production specifications for the Nikon F lens on 35 mm film. [Production specifications](https://allphotolenses.com/lenses/item/c_1152.html)
 
 ## Remaining Questions

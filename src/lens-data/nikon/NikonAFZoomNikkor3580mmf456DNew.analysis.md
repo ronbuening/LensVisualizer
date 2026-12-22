@@ -3,19 +3,20 @@
 ## Patent Reference and Design Identification
 
 **Patent:** US 5,539,581\
-**Inventors:** Haruo Sato\
+**Inventor:** Haruo Sato\
 **Assignee:** Nikon Corporation\
 **Title:** Zoom Lens System\
 **Priority:** June 17, 1994\
+**Application Number:** 08/490,587\
 **Filed:** June 15, 1995\
-**Published:** July 23, 1996\
+**Granted:** July 23, 1996\
 **Example details:** Table 1 and Fig. 1
 
 US 5,539,581 is a probable source for the lens Haruo Sato says he developed in 1995. The new lens has eight elements in seven groups and no aspherical surface, whereas Nikon’s 1993 version used six elements and an asphere. The first three examples share the eight-element, seven-group, all-spherical construction. In Example 1, L6 and L7 form the only cemented pair, in the position shown in the small section on MIR. [Nikon’s account of the two versions](https://imaging.nikon.com/imaging/information/story/0063/index.html) · [Richard Haw’s repair notes on the later version](https://richardhaw.com/2021/03/08/repair-af-zoom-nikkor-35-80mm-f-4-5-6d/) · [MIR specifications and section](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF3580mm/index.htm)
 
 Example 1 comes closest to the MIR section when the drawing’s zoom position is allowed to vary. The differences in surface vertex positions are about 0.3 mm RMS for Example 1, 0.4 mm for Example 3 and 0.7 mm for Example 2. The section carries no Nikon credit and is too small to rule out Example 3, which fits better if the drawing shows the wide end. Nikon’s account leaves the production example unidentified. [MIR specifications and section](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF3580mm/index.htm) · [Nikon’s account](https://imaging.nikon.com/imaging/information/story/0063/index.html)
 
-Table 1 gives 36–77.6 mm at f/3.9–5.9. The production Nikon F lens for 35 mm film is marked 35–80 mm and f/4–5.6. Its seven-blade diaphragm closes to f/22. [Patent, Table 1](https://patents.google.com/patent/US5539581A/en) · [Production specifications](https://allphotolenses.com/lenses/item/c_1152.html)
+Table 1 gives 36–77.6 mm at f/3.9–5.9. The production Nikon F lens for 35 mm film is marked 35–80 mm and f/4–5.6. Its seven-blade diaphragm closes to f/22, and it takes 52 mm filters. [Patent, Table 1](https://patents.google.com/patent/US5539581A/en) · [Production specifications](https://allphotolenses.com/lenses/item/c_1152.html) · [MIR specifications](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF3580mm/index.htm)
 
 ## Optical Architecture
 

@@ -28,7 +28,7 @@ const LENS_DATA = {
     specs: ["8 ELEMENTS / 7 GROUPS", "DESIGN f = 36–77.6 mm", "DESIGN F/3.9–5.9", "ALL SPHERICAL"],
     elementCount: 8,
     groupCount: 7,
-    focalLengthMm: { marketing: [35, 80], design: [35.99, 77.59] },
+    focalLengthMm: { marketing: [35, 80], design: [36, 77.6] },
     fNumber: { marketing: 4, design: 3.9 },
     closeFocusM: { marketing: 0.35 },
   },
