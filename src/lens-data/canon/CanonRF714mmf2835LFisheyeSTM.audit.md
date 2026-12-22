@@ -26,9 +26,10 @@ Vector chief rays at the specified field edges clear the rims at all 13 zoom pos
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** Fig. 1 supplies the rim estimates. The wide chief ray reaches S2 at 19.64 mm, just inside its 19.7 mm clear radius. Its steep cap ends in a land extending to 33.1 mm. The S6 resin interface uses the 11.7 mm cap radius of the replica, inside the drawn 13.7 mm blank. At S10 and S11, 8.30 mm leaves adequate clearance between the groups within the precision of the 8.4 mm figure readings.
+- **Clear radii.** Fig. 1 supplies the rim estimates. The wide chief ray reaches S2 at 19.64 mm, just inside its 19.7 mm clear radius. Its steep cap ends in a land extending to 33.1 mm. The S6 resin interface and S7A share the 11.7 mm cap radius read from the figure. The drawn 13.7 mm blank edge is carried by S5 only, and the edge of E3 slopes between them. At S10 and S11, 8.30 mm leaves adequate clearance between the groups within the precision of the 8.4 mm figure readings.
 - **Iris radius.** The patent places the iris 0.91 mm behind S17 and 2.09 mm ahead of S19. The specified f-numbers imply calculated wide-open radii of 6.39, 6.53 and 6.69 mm at the three printed positions.
 - **Intermediate zoom positions.** The wide, middle and telephoto spacings are printed. The ten intervening rows use linear travel for L3 and L5 between those positions. A quadratic path for L2 follows the reversal in Fig. 1. Translating L4 solves for paraxial focus while preserving the span between L3 and L5. The calculated air gaps are rounded to 0.0001 mm.
+- **Intermediate apertures and fields.** The f-numbers and field angles of the ten intervening rows are interpolated between the printed values. Their image-circle diameters are twice the traced chief-ray height at those field angles.
 - **Focus.** Fig. 1 shows L4 moving toward the object for close focus. The numerical example supplies infinity data only.
 - **Materials.** Ten distinct glass pairs have compatible catalog equivalents. The 1.66565/35.6 glass and the 1.53344/52.7 replica resin remain unidentified.
 

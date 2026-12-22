@@ -89,7 +89,7 @@ L4 moves toward the object for closer focus, varying the gaps on either side of 
 
 ## Aspherical Surfaces
 
-S7A and S23A are the rear surfaces of 0.10 mm resin layers bonded to E3 and E12. The patent adds even powers of ray height to the base conic sag, with $K = 0$ for a spherical base. The strongest departure is at S23A, where the positive fourth-order term offsets part of the negative base sag. Canon also identifies both aspheres as replicas. [Canon announcement](https://www.usa.canon.com/newsroom/2026/20260204-lenses)
+S7A and S23A are the rear surfaces of 0.10 mm resin layers bonded to E3 and E12. The patent adds even powers of ray height to the base conic sag, with $K = 0$ for a spherical base. The strongest departure is at S23A, where the positive fourth-order term offsets part of the negative base sag. Canon also identifies both aspheres as replicas. [Canon Asia](https://asia.canon/en/consumer/rf7-14mm-f-2-8-3-5l-fisheye-stm/main/product)
 
 | Surface |   K |         A4 |         A6 |           A8 |          A10 |          A12 |
 | ------- | --: | ---------: | ---------: | -----------: | -----------: | -----------: |
@@ -105,5 +105,5 @@ The five high-Abbe lenses distribute chromatic correction from L2 through L5. In
 - JP 2026-024167 A, Numerical Example 1, Fig. 1, ¶¶0074–0076 and 0093–0096, and the bound amendment dated July 18, 2025. [Patent publication](https://patents.google.com/patent/JP2026024167A/en)
 - Canon Japan, product specifications and optical section. [Canon Japan](https://personal.canon.jp/product/camera/rf/rf7-14-f28-35l-fe/spec)
 - Canon U.S.A., _Canon RF7–14mm F2.8–3.5 L FISHEYE STM_, p. 1. [Technical specifications](https://s7d1.scene7.com/is/content/canon/RF7-14mm_f2.8-3.5_L_FISHEYE_Specspdf#page=1)
-- Canon U.S.A., February 4, 2026 announcement. [Canon newsroom](https://www.usa.canon.com/newsroom/2026/20260204-lenses)
+- Canon Asia, RF7-14mm f/2.8-3.5L Fisheye STM product page. [Canon Asia](https://asia.canon/en/consumer/rf7-14mm-f-2-8-3-5l-fisheye-stm/main/product)
 - US 2026/0202650 A1, overlapping examples in a separate application. [US patent publication](https://patents.google.com/patent/US20260202650A1/en)
