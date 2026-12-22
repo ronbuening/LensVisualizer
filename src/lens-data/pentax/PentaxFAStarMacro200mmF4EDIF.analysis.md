@@ -1,4 +1,4 @@
-# PENTAX SMC FA* MACRO 200mm f/4 ED [IF]
+# PENTAX SMC FA\* MACRO 200mm f/4 ED [IF]
 
 ## Patent Reference and Design Identification
 
@@ -11,9 +11,9 @@
 **Granted:** March 19, 2002\
 **Example details:** Table 5 in column 9 and Figs. 25–30
 
-Embodiment 5 is a strong match for the FA* Macro. It has the same 12 elements in nine air-spaced groups as Ricoh’s section, including three cemented pairs and the iris immediately behind the third optical group at infinity. Across 21 glass vertices it differs from the section by 0.31 mm RMS. Embodiment 3 is the next closest at 0.96 mm RMS, and it puts the iris ahead of the third group. The calculated focus distances of 0.69886 m at 1:2 and 0.51401 m at 1:1 agree with the 0.7 m and 0.514 m in the Pentax manual. [Ricoh’s construction and specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [Pentax Lens Operating Manual, p. 24](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=26)
+Embodiment 5 is a strong match for the FA\* Macro. It has the same 12 elements in nine air-spaced groups as Ricoh’s section, including three cemented pairs and the iris immediately behind the third optical group at infinity. Across 21 glass vertices it differs from the section by 0.31 mm RMS. Embodiment 3 is the next closest at 0.96 mm RMS, and it puts the iris ahead of the third group. The calculated focus distances of 0.69886 m at 1:2 and 0.51401 m at 1:1 agree with the 0.7 m and 0.514 m in the Pentax manual. [Ricoh’s construction and specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [Pentax Lens Operating Manual, p. 24](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=26)
 
-This page covers the FA* lens for 35 mm film cameras with the Pentax K mount.
+This page covers the FA\* lens for 35 mm film cameras with the Pentax K mount. Ricoh’s product page and Pentax’s operating manual give neither the diaphragm blade count nor the release year. [Ricoh specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [Pentax Lens Operating Manual, p. 24](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=26)
 
 ## Optical Architecture
 
@@ -76,17 +76,31 @@ Table 5 gives helium d-line indices and Abbe numbers. Ricoh’s drawing identifi
 
 G2 moves 25.252 mm toward the image and G3 moves 24.017 mm toward the object from infinity to life size. The front group, rear group, iris and film plane stay fixed. As described in the patent, the beam leaving G2 changes from converging through parallel to diverging over this range. The table prints the spacings and magnifications. The object-to-film distances follow from paraxial tracing to the printed image plane. [US 6,359,739 B1, Table 5 and Figs. 25, 27 and 29](https://patents.google.com/patent/US6359739B1/en)
 
-| Quantity | Infinity | 1:2 | 1:1 |
-| --- | ---: | ---: | ---: |
-| d9 (mm) | 3.418 | 16.270 | 28.670 |
-| d14 (mm) | 53.409 | 27.808 | 4.140 |
-| d17 (mm) | 1.000 | 13.749 | 25.017 |
-| Printed transverse magnification | 0 | −0.500 | −1.000 |
-| Calculated object-to-film distance (m) | ∞ | 0.69886 | 0.51401 |
-| Effective focal length (mm) | 200.00 | 142.53 | 102.03 |
-| Printed effective f-number | 4.0 | 5.2 | 6.2 |
+| Quantity                               | Infinity |     1:2 |     1:1 |
+| -------------------------------------- | -------: | ------: | ------: |
+| d9 (mm)                                |    3.418 |  16.270 |  28.670 |
+| d14 (mm)                               |   53.409 |  27.808 |   4.140 |
+| d17 (mm)                               |    1.000 |  13.749 |  25.017 |
+| Printed transverse magnification       |        0 |  −0.500 |  −1.000 |
+| Calculated object-to-film distance (m) |        ∞ | 0.69886 | 0.51401 |
+| Effective focal length (mm)            |   200.00 |  142.53 |  102.03 |
+| Printed effective f-number             |      4.0 |     5.2 |     6.2 |
 
 Between the printed states, the model takes d17 as a quadratic in magnification through its three printed values and solves d9 for paraxial focus on the fixed plane. G2 and G3 each move in one direction throughout. The image stays within 0.02 mm of that plane. The actual focus cam is undocumented.
+
+## Conditional Expressions
+
+The conditions limit the focus travel of G2 and G3 ($\Delta X_2$ and $\Delta X_3$), the change in G3 magnification from infinity ($\beta_{3E}$) to life size ($\beta_{3S}$), and the magnification of the fixed rear group G4 ($\beta_4$). In condition (1), $f$ is the focal length of the whole lens at infinity and $m$ is its life-size magnification. [US 6,359,739 B1, conditions (1)–(5) and Table 7](https://patents.google.com/patent/US6359739B1/en)
+
+| Condition                                 | Required value           | Example value |
+| ----------------------------------------- | ------------------------ | ------------: |
+| (1) $\lvert fm/\Delta X_3 \rvert$         | Above 3.7 and below 9.9  |          8.33 |
+| (2) $\lvert \Delta X_3/\Delta X_2 \rvert$ | Above 0.85 and below 1.5 |          0.95 |
+| (3) $\lvert \beta_{3E}-\beta_{3S} \rvert$ | Above 0.1 and below 0.34 |          0.27 |
+| (4) $\beta_{3E}/\beta_{3S}$               | Below 0                  |         −0.23 |
+| (5) $\lvert \beta_4 \rvert$               | Above 1.3 and below 1.8  |          1.63 |
+
+The traced values satisfy all five bounds. For condition (4), tracing G3 gives a ratio of −0.220, which rounds to −0.22. Table 7 prints −0.23, the ratio of the two magnifications after each is rounded to two decimals. The other four values agree to the printed precision.
 
 ## Diaphragm and Field
 
@@ -96,6 +110,6 @@ The clear radii follow Fig. 25. The 21.65 mm full-frame corner is reached at a 6
 
 ## Sources
 
-- [US 6,359,739 B1, *Macro lens system*](https://patents.google.com/patent/US6359739B1/en), Table 5, Figs. 25–30 and Table 7.
-- [Ricoh Imaging, discontinued 35 mm lenses](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html), FA* Macro 200 mm section and [construction drawing](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/m-fam200f4.jpg).
-- Pentax, [*Lens Operating Manual*, p. 24](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=26) for focus distances and [p. 8](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=10) for the full-stop scale.
+- [US 6,359,739 B1, _Macro lens system_](https://patents.google.com/patent/US6359739B1/en), Table 5, Figs. 25–30 and Table 7.
+- [Ricoh Imaging, discontinued 35 mm lenses](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html), FA\* Macro 200 mm section and [construction drawing](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/m-fam200f4.jpg).
+- Pentax, [_Lens Operating Manual_, p. 24](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=26) for focus distances and [p. 8](https://www.manualsdir.com/manuals/174261/pentax-lens.html?page=10) for the full-stop scale.

@@ -30,7 +30,7 @@ const LENS_DATA = {
     groupCount: 13,
     focalLengthMm: {
       marketing: [35, 200],
-      design: [36.14, 192.72],
+      design: [36.14, 192.71],
     },
     fNumber: {
       marketing: 3.5,
@@ -39,7 +39,7 @@ const LENS_DATA = {
     closeFocusM: {
       marketing: 1.6,
     },
-    specs: ["16 ELEMENTS / 13 GROUPS", "DESIGN f = 36.14–192.72 mm", "DESIGN F/3.6–4.65", "ALL SPHERICAL"],
+    specs: ["16 ELEMENTS / 13 GROUPS", "DESIGN f = 36.14–192.71 mm", "DESIGN F/3.6–4.65", "ALL SPHERICAL"],
   },
   source: {
     patentNumber: "JP S57-161804 A",

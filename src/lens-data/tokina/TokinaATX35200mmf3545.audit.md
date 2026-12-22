@@ -20,7 +20,7 @@ The optical section and the media on either side of S10, S13 and S28 confirm cem
 | S29 to film                |       67.787 / 107.34 |          56.576 / 89.588 mm |
 | First glass vertex to film | 201.80 / 241.35 (sum) |        168.423 / 201.435 mm |
 
-The two printed rows differ from paraxial focus by +0.00065 mm and +0.00008 mm. The largest absolute residual is 0.00065 mm at a station and 0.0190 mm between stations, including rounding of the calculated spacings. Between stations the interpolated focal-length readout stays within 0.10 mm of the traced focal length.
+The listed design range of 36.14–192.71 mm comes from scaling the printed 43.3 and 230.9 mm focal lengths by 0.83462. The two printed rows differ from paraxial focus by +0.00065 mm and +0.00008 mm. The largest absolute residual is 0.00065 mm at a station and 0.0190 mm between stations, including rounding of the calculated spacings. Between stations the interpolated focal-length readout stays within 0.10 mm of the traced focal length.
 
 All 28 stations clear the surface-spacing and edge-thickness checks. Wide-open traces find no rim-limited station. The aperture check places every station within 3% of its stated f-number, and the format check gives the full 21.60 mm image height at each station. The axial marginal and corner chief rays also pass at the 21.65 mm full-frame check height. The smallest corner chief-ray clearance across all stations is 1.09 mm at S29, at the wide end.
 

@@ -8,7 +8,7 @@
 
 The radii, thicknesses, helium d-line indices, Abbe numbers, surface 21 coefficients and all three D19 values agree with Table 1. All 13 glass records retain the printed partial dispersion as departures from the Schott normal line. The patent's κ = 1 corresponds to K = 0. The stop is surface 14, marked STO, 0.700 mm behind surface 13. The three cemented pairs are L5–L6, L8–L9 and L22–L23.
 
-Seven of the twelve distinct index/Abbe pairs match catalog rows. L2 matches Ohara S-LAL7 and L8 Sumita F1, whose partial dispersions lie closest to the printed values among rows with the same index. L5, L9/L23, L10, L21 and L22 match Hikari J-SK16, J-SFH2, J-BASF6, J-BK7A and J-PSKH1. The largest catalog differences among the matches are 0.000003 in nd and 0.13 in νd. L3 (1.79668/45.37) and L6 (1.59507/35.51) take Hikari J-LASF017 (1.79500/45.31) and Hoya FF5 (1.59270/35.45) as nearest rows, with the printed index, Abbe number and partial dispersion retained. L1, L4 and L7 remain unmatched.
+Seven of the twelve distinct index/Abbe pairs match catalog rows. L2 matches Schott N-LAK7 and L8 Sumita F1. Their catalog partial dispersion values are within 0.0004 of the printed values (0.5433 versus 0.5436 for L2, and 0.5845 versus 0.5847 for L8). L5, L9/L23, L10, L21 and L22 match Hikari J-SK16, J-SFH2, J-BASF6, J-BK7A and J-PSKH1. These seven matches agree in nominal nd and differ by at most 0.13 in νd. L3 (1.79668/45.37) and L6 (1.59507/35.51) take Hikari J-LASF017 (1.79500/45.31) and Hoya FF5 (1.59270/35.45) as approximate matches, with the printed index, Abbe number and partial dispersion retained. L4 (1.62731/59.30) uses Hikari J-PSKH8 (1.62846/59.17) as an approximate match, with the printed index, Abbe number and partial dispersion retained. L1 and L7 remain unmatched.
 
 ## First-Order Check
 
@@ -50,7 +50,7 @@ The lens accepts teleconverters. Nikon's chart lists the TC-14, TC-14A, TC-200 a
 - S2 and S3 change from 19.8 to 20.3 mm, and S6 and S7 from 10.05 to 10.3 mm, toward the drawn rims. The gap limit is 0.98, the smallest two-decimal value that admits both pairs. S8 and S9 change from 8.75 to the drawn 8.8 mm.
 - S11 changes from 7.4 to 7.0 mm. The figure ends its curve there and draws a flat out to L6's 7.4 mm rim.
 - Flats now follow the figure: S2 to 25.05 mm, S6 to 13.6 mm, S8 to 11.4 mm, S11 to 7.4 mm, S20 and S21 to 9.7 mm and S22 to 11.15 mm. S3 and S7 carry flats to 20.9 and 11.4 mm. The reproduced construction section shows the same flat rears on L1, L3 and L4 and the square edges of L21.
-- Wide-open illumination at the frame corner rises from 24.8% to 31.8% at infinity, from 26.8% to 33.5% at the −0.033 magnification and from 26.3% to 34.0% at −0.110. The largest loss at any other field is 0.5 percentage points, near 44°.
+- Wide-open illumination at the frame corner rises from 24.8% to 31.8% at infinity, from 26.8% to 33.5% at the −0.033 magnification and from 26.3% to 34.0% at −0.110. The largest loss at any other field is 0.4 percentage points, near 44°.
 - With the modeled TC-200 the smallest air gap and the corner coverage at infinity are unchanged.
 
 ## Remaining Questions

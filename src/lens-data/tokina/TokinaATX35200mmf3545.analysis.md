@@ -3,7 +3,8 @@
 ## Patent Reference and Design Identification
 
 **Patent:** JP S57-161804 A, _Zoom Lens System_ (ズームレンズ系)\
-**Filed:** 1981-03-31, Japanese application S56-46213\
+**Application Number:** 昭56-46213\
+**Filed:** 1981-03-31\
 **Published:** 1982-10-05\
 **Inventors:** Kinji Takabayashi, Masakuni Tai, Tomonori Abe\
 **Assignee:** Tokina Optical Co., Ltd.\
@@ -14,12 +15,12 @@ No public Tokina section drawing was found for comparison with the 16-element co
 1. Example 1 has 16 elements in 13 air-separated components, as Tokina lists for the AT-X 352.
 2. At an image height of 21.65 mm, the model gives diagonal fields of about 65.2° and 12.4°. Tokina lists 63°30′ and 12°20′.
 3. The model’s wide-end distance from the front glass to the film is 168.42 mm. Subtracting a flange distance of 43.5–46.5 mm gives 122–125 mm from the front glass to the mount, close to Tokina’s 123 mm external length.
-4. The design spans 36.14–192.72 mm at f/3.6–4.65. The marketed values are 35–200 mm at f/3.5–4.5.
+4. The scaled patent values span 36.14–192.71 mm at f/3.6–4.65. The marketed values are 35–200 mm at f/3.5–4.5.
 5. Example 2 has 14 elements in 11 components and scales to approximately 51.7–240.9 mm at f/4.1–5.72. Its estimated length of 138–141 mm, construction and optical range agree with Tokina’s 140 mm, 14/11 AT-X 525 50–250 mm f/4–5.6.
 
 The agreements support a strong identification. The factory prescription, including the doublet positions and glass specifications, remains unconfirmed. [Tokina AT-X 352](https://tokinalens.com/product/at_x_352/) · [Tokina AT-X 525](https://tokinalens.com/product/at_x_525/)
 
-Tokina’s company history dates the AT-X series to 1981 and names the 35–200 mm f/3.5–4.5 among its representative models. The AT-X 352 has a six-blade diaphragm, a minimum aperture of f/22 and a 67 mm filter. [Tokina company history](https://tokinalens.com/about/) · [Tokina AT-X 352](https://tokinalens.com/product/at_x_352/)
+Tokina’s company history dates the AT-X series to 1981 and names the 35–200 mm f/3.5–4.5 among its representative models. Tokina gives no release year for the AT-X 352. The lens has a six-blade diaphragm, a minimum aperture of f/22 and a 67 mm filter. [Tokina company history](https://tokinalens.com/about/) · [Tokina AT-X 352](https://tokinalens.com/product/at_x_352/)
 
 ## Optical Architecture
 
@@ -59,6 +60,18 @@ The patent gives 12 distinct d-line index and Abbe-number pairs, all of which ha
 ## Focus Mechanism
 
 The patent specifies focusing with the front group, G1. Figures 2–3 include aberration curves at a reproduction ratio of 1:40. The patent gives no near-focus spacings or travel, so the model covers infinity throughout the zoom range. Tokina lists manual focus to 1.6 m and a separate 1:4 macro ratio. The latter has no prescription in the patent. [Tokina AT-X 352](https://tokinalens.com/product/at_x_352/)
+
+## Conditional Expressions
+
+The patent constrains the focal lengths of the G4 relay and G3 compensator relative to $f_M=\sqrt{f_W f_T}$, the geometric mean of the wide and telephoto focal lengths. It also limits the increase in front-vertex-to-film length, $L_T-L_W$, relative to the frame half-diagonal $y'$ times the zoom ratio $Z=f_T/f_W$. [Patent, pp. 1–4](https://patents.google.com/patent/JPS57161804A/en)
+
+| Condition               | Required value | Example value |
+| ----------------------- | -------------- | ------------: |
+| (i) $f_4/f_M$           | 0.6–1.35       |          0.94 |
+| (ii) $f_3/f_M$          | 0.4–0.9        |          0.53 |
+| (iii) $(L_T-L_W)/(y'Z)$ | 0.2–0.4        |          0.29 |
+
+The model satisfies all three bounds. The calculated ratios are 0.9415, 0.5336 and 0.2866, which round to the Example 1 values printed on p. 4.
 
 ## Sources
 
