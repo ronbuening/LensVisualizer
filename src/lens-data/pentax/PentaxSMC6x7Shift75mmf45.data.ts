@@ -1,281 +1,355 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
-const DATA = {
-  "schema": 2,
-  "key": "pentax-smc-67-shift-75mm-f45-1979",
-  "maker": "Pentax",
-  "name": "SMC PENTAX 6x7 SHIFT 75mm f/4.5 (1979)",
-  "visible": false,
-  "subtitle": "Production-correlated Example 1; estimated iris and rims; centered infinity only",
-  "catalog": {
-    "lensMounts": [
-      "pentax-67"
-    ],
-    "imageFormat": "6x7",
-    "elementCount": 9,
-    "groupCount": 8,
-    "focalLengthMm": {
-      "marketing": 75,
-      "design": 75.012093
+
+/**
+ * JP S54-99427 A, Example 1, p. 218. The tabulated lengths are scaled by
+ * 0.75 to millimetres for the nominal 75 mm lens. The printed back focus
+ * places the image plane 96.375 mm behind the last glass vertex.
+ *
+ * The clear semi-diameters are read from Fig. 1. The entrance-pupil position
+ * reported in the patent places the inferred stop 1.014 mm behind surface 8.
+ * Its clear radius is calculated for the printed f/4.5 aperture. The patent
+ * gives the infinity prescription alone. Pentax's brochure specifies 20 mm
+ * of shift, and its optical section closely matches Example 1.
+ */
+
+const LENS_DATA = {
+  schema: 2,
+  key: "pentax-smc-6x7-shift-75mm-f45",
+  maker: "Pentax",
+  name: "PENTAX SMC 6x7 SHIFT 75mm f/4.5",
+  visible: true,
+  subtitle: "JP S54-99427 A, Example 1 — Asahi / Kobayashi",
+  catalog: {
+    lensMounts: ["pentax-67"],
+    imageFormat: "6x7",
+    elementCount: 9,
+    groupCount: 8,
+    focalLengthMm: {
+      marketing: 75,
+      design: 75.01,
     },
-    "fNumber": {
-      "marketing": 4.5,
-      "design": 4.5
+    fNumber: {
+      marketing: 4.5,
+      design: 4.5,
     },
-    "specs": [
-      "Product #29225; 1979; 20 mm mechanical shift documented, not exposed by this centered file",
-      "Factory centered 61 degrees; signed design half-field 42 degrees tested separately",
-      "0.7 m retail minimum focus not modeled; no signed finite prescription",
-      "Estimated physical iris halfway through native d8; no sourced aperture diameters",
-      "Centered stock file: shift capability is metadata; off-axis shift-envelope diagnostics are not a native shift certification",
-      "Qualified centered d-line infinity scope f/8 and f/16; f/4.5 and full shift/design-edge results retain measured computational clipping and blur"
-    ]
+    specs: ["9 ELEMENTS / 8 GROUPS", "ALL SPHERICAL", "20 mm SHIFT"],
+    closeFocusM: {
+      marketing: 0.7,
+    },
   },
-  "source": {
-    "patentNumber": "JP S54-99427 A",
-    "example": {
-      "label": "Example 1",
-      "id": "1"
+  source: {
+    patentNumber: "JP S54-99427 A",
+    example: {
+      label: "Example 1",
+      id: "1",
     },
-    "patentYear": 1979,
-    "authors": [
-      "Kouichi Kobayashi"
-    ],
-    "assignees": [
-      "Asahi Optical Co., Ltd."
-    ],
-    "sdSource": "heuristic"
+    patentYear: 1979,
+    authors: ["Koichi Kobayashi"],
+    assignees: ["Asahi Kogaku Kogyo Co., Ltd."],
+    sdSource: "figure-measured",
   },
-  "elements": [
+  elements: [
     {
-      "id": 1,
-      "name": "L1",
-      "label": "Element 1",
-      "type": "Negative Meniscus",
-      "nd": 1.60311,
-      "vd": 60.7,
-      "indexReference": "d"
+      id: 1,
+      name: "L1",
+      label: "L1",
+      type: "Negative Meniscus",
+      nd: 1.60311,
+      vd: 60.7,
+      indexReference: "d",
+      focalLengthMm: -132.71,
+      glass: "S-BSM14 (OHARA)",
+      role: "Front negative meniscus of the retrofocus section.",
     },
     {
-      "id": 2,
-      "name": "L2",
-      "label": "Element 2",
-      "type": "Positive Meniscus",
-      "nd": 1.6393,
-      "vd": 44.9,
-      "indexReference": "d"
+      id: 2,
+      name: "L2",
+      label: "L2",
+      type: "Positive Meniscus",
+      nd: 1.6393,
+      vd: 44.9,
+      indexReference: "d",
+      focalLengthMm: 247.35,
+      glass: "S-BAM12 (OHARA)",
+      role: "Weak positive meniscus between the two front negative elements.",
     },
     {
-      "id": 3,
-      "name": "L3",
-      "label": "Element 3",
-      "type": "Negative Meniscus",
-      "nd": 1.618,
-      "vd": 63.4,
-      "indexReference": "d"
+      id: 3,
+      name: "L3",
+      label: "L3",
+      type: "Negative Meniscus",
+      nd: 1.618,
+      vd: 63.4,
+      indexReference: "d",
+      focalLengthMm: -68.4,
+      glass: "S-PHM52 (OHARA)",
+      role: "Negative meniscus that completes the diverging front section.",
     },
     {
-      "id": 4,
-      "name": "L4",
-      "label": "Element 4",
-      "type": "Biconvex Positive",
-      "nd": 1.744,
-      "vd": 44.7,
-      "indexReference": "d"
+      id: 4,
+      name: "L4",
+      label: "L4",
+      type: "Biconvex Positive",
+      nd: 1.744,
+      vd: 44.7,
+      indexReference: "d",
+      focalLengthMm: 48.15,
+      glass: "S-LAM2 (OHARA)",
+      role: "Strong positive singlet that brings the front bundle back toward convergence.",
     },
     {
-      "id": 5,
-      "name": "L5",
-      "label": "Element 5",
-      "type": "Negative Meniscus",
-      "nd": 1.80518,
-      "vd": 25.4,
-      "indexReference": "d"
+      id: 5,
+      name: "L5",
+      label: "L5",
+      type: "Negative Meniscus",
+      nd: 1.80518,
+      vd: 25.4,
+      indexReference: "d",
+      focalLengthMm: -1034.92,
+      glass: "S-TIH6 (OHARA)",
+      role: "Weak negative meniscus just behind the stop, with the highest dispersion in the design.",
     },
     {
-      "id": 6,
-      "name": "L6",
-      "label": "Element 6",
-      "type": "Positive Meniscus",
-      "nd": 1.717,
-      "vd": 47.9,
-      "indexReference": "d"
+      id: 6,
+      name: "L6",
+      label: "L6",
+      type: "Positive Meniscus",
+      nd: 1.717,
+      vd: 47.9,
+      indexReference: "d",
+      focalLengthMm: 38.48,
+      glass: "S-LAM3 (OHARA)",
+      role: "Positive member of the net negative rear doublet.",
+      cemented: "C1",
     },
     {
-      "id": 7,
-      "name": "L7",
-      "label": "Element 7",
-      "type": "Biconvex Positive",
-      "nd": 1.7569,
-      "vd": 31.8,
-      "indexReference": "d"
+      id: 7,
+      name: "L7",
+      label: "L7",
+      type: "Biconcave Negative",
+      nd: 1.7569,
+      vd: 31.8,
+      indexReference: "d",
+      focalLengthMm: -25.28,
+      glass: "NBFD9 (HOYA)",
+      role: "Negative member of the rear doublet, with a strongly powered rear surface.",
+      cemented: "C1",
     },
     {
-      "id": 8,
-      "name": "L8",
-      "label": "Element 8",
-      "type": "Positive Meniscus",
-      "nd": 1.804,
-      "vd": 46.6,
-      "indexReference": "d"
+      id: 8,
+      name: "L8",
+      label: "L8",
+      type: "Positive Meniscus",
+      nd: 1.804,
+      vd: 46.6,
+      indexReference: "d",
+      focalLengthMm: 121.58,
+      glass: "S-LAH65 (OHARA)",
+      role: "First of the two rear positive menisci that restore convergence.",
     },
     {
-      "id": 9,
-      "name": "L9",
-      "label": "Element 9",
-      "type": "Positive Meniscus",
-      "nd": 1.734,
-      "vd": 51.5,
-      "indexReference": "d"
-    }
+      id: 9,
+      name: "L9",
+      label: "L9",
+      type: "Positive Meniscus",
+      nd: 1.734,
+      vd: 51.5,
+      indexReference: "d",
+      focalLengthMm: 146.35,
+      glass: "S-LAL59 (OHARA)",
+      role: "Final positive meniscus, separated from L8 by a thin air gap.",
+    },
   ],
-  "surfaces": [
+  surfaces: [
     {
-      "label": "1",
-      "R": 49.476749999999996,
-      "sd": 27,
-      "d": 2.3475,
-      "medium": 1
+      label: "1",
+      R: 49.47675,
+      sd: 29.6,
+      d: 2.3475,
+      medium: 1,
     },
     {
-      "label": "2",
-      "R": 30.03,
-      "sd": 24,
-      "d": 9.3
+      label: "2",
+      R: 30.03,
+      sd: 24.4,
+      d: 9.3,
     },
     {
-      "label": "3",
-      "R": 72.88875,
-      "sd": 25,
-      "d": 3.9975,
-      "medium": 2
+      label: "3",
+      R: 72.88875,
+      sd: 24.4,
+      d: 3.9975,
+      medium: 2,
     },
     {
-      "label": "4",
-      "R": 132.321,
-      "sd": 25,
-      "d": 3.3000000000000003
+      label: "4",
+      R: 132.321,
+      sd: 22.9,
+      d: 3.3,
     },
     {
-      "label": "5",
-      "R": 103.9995,
-      "sd": 25,
-      "d": 2.7975,
-      "medium": 3
+      label: "5",
+      R: 103.9995,
+      sd: 21.5,
+      d: 2.7975,
+      medium: 3,
     },
     {
-      "label": "6",
-      "R": 29.74575,
-      "sd": 25,
-      "d": 14.0475
+      label: "6",
+      R: 29.74575,
+      sd: 17.4,
+      d: 14.0475,
     },
     {
-      "label": "7",
-      "R": 65.976,
-      "sd": 25,
-      "d": 22.447499999999998,
-      "medium": 4
+      label: "7",
+      R: 65.976,
+      sd: 14.8,
+      d: 22.4475,
+      medium: 4,
     },
     {
-      "label": "8",
-      "R": -66.99975,
-      "sd": 25,
-      "d": 0.9
+      label: "8",
+      R: -66.99975,
+      sd: 14.7,
+      d: 1.014,
     },
     {
-      "label": "STO",
-      "R": "flat",
-      "d": 0.9
+      label: "STO",
+      R: "flat",
+      d: 0.786,
     },
     {
-      "label": "9",
-      "R": 43.2,
-      "sd": 13,
-      "d": 2.5275,
-      "medium": 5
+      label: "9",
+      R: 43.2,
+      sd: 12.4,
+      d: 2.5275,
+      medium: 5,
     },
     {
-      "label": "10",
-      "R": 39.999,
-      "sd": 13,
-      "d": 2.82
+      label: "10",
+      R: 39.999,
+      sd: 12.1,
+      d: 2.82,
     },
     {
-      "label": "11",
-      "R": -246.50025,
-      "sd": 13,
-      "d": 9.1725,
-      "medium": 6
+      label: "11",
+      R: -246.50025,
+      sd: 12.3,
+      d: 9.1725,
+      medium: 6,
     },
     {
-      "label": "12",
-      "R": -25.200000000000003,
-      "sd": 18,
-      "d": 7.6875,
-      "medium": 7
+      label: "12",
+      R: -25.2,
+      sd: 14.3,
+      d: 7.6875,
+      medium: 7,
     },
     {
-      "label": "13",
-      "R": 89.976,
-      "sd": 15.5,
-      "d": 3.84
+      label: "13",
+      R: 89.976,
+      sd: 14.2,
+      d: 3.84,
     },
     {
-      "label": "14",
-      "R": -58.79025,
-      "sd": 17,
-      "d": 3.3000000000000003,
-      "medium": 8
+      label: "14",
+      R: -58.79025,
+      sd: 15.7,
+      d: 3.3,
+      medium: 8,
     },
     {
-      "label": "15",
-      "R": -37.62975,
-      "sd": 22,
-      "d": 0.2025
+      label: "15",
+      R: -37.62975,
+      sd: 15.7,
+      d: 0.2025,
     },
     {
-      "label": "16",
-      "R": -157.605,
-      "sd": 22,
-      "d": 3.6975,
-      "medium": 9
+      label: "16",
+      R: -157.605,
+      sd: 18.4,
+      d: 3.6975,
+      medium: 9,
     },
     {
-      "label": "17",
-      "R": -64.51575,
-      "sd": 22,
-      "d": 96.375
-    }
+      label: "17",
+      R: -64.51575,
+      sd: 18.35,
+      d: 96.375,
+    },
   ],
-  "focus": {
-    "closeFocusM": 0.7,
-    "description": "Infinity only; retail 0.7 m is metadata, not an authored optical state."
+  focus: {
+    closeFocusM: 1e15,
+    description:
+      "Infinity focus only. The patent gives no near-focus spacings or focusing motion. Pentax specifies a minimum focus distance of 0.7 m.",
   },
-  "aperture": {
-    "nominalFNumber": 4.5,
-    "fStops": [
-      4.5,
-      5.6,
-      8,
-      11,
-      16,
-      22
-    ],
-    "maxFNumber": 22
+  aperture: {
+    nominalFNumber: 4.5,
+    fStops: [4.5, 5.6, 8, 11, 16, 22, 32],
+    maxFNumber: 32,
   },
-  "projection": {
-    "kind": "rectilinear",
-    "fullFieldDeg": 84,
-    "maxTraceFieldDeg": 42
+  projection: {
+    kind: "rectilinear",
+    fullFieldDeg: 84,
+    maxTraceFieldDeg: 42,
   },
-  "doublets": [
+  doublets: [
     {
-      "text": "C1",
-      "fromSurface": "11",
-      "toSurface": "13"
-    }
+      text: "C1",
+      fromSurface: "11",
+      toSurface: "13",
+    },
   ],
-  "layout": {
-    "yScFill": 0.4
-  }
+  perspectiveControl: {
+    shiftRangeMm: [-20, 20],
+    tiltRangeDeg: [0, 0],
+    shiftStepMm: 0.1,
+  },
+  groups: [
+    {
+      text: "G1",
+      fromSurface: "1",
+      toSurface: "2",
+    },
+    {
+      text: "G2",
+      fromSurface: "3",
+      toSurface: "4",
+    },
+    {
+      text: "G3",
+      fromSurface: "5",
+      toSurface: "6",
+    },
+    {
+      text: "G4",
+      fromSurface: "7",
+      toSurface: "8",
+    },
+    {
+      text: "G5",
+      fromSurface: "9",
+      toSurface: "10",
+    },
+    {
+      text: "G6",
+      fromSurface: "11",
+      toSurface: "13",
+    },
+    {
+      text: "G7",
+      fromSurface: "14",
+      toSurface: "15",
+    },
+    {
+      text: "G8",
+      fromSurface: "16",
+      toSurface: "17",
+    },
+  ],
+  layout: {
+    yScFill: 0.4,
+  },
 } satisfies LensDataV2Input;
-export default DATA;
+
+export default LENS_DATA;
