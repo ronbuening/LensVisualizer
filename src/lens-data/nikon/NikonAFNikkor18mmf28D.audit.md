@@ -46,7 +46,7 @@ The lens accepts teleconverters. Nikon's chart lists the TC-14, TC-14A, TC-200 a
 
 2026-12-22 rim review:
 
-- The scale of Fig. 1 is 16.239 pixels per millimeter, from the first to the last lens vertex. Apart from the two pairs below, the drawn element heights agree with the clear radii to about 0.05 mm on both sides of the axis.
+- Fig. 1 is scaled from the first to the last lens vertex. Apart from the two pairs below, the drawn element heights agree with the clear radii to about 0.05 mm on both sides of the axis.
 - S2 and S3 change from 19.8 to 20.3 mm, and S6 and S7 from 10.05 to 10.3 mm, toward the drawn rims. The gap limit is 0.98, the smallest two-decimal value that admits both pairs. S8 and S9 change from 8.75 to the drawn 8.8 mm.
 - S11 changes from 7.4 to 7.0 mm. The figure ends its curve there and draws a flat out to L6's 7.4 mm rim.
 - Flats now follow the figure: S2 to 25.05 mm, S6 to 13.6 mm, S8 to 11.4 mm, S11 to 7.4 mm, S20 and S21 to 9.7 mm and S22 to 11.15 mm. S3 and S7 carry flats to 20.9 and 11.4 mm. The reproduced construction section shows the same flat rears on L1, L3 and L4 and the square edges of L21.

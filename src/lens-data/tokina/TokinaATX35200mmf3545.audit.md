@@ -42,7 +42,7 @@ The prescription table is reproduced as printed after the length conversion. The
 
 2026-12-22 rim review:
 
-- The scale of Fig. 1 is 8.757 pixels per millimeter of the model, from the first to the last lens vertex. Half of each element's drawn height agrees with the clear radii used for the other surfaces to about 0.1 mm.
+- Fig. 1 is scaled from the first to the last lens vertex. Half of each element's drawn height agrees with the clear radii used for the other surfaces to about 0.1 mm.
 - S8 changes from 11.05 to 13.1 mm. The figure draws the curve to 13.1 mm on both sides of the axis, reaching past the edge of L5. A flat continues it to L4's 14.0 mm rim.
 - S9 changes from 11.05 to 11.5 mm, toward the drawn 11.7 mm. The gap limit is 0.98, the smallest two-decimal value that admits this rim.
 - S12 keeps its 9.75 mm curve and gains a flat out to L7's 11.2 mm rim.
