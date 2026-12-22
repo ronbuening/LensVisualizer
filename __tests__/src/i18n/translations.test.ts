@@ -1,9 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { translationStatus, updatedRecord } from "../../../scripts/translation-status.mjs";
-import { DEFAULT_LOCALE, LOCALES, type LocaleId, type TranslationId } from "../../../src/i18n/locales.js";
+import {
+  DEFAULT_LOCALE,
+  INDEXED_TRANSLATIONS,
+  LOCALES,
+  OFFERED_TRANSLATIONS,
+  type LocaleId,
+  type TranslationId,
+} from "../../../src/i18n/locales.js";
 import { en } from "../../../src/i18n/messages/en/index.js";
+import { taxonomy } from "../../../src/i18n/messages/en/taxonomy.js";
 import { ja } from "../../../src/i18n/messages/ja/index.js";
 import jaRecord from "../../../src/i18n/messages/ja/translated-from.json";
+import { patentJurisdiction } from "../../../src/utils/catalog/patentRecords.js";
+import { IMAGE_FORMATS, LENS_MOUNTS } from "../../../src/utils/catalog/lensTaxonomy.js";
 import type { Message, Translation } from "../../../src/i18n/types.js";
 
 /* TypeScript checks the keys. Placeholders and plural forms inside the text are checked here. */
@@ -33,6 +43,10 @@ describe("messages", () => {
     expect(pluralProblems(DEFAULT_LOCALE, source)).toEqual([]);
   });
 
+  it("lets search engines index only languages that readers are offered", () => {
+    expect(INDEXED_TRANSLATIONS.filter((id) => !OFFERED_TRANSLATIONS.includes(id))).toEqual([]);
+  });
+
   it("covers every registered language", () => {
     expect([DEFAULT_LOCALE, ...Object.keys(TRANSLATIONS)].sort()).toEqual([...LOCALES].sort());
   });
@@ -58,6 +72,20 @@ describe("messages", () => {
       expect(translationStatus(source, TRANSLATIONS[locale], RECORDS[locale]).unrecorded).toEqual([]);
     },
   );
+});
+
+describe("taxonomy messages", () => {
+  it("repeat the English label of a mount, format or patent authority in the catalog", () => {
+    const labels = new Map<string, string>([
+      ...LENS_MOUNTS.map(({ id, label }) => [`taxonomy.mount.${id}`, label] as const),
+      ...IMAGE_FORMATS.map(({ id, label }) => [`taxonomy.format.${id}`, label] as const),
+      ...Object.keys(taxonomy).flatMap((key) => {
+        const code = key.match(/^taxonomy\.jurisdiction\.(\w+)$/)?.[1];
+        return code ? [[key, patentJurisdiction(`${code} 1234567 A`).label] as const] : [];
+      }),
+    ]);
+    expect(Object.entries(taxonomy).filter(([key, text]) => labels.get(key) !== text)).toEqual([]);
+  });
 });
 
 describe("translation records", () => {

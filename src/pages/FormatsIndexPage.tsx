@@ -14,30 +14,32 @@ import { collectionPageJsonLd, itemListJsonLd } from "../utils/seo/structuredDat
 import { getImageFormatDetails } from "../utils/catalog/imageFormatDetails.js";
 import { H1_STYLE, STICKY_NAV_SCROLL_MARGIN } from "../utils/style/pageStyles.js";
 import { IMAGE_FORMAT_OPTIONS } from "./lensIndex/catalog.js";
-import { pluralize, textRun } from "../utils/text.js";
+import { msg } from "../i18n/msg.js";
+import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
 
 export default function FormatsIndexPage() {
-  const seoDescription = `Browse patent-derived camera lens diagrams by image format, including ${IMAGE_FORMAT_OPTIONS.map(
-    (format) => format.label,
-  ).join(", ")}.`;
+  const seoDescription = msg("pages.formats.description", {
+    formats: IMAGE_FORMAT_OPTIONS.map((format) => format.label).join(", "),
+  });
+  const heading = msg("pages.formats.heading");
 
   return (
     <StaticPageShell
-      breadcrumbs={[{ label: "Home", to: "/" }, { label: "Formats" }]}
+      breadcrumbs={[{ label: msg("nav.home"), to: "/" }, { label: msg("nav.formats") }]}
       seo={
         <SEOHead
-          title={`Lens Image Formats — ${SITE_NAME}`}
+          title={`${heading} — ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={`${SITE_URL}/formats`}
           jsonLd={[
             collectionPageJsonLd({
-              name: "Lens Image Formats",
+              name: heading,
               description: seoDescription,
               url: `${SITE_URL}/formats`,
               route: "/formats",
             }),
             itemListJsonLd({
-              name: "Lens Image Formats",
+              name: heading,
               url: `${SITE_URL}/formats`,
               items: IMAGE_FORMAT_OPTIONS.map((format) => ({
                 name: format.label,
@@ -50,14 +52,14 @@ export default function FormatsIndexPage() {
     >
       {({ theme: t }) => (
         <>
-          <h1 style={{ ...H1_STYLE, marginBottom: "1.5rem" }}>Lens Image Formats</h1>
+          <h1 style={{ ...H1_STYLE, marginBottom: "1.5rem" }}>{heading}</h1>
 
           <SidebarLayout
             sidebar={
               IMAGE_FORMAT_OPTIONS.length > 0 ? (
                 <LinkListSidebar
-                  title="Formats"
-                  ariaLabel="Jump to formats"
+                  title={msg("nav.formats")}
+                  ariaLabel={msg("pages.formats.jumpLabel")}
                   items={IMAGE_FORMAT_OPTIONS.map((format) => ({
                     id: format.id,
                     label: `${format.label} (${format.count})`,
@@ -88,10 +90,13 @@ export default function FormatsIndexPage() {
                     {format.label}
                   </Link>
                   <span style={{ color: t.label, fontSize: "0.8rem", marginLeft: "0.5rem" }}>
-                    {textRun("(", format.count, " ", pluralize(format.count, "lens"), ")")}
+                    {msg("pages.lensCount", { count: format.count })}
                   </span>
                   {details && (
-                    <p style={{ fontSize: "0.8rem", color: t.subtitle, lineHeight: 1.5, marginTop: "0.5rem" }}>
+                    <p
+                      lang={ENGLISH_CONTENT_LANG}
+                      style={{ fontSize: "0.8rem", color: t.subtitle, lineHeight: 1.5, marginTop: "0.5rem" }}
+                    >
                       {details.summary}
                     </p>
                   )}

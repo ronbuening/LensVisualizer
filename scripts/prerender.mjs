@@ -26,6 +26,7 @@ import {
   SHELL_ROUTE,
   TRANSLATION_IDS,
   englishRoute,
+  htmlTag,
   localePrefix,
   localizedRoutes,
   redirectsWithShellRules,
@@ -172,7 +173,7 @@ async function prerenderTranslation(locale) {
   }
   /* Deferred and module scripts run in document order, so the messages are set before the app's modules run. */
   const template = source
-    .replace('<html lang="en">', `<html lang="${locale}">`)
+    .replace('<html lang="en">', htmlTag(locale))
     .replace(appScript, `<script defer src="${scriptPath}"></script>\n    ${appScript}`);
 
   const routes = localizedRoutes(JSON.parse(readFileSync(META_PATH, "utf-8")).routes, locale);

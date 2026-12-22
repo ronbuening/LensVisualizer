@@ -24,7 +24,9 @@ import type { LensMountId, LensMountMetadata } from "../utils/catalog/lensTaxono
 import LinkListSidebar from "../components/content/LinkListSidebar.js";
 import SidebarLayout from "../components/content/SidebarLayout.js";
 import type { LensSummary } from "../utils/catalog/lensSummaries.js";
-import { pluralize, textRun } from "../utils/text.js";
+import { msg } from "../i18n/msg.js";
+import { mountLabel } from "../i18n/taxonomyLabels.js";
+import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
 
 function lensesForMaker(makerSlug: string): { key: string; data: LensSummary }[] {
   return SUMMARY_KEYS.filter(
@@ -54,27 +56,32 @@ export default function MakerPage() {
   const details = getMakerDetails(maker);
   const makerMounts = mountsForMaker(lenses);
 
-  const lensCountText = `Explore ${lenses.length} source-derived ${displayName} lens cross-sections with ray tracing and optical analysis.`;
+  const lensCountText = msg("pages.maker.description", { count: lenses.length, maker: displayName });
+  const heading = msg("pages.maker.heading", { maker: displayName });
   const seoDescription = details ? `${details.summary} ${lensCountText}` : lensCountText;
 
   return (
     <StaticPageShell
-      breadcrumbs={[{ label: "Home", to: "/" }, { label: "Makers", to: "/makers/" }, { label: displayName }]}
+      breadcrumbs={[
+        { label: msg("nav.home"), to: "/" },
+        { label: msg("nav.makers"), to: "/makers/" },
+        { label: displayName },
+      ]}
       seo={
         <SEOHead
-          title={`${displayName} Lens Cross-Sections | ${SITE_NAME}`}
+          title={`${msg("pages.maker.title", { maker: displayName })} | ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={makerCanonicalURL(maker)}
           jsonLd={[
             collectionPageJsonLd({
-              name: `${displayName} Lenses`,
+              name: heading,
               description: seoDescription,
               url: makerCanonicalURL(maker),
               route: `/makers/${maker}`,
             }),
             breadcrumbJsonLd([
-              { name: "Home", url: SITE_URL },
-              { name: "Makers", url: `${SITE_URL}/makers` },
+              { name: msg("nav.home"), url: SITE_URL },
+              { name: msg("nav.makers"), url: `${SITE_URL}/makers` },
               { name: displayName, url: makerCanonicalURL(maker) },
             ]),
           ]}
@@ -83,28 +90,30 @@ export default function MakerPage() {
     >
       {({ theme: t }) => (
         <>
-          <h1 style={H1_STYLE}>{textRun(displayName, " Lenses")}</h1>
+          <h1 style={H1_STYLE}>{heading}</h1>
 
           {details && (
             <div style={{ marginBottom: "1.5rem" }}>
               <p style={{ fontSize: "0.8rem", color: t.label, marginBottom: "0.75rem" }}>
                 {details.founded != null && (
                   <>
-                    <span>{textRun("Est. ", details.founded, " · ")}</span>
+                    <span>{msg("pages.maker.founded", { year: details.founded })}</span>
                   </>
                 )}
-                <span>
-                  {textRun(details.headquarters, " · ", lenses.length, " ", pluralize(lenses.length, "lens"))}
-                </span>
+                <span>{msg("pages.maker.facts", { place: details.headquarters, count: lenses.length })}</span>
               </p>
               {details.history.split("\n\n").map((paragraph, i) => (
-                <p key={i} style={{ fontSize: "0.85rem", color: t.desc, lineHeight: 1.6, marginBottom: "0.75rem" }}>
+                <p
+                  lang={ENGLISH_CONTENT_LANG}
+                  key={i}
+                  style={{ fontSize: "0.85rem", color: t.desc, lineHeight: 1.6, marginBottom: "0.75rem" }}
+                >
                   {paragraph}
                 </p>
               ))}
               {details.notableDesigns && (
                 <p style={{ fontSize: "0.8rem", color: t.muted, fontStyle: "italic", marginBottom: "0.5rem" }}>
-                  {textRun("Notable designs: ", details.notableDesigns)}
+                  {msg("pages.maker.notableDesigns", { designs: details.notableDesigns })}
                 </p>
               )}
             </div>
@@ -112,7 +121,7 @@ export default function MakerPage() {
 
           {!details && (
             <p style={{ fontSize: "0.875rem", color: t.muted, marginBottom: "1.5rem" }}>
-              {textRun(lenses.length, " interactive lens ", pluralize(lenses.length, "diagram"))}
+              {msg("pages.diagramCount", { count: lenses.length })}
             </p>
           )}
 
@@ -120,9 +129,9 @@ export default function MakerPage() {
             sidebar={
               makerMounts.length > 0 ? (
                 <LinkListSidebar
-                  title="Mounts"
-                  ariaLabel="Mounts used by this maker"
-                  items={makerMounts.map((m) => ({ id: m.id, label: m.label, to: `/mounts/${m.id}` }))}
+                  title={msg("nav.mounts")}
+                  ariaLabel={msg("pages.maker.mountsLabel")}
+                  items={makerMounts.map((m) => ({ id: m.id, label: mountLabel(m.id), to: `/mounts/${m.id}` }))}
                   theme={t}
                 />
               ) : null
@@ -135,7 +144,7 @@ export default function MakerPage() {
                 ))
               ) : (
                 <p style={{ fontSize: "0.85rem", color: t.muted, margin: 0 }}>
-                  {textRun("No source-derived lens diagrams have been published for ", displayName, " yet.")}
+                  {msg("pages.maker.empty", { maker: displayName })}
                 </p>
               )}
             </div>

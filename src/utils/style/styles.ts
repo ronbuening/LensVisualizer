@@ -283,6 +283,12 @@ export function selector(t: Theme, wide: boolean): CSSProperties {
   };
 }
 
+/** Set on the document while a notice stands above the page; holds the notice's height. */
+export const NOTICE_HEIGHT_PROPERTY = "--notice-height";
+
+/** The window's height less a notice above the page, for views that fill the window without scrolling. */
+export const FULL_VIEW_HEIGHT = `calc(100vh - var(${NOTICE_HEIGHT_PROPERTY}, 0px))`;
+
 /**
  * Header/control strip background bar (shared by header, comparison bar,
  * mobile strip, view toggle rows).

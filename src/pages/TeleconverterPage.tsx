@@ -15,13 +15,14 @@ import StaticPageShell from "../components/layout/StaticPageShell.js";
 import { SITE_NAME, SITE_URL } from "../utils/catalog/lensMetadata.js";
 import { patentExampleSuffix } from "../utils/catalog/lensPatentMetadata.js";
 import { LENS_SUMMARIES } from "../utils/catalog/lensSummaries.js";
-import { LENS_MOUNT_BY_ID } from "../utils/catalog/lensTaxonomy.js";
 import { TELECONVERTER_SUMMARIES } from "../utils/catalog/teleconverterSummaries.js";
 import { canonicalPageUrl } from "../utils/seo/siteUrls.js";
 import { breadcrumbJsonLd, collectionPageJsonLd } from "../utils/seo/structuredData.js";
 import { H1_STYLE, SECTION_HEADING_BASE_STYLE } from "../utils/style/pageStyles.js";
-import { pluralize, textRun } from "../utils/text.js";
 import { lensLinkFromTeleconverter } from "./lensIndex/clusterLinks.js";
+import { msg } from "../i18n/msg.js";
+import { mountLabel } from "../i18n/taxonomyLabels.js";
+import { splitMsg } from "../i18n/splitMsg.js";
 
 export default function TeleconverterPage() {
   const { teleconverterKey } = useParams<{ teleconverterKey: string }>();
@@ -32,29 +33,35 @@ export default function TeleconverterPage() {
   const route = `/teleconverters/${teleconverter.key}`;
   const canonicalURL = canonicalPageUrl(route);
   const hostKeys = teleconverter.compatibleLensKeys.filter((key) => LENS_SUMMARIES[key]);
-  const mountLabels = teleconverter.lensMounts.map((mountId) => LENS_MOUNT_BY_ID[mountId].label);
-  const seoDescription =
-    `${teleconverter.name}: a ${teleconverter.magnification}× rear teleconverter for ${mountLabels.join(", ")}. ` +
-    `Mount it on ${hostKeys.length} compatible ${pluralize(hostKeys.length, "lens")} and trace the combined optical system.`;
+  const mountLabels = teleconverter.lensMounts.map(mountLabel);
+  const seoDescription = msg("pages.teleconverter.description", {
+    name: teleconverter.name,
+    factor: teleconverter.magnification,
+    mounts: mountLabels.join(", "),
+    count: hostKeys.length,
+  });
+  const [beforeMounts, afterMounts] = splitMsg("pages.teleconverter.heading", "mounts", {
+    factor: teleconverter.magnification,
+  });
 
   return (
     <StaticPageShell
       breadcrumbs={[
-        { label: "Home", to: "/" },
-        { label: "Teleconverters", to: "/teleconverters/" },
+        { label: msg("nav.home"), to: "/" },
+        { label: msg("nav.teleconverters"), to: "/teleconverters/" },
         { label: teleconverter.name },
       ]}
       seo={
         <SEOHead
-          title={`${teleconverter.name} — Teleconverter Optical Design | ${SITE_NAME}`}
+          title={`${msg("pages.teleconverter.title", { name: teleconverter.name })} | ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={canonicalURL}
           robots={teleconverter.visible ? undefined : "noindex,nofollow"}
           jsonLd={[
             collectionPageJsonLd({ name: teleconverter.name, description: seoDescription, url: canonicalURL, route }),
             breadcrumbJsonLd([
-              { name: "Home", url: SITE_URL },
-              { name: "Teleconverters", url: `${SITE_URL}/teleconverters` },
+              { name: msg("nav.home"), url: SITE_URL },
+              { name: msg("nav.teleconverters"), url: `${SITE_URL}/teleconverters` },
               { name: teleconverter.name, url: canonicalURL },
             ]),
           ]}
@@ -65,20 +72,21 @@ export default function TeleconverterPage() {
         <>
           <h1 style={H1_STYLE}>{teleconverter.name}</h1>
           <p style={{ fontSize: "0.875rem", color: t.muted, marginBottom: "1rem" }}>
-            <span>{textRun(teleconverter.magnification, "× rear teleconverter for", " ")}</span>
+            {beforeMounts && <span>{beforeMounts}</span>}
             {teleconverter.lensMounts.map((mountId, index) => (
               <span key={mountId}>
                 <span>{index > 0 && ", "}</span>
                 <Link to={`/mounts/${mountId}/`} style={{ color: t.descLinkColor, textDecoration: "none" }}>
-                  {LENS_MOUNT_BY_ID[mountId].label}
+                  {mountLabel(mountId)}
                 </Link>
               </span>
             ))}
+            {afterMounts && <span>{afterMounts}</span>}
           </p>
 
           {!teleconverter.visible && (
             <p style={{ fontSize: "0.8rem", color: t.muted, marginBottom: "0.75rem" }}>
-              Hidden test model: not part of the published catalog.
+              {msg("pages.teleconverter.hidden")}
             </p>
           )}
 
@@ -102,23 +110,15 @@ export default function TeleconverterPage() {
           )}
 
           <p style={{ fontSize: "0.85rem", color: t.desc, lineHeight: 1.6, marginBottom: "1.5rem" }}>
-            {textRun(
-              teleconverter.universal
-                ? "A universal converter: it mounts on any catalog lens for the same mount that leaves room behind its rear element."
-                : "A dedicated converter: it mounts only on lenses made to accept it.",
-              " ",
-              "A teleconverter has no aperture stop of its own, so it is shown attached to a host lens, where the lens's stop stays the system stop and the focal length and f-number both grow by the converter's factor.",
-            )}
+            {teleconverter.universal ? msg("pages.teleconverter.universal") : msg("pages.teleconverter.dedicated")}
           </p>
 
           <h2 style={{ ...SECTION_HEADING_BASE_STYLE, color: t.title }}>
-            {textRun("Mount it on a lens (", hostKeys.length, " ", pluralize(hostKeys.length, "lens"), ")")}
+            {msg("pages.teleconverter.hosts", { count: hostKeys.length })}
           </h2>
           <div style={{ borderTop: `1px solid ${t.panelBorder}`, paddingTop: "1rem" }}>
             {hostKeys.length === 0 ? (
-              <p style={{ fontSize: "0.85rem", color: t.muted }}>
-                No lens in the catalog accepts this teleconverter yet.
-              </p>
+              <p style={{ fontSize: "0.85rem", color: t.muted }}>{msg("pages.teleconverter.noHosts")}</p>
             ) : (
               hostKeys.map((lensKey) => (
                 <LensEntryLink

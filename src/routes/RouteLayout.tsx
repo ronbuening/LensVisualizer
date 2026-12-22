@@ -1,7 +1,11 @@
-/** Apply scrolling after the destination route has committed, including its lazy-loaded content. */
+/**
+ * Shared by every page: scrolling after the destination route has committed, including its lazy-loaded content, and
+ * the notice above an unreviewed translation.
+ */
 
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router";
+import DraftTranslationNotice from "../components/layout/DraftTranslationNotice.js";
 import { hashFragmentId } from "../utils/seo/siteUrls.js";
 
 export default function RouteLayout() {
@@ -20,5 +24,10 @@ export default function RouteLayout() {
     return () => cancelAnimationFrame(frame);
   }, [pathname, hash]);
 
-  return <Outlet />;
+  return (
+    <>
+      <DraftTranslationNotice />
+      <Outlet />
+    </>
+  );
 }

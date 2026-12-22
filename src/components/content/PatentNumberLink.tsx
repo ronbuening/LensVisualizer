@@ -8,6 +8,7 @@
 
 import type { CSSProperties } from "react";
 import { espacenetPatentUrl, isPatentPublicationNumber } from "../../utils/catalog/patentRecords.js";
+import { msg } from "../../i18n/msg.js";
 
 interface PatentNumberLinkProps {
   patentNumber: string;
@@ -23,8 +24,8 @@ export default function PatentNumberLink({ patentNumber, color, linkStyle }: Pat
       href={espacenetPatentUrl(patentNumber)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${patentNumber} in Espacenet (opens in a new tab)`}
-      title={`View ${patentNumber} in Espacenet`}
+      aria-label={msg("common.espacenet.link", { patent: patentNumber })}
+      title={msg("common.espacenet.view", { patent: patentNumber })}
       style={{ color, textDecoration: "none", ...linkStyle }}
     >
       <span>{patentNumber}</span>

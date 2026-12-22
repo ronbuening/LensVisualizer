@@ -11,6 +11,15 @@ import {
 /** The empty page served, with the requested URL kept, for a route that is not prerendered in a translation. */
 const SHELL_ROUTE = "/app-shell";
 
+/* Without it a Japanese line may start with 「ー」 or a small kana. */
+const LINE_BREAKING = { ja: "line-break:strict" };
+
+/** The opening tag of a translated document, replacing `<html lang="en">` in index.html. */
+function htmlTag(locale) {
+  const style = LINE_BREAKING[locale];
+  return `<html lang="${locale}"${style ? ` style="${style}"` : ""}>`;
+}
+
 /** Prefixed routes prerendered for one translation, from the English route list: `/ja`, `/ja/lenses`, … */
 function localizedRoutes(routes, locale) {
   return routes
@@ -66,6 +75,7 @@ export {
   TRANSLATION_IDS,
   allLocalizedRoutes,
   englishRoute,
+  htmlTag,
   localePrefix,
   localizedRoutes,
   redirectsWithShellRules,

@@ -15,6 +15,7 @@ import { collectionPageJsonLd, itemListJsonLd } from "../utils/seo/structuredDat
 import { getMountDetails } from "../utils/catalog/mountDetails.js";
 import { H1_STYLE, STICKY_NAV_SCROLL_MARGIN } from "../utils/style/pageStyles.js";
 import { MOUNT_OPTIONS } from "./lensIndex/catalog.js";
+import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
 
 export default function MountsIndexPage() {
   const seoDescription = msg("pages.mounts.description", {
@@ -89,10 +90,13 @@ export default function MountsIndexPage() {
                     {mount.label}
                   </Link>
                   <span style={{ color: t.label, fontSize: "0.8rem", marginLeft: "0.5rem" }}>
-                    {msg("pages.mounts.lensCount", { count: mount.count })}
+                    {msg("pages.lensCount", { count: mount.count })}
                   </span>
                   {details && (
-                    <p style={{ fontSize: "0.8rem", color: t.subtitle, lineHeight: 1.5, marginTop: "0.5rem" }}>
+                    <p
+                      lang={ENGLISH_CONTENT_LANG}
+                      style={{ fontSize: "0.8rem", color: t.subtitle, lineHeight: 1.5, marginTop: "0.5rem" }}
+                    >
                       {details.summary}
                     </p>
                   )}

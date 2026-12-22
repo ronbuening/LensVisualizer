@@ -26,6 +26,7 @@ import {
   TRANSLATION_IDS,
   allLocalizedRoutes,
   englishRoute,
+  htmlTag,
   localePrefix,
   localizedRoutes,
 } from "./localized-pages.mjs";
@@ -365,10 +366,16 @@ function auditCanonicalInternalLinks(routes) {
     if (!existsSync(pagePath)) continue;
     const html = readFileSync(pagePath, "utf-8");
 
-    for (const match of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
-      const href = match[1];
+    for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)) {
       if (!href.startsWith("/") || href.startsWith("//")) continue;
       checked++;
+
+      /* A link that names a language is the language switcher's, and leads to the same page in that language. */
+      const language = tag.match(/\bhreflang="([^"]+)"/i)?.[1];
+      if (language) {
+        const samePage = canonicalPagePath(`${localePrefix(language)}${englishRoute(route)}`);
+        if (href !== samePage) error(`${route}: the "${language}" link is ${href}; expected ${samePage}`);
+      }
 
       if (canonicalPagePath(href) !== href) {
         error(`${route}: Internal link would redirect on Cloudflare Pages: ${href}`);
@@ -702,7 +709,7 @@ function auditTranslation(locale, routes) {
       continue;
     }
     const html = readFileSync(routeToFile(route), "utf-8");
-    if (!html.includes(`<html lang="${locale}">`)) error(`${route}: <html> does not declare "${locale}"`);
+    if (!html.includes(htmlTag(locale))) error(`${route}: <html> does not declare "${locale}"`);
 
     /* The messages have to be set before the app's modules run, or the page turns English once it mounts. */
     const messages = html.match(
@@ -717,7 +724,8 @@ function auditTranslation(locale, routes) {
     const isIndexed = route !== shell && INDEXED_TRANSLATIONS.includes(locale);
     if (!isIndexed && !htmlHasNoindexDirective(html)) error(`${route}: must be noindex`);
 
-    for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"/][^"]*|\/)"/g)) {
+    for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"/][^"]*|\/)"[^>]*>/g)) {
+      if (/\bhreflang=/i.test(tag)) continue; // the language switcher's, checked with every page's links
       if (canonicalPagePath(href) === href && !href.endsWith("/") && !/[?#]/.test(href)) continue; // a static file
       if (!href.startsWith(`${prefix}/`)) error(`${route}: link leaves the "${locale}" pages: ${href}`);
     }
