@@ -1,20 +1,23 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * US 7,280,286 B2, Example 6 (Table 6 and Fig. 11). The prescription is in millimetres as printed.
- * It is the only one of the patent's seven examples with 15 elements in 13 groups, and it follows the
- * section in Nikon's October 2006 lens brochure to 0.012 mm rms over 28 surface vertices.
+ * US 7,280,286 B2, Example 6 (Table 6 and Fig. 11), by Satoshi Hayakawa for Nikon Corporation.
+ * Dimensions are in millimetres as printed. Among the seven examples, only Example 6 has Nikon's
+ * 15-element, 13-group construction. It matches Nikon's October 2006 section to 0.012 mm RMS
+ * across 28 surface vertices. The two bonded aspherical resin layers are modelled separately.
  *
  * Table 6 gives zoom spacings at 18.5, 50 and 131 mm. The 24 intermediate rows are calculated for a
  * fixed image plane, with G3 and G5 moving as one unit as the patent states. The back focus is not
  * printed; the calculated values reproduce the printed conditions f12W/X1 = -0.336 and X1/fW = 3.105.
- * The f-numbers 3.6, 4.9 and 5.9 are printed; the others are calculated from a smoothly changing iris.
+ * Table 6 gives f/3.6, f/4.9 and f/5.9. The intermediate f-numbers follow a smoothly changing iris.
+ * The iris radius at each station is calculated from its f-number.
  * The patent places the iris 0.4 mm ahead of S15, moving with G3, so D14 is split at the iris.
  * G2 first moves 0.66 mm toward the image, then toward the subject, as its curved arrow in Fig. 11 shows;
- * with the printed widening of the G3-G4 gap no path holds focus near the wide end without that turn.
+ * the printed widening of the G3–G4 gap requires that turn to hold focus near the wide end.
  *
  * Clear radii follow the glass outlines in Nikon's section. L22 nests in the rear hollow of L21, and L23
- * and L24 nearly touch at the rim there, so the gap sag fraction is 0.98 (about 0.15 and 0.01 mm of air).
+ * and L24 nearly touch at the rim there. Allowing 98% of the axial air gap for surface sag preserves
+ * these clear radii with about 0.15 mm and 0.01 mm of air at the respective rims.
  * The prescription covers infinity focus.
  */
 const LENS_DATA = {
@@ -28,7 +31,13 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["nikon-f"],
     imageFormat: "aps-c",
-    specs: ["15 ELEMENTS / 13 GROUPS", "DESIGN f = 18.5–131 mm", "DESIGN F/3.6–5.9", "1 ED / 2 HYBRID ASPHERICAL"],
+    specs: [
+      "15 ELEMENTS / 13 GROUPS",
+      "DESIGN f = 18.5–131 mm",
+      "DESIGN F/3.6–5.9",
+      "2 ASPHERICAL ELEMENTS",
+      "1 ED ELEMENT",
+    ],
     elementCount: 15,
     groupCount: 13,
     focalLengthMm: { marketing: [18, 135], design: [18.5, 131] },
@@ -49,7 +58,7 @@ const LENS_DATA = {
     {
       id: 1,
       name: "L11a",
-      label: "Element 1",
+      label: "Element L11a",
       type: "Negative Meniscus",
       nd: 1.801,
       vd: 35,
@@ -61,7 +70,7 @@ const LENS_DATA = {
     {
       id: 2,
       name: "L11b",
-      label: "Element 2",
+      label: "Element L11b",
       type: "Biconvex Positive",
       nd: 1.48749,
       vd: 70.5,
@@ -73,7 +82,7 @@ const LENS_DATA = {
     {
       id: 3,
       name: "L12",
-      label: "Element 3",
+      label: "Element L12",
       type: "Positive Meniscus",
       nd: 1.6968,
       vd: 55.5,
@@ -85,7 +94,7 @@ const LENS_DATA = {
       id: 4,
       name: "L21r",
       label: "L21 resin layer",
-      type: "Aspherical Resin Layer",
+      type: "Hybrid Aspheric Resin Layer (1× Asph)",
       nd: 1.55389,
       vd: 38.1,
       focalLengthMm: -2309.8,
@@ -96,30 +105,30 @@ const LENS_DATA = {
     {
       id: 5,
       name: "L21",
-      label: "Element 4",
+      label: "Element L21",
       type: "Negative Meniscus",
       nd: 1.7725,
       vd: 49.6,
       focalLengthMm: -22.516,
       glass: "J-LASF016 (HIKARI catalog equivalent; production supplier unspecified)",
-      role: "Strong front negative meniscus of G2; carries the first aspherical layer.",
+      role: "Supplies most of the negative power of the hybrid aspherical element at the front of G2.",
       cemented: "H1",
     },
     {
       id: 6,
       name: "L22",
-      label: "Element 5",
+      label: "Element L22",
       type: "Biconcave Negative",
       nd: 1.7859,
       vd: 44.2,
       focalLengthMm: -25.955,
       glass: "S-LAH51 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Second negative element of G2.",
+      role: "Adds negative power to G2 and nests inside the concave rear face of L21.",
     },
     {
       id: 7,
       name: "L23",
-      label: "Element 6",
+      label: "Element L23",
       type: "Biconvex Positive",
       nd: 1.84666,
       vd: 23.8,
@@ -130,7 +139,7 @@ const LENS_DATA = {
     {
       id: 8,
       name: "L24",
-      label: "Element 7",
+      label: "Element L24",
       type: "Biconcave Negative",
       nd: 1.79952,
       vd: 42.2,
@@ -141,7 +150,7 @@ const LENS_DATA = {
     {
       id: 9,
       name: "L31",
-      label: "Element 8",
+      label: "Element L31",
       type: "Biconvex Positive",
       nd: 1.64,
       vd: 60.1,
@@ -152,7 +161,7 @@ const LENS_DATA = {
     {
       id: 10,
       name: "L32a",
-      label: "Element 9",
+      label: "Element L32a",
       type: "Biconvex Positive",
       nd: 1.48749,
       vd: 70.5,
@@ -164,7 +173,7 @@ const LENS_DATA = {
     {
       id: 11,
       name: "L32b",
-      label: "Element 10",
+      label: "Element L32b",
       type: "Negative Meniscus",
       nd: 1.84666,
       vd: 23.8,
@@ -176,40 +185,42 @@ const LENS_DATA = {
     {
       id: 12,
       name: "L41",
-      label: "Element 11",
+      label: "Element L41",
       type: "Biconcave Negative",
       nd: 1.7725,
       vd: 49.6,
       focalLengthMm: -18.292,
       glass: "J-LASF016 (HIKARI catalog equivalent; production supplier unspecified)",
-      role: "Negative front element of G4.",
+      role: "Provides the negative power of G4, which moves between the linked positive groups.",
     },
     {
       id: 13,
       name: "L42",
-      label: "Element 12",
+      label: "Element L42",
       type: "Positive Meniscus",
       nd: 1.84666,
       vd: 23.8,
       focalLengthMm: 37.551,
       glass: "J-SF03 (HIKARI catalog equivalent; production supplier unspecified)",
-      role: "High-dispersion positive meniscus behind a thin air gap; corrects the color of L41.",
+      role: "High-dispersion positive meniscus that helps balance the colour of L41 across a 0.09 mm air gap.",
     },
     {
       id: 14,
       name: "L51",
-      label: "Element 13",
+      label: "Element L51",
       type: "Biconvex Positive",
       nd: 1.49782,
       vd: 82.6,
       focalLengthMm: 40.648,
       glass: "J-FKH1 (HIKARI catalog equivalent; production supplier unspecified)",
-      role: "The lens's ED element, at the front of G5.",
+      apd: "inferred",
+      apdNote: "Nikon's construction drawing marks L51 as the ED element.",
+      role: "Converging ED element at the front of G5.",
     },
     {
       id: 15,
       name: "L52",
-      label: "Element 14",
+      label: "Element L52",
       type: "Biconvex Positive",
       nd: 1.48749,
       vd: 70.5,
@@ -221,7 +232,7 @@ const LENS_DATA = {
       id: 16,
       name: "L53r",
       label: "L53 resin layer",
-      type: "Aspherical Resin Layer",
+      type: "Hybrid Aspheric Resin Layer (1× Asph)",
       nd: 1.55389,
       vd: 38.1,
       focalLengthMm: 871.698,
@@ -232,13 +243,13 @@ const LENS_DATA = {
     {
       id: 17,
       name: "L53",
-      label: "Element 15",
+      label: "Element L53",
       type: "Negative Meniscus",
       nd: 1.801,
       vd: 35,
       focalLengthMm: -37.42,
       glass: "J-LAF016 (HIKARI catalog equivalent; production supplier unspecified)",
-      role: "Rear negative meniscus; carries the second aspherical layer.",
+      role: "Rear negative meniscus of G5 and substrate of the second hybrid asphere.",
       cemented: "H2",
     },
   ],
@@ -250,7 +261,7 @@ const LENS_DATA = {
     { label: "4", R: 58.3431, d: 5.1, sd: 22.5, medium: 3 },
     { label: "5", R: 612.9255, sd: 22.3 },
     {
-      label: "6",
+      label: "6A",
       R: 62.8256,
       d: 0.15,
       sd: 15.3,
@@ -280,7 +291,7 @@ const LENS_DATA = {
     { label: "26", R: 53.6511, d: 5.2, sd: 11.3, medium: 15 },
     { label: "27", R: -25.5245, d: 1.2, sd: 11.5 },
     {
-      label: "28",
+      label: "28A",
       R: -24.8022,
       d: 0.09,
       sd: 11,
@@ -326,12 +337,12 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 1e15,
     description:
-      "Infinity focus only. The patent focuses by moving G2 toward the object but gives no near-focus spacings. The production lens focuses to 0.45 m.",
+      "Infinity focus only. The patent describes moving G2 toward the subject for closer focus. Nikon specifies a minimum focus distance of 0.45 m.",
   },
 
   gaps: {
     5: {
-      label: "G1 to G2",
+      label: "D5 · G1 to G2",
       values: [
         [1.9, 1.9],
         [2.4274, 2.4274],
@@ -363,7 +374,7 @@ const LENS_DATA = {
       ],
     },
     14: {
-      label: "G2 to iris",
+      label: "D14 · G2 to iris",
       values: [
         [21.73, 21.73],
         [20.3921, 20.3921],
@@ -395,7 +406,7 @@ const LENS_DATA = {
       ],
     },
     19: {
-      label: "G3 to G4",
+      label: "D19 · G3 to G4",
       values: [
         [2.56, 2.56],
         [3.0691, 3.0691],
@@ -427,7 +438,7 @@ const LENS_DATA = {
       ],
     },
     23: {
-      label: "G4 to G5",
+      label: "D23 · G4 to G5",
       values: [
         [12.81, 12.81],
         [12.3009, 12.3009],
@@ -459,7 +470,7 @@ const LENS_DATA = {
       ],
     },
     30: {
-      label: "Back focus",
+      label: "Back focus · S30 to image",
       values: [
         [38.0702, 38.0702],
         [39.0652, 39.0652],
@@ -492,20 +503,20 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7 },
+  aperture: { fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 38, blades: 7, bladeRoundedness: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },
-    { text: "G2", fromSurface: "6", toSurface: "14" },
+    { text: "G2 (focus)", fromSurface: "6A", toSurface: "14" },
     { text: "G3", fromSurface: "15", toSurface: "19" },
     { text: "G4", fromSurface: "20", toSurface: "23" },
     { text: "G5", fromSurface: "24", toSurface: "30" },
   ],
   doublets: [
     { text: "C1", fromSurface: "1", toSurface: "3" },
-    { text: "H1", fromSurface: "6", toSurface: "8" },
+    { text: "H1", fromSurface: "6A", toSurface: "8" },
     { text: "C2", fromSurface: "17", toSurface: "19" },
-    { text: "H2", fromSurface: "28", toSurface: "30" },
+    { text: "H2", fromSurface: "28A", toSurface: "30" },
   ],
 
   layout: { scFill: 0.56, yScFill: 0.62 },
