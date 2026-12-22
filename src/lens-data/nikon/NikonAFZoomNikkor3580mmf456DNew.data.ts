@@ -94,7 +94,7 @@ const LENS_DATA = {
       nd: 1.51823,
       vd: 59,
       focalLengthMm: 55.385,
-      glass: "S-NSL3 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "E-C3 (HOYA catalog equivalent; production supplier unspecified)",
       role: "Positive meniscus that adds convergence before the cemented pair.",
     },
     {

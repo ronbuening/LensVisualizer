@@ -56,7 +56,7 @@ The first glass in G2 begins converging the beam directly behind the iris. Its s
 
 ### L5 — Positive Meniscus
 
-nd = 1.51823, νd = 59.0. Glass equivalent S-NSL3 (Ohara). f = +55.39 mm.
+nd = 1.51823, νd = 59.0. Glass equivalent E-C3 (HOYA). f = +55.39 mm.
 
 L5 adds positive power before the doublet. Its higher Abbe number keeps its contribution to primary color smaller for a given power.
 
@@ -81,7 +81,7 @@ L8 provides the final positive refraction. Its more strongly curved rear face ca
 | L1, L2   |   1.83400 |      37.2 | Hikari J-LASF010   |
 | L3       |   1.80518 |      25.4 | Hikari J-SF6       |
 | L4       |   1.72000 |      50.3 | Hikari J-LAK10     |
-| L5       |   1.51823 |      59.0 | Ohara S-NSL3       |
+| L5       |   1.51823 |      59.0 | HOYA E-C3          |
 | L6       |   1.51680 |      64.1 | Hikari J-BK7A      |
 | L7       |   1.80610 |      33.3 | Hikari J-LASFH6    |
 | L8       |   1.58913 |      61.2 | Hikari J-SK5       |
@@ -91,6 +91,25 @@ The patent gives d-line indices and Abbe numbers. The listed catalog curves appr
 ## Focus Mechanism
 
 The model covers infinity focus throughout the zoom range. The patent gives no near-focus spacings or reproduction ratio and does not state which group focuses. MIR lists a minimum object-to-film distance of 0.35 m and a maximum reproduction ratio of about 1:3.6 for the production lens. [MIR production specifications](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF3580mm/index.htm)
+
+## Conditional Expressions
+
+The bounds constrain the focal lengths of G1 and G2, the shapes of L2, L3 and L8, and the air gap from the L6–L7 doublet to L8. They also set minimum d-line indices for L1 and L2 and constrain the doublet’s thickness ratio, refractive-index difference and Abbe-number difference. [Patent, columns 6–12 and 18](https://patents.google.com/patent/US5539581A/en)
+
+| Condition                              | Required value                                      | Example value |
+| -------------------------------------- | --------------------------------------------------- | ------------: |
+| (1) $\lvert f_1 \rvert/\sqrt{f_w f_t}$ | $0.65 \le \lvert f_1 \rvert/\sqrt{f_w f_t} \le 1.0$ |         0.957 |
+| (2) $q_2$                              | $-1 < q_2 \le 0$                                    |         −0.25 |
+| (3) $f_2/\lvert f_1 \rvert$            | $0.7 \le f_2/\lvert f_1 \rvert \le 0.95$            |         0.777 |
+| (4) $d_{78}/f_w$                       | $0.1 \le d_{78}/f_w \le 0.25$                       |         0.174 |
+| (5) $q_3$                              | $0 \le q_3 \le 1.1$                                 |          0.85 |
+| (6) $q_8$                              | $-1 \le q_8 \le 0$                                  |         −0.33 |
+| (7) $n_1$, $n_2$                       | $n_1 > 1.6$, $n_2 > 1.6$                            |  1.834, 1.834 |
+| (8) $d_7/d_{67}$                       | $d_7/d_{67} < 0.55$                                 |           0.2 |
+| (9) $N_n-N_p$                          | $N_n-N_p \ge 0.1$                                   |         0.289 |
+| (10) $\nu_{dp}-\nu_{dn}$               | $\nu_{dp}-\nu_{dn} \ge 10$                          |          30.9 |
+
+The prescription satisfies all ten bounds. For condition (10), Table 1 gives 30.9, while the rounded Abbe numbers printed for L6 and L7 give $64.1 - 33.3 = 30.8$.
 
 ## Sources
 

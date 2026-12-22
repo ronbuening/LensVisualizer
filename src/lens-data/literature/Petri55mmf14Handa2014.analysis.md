@@ -18,7 +18,9 @@ share this prescription remains unresolved. [FA-1 booklet][booklet] · [FT manua
 [FA-1 manual][fa1] · [Petri accessory guide][accessories]
 
 M42 MOUNT SPIRAL dates the C.C. Auto to 1967 and credits its design to Kunio Shimada (島田邦夫), citing the Petri wiki
-and an interview with a former employee. The blog’s section is traced from the FA-1 booklet. [M42 MOUNT SPIRAL][spiral]
+and an interview with a former employee. It reports six aperture blades for the C.C. Auto. The blog’s section is
+traced from the FA-1 booklet. [M42 MOUNT SPIRAL][spiral]
+The FA-1 manual gives no blade count for the EE version. [FA-1 manual][fa1]
 
 ## Reconstruction Status
 
@@ -32,9 +34,9 @@ and an interview with a former employee. The blog’s section is traced from the
   and the f-stop list follows the f/1.4 column and shared stops in the FA-1 manual’s depth-of-field table.
   [Petri lens table][table] · [FA-1 booklet][booklet] · [FA-1 depth-of-field table][stops]
 
-The prescription traces to an effective focal length of 56.61 mm at f/1.40. Its paraxial back focus is 37.9713 mm,
-0.0025 mm shorter than the listed image-plane spacing. A chief ray at about 21.3° reaches the corner of a 24 × 36 mm
-frame. At f/1.4, about 24% of the sampled pupil passes the rims at that field angle.
+The prescription traces to an effective focal length of 56.61 mm at the nominal f/1.4 setting. Its paraxial back
+focus is 37.9713 mm, 0.0025 mm shorter than the listed image-plane spacing. A chief ray at about 21.3° reaches the
+corner of a 24 × 36 mm frame. At f/1.4, about 24% of the sampled pupil passes the rims at that field angle.
 
 ## Optical Architecture
 
@@ -69,6 +71,9 @@ Schott’s.
 The table gives one set of spacings and the model traces it at infinity. Petri’s FA-1 manual describes manual
 focusing and gives depth-of-field figures down to 0.6 m for the standard lenses.
 [FA-1 depth-of-field table][stops]
+
+Petri’s accessory guide gives a minimum focus distance of two feet for the automatic 55 mm f/1.4.
+[Petri accessory guide][accessories]
 
 ## Sources
 

@@ -17,7 +17,7 @@ spacings on either side of the stop, and the listed back focus. Dimensions are r
 | Quantity at infinity             |    Source table |               Model |
 | -------------------------------- | --------------: | ------------------: |
 | Focal length                     | 55 mm (heading) | 56.609 mm effective |
-| Aperture                         |           f/1.4 |              f/1.40 |
+| Nominal aperture                 |           f/1.4 |              f/1.40 |
 | First to last glass vertex       | 56.190 mm (sum) |           56.190 mm |
 | Back focus                       |      37.9738 mm | 37.9713 mm paraxial |
 | Last glass vertex to image plane |      37.9738 mm |          37.9738 mm |
@@ -32,16 +32,16 @@ elements resolve to catalog curves: Sumita BASF8, LAK13, SF15, LAKN12 and LAKN10
 The clear semi-diameters in surface order are 20.5, 20.5, 18.6, 18.6, 13.3, 12.8, 16.1, 16.1, 16.7, 16.7, 18.0,
 and 18.0 mm. They come from the FA-1 booklet section, with a reading uncertainty of about 0.15 mm. The greatest
 semi-diameter belongs to the front element. The concave surfaces adjacent to the stop were measured at the ends
-of their drawn curves. The geometry check found no surface errors, and the aperture check found no rim limit at
-the stated f-number. [FA-1 booklet section][booklet]
+of their drawn curves. The geometry check found no surface errors. [FA-1 booklet section][booklet]
 
 The model keeps the listed iris plane 27.82 mm behind the first vertex. The drawn blades sit about 2 mm farther
 back. The paraxial stop radius for f/1.4 is 12.98 mm, and the exact axial ray for that f-number reaches the stop
 at 12.59 mm. The f-stop list extends to f/16, as in Petri’s depth-of-field table. [FA-1 depth-of-field table][stops]
 
-At a 21.63 mm image height, the axial marginal ray and the corner chief ray clear every rim. The outermost rays
-of the corner bundle are vignetted, with about 24% geometric pupil transmission at f/1.4. A 35 mm frame check
-reaches the full corner and finds no undersized image circle.
+The nominal f/1.4 axial marginal ray clears every rim. With the iris fully open, S8 limits the axial beam to about
+f/1.43 and passes 95.7% of the axial pupil area. The chief ray to the 21.63 mm image height also clears every rim.
+The outermost rays of the corner bundle are vignetted, with about 24% geometric pupil transmission at f/1.4.
+A 35 mm frame check reaches the full corner and finds no undersized image circle.
 
 ## Product Identification
 
@@ -60,6 +60,8 @@ of its optical role.
 2026-12-22 rim review:
 
 - The rims were compared again with the FA-1 booklet section; none changed.
+- The FA-1 booklet section shows a short cylindrical edge on L3 before the bevel. The model joins the two rims
+  with a single straight edge. [FA-1 booklet section][booklet]
 
 ## Remaining Questions
 

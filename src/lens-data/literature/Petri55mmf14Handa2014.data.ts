@@ -33,7 +33,7 @@ const LENS_DATA = {
       title: "レンズ計算で見るペトリのレンズ",
       year: 2014,
       publisher: "petri @ ウィキ",
-      locator: "55mm F1.4 table",
+      locator: "55mm F1.4 table; data from Handa, edited by the wiki",
       url: "https://w.atwiki.jp/petri/pages/243.html",
     },
   },
