@@ -169,7 +169,7 @@ Sagittal/tangential values at 60% field follow.
 Weaker-direction mean absolute errors below pair 0–90% / 50–90% (10 / 5 points).
 The archived [Nikon](https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_50mmf18s/img/mtf.jpg)
 and [LABORI](https://labori.jp/en/reviews/nikkor-z-50mm-f18-s/) readings retain the lower
-curve only. Separate external S/T errors, 100%, Nikon 45 and corrected LABORI comparisons are
+curve only. Separate external S/T error sweeps, archived 100% samples, Nikon 45 and corrected LABORI comparisons are
 unavailable. Uncorrected LABORI 30 is center only, .881 against .897 for all four trials.
 
 | Trial | Nikon 10 | Nikon 30 | LABORI 10 | LABORI 45 |
@@ -184,3 +184,24 @@ unavailable. Uncorrected LABORI 30 is center only, .881 against .897 for all fou
 At 60%, the lower 30 lp/mm curve moves from .455 to .652 at design focus and .500 to
 .707 at −5 µm. At 0.4 m, holding the baseline −175.221 µm gives .351 → .452.
 Reoptimizing to −173.023 µm gives .439. No focus shift or aperture fit enters the prescription.
+
+**Independent Nikon chart check at infinity.** The linked 1000 × 789 JPEG labels solid S
+and dashed M (tangential). Using x = 119–935 for 0–21.63 mm and y = 615–18 for 0–1,
+60% field lands at x ≈ 609. Adjacent dashes bracket that column. Stroke centers near
+y = 40/46 and 151/183 give S/T ≈ .963/.953 at 10 and .777/.724 at 30 lp/mm
+(allow about .006 for half a stroke). The last visible strokes near x = 932 give
+roughly .84/.93 and .53/.60. Both weaker directions switch to sagittal near the edge.
+
+Signed 60% residuals below use the archived optimized simulations above minus these fresh
+chart readings. Each triple gives S / T / weaker, taking the minimum independently in
+each pair. The chart supplies no 45 lp/mm or close-focus reference.
+
+| Trial | 10 lp/mm | 30 lp/mm |
+| --- | --- | --- |
+| Catalog | −.104 / −.229 / −.229 | −.181 / −.126 / −.128 |
+| S5 | −.067 / −.114 / −.114 | −.058 / −.002 / −.005 |
+| S13 | −.049 / −.136 / −.136 | −.113 / −.041 / −.060 |
+| Both | +.003 / +.006 / +.006 | +.038 / +.115 / +.091 |
+
+The two-mask trial matches the 10 lp/mm strokes within reading precision while
+overpredicting tangential contrast at 30. Neither observation establishes land clearance.

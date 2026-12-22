@@ -110,3 +110,11 @@ The archived Canon chart has sorted 30 lp/mm pairs at both zoom ends, without a 
 Mean absolute error over 0–100% / 50–90% field is .0234/.0259 unchanged at wide and
 .0363/.0266 → .0432/.0431 at tele. The tele lower curve alone changes .0424/.0413 → .0464/.0474.
 The chart penalty is retained because the source independently specifies both diameter and position.
+
+**Independent source check.** Directly inspected the [USPTO scan](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20200257181),
+PDF pp. 14–15, Numerical Example 1 ¶0063. The surface table fixes d20 at 3.52 mm.
+The three d21 entries read 7.04, 1.27 and −1.05 mm. The effective diameter table
+explicitly separates S21 “Flare cutting stop” (25.93, 22.49, 21.91 mm) from S14
+“Fno stop” (16.52, 20.93, 26.65 mm). Recomputing tele clearance as
+30.487 − √(30.487² − 10.955²) − 1.05 gives +0.98625 mm. These three stations
+confirm the existing schedule. Intermediate diameters remain interpolated.
