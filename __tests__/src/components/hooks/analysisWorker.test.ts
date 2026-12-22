@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createAnalysisJobHandler, createAnalysisScheduler } from "../../../../src/components/hooks/analysis.worker.js";
 import {
   analysisJobKey,
+  analysisJobState,
   AnalysisWorkerClient,
   type AnalysisComputeMessage,
   type AnalysisMethod,
@@ -10,14 +11,22 @@ import {
 } from "../../../../src/components/hooks/analysisWorkerClient.js";
 import { buildCanonicalLens, buildLens, canonicalLensFromRuntime } from "../../../../src/optics/buildLens.js";
 import {
+  analysisJobs,
+  analysisSectionAvailability,
+  createAnalysisComputationContext,
   createAnalysisRequest,
   computeLongitudinalChromaticFocus,
   MARGINAL_PUPIL_FRACTIONS,
 } from "../../../../src/optics/analysis.js";
 import { prepareRuntimeState, stateWithZ } from "../../../../src/optics/optics.js";
+import { createPerspectiveTraceContext } from "../../../../src/optics/perspective.js";
 import * as fieldGeometry from "../../../../src/optics/fieldGeometry.js";
-import { buildSimplePositiveElementLens } from "../../optics/testLensFixtures.js";
-import { createTemplate } from "../../../../src/lensBuilder/draft.js";
+import { build, buildFacingFlatMirrorsLens, buildSimplePositiveElementLens } from "../../optics/testLensFixtures.js";
+import * as movementSupport from "../../../../src/optics/analysis/analysisMovementSupport.js";
+import { createTemplate, validateDraft } from "../../../../src/lensBuilder/draft.js";
+
+import { CATALOG_CONSTRUCTION_FIXTURES } from "../../optics/constructionFixtures.js";
+import { projectAnalysisResult, type AnalysisResult } from "../../../../src/components/hooks/analysisTransport.js";
 
 function job(id: number, method: AnalysisMethod, focusT: number): AnalysisComputeMessage<AnalysisMethod> {
   return {
@@ -33,7 +42,8 @@ function job(id: number, method: AnalysisMethod, focusT: number): AnalysisComput
       currentPhysStopSD: 5,
       perspective: null,
     },
-  };
+    // TypeScript stops matching a union-typed `method` against the per-method message union past 25 methods.
+  } as AnalysisComputeMessage<AnalysisMethod>;
 }
 
 describe("AnalysisWorkerClient", () => {
@@ -74,6 +84,218 @@ describe("AnalysisWorkerClient", () => {
 
 describe("analysis worker scheduler", () => {
   afterEach(() => vi.restoreAllMocks());
+
+  it("passes both refractive field focus replies through unchanged", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["sonnar-50f15"]);
+    const context = createAnalysisComputationContext({
+      preparedState: prepareRuntimeState(lens, 0, 0),
+      currentEPSD: lens.EP.epSD,
+      currentPhysStopSD: lens.stopPhysSD,
+      dynamicEFL: lens.EFL,
+    });
+    const bundle = context.computeFieldCurvatureBundle();
+    const chromatic = context.computeChromaticFieldFocusSummary();
+    expect(bundle.fieldCurvature).toBeTruthy();
+    expect(chromatic.summary).toBeTruthy();
+    expect(projectAnalysisResult("computeFieldCurvatureBundle", bundle)).toBe(bundle);
+    expect(projectAnalysisResult("computeChromaticFieldFocusSummary", chromatic)).toBe(chromatic);
+  });
+
+  it.each(["nikon-reflex-nikkor-500mm-f8-new", "sonnar-50f15"])(
+    "projects the correct coma reply shape for %s",
+    (key) => {
+      const lens = build(CATALOG_CONSTRUCTION_FIXTURES[key]);
+      const compute = vi.spyOn(analysisJobs, "computeComaAnalysis");
+      const run = createAnalysisJobHandler(buildCanonicalLens(structuredClone(canonicalLensFromRuntime(lens))));
+      const method = "computeComaAnalysis";
+      const reply = run({
+        method,
+        state: {
+          ...job(1, method, 0).state,
+          currentEPSD: lens.EP.epSD,
+          currentPhysStopSD: lens.stopPhysSD,
+          dynamicEFL: lens.EFL,
+        },
+      }) as AnalysisResult<typeof method>;
+      expect(compute).toHaveBeenCalledOnce();
+      const source = compute.mock.results[0].value;
+      const fields = [
+        ["meridionalComa", reply.meridionalComa, source.meridionalComa],
+        ["sagittalComa", reply.sagittalComa, source.sagittalComa],
+        ["center spot", reply.pointCloudPreview?.fields[0], source.pointCloudPreview?.fields[0]],
+      ] as const;
+      const counts = [
+        "obstructedSampleCount",
+        "straySampleCount",
+        "clippedSampleCount",
+        "blockedSampleCount",
+        "unaimedSampleCount",
+      ] as const;
+      for (const [name, actual, full] of fields) {
+        expect(actual, name).toBeTruthy();
+        if (lens.isFoldedOptics) {
+          expect(actual?.reference, name).toBe("annulus-pair");
+          for (const count of counts) expect(actual?.[count], name).toBe(full?.[count]);
+        } else {
+          for (const extra of [
+            "reference",
+            ...counts,
+            "evenOuterDeltaMm",
+            "outerPairPupilFraction",
+            "chiefIntercept",
+          ]) {
+            expect(Object.hasOwn(actual!, extra), name + "." + extra).toBe(false);
+          }
+        }
+      }
+      if (lens.isFoldedOptics) {
+        expect(reply.pointCloudPreview?.fields[0]).toMatchObject({
+          sampleCount: 121,
+          obstructedSampleCount: 25,
+          straySampleCount: 24,
+          clippedSampleCount: 0,
+        });
+        expect(reply.meridionalComa?.obstructedSampleCount).toBe(29);
+        expect(reply.meridionalComa?.straySampleCount).toBe(2);
+        for (const fan of ["meridionalComa", "sagittalComa"] as const) {
+          expect(reply[fan]?.evenOuterDeltaMm).toBe(source[fan].evenOuterDeltaMm);
+          expect(reply[fan]?.outerPairPupilFraction).toBe(source[fan].outerPairPupilFraction);
+          expect(reply[fan]?.outerPairPupilFraction).toBeGreaterThan(0);
+        }
+      } else {
+        expect(reply.pointCloudPreview?.fields[0]).not.toHaveProperty("sampleCount");
+      }
+    },
+  );
+
+  it("delivers a missing exit-pupil position, shift and reason through the worker", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["nikon-reflex-nikkor-c-500mm-f8"]);
+    const run = createAnalysisJobHandler(buildCanonicalLens(structuredClone(canonicalLensFromRuntime(lens))));
+    const method = "computeBothPupilAberrationProfiles";
+    const reply = structuredClone(
+      run({
+        method,
+        state: {
+          ...job(1, method, 0).state,
+          currentEPSD: lens.EP.epSD,
+          currentPhysStopSD: lens.stopPhysSD,
+          dynamicEFL: lens.EFL,
+        },
+      }),
+    ) as AnalysisResult<typeof method>;
+    expect(reply.xp.samples.at(-1)).toMatchObject({
+      fieldFrac: 1,
+      xpZRelLastSurf: null,
+      xpShiftMm: null,
+      reason: "incomplete-annulus-pair",
+    });
+    expect(reply.maxAbsXpShiftMm).toBe(0.08249011506538295);
+  });
+
+  it("refuses axial coma in the worker for a side-focus mirror", () => {
+    const lens = build(CATALOG_CONSTRUCTION_FIXTURES["reference-newtonian-side-focus"]);
+    const run = createAnalysisJobHandler(buildCanonicalLens(structuredClone(canonicalLensFromRuntime(lens))));
+    const compute = vi.spyOn(analysisJobs, "computeComaAnalysis");
+    expect(() => run(job(1, "computeComaAnalysis", 0))).toThrow(
+      expect.objectContaining({
+        name: "AnalysisSectionUnavailableError",
+        section: "coma",
+        message: "Coma analysis requires an axial image plane on a folded optical path.",
+      }),
+    );
+    expect(compute).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { path: "a mirror", type: "reflect" },
+    { path: "a blocking surface", type: "block" },
+  ] as const)("refuses the shifted combined perspective job for $path when only coma reopens", ({ type }) => {
+    const draft = createTemplate();
+    draft.surfaces = draft.surfaces.map((surface) => (surface.label === "STO" ? { ...surface, sd: 5 } : surface));
+    draft.surfaces.unshift({ label: "MASK", R: "flat", d: 1, sd: 1, interaction: { type } });
+    const validated = validateDraft(draft);
+    if (!validated.ok) throw new Error(validated.issues.join("\n"));
+    const lens = validated.lens;
+    const pose = createPerspectiveTraceContext({
+      preparedState: prepareRuntimeState(lens, 0, 0),
+      movement: { shiftMm: 1, tiltDeg: 0 },
+    });
+    const refused = ["field-curvature", "chromatic", "distortion", "vignetting"] as const;
+    const realAvailability = movementSupport.analysisSectionAvailability;
+    vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) => {
+      const availability = realAvailability(section, pose, lens);
+      return refused.some((id) => id === section)
+        ? {
+            ...availability,
+            available: false,
+            mode: "unavailable",
+            unsupportedPath: "folded-clear",
+            reason: "Fixture refusal",
+          }
+        : availability;
+    });
+    expect(analysisSectionAvailability("coma", pose, lens)).toMatchObject({ available: true, mode: "perspective" });
+    expect(analysisSectionAvailability("field-curvature", pose, lens).available).toBe(false);
+
+    const handle = createAnalysisJobHandler(lens);
+    const method = "computePerspectiveFieldAberrations";
+    const state = analysisJobState(job(1, method, 0).state, pose);
+    expect(() => handle({ method, state })).toThrow(
+      expect.objectContaining({
+        name: "AnalysisSectionUnavailableError",
+        message: "Fixed-sensor field analysis is not available for this optical path while tilt or shift is active.",
+      }),
+    );
+  });
+
+  it("refuses only the annular stop when sequential worker lenses are rebuilt from their canonical input", () => {
+    const handleLens = (innerSd: number) => {
+      const draft = createTemplate();
+      draft.surfaces = draft.surfaces.map((surface) => (surface.label === "STO" ? { ...surface, innerSd } : surface));
+      const canonical = canonicalLensFromRuntime(buildLens(draft));
+      return createAnalysisJobHandler(buildCanonicalLens(structuredClone(canonical)));
+    };
+    const compute = vi.spyOn(analysisJobs, "computeSphericalAberration");
+    const spherical = job(1, "computeSphericalAberration", 0);
+    expect(() => handleLens(2)(spherical)).toThrow(
+      "This analysis section is not available for a centrally obstructed stop yet.",
+    );
+    expect(compute).not.toHaveBeenCalled();
+    handleLens(0)(spherical);
+    expect(compute).toHaveBeenCalledOnce();
+    expect(compute.mock.calls[0][0].preparedGeometry.lens.flags.isFoldedOptics).toBe(false);
+  });
+
+  it.each(["chromatic", "field-curvature"] as const)(
+    "requires %s before requesting chromatic field focus",
+    (refused) => {
+      const realAvailability = movementSupport.analysisSectionAvailability;
+      vi.spyOn(movementSupport, "analysisSectionAvailability").mockImplementation((section, pose, lens) => {
+        const availability = realAvailability(section, pose, lens);
+        return section === refused
+          ? {
+              ...availability,
+              available: false,
+              mode: "unavailable",
+              unsupportedPath: "folded-annular",
+              reason: "Fixture refusal",
+            }
+          : availability;
+      });
+      const lens = buildFacingFlatMirrorsLens();
+      const compute = vi.spyOn(analysisJobs, "computeFieldCurvatureBundle");
+      const handle = createAnalysisJobHandler(lens);
+      const expected = analysisSectionAvailability(refused, null, lens);
+      expect(() => handle(job(1, "computeChromaticFieldFocusSummary", 0))).toThrow(
+        expect.objectContaining({
+          name: "AnalysisSectionUnavailableError",
+          section: refused,
+          message: expected.reason,
+        }),
+      );
+      expect(compute).not.toHaveBeenCalled();
+    },
+  );
 
   it("rejects collimated-only drawer jobs and omits the diagram LoCA spread for a finite lens", () => {
     const lens = buildLens({

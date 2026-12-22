@@ -35,3 +35,11 @@ Patent: US 3,632,190, Example 1
 ## 2026-10-29 — F-mount shape and fresh glass review
 
 Freshly inspected both halves of Fig.1 (PDF p2) and Example1 plus repeated claim2 table (PDF p5) in untracked `patents/US3632190.pdf`. All six modeled media agree with source nd/νd; the primary’s annulus and clear central plug duplicate one physical blank. L1 is 1.52450/59.6, so removed the misleading `patent525596` annotation. K5 remains a broad compatible curve proxy (current n(d)1.52249049, Δn−0.00200951), with no production supplier or melt identified. All six current curves remain compatible; no spectral coordinates changed. No source C/F/g or partial data are supplied. Fig.1 supports the existing zoned mirror/rear-corrector outlines. No cut or extension was invented on this folded path. Surface validation and nine actual SVG states pass with zero hidden trimming. Ordinary image-circle and aperture censuses explicitly skip folded paths; their sequential verdicts are not claimed for this lens. Source prescription, annular zones and optical hit order are unchanged.
+
+## 2026-12-21 — Declared source field
+
+No prescription edit. Added `projection: { kind: "rectilinear", fullFieldDeg: 5, maxTraceFieldDeg: 2.5 }`: the patent
+states "an angle of field of 5°" (abstract and description, reread in `patents/US3632190.pdf`). The stop is centrally
+obstructed, so the field had collapsed to 0° until the engine took it from the annulus reference rays; traced, it ran
+to 2.90°, past the format corner. The analysis field ends on the 21.65 mm corner at 2.46°, where the upper reference
+ray is already clipped and the height is the lower ray's alone. Both rays reach the image at the 1.5° the diagram draws.

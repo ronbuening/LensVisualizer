@@ -8,15 +8,24 @@ import { useMemo, useRef, useState } from "react";
 import type { RuntimeLens } from "../../../../types/optics.js";
 import type { MtfAxialVignetting, MtfRequestOptions, MtfResult } from "../../../../types/mtf.js";
 import { createAnalysisRequest } from "../../../../optics/analysis.js";
-import type { AnalysisComputationContext } from "../../../../optics/analysis.js";
+import type { AnalysisComputationContext, AnalysisRequest } from "../../../../optics/analysis.js";
 import type { PreparedOpticalState } from "../../../../optics/types.js";
-import { assessMtfDataLimitations, assessMtfSupport, resolveMtfSpectrum } from "../../../../optics/mtf.js";
+import {
+  assessMtfDataLimitations,
+  assessMtfSupport,
+  resolveMtfMethod,
+  resolveMtfSpectrum,
+} from "../../../../optics/mtf.js";
 import { isFiniteOnlyFocus } from "../../../../optics/optics.js";
 import { useMtfSweep } from "../../../hooks/useMtfApertureSweep.js";
 import { useMtfComputation } from "../../../hooks/useMtfComputation.js";
 import { useMtfDataWarning } from "../../../hooks/useMtfDataWarning.js";
 import { useSharedMtfPreferences } from "../../../../utils/state/useSharedMtfPreferences.js";
-import { resolveMtfPreferences, type MtfComparisonFNumber } from "../../../../utils/state/mtfPreferences.js";
+import {
+  resolveMtfPreferences,
+  type MtfComparisonFNumber,
+  type MtfPreferences,
+} from "../../../../utils/state/mtfPreferences.js";
 import {
   mtfApertureRequests,
   mtfZoomRequests,
@@ -29,6 +38,7 @@ import { mtfSweepFields, mtfSweepLabel } from "./mtfPresentation.js";
 export interface MtfSharedOptions {
   zoomSweepAvailable: boolean;
   comparisonFNumbers: readonly MtfComparisonFNumber[];
+  diffractionUnavailable?: string | null;
 }
 
 export interface MtfTabModelInput {
@@ -75,6 +85,57 @@ export function mtfSharedOptions(lenses: ReadonlyArray<{ L: RuntimeLens; fNumber
 }
 
 /**
+ * The charted MTF request's spectrum, options and support, from the reader's stored settings.
+ *
+ * The MTF tab and the field map both build their request here, so they ask the worker for the same result.
+ *
+ * @param preparedState - prepared lens state of the request
+ * @param request - analysis snapshot the options belong to
+ * @param preferences - resolved MTF settings
+ * @param movementActive - tilt or shift is applied, when the request carries no pose
+ * @returns resolved spectrum, worker options and whether the state can be charted
+ */
+export function useMtfChartRequest(
+  preparedState: PreparedOpticalState,
+  request: AnalysisRequest,
+  preferences: MtfPreferences,
+  movementActive = false,
+  comparisonDiffractionUnavailable?: string | null,
+) {
+  const spectrum = useMemo(
+    () => resolveMtfSpectrum(preparedState, preferences.spectrum, preferences.wavelengthNm),
+    [preparedState, preferences.spectrum, preferences.wavelengthNm],
+  );
+  const resolved = resolveMtfMethod(preparedState, preferences.method);
+  const diffractionUnavailable = comparisonDiffractionUnavailable ?? resolved.diffractionUnavailable;
+  const method = diffractionUnavailable ? "geometric" : resolved.method;
+  const options: MtfRequestOptions = useMemo(
+    () => ({
+      method,
+      ...(spectrum.spectrum === "single"
+        ? { spectrum: "single" as const, wavelengthNm: preferences.wavelengthNm }
+        : { spectrum: spectrum.spectrum }),
+      focus: preferences.focus,
+      maxGridSize: preferences.maxGridSize,
+      fieldFractions: mtfFieldFractions(preferences.fieldStepPercent),
+      movementActive: request.pose?.active ?? movementActive,
+    }),
+    [
+      method,
+      preferences.focus,
+      preferences.maxGridSize,
+      preferences.fieldStepPercent,
+      spectrum.spectrum,
+      preferences.wavelengthNm,
+      movementActive,
+      request.pose?.active,
+    ],
+  );
+  const support = useMemo(() => assessMtfSupport(request, options), [request, options]);
+  return { spectrum, options, support, diffractionUnavailable };
+}
+
+/**
  * @param input - one lens's prepared state, aperture and optional comparison-wide options
  * @returns the lens's MTF results and every value the tab's sections render
  */
@@ -107,33 +168,13 @@ export default function useMtfTabModel({
       }),
     [analysisContext, preparedState, focalLengthMm, currentEPSD, currentPhysStopSD],
   );
-  const spectrum = useMemo(
-    () => resolveMtfSpectrum(preparedState, preferences.spectrum, preferences.wavelengthNm),
-    [preparedState, preferences.spectrum, preferences.wavelengthNm],
+  const { spectrum, options, support, diffractionUnavailable } = useMtfChartRequest(
+    preparedState,
+    request,
+    preferences,
+    movementActive,
+    shared?.diffractionUnavailable,
   );
-  const options: MtfRequestOptions = useMemo(
-    () => ({
-      method: preferences.method,
-      ...(spectrum.spectrum === "single"
-        ? { spectrum: "single" as const, wavelengthNm: preferences.wavelengthNm }
-        : { spectrum: spectrum.spectrum }),
-      focus: preferences.focus,
-      maxGridSize: preferences.maxGridSize,
-      fieldFractions: mtfFieldFractions(preferences.fieldStepPercent),
-      movementActive: request.pose?.active ?? movementActive,
-    }),
-    [
-      preferences.method,
-      preferences.focus,
-      preferences.maxGridSize,
-      preferences.fieldStepPercent,
-      spectrum.spectrum,
-      preferences.wavelengthNm,
-      movementActive,
-      request.pose?.active,
-    ],
-  );
-  const support = useMemo(() => assessMtfSupport(request, options), [request, options]);
   const comparisonFNumbers = shared?.comparisonFNumbers ?? mtfComparisonFNumbers(fNumber, L.maxFstop);
   const comparisonFNumber = preferences.comparisonFNumber;
   const comparisonAvailable = comparisonFNumbers.includes(comparisonFNumber);
@@ -293,7 +334,7 @@ export default function useMtfTabModel({
   const emptySweepResult: MtfResult | null =
     sweepSamples.length || mainShown
       ? {
-          method: preferences.method,
+          method: options.method,
           spectrum: spectrum.spectrum,
           support,
           frequenciesPerMm: [...preferences.frequencies],
@@ -369,6 +410,7 @@ export default function useMtfTabModel({
     preferences,
     updatePreferences,
     sharedSettings,
+    comparisonWorkspace: shared !== undefined,
     restoreStoredSettings,
     zoomSweepAvailable,
     chartRef,
@@ -378,6 +420,7 @@ export default function useMtfTabModel({
     spectrum,
     options,
     support,
+    diffractionUnavailable,
     comparisonFNumbers,
     comparisonFNumber,
     comparisonAperture,

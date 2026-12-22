@@ -2,7 +2,7 @@
  * Request-facing EFL readouts and sampled breathing series over first-order cores.
  */
 
-import { eflAtPreparedState } from "../../first-order/focusBreathing.js";
+import { eflAtPreparedState, foldedEFLAtState } from "../../first-order/focusBreathing.js";
 import { prepareState } from "../../state/preparedGeometry.js";
 import { runtimeView } from "../../prescription/runtimeView.js";
 import { eflAtZoom } from "../../state/stationTables.js";
@@ -27,6 +27,10 @@ export interface BreathingSample {
   distanceLabel: string;
 }
 
+const FOLDED_BREATHING_REASON = "Focus breathing needs a first-order solve this folded path does not have yet.";
+
+type BreathingUnavailable = { reason: typeof FOLDED_BREATHING_REASON };
+
 const SAMPLE_COUNT = 21;
 
 /**
@@ -39,29 +43,59 @@ export function farEndEFL(state: PreparedGeometry): number {
 }
 
 /**
+ * @param state - the current folded geometry
+ * @param currentEFL - solved current EFL if the caller already has its cardinals
+ * @returns focal length change from the solved far-end reference, or why it is unavailable
+ */
+export function foldedBreathingAtState(
+  state: PreparedGeometry,
+  currentEFL = foldedEFLAtState(state),
+): { referenceEFL: number; percent: number } | BreathingUnavailable {
+  if (currentEFL === null) return { reason: FOLDED_BREATHING_REASON };
+  const referenceEFL =
+    state.focusT === 0 && state.aberrationT === 0
+      ? currentEFL
+      : foldedEFLAtState(prepareState(state.lens, 0, state.zoomT, 0));
+  if (referenceEFL === null || Math.abs(referenceEFL) <= 1e-9) return { reason: FOLDED_BREATHING_REASON };
+  return { referenceEFL, percent: (100 * (currentEFL - referenceEFL)) / referenceEFL };
+}
+
+/**
  * Sample the intrinsic breathing curve, preserving the chart's zero-aberration inputs.
  * @param request - current focus marker and zoom geometry; aberration is intentionally omitted
  * @returns sorted focus samples including both endpoints and the current focus
  */
-export function computeFocusBreathingSeries(request: AnalysisRequest): BreathingSample[] {
+export function computeFocusBreathingSeries(request: AnalysisRequest): BreathingSample[] | BreathingUnavailable {
   const state = request.preparedGeometry;
   const { lens, zoomT, focusT: currentFocusT } = state;
   const L = runtimeView(lens);
   if (isFixedFocus(lens)) return [];
-  const referenceEFL = isFiniteOnlyFocus(lens) ? farEndEFL(state) : L.isZoom ? eflAtZoom(zoomT, L) : L.EFL;
+  const folded = lens.flags.isFoldedOptics;
+  const farEndState = folded ? prepareState(lens, 0, zoomT, 0) : undefined;
+  const referenceEFL = farEndState
+    ? foldedEFLAtState(farEndState)
+    : isFiniteOnlyFocus(lens)
+      ? farEndEFL(state)
+      : L.isZoom
+        ? eflAtZoom(zoomT, L)
+        : L.EFL;
+  if (referenceEFL === null || (folded && Math.abs(referenceEFL) <= 1e-9)) {
+    return { reason: FOLDED_BREATHING_REASON };
+  }
   const points = new Set<number>([0, 1, currentFocusT]);
   for (let i = 0; i < SAMPLE_COUNT; i++) points.add(i / (SAMPLE_COUNT - 1));
 
-  return [...points]
-    .sort((a, b) => a - b)
-    .map((focusT) => {
-      const efl = eflAtPreparedState(prepareState(lens, focusT, zoomT, 0));
-      const breathingPercent = Math.abs(referenceEFL) > 1e-9 ? (100 * (efl - referenceEFL)) / referenceEFL : 0;
-      return {
-        focusT,
-        efl,
-        breathingPercent,
-        distanceLabel: formatDist(focusT, L, zoomT),
-      };
+  const samples: BreathingSample[] = [];
+  for (const focusT of [...points].sort((a, b) => a - b)) {
+    const pointState = prepareState(lens, focusT, zoomT, 0);
+    const efl = folded ? (focusT === 0 ? referenceEFL : foldedEFLAtState(pointState)) : eflAtPreparedState(pointState);
+    if (efl === null) return { reason: FOLDED_BREATHING_REASON };
+    samples.push({
+      focusT,
+      efl,
+      breathingPercent: Math.abs(referenceEFL) > 1e-9 ? (100 * (efl - referenceEFL)) / referenceEFL : 0,
+      distanceLabel: formatDist(focusT, L, zoomT),
     });
+  }
+  return samples;
 }

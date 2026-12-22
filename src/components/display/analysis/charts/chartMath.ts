@@ -45,6 +45,28 @@ export function symmetricDomain(maxAbsValue: number, padding = 1.2, minHalfRange
   return [-halfRange, halfRange];
 }
 
+/**
+ * The round step `niceTicks` spaces its ticks by.
+ *
+ * @param min - range start
+ * @param max - range end, above `min`
+ * @param targetCount - ticks aimed for across the range
+ * @param niceSteps - allowed leading digits of the step
+ * @returns step in the range's unit
+ */
+export function niceStep(
+  min: number,
+  max: number,
+  targetCount = 6,
+  niceSteps: readonly number[] = DEFAULT_NICE_STEPS,
+): number {
+  const rawStep = (max - min) / Math.max(targetCount, 1);
+  const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  return (
+    (niceSteps.find((candidate) => candidate * magnitude >= rawStep) ?? niceSteps[niceSteps.length - 1]) * magnitude
+  );
+}
+
 export function niceTicks(
   min: number,
   max: number,
@@ -54,10 +76,7 @@ export function niceTicks(
   if (!isFinite(min) || !isFinite(max) || max < min) return [];
   if (Math.abs(max - min) < 1e-12) return [roundTick(min)];
 
-  const rawStep = (max - min) / Math.max(targetCount, 1);
-  const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
-  const step =
-    (niceSteps.find((candidate) => candidate * magnitude >= rawStep) ?? niceSteps[niceSteps.length - 1]) * magnitude;
+  const step = niceStep(min, max, targetCount, niceSteps);
 
   const ticks: number[] = [];
   const first = Math.ceil(min / step) * step;
@@ -167,6 +186,22 @@ export function formatShiftTick(value: number): string {
   if (abs >= 10) return value.toFixed(0);
   if (abs >= 1) return value.toFixed(1);
   return value.toFixed(2);
+}
+
+/** Format a tick with enough decimals for its spacing, which is rounded to the chart's tick grid. */
+export function formatTickAtSpacing(value: number, spacing: number): string {
+  const decimals = roundTick(spacing).toString().split(".")[1]?.length ?? 0;
+  return value === 0 ? "0" : value.toFixed(decimals);
+}
+
+/** Keep existing labels when they already distinguish every tick. */
+export function distinctTickFormatter(
+  ticks: readonly number[],
+  spacing: number,
+  compact: (tick: number) => string,
+): (tick: number) => string {
+  const values = new Set(ticks.map((tick) => Number(compact(tick))));
+  return values.size === ticks.length ? compact : (tick) => formatTickAtSpacing(tick, spacing);
 }
 
 export function formatUnitIntervalTick(value: number): string {

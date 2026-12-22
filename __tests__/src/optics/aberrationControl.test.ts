@@ -146,9 +146,11 @@ describe("aberrationControl analysis plumbing", () => {
     );
     expect(sharpSA).not.toBeNull();
     expect(softSA).not.toBeNull();
+    if (softSA?.longitudinalSaMm == null || sharpSA?.longitudinalSaMm == null)
+      throw new Error("Expected longitudinal SA");
     expectMeaningfulDifference(
-      softSA!.longitudinalSaMm,
-      sharpSA!.longitudinalSaMm,
+      softSA.longitudinalSaMm,
+      sharpSA.longitudinalSaMm,
       "ring should change longitudinal spherical aberration",
     );
 
@@ -174,9 +176,12 @@ describe("aberrationControl analysis plumbing", () => {
     );
     expect(sharpProfile.length).toBeGreaterThan(0);
     expect(softProfile.length).toBeGreaterThan(0);
+    const softEdge = softProfile.at(-1)!;
+    const sharpEdge = sharpProfile.at(-1)!;
+    if (softEdge.reference || sharpEdge.reference) throw new Error("Expected transverse SA profiles");
     expectMeaningfulDifference(
-      softProfile.at(-1)!.transverseSaMm,
-      sharpProfile.at(-1)!.transverseSaMm,
+      softEdge.transverseSaMm,
+      sharpEdge.transverseSaMm,
       "ring should change the spherical aberration profile",
     );
   });
@@ -318,9 +323,11 @@ describe("aberrationControl analysis plumbing", () => {
       sharpPupils.maxAbsEpShiftMm,
       "ring should change entrance-pupil aberration",
     );
+    expect(softPupils.maxAbsXpShiftMm).not.toBeNull();
+    expect(sharpPupils.maxAbsXpShiftMm).not.toBeNull();
     expectMeaningfulDifference(
-      softPupils.maxAbsXpShiftMm,
-      sharpPupils.maxAbsXpShiftMm,
+      softPupils.maxAbsXpShiftMm!,
+      sharpPupils.maxAbsXpShiftMm!,
       "ring should change exit-pupil aberration",
     );
   });

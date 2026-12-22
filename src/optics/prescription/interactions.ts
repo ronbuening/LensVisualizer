@@ -70,3 +70,15 @@ export function imagePlaneDataToPlane3(imagePlane: ImagePlaneData, fallbackLabel
     label: imagePlane.label ?? fallbackLabel,
   });
 }
+
+/** Whether a normalized image plane is centred on the axis and faces along +z. */
+export function isAxialImagePlane({ point, normal }: Plane3): boolean {
+  const tolerance = 1e-10;
+  return (
+    Math.abs(normal[0]) <= tolerance &&
+    Math.abs(normal[1]) <= tolerance &&
+    Math.abs(point[0]) <= tolerance &&
+    Math.abs(point[1]) <= tolerance &&
+    normal[2] > 0
+  );
+}

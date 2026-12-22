@@ -113,9 +113,14 @@ export default function ComparisonLineChart({
       : [];
   const seriesLabels = [...new Map(lenses.flatMap((lens) => lens.series.map((s, i) => [s.key, { ...s, i }]))).values()];
   const labels = endLabels(curves, seriesLabels.length > 1, xScale, yScale, plotTop, plotBottom);
+  const plotted = lenses.filter((lens) => curves.some((curve) => curve.lens === lens && curve.drawn.length));
+  const lensLabel = plotted.length === 2 ? "both lenses" : plotted[0]?.name;
 
   return (
-    <figure style={{ margin: "12px 0", maxWidth: AREA.width }} aria-label={`${title}, both lenses`}>
+    <figure
+      style={{ margin: "12px 0", maxWidth: AREA.width }}
+      aria-label={lensLabel ? `${title}, ${lensLabel}` : title}
+    >
       <div style={{ color: t.value, fontSize: 11, fontWeight: 600 }}>{title}</div>
       <div
         tabIndex={0}

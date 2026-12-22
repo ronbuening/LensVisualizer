@@ -13,7 +13,14 @@ import {
   type MtfChartView,
   type MtfFrequencyField,
 } from "../../../../utils/state/mtfPreferences.js";
-import { mtfLimitValue, mtfSweepField, mtfSweepX, mtfValueVisible } from "./mtfPresentation.js";
+import {
+  mtfFrequencyFields,
+  mtfFrequencyFieldLabel,
+  mtfLimitValue,
+  mtfSweepField,
+  mtfSweepX,
+  mtfValueVisible,
+} from "./mtfPresentation.js";
 import type { ChartDomain, ChartPoint } from "../charts/chartMath.js";
 
 export type MarkerShape = "circle" | "square" | "triangle" | "diamond" | "cross";
@@ -98,7 +105,8 @@ export function fieldHeight(field: MtfFieldResult | undefined): number | null {
   return field?.imageHeightMm ?? field?.targetImageHeightMm ?? null;
 }
 
-function curveValue(
+/** A charted value, or null where the field's result is withheld at that frequency. */
+export function curveValue(
   field: MtfFieldResult,
   values: readonly number[],
   index: number,
@@ -164,19 +172,14 @@ export function frequencySeries(
   diagnostic: boolean,
   selectedField: MtfFrequencyField,
   limit: boolean,
+  labelActualField = false,
 ): MtfSeries[] {
-  const available = fields.filter((f) => f.status === "converged" || f.status === "unconverged");
-  const outermost = available.at(-1);
-  const chosen: Array<[string, MtfFieldResult | undefined]> =
-    typeof selectedField === "number"
-      ? [[`${(selectedField * 100).toFixed(0)} %`, fields.find((field) => field.fieldFraction === selectedField)]]
-      : [
-          ["Center", available.find((f) => f.fieldFraction === 0)],
-          ["50 %", available.find((f) => Math.abs(f.fieldFraction - 0.5) < 1e-9)],
-          ["Edge", outermost && outermost.fieldFraction > 0.5 ? outermost : undefined],
-        ];
-  return chosen.flatMap(([name, field], slot) => {
+  return mtfFrequencyFields(fields, selectedField).flatMap((field, slot) => {
     if (!field) return [];
+    const name =
+      selectedField === "overview" && slot === 2 && !labelActualField
+        ? "Edge"
+        : mtfFrequencyFieldLabel(field.fieldFraction, selectedField === "overview");
     const value = (axis: "sagittal" | "tangential", i: number) =>
       limit
         ? mtfLimitValue(field, axis, i, result.frequenciesPerMm[i], diagnostic)
@@ -193,7 +196,7 @@ export function frequencySeries(
     const height = field.imageHeightMm !== null ? ` · ${field.imageHeightMm.toFixed(1)} mm` : "";
     return [
       {
-        key: name,
+        key: labelActualField ? String(field.fieldFraction) : name,
         label: `${name}${height}`,
         color: t.chartSeries[slot],
         field,

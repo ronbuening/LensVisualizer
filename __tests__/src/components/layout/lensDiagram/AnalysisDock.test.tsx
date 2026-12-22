@@ -35,12 +35,27 @@ afterEach(() => {
 });
 
 describe("AnalysisDock", () => {
-  it("renders one button per analysis tab in registry order, then ZOOM", () => {
-    renderDock();
+  it("renders the tab rows in registry order, then ZOOM above the tab docked in its column", () => {
+    const { props } = renderDock();
 
-    const buttons = screen.getByRole("group", { name: "Aberrations & distortions" }).querySelectorAll("button");
-    const names = Array.from(buttons, (button) => button.getAttribute("aria-label") ?? button.textContent);
-    expect(names).toEqual([...ANALYSIS_TABS.map((tab) => tab.label), "Enter zoom and pan mode"]);
+    const group = screen.getByRole("group", { name: "Aberrations & distortions" });
+    const names = Array.from(
+      group.querySelectorAll("button"),
+      (button) => button.getAttribute("aria-label") ?? button.textContent,
+    );
+    const rowTabs = ANALYSIS_TABS.filter((tab) => !("dock" in tab));
+    expect(names).toEqual([...rowTabs.map((tab) => tab.label), "Enter zoom and pan mode", "FIELD MAP"]);
+    // The docked tab takes no column of its own.
+    expect(group.style.gridTemplateColumns).toBe(`repeat(${rowTabs.length / 2 + 1}, minmax(0px, 1fr))`);
+
+    const zoom = screen.getByRole("button", { name: "Enter zoom and pan mode" });
+    const fieldMap = screen.getByRole("button", { name: "FIELD MAP" });
+    expect(zoom.style.gridRow).toBe("1");
+    expect(fieldMap.style.gridRow).toBe("2");
+
+    fireEvent.click(fieldMap);
+    expect(props.onAnalysisTabChange).toHaveBeenCalledWith("fieldMap");
+    expect(props.onAnalysisDrawerToggle).toHaveBeenCalledWith(true);
   });
 
   it("lays the strip variant out as one row of tabs without ZOOM", () => {

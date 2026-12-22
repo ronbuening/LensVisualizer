@@ -113,6 +113,22 @@ describe("published stations of a prime", () => {
     expect(nearestPublishedStation(L, 0.7, 0.9)).toEqual({ zoomIndex: 0, zoomT: 0, focusIndex: 0, focusT: 0 });
   });
 
+  it.each([
+    ["patent", { patentNumber: "US 1,234,567", patentAuthors: [], patentAssignees: [] }],
+    ["maker-document", { sourceIssuer: "Fixture Optical Works" }],
+    [
+      "literature",
+      { sourceLiterature: { authors: ["Moritz von Rohr"], title: "Synthetic", year: 1899, locator: "p. 1" } },
+    ],
+    ["source", {}],
+  ])("says %s in the single-prescription note", (noun, source) => {
+    const L = buildVariableStopGapLens([1, 3], `test-stations-single-${noun}`, undefined, source);
+    expect(publishedStationAvailability(L).limits[0]).toEqual({
+      kind: "single-prescription",
+      text: `Single ${noun} prescription — no other tabulated positions`,
+    });
+  });
+
   it("publishes infinity only until a focus keyframe is flagged", () => {
     const unflagged = buildVariableStopGapLens([1, 3], "test-stations-unflagged-prime");
     const flagged = buildVariableStopGapLens([1, 3], "test-stations-flagged-prime", undefined, {

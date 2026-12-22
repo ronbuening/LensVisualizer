@@ -25,17 +25,24 @@
  *
  * The XP shift is the deviation from the on-axis paraxial value:
  *   Δz_XP(θ) = xpZ_real(θ) − xpZRelLastSurf_paraxial
+ *
+ * A centrally obstructed stop blocks that chief ray at every field, and the near-axis rays the paraxial value is
+ * built from. There the bisector of the two annulus reference rays stands in for the chief ray, and the baseline is
+ * the same back-projection at a field close to the axis (`prepareAnnularExitPupil`).
  */
 
 import type { PreparedGeometry } from "../../types.js";
 
 import { uniformFieldFraction } from "../sampling.js";
 
-import { prepareRayTrace } from "../../trace/rayAdapters.js";
+import { prepareRayTrace, traceEngineRay } from "../../trace/rayAdapters.js";
 import {
   computeAnalysisFieldGeometryAtState,
+  prepareAnnularExitPupil,
   solveChiefRayForRuntimeLens as solveChiefRay,
 } from "../../state/fieldAdapters.js";
+import { prepareFoldedDesignPath } from "../../field/geometry.js";
+import { annularFieldReference } from "../../field/annularFieldReference.js";
 import type { FieldGeometryState } from "../../field/launch.js";
 import { isFiniteOnlyFocus, isInfinityFocus } from "../../state/focusDistance.js";
 import { paraxialPupilGeometry } from "../../first-order/pupils.js";
@@ -47,8 +54,9 @@ import { prepareState } from "../../state/preparedGeometry.js";
 import { layoutFromPrepared } from "../../state/layout.js";
 import { directionFromMeridionalSlope } from "../../math/vector.js";
 import { traceGeometryToStop } from "../../trace/stopTrace.js";
-import type { TraceGeometry, TraceOptions } from "../../trace/types.js";
+import type { EngineTraceResult, TraceGeometry, TraceOptions } from "../../trace/types.js";
 import type { Ray3 } from "../../types.js";
+import type { VectorRayTraceInput } from "../../trace/rayAdapters.js";
 import { projectionLaunchSlopeForField } from "../../field/projection.js";
 
 import type { AnalysisRequest } from "../request.js";
@@ -105,16 +113,22 @@ export interface PupilAberrationProfile {
 }
 
 /** One field-angle sample in an exit-pupil aberration profile. */
-export interface ExitPupilAberrationSample {
+interface ExitPupilField {
   /** Normalized field position: 0 = on-axis, 1 = vignetting-limited half-field. */
   fieldFrac: number;
   /** Field angle in degrees. */
   fieldDeg: number;
+}
+
+interface MeasuredExitPupilSample extends ExitPupilField {
   /**
    * Real exit-pupil z-position relative to the last surface at this field angle (mm).
    *
    * Derived by tracing the iteratively solved chief ray through the full system,
    * then back-projecting: xpZRelLastSurf = −y'_last / u'_last.
+   *
+   * On coaxial folded paths the reporting plane is the image vertex, with distances
+   * signed along the final leg.
    *
    * At θ = 0 the chief ray degenerates to the axis; this sample uses the on-axis
    * paraxial value so xpShiftMm = 0.
@@ -129,7 +143,17 @@ export interface ExitPupilAberrationSample {
    * Negative → XP moved into the lens.
    */
   xpShiftMm: number;
+  reason?: never;
 }
+
+/** An obstructed pupil needs a whole reference pair and a finite bisector position. */
+export type ExitPupilAberrationSample =
+  | MeasuredExitPupilSample
+  | (ExitPupilField & {
+      xpZRelLastSurf: null;
+      xpShiftMm: null;
+      reason: "incomplete-annulus-pair" | "annular-pupil-undefined";
+    });
 
 /** Exit-pupil aberration profile sampled across the full field. */
 export interface ExitPupilAberrationProfile {
@@ -137,13 +161,16 @@ export interface ExitPupilAberrationProfile {
   samples: ExitPupilAberrationSample[];
   /**
    * On-axis paraxial exit-pupil z-position relative to the last surface (mm).
+   * Coaxial folded baselines are relative to the image vertex; annular pupils use the 1% field pair.
    * Zoom-interpolated for zoom lenses.
    */
   paraxialXpZRelLastSurf: number;
-  /** Maximum |xpShiftMm| across all field samples (mm). */
-  maxAbsShiftMm: number;
+  /** Maximum |xpShiftMm| across the measured field samples (mm), or null if none is defined. */
+  maxAbsShiftMm: number | null;
   /** Vignetting-limited half-field angle used for sampling (degrees). */
   halfFieldDeg: number;
+  /** Set when an obstructed stop's annulus-pair bisector stands in for the chief ray; absent for a chief-ray profile. */
+  reference?: "annulus-pair";
 }
 
 // ─── Constants ───────────────────────────────────────────────────────────────
@@ -191,6 +218,56 @@ function computeStatePupilBaselines(
   }
 
   return { paraxialEpZRelStop, paraxialXpZRelLastSurf };
+}
+
+function clearFoldedExitPupil(state: PreparedGeometry) {
+  if (
+    !state.lens.flags.isFoldedOptics ||
+    Math.abs(state.imagePlane.normal[1]) > 1e-9 ||
+    Math.abs(state.imagePlane.point[1]) > 1e-9
+  )
+    return null;
+
+  const path = prepareFoldedDesignPath(state);
+  if (!path) return null;
+  const atVertex = (ray: EngineTraceResult<"hits">) => {
+    if (path.classify(ray) !== "transmitted") return null;
+    const [, y, z] = ray.terminalPoint;
+    const [, dy, dz] = ray.terminalDirection;
+    if (Math.abs(dz) < 1e-12) return null;
+    const u = dy / dz;
+    // Propagate the final line to the image vertex's axial coordinate, including on curved film.
+    return { y: y + (state.imgZ - z) * u, u, direction: Math.sign(dz) };
+  };
+
+  // A smaller near-axis basis keeps cubic ray terms below the pupil's telecentric slope threshold.
+  const delta = 1e-5;
+  const stopAt = state.lens.stop.surfaceIndex;
+  const marginalStop = traceStateSurfacesReal(state.traceGeometry, delta, 0, { stopAt }).y / delta;
+  const chiefStop = traceStateSurfacesReal(state.traceGeometry, 0, delta, { stopAt }).y / delta;
+  const marginal = atVertex(path.traceSlope(delta, 0));
+  const chief = atVertex(path.traceSlope(0, delta));
+  if (!marginal || !chief || !Number.isFinite(marginalStop) || !Number.isFinite(chiefStop)) return null;
+
+  // The basis combination crosses the stop centre. Its output intercept images that stop.
+  const y = (marginalStop * chief.y - chiefStop * marginal.y) / delta;
+  const u = (marginalStop * chief.u - chiefStop * marginal.u) / delta;
+  return {
+    baseline: Math.abs(u) > 1e-9 ? (-y / u) * chief.direction : Infinity,
+    position(yLaunch: number, slope: number, vector: VectorRayTraceInput | undefined) {
+      const output = atVertex(
+        vector
+          ? traceEngineRay(state, vector, {
+              capture: "hits",
+              checkSemiDiameter: true,
+              stopOnClip: true,
+              launchBoundT: vector.launchBoundT,
+            })
+          : path.traceSlope(yLaunch, slope),
+      );
+      return output && Math.abs(output.u) > 1e-9 ? (-output.y / output.u) * output.direction : null;
+    },
+  };
 }
 
 function finiteFocusPupils(request: AnalysisRequest): BothPupilAberrationProfiles {
@@ -272,6 +349,47 @@ export function computePupilAberrationProfile(request: AnalysisRequest): PupilAb
 
 // ─── Exit Pupil Aberration ────────────────────────────────────────────────────
 
+function computeAnnularExitPupilProfile(
+  state: PreparedGeometry,
+  geometry: FieldGeometryState,
+  annular: NonNullable<ReturnType<typeof prepareAnnularExitPupil>>,
+  n: number,
+  fallbackBaseline: number,
+): ExitPupilAberrationProfile {
+  const { halfFieldDeg } = geometry;
+  const baseline = annular.baseline;
+  // The M1 helper projects along global z. Report positive distances along the emerging ray.
+  const direction = baseline && baseline.rays[0].terminalDirection[2] < 0 ? -1 : 1;
+  const paraxialXpZRelLastSurf = baseline ? direction * baseline.position : fallbackBaseline;
+  const samples: ExitPupilAberrationSample[] = [];
+  let maxAbsShiftMm: number | null = null;
+
+  for (let i = 0; i < n; i++) {
+    const fieldFrac = uniformFieldFraction(i, n);
+    const fieldDeg = fieldFrac * halfFieldDeg;
+    const onAxis = Math.abs(fieldDeg) <= 1e-9;
+    // On axis only the pair needs checking. Its pupil position comes from the 1% baseline.
+    const { sample, whole } = onAxis
+      ? { sample: null, whole: annularFieldReference(state, { fieldAngleDeg: fieldDeg, geometry })?.whole === true }
+      : annular.evaluate(fieldDeg);
+    if (!whole || !baseline || (!sample && !onAxis)) {
+      samples.push({
+        fieldFrac,
+        fieldDeg,
+        xpZRelLastSurf: null,
+        xpShiftMm: null,
+        reason: whole ? "annular-pupil-undefined" : "incomplete-annulus-pair",
+      });
+      continue;
+    }
+    const xpZRelLastSurf = sample ? direction * sample.position : paraxialXpZRelLastSurf;
+    const xpShiftMm = xpZRelLastSurf - paraxialXpZRelLastSurf;
+    maxAbsShiftMm = Math.max(maxAbsShiftMm ?? 0, Math.abs(xpShiftMm));
+    samples.push({ fieldFrac, fieldDeg, xpZRelLastSurf, xpShiftMm });
+  }
+  return { samples, paraxialXpZRelLastSurf, maxAbsShiftMm, halfFieldDeg, reference: "annulus-pair" };
+}
+
 /**
  * Compute the exit-pupil aberration profile across the field.
  *
@@ -279,9 +397,8 @@ export function computePupilAberrationProfile(request: AnalysisRequest): PupilAb
  * lens system and back-projects its exit slope to find the real XP z-position.
  * The deviation from the on-axis paraxial XP is the XP aberration.
  *
- * The on-axis sample (θ = 0) always reports xpShiftMm = 0 because the chief ray
- * degenerates to the optical axis at that angle — the paraxial XP value is used
- * directly.
+ * At θ = 0 the chief ray degenerates to the optical axis, so the sample uses the
+ * baseline directly. An obstructed stop still requires a whole pair at that field.
  *
  * All values are state-aware: focus and zoom shifts are accounted for.
  *
@@ -296,9 +413,16 @@ export function computeExitPupilAberrationProfile(request: AnalysisRequest): Exi
   const geometry = request.fieldGeometry ?? undefined;
   const geom = geometry ?? computeAnalysisFieldGeometryAtState(focusT, zoomT, L, aberrationT);
   const { halfFieldDeg } = geom;
-  const { paraxialXpZRelLastSurf } = computeStatePupilBaselines(request.preparedGeometry, geom);
-
+  const annular = prepareAnnularExitPupil(request.preparedGeometry, geom);
+  const folded = annular ? null : clearFoldedExitPupil(request.preparedGeometry);
+  const paraxialXpZRelLastSurf =
+    annular?.baseline?.position ??
+    folded?.baseline ??
+    computeStatePupilBaselines(request.preparedGeometry, geom).paraxialXpZRelLastSurf;
   const n = Math.max(sampleCount, 2);
+  if (annular) {
+    return computeAnnularExitPupilProfile(request.preparedGeometry, geom, annular, n, paraxialXpZRelLastSurf);
+  }
 
   // Guard: telecentric exit (XP at infinity) — shifts are undefined, return zero-shift profile.
   if (!isFinite(paraxialXpZRelLastSurf)) {
@@ -313,9 +437,9 @@ export function computeExitPupilAberrationProfile(request: AnalysisRequest): Exi
 
   // zPos is required by traceRay for building visualization paths; compute once.
   const { z: zPos } = layoutFromPrepared(prepareState(compiledLensFromRuntime(L), focusT, zoomT, aberrationT));
-  const prepared = prepareRayTrace(L, { zPos, focusT, zoomT, ghost: true, aberrationT });
+  const prepared = folded ? null : prepareRayTrace(L, { zPos, focusT, zoomT, ghost: true, aberrationT });
 
-  const samples: ExitPupilAberrationSample[] = [];
+  const samples: MeasuredExitPupilSample[] = [];
 
   for (let i = 0; i < n; i++) {
     const fieldFrac = uniformFieldFraction(i, n);
@@ -335,22 +459,30 @@ export function computeExitPupilAberrationProfile(request: AnalysisRequest): Exi
     // back-projection is possible.  Use the paraxial baseline directly.
     if (Math.abs(fieldDeg) > 1e-9) {
       const yChief = solve.yLaunch;
-      const result = solve.vectorLaunch
-        ? prepareRayTrace(L, {
-            zPos,
-            focusT,
-            zoomT,
-            ghost: true,
-            aberrationT,
-            launchBoundT: solve.vectorLaunch.launchBoundT,
-          }).vector(solve.vectorLaunch)
-        : prepared.ray(yChief, uField);
+      if (folded) {
+        const position = folded.position(yChief, uField, solve.vectorLaunch);
+        if (position !== null) {
+          xpZRelLastSurf = position;
+          xpShiftMm = position - paraxialXpZRelLastSurf;
+        }
+      } else if (prepared) {
+        const result = solve.vectorLaunch
+          ? prepareRayTrace(L, {
+              zPos,
+              focusT,
+              zoomT,
+              ghost: true,
+              aberrationT,
+              launchBoundT: solve.vectorLaunch.launchBoundT,
+            }).vector(solve.vectorLaunch)
+          : prepared.ray(yChief, uField);
 
-      // Back-project: XP z = −y_last / u_last (relative to last surface).
-      // Guard against near-zero exit slope (XP at infinity).
-      if (isFinite(result.y) && isFinite(result.u) && Math.abs(result.u) > 1e-9) {
-        xpZRelLastSurf = -result.y / result.u;
-        xpShiftMm = xpZRelLastSurf - paraxialXpZRelLastSurf;
+        // Back-project: XP z = −y_last / u_last (relative to last surface).
+        // Guard against near-zero exit slope (XP at infinity).
+        if (isFinite(result.y) && isFinite(result.u) && Math.abs(result.u) > 1e-9) {
+          xpZRelLastSurf = -result.y / result.u;
+          xpShiftMm = xpZRelLastSurf - paraxialXpZRelLastSurf;
+        }
       }
     }
 
@@ -372,16 +504,16 @@ export interface BothPupilAberrationProfiles {
   halfFieldDeg: number;
   /** Maximum |epShiftMm| across all field samples (mm). Mirrors ep.maxAbsShiftMm. */
   maxAbsEpShiftMm: number;
-  /** Maximum |xpShiftMm| across all field samples (mm). Mirrors xp.maxAbsShiftMm. */
-  maxAbsXpShiftMm: number;
+  /** Maximum measured |xpShiftMm| (mm), or null. Mirrors xp.maxAbsShiftMm. */
+  maxAbsXpShiftMm: number | null;
 }
 
 /**
- * Compute both entrance- and exit-pupil aberration profiles in a single pass.
+ * Compute both pupil aberration profiles, sharing the chief solve for clear stops.
  *
  * Equivalent to calling computePupilAberrationProfile and computeExitPupilAberrationProfile
  * separately, but shares the per-angle solveChiefRay bisection call and the
- * doLayout call, halving the bisection work when both profiles are needed.
+ * doLayout call for clear stops. Obstructed exit pupils use a separate annulus-pair pass.
  *
  * @param request - prepared focus/zoom/aberration controls, optional field geometry and field sample count
  * @returns field-ordered pupil positions and shifts in mm
@@ -394,12 +526,15 @@ export function computeBothPupilAberrationProfiles(request: AnalysisRequest): Bo
   const geometry = request.fieldGeometry ?? undefined;
   const geom = geometry ?? computeAnalysisFieldGeometryAtState(focusT, zoomT, L, aberrationT);
   const { halfFieldDeg, epRatio } = geom;
-  const { paraxialEpZRelStop, paraxialXpZRelLastSurf } = computeStatePupilBaselines(request.preparedGeometry, geom);
-
+  const baselines = computeStatePupilBaselines(request.preparedGeometry, geom);
+  const { paraxialEpZRelStop } = baselines;
+  const annular = prepareAnnularExitPupil(request.preparedGeometry, geom);
+  const folded = annular ? null : clearFoldedExitPupil(request.preparedGeometry);
+  const paraxialXpZRelLastSurf = folded?.baseline ?? baselines.paraxialXpZRelLastSurf;
   const n = Math.max(sampleCount, 2);
 
-  // Telecentric exit (XP at infinity) — compute EP normally, return zero-shift XP profile.
-  if (!isFinite(paraxialXpZRelLastSurf)) {
+  // Keep the EP solve at an infinite exit baseline independent of whether the annulus pair defines a shift.
+  if (!isFinite(annular?.baseline?.position ?? paraxialXpZRelLastSurf)) {
     const epOnlyLoop = (): PupilAberrationProfile => {
       const samples: PupilAberrationSample[] = [];
       for (let i = 0; i < n; i++) {
@@ -425,6 +560,10 @@ export function computeBothPupilAberrationProfiles(request: AnalysisRequest): Bo
     };
 
     const ep = epOnlyLoop();
+    if (annular) {
+      const xp = computeAnnularExitPupilProfile(request.preparedGeometry, geom, annular, n, paraxialXpZRelLastSurf);
+      return { ep, xp, halfFieldDeg, maxAbsEpShiftMm: ep.maxAbsShiftMm, maxAbsXpShiftMm: xp.maxAbsShiftMm };
+    }
     const xpSamples: ExitPupilAberrationSample[] = Array.from({ length: n }, (_, i) => ({
       fieldFrac: uniformFieldFraction(i, n),
       fieldDeg: uniformFieldFraction(i, n) * halfFieldDeg,
@@ -441,10 +580,10 @@ export function computeBothPupilAberrationProfiles(request: AnalysisRequest): Bo
   }
 
   const { z: zPos } = layoutFromPrepared(prepareState(compiledLensFromRuntime(L), focusT, zoomT, aberrationT));
-  const prepared = prepareRayTrace(L, { zPos, focusT, zoomT, ghost: true, aberrationT });
+  const prepared = annular || folded ? null : prepareRayTrace(L, { zPos, focusT, zoomT, ghost: true, aberrationT });
 
   const epSamples: PupilAberrationSample[] = [];
-  const xpSamples: ExitPupilAberrationSample[] = [];
+  const xpSamples: MeasuredExitPupilSample[] = [];
 
   for (let i = 0; i < n; i++) {
     const fieldFrac = uniformFieldFraction(i, n);
@@ -453,7 +592,7 @@ export function computeBothPupilAberrationProfiles(request: AnalysisRequest): Bo
     const solve = solveChiefRay(fieldDeg, focusT, zoomT, L, geom, aberrationT);
     if (launch.status === "out-of-domain" && !solve.vectorLaunch) {
       epSamples.push({ fieldFrac, fieldDeg, chiefRayCorrection: 1, epShiftMm: 0 });
-      xpSamples.push({ fieldFrac, fieldDeg, xpZRelLastSurf: paraxialXpZRelLastSurf, xpShiftMm: 0 });
+      if (!annular) xpSamples.push({ fieldFrac, fieldDeg, xpZRelLastSurf: paraxialXpZRelLastSurf, xpShiftMm: 0 });
       continue;
     }
     const uField = launch.uField;
@@ -474,29 +613,36 @@ export function computeBothPupilAberrationProfiles(request: AnalysisRequest): Bo
         epShiftMm = (chiefRayCorrection - 1) * epRatio;
       }
 
-      // XP fields — trace the same solved chief ray through the full system
-      const result = solve.vectorLaunch
-        ? prepareRayTrace(L, {
-            zPos,
-            focusT,
-            zoomT,
-            ghost: true,
-            aberrationT,
-            launchBoundT: solve.vectorLaunch.launchBoundT,
-          }).vector(solve.vectorLaunch)
-        : prepared.ray(yChief, uField);
-      if (isFinite(result.y) && isFinite(result.u) && Math.abs(result.u) > 1e-9) {
-        xpZRelLastSurf = -result.y / result.u;
-        xpShiftMm = xpZRelLastSurf - paraxialXpZRelLastSurf;
+      if (folded) {
+        const position = folded.position(yChief, uField, solve.vectorLaunch);
+        if (position !== null) {
+          xpZRelLastSurf = position;
+          xpShiftMm = position - paraxialXpZRelLastSurf;
+        }
+      } else if (prepared) {
+        // XP fields — trace the same solved chief ray through the full system
+        const result = solve.vectorLaunch
+          ? prepareRayTrace(L, {
+              zPos,
+              focusT,
+              zoomT,
+              ghost: true,
+              aberrationT,
+              launchBoundT: solve.vectorLaunch.launchBoundT,
+            }).vector(solve.vectorLaunch)
+          : prepared.ray(yChief, uField);
+        if (isFinite(result.y) && isFinite(result.u) && Math.abs(result.u) > 1e-9) {
+          xpZRelLastSurf = -result.y / result.u;
+          xpShiftMm = xpZRelLastSurf - paraxialXpZRelLastSurf;
+        }
       }
     }
 
     epSamples.push({ fieldFrac, fieldDeg, chiefRayCorrection, epShiftMm });
-    xpSamples.push({ fieldFrac, fieldDeg, xpZRelLastSurf, xpShiftMm });
+    if (!annular) xpSamples.push({ fieldFrac, fieldDeg, xpZRelLastSurf, xpShiftMm });
   }
 
   const maxAbsEpShiftMm = Math.max(...epSamples.map((s) => Math.abs(s.epShiftMm)));
-  const maxAbsXpShiftMm = Math.max(...xpSamples.map((s) => Math.abs(s.xpShiftMm)));
 
   const ep: PupilAberrationProfile = {
     samples: epSamples,
@@ -504,14 +650,16 @@ export function computeBothPupilAberrationProfiles(request: AnalysisRequest): Bo
     maxAbsShiftMm: maxAbsEpShiftMm,
     halfFieldDeg,
   };
-  const xp: ExitPupilAberrationProfile = {
-    samples: xpSamples,
-    paraxialXpZRelLastSurf,
-    maxAbsShiftMm: maxAbsXpShiftMm,
-    halfFieldDeg,
-  };
+  const xp: ExitPupilAberrationProfile = annular
+    ? computeAnnularExitPupilProfile(request.preparedGeometry, geom, annular, n, paraxialXpZRelLastSurf)
+    : {
+        samples: xpSamples,
+        paraxialXpZRelLastSurf,
+        maxAbsShiftMm: Math.max(...xpSamples.map((s) => Math.abs(s.xpShiftMm))),
+        halfFieldDeg,
+      };
 
-  return { ep, xp, halfFieldDeg, maxAbsEpShiftMm, maxAbsXpShiftMm };
+  return { ep, xp, halfFieldDeg, maxAbsEpShiftMm, maxAbsXpShiftMm: xp.maxAbsShiftMm };
 }
 
 function traceStateSurfacesReal(

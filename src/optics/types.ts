@@ -278,6 +278,8 @@ export interface AuthoredRayFans {
 export interface CompiledLensFlags {
   isZoom: boolean;
   isFoldedOptics: boolean;
+  hasAnnularSurface: boolean;
+  hasDiffractiveOrTiltedSurface: boolean;
   hasPerspectiveControl: boolean;
   hasAberrationControl: boolean;
 }

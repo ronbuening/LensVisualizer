@@ -98,3 +98,15 @@ Geometry retained: exposed concave faces are continuous arcs to their body rims;
 All 5 printed nd/νd pairs retained. Source explicitly uses the d line for Embodiment 1; the A′/C/d index table on p.4 belongs to Embodiment 3 and must not be transferred here. No numeric partials/C/F/g for selected Embodiment 1 or material-specific APD claim is supplied. All 5 actual curves are qualified spectral proxies: E-C3,E-FEL2,E-FEL1,H-K9L,E-FD13, with source/catalog coordinates and unspecified supplier.
 
 Canonical/full guard and surface pass; ordinary circle/aperture/field checks correctly skip folded systems. Nine actual SVG states inspected using annular even-odd fill,zero hidden trim. Generalized folded trace:96/96 sampled unobstructed-annulus axial rays reach the image; source±1.23° collimated fields89/96,seven clipped atM1R. Counts are sampled rays,not flux/production illumination. Existing folded/annular analysis limitations and absence of source finite-focus law remain explicit.
+
+## 2026-12-21 — Annular field reference
+
+Engine change, no prescription edit. The 2026-06-05 field-collapse caveat is closed: the field is now taken from two rays
+through the stop at ±33.81 mm (the area-mean radius of the 18.2–45.52 mm annulus) instead of the blocked stop-centre
+chief ray. Traced half-field 2.06°; the analysis field ends on the 21.65 mm format corner at 1.222°, against the
+patent's plotted 1.23°. Both reference rays reach the image at 1.24°; by 1.44° the lower one is clipped.
+The chromatic caveat is unchanged.
+
+The data file now declares the field Fig. 3 plots, `projection: { kind: "rectilinear", fullFieldDeg: 2.46,
+maxTraceFieldDeg: 1.23 }` (Fig. 3 reread in `patents/US3507556.pdf`). The traced 2.06° put the diagram's off-axis rays
+at 1.65°, outside the frame; they are now drawn at 0.98°, where both reference rays reach the image.

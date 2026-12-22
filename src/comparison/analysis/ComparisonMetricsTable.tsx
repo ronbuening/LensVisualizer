@@ -47,7 +47,9 @@ export default function ComparisonMetricsTable({ rows, lensA, lensB, caption, t 
   const value = (row: ScorecardRow, side: "a" | "b") => {
     const reason = row.reasons?.[side];
     const text =
-      row[side] === null && row.pending && !reason ? "…" : formatScorecardValue(row[side], row.format, row.digits);
+      row[side] === null && row.pending && !reason
+        ? "…"
+        : formatScorecardValue(row[side], row.format, row.digitsBySide?.[side] ?? row.digits);
     return (
       <td style={{ ...cell, color: row[side] === null ? t.muted : t.value }} title={reason}>
         {text}

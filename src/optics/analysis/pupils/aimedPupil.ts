@@ -88,6 +88,8 @@ export interface AimedObjectPlaneField {
   readonly uField: number;
   /** Solved chief-ray launch height on the first-vertex plane, in mm. */
   readonly yChief: number;
+  /** This launch is on the open annulus and need not be moved to the blocked stop centre. */
+  readonly annularSeed?: boolean;
 }
 
 /** Collimated fisheye or past-cap field launched from the bounding sphere (vector off-axis geometry). */
@@ -212,6 +214,8 @@ export interface AimedPupilAperture {
   stopSemiDiameterMm: number;
   /** Size of the beam on the launch frame in mm (the paraxial entrance-pupil radius); scales the Jacobian probes. */
   launchScaleMm: number;
+  /** Relative stop-crossing precision for a lattice whose two axial cuts are compared numerically. */
+  latticeResidualTolerance?: number;
 }
 
 type Vec2 = readonly [number, number];
@@ -354,6 +358,33 @@ export function prepareAimedPupilLaunchForState(
 }
 
 /**
+ * Retry an unresolved folded marginal ray with a continuous stop crossing around the rim.
+ * The ordinary aim uses the authored stop as an encounter limit. Probing beyond it gives Newton a derivative at
+ * the edge, while the full trace still checks the physical stop radius and every other aperture.
+ *
+ * @param request - generalized geometry and current stop radius
+ * @param geometry - axial object field
+ * @param spectrum - spectral line used for the stop crossing and image trace
+ * @returns aimed launch of the marginal ray, or null when the crossing remains unresolved
+ */
+export function retryFoldedMarginalLaunch(
+  request: AnalysisRequest,
+  geometry: AimedPupilFieldGeometry,
+  spectrum?: AimedPupilSpectrum,
+): AimedPupilLaunch | null {
+  const state = request.preparedGeometry;
+  const { stopSemiDiameterMm: R, launchScaleMm } = requestAperture(request);
+  const frame = launchFrame(state, geometry);
+  const stopAt = stopCrossingTracer(state, frame, spectrum, Infinity);
+  const scale = Number.isFinite(launchScaleMm) && launchScaleMm > 0 ? launchScaleMm : R;
+  const model = fieldModel(frame, stopAt, () => null, AIMED_PUPIL_RESIDUAL_TOLERANCE * R, scale, R);
+  const launch = aimedLaunch(state, model, R, [{ xFraction: 0, yFraction: 1 }], (target) =>
+    aimSample(model, target.stop, target.pinA),
+  );
+  return launch.rays[0].status === "aimed" ? launch : null;
+}
+
+/**
  * Cells across the stop at and below which a stop lattice is aimed sample by sample; a finer lattice is seeded from the
  * lattice half as fine.
  */
@@ -435,8 +466,15 @@ export function prepareAimedStopLatticeForState(
   const n = cellsAcross;
   const field = aimedFieldModel(state, aperture, geometry, spectrum);
   if (!field) return null;
-  const { model, key } = field;
   const R = aperture.stopSemiDiameterMm;
+  const model =
+    aperture.latticeResidualTolerance === undefined
+      ? field.model
+      : { ...field.model, toleranceMm: aperture.latticeResidualTolerance * R };
+  const key =
+    aperture.latticeResidualTolerance === undefined
+      ? field.key
+      : `${field.key}|lattice-tolerance:${aperture.latticeResidualTolerance}`;
   // Lattice cells are aimed to the tolerance, never polished: one stop trace each is the point of the lattice.
   let solve: CanonicalSolver = (target) => aimSample(model, target.stop, target.pinA, false);
   if (n > AIMED_LATTICE_DIRECT_CELLS) {
@@ -481,9 +519,13 @@ function aimedFieldModel(
     aperture.launchScaleMm > 0 && Number.isFinite(aperture.launchScaleMm) ? aperture.launchScaleMm : R;
   return cachedFieldModel(state, geometry, R, launchScale, spectrum, () => {
     const frame = launchFrame(state, geometry);
-    const stopAt = stopCrossingTracer(state, frame, spectrum);
+    const annularSeed = "annularSeed" in geometry && geometry.annularSeed === true;
+    const stopAt =
+      annularSeed && isEntrancePlaneStop(state)
+        ? (launch: Vec2): Vec2 => launch
+        : stopCrossingTracer(state, frame, spectrum, annularSeed ? Infinity : undefined);
     const blockedAt = apertureBlockTracer(state, frame, R + toleranceMm, spectrum);
-    return fieldModel(frame, stopAt, blockedAt, toleranceMm, launchScale, R);
+    return fieldModel(frame, stopAt, blockedAt, toleranceMm, launchScale, R, annularSeed);
   });
 }
 
@@ -847,14 +889,7 @@ export function prepareAimedPupilTrace(
   launch: Pick<AimedPupilLaunch, "clipSemiDiameterMm" | "launchBoundT">,
   spectrum?: AimedPupilSpectrum,
 ): AimedPupilTrace {
-  const shared = {
-    checkSemiDiameter: true,
-    stopSemiDiameter: launch.clipSemiDiameterMm,
-    stopOnClip: true,
-    directionNormalized: true,
-    launchBoundT: launch.launchBoundT,
-    ...spectralTraceOptions(state, spectrum),
-  };
+  const shared = aimedTraceOptions(state, launch, spectrum);
   const traceSkew = prepareEngineTrace(state, { ...shared, capture: transmissionTraceCapture(state.lens) });
   const traceMeridional = prepareEngineTrace(state, shared);
   return {
@@ -862,6 +897,37 @@ export function prepareAimedPupilTrace(
     skew: (ray) => engineTraceToRuntimeSkewResult(traceSkew(ray), state.lens),
     meridional: (ray) =>
       engineTraceToRuntimeRayResult(traceMeridional(ray), [ray.origin[2], ray.origin[1]], false, state.lens),
+  };
+}
+
+/**
+ * Bind an aimed-ray trace with hit history for generalized path classification.
+ *
+ * @param state - generalized prepared geometry
+ * @param launch - aimed launch supplying the stop clip radius and launch bound
+ * @param spectrum - chromatic channel or explicit spectral line
+ * @returns exact tracer retaining each physical interaction
+ */
+export function prepareAimedPupilHitTrace(
+  state: PreparedGeometry,
+  launch: Pick<AimedPupilLaunch, "clipSemiDiameterMm" | "launchBoundT">,
+  spectrum?: AimedPupilSpectrum,
+): (ray: Ray3) => EngineTraceResult<"hits"> {
+  return prepareEngineTrace(state, { ...aimedTraceOptions(state, launch, spectrum), capture: "hits" });
+}
+
+function aimedTraceOptions(
+  state: PreparedGeometry,
+  launch: Pick<AimedPupilLaunch, "clipSemiDiameterMm" | "launchBoundT">,
+  spectrum: AimedPupilSpectrum | undefined,
+) {
+  return {
+    checkSemiDiameter: true,
+    stopSemiDiameter: launch.clipSemiDiameterMm,
+    stopOnClip: true,
+    directionNormalized: true,
+    launchBoundT: launch.launchBoundT,
+    ...spectralTraceOptions(state, spectrum),
   };
 }
 
@@ -1037,12 +1103,18 @@ function stopCrossingTracer(
   state: PreparedGeometry,
   frame: LaunchFrame,
   spectrum: AimedPupilSpectrum | undefined,
+  stopSemiDiameter?: number,
 ): (launch: Vec2) => Vec2 | null {
   const stopIndex = state.lens.stop.surfaceIndex;
   const spectral = spectralTraceOptions(state, spectrum);
   const finite = (x: number, y: number): Vec2 | null => (Number.isFinite(x) && Number.isFinite(y) ? [x, y] : null);
   if (state.lens.flags.isFoldedOptics) {
-    const options = { checkSemiDiameter: false, launchBoundT: frame.launchBoundT, ...spectral };
+    const options = {
+      checkSemiDiameter: false,
+      stopSemiDiameter,
+      launchBoundT: frame.launchBoundT,
+      ...spectral,
+    };
     return (launch) => {
       const result = traceToStopViaGeneralized(state, frame.ray(launch[0], launch[1]), stopIndex, options);
       return result.found ? finite(result.x, result.y) : null;
@@ -1061,6 +1133,27 @@ function stopCrossingTracer(
     if (result.status !== "ok" || result.terminalSurfaceIndex !== stopIndex) return null;
     return finite(result.terminalPoint[0], result.terminalPoint[1]);
   };
+}
+
+/**
+ * A leading planar stop has a one-to-one stop map when every physical cap lies behind it.
+ * In the object-plane frame the coordinates are already measured on that plane.
+ */
+function isEntrancePlaneStop(state: PreparedGeometry): boolean {
+  const stop = state.surfaces[0];
+  if (state.lens.stop.surfaceIndex !== 0 || stop.profile.kind !== "flat") return false;
+  return state.surfaces.slice(1).every(({ z, sd, profile }) => {
+    if (profile.kind === "tilted-plane") return false;
+    if (!profile.hasPolynomial) return z + Math.min(0, profile.sag(sd)) >= stop.z;
+    // Certify each radial interval using its slope bound, including nonmonotone aspheres.
+    const step = sd / 16;
+    for (let i = 1; i <= 16; i++) {
+      const radius = i * step;
+      const lowerSag = profile.sag(radius) - step * (profile.maxAbsSlope?.(radius) ?? Infinity);
+      if (!(z + lowerSag >= stop.z)) return false;
+    }
+    return true;
+  });
 }
 
 /**
@@ -1115,6 +1208,7 @@ function fieldModel(
   toleranceMm: number,
   launchScale: number,
   stopSemiDiameterMm: number,
+  keepSeed = false,
 ): FieldModel {
   const model: FieldModel = {
     frame,
@@ -1130,7 +1224,7 @@ function fieldModel(
   };
   if (!model.chiefStop) return model;
   model.jacobian = jacobianAt(stopAt, frame.chief, launchScale);
-  if (!model.jacobian) return model;
+  if (!model.jacobian || keepSeed) return model;
   if (Math.hypot(model.chiefStop[0], model.chiefStop[1]) > model.chiefAcceptMm) {
     // The supplied chief does not pass the stop centre (a finite object's straight-line seed, or a fallback solve).
     const solved = newtonAim(model, [0, 0], chiefStart(model), frame.meridional, true);
@@ -1296,7 +1390,7 @@ function fieldGeometryKey(geometry: AimedPupilFieldGeometry): string {
   if ("kind" in geometry && geometry.kind === "finite-object") {
     return join("f", [...geometry.objectPoint, geometry.leadZ, ...(geometry.chiefLaunch ?? [])]);
   }
-  return join("o", [geometry.uField, geometry.yChief]);
+  return join(geometry.annularSeed ? "annulus" : "o", [geometry.uField, geometry.yChief]);
 }
 
 /** The chief-ray solve's absolute stop-height tolerance at fields of one degree and more. */

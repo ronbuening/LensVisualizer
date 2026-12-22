@@ -47,7 +47,7 @@ export interface PaneAnalysisFeed extends AnalysisSessionInput {
   systemKey: string;
 }
 
-export type AnalysisGuardKind = "finite-focus" | "folded" | "movement";
+export type AnalysisGuardKind = "finite-focus" | "optical-path" | "movement";
 
 export interface AnalysisSession {
   /** Renderer inputs for the snapshot in use; the theme and aberration disclosure are added by the caller. */
@@ -67,8 +67,6 @@ const MAIN_THREAD_TABS = new Set<AnalysisTabId>(["mtf"]);
 const unavailable = () => "unavailable" as const;
 const noSubscription = () => () => {};
 
-const FOLDED_OPTICS_UNSUPPORTED_TABS = new Set<AnalysisTabId>(["chromatic", "coma", "distortion", "vignetting"]);
-
 const ANALYSIS_TAB_SECTIONS: Record<AnalysisTabId, readonly AnalysisSectionId[]> = {
   summary: ["summary"],
   aberrations: ["spherical-aberration", "field-curvature"],
@@ -80,12 +78,12 @@ const ANALYSIS_TAB_SECTIONS: Record<AnalysisTabId, readonly AnalysisSectionId[]>
   breathing: ["breathing"],
   vignetting: ["vignetting"],
   pupils: ["pupils"],
+  // The map draws these sections' own results; each measure applies its section's availability inside the tab.
+  fieldMap: ["mtf", "field-curvature", "vignetting", "distortion", "chromatic"],
 };
 
 const FOLDED_PATH_NOTICE =
-  "Folded mirror optical path detected. Ray drawing uses the generalized folded tracer; sequential paraxial diagnostics are guarded until mirror-safe analysis is enabled for each tab.";
-const FOLDED_GUARD_TEXT =
-  "This analysis tab is not available for folded mirror systems yet. Its current math assumes a front-to-rear refractive sequence, so the tab is hidden here instead of showing misleading pupil, field, or off-axis results.";
+  "Folded mirror optical path. Analyses count only rays on the design path; stray light, baffles and mirror reflectance are not modelled.";
 const MOVEMENT_GUARD_TEXT =
   "This analysis tab is not available while tilt or shift is active. Its centered-lens computation is suppressed until each section uses the fixed-sensor perspective trace context.";
 
@@ -252,21 +250,18 @@ export default function useAnalysisSession(
     foldedTraceDiagnosticsText,
   ].filter((text): text is string => text !== null);
 
-  const finiteFocusReason = ANALYSIS_TAB_SECTIONS[activeTab]
-    .map((section) => analysisSectionAvailability(section, null, L))
-    .find((section) => !section.available)?.reason;
-  const movementUnavailableSections = ANALYSIS_TAB_SECTIONS[activeTab].filter(
-    (section) => !analysisSectionAvailability(section, snapshotPerspectiveContext).available,
-  );
+  // A tab that reads several sections stays open while any of them can run.
+  const sections = ANALYSIS_TAB_SECTIONS[activeTab];
+  const centeredSections = sections.map((section) => analysisSectionAvailability(section, null, L));
+  const centeredGuard = centeredSections.every((section) => !section.available) ? centeredSections[0] : null;
   const movementUnsupported =
-    analysisRequest.pose?.active && movementUnavailableSections.length === ANALYSIS_TAB_SECTIONS[activeTab].length;
-  const guard: AnalysisSession["guard"] = finiteFocusReason
-    ? { kind: "finite-focus", text: finiteFocusReason }
-    : L.isFoldedOptics && FOLDED_OPTICS_UNSUPPORTED_TABS.has(activeTab)
-      ? { kind: "folded", text: FOLDED_GUARD_TEXT }
-      : movementUnsupported
-        ? { kind: "movement", text: MOVEMENT_GUARD_TEXT }
-        : null;
+    analysisRequest.pose?.active &&
+    sections.every((section) => !analysisSectionAvailability(section, snapshotPerspectiveContext, L).available);
+  const guard: AnalysisSession["guard"] = centeredGuard?.reason
+    ? { kind: centeredGuard.unsupportedPath ? "optical-path" : "finite-focus", text: centeredGuard.reason }
+    : movementUnsupported
+      ? { kind: "movement", text: MOVEMENT_GUARD_TEXT }
+      : null;
 
   return { renderer, jobSource, held, busy, notices, guard };
 }

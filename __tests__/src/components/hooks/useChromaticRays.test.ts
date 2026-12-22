@@ -14,7 +14,7 @@ import {
   type AnalysisWorkerReply,
   type AnalysisWorkerRequest,
 } from "../../../../src/components/hooks/analysisWorkerClient.js";
-import { buildFixtureLens as buildLens } from "../../optics/constructionFixtures.js";
+import { buildFixtureLens as buildLens, CATALOG_CONSTRUCTION_FIXTURES } from "../../optics/constructionFixtures.js";
 import { computeLongitudinalChromaticFocus } from "../../../../src/optics/analysis/chromatic/analysis.js";
 import {
   doLayoutForRuntimeLens as doLayout,
@@ -104,6 +104,40 @@ function spreadWorker(L: RuntimeLens) {
 }
 
 describe("useChromaticRays", () => {
+  it.each(["reference-newtonian-side-focus", "reference-folded-diffractive-plate"])(
+    "draws COLOR rays without an axial inset for %s",
+    (key) => {
+      const lens = buildLens(CATALOG_CONSTRUCTION_FIXTURES[key]);
+      const props = { ...chromaticProps(lens, 0), showOffAxis: "off" as const, chromG: true, chromV: true };
+      const { result, rerender } = renderHook(useChromaticRays, { initialProps: { ...props, showChromatic: false } });
+      rerender(props);
+      expect(analysis.analysisSectionAvailability("chromatic", null, lens).available).toBe(false);
+      expect(result.current.error).toBeNull();
+      expect(result.current.chromaticRays.length).toBeGreaterThan(0);
+      expect(result.current.chromaticRayFanSpreads.onAxis).toBeNull();
+    },
+  );
+
+  it("uses the same axial zone in the diagram inset and drawer on a folded annulus", () => {
+    const lens = buildLens(CATALOG_CONSTRUCTION_FIXTURES["reference-cassegrain-back-focus"]);
+    const state = prepareRuntimeState(lens, 0, 0);
+    const props = {
+      ...chromaticProps(lens, 0),
+      zPos: [...state.z],
+      currentPhysStopSD: lens.stopPhysSD,
+      currentEPSD: lens.EP.epSD,
+      showOffAxis: "off" as const,
+      chromG: true,
+      chromV: true,
+    };
+    const { result } = renderHook(useChromaticRays, { initialProps: props });
+    const drawer = analysis.computeChromaticAnalysis(
+      createAnalysisRequest({ ...props, preparedState: state, dynamicEFL: lens.EFL }),
+    );
+    expect(result.current.chromaticRayFanSpreads.onAxis).toMatchObject({ fraction: 0.75, axialInterceptSpreadMm: 0 });
+    expect(result.current.chromaticRayFanSpreads.onAxis).toStrictEqual(drawer.longitudinalFocus?.spread);
+  });
+
   it.each([
     { kind: "prime", lens: sharedSonnar50f15, zoomT: 0 },
     { kind: "zoom", lens: sharedNikkorZ70200, zoomT: 0.6 },

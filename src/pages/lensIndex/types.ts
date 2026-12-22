@@ -7,6 +7,7 @@
  */
 
 import type { LensSummary } from "../../utils/catalog/lensSummaries.js";
+import type { LensSourceKind } from "../../utils/catalog/lensPatentMetadata.js";
 import type {
   ImageFormatId,
   ImageFormatMetadata,
@@ -46,8 +47,7 @@ export interface MountOption {
   count: number;
 }
 
-/** The kind of document a lens prescription comes from; a lens that records none has no kind. */
-export type LensSourceKind = "patent" | "maker-document" | "literature";
+export type { LensSourceKind };
 
 export type ProductionMatchFilter = "all" | "matched" | "unmatched";
 

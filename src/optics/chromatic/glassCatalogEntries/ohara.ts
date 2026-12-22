@@ -74,6 +74,16 @@ export const OHARA_GLASS_ENTRIES: readonly GlassEntry[] = [
       "OHARA_260701.AGF, L-BSL7 low-softening-temperature row, formula 2; https://oharacorp.com/wp-content/uploads/catalogs/OHARA_260701_CATALOG.zip (accessed 2026-09-15).",
   },
   {
+    name: "L-BAL35",
+    vendor: "Ohara",
+    B: [1.1626263, 0.325661051, 1.35132486],
+    C: [0.0125957437, -0.0032691105, 119.214596],
+    nd: 1.58913,
+    vd: 61.152601,
+    source:
+      "OHARA_260701.AGF, L-BAL35 low-softening-temperature row, formula 2; code 589-612 omitted so bare-code annotations keep their existing row; https://oharacorp.com/wp-content/uploads/catalogs/OHARA_260701_CATALOG.zip (accessed 2026-11-25).",
+  },
+  {
     name: "L-BAL42",
     vendor: "Ohara",
     B: [1.39528097, 0.072551952, 1.66335848],
@@ -2005,6 +2015,16 @@ export const OHARA_GLASS_ENTRIES: readonly GlassEntry[] = [
     source: "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF), vendor-published discontinued-glass data.",
   },
   {
+    name: "BAM21",
+    vendor: "Ohara",
+    polynomial: [2.579457, -0.0094225577, 0.021195926, 0.0008094349, -0.000024922189, 0.0000039861235],
+    nd: 1.626059,
+    vd: 39.215631,
+    code6: "626392",
+    source:
+      "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); discontinued BAM21, vendor formula-1 polynomial.",
+  },
+  {
     name: "BPM4",
     vendor: "Ohara",
     polynomial: [2.5489492, -0.012922911, 0.018433588, 0.00067483064, -0.000028837579, 0.000003057603],
@@ -2330,6 +2350,16 @@ export const OHARA_GLASS_ENTRIES: readonly GlassEntry[] = [
     PgF: 0.61,
     source:
       "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); vendor coefficients for discontinued PBH6. It shares a six-digit code with a current row, so code6 is omitted.",
+  },
+  {
+    name: "PBL22",
+    vendor: "Ohara",
+    polynomial: [2.466622, -0.0076071728, 0.02016524, 0.00028279173, 0.000030879156, 6.6471743e-7],
+    nd: 1.589206,
+    vd: 41.07921,
+    code6: "589411",
+    source:
+      "OHARA all-products Zemax catalog 2026-07-01 (OHARA_260701.AGF); discontinued PBL22, vendor formula-1 polynomial.",
   },
   {
     name: "BSM18",

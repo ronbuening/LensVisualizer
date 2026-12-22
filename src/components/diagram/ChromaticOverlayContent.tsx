@@ -29,6 +29,7 @@ interface ChromaticOverlayContentProps {
   IMG_MM: number;
   t: Theme;
   dispersionQuality?: DispersionQuality;
+  isFoldedOptics?: boolean;
   /** Lines the lens's channels are traced at; "e" names C′/e/F′ in the caption. */
   channelReference?: RefractiveIndexReferenceLine;
 }
@@ -57,6 +58,7 @@ const ChromaticOverlayContent = memo(function ChromaticOverlayContent({
   IMG_MM,
   t,
   dispersionQuality,
+  isFoldedOptics,
   channelReference = "d",
 }: ChromaticOverlayContentProps) {
   const channelName = (channel: ChromaticChannel): string =>
@@ -101,8 +103,9 @@ const ChromaticOverlayContent = memo(function ChromaticOverlayContent({
               />
             </svg>
             <div style={{ ...CHART_CAPTION_STYLE, color: t.muted }}>
-              Longitudinal color is the wavelength focus spread along the optical axis for the active on-axis marginal
-              trace.
+              {isFoldedOptics
+                ? "Longitudinal color is the axial focus spread from rays aimed separately at each wavelength at the reported stop zone."
+                : "Longitudinal color is the wavelength focus spread along the optical axis for the active on-axis marginal trace."}
             </div>
           </div>
         ) : (
@@ -132,8 +135,9 @@ const ChromaticOverlayContent = memo(function ChromaticOverlayContent({
               />
             </svg>
             <div style={{ ...CHART_CAPTION_STYLE, color: t.muted }}>
-              This follows the displayed off-axis marginal fan and reports wavelength endpoint spread at the image
-              plane, at the outermost fan fraction (of the entrance-pupil radius, EP) every selected channel passes.
+              {isFoldedOptics
+                ? "This follows the displayed off-axis fan and reports the spread of its image-plane landings at the reported fraction of the entrance-pupil radius (EP)."
+                : "This follows the displayed off-axis marginal fan and reports wavelength endpoint spread at the image plane, at the outermost fan fraction (of the entrance-pupil radius, EP) every selected channel passes."}
             </div>
           </div>
         )}
@@ -187,14 +191,16 @@ const ChromaticOverlayContent = memo(function ChromaticOverlayContent({
       >
         <strong>LoCA / axial color</strong>
         <span>
-          {
-            " shows where the active on-axis marginal wavelengths focus along the optical axis: a real-ray zonal figure, each wavelength aimed at the outermost stop zone (a fraction of the stop radius R) every selected channel passes. If none passes them all, the first zone two pass is compared and the channels left out are named. OpticStudio's single axial-color figure, its Chromatic Focal Shift plot, is paraxial; its real-ray counterpart is the longitudinal aberration curve across zones. "
-          }
+          {isFoldedOptics
+            ? " measures the spread of axial focus positions. Each wavelength is aimed independently at a common stop zone, expressed as a fraction of the physical stop radius (R). The axial measurement uses its own rays independently of the displayed fan. "
+            : " shows where the active on-axis marginal wavelengths focus along the optical axis: a real-ray zonal figure, each wavelength aimed at the outermost stop zone (a fraction of the stop radius R) every selected channel passes. If none passes them all, the first zone two pass is compared and the channels left out are named. OpticStudio's single axial-color figure, its Chromatic Focal Shift plot, is paraxial; its real-ray counterpart is the longitudinal aberration curve across zones. "}
         </span>
         <strong>Off-axis fan</strong>
         <span>
           {textRun(
-            " shows where the displayed off-axis marginal fan lands at the image plane, by the same rule: the outermost fan fraction every selected channel passes, else the first two pass, with the channels left out named. Both charts use the same selected spectral channels: ",
+            isFoldedOptics
+              ? " measures the spread of the displayed off-axis rays at the image plane. The fan-zone readout gives the fraction of the entrance-pupil radius and the wavelengths compared. Both charts use the same selected spectral channels: "
+              : " shows where the displayed off-axis marginal fan lands at the image plane, by the same rule: the outermost fan fraction every selected channel passes, else the first two pass, with the channels left out named. Both charts use the same selected spectral channels: ",
             channelName("R"),
             ", ",
             channelName("G"),
@@ -202,7 +208,9 @@ const ChromaticOverlayContent = memo(function ChromaticOverlayContent({
             channelName("B"),
             ", and, when enabled, ",
             channelName("V"),
-            ". These are geometric marginal-ray diagnostics for the displayed fan traces; lateral color/TCA remains a separate chief-ray image-height metric in the chromatic analysis drawer.",
+            isFoldedOptics
+              ? ". The Chromatic drawer measures lateral color (TCA) separately. For an obstructed stop, it compares mean image heights from an annulus pair at each wavelength. Both rays in each pair must reach the image plane."
+              : ". These are geometric marginal-ray diagnostics for the displayed fan traces; lateral color/TCA remains a separate chief-ray image-height metric in the chromatic analysis drawer.",
           )}
         </span>
       </p>

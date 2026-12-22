@@ -30,6 +30,8 @@ export interface AnalysisTab {
   label: string;
   /** One-sentence explanation shown as the desktop dock button's tooltip. */
   description: string;
+  /** Desktop dock: `"zoom-column"` places the button under ZOOM instead of in the two tab rows. */
+  dock?: "zoom-column";
 }
 
 interface AnalysisDrawerProps {

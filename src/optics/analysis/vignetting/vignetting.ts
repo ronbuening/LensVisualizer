@@ -10,12 +10,13 @@
  *     samples (a rim or total internal reflection ahead of the stop), and aimed rays whose full trace a rim on either
  *     side of the stop, total internal reflection after it or a proven aperture miss stops
  *     (`trace/rayClassification.ts`), count as vignetted. Unaimed samples and rays whose full trace fails for any
- *     other reason are left out of both counts, and each field reports how many of each there were.
+ *     other reason are left out of both counts, and each field reports how many of each there were. On a folded
+ *     or annular path, only design-beam rays transmit and the share is relative to the axial transmitted count.
  *   - Relative illumination follows Rimmer's method, as OpticStudio computes it: a transmitted cell contributes n′²
  *     times its area in image-space direction cosines (L, M) times its bulk transmission, and a field's sum over its
  *     beam is divided by the axis's. Each ray is referred to the image point through the reference sphere (Rimmer's
  *     Eq. 3): (L, M) are the direction cosines of the segment from the ray's crossing of a sphere centred on the chief
- *     ray's image-surface point, through the state's exit pupil, to that point. Without aberration this is the ray's
+ *     ray's or the annulus pair's image-surface point, through the state's exit pupil, to that point. Without aberration this is the ray's
  *     own direction; with it, the cone is the exit pupil as seen from the image point, not from where each ray happens
  *     to focus. A cell's cosine-space area is |det J| times its stop area, J the Jacobian of the lattice's map from
  *     stop coordinates to (L, M), by finite differences between lit cells. The chief ray that names the image point is
@@ -35,9 +36,8 @@
  * one-sided: left out, they can read the field low by up to about their share, so a field where they exceed
  * `RIMMER_MAX_UNRESOLVED_SHARE` of its transmitted cells has no relative illumination either. The bound counts the
  * samples next to the beam, not any further ones behind them. A field whose unaimed and failed samples together
- * exceed `VIGNETTING_MAX_UNAIMED_SHARE` of its lattice has neither figure. States the MTF's beam model refuses
- * (folded, mirror, diffractive or annular paths, fisheye projections, a tilted image plane) and curves with a
- * bounding-sphere field have no curve. Each of these carries its reason.
+ * exceed `VIGNETTING_MAX_UNAIMED_SHARE` of its lattice has neither figure. The lattice assumes coaxial optics,
+ * an axial sensor, and an object-plane launch. Diffractive states and fisheye projections are excluded.
  *
  * On a meridional field of a system mirror-symmetric about the meridian (`trace/symmetry.ts`), the +px half is traced
  * and the −px half is its exact mirror image, as the launch itself mirrors.
@@ -46,17 +46,31 @@
  * embedding in a component.
  */
 
+import { isAxialImagePlane } from "../../prescription/interactions.js";
 import { assertFiniteFocusAnalysisAvailable } from "../analysisMovementSupport.js";
 import { uniformFieldFraction } from "../sampling.js";
-import { computeAnalysisFieldGeometryAtState } from "../../state/fieldAdapters.js";
+import {
+  annularExitPupilAtState,
+  computeAnalysisFieldGeometryAtState,
+  prepareAnnularExitPupil,
+} from "../../state/fieldAdapters.js";
+import { annularFieldReference } from "../../field/annularFieldReference.js";
+import { annularStopZoneForState, foldedDesignPathForState } from "../../field/geometry.js";
+import type { EngineTraceResult } from "../../trace/types.js";
+import type { DesignPath, GeneralizedRayClass } from "../../trace/designPath.js";
+import { foldedImageLanding } from "../../trace/foldedImageLanding.js";
 import { launchSurfaceForFieldDeg } from "../../field/projection.js";
 import { bulkTransmissionForTrace } from "../../trace/bulkAbsorption.js";
-import { prepareEngineTrace } from "../../trace/rayAdapters.js";
+import { prepareEngineTrace, skewImagePlaneIntercept } from "../../trace/rayAdapters.js";
 import { traceRayClassification } from "../../trace/rayClassification.js";
 import { imageMirrorSymmetricAboutMeridian } from "../../trace/symmetry.js";
-import { mtfAxialImagePlane, mtfSequentialRefractivePath } from "../mtf/mtfSupport.js";
 import { computeOffAxisFieldGeometry, isOffAxisVectorFieldGeometry } from "../aberration/offAxis.js";
-import { prepareAimedPupilLaunch, prepareAimedPupilTrace, prepareAimedStopLattice } from "../pupils/aimedPupil.js";
+import {
+  prepareAimedPupilHitTrace,
+  prepareAimedPupilLaunch,
+  prepareAimedPupilTrace,
+  prepareAimedStopLattice,
+} from "../pupils/aimedPupil.js";
 import type { AimedPupilLaunch, AimedPupilRay } from "../pupils/aimedPupil.js";
 import { stopLattice } from "../pupils/stopLattice.js";
 import type { StopLatticeCell } from "../pupils/stopLattice.js";
@@ -65,7 +79,7 @@ import type { OffAxisFieldGeometry } from "../aberration/offAxis.js";
 import type { PreparedGeometry, Vec3 } from "../../types.js";
 import { runtimeView } from "../../prescription/runtimeView.js";
 import { imageSurfaceLocalFrame, landImageSurfaceSkew } from "../../geometry/imageSurface.js";
-import { dot } from "../../math/vector.js";
+import { add, dot, scale } from "../../math/vector.js";
 import type { AnalysisRequest } from "../request.js";
 
 /** Lattice cells across the stop's diameter. */
@@ -105,23 +119,24 @@ export type VignettingLatticeCell = StopLatticeCell;
  * Why a field has neither figure: no launch, or more unaimed and failed samples than `VIGNETTING_MAX_UNAIMED_SHARE`
  * (`too-many-unaimed` when the unaimed ones are at least as many, `too-many-failed` otherwise).
  */
-export type VignettingFieldUnavailableReason = "no-field-launch" | "too-many-unaimed" | "too-many-failed";
+export type VignettingFieldUnavailableReason =
+  | "no-field-launch"
+  | VignettingPathRefusal
+  | "too-many-unaimed"
+  | "too-many-failed"
+  | "axis-unavailable";
 /** Why a field has a vignetting figure but no relative illumination. */
 export type RelativeIlluminationUnavailableReason =
   | VignettingFieldUnavailableReason
   | "no-image-point"
+  | "no-annulus-reference"
   | "reference-sphere-missed"
   | "rays-not-localized"
   | "unresolved-in-beam"
   | "cosine-map-folds"
-  | "isolated-cell"
-  | "axis-unavailable";
+  | "isolated-cell";
 /** Why a lens state has no vignetting curve. */
-export type VignettingCurveUnavailableReason =
-  | "invalid-state"
-  | "unsupported-path"
-  | "tilted-image-plane"
-  | "bounding-sphere-field";
+export type VignettingCurveUnavailableReason = "invalid-state" | VignettingPathRefusal | "bounding-sphere-field";
 
 /** One lattice cell of one field. */
 export interface VignettingCellResult {
@@ -135,6 +150,8 @@ export interface VignettingCellResult {
    * or a proven aperture miss, or leaves the last surface backward: left out of both counts, like an unaimed sample.
    */
   failed: boolean;
+  /** Physical outcome of a cell in a folded or annular beam. */
+  rayClass?: GeneralizedRayClass;
   /** Bulk transmission of a transmitted ray, else 0. */
   bulkTransmission: number;
   /** Image-space direction cosines (L, M) of a transmitted ray's own exit direction, else null. */
@@ -154,6 +171,13 @@ export interface VignettingCellResult {
   cosineArea: number | null;
 }
 
+interface DesignBeamAccounting {
+  obstructedCount: number;
+  offPathCount: number;
+  vignettedCount: number;
+  unresolvedNeighbourCount: number;
+}
+
 /** One field on its stop lattice. */
 export interface VignettingFieldResult {
   fieldFraction: number;
@@ -164,7 +188,7 @@ export interface VignettingFieldResult {
   cellArea: number;
   /** True when the −px half is the mirror image of the traced +px half. */
   mirrored: boolean;
-  /** Chief ray's image-surface point, the reference sphere's centre, or null. */
+  /** Image point from the chief ray or annulus pair, used as the reference sphere's centre. */
   imagePoint: Vec3 | null;
   /** Reference-sphere radius in mm (Infinity for an image-space telecentric state), or null. */
   referenceRadiusMm: number | null;
@@ -180,7 +204,10 @@ export interface VignettingFieldResult {
   unaimedCount: number;
   /** Aimed samples whose full trace failed (`VignettingCellResult.failed`), left out of both counts. */
   failedCount: number;
-  /** Share of the samples neither unaimed nor failed that reach the image, or null. */
+  /** Accounting and signed image height for a folded or annular beam. */
+  designBeam?: DesignBeamAccounting;
+  imageHeightMm?: number | null;
+  /** Geometric share of the axial design beam, or absolute share of resolved samples on an ordinary sequential path. */
   unvignettedFraction: number | null;
   /** Σ n′² · bulk transmission · cosine area over the transmitted cells, or null. */
   rimmerSum: number | null;
@@ -194,7 +221,7 @@ export interface VignettingSample {
   /** Field angle in degrees (0 = on-axis). */
   fieldAngleDeg: number;
   fieldFraction: number;
-  /** Share of the field's stop samples that reach the image, geometric and absolute; null when unavailable. */
+  /** Geometric beam share, relative to the axis when the curve uses a design beam. */
   unvignettedFraction: number | null;
   /** Rimmer's projected solid angle with transmission, relative to the axis; null when unavailable. */
   relativeIllumination: number | null;
@@ -203,6 +230,9 @@ export interface VignettingSample {
   blockedCount: number;
   unaimedCount: number;
   failedCount: number;
+  /** Accounting and signed image height for a folded or annular beam. */
+  designBeam?: DesignBeamAccounting;
+  imageHeightMm?: number | null;
   unavailableReason: VignettingFieldUnavailableReason | null;
   relativeIlluminationReason: RelativeIlluminationUnavailableReason | null;
 }
@@ -213,6 +243,11 @@ export interface VignettingCurve {
   reason: VignettingCurveUnavailableReason | null;
   cellsAcross: number;
   samples: VignettingSample[];
+  /** Folded and annular shares use the actual axial open beam as their denominator. */
+  shareRelativeToAxis?: true;
+  obstruction?: { nominalObstructedFraction: number; axialOpenFraction: number | null };
+  /** The analysis context supplies the limit of the complete annulus-pair branch for display. */
+  completePairLimitDeg?: number;
 }
 
 /**
@@ -257,9 +292,31 @@ export function computeVignettingField(
   stateGeometry?: FieldGeometryState,
 ): VignettingFieldResult {
   assertFiniteFocusAnalysisAvailable("vignetting", request.preparedGeometry.lens);
+  const state = request.preparedGeometry;
+  const path = vignettingPath(state);
   // The tab's own field geometry, so a fraction names the same field alone as in the curve.
   const fields = stateGeometry ?? analysisFieldGeometry(request);
-  return vignettingField(request, fieldFraction, cellsAcross, fields, exitPupilZ(request, fields));
+  const refused = (reason: VignettingPathRefusal) => {
+    const n = latticeSize(cellsAcross);
+    return unavailableField(
+      {
+        fieldFraction,
+        fieldAngleDeg: fieldFraction * fields.halfFieldDeg,
+        cellsAcross: n,
+        cellArea: (2 / n) ** 2,
+        sampleCount: 0,
+      },
+      reason,
+    );
+  };
+  if (path === "unsupported-path" || path === "tilted-image-plane") return refused(path);
+  const beam = designBeam(state, path);
+  if (path === "folded" && !beam?.path) return refused("unsupported-path");
+  const xpZ = vignettingExitPupilZ(request, fields, beam);
+  const field = vignettingField(request, fieldFraction, cellsAcross, fields, xpZ, beam);
+  if (!beam || field.unavailableReason) return field;
+  const axis = fieldFraction === 0 ? field : vignettingField(request, 0, cellsAcross, fields, xpZ, beam);
+  return shareRelativeToAxis(field, axis);
 }
 
 /** One field, given the state's field geometry and exit pupil, which the curve computes once for all its fields. */
@@ -269,6 +326,7 @@ function vignettingField(
   cellsAcross: number,
   fields: FieldGeometryState,
   xpZ: number | null,
+  beam: DesignBeam | null,
 ): VignettingFieldResult {
   const state = request.preparedGeometry;
   const n = latticeSize(cellsAcross);
@@ -289,18 +347,26 @@ function vignettingField(
 
   // The launch mirrors a meridional field's −px samples exactly; their traces are mirrored the same way.
   const mirrored = imageMirrorSymmetricAboutMeridian(state);
-  const tracer = prepareAimedPupilTrace(state, launch);
-  const reference = referenceSphere(state, launch, scalar, xpZ);
-  const cells = traceLattice(state, lattice, launch, tracer.engine, n, mirrored, reference);
+  const fieldReference = beam && designFieldReference(request, launch, scalar, fields, beam);
+  const reference = beam
+    ? fieldReference && designReferenceSphere(state, fieldReference, xpZ)
+    : sequentialReferenceSphere(state, launch, scalar, xpZ);
+  const cells = traceLattice(state, lattice, launch, n, mirrored, reference, beam);
 
   const unaimedCount = launch.unaimedCount;
   const blockedCount = launch.blockedCount;
   const failedCount = cells.filter((cell) => cell.failed).length;
   const transmittedCount = cells.filter((cell) => cell.transmitted).length;
+  const designAccounting = beam && {
+    obstructedCount: cells.filter((cell) => cell.rayClass === "obstructed").length,
+    offPathCount: cells.filter((cell) => cell.rayClass === "stray-path").length,
+    vignettedCount: cells.filter((cell) => cell.rayClass === "vignetted").length,
+    unresolvedNeighbourCount: unresolvedBesideBeam(cells, n),
+  };
   const counts = {
     ...base,
     mirrored,
-    imagePoint: reference?.center ?? null,
+    imagePoint: fieldReference?.center ?? reference?.center ?? null,
     referenceRadiusMm: reference?.radius ?? null,
     exitPupilZ: xpZ,
     towardPupil: reference?.towardPupil ?? null,
@@ -308,15 +374,17 @@ function vignettingField(
     blockedCount,
     unaimedCount,
     failedCount,
+    ...(designAccounting && { imageHeightMm: fieldReference?.heightMm ?? null, designBeam: designAccounting }),
   };
   if (unaimedCount + failedCount > VIGNETTING_MAX_UNAIMED_SHARE * lattice.length)
     return { ...counts, ...noFigures(unaimedCount >= failedCount ? "too-many-unaimed" : "too-many-failed"), cells };
 
-  const unvignettedFraction = transmittedCount / (lattice.length - unaimedCount - failedCount);
+  const unvignettedFraction = beam ? null : transmittedCount / (lattice.length - unaimedCount - failedCount);
   const transmitted = cells.filter((cell) => cell.transmitted);
   const rimmer: ReturnType<typeof integrateCosineAreas> = !reference
-    ? { sum: null, reason: "no-image-point" }
-    : unresolvedBesideBeam(cells, n) > RIMMER_MAX_UNRESOLVED_SHARE * transmittedCount
+    ? { sum: null, reason: beam?.blockedRadius && !fieldReference ? "no-annulus-reference" : "no-image-point" }
+    : (designAccounting?.unresolvedNeighbourCount ?? unresolvedBesideBeam(cells, n)) >
+        RIMMER_MAX_UNRESOLVED_SHARE * transmittedCount
       ? { sum: null, reason: "unresolved-in-beam" }
       : transmitted.some((cell) => !cell.referredDirectionCosines)
         ? { sum: null, reason: "reference-sphere-missed" }
@@ -353,10 +421,8 @@ export function computeVignettingCurve(request: AnalysisRequest): VignettingCurv
     samples: [],
   });
   if (!(request.aperture.stopSemiDiameterMm > 0) || L.N < 1) return none("invalid-state");
-  // One method per curve: a state the beam model refuses gets no curve rather than another method's.
-  if (!mtfSequentialRefractivePath(state)) return none("unsupported-path");
-  // Curved images still need an axial vertex frame; referenceSphere handles their tilted local tangents.
-  if (!mtfAxialImagePlane(state)) return none("tilted-image-plane");
+  const path = vignettingPath(state);
+  if (path === "unsupported-path" || path === "tilted-image-plane") return none(path);
 
   const geometry = analysisFieldGeometry(request);
   const halfFieldDeg = geometry.halfFieldDeg;
@@ -377,11 +443,14 @@ export function computeVignettingCurve(request: AnalysisRequest): VignettingCurv
   )
     return none("bounding-sphere-field");
 
-  const xpZ = exitPupilZ(request, geometry);
-  const fields = fractions.map((fraction) => vignettingField(request, fraction, cellsAcross, geometry, xpZ));
+  const beam = designBeam(state, path);
+  if (path === "folded" && !beam?.path) return none("unsupported-path");
+  const xpZ = vignettingExitPupilZ(request, geometry, beam);
+  const fields = fractions.map((fraction) => vignettingField(request, fraction, cellsAcross, geometry, xpZ, beam));
   const axis = fields[0];
   const axisSum = axis.relativeIlluminationReason === null ? axis.rimmerSum : null;
-  const samples = fields.map((field): VignettingSample => {
+  const samples = fields.map((result): VignettingSample => {
+    const field = beam && !result.unavailableReason ? shareRelativeToAxis(result, axis) : result;
     let relativeIllumination: number | null = null;
     let relativeIlluminationReason = field.relativeIlluminationReason;
     if (relativeIlluminationReason === null) {
@@ -394,6 +463,7 @@ export function computeVignettingCurve(request: AnalysisRequest): VignettingCurv
     return {
       fieldAngleDeg: field.fieldAngleDeg,
       fieldFraction: field.fieldFraction,
+      ...(field.designBeam && { designBeam: field.designBeam, imageHeightMm: field.imageHeightMm }),
       unvignettedFraction: field.unvignettedFraction,
       relativeIllumination,
       sampleCount: field.sampleCount,
@@ -405,7 +475,55 @@ export function computeVignettingCurve(request: AnalysisRequest): VignettingCurv
       relativeIlluminationReason,
     };
   });
-  return { available: true, reason: null, cellsAcross, samples };
+  return {
+    available: true,
+    reason: null,
+    cellsAcross,
+    samples,
+    ...(beam && { shareRelativeToAxis: true }),
+    ...(beam?.blockedRadius && {
+      obstruction: {
+        nominalObstructedFraction: (beam.blockedRadius / request.aperture.stopSemiDiameterMm) ** 2,
+        axialOpenFraction:
+          axis.unavailableReason === "no-field-launch" ? null : axis.transmittedCount / axis.sampleCount,
+      },
+    }),
+  };
+}
+
+interface DesignBeam {
+  path: DesignPath | null;
+  blockedRadius: number;
+}
+
+type VignettingPath = "refractive" | "annular" | "folded";
+type VignettingPathRefusal = "unsupported-path" | "tilted-image-plane";
+
+/** The stop lattice needs a coaxial prescription and image vertex. Curved sensors use their local tangent. */
+function vignettingPath(state: PreparedGeometry): VignettingPath | VignettingPathRefusal {
+  if (state.lens.source.projection?.kind?.startsWith("fisheye")) return "unsupported-path";
+  if (!isAxialImagePlane(state.imagePlane)) return "tilted-image-plane";
+  if (state.lens.flags.hasDiffractiveOrTiltedSurface) return "unsupported-path";
+  if (state.traceGeometry.traversal.kind === "generalized") return "folded";
+  return state.lens.flags.hasAnnularSurface ? "annular" : "refractive";
+}
+
+function designBeam(state: PreparedGeometry, path: VignettingPath): DesignBeam | null {
+  if (path === "refractive") return null;
+  if (path === "folded") {
+    return {
+      path: foldedDesignPathForState(state),
+      blockedRadius: annularStopZoneForState(state)?.blockedSemiDiameterMm ?? 0,
+    };
+  }
+  const blockedRadius = state.surfaces[state.lens.stop.surfaceIndex]?.innerSd ?? 0;
+  return { path: null, blockedRadius };
+}
+
+function shareRelativeToAxis(field: VignettingFieldResult, axis: VignettingFieldResult): VignettingFieldResult {
+  return axis.unavailableReason || axis.transmittedCount === 0
+    ? { ...field, ...noFigures("axis-unavailable") }
+    : { ...field, unvignettedFraction: field.transmittedCount / axis.transmittedCount };
 }
 
 /** The request's analysis field geometry: the image-format-limited half field the tab samples. */
@@ -458,46 +576,64 @@ function traceLattice(
   state: AnalysisRequest["preparedGeometry"],
   lattice: readonly VignettingLatticeCell[],
   launch: AimedPupilLaunch,
-  trace: EngineTrace,
   n: number,
   mirrored: boolean,
   reference: ReferenceSphere | null,
+  beam: DesignBeam | null,
 ): VignettingCellResult[] {
   const indexAt = latticeIndex(lattice, n);
   const results: VignettingCellResult[] = new Array(lattice.length);
-  const traceCell = (cell: VignettingLatticeCell): VignettingCellResult => {
-    const ray = launch.rays[cell.index];
-    const dark = {
-      cell,
-      ray,
-      transmitted: false,
-      failed: false,
-      bulkTransmission: 0,
-      exitDirectionCosines: null,
-      referredDirectionCosines: null,
-      referredDeviation: null,
-      imageIndex: null,
-      orientedCosineArea: null,
-      cosineArea: null,
+  const darkCell = (cell: VignettingLatticeCell, ray: AimedPupilRay): VignettingCellResult => ({
+    cell,
+    ray,
+    transmitted: false,
+    failed: false,
+    bulkTransmission: 0,
+    exitDirectionCosines: null,
+    referredDirectionCosines: null,
+    referredDeviation: null,
+    imageIndex: null,
+    orientedCosineArea: null,
+    cosineArea: null,
+  });
+  const lightCell = (dark: VignettingCellResult, result: ReturnType<EngineTrace>): VignettingCellResult => ({
+    ...dark,
+    transmitted: true,
+    bulkTransmission: bulkTransmissionForTrace(state.lens, result.hits),
+    exitDirectionCosines: [result.terminalDirection[0], result.terminalDirection[1]],
+    ...referred(reference, result.terminalPoint, result.terminalDirection),
+    imageIndex: result.finalMedium,
+  });
+  let traceCell: (cell: VignettingLatticeCell) => VignettingCellResult;
+  if (beam) {
+    const trace = prepareAimedPupilHitTrace(state, launch);
+    const classify =
+      beam.path?.classify ??
+      ((result: EngineTraceResult<"hits">) => sequentialAnnularClass(result, state, launch.clipSemiDiameterMm));
+    traceCell = (cell) => {
+      const ray = launch.rays[cell.index];
+      const dark = darkCell(cell, ray);
+      if (ray.status === "unaimed") return dark;
+      // A blocked aim still has a launch. Trace it to distinguish pre-stop obstructions from other losses.
+      const result = trace(ray);
+      const outcome = classify(result);
+      const classified = { ...dark, rayClass: outcome };
+      if (outcome !== "transmitted") return { ...classified, failed: outcome === "failed" };
+      return lightCell(classified, result);
     };
-    // A blocked ray is stopped ahead of the stop by the rim or reflection it names; an unaimed sample has no ray.
-    if (ray.status !== "aimed") return dark;
-    const result = trace(ray);
-    // The aimed ray reached the stop without aperture checks, so total internal reflection or a numerical failure here
-    // is after the stop. A rim on either side of the stop, total internal reflection or a proven aperture miss
-    // vignettes the ray; any other failure is the tracer's.
-    const outcome = traceRayClassification(result, state, launch.clipSemiDiameterMm);
-    if (outcome === "blocked") return dark;
-    if (outcome === "failed" || !(result.terminalDirection[2] > 0)) return { ...dark, failed: true };
-    return {
-      ...dark,
-      transmitted: true,
-      bulkTransmission: bulkTransmissionForTrace(state.lens, result.hits),
-      exitDirectionCosines: [result.terminalDirection[0], result.terminalDirection[1]],
-      ...referred(reference, result.terminalPoint, result.terminalDirection),
-      imageIndex: result.finalMedium,
+  } else {
+    const trace = prepareAimedPupilTrace(state, launch).engine;
+    traceCell = (cell) => {
+      const ray = launch.rays[cell.index];
+      const dark = darkCell(cell, ray);
+      if (ray.status !== "aimed") return dark;
+      const result = trace(ray);
+      const outcome = traceRayClassification(result, state, launch.clipSemiDiameterMm);
+      if (outcome === "blocked") return dark;
+      if (outcome === "failed" || !(result.terminalDirection[2] > 0)) return { ...dark, failed: true };
+      return lightCell(dark, result);
     };
-  };
+  }
   for (const cell of lattice) {
     if (mirrored && cell.xFraction < 0) continue;
     results[cell.index] = traceCell(cell);
@@ -517,6 +653,17 @@ function traceLattice(
     }
   }
   return results;
+}
+
+function sequentialAnnularClass(
+  trace: EngineTraceResult<"hits">,
+  state: PreparedGeometry,
+  stopRadius: number,
+): GeneralizedRayClass {
+  if (trace.hits.some((hit) => hit.clipReason === "inner-hole")) return "obstructed";
+  const outcome = traceRayClassification(trace, state, stopRadius);
+  if (outcome === "blocked") return "vignetted";
+  return outcome === "valid" && trace.terminalDirection[2] > 0 ? "transmitted" : "failed";
 }
 
 /** Lattice index at (row, column), or null outside the disc. */
@@ -687,7 +834,7 @@ function uncheckedTrace(state: PreparedGeometry, launchBoundT: number | undefine
 }
 
 /**
- * The current state's exit pupil: where the real chief ray of a field near the axis crosses the axis in image space.
+ * The current state's exit pupil, found from a near-axis chief ray or the bisector of the annulus pair.
  *
  * It is traced at the state's own focus and zoom, so it follows focusing and passes through infinity between zoom
  * positions as the pupil does, where an interpolated station table would cross the pole near the last surface. The
@@ -696,9 +843,18 @@ function uncheckedTrace(state: PreparedGeometry, launchBoundT: number | undefine
  *
  * @param request - prepared geometry and stop radius
  * @param fields - the state's field geometry; the tab uses the analysis field geometry
- * @returns the exit pupil's z in mm, Infinity for an image-space telecentric state, or null without a chief ray
+ * @returns the exit pupil's z in mm, Infinity for an image-space telecentric state, or null without a supported reference
  */
 export function exitPupilZ(request: AnalysisRequest, fields: FieldGeometryState): number | null {
+  const state = request.preparedGeometry;
+  const path = vignettingPath(state);
+  if (path === "unsupported-path" || path === "tilted-image-plane") return null;
+  const beam = designBeam(state, path);
+  if (path === "folded" && !beam?.path) return null;
+  return vignettingExitPupilZ(request, fields, beam);
+}
+
+function sequentialExitPupilZ(request: AnalysisRequest, fields: FieldGeometryState): number | null {
   const state = request.preparedGeometry;
   const geometry = computeOffAxisFieldGeometry(state, EXIT_PUPIL_PROBE_FRACTION, fields);
   if (!geometry || isOffAxisVectorFieldGeometry(geometry)) return null;
@@ -711,8 +867,131 @@ export function exitPupilZ(request: AnalysisRequest, fields: FieldGeometryState)
   return p[2] - (p[1] * d[2]) / d[1];
 }
 
+interface DesignFieldReference {
+  center: Vec3;
+  direction: Vec3;
+  heightMm: number;
+}
+
+function vignettingExitPupilZ(
+  request: AnalysisRequest,
+  fields: FieldGeometryState,
+  beam: DesignBeam | null,
+): number | null {
+  const state = request.preparedGeometry;
+  if (!beam) return sequentialExitPupilZ(request, fields);
+  if (beam.blockedRadius > 0) {
+    if (beam.path) {
+      return (
+        annularExitPupilAtState(state.focusT, state.zoomT, runtimeView(state.lens), state.aberrationT)?.zMm ?? null
+      );
+    }
+    const position = prepareAnnularExitPupil(state, fields)?.baseline?.position;
+    return position === undefined ? null : (state.z.at(-1) ?? 0) + position;
+  }
+  if (!beam.path) return sequentialExitPupilZ(request, fields);
+  const geometry = computeOffAxisFieldGeometry(state, EXIT_PUPIL_PROBE_FRACTION, fields);
+  if (!geometry || isOffAxisVectorFieldGeometry(geometry)) return null;
+  const launch = prepareAimedPupilLaunch(request, [], geometry);
+  const reference = launch && designChiefReference(state, launch, geometry, beam.path);
+  if (!reference) return null;
+  const [, y, z] = reference.center;
+  const [, dy, dz] = reference.direction;
+  return dy === 0 ? Infinity : z - (y * dz) / dy;
+}
+
+/** A folded chief must reach the sensor on the design sequence, including when its final leg returns. */
+function designChiefReference(
+  state: PreparedGeometry,
+  launch: AimedPupilLaunch,
+  geometry: OffAxisFieldGeometry,
+  path: DesignPath | null,
+): DesignFieldReference | null {
+  if (launch.chief.status !== "aimed") return null;
+  const trace = prepareEngineTrace(state, {
+    checkSemiDiameter: false,
+    stopOnClip: false,
+    directionNormalized: true,
+    launchBoundT: launch.launchBoundT,
+    capture: "hits",
+  })(launch.chief);
+  if (path ? path.classify(trace) !== "transmitted" : trace.status !== "ok") return null;
+  if (path) {
+    const imagePoint = foldedImageLanding(state.traceGeometry, trace);
+    return imagePoint && { center: trace.terminalPoint, direction: trace.terminalDirection, heightMm: imagePoint.y };
+  }
+  const center = sequentialAnnularLanding(state, geometry, trace);
+  return center && { center, direction: trace.terminalDirection, heightMm: center[1] };
+}
+
+function sequentialAnnularLanding(
+  state: PreparedGeometry,
+  geometry: OffAxisFieldGeometry,
+  trace: EngineTraceResult<"terminal" | "hits">,
+): Vec3 | null {
+  const [x, y, z] = trace.terminalPoint;
+  const [dx, dy, dz] = trace.terminalDirection;
+  if (!(dz > 0)) return null;
+  const shape = state.lens.imageSurface;
+  if (shape) return landImageSurfaceSkew(shape, x, y, dx / dz, dy / dz, z, geometry.imagePlaneZ);
+  const point = skewImagePlaneIntercept(x, y, dx / dz, dy / dz, z, geometry.imagePlaneZ, shape);
+  return point && [point.x, point.y, geometry.imagePlaneZ];
+}
+
+function designFieldReference(
+  request: AnalysisRequest,
+  launch: AimedPupilLaunch,
+  geometry: OffAxisFieldGeometry,
+  fields: FieldGeometryState,
+  beam: DesignBeam,
+): DesignFieldReference | null {
+  const state = request.preparedGeometry;
+  if (!(beam.blockedRadius > 0)) return designChiefReference(state, launch, geometry, beam.path);
+  const pair = annularFieldReference(
+    state,
+    {
+      fieldAngleDeg: geometry.fieldAngleDeg,
+      geometry: fields,
+      stopSemiDiameterMm: request.aperture.stopSemiDiameterMm,
+    },
+    beam.path ?? undefined,
+  );
+  if (!pair?.whole || !pair.direction) return null;
+  // The pair's height uses the Stage 1 landings. The sphere needs the mean in physical space.
+  const upper = beam.path ? pair.rays[0].terminalPoint : sequentialAnnularLanding(state, geometry, pair.rays[0]);
+  const lower = beam.path ? pair.rays[1].terminalPoint : sequentialAnnularLanding(state, geometry, pair.rays[1]);
+  return (
+    upper && lower && { center: scale(add(upper, lower), 0.5), direction: pair.direction, heightMm: pair.heightMm }
+  );
+}
+
+/** Rimmer's sphere passes through the reference line's intersection with the shared exit-pupil plane. */
+function designReferenceSphere(
+  state: PreparedGeometry,
+  { center, direction }: DesignFieldReference,
+  xpZ: number | null,
+): ReferenceSphere | null {
+  if (xpZ === null || direction[2] === 0) return null;
+  const shape = state.lens.imageSurface;
+  const frame =
+    shape &&
+    imageSurfaceLocalFrame({
+      point: center,
+      normal: shape.normalAt(center[0], center[1]),
+      label: state.imagePlane.label,
+    });
+  if (shape && !frame) return null;
+  const tangentFrame = frame && { t1: frame.ex, t2: frame.ey };
+  if (!Number.isFinite(xpZ)) return { center, radius: Infinity, towardPupil: scale(direction, -1), tangentFrame };
+  // Use signed global z to find the pupil side, which is normally +z for a returning beam.
+  const distance = (xpZ - center[2]) / direction[2];
+  return distance !== 0
+    ? { center, radius: Math.abs(distance), towardPupil: scale(direction, Math.sign(distance)), tangentFrame }
+    : null;
+}
+
 /**
- * The field's reference sphere, or null without a chief ray landing on the image surface.
+ * The field's reference sphere for a centered, sequential refractive path with a clear stop.
  *
  * The chief ray is the launch's (0, 0) ray traced without aperture checks: it names the image point whether or not a
  * rim vignettes it. The sphere passes through the chief ray's crossing of the exit-pupil plane.
@@ -722,8 +1001,19 @@ export function exitPupilZ(request: AnalysisRequest, fields: FieldGeometryState)
  * @param geometry - the field's scalar geometry, for the image vertex
  * @param xpZ - the state's exit pupil z (`exitPupilZ`)
  * @returns the sphere, with a local tangent frame only for a curved image, radius Infinity when telecentric, or null
+ *   outside this domain or when the reference is unavailable
  */
 export function referenceSphere(
+  state: PreparedGeometry,
+  launch: AimedPupilLaunch,
+  geometry: OffAxisFieldGeometry,
+  xpZ: number | null,
+): ReferenceSphere | null {
+  if (vignettingPath(state) !== "refractive") return null;
+  return sequentialReferenceSphere(state, launch, geometry, xpZ);
+}
+
+function sequentialReferenceSphere(
   state: PreparedGeometry,
   launch: AimedPupilLaunch,
   geometry: OffAxisFieldGeometry,

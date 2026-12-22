@@ -1,0 +1,1 @@
+Fixed mirror lenses with a central obstruction drawing their off-axis rays on the axis and showing no field or a false exit-pupil shift in the Pupils tab

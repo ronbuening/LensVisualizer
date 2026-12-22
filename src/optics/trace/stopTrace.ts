@@ -55,7 +55,7 @@ export function traceToStopViaGeneralized(
  * @param geometry - indexed surfaces and path, including the physical stop
  * @param input - vector launch in optical coordinates
  * @param stopIndex - target physical surface index
- * @param options - aperture and occurrence controls
+ * @param options - aperture, occurrence and spectrum, including the wavelength for phase surfaces before the stop
  * @returns stop coordinates and the generalized trace that found them
  */
 export function traceGeometryToStop(
@@ -71,6 +71,7 @@ export function traceGeometryToStop(
     stopOnClip = false,
     launchBoundT,
     indexAtSurface,
+    wavelengthNm,
   }: StopTraceOptions = {},
 ): TraceToStopResult {
   const trace = traceGeneralized(geometry, input, {
@@ -81,6 +82,7 @@ export function traceGeometryToStop(
     stopOnClip,
     launchBoundT,
     indexAtSurface,
+    wavelengthNm,
   });
 
   let occurrence = 0;

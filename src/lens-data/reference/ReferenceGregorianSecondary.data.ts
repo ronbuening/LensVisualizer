@@ -1,14 +1,16 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * Hidden regression fixture for a Gregorian-style secondary path. The concave
- * secondary sits beyond the primary focus on the object side, exercising a
- * different secondary curvature/sign convention than the Cassegrain fixtures.
+ * Hidden post-stop relay regression fixture for a Gregorian-style secondary
+ * path. Rays start at the stop. The upstream secondary would shadow the
+ * entire stop for an axial beam arriving from infinity.
  *
  * Closed-form first order: the primary (R = -100, f1 = 50) focuses at z = 50.
  * The secondary (R = +80, f2 = 40) at z = -10 is s = 60 beyond that focus, so it
  * re-images at s' = 1 / (1/40 - 1/60) = 120, i.e. z = 110, behind the primary
  * hole. Secondary magnification s'/s = 2 gives EFL = f1 * 2 = 100.
+ * The front stop admits a 9–12.5 mm annulus within the secondary's acceptance,
+ * with a 25 mm entrance pupil at f/4.
  */
 
 const LENS_DATA = {
@@ -58,7 +60,7 @@ const LENS_DATA = {
   ],
 
   surfaces: [
-    { label: "STO", R: "flat", d: 100, sd: 30 },
+    { label: "STO", R: "flat", d: 100, sd: 12.5 },
     {
       label: "M1",
       R: -100,

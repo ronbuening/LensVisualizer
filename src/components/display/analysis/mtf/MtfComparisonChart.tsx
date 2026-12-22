@@ -112,10 +112,10 @@ function OverlayPlot({ model, t, keys, samples, linkedX, onCrosshairChange }: Ov
     onChange: onCrosshairChange,
   });
   const activeX = active === null ? null : samples[active];
-  const drawn = keys.flatMap(({ key }, weight) =>
+  const drawn = keys.flatMap(({ key, label }, weight) =>
     model.curves.flatMap((curve) => {
       const series = curve.series.find((item) => item.key === key);
-      return series ? [{ key, curve, series, strokeWidth: WEIGHTS[weight] }] : [];
+      return series ? [{ key, label, curve, series, strokeWidth: WEIGHTS[weight] }] : [];
     }),
   );
   const labels = endLabels(drawn, xScale, yScale, plotTop, plotBottom);
@@ -145,7 +145,7 @@ function OverlayPlot({ model, t, keys, samples, linkedX, onCrosshairChange }: Ov
           xLabel={X_LABELS[model.unit]}
           yLabel="MTF"
         >
-          {drawn.map(({ key, curve, series, strokeWidth }) => {
+          {drawn.map(({ key, label, curve, series, strokeWidth }) => {
             const marked =
               model.view === "frequency"
                 ? [...frequencyMarkerPoints(series.sagittalPoints), ...frequencyMarkerPoints(series.tangentialPoints)]
@@ -157,7 +157,7 @@ function OverlayPlot({ model, t, keys, samples, linkedX, onCrosshairChange }: Ov
                 key={`${key}/${curve.lens.side}`}
                 data-testid="mtf-overlay-curve"
                 data-lens={curve.lens.side}
-                data-series={key}
+                data-series={model.view === "frequency" ? label : key}
                 opacity={curve.lens.stale ? 0.45 : 1}
               >
                 <path
@@ -304,7 +304,7 @@ function overlayReadout(model: MtfOverlayModel, x: number): string {
     const values = curve.series.map((series) => {
       const sagittal = series.sagittal[index];
       const tangential = series.tangential[index];
-      const label = model.view === "field" ? series.label : series.key;
+      const label = model.keys.find(({ key }) => key === series.key)?.label ?? series.label;
       return typeof sagittal === "number" && typeof tangential === "number"
         ? `${label} S ${sagittal.toFixed(3)} T ${tangential.toFixed(3)}`
         : `${label} —`;

@@ -8,8 +8,16 @@
 
 import { computeFocusBreathingSeries } from "./summary/breathing.js";
 import { summarizeChromaticFieldFocus } from "./aberration/fieldCurvature.js";
+import { computeAnnularSphericalAnalysis } from "./aberration/spherical.js";
+import { annularStopZoneForState } from "../field/geometry.js";
+import { computeAnalysisFieldGeometry, prepareCompleteImageHeightBranch } from "../field/imageHeight.js";
 import { analysisJobs } from "./analysisJobs.js";
 import { computeLongitudinalChromaticFocus } from "./chromatic/analysis.js";
+import {
+  computeFieldMapShiftChromatic,
+  computeFieldMapShiftFieldCurvature,
+  computeFieldMapShiftVignetting,
+} from "./fieldMap/shiftProfiles.js";
 import { createAnalysisRequest } from "./request.js";
 import type { AnalysisRequest, AnalysisRequestParams } from "./request.js";
 import {
@@ -62,6 +70,10 @@ export interface AnalysisComputationContext extends AnalysisComputationContextPa
   /** Classical on-axis LoCA in the intrinsic lens frame, independent of rigid camera pose. */
   computeIntrinsicLongitudinalChromaticFocus: () => ReturnType<typeof computeLongitudinalChromaticFocus>;
   computeComaAnalysis: () => ReturnType<typeof analysisJobs.computeComaAnalysis>;
+  /** Field map profiles about a shifted lens's axis; null unless the pose is a pure shift. */
+  computeFieldMapShiftVignetting: () => ReturnType<typeof computeFieldMapShiftVignetting>;
+  computeFieldMapShiftFieldCurvature: () => ReturnType<typeof computeFieldMapShiftFieldCurvature>;
+  computeFieldMapShiftChromatic: () => ReturnType<typeof computeFieldMapShiftChromatic>;
 }
 
 /**
@@ -92,11 +104,11 @@ export function createAnalysisComputationContext(
   const perspectiveCacheKey = perspectiveTraceContext?.cacheKey ?? "centered";
   let diagnosticKey: string | undefined;
   const computeSection = <Result>(section: AnalysisSectionId, compute: () => Result): Result => {
-    assertAnalysisSectionAvailable(section, perspectiveTraceContext);
+    assertAnalysisSectionAvailable(section, perspectiveTraceContext, preparedState.lens);
     return compute();
   };
   const computeCenteredSection = <Result>(section: AnalysisSectionId, compute: () => Result): Result => {
-    assertCenteredAnalysisSectionAvailable(section, perspectiveTraceContext);
+    assertCenteredAnalysisSectionAvailable(section, perspectiveTraceContext, preparedState.lens);
     return compute();
   };
   const perspectiveJobs = createPerspectiveAnalysisJobs(request);
@@ -114,11 +126,26 @@ export function createAnalysisComputationContext(
   let sphericalAberrationBlurCharacter:
     | ReturnType<typeof analysisJobs.computeSphericalAberrationBlurCharacter>
     | undefined;
+  // The wide-open zone identifies the stop even when stopdown blocks the datum.
+  // Cache the whole solve, including a null headline and its refusal.
+  let annularSA: ReturnType<typeof computeAnnularSphericalAnalysis> | undefined;
+  const readAnnularSA =
+    preparedState.traceGeometry.traversal.kind === "generalized" && annularStopZoneForState(preparedState)
+      ? () => (annularSA ??= computeAnnularSphericalAnalysis(request))
+      : null;
   let fieldCurvatureBundle: ReturnType<typeof analysisJobs.computeFieldCurvatureBundle> | undefined;
   let chromaticAnalysis: ReturnType<typeof analysisJobs.computeChromaticAnalysis> | undefined;
   let chromaticRayFanAnalysis: ReturnType<typeof analysisJobs.computeChromaticRayFanAnalysis> | undefined;
   let intrinsicLongitudinalChromaticFocus: { value: ReturnType<typeof computeLongitudinalChromaticFocus> } | undefined;
   let comaAnalysis: ReturnType<typeof analysisJobs.computeComaAnalysis> | undefined;
+  let shiftVignetting: { value: ReturnType<typeof computeFieldMapShiftVignetting> } | undefined;
+  let shiftFieldCurvature: { value: ReturnType<typeof computeFieldMapShiftFieldCurvature> } | undefined;
+  let shiftChromatic: { value: ReturnType<typeof computeFieldMapShiftChromatic> } | undefined;
+  // A shift profile exists only for an active pose; a centred request has the centred curve instead.
+  const movedSection = <Result>(section: AnalysisSectionId, compute: () => Result): Result | null => {
+    if (!perspectiveTraceContext?.pose.active) return null;
+    return computeSection(section, compute);
+  };
 
   const context: AnalysisComputationContext = {
     request,
@@ -156,7 +183,16 @@ export function createAnalysisComputationContext(
         analysisJobs.computeDistortionFieldGrid({ ...request, sampling: {} }),
       )),
     computeVignettingCurve: () =>
-      (vignettingCurve ??= computeCenteredSection("vignetting", () => analysisJobs.computeVignettingCurve(request))),
+      (vignettingCurve ??= computeCenteredSection("vignetting", () => {
+        const curve = analysisJobs.computeVignettingCurve(request);
+        if (!curve.obstruction || !curve.samples.some((sample) => sample.imageHeightMm != null)) return curve;
+        const branch = prepareCompleteImageHeightBranch(
+          preparedState,
+          fieldGeometry ?? computeAnalysisFieldGeometry(preparedState),
+          currentPhysStopSD,
+        );
+        return { ...curve, completePairLimitDeg: branch.edgeAngleDeg };
+      })),
     computeBothPupilAberrationProfiles: () =>
       (pupilProfiles ??= computeCenteredSection("pupils", () =>
         analysisJobs.computeBothPupilAberrationProfiles(request),
@@ -167,14 +203,22 @@ export function createAnalysisComputationContext(
       (bestFocusZ ??= computeSection("spherical-aberration", () => analysisJobs.computeBestFocusZ(request))),
     computeSphericalAberration: () =>
       (sphericalAberration ??= computeSection("spherical-aberration", () =>
-        analysisJobs.computeSphericalAberration(request),
+        readAnnularSA ? readAnnularSA().result : analysisJobs.computeSphericalAberration(request),
       )),
     computeSAProfile: () =>
-      (saProfile ??= computeSection("spherical-aberration", () => analysisJobs.computeSAProfile(request))),
+      (saProfile ??= computeSection("spherical-aberration", () =>
+        readAnnularSA ? readAnnularSA().profile : analysisJobs.computeSAProfile(request),
+      )),
     computeSphericalAberrationBlurCharacter: () => {
-      assertAnalysisSectionAvailable("spherical-aberration", perspectiveTraceContext);
+      assertAnalysisSectionAvailable("spherical-aberration", perspectiveTraceContext, preparedState.lens);
       if (sphericalAberrationBlurCharacter === undefined) {
-        sphericalAberration ??= analysisJobs.computeSphericalAberration(request);
+        if (readAnnularSA) {
+          const { result, refusal } = readAnnularSA();
+          if (refusal) return refusal;
+          sphericalAberration = result;
+        } else {
+          sphericalAberration ??= analysisJobs.computeSphericalAberration(request);
+        }
         sphericalAberrationBlurCharacter = analysisJobs.computeSphericalAberrationBlurCharacter(
           request,
           sphericalAberration,
@@ -200,6 +244,25 @@ export function createAnalysisComputationContext(
     },
     computeComaAnalysis: () =>
       (comaAnalysis ??= computeCenteredSection("coma", () => analysisJobs.computeComaAnalysis(request))),
+    // Each reuses the moved tab's memoized analysis for the sensor points that tab samples.
+    computeFieldMapShiftVignetting: () =>
+      (shiftVignetting ??= {
+        value: movedSection("vignetting", () =>
+          computeFieldMapShiftVignetting(request, perspectiveJobs.computePerspectiveVignettingAnalysis()),
+        ),
+      }).value,
+    computeFieldMapShiftFieldCurvature: () =>
+      (shiftFieldCurvature ??= {
+        value: movedSection("field-curvature", () =>
+          computeFieldMapShiftFieldCurvature(request, perspectiveJobs.computePerspectiveFieldAberrations()),
+        ),
+      }).value,
+    computeFieldMapShiftChromatic: () =>
+      (shiftChromatic ??= {
+        value: movedSection("chromatic", () =>
+          computeFieldMapShiftChromatic(request, perspectiveJobs.computePerspectiveChromaticAnalysis()),
+        ),
+      }).value,
   };
   CONTEXT_BY_REQUEST.set(request, context);
   return context;

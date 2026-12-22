@@ -24,9 +24,20 @@ import {
 
 import { prepareEngineTrace } from "../trace/rayAdapters.js";
 import { traceToStopViaGeneralized } from "../trace/stopTrace.js";
-import type { TraceOptions } from "../trace/types.js";
+import { transmissionTraceCapture } from "../trace/bulkAbsorption.js";
+import { annularStopZone } from "../trace/stopObstruction.js";
+import type { AnnularStopZone } from "../trace/stopObstruction.js";
+import { DEFAULT_PHASE_WAVELENGTH_NM } from "../math/diffractivePhase.js";
+import { prepareDesignPath, type DesignPath } from "../trace/designPath.js";
+import type { EngineTraceResult, TraceOptions } from "../trace/types.js";
+import { CHIEF_RAY_RESIDUAL_TOLERANCE, solveStopCrossingLaunch } from "./stopCrossingSolve.js";
 
 const CONJUGATE_REFERENCE_PUPIL_FRACTION = 0.1;
+/** Angular scan resolution for detecting disconnected coverage before refining the first break. */
+const ANNULAR_FIELD_SCAN_STEP_DEG = 0.05;
+const FIELD_LIMIT_BISECTION_STEPS = 20;
+const DESIGN_PATH_CACHE_LIMIT = 64;
+const DESIGN_PATH_BY_STATE = new WeakMap<PreparedGeometry, Map<string, DesignPath | null>>();
 const FIELD_GEOMETRY_BY_STATE = new WeakMap<PreparedGeometry, Readonly<FieldGeometryState>>();
 
 /** Entrance-pupil geometry for current focus/zoom state. */
@@ -55,6 +66,8 @@ export function computeFieldGeometry(state: PreparedGeometry): Readonly<FieldGeo
 }
 
 function solveFieldGeometry(state: PreparedGeometry): FieldGeometryState {
+  if (state.traceGeometry.traversal.kind === "generalized") return solveGeneralizedFieldGeometry(state);
+
   const stopIndex = state.lens.stop.surfaceIndex;
   const delta = 1e-4;
 
@@ -89,31 +102,258 @@ function solveFieldGeometry(state: PreparedGeometry): FieldGeometryState {
     return { halfFieldDeg, yRatio, b, epRatio };
   }
 
-  /* The paraxial aperture estimate can overstate the real field. Bisect it down
-   * until an exact chief ray reaches the image side without clipping. */
-  const traceChief = prepareStateSurfacesReal(state, { checkSemiDiameter: true });
-  const testChief = (deg: number): boolean => {
-    const launch = projectionLaunchSlopeForField({ projection: state.lens.projection.config }, deg);
-    if (launch.status === "out-of-domain") return false;
-    const yChiefIn = -epRatio * launch.uField;
-    const trace = traceChief(yChiefIn, launch.uField);
-    return Number.isFinite(trace.y) && !trace.clipped;
-  };
-
-  if (Number.isFinite(halfFieldDeg) && halfFieldDeg > 0 && !testChief(halfFieldDeg)) {
-    let lo = 0;
-    let hi = halfFieldDeg;
-    for (let i = 0; i < 20; i++) {
-      const mid = (lo + hi) / 2;
-      if (testChief(mid)) lo = mid;
-      else hi = mid;
+  const zone = annularStopZoneForState(state);
+  if (zone && Math.abs(yRatio) > 1e-9) {
+    /* A declared field replaces the search below, as it replaces the bisection of an open stop. */
+    if (rectilinearProjectionMaxTraceField(state.lens.projection.config) === undefined) {
+      halfFieldDeg = annularHalfFieldDeg(state, {
+        stopHeight: zone.referenceHeightMm,
+        yRatio,
+        epRatio,
+      });
     }
-    halfFieldDeg = lo;
+  } else {
+    /* The paraxial aperture estimate can overstate the real field. Bisect it down
+     * until an exact chief ray reaches the image side without clipping. */
+    const traceChief = prepareStateSurfacesReal(state, { checkSemiDiameter: true });
+    const testChief = (deg: number): boolean => {
+      const launch = projectionLaunchSlopeForField({ projection: state.lens.projection.config }, deg);
+      if (launch.status === "out-of-domain") return false;
+      const yChiefIn = -epRatio * launch.uField;
+      const trace = traceChief(yChiefIn, launch.uField);
+      return Number.isFinite(trace.y) && !trace.clipped;
+    };
+
+    if (Number.isFinite(halfFieldDeg) && halfFieldDeg > 0 && !testChief(halfFieldDeg)) {
+      let lo = 0;
+      let hi = halfFieldDeg;
+      for (let i = 0; i < FIELD_LIMIT_BISECTION_STEPS; i++) {
+        const mid = (lo + hi) / 2;
+        if (testChief(mid)) lo = mid;
+        else hi = mid;
+      }
+      halfFieldDeg = lo;
+    }
   }
 
   halfFieldDeg = rectilinearProjectionMaxTraceField(state.lens.projection.config) ?? halfFieldDeg;
   halfFieldDeg = Math.min(halfFieldDeg, MAX_FIELD_LAUNCH_DEG - 1e-3);
   return { halfFieldDeg, yRatio, b, epRatio };
+}
+
+/** Use exact stop crossings for the launch basis and only the imaging path to search for coverage. */
+function solveGeneralizedFieldGeometry(state: PreparedGeometry): FieldGeometryState {
+  const delta = 1e-4;
+  const traceStop = prepareStateSurfacesReal(state, { stopAt: state.lens.stop.surfaceIndex });
+  const yRatio = traceStop(delta, 0).y / delta;
+  const b = traceStop(0, delta).y / delta;
+  if (!Number.isFinite(yRatio) || Math.abs(yRatio) <= 1e-9 || !Number.isFinite(b)) {
+    return { halfFieldDeg: 0, yRatio: 0, b: 0, epRatio: 0 };
+  }
+  const epRatio = b / yRatio;
+  const projection = state.lens.projection.config;
+  const declared = isFisheyeProjection(projection)
+    ? fisheyeProjectionMaxTraceFieldAtZoom(projection, state.zoomT)
+    : rectilinearProjectionMaxTraceField(projection);
+  const stopHeight = annularStopZoneForState(state)?.referenceHeightMm ?? 0;
+  const halfFieldDeg = declared ?? annularHalfFieldDeg(state, { stopHeight, yRatio, epRatio });
+  const ceiling = isFisheyeProjection(projection) ? ABSOLUTE_HALF_FIELD_CEILING : MAX_FIELD_LAUNCH_DEG - 1e-3;
+  return { halfFieldDeg: Math.min(halfFieldDeg, ceiling), yRatio, b, epRatio };
+}
+
+/**
+ * Open annulus of the requested stop when its centre is blocked.
+ *
+ * @param state - prepared geometry for the current controls
+ * @param stopSemiDiameterMm - active radius in mm, defaulting to wide open
+ * @returns the zone and its reference height, or null for a stop whose centre is clear
+ */
+export function annularStopZoneForState(state: PreparedGeometry, stopSemiDiameterMm?: number): AnnularStopZone | null {
+  const stop = state.lens.constructionSurfaces[state.lens.stop.surfaceIndex];
+  // Only a folded path or a stop with its own hole can be obstructed; every other lens skips the surface scan.
+  if (!state.lens.flags.isFoldedOptics && !((stop?.innerSd ?? 0) > 0)) return null;
+  return annularStopZone(stopObstructionLens(state), stopSemiDiameterMm ?? wideOpenStop(state.lens, state.zoomT));
+}
+
+/** Lens fields the obstruction rules read, with each surface's semi-diameter at this state. */
+function stopObstructionLens(state: PreparedGeometry) {
+  return {
+    isFoldedOptics: state.lens.flags.isFoldedOptics,
+    S: state.lens.constructionSurfaces.map((surface, i) => ({ ...surface, sd: state.lens.surfaces[i].sd })),
+    stopIdx: state.lens.stop.surfaceIndex,
+  };
+}
+
+/**
+ * End of the continuous on-axis field for an undeclared annular or generalized path.
+ *
+ * At an obstructed stop, either ray aimed at ± the annulus reference height can reach the image along the design
+ * path. At a clear stop, both probes reduce to the same stop-centre ray. Scan from the axis with a bounded angular
+ * step because transmission can resume beyond a blocker, then bisect the first detected transition.
+ *
+ * @param state - prepared geometry for the current controls
+ * @param stopHeight - annulus reference height in mm
+ * @param yRatio - near-axis stop height per unit first-vertex launch height
+ * @param epRatio - near-axis launch height of the stop-centre ray per unit launch slope
+ * @returns half-field in degrees; 0 when the on-axis reference ray itself does not reach the image
+ */
+function annularHalfFieldDeg(
+  state: PreparedGeometry,
+  { stopHeight, yRatio, epRatio }: { stopHeight: number; yRatio: number; epRatio: number },
+): number {
+  const bandOffset = stopHeight / yRatio;
+  const traceBand = prepareDesignPathTrace(state, stopHeight, yRatio);
+  if (!traceBand) return 0;
+  const reaches = (deg: number): boolean => {
+    const launch = projectionLaunchSlopeForField({ projection: state.lens.projection.config }, deg);
+    if (launch.status === "out-of-domain") return false;
+    const yCentre = -epRatio * launch.uField;
+    return (
+      traceBand(yCentre + bandOffset, launch.uField) !== null || traceBand(yCentre - bandOffset, launch.uField) !== null
+    );
+  };
+
+  if (!reaches(0)) return 0;
+
+  const cap = MAX_FIELD_LAUNCH_DEG - 1e-3;
+  let lo = 0;
+  while (lo < cap) {
+    let hi = Math.min(lo + ANNULAR_FIELD_SCAN_STEP_DEG, cap);
+    if (reaches(hi)) {
+      lo = hi;
+      continue;
+    }
+    for (let i = 0; i < FIELD_LIMIT_BISECTION_STEPS; i++) {
+      const mid = (lo + hi) / 2;
+      if (reaches(mid)) lo = mid;
+      else hi = mid;
+    }
+    return lo;
+  }
+  return cap;
+}
+
+type DesignTraceOptions = Pick<TraceOptions, "indexAtSurface" | "wavelengthNm" | "stopSemiDiameter">;
+
+type DesignSpectrum = Omit<DesignTraceOptions, "stopSemiDiameter">;
+const DESIGN_TRACE_CONTROLS = { checkSemiDiameter: true, stopOnClip: true, capture: "hits" } as const;
+
+/**
+ * Resolve the wide-open imaging path once per prepared state and optical spectrum.
+ *
+ * The spectral key uses the actual indices, so separate channel callbacks with equal optical
+ * effects share a result. An explicit order first tries the M1 reference. Otherwise sample both
+ * signs with midpoint annular weights and refine transitions for close results. For tilted systems
+ * this meridional scan cannot measure azimuthal pupil area. Disagreement between the two sides
+ * requires an explicit order.
+ *
+ * @param state - prepared geometry at the current focus and zoom
+ * @param spectrum - phase wavelength and optional spectral index resolver
+ * @returns trusted path independent of the active aperture, or null
+ */
+export function foldedDesignPathForState(state: PreparedGeometry, spectrum: DesignSpectrum = {}): DesignPath | null {
+  if (state.traceGeometry.traversal.kind !== "generalized") return null;
+  const { indexAtSurface, wavelengthNm = DEFAULT_PHASE_WAVELENGTH_NM } = spectrum;
+  const resolved = indexAtSurface && state.surfaces.map(({ nd }, i) => (nd === 1 ? 1 : indexAtSurface(i, nd)));
+  const indices = resolved?.some((index, i) => index !== state.surfaces[i].nd) ? resolved : undefined;
+  const key = `${wavelengthNm}|${indices?.join(",") ?? ""}`;
+  let bySpectrum = DESIGN_PATH_BY_STATE.get(state);
+  if (!bySpectrum) {
+    bySpectrum = new Map();
+    DESIGN_PATH_BY_STATE.set(state, bySpectrum);
+  }
+  const cached = bySpectrum.get(key);
+  if (cached !== undefined) return cached;
+
+  const traceSpectrum: DesignSpectrum = {
+    wavelengthNm,
+    indexAtSurface: indices ? (i) => indices[i] : undefined,
+  };
+  const design = scanFoldedDesignPath(state, traceSpectrum);
+  if (bySpectrum.size >= DESIGN_PATH_CACHE_LIMIT) {
+    const oldest = bySpectrum.keys().next();
+    if (!oldest.done) bySpectrum.delete(oldest.value);
+  }
+  bySpectrum.set(key, design);
+  return design;
+}
+
+function scanFoldedDesignPath(state: PreparedGeometry, spectrum: DesignSpectrum): DesignPath | null {
+  const wide = wideOpenStop(state.lens, state.zoomT);
+  if (!(wide > 0)) return null;
+  const referenceHeight = annularStopZoneForState(state, wide)?.referenceHeightMm ?? wide / 2;
+  const stopAt = state.lens.stop.surfaceIndex;
+  // At a leading stop the incoming axial height is already the stop height.
+  const leadingStop = stopAt === 0 && state.surfaces.every(({ z }) => z >= state.z[0]);
+  const traceStop = leadingStop ? null : prepareStateSurfacesReal(state, { ...spectrum, stopAt });
+  const nearAxisRatio = traceStop ? traceStop(1e-4, 0).y / 1e-4 : 1;
+  const yRatio = Number.isFinite(nearAxisRatio) && Math.abs(nearAxisRatio) > 1e-9 ? nearAxisRatio : 1;
+  const trace = prepareFoldedSlopes(state, { ...spectrum, stopSemiDiameter: wide });
+  const traceAt = (height: number) => {
+    if (!traceStop) return trace(height, 0);
+    const residual = (y0: number) => {
+      const { y } = traceStop(y0, 0);
+      return Number.isFinite(y) ? y - height : null;
+    };
+    const solve = solveStopCrossingLaunch(residual, height / yRatio, CHIEF_RAY_RESIDUAL_TOLERANCE);
+    return solve.status === "converged" ? trace(solve.yLaunch, 0) : null;
+  };
+  return prepareDesignPath(
+    state.traceGeometry,
+    { stopRadius: wide, referenceHeight, traceAt },
+    spectrum.indexAtSurface,
+  );
+}
+
+function prepareFoldedSlopes(state: PreparedGeometry, options: DesignTraceOptions) {
+  const lead = inferLeadDistance(state);
+  const trace = prepareEngineTrace(state, { ...DESIGN_TRACE_CONTROLS, ...options });
+  return (y0: number, u0: number) => trace(slopeRayForState(state, y0, u0, lead));
+}
+
+/** Bind a slope tracer to this spectrum's trusted path and the requested clipping aperture. */
+export function prepareFoldedDesignPath(state: PreparedGeometry, options: DesignTraceOptions = {}) {
+  const path = foldedDesignPathForState(state, options);
+  return path ? { ...path, traceSlope: prepareFoldedSlopes(state, options) } : null;
+}
+
+/**
+ * Bind slope traces that reach the image on the designed path.
+ *
+ * @param state - prepared geometry for the current controls
+ * @param stopHeight - axial annulus target in mm
+ * @param yRatio - near-axis stop height per unit first-vertex launch height
+ * @param options - aperture and spectral controls shared by every ray
+ * @param design - already selected path at this state and spectrum
+ * @returns a trace of clear reference rays, or null if the axial reference ray cannot reach the image
+ */
+export function prepareDesignPathTrace(
+  state: PreparedGeometry,
+  stopHeight: number,
+  yRatio: number,
+  options: DesignTraceOptions = {},
+  design?: DesignPath,
+): ((y0: number, u0: number) => EngineTraceResult<"hits" | "terminal"> | null) | null {
+  if (state.traceGeometry.traversal.kind === "generalized") {
+    const path = design ?? foldedDesignPathForState(state, options);
+    if (!path) return null;
+    const trace = prepareFoldedSlopes(state, options);
+    return (y0, u0) => {
+      const result = trace(y0, u0);
+      return path.classify(result) === "transmitted" ? result : null;
+    };
+  }
+  const lead = inferLeadDistance(state);
+  const trace = prepareEngineTrace(state, {
+    ...options,
+    checkSemiDiameter: true,
+    capture: transmissionTraceCapture(state.lens),
+  });
+  const traceClear = (y0: number, u0: number) => {
+    const result = trace(slopeRayForState(state, y0, u0, lead));
+    return result.status === "ok" && Number.isFinite(result.y) ? result : null;
+  };
+  return traceClear(stopHeight / yRatio, 0) ? traceClear : null;
 }
 
 /**
@@ -312,11 +552,7 @@ function conjugateReferencePupilFraction(
   if (blockedFraction <= defaultReference) return defaultReference;
 
   const usableFractions = obstructionAwareRayFractionsForDensity(
-    {
-      isFoldedOptics: state.lens.flags.isFoldedOptics,
-      S: state.lens.constructionSurfaces.map((surface, i) => ({ ...surface, sd: state.lens.surfaces[i].sd })),
-      stopIdx: state.lens.stop.surfaceIndex,
-    },
+    stopObstructionLens(state),
     state.lens.authoredRayFans.rayFractions,
     "diagnostic",
     entrancePupilSemiDiameter,
@@ -379,7 +615,8 @@ function realK(state: PreparedGeometry, { yRef, du }: { yRef: number; du: number
   return -y0 / dydu / yRef;
 }
 
-interface RealSurfaceTraceResult {
+/** Image-side or stop-side state of one exact slope-ray trace. */
+export interface RealSurfaceTraceResult {
   y: number;
   u: number;
   n: number;
@@ -417,7 +654,7 @@ export function prepareStateSurfacesReal(
   traceOptions: TraceOptions,
 ): (y0: number, u0: number) => RealSurfaceTraceResult {
   const lead = inferLeadDistance(state);
-  if (state.lens.flags.isFoldedOptics && traceOptions.stopAt !== undefined) {
+  if (state.traceGeometry.traversal.kind === "generalized" && traceOptions.stopAt !== undefined) {
     const stopIndex = traceOptions.stopAt;
     const stopOptions = {
       checkSemiDiameter: traceOptions.checkSemiDiameter,

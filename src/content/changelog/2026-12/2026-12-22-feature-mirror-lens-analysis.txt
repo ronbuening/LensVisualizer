@@ -1,0 +1,1 @@
+Added coma, distortion, vignetting, color, field curvature, geometric MTF and Field Map analysis for mirror lenses

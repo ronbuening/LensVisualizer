@@ -8,7 +8,7 @@
  * metric and should not be inferred from this focus-shift chart.
  */
 
-import type { FieldCurvatureResult } from "../../../optics/analysis.js";
+import type { FieldCurvatureBundleResult, FieldCurvatureResult } from "../../../optics/analysis.js";
 import { CHROMATIC_CHANNEL_ORDER } from "../../../optics/chromatic.js";
 import type { ChromaticChannel } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
@@ -23,7 +23,7 @@ import {
 import { chromaticChannelColor } from "./chromaticChartUtils.js";
 
 interface ChromaticFieldCurvaturePlotProps {
-  result: FieldCurvatureResult;
+  result: NonNullable<FieldCurvatureBundleResult["chromaticFieldCurvature"]>;
   t: Theme;
 }
 
@@ -37,6 +37,7 @@ const PW = VB_W - ML - MR;
 const PH = VB_H - MT - MB;
 
 export default function ChromaticFieldCurvaturePlot({ result, t }: ChromaticFieldCurvaturePlotProps) {
+  const annular = result.reference === "annulus-zone";
   const markerFields = result.fields.filter(hasUsableChromaticShifts);
   const curved = result.fields.some((field) => field.imageSurfaceSagMm !== undefined);
   const curveFields = result.curveFields.filter(hasUsableChromaticShifts);
@@ -76,15 +77,19 @@ export default function ChromaticFieldCurvaturePlot({ result, t }: ChromaticFiel
 
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ display: "block", width: "100%", maxWidth: VB_W, height: "auto" }}>
-      <title>
-        Chromatic field curvature. {channels.join(", ")} tangential (solid) and sagittal (dashed) parabasal field curves
-        show how dispersion shifts the best-focus surface per wavelength across the field.
-      </title>
+      {annular ? (
+        <title>{`Annulus-zone chromatic field curvature. ${channels.join(", ")} tangential (solid) and sagittal (dashed) foci relative to the common axial zone datum.`}</title>
+      ) : (
+        <title>
+          Chromatic field curvature. {channels.join(", ")} tangential (solid) and sagittal (dashed) parabasal field
+          curves show how dispersion shifts the best-focus surface per wavelength across the field.
+        </title>
+      )}
       <rect x={ML} y={MT} width={PW} height={PH} rx={3} fill={t.panelBg} stroke={t.panelBorder} strokeWidth={0.75} />
 
       <line x1={ML} y1={zeroY} x2={ML + PW} y2={zeroY} stroke={t.axis} strokeWidth={0.75} strokeDasharray="3,3" />
       <text x={ML + PW - 4} y={zeroY - 5} textAnchor="end" fill={t.muted} fontSize={8} fontFamily="inherit">
-        {curved ? "Image surface" : "Current image plane"}
+        {annular ? "Axial zone datum" : curved ? "Image surface" : "Current image plane"}
       </text>
 
       {tickValues.map((tick) => {
@@ -118,7 +123,11 @@ export default function ChromaticFieldCurvaturePlot({ result, t }: ChromaticFiel
         fontFamily="inherit"
         transform={`rotate(-90) translate(${-(MT + PH / 2)}, 12)`}
       >
-        {curved ? "Focus shift from image surface (mm)" : "Focus shift from image plane (mm)"}
+        {annular
+          ? "Annulus-zone focus shift (mm)"
+          : curved
+            ? "Focus shift from image surface (mm)"
+            : "Focus shift from image plane (mm)"}
       </text>
       <text x={ML + PW - 4} y={MT - 6} textAnchor="end" fill={t.muted} fontSize={8} fontFamily="inherit">
         Toward sensor

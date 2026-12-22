@@ -168,6 +168,9 @@ const LENS_DATA = {
 
   aperture: { nominalFNumber: 8, fStops: [8], maxFNumber: 8 },
 
+  // US 3,632,190 states an angle of field of 5°.
+  projection: { kind: "rectilinear", fullFieldDeg: 5, maxTraceFieldDeg: 2.5 },
+
   opticalPath: {
     surfaceOrder: ["STO", "1", "2", "6", "3", "4M", "3", "5", "6", "5", "7", "8", "9", "10"],
     imagePlane: { z: 172.619086, normal: { z: 1, y: 0 }, label: "IMG" },

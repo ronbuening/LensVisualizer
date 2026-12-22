@@ -1,0 +1,1 @@
+Fixed mirror lenses showing a wrong focal length, f-number and breathing away from infinity focus

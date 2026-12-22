@@ -60,6 +60,22 @@ pupils, breathing. Bokeh and coma have no common axis; they need only aligned ro
 A guarded lens shows its notice in its own column. Where the guard has a fix, offer it there: for MTF away from
 infinity, a button that returns the shared focus to ∞.
 
+### R5. Samples the engine presents as complete
+
+- [ ] Effort: M
+
+The comparison tables carry each value's field coverage and reference, and give no difference where two lenses'
+coverage or reference differ (`scorecard.ts`). Two engine results still hide a gap the readers cannot see:
+
+- Entrance-pupil profiles return a zero placeholder where a scalar launch is out of its domain
+  (`analysis/pupils/pupilAberration.ts`). The Canon EF 15mm fisheye has −11.77 mm at 93.75 % field followed by an
+  artificial zero at 90°, and Summary and Pupils subtract its maximum from another lens's full-field maximum.
+  Represent an unavailable sample explicitly, keep genuine zero shifts, and set coverage in both tables.
+- The lateral-colour chart draws a field where a spectral channel was omitted as if it were complete
+  (`tabOverlays.ts`, `readChromaticOverlay`). The Nikon 28–300mm loses red at the edge: its readout shows 213.8 µm at
+  100 % against a headline maximum of 29.1 µm, and 57 catalog lenses have an incomplete edge spread larger than their
+  complete-field maximum. Break the curve at an incomplete field, or mark the sample and name the omitted channels.
+
 ## Constraints
 
 - One consumer per analysis worker client and method: a second subscriber starves the first. A tab body requests a
