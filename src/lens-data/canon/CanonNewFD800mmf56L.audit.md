@@ -10,14 +10,14 @@ The two printed tables agree in all eleven radii, ten glass thicknesses and air 
 
 ## First-Order Check
 
-| Quantity at infinity       |       Patent |                           Model |
-| -------------------------- | -----------: | ------------------------------: |
-| Effective focal length     |       800 mm |                       800.35 mm |
-| Full aperture              |        f/5.6 |                          f/5.60 |
-| First to last glass vertex | 380 mm (sum) |                       380.00 mm |
-| Back focus from S11        |    Unprinted |                      229.472 mm |
-| Iris to image plane        |    Unprinted |                      183.272 mm |
-| Diagonal full field        |         3.2° | 3.09° at the 35 mm frame corner |
+| Quantity at infinity   |       Patent |                           Model |
+| ---------------------- | -----------: | ------------------------------: |
+| Effective focal length |       800 mm |                       800.35 mm |
+| Full aperture          |        f/5.6 |                          f/5.60 |
+| S1 to S11 vertices     | 380 mm (sum) |                       380.00 mm |
+| Back focus from S11    |    Unprinted |                      229.472 mm |
+| Iris to image plane    |    Unprinted |                      183.272 mm |
+| Diagonal full field    |         3.2° | 3.09° at the 35 mm frame corner |
 
 The infinity image plane agrees with the paraxial focus within 0.001 mm. The surface geometry clears throughout, and the iris sets the axial aperture. At the 21.65 mm frame corner the chief ray clears every surface and about 56% of the on-axis geometric pupil area transmits. The first rim accounts for the corner clipping.
 
@@ -25,13 +25,13 @@ The infinity image plane agrees with the paraxial focus within 0.001 mm. The sur
 
 - **Clear radii.** Figure 1 gives 26.3 mm at S9–S11. It gives 68.3 mm at L1, also the reading from Canon’s section. The drawn radii pass about f/5.86. S1–S8 use paired radii of 71.6, 67.1, 67.1 and 25.3 mm to clear the axial f/5.6 beam, 0.5–3.3 mm larger than the corresponding Figure 1 outlines. The rim dimensions therefore come from both the drawing and axial ray clearance. [Canon optical section](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/600mmf4optic.jpg)
 - **Diaphragm.** The stop lies 46.2 mm behind S11 from the section in Figure 1. Canon’s section puts it about 54 mm behind S11. The modeled stop radius is 16.36 mm at f/5.6. Canon specifies nine blades and f/32 as the smallest aperture. [Canon optical section](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/600mmf4optic.jpg) · [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd235.html)
-- **Glass.** Hoya FCD1, Ohara BPM4, Ohara S-BAL35, Hoya E-FD4 and Hoya LAC8 provide dispersion curves for L1, L2 and L4–L6. These grades agree with the respective printed indices within 0.000001 and Abbe numbers within 0.05. L3 is the patent’s heavy phosphate crown at 1.54771/62.9 and has no catalog match. Figure 2 places the paraxial F focus about 0.22 mm ahead of d. The model gives 0.221 mm with BPM4 for L2.
-- **Front protective glass.** Canon’s section draws a flat plate about 7 mm thick (± 1.5 mm) and about 1.5 mm (± 1 mm) ahead of S1, with the same drawn radius as L1. The model uses 7 mm, 1.5 mm and the 71.6 mm radius of S1. The glass is assumed to be 1.51633/64.1, the pair in US 6,115,188 A for the front plates of the EF 500mm f/4L IS and EF 600mm f/4L IS. The plate changes neither the focal length nor the back focus at infinity. [Canon optical section](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/600mmf4optic.jpg) · [US 6,115,188 A](https://patents.google.com/patent/US6115188A/en)
+- **Glass.** Hoya FCD1, Ohara BPM4, Ohara S-BAL35, Hoya E-FD4 and Hoya LAC8 provide dispersion curves for L1, L2 and L4–L6. These grades agree with the respective printed indices within 0.000001 and Abbe numbers within 0.05. L3 is the patent’s heavy phosphate crown at 1.54771/62.9 and has no catalog match. Figure 2 places the paraxial F focus about 0.22 mm ahead of d. The model gives 0.221 mm with BPM4 for L2. The figure starts its C and g curves about 0.31 and 0.35 mm behind d. The model gives 0.33 mm for C and 0.20 mm for g, so its g focus falls short by up to 0.15 mm.
+- **Front protective glass.** Canon’s section draws a flat plate about 7 mm thick (± 1.5 mm) and about 1.5 mm (± 1 mm) ahead of S1, with the same drawn radius as L1. The model uses 7 mm, 1.5 mm and the 71.6 mm radius of S1. The glass is assumed to be 1.51633/64.1, the pair US 6,115,188 A prints for front protective plates in Numerical Examples 22 and 24, matched to the EF 600mm f/4L IS and EF 500mm f/4L IS. The plate changes neither the focal length nor the back focus at infinity. [Canon optical section](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/600mmf4optic.jpg) · [US 6,115,188 A](https://patents.google.com/patent/US6115188A/en)
 - **Focus.** The patent describes axial movement of the rear doublet and gives no travel or near prescription. The model represents infinity. Canon’s 14 m and 0.057× describe the production lens. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd235.html)
 
 ## Product Identification
 
-The January 1981 New FD lens is a strong match for the sole example. Figure 1’s glass vertices agree with the tabulated example to 0.28 mm RMS and 0.49 mm maximum after alignment. The section reproduced by MIR under the New FD 800 mm f/5.6 L heading agrees to 0.43 mm RMS and 0.74 mm maximum, at the resolution of the drawing. Canon’s New FD 600 mm f/4.5 section gives 5.0 mm RMS against the same prescription. The 800 mm drawing agrees in the position of the front UD element and the moving rear doublet. [Canon FD Lenses brochure, p. 20](https://www.pacificrimcamera.com/rl/03873/03873.pdf#page=15) · [Canon sections reproduced by MIR](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/6800mm.htm)
+The January 1981 New FD lens is a strong match for the sole example. Figure 1’s glass vertices agree with the tabulated example to 0.28 mm RMS and 0.49 mm maximum after alignment. The section reproduced by MIR under the New FD 800 mm f/5.6 L heading agrees to 0.43 mm RMS and 0.74 mm maximum, at the resolution of the drawing. Canon’s New FD 600 mm f/4.5 section gives 5.0 mm RMS against the same prescription. The 800 mm drawing agrees in the position of the front UD element and the moving rear doublet. [Canon sections reproduced by MIR](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/6800mm.htm)
 
 Canon lists seven elements in six groups. The patent’s powered optics account for six elements in five groups, and the flat front protective glass in Canon’s section is the seventh element. The model includes that plate and omits the 48 mm drop-in filter behind the iris. The December 1979 FD L has the same published count, minimum focus, maximum magnification and 577 mm length. The six-element, five-group S.S.C. was sold from July 1976, before the filing. [Canon Camera Museum, New FD L](https://global.canon/en/c-museum/product/nfd235.html) · [FD L](https://global.canon/en/c-museum/product/fd186.html) · [FD S.S.C.](https://global.canon/en/c-museum/product/fd185.html) · [Canon optical section](https://www.mir.com.my/rb/photography/companies/canon/fdresources/fdlenses/600mmf4optic.jpg)
 

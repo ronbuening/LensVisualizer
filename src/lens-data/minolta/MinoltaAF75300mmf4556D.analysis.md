@@ -10,11 +10,11 @@
 **Granted:** May 27, 1997\
 **Example details:** Embodiment 6, Table 6 (PDF pp. 22–23), Figure 6, and aberration plots in Figures 22–24 and 27.
 
-The design is a strong match for the production optics. At the wide end, the surface vertices agree with a Minolta construction drawing to 0.33 mm RMS and with Sony’s drawing to 0.32 mm RMS after aligning and scaling the drawings. Each of the other five embodiments differs by more than 6 mm RMS even when compared using its best subset of matching vertices. The drawings agree on the 13 elements, 10 air-separated assemblies and the positions of the three cemented pairs. Neither drawing identifies any aspherical or special-dispersion elements. The measured Minolta drawing is an untitled crop, so its production version is uncertain. [US patent](https://patents.google.com/patent/US5633759A/en) · [Sony α lens brochure, PDF p. 6](https://www.sony.com/articleimage/servlet/servlet.FileDownload?file=0155F000007IGCAQA4#page=6)
+The design is a strong match for the production optics. At the wide end, the surface vertices agree with a Minolta construction drawing to 0.33 mm RMS and with Sony’s drawing to 0.32 mm RMS after aligning and scaling the drawings. Each of the other five embodiments differs by more than 6 mm RMS even when compared using its best subset of matching vertices. The drawings agree on the 13 elements, 10 air-separated assemblies and the positions of the three cemented pairs. Neither drawing identifies any aspherical or special-dispersion elements. The measured Minolta drawing is an untitled crop, so its production version is uncertain. [US patent](https://patents.google.com/patent/US5633759A/en) · Sony α lens brochure, SAL75300 construction diagram
 
 Michael Hohner’s database lists the same 13-element, 10-group design for the AF 75–300mm New (1995), II (1999) and (D) (2001). Sony’s SAL75300 followed in July 2006. The 1994 priority and the release sequence place the design first in the New. Hohner lists the original 1986 lens as a different 13-element, 11-group design. [Hohner, New](https://www.mhohner.de/sony-minolta/onelens/af75-300f45new) · [Hohner, II](https://www.mhohner.de/sony-minolta/onelens.php?id=af75-300f45ii) · [Hohner, (D)](https://mhohner.de/sony-minolta/onelens/af75-300f45d) · [Hohner, original](https://www.mhohner.de/sony-minolta/onelens.php?id=af75-300f45) · [Sony’s 2006 announcement](https://www.sony.jp/CorporateCruise/Press/200606/06-0606/lens.html)
 
-Table 6 specifies 76.9, 154.4 and 292.5 mm at f/4.60, f/5.87 and f/5.87. Minolta marketed the lens as 75–300 mm f/4.5–5.6 for the 35 mm A-mount system. Its stated closest focus is 1.5 m and its maximum reproduction is 0.25×. It takes a 55 mm front filter and stops down to f/32 at wide and f/38 at tele. The (D) has seven blades, and Minolta describes the diaphragm as circular. [Konica Minolta Dynax system brochure, lens descriptions and specifications](https://manuals.plus/m/0f787f46173e5bf5054780a0b6ec1b48ca90ccbb487b8d0693637a75834948ec) · [Hohner, (D)](https://mhohner.de/sony-minolta/onelens/af75-300f45d)
+Table 6 specifies 76.9, 154.4 and 292.5 mm at f/4.60, f/5.87 and f/5.87. Minolta marketed the lens as 75–300 mm f/4.5–5.6 for the 35 mm A-mount system. Its stated closest focus is 1.5 m and its maximum reproduction is 0.25×. It takes a 55 mm front filter and stops down to f/32 at wide and f/38 at tele. The (D) has a circular seven-blade diaphragm, as does Sony’s SAL75300. [Hohner, (D)](https://mhohner.de/sony-minolta/onelens/af75-300f45d) · [Sony’s 2006 announcement](https://www.sony.jp/CorporateCruise/Press/200606/06-0606/lens.html)
 
 The same prescription appears as Example 1 of JP H08-086962 A. Embodiment 2 of the US patent corresponds to the AF 100–400mm f/4.5–6.7 APO. [Japanese publication](https://patents.google.com/patent/JPH0886962A/en) · [Minolta AF 100–400mm f/4.5–6.7 APO](/lens/minolta-af-100-400mm-f45-67-apo)
 
@@ -54,7 +54,7 @@ nd = 1.69680, νd = 55.46. Glass: Hoya LAC14 equivalent. f = −30.60 mm. The fi
 
 ### L7 — Biconvex Positive
 
-nd = 1.59551, νd = 39.22. Glass: Hoya E-F8 equivalent. f = +54.53 mm. The flint is the converging member of that doublet. The patent discusses the negative power of the pair in relation to lateral color at the telephoto end.
+nd = 1.59551, νd = 39.22. Glass: Hoya E-F8 equivalent. f = +54.53 mm. The flint is the converging member of that doublet. The patent discusses the negative power of the pair in relation to lateral color throughout the zoom range.
 
 ### L8 — Positive Meniscus
 
@@ -106,7 +106,6 @@ The iris position is inferred at 3 mm ahead of r10 and travels with Gr3 in the m
 
 - [US 5,633,759 A, _Zoom Lens System_](https://patents.google.com/patent/US5633759A/en) — front page, Figure 6, Tables 6–7 and aberration plots.
 - [JP H08-086962 A, _High Magnification Zoom Lens_](https://patents.google.com/patent/JPH0886962A/en) — Example 1.
-- [Konica Minolta Dynax system brochure](https://manuals.plus/m/0f787f46173e5bf5054780a0b6ec1b48ca90ccbb487b8d0693637a75834948ec) — production lens description and specifications.
-- [Hohner’s Minolta AF 75–300mm (D) data](https://mhohner.de/sony-minolta/onelens/af75-300f45d) — release year, aperture blade count and focusing.
-- [Sony α lens brochure, PDF p. 6](https://www.sony.com/articleimage/servlet/servlet.FileDownload?file=0155F000007IGCAQA4#page=6) — SAL75300 optical construction.
+- [Hohner’s Minolta AF 75–300mm (D) data](https://mhohner.de/sony-minolta/onelens/af75-300f45d) — release year, aperture range, blades, filter and focusing.
+- Sony α lens brochure, SAL75300 construction diagram.
 - [Sony SAL75300 specifications](https://www.sony.jp/ichigan/products/archive/SAL75300/spec.html) — 35 mm format, construction, aperture, filter and focus data.

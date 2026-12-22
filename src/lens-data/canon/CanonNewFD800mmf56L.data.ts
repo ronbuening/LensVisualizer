@@ -12,7 +12,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Canon counts seven elements in six groups. The patent prints the six powered elements in five
  * groups. The seventh element is the flat front protective glass in Canon's section, which the
  * patent does not list. Its 7 mm thickness and 1.5 mm gap are read from that small section, and its
- * index and Abbe number are assumed from the front plates in Canon's later telephoto patents. In the
+ * index and Abbe number are assumed from the front plates in a later Canon patent, US 6,115,188 A. In the
  * parallel light of an infinity subject the plate leaves the image unchanged. The 48 mm drop-in
  * filter behind the iris is omitted. Only the infinity spacings are published.
  */
@@ -50,7 +50,7 @@ const LENS_DATA = {
       vd: 64.1,
       indexReference: "d",
       glass: "S-BSL7 (assumed; Canon does not publish the glass)",
-      role: "Flat front protective glass drawn in Canon's section and absent from the patent. Its thickness, gap and glass are estimates.",
+      role: "Flat front protective glass drawn in Canon's section and absent from the patent. Its thickness, gap, radius and glass are estimates.",
     },
     {
       id: 2,
