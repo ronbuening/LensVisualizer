@@ -13,7 +13,7 @@ Numerical Example 1 is a strong match for the PLM lens Ricoh announced on July 1
 
 1. The drawing agrees with the example's 16 glass elements in 10 air-separated components, including the six cemented glass pairs. The paired resin layers belong to their glass substrates in that count. [Ricoh's construction drawing](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/img/a5_img_01.jpg)
 2. The marked elements agree in position. L21 and L23 carry the first two aspheres, L41 and L63 are ED aspheres, L62 is ED glass, and L42 is anomalous-dispersion glass. The drawing highlights the same G3 focusing doublet as the patent. [Ricoh's construction drawing](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/img/a5_img_01.jpg)
-3. Across 23 wide-end surface vertices, the drawing differs by 0.17 mm RMS from Example 1, 0.37 mm from Example 2 and 0.94 mm from Example 3. The drawing shows the last element about 0.7 mm thicker than the examples give. Excluding the last vertex, the RMS differences are 0.07, 0.31 and 0.94 mm. Examples 4–10 have different element or component counts.
+3. Across 23 wide-end surface vertices, the drawing differs by 0.17 mm RMS from Example 1, 0.37 mm from Example 2 and 0.94 mm from Example 3. The drawing shows the last element about 0.7 mm thicker than Example 1's 7.65 mm (Examples 2 and 3 give 8.14 mm). Excluding the last vertex, the RMS differences are 0.07, 0.31 and 0.94 mm. Examples 4–10 have different element or component counts.
 
 ## Optical Architecture
 

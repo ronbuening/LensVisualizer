@@ -32,7 +32,7 @@ The model meets its f/2.9 axial cone at every zoom station. The surface geometry
 
 The PLM lens is a strong match for Example 1. Ricoh's wide-end drawing shows the same 16 elements in 10 air-separated components, six cemented glass pairs, hybrid aspheres on L21 and L23, ED aspheres on L41 and L63, ED glass at L62, anomalous-dispersion glass at L42, and the G3 focusing doublet. Ricoh names Takahiro Nakayama as optical designer. The older smc DA\* 16–50 mm SDM uses a different optical design. [Ricoh's optical section](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/img/a5_img_01.jpg) · [Ricoh's development story](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/interview/)
 
-Example 1 differs from Ricoh's section by 0.17 mm RMS across 23 vertices, versus 0.37 mm for Example 2 and 0.94 mm for Example 3. The last element is drawn about 0.7 mm thicker than the prescriptions give. With the last vertex omitted, the differences are 0.07, 0.31 and 0.94 mm RMS. Examples 4–10 differ in element or component count.
+Example 1 differs from Ricoh's section by 0.17 mm RMS across 23 vertices, versus 0.37 mm for Example 2 and 0.94 mm for Example 3. The last element is drawn about 0.7 mm thicker than Example 1's 7.65 mm (Examples 2 and 3 give 8.14 mm). With the last vertex omitted, the differences are 0.07, 0.31 and 0.94 mm RMS. Examples 4–10 differ in element or component count.
 
 Ricoh specifies 16–50 mm, f/2.8–22, nine blades, APS-C coverage, a KAF4 mount, 0.30 m minimum focus and 0.24× maximum magnification. The traced focal lengths and aperture follow the patent. [Ricoh's product specifications](https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/hdpentax-da-16-50/index.html)
 
