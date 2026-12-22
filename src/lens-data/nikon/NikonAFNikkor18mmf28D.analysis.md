@@ -31,13 +31,13 @@ The focal lengths below describe each element in air.
 | Element | Form                          |      nd |    νd | Glass          |  f (mm) | Role                                                           |
 | ------- | ----------------------------- | ------: | ----: | -------------- | ------: | -------------------------------------------------------------- |
 | L1      | Negative meniscus             | 1.84042 | 43.34 | Unmatched      |  −70.29 | Large front element that spreads the field beam                |
-| L2      | Positive meniscus             | 1.65160 | 58.54 | Ohara S-LAL7Q  |  +63.62 | Positive partner behind L1                                     |
-| L3      | Negative meniscus             | 1.79668 | 45.37 | Unmatched      |  −36.45 | Adds negative power ahead of the diaphragm                     |
+| L2      | Positive meniscus             | 1.65160 | 58.54 | Ohara S-LAL7   |  +63.62 | Positive partner behind L1                                     |
+| L3      | Negative meniscus             | 1.79668 | 45.37 | ≈ J-LASF017    |  −36.45 | Adds negative power ahead of the diaphragm                     |
 | L4      | Negative meniscus             | 1.62731 | 59.30 | Unmatched      |  −40.85 | Anomalous partial dispersion for secondary-spectrum correction |
 | L5      | Negative meniscus             | 1.62041 | 60.12 | Hikari J-SK16  |  −18.59 | Negative crown of the L5–L6 doublet                            |
-| L6      | Positive meniscus             | 1.59507 | 35.51 | Unmatched      |  +32.65 | Positive, more dispersive member of the L5–L6 doublet          |
+| L6      | Positive meniscus             | 1.59507 | 35.51 | ≈ Hoya FF5     |  +32.65 | Positive, more dispersive member of the L5–L6 doublet          |
 | L7      | Biconvex positive             | 1.69911 | 27.83 | Unmatched      |  +18.82 | Thick positive element ahead of the diaphragm                  |
-| L8      | Positive meniscus             | 1.62588 | 35.70 | Ohara S-TIM1   |  +31.62 | Positive member of the L8–L9 doublet                           |
+| L8      | Positive meniscus             | 1.62588 | 35.70 | Sumita F1      |  +31.62 | Positive member of the L8–L9 doublet                           |
 | L9      | Biconcave negative            | 1.86074 | 23.01 | Hikari J-SFH2  |  −13.24 | Dense-flint negative member of the L8–L9 doublet               |
 | L10     | Biconvex positive             | 1.66755 | 41.96 | Hikari J-BASF6 |  +19.55 | Strong positive element at the rear of G1                      |
 | L21     | Positive meniscus, aspherical | 1.51680 | 64.12 | Hikari J-BK7A  | +503.15 | Weak positive lead element in G2                               |
@@ -46,7 +46,7 @@ The focal lengths below describe each element in air.
 
 ## Glass Identification and Selection
 
-The glass names are catalog matches by helium d-line index and Abbe number. The prescription retains the published partial dispersion of all 13 elements. The catalog matches leave production suppliers and melts undetermined. The positive, low-dispersion L22 and the negative dense-flint L23 give the moving doublet positive power while balancing chromatic power.
+The glass names are catalog matches by helium d-line index and Abbe number. L3 and L6 have no exact match and take the nearest glasses, marked ≈, for the shape of the dispersion curve. The prescription retains the published partial dispersion of all 13 elements. The catalog matches leave production suppliers and melts undetermined. The positive, low-dispersion L22 and the negative dense-flint L23 give the moving doublet positive power while balancing chromatic power.
 
 L4 is the negative element that satisfies the patent's anomalous-dispersion conditions. Its θgF is 0.5584, about 0.0143 above the Schott normal line at νd = 59.30. Whether the earlier lens used the glass printed for L4 in the later filing remains open. [Patent Example 1 and Table 1](https://patents.google.com/patent/US20220269056A1/en)
 

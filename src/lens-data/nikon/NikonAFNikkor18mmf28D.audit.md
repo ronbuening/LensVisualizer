@@ -8,7 +8,7 @@
 
 The radii, thicknesses, helium d-line indices, Abbe numbers, surface 21 coefficients and all three D19 values agree with Table 1. All 13 glass records retain the printed partial dispersion as departures from the Schott normal line. The patent's κ = 1 corresponds to K = 0. The stop is surface 14, marked STO, 0.700 mm behind surface 13. The three cemented pairs are L5–L6, L8–L9 and L22–L23.
 
-Seven of the twelve distinct index/Abbe pairs match catalog rows. L2 and L8 match Ohara S-LAL7Q and S-TIM1. L5, L9/L23, L10, L21 and L22 match Hikari J-SK16, J-SFH2, J-BASF6, J-BK7A and J-PSKH1. The largest catalog differences among the matches are 0.000002 in nd and 0.13 in νd. L1, L3, L4, L6 and L7 remain unmatched.
+Seven of the twelve distinct index/Abbe pairs match catalog rows. L2 matches Ohara S-LAL7 and L8 Sumita F1, whose partial dispersions lie closest to the printed values among rows with the same index. L5, L9/L23, L10, L21 and L22 match Hikari J-SK16, J-SFH2, J-BASF6, J-BK7A and J-PSKH1. The largest catalog differences among the matches are 0.000003 in nd and 0.13 in νd. L3 (1.79668/45.37) and L6 (1.59507/35.51) take Hikari J-LASF017 (1.79500/45.31) and Hoya FF5 (1.59270/35.45) as nearest rows, with the printed index, Abbe number and partial dispersion retained. L1, L4 and L7 remain unmatched.
 
 ## First-Order Check
 
