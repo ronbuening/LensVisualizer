@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { localeOfPath } from "../../../src/i18n/locales.js";
 import { ja } from "../../../src/i18n/messages/ja/index.js";
-import { LOCALE, createMsg, msg } from "../../../src/i18n/msg.js";
+import { createMsg, msg } from "../../../src/i18n/msg.js";
+import { LOCALE } from "../../../src/i18n/pageLocale.js";
 
 describe("msg", () => {
   it("serves English when nothing sets a language", () => {

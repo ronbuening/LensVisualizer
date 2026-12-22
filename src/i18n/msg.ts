@@ -6,8 +6,9 @@
  * code that runs in one returns message keys and values instead of text.
  */
 
-import { DEFAULT_LOCALE, localeOfPath, type LocaleId } from "./locales.js";
+import { DEFAULT_LOCALE, type LocaleId } from "./locales.js";
 import { en } from "./messages/en/index.js";
+import { LOCALE } from "./pageLocale.js";
 import type { Message, MessageArgs, MessageKey, Translation } from "./types.js";
 
 /**
@@ -36,11 +37,5 @@ export function createMsg(locale: LocaleId, translation: Translation = {}) {
     return text.replace(/\{(\w+)\}/g, (placeholder, name: string) => String(lookup[name] ?? placeholder));
   };
 }
-
-/** The page's language: from the URL in the browser, from the prerender process on the server. */
-export const LOCALE: LocaleId =
-  typeof window === "undefined"
-    ? (globalThis.__SITE_LOCALE__ ?? DEFAULT_LOCALE)
-    : localeOfPath(window.location.pathname);
 
 export const msg = createMsg(LOCALE, globalThis.__SITE_MESSAGES__);

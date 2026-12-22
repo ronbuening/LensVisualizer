@@ -1,5 +1,5 @@
 /**
- * The languages the interface can be shown in, and how a URL path names one.
+ * The languages the interface can be shown in, how a URL names one, and which pages each language has.
  *
  * Import-free so build scripts can load it under plain Node.
  */
@@ -10,6 +10,34 @@ export const DEFAULT_LOCALE = "en";
 export const LOCALES = [DEFAULT_LOCALE, "ja"] as const;
 
 export type LocaleId = (typeof LOCALES)[number];
+export type TranslationId = Exclude<LocaleId, typeof DEFAULT_LOCALE>;
+
+/** Every language but English. */
+export const TRANSLATION_IDS: readonly TranslationId[] = LOCALES.filter((id) => id !== DEFAULT_LOCALE);
+
+/**
+ * Languages offered to search engines. A language joins once a fluent reader has reviewed its pages; until then all
+ * of them are `noindex`, and no other page announces them.
+ */
+export const INDEXED_TRANSLATIONS: readonly TranslationId[] = [];
+
+/**
+ * Route patterns that get their own prerendered page in every language, and are indexed in an indexed language.
+ *
+ * A route belongs here once its main content is in the message files or needs no translation. Every other route still
+ * works under a language prefix, from an empty `noindex` shell that the app fills in.
+ */
+export const LOCALIZED_ROUTES: readonly string[] = [
+  "/",
+  "/search",
+  "/lenses",
+  "/authors",
+  "/patents",
+  "/teleconverters",
+  "/teleconverters/:teleconverterKey",
+  "/relationships",
+  "/relationships/universal",
+];
 
 export function isLocaleId(value: unknown): value is LocaleId {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
@@ -19,4 +47,41 @@ export function isLocaleId(value: unknown): value is LocaleId {
 export function localeOfPath(pathname: string): LocaleId {
   const segment = pathname.split("/")[1];
   return isLocaleId(segment) ? segment : DEFAULT_LOCALE;
+}
+
+/** What a language puts in front of a route: `/ja`, or nothing for English. */
+export function localePrefix(locale: LocaleId): string {
+  return locale === DEFAULT_LOCALE ? "" : `/${locale}`;
+}
+
+/** A pathname without its language prefix, so both languages of a page give the same route. */
+export function routeOfPath(pathname: string): string {
+  return pathname.slice(localePrefix(localeOfPath(pathname)).length) || "/";
+}
+
+const routeSegments = (route: string): string[] => route.split("/").filter(Boolean);
+
+/** Whether a concrete route, with or without its trailing slash, has its own page in every language. */
+export function isLocalizedRoute(route: string): boolean {
+  const segments = routeSegments(route);
+  return LOCALIZED_ROUTES.some((pattern) => {
+    const expected = routeSegments(pattern);
+    return (
+      expected.length === segments.length &&
+      expected.every((segment, index) => segment.startsWith(":") || segment === segments[index])
+    );
+  });
+}
+
+/**
+ * The languages search engines may index a route in.
+ *
+ * @param route - path without a language prefix
+ * @param indexed - reviewed translations; a parameter for tests
+ */
+export function indexedLocalesOfRoute(
+  route: string,
+  indexed: readonly TranslationId[] = INDEXED_TRANSLATIONS,
+): readonly LocaleId[] {
+  return isLocalizedRoute(route) ? [DEFAULT_LOCALE, ...indexed] : [DEFAULT_LOCALE];
 }
