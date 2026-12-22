@@ -15,7 +15,8 @@ import { getMakerDetails } from "../utils/catalog/makerDetails.js";
 import { collectionPageJsonLd, itemListJsonLd } from "../utils/seo/structuredData.js";
 import { H1_STYLE, STICKY_NAV_SCROLL_MARGIN } from "../utils/style/pageStyles.js";
 import { catalogCollator } from "../utils/catalog/collation.js";
-import { pluralize, textRun } from "../utils/text.js";
+import { msg } from "../i18n/msg.js";
+import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
 
 interface MakerEntry {
   display: string;
@@ -40,25 +41,26 @@ function getAllMakers(): MakerEntry[] {
 
 export default function MakersIndexPage() {
   const makers = getAllMakers();
-  const seoDescription = `Browse patent-derived lens cross-sections by maker: ${makers.map((m) => m.display).join(", ")}. Includes ray tracing and optical analysis.`;
+  const seoDescription = msg("pages.makers.description", { makers: makers.map((m) => m.display).join(", ") });
+  const heading = msg("pages.makers.heading");
 
   return (
     <StaticPageShell
-      breadcrumbs={[{ label: "Home", to: "/" }, { label: "Makers" }]}
+      breadcrumbs={[{ label: msg("nav.home"), to: "/" }, { label: msg("nav.makers") }]}
       seo={
         <SEOHead
-          title={`Lens Makers — ${SITE_NAME}`}
+          title={`${heading} — ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={`${SITE_URL}/makers`}
           jsonLd={[
             collectionPageJsonLd({
-              name: "Lens Makers",
+              name: heading,
               description: seoDescription,
               url: `${SITE_URL}/makers`,
               route: "/makers",
             }),
             itemListJsonLd({
-              name: "Lens Makers",
+              name: heading,
               url: `${SITE_URL}/makers`,
               items: makers.map((maker) => ({
                 name: maker.display,
@@ -71,14 +73,14 @@ export default function MakersIndexPage() {
     >
       {({ theme: t }) => (
         <>
-          <h1 style={{ ...H1_STYLE, marginBottom: "1.5rem" }}>Lens Makers</h1>
+          <h1 style={{ ...H1_STYLE, marginBottom: "1.5rem" }}>{heading}</h1>
 
           <SidebarLayout
             sidebar={
               makers.length > 0 ? (
                 <LinkListSidebar
-                  title="Makers"
-                  ariaLabel="Jump to makers"
+                  title={msg("nav.makers")}
+                  ariaLabel={msg("pages.makers.jumpLabel")}
                   items={makers.map((maker) => ({
                     id: maker.slug,
                     label: `${maker.display} (${maker.count})`,
@@ -111,18 +113,21 @@ export default function MakersIndexPage() {
                   {details ? (
                     <>
                       <div style={{ fontSize: "0.8rem", color: t.label, marginTop: "0.25rem" }}>
-                        {details.founded != null && <span>{textRun("Est. ", details.founded, " · ")}</span>}
-                        <span>
-                          {textRun(details.headquarters, " · ", maker.count, " ", pluralize(maker.count, "lens"))}
-                        </span>
+                        {details.founded != null && (
+                          <span>{msg("pages.maker.founded", { year: details.founded })}</span>
+                        )}
+                        <span>{msg("pages.maker.facts", { place: details.headquarters, count: maker.count })}</span>
                       </div>
-                      <p style={{ fontSize: "0.8rem", color: t.subtitle, lineHeight: 1.5, marginTop: "0.5rem" }}>
+                      <p
+                        lang={ENGLISH_CONTENT_LANG}
+                        style={{ fontSize: "0.8rem", color: t.subtitle, lineHeight: 1.5, marginTop: "0.5rem" }}
+                      >
                         {details.summary}
                       </p>
                     </>
                   ) : (
                     <span style={{ color: t.label, fontSize: "0.8rem", marginLeft: "0.5rem" }}>
-                      {textRun("(", maker.count, " ", pluralize(maker.count, "lens"), ")")}
+                      {msg("pages.lensCount", { count: maker.count })}
                     </span>
                   )}
                 </div>

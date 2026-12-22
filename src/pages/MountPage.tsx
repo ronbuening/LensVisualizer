@@ -6,7 +6,7 @@ import { Navigate, Link, useParams } from "react-router";
 import { msg } from "../i18n/msg.js";
 import SEOHead from "../components/SEOHead.js";
 import StaticPageShell from "../components/layout/StaticPageShell.js";
-import { LENS_MOUNT_BY_ID, isLensMountId } from "../utils/catalog/lensTaxonomy.js";
+import { isLensMountId } from "../utils/catalog/lensTaxonomy.js";
 import {
   deriveMaker,
   makerDisplayName,
@@ -26,6 +26,8 @@ import { lensesForMount } from "./lensIndex/catalog.js";
 import type { LensSummary } from "../utils/catalog/lensSummaries.js";
 import { catalogCollator } from "../utils/catalog/collation.js";
 import { textRun } from "../utils/text.js";
+import { mountLabel } from "../i18n/taxonomyLabels.js";
+import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
 
 /** Makers (slug + display label) that have lenses for this mount, alphabetically. */
 function makersForMount(lenses: { data: LensSummary }[]): { slug: string; label: string }[] {
@@ -44,7 +46,7 @@ export default function MountPage() {
 
   if (!isLensMountId(mountId)) return <Navigate to="/mounts/" replace />;
 
-  const mount = LENS_MOUNT_BY_ID[mountId];
+  const mountName = mountLabel(mountId);
   const lenses = lensesForMount(mountId);
   if (lenses.length === 0) return <Navigate to="/mounts/" replace />;
   const details = getMountDetails(mountId);
@@ -56,21 +58,21 @@ export default function MountPage() {
     ? msg("pages.mount.descriptionWithSummary", {
         summary: details.summary,
         count: lenses.length,
-        mount: mount.label,
+        mount: mountName,
       })
-    : msg("pages.mount.description", { count: lenses.length, mount: mount.label });
-  const heading = msg("pages.mount.heading", { mount: mount.label });
+    : msg("pages.mount.description", { count: lenses.length, mount: mountName });
+  const heading = msg("pages.mount.heading", { mount: mountName });
 
   return (
     <StaticPageShell
       breadcrumbs={[
         { label: msg("nav.home"), to: "/" },
         { label: msg("nav.mounts"), to: "/mounts/" },
-        { label: mount.label },
+        { label: mountName },
       ]}
       seo={
         <SEOHead
-          title={`${msg("pages.mount.title", { mount: mount.label })} | ${SITE_NAME}`}
+          title={`${msg("pages.mount.title", { mount: mountName })} | ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={mountCanonicalURL(mountId)}
           jsonLd={[
@@ -83,7 +85,7 @@ export default function MountPage() {
             breadcrumbJsonLd([
               { name: msg("nav.home"), url: SITE_URL },
               { name: msg("nav.mounts"), url: `${SITE_URL}/mounts` },
-              { name: mount.label, url: mountCanonicalURL(mountId) },
+              { name: mountName, url: mountCanonicalURL(mountId) },
             ]),
           ]}
         />
@@ -93,7 +95,7 @@ export default function MountPage() {
         <>
           <h1 style={H1_STYLE}>{heading}</h1>
           <p style={{ fontSize: "0.875rem", color: t.muted, marginBottom: "1.5rem" }}>
-            {msg("pages.mount.diagramCount", { count: lenses.length })}
+            {msg("pages.diagramCount", { count: lenses.length })}
           </p>
 
           {details && (
@@ -104,7 +106,11 @@ export default function MountPage() {
                 </p>
               )}
               {details.description.split("\n\n").map((paragraph, i) => (
-                <p key={i} style={{ fontSize: "0.85rem", color: t.desc, lineHeight: 1.6, marginBottom: "0.75rem" }}>
+                <p
+                  lang={ENGLISH_CONTENT_LANG}
+                  key={i}
+                  style={{ fontSize: "0.85rem", color: t.desc, lineHeight: 1.6, marginBottom: "0.75rem" }}
+                >
                   {paragraph}
                 </p>
               ))}

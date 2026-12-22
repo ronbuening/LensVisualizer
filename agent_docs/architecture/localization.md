@@ -4,7 +4,7 @@ Read this before adding or changing interface text, or adding a language.
 
 ## Status
 
-Japanese pages are built and work at `/ja/`, but nothing links to them and all of them are `noindex`:
+Japanese pages are built and work at `/ja/`, but no English page links to them and all of them are `noindex`:
 `INDEXED_TRANSLATIONS` is empty until a fluent reader has reviewed them. Text that is not in `src/i18n/messages/` is
 still written in the components and shows in English. Remaining stages are row F29 in `FEATURE_ADDITION_PLAN.md`.
 
@@ -17,6 +17,9 @@ still written in the components and shows in English. Remaining stages are row F
 | `messages/en/*.ts` | English source messages, one file per area. The file name is the key prefix (`nav.ts` holds `nav.*`). |
 | `messages/<id>/*.ts` | The same files in another language, each `satisfies TranslationOf<typeof source>`. |
 | `types.ts` | Keys, placeholder values and translation shapes, derived from the English messages. |
+| `splitMsg.ts` | The text before and after a link or other element inside a sentence. |
+| `taxonomyLabels.ts` | `mountLabel` and `imageFormatLabel`; pages use these, never `.label` from `lensTaxonomy.ts`. |
+| `dates.ts` | `displayDate` for a calendar day. |
 | `msg.ts` | `msg(key, values)` for the page's language, and `createMsg(locale, translation)` for tests and tools. |
 
 The language is fixed for the life of the document, or of the process while prerendering. Changing language loads
@@ -37,6 +40,10 @@ English URLs have no prefix; a translation's start with its id. `BASENAME` ends 
   English. `window.location` does contain it.
 - Absolute URLs (canonical, Open Graph, JSON-LD) come from `canonicalPageUrl` and `normalizeSitePageUrl` in
   `src/utils/seo/siteUrls.ts`, which add the prefix. A plain same-site `<a>` takes its path from `localizedPagePath`.
+
+`LanguageSwitcher` in the page header links to the same page in the other languages. It offers a translation once it is
+in `INDEXED_TRANSLATIONS`, and always offers English, so on English pages it shows nothing until then. It links with a
+plain `<a>`, because another language is another document, and carries over the current query and fragment.
 
 ## Which Pages Each Language Has
 
@@ -65,8 +72,14 @@ mirror, where those URLs get the English 404 page and show English text. To try 
 - A text that depends on a number is a plural message (`{ one: …, other: … }`) with a `{count}` value, not
   `pluralize()`, which knows only English. Each language lists exactly its own plural categories: English and German
   use `one` and `other`; Japanese and Korean only `other`.
-- Pass the key as a literal so a search finds its uses.
-- Workers and `src/optics/` must not call `msg()`; lint refuses the import. A worker cannot see the page's language,
+- A sentence with a link inside it is one message with a placeholder for the link: render the two sides from `splitMsg`.
+- Never build an id, anchor, URL value or comparison from translated text. A group with a public `#group-…` anchor
+  carries a separate `id` that is the same in every language.
+- Pass the key as a literal so a search finds its uses. `msg("key")` without values also counts as fixed text for the
+  `translation/owned-text` lint rule.
+- Prose that exists only in English gets `lang={ENGLISH_CONTENT_LANG}`, so a screen reader pronounces it as English.
+- Workers and `src/optics/` must not call `msg()`, directly or through anything they import; lint and
+  `workerImports.test.ts` refuse it. A worker cannot see the page's language,
   so engine code returns a message key with its values and the component calls `msg()`.
 - Lens, maker, mount and glass names, units and f-numbers stay as they are in every language.
 - Long prose (maker and mount histories, articles, lens analyses) does not belong in the message files.

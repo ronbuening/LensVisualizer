@@ -10,3 +10,6 @@ export const LOCALE: LocaleId =
 
 /** Router basename. It ends in a slash so that a link to `/` is `/ja/`, not the redirecting `/ja`. */
 export const BASENAME = `${localePrefix(LOCALE)}/`;
+
+/** `lang` for text that exists only in English, such as article titles: unset on English pages. */
+export const ENGLISH_CONTENT_LANG = LOCALE === DEFAULT_LOCALE ? undefined : DEFAULT_LOCALE;

@@ -8,6 +8,7 @@ import {
   type LensMountId,
 } from "../../utils/catalog/lensTaxonomy.js";
 import { canonicalPagePath } from "../../utils/seo/siteUrls.js";
+import { imageFormatLabel, mountLabel } from "../../i18n/taxonomyLabels.js";
 
 interface LensTaxonomyBadgesProps {
   lensMounts?: readonly LensMountId[];
@@ -47,10 +48,10 @@ export default function LensTaxonomyBadges({ lensMounts = [], imageFormat, t, co
         <Link
           key={mount.id}
           to={canonicalPagePath(`/mounts/${mount.id}`)}
-          aria-label={`Mount: ${mount.label}`}
+          aria-label={`Mount: ${mountLabel(mount.id)}`}
           style={pillStyle}
         >
-          {mount.label}
+          {mountLabel(mount.id)}
         </Link>
       ))}
       {mounts.length > 2 && (
@@ -66,10 +67,10 @@ export default function LensTaxonomyBadges({ lensMounts = [], imageFormat, t, co
       {format && (
         <Link
           to={canonicalPagePath(`/formats/${format.id}`)}
-          aria-label={`Image format: ${format.label}`}
+          aria-label={`Image format: ${imageFormatLabel(format.id)}`}
           style={pillStyle}
         >
-          {format.label}
+          {imageFormatLabel(format.id)}
         </Link>
       )}
     </div>

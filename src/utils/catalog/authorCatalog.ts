@@ -14,6 +14,7 @@ import { catalogCollator } from "./collation.js";
 import type { PatentLensRef, PatentPartyMetadata, PatentPartyRole } from "../../types/catalog.js";
 import { groupByNamedParty } from "./groupByNamedParty.js";
 import { aggregatePatentRecords } from "./patentRecords.js";
+import { msg } from "../../i18n/msg.js";
 
 export type AuthorMetadata = PatentPartyMetadata;
 
@@ -138,7 +139,7 @@ export function groupAuthorPatents(
   authorName: string,
   mode: AuthorGroupMode,
 ): AuthorPatentGroup[] {
-  const fallbackLabel = mode === "assignee" ? "No named assignee or applicant" : "Sole inventor";
+  const fallbackLabel = mode === "assignee" ? msg("common.noNamedAssignee") : msg("pages.author.soleInventor");
   return groupByNamedParty(
     patents,
     (patent) => (mode === "assignee" ? patent.assignees : patent.authors.filter((author) => author !== authorName)),

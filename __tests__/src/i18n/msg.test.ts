@@ -12,8 +12,8 @@ describe("msg", () => {
 
   it("fills placeholders and picks the English plural form by count", () => {
     expect(msg("pages.mount.heading", { mount: "Nikon Z" })).toBe("Nikon Z Lenses");
-    expect(msg("pages.mounts.lensCount", { count: 1 })).toBe("(1 lens)");
-    expect(msg("pages.mounts.lensCount", { count: 0 })).toBe("(0 lenses)");
+    expect(msg("pages.lensCount", { count: 1 })).toBe("(1 lens)");
+    expect(msg("pages.lensCount", { count: 0 })).toBe("(0 lenses)");
   });
 
   it("inserts values verbatim, without expanding them again", () => {
@@ -23,13 +23,13 @@ describe("msg", () => {
   it("uses the translation, with that language's plural rules", () => {
     const japanese = createMsg("ja", ja);
     expect(japanese("pages.mount.heading", { mount: "Nikon Z" })).toBe("Nikon Z用レンズ");
-    expect(japanese("pages.mounts.lensCount", { count: 1 })).toBe("（1本）");
+    expect(japanese("pages.lensCount", { count: 1 })).toBe("（1本）");
   });
 
   it("shows a missing entry in English, counted by English rules", () => {
     /* Japanese has only the `other` category, which would print "1 lenses" here. */
     const untranslated = createMsg("ja", {});
-    expect(untranslated("pages.mounts.lensCount", { count: 1 })).toBe("(1 lens)");
+    expect(untranslated("pages.lensCount", { count: 1 })).toBe("(1 lens)");
   });
 
   it("rejects unknown keys and wrong values at compile time", () => {
@@ -40,7 +40,7 @@ describe("msg", () => {
     // @ts-expect-error misspelled placeholder
     expect(msg("pages.mount.heading", { mout: "Nikon Z" })).toBe("{mount} Lenses");
     // @ts-expect-error count is a number
-    expect(msg("pages.mounts.lensCount", { count: "1" })).toBe("(1 lens)");
+    expect(msg("pages.lensCount", { count: "1" })).toBe("(1 lens)");
   });
 });
 

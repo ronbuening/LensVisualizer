@@ -9,6 +9,7 @@ import { Link } from "react-router";
 import type { Theme } from "../../types/theme.js";
 import type { HomepageArticle } from "../../utils/content/homepageContent.js";
 import ArticleCard from "./ArticleCard.js";
+import { msg } from "../../i18n/msg.js";
 
 interface ArticleListProps {
   articles: HomepageArticle[];
@@ -31,7 +32,7 @@ export default function ArticleList({ articles, theme: t, showMoreLink }: Articl
           borderBottom: `1px solid ${t.panelBorder}`,
         }}
       >
-        Articles &amp; Guides
+        {msg("home.articles.heading")}
       </h2>
       {articles.map((article) => (
         <ArticleCard key={article.slug} article={article} theme={t} />
@@ -47,7 +48,7 @@ export default function ArticleList({ articles, theme: t, showMoreLink }: Articl
             textDecoration: "none",
           }}
         >
-          View all articles →
+          {msg("home.articles.all")}
         </Link>
       )}
     </section>

@@ -20,12 +20,7 @@ import { headerSearchBtn, headerStrip } from "../../utils/style/styles.js";
 import { LENS_CATALOG } from "../../utils/catalog/lensCatalog.js";
 import { TELECONVERTER_CATALOG } from "../../utils/catalog/teleconverterCatalog.js";
 import { deriveMaker } from "../../utils/catalog/lensMetadata.js";
-import {
-  IMAGE_FORMAT_BY_ID,
-  LENS_MOUNT_BY_ID,
-  isImageFormatId,
-  isLensMountId,
-} from "../../utils/catalog/lensTaxonomy.js";
+import { isImageFormatId, isLensMountId } from "../../utils/catalog/lensTaxonomy.js";
 import { useLensCtx, useLensDispatch } from "../../utils/state/LensContext.js";
 import { SET_DARK, SET_HIGH_CONTRAST, SET_PATENT_POSITIONS } from "../../utils/state/lensReducer.js";
 import { FILTER_BOUNDS } from "../../pages/lensIndex/catalog.js";
@@ -39,8 +34,11 @@ import {
   type ThemeMode,
 } from "../../utils/theme/themePreferences.js";
 import PositionModeToggle from "../controls/PositionModeToggle.js";
+import LanguageSwitcher from "./LanguageSwitcher.js";
 import ThemeToggleGroup from "./ThemeToggleGroup.js";
 import { textRun } from "../../utils/text.js";
+import { msg } from "../../i18n/msg.js";
+import { imageFormatLabel, mountLabel } from "../../i18n/taxonomyLabels.js";
 
 interface BreadcrumbBarProps {
   theme: Theme;
@@ -137,13 +135,13 @@ function BreadcrumbBar({ theme: t, isWide, lensKey }: BreadcrumbBarProps) {
           }}
         >
           <Link to="/" style={linkStyle}>
-            Home
+            {msg("nav.home")}
           </Link>
           <span style={separatorStyle}>/</span>
           {comparing && lensB ? (
             <>
               <Link to="/lenses/" style={linkStyle}>
-                Lenses
+                {msg("nav.lenses")}
               </Link>
               <span style={separatorStyle}>/</span>
               <span style={{ color: t.body }}>{textRun(lensA.name, " vs ", lensB.name)}</span>
@@ -153,16 +151,16 @@ function BreadcrumbBar({ theme: t, isWide, lensKey }: BreadcrumbBarProps) {
               {source?.type === "lenses" ? (
                 <>
                   <Link to={source.returnTo} style={linkStyle}>
-                    Lenses
+                    {msg("nav.lenses")}
                   </Link>
                   <span style={separatorStyle}>/</span>
                   {source.context?.type === "mount" ? (
                     <Link to={`/mounts/${source.context.id}/`} style={linkStyle}>
-                      {LENS_MOUNT_BY_ID[source.context.id].label}
+                      {mountLabel(source.context.id)}
                     </Link>
                   ) : source.context?.type === "format" ? (
                     <Link to={`/formats/${source.context.id}/`} style={linkStyle}>
-                      {IMAGE_FORMAT_BY_ID[source.context.id].label}
+                      {imageFormatLabel(source.context.id)}
                     </Link>
                   ) : (
                     <Link to={`/makers/${maker.slug}/`} style={linkStyle}>
@@ -175,11 +173,11 @@ function BreadcrumbBar({ theme: t, isWide, lensKey }: BreadcrumbBarProps) {
               ) : source?.type === "mount" ? (
                 <>
                   <Link to="/mounts/" style={linkStyle}>
-                    Mounts
+                    {msg("nav.mounts")}
                   </Link>
                   <span style={separatorStyle}>/</span>
                   <Link to={`/mounts/${source.id}/`} style={linkStyle}>
-                    {LENS_MOUNT_BY_ID[source.id].label}
+                    {mountLabel(source.id)}
                   </Link>
                   <span style={separatorStyle}>/</span>
                   <span style={{ color: t.body }}>{lensA.name}</span>
@@ -187,11 +185,11 @@ function BreadcrumbBar({ theme: t, isWide, lensKey }: BreadcrumbBarProps) {
               ) : source?.type === "format" ? (
                 <>
                   <Link to="/formats/" style={linkStyle}>
-                    Formats
+                    {msg("nav.formats")}
                   </Link>
                   <span style={separatorStyle}>/</span>
                   <Link to={`/formats/${source.id}/`} style={linkStyle}>
-                    {IMAGE_FORMAT_BY_ID[source.id].label}
+                    {imageFormatLabel(source.id)}
                   </Link>
                   <span style={separatorStyle}>/</span>
                   <span style={{ color: t.body }}>{lensA.name}</span>
@@ -199,7 +197,7 @@ function BreadcrumbBar({ theme: t, isWide, lensKey }: BreadcrumbBarProps) {
               ) : source?.type === "teleconverter" ? (
                 <>
                   <Link to="/teleconverters/" style={linkStyle}>
-                    Teleconverters
+                    {msg("nav.teleconverters")}
                   </Link>
                   <span style={separatorStyle}>/</span>
                   <Link to={`/teleconverters/${source.id}/`} style={linkStyle}>
@@ -211,7 +209,7 @@ function BreadcrumbBar({ theme: t, isWide, lensKey }: BreadcrumbBarProps) {
               ) : (
                 <>
                   <Link to="/makers/" style={linkStyle}>
-                    Makers
+                    {msg("nav.makers")}
                   </Link>
                   <span style={separatorStyle}>/</span>
                   <Link to={`/makers/${maker.slug}/`} style={linkStyle}>
@@ -235,9 +233,10 @@ function BreadcrumbBar({ theme: t, isWide, lensKey }: BreadcrumbBarProps) {
               onChange={(enabled) => dispatch({ type: SET_PATENT_POSITIONS, enabled })}
             />
           )}
-          <Link to="/search/" aria-label="Search" style={headerSearchBtn(t)}>
+          <Link to="/search/" aria-label={msg("nav.search")} style={headerSearchBtn(t)}>
             ⌕
           </Link>
+          <LanguageSwitcher theme={t} isWide={isWide} />
           <ThemeToggleGroup
             theme={t}
             themeMode={themeMode}
