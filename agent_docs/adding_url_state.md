@@ -30,7 +30,8 @@ Every new field touches exactly these three places. Using `myOverlayOpen` → pa
    `parseBooleanParam(params, "myo")` and assign only when not `undefined`; in `buildLensViewQuery()` destructure the
    option, `params.set("myo", "1")` when true, and add it to the `usesV1ViewState` disjunction; in
    `buildLensViewQueryFromState()` read `state.panels.myOverlayOpen`. Pick a short, unused param key — existing keys:
-   `el`, `a_el`, `b_el`, `gm`, `chr`, `ptz`, `ad`, `tab`, `cmp`, `mv`, `cfg`, `tc`, `a_tc`, `b_tc`, `pp`, `ims`, `mtf`.
+   `el`, `a_el`, `b_el`, `gm`, `chr`, `ptz`, `ad`, `tab`, `cmp`, `mv`, `cfg`, `tc`, `a_tc`, `b_tc`, `pp`, `ims`, `mtf`,
+   `fm`.
 
 ### Custom-Encoded Fields
 
@@ -56,6 +57,12 @@ query when navigating so "Use my settings" removes the override for subsequent n
 types do not carry the bundle.
 The visit hook updates it when its controls change. Both comparison panes use the same override. No warning
 acknowledgments or diagnostic disclosures belong in this bundle.
+
+The field map's view (`fm`, owned by `src/utils/state/fieldMapUrlState.ts` and `useFieldMapView`) is the same kind of
+bundle with ordinary synchronization: the tab rewrites the parameter whenever a control changes and writes nothing at
+the default view. Its value is `lines.color.layout.frequency.detail.shading.palette.scale`
+(`illumination.mtfSagittal.o.30.fine.bands.viridis.fit`); any invalid part rejects the whole value. `lensViewUrlSync` and `buildLensNavigationUrl` carry a valid one unchanged, and both
+comparison panes read the same view.
 
 ## Tests
 

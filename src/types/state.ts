@@ -26,6 +26,7 @@ export const ANALYSIS_TAB_IDS = [
   "breathing",
   "vignetting",
   "pupils",
+  "fieldMap",
 ] as const;
 
 export type OffAxisMode = (typeof OFF_AXIS_MODES)[number];

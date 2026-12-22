@@ -198,6 +198,9 @@ const LENS_DATA = {
 
   aperture: { nominalFNumber: 4.5, fStops: [4.5], maxFNumber: 4.5 },
 
+  // US 4,264,136 Fig. 4 plots astigmatism and distortion to ω = 4°50′.
+  projection: { kind: "rectilinear", fullFieldDeg: 9.6667, maxTraceFieldDeg: 4.8333 },
+
   opticalPath: {
     surfaceOrder: ["STO"],
     imagePlane: { z: 97.13144416046856, label: "IMG" },

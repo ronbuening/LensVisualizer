@@ -41,6 +41,8 @@ Preview the mirror report set with `npm run generate:mirror-reports`.
 - Annular surfaces: `M1` -> `M1B`
 - Second-surface coatings: None
 - Tilted planes: None
+- Stop obstruction: blocked r=6, stop r=30, reference rays at ±20.67
+- Half-field: 5° (declared)
 - Validation: OK
 
 ### [REFERENCE Annular Ring Blocker](../../src/lens-data/reference/ReferenceAnnularRingBlocker.data.ts)
@@ -54,6 +56,8 @@ Preview the mirror report set with `npm run generate:mirror-reports`.
 - Annular surfaces: `RING` -> `RINGB`
 - Second-surface coatings: None
 - Tilted planes: None
+- Stop obstruction: None
+- Half-field: 4° (declared)
 - Validation: OK
 
 ### [REFERENCE Cassegrain Back Focus](../../src/lens-data/reference/ReferenceCassegrainBackFocus.data.ts)
@@ -67,6 +71,8 @@ Preview the mirror report set with `npm run generate:mirror-reports`.
 - Annular surfaces: `M1` -> `M1B`
 - Second-surface coatings: None
 - Tilted planes: None
+- Stop obstruction: blocked r=8, stop r=30, reference rays at ±21.12
+- Half-field: 4° (declared)
 - Validation: OK
 
 ### [REFERENCE Concentric Mirror Curved Focus](../../src/lens-data/reference/ReferenceConcentricMirrorCurvedFocus.data.ts)
@@ -80,6 +86,8 @@ Preview the mirror report set with `npm run generate:mirror-reports`.
 - Annular surfaces: None
 - Second-surface coatings: None
 - Tilted planes: None
+- Stop obstruction: None
+- Half-field: 5° (declared)
 - Validation: OK
 
 ### [REFERENCE Folded Diffractive Plate](../../src/lens-data/reference/ReferenceFoldedDiffractivePlate.data.ts)
@@ -93,6 +101,8 @@ Preview the mirror report set with `npm run generate:mirror-reports`.
 - Annular surfaces: None
 - Second-surface coatings: None
 - Tilted planes: `FOLD` -> `FOLDB`
+- Stop obstruction: None
+- Half-field: 2° (declared)
 - Validation: OK
 
 ### [REFERENCE Gregorian Secondary](../../src/lens-data/reference/ReferenceGregorianSecondary.data.ts)
@@ -106,6 +116,8 @@ Preview the mirror report set with `npm run generate:mirror-reports`.
 - Annular surfaces: `M1` -> `M1B`
 - Second-surface coatings: None
 - Tilted planes: None
+- Stop obstruction: blocked r=9, stop r=30, reference rays at ±21.38
+- Half-field: 4° (declared)
 - Validation: OK
 
 ### [REFERENCE Maksutov Cassegrain Meniscus](../../src/lens-data/reference/ReferenceMaksutovCassegrainMeniscus.data.ts)
@@ -119,6 +131,8 @@ Preview the mirror report set with `npm run generate:mirror-reports`.
 - Annular surfaces: `M1` -> `M1B`
 - Second-surface coatings: None
 - Tilted planes: None
+- Stop obstruction: blocked r=8.10, stop r=30, reference rays at ±21.15
+- Half-field: 4° (declared)
 - Validation: OK
 
 ### [REFERENCE Mangin Second-Surface Mirror](../../src/lens-data/reference/ReferenceManginSecondSurfaceMirror.data.ts)
@@ -132,6 +146,8 @@ Preview the mirror report set with `npm run generate:mirror-reports`.
 - Annular surfaces: None
 - Second-surface coatings: `MG2`
 - Tilted planes: None
+- Stop obstruction: None
+- Half-field: 4° (declared)
 - Validation: OK
 
 ### [REFERENCE Newtonian Side Focus](../../src/lens-data/reference/ReferenceNewtonianSideFocus.data.ts)
@@ -145,6 +161,8 @@ Preview the mirror report set with `npm run generate:mirror-reports`.
 - Annular surfaces: None
 - Second-surface coatings: None
 - Tilted planes: `SEC` -> `SECB`
+- Stop obstruction: None
+- Half-field: 4° (declared)
 - Validation: OK
 
 ### [REFERENCE Spherical Primary Mirror](../../src/lens-data/reference/ReferenceSphericalPrimaryMirror.data.ts)
@@ -158,5 +176,7 @@ Preview the mirror report set with `npm run generate:mirror-reports`.
 - Annular surfaces: None
 - Second-surface coatings: None
 - Tilted planes: None
+- Stop obstruction: None
+- Half-field: 5° (declared)
 - Validation: OK
 

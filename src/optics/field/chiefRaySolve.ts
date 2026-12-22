@@ -20,7 +20,8 @@ import { computeFieldGeometry, prepareStateSurfacesReal } from "./geometry.js";
 
 const CHIEF_RAY_MAX_ITERATIONS = 30;
 const CHIEF_RAY_BRACKET_EPSILON = 1e-9;
-const CHIEF_RAY_RESIDUAL_TOLERANCE = 1e-7;
+/** Stop-height residual, in mm, a launch solve accepts at fields of one degree and more. */
+export const CHIEF_RAY_RESIDUAL_TOLERANCE = 1e-7;
 /** Field (deg) below which the stop-height tolerance shrinks in proportion to the field. */
 const CHIEF_RAY_RESIDUAL_FULL_FIELD_DEG = 1;
 const OBJECT_PLANE_BRACKET_SCAN_SAMPLES = 96;
@@ -376,12 +377,35 @@ export function computeChiefRaySolve(
     return Number.isFinite(result.y) ? result.y : null;
   };
 
+  return {
+    ...solveStopCrossingLaunch(heightAtStop, paraxialYChief, chiefRayResidualTolerance(fieldAngleDeg)),
+    uField,
+    launchSurface,
+  };
+}
+
+/**
+ * Solve the object-plane launch height whose exact stop trace crosses zero.
+ *
+ * The seed's own interval is tried first, then the expanding scans; the bracket is refined by
+ * `refineChiefRayBracket`. `heightAtStop` returns the stop height for the chief ray, or the distance from a target
+ * height for a displaced reference ray.
+ *
+ * @param heightAtStop - signed stop residual in mm at a launch height, or null where the trace fails
+ * @param seedLaunch - launch height in mm the search starts around
+ * @param residualTolerance - accepted |residual| in mm
+ * @returns launch height with its status; `bracket-failed` carries the nearest valid sample
+ */
+export function solveStopCrossingLaunch(
+  heightAtStop: (launch: number) => number | null,
+  seedLaunch: number,
+  residualTolerance: number,
+): Pick<ChiefRaySolveResult, "yLaunch" | "status" | "iterations"> {
   /* Object-plane solves vary launch height until the exact stop trace crosses
    * y=0. The paraxial chief ray is only the seed, not the final answer. */
-  const bracketHalf = Math.max(Math.abs(paraxialYChief) * 0.5, 0.5);
-  const residualTolerance = chiefRayResidualTolerance(fieldAngleDeg);
-  let lo = paraxialYChief - bracketHalf;
-  let hi = paraxialYChief + bracketHalf;
+  const bracketHalf = Math.max(Math.abs(seedLaunch) * 0.5, 0.5);
+  let lo = seedLaunch - bracketHalf;
+  let hi = seedLaunch + bracketHalf;
   const yLo = heightAtStop(lo);
   const yHi = heightAtStop(hi);
   let fLo: number;
@@ -391,12 +415,12 @@ export function computeChiefRaySolve(
     fHi = yHi;
   } else {
     let bracket: ChiefRayBracket | null = null;
-    let nearestYLaunch = paraxialYChief;
+    let nearestYLaunch = seedLaunch;
     let nearestAbsHeight = Infinity;
     for (let attempt = 0; attempt < 4 && bracket === null; attempt++) {
       const scanHalf = bracketHalf * (2 << attempt);
-      const scanLo = paraxialYChief - scanHalf;
-      const scanHi = paraxialYChief + scanHalf;
+      const scanLo = seedLaunch - scanHalf;
+      const scanHi = seedLaunch + scanHalf;
       let prev: { yLaunch: number; height: number } | null = null;
       for (let i = 0; i <= OBJECT_PLANE_BRACKET_SCAN_SAMPLES; i++) {
         const yLaunch = scanLo + ((scanHi - scanLo) * i) / OBJECT_PLANE_BRACKET_SCAN_SAMPLES;
@@ -411,7 +435,7 @@ export function computeChiefRaySolve(
           nearestYLaunch = yLaunch;
         }
         if (absHeight < residualTolerance) {
-          return { yLaunch, uField, status: "converged", iterations: 0, launchSurface };
+          return { yLaunch, status: "converged", iterations: 0 };
         }
         if (prev !== null && prev.height * height <= 0) {
           bracket = { lo: prev.yLaunch, hi: yLaunch, yLo: prev.height, yHi: height };
@@ -421,7 +445,7 @@ export function computeChiefRaySolve(
       }
     }
     if (bracket === null) {
-      return { yLaunch: nearestYLaunch, uField, status: "bracket-failed", iterations: 0, launchSurface };
+      return { yLaunch: nearestYLaunch, status: "bracket-failed", iterations: 0 };
     }
     lo = bracket.lo;
     hi = bracket.hi;
@@ -429,11 +453,7 @@ export function computeChiefRaySolve(
     fHi = bracket.yHi;
   }
 
-  return {
-    ...refineChiefRayBracket(heightAtStop, { lo, hi, yLo: fLo, yHi: fHi }, paraxialYChief, residualTolerance),
-    uField,
-    launchSurface,
-  };
+  return refineChiefRayBracket(heightAtStop, { lo, hi, yLo: fLo, yHi: fHi }, seedLaunch, residualTolerance);
 }
 
 /**
@@ -531,7 +551,13 @@ export interface ChiefRayRequest {
   channel?: ChromaticChannel;
 }
 
-function channelTraceOptions(state: PreparedGeometry, channel?: ChromaticChannel): TraceOptions {
+/**
+ * Indices and wavelength a stop or image trace uses for one chromatic channel.
+ * @param state - prepared geometry whose dispersion supplies the indices
+ * @param channel - chromatic channel; omitted for the prescription's reference indices
+ * @returns trace options, empty without a channel
+ */
+export function channelTraceOptions(state: PreparedGeometry, channel?: ChromaticChannel): TraceOptions {
   return channel
     ? {
         indexAtSurface: (i, nd) => state.lens.dispersion[i]?.indexAt(channel) ?? nd,

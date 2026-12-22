@@ -67,7 +67,13 @@ const MAIN_THREAD_TABS = new Set<AnalysisTabId>(["mtf"]);
 const unavailable = () => "unavailable" as const;
 const noSubscription = () => () => {};
 
-const FOLDED_OPTICS_UNSUPPORTED_TABS = new Set<AnalysisTabId>(["chromatic", "coma", "distortion", "vignetting"]);
+const FOLDED_OPTICS_UNSUPPORTED_TABS = new Set<AnalysisTabId>([
+  "chromatic",
+  "coma",
+  "distortion",
+  "vignetting",
+  "fieldMap",
+]);
 
 const ANALYSIS_TAB_SECTIONS: Record<AnalysisTabId, readonly AnalysisSectionId[]> = {
   summary: ["summary"],
@@ -80,6 +86,8 @@ const ANALYSIS_TAB_SECTIONS: Record<AnalysisTabId, readonly AnalysisSectionId[]>
   breathing: ["breathing"],
   vignetting: ["vignetting"],
   pupils: ["pupils"],
+  // The map draws these sections' own results; each measure applies its section's availability inside the tab.
+  fieldMap: ["mtf", "field-curvature", "vignetting", "distortion", "chromatic"],
 };
 
 const FOLDED_PATH_NOTICE =
@@ -252,9 +260,13 @@ export default function useAnalysisSession(
     foldedTraceDiagnosticsText,
   ].filter((text): text is string => text !== null);
 
-  const finiteFocusReason = ANALYSIS_TAB_SECTIONS[activeTab]
-    .map((section) => analysisSectionAvailability(section, null, L))
-    .find((section) => !section.available)?.reason;
+  // A tab that reads several sections stays open while any of them can run.
+  const finiteFocusSections = ANALYSIS_TAB_SECTIONS[activeTab].map((section) =>
+    analysisSectionAvailability(section, null, L),
+  );
+  const finiteFocusReason = finiteFocusSections.every((section) => !section.available)
+    ? finiteFocusSections[0]?.reason
+    : null;
   const movementUnavailableSections = ANALYSIS_TAB_SECTIONS[activeTab].filter(
     (section) => !analysisSectionAvailability(section, snapshotPerspectiveContext).available,
   );

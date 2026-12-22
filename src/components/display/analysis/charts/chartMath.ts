@@ -45,6 +45,28 @@ export function symmetricDomain(maxAbsValue: number, padding = 1.2, minHalfRange
   return [-halfRange, halfRange];
 }
 
+/**
+ * The round step `niceTicks` spaces its ticks by.
+ *
+ * @param min - range start
+ * @param max - range end, above `min`
+ * @param targetCount - ticks aimed for across the range
+ * @param niceSteps - allowed leading digits of the step
+ * @returns step in the range's unit
+ */
+export function niceStep(
+  min: number,
+  max: number,
+  targetCount = 6,
+  niceSteps: readonly number[] = DEFAULT_NICE_STEPS,
+): number {
+  const rawStep = (max - min) / Math.max(targetCount, 1);
+  const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  return (
+    (niceSteps.find((candidate) => candidate * magnitude >= rawStep) ?? niceSteps[niceSteps.length - 1]) * magnitude
+  );
+}
+
 export function niceTicks(
   min: number,
   max: number,
@@ -54,10 +76,7 @@ export function niceTicks(
   if (!isFinite(min) || !isFinite(max) || max < min) return [];
   if (Math.abs(max - min) < 1e-12) return [roundTick(min)];
 
-  const rawStep = (max - min) / Math.max(targetCount, 1);
-  const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
-  const step =
-    (niceSteps.find((candidate) => candidate * magnitude >= rawStep) ?? niceSteps[niceSteps.length - 1]) * magnitude;
+  const step = niceStep(min, max, targetCount, niceSteps);
 
   const ticks: number[] = [];
   const first = Math.ceil(min / step) * step;

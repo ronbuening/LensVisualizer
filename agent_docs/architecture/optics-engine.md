@@ -930,6 +930,40 @@ returns `evaluation-failed`. Convergence still accepts either the caller's resid
 tolerance; diagnostics retain the original bracket and count callback evaluations. Multiple roots can select a
 different bracket because scanning starts near the seed.
 
+### Obstructed Stops
+
+A central obstruction (`stopInnerBlockedSemiDiameter()` > 0) blocks the stop-centre chief ray at every field.
+`solveChiefRay` still solves that launch, and pupil fans stay centred on it, but nothing traces it to the image as a
+reference. `annularStopZone()` (`trace/stopObstruction.ts`; `annularStopZoneForState` for prepared geometry) gives the
+open annulus of the wide-open stop and its reference height, the area-weighted mean radius
+`(2/3)(r_s³ − r_b³)/(r_s² − r_b²)`. It is null when the centre is clear or the blocked radius covers the whole stop,
+and an ordinary sequential lens returns before any surface scan.
+
+Two rays through the stop at ± that height replace the chief ray:
+
+- **Field limit.** `solveFieldGeometry` aims the pair paraxially (`−epRatio·u ± ρ / yRatio`) and counts a field as
+  reached while either ray follows the designed path to the image. The sequential paraxial estimate treats a blocker's
+  radius as a clear aperture and does not follow a fold, so it is only a starting field: the search grows it by 1.25×
+  while the test passes, then bisects. A declared `maxTraceFieldDeg` still replaces the result.
+- **Designed path.** `prepareDesignPathTrace` accepts a ray only when its sequence of interacting surfaces equals the
+  on-axis reference ray's. An unclipped trace is not enough: past a few degrees a ray passes through the primary's
+  perforation and reaches the image plane without meeting a mirror.
+- **Solve.** `solveAnnularReferenceRays` (`field/annularReference.ts`) finds each launch through the exact stop trace
+  with `solveStopCrossingLaunch`, the bracket scan and refinement the object-plane chief ray uses, at a fixed
+  1e-7 mm stop tolerance. It returns null for a clear stop and for bounding-sphere fields.
+- **Image height.** `chiefRayImageHeightAccurate` returns `annularReferenceImageHeight`: the mean image height of the
+  rays that reach the image, flagged `partial` when one is lost. It differs from the blocked chief ray's by the
+  tangential coma at the reference height. `computeAnalysisFieldGeometry` therefore caps a reflex lens's field at its
+  format corner; when the solved rays clip a little before the paraxially aimed limit, the cap is still taken from the
+  height table inside it.
+- **Exit pupil.** The pupil profiles back-project the line through the pair's meeting point that bisects their
+  directions, and take the baseline the same way at 1 % of the half-field. Averaging heights and slopes instead
+  misplaces the pupil by the square of the pair's convergence angle.
+
+The build-time folded constants in `first-order/lensConstants.ts` (`halfField`, `xpZRelLastSurf`) are still made from
+near-axis rays an obstruction blocks, so the legend's field angle and the diagram's pupil markers do not use these
+rays yet.
+
 ## Surface Geometry
 
 `src/optics/geometry/surfaceProfile.ts` is the one implementation of surface sag, slope, and profiles. Both exact
@@ -1616,7 +1650,8 @@ and whether the explicit image plane was reached.
 
 Analysis support is deliberately incremental. Spherical aberration, pupil aberration, and mirror-safe blur/bokeh helpers
 use generalized image-plane intersections where valid, folded visible off-axis geometry uses generalized stop/chief-ray
-solves, and axial folded reflective systems can report first-order cardinal overlays. Complex tabs that still need a
+solves, centrally obstructed stops take their field from annulus reference rays ([Obstructed Stops](#obstructed-stops)),
+and axial folded reflective systems can report first-order cardinal overlays. Complex tabs that still need a
 settled folded interpretation, such as coma, distortion, vignetting, and field curvature, remain guarded in the UI until
 each tab has fixture-backed validation.
 
@@ -2260,6 +2295,52 @@ The kernels still reconstruct their own full layout, preserving pupil baselines 
 request coordinates. The separate moved-content component stays on perspective analysis, with movement/folded
 guards unchanged. For finite-only lenses, the Pupils tab keeps the paraxial pupil readouts and suppresses the
 angular profiles.
+
+## Field Map
+
+The Field Map tab draws field measures across the image frame: one as contour rings, one as a color fill. It computes
+no optical value of its own. Every analysis here returns one value per field height, so a measure's map is its tab's
+curve revolved about the optical axis and clipped by the declared format rectangle (`analysis/fieldMap/`).
+
+- `radialProfile.ts` holds a curve against image-plane radius. Nodes are a result's own samples, unchanged; the value
+  between two nodes is linear, as the charts draw their lines, so a contour sits where the tab's line crosses the level
+  (`contourRadii`). A sample without a value breaks the profile and the map hatches that span.
+- Contour levels are round values of the displayed unit (`fieldMapContours`). The Detail control sets their spacing:
+  labelled index lines, and at the finer settings unlabelled lines between them, as on a topographic map. Every line
+  is a level the profile is read at, so more detail adds no values.
+- The color fill is a smooth ramp or, with Shading set to Bands, flat bands (`fieldMapBands`). Bands cut the measure's
+  color scale, not the profile's range, at round values, so a bounded measure keeps the same bands on every lens; each
+  band takes the ramp's color at its middle value, and Detail sets the band width. A value on an edge belongs to the
+  band below it (`fieldMapBandAt`).
+- Palette picks the fill's colors (`fieldMapRamp`): the theme ramps or one of the theme's `fieldMapPalettes`. Scale
+  sets what a bounded measure's colors span (`fieldMapDomain`): its full scale, so lenses compare, or this lens's own
+  range, which spends the whole palette on the variation across its field. The legend says when colors are fitted,
+  and neither choice changes a value.
+- The reading is a probe (`FieldMapProbe`: radius, direction, pinned) the tab holds for every map on screen. Hover,
+  tap, sideways drag or the arrow keys set it; a click or tap pins it so it survives the pointer leaving. Each map
+  labels the point with its own layers' values, and the readout under the maps is the announced copy. The map keeps
+  `touch-action: pan-y` so a vertical swipe still scrolls the drawer.
+- `frameGeometry.ts` resolves the frame from `catalog.imageFormat`. A lens without a declared format gets no
+  rectangle and is drawn as its image circle to the last sampled field; it is never assumed to be full frame.
+- The measure adapters live with the tab (`components/display/analysis/fieldMap/fieldMapMetrics.ts`) and read each
+  result through its tab's own selector: `fieldSeries`' `curveValue` for MTF, `astigmatismPlotFields` and
+  `fieldCurvaturePlotFields` for real-ray astigmatism and focus, the vignetting and distortion curves' samples, and the
+  lateral-color fields' spread. The vignetting curve carries field angles only, so its samples are placed at the image
+  height the distortion curve's chief ray reaches for that angle. `useFieldMapLayers` requests each job with the tab's
+  request, only while a selected measure reads it, and builds the MTF request with `useMtfChartRequest`, shared with
+  the MTF tab. An MTF layer stays behind the MTF tab's data warning.
+- Availability is each measure's own section rule (`analysisSectionAvailability`). Folded systems guard the whole tab;
+  a cylindrical image surface has no map, since its field is not radial.
+
+Shift keeps the lens symmetric about its own axis, which lands off the frame centre (`fieldMapShiftGeometry`).
+`shiftProfiles.ts` takes the moved tab's analysis for the request (its vertical sensor samples) and adds six sensor
+points on the line to the farthest corner through the same function and sampling plan
+(`computeFieldMapShiftVignetting`, `…FieldCurvature`, `…Chromatic`, each a context accessor that reuses the moved
+tab's memoized result). Samples are placed by distance from the axis landing point, so samples above and below the
+axis fold onto one profile. Focus and color analyses keep only rays and channels that land inside the format, so a
+sample on the boundary is measured from a clipped fan and is left out (`FIELD_MAP_SHIFT_EDGE_INSET`); vignetting
+samples run to the corner. MTF and distortion have no shift map: MTF is not movement-aware, and moved distortion is
+scene-locked. Tilt has no map.
 
 ## Bokeh
 

@@ -53,8 +53,8 @@ image-height/launch adapters, `doLayoutForRuntimeLens`, `thickOrZero`, and `eflA
 `fopenAtZoomClamped`. The station-table interpolators and throwing `thick` keep their plain names. Callers retain the
 contract they previously used; these names do not introduce a new optical model.
 
-Prepared field geometry lives in `field/geometry.ts`, chief solves in `field/chiefRaySolve.ts`, and image-height
-inversion in `field/imageHeight.ts`. Outside callers use `fieldGeometry.ts`; analysis tabs use
+Prepared field geometry lives in `field/geometry.ts`, chief solves in `field/chiefRaySolve.ts`, the reference rays of
+a centrally obstructed stop in `field/annularReference.ts`, and image-height inversion in `field/imageHeight.ts`. Outside callers use `fieldGeometry.ts`; analysis tabs use
 `computeAnalysisFieldGeometryAtState`. `computeCardinalElementsFromState` takes prepared geometry, while
 `computeCardinalElements` takes an analysis request. `analysisJobs` is the full request-facing registry;
 `analysisPreviewJobs` retains the smaller historical job subset with its distinct key set.
