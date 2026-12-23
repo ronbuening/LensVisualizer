@@ -41,3 +41,13 @@ and claim (PDF 2–3). Fixed stray-light baffle about 6.7 mm. The Streulichtblen
 before l4 = 1.47 in the 100 mm example. At 400 px page width the drawing spans 242 px over 31.18 mm, with
 about 104 px between tips. Allow ±0.35 mm. The inferred radius overlaps the sampled beam envelope within
 reading precision. The working stop remains separate.
+
+## 2026-12-23 — Stray-light stop measured, no change; inner rims too small
+
+[DE 27 29 831 B1](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=DE000002729831B1), drawing (PDF 3), 25.15 px/mm over r1 to r10. The working stop leaves 6.94 mm against the calculated 6.93 mm, so its strokes
+are to scale. The stray-light stop (Streulichtblende), l3 = 4.68 mm behind it, leaves 6.92 ± 0.03 mm. The axial beam needs 6.72 mm at infinity and
+6.77 mm at close focus.
+
+In the present model it stops nothing, because S5 and S6 end at 6.9 mm. The same drawing carries those faces to about 8.2 and 8.0 mm. The stored rims
+also stop 7% of the axial beam. With the drawn rims the axial beam passes in full, and the stray-light stop then takes 3% at 10°
+off axis and less than 1% beyond 20°. Add the stop when the S5 and S6 rims are corrected in a rim review.

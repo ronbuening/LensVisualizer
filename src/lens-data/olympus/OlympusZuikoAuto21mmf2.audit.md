@@ -92,3 +92,27 @@ cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
 0.6846 mm at the catalog scale. The claim relates the effective radius to an intersection of two ray pencils.
 It supplies no band width or exact division of D8. A disk would block the outer transmitted zone. Preserve
 both flat faces and the whole air gap.
+
+## 2026-12-23 — Two missing minus signs in the US table; flare stop E
+
+**The US table is misprinted.** [US 4,210,388 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4210388), cols. 3 and 6, prints r17 = 232.47 and r20 = 199.86. The German grant of the same family,
+[DE 28 11 023 C2](https://patents.google.com/patent/DE2811023C2/en), prints r17 = −232.47 and r20 = −199.86 in its claims. They were read
+in the Google text layer, which drops some signs. The page image was not available. The focal length below confirms both. The US text states f = 100 and a 92° field.
+
+| Prescription (f = 100 scale) | Focal length | Back focus |
+|---|---:|---:|
+| US table, as in the catalog | 135.67 | 218.05 |
+| r17 and r20 negative | 99.987 | 177.35 |
+
+Fig. 7 also draws the last surface convex toward the image. At the catalog's 0.21 scale the corrected lens has a 20.997 mm focal length and a 5.249 mm
+entrance pupil radius, which is f/2. It passes the full axial beam and reaches 20.5 mm image height at 45°. The present model has a 28.49 mm focal length, its
+full f/2 axial ray misses S18, and it reaches 21.8 mm at 38°. The file header already suspected misprints.
+
+The correction is not applied here. It also needs a new back focus (37.24 mm), larger rims on L9 (drawn 10.0 mm, stored 8.0 mm, axial beam 9.0 mm) and
+probably on L2 and L3, and a rewritten analysis.
+
+**Flare stop E.** Claim 1 gives E an effective radius equal to the height at which the full-aperture axial ray meets the outermost
+marginal-field ray. On the corrected prescription that ray stands at 6.18 mm at r8 and 6.44 mm at r9. Fig. 7 draws E beside r8 at 6.6 mm by the axial scale
+and 6.2 mm by the iris strokes. The efficiency curve with E (Fig. 9) falls from the axis outward, as an opening equal to the axial beam requires.
+Fig. 8C disagrees: its lower end at 8.6 mm image height, −4.52 mm in the entrance pupil, crosses E at about 7.05 mm. Reconsider E after the
+prescription is corrected.

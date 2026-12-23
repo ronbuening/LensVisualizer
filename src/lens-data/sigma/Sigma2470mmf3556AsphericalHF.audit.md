@@ -52,3 +52,9 @@ cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
 (printed p. 6). SP2 is a transverse mark behind G3. SP2 appears stationary through zoom. The 35.73 mm image
 reference still depends on rear closure. The line crosses the axis and provides no readable bore. Require an
 independent axial distance and radius before splitting the last gap.
+
+## 2026-12-23 — SP2 in the text and figures, still deferred
+
+[JP 2002-236254 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002002236254A) calls SP2 a fixed stop that cuts upper-ray flare near the tele end. Fig. 5 (printed p. 6) confirms that it does not move
+with zoom. It draws SP2 as one line through the axis, without a gap, and draws the iris SP1 the same way. The aberration sheets plot no ray curves.
+The source gives the station and no opening.

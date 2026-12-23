@@ -102,3 +102,17 @@ wide section (printed p. 11). Separate pair of strokes, uncertain tips. The mark
 attachment within the changing D22 space is unspecified. The mark labelled 2 is distinct in the lower sketch.
 The upper section has no corresponding dimensioned edge. The 2.9 mm offset trial intersects the following
 glass during zoom. A curved opening on 22A is a different constraint.
+
+## 2026-12-23 — Stop 2 measured at both zoom ends, still deferred
+
+[JP S61-212814 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP000S61212814A) says that stop 2, between the third and fourth groups, is linked to the zoom and removes upper coma flare at intermediate
+fields. Claim 5 repeats that it moves with zooming. Fig. 3 (printed p. 11) draws Example 3 at both zoom ends, each with the iris (1) and stop 2.
+
+| Zoom end | Scale, native px/mm | Iris, drawn / calculated, mm | Stop 2, mm | Behind R22, mm |
+|---|---:|---:|---:|---:|
+| Wide | 3.683 | 9.33 / 9.29 | 7.3 ± 0.2 | 0.0 ± 0.15 |
+| Tele | 3.592 | 9.40 / 9.37 | 7.1 ± 0.2 | 6.8 ± 0.15 |
+
+The iris strokes are to scale at both ends, and stop 2 has one opening of about 7.2 mm within the error. The axial beam needs
+6.52 and 6.29 mm there. The patent gives no position between the ends, and the stop follows neither group. Keep it omitted until an
+intermediate position or a cam table is found. It would matter: at 70% field the passed area would fall from 99 to about 75% at both ends.

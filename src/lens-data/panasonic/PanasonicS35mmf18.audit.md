@@ -114,3 +114,9 @@ and ¶0104–0117 (PDF 8–9, 17). Only the working iris is unambiguous. S5 foll
 4.05 mm behind the iris. S22–23 divide the moving rear space, with D23 zero. The d2 variable is 7.8560 /
 7.1330 / 0.9347 mm. No independent aperture sizes accompany the four plane rows. Flat reference rows do not
 establish four physical edges. Retain the complete cover glass and rear separations.
+
+## 2026-12-23 — Plane rows against all figures, no change
+
+[CN 216772097 U](https://patents.google.com/patent/CN216772097U/en), Figs. 1–8 (PDF 17–24), was read in full. The aberration sheets plot spherical aberration,
+astigmatism and distortion only. The sections draw the working stop S and no other opening. The plane rows have no edge in this source.
+They stay omitted.

@@ -124,3 +124,8 @@ and symbol key (printed p. 6). P is format-shaped. Its contour and orientation a
 first-group attachment moves on the L1 track. Its local offset is unknown. The key names P but the section
 identifies only SP and FP. The two front gaps are bounds only. A circular opening would invent the shape. FP
 in this drawing denotes the focal plane.
+
+## 2026-12-23 — P in the full text, still deferred
+
+The text of [JP H06-230281 A](https://patents.google.com/patent/JPH06230281A/en) names P, a flare stop, only in the list of symbols. Figs. 1–3 do not draw it, and the aberration sheets
+plot no ray curves. The source gives neither a station nor a shape.

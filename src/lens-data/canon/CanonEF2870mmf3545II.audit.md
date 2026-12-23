@@ -182,3 +182,13 @@ mm. D18 is 2.400 / 12.209 / 20.600 mm at 29.09 / 50 / 67.89 mm. Both legs vary. 
 the table has no radius. Replace the midpoint probe with the printed split for analysis. Leave the combined
 gap intact until a bore is established. The peak sampled radii at the printed positions are 10.305 mm,
 excluding unsolved field targets.
+
+## 2026-12-23 — R18 measured at tele, still deferred
+
+[JP H01-189622 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP000H01189622A), Fig. 1 (printed p. 6), draws Example 1 at the tele setting: the flare-cut stop SP stands 13.6 mm behind R17, and
+D17 prints 13.750 mm there. At 5.158 native px/mm the SP strokes leave a radius of 7.2 mm. The iris strokes leave 10.6 mm against the
+calculated 10.02 mm, so the stroke gaps run about 5% large. Corrected by the iris, SP is 6.8 mm. The axial beam needs 6.2 mm.
+
+The text says that SP mainly cuts flare at intermediate fields and moves with zoom, and the table prints its track. It does not say
+that the opening is constant. Keep R18 omitted. A drawing at another setting or a dimensioned part would settle an opening of
+6.8–7.2 mm.

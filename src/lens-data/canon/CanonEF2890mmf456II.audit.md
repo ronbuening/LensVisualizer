@@ -142,3 +142,13 @@ and Table 7 (printed pp. 15, 28). FC about the size of the last element, apertur
 / 13.06 / 36.80 mm, varying behind L4. The drawing places FC against the rear vertex at wide. The remaining
 image distance is reconstructed. Retain the combined spacing. A flare label and the wide coincidence do not
 supply the diameter.
+
+## 2026-12-23 — FC measured, still deferred
+
+[JP 2009-282554 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002009282554A), Fig. 21 (printed p. 28), draws Example 6 at wide, 5.091 px/mm over the whole track. The iris strokes give 6.9 mm
+against the calculated 6.93 mm. The FC strokes give 13.4 mm at the S19 vertex plane, where D19 = 0 puts them.
+
+D19 = 0 / 13.06 / 36.80 mm keeps FC 38.72–38.74 mm before the image at all three stations, so it is fixed in the barrel. The text says that FC cuts unwanted
+rays on the wide side and at intermediate fields. As drawn it cannot: at wide the last lens, 0 mm ahead, ends at 10.2 mm and no modeled ray passes
+beyond 10.5 mm. In the model a 13.4 mm stop would act only at the tele corner (76 to 52% of the iris area). The drawn gap and the stated
+purpose disagree, so the opening stays unresolved and FC stays omitted.

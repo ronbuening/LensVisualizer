@@ -54,6 +54,8 @@ is a worked example.
    plane at a position that the source prints and makes the front rim constant.
    The [Nikon 1 10mm](../src/lens-data/nikon/Nikon1Nikkor10mmf28.audit.md) and
    [Nikon 28–200mm](../src/lens-data/nikon/NikonAFZoomNikkor28200mmf3556GIFED.audit.md) audits needed the cone.
+   Printed effective diameters test the reading directly: on the
+   [Sony 24–70mm GM II](../src/lens-data/sony/SonyFE2470mmf28GMII.audit.md) most ends land on them.
 4. Search for the common plane without using the tabulated position, then compare. Rays that share one image
    height cannot locate a plane fixed to the image, so its distance must come from the source.
 5. Fix the radius before opening a chart. Predict every end with the limit in place and report the residual.
@@ -61,7 +63,8 @@ is a worked example.
    fixed opening that needs different radii at two conjugates. Leave a limit out when the readings disagree on its face.
 
 Where a drawing shows the opening as strokes, measure the iris strokes in the same figure first. Strokes that
-reproduce the calculated iris radius are to scale. A drawing of one zoom state sizes that state only.
+reproduce the calculated iris radius are to scale. A drawing of one zoom state sizes that state only, unless the printed
+spacings keep the stop fixed to the image.
 
 ### Assess the glass outline
 

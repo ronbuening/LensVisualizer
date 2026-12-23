@@ -145,3 +145,9 @@ The [Canon Museum cross
 section](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef325-lens-construction.gif) shows no
 separate calibrated opening in the rear gap. The service identification still relies on the earlier reading of
 C21-9792.
+
+## 2026-12-23 — Rear diaphragm in the patent figures, still deferred
+
+[US 5,537,259 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5537259), Figs. 2–7 (PDF 3–8), draws one stop in every embodiment, the working iris. Figs. 8 onward plot spherical aberration,
+astigmatism, distortion and lateral color, without ray curves. The patent says nothing about a second diaphragm. Only a dimensioned service drawing
+could support one.

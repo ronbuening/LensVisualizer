@@ -111,3 +111,8 @@ and Numerical Example 1 (printed pp. 10–11, 19). SSP and SP are separate label
 mm. D16 is zero, placing SSP at the S17 vertex as L3 moves. SP is farther back. The flare stop and glass
 almost coincide in the section. No opening is given. A vertex crossing differs from a surface hit. Do not
 transfer the adjacent glass radius to SSP.
+
+## 2026-12-23 — R16 in the section drawing, still deferred
+
+[JP 2007-108398 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002007108398A), Fig. 1 (printed p. 19), draws SSP as a line on the nearly flat front face of S17, because D16 = 0. The face hides
+both inner tips. The aberration sheets plot no ray curves. The opening cannot be read from this source.
