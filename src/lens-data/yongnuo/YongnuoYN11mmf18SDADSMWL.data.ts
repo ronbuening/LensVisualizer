@@ -7,6 +7,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * aperture through its entrance-pupil radius. Two printed d-line indices are corrected:
  * G5 from 1.490 to 1.487 and G8 from 1.440 to 1.438. Both prints read as two-decimal
  * values, and the corrected pair fits the printed focal lengths and field curves.
+ * Table 1 prints no row 11, and the S10–S12 air space is 2.4 instead of the printed 2.3.
  * The patent prints INF, X20 and MOD. Three intermediate focus rows are calculated.
  */
 const LENS_DATA = {
@@ -49,7 +50,7 @@ const LENS_DATA = {
         printed: 1.49,
         applied: 1.487,
         evidence: ["source-summary", "aberration-figure"],
-        note: "G5 and G9 print the same Abbe number, 70.42, with indices of 1.490 and 1.487. The pair 1.487/70.42 is CDGM H-QK3L (1.48749/70.44), which rounds to 1.49 at two decimals. Fig. 3 draws the tangential field curve at the edge of the field at about −0.003 mm. With G8 corrected, 1.490 gives −0.237 mm and 1.487 gives −0.031 mm. Of the four combinations of printed and corrected indices only the corrected pair fits Fig. 3. The focal lengths in Table 2 reject the printed pair (11.299 mm against 11.35 mm at infinity) and accept the corrected one (11.366 mm).",
+        note: "G5 and G9 print the same Abbe number, 70.42, with indices of 1.490 and 1.487. The pair 1.487/70.42 is CDGM H-QK3L (1.48749/70.44), which rounds to 1.49 at two decimals. Fig. 3 draws the tangential field curve at the edge of the field at about −0.003 mm. With G8 corrected and the printed spacings, 1.490 gives −0.237 mm and 1.487 gives −0.031 mm. Of the four combinations of printed and corrected indices only the corrected pair fits Fig. 3. The focal lengths in Table 2 reject the printed pair (11.299 mm against 11.35 mm at infinity) and accept the corrected one (11.366 mm).",
       },
       {
         status: "corrected",
@@ -58,11 +59,16 @@ const LENS_DATA = {
         printed: 1.44,
         applied: 1.438,
         evidence: ["source-summary", "aberration-figure"],
-        note: "CDGM H-FK95N (1.43780/94.52) matches the printed Abbe number of 94.58 and rounds to 1.44 at two decimals. With both printed indices the focal lengths are 11.299, 11.251 and 11.166 mm against the 11.35, 11.302 and 11.216 mm in Table 2. With both corrections they are 11.366, 11.318 and 11.233 mm, and paraxial focus at infinity moves from −0.122 to +0.025 mm. Fig. 2 draws it at about +0.002 mm.",
+        note: "CDGM H-FK95N (1.43780/94.52) matches the printed Abbe number of 94.58 and rounds to 1.44 at two decimals. With both printed indices and the printed spacings the focal lengths are 11.299, 11.251 and 11.166 mm against the 11.35, 11.302 and 11.216 mm in Table 2. With both corrections they are 11.366, 11.318 and 11.233 mm, and paraxial focus at infinity moves from −0.122 to +0.025 mm. Fig. 2 draws it at about +0.002 mm.",
       },
       {
-        status: "unresolved",
-        note: "Table 1 numbers its rows 10 and 12 and prints no row 11. A lost row with 0.100 mm of air would explain several small differences. With that air and unrounded catalog indices, the trace fits both field curves in Fig. 3 to 0.001 mm, gives e-line focal lengths of 11.350, 11.302 and 11.216 mm as in Table 2, and places the nearest object exactly 150.0 mm from the image. With the three-decimal indices of the table the extra air brings no improvement, so the model keeps the printed 2.3 mm.",
+        status: "corrected",
+        surface: "10",
+        field: "d",
+        printed: 2.3,
+        applied: 2.4,
+        evidence: ["aberration-figure", "source-summary"],
+        note: "Table 1 prints rows 10 and 12 and no row 11. The model adds the 0.100 mm of air that a lost row would carry. With unrounded catalog indices the trace then fits both field curves in Fig. 3 to 0.001 mm and gives e-line focal lengths of 11.350, 11.302 and 11.216 mm as in Table 2, and the nearest object lies 150.0 mm from the image. Without the added air the tangential curve misses by 0.07 mm.",
       },
     ],
   },
@@ -228,7 +234,7 @@ const LENS_DATA = {
     { label: "7", R: 44.239, d: 4.1, sd: 10.55, medium: 4 },
     { label: "8", R: -44.239, d: 1.55, sd: 10.55 },
     { label: "9", R: -27.76, d: 6.8, sd: 10.15, medium: 5 },
-    { label: "10", R: -21.045, d: 2.3, sd: 9.5, rimExtensionSd: 10.15 },
+    { label: "10", R: -21.045, d: 2.4, sd: 9.5, rimExtensionSd: 10.15 },
     { label: "12", R: 29.264, d: 1, sd: 7.9, medium: 6 },
     { label: "13", R: 11.813, d: 4.27, sd: 7.55, medium: 7 },
     { label: "14", R: -1658.36, d: 1, sd: 7.55 },
@@ -270,8 +276,8 @@ const LENS_DATA = {
     },
   ],
   focus: {
-    closeFocusM: 0.1499,
-    keyframes: [0, 0.254472, 0.508945, 0.67263, 0.836315, 1],
+    closeFocusM: 0.15,
+    keyframes: [0, 0.254472, 0.509111, 0.67263, 0.836315, 1],
     published: [2, 5],
     description:
       "G8 moves 1.449 mm toward the object while GR1 and GR3 stay fixed. Table 2 prints INF, X20 and MOD. Three intermediate positions are calculated.",

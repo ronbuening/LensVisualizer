@@ -15,9 +15,9 @@ Yongnuo announced the Sony E-mount APS-C lens in China on 8 January 2024. It spe
 
 The sole patent example is a close match to Yongnuo’s published construction:
 
-1. Both show ten powered elements in nine air-spaced groups, including the G6–G7 cemented doublet just ahead of the iris. The maker’s section agrees over 19 axial vertices to 0.095 mm RMS, with a largest difference of 0.18 mm. The iris is about 43.8 mm behind the first vertex in that drawing and 44.0 mm in Table 1.
+1. Both show ten powered elements in nine air-spaced groups, including the G6–G7 cemented doublet just ahead of the iris. The maker’s section agrees over 19 axial vertices to 0.095 mm RMS, with a largest difference of 0.18 mm. The iris is about 43.8 mm behind the first vertex in that drawing and 44.1 mm in the model.
 2. The maker’s section marks G2 and G10 as aspherical, G1, G4 and G6 as high-index, G3, G5 and G9 as low-dispersion, and G7 and G8 as ultra-low-dispersion. These positions agree with the curvatures and glass coordinates in Tables 1, 3 and 4.
-3. Fig. 2 is labelled “11F1.8E APS-C”. The patent gives 11.35 mm at infinity and an entrance pupil consistent with f/1.77. Its internal focusing layout and 0.1499 m closest position also agree with Yongnuo’s description of the lens.
+3. Fig. 2 is labelled “11F1.8E APS-C”. The patent gives 11.35 mm at infinity and an entrance pupil consistent with f/1.77. Its internal focusing layout and 0.15 m closest position also agree with Yongnuo’s description of the lens.
 
 The section establishes a strong link to the production design. Production glass identities and manufacturing dimensions remain unspecified. [Patent, Fig. 2 and Tables 1–4](https://patents.google.com/patent/CN219085216U/en) · [Yongnuo construction diagram](https://th.hkyongnuo.com/products/yn11mm-f18s-da-dsm-wl)
 
@@ -106,9 +106,9 @@ The chromatic balance relies on the difference in dispersion across G6–G7 and 
 
 Table 1 prints $n_d = 1.440$ for G8 and $n_d = 1.490$ for G5. Both read as two-decimal values padded with a zero. The CDGM catalog lists H-FK95N at 1.43780 and 94.52, which matches G8's Abbe number, and H-QK3L at 1.48749 and 70.44, which matches G5 and is the glass of G9, printed as 1.487 with the same Abbe number. The model uses 1.438 and 1.487.
 
-Two parts of the patent support the pair. Table 2 gives focal lengths of 11.35, 11.302 and 11.216 mm. The printed indices give 11.299, 11.251 and 11.166 mm, and the corrected pair gives 11.366, 11.318 and 11.233 mm. Fig. 3 draws the field curves at the edge of the field at about −0.064 mm (sagittal) and −0.003 mm (tangential). The printed indices give −0.277 and −0.578 mm, correcting G8 alone gives −0.127 and −0.237 mm, and correcting both gives −0.063 and −0.031 mm. The calculated edge distortion of −4.11% agrees with the −4.09% in the figure. At infinity the corrected model focuses 0.025 mm behind the printed image plane, where Fig. 2 draws +0.002 mm; the remaining indices are printed to three decimals only. With catalog indices for all ten elements the offset falls to +0.003 mm. [CDGM optical glass data sheet, pp. 64 and 66](https://www.cdgmgd.com/accessory/2022-06-28/client/www.cdgmgd.com/9b32dd2c-55f4-4d4c-b2d2-48f52c9d5f07.pdf)
+Two parts of the patent support the pair. The figures in this paragraph use the printed spacings. Table 2 gives focal lengths of 11.35, 11.302 and 11.216 mm. The printed indices give 11.299, 11.251 and 11.166 mm, and the corrected pair gives 11.366, 11.318 and 11.233 mm. Fig. 3 draws the field curves at the edge of the field at about −0.064 mm (sagittal) and −0.003 mm (tangential). The printed indices give −0.277 and −0.578 mm, correcting G8 alone gives −0.127 and −0.237 mm, and correcting both gives −0.063 and −0.031 mm. The calculated edge distortion of −4.11% agrees with the −4.09% in the figure. At infinity the corrected model focuses 0.025 mm behind the printed image plane, where Fig. 2 draws +0.002 mm; the remaining indices are printed to three decimals only. With catalog indices for all ten elements the offset falls to +0.003 mm. [CDGM optical glass data sheet, pp. 64 and 66](https://www.cdgmgd.com/accessory/2022-06-28/client/www.cdgmgd.com/9b32dd2c-55f4-4d4c-b2d2-48f52c9d5f07.pdf)
 
-One more value may be missing. Table 1 numbers its rows 10 and 12 without a row 11. If a row with 0.100 mm of air was lost there, a trace with unrounded catalog indices fits both field curves in Fig. 3 to 0.001 mm and reproduces the three focal lengths of Table 2 at the e line. The nearest object would then lie 150.0 mm from the image, Yongnuo's stated minimum. Fig. 1 draws this air space at about 2.37 mm. The model keeps the printed 2.3 mm, because the three-decimal indices of the table cannot show the difference. [Patent, Tables 1–2 and Figs. 1–3](https://patents.google.com/patent/CN219085216U/en)
+The air space between S10 and S12 is 2.4 mm in the model instead of the printed 2.3 mm. Table 1 numbers its rows 10 and 12 without a row 11, and a lost row with 0.100 mm of air explains the rest of the difference. With that air, a trace with unrounded catalog indices fits both field curves in Fig. 3 to 0.001 mm and reproduces the three focal lengths of Table 2 at the e line. Without it the tangential curve misses by 0.07 mm. The nearest object then lies 150.0 mm from the image, Yongnuo's stated minimum, and Fig. 1 draws the air space at about 2.37 mm. The model keeps the table's three-decimal indices, which are too coarse to show the improvement; its focal lengths are 11.369, 11.321 and 11.235 mm. [Patent, Tables 1–2 and Figs. 1–3](https://patents.google.com/patent/CN219085216U/en)
 
 ## Focus Mechanism
 
@@ -117,10 +117,10 @@ G8 moves 1.449 mm toward the object between infinity and the nearest state, as s
 | Table 2 state | Object to first surface (mm) | Object to image (m) | d15 (mm) | d17 (mm) | Calculated magnification |
 | ------------- | ---------------------------: | ------------------: | -------: | -------: | -----------------------: |
 | INF           |                            ∞ |                   ∞ |    6.030 |    1.200 |                        — |
-| X20           |                      214.518 |              0.2945 |    5.515 |    1.715 |                  −0.050× |
-| MOD           |                       69.887 |              0.1499 |    4.581 |    2.649 |                  −0.138× |
+| X20           |                      214.518 |              0.2946 |    5.515 |    1.715 |                  −0.050× |
+| MOD           |                       69.887 |              0.1500 |    4.581 |    2.649 |                  −0.138× |
 
-The object-to-image distances include the 80.013 mm track. The closest printed state is effectively the product’s 0.15 m specification. Its calculated 0.138× magnification is slightly below Yongnuo’s 0.15×. Three calculated intermediate positions make the transition between printed states smoother.
+The object-to-image distances include the 80.113 mm track. The closest printed state matches the product’s 0.15 m specification. Its calculated 0.138× magnification is slightly below Yongnuo’s 0.15×. Three calculated intermediate positions make the transition between printed states smoother.
 
 ## Aspherical Surfaces
 
