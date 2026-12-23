@@ -5,13 +5,15 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The seven-element section closely matches Mamiya's RZ67 APO 250mm drawing.
  * The model shows the master lens alone.
  *
- * A uniform scale of 2.45152 gives a scaled nominal focal length of 245.152 mm
+ * The S9–S10 spacing is 14.46 instead of the printed 14.16, a corrected misprint that brings the
+ * trace into line with the patent's plots.
+ * A uniform scale of 2.44793 gives a scaled nominal focal length of 244.793 mm
  * from the printed 100 and a paraxial focal length of 244.9 mm from the table.
  *
- * The infinity image plane is calculated at the paraxial focus, 122.900 mm
+ * The infinity image plane is calculated at the paraxial focus, 122.442 mm
  * behind S12. The RZ67 bellows moves the whole lens. The nearer focus rows, down to
  * 1.86 m, are calculated.
- * The clear radii come from Mamiya's optical section. The iris sits 23.04 mm behind S9, where it puts the
+ * The clear radii come from Mamiya's optical section. The iris sits 23.07 mm behind S9, where it puts the
  * entrance pupil at the 130.6 mm that Mamiya publishes. The iris radius is calculated from the printed f/4.5.
  */
 const LENS_DATA = {
@@ -28,13 +30,13 @@ const LENS_DATA = {
     specs: [
       "7 ELEMENTS / 5 GROUPS",
       "ALL SPHERICAL",
-      "DESIGN f = 245.15 mm",
+      "DESIGN f = 244.79 mm",
       "2 ULTRA-LOW-DISPERSION ELEMENTS",
       "1 ANOMALOUS-DISPERSION ELEMENT",
     ],
     elementCount: 7,
     groupCount: 5,
-    focalLengthMm: { marketing: 250, design: 245.152 },
+    focalLengthMm: { marketing: 250, design: 244.793 },
     fNumber: { marketing: 4.5, design: 4.5 },
     closeFocusM: { marketing: 1.86 },
   },
@@ -48,8 +50,13 @@ const LENS_DATA = {
     sdSource: "figure-measured",
     errata: [
       {
-        status: "unresolved",
-        note: "Traced through the four converter examples, Table 1 misses the spherical aberration and astigmatism plotted in Figs. 5–8 by more than rounding allows. A single changed value repairs all four plots, most plausibly the S9–S10 spacing at 14.46 instead of 14.16, but changes to R11 or to the index of L6 or L7 do so nearly as well. The model keeps the printed values.",
+        status: "corrected",
+        surface: "STO",
+        field: "d",
+        printed: 11.59272,
+        applied: 12.3271,
+        evidence: ["aberration-figure", "source-summary"],
+        note: "Table 1 prints 14.16 for the S9–S10 spacing, and the model uses 14.46. At the model scale the change falls in the part behind the iris, given here in millimetres. With the printed value the trace through the four converter examples misses the spherical aberration and astigmatism in Figs. 5–8 by more than rounding allows, and 14.46 fits all four. The focal length moves from 99.90 to 100.04 against the stated 100. Mamiya's published principal points and lens back also agree with 14.46.",
       },
     ],
   },
@@ -63,7 +70,7 @@ const LENS_DATA = {
       nd: 1.4875,
       vd: 70.21,
       indexReference: "d",
-      focalLengthMm: 738.27,
+      focalLengthMm: 737.19,
       glass: "S-FSL5 (Ohara)",
       role: "Adds weak positive power ahead of the two low-dispersion singlets.",
     },
@@ -75,7 +82,7 @@ const LENS_DATA = {
       nd: 1.4559,
       vd: 90.31,
       indexReference: "d",
-      focalLengthMm: 196.35,
+      focalLengthMm: 196.06,
       glass: "S-FPL52 (Ohara)",
       role: "Shares the front convergence while limiting longitudinal color.",
       apd: "inferred",
@@ -89,7 +96,7 @@ const LENS_DATA = {
       nd: 1.4559,
       vd: 90.31,
       indexReference: "d",
-      focalLengthMm: 210.18,
+      focalLengthMm: 209.87,
       glass: "S-FPL52 (Ohara)",
       role: "Adds low-dispersion positive power ahead of the negative doublet.",
       apd: "inferred",
@@ -103,7 +110,7 @@ const LENS_DATA = {
       nd: 1.6502,
       vd: 39.39,
       indexReference: "d",
-      focalLengthMm: 163.83,
+      focalLengthMm: 163.59,
       glass: "BAFD10 (Hoya)",
       role: "Positive meniscus within the net-negative doublet ahead of the iris.",
       cemented: "C1",
@@ -116,7 +123,7 @@ const LENS_DATA = {
       nd: 1.6134,
       vd: 43.84,
       indexReference: "d",
-      focalLengthMm: -48.7,
+      focalLengthMm: -48.63,
       glass: "BPM4 (Ohara)",
       role: "Supplies most of the negative power in the doublet ahead of the iris.",
       apd: "inferred",
@@ -132,7 +139,7 @@ const LENS_DATA = {
       nd: 1.6034,
       vd: 38.01,
       indexReference: "d",
-      focalLengthMm: -112.26,
+      focalLengthMm: -112.1,
       glass: "F5 (Schott)",
       role: "Offsets part of the positive power of the rear doublet.",
       cemented: "C2",
@@ -145,7 +152,7 @@ const LENS_DATA = {
       nd: 1.8061,
       vd: 40.95,
       indexReference: "d",
-      focalLengthMm: 84.5,
+      focalLengthMm: 84.37,
       glass: "LAH53 (Ohara)",
       role: "Provides the positive power of the rear doublet.",
       cemented: "C2",
@@ -153,19 +160,19 @@ const LENS_DATA = {
   ],
 
   surfaces: [
-    { label: "1", R: 132.79884, d: 7.01135, sd: 33.6, medium: 1 },
-    { label: "2", R: 206.81023, d: 0.4903, sd: 33.6 },
-    { label: "3", R: 84.74905, d: 10.0022, sd: 32, medium: 2 },
-    { label: "4", R: 1532.54321, d: 0.4903, sd: 32 },
-    { label: "5", R: 78.44864, d: 10.0022, sd: 28.2, medium: 3 },
-    { label: "6", R: 415.43458, d: 2.81925, sd: 28.2 },
-    { label: "7", R: -2611.1875, d: 12.91951, sd: 24.7, medium: 4 },
-    { label: "8", R: -102.54708, d: 18.11673, sd: 24.7, medium: 5 },
-    { label: "9", R: 44.98539, d: 23.04, sd: 17.7, rimExtensionSd: 24.7 },
-    { label: "STO", R: "flat", d: 11.67352 },
-    { label: "10", R: -319.92336, d: 12.79693, sd: 15.8, rimExtensionSd: 18.9, medium: 6 },
-    { label: "11", R: 87.22508, d: 10.0022, sd: 18.9, medium: 7 },
-    { label: "12", R: -294.96689, sd: 18.9 },
+    { label: "1", R: 132.6045, d: 7.00109, sd: 33.6, medium: 1 },
+    { label: "2", R: 206.50758, d: 0.48959, sd: 33.6 },
+    { label: "3", R: 84.62502, d: 9.98756, sd: 32, medium: 2 },
+    { label: "4", R: 1530.30047, d: 0.48959, sd: 32 },
+    { label: "5", R: 78.33384, d: 9.98756, sd: 28.2, medium: 3 },
+    { label: "6", R: 414.82663, d: 2.81512, sd: 28.2 },
+    { label: "7", R: -2607.36625, d: 12.9006, sd: 24.7, medium: 4 },
+    { label: "8", R: -102.39701, d: 18.09022, sd: 24.7, medium: 5 },
+    { label: "9", R: 44.91956, d: 23.07, sd: 17.7, rimExtensionSd: 24.7 },
+    { label: "STO", R: "flat", d: 12.3271 },
+    { label: "10", R: -319.45518, d: 12.77821, sd: 15.8, rimExtensionSd: 18.9, medium: 6 },
+    { label: "11", R: 87.09744, d: 9.98756, sd: 18.9, medium: 7 },
+    { label: "12", R: -294.53523, sd: 18.9 },
   ],
 
   focus: {
@@ -181,8 +188,8 @@ const LENS_DATA = {
       label: "Back focus",
       values: [
         [
-          122.8998, 125.8757, 128.866, 131.8638, 134.9005, 137.9316, 140.947, 144.0267, 147.0757, 150.1812, 153.2369,
-          156.3377, 159.482, 162.6059, 165.6973, 168.8786,
+          122.4424, 125.4182, 128.4082, 131.4054, 134.4413, 137.4714, 140.4855, 143.5637, 146.6109, 149.7144, 152.7678,
+          155.8661, 159.0074, 162.1282, 165.2163, 168.3938,
         ],
       ],
     },

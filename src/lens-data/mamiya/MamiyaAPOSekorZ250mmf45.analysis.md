@@ -18,9 +18,9 @@ Mamiya's RB67 Pro-SD APO brochure names the RB version KL 250mm f/4.5 L. Its dra
 
 ## Optical Architecture
 
-Three positive menisci lead into a net-negative cemented pair. A long air gap containing the iris separates that pair from a weakly positive rear doublet. The front assembly and the negative power ahead of the iris give the lens its telephoto layout. All twelve refracting surfaces are spherical. The glass span is 119.36 mm and the first vertex is 242.26 mm from the infinity image plane.
+Three positive menisci lead into a net-negative cemented pair. A long air gap containing the iris separates that pair from a weakly positive rear doublet. The front assembly and the negative power ahead of the iris give the lens its telephoto layout. All twelve refracting surfaces are spherical. The glass span is 119.92 mm and the first vertex is 242.37 mm from the infinity image plane.
 
-Table 1 prints a normalized focal length of 100, f/4.5 and a 21° full field. The model scales all radii and axial spacings by 2.45152. The printed focal length scales to 245.152 mm, and the tabulated radii, spacings and indices give a paraxial focal length of 244.900 mm. The scale comes from Mamiya's brochure for the RB version, which places the rear principal point 122.5 mm in front of the last vertex and gives a lens back of 122.4 mm, a sum of 244.9 mm. [Mamiya, _RB67 Pro-SD APO Lenses_, PDF p. 10](https://cameramanuals.org/lenses/mamiya_rb67_apo_lenses.pdf#page=10) The 244.9 mm trace also reproduces Mamiya's 298 × 370 mm close-focus subject area. A scale of 2.5 gives approximately 290 × 360 mm at the same distance. [Patent, Table 1](https://patents.google.com/patent/JPH1152234A/ja) · [Mamiya subject-area specification, p. 4](https://ianbfoto.com/downloads/Mamiya%20RZ67/Mamiya_RZ67_Z_Interchangeable_Lenses_Product_Sheet.pdf#page=4)
+Table 1 prints a normalized focal length of 100, f/4.5 and a 21° full field. The model scales all radii and axial spacings by 2.44793. The printed focal length scales to 244.793 mm, and the tabulated radii, spacings and indices give a paraxial focal length of 244.900 mm. The scale comes from Mamiya's brochure for the RB version, which places the rear principal point 122.5 mm in front of the last vertex and gives a lens back of 122.4 mm, a sum of 244.9 mm. [Mamiya, _RB67 Pro-SD APO Lenses_, PDF p. 10](https://cameramanuals.org/lenses/mamiya_rb67_apo_lenses.pdf#page=10) The 244.9 mm trace also reproduces Mamiya's 298 × 370 mm close-focus subject area. A scale of 2.5 gives approximately 290 × 360 mm at the same distance. [Patent, Table 1](https://patents.google.com/patent/JPH1152234A/ja) · [Mamiya subject-area specification, p. 4](https://ianbfoto.com/downloads/Mamiya%20RZ67/Mamiya_RZ67_Z_Interchangeable_Lenses_Product_Sheet.pdf#page=4)
 
 ## Element-by-Element Analysis
 
@@ -28,41 +28,43 @@ The focal lengths below are for the individual elements in air. The named glasse
 
 ### L1 — Positive Meniscus
 
-nd = 1.4875, νd = 70.21. Glass: S-FSL5 (Ohara equivalent). f = +738.27 mm.
+nd = 1.4875, νd = 70.21. Glass: S-FSL5 (Ohara equivalent). f = +737.19 mm.
 
 The front meniscus supplies weak positive power at the largest clear radius.
 
 ### L2 — Positive Meniscus
 
-nd = 1.4559, νd = 90.31. Glass: S-FPL52 (Ohara equivalent). f = +196.35 mm.
+nd = 1.4559, νd = 90.31. Glass: S-FPL52 (Ohara equivalent). f = +196.06 mm.
 
 The first of the highlighted singlets has a nearly flat rear face. It adds convergence with low chromatic power.
 
 ### L3 — Positive Meniscus
 
-nd = 1.4559, νd = 90.31. Glass: S-FPL52 (Ohara equivalent). f = +210.18 mm.
+nd = 1.4559, νd = 90.31. Glass: S-FPL52 (Ohara equivalent). f = +209.87 mm.
 
 The second highlighted singlet adds similar positive power with a more curved rear face. The two separate menisci distribute the front convergence across four surfaces.
 
 ### L4–L5 — Negative Cemented Doublet
 
-**L4, positive meniscus.** nd = 1.6502, νd = 39.39. Glass: BAFD10 (Hoya equivalent). f = +163.83 mm.
+**L4, positive meniscus.** nd = 1.6502, νd = 39.39. Glass: BAFD10 (Hoya equivalent). f = +163.59 mm.
 
-**L5, biconcave negative.** nd = 1.6134, νd = 43.84. Glass: BPM4 (Ohara equivalent). f = −48.70 mm.
+**L5, biconcave negative.** nd = 1.6134, νd = 43.84. Glass: BPM4 (Ohara equivalent). f = −48.63 mm.
 
-L4 presents a shallow concave face to the object. The steep concave rear face of L5 supplies much of the pair's negative power just ahead of the iris. The cemented pair has a net focal length of −73.88 mm in air.
+L4 presents a shallow concave face to the object. The steep concave rear face of L5 supplies much of the pair's negative power just ahead of the iris. The cemented pair has a net focal length of −73.78 mm in air.
 
 ### L6–L7 — Positive Cemented Doublet
 
-**L6, biconcave negative.** nd = 1.6034, νd = 38.01. Glass: F5 (Schott equivalent). f = −112.26 mm.
+**L6, biconcave negative.** nd = 1.6034, νd = 38.01. Glass: F5 (Schott equivalent). f = −112.10 mm.
 
-**L7, biconvex positive.** nd = 1.8061, νd = 40.95. Glass: LAH53 (Ohara equivalent). f = +84.50 mm.
+**L7, biconvex positive.** nd = 1.8061, νd = 40.95. Glass: LAH53 (Ohara equivalent). f = +84.37 mm.
 
-L6 offsets part of L7's convergence. The large index step at their shared surface and L7's positive power leave the pair weakly positive overall, with a focal length of +308.68 mm in air.
+L6 offsets part of L7's convergence. The large index step at their shared surface and L7's positive power leave the pair weakly positive overall, with a focal length of +308.23 mm in air.
 
-## Agreement with the Patent's Plots
+## Correction to the Patent Table
 
-The patent plots the master lens only together with each converter. Traced that way, Table 1 departs from the plotted spherical aberration and astigmatism in all four examples by more than the rounding of the table can explain. Raising the S9–S10 spacing from 14.16 to 14.46 removes most of the difference. It would also bring the principal points and the lens back within 0.1 mm of the figures Mamiya publishes, against about 0.5 to 0.9 mm with the printed value. Changes to the thickness of L6 or L7 would also repair the plots, but Figs. 1–4 draw both elements at their printed thickness. Changes to R11 or to the index of L6 or L7 come close, so the plots alone do not settle which value is wrong. The model keeps the printed table. [Patent, Table 1 and Figs. 5–8](https://patents.google.com/patent/JPH1152234A/ja) · [Mamiya, _RB67 Pro-SD APO Lenses_, PDF p. 10](https://cameramanuals.org/lenses/mamiya_rb67_apo_lenses.pdf#page=10)
+Table 1 prints 14.16 for the spacing between S9 and S10, and the model uses 14.46. The patent plots the master lens only together with each of its four converters. Traced that way, the printed table departs from the plotted spherical aberration and astigmatism in all four examples by more than the rounding of the table can explain. With 14.46 most of the difference disappears. The focal length also moves from 99.90 to 100.04, against the stated 100.
+
+Changes to the thickness of L6 or L7 would repair the plots too, but Figs. 1–4 draw both elements at their printed thickness. Changes to R11 or to the index of L6 or L7 come close. Mamiya's published data favors 14.46 over all of them: the corrected model gives a lens back of 122.44 mm and principal points 122.46 mm in front of the last vertex and 21.58 mm in front of the first, and Mamiya lists 122.4, 122.5 and 21.5 mm. The printed value misses these figures by about 0.5 to 0.9 mm. [Patent, Table 1 and Figs. 1–8](https://patents.google.com/patent/JPH1152234A/ja) · [Mamiya, _RB67 Pro-SD APO Lenses_, PDF p. 10](https://cameramanuals.org/lenses/mamiya_rb67_apo_lenses.pdf#page=10)
 
 ## Glass Identification and Chromatic Correction
 
@@ -70,14 +72,14 @@ Table 1 lists refractive indices and Abbe numbers without a wavelength reference
 
 ## Focus Mechanism
 
-The RZ67 focuses by extending its bellows. The whole lens, including the iris, moves toward the subject with the glass spacings held fixed. Mamiya gives the body bellows travel as 46 mm. The patent supplies an infinity prescription and leaves the finite conjugates unspecified. At infinity, the model places the film at the calculated paraxial focus, 122.900 mm behind the last surface. [Patent, Table 1](https://patents.google.com/patent/JPH1152234A/ja) · [Mamiya, _RZ67 Professional IID_, PDF p. 17](https://www.fotoskoda.cz/images-old/multi/popisobr/MAMIYA/Mamiya_RZ67Pro-IID_Brochure%20English.pdf#page=17)
+The RZ67 focuses by extending its bellows. The whole lens, including the iris, moves toward the subject with the glass spacings held fixed. Mamiya gives the body bellows travel as 46 mm. The patent supplies an infinity prescription and leaves the finite conjugates unspecified. At infinity, the model places the film at the calculated paraxial focus, 122.442 mm behind the last surface. [Patent, Table 1](https://patents.google.com/patent/JPH1152234A/ja) · [Mamiya, _RZ67 Professional IID_, PDF p. 17](https://www.fotoskoda.cz/images-old/multi/popisobr/MAMIYA/Mamiya_RZ67Pro-IID_Brochure%20English.pdf#page=17)
 
 | Focus state            | Object to film | Last surface to film | Absolute magnification |
 | ---------------------- | -------------: | -------------------: | ---------------------: |
-| Infinity prescription  |              ∞ |           122.900 mm |                      — |
-| Calculated close focus |         1.86 m |           168.879 mm |                 0.188× |
+| Infinity prescription  |              ∞ |           122.442 mm |                      — |
+| Calculated close focus |         1.86 m |           168.394 mm |                 0.188× |
 
-The calculated endpoint extends the bellows by 45.979 mm and agrees with Mamiya's rounded 0.19× figure. Fourteen intermediate positions are also calculated, and the slider interpolates between them.
+The calculated endpoint extends the bellows by 45.951 mm and agrees with Mamiya's rounded 0.19× figure. Fourteen intermediate positions are also calculated, and the slider interpolates between them.
 
 ## Conditional Expressions
 
@@ -95,7 +97,7 @@ The numbered conditions in claims 1–2 and ¶0005–0006 constrain the detachab
 
 ## Model Scope
 
-The patent gives neither the clear radii nor the iris dimensions. Mamiya's optical section sets the clear radii. The iris sits 23.04 mm behind S9, which reproduces Mamiya's published entrance pupil 130.6 mm behind the first vertex. The section draws it at about 23.8 mm. An iris radius of 15.19 mm gives the printed f/4.5. At both focus endpoints the axial marginal and 6×7 corner chief rays clear the glass rims. Some of the off-axis pupil is vignetted at full aperture.
+The patent gives neither the clear radii nor the iris dimensions. Mamiya's optical section sets the clear radii. The iris sits 23.07 mm behind S9, which reproduces Mamiya's published entrance pupil 130.6 mm behind the first vertex. The section draws it at about 23.8 mm. An iris radius of 15.18 mm gives the printed f/4.5. At both focus endpoints the axial marginal and 6×7 corner chief rays clear the glass rims. Some of the off-axis pupil is vignetted at full aperture.
 
 ## Sources
 
