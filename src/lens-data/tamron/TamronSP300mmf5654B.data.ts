@@ -16,8 +16,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * published focusing diagram shows it staying fixed. The iris radius gives f/5.6
  * at infinity. Fig. 4 is captioned f/3.6, but its curve is that of f/5.6.
  * Clear radii are measured on Fig. 3, corrected for its 6% vertical compression.
- * L1 is set just inside its drawn edge, which gives the effective f-numbers
- * printed for the two near settings.
+ * L1 is set just inside its drawn edge, which gives f/5.92 at 3790 mm, where
+ * the patent prints f/5.9.
  */
 const LENS_DATA = {
   schema: 2,

@@ -86,7 +86,7 @@ The four conditions on pp. 337–338 govern the position and power of lens A and
 
 ## Model Scope
 
-The model uses the patent's millimetre dimensions and its plotted image height of 21.6 mm. Clear radii follow Fig. 3, corrected for its vertical compression. L1 is set about 1 mm inside its drawn edge, where it reproduces the effective f-numbers of f/5.9 and f/6.8 printed for the near settings. The chief ray to the 35 mm frame corner clears the rims throughout focus travel, with partial vignetting of the corner bundle at infinity.
+The model uses the patent's millimetre dimensions and its plotted image height of 21.6 mm. Clear radii follow Fig. 3, corrected for its vertical compression. L1 is set about 1 mm inside its drawn edge. The model then works at f/5.92 at 3790 mm and f/6.71 at 1420 mm, close to the f/5.9 and f/6.8 printed in Figs. 5 and 6. The chief ray to the 35 mm frame corner clears the rims throughout focus travel, with partial vignetting of the corner bundle at infinity.
 
 ## Sources
 
