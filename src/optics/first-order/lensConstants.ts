@@ -15,7 +15,6 @@ import { fNumberRuleStop } from "../state/apertureStop.js";
 import { FLAT_R_THRESHOLD } from "../geometry/surfaceProfile.js";
 import { clearSemiDiameter, outlineSemiDiameter } from "../geometry/rimCut.js";
 import { traceParaxialSurfaces as traceSurfacesParaxial } from "../math/paraxial.js";
-import { lerp } from "../math/numerics.js";
 import type { ParaxialTraceOptions as ParaxialSurfaceTraceOptions } from "../math/paraxial.js";
 import { createTraceGeometry } from "../trace/geometry.js";
 import { traceGeometryToStop } from "../trace/stopTrace.js";
@@ -986,20 +985,9 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
     });
   }
 
-  /* A maker states the smallest aperture at the zoom ends only. The iris closes to nearly one smallest opening, so
-   * the limit between them follows the wide-open f-number: their ratio runs evenly from its wide to its tele value. */
-  let zoomMaxFstops: number[] | null = null;
-  if (zoomFOPENs && data.maxFstopRange) {
-    const [wide, tele] = data.maxFstopRange;
-    const last = zoomFOPENs.length - 1;
-    const wideRatio = wide / zoomFOPENs[0];
-    const teleRatio = tele / zoomFOPENs[last];
-    zoomMaxFstops = zoomFOPENs.map((fopen, i) => {
-      if (i === 0) return wide;
-      if (i === last) return tele;
-      return fopen * lerp(wideRatio, teleRatio, zoomIndexToT(i, zoomFOPENs.length));
-    });
-  }
+  /* Two equal ends are one limit, held at every zoom position as a single value is. */
+  const slowestAtEnds = data.maxFstopRange;
+  const zoomMaxFstops = isZoom && slowestAtEnds && slowestAtEnds[0] !== slowestAtEnds[1] ? slowestAtEnds : null;
 
   return Object.freeze({
     imagePlane,

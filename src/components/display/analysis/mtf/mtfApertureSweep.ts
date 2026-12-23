@@ -5,6 +5,7 @@ import {
   isFiniteOnlyFocus,
   maxFstopAtZoom,
   prepareRuntimeState,
+  statedMaxFstopAtZoom,
   stopSemiDiameterForFNumber,
 } from "../../../../optics/optics.js";
 import { computeAnalysisFieldGeometryAtState, entrancePupilAtState } from "../../../../optics/fieldGeometry.js";
@@ -26,17 +27,17 @@ export function mtfComparisonFNumbers(fNumber: number | undefined, lens: Runtime
   if (!fNumber || !Number.isFinite(fNumber) || fNumber <= 0) return [];
   const maxFstop = maxFstopAtZoom(zoomT, lens);
   /* Between the zoom ends a changing minimum is a calculated bound, not a marked stop to offer. */
-  const markedMinimum = !lens.zoomMaxFstops || zoomT <= 0 || zoomT >= 1;
+  const markedMinimum = statedMaxFstopAtZoom(zoomT, lens);
   const stops: number[] = MTF_COMPARISON_F_NUMBERS.filter(
     (stop) => fNumber < stop - APERTURE_LABEL_TOLERANCE && stop <= maxFstop,
   );
   if (
-    markedMinimum &&
-    isMtfComparisonFNumber(maxFstop) &&
-    fNumber < maxFstop - APERTURE_LABEL_TOLERANCE &&
-    stops.every((stop) => Math.abs(stop - maxFstop) > APERTURE_LABEL_TOLERANCE)
+    markedMinimum !== null &&
+    isMtfComparisonFNumber(markedMinimum) &&
+    fNumber < markedMinimum - APERTURE_LABEL_TOLERANCE &&
+    stops.every((stop) => Math.abs(stop - markedMinimum) > APERTURE_LABEL_TOLERANCE)
   ) {
-    stops.push(maxFstop);
+    stops.push(markedMinimum);
   }
   return stops;
 }

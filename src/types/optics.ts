@@ -757,8 +757,8 @@ export interface RuntimeLens {
   readonly zoomXpZRelLastSurfs: number[] | null;
   readonly zoomXpSDs: number[] | null;
   readonly zoomFOPENs: number[] | null;
-  /** Largest f-number at each zoom station; null where `maxFstop` holds at every zoom position. */
-  readonly zoomMaxFstops: number[] | null;
+  /** Maker's largest f-number at `[wide, tele]`; null where `maxFstop` holds at every zoom position. */
+  readonly zoomMaxFstops: readonly [number, number] | null;
   /** Wide-open stop radius at each zoom station: the f-number rule's radius, or the published schedule. */
   readonly zoomStopSDs?: readonly number[] | null;
   /** What sizes the wide-open stop; see `ApertureStopRule`. */

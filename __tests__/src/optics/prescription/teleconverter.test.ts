@@ -231,13 +231,31 @@ describe("attachTeleconverter", () => {
     host.zoomStopSDs!.forEach((sd, station) => expect(composed.zoomStopSDs![station]).toBeCloseTo(sd, 9));
   });
 
-  it("scales both ends of a zoom's smallest aperture as it scales a single one", () => {
+  it("scales each end of a zoom's smallest aperture by the converter ratio at that end", () => {
+    const hostData = teleconverterZoomHostData();
+    // Move the tele image plane so the converter's ratio there differs from the wide one.
+    const backFocus = hostData.var!["4"] as [number, number][];
+    backFocus[2] = [backFocus[2][0] + 1, backFocus[2][1] + 1];
+    const bare = build(hostData);
     const attached = (maxFNumber: number | [number, number]) => {
-      const host = ingestLensV1(teleconverterZoomHostData() as LensDataInput).prescription;
+      const host = ingestLensV1(hostData as LensDataInput).prescription;
       host.aperture.maxFNumber = maxFNumber;
-      return attachTeleconverter(host, tc).aperture.maxFNumber;
+      host.aperture.fStops = [8, 16, 32];
+      return attachTeleconverter(host, tc).aperture;
     };
-    expect(attached([22, 40])).toEqual([attached(22), attached(40)]);
+    const composed = build(attachTeleconverter(hostData, tc));
+    const [wideRatio, teleRatio] = [0, 2].map((station) => composed.zoomEFLs![station] / bare.zoomEFLs![station]);
+    expect(Math.abs(teleRatio - wideRatio)).toBeGreaterThan(0.005);
+
+    const ceiling = (fNumber: number) => Math.ceil(fNumber * 10 - 1e-9) / 10;
+    const pair = attached([22, 32]);
+    expect(pair.maxFNumber).toEqual([ceiling(22 * wideRatio), ceiling(32 * teleRatio)]);
+    // Quick stops scale by the wide ratio, and never pass the slower end.
+    expect(Math.max(...pair.fStops)).toBeLessThanOrEqual(Math.max(...(pair.maxFNumber as [number, number])));
+    // A tele end no slower than wide open still composes to a lens that builds.
+    expect(attached([32, 4]).maxFNumber).toEqual([ceiling(32 * wideRatio), ceiling(4 * teleRatio)]);
+    // Two equal figures scale as a single value does.
+    expect(attached([32, 32])).toEqual(attached(32));
   });
 
   it("leaves a focused host in paraxial focus, with or without modeled rear plates", () => {

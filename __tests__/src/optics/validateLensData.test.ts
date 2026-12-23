@@ -1196,6 +1196,10 @@ describe("validateLensData", () => {
     }
     const prime = FIXTURE_PAIRS.find((pair) => pair.family === "prime")!.v2 as LensDataV2Input;
     expect(errors([22, 40], prime)).toEqual(['"aperture.maxFNumber" is a [wide, tele] pair only on a zoom']);
+    const closedMidway = zoomSmallestApertureFile([4, 0, 7]);
+    expect(validateCanonicalLens(ingestLens(closedMidway))).toEqual([
+      '"zoom.stations[1].nominalFNumber" must be a positive finite number',
+    ]);
     // The larger end bounds the listed stops.
     expect(validateCanonicalLens(ingestLens({ ...file, aperture: { ...file.aperture, fStops: [8, 45] } }))).toEqual([
       expect.stringContaining('"aperture.fStops" lists 45 above "aperture.maxFNumber" (40)'),

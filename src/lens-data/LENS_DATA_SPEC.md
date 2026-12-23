@@ -1015,9 +1015,11 @@ radii; focus keeps the current zoom radius. These radii are calculated, not read
 - **A smallest aperture that changes with zoom** (e.g. f/22 at wide and f/32 at tele) is `aperture.maxFNumber: [22, 32]`,
   the maker's two figures. List `fStops` up to the larger. Between the ends the limit is calculated, not published: it
   follows the wide-open f-number, because the iris closes to nearly one smallest opening, with the ratio of the two
-  running evenly over the zoom slider from its wide to its tele value. The slider keeps its scale, so an f/32 request
-  reads f/22 at wide and f/32 again at tele. Its end label, the quick-select buttons and the MTF comparison stops
-  follow the limit at the current zoom. V1 export refuses the pair with
+  running evenly over the zoom slider from its wide to its tele value, and it never leaves the span of the two
+  figures. The slider keeps its scale, so an f/32 request reads f/22 at wide and f/32 again at tele. Its end label,
+  the quick-select buttons and the MTF comparison stops follow the limit at the current zoom. Two equal figures behave
+  as a single value. An attached teleconverter scales each figure by its own zoom end's ratio. V1 export refuses the
+  pair with
   `V1 cannot represent a smallest aperture that changes with zoom`, and the corpus conversion sweep skips the file.
 - A stop inside drawn glass (`stopPlacement: "inside-element"`) keeps its authored radius at every station, unless the
   zoom publishes a schedule, which comes first ([Stop and Aperture](#stop-and-aperture)).
@@ -1861,7 +1863,7 @@ Code: `src/optics/prescription/validate/`.
 
 | Rule | Function |
 | --- | --- |
-| `key` matches `LENS_KEY_PATTERN`; required strings and numbers present and finite; `checks.gapSagFrac` in (0, 1]; `zoom.apertureModel` valid; station close-focus distances positive; design f-numbers finite and consistent with the stations; `visible` and `catalog.acceptsTeleconverters` booleans; `catalog.imageCircleMm` positive | `validateTopLevel` (`schema.ts`) |
+| `key` matches `LENS_KEY_PATTERN`; required strings and numbers present and finite; `checks.gapSagFrac` in (0, 1]; `zoom.apertureModel` valid; station close-focus distances positive; design f-numbers positive, finite and consistent with the stations; `visible` and `catalog.acceptsTeleconverters` booleans; `catalog.imageCircleMm` positive | `validateTopLevel` (`schema.ts`) |
 | `catalog.lensMounts` and `catalog.imageFormat` known canonical ids, no duplicate mount | `validateLensMounts`, `validateImageFormat` (`schema.ts`) |
 | `catalog.opticalConfiguration` fields | `validateOpticalConfiguration` (`schema.ts`) |
 | `projection` kind, fields and field-angle bounds | `validateProjection` (`schema.ts`) |
