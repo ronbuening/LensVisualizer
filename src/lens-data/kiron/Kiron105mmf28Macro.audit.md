@@ -2,7 +2,7 @@
 
 ## Source
 
-JP S61-67815 A, _Macro lens_, is the sole example of Inoue (井上 欣知), filed by Kino Seimitsu Kogyo K.K. on September 12, 1984 and published April 8, 1986. Page 2 gives the focusing positions and iris location. Table 1 and Fig. 1 on p. 4 give the prescription and section. Figs. 2–3 on p. 5 show aberrations at infinity and life size, out to a plotted image height of 21.5 mm. [Patent publication](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
+JP S61-67815 A, _Macro lens_, by Inoue (井上 欣知), has one numerical example. Kino Seimitsu Kogyo K.K. filed it on September 12, 1984 and it was published on April 8, 1986. Page 2 gives the focusing positions and iris location. Table 1 and Fig. 1 on p. 4 give the prescription and section. Figs. 2–3 on p. 5 show aberrations at infinity and life size, out to a plotted image height of 21.5 mm. [Patent publication](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
 
 ## Transcription Check
 
@@ -13,7 +13,7 @@ The twelve radii, ten fixed spacings, both values of the variable spacing $d_8$,
 | Quantity                                    |    Patent |                                     Model |
 | ------------------------------------------- | --------: | ----------------------------------------: |
 | Infinity effective focal length             | 103.98 mm |                                104.097 mm |
-| Infinity aperture                           |     f/2.8 |                                    f/2.80 |
+| Infinity aperture                           |     f/2.8 |   f/2.80 paraxial, f/2.88 exact ray trace |
 | Infinity full field                         |    23.37° |            23.3° at the full-frame corner |
 | Front-to-rear focal-length ratio            |     0.430 |                                    0.4307 |
 | Infinity back focus                         |         — |                                41.1398 mm |

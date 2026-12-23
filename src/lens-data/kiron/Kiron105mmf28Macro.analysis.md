@@ -18,7 +18,7 @@ The manual lists versions for Canon FD, Contax/Yashica, Konica AR, Minolta SR, N
 
 Six spherical singlets form a positive moving front group and a negative fixed rear group. L1–L4 and the iris move as one assembly. L5 and L6 stay fixed relative to the film, so the air gap between the groups increases toward close focus. The patent uses this change to reduce focus travel and hold astigmatism and field curvature in check over the magnification range. [Patent, claims 1–2 and pp. 2–3](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
 
-The front and rear groups calculate to +82.56 mm and −191.68 mm in air. At infinity the complete design gives 104.10 mm, compared with the patent's stated 103.98 mm and Kiron's nominal 105 mm. The calculated aperture is f/2.80, and the adopted film plane is 41.1398 mm behind the last glass surface. The full-frame corner is reached at about 23.3° full field at infinity. [Patent, p. 2 and Table 1](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
+The front and rear groups calculate to +82.56 mm and −191.68 mm in air. At infinity the complete design gives 104.10 mm, compared with the patent's stated 103.98 mm and Kiron's nominal 105 mm. The calculated aperture is f/2.80 in the paraxial approximation and f/2.88 by exact ray trace, and the adopted film plane is 41.1398 mm behind the last glass surface. The full-frame corner is reached at about 23.3° full field at infinity. [Patent, p. 2 and Table 1](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
 
 ## Element-by-Element Analysis
 
