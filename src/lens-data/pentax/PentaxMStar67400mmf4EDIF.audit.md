@@ -24,26 +24,26 @@ L2 and L4 carry the patent's anomalous-dispersion designation. Their printed $1/
 | Near paraxial focus behind the printed plane |                                 — |            0.0008 mm |
 | Near EFL and transverse magnification        |                                 — | 343.895 mm, −0.1759× |
 
-At infinity the axial beam is limited by the iris. The real-ray working f-number at the 2.8 m state is approximately f/4.13. The surface geometry and image-circle checks pass. The chief ray reaches the 44.8 mm format corner at 6.35° at infinity. It clears the rims at all 17 focus positions, and the wide-open axial marginal ray retains at least 2.57 mm of radial clearance. The off-axis marginal bundle is partially vignetted.
+At infinity the axial beam is limited by the iris. The real-ray working f-number at the 2.8 m state is approximately f/4.13. The surface geometry and image-circle checks pass. The chief ray reaches the 44.8 mm format corner at 6.35° at infinity. It clears the rims at all 17 focus positions, and the wide-open axial marginal ray retains at least 0.2 mm of radial clearance. The off-axis marginal bundle is partially vignetted: about 60% of the pupil area reaches the frame corner at infinity and 58% at 2.8 m.
 
 ## Values Not Printed in the Patent
 
-Clear radii from the optical rims in Figs. 5 and 7, in millimetres:
+Clear radii from the optical rims in Figs. 5 and 7, in millimetres. Both figures are stretched by about 5% across the axis: the drawn curvatures of nine surfaces fit a vertical scale 5% larger than the axial one. The readings use the vertical scale and are good to about 1 mm.
 
 | Surfaces | Radius |
 | -------- | -----: |
-| S1–S2    |   54.4 |
-| S3       |   52.4 |
-| S4–S5    |   51.3 |
-| S6–S8    |   46.4 |
-| S9–S10   |   39.2 |
-| S11      |   37.8 |
-| S12      |   36.6 |
-| S13–S14  |   31.3 |
-| S15–S16  |   26.3 |
-| S17–S18  |   31.4 |
+| S1–S2    |   52.0 |
+| S3–S4    |   50.0 |
+| S5       |   49.2 |
+| S6–S8    |   44.5 |
+| S9–S10   |   37.5 |
+| S11      |   36.5 |
+| S12      |   35.2 |
+| S13–S14  |   29.9 |
+| S15–S16  |   25.2 |
+| S17–S18  |   30.0 |
 
-The patent supplies neither a position nor a drawing of the iris. The astigmatism plots at the two printed focus distances favor a position 16–22 mm ahead of S13. The model puts the iris 16 mm ahead of S13, leaving 7.064 mm between S12 and the iris at closest focus. The radius of 28.885 mm follows from the f/4 entrance pupil.
+The patent supplies neither a position nor a drawing of the iris. The astigmatism plots do not agree on one position. The near plot in Fig. 8 favors about 20–22 mm ahead of S13, and the infinity plot in Fig. 6 favors a place farther forward, about 46 mm, that G2 would reach at closest focus. The model compromises and puts the iris 16 mm ahead of S13, leaving 7.064 mm between S12 and the iris at closest focus. The radius of 28.885 mm follows from the f/4 entrance pupil.
 
 The patent prints the infinity and 2.8 m spacings. The fifteen intermediate positions are calculated on the fixed image plane. Their slider coordinates follow the focused object distance at each position. The largest paraxial departure between rows is 0.0199 mm from the printed plane. It is 0.0201 mm when measured from the calculated infinity focus, which lies 0.0002 mm behind that plane.
 
@@ -54,7 +54,7 @@ The link is probable. Example 2 agrees with the nine air-spaced elements, 2.8 m 
 ## Corrections, 2026-12-23
 
 - The earlier infinity-only model omitted the printed near state. The 2.8 m endpoint uses the exact printed gaps and distance from the image plane. The calculated positions between the printed rows reach the fixed plane with less than 0.02 mm of paraxial defocus. Increasing the precision of their slider coordinates reduced the worst deviation from 0.0201 mm to 0.0199 mm.
-- The earlier estimated rims were replaced by the outlines in Figs. 5 and 7. S5 increases from 47 to 51.3 mm to pass the near axial beam. S15 and S16 decrease from 33 to 26.3 mm to follow the narrower drawn rims. The inferred iris moves from 3 to 16 mm ahead of S13 to better match the astigmatism plots.
+- The earlier estimated rims were replaced by the outlines in Figs. 5 and 7. S5 increases from 47 to 49.2 mm. S15 and S16 decrease from 33 to 25.2 mm to follow the narrower drawn rims. The inferred iris moves from 3 to 16 mm ahead of S13 as a compromise between the two astigmatism plots.
 - The model retains the printed 141.888 mm back focus. Fig. 5 places the drawn image plane approximately 17 mm farther back, so the lens vertices set the drawing scale.
 - Example 5's heading repeats Example 2's back focus and field. Its prescription instead calculates to a back focus of 42.83 at the patent scale, and its infinity plots show an 8.5° half-field.
 - The Pentax manual gives nine elements in nine groups, a 67 mm rear filter and a minimum aperture of f/45. Ricoh's later 10/10 listing probably counts the filter, which the patent does not list. The model uses nine groups and extends the aperture settings to f/45. Ricoh also lists rear converter compatibility for this lens. [Pentax operating manual, pp. 2 and 4](https://manualmachine.com/pentax/67m400mmf4lens/10138861-operating-manual/), [Ricoh telephoto lens specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index672_long.html)
