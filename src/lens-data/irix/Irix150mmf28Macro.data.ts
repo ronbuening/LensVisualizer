@@ -6,7 +6,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Table 1 gives the infinity prescription, HOYA glass names and iris position.
  * The helium-d indices and Abbe numbers come from the HOYA catalogue. The
  * semi-diameters follow Irix's section, with small clearance allowances at S15
- * and S18. S15 and S16 have only about 0.09 mm of air at their common rim.
+ * and S18 and the flat lands that the section draws. S15 and S16 have only about 0.09 mm of air at their common rim.
  * The iris opening follows f/2.9 from the 154.0 mm focal length and 53.1 mm pupil.
  * The 1.155 mm gap after the cover glass is the calculated d-line paraxial
  * focus. Table 1 gives 1.0 mm, which leaves 0.155 mm of defocus despite the
@@ -29,7 +29,15 @@ const LENS_DATA = {
     focalLengthMm: { marketing: 150, design: 154 },
     fNumber: { marketing: 2.8, design: 2.9 },
     closeFocusM: { marketing: 0.345 },
-    specs: ["12 ELEMENTS / 9 GROUPS", "DESIGN f = 154 mm", "DESIGN F/2.9", "ALL SPHERICAL", "1:1 MACRO"],
+    specs: [
+      "12 ELEMENTS / 9 GROUPS",
+      "DESIGN f = 154 mm",
+      "DESIGN F/2.9",
+      "ALL SPHERICAL",
+      "3 ED / 4 HR ELEMENTS",
+      "INTERNAL FOCUS",
+      "1:1 MACRO",
+    ],
   },
 
   source: {
@@ -42,7 +50,11 @@ const LENS_DATA = {
     errata: [
       {
         status: "unresolved",
-        note: "Table 1 gives 1.0 mm from the rear cover-glass face to the image plane. The model uses the calculated d-line paraxial gap of 1.155 mm. The printed gap places the image plane 0.155 mm ahead of paraxial focus, while Fig. 7 shows a sharp axial focus. The cause of the discrepancy is uncertain.",
+        note: "Table 1 gives 1.0 mm from the rear cover-glass face to the image plane. The model uses the calculated d-line paraxial gap of 1.155 mm. The printed gap places the image plane 0.155 mm ahead of paraxial focus, while Fig. 7 shows a sharp axial focus. Table 2's focal length for G1 and the Fig. 7 fans suggest that rounding or a small misprint in the S6–S10 spacings causes the difference, and several small changes fit.",
+      },
+      {
+        status: "unresolved",
+        note: "Table 2 prints 98.3 mm for the focal length of G4 and 113.1 mm for the last element. The table gives +113.19 mm for G4 and −98.31 mm for L12 at the e line, so the two labels appear exchanged and a minus sign lost. The prescription is not affected.",
       },
     ],
   },
@@ -213,21 +225,21 @@ const LENS_DATA = {
     { label: "4", R: 43.768, d: 10, sd: 26.21, medium: 3 },
     { label: "5", R: 2462.17, d: 0.1, sd: 26.21 },
     { label: "6", R: 43.13, d: 6.9, sd: 25.91, medium: 4 },
-    { label: "7", R: 107.141, d: 3.27, sd: 24.28 },
+    { label: "7", R: 107.141, d: 3.27, sd: 24.28, rimExtensionSd: 25.91 },
     { label: "8", R: 40.07, d: 6.72, sd: 22.35, medium: 5 },
     { label: "9", R: 167.936, d: 1.6, sd: 22.35, medium: 6 },
-    { label: "10", R: 29.588, d: 8.69, sd: 17.96 },
+    { label: "10", R: 29.588, d: 8.69, sd: 17.96, rimExtensionSd: 22.35 },
     { label: "STO", R: "flat", d: 1.42 },
     { label: "12", R: 84.731, d: 4, sd: 17.49, medium: 7 },
     { label: "13", R: -352.702, sd: 17.49 },
     { label: "14", R: -475.15, d: 1.8, sd: 16.4, medium: 8 },
-    { label: "15", R: 55.492, d: 1.73, sd: 14.48 },
+    { label: "15", R: 55.492, d: 1.73, sd: 14.48, rimExtensionSd: 16.4 },
     { label: "16", R: 373.766, d: 4, sd: 15.62, medium: 9 },
     { label: "17", R: -60.461, d: 1.8, sd: 15.62, medium: 10 },
-    { label: "18", R: 39.39, sd: 13.34 },
+    { label: "18", R: 39.39, sd: 13.34, rimExtensionSd: 15.62 },
     { label: "19", R: 110.255, d: 5.46, sd: 17.62, medium: 11 },
     { label: "20", R: -60.582, d: 1.76, sd: 17.62 },
-    { label: "21", R: -80.256, d: 3, sd: 16.74, medium: 12 },
+    { label: "21", R: -80.256, d: 3, sd: 16.74, rimExtensionSd: 17.74, medium: 12 },
     { label: "22", R: -1804.797, d: 48.98, sd: 17.74 },
   ],
 

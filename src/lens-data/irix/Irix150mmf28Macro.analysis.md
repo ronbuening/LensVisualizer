@@ -14,7 +14,7 @@ Embodiment 1, the patent's sole numerical example, is a very strong match for th
 
 Irix announced the 150 mm f/2.8 on September 24, 2018, for full-frame Canon EF, Nikon F and Pentax K cameras. The lens takes a 77 mm front filter and has 11 rounded diaphragm blades, an f/32 minimum aperture and a closest focus of 0.345 m at 1:1. [Irix announcement](https://irixlens.com/2018/09/24/the-irix-150mm-f-2-8-macro-11-2/) · [Irix DSLR specifications](https://irixlens.com/lenses/150mm/)
 
-Irix announced a 150 mm T3.0 Macro 1:1 cine lens in 2019 and released a Sony E-mount 150 mm f/2.8 Macro in 2023. [Irix Cine announcement](https://irixlens.com/2019/07/18/irix-cine-150mm-t3-0-macro-11/) · [Irix USA 2023 release recap](https://www.irixusa.com/irix-2023-a-year-in-review)
+Irix announced a 150 mm T3.0 Macro 1:1 cine lens in 2019, based on the same optical layout, and released a Sony E-mount 150 mm f/2.8 Macro in 2023. [Irix Cine announcement](https://irixlens.com/2019/07/18/irix-cine-150mm-t3-0-macro-11/) · [Irix USA 2023 release recap](https://www.irixusa.com/irix-2023-a-year-in-review)
 
 ## Optical Architecture
 
