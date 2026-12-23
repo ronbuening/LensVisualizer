@@ -1,15 +1,17 @@
 /**
- * Shared by every page: scrolling after the destination route has committed, including its lazy-loaded content, and
- * the notice above an unreviewed translation.
+ * Shared by every page: scrolling and counting the view after the destination route has committed, including its
+ * lazy-loaded content, and the notice above an unreviewed translation.
  */
 
 import { useEffect } from "react";
-import { Outlet, useLocation } from "react-router";
+import { Outlet, useHref, useLocation } from "react-router";
 import DraftTranslationNotice from "../components/layout/DraftTranslationNotice.js";
+import { countPageView } from "../utils/pageViews.js";
 import { hashFragmentId } from "../utils/seo/siteUrls.js";
 
 export default function RouteLayout() {
   const { pathname, hash } = useLocation();
+  const path = useHref({ pathname });
 
   useEffect(() => {
     if (!hash) {
@@ -23,6 +25,9 @@ export default function RouteLayout() {
     });
     return () => cancelAnimationFrame(frame);
   }, [pathname, hash]);
+
+  /* The page has set its title by now: its effects and the head tags it renders come before this effect. */
+  useEffect(() => countPageView(path), [path]);
 
   return (
     <>
