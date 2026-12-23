@@ -328,6 +328,28 @@ export function validateFStopsWithinSlider(data: UntrustedLensData, errors: stri
   );
 }
 
+/** A maker's smallest aperture at each zoom end: a pair, on a zoom, no faster than the wide-open f-number there. */
+function validateMaxFstopRange(data: UntrustedLensData, errors: string[]): void {
+  const range: unknown = data.maxFstopRange;
+  if (!Array.isArray(range) || range.length !== 2 || range.some((v) => !Number.isFinite(v) || v <= 0)) {
+    errors.push('"maxFstopRange" must be a [wide, tele] pair of positive finite f-numbers');
+    return;
+  }
+  if (!Array.isArray(data.zoomPositions) || data.zoomPositions.length < 2) {
+    errors.push('"maxFstopRange" is a [wide, tele] pair only on a zoom');
+    return;
+  }
+  const nominal = Array.isArray(data.nominalFno) ? data.nominalFno : [data.nominalFno];
+  for (const [end, slowest, wideOpen] of [
+    ["wide", range[0], nominal[0]],
+    ["tele", range[1], nominal[nominal.length - 1]],
+  ]) {
+    if (slowest < wideOpen - 1e-9) {
+      errors.push(`"maxFstopRange" ${end} value ${slowest} is faster than the wide-open f/${wideOpen} there`);
+    }
+  }
+}
+
 function validateFocusRange(data: UntrustedLensData, errors: string[]): void {
   const { focusRange, closeFocusM, zoomFarFocusM, zoomCloseFocusM, zoomPositions } = data;
   if (focusRange !== undefined) {
@@ -433,6 +455,7 @@ export function validateTopLevel(data: UntrustedLensData, errors: string[]): voi
     if (!Array.isArray(data[f]) || data[f].length === 0) errors.push(`Missing or empty required array field: "${f}"`);
   }
   validateFStopsWithinSlider(data, errors);
+  if (data.maxFstopRange !== undefined) validateMaxFstopRange(data, errors);
 
   if (
     data.zoomApertureModel !== undefined &&
@@ -489,12 +512,13 @@ export function validateTopLevel(data: UntrustedLensData, errors: string[]): voi
 
   /* ── nominalFno: required, number or number[] (for variable-aperture zooms) ── */
   if (typeof data.nominalFno === "number") {
-    if (!isFinite(data.nominalFno)) errors.push(`"nominalFno" must be a finite number`);
+    if (!isFinite(data.nominalFno) || data.nominalFno <= 0)
+      errors.push(`"nominalFno" must be a positive finite number`);
   } else if (Array.isArray(data.nominalFno)) {
     if (data.nominalFno.length === 0) errors.push(`"nominalFno" array must not be empty`);
     for (let i = 0; i < data.nominalFno.length; i++) {
-      if (typeof data.nominalFno[i] !== "number" || !isFinite(data.nominalFno[i]))
-        errors.push(`"nominalFno[${i}]" must be a finite number`);
+      if (typeof data.nominalFno[i] !== "number" || !isFinite(data.nominalFno[i]) || data.nominalFno[i] <= 0)
+        errors.push(`"nominalFno[${i}]" must be a positive finite number`);
     }
     if (Array.isArray(data.zoomPositions) && data.nominalFno.length !== data.zoomPositions.length)
       errors.push(

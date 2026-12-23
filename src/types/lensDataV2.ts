@@ -198,8 +198,8 @@ export interface ApertureV2Input {
   /** Design f-number of a prime or a constant-aperture zoom; a variable-aperture zoom states one per station. */
   nominalFNumber?: number;
   fStops: number[];
-  /** 16 when left out. */
-  maxFNumber?: number;
+  /** Smallest aperture; 16 when left out. `[wide, tele]` on a zoom whose maker states a different one at each end. */
+  maxFNumber?: RangeValueV2;
   /** Aperture slider step; 0.004 when left out. */
   step?: number;
   blades?: number;
