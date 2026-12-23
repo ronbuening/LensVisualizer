@@ -9,10 +9,11 @@
  * The client router resolves loaders lazily per navigation; the SSR entry
  * awaits every loader up front and then renders synchronously.
  *
- * A page that reads lens prescriptions also names a `preload`. The browser
- * fetches one prescription per lens, and the page reads them synchronously, so
- * the client router awaits `preload` before it commits the route. The SSR
- * entry has every prescription in memory and never calls it.
+ * A page that reads lens prescriptions, or the translated description of one
+ * maker, mount or format, also names a `preload`. The browser fetches one file
+ * for each, and the page reads them synchronously, so the client router awaits
+ * `preload` before it commits the route. The SSR entry has them all in memory
+ * and never calls it.
  *
  * A page that shows the lens viewer, a relationship map or the catalog's
  * descriptions names that `text`: its translation comes in a second script,
@@ -34,6 +35,7 @@ export interface RouteManifestEntry {
 
 /* Imported on demand: the catalog module must not ride in the entry chunk every page loads. */
 const lensCatalog = () => import("../utils/catalog/lensCatalog.js");
+const catalogProse = () => import("../i18n/catalogProse.js");
 
 const routeManifest: RouteManifestEntry[] = [
   { path: "/", load: () => import("../pages/HomePage.js") },
@@ -64,14 +66,29 @@ const routeManifest: RouteManifestEntry[] = [
     preload: async ({ slugA, slugB }) => (await lensCatalog()).loadViewerLenses([slugA, slugB]),
   },
   { path: "/makers", load: () => import("../pages/MakersIndexPage.js"), text: "catalog" },
-  { path: "/makers/:maker", load: () => import("../pages/MakerPage.js"), text: "catalog" },
+  {
+    path: "/makers/:maker",
+    load: () => import("../pages/MakerPage.js"),
+    text: "catalog",
+    preload: async ({ maker }) => (await catalogProse()).loadProse("maker", maker),
+  },
   { path: "/authors", load: () => import("../pages/AuthorsIndexPage.js") },
   { path: "/authors/:author", load: () => import("../pages/AuthorPage.js") },
   { path: "/patents", load: () => import("../pages/PatentsIndexPage.js") },
   { path: "/mounts", load: () => import("../pages/MountsIndexPage.js"), text: "catalog" },
-  { path: "/mounts/:mountId", load: () => import("../pages/MountPage.js"), text: "catalog" },
+  {
+    path: "/mounts/:mountId",
+    load: () => import("../pages/MountPage.js"),
+    text: "catalog",
+    preload: async ({ mountId }) => (await catalogProse()).loadProse("mount", mountId),
+  },
   { path: "/formats", load: () => import("../pages/FormatsIndexPage.js"), text: "catalog" },
-  { path: "/formats/:formatId", load: () => import("../pages/FormatPage.js"), text: "catalog" },
+  {
+    path: "/formats/:formatId",
+    load: () => import("../pages/FormatPage.js"),
+    text: "catalog",
+    preload: async ({ formatId }) => (await catalogProse()).loadProse("format", formatId),
+  },
   { path: "/teleconverters", load: () => import("../pages/TeleconvertersIndexPage.js") },
   { path: "/teleconverters/:teleconverterKey", load: () => import("../pages/TeleconverterPage.js") },
   { path: "/articles", load: () => import("../pages/ArticlesPage.js") },

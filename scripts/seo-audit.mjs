@@ -699,8 +699,8 @@ function auditLanguageAlternates(routes) {
 
 /** The texts that load only with the pages that need them, checked here apart from the route manifest that names them. */
 const TEXTS = ["viewer", "maps", "catalog"];
-/** Every map page is prerendered, so the maps have no shell. */
-const SHELL_TEXTS = [undefined, "viewer", "catalog"];
+/** Every page of the maps and the catalog is prerendered, so only the viewer has a shell of its own. */
+const SHELL_TEXTS = [undefined, "viewer"];
 
 function textOfRoute(route) {
   if (route.startsWith("/lens/")) return "viewer";

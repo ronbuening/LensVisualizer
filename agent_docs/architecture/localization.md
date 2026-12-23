@@ -25,6 +25,7 @@ still written in the components and shows in English. Remaining stages are row F
 | `viewerMsg.ts` | `msg` and `splitMsg` for the lens viewer, with its messages and those of every page; `PAGE_WORDS` and `ENGLISH_WORDS`. |
 | `mapMsg.ts` | `msg` for the relationship maps, with their messages and those of every page. |
 | `catalogText.ts` | The one-line descriptions of makers, mounts and formats, and the places of the makers. |
+| `catalogProse.ts` | The longer description of one maker, mount or format. |
 | `pageText.ts` | Loads the translated text that only some pages need when a reader goes there from another page. |
 
 The language is fixed for the life of the document, or of the process while prerendering. Changing language loads
@@ -38,8 +39,12 @@ part a page needs (`text: "viewer"` or `text: "maps"`), and `messageImports.test
 imports, directly or through a shared component.
 
 The one-line descriptions stay in the catalog modules in English, where scripts read them too. A translation lists them
-by slug or id in `messages/<id>/summaries.ts`, and pages that show them name `text: "catalog"`. A new maker or mount
-shows its English until it has an entry; `npm run i18n:status` lists it.
+by slug or id in `messages/<id>/summaries.ts`, and pages that show them name `text: "catalog"`.
+
+The longer descriptions stay there too. A translation has one Markdown file for each,
+`messages/<id>/prose/<kind>/<slug>.md`: short facts such as `era` between two `---` lines, then one paragraph for each
+English one. The build puts every file into `dist/assets/`; the route's `preload` fetches the one its page needs.
+A new maker, mount or format shows its English until it has a translation; `npm run i18n:status` lists it.
 
 English is bundled because it is also the fallback: a key missing from a translation shows its English
 text, counted by English plural rules. Another language's messages are never imported by app code. They come in one
@@ -80,8 +85,8 @@ and it stays closed on that device.
 | In `LOCALIZED_ROUTES` | Its own prerendered page | `noindex` until the language is in `INDEXED_TRANSLATIONS`; then indexed, in the sitemap, with `hreflang` links on every version |
 | Any other | An empty shell that the app fills in at the requested URL: `/ja/app-shell/`, or `/ja/<text>-shell/` for a page with text of its own, such as `/ja/viewer-shell/` | Always `noindex` |
 
-A pattern joins `LOCALIZED_ROUTES` when its main content is translated: the pages of single makers, mounts and formats
-are mostly English prose until their descriptions are. This also keeps the lens pages, which grow with the catalog, from being
+A pattern joins `LOCALIZED_ROUTES` when its main content is translated: article and update pages stay out while the
+articles and the changelog are in English. This also keeps the lens pages, which grow with the catalog, from being
 multiplied by the number of languages against the host's file limit.
 
 `scripts/prerender.mjs` renders each language in a child process, because the app reads its language once, as its
@@ -121,7 +126,8 @@ mirror, where those URLs get the English 404 page and show English text. To try 
 - Lens, maker, mount and glass names, units and f-numbers stay as they are in every language. So do the short symbols
   drawn in the diagram and its buttons: EFL, BFD, FFD, EP, XP, F, H, N and the channel letters.
 - A button label in capitals has little room, above all on a phone. The message comment says so; keep it short.
-- Long prose (maker and mount histories, articles, lens analyses) does not belong in the message files.
+- Long prose does not belong in the message files. Maker, mount and format descriptions have files of their own; articles
+  and lens analyses are in English only.
 - Moving existing English text into a message must not change any prerendered page.
 
 TypeScript rejects unknown keys and missing or misspelled values. `__tests__/src/i18n/translations.test.ts` checks what
@@ -154,6 +160,8 @@ English text may change without touching a translation; the old translation stay
 - `npm run i18n:status` lists missing entries, and outdated ones with the English before and after.
 - `npm run i18n:record -- ja` records new entries. After updating an outdated translation, name its keys:
   `npm run i18n:record -- ja nav.home`. A test fails when an entry has no record.
+- A description file names the English it translates by a fingerprint, `translatedFrom`, which the same command writes.
+  Name an updated file `prose.maker.canon`.
 
 ## Adding A Language
 

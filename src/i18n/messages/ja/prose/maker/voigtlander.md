@@ -1,0 +1,10 @@
+---
+translatedFrom: 36cb86ca
+notableDesigns: Heliar、Nokton、APO-Lanthar、Color-Skopar、Ultron
+---
+
+フォクトレンダーの起源は1756年のウィーンにさかのぼり、途切れることなく続いてきた光学会社の名前としては最も古い。Johann Christoph Voigtländerが数学用器具の製造を始め、孫のPeter Wilhelm Friedrich von Voigtländerは、数学的な計算によって設計された最初の写真用レンズ、Petzval Portraitレンズ（1840年）を製作した。Joseph Petzvalが設計したこのレンズは、ダゲレオタイプの元のレンズより16倍明るかった。
+
+19世紀から20世紀にかけて、フォクトレンダーは画期的な設計を生み出した。滑らかな描写と球面収差の補正で知られる5枚構成のHeliar（1900年）や、Color-Skopar、Ultronの各シリーズがその例である。会社は1849年にウィーンからドイツのブラウンシュヴァイクへ移り、所有者は何度か変わった。1920年代にSchering AGに買収され、1956年にCarl Zeiss財団に売却され、1965年にZeiss Ikonに統合された。その後ローライとPlusfotoを経て、ブランドはコシナにライセンスされた。
+
+1999年からは、日本のコシナがフォクトレンダーブランドの製品を製造し、ライカM、ソニーE、ニコンZなどのマウント用のMFレンズを展開している。コシナのフォクトレンダーレンズは、大口径の限界に挑むこと（Nokton 50mm f/1.0）と、HeliarやAPO-Lantharのような伝統的な構成を改良したものに現代のマルチコートと非球面の技術を取り入れることで知られる。

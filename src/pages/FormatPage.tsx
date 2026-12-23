@@ -15,7 +15,7 @@ import { lensesForImageFormat } from "./lensIndex/catalog.js";
 import { textRun } from "../utils/text.js";
 import { msg } from "../i18n/msg.js";
 import { imageFormatLabel, mountLabel } from "../i18n/taxonomyLabels.js";
-import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
+import { catalogProse } from "../i18n/catalogProse.js";
 import { catalogText } from "../i18n/catalogText.js";
 
 export default function FormatPage() {
@@ -28,6 +28,14 @@ export default function FormatPage() {
   const lenses = lensesForImageFormat(formatId);
   if (lenses.length === 0) return <Navigate to="/formats/" replace />;
   const details = getImageFormatDetails(formatId);
+  const prose =
+    details &&
+    catalogProse(
+      "format",
+      formatId,
+      { commonUses: details.commonUses, coverageNotes: details.coverageNotes },
+      details.description,
+    );
 
   const seoDescription = details
     ? msg("pages.format.descriptionWithSummary", {
@@ -73,16 +81,16 @@ export default function FormatPage() {
             {msg("pages.format.size", { width: format.widthMm, height: format.heightMm, count: lenses.length })}
           </p>
 
-          {details && (
+          {prose && (
             <section style={{ marginBottom: "1.5rem" }}>
-              {(details.commonUses || details.coverageNotes) && (
-                <p style={{ fontSize: "0.8rem", color: t.label, marginBottom: "0.75rem" }}>
-                  {[details.commonUses, details.coverageNotes].filter(Boolean).join(" | ")}
+              {(prose.fields.commonUses || prose.fields.coverageNotes) && (
+                <p lang={prose.lang} style={{ fontSize: "0.8rem", color: t.label, marginBottom: "0.75rem" }}>
+                  {[prose.fields.commonUses, prose.fields.coverageNotes].filter(Boolean).join(" | ")}
                 </p>
               )}
-              {details.description.split("\n\n").map((paragraph, i) => (
+              {prose.paragraphs.map((paragraph, i) => (
                 <p
-                  lang={ENGLISH_CONTENT_LANG}
+                  lang={prose.lang}
                   key={i}
                   style={{ fontSize: "0.85rem", color: t.desc, lineHeight: 1.6, marginBottom: "0.75rem" }}
                 >

@@ -26,7 +26,7 @@ import SidebarLayout from "../components/content/SidebarLayout.js";
 import type { LensSummary } from "../utils/catalog/lensSummaries.js";
 import { msg } from "../i18n/msg.js";
 import { mountLabel } from "../i18n/taxonomyLabels.js";
-import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
+import { catalogProse } from "../i18n/catalogProse.js";
 import { catalogText } from "../i18n/catalogText.js";
 import { sentences } from "../i18n/lists.js";
 
@@ -56,6 +56,7 @@ export default function MakerPage() {
 
   const displayName = makerDisplayName(maker) ?? deriveMaker(lenses[0].data.name, lenses[0].data.maker).display;
   const details = getMakerDetails(maker);
+  const prose = details && catalogProse("maker", maker, { notableDesigns: details.notableDesigns }, details.history);
   const makerMounts = mountsForMaker(lenses);
 
   const lensCountText = msg("pages.maker.description", { count: lenses.length, maker: displayName });
@@ -96,7 +97,7 @@ export default function MakerPage() {
         <>
           <h1 style={H1_STYLE}>{heading}</h1>
 
-          {details && (
+          {details && prose && (
             <div style={{ marginBottom: "1.5rem" }}>
               <p style={{ fontSize: "0.8rem", color: t.label, marginBottom: "0.75rem" }}>
                 {details.founded != null && (
@@ -111,18 +112,18 @@ export default function MakerPage() {
                   })}
                 </span>
               </p>
-              {details.history.split("\n\n").map((paragraph, i) => (
+              {prose.paragraphs.map((paragraph, i) => (
                 <p
-                  lang={ENGLISH_CONTENT_LANG}
+                  lang={prose.lang}
                   key={i}
                   style={{ fontSize: "0.85rem", color: t.desc, lineHeight: 1.6, marginBottom: "0.75rem" }}
                 >
                   {paragraph}
                 </p>
               ))}
-              {details.notableDesigns && (
+              {prose.fields.notableDesigns && (
                 <p style={{ fontSize: "0.8rem", color: t.muted, fontStyle: "italic", marginBottom: "0.5rem" }}>
-                  {msg("pages.maker.notableDesigns", { designs: details.notableDesigns })}
+                  {msg("pages.maker.notableDesigns", { designs: prose.fields.notableDesigns })}
                 </p>
               )}
             </div>

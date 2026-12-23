@@ -77,7 +77,7 @@ export const summaries: CatalogSummaries = {
   "maker.hasselblad":
     "スウェーデンの中判カメラメーカー。モジュール式の6×6判Vシステム、Carl Zeissのレンズシャッター式レンズ、NASAの月面探査、現在の中判ミラーレス用XCDレンズで知られる。",
   "maker.carl-zeiss-jena":
-    "1846年にイエナで創業した、Carl Zeissの元の光学工場。Tessar、Planar、Sonnarが生まれた場所。1945年以降は東ドイツのVEB Carl Zeiss Jenaとして、冷戦期を通じてPraktica、Pentacon、Exaktaの一眼レフ用レンズを製造した。",
+    "1846年にイエナで創業した、Carl Zeissの元の光学工場。Tessar、Planar、Sonnarが生まれた場所。1945年以降は東ドイツのVEB Carl Zeiss Jenaとして、冷戦期を通じてPraktica、Pentacon、エキザクタの一眼レフ用レンズを製造した。",
   "maker.carl-zeiss-oberkochen":
     "イエナから移されたZeissの科学者たちが1946年に設立した、西ドイツのCarl Zeiss。現在はCarl Zeiss財団の本部が置かれ、Contarex、コンタックス／ヤシカ、現代のOtus、Milvus、Loxia、Batis、ZX1のレンズを設計した。",
   "maker.nikon":
@@ -123,17 +123,17 @@ export const summaries: CatalogSummaries = {
 
   "mount.canon-7-bayonet": "キヤノン7、7s、7sZのねじマウントの外側にある、3つ爪のバヨネット。",
   "mount.agfa-ambi-silette":
-    "4本のレンズからなる小型の35mmレンジファインダーシステム、Ambi Siletteのアグファ独自のバヨネット。",
-  "mount.agfa-ambiflex": "アグファのレンズシャッター式一眼レフ、Ambiflexの交換レンズ用マウント。",
+    "4本のレンズからなる小型の35mmレンジファインダーシステム、Ambi SiletteのAgfa独自のバヨネット。",
+  "mount.agfa-ambiflex": "Agfaのレンズシャッター式一眼レフ、Ambiflexの交換レンズ用マウント。",
   "mount.alpa": "スイスの35mm一眼レフ、ALPAの独自のバヨネット。",
   "mount.argus-c": "Argus C2、C3など、Cシリーズのレンジファインダーカメラのねじマウント。",
   "mount.arri-pl": "ARRIをはじめ多くのカメラメーカーが採用する、映画用のPositive Lockマウント。",
   "mount.arri-standard": "ARRIバヨネットとPLマウントの前に使われた、初期のARRIFLEXの円筒形マウント。",
   "mount.c-mount": "映画・撮像システムで広く使われる、直径1インチ、1インチあたり32山のねじマウント。",
   "mount.d-mount": "多くのレンズ交換式8mm映画カメラに使われた、小型のねじマウント。",
-  "mount.fujica-x": "一眼レフ用X-Fujinonレンズのための、富士写真フイルムのかつてのフジカXバヨネット。",
+  "mount.fujica-x": "一眼レフ用X-Fujinonレンズのための、富士フイルムのかつてのFujica Xバヨネット。",
   "mount.graflex-xl": "Graflex XLの、レンズ用バヨネットとピントリングを組み合わせた接続部。",
-  "mount.mamiya-ze": "セコールEとEFのレンズのための、マミヤの電子バヨネット。",
+  "mount.mamiya-ze": "Sekor EとEFのレンズのための、マミヤの電子バヨネット。",
   "mount.miranda-bayonet": "Auto MirandaとAuto ECのレンズに使われる、ミランダ一眼レフの外側のバヨネット。",
   "mount.pentacon-six": "PraktisixとPentacon sixのレンズに共通の、中判用バヨネット。",
   "mount.pentina": "東ドイツの35mmレンズシャッター式一眼レフ、Pentinaの差し込み式バヨネット。レンズは4本。",
@@ -169,9 +169,9 @@ export const summaries: CatalogSummaries = {
   "mount.projection-lens": "映写機の鏡筒、スリーブ、レンズホルダーに取り付ける投影用レンズ。",
   "mount.enlarging-lens": "引き伸ばし機、複写、暗室でのプリントのための、有限距離用の投影レンズ。",
   "mount.fuji-g690":
-    "大きなロールフィルム画面とレンズシャッター式レンズのための、富士写真フイルムの6×9判レンズ交換式レンジファインダー用マウント。",
+    "大きなロールフィルム画面とレンズシャッター式レンズのための、富士フイルムの6×9判レンズ交換式レンジファインダー用マウント。",
   "mount.fuji-gx680":
-    "蛇腹によるピント合わせと前枠のアオリを備え、レンズボード式レンズを使う、富士写真フイルムのスタジオ用一眼レフGX680のマウント。",
+    "蛇腹によるピント合わせと前枠のアオリを備え、レンズボード式レンズを使う、富士フイルムのスタジオ用一眼レフGX680のマウント。",
   "mount.fujifilm-g": "フルサイズより大きなイメージサークルに対応する、富士フイルムGFX用の中判ミラーレスマウント。",
   "mount.fujifilm-x":
     "小型ボディとXF・XCレンズ専用のイメージサークルに最適化した、富士フイルムのAPS-Cミラーレスマウント。",
@@ -181,23 +181,22 @@ export const summaries: CatalogSummaries = {
     "500シリーズのボディとZeissのレンズシャッター式レンズで知られる、ハッセルブラッドの伝統的なモジュール式6×6判一眼レフ用マウント。",
   "mount.hasselblad-xcd": "X1D、X2D、907Xに使われる、ハッセルブラッドの小型中判ミラーレスマウント。",
   "mount.xpan": "ハッセルブラッドXPanと富士フイルムTXに共通の、35mmパノラマレンジファインダー用マウント。",
-  "mount.konica-ar": "オートレフックスのボディとMFのHexanonレンズに使われた、コニカの長く続いたARバヨネット。",
+  "mount.konica-ar": "AutoreflexのボディとMFのHexanonレンズに使われた、コニカの長く続いたARバヨネット。",
   "mount.konica-f": "初期のF・FP・FMのボディとAR以前のHexanonレンズに使われた、コニカ最初の一眼レフ用バヨネット。",
   "mount.leica-s": "一眼レフ型のボディと45×30mmのセンサーのために設計された、ライカのAF中判一眼レフ用マウント。",
   "mount.l-mount":
     "ライカ、パナソニック、シグマがフルサイズとAPS-Cで共用する、ショートフランジバックのミラーレスマウント。",
   "mount.leica-ltm": "初期の35mm用レンズの多くの慣習を確立した、ライカのねじマウント規格。",
   "mount.leica-m": "小型のMFレンズと精密な機械連動で知られる、ライカの長く続くレンジファインダー用バヨネット。",
-  "mount.leica-visoflex":
-    "Leitzのミラーボックス、ビゾフレックスと、対応するヘリコイドやアダプターを使って取り付けるレンズ。",
+  "mount.leica-visoflex": "Leitzのミラーボックス、Visoflexと、対応するヘリコイドやアダプターを使って取り付けるレンズ。",
   "mount.leica-r": "レンジファインダー時代からの光学水準を一眼レフに受け継いだ、ライカRシリーズの一眼レフ用マウント。",
   "mount.m42":
-    "ペンタックス、Praktica、フジカ、Zeiss Jenaをはじめ多くのメーカーが採用した、一眼レフ用ねじマウントの標準。",
+    "ペンタックス、Praktica、Fujica、Zeiss Jenaをはじめ多くのメーカーが採用した、一眼レフ用ねじマウントの標準。",
   "mount.mamiya-6": "沈胴式ボディのレンズシャッター式レンズを使う、マミヤの小型6×6判レンジファインダー用マウント。",
   "mount.mamiya-7":
     "鮮鋭なレンズシャッター式レンズと大きな画面で知られる、マミヤの携帯しやすい6×7判レンジファインダー用マウント。",
   "mount.mamiya-645": "MFのフィルムボディからAFボディ、デジタルバックまで続く、マミヤの6×4.5判一眼レフ用マウント。",
-  "mount.mamiya-nc": "NCのボディとセコールCSレンズのための、短命に終わったマミヤ独自の35mm一眼レフ用バヨネット。",
+  "mount.mamiya-nc": "NCのボディとSekor CSレンズのための、短命に終わったマミヤ独自の35mm一眼レフ用バヨネット。",
   "mount.mamiya-rb67":
     "蛇腹によるピント合わせ、回転式フィルムバック、レンズシャッター式レンズを備えた、マミヤの完全機械式6×7判スタジオ用一眼レフのマウント。",
   "mount.mamiya-rz67":
