@@ -129,7 +129,7 @@ All 13 d-line index and Abbe-number pairs match Ohara catalog entries at the pre
 
 ## Focus Mechanism
 
-For near focus, the patent moves G1 toward the object (¶0011). It mentions alternative motions in ¶0012 and prints no near-focus distances or spacings for this example. The model therefore represents infinity focus. Canon specifies a closest focusing distance of 1.2 m and a maximum magnification of 0.21× for the product, with a micro USM autofocus drive. [Patent description](https://patents.google.com/patent/JPH11133304A/ja) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef343.html)
+For near focus, the patent moves G1 toward the object (¶0011). It mentions alternative motions in ¶0012 and prints no near-focus distances or spacings for this example. The model calculates G1’s travel to Canon’s closest focusing distance of 1.2 m, with the other groups and the film plane fixed. It is 9.95 mm at the wide end and 10.42 mm at telephoto. The calculated magnification at 1.2 m is 0.212× at telephoto, against Canon’s maximum of 0.21×. The product uses a micro USM autofocus drive. [Patent description](https://patents.google.com/patent/JPH11133304A/ja) · [Canon Camera Museum](https://global.canon/en/c-museum/product/ef343.html)
 
 ## Conditional Expressions
 

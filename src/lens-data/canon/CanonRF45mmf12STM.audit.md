@@ -38,7 +38,7 @@ The surfaces show no edge interference. At the printed clear radii, S3 (17.05 mm
 | 12      | L7      |            13.295 |       14.555 |
 | 14      | L8      |            16.450 |       17.000 |
 
-- **Focus and magnification.** The patent describes forward motion of L1–L8 with the stop and a fixed L9. The only tabulated state is infinity. The magnification quoted for comparison with Canon is calculated at 0.45 m from object to image.
+- **Focus and magnification.** The patent describes forward motion of L1–L8 with the stop and a fixed L9. The only tabulated state is infinity. Eight finite positions are calculated by moving L1–L8 and the stop as one unit, 9.37 mm in all, to focus at 0.45 m from object to image. The rounded positions hold paraxial focus to 0.0001 mm, and the largest residual between them is 0.011 mm. The magnification quoted for comparison with Canon is calculated at 0.45 m. At that distance the printed clear radii pass about 93% of the iris radius on axis, against 98% at infinity.
 - **Dispersion curves.** L1, L3 and L6 match Hoya TAFD35. L2 matches Ohara S-TIM28, L5 Hikari J-SFH5, L8 Ohara S-LAH55VS, L9 Ohara S-LAL14 and the filter Ohara S-BSL7. The L7 resin matches K26R-25. All seven catalog rows agree within 0.0001 in nd and 0.15 in νd. L4 retains its printed material pair without a catalog grade assignment.
 
 ## Product Identification

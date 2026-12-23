@@ -49,7 +49,7 @@ The patent specifies d-line indices and Abbe numbers (¶0061). The dispersion cu
 
 ## Focus Mechanism
 
-G3 moves toward the image as focus moves nearer, as shown by the dashed arrow in Fig. 1 and described in ¶0054. The patent prints no finite spacing, travel or magnification, so the model covers infinity. Canon documents a lead-screw stepping motor, 0.14 m minimum in autofocus throughout the zoom and a maximum of 0.23× at 18 mm. At 10 mm in manual focus Canon specifies a separate 0.086 m minimum and 0.50× magnification. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf529.html)
+G3 moves toward the image as focus moves nearer, as shown by the dashed arrow in Fig. 1 and described in ¶0054. The patent prints no finite spacing, travel or magnification. The model calculates the travel to Canon’s autofocus minimum of 0.14 m, which applies throughout the zoom. It is 0.74 mm at wide and 1.48 mm at telephoto. The calculated magnification at 0.14 m is 0.238× at telephoto, against Canon’s maximum of 0.23× at 18 mm. Canon documents a lead-screw stepping motor. At 10 mm in manual focus Canon specifies a separate 0.086 m minimum and 0.50× magnification, which the model does not cover. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf529.html)
 
 ## Aspherical Surfaces
 

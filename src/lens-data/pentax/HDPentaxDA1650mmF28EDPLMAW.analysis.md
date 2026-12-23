@@ -81,7 +81,7 @@ The patent sets a lower bound of 26 on the Abbe number of a positive element in 
 
 ## Focus Mechanism
 
-The negative G3 doublet alone moves toward the object when focusing closer at a fixed zoom position (¶0032). This keeps the moving focus assembly small and light. Ricoh identifies a pulse motor as the drive and specifies 0.30 m minimum focus and 0.24× maximum magnification. The patent prints only infinity spacings, so the model traces infinity at every zoom position. It supplies no finite-focus travel or magnification. [Ricoh's specifications](https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/hdpentax-da-16-50/index.html) · [Ricoh's development story](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/interview/)
+The negative G3 doublet alone moves toward the object when focusing closer at a fixed zoom position (¶0032). This keeps the moving focus assembly small and light. The patent prints only infinity spacings. The model calculates G3's travel to Ricoh's 0.30 m minimum focus, with the other groups and the image plane fixed. It is 3.07 mm at wide and 4.83 mm at telephoto. The calculated magnification at 0.30 m is 0.240× at telephoto, matching Ricoh's 0.24× maximum. Ricoh identifies a pulse motor as the drive. [Ricoh's specifications](https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/hdpentax-da-16-50/index.html) · [Ricoh's development story](https://www.ricoh-imaging.co.jp/english/products/star_lens/special/sp_da16-50/interview/)
 
 ## Aspherical Surfaces
 

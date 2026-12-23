@@ -9,6 +9,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * unpublished variant.
  *
  * The infinity prescription, stop position and camera-side filter spacings are in millimetres as printed.
+ * The travel of L1–L8 and the stop from infinity to 0.45 m is calculated for a fixed image plane.
  * The lens and filter clear radii are half the printed effective diameters. Fig. 3 draws the elements with
  * square edges, so S3, S5, S7, S9, S12 and S14 carry flat, opaque lands from the clear radius out to the
  * other face of the same element. The two cemented doublets have sloping edges between their modeled
@@ -185,7 +186,7 @@ const LENS_DATA = {
       asphere: { K: 0, A4: 1.68915e-6, A6: -1.66585e-9, A8: -1.15871e-10, A10: 9.95219e-13, A12: -1.82759e-15 },
     },
     { label: "14", R: 278.856, d: 5.49, sd: 16.45, rimExtensionSd: 17, medium: 8 },
-    { label: "15", R: -47.24, d: 2, sd: 17 },
+    { label: "15", R: -47.24, sd: 17 },
     { label: "16", R: 53.158, d: 4.38, sd: 18.97, medium: 9 },
     { label: "17", R: 122.609, d: 22.14, sd: 18.895 },
   ],
@@ -203,9 +204,18 @@ const LENS_DATA = {
     },
   ],
   focus: {
-    closeFocusM: 1e15,
+    closeFocusM: 0.45,
+    keyframes: [0, 0.16, 0.31, 0.45, 0.58, 0.7, 0.81, 0.91, 1],
     description:
-      "Infinity focus only. L1–L8 and the stop move toward the subject for close focus while L9 stays fixed. The patent gives no near-focus spacings.",
+      "L1–L8 and the iris move toward the subject as one unit to focus, while L9 stays fixed. The travel from infinity to 0.45 m is calculated for a fixed image plane.",
+  },
+  gaps: {
+    "15": {
+      label: "D15",
+      values: [
+        [2, 3.1724, 4.3662, 5.5651, 6.763, 7.9526, 9.1249, 10.269, 11.3723],
+      ],
+    },
   },
   aperture: {
     nominalFNumber: 1.224,

@@ -164,7 +164,7 @@ The low-dispersion negative elements L5 and L7 sit in the variator. L5 is paired
 
 ## Focus Mechanism
 
-The patent describes single-element inner focus. G5 consists of negative aspherical L13. It moves toward the image for closer subjects, increasing d22 and reducing d24. The patent prints no finite-focus spacings, travel distances or close-range magnifications, so the model shows infinity at every zoom position. Sigma describes one lightweight focusing element driven by a stepping motor. The product focuses to 0.19 m at wide angle and 0.38 m at telephoto, with maximum reproduction ratios of 1:3.3 and 1:4.6 respectively. [Patent, ¶0103 and ¶0108](https://patents.google.com/patent/JP2022067732A/en) · [Sigma specifications](https://www.sigma-global.com/en/lenses/c021_28_70_28/)
+The patent describes single-element inner focus. G5 consists of negative aspherical L13. It moves toward the image for closer subjects, increasing d22 and reducing d24. The patent prints no finite-focus spacings, travel distances or close-range magnifications. Sigma describes one lightweight focusing element driven by a stepping motor. The product focuses to 0.19 m at wide angle and 0.38 m at telephoto, with maximum reproduction ratios of 1:3.3 and 1:4.6 respectively. The model calculates G5’s travel to those two distances as 4.13 mm and 4.99 mm, and the close limit between them follows the focal length. The calculated ratios are 1:3.6 at wide angle and 1:4.6 at telephoto. [Patent, ¶0103 and ¶0108](https://patents.google.com/patent/JP2022067732A/en) · [Sigma specifications](https://www.sigma-global.com/en/lenses/c021_28_70_28/)
 
 ## Aspherical Surfaces
 

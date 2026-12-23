@@ -26,7 +26,7 @@ The model meets its f/2.9 axial cone at every zoom station. The surface geometry
 - **Clear radii.** Figure 1 supplies the refracting semi-diameters. S6A and S7 use 18.2 mm because the two faces of the 0.10 mm resin layer meet near 18.3 mm. The curve of S8 ends at 13.8 mm, and a flat land continues to the 18.2 mm rim of L21, as drawn. S9–S12A use 13.3 mm, just inside the drawn 13.5 mm edge, because S8 and S9 meet at a height of about 13.35 mm. L22 and L23 therefore sit inside the rear recess of L21. The allowed gap sag fraction is 0.99 to represent that narrow edge clearance. Reducing S9–S12A to 12.8 mm would lower the estimated wide-end corner pupil transmission from 65% to 56%. The estimates at the middle and telephoto positions are 93% and 70%, all at the 14.175 mm APS-C corner.
 - **Iris radius.** The axial stop position is printed. The paraxial iris radii for f/2.9 at the three printed positions are 8.83, 10.35 and 12.03 mm. The corresponding openings read from Fig. 1 are about 8.9, 10.7 and 12.6 mm in radius.
 - **Zoom motion.** The 16.5, 28.0 and 48.6 mm positions use the printed gaps and back focus. For the other 30 positions, D2, D4, D5 and BF follow quadratic curves, total track increases monotonically, and G2 and G3 shift together by varying D1 and D3 to keep focus on the fixed plane. The maximum paraxial image-plane offset is 0.0007 mm at the stations and 0.0113 mm between them.
-- **Focus.** Paragraph 0032 identifies G3 as the sole focus mover and says it moves toward the object for nearer subjects. The only tabulated conjugate is infinity.
+- **Focus.** Paragraph 0032 identifies G3 as the sole focus mover and says it moves toward the object for nearer subjects. The only tabulated conjugate is infinity. Ten finite positions at each zoom station are calculated by moving G3 alone, with the nearest subject 0.30 m from the image plane. The rounded positions hold paraxial focus to 0.0002 mm. Between them the largest residual is 0.0184 mm.
 
 ## Product Identification
 
@@ -52,4 +52,4 @@ Table 4's entries labeled telephoto for the front and rear assemblies, −20.54 
 
 ## Remaining Questions
 
-The exact production clear diameters, intermediate group positions and close-focus spacings are unpublished. The extra thickness drawn at the rear of L63 remains unexplained. The optical section establishes strong agreement with Example 1 without resolving that dimensional difference.
+The exact production clear diameters, intermediate group positions and close-focus spacings are unpublished. The model's close-focus travel is calculated. The extra thickness drawn at the rear of L63 remains unexplained. The optical section establishes strong agreement with Example 1 without resolving that dimensional difference.

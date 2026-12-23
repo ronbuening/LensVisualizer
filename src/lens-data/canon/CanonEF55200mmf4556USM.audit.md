@@ -29,6 +29,8 @@ Surface 2 has a 21.10 mm clear radius and a flat land to 21.96 mm. Surface 8 has
 
 The example prints the four moving gaps only at 56.93, 96.79 and 193.02 mm. The remaining 27 positions follow the motion of G1, G3 and G5 with the nearly fixed positions of G2 and G4 retained to the precision of the table. The G4–G5 spacing is solved with the paraxial image at infinity focus, and the rear glass-to-image gap is the resulting back focal distance. The maximum residual at the rounded stations is 0.000049 mm. Between stations the shift is at most 0.019994 mm to the precision of the calculation.
 
+Fifteen finite focus positions at each zoom station are calculated by moving G1 alone toward the object, with the nearest subject 1.2 m from the image plane. The rounded positions hold focus to 0.0002 mm. Between them the largest shift is 0.0201 mm. The patent gives infinity spacings only.
+
 The printed apertures determine the iris radii of 8.73, 8.82 and 8.94 mm at the wide, intermediate and telephoto settings. The middle aperture comes from Figure 5B. A smooth quadratic in the G1–G2 spacing joins those radii and supplies the intermediate apertures. The wide-setting radius read directly from Figure 1 is about 8.96 mm.
 
 ## Product Identification
@@ -51,4 +53,4 @@ The prescription and all four variable spacings at each of the three printed pos
 
 ## Remaining Questions
 
-Canon’s drawing establishes close dimensional agreement. The continuous production zoom motion, physical clear apertures and glass melts remain undocumented. The patent describes moving G1 toward the object for near focus but gives no finite-focus spacings for comparison with the product’s 1.2 m setting.
+Canon’s drawing establishes close dimensional agreement. The continuous production zoom motion, physical clear apertures and glass melts remain undocumented. The patent describes moving G1 toward the object for near focus but gives no finite-focus spacings, so the calculated travel to 1.2 m has no published figure to check against.

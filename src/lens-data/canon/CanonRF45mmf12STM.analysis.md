@@ -45,7 +45,7 @@ The patent gives helium d-line indices and Abbe numbers. Hoya TAFD35 occurs at t
 
 ## Focus Mechanism
 
-Figure 3 and the patent text show L1–L8 moving toward the subject with the diaphragm as a single assembly. L9 remains fixed relative to the image plane. The patent prints no near-focus spacing or travel, so the model shows the infinity state. Canon specifies a geared STM drive, 0.45 m minimum focus and 0.13× maximum magnification. The 0.129× figure for Numerical Embodiment 2 is a calculated comparison at that same distance. [US publication, Fig. 3 and description of the embodiments](https://patents.google.com/patent/US20260194735A1/en) · [Canon specification sheet, p. 1](https://s7d1.scene7.com/is/content/canon/RF45-F12-STM-Lens-Spec-Sheetpdf)
+Figure 3 and the patent text show L1–L8 moving toward the subject with the diaphragm as a single assembly. L9 remains fixed relative to the image plane. The patent prints no near-focus spacing or travel. The model calculates the travel to Canon's 0.45 m minimum focus as 9.37 mm. Its magnification there is 0.129×, against Canon's 0.13× maximum. Canon specifies a geared STM drive. [US publication, Fig. 3 and description of the embodiments](https://patents.google.com/patent/US20260194735A1/en) · [Canon specification sheet, p. 1](https://s7d1.scene7.com/is/content/canon/RF45-F12-STM-Lens-Spec-Sheetpdf)
 
 ## Aspherical Surfaces
 
