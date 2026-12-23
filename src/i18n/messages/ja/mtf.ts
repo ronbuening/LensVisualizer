@@ -289,7 +289,7 @@ export const mtf = {
   "mtf.conjugate.markedUnavailable": "表示F値なし",
   "mtf.conjugate.working": "実効F値 f/{fNumber}",
   "mtf.conjugate.workingUnavailable": "実効F値は計算不可",
-  "mtf.conjugate.workingVignetted": "実効F値は計算不可（軸上の周辺光線がけられるため）",
+  "mtf.conjugate.workingVignetted": "実効F値は計算不可（軸上の周縁光線がけられるため）",
   "mtf.conjugate.cutoff": "軸上の回折の遮断周波数",
   "mtf.conjugate.cutoffAt": "{frequency} lp/mm（{wavelength} nm）、1/(λ·N_working)",
   "mtf.conjugate.magnification": "倍率（軸上）",

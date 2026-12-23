@@ -6,6 +6,7 @@ import { charts } from "./charts.js";
 import { chromatic } from "./chromatic.js";
 import { coma } from "./coma.js";
 import { common } from "./common.js";
+import { compare } from "./compare.js";
 import { diagram } from "./diagram.js";
 import { distortion } from "./distortion.js";
 import { fieldMap } from "./fieldMap.js";
@@ -33,6 +34,7 @@ export const ja = {
   ...chromatic,
   ...coma,
   ...common,
+  ...compare,
   ...diagram,
   ...distortion,
   ...fieldMap,

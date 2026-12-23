@@ -6,6 +6,7 @@ import { bokeh } from "./bokeh.js";
 import { charts } from "./charts.js";
 import { chromatic } from "./chromatic.js";
 import { coma } from "./coma.js";
+import { compare } from "./compare.js";
 import { diagram } from "./diagram.js";
 import { distortion } from "./distortion.js";
 import { fieldMap } from "./fieldMap.js";
@@ -26,6 +27,7 @@ export const viewerAreas = {
   ...charts,
   ...chromatic,
   ...coma,
+  ...compare,
   ...diagram,
   ...distortion,
   ...fieldMap,

@@ -197,8 +197,8 @@ describe("comparison scorecard rows", () => {
       delta: null,
     });
 
-    const zone = { value: 16.8, basis: "zone mean", coverage: toHalf.coverage };
-    const chief = { value: 23.9, basis: "chief ray", coverage: toEdge.coverage };
+    const zone = { value: 16.8, basis: "zone-mean", coverage: toHalf.coverage } as const;
+    const chief = { value: 23.9, basis: "chief-ray", coverage: toEdge.coverage } as const;
     expect(buildScorecardRow("lateral", "Max lateral color", [zone, chief], "um")).toMatchObject({
       label: "Max lateral color (A zone mean to 50%, B chief ray to 100% of its half-field)",
       a: 16.8,
