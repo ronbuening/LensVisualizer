@@ -190,7 +190,7 @@ interpolations of the last gap, not source states.
 
 Mechanism: unit focusing of the whole head (secondary sources; no internal motion reported). Constraint: closest focus
 3.0 m subject-to-film. At Stage 2 the reference plane is established by a manufacturer document (M-LEITZ-VF2, Ernst Leitz
-GmbH Visoflex II leaflet, list 111-40c/Engl., V/62), whose column heading defines the focusing range as
+GmbH Visoflex II leaflet, list 11-40c/Engl., V/62), whose column heading defines the focusing range as
 "subject-to-film distance" and lists the 200 mm TELYT f/4 at ∞–9′10⅛″ (3000.4 mm). The Stage 1 assumption is therefore
 replaced by a manufacturer statement.
 
@@ -527,7 +527,7 @@ The "B" kind code is the database kind code for this Auslegeschrift; the printed
 "Auslegeschrift 1 096 057". Kept, recorded here.
 
 Production metadata re-checked from primary/secondary sources on 2026-09-30: the Leitz Visoflex II leaflet
-(list 111-40c/Engl., V/62; manufacturer) gives the 200 mm TELYT f/4 range as ∞–9′10⅛″ subject-to-film at 1:12.8,
+(list 11-40c/Engl., V/62; manufacturer) gives the 200 mm TELYT f/4 range as ∞–9′10⅛″ subject-to-film at 1:12.8,
 confirming the 3.0 m constraint; Leica Camera AG classic-store listings identify TELOO/11063 as the Visoflex Telyt
 4/200 (identity only); Lippisches Kameramuseum states the M39 connection, 91.30 mm register (28.80 + 62.50 mm) and the
 OUBIO/16466 adapter for Visoflex II/III; lens-db lists 4/4, 3.00 m, E58, 15 blades, 12.3°, 1959. No manufacturer source

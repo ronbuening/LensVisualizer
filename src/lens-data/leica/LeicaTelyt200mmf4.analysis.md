@@ -175,7 +175,7 @@ Walter Mandler, the first-named inventor, was a lens designer at Ernst Leitz Can
 ## Sources
 
 1. Deutsches Patentamt. _Auslegeschrift 1 096 057: Fotografisches Objektiv (Zusatz zum Patent 1 018 236)_. Applicant Ernst Leitz G. m. b. H., Wetzlar; inventors W. Mandler and H. Schmidt. Filed 25 July 1959; published 29 December 1960. Description p. 1 cols. 1–2 (text lines 1–54, numerical example); claims p. 2 cols. 3–4 (claims 1–4 and repeated table); drawing sheet 1 (p. 3).
-2. Ernst Leitz GmbH Wetzlar. _Reflex housing for the LEICA — VISOFLEX II_. English leaflet, List 111-40c/Engl., imprint V/62; performance table entry "200 mm TELYT f/4". Scan: <https://www.pacificrimcamera.com/rl/01192/01192.pdf> (accessed 30 September 2026).
+2. Ernst Leitz GmbH Wetzlar. _Reflex housing for the LEICA — VISOFLEX II_. English leaflet, List 11-40c/Engl., imprint V/62; performance table entry "200 mm TELYT f/4". Scan: <https://www.pacificrimcamera.com/rl/01192/01192.pdf> (accessed 30 September 2026).
 3. Robb, P. N., and R. I. Mercado. "Calculation of refractive indices using Buchdahl's chromatic coordinate." _Applied Optics_ 22, no. 8 (1983). Buchdahl coefficient tables used for legacy Schott, OHARA and HOYA glasses.
 4. Current optical-glass catalogs of Schott (2025), OHARA (S-series, 2025), HOYA (2026), CDGM (2024), HIKARI and Sumita, as distributed with the `opticalglass` 2.0.2 Python package.
 5. Welford, W. T. _Aberrations of Optical Systems_. Bristol: Adam Hilger, 1986. Surface-contribution (Seidel) formulae used for the third-order sums.

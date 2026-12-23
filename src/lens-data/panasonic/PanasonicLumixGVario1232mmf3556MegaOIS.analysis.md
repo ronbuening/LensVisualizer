@@ -45,7 +45,7 @@ The front meniscus carries the largest share of G1's negative power ahead of the
 
 ### L2 — Biconcave Negative Asphere
 
-nd = 1.80755, νd = 40.9. Glass: Unmatched (no catalog glass with these values). f = −28.1316 mm.
+nd = 1.80755, νd = 40.9. Glass: D-ZLaF81-25 equivalent (CDGM catalog); supplier not stated. f = −28.1316 mm.
 
 Both faces are aspherical (¶0085). ¶0100 credits the aspherical L2 with correcting off-axis aberration at the wide-angle limit.
 
@@ -57,7 +57,7 @@ This positive meniscus partly offsets G1's negative power. Its very low Abbe num
 
 ### L4 — Positive Meniscus Asphere
 
-nd = 1.80755, νd = 40.9. Glass: Unmatched (no catalog glass with these values). f = +16.0803 mm.
+nd = 1.80755, νd = 40.9. Glass: D-ZLaF81-25 equivalent (CDGM catalog); supplier not stated. f = +16.0803 mm.
 
 The first element behind the stop has two aspherical faces (¶0086). It leads the positive G2, which ¶0101 describes as a positive–negative–positive triplet, and moves with L5/L6 both in zooming and in the stabilizing shift.
 
@@ -83,7 +83,7 @@ The rear element is spherical in this example and stays fixed relative to the im
 
 ## Glass Identification and Selection
 
-The patent prints nd and νd only and names no supplier. Five elements match Hoya catalog glasses at those values and carry their names as equivalents: TAFD25 (L1, L5), FDS18 (L3), FCD505 (L6, the ED element) and PCD4 (L8). L2 and L4 share nd 1.80755 / νd 40.9, and L7 has nd 1.5436 / νd 56.0; neither pair matches a catalog glass, so those elements use dispersion estimated from νd.
+The patent prints nd and νd only and names no supplier. Five elements match Hoya catalog glasses at those values and carry their names as equivalents: TAFD25 (L1, L5), FDS18 (L3), FCD505 (L6, the ED element) and PCD4 (L8). L2 and L4 share nd 1.80755 / νd 40.9, which matches CDGM D-ZLaF81-25 (1.80757/40.97), a moulding glass. L7 has nd 1.5436 / νd 56.0, which matches no catalog glass, so its dispersion is estimated from νd.
 
 ## Focus Mechanism
 

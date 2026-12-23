@@ -92,7 +92,7 @@ const LENS_DATA = {
       vd: 40.9,
       indexReference: "d",
       focalLengthMm: -28.1316,
-      glass: "Unmatched (nd 1.80755, νd 40.9; no catalog glass with these values)",
+      glass: "D-ZLaF81-25 (CDGM catalog equivalent; supplier unconfirmed)",
       role: "Double-sided aspherical negative element of G1; corrects off-axis aberration at the wide end",
     },
     {
@@ -116,7 +116,7 @@ const LENS_DATA = {
       vd: 40.9,
       indexReference: "d",
       focalLengthMm: 16.0803,
-      glass: "Unmatched (nd 1.80755, νd 40.9; no catalog glass with these values)",
+      glass: "D-ZLaF81-25 (CDGM catalog equivalent; supplier unconfirmed)",
       role: "Double-sided aspherical positive meniscus leading G2, just behind the stop",
     },
     {
