@@ -14,7 +14,7 @@ Numerical Example 1 is the closest published design. Its 24 elements in 16 air-s
 
 Example 2 is the closest alternative at 0.37 mm RMS. Example 6 differs by 3.68 mm RMS at its wide end and by 0.98 mm at its best zoom position. Examples 3–5 each contain 20 elements. Sigma's separate 150–600 mm Contemporary lens has 20 elements in 14 groups. [Patent](https://patents.google.com/patent/JP2015203827A/en) · [Sigma Contemporary specifications](https://www.sigma-global.com/en/lenses/c015_150_600_5_63/)
 
-Sigma announced the S014 Sports lens at Photokina in 2014, with an October 24, 2014 release date listed in Japan. The marketed full-frame DSLR lens spans 150–600 mm at f/5–6.3, versus the patent's 154.59–583.65 mm at f/5.06–6.49. Sigma lists a 105 mm filter, a rounded nine-blade diaphragm through f/22, and Sigma SA, Canon EF and Nikon F mounts. [Sigma announcement retrospective](https://www.sigma-global.com/en/our-community/sein/ohsone/60-600mm-dg-os-hsm-sports/) · [Japanese release listing](https://www.biccamera.com/bc/item/3005234/) · [Sigma Sports specifications](https://www.sigma-global.com/en/lenses/s014_150_600_5_63/)
+Sigma announced the S014 Sports lens on September 12, 2014, and sales in Japan began on October 24, 2014. The marketed full-frame DSLR lens spans 150–600 mm at f/5–6.3, versus the patent's 154.59–583.65 mm at f/5.06–6.49. Sigma lists a 105 mm filter, a rounded nine-blade diaphragm through f/22, and Sigma SA, Canon EF and Nikon F mounts. [Sigma announcement retrospective](https://www.sigma-global.com/en/our-community/sein/ohsone/60-600mm-dg-os-hsm-sports/) · [Digital Camera Watch, announcement and linked release notice](https://dc.watch.impress.co.jp/docs/news/666418.html) · [Sigma Sports specifications](https://www.sigma-global.com/en/lenses/s014_150_600_5_63/)
 
 ## Optical Architecture
 
@@ -68,7 +68,7 @@ L5 is the front singlet of the laterally moving G2b. Its negative power is follo
 
 ### L6–L7 — Cemented Doublet
 
-A negative doublet in the stabilizing subgroup. The low-Abbe positive L7 offsets the dispersion of L6 while the pair retains negative power. The patent calls for chromatic correction within G2b to limit lateral color as the subgroup shifts (¶0066–0067).
+A negative doublet in the stabilizing subgroup. The low-Abbe positive L7 offsets the dispersion of L6 while the pair retains negative power. The patent calls for chromatic correction within G2b to limit lateral color as the subgroup shifts (¶0066).
 
 - **L6, biconcave negative.** nd = 1.69680, νd = 55.46. Glass equivalent LAC14 (Hoya). f = −50.51 mm.
 - **L7, biconvex positive.** nd = 1.84666, νd = 23.78. Glass equivalent FDS90 (Hoya). f = +73.87 mm.
@@ -194,7 +194,7 @@ $R_{g21}$ is the front radius of L2, $f_{g1}$ is the focal length of L1, and $f_
 
 ## Clear Apertures and Field
 
-The first surface is 48.0 mm in clear radius. The clear radii and flat lands follow Sigma's construction drawing, with Fig. 1 guiding the smaller rims in the front and at L4 and L8. The iris lies 2.00 mm behind S27, as printed. The three printed f-numbers imply a paraxial clear iris radius of about 10.34 mm, close to the 10.40 mm radius drawn by Sigma. The patent's 21.63 mm image height corresponds to a 43.26 mm field, within 0.01 mm of the full-frame diagonal. The axial beam and the corner chief ray both clear the lens throughout the zoom at infinity. At 2.60 m, both also clear at all zoom positions. At the 21.65 mm full-frame corner, the rims pass 44.0–55.6% of the wide-open pupil area, including 44.0%, 47.9% and 55.6% at the three printed focal lengths. [Patent, pp. 15–16 and Fig. 1](https://patents.google.com/patent/JP2015203827A/en) · [Sigma Lens Catalogue, p. 27](https://www.sigma-global.com/en/support/download/SIGMA_LensCatalogue_22Spring_EN.pdf#page=27)
+The first surface is 48.0 mm in clear radius. The clear radii and flat lands follow Sigma's construction drawing, with Fig. 1 guiding the smaller rims in the front and at L4 and L8. The iris lies 2.00 mm behind S27, as printed. The three printed f-numbers imply a paraxial clear iris radius of about 10.34 mm, close to the 10.40 mm radius drawn by Sigma. The patent's 21.63 mm image height corresponds to a 43.26 mm field, within 0.01 mm of the full-frame diagonal. The axial beam and the corner chief ray both clear the lens throughout the zoom at infinity. At 2.60 m, both also clear at all zoom positions. At 2.60 m the rims pass 44.0–55.6% of the wide-open pupil area at the 21.65 mm full-frame corner, including 44.0%, 47.9% and 55.6% at the three printed focal lengths. At infinity the corresponding figures are about 42–43%. [Patent, pp. 15–16 and Fig. 1](https://patents.google.com/patent/JP2015203827A/en) · [Sigma Lens Catalogue, p. 27](https://www.sigma-global.com/en/support/download/SIGMA_LensCatalogue_22Spring_EN.pdf#page=27)
 
 ## Sources
 
@@ -203,4 +203,4 @@ The first surface is 48.0 mm in clear radius. The clear radii and flat lands fol
 - [Sigma Sports specifications](https://www.sigma-global.com/en/lenses/s014_150_600_5_63/) and [Sigma construction drawing](https://www.sigma-global.com/lenses/s014_150_600_5_63_specification_01_01.jpg).
 - [Sigma Lens Catalogue, Spring 2022, p. 27](https://www.sigma-global.com/en/support/download/SIGMA_LensCatalogue_22Spring_EN.pdf#page=27), Sports optical section and specifications.
 - [Sigma Contemporary specifications](https://www.sigma-global.com/en/lenses/c015_150_600_5_63/).
-- [Sigma's Photokina retrospective](https://www.sigma-global.com/en/our-community/sein/ohsone/60-600mm-dg-os-hsm-sports/) and [Bic Camera's Japanese release listing](https://www.biccamera.com/bc/item/3005234/).
+- [Sigma's Photokina retrospective](https://www.sigma-global.com/en/our-community/sein/ohsone/60-600mm-dg-os-hsm-sports/) and [Digital Camera Watch's announcement report and linked release notice](https://dc.watch.impress.co.jp/docs/news/666418.html).
