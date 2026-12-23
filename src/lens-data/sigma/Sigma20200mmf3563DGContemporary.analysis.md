@@ -158,7 +158,7 @@ The surface table prints helium-d refractive indices and Abbe numbers. Catalog c
 
 ## Focus Mechanism
 
-At each of the three printed focal lengths, the patent gives infinity and one finite-object setting. Only G6 moves to focus, driven by Sigma's HLA linear motor in the production lens. It travels toward the image by approximately 1.21 mm at wide, 5.17 mm in the middle and 5.29 mm at tele, increasing $d_{26}$ and decreasing $d_{29}$. The object distance $d_0$ starts at the first glass vertex. [Patent, Fig. 1 and p. 19](https://eureka.patsnap.com/patent/CN123176998A) · [Sigma specifications](https://www.sigma-global.com/en/lenses/c025_20_200_35_63/)
+At each of the three printed focal lengths, the patent gives infinity and one finite-object setting. In Example 1 only G6 moves to focus. Sigma specifies an HLA linear motor for the production lens's autofocus. G6 travels toward the image by approximately 1.21 mm at wide, 5.17 mm in the middle and 5.29 mm at tele, increasing $d_{26}$ and decreasing $d_{29}$. The object distance $d_0$ starts at the first glass vertex. [Patent, Fig. 1 and p. 19](https://eureka.patsnap.com/patent/CN123176998A) · [Sigma specifications](https://www.sigma-global.com/en/lenses/c025_20_200_35_63/)
 
 | Printed zoom (mm) | $d_{26}$, infinity → near (mm) | $d_{29}$, infinity → near (mm) | Printed near $d_0$ (mm) | Object to image (m) | Magnification |
 | ----------------: | -----------------------------: | -----------------------------: | ----------------------: | ------------------: | ------------: |
