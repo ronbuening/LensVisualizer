@@ -27,7 +27,7 @@ import { lensesForMount } from "./lensIndex/catalog.js";
 import type { LensSummary } from "../utils/catalog/lensSummaries.js";
 import { catalogCollator } from "../utils/catalog/collation.js";
 import { mountLabel } from "../i18n/taxonomyLabels.js";
-import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
+import { catalogProse } from "../i18n/catalogProse.js";
 import { catalogText } from "../i18n/catalogText.js";
 
 /** Makers (slug + display label) that have lenses for this mount, alphabetically. */
@@ -51,6 +51,9 @@ export default function MountPage() {
   const lenses = lensesForMount(mountId);
   if (lenses.length === 0) return <Navigate to="/mounts/" replace />;
   const details = getMountDetails(mountId);
+  const prose =
+    details &&
+    catalogProse("mount", mountId, { era: details.era, formatNotes: details.formatNotes }, details.description);
   const mountSpec = MOUNT_SPECS[mountId];
   const diagramSpec = mountSpec?.mvpStatus === "not_applicable" ? undefined : mountSpec;
   const mountMakers = makersForMount(lenses);
@@ -99,16 +102,16 @@ export default function MountPage() {
             {msg("pages.diagramCount", { count: lenses.length })}
           </p>
 
-          {details && (
+          {prose && (
             <section style={{ marginBottom: "1.5rem" }}>
-              {(details.era || details.formatNotes) && (
-                <p style={{ fontSize: "0.8rem", color: t.label, marginBottom: "0.75rem" }}>
-                  {[details.era, details.formatNotes].filter(Boolean).join(" | ")}
+              {(prose.fields.era || prose.fields.formatNotes) && (
+                <p lang={prose.lang} style={{ fontSize: "0.8rem", color: t.label, marginBottom: "0.75rem" }}>
+                  {[prose.fields.era, prose.fields.formatNotes].filter(Boolean).join(" | ")}
                 </p>
               )}
-              {details.description.split("\n\n").map((paragraph, i) => (
+              {prose.paragraphs.map((paragraph, i) => (
                 <p
-                  lang={ENGLISH_CONTENT_LANG}
+                  lang={prose.lang}
                   key={i}
                   style={{ fontSize: "0.85rem", color: t.desc, lineHeight: 1.6, marginBottom: "0.75rem" }}
                 >

@@ -19,3 +19,5 @@ declare var __MAP_MESSAGES__: import("./i18n/types.js").Translation | undefined;
 declare var __VIEWER_TERMS__: import("./i18n/lensTerms.js").LensTerms | undefined;
 /** The page language's one-line descriptions of the catalog, set before a page that shows them. Unset for English. */
 declare var __CATALOG_SUMMARIES__: import("./i18n/catalogText.js").CatalogSummaries | undefined;
+/** Where the page language's longer descriptions are, by "maker.canon", set with the one-line ones. Unset for English. */
+declare var __CATALOG_PROSE__: Readonly<Record<string, string>> | undefined;

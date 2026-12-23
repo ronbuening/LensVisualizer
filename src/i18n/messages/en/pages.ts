@@ -191,4 +191,39 @@ export const pages = {
   "pages.compare.description":
     "Compare {a} and {b} side by side. Interactive ray tracing, aperture, focus, and chromatic aberration comparison.",
   "pages.compare.note": "Interactive side-by-side comparison available in the viewer above.",
+  /* The drawings of a mount: its face on the camera and on the lens. */
+  "pages.mountDiagram.label": "{mount} mount interface",
+  "pages.mountDiagram.heading": "Mount interface",
+  "pages.mountDiagram.profile": "Profile",
+  /* {distance} is a length or "unknown", {mechanism} one of the kinds below. */
+  "pages.mountDiagram.intro":
+    "Flange focal distance {distance}, {mechanism} mount. 0° at 12 o'clock from the camera front; the lens-side view is the horizontal mirror. Dotted strokes mark photo-scaled or schematic (not-to-scale) dimensions.",
+  "pages.mountDiagram.unknown": "unknown",
+  "pages.mountDiagram.mechanism.bayonet": "bayonet",
+  "pages.mountDiagram.mechanism.breech_lock": "breech-lock",
+  "pages.mountDiagram.mechanism.threaded": "threaded",
+  "pages.mountDiagram.mechanism.hybrid": "hybrid",
+  "pages.mountDiagram.mechanism.positive_lock": "positive-lock",
+  "pages.mountDiagram.mechanism.fixed_lens": "fixed-lens",
+  "pages.mountDiagram.mechanism.unknown": "unknown",
+  "pages.mountDiagram.view.camera_side_front": "Camera-side front",
+  "pages.mountDiagram.view.lens_side_rear": "Lens-side rear",
+  /* Accessible name and description of one drawing. */
+  "pages.mountDiagram.title.camera_side_front": "{mount} mount — camera-side front view ({profile})",
+  "pages.mountDiagram.title.lens_side_rear": "{mount} mount — lens-side rear view ({profile})",
+  "pages.mountDiagram.text.camera_side_front":
+    "{mount} {mechanism} mount, camera-side front view. Flange focal distance {distance}, nominal throat {throat}. Profile {profile}.",
+  "pages.mountDiagram.text.lens_side_rear":
+    "{mount} {mechanism} mount, lens-side rear view. Flange focal distance {distance}, nominal throat {throat}. Profile {profile}.",
+  /* Legend of the drawings. */
+  "pages.mountDiagram.legend.opening": "Throat / opening",
+  "pages.mountDiagram.legend.ring": "Mount ring",
+  "pages.mountDiagram.legend.bayonet": "Bayonet lug / slot",
+  "pages.mountDiagram.legend.lock": "Lock pin / notch",
+  "pages.mountDiagram.legend.index": "Index mark",
+  "pages.mountDiagram.legend.contact": "Electrical contact",
+  "pages.mountDiagram.legend.coupling": "Mechanical coupling",
+  "pages.mountDiagram.legend.screw": "Screws / seals",
+  "pages.mountDiagram.legend.datum": "Datum & axis",
+  "pages.mountDiagram.legend.axial": "Register plane",
 } as const satisfies Record<`pages.${string}`, Message>;

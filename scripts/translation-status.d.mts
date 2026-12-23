@@ -16,3 +16,8 @@ export function updatedRecord(
   record: Messages,
   named?: readonly string[],
 ): Record<string, Message>;
+type ProseFiles = Readonly<Record<string, string>>;
+
+export function proseFingerprint(english: string): string;
+export function proseStatus(source: ProseFiles, translation: ProseFiles): TranslationStatus;
+export function recordProse(file: string, english: string): string;

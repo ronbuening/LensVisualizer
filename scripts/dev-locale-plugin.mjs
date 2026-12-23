@@ -2,7 +2,7 @@
 
 import { localeOfPath, DEFAULT_LOCALE } from "../src/i18n/locales.ts";
 import { htmlTag } from "./localized-pages.mjs";
-import { globalsScript } from "./translation-messages.mjs";
+import { globalsScript, proseFiles } from "./translation-messages.mjs";
 
 export function devLocalePlugin() {
   return {
@@ -22,6 +22,9 @@ export function devLocalePlugin() {
           __SITE_TERMS__: siteTerms,
           __VIEWER_TERMS__: viewerTerms,
           __CATALOG_SUMMARIES__: summaries,
+          __CATALOG_PROSE__: Object.fromEntries(
+            Object.entries(proseFiles(locale)).map(([key, path]) => [key, `/${path}`]),
+          ),
         };
         return {
           html: html.replace('<html lang="en">', htmlTag(locale)),

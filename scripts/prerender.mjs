@@ -32,7 +32,7 @@ import {
   shellRoute,
   shellTexts,
 } from "./localized-pages.mjs";
-import { globalsScript, translationGlobals } from "./translation-messages.mjs";
+import { globalsScript, loadProse, translationGlobals } from "./translation-messages.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const DIST_DIR = join(ROOT, "dist");
@@ -155,11 +155,11 @@ async function importServerModule() {
   return import(join(ROOT, "dist-server", "entry-server.js"));
 }
 
-/** Write a script under a name that changes with its content, and return its path. */
-function writeAsset(name, script) {
-  const hash = createHash("sha256").update(script).digest("hex").slice(0, 8);
-  const path = `/assets/${name}-${hash}.js`;
-  writeFileSync(join(DIST_DIR, path), script, "utf-8");
+/** Write a file under a name that changes with its content, and return its path. */
+function writeAsset(name, content, extension = "js") {
+  const hash = createHash("sha256").update(content).digest("hex").slice(0, 8);
+  const path = `/assets/${name}-${hash}.${extension}`;
+  writeFileSync(join(DIST_DIR, path), content, "utf-8");
   return path;
 }
 
@@ -167,7 +167,14 @@ function writeAsset(name, script) {
 async function prerenderTranslation(locale) {
   const { site, ...parts } = await translationGlobals(locale);
   Object.assign(globalThis, { __SITE_LOCALE__: locale }, site, ...Object.values(parts));
-  const { render, manifestPaths, pageTexts } = await importServerModule();
+  const { render, manifestPaths, pageTexts, provideProse, textOfRoute } = await importServerModule();
+
+  /* A page fetches only its own description; the script of the catalog's text says where each one is. */
+  const prose = loadProse(locale);
+  provideProse(prose);
+  parts.catalog.__CATALOG_PROSE__ = Object.fromEntries(
+    Object.entries(prose).map(([key, file]) => [key, writeAsset(`${locale}-${key}`, file, "md")]),
+  );
 
   const sitePath = writeAsset(`messages-${locale}`, globalsScript(site));
   const partPaths = Object.fromEntries(
@@ -198,7 +205,7 @@ async function prerenderTranslation(locale) {
   const templateFor = (part) => partTemplates[part] ?? template;
 
   const routes = localizedRoutes(JSON.parse(readFileSync(META_PATH, "utf-8")).routes, locale);
-  renderRoutes(render, (route) => templateFor(pageTexts[route]), routes);
+  renderRoutes(render, (route) => templateFor(textOfRoute(route)), routes);
 
   /* No canonical URL, so src/utils/seo/prerenderedPage.ts never takes a shell for a page worth keeping. */
   const shellHead = [

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { translationStatus, updatedRecord } from "../../../scripts/translation-status.mjs";
+import { loadProse } from "../../../scripts/translation-messages.mjs";
+import { proseStatus, recordProse, translationStatus, updatedRecord } from "../../../scripts/translation-status.mjs";
+import { parseProse } from "../../../src/i18n/catalogProse.js";
 import {
   DEFAULT_LOCALE,
   INDEXED_TRANSLATIONS,
@@ -9,6 +11,7 @@ import {
   type TranslationId,
 } from "../../../src/i18n/locales.js";
 import { en } from "../../../src/i18n/messages/en/index.js";
+import { prose as enProse } from "../../../src/i18n/messages/en/prose.js";
 import { summaries as enSummaries } from "../../../src/i18n/messages/en/summaries.js";
 import { taxonomy } from "../../../src/i18n/messages/en/taxonomy.js";
 import { ja } from "../../../src/i18n/messages/ja/index.js";
@@ -76,6 +79,27 @@ describe("messages", () => {
   );
 });
 
+describe("description files", () => {
+  const shape = (file: string) => {
+    const { fields, paragraphs } = parseProse(file);
+    const names = Object.keys(fields).filter((name) => name !== "translatedFrom");
+    return { fields: names.sort(), paragraphs: paragraphs.map((paragraph) => paragraph.trim() !== "") };
+  };
+
+  it.each(Object.keys(TRANSLATIONS) as TranslationId[])(
+    "%s name the English they translate and have its fields and paragraphs",
+    (locale) => {
+      const files = loadProse(locale);
+      const { unrecorded, outdated } = proseStatus(enProse, files);
+      expect(unrecorded).toEqual([]);
+      expect(Object.keys(files).filter((key) => !(key in enProse))).toEqual([]);
+      /* English may gain a paragraph first; `npm run i18n:status` lists the file as outdated. */
+      const current = Object.keys(files).filter((key) => !outdated.includes(key));
+      for (const key of current) expect(shape(files[key]), key).toEqual(shape(enProse[key]));
+    },
+  );
+});
+
 describe("taxonomy messages", () => {
   it("repeat the English label of a mount, format or patent authority in the catalog", () => {
     const labels = new Map<string, string>([
@@ -108,5 +132,20 @@ describe("translation records", () => {
     expect(updatedRecord(english, translation, record)).toEqual({ a: "One", b: "Two", c: english.c });
     expect(updatedRecord(english, translation, record, ["b"])).toMatchObject({ b: "Two, reworded" });
     expect(() => updatedRecord(english, translation, record, ["d"])).toThrow("d");
+  });
+
+  it("tells a description that is new, current or behind its English by the fingerprint in its file", () => {
+    const file = "---\nera: 1959\n---\n\nText\n";
+    const recorded = recordProse(file, "English");
+    expect(recorded).toMatch(/^---\ntranslatedFrom: [0-9a-f]{8}\nera: 1959\n---\n/);
+    const files = { "mount.a": file, "mount.b": recorded, "mount.c": recorded };
+    const sources = { "mount.a": "English", "mount.b": "English", "mount.c": "English, reworded", "mount.d": "New" };
+    expect(proseStatus(sources, files)).toEqual({
+      total: 4,
+      missing: ["mount.d"],
+      unrecorded: ["mount.a"],
+      outdated: ["mount.c"],
+    });
+    expect(recordProse(recorded, "English, reworded")).toBe(recordProse(file, "English, reworded"));
   });
 });

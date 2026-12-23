@@ -1,5 +1,6 @@
 /** Loads the message files of `src/i18n/messages/` in plain Node, and serializes one language for the browser. */
 
+import { readFileSync, readdirSync } from "node:fs";
 import { register } from "node:module";
 
 let hookRegistered = false;
@@ -28,6 +29,35 @@ export async function loadLensTerms(locale) {
 export async function loadSummaries(locale) {
   registerSourceHook();
   return (await import(new URL(`../src/i18n/messages/${locale}/summaries.ts`, import.meta.url).href)).summaries;
+}
+
+/** The English of the longer descriptions, keyed and written like a translation's files. */
+export async function importEnglishProse() {
+  registerSourceHook();
+  return (await import("../src/i18n/messages/en/prose.ts")).prose;
+}
+
+/** Where the longer descriptions of a language are: file paths from the repository root, keyed "maker.canon". */
+export function proseFiles(locale) {
+  const folder = `src/i18n/messages/${locale}/prose`;
+  const names = readdirSync(new URL(`../${folder}`, import.meta.url), { recursive: true });
+  return Object.fromEntries(
+    names.flatMap((name) => {
+      const [, kind, id] = name.match(/^(\w+)[\\/](.+)\.md$/) ?? [];
+      /* readme.md is the generated map of a folder. */
+      return kind && id !== "readme" ? [[`${kind}.${id}`, `${folder}/${kind}/${id}.md`]] : [];
+    }),
+  );
+}
+
+/** One language's longer descriptions, keyed "maker.canon". */
+export function loadProse(locale) {
+  return Object.fromEntries(
+    Object.entries(proseFiles(locale)).map(([key, path]) => [
+      key,
+      readFileSync(new URL(`../${path}`, import.meta.url), "utf-8"),
+    ]),
+  );
 }
 
 /**
