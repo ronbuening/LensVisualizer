@@ -22,14 +22,14 @@ The British amendment reverses the Abbe-number subtraction in condition (3). The
 | Group IV / V focal lengths         | −109.54327 / +333.84449 mm            | −109.54327 / +333.84449 mm                  |
 | Groups IV and V together           | −169.60487 mm                         | −169.60487 mm                               |
 
-The stored film gap is 103.8441 mm. At the printed middle position, the paraxial focus lies 0.0063 mm in front of the film. The largest infinity shift across the interpolated zoom is 0.0193 mm. Finite focusing contributes up to 0.0218 mm of additional shift between focus settings at a zoom station, with the largest shift at the long end. Sampling between both zoom and focus settings gives a maximum total shift of 0.0230 mm.
+The stored film gap is 103.8441 mm. At the printed middle position, the paraxial focus lies 0.0063 mm in front of the film. The largest infinity shift across the interpolated zoom is 0.0193 mm. Finite focusing contributes up to 0.0194 mm of additional shift between focus settings at a zoom station. Between both zoom and focus settings the total shift reaches about 0.022 mm.
 
 ## Values Not Printed in the Patent
 
-- The rim sizes follow Canon’s brochure. At the drawn 21.2 mm radius, r7 and r8 would intersect, so their clear radii are 19.2 mm. The clear radii at r9, r10 and r20 exceed the drawn edges by 0.3 mm to clear the f/4.5 beam.
-- The brochure locates the iris 3.8 mm behind r20, within the 4.99 mm printed gap. The calculated wide-open iris radius is 13.3669 mm. The second fixed opening drawn 13.0 mm behind r26 has a radius of about 11.5 mm. The model omits it because the prescription gives no dimensions for it.
+- The rim sizes follow Canon’s brochure. At the drawn 21.2 mm radius, r7 and r8 would intersect, so their clear radii are 19.2 mm, with flat lands out to 21.2 mm. The clear radii at r9, r10 and r20 exceed the drawn edges by 0.3 mm to clear the f/4.5 beam.
+- The iris stands 4.00 mm behind r20, within the 4.99 mm printed gap. The ratios of the printed second and first Seidel coefficients (JP p. 297) give that distance at all three zoom positions, and with it the printed sums of the first three coefficients are reproduced to four decimals. The brochure reads 3.8 to 3.9 mm, which agrees within the reading error. The calculated wide-open iris radius is 13.3526 mm. The second fixed opening drawn 13.0 mm behind r26 has a radius of about 11.5 mm. The model omits it because the prescription gives no dimensions for it.
 - The three printed zoom positions retain their spacings. The other 28 positions are calculated, with the Group III reversal at the printed middle position. The 12-position focus schedule uses the printed infinity spacings and 11 calculated finite settings. Group I alone moves, reaching 16.09 mm of travel at 2.5 m. At the long end the calculated magnification is 0.147×.
-- The axial bundle and full-frame corner chief ray clear the rims, and at 300 mm and 2.5 m the axial bundle just fills r4. The corner is reached across all 31 zoom stations at each of the 12 focus settings. Rim clipping of the off-axis marginal bundle reduces near-corner pupil transmission to about 76%, 70% and 58% at the wide, middle and telephoto positions, respectively.
+- The axial bundle and full-frame corner chief ray clear the rims, and at 300 mm and 2.5 m the axial bundle just fills r4. The corner is reached across all 31 zoom stations at each of the 12 focus settings. Rim clipping of the off-axis marginal bundle reduces near-corner pupil transmission to about 76%, 70% and 58% at the wide, middle and telephoto positions, respectively. At 2.5 m the figures are about 76%, 62% and 50%.
 
 ## Product Identification
 
@@ -45,4 +45,4 @@ L11 uses the S-FTM16 (Ohara) dispersion curve. Its Abbe number differs from the 
 
 ## Remaining Questions
 
-The brochure sections leave the choice between the two examples open. Factory clear apertures, measured focus travel and production glass identities remain undocumented. The image field is based on the 35 mm format because the sources give no circular image diameter.
+The brochure sections leave the choice between the two examples open. Factory clear apertures, measured focus travel and production glass identities remain undocumented. The 43.2 mm image circle follows from the printed half-fields of 14.25°, 5.30° and 4.11°, which give image heights of about 21.6 mm at the three focal lengths. At 300 mm the astigmatism plotted near the edge of the field is smaller than the trace gives. No iris position fits the plots at all three zoom positions, and the difference remains open.

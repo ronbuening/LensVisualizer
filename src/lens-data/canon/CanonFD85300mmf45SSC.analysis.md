@@ -11,7 +11,7 @@
 **Title:** Zoom Lens\
 **Example details:** 実施例1, pp. 296–297 and Figs. 1 and 2A–2C. Dimensions are used at the printed scale.
 
-Canon introduced the FD 85–300mm f/4.5 S.S.C. in April 1974. The Canon Camera Museum lists 15 elements in 11 groups, an eight-blade diaphragm that closes to f/22, a Series IX filter, a 2.5 m minimum focus distance and 0.147× maximum magnification. [Canon Camera Museum](https://global.canon/en/c-museum/product/fd191.html)
+Canon introduced the FD 85–300mm f/4.5 S.S.C. in April 1974. The Canon Camera Museum lists 15 elements in 11 groups, an eight-blade diaphragm that closes to f/22, a Series IX filter, a 2.5 m minimum focus distance and 0.147× maximum magnification. The lens measures 94 × 243.5 mm and weighs 1,800 g. [Canon Camera Museum](https://global.canon/en/c-museum/product/fd191.html)
 
 Canon’s brochure shows the lens at both zoom ends. The order of elements, four cemented pairs, group motion and relay layout identify the patent as the design of Canon’s lens. Both published examples fit the sections equally well. The RMS differences across the 26 surface vertices and the differences in surface sag are below. Example 1 is one of two equally likely published versions. [Canon, _Objective_, p. 15](https://www.pacificrimcamera.com/rl/04051/04051.pdf#page=15)
 
@@ -138,7 +138,7 @@ The Japanese publication prints the subtraction in (3) as positive member minus 
 
 ## Model Scope
 
-Canon’s brochure supplies the rim outlines and places the iris 3.8 mm behind r20. The iris opening is calculated for f/4.5. The r7 and r8 rims are reduced to maintain clearance, and three nearby clear radii are slightly larger than the drawn edges to transmit the axial bundle. A second fixed opening, approximately 13.0 mm behind r26, appears in the brochure but is absent from the patent prescription and omitted from the model. [Canon, _Objective_, p. 15](https://www.pacificrimcamera.com/rl/04051/04051.pdf#page=15)
+Canon’s brochure supplies the rim outlines. The patent calls the diaphragm stationary and places it just in front of or behind Group IV. The ratios of the printed Seidel coefficients put it 4.00 mm behind r20 at all three zoom positions, and the brochure draws it at 3.8 to 3.9 mm. The iris opening is calculated for f/4.5. The clear radii at r7 and r8 are reduced to maintain clearance, with flat lands out to the drawn 21.2 mm, and three nearby clear radii are slightly larger than the drawn edges to transmit the axial bundle. A second fixed opening, approximately 13.0 mm behind r26, appears in the brochure but is absent from the patent prescription and omitted from the model. [Canon, _Objective_, p. 15](https://www.pacificrimcamera.com/rl/04051/04051.pdf#page=15)
 
 ## Sources
 
