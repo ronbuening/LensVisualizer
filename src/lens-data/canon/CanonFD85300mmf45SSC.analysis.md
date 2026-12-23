@@ -138,7 +138,7 @@ The Japanese publication prints the subtraction in (3) as positive member minus 
 
 ## Model Scope
 
-Canon’s brochure supplies the rim outlines. The patent calls the diaphragm stationary and places it just in front of or behind Group IV. The ratios of the printed Seidel coefficients put it 4.00 mm behind r20 at all three zoom positions, and the brochure draws it at 3.8 to 3.9 mm. The iris opening is calculated for f/4.5. The clear radii at r7 and r8 are reduced to maintain clearance, with flat lands out to the drawn 21.2 mm, and three nearby clear radii are slightly larger than the drawn edges to transmit the axial bundle. A second fixed opening, approximately 13.0 mm behind r26, appears in the brochure but is absent from the patent prescription and omitted from the model. [Canon, _Objective_, p. 15](https://www.pacificrimcamera.com/rl/04051/04051.pdf#page=15)
+Canon’s brochure supplies the rim outlines. Both patents place the diaphragm just in front of or behind Group IV, and the British specification calls it stationary. The ratios of the printed Seidel coefficients put it 4.00 mm behind r20 at all three zoom positions, and the brochure draws it at 3.8 to 3.9 mm. The iris opening is calculated for f/4.5. The clear radii at r7 and r8 are reduced to maintain clearance, with flat lands out to the drawn 21.2 mm, and three nearby clear radii are slightly larger than the drawn edges to transmit the axial bundle. A second fixed opening, approximately 13.0 mm behind r26, appears in the brochure but is absent from the patent prescription and omitted from the model. [Canon, _Objective_, p. 15](https://www.pacificrimcamera.com/rl/04051/04051.pdf#page=15)
 
 ## Sources
 
