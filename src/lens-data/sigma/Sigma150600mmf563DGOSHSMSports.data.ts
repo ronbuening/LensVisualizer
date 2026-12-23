@@ -3,15 +3,16 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * JP 2015-203827 A, Numerical Example 1, pp. 14–16 and Fig. 1, by Noriyuki Ogasawara for Sigma Corporation.
  * This is the closest published design to Sigma's Sports lens. The 24 elements in 16 groups, FLD and SLD
- * positions, and iris size agree with Sigma's section. Axial vertices differ by 0.19 mm RMS, with a maximum
- * of 0.60 mm at L1. The section draws the first air gap at about 3.3 mm versus 4.02 mm, and L2 has different
- * curvatures from all six patent examples. The production prescription differs from the published designs.
+ * positions, and iris size agree with Sigma's section. Axial vertices differ by 0.20 mm RMS, with a maximum
+ * of 0.58 mm at L1. The section draws the first air gap at about 3.3 mm versus 4.02 mm, and L2 has different
+ * curvatures from all six patent examples. Sigma's section differs from every published example.
  * The unscaled design spans 154.59–583.65 mm at f/5.06–6.49 versus the marketed 150–600 mm at f/5–6.3.
  * The 154.59, 269.96 and 583.65 mm rows, spherical radii, spacings and d-line glass data are printed.
  * At the 35 calculated zoom positions, G2 is fixed, G1/G3/G4 move linearly between printed positions,
  * and G5 is solved to keep the paraxial image within 0.02 mm of the image plane.
- * The printed f-numbers imply an iris radius of about 10.34 mm. Clear radii follow Sigma's section and
- * Fig. 1. A 98.5% gap-sag allowance retains the near-contact rims at S10/S11, S24/S25 and S38/S39.
+ * The printed f-numbers imply an iris radius of about 10.34 mm. Clear radii and lands follow Sigma's
+ * section, corrected for its 1% compression across the axis, and Fig. 1. A 98.5% gap-sag allowance
+ * retains the near-contact rims at S10/S11, S24/S25 and S38/S39.
  * The patent shifts G2b laterally for stabilization and specifies G5 alone moving toward the image to focus.
  * The printed spacings are for infinity. Near positions and G5 travel are calculated to Sigma's 2.60 m minimum
  * at each zoom position. D33 opens by the same amount by which BF closes, holding the image plane fixed.
@@ -365,47 +366,47 @@ const LENS_DATA = {
     },
   ],
   surfaces: [
-    { label: "1", R: 481.7525, d: 3, sd: 48, medium: 1 },
-    { label: "2", R: 198.6329, d: 4.0183, sd: 46.9, rimExtensionSd: 48 },
-    { label: "3", R: 358.8891, d: 8.8572, sd: 47.8, medium: 2 },
-    { label: "4", R: -355.7759, d: 0.15, sd: 47.8 },
-    { label: "5", R: 130.478, d: 11.3725, sd: 47.4, medium: 3 },
-    { label: "6", R: 5914.4913, sd: 47.4 },
-    { label: "7", R: -3492.1288, d: 1.2, sd: 16.6, medium: 4 },
-    { label: "8", R: 199.0207, d: 7.9584, sd: 16.6 },
-    { label: "9", R: -261.465, d: 0.8, sd: 14.8, medium: 5 },
+    { label: "1", R: 481.7525, d: 3, sd: 49, medium: 1 },
+    { label: "2", R: 198.6329, d: 4.0183, sd: 47.35, rimExtensionSd: 48 },
+    { label: "3", R: 358.8891, d: 8.8572, sd: 48.6, medium: 2 },
+    { label: "4", R: -355.7759, d: 0.15, sd: 48.4 },
+    { label: "5", R: 130.478, d: 11.3725, sd: 48, medium: 3 },
+    { label: "6", R: 5914.4913, sd: 48 },
+    { label: "7", R: -3492.1288, d: 1.2, sd: 17, medium: 4 },
+    { label: "8", R: 199.0207, d: 7.9584, sd: 16.8, rimExtensionSd: 17.1 },
+    { label: "9", R: -261.465, d: 0.8, sd: 15, medium: 5 },
     { label: "10", R: 70.868, d: 3.1913, sd: 14.8 },
-    { label: "11", R: -70.5567, d: 0.8, sd: 15, medium: 6 },
-    { label: "12", R: 70.5567, d: 3.1562, sd: 15.2, medium: 7 },
-    { label: "13", R: -539.3451, sd: 15.2 },
-    { label: "14", R: 90.7782, d: 3.2278, sd: 16.4, medium: 8 },
-    { label: "15", R: -348.494, d: 0.15, sd: 16.4 },
-    { label: "16", R: 64.3291, d: 3.3629, sd: 16.2, medium: 9 },
-    { label: "17", R: 539.6359, d: 0.7294, sd: 16.2 },
-    { label: "18", R: 51.6072, d: 6.6909, sd: 15, medium: 10 },
-    { label: "19", R: -89.3779, d: 1, sd: 15, medium: 11 },
-    { label: "20", R: 193.2822, d: 4.0649, sd: 15.5, medium: 12 },
-    { label: "21", R: -147.5437, d: 1.569, sd: 15.5 },
-    { label: "22", R: 34.124, d: 4.6996, sd: 12.4, medium: 13 },
-    { label: "23", R: -1023.3555, d: 0.9, sd: 12.3, medium: 14 },
-    { label: "24", R: 28.9467, d: 3.4543, sd: 11.7, rimExtensionSd: 13.2 },
-    { label: "25", R: -57.9952, d: 0.9, sd: 11, medium: 15 },
-    { label: "26", R: 215.7552, d: 2.3577, sd: 12.4, medium: 16 },
-    { label: "27", R: -91.7648, d: 2, sd: 12.1 },
+    { label: "11", R: -70.5567, d: 0.8, sd: 15.2, rimExtensionSd: 15.5, medium: 6 },
+    { label: "12", R: 70.5567, d: 3.1562, sd: 15.4, medium: 7 },
+    { label: "13", R: -539.3451, sd: 15.4 },
+    { label: "14", R: 90.7782, d: 3.2278, sd: 16.6, medium: 8 },
+    { label: "15", R: -348.494, d: 0.15, sd: 16.6 },
+    { label: "16", R: 64.3291, d: 3.3629, sd: 16.5, medium: 9 },
+    { label: "17", R: 539.6359, d: 0.7294, sd: 16.5 },
+    { label: "18", R: 51.6072, d: 6.6909, sd: 15.2, medium: 10 },
+    { label: "19", R: -89.3779, d: 1, sd: 15.1, medium: 11 },
+    { label: "20", R: 193.2822, d: 4.0649, sd: 15.7, medium: 12 },
+    { label: "21", R: -147.5437, d: 1.569, sd: 15.7 },
+    { label: "22", R: 34.124, d: 4.6996, sd: 12.55, medium: 13 },
+    { label: "23", R: -1023.3555, d: 0.9, sd: 12.45, medium: 14 },
+    { label: "24", R: 28.9467, d: 3.4543, sd: 11.8, rimExtensionSd: 13.35 },
+    { label: "25", R: -57.9952, d: 0.9, sd: 11.1, rimExtensionSd: 11.35, medium: 15 },
+    { label: "26", R: 215.7552, d: 2.3577, sd: 12.55, medium: 16 },
+    { label: "27", R: -91.7648, d: 2, sd: 12.25 },
     { label: "STO", R: "flat" },
-    { label: "29", R: 78.5867, d: 3.4125, sd: 11.7, medium: 17 },
-    { label: "30", R: -59.9898, d: 0.15, sd: 11.9 },
-    { label: "31", R: 37.3123, d: 4.3027, sd: 11.1, medium: 18 },
-    { label: "32", R: -56.5416, d: 0.9, sd: 11.1, medium: 19 },
-    { label: "33", R: 315.8381, sd: 11.1 },
-    { label: "34", R: 75.3458, d: 0.8, sd: 10.7, medium: 20 },
-    { label: "35", R: 26.1306, d: 5.3276, sd: 10.2, rimExtensionSd: 10.7 },
-    { label: "36", R: 255.6785, d: 2.5624, sd: 10.9, medium: 21 },
-    { label: "37", R: -57.2849, d: 0.8, sd: 10.9, medium: 22 },
+    { label: "29", R: 78.5867, d: 3.4125, sd: 11.8, medium: 17 },
+    { label: "30", R: -59.9898, d: 0.15, sd: 12 },
+    { label: "31", R: 37.3123, d: 4.3027, sd: 11.2, medium: 18 },
+    { label: "32", R: -56.5416, d: 0.9, sd: 11.2, medium: 19 },
+    { label: "33", R: 315.8381, sd: 11.2 },
+    { label: "34", R: 75.3458, d: 0.8, sd: 10.8, medium: 20 },
+    { label: "35", R: 26.1306, d: 5.3276, sd: 10.3, rimExtensionSd: 10.8 },
+    { label: "36", R: 255.6785, d: 2.5624, sd: 11, medium: 21 },
+    { label: "37", R: -57.2849, d: 0.8, sd: 11, medium: 22 },
     { label: "38", R: 298.2516, d: 2.2898, sd: 11.6 },
-    { label: "39", R: -34.6488, d: 1.8081, sd: 11.9, rimExtensionSd: 12.9, medium: 23 },
-    { label: "40", R: 34.6488, d: 5.7346, sd: 13.4, medium: 24 },
-    { label: "41", R: -66.6029, sd: 13.2 },
+    { label: "39", R: -34.6488, d: 1.8081, sd: 12, rimExtensionSd: 12.9, medium: 23 },
+    { label: "40", R: 34.6488, d: 5.7346, sd: 13.55, medium: 24 },
+    { label: "41", R: -66.6029, sd: 13.35 },
   ],
   zoom: {
     stations: [
@@ -672,7 +673,7 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { fStops: [5.06, 5.6, 6.3, 8, 11, 16, 22], maxFNumber: 22, blades: 9, bladeRoundedness: 1 },
+  aperture: { fStops: [5, 5.6, 6.3, 8, 11, 16, 22], maxFNumber: 22, blades: 9, bladeRoundedness: 1 },
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "6" },
     { text: "G2a", fromSurface: "7", toSurface: "8" },
