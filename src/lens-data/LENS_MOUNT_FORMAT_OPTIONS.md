@@ -33,6 +33,7 @@ while the catalog is being backfilled, but when present it must be a non-empty a
 | `mamiya-ze` | Mamiya ZE | Mamiya’s electronic bayonet for the Sekor E and EF lens families. |
 | `miranda-bayonet` | Miranda Bayonet | The external Miranda SLR bayonet used by Auto Miranda and Auto EC lenses. |
 | `pentacon-six` | Pentacon Six / Praktisix | The medium-format bayonet shared by Praktisix and Pentacon six lenses. |
+| `pentina` | Pentina | Plug-in bayonet of the Dresden Pentina leaf-shutter SLRs, sold from 1961; usually pairs with `135-full-frame`. |
 | `praktica-b` | Praktica B | The Praktica B bayonet used by PRAKTICAR lenses. |
 | `voigtlander-prominent` | Voigtländer Prominent | Voigtländer’s interchangeable lens system for the postwar Prominent rangefinder. |
 | `werra` | Werra | Carl Zeiss Jena Werra rangefinder bayonet, from the Werra III of 1958; usually pairs with `135-full-frame`. |
