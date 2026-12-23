@@ -20,7 +20,7 @@ The 41 surface rows, including the iris, agree with the printed radii, thickness
 
 The back-focus row compares the printed image gaps with the paraxial back focal distances. The total tracks use the printed image plane. The five group and two subgroup focal lengths agree with the printed values. Surface geometry clears throughout the zoom. The wide-open axial beam and the chief ray at 21.65 mm image height clear at all 38 zoom positions. Oblique marginal rays are partly vignetted.
 
-The calculated spherical aberration, field curves and distortion agree with Fig. 2 at the three printed zoom positions. In Fig. 2 the solid curve labelled ΔS follows the calculated meridional focus and the dashed curve labelled ΔM the sagittal focus, the reverse of the usual labels.
+The calculated spherical aberration, field curves and distortion agree with Fig. 2 at the three printed zoom positions. In Fig. 2 the solid curve labelled ΔS follows the calculated meridional focus and the dashed curve labelled ΔM the sagittal focus, the reverse of the usual labels. The transverse plots in Figs. 3–4, with the stabilizing shifts of 0.44, 0.59 and 0.90 mm, follow the calculated trends as far as their print quality allows.
 
 ## Values Not Printed in the Patent
 

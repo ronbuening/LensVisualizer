@@ -18,7 +18,7 @@ Sigma announced the S014 Sports lens on September 12, 2014, and sales in Japan b
 
 ## Optical Architecture
 
-The five optical groups have positive, negative, positive, positive and negative power. G3–G5 make up the combined positive rear assembly Gr. All surfaces are spherical. Six cemented doublets and one cemented triplet account for the eight shared interfaces in the 24-element section. The transition from wide to telephoto opens the G1–G2 space by 90.47 mm and closes the spaces between G2 and G3, the iris and G4, and G4 and G5. G2 stays axially fixed relative to the image. The other groups move toward the object as focal length increases. [Patent, Fig. 1 and pp. 15–16](https://patents.google.com/patent/JP2015203827A/en)
+The design is a five-group telephoto zoom with a positive front group. The five groups have positive, negative, positive, positive and negative power. G3–G5 make up the combined positive rear assembly Gr. All surfaces are spherical. Six cemented doublets and one cemented triplet account for the eight shared interfaces in the 24-element section. The transition from wide to telephoto opens the G1–G2 space by 90.47 mm and closes the spaces between G2 and G3, the iris and G4, and G4 and G5. G2 stays axially fixed relative to the image, which the patent recommends because it simplifies the stabilizer's wiring and the zoom mechanism. The other groups move toward the object as focal length increases. [Patent, Fig. 1 and pp. 15–16](https://patents.google.com/patent/JP2015203827A/en)
 
 | Group | Elements | Printed focal length (mm) | Function                                                        |
 | ----- | -------- | ------------------------: | --------------------------------------------------------------- |
@@ -142,7 +142,7 @@ The rear doublet combines a low-dispersion negative element with a positive rear
 
 ## Glass Identification
 
-All 24 elements use d-line index and Abbe-number pairs from the patent. The model's Hoya catalog equivalents supply the wavelength dependence, with production glass suppliers and melts unconfirmed. In G1, the FLD-marked L2 and L3 combine strong positive power with νd = 95.10. The SLD-marked L10 and L12 surround the negative center of the G3 triplet. The third SLD position is the negative L23 in the rear focusing group. [Patent, ¶0111 and p. 15](https://patents.google.com/patent/JP2015203827A/en) · [Sigma construction drawing](https://www.sigma-global.com/lenses/s014_150_600_5_63_specification_01_01.jpg)
+All 24 elements use d-line index and Abbe-number pairs from the patent. The model's Hoya catalog equivalents supply the wavelength dependence, with production glass suppliers and melts unconfirmed. In G1, the FLD-marked L2 and L3 combine strong positive power with νd = 95.10. The SLD-marked L10 and L12 surround the negative center of the G3 triplet. The third SLD position is the negative L23 in the rear focusing group, cemented to L24. G2b is corrected for color on its own so that its sideways shift does not add lateral color. [Patent, ¶0111 and p. 15](https://patents.google.com/patent/JP2015203827A/en) · [Sigma construction drawing](https://www.sigma-global.com/lenses/s014_150_600_5_63_specification_01_01.jpg)
 
 | Hoya equivalent | Printed nd | Printed νd | Elements      |
 | --------------- | ---------: | ---------: | ------------- |
@@ -166,7 +166,7 @@ All 24 elements use d-line index and Abbe-number pairs from the patent. The mode
 
 ## Focus Mechanism
 
-The patent prints infinity spacings and specifies that G5 moves toward the image for closer focus. The model calculates the near positions and travel at each zoom setting using Sigma's 2.60 m minimum, measured from the image plane. The gap in front of G5 grows by the same amount that the gap behind it shrinks. The iris and the other groups stay in place during focusing, and the calculation preserves each zoom row's infinity focus offset. [Patent, ¶0074](https://patents.google.com/patent/JP2015203827A/en) · [Sigma Sports specifications](https://www.sigma-global.com/en/lenses/s014_150_600_5_63/?tab=specification)
+Sigma's catalogue lists the production lens with rear focusing and a Hyper Sonic Motor. The patent prints infinity spacings and specifies that G5 moves toward the image for closer focus. The model calculates the near positions and travel at each zoom setting using Sigma's 2.60 m minimum, measured from the image plane. The gap in front of G5 grows by the same amount that the gap behind it shrinks. The iris and the other groups stay in place during focusing, and the calculation preserves each zoom row's infinity focus offset. [Patent, ¶0074](https://patents.google.com/patent/JP2015203827A/en) · [Sigma Sports specifications](https://www.sigma-global.com/en/lenses/s014_150_600_5_63/?tab=specification) · [Sigma Lens Catalogue, p. 27](https://www.sigma-global.com/en/support/download/SIGMA_LensCatalogue_22Spring_EN.pdf#page=27)
 
 | Printed focal length | G5 travel at 2.60 m | Calculated magnification |
 | --------------------: | ------------------: | ------------------------: |

@@ -42,6 +42,6 @@ The patent's 103.98 mm statement and the prescription's 104.10 mm calculation di
 ## Remaining Questions
 
 - The production prescription, factory clear diameters, diaphragm geometry and focusing cam profile remain undocumented.
-- At infinity the traced meridional focus at full field is about +0.02 mm from the film plane, where Fig. 2 shows about −0.08 mm. The sagittal curve, the axial curve and the distortion agree with the figure. No single printed value accounts for the difference.
+- At infinity the traced meridional focus at full field is about +0.02 mm from the film plane, where Fig. 2 shows about −0.08 mm. The sagittal curve, the axial curve and the distortion agree with the figure. No single printed value accounts for the difference. At 1:1 the traced sagittal and meridional curves, measured from the axial focus, end near −0.41 and −0.59 mm, close to the two curves in Fig. 3 with their line styles exchanged.
 - The cause of the focal-length difference, the three mismatched entries in Kiron's distance table and the original glass melts remain unknown.
 - The inventor's given-name reading is unconfirmed.
