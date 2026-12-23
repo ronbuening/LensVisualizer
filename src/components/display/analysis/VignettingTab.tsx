@@ -8,11 +8,13 @@
 
 import { useMemo } from "react";
 import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
-import { createAnalysisRequest } from "../../../optics/analysis.js";
+import { createAnalysisRequest, isFocusedNear } from "../../../optics/analysis.js";
 import {
+  MOVED_INFINITY_OBJECT_NOTE,
   vignettingAnnulusCoverage,
   formatAnnulusCoverage,
   vignettingCoverageNote,
+  vignettingObjectNote,
   vignettingUnavailableNote,
 } from "./vignettingCoverage.js";
 import HelpTooltipButton from "../../controls/HelpTooltipButton.js";
@@ -73,7 +75,13 @@ export default function VignettingTab({
 function MovedVignettingContent({ request, t }: { request: AnalysisRequest; t: Theme }) {
   const { data: analysis } = useAnalysisJob("computePerspectiveVignettingAnalysis", request);
   if (analysis === undefined) return <AnalysisPending t={t} />;
-  return <PerspectiveVignettingView analysis={analysis} t={t} />;
+  return (
+    <PerspectiveVignettingView
+      analysis={analysis}
+      note={isFocusedNear(request.preparedGeometry) ? MOVED_INFINITY_OBJECT_NOTE : null}
+      t={t}
+    />
+  );
 }
 
 interface CenteredVignettingContentProps {
@@ -124,6 +132,7 @@ function CenteredVignettingContent({
   const failed = samples.reduce((sum, sample) => sum + sample.failedCount, 0);
   const coverageNote =
     sentences([
+      vignettingObjectNote(curve),
       vignettingCoverageNote(curve),
       formatAnnulusCoverage(vignettingAnnulusCoverage(curve, "relativeIllumination")),
     ]) || null;

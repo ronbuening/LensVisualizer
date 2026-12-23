@@ -78,6 +78,8 @@ export const compare = {
   "compare.basis.rectilinear": "rektilineare Referenz",
   "compare.basis.equidistant": "äquidistante Referenz",
   "compare.basis.equisolid": "flächentreue Referenz",
+  "compare.basis.infinityObject": "Objekt im Unendlichen",
+  "compare.basis.focusedObject": "Objekt in der Fokusentfernung",
   "compare.zonalSa": "Zonale SA über die Ringzone ({ranges})",
   "compare.zonalSaOther": "{zonal} / {label} ({side})",
   "compare.reason.movement": "Bei aktivem Shift oder Tilt nicht berechnet.",

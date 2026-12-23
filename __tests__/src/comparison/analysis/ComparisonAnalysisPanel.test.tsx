@@ -468,6 +468,27 @@ describe("ComparisonAnalysisPanel", () => {
     expect(within(figure).getByText("Unvignetted")).toBeTruthy();
   });
 
+  it.each(["vignetting", "summary"] as const)("notes a near-focused mirror traced from infinity in %s", (tab) => {
+    const mirror = build(MovingCassegrain);
+    const refractive = buildSimplePositiveElementLens("near-focus-refractive");
+    const { store } = renderPanel(mirror, refractive, {
+      analysisDrawerTab: tab,
+      analysisPresentation: "overlay",
+    });
+    const publish = (focusT: number) =>
+      act(() => {
+        store.publish("a", { ...feedFor(mirror, focusT), currentPhysStopSD: mirror.stopPhysSD });
+        store.publish("b", feedFor(refractive, focusT));
+      });
+    publish(0);
+    if (tab === "summary") fireEvent.click(screen.getByRole("button", { name: "More metrics" }));
+    const note = /Mirror and centrally obstructed lenses are still traced with an object at infinity/;
+    expect(screen.getByRole("row", { name: /^Edge relative illumination/ })).toBeTruthy();
+    expect(screen.queryByText(note)).toBeNull();
+    publish(1);
+    expect(screen.getAllByText(note)).toHaveLength(1);
+  });
+
   it("compares a zone-mean mirror curve with a refractive chief-ray curve", () => {
     const refractive = buildSimplePositiveElementLens("workspace-a");
     const mirror = build(LENS_CATALOG["nikon-reflex-nikkor-1000mm-f11"]);

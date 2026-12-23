@@ -5,6 +5,7 @@
  * they are requested only once More metrics is opened.
  */
 import { useState } from "react";
+import { vignettingObjectNote } from "../../components/display/analysis/vignettingCoverage.js";
 import { AnalysisNotice } from "../../components/layout/lensDiagram/AnalysisDrawerContent.js";
 import { analysisSectionAvailability, type AnalysisSectionId } from "../../optics/analysis.js";
 import { annularStopZone, wideOpenStopAtZoom } from "../../optics/optics.js";
@@ -42,6 +43,14 @@ export default function SummaryComparison({ a, b, t }: ComparisonTabProps) {
     ...column.session.notices,
     ...(column.session.guard ? [column.session.guard.text] : []),
   ]);
+
+  const heavyNotices = [
+    { side: "A", name: names.lensA, vignetting: heavyA.vignetting },
+    { side: "B", name: names.lensB, vignetting: heavyB.vignetting },
+  ].flatMap(({ side, name, vignetting }) => {
+    const note = vignetting && vignettingObjectNote(vignetting);
+    return note ? [`${side} · ${name}: ${note}`] : [];
+  });
 
   return (
     <ComparisonTabFrame
@@ -85,12 +94,19 @@ export default function SummaryComparison({ a, b, t }: ComparisonTabProps) {
                 {msg(more ? "compare.table.less" : "compare.table.more")}
               </button>
               {more ? (
-                <ComparisonMetricsTable
-                  rows={buildHeavyScorecardRows(heavyA, heavyB)}
-                  caption={msg("compare.table.heavy")}
-                  t={t}
-                  {...names}
-                />
+                <>
+                  {heavyNotices.map((notice) => (
+                    <AnalysisNotice key={notice} t={t}>
+                      {notice}
+                    </AnalysisNotice>
+                  ))}
+                  <ComparisonMetricsTable
+                    rows={buildHeavyScorecardRows(heavyA, heavyB)}
+                    caption={msg("compare.table.heavy")}
+                    t={t}
+                    {...names}
+                  />
+                </>
               ) : null}
             </>
           ),

@@ -85,6 +85,9 @@ export const compare = {
   "compare.basis.rectilinear": "rectilinear reference",
   "compare.basis.equidistant": "equidistant reference",
   "compare.basis.equisolid": "equisolid-angle reference",
+  /* Where the rays of a vignetting curve start. */
+  "compare.basis.infinityObject": "object at infinity",
+  "compare.basis.focusedObject": "object in focus",
   /* Spherical aberration of a lens with an obstructed stop; {ranges} lists the radii the light passes. */
   "compare.zonalSa": "Zonal SA across the annulus ({ranges})",
   "compare.zonalSaOther": "{zonal} / {label} ({side})",
