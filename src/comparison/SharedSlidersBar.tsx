@@ -29,7 +29,7 @@
  */
 
 import { useCallback, useEffect } from "react";
-import { formatSharedFocusDist, sharedFNumber } from "./comparisonSliders.js";
+import { formatSharedFocusDist, fToStopdownT, sharedFNumber } from "./comparisonSliders.js";
 import type { FocusPairResult, AperturePairResult, ZoomPairResult, MovementPairResult } from "./comparisonSliders.js";
 import {
   formatDist,
@@ -200,8 +200,7 @@ export default function SharedSlidersBar({
     ...(showZoomCPHigh && zoomPair?.commonPointHigh != null ? [zoomPair.commonPointHigh] : []),
   ];
   const quickStopSelect = (value: number) => {
-    const stopT = Math.log(value / widerFOPEN) / Math.log(sharedMaxFstop / widerFOPEN);
-    onSharedStopdownChange(Math.max(0, Math.min(1, stopT)), true);
+    onSharedStopdownChange(fToStopdownT(value, widerFOPEN, sharedMaxFstop), true);
     handlePointerUp();
   };
   const handleSharedShiftChange = (value: number) => {
