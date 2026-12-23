@@ -41,7 +41,7 @@ Canon lists 15 elements in 11 air-separated groups, f/4.5 to f/22, eight blades,
 
 An earlier infinity-only model had no finite focus settings. The calculated spacings now extend to Canon’s 2.5 m minimum distance. The earlier clear radii were estimates, including 37.5 and 39.5 mm for the front doublet and singlet and 23 mm in Group III. Canon’s section places the front rims at 36.8 and 35.1 mm and most Group III rims at 20.5–21.0 mm. Both versions place the film at the same 103.8441 mm gap from r26.
 
-L11 uses the S-FTM16 (Ohara) dispersion curve. Its Abbe number differs from the printed 35.29 by +0.020. All 15 elements have catalog equivalents within 0.0001 in d-line index and 0.15 in Abbe number.
+L11 uses the S-FTM16 (Ohara) dispersion curve. Its Abbe number differs from the printed 35.29 by +0.020. All 15 elements have catalog equivalents within 0.0001 in d-line index and 0.15 in Abbe number. L4 and L5 use S-LAL8 (Ohara). Over 15 points read from the g-line curves in Figs. 2A–2C it leaves an RMS difference of 0.021 mm, against 0.046 mm with LAC8 (Hoya). For L14, S-BAH10 (Ohara) and BAF10 (Hoya) fit equally well.
 
 ## Remaining Questions
 

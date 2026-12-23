@@ -47,13 +47,13 @@ The air-spaced meniscus adds positive power to the front assembly and moves with
 
 ### L4 — Biconcave Negative
 
-nd = 1.71300, νd = 53.98. Glass equivalent LAC8 (Hoya). f = −96.20 mm.
+nd = 1.71300, νd = 53.98. Glass equivalent S-LAL8 (Ohara). f = −96.20 mm.
 
 The leading singlet in Group II adds negative power. Its more strongly curved rear surface faces the concave front surface of L5 across a 5.50 mm axial air gap.
 
 ### L5 and L6 — Variator doublet
 
-- **L5, Biconcave Negative.** nd = 1.71300, νd = 53.98. Glass equivalent LAC8 (Hoya). f = −53.06 mm. This is the stronger negative element in the variator. Its rear face is cemented to L6.
+- **L5, Biconcave Negative.** nd = 1.71300, νd = 53.98. Glass equivalent S-LAL8 (Ohara). f = −53.06 mm. This is the stronger negative element in the variator. Its rear face is cemented to L6.
 - **L6, Biconvex Positive.** nd = 1.80518, νd = 25.43. Glass equivalent PBH6 (Ohara). f = +79.44 mm. The dense flint balances color in the net negative pair, consistent with the patent’s dispersion condition for Group II.
 
 ### L7 — Biconvex Positive
@@ -98,13 +98,13 @@ The last meniscus faces the subject with its concave surface and adds positive p
 
 ## Glass Identification
 
-The patent prints d-line indices and Abbe numbers. Catalog glasses supply dispersion curves at those coordinates. The production glass suppliers remain unknown.
+The patent prints d-line indices and Abbe numbers. Catalog glasses supply dispersion curves at those coordinates. The production glass suppliers remain unknown. For L4 and L5 both Ohara S-LAL8 and Hoya LAC8 match the printed pair, and S-LAL8 follows the g-line curves in Figs. 2A–2C more closely.
 
 | Catalog glass   | Elements           | Printed nd | Printed νd |
 | --------------- | ------------------ | ---------: | ---------: |
 | S-TIH1 (Ohara)  | L1                 |    1.71736 |      29.51 |
 | S-BAL35 (Ohara) | L2, L3, L7–L9, L13 |    1.58913 |      61.11 |
-| LAC8 (Hoya)     | L4, L5             |    1.71300 |      53.98 |
+| S-LAL8 (Ohara)  | L4, L5             |    1.71300 |      53.98 |
 | PBH6 (Ohara)    | L6, L10            |    1.80518 |      25.43 |
 | S-FTM16 (Ohara) | L11                |    1.59270 |      35.29 |
 | S-BSM18 (Ohara) | L12                |    1.63854 |      55.38 |
