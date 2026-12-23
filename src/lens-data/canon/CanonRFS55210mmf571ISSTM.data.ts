@@ -383,7 +383,7 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { fStops: [5, 5.6, 6.3, 7.1, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 7, bladeRoundedness: 1 },
+  aperture: { fStops: [5, 5.6, 6.3, 7.1, 8, 11, 16, 22, 32], maxFNumber: [22, 32], blades: 7, bladeRoundedness: 1 },
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "3" },
     { text: "G2 (IS)", fromSurface: "4", toSurface: "6" },
