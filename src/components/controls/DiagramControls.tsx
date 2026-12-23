@@ -15,9 +15,10 @@ import {
   formatFNumber,
   marketedApertureNote,
   marketedCloseFocusNote,
+  maxFstopAtZoom,
   showsParaxialWorkingFNumber,
 } from "../../optics/optics.js";
-import type { ParaxialWorkingFNumberResult } from "../../optics/optics.js";
+import type { MarketedEnds, ParaxialWorkingFNumberResult } from "../../optics/optics.js";
 import { fisheyeProjectionFocalLengthAtZoom, isFisheyeProjection } from "../../optics/projection.js";
 import {
   closeFocusAtZoom,
@@ -114,8 +115,9 @@ function signed(value: number, digits: number, unit: string) {
 }
 
 /** The maker's figure in words, or no note where there is none to name. */
-function marketedNote(value: string) {
-  return value && msg("viewer.marketed", { value });
+function marketedNote(figure: string | MarketedEnds) {
+  if (typeof figure !== "string") return msg("viewer.marketedEnds", { wide: figure.wide, tele: figure.tele });
+  return figure && msg("viewer.marketed", { value: figure });
 }
 
 const MOTION_CHART_LABEL: Record<GroupMovementMode, string> = {
@@ -319,11 +321,12 @@ export default function DiagramControls({
     showEffectiveAperture && showsParaxialWorkingFNumber(paraxialWorkingFNum, fNumber)
       ? ` (${msg("viewer.aperture.working", { value: formatParaxialWorkingFNumber(paraxialWorkingFNum) })})`
       : "";
+  const currentMaxFstop = maxFstopAtZoom(zoomT, L);
   const availableFStops = useMemo(
-    () => [currentFOPEN, ...L.fstopSeries.filter((value) => value > currentFOPEN + 0.001 && value <= L.maxFstop)],
-    [L, currentFOPEN],
+    () => [currentFOPEN, ...L.fstopSeries.filter((value) => value > currentFOPEN + 0.001 && value <= currentMaxFstop)],
+    [L, currentFOPEN, currentMaxFstop],
   );
-  const hasApertureRange = L.maxFstop > currentFOPEN + 0.15;
+  const hasApertureRange = currentMaxFstop > currentFOPEN + 0.15;
   const showApertureControl = hasApertureRange || availableFStops.length > 1;
   const varReadouts = useStableReadouts(focusExpanded ? focusGapReadouts : EMPTY_READOUTS);
   const aberrationReadouts = useStableReadouts(aberrationGapReadouts);
@@ -698,7 +701,7 @@ export default function DiagramControls({
           disabledReason={APERTURE_LOCK_REASON}
           onChange={handleStopdownChange}
           minLabel={`f/${formatFNumber(currentFOPEN)}`}
-          maxLabel={`f/${L.maxFstop}`}
+          maxLabel={`f/${L.zoomMaxFstops ? formatFNumber(currentMaxFstop) : L.maxFstop}`}
           flexBasis="220px"
           collapsible={true}
           expanded={apertureExpanded}
@@ -795,6 +798,7 @@ export default function DiagramControls({
       fNumber,
       paraxialWorkingNote,
       currentFOPEN,
+      currentMaxFstop,
       patentPositions,
       stopdownT,
       handlePointerUp,

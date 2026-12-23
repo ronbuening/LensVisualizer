@@ -434,8 +434,9 @@ focus policy independently by default; a persisted control can instead hold the 
 once its focus is available on the first partial result. Held shifts are part of both worker cache keys.
 `mtfComparisonFNumbers` shares the attainable stops between the tab, select and aperture sweep: standard full stops
 through f/128 slower than the charted aperture (a gap greater than 0.05 f-number for rounded labels), with the exact
-bound `stop <= L.maxFstop`, the slider's minimum aperture. The minimum itself is also offered when it is within
-f/1–f/128, slower than the charted aperture by more than 0.05, and more than 0.05 from every returned attainable
+bound `stop <= maxFstopAtZoom(zoomT, L)`, the minimum aperture at the charted zoom position. Where the maker states
+that minimum (`statedMaxFstopAtZoom`: everywhere, or at the zoom ends when they differ), it is also offered when it is
+within f/1–f/128, slower than the charted aperture by more than 0.05, and more than 0.05 from every returned attainable
 full stop. A minimum just below a full stop is offered exactly; the unattainable full stop stays excluded. The
 preference defaults to f/8. In Advanced, a stored stop outside this list disables the overlay without substitution or preference
 changes; its disabled toggle's title explains the aperture-range requirement. Advanced reveals the comparison aperture

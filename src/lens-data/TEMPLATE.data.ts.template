@@ -208,7 +208,7 @@ const LENS_DATA = {
     nominalFNumber: 1.85, // the source's design f-number, not the marketed one; sizes the stop. A variable-aperture
     //                       zoom states it on each station instead.
     fStops: [1.8, 2, 2.8, 4, 5.6, 8, 11, 16], // REQUIRED: f-stop quick-select values
-    // maxFNumber: 22,                // optional (default 16)
+    // maxFNumber: 22,                // optional (default 16); [22, 32] on a zoom that stops down to f/22 wide, f/32 tele
     // blades: 9,                     // optional; reserved for polygonal bokeh
     // bladeRoundedness: 0.5,         // optional 0–1; 0 = straight, 1 = circular
   },

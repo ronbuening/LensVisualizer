@@ -80,11 +80,13 @@ export function mtfFieldFractions(stepPercent: number): number[] {
 /**
  * The zoom sweep and comparison f-numbers every listed lens supports.
  *
- * @param lenses - each lens with its marked f-number
+ * @param lenses - each lens with its marked f-number and normalized zoom position
  * @returns options for one control row over all of them
  */
-export function mtfSharedOptions(lenses: ReadonlyArray<{ L: RuntimeLens; fNumber?: number }>): MtfSharedOptions {
-  const stops = lenses.map(({ L, fNumber }) => mtfComparisonFNumbers(fNumber, L.maxFstop));
+export function mtfSharedOptions(
+  lenses: ReadonlyArray<{ L: RuntimeLens; fNumber?: number; zoomT: number }>,
+): MtfSharedOptions {
+  const stops = lenses.map(({ L, fNumber, zoomT }) => mtfComparisonFNumbers(fNumber, L, zoomT));
   return {
     zoomSweepAvailable: lenses.every(({ L }) => L.isZoom && !isFiniteOnlyFocus(L)),
     comparisonFNumbers: (stops[0] ?? []).filter((stop) => stops.every((list) => list.includes(stop))),
@@ -182,7 +184,7 @@ export default function useMtfTabModel({
     movementActive,
     shared?.diffractionUnavailable,
   );
-  const comparisonFNumbers = shared?.comparisonFNumbers ?? mtfComparisonFNumbers(fNumber, L.maxFstop);
+  const comparisonFNumbers = shared?.comparisonFNumbers ?? mtfComparisonFNumbers(fNumber, L, preparedState.zoomT);
   const comparisonFNumber = preferences.comparisonFNumber;
   const comparisonAvailable = comparisonFNumbers.includes(comparisonFNumber);
   const comparisonAperture = `f/${comparisonFNumber}`;

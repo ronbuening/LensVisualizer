@@ -22,6 +22,7 @@ import {
 } from "../../../../src/optics/prescription/toLensDataV2.js";
 import type { LensDataV2Input, TeleconverterDataV2Input } from "../../../../src/types/lensDataV2.js";
 import type { LensDataInput } from "../../../../src/types/optics.js";
+import { zoomSmallestApertureFile } from "../testLensFixtures.js";
 import { FIXTURE_PAIRS, MAXIMAL_ZOOM, reversed, type FixturePair } from "./ingestV2Fixtures.js";
 
 function pairOf(family: string): Extract<FixturePair, { kind: "lens" }> {
@@ -236,6 +237,15 @@ describe("V2 view", () => {
     } else {
       expect(() => toLensDataInput(ingested)).toThrow("V1 cannot represent a finite focus range");
     }
+  });
+
+  it("round-trips a [wide, tele] smallest aperture, which V1 cannot hold", () => {
+    const file = zoomSmallestApertureFile();
+    const ingested = ingestLens(file, { sources: true });
+    const written = toLensDataV2Input(ingested);
+    expect(written.aperture).toEqual(file.aperture);
+    expect(ingestLens(written, { sources: true })).toEqual(ingested);
+    expect(() => toLensDataInput(ingested)).toThrow("V1 cannot represent a smallest aperture that changes with zoom");
   });
 
   it("copies no function or symbol: the view refuses one as structuredClone does", () => {

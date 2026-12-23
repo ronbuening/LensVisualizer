@@ -80,6 +80,7 @@ export const viewer = {
   "viewer.focus.fixedReason": "촬영 거리가 고정되어 있습니다",
   "viewer.focus.noTravelReason": "초점 이동 데이터가 모델링되어 있지 않습니다",
   "viewer.marketed": "제조사 표기 {value}",
+  "viewer.marketedEnds": "제조사 표기 광각단 {wide} / 망원단 {tele}",
   "viewer.motion": "군 이동",
   "viewer.motion.focus": "초점 조절 시 군 이동 그래프 열기",
   "viewer.motion.zoom": "줌 조작 시 군 이동 그래프 열기",
