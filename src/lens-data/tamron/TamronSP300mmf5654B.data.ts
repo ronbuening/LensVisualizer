@@ -11,10 +11,13 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * 1420 mm and focuses at 1411.9 mm from the film plane using paraxial infinity
  * focus as the reference. Twenty intermediate gaps are calculated.
  *
- * Adaptall-2.com's section places the iris 31.7 mm ahead of surface 8, and
- * its focusing diagram shows the iris staying fixed. The iris radius gives
- * f/5.6 at infinity. Clear radii follow Fig. 3, with the two faces of L1
- * enlarged by 0.9 and 0.6 mm to pass the f/5.6 axial beam.
+ * The iris is not in the prescription. The patent's per-surface aberration
+ * coefficients fix the chief ray and place it 30.0 mm ahead of surface 8. The
+ * published focusing diagram shows it staying fixed. The iris radius gives f/5.6
+ * at infinity. Fig. 4 is captioned f/3.6, but its curve is that of f/5.6.
+ * Clear radii are measured on Fig. 3, corrected for its 6% vertical compression.
+ * L1 is set just inside its drawn edge, which gives the effective f-numbers
+ * printed for the two near settings.
  */
 const LENS_DATA = {
   schema: 2,
@@ -67,7 +70,7 @@ const LENS_DATA = {
       nd: 1.76182,
       vd: 26.6,
       indexReference: "d",
-      glass: "S-TIH14 (OHARA)",
+      glass: "FD140 (HOYA)",
       focalLengthMm: -137.7,
       role: "Balances the positive front element's chromatic power.",
     },
@@ -125,24 +128,24 @@ const LENS_DATA = {
   surfaces: [
     { label: "1", R: 73.67, d: 8.5, sd: 26.1, medium: 1 },
     { label: "2", R: -213.8, d: 12, sd: 25.8 },
-    { label: "3", R: -132.4, d: 2.5, sd: 23.7, medium: 2 },
-    { label: "4", R: 509.3, d: 48.35, sd: 23.7 },
-    { label: "5", R: 75.48, d: 1.5, sd: 17.2, medium: 3 },
-    { label: "6", R: 29.98, d: 6, sd: 16.5, medium: 4 },
-    { label: "7", R: 165.6, sd: 16.5 },
-    { label: "STO", R: "flat", d: 31.7 },
-    { label: "8", R: 80.81, d: 4, sd: 11.3, medium: 5 },
-    { label: "9", R: -142.2, d: 2, sd: 11.3 },
-    { label: "10", R: -143, d: 1.5, sd: 11.3, medium: 6 },
-    { label: "11", R: 48.45, d: 90.5, sd: 11.3 },
+    { label: "3", R: -132.4, d: 2.5, sd: 22.7, rimExtensionSd: 25.2, medium: 2 },
+    { label: "4", R: 509.3, d: 48.35, sd: 25.2 },
+    { label: "5", R: 75.48, d: 1.5, sd: 18.1, medium: 3 },
+    { label: "6", R: 29.98, d: 6, sd: 17.1, medium: 4 },
+    { label: "7", R: 165.6, sd: 17.1 },
+    { label: "STO", R: "flat", d: 30 },
+    { label: "8", R: 80.81, d: 4, sd: 12, medium: 5 },
+    { label: "9", R: -142.2, d: 2, sd: 12 },
+    { label: "10", R: -143, d: 1.5, sd: 12, medium: 6 },
+    { label: "11", R: 48.45, d: 90.5, sd: 12 },
   ],
   gaps: {
     "7": {
-      label: "S7 to iris (D7 minus 31.7 mm)",
+      label: "S7 to iris (D7 minus 30.0 mm)",
       values: [
         [
-          5.5, 6.9483, 8.5418, 10.1411, 11.7464, 13.3574, 14.9744, 15.39, 17.0143, 18.6443, 20.2803, 21.922, 23.5696,
-          25.2229, 26.8821, 28.5471, 30.218, 31.8947, 33.5772, 35.2656, 36.9599, 38.66, 39.76,
+          7.2, 8.6483, 10.2418, 11.8411, 13.4464, 15.0574, 16.6744, 17.09, 18.7143, 20.3443, 21.9803, 23.622, 25.2696,
+          26.9229, 28.5821, 30.2471, 31.918, 33.5947, 35.2772, 36.9656, 38.6599, 40.36, 41.46,
         ],
       ],
     },

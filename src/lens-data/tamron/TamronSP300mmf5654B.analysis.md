@@ -32,7 +32,7 @@ L1 is the main positive component of the front assembly, since the cemented lens
 
 ### L2 — Biconcave Negative
 
-nd = 1.76182, νd = 26.6. Glass equivalent S-TIH14 (Ohara). f = −137.70 mm.
+nd = 1.76182, νd = 26.6. Glass equivalent FD140 (Hoya). f = −137.70 mm.
 
 The negative high-dispersion element balances the chromatic power of L1.
 
@@ -59,7 +59,7 @@ L6 supplies the negative power of the fixed rear assembly, giving the lens its t
 
 ## Glass Identification
 
-The patent gives six d-line indices and Abbe numbers. The Ohara equivalents listed above supply the wavelength-dependent indices, matching the printed indices within 0.000005 and the Abbe numbers within 0.083. The production glass supplier is unknown.
+The patent gives six d-line indices and Abbe numbers. The Hoya and Ohara equivalents listed above supply the wavelength-dependent indices, matching the printed indices within 0.000005 and the Abbe numbers within 0.04. The production glass supplier is unknown.
 
 ## Focus Mechanism
 
@@ -67,11 +67,11 @@ G1 moves 34.26 mm toward the subject as focus approaches its near limit. G2 and 
 
 | Printed object-to-film distance | Printed D7 |    Effective f-number in the patent figures |
 | ------------------------------- | ---------: | ------------------------------------------: |
-| Infinity                        |   37.20 mm | f/5.6 (from the spherical aberration curve) |
+| Infinity                        |   37.20 mm | f/3.6 in print, f/5.6 by the plotted curve |
 | 3790 mm                         |   47.09 mm |                                       f/5.9 |
 | 1420 mm                         |   71.46 mm |                                       f/6.8 |
 
-Twenty intermediate positions keep the paraxial image within 0.02 mm of the fixed film plane at the displayed object distances. The iris is placed 31.7 mm ahead of S8 based on the third-party 54B section. Its focusing diagram shows the iris staying with the rear pair. At near focus, the front element limits the axial bundle. [54B section and focusing diagram](https://www.adaptall-2.com/lenses/54B.html)
+Twenty intermediate positions keep the paraxial image within 0.02 mm of the fixed film plane at the displayed object distances. The prescription does not list the iris. The table of third-order coefficients on p. 339 gives the ratio of coma to spherical aberration at all eleven surfaces, and those ratios fix the path of the chief ray. They place the iris 30.0 mm ahead of S8. The published focusing diagram shows it staying with the rear pair. At near focus the front element limits the axial bundle. The caption of Fig. 4 reads f/3.6, which the plotted spherical aberration contradicts. The curve is the one calculated for f/5.6. [Patent, p. 339 and Fig. 4](https://patents.google.com/patent/JPS5536863A/en) · [54B focusing diagram](https://www.adaptall-2.com/lenses/54B.html)
 
 ## Conditional Expressions
 
@@ -86,7 +86,7 @@ The four conditions on pp. 337–338 govern the position and power of lens A and
 
 ## Model Scope
 
-The model uses the patent's millimetre dimensions and its plotted image height of 21.6 mm. Clear radii follow Fig. 3, with a slight increase at L1 to pass the infinity f/5.6 axial bundle. The chief ray to the 35 mm frame corner clears the rims throughout focus travel, with partial vignetting of the corner bundle at infinity.
+The model uses the patent's millimetre dimensions and its plotted image height of 21.6 mm. Clear radii follow Fig. 3, corrected for its vertical compression. L1 is set about 1 mm inside its drawn edge, where it reproduces the effective f-numbers of f/5.9 and f/6.8 printed for the near settings. The chief ray to the 35 mm frame corner clears the rims throughout focus travel, with partial vignetting of the corner bundle at infinity.
 
 ## Sources
 
