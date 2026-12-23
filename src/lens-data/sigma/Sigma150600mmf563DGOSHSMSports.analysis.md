@@ -30,7 +30,7 @@ The five optical groups have positive, negative, positive, positive and negative
 | G4    | L17–L19  |                    +46.12 | Positive relay behind the iris                                  |
 | G5    | L20–L24  |                    −63.18 | Negative rear group used for internal focusing                  |
 
-The model uses the three printed infinity rows at 154.59, 269.96 and 583.65 mm. The 35 intermediate rows hold G2 fixed, move G1, G3 and G4 linearly between the printed positions, and solve G5 for infinity focus. The paraxial image stays within 0.02 mm of the image plane. The optical prescription uses the printed millimetres at their original scale. [Patent, pp. 14–16](https://patents.google.com/patent/JP2015203827A/en)
+The model uses the three printed infinity rows at 154.59, 269.96 and 583.65 mm. The 35 intermediate rows hold G2 fixed, move G1, G3 and G4 linearly between the printed positions, and solve G5 for infinity focus. At infinity the paraxial image stays within 0.02 mm of the image plane across the zoom. The optical prescription uses the printed millimetres at their original scale. Finite focus uses calculated G5 positions. [Patent, pp. 14–16](https://patents.google.com/patent/JP2015203827A/en)
 
 ## Element-by-Element Analysis
 
@@ -166,7 +166,15 @@ All 24 elements use d-line index and Abbe-number pairs from the patent. The mode
 
 ## Focus Mechanism
 
-G5 moves toward the image as focus moves from infinity to a nearer subject. The patent gives neither the finite-focus travel nor a close-focus spacing table. The model therefore shows the printed infinity conjugate. Sigma specifies 2.6 m minimum focus and maximum magnification of 1:5 for the Sports lens. [Patent, ¶0074](https://patents.google.com/patent/JP2015203827A/en) · [Sigma Sports specifications](https://www.sigma-global.com/en/lenses/s014_150_600_5_63/)
+The patent prints infinity spacings and specifies that G5 moves toward the image for closer focus. The model calculates the near positions and travel at each zoom setting using Sigma's 2.60 m minimum, measured from the image plane. The gap in front of G5 grows by the same amount that the gap behind it shrinks. The iris and the other groups stay in place during focusing, and the calculation preserves each zoom row's infinity focus offset. [Patent, ¶0074](https://patents.google.com/patent/JP2015203827A/en) · [Sigma Sports specifications](https://www.sigma-global.com/en/lenses/s014_150_600_5_63/?tab=specification)
+
+| Printed focal length | G5 travel at 2.60 m | Calculated magnification |
+| --------------------: | ------------------: | ------------------------: |
+|             154.59 mm |             2.39 mm |                    0.060× |
+|             269.96 mm |             5.28 mm |                    0.100× |
+|             583.65 mm |            16.52 mm |                    0.199× |
+
+The calculated telephoto magnification is close to Sigma's stated maximum of 1:5 (0.200×). MTF is unavailable away from infinity because the patent gives no finite conjugates. [Sigma Sports specifications](https://www.sigma-global.com/en/lenses/s014_150_600_5_63/?tab=specification)
 
 ## Image Stabilization
 
@@ -186,7 +194,7 @@ $R_{g21}$ is the front radius of L2, $f_{g1}$ is the focal length of L1, and $f_
 
 ## Clear Apertures and Field
 
-The first surface is 48.0 mm in clear radius. The clear radii and flat lands follow Sigma's construction drawing, with Fig. 1 guiding the smaller rims in the front and at L4 and L8. The iris lies 2.00 mm behind S27, as printed. The three printed f-numbers imply a paraxial clear iris radius of about 10.34 mm, close to the 10.40 mm radius drawn by Sigma. The patent's 21.63 mm image height corresponds to a 43.26 mm field, within 0.01 mm of the full-frame diagonal. The axial beam and the corner chief ray both clear the lens throughout the zoom. Oblique marginal rays are clipped by the rims. [Patent, pp. 15–16 and Fig. 1](https://patents.google.com/patent/JP2015203827A/en) · [Sigma Lens Catalogue, p. 27](https://www.sigma-global.com/en/support/download/SIGMA_LensCatalogue_22Spring_EN.pdf#page=27)
+The first surface is 48.0 mm in clear radius. The clear radii and flat lands follow Sigma's construction drawing, with Fig. 1 guiding the smaller rims in the front and at L4 and L8. The iris lies 2.00 mm behind S27, as printed. The three printed f-numbers imply a paraxial clear iris radius of about 10.34 mm, close to the 10.40 mm radius drawn by Sigma. The patent's 21.63 mm image height corresponds to a 43.26 mm field, within 0.01 mm of the full-frame diagonal. The axial beam and the corner chief ray both clear the lens throughout the zoom at infinity. At 2.60 m, both also clear at all zoom positions. At the 21.65 mm full-frame corner, the rims pass 44.0–55.6% of the wide-open pupil area, including 44.0%, 47.9% and 55.6% at the three printed focal lengths. [Patent, pp. 15–16 and Fig. 1](https://patents.google.com/patent/JP2015203827A/en) · [Sigma Lens Catalogue, p. 27](https://www.sigma-global.com/en/support/download/SIGMA_LensCatalogue_22Spring_EN.pdf#page=27)
 
 ## Sources
 
