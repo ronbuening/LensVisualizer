@@ -45,7 +45,7 @@ export const chromatic = {
   "chromatic.axial.noData": "Not enough chromatic focus data to plot axial color/LoCA.",
   "chromatic.axial.xAxis": "Spectral channel",
   /* {line} is the reference wavelength, such as "G nd". */
-  "chromatic.axial.yAxis": "Focus from {line} (um)",
+  "chromatic.axial.yAxis": "Focus from {line} (µm)",
   "chromatic.lateral.title": "Lateral Color (TCA)",
   "chromatic.lateral.introAnnulus":
     "Image heights are zone means of the two reference rays at each wavelength. Both rays must reach the current image plane on the design path in every plotted wavelength. The model uses the authored blocker for the obstruction.",
@@ -62,7 +62,7 @@ export const chromatic = {
   "chromatic.lateral.noWholeFields": "Not enough whole fields to plot lateral color.",
   "chromatic.lateral.noData": "Not enough usable chromatic chief-ray data to plot lateral color.",
   "chromatic.lateral.xAxis": "Field position",
-  "chromatic.lateral.yAxis": "Height from {line} (um)",
+  "chromatic.lateral.yAxis": "Height from {line} (µm)",
   "chromatic.fans.title": "Chromatic Ray Fans",
   "chromatic.fans.intro":
     "Lines show design-path rays. Off-axis displacement uses the same reference height for every wavelength when that reference reaches the image. Gaps mark missing rays. Hover over a dot to see the ray status.",

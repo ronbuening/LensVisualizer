@@ -457,8 +457,8 @@ describe("analysis display tabs", () => {
     expect(html).toContain("Axial Color (LoCA)");
     expect(html).toContain("Lateral Color (TCA)");
     expect(html).toContain("Chromatic Field Focus (T/S)");
-    expect(html).toContain("Focus from G nd (um)");
-    expect(html).toContain("Height from G nd (um)");
+    expect(html).toContain("Focus from G nd (µm)");
+    expect(html).toContain("Height from G nd (µm)");
     expect(html).toContain("C-line 656.3 nm");
     expect(html).toContain("d-line 587.6 nm");
     expect(html).toContain("F-line 486.1 nm");

@@ -1,0 +1,42 @@
+import type { TranslationOf } from "../../types.js";
+import type { common as source } from "../en/common.js";
+
+export const common = {
+  "common.updated": " (aktualisiert: {date})",
+  "common.espacenet.view": "{patent} in Espacenet ansehen",
+  "common.espacenet.link": "{patent} in Espacenet (öffnet in neuem Tab)",
+  "common.citation.view": "Zitierte Seite ansehen",
+  "common.citation.link": "{title}, Scan der zitierten Seite (öffnet in neuem Tab)",
+  "common.theme.auto": "AUTO",
+  "common.theme.dark": "DUNKEL",
+  "common.theme.light": "HELL",
+  "common.theme.cycle": "Farbschema: {theme}. Farbschema wechseln",
+  "common.articleTag.article": "Artikel",
+  "common.articleTag.guide": "Leitfaden",
+  "common.articleTag.announcement": "Ankündigung",
+  "common.draft.label": "Vorläufige Übersetzung",
+  "common.draft.text":
+    "Diese Übersetzung ist ein Entwurf und noch nicht geprüft. Einzelne Stellen können fehlerhaft sein, manche Texte sind noch auf Englisch.",
+  "common.draft.dismiss": "Schließen",
+  "common.noNamedInventor": "Kein Erfinder genannt",
+  "common.noNamedAssignee": "Kein Anmelder genannt",
+  "common.noPatentMetadata": "Keine Patentangaben",
+  "common.decade": "{decade}er",
+  "common.unknownYear": "Jahr unbekannt",
+  "common.unknownMount": "Anschluss unbekannt",
+  "common.unknownFormat": "Format unbekannt",
+  "common.lensCount": { one: "{count} Objektiv", other: "{count} Objektive" },
+  "common.patentCount": { one: "{count} Patent", other: "{count} Patente" },
+  "common.more": "MEHR",
+  "common.less": "WENIGER",
+  "common.lensOptions": "{name}: Auswahl",
+  "common.error.rendering": "Darstellungsfehler",
+  "common.error.diagram": "Darstellungsfehler im Objektivschnitt",
+  "common.error.page": "Seitenfehler",
+  "common.error.trace": "Stacktrace",
+  "common.error.retry": "Erneut versuchen",
+  "common.error.report": "Problem auf GitHub melden",
+  "common.error.offline":
+    "Die interaktiven Funktionen dieser Seite konnten nicht geladen werden. Angezeigt wird die statische Fassung.",
+  "common.error.reload": "Neu laden",
+} satisfies TranslationOf<typeof source>;

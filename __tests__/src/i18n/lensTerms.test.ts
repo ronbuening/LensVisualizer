@@ -7,6 +7,7 @@ import {
   type LensTerms,
 } from "../../../src/i18n/lensTerms.js";
 import type { TranslationId } from "../../../src/i18n/locales.js";
+import * as de from "../../../src/i18n/messages/de/lensTerms.js";
 import * as ja from "../../../src/i18n/messages/ja/lensTerms.js";
 
 const NOTE = { "{value} ({note})": "{value} <{note}>", "{note} {value}": "{note}: {value}" };
@@ -87,7 +88,7 @@ describe("element types", () => {
 });
 
 describe("word lists", () => {
-  const LISTS: Record<TranslationId, Record<"siteTerms" | "viewerTerms", LensTerms>> = { ja };
+  const LISTS: Record<TranslationId, Record<"siteTerms" | "viewerTerms", LensTerms>> = { de, ja };
   const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join();
 
   it.each(

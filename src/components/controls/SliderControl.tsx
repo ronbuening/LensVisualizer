@@ -120,7 +120,7 @@ export default function SliderControl({
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
         <span style={{ ...SLIDER_LABEL, color: t.label, minWidth: labelMinWidth }}>{label}</span>
         <span style={{ ...SLIDER_VALUE_BASE, color: t.focusDist, ...displayValueStyle }}>{displayValue}</span>
-        {displayNote && <span style={{ fontSize: 9.5, color: t.desc, whiteSpace: "nowrap" }}>{displayNote}</span>}
+        {displayNote && <span style={{ fontSize: 9.5, color: t.desc, minWidth: 0 }}>{displayNote}</span>}
         {action && <span style={{ marginLeft: "auto", display: "flex", alignItems: "center" }}>{action}</span>}
         {collapsible && (
           <CollapseButton

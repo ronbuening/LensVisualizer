@@ -364,7 +364,7 @@ function AffiliationMatrix(props: RelationshipViewProps) {
         >
           <option value="connections">{msg("maps.matrix.order.connections")}</option>
           <option value="name">{msg("maps.matrix.order.name")}</option>
-          <option value={msg("maps.kind.assignee")}>{msg("maps.matrix.order.assignee")}</option>
+          <option value="assignee">{msg("maps.matrix.order.assignee")}</option>
         </ViewSelect>
         <label
           style={{ color: t.body, fontSize: "0.76rem", minHeight: 44, display: "flex", alignItems: "center", gap: 6 }}

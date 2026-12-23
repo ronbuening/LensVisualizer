@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /** What a page does differently in a translation. The language is read once, so the modules load again at /ja/. */
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LocaleId, TranslationId } from "../../../src/i18n/locales.js";
@@ -32,8 +32,15 @@ async function renderSwitcher(path: string, offeredTranslations: TranslationId[]
   );
 }
 
-const offered = () =>
-  screen.queryAllByRole("link").map((link) => [link.getAttribute("hreflang") as LocaleId, link.getAttribute("href")]);
+const menuButton = () => document.querySelector("summary");
+/** Opens the menu and reads what it links to. */
+const offered = () => {
+  const button = menuButton();
+  if (button) fireEvent.click(button);
+  return screen
+    .queryAllByRole("link")
+    .map((link) => [link.getAttribute("hreflang") as LocaleId, link.getAttribute("href")]);
+};
 
 beforeEach(() => vi.resetModules());
 afterEach(() => {
@@ -45,12 +52,27 @@ afterEach(() => {
 describe("LanguageSwitcher", () => {
   it("shows nothing on English pages while no translation is offered", async () => {
     await renderSwitcher("/mounts/", []);
-    expect(offered()).toEqual([]);
+    expect(menuButton()).toBeNull();
   });
 
-  it("leads to the same page in an offered translation", async () => {
-    await renderSwitcher("/mounts/nikon-z/", ["ja"]);
-    expect(offered()).toEqual([["ja", "/ja/mounts/nikon-z/"]]);
+  it("leads to the same page in every offered translation", async () => {
+    await renderSwitcher("/mounts/nikon-z/", ["de", "ja"]);
+    expect(offered()).toEqual([
+      ["de", "/de/mounts/nikon-z/"],
+      ["ja", "/ja/mounts/nikon-z/"],
+    ]);
+    expect(menuButton()?.getAttribute("aria-label")).toBe("Language: English");
+  });
+
+  it("closes on Escape and gives the focus back to its button", async () => {
+    await renderSwitcher("/mounts/", ["ja"]);
+    offered();
+    const menu = document.querySelector("details")!;
+    await waitFor(() => expect(menu.open).toBe(true));
+    screen.getByRole("link").focus();
+    fireEvent.keyDown(document, { key: "Escape" });
+    await waitFor(() => expect(menu.open).toBe(false));
+    expect(document.activeElement).toBe(menuButton());
   });
 
   it("always leads back to English, with the state the page has put in its URL since it rendered", async () => {

@@ -16,6 +16,6 @@ export const nav = {
   "nav.relationships": "Relationships",
   "nav.articles": "Articles",
   "nav.updates": "Updates",
-  /* Accessible name of the links to the page's other languages. */
-  "nav.language": "Language",
+  /* Accessible name of the menu of languages. {language} is the page's own, by its own name. */
+  "nav.language": "Language: {language}",
 } as const satisfies Record<`nav.${string}`, Message>;

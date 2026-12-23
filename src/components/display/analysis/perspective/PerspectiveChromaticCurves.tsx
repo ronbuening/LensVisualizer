@@ -91,7 +91,7 @@ function ChromaticCurve({
             fontSize={7.5}
             fontFamily="inherit"
           >
-            {formatSignedUm(tick, 0).replace(" um", "")}
+            {formatSignedUm(tick, 0).replace(" µm", "")}
           </text>
         </g>
       ))}

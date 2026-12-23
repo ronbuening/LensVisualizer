@@ -7,7 +7,7 @@
 export const DEFAULT_LOCALE = "en";
 
 /** BCP 47 language ids. A translated page's path starts with its id (`/ja/mounts/`); English has no prefix. */
-export const LOCALES = [DEFAULT_LOCALE, "ja"] as const;
+export const LOCALES = [DEFAULT_LOCALE, "de", "ja"] as const;
 
 export type LocaleId = (typeof LOCALES)[number];
 export type TranslationId = Exclude<LocaleId, typeof DEFAULT_LOCALE>;
@@ -16,7 +16,7 @@ export type TranslationId = Exclude<LocaleId, typeof DEFAULT_LOCALE>;
 export const TRANSLATION_IDS: readonly TranslationId[] = LOCALES.filter((id) => id !== DEFAULT_LOCALE);
 
 /** Languages the header links to from every page. Being listed here does not let search engines index a language. */
-export const OFFERED_TRANSLATIONS: readonly TranslationId[] = ["ja"];
+export const OFFERED_TRANSLATIONS: readonly TranslationId[] = ["de", "ja"];
 
 /**
  * Languages search engines may index. A language joins once a fluent reader has reviewed its pages; until then all of

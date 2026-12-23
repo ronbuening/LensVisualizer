@@ -25,7 +25,7 @@ export const bokeh = {
   "bokeh.tile.centerBright": "CENTER-BRIGHT",
   "bokeh.tile.neutral": "NEUTRAL",
   "bokeh.tile.onAxis": "on-axis",
-  "bokeh.tile.angle": "{angle} deg",
+  "bokeh.tile.angle": "{angle}°",
   "bokeh.tile.shift": "{percent}% shift",
   "bokeh.tile.noShift": "shift --",
   "bokeh.tile.unaimed": "{ratio} · {count} unaimed",
@@ -44,7 +44,7 @@ export const bokeh = {
   "bokeh.defocus.front": "Front defocus",
   "bokeh.key.disk": "Main disk: SA brightness",
   "bokeh.key.inset": "Inset: mechanical vignette",
-  "bokeh.key.scale": "Scale: +-{range} mm",
+  "bokeh.key.scale": "Scale: ±{range} mm",
   "bokeh.key.defocus": "Defocus: {distance} mm",
   "bokeh.key.noDefocus": "Defocus unavailable",
 } as const satisfies Record<`bokeh.${string}`, Message>;

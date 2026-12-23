@@ -341,6 +341,48 @@ export function headerSearchBtn(t: Theme): CSSProperties {
   };
 }
 
+/** Header button that opens the language menu. Its display type also removes the triangle of a `<summary>`. */
+export function languageMenuButton(t: Theme): CSSProperties {
+  return {
+    ...toggleBtn(t, false, { hasRightBorder: false }),
+    border: `1px solid ${t.toggleBorder}`,
+    borderRadius: 5,
+    userSelect: "none",
+  };
+}
+
+/** List of languages below its header button, above everything a page scrolls beneath the header. */
+export function languageMenu(t: Theme): CSSProperties {
+  return {
+    position: "absolute",
+    top: "calc(100% + 4px)",
+    right: 0,
+    zIndex: 300,
+    minWidth: 120,
+    padding: "4px 0",
+    /* The selector color is translucent in some themes. */
+    background: `linear-gradient(${t.selectorBg}, ${t.selectorBg}), ${t.bg}`,
+    border: `1px solid ${t.toggleBorder}`,
+    borderRadius: 6,
+    boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
+  };
+}
+
+export function languageMenuItem(t: Theme, current: boolean): CSSProperties {
+  return {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+    minHeight: 34,
+    padding: "0 14px",
+    fontSize: 12,
+    whiteSpace: "nowrap",
+    textDecoration: "none",
+    color: current ? t.muted : t.selectorText,
+  };
+}
+
 /**
  * Overlay modal with theme-derived background and border.
  */
