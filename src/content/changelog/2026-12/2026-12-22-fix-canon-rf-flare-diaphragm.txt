@@ -1,1 +1,1 @@
-Restored the zoom-dependent flare diaphragm in the Canon RF 15–35mm f/2.8 L IS USM model and identified estimated clear apertures on the NIKKOR Z 50mm f/1.8 S MTF chart
+Restored the zoom-dependent flare diaphragm in the Canon RF 15–35mm f/2.8 L IS USM model and modeled an estimated 16 mm clear radius on surface 5 of the NIKKOR Z 50mm f/1.8 S

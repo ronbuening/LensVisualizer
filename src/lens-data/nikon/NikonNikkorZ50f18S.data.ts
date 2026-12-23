@@ -261,7 +261,8 @@ const LENS_DATA = {
     { label: "2", R: 50.03333, d: 2.861, sd: 19.5, medium: 2 }, // L12 front (junction)
     { label: "3", R: 105.0, d: 2.805, sd: 19.5 }, // L12 rear → air
     { label: "4", R: -226.31231, d: 6.827, sd: 18.9, medium: 3 }, // L13 front
-    { label: "5", R: -47.98013, d: 0.644, sd: 19.0 }, // L13 rear → air
+    // L13 rear. The ray fans suggest a smaller useful opening. Table 9 gives no clear radius.
+    { label: "5", R: -47.98013, d: 0.644, sd: 19.0, clearSd: 16 },
     {
       label: "6A",
       R: 36.6491,

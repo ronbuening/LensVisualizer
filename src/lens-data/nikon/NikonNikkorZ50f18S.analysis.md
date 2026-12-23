@@ -265,12 +265,15 @@ The inner-focus design also means the lens maintains a constant physical length 
 
 ## Clear apertures and off-axis performance
 
-Table 9 gives the position of a virtual plane 2.7 mm ahead of the moving second group.
-Its air distance is included in the gap behind the iris. The table gives no clear radius.
-The model estimates the lens openings, so predicted corner brightness and off-axis MTF
-are particularly sensitive to the assumed clearances.
+The model gives the rear face of L13 (surface 5) a 16 mm clear radius within a 19 mm glass
+radius. This estimate comes from the ray fans in Figure 18. Table 9 gives no clear radius,
+and the drawings leave open which face limits the light. The smaller opening blocks some
+oblique rays. It brings the predicted off-axis contrast closer to
+[Nikon’s MTF curves](https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_50mmf18s/img/mtf.jpg)
+and reduces predicted corner illumination at infinity from 38% to 29% of the center value
+at full aperture.
 
-A trial with a 16 mm clear radius on surface 5 and a 10 mm limit at the virtual plane
-closely reproduces the published ray-fan endpoints. At 0.4 m that limit clips the axial
-cone, and a flat ring there would intersect the rim of the first focusing element.
-The model retains the original openings pending evidence of how Nikon shaped that boundary.
+Surface 13 is a virtual plane 2.7 mm ahead of the moving second group (paragraph 0128).
+The model includes that distance in the air gap behind the iris. A trial 10 mm opening
+there clips the axial cone at 0.4 m, and a flat ring would intersect the rim of the first
+focusing element. The model leaves this plane unrestricted.

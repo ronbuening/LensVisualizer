@@ -238,3 +238,44 @@ optimum is .096 / .051 / .068 / .070. At 50–90% it is .135 / .037 / .084 / .06
 [LABORI 10](https://labori.jp/data/optics-low.json) and [45](https://labori.jp/data/optics-curves.json)
 curves, baseline to both changes full-field MAE from .106 to .005 and .094 to .019. No near chart was
 available. Retain the original construction.
+
+## 2026-12-23 — Adopt the inferred S5 opening alone
+
+[WO 2019/220618 A1](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=WO002019220618A1),
+Example 9, Table 9 and Figures 17–18. The earlier comparisons use “Catalog” for the model
+before this change.
+
+| Surface | Field | Before | After | Basis |
+| --- | --- | --- | --- | --- |
+| S5, rear of L13 | `clearSd` | Unset, using `sd` of 19 mm | 16 mm | Effective radius inferred from the off-axis fan endpoints at both focus distances |
+
+The earlier fits gave 15.95 mm at infinity and 15.98 mm at 0.4 m. Repeating the fit with
+the Figure 18 readings above, the four off-axis left endpoints at each distance independently
+favor 15.98 mm on a 0.01 mm grid. At 16 mm their joint RMS error is 0.92 µm. Radii from
+15.84 to 16.12 mm keep all eight errors within the ±1.5 px reading allowance. These
+estimates hold the rest of the model fixed. A joint fit on S4 at 15.61 mm also gives
+0.99 µm RMS. Neither Table 9 nor Figure 17 identifies a dimensioned opening. A section
+of the L13 cell with dimensions could resolve which face limits the beam.
+
+The rounded S5 radius applies at the curved hit. The 19 mm glass radius and
+`source.sdSource: "heuristic"` stay unchanged.
+
+On the re-read scan, S5 alone reduces RMS error across 20 signed fan endpoints from 71.59
+to 54.69 µm. At infinity the full-aperture pupil fraction at 21.63 mm falls from .534 to
+.399 and relative illumination from .383 to .294. The axial beam is unchanged.
+
+The chart comparisons check the fan-derived radius. At the common −18.971 µm axial focus,
+mean absolute errors average the two listed frequencies equally over 11 field heights
+from 0 to 100% or five from 50 to 90%. Nikon uses both directions separately. LABORI
+provides the weaker direction only.
+
+| Reference | lp/mm | Full field, before → after | 50–90%, before → after |
+| --- | --- | --- | --- |
+| [Nikon](https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_50mmf18s/img/mtf.jpg) | 10, 30 | .096 → .049 | .142 → .053 |
+| LABORI raw | 10, 45 | .100 → .046 | .165 → .067 |
+| LABORI corrected | 10, 45 | .102 → .048 | .166 → .068 |
+
+S13 remains virtual (¶0128), with its 2.700 mm included in the gap behind the iris.
+S5 alone leaves the near axial NA at .26706 against the printed .24. The 10 mm rear
+trial still conflicts with the S14 land by .320 mm. Retain S14’s 12.3 mm radius and
+3.02 mm rim cut, the iris, focus travel and FL.
