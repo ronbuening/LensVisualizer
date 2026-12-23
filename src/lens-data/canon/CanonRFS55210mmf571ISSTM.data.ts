@@ -19,6 +19,7 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["canon-rf"],
     imageFormat: "aps-c",
+    imageCircleMm: 27.32,
     elementCount: 10,
     groupCount: 7,
     focalLengthMm: { marketing: [55, 210], design: [55.72, 202.99] },

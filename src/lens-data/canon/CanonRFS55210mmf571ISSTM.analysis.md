@@ -63,11 +63,22 @@ Element focal lengths below describe each element in air. The optical powers of 
 
 ## Glass Identification
 
-The patent prints indices at the helium d line (587.56 nm) and corresponding Abbe numbers, with no commercial material names. The catalog equivalents reproduce those coordinates to within 0.0001 in nd and 0.15 in νd. The two low-dispersion positive elements in G1 and G4 agree with the UD positions in Canon’s diagram. The E48R catalog curve supplies dispersion for L8. The patent leaves L8’s composition and the production material suppliers unspecified. [Patent, ¶0057 and pp. 12–13](https://patents.google.com/patent/DE102023104719A1/en) · [Canon block diagram](https://global.canon/ja/c-museum/wp-content/uploads/2024/06/rf522-lens-construction.png)
+The patent prints indices at the helium d line (587.56 nm) and corresponding Abbe numbers, with no commercial material names. The catalog equivalents reproduce those coordinates to within 0.0001 in nd and 0.15 in νd. The two low-dispersion positive elements, L2 in G1 and L7 in G4, agree with the UD positions in Canon’s diagram. They place low-dispersion positive power in both the front unit and the rear positive unit. The E48R catalog curve supplies dispersion for L8. The patent leaves L8’s composition and the production material suppliers unspecified. [Patent, ¶0057 and pp. 12–13](https://patents.google.com/patent/DE102023104719A1/en) · [Canon block diagram](https://global.canon/ja/c-museum/wp-content/uploads/2024/06/rf522-lens-construction.png)
+
+| Catalog equivalent | Vendor | Printed nd | Printed νd | Elements         |
+| ------------------ | ------ | ---------: | ---------: | ---------------- |
+| TAFD35L            | Hoya   |    1.91082 |       35.2 | L1               |
+| S-FPL51            | Ohara  |    1.49700 |       81.5 | L2 (UD), L7 (UD) |
+| S-LAH66            | Ohara  |    1.77250 |       49.6 | L3, L10          |
+| TAFD65             | Hoya   |    2.05090 |       26.9 | L4               |
+| S-FSL5             | Ohara  |    1.48749 |       70.2 | L5               |
+| S-NPH53            | Ohara  |    1.84666 |       23.9 | L6               |
+| E48R               | Zeon   |    1.53110 |       55.9 | L8               |
+| S-NPH4             | Ohara  |    1.89286 |       20.4 | L9               |
 
 ## Focus Mechanism
 
-The patent tabulates infinity focus and specifies that the cemented G5 doublet moves toward the image for closer focus. Its near positions and travel are calculated from Canon’s minimum focus distances of 1.00 m at 55 mm and 0.73 m at 210 mm, measured from the image plane. Between the ends, reciprocal distance varies linearly with the example’s focal length. The gap ahead of G5 grows by the same amount that the gap behind it shrinks, holding the image plane in place and retaining each zoom station’s infinity focus offset. [Patent, ¶0053 and Fig. 1](https://patents.google.com/patent/DE102023104719A1/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/rf522.html)
+Canon drives focus with a lead-screw stepping motor (STM). The patent tabulates infinity focus and specifies that the cemented G5 doublet moves toward the image for closer focus. Its near positions and travel are calculated from Canon’s minimum focus distances of 1.00 m at 55 mm and 0.73 m at 210 mm, measured from the image plane. Between the ends, reciprocal distance varies linearly with the example’s focal length. The gap ahead of G5 grows by the same amount that the gap behind it shrinks, holding the image plane in place and retaining each zoom station’s infinity focus offset. [Patent, ¶0053 and Fig. 1](https://patents.google.com/patent/DE102023104719A1/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/rf522.html)
 
 | Closest focus                   |   Wide | Middle | Telephoto |
 | ------------------------------- | -----: | -----: | --------: |
@@ -87,7 +98,7 @@ Surface 15, at the rear of L8, is the sole asphere. The patent adds even powers 
 
 ## Conditional Expressions
 
-Table 2 gives nine ratios for this example. They constrain the distribution of unit powers, how zooming is shared between units and the total length at telephoto. For condition (1), claim 1 gives the bounds shown here. Paragraph 0022 prints both inequality signs in the opposite direction. The example values are Table 2’s printed values. [Patent, ¶¶0022–0029, 0039–0051, Table 2 and claims 1–8](https://patents.google.com/patent/DE102023104719A1/en)
+Table 2 gives nine ratios for this example. They constrain the distribution of unit powers, how zooming is shared between units and the total length at telephoto. For condition (1), claim 1 gives the bounds shown here. Paragraph 0022 prints both inequality signs in the opposite direction. The example values are Table 2’s printed values, and all nine lie within the stated ranges. [Patent, ¶¶0022–0029, 0039–0051, Table 2 and claims 1–8](https://patents.google.com/patent/DE102023104719A1/en)
 
 | Condition                                 | Required range (exclusive) | Example 1 |
 | ----------------------------------------- | -------------------------: | --------: |
