@@ -34,6 +34,13 @@ limit the transmitted beam inside that outline.
    Improved chart agreement cannot supply a missing dimension. Keep unverified masks out of
    the prescription and state which evidence could resolve them.
 
+For a published ray fan, record both signed endpoints relative to the central ray and read
+the ordinate scale from that same panel. Use the pixels in the actual scan delivered by the
+source. Enlarging the page does not improve its precision. Compare axial numerical aperture
+and fan displacement on the **same** transmitted boundary ray at the tabulated image plane.
+Check the rounding interval and the stroke width separately. Label any assumptions about
+the aperture or the horizontal coordinate when the publication leaves them undefined.
+
 ### Assess the glass outline
 
 Almost no patent publishes a per-surface effective-radius column, so nearly every `sd` in this repo is an estimate.

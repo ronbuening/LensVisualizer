@@ -888,9 +888,21 @@ airAperture: {
   outlines throughout travel, including at intermediate zooms. The validator samples these outlines.
   A ray encounters the diaphragm only where it crosses its plane in air between the two actual hits.
   This rule preserves the order of refractions and the nonnegative sequential gap requirement.
-- Use this form only for an internal air gap in a sequential path. Folded paths, noncircular masks,
-  multiple masks in one gap and terminal baffles require separate modeling. A same-index reference
-  without a demonstrated clipping boundary can remain folded into the adjoining air space.
+  Check the opaque material all the way from the aperture radius to the outer edge of each
+  adjacent blank. A clear ray at the inner edge can coexist with a collision farther out on a
+  concave face or its flat land. A virtual surface with a tabulated spacing alone supplies no
+  evidence for a physical opening. Keep such trials out of the prescription.
+- Use this form only for an internal air gap in a sequential path. Folded paths, noncircular masks
+  and multiple masks in one gap require separate modeling. A same-index reference without a
+  demonstrated clipping boundary can remain folded into the adjoining air space.
+
+For a documented circular stop in the final air space, a separate flat air-to-air row works
+when the entire plane clears the glass and both spacings are nonnegative. Split the existing
+gap at the source position, use the printed opening radius as `sd` and leave the working iris
+alone. For example, Canon EF-M 15–45 mm S20 to image is 0.20 mm to FS followed by 10.60 mm.
+The system matrix includes this air transfer. The back focal distance still starts at the
+rear lens vertex. Check that the glass, image position and surviving ray intercepts agree
+through travel. Keep any camera-side plates and their physical gaps intact.
 
 ### Rim cuts (`rimCutDepthMm`)
 

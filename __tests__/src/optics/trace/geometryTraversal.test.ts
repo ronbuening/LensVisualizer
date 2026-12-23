@@ -1,4 +1,5 @@
 import { constructionFixtureData } from "../constructionFixtures.js";
+import { computeCardinalElementsFromState } from "../../../../src/optics/analysis.js";
 import { prepareRuntimeState } from "../../../../src/optics/state/runtimeAdapters.js";
 import { build, buildFrontRimCutLens, buildRimCutLens, buildSimplePositiveElementLens } from "../testLensFixtures.js";
 import { traceEngineRay } from "../../../../src/optics/trace/rayAdapters.js";
@@ -47,6 +48,49 @@ describe("production sequential traversal", () => {
     expect(traceEngineRay(state, ray).status).toBe("ok");
     lens.surfaces[1].clearSd = 16;
     expect(() => build(structuredClone(lens))).toThrow(/clearSd/);
+  });
+
+  it("clips at a terminal air stop without moving the image, back-focus origin or transmitted direction", () => {
+    const lens = structuredClone(FIXTURE_PAIRS.find((pair) => pair.family === "prime")!.v2);
+    const before = prepareRuntimeState(build(structuredClone(lens)), 0, 0);
+    lens.surfaces[2].d = 2;
+    lens.surfaces.push({ label: "FS", R: "flat", d: 78, sd: 4 });
+    const after = prepareRuntimeState(build(lens), 0, 0);
+    const original = computeCardinalElementsFromState(before)!;
+    const masked = computeCardinalElementsFromState(after)!;
+    expect(masked.rearVertexZ).toBe(original.rearVertexZ + 2);
+    expect(masked.rearLensVertexZ).toBe(original.rearLensVertexZ);
+    expect(masked.distances.bfd.valueMm).toBeCloseTo(original.distances.bfd.valueMm, 10);
+    expect(after.imgZ).toBe(before.imgZ);
+    expect(after.surfaces[0].sd).toBe(before.surfaces[0].sd);
+    const ray: Ray3 = { origin: [3, 4, -1], direction: [0, 0, 1] };
+    const options = { checkSemiDiameter: true, stopOnClip: true };
+    expect(traceEngineRay(before, ray, options).status).toBe("ok");
+    const clipped = traceEngineRay(after, ray, options);
+    expect(clipped.status).toBe("clipped");
+    expect(clipped.hits.at(-1)?.surfaceLabel).toBe("FS");
+    const inner: Ray3 = { origin: [1, 2, -1], direction: ray.direction };
+    const passed = traceEngineRay(after, inner, options);
+    expect(passed.status).toBe("ok");
+    expect(passed.terminalDirection).toEqual(traceEngineRay(before, inner, options).terminalDirection);
+  });
+
+  it("checks the opaque annulus through the land even when the opening clears the curved face", () => {
+    const lens = structuredClone(FIXTURE_PAIRS.find((pair) => pair.family === "prime")!.v2);
+    const [stop, front, rear] = lens.surfaces;
+    stop.d = 5;
+    front.R = -50;
+    delete front.asphere;
+    front.d = 12;
+    rear.R = -18;
+    front.rimCutDepthMm = 2;
+    // At r = 10 the face projects only 1.01 mm. The flat land starts at r = 14.
+    stop.airAperture = { label: "FS", from: "next", offsetMm: -1.8, sd: 10 };
+    expect(() => build(structuredClone(lens))).toThrow(/airAperture "FS" overlaps "1"/);
+    stop.airAperture.offsetMm = -2.1;
+    const state = prepareRuntimeState(build(lens), 0, 0);
+    expect(state.surfaces[1].rimCut?.radius).toBeCloseTo(14, 10);
+    expect(state.surfaces[1].sd).toBe(15);
   });
 
   it("moves a secondary diaphragm with its anchor and clips skew rays only on the air segment", () => {
