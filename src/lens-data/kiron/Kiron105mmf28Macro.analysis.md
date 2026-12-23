@@ -1,63 +1,100 @@
+# KIRON 105mm f/2.8 MACRO 1:1
+
 ## Patent Reference and Design Identification
 
-**Patent:** JP S61-67815 A, Macro lens  
-**Application:** JP S59-189710  
-**Filed:** 12 September 1984  
-**Published:** 8 April 1986  
-**Inventor:** 井上 欣知; family name Inoue is used in the portable file because the given-name romanization was not independently established.  
-**Applicant:** Kino Precision Industries, Ltd.
+**Patent:** JP S61-67815 A, _Macro lens_ (マクロレンズ)\
+**Application Number:** JP S59-189710\
+**Inventor:** Inoue (井上 欣知, given-name reading unconfirmed)\
+**Assignee:** Kino Seimitsu Kogyo K.K. (キノ精密工業株式会社), trading in English as Kino Precision Industries, Ltd.\
+**Filed:** September 12, 1984\
+**Published:** April 8, 1986\
+**Example details:** 実施例, p. 2, Table 1 and Fig. 1
 
-This private reconstruction transcribes the sole numerical example in Table 1 and Figure 1, original page 4, with the infinity and 1:1 statements and stop position on page 2. It is a **provisional production association**, not a certified Kiron manufacturing prescription. The original pages are preserved and byte-verified in the checkpoint.
+The sole example is a strong match for the Kiron 105 mm macro on specifications and focusing behavior. The patent gives six air-spaced elements, f/2.8 at infinity, a 23.37° full angle and life-size reproduction at about 0.346 m. Kiron's instructions give six elements in six groups, f/2.8–32, a 23.3° angle and 1:1 at 0.347 m from the film. The lens takes 52 mm filters. The Lens DB dates its introduction to 1984, and the manual's back cover carries the print date 6/84. AllPhotoLenses lists an eight-blade diaphragm. [Patent, pp. 2 and 4](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A) · [Kiron instructions, pp. 1–2 and 6 and back cover](https://allphotolenses.com/public/files/pdfs/aca0d147718b70e44a68009ddcc0711a.pdf) · [The Lens DB](https://thelensdb.com/lenses/kino-precision-kiron-105mm-f28-mc-macro-1984) · [AllPhotoLenses specifications](https://allphotolenses.com/lenses/item/c_1560.html)
 
-The independently reproduced Kiron owner manual identifies Kino Precision, six elements/six groups, f/2.8, 23.3 degrees, 1:1 and a 0.347 m film-plane minimum distance. These agree closely with the patent's six separate elements, f/2.8, 23.37 degrees and nominal 0.346 m. A first-person sample report also describes the stationary rear assembly. Its construction drawing has unidentified provenance and may redraw the patent; it is not independent contour proof. No measured retail contour overlay is claimed. Other rebadge names were checked for duplicates but are not added as aliases.
+The manual lists versions for Canon FD, Contax/Yashica, Konica AR, Minolta SR, Nikon F (AI and AI-S), Olympus OM and Pentax K. A Kiron optical section is unknown, so the production contours and glass types remain unconfirmed. [Kiron instructions, p. 2](https://allphotolenses.com/public/files/pdfs/aca0d147718b70e44a68009ddcc0711a.pdf)
 
 ## Optical Architecture
 
-Six spherical singlets form a positive front assembly and negative rear assembly. The front four elements and iris move together; the last two elements remain fixed relative to film. The signed r8-to-iris distance is 1.5 mm at every pose. The r8-to-r9 gap grows from 5.00 to 70.37 mm, so the iris-to-r9 gap grows from 3.50 to 68.87 mm. No glass, radius or center thickness is altered.
+Six spherical singlets form a positive moving front group and a negative fixed rear group. L1–L4 and the iris move as one assembly. L5 and L6 stay fixed relative to the film, so the air gap between the groups increases toward close focus. The patent uses this change to reduce focus travel and hold astigmatism and field curvature in check over the magnification range. [Patent, claims 1–2 and pp. 2–3](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
 
-The first positive collector is followed by negative correctors and a biconvex element. The separated rear menisci provide negative rear power. There are no aspheres or cemented contacts.
+The front and rear groups calculate to +82.56 mm and −191.68 mm in air. At infinity the complete design gives 104.10 mm, compared with the patent's stated 103.98 mm and Kiron's nominal 105 mm. The calculated aperture is f/2.80, and the adopted film plane is 41.1398 mm behind the last glass surface. The full-frame corner is reached at about 23.3° full field at infinity. [Patent, p. 2 and Table 1](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
 
 ## Element-by-Element Analysis
 
-L1 is a positive biconvex collector; L2 is biconcave and negative; L3 is a positive meniscus with its concave side facing the object; L4 is biconvex and positive. These four glasses travel together. L5 is a positive meniscus and L6 a negative meniscus; the pair forms the stationary rear assembly. All are air-spaced.
+### L1 · Biconvex positive
 
-## Glass Identification and Selection
+$n_d = 1.77250$, $\nu_d = 49.20$. Unmatched glass. $f = +90.53$ mm.
 
-All six source d-line indices and Abbe numbers are retained: 1.77250/49.20, 1.80518/25.50, 1.78590/43.90, 1.77250/49.20, 1.69835/30.10 and 1.69700/48.50. Their material identities and partial dispersions are unknown. No named modern glass or catalog spectral curve is substituted. The validation is at the d reference wavelength; no broadband or measured chromatic certification is claimed.
+The front element collects the beam. The patent calls for a high index at this position to control spherical aberration as magnification changes.
 
-## Focusing Mechanism and Image Plane
+### L2 · Biconcave negative
 
-The source prints f=103.98 mm. An independent reduced-angle matrix gives 104.097432 mm and infinity BFL 41.139763 mm. The latter is a calculated last-vertex-to-film distance, not a published mount register. It stays fixed throughout the model.
+$n_d = 1.80518$, $\nu_d = 25.50$. Hoya FD60 equivalent. $f = -37.09$ mm.
 
-At the literal near row d8=70.37 mm and object gap d0=139.89 mm, the same signed optics require 41.265265 mm in first order, a +0.125502 mm residual against that fixed plane. At that refocused plane the matrix magnification is -1.000091. This residual is preserved, not corrected. The modeled near working f-number is about 5.8; the residual is about 3.2 reference depths of focus, below the project's ten-depth consistency boundary. This does not prove the cause is rounding.
+The strongest diverging singlet offsets positive power in the moving group and has the lowest Abbe number of the six elements.
 
-At the fixed sensor, the calculated in-focus object gap is 140.015696 mm and object-to-image distance 346.525459 mm. The authored source-object pose spans 346.399763 mm. These are distinct from the patent's rounded 346 mm and manual's 347 mm. The real-ray d-line MTF reports near magnification about -0.99895 and a best-axial shift of about -0.32546 mm; the model keeps its original derived sensor plane.
+### L3 · Positive meniscus
 
-Only infinity and the literal near pose have source-certified states. Linear intermediate front-group travel is an explicit inference. A 129-pose geometry sweep and detached midpoint ray checks were run; intermediate finite MTF is not source-certified. This is not a recovered production cam.
+$n_d = 1.78590$, $\nu_d = 43.90$. Hoya NBFD11 equivalent. $f = +149.42$ mm.
+
+This steep meniscus faces its concave side toward the subject. The patent credits its bending and high index with correcting coma and astigmatism over the focusing range.
+
+### L4 · Biconvex positive
+
+$n_d = 1.77250$, $\nu_d = 49.20$. Unmatched glass. $f = +55.33$ mm.
+
+This positive singlet sits immediately ahead of the iris. It shares L1's glass values, and the patent assigns both elements a role in correcting color within the front group.
+
+### L5 · Positive meniscus
+
+$n_d = 1.69835$, $\nu_d = 30.10$. Unmatched glass. $f = +188.68$ mm.
+
+The first element of the fixed rear group faces its concave side toward the iris. Its low Abbe number helps control lateral color.
+
+### L6 · Negative meniscus
+
+$n_d = 1.69700$, $\nu_d = 48.50$. Ohara S-LAM59 equivalent. $f = -94.96$ mm.
+
+The last meniscus faces its concave side toward the subject. Its diverging power makes the fixed rear group negative overall.
+
+## Glass Identification
+
+Table 1 supplies helium d-line indices and Abbe numbers for all six singlets. Hoya FD60 and NBFD11 and Ohara S-LAM59 match the printed pairs for L2, L3 and L6 closely enough to supply dispersion curves. The other three elements use dispersion estimated from their printed values. The original glass suppliers and melts remain unknown. [Patent, pp. 2–4](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
+
+## Focus Mechanism
+
+The first group and iris move 65.37 mm toward the subject from infinity to 1:1. The iris stays 1.5 mm behind r8 at both positions. At the printed near setting the subject is 139.89 mm ahead of r1, or 0.34640 m from the modeled film plane. The 41 intermediate positions follow the paraxial image plane interpolated between the printed endpoints. The iris opening and the last-glass-to-film distance stay fixed. [Patent, p. 2](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
+
+| Printed position | Subject to r1 (mm) | r8 to r9 (mm) | Iris to r9 (mm) | Magnification |
+| ---------------- | -----------------: | ------------: | --------------: | ------------: |
+| Infinity         |                  ∞ |           5.0 |            3.50 |             0 |
+| Life size        |             139.89 |         70.37 |           68.87 |          −1.0 |
+
+The manual's distance and reproduction-ratio table supports the moving-front-group design. Rounded to hundredths, ten of the thirteen reciprocal magnifications from 7 m through 0.4 m agree within 0.04. At 0.7 m the manual gives 1:4.9 and the model gives 1:4.90. At 0.5 m they give 1:2.9 and 1:2.89. A rigidly translated lens with the same infinity prescription gives 1:4.37 and 1:2.22 at those distances. The manual's 2, 1.5 and 1 m rows differ from the model. [Kiron instructions, pp. 7–8](https://allphotolenses.com/public/files/pdfs/aca0d147718b70e44a68009ddcc0711a.pdf)
 
 ## Aspherical Surfaces
 
-None are prescribed. All 12 powered interfaces remain spherical.
+Table 1 specifies twelve spherical surfaces. [Patent, Table 1](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
 
-## Aperture, Clear Radii and Field Coverage
+## Conditional Expressions
 
-The axial iris position is sourced; its opening and all glass clear radii are estimated. The first unvalidated cap guesses were retained in a diagnostic file. They clipped the nominal f/2.8 axial bundle. A separate, final estimate uses the smallest sampled axial ray envelopes plus a small guard at surfaces 5–8: 13.63, 14.20, 14.63 and 14.40 mm respectively. These values are not factory measurements. The signed Figure 1 is schematic and is not treated as a dimensioned aperture drawing.
+Claim 2 lists four conditions. The description gives the sole example's values on p. 2. The focal-length ratio balances focus travel against aberration correction. The glass conditions constrain the front group's mean index, L5's dispersion for lateral color correction and L1's index for spherical aberration control. [Patent, claim 2 and pp. 2–3](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
 
-No powered geometry, field limit or gap was changed to accommodate these estimates, and no gap-sag override is used. Native validation passes, all 129 sampled poses have zero render trim, and the traced infinity aperture is f/2.8000. All assumptions remain reviewable and should be checked against actual retail aperture dimensions when evidence becomes available.
+| Condition | Quantity                                                             |                             Required value | Printed example |
+| --------- | -------------------------------------------------------------------- | -----------------------------------------: | --------------: |
+| (1)       | $f_{14}/\lvert f_{56}\rvert$, front-to-rear group focal-length ratio | $0.41 < f_{14}/\lvert f_{56}\rvert < 0.44$ |           0.430 |
+| (2)       | $N_1$, mean index of L1–L4                                           |                               $N_1 > 1.75$ |         1.78402 |
+| (3)       | $\nu_5$, Abbe number of L5                                           |                               $\nu_5 < 32$ |           30.10 |
+| (4)       | $n_1$, index of L1                                                   |                                $n_1 > 1.7$ |         1.77250 |
 
-Full-frame corner radius 21.65 mm is tested without field trimming. At f/2.8 the final MTF stop-grid sample counts are 7452 valid/5440 blocked at the infinity corner and 7628/5264 at the near corner. At f/8 the infinity corner has 812 valid/0 blocked; the near corner has 670/142. These are sampled modeled pupil counts, not measured relative illumination or comparable exposure fractions across grid sizes.
+## Model Scope
 
-## Aberrations and Validation
+L1's 21.4 mm clear radius follows Fig. 1. Figure 1 draws L2–L6 schematically. L2–L5 use clear radii set by the f/2.8 axial beam, and L6 uses 13.5 mm to pass the full-frame corner chief ray at 1:1. The aperture radius is calculated from f/2.8 at infinity. The factory clear diameters and diaphragm opening remain unknown. [Patent, Fig. 1](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
 
-At f/2.8, f/5.6 and f/8, axis/half-field/full-format MTF converges through 40 lp/mm at both source endpoints: 18 fields, zero failed rays. This is a scalar d-line simulation, not a factory MTF reproduction. Wide-open near performance is weaker; stopping down improves the axial response, while corner curvature and vignetting remain.
+## Sources
 
-A separate spherical Snell implementation replays 3546 uniform first-vertex-plane launches at infinity, calculated midpoint and source near pose, three fields and two apertures. All classifications match the current native tracer; 738 rays transmit and maximum surviving endpoint/direction difference is below 1.1e-13. This launch grid is not an aimed pupil-area estimate. Two initial parity differences arose from treating the runtime flat-stop sentinel as a huge sphere in the detached checker; explicit planar intersection resolved them without model or engine changes.
-
-Current strict TypeScript, native validation and real desktop/compact Lens Builder import, focus operation, exact JSON export and reload pass. The unchanged pinned main full suite completed with 7904 passing tests and one page-filter timeout; that test's isolated rerun passed all three cases. No model was inserted in the production catalog for these tests. These results do not constitute a globally green full run.
-
-## Sources and References
-
-1. Original JP S61-67815 A pages 1–5, obtained from the EPO original publication. Table 1/Fig.1 page 4; focus and stop page 2; aberration figures page 5. https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A
-2. Reproduced Kiron owner instructions and specifications: https://www.nicobastone.com/Kiron_105_macro.htm . Lens photographs in the packet are not optical sections.
-3. First-person sample discussion and secondary diagram, provenance qualified above: https://spiral-m42.blogspot.com/2018/11/kino-precisionkiron-corporation-in-usa.html
-4. Current LensVisualizer pin: 3a43ab6f9af1f39ef0b0c4a035e5da773755a62f.
+- Inoue, _Macro lens_ (マクロレンズ), JP S61-67815 A, claim 2, pp. 2–3, Table 1 and Figs. 1–3. [Patent publication](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
+- Kiron Corporation, _105mm f2.8 Macro Lens Instructions_, pp. 1–3, 6–8 and back cover. [Manual](https://allphotolenses.com/public/files/pdfs/aca0d147718b70e44a68009ddcc0711a.pdf)
+- AllPhotoLenses, _Kiron MC 105 mm f/2.8 macro_, diaphragm blade count. [Specifications](https://allphotolenses.com/lenses/item/c_1560.html)
+- The Lens DB, _Kino Precision Kiron 105mm F/2.8 MC Macro_, introduction year. [Catalog entry](https://thelensdb.com/lenses/kino-precision-kiron-105mm-f28-mc-macro-1984)
