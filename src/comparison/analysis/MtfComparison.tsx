@@ -38,6 +38,7 @@ import useMtfTabModel, {
 } from "../../components/display/analysis/mtf/useMtfTabModel.js";
 import { resolveMtfMethod } from "../../optics/mtf.js";
 import type { MtfNote } from "../../types/mtf.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import type { ComparisonSide } from "./comparisonAnalysisStore.js";
 import type { ComparisonLensColumn, ComparisonTabProps } from "./comparisonTabs.js";
 import ComparisonTabFrame, { type ComparisonRow } from "./ComparisonTabFrame.js";
@@ -156,12 +157,20 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
         t,
       )
     : null;
-  const sideOnly = [
-    ...(lenses.some(({ model }) => model.comparisonEnabled) ? [`the f/${modelA.comparisonFNumber} comparison`] : []),
-    ...(modelA.preferences.diffractionLimit && lenses.some(({ model }) => model.options.method === "diffraction")
-      ? ["the diffraction limit"]
-      : []),
-  ];
+  const comparedApertures = lenses.some(({ model }) => model.comparisonEnabled);
+  const limitDrawn =
+    modelA.preferences.diffractionLimit && lenses.some(({ model }) => model.options.method === "diffraction");
+  const sideOnly =
+    comparedApertures || limitDrawn
+      ? msg(
+          !limitDrawn
+            ? "compare.mtf.sideOnlyAperture"
+            : comparedApertures
+              ? "compare.mtf.sideOnlyBoth"
+              : "compare.mtf.sideOnlyLimit",
+          { fNumber: modelA.comparisonFNumber },
+        )
+      : null;
   const overlayRows: ComparisonRow[] = overlayModel
     ? [
         /* Each lens's own chart stays mounted, out of view, so its warning and its SVG and PNG export keep working. */
@@ -176,9 +185,9 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
           id: "overlay",
           full: overlayModel.curves.length ? (
             <>
-              {sideOnly.length ? (
+              {sideOnly ? (
                 <p role="note" style={{ color: t.muted, margin: "0 0 4px" }}>
-                  {`Overlay draws each lens's main curves; ${sideOnly.join(" and ")} ${sideOnly.length > 1 ? "are" : "is"} drawn in Side by side.`}
+                  {sideOnly}
                 </p>
               ) : null}
               <MtfComparisonChart model={overlayModel} t={t} />
@@ -231,12 +240,12 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
           {overlayModel ? null : (
             <label style={{ display: "inline-flex", alignItems: "center", gap: 4, color: t.muted, cursor: "pointer" }}>
               <input type="checkbox" checked={sharedAxes} onChange={(event) => setSharedAxes(event.target.checked)} />
-              <span>Shared axes</span>
+              <span>{msg("compare.mtf.sharedAxes")}</span>
             </label>
           )}
           {presentation === "overlay" && !overlayModel ? (
             <span role="note" style={{ color: t.muted }}>
-              Aperture and zoom sweeps are compared side by side.
+              {msg("compare.mtf.sweepsSideBySide")}
             </span>
           ) : null}
         </div>

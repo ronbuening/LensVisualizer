@@ -162,12 +162,15 @@ export default function SharedSlidersBar({
   const infinityEflB = LB.isZoom ? eflAtZoom(zoomPair?.zoomB ?? 0, LB) : LB.EFL;
   const focusedEflDiffersA = Math.abs(dynamicEflA - infinityEflA) > 0.1;
   const focusedEflDiffersB = Math.abs(dynamicEflB - infinityEflB) > 0.1;
-  const zoomReadoutA = LA.isZoom
-    ? `${infinityEflA.toFixed(0)} mm${showEffectiveFocalLength && focusedEflDiffersA ? ` (eff. ${dynamicEflA.toFixed(LA.isFoldedOptics ? 2 : 1)} mm)` : ""}`
-    : "\u2014";
-  const zoomReadoutB = LB.isZoom
-    ? `${infinityEflB.toFixed(0)} mm${showEffectiveFocalLength && focusedEflDiffersB ? ` (eff. ${dynamicEflB.toFixed(LB.isFoldedOptics ? 2 : 1)} mm)` : ""}`
-    : "\u2014";
+  const zoomReadout = (infinityEfl: number, focusedEfl: number, differs: boolean, lens: RuntimeLens) =>
+    showEffectiveFocalLength && differs
+      ? msg("compare.effectiveFocal", {
+          focal: infinityEfl.toFixed(0),
+          effective: focusedEfl.toFixed(lens.isFoldedOptics ? 2 : 1),
+        })
+      : `${infinityEfl.toFixed(0)} mm`;
+  const zoomReadoutA = LA.isZoom ? zoomReadout(infinityEflA, dynamicEflA, focusedEflDiffersA, LA) : "\u2014";
+  const zoomReadoutB = LB.isZoom ? zoomReadout(infinityEflB, dynamicEflB, focusedEflDiffersB, LB) : "\u2014";
   const bothZoom = LA.isZoom && LB.isZoom;
   const zoomLens = LA.isZoom ? LA : LB.isZoom ? LB : null;
   const zoomEfl =
@@ -217,10 +220,10 @@ export default function SharedSlidersBar({
   };
   const signed = (value: number, digits: number, unit: string) =>
     `${value > 0 ? "+" : ""}${value.toFixed(digits)} ${unit}`;
-  const motionButton = (mode: GroupMovementMode, label: string) => (
+  const motionButton = (mode: "zoom" | "focus") => (
     <button
       type="button"
-      aria-label={`Open ${label} group motion chart`}
+      aria-label={msg(mode === "zoom" ? "viewer.motion.zoom" : "viewer.motion.focus")}
       onClick={() => onOpenGroupMovement?.(mode)}
       style={{
         borderRadius: 10,
@@ -234,7 +237,7 @@ export default function SharedSlidersBar({
         color: t.muted,
       }}
     >
-      MOTION
+      {msg("viewer.motion")}
     </button>
   );
 
@@ -259,7 +262,7 @@ export default function SharedSlidersBar({
         {showZoom && (
           <SharedSliderSection
             theme={t}
-            label="ZOOM"
+            label={msg("viewer.zoom")}
             valueLabel={`${zoomEfl} mm`}
             minLabel={zoomMinLabel}
             maxLabel={zoomMaxLabel}
@@ -267,7 +270,7 @@ export default function SharedSlidersBar({
             onSliderChange={onSharedZoomChange}
             {...sliderEvents}
             markerPositions={zoomMarkerPositions}
-            action={movementAvailabilityA.zoom || movementAvailabilityB.zoom ? motionButton("zoom", "zoom") : undefined}
+            action={movementAvailabilityA.zoom || movementAvailabilityB.zoom ? motionButton("zoom") : undefined}
             readouts={
               <>
                 <span>{textRun("A: ", zoomReadoutA)}</span>
@@ -293,7 +296,7 @@ export default function SharedSlidersBar({
                 }}
               >
                 <span style={{ opacity: showEffectiveFocalLength ? 1 : 0.5 }}>
-                  {textRun(showEffectiveFocalLength ? "\u2611" : "\u2610", " Show effective focal length")}
+                  {textRun(showEffectiveFocalLength ? "\u2611" : "\u2610", " ", msg("viewer.effectiveFocal.show"))}
                 </span>
               </button>
             }
@@ -303,7 +306,7 @@ export default function SharedSlidersBar({
         {showShift && movementPair && (
           <SharedSliderSection
             theme={t}
-            label="SHIFT"
+            label={msg("viewer.shift")}
             valueLabel={signed(sharedShiftMm, 1, "mm")}
             minLabel={signed(movementPair.shiftRangeMm[0], 1, "mm")}
             maxLabel={signed(movementPair.shiftRangeMm[1], 1, "mm")}
@@ -328,7 +331,7 @@ export default function SharedSlidersBar({
                     "A: ",
                     LA.perspectiveControl && isMovementAxisEnabled(LA.perspectiveControl.shiftRangeMm)
                       ? signed(movementPair.shiftA, 1, "mm")
-                      : "n/a",
+                      : msg("charts.notAvailable"),
                   )}
                 </span>
                 <span>
@@ -336,7 +339,7 @@ export default function SharedSlidersBar({
                     "B: ",
                     LB.perspectiveControl && isMovementAxisEnabled(LB.perspectiveControl.shiftRangeMm)
                       ? signed(movementPair.shiftB, 1, "mm")
-                      : "n/a",
+                      : msg("charts.notAvailable"),
                   )}
                 </span>
               </>
@@ -347,7 +350,7 @@ export default function SharedSlidersBar({
         {showTilt && movementPair && (
           <SharedSliderSection
             theme={t}
-            label="TILT"
+            label={msg("viewer.tilt")}
             valueLabel={signed(sharedTiltDeg, 1, "deg")}
             minLabel={signed(movementPair.tiltRangeDeg[0], 1, "deg")}
             maxLabel={signed(movementPair.tiltRangeDeg[1], 1, "deg")}
@@ -372,7 +375,7 @@ export default function SharedSlidersBar({
                     "A: ",
                     LA.perspectiveControl && isMovementAxisEnabled(LA.perspectiveControl.tiltRangeDeg)
                       ? signed(movementPair.tiltA, 1, "deg")
-                      : "n/a",
+                      : msg("charts.notAvailable"),
                   )}
                 </span>
                 <span>
@@ -380,7 +383,7 @@ export default function SharedSlidersBar({
                     "B: ",
                     LB.perspectiveControl && isMovementAxisEnabled(LB.perspectiveControl.tiltRangeDeg)
                       ? signed(movementPair.tiltB, 1, "deg")
-                      : "n/a",
+                      : msg("charts.notAvailable"),
                   )}
                 </span>
               </>
@@ -391,11 +394,17 @@ export default function SharedSlidersBar({
         {/* Focus slider */}
         <SharedSliderSection
           theme={t}
-          label="FOCUS"
-          valueLabel={focusEnabled ? focusDistStr : hasFixedFocus ? "Fixed focus" : "Not modeled"}
+          label={msg("viewer.focus")}
+          valueLabel={
+            focusEnabled ? focusDistStr : hasFixedFocus ? msg("viewer.fixedFocus") : msg("viewer.focus.notModeled")
+          }
           minLabel={hasFixedFocus ? "" : formatSharedFocusDist(0, minCloseFocus, farFocusM)}
           maxLabel={
-            focusEnabled ? formatSharedFocusDist(1, minCloseFocus, farFocusM) : hasFixedFocus ? "" : "Not modeled"
+            focusEnabled
+              ? formatSharedFocusDist(1, minCloseFocus, farFocusM)
+              : hasFixedFocus
+                ? ""
+                : msg("viewer.focus.notModeled")
           }
           sliderValue={focusEnabled ? sharedFocusT : 0}
           disabled={!focusEnabled}
@@ -407,7 +416,7 @@ export default function SharedSlidersBar({
           markerPositions={showFocusCP ? [focusCP] : []}
           action={
             focusEnabled && (movementAvailabilityA.focus || movementAvailabilityB.focus)
-              ? motionButton("focus", "focus")
+              ? motionButton("focus")
               : undefined
           }
           readouts={
@@ -418,7 +427,7 @@ export default function SharedSlidersBar({
                     "A: ",
                     movementAvailabilityA.focus || finiteA
                       ? formatDist(focusPair.focusA, LA, zoomPair?.zoomA)
-                      : "Not modeled",
+                      : msg("viewer.focus.notModeled"),
                   )}
                 </span>
                 {movementAvailabilityA.focus &&
@@ -435,7 +444,7 @@ export default function SharedSlidersBar({
                     "B: ",
                     movementAvailabilityB.focus || finiteB
                       ? formatDist(focusPair.focusB, LB, zoomPair?.zoomB)
-                      : "Not modeled",
+                      : msg("viewer.focus.notModeled"),
                   )}
                 </span>
                 {movementAvailabilityB.focus &&
@@ -453,8 +462,11 @@ export default function SharedSlidersBar({
         {/* Aperture slider */}
         <SharedSliderSection
           theme={t}
-          label="APERTURE"
-          valueLabel={`${apertureLimited ? "Requested " : ""}f/${formatFNumber(fNum)}`}
+          label={msg("viewer.aperture")}
+          wideLabel
+          valueLabel={
+            apertureLimited ? msg("compare.requested", { fNumber: formatFNumber(fNum) }) : `f/${formatFNumber(fNum)}`
+          }
           minLabel={`f/${formatFNumber(widerFOPEN)}`}
           maxLabel={`f/${formatFNumber(sharedMaxFstop)}`}
           sliderValue={sharedStopdownT}
@@ -487,8 +499,18 @@ export default function SharedSlidersBar({
                 (showsParaxialWorkingFNumber(paraxialWorkingFNumA, fNumberA) ||
                   showsParaxialWorkingFNumber(paraxialWorkingFNumB, fNumberB)) && (
                   <div style={{ marginTop: 6, display: "flex", gap: 16, fontSize: 9, color: t.spacingVal }}>
-                    <span>{textRun("A paraxial working ", formatParaxialWorkingFNumber(paraxialWorkingFNumA))}</span>
-                    <span>{textRun("B paraxial working ", formatParaxialWorkingFNumber(paraxialWorkingFNumB))}</span>
+                    <span>
+                      {msg("compare.workingOf", {
+                        side: "A",
+                        value: formatParaxialWorkingFNumber(paraxialWorkingFNumA),
+                      })}
+                    </span>
+                    <span>
+                      {msg("compare.workingOf", {
+                        side: "B",
+                        value: formatParaxialWorkingFNumber(paraxialWorkingFNumB),
+                      })}
+                    </span>
                   </div>
                 )}
               <button
@@ -509,7 +531,7 @@ export default function SharedSlidersBar({
                 }}
               >
                 <span style={{ opacity: showEffectiveAperture ? 1 : 0.5 }}>
-                  {textRun(showEffectiveAperture ? "\u2611" : "\u2610", " Show paraxial working f-number")}
+                  {textRun(showEffectiveAperture ? "\u2611" : "\u2610", " ", msg("viewer.aperture.workingShow"))}
                 </span>
               </button>
             </>

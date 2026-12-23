@@ -33,7 +33,7 @@ describe("tab overlay readers", () => {
       x: edge.normalizedImageHeight * 100,
       y: edge.distortionPercent,
     });
-    expect(metrics.angle).toMatchObject({ value: edge.fieldAngleDeg, basis: "chief ray" });
+    expect(metrics.angle).toMatchObject({ value: edge.fieldAngleDeg, basis: "chief-ray" });
     expect(metrics.height?.value).toBe(Math.abs(edge.imageHeight));
 
     expect(readDistortionOverlay({ ...curve, samples: [] })).toEqual({
@@ -161,7 +161,7 @@ describe("tab overlay readers", () => {
     );
     const chief = read(reading);
     expect([chief, zoneMean].map(({ series }) => series.lateral[0].key)).toEqual(["spread", "zoneSpread"]);
-    expect([chief, zoneMean].map(({ metrics }) => metrics.lateral?.basis)).toEqual(["chief ray", "zone mean"]);
+    expect([chief, zoneMean].map(({ metrics }) => metrics.lateral?.basis)).toEqual(["chief-ray", "zone-mean"]);
     expect(chief.metrics.lateral?.coverage?.fraction).toBe(1);
     expect(readChromaticOverlay({ lateralColor: null, longitudinalFocus: null })).toEqual({
       unavailable: "No chromatic analysis for this lens state.",

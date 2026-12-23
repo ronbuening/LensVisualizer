@@ -19,6 +19,7 @@ import {
 } from "./scorecard.js";
 import useLensAnalysisJob, { sessionAnalysisRequest } from "./useLensAnalysisJob.js";
 import { analysisReasonText } from "../../components/display/analysis/analysisReasonText.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 const HEAVY_SECTIONS: Record<ScorecardHeavyId, AnalysisSectionId> = {
   edgeDistortion: "distortion",
@@ -28,7 +29,7 @@ const HEAVY_SECTIONS: Record<ScorecardHeavyId, AnalysisSectionId> = {
   pupilShift: "pupils",
 };
 const HEAVY_IDS = Object.keys(HEAVY_SECTIONS) as ScorecardHeavyId[];
-const MOVEMENT_REASON = "Not computed while shift or tilt is applied.";
+const MOVEMENT_REASON = msg("compare.reason.movement");
 
 export default function SummaryComparison({ a, b, t }: ComparisonTabProps) {
   const [more, setMore] = useState(false);
@@ -61,7 +62,7 @@ export default function SummaryComparison({ a, b, t }: ComparisonTabProps) {
               ))}
               <ComparisonMetricsTable
                 rows={buildScorecardRows(summaryA, summaryB)}
-                caption="At the shared focus, zoom and aperture"
+                caption={msg("compare.table.shared")}
                 t={t}
                 {...names}
               />
@@ -81,12 +82,12 @@ export default function SummaryComparison({ a, b, t }: ComparisonTabProps) {
                   fontSize: 11,
                 }}
               >
-                {more ? "Hide more metrics" : "More metrics"}
+                {msg(more ? "compare.table.less" : "compare.table.more")}
               </button>
               {more ? (
                 <ComparisonMetricsTable
                   rows={buildHeavyScorecardRows(heavyA, heavyB)}
-                  caption="Aberrations and illumination, from each tab's own analysis"
+                  caption={msg("compare.table.heavy")}
                   t={t}
                   {...names}
                 />

@@ -10,6 +10,7 @@ import { createContext, useContext, type CSSProperties, type ReactNode } from "r
 import { CompactReadouts } from "../../components/controls/DiagramHeader.js";
 import { headerStrip } from "../../utils/style/styles.js";
 import type { Theme } from "../../types/theme.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import type { ComparisonLensColumn } from "./comparisonTabs.js";
 
 export type ComparisonRow =
@@ -80,13 +81,13 @@ export default function ComparisonTabFrame({
         pointerEvents: "none",
       }}
     >
-      Updates when the slider stops.
+      {msg("analysis.held")}
     </div>
   ) : null;
   const settings = controls ? (
     <div
       role="group"
-      aria-label="Settings for both lenses"
+      aria-label={msg("compare.settingsBoth")}
       style={{ flex: "0 0 auto", padding: `8px ${inset}`, borderBottom: divider, background: t.panelBg }}
     >
       {wide ? (
@@ -94,7 +95,7 @@ export default function ComparisonTabFrame({
       ) : (
         /* Folded away on a narrow screen, inside the scroller, so the tab keeps the sheet's height. */
         <details>
-          <summary style={{ cursor: "pointer", color: t.muted, fontSize: 11 }}>Settings</summary>
+          <summary style={{ cursor: "pointer", color: t.muted, fontSize: 11 }}>{msg("compare.settings")}</summary>
           {controls}
         </details>
       )}
@@ -213,7 +214,7 @@ function ColumnHeader({
   return (
     <div
       role="group"
-      aria-label={`Lens ${side.toUpperCase()}`}
+      aria-label={msg("compare.lens", { side: side.toUpperCase() })}
       style={{ minWidth: 0, padding: `8px ${inset}`, boxSizing: "border-box", ...style }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
