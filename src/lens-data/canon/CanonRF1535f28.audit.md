@@ -118,3 +118,19 @@ explicitly separates S21 “Flare cutting stop” (25.93, 22.49, 21.91 mm) from 
 “Fno stop” (16.52, 20.93, 26.65 mm). Recomputing tele clearance as
 30.487 − √(30.487² − 10.955²) − 1.05 gives +0.98625 mm. These three stations
 confirm the existing schedule. Intermediate diameters remain interpolated.
+
+## 2026-12-22 — S21 travel and telephoto check
+
+[US 2020/0257181 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20200257181), ¶0063,
+Numerical Example 1 and Fig. 1 (PDF 2, 14–15). S21 radii 12.965 / 11.245 / 10.955 mm. S21 follows B4 at S20 +
+3.52 mm. D21 is +7.04 / +1.27 / −1.05 mm. Printed diameters have 0.01 mm resolution. Intermediate openings are
+interpolated and finite spacing is unavailable. Retain the independently dimensioned flare stop. The telephoto
+annulus clears the next face by 0.98625 mm.
+
+The full opaque edge clears S22 by at least 0.98625 mm over 65 zoom samples. The three radii preserve the
+original SVG glass paths and axial beam. At the 90% tele field, optimized S/T at 30 lp/mm changes from
+.620/.516 to .654/.652. The surviving 21.63 mm corner pupil drops from .551 to .425 and relative illumination
+from .394 to .315. The [Canon
+chart](https://personal.canon.jp/-/media/Project/Canon/CanonJP/Personal/product/camera/rf/rf15-35-f28l/spec/image/spec-mtf.png)
+gives a weaker-direction tele 30 lp/mm MAE of about .043 before and after across 11 fields. The existing S17
+tele rim limit is unchanged.

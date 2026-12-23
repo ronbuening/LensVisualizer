@@ -205,3 +205,36 @@ each pair. The chart supplies no 45 lp/mm or close-focus reference.
 
 The two-mask trial matches the 10 lp/mm strokes within reading precision while
 overpredicting tangential contrast at 30. Neither observation establishes land clearance.
+
+## 2026-12-22 — Example 9 scan and ray fans
+
+[WO 2019/220618 A1](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=WO002019220618A1),
+¶0073, ¶0124–0130, Table 9 and Figs. 17–18 (PDF 24, 50–53, 154–155). S5 and S13 openings unspecified. S5 is
+the rear face of L13. S13 is virtual and stays 2.700 mm before S14 as G2 moves 7.911 mm objectward. Figure 17
+resolves glass and iris only. The fan readings carry about ±1.5 px at 36 px per 100 µm. A flat opaque ring
+intersects the land by 0.320 mm. The 10 mm trial also gives near NA 0.24727, which rounds to 0.25.
+
+Figure 17 shows the infinity section. With 537 px over 48.767 mm the S5 outline spans roughly 374 px, or a 17
+mm radius. The [production
+drawing](https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_50mmf18s/img/lensconstruction.jpg) shows
+glass and barrel outlines. Neither defines a separate 16 mm opening. Paragraph 0128 explicitly calls S13
+virtual. Table 9 gives D12 = 10.320 / 2.409 mm followed by 2.700 mm, and D19 = 6.356 / 14.267 mm. D0 = 307.67
+mm plus the 92.33 mm track gives 0.4 m. S24, FL and the final air retain 10.500 / 1.600 / 1.000 mm.
+
+At 1239 × 1754 px, the new Figure 18 reading gives a near axial magnitude of about 50 ± 4 µm. Axial NA = 0.24
+would give 44.63 µm. The upper rounding boundary 0.245 gives 48.08 µm, within the reading band. Paragraph 0073
+identifies maximum-aperture NA without specifying the computation. At the 10 mm trial plane the paraxial S13
+height for full stop is 10.79586 mm. Scaling the paraxial image slope 0.268074 by 10/10.79586 gives u =
+0.248312. The cone estimate u/√(1+u²) = 0.24099 would print as 0.24. This is a possible convention only. The
+exact boundary ray gives 0.24727. The full iris gives 0.26706 and 94.55 µm. The 10 mm trial gives 50.20 µm and
+admits 86.20% of the near axial iris area. S14 reaches the plane at r = 10.916 mm and the land starts at
+11.503 mm. A continuous mask is incompatible with the preserved 3.02 mm cut throughout travel.
+
+RMS over the 20 newly read signed endpoints is 71.59 / 54.69 / 46.22 / 1.16 µm for baseline, S5, S13 and both.
+S4 at 15.6 mm with the same rear trial gives 1.19 µm. The front edge is not uniquely identified. Across 11
+infinity fields the weaker 30 lp/mm MAE against the [Nikon
+chart](https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_50mmf18s/img/mtf.jpg) at the common −18.971 µm
+optimum is .096 / .051 / .068 / .070. At 50–90% it is .135 / .037 / .084 / .063. Against the weaker raw
+[LABORI 10](https://labori.jp/data/optics-low.json) and [45](https://labori.jp/data/optics-curves.json)
+curves, baseline to both changes full-field MAE from .106 to .005 and .094 to .019. No near chart was
+available. Retain the original construction.
