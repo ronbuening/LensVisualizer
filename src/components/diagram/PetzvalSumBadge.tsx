@@ -9,6 +9,7 @@ import { memo } from "react";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import { formatPetzvalRadius } from "../../optics/optics.js";
+import { msg } from "../../i18n/msg.js";
 
 interface PetzvalSumBadgeProps {
   L: RuntimeLens;
@@ -33,7 +34,7 @@ const PetzvalSumBadge = memo(function PetzvalSumBadge({ L, t, onClick }: Petzval
     <g
       onClick={onClick}
       role={onClick ? "button" : undefined}
-      aria-label={onClick ? "Open Petzval field curvature detail" : undefined}
+      aria-label={onClick ? msg("diagram.petzval.open") : undefined}
       tabIndex={onClick ? 0 : undefined}
       onKeyDown={
         onClick
@@ -67,7 +68,7 @@ const PetzvalSumBadge = memo(function PetzvalSumBadge({ L, t, onClick }: Petzval
         fontFamily="inherit"
         style={{ letterSpacing: "0.1em" }}
       >
-        PETZVAL
+        {msg("diagram.petzval")}
       </text>
       <text
         x={x + w / 2}

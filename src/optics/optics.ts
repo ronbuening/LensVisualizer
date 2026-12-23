@@ -11,7 +11,6 @@ export {
   formatDist,
   formatDistanceM,
   formatFNumber,
-  formatParaxialWorkingFNumber,
   formatPetzvalRadius,
   marketedApertureNote,
   marketedCloseFocusNote,

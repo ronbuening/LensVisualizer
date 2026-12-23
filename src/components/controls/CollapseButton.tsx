@@ -6,6 +6,7 @@
 import type { CSSProperties } from "react";
 import type { Theme } from "../../types/theme.js";
 import { collapseBtn } from "../../utils/style/styles.js";
+import { msg } from "../../i18n/msg.js";
 
 interface CollapseButtonProps {
   expanded: boolean;
@@ -25,9 +26,10 @@ export default function CollapseButton({ expanded, onToggle, theme: t, label, co
       aria-expanded={expanded}
       aria-controls={controls}
       onClick={onToggle}
-      style={{ ...collapseBtn(t), ...style }}
+      /* Japanese may break between any two characters, so a tight row would stack a short label. */
+      style={{ ...collapseBtn(t), whiteSpace: "nowrap", ...style }}
     >
-      <span>{label ?? (expanded ? "LESS" : "MORE")}</span>
+      <span>{label ?? (expanded ? msg("viewer.less") : msg("viewer.more"))}</span>
       <span style={{ fontSize: 11, lineHeight: 1 }}>{expanded ? "\u25B4" : "\u25BE"}</span>
     </button>
   );

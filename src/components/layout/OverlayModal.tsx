@@ -13,6 +13,7 @@ import type { Theme } from "../../types/theme.js";
 import useModalDialog from "../hooks/useModalDialog.js";
 import usePrefersReducedMotion from "../../utils/usePrefersReducedMotion.js";
 import { OVERLAY_BACKDROP, overlayModal, closeBtn } from "../../utils/style/styles.js";
+import { msg } from "../../i18n/msg.js";
 
 interface OverlayModalProps {
   onClose: () => void;
@@ -30,7 +31,7 @@ export default function OverlayModal({
   children,
   maxWidth,
   scrollKey,
-  ariaLabel = "Dialog",
+  ariaLabel = msg("viewer.dialog"),
 }: OverlayModalProps) {
   const panelRef = useModalDialog(onClose);
   const reducedMotion = usePrefersReducedMotion();
@@ -50,7 +51,7 @@ export default function OverlayModal({
         onClick={(e) => e.stopPropagation()}
         style={overlayModal(theme, maxWidth)}
       >
-        <button onClick={onClose} aria-label="Close" style={closeBtn(theme)}>
+        <button onClick={onClose} aria-label={msg("viewer.close")} style={closeBtn(theme)}>
           ×
         </button>
         {children}

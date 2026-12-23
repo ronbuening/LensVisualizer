@@ -8,6 +8,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Theme } from "../../types/theme.js";
 import { selector } from "../../utils/style/styles.js";
 import DropdownPanel from "../layout/DropdownPanel.js";
+import { msg } from "../../i18n/msg.js";
 
 interface LensSelectorProps {
   theme: Theme;
@@ -110,7 +111,7 @@ const LensSelector = memo(function LensSelector({
           onClose={() => setOpen(false)}
           theme={t}
         >
-          <div role="listbox" aria-label={ariaLabel ? `${ariaLabel} options` : undefined}>
+          <div role="listbox" aria-label={ariaLabel ? msg("viewer.lensOptions", { name: ariaLabel }) : undefined}>
             {options.map((o) => {
               const isSelected = o.key === value;
               const isHovered = o.key === hoveredKey;

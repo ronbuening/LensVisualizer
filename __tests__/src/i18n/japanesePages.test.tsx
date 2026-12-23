@@ -134,3 +134,17 @@ describe("lens library anchors", () => {
     expect(new Set([...focal, ...years]).size).toBe(focal.length + years.length);
   });
 });
+
+describe("viewer text", () => {
+  it("words in Japanese what the optics code reports as values", async () => {
+    openAt("/ja/lens/example/");
+    const { displayList } = await import("../../../src/i18n/lists.js");
+    const { chromaticChannelName } = await import("../../../src/components/display/chromaticChannelText.js");
+    const { formatParaxialWorkingFNumber } = await import("../../../src/components/controls/paraxialWorkingText.js");
+    expect(displayList(["R", "G", "B"])).toBe("R、G、B");
+    expect(chromaticChannelName("R")).toBe("赤（C線 656.3 nm）");
+    expect(formatParaxialWorkingFNumber({ status: "unavailable", reason: "no-stop" })).toBe(
+      "F値は計算できません（絞りなし）",
+    );
+  });
+});

@@ -17,6 +17,7 @@ import type { Theme } from "../../types/theme.js";
 import useModalDialog from "../hooks/useModalDialog.js";
 import usePrefersReducedMotion from "../../utils/usePrefersReducedMotion.js";
 import { PANEL_OVERLAY_BACKDROP, panelOverlayContent, closeBtn } from "../../utils/style/styles.js";
+import { msg } from "../../i18n/msg.js";
 
 interface PanelOverlayProps {
   onClose: () => void;
@@ -26,7 +27,12 @@ interface PanelOverlayProps {
   ariaLabel?: string;
 }
 
-export default function PanelOverlay({ onClose, theme, children, ariaLabel = "Dialog" }: PanelOverlayProps) {
+export default function PanelOverlay({
+  onClose,
+  theme,
+  children,
+  ariaLabel = msg("viewer.dialog"),
+}: PanelOverlayProps) {
   const panelRef = useModalDialog(onClose);
   const reducedMotion = usePrefersReducedMotion();
 
@@ -45,7 +51,7 @@ export default function PanelOverlay({ onClose, theme, children, ariaLabel = "Di
         style={panelOverlayContent(theme)}
       >
         <div style={{ display: "flex", justifyContent: "flex-end", flexShrink: 0 }}>
-          <button onClick={onClose} aria-label="Close" style={closeBtn(theme)}>
+          <button onClick={onClose} aria-label={msg("viewer.close")} style={closeBtn(theme)}>
             ×
           </button>
         </div>

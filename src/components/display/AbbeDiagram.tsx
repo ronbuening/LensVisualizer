@@ -14,6 +14,8 @@
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import { toggleGroup, toggleBtn } from "../../utils/style/styles.js";
+import { msg } from "../../i18n/msg.js";
+import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 interface AbbeDiagramProps {
   L: RuntimeLens;
@@ -63,8 +65,12 @@ export default function AbbeDiagram({ L, t, showGlassType, onToggleGlassType }: 
   const missingCount = allElements.length - plotElements.length;
   const referenceLines = new Set(plotElements.map((element) => element.indexReference ?? "d"));
   const soleReferenceLine = referenceLines.size === 1 ? [...referenceLines][0] : null;
-  const abbeAxisLabel = soleReferenceLine ? `Abbe number V${soleReferenceLine} \u2192` : "Abbe number V (d/D/e) \u2192";
-  const indexAxisLabel = soleReferenceLine ? `Refractive index N${soleReferenceLine}` : "Refractive index N (d/D/e)";
+  const abbeAxisLabel = soleReferenceLine
+    ? msg("diagram.abbe.xAxis", { line: soleReferenceLine })
+    : msg("diagram.abbe.xAxisMixed");
+  const indexAxisLabel = soleReferenceLine
+    ? msg("diagram.abbe.yAxis", { line: soleReferenceLine })
+    : msg("diagram.abbe.yAxisMixed");
 
   /* Vd grid tick positions every 10 */
   const vdTicks: number[] = [];
@@ -87,7 +93,7 @@ export default function AbbeDiagram({ L, t, showGlassType, onToggleGlassType }: 
         viewBox={`0 0 ${SVG_W} ${SVG_H}`}
         width="100%"
         style={{ display: "block", maxWidth: SVG_W, margin: "0 auto" }}
-        aria-label="Abbe diagram glass map"
+        aria-label={msg("diagram.abbe.label")}
       >
         {/* ── Background ── */}
         <rect x={0} y={0} width={SVG_W} height={SVG_H} fill={panelBg} />
@@ -104,7 +110,7 @@ export default function AbbeDiagram({ L, t, showGlassType, onToggleGlassType }: 
           fontFamily="inherit"
           letterSpacing="0.04em"
         >
-          ABBE DIAGRAM
+          {msg("diagram.abbe.title")}
         </text>
         <text x={SVG_W / 2} y={34} textAnchor="middle" fontSize={9.5} fill={mutedColor} fontFamily="inherit">
           {L.source.name}
@@ -192,7 +198,15 @@ export default function AbbeDiagram({ L, t, showGlassType, onToggleGlassType }: 
               </text>
               {/* Glass type label — above and offset from dot */}
               {showGlassType && (
-                <text x={px + dx} y={py - 11} textAnchor={anchor} fontSize={7.5} fill={mutedColor} fontFamily="inherit">
+                <text
+                  lang={ENGLISH_CONTENT_LANG}
+                  x={px + dx}
+                  y={py - 11}
+                  textAnchor={anchor}
+                  fontSize={7.5}
+                  fill={mutedColor}
+                  fontFamily="inherit"
+                >
                   {glassLabel}
                 </text>
               )}
@@ -210,14 +224,14 @@ export default function AbbeDiagram({ L, t, showGlassType, onToggleGlassType }: 
             fill={mutedColor}
             fontFamily="inherit"
           >
-            {missingCount} element{missingCount > 1 ? "s" : ""} omitted (no Vd data)
+            {msg("diagram.abbe.omitted", { count: missingCount })}
           </text>
         )}
       </svg>
       <div style={{ display: "flex", justifyContent: "center", padding: "6px 0 4px" }}>
         <div style={toggleGroup(t, { width: 160 })}>
           <button style={toggleBtn(t, showGlassType, { hasRightBorder: false })} onClick={onToggleGlassType}>
-            GLASS TYPE
+            {msg("diagram.abbe.glassType")}
           </button>
         </div>
       </div>

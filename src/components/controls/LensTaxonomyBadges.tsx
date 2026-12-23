@@ -9,6 +9,7 @@ import {
 } from "../../utils/catalog/lensTaxonomy.js";
 import { canonicalPagePath } from "../../utils/seo/siteUrls.js";
 import { imageFormatLabel, mountLabel } from "../../i18n/taxonomyLabels.js";
+import { msg } from "../../i18n/msg.js";
 
 interface LensTaxonomyBadgesProps {
   lensMounts?: readonly LensMountId[];
@@ -41,14 +42,14 @@ export default function LensTaxonomyBadges({ lensMounts = [], imageFormat, t, co
   return (
     <div
       role="group"
-      aria-label="Mount and image format"
+      aria-label={msg("viewer.badges.label")}
       style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: 4, maxWidth: "100%" }}
     >
       {(expanded ? mounts : mounts.slice(0, 2)).map((mount) => (
         <Link
           key={mount.id}
           to={canonicalPagePath(`/mounts/${mount.id}`)}
-          aria-label={`Mount: ${mountLabel(mount.id)}`}
+          aria-label={msg("viewer.badges.mount", { mount: mountLabel(mount.id) })}
           style={pillStyle}
         >
           {mountLabel(mount.id)}
@@ -61,13 +62,13 @@ export default function LensTaxonomyBadges({ lensMounts = [], imageFormat, t, co
           onClick={() => setExpanded(!expanded)}
           style={{ ...pillStyle, background: "none", cursor: "pointer" }}
         >
-          {expanded ? "Show fewer" : `+${mounts.length - 2} more`}
+          {expanded ? msg("viewer.badges.fewer") : msg("viewer.badges.more", { count: mounts.length - 2 })}
         </button>
       )}
       {format && (
         <Link
           to={canonicalPagePath(`/formats/${format.id}`)}
-          aria-label={`Image format: ${imageFormatLabel(format.id)}`}
+          aria-label={msg("viewer.badges.format", { format: imageFormatLabel(format.id) })}
           style={pillStyle}
         >
           {imageFormatLabel(format.id)}

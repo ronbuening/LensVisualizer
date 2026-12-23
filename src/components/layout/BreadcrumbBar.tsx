@@ -36,7 +36,6 @@ import {
 import PositionModeToggle from "../controls/PositionModeToggle.js";
 import LanguageSwitcher from "./LanguageSwitcher.js";
 import ThemeToggleGroup from "./ThemeToggleGroup.js";
-import { textRun } from "../../utils/text.js";
 import { msg } from "../../i18n/msg.js";
 import { imageFormatLabel, mountLabel } from "../../i18n/taxonomyLabels.js";
 
@@ -144,7 +143,7 @@ function BreadcrumbBar({ theme: t, isWide, lensKey }: BreadcrumbBarProps) {
                 {msg("nav.lenses")}
               </Link>
               <span style={separatorStyle}>/</span>
-              <span style={{ color: t.body }}>{textRun(lensA.name, " vs ", lensB.name)}</span>
+              <span style={{ color: t.body }}>{msg("viewer.versus", { a: lensA.name, b: lensB.name })}</span>
             </>
           ) : (
             <>

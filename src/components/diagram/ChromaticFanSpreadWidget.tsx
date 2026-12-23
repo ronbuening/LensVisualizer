@@ -18,6 +18,7 @@ import {
   formatSpreadUmFromMm,
 } from "../display/analysis/chromaticChartUtils.js";
 import { ChromaticQualityBadge, chromaticQualityBadgeLabel } from "./ChromaticQualityBadge.js";
+import { msg } from "../../i18n/msg.js";
 
 function referenceHeight(imagePlaneHeights: Partial<Record<ChromaticChannel, number>>, fallback: number): number {
   if (imagePlaneHeights.G !== undefined) return imagePlaneHeights.G;
@@ -78,7 +79,7 @@ const ChromaticFanSpreadWidget = memo(function ChromaticFanSpreadWidget({
 
   return (
     <g>
-      <title>{`Fan at ${formatChromaticZone(chromaticRayFanSpread, "EP")}`}</title>
+      <title>{msg("diagram.fan.at", { zone: formatChromaticZone(chromaticRayFanSpread, "EP") })}</title>
       <rect
         x={originX}
         y={originY}
@@ -99,13 +100,13 @@ const ChromaticFanSpreadWidget = memo(function ChromaticFanSpreadWidget({
         fontFamily="inherit"
         style={{ letterSpacing: "0.1em" }}
       >
-        FAN
+        {msg("diagram.fan")}
       </text>
       {qualityLabel ? (
         <ChromaticQualityBadge dispersionQuality={dispersionQuality} x={midX} y={ySubtitle} t={t} fontSize={fs(6.5)} />
       ) : (
         <text x={midX} y={ySubtitle} textAnchor="middle" fill={t.muted} fontSize={fs(6.5)} fontFamily="inherit">
-          IMAGE HEIGHT
+          {msg("diagram.fan.imageHeight")}
         </text>
       )}
       <line x1={originX + 6} y1={yAxis} x2={originX + insetW - 6} y2={yAxis} stroke={t.axis} strokeWidth={0.5} />

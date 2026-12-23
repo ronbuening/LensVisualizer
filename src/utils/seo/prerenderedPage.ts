@@ -8,6 +8,7 @@
 
 import { PRERENDERED_HEAD_ATTRIBUTE } from "./prerenderedHead.js";
 import { canonicalPagePath } from "./siteUrls.js";
+import { msg } from "../../i18n/msg.js";
 
 const NOTICE_ID = "page-load-notice";
 
@@ -49,10 +50,10 @@ export function showPageLoadNotice(reload: () => void, doc: Document = document)
     "align-items:center;justify-content:center;padding:0.75rem 1rem;background:#1c1c1c;color:#e0e0e0;" +
     "border-top:1px solid #444;font:0.8rem 'JetBrains Mono','SF Mono','Fira Code',monospace";
   const message = doc.createElement("span");
-  message.textContent = "This page's interactive features could not be loaded. You are viewing its static version.";
+  message.textContent = msg("viewer.error.offline");
   const retry = doc.createElement("button");
   retry.type = "button";
-  retry.textContent = "Reload";
+  retry.textContent = msg("viewer.error.reload");
   retry.style.cssText =
     "padding:0.3rem 0.9rem;background:transparent;color:#7ec8e3;border:1px solid #7ec8e3;border-radius:4px;" +
     "font:inherit;cursor:pointer";

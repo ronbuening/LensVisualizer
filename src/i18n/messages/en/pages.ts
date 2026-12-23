@@ -1,6 +1,6 @@
 import type { Message } from "../../types.js";
 
-/** Headings, page text and search-result text of the maker, mount, format, inventor, patent and teleconverter pages. */
+/** Headings, page text and search-result text of the lens, maker, mount, format, inventor, patent and teleconverter pages. */
 export const pages = {
   /* /mounts/:mountId. {mount} is a mount name, such as "Nikon Z". */
   "pages.mount.title": "{mount} Lens Diagrams",
@@ -170,4 +170,25 @@ export const pages = {
   "pages.notFound.text": "Page not found.",
   "pages.notFound.home": "Go to Surface & Stop",
   "pages.notFound.lenses": "Browse all lenses",
+  /* /lens/:slug and /compare. {lens} is a lens name, with its main facts in brackets in the descriptions. */
+  "pages.lens.title": "{lens} — Optical Cross-Section & Ray Tracing",
+  /* {source} is a patent number or a citation. */
+  "pages.lens.descriptionPatent":
+    "{lens}: patent-derived optical analysis from {source}, interactive ray tracing, and aberration tools.",
+  "pages.lens.descriptionLiterature":
+    "{lens}: optical analysis of the prescription published in {source}, interactive ray tracing, and aberration tools.",
+  "pages.lens.description": "{lens}: patent-derived optical analysis, interactive ray tracing, and aberration tools.",
+  "pages.lens.analysis": "Analysis",
+  "pages.lens.analysisNote": "Detailed analysis available in the interactive viewer above.",
+  "pages.lens.focusMechanism": "Focus Mechanism",
+  "pages.lens.elements": "Optical Elements ({count} physical)",
+  "pages.lens.elementsModeled": "Optical Elements ({count} physical; {media} modeled media)",
+  "pages.lens.element": "Element",
+  "pages.lens.type": "Type",
+  "pages.lens.glass": "Glass",
+  "pages.compare.breadcrumb": "Compare",
+  "pages.compare.title": "{a} vs {b} — Lens Comparison",
+  "pages.compare.description":
+    "Compare {a} and {b} side by side. Interactive ray tracing, aperture, focus, and chromatic aberration comparison.",
+  "pages.compare.note": "Interactive side-by-side comparison available in the viewer above.",
 } as const satisfies Record<`pages.${string}`, Message>;

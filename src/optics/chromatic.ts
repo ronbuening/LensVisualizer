@@ -3,10 +3,9 @@ export {
   CHROMATIC_CHANNEL_METADATA,
   CHROMATIC_CHANNEL_ORDER,
   CHROMATIC_CHANNEL_WAVELENGTH_NM,
-  chromaticChannelDescription,
   chromaticChannelIndexLabel,
+  chromaticChannelLine,
   chromaticChannelLineList,
-  chromaticChannelWavelengthLabel,
   lensChromaticReference,
 } from "./chromatic/channels.js";
 export { chromaticMeridionalEndpoint, computeChromaticRayFanSpread } from "./chromatic/chromaticTrace.js";

@@ -8,6 +8,7 @@ import { Component } from "react";
 import type { ReactNode, ErrorInfo } from "react";
 import { ErrorDisplay } from "./ErrorBoundary.js";
 import { reportErrorBeacon } from "../../utils/errorBeacon.js";
+import { msg } from "../../i18n/msg.js";
 
 interface PanelErrorBoundaryProps {
   lensKey: string;
@@ -49,7 +50,7 @@ export default class PanelErrorBoundary extends Component<PanelErrorBoundaryProp
             lensKey: this.props.telemetryId ?? this.props.lensKey,
             componentStack: this.state.componentStack || undefined,
           }}
-          title="Diagram Rendering Error"
+          title={msg("viewer.error.diagram")}
           onRetry={() => this.setState({ error: null, componentStack: null })}
         />
       </div>
