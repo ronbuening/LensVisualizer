@@ -208,6 +208,12 @@ The revised estimates retain stepped rims where required. The S4 exit is
 limited to 26.5 mm by the adjacent air-gap constraint. S31 is limited to
 17.75 mm, and the clear aperture of S32A ends at 18 mm near the final
 asphere. Larger trial rims caused cross-gap overlap and were rejected.
+The clear openings of S5 and S24A are narrower than their drawn rims. The
+patent's coma curves (Figs. 2 and 3) stop short of the full pupil, and
+tracing their ends puts the upper limit on a 24.6 mm radius at S5 and the
+lower limit on a 17.2 mm radius at S24A, at infinity and at close focus.
+The S24A opening also explains why the patent prints NA 0.36 at close
+focus, where the open iris would give 0.39.
 Figure 1 also draws flat lands square to the axis at several concave rims.
 Surfaces 2, 5, 7 and 17 carry them as rim cuts. L11 now reaches its
 front-face edge (31.5 mm), and its clear radius goes from the old 28.5 mm

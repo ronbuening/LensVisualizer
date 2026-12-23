@@ -187,3 +187,70 @@ transcription or section readings. No fresh scan measurement was available.
 flat row inside the S8 projection, leaving 0.100 mm vertex spacing in group A. The FL plate and working S19
 are distinct. The S9 row lacks a clear diameter. Retain the signed sum and FL. An inferred radius would
 require identifying an actual independent edge.
+
+## 2026-12-23 — Patent S9 and S8, geometry resolved, no opening
+
+[WO 2021/241230 A1](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=WO002021241230A1), Example 1,
+Table 1 (PDF 29): S8 is followed by −3.000 mm, S9 is plane (r = 0.00000), and S9 is followed by +3.100 mm to S10, the
+catalog's row 9. The iris is S19, labelled 絞り.
+
+- **Air region.** The S9 plane lies inside L14 up to 17.53 mm from the axis and in air beyond. An opening larger than
+  that would be a real ring. At 28.45 mm it would clear the S8 cap by 5.3 mm and L15 by 6.7 mm. L14, S9 and L15 belong to group
+  A, whose spacings do not change with focus, so the clearance holds throughout.
+- **Bounds.** The f/1.23 axial beam reaches 27.42 mm at that plane, and no modeled ray passes beyond 30.62 mm at any
+  focus. Only an opening between those radii could act. On S8 itself the axial beam reaches 26.36 mm.
+- **Figure 1** (PDF 63, 4.63 px/mm). The only ink at the S9 plane in either panel is the axis and the S8 curve, at
+  ±17.5 mm. The iris is drawn as a stroke pair. No stroke marks S9.
+
+The source places S9 and gives it no edge. The coma curves below end elsewhere, so keep both faces unlimited and S9 omitted.
+
+## 2026-12-23 — S5 and S24A openings from the printed coma curves, adopted
+
+Add `clearSd: 24.6` on S5 (L13 front) and `clearSd: 17.2` on S24A (L31 rear). Keep both drawn rims and the S5 land.
+
+Figs. 2 and 3 of the same publication plot coma at Y = 21.6, 15.1 and 10.8 mm at infinity and at NA 0.36.
+The Google Patents copies ([Fig. 2](https://patentimages.storage.googleapis.com/4e/ff/47/ede40ef8115dcc/JPOXMLDOC01-appb-D000002.png),
+[Fig. 3](https://patentimages.storage.googleapis.com/d4/1b/49/8a3a720804def3/JPOXMLDOC01-appb-D000003.png)) are
+2677 × 3812 px. The half axis spans about 479 px and each end reads to about ±0.003.
+
+| Y, mm | Infinity, upper / lower end | Close, upper / lower end |
+|---|---:|---:|
+| 21.6 | −0.4426 / 0.2610 | −0.5303 / 0.4280 |
+| 15.1 | −0.6375 / 0.5177 | −0.7625 / 0.6284 |
+| 10.8 | −0.7704 / 0.6868 | −0.9102 / 0.7557 |
+
+The axis is a fraction of the iris radius. The close curves start from the certified object point, 467.5 mm ahead of S1, and
+their unit is the iris fraction that gives the printed NA, 0.918. Traced with all rims open:
+
+- **S5.** The upper ends cross it at 24.76 / 24.63 / 24.44 mm at infinity and 24.92 / 24.86 / 24.53 mm close up. No other
+  face comes as near to one height (standard deviation 0.17 mm). S8 spreads over 26.8–28.1 mm and patent S9 over
+  26.7–28.9 mm, so neither is the limiter. The radius is the infinity mean. The f/1.23 axial beam needs 22.0 mm.
+- **S24A.** The lower ends cross it at 17.16 / 17.14 / 17.31 and 16.78 / 17.11 / 17.37 mm, and the next best face is
+  twice as scattered. The radius is again the infinity mean. The infinity axial beam needs 16.6 mm.
+- **The printed close NA.** The open iris gives NA 0.391, which would print as 0.39. An S24A radius between 17.02 and
+  17.66 mm gives a value that prints as 0.36, and 17.2 mm gives 0.358. The opening read from the infinity curves
+  therefore accounts for the reduced close NA, a third and independent agreement.
+
+Together they lower the RMS miss over the twelve ends from 0.085 to 0.011 of the iris radius (S5 alone 0.067). At infinity the passed
+iris area falls from 46.1 to 32.9% at 90% field and from 36.1 to 24.4% at the corner, and nothing is lost on axis. At the
+closest focus the axial area falls from 94.0 to 83.6%, as the printed NA requires. Iris, infinity entrance
+pupil, vertices, image plane and drawing paths are unchanged.
+
+### Chart comparison
+
+Both radii were fixed before these charts were opened. Values are mean absolute errors at f/1.2, photopic diffraction,
+on the former model's best axial plane (−51.1 µm) and on the design plane.
+
+| Plane, model | Nikon all / 50–90% / corner | LABORI raw | LABORI corrected | Corner illumination |
+|---|---:|---:|---:|---:|
+| Held, before | 0.030 / 0.031 / 0.051 | 0.034 | 0.037 | 0.271 |
+| Held, S5 | 0.025 / 0.022 / 0.038 | 0.035 | 0.035 | 0.235 |
+| Held, S5 + S24A | 0.042 / 0.040 / 0.081 | 0.059 | 0.056 | 0.185 |
+| Design, before | 0.304 / 0.245 / 0.148 | 0.260 | 0.263 | 0.271 |
+| Design, S5 | 0.286 / 0.207 / 0.145 | 0.253 | 0.257 | 0.235 |
+| Design, S5 + S24A | 0.264 / 0.176 / 0.162 | 0.244 | 0.248 | 0.185 |
+
+S24A makes the held-plane agreement worse. The model then reads too high in the tangential direction at 30 lp/mm
+(error 0.035 → 0.104). On the design plane the average improves and the corner gets worse. The opening rests on the patent, and the charts were
+not used to accept or reject it. The production lens may open wider at the rear than the patent example. A dimensioned
+L31 mount or a corner pupil photograph would show it.
