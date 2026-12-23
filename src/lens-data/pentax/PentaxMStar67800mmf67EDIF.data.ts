@@ -10,7 +10,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The printed iris position is 2.4 mm behind surface 12 at infinity. Its opening is calculated for f/6.7.
  * The clear radii follow Figure 1. L7 and L8 share surface 14 and form a cemented doublet.
  * The patent moves G2 (L5 and L6) toward the subject and gives no near spacings. Eight focus rows span
- * infinity to 8 m. The 86.4 mm travel is calculated with the film plane and iris held fixed.
+ * infinity to 8 m. The 86.4 mm travel is calculated with the film plane held fixed. The patent places the iris
+ * from surface 12, the rear of G2, so the model moves the iris with G2.
  */
 const LENS_DATA = {
   schema: 2,
@@ -22,7 +23,7 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["pentax-67"],
     imageFormat: "6x7",
-    specs: ["9 ELEMENTS / 8 GROUPS", "ALL SPHERICAL", "2 ED ELEMENTS"],
+    specs: ["9 ELEMENTS / 8 GROUPS", "ALL SPHERICAL", "2 ED ELEMENTS", "INNER FOCUS"],
     elementCount: 9,
     groupCount: 8,
     focalLengthMm: { marketing: 800, design: 800 },
@@ -43,7 +44,7 @@ const LENS_DATA = {
       name: "L1",
       label: "Element 1",
       type: "Negative Meniscus",
-      role: "Front negative meniscus that shares G1's negative power with L3.",
+      role: "Front negative meniscus. L1 and L3 divide the negative component of the positive G1.",
       nd: 1.51633,
       vd: 64.1,
       indexReference: "d",
@@ -60,7 +61,7 @@ const LENS_DATA = {
       vd: 81.6,
       indexReference: "d",
       focalLengthMm: 231.65,
-      glass: "S-FPL51 (OHARA)",
+      glass: "FCD1 (HOYA)",
       apd: "patent",
       apdNote: "The patent specifies anomalous dispersion for the positive elements of G1.",
     },
@@ -86,7 +87,7 @@ const LENS_DATA = {
       vd: 81.6,
       indexReference: "d",
       focalLengthMm: 455.26,
-      glass: "S-FPL51 (OHARA)",
+      glass: "FCD1 (HOYA)",
       apd: "patent",
       apdNote: "The patent specifies anomalous dispersion for the positive elements of G1.",
     },
@@ -137,7 +138,7 @@ const LENS_DATA = {
       vd: 40.7,
       indexReference: "d",
       focalLengthMm: 126.4,
-      glass: "S-TIL25 (OHARA)",
+      glass: "PBL25 (OHARA)",
       cemented: "C1",
     },
     {
@@ -165,8 +166,8 @@ const LENS_DATA = {
     { label: "9", R: -253.88, d: 7, sd: 38.4, medium: 5 },
     { label: "10", R: -537.464, d: 0.8, sd: 38.4 },
     { label: "11", R: 859.312, d: 8, sd: 38.2, medium: 6 },
-    { label: "12", R: -370.072, sd: 38.2 },
-    { label: "STO", R: "flat", d: 3.544 },
+    { label: "12", R: -370.072, d: 2.4, sd: 38.2 },
+    { label: "STO", R: "flat" },
     { label: "13", R: 575.616, d: 6, sd: 36.9, medium: 7 },
     { label: "14", R: 83.344, d: 13, sd: 36.9, medium: 8 },
     { label: "15", R: -586, d: 101, sd: 36.9 },
@@ -177,11 +178,11 @@ const LENS_DATA = {
     closeFocusM: 8,
     keyframes: [0, 0.1, 0.21, 0.325, 0.455, 0.6, 0.77, 1],
     description:
-      "G2 (L5 and L6) moves toward the subject. Its 86.4 mm travel from infinity to 8 m is calculated with the iris, film plane, and other groups held fixed.",
+      "G2 (L5 and L6) moves toward the subject. Its 86.4 mm travel from infinity to 8 m is calculated. The iris keeps its printed distance behind L6 and moves with G2, while the film plane and the other groups stay fixed.",
   },
   gaps: {
     "8": { label: "G1 to G2", values: [[231.488, 222.396, 212.569, 202.457, 191.19, 178.786, 164.402, 145.113]] },
-    "12": { label: "S12 to iris", values: [[2.4, 11.492, 21.319, 31.431, 42.698, 55.102, 69.486, 88.775]] },
+    STO: { label: "Iris to G3", values: [[3.544, 12.636, 22.463, 32.575, 43.842, 56.246, 70.63, 89.919]] },
   },
   aperture: { nominalFNumber: 6.7, fStops: [6.7, 8, 11, 16, 22, 32, 45], maxFNumber: 45 },
   projection: { kind: "rectilinear", fullFieldDeg: 6.4 },

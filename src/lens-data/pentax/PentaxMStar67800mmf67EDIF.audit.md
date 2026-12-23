@@ -31,9 +31,9 @@ The surface geometry has no edge-thickness or overlap errors. At infinity the ax
 
 ## Values Not Printed in the Patent
 
-- The infinity film plane sits at the calculated d-line paraxial focus. The physical iris radius of 33.07 mm is calculated from the printed f/6.7 aperture. The axial iris position at infinity is printed.
+- The infinity film plane sits at the calculated d-line paraxial focus. The physical iris radius of 33.07 mm is calculated from the printed f/6.7 aperture. The axial iris position is printed from surface 12.
 - Figure 1 gives clear radii of 63.7, 63.4, 62.5, 62.4, 38.4 and 38.2 mm for L1–L6, 36.9 mm at the cemented pair, and 22.8 mm at L9. The axial scale follows the prescribed vertex spacings and the vertical scale follows the drawn surface curvatures. Reading uncertainty is about 0.6 mm at the front and 0.4 mm at the rear.
-- Seven calculated finite positions follow the infinity row. The specified motion of G2 gives a calculated travel of 86.4 mm toward the subject at 8 m and a magnification of −0.109×. The paraxial image shifts by at most 0.01950 mm between the calculated positions. With the iris held fixed, L6 narrows the axial beam closer than about 20 m, yielding about f/7.9 on the image side at 8 m. The patent gives neither iris motion nor near-focus travel.
+- Seven calculated finite positions follow the infinity row. The specified motion of G2 gives a calculated travel of 86.4 mm toward the subject at 8 m and a magnification of −0.109×. The paraxial image shifts by at most 0.01950 mm between the calculated positions. The patent gives neither iris motion nor near-focus travel. The model carries the iris with G2 at its printed 2.4 mm from surface 12, which gives about f/8.9 on the image side at 8 m and passes the axial beam without rim clipping. A fixed iris would leave L6 as the limiting aperture closer than about 20 m, with about f/7.9 at 8 m.
 
 ## Product Identification
 
@@ -45,7 +45,7 @@ The _Pentax 67 M\* 400mm f/4 and 800mm f/6.7 ED [IF] Operating Manual_, pp. 2 an
 
 The earlier infinity-only model omitted finite focus and used approximate radii shared across whole units. The focus range now extends to Pentax's 8 m specification, with seven finite spacings calculated for a fixed film plane. The individual clear radii follow Figure 1. The infinity plane still follows the calculated back focus because the patent specifies no distance from the last surface to the film.
 
-The glass labels identify Ohara equivalents. Across all nine elements, the absolute differences are at most 0.000002 in nd and 0.055 in νd. S-FPL51 on L2 and L4 gives the closer fit to the g-line curve in Figure 2. The description also identifies the rear cemented pair and uses the nine-element count of the dedicated lens manual.
+The glass labels identify Ohara equivalents, with Hoya FCD1 on L2 and L4. Across all nine elements, the absolute differences are at most 0.000002 in nd and 0.055 in νd. At full aperture, for f = 100, Figure 2 reads about −0.024 for the g line and −0.002 for the C line. The labelled glasses give −0.026 and +0.001. S-FPL51 with the current S-TIL25 gives −0.033 and +0.007. The description also identifies the rear cemented pair and uses the nine-element count of the dedicated lens manual.
 
 ## Remaining Questions
 

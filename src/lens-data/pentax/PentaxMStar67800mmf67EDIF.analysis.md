@@ -13,7 +13,7 @@
 
 Example 1 is a probable match for the Pentax lens. It is the only example with nine elements in eight groups at f/6.7 and a length consistent with the 565 mm product. The model measures about 559 mm from the front vertex to the mount flange using the Pentax 67 register. Example 4 also has nine elements in eight groups, but is about 576 mm long at f/6.6. Example 3 is about 598 mm at f/6, and Example 6 reaches f/6.7 with eight elements in seven groups. Examples 2 and 5 are eight-element f/8 designs. A Pentax optical section was unavailable for comparison, so the production surface shapes and spacings remain unverified.
 
-Pentax's _67 M\* 400mm f/4 and 800mm f/6.7 ED [IF] Operating Manual_, pp. 2 and 4, gives the 800 mm lens as nine elements in eight groups, with a 6.4° angle of view, an 8 m minimum focus and an f/45 minimum aperture. It specifies a 67 mm rear filter, an optional 128 mm front protective filter, and the dedicated T5-1.4× rear converter. The prescription here covers the lens alone. Ricoh's later 67II listing gives ten elements in nine groups, probably counting the rear filter. Example 1 lists no filter plate, so neither filter is drawn in the model. [Pentax lens manual](https://manualmachine.com/pentax/67m400mmf4lens/10138861-operating-manual/) · [Ricoh 67II supertelephoto listings](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index672_morelong.html)
+Pentax's _67 M\* 400mm f/4 and 800mm f/6.7 ED [IF] Operating Manual_, pp. 2 and 4, gives the 800 mm lens as nine elements in eight groups, with a 6.4° angle of view, an 8 m minimum focus and an f/45 minimum aperture. It specifies a 67 mm rear filter, an optional 128 mm front protective filter, and the dedicated T5-1.4× rear converter. The lens focuses manually with a focusing lever, measures 150 × 565 mm and weighs 6,500 g. The prescription here covers the lens alone. Ricoh's later 67II listing gives ten elements in nine groups, probably counting the rear filter. Example 1 lists no filter plate, so neither filter is drawn in the model. [Pentax lens manual](https://manualmachine.com/pentax/67m400mmf4lens/10138861-operating-manual/) · [Ricoh 67II supertelephoto listings](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index672_morelong.html)
 
 AntiqueCameras.net dates the first 800 mm f/6.7 ED version to 1983 and the M\* 67 listing to 1989. The exact release date is undocumented in the Pentax sources consulted. Pentax's lens manual describes an automatic diaphragm without giving a blade count or blade shape. The 800 mm f/6.7 ED [IF] is a different design from the earlier SMC Takumar 6×7 800 mm f/4. [AntiqueCameras.net lens chronology](https://antiquecameras.net/pentax6x7lenses.html) · [Pentax 6×7 brochure, p. 15](https://ianbfoto.com/downloads/Brochures/Pentax%206x7%20Brochure.pdf#page=15)
 
@@ -31,11 +31,11 @@ The focal lengths below describe each element in air. In the rear doublet, the t
 
 nd = 1.51633, νd = 64.1. Glass equivalent S-BSL7 (Ohara). f = −664.46 mm.
 
-This weak negative meniscus shares the front unit's negative power with the stronger negative element farther back. The patent explains that this split allows the first anomalous-dispersion element to sit behind an ordinary front glass.
+G1 is positive overall. This weak negative meniscus and the stronger L3 divide its negative component. The patent explains that this split allows the first anomalous-dispersion element to sit behind an ordinary front glass.
 
 ### L2 — Biconvex Positive
 
-nd = 1.49700, νd = 81.6. Glass equivalent S-FPL51 (Ohara), ED. f = +231.65 mm.
+nd = 1.49700, νd = 81.6. Glass equivalent FCD1 (Hoya), ED. f = +231.65 mm.
 
 L2 provides the larger share of the front unit's positive power. Its low dispersion helps control longitudinal color where the axial beam is wide.
 
@@ -47,7 +47,7 @@ The high-index negative element sits between the two positives. Its greater disp
 
 ### L4 — Biconvex Positive
 
-nd = 1.49700, νd = 81.6. Glass equivalent S-FPL51 (Ohara), ED. f = +455.26 mm.
+nd = 1.49700, νd = 81.6. Glass equivalent FCD1 (Hoya), ED. f = +455.26 mm.
 
 The second positive ED element completes G1. Its combination with L2 and L3 gives the front unit the positive–negative–positive core discussed in the patent.
 
@@ -61,7 +61,7 @@ L5 is the more dispersive negative member of G2. Its front surface has the tight
 
 nd = 1.54072, νd = 47.2. Glass equivalent S-TIL2 (Ohara). f = +479.48 mm.
 
-L6 supplies the stronger positive power of the moving pair. Its rear surface ends G2 immediately ahead of the iris at infinity.
+L6 supplies the stronger positive power of the moving pair. Its rear surface ends G2 immediately ahead of the iris.
 
 ### L7 — Negative Meniscus
 
@@ -71,7 +71,7 @@ The first glass in G3 carries negative power just behind the stop. Its rear surf
 
 ### L8 — Biconvex Positive
 
-nd = 1.58144, νd = 40.7. Glass equivalent S-TIL25 (Ohara). f = +126.40 mm.
+nd = 1.58144, νd = 40.7. Glass equivalent PBL25 (Ohara, discontinued). f = +126.40 mm.
 
 L8 supplies positive power in the rear doublet. The assembled pair is weakly positive, with a calculated focal length of about +1,136 mm.
 
@@ -83,18 +83,18 @@ The final negative element gives G3 its net negative power. Its 101 mm separatio
 
 ## Glass Identification
 
-The patent specifies anomalous dispersion for the positive elements of G1 to reduce secondary spectrum. The two positive elements share the same printed d-line index and Abbe number. Ohara S-FPL51 and Hoya FCD1 are close to those coordinates, and S-FPL51 follows the g-line curve in Figure 2 more closely when the rest of the glass selection is kept fixed. The eight distinct glass names are catalog equivalents for the nine printed index and Abbe pairs. The patent does not name the glass suppliers or print element-specific partial dispersion values.
+The patent specifies anomalous dispersion for the positive elements of G1 to reduce secondary spectrum. The two positive elements share the same printed d-line index and Abbe number. Hoya FCD1 and Ohara S-FPL51 both match those coordinates. The choice of FCD1, together with the older Ohara PBL25 for L8, follows the g-line and C-line curves in Figure 2 best. At full aperture the model puts the g line at −0.026 and the C line at +0.001 for f = 100, and the figure reads about −0.024 and −0.002. The eight distinct glass names are catalog equivalents for the nine printed index and Abbe pairs. The patent does not name the glass suppliers or print element-specific partial dispersion values.
 
 ## Focus Mechanism
 
 The patent moves G2 toward the subject for closer focus. It gives the direction of motion and the infinity spacings, with no travel table. The model uses eight focus rows from infinity to Pentax's 8 m object-to-film distance, with the finite positions calculated for the same film plane. The group moves 86.4 mm toward the subject at 8 m. The effective focal length shortens to 644.6 mm and the paraxial lateral magnification is −0.109×. Pentax's manual describes the focal-length change with focus and shows separate distance scales on either side of 15 m. [Pentax lens manual, p. 2](https://manualmachine.com/pentax/67m400mmf4lens/10138861-operating-manual/)
 
-| Distance to film |   G1 to G2 | Surface 12 to iris |
+| Distance to film |   G1 to G2 | Iris to surface 13 |
 | ---------------- | ---------: | -----------------: |
-| Infinity         | 231.488 mm |           2.400 mm |
-| 8 m, calculated  | 145.113 mm |          88.775 mm |
+| Infinity         | 231.488 mm |           3.544 mm |
+| 8 m, calculated  | 145.113 mm |          89.919 mm |
 
-The patent gives no iris motion during focusing. With the iris held fixed in the model, L6 narrows the axial beam closer than about 20 m, giving an image-side effective aperture of about f/7.9 at 8 m.
+The patent places the iris 0.3 behind surface 12, the rear face of G2, and says nothing about its motion. The model keeps that distance, so the iris moves with G2 and controls the beam throughout the focus range. At 8 m the image-side effective aperture is about f/8.9. If the iris stayed fixed in the barrel, L6 would limit the beam closer than about 20 m and the first aperture steps would have almost no effect. The linkage in the production lens is undocumented.
 
 ## Conditional Expressions
 
