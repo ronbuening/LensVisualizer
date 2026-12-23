@@ -246,9 +246,9 @@ The AF labels lack an explicit distance datum, and neither tested reference plan
 minimum, approximately 150 mm working distance, and ordinary 1.5 m AF limit remain separate manufacturer quantities. [2], [4]
 No `finiteConjugates` certification is asserted.
 
-Public ray launch and inverse-distance UI labels are also separate approximations. At the intermediate MF control
-position 0.4291136361, the executed public launch uses 533.435221 mm object-to-image distance while the UI label is
-710.197355 mm. At the final MF station the corresponding values are 304.768734 mm and 304.755369 mm. The application's
+Public ray launch and the UI distance label are also separate calculations. At the intermediate MF control
+position 0.4291136361, the executed public launch uses 533.435221 mm object-to-image distance and the UI label is
+533.537730 mm. At the final MF station the corresponding values are 304.768734 mm and 304.755369 mm. The application's
 effective-f-number summaries are approximate exposure-related outputs, not measurements of the physical iris or an
 additional focus constraint; they do not establish a production macro aperture schedule.
 

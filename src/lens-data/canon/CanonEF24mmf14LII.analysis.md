@@ -333,7 +333,7 @@ The later RF 24mm f/1.4 L VCM is a different short-flange mirrorless design and 
 
 ## Runtime Launch Qualification - 2026-10-30
 
-This is a runtime-only supplement to the dated source/shape/glass review above. No original PDF was reinspected for this supplement; source review dates, prescription values, controls and review counts remain unchanged. Earlier pupil/chief grids labeled near or close sampled **collimated rays through focus-adjusted geometry**. Those labels identify the control geometry, not finite-object illumination. Independently computed finite paraxial residuals and exact-working-f-number probes remain separate; the latter use the runtime distance-label object plane.
+This is a runtime-only supplement to the dated source/shape/glass review above. No original PDF was reinspected for this supplement; source review dates, prescription values, controls and review counts remain unchanged. Earlier pupil/chief grids labeled near or close sampled **collimated rays through focus-adjusted geometry**. Those labels identify the control geometry, not finite-object illumination. Independently computed finite paraxial residuals and exact-working-f-number probes remain separate; the latter place the object at the close-focus distance divided by the focus position.
 
 The explicit finite-object supplement samples 20 positive focus positions. The complete current ABCD matrix, including any rear plates, supplies the real Gaussian object plane. A paraxial entrance-stop seed and inverse chief solve target actual image heights 0, 10.8250 and 21.6500 mm; paraxial object-height scaling alone is not accepted as the actual image-edge solve. Geometric roots are solved before current-aperture classification. The 21.6500 mm edge is the viewer format corner, which may exceed the selected source's image height; these probes do not establish production illumination or source support for an inferred continuous cam.
 
@@ -345,7 +345,7 @@ Selected current close geometries, with Gaussian conjugates and their exact aime
 | -----------: | -----------------: | ---------------------------: | -----------------: | --------------------------------- | --------------------- |
 |            0 |                  0 |                  0.250000007 |           0.250000 | 169 / 153 / 89                    | clear / clear / clear |
 
-The largest sampled relative difference between a positive Gaussian object-to-image conjugate and its distance label is 39.453715% at zoom 0, focus 0.05, aberration control 0: Gaussian 3.027314227 m versus label 5.000000000 m. This is a first-order conjugate/control distinction, not a new production-distance measurement. Nominal infinity controls remain in their separate collimated checks; their small rounding residual is not converted into a finite-source claim.
+The distance label solves the same gaps as the positive Gaussian object-to-image conjugate and differs only by the infinity row's small residual, which the label removes. The largest sampled relative difference is 1.80% at focus 0.05: Gaussian 3.027314 m versus label 3.082930 m. These are first-order model distances, not a new production-distance measurement. Nominal infinity controls remain in their separate collimated checks; their small rounding residual is not converted into a finite-source claim.
 
 ## October 31, 2026 — Scoped Positive Glass-Catalog Followup
 

@@ -74,7 +74,7 @@ Paragraph 76 and Figure 1 identify G1/G4 as stationary relative to the image. G2
 | DD14: stop–G3 | 19.53 | 3.58 |
 | DD19: G3–G4 | 6.50 | 22.45 |
 
-The four gaps sum to 48.76 mm at both endpoints. An independent paraxial calculation using the rounded source prescription gives magnification −1.00096, EFL 59.26 mm and approximately 0.24643 m physical object-to-image distance at the near station. The distance is reconstructed, while the source explicitly labels the station β=−1.0. Intermediate slider positions and inverse-distance labels are estimates between the two published endpoints.
+The four gaps sum to 48.76 mm at both endpoints. An independent paraxial calculation using the rounded source prescription gives magnification −1.00096, EFL 59.26 mm and approximately 0.24643 m physical object-to-image distance at the near station. The distance is reconstructed, while the source explicitly labels the station β=−1.0. Intermediate slider positions are estimates between the two published endpoints, and their distance labels report where the interpolated gaps focus.
 
 ## Stabilization
 
