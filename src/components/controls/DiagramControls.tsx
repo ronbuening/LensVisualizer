@@ -457,11 +457,12 @@ export default function DiagramControls({
     const minLabel = isFiniteOnlyFocus(L) ? formatDist(0, L, zoomT, shownAberrationT) : "\u221e";
     if (fixedFocus) return { value: minLabel, minLabel: "", maxLabel: "" };
     if (!focusEnabled) return { value: minLabel, minLabel, maxLabel: msg("viewer.focus.notModeled") };
+    const labelDistance = focusLabelDistanceM(focusT, L, zoomT, shownAberrationT);
+    const marketed = marketedCloseFocusNote(L.source, focusT, labelDistance, zoomT);
     return {
       value: formatDist(focusT, L, zoomT, shownAberrationT),
-      note: marketedNote(
-        marketedCloseFocusNote(L.source, focusT, focusLabelDistanceM(focusT, L, zoomT, shownAberrationT), zoomT),
-      ),
+      note: marketedNote(marketed),
+      noteBelow: typeof marketed !== "string",
       minLabel,
       maxLabel: formatDist(1, L, zoomT, shownAberrationT),
     };
@@ -475,6 +476,7 @@ export default function DiagramControls({
         labelMinWidth={85}
         displayValue={focusDisplay.value}
         displayNote={focusDisplay.note}
+        noteBelow={focusDisplay.noteBelow}
         displayValueStyle={{ whiteSpace: "nowrap" }}
         value={fixedFocus ? 0 : focusT}
         step={L.focusStep}
@@ -559,6 +561,7 @@ export default function DiagramControls({
       L,
       focusDisplay.value,
       focusDisplay.note,
+      focusDisplay.noteBelow,
       focusDisplay.minLabel,
       focusDisplay.maxLabel,
       focusT,
