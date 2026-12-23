@@ -1,33 +1,87 @@
-# Olympus OM Zuiko Auto-T 350mm f/2.8 ED-IF — provisional infinity powered model
+# OLYMPUS ZUIKO AUTO-T 350mm f/2.8
 
-## Patent Reference
-Original JPS5814810A Example3, original EPO page rasters3–4, Figure3 page5 and aberration figures page7. Normalized f100, radii/center thicknesses/indices/Abbe values retained; all geometry scaled3.5 once. Source authors not independently romanized and omitted rather than guessed. Current main pin3a43ab6f9af1f39ef0b0c4a035e5da773755a62f.
+## Patent Reference and Design Identification
+
+**Patent:** [JP S58-14810 A](https://patents.google.com/patent/JPS5814810A/ja)\
+**Application Number:** JP S56-112941\
+**Filed:** July 21, 1981\
+**Published:** January 27, 1983\
+**Inventor:** Hiroshi Takase (髙瀬弘)\
+**Assignee:** Olympus Optical Co., Ltd.\
+**Title:** 望遠レンズ (Telephoto Lens)\
+**Example details:** 実施例 3, pp. 3–4, Figure 3 and aberration plots in Figures 8–9. Radii and spacings are scaled ×3.5 from the printed focal length of 100 to 350 mm.
+
+Example 3 is a strong match for the OM Zuiko. The order of the lenses, the two cemented interfaces, the f/2.8 design and the three separate rear groups agree with the production construction. Across the 14 powered vertices, the root-mean-square axial difference from Olympus’s section is 0.69 mm for Example 3, 4.18 mm for Example 1 and 3.71 mm for Example 2. The Olympus product material identifies the lens and illustrates its construction without citing the patent. [Olympus section drawing](https://esif.world-traveller.org/om-sif/lensgroup/images/350mmf28_diagram.jpg), [MIR product specifications and section](https://www.mir.com.my/rb/photography/hardwares/classics/olympusom1n2/shared/zuiko/htmls/350mm.htm)
+
+The Zuiko takes a 46 mm rear slip-in filter, focuses to 3 m and is listed at f/2.8–32 in the eSIF specifications. AllPhotoLenses lists nine diaphragm blades and 1984 as the first year of production. The Lens DB gives 1983 as the introduction year. The exact release date is uncertain. Olympus’s _Zuiko Interchangeable Lens Group_ brochure lists f/22 for its smallest aperture. The modeled stop range follows the f/32 specification in eSIF and MIR. Olympus also lists the 1.4X-A teleconverter for this lens. [eSIF specifications](https://esif.world-traveller.org/om-sif/lensgroup/350mmf28.htm), [MIR specifications](https://www.mir.com.my/rb/photography/hardwares/classics/olympusom1n2/shared/zuiko/htmls/350mm.htm), [AllPhotoLenses](https://allphotolenses.com/lenses/item/c_4208.html), [The Lens DB](https://thelensdb.com/lenses/olympus-om-zuiko-auto-t-350mm-f28-1983), [Olympus brochure, pp. 10–11](https://johnlockwood.altervista.org/p134/documents/omlens.pdf#page=10)
 
 ## Optical Architecture
-Eight powered glass bodies in six groups. Shared cemented interfaces S8/S13. Retail is9/7 with a mandatory neutral rear filter; the manufacturer section depicts that plate separately, but its glass/thickness/station are not numerically prescribed. This model omits it explicitly. It is an infinity-only powered model, not a complete certified production optical assembly.
 
-## Element-by-Element Breakdown
-Three large front elements: two positive ED biconvex elements followed by a negative element. Rear negative cemented pair S7–9, a planar-entry negative singlet S10–11, and rear positive cemented pair S12–14. No converter, asphere, baffle or invented plate. Element names are descriptive; signed surfaces control the actual shape.
+Three air-spaced elements form the fixed positive front section, G1–G3. The rear section is negative overall and comprises a negative cemented doublet, a negative singlet and a positive cemented doublet. The cemented interfaces are R8 and R13. The model shows eight powered elements in six groups. Olympus’s nine elements in seven groups include the rear filter, which appears in the production section and has no prescription in the patent. [Olympus section and specifications](https://esif.world-traveller.org/om-sif/lensgroup/350mmf28.htm)
 
-## Glass Selection
-All eight source nd/Vd entries unchanged, including two1.497/81.6 front glasses. No named-glass substitution, and no complete partial-dispersion model. Reference-wavelength MTF does not validate the actual production ED/chromatic response.
+The infinity prescription gives an effective focal length of 350.23 mm and a front-vertex-to-film distance of 329.40 mm. The patent supplies no back focus. The film is placed 148.142 mm behind the final powered surface, at the calculated d-line paraxial focus. Figures 8 and 9 are marked f/2.8 and extend to a 3.6° half-field. The model reaches the 21.65 mm corner of 35 mm full frame at about 3.51° at infinity.
+
+The iris position is inferred from a narrow ring in the Olympus section, 35.35 mm behind the final powered surface at infinity. Its calculated f/2.8 semi-diameter is 20.14 mm. The clear radii follow the same section. They pass the full f/2.8 axial beam at infinity and trim its edge slightly near the closest focus position.
+
+## Element-by-Element Analysis
+
+### L1 · Biconvex positive
+
+nd = 1.497, νd = 81.6. Glass equivalent: FCD1 (Hoya), inferred ED. f = +297.25 mm.
+
+The first element collects the wide axial beam. Its high Abbe number limits the primary color introduced by its positive power.
+
+### L2 · Biconvex positive
+
+nd = 1.497, νd = 81.6. Glass equivalent: FCD1 (Hoya), inferred ED. f = +241.90 mm.
+
+The second collector shares the positive power of the fixed front section and bends the rays more strongly than L1.
+
+### L3 · Biconcave negative
+
+nd = 1.68893, νd = 31.1. Glass equivalent: S-TIM28 (Ohara). f = −287.61 mm.
+
+The negative flint offsets part of the positive power and primary color of the two front elements.
+
+### G4 · Negative cemented doublet
+
+- **L4 · Positive meniscus.** nd = 1.72151, νd = 29.2. Glass equivalent: S-TIH18 (Ohara). f = +179.54 mm. The high-index flint forms the front member, convex toward the film.
+- **L5 · Biconcave negative.** nd = 1.55963, νd = 61.2. Glass equivalent: S-BAL50 (Ohara). f = −120.99 mm. Its stronger negative power makes the combined doublet diverging.
+
+### L6 · Plano-concave negative
+
+nd = 1.55963, νd = 61.2. Glass equivalent: S-BAL50 (Ohara). f = −162.46 mm.
+
+The flat-front singlet forms G5. Its motion toward the film is shorter than G4’s, so the air gap between them contracts.
+
+### G6 · Positive cemented doublet
+
+- **L7 · Negative meniscus.** nd = 1.68893, νd = 31.1. Glass equivalent: S-TIM28 (Ohara). f = −213.89 mm. The negative flint forms the front of the last moving pair.
+- **L8 · Biconvex positive.** nd = 1.691, νd = 54.8. Glass equivalent: S-LAL9 (Ohara). f = +96.46 mm. The stronger positive rear member gives G6 its net positive power.
+
+## Glass Identification
+
+The five named glasses are catalog equivalents to the printed index and Abbe pairs. At the large ray heights in the front section, L1 and L2 have by far the highest Abbe numbers. Their placement is consistent with the two special low-dispersion elements in the product description. That description also mentions another glass with unusual partial dispersion but gives no position. The patent prints no numerical partial dispersion for individual elements. The catalog curves provide a modeled chromatic response, and the production glass identities remain unknown. [Olympus glass description via eSIF](https://esif.world-traveller.org/om-sif/lensgroup/350mmf28.htm)
 
 ## Focus Mechanism
-Only the signed infinity pose is instantiated. Source near table is retained separately: normalized D1/D2/D3=21.139/2.059/6.498 at infinity,24.339/1.471/2.415 at the printed1m state. Its object-distance convention, retail focus correspondence and omitted-filter effect are not verified; no finite cam is invented. Repeated final-gap columns disable Focus in the actual Builder. Retail3m metadata is not a validated finite pose.
 
-## Aspherical Surfaces
-None in source. S10 is a planar POWERED glass entry, distinct from the estimated separate iris.
+The fixed front section remains in place. From infinity to the tabulated near spacing, G4 and G5 travel 11.20 mm and 9.14 mm toward the film, respectively. G6 moves 5.15 mm toward the subject. The air gaps between the three moving groups contract. The patent explains that opposite travel by positive and negative groups helps balance astigmatism, and that sharing the negative travel between two groups limits the change in spherical aberration. [Patent, pp. 2–4](https://patents.google.com/patent/JPS5814810A/ja)
 
-## Independent production comparison
-Actual period manufacturer mechanical section reproduced at eSIF; MIR reproduces the same artwork, not a second independent sample. Fit ONLY first/final powered vertices x34/496, axis201, one isotropic scale.56 manually read held-out powered contours/interfaces at rows150/175/225/250 give E3 RMS1.9239px versus E1 14.7381 and E2 8.9713. Approximate line/artwork uncertainty2px; no surface/group shift. This strongly supports E3 but is not an OEM-signed prescription or certified dimensional measurement. Raw picks, all alternatives and overlays included. E2 first-order transcription is not reconciled to printedf100; E2 geometry is only a contour control, not a second authored model.
+| Gap | Between   |   Infinity | Tabulated near spacing |
+| --- | --------- | ---------: | ---------------------: |
+| D1  | G3 and G4 | 73.9865 mm |             85.1865 mm |
+| D2  | G4 and G5 |  7.2065 mm |              5.1485 mm |
+| D3  | G5 and G6 | 22.7430 mm |              8.4525 mm |
 
-## Aperture/rim estimates
-Nominal2.8 is the retail aperture used for the model, with a derived iris diameter, not a numeric source iris size. Iris is midway in S9–S10 air,3.60325mm behind S9, consistent approximately with the drawing marker. Production iris position/diameter are unverified.
-Initial estimated rear caps31/28mm limited the on-axis beam to f2.834667. Independent native audit proposed minimum31.5mm forS7,31.1 forS8,28.2 forS10. Adopted shared-body caps31.5mm S7–9 and28.25mm S10–11, retaining square-edge pairs. The correction corresponds to about1.27/.64 native drawing pixels, within several-pixel ink/seat uncertainty and within visibly drawn glass envelopes; this is an evidence-bounded cap estimate, not a measured aperture. Initial JSON/aperture/MTF are retained. Powered prescription and image plane unchanged. No gap-sag or rim-angle override.
+The tabulated near spacings focus at 4.72 m from the film with a calculated magnification of 0.084×. Six calculated positions connect the two tabulated spacings on the fixed film plane. Olympus’s manual rotating cam reaches 3 m at about 1:7. Example 3 gives no closer set of spacings. [MIR specifications](https://www.mir.com.my/rb/photography/hardwares/classics/olympusom1n2/shared/zuiko/htmls/350mm.htm)
 
-## Validation and scope
-Calculated d-line EFL350.233309mm; BF148.142067mm from final POWERED vertex. BF is calculated, not a printed mount register or measured filter-adjusted production plane. Native f-number2.800000.129 identical-state geometry samples have zero trimming; static invariance is not129 signed focus poses. Six scalar d-line MTF cases converge through40lp/mm at axis/half/full35mm image radius21.6mm, f2.8/5.6; no failed rays. Open pupil-grid counts812/812 axis,3056/3228 half,2756/3228 corner; f5.6 all812/812. These are numerical pupil samples, not measured illumination. Independent spherical Snell classification1182 launches,656 survivors, zero mismatches, max endpoint/direction difference1.92e-13. The latter uniform front-plane launch grid is a separate diagnostic and must not be confused with the aimed-pupil counts.
+## Conditional Expressions
 
-Actual local desktop1440/compact390 Builder import, disabled-focus behavior, exact JSON export and reload pass. Strict candidate TS passes. Relevant project regression results accompany the artifact; no engine/catalog code changed. Earlier full unchanged-main suite had one UI timeout (7904/7905), isolated same test file3/3 passes; no full-green claim.
+The patent gives no numbered numerical conditions.
 
-Eligible only as a provisional private INFINITY POWERED-ONLY integration candidate with iris/rim/filter/source qualifications visible. Not a measured retail MTF, finite-focus or complete9/7 production claim.
+## Sources
+
+- The patent gives the prescription, the two sets of air gaps, the group motion and the aberration plots. [JP S58-14810 A](https://patents.google.com/patent/JPS5814810A/ja)
+- The Olympus section and specifications reproduced by eSIF and MIR show the optical construction and rear filter. [eSIF](https://esif.world-traveller.org/om-sif/lensgroup/350mmf28.htm), [MIR](https://www.mir.com.my/rb/photography/hardwares/classics/olympusom1n2/shared/zuiko/htmls/350mm.htm)
+- The Olympus brochure identifies the 1.4X-A as a match. [Olympus, _Zuiko Interchangeable Lens Group_, pp. 10–11](https://johnlockwood.altervista.org/p134/documents/omlens.pdf#page=10)
+- The two lens databases give the nine-blade count and different dates for introduction and first production. [The Lens DB](https://thelensdb.com/lenses/olympus-om-zuiko-auto-t-350mm-f28-1983), [AllPhotoLenses](https://allphotolenses.com/lenses/item/c_4208.html)
