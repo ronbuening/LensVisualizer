@@ -5,11 +5,14 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LocaleId, TranslationId } from "../../../src/i18n/locales.js";
 import { ja } from "../../../src/i18n/messages/ja/index.js";
+import { siteTerms } from "../../../src/i18n/messages/ja/lensTerms.js";
 
 function openAt(path: string) {
   vi.resetModules();
   window.history.replaceState(null, "", path);
-  globalThis.__SITE_MESSAGES__ = path.startsWith("/ja/") ? ja : undefined;
+  const isJapanese = path.startsWith("/ja/");
+  globalThis.__SITE_MESSAGES__ = isJapanese ? ja : undefined;
+  globalThis.__SITE_TERMS__ = isJapanese ? siteTerms : undefined;
 }
 
 /** Render the switcher on a page, with the given languages offered. */
@@ -58,6 +61,25 @@ describe("LanguageSwitcher", () => {
     link.addEventListener("click", (event) => event.preventDefault());
     fireEvent.click(link);
     expect(link.getAttribute("href")).toBe("/lens/example/?focus=0.5#notes");
+  });
+});
+
+describe("SpecLine", () => {
+  const SPECS = ["16 ELEMENTS / 13 GROUPS", "DOES NOT SAY MUCH", "f = 50 mm"];
+  const renderAt = async (path: string) => {
+    openAt(path);
+    const { default: SpecLine } = await import("../../../src/components/content/SpecLine.js");
+    return render(<SpecLine specs={SPECS} lead="— " />).container;
+  };
+
+  it("leaves the text of an English page as one run", async () => {
+    expect((await renderAt("/")).innerHTML).toBe("— 16 ELEMENTS / 13 GROUPS, DOES NOT SAY MUCH, f = 50 mm");
+  });
+
+  it("translates what a language has a wording for and marks the rest as English", async () => {
+    const line = await renderAt("/ja/");
+    expect(line.textContent).toBe("— 13群16枚, DOES NOT SAY MUCH, f = 50 mm");
+    expect([...line.children].map((spec) => spec.getAttribute("lang"))).toEqual([null, "en", null]);
   });
 });
 

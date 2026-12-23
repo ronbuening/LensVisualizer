@@ -10,6 +10,7 @@ import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import type { Theme } from "../../types/theme.js";
 import ChangelogList from "./ChangelogList.js";
+import SpecLine from "./SpecLine.js";
 import { LENS_SUMMARIES } from "../../utils/catalog/lensSummaries.js";
 import { formatDisplayDate } from "../../utils/content/changelogHelpers.js";
 import { CHANGELOG_FEED_PATH, LENS_FEED_PATH } from "../../utils/content/feedMetadata.js";
@@ -126,7 +127,7 @@ export default function UpdatesView({ theme: t, months, currentMonth }: UpdatesV
                   </div>
                   {lens.specs && lens.specs.length > 0 && (
                     <div style={{ fontSize: "0.75rem", color: t.muted, marginBottom: "0.2rem" }}>
-                      {lens.specs.slice(0, 3).join(" · ")}
+                      <SpecLine specs={lens.specs.slice(0, 3)} separator=" · " />
                     </div>
                   )}
                 </Link>

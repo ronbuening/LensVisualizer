@@ -36,6 +36,7 @@ English is bundled because it is also the fallback: a key missing from a transla
 text, counted by English plural rules. Another language's messages are never imported by app code. They come in two
 scripts per language, divided like the English text: `/assets/messages-ja-<hash>.js` sets `globalThis.__SITE_MESSAGES__`
 for `msg.ts` on every page, and `/assets/viewer-messages-ja-<hash>.js` sets `__VIEWER_MESSAGES__` for `viewerMsg.ts`.
+Each also sets the word lists its pages need (see Lens Data Wording).
 
 Messages are read as modules load, so each script has to run before the modules that use it. The first is deferred ahead
 of the app's script. The second is too on a page opened at a viewer address; a reader who comes from another page gets it
@@ -96,7 +97,7 @@ mirror, where those URLs get the English 404 page and show English text. To try 
 - Pass the key as a literal so a search finds its uses. `msg("key")` without values also counts as fixed text for the
   `translation/owned-text` lint rule.
 - Text that exists only in English gets `lang={ENGLISH_CONTENT_LANG}`, so a screen reader pronounces it as English:
-  lens analyses, and lens data such as element types and roles, focus descriptions and spec chips.
+  lens analyses, and lens data such as element roles, glass notes and focus descriptions.
 - Text prefilled into a GitHub issue stays English, because the maintainer reads it.
 - Workers and `src/optics/` must not call `msg()`, directly or through anything they import; lint and
   `messageImports.test.ts` refuse it. A worker cannot see the page's language,
@@ -116,6 +117,25 @@ mirror, where those URLs get the English 404 page and show English text. To try 
 TypeScript rejects unknown keys and missing or misspelled values. `__tests__/src/i18n/translations.test.ts` checks what
 types cannot: that every translation keeps its placeholders and has its language's plural forms.
 
+## Lens Data Wording
+
+Lens files are written in English and never refer to a translation. Three kinds of text in them repeat enough to be
+translated on display: spec lines, patent example labels (`lensTerms.ts`) and element types (`elementTerms.ts`, viewer
+only). Each language lists wordings in `messages/<id>/lensTerms.ts`:
+
+- A key is the English wording in any letter case, with `{1}`, `{2}` … for its numbers in order. The translation may
+  reorder them: `"{1} elements / {2} groups": "{2}群{1}枚"`.
+- A key in parentheses is a note about a value or a shape. `"(design)"` covers "DESIGN F/2.9", "F/2.9 design" and
+  "F/2.9 (DESIGN)".
+- A text made of numbers, units and symbols needs no entry.
+- A text is translated only when all of it is understood. Otherwise the English is shown, marked as English; a half
+  translated line would hide what the source says.
+
+Show these texts through `SpecLine`, `PatentExampleSuffix`, `specTerm`, `exampleTerm`, `elementTypeTerm` or
+`elementLabelTerm`. A new lens needs no entry. `npm run i18n:status` reports how much of the catalog each list covers
+and the most used wordings without a translation. Element roles, glass notes and focus descriptions are sentences
+written for one lens and stay English, as do group names in the diagram.
+
 ## Keeping Translations Current
 
 English text may change without touching a translation; the old translation stays in use. Each language folder has a
@@ -130,7 +150,8 @@ English text may change without touching a translation; the old translation stay
 1. Add its BCP 47 id to `LOCALES` in `src/i18n/locales.ts`.
 2. Copy `src/i18n/messages/ja/` to a folder named after the id, without `translated-from.json`, and translate it.
    Leave out what is not ready. Then run `npm run i18n:record -- <id>`.
-3. Add it to `TRANSLATIONS` and `RECORDS` in `__tests__/src/i18n/translations.test.ts`.
+3. Add it to `TRANSLATIONS` and `RECORDS` in `__tests__/src/i18n/translations.test.ts`, and to `LISTS` in
+   `lensTerms.test.ts`.
 4. Run `npm run build && npm run seo:audit`, which checks the new pages, shell and redirect rules.
 5. Add the id to `OFFERED_TRANSLATIONS` when readers should see the language in the header.
 6. Have a fluent reader who knows optics review the pages, then add the id to `INDEXED_TRANSLATIONS`.

@@ -9,5 +9,9 @@ declare module "*.md?raw" {
 declare var __SITE_LOCALE__: import("./i18n/locales.js").LocaleId | undefined;
 /** The page language's messages for text any page may show, set before the app's modules run. Unset for English. */
 declare var __SITE_MESSAGES__: import("./i18n/types.js").Translation | undefined;
+/** The page language's wordings for spec lines and patent examples, set with them. Unset for English. */
+declare var __SITE_TERMS__: import("./i18n/lensTerms.js").LensTerms | undefined;
 /** The page language's messages for the lens viewer, set before a viewer page loads. Unset for English. */
 declare var __VIEWER_MESSAGES__: import("./i18n/types.js").Translation | undefined;
+/** The page language's wordings for element types, set with them. Unset for English. */
+declare var __VIEWER_TERMS__: import("./i18n/lensTerms.js").LensTerms | undefined;

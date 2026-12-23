@@ -85,7 +85,7 @@ function MakerSections({
                 key={entry.key}
                 lensKey={entry.key}
                 text={entry.data.name}
-                meta={entry.data.specs && entry.data.specs.length > 0 ? entry.data.specs.slice(0, 2).join(", ") : null}
+                specs={entry.data.specs}
                 theme={theme}
                 hrefForLens={hrefForLens}
               />
@@ -154,9 +154,7 @@ function FocalSections({
                   key={entry.key}
                   lensKey={entry.key}
                   text={entry.data.name}
-                  meta={
-                    entry.data.specs && entry.data.specs.length > 0 ? entry.data.specs.slice(0, 2).join(", ") : null
-                  }
+                  specs={entry.data.specs}
                   theme={theme}
                   hrefForLens={hrefForLens}
                 />
@@ -269,7 +267,7 @@ function MountSections({
               key={`${group.id}-${entry.key}`}
               lensKey={entry.key}
               text={entry.data.name}
-              meta={entry.data.specs && entry.data.specs.length > 0 ? entry.data.specs.slice(0, 2).join(", ") : null}
+              specs={entry.data.specs}
               theme={theme}
               hrefForLens={(lensKey) =>
                 hrefForLens(lensKey, isLensMountId(group.id) ? { type: "mount", id: group.id } : undefined)

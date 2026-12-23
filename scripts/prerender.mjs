@@ -32,7 +32,7 @@ import {
   localizedRoutes,
   redirectsWithShellRules,
 } from "./localized-pages.mjs";
-import { loadMessages, messagesScript, splitMessages } from "./translation-messages.mjs";
+import { globalsScript, translationGlobals } from "./translation-messages.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const DIST_DIR = join(ROOT, "dist");
@@ -165,14 +165,12 @@ function writeAsset(name, script) {
 
 /** Render one translation. Runs in its own process: the app reads the globals once, as its modules load. */
 async function prerenderTranslation(locale) {
-  const messages = await splitMessages(await loadMessages(locale));
-  globalThis.__SITE_LOCALE__ = locale;
-  globalThis.__SITE_MESSAGES__ = messages.site;
-  globalThis.__VIEWER_MESSAGES__ = messages.viewer;
+  const globals = await translationGlobals(locale);
+  Object.assign(globalThis, { __SITE_LOCALE__: locale, ...globals.site, ...globals.viewer });
   const { render } = await importServerModule();
 
-  const sitePath = writeAsset(`messages-${locale}`, messagesScript("__SITE_MESSAGES__", messages.site));
-  const viewerPath = writeAsset(`viewer-messages-${locale}`, messagesScript("__VIEWER_MESSAGES__", messages.viewer));
+  const sitePath = writeAsset(`messages-${locale}`, globalsScript(globals.site));
+  const viewerPath = writeAsset(`viewer-messages-${locale}`, globalsScript(globals.viewer));
 
   const appScript = '<script type="module"';
   const source = readFileSync(TEMPLATE_PATH, "utf-8");

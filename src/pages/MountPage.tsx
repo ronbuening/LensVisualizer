@@ -20,12 +20,12 @@ import { MOUNT_SPECS } from "../mounts/index.js";
 import MountDiagramPanel from "../components/mount/MountDiagramPanel.js";
 import LinkListSidebar from "../components/content/LinkListSidebar.js";
 import SidebarLayout from "../components/content/SidebarLayout.js";
+import SpecLine from "../components/content/SpecLine.js";
 import { H1_STYLE, LENS_LINK_BASE_STYLE } from "../utils/style/pageStyles.js";
 import { lensLinkFromMount } from "./lensIndex/clusterLinks.js";
 import { lensesForMount } from "./lensIndex/catalog.js";
 import type { LensSummary } from "../utils/catalog/lensSummaries.js";
 import { catalogCollator } from "../utils/catalog/collation.js";
-import { textRun } from "../utils/text.js";
 import { mountLabel } from "../i18n/taxonomyLabels.js";
 import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
 
@@ -145,7 +145,7 @@ export default function MountPage() {
                   <span>{entry.data.name}</span>
                   {entry.data.specs && entry.data.specs.length > 0 && (
                     <span style={{ color: t.label, fontSize: "0.75rem", marginLeft: "0.5rem" }}>
-                      {textRun("— ", entry.data.specs.slice(0, 3).join(", "))}
+                      <SpecLine specs={entry.data.specs.slice(0, 3)} lead="— " />
                     </span>
                   )}
                 </Link>

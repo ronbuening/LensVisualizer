@@ -23,6 +23,7 @@ import { sag, conicPolySag } from "../../../optics/geometry.js";
 import type { AsphericCoefficients, ElementData, RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import { textRun } from "../../../utils/text.js";
+import { elementLabelTerm } from "../../../i18n/elementTerms.js";
 import { msg, splitMsg } from "../../../i18n/viewerMsg.js";
 
 interface AsphericComparisonOverlayProps {
@@ -260,7 +261,7 @@ export default function AsphericComparisonOverlay({ L, info, theme: t }: Aspheri
     >
       <div style={headerStyle}>
         <span style={{ fontSize: 14, fontWeight: 700, color: t.title }}>
-          {msg("diagram.asphere.title", { element: info.label })}
+          {msg("diagram.asphere.title", { element: elementLabelTerm(info.label).text })}
         </span>
         <span style={{ fontSize: 11, color: t.muted }}>{surfaces.map((s) => `S${s.label}`).join(" · ")}</span>
       </div>
