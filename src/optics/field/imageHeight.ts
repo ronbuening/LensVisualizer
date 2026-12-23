@@ -119,15 +119,26 @@ export function computeAnalysisFieldGeometry(state: PreparedGeometry): FieldGeom
   const bounded = limit ? { ...geometry, halfFieldDeg: limit.fieldDeg } : geometry;
 
   const zPos = zPositionsForState(state);
-  const edgeImageHeight = chiefRayImageHeightAccurate(state, {
+  let edgeFailed = false;
+  const edgeImageHeight = chiefRayImageHeightAccurateWithTransfer(state, {
     fieldAngleDeg: bounded.halfFieldDeg,
     zPos,
     geometry: bounded,
+    imagePlaneTransfer: lastThicknessAtState(state),
+    onFailure: () => {
+      edgeFailed = true;
+    },
   });
   /* On an obstructed stop the raw limit is found with paraxially aimed reference rays. The solved ones can clip a
    * little sooner and leave no height at the edge itself; the table below still finds a corner inside it. */
   const edgeUnsolved = !Number.isFinite(edgeImageHeight) && annularStopZoneForState(state) !== null;
-  if (!edgeUnsolved && (!Number.isFinite(edgeImageHeight) || Math.abs(edgeImageHeight) <= maxImageHeight + 1e-9))
+  /* A declared field can run past the last chief ray that clears the glass. The failed ray still reports a height where
+   * it stopped, which says nothing about the format. */
+  if (
+    !edgeUnsolved &&
+    !edgeFailed &&
+    (!Number.isFinite(edgeImageHeight) || Math.abs(edgeImageHeight) <= maxImageHeight + 1e-9)
+  )
     return bounded;
 
   // Field geometry retains the lookup's exhausted-iteration fallback. Distortion
