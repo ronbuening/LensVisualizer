@@ -2,7 +2,8 @@
  * Lists what each translation is missing and which entries translate English that has since changed.
  *
  * Every translation folder keeps `translated-from.json`: the English text each entry was translated from. An entry is
- * outdated when the English source no longer matches its record.
+ * outdated when the English source no longer matches its record. The report ends with how much of the wording in the
+ * lens files a language translates (`src/i18n/lensTerms.ts`).
  *
  *   npm run i18n:status                    # report every language
  *   npm run i18n:record -- ja              # record the English of new entries
@@ -15,6 +16,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { TRANSLATION_IDS } from "../src/i18n/locales.ts";
+import { lensTermReport } from "./lens-term-coverage.mjs";
 import { loadMessages } from "./translation-messages.mjs";
 
 const recordPath = (locale) =>
@@ -66,6 +68,7 @@ async function report() {
     if (unrecorded.length > 0) {
       console.log(`  ${unrecorded.length} new entries have no record; run: npm run i18n:record -- ${locale}`);
     }
+    for (const line of await lensTermReport(locale)) console.log(line);
   }
 }
 

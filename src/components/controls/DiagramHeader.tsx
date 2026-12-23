@@ -13,6 +13,7 @@
 import { forwardRef, memo } from "react";
 import InventorLinks from "../content/InventorLinks.js";
 import LiteratureCitation from "../content/LiteratureCitation.js";
+import PatentExampleSuffix from "../content/PatentExampleSuffix.js";
 import PatentNumberLink from "../content/PatentNumberLink.js";
 import {
   eflAtFocus,
@@ -34,12 +35,12 @@ import {
   lensDisplaySubtitle,
   lensLiteratureSource,
   lensPatentAttribution,
-  patentExampleSuffix,
 } from "../../utils/catalog/lensPatentMetadata.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import type { OffAxisMode, RayDensity } from "../../types/state.js";
 import { msg } from "../../i18n/viewerMsg.js";
+import { specTerm } from "../../i18n/lensTerms.js";
 import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 interface CompactReadoutsProps {
@@ -251,7 +252,7 @@ const DiagramHeader = memo(
                   {patentAttribution ? (
                     <span>
                       <PatentNumberLink patentNumber={patentAttribution.patentNumber} color={t.descLinkColor} />
-                      <span>{patentExampleSuffix(patentAttribution.example)}</span>
+                      <PatentExampleSuffix example={patentAttribution.example} />
                       {patentAttribution.authors.length > 0 && (
                         <span>
                           {" — "}
@@ -280,7 +281,7 @@ const DiagramHeader = memo(
                     <span>
                       <span>{" · TC "}</span>
                       <PatentNumberLink patentNumber={teleconverterPatent.patentNumber} color={t.descLinkColor} />
-                      <span>{patentExampleSuffix(teleconverterPatent.example)}</span>
+                      <PatentExampleSuffix example={teleconverterPatent.example} />
                       {teleconverterPatent.authors.length > 0 && (
                         <span>
                           {" — "}
@@ -325,9 +326,9 @@ const DiagramHeader = memo(
                   flexWrap: "wrap",
                 }}
               >
-                {L.source.catalog.specs?.map((s, i) => (
-                  <span key={i} lang={ENGLISH_CONTENT_LANG}>
-                    {s}
+                {L.source.catalog.specs?.map(specTerm).map(({ text, lang }, i) => (
+                  <span key={i} lang={lang}>
+                    {text}
                   </span>
                 ))}
               </div>

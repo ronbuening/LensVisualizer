@@ -10,10 +10,11 @@ import { Navigate, Link, useParams } from "react-router";
 import SEOHead from "../components/SEOHead.js";
 import InventorLinks from "../components/content/InventorLinks.js";
 import LensEntryLink from "../components/content/LensEntryLink.js";
+import PatentExampleSuffix from "../components/content/PatentExampleSuffix.js";
 import PatentNumberLink from "../components/content/PatentNumberLink.js";
+import SpecLine from "../components/content/SpecLine.js";
 import StaticPageShell from "../components/layout/StaticPageShell.js";
 import { SITE_NAME, SITE_URL } from "../utils/catalog/lensMetadata.js";
-import { patentExampleSuffix } from "../utils/catalog/lensPatentMetadata.js";
 import { LENS_SUMMARIES } from "../utils/catalog/lensSummaries.js";
 import { TELECONVERTER_SUMMARIES } from "../utils/catalog/teleconverterSummaries.js";
 import { canonicalPageUrl } from "../utils/seo/siteUrls.js";
@@ -93,7 +94,7 @@ export default function TeleconverterPage() {
           {teleconverter.patentNumber && (
             <p style={{ fontSize: "0.8rem", color: t.subtitle, marginBottom: "0.75rem" }}>
               <PatentNumberLink patentNumber={teleconverter.patentNumber} color={t.descLinkColor} />
-              <span>{patentExampleSuffix(teleconverter.patentExample)}</span>
+              <PatentExampleSuffix example={teleconverter.patentExample} />
               {teleconverter.patentAuthors && teleconverter.patentAuthors.length > 0 && (
                 <>
                   <span>{" — "}</span>
@@ -105,7 +106,7 @@ export default function TeleconverterPage() {
 
           {teleconverter.specs && teleconverter.specs.length > 0 && (
             <p style={{ fontSize: "0.8rem", color: t.label, marginBottom: "0.75rem" }}>
-              {teleconverter.specs.join(" | ")}
+              <SpecLine specs={teleconverter.specs} separator=" | " />
             </p>
           )}
 

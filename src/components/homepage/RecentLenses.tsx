@@ -10,6 +10,7 @@ import { Link } from "react-router";
 import type { Theme } from "../../types/theme.js";
 import type { RecentLensEntry } from "../../utils/catalog/lensSummaries.js";
 import { LENS_SUMMARIES } from "../../utils/catalog/lensSummaries.js";
+import SpecLine from "../content/SpecLine.js";
 import { msg } from "../../i18n/msg.js";
 import { displayDate } from "../../i18n/dates.js";
 
@@ -58,7 +59,7 @@ export default function RecentLenses({ entries, theme: t, showUpdatesLink }: Rec
             <div style={{ fontSize: "0.7rem", color: t.label, margin: "0.2rem 0" }}>{displayDate(e.date)}</div>
             {lens.specs && lens.specs.length > 0 && (
               <div style={{ fontSize: "0.75rem", color: t.muted, marginBottom: "0.2rem" }}>
-                {lens.specs.slice(0, 3).join(" · ")}
+                <SpecLine specs={lens.specs.slice(0, 3)} separator=" · " />
               </div>
             )}
           </Link>

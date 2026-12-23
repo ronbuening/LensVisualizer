@@ -29,6 +29,7 @@ import { chromaticChannelWavelengthLabel } from "./chromaticChannelText.js";
 import { describeImageSurface } from "./imageSurfaceText.js";
 import { msg } from "../../i18n/viewerMsg.js";
 import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
+import { elementLabelTerm, elementTypeTerm } from "../../i18n/elementTerms.js";
 import { displayList } from "../../i18n/lists.js";
 
 interface ElementInspectorProps {
@@ -167,6 +168,8 @@ function elementDispersionRows(info: ElementData, L: RuntimeLens): ElementDisper
 }
 
 export default function ElementInspector({ info, L, t, showChromatic, onOpenAsphericCompare }: ElementInspectorProps) {
+  const label = elementLabelTerm(info.label);
+  const type = elementTypeTerm(info.type);
   const indexReference = info.indexReference ?? "d";
   const foldedSurfaceRows = surfaceIndexesForElement(info, L)
     .map((idx) => ({ surface: L.S[idx], summary: surfaceSummary(L.S[idx]) }))
@@ -185,6 +188,7 @@ export default function ElementInspector({ info, L, t, showChromatic, onOpenAsph
     <div>
       <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 6, flexWrap: "wrap" }}>
         <span
+          lang={label.lang}
           style={{
             fontSize: 14,
             fontWeight: 700,
@@ -193,7 +197,7 @@ export default function ElementInspector({ info, L, t, showChromatic, onOpenAsph
             transition: "color 0.3s",
           }}
         >
-          {info.label}
+          {label.text}
         </span>
         {info.name !== info.label && (
           <span style={{ fontSize: 11, color: t.muted, transition: "color 0.3s" }}>{info.name}</span>
@@ -271,11 +275,8 @@ export default function ElementInspector({ info, L, t, showChromatic, onOpenAsph
           );
         })()}
       </div>
-      <div
-        lang={ENGLISH_CONTENT_LANG}
-        style={{ fontSize: 10.5, color: t.elemType, marginBottom: 5, transition: "color 0.3s" }}
-      >
-        {info.type}
+      <div lang={type.lang} style={{ fontSize: 10.5, color: t.elemType, marginBottom: 5, transition: "color 0.3s" }}>
+        {type.text}
       </div>
       {info.indexReferenceNote && (
         <div lang={ENGLISH_CONTENT_LANG} style={{ fontSize: 10.5, color: t.muted, marginBottom: 5 }}>

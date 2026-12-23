@@ -49,8 +49,9 @@ const workers = workersUnder("");
 
 describe("worker imports", () => {
   it.each(workers)("%s reaches no interface messages", (worker) => {
-    expect(importChain(join(SRC, worker), join(SRC, "i18n/msg.ts"))).toBeNull();
-    expect(importChain(join(SRC, worker), join(SRC, "i18n/viewerMsg.ts"))).toBeNull();
+    for (const module of ["msg.ts", "viewerMsg.ts", "lensTerms.ts"]) {
+      expect(importChain(join(SRC, worker), join(SRC, "i18n", module))).toBeNull();
+    }
   });
 
   it("finds both workers, and a chain where there is one", () => {
@@ -70,6 +71,7 @@ describe("viewer text", () => {
   /* The catalog is loaded beside a viewer page, so it may run before the viewer's translation is there. */
   it.each(["main.tsx", "utils/catalog/lensCatalog.ts", ...pagesWhere(false)])("does not load with %s", (file) => {
     expect(chainFrom(file)).toBeNull();
+    expect(importChain(join(SRC, file), join(SRC, "i18n/elementTerms.ts"))).toBeNull();
   });
 
   it.each(pagesWhere(true))("is loaded ahead of %s, which the route manifest marks as a viewer page", (file) => {
