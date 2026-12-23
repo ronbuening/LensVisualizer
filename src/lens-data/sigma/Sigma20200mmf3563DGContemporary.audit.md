@@ -27,7 +27,7 @@ Each triplet is wide, middle and tele. The back-focus offsets keep the printed i
 | Near object to image (m)                | —                             | 0.247 / 0.234 / 0.796          |
 | Near magnification                      | —                             | −0.145 / −0.497 / −0.248       |
 
-The group focal lengths G1–G7 agree within 0.02 mm of the p. 19 table. The three finite distances reproduce the first-surface conjugates. The paraxial image stays within 0.0199 mm at infinity and 0.0481 mm at the near endpoint across the zoom range. Across both controls, the largest axial offsets are 0.0487 mm at the scheduled distance and 0.0486 mm at the optical readout distance. These values use the rounded gaps.
+The group focal lengths G1–G7 agree within 0.02 mm of the p. 19 table. The three finite distances reproduce the first-surface conjugates. The paraxial image stays within 0.0199 mm at infinity and 0.0481 mm at the near endpoint across the zoom range. Across both controls, the largest axial offset is 0.0487 mm. These values use the rounded gaps.
 
 ## Values Not Printed in the Patent
 
@@ -45,7 +45,7 @@ Example 1 matches the 32 glass-surface vertices of Sigma's wide-end section to 0
 
 S26A uses the p. 18 coefficient including the final digit. S4 and S5 use clear radii of 22.57 and 21.97 mm, up from 21.80 mm at both faces, to clear oblique chief rays at intermediate zoom positions. Both are inside the approximately 23 mm radius shown in Fig. 1 for this singlet.
 
-Calculated G6 positions replace the two-endpoint interpolation. The 0.02 mm target needed 20 focus keyframes at the zoom stations alone. For the 0.05 mm limit, 18 shared keyframes suffice across 43 zoom positions, three fewer zoom positions than the 46-position schedule. The three printed near conjugates are attached to the final keyframe.
+Between the printed endpoints, 18 shared focus positions across 43 zoom positions keep the image within 0.05 mm of the image plane. The three printed near conjugates are attached to the final keyframe.
 
 ## Remaining Questions
 

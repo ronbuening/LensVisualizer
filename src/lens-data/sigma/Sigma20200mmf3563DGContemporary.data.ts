@@ -9,7 +9,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * vary with focus. The other variable gaps change with zoom alone.
  *
  * Most clear radii follow Sigma's construction drawing. The front rims lie
- * between that drawing and patent Fig. 1 to clear the corner chief ray.
+ * between that drawing and patent Fig. 1 to clear the corner chief ray at infinity.
  * The example matches the drawing's 32 glass-surface vertices to 0.012 mm RMS.
  */
 const LENS_DATA = {

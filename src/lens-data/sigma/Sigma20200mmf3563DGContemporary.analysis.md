@@ -186,7 +186,7 @@ Both surfaces of L5 (S8A/S9A), L9 (S16A/S17A), L10 (S18A/S19A) and L14 (S25A/S26
 | $A_{18}$ |            0 |            0 |  2.69239e-19 |  3.02221e-20 |            0 |            0 |            0 |            0 |
 | $A_{20}$ |            0 |            0 | -3.56197e-22 | -3.23106e-23 |            0 |            0 |            0 |            0 |
 
-The leading departures on both faces of L5 reduce the axial sag from the spherical base. Those of L9 and L10 increase it. L14 has opposite leading signs on its two faces. Higher powers reshape those departures at larger ray heights.
+Relative to the spherical base, the leading terms shift both faces of L5 toward the object and those of L9 and L10 toward the image. L14 has opposite leading signs on its two faces. Higher powers reshape those departures at larger ray heights.
 
 ## Conditional Expressions
 
