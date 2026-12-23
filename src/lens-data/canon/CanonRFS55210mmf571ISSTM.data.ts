@@ -109,7 +109,7 @@ const LENS_DATA = {
       type: "Negative Meniscus",
       nd: 1.84666,
       vd: 23.9,
-      glass: "S-TIH53 (OHARA)",
+      glass: "S-NPH53 (OHARA)",
       focalLengthMm: -46.34,
       role: "High-dispersion negative meniscus that balances the positive singlet in G3 across a 4.76 mm air gap.",
     },

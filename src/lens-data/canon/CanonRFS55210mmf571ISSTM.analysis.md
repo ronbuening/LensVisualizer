@@ -3,13 +3,14 @@
 ## Patent Reference and Design Identification
 
 **Patent:** DE 10 2023 104 719 A1\
+**Application Number:** DE 10 2023 104 719.1\
 **Inventor:** Tomoki Tokita\
 **Assignee:** Canon Inc.\
 **Filed:** February 27, 2023\
 **Priority:** JP 2022-029164, February 28, 2022\
 **Published:** August 31, 2023\
 **Title:** Zoom lens and imaging device and imaging system comprising them\
-**Example details:** Numerical Example 1, pp. 12–13, Figs. 1A–1B and 2A–2B.
+**Example details:** Numerical Example 1, pp. 12–13, Figs. 1A–1B, 2A–2B and 3A–3B.
 
 Numerical Example 1 closely matches Canon’s production block diagram. The ten curved elements agree in order, including three cemented pairs, the two UD positions, the aspherical element and the second group marked for stabilization. Canon lists 11 elements in 8 groups. The additional element is the flat rear plate in Canon’s diagram. The patent gives an air-equivalent back focus, and the model shows the ten elements in seven groups that the patent tabulates. [Canon block diagram](https://global.canon/ja/c-museum/wp-content/uploads/2024/06/rf522-lens-construction.png) · [Canon Camera Museum](https://global.canon/en/c-museum/product/rf522.html)
 
@@ -19,7 +20,7 @@ Canon released the APS-C RF-mount lens in March 2023. Its marked range is 55–2
 
 ## Optical Architecture
 
-The patent divides the seven air-spaced assemblies into five zoom units with powers positive, negative, positive, positive and negative. The diagram labels them G1 through G5, corresponding to the patent’s L1 through L5. G1 advances toward the object as the lens zooms to telephoto. G2 stays axially fixed. The iris rides with G3, and the gaps from G3 to G4 and G4 to G5 narrow as the rear units close up. The negative G5 doublet also serves as the focus unit. [Patent, ¶¶0020–0021, 0053, claim 11](https://patents.google.com/patent/DE102023104719A1/en)
+The patent divides the seven air-spaced assemblies into five zoom units with powers positive, negative, positive, positive and negative. The diagram labels them G1 through G5, corresponding to the patent’s L1 through L5. G1 advances toward the object as the lens zooms to telephoto. G2 stays axially fixed. The iris rides with G3, and at infinity focus the gaps from G3 to G4 and G4 to G5 narrow as the rear units close up. The negative G5 doublet also serves as the focus unit. [Patent, ¶¶0020–0021, 0053, claim 11](https://patents.google.com/patent/DE102023104719A1/en)
 
 | Published infinity state       |   Wide | Middle | Telephoto |
 | ------------------------------ | -----: | -----: | --------: |
@@ -48,7 +49,7 @@ Element focal lengths below describe each element in air. The optical powers of 
 ### G3 · L5 and L6, air-spaced pair behind the iris
 
 - **L5, biconvex positive.** nd = 1.48749, νd = 70.2. S-FSL5 (Ohara) equivalent. f = +29.68 mm. The positive crown sits 0.38 mm behind the iris and provides most of G3’s converging power.
-- **L6, negative meniscus.** nd = 1.84666, νd = 23.9. S-TIH53 (Ohara) equivalent. f = −46.34 mm. This higher-dispersion element balances L5 across a 4.76 mm air gap.
+- **L6, negative meniscus.** nd = 1.84666, νd = 23.9. S-NPH53 (Ohara) equivalent. f = −46.34 mm. This higher-dispersion element balances L5 across a 4.76 mm air gap.
 
 ### G4 · L7 and L8, air-spaced pair with one asphere
 
