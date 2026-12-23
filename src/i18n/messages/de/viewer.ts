@@ -80,6 +80,7 @@ export const viewer = {
   "viewer.focus.fixedReason": "Feste Fokusentfernung",
   "viewer.focus.noTravelReason": "Keine modellierten Daten zum Fokussierweg",
   "viewer.marketed": "Herst. {value}",
+  "viewer.marketedEnds": "Herst. {wide} (Weitwinkel) / {tele} (Tele)",
   "viewer.motion": "BEWEGUNG",
   "viewer.motion.focus": "Diagramm der Gruppenbewegung beim Fokussieren öffnen",
   "viewer.motion.zoom": "Diagramm der Gruppenbewegung beim Zoomen öffnen",

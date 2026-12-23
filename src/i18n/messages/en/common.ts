@@ -21,6 +21,7 @@ export const common = {
   "common.draft.label": "Draft translation",
   "common.draft.text":
     "This translation is a draft that has not been reviewed yet. Some of it may be wrong, and some text is still in English.",
+  "common.draft.report": "Report a translation mistake on GitHub",
   "common.draft.dismiss": "Close",
   "common.noNamedInventor": "No named inventor",
   "common.noNamedAssignee": "No named assignee or applicant",

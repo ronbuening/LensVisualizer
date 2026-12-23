@@ -77,6 +77,8 @@ export const compare = {
   "compare.basis.rectilinear": "직선 투영 기준",
   "compare.basis.equidistant": "등거리 투영 기준",
   "compare.basis.equisolid": "등입체각 투영 기준",
+  "compare.basis.infinityObject": "무한대의 물체",
+  "compare.basis.focusedObject": "초점이 맞은 물체",
   "compare.zonalSa": "고리 영역 전체의 구면수차({ranges})",
   "compare.zonalSaOther": "{zonal} / {label}({side})",
   "compare.reason.movement": "시프트나 틸트를 적용하는 동안에는 계산하지 않습니다.",

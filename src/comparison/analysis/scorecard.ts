@@ -46,7 +46,9 @@ export type ScorecardBasis =
   | "annulus-bisector"
   | "rectilinear"
   | "equidistant"
-  | "equisolid";
+  | "equisolid"
+  | "infinity-object"
+  | "focused-object";
 
 /** What a coverage is a share of, on the lens's own scale. */
 export type ScorecardExtent = "half-field" | "stop-radius" | "edge-height";
@@ -268,7 +270,7 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
                 (vignetting.shareRelativeToAxis ? vignettingEdgeReason(vignetting) : undefined) ??
                 msg("compare.reason.noIllumination"),
             }
-          : { value: value * 100 };
+          : { value: value * 100, basis: vignettingBasis(vignetting) };
       }),
       "share",
     ),
@@ -385,6 +387,8 @@ const BASIS_LABEL: Record<ScorecardBasis, string> = {
   rectilinear: msg("compare.basis.rectilinear"),
   equidistant: msg("compare.basis.equidistant"),
   equisolid: msg("compare.basis.equisolid"),
+  "infinity-object": msg("compare.basis.infinityObject"),
+  "focused-object": msg("compare.basis.focusedObject"),
 };
 
 /**
@@ -512,6 +516,11 @@ export function distortionBasis(
     curve.fieldReference?.kind === "annulus-pair" ? "zone-mean" : "chief-ray",
     PROJECTION_REFERENCE[curve.samples.at(-1)?.referenceKind ?? "rectilinear"],
   ];
+}
+
+/** @returns where a vignetting curve's rays start; curves traced from different objects show no difference */
+export function vignettingBasis(curve: AnalysisResult<"computeVignettingCurve">): ScorecardBasis {
+  return curve.infinityObjectReason ? "infinity-object" : "focused-object";
 }
 
 /** @returns the share of the edge image height the curve's last sample is read at */

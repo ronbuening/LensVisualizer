@@ -87,6 +87,8 @@ export const viewer = {
   "viewer.focus.noTravelReason": "No modeled focus travel data",
   /* The maker's own figure, where the model differs from it; {value} is an f-number or a distance. */
   "viewer.marketed": "marketed {value}",
+  /* The same for a zoom whose figure differs between its ends. */
+  "viewer.marketedEnds": "marketed {wide} wide / {tele} tele",
   "viewer.motion": "MOTION",
   "viewer.motion.focus": "Open focus group motion chart",
   "viewer.motion.zoom": "Open zoom group motion chart",

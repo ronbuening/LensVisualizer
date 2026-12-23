@@ -22,6 +22,7 @@ import type { Theme } from "../../types/theme.js";
 import { languageMenu, languageMenuButton, languageMenuItem } from "../../utils/style/styles.js";
 import { canonicalPagePath } from "../../utils/seo/siteUrls.js";
 import useDismissableDropdown from "../hooks/useDismissableDropdown.js";
+import LanguageFlag from "./LanguageFlag.js";
 
 /** Each language's own name. */
 const LANGUAGE_NAMES: Record<LocaleId, string> = { en: "English", de: "Deutsch", ja: "日本語", ko: "한국어" };
@@ -76,8 +77,11 @@ export default function LanguageSwitcher({ theme: t, isWide }: LanguageSwitcherP
         {LISTED.map((id) =>
           id === LOCALE ? (
             <span key={id} lang={id} aria-current="true" style={languageMenuItem(t, true)}>
+              <LanguageFlag locale={id} />
               <span>{LANGUAGE_NAMES[id]}</span>
-              <span aria-hidden="true">✓</span>
+              <span aria-hidden="true" style={{ marginLeft: "auto" }}>
+                ✓
+              </span>
             </span>
           ) : (
             <a
@@ -89,7 +93,8 @@ export default function LanguageSwitcher({ theme: t, isWide }: LanguageSwitcherP
               onClick={carryState(id)}
               style={languageMenuItem(t, false)}
             >
-              {LANGUAGE_NAMES[id]}
+              <LanguageFlag locale={id} />
+              <span>{LANGUAGE_NAMES[id]}</span>
             </a>
           ),
         )}

@@ -64,6 +64,29 @@ describe("LanguageSwitcher", () => {
     expect(menuButton()?.getAttribute("aria-label")).toBe("Language: English");
   });
 
+  it.each([
+    ["the emoji where one flag is narrower than its two letters", 20, "🇯🇵"],
+    ["a drawing where the browser shows the letters", 40, null],
+  ])("sets %s beside each language", async (_case, flagWidth, emoji) => {
+    /* A letter is 20 wide; a flag emoji has two. */
+    const measureText = (text: string) => ({ width: [...text].length > 1 ? flagWidth : 20 });
+    vi.stubGlobal(
+      "OffscreenCanvas",
+      class {
+        getContext = () => ({ measureText });
+      },
+    );
+    try {
+      await renderSwitcher("/mounts/", ["ja"]);
+      offered();
+      const flag = screen.getByRole("link").firstElementChild!;
+      expect(flag.getAttribute("aria-hidden")).toBe("true");
+      expect(emoji ? flag.textContent : flag.tagName).toBe(emoji ?? "svg");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("closes on Escape and gives the focus back to its button", async () => {
     await renderSwitcher("/mounts/", ["ja"]);
     offered();
@@ -145,6 +168,18 @@ describe("DraftTranslationNotice", () => {
     cleanup();
     await renderNotice("/mounts/", []);
     expect(screen.queryByRole("complementary")).toBeNull();
+  });
+
+  it("links to a GitHub issue that names the page the reader is on when using it", async () => {
+    await renderNotice("/ja/mounts/", []);
+    const link = screen.getByRole("link", { name: ja["common.draft.report"] });
+    link.addEventListener("click", (event) => event.preventDefault());
+    window.history.replaceState(null, "", "/ja/lens/example/?focus=0.5");
+    fireEvent.click(link);
+    const issue = new URL(link.getAttribute("href")!);
+    expect(issue.pathname).toMatch(/\/issues\/new$/);
+    expect(issue.searchParams.get("title")).toBe("[Translation] Japanese: /ja/lens/example/");
+    expect(issue.searchParams.get("body")).toContain(window.location.href);
   });
 
   it("stays closed on every page for 24 hours once closed, then comes back", async () => {

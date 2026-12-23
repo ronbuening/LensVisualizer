@@ -5,7 +5,7 @@ export const vignetting = {
   "vignetting.title": "Vignetting / Relative Illumination",
   "vignetting.helpLabel": "Vignetting help",
   "vignetting.help":
-    "Unvignetted: the share of a regular lattice of rays across the real aperture stop that reaches the image with every aperture checked, as OpticStudio's Vignetting Diagram counts rays. It is geometric (no absorption or coating loss) and absolute, so it reads below 100% on the axis where a rim clips the axial beam. Relative illumination: Rimmer's method, as OpticStudio computes it. Each transmitted ray is referred to the image point through a reference sphere, and the beam's projected solid angle in image-space direction cosines, weighted by bulk transmission and n′², is divided by the axis's.",
+    "Unvignetted: the share of a regular lattice of rays across the real aperture stop that reaches the image with every aperture checked, as OpticStudio's Vignetting Diagram counts rays. It is geometric (no absorption or coating loss) and absolute, so it reads below 100% on the axis where a rim clips the axial beam. At close focus each field's rays leave one point on the object plane in focus, or come from infinity where a note says so; the field angle stays that of its chief ray. Relative illumination: Rimmer's method, as OpticStudio computes it. Each transmitted ray is referred to the image point through a reference sphere, and the beam's projected solid angle in image-space direction cosines, weighted by bulk transmission and n′², is divided by the axis's.",
   "vignetting.helpDesign":
     "Unvignetted share divides the number of rays reaching the image on the design path by the number reaching it on axis. Relative illumination divides Rimmer’s projected solid angle, weighted by bulk transmission and n′², by its axial value. For obstructed stops, both annulus reference rays must reach the image to define the relative illumination reference.",
   "vignetting.edgeUnvignetted": "Edge unvignetted",
@@ -14,6 +14,13 @@ export const vignetting = {
   "vignetting.obstruction": "Nominal obstruction",
   "vignetting.obstructionOver": "Blocker area relative to aperture area",
   "vignetting.axialOpen": "Axial open fraction",
+  /* Shown at close focus while the rays still come from infinity. */
+  "vignetting.infinityObject.moved":
+    "With lens movements applied, vignetting still traces an object at infinity, so corner light at this focus distance is approximate.",
+  "vignetting.infinityObject.designPath":
+    "Mirror and centrally obstructed lenses are still traced with an object at infinity, so corner light at this focus distance is approximate.",
+  "vignetting.infinityObject.noRealObject":
+    "The modeled spacings bring no real object into focus at this setting, so vignetting is traced with an object at infinity and corner light is approximate.",
   "vignetting.noteCovered": "The authored blocker covers the entire current aperture on axis.",
   "vignetting.noteNominal": "Nominal obstruction uses the authored blocker.",
   "vignetting.noteShare":

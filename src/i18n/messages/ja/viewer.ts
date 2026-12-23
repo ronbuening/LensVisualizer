@@ -80,6 +80,7 @@ export const viewer = {
   "viewer.focus.fixedReason": "ピント距離は固定です",
   "viewer.focus.noTravelReason": "ピント移動のデータがモデル化されていません",
   "viewer.marketed": "公称{value}",
+  "viewer.marketedEnds": "公称 広角端{wide} / 望遠端{tele}",
   "viewer.motion": "移動図",
   "viewer.motion.focus": "ピント合わせでの群の移動図を開く",
   "viewer.motion.zoom": "ズームでの群の移動図を開く",

@@ -481,7 +481,22 @@ function aberrationControlView(lens: CanonicalLens, view: ViewContext): Aberrati
   return out as unknown as AberrationControlConfig;
 }
 
-export const V1_FINITE_FOCUS_REFUSAL = "V1 cannot represent a finite focus range";
+export const V1_REFUSALS = {
+  finiteFocus: "V1 cannot represent a finite focus range",
+  zoomSmallestAperture: "V1 cannot represent a smallest aperture that changes with zoom",
+} as const;
+
+/**
+ * Why V1 has no spelling for a lens.
+ *
+ * @param lens - canonical lens
+ * @returns the refusal, or undefined when V1 can hold every field
+ */
+export function v1Refusal(lens: CanonicalLens): string | undefined {
+  if (lens.focus.range) return V1_REFUSALS.finiteFocus;
+  if (Array.isArray(lens.aperture.maxFNumber)) return V1_REFUSALS.zoomSmallestAperture;
+  return undefined;
+}
 
 function buildLensView(
   ingested: IngestedPrescription<CanonicalLens>,
@@ -489,7 +504,8 @@ function buildLensView(
   options?: V1FileOptions,
 ): Untyped {
   const { prescription: lens, provenance } = ingested;
-  if (lens.focus.range) throw new Error(V1_FINITE_FOCUS_REFUSAL);
+  const refusal = v1Refusal(lens);
+  if (refusal) throw new Error(refusal);
   const view = viewContext(provenance, mergeCatalogDefaults, options);
   const { catalog, source, zoom, focus, aperture } = lens;
   const out: Untyped = {};

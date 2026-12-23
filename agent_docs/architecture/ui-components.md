@@ -189,7 +189,8 @@ request, sizing its stop with `stopSemiDiameterForFNumber` at the current zoom a
 the stop-radius ratio. It draws thin lines in the same slots, including faded out-of-band frequency segments when
 diagnostics are disclosed. Advanced reveals a "Comparison aperture" select beside the toggle: full stops
 1/1.4/2/2.8/4/5.6/8/11/16/22/32/45/64/90/128 slower than the charted f-number by more than 0.05 for rounded labels,
-with the exact bound `stop <= L.maxFstop`. The minimum aperture itself is included when it lies in f/1–f/128,
+with the exact bound `stop <= maxFstopAtZoom(zoomT, L)`. The minimum aperture itself, where the maker states it
+(at the zoom ends only, when they differ), is included when it lies in f/1–f/128,
 is slower than the charted aperture by more than 0.05 and is more than 0.05 from every returned attainable full stop.
 A minimum just below a full stop is included exactly, while the unattainable full stop stays excluded.
 `mtfComparisonFNumbers` supplies this range to the tab, select and sweep. The stored choice defaults to f/8.

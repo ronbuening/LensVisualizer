@@ -76,6 +76,8 @@ export const compare = {
   "compare.basis.rectilinear": "直線射影が基準",
   "compare.basis.equidistant": "等距離射影が基準",
   "compare.basis.equisolid": "等立体角射影が基準",
+  "compare.basis.infinityObject": "無限遠の物体",
+  "compare.basis.focusedObject": "ピントの合った物体",
   "compare.zonalSa": "輪帯全体の球面収差（{ranges}）",
   "compare.zonalSaOther": "{zonal}／{label}（{side}）",
   "compare.reason.movement": "シフトまたはティルトの使用中は計算しません。",

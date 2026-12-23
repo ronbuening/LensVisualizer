@@ -5,7 +5,7 @@ export const vignetting = {
   "vignetting.title": "Vignettierung / relative Beleuchtungsstärke",
   "vignetting.helpLabel": "Hilfe zur Vignettierung",
   "vignetting.help":
-    "Unvignettiert: Anteil eines regelmäßigen Strahlenrasters über der realen Aperturblende, der nach Prüfung an jeder Öffnung das Bild erreicht; so zählt auch das Vignetting Diagram von OpticStudio. Der Wert ist rein geometrisch (ohne Absorption und Verluste an den Vergütungen) und absolut: Schneidet ein Linsenrand das axiale Bündel an, liegt er schon auf der Achse unter 100\u00a0%. Relative Beleuchtungsstärke: berechnet nach Rimmer, wie in OpticStudio. Jeder durchgelassene Strahl wird über eine Referenzsphäre auf den Bildpunkt bezogen. Der projizierte Raumwinkel des Bündels in bildseitigen Richtungskosinus, gewichtet mit Reintransmission und n′², wird durch den Wert auf der Achse geteilt.",
+    "Unvignettiert: Anteil eines regelmäßigen Strahlenrasters über der realen Aperturblende, der nach Prüfung an jeder Öffnung das Bild erreicht; so zählt auch das Vignetting Diagram von OpticStudio. Der Wert ist rein geometrisch (ohne Absorption und Verluste an den Vergütungen) und absolut: Schneidet ein Linsenrand das axiale Bündel an, liegt er schon auf der Achse unter 100\u00a0%. Im Nahbereich gehen die Strahlen jedes Feldpunkts von einem Punkt der scharf gestellten Objektebene aus; wo ein Hinweis darauf steht, kommen sie aus dem Unendlichen. Als Feldwinkel gilt weiterhin der Winkel des Hauptstrahls. Relative Beleuchtungsstärke: berechnet nach Rimmer, wie in OpticStudio. Jeder durchgelassene Strahl wird über eine Referenzsphäre auf den Bildpunkt bezogen. Der projizierte Raumwinkel des Bündels in bildseitigen Richtungskosinus, gewichtet mit Reintransmission und n′², wird durch den Wert auf der Achse geteilt.",
   "vignetting.helpDesign":
     "Der unvignettierte Anteil ist die Zahl der Strahlen, die das Bild auf dem vorgesehenen Strahlengang erreichen, geteilt durch die entsprechende Zahl auf der Achse. Für die relative Beleuchtungsstärke wird der projizierte Raumwinkel nach Rimmer, gewichtet mit Reintransmission und n′², durch seinen Wert auf der Achse geteilt. Bei Blenden mit Abschattung müssen beide Referenzstrahlen der Ringzone das Bild erreichen, damit die Bezugsgröße der relativen Beleuchtungsstärke definiert ist.",
   "vignetting.edgeUnvignetted": "Unvignettiert am Rand",
@@ -14,6 +14,12 @@ export const vignetting = {
   "vignetting.obstruction": "Nominelle Abschattung",
   "vignetting.obstructionOver": "Abschattungsfläche relativ zur Öffnungsfläche",
   "vignetting.axialOpen": "Freier Anteil auf der Achse",
+  "vignetting.infinityObject.moved":
+    "Bei Tilt oder Shift rechnet die Vignettierung weiterhin mit einem Objekt im Unendlichen; die Beleuchtungsstärke in den Ecken ist bei dieser Fokusentfernung daher nur eine Näherung.",
+  "vignetting.infinityObject.designPath":
+    "Spiegelobjektive und Objektive mit zentraler Abschattung werden weiterhin mit einem Objekt im Unendlichen durchgerechnet; die Beleuchtungsstärke in den Ecken ist bei dieser Fokusentfernung daher nur eine Näherung.",
+  "vignetting.infinityObject.noRealObject":
+    "Mit den modellierten Luftabständen wird in dieser Einstellung kein reales Objekt scharf abgebildet. Die Vignettierung ist deshalb mit einem Objekt im Unendlichen durchgerechnet, und die Beleuchtungsstärke in den Ecken ist nur eine Näherung.",
   "vignetting.noteCovered": "Auf der Achse verdeckt die hinterlegte Abschattung die gesamte aktuelle Öffnung.",
   "vignetting.noteNominal": "Die nominelle Abschattung folgt der hinterlegten abschattenden Fläche.",
   "vignetting.noteShare":

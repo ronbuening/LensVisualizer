@@ -3,14 +3,21 @@
  *
  * Shown above every page of a language that is not yet in INDEXED_TRANSLATIONS, so listing a language there after its
  * review also removes the notice. It scrolls away with the page. A reader can close it, and it comes back after 24 hours.
+ * Its link opens a GitHub issue that names the page, for readers who find a mistake.
  */
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type SyntheticEvent } from "react";
 import { DEFAULT_LOCALE, INDEXED_TRANSLATIONS } from "../../i18n/locales.js";
 import { msg } from "../../i18n/msg.js";
 import { LOCALE } from "../../i18n/pageLocale.js";
 import { DRAFT_NOTICE_PAUSE_MS, draftNoticePause, pauseDraftNotice } from "../../utils/state/draftNoticePreference.js";
+import { translationIssueURL } from "../../utils/errorReporting.js";
 import { NOTICE_HEIGHT_PROPERTY } from "../../utils/style/styles.js";
+
+/* The page is read when the link is used: the notice stays while the reader moves through the site. */
+const namePage = (event: SyntheticEvent<HTMLAnchorElement>) => {
+  event.currentTarget.href = translationIssueURL(LOCALE, window.location);
+};
 
 const IS_DRAFT = LOCALE !== DEFAULT_LOCALE && !INDEXED_TRANSLATIONS.includes(LOCALE);
 
@@ -60,7 +67,19 @@ export default function DraftTranslationNotice() {
         lineHeight: 1.5,
       }}
     >
-      <span>{msg("common.draft.text")}</span>
+      <div>
+        <span>{msg("common.draft.text")}</span>{" "}
+        <a
+          href={translationIssueURL(LOCALE)}
+          target="_blank"
+          rel="noopener noreferrer"
+          onPointerDown={namePage}
+          onClick={namePage}
+          style={{ color: "inherit", fontWeight: 600 }}
+        >
+          {msg("common.draft.report")}
+        </a>
+      </div>
       <button
         type="button"
         onClick={() => {

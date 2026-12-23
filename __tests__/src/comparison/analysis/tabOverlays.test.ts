@@ -59,6 +59,21 @@ describe("tab overlay readers", () => {
     expect(readVignettingOverlay({ ...curve, available: false })).toHaveProperty("unavailable");
   });
 
+  it("carries the note on a curve traced with an object at infinity, and compares it only with its like", () => {
+    const near = context.computeVignettingCurve();
+    const mirror = read(readVignettingOverlay({ ...near, infinityObjectReason: "design-path" }));
+    const refractive = read(readVignettingOverlay(near));
+    expect(mirror.notice).toContain("traced with an object at infinity");
+    expect(refractive.notice).toBeUndefined();
+    const edge = (a: typeof mirror, b: typeof mirror) =>
+      buildScorecardRow("unvignetted", "Edge", [a.metrics.unvignetted, b.metrics.unvignetted], "share");
+    expect(edge(mirror, refractive)).toMatchObject({
+      label: "Edge (A object at infinity, B object in focus)",
+      delta: null,
+    });
+    expect(edge(mirror, mirror)).toMatchObject({ label: "Edge", delta: 0 });
+  });
+
   it("leaves gaps in the exit-pupil series and reports its measured maximum", () => {
     const lens = build(CATALOG_CONSTRUCTION_FIXTURES["nikon-reflex-nikkor-c-500mm-f8"]);
     const profiles = createAnalysisComputationContext(
