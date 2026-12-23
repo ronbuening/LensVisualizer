@@ -118,6 +118,8 @@ export interface DistortionFieldGridResult {
 const SAMPLE_COUNT = 21;
 const DISTORTION_GRID_LINE_COORDINATES = [-1, -0.5, 0, 0.5, 1] as const;
 const DISTORTION_GRID_SEGMENT_COUNT = 17;
+/** Largest launch height of the near-axis scale probe, as a share of the front surface's semi-diameter. */
+const SCALE_PROBE_MAX_FRONT_FRACTION = 0.05;
 
 function clampedSampleCount(value: number | undefined, fallback: number, minimum: number): number {
   if (value === undefined) return fallback;
@@ -128,6 +130,8 @@ interface DistortionReference {
   geometry: ReturnType<typeof computeFieldGeometryAtState>;
   projectionReference: ProjectionReference;
   edgeImageHeight: number;
+  /** Side of the axis a positive field lands on: -1, or 1 where the entrance pupil lies beyond the near object. */
+  heightSign: -1 | 1;
   idealFieldRadius: number;
   /** Reciprocal first-vertex distance of the paraxial object plane (1/mm); 0 at infinity and for fisheyes. */
   objectVergence: number;
@@ -172,6 +176,7 @@ function computeSequentialDistortionReference(
       geometry,
       projectionReference,
       edgeImageHeight: -idealFieldRadius,
+      heightSign: -1,
       idealFieldRadius,
       objectVergence: 0,
       zPos,
@@ -193,7 +198,13 @@ function computeSequentialDistortionReference(
   );
   if (purpose === "grid" && (!isFinite(edgeImageHeight) || Math.abs(edgeImageHeight) < 1e-9)) return null;
 
-  const scaleProbeAngleDeg = Math.min(Math.max(geometry.halfFieldDeg * 0.01, 0.02), 0.5);
+  // As the entrance pupil recedes toward infinity near 1:1, a fixed angle aims the probe ever farther off axis.
+  const maxProbeSlope = (SCALE_PROBE_MAX_FRONT_FRACTION * state.surfaces[0].sd) / Math.abs(geometry.epRatio);
+  const scaleProbeAngleDeg = Math.min(
+    Math.max(geometry.halfFieldDeg * 0.01, 0.02),
+    0.5,
+    (Math.atan(maxProbeSlope) * 180) / Math.PI,
+  );
   const probeImageHeight = chiefRayImageHeight(scaleProbeAngleDeg, zPos, focusT, zoomT, L, geometry, aberrationT);
   const probeLaunch = projectionLaunchSlopeForField(L, scaleProbeAngleDeg);
   if (probeLaunch.status === "out-of-domain") return null;
@@ -203,7 +214,7 @@ function computeSequentialDistortionReference(
   const rectilinearScale = -probeImageHeight / probeTan;
   if (!isFinite(rectilinearScale) || Math.abs(rectilinearScale) < 1e-9) return null;
 
-  const projectionReference = distortionProjectionReferenceForLens(L, rectilinearScale, zoomT);
+  const projectionReference = distortionProjectionReferenceForLens(L, Math.abs(rectilinearScale), zoomT);
   const idealFieldRadius = Math.abs(projectionImageHeightForAngle(projectionReference, halfFieldRad));
   if (!isFinite(idealFieldRadius) || idealFieldRadius <= 0) return null;
 
@@ -211,6 +222,7 @@ function computeSequentialDistortionReference(
     geometry,
     projectionReference,
     edgeImageHeight,
+    heightSign: rectilinearScale < 0 ? 1 : -1,
     idealFieldRadius,
     objectVergence: paraxialObjectVergence(focusT, zoomT, L, aberrationT),
     zPos,
@@ -272,11 +284,11 @@ export function computeDistortionCurve(request: AnalysisRequest): DistortionCurv
   // Unlike the angular pupil-correction sweep, curve targets are uniform in image height and omit the axial inversion.
   const targetImageHeights = Array.from(
     { length: sampleCount - 1 },
-    (_, index) => -edgeAbsHeight * uniformFieldFraction(index + 1, sampleCount),
+    (_, index) => edgeAbsHeight * uniformFieldFraction(index + 1, sampleCount),
   );
   const separateCorner = !isFisheyeProjection(L.projection) && Math.abs(edgeAbsHeight - cornerImageHeight) >= 1e-4;
   const inversions = invertChiefRayImageHeights(
-    separateCorner ? [...targetImageHeights, -cornerImageHeight] : targetImageHeights,
+    separateCorner ? [...targetImageHeights, cornerImageHeight] : targetImageHeights,
     zPos,
     focusT,
     zoomT,
@@ -296,7 +308,7 @@ export function computeDistortionCurve(request: AnalysisRequest): DistortionCurv
     const rawGeometry = computeFieldGeometryAtState(focusT, zoomT, L, aberrationT);
     if (rawGeometry.halfFieldDeg > reference.geometry.halfFieldDeg) {
       [formatCorner] = invertChiefRayImageHeights(
-        [-cornerImageHeight],
+        [cornerImageHeight],
         zPos,
         focusT,
         zoomT,
@@ -327,7 +339,6 @@ export function computeDistortionCurve(request: AnalysisRequest): DistortionCurv
     }
 
     const targetIndex = i - 1;
-    const realHeight = targetImageHeights[targetIndex];
     const inversion = inversions[targetIndex];
     if (inversion.status === "unreachable") continue;
     const fieldAngleDeg = inversion.fieldAngleDeg;
@@ -337,8 +348,10 @@ export function computeDistortionCurve(request: AnalysisRequest): DistortionCurv
       const chief = solveChiefRay(fieldAngleDeg, focusT, zoomT, L, reference.geometry, aberrationT);
       thetaRad = Math.atan(paraxialObjectTangent(reference, chief.yLaunch, chief.uField));
     }
-    const idealHeight = -projectionImageHeightForAngle(reference.projectionReference, thetaRad);
+    const idealHeight = reference.heightSign * projectionImageHeightForAngle(reference.projectionReference, thetaRad);
     if (!isFinite(idealHeight) || idealHeight === 0) continue;
+    // Targets are unsigned; the field lands on the ideal's side of the axis.
+    const realHeight = Math.sign(idealHeight) * targetImageHeights[targetIndex];
 
     const distortionPercent = (100 * (realHeight - idealHeight)) / idealHeight;
     const idealFieldAngleDeg =
@@ -660,10 +673,11 @@ function resolveDistortionGridLaunch(
   const idealY = yNormalized * reference.idealFieldRadius;
   const fieldSlopes = projectionFieldSlopesForImagePoint(reference.projectionReference, idealX, idealY);
   if (fieldSlopes === null) return null;
+  // The reference slopes assume the usual side of the axis; reverse them where the field lands on the other one.
   return {
     kind: "slope",
-    fieldSlopeX: fieldSlopes.fieldSlopeX,
-    fieldSlopeY: fieldSlopes.fieldSlopeY,
+    fieldSlopeX: -reference.heightSign * fieldSlopes.fieldSlopeX,
+    fieldSlopeY: -reference.heightSign * fieldSlopes.fieldSlopeY,
     equivalentAngleDeg: fieldSlopes.equivalentAngleDeg,
     idealX,
     idealY,

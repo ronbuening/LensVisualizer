@@ -71,6 +71,7 @@ export type ImageHeightInversionResult =
   | { status: "reached"; fieldAngleDeg: number }
   | { status: "unreachable"; reason: "trace-failure" | "height-miss" | "field-limit"; fieldAngleDeg?: number };
 
+/** Chief heights by field angle, oriented so the branch leaving the axis is negative. */
 interface AccurateFieldHeightLookup {
   segmentAngles: number[];
   segmentHeights: number[];
@@ -765,9 +766,10 @@ function buildAccurateFieldHeightLookup(
     (vectorTrace ??= prepareRayTraceForState(stateWithZ(state, zPos), { ghost: false, launchBoundT }));
   let lastRay = { fieldAngleDeg: NaN, imageHeight: NaN, failed: false };
   let hasTraceFailure = false;
+  let orientation = 1;
   const imageHeightAt = (fieldAngleDeg: number): number => {
     let failed = false;
-    const imageHeight = chiefRayImageHeightAccurateWithTransfer(state, {
+    const height = chiefRayImageHeightAccurateWithTransfer(state, {
       fieldAngleDeg,
       zPos,
       geometry,
@@ -778,6 +780,7 @@ function buildAccurateFieldHeightLookup(
       prepared,
       vectorAdapter,
     });
+    const imageHeight = orientation * height;
     lastRay = { fieldAngleDeg, imageHeight, failed };
     hasTraceFailure ||= failed;
     return imageHeight;
@@ -793,6 +796,12 @@ function buildAccurateFieldHeightLookup(
     if (!Number.isFinite(height)) continue;
     segmentAngles.push(angleDeg);
     segmentHeights.push(height);
+  }
+  // Near 1:1 the entrance pupil can lie beyond the object, so a positive field lands above the axis. The search
+  // looks for negative heights.
+  if (segmentHeights[segmentAngles.findIndex((angleDeg) => angleDeg > 0)] > 0) {
+    orientation = -1;
+    segmentHeights.forEach((height, i) => (segmentHeights[i] = -height));
   }
   return {
     segmentAngles,

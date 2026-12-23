@@ -2270,6 +2270,11 @@ chief ray off the paraxial pupil centre, so `scale × tan(theta)` is an infinity
 close-focus distortion by several percent on wide-angles. Fisheyes keep their declared mapping at the object-space angle
 and folded paths keep the infinity reference.
 
+On long macros the entrance pupil recedes through infinity near 1:1 and returns beyond the object, so a positive field
+lands above the axis instead of below it. The sequential inversion searches on the side its table leaves the axis, the
+reference's `heightSign` puts ideals and grid launches on that side, and the scale probe's launch height is capped at a
+share of the front semi-diameter. Never assume chief heights are negative.
+
 For folded and centrally obstructed paths, `prepareCompleteImageHeightBranch` owns the common boundary used by the
 curve, grid and both height inversions. It stops at the first incomplete reference or loss of monotonicity. At
 an obstructed stop the near-axis plate scale and real heights use zone-mean landings. Inversion uses the active
