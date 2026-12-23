@@ -38,6 +38,7 @@ import {
   annulusPairLimitNote,
   lastMeasuredSampleNote,
 } from "../vignettingCoverage.js";
+import { mtfErrorText, mtfLimitationText, mtfNotesText } from "../mtf/mtfNoteText.js";
 import { mtfValueVisible } from "../mtf/mtfPresentation.js";
 import { useMtfChartRequest } from "../mtf/useMtfTabModel.js";
 import {
@@ -251,14 +252,15 @@ export default function useFieldMapLayers(
           measure: metric.label,
           frequency: mtfFrequency,
         });
-        if (!support.available) return { ...unavailable(support.message), label };
-        if (mtf.error) return { ...unavailable(mtf.error), label };
+        if (!support.available) return { ...unavailable(mtfNotesText(support.message)), label };
+        if (mtf.error) return { ...unavailable(mtfErrorText(mtf.error)), label };
         const axis = metric.id === "mtfSagittal" ? "sagittal" : "tangential";
         const profile = mtfResult ? mtfFieldMapProfile(mtfResult, mtfFrequency, axis) : undefined;
         const layer = drawn(profile, mtf.running, mtf.stale);
         // While fields are still arriving, an unfinished field can still converge.
         if (mtf.running && !layer.profile) return { ...layer, label, note: null };
-        const coverage = L.isFoldedOptics ? mtfLimitations.find(({ kind }) => kind === "short-field")?.text : undefined;
+        const shortField = L.isFoldedOptics && mtfLimitations.find(({ kind }) => kind === "short-field");
+        const coverage = shortField && mtfLimitationText(shortField);
         const geometry = mtfResult?.geometry;
         const lastMeasured = profile?.nodes.findLast((node) => node.value !== null)?.fieldAngleDeg;
         // The MTF axis is capped at the format corner even if the optical pair still reaches farther.

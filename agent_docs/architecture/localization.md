@@ -22,7 +22,7 @@ still written in the components and shows in English. Remaining stages are row F
 | `dates.ts` | `displayDate` for a calendar day. |
 | `lists.ts` | `displayList` for texts listed inside a sentence, `sentences` to run whole sentences together. |
 | `msg.ts` | `msg(key, values)` for the page's language, with the text any page may show; `createMsg` for tests and tools. |
-| `viewerMsg.ts` | `msg` and `splitMsg` for the lens viewer, with every message. |
+| `viewerMsg.ts` | `msg` and `splitMsg` for the lens viewer, with every message; `PAGE_WORDS` and `ENGLISH_WORDS`. |
 
 The language is fixed for the life of the document, or of the process while prerendering. Changing language loads
 another page. `msg()` is therefore a plain function with no React context, safe in module-scope constants such as
@@ -97,7 +97,11 @@ mirror, where those URLs get the English 404 page and show English text. To try 
   `messageImports.test.ts` refuse it. A worker cannot see the page's language,
   so engine code returns a code or a kind with its values, and the component words them. Why an analysis has no result is a
   code in `src/optics/analysis/reasons.ts`; `analysisReasonText.ts` holds the sentence for each. TypeScript cannot tell a
-  code from text, so check that a new use of a reason goes through it.
+  code from text, so check that a new use of a reason goes through it. MTF notes and data limitations carry values with
+  their code (`src/types/mtf.ts`); `mtf/mtfNoteText.ts` words them.
+- A file a program may read is in English on every page: the MTF CSV files and the `#` metadata in them and in the SVG.
+  Code that words the same facts for the page and for such a file takes a `Words` argument, `PAGE_WORDS` or
+  `ENGLISH_WORDS` (`viewerMsg.ts`). The caption drawn into an exported picture follows the page's language.
 - Lens, maker, mount and glass names, units and f-numbers stay as they are in every language. So do the short symbols
   drawn in the diagram and its buttons: EFL, BFD, FFD, EP, XP, F, H, N and the channel letters.
 - A button label in capitals has little room, above all on a phone. The message comment says so; keep it short.

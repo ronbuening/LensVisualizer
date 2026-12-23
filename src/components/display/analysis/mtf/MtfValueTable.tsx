@@ -1,10 +1,14 @@
 /** Numeric sagittal/tangential MTF per field at the displayed frequencies. */
 import type { MtfSweepSample, MtfResult } from "../../../../types/mtf.js";
 import type { Theme } from "../../../../types/theme.js";
+import { sentences } from "../../../../i18n/lists.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 import type { MtfChartFrequency, MtfPixelPitch } from "../../../../utils/state/mtfPreferences.js";
 import {
   MTF_DIFFRACTION_LIMIT_LABEL,
   MTF_NYQUIST_NOTE,
+  MTF_PLANE_LABEL,
+  MTF_STATUS_LABEL,
   mtfNyquistLabel,
   mtfLimitValue,
   mtfValueVisible,
@@ -16,6 +20,7 @@ import {
   mtfStableThroughLabel,
 } from "./mtfPresentation.js";
 import { textRun } from "../../../../utils/text.js";
+import { mtfErrorText, mtfNoteText, mtfNotesText } from "./mtfNoteText.js";
 
 interface MtfValueTableProps {
   result: MtfResult;
@@ -43,7 +48,7 @@ interface SweepValueTableProps {
   caption?: string;
 }
 
-const STATUS_TEXT = { converged: "", unconverged: "unconverged", unavailable: "—", pending: "…" } as const;
+const STATUS_TEXT = { converged: "", unconverged: MTF_STATUS_LABEL.unconverged, unavailable: "—", pending: "…" };
 
 export default function MtfValueTable({
   result,
@@ -55,7 +60,7 @@ export default function MtfValueTable({
   diagnostic = false,
   comparison = null,
   comparisonLabel = "f/8",
-  mainLabel = "Main aperture",
+  mainLabel = msg("mtf.mainAperture"),
   diffractionLimit = false,
   pixelPitchUm = null,
   advanced = false,
@@ -78,27 +83,30 @@ export default function MtfValueTable({
     { result, label: mainLabel },
     ...(comparison ? [{ result: comparison, label: comparisonLabel }] : []),
   ];
+  const values = msg(diagnostic ? "mtf.table.diagnostic" : "mtf.table.converged");
   const cell = { padding: "2px 6px", textAlign: "right" as const, fontVariantNumeric: "tabular-nums" as const };
   return (
     <div style={{ overflowX: "auto", marginTop: 6 }}>
       <table style={{ borderCollapse: "collapse", color: t.value, fontSize: 10.5 }}>
         <caption style={{ textAlign: "left", color: t.muted, paddingBottom: 4 }}>
-          {textRun(
-            "MTF by image height, sagittal / tangential",
-            diagnostic ? " — diagnostic estimates included" : " — converged values only",
-            showLimit ? `. ${MTF_DIFFRACTION_LIMIT_LABEL}` : "",
-            pixelPitchUm !== null ? `. ${mtfNyquistLabel(pixelPitchUm)}. ${MTF_NYQUIST_NOTE}` : "",
+          {captionSentences(
+            [
+              msg("mtf.table.byField", { values }),
+              showLimit && MTF_DIFFRACTION_LIMIT_LABEL,
+              pixelPitchUm !== null && mtfNyquistLabel(pixelPitchUm),
+            ],
+            pixelPitchUm !== null && MTF_NYQUIST_NOTE,
           )}
         </caption>
         <thead style={{ color: t.muted }}>
           <tr>
             {comparison ? (
               <th style={{ ...cell, textAlign: "left" }} scope="col">
-                Aperture / image plane
+                {msg("mtf.table.aperturePlane")}
               </th>
             ) : null}
             <th style={cell} scope="col">
-              Height (mm)
+              {msg("mtf.table.height")}
             </th>
             {columns.map((f) => (
               <th key={f} style={cell} scope="col">
@@ -106,46 +114,46 @@ export default function MtfValueTable({
               </th>
             ))}
             {showLimit
-              ? columns.map((f) => <th key={`limit-${f}`} style={cell} scope="col">{`${f} lp/mm limit S / T`}</th>)
+              ? columns.map((f) => (
+                  <th key={`limit-${f}`} style={cell} scope="col">
+                    {msg("mtf.table.limitAt", { frequency: f })}
+                  </th>
+                ))
               : null}
             <th style={cell} scope="col">
-              Rays
+              {msg("mtf.table.rays")}
             </th>
             <th style={{ ...cell, textAlign: "left" }} scope="col">
-              Status
+              {msg("mtf.table.status")}
             </th>
             {advanced ? (
               <>
-                <th style={cell} scope="col" title="Samples across the pupil diameter on the last usable grid">
-                  Grid size
+                <th style={cell} scope="col" title={msg("mtf.table.gridSizeTitle")}>
+                  {msg("mtf.table.gridSize")}
                 </th>
-                <th
-                  style={cell}
-                  scope="col"
-                  title="Largest MTF change between the last two grids in the convergence band"
-                >
-                  Max ΔMTF
+                <th style={cell} scope="col" title={msg("mtf.table.maxDeltaTitle")}>
+                  {msg("mtf.table.maxDelta")}
                 </th>
                 <th style={cell} scope="col">
-                  Stable through
+                  {msg("mtf.table.stableThrough")}
                 </th>
                 <th style={cell} scope="col">
-                  Unresolved flux
+                  {msg("mtf.table.unresolvedFlux")}
                 </th>
                 <th style={cell} scope="col">
-                  Unaimed samples
+                  {msg("mtf.table.unaimed")}
                 </th>
                 <th style={cell} scope="col">
-                  Failed samples
+                  {msg("mtf.table.failed")}
                 </th>
                 <th style={{ ...cell, textAlign: "left" }} scope="col">
-                  Pupil sampling
+                  {msg("mtf.table.pupilSampling")}
                 </th>
                 <th style={{ ...cell, textAlign: "left" }} scope="col">
-                  Field notes
+                  {msg("mtf.table.fieldNotes")}
                 </th>
                 <th style={{ ...cell, textAlign: "left" }} scope="col">
-                  Field message
+                  {msg("mtf.table.fieldMessage")}
                 </th>
               </>
             ) : null}
@@ -201,7 +209,7 @@ export default function MtfValueTable({
                     {advanced
                       ? mtfFieldStatusLabel(field)
                       : field.reason === "outside-modeled-field"
-                        ? "outside model"
+                        ? msg("mtf.status.outsideModel")
                         : STATUS_TEXT[field.status]}
                   </td>
                   {advanced ? (
@@ -215,19 +223,19 @@ export default function MtfValueTable({
                       <td style={cell}>{field.unaimedRays}</td>
                       <td style={cell}>{field.failedRays}</td>
                       <td style={{ ...cell, textAlign: "left" }}>
-                        {field.pupilSampling === "stop" ? "" : "Launch plane"}
+                        {field.pupilSampling === "stop" ? "" : msg("mtf.table.launchPlane")}
                       </td>
                       <td style={{ ...cell, textAlign: "left", minWidth: field.notes.length ? 200 : undefined }}>
                         {field.notes.length ? (
                           <ul style={{ margin: 0, paddingLeft: 14 }}>
                             {field.notes.map((note, i) => (
-                              <li key={i}>{note}</li>
+                              <li key={i}>{mtfNoteText(note)}</li>
                             ))}
                           </ul>
                         ) : null}
                       </td>
-                      <td style={{ ...cell, textAlign: "left", minWidth: field.message ? 160 : undefined }}>
-                        {field.message}
+                      <td style={{ ...cell, textAlign: "left", minWidth: field.message.length ? 160 : undefined }}>
+                        {mtfNotesText(field.message)}
                       </td>
                     </>
                   ) : null}
@@ -239,6 +247,13 @@ export default function MtfValueTable({
       </table>
     </div>
   );
+}
+
+/** A caption of one phrase stands alone; with more to say, each phrase becomes a sentence. */
+function captionSentences(phrases: readonly (string | false)[], note: string | false): string {
+  const shown = phrases.filter((phrase) => phrase !== false);
+  if (shown.length === 1 && !note) return shown[0];
+  return sentences([...shown.map((text) => msg("charts.sentence", { text })), note]);
 }
 
 /** Rows stay aligned with aperture ticks while every field/frequency obeys the chart's disclosure. */
@@ -258,19 +273,33 @@ function SweepValueTable({
     <div style={{ overflowX: "auto", marginTop: 6 }}>
       <table style={{ borderCollapse: "collapse", color: t.value, fontSize: 10.5 }}>
         <caption style={{ textAlign: "left", color: t.muted, paddingBottom: 4 }}>
-          {`MTF by ${zoom ? "focal length" : "aperture"}, sagittal / tangential — ${diagnostic ? "diagnostic estimates included" : "converged values only"}. ${caption ?? ""}${diffractionLimit ? ` ${MTF_DIFFRACTION_LIMIT_LABEL}.` : ""}`}
+          {sentences([
+            msg("charts.sentence", {
+              text: msg(zoom ? "mtf.table.byZoom" : "mtf.table.byAperture", {
+                values: msg(diagnostic ? "mtf.table.diagnostic" : "mtf.table.converged"),
+              }),
+            }),
+            caption,
+            diffractionLimit && msg("charts.sentence", { text: MTF_DIFFRACTION_LIMIT_LABEL }),
+          ])}
         </caption>
         <thead>
           <tr>
             <th scope="col" style={cell}>
-              {zoom ? "Focal length / wide-open aperture" : "f-number"}
+              {msg(zoom ? "mtf.table.zoomAperture" : "mtf.axis.aperture")}
             </th>
             <th scope="col" style={cell}>
-              Image plane / shift (mm)
+              {msg("mtf.table.planeShift")}
             </th>
             {columns.map(({ fraction, frequency }) => (
               <th scope="col" style={cell} key={`${fraction}/${frequency}`}>
-                {`${zoom && fraction === 1 && samples.some((s) => s.edgeOverview) ? "Edge (each station)" : `${(fraction * 100).toFixed(0)} %`} · ${frequency} lp/mm S / T; status; stable through${diffractionLimit ? "; limit S / T" : ""}`}
+                {msg(diffractionLimit ? "mtf.table.sweepColumnLimit" : "mtf.table.sweepColumn", {
+                  field:
+                    zoom && fraction === 1 && samples.some((s) => s.edgeOverview)
+                      ? msg("mtf.edgeEachStation")
+                      : `${(fraction * 100).toFixed(0)} %`,
+                  frequency,
+                })}
               </th>
             ))}
           </tr>
@@ -284,7 +313,7 @@ function SweepValueTable({
               >{`${zoom ? mtfSweepLabel(sample) : `f/${sample.fNumber}`}${zoom ? ` · f/${sample.fNumber}` : ""}`}</th>
               <td style={cell}>
                 {sample.result?.focus
-                  ? `${sample.result.focus.mode} / ${sample.result.focus.appliedShiftMm.toFixed(4)}`
+                  ? `${MTF_PLANE_LABEL[sample.result.focus.mode]} / ${sample.result.focus.appliedShiftMm.toFixed(4)}`
                   : "—"}
               </td>
               {columns.map(({ fraction, frequency }) => {
@@ -292,8 +321,8 @@ function SweepValueTable({
                 const index = sample.result?.frequenciesPerMm.indexOf(frequency) ?? -1;
                 const visible = field && index >= 0 && mtfValueVisible(field, frequency, diagnostic);
                 const status = sample.error
-                  ? `error: ${sample.error}`
-                  : mtfSweepPointStatus(sample, fraction, frequency);
+                  ? msg("mtf.statusError", { error: mtfErrorText(sample.error) })
+                  : MTF_STATUS_LABEL[mtfSweepPointStatus(sample, fraction, frequency)];
                 const limitS =
                   field && sample.result?.method === "diffraction" && index >= 0
                     ? mtfLimitValue(field, "sagittal", index, frequency, diagnostic)
@@ -306,9 +335,22 @@ function SweepValueTable({
                   <td
                     key={`${fraction}/${frequency}`}
                     style={cell}
-                    title={field ? [...field.notes, field.message].filter(Boolean).join("; ") : undefined}
+                    title={field ? mtfNotesText([...field.notes, ...field.message]) : undefined}
                   >
-                    {`${zoom && field ? `${mtfSweepFieldLabel(sample, fraction)}; ` : ""}${visible ? `${field.sagittal[index].toFixed(3)} / ${field.tangential[index].toFixed(3)}` : "—"}; ${status}; ${field ? mtfStableThroughLabel(field) : "Not established"}${diffractionLimit ? `; limit ${limitS != null && limitT != null ? `${limitS.toFixed(3)} / ${limitT.toFixed(3)}` : "—"}` : ""}`}
+                    {[
+                      ...(zoom && field ? [mtfSweepFieldLabel(sample, fraction)] : []),
+                      visible ? `${field.sagittal[index].toFixed(3)} / ${field.tangential[index].toFixed(3)}` : "—",
+                      status,
+                      field ? mtfStableThroughLabel(field) : msg("mtf.notEstablished"),
+                      ...(diffractionLimit
+                        ? [
+                            msg("mtf.table.limit", {
+                              values:
+                                limitS != null && limitT != null ? `${limitS.toFixed(3)} / ${limitT.toFixed(3)}` : "—",
+                            }),
+                          ]
+                        : []),
+                    ].join("; ")}
                   </td>
                 );
               })}

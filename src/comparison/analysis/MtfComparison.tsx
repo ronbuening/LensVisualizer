@@ -18,7 +18,8 @@ import MtfDataWarning, {
 } from "../../components/display/analysis/mtf/MtfDataWarning.js";
 import MtfComparisonChart from "../../components/display/analysis/mtf/MtfComparisonChart.js";
 import MtfComparisonTable from "../../components/display/analysis/mtf/MtfComparisonTable.js";
-import { MTF_EXPORT_DISCLAIMER } from "../../components/display/analysis/mtf/mtfExportContext.js";
+import { MTF_DISCLAIMER } from "../../components/display/analysis/mtf/mtfExportContext.js";
+import { mtfNoteText } from "../../components/display/analysis/mtf/mtfNoteText.js";
 import { buildMtfOverlay } from "../../components/display/analysis/mtf/mtfOverlay.js";
 import {
   MtfAssumptions,
@@ -36,6 +37,7 @@ import useMtfTabModel, {
   type MtfTabModelInput,
 } from "../../components/display/analysis/mtf/useMtfTabModel.js";
 import { resolveMtfMethod } from "../../optics/mtf.js";
+import type { MtfNote } from "../../types/mtf.js";
 import type { ComparisonSide } from "./comparisonAnalysisStore.js";
 import type { ComparisonLensColumn, ComparisonTabProps } from "./comparisonTabs.js";
 import ComparisonTabFrame, { type ComparisonRow } from "./ComparisonTabFrame.js";
@@ -45,6 +47,9 @@ interface LinkedCrosshair {
   side: ComparisonSide;
   x: number;
 }
+
+/** Why neither lens is charted with diffraction when only one of them could be. */
+const BOTH_GEOMETRIC: MtfNote = { code: "both-geometric" };
 
 export default function MtfComparison({ a, b, t, presentation }: ComparisonTabProps) {
   const lensA = a.feed.L;
@@ -56,7 +61,7 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
   const diffractionUnavailable =
     resolveMtfMethod(stateA, "diffraction").diffractionUnavailable ||
     resolveMtfMethod(stateB, "diffraction").diffractionUnavailable
-      ? "This comparison uses geometric MTF for both lenses because one or both lenses have no diffraction estimate."
+      ? BOTH_GEOMETRIC
       : null;
   const shared = useMemo(
     () => ({
@@ -207,7 +212,7 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
           <MtfSettingsNotice model={modelA} t={t} />
           {diffractionUnavailable ? (
             <p role="note" style={{ color: t.muted, margin: "4px 0" }}>
-              {diffractionUnavailable}
+              {mtfNoteText(diffractionUnavailable)}
             </p>
           ) : null}
           <MtfControls
@@ -236,7 +241,7 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
           ) : null}
         </div>
       }
-      footer={<p style={{ color: t.muted, fontSize: 12, margin: 0 }}>{MTF_EXPORT_DISCLAIMER}</p>}
+      footer={<p style={{ color: t.muted, fontSize: 12, margin: 0 }}>{MTF_DISCLAIMER}</p>}
     />
   );
 }

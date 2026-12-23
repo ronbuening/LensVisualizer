@@ -1,18 +1,20 @@
-/** Texts set one after another, joined as the page's language does it. */
+/** Texts set one after another, joined as a language does it. */
 
+import type { LocaleId } from "./locales.js";
 import { LOCALE } from "./pageLocale.js";
 
-/* Chinese and Japanese set no space after a full stop. */
-const SENTENCE_GAP = /^(ja|zh)/.test(LOCALE) ? "" : " ";
-
-const LIST = new Intl.ListFormat(LOCALE, { type: "conjunction", style: "narrow" });
-
-/** Join texts for display: "a, b, c", or 「a、b、c」 in Japanese. */
-export function displayList(items: readonly string[]): string {
-  return LIST.format(items);
+/** Bind the two joins to one language. */
+export function createLists(locale: LocaleId) {
+  const list = new Intl.ListFormat(locale, { type: "conjunction", style: "narrow" });
+  /* Chinese and Japanese set no space after a full stop. */
+  const sentenceGap = /^(ja|zh)/.test(locale) ? "" : " ";
+  return {
+    /** Join texts for display: "a, b, c", or 「a、b、c」 in Japanese. */
+    displayList: (items: readonly string[]): string => list.format(items),
+    /** Run whole sentences together, leaving out those that do not apply. */
+    sentences: (parts: readonly (string | false | null | undefined)[]): string =>
+      parts.filter(Boolean).join(sentenceGap),
+  };
 }
 
-/** Run whole sentences together, leaving out those that do not apply. */
-export function sentences(parts: readonly (string | false | null | undefined)[]): string {
-  return parts.filter(Boolean).join(SENTENCE_GAP);
-}
+export const { displayList, sentences } = createLists(LOCALE);

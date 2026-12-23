@@ -61,7 +61,7 @@ function mirrorBundle(fieldAngleDeg: number, gridSize: number, L = obstructedCon
   const state = prepareRuntimeState(L, 0, 0);
   const settings = options(L, STOP_RADIUS);
   const support = assessMtfSupport(...mtfInputs(state, settings));
-  expect(support.available, support.message).toBe(true);
+  expect(support.available, JSON.stringify(support.message)).toBe(true);
   const bundle = traceMtfFieldPupil(state, settings, support, fieldAngleDeg, gridSize);
   expect(bundle).not.toBeNull();
   return bundle!;
@@ -213,10 +213,10 @@ describe("folded MTF analytic controls", () => {
         heldFocusShiftMm: shift,
       }),
     );
-    expect(result.support.available, result.support.message).toBe(true);
+    expect(result.support.available, JSON.stringify(result.support.message)).toBe(true);
     expect(result.focus?.appliedShiftMm).toBe(shift);
     const [field] = result.fields;
-    expect(field.status, field.message).toBe("converged");
+    expect(field.status, JSON.stringify(field.message)).toBe("converged");
     expect(field.sagittal).toHaveLength(FREQUENCIES.length);
     expect(field.tangential).toHaveLength(FREQUENCIES.length);
     expectParaboloidIntegral(shift, field.sagittal, field.tangential);
@@ -251,14 +251,13 @@ describe("folded MTF analytic controls", () => {
           heldFocusShiftMm,
         }),
       );
-      expect(result.support.available, result.support.message).toBe(true);
+      expect(result.support.available, JSON.stringify(result.support.message)).toBe(true);
       const [field] = result.fields;
       expect(field).toMatchObject({ status: "unconverged", gridSize: 256, convergedThroughLpMm: 0 });
-      const phaseNote =
-        frequency === 24
-          ? "The preceding grid undersampled phase"
-          : "Unwrapped phase changes by more than a quarter cycle between neighboring lit pupil cells";
-      expect(field.notes.join(" ")).toContain(`${phaseNote} at ${frequency} lp/mm`);
+      expect(field.notes).toContainEqual({
+        code: frequency === 24 ? "phase-unconfirmed" : "phase-undersampled",
+        frequency,
+      });
       if (name === "annular ring blocker") {
         // Independent disk-difference integral: 1.60146e-6. The coarse grids aliased it to unity.
         expect(field.sagittal[1]).toBeLessThan(1);
@@ -303,9 +302,7 @@ describe("folded MTF analytic controls", () => {
     const state = prepareRuntimeState(lens, 0, 0);
     const settings = { ...options(lens), fieldFractions: [0], heldFocusShiftMm: 97.74 } as const;
     expect(computeMtf(...mtfInputs(state, { ...settings, maxGridSize: 64 })).focus?.appliedShiftMm).toBe(97.74);
-    expect(() => computeMtf(...mtfInputs(state, settings))).toThrow(
-      new RangeError("Held MTF image plane is outside the final physical ray legs."),
-    );
+    expect(() => computeMtf(...mtfInputs(state, settings))).toThrow(new RangeError("held-plane-outside-legs"));
   });
 
   it("uses the real chief of a clear mirror and bounds a returning beam's held plane", () => {
@@ -324,7 +321,7 @@ describe("folded MTF analytic controls", () => {
     expect(result.focus).toMatchObject({ mode: "design", appliedShiftMm: 0, imagePlaneOffsetMm: null });
     expect(result.fields.every((field) => field.sagittal[0] === 1)).toBe(true);
     expect(() => computeMtf(...mtfInputs(state, { ...settings, heldFocusShiftMm: 101 }))).toThrow(
-      /outside the final physical ray legs/,
+      "held-plane-outside-legs",
     );
   });
 
@@ -364,7 +361,7 @@ describe("production reflex MTF", () => {
       fields: [field],
     } = computeMtf(...mtfInputs(state, { ...options(lens), fieldFractions: [0.7], frequenciesPerMm: undefined }));
     expect(field).toMatchObject({ status: "converged", convergedThroughLpMm: 50 });
-    expect(field.notes.join(" ")).toContain("at 100 lp/mm and above");
+    expect(field.notes).toContainEqual({ code: "phase-undersampled", frequency: 100 });
   }, 60_000);
 
   it.each(PRODUCTION_REFLEX)(
@@ -376,23 +373,23 @@ describe("production reflex MTF", () => {
       const [request] = mtfInputs(state, settings);
       const diffraction = computeMtf(request, { ...settings, method: "diffraction" });
       expect(diffraction.support.reason).toBe("method-unavailable");
-      expect(diffraction.support.message).toMatch(/shear.*central obstruction.*folded paths/i);
+      expect(diffraction.support.message).toEqual([{ code: "folded-diffraction" }]);
       const geometry = resolveMtfGeometry(request, settings);
       expect(geometry).not.toBeNull();
       const edge = geometry!.modeledEdgeHeightMm / geometry!.referenceHeightMm;
       const result = computeMtf(request, { ...settings, fieldFractions: [0, edge / 2, edge] });
-      expect(result.support.available, result.support.message).toBe(true);
+      expect(result.support.available, JSON.stringify(result.support.message)).toBe(true);
       expect(result.fields).toHaveLength(3);
       for (const field of result.fields) {
-        expect(field.gridSize, field.message).toBeGreaterThan(0);
+        expect(field.gridSize, JSON.stringify(field.message)).toBeGreaterThan(0);
         const cells = stopLattice(field.gridSize).length;
         expect(field.validRays + field.blockedRays + field.failedRays + field.unaimedRays).toBe(cells);
         expect(field.designPathBlocks).toBeDefined();
         const { obstructed, vignetted, offPath } = field.designPathBlocks!;
         expect(obstructed + vignetted + offPath).toBe(field.blockedRays);
-        expect(["converged", "unconverged"], field.message).toContain(field.status);
+        expect(["converged", "unconverged"], JSON.stringify(field.message)).toContain(field.status);
         expect(field.unknownFluxFraction).toBeLessThanOrEqual(0.005);
-        if (offPath) expect(field.notes.join(" ")).toContain(`${offPath} off-path`);
+        if (offPath) expect(field.notes).toContainEqual({ code: "off-path", samples: offPath });
         expect(field.sagittal[0]).toBe(1);
         expect(field.tangential[0]).toBe(1);
         for (const value of [...field.sagittal, ...field.tangential]) {
