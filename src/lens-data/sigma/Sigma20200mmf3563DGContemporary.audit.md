@@ -4,7 +4,7 @@
 
 CN 123176998 A, _High-ratio zoom lens_, Numerical Example 1 (数值实施例1), by Jumpei Nakamoto for Sigma Corporation. Published 27 November 2026. Fig. 1 and pp. 16–19 give the construction and prescription. Paragraph 0149 on p. 39 gives the condition values. Lengths are used in the printed millimetres. [Patent publication record](https://eureka.patsnap.com/patent/CN123176998A)
 
-Sigma gives the production specifications and the colour-coded construction drawing. The launch notice names 25 September 2025. [Specifications](https://www.sigma-global.com/en/lenses/c025_20_200_35_63/) · [Construction drawing](https://www.sigma-global.com/lenses/c025_20_200_35_63_specification_01_01.png) · [Launch notice](https://www.sigma-global.com/en/news/2025/09/09/011130)
+Sigma gives the production specifications and the colour-coded construction drawing. The launch notice names 25 September 2025. The specifications list a minimum aperture of f/22 at wide and f/40 at tele; the limit between them is calculated. [Specifications](https://www.sigma-global.com/en/lenses/c025_20_200_35_63/) · [Construction drawing](https://www.sigma-global.com/lenses/c025_20_200_35_63_specification_01_01.png) · [Launch notice](https://www.sigma-global.com/en/news/2025/09/09/011130)
 
 ## Transcription Check
 
