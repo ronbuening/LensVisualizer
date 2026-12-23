@@ -100,6 +100,26 @@ const runtimeInputs: Record<string, Record<string, { pattern?: string; generated
       reason: "Vite builds src/entry-server.tsx immediately above",
     },
   },
+  "scripts/translation-messages.mjs": {
+    "new URL(`../src/i18n/messages/${locale}/index.ts`, import.meta.url)": {
+      pattern: "src/i18n/messages/*/index.ts",
+      reason: "registered language ids",
+    },
+    "new URL(`../src/i18n/messages/${locale}/lensTerms.ts`, import.meta.url)": {
+      pattern: "src/i18n/messages/*/lensTerms.ts",
+      reason: "registered language ids",
+    },
+    "new URL(`../src/i18n/messages/${locale}/summaries.ts`, import.meta.url)": {
+      pattern: "src/i18n/messages/*/summaries.ts",
+      reason: "registered language ids",
+    },
+  },
+  "scripts/lens-term-coverage.mjs": {
+    "new URL(`../src/lens-data/${file}`, import.meta.url)": {
+      pattern: "src/lens-data/**/*.data.ts",
+      reason: "catalog walk",
+    },
+  },
 };
 
 function filesUnder(dir: string): string[] {

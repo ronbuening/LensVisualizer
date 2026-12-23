@@ -417,8 +417,8 @@ describe("static page renders", () => {
     expect(screen.getByRole("heading", { level: 1, name: teleconverter.name })).toBeTruthy();
     const hostLink = screen.getByRole("link", { name: new RegExp(`^${LENS_SUMMARIES[hostKey].name}`) });
     expect(hostLink.getAttribute("href")).toBe(`/lens/${hostKey}/?v=1&tc=${teleconverter.key}`);
-    /* The page has no diagram: a converter is only ever drawn mounted on a lens. */
-    expect(document.querySelector("svg")).toBeNull();
+    /* The page has no diagram, only the icon in its header: a converter is only ever drawn mounted on a lens. */
+    expect([...document.querySelectorAll("svg")].filter((svg) => !svg.closest("nav"))).toEqual([]);
     expect(screen.queryByText(/Hidden test model/)).toBeNull();
     cleanup();
 

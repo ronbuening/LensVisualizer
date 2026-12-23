@@ -21,6 +21,7 @@ import usePrefersReducedMotion from "../../utils/usePrefersReducedMotion.js";
 import type { Theme } from "../../types/theme.js";
 import { panelCard } from "../../utils/style/styles.js";
 import type { AnalysisTabId } from "../../types/state.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 /** Space kept beside the active tab when the strip scrolls, so a neighbor shows that the strip scrolls. */
 const TAB_SCROLL_MARGIN = 24;
@@ -154,7 +155,7 @@ const AnalysisDrawer = memo(function AnalysisDrawer({
     <div
       id={id}
       role={showTabs ? undefined : "region"}
-      aria-label={showTabs ? undefined : `${activeLabel} analysis`}
+      aria-label={showTabs ? undefined : msg("analysis.drawerLabel", { tab: activeLabel })}
       inert={!open}
       style={drawerStyle}
     >

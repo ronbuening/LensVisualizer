@@ -12,6 +12,8 @@
     "generate:metadata": "node scripts/organize-lens-data.mjs && node scripts/generate-build-metadata.mjs",
     "generate:readmes": "node scripts/generate-src-readmes.mjs",
     "generate:feeds": "node scripts/generate-rss-feeds.mjs",
+    "i18n:status": "node scripts/translation-status.mjs",
+    "i18n:record": "node scripts/translation-status.mjs --record",
     "organize:lens-data": "node scripts/organize-lens-data.mjs",
     "convert:lens-data": "node scripts/convert-lens-data.mjs",
     "preview": "vite preview",

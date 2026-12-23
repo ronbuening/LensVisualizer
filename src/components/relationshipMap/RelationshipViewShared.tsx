@@ -7,6 +7,7 @@ import { panelCard, toggleBtn } from "../../utils/style/styles.js";
 import CollapseButton from "../controls/CollapseButton.js";
 import useBalancedColumns, { balancedItemStyle, balancedRowStyle, widthClass } from "../hooks/useBalancedColumns.js";
 import { textRun } from "../../utils/text.js";
+import { msg } from "../../i18n/mapMsg.js";
 
 const VIEW_CHOICE_MIN_WIDTH = 150;
 const VIEW_CHOICE_GAP = 12;
@@ -119,7 +120,7 @@ export function ViewChoices<V extends string>({
           htmlFor={selectId}
           style={{ color: t.label, fontSize: "0.68rem", letterSpacing: "0.08em", textTransform: "uppercase" }}
         >
-          View
+          {msg("maps.view")}
         </label>
         <select
           id={selectId}
@@ -173,7 +174,7 @@ export function ViewChoices<V extends string>({
   return (
     <div ref={ref} style={{ margin: controlRow.margin }}>
       <CompactSection
-        title="View"
+        title={msg("maps.view")}
         summary={views.find(([id]) => id === value)?.[1]}
         expanded={open}
         onToggle={() => setOpen((current) => !current)}
@@ -281,7 +282,7 @@ export function PatentEvidence({
   insights,
   theme: t,
   onSelectPatent,
-  label = "Supporting patents",
+  label = msg("maps.evidence.supporting"),
 }: Pick<RelationshipViewProps, "insights" | "theme" | "onSelectPatent"> & { ids: readonly string[]; label?: string }) {
   const [open, setOpen] = useState(false);
   return (
@@ -289,7 +290,9 @@ export function PatentEvidence({
       onToggle={(event) => setOpen(event.currentTarget.open)}
       style={{ fontSize: "0.76rem", color: t.body, margin: "0.5rem 0" }}
     >
-      <summary style={{ cursor: "pointer", padding: "8px 0" }}>{textRun(label, " (", ids.length, ")")}</summary>
+      <summary style={{ cursor: "pointer", padding: "8px 0" }}>
+        {msg("maps.evidence.heading", { label, count: ids.length })}
+      </summary>
       {open && (
         <ul style={{ paddingLeft: "1.2rem", margin: 0, maxHeight: "18rem", overflowY: "auto" }}>
           {ids.map((id) => {
@@ -301,7 +304,7 @@ export function PatentEvidence({
                   style={{ ...viewButton(t), border: 0, background: "none", color: t.descLinkColor, textAlign: "left" }}
                   onClick={(event) => onSelectPatent(id, event.detail === 0)}
                 >
-                  {textRun(patent.patentNumber, patent.patentYear ? ` · ${patent.patentYear}` : " · Year unknown")}
+                  {textRun(patent.patentNumber, " · ", patent.patentYear || msg("maps.yearUnknown"))}
                 </button>
               </li>
             ) : null;
@@ -379,7 +382,7 @@ export function ChartFrame({
     <div
       tabIndex={0}
       role="region"
-      aria-label={`${label} chart, scroll horizontally on smaller screens`}
+      aria-label={msg("maps.chartRegion", { label })}
       style={{ overflowX: "auto", margin: "1rem 0", maxWidth: "100%" }}
     >
       <svg
@@ -401,8 +404,7 @@ export function ChartFrame({
   );
 }
 
-export const EVIDENCE_NOTE =
-  "Counts cover distinct patent records represented in this catalog, not a complete career. Historical assignee names stay separate. Joint assignments count for each named assignee, so shares can total more than 100%. Patent attribution does not establish employment.";
+export const EVIDENCE_NOTE = msg("maps.evidence.note");
 
 export function EvidenceNote({ theme: t }: { theme: Theme }) {
   return <p style={{ color: t.muted, fontSize: "0.72rem", lineHeight: 1.6 }}>{EVIDENCE_NOTE}</p>;

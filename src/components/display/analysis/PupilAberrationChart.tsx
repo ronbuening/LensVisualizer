@@ -19,6 +19,7 @@ import {
   symmetricDomain,
 } from "./charts/chartMath.js";
 import { AnalysisEmptyState } from "./analysisUi.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface PupilAberrationChartProps {
   profiles: BothPupilAberrationProfiles;
@@ -38,7 +39,7 @@ export default function PupilAberrationChart({
   const { ep, xp, halfFieldDeg, maxAbsEpShiftMm, maxAbsXpShiftMm } = profiles;
 
   if (ep.samples.length < 2) {
-    return <AnalysisEmptyState t={t}>Not enough data to plot pupil aberration curves.</AnalysisEmptyState>;
+    return <AnalysisEmptyState t={t}>{msg("vignetting.pupils.noData")}</AnalysisEmptyState>;
   }
 
   const area = createPlotArea(width, height);
@@ -102,8 +103,8 @@ export default function PupilAberrationChart({
       yScale={yScale}
       xTickLabel={(tick) => `${Number(tick.toFixed(xPrecision))}°`}
       yTickLabel={yTickLabel}
-      xLabel="Field angle (°)"
-      yLabel="Shift (mm)"
+      xLabel={msg("charts.fieldAngle")}
+      yLabel={msg("vignetting.pupils.yAxis")}
       referenceLines={[{ value: 0, opacity: 0.5 }]}
     >
       {/* ── EP shift curve (solid) ── */}
@@ -146,7 +147,7 @@ export default function PupilAberrationChart({
           fontSize={7.5}
           fontFamily="inherit"
         >
-          XP at ∞ (telecentric)
+          {msg("vignetting.pupils.xpTelecentric")}
         </text>
       )}
 
@@ -156,8 +157,8 @@ export default function PupilAberrationChart({
         y={legendY}
         t={t}
         items={[
-          { label: "EP shift", color: t.chartSeries[0] },
-          { label: "XP shift", color: t.chartSeries[1], dasharray: "4,3" },
+          { label: msg("vignetting.pupils.epShift"), color: t.chartSeries[0] },
+          { label: msg("vignetting.pupils.xpShift"), color: t.chartSeries[1], dasharray: "4,3" },
         ]}
       />
     </SvgChartFrame>

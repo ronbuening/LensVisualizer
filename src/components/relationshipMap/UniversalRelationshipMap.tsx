@@ -27,7 +27,6 @@ import type {
   UniversalRelationshipGraph,
 } from "../../utils/catalog/universalRelationshipGraph.js";
 import { isUniversalCorporateEdge } from "../../utils/catalog/universalRelationshipGraph.js";
-import { pluralize } from "../../utils/text.js";
 import type { SvgBounds } from "../../utils/svgCoordinates.js";
 import { toggleBtn } from "../../utils/style/styles.js";
 import useViewBoxZoom from "../hooks/useViewBoxZoom.js";
@@ -42,6 +41,8 @@ import {
   placeUniversalLabels,
   universalEdgeCurve,
 } from "./universalMapGeometry.js";
+import { msg } from "../../i18n/mapMsg.js";
+import { sentenceList } from "../../i18n/lists.js";
 
 /** Label widths in universalMapGeometry.ts assume this font's 0.6 em monospace advance. */
 const MAP_FONT = "'JetBrains Mono', 'SF Mono', 'Fira Code', monospace";
@@ -84,13 +85,14 @@ function polygonPoints(cx: number, cy: number, radius: number, sides: number, ro
   }).join(" ");
 }
 
+/** Estimated width of a caption; Japanese characters are twice as wide as Latin ones. */
+function captionWidth(text: string): number {
+  return [...text].reduce((width, char) => width + (char >= "\u3000" ? 13.2 : 6.6), 8);
+}
+
 function nodeRoleLabel(kind: UniversalNodeKind): string {
-  if (kind === "author") return "inventor";
-  if (kind === "maker") return "catalog maker";
-  if (kind === "lens") return "lens model";
-  if (kind === "family") return "corporate family";
-  if (kind === "organization") return "external organization";
-  return kind;
+  if (kind === "author" || kind === "assignee" || kind === "patent") return msg(`maps.kind.${kind}`);
+  return msg(`maps.role.${kind}`);
 }
 
 function edgeStroke(theme: Theme, kind: UniversalEdgeKind): string {
@@ -117,13 +119,8 @@ function relationshipTitle(edge: UniversalRelationshipEdge, nodeNames: ReadonlyM
   const date = edge.effectiveDate ?? edge.effectiveFrom;
   const end = edge.effectiveTo ? `–${edge.effectiveTo}` : "";
   const when = date ? ` (${date}${end})` : "";
-  if (edge.kind === "catalog-maker") return `${from} grouped under catalog maker ${to}`;
-  if (edge.kind === "authorship") return `${to} named on ${from}`;
-  if (edge.kind === "assignment") return `${from} assigned to ${to}`;
-  if (edge.kind === "successor") return `${from} succeeded ${to}${when}`;
-  if (edge.kind === "acquisition") return `${from} acquired by ${to}${when}`;
-  if (edge.kind === "subsidiary") return `${from} subsidiary of ${to}${when}`;
-  return `${from} in ${to}${when}`;
+  const link = msg(`maps.link.${edge.kind}`, { from, to });
+  return isUniversalCorporateEdge(edge.kind) ? `${link}${when}` : link;
 }
 
 export default function UniversalRelationshipMap({
@@ -416,14 +413,14 @@ export default function UniversalRelationshipMap({
     const inset = Math.max(8, 4 * scale);
     const captions = new Map<string, { text: string; x: number; y: number; box: SvgBounds }>();
     for (const component of layout.components) {
-      const network = `Network ${component.index + 1}`;
-      const nodes = `${component.nodeCount} ${pluralize(component.nodeCount, "node")}`;
-      const neighborhoods = `${component.clusterCount} ${pluralize(component.clusterCount, "neighborhood")}`;
+      const network = msg("maps.network.component", { number: component.index + 1 });
+      const nodes = msg("maps.count.nodes", { count: component.nodeCount });
+      const neighborhoods = msg("maps.count.neighborhoods", { count: component.clusterCount });
       const x = (component.x - visibleBounds.x) * scale + inset;
       const y = (component.y - visibleBounds.y) * scale + inset;
       // Drop detail until the caption fits inside its boundary and the viewport; hide it rather than shrink it.
       const caption = [`${network} · ${nodes} · ${neighborhoods}`, `${network} · ${nodes}`, network]
-        .map((text) => ({ text, box: { x, y, width: text.length * 6.6 + 8, height: 16 } }))
+        .map((text) => ({ text, box: { x, y, width: captionWidth(text), height: 16 } }))
         .find(
           ({ box }) =>
             box.width + inset * 2 <= component.width * scale &&
@@ -522,13 +519,15 @@ export default function UniversalRelationshipMap({
     selectedNodeId ??
     visibleNodes[0]?.id;
 
-  const ariaLabel = `Universal relationship map: ${graph.stats.patents} ${pluralize(
-    graph.stats.patents,
-    "patent",
-  )}, ${graph.stats.authors} ${pluralize(graph.stats.authors, "inventor")}, ${graph.stats.assignees} ${pluralize(
-    graph.stats.assignees,
-    "assignee",
-  )}${graph.stats.lenses ? `, ${graph.stats.lenses} non-patent models` : ""}, and ${graph.stats.components} connected ${pluralize(graph.stats.components, "component")}`;
+  const ariaLabel = msg("maps.network.label", {
+    contents: sentenceList([
+      msg("common.patentCount", { count: graph.stats.patents }),
+      msg("maps.count.inventors", { count: graph.stats.authors }),
+      msg("maps.count.assignees", { count: graph.stats.assignees }),
+      ...(graph.stats.lenses ? [msg("maps.count.nonPatentModels", { count: graph.stats.lenses })] : []),
+      msg("maps.count.components", { count: graph.stats.components }),
+    ]),
+  });
 
   const legendItemStyle: CSSProperties = { display: "flex", alignItems: "center", gap: 6 };
   const overview = (
@@ -577,23 +576,23 @@ export default function UniversalRelationshipMap({
     <>
       <button
         type="button"
-        title="Emphasize connections"
+        title={msg("maps.network.emphasize")}
         aria-pressed={emphasizeConnections}
         disabled={!selectedNodeId}
         onClick={() => setEmphasizeConnections((value) => !value)}
         style={controlStyle(emphasizeConnections, !selectedNodeId)}
       >
-        Emphasize connections
+        {msg("maps.network.emphasize")}
       </button>
       <button
         type="button"
-        title="Overview"
+        title={msg("maps.network.overview")}
         aria-expanded={showOverview}
         aria-controls={showOverview ? overviewId : undefined}
         onClick={() => setOverviewChoice(!showOverview)}
         style={controlStyle(showOverview)}
       >
-        Overview
+        {msg("maps.network.overview")}
       </button>
     </>
   );
@@ -605,7 +604,7 @@ export default function UniversalRelationshipMap({
         data-map-box=""
         role={fullScreen ? "dialog" : undefined}
         aria-modal={fullScreen ? "true" : undefined}
-        aria-label={fullScreen ? "Full-screen relationship map" : undefined}
+        aria-label={fullScreen ? msg("maps.network.fullScreenLabel") : undefined}
         style={{
           border: `1px solid ${t.panelBorder}`,
           borderRadius: fullScreen ? 0 : 8,
@@ -622,7 +621,7 @@ export default function UniversalRelationshipMap({
       >
         <div
           role="group"
-          aria-label="Map navigation"
+          aria-label={msg("maps.network.nav")}
           style={{
             position: "absolute",
             top: "max(8px, env(safe-area-inset-top))",
@@ -638,11 +637,11 @@ export default function UniversalRelationshipMap({
         >
           <div style={{ display: "flex", justifyContent: "flex-end", gap: 4 }}>
             {[
-              { label: "Zoom in", icon: "+", action: zoom.zoomIn, disabled: !zoom.canZoomIn },
-              { label: "Zoom out", icon: "−", action: zoom.zoomOut, disabled: !zoom.canZoomOut },
-              { label: "Fit all", icon: "⛶", action: zoom.reset, disabled: false },
+              { label: msg("maps.zoomIn"), icon: "+", action: zoom.zoomIn, disabled: !zoom.canZoomIn },
+              { label: msg("maps.zoomOut"), icon: "−", action: zoom.zoomOut, disabled: !zoom.canZoomOut },
+              { label: msg("maps.network.fit"), icon: "⛶", action: zoom.reset, disabled: false },
               {
-                label: "Center selection",
+                label: msg("maps.network.center"),
                 icon: "◎",
                 action: () => {
                   if (selectedNodeId) focusNode(selectedNodeId);
@@ -665,8 +664,8 @@ export default function UniversalRelationshipMap({
             <button
               ref={fullScreenToggleRef}
               type="button"
-              aria-label={fullScreen ? "Close full screen" : "Full screen"}
-              title={fullScreen ? "Close full screen" : "Full screen"}
+              aria-label={fullScreen ? msg("maps.network.closeFullScreen") : msg("maps.network.fullScreen")}
+              title={fullScreen ? msg("maps.network.closeFullScreen") : msg("maps.network.fullScreen")}
               onClick={() => setIsFullScreen((value) => !value)}
               style={{ ...controlStyle(fullScreen), width: 44, padding: 0, fontSize: "1.4rem" }}
             >
@@ -737,7 +736,7 @@ export default function UniversalRelationshipMap({
             const active = cluster.id === activeClusterId;
             return (
               <g key={cluster.id} pointerEvents="none">
-                <title>{`${cluster.anchorLabel} neighborhood`}</title>
+                <title>{msg("maps.network.cluster", { name: cluster.anchorLabel })}</title>
                 <ellipse
                   cx={cluster.x + cluster.width / 2}
                   cy={cluster.y + cluster.height / 2}
@@ -814,7 +813,7 @@ export default function UniversalRelationshipMap({
                   if (element) nodeRefs.current.set(node.id, element);
                   else nodeRefs.current.delete(node.id);
                 }}
-                aria-label={`Select ${nodeRoleLabel(node.kind)} ${node.name}`}
+                aria-label={msg("maps.network.select", { role: nodeRoleLabel(node.kind), name: node.name })}
                 opacity={emphasisActive && !selectedNeighborhood?.has(node.id) ? 0.15 : 1}
                 style={{ cursor: "pointer" }}
                 onPointerDown={stopNodePointerDown}
@@ -962,7 +961,7 @@ export default function UniversalRelationshipMap({
             transition: "opacity 180ms ease",
           }}
         >
-          Use two fingers to move the map
+          {msg("maps.network.twoFingers")}
         </div>
         {showOverview && (viewport.width >= 600 || fullScreen) && (
           <div ref={measureOverview} style={{ position: "absolute", right: 8, bottom: 8 }}>
@@ -989,7 +988,7 @@ export default function UniversalRelationshipMap({
       {togglesBelowMap && (
         <div
           role="group"
-          aria-label="Map display"
+          aria-label={msg("maps.network.display")}
           style={{ display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 8, marginTop: 8 }}
         >
           {mapToggles}
@@ -1000,8 +999,8 @@ export default function UniversalRelationshipMap({
 
       <div style={{ marginTop: "0.75rem" }}>
         <CompactSection
-          title="Legend"
-          summary="Node shapes and connections"
+          title={msg("maps.network.legend")}
+          summary={msg("maps.network.legendSummary")}
           expanded={legendOpen}
           onToggle={() => setLegendChoice(!legendOpen)}
           theme={t}
@@ -1017,33 +1016,33 @@ export default function UniversalRelationshipMap({
             }}
           >
             <span style={legendItemStyle}>
-              <span style={legendSwatch(t.rayWarm, "circle")} /> Inventor
+              <span style={legendSwatch(t.rayWarm, "circle")} /> {msg("maps.label.inventor")}
             </span>
             <span style={legendItemStyle}>
-              <span style={legendSwatch(t.rayCool, "square")} /> Assignee
+              <span style={legendSwatch(t.rayCool, "square")} /> {msg("maps.label.assignee")}
             </span>
             <span style={legendItemStyle}>
-              <span style={legendSwatch(t.stop, "circle")} /> Patent
+              <span style={legendSwatch(t.stop, "circle")} /> {msg("maps.label.patent")}
             </span>
             <span style={legendItemStyle}>
-              <span style={legendSwatch(t.pupilExit, "diamond")} /> Organization
+              <span style={legendSwatch(t.pupilExit, "diamond")} /> {msg("maps.label.organization")}
             </span>
             <span style={legendItemStyle}>
-              <span style={legendSwatch(t.sliderAccent, "hexagon")} /> Corporate family
+              <span style={legendSwatch(t.sliderAccent, "hexagon")} /> {msg("maps.label.family")}
             </span>
             {graph.stats.lenses > 0 && (
               <>
                 <span style={legendItemStyle}>
-                  <span style={legendSwatch(t.pupilExit, "square")} /> Catalog maker
+                  <span style={legendSwatch(t.pupilExit, "square")} /> {msg("maps.label.maker")}
                 </span>
                 <span style={legendItemStyle}>
-                  <span style={legendSwatch(t.imgLine, "diamond")} /> Non-patent model
+                  <span style={legendSwatch(t.imgLine, "diamond")} /> {msg("maps.label.nonPatentModel")}
                 </span>
-                <span style={legendItemStyle}>Dotted links · catalog maker grouping</span>
+                <span style={legendItemStyle}>{msg("maps.network.legend.maker")}</span>
               </>
             )}
-            <span style={legendItemStyle}>Solid/dashed colored links · corporate history</span>
-            <span style={legendItemStyle}>Soft halos · hub neighborhoods</span>
+            <span style={legendItemStyle}>{msg("maps.network.legend.corporate")}</span>
+            <span style={legendItemStyle}>{msg("maps.network.legend.halos")}</span>
           </div>
         </CompactSection>
       </div>

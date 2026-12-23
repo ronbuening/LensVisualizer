@@ -146,6 +146,46 @@ export default [
     },
   },
 
+  // An option's value is read by code, so it stays the same in every language; only its label is a message.
+  {
+    files: ["src/**/*.tsx"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            'JSXOpeningElement[name.name="option"] JSXAttribute[name.name="value"] CallExpression[callee.name="msg"]',
+          message: "Give the option a fixed value. Translated, it no longer matches what the code compares it with.",
+        },
+      ],
+    },
+  },
+
+  // Workers run the engine, and a worker cannot see the page's language: text built there would always be English.
+  {
+    files: ["src/optics/**/*.ts", "src/**/*.worker.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "**/i18n/msg.js",
+                "**/i18n/viewerMsg.js",
+                "**/i18n/mapMsg.js",
+                "**/i18n/lensTerms.js",
+                "**/i18n/elementTerms.js",
+              ],
+              message:
+                "Return a message key and its values; the component calls msg() (see agent_docs/architecture/localization.md).",
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   // TypeScript test files and report generators
   {
     files: ["__tests__/**/*.ts", "reports/**/*.ts"],

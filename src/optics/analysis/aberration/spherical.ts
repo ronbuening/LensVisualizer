@@ -13,6 +13,7 @@ import { sampleCircularPupil, type CircularPupilSample } from "../sampling.js";
 import { runtimeView } from "../../prescription/runtimeView.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { AnalysisRequest } from "../request.js";
+import type { SphericalUnavailableReason } from "../reasons.js";
 import type {
   BokehPoint,
   SAProfilePoint,
@@ -44,9 +45,6 @@ import {
 // Absolute bracket width in stop space, independent of the relative aiming tolerance.
 const ANNULUS_EDGE_TOLERANCE_MM = 1e-7;
 const ANNULAR_BLUR_BANDS = 4096;
-const VIRTUAL_CROSSING = "The axial focus is virtual, upstream of the final physical encounter.";
-const PARALLEL_RAYS = "The transmitted rays are parallel, so there is no finite axial crossing.";
-const TOO_FEW_PAIRS = "Too few paired rays follow the design path for spherical aberration.";
 const SA_BLUR_CHARACTER_MIN_VALID_SAMPLES = 5;
 const SA_BLUR_CHARACTER_MIN_LONGITUDINAL_MM = 5e-4;
 const SA_BLUR_CHARACTER_DEFOCUS_SCALE = 0.5;
@@ -63,8 +61,7 @@ const SA_ZONE_FRACTIONS = [
  */
 function sampleAxialFocus(request: AnalysisRequest, imagePlaneZ: number) {
   const state = request.preparedGeometry;
-  if (Math.abs(state.imagePlane.normal[2]) !== 1)
-    return { unavailableReason: "Spherical aberration is unsupported on a side-facing image plane." };
+  if (Math.abs(state.imagePlane.normal[2]) !== 1) return { unavailableReason: "spherical-side-plane" as const };
   const stopRadius = request.aperture.stopSemiDiameterMm;
   const annulus = annularStopZoneForState(state, stopRadius);
   if (!annulus && annularStopZoneForState(state)) return null;
@@ -73,8 +70,8 @@ function sampleAxialFocus(request: AnalysisRequest, imagePlaneZ: number) {
   const { traceZones: trace } = axial;
 
   const datum = annulus ? axial.annularDatum(annulus.referenceHeightMm / stopRadius) : trace([NEAR_AXIS_REAL_FRAC])[0];
-  if (annulus && !datum) return { unavailableReason: "The M1 annulus reference pair is blocked at this aperture." };
-  if (!datum?.hits) return datum?.parallel ? { unavailableReason: PARALLEL_RAYS } : null;
+  if (annulus && !datum) return { unavailableReason: "annulus-pair-blocked" as const };
+  if (!datum?.hits) return datum?.parallel ? { unavailableReason: "axial-rays-parallel" as const } : null;
 
   const edge = (limit: number) => {
     const [endpoint] = trace([limit]);
@@ -192,10 +189,10 @@ function computeAxialPathSphericalAberration(
           longitudinalSaUm: null,
           unavailableReason:
             marginal || datumFocusZ === null || innerZoneFocusZ === null
-              ? VIRTUAL_CROSSING
+              ? "axial-focus-virtual"
               : annulus
-                ? "No marginal candidate transmits through the open annulus."
-                : "No marginal pair follows the design path.",
+                ? "no-open-marginal-zone"
+                : "no-marginal-pair",
         }),
     currentPlaneRmsMm,
     currentPlaneRmsUm: currentPlaneRmsMm * 1000,
@@ -218,8 +215,7 @@ function computeAxialPathSphericalAberration(
           bestFocusRmsUm: null,
           bestFocusPeakMm: null,
           bestFocusPeakUm: null,
-          bestFocusUnavailableReason:
-            "The sampled rays cannot all reach the best-focus plane after their final encounter.",
+          bestFocusUnavailableReason: "best-focus-unreachable",
         }),
     validSampleCount: hits.length,
     unaimedZoneCount: profile.filter((zone) => zone.unaimed).length,
@@ -280,7 +276,11 @@ export function computeAnnularSphericalAnalysis(request: AnalysisRequest) {
     profile: computeAxialPathSAProfile(samples, state.imgZ),
     refusal: result
       ? undefined
-      : { unavailableReason: closed ? "The aperture is closed." : (samples?.unavailableReason ?? TOO_FEW_PAIRS) },
+      : {
+          unavailableReason: closed
+            ? ("aperture-closed" as const)
+            : (samples?.unavailableReason ?? ("too-few-axial-pairs" as const)),
+        },
   };
 }
 
@@ -565,21 +565,21 @@ function computeFoldedBlurCharacter(request: AnalysisRequest, L: RuntimeLens, ba
 
   const { entrancePupilSemiDiameterMm: currentEPSD } = request.aperture;
   const sampling = request.sampling;
-  const unavailable = (unavailableReason: string) => ({ unavailableReason });
-  if (currentEPSD <= 0 || L.N < 1) return unavailable("The aperture is closed.");
+  const refused = (unavailableReason: SphericalUnavailableReason) => ({ unavailableReason });
+  if (currentEPSD <= 0 || L.N < 1) return refused("aperture-closed");
 
   const focus = !baseResult && isFinite(state.imgZ) ? sampleAxialFocus(request, state.imgZ) : null;
   const resolvedBase = baseResult ?? computeAxialPathSphericalAberration(request, state.imgZ, focus);
-  if (!resolvedBase) return unavailable(focus?.unavailableReason ?? TOO_FEW_PAIRS);
-  if (resolvedBase.longitudinalSaMm === null) return unavailable(resolvedBase.unavailableReason);
-  if (resolvedBase.bestFocusZ === null) return unavailable(resolvedBase.bestFocusUnavailableReason);
+  if (!resolvedBase) return refused(focus?.unavailableReason ?? "too-few-axial-pairs");
+  if (resolvedBase.longitudinalSaMm === null) return refused(resolvedBase.unavailableReason);
+  if (resolvedBase.bestFocusZ === null) return refused(resolvedBase.bestFocusUnavailableReason);
   const defocusOffsetMm = Math.abs(resolvedBase.longitudinalSaMm) * SA_BLUR_CHARACTER_DEFOCUS_SCALE;
   if (!isFinite(defocusOffsetMm) || defocusOffsetMm < SA_BLUR_CHARACTER_MIN_LONGITUDINAL_MM)
-    return unavailable("The defocus offset is too small to classify blur (minimum 0.5 µm).");
+    return refused("defocus-too-small");
 
   const geometryState = computeAnalysisFieldGeometryAtState(focusT, zoomT, L, aberrationT);
   const geometry = computeOffAxisFieldGeometryScalar(state, 0, geometryState);
-  if (geometry === null) return unavailable("No on-axis field geometry is available.");
+  if (geometry === null) return refused("no-axial-field");
 
   const stopRadius = request.aperture.stopSemiDiameterMm;
   let samples: CircularPupilSample[];
@@ -591,18 +591,16 @@ function computeFoldedBlurCharacter(request: AnalysisRequest, L: RuntimeLens, ba
   } else if (!("imagePlaneZ" in resolvedBase) && annularStopZoneForState(state)) {
     // A caller may supply only a custom focus plane and SA amplitude.
     const zones = sampleAxialFocus(request, state.imgZ);
-    if (!zones || "unavailableReason" in zones)
-      return unavailable(zones?.unavailableReason ?? "No transmitted annulus is available at this aperture.");
+    if (!zones || "unavailableReason" in zones) return refused(zones?.unavailableReason ?? "no-transmitted-annulus");
     samples = annularBlurSamples(zones.inner.boundary, zones.outer);
   } else {
     samples = sampleCircularPupil(sampling.sphericalBlurRingSamples ?? BOKEH_CIRCULAR_PUPIL_RING_SAMPLES);
   }
   const bundle = traceOffAxisBundleFromSamples(request, samples, geometry);
-  if (!bundle || bundle.validSampleCount < SA_BLUR_CHARACTER_MIN_VALID_SAMPLES)
-    return unavailable("Too few design-path rays reach the image for blur classification.");
+  if (!bundle || bundle.validSampleCount < SA_BLUR_CHARACTER_MIN_VALID_SAMPLES) return refused("too-few-blur-rays");
 
   const direction = finalLegSign(bundle, state);
-  if (!direction) return unavailable("The final beam has no axial direction.");
+  if (!direction) return refused("no-axial-direction");
   const frontDefocus = computeOnAxisBlurCharacterAtPlane(
     bundle,
     resolvedBase.bestFocusZ - direction * defocusOffsetMm,
@@ -613,8 +611,7 @@ function computeFoldedBlurCharacter(request: AnalysisRequest, L: RuntimeLens, ba
     resolvedBase.bestFocusZ + direction * defocusOffsetMm,
     state,
   );
-  if (frontDefocus === null || rearDefocus === null)
-    return unavailable("Too few rays reach both defocus planes after their final encounter.");
+  if (frontDefocus === null || rearDefocus === null) return refused("defocus-planes-unreachable");
 
   return {
     defocusOffsetMm,

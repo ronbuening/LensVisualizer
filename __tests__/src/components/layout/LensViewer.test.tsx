@@ -259,6 +259,7 @@ import {
 import { createInitialState } from "../../../../src/utils/state/lensReducer.js";
 import { useSharedMtfPreferences } from "../../../../src/utils/state/useSharedMtfPreferences.js";
 import { MTF_PREFERENCES_KEY, resetMtfPreferencesCache } from "../../../../src/utils/state/mtfPreferences.js";
+import { FULL_VIEW_HEIGHT } from "../../../../src/utils/style/styles.js";
 
 const sharedMtfValue = `1.${btoa('{ "d": false, "m": "geometric" }').replace(/=+$/, "")}`;
 const navigationQueries = [
@@ -376,7 +377,7 @@ describe("LensViewer", () => {
     const contentSlot = screen.getByTestId("viewer-content").parentElement;
     const root = chromeSlot?.parentElement;
 
-    expect(root?.style.height).toBe("100vh");
+    expect(root?.style.height).toBe(FULL_VIEW_HEIGHT);
     expect(root?.style.display).toBe("flex");
     expect(root?.style.overflow).toBe("hidden");
     expect(chromeSlot?.style.flex).toBe("0 0 auto");

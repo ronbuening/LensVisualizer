@@ -4,8 +4,10 @@
  */
 import type { CSSProperties, ReactNode } from "react";
 import type { MtfDataLimitation } from "../../../../types/mtf.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 import type { Theme } from "../../../../types/theme.js";
 import { textRun } from "../../../../utils/text.js";
+import { mtfLimitationText } from "./mtfNoteText.js";
 
 interface MtfDataWarningProps {
   /** Gaps and notes that qualify the chart on screen; none renders the chart untouched. */
@@ -28,9 +30,7 @@ interface MtfDataWarningProps {
 
 type MtfWarningState = Pick<MtfDataWarningProps, "limitations" | "acknowledged" | "withholdChart">;
 
-const TITLE = "Limited data for this chart";
-/** Heading when every listed item is a note that leaves the chart readable. */
-const NOTES_TITLE = "Notes on this lens's data";
+const TITLE = msg("mtfData.warning");
 
 const BLURRED: CSSProperties = { filter: "blur(4px)", pointerEvents: "none", userSelect: "none" };
 const NOTES_STYLE: CSSProperties = { fontSize: 11, lineHeight: "16px", margin: "4px 0" };
@@ -73,9 +73,9 @@ export default function MtfDataWarning({
   const covered = blocked && withholdChart;
   const list = (
     <ul style={{ margin: "8px 0 0", paddingLeft: 18 }}>
-      {limitations.map(({ kind, text }, index) => (
-        <li key={`${kind}/${index}`} style={{ marginBottom: 4 }}>
-          {text}
+      {limitations.map((limitation, index) => (
+        <li key={`${limitation.kind}/${index}`} style={{ marginBottom: 4 }}>
+          {mtfLimitationText(limitation)}
         </li>
       ))}
     </ul>
@@ -86,7 +86,13 @@ export default function MtfDataWarning({
         <details style={{ color: t.muted, ...NOTES_STYLE }}>
           <summary style={{ cursor: "pointer" }}>
             <WarningIcon color={t.stopLabel} size={12} />
-            <span>{textRun(" ", blocking ? TITLE : NOTES_TITLE, " (", limitations.length, ")")}</span>
+            <span>
+              {textRun(
+                " ",
+                /* Without a blocking item, every item is a note that leaves the chart readable. */
+                msg(blocking ? "mtfData.warningCount" : "mtfData.notesCount", { count: limitations.length }),
+              )}
+            </span>
           </summary>
           {list}
         </details>
@@ -142,7 +148,7 @@ export default function MtfDataWarning({
                 padding: "4px 10px",
               }}
             >
-              Show chart anyway
+              {msg("mtfData.showAnyway")}
             </button>
           </div>
         ) : null}

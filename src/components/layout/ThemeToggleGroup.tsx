@@ -10,6 +10,7 @@ import type { ThemeMode } from "../../utils/theme/themePreferences.js";
 import { toggleGroup, toggleBtn } from "../../utils/style/styles.js";
 import { themeSlotDisplay } from "../../utils/theme/themeConstants.js";
 import { useActiveHoliday } from "../../utils/theme/useActiveHoliday.js";
+import { msg } from "../../i18n/msg.js";
 
 interface ThemeToggleGroupProps {
   theme: Theme;
@@ -37,7 +38,7 @@ export default function ThemeToggleGroup({
       </button>
       <button
         type="button"
-        aria-label={`Theme: ${slot.label}. Cycle theme`}
+        aria-label={msg("common.theme.cycle", { theme: slot.label })}
         onClick={onToggleTheme}
         style={toggleBtn(t, false, { hasRightBorder: false })}
       >

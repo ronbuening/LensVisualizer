@@ -1,0 +1,12 @@
+---
+translatedFrom: 84e0e7c2
+notableDesigns: Triple Achromatic、Wide Angle Landscape、Patent Portrait Lens、Wide Angle Rectilinear、Rapid Rectilinear、Rapid Landscape、望遠レンズ、Stigmatic、ソフトフォーカスの人物用レンズDallmeyer-Bergheim
+---
+
+John Henry Dallmeyerは1830年にヴェストファーレンのLoxtenで生まれ、オスナブリュックの光学職人に弟子入りした。1851年にロンドンへ渡り、光学職人のW. Hewitt、次いでAndrew Rossのもとで働いた。Rossは高級機器の検査と仕上げを任せる科学顧問として彼を雇い、DallmeyerはRossの次女Hannahと結婚した。1859年にRossが死去すると、Dallmeyerはその財産の3分の1と事業のうち望遠鏡製造の部門を相続し、1860年にロンドンで自分の光学会社を設立した。
+
+Dallmeyerは天文用の仕事から写真用レンズへと移った。人物用のQuick Actingは1860年、Triple Achromaticは1861年、Wide Angle Landscapeは1865年、Patent Portrait LensとWide Angle Rectilinearは1866年のものである。1866年のSteinheilのAplanatから1年以内に、同じ原理に基づくf/8の対称型ダブレットRapid Rectilinearが登場した。また、1863年にヴィルナ天文台、1864年にハーバード大学天文台、1873年にイギリス政府のために太陽写真儀を製作した。健康を害して1880年ごろに工場の監督から退き、1883年12月30日にニュージーランド沖の海上で死去した。
+
+息子のThomas Rudolphus Dallmeyer（1859～1906年）が事業を継いだ。1891年に最初の実用的な望遠レンズの特許を取得し、1899年に標準的な解説書Telephotographyを著し、1900年から1903年まで王立写真協会の会長を務めた。会社は1892年にJ. H. Dallmeyer Ltdとして登記され、1896年からはH. L. Aldisの設計によるアナスチグマートStigmaticをシリーズで発売した。
+
+1922年までに、同社はロンドン北西部ウィルズデンのChurch End Worksに工場を構えていた。二つの世界大戦では、いずれも照準器などの軍用機器を製造した。レンズの製造は1970年代まで続いた。J. H. Dallmeyer Ltdは1974年にWatshamsに買収され、事業はその後、他の光学グループを経てThalesに移った。

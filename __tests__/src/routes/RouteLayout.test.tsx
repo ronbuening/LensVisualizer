@@ -3,6 +3,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createMemoryRouter, Link, Route, RouterProvider, Routes } from "react-router";
+import { HelmetProvider } from "react-helmet-async";
+import SEOHead from "../../../src/components/SEOHead.js";
 import RouteLayout from "../../../src/routes/RouteLayout.js";
 import { renderPage } from "../../testUtils.js";
 
@@ -146,5 +148,42 @@ describe("RouteLayout navigation scrolling", () => {
     expect(scrollTo).not.toHaveBeenCalled();
     expect(scrollIntoView.mock.instances.at(-1)).toBe(document.getElementById("target"));
     router.dispose();
+  });
+});
+
+describe("RouteLayout page views", () => {
+  it("counts a page after it has set its title, with the language prefix", () => {
+    vi.stubEnv("PROD", true);
+    vi.stubGlobal("scrollTo", vi.fn());
+    const count = vi.fn();
+    window.goatcounter = { count, titled: true };
+    const router = createMemoryRouter(
+      [
+        {
+          Component: RouteLayout,
+          children: [
+            { path: "/", Component: () => <Link to="/second/?tab=1">Second</Link> },
+            { path: "/second/", Component: () => <SEOHead title="Second page" description="" /> },
+          ],
+        },
+      ],
+      { basename: "/ja/", initialEntries: ["/ja/"] },
+    );
+    try {
+      render(
+        <HelmetProvider>
+          <RouterProvider router={router} />
+        </HelmetProvider>,
+      );
+      count.mockClear();
+      fireEvent.click(screen.getByRole("link", { name: "Second" }));
+      expect(count).toHaveBeenCalledExactlyOnceWith({ path: "/ja/second/", title: "Second page" });
+    } finally {
+      cleanup();
+      router.dispose();
+      delete window.goatcounter;
+      vi.unstubAllEnvs();
+      vi.unstubAllGlobals();
+    }
   });
 });

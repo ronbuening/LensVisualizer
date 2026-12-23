@@ -15,6 +15,8 @@ import type { Theme } from "../../types/theme.js";
 import useMediaQuery from "../../utils/useMediaQuery.js";
 import { STICKY_NAV_SCROLL_MARGIN } from "../../utils/style/pageStyles.js";
 import { panelCard } from "../../utils/style/styles.js";
+import { msg } from "../../i18n/msg.js";
+import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 export interface TOCHeading {
   /** 2 or 3 — h2 vs h3 nesting level */
@@ -126,7 +128,7 @@ function useActiveHeading(ids: string[], offsetTop: number): string | null {
 export default function ArticleTOC({
   markdown,
   theme: t,
-  title = "On this page",
+  title = msg("articles.toc.title"),
   minHeadings = 3,
   offsetTop = ARTICLE_SCROLL_MARGIN_TOP,
   width = 220,
@@ -174,7 +176,7 @@ export default function ArticleTOC({
       >
         {title}
       </div>
-      <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+      <ul lang={ENGLISH_CONTENT_LANG} style={{ listStyle: "none", padding: 0, margin: 0 }}>
         {headings.map((h) => {
           const isActive = h.id === activeId;
           return (
@@ -232,7 +234,7 @@ export default function ArticleTOC({
         type="button"
         onClick={() => setNarrowOpen((open) => !open)}
         aria-expanded={narrowOpen}
-        aria-label={narrowOpen ? "Close table of contents" : "Open table of contents"}
+        aria-label={narrowOpen ? msg("articles.toc.close") : msg("articles.toc.open")}
         style={{
           position: "fixed",
           bottom: 24,
@@ -250,7 +252,7 @@ export default function ArticleTOC({
           boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
         }}
       >
-        {narrowOpen ? "Close" : "Contents"}
+        {narrowOpen ? msg("articles.toc.hide") : msg("articles.toc.show")}
       </button>
       {narrowOpen && (
         <aside

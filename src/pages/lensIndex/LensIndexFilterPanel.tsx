@@ -25,6 +25,7 @@ import type { Theme } from "../../types/theme.js";
 import type { ImageFormatId, LensMountId } from "../../utils/catalog/lensTaxonomy.js";
 import { countSuffix } from "../../utils/style/styles.js";
 import { textRun } from "../../utils/text.js";
+import { msg } from "../../i18n/msg.js";
 
 interface LensIndexFilterPanelProps {
   theme: Theme;
@@ -127,7 +128,7 @@ function FilterChipSection<TOption, TId extends string>({
       <h3 style={FILTER_TITLE_STYLE}>
         <span>{title}</span>
         <span style={countSuffix(t, { fontSize: "0.78rem" })}>
-          {allSelected ? allLabel : `${selectedIds.length} selected`}
+          {allSelected ? allLabel : msg("library.panel.selected", { count: selectedIds.length })}
         </span>
       </h3>
       <div style={FILTER_CHIP_GROUP_STYLE}>
@@ -225,14 +226,14 @@ function NumericFilterControl({
             onBlur={() => onNumericInputCommit(control.field)}
             onKeyDown={(event) => onNumericInputKeyDown(control.field, event)}
             style={numericInputStyle}
-            aria-label={`${control.label} value`}
+            aria-label={msg("library.panel.valueLabel", { control: control.label })}
           />
           {control.suffix && <span style={numericInputSuffixStyle}>{control.suffix}</span>}
         </div>
       </div>
       <input
         id={control.sliderId}
-        aria-label={`${control.label} slider`}
+        aria-label={msg("library.panel.sliderLabel", { control: control.label })}
         type="range"
         min={control.min}
         max={control.max}
@@ -298,7 +299,7 @@ export default function LensIndexFilterPanel({
   const focalControls: NumericControlDefinition[] = [
     {
       field: "focalMin",
-      label: "Minimum focal length",
+      label: msg("library.panel.focalMin"),
       sliderId: "custom-filter-focal-min-slider",
       inputId: "custom-filter-focal-min-input",
       suffix: "mm",
@@ -310,7 +311,7 @@ export default function LensIndexFilterPanel({
     },
     {
       field: "focalMax",
-      label: "Maximum focal length",
+      label: msg("library.panel.focalMax"),
       sliderId: "custom-filter-focal-max-slider",
       inputId: "custom-filter-focal-max-input",
       suffix: "mm",
@@ -325,7 +326,7 @@ export default function LensIndexFilterPanel({
   const apertureControls: NumericControlDefinition[] = [
     {
       field: "apertureMin",
-      label: "Minimum aperture",
+      label: msg("library.panel.apertureMin"),
       sliderId: "custom-filter-aperture-min-slider",
       inputId: "custom-filter-aperture-min-input",
       value: customFilter.apertureMin,
@@ -336,7 +337,7 @@ export default function LensIndexFilterPanel({
     },
     {
       field: "apertureMax",
-      label: "Maximum aperture",
+      label: msg("library.panel.apertureMax"),
       sliderId: "custom-filter-aperture-max-slider",
       inputId: "custom-filter-aperture-max-input",
       value: customFilter.apertureMax,
@@ -350,7 +351,7 @@ export default function LensIndexFilterPanel({
   const patentYearControls: NumericControlDefinition[] = [
     {
       field: "patentYearMin",
-      label: "Minimum patent year",
+      label: msg("library.panel.patentYearMin"),
       sliderId: "custom-filter-patent-year-min-slider",
       inputId: "custom-filter-patent-year-min-input",
       value: customFilter.patentYearMin,
@@ -361,7 +362,7 @@ export default function LensIndexFilterPanel({
     },
     {
       field: "patentYearMax",
-      label: "Maximum patent year",
+      label: msg("library.panel.patentYearMax"),
       sliderId: "custom-filter-patent-year-max-slider",
       inputId: "custom-filter-patent-year-max-input",
       value: customFilter.patentYearMax,
@@ -373,7 +374,7 @@ export default function LensIndexFilterPanel({
   ];
 
   return (
-    <section id="custom-filter-panel" aria-label="Custom filter controls" style={filterBlockStyle}>
+    <section id="custom-filter-panel" aria-label={msg("library.panel.label")} style={filterBlockStyle}>
       <div
         style={{
           display: "flex",
@@ -385,10 +386,8 @@ export default function LensIndexFilterPanel({
         }}
       >
         <div>
-          <h2 style={{ ...FILTER_TITLE_STYLE, marginBottom: "0.25rem" }}>Custom Filter</h2>
-          <p style={{ margin: 0, fontSize: "0.78rem", color: t.muted }}>
-            Adjust the ranges below and optionally select makers, mounts, image formats, or sources.
-          </p>
+          <h2 style={{ ...FILTER_TITLE_STYLE, marginBottom: "0.25rem" }}>{msg("library.filters.custom")}</h2>
+          <p style={{ margin: 0, fontSize: "0.78rem", color: t.muted }}>{msg("library.panel.intro")}</p>
         </div>
         <button
           type="button"
@@ -396,14 +395,14 @@ export default function LensIndexFilterPanel({
           onClick={onClearFilters}
           disabled={!activeFilters}
         >
-          Clear Filters
+          {msg("library.panel.clear")}
         </button>
       </div>
 
       <div style={{ display: "grid", gap: "1rem" }}>
         <section>
           <h3 id="custom-filter-production-match" style={FILTER_TITLE_STYLE}>
-            Production Match
+            {msg("library.panel.production")}
           </h3>
           <div role="group" aria-labelledby="custom-filter-production-match" style={FILTER_CHIP_GROUP_STYLE}>
             {PRODUCTION_MATCH_OPTIONS.map(([value, label]) => (
@@ -419,13 +418,13 @@ export default function LensIndexFilterPanel({
             ))}
           </div>
           <p style={{ margin: "0.4rem 0 0", fontSize: "0.78rem", color: t.muted }}>
-            Matches include both documented and inferred production counterparts.
+            {msg("library.panel.productionNote")}
           </p>
         </section>
 
         <section>
           <h3 style={FILTER_TITLE_STYLE}>
-            Focal Length
+            <span>{msg("library.panel.focal")}</span>
             <span style={countSuffix(t, { fontSize: "0.78rem" })}>
               {textRun(formatFilterValue(customFilter.focalMin), "–", formatFilterValue(customFilter.focalMax), "mm")}
             </span>
@@ -448,7 +447,7 @@ export default function LensIndexFilterPanel({
 
         <section>
           <h3 style={FILTER_TITLE_STYLE}>
-            Aperture
+            <span>{msg("library.panel.aperture")}</span>
             <span style={countSuffix(t, { fontSize: "0.78rem" })}>
               {textRun(
                 "f/",
@@ -476,19 +475,23 @@ export default function LensIndexFilterPanel({
 
         <section>
           <h3 style={FILTER_TITLE_STYLE}>
-            Patent Date
+            <span>{msg("library.panel.patentDate")}</span>
             <span style={countSuffix(t, { fontSize: "0.78rem" })}>
               {textRun(customFilter.patentYearMin, "–", customFilter.patentYearMax)}
             </span>
           </h3>
-          <div role="group" aria-label="Patent decade" style={{ ...FILTER_CHIP_GROUP_STYLE, marginBottom: "0.75rem" }}>
+          <div
+            role="group"
+            aria-label={msg("library.panel.decade")}
+            style={{ ...FILTER_CHIP_GROUP_STYLE, marginBottom: "0.75rem" }}
+          >
             <button
               type="button"
               style={{ ...buildToggleButtonStyle(t, allYearsSelected), textAlign: "left" }}
               aria-pressed={allYearsSelected}
               onClick={() => togglePatentDecade(null)}
             >
-              All years
+              {msg("library.panel.allYears")}
             </button>
             {patentDecadeOptions.map(({ decade, count, patentYearMin, patentYearMax }) => {
               const active =
@@ -501,7 +504,7 @@ export default function LensIndexFilterPanel({
                   aria-pressed={active}
                   onClick={() => togglePatentDecade(decade)}
                 >
-                  {textRun(decade, "s (", count, ")")}
+                  {textRun(msg("common.decade", { decade }), " (", count, ")")}
                 </button>
               );
             })}
@@ -524,8 +527,8 @@ export default function LensIndexFilterPanel({
 
         <FilterChipSection
           theme={t}
-          title="Maker"
-          allLabel="All Makers"
+          title={msg("library.panel.maker")}
+          allLabel={msg("library.panel.allMakers")}
           options={makerOptions}
           selectedIds={customFilter.makerSlugs}
           onToggle={onToggleMaker}
@@ -536,8 +539,8 @@ export default function LensIndexFilterPanel({
 
         <FilterChipSection
           theme={t}
-          title="Mount"
-          allLabel="All Mounts"
+          title={msg("library.panel.mount")}
+          allLabel={msg("library.panel.allMounts")}
           options={mountOptions}
           selectedIds={customFilter.lensMountIds}
           onToggle={onToggleMount}
@@ -548,8 +551,8 @@ export default function LensIndexFilterPanel({
 
         <FilterChipSection
           theme={t}
-          title="Image Format"
-          allLabel="All Formats"
+          title={msg("library.panel.format")}
+          allLabel={msg("library.panel.allFormats")}
           options={imageFormatOptions}
           selectedIds={customFilter.imageFormatIds}
           onToggle={onToggleImageFormat}
@@ -560,8 +563,8 @@ export default function LensIndexFilterPanel({
 
         <FilterChipSection
           theme={t}
-          title="Source"
-          allLabel="All Sources"
+          title={msg("library.panel.source")}
+          allLabel={msg("library.panel.allSources")}
           options={sourceKindOptions}
           selectedIds={customFilter.sourceKinds}
           onToggle={onToggleSourceKind}

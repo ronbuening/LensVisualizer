@@ -25,7 +25,7 @@ import {
 import { createInitialState } from "../../../../src/utils/state/lensReducer.js";
 import { CATALOG_KEYS, LENS_CATALOG } from "../../../../src/utils/catalog/lensCatalog.js";
 import themes from "../../../../src/utils/theme/themes.js";
-import { MTF_EXPORT_DISCLAIMER } from "../../../../src/components/display/analysis/mtf/mtfExportContext.js";
+import { MTF_DISCLAIMER } from "../../../../src/components/display/analysis/mtf/mtfExportContext.js";
 import { installMatchMediaMock } from "../../../testUtils.js";
 import type { LensAction, PanelsSlice } from "../../../../src/types/state.js";
 import type { RuntimeLens } from "../../../../src/types/optics.js";
@@ -42,6 +42,7 @@ import {
   buildSimplePositiveElementLens,
   finiteFocusLensFile,
 } from "../../optics/testLensFixtures.js";
+import { analysisReasonText } from "../../../../src/components/display/analysis/analysisReasonText.js";
 
 const realAberrationsTab = vi.hoisted(() => ({ enabled: false }));
 
@@ -201,7 +202,7 @@ describe("ComparisonAnalysisPanel", () => {
       (tab) => !analysisSectionAvailability(tab, null, LB).available,
     );
     expect(guarded).toBeDefined();
-    const reason = analysisSectionAvailability(guarded!, null, LB).reason!;
+    const reason = analysisReasonText(analysisSectionAvailability(guarded!, null, LB).reason!);
     const { store } = renderPanel(LA, LB, { analysisDrawerTab: guarded });
 
     act(() => {
@@ -234,7 +235,7 @@ describe("ComparisonAnalysisPanel", () => {
     expect(scroller.style.overflowY).toBe("auto");
     expect(scroller.contains(settings)).toBe(false);
     expect(within(scroller).getAllByText(/ · Diffraction-corrected · /)).toHaveLength(2);
-    expect(within(scroller).getAllByText(MTF_EXPORT_DISCLAIMER)).toHaveLength(1);
+    expect(within(scroller).getAllByText(MTF_DISCLAIMER)).toHaveLength(1);
     expect(screen.queryByTestId("tab-body")).toBeNull();
   });
 
@@ -339,7 +340,9 @@ describe("ComparisonAnalysisPanel", () => {
     const distortion = within(heavy).getAllByRole("cell", { name: /./ }).slice(0, 3);
     expect(distortion[0].textContent).toMatch(/%$/);
     expect(distortion[1].textContent).toBe("—");
-    expect(distortion[1].getAttribute("title")).toBe(analysisSectionAvailability("distortion", null, LB).reason);
+    expect(distortion[1].getAttribute("title")).toBe(
+      analysisReasonText(analysisSectionAvailability("distortion", null, LB).reason!),
+    );
     expect(distortion[2].textContent).toBe("—");
   });
 
@@ -564,7 +567,7 @@ describe("ComparisonAnalysisPanel", () => {
   it("overlays a line-chart tab for both lenses and keeps a guarded lens out of the chart", () => {
     const LA = buildSimplePositiveElementLens("workspace-a");
     const LB = build(finiteFocusLensFile());
-    const reason = analysisSectionAvailability("distortion", null, LB).reason!;
+    const reason = analysisReasonText(analysisSectionAvailability("distortion", null, LB).reason!);
     const open = (lensB: RuntimeLens, panels: Partial<PanelsSlice>) => {
       const { store } = renderPanel(LA, lensB, { analysisDrawerTab: "distortion", ...panels });
       act(() => {

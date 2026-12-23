@@ -38,7 +38,10 @@ import {
   vignettingCoverageNote,
   vignettingObjectNote,
   vignettingUnavailableNote,
+  annulusPairLimitNote,
+  lastMeasuredSampleNote,
 } from "../vignettingCoverage.js";
+import { mtfErrorText, mtfLimitationText, mtfNotesText } from "../mtf/mtfNoteText.js";
 import { mtfValueVisible } from "../mtf/mtfPresentation.js";
 import { useMtfChartRequest } from "../mtf/useMtfTabModel.js";
 import {
@@ -53,6 +56,9 @@ import {
   type FieldMapMetric,
   type FieldMapMetricId,
 } from "./fieldMapMetrics.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
+import { sentences } from "../../../../i18n/lists.js";
+import { analysisReasonText } from "../analysisReasonText.js";
 
 export interface FieldMapLayerInput {
   L: RuntimeLens;
@@ -75,11 +81,9 @@ export interface FieldMapLayer {
   note: string | null;
 }
 
-const NO_USABLE_SAMPLES = "Not enough usable field samples to map at this lens state.";
-const TILT_NOTE =
-  "The field map is not available with tilt yet: a tilted lens's field is not the same in every direction around its axis.";
-const SHIFT_DISTORTION_NOTE =
-  "Not mapped with shift applied: the Distortion tab then measures a scene-locked residual, which has no fixed place on the frame.";
+const NO_USABLE_SAMPLES = msg("fieldMap.noSamples");
+const TILT_NOTE = msg("fieldMap.tilt");
+const SHIFT_DISTORTION_NOTE = msg("fieldMap.shiftDistortion");
 
 /** The MTF tab's data warning for the mapped result; the map stays covered until the reader dismisses it. */
 export interface FieldMapMtfWarning {
@@ -136,7 +140,8 @@ export default function useFieldMapLayers(
   const reasonFor = (metric: FieldMapMetric): string | null => {
     if (moved && !shiftGeometry) return TILT_NOTE;
     if (moved && metric.family === "distortion") return SHIFT_DISTORTION_NOTE;
-    return analysisSectionAvailability(metric.section, perspectiveContext, L).reason;
+    const { reason } = analysisSectionAvailability(metric.section, perspectiveContext, L);
+    return reason && analysisReasonText(reason);
   };
   const wanted = (family: FieldMapFamily) =>
     metrics.some((metric) => metric?.family === family && reasonFor(metric) === null);
@@ -246,16 +251,19 @@ export default function useFieldMapLayers(
     switch (metric.id) {
       case "mtfSagittal":
       case "mtfTangential": {
-        const methodLabel = diffractionUnavailable ? " · Geometric" : "";
-        const label = `${metric.label} ${mtfFrequency} lp/mm${methodLabel}`;
-        if (!support.available) return { ...unavailable(support.message), label };
-        if (mtf.error) return { ...unavailable(mtf.error), label };
+        const label = msg(diffractionUnavailable ? "fieldMap.measure.mtfAtGeometric" : "fieldMap.measure.mtfAt", {
+          measure: metric.label,
+          frequency: mtfFrequency,
+        });
+        if (!support.available) return { ...unavailable(mtfNotesText(support.message)), label };
+        if (mtf.error) return { ...unavailable(mtfErrorText(mtf.error)), label };
         const axis = metric.id === "mtfSagittal" ? "sagittal" : "tangential";
         const profile = mtfResult ? mtfFieldMapProfile(mtfResult, mtfFrequency, axis) : undefined;
         const layer = drawn(profile, mtf.running, mtf.stale);
         // While fields are still arriving, an unfinished field can still converge.
         if (mtf.running && !layer.profile) return { ...layer, label, note: null };
-        const coverage = L.isFoldedOptics ? mtfLimitations.find(({ kind }) => kind === "short-field")?.text : undefined;
+        const shortField = L.isFoldedOptics && mtfLimitations.find(({ kind }) => kind === "short-field");
+        const coverage = shortField && mtfLimitationText(shortField);
         const geometry = mtfResult?.geometry;
         const lastMeasured = profile?.nodes.findLast((node) => node.value !== null)?.fieldAngleDeg;
         // The MTF axis is capped at the format corner even if the optical pair still reaches farther.
@@ -275,15 +283,13 @@ export default function useFieldMapLayers(
               (field.status === "unconverged" || field.status === "converged") &&
               !mtfValueVisible(field, mtfFrequency),
           );
-        const convergence = unconvergedOuterFields ? "The outer fields did not reach a stable result." : null;
+        const convergence = unconvergedOuterFields ? msg("fieldMap.unconverged") : null;
         const measured =
-          convergence && !pairLimit && lastMeasured != null
-            ? `The last measured sample is at ${lastMeasured.toFixed(2)}°.`
-            : null;
+          convergence && !pairLimit && lastMeasured != null ? lastMeasuredSampleNote(lastMeasured) : null;
         return {
           ...layer,
           label,
-          note: [coverage, pairLimit, measured, convergence].filter(Boolean).join(" ") || layer.note,
+          note: sentences([coverage, pairLimit, measured, convergence]) || layer.note,
         };
       }
       case "astigmatism":
@@ -299,7 +305,7 @@ export default function useFieldMapLayers(
         );
         return {
           ...layer,
-          note: [fieldCurvatureLimit, sampledCoverage(layer.profile)].filter(Boolean).join(" ") || layer.note,
+          note: sentences([fieldCurvatureLimit, sampledCoverage(layer.profile)]) || layer.note,
         };
       }
       case "illumination":
@@ -325,7 +331,7 @@ export default function useFieldMapLayers(
         if (!L.isFoldedOptics || !curve || !profile) {
           const layer = drawn(profile, pending);
           const objectNote = curve && profile ? vignettingObjectNote(curve) : null;
-          return { ...layer, note: [layer.note, objectNote].filter(Boolean).join(" ") || null };
+          return { ...layer, note: sentences([layer.note, objectNote]) || null };
         }
         const note = vignettingCoverageNote(curve, metric.id === "illumination");
         const coverage = vignettingAnnulusCoverage(
@@ -339,15 +345,20 @@ export default function useFieldMapLayers(
         const single = layer.profile ? undefined : profile.nodes.find((node) => node.value !== null);
         const measured =
           single?.value != null && single.fieldAngleDeg != null
-            ? `${formatFieldMapValue(metric, single.value, true)} measured ${single.fieldAngleDeg === 0 ? "on axis" : `at ${single.fieldAngleDeg.toFixed(2)}°`}.`
+            ? single.fieldAngleDeg === 0
+              ? msg("fieldMap.measuredAxis", { value: formatFieldMapValue(metric, single.value, true) })
+              : msg("fieldMap.measuredAt", {
+                  value: formatFieldMapValue(metric, single.value, true),
+                  angle: single.fieldAngleDeg.toFixed(2),
+                })
             : null;
         const coverageNote =
           measured && coverage
-            ? `The complete annulus-pair limit is ${coverage.completePairLimitDeg.toFixed(3)}°.`
+            ? annulusPairLimitNote(coverage.completePairLimitDeg)
             : (formatAnnulusCoverage(coverage) ?? referenceLimit);
         return {
           ...layer,
-          note: [measured, coverageNote, note, vignettingObjectNote(curve)].filter(Boolean).join(" ") || layer.note,
+          note: sentences([measured, coverageNote, note, vignettingObjectNote(curve)]) || layer.note,
         };
       }
       case "distortion": {
@@ -366,9 +377,10 @@ export default function useFieldMapLayers(
         return {
           ...layer,
           note:
-            [coverage.length ? `${coverage.join("; ")}.` : null, sampledCoverage(layer.profile)]
-              .filter(Boolean)
-              .join(" ") || layer.note,
+            sentences([
+              coverage.length > 0 && msg("charts.sentence", { text: coverage.join("; ") }),
+              sampledCoverage(layer.profile),
+            ]) || layer.note,
         };
       }
       default:
