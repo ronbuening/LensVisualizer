@@ -40,6 +40,7 @@ with remaining compatibility questions explained in the lens analysis.
 | Schneider Xenar 50mm f/2.8 | The source set does not select one historical mechanical variant for the scaled patent example. |
 | Vivitar Series 1 70–210mm f/2.8–4 | The 1984 brochure supports the exact 14/10 production generation, but does not establish its complete mount list. The earlier f/3.5 service manual is not evidence for this version. |
 | Tamron SP 70-150mm f/2.8 Soft (51A) | Adaptall-2 lens: the optical unit takes Tamron's interchangeable camera-side adapters, and the reviewed 1980 sources (Tamron's 51A page, the brochure) do not list the adapters issued for this model. Tie a period Adaptall-2 mount list to the 51A before assigning ids. |
+| Tamron SP 300mm f/5.6 (54B) | Adaptall-2 lens: Tamron's 54B page names the interchangeable mount system without listing the adapters issued for this model. Retail listings show several, but no Tamron source was found. Tie a period Adaptall-2 mount list to the 54B before assigning ids. |
 | Vivitar Series 1 450mm f/4.5 | Secondary material describes T-mount, but the source set lacks a manufacturer mechanical specification for this rare production correlation. |
 | Nikon Ultra-Micro-Nikkor 29.5mm | Photolithography installation; its optical back focus and reduction ratio do not identify a consumer camera mount. |
 | Meyer Kino-Plasmat 100mm; Double-Plasmat 135mm | Historical barrel/specimen evidence and normalized patent scaling do not select a standard factory camera mount. |
