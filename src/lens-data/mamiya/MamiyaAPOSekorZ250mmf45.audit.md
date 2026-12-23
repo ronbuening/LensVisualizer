@@ -1,0 +1,1 @@
+2026-12-23: Explicit parent-authorized inferred best-focus continuation; source-parity.json asserts powered/source identity. Native,strictTS,343tests and genuine desktop/compact roundtrip passed. Earlier baselines preserved. Scope:provisional infinity only. Read README for field trade-offs and unresolved OEM cardinals.
