@@ -209,17 +209,17 @@ Relative to the spherical base, the leading terms shift both faces of L5 toward 
 
 The EX1 column in ¶0149 gives the values below. Example 1 satisfies conditions (1)–(8), including the narrower bounds in claim 10. Entry (8)′ applies to the object-side focus group in examples with two focus groups. The EX1 entry is blank because G6 alone focuses. [Patent, claims 1–3, 6 and 10, and p. 39](https://eureka.patsnap.com/patent/CN123176998A)
 
-| Condition                                                       | Required value                                                          | Claim 10 range | Example 1 |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------- | --------: |
-| (1) Zoom ratio                                                  | $4.0 < f_T/f_W$                                                         | above 7.0      |      9.51 |
-| (2) Wide half-field                                             | $30° < \omega_W$                                                        | above 45°      |     49.4° |
-| (3) Wide back focus over image height                           | $0.2 < bf_W/Y_W < 2.0$                                                  | 0.4–1.4        |      0.76 |
-| (4) G1 to G2 power balance                                      | $4.0 < -f_1/f_2 < 30.0$                                                 | 7.0–10.0       |      7.14 |
-| (5) Wide entrance-pupil distance over track                     | $0.05 < ENP_W/TL_W < 0.40$                                              | 0.15–0.20      |     0.172 |
-| (6) Fractional track increase                                   | $0.2 < (TL_T-TL_W)/TL_W < 5.0$                                          | 0.4–0.7        |      0.53 |
-| (7) Weakest to strongest subgroup focal length in GM            | $1.5 < f_{M\max}/f_{M\min} < 400.0$                                     | 3.0–25.0       |     13.32 |
-| (8) Tele focus sensitivity                                      | $2.0 < \left\lvert(1-\beta_{fcT}^{2})\beta_{rT}^{2}\right\rvert < 20.0$ | 7.0–12.0       |      9.72 |
-| (8)′ Object-side focus sensitivity in a two-focus-group example | $2.0 < \left\lvert(1-\beta_{fcT}^{2})\beta_{rT}^{2}\right\rvert < 20.0$ | —              |         — |
+| Condition                                                       | Required value                                                          | Claim 10 range (exclusive) | Example 1 |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------- | --------: |
+| (1) Zoom ratio                                                  | $4.0 < f_T/f_W$                                                         | above 7.0                  |      9.51 |
+| (2) Wide half-field                                             | $30° < \omega_W$                                                        | above 45°                  |     49.4° |
+| (3) Wide back focus over image height                           | $0.2 < bf_W/Y_W < 2.0$                                                  | 0.4–1.4                    |      0.76 |
+| (4) G1 to G2 power balance                                      | $4.0 < -f_1/f_2 < 30.0$                                                 | 7.0–10.0                   |      7.14 |
+| (5) Wide entrance-pupil distance over track                     | $0.05 < ENP_W/TL_W < 0.40$                                              | 0.15–0.20                  |     0.172 |
+| (6) Fractional track increase                                   | $0.2 < (TL_T-TL_W)/TL_W < 5.0$                                          | 0.4–0.7                    |      0.53 |
+| (7) Weakest to strongest subgroup focal length in GM            | $1.5 < f_{M\max}/f_{M\min} < 400.0$                                     | 3.0–25.0                   |     13.32 |
+| (8) Tele focus sensitivity                                      | $2.0 < \left\lvert(1-\beta_{fcT}^{2})\beta_{rT}^{2}\right\rvert < 20.0$ | 7.0–12.0                   |      9.72 |
+| (8)′ Object-side focus sensitivity in a two-focus-group example | $2.0 < \left\lvert(1-\beta_{fcT}^{2})\beta_{rT}^{2}\right\rvert < 20.0$ | —                          |         — |
 
 Here $ENP_W$ is the wide-end distance from the first surface to the entrance pupil. $TL_W$ and $TL_T$ are the overall wide and tele lengths at infinity. $\beta_{fcT}$ and $\beta_{rT}$ are the transverse magnifications of the focus group and the optics behind it at tele and infinity.
 

@@ -142,7 +142,7 @@ The rear doublet combines a low-dispersion negative element with a positive rear
 
 ## Glass Identification
 
-All 24 elements use d-line index and Abbe-number pairs from the patent. The model's Hoya catalog equivalents supply the wavelength dependence, with production glass suppliers and melts unconfirmed. In G1, the FLD-marked L2 and L3 combine strong positive power with νd = 95.10. The SLD-marked L10 and L12 surround the negative center of the G3 triplet. The third SLD position is the negative L23 in the rear focusing group, cemented to L24. G2b is corrected for color on its own so that its sideways shift does not add lateral color. [Patent, ¶0111 and p. 15](https://patents.google.com/patent/JP2015203827A/en) · [Sigma construction drawing](https://www.sigma-global.com/lenses/s014_150_600_5_63_specification_01_01.jpg)
+All 24 elements use d-line index and Abbe-number pairs from the patent. The model's Hoya catalog equivalents supply the wavelength dependence, with production glass suppliers and melts unconfirmed. In G1, the FLD-marked L2 and L3 combine strong positive power with νd = 95.10. The SLD-marked L10 and L12 surround the negative center of the G3 triplet. The third SLD position is the negative L23 in the rear focusing group, cemented to L24. G2b is corrected for color on its own, which limits lateral color during stabilization. [Patent, ¶0066, ¶0111 and p. 15](https://patents.google.com/patent/JP2015203827A/en) · [Sigma construction drawing](https://www.sigma-global.com/lenses/s014_150_600_5_63_specification_01_01.jpg)
 
 | Hoya equivalent | Printed nd | Printed νd | Elements      |
 | --------------- | ---------: | ---------: | ------------- |

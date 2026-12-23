@@ -18,7 +18,7 @@ The manual lists versions for Canon FD, Contax/Yashica, Konica AR, Minolta SR, N
 
 Six singlets with twelve spherical surfaces form a positive moving front group and a negative fixed rear group. L1–L4 and the iris move as one assembly. L5 and L6 stay fixed relative to the film, so the air gap between the groups increases toward close focus. The patent uses this change to reduce focus travel and hold astigmatism and field curvature in check over the magnification range. [Patent, claims 1–2 and pp. 2–3](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
 
-The front and rear groups calculate to +82.56 mm and −191.68 mm in air. At infinity the complete design gives 104.10 mm, compared with the patent's stated 103.98 mm and Kiron's nominal 105 mm. The calculated aperture is f/2.80 in the paraxial approximation and f/2.88 by exact ray trace, and the adopted film plane is 41.1398 mm behind the last glass surface. The full-frame corner is reached at about 23.3° full field at infinity. The patent plots its aberrations to an image height of 21.5 mm. [Patent, p. 2 and Table 1](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
+The front and rear groups calculate to +82.56 mm and −191.68 mm in air. At infinity the complete design gives 104.10 mm, compared with the patent's stated 103.98 mm and Kiron's nominal 105 mm. The calculated aperture is f/2.80 in the paraxial approximation and f/2.88 by exact ray trace, and the adopted film plane is 41.1398 mm behind the last glass surface. The full-frame corner is reached at about 23.3° full field at infinity. The patent plots its aberrations to an image height of 21.5 mm. [Patent, p. 2, Table 1 and Figs. 2–3](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
 
 ## Element-by-Element Analysis
 
@@ -64,7 +64,7 @@ Table 1 supplies helium d-line indices and Abbe numbers for all six singlets. Ho
 
 ## Focus Mechanism
 
-The lens is focused by hand with a ring. The first group and iris move 65.37 mm toward the subject from infinity to 1:1. The iris stays 1.5 mm behind r8 at both positions. At the printed near setting the subject is 139.89 mm ahead of r1, or 0.34640 m from the modeled film plane. The 41 intermediate positions follow the paraxial image plane interpolated between the printed endpoints. The iris opening and the last-glass-to-film distance stay fixed. [Patent, p. 2](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
+The lens is focused by hand with a ring. [Kiron instructions, p. 2](https://allphotolenses.com/public/files/pdfs/aca0d147718b70e44a68009ddcc0711a.pdf) The first group and iris move 65.37 mm toward the subject from infinity to 1:1. The iris stays 1.5 mm behind r8 at both positions. At the printed near setting the subject is 139.89 mm ahead of r1, or 0.34640 m from the modeled film plane. The 41 intermediate positions follow the paraxial image plane interpolated between the printed endpoints. The iris opening and the last-glass-to-film distance stay fixed. [Patent, p. 2](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
 
 | Printed position | Subject to r1 (mm) | r8 to r9 (mm) | Iris to r9 (mm) | Magnification |
 | ---------------- | -----------------: | ------------: | --------------: | ------------: |
