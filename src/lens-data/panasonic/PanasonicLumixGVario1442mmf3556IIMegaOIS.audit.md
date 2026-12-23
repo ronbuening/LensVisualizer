@@ -1,0 +1,9 @@
+# Validation and provenance audit
+
+Pinned main3a43ab6f9af1f39ef0b0c4a035e5da773755a62f. No tracked repository edits. Exact model/patent-family main and registry searches negative. Fresh current open-PR query negative for H-FS1442A/20150281588/Panasonic14–42; current live1358-lens catalog has no II or original14–42 entry. Prior3594 Checkpoints-title inventory and exact file/history queries found no equivalent completed model; generic historical ZIP content reconciliation is bounded, not exhaustive. Prior Panasonic kit-zoom review concerned the original model, not this II.
+
+Source packet SHA3ad71a0426edc83757f78fa2d1ccd7705efbdac4416fc3f14bcd5a3ff6f3fb79 was fully downloaded and CRC/all5 hashes checked, owner-only. Original scan/equation and OEM original PDF/embedded section are retained.
+
+Native validator PASS. Strict candidate TypeScript compile PASS. 320/320 model/untrusted/aimed-pupil regressions PASS. Genuine local Lens Builder1440desktop and390compact import, zoom0/.5/1 with changing rendered geometry, exact JSON export, reload/identity PASS. Focus disabled. 513 native zoom controls: monotone focal length, maximum source-plane paraxial residual2.1724um, minimumairgap0.5mm, maxrendertrim0. Independent vector-Snell replay of3415 accepted rays using analytic sphere and own conic-polynomial intersection: zero mismatches, maxendpointdifference6.374e-12mm, maxdirectiondifference1.09e-13. All54 intermediate native MTF field/aperture cases converged, zero unknown flux and unresolved rays. These are actual nonzero checks, not measured factory validation.
+
+Limits: unproven exact E1 production prescription/melts; estimated rims and iris size; inferred interpolation; no finite, OIS or correction model; monochromatic performance. No public action, no standalone delivery. Eligible only for the authorized provisional private integration scope with these caveats. Preserve source and prior artifacts.

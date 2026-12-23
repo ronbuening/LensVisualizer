@@ -1,0 +1,237 @@
+import type { LensDataV2Input } from "../../types/lensDataV2.js";
+
+/**
+ * ╔══════════════════════════════════════════════════════════════════════╗
+ * ║ LENS DATA — Yongnuo YN11mm f/1.8 S DA DSM WL — provisional infinity  ║
+ * ╠══════════════════════════════════════════════════════════════════════╣
+ * ║ Exported from Build your own lens. Verify data and provenance.       ║
+ * ╚══════════════════════════════════════════════════════════════════════╝
+ */
+
+const LENS_DATA = {
+  schema: 2,
+  key: "yongnuo-yn11mm-f18-s-da-dsm-wl-cn219085216-infinity-inferred-plane",
+  maker: "Yongnuo",
+  name: "Yongnuo YN11mm f/1.8 S DA DSM WL — provisional infinity",
+  subtitle: "CN219085216U source optics; explicitly inferred best-focus image plane; no factory MTF parity",
+  visible: false,
+
+  catalog: {
+    lensMounts: ["sony-fe"],
+    imageFormat: "aps-c",
+    imageCircleMm: 28.4,
+    specs: [
+      "10 elements/9 groups; signed2mm sensor cover preserved",
+      "Source optics and estimated caps retained; nativef/1.8 entrance pupil",
+      "Infinity only; inferred terminal plane −0.1565mm vs literal",
+      "Known weak wide-open tangential corner; no factory MTF claim",
+      "105° diagonal field; no field or pupil trim",
+    ],
+    elementCount: 10,
+    groupCount: 9,
+  },
+
+  source: {
+    patentNumber: "CN 219085216 U",
+    example: { label: "Sole example", id: null },
+    patentYear: 2023,
+    authors: [],
+    assignees: ["Yongnuo"],
+  },
+
+  elements: [
+    {
+      id: 1,
+      name: "G1",
+      label: "G1",
+      type: "Lens element",
+      nd: 1.883,
+      vd: 40.81,
+      indexReference: "d",
+      glass: "Signed nd/Vd; production melt unknown",
+      diagramLabel: "G1",
+    },
+    {
+      id: 2,
+      name: "G2",
+      label: "G2",
+      type: "Lens element",
+      nd: 1.517,
+      vd: 64.21,
+      indexReference: "d",
+      glass: "Signed nd/Vd; production melt unknown",
+      diagramLabel: "G2",
+    },
+    {
+      id: 3,
+      name: "G3",
+      label: "G3",
+      type: "Lens element",
+      nd: 1.593,
+      vd: 68.53,
+      indexReference: "d",
+      glass: "Signed nd/Vd; production melt unknown",
+      diagramLabel: "G3",
+    },
+    {
+      id: 4,
+      name: "G4",
+      label: "G4",
+      type: "Lens element",
+      nd: 1.847,
+      vd: 23.79,
+      indexReference: "d",
+      glass: "Signed nd/Vd; production melt unknown",
+      diagramLabel: "G4",
+    },
+    {
+      id: 5,
+      name: "G5",
+      label: "G5",
+      type: "Lens element",
+      nd: 1.49,
+      vd: 70.42,
+      indexReference: "d",
+      glass: "Signed nd/Vd; production melt unknown",
+      diagramLabel: "G5",
+    },
+    {
+      id: 6,
+      name: "G6",
+      label: "G6",
+      type: "Lens element",
+      nd: 1.855,
+      vd: 25.15,
+      indexReference: "d",
+      glass: "Signed nd/Vd; production melt unknown",
+      diagramLabel: "G6",
+      cemented: "G6G7",
+    },
+    {
+      id: 7,
+      name: "G7",
+      label: "G7",
+      type: "Lens element",
+      nd: 1.497,
+      vd: 81.59,
+      indexReference: "d",
+      glass: "Signed nd/Vd; production melt unknown",
+      diagramLabel: "G7",
+      cemented: "G6G7",
+    },
+    {
+      id: 8,
+      name: "G8",
+      label: "G8",
+      type: "Lens element",
+      nd: 1.44,
+      vd: 94.58,
+      indexReference: "d",
+      glass: "Signed nd/Vd; production melt unknown",
+      diagramLabel: "G8",
+    },
+    {
+      id: 9,
+      name: "G9",
+      label: "G9",
+      type: "Lens element",
+      nd: 1.487,
+      vd: 70.42,
+      indexReference: "d",
+      glass: "Signed nd/Vd; production melt unknown",
+      diagramLabel: "G9",
+    },
+    {
+      id: 10,
+      name: "G10",
+      label: "G10",
+      type: "Lens element",
+      nd: 1.81,
+      vd: 41,
+      indexReference: "d",
+      glass: "Signed nd/Vd; production melt unknown",
+      diagramLabel: "G10",
+    },
+  ],
+  surfaces: [
+    { label: "1", R: 31.346, d: 2.2, sd: 18.3, medium: 1 },
+    { label: "2", R: 14.485, d: 5, sd: 13, rimExtensionSd: 18.3 },
+    {
+      label: "3",
+      R: 18.3129,
+      d: 2.1,
+      sd: 13.4,
+      medium: 2,
+      asphere: { K: -0.7569, A4: 0.0000667085, A6: -7.00985e-7, A8: 2.26621e-9, A10: -3.44858e-12 },
+    },
+    {
+      label: "4",
+      R: 9.3511,
+      d: 7.38,
+      sd: 13.4,
+      asphere: { K: -0.7137, A4: 0.000114385, A6: -8.53894e-7, A8: -1.2901e-9, A10: 1.65022e-12 },
+    },
+    { label: "5", R: 54.017, d: 1.3, sd: 10.5, medium: 3 },
+    { label: "6", R: 19.451, d: 5, sd: 10.5 },
+    { label: "7", R: 44.239, d: 4.1, sd: 10.3, medium: 4 },
+    { label: "8", R: -44.239, d: 1.55, sd: 10.3 },
+    { label: "9", R: -27.76, d: 6.8, sd: 10.3, medium: 5 },
+    { label: "10", R: -21.045, d: 2.3, sd: 10.3 },
+    { label: "12", R: 29.264, d: 1, sd: 8.2, medium: 6 },
+    { label: "13", R: 11.813, d: 4.27, sd: 8.2, medium: 7 },
+    { label: "14", R: -1658.36, d: 1, sd: 8.2 },
+    { label: "STO", R: "flat", d: 6.03 },
+    { label: "16", R: 23.508, d: 4.9, sd: 8.1, medium: 8 },
+    { label: "17", R: -23.508, d: 1.2, sd: 8.1 },
+    { label: "18", R: 38.17, d: 4.35, sd: 8.1, medium: 9 },
+    { label: "19", R: -38.17, d: 0.2, sd: 8.1 },
+    {
+      label: "20",
+      R: 15.091,
+      d: 1.1,
+      sd: 7.9,
+      medium: 10,
+      asphere: { K: 1.2293, A4: -0.000537646, A6: 0.00000389536, A8: -3.24463e-8, A10: 2.44846e-11 },
+    },
+    {
+      label: "21",
+      R: 8.972,
+      d: 15.233,
+      sd: 7.9,
+      asphere: { K: -0.2273, A4: -0.000524698, A6: 0.00000482243, A8: -4.09675e-8, A10: 3.24573e-11 },
+    },
+  ],
+
+  focus: {
+    closeFocusM: 1000000000000000,
+    description: "Infinity only; inferred best-focus plane −0.1565mm relative literal signed terminal gap. Exact signed INF/X20/MOD and literal sensor plane remain in unchanged review archive; finite optics/retail cam not qualified.",
+  },
+
+  aperture: { nominalFNumber: 1.8, fStops: [1.8, 2, 2.8, 4, 5.6, 8, 11, 16] },
+
+  projection: { kind: "rectilinear", fullFieldDeg: 105, maxTraceFieldDeg: 52.5 },
+
+  rearPlates: [
+    {
+      label: "Sensor cover S22–23",
+      thicknessMm: 2,
+      nd: 1.52,
+      vd: 64.2,
+      indexReference: "d",
+      glass: "Signed nd/Vd; production cover identity unknown",
+      gapAfterMm: 0.8435,
+      source: "CN219085216U Table1 S22–23, physical source thickness and final air preserved; literal1.000mm preserved separately;0.8435mm is inferred on-axis d-line best-focus terminal air, not a factory register correction",
+    },
+  ],
+
+  groups: [
+    { text: "GR1 source fixed", fromSurface: "1", toSurface: "14" },
+    { text: "GR2 source focusing G8", fromSurface: "16", toSurface: "17" },
+    { text: "GR3 source fixed", fromSurface: "18", toSurface: "21" },
+  ],
+  doublets: [{ text: "G6G7 source cemented", fromSurface: "12", toSurface: "14" }],
+
+  layout: { scFill: 0.55, yScFill: 0.3 },
+} satisfies LensDataV2Input;
+
+export default LENS_DATA;
