@@ -166,7 +166,9 @@ At each of the three printed focal lengths, the patent gives infinity and one fi
 |             69.43 |                2.6093 → 7.7826 |               12.5131 → 7.3398 |                 65.8783 |               0.234 |       −0.497× |
 |            193.91 |                2.9923 → 8.2779 |               12.8140 → 7.5285 |                592.4334 |               0.796 |       −0.248× |
 
-The model follows the patent's near positions. Sigma specifies 0.25 m at wide, 0.65 m at tele and 0.165 m at 28 mm, with 1:2 maximum magnification from 28 to 85 mm. Example 1 reaches about half life-size at its middle station and stops farther away than the production lens at tele. Between the printed zoom positions, the calculated near rows shift G6 to hold the near image at the fixed image plane. Intermediate focus settings interpolate G6 travel between the infinity and near positions and approximate the intermediate conjugates. [Sigma specifications](https://www.sigma-global.com/en/lenses/c025_20_200_35_63/)
+Sigma specifies 0.25 m at wide, 0.65 m at tele and 0.165 m at 28 mm, with 1:2 maximum magnification from 28 to 85 mm. The patent model reaches 0.497× at 69.43 mm, within 0.003× of Sigma's figure. At tele, the patent's near setting is 0.796 m from object to image. [Sigma specifications](https://www.sigma-global.com/en/lenses/c025_20_200_35_63/)
+
+Between the printed endpoints, G6 travel is calculated. The focus control scales with inverse object-to-image distance. At each zoom position, G6 is solved against the plane interpolated between the paraxial images of the infinity and near endpoints. The small axial offsets of the printed endpoints are carried into this calculation. Across the zoom and focus ranges the paraxial image stays within 0.049 mm of the model's image plane.
 
 ## Aspherical Surfaces
 
@@ -206,7 +208,9 @@ Here $ENP_W$ is the wide-end distance from the first surface to the entrance pup
 
 ## Model Scope
 
-Most clear radii follow the ends of the optical curves in Sigma's drawing. S1 is 26.1 mm and S2/S3 are 24.9 mm, between the readings from Sigma's drawing and Fig. 1. Those rims pass more of the oblique beam at intermediate focal lengths. S4 and S5 also lie between the drawings to pass the corner rays that reach L3. Some intermediate zoom positions still clip the extreme corner at close focus on the first cemented pair. Small reductions at S7/S8 and S15/S16 leave air between the rims where the drawing shows near contact. The model uses flat lands at the outer edge of several faces. The iris size is calculated from the design f-number.
+Most clear radii follow the ends of the optical curves in Sigma's drawing. S1 is 26.1 mm and S2/S3 are 24.9 mm, between the readings from Sigma's drawing and Fig. 1. Those rims pass more of the oblique beam at intermediate focal lengths. S4 and S5 also lie between the drawings to pass the corner rays that reach L3. At close focus, the front rims block the full-frame corner chief ray at eight zoom positions from 23.52 to 38.40 mm. The axial beam clears the rims. Small reductions at S7/S8 and S15/S16 leave air between the rims where the drawing shows near contact. The model uses flat lands at the outer edge of several faces. The iris size is calculated from the design f-number.
+
+Finite-focus MTF is limited to the three printed near settings.
 
 ## Sources
 

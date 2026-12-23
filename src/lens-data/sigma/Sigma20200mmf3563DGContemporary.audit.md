@@ -27,11 +27,11 @@ Each triplet is wide, middle and tele. The back-focus offsets keep the printed i
 | Near object to image (m)                | —                             | 0.247 / 0.234 / 0.796          |
 | Near magnification                      | —                             | −0.145 / −0.497 / −0.248       |
 
-The group focal lengths G1–G7 agree within 0.02 mm of the p. 19 table. The three finite distances reproduce the first-surface conjugates. The 81 zoom stations hold the paraxial image within 0.0197 mm at infinity and 0.0186 mm at the near endpoint, including between rows. The near endpoint stays within 0.0186 mm using either the interpolated optical readout or the interpolated distance schedule.
+The group focal lengths G1–G7 agree within 0.02 mm of the p. 19 table. The three finite distances reproduce the first-surface conjugates. The paraxial image stays within 0.0199 mm at infinity and 0.0481 mm at the near endpoint across the zoom range. Across both controls, the largest axial offsets are 0.0487 mm at the scheduled distance and 0.0486 mm at the optical readout distance. These values use the rounded gaps.
 
 ## Values Not Printed in the Patent
 
-The 20.39, 69.43 and 193.91 mm zoom positions are printed at both infinity and near. The other 78 zoom positions are calculated. Between the original positions, the additional rows subdivide the infinity path. In each calculated near row only G6 moves, with equal and opposite changes to the adjacent air spaces. At the near endpoint, 46 total zoom positions suffice for a 0.05 mm target. Intermediate focus settings interpolate group travel using the two focus endpoints.
+The 20.39, 69.43 and 193.91 mm positions are printed at both infinity and near. The other 40 zoom positions follow the calculated zoom path. The intermediate focus settings solve imageward G6 travel by opening the air space ahead of G6 and closing the one behind it. At slider position $t$, the object-to-image distance is the zoom position's near distance divided by $t$. The target axial offset interpolates between the infinity and near endpoint offsets. All solved gaps are rounded to 0.0001 mm.
 
 The patent locates the diaphragm 0.9 mm in front of S14. Its clear radius is calculated from the entrance pupil and the design f-number, giving about 6.74, 7.82 and 9.50 mm. It admits the axial beam at both focus endpoints. At infinity the field reaches the full-frame corner throughout the zoom range.
 
@@ -45,6 +45,8 @@ Example 1 matches the 32 glass-surface vertices of Sigma's wide-end section to 0
 
 S26A uses the p. 18 coefficient including the final digit. S4 and S5 use clear radii of 22.57 and 21.97 mm, up from 21.80 mm at both faces, to clear oblique chief rays at intermediate zoom positions. Both are inside the approximately 23 mm radius shown in Fig. 1 for this singlet.
 
+Calculated G6 positions replace the two-endpoint interpolation. The 0.02 mm target needed 20 focus keyframes at the zoom stations alone. For the 0.05 mm limit, 18 shared keyframes suffice across 43 zoom positions, three fewer zoom positions than the 46-position schedule. The three printed near conjugates are attached to the final keyframe.
+
 ## Remaining Questions
 
-At some near-focus zoom positions the full-frame corner chief ray still meets S1–S3 outside the adopted clear radii. The most demanding rays there need roughly 26.83, 25.58 and 25.24 mm. The maker's working clear radii at those focus distances remain unknown. The axial beam clears the rims. The interpolated intermediate focus positions can leave paraxial image offsets of about 4.7 mm at the corresponding readout distances. The patent supplies only the infinity and near spacings for each of its three zoom positions.
+At near focus, S1–S3 block the 21.65 mm corner chief ray at eight zoom positions between 23.52 and 38.40 mm. The largest chief-ray heights at those surfaces are 26.85, 25.59 and 25.25 mm. The axial beam clears the rims at all 43 zoom positions. The geometric share of the axial beam reaching the corner is 26%, 88% and 53% at the three printed zoom positions and falls to about 4% at 27.14 mm. The maker's working clear radii at those focus distances remain unknown.
