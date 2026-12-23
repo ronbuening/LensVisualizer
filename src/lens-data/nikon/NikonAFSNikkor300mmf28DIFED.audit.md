@@ -78,3 +78,42 @@ off-axis cells at either illustrative radius. The existing transcription supplie
 filter. S26 follows its back by 10 mm in the rear assembly. The 2 mm glass is explicit between the two stops.
 Neither line has readable opening tips. Leave the integral filter and both original physical air totals
 intact.
+
+## 2026-12-23 — d16 decimal slip corrected
+
+Change the iris-to-L31 gap (S16, `STO`) from 17 to 1.7 mm.
+
+[US 5,745,306 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5745306), Table 1 (PDF 21, col. 10),
+prints d16 = 1.7000. Four parts of the source agree with it and not with 17 mm.
+
+| Check | Patent | d16 = 17 | d16 = 1.7 |
+|---|---:|---:|---:|
+| Focal length F, mm | 294.0000 | 294.1296 | 294.0014 |
+| D0 plus track, against R (col. 11), mm | 2500 | 2515.3000 | 2500.0000 |
+| Magnification at the closest distance | −0.1413 | −0.14140 | −0.14134 |
+| Iris to S17 in Fig. 1 (PDF 2), 8.3 px/mm, mm | 2.3 | 17 | 1.7 |
+
+The light is almost parallel in this gap, so focus did not reveal the slip: the image plane moves by 0.0002 mm. The
+2026-10-30 and 2026-11-14 entries above recorded the 15.3 mm excess and read R = 2500 as a rounded label. It is
+exact. The track from S1 is now 304.3747 mm, the close focal length 275.827 mm and the iris radius 19.348 mm.
+
+All drawn rims are kept. The model passes more light off axis because L33 now stands nearer the iris: at 90% of the
+21.6 mm height the passed iris area rises from 45 to 53% at infinity and from 46 to 54% at the closest distance.
+On-axis transmission is unchanged at close focus and rises from 0.978 to 0.980 of the iris radius at infinity.
+
+## 2026-12-23 — S23 and S26 against the printed coma curves, still deferred
+
+Table 1 lists both field stops, S23 (S2, 14.5 mm behind S22) and S26 (S3, 10.0 mm behind the filter). Fig. 1 draws them as
+lines through the axis at those stations, so it marks planes and gives no opening. Figs. 2(d) and 3(d) (PDF 4 and 6)
+plot coma at five image heights at infinity and at the closest distance, and vignetting shortens the curves.
+
+With the corrected d16, traced from the finite object at close focus and without rims, the lower ends cross:
+
+| Plane | Infinity, Y = 21.6 / 15.1 / 10.8 mm | Closest, Y = 21.6 / 15.1 mm |
+|---|---:|---:|
+| S23 | 18.35 / 19.19 / 19.17 | 16.12 / 19.43 |
+| S26 | 19.00 / 18.38 / 17.51 | 17.20 / 18.56 |
+
+Neither plane gives one height. At Y = 21.6 mm the infinity curve runs along the axis line, and at close focus the color
+curves end between 0.56 and 0.61, so those ends read to about ±0.05 (±1 mm at the stop). Keep both stops
+omitted. A dimensioned rear filter section or a cleaner scan of Fig. 2(d) would settle it.
