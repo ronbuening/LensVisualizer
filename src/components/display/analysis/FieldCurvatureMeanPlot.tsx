@@ -8,6 +8,7 @@ import {
   formatMmTick,
   symmetricMmTicks,
 } from "./charts/chartMath.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface FieldCurvatureMeanPlotProps {
   result: FieldCurvatureResult;
@@ -54,15 +55,12 @@ export default function FieldCurvatureMeanPlot({ result, t }: FieldCurvatureMean
 
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ display: "block", width: "100%", maxWidth: VB_W, height: "auto" }}>
-      <title>
-        Petzval reference curve. This chart shows the Petzval surface moving fore or aft of the current image plane as
-        field position increases from center to edge.
-      </title>
+      <title>{msg("aberrations.petzval.label")}</title>
       <rect x={ML} y={MT} width={PW} height={PH} rx={3} fill={t.panelBg} stroke={t.panelBorder} strokeWidth={0.75} />
 
       <line x1={ML} y1={zeroY} x2={ML + PW} y2={zeroY} stroke={t.axis} strokeWidth={0.75} strokeDasharray="3,3" />
       <text x={ML + PW - 4} y={zeroY - 5} textAnchor="end" fill={t.muted} fontSize={8} fontFamily="inherit">
-        {curved ? "Image surface" : "Current image plane"}
+        {curved ? msg("charts.imageSurface") : msg("charts.currentImagePlane")}
       </text>
 
       {tickValues.map((tick) => {
@@ -96,13 +94,13 @@ export default function FieldCurvatureMeanPlot({ result, t }: FieldCurvatureMean
         fontFamily="inherit"
         transform={`rotate(-90) translate(${-(MT + PH / 2)}, 12)`}
       >
-        Fore / aft deviation (mm)
+        {msg("aberrations.petzval.axis")}
       </text>
       <text x={ML + PW - 4} y={MT - 5} textAnchor="end" fill={t.muted} fontSize={8} fontFamily="inherit">
-        Aft: toward sensor
+        {msg("aberrations.petzval.aft")}
       </text>
       <text x={ML + PW - 4} y={MT + PH + 16} textAnchor="end" fill={t.muted} fontSize={8} fontFamily="inherit">
-        Fore: toward lens
+        {msg("aberrations.petzval.fore")}
       </text>
 
       {fillPoints ? <polygon points={fillPoints} fill={fillColor} opacity={0.18} /> : null}
@@ -121,13 +119,11 @@ export default function FieldCurvatureMeanPlot({ result, t }: FieldCurvatureMean
       ))}
 
       <text x={ML + 6} y={VB_H - 2} fill={t.muted} fontSize={7.5} fontFamily="inherit">
-        {curved
-          ? "Petzval reference relative to the image surface."
-          : "Petzval reference relative to the current image plane."}
+        {curved ? msg("aberrations.petzval.noteSurface") : msg("aberrations.petzval.notePlane")}
       </text>
       {scaleCapped ? (
         <text x={ML + PW} y={VB_H - 2} textAnchor="end" fill={t.muted} fontSize={7.5} fontFamily="inherit">
-          Scale capped to image circle
+          {msg("aberrations.petzval.capped")}
         </text>
       ) : null}
     </svg>

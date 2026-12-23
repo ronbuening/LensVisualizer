@@ -8,6 +8,7 @@
  * - robots.txt is valid
  * - Index pages link to all child pages
  * - 404.html exists
+ * - Translated pages name their own language, stay noindex until reviewed, and every other route has a shell rule
  * - No script, stylesheet or page exceeds the size a crawler reads
  *
  * Run after `npm run build` to verify SEO quality.
@@ -19,6 +20,16 @@ import { changelogEntryId } from "../src/utils/content/changelogHelpers.ts";
 import { ARTICLE_FEED_PATH, CHANGELOG_FEED_PATH, LENS_FEED_PATH } from "../src/utils/content/feedMetadata.ts";
 import { RECENT_UPDATE_MONTH_COUNT, updateMonthOf } from "../src/utils/content/updateMonths.ts";
 import { CHANGELOG_PATH, buildChangelogFeedItems } from "./generate-rss-feeds.mjs";
+import {
+  INDEXED_TRANSLATIONS,
+  TRANSLATION_IDS,
+  allLocalizedRoutes,
+  englishRoute,
+  htmlTag,
+  localePrefix,
+  localizedRoutes,
+  shellRoute,
+} from "./localized-pages.mjs";
 import { SITE_URL, canonicalPagePath, canonicalPageUrl } from "./site-url.mjs";
 import { htmlHasNoindexDirective } from "./sitemap-lib.mjs";
 
@@ -142,7 +153,7 @@ function auditSitemap(routes) {
 
   for (const route of indexableRoutes) {
     const loc = canonicalPageUrl(route);
-    const expectedLastmod = routeFreshness[route]?.lastModified;
+    const expectedLastmod = routeFreshness[englishRoute(route)]?.lastModified;
     if (!expectedLastmod) {
       error(`routeFreshness missing lastModified for ${route}`);
       lastmodMismatches++;
@@ -355,10 +366,16 @@ function auditCanonicalInternalLinks(routes) {
     if (!existsSync(pagePath)) continue;
     const html = readFileSync(pagePath, "utf-8");
 
-    for (const match of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
-      const href = match[1];
+    for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)) {
       if (!href.startsWith("/") || href.startsWith("//")) continue;
       checked++;
+
+      /* A link that names a language is the language switcher's, and leads to the same page in that language. */
+      const language = tag.match(/\bhreflang="([^"]+)"/i)?.[1];
+      if (language) {
+        const samePage = canonicalPagePath(`${localePrefix(language)}${englishRoute(route)}`);
+        if (href !== samePage) error(`${route}: the "${language}" link is ${href}; expected ${samePage}`);
+      }
 
       if (canonicalPagePath(href) !== href) {
         error(`${route}: Internal link would redirect on Cloudflare Pages: ${href}`);
@@ -643,6 +660,130 @@ function auditFileSizes(routes) {
   ok(`Largest script or stylesheet: assets/${largest.name} (${megabytes(largest.size)} of ${limit})`);
 }
 
+/** The languages a page's `hreflang` links name, with their URLs. */
+function languageAlternates(html) {
+  return Object.fromEntries(
+    [...html.matchAll(/<link\b[^>]*\brel="alternate"[^>]*>/g)].flatMap(([tag]) => {
+      const language = tag.match(/\bhreflang="([^"]+)"/i)?.[1];
+      return language ? [[language, tag.match(/\bhref="([^"]+)"/)?.[1]]] : [];
+    }),
+  );
+}
+
+/** Search engines ignore `hreflang` links that are not returned, so each version of a page must list all of them. */
+function auditLanguageAlternates(routes) {
+  let checked = 0;
+  for (const route of routes) {
+    const versions = [route, ...INDEXED_TRANSLATIONS.map((locale) => localizedRoutes([route], locale)[0])];
+    const expected =
+      versions.includes(undefined) || versions.length === 1
+        ? {}
+        : Object.fromEntries([
+            ["x-default", canonicalPageUrl(route)],
+            ...["en", ...INDEXED_TRANSLATIONS].map((locale, index) => [locale, canonicalPageUrl(versions[index])]),
+          ]);
+    for (const version of versions.filter((path) => path !== undefined)) {
+      const file = routeToFile(version);
+      if (!existsSync(file)) continue;
+      const html = readFileSync(file, "utf-8");
+      const wanted = htmlHasNoindexDirective(html) ? {} : expected;
+      const found = languageAlternates(html);
+      if (JSON.stringify(found) !== JSON.stringify(wanted)) {
+        error(`${version}: hreflang links are ${JSON.stringify(found)}; expected ${JSON.stringify(wanted)}`);
+      }
+      checked++;
+    }
+  }
+  ok(`Checked hreflang links on ${checked} pages`);
+}
+
+/** The texts that load only with the pages that need them, checked here apart from the route manifest that names them. */
+const TEXTS = ["viewer", "maps", "catalog"];
+/** Every page of the maps and the catalog is prerendered, so only the viewer has a shell of its own. */
+const SHELL_TEXTS = [undefined, "viewer"];
+
+function textOfRoute(route) {
+  if (route.startsWith("/lens/")) return "viewer";
+  if (route.startsWith("/relationships")) return "maps";
+  return /^\/(lenses|makers|mounts|formats)(\/|$)/.test(route) ? "catalog" : undefined;
+}
+
+function auditTranslation(locale, routes) {
+  console.log(`\n[Translation: ${locale}]`);
+  const prefix = localePrefix(locale);
+  const shells = SHELL_TEXTS.map((text) => `${prefix}${shellRoute(text)}`);
+  const translated = localizedRoutes(routes, locale);
+
+  for (const route of [...translated, ...shells]) {
+    if (!existsSync(routeToFile(route))) {
+      error(`Missing page: ${route}`);
+      continue;
+    }
+    const html = readFileSync(routeToFile(route), "utf-8");
+    if (!html.includes(htmlTag(locale))) error(`${route}: <html> does not declare "${locale}"`);
+
+    /* The messages have to be set before the app's modules run, or the page turns English once it mounts. */
+    const script = (part, attributes = "") =>
+      html.match(
+        new RegExp(`<script defer src="(/assets/${part}messages-${locale}-[0-9a-f]+\\.js)"${attributes}></script>`),
+      );
+    const appScript = html.indexOf('<script type="module"');
+    const site = script("", TEXTS.map((text) => ` data-${text}-messages="[^"]+"`).join(""));
+    if (!site || site.index > appScript) error(`${route}: no messages script ahead of the app's script`);
+    for (const [, path] of html.matchAll(/(?:src|data-\w+-messages)="(\/assets\/[\w-]*messages-[^"]+)"/g)) {
+      if (!existsSync(join(DIST_DIR, path))) error(`${route}: messages script ${path} was not built`);
+    }
+    for (const text of TEXTS) {
+      const own = script(`${text}-`);
+      const isNeeded = shells.includes(route)
+        ? route.endsWith(shellRoute(text))
+        : textOfRoute(englishRoute(route)) === text;
+      if (isNeeded && (!own || own.index > appScript)) error(`${route}: no ${text} messages ahead of the app's script`);
+      if (!isNeeded && own) error(`${route}: loads the ${text} messages, which it does not need`);
+    }
+
+    const isIndexed = !shells.includes(route) && INDEXED_TRANSLATIONS.includes(locale);
+    if (!isIndexed && !htmlHasNoindexDirective(html)) error(`${route}: must be noindex`);
+
+    for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"/][^"]*|\/)"[^>]*>/g)) {
+      if (/\bhreflang=/i.test(tag)) continue; // the language switcher's, checked with every page's links
+      if (canonicalPagePath(href) === href && !href.endsWith("/") && !/[?#]/.test(href)) continue; // a static file
+      if (!href.startsWith(`${prefix}/`)) error(`${route}: link leaves the "${locale}" pages: ${href}`);
+    }
+  }
+  for (const route of shells) {
+    if (existsSync(routeToFile(route)) && readFileSync(routeToFile(route), "utf-8").includes('rel="canonical"')) {
+      error(`${route}: the shell stands in for many URLs and must not name a canonical one`);
+    }
+  }
+  if (!existsSync(join(DIST_DIR, locale, "404.html"))) error(`${prefix}/404.html not found in dist/`);
+
+  /* Pages applies the first matching rule even where a file exists: a route with a page needs no rule at all, and
+   * every other route needs the shell's. */
+  const rules = readFileSync(join(DIST_DIR, "_redirects"), "utf-8")
+    .split("\n")
+    .filter((line) => line.startsWith("/"))
+    .map((line) => line.trim().split(/\s+/))
+    .map(([from, to]) => {
+      const escaped = from.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
+      return { from, to, pattern: new RegExp(`^${escaped.replaceAll("*", ".*").replace(/:\w+/g, "[^/]+")}$`) };
+    });
+  const prerendered = new Set(translated);
+  for (const route of routes) {
+    const path = canonicalPagePath(`${prefix}${route}`);
+    const rule = rules.find(({ pattern }) => pattern.test(path));
+    if (prerendered.has(route === "/" ? prefix : `${prefix}${route}`)) {
+      if (rule) error(`${path}: the redirect rule for ${rule.from} hides its page`);
+    } else if (rule?.to !== `${prefix}${shellRoute(textOfRoute(route))}/`) {
+      error(`${path}: has no page or rule for its shell`);
+    }
+  }
+  ok(
+    `${translated.length} prerendered pages (${INDEXED_TRANSLATIONS.includes(locale) ? "indexed" : "noindex"}); ` +
+      `${routes.length - translated.length} routes use a shell`,
+  );
+}
+
 function audit404() {
   console.log("\n[404.html]");
   const path = join(DIST_DIR, "404.html");
@@ -690,16 +831,18 @@ console.log(
 );
 
 auditRobotsTxt();
-auditSitemap(routes);
+auditSitemap([...routes, ...allLocalizedRoutes(routes, { indexedOnly: true })]);
 auditRssFeeds(buildMeta, changelogEntries);
 auditFeedDiscovery();
-auditAllPrerenderedPages(routes);
-auditCanonicalInternalLinks(routes);
+auditAllPrerenderedPages([...routes, ...allLocalizedRoutes(routes)]);
+auditCanonicalInternalLinks([...routes, ...allLocalizedRoutes(routes)]);
+auditLanguageAlternates(routes);
 auditLensPages(lensKeys);
 auditInternalLinks(lensKeys, articleSlugs, makerSlugs, mountIds, formatIds, authors, teleconverterKeys);
 auditUpdatesArchive(buildMeta.updateMonths ?? [], changelogEntries);
+for (const locale of TRANSLATION_IDS) auditTranslation(locale, routes);
 audit404();
-auditFileSizes(routes);
+auditFileSizes([...routes, ...allLocalizedRoutes(routes)]);
 
 console.log("\n============================");
 console.log(`Result: ${errors} errors, ${warnings} warnings`);

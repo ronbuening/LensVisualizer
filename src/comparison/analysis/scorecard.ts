@@ -9,15 +9,15 @@
 import { vignettingEdgeReason } from "../../components/display/analysis/vignettingCoverage.js";
 import type { AnalysisResult } from "../../components/hooks/analysisWorkerClient.js";
 import type { ProjectionReferenceKind } from "../../optics/projection.js";
-import {
-  FINITE_LAUNCH_UNAVAILABLE,
-  WORKING_F_NUMBER_AXIAL_PLANE_REASON,
-  type OpticalSummaryMetrics,
-} from "../../optics/analysis.js";
+import { type OpticalSummaryMetrics } from "../../optics/analysis.js";
 import {
   distortionCornerAvailable,
   distortionCornerUnavailableReason,
 } from "../../components/display/analysis/distortionCorner.js";
+import { analysisReasonText } from "../../components/display/analysis/analysisReasonText.js";
+import { displayList } from "../../i18n/lists.js";
+import type { MessageKey } from "../../i18n/types.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 /** `percent` is a signed change; `share` is a part of a whole. */
 export type ScorecardFormat = "mm" | "fNumber" | "deg" | "percent" | "share" | "ratio" | "um";
@@ -39,6 +39,20 @@ export interface ScorecardRow {
   pending?: boolean;
 }
 
+/** What a value is measured from: a reference ray, or the projection a distortion is measured against. */
+export type ScorecardBasis =
+  | "zone-mean"
+  | "chief-ray"
+  | "annulus-bisector"
+  | "rectilinear"
+  | "equidistant"
+  | "equisolid"
+  | "infinity-object"
+  | "focused-object";
+
+/** What a coverage is a share of, on the lens's own scale. */
+export type ScorecardExtent = "half-field" | "stop-radius" | "edge-height";
+
 /**
  * How much of a lens's own half-field (or stop radius, or edge image height) a value describes. Two lenses whose
  * values cover different shares are not compared directly.
@@ -47,7 +61,7 @@ export interface ScorecardFieldCoverage {
   /** Share of the lens's own extent, 0–1: the last sample a range value covers, or the one a value is read at. */
   fraction: number;
   /** What the share is of; the lens's half-field when omitted. */
-  extent?: "stop radius" | "edge image height";
+  extent?: ScorecardExtent;
   /** True when the value is read at that one field rather than over the fields up to it. */
   single?: true;
   /** True when the row presents the value as the edge's: a shared reading short of the edge is named in the label. */
@@ -65,10 +79,10 @@ export type ScorecardMetric =
       /** The field the value covers; rows whose sides differ here show no difference unless a common range exists. */
       coverage?: ScorecardFieldCoverage;
       /**
-       * What the value is measured from, such as "zone mean", or several such parts; rows whose sides differ in any
-       * part show no difference and name the parts that differ.
+       * What the value is measured from, in one part or several; rows whose sides differ in any part show no
+       * difference and name the parts that differ.
        */
-      basis?: string | readonly string[];
+      basis?: ScorecardBasis | readonly ScorecardBasis[];
     }
   | undefined;
 
@@ -116,7 +130,7 @@ export function buildScorecardRows(a: OpticalSummaryMetrics | null, b: OpticalSu
   const pair = (read: (summary: OpticalSummaryMetrics) => ScorecardMetric) =>
     [a, b].map((summary) => (summary ? read(summary) : undefined)) as [ScorecardMetric, ScorecardMetric];
   const plain = (key: NumericSummaryKey) => pair((summary) => ({ value: summary[key] ?? null }));
-  const focal = buildScorecardRow("currentEfl", "Focal length", plain("currentEFLMm"), "mm");
+  const focal = buildScorecardRow("currentEfl", msg("compare.metric.focalLength"), plain("currentEFLMm"), "mm");
   const foldedA = a?.opticalPath === "folded";
   const foldedB = b?.opticalPath === "folded";
   if (foldedA || foldedB) {
@@ -124,10 +138,10 @@ export function buildScorecardRows(a: OpticalSummaryMetrics | null, b: OpticalSu
   }
   return [
     focal,
-    buildScorecardRow("imageSpaceFNumber", "Image-space f/#", plain("imageSpaceFNumber"), "fNumber"),
+    buildScorecardRow("imageSpaceFNumber", msg("summary.aperture.imageSpace"), plain("imageSpaceFNumber"), "fNumber"),
     buildScorecardRow(
       "workingFNumber",
-      "Working f/#",
+      msg("summary.aperture.working"),
       pair(({ workingFNumber }) =>
         workingFNumber.status === "traced"
           ? { value: workingFNumber.value }
@@ -135,30 +149,33 @@ export function buildScorecardRows(a: OpticalSummaryMetrics | null, b: OpticalSu
               value: null,
               reason:
                 workingFNumber.status === "unavailable" &&
-                (workingFNumber.reason === FINITE_LAUNCH_UNAVAILABLE ||
-                  workingFNumber.reason === WORKING_F_NUMBER_AXIAL_PLANE_REASON)
-                  ? workingFNumber.reason
+                (workingFNumber.reason === "finite-launch-not-modelled" ||
+                  workingFNumber.reason === "axial-plane-working-f-number")
+                  ? analysisReasonText(workingFNumber.reason)
                   : WORKING_F_NUMBER_REASONS[workingFNumber.status],
             },
       ),
       "fNumber",
     ),
-    buildScorecardRow("entrancePupil", "Entrance pupil", plain("entrancePupilDiameterMm"), "mm"),
-    buildScorecardRow("halfField", "Half field", plain("halfFieldDeg"), "deg"),
+    buildScorecardRow("entrancePupil", msg("summary.aperture.entrancePupil"), plain("entrancePupilDiameterMm"), "mm"),
+    buildScorecardRow("halfField", msg("summary.aperture.halfField"), plain("halfFieldDeg"), "deg"),
     buildScorecardRow(
       "breathing",
-      "Focus breathing",
-      pair((summary) => ({ value: summary.breathingPercent, reason: summary.breathingUnavailableReason })),
+      msg("compare.metric.focusBreathing"),
+      pair((summary) => ({
+        value: summary.breathingPercent,
+        reason: summary.breathingUnavailableReason && analysisReasonText(summary.breathingUnavailableReason),
+      })),
       "percent",
     ),
-    buildScorecardRow("totalTrack", "Total track", plain("totalTrackMm"), "mm"),
-    buildScorecardRow("backFocus", "Back focal distance", plain("bfdMm"), "mm"),
+    buildScorecardRow("totalTrack", msg("summary.geometry.totalTrack"), plain("totalTrackMm"), "mm"),
+    buildScorecardRow("backFocus", msg("compare.metric.backFocus"), plain("bfdMm"), "mm"),
     buildScorecardRow(
       "telephotoRatio",
-      "Telephoto ratio",
+      msg("summary.geometry.telephotoRatio"),
       pair((summary) => ({
         value: summary.telephotoRatio,
-        reason: summary.opticalPath === "folded" ? "Not defined on a folded path." : undefined,
+        reason: summary.opticalPath === "folded" ? msg("compare.reason.folded") : undefined,
       })),
       "ratio",
     ),
@@ -176,7 +193,10 @@ export function sphericalAberrationMetric(
   result: AnalysisResult<"computeSphericalAberration">,
   reason: string,
 ): ScorecardMetric {
-  const metric = { value: result?.longitudinalSaUm ?? null, reason: result?.unavailableReason ?? reason };
+  const metric = {
+    value: result?.longitudinalSaUm ?? null,
+    reason: result?.unavailableReason ? analysisReasonText(result.unavailableReason) : reason,
+  };
   if (result?.reference === "annulus-zone") {
     return {
       ...metric,
@@ -185,7 +205,7 @@ export function sphericalAberrationMetric(
   }
   // A classical figure is read at one marginal zone of the stop.
   return metric.value !== null && typeof result?.marginalFraction === "number"
-    ? { ...metric, coverage: { fraction: result.marginalFraction, single: true, extent: "stop radius" } }
+    ? { ...metric, coverage: { fraction: result.marginalFraction, single: true, extent: "stop-radius" } }
     : metric;
 }
 
@@ -203,16 +223,13 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
     }) as [ScorecardMetric, ScorecardMetric];
   const saRow = buildScorecardRow(
     "sphericalAberration",
-    "Longitudinal spherical aberration",
+    msg("compare.metric.longitudinalSa"),
     pair("sphericalAberration", ({ sphericalAberration, annularStop, sphericalAberrationReason }) =>
       sphericalAberration === undefined
         ? undefined
         : sphericalAberrationMetric(
             sphericalAberration,
-            sphericalAberrationReason ??
-              (annularStop
-                ? "No marginal candidate transmits through the open annulus."
-                : "No marginal ray reaches the image."),
+            sphericalAberrationReason ?? msg(annularStop ? "reasons.noOpenMarginal" : "compare.reason.noMarginal"),
           ),
     ),
     "um",
@@ -242,7 +259,7 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
     ),
     buildScorecardRow(
       "edgeIllumination",
-      "Edge relative illumination",
+      msg("compare.metric.edgeIllumination"),
       pair("edgeIllumination", ({ vignetting }) => {
         if (!vignetting) return undefined;
         const value = vignetting.available ? (vignetting.samples.at(-1)?.relativeIllumination ?? null) : null;
@@ -251,7 +268,7 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
               value: null,
               reason:
                 (vignetting.shareRelativeToAxis ? vignettingEdgeReason(vignetting) : undefined) ??
-                "Relative illumination is not available for this lens state.",
+                msg("compare.reason.noIllumination"),
             }
           : { value: value * 100, basis: vignettingBasis(vignetting) };
       }),
@@ -260,13 +277,13 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
     saRow,
     buildScorecardRow(
       "comaSpan",
-      "Meridional coma span",
+      msg("compare.metric.comaSpan"),
       pair("comaSpan", ({ coma }) =>
         coma === undefined
           ? undefined
           : {
               value: coma.meridionalComa?.spanUm ?? null,
-              reason: "No coma fan for this lens state.",
+              reason: msg("compare.reason.noComaFan"),
               ...(coma.meridionalComa && { coverage: { fraction: coma.meridionalComa.fieldFraction, single: true } }),
             },
       ),
@@ -274,13 +291,13 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
     ),
     buildScorecardRow(
       "pupilShift",
-      "Max entrance-pupil shift",
+      msg("compare.metric.entranceShift"),
       pair("pupilShift", ({ pupils }) =>
         pupils === undefined
           ? undefined
           : pupils.ep.samples.length > 1
             ? { value: pupils.maxAbsEpShiftMm }
-            : { value: null, reason: "Pupil shift needs a collimated object beam." },
+            : { value: null, reason: msg("compare.reason.collimated") },
       ),
       "mm",
       3,
@@ -339,10 +356,40 @@ type NumericSummaryKey = {
 }[keyof OpticalSummaryMetrics];
 
 const WORKING_F_NUMBER_REASONS = {
-  vignetted: "The axial marginal ray is vignetted.",
-  unaimed: "No marginal ray could be aimed at the stop rim.",
-  unavailable: "Not available for this lens state.",
-} as const;
+  vignetted: msg("compare.reason.vignetted"),
+  unaimed: msg("compare.reason.unaimed"),
+  unavailable: msg("compare.reason.state"),
+};
+
+/** Row names that say how much of each lens a value describes. */
+const EXTENT_LABEL = {
+  "half-field": {
+    through: "compare.through.halfField",
+    at: "compare.at.halfField",
+    differs: "compare.differs.halfField",
+  },
+  "stop-radius": {
+    through: "compare.through.stopRadius",
+    at: "compare.at.stopRadius",
+    differs: "compare.differs.stopRadius",
+  },
+  "edge-height": {
+    through: "compare.through.edgeHeight",
+    at: "compare.at.edgeHeight",
+    differs: "compare.differs.edgeHeight",
+  },
+} as const satisfies Record<ScorecardExtent, Record<"through" | "at" | "differs", MessageKey>>;
+
+const BASIS_LABEL: Record<ScorecardBasis, string> = {
+  "zone-mean": msg("compare.basis.zoneMean"),
+  "chief-ray": msg("compare.basis.chiefRay"),
+  "annulus-bisector": msg("compare.basis.annulusBisector"),
+  rectilinear: msg("compare.basis.rectilinear"),
+  equidistant: msg("compare.basis.equidistant"),
+  equisolid: msg("compare.basis.equisolid"),
+  "infinity-object": msg("compare.basis.infinityObject"),
+  "focused-object": msg("compare.basis.focusedObject"),
+};
 
 /**
  * @param id - stable row id
@@ -366,9 +413,13 @@ export function buildScorecardRow(
   const reasons = { a: reason(a, valueA === null), b: reason(b, valueB === null) };
   let delta = valueA !== null && valueB !== null ? valueB - valueA : null;
   if (a?.annularRange || b?.annularRange) {
-    const ranges = [a?.annularRange && `A ${a.annularRange}`, b?.annularRange && `B ${b.annularRange}`].filter(Boolean);
+    const ranges = [
+      ...(a?.annularRange ? [`A ${a.annularRange}`] : []),
+      ...(b?.annularRange ? [`B ${b.annularRange}`] : []),
+    ];
     const classical = !a?.annularRange && valueA !== null ? "A" : !b?.annularRange && valueB !== null ? "B" : null;
-    label = `Zonal SA across the annulus (${ranges.join(", ")})` + (classical ? ` / ${label} (${classical})` : "");
+    const zonal = msg("compare.zonalSa", { ranges: displayList(ranges) });
+    label = classical ? msg("compare.zonalSaOther", { zonal, label, side: classical }) : zonal;
     if (classical) delta = null;
   }
   let [shownA, shownB] = [valueA, valueB];
@@ -388,24 +439,27 @@ export function buildScorecardRow(
       !!coverA && !!coverB && (axisOnly || Math.abs(coverA.fraction - coverB.fraction) > COVERAGE_TOLERANCE);
     const common = coverA && coverB && coverageDiffers && !basisDiffers ? commonRangeMaxima(coverA, coverB) : null;
     const extent = coverA?.extent ?? coverB?.extent ?? "half-field";
+    const named = EXTENT_LABEL[extent];
     if (common) {
       [shownA, shownB] = common.values;
       delta = shownB - shownA;
-      label = `${label} through ${sharePercent(common.fraction)} of each lens's ${extent}`;
+      label = msg(named.through, { label, share: sharePercent(common.fraction) });
     } else if (basisDiffers || coverageDiffers) {
       const side = (metric: NonNullable<ScorecardMetric>) =>
         [
-          ...differing.map((i) => basisParts(metric)[i]),
-          coverageDiffers && metric.coverage
-            ? `${metric.coverage.single ? "at" : "to"} ${sharePercent(metric.coverage.fraction)}`
-            : undefined,
-        ]
-          .filter(Boolean)
-          .join(" ");
-      label = `${label} (A ${side(a)}, B ${side(b)}${coverageDiffers ? ` of its ${extent}` : ""})`;
+          ...differing.flatMap((i) => basisParts(metric)[i] ?? []).map((part) => BASIS_LABEL[part]),
+          ...(coverageDiffers && metric.coverage
+            ? [
+                msg(metric.coverage.single ? "compare.readAt" : "compare.readTo", {
+                  share: sharePercent(metric.coverage.fraction),
+                }),
+              ]
+            : []),
+        ].reduce((first, second) => (first ? msg("compare.readBoth", { first, second }) : second), "");
+      label = msg(coverageDiffers ? named.differs : "compare.differs", { label, a: side(a), b: side(b) });
       delta = null;
     } else if (coverA?.edge && coverB?.edge && coverA.fraction < 1 - COVERAGE_TOLERANCE) {
-      label = `${label} at ${sharePercent(coverA.fraction)} of each lens's ${extent}`;
+      label = msg(named.at, { label, share: sharePercent(coverA.fraction) });
     }
   }
   return {
@@ -422,7 +476,7 @@ export function buildScorecardRow(
 }
 
 /** @returns a side's basis as its parts; none when it states no basis */
-function basisParts(metric: ScorecardMetric): readonly string[] {
+function basisParts(metric: ScorecardMetric): readonly ScorecardBasis[] {
   const basis = metric?.basis;
   return basis === undefined ? [] : typeof basis === "string" ? [basis] : basis;
 }
@@ -445,26 +499,28 @@ function sharePercent(fraction: number): string {
 export function edgeDistortionLabel(zoneMean: boolean, [a, b]: [ScorecardMetric, ScorecardMetric]): string {
   // A row that names a zone mean beside a chief ray needs no general qualifier.
   const named = typeof a?.value === "number" && typeof b?.value === "number" && basisParts(a)[0] !== basisParts(b)[0];
-  return zoneMean && !named ? "Edge distortion (zone mean for obstructed stops)" : "Edge distortion";
+  return msg(zoneMean && !named ? "compare.metric.edgeDistortionZone" : "compare.metric.edgeDistortion");
 }
 
-const PROJECTION_REFERENCE: Record<ProjectionReferenceKind, string> = {
-  rectilinear: "rectilinear reference",
-  "fisheye-equidistant": "equidistant reference",
-  "fisheye-equisolid": "equisolid-angle reference",
+const PROJECTION_REFERENCE: Record<ProjectionReferenceKind, ScorecardBasis> = {
+  rectilinear: "rectilinear",
+  "fisheye-equidistant": "equidistant",
+  "fisheye-equisolid": "equisolid",
 };
 
 /** @returns the ray a distortion curve measures and the projection it is measured against */
-export function distortionBasis(curve: AnalysisResult<"computeDistortionCurve">): readonly [string, string] {
+export function distortionBasis(
+  curve: AnalysisResult<"computeDistortionCurve">,
+): readonly [ScorecardBasis, ScorecardBasis] {
   return [
-    curve.fieldReference?.kind === "annulus-pair" ? "zone mean" : "chief ray",
+    curve.fieldReference?.kind === "annulus-pair" ? "zone-mean" : "chief-ray",
     PROJECTION_REFERENCE[curve.samples.at(-1)?.referenceKind ?? "rectilinear"],
   ];
 }
 
 /** @returns where a vignetting curve's rays start; curves traced from different objects show no difference */
-export function vignettingBasis(curve: AnalysisResult<"computeVignettingCurve">): string {
-  return curve.infinityObjectReason ? "object at infinity" : "object in focus";
+export function vignettingBasis(curve: AnalysisResult<"computeVignettingCurve">): ScorecardBasis {
+  return curve.infinityObjectReason ? "infinity-object" : "focused-object";
 }
 
 /** @returns the share of the edge image height the curve's last sample is read at */
@@ -473,7 +529,7 @@ export function distortionEdgeCoverage(curve: AnalysisResult<"computeDistortionC
     fraction: curve.samples.at(-1)?.normalizedImageHeight ?? 0,
     single: true,
     edge: true,
-    extent: "edge image height",
+    extent: "edge-height",
   };
 }
 

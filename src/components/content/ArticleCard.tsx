@@ -10,6 +10,8 @@ import type { HomepageArticle } from "../../utils/content/homepageContent.js";
 import { canonicalPagePath } from "../../utils/seo/siteUrls.js";
 import { withAlpha } from "../../utils/style/styles.js";
 import ArticleDateline from "./ArticleDateline.js";
+import { msg } from "../../i18n/msg.js";
+import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 interface ArticleCardProps {
   article: HomepageArticle;
@@ -20,6 +22,12 @@ export const TAG_COLORS: Record<string, string> = {
   guide: "#22aa77",
   article: "#5588cc",
   announcement: "#cc8844",
+};
+
+const TAG_LABELS: Record<NonNullable<HomepageArticle["tag"]>, string> = {
+  article: msg("common.articleTag.article"),
+  guide: msg("common.articleTag.guide"),
+  announcement: msg("common.articleTag.announcement"),
 };
 
 export default function ArticleCard({ article, theme: t }: ArticleCardProps) {
@@ -38,7 +46,9 @@ export default function ArticleCard({ article, theme: t }: ArticleCardProps) {
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.3rem" }}>
-        <span style={{ fontSize: "0.875rem", fontWeight: 600, color: t.descLinkColor }}>{article.title}</span>
+        <span lang={ENGLISH_CONTENT_LANG} style={{ fontSize: "0.875rem", fontWeight: 600, color: t.descLinkColor }}>
+          {article.title}
+        </span>
         {article.tag && (
           <span
             style={{
@@ -52,7 +62,7 @@ export default function ArticleCard({ article, theme: t }: ArticleCardProps) {
               fontWeight: 600,
             }}
           >
-            {article.tag}
+            {TAG_LABELS[article.tag]}
           </span>
         )}
       </div>
@@ -62,7 +72,9 @@ export default function ArticleCard({ article, theme: t }: ArticleCardProps) {
         theme={t}
         style={{ marginBottom: "0.3rem" }}
       />
-      <div style={{ fontSize: "0.8rem", color: t.muted, lineHeight: 1.5 }}>{article.summary}</div>
+      <div lang={ENGLISH_CONTENT_LANG} style={{ fontSize: "0.8rem", color: t.muted, lineHeight: 1.5 }}>
+        {article.summary}
+      </div>
     </Link>
   );
 }

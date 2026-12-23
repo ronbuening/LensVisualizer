@@ -42,29 +42,32 @@ import type {
 } from "./types.js";
 import type { LensSummary } from "../../utils/catalog/lensSummaries.js";
 import type { ImageFormatId, LensMountId } from "../../utils/catalog/lensTaxonomy.js";
+import { decadeGroup } from "./patentDecades.js";
 import { catalogCollator } from "../../utils/catalog/collation.js";
 import { groupByNamedParty } from "../../utils/catalog/groupByNamedParty.js";
 import { hasProductionMatch } from "../../utils/catalog/lensProductionMatch.js";
+import { msg } from "../../i18n/msg.js";
+import { imageFormatLabel, mountLabel } from "../../i18n/taxonomyLabels.js";
 
-const FOCAL_BUCKETS: ReadonlyArray<{ label: string; maxFl: number }> = [
-  { label: "Ultrawide (≤24mm)", maxFl: 24 },
-  { label: "Wide (25–39mm)", maxFl: 39 },
-  { label: "Normal (40–60mm)", maxFl: 60 },
-  { label: "Short Tele (61–99mm)", maxFl: 99 },
-  { label: "Mid Tele (100–199mm)", maxFl: 199 },
-  { label: "Ultra Tele (≥200mm)", maxFl: Infinity },
-] as const;
+/* Ids are part of public `#group-focal-…` links and spell the English labels; keep them when a label changes. */
+const FOCAL_BUCKETS: ReadonlyArray<{ id: string; label: string; maxFl: number }> = [
+  { id: "ultrawide-24mm", label: msg("library.focal.ultrawide"), maxFl: 24 },
+  { id: "wide-25-39mm", label: msg("library.focal.wide"), maxFl: 39 },
+  { id: "normal-40-60mm", label: msg("library.focal.normal"), maxFl: 60 },
+  { id: "short-tele-61-99mm", label: msg("library.focal.shortTele"), maxFl: 99 },
+  { id: "mid-tele-100-199mm", label: msg("library.focal.midTele"), maxFl: 199 },
+  { id: "ultra-tele-200mm", label: msg("library.focal.ultraTele"), maxFl: Infinity },
+];
 
-const UNKNOWN_FOCAL_BUCKET = "Unknown Focal Length";
-const FOCAL_BUCKET_LABELS = [...FOCAL_BUCKETS.map(({ label }) => label), UNKNOWN_FOCAL_BUCKET];
+const UNKNOWN_FOCAL_BUCKET = { id: "unknown-focal-length", label: msg("library.focal.unknown") };
 
-function focalBucketLabel(fl: number): string {
+function focalBucketId(fl: number): string {
   // The labels name whole millimetres, so a 24.2 mm lens belongs with 24 mm.
   const rounded = Math.round(fl);
-  for (const { label, maxFl } of FOCAL_BUCKETS) {
-    if (rounded <= maxFl) return label;
+  for (const { id, maxFl } of FOCAL_BUCKETS) {
+    if (rounded <= maxFl) return id;
   }
-  return FOCAL_BUCKETS[FOCAL_BUCKETS.length - 1].label;
+  return FOCAL_BUCKETS[FOCAL_BUCKETS.length - 1].id;
 }
 
 function lensFocalRange(data: LensSummary): [number, number] | null {
@@ -92,9 +95,9 @@ function lensAperture(data: LensSummary): number | null {
 
 /** Source kinds in filter order, with their chip labels. */
 export const SOURCE_KIND_LABELS: Readonly<Record<LensSourceKind, string>> = {
-  patent: "Patents",
-  "maker-document": "Maker documents",
-  literature: "Published literature",
+  patent: msg("library.source.patent"),
+  "maker-document": msg("library.source.makerDocument"),
+  literature: msg("library.source.literature"),
 };
 export const SOURCE_KIND_ORDER = Object.keys(SOURCE_KIND_LABELS) as LensSourceKind[];
 
@@ -201,7 +204,7 @@ export function buildMountOptions(entries: CatalogLensEntry[]): MountOption[] {
       if (existing) {
         existing.count++;
       } else {
-        counts.set(mount.id, { id: mount.id, label: mount.label, count: 1 });
+        counts.set(mount.id, { id: mount.id, label: mountLabel(mount.id), count: 1 });
       }
     }
   }
@@ -220,7 +223,7 @@ export function buildImageFormatOptions(entries: CatalogLensEntry[]): ImageForma
     if (existing) {
       existing.count++;
     } else {
-      counts.set(format.id, { id: format.id, label: format.label, count: 1 });
+      counts.set(format.id, { id: format.id, label: imageFormatLabel(format.id), count: 1 });
     }
   }
   return Array.from(counts.values()).sort(
@@ -341,7 +344,7 @@ function groupByPatentParty(
   return groupByNamedParty(entries, (entry) => entry.data[field], {
     fallbackId: "unnamed",
     fallbackLabel: unnamedLabel,
-    missingLabel: "No patent metadata",
+    missingLabel: msg("common.noPatentMetadata"),
   }).map(({ id, label, items }) => ({ id, label, lenses: items }));
 }
 
@@ -353,7 +356,7 @@ function groupByPatentParty(
  * remain distinguishable in their own trailing groups.
  */
 export function groupByInventor(entries: CatalogLensEntry[]): PatentPartyGroup[] {
-  return groupByPatentParty(entries, "patentAuthors", "No named inventor");
+  return groupByPatentParty(entries, "patentAuthors", msg("common.noNamedInventor"));
 }
 
 /**
@@ -363,7 +366,7 @@ export function groupByInventor(entries: CatalogLensEntry[]): PatentPartyGroup[]
  * assignee group.
  */
 export function groupByAssignee(entries: CatalogLensEntry[]): PatentPartyGroup[] {
-  return groupByPatentParty(entries, "patentAssignees", "No named assignee or applicant");
+  return groupByPatentParty(entries, "patentAssignees", msg("common.noNamedAssignee"));
 }
 
 /**
@@ -378,22 +381,24 @@ export function groupByFocalLength(entries: CatalogLensEntry[]): PrimeZoomSectio
 
   for (const entry of entries) {
     const fl = groupingFocalLength(entry.data);
-    const label = fl !== null ? focalBucketLabel(fl) : UNKNOWN_FOCAL_BUCKET;
+    const id = fl !== null ? focalBucketId(fl) : UNKNOWN_FOCAL_BUCKET.id;
     const buckets = isZoomLens(entry.data) ? zoomBuckets : primeBuckets;
-    if (!buckets.has(label)) buckets.set(label, []);
-    buckets.get(label)!.push(entry);
+    if (!buckets.has(id)) buckets.set(id, []);
+    buckets.get(id)!.push(entry);
   }
 
   const toSections = (buckets: Map<string, CatalogLensEntry[]>): FocalSubGroup[] =>
-    FOCAL_BUCKET_LABELS.map((label) => ({ label, lenses: buckets.get(label) ?? [] })).filter(
-      (group) => group.lenses.length > 0,
-    );
+    [...FOCAL_BUCKETS, UNKNOWN_FOCAL_BUCKET]
+      .map(({ id, label }) => ({ id, label, lenses: buckets.get(id) ?? [] }))
+      .filter((group) => group.lenses.length > 0);
 
   const sections: PrimeZoomSection[] = [];
   const primeSections = toSections(primeBuckets);
-  if (primeSections.length > 0) sections.push({ label: "Primes", subGroups: primeSections });
+  if (primeSections.length > 0)
+    sections.push({ id: "primes", label: msg("library.focal.primes"), subGroups: primeSections });
   const zoomSections = toSections(zoomBuckets);
-  if (zoomSections.length > 0) sections.push({ label: "Zooms", subGroups: zoomSections });
+  if (zoomSections.length > 0)
+    sections.push({ id: "zooms", label: msg("library.focal.zooms"), subGroups: zoomSections });
   return sections;
 }
 
@@ -412,15 +417,14 @@ export function groupByPatentYear(entries: CatalogLensEntry[], direction: "asc" 
     return catalogCollator.compare(a.data.name, b.data.name);
   });
 
-  const groups = new Map<string, CatalogLensEntry[]>();
+  const groups = new Map<string, YearGroup>();
   for (const entry of sorted) {
-    const year = entry.patentYear;
-    const decade = year !== null ? `${Math.floor(year / 10) * 10}s` : "Unknown Year";
-    if (!groups.has(decade)) groups.set(decade, []);
-    groups.get(decade)!.push(entry);
+    const { id, label } = decadeGroup(entry.patentYear);
+    if (!groups.has(id)) groups.set(id, { id, label, lenses: [] });
+    groups.get(id)!.lenses.push(entry);
   }
 
-  return Array.from(groups.entries()).map(([decade, lenses]) => ({ decade, lenses }));
+  return Array.from(groups.values());
 }
 
 /**
@@ -449,9 +453,9 @@ export function groupByMount(entries: CatalogLensEntry[]): MountGroup[] {
 
   const knownGroups: MountGroup[] = Array.from(groups.entries())
     .sort(([a], [b]) => LENS_MOUNT_BY_ID[a].sortOrder - LENS_MOUNT_BY_ID[b].sortOrder)
-    .map(([id, lenses]) => ({ id, label: LENS_MOUNT_BY_ID[id].label, lenses }));
+    .map(([id, lenses]) => ({ id, label: mountLabel(id), lenses }));
 
-  if (unknown.length > 0) knownGroups.push({ id: "unknown", label: "Unknown Mount", lenses: unknown });
+  if (unknown.length > 0) knownGroups.push({ id: "unknown", label: msg("common.unknownMount"), lenses: unknown });
   return knownGroups;
 }
 
@@ -479,9 +483,9 @@ export function groupByImageFormat(entries: CatalogLensEntry[]): ImageFormatGrou
 
   const knownGroups: ImageFormatGroup[] = Array.from(groups.entries())
     .sort(([a], [b]) => IMAGE_FORMAT_BY_ID[a].sortOrder - IMAGE_FORMAT_BY_ID[b].sortOrder)
-    .map(([id, lenses]) => ({ id, label: IMAGE_FORMAT_BY_ID[id].label, lenses }));
+    .map(([id, lenses]) => ({ id, label: imageFormatLabel(id), lenses }));
 
-  if (unknown.length > 0) knownGroups.push({ id: "unknown", label: "Unknown Format", lenses: unknown });
+  if (unknown.length > 0) knownGroups.push({ id: "unknown", label: msg("common.unknownFormat"), lenses: unknown });
   return knownGroups;
 }
 

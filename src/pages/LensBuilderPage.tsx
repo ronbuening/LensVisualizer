@@ -28,6 +28,7 @@ import {
   themeModeFromDarkPreference,
 } from "../utils/theme/themePreferences.js";
 import { useActiveHoliday } from "../utils/theme/useActiveHoliday.js";
+import { FULL_VIEW_HEIGHT } from "../utils/style/styles.js";
 
 const NO_URL_UPDATE = () => {};
 
@@ -201,8 +202,10 @@ function LensBuilderEditor({
               background: theme.bg,
               color: theme.body,
               fontFamily: "'JetBrains Mono','SF Mono','Fira Code',monospace",
-              minHeight: "100vh",
-              ...(isWide ? { height: "100vh", display: "flex", flexDirection: "column", overflow: "hidden" } : {}),
+              minHeight: FULL_VIEW_HEIGHT,
+              ...(isWide
+                ? { height: FULL_VIEW_HEIGHT, display: "flex", flexDirection: "column", overflow: "hidden" }
+                : {}),
               transition: "background 0.3s,color 0.3s",
             }}
           >

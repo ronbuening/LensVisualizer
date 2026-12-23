@@ -98,7 +98,8 @@ export interface ThemeColorTokens extends ThemeInternalTokens {
   toggleActiveBorder: string;
   toggleActiveText: string;
   toggleInactiveText: string;
-  legendSwatches: [string, string, string][];
+  /** Fill, outline and what the swatch stands for, in legend order. */
+  legendSwatches: [fill: string, outline: string, id: LegendSwatchId][];
   /**
    * Categorical chart series in fixed slot order (blue, orange, green, violet, magenta), e.g. MTF frequencies.
    * Validated for color-vision separation and 3:1 contrast against `panelBg`; see agent_docs/theme_tokens.md.
@@ -141,6 +142,9 @@ export interface ThemeColorTokens extends ThemeInternalTokens {
   descTableBorder: string;
   descTableHeaderBg: string;
 }
+
+/** What a color swatch in the diagram legend stands for; `DiagramLegend` holds the words. */
+export type LegendSwatchId = "apdPatent" | "apdInferred" | "highIndex" | "midIndex" | "lowIndex";
 
 /** Complete theme: color tokens + closure-based computed functions */
 export interface Theme extends ThemeColorTokens {

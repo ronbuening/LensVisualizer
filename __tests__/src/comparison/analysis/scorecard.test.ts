@@ -15,7 +15,6 @@ import {
   vignettingOverlaySpec,
 } from "../../../../src/comparison/analysis/tabOverlays.js";
 import {
-  WORKING_F_NUMBER_AXIAL_PLANE_REASON,
   computeOpticalSummary,
   createAnalysisComputationContext,
   computeFocusBreathingSeries,
@@ -98,10 +97,12 @@ describe("comparison scorecard rows", () => {
     expect(formatScorecardDelta(telephoto)).toBe("—");
     expect(rows.find((row) => row.id === "workingFNumber")!.reasons?.a).toBe("The axial marginal ray is vignetted.");
     const tilted = buildScorecardRows(
-      summary({ workingFNumber: { status: "unavailable", reason: WORKING_F_NUMBER_AXIAL_PLANE_REASON } }),
+      summary({ workingFNumber: { status: "unavailable", reason: "axial-plane-working-f-number" } }),
       base,
     );
-    expect(tilted.find((row) => row.id === "workingFNumber")!.reasons?.a).toBe(WORKING_F_NUMBER_AXIAL_PLANE_REASON);
+    expect(tilted.find((row) => row.id === "workingFNumber")!.reasons?.a).toBe(
+      "Working f-number requires an axial image plane on a folded optical path.",
+    );
 
     // A summary still on its way marks every row pending rather than empty.
     expect(buildScorecardRows(null, base).every((row) => row.pending && row.a === null && row.delta === null)).toBe(
@@ -196,8 +197,8 @@ describe("comparison scorecard rows", () => {
       delta: null,
     });
 
-    const zone = { value: 16.8, basis: "zone mean", coverage: toHalf.coverage };
-    const chief = { value: 23.9, basis: "chief ray", coverage: toEdge.coverage };
+    const zone = { value: 16.8, basis: "zone-mean", coverage: toHalf.coverage } as const;
+    const chief = { value: 23.9, basis: "chief-ray", coverage: toEdge.coverage } as const;
     expect(buildScorecardRow("lateral", "Max lateral color", [zone, chief], "um")).toMatchObject({
       label: "Max lateral color (A zone mean to 50%, B chief ray to 100% of its half-field)",
       a: 16.8,

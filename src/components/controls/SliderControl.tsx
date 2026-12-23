@@ -20,6 +20,8 @@ interface SliderControlProps {
   displayValueStyle?: React.CSSProperties;
   /** Secondary reading shown small beside the value, e.g. a marketed figure. */
   displayNote?: string;
+  /** Sets a long note on a line of its own under the value. */
+  noteBelow?: boolean;
   value: number;
   step: number;
   min?: number;
@@ -54,6 +56,7 @@ export default function SliderControl({
   displayValue,
   displayValueStyle,
   displayNote,
+  noteBelow = false,
   value,
   step,
   min = 0,
@@ -117,10 +120,24 @@ export default function SliderControl({
             }
       }
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: noteBelow ? "4px 10px" : 10,
+          marginBottom: 8,
+          ...(noteBelow && { flexWrap: "wrap" }),
+        }}
+      >
         <span style={{ ...SLIDER_LABEL, color: t.label, minWidth: labelMinWidth }}>{label}</span>
         <span style={{ ...SLIDER_VALUE_BASE, color: t.focusDist, ...displayValueStyle }}>{displayValue}</span>
-        {displayNote && <span style={{ fontSize: 9.5, color: t.desc, whiteSpace: "nowrap" }}>{displayNote}</span>}
+        {displayNote && (
+          <span
+            style={{ fontSize: 9.5, color: t.desc, minWidth: 0, ...(noteBelow && { order: 1, flexBasis: "100%" }) }}
+          >
+            {displayNote}
+          </span>
+        )}
         {action && <span style={{ marginLeft: "auto", display: "flex", alignItems: "center" }}>{action}</span>}
         {collapsible && (
           <CollapseButton

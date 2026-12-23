@@ -10,6 +10,7 @@ import { formatDist } from "../../first-order/format.js";
 import { isFiniteOnlyFocus, isFixedFocus } from "../../state/focusDistance.js";
 import type { PreparedGeometry } from "../../types.js";
 import type { AnalysisRequest } from "../request.js";
+import type { SummaryUnavailableReason } from "../reasons.js";
 
 /**
  * Read the current EFL using the prepared request's controls.
@@ -27,9 +28,7 @@ export interface BreathingSample {
   distanceLabel: string;
 }
 
-const FOLDED_BREATHING_REASON = "Focus breathing needs a first-order solve this folded path does not have yet.";
-
-type BreathingUnavailable = { reason: typeof FOLDED_BREATHING_REASON };
+type BreathingUnavailable = { reason: Extract<SummaryUnavailableReason, "breathing-folded-path"> };
 
 const SAMPLE_COUNT = 21;
 
@@ -51,12 +50,12 @@ export function foldedBreathingAtState(
   state: PreparedGeometry,
   currentEFL = foldedEFLAtState(state),
 ): { referenceEFL: number; percent: number } | BreathingUnavailable {
-  if (currentEFL === null) return { reason: FOLDED_BREATHING_REASON };
+  if (currentEFL === null) return { reason: "breathing-folded-path" };
   const referenceEFL =
     state.focusT === 0 && state.aberrationT === 0
       ? currentEFL
       : foldedEFLAtState(prepareState(state.lens, 0, state.zoomT, 0));
-  if (referenceEFL === null || Math.abs(referenceEFL) <= 1e-9) return { reason: FOLDED_BREATHING_REASON };
+  if (referenceEFL === null || Math.abs(referenceEFL) <= 1e-9) return { reason: "breathing-folded-path" };
   return { referenceEFL, percent: (100 * (currentEFL - referenceEFL)) / referenceEFL };
 }
 
@@ -80,7 +79,7 @@ export function computeFocusBreathingSeries(request: AnalysisRequest): Breathing
         ? eflAtZoom(zoomT, L)
         : L.EFL;
   if (referenceEFL === null || (folded && Math.abs(referenceEFL) <= 1e-9)) {
-    return { reason: FOLDED_BREATHING_REASON };
+    return { reason: "breathing-folded-path" };
   }
   const points = new Set<number>([0, 1, currentFocusT]);
   for (let i = 0; i < SAMPLE_COUNT; i++) points.add(i / (SAMPLE_COUNT - 1));
@@ -89,7 +88,7 @@ export function computeFocusBreathingSeries(request: AnalysisRequest): Breathing
   for (const focusT of [...points].sort((a, b) => a - b)) {
     const pointState = prepareState(lens, focusT, zoomT, 0);
     const efl = folded ? (focusT === 0 ? referenceEFL : foldedEFLAtState(pointState)) : eflAtPreparedState(pointState);
-    if (efl === null) return { reason: FOLDED_BREATHING_REASON };
+    if (efl === null) return { reason: "breathing-folded-path" };
     samples.push({
       focusT,
       efl,

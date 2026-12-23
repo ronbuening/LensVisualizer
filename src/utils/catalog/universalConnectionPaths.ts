@@ -3,6 +3,7 @@ import {
   type UniversalRelationshipEdge,
   type UniversalRelationshipGraph,
 } from "./universalRelationshipGraph.js";
+import { msg } from "../../i18n/mapMsg.js";
 
 export interface UniversalConnectionPath {
   nodeIds: string[];
@@ -85,11 +86,5 @@ export function universalConnectionDescription(
 ): string {
   const from = names.get(edge.from) ?? edge.from;
   const to = names.get(edge.to) ?? edge.to;
-  if (edge.kind === "authorship") return `${to} is a named inventor on ${from}`;
-  if (edge.kind === "assignment") return `${from} is assigned to ${to}`;
-  if (edge.kind === "successor") return `${from} is a successor of ${to}`;
-  if (edge.kind === "acquisition") return `${from} was acquired by ${to}`;
-  if (edge.kind === "subsidiary") return `${from} is a subsidiary of ${to}`;
-  if (edge.kind === "family") return `${from} belongs to the ${to} corporate family`;
-  return `${from} is grouped under catalog maker ${to}`;
+  return msg(`maps.step.${edge.kind}`, { from, to });
 }

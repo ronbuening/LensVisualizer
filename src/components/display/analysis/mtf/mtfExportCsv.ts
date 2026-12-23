@@ -1,7 +1,12 @@
-/** Contextual view/all-sample downloads reuse the chart's numerical disclosure policy. */
+/**
+ * Contextual view/all-sample downloads reuse the chart's numerical disclosure policy. Every language's page writes the
+ * same English files, so a script or a second reader finds the same columns and values.
+ */
+import { ENGLISH_WORDS } from "../../../../i18n/viewerMsg.js";
 import type { MtfSweepSample, MtfFieldResult, MtfResult } from "../../../../types/mtf.js";
 import type { MtfChartView, MtfFrequencyField } from "../../../../utils/state/mtfPreferences.js";
 import { mtfCsv } from "./mtfCsv.js";
+import { mtfErrorText, mtfLimitationText, mtfNoteText, mtfNotesText } from "./mtfNoteText.js";
 import {
   mtfFrequencyFields,
   mtfSweepPointStatus,
@@ -33,7 +38,11 @@ function textCell(value: string): string {
 }
 
 function notes(field: MtfFieldResult | undefined): string {
-  return field ? [...field.notes, field.message].filter(Boolean).join("; ") : "";
+  return field
+    ? [...field.notes.map((note) => mtfNoteText(note, ENGLISH_WORDS)), mtfNotesText(field.message, ENGLISH_WORDS)]
+        .filter(Boolean)
+        .join("; ")
+    : "";
 }
 
 /**
@@ -135,10 +144,10 @@ export function mtfSweepCsv(
           result?.focus?.appliedShiftMm ?? "",
           textCell(
             [
-              sample.error,
-              notes(field) || result?.support.message || "",
-              ...(sample.limitations ?? []).map(({ text }) => text),
-              ...(sample.notes ?? []),
+              sample.error && mtfErrorText(sample.error, ENGLISH_WORDS),
+              notes(field) || mtfNotesText(result?.support.message ?? [], ENGLISH_WORDS),
+              ...(sample.limitations ?? []).map((limitation) => mtfLimitationText(limitation, ENGLISH_WORDS)),
+              ...(sample.notes ?? []).map((note) => mtfNoteText(note, ENGLISH_WORDS)),
             ]
               .filter(Boolean)
               .join("; "),

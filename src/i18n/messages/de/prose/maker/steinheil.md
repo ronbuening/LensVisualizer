@@ -1,0 +1,12 @@
+---
+translatedFrom: f5707d45
+notableDesigns: Periskop, Aplanat, Antiplanet, Orthostigmat, Triplar, Unofocal, Cassar, Quinar, Culminar
+---
+
+Carl August von Steinheil (1801–1870), Astronom, Physiker und Pionier der Telegrafie, meldete im März 1855 in Schwabing bei München die Optische und astronomische Werkstätte C. A. Steinheil an. Die optischen Berechnungen führte größtenteils sein Sohn Hugo Adolph Steinheil (1832–1893) aus; der ältere Sohn Eduard trat 1860 ein und leitete die technische und kaufmännische Seite. 1862 zog die Werkstätte nach München. 1865 zog sich Carl August zurück, und Adolph kaufte das Geschäft und teilte es mit Eduard; ab dem 1. Januar 1868 firmierte es als C. A. Steinheil Söhne.
+
+Mit den Methoden der Strahlenberechnung von Philipp Ludwig von Seidel brachte die Firma 1865 das Periskop heraus, ein nahezu verzeichnungsfreies Weitwinkelobjektiv aus zwei einfachen Kronglasmenisken um eine Mittelblende. 1866 folgte Adolph Steinheils Aplanat, der dasselbe symmetrische Prinzip mit achromatisierten Gliedern umsetzte. Der Aplanat gewann 1867 auf der Pariser Ausstellung eine Goldmedaille; bis 1896 folgten Ausführungen für Weitwinkel-, Reproduktions- und Porträtaufnahmen. 1881 führte Adolph den Antiplaneten ein. Im März 1893 stellte die Firma den sechslinsigen Anastigmaten Orthostigmat fertig. C. P. Goerz hatte jedoch drei Monate zuvor eine ähnliche Konstruktion angemeldet, und das deutsche Patent verzögerte sich; deshalb wurde das Objektiv zuerst in einer Pariser Zweigniederlassung gefertigt, der 1895 eröffneten C. A. Steinheil fils.
+
+Adolph starb im November 1893, und sein Sohn Rudolf Steinheil (1865–1930), seit 1890 Mitinhaber, führte die Firma weiter. 1896 ging der Orthostigmat Typ II in Produktion, gefolgt vom Porträtobjektiv Triplar, dem vierlinsigen Unofocal, ab 1919 dem Triplet Cassar und 1925 dem Quinar; daneben entstanden große Objektive für Sternwarten und Spektrografen. Nach Rudolfs Tod ging die Firma an seine fünf Töchter über und wurde 1937 zur Optische Werke C. A. Steinheil Söhne GmbH. Zum Nachkriegsprogramm gehörten Ferngläser, Spektrografen, die Kleinbildkamera Casca und die Culminar-Objektive.
+
+1962 kaufte die US-amerikanische Elgeet Optical Company eine Mehrheitsbeteiligung und verkaufte sie 1963 an Lear Siegler. Ab 1968 wurde das Unternehmen als Steinheil-Lear Siegler AG neu organisiert, zog bis Ende 1969 nach Ismaning und konzentrierte sich auf Militär-, Vermessungs- und Industrieoptik. 1987 kaufte British Aerospace das Unternehmen als Steinheil Optronik und schloss es 1995.

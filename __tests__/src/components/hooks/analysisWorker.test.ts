@@ -200,7 +200,7 @@ describe("analysis worker scheduler", () => {
       expect.objectContaining({
         name: "AnalysisSectionUnavailableError",
         section: "coma",
-        message: "Coma analysis requires an axial image plane on a folded optical path.",
+        message: "axial-plane-coma",
       }),
     );
     expect(compute).not.toHaveBeenCalled();
@@ -230,7 +230,7 @@ describe("analysis worker scheduler", () => {
             available: false,
             mode: "unavailable",
             unsupportedPath: "folded-clear",
-            reason: "Fixture refusal",
+            reason: "obstructed-stop",
           }
         : availability;
     });
@@ -243,7 +243,7 @@ describe("analysis worker scheduler", () => {
     expect(() => handle({ method, state })).toThrow(
       expect.objectContaining({
         name: "AnalysisSectionUnavailableError",
-        message: "Fixed-sensor field analysis is not available for this optical path while tilt or shift is active.",
+        message: "field-moved-path",
       }),
     );
   });
@@ -257,9 +257,7 @@ describe("analysis worker scheduler", () => {
     };
     const compute = vi.spyOn(analysisJobs, "computeSphericalAberration");
     const spherical = job(1, "computeSphericalAberration", 0);
-    expect(() => handleLens(2)(spherical)).toThrow(
-      "This analysis section is not available for a centrally obstructed stop yet.",
-    );
+    expect(() => handleLens(2)(spherical)).toThrow("obstructed-stop");
     expect(compute).not.toHaveBeenCalled();
     handleLens(0)(spherical);
     expect(compute).toHaveBeenCalledOnce();
@@ -278,7 +276,7 @@ describe("analysis worker scheduler", () => {
               available: false,
               mode: "unavailable",
               unsupportedPath: "folded-annular",
-              reason: "Fixture refusal",
+              reason: "obstructed-stop",
             }
           : availability;
       });
@@ -305,7 +303,7 @@ describe("analysis worker scheduler", () => {
     });
     const preparedState = prepareRuntimeState(lens, 0, 0);
     const handle = createAnalysisJobHandler(buildCanonicalLens(structuredClone(canonicalLensFromRuntime(lens))));
-    const message = "Not available for finite-focus lenses yet: this analysis traces an object at infinity.";
+    const message = "finite-focus";
     const methods = [
       "computeSphericalAberration",
       "computeFieldCurvatureBundle",

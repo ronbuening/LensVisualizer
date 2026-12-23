@@ -37,6 +37,7 @@ import {
 import { computeFieldGeometryAtState, entrancePupilAtState } from "../../optics/fieldGeometry.js";
 import type { RuntimeLens, ElementShape, CoordinateTransforms, ImageSurfaceSection } from "../../types/optics.js";
 import type { LensMovementTransform, ResolvedLensMovement } from "../../optics/perspective.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface UseLensComputationParams {
   lensKey: string;
@@ -314,7 +315,7 @@ export default function useLensComputation({
         /* With modeled rear plates a lens gap can end at a plate rather than the sensor. That is the last lens
            gap for an ordinary lens, and the host's last gap when a lens-side plate sits ahead of a teleconverter. */
         const toPlate = L.S[idx + 1]?.synthetic !== undefined;
-        return { label: toPlate ? `${label} (to plate)` : label, val };
+        return { label: toPlate ? msg("viewer.gapToPlate", { gap: label }) : label, val };
       })
     : [];
   const aberrationReadouts: VarReadout[] = L?.aberrationControl

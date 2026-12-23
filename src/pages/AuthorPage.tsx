@@ -30,7 +30,9 @@ import { H1_STYLE, STICKY_NAV_SCROLL_MARGIN } from "../utils/style/pageStyles.js
 import { countSuffix, panelCard, toggleBtn, toggleGroup } from "../utils/style/styles.js";
 import { patentPartyGroupAnchorId } from "./lensIndex/groupAnchors.js";
 import type { Theme } from "../types/theme.js";
-import { pluralize, textRun } from "../utils/text.js";
+import { textRun } from "../utils/text.js";
+import { msg } from "../i18n/msg.js";
+import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
 
 interface PatentCardProps {
   patent: AuthorPatent;
@@ -54,11 +56,16 @@ function AuthorBiographySection({ biography, theme: t }: AuthorBiographySectionP
       }}
     >
       <h2 id="author-biography-heading" style={{ color: t.title, fontSize: "1rem", margin: "0 0 0.55rem" }}>
-        Biography
+        {msg("pages.authors.biography")}
       </h2>
-      <p style={{ color: t.body, fontSize: "0.8rem", lineHeight: 1.7, margin: "0 0 0.65rem" }}>{biography.summary}</p>
+      <p
+        lang={ENGLISH_CONTENT_LANG}
+        style={{ color: t.body, fontSize: "0.8rem", lineHeight: 1.7, margin: "0 0 0.65rem" }}
+      >
+        {biography.summary}
+      </p>
       <p style={{ color: t.label, fontSize: "0.68rem", lineHeight: 1.6, margin: 0 }}>
-        <span>{textRun("Sources:", " ")}</span>
+        <span>{msg("pages.author.sources")}</span>
         {biography.sources.map((source, index) => (
           <span key={source.url}>
             <span>{index > 0 && " · "}</span>
@@ -96,11 +103,12 @@ function PatentCard({ patent, currentAuthor, theme: t }: PatentCardProps) {
       </h3>
       {patent.assignees.length > 0 && (
         <p style={{ color: t.muted, fontSize: "0.72rem", margin: "0.2rem 0" }}>
-          {textRun("Assignee: ", patent.assignees.join(", "))}
+          {msg("pages.patent.assignees", { names: patent.assignees.join(", ") })}
         </p>
       )}
       <p style={{ color: t.muted, fontSize: "0.72rem", margin: "0.2rem 0 0.55rem" }}>
-        Inventors: <InventorLinks names={patent.authors} currentAuthor={currentAuthor} theme={t} />
+        {msg("pages.patent.inventors")}
+        <InventorLinks names={patent.authors} currentAuthor={currentAuthor} theme={t} />
       </p>
       <PatentLensList
         lenses={patent.lenses}
@@ -128,7 +136,7 @@ export default function AuthorPage() {
   const biography = getAuthorBiography(author.name);
   const route = `/authors/${author.slug}`;
   const canonicalURL = `${SITE_URL}${route}`;
-  const seoDescription = `Explore ${patents.length} optical ${pluralize(patents.length, "patent")} credited to ${author.name}, with links to related interactive lens diagrams.`;
+  const seoDescription = msg("pages.author.description", { count: patents.length, author: author.name });
   const isThinBibliographicPage = !biography && patents.length === 1 && author.lensKeys.length === 1;
   const anchorRole = groupMode === "assignee" ? "assignee" : "author";
 
@@ -138,22 +146,26 @@ export default function AuthorPage() {
 
   return (
     <StaticPageShell
-      breadcrumbs={[{ label: "Home", to: "/" }, { label: "Authors", to: "/authors/" }, { label: author.name }]}
+      breadcrumbs={[
+        { label: msg("nav.home"), to: "/" },
+        { label: msg("nav.authors"), to: "/authors/" },
+        { label: author.name },
+      ]}
       seo={
         <SEOHead
-          title={`${author.name} — Lens Patent Author | ${SITE_NAME}`}
+          title={`${msg("pages.author.title", { author: author.name })} | ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={canonicalURL}
           robots={isThinBibliographicPage ? "noindex,follow" : undefined}
           jsonLd={[
             collectionPageJsonLd({
-              name: `${author.name} Patents`,
+              name: msg("pages.author.patentsName", { author: author.name }),
               description: seoDescription,
               url: canonicalURL,
               route,
             }),
             itemListJsonLd({
-              name: `${author.name} Lens Patents`,
+              name: msg("pages.author.lensPatentsName", { author: author.name }),
               url: canonicalURL,
               items: patents.flatMap((patent) =>
                 patent.lenses.map((lens) => ({
@@ -163,8 +175,8 @@ export default function AuthorPage() {
               ),
             }),
             breadcrumbJsonLd([
-              { name: "Home", url: SITE_URL },
-              { name: "Authors", url: `${SITE_URL}/authors` },
+              { name: msg("nav.home"), url: SITE_URL },
+              { name: msg("nav.authors"), url: `${SITE_URL}/authors` },
               { name: author.name, url: canonicalURL },
             ]),
           ]}
@@ -175,16 +187,10 @@ export default function AuthorPage() {
         <>
           <h1 style={{ ...H1_STYLE, marginBottom: "0.35rem" }}>{author.name}</h1>
           <p style={{ color: t.muted, fontSize: "0.8rem", lineHeight: 1.5, marginBottom: "0.4rem" }}>
-            {textRun(
-              patents.length,
-              " related ",
-              pluralize(patents.length, "patent"),
-              " across ",
-              author.lensKeys.length,
-              " interactive lens ",
-              pluralize(author.lensKeys.length, "diagram"),
-              ".",
-            )}
+            {msg("pages.author.summary", {
+              count: patents.length,
+              diagrams: msg("pages.diagramCount", { count: author.lensKeys.length }),
+            })}
           </p>
           {biography && <AuthorBiographySection biography={biography} theme={t} />}
           <p style={{ marginBottom: "1rem" }}>
@@ -192,13 +198,13 @@ export default function AuthorPage() {
               to={`/relationships/#focus=author:${author.slug}`}
               style={{ color: t.descLinkColor, textDecoration: "none", fontSize: "0.75rem" }}
             >
-              View in relationship map →
+              {msg("pages.author.mapLink")}
             </Link>
           </p>
 
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1.25rem" }}>
             <span style={{ color: t.label, fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.08em" }}>
-              Group by
+              {msg("pages.author.groupBy")}
             </span>
             <div style={toggleGroup(t)}>
               <button
@@ -207,7 +213,7 @@ export default function AuthorPage() {
                 onClick={() => setGroupMode("assignee")}
                 style={toggleBtn(t, groupMode === "assignee")}
               >
-                Assignee
+                {msg("pages.author.byAssignee")}
               </button>
               <button
                 type="button"
@@ -215,7 +221,7 @@ export default function AuthorPage() {
                 onClick={() => setGroupMode("coauthor")}
                 style={toggleBtn(t, groupMode === "coauthor", { hasRightBorder: false })}
               >
-                Co-authors
+                {msg("pages.author.byCoauthor")}
               </button>
             </div>
           </div>
@@ -223,8 +229,10 @@ export default function AuthorPage() {
           <SidebarLayout
             sidebar={
               <LinkListSidebar
-                title={groupMode === "assignee" ? "Assignees" : "Co-authors"}
-                ariaLabel={`${groupMode === "assignee" ? "Assignee" : "Co-author"} sections`}
+                title={groupMode === "assignee" ? msg("library.groupTitle.assignee") : msg("pages.author.byCoauthor")}
+                ariaLabel={
+                  groupMode === "assignee" ? msg("pages.author.assigneeSections") : msg("pages.author.coauthorSections")
+                }
                 items={groups.map((group) => ({
                   id: group.id,
                   label: `${group.label} (${group.patents.length})`,

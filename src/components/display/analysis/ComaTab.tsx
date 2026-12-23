@@ -19,7 +19,8 @@ import MeridionalComaSection from "./aberrations/MeridionalComaSection.js";
 import SagittalComaSection from "./aberrations/SagittalComaSection.js";
 import useComaData from "./aberrations/useComaData.js";
 import PerspectiveComaAnalysis from "./perspective/PerspectiveComaAnalysis.js";
-import { textRun } from "../../../utils/text.js";
+import { msg } from "../../../i18n/viewerMsg.js";
+import { sentences } from "../../../i18n/lists.js";
 
 export type ComaDetailFieldSelection = "default" | 0.25 | 0.5 | 0.75 | 1;
 export type ComaSectionId = "preview" | "meridional" | "sagittal";
@@ -34,7 +35,7 @@ export interface ComaSharedState {
 export const ComaSharedStateContext = createContext<ComaSharedState | null>(null);
 
 const COMA_DETAIL_FIELD_OPTIONS: Array<{ value: ComaDetailFieldSelection; label: string }> = [
-  { value: "default", label: "Default" },
+  { value: "default", label: msg("coma.detailDefault") },
   { value: 0.25, label: "25%" },
   { value: 0.5, label: "50%" },
   { value: 0.75, label: "75%" },
@@ -70,7 +71,7 @@ export default function ComaTab(props: ComaTabProps) {
         {perspectiveResult ? (
           <PerspectiveComaAnalysis result={perspectiveResult} t={t} />
         ) : (
-          <div style={{ color: t.muted, fontSize: 10 }}>Movement-aware coma analysis is unavailable.</div>
+          <div style={{ color: t.muted, fontSize: 10 }}>{msg("coma.unavailable")}</div>
         )}
       </div>
     );
@@ -144,18 +145,12 @@ function CenteredComaTab({
 
         {L.isFoldedOptics || annular ? (
           <div style={{ color: t.muted, lineHeight: 1.5 }}>
-            {textRun(
-              annular
-                ? "The coma centre is the mean image point of two opposite rays at the annulus reference zone. Fields are unavailable wherever either reference ray is lost. "
-                : null,
-              L.isFoldedOptics ? "Rays that leave the design path are excluded as off-path. " : null,
-              L.isFoldedOptics && annular
-                ? "The model uses the authored blocker as its central obstruction. A ray may be excluded as off-path where the real secondary would have blocked it. "
-                : null,
-              L.isFoldedOptics && !isInfinityFocus(L, focusT)
-                ? "The object is still at infinity at this focus setting. The ray fans and spot footprints include defocus."
-                : null,
-            )}
+            {sentences([
+              annular && msg("coma.noteAnnulus"),
+              L.isFoldedOptics && msg("coma.noteOffPath"),
+              L.isFoldedOptics && annular && msg("coma.noteBlocker"),
+              L.isFoldedOptics && !isInfinityFocus(L, focusT) && msg("coma.noteInfinity"),
+            ])}
           </div>
         ) : null}
 
@@ -202,11 +197,11 @@ export function ComaDetailFieldControl({ value, onChange, defaultLabel, t }: Com
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
       <span style={{ color: t.muted, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase" }}>
-        Detailed fan field
+        {msg("coma.detailField")}
       </span>
       <div
         role="group"
-        aria-label="Detailed coma fan field"
+        aria-label={msg("coma.detailFieldLabel")}
         style={{
           display: "inline-flex",
           flexWrap: "wrap",
@@ -239,8 +234,8 @@ export function ComaDetailFieldControl({ value, onChange, defaultLabel, t }: Com
               }}
               title={
                 option.value === "default"
-                  ? `Use this lens's authored off-axis field (${defaultLabel})`
-                  : `Use ${option.label} of the current half-field`
+                  ? msg("coma.detailDefaultTitle", { field: defaultLabel })
+                  : msg("coma.detailFieldTitle", { field: option.label })
               }
             >
               {option.label}
@@ -249,7 +244,7 @@ export function ComaDetailFieldControl({ value, onChange, defaultLabel, t }: Com
         })}
       </div>
       <span style={{ color: t.muted, fontSize: 9, fontVariantNumeric: "tabular-nums" }}>
-        {textRun("default ", defaultLabel)}
+        {msg("coma.detailDefaultIs", { field: defaultLabel })}
       </span>
     </div>
   );

@@ -4,6 +4,7 @@
 
 import type { Theme } from "../../types/theme.js";
 import useMediaQuery from "../../utils/useMediaQuery.js";
+import { msg } from "../../i18n/msg.js";
 
 interface HeroSectionProps {
   theme: Theme;
@@ -43,7 +44,7 @@ export default function HeroSection({ theme: t, brandMarkSrc, useDarkBrandFrame 
         >
           <img
             src={brandMarkSrc}
-            alt="Surface & Stop lens mark"
+            alt={msg("home.logoAlt")}
             style={{
               display: "block",
               width: "100%",
@@ -75,7 +76,7 @@ export default function HeroSection({ theme: t, brandMarkSrc, useDarkBrandFrame 
               fontWeight: 500,
             }}
           >
-            Interactive Camera Lens Cross-Section Visualizer
+            {msg("home.tagline")}
           </p>
           <p
             style={{
@@ -86,8 +87,7 @@ export default function HeroSection({ theme: t, brandMarkSrc, useDarkBrandFrame 
               lineHeight: 1.6,
             }}
           >
-            Explore real camera lens designs built from optical patent data. Trace rays through multi-element systems,
-            adjust focus and aperture in real time, inspect individual elements, and analyze chromatic aberrations.
+            {msg("home.intro")}
           </p>
         </div>
       </div>

@@ -48,6 +48,7 @@ import { foldedHitOrderLabelsForDisplay } from "../../optics/diagramGeometry.js"
 import { isHeavyLensForRayWork } from "../../optics/optics.js";
 import { normalizePanelId, selectedElementKeyForPanel } from "../../types/state.js";
 import { lensSystemKey } from "../../utils/catalog/teleconverterCatalog.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface LensDiagramPanelProps {
   lensKey: string;
@@ -527,21 +528,21 @@ function DiagramPanelContent({
           error={buildError}
           lensKey={reportKey}
           component="LensDiagramPanel (buildLens)"
-          title="Failed to build lens"
+          title={msg("viewer.error.build")}
         />
       ) : shapeError ? (
         <LensDiagramErrorState
           error={shapeError}
           lensKey={reportKey}
           component="LensDiagramPanel (element shapes)"
-          title="Failed to compute lens element shapes"
+          title={msg("viewer.error.shapes")}
         />
       ) : rayError ? (
         <LensDiagramErrorState
           error={rayError}
           lensKey={reportKey}
           component="LensDiagramPanel (ray tracing)"
-          title="Ray tracing failed"
+          title={msg("viewer.error.rays")}
         />
       ) : L ? (
         <LensDiagramLoadedState
