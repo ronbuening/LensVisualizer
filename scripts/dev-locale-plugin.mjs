@@ -17,7 +17,7 @@ export function devLocalePlugin() {
         const messages = (await server.ssrLoadModule(`/src/i18n/messages/${locale}/index.ts`))[locale];
         return {
           html: html.replace('<html lang="en">', htmlTag(locale)),
-          tags: [{ tag: "script", children: messagesScript(messages), injectTo: "head-prepend" }],
+          tags: [{ tag: "script", children: messagesScript("__SITE_MESSAGES__", messages), injectTo: "head-prepend" }],
         };
       },
     },

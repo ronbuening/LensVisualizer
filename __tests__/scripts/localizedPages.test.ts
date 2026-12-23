@@ -16,16 +16,20 @@ describe("translated pages of a build", () => {
   });
 
   it("gives a shell rule to every other pattern, and none that could hide a prerendered page", () => {
-    expect(shellRules(["/", "/authors", "/authors/:author", "/mounts"], "ja")).toEqual([
+    const manifestPaths = ["/", "/authors", "/authors/:author", "/mounts", "/lens/:slug"];
+    expect(shellRules({ manifestPaths, viewerPaths: ["/lens/:slug"] }, "ja")).toEqual([
       "/ja/authors/:author /ja/app-shell/ 200",
       "/ja/authors/:author/ /ja/app-shell/ 200",
       "/ja/mounts /ja/app-shell/ 200",
       "/ja/mounts/ /ja/app-shell/ 200",
+      "/ja/lens/:slug /ja/viewer-shell/ 200",
+      "/ja/lens/:slug/ /ja/viewer-shell/ 200",
     ]);
   });
 
   it("puts static rules ahead of the existing file, whose first dynamic rule makes every later rule count as one", () => {
-    const lines = redirectsWithShellRules("/old /new/ 301\n/compare/* / 200\n", ["/mounts", "/lens/:slug"]).split("\n");
+    const patterns = { manifestPaths: ["/mounts", "/lens/:slug"], viewerPaths: ["/lens/:slug"] };
+    const lines = redirectsWithShellRules("/old /new/ 301\n/compare/* / 200\n", patterns).split("\n");
     const at = (start: string) => lines.findIndex((line) => line.startsWith(start));
     expect(at("/ja/mounts ")).toBeLessThan(at("/old "));
     expect(at("/ja/lens/:slug ")).toBeGreaterThan(at("/compare/* "));

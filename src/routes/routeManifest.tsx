@@ -13,6 +13,9 @@
  * fetches one prescription per lens, and the page reads them synchronously, so
  * the client router awaits `preload` before it commits the route. The SSR
  * entry has every prescription in memory and never calls it.
+ *
+ * A page that contains the lens viewer is marked `viewer`: its translated text
+ * comes in a second script, which has to be there before the page's modules run.
  */
 
 import type { ComponentType } from "react";
@@ -21,6 +24,8 @@ import { ENABLE_LENS_BUILDER } from "../utils/featureFlags.js";
 export interface RouteManifestEntry {
   path: string;
   load: () => Promise<{ default: ComponentType }>;
+  /** The page reads messages through `viewerMsg.ts`. */
+  viewer?: true;
   /** Fetch what the page reads synchronously for these route params and this URL. */
   preload?: (params: Readonly<Record<string, string | undefined>>, url: URL) => Promise<unknown>;
 }
@@ -35,6 +40,7 @@ const routeManifest: RouteManifestEntry[] = [
         {
           path: "/lens-builder",
           load: () => import("../pages/LensBuilderPage.js"),
+          viewer: true as const,
           /* `from` names the catalog lens a new draft is copied from. */
           preload: async (_params: unknown, url: URL) =>
             (await lensCatalog()).loadLenses(url.searchParams.getAll("from")),
@@ -46,11 +52,13 @@ const routeManifest: RouteManifestEntry[] = [
   {
     path: "/lens/:slug",
     load: () => import("../pages/LensPage.js"),
+    viewer: true,
     preload: async ({ slug }) => (await lensCatalog()).loadViewerLenses([slug]),
   },
   {
     path: "/compare/:slugA/:slugB",
     load: () => import("../pages/ComparePage.js"),
+    viewer: true,
     preload: async ({ slugA, slugB }) => (await lensCatalog()).loadViewerLenses([slugA, slugB]),
   },
   { path: "/makers", load: () => import("../pages/MakersIndexPage.js") },

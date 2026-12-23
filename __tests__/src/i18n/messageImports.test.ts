@@ -60,13 +60,25 @@ describe("worker imports", () => {
 });
 
 describe("viewer text", () => {
-  const VIEWER_PAGES = ["LensPage.tsx", "ComparePage.tsx", "LensBuilderPage.tsx"];
-  const pages = readdirSync(join(SRC, "pages")).filter((file) => file.endsWith("Page.tsx"));
+  const chainFrom = (file: string) => importChain(join(SRC, file), join(SRC, "i18n/viewerMsg.ts"));
+  /** Page files of the route manifest, by whether the manifest marks them as containing the viewer. */
+  const manifest = readFileSync(join(SRC, "routes/routeManifest.tsx"), "utf8");
+  const routes = [...manifest.matchAll(/import\("\.\.\/pages\/(\w+)\.js"\),?(\s*viewer: true)?/g)];
+  const pagesWhere = (viewer: boolean) =>
+    routes.filter((route) => !!route[2] === viewer).map((route) => `pages/${route[1]}.tsx`);
 
-  it.each(["main.tsx", ...pages.filter((file) => !VIEWER_PAGES.includes(file)).map((file) => `pages/${file}`)])(
-    "does not load with %s",
-    (file) => {
-      expect(importChain(join(SRC, file), join(SRC, "i18n/viewerMsg.ts"))).toBeNull();
-    },
-  );
+  /* The catalog is loaded beside a viewer page, so it may run before the viewer's translation is there. */
+  it.each(["main.tsx", "utils/catalog/lensCatalog.ts", ...pagesWhere(false)])("does not load with %s", (file) => {
+    expect(chainFrom(file)).toBeNull();
+  });
+
+  it.each(pagesWhere(true))("is loaded ahead of %s, which the route manifest marks as a viewer page", (file) => {
+    expect(chainFrom(file)).not.toBeNull();
+  });
+
+  it("covers every page", () => {
+    const pages = readdirSync(join(SRC, "pages")).filter((file) => file.endsWith("Page.tsx"));
+    expect(routes.map((route) => `${route[1]}.tsx`).sort()).toEqual(pages.sort());
+    expect(pagesWhere(true)).toHaveLength(3);
+  });
 });

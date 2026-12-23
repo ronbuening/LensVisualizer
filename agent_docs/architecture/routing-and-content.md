@@ -144,7 +144,7 @@ The app uses React Router 8 with client-side routing plus static prerendering fo
 - `/compare/:slugA/:slugB` is routeable and SSR-capable, but it is intentionally excluded from the generated concrete
   route list and prerender coverage check because arbitrary comparison pairs are noindex client/deep-link pages.
 - Each translation is prerendered by a child process of the same script, for the routes it has translated pages for;
-  every other route shares one app shell. See [`localization.md`](localization.md).
+  every other route shares a shell. See [`localization.md`](localization.md).
 - `scripts/generate-sitemap.mjs` consumes the same route list and route freshness map from
   `src/generated/build-metadata.json`, then omits any prerendered route whose robots metadata contains `noindex`.
 - `scripts/generate-rss-feeds.mjs` consumes the build metadata, generated lens summaries, and compiled changelog. It

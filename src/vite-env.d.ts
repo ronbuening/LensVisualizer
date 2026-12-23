@@ -7,5 +7,7 @@ declare module "*.md?raw" {
 
 /** The language of this prerender process. The browser reads its language from the URL instead. */
 declare var __SITE_LOCALE__: import("./i18n/locales.js").LocaleId | undefined;
-/** The page language's messages, set before the app's modules run. Unset for English. */
+/** The page language's messages for text any page may show, set before the app's modules run. Unset for English. */
 declare var __SITE_MESSAGES__: import("./i18n/types.js").Translation | undefined;
+/** The page language's messages for the lens viewer, set before a viewer page loads. Unset for English. */
+declare var __VIEWER_MESSAGES__: import("./i18n/types.js").Translation | undefined;
