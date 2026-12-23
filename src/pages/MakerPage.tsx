@@ -27,6 +27,8 @@ import type { LensSummary } from "../utils/catalog/lensSummaries.js";
 import { msg } from "../i18n/msg.js";
 import { mountLabel } from "../i18n/taxonomyLabels.js";
 import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
+import { catalogText } from "../i18n/catalogText.js";
+import { sentences } from "../i18n/lists.js";
 
 function lensesForMaker(makerSlug: string): { key: string; data: LensSummary }[] {
   return SUMMARY_KEYS.filter(
@@ -58,7 +60,9 @@ export default function MakerPage() {
 
   const lensCountText = msg("pages.maker.description", { count: lenses.length, maker: displayName });
   const heading = msg("pages.maker.heading", { maker: displayName });
-  const seoDescription = details ? `${details.summary} ${lensCountText}` : lensCountText;
+  const seoDescription = details
+    ? sentences([catalogText("maker", maker, details.summary).text, lensCountText])
+    : lensCountText;
 
   return (
     <StaticPageShell
@@ -100,7 +104,12 @@ export default function MakerPage() {
                     <span>{msg("pages.maker.founded", { year: details.founded })}</span>
                   </>
                 )}
-                <span>{msg("pages.maker.facts", { place: details.headquarters, count: lenses.length })}</span>
+                <span>
+                  {msg("pages.maker.facts", {
+                    place: catalogText("place", maker, details.headquarters).text,
+                    count: lenses.length,
+                  })}
+                </span>
               </p>
               {details.history.split("\n\n").map((paragraph, i) => (
                 <p

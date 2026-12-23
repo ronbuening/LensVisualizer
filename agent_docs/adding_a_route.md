@@ -36,7 +36,7 @@ and the SSR prerenderer, so several build steps must stay consistent.
    `CLIENT_ONLY_PATTERNS` in `scripts/prerender.mjs` instead — prerender validation fails the
    build otherwise.
 5. Translations: the route works under `/ja/` from the app shell with no extra step, unless its page contains the lens
-   viewer or a relationship map: then give it `text: "viewer"` or `text: "maps"` in the manifest
+   viewer, a relationship map or the catalog's one-line descriptions: then name that `text` in the manifest
    (`messageImports.test.ts` checks this). Add its pattern to
    `LOCALIZED_ROUTES` in `src/i18n/locales.ts` only when its main content is translated or needs no translation
    (`agent_docs/architecture/localization.md`).

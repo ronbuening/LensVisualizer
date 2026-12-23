@@ -16,10 +16,12 @@ export function devLocalePlugin() {
         /* Through Vite, so an edited translation shows on the next reload. */
         const messages = (await server.ssrLoadModule(`/src/i18n/messages/${locale}/index.ts`))[locale];
         const { siteTerms, viewerTerms } = await server.ssrLoadModule(`/src/i18n/messages/${locale}/lensTerms.ts`);
+        const { summaries } = await server.ssrLoadModule(`/src/i18n/messages/${locale}/summaries.ts`);
         const globals = {
           __SITE_MESSAGES__: messages,
           __SITE_TERMS__: siteTerms,
           __VIEWER_TERMS__: viewerTerms,
+          __CATALOG_SUMMARIES__: summaries,
         };
         return {
           html: html.replace('<html lang="en">', htmlTag(locale)),

@@ -14,9 +14,9 @@
  * the client router awaits `preload` before it commits the route. The SSR
  * entry has every prescription in memory and never calls it.
  *
- * A page that contains the lens viewer or a relationship map names that `text`:
- * its translation comes in a second script, which has to be there before the
- * page's modules run.
+ * A page that shows the lens viewer, a relationship map or the catalog's
+ * descriptions names that `text`: its translation comes in a second script,
+ * which has to be there before the page's modules run.
  */
 
 import type { ComponentType } from "react";
@@ -26,7 +26,7 @@ import { ENABLE_LENS_BUILDER } from "../utils/featureFlags.js";
 export interface RouteManifestEntry {
   path: string;
   load: () => Promise<{ default: ComponentType }>;
-  /** The page reads messages through `viewerMsg.ts` ("viewer") or `mapMsg.ts` ("maps"). */
+  /** The page reads text through `viewerMsg.ts` ("viewer"), `mapMsg.ts` ("maps") or `catalogText.ts` ("catalog"). */
   text?: TextPart;
   /** Fetch what the page reads synchronously for these route params and this URL. */
   preload?: (params: Readonly<Record<string, string | undefined>>, url: URL) => Promise<unknown>;
@@ -50,7 +50,7 @@ const routeManifest: RouteManifestEntry[] = [
       ]
     : []),
   { path: "/search", load: () => import("../pages/SearchPage.js") },
-  { path: "/lenses", load: () => import("../pages/LensIndexPage.js") },
+  { path: "/lenses", load: () => import("../pages/LensIndexPage.js"), text: "catalog" },
   {
     path: "/lens/:slug",
     load: () => import("../pages/LensPage.js"),
@@ -63,15 +63,15 @@ const routeManifest: RouteManifestEntry[] = [
     text: "viewer",
     preload: async ({ slugA, slugB }) => (await lensCatalog()).loadViewerLenses([slugA, slugB]),
   },
-  { path: "/makers", load: () => import("../pages/MakersIndexPage.js") },
-  { path: "/makers/:maker", load: () => import("../pages/MakerPage.js") },
+  { path: "/makers", load: () => import("../pages/MakersIndexPage.js"), text: "catalog" },
+  { path: "/makers/:maker", load: () => import("../pages/MakerPage.js"), text: "catalog" },
   { path: "/authors", load: () => import("../pages/AuthorsIndexPage.js") },
   { path: "/authors/:author", load: () => import("../pages/AuthorPage.js") },
   { path: "/patents", load: () => import("../pages/PatentsIndexPage.js") },
-  { path: "/mounts", load: () => import("../pages/MountsIndexPage.js") },
-  { path: "/mounts/:mountId", load: () => import("../pages/MountPage.js") },
-  { path: "/formats", load: () => import("../pages/FormatsIndexPage.js") },
-  { path: "/formats/:formatId", load: () => import("../pages/FormatPage.js") },
+  { path: "/mounts", load: () => import("../pages/MountsIndexPage.js"), text: "catalog" },
+  { path: "/mounts/:mountId", load: () => import("../pages/MountPage.js"), text: "catalog" },
+  { path: "/formats", load: () => import("../pages/FormatsIndexPage.js"), text: "catalog" },
+  { path: "/formats/:formatId", load: () => import("../pages/FormatPage.js"), text: "catalog" },
   { path: "/teleconverters", load: () => import("../pages/TeleconvertersIndexPage.js") },
   { path: "/teleconverters/:teleconverterKey", load: () => import("../pages/TeleconverterPage.js") },
   { path: "/articles", load: () => import("../pages/ArticlesPage.js") },

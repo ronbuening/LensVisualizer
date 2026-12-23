@@ -16,7 +16,7 @@ import { collectionPageJsonLd, itemListJsonLd } from "../utils/seo/structuredDat
 import { H1_STYLE, STICKY_NAV_SCROLL_MARGIN } from "../utils/style/pageStyles.js";
 import { catalogCollator } from "../utils/catalog/collation.js";
 import { msg } from "../i18n/msg.js";
-import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
+import { catalogText } from "../i18n/catalogText.js";
 
 interface MakerEntry {
   display: string;
@@ -93,6 +93,7 @@ export default function MakersIndexPage() {
           >
             {makers.map((maker) => {
               const details = getMakerDetails(maker.slug);
+              const summary = details && catalogText("maker", maker.slug, details.summary);
               return (
                 <div
                   key={maker.slug}
@@ -110,19 +111,24 @@ export default function MakersIndexPage() {
                   >
                     {maker.display}
                   </Link>
-                  {details ? (
+                  {details && summary ? (
                     <>
                       <div style={{ fontSize: "0.8rem", color: t.label, marginTop: "0.25rem" }}>
                         {details.founded != null && (
                           <span>{msg("pages.maker.founded", { year: details.founded })}</span>
                         )}
-                        <span>{msg("pages.maker.facts", { place: details.headquarters, count: maker.count })}</span>
+                        <span>
+                          {msg("pages.maker.facts", {
+                            place: catalogText("place", maker.slug, details.headquarters).text,
+                            count: maker.count,
+                          })}
+                        </span>
                       </div>
                       <p
-                        lang={ENGLISH_CONTENT_LANG}
+                        lang={summary.lang}
                         style={{ fontSize: "0.8rem", color: t.subtitle, lineHeight: 1.5, marginTop: "0.5rem" }}
                       >
-                        {details.summary}
+                        {summary.text}
                       </p>
                     </>
                   ) : (

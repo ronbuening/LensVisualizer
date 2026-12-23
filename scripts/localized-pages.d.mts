@@ -1,13 +1,14 @@
 import type { TranslationId } from "../src/i18n/locales.js";
+import type { TextPart } from "../src/i18n/pageText.js";
 
 export { INDEXED_TRANSLATIONS, TRANSLATION_IDS, localePrefix } from "../src/i18n/locales.js";
-export const SHELL_ROUTE: string;
-export const VIEWER_SHELL_ROUTE: string;
-/** Route patterns of the app, and those among them whose pages contain the lens viewer. */
+/** Route patterns of the app, and the text of their own that some of their pages need. */
 export interface RoutePatterns {
   manifestPaths: readonly string[];
-  viewerPaths: readonly string[];
+  pageTexts: Readonly<Record<string, TextPart>>;
 }
+export function shellRoute(text?: TextPart): string;
+export function shellTexts(patterns: RoutePatterns): (TextPart | undefined)[];
 export function localizedRoutes(routes: readonly string[], locale: TranslationId): string[];
 export function allLocalizedRoutes(routes: readonly string[], options?: { indexedOnly?: boolean }): string[];
 export function htmlTag(locale: TranslationId): string;

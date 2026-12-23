@@ -22,14 +22,13 @@ import { RECENT_UPDATE_MONTH_COUNT, updateMonthOf } from "../src/utils/content/u
 import { CHANGELOG_PATH, buildChangelogFeedItems } from "./generate-rss-feeds.mjs";
 import {
   INDEXED_TRANSLATIONS,
-  SHELL_ROUTE,
-  VIEWER_SHELL_ROUTE,
   TRANSLATION_IDS,
   allLocalizedRoutes,
   englishRoute,
   htmlTag,
   localePrefix,
   localizedRoutes,
+  shellRoute,
 } from "./localized-pages.mjs";
 import { SITE_URL, canonicalPagePath, canonicalPageUrl } from "./site-url.mjs";
 import { htmlHasNoindexDirective } from "./sitemap-lib.mjs";
@@ -698,12 +697,21 @@ function auditLanguageAlternates(routes) {
   ok(`Checked hreflang links on ${checked} pages`);
 }
 
+/** The texts that load only with the pages that need them, checked here apart from the route manifest that names them. */
+const TEXTS = ["viewer", "maps", "catalog"];
+/** Every map page is prerendered, so the maps have no shell. */
+const SHELL_TEXTS = [undefined, "viewer", "catalog"];
+
+function textOfRoute(route) {
+  if (route.startsWith("/lens/")) return "viewer";
+  if (route.startsWith("/relationships")) return "maps";
+  return /^\/(lenses|makers|mounts|formats)(\/|$)/.test(route) ? "catalog" : undefined;
+}
+
 function auditTranslation(locale, routes) {
   console.log(`\n[Translation: ${locale}]`);
   const prefix = localePrefix(locale);
-  const shell = `${prefix}${SHELL_ROUTE}`;
-  const viewerShell = `${prefix}${VIEWER_SHELL_ROUTE}`;
-  const shells = [shell, viewerShell];
+  const shells = SHELL_TEXTS.map((text) => `${prefix}${shellRoute(text)}`);
   const translated = localizedRoutes(routes, locale);
 
   for (const route of [...translated, ...shells]) {
@@ -715,29 +723,23 @@ function auditTranslation(locale, routes) {
     if (!html.includes(htmlTag(locale))) error(`${route}: <html> does not declare "${locale}"`);
 
     /* The messages have to be set before the app's modules run, or the page turns English once it mounts. */
-    const messages = html.match(
-      new RegExp(
-        `<script defer src="(/assets/messages-${locale}-[0-9a-f]+\\.js)" ` +
-          `data-viewer-messages="(/assets/viewer-messages-${locale}-[0-9a-f]+\\.js)" ` +
-          `data-maps-messages="(/assets/maps-messages-${locale}-[0-9a-f]+\\.js)"></script>`,
-      ),
-    );
+    const script = (part, attributes = "") =>
+      html.match(
+        new RegExp(`<script defer src="(/assets/${part}messages-${locale}-[0-9a-f]+\\.js)"${attributes}></script>`),
+      );
     const appScript = html.indexOf('<script type="module"');
-    if (!messages || messages.index > appScript) {
-      error(`${route}: no messages script ahead of the app's script`);
-    } else {
-      for (const path of messages.slice(1)) {
-        if (!existsSync(join(DIST_DIR, path))) error(`${route}: messages script ${path} was not built`);
-      }
-      const parts = [
-        { name: "viewer", path: messages[2], isNeeded: route === viewerShell },
-        { name: "maps", path: messages[3], isNeeded: route.startsWith(`${prefix}/relationships`) },
-      ];
-      for (const { name, path, isNeeded } of parts) {
-        const at = html.indexOf(`<script defer src="${path}"></script>`);
-        if (isNeeded && (at < 0 || at > appScript)) error(`${route}: no ${name} messages ahead of the app's script`);
-        if (!isNeeded && at >= 0) error(`${route}: loads the ${name} messages, which it does not need`);
-      }
+    const site = script("", TEXTS.map((text) => ` data-${text}-messages="[^"]+"`).join(""));
+    if (!site || site.index > appScript) error(`${route}: no messages script ahead of the app's script`);
+    for (const [, path] of html.matchAll(/(?:src|data-\w+-messages)="(\/assets\/[\w-]*messages-[^"]+)"/g)) {
+      if (!existsSync(join(DIST_DIR, path))) error(`${route}: messages script ${path} was not built`);
+    }
+    for (const text of TEXTS) {
+      const own = script(`${text}-`);
+      const isNeeded = shells.includes(route)
+        ? route.endsWith(shellRoute(text))
+        : textOfRoute(englishRoute(route)) === text;
+      if (isNeeded && (!own || own.index > appScript)) error(`${route}: no ${text} messages ahead of the app's script`);
+      if (!isNeeded && own) error(`${route}: loads the ${text} messages, which it does not need`);
     }
 
     const isIndexed = !shells.includes(route) && INDEXED_TRANSLATIONS.includes(locale);
@@ -772,7 +774,7 @@ function auditTranslation(locale, routes) {
     const rule = rules.find(({ pattern }) => pattern.test(path));
     if (prerendered.has(route === "/" ? prefix : `${prefix}${route}`)) {
       if (rule) error(`${path}: the redirect rule for ${rule.from} hides its page`);
-    } else if (rule?.to !== `${route.startsWith("/lens/") ? viewerShell : shell}/`) {
+    } else if (rule?.to !== `${prefix}${shellRoute(textOfRoute(route))}/`) {
       error(`${path}: has no page or rule for its shell`);
     }
   }
