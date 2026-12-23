@@ -66,7 +66,15 @@ The patent prints indices at the helium d line (587.56 nm) and corresponding Abb
 
 ## Focus Mechanism
 
-The cemented G5 doublet moves toward the image for closer focus. The patent describes this motion but gives no travel distances or finite-conjugate spacings. The model therefore shows infinity focus at every zoom position. Canon specifies an STM drive, a minimum focus distance of 1.00 m at 55 mm and 0.73 m at 210 mm, and maximum magnifications of 0.05× and 0.28× respectively. [Patent, ¶0053](https://patents.google.com/patent/DE102023104719A1/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/rf522.html)
+The patent tabulates infinity focus and specifies that the cemented G5 doublet moves toward the image for closer focus. Its near positions and travel are calculated from Canon’s minimum focus distances of 1.00 m at 55 mm and 0.73 m at 210 mm, measured from the image plane. Between the ends, reciprocal distance varies linearly with the example’s focal length. The gap ahead of G5 grows by the same amount that the gap behind it shrinks, holding the image plane in place and retaining each zoom station’s infinity focus offset. [Patent, ¶0053 and Fig. 1](https://patents.google.com/patent/DE102023104719A1/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/rf522.html)
+
+| Closest focus                   |   Wide | Middle | Telephoto |
+| ------------------------------- | -----: | -----: | --------: |
+| Object to image plane (m)       |  1.000 |  0.841 |     0.730 |
+| G5 travel toward the image (mm) |   0.95 |   3.45 |      7.65 |
+| Calculated magnification        | 0.059× | 0.163× |    0.288× |
+
+Canon specifies 0.05× at 55 mm and 0.28× at 210 mm. The calculated values exceed those figures by 0.009× and 0.008× respectively. MTF is unavailable away from infinity. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf522.html)
 
 ## Aspherical Surface
 
@@ -98,7 +106,7 @@ The second zoom unit, G2, shifts with a component perpendicular to the optical a
 
 ## Model Scope
 
-The printed image height of 13.66 mm lies near the generic APS-C corner at 14.175 mm. The centered chief ray reaches that corner throughout the zoom range. The clear apertures pass the full on-axis beam, while marginal rays account for the falloff toward the corner. The air-equivalent back focus sets the image location. Canon’s rear plate is outside the published prescription and is absent from the drawing and trace.
+The printed image height of 13.66 mm lies near the generic APS-C corner at 14.175 mm. At infinity and at minimum focus, the chief ray reaches that corner at every zoom station, and the clear apertures pass the full on-axis beam. At minimum focus, geometric corner transmission is approximately 58%, 58% and 65% of the on-axis value at wide, middle and telephoto. Across the zoom stations it ranges from 58% to 72%. The air-equivalent back focus sets the image location. Canon’s rear plate is outside the published prescription and is absent from the drawing and trace.
 
 ## Sources
 
