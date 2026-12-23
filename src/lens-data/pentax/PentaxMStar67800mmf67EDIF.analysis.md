@@ -1,39 +1,119 @@
-# smc Pentax-M★67 800mm f/6.7 ED [IF] — provisional infinity
+# PENTAX SMC M\* 67 800mm f/6.7 ED [IF]
 
-One source-derived powered-only integration candidate, JPS5988715A Example 1, scale8. The full original source packet was materialized and checked: 3,738,931bytes, SHA4762f583e3fd1d45dba80245443db59743d44602b913321277e382e00ff1732c,18unique members,17payload hashes,CRCpass. Worker visually inspected original E1pp3–4, Fig1/curvesp7 and exact400/800 manualpp2/4. This supersedes any need for fallback parent-only transcription. All17signed radii,nd/Vd,glass thicknesses,air intervals and L7/L8 cemented contact atS14 are retained. No aspheres, lens glass substitutions, plate or baffle invented.
+## Patent Reference and Design Identification
 
-Production association is provisional: exact M★67 800-specific maker manual confirms9elements/8groups,f6.7,6.4° field,8mMFD,150×565mm,ED/IF/breathing and rear67mm plus optionalPF128 filters. Patent is f100,f6.7,6.2° and9/8. Exact independent production optical cutaway is unavailable; source/PtP association and specifications do not prove exact factory surfaces or melts. A current main/registry/openPR/live screen found no equivalent; parent bounded history has no exact match, but exhaustive reconciliation of every generic historicalZIP remains unavailable. M★300 and the separate400candidate are distinct.
+**Patent:** JP S59-88715 A\
+**Application Number:** JP S57-200001\
+**Filed:** 15 November 1982\
+**Published:** 22 May 1984\
+**Inventor:** Hirofumi Matsuo (松尾博文)\
+**Assignee:** Asahi Kogaku Kogyo Co., Ltd.\
+**Title:** Telephoto Lens (望遠レンズ)\
+**Example details:** 実施例1, prescription on sheet 3, iris position on sheet 4, Figures 1 and 2. Dimensional values are scaled by 8 from the printed focal length of 100.
 
-## Image plane and aperture
+Example 1 is a probable match for the Pentax lens. It is the only example with nine elements in eight groups at f/6.7 and a length consistent with the 565 mm product. The model measures about 559 mm from the front vertex to the mount flange using the Pentax 67 register. Example 4 also has nine elements in eight groups, but is about 576 mm long at f/6.6. Example 3 is about 598 mm at f/6, and Example 6 reaches f/6.7 with eight elements in seven groups. Examples 2 and 5 are eight-element f/8 designs. A Pentax optical section was unavailable for comparison, so the production surface shapes and spacings remain unverified.
 
-Source supplies no numeric infinity BF. Independent matrix gives EFL799.95397493mm and BF206.91223304mm; the latter is explicitly a derived paraxial image plane, not a signed datum or mount register. Optical stack436.856mm; first vertex to film643.768233mm. Subtracting the actual84.95mm Pentax67 register gives558.818233mm first-vertex-to-flange, about6.18mm less than565mm mechanical lens length; this is not a measured front-bezel reference and was not forced to match.
+Pentax's _67 M\* 400mm f/4 and 800mm f/6.7 ED [IF] Operating Manual_, pp. 2 and 4, gives the 800 mm lens as nine elements in eight groups, with a 6.4° angle of view, an 8 m minimum focus and an f/45 minimum aperture. It specifies a 67 mm rear filter, an optional 128 mm front protective filter, and the dedicated T5-1.4× rear converter. The prescription here covers the lens alone. Ricoh's later 67II listing gives ten elements in nine groups, probably counting the rear filter. Example 1 lists no filter plate, so neither filter is drawn in the model. [Pentax lens manual](https://manualmachine.com/pentax/67m400mmf4lens/10138861-operating-manual/) · [Ricoh 67II supertelephoto listings](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index672_morelong.html)
 
-Source explicitly places iris0.3normalized imageward ofR12:2.4mm afterS12 at8×. The original5.944mm air gap is split2.4+3.544 without changing powered geometry. Physical stopSD33.07101651mm is derived for paraxial f6.7 (EP radius59.69805783mm), not a signed opening. Circular iris approximates the diaphragm; no blade-number claim.
+AntiqueCameras.net dates the first 800 mm f/6.7 ED version to 1983 and the M\* 67 listing to 1989. The exact release date is undocumented in the Pentax sources consulted. Pentax's lens manual describes an automatic diaphragm without giving a blade count or blade shape. The 800 mm f/6.7 ED [IF] is a different design from the earlier SMC Takumar 6×7 800 mm f/4. [AntiqueCameras.net lens chronology](https://antiquecameras.net/pentax6x7lenses.html) · [Pentax 6×7 brochure, p. 15](https://ianbfoto.com/downloads/Brochures/Pentax%206x7%20Brochure.pdf#page=15)
 
-Rim estimates use patentFig1 paper edges, not factory clear-aperture measurements. FrontSD64mm is below the150mm barrel and fits the optional128mm filter-ring loose bound; source drawing is roughly65mm. G2SD40mm,G3SD38.5mm,finalSD24.5mm are coarse paper estimates. Common axial scale~2.09px/mm, with~1–2mm SD uncertainty from reproduction/outline asymmetry. See aperture-estimates.json. Retain ordinary modeled front/rear vignetting; no caps were widened to force full passage. No unsigned67mm orPF128plate is included. These omissions/estimates limit retail illumination and focus equivalence.
+## Optical Architecture
 
-## Actual checks
+The patent describes three optical units with positive, positive and negative power. G1 is the fixed four-element front unit, with two positive low-dispersion elements alternating with two negatives. After a 231.488 mm air space at infinity, the two elements of G2 provide positive power and move together for focusing. The fixed rear unit G3 consists of a cemented pair followed by a separated negative element. The nine elements are all spherical. Counting the cemented pair as one component gives eight air-spaced groups. The patent's three units describe the division of power and movement.
 
-Base main3a43ab6f9af1f39ef0b0c4a035e5da773755a62f, fresh upstream fetch unchanged. Native validator passes; exact canonicalJSON/TS parity and full source row checks pass. Minimum adjacent separation over1001radial probes per pair is0.8mm; no negative thickness, sag trim or override. Strict isolatedTypeScript passes. Five relevant project suites:401tests pass. Genuine local desktop1440 and compact390 LensBuilder import, exactJSON export, reload and disabled finite control pass. No remote website import or repo edits.
+The scaled prescription gives 799.95 mm at f/6.7 and an optical length of 436.856 mm from the first to the last vertex. The patent specifies a 6.2° full field. The model uses Pentax's 6.4° field and reaches the 44.8 mm corner radius of the 6×7 frame. The infinity image plane is the calculated d-line paraxial focus, 206.912 mm behind surface 17. The patent locates the iris 2.4 mm behind surface 12 at infinity. A calculated 33.07 mm iris radius gives f/6.7, and the clear radii follow the glass outlines in Figure 1.
 
-Dense infinity trace:65angular fields0–3.2° atf6.7/f11,25,740samples,24,627pass,1,113physically clipped,zero unaimed/failed/unresolved samples. Independent analytic spherical intersections/vectorSnell matches all24,627accepted endpoints to2.061e-13mm(maxdirection1.642e-15). Native six matched-image-height MTFfields converge,zero failed/unresolved rays. Reference is monochromaticd-line; exact factory chromatic dispersion and MTF parity are not established.
+## Element-by-Element Analysis
 
-|Case|Ray result|D80|30lp/mm MTF S/T|
-|---|---|---|---|
-|Axis,f6.7|198/198|7.19µm|.828/.828|
-|Axis,f11|198/198|.203µm geometric|.754/.754,including diffraction|
-|Patent3.1°control,f6.7|145/198;frontS1+rearS16 clipping|25.48µm|not a separately computed chart point|
-|3.2°control,f6.7|140/198;S1:46,S16:12 blocked|26.68µm|not the matched-height chart point|
-|3.2°control,f11|198/198|8.82µm|not the matched-height chart point|
-|Full44.8mm image radius,f6.7|578/812=71.2%pupil-area passage|see dense control|.484/.386|
-|Full44.8mm image radius,f11|812/812|see dense control|.724/.686|
+The focal lengths below describe each element in air. In the rear doublet, the two elements share a glass-to-glass interface in the assembled lens.
 
-The70×56mm format corner is reached at3.172644°, inside the maker3.2°half-field control. Patent6.2° and maker6.4° are both recorded; canonical6.4° does not silently trim coverage to the source6.2°. Pupil passage is not irradiance/T-stop or measured retail falloff. The geometricD80 atf11 excludes diffraction; nativeMTF includes it.
+### L1 — Negative Meniscus
 
-## Finite scope stays held
+nd = 1.51633, νd = 64.1. Glass equivalent S-BSL7 (Ohara). f = −664.46 mm.
 
-Source has no signed finite pose. A source-inspired G2 objectward86.37504570mm move solves8m object-to-film paraxially at the fixed infinity sensor. D8 becomes145.1129543mm; totalD12 becomes92.3190457mm; allpowered shapes/materials/thicknesses unchanged. Derived EFL644.56264769mm,magnification−.10907242. This is inferred, not a retail cam or signed focus anchor.
+This weak negative meniscus shares the front unit's negative power with the stronger negative element farther back. The patent explains that this split allows the first anomalous-dispersion element to sit behind an ordinary front glass.
 
-Two fixed-physical-diameter iris hypotheses were tested with actual finite-object launches and separately solved half/full44.8mm chief images. Iris fixed nearG3:axis162/198pass,f6.7D8015.78µm,36raysclipS9;corner141/198,D8074.85µm. Iris travels withG2 and retainsS12+2.4:axis198/198,D8012.32µm;corner188/198,D8060.68µm. Atf11all198samplespass ataxis/half/corner forboth,cornerD8053.91/26.70µm. Entrance-pupil radius for the same33.071mm physical iris changes to64.084mm versus46.969mm between hypotheses; nominal/in-use f-number cannot be assumed identical. No aperture resizing forced a near pass.
+### L2 — Biconvex Positive
 
-Both have positive geometry/no trim; independent replay matches all2239accepted finite rays. Source evidence does not settle iris motion, the near clear apertures or factory finite cam. No finiteMTF was certified or claimed. Therefore the canonical model disables finitefocus; these controls are diagnostic only. The400candidate, its finitehold and all earlier held files remain untouched. No public release or standalone delivery.
+nd = 1.49700, νd = 81.6. Glass equivalent S-FPL51 (Ohara), ED. f = +231.65 mm.
+
+L2 provides the larger share of the front unit's positive power. Its low dispersion helps control longitudinal color where the axial beam is wide.
+
+### L3 — Biconcave Negative
+
+nd = 1.74320, νd = 49.3. Glass equivalent S-LAM60 (Ohara). f = −295.89 mm.
+
+The high-index negative element sits between the two positives. Its greater dispersion balances part of their chromatic power.
+
+### L4 — Biconvex Positive
+
+nd = 1.49700, νd = 81.6. Glass equivalent S-FPL51 (Ohara), ED. f = +455.26 mm.
+
+The second positive ED element completes G1. Its combination with L2 and L3 gives the front unit the positive–negative–positive core discussed in the patent.
+
+### L5 — Negative Meniscus
+
+nd = 1.68893, νd = 31.1. Glass equivalent S-TIM28 (Ohara). f = −705.53 mm.
+
+L5 is the more dispersive negative member of G2. Its front surface has the tighter curvature of the moving unit's two outer faces, as required by condition (4).
+
+### L6 — Biconvex Positive
+
+nd = 1.54072, νd = 47.2. Glass equivalent S-TIL2 (Ohara). f = +479.48 mm.
+
+L6 supplies the stronger positive power of the moving pair. Its rear surface ends G2 immediately ahead of the iris at infinity.
+
+### L7 — Negative Meniscus
+
+nd = 1.69100, νd = 54.8. Glass equivalent S-LAL9 (Ohara). f = −141.74 mm.
+
+The first glass in G3 carries negative power just behind the stop. Its rear surface is the doublet's shared interface at surface 14.
+
+### L8 — Biconvex Positive
+
+nd = 1.58144, νd = 40.7. Glass equivalent S-TIL25 (Ohara). f = +126.40 mm.
+
+L8 supplies positive power in the rear doublet. The assembled pair is weakly positive, with a calculated focal length of about +1,136 mm.
+
+### L9 — Biconcave Negative
+
+nd = 1.72000, νd = 42.0. Glass equivalent S-LAM58 (Ohara). f = −201.11 mm.
+
+The final negative element gives G3 its net negative power. Its 101 mm separation from the doublet is the rear air gap limited by condition (5).
+
+## Glass Identification
+
+The patent specifies anomalous dispersion for the positive elements of G1 to reduce secondary spectrum. The two positive elements share the same printed d-line index and Abbe number. Ohara S-FPL51 and Hoya FCD1 are close to those coordinates, and S-FPL51 follows the g-line curve in Figure 2 more closely when the rest of the glass selection is kept fixed. The eight distinct glass names are catalog equivalents for the nine printed index and Abbe pairs. The patent does not name the glass suppliers or print element-specific partial dispersion values.
+
+## Focus Mechanism
+
+The patent moves G2 toward the subject for closer focus. It gives the direction of motion and the infinity spacings, with no travel table. The model uses eight focus rows from infinity to Pentax's 8 m object-to-film distance, with the finite positions calculated for the same film plane. The group moves 86.4 mm toward the subject at 8 m. The effective focal length shortens to 644.6 mm and the paraxial lateral magnification is −0.109×. Pentax's manual describes the focal-length change with focus and shows separate distance scales on either side of 15 m. [Pentax lens manual, p. 2](https://manualmachine.com/pentax/67m400mmf4lens/10138861-operating-manual/)
+
+| Distance to film |   G1 to G2 | Surface 12 to iris |
+| ---------------- | ---------: | -----------------: |
+| Infinity         | 231.488 mm |           2.400 mm |
+| 8 m, calculated  | 145.113 mm |          88.775 mm |
+
+The patent gives no iris motion during focusing. With the iris held fixed in the model, L6 narrows the axial beam closer than about 20 m, giving an image-side effective aperture of about f/7.9 at 8 m.
+
+## Conditional Expressions
+
+Claim 1 gives five conditions. In the patent's notation, F is the system focal length, F₁ is the focal length of G1, F₁,₂ is the focal length of G1 and G2 combined, D₁ is the G1–G2 air gap and D₃ is the gap between the last two elements of G3. Rₒ and Rᵢ are the first and last radii of G2. Example 1 satisfies all five conditions.
+
+| No. | Required value                          | Example 1, printed                               |
+| --- | --------------------------------------- | ------------------------------------------------ |
+| (1) | 1.2/F < 1/F₁ < 2.0/F                    | 1/F₁ = 1.37/F                                    |
+| (2) | 0.2F < D₁ < 0.4F                        | D₁ = 0.29F                                       |
+| (3) | 0.2/F < 1/F₁,₂ − 1/F₁ < 0.6/F           | 1/F₁,₂ − 1/F₁ = 0.29/F                           |
+| (4) | \|Rₒ\| < \|Rᵢ\|, with Rₒ < 0 and Rᵢ < 0 | \|Rₒ\| = 0.32F and \|Rᵢ\| = 0.46F, both negative |
+| (5) | D₃ < 0.2F                               | D₃ = 0.13F                                       |
+
+The first two conditions balance compactness against Petzval curvature and distortion. The third limits the power contribution of G2 to balance focus travel against changes in spherical aberration and coma. The fourth uses the bending of the moving unit to control spherical aberration. The last limits the spacing within G3 to keep the rear of the lens compact and limit the negative Petzval sum and distortion.
+
+## Sources
+
+- [JP S59-88715 A, _Telephoto Lens_](https://worldwide.espacenet.com/patent/search/family/016417139/publication/JPS5988715A?q=pn%3DJPS5988715A), Claim 1, Example 1, and Figures 1 and 2.
+- [Pentax, _67 M\* 400mm f/4 and 800mm f/6.7 ED [IF] Operating Manual_](https://manualmachine.com/pentax/67m400mmf4lens/10138861-operating-manual/), pp. 2 and 4.
+- [Ricoh Imaging, _67II Interchangeable Supertelephoto Lenses_](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index672_morelong.html).
+- [Pentax, _6×7_ system brochure](https://ianbfoto.com/downloads/Brochures/Pentax%206x7%20Brochure.pdf#page=15), p. 15.
+- [AntiqueCameras.net, _A Guide to Pentax 6×7 Lenses_](https://antiquecameras.net/pentax6x7lenses.html), lens chronology.
