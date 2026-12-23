@@ -76,7 +76,7 @@ The patent gives the refractive indices and Abbe numbers at the helium d line. T
 | NBFD15               | Hoya   | L10        |   1.80610 |      33.3 |
 | S-FSL5               | Ohara  | L11        |   1.48749 |      70.2 |
 
-J-LLF6 is the nearest catalog glass for L7. It matches the index and has an Abbe number of 48.78, 0.18 above the printed value. The catalog curves estimate dispersion. The production suppliers and melts remain undocumented. [Hoya glass cross-reference](https://www.hoyaoptics.eu/glass-cross-reference-index) · [Ohara glass catalog](https://oharacorp.com/glass-catalog/)
+J-LLF6 is the nearest catalog glass for L7. It matches the index and has an Abbe number of 48.78, 0.18 above the printed value. The catalog curves estimate dispersion. The production suppliers and melts remain undocumented. [Hoya glass cross-reference](https://www.hoyaoptics.eu/glass-cross-reference-index) · [Ohara glass catalog](https://oharacorp.com/glass-catalog/) · [Hikari J-LLF6](https://www.hikari-g.co.jp/optical_glass/general_optical_glass/j-llf/)
 
 ## Focus Mechanism
 

@@ -31,6 +31,7 @@ const LENS_DATA = {
       "canon-fd",
       "canon-fl",
       "contax-yashica",
+      "exakta",
       "konica-ar",
       "m42",
       "minolta-sr",

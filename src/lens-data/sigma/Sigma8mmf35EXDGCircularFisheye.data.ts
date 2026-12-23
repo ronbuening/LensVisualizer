@@ -12,7 +12,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * 0.5 mm except at L4–L7, where it draws straight rims. L1's rear shoulder is drawn as a flat land. The
  * model omits its outer bevel and the mounting steps on L3, L4 and L6. The 17.1 mm clear rim on S2 (R = 17.84 mm) reaches a slope of 73.4°,
  * which requires the 74° rim angle allowance.
- * The traced heights and Fig. 2 distortion plot support an equisolid reference.
+ * The traced heights and Fig. 2 distortion plot support an equisolid reference. The printed iris position gives
+ * 1.451 for condition (4), printed as 1.478, and less field curvature at 90° than Fig. 2. The print is kept.
  * Tracing the 90° chief ray to the infinity image plane gives a 22.7 mm circle. Sigma publishes no diameter.
  */
 const LENS_DATA = {

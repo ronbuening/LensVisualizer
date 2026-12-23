@@ -5,9 +5,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The patent gives infinity spacings at 55.72, 131.14 and 202.99 mm. In the 22 calculated rows, G2 stays
  * axially fixed, G3–G5 follow smooth paths through the printed rows and G1 is solved for the fixed image plane.
  * The iris position is printed and its opening follows the f-number. Clear radii are measured from Figure 1A.
- * Back focus is air-equivalent. The model draws 10 elements in 7 groups. Canon's 11/8 count includes the flat rear
- * plate shown in its block diagram, which is absent from the prescription. The patent specifies G5 moving toward
- * the image. Near-focus positions and travel are calculated from Canon's minimum focus distances.
+ * Table 1 prints G5's focal length and three unit movements as positive, against the prescription's negative
+ * values. The prescription is used. Back focus is air-equivalent. The model draws 10 elements in 7 groups.
+ * Canon's 11/8 count includes the flat rear plate shown in its block diagram, which is absent from the
+ * prescription. The patent specifies G5 moving toward the image. Near-focus positions and travel are calculated
+ * from Canon's minimum focus distances.
  */
 const LENS_DATA = {
   schema: 2,
@@ -40,6 +42,12 @@ const LENS_DATA = {
     authors: ["Tomoki Tokita"],
     assignees: ["Canon Inc."],
     sdSource: "figure-measured",
+    errata: [
+      {
+        status: "unresolved",
+        note: "Table 1 prints G5's focal length and three unit movements as positive. The prescription and its unit data on p. 13 give negative values, which the model uses.",
+      },
+    ],
   },
   elements: [
     {
