@@ -17,7 +17,7 @@ Example 1 strongly matches the production lens.
 2. Sigma marks one SLD element in the drawing, L9, the positive member of the first rear doublet. Example 1 puts its strongly anomalous glass there. Example 3 uses two elements with the same high Abbe number. [Patent, ¶0020–0022 and ¶0028](https://patents.google.com/patent/JP2008003108A/ja) · [Sigma's lens specifications](https://www.sigma-global.com/en/lenses/8_35/)
 3. The patent gives 8.1482 mm, f/3.5 and a 180° full field. Its unit-focus travel gives a calculated 134.5 mm minimum distance at 1:4.57. Sigma gives 8 mm, f/3.5, 180°, 135 mm and 1:4.6. [Patent, ¶0020–0022](https://patents.google.com/patent/JP2008003108A/ja) · [Sigma's lens specifications](https://www.sigma-global.com/en/lenses/8_35/)
 
-Sigma lists six diaphragm blades, a smallest aperture of f/22 and a rear gelatin filter holder. It lists Sigma SA, Canon EF and Nikon F mounts for full-frame cameras. [Sigma's lens specifications](https://www.sigma-global.com/en/lenses/8_35/)
+Sigma lists six diaphragm blades, a smallest aperture of f/22 and rear gelatin filters. It lists Sigma SA, Canon EF and Nikon F mounts for full-frame cameras. [Sigma's lens specifications](https://www.sigma-global.com/en/lenses/8_35/)
 
 This is the 2006 f/3.5 version, announced for release in Japan on August 10 for Canon EF and August 24 for Sigma SA and Nikon F, succeeding the 8mm f/4 EX DG with its 20 cm minimum focus. [Digital Camera Watch, July 25, 2006](https://dc.watch.impress.co.jp/cda/lens/2006/07/25/4284.html)
 
@@ -94,9 +94,11 @@ The inequalities come from claims 1–4. The right column reproduces the values 
 | (4) $\Phi/D_s$, full-open iris diameter divided by the gap ahead of the iris             | $\Phi/D_s < 5.0$              |                        1.478 |
 | (5) $\Sigma d/D_f$, glass-vertex span divided by focus extension                         | $\Sigma d/D_f > 39$           |                        40.36 |
 
+For condition (4) the prescription gives 1.451, from an iris opening of 10.503 mm at f/3.5 and the 7.239 mm gap ahead of it. The patent does not explain the difference from its printed 1.478.
+
 ## Projection and Clear Apertures
 
-The traced image heights and the distortion plot in Fig. 2 support the equisolid reference $y=2f\sin(\omega/2)$, with $\omega$ measured from the axis. The patent leaves the projection unnamed. At 60° the traced height is 0.4% above the equisolid reference, and at 90° it is 1.5% below. Fig. 2 reads about +0.35% and −1.6% at those fields. The 90° chief ray reaches 11.35 mm from the axis at infinity, giving a traced diameter of 22.7 mm. The circle fits inside the 36 × 24 mm frame and leaves the area outside the circle unilluminated.
+The traced image heights and the distortion plot in Fig. 2 support the equisolid reference $y=2f\sin(\omega/2)$, with $\omega$ measured from the axis. The patent leaves the projection unnamed. At 60° the traced height is 0.4% above the equisolid reference, and at 90° it is 1.5% below. Fig. 2 reads about +0.3% and −1.5% at those fields. The 90° chief ray reaches 11.35 mm from the axis at infinity, giving a traced diameter of 22.7 mm. The circle fits inside the 36 × 24 mm frame and leaves the area outside the circle unilluminated.
 
 The clear radii come from Sigma's section drawing, calibrated against the surface vertices. Fig. 1 gives similar radii within about 0.5 mm except on L4–L7, whose stepped rims it draws straight. The iris opening is derived from the printed f/3.5. The optical model omits the rear gelatin holder and the outer mounting details. [Patent, Figs. 1–2](https://patents.google.com/patent/JP2008003108A/ja) · [Sigma's construction drawing](https://www.sigma-global.com/lenses/8_35_specification_01.jpg)
 
