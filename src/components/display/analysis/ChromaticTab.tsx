@@ -353,8 +353,7 @@ function CenteredChromaticTab({
               />
               <AnalysisMetricRow
                 label={msg("summary.aperture.halfField")}
-                value={lateral.halfFieldDeg.toFixed(1)}
-                suffix="deg"
+                value={`${lateral.halfFieldDeg.toFixed(1)}°`}
                 t={t}
               />
             </div>
@@ -452,5 +451,5 @@ function formatFiniteUm(value: number | null | undefined): string {
 }
 
 function finiteUmSuffix(value: number | null | undefined): string | undefined {
-  return isFiniteNumber(value) ? "um" : undefined;
+  return isFiniteNumber(value) ? "µm" : undefined;
 }

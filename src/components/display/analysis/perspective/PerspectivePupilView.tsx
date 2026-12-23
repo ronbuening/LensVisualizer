@@ -42,7 +42,9 @@ export default function PerspectivePupilView({ analysis, t }: PerspectivePupilVi
           />
           <AnalysisMetricRow
             label={msg("perspective.pupil.xpZ")}
-            value={exit.telecentric ? "∞ (telecentric)" : formatSignedMm(exit.zRelativeToLastSurfaceMm)}
+            value={
+              exit.telecentric ? msg("vignetting.pupils.telecentric") : formatSignedMm(exit.zRelativeToLastSurfaceMm)
+            }
             t={t}
           />
         </div>

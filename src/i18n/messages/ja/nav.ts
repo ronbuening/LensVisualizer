@@ -15,5 +15,5 @@ export const nav = {
   "nav.relationships": "関係図",
   "nav.articles": "記事",
   "nav.updates": "更新情報",
-  "nav.language": "言語",
+  "nav.language": "言語：{language}",
 } satisfies TranslationOf<typeof source>;

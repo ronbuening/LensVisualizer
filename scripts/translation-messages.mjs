@@ -1,6 +1,6 @@
 /** Loads the message files of `src/i18n/messages/` in plain Node, and serializes one language for the browser. */
 
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { register } from "node:module";
 
 let hookRegistered = false;
@@ -40,7 +40,8 @@ export async function importEnglishProse() {
 /** Where the longer descriptions of a language are: file paths from the repository root, keyed "maker.canon". */
 export function proseFiles(locale) {
   const folder = `src/i18n/messages/${locale}/prose`;
-  const names = readdirSync(new URL(`../${folder}`, import.meta.url), { recursive: true });
+  const url = new URL(`../${folder}`, import.meta.url);
+  const names = existsSync(url) ? readdirSync(url, { recursive: true }) : [];
   return Object.fromEntries(
     names.flatMap((name) => {
       const [, kind, id] = name.match(/^(\w+)[\\/](.+)\.md$/) ?? [];

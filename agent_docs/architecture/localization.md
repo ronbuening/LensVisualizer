@@ -4,9 +4,10 @@ Read this before adding or changing interface text, or adding a language.
 
 ## Status
 
-Japanese pages are built, work at `/ja/` and are linked from every page's header, but all of them are `noindex`:
-`INDEXED_TRANSLATIONS` is empty until a fluent reader has reviewed them. Text that is not in `src/i18n/messages/` is
-still written in the components and shows in English. Remaining stages are row F29 in `FEATURE_ADDITION_PLAN.md`.
+German and Japanese pages are built, work at `/de/` and `/ja/` and are linked from every page's header, but all of them
+are `noindex`: `INDEXED_TRANSLATIONS` is empty until a fluent reader has reviewed them. Text that is not in
+`src/i18n/messages/` is still written in the components and shows in English. Remaining stages are row F29 in
+`FEATURE_ADDITION_PLAN.md`.
 
 ## How A Message Is Found
 
@@ -67,9 +68,9 @@ English URLs have no prefix; a translation's start with its id. `BASENAME` ends 
 - Absolute URLs (canonical, Open Graph, JSON-LD) come from `canonicalPageUrl` and `normalizeSitePageUrl` in
   `src/utils/seo/siteUrls.ts`, which add the prefix. A plain same-site `<a>` takes its path from `localizedPagePath`.
 
-`LanguageSwitcher` in the page header links to the same page in the other languages: those in `OFFERED_TRANSLATIONS`,
-and always English. It links with a plain `<a>`, because another language is another document, and carries over the
-current query and fragment.
+`LanguageSwitcher` in the page header is a menu that links to the same page in the other languages: those in
+`OFFERED_TRANSLATIONS`, and always English. It links with a plain `<a>`, because another language is another document,
+and carries over the current query and fragment. The menu is a `<details>`, so the links are in the prerendered page.
 
 Two lists in `locales.ts` release a language in steps. `OFFERED_TRANSLATIONS` shows it to readers;
 `INDEXED_TRANSLATIONS` lets search engines index it. The second must be a subset of the first. Until a language is in the
@@ -107,8 +108,8 @@ mirror, where those URLs get the English 404 page and show English text. To try 
   Names listed inside a sentence are joined with `sentenceList`, and dates come from `displayDate` and `displayMonth`.
 - A sentence with a link or a bold term inside it is one message with a placeholder for that element: render the two
   sides from `splitMsg`. `TermSentence` does so for a bold term.
-- Never build an id, anchor, URL value or comparison from translated text. A group with a public `#group-…` anchor
-  carries a separate `id` that is the same in every language.
+- Never build an id, anchor, URL value or comparison from translated text. ESLint reports a translated `<option>` value.
+  A group with a public `#group-…` anchor carries a separate `id` that is the same in every language.
 - Pass the key as a literal so a search finds its uses. `msg("key")` without values also counts as fixed text for the
   `translation/owned-text` lint rule.
 - Text that exists only in English gets `lang={ENGLISH_CONTENT_LANG}`, so a screen reader pronounces it as English:
@@ -166,10 +167,13 @@ English text may change without touching a translation; the old translation stay
 ## Adding A Language
 
 1. Add its BCP 47 id to `LOCALES` in `src/i18n/locales.ts`.
-2. Copy `src/i18n/messages/ja/` to a folder named after the id, without `translated-from.json`, and translate it.
-   Leave out what is not ready. Then run `npm run i18n:record -- <id>`.
+2. Copy `src/i18n/messages/ja/` to a folder named after the id, without `translated-from.json`, and translate it. Take
+   the lines `translatedFrom` out of the files in `prose/`. Leave out what is not ready. Then run
+   `npm run i18n:record -- <id>`, and give the language its name in `LanguageSwitcher.tsx`.
 3. Add it to `TRANSLATIONS` and `RECORDS` in `__tests__/src/i18n/translations.test.ts`, and to `LISTS` in
    `lensTerms.test.ts`.
-4. Run `npm run build && npm run seo:audit`, which checks the new pages, shell and redirect rules.
+4. Run `npm run build && npm run seo:audit`, which checks the new pages, shell and redirect rules. Then look at the lens
+   viewer and its analysis tabs, also at phone width: chart labels and buttons have room for little more than the
+   English.
 5. Add the id to `OFFERED_TRANSLATIONS` when readers should see the language in the header.
 6. Have a fluent reader who knows optics review the pages, then add the id to `INDEXED_TRANSLATIONS`.

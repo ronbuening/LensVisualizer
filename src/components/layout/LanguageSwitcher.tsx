@@ -1,11 +1,12 @@
 /**
- * LanguageSwitcher — links to the current page in the site's other languages.
+ * LanguageSwitcher — a menu of links to the current page in the site's other languages.
  *
  * Plain links, not router links: the page's language is fixed when it loads, so changing it loads another document.
- * OFFERED_TRANSLATIONS decides which translations are shown. English always is, so a reader can leave any of them.
+ * OFFERED_TRANSLATIONS decides which translations are listed. English always is, so a reader can leave any of them.
+ * The menu is a `<details>`, which opens before the app has loaded and keeps the links in the prerendered page.
  */
 
-import type { SyntheticEvent } from "react";
+import { useRef, useState, type FocusEvent, type SyntheticEvent } from "react";
 import { useLocation } from "react-router";
 import {
   DEFAULT_LOCALE,
@@ -18,16 +19,14 @@ import {
 import { msg } from "../../i18n/msg.js";
 import { LOCALE } from "../../i18n/pageLocale.js";
 import type { Theme } from "../../types/theme.js";
-import { toggleBtn, toggleGroup } from "../../utils/style/styles.js";
+import { languageMenu, languageMenuButton, languageMenuItem } from "../../utils/style/styles.js";
 import { canonicalPagePath } from "../../utils/seo/siteUrls.js";
+import useDismissableDropdown from "../hooks/useDismissableDropdown.js";
 
-/** Each language's own name, in full and for narrow headers. */
-const LANGUAGE_NAMES: Record<LocaleId, { full: string; short: string }> = {
-  en: { full: "English", short: "EN" },
-  ja: { full: "日本語", short: "日本語" },
-};
+/** Each language's own name. */
+const LANGUAGE_NAMES: Record<LocaleId, string> = { en: "English", de: "Deutsch", ja: "日本語" };
 
-const OFFERED = LOCALES.filter((id) => id !== LOCALE && (id === DEFAULT_LOCALE || OFFERED_TRANSLATIONS.includes(id)));
+const LISTED = LOCALES.filter((id) => id === LOCALE || id === DEFAULT_LOCALE || OFFERED_TRANSLATIONS.includes(id));
 
 interface LanguageSwitcherProps {
   theme: Theme;
@@ -36,7 +35,13 @@ interface LanguageSwitcherProps {
 
 export default function LanguageSwitcher({ theme: t, isWide }: LanguageSwitcherProps) {
   const { pathname } = useLocation();
-  if (OFFERED.length === 0) return null;
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLElement>(null);
+  const menuRef = useDismissableDropdown<HTMLDivElement>(open, buttonRef, () => {
+    if (menuRef.current?.contains(document.activeElement)) buttonRef.current?.focus();
+    setOpen(false);
+  });
+  if (LISTED.length < 2) return null;
 
   const urlIn = (id: LocaleId, path: string) => `${localePrefix(id)}${canonicalPagePath(path)}`;
   /* Sliders and filters write to the URL without a render, so the state to carry over is read when the link is used. */
@@ -44,22 +49,51 @@ export default function LanguageSwitcher({ theme: t, isWide }: LanguageSwitcherP
     const { pathname: current, search, hash } = window.location;
     event.currentTarget.href = `${urlIn(id, routeOfPath(current))}${search}${hash}`;
   };
+  const closeOnLeave = (event: FocusEvent<HTMLDetailsElement>) => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+  };
 
   return (
-    <div role="group" aria-label={msg("nav.language")} style={toggleGroup(t)}>
-      {OFFERED.map((id, index) => (
-        <a
-          key={id}
-          href={urlIn(id, pathname)}
-          hrefLang={id}
-          lang={id}
-          onPointerDown={carryState(id)}
-          onClick={carryState(id)}
-          style={{ ...toggleBtn(t, false, { hasRightBorder: index < OFFERED.length - 1 }), textDecoration: "none" }}
-        >
-          {isWide ? LANGUAGE_NAMES[id].full : LANGUAGE_NAMES[id].short}
-        </a>
-      ))}
-    </div>
+    <details
+      open={open}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+      onBlur={closeOnLeave}
+      style={{ position: "relative" }}
+    >
+      <summary
+        ref={buttonRef}
+        aria-label={msg("nav.language", { language: LANGUAGE_NAMES[LOCALE] })}
+        style={languageMenuButton(t)}
+      >
+        <svg width={12} height={12} viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx={6} cy={6} r={5.4} />
+          <ellipse cx={6} cy={6} rx={2.4} ry={5.4} />
+          <path d="M0.6 6h10.8" />
+        </svg>
+        <span>{isWide ? LANGUAGE_NAMES[LOCALE] : LOCALE.toUpperCase()}</span>
+      </summary>
+      <div ref={menuRef} style={languageMenu(t)}>
+        {LISTED.map((id) =>
+          id === LOCALE ? (
+            <span key={id} lang={id} aria-current="true" style={languageMenuItem(t, true)}>
+              <span>{LANGUAGE_NAMES[id]}</span>
+              <span aria-hidden="true">✓</span>
+            </span>
+          ) : (
+            <a
+              key={id}
+              href={urlIn(id, pathname)}
+              hrefLang={id}
+              lang={id}
+              onPointerDown={carryState(id)}
+              onClick={carryState(id)}
+              style={languageMenuItem(t, false)}
+            >
+              {LANGUAGE_NAMES[id]}
+            </a>
+          ),
+        )}
+      </div>
+    </details>
   );
 }

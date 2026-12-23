@@ -94,13 +94,13 @@ export function formatSignedUm(valueMm: number | null | undefined, digits = 1): 
   if (valueMm === null || valueMm === undefined || !Number.isFinite(valueMm)) return msg("charts.notAvailable");
   const valueUm = valueMm * 1000;
   const normalized = Math.abs(valueUm) < 0.5 * 10 ** -digits ? 0 : valueUm;
-  return `${normalized > 0 ? "+" : ""}${normalized.toFixed(digits)} um`;
+  return `${normalized > 0 ? "+" : ""}${normalized.toFixed(digits)} µm`;
 }
 
 export function formatUnsignedUm(valueMm: number | null | undefined, digits = 1): string {
   return valueMm === null || valueMm === undefined || !Number.isFinite(valueMm)
     ? msg("charts.notAvailable")
-    : `${(valueMm * 1000).toFixed(digits)} um`;
+    : `${(valueMm * 1000).toFixed(digits)} µm`;
 }
 
 export function formatTransmission(value: number): string {

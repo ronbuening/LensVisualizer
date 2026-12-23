@@ -110,7 +110,7 @@ function useStableReadouts(readouts: VarReadout[]) {
 }
 
 function signed(value: number, digits: number, unit: string) {
-  return `${value > 0 ? "+" : ""}${value.toFixed(digits)} ${unit}`;
+  return `${value > 0 ? "+" : ""}${value.toFixed(digits)}${unit}`;
 }
 
 /** The maker's figure in words, or no note where there is none to name. */
@@ -639,14 +639,14 @@ export default function DiagramControls({
           {...sliderProps}
           label={msg("viewer.shift")}
           labelMinWidth={55}
-          displayValue={signed(shiftMm, 1, "mm")}
+          displayValue={signed(shiftMm, 1, " mm")}
           value={shiftMm}
           min={L.perspectiveControl.shiftRangeMm[0]}
           max={L.perspectiveControl.shiftRangeMm[1]}
           step={pcSteps.shiftStepMm}
           onChange={handleShiftChange}
-          minLabel={signed(L.perspectiveControl.shiftRangeMm[0], 1, "mm")}
-          maxLabel={signed(L.perspectiveControl.shiftRangeMm[1], 1, "mm")}
+          minLabel={signed(L.perspectiveControl.shiftRangeMm[0], 1, " mm")}
+          maxLabel={signed(L.perspectiveControl.shiftRangeMm[1], 1, " mm")}
           flexBasis="190px"
           action={
             <SliderResetButton label={msg("viewer.shift.reset")} value={shiftMm} onReset={handleShiftReset} t={t} />
@@ -665,14 +665,14 @@ export default function DiagramControls({
           {...sliderProps}
           label={msg("viewer.tilt")}
           labelMinWidth={55}
-          displayValue={signed(tiltDeg, 1, "deg")}
+          displayValue={signed(tiltDeg, 1, "°")}
           value={tiltDeg}
           min={L.perspectiveControl.tiltRangeDeg[0]}
           max={L.perspectiveControl.tiltRangeDeg[1]}
           step={pcSteps.tiltStepDeg}
           onChange={handleTiltChange}
-          minLabel={signed(L.perspectiveControl.tiltRangeDeg[0], 1, "deg")}
-          maxLabel={signed(L.perspectiveControl.tiltRangeDeg[1], 1, "deg")}
+          minLabel={signed(L.perspectiveControl.tiltRangeDeg[0], 1, "°")}
+          maxLabel={signed(L.perspectiveControl.tiltRangeDeg[1], 1, "°")}
           flexBasis="190px"
           action={
             <SliderResetButton label={msg("viewer.tilt.reset")} value={tiltDeg} onReset={handleTiltReset} t={t} />

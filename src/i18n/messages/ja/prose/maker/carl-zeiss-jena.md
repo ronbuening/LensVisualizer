@@ -1,9 +1,9 @@
 ---
-translatedFrom: b61a3acb
+translatedFrom: 31734a20
 notableDesigns: Tessar 50mm f/2.8、Planar 50mm f/1.7、Sonnar 50mm f/1.5、Sonnar 135mm f/3.5、Pancolar 50mm f/1.8、Flektogon 35mm f/2.4、Flektogon 20mm f/2.8、Biometar 80mm f/2.8
 ---
 
-Carl Zeissは1846年11月、テューリンゲンのイエナに工房を開き、当初は簡単な顕微鏡を製造した。1866年に始まる物理学者Ernst Abbeとの協力は、この会社を科学に基づく企業へと変えた。それまでのような試行錯誤の研磨に頼らず、Abbeの波動光学の理論と正弦条件をレンズの計算に応用したのである。1884年には、Otto SchottがAbbe、Zeissと協力して、隣にSchottのガラス工場を設立した。これにより工房は、バリウムクラウンガラスやランタンを含むガラスなど、急速に種類を増やすガラスを利用できるようになり、これに並ぶ競合他社はなかった。
+Carl Zeissは1846年11月、テューリンゲンのイエナに工房を開き、当初は簡単な顕微鏡を製造した。1866年に始まる物理学者Ernst Abbeとの協力は、この会社を科学に基づく企業へと変えた。それまでのような試行錯誤の研磨に頼らず、Abbeの波動光学の理論と正弦条件をレンズの計算に応用したのである。1884年には、Otto SchottがAbbe、Zeissと協力して、隣にSchottのガラス工場を設立した。これにより工房は、バリウムクラウンガラスをはじめ、急速に種類を増やす新しい光学ガラスを利用できるようになり、これに並ぶ競合他社はなかった。
 
 材料と理論のこの基盤から、写真史上最も影響力の大きいレンズ構成が生まれた。Paul RudolphはZeiss Jenaで、Anastigmat（1890年）、対称型のPlanar（1896年）、4枚構成のTessar（1902年）を設計した。Tessarの名はギリシャ語で「4」を意味するtessaresに由来し、その後1世紀にわたり、鮮鋭で収差がよく補正された中口径レンズの代名詞となった。Ludwig Berteleは、ドレスデンのErnemannで、次いで1926年の合併後はドレスデンのZeiss Ikonで働いた。この合併は、Ernemann、Goerz、Ica、Contessa-NettelをZeissの資本のもとに統合したものである。BerteleはErnostarに続いてSonnar（1932年）を設計した。Sonnarはトリプレットから派生した明るい望遠レンズで、空気とガラスの境界面が極めて少なく、コーティング以前の時代の明るいレンズの中で最も高いコントラストを示した。
 

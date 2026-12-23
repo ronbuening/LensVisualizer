@@ -10,6 +10,9 @@ import {
   type LocaleId,
   type TranslationId,
 } from "../../../src/i18n/locales.js";
+import { de } from "../../../src/i18n/messages/de/index.js";
+import { summaries as deSummaries } from "../../../src/i18n/messages/de/summaries.js";
+import deRecord from "../../../src/i18n/messages/de/translated-from.json";
 import { en } from "../../../src/i18n/messages/en/index.js";
 import { prose as enProse } from "../../../src/i18n/messages/en/prose.js";
 import { summaries as enSummaries } from "../../../src/i18n/messages/en/summaries.js";
@@ -22,8 +25,11 @@ import { IMAGE_FORMATS, LENS_MOUNTS } from "../../../src/utils/catalog/lensTaxon
 import type { Message } from "../../../src/i18n/types.js";
 
 /* TypeScript checks the keys. Placeholders and plural forms inside the text are checked here. */
-const TRANSLATIONS: Record<TranslationId, Record<string, Message>> = { ja: { ...ja, ...jaSummaries } };
-const RECORDS: Record<TranslationId, Record<string, Message>> = { ja: jaRecord };
+const TRANSLATIONS: Record<TranslationId, Record<string, Message>> = {
+  de: { ...de, ...deSummaries },
+  ja: { ...ja, ...jaSummaries },
+};
+const RECORDS: Record<TranslationId, Record<string, Message>> = { de: deRecord, ja: jaRecord };
 
 const source: Record<string, Message> = { ...en, ...enSummaries };
 

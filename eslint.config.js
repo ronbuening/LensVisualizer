@@ -146,6 +146,21 @@ export default [
     },
   },
 
+  // An option's value is read by code, so it stays the same in every language; only its label is a message.
+  {
+    files: ["src/**/*.tsx"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            'JSXOpeningElement[name.name="option"] JSXAttribute[name.name="value"] CallExpression[callee.name="msg"]',
+          message: "Give the option a fixed value. Translated, it no longer matches what the code compares it with.",
+        },
+      ],
+    },
+  },
+
   // Workers run the engine, and a worker cannot see the page's language: text built there would always be English.
   {
     files: ["src/optics/**/*.ts", "src/**/*.worker.ts"],
