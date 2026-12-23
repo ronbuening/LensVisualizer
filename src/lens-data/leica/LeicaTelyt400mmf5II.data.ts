@@ -6,6 +6,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * rear pair matches the construction described in Leitz's October 1961 brochure.
  * Catalog matches and the e-line values in DE 1 096 057 B support the inferred d-line reference.
  * The image gap is the calculated d-line paraxial back focus of 175.681 mm. The printed back focus is 175.3 mm.
+ * The 6.2° field is calculated for the 35 mm frame diagonal; Leitz prints 6°.
  * The iris position is inferred from the aperture ring in the Leitz brochure photograph. The rims follow Fig. 1,
  * with the front semi-diameter at 40.0 mm, the outer edge of the drawn line, to pass the axial f/5 beam.
  * The patent gives an infinity prescription. The seven nearer focus rows, down to 8 m, are calculated for movement of the

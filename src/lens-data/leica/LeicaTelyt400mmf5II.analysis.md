@@ -20,7 +20,7 @@ Leitz's brochure specifies a 6° angle of view, an E85 filter and click stops fr
 
 Two air-spaced singlets form the front telephoto member. The strong positive L1 and negative L2 supply most of the system's power and bring the image plane closer to the lens. A 102.4 mm air gap separates the front member from the cemented rear corrector. The rear pair has little net paraxial power and uses its curved shape to correct astigmatism. Mandler explains that the glass choice in this member can also reduce the Petzval sum.
 
-Table 1 gives 400 mm, f/5, a front-vertex-to-image length of 336.8 mm and a back focal distance (_Schnittweite_) of 175.3 mm. The printed radii, spacings and glass values yield 399.879 mm effective focal length and 175.681 mm paraxial back focus at the inferred d line. The model uses that calculated plane, giving a total length of 337.181 mm. Treating the first radius of 119 mm as rounded to 0.1 mm gives an estimated back-focus uncertainty of 0.39 mm from rounding alone, comparable to the 0.381 mm difference. An approximate e-line calculation gives 175.41 mm, closer to the print.
+Table 1 gives 400 mm, f/5, a front-vertex-to-image length of 336.8 mm and a back focal distance (_Schnittweite_) of 175.3 mm. The printed radii, spacings and glass values yield 399.879 mm effective focal length and 175.681 mm paraxial back focus at the inferred d line. The model uses that calculated plane, giving a total length of 337.181 mm. Treating the first radius of 119 mm as rounded to 0.1 mm gives an estimated back-focus uncertainty of 0.39 mm from rounding alone, comparable to the 0.381 mm difference. An e-line calculation with the catalog curves gives 175.35 mm, closer to the print.
 
 Figure 1 gives semi-diameters of approximately 39.4 mm for both front elements and 26.3 mm for the rear doublet. L1 is modeled at 40.0 mm, the outer edge of the drawn line, because the axial f/5 beam requires 39.99 mm. The aperture-ring position in the Leitz brochure photograph places the iris roughly 107–134 mm behind the front vertex, using an assumed 91.3 mm register for scale. The patent of addition places the diaphragm between the front and correction members, the same gap. The model uses 120.3 mm and a paraxial stop semi-diameter of 22.93 mm.
 
@@ -75,6 +75,6 @@ The patent gives no separately numbered conditional expressions. Claim 1 sets th
 - [DE 1 096 057 B, _Fotografisches Objektiv_, e-line prescription and reference to DE 1 018 236 B](https://patents.google.com/patent/DE1096057B/en)
 - [Ernst Leitz GmbH, _LEICA lenses_, 11-34b/Engl., October 1961, p. 7](https://www.pacificrimcamera.com/rl/01191/01191.pdf#page=7)
 - [Ernst Leitz GmbH, _General Catalogue for Leica Dealers_, October 1961, sheet B 24](https://www.pacificrimcamera.com/rl/03496/03496.pdf#page=32)
-- [Ernst Leitz GmbH, _Reflex Housing for the Leica: Visoflex II_, 111-40c/Engl., May 1962, performance chart](https://www.pacificrimcamera.com/rl/01192/01192.pdf#page=3)
+- [Ernst Leitz GmbH, _Reflex Housing for the Leica: Visoflex II_, 11-40c/Engl., May 1962, performance chart](https://www.pacificrimcamera.com/rl/01192/01192.pdf#page=3)
 - Erwin Puts, _Leica Chronicle_, §§38.46, 39.7–39.8
 - [Summilux, _Telyt 400 mm f/5 (1956–1966)_](https://summilux.net/visoflex/objectifs/Telyt400-II.html)

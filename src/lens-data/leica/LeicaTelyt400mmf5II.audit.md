@@ -19,12 +19,13 @@ The patent leaves the spectral line unstated. All four pairs match d-line rows: 
 | Back focus (_Schnittweite_)              | 175.3 mm | 175.681 mm |
 | Front vertex to image plane (_Baulänge_) | 336.8 mm | 337.181 mm |
 
-The d-line paraxial result exceeds the printed back focus by 0.381 mm. With independent, uniform rounding errors and 119 mm taken as 119.0 mm, the estimated standard deviation in back focus is about 0.39 mm. Taking that radius as rounded to the nearest whole millimetre raises the estimate to about 1.89 mm. An approximate e-line calculation gives 175.41 mm for Table 1 and 181.40 mm for Table 2, closer to the respective printed distances of 175.3 and 181.3 mm than the d-line results of 175.681 and 181.662 mm. The wavelength of the printed focus remains uncertain.
+The d-line paraxial result exceeds the printed back focus by 0.381 mm. With independent, uniform rounding errors and 119 mm taken as 119.0 mm, the estimated standard deviation in back focus is about 0.39 mm. Taking that radius as rounded to the nearest whole millimetre raises the estimate to about 1.89 mm. An e-line calculation with the catalog curves gives 175.35 mm for Table 1 and 181.34 mm for Table 2, closer to the respective printed distances of 175.3 and 181.3 mm than the d-line results of 175.681 and 181.662 mm. The wavelength of the printed focus remains uncertain.
 
 ## Values Not Printed in the Patent
 
 - **Clear semi-diameters.** Figure 1 gives about 39.4 mm for each front element and 26.3 mm for the rear doublet. The outer edge of the line drawn for L1 lies at 39.9 mm, and the model uses 40.0 mm at both L1 surfaces to pass the 39.99 mm axial f/5 beam. L2 and the rear doublet retain the figure readings.
 - **Iris.** The aperture ring in the Leitz brochure photograph implies an iris position about 107–134 mm behind the front vertex when scaled using a 91.3 mm register. DE 1 096 057 B also places the diaphragm between the front and correction members. The model uses 120.3 mm. The calculated paraxial iris semi-diameter is 22.93 mm for f/5. [Leitz brochure, p. 7](https://www.pacificrimcamera.com/rl/01191/01191.pdf#page=7)
+- **Field.** The 6.2° field is calculated for the 35 mm frame diagonal. Leitz prints 6°.
 - **Near focus.** The patent gives an infinity prescription. The 8 m state and six intermediate positions are calculated for unit focusing. At 8 m the model has 22.56 mm of extension, a final gap of 198.241 mm and a reproduction ratio of about 1:17.7. Leitz's Visoflex II chart gives 26 ft 3 in (8.0 m) and 1:17.5. [Leitz Visoflex II leaflet, performance chart](https://www.pacificrimcamera.com/rl/01192/01192.pdf#page=3)
 
 ## Product Identification
