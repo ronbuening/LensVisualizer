@@ -12,7 +12,7 @@ import DescriptionPanel from "../DescriptionPanel.js";
 import OverlayModal from "../OverlayModal.js";
 import PrimerToggleButton from "../PrimerToggleButton.js";
 import type { Theme } from "../../../types/theme.js";
-import { msg } from "../../../i18n/msg.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface ViewerOverlaysProps {
   theme: Theme;

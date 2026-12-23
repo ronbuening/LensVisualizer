@@ -28,4 +28,16 @@ export const analysis = {
   "analysis.pupils.description": "入射瞳と射出瞳の位置、および画角による移動。",
   "analysis.fieldMap.label": "像面マップ",
   "analysis.fieldMap.description": "2つの評価量を、等高線と色で画面全体に重ねて表示します。",
+  "analysis.drawerLabel": "{tab}の解析",
+  "analysis.held": "スライダーを止めると更新します。",
+  "analysis.foldedNotice":
+    "反射鏡を使う光学系です。解析は設計光路の光線だけを数えます。迷光、バッフル、鏡の反射率はモデル化していません。",
+  "analysis.movementNotice":
+    "ティルトまたはシフト中は、このタブを利用できません。各項目が固定センサー上の追跡に対応するまで、レンズが中央にあるときの計算は表示しません。",
+  "analysis.fisheyeNotice":
+    "円周魚眼の射影（{projection}）：画角{field}°。射影に対応したタブは、広い画角でも光線の方向ベクトルを使って追跡します。対応していない項目は、検証済みの範囲だけを計算します。",
+  "analysis.fisheyeCircleNotice":
+    "円周魚眼の射影（{projection}）：画角{field}°、イメージサークル{circle} mm。射影に対応したタブは、広い画角でも光線の方向ベクトルを使って追跡します。対応していない項目は、検証済みの範囲だけを計算します。",
+  "analysis.equidistant": "等距離射影",
+  "analysis.equisolid": "等立体角射影",
 } satisfies TranslationOf<typeof source>;

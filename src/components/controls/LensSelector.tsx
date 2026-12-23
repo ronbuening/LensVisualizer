@@ -111,7 +111,7 @@ const LensSelector = memo(function LensSelector({
           onClose={() => setOpen(false)}
           theme={t}
         >
-          <div role="listbox" aria-label={ariaLabel ? msg("viewer.lensOptions", { name: ariaLabel }) : undefined}>
+          <div role="listbox" aria-label={ariaLabel ? msg("common.lensOptions", { name: ariaLabel }) : undefined}>
             {options.map((o) => {
               const isSelected = o.key === value;
               const isHovered = o.key === hoveredKey;

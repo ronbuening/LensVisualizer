@@ -9,7 +9,7 @@ import { CHROMATIC_CHANNEL_ORDER } from "../../optics/chromatic.js";
 import { chromaticChannelWavelengthLabel } from "../display/chromaticChannelText.js";
 import type { ChromaticChannel, RefractiveIndexReferenceLine } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface ChromaticControlsProps {
   t: Theme;

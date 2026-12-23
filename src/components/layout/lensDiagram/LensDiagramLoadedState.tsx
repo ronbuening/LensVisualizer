@@ -15,7 +15,7 @@ import AsphericComparisonOverlay from "../../display/overlays/AsphericComparison
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import type { LensDiagramLoadedStateProps } from "./panelModel.js";
-import { msg } from "../../../i18n/msg.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface LensDetailOverlaysProps extends Pick<LensDiagramLoadedStateProps, "overlays" | "adapters"> {
   L: RuntimeLens;

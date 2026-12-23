@@ -11,7 +11,7 @@ import type { TeleconverterOption } from "../../utils/catalog/teleconverterCatal
 import AboutButtonRow from "../display/AboutButtonRow.js";
 import LensSelector from "../controls/LensSelector.js";
 import TeleconverterControl from "../controls/TeleconverterControl.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface TopBarProps {
   theme: Theme;

@@ -9,7 +9,7 @@ import type {
   RefractiveIndexReferenceLine,
 } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
-import { msg } from "../../../i18n/msg.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 import { displayList } from "../../../i18n/lists.js";
 
 export function chromaticChannelColor(t: Theme, channel: ChromaticChannel): string {
@@ -27,7 +27,7 @@ export function chromaticChannelLegendLabel(
 }
 
 export function formatSignedUm(value: number): string {
-  if (!isFinite(value)) return "n/a";
+  if (!isFinite(value)) return msg("charts.notAvailable");
   if (Math.abs(value) < 0.05) return "0";
   const sign = value > 0 ? "+" : "";
   const abs = Math.abs(value);
@@ -37,7 +37,7 @@ export function formatSignedUm(value: number): string {
 }
 
 export function formatUmMagnitude(value: number): string {
-  if (!isFinite(value)) return "n/a";
+  if (!isFinite(value)) return msg("charts.notAvailable");
   const abs = Math.abs(value);
   if (abs < 0.05) return "0";
   if (abs >= 100) return abs.toFixed(0);
@@ -112,9 +112,11 @@ export function formatLateralColorCoverage(lateral: LateralColorCurveResult): st
   if (lateral.reference) {
     return lateral.fields
       .filter((field) => !field.usable && field.omittedChannels.length)
-      .map(
-        (field) =>
-          `${field.label} omitted (${field.omittedChannels.map(({ channel }) => channel).join("/")} incomplete)`,
+      .map((field) =>
+        msg("chromatic.lateral.omitted", {
+          field: field.label,
+          channels: field.omittedChannels.map(({ channel }) => channel).join("/"),
+        }),
       );
   }
   return lateral.fields

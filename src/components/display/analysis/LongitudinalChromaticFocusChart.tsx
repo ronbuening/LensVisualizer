@@ -11,6 +11,7 @@ import {
   symmetricDomain,
 } from "./charts/chartMath.js";
 import { chromaticChannelColor, chromaticChannelLegendLabel } from "./chromaticChartUtils.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface LongitudinalChromaticFocusChartProps {
   result: LongitudinalChromaticFocusResult | null;
@@ -31,7 +32,7 @@ export default function LongitudinalChromaticFocusChart({
   const samples = result?.samples.filter((sample) => sample.usable && sample.relativeFocusShiftMm !== null) ?? [];
 
   if (!result || samples.length < 2) {
-    return <AnalysisEmptyState t={t}>Not enough chromatic focus data to plot axial color/LoCA.</AnalysisEmptyState>;
+    return <AnalysisEmptyState t={t}>{msg("chromatic.axial.noData")}</AnalysisEmptyState>;
   }
 
   const area = createPlotArea(width, height, { top: 24, right: 20, bottom: 44, left: 54 });
@@ -60,8 +61,8 @@ export default function LongitudinalChromaticFocusChart({
       yScale={yScale}
       xTickLabel={(index) => samples[index]?.channel ?? ""}
       yTickLabel={formatSignedCompactTick}
-      xLabel="Spectral channel"
-      yLabel={`Focus from ${referenceLabel} (um)`}
+      xLabel={msg("chromatic.axial.xAxis")}
+      yLabel={msg("chromatic.axial.yAxis", { line: referenceLabel })}
       referenceLines={[{ value: 0, label: referenceLabel, opacity: 0.6 }]}
     >
       <path d={pathD} fill="none" stroke={t.sliderAccent} strokeWidth={1.4} strokeLinejoin="round" />

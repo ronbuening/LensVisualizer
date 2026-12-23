@@ -39,7 +39,7 @@ import {
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import type { OffAxisMode, RayDensity } from "../../types/state.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 interface CompactReadoutsProps {

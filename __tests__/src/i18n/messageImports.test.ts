@@ -1,4 +1,7 @@
-/** Workers cannot see the page's language, so nothing they import may look up a message, however indirectly. */
+/**
+ * What must not load messages, however indirectly: a worker cannot see the page's language, and the viewer's English
+ * text would slow down every other page.
+ */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -47,10 +50,23 @@ const workers = workersUnder("");
 describe("worker imports", () => {
   it.each(workers)("%s reaches no interface messages", (worker) => {
     expect(importChain(join(SRC, worker), join(SRC, "i18n/msg.ts"))).toBeNull();
+    expect(importChain(join(SRC, worker), join(SRC, "i18n/viewerMsg.ts"))).toBeNull();
   });
 
   it("finds both workers, and a chain where there is one", () => {
     expect(workers).toHaveLength(2);
     expect(importChain(join(SRC, "utils/catalog/patentCatalog.ts"), join(SRC, "i18n/msg.ts"))).not.toBeNull();
   });
+});
+
+describe("viewer text", () => {
+  const VIEWER_PAGES = ["LensPage.tsx", "ComparePage.tsx", "LensBuilderPage.tsx"];
+  const pages = readdirSync(join(SRC, "pages")).filter((file) => file.endsWith("Page.tsx"));
+
+  it.each(["main.tsx", ...pages.filter((file) => !VIEWER_PAGES.includes(file)).map((file) => `pages/${file}`)])(
+    "does not load with %s",
+    (file) => {
+      expect(importChain(join(SRC, file), join(SRC, "i18n/viewerMsg.ts"))).toBeNull();
+    },
+  );
 });

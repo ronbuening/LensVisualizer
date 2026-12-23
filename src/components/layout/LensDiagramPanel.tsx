@@ -48,7 +48,7 @@ import { foldedHitOrderLabelsForDisplay } from "../../optics/diagramGeometry.js"
 import { isHeavyLensForRayWork } from "../../optics/optics.js";
 import { normalizePanelId, selectedElementKeyForPanel } from "../../types/state.js";
 import { lensSystemKey } from "../../utils/catalog/teleconverterCatalog.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface LensDiagramPanelProps {
   lensKey: string;

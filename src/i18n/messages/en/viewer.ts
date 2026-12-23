@@ -7,9 +7,6 @@ export const viewer = {
   "viewer.authorPatents": "View patents by {author}",
   "viewer.details": "DETAILS",
   "viewer.errata": "Source prescription notes ({count})",
-  /* Buttons that expand and collapse a section. Shown in capitals in small buttons; keep these short. */
-  "viewer.more": "MORE",
-  "viewer.less": "LESS",
   "viewer.close": "Close",
   "viewer.dialog": "Dialog",
   "viewer.reset": "RESET",
@@ -44,7 +41,6 @@ export const viewer = {
   "viewer.lensA": "LENS A",
   "viewer.lensB": "LENS B",
   "viewer.swapLenses": "Swap lenses",
-  "viewer.lensOptions": "{name} options",
   "viewer.compare": "COMPARE",
   "viewer.exitCompare": "EXIT COMPARE",
   "viewer.config": "CONFIG",
@@ -166,16 +162,8 @@ export const viewer = {
   "viewer.overlay.chromatic": "Chromatic aberration detail",
   "viewer.overlay.glassMap": "Glass map",
   "viewer.overlay.asphere": "Aspheric surface comparison",
-  /* Error screens. */
+  /* Error screens inside the viewer. */
   "viewer.error.build": "Failed to build lens",
   "viewer.error.shapes": "Failed to compute lens element shapes",
   "viewer.error.rays": "Ray tracing failed",
-  "viewer.error.rendering": "Rendering Error",
-  "viewer.error.diagram": "Diagram Rendering Error",
-  "viewer.error.page": "Page Error",
-  "viewer.error.trace": "Stack trace",
-  "viewer.error.retry": "Retry",
-  "viewer.error.report": "Report Issue on GitHub",
-  "viewer.error.offline": "This page's interactive features could not be loaded. You are viewing its static version.",
-  "viewer.error.reload": "Reload",
 } as const satisfies Record<`viewer.${string}`, Message>;

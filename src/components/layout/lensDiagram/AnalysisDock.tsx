@@ -14,7 +14,7 @@ import PortalTooltip from "../../controls/PortalTooltip.js";
 import type { AnalysisTab } from "../AnalysisDrawer.js";
 import type { AnalysisTabId } from "../../../types/state.js";
 import type { Theme } from "../../../types/theme.js";
-import { msg } from "../../../i18n/msg.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 const TOOLTIP_HOVER_DELAY_MS = 300;
 

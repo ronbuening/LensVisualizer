@@ -1,5 +1,5 @@
 /** Reader-facing description of a curved image surface, shared by the legend, inspector and Summary tab. */
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import type { ImageSurfaceShape } from "../../optics/types.js";
 
 /**

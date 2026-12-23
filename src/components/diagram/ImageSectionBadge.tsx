@@ -8,7 +8,7 @@ import { memo } from "react";
 import { IMAGE_SURFACE_SECTIONS } from "../../types/imageSurfaceSection.js";
 import type { ImageSurfaceSection } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 /** The viewed section of a cylindrical image surface and the handler that changes it. */
 export interface ImageSectionControl {

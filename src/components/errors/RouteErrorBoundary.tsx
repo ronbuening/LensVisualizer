@@ -57,7 +57,7 @@ export default function RouteErrorBoundary() {
         component: "React Router",
         extra: `- **Path:** ${path}`,
       }}
-      title={msg("viewer.error.page")}
+      title={msg("common.error.page")}
       onRetry={() => window.location.reload()}
     />
   );

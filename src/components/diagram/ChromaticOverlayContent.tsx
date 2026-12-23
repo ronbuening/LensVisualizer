@@ -18,8 +18,7 @@ import { chromaticChannelName } from "../display/chromaticChannelText.js";
 import { formatChromaticZone, formatSpreadUmFromMm } from "../display/analysis/chromaticChartUtils.js";
 import LocaInsetWidget from "./LocaInsetWidget.js";
 import ChromaticFanSpreadWidget from "./ChromaticFanSpreadWidget.js";
-import { msg } from "../../i18n/msg.js";
-import { splitMsg } from "../../i18n/splitMsg.js";
+import { msg, splitMsg } from "../../i18n/viewerMsg.js";
 import TermSentence from "./TermSentence.js";
 
 interface ChromaticOverlayContentProps {

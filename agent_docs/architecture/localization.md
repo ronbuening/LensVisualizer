@@ -20,14 +20,19 @@ still written in the components and shows in English. Remaining stages are row F
 | `splitMsg.ts` | The text before and after a link, bold term or other element inside a sentence. |
 | `taxonomyLabels.ts` | `mountLabel` and `imageFormatLabel`; pages use these, never `.label` from `lensTaxonomy.ts`. |
 | `dates.ts` | `displayDate` for a calendar day. |
-| `lists.ts` | `displayList` for texts listed inside a sentence. |
-| `msg.ts` | `msg(key, values)` for the page's language, and `createMsg(locale, translation)` for tests and tools. |
+| `lists.ts` | `displayList` for texts listed inside a sentence, `sentences` to run whole sentences together. |
+| `msg.ts` | `msg(key, values)` for the page's language, with the text any page may show; `createMsg` for tests and tools. |
+| `viewerMsg.ts` | `msg` and `splitMsg` for the lens viewer, with every message. |
 
 The language is fixed for the life of the document, or of the process while prerendering. Changing language loads
 another page. `msg()` is therefore a plain function with no React context, safe in module-scope constants such as
 `ANALYSIS_TABS`.
 
-English is bundled with the app because it is also the fallback: a key missing from a translation shows its English
+English text comes in two parts. `messages/en/siteAreas.ts` loads with the app; `viewerAreas.ts`, the larger one, loads
+with the lens viewer. A module that uses a viewer area imports `msg` from `viewerMsg.ts`; TypeScript rejects a viewer key
+in the `msg` of `msg.ts`. A page outside the viewer must not import `viewerMsg.ts`, directly or through a shared component.
+
+English is bundled because it is also the fallback: a key missing from a translation shows its English
 text, counted by English plural rules. Another language's messages are never imported by app code; they reach `msg.ts`
 through `globalThis.__SITE_MESSAGES__`, which one deferred script per language (`/assets/messages-ja-<hash>.js`) sets
 before the app's modules run. If that script fails to load, the page works in English at the same address.
@@ -78,6 +83,7 @@ mirror, where those URLs get the English 404 page and show English text. To try 
 - A text that depends on a number is a plural message (`{ one: …, other: … }`) with a `{count}` value, not
   `pluralize()`, which knows only English. Each language lists exactly its own plural categories: English and German
   use `one` and `other`; Japanese and Korean only `other`.
+- Notes put together from several whole sentences are joined with `sentences`; Japanese sets no space between them.
 - A sentence with a link or a bold term inside it is one message with a placeholder for that element: render the two
   sides from `splitMsg`. `TermSentence` does so for a bold term.
 - Never build an id, anchor, URL value or comparison from translated text. A group with a public `#group-…` anchor
@@ -88,9 +94,10 @@ mirror, where those URLs get the English 404 page and show English text. To try 
   lens analyses, and lens data such as element types and roles, focus descriptions and spec chips.
 - Text prefilled into a GitHub issue stays English, because the maintainer reads it.
 - Workers and `src/optics/` must not call `msg()`, directly or through anything they import; lint and
-  `workerImports.test.ts` refuse it. A worker cannot see the page's language,
-  so engine code returns a kind and its values, and the component words them: `publishedStationAvailability` returns
-  why stations are missing, and `patentStations.ts` holds the notes.
+  `messageImports.test.ts` refuse it. A worker cannot see the page's language,
+  so engine code returns a code or a kind with its values, and the component words them. Why an analysis has no result is a
+  code in `src/optics/analysis/reasons.ts`; `analysisReasonText.ts` holds the sentence for each. TypeScript cannot tell a
+  code from text, so check that a new use of a reason goes through it.
 - Lens, maker, mount and glass names, units and f-numbers stay as they are in every language. So do the short symbols
   drawn in the diagram and its buttons: EFL, BFD, FFD, EP, XP, F, H, N and the channel letters.
 - A button label in capitals has little room, above all on a phone. The message comment says so; keep it short.

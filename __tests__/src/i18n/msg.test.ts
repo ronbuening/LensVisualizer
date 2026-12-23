@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { localeOfPath } from "../../../src/i18n/locales.js";
 import { ja } from "../../../src/i18n/messages/ja/index.js";
+import { en } from "../../../src/i18n/messages/en/index.js";
 import { createMsg, msg } from "../../../src/i18n/msg.js";
 import { LOCALE } from "../../../src/i18n/pageLocale.js";
 
@@ -21,14 +22,14 @@ describe("msg", () => {
   });
 
   it("uses the translation, with that language's plural rules", () => {
-    const japanese = createMsg("ja", ja);
+    const japanese = createMsg("ja", en, ja);
     expect(japanese("pages.mount.heading", { mount: "Nikon Z" })).toBe("Nikon Z用レンズ");
     expect(japanese("pages.lensCount", { count: 1 })).toBe("（1本）");
   });
 
   it("shows a missing entry in English, counted by English rules", () => {
     /* Japanese has only the `other` category, which would print "1 lenses" here. */
-    const untranslated = createMsg("ja", {});
+    const untranslated = createMsg("ja", en, {});
     expect(untranslated("pages.lensCount", { count: 1 })).toBe("(1 lens)");
   });
 

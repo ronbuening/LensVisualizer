@@ -14,7 +14,7 @@ import { deriveMaker, lensDisplaySubtitle } from "../utils/catalog/lensMetadata.
 import { comparePageTitle, comparePageDescription, compareCanonicalURL } from "../comparison/comparisonURLSync.js";
 import { textRun } from "../utils/text.js";
 import { buildLensNavigationUrl } from "../utils/state/mtfUrlState.js";
-import { msg } from "../i18n/msg.js";
+import { msg } from "../i18n/viewerMsg.js";
 
 const CONTENT_STYLE: React.CSSProperties = {
   maxWidth: 960,

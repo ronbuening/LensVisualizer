@@ -9,7 +9,7 @@ import { memo } from "react";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import { formatPetzvalRadius } from "../../optics/optics.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface PetzvalSumBadgeProps {
   L: RuntimeLens;

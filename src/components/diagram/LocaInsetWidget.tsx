@@ -14,7 +14,7 @@ import type { DispersionQuality } from "../../optics/chromatic.js";
 import { computeLocaBarOffsets } from "../../optics/analysis.js";
 import { ChromaticQualityBadge } from "./ChromaticQualityBadge.js";
 import { formatChromaticZone, formatOmittedChannels } from "../display/analysis/chromaticChartUtils.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 function referenceIntercept(axialIntercepts: Partial<Record<ChromaticChannel, number>>, fallback: number): number {
   if (axialIntercepts.G !== undefined) return axialIntercepts.G;

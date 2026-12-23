@@ -13,7 +13,7 @@ import type { Theme } from "../../types/theme.js";
 import useModalDialog from "../hooks/useModalDialog.js";
 import usePrefersReducedMotion from "../../utils/usePrefersReducedMotion.js";
 import { OVERLAY_BACKDROP, overlayModal, closeBtn } from "../../utils/style/styles.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface OverlayModalProps {
   onClose: () => void;

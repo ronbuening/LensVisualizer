@@ -37,7 +37,7 @@ import {
 import { computeFieldGeometryAtState, entrancePupilAtState } from "../../optics/fieldGeometry.js";
 import type { RuntimeLens, ElementShape, CoordinateTransforms, ImageSurfaceSection } from "../../types/optics.js";
 import type { LensMovementTransform, ResolvedLensMovement } from "../../optics/perspective.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface UseLensComputationParams {
   lensKey: string;

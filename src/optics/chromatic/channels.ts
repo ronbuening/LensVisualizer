@@ -108,14 +108,6 @@ export function lensChromaticReference(
   return elements.every((element) => (element.indexReference ?? "d") === reference) ? reference : "d";
 }
 
-/** Spectral-line names of the four channels in trace order, e.g. "C, d, F, and g" or "C′, e, F′, and g". */
-export function chromaticChannelLineList(reference: RefractiveIndexReferenceLine = "d"): string {
-  const [first, second, third, last] = CHROMATIC_CHANNEL_ORDER.map(
-    (channel) => chromaticChannelLine(channel, reference).spectralLine,
-  );
-  return `${first}, ${second}, ${third}, and ${last}`;
-}
-
 export function chromaticChannelIndexLabel(
   channel: ChromaticChannel,
   reference: RefractiveIndexReferenceLine = "d",

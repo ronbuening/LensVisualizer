@@ -20,6 +20,8 @@ import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
 import PerspectiveDistortionView from "./perspective/PerspectiveDistortionView.js";
+import { msg } from "../../../i18n/viewerMsg.js";
+import { analysisReasonText } from "./analysisReasonText.js";
 
 interface DistortionTabProps {
   L: RuntimeLens;
@@ -70,7 +72,7 @@ function MovedDistortionContent({ request, t }: { request: AnalysisRequest; t: T
   if (analysis === undefined) return <AnalysisPending t={t} />;
   const context = request.perspectiveTraceContext;
   if (!context) {
-    return <div style={{ color: t.muted, fontSize: 10, padding: "8px 0" }}>Perspective trace context unavailable.</div>;
+    return <div style={{ color: t.muted, fontSize: 10, padding: "8px 0" }}>{msg("distortion.noPerspective")}</div>;
   }
   return <PerspectiveDistortionView analysis={analysis} context={context} t={t} />;
 }
@@ -117,18 +119,21 @@ function CenteredDistortionContent({
   const zoneMean = fieldReference?.kind === "annulus-pair";
   const cornerAvailable = distortionCornerAvailable(result);
   const cornerReason = corner.status === "unreachable" ? corner.reason : undefined;
-  const referenceLimit = zoneMean
-    ? distortionCornerUnavailableReason(result)
-    : "The chief ray does not reach the corner on the design path.";
+  const referenceLimit = zoneMean ? distortionCornerUnavailableReason(result) : msg("distortion.cornerNoDesignChief");
   const foldedBreathing = L.isFoldedOptics ? foldedBreathingAtState(preparedState) : null;
   let breathingRow;
   if (foldedBreathing) {
     breathingRow =
       "reason" in foldedBreathing ? (
-        <AnalysisMetricRow label="Breathing" value="n/a" note={foldedBreathing.reason} t={t} />
+        <AnalysisMetricRow
+          label={msg("charts.breathing")}
+          value={msg("charts.notAvailable")}
+          note={analysisReasonText(foldedBreathing.reason)}
+          t={t}
+        />
       ) : (
         <AnalysisMetricRow
-          label="Breathing"
+          label={msg("charts.breathing")}
           value={`${foldedBreathing.percent >= 0 ? "+" : ""}${foldedBreathing.percent.toFixed(1)}%`}
           t={t}
         />
@@ -137,10 +142,12 @@ function CenteredDistortionContent({
   if (samples.length < 2) {
     const message =
       cornerAvailable || cornerReason === "field-limit"
-        ? "Unable to compute distortion curve for this lens state."
+        ? msg("distortion.unusable")
         : zoneMean
           ? referenceLimit
-          : `Corner distortion unavailable — ${cornerReason === "trace-failure" ? "chief-ray trace failed" : "chief ray missed its target height"} at the corner.`;
+          : cornerReason === "trace-failure"
+            ? msg("distortion.cornerTraceFailed")
+            : msg("distortion.cornerHeightMissed");
     return (
       <div style={{ color: t.muted, fontSize: 10, padding: "8px 0", transition: "color 0.3s" }}>
         {foldedBreathing ? (
@@ -158,28 +165,32 @@ function CenteredDistortionContent({
   const edgeSample = samples[samples.length - 1];
   const isProjectionResidual =
     edgeSample.referenceKind === "fisheye-equidistant" || edgeSample.referenceKind === "fisheye-equisolid";
-  const projectionName = edgeSample.referenceKind === "fisheye-equisolid" ? "equisolid-angle" : "equidistant";
+  const equisolid = edgeSample.referenceKind === "fisheye-equisolid";
   /* Positive (real − ideal) is pincushion, negative is barrel; keep in step with DistortionChart. */
   const directionLabel =
     edgeSample.distortionPercent > 0.01
       ? isProjectionResidual
-        ? "outward residual"
-        : "pincushion"
+        ? msg("distortion.outward")
+        : msg("distortion.pincushion")
       : edgeSample.distortionPercent < -0.01
         ? isProjectionResidual
-          ? "inward residual"
-          : "barrel"
-        : "negligible";
+          ? msg("distortion.inward")
+          : msg("distortion.barrel")
+        : msg("charts.negligible");
   if (!L.isFoldedOptics) {
     const infinityEFL = L.isZoom ? eflAtZoom(zoomT, L) : L.EFL;
     const breathingPercent = Math.abs(infinityEFL) > 1e-9 ? (100 * (dynamicEFL - infinityEFL)) / infinityEFL : 0;
     const breathingLabel =
-      Math.abs(breathingPercent) < 0.05 ? "negligible" : breathingPercent < 0 ? "narrower FOV" : "wider FOV";
+      Math.abs(breathingPercent) < 0.05
+        ? msg("charts.negligible")
+        : breathingPercent < 0
+          ? msg("charts.narrowerFov")
+          : msg("charts.widerFov");
     breathingRow = (
       <AnalysisMetricRow
-        label="Breathing"
+        label={msg("charts.breathing")}
         value={`${breathingPercent >= 0 ? "+" : ""}${breathingPercent.toFixed(1)}%`}
-        note={`(${breathingLabel})`}
+        note={msg("charts.breathingNoted", { change: breathingLabel })}
         t={t}
       />
     );
@@ -190,33 +201,39 @@ function CenteredDistortionContent({
       <div style={{ marginBottom: 8, display: "grid", gap: 4 }}>
         <span style={{ fontSize: 10.5, color: t.muted, transition: "color 0.3s" }}>
           {zoneMean
-            ? "Zone-mean distortion (F-Tan(theta))"
+            ? msg("distortion.titleZone")
             : isProjectionResidual
-              ? (edgeSample.referenceLabel ?? "Equidistant projection residual")
-              : "Rectilinear distortion (F-Tan(theta))"}
+              ? equisolid
+                ? msg("distortion.titleEquisolid")
+                : msg("distortion.titleEquidistant")
+              : msg("distortion.title")}
         </span>
         <span style={{ fontSize: 9, color: t.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
           {zoneMean
-            ? "The mean landing of two rays through the open annulus includes the zone’s coma term. The ideal height uses the near-axis plate scale and the tangent of the collimated field angle."
+            ? msg("distortion.introZone")
             : fieldReference
-              ? "The real chief ray follows the folded design path to the image. The ideal height uses the near-axis plate scale and the tangent of the collimated field angle."
+              ? msg("distortion.introFolded")
               : isProjectionResidual
-                ? `Computed against the declared ${projectionName} fisheye projection at fixed image height. The curve reports residual mapping error rather than treating the intended fisheye projection as rectilinear barrel distortion.`
-                : "Computed against a near-axis rectilinear reference at fixed image height; at finite focus that reference is the paraxial image of each chief ray's object point. The curve stays 1D, while the field grid below now traces real chief-ray image positions across the current image circle against that same rectilinear reference. Focus breathing is reported separately from distortion."}
+                ? equisolid
+                  ? msg("distortion.introEquisolid")
+                  : msg("distortion.introEquidistant")
+                : msg("distortion.intro")}
         </span>
       </div>
       <DistortionChart partial={!cornerAvailable} samples={samples} t={t} />
       <div style={{ marginTop: 12, display: "grid", gap: 4 }}>
         <span style={{ fontSize: 9, color: t.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-          Traced field grid
+          {msg("distortion.gridHeading")}
         </span>
         <DistortionFieldGrid grid={fieldGrid} t={t} />
         <span style={{ fontSize: 8.5, color: t.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
           {fieldReference
-            ? "Dashed lines show the ideal rectilinear grid. Solid lines rotate the measured radial mapping to each cell’s azimuth and stop where the reference is unavailable."
+            ? msg("distortion.gridNoteFolded")
             : isProjectionResidual
-              ? `Dashed lines show the ideal ${projectionName} projection grid clipped to the current trace field. Solid lines show traced chief-ray image positions for those same 2D field samples.`
-              : "Dashed lines show the ideal rectilinear field grid clipped to the current image circle. Solid lines show the traced chief-ray image positions for those same 2D field samples, so this view is now a real field trace rather than a radial approximation."}
+              ? equisolid
+                ? msg("distortion.gridNoteEquisolid")
+                : msg("distortion.gridNoteEquidistant")
+              : msg("distortion.gridNote")}
         </span>
       </div>
       <div
@@ -229,29 +246,29 @@ function CenteredDistortionContent({
         }}
       >
         <AnalysisMetricRow
-          label={cornerAvailable ? "Edge" : "Corner"}
+          label={cornerAvailable ? msg("distortion.edge") : msg("distortion.corner")}
           value={
             cornerAvailable
               ? `${edgeSample.distortionPercent >= 0 ? "+" : ""}${edgeSample.distortionPercent.toFixed(2)}%`
-              : "Unavailable"
+              : msg("charts.unavailableTile")
           }
           note={
             cornerAvailable
-              ? `(${directionLabel})`
+              ? msg("charts.breathingNoted", { change: directionLabel })
               : fieldReference
                 ? referenceLimit
                 : cornerReason === "trace-failure"
-                  ? "No complete chief ray reaches the corner"
-                  : "Chief ray missed its target height at the corner"
+                  ? msg("distortion.edgeTraceFailed")
+                  : msg("distortion.edgeHeightMissed")
           }
           t={t}
         />
         <AnalysisMetricRow
-          label={cornerAvailable ? "Height" : "Last traced height"}
+          label={cornerAvailable ? msg("distortion.height") : msg("distortion.lastHeight")}
           value={`${Math.abs(edgeSample.imageHeight).toFixed(1)} mm`}
           t={t}
         />
-        <AnalysisMetricRow label="Angle" value={`${edgeSample.fieldAngleDeg.toFixed(1)}°`} t={t} />
+        <AnalysisMetricRow label={msg("distortion.angle")} value={`${edgeSample.fieldAngleDeg.toFixed(1)}°`} t={t} />
         {breathingRow}
       </div>
     </div>

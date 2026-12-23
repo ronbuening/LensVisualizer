@@ -12,7 +12,7 @@
 import type { CSSProperties } from "react";
 import ThemedMarkdown from "../markdown/ThemedMarkdown.js";
 import type { Theme } from "../../types/theme.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 interface DescriptionPanelProps {

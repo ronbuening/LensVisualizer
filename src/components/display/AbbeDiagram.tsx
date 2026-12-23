@@ -14,7 +14,7 @@
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import { toggleGroup, toggleBtn } from "../../utils/style/styles.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 interface AbbeDiagramProps {

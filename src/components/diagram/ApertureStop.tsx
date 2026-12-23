@@ -8,7 +8,7 @@
 import { memo } from "react";
 import type { StopSideRimLand } from "../../optics/diagramGeometry.js";
 import type { Theme } from "../../types/theme.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 /** Half the drawn width of the "STO" label in SVG px: three capitals at 9.5 px with 0.1 em tracking. */
 const STO_LABEL_HALF_WIDTH = 11;

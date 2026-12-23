@@ -17,7 +17,7 @@ import type { Theme } from "../../types/theme.js";
 import useModalDialog from "../hooks/useModalDialog.js";
 import usePrefersReducedMotion from "../../utils/usePrefersReducedMotion.js";
 import { PANEL_OVERLAY_BACKDROP, panelOverlayContent, closeBtn } from "../../utils/style/styles.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface PanelOverlayProps {
   onClose: () => void;

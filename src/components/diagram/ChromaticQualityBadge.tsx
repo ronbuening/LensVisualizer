@@ -1,4 +1,4 @@
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import type { DispersionQuality } from "../../optics/chromatic.js";
 import type { Theme } from "../../types/theme.js";
 

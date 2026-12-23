@@ -27,7 +27,7 @@ import { withAlpha } from "../../utils/style/styles.js";
 import { textRun } from "../../utils/text.js";
 import { chromaticChannelWavelengthLabel } from "./chromaticChannelText.js";
 import { describeImageSurface } from "./imageSurfaceText.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 import { displayList } from "../../i18n/lists.js";
 

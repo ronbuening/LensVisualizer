@@ -15,7 +15,7 @@ import { toggleGroup, toggleBtn, chromChannelBtn, headerStrip } from "../../util
 import type { Theme } from "../../types/theme.js";
 import type { BooleanRayField, LensAction, OffAxisMode, RayDensity } from "../../types/state.js";
 import type { Dispatch } from "react";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface ControlsBarProps {
   theme: Theme;

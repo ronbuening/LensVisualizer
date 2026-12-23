@@ -9,15 +9,12 @@
 import { vignettingEdgeReason } from "../../components/display/analysis/vignettingCoverage.js";
 import type { AnalysisResult } from "../../components/hooks/analysisWorkerClient.js";
 import type { ProjectionReferenceKind } from "../../optics/projection.js";
-import {
-  FINITE_LAUNCH_UNAVAILABLE,
-  WORKING_F_NUMBER_AXIAL_PLANE_REASON,
-  type OpticalSummaryMetrics,
-} from "../../optics/analysis.js";
+import { type OpticalSummaryMetrics } from "../../optics/analysis.js";
 import {
   distortionCornerAvailable,
   distortionCornerUnavailableReason,
 } from "../../components/display/analysis/distortionCorner.js";
+import { analysisReasonText } from "../../components/display/analysis/analysisReasonText.js";
 
 /** `percent` is a signed change; `share` is a part of a whole. */
 export type ScorecardFormat = "mm" | "fNumber" | "deg" | "percent" | "share" | "ratio" | "um";
@@ -135,9 +132,9 @@ export function buildScorecardRows(a: OpticalSummaryMetrics | null, b: OpticalSu
               value: null,
               reason:
                 workingFNumber.status === "unavailable" &&
-                (workingFNumber.reason === FINITE_LAUNCH_UNAVAILABLE ||
-                  workingFNumber.reason === WORKING_F_NUMBER_AXIAL_PLANE_REASON)
-                  ? workingFNumber.reason
+                (workingFNumber.reason === "finite-launch-not-modelled" ||
+                  workingFNumber.reason === "axial-plane-working-f-number")
+                  ? analysisReasonText(workingFNumber.reason)
                   : WORKING_F_NUMBER_REASONS[workingFNumber.status],
             },
       ),
@@ -148,7 +145,10 @@ export function buildScorecardRows(a: OpticalSummaryMetrics | null, b: OpticalSu
     buildScorecardRow(
       "breathing",
       "Focus breathing",
-      pair((summary) => ({ value: summary.breathingPercent, reason: summary.breathingUnavailableReason })),
+      pair((summary) => ({
+        value: summary.breathingPercent,
+        reason: summary.breathingUnavailableReason && analysisReasonText(summary.breathingUnavailableReason),
+      })),
       "percent",
     ),
     buildScorecardRow("totalTrack", "Total track", plain("totalTrackMm"), "mm"),
@@ -176,7 +176,10 @@ export function sphericalAberrationMetric(
   result: AnalysisResult<"computeSphericalAberration">,
   reason: string,
 ): ScorecardMetric {
-  const metric = { value: result?.longitudinalSaUm ?? null, reason: result?.unavailableReason ?? reason };
+  const metric = {
+    value: result?.longitudinalSaUm ?? null,
+    reason: result?.unavailableReason ? analysisReasonText(result.unavailableReason) : reason,
+  };
   if (result?.reference === "annulus-zone") {
     return {
       ...metric,

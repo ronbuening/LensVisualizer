@@ -42,6 +42,7 @@ import {
   buildSimplePositiveElementLens,
   finiteFocusLensFile,
 } from "../../optics/testLensFixtures.js";
+import { analysisReasonText } from "../../../../src/components/display/analysis/analysisReasonText.js";
 
 const realAberrationsTab = vi.hoisted(() => ({ enabled: false }));
 
@@ -201,7 +202,7 @@ describe("ComparisonAnalysisPanel", () => {
       (tab) => !analysisSectionAvailability(tab, null, LB).available,
     );
     expect(guarded).toBeDefined();
-    const reason = analysisSectionAvailability(guarded!, null, LB).reason!;
+    const reason = analysisReasonText(analysisSectionAvailability(guarded!, null, LB).reason!);
     const { store } = renderPanel(LA, LB, { analysisDrawerTab: guarded });
 
     act(() => {
@@ -339,7 +340,9 @@ describe("ComparisonAnalysisPanel", () => {
     const distortion = within(heavy).getAllByRole("cell", { name: /./ }).slice(0, 3);
     expect(distortion[0].textContent).toMatch(/%$/);
     expect(distortion[1].textContent).toBe("—");
-    expect(distortion[1].getAttribute("title")).toBe(analysisSectionAvailability("distortion", null, LB).reason);
+    expect(distortion[1].getAttribute("title")).toBe(
+      analysisReasonText(analysisSectionAvailability("distortion", null, LB).reason!),
+    );
     expect(distortion[2].textContent).toBe("—");
   });
 
@@ -543,7 +546,7 @@ describe("ComparisonAnalysisPanel", () => {
   it("overlays a line-chart tab for both lenses and keeps a guarded lens out of the chart", () => {
     const LA = buildSimplePositiveElementLens("workspace-a");
     const LB = build(finiteFocusLensFile());
-    const reason = analysisSectionAvailability("distortion", null, LB).reason!;
+    const reason = analysisReasonText(analysisSectionAvailability("distortion", null, LB).reason!);
     const open = (lensB: RuntimeLens, panels: Partial<PanelsSlice>) => {
       const { store } = renderPanel(LA, lensB, { analysisDrawerTab: "distortion", ...panels });
       act(() => {

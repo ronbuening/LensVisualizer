@@ -50,7 +50,7 @@ export default class PanelErrorBoundary extends Component<PanelErrorBoundaryProp
             lensKey: this.props.telemetryId ?? this.props.lensKey,
             componentStack: this.state.componentStack || undefined,
           }}
-          title={msg("viewer.error.diagram")}
+          title={msg("common.error.diagram")}
           onRetry={() => this.setState({ error: null, componentStack: null })}
         />
       </div>

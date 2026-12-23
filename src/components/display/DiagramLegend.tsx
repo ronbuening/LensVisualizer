@@ -20,7 +20,7 @@ import { describeImageSurface } from "./imageSurfaceText.js";
 import { finiteDiagramFieldAngle } from "../hooks/offAxisRayUtils.js";
 import type { OffAxisMode } from "../../types/state.js";
 import type { CSSProperties } from "react";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import { textRun } from "../../utils/text.js";
 
 /** A spread's zone, stated in the legend only when a selected channel is left out of the comparison. */

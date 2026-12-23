@@ -1,5 +1,5 @@
 import type { AnalysisTab } from "../AnalysisDrawer.js";
-import { msg } from "../../../i18n/msg.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 import { isFiniteOnlyFocus, isFixedFocus } from "../../../optics/optics.js";
 import type { RuntimeLens } from "../../../types/optics.js";
 

@@ -10,7 +10,7 @@ import {
   perspectiveStatusLabel,
   PerspectiveSection,
 } from "./perspectiveAnalysisUi.js";
-import { textRun } from "../../../../utils/text.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 
 interface PerspectiveChromaticAnalysisProps {
   result: PerspectiveChromaticResult;
@@ -25,29 +25,25 @@ export default function PerspectiveChromaticAnalysis({ result, t }: PerspectiveC
 
   return (
     <PerspectiveSection
-      title="Fixed-Sensor Chromatic Focus, TCA & Ray Fans"
-      copy={textRun(
-        "The ",
-        result.referenceChannel,
-        " line first solves each requested stationary-sensor point. Every wavelength then reuses that camera-space scene direction, so wavelength-dependent best-focus and physical sensor-hit differences remain visible. This sensor-relative result is separate from the intrinsic lens-axis LoCA above.",
-      )}
+      title={msg("perspective.chromatic.title")}
+      copy={msg("perspective.chromatic.intro", { channel: result.referenceChannel })}
       t={t}
     >
       <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
         <AnalysisMetricRow
-          label="Fields"
+          label={msg("charts.fields")}
           value={`${result.usableSampleCount}/${result.samples.length}`}
-          note="2+ usable channels"
+          note={msg("perspective.chromatic.twoChannels")}
           t={t}
         />
         <AnalysisMetricRow
-          label="Center focus span"
+          label={msg("perspective.chromatic.centerSpan")}
           value={formatUnsignedUm(center?.focusSpreadMm)}
           note={center ? missingChannelsNote(center, (sample) => sample.sensorRelativeFocus !== null) : undefined}
           t={t}
         />
         <AnalysisMetricRow
-          label="Max focus span"
+          label={msg("perspective.chromatic.maxSpan")}
           value={formatUnsignedUm(maxFocusField?.focusSpreadMm)}
           note={
             maxFocusField
@@ -57,7 +53,7 @@ export default function PerspectiveChromaticAnalysis({ result, t }: PerspectiveC
           t={t}
         />
         <AnalysisMetricRow
-          label="Max transverse color"
+          label={msg("perspective.chromatic.maxTransverse")}
           value={formatUnsignedUm(maxTransverseField?.maxTransverseSeparationMm)}
           note={
             maxTransverseField
@@ -73,7 +69,7 @@ export default function PerspectiveChromaticAnalysis({ result, t }: PerspectiveC
 
       <PerspectiveChromaticCurves result={result} t={t} />
 
-      <div style={{ display: "grid", gap: 5 }} aria-label="Fixed-sensor chromatic field samples">
+      <div style={{ display: "grid", gap: 5 }} aria-label={msg("perspective.chromatic.samples")}>
         {result.samples.map((field) => (
           <div
             key={`${field.requestedSensorUv.u}:${field.requestedSensorUv.v}`}
@@ -100,20 +96,13 @@ export default function PerspectiveChromaticAnalysis({ result, t }: PerspectiveC
                   data-perspective-status={sample.status}
                   style={{ color: sample.status === "usable" ? t.value : t.muted, fontSize: 8.3 }}
                 >
-                  {textRun(
-                    sample.channel,
-                    ": focus ",
-                    formatSignedUm(sample.focusRelativeToReferenceMm),
-                    ", TCA u/v",
-                    " ",
-                    formatSignedUm(sample.transverseToReference?.uMm),
-                    " /",
-                    " ",
-                    formatSignedUm(sample.transverseToReference?.vMm),
-                    " (",
-                    perspectiveStatusLabel(sample.status),
-                    ")",
-                  )}
+                  {msg("perspective.chromatic.sample", {
+                    channel: sample.channel,
+                    focus: formatSignedUm(sample.focusRelativeToReferenceMm),
+                    u: formatSignedUm(sample.transverseToReference?.uMm),
+                    v: formatSignedUm(sample.transverseToReference?.vMm),
+                    status: perspectiveStatusLabel(sample.status),
+                  })}
                 </span>
               ))}
             </div>
@@ -122,12 +111,9 @@ export default function PerspectiveChromaticAnalysis({ result, t }: PerspectiveC
       </div>
 
       <span style={{ color: t.label, fontSize: 10, fontWeight: 700, letterSpacing: "0.08em" }}>
-        Fixed-Sensor Chromatic Ray Fans
+        {msg("perspective.chromatic.fansTitle")}
       </span>
-      <span style={{ color: t.muted, fontSize: 8.5, lineHeight: 1.4 }}>
-        Tangential sensor intercept versus ordered pupil fraction for each wavelength. Crosses mark clipped,
-        missed-sensor, or otherwise unavailable rays at their requested pupil positions.
-      </span>
+      <span style={{ color: t.muted, fontSize: 8.5, lineHeight: 1.4 }}>{msg("perspective.chromatic.fansIntro")}</span>
       <PerspectiveChromaticRayFans result={result} t={t} />
     </PerspectiveSection>
   );
@@ -155,8 +141,9 @@ function missingChannelsNote(
   if (missing.length === 0) return undefined;
   return missing
     .map((sample) => {
-      const status = sample.status === "usable" ? "no focus" : perspectiveStatusLabel(sample.status);
-      return `${sample.channel}: ${status}`;
+      const status =
+        sample.status === "usable" ? msg("perspective.chromatic.noFocus") : perspectiveStatusLabel(sample.status);
+      return msg("perspective.chromatic.missing", { channel: sample.channel, status });
     })
     .join("; ");
 }

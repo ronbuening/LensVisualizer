@@ -11,7 +11,7 @@ import type { Theme } from "../../types/theme.js";
 import type { TeleconverterOption } from "../../utils/catalog/teleconverterCatalog.js";
 import { labelStyle as makeLabelStyle, toggleBtn, toggleGroup } from "../../utils/style/styles.js";
 import LensSelector from "./LensSelector.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface TeleconverterControlProps {
   theme: Theme;
