@@ -58,3 +58,19 @@ Numerical Example 1 (PDF 2, 17). FP about 13 mm at wide. D5 varies, while D6 is 
 S7 at that fixed offset on the object side. The 275 px crop gives about 83 px from axis to tip at roughly 6.3
 px/mm from the full 137.52 mm track. Allow ±0.8 mm. The opening away from wide is unspecified. An 8.5 mm trial
 clips tele axial rays. A single wide FP drawing does not establish a common opening.
+
+## 2026-12-23 — FP opening at the wide end, still deferred
+
+[US 2021/0033835 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20210033835), ¶0021, calls FP “a
+flare cutting diaphragm.” Fig. 1 grounds L2 and draws FP at the printed plane, 1.55 mm ahead of S7, so FP stays with
+L2. On the 2560 × 3300 px raster the S1–S29 span gives 10.71 px/mm. The iris strokes SP end 9.10 mm from the axis
+against 9.24 mm in the model at wide. FP ends 13.1 mm from the axis by the axial scale and 13.3 mm by the iris scale.
+The earlier ±0.8 mm allowance narrows to about ±0.2 mm.
+
+Fig. 1 shows the wide end only, and the text does not say whether the opening is fixed. The f/4 axial beam at that
+plane grows from 8.21 mm at wide to 13.16 mm at tele. A fixed 13.2 mm opening would clear it by 0.04 mm, less than the reading error.
+Canon schedules the flare stop of the RF 15–35mm f/2.8 L with zoom, so the wide size is not carried to tele here.
+
+As sensitivity only, a 13.2 mm FP at wide changes the all-field error on the held baseline plane from 0.037 to 0.034
+against Canon, from 0.021 to 0.018 against corrected LABORI and from 0.019 to 0.023 against raw LABORI. A tele section, a
+stated diameter or a measured part would settle the opening.

@@ -61,3 +61,15 @@ cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
 4 (PDF 11, 20). S2 is labelled field stop at S24. D23 to S2 is 22 mm and D24 is 7.2 mm to the plate, in the
 fixed rear group. The transverse marker and traced pencils do not dimension a clear bore. Leave filter
 thickness, reference allowance and both axial legs intact.
+
+## 2026-12-23 — S24 against the printed coma curves, no change
+
+[US 6,239,919 B1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6239919), Figs. 11E–11I and 12E–12I
+(PDF 12 and 13), plots coma at five image heights at infinity and at the closest distance. Vignetting shortens the
+curves. The upper ends at infinity meet the first powered surface at 65.6–67.1 mm against the catalog's 68.1 mm rim,
+which confirms how the curves are drawn.
+
+Traced from the finite object at close focus and without rims, the lower ends at Y = 21.6 and 15.1 mm cross S24 at 19.26 and
+19.70 mm at infinity and at 18.98 and 19.23 mm close up (mean 19.3 mm). The curves therefore support one fixed opening of about 19.3 mm near S24 at both
+distances. The modeled filter rim just behind it is 19.0 mm and already stops those rays. Adding S24 would change nothing, so it
+stays omitted.

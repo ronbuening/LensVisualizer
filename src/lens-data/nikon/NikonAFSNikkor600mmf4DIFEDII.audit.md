@@ -84,3 +84,18 @@ cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
 (PDF 12, 23). S2 is called a field stop. S21 lies 36.5 mm behind S20 and 2 mm before the filter. The rear
 assembly stays fixed during internal focus. The drawing line crosses the axis next to the filter. There is no
 paired opening dimension. The filter and S2 are independent. Keep the filter and require the stop bore.
+
+## 2026-12-23 — S21 against the printed coma curves, still deferred; an unlisted S3 found
+
+[US 5,745,306 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5745306), Figs. 8(d) and 9(d) (PDF 14
+and 16), plots coma at five image heights at infinity and at the closest distance. Vignetting shortens the curves. The
+upper ends at infinity meet the first powered surface at 71.6–73.7 mm against the catalog's 72.05 mm rim, which confirms
+how the curves are drawn.
+
+Traced from the finite object at close focus and without rims, the lower ends at Y = 21.6 and 15.1 mm cross S21 (S2) at 14.50 and
+16.83 mm at infinity and at 14.28 and 17.14 mm close up. One circle there does not explain them. All four meet 30.8 mm behind the
+filter (28.9–32.8 mm, 5–95%), 84.9 mm ahead of the image, at 16.45 ± 0.10 mm.
+
+The text names a field stop S3 behind the filter in this embodiment. It fits. Table 3 and Fig. 7 omit it, so its only
+position is the one these curves give. S2 would have to pass 17.1 mm and does nothing in that case. Keep both omitted.
+A dimensioned rear section that shows S3 would support a 16.4 mm opening there.

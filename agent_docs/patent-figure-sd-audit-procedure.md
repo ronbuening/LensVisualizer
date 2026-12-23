@@ -41,6 +41,28 @@ and fan displacement on the **same** transmitted boundary ray at the tabulated i
 Check the rounding interval and the stroke width separately. Label any assumptions about
 the aperture or the horizontal coordinate when the publication leaves them undefined.
 
+A fan that stops short of the axis ticks also records the admitted pupil, and can size an opening that
+the source only names. The [Sigma 300–800mm audit](../src/lens-data/sigma/SigmaAPO300800mmf56EXDGHSM.audit.md)
+is a worked example.
+
+1. Read both ends as fractions of the on-axis half width, at every printed field, zoom and focus state.
+2. Trace the ray at each end with all rims open. Start close-focus rays from the finite object point. A parallel
+   bundle at a close-focus setting moves the crossings by millimetres. The limiter is the plane where rays from different
+   states meet at one height.
+3. Settle what the horizontal axis measures. Patents use the fraction of the iris radius, or of the image-side cone
+   (the tangent or sine of the ray angle, less that of the chief ray). Try both orientations. The right reading puts the common
+   plane at a position that the source prints and makes the front rim constant.
+   The [Nikon 1 10mm](../src/lens-data/nikon/Nikon1Nikkor10mmf28.audit.md) and
+   [Nikon 28–200mm](../src/lens-data/nikon/NikonAFZoomNikkor28200mmf3556GIFED.audit.md) audits needed the cone.
+4. Search for the common plane without using the tabulated position, then compare. Rays that share one image
+   height cannot locate a plane fixed to the image, so its distance must come from the source.
+5. Fix the radius before opening a chart. Predict every end with the limit in place and report the residual.
+6. Reject an opening that trims the axial beam, unless the source prints the smaller aperture for that state. Reject a
+   fixed opening that needs different radii at two conjugates. Leave a limit out when the readings disagree on its face.
+
+Where a drawing shows the opening as strokes, measure the iris strokes in the same figure first. Strokes that
+reproduce the calculated iris radius are to scale. A drawing of one zoom state sizes that state only.
+
 ### Assess the glass outline
 
 Almost no patent publishes a per-surface effective-radius column, so nearly every `sd` in this repo is an estimate.

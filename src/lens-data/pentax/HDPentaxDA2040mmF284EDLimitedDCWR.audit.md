@@ -42,3 +42,9 @@ and Tables 1–3 (printed pp. 9–10, 18). S19 is a rear reference with no tip d
 22.155 mm. The image reference stays at 37.02 mm across zoom. The thin marker behind the last doublet has no
 legible tips separate from the glass. The fixed reference and image height do not establish an independent
 opening.
+
+## 2026-12-23 — S19 against the lateral aberration curves, no change
+
+[JP 2015-011156 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002015011156A), Figs. 3 and 6
+(printed p. 18), draws every curve across the full axis at all eight image heights up to 14.24 mm. The plots omit vignetting, so
+they give S19 no size. It stays omitted.

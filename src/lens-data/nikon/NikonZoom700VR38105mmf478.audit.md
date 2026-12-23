@@ -131,3 +131,13 @@ roughly 5.7 mm in the centered wide sketch. SF lies just behind GR. The drawing 
 mm. Its axial attachment is uncertain. In the 320 px crop the tips span about 118 px at an estimated 10.4
 px/mm from the wide track. Allow ±0.8 mm and unknown drawing distortion. The mark identifies a separate edge
 but cannot set its axial law or aperture precisely. Keep stabilization centered.
+
+## 2026-12-23 — SF from the native Fig. 3 raster, still deferred
+
+[US 5,530,593 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5530593), Fig. 3 (PDF 4), read at the
+native 2320 × 3408 px. S1 to S17 gives 20.9 px/mm and S1 to S23 gives 20.8, so the axis is to scale. SF stands 17 px
+behind S17, or 0.81 ± 0.05 mm. Its strokes end 119.5 px from the axis, or 5.75 mm.
+
+The iris strokes in the same figure end at 4.45 mm against the 4.99 mm that the printed f-number needs, so the stroke gaps are not to
+scale. Corrected by the iris, SF would be 6.45 mm. The axial beam needs 5.32 mm there, so both values are possible, and the
+patent plots no aberration curves to choose between them. The position is now known. The opening is not, and SF stays omitted.

@@ -67,3 +67,14 @@ off-axis cells at either illustrative radius. The existing transcription supplie
 and 8 (PDF 5, 9). Two distinct fc entries, no diameters. At 50 mm scale the first is 6.810 mm before St. The
 second follows G2 at 2.585 mm before R12. The normalized 0.1362 and 0.0517 legs fix the test planes. Figure 4
 uses guide lines for both marks. The rear mark moves with G2. Neither row defines a unique clipping edge.
+
+## 2026-12-23 — fc2 from the coma curves, no change
+
+[US 2003/0011895 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20030011895), Figs. 17A–17C
+(PDF 18), plots meridional coma for Example 4 at 34.7, 25.9 and 19.1°. The lower ends stand at 0.395, 0.605 and 0.745 of the half axis.
+Read as fractions of the image-side cone (tangent) and traced without rims, they cross fc2 at 9.57, 9.55 and 9.55 mm. A search that ignores
+the table puts their common plane 9.79 mm behind the iris. The table prints 9.815 mm. An fc2 radius of 9.55 mm follows. The
+axial beam needs 8.77 mm there at infinity.
+
+That opening changes nothing in the model. The rims behind it already stop every ray it would, as the
+9.03 mm trial above shows for a smaller one. fc1 has two usable ends, too few to test both its plane and its radius. Both stay omitted.

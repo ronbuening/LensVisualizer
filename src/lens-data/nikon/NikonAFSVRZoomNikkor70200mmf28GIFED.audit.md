@@ -59,3 +59,14 @@ Table 1 (PDF 2, 64). S2 and S3 flank the vibration reduction subunit. S28 is 19.
 30.4 mm annotation is on S29. It cannot size both field stops. Keep separate probe positions and the centered
 group. Neither field stop has a confirmed opening. The peak sampled radii at the printed positions are 15.104
 and 14.529 mm, excluding unsolved field targets.
+
+## 2026-12-23 — S28 and S34 against the printed coma curves, no change
+
+[US 2003/0133200 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20030133200), Figs. 2–4 (PDF
+3–5), plots coma at five image heights in three zoom states at infinity. Traced without rims, the lower ends at Y = 21.6 and 15.1 mm meet S38 at
+17.2–17.5 mm in all three states. The 10.8 mm ends meet S29 at 14.95–15.03 mm, within 1.7% of the printed φM = 30.4 mm.
+The same rays spread over 12.0–15.2 mm at S28 and 13.9–15.4 mm at S34. Neither field stop ends them, so S2 must be at least 15.2 mm
+and S3 at least 15.4 mm in radius. Both stay omitted.
+
+The rear rims S35–S39 are 15.6–15.8 mm, smaller than the 17.4 mm that these rays need. The model vignettes the lower
+beam more than the patent does. That is a rim question for a separate figure pass.

@@ -64,3 +64,15 @@ cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
 (PDF 7, 22). S2 is located, S3 lacks a distinct row. S24 follows S23 by 40.4 mm with 5 mm to the filter in the
 rear assembly. Only one field-stop line precedes the filter. A second opening cannot be located from the text
 alone. Retain the filter and require independent evidence for each radius and for the second location.
+
+## 2026-12-23 — S24 against the printed coma curves, still deferred
+
+[US 5,745,306 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5745306), Figs. 5(d) and 6(d) (PDF 9
+and 11), plots coma at five image heights at infinity and at the closest distance. Vignetting shortens the curves. The
+upper ends at infinity meet the first powered surface at 61.2–61.4 mm against the catalog's 61.54 mm rim, which
+confirms how the curves are drawn.
+
+Traced from the finite object at close focus and without rims, the lower ends cross S24 (S2) at 15.95 and 17.31 mm at infinity
+(Y = 21.6 and 15.1 mm) and at 14.40, 17.47 and 17.30 mm at the closest distance (21.6, 15.1 and 10.8 mm). One circle there does not explain them.
+The text also names a field stop S3 behind the filter. Table 2 and Fig. 4 omit it. No plane behind the filter gathers the five ends
+to a scatter below 0.5 mm. Keep S24 omitted. A dimensioned rear filter section would settle it.

@@ -50,3 +50,9 @@ cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
 and ¶0052 (printed pp. 9, 14). S11 is explicitly marked flare cut. S11 is 3.3000 mm after source S10 and
 1.4753 mm before S12. The space remains within the rear assembly. The F label is faint and the table lacks an
 effective diameter. The constant 4.7753 mm total is retained. The working stop at S7 is distinct.
+
+## 2026-12-23 — S11 against the lateral aberration curves, no change
+
+[JP 2016-139087 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002016139087A), Fig. 9
+(printed p. 15), plots Example 2 at six image heights. At 90% of the image height the curve spans 2.41 half widths of the axial curve. The
+open iris gives 2.46 in the plane normal to the chief ray. The other heights agree within about 4%. The plots show no vignetting, so they give S11 no size. It stays omitted.

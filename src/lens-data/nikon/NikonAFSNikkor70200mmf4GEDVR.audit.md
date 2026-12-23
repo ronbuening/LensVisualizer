@@ -43,3 +43,11 @@ existing transcription or section readings. No fresh scan measurement was availa
 Table 1 (PDF 2, 35). FS opening unresolved. Flare stopper FS at S25 stays 0.50 mm ahead of S26 in the rear
 assembly. FS is drawn as a line across the axis. The adjacent lens rim cannot supply its opening. The 11.3 mm
 trial passes all sampled interior cells at the design fields. No separate usable tip pair is printed.
+
+## 2026-12-23 — S25 against the printed coma curves, no change
+
+[US 2017/0315337 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20170315337), Figs. 2A–2C (PDF
+3), plots coma at Y = 21.60, 18.40, 15.10 and 10.80 mm. The readable lower ends at W/M/T, traced without rims, cross S26–S28 at
+10.7–11.4 mm for all ten rays. The catalog rims there are 11.3 mm. At S25, 0.5 mm ahead of S26,
+the same rays cross at 10.5–11.3 mm. The curves cannot separate FS from the rim behind it, and an FS near 11 mm would
+pass almost the same light as the present model. S25 stays omitted.
