@@ -59,7 +59,7 @@ describe("perspective pupil analysis", () => {
       movement: { shiftMm: 0.01, tiltDeg: 0 },
     });
     expect(() => computePerspectivePupilAnalysis(request(camera), { fieldSampling: { focalLengthMm: 50 } })).toThrow(
-      /not available for finite-focus lenses/i,
+      "finite-focus-moved-pupils",
     );
   });
 

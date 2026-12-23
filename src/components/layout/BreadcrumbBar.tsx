@@ -36,7 +36,7 @@ import {
 import PositionModeToggle from "../controls/PositionModeToggle.js";
 import LanguageSwitcher from "./LanguageSwitcher.js";
 import ThemeToggleGroup from "./ThemeToggleGroup.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import { imageFormatLabel, mountLabel } from "../../i18n/taxonomyLabels.js";
 
 interface BreadcrumbBarProps {

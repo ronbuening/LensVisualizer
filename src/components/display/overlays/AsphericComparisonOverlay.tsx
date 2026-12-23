@@ -23,8 +23,7 @@ import { sag, conicPolySag } from "../../../optics/geometry.js";
 import type { AsphericCoefficients, ElementData, RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import { textRun } from "../../../utils/text.js";
-import { msg } from "../../../i18n/msg.js";
-import { splitMsg } from "../../../i18n/splitMsg.js";
+import { msg, splitMsg } from "../../../i18n/viewerMsg.js";
 
 interface AsphericComparisonOverlayProps {
   L: RuntimeLens;

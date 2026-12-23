@@ -4,7 +4,6 @@ import {
   E_LINE_CHANNEL_WAVELENGTH_NM,
   CHROMATIC_CHANNEL_ORDER,
   chromaticChannelIndexLabel,
-  chromaticChannelLineList,
   lensChromaticReference,
 } from "../../../../src/optics/chromatic/channels.js";
 
@@ -42,8 +41,6 @@ describe("chromatic channel metadata", () => {
     expect(chromaticChannelIndexLabel("G", "e")).toBe("ne");
     expect(chromaticChannelIndexLabel("B", "e")).toBe("nF′");
     expect(chromaticChannelIndexLabel("V", "e")).toBe("ng");
-    expect(chromaticChannelLineList("e")).toBe("C′, e, F′, and g");
-    expect(chromaticChannelLineList()).toBe("C, d, F, and g");
   });
 });
 
@@ -53,7 +50,6 @@ describe("native sodium D", () => {
     expect(LINE_NM.D).not.toBe(LINE_NM.d);
     expect(lensChromaticReference([{ indexReference: "D" }])).toBe("D");
     expect(lensChromaticReference([{ indexReference: "D" }, {}])).toBe("d");
-    expect(chromaticChannelLineList("D")).toBe("C, D, F, and g");
     expect(chromaticChannelIndexLabel("G", "D")).toBe("nD");
   });
 });

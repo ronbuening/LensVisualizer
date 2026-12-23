@@ -18,6 +18,7 @@ import {
   type ScorecardHeavyInputs,
 } from "./scorecard.js";
 import useLensAnalysisJob, { sessionAnalysisRequest } from "./useLensAnalysisJob.js";
+import { analysisReasonText } from "../../components/display/analysis/analysisReasonText.js";
 
 const HEAVY_SECTIONS: Record<ScorecardHeavyId, AnalysisSectionId> = {
   edgeDistortion: "distortion",
@@ -104,7 +105,11 @@ function useHeavyInputs({ session, feed }: ComparisonLensColumn, enabled: boolea
   const unavailable: Partial<Record<ScorecardHeavyId, string>> = {};
   for (const id of HEAVY_IDS) {
     const availability = analysisSectionAvailability(HEAVY_SECTIONS[id], null, feed.L);
-    const reason = availability.reason ?? (request?.pose?.active ? MOVEMENT_REASON : session.guard?.text);
+    const reason = availability.reason
+      ? analysisReasonText(availability.reason)
+      : request?.pose?.active
+        ? MOVEMENT_REASON
+        : session.guard?.text;
     if (reason) unavailable[id] = reason;
   }
   const wanted = (id: ScorecardHeavyId) => enabled && !unavailable[id];
@@ -124,7 +129,8 @@ function useHeavyInputs({ session, feed }: ComparisonLensColumn, enabled: boolea
     distortion: useLensAnalysisJob(session, "computeDistortionCurve", wanted("edgeDistortion")).data,
     vignetting: useLensAnalysisJob(session, "computeVignettingCurve", wanted("edgeIllumination")).data,
     sphericalAberration,
-    sphericalAberrationReason: blur && "unavailableReason" in blur ? blur.unavailableReason : undefined,
+    sphericalAberrationReason:
+      blur && "unavailableReason" in blur ? analysisReasonText(blur.unavailableReason) : undefined,
     coma: useLensAnalysisJob(session, "computeComaAnalysis", wanted("comaSpan")).data,
     pupils: useLensAnalysisJob(session, "computeBothPupilAberrationProfiles", wanted("pupilShift")).data,
     unavailable,

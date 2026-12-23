@@ -53,7 +53,7 @@ import { formatParaxialWorkingFNumber } from "../components/controls/paraxialWor
 import SliderResetButton from "../components/controls/SliderResetButton.js";
 import useInteractionSignal from "../components/hooks/useInteractionSignal.js";
 import { textRun } from "../utils/text.js";
-import { msg } from "../i18n/msg.js";
+import { msg } from "../i18n/viewerMsg.js";
 
 interface SharedSlidersBarProps {
   LA: RuntimeLens;

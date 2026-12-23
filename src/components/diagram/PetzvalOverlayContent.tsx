@@ -12,8 +12,8 @@ import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import { formatPetzvalRadius } from "../../optics/optics.js";
 import TermSentence from "./TermSentence.js";
-import { msg } from "../../i18n/msg.js";
-import { splitMsg } from "../../i18n/splitMsg.js";
+import { msg, splitMsg } from "../../i18n/viewerMsg.js";
+import { analysisReasonText } from "../display/analysis/analysisReasonText.js";
 
 interface PetzvalOverlayContentProps {
   L: RuntimeLens;
@@ -31,7 +31,9 @@ const PetzvalOverlayContent = memo(function PetzvalOverlayContent({ L, t }: Petz
       <div style={{ padding: "8px 20px 20px", color: t.muted }}>
         {fieldCurves.available
           ? msg("diagram.petzval.folded")
-          : msg("diagram.petzval.foldedUnavailable", { reason: fieldCurves.reason ?? "" })}
+          : msg("diagram.petzval.foldedUnavailable", {
+              reason: fieldCurves.reason ? analysisReasonText(fieldCurves.reason) : "",
+            })}
       </div>
     );
   }

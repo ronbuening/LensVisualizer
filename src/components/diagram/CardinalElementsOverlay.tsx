@@ -3,7 +3,7 @@ import type { CardinalElements, CardinalDistance, CardinalPoint } from "../../op
 import { cardinalDimensionLaneY, visibleCardinalDimensions } from "./cardinalDimensionBand.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface CardinalElementsOverlayProps {
   lens: RuntimeLens;

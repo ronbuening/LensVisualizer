@@ -46,7 +46,7 @@ import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import type { GroupMovementMode } from "../../types/groupMovement.js";
 import { textRun } from "../../utils/text.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 interface VarReadout {

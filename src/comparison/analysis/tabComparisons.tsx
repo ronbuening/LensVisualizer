@@ -31,6 +31,7 @@ import {
   readVignettingOverlay,
   type TabOverlayReading,
 } from "./tabOverlays.js";
+import { analysisReasonText } from "../../components/display/analysis/analysisReasonText.js";
 
 export function DistortionComparison(props: ComparisonTabProps) {
   const a = useOverlayJob(props, "a", "computeDistortionCurve");
@@ -158,9 +159,12 @@ function useAberrationReading(props: ComparisonTabProps, side: "a" | "b"): TabOv
   return readAberrationsOverlay({
     spherical,
     profile,
-    sphericalReason: needsSphericalReason && blur && "unavailableReason" in blur ? blur.unavailableReason : undefined,
+    sphericalReason:
+      needsSphericalReason && blur && "unavailableReason" in blur
+        ? analysisReasonText(blur.unavailableReason)
+        : undefined,
     fieldCurvature: fieldCurvature ?? null,
-    fieldCurvatureReason: availability.reason ?? undefined,
+    fieldCurvatureReason: availability.reason ? analysisReasonText(availability.reason) : undefined,
   });
 }
 

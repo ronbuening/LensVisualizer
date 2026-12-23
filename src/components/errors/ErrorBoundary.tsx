@@ -123,7 +123,7 @@ const BOUNDARY_WRAPPER: CSSProperties = {
  *                                     resets error state in the parent boundary
  * @param {string}   [props.title]   — heading text shown above the error message
  */
-export function ErrorDisplay({ error, context, onRetry, title = msg("viewer.error.rendering") }: ErrorDisplayProps) {
+export function ErrorDisplay({ error, context, onRetry, title = msg("common.error.rendering") }: ErrorDisplayProps) {
   /* Build a pre-filled GitHub issue URL; fall back to bare /issues/new on failure */
   let issueURL;
   try {
@@ -151,7 +151,7 @@ export function ErrorDisplay({ error, context, onRetry, title = msg("viewer.erro
       {error?.stack && (
         <details style={{ textAlign: "left", marginBottom: 14 }}>
           <summary style={{ cursor: "pointer", fontSize: 11, color: FALLBACK.mutedText, marginBottom: 6 }}>
-            {msg("viewer.error.trace")}
+            {msg("common.error.trace")}
           </summary>
           <pre style={{ ...ERROR_PRE_BASE, padding: 10, fontSize: 10, color: FALLBACK.mutedText, maxHeight: 200 }}>
             {error.stack}
@@ -162,11 +162,11 @@ export function ErrorDisplay({ error, context, onRetry, title = msg("viewer.erro
       <div style={ERROR_ACTIONS_ROW}>
         {onRetry && (
           <button onClick={onRetry} style={RETRY_BTN_STYLE}>
-            {msg("viewer.error.retry")}
+            {msg("common.error.retry")}
           </button>
         )}
         <a href={issueURL} target="_blank" rel="noopener noreferrer" style={REPORT_LINK_STYLE}>
-          {msg("viewer.error.report")}
+          {msg("common.error.report")}
         </a>
       </div>
     </div>

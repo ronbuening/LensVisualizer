@@ -1,5 +1,6 @@
 /**
- * msg — one interface message in the page's language.
+ * msg — one interface message in the page's language, for text any page may show. Modules of the lens viewer import
+ * `viewerMsg.ts` instead, whose English text is loaded with the viewer.
  *
  * The language is fixed for the life of the document (or of the prerender process), so `msg` is a plain function:
  * call it anywhere on the main thread, including in module-scope constants. A worker cannot see the page's language;
@@ -7,7 +8,7 @@
  */
 
 import { DEFAULT_LOCALE, type LocaleId } from "./locales.js";
-import { en } from "./messages/en/index.js";
+import { siteAreas } from "./messages/en/siteAreas.js";
 import { LOCALE } from "./pageLocale.js";
 import type { Message, MessageArgs, MessageKey, Translation } from "./types.js";
 
@@ -15,16 +16,21 @@ import type { Message, MessageArgs, MessageKey, Translation } from "./types.js";
  * Bind message lookup to one language.
  *
  * @param locale - the language of `translation`
+ * @param english - the English messages the function can look up
  * @param translation - that language's messages; a missing entry shows the English text
  * @returns the lookup function
  */
-export function createMsg(locale: LocaleId, translation: Translation = {}) {
+export function createMsg<English extends Partial<Record<MessageKey, Message>>>(
+  locale: LocaleId,
+  english: English,
+  translation: Translation = {},
+) {
   const pluralRules = new Intl.PluralRules(locale);
   const englishPluralRules = new Intl.PluralRules(DEFAULT_LOCALE);
 
-  return function msg<Key extends MessageKey>(key: Key, ...[values]: MessageArgs<Key>): string {
+  return function msg<Key extends MessageKey & keyof English>(key: Key, ...[values]: MessageArgs<Key>): string {
     const translated: Message | undefined = translation[key];
-    const message: Message = translated ?? en[key];
+    const message: Message = translated ?? english[key]!;
     const lookup: Readonly<Record<string, string | number>> = values ?? {};
     let text: string;
     if (typeof message === "string") {
@@ -38,4 +44,4 @@ export function createMsg(locale: LocaleId, translation: Translation = {}) {
   };
 }
 
-export const msg = createMsg(LOCALE, globalThis.__SITE_MESSAGES__);
+export const msg = createMsg(LOCALE, siteAreas, globalThis.__SITE_MESSAGES__);

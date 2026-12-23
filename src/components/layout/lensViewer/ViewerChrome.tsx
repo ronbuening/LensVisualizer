@@ -19,7 +19,7 @@ import type { Theme } from "../../../types/theme.js";
 import type { DesktopView, MobileView } from "../../../types/state.js";
 import type { OpticalConfigurationOption } from "../../../utils/catalog/lensCatalog.js";
 import type { TeleconverterOption } from "../../../utils/catalog/teleconverterCatalog.js";
-import { msg } from "../../../i18n/msg.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface ViewerChromeProps {
   theme: Theme;

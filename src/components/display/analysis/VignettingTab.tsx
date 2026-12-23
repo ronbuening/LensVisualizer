@@ -25,7 +25,8 @@ import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
 import PerspectiveVignettingView from "./perspective/PerspectiveVignettingView.js";
-import { textRun } from "../../../utils/text.js";
+import { msg } from "../../../i18n/viewerMsg.js";
+import { sentences } from "../../../i18n/lists.js";
 
 interface VignettingTabProps {
   L: RuntimeLens;
@@ -122,19 +123,18 @@ function CenteredVignettingContent({
   const unaimed = samples.reduce((sum, sample) => sum + sample.unaimedCount, 0);
   const failed = samples.reduce((sum, sample) => sum + sample.failedCount, 0);
   const coverageNote =
-    [vignettingCoverageNote(curve), formatAnnulusCoverage(vignettingAnnulusCoverage(curve, "relativeIllumination"))]
-      .filter(Boolean)
-      .join(" ") || null;
+    sentences([
+      vignettingCoverageNote(curve),
+      formatAnnulusCoverage(vignettingAnnulusCoverage(curve, "relativeIllumination")),
+    ]) || null;
 
   return (
     <div>
       <div style={{ marginBottom: 8, display: "flex", alignItems: "center", gap: 8 }}>
-        <span style={{ fontSize: 10.5, color: t.muted, transition: "color 0.3s" }}>
-          Vignetting / Relative Illumination
-        </span>
+        <span style={{ fontSize: 10.5, color: t.muted, transition: "color 0.3s" }}>{msg("vignetting.title")}</span>
         <HelpTooltipButton
           theme={t}
-          label="Vignetting help"
+          label={msg("vignetting.helpLabel")}
           text={curve.shareRelativeToAxis ? DESIGN_BEAM_HELP : VIGNETTING_HELP}
         />
       </div>
@@ -148,65 +148,75 @@ function CenteredVignettingContent({
           marginTop: 10,
         }}
       >
-        <AnalysisMetricRow label="Edge unvignetted" value={percent(edgeSample.unvignettedFraction)} t={t} />
-        <AnalysisMetricRow label="Edge RI" value={percent(edgeSample.relativeIllumination)} t={t} />
-        <AnalysisMetricRow label="Field" value={`${edgeSample.fieldAngleDeg.toFixed(1)}°`} t={t} />
+        <AnalysisMetricRow
+          label={msg("vignetting.edgeUnvignetted")}
+          value={percent(edgeSample.unvignettedFraction)}
+          t={t}
+        />
+        <AnalysisMetricRow
+          label={msg("vignetting.edgeIllumination")}
+          value={percent(edgeSample.relativeIllumination)}
+          t={t}
+        />
+        <AnalysisMetricRow label={msg("vignetting.field")} value={`${edgeSample.fieldAngleDeg.toFixed(1)}°`} t={t} />
         {curve.obstruction && (
           <>
             <AnalysisMetricRow
               label={
                 curve.obstruction.nominalObstructedFraction > 1
-                  ? "Blocker area relative to aperture area"
-                  : "Nominal obstruction"
+                  ? msg("vignetting.obstructionOver")
+                  : msg("vignetting.obstruction")
               }
               value={percent(curve.obstruction.nominalObstructedFraction)}
               t={t}
             />
-            <AnalysisMetricRow label="Axial open fraction" value={percent(curve.obstruction.axialOpenFraction)} t={t} />
+            <AnalysisMetricRow
+              label={msg("vignetting.axialOpen")}
+              value={percent(curve.obstruction.axialOpenFraction)}
+              t={t}
+            />
           </>
         )}
       </div>
       {curve.shareRelativeToAxis && (
         <div style={{ color: t.muted, fontSize: 9, lineHeight: 1.4, marginTop: 6 }}>
           <span>
-            {textRun(
-              curve.obstruction
-                ? curve.obstruction.nominalObstructedFraction >= 1
-                  ? "The authored blocker covers the entire current aperture on axis. "
-                  : "Nominal obstruction uses the authored blocker. "
-                : "",
-              "Unvignetted share is relative to the axial open beam. Off-path rays are excluded from both curves.",
-            )}
+            {sentences([
+              curve.obstruction &&
+                (curve.obstruction.nominalObstructedFraction >= 1
+                  ? msg("vignetting.noteCovered")
+                  : msg("vignetting.noteNominal")),
+              msg("vignetting.noteShare"),
+            ])}
           </span>
           {edgeSample.designBeam && (
             <div>
-              {`At the edge, ${edgeSample.designBeam.obstructedCount} obstructed · ${edgeSample.designBeam.offPathCount} off-path · ${edgeSample.designBeam.vignettedCount} vignetted`}
+              {msg("vignetting.noteEdge", {
+                obstructed: edgeSample.designBeam.obstructedCount,
+                offPath: edgeSample.designBeam.offPathCount,
+                vignetted: edgeSample.designBeam.vignettedCount,
+              })}
             </div>
           )}
         </div>
       )}
       {unaimed > 0 || failed > 0 || coverageNote !== null ? (
         <div style={{ color: t.muted, fontSize: 9, lineHeight: 1.4, marginTop: 6, transition: "color 0.3s" }}>
-          {textRun(
-            unaimed > 0 ? `${unaimed} stop samples could not be aimed and are left out of both figures. ` : "",
-            failed > 0
-              ? curve.shareRelativeToAxis
-                ? `${failed} rays stopped on the design path with an unresolved trace. `
-                : `${failed} rays failed to trace for a numerical reason and are left out of both figures. `
-              : "",
-            unaimed > 0 || failed > 0
-              ? "Beside the beam they can move relative illumination by about their share, up to about 0.35%; more and the field has none. "
-              : "",
-            coverageNote ?? "",
-          )}
+          {sentences([
+            unaimed > 0 && msg("vignetting.noteUnaimed", { count: unaimed }),
+            failed > 0 &&
+              (curve.shareRelativeToAxis
+                ? msg("vignetting.noteUnresolved", { count: failed })
+                : msg("vignetting.noteFailed", { count: failed })),
+            (unaimed > 0 || failed > 0) && msg("vignetting.noteEffect"),
+            coverageNote,
+          ])}
         </div>
       ) : null}
     </div>
   );
 }
 
-const VIGNETTING_HELP =
-  "Unvignetted: the share of a regular lattice of rays across the real aperture stop that reaches the image with every aperture checked, as OpticStudio's Vignetting Diagram counts rays. It is geometric (no absorption or coating loss) and absolute, so it reads below 100% on the axis where a rim clips the axial beam. Relative illumination: Rimmer's method, as OpticStudio computes it. Each transmitted ray is referred to the image point through a reference sphere, and the beam's projected solid angle in image-space direction cosines, weighted by bulk transmission and n′², is divided by the axis's.";
+const VIGNETTING_HELP = msg("vignetting.help");
 
-const DESIGN_BEAM_HELP =
-  "Unvignetted share divides the number of rays reaching the image on the design path by the number reaching it on axis. Relative illumination divides Rimmer’s projected solid angle, weighted by bulk transmission and n′², by its axial value. For obstructed stops, both annulus reference rays must reach the image to define the relative illumination reference.";
+const DESIGN_BEAM_HELP = msg("vignetting.helpDesign");

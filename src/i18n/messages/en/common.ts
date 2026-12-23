@@ -32,4 +32,18 @@ export const common = {
   "common.unknownFormat": "Unknown Format",
   "common.lensCount": { one: "{count} lens", other: "{count} lenses" },
   "common.patentCount": { one: "{count} patent", other: "{count} patents" },
+  /* Buttons that expand and collapse a section, in capitals; keep these short. */
+  "common.more": "MORE",
+  "common.less": "LESS",
+  /* Accessible name of a selector's list; {name} is the selector's own label. */
+  "common.lensOptions": "{name} options",
+  /* Error screens and the notice shown when a page's scripts do not load. */
+  "common.error.rendering": "Rendering Error",
+  "common.error.diagram": "Diagram Rendering Error",
+  "common.error.page": "Page Error",
+  "common.error.trace": "Stack trace",
+  "common.error.retry": "Retry",
+  "common.error.report": "Report Issue on GitHub",
+  "common.error.offline": "This page's interactive features could not be loaded. You are viewing its static version.",
+  "common.error.reload": "Reload",
 } as const satisfies Record<`common.${string}`, Message>;

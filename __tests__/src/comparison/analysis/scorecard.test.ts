@@ -15,7 +15,6 @@ import {
   vignettingOverlaySpec,
 } from "../../../../src/comparison/analysis/tabOverlays.js";
 import {
-  WORKING_F_NUMBER_AXIAL_PLANE_REASON,
   computeOpticalSummary,
   createAnalysisComputationContext,
   computeFocusBreathingSeries,
@@ -98,10 +97,12 @@ describe("comparison scorecard rows", () => {
     expect(formatScorecardDelta(telephoto)).toBe("—");
     expect(rows.find((row) => row.id === "workingFNumber")!.reasons?.a).toBe("The axial marginal ray is vignetted.");
     const tilted = buildScorecardRows(
-      summary({ workingFNumber: { status: "unavailable", reason: WORKING_F_NUMBER_AXIAL_PLANE_REASON } }),
+      summary({ workingFNumber: { status: "unavailable", reason: "axial-plane-working-f-number" } }),
       base,
     );
-    expect(tilted.find((row) => row.id === "workingFNumber")!.reasons?.a).toBe(WORKING_F_NUMBER_AXIAL_PLANE_REASON);
+    expect(tilted.find((row) => row.id === "workingFNumber")!.reasons?.a).toBe(
+      "Working f-number requires an axial image plane on a folded optical path.",
+    );
 
     // A summary still on its way marks every row pending rather than empty.
     expect(buildScorecardRows(null, base).every((row) => row.pending && row.a === null && row.delta === null)).toBe(

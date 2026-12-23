@@ -28,6 +28,7 @@ import {
   distortionCornerAvailable,
   distortionCornerUnavailableReason,
 } from "../../components/display/analysis/distortionCorner.js";
+import { analysisReasonText } from "../../components/display/analysis/analysisReasonText.js";
 
 export interface TabOverlayMetric {
   id: string;
@@ -335,7 +336,7 @@ export const BREATHING_OVERLAY: TabOverlaySpec = {
  * @returns its focal-length change across the focus range
  */
 export function readBreathingOverlay(samples: AnalysisResult<"computeFocusBreathingSeries">): TabOverlayReading {
-  if ("reason" in samples) return { unavailable: samples.reason };
+  if ("reason" in samples) return { unavailable: analysisReasonText(samples.reason) };
   const near = samples.at(-1);
   if (!near || samples.length < 2) return { unavailable: "This lens does not focus, so it has no breathing." };
   return {
@@ -488,7 +489,10 @@ export function readAberrationsOverlay({
     },
     metrics: {
       longitudinal: sphericalAberrationMetric(spherical, noRay),
-      bestFocusRms: value(spherical?.bestFocusRmsUm, spherical?.bestFocusUnavailableReason ?? noRay),
+      bestFocusRms: value(
+        spherical?.bestFocusRmsUm,
+        spherical?.bestFocusUnavailableReason ? analysisReasonText(spherical.bestFocusUnavailableReason) : noRay,
+      ),
       astigmatism: coveredMaximum(
         value(curvature?.maxAstigmaticDifferenceUm, fieldCurvatureReason),
         (curve?.length ? curve : usableFields).map((field) => ({

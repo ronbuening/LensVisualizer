@@ -20,7 +20,7 @@ import {
 } from "../../optics/publishedStations.js";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { StationOption } from "./StationStepper.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 const SINGLE_PRESCRIPTION_NOTE: Record<NonNullable<PublishedStationLimit["source"]> | "unrecorded", string> = {
   patent: msg("viewer.station.singlePatent"),

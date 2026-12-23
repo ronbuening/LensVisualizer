@@ -72,7 +72,7 @@ import ViewerContent from "./lensViewer/ViewerContent.js";
 import ViewerOverlays from "./lensViewer/ViewerOverlays.js";
 import { buildLensNavigationUrl } from "../../utils/state/mtfUrlState.js";
 import { FULL_VIEW_HEIGHT } from "../../utils/style/styles.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 const ABOUT_ME_MD = stripFrontmatter(_ABOUT_ME_MD);
 const ABOUT_SITE_MD = stripFrontmatter(_ABOUT_SITE_MD);

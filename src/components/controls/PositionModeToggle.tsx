@@ -10,7 +10,7 @@
  */
 import { toggleBtn, toggleGroup } from "../../utils/style/styles.js";
 import type { Theme } from "../../types/theme.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface PositionModeToggleProps {
   t: Theme;

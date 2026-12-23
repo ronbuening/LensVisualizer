@@ -9,7 +9,7 @@ import {
 } from "../../utils/catalog/lensTaxonomy.js";
 import { canonicalPagePath } from "../../utils/seo/siteUrls.js";
 import { imageFormatLabel, mountLabel } from "../../i18n/taxonomyLabels.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface LensTaxonomyBadgesProps {
   lensMounts?: readonly LensMountId[];

@@ -27,7 +27,7 @@ import type { Theme } from "../../types/theme.js";
 import type { ImageSectionControl } from "./ImageSectionBadge.js";
 import type { ChromaticRaySegment, RaySegment } from "./diagramSvgTypes.js";
 import type { OffAxisMode } from "../../types/state.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import { displayList } from "../../i18n/lists.js";
 
 interface DiagramSVGProps {

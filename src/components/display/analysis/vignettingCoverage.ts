@@ -6,36 +6,35 @@ import type {
   VignettingCurveUnavailableReason,
   VignettingFieldUnavailableReason,
 } from "../../../optics/analysis.js";
+import { msg } from "../../../i18n/viewerMsg.js";
+import { sentences } from "../../../i18n/lists.js";
 
 const CURVE_UNAVAILABLE: Record<VignettingCurveUnavailableReason, string> = {
-  "invalid-state": "Vignetting needs a positive stop radius and field for this lens state.",
-  "unsupported-path":
-    "The stop lattice does not support fisheye projections, diffractive or tilted optical surfaces, or folded systems without a resolved imaging path.",
-  "tilted-image-plane":
-    "Vignetting requires a centred image plane perpendicular to the optical axis and facing along it.",
-  "bounding-sphere-field":
-    "This lens's widest fields launch on the bounding sphere, which the stop lattice does not cover.",
+  "invalid-state": msg("vignetting.reason.invalidState"),
+  "unsupported-path": msg("vignetting.reason.unsupportedPath"),
+  "tilted-image-plane": msg("vignetting.reason.tiltedPlane"),
+  "bounding-sphere-field": msg("vignetting.reason.boundingSphere"),
 };
 
 const FIELD_UNAVAILABLE: Record<VignettingFieldUnavailableReason | RelativeIlluminationUnavailableReason, string> = {
-  "no-field-launch": "no chief ray to launch the field from",
+  "no-field-launch": msg("vignetting.reason.noLaunch"),
   "unsupported-path": CURVE_UNAVAILABLE["unsupported-path"],
   "tilted-image-plane": CURVE_UNAVAILABLE["tilted-image-plane"],
-  "too-many-unaimed": "more than 1% of the stop samples could not be aimed or traced",
-  "too-many-failed": "more than 1% of the stop samples could not be aimed or traced",
-  "no-image-point": "relative illumination needs the chief ray's image point",
-  "no-annulus-reference": "relative illumination needs both annulus reference rays to reach the image",
-  "reference-sphere-missed": "a ray misses the reference sphere, so relative illumination is not computed",
-  "rays-not-localized": "rays stray too far from the image point for Rimmer's method to apply",
-  "unresolved-in-beam": "unaimed or failed samples beside the beam exceed 0.35% of its transmitted samples",
-  "cosine-map-folds": "the beam folds in direction-cosine space, where Rimmer's method does not apply",
-  "isolated-cell": "the beam is too thin to form the cell map",
-  "axis-unavailable": "relative illumination needs the axis's figure",
+  "too-many-unaimed": msg("vignetting.reason.tooManyLost"),
+  "too-many-failed": msg("vignetting.reason.tooManyLost"),
+  "no-image-point": msg("vignetting.reason.noImagePoint"),
+  "no-annulus-reference": msg("vignetting.reason.noAnnulus"),
+  "reference-sphere-missed": msg("vignetting.reason.sphereMissed"),
+  "rays-not-localized": msg("vignetting.reason.notLocalized"),
+  "unresolved-in-beam": msg("vignetting.reason.unresolved"),
+  "cosine-map-folds": msg("vignetting.reason.cosineFolds"),
+  "isolated-cell": msg("vignetting.reason.tooThin"),
+  "axis-unavailable": msg("vignetting.reason.noAxis"),
 };
 
 const DESIGN_FIELD_UNAVAILABLE: Partial<typeof FIELD_UNAVAILABLE> = {
-  "no-image-point": "relative illumination needs an image point and exit pupil",
-  "axis-unavailable": "normalization needs a measured axial beam",
+  "no-image-point": msg("vignetting.reason.noImagePointDesign"),
+  "axis-unavailable": msg("vignetting.reason.noAxisDesign"),
 };
 
 /** Describe why the stop lattice could not draw the curve. */
@@ -69,14 +68,22 @@ export function annulusCoverageReason(
   return { completePairLimitDeg, lastMeasuredSampleDeg: lastMeasuredSampleDeg ?? null };
 }
 
+/** Say where the last measured field lies. */
+export function lastMeasuredSampleNote(angleDeg: number): string {
+  return msg("vignetting.lastSample", { angle: angleDeg.toFixed(2) });
+}
+
+/** Say up to which field both annulus reference rays reach the image. */
+export function annulusPairLimitNote(angleDeg: number): string {
+  return msg("vignetting.pairLimit", { angle: angleDeg.toFixed(3) });
+}
+
 export function formatAnnulusCoverage(reason: AnnulusCoverageReason | null): string | null {
   if (!reason) return null;
   const { completePairLimitDeg, lastMeasuredSampleDeg } = reason;
   const measured =
-    lastMeasuredSampleDeg === null
-      ? "No measured sample is available."
-      : `The last measured sample is at ${lastMeasuredSampleDeg.toFixed(2)}°.`;
-  return `${measured} The complete annulus-pair limit is ${completePairLimitDeg.toFixed(3)}°.`;
+    lastMeasuredSampleDeg === null ? msg("vignetting.noSample") : lastMeasuredSampleNote(lastMeasuredSampleDeg);
+  return sentences([measured, annulusPairLimitNote(completePairLimitDeg)]);
 }
 
 /** Use the same field explanation for the chart and edge readouts. */
@@ -87,7 +94,7 @@ export function vignettingEdgeReason(curve: VignettingCurve): string | undefined
   if (!reason) return undefined;
   const text = vignettingFieldReason(curve, reason);
   const coverage = formatAnnulusCoverage(vignettingAnnulusCoverage(curve, "relativeIllumination"));
-  return [`${text[0].toUpperCase()}${text.slice(1)}.`, coverage].filter(Boolean).join(" ");
+  return sentences([msg("charts.sentence", { text: `${text[0].toUpperCase()}${text.slice(1)}` }), coverage]);
 }
 
 function vignettingFieldReason(curve: VignettingCurve, reason: keyof typeof FIELD_UNAVAILABLE): string {
@@ -103,7 +110,12 @@ export function vignettingCoverageNote(curve: VignettingCurve, illumination = tr
   const gaps = curve.samples.flatMap((sample) => {
     const reason = sample.unavailableReason ?? (illumination ? sample.relativeIlluminationReason : null);
     if (!reason) return [];
-    return [`${sample.fieldAngleDeg.toFixed(1)}°: ${vignettingFieldReason(curve, reason)}`];
+    return [
+      msg("vignetting.fieldGap", {
+        angle: sample.fieldAngleDeg.toFixed(1),
+        reason: vignettingFieldReason(curve, reason),
+      }),
+    ];
   });
-  return gaps.length ? `No figure at ${gaps.join("; ")}.` : null;
+  return gaps.length ? msg("vignetting.fieldGaps", { fields: gaps.join("; ") }) : null;
 }

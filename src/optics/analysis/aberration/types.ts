@@ -12,6 +12,7 @@ import {
 } from "../sampling.js";
 import type { ChromaticChannel } from "../../../types/optics.js";
 import type { AimedPupilUnaimedReason } from "../pupils/aimedPupil.js";
+import type { SphericalUnavailableReason } from "../reasons.js";
 
 /** A real-ray profile sample, located by its fraction of the active stop radius. */
 export type SAProfilePoint =
@@ -27,7 +28,7 @@ export interface SphericalAberrationBlurCharacterSample {
 
 /** Front/rear on-axis blur character preview tied to the current SA state. */
 export type SphericalAberrationBlurCharacterResult =
-  | { unavailableReason: string }
+  | { unavailableReason: SphericalUnavailableReason }
   | {
       defocusOffsetMm: number;
       frontDefocus: SphericalAberrationBlurCharacterSample;
@@ -48,7 +49,7 @@ type LongitudinalSA =
       marginalRealIntercept: null;
       longitudinalSaMm: null;
       longitudinalSaUm: null;
-      unavailableReason: string;
+      unavailableReason: SphericalUnavailableReason;
     };
 
 type BestFocusSpread =
@@ -68,7 +69,7 @@ type BestFocusSpread =
       bestFocusRmsUm: null;
       bestFocusPeakMm: null;
       bestFocusPeakUm: null;
-      bestFocusUnavailableReason: string;
+      bestFocusUnavailableReason: SphericalUnavailableReason;
     };
 
 /** Fractions refer to the active stop radius. Crossings and plane positions are global z in mm. */

@@ -16,7 +16,7 @@ import type { Theme } from "../../../types/theme.js";
 import { SvgChartFrame } from "../analysis/charts/SvgChartFrame.js";
 import { createPlotArea, formatMmTick, linearScale, niceTicks, svgPath } from "../analysis/charts/chartMath.js";
 import { AnalysisEmptyState, AnalysisMetricRow } from "../analysis/analysisUi.js";
-import { msg } from "../../../i18n/msg.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface LensGroupMovementOverlayProps {
   L: RuntimeLens;

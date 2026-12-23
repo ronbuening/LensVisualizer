@@ -1,7 +1,7 @@
 /** Reader-facing text of a paraxial working f-number, shared by the single-lens and comparison aperture controls. */
 import { formatFNumber } from "../../optics/optics.js";
 import type { ParaxialWorkingFNumberResult } from "../../optics/optics.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 type UnavailableReason = Extract<ParaxialWorkingFNumberResult, { status: "unavailable" }>["reason"];
 

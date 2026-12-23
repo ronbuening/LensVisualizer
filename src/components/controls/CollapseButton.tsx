@@ -29,7 +29,7 @@ export default function CollapseButton({ expanded, onToggle, theme: t, label, co
       /* Japanese may break between any two characters, so a tight row would stack a short label. */
       style={{ ...collapseBtn(t), whiteSpace: "nowrap", ...style }}
     >
-      <span>{label ?? (expanded ? msg("viewer.less") : msg("viewer.more"))}</span>
+      <span>{label ?? (expanded ? msg("common.less") : msg("common.more"))}</span>
       <span style={{ fontSize: 11, lineHeight: 1 }}>{expanded ? "\u25B4" : "\u25BE"}</span>
     </button>
   );

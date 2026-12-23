@@ -9,7 +9,7 @@ import { ENABLE_EDGE_PROJECTION } from "../../utils/featureFlags.js";
 import { toggleGroup, toggleBtn } from "../../utils/style/styles.js";
 import type { Theme } from "../../types/theme.js";
 import type { OffAxisMode } from "../../types/state.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface RayTogglesProps {
   t: Theme;

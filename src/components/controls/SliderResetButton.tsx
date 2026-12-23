@@ -1,5 +1,5 @@
 import type { Theme } from "../../types/theme.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface SliderResetButtonProps {
   /** The whole action, e.g. "Reset shift to center". */

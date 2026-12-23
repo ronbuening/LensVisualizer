@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   chromaticChannelName,
   chromaticChannelWavelengthLabel,
+  chromaticLineList,
 } from "../../../../src/components/display/chromaticChannelText.js";
 import { CHROMATIC_CHANNEL_ORDER } from "../../../../src/optics/chromatic.js";
 
@@ -20,6 +21,12 @@ describe("chromatic channel text", () => {
       "g-line 435.8 nm",
     ]);
     expect(chromaticChannelWavelengthLabel("G", "D")).toBe("D-line 589.3 nm");
+  });
+
+  it("lists the lines of a reference convention", () => {
+    expect(chromaticLineList()).toBe("C, d, F, and g");
+    expect(chromaticLineList("e")).toBe("C′, e, F′, and g");
+    expect(chromaticLineList("D")).toBe("C, D, F, and g");
   });
 
   it("adds the color, which for the sodium line is the lamp", () => {

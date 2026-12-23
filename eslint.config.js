@@ -155,7 +155,7 @@ export default [
         {
           patterns: [
             {
-              group: ["**/i18n/msg.js"],
+              group: ["**/i18n/msg.js", "**/i18n/viewerMsg.js"],
               message:
                 "Return a message key and its values; the component calls msg() (see agent_docs/architecture/localization.md).",
             },

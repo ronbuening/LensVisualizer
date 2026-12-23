@@ -5,7 +5,7 @@
 
 import type { Theme } from "../../types/theme.js";
 import { topBarBtn, labelStyle } from "../../utils/style/styles.js";
-import { msg } from "../../i18n/msg.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface AboutButtonRowProps {
   theme: Theme;
