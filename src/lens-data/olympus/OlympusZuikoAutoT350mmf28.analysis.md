@@ -21,7 +21,7 @@ Three air-spaced elements form the fixed positive front section, G1–G3. The re
 
 The infinity prescription gives an effective focal length of 350.23 mm and a front-vertex-to-film distance of 329.40 mm. The patent supplies no back focus. The film is placed 148.142 mm behind the final powered surface, at the calculated d-line paraxial focus. Figures 8 and 9 are marked f/2.8 and extend to a 3.6° half-field. The model reaches the 21.65 mm corner of 35 mm full frame at about 3.51° at infinity.
 
-The iris position is inferred from a narrow ring in the Olympus section, 35.35 mm behind the final powered surface at infinity. Its calculated f/2.8 semi-diameter is 20.14 mm. The clear radii follow the same section. They pass the full f/2.8 axial beam at infinity and trim its edge slightly near the closest focus position.
+The iris position is inferred from a narrow ring in the Olympus section, 35.35 mm behind the final powered surface at infinity. Its calculated f/2.8 semi-diameter is 20.14 mm. The clear radii follow the same section. They pass the full f/2.8 axial beam at infinity and trim its edge at closer distances, to about f/3 at 3 m.
 
 ## Element-by-Element Analysis
 
@@ -73,7 +73,15 @@ The fixed front section remains in place. From infinity to the tabulated near sp
 | D2  | G4 and G5 |  7.2065 mm |              5.1485 mm |
 | D3  | G5 and G6 | 22.7430 mm |              8.4525 mm |
 
-The tabulated near spacings focus at 4.72 m from the film with a calculated magnification of 0.084×. Six calculated positions connect the two tabulated spacings on the fixed film plane. Olympus’s manual rotating cam reaches 3 m at about 1:7. Example 3 gives no closer set of spacings. [MIR specifications](https://www.mir.com.my/rb/photography/hardwares/classics/olympusom1n2/shared/zuiko/htmls/350mm.htm)
+The tabulated near spacings focus at 4.72 m from the film with a calculated magnification of 0.084×. The patent labels them 1 m at its focal length of 100, a distance they do not reach. Figure 3 draws a second near state that does trace to about 1 m, or 3.8 m at the model scale. There G4 and G5 have moved farther toward the film and G6 has started back toward it.
+
+The model continues to Olympus's closest distance of 3 m with calculated positions. The patent describes the last group moving first toward the subject and then back toward the film. The calculated path keeps D2 at its near value, closes D3 to 5.0 mm and solves D1 so that the image stays on the film. At 3.83 m it gives 89.3, 5.1 and 6.1 mm, close to the 89.2, 5.5 and 5.8 mm drawn in Figure 3. At 3 m the magnification is 0.140×, or 1:7.1, and Olympus gives about 1:7. Closer than about 3.8 m the division of travel between the groups is an assumption. [Patent, p. 2 and Figure 3](https://patents.google.com/patent/JPS5814810A/ja), [MIR specifications](https://www.mir.com.my/rb/photography/hardwares/classics/olympusom1n2/shared/zuiko/htmls/350mm.htm)
+
+| Gap | 3 m, calculated |
+| --- | --------------: |
+| D1  |      97.8075 mm |
+| D2  |       5.1485 mm |
+| D3  |       5.0000 mm |
 
 ## Conditional Expressions
 

@@ -11,8 +11,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The infinity image plane is calculated at the paraxial focus, 122.900 mm
  * behind S12. The RZ67 bellows moves the whole lens. The nearer focus rows, down to
  * 1.86 m, are calculated.
- * The clear radii and the iris position 23.7 mm behind S9 come from Mamiya's
- * optical section. The iris radius is calculated from the printed f/4.5.
+ * The clear radii come from Mamiya's optical section. The iris sits 23.04 mm behind S9, where it puts the
+ * entrance pupil at the 130.6 mm that Mamiya publishes. The iris radius is calculated from the printed f/4.5.
  */
 const LENS_DATA = {
   schema: 2,
@@ -40,6 +40,12 @@ const LENS_DATA = {
     authors: ["Setsu Satou"],
     assignees: ["Mamiya-OP Co., Ltd."],
     sdSource: "figure-measured",
+    errata: [
+      {
+        status: "unresolved",
+        note: "Traced through the four converter examples, Table 1 misses the spherical aberration and astigmatism plotted in Figs. 5–8 by more than rounding allows. A single changed value repairs all four plots, most plausibly the S9–S10 spacing at 14.46 instead of 14.16, but several other changes do so almost as well. The model keeps the printed values.",
+      },
+    ],
   },
 
   elements: [
@@ -107,6 +113,9 @@ const LENS_DATA = {
       focalLengthMm: -48.7,
       glass: "BPM4 (Ohara)",
       role: "Supplies most of the negative power in the doublet ahead of the iris.",
+      apd: "inferred",
+      apdNote:
+        "Mamiya counts one element of anomalous-dispersion glass without marking it. L5's short-flint coordinates have the largest partial-dispersion deviation after L2 and L3.",
       cemented: "C1",
     },
     {
@@ -118,7 +127,7 @@ const LENS_DATA = {
       vd: 38.01,
       indexReference: "d",
       focalLengthMm: -112.26,
-      glass: "S-TIM5 (Ohara)",
+      glass: "F5 (Schott)",
       role: "Offsets part of the positive power of the rear doublet.",
       cemented: "C2",
     },
@@ -146,9 +155,9 @@ const LENS_DATA = {
     { label: "6", R: 415.43458, d: 2.81925, sd: 28.2 },
     { label: "7", R: -2611.1875, d: 12.91951, sd: 24.7, medium: 4 },
     { label: "8", R: -102.54708, d: 18.11673, sd: 24.7, medium: 5 },
-    { label: "9", R: 44.98539, d: 23.7, sd: 17.7 },
-    { label: "STO", R: "flat", d: 11.01352 },
-    { label: "10", R: -319.92336, d: 12.79693, sd: 15.8, medium: 6 },
+    { label: "9", R: 44.98539, d: 23.04, sd: 17.7, rimExtensionSd: 24.7 },
+    { label: "STO", R: "flat", d: 11.67352 },
+    { label: "10", R: -319.92336, d: 12.79693, sd: 15.8, rimExtensionSd: 18.9, medium: 6 },
     { label: "11", R: 87.22508, d: 10.0022, sd: 18.9, medium: 7 },
     { label: "12", R: -294.96689, sd: 18.9 },
   ],

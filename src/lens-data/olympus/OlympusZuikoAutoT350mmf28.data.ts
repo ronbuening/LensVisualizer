@@ -5,8 +5,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * focal length of 100 to 350 mm. The model uses the printed indices and Abbe numbers.
  * The patent gives no back focus. The film plane is at the calculated d-line paraxial focus,
  * 148.142 mm behind the last powered surface at infinity.
- * The patent tabulates infinity and one near spacing. The near row focuses at 4.722 m from
- * the film, and six calculated positions connect the two rows with the film plane fixed.
+ * The patent tabulates infinity and one near spacing. The near row is labelled 1 m at f = 100 but
+ * focuses at 4.722 m from the film at the model scale, and six calculated positions connect the two rows.
+ * Five more calculated positions reach Olympus's 3 m. They hold D2 at its near value, close D3 to
+ * 5.0 mm and solve D1 for the fixed film, so G6 turns back toward the film as the patent describes.
  * Clear radii follow Olympus's section drawing. The iris is inferred from the ring
  * 35.35 mm behind the last powered surface at infinity, with its opening calculated for f/2.8.
  * Olympus counts nine elements in seven groups including the 46 mm rear filter. The patent
@@ -53,6 +55,12 @@ const LENS_DATA = {
     authors: ["Hiroshi Takase"],
     assignees: ["Olympus Optical Co., Ltd."],
     sdSource: "figure-measured",
+    errata: [
+      {
+        status: "unresolved",
+        note: "The near row of Example 3 is labelled 1 m. Its spacings and the printed focal length of 94.804 trace to 1.255 m from the first surface, or 1.349 m from the film, at f = 100. Figure 3 draws a second near state that traces to about 1 m. The model uses the printed spacings at the distance where they focus.",
+      },
+    ],
   },
   elements: [
     {
@@ -219,6 +227,7 @@ const LENS_DATA = {
       label: "9",
       R: 241.262,
       sd: 31.6,
+      rimExtensionSd: 33.9,
     },
     {
       label: "10",
@@ -237,6 +246,7 @@ const LENS_DATA = {
       R: 327.4705,
       d: 4.1195,
       sd: 28,
+      rimExtensionSd: 29.5,
       medium: 7,
     },
     {
@@ -258,28 +268,42 @@ const LENS_DATA = {
     },
   ],
   focus: {
-    closeFocusM: 4.7216,
-    keyframes: [0, 0.15, 0.3, 0.44, 0.585, 0.725, 0.865, 1],
+    closeFocusM: 3,
+    keyframes: [0, 0.09531, 0.19061, 0.27957, 0.3717, 0.46065, 0.54961, 0.63538, 0.7153, 0.7916, 0.8642, 0.9335, 1],
     published: [7],
     description:
-      "Internal focus. G4 and G5 move toward the film and G6 moves toward the subject. The front three elements stay fixed. The patent gives the infinity and near spacings, with six calculated positions between them. The model reaches 4.72 m.",
+      "Internal focus. G4 and G5 move toward the film and G6 moves toward the subject. The front three elements stay fixed. The patent tabulates the infinity spacings and one near set that focuses at 4.72 m. The positions between them and from 4.72 m to Olympus's 3 m are calculated. G6 turns back toward the film beyond 4.72 m.",
   },
   gaps: {
     "6": {
       label: "D1",
-      values: [[73.9865, 75.4976, 77.0632, 78.5762, 80.199, 81.8226, 83.5051, 85.1865]],
+      values: [
+        [
+          73.9865, 75.4976, 77.0632, 78.5762, 80.199, 81.8226, 83.5051, 85.1865, 87.1969, 89.5242, 92.1019, 94.8777,
+          97.8075,
+        ],
+      ],
     },
     "9": {
       label: "D2",
-      values: [[7.2065, 6.92883, 6.64116, 6.36313, 6.06495, 5.76661, 5.45745, 5.1485]],
+      values: [
+        [7.2065, 6.92883, 6.64116, 6.36313, 6.06495, 5.76661, 5.45745, 5.1485, 5.1485, 5.1485, 5.1485, 5.1485, 5.1485],
+      ],
     },
     "11": {
       label: "D3",
-      values: [[22.743, 20.8149, 18.8173, 16.8868, 14.8162, 12.7446, 10.5978, 8.4525]],
+      values: [
+        [22.743, 20.8149, 18.8173, 16.8868, 14.8162, 12.7446, 10.5978, 8.4525, 6.9692, 5.9702, 5.3668, 5.0725, 5],
+      ],
     },
     "14": {
       label: "L8 to iris",
-      values: [[35.35, 36.0447, 36.7644, 37.4599, 38.2059, 38.9522, 39.7257, 40.4985]],
+      values: [
+        [
+          35.35, 36.0447, 36.7644, 37.4599, 38.2059, 38.9522, 39.7257, 40.4985, 39.9714, 38.6431, 36.6687, 34.1873,
+          31.33,
+        ],
+      ],
     },
   },
   aperture: {

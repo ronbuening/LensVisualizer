@@ -8,7 +8,7 @@
 **Assignee:** Mamiya-OP Co., Ltd.\
 **Filed:** August 4, 1997\
 **Published:** February 26, 1999\
-**Example details:** マスタレンズ ML, 表1, ¶0016–0018, p. 4 and Figs. 1–4
+**Example details:** マスタレンズ ML, 表1, ¶0016–0018, pp. 3–4 and Figs. 1–4
 
 The patent gives one master lens for its four teleconverter examples. Its seven-element, five-group layout has two cemented pairs, and ten axial positions agree with Mamiya's RZ optical section to 0.28 mm RMS, with the largest difference at S7 (0.69 mm). That agreement provides strong evidence for the APO 250mm identification. The four examples vary the converter, and this model contains the master lens alone. [Patent, ¶0015–0018 and Figs. 1–4](https://patents.google.com/patent/JPH1152234A/ja) · [Mamiya, _RZ67 Professional APO Sekor Z Lenses_](https://ianbfoto.com/downloads/Mamiya%20RZ67/Mamiya%20RZ67%20Apo%20Lenses.pdf)
 
@@ -20,7 +20,7 @@ Mamiya's RB67 Pro-SD APO brochure names the RB version KL 250mm f/4.5 L. Its dra
 
 Three positive menisci lead into a net-negative cemented pair. A long air gap containing the iris separates that pair from a weakly positive rear doublet. The front assembly and the negative power ahead of the iris give the lens its telephoto layout. All twelve refracting surfaces are spherical. The glass span is 119.36 mm and the first vertex is 242.26 mm from the infinity image plane.
 
-Table 1 prints a normalized focal length of 100, f/4.5 and a 21° full field. The model scales all radii and axial spacings by 2.45152. The printed focal length scales to 245.152 mm, and the tabulated radii, spacings and indices give a paraxial focal length of 244.900 mm. The scale uses the reported sum of Mamiya's rear principal-point distance and lens back, 122.5 + 122.4 mm. The source sheet for those two figures was unavailable for direct verification. The 244.9 mm trace also reproduces Mamiya's 298 × 370 mm close-focus subject area. A scale of 2.5 gives approximately 290 × 360 mm at the same distance. [Patent, Table 1](https://patents.google.com/patent/JPH1152234A/ja) · [Mamiya subject-area specification, p. 4](https://ianbfoto.com/downloads/Mamiya%20RZ67/Mamiya_RZ67_Z_Interchangeable_Lenses_Product_Sheet.pdf#page=4)
+Table 1 prints a normalized focal length of 100, f/4.5 and a 21° full field. The model scales all radii and axial spacings by 2.45152. The printed focal length scales to 245.152 mm, and the tabulated radii, spacings and indices give a paraxial focal length of 244.900 mm. The scale comes from Mamiya's brochure for the RB version, which places the rear principal point 122.5 mm in front of the last vertex and gives a lens back of 122.4 mm, a sum of 244.9 mm. [Mamiya, _RB67 Pro-SD APO Lenses_, PDF p. 10](https://cameramanuals.org/lenses/mamiya_rb67_apo_lenses.pdf#page=10) The 244.9 mm trace also reproduces Mamiya's 298 × 370 mm close-focus subject area. A scale of 2.5 gives approximately 290 × 360 mm at the same distance. [Patent, Table 1](https://patents.google.com/patent/JPH1152234A/ja) · [Mamiya subject-area specification, p. 4](https://ianbfoto.com/downloads/Mamiya%20RZ67/Mamiya_RZ67_Z_Interchangeable_Lenses_Product_Sheet.pdf#page=4)
 
 ## Element-by-Element Analysis
 
@@ -54,15 +54,19 @@ L4 presents a shallow concave face to the object. The steep concave rear face of
 
 ### L6–L7 — Positive Cemented Doublet
 
-**L6, biconcave negative.** nd = 1.6034, νd = 38.01. Glass: S-TIM5 (Ohara equivalent). f = −112.26 mm.
+**L6, biconcave negative.** nd = 1.6034, νd = 38.01. Glass: F5 (Schott equivalent). f = −112.26 mm.
 
 **L7, biconvex positive.** nd = 1.8061, νd = 40.95. Glass: LAH53 (Ohara equivalent). f = +84.50 mm.
 
 L6 offsets part of L7's convergence. The large index step at their shared surface and L7's positive power leave the pair weakly positive overall, with a focal length of +308.68 mm in air.
 
+## Agreement with the Patent's Plots
+
+The patent plots the master lens only together with each converter. Traced that way, Table 1 departs from the plotted spherical aberration and astigmatism in all four examples by more than the rounding of the table can explain. Raising the S9–S10 spacing from 14.16 to 14.46 removes most of the difference. It would also bring the principal points and the lens back within 0.1 mm of the figures Mamiya publishes, against about 0.5 to 0.9 mm with the printed value. Changes to R11 or to the thickness of L6 or L7 repair the plots almost as well, so the patent alone does not settle which value is wrong. The model keeps the printed table. [Patent, Table 1 and Figs. 5–8](https://patents.google.com/patent/JPH1152234A/ja) · [Mamiya, _RB67 Pro-SD APO Lenses_, PDF p. 10](https://cameramanuals.org/lenses/mamiya_rb67_apo_lenses.pdf#page=10)
+
 ## Glass Identification and Chromatic Correction
 
-Table 1 lists refractive indices and Abbe numbers without a wavelength reference or glass trade names. The catalog matches support the use of the helium d line. Spread across six catalog glasses, the matches lie within 0.00010 in nd and 0.05 in νd. The two νd = 90.31 singlets align with Mamiya's highlighting of L2 and L3. The brochure does not identify the position of the third, anomalous-dispersion element. The listed curves estimate dispersion and leave the production glass identities open. With the catalog curves, paraxial focus across C, d, F and g spans about 0.11 mm at infinity. [Patent, Table 1](https://patents.google.com/patent/JPH1152234A/ja) · [Mamiya, _RB67 Pro-SD APO Lenses_, PDF p. 9](https://cameramanuals.org/lenses/mamiya_rb67_apo_lenses.pdf#page=9)
+Table 1 lists refractive indices and Abbe numbers without a wavelength reference or glass trade names. The catalog matches support the use of the helium d line. Spread across six catalog glasses, the matches lie within 0.00010 in nd and 0.05 in νd. The two νd = 90.31 singlets align with Mamiya's highlighting of L2 and L3. The brochure does not identify the position of the third, anomalous-dispersion element. The listed curves estimate dispersion and leave the production glass identities open. F5 on L6 stands in for the older leaded flints of the period and follows the g line in the patent's Figs. 7 and 8 better than the current S-TIM5. L5 is the likeliest place for the anomalous-dispersion glass, because its short-flint coordinates deviate most after L2 and L3. With the catalog curves, paraxial focus across C, d, F and g spans about 0.1 mm at infinity. Mamiya's chart shows a similar spread, about +0.06 mm at g, −0.04 mm at F and +0.06 mm at C. [Patent, Table 1](https://patents.google.com/patent/JPH1152234A/ja) · [Mamiya, _RB67 Pro-SD APO Lenses_, PDF p. 9](https://cameramanuals.org/lenses/mamiya_rb67_apo_lenses.pdf#page=9)
 
 ## Focus Mechanism
 
@@ -91,13 +95,13 @@ The numbered conditions in claims 1–2 and ¶0005–0006 constrain the detachab
 
 ## Model Scope
 
-The patent gives neither the clear radii nor the iris dimensions. Mamiya's optical section sets the clear radii and places the iris 23.7 mm behind S9. An iris radius of 15.14 mm gives the printed f/4.5. At both focus endpoints the axial marginal and 6×7 corner chief rays clear the glass rims. Some of the off-axis pupil is vignetted at full aperture.
+The patent gives neither the clear radii nor the iris dimensions. Mamiya's optical section sets the clear radii. The iris sits 23.04 mm behind S9, which reproduces Mamiya's published entrance pupil 130.6 mm behind the first vertex. The section draws it at about 23.8 mm. An iris radius of 15.19 mm gives the printed f/4.5. At both focus endpoints the axial marginal and 6×7 corner chief rays clear the glass rims. Some of the off-axis pupil is vignetted at full aperture.
 
 ## Sources
 
 - Setsu Satou, _Teleconversion Lens_, JP H11-052234 A. Numerical table on PDF p. 4 and optical sections in Figs. 1–4. [Publication and inventor index](https://patents.google.com/patent/JPH1152234A/ja)
 - Mamiya, _RZ67 Professional APO Sekor Z Lenses_ and _Mamiya-Sekor Z Interchangeable Lenses_. [APO brochure](https://ianbfoto.com/downloads/Mamiya%20RZ67/Mamiya%20RZ67%20Apo%20Lenses.pdf) · [Lens chart, p. 4](https://ianbfoto.com/downloads/Mamiya%20RZ67/Mamiya_RZ67_Z_Interchangeable_Lenses_Product_Sheet.pdf#page=4)
 - Mamiya, _RZ67 Professional IID_, PDF pp. 15 and 17. [Camera brochure](https://www.fotoskoda.cz/images-old/multi/popisobr/MAMIYA/Mamiya_RZ67Pro-IID_Brochure%20English.pdf)
-- Mamiya, _RB67 Pro-SD APO Lenses_, PDF p. 9. [Brochure](https://cameramanuals.org/lenses/mamiya_rb67_apo_lenses.pdf#page=9)
+- Mamiya, _RB67 Pro-SD APO Lenses_, PDF pp. 9–10. [Brochure](https://cameramanuals.org/lenses/mamiya_rb67_apo_lenses.pdf#page=9)
 - Zach van Rijn, _Mamiya apochromatic lenses_, pp. 6 and 9. [History and reproduced RZ assembly drawing](https://xpan.se/DailyPhotoDiary/2025/2025-01/custom/035_mamiya_apochromatic_lenses.pdf#page=6)
 - The Lens DB, _Mamiya APO-Sekor Z 250mm F/4.5_. [Introduction year and minimum focusing distance](https://thelensdb.com/lenses/mamiya-apo-sekor-z-250mm-f45-1988)

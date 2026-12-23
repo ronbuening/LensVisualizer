@@ -19,16 +19,16 @@ All twelve radii, eleven vertex spacings, seven indices and seven Abbe numbers a
 | First glass vertex to film |                     — |                242.264 mm |
 | Full field                 |                   21° | 20.5° at the 44.8 mm corner |
 
-The model uses a uniform scale of 2.45152, set by the reported rear principal-point distance of 122.5 mm plus a 122.4 mm lens back. The source sheet for the two numbers was unavailable for direct verification. The computed 244.9 mm focal length also gives the published 298 × 370 mm subject area at closest focus. A scale of 2.5 gives about 290 × 360 mm. [Mamiya subject-area specification, p. 4](https://ianbfoto.com/downloads/Mamiya%20RZ67/Mamiya_RZ67_Z_Interchangeable_Lenses_Product_Sheet.pdf#page=4)
+The model uses a uniform scale of 2.45152, set by the rear principal point 122.5 mm in front of the last vertex plus the 122.4 mm lens back in Mamiya's brochure for the RB version. [Mamiya, _RB67 Pro-SD APO Lenses_, PDF p. 10](https://cameramanuals.org/lenses/mamiya_rb67_apo_lenses.pdf#page=10) The computed 244.9 mm focal length also gives the published 298 × 370 mm subject area at closest focus. A scale of 2.5 gives about 290 × 360 mm. [Mamiya subject-area specification, p. 4](https://ianbfoto.com/downloads/Mamiya%20RZ67/Mamiya_RZ67_Z_Interchangeable_Lenses_Product_Sheet.pdf#page=4)
 
 The glass edges have positive thickness and the surfaces clear their neighbors. The on-axis f/4.5 bundle reaches the iris without rim clipping. The chief ray reaches the 44.8 mm format corner at both focus endpoints. Off-axis marginal rays are partly vignetted. The coverage check finds no shortfall at the 6×7 corner.
 
 ## Values Not Printed in the Patent
 
 - **Clear radii.** Mamiya's section gives 33.6 mm at S1–S2, 32.0 at S3–S4, 28.2 at S5–S6, 24.7 at S7–S8, 17.7 at S9, 15.8 at S10 and 18.9 at S11–S12. The patent figures draw smaller rims. A 15.8 mm S9 radius read from the patent figures would clip the approximately 16.6 mm axial marginal ray at f/4.5.
-- **Diaphragm.** Mamiya's drawing places the iris 23.7 mm behind S9. Its radius of 15.14 mm follows from the printed f/4.5.
+- **Diaphragm.** Mamiya publishes an entrance pupil 130.6 mm behind the first vertex, which puts the iris 23.04 mm behind S9. The section draws it at about 23.8 mm, within the reading error of a small figure. The iris radius follows from the printed f/4.5.
 - **Focus.** Infinity uses the paraxial image plane. The calculated near endpoint moves the entire lens forward by 45.979 mm and gives a 168.879 mm rear air gap, 1.860 m from object to film and 0.1877× magnification. Fourteen calculated positions between the two endpoints keep the axial focus within 0.02 mm of the plane across the focus range.
-- **Glass.** The helium d-line reference is inferred from matching catalog coordinates. Ohara S-FSL5, S-FPL52, BPM4, S-TIM5 and LAH53 and Hoya BAFD10 supply dispersion equivalents. All matches are within 0.00010 in index and 0.05 in Abbe number. Mamiya's highlighted L2 and L3 agree with the two ultra-low-dispersion pairs in the table.
+- **Glass.** The helium d-line reference is inferred from matching catalog coordinates. Ohara S-FSL5, S-FPL52, BPM4 and LAH53, Hoya BAFD10 and Schott F5 supply dispersion equivalents. All matches are within 0.00010 in index and 0.05 in Abbe number. Mamiya's highlighted L2 and L3 agree with the two ultra-low-dispersion pairs in the table.
 
 ## Product Identification
 
@@ -40,10 +40,11 @@ The RB67 KL 250mm f/4.5 L brochure depicts the same seven-element, five-group se
 
 - The earlier image plane sat 0.077 mm ahead of the paraxial focus, at 122.822 mm behind S12. Table 1 specifies no back focus. The infinity gap is the computed paraxial distance, 122.900 mm.
 - The earlier infinity-only model omitted bellows travel. The calculated 1.86 m state represents full extension while preserving the infinity prescription's glass spacings.
-- The clear radii follow Mamiya's section in place of earlier estimates, and the iris is 23.7 mm behind S9 instead of 23.04 mm.
+- The clear radii follow Mamiya's section in place of earlier estimates, and S9 and S10 carry the flat lands that the section draws. The iris stays 23.04 mm behind S9, now sourced to Mamiya's published entrance pupil.
 - Mamiya's section draws S9 flatter and the nearly flat S7 more curved than the printed radii. The model retains the tabulated radii.
 
 ## Remaining Questions
 
-- The exact production glass melts, the location of the third special-dispersion element and the physical clear-aperture dimensions remain unconfirmed.
+- Table 1 does not reproduce the patent's own plots. Tracing the master lens with each of the four converters against 26 readings from Figs. 5–8 leaves an RMS difference of 0.0124 for f = 100. The best of 150 random draws within the printed digits reaches 0.0097, and an S9–S10 spacing of 14.46 instead of 14.16 reaches 0.0031. Changing D11 to 4.38, D10 to 5.52 or R11 to 35.98 does almost as well. Mamiya's cardinal points single out 14.46: it gives a lens back of 122.40 mm and principal points at −122.50 and −21.58 mm against the published 122.4, −122.5 and −21.5 mm, while the printed value gives 122.86, −122.04 and −22.44 mm. Maker data does not count as evidence from the source, so the printed value stays and the erratum is recorded as unresolved.
+- The exact production glass melts, the confirmed location of the third special-dispersion element and the physical clear-aperture dimensions remain unconfirmed.
 - Mamiya specifies an automatic diaphragm. A documented blade count, blade profile and image-circle diameter were unavailable.
