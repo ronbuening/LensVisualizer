@@ -4,7 +4,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * US 2026/0194735 A1, Numerical Embodiment 2 (Canon Inc., Natsuki Abe).
  * The patent family clearly describes the RF 45mm f/1.2 STM. Numerical Embodiment 2 is a representative
  * published design and not an exact match. Its 44.29 mm focal length and calculated 0.129× at 0.45 m are the
- * closest published values to Canon's 45 mm and 0.13×. Numerical Embodiment 1 (46.35 mm, 0.137×) follows
+ * closest among the published embodiments to Canon's 45 mm and 0.13×. Numerical Embodiment 1 (46.35 mm, 0.137×) follows
  * Canon's drawn contours more closely (0.10 mm RMS versus 0.23 mm). The production lens is probably an
  * unpublished variant.
  *
