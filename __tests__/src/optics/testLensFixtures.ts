@@ -249,6 +249,24 @@ export function finiteFocusZoomFile(): LensDataV2Input {
   };
 }
 
+/** A three-station zoom whose maker states a smallest aperture of f/22 at wide and f/40 at tele. */
+export function zoomSmallestApertureFile(wideOpen: [number, number, number] = [4, 6, 7]): LensDataV2Input {
+  const lens = finiteFocusLensFile();
+  const [, front, rear] = lens.surfaces;
+  delete front.d;
+  rear.d = 47.5;
+  return {
+    ...lens,
+    key: "test-zoom-smallest-aperture",
+    zoom: {
+      stations: [49, 50, 51].map((focalLengthMm, index) => ({ focalLengthMm, nominalFNumber: wideOpen[index] })),
+    },
+    focus: { closeFocusM: 0.5 },
+    aperture: { fStops: [8, 16, 22, 32, 40], maxFNumber: [22, 40] },
+    gaps: { "1": { values: [[5], [8], [11]].map(([gap]) => [gap, gap]) } },
+  };
+}
+
 /**
  * Two singlets with the stop between them. Focusing moves the stop and the rear singlet back until the stop sits at the
  * front singlet's rear focus, so at close focus the paraxial entrance pupil is at infinity while the lens images an

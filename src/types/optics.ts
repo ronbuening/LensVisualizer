@@ -553,7 +553,10 @@ export interface LensData {
    */
   zoomApertureModel?: "from-nominal-fno" | "fixed-iris";
   focusStep: number;
+  /** End of the aperture slider: the largest f-number at any zoom position. */
   maxFstop: number;
+  /** Maker's largest f-number at `[wide, tele]`, where they differ; `maxFstop` is the larger. */
+  maxFstopRange?: [number, number];
   apertureStep: number;
   fstopSeries: number[];
   elements: ElementData[];
@@ -611,7 +614,10 @@ type DefaultedFields =
   | "maxFstop";
 
 /** Archived V1 file shape before defaults merging; current .data.ts files use LensDataV2Input. */
-export type LensDataInput = Omit<LensData, DefaultedFields | "attachedTeleconverter" | "focusRange" | "zoomFarFocusM"> &
+export type LensDataInput = Omit<
+  LensData,
+  DefaultedFields | "attachedTeleconverter" | "focusRange" | "zoomFarFocusM" | "maxFstopRange"
+> &
   Partial<Pick<LensData, DefaultedFields>>;
 
 /** Entrance pupil data */
@@ -732,6 +738,7 @@ export interface RuntimeLens {
   readonly focusStep: number;
   readonly focusPositions: readonly number[];
   readonly focusDescription?: string;
+  /** End of the aperture slider, fixed across zoom; `maxFstopAtZoom` gives the limit at a zoom position. */
   readonly maxFstop: number;
   readonly apertureStep: number;
   readonly fstopSeries: number[];
@@ -750,6 +757,8 @@ export interface RuntimeLens {
   readonly zoomXpZRelLastSurfs: number[] | null;
   readonly zoomXpSDs: number[] | null;
   readonly zoomFOPENs: number[] | null;
+  /** Largest f-number at each zoom station; null where `maxFstop` holds at every zoom position. */
+  readonly zoomMaxFstops: number[] | null;
   /** Wide-open stop radius at each zoom station: the f-number rule's radius, or the published schedule. */
   readonly zoomStopSDs?: readonly number[] | null;
   /** What sizes the wide-open stop; see `ApertureStopRule`. */

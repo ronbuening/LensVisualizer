@@ -3,6 +3,7 @@ import { computeFocusEFL, createAnalysisRequest, type AnalysisRequest } from "..
 import {
   fopenAtZoomClamped,
   isFiniteOnlyFocus,
+  maxFstopAtZoom,
   prepareRuntimeState,
   stopSemiDiameterForFNumber,
 } from "../../../../optics/optics.js";
@@ -17,15 +18,20 @@ const APERTURE_LABEL_TOLERANCE = 0.05;
 /**
  * Share attainable full stops and a distinct minimum aperture between comparison and sweep.
  * @param fNumber - marked chart aperture at the current zoom position
- * @param maxFstop - lens's minimum aperture (largest attainable marked f-number)
+ * @param lens - lens whose minimum aperture (largest attainable marked f-number) bounds the stops
+ * @param zoomT - normalized zoom position the chart is at
  * @returns slower full stops through f/128 within the exact bound, plus a distinct minimum
  */
-export function mtfComparisonFNumbers(fNumber: number | undefined, maxFstop: number): number[] {
+export function mtfComparisonFNumbers(fNumber: number | undefined, lens: RuntimeLens, zoomT: number): number[] {
   if (!fNumber || !Number.isFinite(fNumber) || fNumber <= 0) return [];
+  const maxFstop = maxFstopAtZoom(zoomT, lens);
+  /* Between the zoom ends a changing minimum is a calculated bound, not a marked stop to offer. */
+  const markedMinimum = !lens.zoomMaxFstops || zoomT <= 0 || zoomT >= 1;
   const stops: number[] = MTF_COMPARISON_F_NUMBERS.filter(
     (stop) => fNumber < stop - APERTURE_LABEL_TOLERANCE && stop <= maxFstop,
   );
   if (
+    markedMinimum &&
     isMtfComparisonFNumber(maxFstop) &&
     fNumber < maxFstop - APERTURE_LABEL_TOLERANCE &&
     stops.every((stop) => Math.abs(stop - maxFstop) > APERTURE_LABEL_TOLERANCE)
@@ -64,7 +70,7 @@ export function mtfApertureRequests(lens: RuntimeLens, request: AnalysisRequest,
   if (!fNumber || !Number.isFinite(fNumber) || fNumber <= 0 || !(request.aperture.stopSemiDiameterMm > 0)) return [];
   return [
     { fNumber, request },
-    ...mtfComparisonFNumbers(fNumber, lens.maxFstop).map((stop) => ({
+    ...mtfComparisonFNumbers(fNumber, lens, request.preparedGeometry.zoomT).map((stop) => ({
       fNumber: stop,
       request: mtfRequestAtAperture(lens, request, stop),
     })),

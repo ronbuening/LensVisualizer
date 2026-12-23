@@ -15,6 +15,7 @@ import { fNumberRuleStop } from "../state/apertureStop.js";
 import { FLAT_R_THRESHOLD } from "../geometry/surfaceProfile.js";
 import { clearSemiDiameter, outlineSemiDiameter } from "../geometry/rimCut.js";
 import { traceParaxialSurfaces as traceSurfacesParaxial } from "../math/paraxial.js";
+import { lerp } from "../math/numerics.js";
 import type { ParaxialTraceOptions as ParaxialSurfaceTraceOptions } from "../math/paraxial.js";
 import { createTraceGeometry } from "../trace/geometry.js";
 import { traceGeometryToStop } from "../trace/stopTrace.js";
@@ -568,6 +569,7 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
       zoomXpZRelLastSurfs: null,
       zoomXpSDs: null,
       zoomFOPENs: null,
+      zoomMaxFstops: null,
       zoomStep: data.zoomStep || 0.004,
       zoomLabels: null,
     }) as LensConstants;
@@ -984,6 +986,21 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
     });
   }
 
+  /* A maker states the smallest aperture at the zoom ends only. The iris closes to nearly one smallest opening, so
+   * the limit between them follows the wide-open f-number: their ratio runs evenly from its wide to its tele value. */
+  let zoomMaxFstops: number[] | null = null;
+  if (zoomFOPENs && data.maxFstopRange) {
+    const [wide, tele] = data.maxFstopRange;
+    const last = zoomFOPENs.length - 1;
+    const wideRatio = wide / zoomFOPENs[0];
+    const teleRatio = tele / zoomFOPENs[last];
+    zoomMaxFstops = zoomFOPENs.map((fopen, i) => {
+      if (i === 0) return wide;
+      if (i === last) return tele;
+      return fopen * lerp(wideRatio, teleRatio, zoomIndexToT(i, zoomFOPENs.length));
+    });
+  }
+
   return Object.freeze({
     imagePlane,
     isFoldedOptics: false,
@@ -1047,6 +1064,7 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
     zoomXpZRelLastSurfs,
     zoomXpSDs,
     zoomFOPENs,
+    zoomMaxFstops,
     zoomStopSDs,
     stopRule,
     zoomStep: data.zoomStep || 0.004,

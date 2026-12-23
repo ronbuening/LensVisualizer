@@ -425,7 +425,11 @@ export function attachTeleconverter(
     lens.catalog.fNumber!.design = hostLens.catalog.fNumber?.design * firstRatio;
   /* Keep the quick-stop filter's rounding and ceiling exactly as on the bare hostLens. */
   lens.aperture.fStops = hostLens.aperture.fStops.map((fStop) => round(fStop * firstRatio, 3));
-  lens.aperture.maxFNumber = Math.ceil(hostLens.aperture.maxFNumber * firstRatio * 10 - 1e-9) / 10;
+  const scaleSlowest = (fNumber: number) => Math.ceil(fNumber * firstRatio * 10 - 1e-9) / 10;
+  const hostSlowest = hostLens.aperture.maxFNumber;
+  lens.aperture.maxFNumber = Array.isArray(hostSlowest)
+    ? [scaleSlowest(hostSlowest[0]), scaleSlowest(hostSlowest[1])]
+    : scaleSlowest(hostSlowest);
   lens.focus.closeFocusM = hostLens.focus.closeFocusM + extensionM;
   for (const conjugate of lens.focus.conjugates ?? []) {
     if (conjugate.distanceReference === "image-plane") conjugate.objectDistanceMm += extensionMm;

@@ -25,9 +25,9 @@ import {
   epAtZoomClamped as epAtZoom,
   fopenAtZoomClamped as fopenAtZoom,
 } from "../../../src/optics/state/runtimeAdapters.js";
-import { sharedNikkorZ70200 } from "./testLensFixtures.js";
+import { build, sharedNikkorZ70200, zoomSmallestApertureFile } from "./testLensFixtures.js";
 import type { RuntimeLens } from "../../../src/types/optics.js";
-import { fNumberAtStopdown } from "../../../src/optics/state/aperture.js";
+import { fNumberAtStopdown, maxFstopAtZoom } from "../../../src/optics/state/aperture.js";
 
 describe("aperture requests across zoom", () => {
   // Shared regression: controls must preserve the requested setting while enforcing zoom limits.
@@ -43,6 +43,32 @@ describe("aperture requests across zoom", () => {
   ])("at zoom %s, request f/%s gives f/%s", (zoom, requested, expected) => {
     const stopdown = Math.log(requested / 2) / Math.log(16 / 2);
     expect(fNumberAtStopdown(stopdown, zoom, lens)).toBeCloseTo(expected, 10);
+  });
+
+  // A maker's f/22-40 minimum must not let the wide end stop down to f/40.
+  it("limits the request to a smallest aperture that follows the wide-open one between exact zoom ends", () => {
+    const zoom = build(zoomSmallestApertureFile());
+    expect(zoom.maxFstop).toBe(40);
+    expect(maxFstopAtZoom(0, zoom)).toBe(22);
+    expect(maxFstopAtZoom(1, zoom)).toBe(40);
+    // Halfway, the ratio to the wide-open f/6 is the mean of 22/4 and 40/7; a run over the slider would give f/31.
+    expect(maxFstopAtZoom(0.5, zoom)).toBeCloseTo((6 * (22 / 4 + 40 / 7)) / 2, 6);
+    expect([0, 0.5, 1].map((zoomT) => fNumberAtStopdown(1, zoomT, zoom))).toEqual([
+      22,
+      maxFstopAtZoom(0.5, zoom),
+      expect.closeTo(40, 10),
+    ]);
+    const requestF16 = Math.log(16 / zoom.FOPEN) / Math.log(40 / zoom.FOPEN);
+    for (const zoomT of [0, 0.5, 1]) expect(fNumberAtStopdown(requestF16, zoomT, zoom)).toBeCloseTo(16, 10);
+  });
+
+  it("runs the limit evenly over the slider on a constant-aperture zoom, and keeps a single value at every zoom", () => {
+    const constant = build(zoomSmallestApertureFile([4, 4, 4]));
+    expect(maxFstopAtZoom(0.5, constant)).toBeCloseTo(31, 6);
+    const file = zoomSmallestApertureFile();
+    const single = build({ ...file, aperture: { ...file.aperture, maxFNumber: 40 } });
+    expect(single.zoomMaxFstops).toBeNull();
+    expect([0, 0.5, 1].map((zoomT) => maxFstopAtZoom(zoomT, single))).toEqual([40, 40, 40]);
   });
 });
 

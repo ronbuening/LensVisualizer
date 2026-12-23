@@ -2,6 +2,7 @@ import { constructionFixtureData } from "../constructionFixtures.js";
 import { teleconverterCompatibility } from "../../../../src/optics/teleconverter.js";
 import { describe, expect, it } from "vitest";
 import { ingestLens } from "../../../../src/optics/buildLens.js";
+import { ingestLensV1 } from "../../../../src/optics/prescription/v1/ingestV1.js";
 import { mtfFiniteConjugate, mtfFiniteObjectPoint } from "../../../../src/optics/analysis/mtf/mtfConjugates.js";
 import { assessMtfConjugateConsistency } from "../../../../src/optics/analysis/mtf/mtfConjugateConsistency.js";
 import { paraxialTrace } from "../../../../src/optics/first-order/lensConstants.js";
@@ -18,7 +19,7 @@ import {
 } from "../../../../src/optics/prescription/teleconverterCompatibility.js";
 import validateLensData from "../../../../src/optics/prescription/validate/index.js";
 import validateTeleconverterData from "../../../../src/optics/prescription/validate/teleconverter.js";
-import type { LensData, RuntimeLens } from "../../../../src/types/optics.js";
+import type { LensData, LensDataInput, RuntimeLens } from "../../../../src/types/optics.js";
 import type { TeleconverterCompatibility, TeleconverterIncompatibility } from "../../../../src/types/teleconverter.js";
 import {
   build,
@@ -228,6 +229,15 @@ describe("attachTeleconverter", () => {
 
     expect(host.zoomStopSDs).toHaveLength(3);
     host.zoomStopSDs!.forEach((sd, station) => expect(composed.zoomStopSDs![station]).toBeCloseTo(sd, 9));
+  });
+
+  it("scales both ends of a zoom's smallest aperture as it scales a single one", () => {
+    const attached = (maxFNumber: number | [number, number]) => {
+      const host = ingestLensV1(teleconverterZoomHostData() as LensDataInput).prescription;
+      host.aperture.maxFNumber = maxFNumber;
+      return attachTeleconverter(host, tc).aperture.maxFNumber;
+    };
+    expect(attached([22, 40])).toEqual([attached(22), attached(40)]);
   });
 
   it("leaves a focused host in paraxial focus, with or without modeled rear plates", () => {
