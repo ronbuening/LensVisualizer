@@ -17,6 +17,7 @@ export const common = {
   "common.draft.label": "Vorläufige Übersetzung",
   "common.draft.text":
     "Diese Übersetzung ist ein Entwurf und noch nicht geprüft. Einzelne Stellen können fehlerhaft sein, manche Texte sind noch auf Englisch.",
+  "common.draft.report": "Fehler auf GitHub melden",
   "common.draft.dismiss": "Schließen",
   "common.noNamedInventor": "Kein Erfinder genannt",
   "common.noNamedAssignee": "Kein Anmelder genannt",

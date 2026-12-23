@@ -17,6 +17,7 @@ export const common = {
   "common.draft.label": "번역 초안",
   "common.draft.text":
     "이 번역은 아직 검토를 거치지 않은 초안입니다. 잘못된 부분이 있을 수 있으며, 일부는 아직 영어로 표시됩니다.",
+  "common.draft.report": "GitHub에 번역 오류 신고",
   "common.draft.dismiss": "닫기",
   "common.noNamedInventor": "발명자 기재 없음",
   "common.noNamedAssignee": "출원인 기재 없음",

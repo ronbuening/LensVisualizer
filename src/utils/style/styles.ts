@@ -372,8 +372,7 @@ export function languageMenuItem(t: Theme, current: boolean): CSSProperties {
   return {
     display: "flex",
     alignItems: "center",
-    justifyContent: "space-between",
-    gap: 12,
+    gap: 8,
     minHeight: 34,
     padding: "0 14px",
     fontSize: 12,
