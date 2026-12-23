@@ -6,7 +6,7 @@ import type { RuntimeLens } from "../src/types/optics.js";
 import type { PreparedOpticalState } from "../src/optics/types.js";
 import type { MtfOptions, MtfResult } from "../src/types/mtf.js";
 import { createAnalysisRequest } from "../src/optics/analysis.js";
-import { fNumberAtStopdown, stopSemiDiameterForFNumber } from "../src/optics/optics.js";
+import { fNumberAtStopdown, maxFstopAtZoom, stopSemiDiameterForFNumber } from "../src/optics/optics.js";
 import {
   assessMtfSupport,
   combineOtfs,
@@ -323,7 +323,7 @@ export function stoppedDownCrossCheck(
   state: PreparedOpticalState,
   options: MtfOptions,
 ): CrossCheckPass {
-  const fNumber = Math.max(fNumberAtStopdown(0, zoomT, L), Math.min(8, L.maxFstop));
+  const fNumber = Math.max(fNumberAtStopdown(0, zoomT, L), Math.min(8, maxFstopAtZoom(zoomT, L)));
   const stop = stopSemiDiameterForFNumber(fNumber, zoomT, L);
   const stoppedOptions: MtfOptions = {
     ...options,

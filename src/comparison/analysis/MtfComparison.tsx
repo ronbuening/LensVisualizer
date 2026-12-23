@@ -61,12 +61,12 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
   const shared = useMemo(
     () => ({
       ...mtfSharedOptions([
-        { L: lensA, fNumber: fNumberA },
-        { L: lensB, fNumber: fNumberB },
+        { L: lensA, fNumber: fNumberA, zoomT: stateA.zoomT },
+        { L: lensB, fNumber: fNumberB, zoomT: stateB.zoomT },
       ]),
       diffractionUnavailable,
     }),
-    [lensA, fNumberA, lensB, fNumberB, diffractionUnavailable],
+    [lensA, fNumberA, stateA.zoomT, lensB, fNumberB, stateB.zoomT, diffractionUnavailable],
   );
   const modelA = useMtfTabModel(modelInput(a, shared));
   const modelB = useMtfTabModel(modelInput(b, shared));

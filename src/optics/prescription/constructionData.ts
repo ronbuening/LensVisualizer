@@ -114,7 +114,9 @@ export function canonicalConstructionData(lens: CanonicalLens): LensConstruction
     zoomCloseFocusM: list(zoom?.stations.map((station) => station.closeFocusM)),
     zoomStopSemiDiameters: list(zoom?.stations.map((station) => station.stopSemiDiameter)),
     fstopSeries: aperture.fStops,
-    maxFstop: aperture.maxFNumber,
+    ...(Array.isArray(aperture.maxFNumber)
+      ? { maxFstop: Math.max(...aperture.maxFNumber), maxFstopRange: aperture.maxFNumber }
+      : { maxFstop: aperture.maxFNumber }),
     apertureStep: aperture.step,
     apertureBlades: aperture.blades,
     apertureBladeRoundedness: aperture.bladeRoundedness,

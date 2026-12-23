@@ -51,6 +51,7 @@ const aperturePair: AperturePairResult = {
   widerFOPEN: 1.4,
   narrowerFOPEN: 2,
   sharedMaxFstop: 16,
+  attainableMaxFstop: 16,
 };
 
 function renderSharedSliders({

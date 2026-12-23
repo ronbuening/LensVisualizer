@@ -31,6 +31,8 @@ const { statSync, writeFileSync } = nodeFs;
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const CATALOG = join(ROOT, "src", "lens-data");
 const TYPES = join(ROOT, "src", "types");
+/** The V2 facts V1 has no spelling for; a file refused for one of them skips the V1 legs. */
+const V1_REFUSALS = new Set<string>(Object.values(conversion.V1_REFUSALS));
 
 declare module "vitest" {
   export interface ProvidedContext {
@@ -119,7 +121,7 @@ async function leg(
   target: 1 | 2,
   output: string,
   offenders: Offender[],
-  finiteOnly: Set<string>,
+  v2Only: Set<string>,
 ) {
   let from = input;
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -141,7 +143,7 @@ async function leg(
       return;
     }
     for (const { file, reason } of refused) {
-      if (target === 1 && reason === conversion.V1_FINITE_FOCUS_REFUSAL) finiteOnly.add(file);
+      if (target === 1 && V1_REFUSALS.has(reason)) v2Only.add(file);
       else offenders.push({ file, leg: name, check: "refused", detail: reason });
     }
     const kept = mkdtempSync(join(dirname(output), "kept-"));
@@ -167,7 +169,7 @@ async function sweep(catalog: string, work: string): Promise<Offender[]> {
     new Set(offenders.filter((entry) => entry.leg === legName && entry.check === "refused").map((entry) => entry.file));
   /* Each catalog file a group's first leg wrote or refused: every file must enter one group. */
   const entered = new Set<string>();
-  const finiteOnly = new Set<string>();
+  const v2Only = new Set<string>();
   for (const own of [1, 2] as const) {
     const other = own === 1 ? 2 : 1;
     const targets = [other, own, other, own, other] as const;
@@ -176,7 +178,7 @@ async function sweep(catalog: string, work: string): Promise<Offender[]> {
     let input = catalog;
     for (const [index, target] of targets.entries()) {
       const output = join(work, `v${own}-leg${index + 1}`);
-      await leg(names[index], input, target, output, offenders, finiteOnly);
+      await leg(names[index], input, target, output, offenders, v2Only);
       outputs.push(output);
       if (lensDataFiles(output).length === 0) break;
       input = output;
@@ -220,7 +222,7 @@ async function sweep(catalog: string, work: string): Promise<Offender[]> {
       }
     }
   }
-  for (const file of lensDataFiles(catalog).filter((path) => !entered.has(path) && !finiteOnly.has(path))) {
+  for (const file of lensDataFiles(catalog).filter((path) => !entered.has(path) && !v2Only.has(path))) {
     offenders.push({ file, leg: "leg 1", check: "coverage", detail: "neither group's first leg wrote or refused it" });
   }
   return offenders;

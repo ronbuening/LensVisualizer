@@ -133,7 +133,7 @@ export default function SharedSlidersBar({
   const sliderEvents = { onPointerDown: beginInteraction, onChangeActivity, onPointerUp: handlePointerUp };
 
   const { commonPoint: focusCP, minCloseFocus, farFocusM } = focusPair;
-  const { commonPoint: apertureCP, widerFOPEN, sharedMaxFstop, fNumberA, fNumberB } = aperturePair;
+  const { commonPoint: apertureCP, widerFOPEN, sharedMaxFstop, attainableMaxFstop, fNumberA, fNumberB } = aperturePair;
   const fNum = sharedFNumber(sharedStopdownT, widerFOPEN, sharedMaxFstop);
   const apertureLimited = Math.abs(fNumberA - fNum) > 0.005 || Math.abs(fNumberB - fNum) > 0.005;
   const focusDistStr = formatSharedFocusDist(sharedFocusT, minCloseFocus, farFocusM);
@@ -443,7 +443,7 @@ export default function SharedSlidersBar({
           label="APERTURE"
           valueLabel={`${apertureLimited ? "Requested " : ""}f/${formatFNumber(fNum)}`}
           minLabel={`f/${formatFNumber(widerFOPEN)}`}
-          maxLabel={`f/${formatFNumber(sharedMaxFstop)}`}
+          maxLabel={`f/${formatFNumber(attainableMaxFstop)}`}
           sliderValue={sharedStopdownT}
           onSliderChange={onSharedStopdownChange}
           onDirectChange={(value) => onSharedStopdownChange(value, true)}
@@ -462,7 +462,7 @@ export default function SharedSlidersBar({
                 fstopSeriesA={LA.fstopSeries}
                 fstopSeriesB={LB.fstopSeries}
                 widerFopen={widerFOPEN}
-                sharedMaxFstop={sharedMaxFstop}
+                sharedMaxFstop={attainableMaxFstop}
                 currentFNumber={fNum}
                 onSelect={quickStopSelect}
               />
