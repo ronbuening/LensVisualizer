@@ -1,9 +1,46 @@
-# Private validation/provenance audit
+# LEITZ TELYT 400mm f/5 II (Visoflex) — Audit Log
 
-Pinned clean main3a43ab6f9af1f39ef0b0c4a035e5da773755a62f, freshly fetched; no tracked changes. Exact Telyt400/f5/DE1018236 main/registry and open-PR query negative; live catalog lists Telyt200/4 and800/6.3, not400/5. Known staged/source and Drive patent/model query found no equivalent completed handoff. Generic historical ZIP content reconciliation remains bounded, not exhaustive; no claim of perfect novelty.
+## Source
 
-Native original source archive145no4or6I-9WiuleID-t3-JeAQn20MsP metadata owner-only,12415288bytes,SHA8426846e5a6ad25d30573d77247b7bdc6dabdecb3269f6b208b1abac587cf043. Its raw download in this worker returned Transport closed, no bytes, no retry or alternate archive route. Parent separately recovered/verified original three-page patent and October1961 brochure. This worker independently read the primary published Table1 and repeated claim4 text at https://patents.google.com/patent/DE1018236B/en; its literal matrix reproduces parent's exact fingerprint. This is not a claim of native facsimile or brochure-byte inspection. Required external original custody is recorded separately.
+DE 1 018 236 B, _Photographisches Objektiv_, by Walter Mandler for Ernst Leitz GmbH. Filed 16 August 1954 and published 24 October 1957. Tabelle 1 (Table 1), Fig. 1 and claim 4 supply the four-element example. [Patent](https://patents.google.com/patent/DE1018236B/en)
 
-Native validator PASS, strict candidate TypeScript PASS.320/320 scoped model/untrusted/aimed-pupil regressions PASS. Genuine localhost Lens Builder1440desktop/390compact import, exact JSON export, reload identity and disabled finite focus PASS. Independent own analytic sphere/vector-Snell replay1182 accepted source-station rays: zero mismatches, maximum endpoint5.685e-14mm and direction1.222e-15. Native33-field dense13068-ray sweep zero failures, positive geometry and no trim. Native MTF six field/aperture cases converged with zero unknown flux/unresolved rays. Optical/image/iris/rim limitations remain in analysis.
+## Transcription Check
 
-Eligible only as an explicitly provisional patent-derived infinity integration candidate under Ron's authorized scope, pending parent's independent package verification. No public action, no release/certified factory claim, no standalone delivery. Original source/signed reference preserved and never overwritten. This newly authored package contains no bytes from the closed raw source transfer.
+All seven radii and their signs, six axial dimensions and four index/Abbe pairs agree with Table 1 and claim 4. The 102.4 mm air gap between surfaces 4 and 5 is represented as 73.4 mm before the iris and 29.0 mm after it. The glass and air thicknesses to surface 7 total 161.5 mm. Adding the printed 175.3 mm back focus reproduces the printed 336.8 mm total. The model uses the dimensions as printed.
+
+The patent leaves the spectral line unstated. Three of the four pairs match d-line rows: Hoya PCD2 (Δn +0.00003, Δν +0.005), Schott SF10 (−0.00005, +0.11) and Hikari J-BAF3 (−0.00003, −0.02), with differences given as catalog minus print. DE 1 096 057 B prints e-line pairs of 1.5709/63.0 and 1.7343/28.1 for glasses consistent with L1 and L2. These comparisons support the inferred d-line reference. The 1.5148/60.6 pair for L4 remains unmatched. Counting the additional pair in Table 2 (1.5101/63.4, Sumita BK1), four of the patent’s five distinct pairs match d-line rows, and none matches at the e line. [Patent of addition](https://patents.google.com/patent/DE1096057B/en)
+
+## First-Order Check
+
+| Infinity quantity                        |  Table 1 |      Model |
+| ---------------------------------------- | -------: | ---------: |
+| Effective focal length                   |   400 mm | 399.879 mm |
+| Maximum aperture                         |      f/5 |    f/5.000 |
+| Back focus (_Schnittweite_)              | 175.3 mm | 175.681 mm |
+| Front vertex to image plane (_Baulänge_) | 336.8 mm | 337.181 mm |
+
+The d-line paraxial result exceeds the printed back focus by 0.381 mm. With independent, uniform rounding errors and 119 mm taken as 119.0 mm, the estimated standard deviation in back focus is about 0.39 mm. Taking that radius as rounded to the nearest whole millimetre raises the estimate to about 1.89 mm. An approximate e-line calculation gives 175.41 mm for Table 1 and 181.40 mm for Table 2, closer to the respective printed distances of 175.3 and 181.3 mm than the d-line results of 175.681 and 181.662 mm. The wavelength of the printed focus remains uncertain.
+
+## Values Not Printed in the Patent
+
+- **Clear semi-diameters.** Figure 1 gives about 39.4 mm for each front element and 26.3 mm for the rear doublet. The model uses 40.5 mm at both L1 surfaces to pass the nearly 40 mm axial f/5 beam. L2 and the rear doublet retain the figure readings.
+- **Iris.** The aperture ring in the Leitz brochure photograph implies an iris position about 107–134 mm behind the front vertex when scaled using a 91.3 mm register. The model uses 120.3 mm. The calculated paraxial iris semi-diameter is 22.93 mm for f/5. [Leitz brochure, p. 7](https://www.pacificrimcamera.com/rl/01191/01191.pdf#page=7)
+- **Near focus.** The patent gives an infinity prescription. The 8 m state and six intermediate positions are calculated for unit focusing. At 8 m the model has 22.56 mm of extension, a final gap of 198.241 mm and a reproduction ratio of about 1:17.7. Leitz's Visoflex II chart gives 26 ft 3 in (8.0 m) and 1:17.5. [Leitz Visoflex II leaflet, performance chart](https://www.pacificrimcamera.com/rl/01192/01192.pdf#page=3)
+
+## Product Identification
+
+Leitz's October 1961 brochure 11-34b, p. 7, describes the four-element 400 mm as built like the illustrated 200 and 280 mm lenses with the rear pair cemented. The October 1961 dealer catalogue lists four elements and three components. Table 1 shows this layout at 400 mm f/5. Table 2 has five elements. The 400 mm prescription agrees with its own Fig. 1 to about 0.32 mm RMS across the axial vertices. Leitz's documents give no separate section drawing for the 400 mm and cite no patent number for it. Summilux's retrospective listing of four groups conflicts with the contemporary Leitz description and catalogue count. [Leitz brochure, p. 7](https://www.pacificrimcamera.com/rl/01191/01191.pdf#page=7), [Leitz dealer catalogue, B 24](https://www.pacificrimcamera.com/rl/03496/03496.pdf#page=32), [Summilux](https://summilux.net/visoflex/objectifs/Telyt400-II.html)
+
+The dates 1956–1966 identify the second f/5 version. The earlier f/5 of 1936/37 was a five-element lens, and the later f/5.6 and f/6.8 versions each use a single doublet. Erwin Puts, _Leica Chronicle_, §§38.46, 39.7–39.8
+
+## Corrections, 2026-12-23
+
+- The earlier image plane was 175.5745 mm, an axial f/5 spot-based estimate shifted from the patent's 175.3 mm. The model now uses the 175.681 mm paraxial plane derived from the tabulated prescription. The printed dimension remains recorded above.
+- The infinity-only model omitted the near setting. The calculated 8 m state uses the product's closest-focus distance and an assumed whole-unit motion.
+- The earlier semi-diameters of 43, 35 and 24 mm were estimates. Figure 1 supports 39.4, 39.4 and 26.3 mm, with L1 widened to 40.5 mm for the axial f/5 beam.
+- The iris was previously 71.9 mm behind the front vertex. The aperture ring visible in the Leitz photograph supports the 120.3 mm setting.
+- The model reaches f/5 without axial rim clipping. The chief ray clears all rims at the 35 mm frame corner at infinity and at the calculated 8 m setting. The model transmits about 83% of the geometric pupil area at the infinity corner relative to the axis.
+
+## Remaining Questions
+
+The exact production curvatures, clear apertures and iris location remain undocumented. The published Leitz specifications examined give no diaphragm blade count, blade shape or physical image-circle diameter. The catalog matches describe dispersion, and the original glasses, including L4, remain unidentified.
