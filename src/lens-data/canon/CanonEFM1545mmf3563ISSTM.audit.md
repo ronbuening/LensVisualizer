@@ -39,3 +39,22 @@ cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
 
 The field solve fell back to a modeled angle for one point. The achieved height was 13.998 mm.
 The loss comparison excludes that field.
+
+## 2026-12-22 — Restore the fixed S21 flare stop
+
+[JP 2016-118658 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002016118658A), ¶0022,
+¶0029, Numerical Example 8 and Fig. 15 (printed pp. 6–7, 26–27, 32). FS diameter 26.13 mm, radius 13.065 mm.
+The fixed flare stop is 0.20 mm behind S20 on L5 and 10.60 mm before the image. L3 alone focuses. The opening
+is the tabulated effective diameter at a fixed FS. Printed resolution is 0.01 mm. Close travel remains
+reconstructed. Restore the separate flat air row. The fixed rear assembly and all powered surfaces retain
+their source positions.
+
+The flat air row transmits all 153,600 previously successful samples through 13.66 mm image height across 33
+zoom positions, three focus settings and four fields. The largest radius sampled there at FS is 12.930 mm. At
+14.00 mm, outside the stated field, the tele close model loses 74 of 306 samples. That near result is
+conditional on the reconstructed travel of L3. The 14.175 mm format target could not be solved reliably and is
+excluded.
+
+SVG glass paths, the iris and image positions are unchanged. Transmitted image intercepts agree within 4 ×
+10⁻¹⁵ mm. At infinity the largest change in either direction at 10, 30 or 45 lp/mm is below 8 × 10⁻¹⁴ across
+the four sampled field heights at wide, mid and tele, at design and best axial focus.
