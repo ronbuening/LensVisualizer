@@ -1,0 +1,23 @@
+# Pentax-M★67 400 mm f/4 ED [IF] — provisional infinity integration
+
+One powered-only model, JPS6151117A Example 2, all radii, d-line indices, Abbe values, glass thicknesses, infinity gaps and signed film plane preserved at 4× scale. Canonical files are `model/PentaxMStar67_400F4_E2_INFINITY.import.json` and `.data.ts`. Focus is deliberately disabled. Do not count diagnostic stop/focus variants as additional integration models.
+
+This is a source-based provisional retail association, not an independently proven factory prescription. Parent visually inspected original E2 and the exact 400-specific manufacturer manual. Nine powered singlets, f/4, 12.7° patent / 12.5° maker full field, 2.8 m internal focus and dimensions support the assignment. Exact production optical cross-section is unavailable. Worker could verify source-packet metadata but normal raw transfer closed without bytes; numerical source input is the parent’s explicitly authorized visual transcription, not worker inspection of a recovered facsimile. Source packet ID/hash and dedup limitations are in evidence/dedup-source-receipt.json. Existing M★300 is distinct.
+
+Unsigned 67 mm rear filter/holder omitted; no invented plate, baffles or protective glass. The stop is estimated 3 mm before S13 in the source air gap, physical semi-diameter 27.5655207 mm, calibrated paraxially to f/4 at infinity. Clear semi-diameters are inferred and unverified. The 3/7/12 mm stop comparison does not establish a factory location. Source partial dispersion 0.812 for L2/L4 is retained literally but not remapped to an unverified spectral convention or glass melt. Optical results are monochromatic d-line, not factory polychromatic MTF parity.
+
+## Validation
+
+Pinned main: 3a43ab6f9af1f39ef0b0c4a035e5da773755a62f. Native validator passes; exact JSON/TS parity and all signed R/nd/Vd/thickness/air sums verified. Strict isolated TypeScript passes. Five relevant project regression files pass, 401 tests. Genuine local desktop 1440 and compact 390 Lens Builder import, exact export, reload and disabled finite control pass. No public site import or repository modifications.
+
+Infinity EFL 400.004656 mm, paraxial back focus 141.888222 mm vs signed 141.888 mm (0.222 µm). Fixed first-vertex-to-film length 384.608 mm. Full canonical 70×56 mm format radius 44.8 mm is reached near 6.349°; trace additionally tests 6.4° without trimming the field. Dense 65-field, f/4 and f/8 sweep launches 25,740 samples: 23,704 pass. All 139 native no-bracket failures are independently outside the first estimated 55 mm cap; they are not unresolved rays inside that physical aperture. Independent analytic sphere/vector-Snell replay matches all 23,704 accepted endpoints within 9.91e-13 mm. Six native MTF fields at axis/half/corner and f/4/f/8 converge with zero unresolved rays. No sag trim or geometry override is used.
+
+At f/4 axis D80 is 4.89 µm; 6.4° control D80 is 15.69 µm, 127/198 samples pass. At matched 44.8 mm image height MTF pupil passage is 2058/3228 (63.8%), and 10/30 lp/mm S/T are 0.923/0.727 and 0.905/0.603. At f/8 passage is 3026/3228 (93.7%), 30 lp/mm S/T 0.744/0.481. Passage is sampled pupil area, not irradiance, T-stop or measured retail vignetting. Paraxial f/4 and a real marginal-ray cone differ slightly; no silent stop enlargement was applied.
+
+## Finite focus remains held
+
+The separate diagnostic preserves exact signed 2.8 m object-to-film pose: G2 L5/L6 moves 43.416 mm imageward, D8=71.136, D12=23.064 mm, film fixed. EFL breathes to 343.895198 mm, magnification −0.175875; paraxial residual 0.781 µm. Native finite-conjugate audit confirms image-plane distance convention. Sixty-five inferred intermediate focus stations sampled at 513 positions have maximum paraxial residual 1.003 µm and no geometry trim; they are not measured retail cam data.
+
+Near f/4 axis D80 is 87.0 µm and 4/198 rays clip S5. Uncapped near axis reaches 47.802 mm there versus inferred radius 47 mm (0.802 mm deficit). Before-S13 stop positions 3/7/12 mm retain similar 86.8–87.0 µm axis D80 and the same four clipped samples; moving the inferred iris does not solve this. Near d-line axial 30 lp/mm MTF is ~0.162 at f/4, ~0.351 at f/8. No independent rim measurement justifies widening S5, no source-plane refocus or glass retuning was applied, and finite support is not claimed by the canonical integration model. Diagnostics are explicitly review-only.
+
+Prior Pentax Soft, Enna, Yongnuo and other held files are unchanged. This checkpoint is not a delivery ZIP or public release. Historical generic ZIP reconciliation remains incomplete, although no exact current main, registry, open PR, live catalog, scoped Drive or known delivery match was found.
