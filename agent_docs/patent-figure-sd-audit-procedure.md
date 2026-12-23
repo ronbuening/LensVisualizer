@@ -63,7 +63,9 @@ is a worked example.
    fixed opening that needs different radii at two conjugates. Leave a limit out when the readings disagree on its face.
 
 Where a drawing shows the opening as strokes, measure the iris strokes in the same figure first. Strokes that
-reproduce the calculated iris radius are to scale. A drawing of one zoom state sizes that state only, unless the printed
+reproduce the calculated iris radius are to scale. On a wide-angle lens compare them with the traced axial ray too: the
+real ray can meet the stop plane well outside the paraxial iris radius
+([Olympus 21mm f/2](../src/lens-data/olympus/OlympusZuikoAuto21mmf2.audit.md)). A drawing of one zoom state sizes that state only, unless the printed
 spacings keep the stop fixed to the image.
 
 ### Assess the glass outline

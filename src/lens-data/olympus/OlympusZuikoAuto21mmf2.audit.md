@@ -93,26 +93,67 @@ cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
 It supplies no band width or exact division of D8. A disk would block the outer transmitted zone. Preserve
 both flat faces and the whole air gap.
 
-## 2026-12-23 — Two missing minus signs in the US table; flare stop E
+## 2026-12-23 — Two missing minus signs corrected; rims, iris and both flare stops rebuilt
 
-**The US table is misprinted.** [US 4,210,388 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4210388), cols. 3 and 6, prints r17 = 232.47 and r20 = 199.86. The German grant of the same family,
-[DE 28 11 023 C2](https://patents.google.com/patent/DE2811023C2/en), prints r17 = −232.47 and r20 = −199.86 in its claims. They were read
-in the Google text layer, which drops some signs. The page image was not available. The focal length below confirms both. The US text states f = 100 and a 92° field.
+**Erratum.** [US 4,210,388 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4210388), col. 3 and again claim 7 (PDF 8–9),
+prints r17 = 232.47 and r20 = 199.86. S17 R 48.8187 → −48.8187 and S20 R 41.9706 → −41.9706.
 
-| Prescription (f = 100 scale) | Focal length | Back focus |
+| Evidence | As printed | Both negative |
+|---|---|---|
+| `source-summary`: stated f = 100 | 135.67 | 99.987 |
+| `claims`: component 7 "positive meniscus", component 8 "positive" (claim 7) | biconvex, negative | positive meniscus, positive |
+| `family-publication`: [DE 28 11 023 C2](https://patents.google.com/patent/DE2811023C2/en) | – | −232.47, −199.86 |
+| `aberration-figure`: Fig. 11 | full f/2 ray misses S18 | reproduced, table below |
+
+The German values were read in the Google text layer, which drops some signs. The page image was not available. Every radius, thickness, index and
+Abbe number of the US table also occurs there with the same digits. Fig. 7 agrees: at the drawn 10 mm rim the printed radii would give L9 a
+negative edge thickness.
+
+| Fig. 11 at f = 100 | Printed | Traced |
 |---|---:|---:|
-| US table, as in the catalog | 135.67 | 218.05 |
-| r17 and r20 negative | 99.987 | 177.35 |
+| Spherical aberration, minimum / margin | −0.53 / +0.47 | −0.51 / +0.45 |
+| Sagittal curve, minimum / 46° | −1.24 / +0.9 | −1.31 / +1.2 |
+| Meridional curve, minimum / 46° | −1.0 / −0.7 | −1.1 / −0.4 |
+| Distortion, minimum / 46° | −3.1 / −2.3% | −3.1 / −2.2% |
 
-Fig. 7 also draws the last surface convex toward the image. At the catalog's 0.21 scale the corrected lens has a 20.997 mm focal length and a 5.249 mm
-entrance pupil radius, which is f/2. It passes the full axial beam and reaches 20.5 mm image height at 45°. The present model has a 28.49 mm focal length, its
-full f/2 axial ray misses S18, and it reaches 21.8 mm at 38°. The file header already suspected misprints.
+**Iris position.** Fig. 7 (PDF 4) is 19.38 native px/mm from r1 to r20. It draws S 18% into d13. The file had 40%, credited to the same figure. S13 to STO
+1.5 → 0.668 mm. The corner curve of Fig. 8A tests this: the trace fits it to 0.6 µm RMS at 18% and 1.6 µm at 40%, each at its best focus. The iris
+radius stays derived (8.47 mm). The ray that enters at the f/2 height reaches the stop plane at 9.47 mm, so the modeled axial beam is about f/2.2. Fig. 7 draws 8.95 mm.
 
-The correction is not applied here. It also needs a new back focus (37.24 mm), larger rims on L9 (drawn 10.0 mm, stored 8.0 mm, axial beam 9.0 mm) and
-probably on L2 and L3, and a rewritten analysis.
+**Rims**, all from Fig. 7: S1/S2 18.7, S3 13.4, S4 9.8 with a land to 13.4, S5 11.4, S6 7.6 with a land to 11.4, S7–S15 10.5, S16/S17 9.8, S18 10.0,
+S19/S20 11.0 mm. The figure draws L2/L3, L3/L4a and L8/L9 meeting at the rim. The table puts contact at 9.82, 7.65 and 9.84 mm, and the
+faces end just inside it, with `checks.gapSagFrac` 0.995. S6 reads 7.25 mm in the figure. Two lower ray ends in Fig. 8 cross it at 7.65 and 7.70 mm,
+at contact, so contact sets it. The sloping rear edge of L3 is drawn as a flat land.
 
-**Flare stop E.** Claim 1 gives E an effective radius equal to the height at which the full-aperture axial ray meets the outermost
-marginal-field ray. On the corrected prescription that ray stands at 6.18 mm at r8 and 6.44 mm at r9. Fig. 7 draws E beside r8 at 6.6 mm by the axial scale
-and 6.2 mm by the iris strokes. The efficiency curve with E (Fig. 9) falls from the axis outward, as an opening equal to the axial beam requires.
-Fig. 8C disagrees: its lower end at 8.6 mm image height, −4.52 mm in the entrance pupil, crosses E at about 7.05 mm. Reconsider E after the
-prescription is corrected.
+**Flare stops E and E′, adopted.** Claim 1 gives E the height at which the maximum-aperture axial ray passes it. Col. 4 (lines 52–63) and claim 6 apply the
+rule to E′ in the rear group. Fig. 7 draws both as fixed rings: E 0.226 mm behind r8, and E′ in d18. Both were frozen from that rule before the comparison with Fig. 9.
+
+| Height at the ring, mm | E | E′ |
+|---|---:|---:|
+| f/2 axial ray (the claimed radius) | 6.85 | 9.99 |
+| Fig. 8, 8.6 mm image height | 6.80–6.93 | 9.97 |
+| Fig. 8A, corner | 6.73 | 10.10 |
+| Fig. 7 strokes, raw | 6.55 | 9.52 |
+| **Adopted** | **6.86** | **10.0** |
+
+The Fig. 7 strokes for S, E and E′ end on the axial ray drawn there, which runs 4–6% inside the traced one. Fig. 8 measures pupil height from the principal ray.
+With both rings the model reproduces five printed ray ends to 0.14 mm RMS in the entrance pupil, against 0.63 mm with rims alone.
+
+Fig. 9 plots aperture efficiency without and with E. It agrees in form, not in value: E costs most at mid-field and nothing in the corner.
+
+| Image height, mm | Printed, without / with E | Traced at the full f/2 iris, without / with E |
+|---:|---:|---:|
+| 4.3 | 100 / 88% | 100 / 91% |
+| 8.6 | 97 / 79% | 105 / 85% |
+| 13.0 | 89 / 71% | 96 / 79% |
+| 17.3 | 70 / 61% | 75 / 68% |
+| 21.6 | about 40 / 40% | 42 / 41% |
+
+This corrects the entry of 2026-12-22, which read E as an annulus that must pass an outer zone. Fig. 7 draws a plain ring that blocks everything outside its opening.
+
+**Focus.** The back focus follows the prescription, 45.7904 → 37.2425 mm. The close row is solved for 0.20 m from object to image: 50.52 → 40.9225 mm,
+and `focus.closeFocusM` 0.267 → 0.2 m. It remains a unit-focus stand-in for the floating elements.
+
+**Result.** Focal length 28.49 → 21.00 mm. Passed iris area on axis 41 → 100%. The 21.6 mm corner is reached at 46.4° instead of 37.7°, against the stated 46°.
+The focal lengths of L9 (19.17 → 40.16 mm) and L10 (−105.5 → 41.0 mm) and their descriptions change with the radii.
+The article is rewritten. It had also claimed that claim 7 prints r12 = 68.49. The page prints 68.419. No Olympus chart was compared.

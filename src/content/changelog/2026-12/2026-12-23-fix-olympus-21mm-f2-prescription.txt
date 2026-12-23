@@ -1,0 +1,1 @@
+Corrected the Olympus Zuiko 21mm f/2, whose US patent table lacks two minus signs. The lens now traces to 21 mm at f/2, with redrawn elements and both of the patent's flare stops
