@@ -33,7 +33,7 @@ The focal lengths below are paraxial values for each element in air.
 
 ### G1 — Negative meniscus, convex to object
 
-nd = 1.883, νd = 40.81. Glass: TAFD30 (HOYA equivalent). f = −32.48 mm.
+nd = 1.883, νd = 40.81. Glass: H-ZLaF68C (CDGM equivalent). f = −32.48 mm.
 
 G1 has the strongest negative power of the three front menisci. Its high index helps provide that power while the convex first surface accepts the wide oblique bundles.
 
@@ -51,15 +51,15 @@ G3 has the weakest negative power of the three. The low-dispersion glass limits 
 
 ### G4 — Biconvex positive
 
-nd = 1.847, νd = 23.79. Glass: FDS90 (HOYA equivalent). f = +26.68 mm.
+nd = 1.847, νd = 23.79. Glass: H-ZF52 (CDGM equivalent). f = +26.68 mm.
 
 G4 provides the stronger positive power of the two front singlets. Its high index and low Abbe number distinguish it from the weak crown meniscus that follows.
 
 ### G5 — Positive meniscus, concave to object
 
-nd = 1.490, νd = 70.42. Glass: FC5-class crown (HOYA spectral proxy). f = +133.20 mm.
+nd = 1.487 (printed 1.490), νd = 70.42. Glass: H-QK3L (CDGM equivalent). f = +134.15 mm.
 
-The thick, weakly positive meniscus lies ahead of the doublet. Its index is used as printed in Table 1.
+The thick, weakly positive meniscus lies ahead of the doublet. It carries the same Abbe number as G9, and the model gives it the same index. The reasons for the correction are given below.
 
 ### G6 — Negative meniscus, cemented to G7
 
@@ -69,44 +69,44 @@ The negative member has the higher index and lower Abbe number of the pair. The 
 
 ### G7 — Biconvex positive, cemented to G6
 
-nd = 1.497, νd = 81.59. Glass: FCD1 (HOYA equivalent) — ultra-low dispersion. f = +23.62 mm.
+nd = 1.497, νd = 81.59. Glass: H-FK61 (CDGM equivalent) — ultra-low dispersion. f = +23.62 mm.
 
 The positive member supplies nearly opposing power in a much lower-dispersion glass. Its image-side face is nearly plane.
 
 ### G8 — Biconvex positive, moving focus element
 
-nd = 1.438, νd = 94.58. Glass: S-FPL55 (OHARA spectral proxy) — ultra-low dispersion. f = +27.72 mm.
+nd = 1.438 (printed 1.440), νd = 94.58. Glass: H-FK95N (CDGM equivalent) — ultra-low dispersion. f = +27.72 mm.
 
 This is the single element of GR2. The patent calls for an Abbe number above 90 to limit the chromatic aberration contributed by the moving element (¶0042–0044).
 
 ### G9 — Biconvex positive
 
-nd = 1.487, νd = 70.42. Glass: FC5 (HOYA equivalent). f = +39.93 mm.
+nd = 1.487, νd = 70.42. Glass: H-QK3L (CDGM equivalent). f = +39.93 mm.
 
 G9 begins the fixed rear group. Together with G10 it forms the weakly negative rear pair described in ¶0045–0048.
 
 ### G10 — Negative meniscus, convex to object, two aspheric surfaces
 
-nd = 1.810, νd = 41.00. Glass: K-VC89 (SUMITA equivalent). f = −29.71 mm.
+nd = 1.810, νd = 41.00. Glass: D-ZLaF52LA (CDGM equivalent). f = −29.71 mm.
 
 The two rear aspheres shape the converging bundle before it crosses the cover plate. Their high-order terms change the peripheral bending without altering the paraxial curvatures.
 
 ## Glass Identification and Selection
 
-Table 1 gives d-line indices and Abbe numbers (¶0028, ¶0056). The catalog names are optical equivalents at the patent’s precision, with two approximate dispersion curves identified below. The patent does not identify suppliers or give partial-dispersion values.
+Table 1 gives d-line indices and Abbe numbers (¶0028, ¶0056). The catalog names are optical equivalents at the patent’s precision. The patent does not identify suppliers or give partial-dispersion values.
 
-| Elements   | Catalog glass              | Use                                                                                        |
-| ---------- | -------------------------- | ------------------------------------------------------------------------------------------ |
-| G1, G4, G6 | HOYA TAFD30, FDS90, NBFD25 | High-index front meniscus, positive singlet and negative doublet member                    |
-| G2, G10    | CDGM H-K9L, SUMITA K-VC89  | Front and rear aspheric menisci                                                            |
-| G3, G9     | HOYA FCD515, FC5           | Low-dispersion front negative and rear positive                                            |
-| G5         | HOYA FC5                   | Approximate dispersion curve for the printed 1.490 / 70.42 pair                            |
-| G7         | HOYA FCD1                  | Ultra-low-dispersion positive doublet member                                               |
-| G8         | OHARA S-FPL55              | Approximate dispersion curve at the solved index of 1.438 and printed Abbe number of 94.58 |
+| Elements   | Catalog glass                        | Use                                                                     |
+| ---------- | ------------------------------------ | ----------------------------------------------------------------------- |
+| G1, G4, G6 | CDGM H-ZLaF68C, H-ZF52, HOYA NBFD25  | High-index front meniscus, positive singlet and negative doublet member |
+| G2, G10    | CDGM H-K9L, D-ZLaF52LA               | Front and rear aspheric menisci                                         |
+| G3, G5, G9 | HOYA FCD515, CDGM H-QK3L (G5 and G9) | Low-dispersion front negative, thick meniscus and rear positive         |
+| G7, G8     | CDGM H-FK61, H-FK95N                 | Ultra-low-dispersion doublet member and focusing element                |
 
 The chromatic balance relies on the difference in dispersion across G6–G7 and the low dispersion of G8. The patent credits the doublet with balancing axial and lateral colour (¶0039). The cover plate uses the patent’s index and Abbe number.
 
-Table 1 prints $n_d = 1.440$ for G8. With that index, the three focal lengths are 11.299, 11.251 and 11.166 mm. Table 2 gives 11.35, 11.302 and 11.216 mm. Solving for the index gives 1.438 and brings those values to 11.353, 11.305 and 11.219 mm. Fig. 2 gives independent evidence at infinity. The d-line paraxial focus reads about +0.002 mm from the printed image plane, and the edge of the pupil focuses about +0.012 mm behind the paraxial ray. The printed index gives −0.122 mm and −0.071 mm for those quantities. The solved index gives −0.014 mm and +0.003 mm. The value 1.438 is calculated from the optical evidence. The printed table gives 1.440.
+Table 1 prints $n_d = 1.440$ for G8 and $n_d = 1.490$ for G5. Both read as two-decimal values padded with a zero. The CDGM catalog lists H-FK95N at 1.43780 and 94.52, which matches G8's Abbe number, and H-QK3L at 1.48749 and 70.44, which matches G5 and is the glass of G9, printed as 1.487 with the same Abbe number. The model uses 1.438 and 1.487.
+
+Two parts of the patent support the pair. Table 2 gives focal lengths of 11.35, 11.302 and 11.216 mm. The printed indices give 11.299, 11.251 and 11.166 mm, and the corrected pair gives 11.366, 11.318 and 11.233 mm. Fig. 3 draws the field curves at the edge of the field at about −0.064 mm (sagittal) and −0.003 mm (tangential). The printed indices give −0.277 and −0.578 mm, correcting G8 alone gives −0.127 and −0.237 mm, and correcting both gives −0.063 and −0.031 mm. The calculated edge distortion of −4.11% agrees with the −4.09% in the figure. At infinity the corrected model focuses 0.025 mm behind the printed image plane, where Fig. 2 draws +0.002 mm; the remaining indices are printed to three decimals only. [CDGM optical glass data sheet, pp. 64 and 66](https://www.cdgmgd.com/accessory/2022-06-28/client/www.cdgmgd.com/9b32dd2c-55f4-4d4c-b2d2-48f52c9d5f07.pdf)
 
 ## Focus Mechanism
 
@@ -143,7 +143,7 @@ The patent gives seven numbered conditions (¶0032–0050). The example values b
 
 | Condition                   | Required value as printed    | Sole example                                                    |
 | --------------------------- | ---------------------------- | --------------------------------------------------------------- |
-| (1) $F_1$, GR1 focal length | $100 < F_1 < 400$ mm         | +171.34 mm                                                      |
+| (1) $F_1$, GR1 focal length | $100 < F_1 < 400$ mm         | +175.09 mm                                                      |
 | (2) G6 and G7 indices       | $n_{d,6} > n_{d,7}$          | 1.855 > 1.497                                                   |
 | (3) G6 and G7 Abbe numbers  | $\nu_{d,6} < 70 < \nu_{d,7}$ | 25.15 < 70 < 81.59                                              |
 | (4) $F_2$, GR2 focal length | $-50 < F_2 < -20$ mm         | +27.72 mm. The inequality has the opposite sign to the example. |
@@ -153,7 +153,7 @@ The patent gives seven numbered conditions (¶0032–0050). The example values b
 
 ## Model Scope
 
-Most clear radii follow Fig. 1. The clear radii on S12–S14 and S16–S17 are slightly larger than drawn to pass the axial beam. The iris position is printed. Its radius is calculated for f/1.77 from the entrance pupil shown in Fig. 2. [Patent, Table 1 and Figs. 1–2](https://patents.google.com/patent/CN219085216U/en)
+Most clear radii follow Fig. 1. S12–S14 are up to 0.09 mm larger than drawn so that the axial beam fills the iris. The iris position is printed. Its radius is calculated for f/1.77 from the entrance pupil shown in Fig. 2. [Patent, Table 1 and Figs. 1–2](https://patents.google.com/patent/CN219085216U/en)
 
 ## Sources
 

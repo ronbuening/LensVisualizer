@@ -7,7 +7,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Catalog matches and the e-line values in DE 1 096 057 B support the inferred d-line reference.
  * The image gap is the calculated d-line paraxial back focus of 175.681 mm. The printed back focus is 175.3 mm.
  * The iris position is inferred from the aperture ring in the Leitz brochure photograph. The rims follow Fig. 1,
- * with the front semi-diameter increased from 39.4 to 40.5 mm to pass the axial f/5 beam.
+ * with the front semi-diameter at 40.0 mm, the outer edge of the drawn line, to pass the axial f/5 beam.
  * The patent gives an infinity prescription. The seven nearer focus rows, down to 8 m, are calculated for movement of the
  * entire optical unit.
  */
@@ -42,6 +42,7 @@ const LENS_DATA = {
     patentYear: 1957,
     authors: ["Walter Mandler"],
     assignees: ["Ernst Leitz GmbH"],
+    sdSource: "figure-measured",
   },
 
   elements: [
@@ -91,15 +92,15 @@ const LENS_DATA = {
       vd: 60.6,
       indexReference: "d",
       focalLengthMm: -83,
-      glass: "Unmatched (nd 1.5148 / νd 60.6)",
-      role: "Negative member that nearly cancels the rear doublet's positive power",
+      glass: "H-K7 (CDGM) spectral proxy",
+      role: "Negative member that slightly outweighs L3 and leaves the rear doublet almost without power",
       cemented: "C1",
     },
   ],
 
   surfaces: [
-    { label: "1", R: 119, d: 11.7, sd: 40.5, medium: 1 },
-    { label: "2", R: -309.8, d: 29.3, sd: 40.5 },
+    { label: "1", R: 119, d: 11.7, sd: 40, medium: 1 },
+    { label: "2", R: -309.8, d: 29.3, sd: 40 },
     { label: "3", R: -160.9, d: 5.9, sd: 39.4, medium: 2 },
     { label: "4", R: 1148.7, d: 73.4, sd: 39.4 },
     { label: "STO", R: "flat", d: 29 },

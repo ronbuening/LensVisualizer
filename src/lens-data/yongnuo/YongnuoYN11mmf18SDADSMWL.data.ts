@@ -4,8 +4,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * CN 219085216 U, sole example, at the patent's millimetre scale. Tables 1–4 give
  * the prescription, stop position, focus gaps and aspheres. Fig. 1 supplies the
  * clear radii, with local increases for the f/1.77 axial beam. Fig. 2 sets the
- * aperture through its entrance-pupil radius. G8 uses a solved d-line index
- * of 1.438 for the printed 1.440.
+ * aperture through its entrance-pupil radius. Two printed d-line indices are corrected:
+ * G5 from 1.490 to 1.487 and G8 from 1.440 to 1.438. Both prints read as two-decimal
+ * values, and the corrected pair fits the printed focal lengths and field curves.
  * The patent prints INF, X20 and MOD. Three intermediate focus rows are calculated.
  */
 const LENS_DATA = {
@@ -23,7 +24,15 @@ const LENS_DATA = {
     focalLengthMm: { marketing: 11, design: 11.35 },
     fNumber: { marketing: 1.8, design: 1.77 },
     closeFocusM: { marketing: 0.15 },
-    specs: ["10 ELEMENTS / 9 GROUPS", "DESIGN f = 11.35 mm", "DESIGN F/1.77", "2 ASPHERICAL ELEMENTS"],
+    specs: [
+      "10 ELEMENTS / 9 GROUPS",
+      "DESIGN f = 11.35 mm",
+      "DESIGN F/1.77",
+      "2 ASPHERICAL ELEMENTS",
+      "2 ULTRA-LOW-DISPERSION ELEMENTS",
+      "3 LOW-DISPERSION ELEMENTS",
+      "3 HIGH-INDEX ELEMENTS",
+    ],
   },
   source: {
     patentNumber: "CN 219085216 U",
@@ -31,7 +40,17 @@ const LENS_DATA = {
     patentYear: 2023,
     authors: ["Ying Zhuang", "Yuanhua Ye", "Yongsheng Zhuang", "Yongxiao Zhuang"],
     assignees: ["Shenzhen Yongnuo Electric Appliance Co., Ltd."],
+    sdSource: "figure-measured",
     errata: [
+      {
+        status: "corrected",
+        surface: "9",
+        field: "nd",
+        printed: 1.49,
+        applied: 1.487,
+        evidence: ["source-summary", "aberration-figure"],
+        note: "G5 and G9 print the same Abbe number, 70.42, with indices of 1.490 and 1.487. The pair 1.487/70.42 is CDGM H-QK3L (1.48749/70.44), which rounds to 1.49 at two decimals. With 1.490, the tangential field curve at the edge of the field lies at −0.237 mm. Fig. 3 draws it at about −0.003 mm, and 1.487 together with the corrected G8 gives −0.031 mm.",
+      },
       {
         status: "corrected",
         surface: "16",
@@ -39,7 +58,7 @@ const LENS_DATA = {
         printed: 1.44,
         applied: 1.438,
         evidence: ["source-summary", "aberration-figure"],
-        note: "Table 2 prints focal lengths of 11.35, 11.302 and 11.216 mm. The printed index gives 11.299, 11.251 and 11.166 mm. The solved index of 1.438 gives 11.353, 11.305 and 11.219 mm. At infinity, Fig. 2 shows a paraxial focus at +0.002 mm and an edge shift of +0.012 mm from paraxial focus. The printed index gives −0.122 and −0.071 mm. The solved index gives −0.014 and +0.003 mm.",
+        note: "CDGM H-FK95N (1.43780/94.52) matches the printed Abbe number of 94.58 and rounds to 1.44 at two decimals. With both printed indices the focal lengths are 11.312, 11.265 and 11.180 mm against the 11.35, 11.302 and 11.216 mm in Table 2. With both corrections they are 11.366, 11.318 and 11.233 mm, and paraxial focus at infinity moves from −0.084 to +0.025 mm. Fig. 2 draws it at about +0.002 mm.",
       },
     ],
   },
@@ -54,7 +73,7 @@ const LENS_DATA = {
       vd: 40.81,
       indexReference: "d",
       focalLengthMm: -32.4846,
-      glass: "TAFD30 (HOYA)",
+      glass: "H-ZLaF68C (CDGM)",
       role: "The strongest negative element in the front section. It opens the retrofocus wide-angle layout.",
     },
     {
@@ -93,7 +112,7 @@ const LENS_DATA = {
       vd: 23.79,
       indexReference: "d",
       focalLengthMm: 26.6821,
-      glass: "FDS90 (HOYA)",
+      glass: "H-ZF52 (CDGM)",
       role: "The stronger positive singlet in the front group, immediately behind the negative menisci.",
     },
     {
@@ -102,11 +121,11 @@ const LENS_DATA = {
       label: "Element 5",
       diagramLabel: "G5",
       type: "Positive Meniscus",
-      nd: 1.49,
+      nd: 1.487,
       vd: 70.42,
       indexReference: "d",
-      focalLengthMm: 133.195,
-      glass: "FC5 (HOYA spectral proxy)",
+      focalLengthMm: 134.151,
+      glass: "H-QK3L (CDGM)",
       role: "Thick, weak positive meniscus ahead of the doublet.",
     },
     {
@@ -133,7 +152,7 @@ const LENS_DATA = {
       vd: 81.59,
       indexReference: "d",
       focalLengthMm: 23.6205,
-      glass: "FCD1 (HOYA)",
+      glass: "H-FK61 (CDGM)",
       role: "Positive ultra-low-dispersion member of the achromatic doublet. Its rear surface is nearly flat.",
       apd: "inferred",
       apdNote: "Yongnuo marks G7 as ultra-low dispersion. Its d-line index and Abbe number fit a fluor crown.",
@@ -149,7 +168,7 @@ const LENS_DATA = {
       vd: 94.58,
       indexReference: "d",
       focalLengthMm: 27.7154,
-      glass: "S-FPL55 (OHARA spectral proxy)",
+      glass: "H-FK95N (CDGM)",
       role: "The single positive element in the focusing group. It moves toward the object at close focus.",
       apd: "inferred",
       apdNote: "The patent calls G8 ultra-low dispersion and requires an Abbe number above 90.",
@@ -164,7 +183,7 @@ const LENS_DATA = {
       vd: 70.42,
       indexReference: "d",
       focalLengthMm: 39.9342,
-      glass: "FC5 (HOYA)",
+      glass: "H-QK3L (CDGM)",
       role: "Positive crown at the front of the fixed rear group. It works with G10 to give the group weak negative power.",
     },
     {
@@ -177,7 +196,7 @@ const LENS_DATA = {
       vd: 41,
       indexReference: "d",
       focalLengthMm: -29.7075,
-      glass: "K-VC89 (SUMITA)",
+      glass: "D-ZLaF52LA (CDGM)",
       role: "Negative rear meniscus with two aspheric surfaces for balancing residual aberrations.",
     },
   ],
@@ -206,12 +225,12 @@ const LENS_DATA = {
     { label: "8", R: -44.239, d: 1.55, sd: 10.55 },
     { label: "9", R: -27.76, d: 6.8, sd: 10.15, medium: 5 },
     { label: "10", R: -21.045, d: 2.3, sd: 9.5, rimExtensionSd: 10.15 },
-    { label: "12", R: 29.264, d: 1, sd: 8.2, medium: 6 },
-    { label: "13", R: 11.813, d: 4.27, sd: 7.85, medium: 7 },
-    { label: "14", R: -1658.36, d: 1, sd: 7.85 },
+    { label: "12", R: 29.264, d: 1, sd: 7.9, medium: 6 },
+    { label: "13", R: 11.813, d: 4.27, sd: 7.55, medium: 7 },
+    { label: "14", R: -1658.36, d: 1, sd: 7.55 },
     { label: "STO", R: "flat" },
-    { label: "16", R: 23.508, d: 4.9, sd: 8.2, medium: 8 },
-    { label: "17", R: -23.508, sd: 8.05 },
+    { label: "16", R: 23.508, d: 4.9, sd: 7.9, medium: 8 },
+    { label: "17", R: -23.508, sd: 7.9 },
     { label: "18", R: 38.17, d: 4.35, sd: 8.35, medium: 9 },
     { label: "19", R: -38.17, d: 0.2, sd: 8.35 },
     {
@@ -226,7 +245,8 @@ const LENS_DATA = {
       label: "21A",
       R: 8.972,
       d: 15.233,
-      sd: 7.95,
+      sd: 7.7,
+      rimExtensionSd: 7.95,
       asphere: { K: -0.2273, A4: -0.000524698, A6: 0.00000482243, A8: -4.09675e-8, A10: 3.24573e-11 },
     },
   ],
