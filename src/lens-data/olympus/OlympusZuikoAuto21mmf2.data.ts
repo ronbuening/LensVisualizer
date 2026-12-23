@@ -293,7 +293,7 @@ const LENS_DATA = {
     description: "Unit focus (BFD only). Production lens uses floating elements — not modeled here.",
   },
 
-  /* ── Variable air spacings (focus) ──
+  /* (moved from var) ── Variable air spacings (focus) ──
    *  Unit-focus approximation: only BFD changes, by 3.680 mm to focus at 0.2 m from the image plane.
    *  Production lens uses floating elements for close focus; the patent gives no data for them.
    */
