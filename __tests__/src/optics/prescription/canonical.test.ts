@@ -24,7 +24,12 @@ import {
 import type { SchemaDefault } from "../../../../src/optics/prescription/defaults.js";
 import { isV1File } from "../../../../src/optics/prescription/ingestV2.js";
 import { ingestLensV1, ingestTeleconverterV1 } from "../../../../src/optics/prescription/v1/ingestV1.js";
-import { ingestLens, ingestTeleconverter, toLensDataV2Input } from "../../../../src/optics/lensDataConversion.js";
+import {
+  ingestLens,
+  ingestTeleconverter,
+  toLensDataV2Input,
+  v1Refusal,
+} from "../../../../src/optics/lensDataConversion.js";
 import { toLensData, toLensDataInput, toTeleconverterData } from "../../../../src/optics/prescription/v1/toLensData.js";
 import type { FiniteConjugate, LensData, LensDataInput } from "../../../../src/types/optics.js";
 import type { TeleconverterData } from "../../../../src/types/teleconverter.js";
@@ -54,9 +59,9 @@ function failureOf(check: () => void): string | null {
   }
 }
 
-// V1 cannot represent a finite focus range. Keep these V1 field checks for either authored version where it can.
+// Keep these V1 field checks for either authored version, on every lens V1 can represent.
 const V1_COMPATIBLE_LENSES = LENSES.map(({ file, data }) => ({ file, source: ingestLens(data) })).filter(
-  ({ source }) => !source.prescription.focus.range,
+  ({ source }) => !v1Refusal(source.prescription),
 );
 const INGESTED = V1_COMPATIBLE_LENSES.map(({ file, source }) => {
   const data = toLensDataInput(source, { stopRadius: 1 });
@@ -223,10 +228,10 @@ describe("canonical prescription: catalog round trip", () => {
       });
       if (failure !== null) offenders.push(`${file}: ${failure}`);
     };
-    // Use the V2 writer for finite-only lenses, since V1 cannot represent them.
+    // Use the V2 writer for lenses V1 cannot represent.
     for (const { file, data } of LENSES) {
       ingestFrozen(file, data, ingestLens, (result) =>
-        result.prescription.focus.range ? toLensDataV2Input(result) : toLensData(result),
+        v1Refusal(result.prescription) ? toLensDataV2Input(result) : toLensData(result),
       );
     }
     for (const { file, data } of TELECONVERTERS) ingestFrozen(file, data, ingestTeleconverter, toTeleconverterData);

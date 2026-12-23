@@ -578,6 +578,7 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
       zoomXpZRelLastSurfs: null,
       zoomXpSDs: null,
       zoomFOPENs: null,
+      zoomMaxFstops: null,
       zoomStep: data.zoomStep || 0.004,
       zoomLabels: null,
     }) as LensConstants;
@@ -1003,6 +1004,10 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
     });
   }
 
+  /* Two equal ends are one limit, held at every zoom position as a single value is. */
+  const slowestAtEnds = data.maxFstopRange;
+  const zoomMaxFstops = isZoom && slowestAtEnds && slowestAtEnds[0] !== slowestAtEnds[1] ? slowestAtEnds : null;
+
   return Object.freeze({
     imagePlane,
     isFoldedOptics: false,
@@ -1066,6 +1071,7 @@ export function computeLensConstants(lens: CompiledPrescription): LensConstants 
     zoomXpZRelLastSurfs,
     zoomXpSDs,
     zoomFOPENs,
+    zoomMaxFstops,
     zoomStopSDs,
     stopRule,
     zoomStep: data.zoomStep || 0.004,

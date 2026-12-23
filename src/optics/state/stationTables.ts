@@ -16,6 +16,26 @@ import { lerp } from "../math/numerics.js";
 /** Implicit focus control positions for legacy infinity/close ranges. */
 export const DEFAULT_FOCUS_POSITIONS: readonly number[] = Object.freeze([0, 1]);
 
+/** Smallest gap change in mm between two stations that counts as modeled movement. */
+export const MOVEMENT_EPSILON_MM = 1e-6;
+
+/**
+ * Whether the lens models focus travel: some gap differs between two focus keyframes of one zoom station. The focus
+ * control is offered only then.
+ *
+ * @param L - variable gaps and zoom flag, as a runtime lens carries them
+ * @returns false for a prescription that keeps its infinity gaps at every focus position
+ */
+export function hasModeledFocusTravel({ varByIdx, isZoom }: Pick<RuntimeLens, "varByIdx" | "isZoom">): boolean {
+  const moves = (thicknesses: readonly number[]) =>
+    thicknesses.some((thickness) => Math.abs(thickness - thicknesses[0]) > MOVEMENT_EPSILON_MM);
+  return Object.values(varByIdx ?? {}).some((range) => {
+    const zoomIndexed = Array.isArray(range[0]);
+    if (zoomIndexed !== isZoom) return false;
+    return zoomIndexed ? (range as readonly (readonly number[])[]).some(moves) : moves(range as readonly number[]);
+  });
+}
+
 /**
  * Clamp a zoom-table control, retaining the historical non-finite fallback to wide.
  * @param controlT - proposed normalized station control

@@ -397,7 +397,8 @@ const schema = object(
     gaps: recordOf(object({ label, values: array(array(number, MAX_FOCUS_KEYFRAMES), MAX_ZOOM_STATIONS) }, ["values"])),
     aperture: object(
       {
-        ...numericFields("nominalFNumber", "maxFNumber", "step", "blades", "bladeRoundedness"),
+        ...numericFields("nominalFNumber", "step", "blades", "bladeRoundedness"),
+        maxFNumber: either(number, pair),
         fStops: array(number, 40),
       },
       ["fStops"],

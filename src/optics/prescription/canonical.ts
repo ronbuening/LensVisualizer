@@ -278,7 +278,8 @@ export interface CanonicalAperture {
   /** Design f-number of a prime or a constant-aperture zoom; a variable-aperture zoom holds one per station. */
   nominalFNumber?: number;
   fStops: number[];
-  maxFNumber: number;
+  /** Smallest aperture; `[wide, tele]` on a zoom whose maker states a different one at each end. */
+  maxFNumber: CanonicalRangeValue;
   /** Aperture slider step. */
   step: number;
   blades?: number;
