@@ -36,3 +36,10 @@ US 2017/0315337 A1, Example 1. S25 is a flare stop 0.5 mm before S26. A common 1
 The wide-end 11.3 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.402 to 0.402 and
 relative illumination from 0.376 to 0.376. These are wide-open sensitivities. The positions come from the
 existing transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — S25 source check
+
+[US 2017/0315337 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20170315337), Fig. 1 and
+Table 1 (PDF 2, 35). FS opening unresolved. Flare stopper FS at S25 stays 0.50 mm ahead of S26 in the rear
+assembly. FS is drawn as a line across the axis. The adjacent lens rim cannot supply its opening. The 11.3 mm
+trial passes all sampled interior cells at the design fields. No separate usable tip pair is printed.

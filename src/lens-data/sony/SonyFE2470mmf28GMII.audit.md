@@ -84,3 +84,11 @@ focus.
 The wide-end 9.3 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.405 to 0.375 and
 relative illumination from 0.252 to 0.234. These are wide-open sensitivities. The positions come from the
 existing transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — S21 source check
+
+[WO 2023/181666 A1](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=WO002023181666A1), Fig.
+40 and Tables 16–18 (PDF 50–51, 142). S21 lists φ26.00 mm, equivalent radius 13.00 mm. The S21 reference
+follows Gr4 at S22 + 1.10 mm. D20 is 8.37 / 4.24 / 1.98 mm at both conjugates. One effective diameter cannot
+specify a variable cutter at all positions. The 13 mm bound passes every sampled crossing. A smaller wide
+radius would remove tele axial rays.

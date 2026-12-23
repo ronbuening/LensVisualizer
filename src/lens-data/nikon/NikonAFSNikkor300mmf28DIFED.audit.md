@@ -70,3 +70,11 @@ off-axis cells at either illustrative radius. The existing transcription supplie
 | --- | ---: | ---: | ---: |
 | 14.5 mm after S22 | 15.73 / 19.05 | 16.20 / 16.99 | 27.9 / 20.9 |
 | 10 mm after S25 | 12.62 / 19.38 | 12.99 / 13.63 | 67.4 / 61.6 |
+
+## 2026-12-22 — S23 and S26 source check
+
+[US 5,745,306 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5745306), Fig. 1 and Table 1
+(PDF 2, 21). Separate S2 and S3 lines, no bores. S23 lies 14.5 mm after S22 and 7 mm before the integral
+filter. S26 follows its back by 10 mm in the rear assembly. The 2 mm glass is explicit between the two stops.
+Neither line has readable opening tips. Leave the integral filter and both original physical air totals
+intact.

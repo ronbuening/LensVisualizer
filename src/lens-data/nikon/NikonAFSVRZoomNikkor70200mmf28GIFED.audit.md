@@ -50,3 +50,12 @@ off-axis cells at either illustrative radius. The existing transcription supplie
 | --- | ---: | ---: | ---: |
 | 50% of gap after S27 | 15.20 / 16.32 | 15.66 / 16.42 | 1.4 / 0.0 |
 | 50% of gap after S33 | 12.08 / 14.65 | 12.44 / 13.04 | 20.3 / 12.3 |
+
+## 2026-12-22 — S28 and S34 source check
+
+[US 2003/0133200 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20030133200), Fig. 1 and
+Table 1 (PDF 2, 64). S2 and S3 flank the vibration reduction subunit. S28 is 19.0000 mm behind S27, then
+1.6216 mm to S29. S34 is 2.6784 mm behind S33, then 4.0000 mm to S35. These axial legs are constant. The φM =
+30.4 mm annotation is on S29. It cannot size both field stops. Keep separate probe positions and the centered
+group. Neither field stop has a confirmed opening. The peak sampled radii at the printed positions are 15.104
+and 14.529 mm, excluding unsolved field targets.

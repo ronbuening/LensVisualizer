@@ -47,3 +47,11 @@ its track. Recover the attachment offset and diameter over zoom.
 Wide-open exact traces at 50% of gap after S16 give peak sampled axial / all-field radii of 3.76 / 15.53 mm.
 Illustrative circular limits of 13.99 / 14.67 mm reject at most 44.0% / 20.8% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — Behind G2 source check
+
+[JP H11-030748 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP0000H1130748A), Fig. 1
+and Table 1 (printed pp. 5–6, 11). Only S can be resolved unequivocally in the drawing. The reported
+fixed-diameter auxiliary stop follows G2. The table ends at S16 with no separate rear leg. The figure shows
+W/M/T and iris S. No auxiliary diameter or rear offset can be read. The Bf row cannot substitute for a moving
+stop track. Leave the existing spacing unchanged.

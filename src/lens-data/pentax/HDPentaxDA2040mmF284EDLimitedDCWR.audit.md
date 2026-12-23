@@ -34,3 +34,11 @@ ambiguity.
 Wide-open exact traces at 37.02 mm before image give peak sampled axial / all-field radii of 6.23 / 10.73 mm.
 Illustrative circular limits of 7.17 / 7.52 mm reject at most 52.8% / 47.7% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — S19 source check
+
+[JP 2015-11156 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002015011156A), Fig. 1
+and Tables 1–3 (printed pp. 9–10, 18). S19 is a rear reference with no tip dimension. D18 is 1.980 / 12.287 /
+22.155 mm. The image reference stays at 37.02 mm across zoom. The thin marker behind the last doublet has no
+legible tips separate from the glass. The fixed reference and image height do not establish an independent
+opening.

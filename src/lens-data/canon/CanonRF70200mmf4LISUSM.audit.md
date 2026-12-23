@@ -50,3 +50,11 @@ wide diameter.
 The wide-end 13.55 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.888 to 0.812 and
 relative illumination from 0.775 to 0.709. These are wide-open sensitivities. The positions come from the
 existing transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — S6 source check
+
+[US 2021/0033835 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20210033835), Fig. 1 and
+Numerical Example 1 (PDF 2, 17). FP about 13 mm at wide. D5 varies, while D6 is 1.55 mm. The flat row follows
+S7 at that fixed offset on the object side. The 275 px crop gives about 83 px from axis to tip at roughly 6.3
+px/mm from the full 137.52 mm track. Allow ±0.8 mm. The opening away from wide is unspecified. An 8.5 mm trial
+clips tele axial rays. A single wide FP drawing does not establish a common opening.

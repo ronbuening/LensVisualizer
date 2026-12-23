@@ -173,3 +173,12 @@ a placement sensitivity check only. Recover both the split along the moving gap 
 Wide-open exact traces at 50% of gap after S17 give peak sampled axial / all-field radii of 5.81 / 10.74 mm.
 Illustrative circular limits of 7.94 / 8.32 mm reject at most 37.8% / 32.1% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — R18 source check
+
+[JP H01-189622 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP000H01189622A), Fig. 1
+and Numerical Example 1 (printed pp. 4, 6). R18 explicitly labelled flare cut. D17 is 0.275 / 7.534 / 13.750
+mm. D18 is 2.400 / 12.209 / 20.600 mm at 29.09 / 50 / 67.89 mm. Both legs vary. The split is recoverable but
+the table has no radius. Replace the midpoint probe with the printed split for analysis. Leave the combined
+gap intact until a bore is established. The peak sampled radii at the printed positions are 10.305 mm,
+excluding unsolved field targets.

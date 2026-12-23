@@ -97,3 +97,12 @@ Illustrative circular limits of 9.93 / 10.41 mm reject at most 85.1% / 59.4% of 
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
 
 The wide close-focus corner chief was clipped. That point is excluded from the loss comparison.
+
+## 2026-12-22 — S15 source check
+
+[US 2006/0007559 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20060007559), Fig. 13
+and Table 4 (PDF 14, 35). Rear stopper F has its own track. D14 is 0 / 11.09166 / 23.52778 mm and D15 is
+41.84285 / 50.91785 / 61.09285 mm at both focus settings. F coincides with S14 at wide. It moves relative to
+the image and the rear element. No radius is printed. The printed positions replace a fractional-gap
+hypothesis. A single vertex offset would be incorrect. The peak sampled radii at the printed positions are
+10.523 mm, excluding unsolved field targets.

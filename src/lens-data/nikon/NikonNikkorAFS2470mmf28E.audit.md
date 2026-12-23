@@ -175,3 +175,11 @@ Require independent radii for each stop and evidence of any moving opening.
 The wide-end 16.35 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.467 to 0.320 and
 relative illumination from 0.358 to 0.252. These are wide-open sensitivities. The positions come from the
 existing transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — S19 and S40 source check
+
+[US 2020/0142168 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20200142168), Fig. 1
+W/M/T and Table 1 (PDF 2, 47–48). FC1 about 10 mm wide, FC2 size unresolved. FC1 is 1.2 mm ahead of S. FC2
+lies 38.505 / 38.522 / 38.506 mm ahead of the image. The wide FC1 tips span about 130 px at 6.5 px/mm from FC2
+to image in the enlarged crop. Allow ±0.6 mm. The two adjacent stop marks nearly merge. The long settings lose
+axial rays at FC1 of 9.9 mm. FC2 is independent and its opening law is absent.

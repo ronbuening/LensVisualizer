@@ -45,3 +45,10 @@ by closure. Require an independent rear spacing and radius before clipping there
 Wide-open exact traces at 35.73 mm before image give peak sampled axial / all-field radii of 4.96 / 15.66 mm.
 Illustrative circular limits of 14.08 / 14.76 mm reject at most 35.8% / 19.4% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — SP2 source check
+
+[JP 2002-236254 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002002236254A), Fig. 5
+(printed p. 6). SP2 is a transverse mark behind G3. SP2 appears stationary through zoom. The 35.73 mm image
+reference still depends on rear closure. The line crosses the axis and provides no readable bore. Require an
+independent axial distance and radius before splitting the last gap.

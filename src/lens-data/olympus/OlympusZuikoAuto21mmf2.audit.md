@@ -84,3 +84,11 @@ position and opaque side.
 Wide-open exact traces at 50% of gap after S8 give peak sampled axial / all-field radii of 5.58 / 7.61 mm.
 Illustrative circular limits of 5.75 / 6.03 mm reject at most 32.6% / 28.1% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — E in d8 source check
+
+[US 4,210,388](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4210388), Fig. 7 and claims
+1–7 (PDF 4, 8–9). E is an annular flare stop between two flats. It is fixed inside D8 = 3.26 at f = 100, or
+0.6846 mm at the catalog scale. The claim relates the effective radius to an intersection of two ray pencils.
+It supplies no band width or exact division of D8. A disk would block the outer transmitted zone. Preserve
+both flat faces and the whole air gap.

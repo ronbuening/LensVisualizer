@@ -60,3 +60,10 @@ off-axis cells at either illustrative radius. The existing transcription supplie
 | --- | ---: | ---: | ---: |
 | -6.81 mm from vertex after S11 | 9.42 / 10.31 | 9.70 / 10.17 | 3.1 / 0.6 |
 | -2.585 mm from vertex after STO | 8.77 / 9.17 | 9.03 / 9.47 | 0.0 / 0.0 |
+
+## 2026-12-22 — fc1 and fc2 source check
+
+[US 2003/0011895 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20030011895), Figs. 4
+and 8 (PDF 5, 9). Two distinct fc entries, no diameters. At 50 mm scale the first is 6.810 mm before St. The
+second follows G2 at 2.585 mm before R12. The normalized 0.1362 and 0.0517 legs fix the test planes. Figure 4
+uses guide lines for both marks. The rear mark moves with G2. Neither row defines a unique clipping edge.

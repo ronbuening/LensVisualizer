@@ -43,3 +43,10 @@ Probe the 3.3 mm leg from the preceding vertex. The split fixes a test plane but
 Wide-open exact traces at 3.3 mm after S9 give peak sampled axial / all-field radii of 4.56 / 7.27 mm.
 Illustrative circular limits of 4.70 / 4.93 mm reject at most 44.5% / 40.0% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — S11 source check
+
+[JP 2016-139087 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002016139087A), Fig. 6
+and ¶0052 (printed pp. 9, 14). S11 is explicitly marked flare cut. S11 is 3.3000 mm after source S10 and
+1.4753 mm before S12. The space remains within the rear assembly. The F label is faint and the table lacks an
+effective diameter. The constant 4.7753 mm total is retained. The working stop at S7 is distinct.

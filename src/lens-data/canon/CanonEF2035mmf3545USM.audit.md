@@ -116,3 +116,11 @@ off-axis cells at either illustrative radius. The existing transcription supplie
 | --- | ---: | ---: | ---: |
 | 50% of gap after S2 | 3.64 / 4.49 | 3.75 / 3.93 | 10.6 / 8.8 |
 | 50% of gap after S4 | 3.76 / 14.12 | 14.20 / 14.89 | 0.0 / 0.0 |
+
+## 2026-12-22 — P in first group source check
+
+[JP H06-230281 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP000H06230281A), Fig. 1
+and symbol key (printed p. 6). P is format-shaped. Its contour and orientation are missing. The indicated
+first-group attachment moves on the L1 track. Its local offset is unknown. The key names P but the section
+identifies only SP and FP. The two front gaps are bounds only. A circular opening would invent the shape. FP
+in this drawing denotes the focal plane.

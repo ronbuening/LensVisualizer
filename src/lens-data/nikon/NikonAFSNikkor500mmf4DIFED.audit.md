@@ -57,3 +57,10 @@ independent field stop would require its own location as well as an opening.
 Wide-open exact traces at 40.4 mm after S23 give peak sampled axial / all-field radii of 14.52 / 20.01 mm.
 Illustrative circular limits of 14.96 / 15.68 mm reject at most 35.6% / 30.4% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — S24 source check
+
+[US 5,745,306 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5745306), Fig. 4 and Table 2
+(PDF 7, 22). S2 is located, S3 lacks a distinct row. S24 follows S23 by 40.4 mm with 5 mm to the filter in the
+rear assembly. Only one field-stop line precedes the filter. A second opening cannot be located from the text
+alone. Retain the filter and require independent evidence for each radius and for the second location.

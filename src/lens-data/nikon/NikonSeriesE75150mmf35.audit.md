@@ -38,3 +38,14 @@ measurement is needed to confirm that the strokes define the clear opening.
 The wide-end 9.7 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.451 to 0.323 and
 relative illumination from 0.426 to 0.307. These are wide-open sensitivities. The positions come from the
 existing transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — Behind L10 source check
+
+[US 4,398,807 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4398807), Fig. 1 and Nikon
+Tale 42, production cross section. About 9.6 mm on the production drawing. The second pair of strokes is about
+20.1 mm behind S17 in the constant 42 mm rear gap. On Nikon’s 1240 px section S17–18 spans x=728–1068. At
+x=891 the y=303–458 tips imply 9.57 mm. Allow ±0.4 mm plus unknown schematic error. The patent drawing shows
+no matching edge in D17. The production section alone cannot establish an exact bore for the patent model.
+
+The [production drawing](https://imaging.nikon.com/imaging/information/story/0042/img/img1.jpg) and patent
+show the same long rear interval. The patent shows the working iris between R13 and R14.

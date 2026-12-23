@@ -134,3 +134,11 @@ on the reconstructed rear separation. Confirm that spacing and the clear radius 
 Wide-open exact traces at 0/13.06/36.8 mm after S19 give peak sampled axial / all-field radii of 5.05 / 14.92
 mm. Illustrative circular limits of 12.33 / 12.93 mm reject at most 60.2% / 44.4% of otherwise passing
 off-axis cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — S20 source check
+
+[JP 2009-282554 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002009282554A), Fig. 21
+and Table 7 (printed pp. 15, 28). FC about the size of the last element, aperture unknown. D19 to R20 is 0.00
+/ 13.06 / 36.80 mm, varying behind L4. The drawing places FC against the rear vertex at wide. The remaining
+image distance is reconstructed. Retain the combined spacing. A flare label and the wide coincidence do not
+supply the diameter.

@@ -170,3 +170,10 @@ integral. Preserve its faces and the 70.28 mm total until the opening is establi
 Wide-open exact traces at 31.34 mm after S31 give peak sampled axial / all-field radii of 4.80 / 19.47 mm.
 Illustrative circular limits of 16.43 / 17.23 mm reject at most 69.5% / 51.4% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — R32 source check
+
+[US 6,115,188 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6115188), Fig. 87 and
+Numerical Example 24 (PDF 58, 79). FC about 19 mm. The fixed FC follows R31 by 31.34 mm with 38.94 mm to IP.
+Keep the 70.28 mm total. The 300 px crop gives about 112 px across the tips against 115 px to IP. Allow at
+least ±1 mm. The drawing uncertainty straddles the outer beam and FL has its own radius.

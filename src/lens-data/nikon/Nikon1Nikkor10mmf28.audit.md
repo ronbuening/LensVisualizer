@@ -53,3 +53,12 @@ off-axis cells at either illustrative radius. The existing transcription supplie
 | --- | ---: | ---: | ---: |
 | 50% of gap after S6 | 2.25 / 2.56 | 2.32 / 2.43 | 5.8 / 2.2 |
 | 50% of gap after STO | 2.21 / 2.53 | 2.28 / 2.39 | 6.2 / 2.7 |
+
+## 2026-12-22 — S7 and S9 source check
+
+[JP 2011-248340 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002011248340A), Fig. 1
+and Table 1 (printed pp. 10–11, 26). FS1 and FS2, diameters absent. FS1 is 0.30 mm behind S6, 1.70 mm before
+S. FS2 is 1.55 mm behind S and 0.75 mm before S10. Both follow G2. Only D2, D14 and D20 vary at near focus.
+The two stops flank the iris at fixed offsets. Use both tabulated splits in the check. The working iris and
+all three camera-side plates remain independent. The peak sampled radii at the printed positions are 2.787 and
+2.637 mm, excluding unsolved field targets.

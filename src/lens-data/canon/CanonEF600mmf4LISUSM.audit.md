@@ -179,3 +179,10 @@ leg independently of the shorter siblings. No aperture can be transferred from t
 Wide-open exact traces at 64.77 mm after S31 give peak sampled axial / all-field radii of 4.64 / 19.49 mm.
 Illustrative circular limits of 17.03 / 17.85 mm reject at most 55.7% / 33.0% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — R32 source check
+
+[US 6,115,188 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6115188), Fig. 85 and
+Numerical Example 22 (PDF 56, 78–79). FC about 18.8 mm. FC is 64.77 mm after R31 and 39.01 mm before IP. The
+integral filter stays fixed. The 300 px crop gives about 97 px across the tips and 102 px to IP. Allow at
+least ±1 mm. A similar appearance across the three focal lengths cannot supply an exact opening.

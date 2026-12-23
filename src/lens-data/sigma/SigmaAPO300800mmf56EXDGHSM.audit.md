@@ -86,3 +86,11 @@ measured R28 diameter. The response even changes sign with focus.
 The wide-end 15.15 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.608 to 0.522 and
 relative illumination from 0.600 to 0.517. These are wide-open sensitivities. The positions come from the
 existing transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — R28 source check
+
+[JP 2004-085846 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002004085846A), Fig. 8
+and Numerical Example 2 (printed pp. 7–8, 12). R28 roughly 15–16 mm. The fixed mark lies 36.5282 mm behind R27
+and 33.9188 mm before R29. R31–32 remain the integral filter. In the 530 px crop, R28–29 covers about 83 px
+and the tips are about 76 px apart. Allow at least ±1.5 mm for coarse strokes. The imaging beam reaches beyond
+this mark. Its exact clipping threshold is uncertain. The tabulated zero curvature gives no precise bore.

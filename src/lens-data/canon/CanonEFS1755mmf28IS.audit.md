@@ -103,3 +103,11 @@ attributing peripheral shading to it.
 Wide-open exact traces at +0 mm from vertex after S15 give peak sampled axial / all-field radii of 9.21 / 9.41
 mm. Illustrative circular limits of 9.48 / 9.94 mm reject at most 0.0% / 0.0% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — R16 source check
+
+[JP 2007-108398 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002007108398A), Fig. 1
+and Numerical Example 1 (printed pp. 10–11, 19). SSP and SP are separate labels. D15 is 17.20 / 9.08 / 2.26
+mm. D16 is zero, placing SSP at the S17 vertex as L3 moves. SP is farther back. The flare stop and glass
+almost coincide in the section. No opening is given. A vertex crossing differs from a surface hit. Do not
+transfer the adjacent glass radius to SSP.

@@ -77,3 +77,10 @@ STO. An opening and evidence that it limits the image field are needed.
 Wide-open exact traces at 36.5 mm after STO give peak sampled axial / all-field radii of 14.41 / 19.66 mm.
 Illustrative circular limits of 14.84 / 15.56 mm reject at most 29.6% / 24.6% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — S21 source check
+
+[US 5,745,306 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5745306), Fig. 7 and Table 3
+(PDF 12, 23). S2 is called a field stop. S21 lies 36.5 mm behind S20 and 2 mm before the filter. The rear
+assembly stays fixed during internal focus. The drawing line crosses the axis next to the filter. There is no
+paired opening dimension. The filter and S2 are independent. Keep the filter and require the stop bore.

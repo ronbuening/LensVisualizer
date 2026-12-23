@@ -94,3 +94,11 @@ Measure both position and radius independently of the L12 edge.
 The wide-end 9 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.661 to 0.598 and
 relative illumination from 0.429 to 0.403. These are wide-open sensitivities. The positions come from the
 existing transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — Behind R22 source check
+
+[JP S61-212814 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP000S61212814A), Fig. 3,
+wide section (printed p. 11). Separate pair of strokes, uncertain tips. The mark lies between L3 and L4. Its
+attachment within the changing D22 space is unspecified. The mark labelled 2 is distinct in the lower sketch.
+The upper section has no corresponding dimensioned edge. The 2.9 mm offset trial intersects the following
+glass during zoom. A curved opening on 22A is a different constraint.

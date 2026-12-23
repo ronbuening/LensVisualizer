@@ -54,3 +54,10 @@ small reference-plane allowance. The source position gives no usable radius.
 Wide-open exact traces at 22 mm after S23 give peak sampled axial / all-field radii of 15.87 / 19.21 mm.
 Illustrative circular limits of 16.35 / 17.14 mm reject at most 24.2% / 15.8% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — S24 source check
+
+[US 6,239,919 B1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6239919), Fig. 10 and Table
+4 (PDF 11, 20). S2 is labelled field stop at S24. D23 to S2 is 22 mm and D24 is 7.2 mm to the plate, in the
+fixed rear group. The transverse marker and traced pencils do not dimension a clear bore. Leave filter
+thickness, reference allowance and both axial legs intact.

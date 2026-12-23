@@ -132,3 +132,16 @@ the following gap tests sensitivity only. Require the hardware diameter and axia
 Wide-open exact traces at 50% of gap after S28 give peak sampled axial / all-field radii of 13.65 / 16.02 mm.
 Illustrative circular limits of 14.06 / 14.74 mm reject at most 20.6% / 14.3% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — Behind L15 source check
+
+[US 5,537,259](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5537259), Fig. 2 (PDF 3),
+prior service Fig. 1-5. Rear diaphragm suggested by the archived service reading. The service reading places
+it behind L15. The patent view alone does not tie its offset to the movement. The service document was
+unavailable for fresh measurement. The patent and Canon’s production section supply no second dimensioned
+pair. Keep the midpoint probe illustrative. No new hardware diameter was established.
+
+The [Canon Museum cross
+section](https://global.canon/ja/c-museum/wp-content/uploads/2015/05/ef325-lens-construction.gif) shows no
+separate calibrated opening in the rear gap. The service identification still relies on the earlier reading of
+C21-9792.

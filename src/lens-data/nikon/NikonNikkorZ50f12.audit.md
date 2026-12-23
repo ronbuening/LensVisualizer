@@ -179,3 +179,11 @@ Require a source opening.
 The 28.45 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.359 to 0.339 and relative
 illumination from 0.271 to 0.256. These are wide-open sensitivities. The positions come from the existing
 transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — S9 source check
+
+[WO 2021/241230 A1](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=WO002021241230A1), Fig.
+1 and Example 1 (PDF 29–31, 63). No separate S9 tip pair. The signed −3.000 / +3.100 mm intervals place the
+flat row inside the S8 projection, leaving 0.100 mm vertex spacing in group A. The FL plate and working S19
+are distinct. The S9 row lacks a clear diameter. Retain the signed sum and FL. An inferred radius would
+require identifying an actual independent edge.

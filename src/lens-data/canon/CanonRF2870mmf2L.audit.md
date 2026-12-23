@@ -181,3 +181,11 @@ mechanical schedule before applying the wide estimate.
 The wide-end 14.5 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.445 to 0.413 and
 relative illumination from 0.304 to 0.284. These are wide-open sensitivities. The positions come from the
 existing transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — S22 source check
+
+[JP 2020-118807 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002020118807A), Fig. 1
+and Example A (printed pp. 17, 29). AP about 14.5 mm at wide. D22 is −2.59 mm. AP follows S23 on L4, crossing
+the vertex but clear of the tip of the glass. In a 420 px wide crop the opposed tips are about 174 px apart.
+The S23–34 span is 223 px for 37.13 mm. Allow ±0.6 mm and unknown zoom variation. The 14.5 mm trial rejects 24
+of 448 axial cells at tele. A single wide section cannot establish the schedule.

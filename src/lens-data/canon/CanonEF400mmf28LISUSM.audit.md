@@ -154,3 +154,11 @@ a candidate location. A radial dimension is still needed. Keep the filter and D3
 Wide-open exact traces at 15.28 mm after S31 give peak sampled axial / all-field radii of 6.64 / 20.07 mm.
 Illustrative circular limits of 14.50 / 15.21 mm reject at most 83.5% / 75.2% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — R32 source check
+
+[US 6,115,188 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6115188), Fig. 88 and
+Numerical Example 25 (PDF 59, 79). FC about 18.7 mm. FC sits 15.28 mm after R31 and 38.95 mm before the image,
+behind the fixed integral FL. The 300 px crop gives about 119 px tip separation and 125 px from FC to IP.
+Allow ±1 mm or more for drawing scale. The illustration spans materially different outer pupil cuts. No bore
+is tabulated.

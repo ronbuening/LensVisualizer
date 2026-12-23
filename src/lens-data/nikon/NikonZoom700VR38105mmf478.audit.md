@@ -123,3 +123,11 @@ The rear gap probe is illustrative and the centered stabilization group is uncha
 Wide-open exact traces at 50% of gap after S17 give peak sampled axial / all-field radii of 4.97 / 7.78 mm.
 Illustrative circular limits of 6.63 / 6.95 mm reject at most 28.1% / 19.8% of otherwise passing off-axis
 cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — SF source check
+
+[US 5,530,593](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5530593), Fig. 3 (PDF 4). SF
+roughly 5.7 mm in the centered wide sketch. SF lies just behind GR. The drawing suggests an offset of order 1
+mm. Its axial attachment is uncertain. In the 320 px crop the tips span about 118 px at an estimated 10.4
+px/mm from the wide track. Allow ±0.8 mm and unknown drawing distortion. The mark identifies a separate edge
+but cannot set its axial law or aperture precisely. Keep stabilization centered.

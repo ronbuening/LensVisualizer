@@ -33,3 +33,11 @@ stray rays from clipping of imaging rays.
 Wide-open exact traces at 4.68 mm after STO give peak sampled axial / all-field radii of 6.44 / 6.67 mm.
 Illustrative circular limits of 6.63 / 6.96 mm reject at most 1.3% / 0.0% of otherwise passing off-axis cells
 on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — After l3 source check
+
+[DE 27 29 831 B1](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=DE000002729831B1), Drawing
+and claim (PDF 2–3). Fixed stray-light baffle about 6.7 mm. The Streulichtblende lies after l3 = 4.68 and
+before l4 = 1.47 in the 100 mm example. At 400 px page width the drawing spans 242 px over 31.18 mm, with
+about 104 px between tips. Allow ±0.35 mm. The inferred radius overlaps the sampled beam envelope within
+reading precision. The working stop remains separate.

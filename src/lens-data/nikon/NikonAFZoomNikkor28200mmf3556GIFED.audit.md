@@ -73,3 +73,10 @@ Illustrative circular limits of 8.66 / 9.08 mm reject at most 24.6% / 7.7% of ot
 on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
 
 The wide close-focus corner chief was clipped. That point is excluded from the loss comparison.
+
+## 2026-12-22 — S24 source check
+
+[US 6,621,643 B2](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6621643), Fig. 1 and Table
+1 (PDF 2, 27). SF is a fixed stop without a printed bore. The S24 reference is coincident with the S23 asphere
+vertex in moving Gm. The drawing labels SF beside L2 and gives no separate readable opposed tips. A flat ring
+and a smaller aspheric face have different footprints. Preserve the real face.
