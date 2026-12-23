@@ -30,7 +30,7 @@ Vector chief rays at the specified field edges clear the rims at all 13 zoom pos
 - **Iris radius.** The patent places the iris 0.91 mm behind S17 and 2.09 mm ahead of S19. The specified f-numbers imply calculated wide-open radii of 6.39, 6.53 and 6.69 mm at the three printed positions.
 - **Intermediate zoom positions.** The wide, middle and telephoto spacings are printed. The ten intervening rows use linear travel for L3 and L5 between those positions. A quadratic path for L2 follows the reversal in Fig. 1. Translating L4 solves for paraxial focus while preserving the span between L3 and L5. The calculated air gaps are rounded to 0.0001 mm.
 - **Intermediate apertures and fields.** The f-numbers and field angles of the ten intervening rows are interpolated between the printed values. Their image-circle diameters are twice the traced chief-ray height at those field angles.
-- **Focus.** Fig. 1 shows L4 moving toward the object for close focus. The numerical example supplies infinity data only.
+- **Focus.** Fig. 1 shows L4 moving toward the object for close focus. The numerical example supplies infinity data only. Thirteen finite positions at each zoom setting are calculated by moving L4 alone, with the nearest subject at Canon’s 0.15 m. The rounded positions hold paraxial focus to 0.0002 mm. Between them the largest residual is 0.036 mm, near telephoto.
 - **Materials.** Ten distinct glass pairs have compatible catalog equivalents. The 1.66565/35.6 glass and the 1.53344/52.7 replica resin remain unidentified.
 
 ## Product Identification
@@ -52,6 +52,6 @@ The bound amendment replaces the originally published 58.57° / 57.09° / 57.85�
 
 ## Remaining Questions
 
-Factory clear apertures, production glass melts and the rear plate prescription remain unpublished. Differences of up to 1.2 mm around L2 in Canon’s section leave the exact production spacings uncertain. The patent does not tabulate finite focus.
+Factory clear apertures, production glass melts and the rear plate prescription remain unpublished. Differences of up to 1.2 mm around L2 in Canon’s section leave the exact production spacings uncertain. The patent does not tabulate finite focus, so the modeled near-focus travel is calculated.
 
 The publication names the third inventor as 田中 孝哲 without a Latin reading. Kotetsu Tanaka is the spelling given by Google Patents. The front page of the related international publication, WO 2026/028843 A1, would settle it. [Patent publication](https://patents.google.com/patent/JP2026024167A/en) · [International publication](https://patents.google.com/patent/WO2026028843A1/en)

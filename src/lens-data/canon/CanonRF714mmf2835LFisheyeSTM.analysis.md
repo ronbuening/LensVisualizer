@@ -87,7 +87,7 @@ The indices refer to the helium d line. The catalog equivalents supply dispersio
 
 ## Focus Mechanism
 
-L4 moves toward the object for closer focus, varying the gaps on either side of the unit. The patent gives infinity spacings only and supplies no near-focus travel or reproduction ratio. Canon specifies a leadscrew-driven STM, a 0.15 m minimum focus distance throughout the zoom and a maximum centre magnification of 0.35× at 14 mm. The model describes infinity zoom only. [Canon specifications](https://s7d1.scene7.com/is/content/canon/RF7-14mm_f2.8-3.5_L_FISHEYE_Specspdf#page=1)
+L4 moves toward the object for closer focus, varying the gaps on either side of the unit. The patent gives infinity spacings only and supplies no near-focus travel or reproduction ratio. The model calculates the travel to Canon’s 0.15 m minimum focus distance, which applies throughout the zoom. It is 0.77 mm at wide and 2.05 mm at telephoto. The calculated centre magnification at 0.15 m is 0.334× at telephoto, against Canon’s maximum of 0.35× at 14 mm. Canon specifies a leadscrew-driven STM. [Canon specifications](https://s7d1.scene7.com/is/content/canon/RF7-14mm_f2.8-3.5_L_FISHEYE_Specspdf#page=1)
 
 ## Aspherical Surfaces
 
