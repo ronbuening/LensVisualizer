@@ -11,7 +11,7 @@
 **Assignee:** Panasonic Intellectual Property Management Co., Ltd.\
 **Example details:** Fig. 1 and Tables 1–3, in the printed millimetres
 
-Numerical Example 1 is a close match to the H-FS1442A in Panasonic's launch section. Both show nine elements in eight optical groups, with L5 and L6 cemented. Panasonic highlights L2 and L4, and the patent gives aspheres on both faces of those elements. The section corresponds to an intermediate focal length of about 26.4 mm. At that position the axial vertices agree to 0.05 mm RMS, with a maximum difference of about 0.10 mm. [Patent, Fig. 1 and ¶0135–¶0139][patent] · [Panasonic launch release, p. 2][launch]
+Numerical Example 1 is a close match to the H-FS1442A in Panasonic's launch section. Both show nine elements in eight optical groups, with L5 and L6 cemented. Panasonic highlights L2 and L4, and the patent gives aspheres on both faces of those elements. The section corresponds to an intermediate focal length of about 26.4 mm. At that position the axial vertices agree to 0.05 mm RMS, with a maximum difference of about 0.12 mm. [Patent, Fig. 1 and ¶0135–¶0139][patent] · [Panasonic launch release, p. 2][launch]
 
 In a separate contour comparison that allowed the gaps between the four units to vary, Example 1 gave 0.076 mm RMS. Each of the other five examples gave at least 0.23 mm RMS. Example 4 is the only other example with nine elements and two aspherical elements. Examples 2 and 3 have one and three aspherical elements, respectively, and Examples 5 and 6 have eight elements. This agreement identifies Example 1 as the closest published prescription to Panasonic's drawing. The drawing cannot establish the production glass formulations, clear apertures or zoom motion. [Patent, Figs. 1, 4, 7, 10, 13 and 16][patent] · [Panasonic launch release, p. 2][launch]
 
@@ -92,7 +92,7 @@ The rear unit converges the beam onto the sensor from a nearly constant back-foc
 
 ## Glass Identification and Selection
 
-Table 1 gives d-line indices and Abbe numbers. Seven pairs agree with HOYA catalog rows, and L4 agrees with CDGM D-ZLaF81-25, a moulding glass. These rows provide spectral equivalents. They leave the production supplier and melt undetermined. With the CDGM curve on L4, the calculated F-line and C-line curves lie closer to Fig. 2 at all three focal lengths. L2's olefin resin has no exact catalog match. The patent gives no partial-dispersion values for the example. [Patent, ¶0135, ¶0216 and Table 1][patent]
+Table 1 gives d-line indices and Abbe numbers. Seven pairs agree with HOYA catalog rows, and L4 agrees with CDGM D-ZLaF81-25, a moulding glass. These rows provide spectral equivalents. They leave the production supplier and melt undetermined. With the CDGM curve on L4, the calculated F-line and C-line curves lie closer to Fig. 2 at all three focal lengths than with an estimate from the Abbe number. L2's olefin resin has no exact catalog match. The patent gives no partial-dispersion values for the example. [Patent, ¶0135, ¶0216 and Table 1][patent]
 
 | Element | Catalog equivalent or material |      nd |   νd |
 | ------- | ------------------------------ | ------: | ---: |

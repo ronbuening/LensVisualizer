@@ -33,7 +33,7 @@ The infinity paraxial plane lies within 0.0002 mm of the printed back focus at a
 
 ## Product Identification
 
-Panasonic's January 2013 announcement identifies the H-FS1442A. Its nine elements, eight optical groups, L5/L6 cemented pair and L2/L4 aspheres agree with Numerical Example 1. The production section corresponds to about 26.4 mm. Its vertices match within 0.05 mm RMS and 0.10 mm maximum. The contour discrepancy for Example 1 is 0.076 mm RMS with the inter-group gaps free, while the other five examples give 0.23 mm RMS or more on that same basis. Only Example 4 shares the complete count and asphere count. The section provides strong evidence for this identification. The earlier 12-element H-FS014042 and the H-PS14042 power zoom have different optical layouts. [Panasonic launch release, pp. 1–2][launch] · [Panasonic H-FS1442A specifications][specs] · [H-FS014042 specifications, p. 189][earlier] · [H-PS14042 specifications][powerzoom] · [Patent, Figs. 1, 4, 7, 10, 13 and 16][patent]
+Panasonic's January 2013 announcement identifies the H-FS1442A. Its nine elements, eight optical groups, L5/L6 cemented pair and L2/L4 aspheres agree with Numerical Example 1. The production section corresponds to about 26.4 mm. Its vertices match within 0.05 mm RMS and 0.12 mm maximum. The contour discrepancy for Example 1 is 0.076 mm RMS with the inter-group gaps free, while the other five examples give 0.23 mm RMS or more on that same basis. Only Example 4 shares the complete count and asphere count. The section provides strong evidence for this identification. The earlier 12-element H-FS014042 and the H-PS14042 power zoom have different optical layouts. [Panasonic launch release, pp. 1–2][launch] · [Panasonic H-FS1442A specifications][specs] · [H-FS014042 specifications, p. 189][earlier] · [H-PS14042 specifications][powerzoom] · [Patent, Figs. 1, 4, 7, 10, 13 and 16][patent]
 
 ## Corrections, 2026-12-23
 
@@ -56,7 +56,7 @@ Seven of the catalog equivalents below are HOYA entries, and L4 is a CDGM entry.
 
 ## Remaining Questions
 
-L2 is an olefin-based resin of unspecified formulation. Production glass suppliers, partial dispersion, clear diameters and the production zoom and focus paths are undocumented. The model keeps L7 centered and omits electronic distortion correction. [Patent, ¶0135, ¶0137 and ¶0225–¶0229][patent] · [Panasonic launch release, pp. 2–3][launch]
+L2 is an olefin-based resin of unspecified formulation. The astigmatism curves in Fig. 2 suggest that the patent's corner beams at the middle and tele positions are trimmed more than the rims of Fig. 1 allow, to roughly 93% and 78% of the axial beam. No single rim explains this, so the drawn rims stay. Production glass suppliers, partial dispersion, clear diameters and the production zoom and focus paths are undocumented. The model keeps L7 centered and omits electronic distortion correction. [Patent, ¶0135, ¶0137 and ¶0225–¶0229][patent] · [Panasonic launch release, pp. 2–3][launch]
 
 [patent]: https://patents.google.com/patent/US20150281588A1/en
 [launch]: https://blog.panasonic.es/lumix/wp-content/uploads/2013/01/LUMIX-G-VARIO_H-FS1442A1.pdf
