@@ -7,8 +7,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The patent's f = 100 prescription is scaled by four. Its printed back focus sets the image plane
  * at 141.888 mm past S18. The patent does not list the production lens's 67 mm rear filter.
  * The infinity and 2.8 m spacings are printed. Fifteen calculated positions connect them.
- * The clear radii follow Figs. 5 and 7. The iris position is inferred from the astigmatism plots in
- * Figs. 6 and 8. Its radius is calculated for f/4.
+ * The clear radii follow Figs. 5 and 7. The patent does not show the iris. The model places it behind
+ * the travel of the focusing group, and its radius is calculated for f/4.
  */
 const LENS_DATA = {
   schema: 2,
@@ -34,6 +34,12 @@ const LENS_DATA = {
     authors: ["Koichi Maruyama"],
     assignees: ["Asahi Kogaku Kogyo Co., Ltd."],
     sdSource: "figure-measured",
+    errata: [
+      {
+        status: "unresolved",
+        note: "The printed Abbe number of the fifth element, 60.1, is probably a misprint of about 61. No catalog glass with nd 1.58913 has 60.1, and the C, F and g curves in Figs. 6 and 8 fit a glass near 61. The file keeps the printed number and takes the dispersion curve from S-BAL35R.",
+      },
+    ],
   },
   elements: [
     {
@@ -97,7 +103,7 @@ const LENS_DATA = {
       vd: 60.1,
       indexReference: "d",
       focalLengthMm: -211.4,
-      glass: "Unmatched (nd 1.58913 / νd 60.1)",
+      glass: "S-BAL35R (OHARA) spectral proxy",
       role: "Provides the negative power of the moving focus group.",
     },
     {
@@ -109,7 +115,7 @@ const LENS_DATA = {
       vd: 31.1,
       indexReference: "d",
       focalLengthMm: 477.4,
-      glass: "S-TIM28 (OHARA)",
+      glass: "PBM28 (OHARA, discontinued)",
       role: "Positive flint that limits the change in chromatic aberration as the focus group moves.",
     },
     {
@@ -155,7 +161,7 @@ const LENS_DATA = {
     { label: "3", R: 113.72, d: 16.04, sd: 50, medium: 2 },
     { label: "4", R: 10529.04, d: 1.84, sd: 50 },
     { label: "5", R: 7472.96, d: 8.32, sd: 49.2, medium: 3 },
-    { label: "6", R: 77.888, d: 2.04, sd: 44.5 },
+    { label: "6", R: 77.888, d: 2.04, sd: 44.5, rimExtensionSd: 49.2 },
     { label: "7", R: 80.424, d: 16.64, sd: 44.5, medium: 4 },
     { label: "8", R: 1008.88, sd: 44.5 },
     { label: "9", R: -519.92, d: 5.6, sd: 37.5, medium: 5 },

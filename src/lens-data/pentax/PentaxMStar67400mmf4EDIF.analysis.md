@@ -13,13 +13,13 @@
 
 Example 2 is a probable match for the PENTAX SMC M\* 67 400mm f/4 ED [IF]. The lens-specific Pentax operating manual gives nine separate elements, a 2.8 m closest focus, a 12.5° angle of view and a 305 mm barrel length. Example 2 has nine separate elements, a 2.800 m near state, a 12.7° field and about 300 mm from front vertex to mount flange. It also shares the product's nominal 400 mm focal length and f/4 aperture. The other examples fit fewer of those facts. Examples 1 and 4 cover 17°, Example 3 has eight elements, and Example 5 focuses to 3.2 m at the same scale. A Pentax optical section has yet to be found for direct comparison. [Pentax operating manual, p. 2](https://manualmachine.com/pentax/67m400mmf4lens/10138861-operating-manual/)
 
-The operating manual specifies f/45 as the smallest aperture and a 67 mm rear filter, with an optional 112 mm front protective filter. The lens measures 133 × 305 mm and weighs 3,700 g. Ricoh's later listing gives ten elements in ten groups, probably counting that filter. The patent discusses clearance for a rear filter but supplies no filter prescription, so the model shows the nine powered elements. Pentax describes ED glass, internal focusing and an automatic diaphragm. PentaxForums and AllPhotoLenses list nine blades. AllPhotoLenses gives 1986 as the first year of production. [Pentax operating manual, pp. 2 and 4](https://manualmachine.com/pentax/67m400mmf4lens/10138861-operating-manual/), [Ricoh 67II telephoto lens specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index672_long.html), [PentaxForums lens listing](https://www.pentaxforums.com/lensreviews/SMC-Pentax-M-Star-67-400mm-F4-Lens.html), [AllPhotoLenses lens listing](https://allphotolenses.com/lenses/item/c_4426.html)
+The operating manual specifies f/45 as the smallest aperture and a 67 mm rear filter, with an optional 112 mm front protective filter. The lens measures 133 × 305 mm and weighs 3,700 g. Ricoh's later listing gives ten elements in ten groups, probably counting that filter. The patent discusses clearance for a rear filter but supplies no filter prescription, so the model shows the nine powered elements. Pentax describes ED glass, internal focusing and an automatic diaphragm. AllPhotoLenses lists nine blades and gives 1986 as the first year of production. [Pentax operating manual, pp. 2 and 4](https://manualmachine.com/pentax/67m400mmf4lens/10138861-operating-manual/), [Ricoh 67II telephoto lens specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index672_long.html), [AllPhotoLenses lens listing](https://allphotolenses.com/lenses/item/c_4426.html)
 
 ## Optical Architecture
 
 The nine spherical singlets form three optical groups with positive, negative and positive power. The fixed front group G1 collects the beam and carries the two anomalous-dispersion elements. The negative middle group G2 moves for focus. The fixed positive rear group G3 adds convergence while leaving room behind the last surface for a filter. Each singlet is air-spaced.
 
-The patent gives a back focus of 141.888 mm at the model scale. The clear radii follow Figs. 5 and 7. The patent does not show the iris. The astigmatism plots in Figs. 6 and 8 favor a place ahead of the rear group without agreeing on one distance, and the model puts it 16 mm before that group's first surface. The model calculates the iris opening from the printed f/4 aperture.
+The patent gives a back focus of 141.888 mm at the model scale. The clear radii follow Figs. 5 and 7. The patent does not show the iris. The astigmatism plots in Figs. 6 and 8 both favor a stop about 42 to 46 mm ahead of the rear group, a place that the focusing group occupies at the closest distance. The model puts the iris 16 mm ahead of the rear group, clear of that travel. The model calculates the iris opening from the printed f/4 aperture.
 
 ## Element-by-Element Analysis
 
@@ -49,13 +49,13 @@ The second anomalous-dispersion positive completes the fixed front group. It is 
 
 ### L5 · Biconcave negative
 
-nd = 1.58913, νd = 60.1. Glass: unmatched. f = −211.4 mm.
+nd = 1.58913, νd = 60.1. Glass: S-BAL35R spectral proxy (Ohara). f = −211.4 mm.
 
 L5 supplies the net negative power of the moving group. Its published Abbe number is significant to the balance of that group's chromatic correction.
 
 ### L6 · Biconvex positive
 
-nd = 1.68893, νd = 31.1. Glass: S-TIM28 equivalent (Ohara). f = +477.4 mm.
+nd = 1.68893, νd = 31.1. Glass: PBM28 equivalent (Ohara, discontinued). f = +477.4 mm.
 
 The symmetric flint positive moves with L5. The patent uses the pair to limit changes in chromatic aberration through focus.
 
@@ -81,7 +81,7 @@ The weaker rear positive faces the subject with its convex surface and completes
 
 The patent prints d-line indices and Abbe numbers. Seven Ohara catalog grades match eight elements within 0.00001 in refractive index and 0.14 in Abbe number. Their dispersion curves represent catalog equivalents. The production supplier and melts are unknown.
 
-For L2 and L4 the patent also gives the reciprocal g–d partial-dispersion ratio as 0.812. The ratio $(n_F-n_C)/(n_g-n_d)$ calculated from the S-FPL51 curve is approximately 0.8118. The printed ratio does not determine the g–F partial dispersion without a further index or dispersion ratio. L5 retains the patent's 1.58913 and 60.1. Ohara S-BAL35 shares its d-line index but has an Abbe number of about 61.14.
+For L2 and L4 the patent also gives the reciprocal g–d partial-dispersion ratio as 0.812. The ratio $(n_F-n_C)/(n_g-n_d)$ calculated from the S-FPL51 curve is approximately 0.8118. The printed ratio does not determine the g–F partial dispersion without a further index or dispersion ratio. L5's printed Abbe number of 60.1 is probably a misprint. Catalog glasses with this index have about 61, and the plotted colors agree with them. With S-BAL35R (νd 60.95) on L5 and the discontinued PBM28 on L6, the calculated on-axis foci at infinity for f = 100 are −0.014 at F, +0.008 at g and +0.024 at C. Fig. 6 reads about −0.014, +0.012 and +0.023. The file keeps the printed number.
 
 ## Focus Mechanism
 
@@ -112,4 +112,4 @@ Claims 1 and 2 specify six numbered conditions. The first three govern the front
 - Japan Patent Office, _Telephoto Lens_, JP S61-51117 A, pp. 1–3, 5–7 and Figs. 5–8. [Espacenet record](https://worldwide.espacenet.com/patent/search/family/015968811/publication/JPS6151117A?q=pn%3DJPS6151117A)
 - Asahi Optical, _Pentax 67 M 400mm f/4 Lens and 800mm f/6.7 ED (IF) Lens Operating Manual_, pp. 2 and 4. [Pentax operating manual](https://manualmachine.com/pentax/67m400mmf4lens/10138861-operating-manual/)
 - Ricoh Imaging, _Interchangeable Telephoto Lenses for the Pentax 67II_. [Ricoh specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index672_long.html)
-- [PentaxForums lens listing](https://www.pentaxforums.com/lensreviews/SMC-Pentax-M-Star-67-400mm-F4-Lens.html) and [AllPhotoLenses lens listing](https://allphotolenses.com/lenses/item/c_4426.html), diaphragm blade count and production year.
+- [AllPhotoLenses lens listing](https://allphotolenses.com/lenses/item/c_4426.html), diaphragm blade count and production year.
