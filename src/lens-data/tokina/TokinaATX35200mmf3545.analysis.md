@@ -59,7 +59,7 @@ The patent gives 12 distinct d-line index and Abbe-number pairs, all of which ha
 
 ## Focus Mechanism
 
-The patent specifies focusing with the front group, G1. Figures 2–3 include aberration curves at a reproduction ratio of 1:40. The patent gives no near-focus spacings or travel, so the model covers infinity throughout the zoom range. Tokina lists manual focus to 1.6 m and a separate 1:4 macro ratio. The latter has no prescription in the patent. [Tokina AT-X 352](https://tokinalens.com/product/at_x_352/)
+The patent specifies focusing with the front group, G1. Figures 2–3 include aberration curves at a reproduction ratio of 1:40. The patent gives no near-focus spacings or travel. The model calculates G1’s travel to Tokina’s 1.6 m manual-focus limit, with the other groups and the film plane fixed. It is 4.40 mm at wide and 4.52 mm at telephoto. The calculated magnification at 1.6 m is 0.145× at telephoto. Tokina also lists a separate 1:4 macro ratio, which has no prescription in the patent and is not modeled. [Tokina AT-X 352](https://tokinalens.com/product/at_x_352/)
 
 ## Conditional Expressions
 
