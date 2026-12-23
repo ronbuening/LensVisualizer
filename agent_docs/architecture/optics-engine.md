@@ -341,7 +341,8 @@ exits 0 unless `--strict` finds an `inconsistent` or `other-reference` row or a 
 are informational and pass strict checks.
 
 **Data limitations** (`mtfDataLimitations.ts`). `MtfSupport.limitations` are the model's standing assumptions;
-`assessMtfDataLimitations` lists what the lens data lacks for the chart on screen. Each item is `blocking` (the tab
+`assessMtfDataLimitations` lists what the lens data lacks for the chart on screen, as kinds with their facts;
+`mtfNoteText.ts` holds the sentences. Each item is `blocking` (the tab
 holds the chart behind a warning until the reader has seen it) or a note listed beside the chart. A gap is listed
 only when it changes that display; the first five are blocking:
 

@@ -25,7 +25,7 @@ import {
 import { createInitialState } from "../../../../src/utils/state/lensReducer.js";
 import { CATALOG_KEYS, LENS_CATALOG } from "../../../../src/utils/catalog/lensCatalog.js";
 import themes from "../../../../src/utils/theme/themes.js";
-import { MTF_EXPORT_DISCLAIMER } from "../../../../src/components/display/analysis/mtf/mtfExportContext.js";
+import { MTF_DISCLAIMER } from "../../../../src/components/display/analysis/mtf/mtfExportContext.js";
 import { installMatchMediaMock } from "../../../testUtils.js";
 import type { LensAction, PanelsSlice } from "../../../../src/types/state.js";
 import type { RuntimeLens } from "../../../../src/types/optics.js";
@@ -235,7 +235,7 @@ describe("ComparisonAnalysisPanel", () => {
     expect(scroller.style.overflowY).toBe("auto");
     expect(scroller.contains(settings)).toBe(false);
     expect(within(scroller).getAllByText(/ · Diffraction-corrected · /)).toHaveLength(2);
-    expect(within(scroller).getAllByText(MTF_EXPORT_DISCLAIMER)).toHaveLength(1);
+    expect(within(scroller).getAllByText(MTF_DISCLAIMER)).toHaveLength(1);
     expect(screen.queryByTestId("tab-body")).toBeNull();
   });
 

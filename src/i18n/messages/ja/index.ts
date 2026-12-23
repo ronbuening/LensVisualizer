@@ -11,6 +11,10 @@ import { distortion } from "./distortion.js";
 import { fieldMap } from "./fieldMap.js";
 import { home } from "./home.js";
 import { library } from "./library.js";
+import { mtf } from "./mtf.js";
+import { mtfData } from "./mtfData.js";
+import { mtfImage } from "./mtfImage.js";
+import { mtfNotes } from "./mtfNotes.js";
 import { nav } from "./nav.js";
 import { pages } from "./pages.js";
 import { perspective } from "./perspective.js";
@@ -34,6 +38,10 @@ export const ja = {
   ...fieldMap,
   ...home,
   ...library,
+  ...mtf,
+  ...mtfData,
+  ...mtfImage,
+  ...mtfNotes,
   ...nav,
   ...pages,
   ...perspective,

@@ -1,6 +1,7 @@
 /** Both lenses' MTF values at each field or frequency, with lens B minus lens A beside them. */
 import type { CSSProperties } from "react";
 import type { Theme } from "../../../../types/theme.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 import { MTF_OVERLAY_DELTA_FLOOR, mtfOverlayRows, type MtfOverlayModel, type MtfOverlayValue } from "./mtfOverlay.js";
 
 interface MtfComparisonTableProps {
@@ -37,14 +38,14 @@ export default function MtfComparisonTable({ model, t }: MtfComparisonTableProps
         return (
           <details key={key} open={rows.length <= OPEN_ROW_LIMIT} style={{ minWidth: 0 }}>
             <summary style={{ cursor: "pointer", color: t.muted }}>
-              {paired ? `${label}: values and difference (B − A)` : `${label}: values`}
+              {msg(paired ? "mtf.both.valuesDifference" : "mtf.both.values", { label })}
             </summary>
             <div style={{ overflowX: "auto" }}>
-              <table style={{ borderCollapse: "collapse" }} aria-label={`${label}, both lenses`}>
+              <table style={{ borderCollapse: "collapse" }} aria-label={msg("mtf.both.table", { label })}>
                 <thead>
                   <tr>
                     <th scope="col" style={{ ...head, textAlign: "left" }}>
-                      {model.view === "frequency" ? "Frequency" : "Field"}
+                      {msg(model.view === "frequency" ? "mtf.both.frequency" : "mtf.both.field")}
                     </th>
                     {axes.flatMap(([axis, name]) => [
                       ...sides.map((side) => (

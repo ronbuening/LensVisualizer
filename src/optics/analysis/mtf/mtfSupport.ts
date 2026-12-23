@@ -1,7 +1,9 @@
 /** MTF capability checks are per optical state, not per-lens rollout flags. */
 import { isAxialImagePlane } from "../../prescription/interactions.js";
 import type {
+  MtfGlassGap,
   MtfMethod,
+  MtfNote,
   MtfOptions,
   MtfRequestOptions,
   MtfSpectralLine,
@@ -10,6 +12,7 @@ import type {
   MtfUnavailableReason,
   MtfUnsupportedPathReason,
 } from "../../../types/mtf.js";
+import type { RefractiveIndexReferenceLine } from "../../../types/optics.js";
 import { MTF_MIN_WAVELENGTH_NM, MTF_MAX_WAVELENGTH_NM } from "../../../types/mtf.js";
 import type { AnalysisRequest } from "../request.js";
 import { measuredLineAbbe } from "../../chromatic/materialResolver.js";
@@ -60,28 +63,6 @@ export const MTF_PHOTOPIC_LINES: readonly MtfSpectralLine[] = Object.freeze([
 /** Prescription focal length may differ from the marketed value by this share before results are qualified. */
 const SCALE_NOTE_FRACTION = 0.1;
 
-const UNSUPPORTED_PATH_MESSAGES: Record<MtfUnsupportedPathReason, string> = {
-  "fisheye-projection":
-    "MTF is unavailable for fisheye projections; the field axis needs a projection mapping rather than image height along one meridian.",
-  "folded-path": "Geometric MTF on a generalized path requires coaxial surfaces.",
-  "annular-aperture":
-    "MTF is unavailable for annular apertures; diffraction needs optical-path differences across the central obstruction.",
-  "diffractive-surface":
-    "MTF is unavailable for diffractive surfaces; spectral results need a model of the wavelength-dependent diffraction order.",
-  "blocking-surface": "MTF is unavailable for blocking surfaces; the pupil model assumes a sequential refractive path.",
-  "tilted-image-plane":
-    "MTF requires an image plane perpendicular to the optical axis; tilted-plane direction cosines are not modeled.",
-  "non-forward-image-plane":
-    "MTF requires a forward-facing image plane; the image-space direction-cosine model assumes a positive axial normal.",
-};
-
-export const MTF_SPECTRUM_LABELS: Record<MtfSpectrum, string> = {
-  reference: "Reference-wavelength",
-  single: "Single-wavelength",
-  cdf: "C/d/F",
-  photopic: "Photopic",
-};
-
 /** Prescription and marketed focal lengths when they differ enough to qualify lp/mm values. */
 export interface MtfScaleDifference {
   designMm: number;
@@ -131,13 +112,13 @@ export function mtfScaleNeedsNote(scale: MtfScaleDifference | null): scale is Mt
 /** Spectrum actually used for a request, and a note when it differs from the preferred one or estimates dispersion. */
 export interface MtfSpectrumChoice {
   spectrum: MtfSpectrum;
-  note: string | null;
+  note: MtfNote | null;
 }
 
 /** Whether the glasses can support C/d/F or photopic sampling, and how many use estimated dispersion. */
 export interface MtfSpectralData {
-  /** Why a spectrum cannot be sampled, completing "…because …", or null when it can. */
-  blocker: string | null;
+  /** Why a spectrum cannot be sampled, or null when it can. */
+  blocker: MtfGlassGap | null;
   /** Glasses using any normal-line estimate, including missing g in a measured table. */
   estimatedGlasses: number;
   /** Ids of the elements those glasses belong to, in surface order. */
@@ -150,9 +131,7 @@ export interface MtfSpectralData {
 /** One element that cannot supply spectral MTF indices, in first-surface order. */
 export interface MtfSpectralBlocker {
   elementId: number;
-  class: "high-vd-no-partial" | "e-line-no-catalog" | "no-abbe" | "unusable-measured-span";
-  /** Completes "…because …" in the spectrum fallback message. */
-  message: string;
+  gap: MtfGlassGap;
   /** Indices of glass-bearing surfaces, including hidden rear plates and embedded stops. */
   surfaceIndices: number[];
 }
@@ -171,29 +150,24 @@ export function collectMtfSpectralBlockers(state: PreparedGeometry): MtfSpectral
     if (dispersion.quality === "air" || dispersion.quality === "sellmeier") continue;
     const surface = state.surfaces[i];
     const element = lens.elements.find((e) => e.id === surface.elemId)?.source;
-    let blocker: Pick<MtfSpectralBlocker, "class" | "message">;
-    if (dispersion.quality === "constant") blocker = { class: "no-abbe", message: "a glass has no Abbe number" };
-    else if (element?.indexReference === "e")
-      blocker = { class: "e-line-no-catalog", message: "an e-line glass has no catalog dispersion data" };
+    let gap: MtfGlassGap;
+    if (dispersion.quality === "constant") gap = { class: "no-abbe" };
+    else if (element?.indexReference === "e") gap = { class: "e-line-no-catalog" };
     else {
       const missingG = dispersion.quality === "lineIndices" && element?.ng === undefined;
       if (dispersion.quality !== "abbe" && !missingG) continue;
       const vd = missingG
         ? measuredLineAbbe(surface.nd, dispersion.indexAt("R"), dispersion.indexAt("B"))
         : (element?.vd ?? lens.indices.vdByIdx[i] ?? 0);
-      if (!Number.isFinite(vd) || vd <= 0)
-        blocker = { class: "unusable-measured-span", message: "a glass has no usable measured dispersion span" };
+      if (!Number.isFinite(vd) || vd <= 0) gap = { class: "unusable-measured-span" };
       else if (vd > MTF_ESTIMATED_DISPERSION_MAX_VD && element?.dPgF === undefined)
-        blocker = {
-          class: "high-vd-no-partial",
-          message: `a low-dispersion glass (ν${element?.indexReference ?? "d"} ${vd.toFixed(1)}) has no partial-dispersion data`,
-        };
+        gap = { class: "high-vd-no-partial", reference: element?.indexReference ?? "d", vd };
       else continue;
     }
     const elementId = surface.elemId ?? -1 - i;
     const existing = blockers.get(elementId);
     if (existing) existing.surfaceIndices.push(i);
-    else blockers.set(elementId, { elementId, ...blocker, surfaceIndices: [i] });
+    else blockers.set(elementId, { elementId, gap, surfaceIndices: [i] });
   }
   return [...blockers.values()];
 }
@@ -216,7 +190,7 @@ export function assessMtfSpectralData(state: PreparedGeometry): MtfSpectralData 
   const firstBlocker = collectMtfSpectralBlockers(state)[0];
   if (firstBlocker)
     return {
-      blocker: firstBlocker.message,
+      blocker: firstBlocker.gap,
       estimatedGlasses: 0,
       estimatedElementIds: [],
       partialLineElementIds: [],
@@ -240,8 +214,8 @@ export function assessMtfSpectralData(state: PreparedGeometry): MtfSpectralData 
   };
 }
 
-/** Reference coordinates used by estimated glasses, preserving native reference letters. */
-export function mtfReferenceCoordinates(state: PreparedGeometry): string {
+/** Reference lines whose index and Abbe number are all an estimated glass has, in element order. */
+export function mtfReferenceLines(state: PreparedGeometry): RefractiveIndexReferenceLine[] {
   const references = [
     ...new Set(
       state.lens.elements
@@ -249,7 +223,7 @@ export function mtfReferenceCoordinates(state: PreparedGeometry): string {
         .map((e) => e.source.indexReference ?? "d"),
     ),
   ];
-  return (references.length ? references : ["d"]).map((r) => `n${r} and ν${r}`).join(" / ");
+  return references.length ? references : ["d"];
 }
 
 /** Native reference coordinate, including the d-line conversion used for mixed references. */
@@ -287,7 +261,7 @@ export function mtfUsesReferenceIndices(
  * @param state - prepared optical state
  * @param preferred - requested spectrum
  * @param wavelengthNm - single-line wavelength in nm, when selected
- * @returns spectrum to request, with a user-facing note when it differs or estimates dispersion
+ * @returns spectrum to request, with a note when it differs or estimates dispersion
  */
 export function resolveMtfSpectrum(
   state: PreparedGeometry,
@@ -305,25 +279,23 @@ export function resolveMtfSpectrum(
     return { spectrum: preferred, note: null };
   if (mtfUsesReferenceIndices(state, preferred, wavelengthNm)) return { spectrum: preferred, note: null };
   const { blocker, estimatedGlasses, partialLineGlasses } = assessMtfSpectralData(state);
-  if (!blocker) {
-    const glassCount = (n: number) => (n === 1 ? "one glass" : `${n} glasses`);
-    const abbeGlasses = estimatedGlasses - partialLineGlasses;
-    const partialSource = "measured red/blue indices with an estimated g index";
-    const source =
-      partialLineGlasses === 0
-        ? mtfReferenceCoordinates(state)
-        : abbeGlasses === 0
-          ? partialSource
-          : `${mtfReferenceCoordinates(state)} (${glassCount(abbeGlasses)}) and ${partialSource} (${glassCount(partialLineGlasses)})`;
-    return {
-      spectrum: preferred,
-      note: estimatedGlasses > 0 ? `Dispersion of ${glassCount(estimatedGlasses)} is estimated from ${source}.` : null,
-    };
-  }
+  if (blocker) return { spectrum: "reference", note: { code: "spectrum-fallback", spectrum: preferred, gap: blocker } };
   return {
-    spectrum: "reference",
-    note: `${MTF_SPECTRUM_LABELS[preferred]} MTF is unavailable because ${blocker}; showing the reference wavelength.`,
+    spectrum: preferred,
+    note:
+      estimatedGlasses > 0
+        ? estimatedGlassesNote("dispersion-estimated", state, estimatedGlasses, partialLineGlasses)
+        : null,
   };
+}
+
+function estimatedGlassesNote(
+  code: "dispersion-estimated" | "glasses-estimated",
+  state: PreparedGeometry,
+  glasses: number,
+  partialLine: number,
+): MtfNote {
+  return { code, glasses, partialLine, references: mtfReferenceLines(state) };
 }
 
 /** Snapshot request aperture without changing the kernel options or their validation. */
@@ -351,8 +323,9 @@ export function mtfSequentialRefractivePath(state: PreparedGeometry): boolean {
   );
 }
 
-const FOLDED_DIFFRACTION_REASON =
-  "Diffraction-corrected MTF is unavailable here. The sheared-ray estimator reads phase from landings along the shear, which gives incorrect phase across a central obstruction. The estimator still needs validation on folded paths and optical-path capture through reflections.";
+/* One object each, so a repeated check returns an equal value to memoized callers. */
+const FOLDED_DIFFRACTION: MtfNote = { code: "folded-diffraction" };
+const OBSTRUCTED_DIFFRACTION: MtfNote = { code: "obstructed-diffraction" };
 
 /**
  * Resolve the method for a display request without changing the stored choice.
@@ -366,13 +339,13 @@ export function resolveMtfMethod(
   preferred: MtfMethod,
 ): {
   method: MtfMethod;
-  diffractionUnavailable: string | null;
+  diffractionUnavailable: MtfNote | null;
 } {
-  const diffractionUnavailable =
+  const diffractionUnavailable: MtfNote | null =
     state.traceGeometry.traversal.kind === "generalized"
-      ? FOLDED_DIFFRACTION_REASON
+      ? FOLDED_DIFFRACTION
       : (state.surfaces[state.lens.stop.surfaceIndex]?.innerSd ?? 0) > 0
-        ? "Diffraction-corrected MTF is unavailable because the sheared-ray estimator gives incorrect phase across a central obstruction."
+        ? OBSTRUCTED_DIFFRACTION
         : null;
   return { method: diffractionUnavailable ? "geometric" : preferred, diffractionUnavailable };
 }
@@ -407,7 +380,7 @@ export function assessMtfSupport(
   const support: MtfSupport = {
     available: true,
     reason: null,
-    message: "Simulation of the authored prescription, not a measured production lens.",
+    message: [{ code: "authored-simulation" }],
     referenceWavelengthNm,
     useResolvedReference: mixed,
     spectralLines:
@@ -416,21 +389,16 @@ export function assessMtfSupport(
         : options.spectrum === "photopic"
           ? MTF_PHOTOPIC_LINES.map((line) => ({ ...line }))
           : [{ wavelengthNm: options.spectrum === "single" ? options.wavelengthNm : referenceWavelengthNm, weight: 1 }],
-    limitations: [
-      "Circular iris; authored clear apertures and glass values may be approximate.",
-      "Excludes coatings, manufacturing errors, omitted sensor stacks, polarization and sensor processing.",
-      "Numerical convergence does not establish the accuracy of the source prescription.",
-    ],
+    limitations: [{ code: "circular-iris" }, { code: "excluded-effects" }, { code: "convergence-scope" }],
   };
   const shape = lens.imageSurface;
   if (shape !== null) {
-    support.limitations.push(
-      shape.kind === "cylindrical"
-        ? `Cylindrical image surface (R = ${shape.radius} mm): field heights and frequencies are measured on the unrolled film, along the viewed frame direction.`
-        : `Curved image surface (R = ${shape.radius} mm): field heights are lateral heights and frequencies are measured in the image's x/y projection.`,
-    );
+    support.limitations.push({
+      code: shape.kind === "cylindrical" ? "cylindrical-image" : "curved-image",
+      radiusMm: shape.radius,
+    });
   }
-  const reject = (reason: MtfUnavailableReason, message: string): MtfSupport => ({
+  const reject = (reason: MtfUnavailableReason, ...message: MtfNote[]): MtfSupport => ({
     ...support,
     available: false,
     reason,
@@ -444,10 +412,7 @@ export function assessMtfSupport(
   ) {
     // A rejected request uses no spectral lines; keep nonfinite inputs out of serialized results.
     support.spectralLines = [];
-    return reject(
-      "invalid-input",
-      `Single-wavelength MTF requires a finite wavelength from ${MTF_MIN_WAVELENGTH_NM} to ${MTF_MAX_WAVELENGTH_NM} nm.`,
-    );
+    return reject("invalid-input", { code: "invalid-wavelength" });
   }
   const generalized = state.traceGeometry.traversal.kind === "generalized";
   const rejectPath = (): MtfSupport => {
@@ -470,7 +435,7 @@ export function assessMtfSupport(
     if (Math.abs(x) > 1e-10 || Math.abs(y) > 1e-10) pathReasons.push("tilted-image-plane");
     if (z <= 0) pathReasons.push("non-forward-image-plane");
     return {
-      ...reject("unsupported-path", pathReasons.map((reason) => UNSUPPORTED_PATH_MESSAGES[reason]).join(" ")),
+      ...reject("unsupported-path", ...pathReasons.map((code) => ({ code }))),
       pathReasons,
     };
   };
@@ -488,7 +453,7 @@ export function assessMtfSupport(
     // Axial conjugacy needs no field projection, but every other prerequisite still applies.
     if (path.pathReasons!.some((reason) => !checks.axialConjugateAudit || reason !== "fisheye-projection")) return path;
   }
-  if (options.movementActive) return reject("active-movement", "MTF is unavailable while tilt or shift is active.");
+  if (options.movementActive) return reject("active-movement", { code: "active-movement" });
   if (!mtfAxialImagePlane(state)) return rejectPath();
   if (options.method === "diffraction") {
     const { diffractionUnavailable } = resolveMtfMethod(state, options.method);
@@ -497,24 +462,16 @@ export function assessMtfSupport(
   const finiteOnly = isFiniteOnlyFocus(lens);
   if (finiteOnly || state.focusT !== 0) {
     if (generalized) {
-      return reject(
-        "finite-conjugate-unavailable",
-        "MTF on this optical path is available at infinity focus only: finite-distance launch is not modelled yet.",
-      );
+      return reject("finite-conjugate-unavailable", { code: "folded-finite-distance" });
     }
     const conjugate = (state.surfaces[lens.stop.surfaceIndex]?.innerSd ?? 0) > 0 ? null : mtfFiniteConjugate(state);
     // The audit validates both distance conventions after these shared eligibility checks.
     if (!conjugate || (!checks.axialConjugateAudit && !mtfFiniteObjectPoint(state, conjugate, 0)))
-      return reject(
-        "finite-conjugate-unavailable",
-        finiteOnly
-          ? "MTF requires a source-certified finite focus station."
-          : "Finite MTF requires an explicitly documented focus/zoom station and object-distance convention. Use infinity or a documented station; interpolated focus states are unavailable.",
-      );
+      return reject("finite-conjugate-unavailable", {
+        code: finiteOnly ? "finite-station-required" : "documented-station-required",
+      });
     support.conjugate = conjugate;
-    support.limitations.push(
-      "Finite source is an isotropic point; field angles are measured from the first surface vertex.",
-    );
+    support.limitations.push({ code: "isotropic-point" });
   }
   const fields = options.fieldFractions ?? MTF_FIELDS;
   const frequencies = options.frequenciesPerMm ?? MTF_FREQUENCIES;
@@ -531,13 +488,12 @@ export function assessMtfSupport(
     frequencies.some((f) => !Number.isFinite(f) || f < 0 || f > MTF_MAX_FREQUENCY_LPMM) ||
     !MTF_GRID_CAPS.includes(options.maxGridSize ?? MTF_DEFAULT_GRID_CAP)
   )
-    return reject("invalid-input", "MTF requires finite physical apertures, fields and image-space frequencies.");
+    return reject("invalid-input", { code: "invalid-request" });
   // Untyped callers (audit scripts) must name the plane too: no silent default exists.
-  if (!MTF_FOCUS_MODES.includes(options.focus))
-    return reject("invalid-input", "MTF requires an explicit image-plane focus mode.");
+  if (!MTF_FOCUS_MODES.includes(options.focus)) return reject("invalid-input", { code: "focus-mode-required" });
   // Untyped callers can still pass a retired method name, which would otherwise compute as geometric.
   if (options.method !== "geometric" && options.method !== "diffraction")
-    return reject("invalid-input", "MTF method must be geometric or diffraction.");
+    return reject("invalid-input", { code: "unknown-method" });
   const scale = mtfPrescriptionScale(
     {
       focalLengthDesign: lens.source.catalog.focalLengthMm?.design,
@@ -546,71 +502,35 @@ export function assessMtfSupport(
     state.zoomT,
   );
   if (scale && (scale.designMm / scale.marketingMm < 0.5 || scale.designMm / scale.marketingMm > 2)) {
-    return reject("unverified-scale", "Prescription scale needs verification before reporting lp/mm.");
+    return reject("unverified-scale", { code: "unverified-scale" });
   }
   if (mtfScaleNeedsNote(scale)) {
-    support.limitations.push(
-      `The prescription focal length (${scale.designMm.toFixed(1)} mm) differs from the marketed ${scale.marketingMm} mm by ${Math.round(
-        scale.fraction * 100,
-      )} %; lp/mm are reported at the prescription's scale.`,
-    );
+    support.limitations.push({ code: "scale", designMm: scale.designMm, marketingMm: scale.marketingMm });
   }
   if (mixed && lens.dispersion.some((s) => s.quality !== "air" && s.quality !== "sellmeier")) {
-    return reject("mixed-reference", "Mixed d/D/e indices need physical wavelength data for every glass.");
+    return reject("mixed-reference", { code: "mixed-references" });
   }
-  if (mixed)
-    support.limitations.push(
-      "Mixed d/D/e references are converted to the d line with compatible catalog dispersion, anchored to each authored index.",
-    );
+  if (mixed) support.limitations.push({ code: "references-converted" });
   if (!mtfUsesReferenceIndices(state, options.spectrum, options.wavelengthNm)) {
-    const label = MTF_SPECTRUM_LABELS[options.spectrum];
-    const spectral = assessMtfSpectralData(state);
-    if (spectral.blocker)
-      return reject(
-        "spectral-data-unavailable",
-        `${label} MTF is unavailable because ${spectral.blocker}. Reference-wavelength MTF remains available.`,
-      );
+    const { blocker, estimatedGlasses, partialLineGlasses } = assessMtfSpectralData(state);
+    if (blocker)
+      return reject("spectral-data-unavailable", {
+        code: "spectrum-unavailable",
+        spectrum: options.spectrum,
+        gap: blocker,
+      });
     support.referenceWavelengthNm = support.spectralLines[0].wavelengthNm;
     support.useResolvedReference = true;
     support.limitations.push(
-      options.spectrum === "cdf"
-        ? "Three-line C/d/F estimate with equal incident intensity weights, one image plane and preserved lateral color; not a broadband camera response."
-        : options.spectrum === "single"
-          ? `Single-wavelength estimate at ${options.wavelengthNm} nm; field launch and axial focus use this line alone.`
-          : "Nine-point Gauss-Legendre photopic quadrature (470-650 nm, CIE 1924 V(λ) on an equal-energy source) with one image plane and preserved lateral color; not a specific camera's spectral response.",
+      options.spectrum === "single"
+        ? { code: "single-line-estimate", wavelengthNm: options.wavelengthNm }
+        : { code: options.spectrum === "cdf" ? "cdf-estimate" : "photopic-estimate" },
     );
-    if (lens.dispersion.some((s) => s.quality === "sellmeier"))
-      support.limitations.push(
-        "Compatible catalog glasses supply spectral proxies anchored to the authored indices, not proof of production glass identity or MTF accuracy.",
-      );
-    if (spectral.estimatedGlasses > 0) {
-      const partial = spectral.partialLineGlasses;
-      const abbe = spectral.estimatedGlasses - partial;
-      const descriptions = [];
-      if (abbe)
-        descriptions.push(
-          `${abbe === 1 ? "One glass has" : `${abbe} glasses have`} only ${mtfReferenceCoordinates(state)}; ${abbe === 1 ? "its" : "their"} dispersion is estimated from normal-line partial dispersions`,
-        );
-      if (partial)
-        descriptions.push(
-          `${partial === 1 ? "One glass has" : `${partial} glasses have`} measured red/blue indices with an estimated g index`,
-        );
-      support.limitations.push(
-        `${descriptions.join(". ")}. Primary color stays exact but secondary spectrum is approximate.`,
-      );
-    }
+    if (lens.dispersion.some((s) => s.quality === "sellmeier")) support.limitations.push({ code: "catalog-proxies" });
+    if (estimatedGlasses > 0)
+      support.limitations.push(estimatedGlassesNote("glasses-estimated", state, estimatedGlasses, partialLineGlasses));
   }
-  if (generalized)
-    support.limitations.push(
-      "Positive focus shifts follow the authored image-plane normal (+z). On a returning beam, a positive shift shortens the final ray leg.",
-    );
-  if (options.method === "geometric")
-    support.limitations.push(
-      "Geometric MTF excludes diffraction and can overstate contrast for well-corrected lenses near the diffraction limit.",
-    );
-  if (options.method === "diffraction")
-    support.limitations.push(
-      "Diffraction-corrected MTF is computed from the traced rays: the pupil is sheared against itself and each overlap takes its phase from where the rays land. It includes the diffraction of the lens's actual aperture; it is a scalar estimate, without polarization or coating effects.",
-    );
+  if (generalized) support.limitations.push({ code: "folded-shift-sign" });
+  support.limitations.push({ code: options.method === "geometric" ? "geometric-method" : "diffraction-method" });
   return support;
 }

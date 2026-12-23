@@ -6,7 +6,8 @@
  */
 import { useMemo, useRef, useState } from "react";
 import type { RuntimeLens } from "../../../../types/optics.js";
-import type { MtfAxialVignetting, MtfRequestOptions, MtfResult } from "../../../../types/mtf.js";
+import type { MtfNote, MtfRequestOptions, MtfResult } from "../../../../types/mtf.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 import { createAnalysisRequest } from "../../../../optics/analysis.js";
 import type { AnalysisComputationContext, AnalysisRequest } from "../../../../optics/analysis.js";
 import type { PreparedOpticalState } from "../../../../optics/types.js";
@@ -32,13 +33,19 @@ import {
   mtfComparisonFNumbers,
   mtfRequestAtAperture,
 } from "./mtfApertureSweep.js";
-import { mtfSweepFields, mtfSweepLabel } from "./mtfPresentation.js";
+import {
+  mtfSweepCaption,
+  mtfSweepFields,
+  mtfSweepLabel,
+  mtfVignettedLabel,
+  type MtfSweepPolicy,
+} from "./mtfPresentation.js";
 
 /** Options two lenses must agree on before one control row can drive both. */
 export interface MtfSharedOptions {
   zoomSweepAvailable: boolean;
   comparisonFNumbers: readonly MtfComparisonFNumber[];
-  diffractionUnavailable?: string | null;
+  diffractionUnavailable?: MtfNote | null;
 }
 
 export interface MtfTabModelInput {
@@ -100,7 +107,7 @@ export function useMtfChartRequest(
   request: AnalysisRequest,
   preferences: MtfPreferences,
   movementActive = false,
-  comparisonDiffractionUnavailable?: string | null,
+  comparisonDiffractionUnavailable?: MtfNote | null,
 ) {
   const spectrum = useMemo(
     () => resolveMtfSpectrum(preparedState, preferences.spectrum, preferences.wavelengthNm),
@@ -305,21 +312,16 @@ export default function useMtfTabModel({
           ? sample.result.geometry.basis === "modeled-edge"
           : !(L.source.catalog.imageCircleMm || L.source.catalog.imageFormat || L.imageSurface?.fieldExtentMm)),
       limitations,
-      notes: [
-        ...new Set([
-          ...(!stationSupport.available ? [stationSupport.message] : []),
-          ...(sample.result && !sample.result.support.available ? [sample.result.support.message] : []),
-          ...(resolved.note ? [resolved.note] : []),
-        ]),
-      ],
+      notes: distinctNotes([
+        ...(!stationSupport.available ? stationSupport.message : []),
+        ...(sample.result && !sample.result.support.available ? sample.result.support.message : []),
+        ...(resolved.note ? [resolved.note] : []),
+      ]),
     };
   });
   const warningLimitations = isSweep
     ? assessedSweepSamples.flatMap((sample) =>
-        sample.limitations.map((limitation) => ({
-          ...limitation,
-          text: `${mtfSweepLabel(sample)}: ${limitation.text}`,
-        })),
+        sample.limitations.map((limitation) => ({ ...limitation, station: mtfSweepLabel(sample) })),
       )
     : dataLimitations;
   const [warningAcknowledged, acknowledgeWarning, dismissedKinds] = useMtfDataWarning(L.source.key, warningLimitations);
@@ -363,27 +365,20 @@ export default function useMtfTabModel({
         ? [preferences.frequencyField]
         : [0, 0.5, 1]
       : sweepOptions.fieldFractions;
-  const sweepCaption =
+  const sweepPolicy: MtfSweepPolicy =
     view === "zoom"
-      ? "Published zoom stations at infinity, each at its own wide-open aperture. " +
-        (preferences.focus === "best-axial"
-          ? "Best axial focus is found independently per station."
-          : preferences.focus === "design"
-            ? "Design plane uses each station's authored image plane."
-            : "Each station uses its authored design plane unless Auto selects best axial focus for an inconsistent plane.") +
-        (stationFieldReference
-          ? " Fields are fractions of each station's own modeled field; image heights differ between stations."
-          : " Fields share the lens's declared reference image height.") +
-        " Each station's edge is its outermost available sampled height."
-      : holdComparison
-        ? "Aperture sweep holds the charted aperture's image plane at every aperture."
-        : "Aperture sweep applies the selected image-plane policy independently at each aperture (refocus).";
+      ? { view, focus: preferences.focus, ownField: stationFieldReference }
+      : { view: "aperture", held: holdComparison };
+  const sweepCaption = mtfSweepCaption(sweepPolicy);
   const comparison = useMtfComputation(L, comparisonJob, comparisonOptions, "comparison");
   const comparisonShown = comparisonJob && !comparison.stale && !stale ? comparison.result : null;
   // A result kept from an earlier request says nothing about the label on screen.
   const vignettingOf = (result: MtfResult | null, superseded: boolean) =>
     superseded ? null : (result?.axialVignetting ?? null);
-  const comparisonLabel = `${comparisonAperture}${comparisonPlaneLabel(comparisonShown, mainShift)}${axialVignettingNote(vignettingOf(comparisonShown, false))}`;
+  const comparisonLabel = mtfVignettedLabel(
+    comparedApertureLabel(comparisonAperture, comparisonShown, mainShift),
+    vignettingOf(comparisonShown, false),
+  );
   const comparisonValues = comparisonShown?.fields.some((field) => field.sagittal.length && field.tangential.length)
     ? comparisonShown
     : null;
@@ -395,11 +390,11 @@ export default function useMtfTabModel({
   const hasSweepResult = sweep.samples.some((sample) => sample.result !== null);
   const dataDisabledReason =
     !chartResult || (isSweep && !hasSweepResult)
-      ? "No current MTF result."
+      ? msg("mtf.noResult")
       : displayStale
-        ? "Values are updating for the current settings."
+        ? msg("mtf.updating")
         : warningBlocked
-          ? "Acknowledge the data warning to copy or export values."
+          ? msg("mtf.acknowledgeFirst")
           : undefined;
 
   return {
@@ -434,6 +429,7 @@ export default function useMtfTabModel({
     sweep,
     sweepReady,
     sweepSamples,
+    sweepPolicy,
     sweepCaption,
     shown,
     vignetting: vignettingOf(shown, stale),
@@ -455,25 +451,20 @@ export default function useMtfTabModel({
   };
 }
 
-/** Label the applied plane, including the focus change relative to the main aperture. */
-function comparisonPlaneLabel(result: MtfResult | null, mainShift: number | undefined): string {
+/** Label the comparison curve with its applied plane, including the focus change relative to the main aperture. */
+function comparedApertureLabel(aperture: string, result: MtfResult | null, mainShift: number | undefined): string {
   const focus = result?.focus;
-  if (!focus) return "";
+  if (!focus) return aperture;
   const microns = (mm: number) => `${mm >= 0 ? "+" : "−"}${Math.abs(mm * 1000).toFixed(0)} µm`;
-  if (focus.mode === "held") return `, wide-open plane (${microns(focus.appliedShiftMm)} from authored plane)`;
-  if (focus.mode !== "best-axial") return ", design plane";
-  const relative = mainShift === undefined ? "" : `; ${microns(focus.appliedShiftMm - mainShift)} from wide-open plane`;
-  return `, refocused (${microns(focus.appliedShiftMm)} from authored plane${relative})`;
+  const shift = microns(focus.appliedShiftMm);
+  if (focus.mode === "held") return msg("mtf.compared.held", { aperture, shift });
+  if (focus.mode !== "best-axial") return msg("mtf.compared.design", { aperture });
+  return mainShift === undefined
+    ? msg("mtf.compared.best", { aperture, shift })
+    : msg("mtf.compared.bestChange", { aperture, shift, change: microns(focus.appliedShiftMm - mainShift) });
 }
 
-/**
- * Qualify a marked f-number when a clear aperture vignettes the chart's axial marginal ray.
- * Callers pass null for a superseded result.
- *
- * @param vignetting - the result's axial vignetting record
- * @returns text to append to the f-number, empty when unvignetted
- */
-export function axialVignettingNote(vignetting: MtfAxialVignetting | null): string {
-  if (!vignetting) return "";
-  return ` (axial beam vignetted at surface ${vignetting.surfaceLabel}${vignetting.beforeStop ? ", before the stop" : ""})`;
+/** Keep the first of each distinct note, as stations and results repeat them. */
+function distinctNotes(notes: readonly MtfNote[]): MtfNote[] {
+  return [...new Map(notes.map((note) => [JSON.stringify(note), note])).values()];
 }

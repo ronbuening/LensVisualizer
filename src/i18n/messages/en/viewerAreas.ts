@@ -9,6 +9,10 @@ import { coma } from "./coma.js";
 import { diagram } from "./diagram.js";
 import { distortion } from "./distortion.js";
 import { fieldMap } from "./fieldMap.js";
+import { mtf } from "./mtf.js";
+import { mtfData } from "./mtfData.js";
+import { mtfImage } from "./mtfImage.js";
+import { mtfNotes } from "./mtfNotes.js";
 import { perspective } from "./perspective.js";
 import { reasons } from "./reasons.js";
 import { summary } from "./summary.js";
@@ -25,6 +29,10 @@ export const viewerAreas = {
   ...diagram,
   ...distortion,
   ...fieldMap,
+  ...mtf,
+  ...mtfData,
+  ...mtfImage,
+  ...mtfNotes,
   ...perspective,
   ...reasons,
   ...summary,
