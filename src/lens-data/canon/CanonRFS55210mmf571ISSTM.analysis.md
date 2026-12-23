@@ -13,7 +13,7 @@
 
 Numerical Example 1 closely matches Canon’s production block diagram. The ten curved elements agree in order, including three cemented pairs, the two UD positions, the aspherical element and the second group marked for stabilization. Canon lists 11 elements in 8 groups. The additional element is the flat rear plate in Canon’s diagram. The patent gives an air-equivalent back focus, and the model shows the ten elements in seven groups that the patent tabulates. [Canon block diagram](https://global.canon/ja/c-museum/wp-content/uploads/2024/06/rf522-lens-construction.png) · [Canon Camera Museum](https://global.canon/en/c-museum/product/rf522.html)
 
-Example 1 fits the axial positions in Canon’s drawing to 0.35 mm RMS. Examples 2 and 3 share the ten-element arrangement but differ more in spacing and curvature, with 0.73 and 1.11 mm RMS axial differences. Examples 4 and 5 have an eleventh element with curved faces and a much narrower wide-end gap between the first two units. The drawing gives strong evidence for Example 1, with the remaining differences concentrated around the second element and the iris. [Patent, Figs. 1, 4, 7, 10 and 13](https://patents.google.com/patent/DE102023104719A1/en)
+Example 1 fits the axial positions in Canon’s drawing to 0.35 mm RMS. Examples 2 and 3 share the ten-element arrangement but differ more in spacing and curvature, with 0.73 and 1.11 mm RMS axial differences. Examples 4 and 5 have an eleventh element with curved faces and a much narrower wide-end gap between the first two units. The drawing gives strong evidence for Example 1, with the remaining differences concentrated around the second unit (G2) and the iris. [Patent, Figs. 1, 4, 7, 10 and 13](https://patents.google.com/patent/DE102023104719A1/en)
 
 Canon released the APS-C RF-mount lens in March 2023. Its marked range is 55–210 mm at f/5–7.1, with a 55 mm filter thread and a seven-blade circular diaphragm. The smallest aperture is f/22 at 55 mm and f/32 at 210 mm. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf522.html) · [Canon USA specifications](https://www.usa.canon.com/support/p/rf-s55-210mm-f5-7-1-is-stm) · [Canon USA diaphragm description](https://www.usa.canon.com/shop/p/rf-s55-210mm-f5-7-1-is-stm)
 
@@ -71,7 +71,7 @@ The patent tabulates infinity focus and specifies that the cemented G5 doublet m
 | Closest focus                   |   Wide | Middle | Telephoto |
 | ------------------------------- | -----: | -----: | --------: |
 | Object to image plane (m)       |  1.000 |  0.841 |     0.730 |
-| G5 travel toward the image (mm) |   0.95 |   3.45 |      7.65 |
+| G5 travel toward the image (mm) |   0.95 |   3.48 |      7.65 |
 | Calculated magnification        | 0.059× | 0.163× |    0.288× |
 
 Canon specifies 0.05× at 55 mm and 0.28× at 210 mm. The calculated values exceed those figures by 0.009× and 0.008× respectively. MTF is unavailable away from infinity. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf522.html)

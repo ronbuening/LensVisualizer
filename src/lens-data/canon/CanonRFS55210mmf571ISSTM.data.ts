@@ -134,8 +134,6 @@ const LENS_DATA = {
       nd: 1.5311,
       vd: 55.9,
       glass: "E48R (ZEON)",
-      apd: "inferred",
-      apdNote: "Canon marks this position as aspherical in its block diagram.",
       focalLengthMm: -235.73,
       role: "Weak negative corrector in G4, with an aspherical rear face and an air gap ahead of it.",
     },
