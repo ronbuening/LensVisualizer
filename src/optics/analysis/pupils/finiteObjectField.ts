@@ -1,10 +1,10 @@
-import { paraxialFiniteObjectPoint } from "../../field/geometry.js";
+import { paraxialFiniteObjectPoint, paraxialObjectVergence } from "../../field/geometry.js";
 import { rectilinearProjectionMaxTraceField } from "../../field/projection.js";
 import { runtimeView } from "../../prescription/runtimeView.js";
 import { wideOpenStop } from "../../state/apertureStop.js";
 import { isFiniteOnlyFocus, isInfinityFocus } from "../../state/focusDistance.js";
 import { prepareState } from "../../state/preparedGeometry.js";
-import { halfFieldAtZoom } from "../../state/stationTables.js";
+import { halfFieldAtZoom, hasModeledFocusTravel } from "../../state/stationTables.js";
 import { traceEngineRay } from "../../trace/rayAdapters.js";
 import type { PreparedGeometry, Ray3 } from "../../types.js";
 import { resolveMtfFieldGeometry } from "../mtf/mtfFields.js";
@@ -18,15 +18,17 @@ import type { AimedFiniteObjectField, AimedObjectPlaneField } from "./aimedPupil
  */
 const COLLIMATED_OBJECT_DISTANCE_MM = 1e7;
 
-/** Smallest gap change in mm that counts as focus travel; a camera-anchored state re-derives its gaps to rounding. */
+/** Smallest gap change in mm that moves a state off infinity; a camera-anchored state re-derives its gaps to rounding. */
 const FOCUS_TRAVEL_TOLERANCE_MM = 1e-9;
 
 /**
- * Whether the state's spacings differ from its infinity-focus ones. A prescription without focus travel keeps its
- * infinity gaps at every slider position, and its solved conjugate is only the rounding left in the printed figures.
+ * Whether the state's spacings differ from its infinity-focus ones on a lens whose focus control is offered. Without
+ * focus travel the gaps stay at infinity at every slider position, and the solved conjugate is only the rounding left
+ * in the printed figures. A lens can also travel at one zoom station and not at this one.
  */
 function hasFocusTravel(state: PreparedGeometry): boolean {
   if (isFiniteOnlyFocus(state.lens)) return true;
+  if (!hasModeledFocusTravel(runtimeView(state.lens))) return false;
   const infinity = prepareState(state.lens, 0, state.zoomT, state.aberrationT);
   return state.surfaces.some(({ d }, i) => Math.abs(d - infinity.surfaces[i].d) > FOCUS_TRAVEL_TOLERANCE_MM);
 }
@@ -34,6 +36,25 @@ function hasFocusTravel(state: PreparedGeometry): boolean {
 /** Whether the state is focused on a near object, so a collimated launch reports figures for the wrong object distance. */
 export function isFocusedNear(state: PreparedGeometry): boolean {
   return !isInfinityFocus(state.lens, state.focusT) && hasFocusTravel(state);
+}
+
+/**
+ * The axial position in mm of the object plane a near-focused sequential state brings into focus.
+ *
+ * @param state - prepared sequential geometry
+ * @returns the plane's z; `"distant"` where parallel rays model the object (infinity focus, no focus travel, a conjugate
+ *   past `COLLIMATED_OBJECT_DISTANCE_MM` on either side, folded paths); `"not-real"` where the spacings focus beyond
+ *   infinity or behind the front rim
+ */
+function focusedObjectPlane(state: PreparedGeometry): number | "distant" | "not-real" {
+  if (!(Math.abs(paraxialObjectVergence(state)) >= 1 / COLLIMATED_OBJECT_DISTANCE_MM)) return "distant";
+  if (!isFocusedNear(state)) return "distant";
+  return paraxialFiniteObjectPoint(state, 0)?.[2] ?? "not-real";
+}
+
+/** Whether a near-focused state has no real object in focus, so its fields can only launch from a distant one. */
+export function lacksRealObject(state: PreparedGeometry): boolean {
+  return focusedObjectPlane(state) === "not-real";
 }
 
 /** Launch plane between an object at `objectZ` and the foremost point of the first surface. */
@@ -53,15 +74,15 @@ function finiteLaunchPlaneZ(state: PreparedGeometry, objectZ: number): number {
  * @param state - prepared sequential geometry
  * @param chief - the field's solved chief ray on the first-vertex plane
  * @returns the object-point launch with its chief solved, or null when the state has no real object plane nearer than
- *   `COLLIMATED_OBJECT_DISTANCE_MM` (infinity focus, no focus travel, folded paths, a virtual object)
+ *   `COLLIMATED_OBJECT_DISTANCE_MM` (`focusedObjectPlane`)
  */
 export function finiteObjectFieldForChief(
   state: PreparedGeometry,
   { uField, yChief }: Pick<AimedObjectPlaneField, "uField" | "yChief">,
 ): AimedFiniteObjectField | null {
-  const objectZ = paraxialFiniteObjectPoint(state, 0)?.[2];
+  const objectZ = focusedObjectPlane(state);
+  if (typeof objectZ !== "number") return null;
   const firstZ = state.surfaces[0].z;
-  if (objectZ === undefined || firstZ - objectZ > COLLIMATED_OBJECT_DISTANCE_MM || !isFocusedNear(state)) return null;
   const chiefY = (z: number) => yChief + uField * (z - firstZ);
   const leadZ = finiteLaunchPlaneZ(state, objectZ);
   return {

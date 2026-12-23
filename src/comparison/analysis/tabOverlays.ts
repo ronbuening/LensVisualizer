@@ -7,6 +7,7 @@
  */
 import {
   vignettingEdgeReason,
+  vignettingObjectNote,
   vignettingUnavailableNote,
 } from "../../components/display/analysis/vignettingCoverage.js";
 import { annulusZoneCurveNote } from "../../components/display/analysis/FieldCurvaturePlot.js";
@@ -21,6 +22,7 @@ import {
   distortionBasis,
   distortionEdgeCoverage,
   sphericalAberrationMetric,
+  vignettingBasis,
   type ScorecardFormat,
   type ScorecardMetric,
 } from "./scorecard.js";
@@ -194,7 +196,8 @@ export function vignettingOverlaySpec(
 
 /**
  * @param curve - one lens's vignetting curve
- * @returns its unvignetted share and relative illumination against field, and its edge values
+ * @returns its unvignetted share and relative illumination against field, its edge values, and a notice when its rays
+ *   come from infinity at close focus
  */
 export function readVignettingOverlay(curve: AnalysisResult<"computeVignettingCurve">): TabOverlayReading {
   const edge = curve.samples.at(-1);
@@ -216,7 +219,10 @@ export function readVignettingOverlay(curve: AnalysisResult<"computeVignettingCu
   const shareKey = axial ? "axialShare" : "unvignetted";
   const shareLabel = axial ? "Share of axial beam" : "Unvignetted";
   const unavailable = value(null, "This metric does not apply to this lens.");
+  const basis = vignettingBasis(curve);
+  const notice = vignettingObjectNote(curve);
   return {
+    ...(notice && { notice }),
     series: {
       illumination: [
         { key: shareKey, label: shareLabel, points: points((sample) => sample.unvignettedFraction) },
@@ -224,14 +230,17 @@ export function readVignettingOverlay(curve: AnalysisResult<"computeVignettingCu
       ],
     },
     metrics: {
-      unvignetted: axial ? unavailable : share(edge.unvignettedFraction),
-      axialShare: axial ? share(edge.unvignettedFraction) : unavailable,
-      relative: share(
-        edge.relativeIllumination,
-        axial && edge.relativeIllumination === null ? vignettingEdgeReason(curve) : undefined,
-      ),
+      unvignetted: axial ? unavailable : { ...share(edge.unvignettedFraction), basis },
+      axialShare: axial ? { ...share(edge.unvignettedFraction), basis } : unavailable,
+      relative: {
+        ...share(
+          edge.relativeIllumination,
+          axial && edge.relativeIllumination === null ? vignettingEdgeReason(curve) : undefined,
+        ),
+        basis,
+      },
       nominalObstruction: curve.obstruction ? share(curve.obstruction.nominalObstructedFraction) : unavailable,
-      axialOpen: curve.obstruction ? share(curve.obstruction.axialOpenFraction) : unavailable,
+      axialOpen: curve.obstruction ? { ...share(curve.obstruction.axialOpenFraction), basis } : unavailable,
       angle: value(edge.fieldAngleDeg),
     },
   };

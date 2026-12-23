@@ -2307,10 +2307,12 @@ cross-checker can restate Rimmer's sum from a field's cells.
   current image plane, the plane finite-focus distortion uses. A chief ray crosses the stop centre at any object
   distance, so the field angle, half field, image height and exit pupil are those of the infinity launch and only the
   beam around the chief changes. Aiming scales by `axialFanSemiDiameter`, since the entrance pupil can recede to
-  infinity. The launch stays collimated for a state without focus travel (its solved conjugate is print rounding), a
-  virtual object, and an object past `COLLIMATED_OBJECT_DISTANCE_MM`. Folded and annular paths, and the moved-lens
-  analysis, are collimated at every focus; near focus the tab and Field Map say so (`infinityObjectAtFiniteFocus`,
-  `isFocusedNear`). Finite-only lenses stay behind their
+  infinity. The launch stays collimated for a lens or zoom station without focus travel (its solved conjugate is print
+  rounding; `hasModeledFocusTravel` is the focus control's own test), for an object past
+  `COLLIMATED_OBJECT_DISTANCE_MM`, and where the spacings bring no real object into focus. Folded and annular paths, and
+  the moved-lens analysis, are collimated at every focus. A curve traced from infinity at close focus gives the reason in
+  `infinityObjectReason`; the tab, Field Map and comparison views show it, and a comparison gives no difference between
+  curves traced from different objects. Finite-only lenses stay behind their
   [guard](../decisions.md#standing-maintainer-decisions).
 - **Vignetting** (`unvignettedFraction`): the share of the lattice's samples that reach the image, as OpticStudio's
   Vignetting Diagram counts rays. On ordinary sequential paths it is geometric (no absorption or coating loss),

@@ -79,7 +79,7 @@ import {
   prepareAimedStopLatticeForState,
 } from "../pupils/aimedPupil.js";
 import type { AimedPupilLaunch, AimedPupilRay, AimedStopLattice } from "../pupils/aimedPupil.js";
-import { finiteObjectFieldForChief, isFocusedNear } from "../pupils/finiteObjectField.js";
+import { finiteObjectFieldForChief, isFocusedNear, lacksRealObject } from "../pupils/finiteObjectField.js";
 import { stopLattice } from "../pupils/stopLattice.js";
 import type { StopLatticeCell } from "../pupils/stopLattice.js";
 import type { FieldGeometryState } from "../../field/launch.js";
@@ -245,6 +245,12 @@ export interface VignettingSample {
   relativeIlluminationReason: RelativeIlluminationUnavailableReason | null;
 }
 
+/**
+ * Why a near-focused state is traced with an object at infinity: folded and annular beams always are
+ * (`"design-path"`), and a refractive state may have no real object in focus (`"no-real-object"`).
+ */
+export type InfinityObjectReason = "design-path" | "no-real-object";
+
 /** The tab's curve, or the reason the state has none. */
 export interface VignettingCurve {
   available: boolean;
@@ -253,8 +259,8 @@ export interface VignettingCurve {
   samples: VignettingSample[];
   /** Folded and annular shares use the actual axial open beam as their denominator. */
   shareRelativeToAxis?: true;
-  /** The lens is focused on a near object, but this path is traced with an object at infinity. */
-  infinityObjectAtFiniteFocus?: true;
+  /** Set when the focus control is at a near object but the rays come from infinity. */
+  infinityObjectReason?: InfinityObjectReason;
   obstruction?: { nominalObstructedFraction: number; axialOpenFraction: number | null };
   /** The analysis context supplies the limit of the complete annulus-pair branch for display. */
   completePairLimitDeg?: number;
@@ -475,6 +481,9 @@ export function computeVignettingCurve(request: AnalysisRequest): VignettingCurv
 
   const beam = designBeam(state, path);
   if (path === "folded" && !beam?.path) return none("unsupported-path");
+  const infinityObjectReason = beam
+    ? isFocusedNear(state) && "design-path"
+    : lacksRealObject(state) && "no-real-object";
   const xpZ = vignettingExitPupilZ(request, geometry, beam);
   const fields = fractions.map((fraction) => vignettingField(request, fraction, cellsAcross, geometry, xpZ, beam));
   const axis = fields[0];
@@ -510,7 +519,7 @@ export function computeVignettingCurve(request: AnalysisRequest): VignettingCurv
     reason: null,
     cellsAcross,
     samples,
-    ...(beam && isFocusedNear(state) && { infinityObjectAtFiniteFocus: true }),
+    ...(infinityObjectReason && { infinityObjectReason }),
     ...(beam && { shareRelativeToAxis: true }),
     ...(beam?.blockedRadius && {
       obstruction: {

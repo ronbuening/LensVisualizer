@@ -247,6 +247,7 @@ export type {
   RelativeIlluminationUnavailableReason,
   VignettingCellResult,
   VignettingCurve,
+  InfinityObjectReason,
   VignettingCurveUnavailableReason,
   VignettingFieldResult,
   VignettingFieldUnavailableReason,

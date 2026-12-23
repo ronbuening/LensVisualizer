@@ -322,7 +322,11 @@ export default function useFieldMapLayers(
             ? vignettingFieldMapProfile(curve, distortionResult, measure, L.isFoldedOptics)
             : undefined;
         const pending = vignetting.pending || distortion.pending;
-        if (!L.isFoldedOptics || !curve || !profile) return drawn(profile, pending);
+        if (!L.isFoldedOptics || !curve || !profile) {
+          const layer = drawn(profile, pending);
+          const objectNote = curve && profile ? vignettingObjectNote(curve) : null;
+          return { ...layer, note: [layer.note, objectNote].filter(Boolean).join(" ") || null };
+        }
         const note = vignettingCoverageNote(curve, metric.id === "illumination");
         const coverage = vignettingAnnulusCoverage(
           curve,
