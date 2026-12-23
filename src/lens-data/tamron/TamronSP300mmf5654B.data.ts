@@ -57,7 +57,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "S-BAL35 (OHARA)",
       focalLengthMm: 94.03,
-      role: "Supplies most of the positive power of the front group.",
+      role: "Main positive component of the front group.",
     },
     {
       id: 2,
@@ -119,7 +119,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "S-LAL8 (OHARA)",
       focalLengthMm: -50.59,
-      role: "Dominates the negative power of the rear pair, shortening the lens for its focal length.",
+      role: "Supplies the negative power of the rear pair, shortening the lens for its focal length.",
     },
   ],
   surfaces: [
@@ -156,7 +156,7 @@ const LENS_DATA = {
     ],
     published: [7, 22],
     description:
-      "PUBLISHED. The front group moves 34.26 mm toward the subject. The rear pair and iris stay fixed. The patent gives three spacings, with calculated positions between them. Distances are measured from the film plane.",
+      "PUBLISHED: The front group moves 34.26 mm toward the subject. The rear pair and iris stay fixed. The patent gives three spacings, with calculated positions between them. Distances are measured from the film plane.",
     conjugates: [
       {
         zoomStation: 0,

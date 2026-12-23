@@ -18,7 +18,7 @@ Tamron introduced the 54B in 1979 and ended production in 1984. The specificatio
 
 The patent divides the lens into two assemblies for focusing. G1, from L1 to L4, has positive power and a focal length of 182.6 mm. G2, formed by L5 and L6, has negative power and a focal length of −139.7 mm. That arrangement gives the complete lens a 292.1 mm focal length and 214.05 mm axial length to the film at infinity. [Patent, pp. 338–339 and Fig. 3](https://patents.google.com/patent/JPS5536863A/en)
 
-The cemented doublet L3–L4 is the patent's lens A. At shorter object distances the axial marginal ray meets its diverging cemented face higher up, increasing that face's positive contribution to spherical aberration. This compensates for the shift in the opposite direction elsewhere in the front assembly. The patent also attributes smaller changes in coma and astigmatism to the power distribution. [Patent, pp. 338–339](https://patents.google.com/patent/JPS5536863A/en)
+The cemented doublet L3–L4 is the patent's lens A. At shorter object distances the axial marginal ray meets its diverging cemented face higher up, increasing that face's positive contribution to spherical aberration. This compensates for the shift in the opposite direction elsewhere in the front assembly. The patent adds that the low spherical aberration of the rear group, together with this action, allows a larger curvature on the front element's first face, which reduces the coma that arises on focusing and the variation of astigmatism. [Patent, pp. 338–339](https://patents.google.com/patent/JPS5536863A/en)
 
 ## Element-by-Element Analysis
 
@@ -28,7 +28,7 @@ Individual focal lengths below are for each element in air.
 
 nd = 1.58913, νd = 61.1. Glass equivalent S-BAL35 (Ohara). f = +94.03 mm.
 
-The strongest positive element in G1 collects the axial bundle. Its relatively low dispersion limits the primary color introduced by that positive power.
+L1 is the main positive component of the front assembly, since the cemented lens A is only weakly positive, and it collects the axial bundle. Its relatively low dispersion limits the primary color introduced by that positive power.
 
 ### L2 — Biconcave Negative
 
@@ -55,7 +55,7 @@ L5 offsets part of L6's negative power. Its higher dispersion complements the lo
 
 nd = 1.71300, νd = 53.9. Glass equivalent S-LAL8 (Ohara). f = −50.59 mm.
 
-L6 supplies most of the negative power of the fixed rear assembly, giving the lens its telephoto proportions.
+L6 supplies the negative power of the fixed rear assembly, giving the lens its telephoto proportions.
 
 ## Glass Identification
 
