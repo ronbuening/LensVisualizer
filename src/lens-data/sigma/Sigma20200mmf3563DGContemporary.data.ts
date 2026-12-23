@@ -8,7 +8,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * positions are calculated from the printed endpoints. Only d26 and d29
  * vary with focus. The other variable gaps change with zoom alone.
  *
- * Most clear radii follow Sigma's construction drawing. The front rims lie
+ * Most clear radii and all flat lands follow Sigma's construction drawing, scaled
+ * from its 32 glass-surface vertices. The front rims lie
  * between that drawing and patent Fig. 1 to clear the corner chief ray at infinity.
  * The example matches the drawing's 32 glass-surface vertices to 0.012 mm RMS.
  */

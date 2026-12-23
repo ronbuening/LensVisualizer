@@ -35,7 +35,7 @@ The 20.39, 69.43 and 193.91 mm positions are printed at both infinity and near. 
 
 The patent locates the diaphragm 0.9 mm in front of S14. Its clear radius is calculated from the entrance pupil and the design f-number, giving about 6.74, 7.82 and 9.50 mm. It admits the axial beam at both focus endpoints. At infinity the field reaches the full-frame corner throughout the zoom range.
 
-Most clear radii come from Sigma's section. S1 is 26.10 mm and S2/S3 are 24.90 mm, between the maker's values (25.57 and 23.37 mm) and Fig. 1 (26.7 and 25.3 mm). S7/S8 and S15/S16 use small reductions to avoid the near contact drawn by Sigma. Allowing surface sag to occupy up to 96% of the nominal gap keeps positive clearance while retaining the drawn form. The rim-to-rim gaps at those pairs are about 0.34 and 0.03 mm.
+Most clear radii and all flat lands come from Sigma's section, scaled from its 32 glass-surface vertices. The reading uncertainty is about 0.1 mm. S1 is 26.10 mm and S2/S3 are 24.90 mm, between the maker's values (25.57 and 23.37 mm) and Fig. 1 (26.7 and 25.3 mm). S7/S8 and S15/S16 use small reductions to avoid the near contact drawn by Sigma. Allowing surface sag to occupy up to 96% of the nominal gap keeps positive clearance while retaining the drawn form. The rim-to-rim gaps at those pairs are about 0.34 and 0.03 mm.
 
 ## Product Identification
 
