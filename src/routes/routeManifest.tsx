@@ -14,18 +14,20 @@
  * the client router awaits `preload` before it commits the route. The SSR
  * entry has every prescription in memory and never calls it.
  *
- * A page that contains the lens viewer is marked `viewer`: its translated text
- * comes in a second script, which has to be there before the page's modules run.
+ * A page that contains the lens viewer or a relationship map names that `text`:
+ * its translation comes in a second script, which has to be there before the
+ * page's modules run.
  */
 
 import type { ComponentType } from "react";
+import type { TextPart } from "../i18n/pageText.js";
 import { ENABLE_LENS_BUILDER } from "../utils/featureFlags.js";
 
 export interface RouteManifestEntry {
   path: string;
   load: () => Promise<{ default: ComponentType }>;
-  /** The page reads messages through `viewerMsg.ts`. */
-  viewer?: true;
+  /** The page reads messages through `viewerMsg.ts` ("viewer") or `mapMsg.ts` ("maps"). */
+  text?: TextPart;
   /** Fetch what the page reads synchronously for these route params and this URL. */
   preload?: (params: Readonly<Record<string, string | undefined>>, url: URL) => Promise<unknown>;
 }
@@ -40,7 +42,7 @@ const routeManifest: RouteManifestEntry[] = [
         {
           path: "/lens-builder",
           load: () => import("../pages/LensBuilderPage.js"),
-          viewer: true as const,
+          text: "viewer" as const,
           /* `from` names the catalog lens a new draft is copied from. */
           preload: async (_params: unknown, url: URL) =>
             (await lensCatalog()).loadLenses(url.searchParams.getAll("from")),
@@ -52,13 +54,13 @@ const routeManifest: RouteManifestEntry[] = [
   {
     path: "/lens/:slug",
     load: () => import("../pages/LensPage.js"),
-    viewer: true,
+    text: "viewer",
     preload: async ({ slug }) => (await lensCatalog()).loadViewerLenses([slug]),
   },
   {
     path: "/compare/:slugA/:slugB",
     load: () => import("../pages/ComparePage.js"),
-    viewer: true,
+    text: "viewer",
     preload: async ({ slugA, slugB }) => (await lensCatalog()).loadViewerLenses([slugA, slugB]),
   },
   { path: "/makers", load: () => import("../pages/MakersIndexPage.js") },
@@ -76,8 +78,12 @@ const routeManifest: RouteManifestEntry[] = [
   { path: "/articles/:slug", load: () => import("../pages/ArticlePage.js") },
   { path: "/updates", load: () => import("../pages/UpdatesPage.js") },
   { path: "/updates/:month", load: () => import("../pages/UpdatesMonthPage.js") },
-  { path: "/relationships", load: () => import("../pages/RelationshipMapPage.js") },
-  { path: "/relationships/universal", load: () => import("../pages/UniversalRelationshipMapPage.js") },
+  { path: "/relationships", load: () => import("../pages/RelationshipMapPage.js"), text: "maps" },
+  {
+    path: "/relationships/universal",
+    load: () => import("../pages/UniversalRelationshipMapPage.js"),
+    text: "maps",
+  },
   { path: "*", load: () => import("../pages/NotFoundPage.js") },
 ];
 

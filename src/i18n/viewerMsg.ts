@@ -1,15 +1,18 @@
-/** `msg` and `splitMsg` for the lens viewer: every message, with English text that loads only with the viewer. */
+/** `msg` and `splitMsg` for the lens viewer: its own messages, which load only with it, and those of every page. */
 
 import { createLists } from "./lists.js";
 import { DEFAULT_LOCALE, type LocaleId } from "./locales.js";
-import { en } from "./messages/en/index.js";
+import { siteAreas } from "./messages/en/siteAreas.js";
+import { viewerAreas } from "./messages/en/viewerAreas.js";
 import { createMsg } from "./msg.js";
 import { LOCALE } from "./pageLocale.js";
 import { createSplitMsg } from "./splitMsg.js";
-import type { MessageKey, Translation } from "./types.js";
+import type { Translation } from "./types.js";
+
+const ENGLISH = { ...siteAreas, ...viewerAreas };
 
 const createWords = (locale: LocaleId, translation?: Translation) => ({
-  msg: createMsg(locale, en, translation),
+  msg: createMsg(locale, ENGLISH, translation),
   ...createLists(locale),
 });
 
@@ -21,4 +24,4 @@ export const PAGE_WORDS = createWords(LOCALE, { ...globalThis.__SITE_MESSAGES__,
 export const ENGLISH_WORDS = LOCALE === DEFAULT_LOCALE ? PAGE_WORDS : createWords(DEFAULT_LOCALE);
 
 export const { msg } = PAGE_WORDS;
-export const splitMsg = createSplitMsg<MessageKey>(msg);
+export const splitMsg = createSplitMsg<keyof typeof ENGLISH>(msg);
