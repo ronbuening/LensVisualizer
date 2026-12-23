@@ -23,6 +23,7 @@ import { CHANGELOG_PATH, buildChangelogFeedItems } from "./generate-rss-feeds.mj
 import {
   INDEXED_TRANSLATIONS,
   SHELL_ROUTE,
+  VIEWER_SHELL_ROUTE,
   TRANSLATION_IDS,
   allLocalizedRoutes,
   englishRoute,
@@ -701,9 +702,11 @@ function auditTranslation(locale, routes) {
   console.log(`\n[Translation: ${locale}]`);
   const prefix = localePrefix(locale);
   const shell = `${prefix}${SHELL_ROUTE}`;
+  const viewerShell = `${prefix}${VIEWER_SHELL_ROUTE}`;
+  const shells = [shell, viewerShell];
   const translated = localizedRoutes(routes, locale);
 
-  for (const route of [...translated, shell]) {
+  for (const route of [...translated, ...shells]) {
     if (!existsSync(routeToFile(route))) {
       error(`Missing page: ${route}`);
       continue;
@@ -713,15 +716,25 @@ function auditTranslation(locale, routes) {
 
     /* The messages have to be set before the app's modules run, or the page turns English once it mounts. */
     const messages = html.match(
-      new RegExp(`<script defer src="(/assets/messages-${locale}-[0-9a-f]+\\.js)"></script>`),
+      new RegExp(
+        `<script defer src="(/assets/messages-${locale}-[0-9a-f]+\\.js)" ` +
+          `data-viewer-messages="(/assets/viewer-messages-${locale}-[0-9a-f]+\\.js)"></script>`,
+      ),
     );
-    if (!messages || messages.index > html.indexOf('<script type="module"')) {
+    const appScript = html.indexOf('<script type="module"');
+    if (!messages || messages.index > appScript) {
       error(`${route}: no messages script ahead of the app's script`);
-    } else if (!existsSync(join(DIST_DIR, messages[1]))) {
-      error(`${route}: messages script ${messages[1]} was not built`);
+    } else {
+      for (const path of messages.slice(1)) {
+        if (!existsSync(join(DIST_DIR, path))) error(`${route}: messages script ${path} was not built`);
+      }
+      const viewerScript = html.indexOf(`<script defer src="${messages[2]}"></script>`);
+      if (route === viewerShell ? viewerScript < 0 || viewerScript > appScript : viewerScript >= 0) {
+        error(`${route}: the viewer's messages belong in ${viewerShell}, ahead of the app's script, and nowhere else`);
+      }
     }
 
-    const isIndexed = route !== shell && INDEXED_TRANSLATIONS.includes(locale);
+    const isIndexed = !shells.includes(route) && INDEXED_TRANSLATIONS.includes(locale);
     if (!isIndexed && !htmlHasNoindexDirective(html)) error(`${route}: must be noindex`);
 
     for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"/][^"]*|\/)"[^>]*>/g)) {
@@ -730,8 +743,10 @@ function auditTranslation(locale, routes) {
       if (!href.startsWith(`${prefix}/`)) error(`${route}: link leaves the "${locale}" pages: ${href}`);
     }
   }
-  if (existsSync(routeToFile(shell)) && readFileSync(routeToFile(shell), "utf-8").includes('rel="canonical"')) {
-    error(`${shell}: the shell stands in for many URLs and must not name a canonical one`);
+  for (const route of shells) {
+    if (existsSync(routeToFile(route)) && readFileSync(routeToFile(route), "utf-8").includes('rel="canonical"')) {
+      error(`${route}: the shell stands in for many URLs and must not name a canonical one`);
+    }
   }
   if (!existsSync(join(DIST_DIR, locale, "404.html"))) error(`${prefix}/404.html not found in dist/`);
 
@@ -751,13 +766,13 @@ function auditTranslation(locale, routes) {
     const rule = rules.find(({ pattern }) => pattern.test(path));
     if (prerendered.has(route === "/" ? prefix : `${prefix}${route}`)) {
       if (rule) error(`${path}: the redirect rule for ${rule.from} hides its page`);
-    } else if (rule?.to !== `${shell}/`) {
-      error(`${path}: has no page or shell rule`);
+    } else if (rule?.to !== `${route.startsWith("/lens/") ? viewerShell : shell}/`) {
+      error(`${path}: has no page or rule for its shell`);
     }
   }
   ok(
     `${translated.length} prerendered pages (${INDEXED_TRANSLATIONS.includes(locale) ? "indexed" : "noindex"}); ` +
-      `${routes.length - translated.length} routes use the app shell`,
+      `${routes.length - translated.length} routes use a shell`,
   );
 }
 

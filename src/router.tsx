@@ -16,6 +16,7 @@ import { createBrowserRouter } from "react-router";
 import RouteErrorBoundary from "./components/errors/RouteErrorBoundary.js";
 import routeManifest from "./routes/routeManifest.js";
 import { BASENAME } from "./i18n/pageLocale.js";
+import { loadViewerText } from "./i18n/viewerText.js";
 import RouteLayout from "./routes/RouteLayout.js";
 import { loadChunkWithReload } from "./utils/chunkLoadRetry.js";
 
@@ -33,11 +34,12 @@ const router = createBrowserRouter(
   [
     {
       Component: RouteLayout,
-      children: routeManifest.map(({ path, load, preload }) => ({
+      children: routeManifest.map(({ path, load, viewer, preload }) => ({
         path,
         ErrorBoundary: RouteErrorBoundary,
         lazy: async () => {
           try {
+            if (viewer) await loadViewerText();
             return { Component: (await loadChunkWithReload(load)).default };
           } catch (error) {
             pageChunkFailure ??= error;

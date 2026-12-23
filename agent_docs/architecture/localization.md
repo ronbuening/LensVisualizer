@@ -33,9 +33,14 @@ with the lens viewer. A module that uses a viewer area imports `msg` from `viewe
 in the `msg` of `msg.ts`. A page outside the viewer must not import `viewerMsg.ts`, directly or through a shared component.
 
 English is bundled because it is also the fallback: a key missing from a translation shows its English
-text, counted by English plural rules. Another language's messages are never imported by app code; they reach `msg.ts`
-through `globalThis.__SITE_MESSAGES__`, which one deferred script per language (`/assets/messages-ja-<hash>.js`) sets
-before the app's modules run. If that script fails to load, the page works in English at the same address.
+text, counted by English plural rules. Another language's messages are never imported by app code. They come in two
+scripts per language, divided like the English text: `/assets/messages-ja-<hash>.js` sets `globalThis.__SITE_MESSAGES__`
+for `msg.ts` on every page, and `/assets/viewer-messages-ja-<hash>.js` sets `__VIEWER_MESSAGES__` for `viewerMsg.ts`.
+
+Messages are read as modules load, so each script has to run before the modules that use it. The first is deferred ahead
+of the app's script. The second is too on a page opened at a viewer address; a reader who comes from another page gets it
+through `loadViewerText()`, which the router awaits before it loads a page that the route manifest marks `viewer`. If a
+script fails to load, its texts are in English at the same address.
 
 ## Addresses
 
@@ -63,7 +68,7 @@ and it stays closed on that device.
 | Route | Built as | Search engines |
 | --- | --- | --- |
 | In `LOCALIZED_ROUTES` | Its own prerendered page | `noindex` until the language is in `INDEXED_TRANSLATIONS`; then indexed, in the sitemap, with `hreflang` links on every version |
-| Any other | One empty shell per language (`/ja/app-shell/`) that the app fills in at the requested URL | Always `noindex` |
+| Any other | An empty shell that the app fills in at the requested URL: `/ja/viewer-shell/` for a page with the lens viewer, `/ja/app-shell/` for the rest | Always `noindex` |
 
 A pattern joins `LOCALIZED_ROUTES` when its main content is translated: maker, mount and format pages are mostly
 English prose until their descriptions are. This also keeps the lens pages, which grow with the catalog, from being
