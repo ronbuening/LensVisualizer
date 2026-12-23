@@ -61,13 +61,13 @@ L5 is the more dispersive negative member of G2. Its front surface has the tight
 
 nd = 1.54072, νd = 47.2. Glass equivalent S-TIL2 (Ohara). f = +479.48 mm.
 
-L6 supplies the stronger positive power of the moving pair. Its rear surface ends G2 immediately ahead of the iris.
+L6 supplies the stronger positive power of the moving pair. Its rear surface ends G2 immediately ahead of the iris at infinity.
 
 ### L7 — Negative Meniscus
 
 nd = 1.69100, νd = 54.8. Glass equivalent S-LAL9 (Ohara). f = −141.74 mm.
 
-The first glass in G3 carries negative power just behind the stop. Its rear surface is the doublet's shared interface at surface 14.
+The first glass in G3 carries negative power just behind the iris. Its rear surface is the doublet's shared interface at surface 14.
 
 ### L8 — Biconvex Positive
 
@@ -83,18 +83,18 @@ The final negative element gives G3 its net negative power. Its 101 mm separatio
 
 ## Glass Identification
 
-The patent specifies anomalous dispersion for the positive elements of G1 to reduce secondary spectrum. The two positive elements share the same printed d-line index and Abbe number. Hoya FCD1 and Ohara S-FPL51 both match those coordinates. The choice of FCD1, together with the older Ohara PBL25 for L8, follows the g-line and C-line curves in Figure 2 best. At full aperture the model puts the g line at −0.026 and the C line at +0.001 for f = 100, and the figure reads about −0.024 and −0.002. The eight distinct glass names are catalog equivalents for the nine printed index and Abbe pairs. The patent does not name the glass suppliers or print element-specific partial dispersion values.
+The patent specifies anomalous dispersion for the positive elements of G1 to reduce secondary spectrum. The two positive elements share the same printed d-line index and Abbe number. Hoya FCD1 and Ohara S-FPL51 both match those coordinates. FCD1 with the older Ohara PBL25 for L8 follows the g-line and C-line curves in Figure 2 more closely than S-FPL51 or S-TIL25 does. The rounding of the printed Abbe numbers leaves other catalog choices open. At full aperture the model puts the g line at −0.026 and the C line at +0.001 for f = 100, and the figure reads about −0.024 and −0.002. The eight distinct glass names are catalog equivalents for the nine printed index and Abbe pairs. The patent does not name the glass suppliers or print element-specific partial dispersion values.
 
 ## Focus Mechanism
 
 The patent moves G2 toward the subject for closer focus. It gives the direction of motion and the infinity spacings, with no travel table. The model uses eight focus rows from infinity to Pentax's 8 m object-to-film distance, with the finite positions calculated for the same film plane. The group moves 86.4 mm toward the subject at 8 m. The effective focal length shortens to 644.6 mm and the paraxial lateral magnification is −0.109×. Pentax's manual describes the focal-length change with focus and shows separate distance scales on either side of 15 m. [Pentax lens manual, p. 2](https://manualmachine.com/pentax/67m400mmf4lens/10138861-operating-manual/)
 
-| Distance to film |   G1 to G2 | Iris to surface 13 |
+| Distance to film |   G1 to G2 | Surface 12 to iris |
 | ---------------- | ---------: | -----------------: |
-| Infinity         | 231.488 mm |           3.544 mm |
-| 8 m, calculated  | 145.113 mm |          89.919 mm |
+| Infinity         | 231.488 mm |           2.400 mm |
+| 8 m, calculated  | 145.113 mm |          88.775 mm |
 
-The patent places the iris 0.3 behind surface 12, the rear face of G2, and says nothing about its motion. The model keeps that distance, so the iris moves with G2 and controls the beam throughout the focus range. At 8 m the image-side effective aperture is about f/8.9. If the iris stayed fixed in the barrel, L6 would limit the beam closer than about 20 m and the first aperture steps would have almost no effect. The linkage in the production lens is undocumented.
+The patent gives the position of the iris at infinity and says nothing about its motion. The model holds it fixed. Closer than about 20 m the rim of L6 then limits the axial beam instead of the iris. At 8 m the image-side effective aperture is about f/7.9, and the step from f/6.7 to f/8 has almost no effect. An iris that moved with G2 would control the beam at every distance and give about f/8.9 at 8 m. The linkage in the production lens is undocumented.
 
 ## Conditional Expressions
 
