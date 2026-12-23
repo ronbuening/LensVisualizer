@@ -6,7 +6,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * taken directly in millimetres.
  * The printed infinity zoom stations are 36.1, 49.4 and 68.3 mm. The intervening
  * rear gaps come from paraxial focus at the fixed film plane, and their f-numbers
- * use a 9.757 mm entrance pupil. The maker's section supplies the clear rims and
+ * use a 9.757 mm entrance pupil. The travel of the front unit and iris from
+ * infinity to 1 m is also calculated. The maker's section supplies the clear rims and
  * the lands on S11 and S13. The diaphragm is estimated at 1.0 mm behind S8 and
  * its radius is calculated from the f-number. Konica's drawings and asphere
  * dimensions strongly identify this example with the BM-310Z.
@@ -182,55 +183,56 @@ const LENS_DATA = {
     ],
   },
   gaps: {
-    STO: {
-      label: "Diaphragm to G2",
-      values: [
-        [11.5, 11.5],
-        [11.0205, 11.0205],
-        [10.1778, 10.1778],
-        [9.3908, 9.3908],
-        [8.6543, 8.6543],
-        [7.9636, 7.9636],
-        [7.3157, 7.3157],
-        [6.7067, 6.7067],
-        [6.3, 6.3],
-        [5.6118, 5.6118],
-        [5.0862, 5.0862],
-        [4.5911, 4.5911],
-        [4.1239, 4.1239],
-        [3.6828, 3.6828],
-        [3.2655, 3.2655],
-        [2.8706, 2.8706],
-        [2.4, 2.4],
-      ],
-    },
     "14": {
       label: "Rear surface to film",
       values: [
-        [6.7, 6.7],
-        [7.5476, 7.5476],
-        [9.182, 9.182],
-        [10.8531, 10.8531],
-        [12.5618, 12.5618],
-        [14.3095, 14.3095],
-        [16.0941, 16.0941],
-        [17.9171, 17.9171],
-        [19.2, 19.2],
-        [21.6111, 21.6111],
-        [23.6076, 23.6076],
-        [25.6432, 25.6432],
-        [27.7193, 27.7193],
-        [29.8345, 29.8345],
-        [31.991, 31.991],
-        [34.1872, 34.1872],
-        [37.0, 37.0],
+        [6.7, 6.7, 6.7, 6.7, 6.7],
+        [7.5476, 7.5476, 7.5476, 7.5476, 7.5476],
+        [9.182, 9.182, 9.182, 9.182, 9.182],
+        [10.8531, 10.8531, 10.8531, 10.8531, 10.8531],
+        [12.5618, 12.5618, 12.5618, 12.5618, 12.5618],
+        [14.3095, 14.3095, 14.3095, 14.3095, 14.3095],
+        [16.0941, 16.0941, 16.0941, 16.0941, 16.0941],
+        [17.9171, 17.9171, 17.9171, 17.9171, 17.9171],
+        [19.2, 19.2, 19.2, 19.2, 19.2],
+        [21.6111, 21.6111, 21.6111, 21.6111, 21.6111],
+        [23.6076, 23.6076, 23.6076, 23.6076, 23.6076],
+        [25.6432, 25.6432, 25.6432, 25.6432, 25.6432],
+        [27.7193, 27.7193, 27.7193, 27.7193, 27.7193],
+        [29.8345, 29.8345, 29.8345, 29.8345, 29.8345],
+        [31.991, 31.991, 31.991, 31.991, 31.991],
+        [34.1872, 34.1872, 34.1872, 34.1872, 34.1872],
+        [37, 37, 37, 37, 37],
+      ],
+    },
+    STO: {
+      label: "Diaphragm to G2",
+      values: [
+        [11.5, 11.723, 11.9578, 12.1935, 12.2769],
+        [11.0205, 11.2541, 11.489, 11.7249, 11.8083],
+        [10.1778, 10.4115, 10.6465, 10.8827, 10.9663],
+        [9.3908, 9.6245, 9.8598, 10.0963, 10.18],
+        [8.6543, 8.8881, 9.1236, 9.3605, 9.4444],
+        [7.9636, 8.1975, 8.4332, 8.6705, 8.7546],
+        [7.3157, 7.5497, 7.7857, 8.0234, 8.1076],
+        [6.7067, 6.9408, 7.177, 7.4152, 7.4996],
+        [6.3, 6.5409, 6.7773, 7.0158, 7.1004],
+        [5.6118, 5.8461, 6.0829, 6.322, 6.407],
+        [5.0862, 5.3206, 5.5577, 5.7974, 5.8826],
+        [4.5911, 4.8256, 5.0631, 5.3034, 5.3888],
+        [4.1239, 4.3585, 4.5964, 4.8373, 4.923],
+        [3.6828, 3.9175, 4.1558, 4.3974, 4.4834],
+        [3.2655, 3.5004, 3.739, 3.9813, 4.0676],
+        [2.8706, 3.1056, 3.3447, 3.5876, 3.6743],
+        [2.4, 2.6394, 2.879, 3.1229, 3.21],
       ],
     },
   },
   focus: {
-    closeFocusM: 1e15,
+    closeFocusM: 1,
+    keyframes: [0, 0.31, 0.61, 0.9, 1],
     description:
-      "Infinity focus only. The patent describes extending the front group toward the subject and gives no near-focus spacings.",
+      "The front unit and iris move toward the subject to focus. Their travel from infinity to 1 m is calculated for a fixed film plane. The separate tele-macro setting is not modeled.",
   },
   aperture: { fStops: [3.7, 5.1, 7] },
   groups: [
