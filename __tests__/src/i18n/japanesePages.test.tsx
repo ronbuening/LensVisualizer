@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /** What a page does differently in a translation. The language is read once, so the modules load again at /ja/. */
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LocaleId, TranslationId } from "../../../src/i18n/locales.js";
@@ -147,14 +147,27 @@ describe("DraftTranslationNotice", () => {
     expect(screen.queryByRole("complementary")).toBeNull();
   });
 
-  it("stays closed on later pages once closed", async () => {
-    await renderNotice("/ja/mounts/", []);
-    fireEvent.click(screen.getByRole("button", { name: ja["common.draft.dismiss"] }));
-    expect(notice()).toBeNull();
-    expect(document.documentElement.style.getPropertyValue("--notice-height")).toBe("");
-    cleanup();
-    await renderNotice("/ja/lenses/", []);
-    expect(notice()).toBeNull();
+  it("stays closed on every page for 24 hours once closed, then comes back", async () => {
+    vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+    try {
+      const hours = (count: number) => count * 60 * 60 * 1000;
+      await renderNotice("/ja/mounts/", []);
+      fireEvent.click(screen.getByRole("button", { name: ja["common.draft.dismiss"] }));
+      expect(notice()).toBeNull();
+      expect(document.documentElement.style.getPropertyValue("--notice-height")).toBe("");
+      cleanup();
+      vi.setSystemTime(Date.now() + hours(23));
+      await renderNotice("/ja/lenses/", []);
+      expect(notice()).toBeNull();
+      /* The page stays open past the end of the pause. */
+      act(() => void vi.advanceTimersByTime(hours(1)));
+      expect(notice()).not.toBeNull();
+      cleanup();
+      await renderNotice("/ja/mounts/", []);
+      expect(notice()).not.toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

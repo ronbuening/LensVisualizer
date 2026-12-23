@@ -182,7 +182,7 @@ export const maps = {
   "maps.assignees.openLanes": "この出願人の根拠の特許を開く",
   "maps.timeline.title": "特許の年表",
   "maps.timeline.description":
-    "この発明者の特許を、記録された年と出願人ごとに示します。点は特許の記録で、在籍した時期ではありません。共同出願の特許は、記載された各企業の列に表示されます。",
+    "この発明者の特許を、記録された年と出願人ごとに示します。点は特許の記録で、在籍した時期ではありません。共同出願の特許は、記載された各企業の行に表示されます。",
   "maps.timeline.through": "{year}年まで",
   "maps.timeline.throughLabel": "年表に表示する最後の年",
   "maps.timeline.play": "年表を再生",

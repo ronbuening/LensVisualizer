@@ -14,8 +14,8 @@ import {
  */
 const shellRoute = (text) => `/${text ?? "app"}-shell`;
 
-/* Without it a Japanese line may start with 「ー」 or a small kana. */
-const LINE_BREAKING = { ja: "line-break:strict" };
+/* Without these a Japanese line may start with 「ー」 or a small kana, and a Korean one may break inside a word. */
+const LINE_BREAKING = { ja: "line-break:strict", ko: "word-break:keep-all" };
 
 /** The opening tag of a translated document, replacing `<html lang="en">` in index.html. */
 function htmlTag(locale) {

@@ -9,6 +9,7 @@ import {
 import type { TranslationId } from "../../../src/i18n/locales.js";
 import * as de from "../../../src/i18n/messages/de/lensTerms.js";
 import * as ja from "../../../src/i18n/messages/ja/lensTerms.js";
+import * as ko from "../../../src/i18n/messages/ko/lensTerms.js";
 
 const NOTE = { "{value} ({note})": "{value} <{note}>", "{note} {value}": "{note}: {value}" };
 
@@ -41,6 +42,8 @@ describe("spec lines", () => {
 
   it("translates a line of several parts only when it knows them all", () => {
     expect(translate("16 ELEMENTS; f = 50 mm (PATENT)")).toBe("16e; f = 50 mm <P>");
+    /* A wording that contains a separator is found inside a longer line too. */
+    expect(translate("16 ELEMENTS / 13 GROUPS; ALL SPHERICAL / APS-C")).toBe("13g 16e; round / APS-C");
     expect(translate("16 ELEMENTS; NOT QUALIFIED")).toBeNull();
     expect(translate("F/2.8 (stop calibrated)")).toBeNull();
     expect(translate("F/2.8 (design, unverified)")).toBeNull();
@@ -88,7 +91,7 @@ describe("element types", () => {
 });
 
 describe("word lists", () => {
-  const LISTS: Record<TranslationId, Record<"siteTerms" | "viewerTerms", LensTerms>> = { de, ja };
+  const LISTS: Record<TranslationId, Record<"siteTerms" | "viewerTerms", LensTerms>> = { de, ja, ko };
   const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join();
 
   it.each(
