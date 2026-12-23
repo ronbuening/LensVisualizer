@@ -215,7 +215,14 @@ function computeSequentialDistortionReference(
   if (!isFinite(rectilinearScale) || Math.abs(rectilinearScale) < 1e-9) return null;
 
   const projectionReference = distortionProjectionReferenceForLens(L, Math.abs(rectilinearScale), zoomT);
-  const idealFieldRadius = Math.abs(projectionImageHeightForAngle(projectionReference, halfFieldRad));
+  const objectVergence = paraxialObjectVergence(focusT, zoomT, L, aberrationT);
+  let idealEdgeRad = halfFieldRad;
+  if (objectVergence !== 0) {
+    // The field edge is an object point, and its chief ray misses the paraxial pupil centre.
+    const chief = solveChiefRay(geometry.halfFieldDeg, focusT, zoomT, L, geometry, aberrationT);
+    idealEdgeRad = Math.atan(paraxialObjectTangent({ geometry, objectVergence }, chief.yLaunch, chief.uField));
+  }
+  const idealFieldRadius = Math.abs(projectionImageHeightForAngle(projectionReference, idealEdgeRad));
   if (!isFinite(idealFieldRadius) || idealFieldRadius <= 0) return null;
 
   return {
@@ -224,7 +231,7 @@ function computeSequentialDistortionReference(
     edgeImageHeight,
     heightSign: rectilinearScale < 0 ? 1 : -1,
     idealFieldRadius,
-    objectVergence: paraxialObjectVergence(focusT, zoomT, L, aberrationT),
+    objectVergence,
     zPos,
     lastSurfZ,
     imagePlaneZ,
@@ -240,9 +247,12 @@ function computeSequentialDistortionReference(
  * aberration moves the real chief ray off the paraxial pupil centre, which is why this differs from tan(theta) at
  * finite focus; at infinity (vergence 0) the two agree.
  */
-function paraxialObjectTangent(reference: DistortionReference, yLaunch: number, uField: number): number {
-  const vergence = reference.objectVergence;
-  return (yLaunch * vergence - uField) / (1 + reference.geometry.epRatio * vergence);
+function paraxialObjectTangent(
+  { geometry, objectVergence }: Pick<DistortionReference, "geometry" | "objectVergence">,
+  yLaunch: number,
+  uField: number,
+): number {
+  return (yLaunch * objectVergence - uField) / (1 + geometry.epRatio * objectVergence);
 }
 
 /**

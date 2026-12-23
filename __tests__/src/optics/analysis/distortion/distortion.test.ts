@@ -26,7 +26,6 @@ import {
 import {
   computeAnalysisFieldGeometryAtState,
   chiefRayImageHeightAccurateForRuntimeLens as chiefRayImageHeightAccurate,
-  paraxialObjectVergenceForRuntimeLens as paraxialObjectVergence,
   solveChiefRayForRuntimeLens as solveChiefRay,
   traceParaxialRayForRuntimeLens as traceParaxialRay,
 } from "../../../../../src/optics/state/fieldAdapters.js";
@@ -617,9 +616,11 @@ describe("computeDistortionCurve", () => {
         const { paraxialImage } = paraxialImageOfField(macro, 1, sample.fieldAngleDeg, geometry);
         expect(Math.abs(sample.idealHeight / paraxialImage - 1)).toBeLessThan(1e-3);
       }
-      const points = computeDistortionFieldGrid(request).lines.flatMap((line) => line.points);
-      const usable = points.filter((point) => point.usable);
-      expect(usable.length).toBeGreaterThan(0);
+      // The grid's circle ends at the same object point as the curve, so no cell inside it falls beyond the field.
+      const grid = computeDistortionFieldGrid(request);
+      expect(Math.abs(grid.idealFieldRadius / Math.abs(samples.at(-1)!.idealHeight) - 1)).toBeLessThan(1e-4);
+      const usable = grid.lines.flatMap((line) => line.points).filter((point) => point.usable);
+      expect(usable).toHaveLength(90);
       for (const { idealX, idealY, tracedX, tracedY } of usable) {
         expect(tracedX! * idealX + tracedY! * idealY).toBeGreaterThanOrEqual(0);
       }
@@ -769,39 +770,9 @@ describe("computeDistortionFieldGrid", () => {
     expect(edgePoint.usable).toBe(true);
     expect(grid.idealFieldRadius).toBeGreaterThan(0);
 
-    const rectilinearScale = grid.idealFieldRadius / Math.tan((geometry.halfFieldDeg * Math.PI) / 180);
-    const paraxialSlopeX = edgePoint.idealX / rectilinearScale;
-    const paraxialSlopeY = -edgePoint.idealY / rectilinearScale;
-    const paraxialSlope = Math.hypot(paraxialSlopeX, paraxialSlopeY);
-    const pupilCorrection = (angleDeg: number) => {
-      const paraxialYChief = geometry.epRatio * Math.tan((angleDeg * Math.PI) / 180);
-      const solvedYChief = solveChiefRay(angleDeg, focusT, zoomT, L, geometry).yLaunch;
-      return Math.abs(paraxialYChief) > 1e-12 ? solvedYChief / paraxialYChief : 1;
-    };
-    // Aim the chief ray at the object point whose paraxial image is the ideal grid point.
-    const pupilVergence = geometry.epRatio * paraxialObjectVergence(focusT, zoomT, L);
-    let correction = pupilCorrection(Math.min((Math.atan(paraxialSlope) * 180) / Math.PI, geometry.halfFieldDeg));
-    let slopeScale = 1;
-    for (let pass = 0; pass < 4; pass++) {
-      slopeScale = (1 + pupilVergence) / (1 + pupilVergence * correction);
-      correction = pupilCorrection(
-        Math.min((Math.atan(slopeScale * paraxialSlope) * 180) / Math.PI, geometry.halfFieldDeg),
-      );
-    }
-    const fieldSlopeX = paraxialSlopeX * slopeScale;
-    const fieldSlopeY = paraxialSlopeY * slopeScale;
-    const correctedEpRatio = geometry.epRatio * correction;
-    const trace = traceSkewRay(
-      -correctedEpRatio * fieldSlopeX,
-      -correctedEpRatio * fieldSlopeY,
-      fieldSlopeX,
-      fieldSlopeY,
-      focusT,
-      zoomT,
-      currentPhysStopSD,
-      true,
-      L,
-    );
+    // The grid's circle ends at the object point of the half-field chief ray, so the edge point is that ray's image.
+    const chief = solveChiefRay(geometry.halfFieldDeg, focusT, zoomT, L, geometry);
+    const trace = traceSkewRay(-chief.yLaunch, 0, -chief.uField, 0, focusT, zoomT, currentPhysStopSD, true, L);
 
     const lastSurfZ = zPos[L.N - 1];
     const currentImage = skewImagePlaneIntercept(
@@ -825,7 +796,6 @@ describe("computeDistortionFieldGrid", () => {
 
     expect(currentImage).not.toBeNull();
     expect(staleImage).not.toBeNull();
-    // The grid interpolates the pupil correction between solved fields; this check solves it exactly.
     expect(edgePoint.tracedX).toBeCloseTo(currentImage!.x, 5);
     expect(edgePoint.tracedY).toBeCloseTo(-currentImage!.y, 5);
     expect(Math.abs(edgePoint.tracedX! - staleImage!.x)).toBeGreaterThan(1);
