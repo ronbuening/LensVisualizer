@@ -16,9 +16,10 @@ import { ARTICLES, ARTICLE_SERIES } from "../utils/content/homepageContent.js";
 import { H1_STYLE } from "../utils/style/pageStyles.js";
 import { ARTICLE_FEED_PATH } from "../utils/content/feedMetadata.js";
 import { textRun } from "../utils/text.js";
+import { msg } from "../i18n/msg.js";
 
 export default function ArticlesPage() {
-  const seoDescription = `${ARTICLES.length} articles and guides about optical design, lens aberrations, and how camera lenses work.`;
+  const seoDescription = msg("articles.description", { count: ARTICLES.length });
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0 });
@@ -26,21 +27,21 @@ export default function ArticlesPage() {
 
   return (
     <StaticPageShell
-      breadcrumbs={[{ label: "Home", to: "/" }, { label: "Articles" }]}
+      breadcrumbs={[{ label: msg("nav.home"), to: "/" }, { label: msg("nav.articles") }]}
       seo={
         <SEOHead
-          title={`Articles — ${SITE_NAME}`}
+          title={`${msg("nav.articles")} — ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={`${SITE_URL}/articles`}
           jsonLd={[
             collectionPageJsonLd({
-              name: "Articles",
+              name: msg("nav.articles"),
               description: seoDescription,
               url: `${SITE_URL}/articles`,
               route: "/articles",
             }),
             itemListJsonLd({
-              name: "Articles",
+              name: msg("nav.articles"),
               url: `${SITE_URL}/articles`,
               items: ARTICLES.map((article) => ({
                 name: article.title,
@@ -53,17 +54,15 @@ export default function ArticlesPage() {
     >
       {({ theme: t }) => (
         <>
-          <h1 style={H1_STYLE}>All Articles</h1>
+          <h1 style={H1_STYLE}>{msg("articles.heading")}</h1>
           <p style={{ fontSize: "0.875rem", color: t.muted, marginBottom: "2rem" }}>
-            <span>
-              {textRun(ARTICLES.length, " articles and guides about optical design and lens engineering.", " ")}
-            </span>
+            <span>{textRun(msg("articles.intro", { count: ARTICLES.length }), " ")}</span>
             <a
               href={ARTICLE_FEED_PATH}
               type="application/rss+xml"
               style={{ color: t.descLinkColor, textDecoration: "none" }}
             >
-              Subscribe to New Articles
+              {msg("articles.feed")}
             </a>
           </p>
 

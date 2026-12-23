@@ -28,14 +28,6 @@ export const CHANGELOG_TYPE_COLORS: Record<ChangelogEntryType, string> = {
   article: "#aa55cc",
 };
 
-export const CHANGELOG_TYPE_LABELS: Record<ChangelogEntryType, string> = {
-  feature: "new",
-  fix: "fix",
-  lens: "lens",
-  improvement: "improved",
-  article: "article",
-};
-
 /** An ISO day for display, in English unless a page passes its own language (`src/i18n/dates.ts`). */
 export function formatDisplayDate(iso: string, locale = "en-US"): string {
   const d = new Date(iso + "T00:00:00");

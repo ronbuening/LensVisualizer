@@ -90,6 +90,7 @@ mirror, where those URLs get the English 404 page and show English text. To try 
   `pluralize()`, which knows only English. Each language lists exactly its own plural categories: English and German
   use `one` and `other`; Japanese and Korean only `other`.
 - Notes put together from several whole sentences are joined with `sentences`; Japanese sets no space between them.
+  Names listed inside a sentence are joined with `sentenceList`, and dates come from `displayDate` and `displayMonth`.
 - A sentence with a link or a bold term inside it is one message with a placeholder for that element: render the two
   sides from `splitMsg`. `TermSentence` does so for a bold term.
 - Never build an id, anchor, URL value or comparison from translated text. A group with a public `#group-…` anchor
