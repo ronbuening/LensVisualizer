@@ -69,7 +69,7 @@ The patent names the three front glass classes and gives d-line indices and Abbe
 
 ## Focus Mechanism
 
-The patent moves the rear cemented doublet along the axis and holds the front group and L4 fixed. It gives only the infinity prescription and specifies neither a finite-focus state nor the doublet travel. The model therefore represents infinity. Canon’s 14 m minimum focus and 0.057× maximum magnification describe the production lens. [JP S55-100519 A, claim](https://patents.google.com/patent/JPS55100519A/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd235.html)
+The patent moves the rear cemented doublet along the axis and holds the front group and L4 fixed. It gives only the infinity prescription and specifies neither a finite-focus state nor the doublet travel. The model calculates the travel to Canon’s 14 m minimum focus. The doublet moves 39.05 mm toward the image, which leaves 7.15 mm of its 46.20 mm space ahead of the iris. The calculated magnification at 14 m is 0.059×, against Canon’s 0.057× maximum. [JP S55-100519 A, claim](https://patents.google.com/patent/JPS55100519A/en) · [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd235.html)
 
 ## Aperture and Field Coverage
 

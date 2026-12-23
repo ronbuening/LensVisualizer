@@ -14,7 +14,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * patent does not list. Its 7 mm thickness and 1.5 mm gap are read from that small section, and its
  * index and Abbe number are assumed from the front plates in a later Canon patent, US 6,115,188 A. In the
  * parallel light of an infinity subject the plate leaves the image unchanged. The 48 mm drop-in
- * filter behind the iris is omitted. Only the infinity spacings are published.
+ * filter behind the iris is omitted. Only the infinity spacings are published. The travel of the
+ * rear doublet from infinity to 14 m is calculated.
  */
 const LENS_DATA = {
   schema: 2,
@@ -141,16 +142,31 @@ const LENS_DATA = {
     { label: "5", R: 308.032, d: 13.056, sd: 67, medium: 3 },
     { label: "6", R: -1078.832, d: 286.344, sd: 67 },
     { label: "7", R: 46.464, d: 5.136, sd: 25.3, medium: 4 },
-    { label: "8", R: 43.512, d: 22.808, sd: 25.3 },
+    { label: "8", R: 43.512, sd: 25.3 },
     { label: "9", R: 190.448, d: 4.112, sd: 26.3, medium: 5 },
     { label: "10", R: 409.912, d: 3.08, sd: 26.3, medium: 6 },
-    { label: "11", R: 112.184, d: 46.2, sd: 26.3 },
+    { label: "11", R: 112.184, sd: 26.3 },
     { label: "STO", R: "flat", d: 183.272 },
   ],
   focus: {
-    closeFocusM: 1e15,
+    closeFocusM: 14,
+    keyframes: [0, 0.1, 0.2, 0.29, 0.38, 0.47, 0.56, 0.65, 0.74, 0.83, 0.91, 0.99, 1],
     description:
-      "The model is focused at infinity, the only position the patent tabulates. The cemented doublet L5–L6 moves along the axis to focus, with no travel specified. The production lens focuses to 14 m.",
+      "The cemented doublet L5–L6 moves toward the image to focus. Its travel from infinity to 14 m is calculated for a fixed film plane. The iris and the other elements stay in place during focusing.",
+  },
+  gaps: {
+    "8": {
+      label: "D8",
+      values: [
+        [22.808, 26.2481, 29.7775, 33.034, 36.3699, 39.789, 43.2954, 46.8935, 50.5881, 54.3845, 57.8493, 61.4035, 61.8543],
+      ],
+    },
+    "11": {
+      label: "D11",
+      values: [
+        [46.2, 42.7599, 39.2305, 35.974, 32.6381, 29.219, 25.7126, 22.1145, 18.4199, 14.6235, 11.1587, 7.6045, 7.1537],
+      ],
+    },
   },
   aperture: { nominalFNumber: 5.6, fStops: [5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 9 },
   groups: [

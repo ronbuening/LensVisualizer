@@ -104,7 +104,7 @@ Table 6 gives d-line indices and Abbe numbers. The glass equivalents supply esti
 
 ## Focus Mechanism
 
-Example 6 brings closer subjects into focus by moving G2 toward the subject. At a fixed zoom setting this closes the gap to G1 and opens the gap to the iris and G3. The patent gives no near-focus spacings or magnification, so the model covers infinity. Nikon specifies internal focusing by Silent Wave Motor, a 0.45 m minimum focus distance throughout the zoom range and a maximum reproduction ratio of 0.24×. [Nikon instruction manual, English Specifications](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/DX/AFSDX18-135.pdf) · [Nikon product specifications](https://www.nikonusa.com/p/af-s-dx-zoom-nikkor-18-135mm-f35-56g-if-ed/2162/overview)
+Example 6 brings closer subjects into focus by moving G2 toward the subject. At a fixed zoom setting this closes the gap to G1 and opens the gap to the iris and G3. The patent gives no near-focus spacings or magnification. The model calculates G2's travel to Nikon's 0.45 m minimum focus distance, which applies throughout the zoom range. It is 1.07 mm at wide and 5.68 mm at telephoto. The calculated reproduction ratio at 0.45 m is 0.235× at telephoto, against Nikon's maximum of 0.24×. Nikon specifies internal focusing by Silent Wave Motor. [Nikon instruction manual, English Specifications](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/DX/AFSDX18-135.pdf) · [Nikon product specifications](https://www.nikonusa.com/p/af-s-dx-zoom-nikkor-18-135mm-f35-56g-if-ed/2162/overview)
 
 ## Aspherical Surfaces
 

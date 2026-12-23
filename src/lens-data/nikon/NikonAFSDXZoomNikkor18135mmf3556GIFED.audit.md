@@ -28,6 +28,7 @@ Table 6 gives the full fields as 80.7°, 32.0° and 12.6°. Fig. 12 labels the a
 - **Clear radii.** Nikon's wide-end optical section supplies the rim readings. The radius at S13 is 9.4 mm, 0.1 mm inside the drawn edge, because S12 and S13 meet at about 9.5 mm. L21 and L22 nearly touch at the rim, with about 0.15 mm of air between S8 and S9. The S12–S13 gap leaves about 0.009 mm at the shared rim. The model permits surface sag into 98% of the axial gap to retain these drawn clear apertures. Both bonded resin layers follow their substrates' front rim readings. Nikon draws a narrow vertical flat outside the curve at S10, S13, S20 and S21. The model draws these as opaque edges out to 10.5, 9.8, 7.7 and 8.0 mm. [Nikon, _NIKKOR Lenses_, 17 October 2006, p. 10 (PDF p. 6)](https://www.nikonusa.com/fileuploads/pdfs/Nikkor%20lens%20Broch_061017.pdf#page=6)
 - **Iris opening.** The iris location is printed. The radius follows the entrance pupil required by the f-number, giving 6.33, 6.70 and 7.05 mm at the three printed stations.
 - **Zoom spacings and back focus.** The 18.5, 50 and 131 mm stations retain the 12 printed spacings. The other 24 stations and all back-focus values are calculated with the image plane fixed and D19 + D23 held at 15.37 mm, which ties G3 to G5. The paraxial image-plane residual is about 0.00005 mm or less at the stations and reaches 0.0192 mm between stations. In this calculated path G2 initially moves 0.66 mm toward the image and reverses at 22.1 mm. Near wide, G1, G2 and the linked G3–G5 unit otherwise shift focus in the same direction, and G4 cannot compensate while the G3–G4 gap opens. Fig. 11's undimensioned arrow curves the same way. [US 7,280,286 B2, Example 6](https://patents.google.com/patent/US7280286B2/en#description)
+- **Focus.** Fifteen finite positions at each zoom station are calculated by moving G2 alone toward the subject, with the nearest subject at Nikon's 0.45 m. The rounded positions hold paraxial focus to 0.0003 mm. Between them the largest residual is 0.028 mm.
 - **Glass dispersion.** Nine glass types have catalog equivalents within 0.00001 in nd and 0.11 in νd. Both resin layers use the published nd and νd with no named equivalent. Nikon's section supports the inferred ED designation at L51.
 
 ## Product Identification
@@ -49,6 +50,6 @@ The optical table is reproduced as printed. The catalog gives Nikon's 18–135 m
 
 ## Remaining Questions
 
-- The patent gives G2's direction of travel for focusing but no near-focus spacings or travel. The model covers infinity.
+- The patent gives G2's direction of travel for focusing but no near-focus spacings or travel. The modeled travel to 0.45 m is calculated, and no published figure is available to check it.
 - The exact factory zoom path between the printed stations, clear-aperture dimensions and measured corner illumination are undocumented.
 - The production glass suppliers, resin identity and measured resin dispersion are undocumented.
