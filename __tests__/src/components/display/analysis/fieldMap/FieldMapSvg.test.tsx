@@ -47,7 +47,13 @@ import Gregorian from "../../../../../../src/lens-data/reference/ReferenceGregor
 import ReflexNikkorRaw from "../../../../../../src/lens-data/nikon/NikonReflexNikkor500mmf8New.data.js";
 import MinoltaRfRaw from "../../../../../../src/lens-data/minolta/Minolta250mmf56RF.data.js";
 import { installMatchMediaMock } from "../../../../../testUtils.js";
-import { analysisRequestAt, analysisRequestForLens, build } from "../../../../optics/testLensFixtures.js";
+import { constructionFixtureData } from "../../../../optics/constructionFixtures.js";
+import {
+  analysisRequestAt,
+  analysisRequestForLens,
+  build,
+  buildImageGapFocusLens,
+} from "../../../../optics/testLensFixtures.js";
 
 const mtfWorker = vi.hoisted(() => ({ result: null as MtfResult | null, compute: vi.fn() }));
 vi.mock("../../../../../../src/components/hooks/useMtfComputation.js", () => ({
@@ -378,6 +384,25 @@ describe("folded Field Map layers", () => {
     fireEvent.change(screen.getByLabelText("Color"), { target: { value: "illumination" } });
     expect(screen.getByText(/75% omitted \(R\/G\/B\/V incomplete\); 100% omitted/)).toBeTruthy();
     expect(screen.getByText(/relative illumination needs both annulus reference rays to reach the image/)).toBeTruthy();
+  });
+
+  it("notes the infinity object beside a near-focused annular stop on a refractive path", () => {
+    const data = constructionFixtureData(buildImageGapFocusLens([47.54, 49]));
+    const L = build({
+      ...data,
+      surfaces: data.surfaces.map((surface) => (surface.label === "STO" ? { ...surface, sd: 5, innerSd: 1 } : surface)),
+    });
+    expect(L.isFoldedOptics).toBe(false);
+    const notes = (focusT: number) => {
+      const props = mapInput(L, analysisRequestAt(L, { focusT }));
+      const { result } = renderHook(() => useFieldMapLayers(props, ["illumination", "unvignetted"], 30));
+      return result.current.layers.map((layer) => {
+        expect(layer?.profile).not.toBeNull();
+        return layer?.note;
+      });
+    };
+    expect(notes(0)).toEqual([null, null]);
+    for (const note of notes(1)) expect(note).toContain("traced with an object at infinity");
   });
 
   it("reports the last measured share and the complete-pair limit separately", () => {

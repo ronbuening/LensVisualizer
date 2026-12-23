@@ -1,6 +1,7 @@
 /** Reader-facing coverage notes shared by the Vignetting tab and Field Map. */
 
 import type {
+  InfinityObjectReason,
   RelativeIlluminationUnavailableReason,
   VignettingCurve,
   VignettingCurveUnavailableReason,
@@ -37,6 +38,22 @@ const DESIGN_FIELD_UNAVAILABLE: Partial<typeof FIELD_UNAVAILABLE> = {
   "no-image-point": "relative illumination needs an image point and exit pupil",
   "axis-unavailable": "normalization needs a measured axial beam",
 };
+
+/** Shown at close focus where the moved-lens analyses still launch parallel rays. */
+export const MOVED_INFINITY_OBJECT_NOTE =
+  "With lens movements applied, vignetting still traces an object at infinity, so corner light at this focus distance is approximate.";
+
+const INFINITY_OBJECT_NOTE: Record<InfinityObjectReason, string> = {
+  "design-path":
+    "Mirror and centrally obstructed lenses are still traced with an object at infinity, so corner light at this focus distance is approximate.",
+  "no-real-object":
+    "The modeled spacings bring no real object into focus at this setting, so vignetting is traced with an object at infinity and corner light is approximate.",
+};
+
+/** Shown at close focus while the rays still come from infinity; null when the curve's launch matches the focus. */
+export function vignettingObjectNote(curve: VignettingCurve): string | null {
+  return curve.infinityObjectReason ? INFINITY_OBJECT_NOTE[curve.infinityObjectReason] : null;
+}
 
 /** Describe why the stop lattice could not draw the curve. */
 export function vignettingUnavailableNote(curve: VignettingCurve): string {

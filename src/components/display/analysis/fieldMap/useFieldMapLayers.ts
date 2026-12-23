@@ -10,6 +10,7 @@ import {
   analysisSectionAvailability,
   createAnalysisRequest,
   fieldMapShiftGeometry,
+  isFocusedNear,
   radialProfile,
   type AnalysisComputationContext,
   type FieldMapShiftProfile,
@@ -32,8 +33,10 @@ import { formatLateralColorCoverage } from "../chromaticChartUtils.js";
 import {
   annulusCoverageReason,
   formatAnnulusCoverage,
+  MOVED_INFINITY_OBJECT_NOTE,
   vignettingAnnulusCoverage,
   vignettingCoverageNote,
+  vignettingObjectNote,
   vignettingUnavailableNote,
 } from "../vignettingCoverage.js";
 import { mtfValueVisible } from "../mtf/mtfPresentation.js";
@@ -301,7 +304,10 @@ export default function useFieldMapLayers(
       }
       case "illumination":
       case "unvignetted": {
-        if (moved) return shifted(shiftVignetting, metric.id);
+        if (moved) {
+          const layer = shifted(shiftVignetting, metric.id);
+          return layer.profile && isFocusedNear(preparedState) ? { ...layer, note: MOVED_INFINITY_OBJECT_NOTE } : layer;
+        }
         const curve = vignetting.data;
         if (curve && !curve.available) {
           return unavailable(L.isFoldedOptics ? vignettingUnavailableNote(curve) : NO_USABLE_SAMPLES);
@@ -316,7 +322,11 @@ export default function useFieldMapLayers(
             ? vignettingFieldMapProfile(curve, distortionResult, measure, L.isFoldedOptics)
             : undefined;
         const pending = vignetting.pending || distortion.pending;
-        if (!L.isFoldedOptics || !curve || !profile) return drawn(profile, pending);
+        if (!L.isFoldedOptics || !curve || !profile) {
+          const layer = drawn(profile, pending);
+          const objectNote = curve && profile ? vignettingObjectNote(curve) : null;
+          return { ...layer, note: [layer.note, objectNote].filter(Boolean).join(" ") || null };
+        }
         const note = vignettingCoverageNote(curve, metric.id === "illumination");
         const coverage = vignettingAnnulusCoverage(
           curve,
@@ -337,7 +347,7 @@ export default function useFieldMapLayers(
             : (formatAnnulusCoverage(coverage) ?? referenceLimit);
         return {
           ...layer,
-          note: [measured, coverageNote, note].filter(Boolean).join(" ") || layer.note,
+          note: [measured, coverageNote, note, vignettingObjectNote(curve)].filter(Boolean).join(" ") || layer.note,
         };
       }
       case "distortion": {
