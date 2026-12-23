@@ -22,14 +22,14 @@ The twelve radii, ten fixed spacings, both values of the variable spacing $d_8$,
 | Magnification at the printed near conjugate |      −1.0 |             −1.0001 at the paraxial image |
 | Near paraxial image behind the film         |         — |                                 0.1255 mm |
 
-The fixed film plane is 41.1398 mm behind r12. At the printed 1:1 position the paraxial image is 41.2653 mm behind r12. The on-axis curves in Figs. 2–3 are consistent with nearly the same plotted film plane at both distances. The axial marginal rays and the chief ray to the 21.65 mm format corner clear the glass at all 43 positions. At full aperture, about 46% of the stop area transmits to that corner at infinity and 50% at the 1:1 position. The paraxial working aperture at 1:1 is f/5.80. [Patent, Figs. 2–3](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
+The fixed film plane is 41.1398 mm behind r12. At the printed 1:1 position the paraxial image is 41.2653 mm behind r12. The on-axis curves in Figs. 2–3 are consistent with nearly the same plotted film plane at both distances. The axial marginal rays and the chief ray to the 21.65 mm format corner clear the glass at all 43 positions. At full aperture, about 46% of the stop area transmits to that corner at infinity and, traced from the finite object, 50% at the 1:1 position. The paraxial working aperture at 1:1 is f/5.80. [Patent, Figs. 2–3](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
 
 ## Values Not Printed in the Patent
 
 - **Clear radii.** L1 follows the drawn rim at 21.4 mm. Figure 1 shows L2–L5 at approximately 11.66, 12.25, 12.89 and 12.14 mm. Those outlines are inside the f/2.8 axial beam. The corresponding clear radii are 14.0, 14.65, 15.1 and 13.7 mm. L6 is drawn at about 12.25 mm. The model uses 13.5 mm to pass the corner chief ray at 1:1. [Patent, Fig. 1](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
 - **Aperture.** The printed iris position gives iris-to-r9 gaps of 3.50 and 68.87 mm at infinity and life size. The 13.74 mm iris radius is calculated from f/2.8 at infinity.
 - **Intermediate focus.** The two printed positions bound 41 calculated spacings. Each follows the paraxial image plane at the corresponding reciprocal subject-to-film distance, with the plane offset interpolated between the printed endpoints. The largest deviation between neighboring positions is 0.01985 mm after rounding the spacings. Forty intermediate positions leave a deviation above 0.02 mm.
-- **Dispersion curves.** Hoya FD60 (L2), Hoya NBFD11 (L3) and Ohara S-LAM59 (L6) match their printed pairs within 0.0001 in index and 0.15 in Abbe number. The Abbe number for Hoya TAF1 is 49.63 against the 49.20 printed for L1 and L4. The index for Hoya E-FD15 is 1.69895 against the 1.69835 printed for L5. Those three elements use dispersion estimated from their printed pairs.
+- **Dispersion curves.** Hoya FD60 (L2), Hoya NBFD11 (L3) and Sumita LAFN2 (L6) match their printed pairs within 0.0001 in index and 0.15 in Abbe number. The Abbe number for Hoya TAF1 is 49.63 against the 49.20 printed for L1 and L4. The index for Hoya E-FD15 is 1.69895 against the 1.69835 printed for L5. Those three elements use dispersion estimated from their printed pairs.
 
 ## Product Identification
 
@@ -42,5 +42,6 @@ The patent's 103.98 mm statement and the prescription's 104.10 mm calculation di
 ## Remaining Questions
 
 - The production prescription, factory clear diameters, diaphragm geometry and focusing cam profile remain undocumented.
+- At infinity the traced meridional focus at full field is about +0.02 mm from the film plane, where Fig. 2 shows about −0.08 mm. The sagittal curve, the axial curve and the distortion agree with the figure. No single printed value accounts for the difference.
 - The cause of the focal-length difference, the three mismatched entries in Kiron's distance table and the original glass melts remain unknown.
 - The inventor's given-name reading is unconfirmed.

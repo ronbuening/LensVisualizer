@@ -54,13 +54,13 @@ The first element of the fixed rear group faces its concave side toward the iris
 
 ### L6 · Negative meniscus
 
-$n_d = 1.69700$, $\nu_d = 48.50$. Ohara S-LAM59 equivalent. $f = -94.96$ mm.
+$n_d = 1.69700$, $\nu_d = 48.50$. Sumita LAFN2 equivalent. $f = -94.96$ mm.
 
 The last meniscus faces its concave side toward the subject. Its diverging power makes the fixed rear group negative overall.
 
 ## Glass Identification
 
-Table 1 supplies helium d-line indices and Abbe numbers for all six singlets. Hoya FD60 and NBFD11 and Ohara S-LAM59 match the printed pairs for L2, L3 and L6 closely enough to supply dispersion curves. The other three elements use dispersion estimated from their printed values. The original glass suppliers and melts remain unknown. [Patent, pp. 2–4](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
+Table 1 supplies helium d-line indices and Abbe numbers for all six singlets. Hoya FD60 and NBFD11 and Sumita LAFN2 match the printed pairs for L2, L3 and L6 closely enough to supply dispersion curves. The other three elements use dispersion estimated from their printed values. The original glass suppliers and melts remain unknown. [Patent, pp. 2–4](https://worldwide.espacenet.com/patent/search?q=pn%3DJPS6167815A)
 
 ## Focus Mechanism
 
