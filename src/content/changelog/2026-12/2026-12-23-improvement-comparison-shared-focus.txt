@@ -1,0 +1,1 @@
+Improved comparison mode: both lenses now focus on the same shared distance
