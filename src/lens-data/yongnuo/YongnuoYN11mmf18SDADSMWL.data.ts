@@ -49,7 +49,7 @@ const LENS_DATA = {
         printed: 1.49,
         applied: 1.487,
         evidence: ["source-summary", "aberration-figure"],
-        note: "G5 and G9 print the same Abbe number, 70.42, with indices of 1.490 and 1.487. The pair 1.487/70.42 is CDGM H-QK3L (1.48749/70.44), which rounds to 1.49 at two decimals. With 1.490, the tangential field curve at the edge of the field lies at −0.237 mm. Fig. 3 draws it at about −0.003 mm, and 1.487 together with the corrected G8 gives −0.031 mm.",
+        note: "G5 and G9 print the same Abbe number, 70.42, with indices of 1.490 and 1.487. The pair 1.487/70.42 is CDGM H-QK3L (1.48749/70.44), which rounds to 1.49 at two decimals. Fig. 3 draws the tangential field curve at the edge of the field at about −0.003 mm. With G8 corrected, 1.490 gives −0.237 mm and 1.487 gives −0.031 mm. Of the four combinations of printed and corrected indices only the corrected pair fits Fig. 3. The focal lengths in Table 2 reject the printed pair (11.299 mm against 11.35 mm at infinity) and accept the corrected one (11.366 mm).",
       },
       {
         status: "corrected",
@@ -58,7 +58,11 @@ const LENS_DATA = {
         printed: 1.44,
         applied: 1.438,
         evidence: ["source-summary", "aberration-figure"],
-        note: "CDGM H-FK95N (1.43780/94.52) matches the printed Abbe number of 94.58 and rounds to 1.44 at two decimals. With both printed indices the focal lengths are 11.312, 11.265 and 11.180 mm against the 11.35, 11.302 and 11.216 mm in Table 2. With both corrections they are 11.366, 11.318 and 11.233 mm, and paraxial focus at infinity moves from −0.084 to +0.025 mm. Fig. 2 draws it at about +0.002 mm.",
+        note: "CDGM H-FK95N (1.43780/94.52) matches the printed Abbe number of 94.58 and rounds to 1.44 at two decimals. With both printed indices the focal lengths are 11.299, 11.251 and 11.166 mm against the 11.35, 11.302 and 11.216 mm in Table 2. With both corrections they are 11.366, 11.318 and 11.233 mm, and paraxial focus at infinity moves from −0.122 to +0.025 mm. Fig. 2 draws it at about +0.002 mm.",
+      },
+      {
+        status: "unresolved",
+        note: "Table 1 numbers its rows 10 and 12 and prints no row 11. A lost row with 0.100 mm of air would explain several small differences. With that air and unrounded catalog indices, the trace fits both field curves in Fig. 3 to 0.001 mm, gives e-line focal lengths of 11.350, 11.302 and 11.216 mm as in Table 2, and places the nearest object exactly 150.0 mm from the image. With the three-decimal indices of the table the extra air brings no improvement, so the model keeps the printed 2.3 mm.",
       },
     ],
   },

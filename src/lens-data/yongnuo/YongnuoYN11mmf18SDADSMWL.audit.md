@@ -6,7 +6,7 @@ CN 219085216 U, _Wide-angle lens_, filed 7 February 2023 and published as a util
 
 ## Transcription Check
 
-The source comparison matched all 80 printed values for S1–S21 in Table 1 and in Tables 3 and 4 before applying the two index corrections below. The cover plate and the gaps and object distances in Table 2 also match. Table 1 skips surface 11 and gives the iris as surface 15. The four aspheric faces use the radii, conic constants and coefficients in Tables 3 and 4. The source specifies the d line for indices and Abbe numbers.
+The source comparison matched all 80 printed values for S1–S21 in Table 1 and in Tables 3 and 4 before applying the two index corrections below. The cover plate and the gaps and object distances in Table 2 also match. Table 1 prints no row 11 (see Remaining Questions) and gives the iris as surface 15. The four aspheric faces use the radii, conic constants and coefficients in Tables 3 and 4. The source specifies the d line for indices and Abbe numbers.
 
 The image-side section is 15.233 mm of air after G10, 2.000 mm of cover glass at $n_d = 1.520$ and $\nu_d = 64.2$, and 1.000 mm of air to the image plane. This gives 18.233 mm of physical back clearance from G10 and an 80.013 mm total track.
 
@@ -49,3 +49,13 @@ Yongnuo’s section shows ten elements in nine groups, the G6–G7 doublet next 
 ## Remaining Questions
 
 The production glass suppliers and clear diameters remain unknown. The relationship to the production prescription is based on the published construction and specifications. Agreement with Yongnuo’s MTF curves has yet to be established.
+
+Table 1 numbers its rows 10 and 12. A lost row 11 with 0.100 mm of air is likely. The check uses unrounded catalog indices for all elements:
+
+| Air added after S10 | Fig. 3 misfit, sagittal / tangential (mm RMS) | e-line focal lengths (mm)    |
+| ------------------- | --------------------------------------------- | ---------------------------- |
+| none                | 0.014 / 0.071                                 | 11.347, 11.299, 11.213       |
+| 0.100 mm            | 0.0009 / 0.0010                               | 11.3504, 11.3024, 11.2161    |
+| Table 2, printed    |                                               | 11.35, 11.302, 11.216        |
+
+The nearest object distance plus the longer track is 150.000 mm, and Fig. 1 draws the space from S10 to S12 at 2.37 ± 0.03 mm. The same air in any other space fits worse. The patent does not say that its focal lengths are e-line values, and with the three-decimal indices of Table 1 the added air brings no improvement. The printed 2.3 mm therefore stays, and the gap is recorded as an unresolved erratum.
