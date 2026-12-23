@@ -24,7 +24,7 @@ import { canonicalPagePath } from "../../utils/seo/siteUrls.js";
 import useDismissableDropdown from "../hooks/useDismissableDropdown.js";
 
 /** Each language's own name. */
-const LANGUAGE_NAMES: Record<LocaleId, string> = { en: "English", de: "Deutsch", ja: "日本語" };
+const LANGUAGE_NAMES: Record<LocaleId, string> = { en: "English", de: "Deutsch", ja: "日本語", ko: "한국어" };
 
 const LISTED = LOCALES.filter((id) => id === LOCALE || id === DEFAULT_LOCALE || OFFERED_TRANSLATIONS.includes(id));
 

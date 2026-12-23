@@ -28,6 +28,9 @@ const isSymbolic = (text: string) =>
 
 const NUMBER = /\d+(?:[.,]\d+)*(?:\s?[-–]\s?\d+(?:[.,]\d+)*)?/g;
 
+/** What stands between the parts of a spec line, the strongest first. Inside parentheses it separates nothing. */
+const SEPARATORS = [/(;\s)(?![^()]*\))/, /(,\s|\s[+·]\s)(?![^()]*\))/, /(\s\/\s)(?![^()]*\))/];
+
 /** Reduce the ways of writing one wording to one: letter case, the hyphen of a compound, the multiplication sign. */
 export function normalizeWording(text: string): string {
   return text
@@ -96,13 +99,18 @@ export function createSpecTranslation(terms: LensTerms): (spec: string) => strin
     return terms["{note} {value}"].replace("{note}", lookup(`(${found.note})`)!).replace("{value}", () => value);
   }
 
-  return (spec) => {
-    const whole = part(spec);
-    if (whole !== null) return whole;
-    /* The separators, which stand between the parts, are kept. One inside parentheses separates nothing. */
-    const parts = spec.split(/(\s[/+·]\s|[;,]\s)(?![^()]*\))/).map((text, at) => (at % 2 === 0 ? part(text) : text));
+  /**
+   * Translate a text whole or, when that wording is not listed, part by part. It is divided at its strongest separator
+   * first, so "14 elements / 11 groups; 2 ED" is not cut inside a wording that names both counts. The separators are kept.
+   */
+  function divided(text: string, level = 0): string | null {
+    const whole = part(text);
+    if (whole !== null || level === SEPARATORS.length) return whole;
+    const parts = text.split(SEPARATORS[level]).map((piece, at) => (at % 2 === 0 ? divided(piece, level + 1) : piece));
     return parts.includes(null) ? null : parts.join("");
-  };
+  }
+
+  return (spec) => divided(spec);
 }
 
 /** A lookup's result as a term: the English text, marked as English, when there is none. */

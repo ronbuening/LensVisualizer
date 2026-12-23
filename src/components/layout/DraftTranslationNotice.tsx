@@ -2,22 +2,29 @@
  * DraftTranslationNotice — tells readers of an unreviewed translation that it is a draft.
  *
  * Shown above every page of a language that is not yet in INDEXED_TRANSLATIONS, so listing a language there after its
- * review also removes the notice. It scrolls away with the page and stays closed on a device once closed.
+ * review also removes the notice. It scrolls away with the page. A reader can close it, and it comes back after 24 hours.
  */
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { DEFAULT_LOCALE, INDEXED_TRANSLATIONS } from "../../i18n/locales.js";
 import { msg } from "../../i18n/msg.js";
 import { LOCALE } from "../../i18n/pageLocale.js";
-import { dismissDraftNotice, isDraftNoticeDismissed } from "../../utils/state/draftNoticePreference.js";
+import { DRAFT_NOTICE_PAUSE_MS, draftNoticePause, pauseDraftNotice } from "../../utils/state/draftNoticePreference.js";
 import { NOTICE_HEIGHT_PROPERTY } from "../../utils/style/styles.js";
 
 const IS_DRAFT = LOCALE !== DEFAULT_LOCALE && !INDEXED_TRANSLATIONS.includes(LOCALE);
 
 export default function DraftTranslationNotice() {
   /* The client mounts with createRoot, not hydration, so its first render may differ from the prerendered notice. */
-  const [dismissed, setDismissed] = useState(() => isDraftNoticeDismissed(LOCALE));
+  const [dismissed, setDismissed] = useState(() => draftNoticePause(LOCALE) > 0);
   const notice = useRef<HTMLElement>(null);
+
+  /* A page can stay open for longer than the pause. */
+  useEffect(() => {
+    if (!dismissed) return;
+    const timer = setTimeout(() => setDismissed(false), draftNoticePause(LOCALE) || DRAFT_NOTICE_PAUSE_MS);
+    return () => clearTimeout(timer);
+  }, [dismissed]);
 
   /* The viewer fills the window without scrolling, so it has to know how much of the window the notice takes. */
   useLayoutEffect(() => {
@@ -57,7 +64,7 @@ export default function DraftTranslationNotice() {
       <button
         type="button"
         onClick={() => {
-          dismissDraftNotice(LOCALE);
+          pauseDraftNotice(LOCALE);
           setDismissed(true);
         }}
         style={{

@@ -1,0 +1,132 @@
+import type { TranslationOf } from "../../types.js";
+import type { coma as source } from "../en/coma.js";
+
+export const coma = {
+  "coma.detailField": "광선 팬 화면 위치",
+  "coma.detailFieldLabel": "상세 코마수차 광선 팬의 화면 위치",
+  "coma.detailDefault": "기본",
+  "coma.detailDefaultTitle": "이 렌즈의 데이터에 지정된 축외 화면 위치 사용({field})",
+  "coma.detailFieldTitle": "현재 반화각의 {field} 위치 사용",
+  "coma.detailDefaultIs": "기본 {field}",
+  "coma.unavailable": "틸트·시프트를 반영한 코마수차 분석을 사용할 수 없습니다.",
+  "coma.noteAnnulus":
+    "코마수차의 중심은 고리 영역의 기준 존에서 서로 마주 보는 두 광선이 상면에 도달한 위치의 평균입니다. 두 기준 광선 중 하나라도 잃는 화면 위치는 계산할 수 없습니다.",
+  "coma.noteOffPath": "설계 광로를 벗어난 광선은 광로 이탈로 분류해 제외합니다.",
+  "coma.noteBlocker":
+    "모델은 데이터에 지정된 차폐판을 중앙 차폐로 사용합니다. 실제 부경이라면 막았을 광선이 광로 이탈로 제외될 수 있습니다.",
+  "coma.noteInfinity": "이 초점 설정에서도 물체는 여전히 무한대에 있습니다. 광선 팬과 스폿에는 디포커스가 포함됩니다.",
+  "coma.spots.title": "주광선 기준 스폿",
+  "coma.spots.titleAnnulus": "고리 영역 기준 스폿",
+  "coma.spots.helpLabel": "스폿 도움말",
+  "coma.spots.helpAnnulus":
+    "추적한 각 스폿은 고리 영역의 기준 광선이 상면에 도달한 위치의 평균을 기준으로 표시합니다. 모식도는 추적한 스폿의 크기를 사용합니다.",
+  "coma.spots.help":
+    "추적 그림은 대표 화면 위치마다 실제 구경 조리개 위에 고르게 놓은 일정한 원형 배열의 점을 지나는 광선을 추적하고(광선 조준(ray aiming)을 켠 OpticStudio나 CODE V와 같은 방식), 상면 도달점을 주광선 기준으로 표시합니다. 이 실제 광선 스폿에는 코마수차 외에 디포커스, 비점수차, 광선 잘림, 고차 수차도 포함됩니다. 모식도는 별도의 추적이 아니라, 눈으로 비교할 수 있도록 측정한 스폿의 크기를 교과서적인 코마 형태로 바꾼 것입니다.",
+  "coma.spots.introAnnulus": "추적한 스폿은 계산에 사용한 고리 영역을 모식도와 같은 축척으로 나타냅니다.",
+  "coma.spots.intro":
+    "왼쪽: 주광선 기준의 실제 광선 스폿. 탄젠셜과 새지털의 축척이 같으며 무게중심과 RMS 반경을 함께 표시합니다. 오른쪽: 같은 축척에 맞춘 코마수차 모식도.",
+  "coma.spots.traced": "추적한 실제 광선 스폿",
+  "coma.spots.schematic": "비교용 코마수차 모식도",
+  "coma.spots.outerSummary": "화면 위치 {field}의 외곽 스폿 요약",
+  "coma.spots.rangeTitle": "모든 추적 그림과 모식도의 축척을 맞추는 공통 정사각형 범위의 절반.",
+  "coma.spots.range": "범위",
+  "coma.spots.rmsTitle": "유효한 가장 바깥쪽 화면 위치에서, 추적한 스폿의 무게중심에 대한 가중 RMS 반경.",
+  "coma.spots.rms": "외곽 RMS",
+  "coma.spots.tTitleAnnulus": "유효한 가장 바깥쪽 화면 위치에서, 고리 영역 기준 스폿의 탄젠셜 방향 폭.",
+  "coma.spots.tTitle": "유효한 가장 바깥쪽 화면 위치에서, 주광선 기준 스폿의 탄젠셜 방향 폭.",
+  "coma.spots.tSpan": "T 폭",
+  "coma.spots.sTitleAnnulus": "유효한 가장 바깥쪽 화면 위치에서, 고리 영역 기준 스폿의 새지털 방향 폭.",
+  "coma.spots.sTitle": "유효한 가장 바깥쪽 화면 위치에서, 주광선 기준 스폿의 새지털 방향 폭.",
+  "coma.spots.sSpan": "S 폭",
+  "coma.spots.tailTitle":
+    "유효한 가장 바깥쪽 화면 위치에서 꼬리가 치우친 방향. 추적한 스폿의 무게중심 양쪽에서 탄젠셜 방향의 길이를 비교해 구합니다.",
+  "coma.spots.tail": "외곽 꼬리",
+  "coma.spots.ratioTitle":
+    "유효한 가장 바깥쪽 화면 위치에서, 추적한 스폿의 탄젠셜 폭에 대한 새지털 폭의 비. 값이 작을수록 코마 형태가 길쭉합니다.",
+  "coma.spots.ratio": "외곽 S/T",
+  "coma.spots.unusable": "이 렌즈 상태에서는 유효한 실제 광선 스폿 다이어그램을 계산할 수 없습니다.",
+  "coma.tail.edge": "주변부 쪽",
+  "coma.tail.center": "중심 쪽",
+  "coma.tail.balanced": "치우침 없음",
+  "coma.tile.obstructed": "차폐 {count} / {total}",
+  "coma.tile.offPath": "광로 이탈 {stray} · 잘림 {clipped}",
+  "coma.tile.offPathUnaimed": "광로 이탈 {stray} · 잘림 {clipped} · 조준 실패 {unaimed}",
+  "coma.tile.annulus": "고리 영역 기준",
+  "coma.tile.chief": "주광선 중심",
+  "coma.tile.height": "상고(mm)",
+  "coma.tile.traced1": "추적한",
+  "coma.tile.traced2": "실제 광선 스폿",
+  "coma.tile.schematic1": "코마수차",
+  "coma.tile.schematic2": "모식도",
+  "coma.key.crosshair": "십자선",
+  "coma.key.annulus": "고리 영역 기준",
+  "coma.key.chief": "주광선 기준",
+  "coma.key.diamond": "마름모",
+  "coma.key.centroid": "무게중심",
+  "coma.key.circle": "원",
+  "coma.key.rms": "RMS 반경",
+  "coma.key.dot": "점 크기·농도",
+  "coma.key.weight": "샘플 가중치",
+  "coma.key.outline": "윤곽선",
+  "coma.key.footprint": "스폿 모식도",
+  "coma.key.axes": "새지털(가로) / 탄젠셜(세로)",
+  "coma.key.scaleAnnulus": "고리 영역 기준에서의 거리(mm)",
+  "coma.key.scaleChief": "주광선에서의 거리(mm)",
+  "coma.grid.tracedAnnulus":
+    "고리 영역 기준의 실제 광선 스폿 모음. 각 그림은 투과한 샘플을 공통 정사각형 축척으로 나타냅니다.",
+  "coma.grid.traced":
+    "주광선 기준의 실제 광선 스폿 모음. 각 그림은 실제 조리개 위에 일정한 원형 배열로 놓은 점을 지나는 광선을 추적하고, 주광선을 기준으로 한 탄젠셜과 새지털 상고를 공통 정사각형 축척으로 나타냅니다.",
+  "coma.grid.schematic":
+    "비교용 코마수차 모식도 모음. 각 그림은 추적한 스폿의 크기를 같은 공통 정사각형 축척의 교과서적인 코마 형태로 바꾼 것입니다.",
+  "coma.grid.meridionalAnnulus": "고리 영역 기준을 중심으로 한 자오면 광선 팬 미리보기.",
+  "coma.grid.meridional":
+    "대표 화면 위치의 자오면 광선 팬 미리보기. 각 그림은 주광선을 중심으로 한 축외 광선의 퍼짐이며, 완전한 2차원 스폿 다이어그램이 아닙니다.",
+  "coma.grid.pupilAxis": "실제 조리개상의 동공 좌표(−1 ~ +1)",
+  "coma.fanT.title": "탄젠셜 광선 팬",
+  "coma.fanT.helpLabel": "탄젠셜 광선 팬 도움말",
+  "coma.fanT.helpAnnulus":
+    "고리 영역 기준에 대한 탄젠셜 방향의 상 위치 y를 실제 구경 조리개상의 위치에 따라 나타냅니다.",
+  "coma.fanT.helpFolded": "추적한 주광선에 대한 탄젠셜 방향의 상 위치 y를 실제 구경 조리개상의 위치에 따라 나타냅니다.",
+  "coma.fanT.help":
+    "선택한 축외 화면 위치의 탄젠셜 광선 팬입니다. 주광선에 대한 상 위치 y를 탄젠셜 동공 좌표에 따라 나타낸 1차원 횡수차 그래프입니다. 코마수차와 같은 비대칭을 파악하는 데 도움이 되지만, 완전한 2차원 스폿 다이어그램이나 순수한 자이델 코마 계수는 아닙니다. 동공 좌표는 실제 구경 조리개 위에 고르게 놓은 위치입니다(광선 조준(ray aiming)을 켠 OpticStudio나 CODE V와 같은 방식). 아래쪽 눈금은 다른 개구에서 비네팅된 광선을 표시합니다.",
+  "coma.fanT.introAnnulus": "고리 영역의 기준 광선이 상면에 도달한 위치의 평균을 기준으로 한 탄젠셜 방향 도달 위치.",
+  "coma.fanT.intro":
+    "선택한 화면 위치에서 축외 광선으로 동공을 자오면 방향으로 조밀하게 훑은 탄젠셜 광선 팬입니다. 값은 추적한 주광선을 기준으로 하므로, 0의 선은 화면상의 절대 높이가 아니라 주광선의 도달 위치입니다.",
+  "coma.fanT.spanAnnulus": "유효한 샘플 전체의 탄젠셜 광선 팬 폭.",
+  "coma.fanT.span": "탄젠셜 광선 팬 폭: 유효한 샘플에서 주광선에 대한 도달 위치 y의 최댓값과 최솟값의 차이.",
+  "coma.fanT.deltaAnnulus": "양쪽이 모두 남은, 같은 반지름의 가장 바깥쪽 광선쌍의 차이(위 − 아래, 부호 포함).",
+  "coma.fanT.delta": "주광선을 기준으로 잰, 바깥쪽 두 광선의 차이(위 − 아래, 부호 포함).",
+  "coma.fanT.unusable": "이 렌즈 상태에서는 유효한 탄젠셜 광선 팬을 계산할 수 없습니다.",
+  "coma.fanS.title": "새지털 광선 팬",
+  "coma.fanS.helpLabel": "새지털 광선 팬 도움말",
+  "coma.fanS.helpAnnulus":
+    "고리 영역 기준에 대한 새지털 방향의 상 위치 x를 실제 구경 조리개상의 위치에 따라 나타냅니다.",
+  "coma.fanS.help":
+    "선택한 축외 화면 위치의 새지털 광선 팬입니다. 주광선에 대한 상 위치 x를 새지털 동공 좌표에 따라 나타낸 1차원 횡수차 그래프입니다. 탄젠셜 광선 팬과 비교하면 방향에 따른 비대칭을 알 수 있습니다. 동공 좌표는 실제 구경 조리개 위에 고르게 놓은 위치입니다(광선 조준(ray aiming)을 켠 OpticStudio나 CODE V와 같은 방식).",
+  "coma.fanS.introAnnulus": "고리 영역의 기준 광선이 상면에 도달한 위치의 평균을 기준으로 한 새지털 방향 도달 위치.",
+  "coma.fanS.intro":
+    "선택한 화면 위치에서 축외 광선으로 동공을 새지털 방향으로 조밀하게 훑은 새지털 광선 팬입니다. 값은 탄젠셜면에 수직인 방향으로, 추적한 주광선을 기준으로 나타냅니다.",
+  "coma.fanS.spanAnnulus": "유효한 샘플 전체의 새지털 광선 팬 폭.",
+  "coma.fanS.span": "새지털 광선 팬 폭: 유효한 샘플에서 주광선에 대한 도달 위치 x의 최댓값과 최솟값의 차이.",
+  "coma.fanS.deltaAnnulus": "양쪽이 모두 남은, 같은 반지름의 가장 바깥쪽 광선쌍의 차이(오른쪽 − 왼쪽, 부호 포함).",
+  "coma.fanS.delta": "주광선을 기준으로 잰, 바깥쪽 두 광선의 차이(오른쪽 − 왼쪽, 부호 포함).",
+  "coma.fanS.unusable": "이 렌즈 상태에서는 유효한 새지털 광선 팬을 계산할 수 없습니다.",
+  "coma.fan.span": "팬 폭",
+  "coma.fan.delta": "외곽 차이",
+  "coma.fan.evenTitle":
+    "양쪽이 모두 남은, 같은 반지름의 가장 바깥쪽 광선쌍의 평균 도달 위치. 고리 영역 기준에 대한 값입니다.",
+  "coma.fan.even": "외곽 평균",
+  "coma.fan.pairTitle": "광선쌍의 동공 좌표(부호 포함). 실제 조리개 반지름에 대한 비율입니다.",
+  "coma.fan.pair": "동공 좌표 쌍",
+  "coma.plot.annulus": "고리 영역의 기준 광선이 상면에 도달한 위치의 평균을 기준으로 나타낸 광선 팬.",
+  "coma.plot.tangential":
+    "탄젠셜 광선 팬. 조밀한 축외 동공 샘플을 상면에 투영하고 주광선을 기준으로 나타내 비대칭적인 퍼짐을 보여 줍니다. 완전한 2차원 스폿 다이어그램은 아닙니다.",
+  "coma.plot.sagittal":
+    "새지털 광선 팬. 조밀한 축외 새지털 동공 샘플이 상면에서 주광선에 대해 x 방향으로 퍼지는 정도를 보여 줍니다.",
+  "coma.plot.yAnnulus": "고리 영역 기준 상 위치 y(mm)",
+  "coma.plot.y": "주광선 기준 상 위치 y(mm)",
+  "coma.plot.xAnnulus": "고리 영역 기준 상 위치 x(mm)",
+  "coma.plot.x": "주광선 기준 상 위치 x(mm)",
+  "coma.plot.pupilT": "탄젠셜 동공 좌표(−1 ~ +1)",
+  "coma.plot.pupilS": "새지털 동공 좌표(−1 ~ +1)",
+} satisfies TranslationOf<typeof source>;

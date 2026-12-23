@@ -20,6 +20,9 @@ import { taxonomy } from "../../../src/i18n/messages/en/taxonomy.js";
 import { ja } from "../../../src/i18n/messages/ja/index.js";
 import { summaries as jaSummaries } from "../../../src/i18n/messages/ja/summaries.js";
 import jaRecord from "../../../src/i18n/messages/ja/translated-from.json";
+import { ko } from "../../../src/i18n/messages/ko/index.js";
+import { summaries as koSummaries } from "../../../src/i18n/messages/ko/summaries.js";
+import koRecord from "../../../src/i18n/messages/ko/translated-from.json";
 import { patentJurisdiction } from "../../../src/utils/catalog/patentRecords.js";
 import { IMAGE_FORMATS, LENS_MOUNTS } from "../../../src/utils/catalog/lensTaxonomy.js";
 import type { Message } from "../../../src/i18n/types.js";
@@ -28,8 +31,9 @@ import type { Message } from "../../../src/i18n/types.js";
 const TRANSLATIONS: Record<TranslationId, Record<string, Message>> = {
   de: { ...de, ...deSummaries },
   ja: { ...ja, ...jaSummaries },
+  ko: { ...ko, ...koSummaries },
 };
-const RECORDS: Record<TranslationId, Record<string, Message>> = { de: deRecord, ja: jaRecord };
+const RECORDS: Record<TranslationId, Record<string, Message>> = { de: deRecord, ja: jaRecord, ko: koRecord };
 
 const source: Record<string, Message> = { ...en, ...enSummaries };
 

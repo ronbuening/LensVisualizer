@@ -4,9 +4,9 @@ Read this before adding or changing interface text, or adding a language.
 
 ## Status
 
-German and Japanese pages are built, work at `/de/` and `/ja/` and are linked from every page's header, but all of them
-are `noindex`: `INDEXED_TRANSLATIONS` is empty until a fluent reader has reviewed them. Text that is not in
-`src/i18n/messages/` is still written in the components and shows in English. Remaining stages are row F29 in
+German, Japanese and Korean pages are built, work at `/de/`, `/ja/` and `/ko/` and are linked from every page's header,
+but all of them are `noindex`: `INDEXED_TRANSLATIONS` is empty until a fluent reader has reviewed them. Text that is not
+in `src/i18n/messages/` is still written in the components and shows in English. Remaining stages are row F29 in
 `FEATURE_ADDITION_PLAN.md`.
 
 ## How A Message Is Found
@@ -75,7 +75,7 @@ and carries over the current query and fragment. The menu is a `<details>`, so t
 Two lists in `locales.ts` release a language in steps. `OFFERED_TRANSLATIONS` shows it to readers;
 `INDEXED_TRANSLATIONS` lets search engines index it. The second must be a subset of the first. Until a language is in the
 second, `DraftTranslationNotice` says above each of its pages that the translation is a draft; a reader can close it,
-and it stays closed on that device.
+and it comes back on that device after 24 hours.
 
 ## Which Pages Each Language Has
 

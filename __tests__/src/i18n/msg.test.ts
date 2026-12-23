@@ -1,9 +1,18 @@
 import { describe, expect, it } from "vitest";
+import { createLists } from "../../../src/i18n/lists.js";
+import type { LocaleId } from "../../../src/i18n/locales.js";
 import { localeOfPath } from "../../../src/i18n/locales.js";
 import { ja } from "../../../src/i18n/messages/ja/index.js";
 import { en } from "../../../src/i18n/messages/en/index.js";
 import { createMsg, msg } from "../../../src/i18n/msg.js";
 import { LOCALE } from "../../../src/i18n/pageLocale.js";
+
+describe("lists", () => {
+  it('sets a list for display without an "and", which many languages write even in the shortest form', () => {
+    const list = (locale: LocaleId) => createLists(locale).displayList(["1", "2"]);
+    expect((["en", "de", "ja", "ko"] as const).map(list)).toEqual(["1, 2", "1, 2", "1、2", "1, 2"]);
+  });
+});
 
 describe("msg", () => {
   it("serves English when nothing sets a language", () => {
