@@ -5,11 +5,13 @@ import PerspectiveSignedChart from "./PerspectiveSignedChart.js";
 
 interface PerspectiveVignettingViewProps {
   analysis: PerspectiveVignettingAnalysis;
+  /** Limitation of the launch at this focus distance, if any. */
+  note?: string | null;
   t: Theme;
 }
 
 /** Absolute and zero-pose-referenced illumination across the fixed sensor. */
-export default function PerspectiveVignettingView({ analysis, t }: PerspectiveVignettingViewProps) {
+export default function PerspectiveVignettingView({ analysis, note, t }: PerspectiveVignettingViewProps) {
   const top = analysis.samples[0];
   const center = analysis.samples.find((sample) => Math.abs(sample.requestedSensorUv.v) <= 1e-9);
   const bottom = analysis.samples[analysis.samples.length - 1];
@@ -22,6 +24,7 @@ export default function PerspectiveVignettingView({ analysis, t }: PerspectiveVi
           Relative illumination uses the matched zero-movement sensor center; the active center is not normalized to
           one.
         </span>
+        {note && <span style={{ fontSize: 9, color: t.muted, lineHeight: 1.45 }}>{note}</span>}
       </div>
       <PerspectiveSignedChart
         title="Perspective vignetting and relative illumination"

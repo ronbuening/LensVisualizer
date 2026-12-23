@@ -16,6 +16,7 @@ import {
   teleconverterFixture,
   teleconverterHostData,
   virtualInteriorFocusFile,
+  zoomSmallestApertureFile,
 } from "./testLensFixtures.js";
 import { validateSourceProvenance } from "../../../src/optics/prescription/validate/references.js";
 import { parseSourceMagnification } from "../../../src/optics/prescription/sourceMagnification.js";
@@ -1177,6 +1178,31 @@ describe("validateLensData", () => {
     const v2 = { ...pair.v2, aperture: { ...pair.v2.aperture, fStops: [2, 16, 22] } } as LensDataV2Input;
     expect(validateCanonicalLens(ingestLens(v2))).toEqual([
       error.replace('"fstopSeries"', '"aperture.fStops"').replaceAll('"maxFstop"', '"aperture.maxFNumber"'),
+    ]);
+  });
+
+  it("accepts a [wide, tele] smallest aperture on a zoom and refuses malformed ones", () => {
+    const file = zoomSmallestApertureFile();
+    const errors = (maxFNumber: unknown, base: LensDataV2Input = file) =>
+      validateCanonicalLens(
+        ingestLens({ ...base, aperture: { ...base.aperture, maxFNumber, fStops: [8, 16] } } as LensDataV2Input),
+      );
+    expect(errors([22, 40])).toEqual([]);
+    expect(errors([22, 6.3])).toEqual(['"aperture.maxFNumber" tele value 6.3 is faster than the wide-open f/7 there']);
+    for (const maxFNumber of [[22], [22, 32, 40], [22, -1], [22, "40"], [22, Infinity]]) {
+      expect(errors(maxFNumber), String(maxFNumber)).toContain(
+        '"aperture.maxFNumber" must be a [wide, tele] pair of positive finite f-numbers',
+      );
+    }
+    const prime = FIXTURE_PAIRS.find((pair) => pair.family === "prime")!.v2 as LensDataV2Input;
+    expect(errors([22, 40], prime)).toEqual(['"aperture.maxFNumber" is a [wide, tele] pair only on a zoom']);
+    const closedMidway = zoomSmallestApertureFile([4, 0, 7]);
+    expect(validateCanonicalLens(ingestLens(closedMidway))).toEqual([
+      '"zoom.stations[1].nominalFNumber" must be a positive finite number',
+    ]);
+    // The larger end bounds the listed stops.
+    expect(validateCanonicalLens(ingestLens({ ...file, aperture: { ...file.aperture, fStops: [8, 45] } }))).toEqual([
+      expect.stringContaining('"aperture.fStops" lists 45 above "aperture.maxFNumber" (40)'),
     ]);
   });
 
