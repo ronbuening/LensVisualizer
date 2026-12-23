@@ -22,14 +22,14 @@ The 84 checked radii, axial spacings, d-line indices, Abbe numbers, asphere term
 | Printed half-angle                          | 39.8216° | 24.4365° | 14.7867° |
 | Traced half-angle at 10.815 mm image height |    39.8° |    24.4° |    14.8° |
 
-The infinity paraxial plane lies within 0.0002 mm of the printed back focus at all three anchors. Across the calculated zoom path, the maximum infinity shift is 0.016 mm. Surface geometry shows no overlap or thickness errors. At infinity, all 21 stations reach the patent's field and transmit the stated axial aperture within 3%, with the iris as the stop. The image-circle check reports no undersizing. At the 10.82 mm format corner, the axial and chief rays clear the optical rims at every checked station and focus position. Direct finite-object traces confirm the corner chief ray and both axial marginal rays at all 168 calculated finite states. At the widest zoom position the extreme lower off-axis marginal ray could not be traced through the full pupil, consistent with the wide-end vignetting. [Patent, Table 3][patent]
+The infinity paraxial plane lies within 0.0002 mm of the printed back focus at all three anchors. Across the calculated zoom path, the infinity shift stays below 0.02 mm. Surface geometry shows no overlap or thickness errors. At infinity, all 25 stations reach the patent's field and transmit the stated axial aperture within 3%, with the iris as the stop. The image-circle check reports no undersizing. At the 10.82 mm format corner, the axial and chief rays clear the optical rims at every checked station and focus position. Direct finite-object traces confirm the corner chief ray and both axial marginal rays at all 200 calculated finite states. At the widest zoom position the extreme lower off-axis marginal ray could not be traced through the full pupil, consistent with the wide-end vignetting. [Patent, Table 3][patent]
 
 ## Values Not Printed in the Patent
 
 - **Rims.** Fig. 1 supplies the clear semi-diameters, 4.70–12.07 mm. The 8.80 mm drawing reading at S2 and the 8.86 mm reading at L2 are each reduced by 0.06 mm for edge clearance. S2 has an 8.74 mm optical radius and a flat land to 10.62 mm. The land does not enlarge the refracting surface. The full corner is partly vignetted. At the three printed positions, the estimated open-aperture corner transmission is about 64%, 100% and 99%. [Patent, Fig. 1][patent]
 - **Iris opening.** The iris position is printed 1.000 mm behind S8. Its radius follows the f-number, giving approximately 4.10, 3.47 and 4.33 mm at the three printed positions. [Patent, Tables 1 and 3][patent]
-- **Zoom.** Table 3 prints the 14.4887, 24.2326 and 40.5303 mm infinity rows. Eighteen calculated intermediate rows follow the motions in Fig. 1 and ¶0140. G2 and G3 move toward the subject, and G1 reverses direction once. Back focus is interpolated between the printed values, which span 0.011 mm. [Patent, Fig. 1, ¶0140 and Table 3][patent]
-- **Focus.** The nine focus positions comprise infinity and eight calculated finite positions. G3 moves toward the image. At the three printed focal lengths its calculated travel to the closest distance is 0.646, 0.871 and 1.945 mm. The distance limit changes from Panasonic's 0.20 m to 0.30 m across a calculated 0.24 m station at 20.5 mm. The worst intermediate near-focus image shift is 0.036 mm at the 20.5–21 mm transition and 0.030 mm near the tele end. Calculated tele magnification is 0.175× versus Panasonic's approximately 0.17×. [Patent, ¶0141][patent] · [Panasonic specifications][specs]
+- **Zoom.** Table 3 prints the 14.4887, 24.2326 and 40.5303 mm infinity rows. Twenty-two calculated intermediate rows follow the motions in Fig. 1 and ¶0140. G2 and G3 move toward the subject, and G1 reverses direction once. Back focus is interpolated between the printed values, which span 0.011 mm. [Patent, Fig. 1, ¶0140 and Table 3][patent]
+- **Focus.** The nine focus positions comprise infinity and eight calculated finite positions. G3 moves toward the image. At the three printed focal lengths its calculated travel to the closest distance is 0.646, 0.871 and 1.945 mm. The distance limit changes from Panasonic's 0.20 m to 0.30 m across two assumed steps, 0.225 m at 20.33 mm and 0.257 m at 20.67 mm. The paraxial image stays within 0.018 mm of the film at and between all rows. Calculated tele magnification is 0.175× versus Panasonic's approximately 0.17×. [Patent, ¶0141][patent] · [Panasonic specifications][specs]
 
 ## Product Identification
 
@@ -41,12 +41,13 @@ The three infinity rows retain the printed image plane. Between them, back focus
 
 Panasonic documents the seven-blade circular diaphragm, f/22 minimum aperture, 46 mm filter thread and two focus limits. The patent's endpoint focal lengths are recorded at printed precision and the 21.63 mm image-circle diameter follows the printed 10.815 mm height. [Panasonic specifications][specs] · [Patent, Table 3][patent]
 
-The seven catalog equivalents below are HOYA entries. Differences are catalog minus patent, using the catalog's nominal d-line coordinates.
+Seven of the catalog equivalents below are HOYA entries, and L4 is a CDGM entry. Differences are catalog minus patent, using the catalog's nominal d-line coordinates.
 
 | Element | Catalog equivalent |     Δnd |   Δνd |
 | ------- | ------------------ | ------: | ----: |
 | L1      | NBFD13             | 0.00000 | +0.03 |
 | L3      | FDS90              | 0.00000 | −0.02 |
+| L4      | D-ZLaF81-25 (CDGM) | 0.00002 | +0.07 |
 | L5      | NBFD15             | 0.00000 | −0.03 |
 | L6      | FC5                | 0.00000 | +0.05 |
 | L7      | LAC14              | 0.00000 | −0.04 |
@@ -55,7 +56,7 @@ The seven catalog equivalents below are HOYA entries. Differences are catalog mi
 
 ## Remaining Questions
 
-L2 is an olefin-based resin of unspecified formulation. L4's 1.80755/40.9 index and Abbe number have no exact catalog match. Production glass suppliers, partial dispersion, clear diameters and the production zoom and focus paths are undocumented. The model keeps L7 centered and omits electronic distortion correction. [Patent, ¶0135, ¶0137 and ¶0225–¶0229][patent] · [Panasonic launch release, pp. 2–3][launch]
+L2 is an olefin-based resin of unspecified formulation. Production glass suppliers, partial dispersion, clear diameters and the production zoom and focus paths are undocumented. The model keeps L7 centered and omits electronic distortion correction. [Patent, ¶0135, ¶0137 and ¶0225–¶0229][patent] · [Panasonic launch release, pp. 2–3][launch]
 
 [patent]: https://patents.google.com/patent/US20150281588A1/en
 [launch]: https://blog.panasonic.es/lumix/wp-content/uploads/2013/01/LUMIX-G-VARIO_H-FS1442A1.pdf

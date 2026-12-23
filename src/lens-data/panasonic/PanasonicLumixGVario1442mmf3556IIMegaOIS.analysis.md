@@ -4,6 +4,7 @@
 
 **Patent:** US 2015/0281588 A1\
 **Title:** Zoom lens system, interchangeable lens apparatus and camera system\
+**Application Number:** US 14/739,282\
 **Filed:** June 15, 2015, as a continuation of PCT/JP2012/008137, filed December 19, 2012\
 **Published:** October 1, 2015\
 **Inventors:** Isamu Izuhara and Akihiro Ishida\
@@ -29,7 +30,7 @@ The zoom uses four axial units with negative, positive, negative and positive po
 
 G2 and G3 move toward the subject as the lens zooms to telephoto. G1 moves toward the image before reversing direction, while the G1–G2 spacing contracts from 22.69 to 0.50 mm. The iris travels with G2 and sits 1.000 mm behind surface 8. Placing it inside G2 leaves the front zoom units room to approach one another. The patent describes G4 as fixed relative to the image. Its three tabulated back-focus values span 0.011 mm. The model uses each printed value at its corresponding station. [Patent, ¶0136, ¶0140 and ¶0181, Tables 1 and 3][patent]
 
-The example prints infinity spacings at 14.4887, 24.2326 and 40.5303 mm, at f/3.64026, f/5.40784 and f/5.82491. Eighteen calculated intermediate stations follow the described group motions and interpolate the aperture between the printed values. Table 3 gives a 10.815 mm image height throughout the zoom, equivalent to a 21.63 mm diameter. Its wide, middle and tele half-angles are 39.8216°, 24.4365° and 14.7867°. Panasonic quotes a 75° to 29° full diagonal field for the marketed zoom. The patent angles describe the optical prescription at its own focal lengths. [Patent, Table 3][patent] · [Panasonic specifications][specs]
+The example prints infinity spacings at 14.4887, 24.2326 and 40.5303 mm, at f/3.64026, f/5.40784 and f/5.82491. Twenty-two calculated intermediate stations follow the described group motions and interpolate the aperture between the printed values. Table 3 gives a 10.815 mm image height throughout the zoom, equivalent to a 21.63 mm diameter. Its wide, middle and tele half-angles are 39.8216°, 24.4365° and 14.7867°. Panasonic quotes a 75° to 29° full diagonal field for the marketed zoom. The patent angles describe the optical prescription at its own focal lengths. [Patent, Table 3][patent] · [Panasonic specifications][specs]
 
 ## Element-by-Element Analysis
 
@@ -55,7 +56,7 @@ The positive, higher-dispersion meniscus offsets part of the negative power and 
 
 ### L4 — Biconvex Positive (2× Asph)
 
-nd = 1.80755, νd = 40.9. Glass: unmatched. f = +13.81 mm.
+nd = 1.80755, νd = 40.9. Glass: CDGM D-ZLaF81-25 equivalent. f = +13.81 mm.
 
 L4 is the strongest positive component of G2; the L5/L6 pair behind it is weakly negative overall. Both aspheres act on the beam immediately ahead of the iris, where they can modify marginal-ray convergence without changing the vertex curvatures.
 
@@ -91,14 +92,14 @@ The rear unit converges the beam onto the sensor from a nearly constant back-foc
 
 ## Glass Identification and Selection
 
-Table 1 gives d-line indices and Abbe numbers. Seven pairs agree with HOYA catalog rows. These rows provide spectral equivalents. They leave the production supplier and melt undetermined. L2's olefin resin and L4's high-index material have no exact catalog matches. The patent gives no partial-dispersion values for the example. [Patent, ¶0135, ¶0216 and Table 1][patent]
+Table 1 gives d-line indices and Abbe numbers. Seven pairs agree with HOYA catalog rows, and L4 agrees with CDGM D-ZLaF81-25, a moulding glass. These rows provide spectral equivalents. They leave the production supplier and melt undetermined. With the CDGM curve on L4, the calculated F-line and C-line curves lie closer to Fig. 2 at all three focal lengths. L2's olefin resin has no exact catalog match. The patent gives no partial-dispersion values for the example. [Patent, ¶0135, ¶0216 and Table 1][patent]
 
 | Element | Catalog equivalent or material |      nd |   νd |
 | ------- | ------------------------------ | ------: | ---: |
 | L1      | HOYA NBFD13                    | 1.80610 | 40.7 |
 | L2      | Olefin-based resin, unmatched  | 1.54360 | 56.0 |
 | L3      | HOYA FDS90                     | 1.84666 | 23.8 |
-| L4      | Unmatched                      | 1.80755 | 40.9 |
+| L4      | CDGM D-ZLaF81-25               | 1.80755 | 40.9 |
 | L5      | HOYA NBFD15                    | 1.80610 | 33.3 |
 | L6      | HOYA FC5                       | 1.48749 | 70.4 |
 | L7      | HOYA LAC14                     | 1.69680 | 55.5 |
@@ -109,7 +110,7 @@ The positive, high-dispersion L3 balances the negative front pair, while the rea
 
 ## Focus Mechanism
 
-G3 consists of L8 alone and moves toward the image for close focus at every focal length. At a given zoom position, the spacing d14 increases by the same amount that d16 decreases. The remaining units and the image plane stay in place during focus. The patent tabulates only infinity spacings. The eight finite positions in the nine-position focus schedule are calculated from Panasonic's distance limits, with an assumed 0.24 m limit at the 20.5 mm transition. [Patent, ¶0141 and Table 3][patent] · [Panasonic closest focus specifications][specs]
+G3 consists of L8 alone and moves toward the image for close focus at every focal length. At a given zoom position, the spacing d14 increases by the same amount that d16 decreases. The remaining units and the image plane stay in place during focus. The patent tabulates only infinity spacings. The eight finite positions in the nine-position focus schedule are calculated from Panasonic's distance limits, with assumed limits of 0.225 m and 0.257 m between 20 and 21 mm. [Patent, ¶0141 and Table 3][patent] · [Panasonic closest focus specifications][specs]
 
 | Printed infinity focal length | Closest object-to-image distance | Calculated L8 travel toward image | Calculated magnification |
 | ----------------------------: | -------------------------------: | --------------------------------: | -----------------------: |
