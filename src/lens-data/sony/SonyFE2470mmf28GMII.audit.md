@@ -92,3 +92,36 @@ existing transcription or section readings. No fresh scan measurement was availa
 follows Gr4 at S22 + 1.10 mm. D20 is 8.37 / 4.24 / 1.98 mm at both conjugates. One effective diameter cannot
 specify a variable cutter at all positions. The 13 mm bound passes every sampled crossing. A smaller wide
 radius would remove tele axial rays.
+
+## 2026-12-23 — Flare cutter S21 sized at each zoom setting, adopted
+
+Add S21 as an `airAperture` 1.10 mm behind the S22 vertex with radii of 9.58, 10.53 and 13.0 mm at W, M and T.
+
+[WO 2023/181666 A1](https://patents.google.com/patent/WO2023181666A1/en), ¶0143, says that a flare cutter whose diameter changes with zoom may sit at surface 21.
+Table 16 prints one effective diameter there, φ 26.00 mm. Figs. 47–52 plot lateral aberration for Example 4 at field ratios of
+1.0, 0.9, 0.7 and 0.5 in three zoom states, at infinity and close up. The Google Patents sheets are about 1,750 px wide, the half axis spans
+475 px, and each end reads to about ±0.004.
+
+**The axis is a fraction of the iris radius.** With that reading and all rims open, most ends land on a diameter that Table 16 prints, at 0.99 to
+1.00 of its value (for example S1 1.000, S32 1.001, S5 0.997 and S29 0.999 at infinity). The modeled chief rays match the four printed close-focus
+angles of each state to 0.01°.
+
+| Lower ends that stop short of every printed diameter | Height at S21, mm |
+|---|---:|
+| W, infinity, 32.36° and 24.09° | 9.58, 9.57 |
+| W, close, 0.7 and 0.5 field | 9.58, 9.59 |
+| M, infinity, 14.57° | 10.43 |
+| M, close, 0.5 field | 10.49 |
+
+- **Position.** A search that ignores the table puts the common plane of the four wide ends 8.35 mm behind S20 (7.7–9.0 mm, 5–95%).
+  Table 18 prints 8.37 mm.
+- **M.** The two readings allow 10.41–10.51 mm. The on-axis curve at close focus is complete, and its beam needs 10.52 mm, so the
+  radius is the smallest that clears it.
+- **T.** No end stops at S21. The beam needs 12.94 mm on axis at close focus, and the printed 26.00 mm just passes it.
+
+With the cutter the model predicts 47 ends with an RMS error of 0.012 of the iris radius, against 0.047 before. At infinity the passed iris area at 50% field falls
+from 99.8 to 87.7% at W and from 97.6 to 91.0% at M. At the corner it changes from 40.5 to 38.8% and from 50.9 to
+50.3%. Nothing changes at T, and no state loses axial light. Vertices, iris, image plane and drawing paths are unchanged.
+
+The text makes the cutter optional, and the curves show that Example 4 was computed with it. Whether the production lens has one is not
+established. No Sony chart was compared.
