@@ -9,6 +9,7 @@ import {
   positiveMmScale,
   positiveMmTicks,
 } from "./charts/chartMath.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 type AstigmatismMode = "parabasal" | "realRay" | "annulus-zone";
 
@@ -70,10 +71,10 @@ export default function AstigmatismPlot({ result, t, mode }: AstigmatismPlotProp
   const splitColor = mode === "parabasal" ? t.value : (t.stopLabel ?? "#f8fafc");
   const plotLabel =
     mode === "annulus-zone"
-      ? "Annulus-zone astigmatism split"
+      ? msg("aberrations.astig.plotZone")
       : mode === "parabasal"
-        ? "Parabasal astigmatism split"
-        : "Real-ray astigmatism split";
+        ? msg("aberrations.astig.plotParabasal")
+        : msg("aberrations.astig.plotReal");
   const maxSplitMm = Math.max(0.02, ...plotFields.map((field) => splitMagnitudeForMode(field, mode)));
   const yMax = maxSplitMm * 1.08;
   const xScale = fieldFractionScale(ML, PW);
@@ -91,16 +92,16 @@ export default function AstigmatismPlot({ result, t, mode }: AstigmatismPlotProp
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ display: "block", width: "100%", maxWidth: VB_W, height: "auto" }}>
       <title>
         {mode === "annulus-zone"
-          ? "Annulus-zone astigmatism plot showing the tangential-sagittal focus separation."
+          ? msg("aberrations.astig.plotLabelZone")
           : mode === "parabasal"
-            ? "Parabasal astigmatism plot showing tangential-sagittal focus separation across the field."
-            : "Real-ray astigmatism plot showing tangential-sagittal best-focus separation from traced ray bundles."}
+            ? msg("aberrations.astig.plotLabelParabasal")
+            : msg("aberrations.astig.plotLabelReal")}
       </title>
       <rect x={ML} y={MT} width={PW} height={PH} rx={3} fill={t.panelBg} stroke={t.panelBorder} strokeWidth={0.75} />
 
       <line x1={ML} y1={zeroY} x2={ML + PW} y2={zeroY} stroke={t.axis} strokeWidth={0.75} strokeDasharray="3,3" />
       <text x={ML + PW - 4} y={zeroY - 5} textAnchor="end" fill={t.muted} fontSize={8} fontFamily="inherit">
-        Zero split
+        {msg("aberrations.astig.zeroSplit")}
       </text>
 
       {tickValues.map((tick) => {
@@ -134,10 +135,10 @@ export default function AstigmatismPlot({ result, t, mode }: AstigmatismPlotProp
         fontFamily="inherit"
         transform={`rotate(-90) translate(${-(MT + PH / 2)}, 12)`}
       >
-        Tangential-sagittal split (mm)
+        {msg("aberrations.astig.axis")}
       </text>
       <text x={ML + PW / 2} y={VB_H - 16} textAnchor="middle" fill={t.muted} fontSize={9.5} fontFamily="inherit">
-        Field position across current half-field
+        {msg("charts.fieldPosition")}
       </text>
 
       {splitPoints ? (
@@ -164,10 +165,10 @@ export default function AstigmatismPlot({ result, t, mode }: AstigmatismPlotProp
 
       <text x={ML + 6} y={VB_H - 3} fill={t.muted} fontSize={7.5} fontFamily="inherit">
         {mode === "annulus-zone"
-          ? "Absolute T–S separation at the annulus zone."
+          ? msg("aberrations.astig.noteZone")
           : mode === "parabasal"
-            ? "Parabasal tangential-sagittal split across the image circle."
-            : "Real-ray tangential-sagittal split across the image circle."}
+            ? msg("aberrations.astig.noteParabasal")
+            : msg("aberrations.astig.noteReal")}
       </text>
     </svg>
   );

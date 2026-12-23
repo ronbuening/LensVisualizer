@@ -15,7 +15,9 @@ import type { Theme } from "../../types/theme.js";
 import type { ThemeMode } from "../../utils/theme/themePreferences.js";
 import { headerSearchBtn, headerStrip } from "../../utils/style/styles.js";
 import useMediaQuery from "../../utils/useMediaQuery.js";
+import LanguageSwitcher from "./LanguageSwitcher.js";
 import ThemeToggleGroup from "./ThemeToggleGroup.js";
+import { msg } from "../../i18n/msg.js";
 
 interface PageNavBarProps {
   theme: Theme;
@@ -63,9 +65,10 @@ export default function PageNavBar({
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 4, flexShrink: 0, marginLeft: 12 }}>
-        <Link to="/search/" aria-label="Search" style={headerSearchBtn(t)}>
+        <Link to="/search/" aria-label={msg("nav.search")} style={headerSearchBtn(t)}>
           ⌕
         </Link>
+        <LanguageSwitcher theme={t} isWide={isWide} />
         <ThemeToggleGroup
           theme={t}
           themeMode={themeMode}

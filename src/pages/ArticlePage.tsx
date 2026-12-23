@@ -17,6 +17,8 @@ import { SITE_NAME, SITE_URL } from "../utils/catalog/lensMetadata.js";
 import { articleJsonLd, breadcrumbJsonLd } from "../utils/seo/structuredData.js";
 import { ARTICLE_CONTENT, ARTICLE_SERIES } from "../utils/content/homepageContent.js";
 import { textRun } from "../utils/text.js";
+import { msg } from "../i18n/msg.js";
+import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
 
 const NAV_STYLE: CSSProperties = { marginTop: "1.5rem", marginBottom: "1.5rem", fontSize: "0.8rem" };
 
@@ -43,14 +45,14 @@ export default function ArticlePage() {
   // When the user arrived from the start-here guide (and this isn't a series
   // member — series context takes precedence), thread back through it.
   const startHereRef =
-    !seriesLanding && fromStartHere ? { path: "/articles/start-here/", label: "Getting Started" } : null;
+    !seriesLanding && fromStartHere ? { path: "/articles/start-here/", label: msg("articles.gettingStarted") } : null;
 
   const backPath = seriesLanding ? seriesLanding.linkTo : startHereRef ? startHereRef.path : "/articles/";
-  const backLabel = seriesLanding ? seriesLanding.title : startHereRef ? startHereRef.label : "All Articles";
+  const backLabel = seriesLanding ? seriesLanding.title : startHereRef ? startHereRef.label : msg("articles.heading");
 
   const breadcrumbs = [
-    { name: "Home", url: SITE_URL },
-    { name: "Articles", url: `${SITE_URL}/articles` },
+    { name: msg("nav.home"), url: SITE_URL },
+    { name: msg("nav.articles"), url: `${SITE_URL}/articles` },
     ...(seriesLanding ? [{ name: seriesLanding.title, url: `${SITE_URL}${seriesLanding.linkTo}` }] : []),
     ...(startHereRef ? [{ name: startHereRef.label, url: `${SITE_URL}${startHereRef.path}` }] : []),
     { name: entry.title, url: `${SITE_URL}/articles/${slug}` },
@@ -59,8 +61,8 @@ export default function ArticlePage() {
   return (
     <StaticPageShell
       breadcrumbs={[
-        { label: "Home", to: "/" },
-        { label: "Articles", to: "/articles/" },
+        { label: msg("nav.home"), to: "/" },
+        { label: msg("nav.articles"), to: "/articles/" },
         ...(seriesLanding ? [{ label: seriesLanding.title, to: seriesLanding.linkTo }] : []),
         ...(startHereRef ? [{ label: startHereRef.label, to: startHereRef.path }] : []),
         { label: entry.title },
@@ -97,7 +99,7 @@ export default function ArticlePage() {
             style={{ fontSize: "0.8rem", maxWidth: 700, lineHeight: 1.5, marginBottom: "0.5rem" }}
           />
 
-          <article style={{ maxWidth: 700, lineHeight: 1.7 }}>
+          <article lang={ENGLISH_CONTENT_LANG} style={{ maxWidth: 700, lineHeight: 1.7 }}>
             <ThemedMarkdown
               markdown={entry.markdown}
               theme={t}

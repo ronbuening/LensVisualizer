@@ -9,7 +9,6 @@ import { describe, expect, it, vi } from "vitest";
 import {
   CHANGELOG_ENTRY_TYPES,
   CHANGELOG_TYPE_COLORS,
-  CHANGELOG_TYPE_LABELS,
   articleUpdatedOn,
   changelogEntryId,
   formatDisplayDate,
@@ -98,10 +97,9 @@ describe("groupChangelogByDate", () => {
   });
 });
 
-describe("changelog type maps", () => {
-  it("labels and colors every entry type", () => {
+describe("changelog type colors", () => {
+  it("color every entry type", () => {
     for (const type of CHANGELOG_ENTRY_TYPES) {
-      expect(CHANGELOG_TYPE_LABELS[type], type).toBeTruthy();
       expect(CHANGELOG_TYPE_COLORS[type], type).toBeTruthy();
     }
   });

@@ -5,7 +5,9 @@
 
 import type { CSSProperties } from "react";
 import type { Theme } from "../../types/theme.js";
-import { articleUpdatedOn, formatDisplayDate } from "../../utils/content/changelogHelpers.js";
+import { articleUpdatedOn } from "../../utils/content/changelogHelpers.js";
+import { splitMsg } from "../../i18n/splitMsg.js";
+import { displayDate } from "../../i18n/dates.js";
 
 interface ArticleDatelineProps {
   publishedOn: string;
@@ -16,15 +18,16 @@ interface ArticleDatelineProps {
 
 export default function ArticleDateline({ publishedOn, lastModified, theme: t, style }: ArticleDatelineProps) {
   const updatedOn = articleUpdatedOn(publishedOn, lastModified);
+  const [beforeUpdate, afterUpdate] = splitMsg("common.updated", "date", {});
 
   return (
     <div style={{ fontSize: "0.7rem", color: t.label, ...style }}>
-      <time dateTime={publishedOn}>{formatDisplayDate(publishedOn)}</time>
+      <time dateTime={publishedOn}>{displayDate(publishedOn)}</time>
       {updatedOn && (
         <span>
-          <span>{" (Updated: "}</span>
-          <time dateTime={updatedOn}>{formatDisplayDate(updatedOn)}</time>
-          <span>{")"}</span>
+          <span>{beforeUpdate}</span>
+          <time dateTime={updatedOn}>{displayDate(updatedOn)}</time>
+          <span>{afterUpdate}</span>
         </span>
       )}
     </div>

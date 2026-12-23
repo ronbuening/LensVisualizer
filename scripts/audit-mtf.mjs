@@ -143,10 +143,10 @@ for (const file of files) {
       const reference = assessMtfSupport(request, { ...options, spectrum: "reference" });
       if (blockers.length && reference.available) {
         referenceFallback++;
-        const kinds = new Set(blockers.map((b) => b.class));
+        const kinds = new Set(blockers.map((b) => b.gap.class));
         for (const kind of kinds) {
           const totals = classes[kind];
-          const matching = blockers.filter((b) => b.class === kind);
+          const matching = blockers.filter((b) => b.gap.class === kind);
           totals.lenses++;
           totals.elements += matching.length;
           totals.surfaces += matching.reduce((sum, b) => sum + b.surfaceIndices.length, 0);
@@ -166,7 +166,7 @@ for (const file of files) {
                 vd: element?.vd ?? null,
                 indexReference: element?.indexReference ?? "d",
                 glass: element?.glass ?? null,
-                class: blocker.class,
+                class: blocker.gap.class,
                 surfaces: blocker.surfaceIndices.length,
               };
             }),

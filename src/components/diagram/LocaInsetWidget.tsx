@@ -14,6 +14,7 @@ import type { DispersionQuality } from "../../optics/chromatic.js";
 import { computeLocaBarOffsets } from "../../optics/analysis.js";
 import { ChromaticQualityBadge } from "./ChromaticQualityBadge.js";
 import { formatChromaticZone, formatOmittedChannels } from "../display/analysis/chromaticChartUtils.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 function referenceIntercept(axialIntercepts: Partial<Record<ChromaticChannel, number>>, fallback: number): number {
   if (axialIntercepts.G !== undefined) return axialIntercepts.G;
@@ -109,7 +110,7 @@ const LocaInsetWidget = memo(function LocaInsetWidget({
       opacity={chromaticSpreadStale ? 0.65 : undefined}
       onClick={onClick}
       role={onClick ? "button" : undefined}
-      aria-label={onClick ? "Open chromatic aberration detail" : undefined}
+      aria-label={onClick ? msg("diagram.loca.open") : undefined}
       tabIndex={onClick ? 0 : undefined}
       onKeyDown={
         onClick
@@ -123,7 +124,7 @@ const LocaInsetWidget = memo(function LocaInsetWidget({
       }
       style={onClick ? { cursor: "pointer" } : undefined}
     >
-      <title>{`LoCA at ${formatChromaticZone(chromaticRayFanSpread)}`}</title>
+      <title>{msg("diagram.loca.at", { zone: formatChromaticZone(chromaticRayFanSpread) })}</title>
       <rect
         x={insetX}
         y={insetY}

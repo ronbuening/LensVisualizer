@@ -9,7 +9,8 @@ import {
   PerspectiveSection,
   PerspectiveUnavailable,
 } from "./perspectiveAnalysisUi.js";
-import { textRun } from "../../../../utils/text.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
+import { BRIGHTNESS_LABEL } from "../brightnessLabel.js";
 
 interface PerspectiveBokehAnalysisProps {
   result: PerspectiveFocusAnalysis;
@@ -22,17 +23,10 @@ export default function PerspectiveBokehAnalysis({ result, t }: PerspectiveBokeh
   const center = result.samples.find((sample) => Math.abs(sample.requestedSensorUv.v) <= 1e-9) ?? null;
 
   return (
-    <PerspectiveSection
-      first
-      title="Fixed-Sensor Bokeh & Blur Footprints"
-      copy={
-        "Each tile traces the same physical pupil into the stationary sensor at a signed format position. Crosshairs mark the requested sensor point; the cloud, blur radius, transmission, and sensor-normal best focus all use the current tilt/shift pose. Top and bottom are kept separate because movement breaks centered symmetry."
-      }
-      t={t}
-    >
+    <PerspectiveSection first title={msg("perspective.bokeh.title")} copy={msg("perspective.bokeh.intro")} t={t}>
       <div
         style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(132px, 1fr))", gap: 8 }}
-        aria-label="Movement-aware bokeh footprints from sensor top through center to bottom"
+        aria-label={msg("perspective.bokeh.samples")}
       >
         {result.samples.map((sample) => (
           <BokehTile
@@ -45,30 +39,26 @@ export default function PerspectiveBokehAnalysis({ result, t }: PerspectiveBokeh
       </div>
       <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
         <AnalysisMetricRow
-          label="Fields"
+          label={msg("charts.fields")}
           value={`${result.usableSampleCount}/${result.samples.length}`}
-          note="signed sensor positions"
+          note={msg("charts.signedPositions")}
           t={t}
         />
         <AnalysisMetricRow
-          label="Center blur RMS"
+          label={msg("perspective.bokeh.centerRms")}
           value={formatUnsignedUm(center?.sensorBlur?.rmsRadiusMm)}
-          note="at fixed sensor"
+          note={msg("perspective.bokeh.atSensor")}
           t={t}
         />
         <AnalysisMetricRow
-          label="Center best focus"
+          label={msg("perspective.bokeh.centerFocus")}
           value={formatSignedMm(center?.bestFocus?.normalOffsetMm)}
-          note="sensor-normal offset"
+          note={msg("perspective.bokeh.normalOffset")}
           t={t}
         />
       </div>
       <span style={{ color: t.muted, fontSize: 8.5 }}>
-        {textRun(
-          "Shared footprint half-range: ±",
-          (halfRange * 1000).toFixed(1),
-          " um. Brightness includes traced bulk transmission; the mechanical pass fraction is reported separately.",
-        )}
+        {msg("perspective.bokeh.range", { range: (halfRange * 1000).toFixed(1) })}
       </span>
     </PerspectiveSection>
   );
@@ -103,7 +93,7 @@ function BokehTile({ sample, halfRange, t }: { sample: PerspectiveFocusFieldSamp
         width="100%"
         style={{ display: "block", aspectRatio: "1" }}
         role="img"
-        aria-label={`${perspectiveFieldLabel(sample.requestedSensorUv)} fixed-sensor bokeh footprint`}
+        aria-label={msg("perspective.bokeh.tile", { field: perspectiveFieldLabel(sample.requestedSensorUv) })}
       >
         <rect x={8} y={8} width={104} height={104} rx={4} fill="#090909" stroke={t.panelBorder} />
         <line x1={60} y1={14} x2={60} y2={106} stroke={t.axis} strokeWidth={0.7} strokeDasharray="3,3" />
@@ -121,7 +111,7 @@ function BokehTile({ sample, halfRange, t }: { sample: PerspectiveFocusFieldSamp
           ))
         ) : (
           <text x={60} y={63} textAnchor="middle" fill={t.muted} fontSize={8} fontFamily="inherit">
-            Unavailable
+            {msg("charts.unavailableTile")}
           </text>
         )}
         {sample.bokeh.centroidSagittalMm !== null && sample.bokeh.centroidTangentialMm !== null ? (
@@ -137,15 +127,13 @@ function BokehTile({ sample, halfRange, t }: { sample: PerspectiveFocusFieldSamp
       </svg>
       {sample.bokeh.usable ? (
         <div style={{ color: t.muted, fontSize: 8, lineHeight: 1.45, fontVariantNumeric: "tabular-nums" }}>
-          <div>{textRun("Blur RMS ", formatUnsignedUm(sample.sensorBlur?.rmsRadiusMm))}</div>
-          <div>{textRun("Best focus ", formatSignedMm(sample.bestFocus?.normalOffsetMm))}</div>
+          <div>{msg("perspective.bokeh.rms", { value: formatUnsignedUm(sample.sensorBlur?.rmsRadiusMm) })}</div>
+          <div>{msg("perspective.bokeh.focus", { value: formatSignedMm(sample.bestFocus?.normalOffsetMm) })}</div>
           <div>
-            {textRun(
-              "Mechanical ",
-              formatTransmission(sample.bokeh.mechanicalTransmission),
-              " · ",
-              sample.bokeh.brightnessCharacter,
-            )}
+            {msg("perspective.bokeh.mechanical", {
+              percent: formatTransmission(sample.bokeh.mechanicalTransmission),
+              character: BRIGHTNESS_LABEL[sample.bokeh.brightnessCharacter],
+            })}
           </div>
         </div>
       ) : (

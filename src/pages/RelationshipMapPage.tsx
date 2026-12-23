@@ -34,9 +34,9 @@ import { H1_STYLE } from "../utils/style/pageStyles.js";
 import { canonicalPagePath, canonicalPageUrl } from "../utils/seo/siteUrls.js";
 import { catalogCollator } from "../utils/catalog/collation.js";
 import roleChip from "../components/relationshipMap/roleChip.js";
-import { pluralize, textRun } from "../utils/text.js";
 import { panelCard } from "../utils/style/styles.js";
 import { universalMapHash } from "../utils/state/universalMapUrl.js";
+import { msg } from "../i18n/mapMsg.js";
 
 const TOP_COUNT = 12;
 
@@ -109,7 +109,7 @@ export default function RelationshipMapPage() {
   const topAssignees = useMemo(() => topByPatents(ASSIGNEES), []);
 
   const canonicalURL = canonicalPageUrl("/relationships");
-  const seoDescription = `Explore how ${AUTHORS.length} optical inventors and ${ASSIGNEES.length} assignees connect through shared lens patents in an interactive relationship map.`;
+  const seoDescription = msg("maps.description", { inventors: AUTHORS.length, assignees: ASSIGNEES.length });
 
   const selectedPatent =
     graph && selectedPatentId
@@ -120,24 +120,24 @@ export default function RelationshipMapPage() {
   return (
     <StaticPageShell
       breadcrumbs={[
-        { label: "Home", to: "/" },
-        { label: "Relationship map", to: focus ? "/relationships/" : undefined },
+        { label: msg("nav.home"), to: "/" },
+        { label: msg("maps.breadcrumb"), to: focus ? "/relationships/" : undefined },
       ]}
       seo={
         <SEOHead
-          title={`Patent Relationship Map — ${SITE_NAME}`}
+          title={`${msg("maps.title")} — ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={canonicalURL}
           jsonLd={[
             collectionPageJsonLd({
-              name: "Patent Relationship Map",
+              name: msg("maps.title"),
               description: seoDescription,
               url: canonicalURL,
               route: "/relationships",
             }),
             breadcrumbJsonLd([
-              { name: "Home", url: `${SITE_URL}/` },
-              { name: "Relationship map", url: canonicalURL },
+              { name: msg("nav.home"), url: `${SITE_URL}/` },
+              { name: msg("maps.breadcrumb"), url: canonicalURL },
             ]),
           ]}
         />
@@ -152,7 +152,7 @@ export default function RelationshipMapPage() {
                  * be the document heading for the outline to stay intact. */}
                 <h1 style={{ fontSize: "1.3rem", fontWeight: 600, margin: "0 0 0.35rem" }}>
                   <span>{focus.name}</span>
-                  <span style={roleChip(t, focus.role)}>{focus.role === "assignee" ? "assignee" : "inventor"}</span>
+                  <span style={roleChip(t, focus.role)}>{msg(`maps.kind.${focus.role}`)}</span>
                 </h1>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem 1rem" }}>
                   {graph.center.hasPage && (
@@ -160,14 +160,14 @@ export default function RelationshipMapPage() {
                       to={`/authors/${focus.slug}/`}
                       style={{ color: t.descLinkColor, textDecoration: "none", fontSize: "0.75rem" }}
                     >
-                      View patent list page →
+                      {msg("maps.patentList")}
                     </Link>
                   )}
                   <Link
                     to={`${canonicalPagePath("/relationships/universal")}${universalMapHash("", graph.center.id)}`}
                     style={{ color: t.descLinkColor, textDecoration: "none", fontSize: "0.75rem" }}
                   >
-                    View in universal relationship map →
+                    {msg("maps.inUniversal")}
                   </Link>
                 </div>
               </div>
@@ -182,11 +182,11 @@ export default function RelationshipMapPage() {
               <PanelErrorBoundary lensKey={graph.center.id}>
                 {focus.role === "author" && (
                   <ViewChoices
-                    views={INVENTOR_VIEWS}
+                    views={INVENTOR_VIEWS.map((id) => [id, msg(`maps.view.${id}`)] as const)}
                     value={view}
                     onChange={(next) => onParamsChange({ view: next === "relationships" ? null : next })}
                     theme={t}
-                    label="Inventor relationship map views"
+                    label={msg("maps.viewsInventor")}
                   />
                 )}
                 <RetainedMapView key={graph.center.id} active={view === "relationships"}>
@@ -224,7 +224,7 @@ export default function RelationshipMapPage() {
             </>
           ) : (
             <>
-              <h1 style={H1_STYLE}>Patent Relationship Map</h1>
+              <h1 style={H1_STYLE}>{msg("maps.title")}</h1>
               <p
                 style={{
                   color: t.muted,
@@ -234,9 +234,7 @@ export default function RelationshipMapPage() {
                   maxWidth: "48rem",
                 }}
               >
-                Pick an inventor or assignee to see the patents credited to them and every other inventor and assignee
-                named on those patents. Click an outer node to recenter the map on that party and keep exploring; click
-                a patent to open its details and jump to the interactive lens diagrams derived from it.
+                {msg("maps.intro")}
               </p>
 
               <Link
@@ -253,11 +251,10 @@ export default function RelationshipMapPage() {
                 }}
               >
                 <strong style={{ color: t.descLinkColor, display: "block", fontSize: "0.95rem" }}>
-                  Explore the universal relationship map →
+                  {msg("maps.universalLink")}
                 </strong>
                 <span style={{ color: t.muted, display: "block", fontSize: "0.75rem", lineHeight: 1.5, marginTop: 4 }}>
-                  See every patent, inventor, and assignee together—including dated successor, acquisition, subsidiary,
-                  and corporate-family connections.
+                  {msg("maps.universalTeaser")}
                 </span>
               </Link>
 
@@ -273,7 +270,7 @@ export default function RelationshipMapPage() {
               >
                 <section>
                   <h2 style={{ fontSize: "0.95rem", fontWeight: 600, margin: "0 0 0.6rem" }}>
-                    Most-connected inventors
+                    {msg("maps.topInventors")}
                   </h2>
                   <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                     {topAuthors.map((author) => (
@@ -285,7 +282,7 @@ export default function RelationshipMapPage() {
                           {author.name}
                         </Link>
                         <span style={{ color: t.label, fontSize: "0.7rem", marginLeft: "0.4rem" }}>
-                          {textRun(author.patentCount, " ", pluralize(author.patentCount, "patent"))}
+                          {msg("common.patentCount", { count: author.patentCount })}
                         </span>
                       </li>
                     ))}
@@ -294,7 +291,7 @@ export default function RelationshipMapPage() {
 
                 <section>
                   <h2 style={{ fontSize: "0.95rem", fontWeight: 600, margin: "0 0 0.6rem" }}>
-                    Most-connected assignees
+                    {msg("maps.topAssignees")}
                   </h2>
                   <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                     {topAssignees.map((assignee) => (
@@ -306,7 +303,7 @@ export default function RelationshipMapPage() {
                           {assignee.name}
                         </Link>
                         <span style={{ color: t.label, fontSize: "0.7rem", marginLeft: "0.4rem" }}>
-                          {textRun(assignee.patentCount, " ", pluralize(assignee.patentCount, "patent"))}
+                          {msg("common.patentCount", { count: assignee.patentCount })}
                         </span>
                       </li>
                     ))}

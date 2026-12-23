@@ -9,6 +9,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { allLocalizedRoutes, englishRoute } from "./localized-pages.mjs";
 import { canonicalPageUrl } from "./site-url.mjs";
 import { htmlHasNoindexDirective } from "./sitemap-lib.mjs";
 
@@ -60,7 +61,8 @@ function generateSitemap() {
   }
 
   const buildMeta = JSON.parse(readFileSync(META_PATH, "utf-8"));
-  const routes = buildMeta.routes.filter((route) => {
+  const allRoutes = [...buildMeta.routes, ...allLocalizedRoutes(buildMeta.routes, { indexedOnly: true })];
+  const routes = allRoutes.filter((route) => {
     const htmlPath = routeToFile(route);
     if (!existsSync(htmlPath)) {
       throw new Error(`Prerendered route missing while generating sitemap: ${route}`);
@@ -71,8 +73,8 @@ function generateSitemap() {
 
   const urls = routes.map((route) => ({
     loc: canonicalPageUrl(route),
-    lastmod: routeFreshness[route]?.lastModified || new Date().toISOString().split("T")[0],
-    priority: routePriority(route),
+    lastmod: routeFreshness[englishRoute(route)]?.lastModified || new Date().toISOString().split("T")[0],
+    priority: routePriority(englishRoute(route)),
   }));
 
   const xml = [
@@ -88,7 +90,7 @@ function generateSitemap() {
 
   const outPath = join(DIST_DIR, "sitemap.xml");
   writeFileSync(outPath, xml, "utf-8");
-  const excludedCount = buildMeta.routes.length - routes.length;
+  const excludedCount = allRoutes.length - routes.length;
   console.log(`Sitemap written to ${outPath} (${urls.length} URLs, ${excludedCount} noindex routes excluded)`);
 }
 

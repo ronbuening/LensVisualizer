@@ -28,6 +28,8 @@ function renderStepper(props: Partial<Parameters<typeof StationStepper>[0]> = {}
     <StationStepper
       t={mockTheme}
       ariaLabel="Zoom position"
+      previousLabel="Previous zoom position"
+      nextLabel="Next zoom position"
       stations={STATIONS}
       activeId={2}
       onSelect={onSelect}

@@ -194,10 +194,20 @@ it("compiles canonical prescriptions in the worker and matches the pure engine f
     if (lens === plated)
       expect(workerNotes.map(({ kind }) => kind)).toEqual(["incomplete-prescription", "estimated-apertures"]);
     if (lens === converted) {
-      expect(workerNotes).toEqual([{ kind: "incomplete-prescription", blocking: false, text: expect.any(String) }]);
-      expect(workerNotes[0].text).toContain("A10 is blank and taken as zero.");
-      expect(workerNotes[0].text).toContain(`surface ${lens.attachedTeleconverter!.firstSurfaceLabel}:`);
-      expect(workerNotes[0].text).toContain("The sibling patent supplies the interpreted equation.");
+      expect(workerNotes).toEqual([
+        {
+          kind: "incomplete-prescription",
+          blocking: false,
+          omissions: [
+            expect.objectContaining({ note: "A10 is blank and taken as zero." }),
+            {
+              kind: "asphere-equation",
+              surfaces: [lens.attachedTeleconverter!.firstSurfaceLabel],
+              note: "The sibling patent supplies the interpreted equation.",
+            },
+          ],
+        },
+      ]);
     }
     const compilationCount = compiled.mock.calls.length;
     for (const method of methods)

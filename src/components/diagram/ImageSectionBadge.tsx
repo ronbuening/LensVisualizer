@@ -8,6 +8,7 @@ import { memo } from "react";
 import { IMAGE_SURFACE_SECTIONS } from "../../types/imageSurfaceSection.js";
 import type { ImageSurfaceSection } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 /** The viewed section of a cylindrical image surface and the handler that changes it. */
 export interface ImageSectionControl {
@@ -21,11 +22,15 @@ interface ImageSectionBadgeProps {
   onSelect: (section: ImageSurfaceSection) => void;
 }
 
-const LABELS: Record<ImageSurfaceSection, string> = { long: "Long", short: "Short", corner: "Corner" };
+const LABELS: Record<ImageSurfaceSection, string> = {
+  long: msg("diagram.imageSection.long"),
+  short: msg("diagram.imageSection.short"),
+  corner: msg("diagram.imageSection.corner"),
+};
 const ARIA: Record<ImageSurfaceSection, string> = {
-  long: "View the image along the frame's long edge",
-  short: "View the image along the frame's short edge",
-  corner: "View the image toward the frame corner",
+  long: msg("diagram.imageSection.longLabel"),
+  short: msg("diagram.imageSection.shortLabel"),
+  corner: msg("diagram.imageSection.cornerLabel"),
 };
 
 const ImageSectionBadge = memo(function ImageSectionBadge({ t, section, onSelect }: ImageSectionBadgeProps) {
@@ -38,7 +43,7 @@ const ImageSectionBadge = memo(function ImageSectionBadge({ t, section, onSelect
     <g>
       <rect x={x} y={y} width={w} height={h} rx={4} fill={t.panelBg} stroke={t.panelBorder} strokeWidth={0.6} />
       <text x={x + w / 2} y={y + 12} textAnchor="middle" fill={t.muted} fontSize={7.5} fontFamily="inherit">
-        CYLINDRICAL IMAGE
+        {msg("diagram.imageSection.title")}
       </text>
       {IMAGE_SURFACE_SECTIONS.map((option, index) => {
         const active = option === section;

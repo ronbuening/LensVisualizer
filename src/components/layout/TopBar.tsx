@@ -11,6 +11,7 @@ import type { TeleconverterOption } from "../../utils/catalog/teleconverterCatal
 import AboutButtonRow from "../display/AboutButtonRow.js";
 import LensSelector from "../controls/LensSelector.js";
 import TeleconverterControl from "../controls/TeleconverterControl.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface TopBarProps {
   theme: Theme;
@@ -85,7 +86,7 @@ function TopBar({
         flexWrap: "wrap",
       }}
     >
-      <span style={lStyle}>{comparing ? "LENS A" : "LENS"}</span>
+      <span style={lStyle}>{comparing ? msg("viewer.lensA") : msg("viewer.lens")}</span>
       <LensSelector
         theme={t}
         isWide={isWide}
@@ -97,8 +98,8 @@ function TopBar({
 
       {!comparing && configurationOptions.length > 1 && (
         <>
-          <span style={lStyle}>CONFIG</span>
-          <div role="group" aria-label="Optical configuration" style={toggleGroup(t)}>
+          <span style={lStyle}>{msg("viewer.config")}</span>
+          <div role="group" aria-label={msg("viewer.configLabel")} style={toggleGroup(t)}>
             {configurationOptions.map((option, index) => (
               <button
                 key={option.key}
@@ -123,14 +124,14 @@ function TopBar({
         options={teleconverterOptions}
         activeKey={activeTeleconverterKey}
         onChange={(key) => onTeleconverterChange("a", key)}
-        ariaLabel={comparing ? "Teleconverter for lens A" : "Teleconverter"}
+        ariaLabel={comparing ? msg("viewer.teleconverterA") : msg("viewer.teleconverter")}
         selectorStyle={selectorStyle}
       />
 
       {comparing && (
         <button
           onClick={onSwapLenses}
-          title="Swap lenses"
+          title={msg("viewer.swapLenses")}
           style={{
             background: "none",
             border: `1.5px solid ${t.sliderAccent}40`,
@@ -151,7 +152,7 @@ function TopBar({
 
       {comparing && (
         <>
-          <span style={lStyle}>LENS B</span>
+          <span style={lStyle}>{msg("viewer.lensB")}</span>
           <LensSelector
             theme={t}
             isWide={isWide}
@@ -166,7 +167,7 @@ function TopBar({
             options={teleconverterOptionsB}
             activeKey={activeTeleconverterKeyB}
             onChange={(key) => onTeleconverterChange("b", key)}
-            ariaLabel="Teleconverter for lens B"
+            ariaLabel={msg("viewer.teleconverterB")}
             selectorStyle={selectorStyle}
           />
         </>
@@ -191,7 +192,7 @@ function TopBar({
             transition: "all 0.3s",
           }}
         >
-          {comparing ? "EXIT COMPARE" : "COMPARE"}
+          {comparing ? msg("viewer.exitCompare") : msg("viewer.compare")}
         </button>
       )}
 

@@ -539,15 +539,15 @@ function foldedConfigurationGrid(result: BokehGridResult | null, fixedFocus: boo
 }
 
 /**
- * Label the reported defocus offset.
+ * Tell which side of best focus a preview plane lies on.
  *
  * @param defocusDeltaMm - intercept plane offset in mm, positive along the final leg
- * @returns human-readable side label for analysis display
+ * @returns the side, `"focus"` at the focus plane, or null without a focus fit
  */
-export function describeBokehDefocusSide(defocusDeltaMm: number): string {
-  if (!Number.isFinite(defocusDeltaMm)) return "Focus fit unavailable";
-  if (Math.abs(defocusDeltaMm) < 1e-9) return "Near focus plane";
-  return defocusDeltaMm > 0 ? "Rear defocus" : "Front defocus";
+export function bokehDefocusSide(defocusDeltaMm: number): "front" | "focus" | "rear" | null {
+  if (!Number.isFinite(defocusDeltaMm)) return null;
+  if (Math.abs(defocusDeltaMm) < 1e-9) return "focus";
+  return defocusDeltaMm > 0 ? "rear" : "front";
 }
 
 /**

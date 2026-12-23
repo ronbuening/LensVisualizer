@@ -5,6 +5,7 @@ import type { FieldCurvatureBundleResult, FieldCurvatureResult } from "../../../
 import type { Theme } from "../../../../types/theme.js";
 import { formatSignedUm } from "./format.js";
 import SectionHeader from "./SectionHeader.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 
 interface AstigmatismSectionProps {
   result: FieldCurvatureBundleResult["fieldCurvature"];
@@ -50,7 +51,10 @@ export default function AstigmatismSection({
     outerParabasalSplitUm !== null &&
     outerRealRaySplitUm !== null &&
     Math.abs(outerRealRaySplitUm - outerParabasalSplitUm) > 0.5
-      ? `Para ${formatSignedUm(outerParabasalSplitUm)} / Real ${formatSignedUm(outerRealRaySplitUm)}`
+      ? msg("aberrations.astig.outerBoth", {
+          parabasal: formatSignedUm(outerParabasalSplitUm),
+          real: formatSignedUm(outerRealRaySplitUm),
+        })
       : outerParabasalSplitUm !== null
         ? formatSignedUm(outerParabasalSplitUm)
         : "0 µm";
@@ -67,14 +71,14 @@ export default function AstigmatismSection({
       }}
     >
       <SectionHeader
-        title={annular ? "Astigmatism · Annulus-zone focus" : "Astigmatism"}
-        helpLabel="Astigmatism help"
+        title={annular ? msg("aberrations.astig.titleZone") : msg("aberrations.astig.title")}
+        helpLabel={msg("aberrations.astig.helpLabel")}
         helpText={
           annular
-            ? "Absolute tangential–sagittal separation from the same annulus-zone foci shown in Field Curves."
+            ? msg("aberrations.astig.helpZone")
             : annulusZoneUnavailable
-              ? "Annulus-zone astigmatism is unavailable for this lens state."
-              : "Tangential-sagittal focus separation on its own scale. The upper chart uses parabasal rays; the lower chart uses dense real-ray bundle solves."
+              ? msg("aberrations.astig.zoneUnavailable")
+              : msg("aberrations.astig.help")
         }
         expanded={expanded}
         onToggle={onToggle}
@@ -85,9 +89,7 @@ export default function AstigmatismSection({
         <>
           {!annulusZoneUnavailable && (
             <span style={{ fontSize: 9, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-              {annular
-                ? "The chart shows the annulus-zone astigmatic split. The central obstruction blocks parabasal rays."
-                : "These charts plot the tangential-sagittal best-focus difference on its own scale, keeping astigmatic split readable even when field curves shift far from the image plane."}
+              {annular ? msg("aberrations.astig.introZone") : msg("aberrations.astig.intro")}
             </span>
           )}
 
@@ -106,11 +108,11 @@ export default function AstigmatismSection({
                 <>
                   <AstigmatismPlot result={result} t={theme} mode="parabasal" />
                   <span style={{ fontSize: 8.5, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-                    Parabasal tangential-sagittal split. Larger values indicate stronger astigmatic separation.
+                    {msg("aberrations.astig.captionParabasal")}
                   </span>
                   <AstigmatismPlot result={result} t={theme} mode="realRay" />
                   <span style={{ fontSize: 8.5, color: theme.muted, lineHeight: 1.4, transition: "color 0.3s" }}>
-                    Real-ray tangential-sagittal split from traced bundle solves.
+                    {msg("aberrations.astig.captionReal")}
                   </span>
                 </>
               )}
@@ -123,41 +125,31 @@ export default function AstigmatismSection({
                 }}
               >
                 <AberrationValueDisplay
-                  label="FIELDS"
+                  label={msg("charts.fields")}
                   value={`${inCircleFields.length}/${result.fields.length}`}
                   t={theme}
                 />
                 <div
-                  title={
-                    annular
-                      ? "Maximum annulus-zone split across the plotted field."
-                      : "Maximum parabasal tangential-sagittal split across sampled field positions."
-                  }
+                  title={annular ? msg("aberrations.astig.maxTitleZone") : msg("aberrations.astig.maxTitleParabasal")}
                 >
                   <AberrationValueDisplay
-                    label={annular ? "ZONE MAX SPLIT" : "PARA MAX SPLIT"}
+                    label={annular ? msg("aberrations.astig.zoneMax") : msg("aberrations.astig.parabasalMax")}
                     value={formatSignedUm(annular ? result.maxAstigmaticDifferenceUm : parabasalMaxSplitUm)}
                     t={theme}
                   />
                 </div>
                 {!annular && showRealRayMetric ? (
-                  <div title="Maximum real-ray tangential-sagittal split across sampled field positions.">
+                  <div title={msg("aberrations.astig.maxTitleReal")}>
                     <AberrationValueDisplay
-                      label="REAL MAX SPLIT"
+                      label={msg("aberrations.astig.realMax")}
                       value={formatSignedUm(realRayMaxSplitUm)}
                       t={theme}
                     />
                   </div>
                 ) : null}
-                <div
-                  title={
-                    annular
-                      ? "Annulus-zone split at the last plotted field."
-                      : "Outermost tangential-sagittal split. When the real-ray solve differs materially, both values are shown."
-                  }
-                >
+                <div title={annular ? msg("aberrations.astig.outerTitleZone") : msg("aberrations.astig.outerTitle")}>
                   <AberrationValueDisplay
-                    label="OUTER SPLIT"
+                    label={msg("aberrations.astig.outer")}
                     value={
                       annularOuter ? formatSignedUm(Math.abs(annularOuter.astigmaticDifferenceUm)) : edgeSplitLabel
                     }
@@ -168,7 +160,7 @@ export default function AstigmatismSection({
             </>
           ) : (
             <div style={{ color: theme.muted, fontSize: 10, lineHeight: 1.5, transition: "color 0.3s" }}>
-              Unable to compute usable in-circle astigmatism diagnostics for this lens state.
+              {msg("aberrations.astig.unusable")}
             </div>
           )}
         </>

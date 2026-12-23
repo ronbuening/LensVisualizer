@@ -18,6 +18,8 @@ the tagged doc index lives in `README.md`.
   mounts sidebar, and the SVG generator), read [`architecture/mount-diagrams.md`](architecture/mount-diagrams.md).
 - For reducer state, persisted preferences, URL sync, contexts, theme tokens, and shared utility modules, read
   [`architecture/state-and-utilities.md`](architecture/state-and-utilities.md).
+- For interface text, translations and adding a language, read
+  [`architecture/localization.md`](architecture/localization.md).
 - For comparison mode, shared sliders, normalized scale, and compare-route synchronization, read
   [`architecture/comparison.md`](architecture/comparison.md).
 - For test layout, coverage expectations, shared test helpers, and the per-lens test retention policy, read
@@ -44,6 +46,7 @@ LensVisualizer is a React + TypeScript app with an SVG-first optical diagram and
   `state/`, `prescription/`, `analysis/`, and diagram-geometry submodule boundaries.
 - `src/utils/` owns shared helpers, partitioned by domain: `catalog/`, `content/`, `seo/`, `state/`, `style/`, and
   `theme/`, plus root-level general utilities.
+- `src/i18n/` owns interface messages in every language and their lookup (`msg()`).
 - `src/comparison/` owns comparison-mode state, layout, sliders, and URL synchronization.
 - `src/mounts/` owns mount-diagram data (`*.mount.ts` specs + `lens-mount.schema.json`), rendered by the pure
   `src/optics/mount/` engine and shown by `src/components/mount/`; see
@@ -83,6 +86,7 @@ src/components/           - React UI components and hooks
   relationshipMap/        - focused and universal relationship maps (layouts, SVG renderers, search, details, overview)
   search/                 - Catalog search box and results list
 src/lensBuilder/          - Pure authored V2 draft edits, validation, serialization, and glass search
+src/i18n/                 - Interface messages per language and their typed lookup
 src/comparison/           - Comparison mode feature module
 src/optics/               - Pure optical engine and analysis helpers
   geometry/               - Surface sag, slope, normals, and profiles (one implementation); ray-surface intersection

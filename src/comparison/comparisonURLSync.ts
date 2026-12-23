@@ -7,6 +7,7 @@
 import type { BuildURLSliders } from "../utils/state/parseComparisonParams.js";
 import { encodeSliderParams } from "../utils/state/parseComparisonParams.js";
 import { canonicalPagePath, canonicalPageUrl } from "../utils/seo/siteUrls.js";
+import { msg } from "../i18n/msg.js";
 
 const SITE_NAME = "Surface & Stop";
 
@@ -26,12 +27,12 @@ export function buildComparePath(slugA: string, slugB: string, sliders: BuildURL
 
 /** Title for a comparison page. */
 export function comparePageTitle(lensA: { name: string }, lensB: { name: string }): string {
-  return `${lensA.name} vs ${lensB.name} — Lens Comparison | ${SITE_NAME}`;
+  return `${msg("pages.compare.title", { a: lensA.name, b: lensB.name })} | ${SITE_NAME}`;
 }
 
 /** Meta description for a comparison page. */
 export function comparePageDescription(lensA: { name: string }, lensB: { name: string }): string {
-  const base = `Compare ${lensA.name} and ${lensB.name} side by side. Interactive ray tracing, aperture, focus, and chromatic aberration comparison.`;
+  const base = msg("pages.compare.description", { a: lensA.name, b: lensB.name });
   return base.length > 160 ? base.slice(0, 157) + "..." : base;
 }
 

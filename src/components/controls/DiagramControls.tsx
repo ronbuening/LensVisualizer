@@ -13,13 +13,12 @@ import {
   focusLabelDistanceM,
   formatDist,
   formatFNumber,
-  formatParaxialWorkingFNumber,
   marketedApertureNote,
   marketedCloseFocusNote,
   maxFstopAtZoom,
   showsParaxialWorkingFNumber,
 } from "../../optics/optics.js";
-import type { ParaxialWorkingFNumberResult } from "../../optics/optics.js";
+import type { MarketedEnds, ParaxialWorkingFNumberResult } from "../../optics/optics.js";
 import { fisheyeProjectionFocalLengthAtZoom, isFisheyeProjection } from "../../optics/projection.js";
 import { isFiniteOnlyFocus, isFixedFocus, remapFocusAcrossZoom } from "../../optics/optics.js";
 import { getGroupMovementAvailability } from "../../optics/analysis.js";
@@ -34,6 +33,7 @@ import {
   zoomStationOptions,
 } from "./patentStations.js";
 import SliderControl from "./SliderControl.js";
+import { formatParaxialWorkingFNumber } from "./paraxialWorkingText.js";
 import SliderResetButton from "./SliderResetButton.js";
 import StationStepper from "./StationStepper.js";
 import type { InteractionSignal } from "../hooks/useInteractionSignal.js";
@@ -41,6 +41,8 @@ import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import type { GroupMovementMode } from "../../types/groupMovement.js";
 import { textRun } from "../../utils/text.js";
+import { msg } from "../../i18n/viewerMsg.js";
+import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 interface VarReadout {
   label: string;
@@ -103,12 +105,24 @@ function useStableReadouts(readouts: VarReadout[]) {
 }
 
 function signed(value: number, digits: number, unit: string) {
-  return `${value > 0 ? "+" : ""}${value.toFixed(digits)} ${unit}`;
+  return `${value > 0 ? "+" : ""}${value.toFixed(digits)}${unit}`;
 }
 
+/** The maker's figure in words, or no note where there is none to name. */
+function marketedNote(figure: string | MarketedEnds) {
+  if (typeof figure !== "string") return msg("viewer.marketedEnds", { wide: figure.wide, tele: figure.tele });
+  return figure && msg("viewer.marketed", { value: figure });
+}
+
+const MOTION_CHART_LABEL: Record<GroupMovementMode, string> = {
+  focus: msg("viewer.motion.focus"),
+  zoom: msg("viewer.motion.zoom"),
+  combined: msg("viewer.motion.combined"),
+};
+
 /** Shown on the locked aperture control; "this position's" because some wide-open values are not patent-printed. */
-const APERTURE_LOCK_REASON = "Held wide open at this position's f-number";
-const ABERRATION_LOCK_REASON = "Patent positions: held at the neutral setting";
+const APERTURE_LOCK_REASON = msg("viewer.aperture.locked");
+const ABERRATION_LOCK_REASON = msg("viewer.aberration.locked");
 
 export default function DiagramControls({
   L,
@@ -290,12 +304,12 @@ export default function DiagramControls({
   const infinityEFL = L.isZoom ? eflAtZoom(zoomT, L) : L.EFL;
   const projection = L.projection ?? { kind: "rectilinear" };
   const isFisheye = isFisheyeProjection(projection);
-  const apertureReferenceLabel = isFisheye ? "Projection f" : "EFL";
+  const apertureReferenceLabel = isFisheye ? msg("viewer.projectionFocal") : "EFL";
   const apertureReferenceValue = fisheyeProjectionFocalLengthAtZoom(projection, zoomT) ?? dynamicEFL;
   const eflChanged = Math.abs(dynamicEFL - infinityEFL) > 0.1;
   const paraxialWorkingNote =
     showEffectiveAperture && showsParaxialWorkingFNumber(paraxialWorkingFNum, fNumber)
-      ? ` (paraxial working ${formatParaxialWorkingFNumber(paraxialWorkingFNum)})`
+      ? ` (${msg("viewer.aperture.working", { value: formatParaxialWorkingFNumber(paraxialWorkingFNum) })})`
       : "";
   const currentMaxFstop = maxFstopAtZoom(zoomT, L);
   const availableFStops = useMemo(
@@ -323,7 +337,7 @@ export default function DiagramControls({
     (mode: GroupMovementMode) => (
       <button
         type="button"
-        aria-label={`Open ${mode} group motion chart`}
+        aria-label={MOTION_CHART_LABEL[mode]}
         onClick={() => onOpenGroupMovement?.(mode)}
         style={{
           borderRadius: 10,
@@ -337,27 +351,23 @@ export default function DiagramControls({
           color: t.muted,
         }}
       >
-        MOTION
+        {msg("viewer.motion")}
       </button>
     ),
     [t, onOpenGroupMovement],
   );
 
   const zoomDisplayValue = L.isZoom
-    ? `${eflAtZoom(zoomT, L).toFixed(0)} mm${showEffectiveFocalLength && eflChanged ? ` (eff. ${dynamicEFL.toFixed(1)} mm)` : ""}`
+    ? `${eflAtZoom(zoomT, L).toFixed(0)} mm${showEffectiveFocalLength && eflChanged ? ` ${msg("viewer.effectiveFocal", { value: dynamicEFL.toFixed(1) })}` : ""}`
     : "";
   const focusEflReadout = focusExpanded && eflChanged ? `EFL ${dynamicEFL.toFixed(2)} mm` : null;
   const apertureGeometryReadout = apertureExpanded
-    ? textRun(
-        apertureReferenceLabel,
-        " ",
-        apertureReferenceValue.toFixed(2),
-        " mm · Wide-open paraxial EP \u2300 ",
-        (baseEPSD * 2).toFixed(2),
-        " mm · Stop \u2300 ",
-        (currentPhysStopSD * 2).toFixed(2),
-        " mm",
-      )
+    ? msg("viewer.aperture.geometry", {
+        reference: apertureReferenceLabel,
+        focal: apertureReferenceValue.toFixed(2),
+        pupil: (baseEPSD * 2).toFixed(2),
+        stop: (currentPhysStopSD * 2).toFixed(2),
+      })
     : null;
 
   const zoomControl = useMemo(
@@ -365,7 +375,7 @@ export default function DiagramControls({
       L.isZoom && (
         <SliderControl
           {...sliderProps}
-          label="ZOOM"
+          label={msg("viewer.zoom")}
           labelMinWidth={55}
           displayValue={zoomDisplayValue}
           value={zoomT}
@@ -379,7 +389,9 @@ export default function DiagramControls({
             station ? (
               <StationStepper
                 t={t}
-                ariaLabel="Zoom position"
+                ariaLabel={msg("viewer.station.zoom")}
+                previousLabel={msg("viewer.station.zoomPrevious")}
+                nextLabel={msg("viewer.station.zoomNext")}
                 stations={zoomStations}
                 activeId={station.zoomIndex}
                 onSelect={handleZoomStation}
@@ -407,7 +419,7 @@ export default function DiagramControls({
             }}
           >
             <span style={{ opacity: showEffectiveFocalLength ? 1 : 0.5 }}>
-              {textRun(showEffectiveFocalLength ? "\u2611" : "\u2610", " Show effective focal length")}
+              {textRun(showEffectiveFocalLength ? "\u2611" : "\u2610", " ", msg("viewer.effectiveFocal.show"))}
             </span>
           </button>
         </SliderControl>
@@ -434,10 +446,13 @@ export default function DiagramControls({
   const focusDisplay = useMemo(() => {
     const minLabel = isFiniteOnlyFocus(L) ? formatDist(0, L, zoomT, shownAberrationT) : "\u221e";
     if (fixedFocus) return { value: minLabel, minLabel: "", maxLabel: "" };
-    if (!focusEnabled) return { value: minLabel, minLabel, maxLabel: "Not modeled" };
+    if (!focusEnabled) return { value: minLabel, minLabel, maxLabel: msg("viewer.focus.notModeled") };
+    const labelDistance = focusLabelDistanceM(focusT, L, zoomT, shownAberrationT);
+    const marketed = marketedCloseFocusNote(L.source, focusT, labelDistance, zoomT);
     return {
       value: formatDist(focusT, L, zoomT, shownAberrationT),
-      note: marketedCloseFocusNote(L.source, focusT, focusLabelDistanceM(focusT, L, zoomT, shownAberrationT), zoomT),
+      note: marketedNote(marketed),
+      noteBelow: typeof marketed !== "string",
       minLabel,
       maxLabel: formatDist(1, L, zoomT, shownAberrationT),
     };
@@ -447,10 +462,11 @@ export default function DiagramControls({
     () => (
       <SliderControl
         {...sliderProps}
-        label={fixedFocus ? "Fixed focus" : "FOCUS"}
+        label={fixedFocus ? msg("viewer.fixedFocus") : msg("viewer.focus")}
         labelMinWidth={85}
         displayValue={focusDisplay.value}
         displayNote={focusDisplay.note}
+        noteBelow={focusDisplay.noteBelow}
         displayValueStyle={{ whiteSpace: "nowrap" }}
         value={fixedFocus ? 0 : focusT}
         step={L.focusStep}
@@ -458,7 +474,7 @@ export default function DiagramControls({
         minLabel={focusDisplay.minLabel}
         maxLabel={focusDisplay.maxLabel}
         disabled={!focusEnabled}
-        disabledReason={fixedFocus ? "Fixed focus distance" : "No modeled focus travel data"}
+        disabledReason={fixedFocus ? msg("viewer.focus.fixedReason") : msg("viewer.focus.noTravelReason")}
         flexBasis="260px"
         collapsible={true}
         expanded={focusExpanded}
@@ -468,7 +484,9 @@ export default function DiagramControls({
           station && !fixedFocus ? (
             <StationStepper
               t={t}
-              ariaLabel="Focus position"
+              ariaLabel={msg("viewer.station.focus")}
+              previousLabel={msg("viewer.station.focusPrevious")}
+              nextLabel={msg("viewer.station.focusNext")}
               stations={focusStations}
               activeId={station.focusIndex}
               onSelect={handleFocusStation}
@@ -484,6 +502,7 @@ export default function DiagramControls({
         {focusExpanded && (
           <>
             <div
+              lang={ENGLISH_CONTENT_LANG}
               style={{
                 marginTop: 8,
                 fontSize: 9.5,
@@ -532,6 +551,7 @@ export default function DiagramControls({
       L,
       focusDisplay.value,
       focusDisplay.note,
+      focusDisplay.noteBelow,
       focusDisplay.minLabel,
       focusDisplay.maxLabel,
       focusT,
@@ -572,6 +592,7 @@ export default function DiagramControls({
         >
           {L.aberrationControl.description && (
             <div
+              lang={ENGLISH_CONTENT_LANG}
               style={{
                 marginTop: 8,
                 fontSize: 9.5,
@@ -612,18 +633,20 @@ export default function DiagramControls({
       shiftEnabled && (
         <SliderControl
           {...sliderProps}
-          label="SHIFT"
+          label={msg("viewer.shift")}
           labelMinWidth={55}
-          displayValue={signed(shiftMm, 1, "mm")}
+          displayValue={signed(shiftMm, 1, " mm")}
           value={shiftMm}
           min={L.perspectiveControl.shiftRangeMm[0]}
           max={L.perspectiveControl.shiftRangeMm[1]}
           step={pcSteps.shiftStepMm}
           onChange={handleShiftChange}
-          minLabel={signed(L.perspectiveControl.shiftRangeMm[0], 1, "mm")}
-          maxLabel={signed(L.perspectiveControl.shiftRangeMm[1], 1, "mm")}
+          minLabel={signed(L.perspectiveControl.shiftRangeMm[0], 1, " mm")}
+          maxLabel={signed(L.perspectiveControl.shiftRangeMm[1], 1, " mm")}
           flexBasis="190px"
-          action={<SliderResetButton axisLabel="shift" value={shiftMm} onReset={handleShiftReset} t={t} />}
+          action={
+            <SliderResetButton label={msg("viewer.shift.reset")} value={shiftMm} onReset={handleShiftReset} t={t} />
+          }
         />
       ),
     [sliderProps, t, L, pcSteps, shiftEnabled, shiftMm, handleShiftChange, handleShiftReset],
@@ -636,18 +659,20 @@ export default function DiagramControls({
       tiltEnabled && (
         <SliderControl
           {...sliderProps}
-          label="TILT"
+          label={msg("viewer.tilt")}
           labelMinWidth={55}
-          displayValue={signed(tiltDeg, 1, "deg")}
+          displayValue={signed(tiltDeg, 1, "°")}
           value={tiltDeg}
           min={L.perspectiveControl.tiltRangeDeg[0]}
           max={L.perspectiveControl.tiltRangeDeg[1]}
           step={pcSteps.tiltStepDeg}
           onChange={handleTiltChange}
-          minLabel={signed(L.perspectiveControl.tiltRangeDeg[0], 1, "deg")}
-          maxLabel={signed(L.perspectiveControl.tiltRangeDeg[1], 1, "deg")}
+          minLabel={signed(L.perspectiveControl.tiltRangeDeg[0], 1, "°")}
+          maxLabel={signed(L.perspectiveControl.tiltRangeDeg[1], 1, "°")}
           flexBasis="190px"
-          action={<SliderResetButton axisLabel="tilt" value={tiltDeg} onReset={handleTiltReset} t={t} />}
+          action={
+            <SliderResetButton label={msg("viewer.tilt.reset")} value={tiltDeg} onReset={handleTiltReset} t={t} />
+          }
         />
       ),
     [sliderProps, t, L, pcSteps, tiltEnabled, tiltDeg, handleTiltChange, handleTiltReset],
@@ -658,10 +683,10 @@ export default function DiagramControls({
       showApertureControl && (
         <SliderControl
           {...sliderProps}
-          label="APERTURE"
+          label={msg("viewer.aperture")}
           labelMinWidth={85}
           displayValue={`f/${formatFNumber(fNumber)}${paraxialWorkingNote}`}
-          displayNote={marketedApertureNote(L.source, fNumber, currentFOPEN)}
+          displayNote={marketedNote(marketedApertureNote(L.source, fNumber, currentFOPEN))}
           displayValueStyle={{ minWidth: "3.5em" }}
           value={patentPositions ? 0 : stopdownT}
           step={L.apertureStep}
@@ -692,7 +717,7 @@ export default function DiagramControls({
                 {apertureGeometryReadout}
               </div>
               <p style={{ margin: "4px 0", fontSize: 9, color: t.desc, lineHeight: 1.5 }}>
-                Marked f-number sets the iris. Glass apertures may limit the transmitted beam; see Summary.
+                {msg("viewer.aperture.note")}
               </p>
               {/* The shortcuts would leave the held wide-open aperture. */}
               {!patentPositions && (
@@ -715,7 +740,7 @@ export default function DiagramControls({
                         handleStopdownChange(Math.log(n / L.FOPEN) / Math.log(L.maxFstop / L.FOPEN));
                         handlePointerUp();
                       }}
-                      aria-label={`Set aperture to f/${formatFNumber(n)}`}
+                      aria-label={msg("viewer.aperture.set", { value: formatFNumber(n) })}
                       style={{
                         background: "none",
                         border: "none",
@@ -751,7 +776,7 @@ export default function DiagramControls({
                 }}
               >
                 <span style={{ opacity: showEffectiveAperture ? 1 : 0.5 }}>
-                  {textRun(showEffectiveAperture ? "\u2611" : "\u2610", " Show paraxial working f-number")}
+                  {textRun(showEffectiveAperture ? "\u2611" : "\u2610", " ", msg("viewer.aperture.workingShow"))}
                 </span>
               </button>
             </>

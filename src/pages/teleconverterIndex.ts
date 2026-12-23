@@ -5,6 +5,7 @@ import { deriveMaker } from "../utils/catalog/lensMetadata.js";
 import { groupByNamedParty } from "../utils/catalog/groupByNamedParty.js";
 import { IMAGE_FORMATS, LENS_MOUNTS } from "../utils/catalog/lensTaxonomy.js";
 import type { TeleconverterSummary } from "../utils/catalog/teleconverterSummaries.js";
+import { decadeGroup } from "./lensIndex/patentDecades.js";
 import {
   formatGroupAnchorId,
   makerGroupAnchorId,
@@ -12,6 +13,8 @@ import {
   patentPartyGroupAnchorId,
   yearGroupAnchorId,
 } from "./lensIndex/groupAnchors.js";
+import { msg } from "../i18n/msg.js";
+import { imageFormatLabel, mountLabel } from "../i18n/taxonomyLabels.js";
 
 export type TeleconverterGroupMode = "maker" | "author" | "assignee" | "mount" | "format" | "year-asc" | "year-desc";
 
@@ -19,13 +22,44 @@ export const TELECONVERTER_GROUP_OPTIONS: ReadonlyArray<{
   mode: TeleconverterGroupMode;
   label: string;
   title: string;
+  jumpLabel: string;
 }> = [
-  { mode: "maker", label: "By Maker", title: "Makers" },
-  { mode: "author", label: "By Inventor", title: "Inventors" },
-  { mode: "assignee", label: "By Assignee", title: "Assignees" },
-  { mode: "mount", label: "By Mount", title: "Mounts" },
-  { mode: "format", label: "By Format", title: "Formats" },
-  { mode: "year-asc", label: "By Patent Year", title: "Patent years" },
+  {
+    mode: "maker",
+    label: msg("library.group.maker"),
+    title: msg("nav.makers"),
+    jumpLabel: msg("library.jumpTo.maker"),
+  },
+  {
+    mode: "author",
+    label: msg("library.group.author"),
+    title: msg("library.groupTitle.author"),
+    jumpLabel: msg("library.jumpTo.author"),
+  },
+  {
+    mode: "assignee",
+    label: msg("library.group.assignee"),
+    title: msg("library.groupTitle.assignee"),
+    jumpLabel: msg("library.jumpTo.assignee"),
+  },
+  {
+    mode: "mount",
+    label: msg("library.group.mount"),
+    title: msg("nav.mounts"),
+    jumpLabel: msg("library.jumpTo.mount"),
+  },
+  {
+    mode: "format",
+    label: msg("library.group.format"),
+    title: msg("nav.formats"),
+    jumpLabel: msg("library.jumpTo.format"),
+  },
+  {
+    mode: "year-asc",
+    label: msg("library.group.year"),
+    title: msg("library.groupTitle.year"),
+    jumpLabel: msg("library.jumpTo.year"),
+  },
 ];
 
 export interface TeleconverterGroup {
@@ -50,8 +84,8 @@ export function groupTeleconverters(
     const field = mode === "author" ? "patentAuthors" : "patentAssignees";
     return groupByNamedParty(sorted, (item) => item[field], {
       fallbackId: "unnamed",
-      fallbackLabel: mode === "author" ? "No named inventor" : "No named assignee or applicant",
-      missingLabel: "No patent metadata",
+      fallbackLabel: mode === "author" ? msg("common.noNamedInventor") : msg("common.noNamedAssignee"),
+      missingLabel: msg("common.noPatentMetadata"),
     }).map(({ id, label, items }) => ({ id: patentPartyGroupAnchorId(mode, id), label, items }));
   }
 
@@ -74,9 +108,16 @@ export function groupTeleconverters(
     const metadata = mode === "mount" ? LENS_MOUNTS : IMAGE_FORMATS;
     const anchorId = mode === "mount" ? mountGroupAnchorId : formatGroupAnchorId;
     for (const item of sorted) {
-      const ids = mode === "mount" ? [...new Set(item.lensMounts)] : item.imageFormat ? [item.imageFormat] : [];
-      for (const id of ids) add(anchorId(id), metadata.find((entry) => entry.id === id)!.label, item);
-      if (ids.length === 0) add(anchorId("unknown"), mode === "mount" ? "Unknown Mount" : "Unknown Format", item);
+      const entries =
+        mode === "mount"
+          ? [...new Set(item.lensMounts)].map((id) => [id, mountLabel(id)])
+          : item.imageFormat
+            ? [[item.imageFormat, imageFormatLabel(item.imageFormat)]]
+            : [];
+      for (const [id, label] of entries) add(anchorId(id), label, item);
+      if (entries.length === 0) {
+        add(anchorId("unknown"), mode === "mount" ? msg("common.unknownMount") : msg("common.unknownFormat"), item);
+      }
     }
     return [
       ...[...metadata].sort((a, b) => a.sortOrder - b.sortOrder).flatMap(({ id }) => groups.get(anchorId(id)) ?? []),
@@ -91,8 +132,8 @@ export function groupTeleconverters(
     return direction * (a.patentYear - b.patentYear) || catalogCollator.compare(a.name, b.name);
   });
   for (const item of sorted) {
-    const decade = item.patentYear === undefined ? "Unknown Year" : `${Math.floor(item.patentYear / 10) * 10}s`;
-    add(yearGroupAnchorId(decade), decade, item);
+    const { id, label } = decadeGroup(item.patentYear);
+    add(yearGroupAnchorId(id), label, item);
   }
   return [...groups.values()];
 }

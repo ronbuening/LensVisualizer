@@ -13,6 +13,8 @@ import type { Theme } from "../types/theme.js";
 interface SharedSliderSectionProps {
   theme: Theme;
   label: string;
+  /** Room for a longer label and value, as the aperture row needs. */
+  wideLabel?: boolean;
   valueLabel: string;
   minLabel: ReactNode;
   maxLabel: ReactNode;
@@ -86,6 +88,7 @@ function CommonPointMarkers({ theme: t, positions }: { theme: Theme; positions: 
 export default function SharedSliderSection({
   theme: t,
   label,
+  wideLabel = false,
   valueLabel,
   minLabel,
   maxLabel,
@@ -114,12 +117,12 @@ export default function SharedSliderSection({
   return (
     <div style={{ flex: 1 }}>
       <div style={LABEL_ROW}>
-        <span style={{ ...SLIDER_LABEL, color: t.label, minWidth: label === "APERTURE" ? 75 : 55 }}>{label}</span>
+        <span style={{ ...SLIDER_LABEL, color: t.label, minWidth: wideLabel ? 75 : 55 }}>{label}</span>
         <span
           style={{
             ...SLIDER_VALUE_BASE,
             color: t.focusDist,
-            ...(label === "APERTURE" ? { minWidth: "3.5em" } : {}),
+            ...(wideLabel ? { minWidth: "3.5em" } : {}),
           }}
         >
           {valueLabel}

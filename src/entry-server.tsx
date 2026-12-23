@@ -12,16 +12,28 @@
  */
 
 import { renderToString } from "react-dom/server";
-import { StaticRouter } from "react-router";
+import { StaticRouter, matchPath } from "react-router";
 import { HelmetProvider } from "react-helmet-async";
 import ErrorBoundary from "./components/errors/ErrorBoundary.js";
 import routeManifest from "./routes/routeManifest.js";
+import { BASENAME } from "./i18n/pageLocale.js";
+import type { TextPart } from "./i18n/pageText.js";
 import RouteLayout from "./routes/RouteLayout.js";
 import { markPrerenderedHeadTags } from "./utils/seo/prerenderedHead.js";
 import { Routes, Route } from "react-router";
 
 /** Route patterns from the manifest (excluding the catch-all wildcard). */
 export const manifestPaths = routeManifest.map((r) => r.path).filter((p) => p !== "*");
+
+export { provideProse } from "./i18n/catalogProse.js";
+
+/** Which text of its own a page needs, by pattern; a translation puts its script into that page. */
+export const pageTexts = Object.fromEntries(routeManifest.flatMap(({ path, text }) => (text ? [[path, text]] : [])));
+
+/** The text of its own that the page at a route needs. */
+export function textOfRoute(route: string): TextPart | undefined {
+  return routeManifest.find(({ path }) => path !== "*" && matchPath(path, route))?.text;
+}
 
 /* Top-level await: resolve every code-split page component before any
  * synchronous render() call can run. */
@@ -76,11 +88,16 @@ function splitPrerenderMarkup(markup: string): RenderResult {
   };
 }
 
+/**
+ * Render one route in this process's language.
+ *
+ * @param url - path without a language prefix
+ */
 export function render(url: string): RenderResult {
   const html = renderToString(
     <ErrorBoundary>
       <HelmetProvider>
-        <StaticRouter location={url}>
+        <StaticRouter basename={BASENAME} location={`${BASENAME}${url.slice(1)}`}>
           <template data-prerender-body="" />
           <Routes>
             <Route element={<RouteLayout />}>
