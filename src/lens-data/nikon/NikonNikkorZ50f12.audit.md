@@ -251,6 +251,47 @@ on the former model's best axial plane (−51.1 µm) and on the design plane.
 | Design, S5 + S24A | 0.264 / 0.176 / 0.162 | 0.244 | 0.248 | 0.185 |
 
 S24A makes the held-plane agreement worse. The model then reads too high in the tangential direction at 30 lp/mm
-(error 0.035 → 0.104). On the design plane the average improves and the corner gets worse. The opening rests on the patent, and the charts were
-not used to accept or reject it. The production lens may open wider at the rear than the patent example. A dimensioned
-L31 mount or a corner pupil photograph would show it.
+(error 0.035 → 0.104, mostly in the outer 20% of the field). On the design plane the average improves and the corner gets
+worse. The opening rests on the patent, and the charts were not used to accept or reject it.
+
+### Measurements of the production lens
+
+Checked after both openings were adopted, so they did not influence the radii. They disagree about S24A.
+
+**Light falloff.** Full-frame corner, EV below the center, infinity. The model scales the iris from f/1.23 and has no sensor
+falloff. [LensTip](https://www.lenstip.com/609.8-Lens_review-Nikon_Nikkor_Z_50_mm_f_1.2_S_Vignetting.html) used a Z7 and
+[Phillip Reeve](https://phillipreeve.net/blog/review-nikon-nikkor-z-50mm-f-1-2-s/) a Z7 II with corrections off.
+
+| Aperture | LensTip | Reeve | Before | S5 | S24A | S5 + S24A |
+|---|---:|---:|---:|---:|---:|---:|
+| f/1.2 | 2.43 | 2.6 | 1.89 | 2.09 | 2.21 | 2.43 |
+| f/1.4 | 1.92 | 2.0 | 1.53 | 1.73 | 1.85 | 2.08 |
+| f/1.8 | – | 1.4 | 1.02 | 1.16 | 1.28 | 1.45 |
+| f/2 | 1.02 | – | 0.85 | 0.97 | 1.10 | 1.23 |
+| f/2.8 | 0.68 | 1.1 | 0.55 | 0.56 | 0.74 | 0.74 |
+| f/4 | 0.46 | 0.7 | 0.46 | 0.46 | 0.52 | 0.52 |
+
+At f/1.2 only the pair of openings reaches the measured corner. Sensor falloff could supply part of that. The pair is 0.16 and
+0.21 EV darker than LensTip at f/1.4 and f/2, and 0.16 EV darker at the APS-C corner at f/1.2 (1.03 against 0.87).
+
+**Blur discs.** LensTip's [out-of-focus discs](https://www.lenstip.com/609.7-Lens_review-Nikon_Nikkor_Z_50_mm_f_1.2_S_Coma__astigmatism_and_bokeh.html)
+were measured at half level on the 215 px images. At the full-frame corner the disc keeps 0.583 of the center disc's area at f/1.2,
+0.982 at f/1.8 and 1.00 at f/2.5. Its narrow width is 0.66, 0.95 and 0.98 of the center disc. The page does not
+give the field height or the focus setting. The model discs were therefore matched to the f/1.2 area by moving the field
+height, and compared at f/1.8, in five combinations of focus setting and light distance.
+
+| Model | Field height that matches f/1.2, mm | Area at f/1.8 | Narrow width at f/1.8 |
+|---|---:|---:|---:|
+| Photograph | not stated | 0.98 | 0.95 |
+| Before | 15.9–19.6 | 0.95–1.02 | 0.90–0.96 |
+| S5 | 14.3–17.5 | 0.97–1.01 | 0.92–0.97 |
+| S24A | 14.1–19.5 | 0.88–0.96 | 0.83–0.92 |
+| S5 + S24A | 12.7–17.4 | 0.90–0.98 | 0.85–0.97 |
+
+S5 alone agrees in all five. The pair agrees in one, at a field height of 13.6 mm, which is far in for a full-frame corner. LensTip
+also reports no mechanical vignetting by f/2.5, where the model with S24A loses 11% of the iris area at 90% field, against 1%
+without it.
+
+The discs suggest that the production lens opens wider at the rear than the patent example. S24A stays because the patent curves and
+the printed close NA support it, and its radius is not adjusted to any of these comparisons. A blur disc photographed at a known field
+height and focus setting would settle the production opening, as would a dimensioned L31 mount.
