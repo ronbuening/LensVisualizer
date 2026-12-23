@@ -28,7 +28,7 @@ The Fig. 2 plane is 0.114 mm ahead of the infinity image plane. The infinity axi
 
 - **Clear radii.** Sigma's section drawing sets the clear radii at each refracting surface, with the scale fitted to the axial vertices. S1, S5, S6 and S9 measure 31.8, 10.7, 8.95 and 6.95 mm. Fig. 1 is within about 0.5 mm elsewhere and draws the L4–L5 and L6–L7 rims straight where Sigma shows steps. S2 retains a 17.1 mm clear radius and a flat shoulder out to 22.1 mm. Its 17.84 mm radius of curvature gives a 73.4° slope at the clear rim, requiring a 74° allowance. S5's polished face ends at 10.7 mm, with a short flat shoulder to 11.5 mm. The outer bevel and rear step of L1 and the mounting steps on L3, L4 and L6 are omitted. [Sigma's construction drawing](https://www.sigma-global.com/lenses/8_35_specification_01.jpg)
 - **Iris diameter.** The opening derived from f/3.5 is 10.503 mm. With the printed 7.239 mm gap ahead of the stop, condition (4) evaluates to 1.451. The patent tabulates 1.478, which also satisfies the limit of 5.0.
-- **Projection and image circle.** Fig. 2 and the traced heights support the equisolid reference. The traced 90° height at infinity is 1.5% below that reference and sets the 22.7 mm image-circle diameter. At 90° the distortion plot reads about −1.5%. The full 35 mm frame surrounds the circle.
+- **Projection and image circle.** Fig. 2 and the traced heights support the equisolid reference. The traced 90° height at infinity is 1.5% below that reference, a calculated 22.7 mm circle that grows to 23.5 mm at the closest focus. At 90° the distortion plot reads about −1.5%. The full 35 mm frame surrounds the circle. Sigma publishes no diameter, so the data file states none.
 - **Focus travel.** The infinity gap and the near extension are printed. Adding the extension to the infinity gap gives the near gap. The five intermediate gaps and all finite conjugates are calculated. The paraxial image stays within 0.018 mm of the fixed plane between the listed positions.
 - **Glass.** Eight distinct index and Abbe-number pairs have catalog equivalents within 0.0001 in index and 0.15 in Abbe number. L7 uses Hikari J-LLF6 as an approximate dispersion curve. Its index matches and its Abbe number is 0.18 higher. The patent assigns strongly anomalous dispersion to a rear positive lens, and the maker marks the corresponding L9 as SLD. [Patent, claim 1 and ¶0030](https://patents.google.com/patent/JP2008003108A/ja) · [Sigma's construction drawing](https://www.sigma-global.com/lenses/8_35_specification_01.jpg)
 
@@ -50,8 +50,10 @@ Example 1 agrees with Sigma's 11-element, six-group construction and its single 
 
 ## Corrections, 2026-12-23
 
-The prescription table is reproduced as printed. The iris follows the tabulated spacing, and its diameter follows the printed f-number. The 22.7 mm field diameter follows the traced chief ray at infinity.
+The prescription table is reproduced as printed. The iris follows the tabulated spacing, and its diameter follows the printed f-number.
 
 ## Remaining Questions
+
+The printed iris position gives sagittal and meridional focus offsets of −0.03 and −0.32 mm at 90°, where Fig. 2 reads about −0.08 and −0.43 mm. An iris about 5.65 mm behind S11 would match both curves and the image height implied by condition (1). Fig. 1 draws the iris at the printed 7.239 mm, and condition (4) is also closer to that position. The printed value is kept.
 
 The actual clear-aperture dimensions and full-open iris diameter are undocumented. The printed iris ratio does not identify the diameter Sigma used in production. The glasses' original suppliers and melts, including L7's exact dispersion curve, remain unknown.

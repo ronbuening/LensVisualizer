@@ -98,7 +98,7 @@ For condition (4) the prescription gives 1.451, from an iris opening of 10.503 m
 
 ## Projection and Clear Apertures
 
-The traced image heights and the distortion plot in Fig. 2 support the equisolid reference $y=2f\sin(\omega/2)$, with $\omega$ measured from the axis. The patent leaves the projection unnamed. At 60° the traced height is 0.4% above the equisolid reference, and at 90° it is 1.5% below. Fig. 2 reads about +0.3% and −1.5% at those fields. The 90° chief ray reaches 11.35 mm from the axis at infinity, giving a traced diameter of 22.7 mm. The circle fits inside the 36 × 24 mm frame and leaves the area outside the circle unilluminated.
+The traced image heights and the distortion plot in Fig. 2 support the equisolid reference $y=2f\sin(\omega/2)$, with $\omega$ measured from the axis. The patent leaves the projection unnamed. At 60° the traced height is 0.4% above the equisolid reference, and at 90° it is 1.5% below. Fig. 2 reads about +0.3% and −1.5% at those fields. The 90° chief ray reaches 11.35 mm from the axis at infinity, a calculated diameter of 22.7 mm that fits inside the 36 × 24 mm frame. At the closest focus it reaches 11.73 mm. Sigma publishes no image-circle diameter.
 
 The clear radii come from Sigma's section drawing, calibrated against the surface vertices. Fig. 1 gives similar radii within about 0.5 mm except on L4–L7, whose stepped rims it draws straight. The iris opening is derived from the printed f/3.5. The optical model omits the rear gelatin holder and the outer mounting details. [Patent, Figs. 1–2](https://patents.google.com/patent/JP2008003108A/ja) · [Sigma's construction drawing](https://www.sigma-global.com/lenses/8_35_specification_01.jpg)
 

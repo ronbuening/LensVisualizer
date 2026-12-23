@@ -12,8 +12,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * 0.5 mm except at L4–L7, where it draws straight rims. The model omits L1's bevel and outer rear step and the
  * mounting steps on L3, L4 and L6. The 17.1 mm clear rim on S2 (R = 17.84 mm) reaches a slope of 73.4°,
  * which requires the 74° rim angle allowance.
- * The traced heights and Fig. 2 distortion plot support an equisolid reference. The 22.7 mm circle comes
- * from tracing the 90° chief ray to the infinity image plane.
+ * The traced heights and Fig. 2 distortion plot support an equisolid reference.
+ * Tracing the 90° chief ray to the infinity image plane gives a 22.7 mm circle. Sigma publishes no diameter.
  */
 const LENS_DATA = {
   schema: 2,
@@ -25,7 +25,6 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["sigma-sa", "canon-ef", "nikon-f"],
     imageFormat: "135-full-frame",
-    imageCircleMm: 22.7,
     elementCount: 11,
     groupCount: 6,
     focalLengthMm: { marketing: 8, design: 8.1482 },
@@ -231,7 +230,6 @@ const LENS_DATA = {
     kind: "fisheye-equisolid",
     focalLengthMm: 8.1482,
     fullFieldDeg: 180,
-    imageCircleMm: 22.7,
     maxTraceFieldDeg: 90,
   },
   groups: [
