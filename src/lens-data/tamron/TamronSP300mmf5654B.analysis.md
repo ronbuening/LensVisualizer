@@ -3,6 +3,7 @@
 ## Patent Reference and Design Identification
 
 **Patent:** JP S55-36863 A\
+**Application Number:** JP S53-110354\
 **Inventor:** Shigetaka Yugi (弓木 茂孝)\
 **Assignee:** Tamron Co., Ltd.\
 **Filed:** 7 September 1978\
@@ -12,7 +13,7 @@
 
 The sole example is a close match to the 54B. Its six spherical elements follow the same layout as the published section, with a cemented corrector at the rear of the moving front assembly and an air-spaced fixed rear pair. The patent vertices agree with the section published by Adaptall-2.com to 0.47 mm RMS, excluding one indistinct rear vertex. The drawings show a more symmetric second element than the prescription gives, so the production curvatures remain uncertain. [Patent](https://patents.google.com/patent/JPS5536863A/en) · [54B section and focusing diagram](https://www.adaptall-2.com/lenses/54B.html)
 
-Tamron introduced the 54B in 1979 and ended production in 1984. The specifications list 300 mm, f/5.6–32, a 58 mm filter, and 1:3.3 magnification at 1.4 m. Adaptall-2 is an interchangeable mount system for manual-focus 35 mm SLRs. The modeled diaphragm uses the eight blades listed by AllPhotoLenses and Kamerastore. [Tamron 54B specifications](https://www.tamron.com/jp/consumer/lenses/data/a2-lens/54b.htm) · [AllPhotoLenses](https://allphotolenses.com/lenses/item/c_1105.html) · [Kamerastore](https://kamerastore.com/en-us/products/tamron-300mm-f5-6-sp-tele-macro-tamron-adaptall)
+Tamron introduced the 54B in 1979 and ended production in 1984. The specifications list 300 mm, f/5.6–32, a 58 mm filter, and 1:3.3 magnification at 1.4 m. Adaptall-2 is an interchangeable mount system for manual-focus 35 mm SLRs. Tamron's guide to its custom mounts lists adapters for the SP lenses in Pentax K, M42 (Pentax ES and Universal, Fujica ST, Mamiya SX), Nikon AI, Canon FL and FD, Minolta, Olympus OM, Konica AR, Contax/Yashica, Rollei/Voigtländer and Topcon RE. The modeled diaphragm uses the eight blades listed by AllPhotoLenses and Kamerastore. [Tamron 54B specifications](https://www.tamron.com/jp/consumer/lenses/data/a2-lens/54b.htm) · [Tamron SP 90mm owner's manual, pp. 16–17](https://allphotolenses.com/public/files/pdfs/f475d322d8397a33d5ad0539525f998e.pdf) · [AllPhotoLenses](https://allphotolenses.com/lenses/item/c_1105.html) · [Kamerastore](https://kamerastore.com/en-us/products/tamron-300mm-f5-6-sp-tele-macro-tamron-adaptall)
 
 ## Optical Architecture
 
@@ -59,11 +60,11 @@ L6 supplies the negative power of the fixed rear assembly, giving the lens its t
 
 ## Glass Identification
 
-The patent gives six d-line indices and Abbe numbers. The Hoya and Ohara equivalents listed above supply the wavelength-dependent indices, matching the printed indices within 0.000005 and the Abbe numbers within 0.04. The production glass supplier is unknown.
+The patent gives six d-line indices and Abbe numbers. The Hoya and Ohara equivalents listed above supply the wavelength-dependent indices, matching the printed indices within 0.000005 and the Abbe numbers within 0.04. The production glass supplier is unknown. [Ohara glass catalog](https://oharacorp.com/glass-catalog/) · [Hoya glass cross-reference](https://www.hoyaoptics.eu/glass-cross-reference-index)
 
 ## Focus Mechanism
 
-G1 moves 34.26 mm toward the subject as focus approaches its near limit. G2 and the film stay fixed, with 90.5 mm from S11 to the film. The patent lists the following spacings from S7 to S8. The close setting yields about 0.300× magnification at 1.412 m in the model, alongside Tamron's 1:3.3 at 1.4 m. [Patent, p. 339](https://patents.google.com/patent/JPS5536863A/en) · [Tamron specifications](https://www.tamron.com/jp/consumer/lenses/data/a2-lens/54b.htm)
+The lens is focused by hand with a ring. G1 moves 34.26 mm toward the subject as focus approaches its near limit. G2 and the film stay fixed, with 90.5 mm from S11 to the film. The patent lists the following spacings from S7 to S8. The close setting yields about 0.300× magnification at 1.412 m in the model, alongside Tamron's 1:3.3 at 1.4 m. [Patent, p. 339](https://patents.google.com/patent/JPS5536863A/en) · [Tamron specifications](https://www.tamron.com/jp/consumer/lenses/data/a2-lens/54b.htm)
 
 | Printed object-to-film distance | Printed D7 |    Effective f-number in the patent figures |
 | ------------------------------- | ---------: | ------------------------------------------: |
@@ -92,5 +93,6 @@ The model uses the patent's millimetre dimensions and its plotted image height o
 
 - Shigetaka Yugi, _Telephoto lens_, JP S55-36863 A, pp. 337–341. [Publication](https://patents.google.com/patent/JPS5536863A/en)
 - Tamron, _SP 300mm F/5.6, Model 54B_. [Manufacturer specifications](https://www.tamron.com/jp/consumer/lenses/data/a2-lens/54b.htm)
+- Tamron, _SP 90mm F/2.5 Tele-Macro Owner's Manual_, custom-mount guide (p. 16) and SP lens specifications including the 54B (p. 17). [Manual](https://allphotolenses.com/public/files/pdfs/f475d322d8397a33d5ad0539525f998e.pdf)
 - Adaptall-2.com, _SP 300mm F/5.6, Model 54B_. [Optical section](https://www.adaptall-2.com/lenses/images/Adaptall-2/SP300F5dot6_54B_optics.jpg) · [Focus movement](https://www.adaptall-2.com/lenses/images/Adaptall-2/SP300F5dot6_54B_optic_movement.jpg)
 - AllPhotoLenses and Kamerastore, 54B specifications. [AllPhotoLenses](https://allphotolenses.com/lenses/item/c_1105.html) · [Kamerastore](https://kamerastore.com/en-us/products/tamron-300mm-f5-6-sp-tele-macro-tamron-adaptall)

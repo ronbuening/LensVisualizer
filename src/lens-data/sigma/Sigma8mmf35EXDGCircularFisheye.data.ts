@@ -9,8 +9,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * together. The extension gives a calculated 134.5 mm object-to-image distance at 1:4.57. Sigma gives
  * 135 mm and 1:4.6. The five intermediate focus positions are calculated.
  * Clear radii come from Sigma's section drawing, scaled against the surface vertices. Fig. 1 agrees within about
- * 0.5 mm except at L4–L7, where it draws straight rims. The model omits L1's bevel and outer rear step and the
- * mounting steps on L3, L4 and L6. The 17.1 mm clear rim on S2 (R = 17.84 mm) reaches a slope of 73.4°,
+ * 0.5 mm except at L4–L7, where it draws straight rims. L1's rear shoulder is drawn as a flat land. The
+ * model omits its outer bevel and the mounting steps on L3, L4 and L6. The 17.1 mm clear rim on S2 (R = 17.84 mm) reaches a slope of 73.4°,
  * which requires the 74° rim angle allowance.
  * The traced heights and Fig. 2 distortion plot support an equisolid reference.
  * Tracing the 90° chief ray to the infinity image plane gives a 22.7 mm circle. Sigma publishes no diameter.
@@ -39,6 +39,12 @@ const LENS_DATA = {
     authors: ["Daigo Katsuragi"],
     assignees: ["Sigma Corporation"],
     sdSource: "figure-measured",
+    errata: [
+      {
+        status: "unresolved",
+        note: "The printed iris position and f/3.5 give 1.451 for condition (4), printed as 1.478, and less field curvature at 90° than Fig. 2 shows. The printed prescription is used.",
+      },
+    ],
   },
   elements: [
     {

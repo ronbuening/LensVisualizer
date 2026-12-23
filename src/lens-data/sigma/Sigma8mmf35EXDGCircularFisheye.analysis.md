@@ -76,7 +76,7 @@ The patent gives the refractive indices and Abbe numbers at the helium d line. T
 | NBFD15               | Hoya   | L10        |   1.80610 |      33.3 |
 | S-FSL5               | Ohara  | L11        |   1.48749 |      70.2 |
 
-J-LLF6 is the nearest catalog glass for L7. It matches the index and has an Abbe number of 48.78, 0.18 above the printed value. The catalog curves estimate dispersion. The production suppliers and melts remain undocumented.
+J-LLF6 is the nearest catalog glass for L7. It matches the index and has an Abbe number of 48.78, 0.18 above the printed value. The catalog curves estimate dispersion. The production suppliers and melts remain undocumented. [Hoya glass cross-reference](https://www.hoyaoptics.eu/glass-cross-reference-index) · [Ohara glass catalog](https://oharacorp.com/glass-catalog/)
 
 ## Focus Mechanism
 
@@ -94,11 +94,11 @@ The inequalities come from claims 1–4. The right column reproduces the values 
 | (4) $\Phi/D_s$, full-open iris diameter divided by the gap ahead of the iris             | $\Phi/D_s < 5.0$              |                        1.478 |
 | (5) $\Sigma d/D_f$, glass-vertex span divided by focus extension                         | $\Sigma d/D_f > 39$           |                        40.36 |
 
-For condition (4) the prescription gives 1.451, from an iris opening of 10.503 mm at f/3.5 and the 7.239 mm gap ahead of it. The patent does not explain the difference from its printed 1.478.
+Example 1 satisfies all five conditions. For condition (4) the prescription gives 1.451, from an iris opening of 10.503 mm at f/3.5 and the 7.239 mm gap ahead of it. The patent does not explain the difference from its printed 1.478.
 
 ## Projection and Clear Apertures
 
-The traced image heights and the distortion plot in Fig. 2 support the equisolid reference $y=2f\sin(\omega/2)$, with $\omega$ measured from the axis. The patent leaves the projection unnamed. At 60° the traced height is 0.4% above the equisolid reference, and at 90° it is 1.5% below. Fig. 2 reads about +0.3% and −1.5% at those fields. The 90° chief ray reaches 11.35 mm from the axis at infinity, a calculated diameter of 22.7 mm that fits inside the 36 × 24 mm frame. At the closest focus it reaches 11.73 mm. Sigma publishes no image-circle diameter.
+The traced image heights and the distortion plot in Fig. 2 support the equisolid reference $y=2f\sin(\omega/2)$, with $\omega$ measured from the axis. The patent leaves the projection unnamed. At 60° the traced height is 0.4% above the equisolid reference, and at 90° it is 1.5% below. Fig. 2 reads about +0.3% and −1.5% at those fields. The 90° chief ray reaches 11.35 mm from the axis at infinity, a calculated diameter of 22.7 mm that fits inside the 36 × 24 mm frame. With the lens extended to its closest focus, a ray from a distant 90° subject reaches 11.73 mm. Sigma publishes no image-circle diameter.
 
 The clear radii come from Sigma's section drawing, calibrated against the surface vertices. Fig. 1 gives similar radii within about 0.5 mm except on L4–L7, whose stepped rims it draws straight. The iris opening is derived from the printed f/3.5. The optical model omits the rear gelatin holder and the outer mounting details. [Patent, Figs. 1–2](https://patents.google.com/patent/JP2008003108A/ja) · [Sigma's construction drawing](https://www.sigma-global.com/lenses/8_35_specification_01.jpg)
 
