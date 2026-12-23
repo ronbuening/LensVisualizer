@@ -39,7 +39,7 @@ import type { PatentPartyRole } from "../../types/catalog.js";
 import { countSuffix } from "../../utils/style/styles.js";
 import { textRun } from "../../utils/text.js";
 import { mountLabel } from "../../i18n/taxonomyLabels.js";
-import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
+import { catalogText } from "../../i18n/catalogText.js";
 
 function MakerSections({
   groups,
@@ -54,6 +54,7 @@ function MakerSections({
     <>
       {groups.map((group) => {
         const details = getMakerDetails(group.slug);
+        const summary = details && catalogText("maker", group.slug, details.summary);
         return (
           <section
             key={group.slug}
@@ -66,9 +67,9 @@ function MakerSections({
               </Link>
               <span style={countSuffix(theme)}>{textRun("(", group.lenses.length, ")")}</span>
             </h2>
-            {details && (
+            {summary && (
               <p
-                lang={ENGLISH_CONTENT_LANG}
+                lang={summary.lang}
                 style={{
                   fontSize: "0.8rem",
                   color: theme.muted,
@@ -77,7 +78,7 @@ function MakerSections({
                   marginBottom: "0.75rem",
                 }}
               >
-                {details.summary}
+                {summary.text}
               </p>
             )}
             {group.lenses.map((entry) => (

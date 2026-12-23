@@ -24,7 +24,8 @@ still written in the components and shows in English. Remaining stages are row F
 | `msg.ts` | `msg(key, values)` for the page's language, with the text any page may show; `createMsg` for tests and tools. |
 | `viewerMsg.ts` | `msg` and `splitMsg` for the lens viewer, with its messages and those of every page; `PAGE_WORDS` and `ENGLISH_WORDS`. |
 | `mapMsg.ts` | `msg` for the relationship maps, with their messages and those of every page. |
-| `pageText.ts` | Loads the translated text of the viewer or the maps when a reader goes there from another page. |
+| `catalogText.ts` | The one-line descriptions of makers, mounts and formats, and the places of the makers. |
+| `pageText.ts` | Loads the translated text that only some pages need when a reader goes there from another page. |
 
 The language is fixed for the life of the document, or of the process while prerendering. Changing language loads
 another page. `msg()` is therefore a plain function with no React context, safe in module-scope constants such as
@@ -36,14 +37,18 @@ from `viewerMsg.ts` or `mapMsg.ts`; TypeScript rejects such a key in the `msg` o
 part a page needs (`text: "viewer"` or `text: "maps"`), and `messageImports.test.ts` compares that with what the page
 imports, directly or through a shared component.
 
+The one-line descriptions stay in the catalog modules in English, where scripts read them too. A translation lists them
+by slug or id in `messages/<id>/summaries.ts`, and pages that show them name `text: "catalog"`. A new maker or mount
+shows its English until it has an entry; `npm run i18n:status` lists it.
+
 English is bundled because it is also the fallback: a key missing from a translation shows its English
-text, counted by English plural rules. Another language's messages are never imported by app code. They come in three
-scripts per language, divided like the English text: `/assets/messages-ja-<hash>.js` for every page,
-`viewer-messages-ja-<hash>.js` and `maps-messages-ja-<hash>.js`. They set globals that the modules above read;
-`src/vite-env.d.ts` lists them. The first two also set the word lists their pages need (see Lens Data Wording).
+text, counted by English plural rules. Another language's messages are never imported by app code. They come in one
+script for every page, `/assets/messages-ja-<hash>.js`, and one for each `text` of the route manifest, such as
+`viewer-messages-ja-<hash>.js`. They set globals that the modules above read; `src/vite-env.d.ts` lists them. The first
+and the viewer's also set the word lists their pages need (see Lens Data Wording).
 
 Messages are read as modules load, so each script has to run before the modules that use it. The first is deferred ahead
-of the app's script. So is the viewer's or the maps' on a page opened at such an address; a reader who comes from another
+of the app's script. So is the script of a page's own text when it is opened directly; a reader who comes from another
 page gets it through `loadPageText()`, which the router awaits before it loads the page. If a script fails to load, its
 texts are in English at the same address.
 
@@ -73,10 +78,10 @@ and it stays closed on that device.
 | Route | Built as | Search engines |
 | --- | --- | --- |
 | In `LOCALIZED_ROUTES` | Its own prerendered page | `noindex` until the language is in `INDEXED_TRANSLATIONS`; then indexed, in the sitemap, with `hreflang` links on every version |
-| Any other | An empty shell that the app fills in at the requested URL: `/ja/viewer-shell/` for a page with the lens viewer, `/ja/app-shell/` for the rest | Always `noindex` |
+| Any other | An empty shell that the app fills in at the requested URL: `/ja/app-shell/`, or `/ja/<text>-shell/` for a page with text of its own, such as `/ja/viewer-shell/` | Always `noindex` |
 
-A pattern joins `LOCALIZED_ROUTES` when its main content is translated: maker, mount and format pages are mostly
-English prose until their descriptions are. This also keeps the lens pages, which grow with the catalog, from being
+A pattern joins `LOCALIZED_ROUTES` when its main content is translated: the pages of single makers, mounts and formats
+are mostly English prose until their descriptions are. This also keeps the lens pages, which grow with the catalog, from being
 multiplied by the number of languages against the host's file limit.
 
 `scripts/prerender.mjs` renders each language in a child process, because the app reads its language once, as its

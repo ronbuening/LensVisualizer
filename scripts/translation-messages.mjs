@@ -24,9 +24,15 @@ export async function loadLensTerms(locale) {
   return import(new URL(`../src/i18n/messages/${locale}/lensTerms.ts`, import.meta.url).href);
 }
 
+/** One language's one-line descriptions of the catalog; the English ones come from the catalog itself. */
+export async function loadSummaries(locale) {
+  registerSourceHook();
+  return (await import(new URL(`../src/i18n/messages/${locale}/summaries.ts`, import.meta.url).href)).summaries;
+}
+
 /**
- * The globals of a translated page: those of every page, and those only the lens viewer or the relationship maps need.
- * Messages are divided the way the English ones are. `src/vite-env.d.ts` says what each global holds.
+ * The globals of a translated page: those of every page (`site`), and those that only pages naming that `text` in the
+ * route manifest need. Messages are divided the way the English ones are. `src/vite-env.d.ts` says what each holds.
  */
 export async function translationGlobals(locale) {
   const messages = await loadMessages(locale);
@@ -39,6 +45,7 @@ export async function translationGlobals(locale) {
     site: { __SITE_MESSAGES__: part(siteAreas), __SITE_TERMS__: siteTerms },
     viewer: { __VIEWER_MESSAGES__: part(viewerAreas), __VIEWER_TERMS__: viewerTerms },
     maps: { __MAP_MESSAGES__: part(mapAreas) },
+    catalog: { __CATALOG_SUMMARIES__: await loadSummaries(locale) },
   };
 }
 

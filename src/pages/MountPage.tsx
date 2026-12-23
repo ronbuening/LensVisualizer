@@ -28,6 +28,7 @@ import type { LensSummary } from "../utils/catalog/lensSummaries.js";
 import { catalogCollator } from "../utils/catalog/collation.js";
 import { mountLabel } from "../i18n/taxonomyLabels.js";
 import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
+import { catalogText } from "../i18n/catalogText.js";
 
 /** Makers (slug + display label) that have lenses for this mount, alphabetically. */
 function makersForMount(lenses: { data: LensSummary }[]): { slug: string; label: string }[] {
@@ -56,7 +57,7 @@ export default function MountPage() {
 
   const seoDescription = details
     ? msg("pages.mount.descriptionWithSummary", {
-        summary: details.summary,
+        summary: catalogText("mount", mountId, details.summary).text,
         count: lenses.length,
         mount: mountName,
       })

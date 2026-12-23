@@ -15,7 +15,7 @@ import { getImageFormatDetails } from "../utils/catalog/imageFormatDetails.js";
 import { H1_STYLE, STICKY_NAV_SCROLL_MARGIN } from "../utils/style/pageStyles.js";
 import { IMAGE_FORMAT_OPTIONS } from "./lensIndex/catalog.js";
 import { msg } from "../i18n/msg.js";
-import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
+import { catalogText } from "../i18n/catalogText.js";
 
 export default function FormatsIndexPage() {
   const seoDescription = msg("pages.formats.description", {
@@ -72,6 +72,7 @@ export default function FormatsIndexPage() {
           >
             {IMAGE_FORMAT_OPTIONS.map((format) => {
               const details = getImageFormatDetails(format.id);
+              const summary = details && catalogText("format", format.id, details.summary);
               return (
                 <div
                   key={format.id}
@@ -92,12 +93,12 @@ export default function FormatsIndexPage() {
                   <span style={{ color: t.label, fontSize: "0.8rem", marginLeft: "0.5rem" }}>
                     {msg("pages.lensCount", { count: format.count })}
                   </span>
-                  {details && (
+                  {summary && (
                     <p
-                      lang={ENGLISH_CONTENT_LANG}
+                      lang={summary.lang}
                       style={{ fontSize: "0.8rem", color: t.subtitle, lineHeight: 1.5, marginTop: "0.5rem" }}
                     >
-                      {details.summary}
+                      {summary.text}
                     </p>
                   )}
                 </div>

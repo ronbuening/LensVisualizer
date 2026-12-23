@@ -83,6 +83,20 @@ describe("SpecLine", () => {
   });
 });
 
+describe("catalogText", () => {
+  afterEach(() => {
+    globalThis.__CATALOG_SUMMARIES__ = undefined;
+  });
+
+  it("shows a description in the page's language, and marks one without a translation as English", async () => {
+    openAt("/ja/");
+    globalThis.__CATALOG_SUMMARIES__ = { "maker.canon": "日本のメーカー。" };
+    const { catalogText } = await import("../../../src/i18n/catalogText.js");
+    expect(catalogText("maker", "canon", "A Japanese maker.")).toEqual({ text: "日本のメーカー。" });
+    expect(catalogText("mount", "canon", "A mount.")).toEqual({ text: "A mount.", lang: "en" });
+  });
+});
+
 /** Render the notice on a page, with the given languages reviewed. */
 async function renderNotice(path: string, reviewed: TranslationId[]) {
   openAt(path);

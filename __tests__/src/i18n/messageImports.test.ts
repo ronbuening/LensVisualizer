@@ -70,16 +70,14 @@ describe("text of the viewer and the maps", () => {
 
   it.each([...others, ...pages])("$file loads the text the route manifest names: $text", ({ file, text }) => {
     const loads = (module: string) => importChain(join(SRC, file), join(SRC, "i18n", module)) !== null;
-    expect({ viewer: loads("viewerMsg.ts"), maps: loads("mapMsg.ts") }).toEqual({
-      viewer: text === "viewer",
-      maps: text === "maps",
-    });
+    const loaded = { viewer: loads("viewerMsg.ts"), maps: loads("mapMsg.ts"), catalog: loads("catalogText.ts") };
+    expect(loaded).toEqual({ viewer: text === "viewer", maps: text === "maps", catalog: text === "catalog" });
     if (text !== "viewer") expect(loads("elementTerms.ts")).toBe(false);
   });
 
   it("covers every page", () => {
     const files = readdirSync(join(SRC, "pages")).filter((file) => file.endsWith("Page.tsx"));
     expect(pages.map(({ file }) => file).sort()).toEqual(files.map((file) => `pages/${file}`).sort());
-    expect(pages.filter(({ text }) => text !== "none")).toHaveLength(5);
+    expect(pages.filter(({ text }) => text !== "none")).toHaveLength(12);
   });
 });

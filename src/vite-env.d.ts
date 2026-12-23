@@ -17,3 +17,5 @@ declare var __VIEWER_MESSAGES__: import("./i18n/types.js").Translation | undefin
 declare var __MAP_MESSAGES__: import("./i18n/types.js").Translation | undefined;
 /** The page language's wordings for element types, set with the viewer's messages. Unset for English. */
 declare var __VIEWER_TERMS__: import("./i18n/lensTerms.js").LensTerms | undefined;
+/** The page language's one-line descriptions of the catalog, set before a page that shows them. Unset for English. */
+declare var __CATALOG_SUMMARIES__: import("./i18n/catalogText.js").CatalogSummaries | undefined;

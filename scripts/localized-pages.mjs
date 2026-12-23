@@ -8,10 +8,11 @@ import {
   routeOfPath,
 } from "../src/i18n/locales.ts";
 
-/** The empty page served, with the requested URL kept, for a route that is not prerendered in a translation. */
-const SHELL_ROUTE = "/app-shell";
-/** The same for a page with the lens viewer, whose messages are in a script of their own. */
-const VIEWER_SHELL_ROUTE = "/viewer-shell";
+/**
+ * The empty page served, with the requested URL kept, for a route that is not prerendered in a translation. Pages that
+ * need text of their own (`text` in the route manifest) share a shell that contains its script.
+ */
+const shellRoute = (text) => `/${text ?? "app"}-shell`;
 
 /* Without it a Japanese line may start with 「ー」 or a small kana. */
 const LINE_BREAKING = { ja: "line-break:strict" };
@@ -45,12 +46,17 @@ const englishRoute = routeOfPath;
  * gets its own rule instead. A `:name` placeholder matches exactly one segment, so `/ja/authors/:author/` leaves
  * `/ja/authors/` alone. Both slash forms are listed because Pages adds a missing slash only where a file exists.
  */
-function shellRules({ manifestPaths, viewerPaths }, locale) {
+function shellRules({ manifestPaths, pageTexts }, locale) {
   const prefix = localePrefix(locale);
-  const shell = (pattern) => (viewerPaths.includes(pattern) ? VIEWER_SHELL_ROUTE : SHELL_ROUTE);
+  const shell = (pattern) => shellRoute(pageTexts[pattern]);
   return manifestPaths
     .filter((pattern) => !isLocalizedRoute(pattern))
     .flatMap((pattern) => [pattern, `${pattern}/`].map((from) => `${prefix}${from} ${prefix}${shell(pattern)}/ 200`));
+}
+
+/** The texts, `undefined` among them, of the shells that `shellRules` names. */
+function shellTexts({ manifestPaths, pageTexts }) {
+  return [...new Set(manifestPaths.filter((path) => !isLocalizedRoute(path)).map((path) => pageTexts[path]))];
 }
 
 /**
@@ -74,14 +80,14 @@ function redirectsWithShellRules(redirects, patterns) {
 
 export {
   INDEXED_TRANSLATIONS,
-  SHELL_ROUTE,
   TRANSLATION_IDS,
-  VIEWER_SHELL_ROUTE,
   allLocalizedRoutes,
   englishRoute,
   htmlTag,
   localePrefix,
   localizedRoutes,
   redirectsWithShellRules,
+  shellRoute,
   shellRules,
+  shellTexts,
 };

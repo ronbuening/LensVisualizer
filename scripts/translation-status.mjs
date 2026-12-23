@@ -17,7 +17,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { TRANSLATION_IDS } from "../src/i18n/locales.ts";
 import { lensTermReport } from "./lens-term-coverage.mjs";
-import { loadMessages } from "./translation-messages.mjs";
+import { loadMessages, loadSummaries } from "./translation-messages.mjs";
 
 const recordPath = (locale) =>
   fileURLToPath(new URL(`../src/i18n/messages/${locale}/translated-from.json`, import.meta.url));
@@ -25,6 +25,9 @@ const recordPath = (locale) =>
 function readRecord(locale) {
   return existsSync(recordPath(locale)) ? JSON.parse(readFileSync(recordPath(locale), "utf-8")) : {};
 }
+
+/** Everything a language translates one by one: its messages and the one-line descriptions of the catalog. */
+const loadTexts = async (locale) => ({ ...(await loadMessages(locale)), ...(await loadSummaries(locale)) });
 
 const isSame = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -52,9 +55,9 @@ export function updatedRecord(source, translation, record, named = []) {
 }
 
 async function report() {
-  const source = await loadMessages("en");
+  const source = await loadTexts("en");
   for (const locale of TRANSLATION_IDS) {
-    const translation = await loadMessages(locale);
+    const translation = await loadTexts(locale);
     const record = readRecord(locale);
     const { total, missing, unrecorded, outdated } = translationStatus(source, translation, record);
     console.log(`${locale}: ${total - missing.length} of ${total} messages translated, ${outdated.length} outdated`);
@@ -76,7 +79,7 @@ async function record(locale, named) {
   if (!TRANSLATION_IDS.includes(locale)) {
     throw new Error(`Usage: npm run i18n:record -- <${TRANSLATION_IDS.join("|")}> [message keys]`);
   }
-  const next = updatedRecord(await loadMessages("en"), await loadMessages(locale), readRecord(locale), named);
+  const next = updatedRecord(await loadTexts("en"), await loadTexts(locale), readRecord(locale), named);
   writeFileSync(recordPath(locale), `${JSON.stringify(next, null, 2)}\n`, "utf-8");
   console.log(`Recorded the English source of ${Object.keys(next).length} "${locale}" messages.`);
 }

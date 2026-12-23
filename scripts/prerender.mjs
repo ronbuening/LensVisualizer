@@ -23,14 +23,14 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { join, dirname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  SHELL_ROUTE,
   TRANSLATION_IDS,
-  VIEWER_SHELL_ROUTE,
   englishRoute,
   htmlTag,
   localePrefix,
   localizedRoutes,
   redirectsWithShellRules,
+  shellRoute,
+  shellTexts,
 } from "./localized-pages.mjs";
 import { globalsScript, translationGlobals } from "./translation-messages.mjs";
 
@@ -165,13 +165,17 @@ function writeAsset(name, script) {
 
 /** Render one translation. Runs in its own process: the app reads the globals once, as its modules load. */
 async function prerenderTranslation(locale) {
-  const globals = await translationGlobals(locale);
-  Object.assign(globalThis, { __SITE_LOCALE__: locale, ...globals.site, ...globals.viewer, ...globals.maps });
-  const { render, pageTexts } = await importServerModule();
+  const { site, ...parts } = await translationGlobals(locale);
+  Object.assign(globalThis, { __SITE_LOCALE__: locale }, site, ...Object.values(parts));
+  const { render, manifestPaths, pageTexts } = await importServerModule();
 
-  const sitePath = writeAsset(`messages-${locale}`, globalsScript(globals.site));
-  const viewerPath = writeAsset(`viewer-messages-${locale}`, globalsScript(globals.viewer));
-  const mapsPath = writeAsset(`maps-messages-${locale}`, globalsScript(globals.maps));
+  const sitePath = writeAsset(`messages-${locale}`, globalsScript(site));
+  const partPaths = Object.fromEntries(
+    Object.entries(parts).map(([part, globals]) => [
+      part,
+      writeAsset(`${part}-messages-${locale}`, globalsScript(globals)),
+    ]),
+  );
 
   const appScript = '<script type="module"';
   const source = readFileSync(TEMPLATE_PATH, "utf-8");
@@ -179,27 +183,34 @@ async function prerenderTranslation(locale) {
     throw new Error("index.html has no English <html> tag or no module script to put the messages before");
   }
   /* Deferred and module scripts run in document order, so the messages are set before the app's modules run. Every
-   * page names the scripts of the viewer and the maps, which src/i18n/pageText.ts runs when the reader goes there. */
-  const partPaths = `data-viewer-messages="${viewerPath}" data-maps-messages="${mapsPath}"`;
-  const siteScript = `<script defer src="${sitePath}" ${partPaths}></script>`;
+   * page names the script of each part, which src/i18n/pageText.ts runs when the reader goes to a page that needs it. */
+  const partAttributes = Object.entries(partPaths).map(([part, path]) => `data-${part}-messages="${path}"`);
+  const siteScript = `<script defer src="${sitePath}" ${partAttributes.join(" ")}></script>`;
   const templateWith = (...scripts) =>
     source.replace('<html lang="en">', htmlTag(locale)).replace(appScript, [...scripts, appScript].join("\n    "));
   const template = templateWith(siteScript);
-  const viewerTemplate = templateWith(siteScript, `<script defer src="${viewerPath}"></script>`);
-  const mapsTemplate = templateWith(siteScript, `<script defer src="${mapsPath}"></script>`);
+  const partTemplates = Object.fromEntries(
+    Object.entries(partPaths).map(([part, path]) => [
+      part,
+      templateWith(siteScript, `<script defer src="${path}"></script>`),
+    ]),
+  );
+  const templateFor = (part) => partTemplates[part] ?? template;
 
   const routes = localizedRoutes(JSON.parse(readFileSync(META_PATH, "utf-8")).routes, locale);
-  renderRoutes(render, (route) => (pageTexts[route] === "maps" ? mapsTemplate : template), routes);
+  renderRoutes(render, (route) => templateFor(pageTexts[route]), routes);
 
-  /* No canonical URL, so src/utils/seo/prerenderedPage.ts never takes the shell for a page worth keeping. */
+  /* No canonical URL, so src/utils/seo/prerenderedPage.ts never takes a shell for a page worth keeping. */
   const shellHead = [
     '<title data-prerender-head="">Surface &amp; Stop</title>',
     '<meta name="robots" content="noindex,follow" data-prerender-head=""/>',
   ];
-  writePage(`${localePrefix(locale)}${SHELL_ROUTE}`, fillTemplate(template, shellHead, ""));
-  writePage(`${localePrefix(locale)}${VIEWER_SHELL_ROUTE}`, fillTemplate(viewerTemplate, shellHead, ""));
+  const shellParts = shellTexts({ manifestPaths, pageTexts });
+  for (const part of shellParts) {
+    writePage(`${localePrefix(locale)}${shellRoute(part)}`, fillTemplate(templateFor(part), shellHead, ""));
+  }
   renderNotFound(render, template, join(DIST_DIR, locale));
-  console.log(`Prerendered ${routes.length} pages and two shells in "${locale}".`);
+  console.log(`Prerendered ${routes.length} pages and ${shellParts.length} shells in "${locale}".`);
 }
 
 function runTranslation(locale) {
@@ -250,7 +261,6 @@ async function prerender() {
 
   /* Import the built server module */
   const { render, manifestPaths, pageTexts } = await importServerModule();
-  const viewerPaths = manifestPaths.filter((path) => pageTexts[path] === "viewer");
 
   /* Validate manifest coverage before rendering */
   validateManifestCoverage(manifestPaths, routes);
@@ -263,7 +273,7 @@ async function prerender() {
   await translations;
 
   const redirectsPath = join(DIST_DIR, "_redirects");
-  const redirects = redirectsWithShellRules(readFileSync(redirectsPath, "utf-8"), { manifestPaths, viewerPaths });
+  const redirects = redirectsWithShellRules(readFileSync(redirectsPath, "utf-8"), { manifestPaths, pageTexts });
   writeFileSync(redirectsPath, redirects, "utf-8");
 }
 

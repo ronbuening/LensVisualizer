@@ -9,18 +9,20 @@ import {
   type TranslationId,
 } from "../../../src/i18n/locales.js";
 import { en } from "../../../src/i18n/messages/en/index.js";
+import { summaries as enSummaries } from "../../../src/i18n/messages/en/summaries.js";
 import { taxonomy } from "../../../src/i18n/messages/en/taxonomy.js";
 import { ja } from "../../../src/i18n/messages/ja/index.js";
+import { summaries as jaSummaries } from "../../../src/i18n/messages/ja/summaries.js";
 import jaRecord from "../../../src/i18n/messages/ja/translated-from.json";
 import { patentJurisdiction } from "../../../src/utils/catalog/patentRecords.js";
 import { IMAGE_FORMATS, LENS_MOUNTS } from "../../../src/utils/catalog/lensTaxonomy.js";
-import type { Message, Translation } from "../../../src/i18n/types.js";
+import type { Message } from "../../../src/i18n/types.js";
 
 /* TypeScript checks the keys. Placeholders and plural forms inside the text are checked here. */
-const TRANSLATIONS: Record<TranslationId, Translation> = { ja };
+const TRANSLATIONS: Record<TranslationId, Record<string, Message>> = { ja: { ...ja, ...jaSummaries } };
 const RECORDS: Record<TranslationId, Record<string, Message>> = { ja: jaRecord };
 
-const source: Record<string, Message> = en;
+const source: Record<string, Message> = { ...en, ...enSummaries };
 
 const forms = (message: Message): string[] => (typeof message === "string" ? [message] : Object.values(message));
 

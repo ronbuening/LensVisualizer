@@ -7,12 +7,16 @@
 
 import { loadChunkWithReload } from "../utils/chunkLoadRetry.js";
 
-/** Text kept apart from that of every page: the lens viewer's (`viewerMsg.ts`) and the relationship maps' (`mapMsg.ts`). */
-export type TextPart = "viewer" | "maps";
+/**
+ * Text kept apart from that of every page: the lens viewer's (`viewerMsg.ts`), the relationship maps' (`mapMsg.ts`) and
+ * the catalog's one-line descriptions (`catalogText.ts`).
+ */
+export type TextPart = "viewer" | "maps" | "catalog";
 
 const messagesOf = {
   viewer: () => globalThis.__VIEWER_MESSAGES__,
   maps: () => globalThis.__MAP_MESSAGES__,
+  catalog: () => globalThis.__CATALOG_SUMMARIES__,
 } satisfies Record<TextPart, () => unknown>;
 
 const loading: Partial<Record<TextPart, Promise<void>>> = {};

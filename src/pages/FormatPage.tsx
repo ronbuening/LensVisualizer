@@ -16,6 +16,7 @@ import { textRun } from "../utils/text.js";
 import { msg } from "../i18n/msg.js";
 import { imageFormatLabel, mountLabel } from "../i18n/taxonomyLabels.js";
 import { ENGLISH_CONTENT_LANG } from "../i18n/pageLocale.js";
+import { catalogText } from "../i18n/catalogText.js";
 
 export default function FormatPage() {
   const { formatId } = useParams<{ formatId: string }>();
@@ -30,7 +31,7 @@ export default function FormatPage() {
 
   const seoDescription = details
     ? msg("pages.format.descriptionWithSummary", {
-        summary: details.summary,
+        summary: catalogText("format", formatId, details.summary).text,
         count: lenses.length,
         format: formatName,
       })
