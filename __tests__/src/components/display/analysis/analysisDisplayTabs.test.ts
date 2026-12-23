@@ -19,8 +19,8 @@ import { anchorLayoutToCamera } from "../../../../../src/optics/state/cameraLayo
 import {
   doLayoutForRuntimeLens as doLayout,
   epAtZoomClamped as epAtZoom,
-  fopenAtZoomClamped as fopenAtZoom,
 } from "../../../../../src/optics/state/runtimeAdapters.js";
+import { fNumberAtStopdown } from "../../../../../src/optics/state/aperture.js";
 import { eflAtFocus } from "../../../../../src/optics/first-order/focusBreathing.js";
 import AberrationsPanel from "../../../../../src/components/display/analysis/AberrationsPanel.js";
 import ChromaticTab from "../../../../../src/components/display/analysis/ChromaticTab.js";
@@ -51,9 +51,7 @@ function build(raw: object): RuntimeLens {
 }
 
 function apertureAt(L: RuntimeLens, zoomT: number, stopdownT: number) {
-  const currentFOPEN = fopenAtZoom(zoomT, L);
-  const rawFNumber = L.FOPEN * Math.pow(L.maxFstop / L.FOPEN, stopdownT);
-  const fNumber = Math.max(rawFNumber, currentFOPEN);
+  const fNumber = fNumberAtStopdown(stopdownT, zoomT, L);
   const currentPhysStopSD = (L.stopPhysSD * L.FOPEN) / fNumber;
   const currentEPSD = (epAtZoom(zoomT, L) * L.FOPEN) / fNumber;
   return { currentPhysStopSD, currentEPSD };

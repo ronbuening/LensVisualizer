@@ -51,7 +51,8 @@ lens' actual focus, aperture, zoom, and optional perspective-control movement ra
 preserving each lens' real optical limits; lenses without `perspectiveControl` clamp shared shift/tilt to zero.
 
 The aperture request scale stays fixed across zoom so a selected f-number and saved URL keep their meaning.
-`fNumberAtStopdown` supplies the current-zoom aperture limit for both the diagrams and comparison readouts; the
+`fNumberAtStopdown` supplies the current-zoom aperture limits for both the diagrams and comparison readouts; the slider's
+end label and stop buttons end at `attainableMaxFstop`, the smallest aperture either lens reaches at its zoom. The
 optional readout under the shared aperture slider is each side's paraxial working f-number at the stop
 `stopSemiDiameterForFNumber` sets, or that it is unavailable and why (a folded path).
 When either lens cannot reach the request, the slider labels it "Requested" and shows both actual A/B apertures;

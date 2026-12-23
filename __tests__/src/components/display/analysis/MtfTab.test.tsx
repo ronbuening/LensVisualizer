@@ -25,6 +25,7 @@ import {
   analysisRequestForLens,
   buildChromaticPositiveElementLens,
   buildSimplePositiveElementLens,
+  zoomSmallestApertureFile,
 } from "../../../optics/testLensFixtures.js";
 import { fopenAtZoomClamped, prepareRuntimeState } from "../../../../../src/optics/state/runtimeAdapters.js";
 import { stopSemiDiameterForFNumber } from "../../../../../src/optics/state/apertureStop.js";
@@ -2826,6 +2827,19 @@ describe("MTF aperture sweeps", () => {
       expect(sample.request.preparedGeometry).toBe(request.preparedGeometry);
     }
     expect(mtfApertureRequests(lens, request, undefined)).toEqual([]);
+  });
+
+  it("bounds the stops by the current zoom's smallest aperture, offering it only where the maker states it", () => {
+    const zoom = build(zoomSmallestApertureFile());
+    const stops = (zoomT: number, lens = zoom) =>
+      mtfApertureRequests(lens, analysisRequestForLens(lens, 0, zoomT), 16).map((sample) => sample.fNumber);
+    expect(stops(0)).toEqual([16, 22]);
+    expect(stops(0.5)).toEqual([16, 22, 32]);
+    expect(stops(1)).toEqual([16, 22, 32, 40]);
+    // Comparison mode can reach tele one rounding step short of 1.
+    expect(stops(1 - Number.EPSILON / 2)).toEqual([16, 22, 32, 40]);
+    // Two equal figures are stated at every zoom position.
+    expect(stops(0.5, build(zoomSmallestApertureFile([4, 4, 4], [20, 20])))).toEqual([16, 20]);
   });
 
   it("uses the current zoom's stop rule and preserves ordinary image-height values at each aperture", () => {
