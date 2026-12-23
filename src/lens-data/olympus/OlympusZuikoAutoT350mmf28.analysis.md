@@ -39,13 +39,13 @@ The second collector shares the positive power of the fixed front section and be
 
 ### L3 · Biconcave negative
 
-nd = 1.68893, νd = 31.1. Glass equivalent: S-TIM28 (Ohara). f = −287.61 mm.
+nd = 1.68893, νd = 31.1. Glass equivalent: PBM28 (Ohara, discontinued). f = −287.61 mm.
 
 The negative flint offsets part of the positive power and primary color of the two front elements.
 
 ### G4 · Negative cemented doublet
 
-- **L4 · Positive meniscus.** nd = 1.72151, νd = 29.2. Glass equivalent: S-TIH18 (Ohara). f = +179.54 mm. The high-index flint forms the front member, convex toward the film.
+- **L4 · Positive meniscus.** nd = 1.72151, νd = 29.2. Glass equivalent: PBH18 (Ohara, discontinued). f = +179.54 mm. The high-index flint forms the front member, convex toward the film.
 - **L5 · Biconcave negative.** nd = 1.55963, νd = 61.2. Glass equivalent: S-BAL50 (Ohara). f = −120.99 mm. Its stronger negative power makes the combined doublet diverging.
 
 ### L6 · Plano-concave negative
@@ -56,12 +56,12 @@ The flat-front singlet forms G5. Its motion toward the film is shorter than G4�
 
 ### G6 · Positive cemented doublet
 
-- **L7 · Negative meniscus.** nd = 1.68893, νd = 31.1. Glass equivalent: S-TIM28 (Ohara). f = −213.89 mm. The negative flint forms the front of the last moving pair.
+- **L7 · Negative meniscus.** nd = 1.68893, νd = 31.1. Glass equivalent: PBM28 (Ohara, discontinued). f = −213.89 mm. The negative flint forms the front of the last moving pair.
 - **L8 · Biconvex positive.** nd = 1.691, νd = 54.8. Glass equivalent: S-LAL9 (Ohara). f = +96.46 mm. The stronger positive rear member gives G6 its net positive power.
 
 ## Glass Identification
 
-The five named glasses are catalog equivalents to the printed index and Abbe pairs. At the large ray heights in the front section, L1 and L2 have by far the highest Abbe numbers. Their placement is consistent with the two special low-dispersion elements in the product description. That description also mentions another glass with unusual partial dispersion but gives no position. The patent prints no numerical partial dispersion for individual elements. The catalog curves provide a modeled chromatic response, and the production glass identities remain unknown. [Olympus glass description via eSIF](https://esif.world-traveller.org/om-sif/lensgroup/350mmf28.htm)
+The named glasses are catalog equivalents to the printed index and Abbe pairs. The three flints use curves of discontinued leaded Ohara glasses, which follow the g line in Figures 8 and 9 about twice as closely as the current lead-free versions. At the large ray heights in the front section, L1 and L2 have by far the highest Abbe numbers. Their placement is consistent with the two special low-dispersion elements in the product description. That description also mentions another glass with unusual partial dispersion but gives no position. The patent prints no numerical partial dispersion for individual elements. The catalog curves provide a modeled chromatic response, and the production glass identities remain unknown. [Olympus glass description via eSIF](https://esif.world-traveller.org/om-sif/lensgroup/350mmf28.htm)
 
 ## Focus Mechanism
 
@@ -73,9 +73,9 @@ The fixed front section remains in place. From infinity to the tabulated near sp
 | D2  | G4 and G5 |  7.2065 mm |              5.1485 mm |
 | D3  | G5 and G6 | 22.7430 mm |              8.4525 mm |
 
-The tabulated near spacings focus at 4.72 m from the film with a calculated magnification of 0.084×. The patent labels them 1 m at its focal length of 100, a distance they do not reach. Figure 3 draws a second near state that does trace to about 1 m, or 3.8 m at the model scale. There G4 and G5 have moved farther toward the film and G6 has started back toward it.
+The tabulated near spacings focus at 4.72 m from the film with a calculated magnification of 0.084×. The patent labels them 1 m at its focal length of 100, a distance they do not reach. Figure 3 draws a second near state that does trace to about 1 m from the first surface, which is 3.8 m from the film at the model scale. There G4 and G5 have moved farther toward the film and G6 has started back toward it.
 
-The model continues to Olympus's closest distance of 3 m with calculated positions. The patent describes the last group moving first toward the subject and then back toward the film. The calculated path keeps D2 at its near value, closes D3 to 5.0 mm and solves D1 so that the image stays on the film. At 3.83 m it gives 89.3, 5.1 and 6.1 mm, close to the 89.2, 5.5 and 5.8 mm drawn in Figure 3. At 3 m the magnification is 0.140×, or 1:7.1, and Olympus gives about 1:7. Closer than about 3.8 m the division of travel between the groups is an assumption. [Patent, p. 2 and Figure 3](https://patents.google.com/patent/JPS5814810A/ja), [MIR specifications](https://www.mir.com.my/rb/photography/hardwares/classics/olympusom1n2/shared/zuiko/htmls/350mm.htm)
+The model continues to Olympus's closest distance of 3 m with calculated positions. The patent allows the last group to turn back toward the film at close range, and Example 1 does so between its 1 m and 0.6 m rows, with D2 nearly constant and D3 closing. The calculated path keeps D2 at its near value, closes D3 to 5.0 mm and solves D1 so that the image stays on the film. At 3.83 m it gives 89.3, 5.1 and 6.1 mm, close to the 89.2, 5.5 and 5.8 mm drawn in Figure 3. At 3 m the magnification is 0.140×, or 1:7.1, and Olympus gives about 1:7. Closer than about 3.8 m the division of travel between the groups is an assumption. [Patent, pp. 2–4 and Figure 3](https://patents.google.com/patent/JPS5814810A/ja), [MIR specifications](https://www.mir.com.my/rb/photography/hardwares/classics/olympusom1n2/shared/zuiko/htmls/350mm.htm)
 
 | Gap | 3 m, calculated |
 | --- | --------------: |

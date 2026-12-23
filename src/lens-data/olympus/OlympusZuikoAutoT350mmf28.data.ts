@@ -8,7 +8,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The patent tabulates infinity and one near spacing. The near row is labelled 1 m at f = 100 but
  * focuses at 4.722 m from the film at the model scale, and six calculated positions connect the two rows.
  * Five more calculated positions reach Olympus's 3 m. They hold D2 at its near value, close D3 to
- * 5.0 mm and solve D1 for the fixed film, so G6 turns back toward the film as the patent describes.
+ * 5.0 mm and solve D1 for the fixed film, so G6 turns back toward the film, which the
+ * patent allows and its Example 1 does.
  * Clear radii follow Olympus's section drawing. The iris is inferred from the ring
  * 35.35 mm behind the last powered surface at infinity, with its opening calculated for f/2.8.
  * Olympus counts nine elements in seven groups including the 46 mm rear filter. The patent
@@ -58,7 +59,7 @@ const LENS_DATA = {
     errata: [
       {
         status: "unresolved",
-        note: "The near row of Example 3 is labelled 1 m. Its spacings and the printed focal length of 94.804 trace to 1.255 m from the first surface, or 1.349 m from the film, at f = 100. Figure 3 draws a second near state that traces to about 1 m. The model uses the printed spacings at the distance where they focus.",
+        note: "The near row of Example 3 is labelled 1 m. Its spacings and the printed focal length of 94.804 trace to 1.255 m from the first surface, or 1.349 m from the film, at f = 100. The 0.6 m row of Example 1 traces to 600.0 mm from the first surface, so the distances count from there. Figure 3 draws a second near state that traces to about 1 m from the first surface. The model uses the printed spacings at the distance where they focus.",
       },
     ],
   },
@@ -102,7 +103,7 @@ const LENS_DATA = {
       vd: 31.1,
       indexReference: "d",
       focalLengthMm: -287.61,
-      glass: "S-TIM28 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "PBM28 (OHARA, discontinued; catalog equivalent, production supplier unspecified)",
       role: "Negative flint behind the two positive front elements.",
     },
     {
@@ -114,7 +115,7 @@ const LENS_DATA = {
       vd: 29.2,
       indexReference: "d",
       focalLengthMm: 179.54,
-      glass: "S-TIH18 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "PBH18 (OHARA, discontinued; catalog equivalent, production supplier unspecified)",
       role: "Positive front member of the negative G4 doublet.",
       cemented: "C1",
     },
@@ -152,7 +153,7 @@ const LENS_DATA = {
       vd: 31.1,
       indexReference: "d",
       focalLengthMm: -213.89,
-      glass: "S-TIM28 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "PBM28 (OHARA, discontinued; catalog equivalent, production supplier unspecified)",
       role: "Negative front member of the positive G6 doublet.",
       cemented: "C2",
     },
@@ -166,7 +167,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 96.46,
       glass: "S-LAL9 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Positive rear member of the G6 doublet, which moves toward the subject.",
+      role: "Positive rear member of the G6 doublet, which moves toward the subject and then back at close range.",
       cemented: "C2",
     },
   ],
@@ -272,7 +273,7 @@ const LENS_DATA = {
     keyframes: [0, 0.09531, 0.19061, 0.27957, 0.3717, 0.46065, 0.54961, 0.63538, 0.7153, 0.7916, 0.8642, 0.9335, 1],
     published: [7],
     description:
-      "Internal focus. G4 and G5 move toward the film and G6 moves toward the subject. The front three elements stay fixed. The patent tabulates the infinity spacings and one near set that focuses at 4.72 m. The positions between them and from 4.72 m to Olympus's 3 m are calculated. G6 turns back toward the film beyond 4.72 m.",
+      "Internal focus. G4 and G5 move toward the film and G6 first moves toward the subject. The front three elements stay fixed. The patent tabulates the infinity spacings and one near set that focuses at 4.72 m. The positions between them and from 4.72 m to Olympus's 3 m are calculated. Closer than 4.72 m, G6 turns back toward the film.",
   },
   gaps: {
     "6": {
