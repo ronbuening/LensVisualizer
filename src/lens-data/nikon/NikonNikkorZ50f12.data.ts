@@ -8,9 +8,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * y^2/r^2 directly in equation (a), so stored standard K = kappa - 1.
  * Rims are inferred from the exact figure; no production glass vendor or
  * motor mechanism is established by the numerical prescription.
- * Clear radii (2026-12-23): the coma curves in Figs. 2 and 3 end their upper rays on a 24.6 mm circle at face 5 and
- * their lower rays on a 17.2 mm circle at face 24A, at infinity and at close focus. The 24A opening also limits the axial
- * beam at close focus to NA 0.358, against the printed 0.36. Drawn rims and lands are unchanged.
+ * Clear radius (2026-12-23): the coma curves in Figs. 2 and 3 end their upper rays on a 24.6 mm circle at face 5, at
+ * infinity and at close focus. Its drawn rim and land are unchanged. The same curves suggest a 17.2 mm limit at face 24A,
+ * which is left out because photographs of the production lens do not show it (see the audit file).
  * Rim cuts (2026-10-27): Fig. 1 draws flat lands on faces 2 (L11), 5 (L13), 7 (L14),
  * 17 (L19) and 32A (L44). Face 2 takes its partner's sd (31.5) with the cut at the old
  * rim: the clear radius goes from 28.5 mm to the 28.5044 mm cut radius, and the wide-open
@@ -311,7 +311,6 @@ const LENS_DATA = {
       R: -165.0,
       d: 2.6,
       sd: 19,
-      clearSd: 17.2,
       asphere: {
         K: 14.2295,
         A4: -2.31391e-5,

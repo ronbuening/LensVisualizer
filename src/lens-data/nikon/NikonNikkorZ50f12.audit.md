@@ -204,9 +204,11 @@ catalog's row 9. The iris is S19, labelled 絞り.
 
 The source places S9 and gives it no edge. The coma curves below end elsewhere, so keep both faces unlimited and S9 omitted.
 
-## 2026-12-23 — S5 and S24A openings from the printed coma curves, adopted
+## 2026-12-23 — S5 opening from the printed coma curves, adopted; S24A read and left out
 
-Add `clearSd: 24.6` on S5 (L13 front) and `clearSd: 17.2` on S24A (L31 rear). Keep both drawn rims and the S5 land.
+Add `clearSd: 24.6` on S5 (L13 front) and keep its drawn rim and land. The same curves give a 17.2 mm limit on S24A (L31
+rear). It was modeled for a time in this pull request and then removed by the maintainer's decision, because photographs of the production
+lens fit S5 alone better. The readings are kept here for reuse.
 
 Figs. 2 and 3 of the same publication plot coma at Y = 21.6, 15.1 and 10.8 mm at infinity and at NA 0.36.
 The Google Patents copies ([Fig. 2](https://patentimages.storage.googleapis.com/4e/ff/47/ede40ef8115dcc/JPOXMLDOC01-appb-D000002.png),
@@ -231,9 +233,10 @@ their unit is the iris fraction that gives the printed NA, 0.918. Traced with al
   17.66 mm gives a value that prints as 0.36, and 17.2 mm gives 0.358. The opening read from the infinity curves
   therefore accounts for the reduced close NA, a third and independent agreement.
 
-Together they lower the RMS miss over the twelve ends from 0.085 to 0.011 of the iris radius (S5 alone 0.067). At infinity the passed
-iris area falls from 46.1 to 32.9% at 90% field and from 36.1 to 24.4% at the corner, and nothing is lost on axis. At the
-closest focus the axial area falls from 94.0 to 83.6%, as the printed NA requires. Iris, infinity entrance
+S5 lowers the RMS miss over the twelve ends from 0.085 to 0.067 of the iris radius. With S24A it would be 0.011, so the model
+still passes too much of the lower side of the patent's beam, and its close-focus NA stays near 0.38. At infinity S5 lowers the passed iris area
+from 46.1 to 40.7% at 90% field and from 36.1 to 30.9% at the corner. With S24A those would be 32.9 and 24.4%, and
+the axial area at the closest focus would fall from 94.0 to 83.6%. S5 removes no axial light. Iris, entrance
 pupil, vertices, image plane and drawing paths are unchanged.
 
 ### Chart comparison
@@ -250,13 +253,13 @@ on the former model's best axial plane (−51.1 µm) and on the design plane.
 | Design, S5 | 0.286 / 0.207 / 0.145 | 0.253 | 0.257 | 0.235 |
 | Design, S5 + S24A | 0.264 / 0.176 / 0.162 | 0.244 | 0.248 | 0.185 |
 
-S24A makes the held-plane agreement worse. The model then reads too high in the tangential direction at 30 lp/mm
+S24A would make the held-plane agreement worse. The model then reads too high in the tangential direction at 30 lp/mm
 (error 0.035 → 0.104, mostly in the outer 20% of the field). On the design plane the average improves and the corner gets
-worse. The opening rests on the patent, and the charts were not used to accept or reject it.
+worse. The charts were not used to accept or reject either opening.
 
 ### Measurements of the production lens
 
-Checked after both openings were adopted, so they did not influence the radii. They disagree about S24A.
+Checked after both radii were fixed. They did not set a radius, but the blur discs decided against modeling S24A.
 
 **Light falloff.** Full-frame corner, EV below the center, infinity. The model scales the iris from f/1.23 and has no sensor
 falloff. [LensTip](https://www.lenstip.com/609.8-Lens_review-Nikon_Nikkor_Z_50_mm_f_1.2_S_Vignetting.html) used a Z7 and
@@ -292,6 +295,6 @@ S5 alone agrees in all five. The pair agrees in one, at a field height of 13.6 m
 also reports no mechanical vignetting by f/2.5, where the model with S24A loses 11% of the iris area at 90% field, against 1%
 without it.
 
-The discs suggest that the production lens opens wider at the rear than the patent example. S24A stays because the patent curves and
-the printed close NA support it, and its radius is not adjusted to any of these comparisons. A blur disc photographed at a known field
-height and focus setting would settle the production opening, as would a dimensioned L31 mount.
+The discs suggest that the production lens opens wider at the rear than the patent example, so S24A is left out. S5 agrees with
+the patent curves and with the discs. A blur disc photographed at a known field height and focus setting would test the
+rear opening, as would a dimensioned L31 mount.
