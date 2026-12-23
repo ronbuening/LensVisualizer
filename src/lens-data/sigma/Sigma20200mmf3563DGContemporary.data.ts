@@ -23,6 +23,7 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["l-mount", "sony-fe"],
     imageFormat: "135-full-frame",
+    imageCircleMm: 43.26,
     specs: [
       "18 ELEMENTS / 14 GROUPS",
       "4 ASPHERICAL ELEMENTS",
@@ -340,7 +341,7 @@ const LENS_DATA = {
       R: -56.7286,
       d: 1.1,
       sd: 11.25,
-      rimExtensionSd: 12.25,
+      rimExtensionSd: 12.6,
       medium: 5,
       asphere: {
         K: 0,

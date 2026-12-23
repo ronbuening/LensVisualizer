@@ -49,4 +49,4 @@ Between the printed endpoints, 18 shared focus positions across 43 zoom position
 
 ## Remaining Questions
 
-At near focus, S1–S3 block the 21.65 mm corner chief ray at eight zoom positions between 23.52 and 38.40 mm. The largest chief-ray heights at those surfaces are 26.85, 25.59 and 25.25 mm. The axial beam clears the rims at all 43 zoom positions. The geometric share of the axial beam reaching the corner is 26%, 88% and 53% at the three printed zoom positions and falls to about 4% at 27.14 mm. The maker's working clear radii at those focus distances remain unknown.
+At near focus, S1–S3 block the 21.65 mm corner chief ray at eight zoom positions between 23.52 and 38.40 mm. The largest chief-ray heights at those surfaces are 26.85, 25.59 and 25.25 mm. The axial beam clears the rims at all 43 zoom positions. At near focus the rims transmit about 26%, 88% and 53% of the pupil toward the corner at the three printed zoom positions, and about 4% at 27.14 mm. The maker's working clear radii at those focus distances remain unknown.

@@ -156,6 +156,23 @@ The patent associates the negative rear element with suppression of barrel disto
 
 The surface table prints helium-d refractive indices and Abbe numbers. Catalog curves supply the wavelength dependence at matching coordinates. Sigma's drawing marks L2 as FLD and L3, L7 and L12 as SLD. Those markings identify the low-dispersion positions in the construction, while the production glass grades and suppliers remain unspecified. The example gives no element-specific partial-dispersion ratios. L2 pairs a low-dispersion positive element with a higher-dispersion negative element near the front. L7 brings the same index and Abbe number as L3 into the negative zoom group, where its role is reversed. In G4, L12 again pairs a low-dispersion positive element with a denser negative one. [Patent, pp. 16–17](https://eureka.patsnap.com/patent/CN123176998A) · [Sigma construction drawing](https://www.sigma-global.com/lenses/c025_20_200_35_63_specification_01_01.png)
 
+| Catalog equivalent | Vendor | Printed nd | Printed νd | Elements           |
+| ------------------ | ------ | ---------: | ---------: | ------------------ |
+| TAFD25             | Hoya   |    1.90366 |      31.32 | L1, L11            |
+| FCD100             | Hoya   |    1.43700 |      95.10 | L2 (FLD)           |
+| FCD515             | Hoya   |    1.59282 |      68.62 | L3 (SLD), L7 (SLD) |
+| TAFD65             | Hoya   |    2.05090 |      26.94 | L4                 |
+| M-TAF401           | Hoya   |    1.77377 |      47.17 | L5, L9             |
+| S-NBH56            | Ohara  |    1.85478 |      24.80 | L6                 |
+| S-TIM27            | Ohara  |    1.63980 |      34.46 | L8                 |
+| M-PCD51            | Hoya   |    1.59201 |      67.02 | L10                |
+| FCD500             | Hoya   |    1.55397 |      71.76 | L12 (SLD)          |
+| TAFD45             | Hoya   |    1.95375 |      32.32 | L13, L18           |
+| M-BACD12           | Hoya   |    1.58313 |      59.46 | L14                |
+| FD225              | Hoya   |    1.80809 |      22.76 | L15                |
+| TAF3               | Hoya   |    1.80420 |      46.50 | L16                |
+| E-FL5              | Hoya   |    1.58144 |      40.89 | L17                |
+
 ## Focus Mechanism
 
 At each of the three printed focal lengths, the patent gives infinity and one finite-object setting. In Example 1 only G6 moves to focus. Sigma specifies an HLA linear motor for the production lens's autofocus. G6 travels toward the image by approximately 1.21 mm at wide, 5.17 mm in the middle and 5.29 mm at tele, increasing $d_{26}$ and decreasing $d_{29}$. The object distance $d_0$ starts at the first glass vertex. [Patent, Fig. 1 and p. 19](https://eureka.patsnap.com/patent/CN123176998A) · [Sigma specifications](https://www.sigma-global.com/en/lenses/c025_20_200_35_63/)
@@ -192,17 +209,17 @@ Relative to the spherical base, the leading terms shift both faces of L5 toward 
 
 The EX1 column in ¶0149 gives the values below. Example 1 satisfies conditions (1)–(8), including the narrower bounds in claim 10. Entry (8)′ applies to the object-side focus group in examples with two focus groups. The EX1 entry is blank because G6 alone focuses. [Patent, claims 1–3, 6 and 10, and p. 39](https://eureka.patsnap.com/patent/CN123176998A)
 
-| Condition                                                       | Required value                                                          | Example 1 |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------- | --------: |
-| (1) Zoom ratio                                                  | $4.0 < f_T/f_W$                                                         |      9.51 |
-| (2) Wide half-field                                             | $30° < \omega_W$                                                        |     49.4° |
-| (3) Wide back focus over image height                           | $0.2 < bf_W/Y_W < 2.0$                                                  |      0.76 |
-| (4) G1 to G2 power balance                                      | $4.0 < -f_1/f_2 < 30.0$                                                 |      7.14 |
-| (5) Wide entrance-pupil distance over track                     | $0.05 < ENP_W/TL_W < 0.40$                                              |     0.172 |
-| (6) Fractional track increase                                   | $0.2 < (TL_T-TL_W)/TL_W < 5.0$                                          |      0.53 |
-| (7) Weakest to strongest subgroup focal length in GM            | $1.5 < f_{M\max}/f_{M\min} < 400.0$                                     |     13.32 |
-| (8) Tele focus sensitivity                                      | $2.0 < \left\lvert(1-\beta_{fcT}^{2})\beta_{rT}^{2}\right\rvert < 20.0$ |      9.72 |
-| (8)′ Object-side focus sensitivity in a two-focus-group example | $2.0 < \left\lvert(1-\beta_{fcT}^{2})\beta_{rT}^{2}\right\rvert < 20.0$ |         — |
+| Condition                                                       | Required value                                                          | Claim 10 range | Example 1 |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------- | --------: |
+| (1) Zoom ratio                                                  | $4.0 < f_T/f_W$                                                         | above 7.0      |      9.51 |
+| (2) Wide half-field                                             | $30° < \omega_W$                                                        | above 45°      |     49.4° |
+| (3) Wide back focus over image height                           | $0.2 < bf_W/Y_W < 2.0$                                                  | 0.4–1.4        |      0.76 |
+| (4) G1 to G2 power balance                                      | $4.0 < -f_1/f_2 < 30.0$                                                 | 7.0–10.0       |      7.14 |
+| (5) Wide entrance-pupil distance over track                     | $0.05 < ENP_W/TL_W < 0.40$                                              | 0.15–0.20      |     0.172 |
+| (6) Fractional track increase                                   | $0.2 < (TL_T-TL_W)/TL_W < 5.0$                                          | 0.4–0.7        |      0.53 |
+| (7) Weakest to strongest subgroup focal length in GM            | $1.5 < f_{M\max}/f_{M\min} < 400.0$                                     | 3.0–25.0       |     13.32 |
+| (8) Tele focus sensitivity                                      | $2.0 < \left\lvert(1-\beta_{fcT}^{2})\beta_{rT}^{2}\right\rvert < 20.0$ | 7.0–12.0       |      9.72 |
+| (8)′ Object-side focus sensitivity in a two-focus-group example | $2.0 < \left\lvert(1-\beta_{fcT}^{2})\beta_{rT}^{2}\right\rvert < 20.0$ | —              |         — |
 
 Here $ENP_W$ is the wide-end distance from the first surface to the entrance pupil. $TL_W$ and $TL_T$ are the overall wide and tele lengths at infinity. $\beta_{fcT}$ and $\beta_{rT}$ are the transverse magnifications of the focus group and the optics behind it at tele and infinity.
 
