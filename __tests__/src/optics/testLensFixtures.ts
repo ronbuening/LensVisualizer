@@ -9,7 +9,7 @@ import { compileConstruction } from "../../../src/optics/prescription/compileCon
 import { ingestLens } from "../../../src/optics/lensDataConversion.js";
 import { paraxialTrace } from "../../../src/optics/first-order/lensConstants.js";
 import { canonicalConstructionData } from "../../../src/optics/prescription/constructionData.js";
-import { fopenAtZoomClamped as fopenAtZoom } from "../../../src/optics/state/runtimeAdapters.js";
+import { fNumberAtStopdown } from "../../../src/optics/state/aperture.js";
 import { stopSemiDiameterForFNumber } from "../../../src/optics/state/apertureStop.js";
 import { entrancePupilAtState } from "../../../src/optics/state/fieldAdapters.js";
 import ApoLantharRaw from "../../../src/lens-data/voigtlander/VoigtlanderApoLanthar50f2.data.js";
@@ -59,9 +59,7 @@ export function apertureAt(
   zoomT: number,
   stopdownT = 0,
 ): { currentPhysStopSD: number; currentEPSD: number } {
-  const currentFOPEN = fopenAtZoom(zoomT, L);
-  const rawFNumber = L.FOPEN * Math.pow(L.maxFstop / L.FOPEN, stopdownT);
-  const fNumber = Math.max(rawFNumber, currentFOPEN);
+  const fNumber = fNumberAtStopdown(stopdownT, zoomT, L);
   // As the aperture control sizes them: the stop rule's stop and its paraxial entrance pupil at infinity focus.
   const currentPhysStopSD = stopSemiDiameterForFNumber(fNumber, zoomT, L);
   return { currentPhysStopSD, currentEPSD: entrancePupilAtState(currentPhysStopSD, 0, zoomT, L).epSD };
@@ -246,6 +244,27 @@ export function finiteFocusZoomFile(): LensDataV2Input {
         ],
       },
     },
+  };
+}
+
+/** A three-station zoom whose maker states a smallest aperture at each end: f/22 at wide and f/40 at tele. */
+export function zoomSmallestApertureFile(
+  wideOpen: [number, number, number] = [4, 6, 7],
+  maxFNumber: [number, number] = [22, 40],
+): LensDataV2Input {
+  const lens = finiteFocusLensFile();
+  const [, front, rear] = lens.surfaces;
+  delete front.d;
+  rear.d = 47.5;
+  return {
+    ...lens,
+    key: "test-zoom-smallest-aperture",
+    zoom: {
+      stations: [49, 50, 51].map((focalLengthMm, index) => ({ focalLengthMm, nominalFNumber: wideOpen[index] })),
+    },
+    focus: { closeFocusM: 0.5 },
+    aperture: { fStops: [8, 16, 22, 32, 40].filter((stop) => stop <= Math.max(...maxFNumber)), maxFNumber },
+    gaps: { "1": { values: [[5], [8], [11]].map(([gap]) => [gap, gap]) } },
   };
 }
 
