@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRelationshipViewParams } from "./useRelationshipViewParams.js";
-import { pluralize, textRun } from "../../utils/text.js";
+import { textRun } from "../../utils/text.js";
 import { inventorCollaborators } from "../../utils/catalog/relationshipInsights.js";
 import type { InventorRelationshipView } from "../../utils/state/relationshipViewUrl.js";
 import { truncateLabel } from "./layout.js";
@@ -19,6 +19,7 @@ import {
   viewButton,
   type RelationshipViewProps,
 } from "./RelationshipViewShared.js";
+import { msg } from "../../i18n/mapMsg.js";
 
 type InventorViewProps = RelationshipViewProps & { inventorId: string };
 
@@ -30,38 +31,31 @@ function InventorAssignees(props: InventorViewProps) {
   const links = record?.affiliations ?? [];
   const max = Math.max(1, ...links.map((link) => link.patentIds.length));
   return (
-    <ViewPanel
-      title="Assignee connections"
-      theme={t}
-      description="Compare this inventor’s patent connections to every named assignee. Bar lengths show distinct patents; percentages use all of the inventor’s assigned patents as the denominator."
-    >
+    <ViewPanel title={msg("maps.assignees.title")} theme={t} description={msg("maps.assignees.description")}>
       {record && (
         <p style={{ color: t.body, fontSize: "0.8rem" }}>
           {textRun(
-            record.assignedPatentCount,
-            " assigned ",
-            pluralize(record.assignedPatentCount, "patent"),
+            msg("maps.count.assignedPatents", { count: record.assignedPatentCount }),
             " · ",
-            links.length,
-            " ",
-            pluralize(links.length, "assignee"),
+            msg("maps.count.assignees", { count: links.length }),
             " · ",
-            record.unassignedPatentCount,
-            " ",
-            pluralize(record.unassignedPatentCount, "patent"),
-            " without a named assignee",
+            msg("maps.count.unassignedPatents", { count: record.unassignedPatentCount }),
           )}
         </p>
       )}
       {links.length > 0 ? (
-        <ChartFrame label="Inventor assignee connections" height={60 + links.length * 65}>
+        <ChartFrame label={msg("maps.assignees.chart")} height={60 + links.length * 65}>
           {links.map((link, i) => {
             const name = insights.assigneeById.get(link.assigneeId)!.name;
             const y = 30 + i * 65;
             return (
               <ChartButton
                 key={link.assigneeId}
-                label={`${name}: ${link.patentIds.length} ${pluralize(link.patentIds.length, "patent")}, ${Math.round(link.share * 100)}%`}
+                label={msg("maps.assignees.bar", {
+                  assignee: name,
+                  count: link.patentIds.length,
+                  share: Math.round(link.share * 100),
+                })}
                 onClick={() => setSelected(link.assigneeId)}
               >
                 <text x={5} y={y + 16} fill={t.title} fontSize={13}>
@@ -85,24 +79,21 @@ function InventorAssignees(props: InventorViewProps) {
           })}
         </ChartFrame>
       ) : (
-        <p style={{ color: t.body }}>No named assignee is recorded for this inventor.</p>
+        <p style={{ color: t.body }}>{msg("maps.assignees.none")}</p>
       )}
       <div style={{ color: t.body, fontSize: "0.8rem" }}>
         {links.map((link) => (
           <section
             key={link.assigneeId}
-            aria-label={`${insights.assigneeById.get(link.assigneeId)!.name} evidence`}
+            aria-label={msg("maps.assignees.evidence", { assignee: insights.assigneeById.get(link.assigneeId)!.name })}
             style={{ padding: "0.75rem 0", borderTop: `1px solid ${t.panelDivider}` }}
           >
             <h3 style={{ color: t.title, fontSize: "0.9rem", margin: "0 0 0.4rem" }}>
-              {textRun(
-                insights.assigneeById.get(link.assigneeId)!.name,
-                " · ",
-                link.patentIds.length,
-                " patents (",
-                Math.round(link.share * 100),
-                "%)",
-              )}
+              {msg("maps.sharePatents", {
+                name: insights.assigneeById.get(link.assigneeId)!.name,
+                count: link.patentIds.length,
+                share: Math.round(link.share * 100),
+              })}
             </h3>
             <PatentEvidence {...props} ids={link.patentIds} />
             <button
@@ -110,7 +101,7 @@ function InventorAssignees(props: InventorViewProps) {
               style={viewButton(t)}
               onClick={() => onParamsChange({ view: "evidence", left: link.assigneeId, right: null })}
             >
-              Open evidence lanes for this assignee
+              {msg("maps.assignees.openLanes")}
             </button>
           </section>
         ))}
@@ -119,7 +110,7 @@ function InventorAssignees(props: InventorViewProps) {
         <PatentEvidence
           {...props}
           ids={insights.unassignedPatents.get(inventorId) ?? []}
-          label="Patents without named assignees"
+          label={msg("maps.evidence.unassigned")}
         />
       )}
       <EvidenceNote theme={t} />
@@ -144,7 +135,7 @@ function InventorTimeline(props: InventorViewProps) {
     if (unassigned.length)
       lanes.push({
         id: "unassigned",
-        name: "No named assignee",
+        name: msg("maps.noAssignee"),
         patents: unassigned.map((id) => insights.patents.get(id)!),
       });
     let laneCursor = 65;
@@ -204,18 +195,14 @@ function InventorTimeline(props: InventorViewProps) {
   const yearX = linearScale(min, max, 280, 940);
   const ticks = niceTicks(min, max, 6).filter(Number.isInteger);
   return (
-    <ViewPanel
-      title="Patent timeline"
-      theme={t}
-      description="Explore this inventor’s patents by recorded year and assignee. Dots are patent records, not employment dates. A jointly assigned patent appears in each named company’s lane."
-    >
+    <ViewPanel title={msg("maps.timeline.title")} theme={t} description={msg("maps.timeline.description")}>
       {years.length > 0 ? (
         <>
           <div style={controlRow}>
             <label style={{ color: t.body, fontSize: "0.8rem", display: "grid", gap: 8, flex: "1 1 260px" }}>
-              <span>{textRun("Through year: ", cutoff)}</span>
+              <span>{msg("maps.timeline.through", { year: cutoff })}</span>
               <input
-                aria-label="Timeline through year"
+                aria-label={msg("maps.timeline.throughLabel")}
                 type="range"
                 min={min}
                 max={max}
@@ -239,7 +226,7 @@ function InventorTimeline(props: InventorViewProps) {
                 }
               }}
             >
-              {playing ? "Pause timeline" : "Play timeline"}
+              {playing ? msg("maps.timeline.pause") : msg("maps.timeline.play")}
             </button>
             <button
               type="button"
@@ -249,22 +236,13 @@ function InventorTimeline(props: InventorViewProps) {
                 onParamsChange({ year: null });
               }}
             >
-              Show all years
+              {msg("maps.timeline.all")}
             </button>
           </div>
           <p role="status" style={{ color: t.body, fontSize: "0.78rem" }}>
-            {textRun(
-              visibleCount,
-              " distinct dated ",
-              pluralize(visibleCount, "patent"),
-              " through ",
-              cutoff,
-              " · ",
-              unknown.length,
-              " with no recorded year",
-            )}
+            {msg("maps.timeline.status", { count: visibleCount, year: cutoff, unknown: unknown.length })}
           </p>
-          <ChartFrame label="Inventor patent timeline" height={laneCursor + 45}>
+          <ChartFrame label={msg("maps.timeline.chart")} height={laneCursor + 45}>
             {ticks.map((year) => (
               <g key={year}>
                 <line x1={yearX(year)} x2={yearX(year)} y1={40} y2={laneCursor} stroke={t.panelDivider} />
@@ -305,12 +283,12 @@ function InventorTimeline(props: InventorViewProps) {
               </g>
             ))}
             <text x={610} y={laneCursor + 25} textAnchor="middle" fill={t.label} fontSize={12}>
-              Recorded patent year
+              {msg("maps.timeline.axis")}
             </text>
           </ChartFrame>
         </>
       ) : (
-        <p style={{ color: t.body }}>No recorded patent years are available for this inventor.</p>
+        <p style={{ color: t.body }}>{msg("maps.timeline.none")}</p>
       )}
       {positions.map((lane) => (
         <section key={lane.id} style={{ color: t.body, fontSize: "0.8rem" }}>
@@ -318,12 +296,12 @@ function InventorTimeline(props: InventorViewProps) {
           <PatentEvidence
             {...props}
             ids={lane.dots.map(({ patent }) => patent.id)}
-            label="Patents in the displayed years"
+            label={msg("maps.timeline.shown")}
           />
         </section>
       ))}
       {unknown.length > 0 && (
-        <PatentEvidence {...props} ids={unknown.map((patent) => patent.id)} label="Patents with no recorded year" />
+        <PatentEvidence {...props} ids={unknown.map((patent) => patent.id)} label={msg("maps.timeline.unknown")} />
       )}
       <EvidenceNote theme={t} />
     </ViewPanel>
@@ -346,7 +324,7 @@ function InventorCoauthors(props: InventorViewProps) {
   );
   const layout = useMemo(() => coInventorLayout(members), [members]);
   const { groups, points } = layout;
-  const companyName = (id: string) => insights.assigneeById.get(id)?.name ?? "No named assignee";
+  const companyName = (id: string) => insights.assigneeById.get(id)?.name ?? msg("maps.noAssignee");
   const colorIds = [...new Set(members.flatMap((record) => record.affiliations.map((link) => link.assigneeId)))].sort();
   const color = (id: string) => t.chartSeries[colorIds.indexOf(id) % t.chartSeries.length];
   const crossOnly = params.get("cross") === "1";
@@ -361,21 +339,17 @@ function InventorCoauthors(props: InventorViewProps) {
   const evidence = edges.find((edge) => JSON.stringify([edge.from, edge.to]) === selectedEdge);
   const person = members.find((record) => record.inventor.id === selectedPerson) ?? center;
   return (
-    <ViewPanel
-      title="Co-inventor groups"
-      theme={t}
-      description="Explore direct collaborators and the patents coauthored among them. Groups use each person’s most frequent named assignee across the catalog; they are not formal teams. Rings retain all recorded assignees, including work across company groups."
-    >
+    <ViewPanel title={msg("maps.co.title")} theme={t} description={msg("maps.co.description")}>
       <div style={controlRow}>
         <ViewSelect
-          label="Collaborators in diagram"
+          label={msg("maps.co.limit")}
           theme={t}
           value={String(limit)}
           onChange={(value) => onParamsChange({ limit: value })}
         >
           {[6, 12, 24].map((count) => (
             <option key={count} value={count}>
-              {textRun("Up to ", count)}
+              {msg("maps.co.upTo", { count })}
             </option>
           ))}
         </ViewSelect>
@@ -387,22 +361,19 @@ function InventorCoauthors(props: InventorViewProps) {
             checked={crossOnly}
             onChange={(event) => onParamsChange({ cross: event.target.checked ? "1" : null })}
           />
-          Show only links across assignee groups
+          {msg("maps.co.cross")}
         </label>
       </div>
       <p role="status" style={{ color: t.body, fontSize: "0.78rem" }}>
-        {textRun(
-          network.collaborators.length,
-          " direct collaborators · ",
-          shown.length,
-          " in the diagram · ",
-          edges.length,
-          " coauthorship links displayed",
-        )}
+        {msg("maps.co.status", {
+          collaborators: network.collaborators.length,
+          shown: shown.length,
+          links: edges.length,
+        })}
       </p>
       {network.collaborators.length > 0 ? (
         <>
-          <ChartFrame label="Co-inventor network" width={layout.width} height={layout.height}>
+          <ChartFrame label={msg("maps.co.chart")} width={layout.width} height={layout.height}>
             {groups.map((group) => (
               <g key={group.id}>
                 <rect
@@ -428,7 +399,11 @@ function InventorCoauthors(props: InventorViewProps) {
               return (
                 <ChartButton
                   key={JSON.stringify([edge.from, edge.to])}
-                  label={`${a.record.inventor.name} and ${b.record.inventor.name}: ${edge.patentIds.length} shared ${pluralize(edge.patentIds.length, "patent")}`}
+                  label={msg("maps.co.edge", {
+                    first: a.record.inventor.name,
+                    second: b.record.inventor.name,
+                    count: edge.patentIds.length,
+                  })}
                   onClick={() => setSelectedEdge(JSON.stringify([edge.from, edge.to]))}
                 >
                   <line
@@ -451,7 +426,7 @@ function InventorCoauthors(props: InventorViewProps) {
               return (
                 <ChartButton
                   key={record.inventor.id}
-                  label={`${record.inventor.name}, ${record.affiliations.length} assignees`}
+                  label={msg("maps.co.person", { inventor: record.inventor.name, count: record.affiliations.length })}
                   onClick={() => setSelectedPerson(record.inventor.id)}
                 >
                   <circle
@@ -482,7 +457,7 @@ function InventorCoauthors(props: InventorViewProps) {
                     );
                   })}
                   <text x={point.x} y={point.y + 4} textAnchor="middle" fill={t.title} fontSize={11}>
-                    {record.inventor.id === inventorId ? "Focus" : record.assignedPatentCount}
+                    {record.inventor.id === inventorId ? msg("maps.co.focus") : record.assignedPatentCount}
                   </text>
                   <text
                     x={point.x}
@@ -500,7 +475,7 @@ function InventorCoauthors(props: InventorViewProps) {
               );
             })}
           </ChartFrame>
-          <div aria-label="Assignee ring legend" style={{ ...controlRow, color: t.body, fontSize: "0.74rem" }}>
+          <div aria-label={msg("maps.co.legend")} style={{ ...controlRow, color: t.body, fontSize: "0.74rem" }}>
             {colorIds.map((id) => (
               <span key={id} style={{ display: "flex", gap: 6, alignItems: "center" }}>
                 <span
@@ -511,28 +486,20 @@ function InventorCoauthors(props: InventorViewProps) {
               </span>
             ))}
           </div>
-          <p style={{ color: t.muted, fontSize: "0.73rem", lineHeight: 1.6 }}>
-            Line thickness counts jointly authored patents. Node numbers count each inventor’s assigned patents. Rings
-            divide patent–assignee incidences among all named assignees; joint assignments contribute to each segment.
-            Tied group assignments use alphabetical company order. Select a person for exact values. Colors repeat after
-            five assignees; names and counts are available below.
-          </p>
+          <p style={{ color: t.muted, fontSize: "0.73rem", lineHeight: 1.6 }}>{msg("maps.co.note")}</p>
           {person && (
-            <section aria-label="Co-inventor affiliation evidence">
+            <section aria-label={msg("maps.co.personEvidence")}>
               <h3 style={{ color: t.title, fontSize: "0.9rem" }}>
                 <InventorLink inventor={person.inventor} theme={t} view="co-inventors" />
               </h3>
               {person.affiliations.map((link) => (
                 <div key={link.assigneeId} style={{ color: t.body, fontSize: "0.78rem" }}>
                   <strong>
-                    {textRun(
-                      companyName(link.assigneeId),
-                      " · ",
-                      link.patentIds.length,
-                      " (",
-                      Math.round(link.share * 100),
-                      "%)",
-                    )}
+                    {msg("maps.share", {
+                      name: companyName(link.assigneeId),
+                      count: link.patentIds.length,
+                      share: Math.round(link.share * 100),
+                    })}
                   </strong>
                   <PatentEvidence {...props} ids={link.patentIds} />
                 </div>
@@ -540,7 +507,7 @@ function InventorCoauthors(props: InventorViewProps) {
             </section>
           )}
           {evidence && (
-            <section aria-label="Coauthorship evidence">
+            <section aria-label={msg("maps.co.edgeEvidence")}>
               <h3 style={{ color: t.title, fontSize: "0.9rem" }}>
                 {textRun(
                   points.get(evidence.from)!.record.inventor.name,
@@ -548,22 +515,22 @@ function InventorCoauthors(props: InventorViewProps) {
                   points.get(evidence.to)!.record.inventor.name,
                 )}
               </h3>
-              <PatentEvidence {...props} ids={evidence.patentIds} label="Jointly authored patents" />
+              <PatentEvidence {...props} ids={evidence.patentIds} label={msg("maps.evidence.coauthored")} />
             </section>
           )}
         </>
       ) : (
-        <p style={{ color: t.body }}>No co-inventors are recorded on this inventor’s represented patents.</p>
+        <p style={{ color: t.body }}>{msg("maps.co.none")}</p>
       )}
       <details style={{ color: t.body, fontSize: "0.8rem", marginTop: 16 }}>
         <summary style={{ padding: "8px 0", cursor: "pointer" }}>
-          {textRun("All direct collaborators (", network.collaborators.length, ")")}
+          {msg("maps.co.all", { count: network.collaborators.length })}
         </summary>
         {network.collaborators.map(({ record, patentIds }) => (
           <div key={record.inventor.id} style={{ borderTop: `1px solid ${t.panelDivider}`, padding: "8px 0" }}>
             <InventorLink inventor={record.inventor} theme={t} view="co-inventors" />
-            <span>{textRun(" · ", patentIds.length, " shared patents")}</span>
-            <PatentEvidence {...props} ids={patentIds} label="Jointly authored patents" />
+            <span>{textRun(" · ", msg("maps.co.shared", { count: patentIds.length }))}</span>
+            <PatentEvidence {...props} ids={patentIds} label={msg("maps.evidence.coauthored")} />
           </div>
         ))}
       </details>

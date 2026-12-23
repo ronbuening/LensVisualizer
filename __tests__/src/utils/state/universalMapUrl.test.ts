@@ -14,9 +14,8 @@ import {
 
 describe("universal map fragments", () => {
   it("restores every universal and inventor view while preserving focused exploration context", () => {
-    for (const [view] of UNIVERSAL_VIEWS)
-      expect(universalMapExploreFromHash(`#view=${view}`, new Set()).view).toBe(view);
-    for (const [view] of INVENTOR_VIEWS) expect(inventorViewFromHash(`#view=${view}`)).toBe(view);
+    for (const view of UNIVERSAL_VIEWS) expect(universalMapExploreFromHash(`#view=${view}`, new Set()).view).toBe(view);
+    for (const view of INVENTOR_VIEWS) expect(inventorViewFromHash(`#view=${view}`)).toBe(view);
     expect(inventorViewFromHash("#view=matrix")).toBe("relationships");
     expect(inventorViewFromHash("#view=__proto__")).toBe("relationships");
     const hash = relationshipViewHash("#focus=author:ada&view=timeline&keep=yes&year=2010", {

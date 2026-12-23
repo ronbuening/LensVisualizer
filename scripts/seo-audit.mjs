@@ -718,7 +718,8 @@ function auditTranslation(locale, routes) {
     const messages = html.match(
       new RegExp(
         `<script defer src="(/assets/messages-${locale}-[0-9a-f]+\\.js)" ` +
-          `data-viewer-messages="(/assets/viewer-messages-${locale}-[0-9a-f]+\\.js)"></script>`,
+          `data-viewer-messages="(/assets/viewer-messages-${locale}-[0-9a-f]+\\.js)" ` +
+          `data-maps-messages="(/assets/maps-messages-${locale}-[0-9a-f]+\\.js)"></script>`,
       ),
     );
     const appScript = html.indexOf('<script type="module"');
@@ -728,9 +729,14 @@ function auditTranslation(locale, routes) {
       for (const path of messages.slice(1)) {
         if (!existsSync(join(DIST_DIR, path))) error(`${route}: messages script ${path} was not built`);
       }
-      const viewerScript = html.indexOf(`<script defer src="${messages[2]}"></script>`);
-      if (route === viewerShell ? viewerScript < 0 || viewerScript > appScript : viewerScript >= 0) {
-        error(`${route}: the viewer's messages belong in ${viewerShell}, ahead of the app's script, and nowhere else`);
+      const parts = [
+        { name: "viewer", path: messages[2], isNeeded: route === viewerShell },
+        { name: "maps", path: messages[3], isNeeded: route.startsWith(`${prefix}/relationships`) },
+      ];
+      for (const { name, path, isNeeded } of parts) {
+        const at = html.indexOf(`<script defer src="${path}"></script>`);
+        if (isNeeded && (at < 0 || at > appScript)) error(`${route}: no ${name} messages ahead of the app's script`);
+        if (!isNeeded && at >= 0) error(`${route}: loads the ${name} messages, which it does not need`);
       }
     }
 

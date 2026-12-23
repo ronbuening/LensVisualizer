@@ -13,5 +13,7 @@ declare var __SITE_MESSAGES__: import("./i18n/types.js").Translation | undefined
 declare var __SITE_TERMS__: import("./i18n/lensTerms.js").LensTerms | undefined;
 /** The page language's messages for the lens viewer, set before a viewer page loads. Unset for English. */
 declare var __VIEWER_MESSAGES__: import("./i18n/types.js").Translation | undefined;
-/** The page language's wordings for element types, set with them. Unset for English. */
+/** The page language's messages for the relationship maps, set before a map page loads. Unset for English. */
+declare var __MAP_MESSAGES__: import("./i18n/types.js").Translation | undefined;
+/** The page language's wordings for element types, set with the viewer's messages. Unset for English. */
 declare var __VIEWER_TERMS__: import("./i18n/lensTerms.js").LensTerms | undefined;

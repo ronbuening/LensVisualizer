@@ -1,6 +1,6 @@
 /**
- * What must not load messages, however indirectly: a worker cannot see the page's language, and the viewer's English
- * text would slow down every other page.
+ * What must not load messages, however indirectly: a worker cannot see the page's language, and the English text of the
+ * viewer and the relationship maps would slow down every other page.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -49,7 +49,7 @@ const workers = workersUnder("");
 
 describe("worker imports", () => {
   it.each(workers)("%s reaches no interface messages", (worker) => {
-    for (const module of ["msg.ts", "viewerMsg.ts", "lensTerms.ts"]) {
+    for (const module of ["msg.ts", "viewerMsg.ts", "mapMsg.ts", "lensTerms.ts"]) {
       expect(importChain(join(SRC, worker), join(SRC, "i18n", module))).toBeNull();
     }
   });
@@ -60,27 +60,26 @@ describe("worker imports", () => {
   });
 });
 
-describe("viewer text", () => {
-  const chainFrom = (file: string) => importChain(join(SRC, file), join(SRC, "i18n/viewerMsg.ts"));
-  /** Page files of the route manifest, by whether the manifest marks them as containing the viewer. */
+describe("text of the viewer and the maps", () => {
+  /** Page files of the route manifest, with the text each names. */
   const manifest = readFileSync(join(SRC, "routes/routeManifest.tsx"), "utf8");
-  const routes = [...manifest.matchAll(/import\("\.\.\/pages\/(\w+)\.js"\),?(\s*viewer: true)?/g)];
-  const pagesWhere = (viewer: boolean) =>
-    routes.filter((route) => !!route[2] === viewer).map((route) => `pages/${route[1]}.tsx`);
-
+  const routes = [...manifest.matchAll(/import\("\.\.\/pages\/(\w+)\.js"\),?(?:\s*text: "(\w+)")?/g)];
+  const pages = routes.map(([, page, text]) => ({ file: `pages/${page}.tsx`, text: text ?? "none" }));
   /* The catalog is loaded beside a viewer page, so it may run before the viewer's translation is there. */
-  it.each(["main.tsx", "utils/catalog/lensCatalog.ts", ...pagesWhere(false)])("does not load with %s", (file) => {
-    expect(chainFrom(file)).toBeNull();
-    expect(importChain(join(SRC, file), join(SRC, "i18n/elementTerms.ts"))).toBeNull();
-  });
+  const others = ["main.tsx", "utils/catalog/lensCatalog.ts"].map((file) => ({ file, text: "none" }));
 
-  it.each(pagesWhere(true))("is loaded ahead of %s, which the route manifest marks as a viewer page", (file) => {
-    expect(chainFrom(file)).not.toBeNull();
+  it.each([...others, ...pages])("$file loads the text the route manifest names: $text", ({ file, text }) => {
+    const loads = (module: string) => importChain(join(SRC, file), join(SRC, "i18n", module)) !== null;
+    expect({ viewer: loads("viewerMsg.ts"), maps: loads("mapMsg.ts") }).toEqual({
+      viewer: text === "viewer",
+      maps: text === "maps",
+    });
+    if (text !== "viewer") expect(loads("elementTerms.ts")).toBe(false);
   });
 
   it("covers every page", () => {
-    const pages = readdirSync(join(SRC, "pages")).filter((file) => file.endsWith("Page.tsx"));
-    expect(routes.map((route) => `${route[1]}.tsx`).sort()).toEqual(pages.sort());
-    expect(pagesWhere(true)).toHaveLength(3);
+    const files = readdirSync(join(SRC, "pages")).filter((file) => file.endsWith("Page.tsx"));
+    expect(pages.map(({ file }) => file).sort()).toEqual(files.map((file) => `pages/${file}`).sort());
+    expect(pages.filter(({ text }) => text !== "none")).toHaveLength(5);
   });
 });

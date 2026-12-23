@@ -24,8 +24,8 @@ import { Routes, Route } from "react-router";
 /** Route patterns from the manifest (excluding the catch-all wildcard). */
 export const manifestPaths = routeManifest.map((r) => r.path).filter((p) => p !== "*");
 
-/** Patterns of the pages that contain the lens viewer; a translation serves them a shell with the viewer's text. */
-export const viewerPaths = routeManifest.filter((r) => r.viewer).map((r) => r.path);
+/** Which text of its own a page needs, by pattern; a translation puts its script into that page. */
+export const pageTexts = Object.fromEntries(routeManifest.flatMap(({ path, text }) => (text ? [[path, text]] : [])));
 
 /* Top-level await: resolve every code-split page component before any
  * synchronous render() call can run. */

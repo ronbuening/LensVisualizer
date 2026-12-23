@@ -19,29 +19,33 @@ still written in the components and shows in English. Remaining stages are row F
 | `types.ts` | Keys, placeholder values and translation shapes, derived from the English messages. |
 | `splitMsg.ts` | The text before and after a link, bold term or other element inside a sentence. |
 | `taxonomyLabels.ts` | `mountLabel` and `imageFormatLabel`; pages use these, never `.label` from `lensTaxonomy.ts`. |
-| `dates.ts` | `displayDate` for a calendar day. |
-| `lists.ts` | `displayList` for texts listed inside a sentence, `sentences` to run whole sentences together. |
+| `dates.ts` | `displayDate` for a calendar day, `displayMonth` for a month. |
+| `lists.ts` | `displayList` for short lists, `sentenceList` for names listed inside a sentence, `sentences` to run whole sentences together. |
 | `msg.ts` | `msg(key, values)` for the page's language, with the text any page may show; `createMsg` for tests and tools. |
-| `viewerMsg.ts` | `msg` and `splitMsg` for the lens viewer, with every message; `PAGE_WORDS` and `ENGLISH_WORDS`. |
+| `viewerMsg.ts` | `msg` and `splitMsg` for the lens viewer, with its messages and those of every page; `PAGE_WORDS` and `ENGLISH_WORDS`. |
+| `mapMsg.ts` | `msg` for the relationship maps, with their messages and those of every page. |
+| `pageText.ts` | Loads the translated text of the viewer or the maps when a reader goes there from another page. |
 
 The language is fixed for the life of the document, or of the process while prerendering. Changing language loads
 another page. `msg()` is therefore a plain function with no React context, safe in module-scope constants such as
 `ANALYSIS_TABS`.
 
-English text comes in two parts. `messages/en/siteAreas.ts` loads with the app; `viewerAreas.ts`, the larger one, loads
-with the lens viewer. A module that uses a viewer area imports `msg` from `viewerMsg.ts`; TypeScript rejects a viewer key
-in the `msg` of `msg.ts`. A page outside the viewer must not import `viewerMsg.ts`, directly or through a shared component.
+English text comes in three parts. `messages/en/siteAreas.ts` loads with the app; `viewerAreas.ts`, the largest, loads
+with the lens viewer, and `mapAreas.ts` with the relationship maps. A module that uses a viewer or map area imports `msg`
+from `viewerMsg.ts` or `mapMsg.ts`; TypeScript rejects such a key in the `msg` of `msg.ts`. The route manifest names the
+part a page needs (`text: "viewer"` or `text: "maps"`), and `messageImports.test.ts` compares that with what the page
+imports, directly or through a shared component.
 
 English is bundled because it is also the fallback: a key missing from a translation shows its English
-text, counted by English plural rules. Another language's messages are never imported by app code. They come in two
-scripts per language, divided like the English text: `/assets/messages-ja-<hash>.js` sets `globalThis.__SITE_MESSAGES__`
-for `msg.ts` on every page, and `/assets/viewer-messages-ja-<hash>.js` sets `__VIEWER_MESSAGES__` for `viewerMsg.ts`.
-Each also sets the word lists its pages need (see Lens Data Wording).
+text, counted by English plural rules. Another language's messages are never imported by app code. They come in three
+scripts per language, divided like the English text: `/assets/messages-ja-<hash>.js` for every page,
+`viewer-messages-ja-<hash>.js` and `maps-messages-ja-<hash>.js`. They set globals that the modules above read;
+`src/vite-env.d.ts` lists them. The first two also set the word lists their pages need (see Lens Data Wording).
 
 Messages are read as modules load, so each script has to run before the modules that use it. The first is deferred ahead
-of the app's script. The second is too on a page opened at a viewer address; a reader who comes from another page gets it
-through `loadViewerText()`, which the router awaits before it loads a page that the route manifest marks `viewer`. If a
-script fails to load, its texts are in English at the same address.
+of the app's script. So is the viewer's or the maps' on a page opened at such an address; a reader who comes from another
+page gets it through `loadPageText()`, which the router awaits before it loads the page. If a script fails to load, its
+texts are in English at the same address.
 
 ## Addresses
 
