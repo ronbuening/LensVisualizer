@@ -1865,8 +1865,8 @@ and its own target, so an external cross-checker calling it gets the tabs' rays 
   real-ray fans, spherical blur character); the spherical-aberration, best-focus and axial-colour zones
   (`prepareAxialZoneLaunch` in `aberration/shared.ts`); both chromatic ray fans, aimed per channel at that channel's
   indices; the perspective analysis bundles, aimed in the intrinsic lens frame; and the stop lattices, through
-  `prepareAimedStopLattice`, of the vignetting tab and of the MTF (one per spectral line), so the two tabs trace the
-  same rays for one field.
+  `prepareAimedStopLattice`, of the vignetting tab and of the MTF (one per spectral line), so at infinity the two tabs
+  trace the same rays for one field.
 - **Not aimed.** Diagram rays (`useOnAxisRays`, `useOffAxisRays`, `useChromaticRays`' segments, folded display fans and
   the moved-lens diagram fan, `launch: "paraxial-entrance"`) are rendering samplers and keep paraxial entrance-pupil
   fractions. Fans in Tracks Focus at finite distances use an object point for the axial fan, for an off-axis slope
@@ -2302,6 +2302,16 @@ reference sphere; `computeVignettingCurve` returns the tab's curve and the reaso
 pupil once for all its fields. `exitPupilZ`, `referenceSphere` and `referredDirection` are exported pure functions, so a
 cross-checker can restate Rimmer's sum from a field's cells.
 
+- **Object distance.** Away from infinity focus a refractive path's rays leave the field's object point
+  (`finiteObjectFieldForChief`): where the field's solved chief ray meets the paraxial object plane conjugate to the
+  current image plane, the plane finite-focus distortion uses. A chief ray crosses the stop centre at any object
+  distance, so the field angle, half field, image height and exit pupil are those of the infinity launch and only the
+  beam around the chief changes. Aiming scales by `axialFanSemiDiameter`, since the entrance pupil can recede to
+  infinity. The launch stays collimated for a state without focus travel (its solved conjugate is print rounding), a
+  virtual object, and an object past `COLLIMATED_OBJECT_DISTANCE_MM`. Folded and annular paths, and the moved-lens
+  analysis, are collimated at every focus; near focus the tab and Field Map say so (`infinityObjectAtFiniteFocus`,
+  `isFocusedNear`). Finite-only lenses stay behind their
+  [guard](../decisions.md#standing-maintainer-decisions).
 - **Vignetting** (`unvignettedFraction`): the share of the lattice's samples that reach the image, as OpticStudio's
   Vignetting Diagram counts rays. On ordinary sequential paths it is geometric (no absorption or coating loss),
   absolute and at most 1; the axis reads

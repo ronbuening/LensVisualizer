@@ -8,11 +8,13 @@
 
 import { useMemo } from "react";
 import { useAnalysisJob, useTabAnalysisRequest } from "../../hooks/useAnalysisJob.js";
-import { createAnalysisRequest } from "../../../optics/analysis.js";
+import { createAnalysisRequest, isFocusedNear } from "../../../optics/analysis.js";
 import {
+  MOVED_INFINITY_OBJECT_NOTE,
   vignettingAnnulusCoverage,
   formatAnnulusCoverage,
   vignettingCoverageNote,
+  vignettingObjectNote,
   vignettingUnavailableNote,
 } from "./vignettingCoverage.js";
 import HelpTooltipButton from "../../controls/HelpTooltipButton.js";
@@ -72,7 +74,13 @@ export default function VignettingTab({
 function MovedVignettingContent({ request, t }: { request: AnalysisRequest; t: Theme }) {
   const { data: analysis } = useAnalysisJob("computePerspectiveVignettingAnalysis", request);
   if (analysis === undefined) return <AnalysisPending t={t} />;
-  return <PerspectiveVignettingView analysis={analysis} t={t} />;
+  return (
+    <PerspectiveVignettingView
+      analysis={analysis}
+      note={isFocusedNear(request.preparedGeometry) ? MOVED_INFINITY_OBJECT_NOTE : null}
+      t={t}
+    />
+  );
 }
 
 interface CenteredVignettingContentProps {
@@ -122,7 +130,11 @@ function CenteredVignettingContent({
   const unaimed = samples.reduce((sum, sample) => sum + sample.unaimedCount, 0);
   const failed = samples.reduce((sum, sample) => sum + sample.failedCount, 0);
   const coverageNote =
-    [vignettingCoverageNote(curve), formatAnnulusCoverage(vignettingAnnulusCoverage(curve, "relativeIllumination"))]
+    [
+      vignettingObjectNote(curve),
+      vignettingCoverageNote(curve),
+      formatAnnulusCoverage(vignettingAnnulusCoverage(curve, "relativeIllumination")),
+    ]
       .filter(Boolean)
       .join(" ") || null;
 
@@ -206,7 +218,7 @@ function CenteredVignettingContent({
 }
 
 const VIGNETTING_HELP =
-  "Unvignetted: the share of a regular lattice of rays across the real aperture stop that reaches the image with every aperture checked, as OpticStudio's Vignetting Diagram counts rays. It is geometric (no absorption or coating loss) and absolute, so it reads below 100% on the axis where a rim clips the axial beam. Relative illumination: Rimmer's method, as OpticStudio computes it. Each transmitted ray is referred to the image point through a reference sphere, and the beam's projected solid angle in image-space direction cosines, weighted by bulk transmission and n′², is divided by the axis's.";
+  "Unvignetted: the share of a regular lattice of rays across the real aperture stop that reaches the image with every aperture checked, as OpticStudio's Vignetting Diagram counts rays. It is geometric (no absorption or coating loss) and absolute, so it reads below 100% on the axis where a rim clips the axial beam. At close focus each field's rays leave one point on the object plane in focus; the field angle stays that of its chief ray. Relative illumination: Rimmer's method, as OpticStudio computes it. Each transmitted ray is referred to the image point through a reference sphere, and the beam's projected solid angle in image-space direction cosines, weighted by bulk transmission and n′², is divided by the axis's.";
 
 const DESIGN_BEAM_HELP =
   "Unvignetted share divides the number of rays reaching the image on the design path by the number reaching it on axis. Relative illumination divides Rimmer’s projected solid angle, weighted by bulk transmission and n′², by its axial value. For obstructed stops, both annulus reference rays must reach the image to define the relative illumination reference.";

@@ -3,7 +3,8 @@
  *
  * Each field launches a regular lattice of stop samples through the aimed stop lattice (`prepareAimedStopLattice` in
  * `pupils/aimedPupil.ts`, the MTF's own): `BEAM_GRID_CELLS` cells across the stop's diameter, keeping the cells whose
- * centre lies in the unit disc. Every returned ray is traced with every aperture checked.
+ * centre lies in the unit disc. Every returned ray is traced with every aperture checked. At finite focus the rays leave
+ * the field's object point (`finiteObjectFieldForChief`); folded and annular paths are launched collimated at every focus.
  *
  *   - The vignetting curve is the share of the lattice's samples that reach the image, as OpticStudio's Vignetting
  *     Diagram counts rays. It is geometric (no bulk absorption or coating loss), absolute and at most 1. Blocked
@@ -55,7 +56,12 @@ import {
   prepareAnnularExitPupil,
 } from "../../state/fieldAdapters.js";
 import { annularFieldReference } from "../../field/annularFieldReference.js";
-import { annularStopZoneForState, foldedDesignPathForState } from "../../field/geometry.js";
+import {
+  annularStopZoneForState,
+  axialFanSemiDiameter,
+  foldedDesignPathForState,
+  paraxialObjectVergence,
+} from "../../field/geometry.js";
 import type { EngineTraceResult } from "../../trace/types.js";
 import type { DesignPath, GeneralizedRayClass } from "../../trace/designPath.js";
 import { foldedImageLanding } from "../../trace/foldedImageLanding.js";
@@ -70,8 +76,10 @@ import {
   prepareAimedPupilLaunch,
   prepareAimedPupilTrace,
   prepareAimedStopLattice,
+  prepareAimedStopLatticeForState,
 } from "../pupils/aimedPupil.js";
-import type { AimedPupilLaunch, AimedPupilRay } from "../pupils/aimedPupil.js";
+import type { AimedPupilLaunch, AimedPupilRay, AimedStopLattice } from "../pupils/aimedPupil.js";
+import { finiteObjectFieldForChief, isFocusedNear } from "../pupils/finiteObjectField.js";
 import { stopLattice } from "../pupils/stopLattice.js";
 import type { StopLatticeCell } from "../pupils/stopLattice.js";
 import type { FieldGeometryState } from "../../field/launch.js";
@@ -245,6 +253,8 @@ export interface VignettingCurve {
   samples: VignettingSample[];
   /** Folded and annular shares use the actual axial open beam as their denominator. */
   shareRelativeToAxis?: true;
+  /** The lens is focused on a near object, but this path is traced with an object at infinity. */
+  infinityObjectAtFiniteFocus?: true;
   obstruction?: { nominalObstructedFraction: number; axialOpenFraction: number | null };
   /** The analysis context supplies the limit of the complete annulus-pair branch for display. */
   completePairLimitDeg?: number;
@@ -341,8 +351,7 @@ function vignettingField(
     sampleCount: lattice.length,
   };
   const scalar = geometry && !isOffAxisVectorFieldGeometry(geometry) ? geometry : null;
-  // The same aimed lattice the MTF traces: its rays are the lattice's cells, in lattice order.
-  const launch = scalar && prepareAimedStopLattice(request, n, scalar);
+  const launch = scalar && fieldLattice(request, n, scalar, beam);
   if (!scalar || !launch) return unavailableField(base, "no-field-launch");
 
   // The launch mirrors a meridional field's −px samples exactly; their traces are mirrored the same way.
@@ -399,6 +408,27 @@ function vignettingField(
     relativeIlluminationReason: rimmer.reason,
     cells,
   };
+}
+
+/**
+ * One field's aimed lattice, in lattice order: from its object point at finite focus, else collimated as the MTF's is.
+ *
+ * Both launches share the field's chief ray. Folded and annular beams keep the collimated launch at every focus.
+ */
+function fieldLattice(
+  request: AnalysisRequest,
+  n: number,
+  chief: OffAxisFieldGeometry,
+  beam: DesignBeam | null,
+): AimedStopLattice | null {
+  const state = request.preparedGeometry;
+  const object = beam ? null : finiteObjectFieldForChief(state, chief);
+  if (!object) return prepareAimedStopLattice(request, n, chief);
+  const stopSD = request.aperture.stopSemiDiameterMm;
+  // The entrance pupil can recede to infinity at close focus; the axial fan's height at the front vertex does not.
+  const launchScaleMm =
+    axialFanSemiDiameter(state, { stopSD, slopePerHeight: paraxialObjectVergence(state) }) ?? stopSD;
+  return prepareAimedStopLatticeForState(state, { stopSemiDiameterMm: stopSD, launchScaleMm }, n, object);
 }
 
 /**
@@ -480,6 +510,7 @@ export function computeVignettingCurve(request: AnalysisRequest): VignettingCurv
     reason: null,
     cellsAcross,
     samples,
+    ...(beam && isFocusedNear(state) && { infinityObjectAtFiniteFocus: true }),
     ...(beam && { shareRelativeToAxis: true }),
     ...(beam?.blockedRadius && {
       obstruction: {

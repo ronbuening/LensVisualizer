@@ -38,6 +38,17 @@ const DESIGN_FIELD_UNAVAILABLE: Partial<typeof FIELD_UNAVAILABLE> = {
   "axis-unavailable": "normalization needs a measured axial beam",
 };
 
+/** Shown at close focus where the moved-lens analyses still launch parallel rays. */
+export const MOVED_INFINITY_OBJECT_NOTE =
+  "With lens movements applied, vignetting still traces an object at infinity, so corner light at this focus distance is approximate.";
+
+/** Shown at close focus on a mirror or obstructed path, or null when the curve's launch matches the focus. */
+export function vignettingObjectNote(curve: VignettingCurve): string | null {
+  return curve.infinityObjectAtFiniteFocus
+    ? "Mirror and centrally obstructed lenses are still traced with an object at infinity, so corner light at this focus distance is approximate."
+    : null;
+}
+
 /** Describe why the stop lattice could not draw the curve. */
 export function vignettingUnavailableNote(curve: VignettingCurve): string {
   return CURVE_UNAVAILABLE[curve.reason ?? "invalid-state"];
