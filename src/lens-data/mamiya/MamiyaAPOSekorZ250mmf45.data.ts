@@ -25,7 +25,13 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["mamiya-rz67"],
     imageFormat: "6x7",
-    specs: ["7 ELEMENTS / 5 GROUPS", "ALL SPHERICAL", "DESIGN f = 245.15 mm", "2 ULTRA-LOW-DISPERSION ELEMENTS"],
+    specs: [
+      "7 ELEMENTS / 5 GROUPS",
+      "ALL SPHERICAL",
+      "DESIGN f = 245.15 mm",
+      "2 ULTRA-LOW-DISPERSION ELEMENTS",
+      "1 ANOMALOUS-DISPERSION ELEMENT",
+    ],
     elementCount: 7,
     groupCount: 5,
     focalLengthMm: { marketing: 250, design: 245.152 },
@@ -43,7 +49,7 @@ const LENS_DATA = {
     errata: [
       {
         status: "unresolved",
-        note: "Traced through the four converter examples, Table 1 misses the spherical aberration and astigmatism plotted in Figs. 5–8 by more than rounding allows. A single changed value repairs all four plots, most plausibly the S9–S10 spacing at 14.46 instead of 14.16, but several other changes do so almost as well. The model keeps the printed values.",
+        note: "Traced through the four converter examples, Table 1 misses the spherical aberration and astigmatism plotted in Figs. 5–8 by more than rounding allows. A single changed value repairs all four plots, most plausibly the S9–S10 spacing at 14.46 instead of 14.16, but changes to R11 or to the index of L6 or L7 do so nearly as well. The model keeps the printed values.",
       },
     ],
   },
