@@ -49,3 +49,35 @@ no matching edge in D17. The production section alone cannot establish an exact 
 
 The [production drawing](https://imaging.nikon.com/imaging/information/story/0042/img/img1.jpg) and patent
 show the same long rear interval. The patent shows the working iris between R13 and R14.
+
+## 2026-12-23 — Second stop behind L10, adopted
+
+Add an `airAperture` 20.15 mm behind r17 with a 9.6 mm radius. Two sources that do not mention each other agree on it.
+
+**Production section.** Nikon Tale 42 draws two pairs of strokes. On the archived
+[1240 px drawing](https://imaging.nikon.com/imaging/information/story/0042/img/img1.jpg) r17 and r18 stand at
+x = 728.0 and 1067.7, which scales the 42.0 mm space to 8.09 px/mm. The iris strokes end 13.58 mm from the axis
+against the model's 13.61 mm at f/3.5, so strokes in this drawing mark true openings. The second pair stands at
+x = 891, 20.15 mm behind r17, and ends 9.56 mm from the axis (±0.1 mm for the stroke ends).
+
+**Patent ray fans.** [US 4,398,807 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4398807),
+Figs. 2A–4B, plots lateral aberration in three zoom states at infinity and close range. The table lists no second
+stop. The lower ends, as fractions of the iris radius, are:
+
+| State | Y = 21.6 mm | Y = 15.1 mm |
+|---|---:|---:|
+| Infinity W / M / T | 0.401 / 0.431 / 0.423 | 0.578 / 0.604 / 0.613 |
+| Close W / M / T | 0.408 / 0.415 / 0.446 | 0.592 / 0.650 / 0.647 |
+
+They barely change with zoom, as expected for a limit in the fixed rear group. Traced without rims, the six infinity
+ends come closest together 19.4 mm behind r17 (18.3–20.8 mm, 5–95%) at 9.61 mm. At Nikon's 20.15 mm they average
+9.69 mm. The six close-range ends, traced from the finite object, cross that plane at 9.58–10.11 mm (mean 9.85 mm). Those states use
+solved spacings, so they carry less weight.
+
+The model misses the 24 ends by 0.195 of the iris radius (RMS) without the stop and by 0.038 with it. At 9.6 mm the f/3.5 axial beam still
+passes in every state tested. Close tele already loses axial light at other rims, by the same amount as before. Vertices, iris, image plane and
+drawing paths are unchanged.
+
+No manufacturer chart exists for this lens. As sensitivity only, 30 lp/mm S/T at 90% field and infinity changes
+.311/.326 → .485/.537 at 75 mm and .370/.317 → .541/.530 at 150 mm, and corner illumination changes .428 → .304 and
+.456 → .336.

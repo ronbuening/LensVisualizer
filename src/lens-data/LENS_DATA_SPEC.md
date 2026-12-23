@@ -900,7 +900,8 @@ For a documented circular stop in the final air space, a separate flat air-to-ai
 when the entire plane clears the glass and both spacings are nonnegative. Split the existing
 gap at the source position, use the printed opening radius as `sd` and leave the working iris
 alone. For example, Canon EF-M 15–45 mm S20 to image is 0.20 mm to FS followed by 10.60 mm.
-The system matrix includes this air transfer. The back focal distance still starts at the
+On a zoom, split the final gap at every station so that the stop keeps its own track, as flare stopper F does on the
+Nikon 18–55mm f/3.5–5.6 G ED II. The system matrix includes this air transfer. The back focal distance still starts at the
 rear lens vertex. Check that the glass, image position and surviving ray intercepts agree
 through travel. Keep any camera-side plates and their physical gaps intact.
 

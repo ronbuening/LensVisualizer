@@ -106,3 +106,41 @@ and Table 4 (PDF 14, 35). Rear stopper F has its own track. D14 is 0 / 11.09166 
 the image and the rear element. No radius is printed. The printed positions replace a fractional-gap
 hypothesis. A single vertex offset would be incorrect. The peak sampled radii at the printed positions are
 10.523 mm, excluding unsolved field targets.
+
+## 2026-12-23 — Flare stopper F, adopted
+
+Restore flare stopper F as flat row `"15"` with `sd: 7.7` and split the last gap into the printed D14 and D15.
+
+[US 2006/0007559 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20060007559), ¶0133 (PDF 34):
+“The above-mentioned flare stopper F has a fixed diameter aperture and moves independently along a moving trajectory
+different from that of the second lens group G2 upon zooming.” Table 4 (PDF 35) gives the track, D14 = 0 / 11.09166 /
+23.52778 mm. The size is not printed. The coma curves in Figs. 14–16 (PDF 15–17) supply it. The half axis spans about
+350 px, and each end reads to about ±3 px.
+
+| State, half-angle | Lower end | Height at F, iris fraction, mm | Height at F, image-side cone, mm |
+|---|---|---|---|
+| W 38.90 / 29.05 / 15.24° | 0.430 / 0.660 / 0.925 | 7.35 / 7.23 / 7.08 | **7.70** / 7.56 / 7.30 |
+| M 22.30 / 16.04 / 8.14° | 0.345 / 0.650 / 0.900 | **7.54 / 7.43** / 6.78 | **7.68 / 7.65** / 6.94 |
+| T 14.93 / 10.61 / 5.34° | 0.295 / 0.660 / 0.855 | **7.66 / 7.60** / 6.43 | **7.71 / 7.73** / 6.50 |
+
+The patent does not define the axis. Read as a fraction of the image-side cone (tangent), five ends in three zoom states, 23.5 mm of travel apart,
+meet F at 7.70 ± 0.03 mm. Read as a fraction of the iris, four ends give 7.56 ± 0.09 mm and the
+wide end needs another limiter. Nikon's 28–80D, 28–200G and Nikon 1 10mm sheets of 1997–2010 also fit the cone, so F takes 7.7 mm.
+The range over the readings is 7.55–7.75 mm.
+
+**A second limit, not adopted.** The other four ends stop short of F. With a second opening beside F the nine ends fit within 0.012–0.018 of
+the iris radius (RMS), on S12, S13 or S14 almost equally well (7.30, 7.20 and 7.40 mm on the cone reading, 7.05, 6.95 and 7.15 mm on
+the iris reading). The curves do not say which face carries it. Without it the smallest fields keep too much light: the 5.34° tele end
+is predicted at 1.00 against 0.855.
+
+F meets the S14 vertex plane at wide. The face curves away from it, so the ring clears the glass by 0.8 mm at 7.7 mm.
+The axial beam needs at most 5.87 mm at F. At infinity the passed iris area at 90% of the 14.2 mm
+height falls from 71.7 to 55.1% at wide, 97.3 to 73.1% at mid and 99.2 to 69.9% at tele. Vertices, iris, image plane and
+drawing paths are unchanged.
+
+**Open.** The wide 38.90° upper end stands at −0.525 and crosses S4 at 13.6–13.9 mm on any reading. The 12.4 mm rims on S4 and S5 stop
+that ray near the chief ray. This is a drawn-rim question and is left unchanged here.
+
+The archive holds no MTF chart for this lens. As
+sensitivity only, 30 lp/mm S/T at 11.5 mm height and infinity changes .505/.390 → .612/.474 at 18.5 mm and .542/.423 →
+.680/.572 at 53.5 mm. Corner illumination changes .590 → .464 and .925 → .685.

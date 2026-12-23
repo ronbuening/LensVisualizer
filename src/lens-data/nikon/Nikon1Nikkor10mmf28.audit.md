@@ -62,3 +62,40 @@ S. FS2 is 1.55 mm behind S and 0.75 mm before S10. Both follow G2. Only D2, D14 
 The two stops flank the iris at fixed offsets. Use both tabulated splits in the check. The working iris and
 all three camera-side plates remain independent. The peak sampled radii at the printed positions are 2.787 and
 2.637 mm, excluding unsolved field targets.
+
+## 2026-12-23 — FS1, FS2 and the S10 land, adopted
+
+Add FS1 as an `airAperture` 0.30 mm behind S6 with a 2.31 mm radius and FS2 as one 1.55 mm behind the iris with a 2.34 mm
+radius. Add `rimCutDepthMm: 0.57` on S10.
+
+JP 2011-248340 A, Table 1 (printed p. 11) lists both stops with their spacings and no diameter. Fig. 2 plots
+coma at four angles at infinity and at 0.50 m. The Google Patents drawings of the publication are about twice the
+resolution of the DPMA scan. The half axis spans 119 px and each end reads to about ±0.005.
+
+| Angle or object height | Upper end | Lower end |
+|---|---:|---:|
+| Infinity 39.30 / 34.86 / 29.71 / 21.98° | −0.425 / −0.549 / −0.665 / −0.810 | 0.478 / 0.579 / 0.672 / 0.789 |
+| 0.50 m, 384.94 / 326.80 / 267.43 / 188.98 mm | −0.433 / −0.551 / −0.668 / −0.811 | 0.479 / 0.581 / 0.665 / 0.782 |
+
+**What the axis measures.** Read as a fraction of the iris radius, the ends meet 2.05 mm ahead of the iris and 1.85 mm behind it, both
+1.2 times the printed distances. Read as a fraction of the image-side cone (the tangent of the ray angle, less that of the chief ray), they meet
+1.71 mm ahead and 1.63 mm behind. The table prints 1.70 and 1.55 mm. The search does not use those distances, so
+they decide between the readings.
+
+| Stop | Common plane, blind | Printed | Radius at the printed plane | Axial beam there |
+|---|---:|---:|---:|---:|
+| FS1 | 0.29 mm behind S6 | 0.30 | 2.31 ± 0.01 mm | 2.26 |
+| FS2 | 1.63 mm behind the iris | 1.55 | 2.34 ± 0.01 mm | 2.21 |
+
+The scatter covers all eight ends of each stop. The sine of the angle instead of the tangent gives 2.42 and 2.37 mm and misses the printed
+planes by 0.08 and 0.15 mm.
+
+**S10 land.** Fig. 1, 29.5 px/mm from S10 to S12, ends the S10 curve 3.09 ± 0.03 mm from the axis and continues it as a flat land 0.57 mm ahead of the
+vertex. It draws FS1 0.29 mm behind S6 and FS2 0.76 mm ahead of S10. Without the land, the FS2 ring would cross the
+estimated S10 rim. The catalog's 3.75 mm rim is smaller than the drawn 4.70 mm edge, so the land uses the measured
+radius and not a share of the rim.
+
+At infinity the passed iris area falls from 97.0 to 67.3% at 70% field and from 61.0 to 51.3% at 90%. The axial beam
+passes in full at both distances. At f/5.6 the stops do nothing. Iris, entrance pupil, vertices and image plane are unchanged,
+and the only drawing change is the land. No manufacturer chart was found on Nikon's current site. As sensitivity only, 30 lp/mm S/T at 90% field changes .53/.77 →
+.69/.78 and corner illumination .293 → .266.

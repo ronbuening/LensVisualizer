@@ -80,3 +80,26 @@ The wide close-focus corner chief was clipped. That point is excluded from the l
 1 (PDF 2, 27). SF is a fixed stop without a printed bore. The S24 reference is coincident with the S23 asphere
 vertex in moving Gm. The drawing labels SF beside L2 and gives no separate readable opposed tips. A flat ring
 and a smaller aspheric face have different footprints. Preserve the real face.
+
+## 2026-12-23 — SF from the printed coma curves, adopted
+
+Add SF as an `airAperture` on the vertex plane of 23A with an 8.7 mm radius.
+
+[US 6,621,643 B2](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6621643), Table 1 (PDF 27),
+prints S23 d = 0.0000 and “Fixed Stop” S24 d = 7.8500 mm, without a diameter. Figs. 2–4 (PDF 3–5) plot coma at Y = 21.6, 15.1 and
+10.8 mm for W, M and T. Vignetting shortens every curve.
+
+| Reading of the axis | Nine lower ends at the SF plane, mm | Scatter | Common plane, blind |
+|---|---:|---:|---:|
+| Fraction of the iris radius | 7.65–8.38 | 0.25 | 1.0 mm behind (search limit) |
+| Image-side cone, tangent | 8.27–8.62 | 0.12 | 1.0 mm behind (search limit) |
+| Image-side cone, sine | 8.60–8.74 | 0.05 | 0.08 mm ahead |
+
+On the sine reading all nine ends, from 29 to 192 mm, give one circle of 8.68 mm, and a search that ignores the
+table finds the printed plane. The scatter is below the reading error. The f/5.9 axial beam at tele needs 8.67–8.68 mm at that plane, so the
+stop is sized to pass it. The other two readings would cut that beam. An earlier trace used the iris fraction and found no common circle.
+23A curves away from the plane, so the ring is clear of the glass throughout the zoom.
+
+At infinity the passed iris area falls from 45.1 to 39.4% at wide, 89.6 to 84.8% at mid and 55.5 to 51.9% at tele,
+at 90% field. No state loses axial light. Iris, entrance pupil, vertices, image plane and drawing paths are unchanged. No
+manufacturer chart was found on Nikon's current site. As sensitivity only, corner illumination at 28 mm changes .176 → .136.
