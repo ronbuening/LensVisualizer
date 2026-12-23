@@ -1,6 +1,7 @@
 import type { Translation } from "../../types.js";
 import { aberrations } from "./aberrations.js";
 import { analysis } from "./analysis.js";
+import { articles } from "./articles.js";
 import { bokeh } from "./bokeh.js";
 import { charts } from "./charts.js";
 import { chromatic } from "./chromatic.js";
@@ -29,6 +30,7 @@ import { vignetting } from "./vignetting.js";
 export const ja = {
   ...aberrations,
   ...analysis,
+  ...articles,
   ...bokeh,
   ...charts,
   ...chromatic,

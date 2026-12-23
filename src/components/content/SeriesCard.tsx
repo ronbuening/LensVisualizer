@@ -11,7 +11,8 @@ import type { Theme } from "../../types/theme.js";
 import type { SeriesSummary } from "../../utils/content/homepageContent.js";
 import { canonicalPagePath } from "../../utils/seo/siteUrls.js";
 import { withAlpha } from "../../utils/style/styles.js";
-import { textRun } from "../../utils/text.js";
+import { msg } from "../../i18n/msg.js";
+import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 import ArticleDateline from "./ArticleDateline.js";
 
 interface SeriesCardProps {
@@ -35,7 +36,9 @@ export default function SeriesCard({ series, theme: t }: SeriesCardProps) {
     >
       <Link to={canonicalPagePath(landing.linkTo)} style={{ textDecoration: "none", display: "block" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.3rem" }}>
-          <span style={{ fontSize: "0.875rem", fontWeight: 600, color: t.descLinkColor }}>{landing.title}</span>
+          <span lang={ENGLISH_CONTENT_LANG} style={{ fontSize: "0.875rem", fontWeight: 600, color: t.descLinkColor }}>
+            {landing.title}
+          </span>
           <span
             style={{
               fontSize: "0.6rem",
@@ -48,7 +51,7 @@ export default function SeriesCard({ series, theme: t }: SeriesCardProps) {
               fontWeight: 600,
             }}
           >
-            {textRun(members.length, "-part series")}
+            {msg("articles.series", { count: members.length })}
           </span>
         </div>
         <ArticleDateline
@@ -57,7 +60,9 @@ export default function SeriesCard({ series, theme: t }: SeriesCardProps) {
           theme={t}
           style={{ marginBottom: "0.3rem" }}
         />
-        <div style={{ fontSize: "0.8rem", color: t.muted, lineHeight: 1.5 }}>{landing.summary}</div>
+        <div lang={ENGLISH_CONTENT_LANG} style={{ fontSize: "0.8rem", color: t.muted, lineHeight: 1.5 }}>
+          {landing.summary}
+        </div>
       </Link>
 
       {otherMembers.length > 0 && (
@@ -83,7 +88,7 @@ export default function SeriesCard({ series, theme: t }: SeriesCardProps) {
                 }}
               >
                 <span style={{ color: t.label, minWidth: "1.4rem" }}>{m.seriesOrder ?? ""}</span>
-                <span>{m.title}</span>
+                <span lang={ENGLISH_CONTENT_LANG}>{m.title}</span>
               </Link>
             </li>
           ))}

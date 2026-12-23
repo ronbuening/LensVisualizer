@@ -12,9 +12,9 @@ import type { Theme } from "../../types/theme.js";
 import ChangelogList from "./ChangelogList.js";
 import SpecLine from "./SpecLine.js";
 import { LENS_SUMMARIES } from "../../utils/catalog/lensSummaries.js";
-import { formatDisplayDate } from "../../utils/content/changelogHelpers.js";
+import { displayDate, displayMonth } from "../../i18n/dates.js";
+import { msg } from "../../i18n/msg.js";
 import { CHANGELOG_FEED_PATH, LENS_FEED_PATH } from "../../utils/content/feedMetadata.js";
-import { formatUpdateMonth } from "../../utils/content/updateMonths.js";
 import {
   UPDATE_MONTHS,
   archivedMonthForFragment,
@@ -22,7 +22,7 @@ import {
   lensesForMonths,
 } from "../../utils/content/updatesArchive.js";
 import { canonicalPagePath, hashFragmentId } from "../../utils/seo/siteUrls.js";
-import { pluralize, textRun } from "../../utils/text.js";
+import { textRun } from "../../utils/text.js";
 
 /* One viewport-relative height for both scroll panes at every width — vh already
    scales with the shorter phone viewports the old 60vh narrow case served. */
@@ -84,24 +84,24 @@ export default function UpdatesView({ theme: t, months, currentMonth }: UpdatesV
       >
         {/* ── Changelog ─────────────────────────────────────────────── */}
         <section style={{ flex: "1 1 340px", minWidth: 0 }}>
-          <h2 style={sectionHeadingStyle}>Changelog</h2>
+          <h2 style={sectionHeadingStyle}>{msg("articles.updates.changelog")}</h2>
           <a href={CHANGELOG_FEED_PATH} type="application/rss+xml" style={feedLinkStyle}>
-            Subscribe to Changelog
+            {msg("articles.updates.changelogFeed")}
           </a>
           {entries.length > 0 ? (
             <ChangelogList theme={t} entries={entries} maxHeight={SCROLL_PANE_MAX_HEIGHT} />
           ) : (
-            <p style={emptyStyle}>No changelog entries this month.</p>
+            <p style={emptyStyle}>{msg("articles.updates.noChangelog")}</p>
           )}
         </section>
 
         {/* ── Lenses Added ──────────────────────────────────────────── */}
         <section style={{ flex: "1 1 340px", minWidth: 0 }}>
-          <h2 style={sectionHeadingStyle}>Lenses Added</h2>
+          <h2 style={sectionHeadingStyle}>{msg("articles.updates.lenses")}</h2>
           <a href={LENS_FEED_PATH} type="application/rss+xml" style={feedLinkStyle}>
-            Subscribe to New Lenses
+            {msg("library.clusters.feed")}
           </a>
-          {lenses.length === 0 && <p style={emptyStyle}>No lenses were added this month.</p>}
+          {lenses.length === 0 && <p style={emptyStyle}>{msg("articles.updates.noLenses")}</p>}
           <div style={{ maxHeight: SCROLL_PANE_MAX_HEIGHT, overflowY: "auto", paddingRight: "0.25rem" }}>
             {lenses.map((e) => {
               const lens = LENS_SUMMARIES[e.key];
@@ -122,9 +122,7 @@ export default function UpdatesView({ theme: t, months, currentMonth }: UpdatesV
                   }}
                 >
                   <div style={{ fontSize: "0.875rem", fontWeight: 600, color: t.descLinkColor }}>{lens.name}</div>
-                  <div style={{ fontSize: "0.7rem", color: t.label, margin: "0.2rem 0" }}>
-                    {formatDisplayDate(e.date)}
-                  </div>
+                  <div style={{ fontSize: "0.7rem", color: t.label, margin: "0.2rem 0" }}>{displayDate(e.date)}</div>
                   {lens.specs && lens.specs.length > 0 && (
                     <div style={{ fontSize: "0.75rem", color: t.muted, marginBottom: "0.2rem" }}>
                       <SpecLine specs={lens.specs.slice(0, 3)} separator=" · " />
@@ -150,10 +148,10 @@ export default function UpdatesView({ theme: t, months, currentMonth }: UpdatesV
         }}
       >
         {[
-          { to: "/", label: "Home" },
-          { to: "/lenses/", label: "Lens Library" },
-          { to: "/makers/", label: "Makers" },
-          { to: "/articles/", label: "Articles" },
+          { to: "/", label: msg("nav.home") },
+          { to: "/lenses/", label: msg("nav.lensLibrary") },
+          { to: "/makers/", label: msg("nav.makers") },
+          { to: "/articles/", label: msg("nav.articles") },
         ].map(({ to, label }) => (
           <Link key={to} to={to} style={{ color: t.descLinkColor, textDecoration: "none", fontSize: "0.75rem" }}>
             {label}
@@ -167,7 +165,7 @@ export default function UpdatesView({ theme: t, months, currentMonth }: UpdatesV
 /** Every archive month, newest first, as a wrapping row of links; the page's own month is marked, not linked. */
 function MonthNav({ theme: t, currentMonth }: { theme: Theme; currentMonth?: string }) {
   return (
-    <nav aria-label="Monthly archive" style={{ marginBottom: "1.75rem" }}>
+    <nav aria-label={msg("articles.updates.archive")} style={{ marginBottom: "1.75rem" }}>
       <h2
         style={{
           fontSize: "0.7rem",
@@ -178,7 +176,7 @@ function MonthNav({ theme: t, currentMonth }: { theme: Theme; currentMonth?: str
           marginBottom: "0.5rem",
         }}
       >
-        Monthly archive
+        {msg("articles.updates.archive")}
       </h2>
       <ul style={{ listStyle: "none", display: "flex", flexWrap: "wrap", gap: "0.5rem", padding: 0, margin: 0 }}>
         {UPDATE_MONTHS.map(({ month, changelogCount, lensCount }) => {
@@ -201,17 +199,13 @@ function MonthNav({ theme: t, currentMonth }: { theme: Theme; currentMonth?: str
                   color: isCurrent ? t.body : t.descLinkColor,
                 }}
               >
-                {formatUpdateMonth(month)}
+                {displayMonth(month)}
               </span>
               <span style={{ display: "block", fontSize: "0.65rem", color: t.label }}>
                 {textRun(
-                  changelogCount,
-                  " ",
-                  pluralize(changelogCount, "update"),
+                  msg("articles.updates.count", { count: changelogCount }),
                   " · ",
-                  lensCount,
-                  " ",
-                  pluralize(lensCount, "lens"),
+                  msg("articles.updates.lensCount", { count: lensCount }),
                 )}
               </span>
             </>
