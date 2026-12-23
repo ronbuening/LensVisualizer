@@ -1865,8 +1865,8 @@ and its own target, so an external cross-checker calling it gets the tabs' rays 
   real-ray fans, spherical blur character); the spherical-aberration, best-focus and axial-colour zones
   (`prepareAxialZoneLaunch` in `aberration/shared.ts`); both chromatic ray fans, aimed per channel at that channel's
   indices; the perspective analysis bundles, aimed in the intrinsic lens frame; and the stop lattices, through
-  `prepareAimedStopLattice`, of the vignetting tab and of the MTF (one per spectral line), so the two tabs trace the
-  same rays for one field.
+  `prepareAimedStopLattice`, of the vignetting tab and of the MTF (one per spectral line), so at infinity the two tabs
+  trace the same rays for one field.
 - **Not aimed.** Diagram rays (`useOnAxisRays`, `useOffAxisRays`, `useChromaticRays`' segments, folded display fans and
   the moved-lens diagram fan, `launch: "paraxial-entrance"`) are rendering samplers and keep paraxial entrance-pupil
   fractions. Fans in Tracks Focus at finite distances use an object point for the axial fan, for an off-axis slope
@@ -2302,6 +2302,18 @@ reference sphere; `computeVignettingCurve` returns the tab's curve and the reaso
 pupil once for all its fields. `exitPupilZ`, `referenceSphere` and `referredDirection` are exported pure functions, so a
 cross-checker can restate Rimmer's sum from a field's cells.
 
+- **Object distance.** Away from infinity focus a refractive path's rays leave the field's object point
+  (`finiteObjectFieldForChief`): where the field's solved chief ray meets the paraxial object plane conjugate to the
+  current image plane, the plane finite-focus distortion uses. A chief ray crosses the stop centre at any object
+  distance, so the field angle, half field, image height and exit pupil are those of the infinity launch and only the
+  beam around the chief changes. Aiming scales by `axialFanSemiDiameter`, since the entrance pupil can recede to
+  infinity. The launch stays collimated for a lens or zoom station without focus travel (its solved conjugate is print
+  rounding; `hasModeledFocusTravel` is the focus control's own test), for an object past
+  `COLLIMATED_OBJECT_DISTANCE_MM`, and where the spacings bring no real object into focus. Folded and annular paths, and
+  the moved-lens analysis, are collimated at every focus. A curve traced from infinity at close focus gives the reason in
+  `infinityObjectReason`; the tab, Field Map and comparison views show it, and a comparison gives no difference between
+  curves traced from different objects. Finite-only lenses stay behind their
+  [guard](../decisions.md#standing-maintainer-decisions).
 - **Vignetting** (`unvignettedFraction`): the share of the lattice's samples that reach the image, as OpticStudio's
   Vignetting Diagram counts rays. On ordinary sequential paths it is geometric (no absorption or coating loss),
   absolute and at most 1; the axis reads

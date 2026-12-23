@@ -253,7 +253,7 @@ export function buildHeavyScorecardRows(a: ScorecardHeavyInputs, b: ScorecardHea
                 (vignetting.shareRelativeToAxis ? vignettingEdgeReason(vignetting) : undefined) ??
                 "Relative illumination is not available for this lens state.",
             }
-          : { value: value * 100 };
+          : { value: value * 100, basis: vignettingBasis(vignetting) };
       }),
       "share",
     ),
@@ -460,6 +460,11 @@ export function distortionBasis(curve: AnalysisResult<"computeDistortionCurve">)
     curve.fieldReference?.kind === "annulus-pair" ? "zone mean" : "chief ray",
     PROJECTION_REFERENCE[curve.samples.at(-1)?.referenceKind ?? "rectilinear"],
   ];
+}
+
+/** @returns where a vignetting curve's rays start; curves traced from different objects show no difference */
+export function vignettingBasis(curve: AnalysisResult<"computeVignettingCurve">): string {
+  return curve.infinityObjectReason ? "object at infinity" : "object in focus";
 }
 
 /** @returns the share of the edge image height the curve's last sample is read at */
