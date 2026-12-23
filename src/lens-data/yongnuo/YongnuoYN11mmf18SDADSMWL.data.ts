@@ -279,7 +279,7 @@ const LENS_DATA = {
   projection: { kind: "rectilinear", fullFieldDeg: 105, maxTraceFieldDeg: 52.5 },
   groups: [
     { text: "GR1", fromSurface: "1", toSurface: "14" },
-    { text: "GR2 (focus)", fromSurface: "16", toSurface: "17" },
+    { text: "GR2", fromSurface: "16", toSurface: "17" },
     { text: "GR3", fromSurface: "18", toSurface: "21A" },
   ],
   doublets: [{ text: "G6–G7", fromSurface: "12", toSurface: "14" }],
