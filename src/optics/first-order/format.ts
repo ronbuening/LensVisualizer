@@ -117,8 +117,8 @@ const MARKETED_CLOSE_FOCUS_NOTE_FRACTION = 0.02;
 /**
  * Marketed minimum focus distance to show beside the focus readout at the close end. The label reports where the
  * model focuses, usually a source state; the maker's production figure can be nearer, so the readout names both.
- * A `[wide, tele]` figure is compared with its own end at the zoom extremes; between them the readout names the
- * range only when the label falls outside it.
+ * A `[wide, tele]` figure is compared with its own end at the zoom extremes; between them the readout names both
+ * ends only when the label falls outside them. It never joins them into a range: some zooms focus nearest in between.
  *
  * @param data - lens data carrying `catalog.closeFocusM.marketing`
  * @param focusT - current focus slider position
@@ -144,7 +144,7 @@ export function marketedCloseFocusNote(
   const low = Math.min(wide, tele) * (1 - MARKETED_CLOSE_FOCUS_NOTE_FRACTION);
   const high = Math.max(wide, tele) * (1 + MARKETED_CLOSE_FOCUS_NOTE_FRACTION);
   if (labelDistanceM >= low && labelDistanceM <= high) return "";
-  return `marketed ${formatDistanceM(wide)}–${formatDistanceM(tele)}`;
+  return `marketed ${formatDistanceM(wide)} wide / ${formatDistanceM(tele)} tele`;
 }
 
 /**

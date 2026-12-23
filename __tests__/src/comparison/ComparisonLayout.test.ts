@@ -189,6 +189,7 @@ describe("ComparisonLayout", () => {
           widerFOPEN: 1.4,
           narrowerFOPEN: 2,
           sharedMaxFstop: 16,
+          attainableMaxFstop: 16,
         },
         zoomPair: {
           zoomA: 0.1,
@@ -276,6 +277,7 @@ describe("ComparisonLayout", () => {
         widerFOPEN: 2,
         narrowerFOPEN: 2.8,
         sharedMaxFstop: 16,
+        attainableMaxFstop: 16,
       },
       zoomPair: { zoomA: 0, zoomB: 0, showZoom: false },
       scaleRatios: null,
@@ -328,6 +330,7 @@ describe("ComparisonLayout", () => {
           widerFOPEN: 2,
           narrowerFOPEN: 2.8,
           sharedMaxFstop: 16,
+          attainableMaxFstop: 16,
         },
         zoomPair: {
           zoomA: 0,

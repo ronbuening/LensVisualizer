@@ -265,7 +265,8 @@ function memberValue(value, path) {
  *   the view
  */
 async function writeV1(conversion, ingested, kind, source, loadBuildLensModule, notes) {
-  if (kind === "lens" && ingested.prescription.focus.range) return { refusal: conversion.V1_FINITE_FOCUS_REFUSAL };
+  const refusal = kind === "lens" ? conversion.v1Refusal(ingested.prescription) : undefined;
+  if (refusal) return { refusal };
   const needed = kind === "lens" ? conversion.v1StopRadius(ingested.prescription) : undefined;
   let stopWritten;
   if (needed) {

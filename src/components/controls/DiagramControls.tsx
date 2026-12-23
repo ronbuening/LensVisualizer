@@ -16,6 +16,7 @@ import {
   formatParaxialWorkingFNumber,
   marketedApertureNote,
   marketedCloseFocusNote,
+  maxFstopAtZoom,
   showsParaxialWorkingFNumber,
 } from "../../optics/optics.js";
 import type { ParaxialWorkingFNumberResult } from "../../optics/optics.js";
@@ -306,11 +307,12 @@ export default function DiagramControls({
     showEffectiveAperture && showsParaxialWorkingFNumber(paraxialWorkingFNum, fNumber)
       ? ` (paraxial working ${formatParaxialWorkingFNumber(paraxialWorkingFNum)})`
       : "";
+  const currentMaxFstop = maxFstopAtZoom(zoomT, L);
   const availableFStops = useMemo(
-    () => [currentFOPEN, ...L.fstopSeries.filter((value) => value > currentFOPEN + 0.001 && value <= L.maxFstop)],
-    [L, currentFOPEN],
+    () => [currentFOPEN, ...L.fstopSeries.filter((value) => value > currentFOPEN + 0.001 && value <= currentMaxFstop)],
+    [L, currentFOPEN, currentMaxFstop],
   );
-  const hasApertureRange = L.maxFstop > currentFOPEN + 0.15;
+  const hasApertureRange = currentMaxFstop > currentFOPEN + 0.15;
   const showApertureControl = hasApertureRange || availableFStops.length > 1;
   const varReadouts = useStableReadouts(focusExpanded ? focusGapReadouts : EMPTY_READOUTS);
   const aberrationReadouts = useStableReadouts(aberrationGapReadouts);
@@ -677,7 +679,7 @@ export default function DiagramControls({
           disabledReason={APERTURE_LOCK_REASON}
           onChange={handleStopdownChange}
           minLabel={`f/${formatFNumber(currentFOPEN)}`}
-          maxLabel={`f/${L.maxFstop}`}
+          maxLabel={`f/${L.zoomMaxFstops ? formatFNumber(currentMaxFstop) : L.maxFstop}`}
           flexBasis="220px"
           collapsible={true}
           expanded={apertureExpanded}
@@ -774,6 +776,7 @@ export default function DiagramControls({
       fNumber,
       paraxialWorkingNote,
       currentFOPEN,
+      currentMaxFstop,
       patentPositions,
       stopdownT,
       handlePointerUp,
