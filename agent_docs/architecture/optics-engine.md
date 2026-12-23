@@ -1079,15 +1079,37 @@ use that absolute vergence.
 
 Focus labels (`formatDist` and `focusLabelDistanceM` in `first-order/format.ts`, which feed the focus readout, breathing,
 and uncertified patent-station buttons) report `modeledFocusDistanceAt` (`state/fieldAdapters.ts`).
-`rowFocusVergences` anchors each authored row at its paraxial in-focus object-to-image distance
-(`paraxialInFocusVergence` plus the total track). It reads row 0 as infinity when `focusRange` is absent and uses
-the solved distance at the far or fixed row for finite-only lenses. `modeledFocusDistanceAt` interpolates inverse
-distance bilinearly between rows. The per-`CompiledLens` table is cached in `ROW_FOCUS_VERGENCE`. On an
-infinity-capable lens a row whose spacings equal its infinity row has no solved distance for labels. The label then
-falls back to `focusDistanceAt`, as it does on folded paths, for runtimes the canonical compiler did not build, and
-for finite-only rows without a real solved object. Summary uses `focusLabelDistanceM` for both focus domains.
-`focusDistanceAt`, `remapFocusAcrossZoom` and `PublishedFocusStation.distanceM` use the slider convention in
-[Focus](../../src/lens-data/LENS_DATA_SPEC.md#focus-focus). `remapFocusDistance` handles the legacy infinity-to-close case.
+Each label solves the state at its own focus position: `paraxialInFocusVergence` plus the total track, as an
+object-to-image distance. The gaps move linearly between authored rows and that distance does not, so a label
+interpolated between rows reads too far (EF 100mm f/2.8 Macro at half travel: 61 cm for a state in focus at 49.5 cm).
+
+Two corrections apply. `STATION_FOCUS` holds each station's residual, and which rows have a distance, per
+`CompiledLens`:
+
+- **Infinity residual.** Row 0 of an infinity-capable lens reads infinity, but its printed image plane leaves a small
+  vergence there. A few micrometres of defocus move a far in-focus distance by tens of metres, so the raw state would
+  jump at the infinity cutoff. The residual is subtracted in full at row 0 and fades linearly to zero at the first near
+  row, so every authored row keeps its own distance.
+- **Zoom stations.** The label solves the two bracketing stations at the current focus position and interpolates their
+  inverse distances. Between stations the interpolated gaps leave the image out of focus even at infinity (median worst
+  case 0.7 m⁻¹ across the catalog's zooms), and that is not a focus distance.
+
+At an authored station the label's vergence therefore differs from the traced state's by at most the infinity row's own
+residual. Between 20 % and 80 % of travel, the distance agrees within 1 % on 681 of 817 lenses (December 2026); the
+rest carry a larger printed residual, or a station authored without focus travel. Between stations no such bound holds.
+Object-to-image distance has its minimum around 1:1, and on two lenses (Laowa 58mm 2X, Kodak Enlarging Ektar 100mm) the
+travel passes it and the label turns back up.
+
+Finite-only lenses have no residual and solve every position, including the far or fixed row. On an infinity-capable lens
+a row whose spacings equal its infinity row has no solved distance, and a label next to such a row falls back to
+`focusDistanceAt`. So do folded paths, runtimes the canonical compiler did not build, and finite-only rows without a real
+solved object. Summary uses `focusLabelDistanceM` for both focus domains.
+
+`first-order/focusRemap.ts` inverts the label. `focusAtLabelDistance` finds the focus position that reads a distance,
+staying on the far side of a 1:1 turn, and `focusLabelEnds` gives the distances at both ends. `remapFocusAcrossZoom` uses
+them to keep the labelled distance when the zoom changes, and `computeFocusPair` to focus both comparison panes on the
+shared distance. The slider convention in [Focus](../../src/lens-data/LENS_DATA_SPEC.md#focus-focus) remains in
+`focusDistanceAt`, its inverse `focusAtDistance`, and `PublishedFocusStation.distanceM`.
 `marketedCloseFocusNote` names `catalog.closeFocusM.marketing` beside the label. Certified station buttons
 (`PublishedFocusStation.certifiedDistanceM`) show the source's object-to-image distance or the one solved from its
 printed magnification.

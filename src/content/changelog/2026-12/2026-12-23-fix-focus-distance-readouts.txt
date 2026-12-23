@@ -1,0 +1,1 @@
+Fixed focus distances between a lens's patent positions, which read too far: the readout now shows where the lens is focused at every slider position, and comparison mode focuses both lenses on the same distance
