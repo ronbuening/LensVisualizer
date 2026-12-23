@@ -4,7 +4,7 @@
 
 **Patent:** WO 2020/119907 A1, _A Macro Lens Assembly_\
 **Application Number:** PCT/EP2018/084815\
-**Inventor:** Jongyoung Park\
+**Inventor:** Jong Young Park (printed as Jongyoung Park)\
 **Assignee:** TH Swiss AG\
 **Filed:** December 13, 2018\
 **Published:** June 18, 2020\
@@ -131,7 +131,7 @@ Table 2 gives 0.8 as the upper bound for $f_1/f_\infty$. The description and cla
 
 ## Sources
 
-- Jongyoung Park, _A Macro Lens Assembly_, WO 2020/119907 A1, Tables 1–2, Figs. 1–9 and claims 1–9. [Patent publication](https://patents.google.com/patent/WO2020119907A1/)
+- Jong Young Park, _A Macro Lens Assembly_, WO 2020/119907 A1, Tables 1–2, Figs. 1–9 and claims 1–9. [Patent publication](https://patents.google.com/patent/WO2020119907A1/)
 - Irix, _Product Range_, Autumn 2018, pp. 12–13. [Catalogue and optical section](https://irixlens.com/new/wp-content/uploads/2018/11/Irix_Product_Catalog_Autumn_2018.pdf#page=13)
 - Irix, _The Irix 150mm f/2.8 Macro 1:1_, September 24, 2018. [Announcement](https://irixlens.com/2018/09/24/the-irix-150mm-f-2-8-macro-11-2/) · [DSLR specifications](https://irixlens.com/lenses/150mm/)
 - Irix, _Irix Cine 150mm T3.0 Macro 1:1_, July 18, 2019. [Announcement](https://irixlens.com/2019/07/18/irix-cine-150mm-t3-0-macro-11/)

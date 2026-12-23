@@ -2,7 +2,7 @@
 
 ## Source
 
-Jongyoung Park, _A Macro Lens Assembly_, WO 2020/119907 A1, filed December 13, 2018, and published June 18, 2020. TH Swiss AG is the applicant. Embodiment 1 uses Tables 1–2 and Figs. 1–9. The product references are Irix's September 24, 2018 announcement and its Autumn 2018 catalogue section. [Patent](https://patents.google.com/patent/WO2020119907A1/) · [Irix announcement](https://irixlens.com/2018/09/24/the-irix-150mm-f-2-8-macro-11-2/) · [Irix catalogue, p. 13](https://irixlens.com/new/wp-content/uploads/2018/11/Irix_Product_Catalog_Autumn_2018.pdf#page=13)
+Jong Young Park (printed as Jongyoung Park), _A Macro Lens Assembly_, WO 2020/119907 A1, filed December 13, 2018, and published June 18, 2020. TH Swiss AG is the applicant. The spelling follows the inventor of the Samyang 100mm and 135mm patents in this catalog; the patents do not confirm that both are the same person. Embodiment 1 uses Tables 1–2 and Figs. 1–9. The product references are Irix's September 24, 2018 announcement and its Autumn 2018 catalogue section. [Patent](https://patents.google.com/patent/WO2020119907A1/) · [Irix announcement](https://irixlens.com/2018/09/24/the-irix-150mm-f-2-8-macro-11-2/) · [Irix catalogue, p. 13](https://irixlens.com/new/wp-content/uploads/2018/11/Irix_Product_Catalog_Autumn_2018.pdf#page=13)
 
 ## Transcription Check
 

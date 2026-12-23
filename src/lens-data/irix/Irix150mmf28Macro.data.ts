@@ -36,7 +36,7 @@ const LENS_DATA = {
     patentNumber: "WO 2020/119907 A1",
     example: { label: "Embodiment 1", id: "1" },
     patentYear: 2020,
-    authors: ["Jongyoung Park"],
+    authors: ["Jong Young Park"],
     assignees: ["TH Swiss AG"],
     sdSource: "figure-measured",
     errata: [
