@@ -92,7 +92,7 @@ const LENS_DATA = {
       nd: 1.6968,
       vd: 56.47,
       focalLengthMm: 93.5,
-      glass: "H-LAK12 (CDGM equivalent; patent 697565)",
+      glass: "LAK31 (SCHOTT equivalent; patent vendor unspecified)",
       role: "Air-spaced positive member completing the front positive group.",
     },
     {

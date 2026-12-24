@@ -21,3 +21,13 @@ Catalog version: local working tree, 2026-06-25
 
 - No `apd` flags were added. The patent has no partial-dispersion data and the retained glass labels are historical/class matches rather than APD material identifications.
 - High-index status is retained in the glass names and role prose for the dense-flint and lanthanum-class elements.
+
+## 2026-12-24 — L4b and L7 glass labels
+
+- L4b, printed 1.60562 / 43.92 (d-line): now BAF4, a discontinued Schott glass at 1.60562 / 43.93 (Δnd 0.00000, Δνd +0.01). The N-BAF4 row used before
+  missed by +0.00006 / −0.20.
+- L7, printed 1.78831 / 47.37: now LAFN21, a discontinued Schott glass at 1.78831 / 47.47 (Δnd 0.00000, Δνd +0.10). The N-LAF21 row used before missed by
+  −0.00031 / +0.12.
+- Paraxial colour from the d focus moves from C +0.063, F −0.053, g −0.001 mm to C +0.066, F −0.058, g −0.014 mm. For the full-aperture marginal ray, g
+  moves from +0.150 to +0.128 mm.
+- Figures 1 to 13 of DE 2359156 A1 are all lens sections. It has no aberration figures, so there is no plot to compare.

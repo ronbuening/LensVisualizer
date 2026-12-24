@@ -65,7 +65,7 @@ const LENS_DATA = {
       nd: 1.64831,
       vd: 33.8,
       focalLengthMm: 204.49,
-      glass: "SF2-class dense flint (648/338; exact catalog identity uncertain)",
+      glass: "SF12 (SUMITA compatible spectral proxy; production supplier unspecified)",
       role: "Weak front positive element; gently bends off-axis chief rays before the strong negative meniscus.",
     },
     {

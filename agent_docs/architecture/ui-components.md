@@ -83,7 +83,7 @@ viewport. How it is launched depends on `AnalysisControlsMode` (`lensDiagram/pan
 `LensDiagramPanel`:
 
 - `pill` (mobile, below the 900px `isWide` breakpoint): the "ABERRATIONS & DISTORTIONS" pill and the FIELD MAP and
-  ZOOM buttons float on the diagram (FIELD MAP opens the drawer on that tab); the drawer slides down with its own horizontal tab strip, which scrolls itself (never the page) to keep
+  ZOOM buttons float on the diagram in one row that wraps on narrow phones (FIELD MAP opens the drawer on that tab); the drawer slides down with its own horizontal tab strip, which scrolls itself (never the page) to keep
   the active tab in view with a margin, and marks it `aria-pressed`.
 - `dock` (desktop single-lens): `AnalysisDock` renders two rows of tab buttons and a final column holding ZOOM above
   the tab marked `dock: "zoom-column"` (FIELD MAP), in the bottom band of `DiagramViewport`, below a `position: relative` stage that holds the SVG, overlays, and drawer. The

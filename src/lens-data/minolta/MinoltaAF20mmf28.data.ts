@@ -103,7 +103,7 @@ const LENS_DATA = {
       nd: 1.6968,
       vd: 56.47,
       focalLengthMm: -28.542051,
-      glass: "H-LaK12 coefficient proxy (supplier unspecified; patent 697565)",
+      glass: "LAK31 coefficient proxy (SCHOTT catalog row; supplier unspecified)",
       role: "First element of the translating rear group Gr; negative power ahead of the internal stop.",
     },
     {

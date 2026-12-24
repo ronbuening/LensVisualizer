@@ -74,7 +74,7 @@ L1 is the front collector element. Its meniscus form — convex toward the objec
 
 In the patent's symmetry scheme, r₁ = +59.94 is paired with r₁₁ = −59.94 on L6, forming one of the two matched-radius pairs that reduce tooling costs.
 
-**Glass identification:** Read at the e-line, as the patent tabulates it, the pair 1.79227 / 47.15 sits on the LaFN21 family: Schott N-LAF21 evaluates to n_e = 1.79195, ν_e = 47.25 from its published dispersion, and Hoya TAF4 and Ohara S-LAH64 land at the same coordinates. The apparent Δn ≈ −0.004 residual quoted in earlier versions of this note came from comparing the patent's e-line index against d-line catalog values; it is not evidence of a special melt. The patent does not name a supplier, so the data file labels the element as an N-LAF21 coordinate proxy.
+**Glass identification:** Read at the e-line, as the patent tabulates it, the pair 1.79227 / 47.15 matches the discontinued Schott LaFN21, whose catalog curve evaluates to n_e = 1.79226, ν_e = 47.23; Sumita K-LaSFn16 fits as closely. The current N-LAF21 is slightly lower in index at n_e = 1.79195, ν_e = 47.25, as are Hoya TAF4 and Ohara S-LAH64. The apparent Δn ≈ −0.004 residual quoted in earlier versions of this note came from comparing the patent's e-line index against d-line catalog values; it is not evidence of a special melt. The patent does not name a supplier, so the data file labels the element as a LaFN21 catalog equivalent.
 
 ### 4.2 Group II — Front Cemented Doublet (L2 + L3)
 
@@ -248,7 +248,7 @@ The six glass positions in Example 9 (five distinct types) can be organized into
 
 | Position | Element | n_e | ν_e | Catalog family (e-line match) | Role |
 |----------|---------|------|------|------|------|
-| Front outer | L1 | 1.79227 | 47.15 | LaFN21 / N-LAF21 class | High-index collector |
+| Front outer | L1 | 1.79227 | 47.15 | LaFN21 class | High-index collector |
 | Rear outer | L6 | 1.72055 | 47.69 | LaF3 class | High-index collector |
 | Front positive | L2 | 1.67133 | 41.64 | BaSF6 class | Moderate-index barium flint |
 | Rear positive | L5 | 1.72055 | 47.69 | LaF3 class (shared with L6) | Lanthanum flint |
@@ -265,7 +265,7 @@ Several patterns emerge from this arrangement:
 
 **Economy of types:** By sharing the same glass (n_e = 1.72055, ν_e = 47.69) for both L5 and L6, the design reduces the number of distinct glass procurements from six to five — another manufacturing cost optimization.
 
-**Glass identification:** Once the patent's e-line coordinates are compared with catalog dispersion evaluated at C′/e/F′, every one of the five glass types lands on a standard family to within Δn ≤ 0.0003 and Δν ≤ 0.1: SF10 exactly, and the LaFN21, BaSF6, F1 and LaF3 families. The earlier reading of this table — residuals of 0.003–0.010 pointing to proprietary Leitz melts — was an artifact of comparing e-line numbers with d-line catalog values. What the patent does not say is which supplier's glass was melted; the data file therefore labels each element as a coordinate-compatible catalog proxy (Schott N-LAF21 and SF10, Hikari J-BASF6, Hoya E-F1 and LAF3) with the supplier marked unconfirmed. No partial-dispersion data are published, so no element is flagged as anomalous-dispersion.
+**Glass identification:** Once the patent's e-line coordinates are compared with catalog dispersion evaluated at C′/e/F′, every one of the five glass types lands on a standard family to within Δn ≤ 0.00002 and Δν ≤ 0.1: SF10 exactly, and the LaFN21, BaSF6, F1 and LaF3 families. The earlier reading of this table — residuals of 0.003–0.010 pointing to proprietary Leitz melts — was an artifact of comparing e-line numbers with d-line catalog values. What the patent does not say is which supplier's glass was melted; the data file therefore labels each element as a coordinate-compatible catalog proxy (Schott LaFN21 and SF10, Hikari J-BASF6, Hoya E-F1 and LAF3) with the supplier marked unconfirmed. No partial-dispersion data are published, so no element is flagged as anomalous-dispersion.
 
 ---
 

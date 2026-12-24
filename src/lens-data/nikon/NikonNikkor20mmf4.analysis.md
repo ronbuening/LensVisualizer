@@ -97,7 +97,7 @@ The first physical member of L4 is a negative standalone meniscus, even though t
 
 ### L4b — Biconvex Positive
 
-nd = 1.60562, νd = 43.9. Glass: 606439 barium flint, BaF4 class (S-BAM4 OHARA / N-BAF4 SCHOTT coordinate-compatible; supplier unconfirmed). f = +17.381 mm.
+nd = 1.60562, νd = 43.9. Glass: 606439 barium flint, BaF4 class (BAF4 SCHOTT, discontinued, coordinate-compatible; supplier unconfirmed). f = +17.381 mm.
 
 The second member shares the R9 interface with L4a. The cemented component extends from R7 through R10. Its net positive power is calculated with the actual index change at the shared surface; no generic cement layer is added.
 
@@ -144,7 +144,7 @@ separate from the air-surrounded values above.
 ## Glass Identification / Selection
 
 The patent gives d-line indices and Abbe numbers but no vendor or melt names. Ten of the eleven
-elements carry a catalog-equivalent label: a current catalog glass whose nd and νd reproduce the
+elements carry a catalog-equivalent label: a current or discontinued catalog glass whose nd and νd reproduce the
 patent pair, used for its dispersion curve. The eleventh, L6b, uses the nearest catalog glass with
 its νd residual stated. The labels name coordinate classes and do not assert
 the historical supplier or melt. The catalog column below is the glass whose curve the model uses.
@@ -155,7 +155,7 @@ the historical supplier or melt. The catalog column below is the glass whose cur
 | L2 | LaK14 class — J-LAK14 (HIKARI) | 1.69680 | 55.52 | +0.08 |
 | L3 | LaK14 class — J-LAK14 (HIKARI) | 1.69680 | 55.52 | +0.08 |
 | L4a | LaK12 class — LAC12 (HOYA) | 1.67790 | 55.52 | -0.02 |
-| L4b | BaF4 class — S-BAM4 (OHARA) | 1.60562 | 43.71 | +0.19 |
+| L4b | BaF4 class — BAF4 (SCHOTT, discontinued) | 1.60562 | 43.93 | -0.03 |
 | L5a | F5 class — J-F5 (HIKARI) | 1.60342 | 38.03 | -0.03 |
 | L5b | F5 class — J-F5 (HIKARI) | 1.60342 | 38.03 | -0.03 |
 | L6a | SF14 class — J-SF14 (HIKARI) | 1.76182 | 26.58 | -0.08 |
@@ -164,8 +164,7 @@ the historical supplier or melt. The catalog column below is the glass whose cur
 | L8 | BaF12 class — S-BAM12 (OHARA) | 1.63930 | 44.87 | +0.13 |
 
 Other coordinate-compatible members of the same classes include S-BSM16 and S-LAL14 (OHARA),
-K-LaK12 (SUMITA), N-BAF4 (SCHOTT; the obsolete HOYA BAF4 at νd 43.88 is closer in νd but has no
-dispersion data in the model's catalog), F5 and N-BK7 (SCHOTT), S-TIH14 (OHARA) and BAF12 (SUMITA).
+K-LaK12 (SUMITA), S-BAM4 (OHARA), N-BAF4 (SCHOTT), the obsolete HOYA BAF4 (νd 43.88), F5 and N-BK7 (SCHOTT), S-TIH14 (OHARA) and BAF12 (SUMITA).
 L6b keeps the patent nd/νd; because no catalog glass reproduces both coordinates, its chromatic
 curve is that of J-LASFH2, whose νd is 0.58 higher. The HOYA and Sumita vendor files hold nothing
 closer (nearest M-TAF101 at 1.76802 / 49.24).
@@ -288,4 +287,4 @@ https://www.hikari-g.co.jp/optical_glass/catalog/document/HIKARI_Catalog.pdf
 https://www.cdgmgd.com/database/toWebDatabase.htm?k=Products_Data&pageIndex=13&url=database
 
 
-The 2026-10-30 Figure2(A) reinspection also resolves L2's rear land: S4 retains its11.0mm curved cap and extends to the12.8mm body. L3 similarly retains7.3mm with a land to9.0mm. The larger existing optical caps are retained conservatively relative to the source endpoint ratios. No extra concave cut is supported elsewhere, and cemented steps are not modeled as exposed lands. All eleven original d-line pairs are retained; the current resolver uses qualified J-SK16,J-LAK14,LAC12,S-BAM4,J-F5,J-SF14,J-LASFH2,J-BK7A andS-BAM12 curves. Their suppliers are not identified as historical production suppliers; J-LASFH2's +0.58Abbe residual remains explicit. Surface/circle/corner/aperture checks pass, all25 sampled axial pupil rays pass the source close spacing, and nine actual SVG states have finite paths/zero automatic trim.
+The 2026-10-30 Figure2(A) reinspection also resolves L2's rear land: S4 retains its11.0mm curved cap and extends to the12.8mm body. L3 similarly retains7.3mm with a land to9.0mm. The larger existing optical caps are retained conservatively relative to the source endpoint ratios. No extra concave cut is supported elsewhere, and cemented steps are not modeled as exposed lands. All eleven original d-line pairs are retained; the current resolver uses qualified J-SK16,J-LAK14,LAC12,BAF4,J-F5,J-SF14,J-LASFH2,J-BK7A andS-BAM12 curves. Their suppliers are not identified as historical production suppliers; J-LASFH2's +0.58Abbe residual remains explicit. Surface/circle/corner/aperture checks pass, all25 sampled axial pupil rays pass the source close spacing, and nine actual SVG states have finite paths/zero automatic trim.

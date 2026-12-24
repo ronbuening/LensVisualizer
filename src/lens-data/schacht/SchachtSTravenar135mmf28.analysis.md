@@ -64,13 +64,13 @@ evidence for the physical production iris. [Swiss Patent CH 479 879, drawing she
 
 ### L1 — Positive Element
 
-`nd = 1.52054, νd = 69.7.` Glass: `521697` phosphate crown; J-PKH1 compatible dispersion proxy, supplier unconfirmed.
+`nd = 1.52054, νd = 69.7.` Glass: PK50 phosphate crown (SCHOTT catalog equivalent); supplier unconfirmed.
 `f = +133.780 mm.`
 
 The patent identifies L1 simply as a converging first lens. Its relatively low refractive index and high Abbe number
-place it at the low-dispersion end of this four-glass palette. The patent coordinate is retained. The catalog resolves J-PKH1 (1.51860 / 69.89), within
-the existing compatibility bounds, as a supplier-neutral dispersion proxy. This is not identification of the
-historical PK50-coordinate material or its manufacturer; verified legacy PK50 coefficients were not recovered.
+place it at the low-dispersion end of this four-glass palette. The patent coordinate is retained. The discontinued
+SCHOTT glass PK50 (1.52054 / 69.71) reproduces it and supplies the dispersion curve; its coefficients come from a legacy
+SCHOTT glass library. The match does not identify the historical melt or its manufacturer.
 
 L1 is part of the positive front packet. No specific spherical, coma, or chromatic correction role is attributed to it
 beyond the source-stated positive power and the verified power distribution; the patent does not separately assign such
@@ -124,7 +124,7 @@ the LensVisualizer data preserves class/code labels and does not claim APO or an
 
 | Element | Stored identification | nd | νd | Catalog comparison | Disposition |
 |---|---|---:|---:|---|---|
-| L1 | 521697 phosphate crown | 1.52054 | 69.7 | J-PKH1 compatible proxy | Supplier and historical melt unresolved |
+| L1 | PK50 phosphate crown | 1.52054 | 69.7 | Exact coordinate of the discontinued SCHOTT PK50 | Supplier and historical melt unresolved |
 | L2 | 620603 SK16/BSM16 class | 1.62041 | 60.3 | Multiple current vendor equivalents | Class retained; supplier non-unique |
 | L3 | 722292 dense flint | 1.72151 | 29.2 | Exact current OHARA S-TIH18 coordinate | Equivalent only; supplier unproven |
 | L4 | 728284 SF10-class dense flint | 1.72825 | 28.4 | Several close current equivalents | Class retained; supplier unresolved |

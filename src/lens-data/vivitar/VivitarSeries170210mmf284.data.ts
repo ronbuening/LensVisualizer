@@ -100,7 +100,7 @@ const LENS_DATA = {
       nd: 1.785,
       vd: 26.1,
       focalLengthMm: -169.2,
-      glass: "785261 — dense flint (SF56A / SF11 class)",
+      glass: "SF56A (Schott) — dense flint (catalog equivalent; supplier unspecified)",
       apd: false,
       role: "Front achromatic corrector; cemented to L2. High-dispersion partner to the FK5 crown.",
       cemented: "D1",
