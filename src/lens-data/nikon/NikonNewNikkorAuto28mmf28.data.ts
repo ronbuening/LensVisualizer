@@ -70,7 +70,7 @@ const LENS_DATA = {
       vd: 33.8,
       indexReference: "d",
       focalLengthMm: 159.9710803004095,
-      glass: "648338 — H-ZF1 nonidentical spectral proxy (source 1.64831/33.8; supplier unspecified)",
+      glass: "SF12 (SUMITA) compatible spectral proxy (source 1.64831/33.8; supplier unspecified)",
       diagramLabel: "L1",
     },
     {

@@ -156,3 +156,11 @@ unchanged in Example 2 (p. 6); the layer (1.52490/49.06), L11 (1.83350/21.00), L
 is possible. No nd-only medium. Assignee "Minolta Co., Ltd." matches the 1996 applicant and the corpus form.
 
 Open: Gr1's 0.10 mm return near tele comes from the inferred stations; a gap-value question, not changed here.
+
+## 2026-12-24 — L3 glass label
+
+Printed pair 1.69680 / 56.47. L3 had no exact catalog row and was traced from νd (the nearest, CDGM H-LaK12, is −0.29
+off in νd); it now takes the curve of the discontinued SCHOTT LAK31 (1.69673 / 56.42; Δnd −0.0001, Δνd −0.05). The
+trace keeps the printed nd; only the dispersion curve changes. On axis at infinity, relative to the d focus, g moves
+by −0.002 mm at wide and −0.011 mm at tele, C by −0.001 and −0.004 mm. Fig. 2 (PDF page 7) draws the d line and the
+sine condition only, so there is no colour check.

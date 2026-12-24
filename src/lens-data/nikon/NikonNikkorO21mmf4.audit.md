@@ -48,3 +48,10 @@ Directly inspected local `JPY 1968030782-000000.pdf`, Example 2/PDF2 and Figure 
 All eight printed n/ν pairs were checked directly and retained. The source uses n/ν without an explicit spectral-line definition; the conventional d-line interpretation is retained and qualified. Eight existing compatible coefficient curves are retained, now labeled as the actual spectral proxies: BACD16; J-BASF8×2; J-SF2×2; LF3; S-NSL3; LAK6. J-BASF8 is approximate (catalog-minus-source Δnd≈−.002980, Δvd≈+.23), as are the other historical coordinate matches; no production supplier or melt is identified. No partial dispersion or C/F/g data are supplied. All R/d, scale, inferred midpoint stop, unit-focus motion, image-plane solve and tolerances remain unchanged.
 
 Surface and nominal aperture checks pass. The image-circle exit-pupil proxy flags the unchanged S11/S12 caps, explicitly warning that the wide-angle proxy is unreliable; the direct field-coverage trace reports≥99%, zero unsolved/skipped stations. No unsupported cap increase is forced to satisfy that proxy. All nine actual SVG states were inspected: finite continuous outlines and zero hidden trim. Shared glass suites pass 2 files/93 tests, with exact source-pair/curve invariants and a clean duplicate-key scan.
+
+## 2026-12-24 — L3 and L6 glass labels
+
+- Printed pair, both elements: 1.6484 / 33.8 (traced as d line). New label row: SF12 (SUMITA), 1.64831 / 33.77, Δnd −0.00009, Δνd −0.03.
+- The previous label's row, J-SF2 (HIKARI), missed by Δnd −0.00071, Δνd −0.08. PgF changes from 0.5930 to 0.5887.
+- Axial colour at infinity: the g-line focus moves by −0.027 mm near the axis and −0.037 mm at full aperture; C and F move by 0.005 mm at most.
+- Figure 3 (PDF p. 5, Example 2) draws one spherical-aberration curve and the sine condition, with no second wavelength, so the patent gives no colour check. The production supplier stays open.

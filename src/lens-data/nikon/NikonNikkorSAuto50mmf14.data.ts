@@ -94,7 +94,7 @@ const LENS_DATA = {
       nd: 1.64831,
       vd: 33.8,
       focalLengthMm: -25.7,
-      glass: "E-FD2 (Hoya; approximate catalog spectral proxy; production supplier unspecified)",
+      glass: "SF12 (Sumita; catalog spectral proxy; production supplier unspecified)",
       apd: false,
       role: "Front doublet negative component. Thin dense flint that provides diverging power for Petzval balance and achromatism against L2.",
       cemented: "D1",

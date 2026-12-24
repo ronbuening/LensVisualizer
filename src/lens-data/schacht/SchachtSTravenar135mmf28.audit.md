@@ -23,3 +23,11 @@ an unsupported PK50 alias or fabricating a catalog row.
 
 Rewrote the focus caption, subtitle and analysis focus section in plain language; the internal focus-status code no
 longer appears in public text. No optical data, rim or focus value changed.
+
+## 2026-12-24 — L1 glass label
+
+Printed pair 1.52054 / 69.7. L1 now takes the curve of the discontinued SCHOTT PK50 (1.52054 / 69.71; Δnd 0.0000,
+Δνd +0.01), whose coefficients were not available for the 2026-09-16 entry, in place of Hikari J-PKH1, which missed by
+−0.0019 in nd and +0.19 in νd. The trace keeps the printed nd; only the dispersion curve changes. On axis at infinity,
+relative to the d focus, g moves from −0.015 to −0.031 mm, F from −0.125 to −0.134 mm and C from +0.152 to +0.155 mm.
+That is 0.012 % of the focal length. The patent's only drawing is the lens section, so there is no colour check.

@@ -86,7 +86,7 @@ D1's weak net positive power indicates that its chief purpose within G1 is not s
 
 #### L4 - Biconvex Positive, front component of D2
 
-**nd = 1.68893, νd = 31.1. Glass: N-SF8 nonidentical spectral proxy (source 689311; supplier unspecified). Standalone f = +64.388 mm.**
+**nd = 1.68893, νd = 31.1. Glass: PBM28 spectral proxy (OHARA; supplier unspecified). Standalone f = +64.388 mm.**
 
 L4 begins the moving negative variator. Although it is positive in isolation, its cemented combination with L5 is negative, with a computed D2 EFL of -155.462 mm. The front face is nearly plane (`R6 = 10000 mm`), a feature also governed by the patent's explicit `R6` condition.
 
@@ -188,14 +188,14 @@ The patent requires the absolute radius of L15's front surface to be smaller tha
 
 ## Glass Identification and Selection
 
-The patent publishes only d-line refractive indices and Abbe numbers. It does not name glass manufacturers, catalog designations, melt numbers, C-, F-, or g-line indices, or anomalous partial-dispersion values. The data file therefore uses six-digit optical-coordinate codes and conservative class labels. These labels are qualified spectral proxies, not source facts about historical production melts. All fifteen media resolve to compatible coefficient curves. N-SF8 has catalog 1.68894/31.31 versus source 1.68893/31.1, and LLF1 has νd 45.75 versus 45.9; those differences remain explicit. No catalog-only spectral-line or partial-dispersion override is added.
+The patent publishes only d-line refractive indices and Abbe numbers. It does not name glass manufacturers, catalog designations, melt numbers, C-, F-, or g-line indices, or anomalous partial-dispersion values. The data file therefore uses six-digit optical-coordinate codes and conservative class labels. These labels are qualified spectral proxies, not source facts about historical production melts. All fifteen media resolve to compatible coefficient curves. PBM28 at L4 has catalog 1.68893/31.08 versus source 1.68893/31.1, and LLF1 has νd 45.75 versus 45.9; those differences remain explicit. No catalog-only spectral-line or partial-dispersion override is added.
 
 | Data-file glass annotation | nd | νd | Elements | Interpretation |
 |---|---:|---:|---|---|
 | N-SK16 spectral proxy (source 620603; supplier unspecified) | 1.62041 | 60.3 | L1, L6, L7 | medium-index crown-class coordinate |
 | BACD6 (HOYA catalog-equivalent) | 1.61375 | 56.3 | L2 | patent supplier unspecified |
 | SF4 spectral proxy (source 755275; supplier unspecified) | 1.75520 | 27.5 | L3 | dense flint-class coordinate |
-| N-SF8 nonidentical spectral proxy (source 689311; supplier unspecified) | 1.68893 | 31.1 | L4 | flint-class coordinate |
+| PBM28 spectral proxy (OHARA; supplier unspecified) | 1.68893 | 31.1 | L4 | flint-class coordinate |
 | S-APL1 spectral proxy (OHARA; source 517696, supplier unspecified) | 1.51728 | 69.6 | L5 | catalog-backed low-dispersion crown |
 | F2 spectral proxy (source 620363; supplier unspecified) | 1.62004 | 36.3 | L8 | flint-class coordinate |
 | LLF1 spectral proxy (source 548459; supplier unspecified) | 1.54814 | 45.9 | L9 | light-flint-class coordinate |

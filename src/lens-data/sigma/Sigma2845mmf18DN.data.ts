@@ -70,7 +70,7 @@ const LENS_DATA = {
       nd: 1.552,
       vd: 70.7,
       focalLengthMm: -109.5,
-      glass: "S-FPM5 / FCD500 class (low-dispersion fluorophosphate crown)",
+      glass: "S-FPM5 (OHARA) class (low-dispersion fluorophosphate crown)",
       apd: "inferred",
       apdNote: "Low-dispersion anomalous crown class; probable SLD position.",
       role: "Low-dispersion front negative for lateral-color control in G1.",

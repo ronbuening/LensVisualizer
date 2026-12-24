@@ -43,11 +43,11 @@ No semi-diameters are published. The data file's clear radii are modeled values 
 
 ### L1 — Positive Meniscus
 
-**`ne = 1.6810`, `νe = 54.7`. Glass: K-LaK12 / 678555 coordinate class; historical supplier or melt not established. Standalone `f = +73.434 mm`.**
+**`ne = 1.6810`, `νe = 54.7`. Glass: LAKL12 coordinate-compatible dispersion proxy; historical supplier or melt not established. Standalone `f = +73.434 mm`.**
 
 L1 is the first positive member. The patent specifically emphasizes the first lens's comparatively strong spherical form as part of the claimed architecture, using the condition that its first radius be less than 85% of the overall objective length. In the final model the corresponding ratio is **0.764649**, satisfying that condition. [GB 2 066 504 A, PDF pp. 3 and 9; Claim 1.]
 
-K-LaK12 is a coordinate-compatible dispersion proxy. The source itself supplies only the native e-line coordinate, not a manufacturer glass name or melt designation.
+The discontinued SCHOTT LAKL12 (`ne = 1.68084`, `νe = 54.69`) supplies the dispersion curve. The source itself supplies only the native e-line coordinate, not a manufacturer glass name or melt designation.
 
 ### L2 — Positive Meniscus
 
@@ -59,9 +59,9 @@ The shared catalog’s discontinued SUMITA LAFN2 curve passes the native e-line 
 
 ### L3 — Negative Meniscus
 
-**`ne = 1.7462`, `νe = 27.9`. Glass: S-TIH3 coordinate class (OHARA); historical supplier or melt not established. Standalone `f = −62.169 mm`.**
+**`ne = 1.7462`, `νe = 27.9`. Glass: FD3 coordinate-compatible dispersion proxy; historical supplier or melt not established. Standalone `f = −62.169 mm`.**
 
-L3 is the negative member that completes the object-side three-element block. Its current-catalog coordinate comparison is close to OHARA S-TIH3 (`ne = 1.74617`, `νe = 28.07`), but that agreement is evidence of a compatible optical-glass class rather than proof that the historical lens used OHARA glass.
+L3 is the negative member that completes the object-side three-element block. The discontinued HOYA FD3 (`ne = 1.74619`, `νe = 28.03`) supplies its dispersion curve. That agreement is evidence of a compatible optical-glass class rather than proof that the historical lens used HOYA glass.
 
 The element follows the thin meniscus-shaped air space between L2 and L3 that the patent calls out separately; that air-space geometry is discussed below.
 
@@ -99,9 +99,9 @@ Native e-line coordinates are preserved; catalog curves are evaluated at C′/e/
 
 | Element | Source index / Abbe | Catalog curve |
 |---|---|---|
-| L1 | 1.681 / 54.7 (e) | K-LaK12 |
+| L1 | 1.681 / 54.7 (e) | LAKL12 |
 | L2 | 1.7007 / 46.7 (e) | LAFN2 |
-| L3 | 1.7462 / 27.9 (e) | S-TIH3 |
+| L3 | 1.7462 / 27.9 (e) | FD3 |
 | L4a | 1.7617 / 27.3 (e) | S-TIH4 |
 | L4b | 1.7762 / 49.4 (e) | N-LAF34 |
 | L5 | 1.7762 / 49.4 (e) | N-LAF34 |
@@ -109,7 +109,7 @@ Native e-line coordinates are preserved; catalog curves are evaluated at C′/e/
 
 Named curves pass the catalog coordinate guard without changing the patent coordinates. No catalog-derived line indices are copied into the elements. All seven elements now have catalog dispersion proxies; nearby glass families do not establish a unique historical identity. No APO or anomalous-dispersion claim follows from these assignments.
 
-The missing K-LaK12 curve is supplied by the [official SUMITA datasheet](https://www.sumita-opt.co.jp/abbe/pdf/k-lak12.pdf), using its published A0–A5 polynomial. Its e-line coordinates are 1.68082 / 55.2, compatible with L1 at 1.6810 / 54.7.
+The L1 curve comes from the legacy SCHOTT glass library and the L3 curve from HOYA's catalog of obsolete glasses. LAKL12 is 0.00016 below the printed index of L1 and 0.01 below its Abbe number. FD3 is 0.00001 below the printed index of L3 and 0.13 above its Abbe number.
 
 ## Focus Mechanism
 
@@ -154,7 +154,7 @@ The revised model passes the repository surface and image-circle audits. Exact o
 2. **JENOPTIK JENA GmbH · DDR**, *Essential technical data of the PRAKTICAR lenses from JENA*, Publication No. 54-362a-2, especially pp. 1, 2, and 4. Archival copy: https://prakticar-user.de/wp-content/uploads/2024/11/88140.pdf
 3. **OHARA Corporation**, *Optical Glass Pocket Catalog 2023-05*. https://oharacorp.com/wp-content/uploads/2023/06/ohara-pocket-catalog-2023-05.pdf
 4. **SCHOTT**, *Optical Glass Collection Datasheets* (N-LAF34 data used for coordinate comparison). https://www.us.schott.com/shop/medias/schott-optical-glass-collection-datasheets-english-us-march2018.pdf
-5. **SUMITA Optical Glass, Inc.**, *Optical Glass Data Book*, Glass Data Version 14.02, revision 21 August 2026 (K-LaK12, K-SFLD4, K-LaSFn7 coordinate comparisons). https://www.sumita-opt.co.jp/download_files/en/data/glassdatabook_ver14.02.00.pdf
+5. **SUMITA Optical Glass, Inc.**, *Optical Glass Data Book*, Glass Data Version 14.02, revision 21 August 2026 (K-SFLD4, K-LaSFn7 coordinate comparisons). https://www.sumita-opt.co.jp/download_files/en/data/glassdatabook_ver14.02.00.pdf
 6. **Digicamclub**, “Die Carl Zeiss Jena Prakticar Objektive zur Praktica B,” secondary historical correlation source for early PRAKTICAR 1.4/50 designers/timing. https://www.digicamclub.de/showthread.php?mode=threaded&p=239419&t=21342
 
 ## Catalog dispersion follow-up
