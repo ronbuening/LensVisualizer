@@ -29,7 +29,7 @@ A trace reaches the 21.63 mm corner at half-angles of 15.75°, 8.50° and 6.08°
 ## Values Not Printed in the Patent
 
 - **Clear radii.** Measured on Figure 1, whose scale across the axis is 5.6% smaller than its scale along the axis. R1 to R19 in millimetres: 24.65, 23.5, 23.5 / 12.2, 11.5, 11.5, 11.85, 12.85 / 13.35, 13.35, 12.75, 12.75, 13.3 / 13.75, 13.75, 13.75, 13.75, 16.1, 16.1. R5 and R6 would meet at 11.62 mm. Their curves end at 11.5 mm, where 0.05 mm of air remains, and flat lands continue to the drawn edges at 12.2 and 11.85 mm. The permitted share of that air space is raised to 0.985 for this pair.
-- **Iris.** The patent neither lists nor draws it. With the iris 1.6 mm behind R13, the calculated image surfaces at the corner of the long end lie at −1.11 mm (meridional) and −0.42 mm (sagittal). Figure 2 plots about −0.86 and −0.29 mm. An iris 4 to 5 mm behind R13 gives −0.93 to −0.82 mm meridional, and one 10 mm behind gives +0.07 mm, which the plot excludes. The adopted 1.6 mm is the stop distance printed in Canon's US 4,639,095, Example 2, whose zoom section is nearly the same and whose relay air space is 37.70 mm. The iris radius of 11.66 mm follows from f/4.5. [US 4,639,095](https://patents.google.com/patent/US4639095A/en)
+- **Iris.** The patent neither lists nor draws it. With the iris 1.6 mm behind R13 and the corner ray traced through its center, the calculated image surfaces at the corner of the long end lie at −1.11 mm (meridional) and −0.42 mm (sagittal). Figure 2 plots about −0.86 and −0.29 mm. An iris 4 to 5 mm behind R13 gives −0.93 to −0.82 mm meridional, and one 10 mm behind gives +0.07 mm, which does not fit the plot. A ray through the middle of the vignetted corner beam gives −0.65 mm meridional and −0.24 mm sagittal for any position from 0.5 to 10 mm, so the plots alone do not settle the place. The adopted 1.6 mm is the stop distance printed in Canon's US 4,639,095, Example 2, whose zoom section is nearly the same and whose relay air space is 37.70 mm. The iris radius of 11.66 mm follows from f/4.5. [US 4,639,095](https://patents.google.com/patent/US4639095A/en)
 - **Film plane.** One plane 57.35 mm behind R19 is used for the three printed rows, whose paraxial planes lie within 0.023 mm of it.
 - **Zoom rows.** Rows 78.4, 140.4 and 194.9 mm are printed. The 16 others are calculated: D3 advances in steps and D8 is solved for the image position. The largest distance between image and film at infinity is 0.023 mm, at or between rows. The interpolated focal-length scale is within 0.084 mm of the calculated focal length.
 - **Focus rows.** All seven rows closer than infinity are calculated, and none is marked as published. Group I moves 12.66, 13.05 and 13.15 mm toward the subject at the three printed focal lengths to focus at 1.8 m from the film. The largest image error over all zoom and focus positions is 0.041 mm. The calculated magnifications at 1.8 m are 0.053×, 0.097× and 0.135×.
@@ -48,7 +48,7 @@ US 4,639,095, Example 2 has a similar zoom section but 10 elements in 7 groups, 
 ## Corrections, 2026-12-23
 
 - The film plane stays 57.35 mm behind R19. It is calculated, because the patent prints no back focus.
-- The iris stood 10 mm behind R13, which contradicts the astigmatism plots. It is now 1.6 mm behind R13.
+- The iris stood 10 mm behind R13 without a source. It is now 1.6 mm behind R13, the distance printed in the related patent.
 - The clear radii were estimates. They are now measured on Figure 1. Corner transmission changes from 73%, 48% and 38% to 83%, 54% and 42%.
 - The 254 calculated zoom rows are reduced to 16. The three printed rows are unchanged.
 - Calculated focusing of group I to 1.8 m is added. The earlier version had infinity only.
@@ -62,6 +62,6 @@ No radius, spacing, index or Abbe number was changed.
 ## Remaining Questions
 
 - Whether the production lens uses Example 1, Example 2 or an unpublished variant. No Canon prescription is known.
-- The exact place of the iris. The plots at the long end favor 4 to 5 mm behind R13 slightly over the 1.6 mm printed in the related patent.
+- The exact place of the iris. For a ray through the iris center, the plots at the long end favor 4 to 5 mm behind R13 slightly over the 1.6 mm printed in the related patent.
 - The travel of Canon's focusing group, which is calculated here and not documented.
 - MIR gives 1985 as the year of introduction. Canon's own page and its June 1984 product sheet support 1984.

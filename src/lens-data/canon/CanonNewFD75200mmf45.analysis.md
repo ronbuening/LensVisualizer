@@ -124,7 +124,7 @@ The separate wide macro setting, 60 cm and −0.164× in Figure 2 and about 55 c
 
 ## Aperture and Field
 
-The patent neither lists nor draws the iris. It is inferred to lie just behind group A. The astigmatism curves of Figure 2 at the long end allow a place up to about 5 mm behind R13 and rule out 10 mm. The model places it 1.6 mm behind R13. Canon's US 4,639,095 prints that distance for its Example 2, a 10-element zoom with a nearly identical front section and almost the same relay air space, 37.70 mm in place of 37.74 mm.
+The patent neither lists nor draws the iris. It is inferred to lie just behind group A. For a corner ray through the iris center, the astigmatism curves of Figure 2 at the long end fit a place up to about 5 mm behind R13 better than one 10 mm behind. They do not fix the position, because the corner beam is strongly vignetted: a ray through the middle of the part that passes gives nearly the same result for every position up to 10 mm. The model places it 1.6 mm behind R13. Canon's US 4,639,095 prints that distance for its Example 2, a 10-element zoom with a nearly identical front section and almost the same relay air space, 37.70 mm in place of 37.74 mm.
 
 Clear radii are measured on Figure 1. The curved faces R5 and R6 end at 11.5 mm because the two surfaces would meet at 11.62 mm. Flat lands carry L3 and L4 out to their drawn edges.
 
