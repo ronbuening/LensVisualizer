@@ -84,7 +84,7 @@ The mount, the 6 × 6 cm format, the f/5.6 to f/22 range and the 0.5 m close foc
   - The glass equivalent for LIV changed from Hikari J-BASF8 to Sumita BASF8. Its blue dispersion agrees with Schott's BaSF51, and J-BASF8's is higher.
   - LV had no glass equivalent and its dispersion was estimated. It now uses Schott's discontinued F14, which a legacy glass library lists at 1.60140 and 38.23. The question about its glass was removed.
   - With both changes, paraxial focus at the g line moves from 0.07 to 0.09 mm ahead of d-line focus, and lateral colour at g in the frame corner falls from 2.1 to 0.4 µm.
-  - The comparison with Zeiss's MTF chart of 30 July 1979 was repeated with diffraction included and with the catalog glasses for Example I. At 10, 20 and 40 lp/mm, f/5.6 and f/8, and eight image heights from 0 to 35 mm, Example I differs from the chart by about 7 percentage points RMS and Example II, still with estimated dispersion, by about 6. Example II stays nearer, by a smaller margin than in the first calculation.
+  - The comparison with Zeiss's MTF chart of 30 July 1979 was repeated with diffraction included and with the catalog glasses for Example I. At 10, 20 and 40 lp/mm, f/5.6 and f/8, and eight image heights from 0 to 35 mm, Example I differs from the chart by about 7 percentage points RMS and Example II, still with estimated dispersion, by about 6. The focus plane was chosen for the closest match in each case. Example II stays nearer, by a smaller margin than in the first calculation.
 
 ## Remaining Questions
 
