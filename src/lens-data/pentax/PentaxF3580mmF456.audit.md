@@ -4,7 +4,7 @@
 
 Jun Hirakawa's _Two-Group Zoom Lens_, US 5,546,232 A, was filed on 13 June 1994 and granted on 13 August 1996. It claims priority from Japanese application 5-141961 of 14 June 1993. The front page names the assignee as Asahi Kogaku Kogyo Kabushiki Kaisha, recorded here as Asahi Kogaku Kogyo Co., Ltd. Example 3 is the third embodiment, in Table 3 (columns 5 and 6). Figure 9 shows the section and Figures 10 to 12 the aberrations. No published Japanese counterpart was found. [Patent record](https://patents.google.com/patent/US5546232A/en)
 
-Two Pentax documents describe the product. The Japanese catalog _デジタル／35ミリ一眼レフ用レンズ_, dated July 2006, has the section of the A 35–80mm f/4–5.6 on PDF page 9 and its specifications on PDF page 10. The _35mm Interchangeable Lenses Operating Manual_ lists the A and F versions on printed pages 42 and 43.
+Two Pentax documents describe the product. The Japanese catalog _デジタル／35ミリ一眼レフ用レンズ_, dated July 2006, has the section of the A 35–80mm f/4–5.6 on PDF page 9 and its specifications on PDF page 10. The _35mm Interchangeable Lenses Operating Manual_ lists the A and F versions on printed pages 42 and 43. [Manual, PDF page 44](https://allphotolenses.com/public/files/pdfs/42752d9911da625cbe22dd3361c6f3b1.pdf#page=44)
 
 ## Transcription Check
 
@@ -78,7 +78,7 @@ The drawing shows the lens at a middle zoom setting. The space between the group
 
 The F version is probable. Pentax's manual prints the same count, angle of view, closest focus, smallest aperture, size, weight and filter for both versions. No section of the F version was found. The manual lists the A version as f/4.5–5.6 and the F version as f/4–5.6. The 2006 catalog and Ricoh's page give f/4–5.6 for the A version. Cine Lens Wiki says that the two share one optical formula. [Ricoh Imaging](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [Cine Lens Wiki](https://cinelenswiki.com/lens:pen-asmc35-80mmf4-5.6)
 
-Cine Lens Wiki lists six diaphragm blades for the A version. No readable source gives a count for the F version, so none is entered.
+No Pentax document read here gives a blade count. Three secondary sources agree on six: Playing With Lenses and Blue Moon Camera for the F version, and Cine Lens Wiki for the A version. The model uses six. [Playing With Lenses](http://playingwithlenses.blogspot.com/2019/09/a-sleeper-lens-smc-pentax-f-f4-56-35.html) · [Blue Moon Camera](https://bluemooncamera.com/shop/product/MAK0821%7C3823153/pentax-3580mm-f45.6-smc-pkf-lens)
 
 ## Corrections, 2026-12-24
 
@@ -93,9 +93,11 @@ Cine Lens Wiki lists six diaphragm blades for the A version. No readable source 
   - Surface 2 goes from 12.6 to 12.5 mm and gains the drawn flat, out to 13.0 mm. The permitted share of the air space falls from 0.99 to 0.98. The light at the corner does not change: 62%, 84% and 88%.
   - The other edges are within 0.1 mm of the new readings and stay as they were.
   - The glass names stay. The seven OHARA glasses follow the g and C curves of Figures 10 to 12 to 0.02 mm RMS. A set with the older lead glass PBH6 for L3 gives 0.024 mm and a set of HOYA glasses 0.025 mm.
+- 2026-12-24 final review:
+  - Six diaphragm blades are added. The earlier note said that no readable source gives a count for the F version, but two do.
 
 ## Remaining Questions
 
 - A section drawing of the F version would confirm or refute the link to that lens.
-- The release year of the F version was not found in a readable source, and neither was a blade count for it.
+- The release year of the F version is open. Playing With Lenses gives 1994 and Blue Moon Camera the late 1980s, before the patent's priority date of June 1993. No Pentax document with the year was found.
 - The patent prints no close-focus spacings and does not say which group focuses, so the approach to 0.4 m is not modeled.

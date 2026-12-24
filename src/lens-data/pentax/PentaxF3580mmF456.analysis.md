@@ -17,11 +17,13 @@ Pentax sold a 35–80mm f/4–5.6 zoom in an autofocus F version and a manual-fo
 2. **Construction.** Pentax lists 7 elements in 6 groups for both versions, as in the example.
 3. **Angle of view.** The patent's half angles of 32.1° and 15.9° give 64.2° to 31.8°. Pentax lists 63° to 30.5°.
 
-Apart from the maximum aperture, the A and F versions have the same specifications in Pentax's manual: 7 elements in 6 groups, 63° to 30.5°, a closest focus of 0.4 m, a smallest aperture of f/22 to f/32, a 65 × 58 mm barrel, 185 g and a 49 mm filter. (Pentax, _35mm Interchangeable Lenses Operating Manual_, printed pages 42 and 43) No section of the F version was found, so its glass is not confirmed by a drawing. Cine Lens Wiki calls the A lens a manual-focus counterpart of the F lens with the same optical formula. [Cine Lens Wiki](https://cinelenswiki.com/lens:pen-asmc35-80mmf4-5.6)
+Apart from the maximum aperture, the A and F versions have the same specifications in Pentax's manual: 7 elements in 6 groups, 63° to 30.5°, a closest focus of 0.4 m, a smallest aperture of f/22 to f/32, a 65 × 58 mm barrel, 185 g and a 49 mm filter. [Pentax, _35mm Interchangeable Lenses Operating Manual_, printed pages 42 and 43](https://allphotolenses.com/public/files/pdfs/42752d9911da625cbe22dd3361c6f3b1.pdf#page=44)
+
+No section of the F version was found, so its glass is not confirmed by a drawing. Cine Lens Wiki calls the A lens a manual-focus counterpart of the F lens with the same optical formula. [Cine Lens Wiki](https://cinelenswiki.com/lens:pen-asmc35-80mmf4-5.6)
 
 The maximum aperture differs in one place. The manual lists the A version as f/4.5–5.6, while the 2006 catalog and Ricoh's page of discontinued lenses give f/4–5.6. [Ricoh Imaging, discontinued 35mm lenses](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html)
 
-Cine Lens Wiki gives 1995 to 2004 as the production years of the A version and lists six diaphragm blades. Pentax's specification tables give no release year or blade count for either lens. [Cine Lens Wiki](https://cinelenswiki.com/lens:pen-asmc35-80mmf4-5.6)
+Pentax's specification tables give no release year or blade count for either lens. Secondary sources agree on six diaphragm blades: a review and a dealer's page for the F version, and Cine Lens Wiki for the A version. Cine Lens Wiki gives 1995 to 2004 as the production years of the A version. The two pages on the F version disagree about its release: the review gives 1994 and the dealer the late 1980s. The patent's priority date of June 1993 favors the later one, but the year remains open. [Playing With Lenses](http://playingwithlenses.blogspot.com/2019/09/a-sleeper-lens-smc-pentax-f-f4-56-35.html) · [Blue Moon Camera](https://bluemooncamera.com/shop/product/MAK0821%7C3823153/pentax-3580mm-f45.6-smc-pkf-lens) · [Cine Lens Wiki](https://cinelenswiki.com/lens:pen-asmc35-80mmf4-5.6)
 
 The patent's range is 35.96 to 75.00 mm at f/3.9 to f/5.9. The marked 35–80mm and f/4–5.6 are rounder figures, and the model keeps the patent's.
 
@@ -104,6 +106,12 @@ The patent prints refractive indices and Abbe numbers and names no glass maker. 
 
 With these glasses the g-line focus on the axis falls 0.19 mm ahead of the d-line focus at the wide end, 0.11 mm ahead in the middle and 0.15 mm behind it at the long end. The patent's plots show about 0.17, 0.11 and 0.14 mm. Neither the patent nor Pentax describes a special low-dispersion glass or an aspherical surface in this lens.
 
+## Focus Mechanism
+
+The patent prints no close-focus spacings and does not say which group focuses. The model therefore shows infinity focus only.
+
+Pentax lists a closest focus of 0.4 m for both versions, over the whole zoom range for the A lens. The 2006 catalog and Ricoh give the A version a largest magnification of 0.25×. [Ricoh Imaging, discontinued 35mm lenses](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html)
+
 ## Conditional Expressions
 
 The patent sets four conditions and prints the values of all three examples in Table 4. Here $n_P$ and $n_N$ are the indices of L5 and L6, $r$ is the radius of their cemented face, $d_{1-2}$ is the distance from L3 to L4 at the wide end, and $r_{2-2}$ is the radius of the rear face of L2.
@@ -119,15 +127,9 @@ Example 3 meets all four. Condition (c) comes to 0.812 from the printed spacings
 
 Conditions (a) and (b) keep the cemented face strong enough to correct spherical aberration without adding high-order errors. Condition (c) balances the zoom range against the loss of light at the edge of the picture. Condition (d) limits the curve of the rear face of L2. If that face is too flat, distortion remains. If it is too strongly curved, L2 loses its negative power.
 
-## Focus Mechanism
-
-The patent prints no close-focus spacings and does not say which group focuses. The model therefore shows infinity focus only.
-
-Pentax lists a closest focus of 0.4 m for both versions, over the whole zoom range for the A lens. The 2006 catalog and Ricoh give the A version a largest magnification of 0.25×. [Ricoh Imaging, discontinued 35mm lenses](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html)
-
 ## Diaphragm and Clear Apertures
 
-The patent places the diaphragm 1.20 mm ahead of L4, and it moves with G2. The radius that gives the printed f-numbers is 8.01 mm at the wide end, 7.97 mm in the middle and 7.85 mm at the long end. The opening hardly changes, and the f-number rises mainly because the focal length grows. Pentax lists the smallest aperture as f/22 at the wide end and f/32 at the long end.
+The patent places the diaphragm 1.20 mm ahead of L4, and it moves with G2. The radius that gives the printed f-numbers is 8.01 mm at the wide end, 7.97 mm in the middle and 7.85 mm at the long end. The opening hardly changes, and the f-number rises mainly because the focal length grows. Pentax lists the smallest aperture as f/22 at the wide end and f/32 at the long end. The diaphragm has six blades, according to the secondary sources named above.
 
 No lens diameter is printed. The model takes them from Pentax's section of the A version, to about 0.03 mm. Two details of that drawing are kept:
 
@@ -140,6 +142,7 @@ Wide open at infinity, the share of the full beam that reaches the corner of the
 
 - Jun Hirakawa, _Two-Group Zoom Lens_, US 5,546,232 A, with a certificate of correction. [Patent record](https://patents.google.com/patent/US5546232A/en)
 - Pentax, _デジタル／35ミリ一眼レフ用レンズ_ (lenses for digital and 35mm SLR cameras), Japanese catalog, July 2006. Description and section of the A 35–80mm f/4–5.6 on PDF page 9, specifications on PDF page 10.
-- Pentax, _35mm Interchangeable Lenses Operating Manual_. Specifications of the A and F versions on printed pages 42 and 43.
+- Pentax, _35mm Interchangeable Lenses Operating Manual_. Specifications of the A and F versions on printed pages 42 and 43. [PDF, page 44](https://allphotolenses.com/public/files/pdfs/42752d9911da625cbe22dd3361c6f3b1.pdf#page=44)
 - Ricoh Imaging, discontinued lenses for 35mm cameras, entry A35-80mmF4-5.6. [Page](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html)
 - Production years and blade count of the A version, and its relation to the F version. [Cine Lens Wiki](https://cinelenswiki.com/lens:pen-asmc35-80mmf4-5.6)
+- Blade count of the F version. [Playing With Lenses](http://playingwithlenses.blogspot.com/2019/09/a-sleeper-lens-smc-pentax-f-f4-56-35.html) · [Blue Moon Camera](https://bluemooncamera.com/shop/product/MAK0821%7C3823153/pentax-3580mm-f45.6-smc-pkf-lens)

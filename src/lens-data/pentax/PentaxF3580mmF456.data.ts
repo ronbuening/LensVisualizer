@@ -4,8 +4,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * US 5,546,232 A, Example 3 (the third embodiment, Table 3 and Figs. 9 to 12), in mm and unscaled. Jun Hirakawa for
  * Asahi Kogaku Kogyo Co., Ltd., granted 1996.
  * Product link: the design is strongly linked to the PENTAX-A 35-80mm f/4-5.6, whose section in Pentax's 2006 catalog
- * it fits to 0.03 mm RMS. The F lens is probable: Pentax's manual prints the same specifications for both apart from the
- * maximum aperture, and no section of the F version was found.
+ * it fits to 0.03 mm RMS. The F lens is probable: Pentax's manual prints the same specifications for both apart from
+ * the maximum aperture, and no section of the F version was found.
  * Printed: every radius, thickness, index and Abbe number (read as d-line values), the iris 1.20 mm ahead of surface 7,
  * and d6, back focus, focal length and f-number at three zoom positions (35.96, 50.00 and 75.00 mm at f/3.9, f/4.6 and
  * f/5.9).
@@ -14,8 +14,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * follows from the f-number and stays between 7.85 and 8.01 mm.
  * Clear radii are not printed. They are read from Pentax's section of the A version, to about 0.03 mm. The curve of
  * surface 11 ends at 6.5 mm in a flat that runs out to 7.4 mm. The curve of surface 2 ends at 12.5 mm in a flat that
- * runs out to 13.0 mm, where the rear edge of L1 is drawn against the front of L2. That edge needs checks.gapSagFrac 0.98.
+ * runs out to 13.0 mm, where the rear edge of L1 is drawn against the front of L2. That edge needs checks.gapSagFrac
+ * 0.98.
  * Focus: infinity only. The patent prints no near spacings and does not say which group focuses.
+ * The six diaphragm blades come from secondary sources. No Pentax document read here gives a count.
  * Glass names are catalog equivalents of the printed indices and Abbe numbers.
  */
 const LENS_DATA = {
@@ -222,7 +224,7 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { fStops: [3.9, 5.6, 8, 11, 16, 22, 32], maxFNumber: [22, 32] },
+  aperture: { fStops: [3.9, 5.6, 8, 11, 16, 22, 32], maxFNumber: [22, 32], blades: 6 },
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "6" },
     { text: "G2", fromSurface: "7", toSurface: "13" },
