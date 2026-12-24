@@ -35,7 +35,7 @@ The lens is a telephoto: a positive front group is followed at a distance by a n
 
 All seven glass surfaces are spherical. The front group is a cemented triplet with a positive element between two negative ones. The back group is a cemented doublet of a biconcave and a biconvex element. The 50.2 mm air space between them holds the iris.
 
-The patent explains the arrangement by comparing it with two earlier kinds of telephoto lens. One adds a corrected negative attachment to a finished photographic objective. The other balances the errors of an uncorrected positive group against those of an uncorrected negative group, which the patent says leaves large zonal spherical aberration. Bielicke instead treats the whole lens as one system and makes the back group weaker than the front one. Both groups can then have shallow curves.
+The patent explains the arrangement by comparing it with two earlier kinds of telephoto lens. One adds a corrected negative attachment to a finished photographic objective. The other balances the errors of an uncorrected positive group against those of an uncorrected negative group. In both, the patent says, the negative group is the stronger one, and balancing its aberrations leaves large zonal spherical aberration. Bielicke instead treats the whole lens as one system and makes the back group weaker than the front one. Both groups can then have shallow curves.
 
 "Telecentric" is Ross's trade name. The lens is not telecentric in the modern sense: the computed exit pupil is about 197 mm in front of the image, not at infinity.
 
