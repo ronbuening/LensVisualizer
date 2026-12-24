@@ -6,24 +6,26 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * elements in 14 groups, the FLD and three SLD positions, and 30 axial vertices to 0.06 mm RMS (0.13 mm at worst).
  * Example 8, the nearest alternative, misses the same vertices by 0.52 mm RMS.
  * The unscaled design spans 154.67–578.86 mm at f/5.15–6.50 versus the marketed 150–600 mm at f/5–6.3.
- * The 154.67, 270.00 and 578.86 mm rows, spherical radii, spacings and d-line glass data are printed. The printed
- * back focus lies 0.006, 0.009 and 0.018 mm behind the paraxial focus and is kept.
- * At the calculated zoom positions G2 is fixed, G1, G3 and G5 move linearly between printed positions, and G4 is
- * solved to keep the paraxial image within 0.02 mm of the image plane.
+ * The 154.67, 270.00 and 578.86 mm rows, spherical radii, spacings, iris position and d-line glass data are printed.
+ * The printed back focus lies 0.006, 0.009 and 0.018 mm behind the paraxial focus and is kept.
+ * At the 29 calculated zoom positions G2 is fixed, G1, G3 and G5 move linearly between printed positions, and G4 is
+ * solved to keep the paraxial image within about 0.02 mm of the image plane.
  * The printed f-numbers imply one iris radius of about 11.86 mm at every zoom position.
- * Rims follow Sigma's section, which is drawn to the same scale along and across the axis (0.2974 mm per pixel).
- * Fig. 11 agrees within 0.6 mm except at L12 (15.3 mm) and L18 (11.9 mm). S12 and S13 nearly touch at their rims in
- * both drawings; a 98% gap-sag allowance keeps their clear radius at 13.9 mm, and the f/6.5 beam needs 13.3 mm.
+ * Clear radii are measured on Sigma's section, which is drawn to the same scale along and across the axis. Fig. 11
+ * agrees within about 0.4 mm except at L1–L3 (46.1–46.5 mm), L12 (15.3 mm) and L18 (11.9 mm). S12 and S13 nearly
+ * touch at their rims in both drawings. A 98% gap-sag allowance keeps their clear radius at 13.9 mm, with flat lands
+ * to the drawn 14.4 mm. The f/6.5 axial beam needs 13.3 mm there.
  * The patent shifts G2b laterally for stabilization and moves G4 alone toward the subject to focus. The printed
- * spacings are for infinity. Near positions are calculated to Sigma's 2.80 m minimum at each zoom position; the
- * calculated magnification at the long end is 1:4.91, against Sigma's 1:4.9.
+ * spacings are for infinity. Near positions and G4 travel are calculated to Sigma's 2.80 m minimum at each zoom
+ * position: D25 closes by the same amount by which D30 opens. D5, D15 and BF change with zoom alone. The calculated
+ * magnification at the long end is 1:4.91, against Sigma's 1:4.9.
  */
 const LENS_DATA = {
   schema: 2,
   key: "sigma-150-600mm-f5-63-dg-os-hsm-contemporary",
   maker: "Sigma",
   name: "SIGMA 150-600mm f/5-6.3 DG OS HSM | Contemporary",
-  subtitle: "JP 2016-080825 A, Numerical Example 2",
+  subtitle: "JP 2016-080825 A, Numerical Example 2 — Sigma / Ogasawara & Fujita",
   visible: true,
   catalog: {
     lensMounts: ["sigma-sa", "canon-ef", "nikon-f"],
@@ -61,6 +63,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "TAFD5F (HOYA catalog equivalent)",
       focalLengthMm: -236.81,
+      role: "Negative member of the front doublet, paired with the low-dispersion L2 for color correction.",
       cemented: "C1",
     },
     {
@@ -75,6 +78,7 @@ const LENS_DATA = {
       apd: "inferred",
       apdNote: "Sigma's section marks this element SLD.",
       focalLengthMm: 228.97,
+      role: "Low-dispersion positive member of the front doublet, which has almost no net power.",
       cemented: "C1",
     },
     {
@@ -89,6 +93,7 @@ const LENS_DATA = {
       apd: "inferred",
       apdNote: "Sigma's section marks this element SLD.",
       focalLengthMm: 268.01,
+      role: "Low-dispersion plano-convex element that supplies nearly all of G1's positive power.",
     },
     {
       id: 4,
@@ -100,6 +105,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "E-FD1L (HOYA catalog equivalent)",
       focalLengthMm: 263.12,
+      role: "Positive front element of G2a that converges the beam ahead of the stabilizing group.",
     },
     {
       id: 5,
@@ -111,6 +117,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "E-CF6 (HOYA catalog equivalent)",
       focalLengthMm: 160.26,
+      role: "Positive member of the negative G2a doublet.",
       cemented: "C2",
     },
     {
@@ -123,6 +130,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "TAFD30 (HOYA catalog equivalent)",
       focalLengthMm: -67.58,
+      role: "Strong negative member of the G2a doublet; gives G2a its telephoto-type power order.",
       cemented: "C2",
     },
     {
@@ -135,6 +143,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "LAC14 (HOYA catalog equivalent)",
       focalLengthMm: -96.73,
+      role: "Front negative element of the stabilizing group G2b.",
     },
     {
       id: 8,
@@ -146,6 +155,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "LAC14 (HOYA catalog equivalent)",
       focalLengthMm: -46.65,
+      role: "Strongest negative element of the stabilizing group G2b.",
       cemented: "C3",
     },
     {
@@ -158,6 +168,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "FD60 (HOYA catalog equivalent)",
       focalLengthMm: 80.93,
+      role: "High-dispersion positive member of the G2b doublet; limits lateral color as G2b shifts.",
       cemented: "C3",
     },
     {
@@ -170,6 +181,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "LAC14 (HOYA catalog equivalent)",
       focalLengthMm: 78.83,
+      role: "Positive front element of G3 that begins to converge the beam leaving G2.",
     },
     {
       id: 11,
@@ -183,6 +195,7 @@ const LENS_DATA = {
       apd: "inferred",
       apdNote: "Sigma's section marks this element SLD.",
       focalLengthMm: 62.41,
+      role: "Low-dispersion positive element with the strongest positive power in G3.",
       cemented: "C4",
     },
     {
@@ -195,6 +208,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "TAFD37 (HOYA catalog equivalent)",
       focalLengthMm: -51.49,
+      role: "High-index negative partner of L11; their diverging interface corrects spherical aberration.",
       cemented: "C4",
     },
     {
@@ -207,6 +221,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "E-FL5 (HOYA catalog equivalent)",
       focalLengthMm: 89.02,
+      role: "Positive meniscus that adds converging power ahead of the iris.",
     },
     {
       id: 14,
@@ -218,6 +233,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "TAFD33 (HOYA catalog equivalent)",
       focalLengthMm: -108.41,
+      role: "Negative meniscus in front of the iris, the last element of G3.",
     },
     {
       id: 15,
@@ -229,6 +245,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "BACED5 (HOYA catalog equivalent)",
       focalLengthMm: 44.92,
+      role: "Positive front element of the focusing group G4 and its main source of power.",
       cemented: "C5",
     },
     {
@@ -241,6 +258,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "TAFD45 (HOYA catalog equivalent)",
       focalLengthMm: -69.01,
+      role: "High-index negative partner of L15 in the focusing group.",
       cemented: "C5",
     },
     {
@@ -253,6 +271,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "BACD5 (HOYA catalog equivalent)",
       focalLengthMm: 130.77,
+      role: "Positive rear element of G4 that evens out the power across the focusing group.",
     },
     {
       id: 18,
@@ -264,6 +283,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "TAFD35 (HOYA catalog equivalent)",
       focalLengthMm: -59.7,
+      role: "Negative meniscus that opens the rear telephoto group G5.",
     },
     {
       id: 19,
@@ -277,6 +297,7 @@ const LENS_DATA = {
       apd: "inferred",
       apdNote: "Sigma's section marks this element FLD.",
       focalLengthMm: -50.69,
+      role: "Low-dispersion negative member of the rear doublet and the strongest negative element in G5.",
       cemented: "C6",
     },
     {
@@ -289,6 +310,7 @@ const LENS_DATA = {
       indexReference: "d",
       glass: "E-FD2 (HOYA catalog equivalent)",
       focalLengthMm: 47.94,
+      role: "Positive rear element whose power slightly exceeds that of L19.",
       cemented: "C6",
     },
   ],
@@ -558,7 +580,7 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { fStops: [5.6, 6.3, 8, 11, 16, 22], maxFNumber: 22, blades: 9, bladeRoundedness: 1 },
+  aperture: { fStops: [5, 5.6, 6.3, 8, 11, 16, 22], maxFNumber: 22, blades: 9, bladeRoundedness: 1 },
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },
     { text: "G2a", fromSurface: "6", toSurface: "10" },

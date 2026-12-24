@@ -1,264 +1,219 @@
-# SIGMA 150-600 mm f/5-6.3 DG OS HSM | Contemporary
+# SIGMA 150-600mm f/5-6.3 DG OS HSM | Contemporary
 
 ## Patent Reference and Design Identification
 
-**Patent:** JP 2016-080825 A  
-**Application Number:** JP 2014-211101  
-**Filed:** October 15, 2014  
-**Published:** May 16, 2016  
-**Inventors:** Noriyuki Ogasawara (小笠原 典行), Kenta Fujita (藤田 健太)  
-**Applicant:** Sigma Corporation (株式会社シグマ)  
-**Title:** 防振機能を備えた変倍結像光学系 — variable-magnification imaging optical system with image stabilization  
-**Example details:** Numerical data at ¶0122, original pages 17–18; Figure 11 and infinity aberration Figures 12–20; unscaled.
+**Patent:** JP 2016-080825 A, _Variable-magnification imaging optical system with image stabilization_\
+**Application Number:** JP 2014-211101\
+**Inventors:** Noriyuki Ogasawara, Kenta Fujita\
+**Assignee:** Sigma Corporation\
+**Filed:** October 15, 2014\
+**Published:** May 16, 2016\
+**Example details:** 数値実施例2, pp. 17–18, Figs. 11–20 and ¶0055–0062
 
-This is a **related-patent, infinity-only reconstruction**, not an identified factory prescription. The indexed English inventor spellings match existing corpus usage; the Japanese original is authoritative. The product association concerns the DSLR Contemporary C015, not the Sports or mirrorless DG DN versions.
+Numerical Example 2 is a strong match for the production lens. Four kinds of evidence support the link.
 
-1. The official manufacturer specifies 20 elements in 14 air-separated components; the selected table reproduces that topology, including six cemented pairs.
-2. Sigma's construction drawing marks SLD at L2, L3 and L11 and FLD at L19. The corresponding source pairs are nd=1.49700/νd=81.61 and nd=1.43700/νd=95.10, respectively.
-3. Front L1/L2 are cemented, L3 is plano-convex and rear L19/L20 form a biconcave/biconvex doublet. The table, Figure 11 and the relevant prose agree.
-4. The design range 154.67–578.86 mm, F 5.15–6.50 and Y=21.63 mm corresponds approximately to the marketed 150–600 mm F 5–6.3 full-frame lens. These source/retail differences remain visible.
-5. The filing predates the C015 product, and the source describes a lateral stabilizing subgroup plus internal focusing, consistent architecturally with OS/HSM. It does not supply firmware, actuators or production cam data.
+1. **Construction.** Sigma lists 20 elements in 14 groups with one FLD and three SLD elements, as in the example. The blue SLD elements in Sigma's section are L2, L3 and L11, the three elements with nd 1.49700 and νd 81.61. The yellow FLD element is L19, the one with nd 1.43700 and νd 95.10. [Sigma specifications](https://www.sigma-global.com/en/lenses/c015_150_600_5_63/) · [Sigma construction drawing](https://www.sigma-global.com/lenses/c015_150_600_5_63_specification_01_2.jpg)
+2. **Dimensions.** After fitting the drawing's scale and axial position, 30 vertex positions in Sigma's section lie 0.06 mm RMS from the example's wide position, with a largest difference of 0.13 mm. That is close to the accuracy of the reading. Example 8 is the next closest at 0.52 mm RMS, followed by Example 4 at 1.39 mm and Example 5 at 1.89 mm. Examples 1 and 3 have 20 elements in 15 groups, and Examples 6 and 7 have 21 elements. [Patent](https://patents.google.com/patent/JP2016080825A/en)
+3. **Focusing and stabilization.** In a May 2015 interview about Sigma's two 150–600 mm lenses, Sigma's Ogasawara and Fujita described a fourth group that focuses, a stabilizing unit in the second group and an added positive lens in front of that unit. All three are in the patent, which names the same two people as its inventors. [Digital Camera Watch interview](https://dc.watch.impress.co.jp/docs/news/interview_dcm/702149.html)
+4. **Close focus.** Moving G4 alone to focus at Sigma's 2.8 m minimum gives a calculated magnification of 1:4.91 at the long end. Sigma states 1:4.9.
 
-Example 8 remains a compatible alternative: the same full material sequence and contact topology occur with different radii/gaps. Its prose contains a plane/meniscus inconsistency and an extra G6 reference, but those are not grounds to declare Example 2 uniquely the product. Examples 1/3 have 20/15 construction and 6/7 have 21/14; Examples 4/5 retain 20/14 but differ in certain lens shapes. No numerical surface was altered to force a production match.
+Sigma has not published the lens's radii, spacings or glass types, so the match rests on its drawing and specifications. The granted patent, JP 6492517 B2 (April 3, 2019), prints the same table for Example 2.
+
+Sigma announced the lens on September 12, 2014. The Canon version went on sale in Japan on March 19, 2015, and the Sigma and Nikon versions followed on May 29, 2015. The marketed full-frame DSLR lens spans 150–600 mm at f/5–6.3, versus the patent's 154.67–578.86 mm at f/5.15–6.50. Sigma lists a 95 mm filter, a rounded nine-blade diaphragm, a smallest aperture of f/22, a closest focus of 2.8 m, and Sigma SA, Canon EF and Nikon F mounts. [Announcement](https://dc.watch.impress.co.jp/docs/news/666418.html) · [Canon release](https://dc.watch.impress.co.jp/docs/news/690431.html) · [Sigma and Nikon release](https://dc.watch.impress.co.jp/docs/news/703262.html) · [Sigma specifications](https://www.sigma-global.com/en/lenses/c015_150_600_5_63/)
+
+The 150–600 mm Sports lens of the same range and speed is a separate design with 24 elements in 16 groups that focuses with its rearmost group. [Digital Camera Watch interview](https://dc.watch.impress.co.jp/docs/news/interview_dcm/702149.html)
 
 ## Optical Architecture
 
-The five motion groups have powers **+ − + + −**. All 34 refracting boundaries and the separate published stop are retained. The source's S5 is a planar refracting exit face, not another stop. No aspheric coefficients, optional filter or camera-side plate is listed.
+The design is a five-group telephoto zoom with positive, negative, positive, positive and negative power. All surfaces are spherical, and six cemented doublets account for the difference between 20 elements and 14 groups. At the long end the lens is 379.05 mm from the first vertex to the image, or 0.65 of its focal length. The patent aims for a ratio below 0.7 (¶0005).
 
-| Group | Source surfaces | Elements | Calculated isolated focal length | Function                                           |
-| ----- | --------------- | -------- | -------------------------------: | -------------------------------------------------- |
-| G1    | S1–S5           | L1–L3    |                     +256.2462 mm | Positive front group, moves objectward during zoom |
-| G2    | S6–S15          | L4–L9    |                      −46.1057 mm | Negative group, fixed relative to image            |
-| G2a   | S6–S10          | L4–L6    |                     −267.2406 mm | Front negative subgroup                            |
-| G2b   | S11–S15         | L7–L9    |                      −51.2048 mm | Lateral stabilizing subgroup; centered here        |
-| G3    | S16–S24         | L10–L14  |                      +71.1025 mm | Positive group carrying the stop                   |
-| G4    | S26–S30         | L15–L17  |                      +65.0676 mm | Positive internal focusing group                   |
-| G5    | S31–S35         | L18–L20  |                      −65.7739 mm | Negative rear group                                |
+| Group | Elements | Printed focal length (mm) | Function                                                        |
+| ----- | -------- | ------------------------: | --------------------------------------------------------------- |
+| G1    | L1–L3    |                   +256.25 | Positive front group                                            |
+| G2    | L4–L9    |                    −46.11 | Negative group, fixed relative to the image                     |
+| G2a   | L4–L6    |                   −267.24 | Weak negative subgroup that narrows the beam ahead of G2b       |
+| G2b   | L7–L9    |                    −51.20 | Negative subgroup that shifts across the axis for stabilization |
+| G3    | L10–L14  |                    +71.10 | Positive group carrying the iris                                |
+| G4    | L15–L17  |                    +65.07 | Positive group that moves toward the subject to focus           |
+| G5    | L18–L20  |                    −65.77 | Negative rear group that shortens the lens                      |
 
-The stop is source S25, exactly 5.5139 mm after S24. Its following distance to S26 is 34.1791/19.6736/24.9615 mm at the native stations. Its radius is derived from each source F-number, not represented as a published iris diameter.
+Zooming to the long end opens the space between G1 and G2, which is the main source of the focal-length change (¶0025). G2 stays fixed because it contains the stabilizer and its wiring (¶0043). The other four groups move toward the subject. The space behind the iris narrows and then widens again, so it is the only one that reverses. [Patent, Fig. 11 and p. 18](https://patents.google.com/patent/JP2016080825A/en)
 
-| Native infinity state | Published f | Calculated EFL | F-number |          BF | Full angle 2ω | Source Y |
-| --------------------- | ----------: | -------------: | -------: | ----------: | ------------: | -------: |
-| Wide                  |   154.67 mm |  154.661646 mm |     5.15 |  54.8430 mm |        15.58° | 21.63 mm |
-| Middle                |   270.00 mm |  269.979900 mm |     5.77 |  82.6900 mm |         8.96° | 21.63 mm |
-| Tele                  |   578.86 mm |  578.804285 mm |     6.50 | 107.4997 mm |         4.19° | 21.63 mm |
+| Movement from the wide end | 270.00 mm | 578.86 mm |
+| -------------------------- | --------: | --------: |
+| G1                         |  44.77 mm |  80.14 mm |
+| G2                         |         0 |         0 |
+| G3 and iris                |   4.87 mm |  27.00 mm |
+| G4                         |  19.38 mm |  36.21 mm |
+| G5                         |  27.85 mm |  52.66 mm |
 
-The source defines nd and νd at the d-line, 587.56 nm, and all distances in millimetres. Its full angle must not be mistaken for a half angle. Figure 14 prints ω=2.09°, while half its table's 4.19° is 2.095°; neither representation is silently rewritten.
+The patent prints spacings at 154.67, 270.00 and 578.86 mm, focused at infinity. The model keeps those three positions as printed and adds 29 calculated ones between them. In the calculated positions G2 is fixed, G1, G3 and G5 move linearly between printed positions, and G4 is solved for focus. The paraxial image stays within about 0.02 mm of the image plane across the zoom. All dimensions are the patent's own millimetres, unscaled.
 
 ## Element-by-Element Analysis
 
-The focal lengths below are isolated elements in air, calculated from the literal radii, thickness and index. They do not give the effective power of each element inside a cemented component. Named glasses are spectral proxies, not identified supplier melts.
+The focal lengths below are for individual elements in air. The cemented components act as combined optical groups.
 
-| Element | Shape              |      nd |    νd | Isolated f (mm) | Catalog-coordinate proxy | Architectural role                        |
-| ------- | ------------------ | ------: | ----: | --------------: | ------------------------ | ----------------------------------------- |
-| L1      | Negative Meniscus  | 1.83481 | 42.72 |       -236.8055 | TAFD5F                   | Negative front member of D1               |
-| L2      | Biconvex Positive  | 1.49700 | 81.61 |        228.9654 | FCD1                     | SLD-position positive partner of D1       |
-| L3      | Plano-Convex       | 1.49700 | 81.61 |        268.0097 | FCD1                     | SLD-position plano-convex front element   |
-| L4      | Positive Meniscus  | 1.71736 | 29.50 |        263.1193 | E-FD1L                   | Positive meniscus starting G2a            |
-| L5      | Biconvex Positive  | 1.51742 | 52.15 |        160.2552 | E-CF6                    | Positive member of D2                     |
-| L6      | Biconcave Negative | 1.88300 | 40.80 |        -67.5830 | TAFD30                   | Negative partner of D2                    |
-| L7      | Biconcave Negative | 1.69680 | 55.46 |        -96.7349 | LAC14                    | Negative front element of stabilizing G2b |
-| L8      | Biconcave Negative | 1.69680 | 55.46 |        -46.6525 | LAC14                    | Negative member of D3                     |
-| L9      | Biconvex Positive  | 1.80518 | 25.46 |         80.9276 | FD60                     | Positive partner of D3                    |
-| L10     | Biconvex Positive  | 1.69680 | 55.46 |         78.8346 | LAC14                    | Positive element starting G3              |
-| L11     | Biconvex Positive  | 1.49700 | 81.61 |         62.4128 | FCD1                     | SLD-position positive member of D4        |
-| L12     | Biconcave Negative | 1.90043 | 37.37 |        -51.4917 | TAFD37                   | Negative partner of D4                    |
-| L13     | Positive Meniscus  | 1.58144 | 40.89 |         89.0226 | E-FL5                    | Positive G3 meniscus                      |
-| L14     | Negative Meniscus  | 1.88100 | 40.14 |       -108.4083 | TAFD33                   | Negative G3 meniscus before stop          |
-| L15     | Biconvex Positive  | 1.65844 | 50.85 |         44.9242 | BACED5                   | Positive member of G4 doublet D5          |
-| L16     | Negative Meniscus  | 1.95375 | 32.32 |        -69.0116 | TAFD45                   | Negative partner of D5                    |
-| L17     | Positive Meniscus  | 1.58913 | 61.25 |        130.7735 | BACD5                    | Positive rear G4 meniscus                 |
-| L18     | Negative Meniscus  | 1.91082 | 35.25 |        -59.7034 | TAFD35                   | Negative element starting G5              |
-| L19     | Biconcave Negative | 1.43700 | 95.10 |        -50.6949 | FCD100                   | FLD-position negative member of D6        |
-| L20     | Biconvex Positive  | 1.64769 | 33.84 |         47.9385 | E-FD2                    | Positive rear partner of D6               |
+### L1–L2 — Cemented Doublet
 
-### L1 — Negative Meniscus
+The two elements nearly cancel each other. The doublet has a calculated focal length of about +6200 mm, so its work is correction rather than convergence.
 
-nd = 1.83481, νd = 42.72. Glass: TAFD5F (HOYA coordinate equivalent, not identified supplier). f = -236.8055 mm.
+- **L1, negative meniscus.** nd = 1.83481, νd = 42.72. Glass equivalent TAFD5F (Hoya). f = −236.81 mm.
+- **L2, biconvex positive.** nd = 1.49700, νd = 81.61. Glass equivalent FCD1 (Hoya), SLD position. f = +228.97 mm.
 
-Negative front member of D1. Its contribution inside cemented component D1 is not equal to its isolated-in-air focal length. No element-specific aberration allocation beyond this structural role is asserted.
+### L3 — Plano-Convex Positive
 
-### L2 — Biconvex Positive
+nd = 1.49700, νd = 81.61. Glass equivalent FCD1 (Hoya), SLD position. f = +268.01 mm.
 
-nd = 1.49700, νd = 81.61. Glass: FCD1 (HOYA coordinate equivalent, not identified supplier). f = +228.9654 mm.
-
-SLD-position positive partner of D1. The special-glass position is inferred from the manufacturer drawing; neither supplier identity nor partial dispersion is established by this correspondence. Its contribution inside cemented component D1 is not equal to its isolated-in-air focal length. No element-specific aberration allocation beyond this structural role is asserted.
-
-### L3 — Plano-Convex
-
-nd = 1.49700, νd = 81.61. Glass: FCD1 (HOYA coordinate equivalent, not identified supplier). f = +268.0097 mm.
-
-SLD-position plano-convex front element. The special-glass position is inferred from the manufacturer drawing; neither supplier identity nor partial dispersion is established by this correspondence. No element-specific aberration allocation beyond this structural role is asserted.
+L3 supplies nearly all of G1's positive power. Its rear face, S5, is flat in the table and in Sigma's drawing.
 
 ### L4 — Positive Meniscus
 
-nd = 1.71736, νd = 29.50. Glass: E-FD1L (HOYA coordinate equivalent, not identified supplier). f = +263.1193 mm.
+nd = 1.71736, νd = 29.50. Glass equivalent E-FD1L (Hoya). f = +263.12 mm.
 
-Positive meniscus starting G2a. No element-specific aberration allocation beyond this structural role is asserted.
+L4 is convex toward the subject and stands 22.69 mm ahead of the next element. It converges the beam so that the stabilizing elements behind it can be small and light (¶0039–0041). Fujita gave the same reason for the extra group and added that it reduces lateral color at the long end. [Digital Camera Watch interview](https://dc.watch.impress.co.jp/docs/news/interview_dcm/702149.html)
 
-### L5 — Biconvex Positive
+### L5–L6 — Cemented Doublet
 
-nd = 1.51742, νd = 52.15. Glass: E-CF6 (HOYA coordinate equivalent, not identified supplier). f = +160.2552 mm.
+This doublet has a calculated focal length of −118.48 mm. With the positive L4 in front, it gives G2a a telephoto-type power order.
 
-Positive member of D2. Its contribution inside cemented component D2 is not equal to its isolated-in-air focal length. No element-specific aberration allocation beyond this structural role is asserted.
-
-### L6 — Biconcave Negative
-
-nd = 1.88300, νd = 40.80. Glass: TAFD30 (HOYA coordinate equivalent, not identified supplier). f = -67.5830 mm.
-
-Negative partner of D2. Its contribution inside cemented component D2 is not equal to its isolated-in-air focal length. No element-specific aberration allocation beyond this structural role is asserted.
+- **L5, biconvex positive.** nd = 1.51742, νd = 52.15. Glass equivalent E-CF6 (Hoya). f = +160.26 mm.
+- **L6, biconcave negative.** nd = 1.88300, νd = 40.80. Glass equivalent TAFD30 (Hoya). f = −67.58 mm.
 
 ### L7 — Biconcave Negative
 
-nd = 1.69680, νd = 55.46. Glass: LAC14 (HOYA coordinate equivalent, not identified supplier). f = -96.7349 mm.
+nd = 1.69680, νd = 55.46. Glass equivalent LAC14 (Hoya). f = −96.73 mm.
 
-Negative front element of stabilizing G2b. This element belongs to the source lateral stabilizing subgroup; only its centered position is traced. No element-specific aberration allocation beyond this structural role is asserted.
+L7 is the front element of the laterally moving G2b. The patent splits G2b's negative power between two elements to limit spherical aberration and coma (¶0136).
 
-### L8 — Biconcave Negative
+### L8–L9 — Cemented Doublet
 
-nd = 1.69680, νd = 55.46. Glass: LAC14 (HOYA coordinate equivalent, not identified supplier). f = -46.6525 mm.
+The patent asks for at least one positive element in G2b so that the group is corrected for color and adds little lateral color as it shifts (¶0135). L9 is that element. The doublet has a calculated focal length of −111.60 mm.
 
-Negative member of D3. This element belongs to the source lateral stabilizing subgroup; only its centered position is traced. Its contribution inside cemented component D3 is not equal to its isolated-in-air focal length. No element-specific aberration allocation beyond this structural role is asserted.
-
-### L9 — Biconvex Positive
-
-nd = 1.80518, νd = 25.46. Glass: FD60 (HOYA coordinate equivalent, not identified supplier). f = +80.9276 mm.
-
-Positive partner of D3. This element belongs to the source lateral stabilizing subgroup; only its centered position is traced. Its contribution inside cemented component D3 is not equal to its isolated-in-air focal length. No element-specific aberration allocation beyond this structural role is asserted.
+- **L8, biconcave negative.** nd = 1.69680, νd = 55.46. Glass equivalent LAC14 (Hoya). f = −46.65 mm.
+- **L9, biconvex positive.** nd = 1.80518, νd = 25.46. Glass equivalent FD60 (Hoya). f = +80.93 mm.
 
 ### L10 — Biconvex Positive
 
-nd = 1.69680, νd = 55.46. Glass: LAC14 (HOYA coordinate equivalent, not identified supplier). f = +78.8346 mm.
+nd = 1.69680, νd = 55.46. Glass equivalent LAC14 (Hoya). f = +78.83 mm.
 
-Positive element starting G3. No element-specific aberration allocation beyond this structural role is asserted.
+L10 begins to converge the beam that leaves G2. The patent divides G3's strong positive power among several elements to limit spherical aberration (¶0131).
 
-### L11 — Biconvex Positive
+### L11–L12 — Cemented Doublet
 
-nd = 1.49700, νd = 81.61. Glass: FCD1 (HOYA coordinate equivalent, not identified supplier). f = +62.4128 mm.
+The cemented surface between these elements diverges the beam. The patent uses that surface to correct the spherical aberration of G3 (¶0131). The large difference in Abbe number also corrects color.
 
-SLD-position positive member of D4. The special-glass position is inferred from the manufacturer drawing; neither supplier identity nor partial dispersion is established by this correspondence. Its contribution inside cemented component D4 is not equal to its isolated-in-air focal length. No element-specific aberration allocation beyond this structural role is asserted.
-
-### L12 — Biconcave Negative
-
-nd = 1.90043, νd = 37.37. Glass: TAFD37 (HOYA coordinate equivalent, not identified supplier). f = -51.4917 mm.
-
-Negative partner of D4. Its contribution inside cemented component D4 is not equal to its isolated-in-air focal length. No element-specific aberration allocation beyond this structural role is asserted.
+- **L11, biconvex positive.** nd = 1.49700, νd = 81.61. Glass equivalent FCD1 (Hoya), SLD position. f = +62.41 mm.
+- **L12, biconcave negative.** nd = 1.90043, νd = 37.37. Glass equivalent TAFD37 (Hoya). f = −51.49 mm.
 
 ### L13 — Positive Meniscus
 
-nd = 1.58144, νd = 40.89. Glass: E-FL5 (HOYA coordinate equivalent, not identified supplier). f = +89.0226 mm.
+nd = 1.58144, νd = 40.89. Glass equivalent E-FL5 (Hoya). f = +89.02 mm.
 
-Positive G3 meniscus. No element-specific aberration allocation beyond this structural role is asserted.
+L13 is convex toward the subject and adds converging power ahead of the iris.
 
 ### L14 — Negative Meniscus
 
-nd = 1.88100, νd = 40.14. Glass: TAFD33 (HOYA coordinate equivalent, not identified supplier). f = -108.4083 mm.
+nd = 1.88100, νd = 40.14. Glass equivalent TAFD33 (Hoya). f = −108.41 mm.
 
-Negative G3 meniscus before stop. No element-specific aberration allocation beyond this structural role is asserted.
+L14 is the last element before the iris, which lies 5.51 mm behind it and travels with G3. The beam leaves G3 close to parallel, so changing the space between G3 and G4 affects astigmatism much more than spherical aberration (¶0028).
 
-### L15 — Biconvex Positive
+### L15–L16 — Cemented Doublet
 
-nd = 1.65844, νd = 50.85. Glass: BACED5 (HOYA coordinate equivalent, not identified supplier). f = +44.9242 mm.
+This doublet supplies half of the focusing group's power, with a calculated focal length of +128.51 mm.
 
-Positive member of G4 doublet D5. It moves with the complete G4 in the source focus description, but no finite travel is reconstructed. Its contribution inside cemented component D5 is not equal to its isolated-in-air focal length. No element-specific aberration allocation beyond this structural role is asserted.
-
-### L16 — Negative Meniscus
-
-nd = 1.95375, νd = 32.32. Glass: TAFD45 (HOYA coordinate equivalent, not identified supplier). f = -69.0116 mm.
-
-Negative partner of D5. It moves with the complete G4 in the source focus description, but no finite travel is reconstructed. Its contribution inside cemented component D5 is not equal to its isolated-in-air focal length. No element-specific aberration allocation beyond this structural role is asserted.
+- **L15, biconvex positive.** nd = 1.65844, νd = 50.85. Glass equivalent BACED5 (Hoya). f = +44.92 mm.
+- **L16, negative meniscus.** nd = 1.95375, νd = 32.32. Glass equivalent TAFD45 (Hoya). f = −69.01 mm.
 
 ### L17 — Positive Meniscus
 
-nd = 1.58913, νd = 61.25. Glass: BACD5 (HOYA coordinate equivalent, not identified supplier). f = +130.7735 mm.
+nd = 1.58913, νd = 61.25. Glass equivalent BACD5 (Hoya). f = +130.77 mm.
 
-Positive rear G4 meniscus. It moves with the complete G4 in the source focus description, but no finite travel is reconstructed. No element-specific aberration allocation beyond this structural role is asserted.
+L17 supplies the other half. The patent places positive elements at both ends of G4 so that its power is nearly symmetrical, which reduces the coma caused by a tilted group (¶0132).
 
 ### L18 — Negative Meniscus
 
-nd = 1.91082, νd = 35.25. Glass: TAFD35 (HOYA coordinate equivalent, not identified supplier). f = -59.7034 mm.
+nd = 1.91082, νd = 35.25. Glass equivalent TAFD35 (Hoya). f = −59.70 mm.
 
-Negative element starting G5. No element-specific aberration allocation beyond this structural role is asserted.
+L18 is convex toward the subject and supplies the negative power of G5. The strong rear negative group shortens the lens and magnifies the image movement produced by G4 (¶0045).
 
-### L19 — Biconcave Negative
+### L19–L20 — Cemented Doublet
 
-nd = 1.43700, νd = 95.10. Glass: FCD100 (HOYA coordinate equivalent, not identified supplier). f = -50.6949 mm.
+The two elements almost cancel, with a calculated combined focal length of about +796 mm. The large difference in Abbe number makes the pair a color corrector near the image.
 
-FLD-position negative member of D6. The special-glass position is inferred from the manufacturer drawing; neither supplier identity nor partial dispersion is established by this correspondence. Its contribution inside cemented component D6 is not equal to its isolated-in-air focal length. No element-specific aberration allocation beyond this structural role is asserted.
+- **L19, biconcave negative.** nd = 1.43700, νd = 95.10. Glass equivalent FCD100 (Hoya), FLD position. f = −50.69 mm.
+- **L20, biconvex positive.** nd = 1.64769, νd = 33.84. Glass equivalent E-FD2 (Hoya). f = +47.94 mm.
 
-### L20 — Biconvex Positive
+## Glass Identification
 
-nd = 1.64769, νd = 33.84. Glass: E-FD2 (HOYA coordinate equivalent, not identified supplier). f = +47.9385 mm.
+The patent gives d-line index and Abbe number and names no glass maker. Every pair matches a Hoya catalog glass within 0.00001 in nd and 0.01 in νd, and the model uses those glasses for color. The match does not show who supplied the production glass. Calculated C- and g-line spherical aberration follows the curves in Figs. 12–14 within about 0.02 mm at 154.67 and 270.00 mm and 0.05 mm at 578.86 mm, which supports the choice.
 
-Positive rear partner of D6. Its contribution inside cemented component D6 is not equal to its isolated-in-air focal length. No element-specific aberration allocation beyond this structural role is asserted.
+| Hoya equivalent | Printed nd | Printed νd | Elements    |
+| --------------- | ---------: | ---------: | ----------- |
+| TAFD5F          |    1.83481 |      42.72 | L1          |
+| FCD1            |    1.49700 |      81.61 | L2, L3, L11 |
+| E-FD1L          |    1.71736 |      29.50 | L4          |
+| E-CF6           |    1.51742 |      52.15 | L5          |
+| TAFD30          |    1.88300 |      40.80 | L6          |
+| LAC14           |    1.69680 |      55.46 | L7, L8, L10 |
+| FD60            |    1.80518 |      25.46 | L9          |
+| TAFD37          |    1.90043 |      37.37 | L12         |
+| E-FL5           |    1.58144 |      40.89 | L13         |
+| TAFD33          |    1.88100 |      40.14 | L14         |
+| BACED5          |    1.65844 |      50.85 | L15         |
+| TAFD45          |    1.95375 |      32.32 | L16         |
+| BACD5           |    1.58913 |      61.25 | L17         |
+| TAFD35          |    1.91082 |      35.25 | L18         |
+| FCD100          |    1.43700 |      95.10 | L19         |
+| E-FD2           |    1.64769 |      33.84 | L20         |
 
-Cemented pairs are L1/L2, L5/L6, L8/L9, L11/L12, L15/L16 and L19/L20. The three blue-marked high-Abbe positive lenses occupy two separate positive groups; the rear yellow-marked low-dispersion negative lens provides another chromatic degree of freedom. This positional correspondence supports a design-family association, not exact commercial glass identity.
-
-## Glass Identification and Spectral Approximation
-
-All 20 literal nd/νd pairs are retained. Existing HOYA catalog curves with compatible coordinates are used as explicitly named proxies; no new glass or dispersion coefficients were created. L15 uses BACED5 with catalog νd=50.86 versus source 50.85. Other vendors and melt variants can share nearly identical coordinates, and several alternatives were retained in the audit. Coordinate compatibility alone cannot establish anomalous partial dispersion or factory supplier identity.
-
-The source supplies no measured C/F/g indices or partial-dispersion values. Reference-wavelength tracing uses the source index. CDF and photopic calculations use the catalog proxies and therefore remain spectral approximations. Some existing catalog entries themselves use documented polynomial data or Sellmeier fits; their provenance remains that of the pinned catalog. All reference d-line native curves were rechecked after naming the proxies.
+The two largest low-dispersion elements are SLD glass in G1, where the beam is widest at the long end. The single FLD element is a small one near the rear. [Sigma construction drawing](https://www.sigma-global.com/lenses/c015_150_600_5_63_specification_01_2.jpg)
 
 ## Focus Mechanism
 
-Paragraph 0061 moves the entire G4 objectward for infinity-to-near focus. The source supplies no finite spacing rows, travel, finite aberration plots or quantitative object-distance convention. Sigma's 2.8 m MFD and 1:4.9 reproduction ratio are product metadata, not modeled endpoints.
+G4 moves as a whole toward the subject for closer focus (¶0061). Everything else stays in place, so the lens does not change length. Sigma describes the same second-to-last group as the focusing group and drives it with a Hyper Sonic Motor. [Digital Camera Watch interview](https://dc.watch.impress.co.jp/docs/news/interview_dcm/702149.html) · [Sigma specifications](https://www.sigma-global.com/en/lenses/c015_150_600_5_63/)
 
-**No finite travel is authored.** Identical focus columns intentionally disable focus motion. The required 2.8 m metadata does not certify a finite conjugate. Requests for finite MTF remain unavailable. Nothing in the centered source reconstruction validates HSM behavior, focus breathing or close-focus quality.
+The patent prints no close-focus spacings. The model's near positions are calculated to Sigma's 2.8 m minimum, measured from the image plane, by moving G4 until the image returns to its place. The space behind the iris closes by the amount that the space ahead of G5 opens.
 
-## Zoom Motion and Interpolation
+| Printed focal length | G4 travel at 2.8 m | Calculated magnification | Calculated focal length at 2.8 m |
+| -------------------: | -----------------: | -----------------------: | -------------------------------: |
+|            154.67 mm |            2.18 mm |                   0.057× |                           144 mm |
+|            270.00 mm |            4.42 mm |                   0.096× |                           230 mm |
+|            578.86 mm |           14.92 mm |                   0.204× |                           341 mm |
 
-Only three stations are source-published; their exact gaps, image planes, labels and F-numbers remain unchanged. G2's image-relative native position is −227.5264/−227.5265/−227.5264 mm; its 0.0001 mm spread is preserved rather than normalized away.
+The calculated 0.204× at the long end is 1:4.91, against Sigma's 1:4.9. Focusing also shortens the focal length, most strongly at the long end. At 578.86 mm and 2.8 m, 10.04 mm remains between the iris and G4. Ogasawara named this space as a constraint on the design, because the focusing group approaches G3 at close range. [Digital Camera Watch interview](https://dc.watch.impress.co.jp/docs/news/interview_dcm/702149.html)
 
-Simple interpolation of the three gap rows adds up to 16.2717 mm of paraxial reference-plane error and is rejected. A first inferred locus holding G1/G3 linear required a negative gap and is also rejected. Another holding G1/G5 linear introduced a small G3 reversal and was not selected. The selected locus holds G3/G5 piecewise-linear relative to G2, and solves G1/G4 positions for interpolation of **native calculated EFL and native source-relative paraxial residual**, preserving the total air behind G2. All stated objectward motion directions are retained. It is an explicit data-model inference, not a recovered factory cam or a source-plane repair.
-
-The 257 authored controls include the three published anchors at indices 0/128/256; the other 254 are inferred. On 2,049 equally spaced zoom samples, the added paraxial interpolation residual is at most 0.001359 mm. The residual against interpolated native calculated EFL is at most 0.001016 mm; the actual source/authored focal label differs by at most 0.055715 mm or 0.009625%, dominated by the retained native tele discrepancy. These are different quantities.
-
-Density comparisons retained 3/9/17/33/65/129/257 controls and a 513-control diagnostic. Near the strongest interpolation cell, 129 controls changed reference-plane MTF40 by about 0.0218 against the refined locus; 257 changed it by about 0.0055. The engine's 0.01 numerical convergence scale was used only as a comparison benchmark, **not a formal cam-model acceptance criterion or optical certification**. Refinement stops at 257; MTF was not maximized and weak inferred-state performance remains visible.
-
-## Conditional Expressions
-
-The source's conditions (1)–(4), original ¶0034 and the values on page 27, use F_i = abs(h_in/h_out − 1), not the raw paraxial height ratio. At the tele station, the independently recalculated F3=0.16274326 and F4=0.06293311 both meet the <0.25 bounds. The expression sqrt(F3²+F4²)/2=0.08724383 is below 0.15; it is not an RMS expression. The isolated G2a rear-focal-point distance ratio abs(LT2a/f2a)=0.78086680 lies between 0.70 and 0.85. All four reproduce the printed values at four decimals. These source-design checks neither explain away native BF offsets nor certify full-pupil performance.
+MTF is unavailable away from infinity because the patent gives no close-focus data.
 
 ## Image Stabilization
 
-Paragraph 0058 translates G2b laterally for stabilization. Figures 18–20 concern infinity transverse aberrations with 0.3° stabilization. **OS remains centered in this model**; the displacement mechanism and stabilized performance are not represented. Figures 15–17 are centered infinity transverse aberrations, not finite-focus charts. Figures 12–14 are the native infinity longitudinal aberrations.
+G2b shifts at right angles to the axis while G2a stays centered (¶0058). Using only the rear part of G2 keeps the moving elements small, and the patent recommends no more than three elements there (¶0134). Figures 18–20 show the transverse aberrations with 0.3° of correction at the three printed focal lengths. A first-order calculation gives the shifts needed for 0.3° as about 0.46, 0.63 and 0.90 mm. The patent does not print these figures. The diagram here shows G2b centered.
 
-## Semi-Diameters, Pupil and Source Plane
+## Conditional Expressions
 
-The source prints no numerical clear apertures. Starting rims were measured from Figure 11's original 969×567 embedded image. S1-to-S35 spans approximately 640 pixels for 244.0632 mm, giving 0.38135 mm/pixel; an independent image-plane calibration gives 0.38126 mm/pixel. Reading uncertainty of roughly ±2 pixels is only an ink-reading bound, not a factory tolerance.
+Example 2 satisfies the patent's four conditions (¶0016–0018). The printed values are in the table at ¶0129, and the model reproduces all four to the last printed digit. Conditions (1)–(3) are evaluated at the long end. [Patent, p. 27](https://patents.google.com/patent/JP2016080825A/en)
 
-The initial inferred 14.5 mm square rim of L7 made S12/S13 intrude by 106.38% of their 2.827 mm air gap, a physical intersection. The largest permitted default 0.90 rim is 13.3498 mm. Both L7 faces were conservatively set to 13.3 mm; all other inferred rims remain at their measured starting values. No gap-sag override is used. The selected model has no hidden render trim in the 513 sampled states.
+| No. | Printed condition                           | Printed Example 2 value | Purpose                                                          |
+| --- | ------------------------------------------- | ----------------------: | ---------------------------------------------------------------- |
+| (1) | $F_3 < 0.25$                                |                  0.1627 | Limits the coma caused by a decentered G3                        |
+| (2) | $F_4 < 0.25$                                |                  0.0629 | Limits the coma caused by a decentered G4                        |
+| (3) | $\sqrt{F_3^2 + F_4^2}/2 < 0.15$             |                  0.0872 | Limits the combined effect when both groups are decentered       |
+| (4) | $0.70 < \lvert LT_{2a}/f_{2a} \rvert < 0.85$ |                  0.7809 | Balances short length and small beam against sensitivity to tilt |
 
-This choice retains a small tele axial limit: clear entrance radius is 99.064% of the source-requested radius, or 98.136% of disk area, equivalent to f/6.561 rather than nominal f/6.50. The coarse 197-point disk yielded 193 tele axial passes and four hard S11 clips; this sample fraction is not substituted for the independently solved radius/area limit. Marginal field vignetting is retained rather than enlarged away.
+$F_3$ and $F_4$ measure how much the height of the paraxial marginal ray changes between the front and rear surfaces of G3 and G4. They are the front-to-rear height ratio less one, taken as a positive number. $LT_{2a}$ is the distance from the front surface of G2a to its rear focal point, and $f_{2a}$ is its focal length. The example also meets the narrowest ranges the patent prefers: below 0.20 for (1) and (2), below 0.13 for (3) and between 0.72 and 0.82 for (4) (¶0038, ¶0042).
 
-Native paraxial BFD minus source BF is −0.005775/−0.008777/−0.018133 mm. These are not assigned a rounding cause. Actual wide d-line axial rays move from approximately −0.005775 mm at 0.1% pupil radius to −0.170910 mm at the full requested radius, qualitatively consistent with Figure 12's longitudinal trend. The diagram's coarse scale does not independently certify micrometre intercepts. The source plane stays unchanged; diagnostic best-axial shifts of −0.114526/−0.055215/−0.026753 mm are separate from the paraxial offsets.
+## Clear Apertures and Field
 
-## Sampled Optical Behavior and Limits
+The patent prints no clear apertures. The model's clear radii are measured on Sigma's section, where L1 is 45.9 mm in radius. Fig. 11 agrees within about 0.4 mm except at three places: L1–L3 (46.1–46.5 mm in the figure against 44.9–45.9 mm), L12 (15.3 against 16.4 mm) and L18 (11.9 against 14.1 mm). S12 and S13, the facing surfaces of L7 and L8, nearly touch at their rims in both drawings. Their curved faces are kept to 13.9 mm with flat edges out to the drawn 14.4 mm.
 
-Bounded final checks cover 513 geometry states, 195 infinity MTF-support probes and 390 correctly unavailable finite probes. Six zoom samples (0,0.25,0.5,0.501953125,0.75,1), source-open/F8 and reference/CDF/photopic spectra give 108 field cases; native reference best-axial diagnostics add 9. All 117 cases converged numerically. Two intermediate best-axial diagnostics add 6 separately recorded cases. Convergence is not a quality, factory-equivalence or complete-field certificate.
+The iris position is printed, 5.51 mm behind L14. The three printed f-numbers imply nearly the same iris radius, about 11.86 mm, and Sigma's section shows about 12.0 mm.
 
-The following reference-spectrum 40 lp/mm values retain source/reference planes; S/T denotes sagittal/tangential:
-
-| Zoom | Source-open center | Source-open edge S/T |   F8 edge S/T |
-| ---- | -----------------: | -------------------: | ------------: |
-| 0    |             0.4691 |        0.7891/0.5975 | 0.7369/0.6287 |
-| 0.25 |             0.5637 |        0.1905/0.1231 | 0.3912/0.1320 |
-| 0.5  |             0.6827 |        0.8036/0.4526 | 0.7606/0.4245 |
-| 0.75 |             0.8015 |        0.5668/0.1687 | 0.5942/0.1551 |
-| 1    |             0.7805 |        0.6410/0.5383 | 0.6306/0.5395 |
-
-At wide, best-axial refocusing raises center MTF40 from 0.4691 to 0.7949 while reducing edge sagittal MTF40 to 0.1483; it is not a uniformly better image plane. At inferred quarter zoom, best-axial refocusing changes edge MTF40 from 0.1904/0.1231 to 0.0777/0.0715. The weak intermediate edge is not dismissed as a field-mapping or simple axial-focus artifact. Its field is the source Y=21.63 mm, not an inflated generic sensor corner. It remains a limitation of this inferred related-variant model, not a measured defect in the retail lens.
-
-All 18 sampled source-height chiefs pass. Requested entrance disks contain 3,546 rays: 2,933 pass, 499 are hard-clipped and 114 retain raw `failed/noBracket` status before S1. Independent spherical-cap roots place all 114 intersections outside the finite front clear cap; equivalent origins 100/300 mm upstream preserve the status. This separates physical-cap misses from launch placement, without falsely relabeling raw failures as hard clips. No rays were silently discarded.
-
-The official manufacturer MTF images are preserved separately: diffraction and geometrical curves at 150/600 mm and 10/30 lp/mm. They are not directly interchangeable with these unscaled patent-variant curves, spectra, planes or 40 lp/mm samples. Manufacturing tolerances, coatings, sensors and production corrections are outside the model.
-
-No detachable converter is enabled by this package. The manufacturer's accessory compatibility is not treated as proof of compatibility with every modeled converter or mount. Project-wide integration and actual-viewer gates remain outstanding; these bounded results are not a finished-package claim.
+The patent's 21.63 mm image height corresponds to a 43.26 mm circle, which covers the full frame. The printed full angles are 15.58°, 8.96° and 4.19°. Sigma lists 16.4–4.1° for the marketed range. The wide-open axial beam and the principal ray to the corner clear every surface throughout the zoom, at infinity and at 2.8 m. In the corner at infinity, the rims pass about 55%, 56% and 53% of the wide-open pupil area at the three printed focal lengths. At 2.8 m the figures are about 59%, 68% and 76%.
 
 ## Sources
 
-- [JP2016080825A original publication](https://patentimages.storage.googleapis.com/86/a7/36/81074b27f90752/JP2016080825A.pdf): ¶0055–0062 architecture/motion; ¶0113–0118 conventions; ¶0122 numerical data; Figures 11–20. Paragraph 0022 confirms all cited aberration plots are infinity states.
-- [Official Sigma Contemporary C015 page](https://www.sigma-global.com/en/lenses/c015_150_600_5_63/): production construction, special-glass positions, DSLR variants and product metadata.
-- [Official optical construction](https://www.sigma-global.com/lenses/c015_150_600_5_63_specification_01_2.jpg): positional/topological association, not manufacturing dimensions.
-- Existing pinned runtime catalog entries contain vendor-curve provenance for the named HOYA spectral proxies; supplier and melt identity remain unconfirmed.
+- [JP 2016-080825 A](https://patents.google.com/patent/JP2016080825A/en), Numerical Example 2, pp. 10–11 and 17–18, Figs. 11–20, and the condition table on p. 27.
+- [Sigma 150-600mm F5-6.3 DG OS HSM | Contemporary specifications](https://www.sigma-global.com/en/lenses/c015_150_600_5_63/) and [construction drawing](https://www.sigma-global.com/lenses/c015_150_600_5_63_specification_01_2.jpg).
+- [Digital Camera Watch, announcement, September 12, 2014](https://dc.watch.impress.co.jp/docs/news/666418.html).
+- [Digital Camera Watch, Canon release date, February 27, 2015](https://dc.watch.impress.co.jp/docs/news/690431.html).
+- [Digital Camera Watch, Sigma and Nikon release date, May 22, 2015](https://dc.watch.impress.co.jp/docs/news/703262.html).
+- [Digital Camera Watch, interview with the developers of the two 150–600 mm lenses, May 20, 2015](https://dc.watch.impress.co.jp/docs/news/interview_dcm/702149.html).
