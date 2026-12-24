@@ -2,7 +2,7 @@
 slug: manufacturer-lens-stories
 title: Lens Stories from the Manufacturers
 summary: A company-by-company index of official lens design and development articles, cross-linked to matching interactive lens diagrams on Surface & Stop.
-tag: guide
+tag: article
 series: manufacturer-lens-stories
 seriesOrder: 0
 toc: true
@@ -29,14 +29,14 @@ This guide gathers those first-party articles in one place. Each company page li
 - **[SIGMA — Ohsone's Anecdotes](/articles/sigma-ohsones-anecdotes-index)** — Ohsone’s ten product tales, the eight-part GROUND BREAKING history series, engineer interviews, and reports on how SIGMA makes lenses.
 - **[Tamron — Lens Development Histories](/articles/tamron-lens-development-histories-index)** — the company's lens timeline, its 90mm Macro and all-in-one zoom histories, and articles on stabilization, focus motors and lens making.
 - **[Tokina — Product Manager's Diary](/articles/tokina-product-managers-diary-index)** — a nine-part diary on product planning and Tokina’s early autofocus lenses, plus the company history.
-- **[Cosina — The Makers of the APO-LANTHAR 50mm F2](/articles/cosina-apo-lanthar-development-stories-index)** — four interviews on designing, planning, and manufacturing the Voigtländer APO-LANTHAR.
+- **[Cosina — Voigtländer Lens Stories](/articles/cosina-apo-lanthar-development-stories-index)** — the makers of the APO-LANTHAR 50mm F2, Cosina’s Voigtländer lenses since 1999, and essays on lens making.
 - **[Konica and Minolta — Lens Design Histories](/articles/konica-minolta-lens-histories-index)** — technical papers on lens design at Konica from the 1931 Hexar to the M-Hexanon lenses, and on two Minolta designs.
 
 ### Germany and Sweden
 
 - **[Leica — Centennial Lens Stories](/articles/leica-centennial-lens-stories-index)** — lens milestones from Leica's official 2025 centennial timeline, plus its histories of the Noctilux, Summilux and other lens names.
 - **[ZEISS — Camera Lens Technical Articles](/articles/zeiss-technical-articles-index)** — the Lenspire technical papers by Hubert Nasse and Vladan Blahnik, including the naming series on Planar, Tessar, Distagon, Biogon and Hologon, and shorter histories of the Sonnar and Otus.
-- **[Voigtländer — From Petzval to Cosina](/articles/voigtlander-lens-history)** — Cosina’s histories of the Petzval lens, the Heliar and the Apo-Lanthar, and of its own Voigtländer lenses.
+- **[Voigtländer — From Petzval to the Apo-Lanthar](/articles/voigtlander-lens-history)** — the original company’s Petzval lens, Heliar and Tronnier designs, as told by Cosina.
 - **[Schneider-Kreuznach — The Variogon and Other Lens Histories](/articles/schneider-kreuznach-lens-history)** — the development of the Variogon zooms, the company history, and Schneider’s own table of lens patents.
 - **[Meyer-Optik Görlitz — From the Plasmat to the New Trioplan](/articles/meyer-optik-goerlitz-history)** — the brand’s history from Paul Rudolph’s Plasmats to its revival in 2018.
 - **[Hasselblad — Lens Design and History Features](/articles/hasselblad-lens-design-features)** — how the HC lenses were developed with Fujinon, and the Zeiss lenses that went into space.
