@@ -2,8 +2,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * JP H10-148758 A, Example 6 (Table 6 on p. 8, Figs. 32–37). Hiroyasu Ozaki for Asahi Kogaku Kogyo Co., Ltd. The US
- * family member, US 6,052,235 A, prints the same table. The 23 spherical radii, axial spacings and thirteen d-line glass
- * pairs are at the printed millimetre scale.
+ * family member, US 6,052,235 A, prints the same table. The 23 spherical radii, axial spacings and thirteen d-line
+ * glass pairs are at the printed millimetre scale.
  * The link to the production lens is strong. The surface vertices of Example 6 follow the section drawing on Ricoh's
  * page for this lens to 0.19 mm RMS; the next closest example, Example 5, differs by 0.81 mm.
  * The rows at 82.43, 135.00 and 309.99 mm use the printed spacings and printed back focus. The paraxial focus lies
@@ -15,11 +15,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * magnification there is 0.283×, against Pentax's 0.28×.
  * The iris is printed 0.60 mm ahead of surface 12 and moves with G3. The printed f-numbers give nearly one iris radius,
  * 12.72–12.74 mm. The f-numbers of the calculated rows follow from it.
- * Clear radii are measured on Figs. 32, 34 and 36. Surfaces 7, 11, 14 and 16 are up to 0.2 mm larger than drawn, for the
- * printed f/5.7 axial beam at the long end. Surface 10 is 0.15 mm smaller than drawn. It keeps L6 clear of L5 across the
- * 3.15 mm air space, whose two curves take up 94% of it at that radius, so checks.gapSagFrac is 0.937. A smaller surface
- * 10 would cut the same f/5.7 beam. The curve of surface 21 ends at 11.7 mm in a flat that runs out to 13.25 mm, as in
- * all three figures.
+ * Clear radii are measured on Figs. 32, 34 and 36. Surfaces 7, 11, 14 and 16 are up to 0.2 mm larger than drawn, for
+ * the printed f/5.7 axial beam at the long end. Surface 10 is 0.15 mm smaller than drawn. It keeps L6 clear of L5
+ * across the 3.15 mm air space, whose two curves take up 94% of it at that radius, so checks.gapSagFrac is 0.937. A
+ * smaller surface 10 would cut the same f/5.7 beam. The curve of surface 21 ends at 11.7 mm in a flat that runs out to
+ * 13.25 mm, as in all three figures.
  * The patent names no glasses. The labels are catalog equivalents of the printed values.
  */
 const LENS_DATA = {
@@ -32,17 +32,17 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["pentax-k"],
     imageFormat: "135-full-frame",
+    specs: ["13 ELEMENTS / 10 GROUPS", "DESIGN f = 82.43–309.99 mm", "DESIGN F/4.5–5.7", "ALL SPHERICAL"],
     elementCount: 13,
     groupCount: 10,
     focalLengthMm: { marketing: [80, 320], design: [82.43, 309.99] },
     fNumber: { marketing: 4.5, design: 4.5 },
     closeFocusM: { marketing: 1.5 },
-    specs: ["13 ELEMENTS / 10 GROUPS", "DESIGN f = 82.43–309.99 mm", "DESIGN F/4.5–5.7", "ALL SPHERICAL"],
   },
   source: {
     patentNumber: "JP H10-148758 A",
-    patentYear: 1998,
     example: { label: "Example 6", id: "6" },
+    patentYear: 1998,
     authors: ["Hiroyasu Ozaki"],
     assignees: ["Asahi Kogaku Kogyo Co., Ltd."],
   },
@@ -263,6 +263,12 @@ const LENS_DATA = {
     ],
     step: 0.001,
   },
+  focus: {
+    closeFocusM: 1.5,
+    keyframes: [0, 0.08, 0.17, 0.256, 0.339, 0.418, 0.494, 0.567, 0.637, 0.704, 0.769, 0.831, 0.89, 0.948, 1],
+    description:
+      "The front group G1 moves toward the subject to focus, as the patent states. The patent prints spacings for infinity only. The travel to Pentax's 1.5 m minimum distance is calculated for a fixed film plane: 19.4 mm at the wide end and 20.6 mm at the long end. The iris and the other groups stay in place.",
+  },
   gaps: {
     "6": {
       label: "D6 · G1 to G2",
@@ -373,26 +379,20 @@ const LENS_DATA = {
       ],
     },
   },
-  focus: {
-    closeFocusM: 1.5,
-    keyframes: [0, 0.08, 0.17, 0.256, 0.339, 0.418, 0.494, 0.567, 0.637, 0.704, 0.769, 0.831, 0.89, 0.948, 1],
-    description:
-      "The front group G1 moves toward the subject to focus, as the patent states. The patent prints spacings for infinity only. The travel to Pentax's 1.5 m minimum distance is calculated for a fixed film plane: 19.4 mm at the wide end and 20.6 mm at the long end. The iris and the other groups stay in place.",
-  },
   aperture: { fStops: [4.5, 5.6, 8, 11, 16, 22, 32, 38], maxFNumber: [32, 38], blades: 8 },
-  layout: { scFill: 0.62, yScFill: 0.34 },
-  checks: { gapSagFrac: 0.937 },
-  doublets: [
-    { text: "C1", fromSurface: "7", toSurface: "9" },
-    { text: "C2", fromSurface: "16", toSurface: "18" },
-    { text: "C3", fromSurface: "21", toSurface: "23" },
-  ],
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "6" },
     { text: "G2", fromSurface: "7", toSurface: "11" },
     { text: "G3", fromSurface: "12", toSurface: "18" },
     { text: "G4", fromSurface: "19", toSurface: "23" },
   ],
+  doublets: [
+    { text: "C1", fromSurface: "7", toSurface: "9" },
+    { text: "C2", fromSurface: "16", toSurface: "18" },
+    { text: "C3", fromSurface: "21", toSurface: "23" },
+  ],
+  layout: { scFill: 0.62, yScFill: 0.34 },
+  checks: { gapSagFrac: 0.937 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;
