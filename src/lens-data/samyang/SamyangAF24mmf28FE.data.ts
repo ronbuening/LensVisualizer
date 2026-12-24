@@ -239,6 +239,11 @@ const LENS_DATA = {
 
   aperture: { nominalFNumber: 2.892, fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7 },
 
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source draws or implies a plate without tabulating it; the last gap is the calculated focus in air.",
+  },
+
   groups: [
     { text: "G11", fromSurface: "1", toSurface: "8A" },
     { text: "G21 (FOCUS)", fromSurface: "10", toSurface: "13" },

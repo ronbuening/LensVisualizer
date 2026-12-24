@@ -310,8 +310,16 @@ const LENS_DATA = {
       glass: "J-BK7A",
       gapAfterMm: 0.92,
       source: "JP 2020-173366 A, Example 3 surfaces 22–23 and bf (PDF p. 17)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PT as a glass plate equivalent to the total optical thickness of the image sensor's cover glass and optical filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group annotations ── */
   groups: [

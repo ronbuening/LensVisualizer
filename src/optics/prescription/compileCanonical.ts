@@ -1,5 +1,6 @@
 /** The uncached canonical compiler; the entry caches only its successful, complete result. */
 import type { LensData } from "../../types/optics.js";
+import type { SensorStackSimulation } from "../../types/sensorStack.js";
 import type { CanonicalLens, CanonicalProvenance } from "./canonical.js";
 import type {
   AuthoredRayFans,
@@ -25,10 +26,11 @@ export function compileCanonicalUncached(
   prescription: CanonicalLens,
   provenance: CanonicalProvenance,
   descriptor?: LensData["attachedTeleconverter"],
+  simulation?: SensorStackSimulation,
 ): CompiledLens {
   const { data, source } = expandedConstruction({ prescription, provenance }, descriptor);
   const input = compileConstruction(data, source);
-  const prescriptionCore = compilePrescription(input, prescription, descriptor);
+  const prescriptionCore = compilePrescription(input, prescription, descriptor, simulation);
   return completeCompilation(prescriptionCore, computeLensConstants(prescriptionCore));
 }
 
@@ -37,6 +39,7 @@ export function compilePrescription(
   input: LensConstruction,
   source: CanonicalLens,
   attachedTeleconverter?: LensData["attachedTeleconverter"],
+  sensorStackSimulation?: SensorStackSimulation,
 ): CompiledPrescription {
   const { data } = input;
   const surfaces = input.surfaces;
@@ -66,6 +69,7 @@ export function compilePrescription(
     key: data.key,
     source,
     attachedTeleconverter,
+    ...(sensorStackSimulation && { sensorStackSimulation }),
     data,
     indices: Object.freeze({
       asphByIdx: input.asphByIdx,

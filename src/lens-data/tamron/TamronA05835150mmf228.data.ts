@@ -488,8 +488,16 @@ const LENS_DATA = {
       glass: "BSC7 (HOYA coordinate-equivalent class; supplier unconfirmed)",
       gapAfterMm: 1.0,
       source: "JP2023004721A Example1 paragraph0071 and source surfaces38–39",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent provides a cover glass CG, a parallel plate without refractive power, on the object side of the image plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },

@@ -403,8 +403,16 @@ const LENS_DATA = {
       glass: "S-BSL7 — qualified coordinate-compatible spectral proxy; supplier and composition unresolved",
       gapAfterMm: 1.12,
       source: "US 2021/0003831 A1, Numerical Example 1 surfaces 26–27",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent calls the block an optical block corresponding to a filter, a faceplate, a low-pass filter or an infrared-cut filter.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "B1 (+)", fromSurface: "1", toSurface: "2" },

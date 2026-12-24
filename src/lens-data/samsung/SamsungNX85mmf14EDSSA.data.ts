@@ -362,8 +362,16 @@ const LENS_DATA = {
       gapAfterMm: 0.522,
       source: "US 8,498,063 B2, first embodiment, filter 400 and surfaces 20–21.",
       glass: "BSC7 (HOYA catalog equivalent; production supplier unspecified)",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent arranges a filter 400 between the third lens group and the image surface without saying whose it is. It stands 0.522 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "G1",

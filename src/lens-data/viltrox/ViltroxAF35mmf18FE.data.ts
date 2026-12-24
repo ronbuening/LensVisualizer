@@ -286,8 +286,16 @@ const LENS_DATA = {
       vd: 64.2,
       gapAfterMm: 1.0,
       source: "CN 211955963 U, Example 1 Table 1, surfaces 20–21",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent places a parallel glass plate acting as a filter between the last lens and the image plane without saying whose it is; it stands within 2 mm of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Functional groups and cemented pairs ── */
   groups: [

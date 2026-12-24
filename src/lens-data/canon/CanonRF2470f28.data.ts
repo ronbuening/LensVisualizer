@@ -694,6 +694,8 @@ const LENS_DATA = {
     fStops: [2.91, 4, 5.6, 8, 11, 16, 22],
     maxFNumber: 22,
   },
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+
   groups: [
     {
       text: "L1 (+)",

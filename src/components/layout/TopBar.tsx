@@ -10,6 +10,8 @@ import type { OpticalConfigurationOption } from "../../utils/catalog/lensCatalog
 import type { TeleconverterOption } from "../../utils/catalog/teleconverterCatalog.js";
 import AboutButtonRow from "../display/AboutButtonRow.js";
 import LensSelector from "../controls/LensSelector.js";
+import SensorStackControl from "../controls/SensorStackControl.js";
+import type { SensorStackControlState } from "../controls/SensorStackControl.js";
 import TeleconverterControl from "../controls/TeleconverterControl.js";
 import { msg } from "../../i18n/viewerMsg.js";
 
@@ -40,6 +42,11 @@ interface TopBarProps {
   teleconverterOptionsB: ReadonlyArray<TeleconverterOption>;
   activeTeleconverterKeyB: string | null;
   onTeleconverterChange: (panel: "a" | "b", key: string | null) => void;
+  /** Camera choice of the single-lens view or comparison pane A; null hides the control. */
+  sensorStackA: SensorStackControlState | null;
+  /** Camera choice of comparison pane B; only read while comparing. */
+  sensorStackB: SensorStackControlState | null;
+  onSensorStackChange: (panel: "a" | "b", token: string | null) => void;
 }
 
 function TopBar({
@@ -67,6 +74,9 @@ function TopBar({
   teleconverterOptionsB,
   activeTeleconverterKeyB,
   onTeleconverterChange,
+  sensorStackA,
+  sensorStackB,
+  onSensorStackChange,
 }: TopBarProps) {
   const lStyle = makeLabelStyle(t);
 
@@ -128,6 +138,16 @@ function TopBar({
         selectorStyle={selectorStyle}
       />
 
+      {sensorStackA && (
+        <SensorStackControl
+          theme={t}
+          isWide={isWide}
+          state={sensorStackA}
+          onChange={(token) => onSensorStackChange("a", token)}
+          ariaLabel={comparing ? msg("sensorStack.labelA") : msg("sensorStack.label")}
+        />
+      )}
+
       {comparing && (
         <button
           onClick={onSwapLenses}
@@ -170,6 +190,15 @@ function TopBar({
             ariaLabel={msg("viewer.teleconverterB")}
             selectorStyle={selectorStyle}
           />
+          {sensorStackB && (
+            <SensorStackControl
+              theme={t}
+              isWide={isWide}
+              state={sensorStackB}
+              onChange={(token) => onSensorStackChange("b", token)}
+              ariaLabel={msg("sensorStack.labelB")}
+            />
+          )}
         </>
       )}
 

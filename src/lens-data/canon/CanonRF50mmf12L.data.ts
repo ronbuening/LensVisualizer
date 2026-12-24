@@ -407,6 +407,11 @@ const LENS_DATA = {
     blades: 10,
   },
 
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source defines back focus as an air-equivalent length and lists no plate.",
+  },
+
   /* ── Group and doublet annotations ── */
   groups: [
     // Patent focus units (FIG. 3 L1/L2 brackets); the optical halves LF (1A–10) and LR (12–25A) are described in prose.

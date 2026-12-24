@@ -292,8 +292,16 @@ const LENS_DATA = {
       indexReference: "d",
       gapAfterMm: 0.75,
       source: "US 9,791,677 B2, Example 6, surfaces 15–16.",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent disposes a cover glass C of the image sensor, and possibly a low-pass filter, between the last lens unit and the image plane. This example prints 6.08 mm of it, more than the 4.0 to 4.2 mm of every other Micro Four Thirds patent in the catalog.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   focus: {
     closeFocusM: 0.09761,
     keyframes: [

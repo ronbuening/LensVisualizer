@@ -281,6 +281,12 @@ const LENS_DATA = {
       vd: 61.81,
       gapAfterMm: 0,
       source: "US 2020/0319427 A1, Example 1 Fig. 2 surfaces 18–19",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent's lens table calls the plates ahead of the image plane COVER, a cover glass.",
+      },
     },
     {
       label: "COVER",
@@ -289,8 +295,15 @@ const LENS_DATA = {
       vd: 54.36,
       gapAfterMm: 0,
       source: "US 2020/0319427 A1, Example 1 Fig. 2 surfaces 19–20 (S20 = image plane, no distance printed)",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent's lens table calls the plates ahead of the image plane COVER, a cover glass.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 2 },
 
   /* ── Group annotations ── */
   groups: [

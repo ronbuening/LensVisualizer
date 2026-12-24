@@ -1,7 +1,8 @@
 # React .gitignore Template - Updated 2025
 
 # Claude Code
-.claude/
+.claude/*
+!.claude/settings.json
 
 # Generated build metadata
 src/generated/

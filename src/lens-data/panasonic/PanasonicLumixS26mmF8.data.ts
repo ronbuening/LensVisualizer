@@ -195,8 +195,16 @@ const LENS_DATA = {
       gapAfterMm: 0.94913,
       source:
         "US 2025/0334777 A1 Example 4, Table 4A/C, PDF page 23; P is prescribed camera-side glass. Gap is 1.00000 + signed BF (-0.05087).",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes the plate ahead of the image plane as a low-pass filter, cover glass or similar camera glass.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [{ text: "A + L1–L5 · UNIT FOCUS → OBJ", fromSurface: "STO", toSurface: "11" }],
   doublets: [],

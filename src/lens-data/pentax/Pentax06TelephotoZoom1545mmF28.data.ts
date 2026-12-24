@@ -407,8 +407,16 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 0.56,
       source: "US 9,784,950 B2, Numerical Embodiment 1 Table 1 surfaces 26–27; gap after = Table 2 wide fB",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent provides an optical filter OP between the fourth lens group and the imaging plane without saying whose it is. Its 1.05 mm equals the filter and cover glass of the Pentax 01 together. It stands 0.56 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "5" },

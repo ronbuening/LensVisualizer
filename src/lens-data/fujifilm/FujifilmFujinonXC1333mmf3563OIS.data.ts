@@ -1230,9 +1230,17 @@ const LENS_DATA = {
       "glass": "BSC7 (HOYA)",
       "dPgF": -0.0015156000000000613,
       "gapAfterMm": 1.019,
-      "source": "CN 122410763 A Example 1, Table 1, surfaces 21–22: camera-side plate at its printed thickness and image gap"
+      "source": "CN 122410763 A Example 1, Table 1, surfaces 21–22: camera-side plate at its printed thickness and image gap",
+      "identity": {
+        "role": "sensorStack",
+        "owner": "camera",
+        "basis": "stated",
+        "evidence":
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "groups": [
     {
       "text": "G1",
