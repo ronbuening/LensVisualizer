@@ -1,35 +1,47 @@
-/**
- * PENTAX SMC F* 250-600mm f/5.6 ED [IF]: US 4,848,883 A (Koichi Maruyama, Asahi Kogaku Kogyo), Example 4, PDF p. 15, Fig. 13.
- * R, d, nd, νd, both printed zoom positions and the printed 87.30 mm back focus are used as printed. All surfaces are spherical.
- * This is the closest published design, not the exact production prescription. Pentax's 1/8-scale section (operating manual,
- * p. 3) has the same 17 elements in 15 groups and the same length, but it draws the positive element of sub-group I-2 ahead
- * of the biconcave one; Example 4 prints them the other way round.
- * Zoom: groups II and III move; D16, D21 and D24 are printed at 250 and 600 mm only. The other stations are calculated with
- * D16 + D21 + D24 = 70.06 mm and the image plane held.
- * Focus: sub-group I-3 (L6 to L8) moves toward the object. The patent prints the 3 m state at 600 mm (D10 = 11.56 mm,
- * D16 = 63.17 mm). The groups behind I-3 see the same image, so the same travel is used at every focal length; the
- * intermediate focus rows are calculated. Pentax's own minimum focus distance is 3.5 m.
- * Stop: not drawn or printed. It is set 1 mm ahead of surface 25, fixed with group IV, where the printed astigmatism curves
- * of Figs. 14 and 15 put it. The printed D24 is the authored D24 plus that 1 mm.
- * Semi-diameters are not printed; they are measured on Fig. 13. Surfaces 19 and 20 are held to 18 mm, the height the f/5.6
- * beam needs at 600 mm: the two faces would meet at 18.3 mm, so checks.gapSagFrac is 0.97.
- * Pentax fits a 43 mm drop-in filter behind the last lens. The patent prints no plate, so none is modeled.
- */
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
+/**
+ * US 4,848,883 A, Example 4 (column 7, Fig. 13), by Koichi Maruyama for Asahi Kogaku Kogyo.
+ * Dimensions are in millimetres as printed, without scaling. Indices are for the d line. All surfaces are spherical.
+ *
+ * Product link: Example 4 is the closest published design to this lens, not its production prescription. Count (17
+ * elements in 15 groups), range, speed and focusing method agree, and no other example has that count. Pentax's own
+ * section (1/8 scale, printed p. 3 of the operating manual) puts the positive element of sub-group I-2 in front of the
+ * negative one, while the example prints the negative one first. The surface vertices of the example fit that section at
+ * 1.1 mm RMS, 3.4 mm at worst. Swapping the printed pair would change 600 mm to about 405 mm, so the printed order is
+ * not a misprint.
+ *
+ * The table prints the spacings at 250 and 600 mm and a back focus of 87.30 mm, where the image plane stands. The other
+ * 33 zoom rows are calculated: group II moves steadily and group III is solved for infinity focus, with
+ * D16 + D21 + D24 held at the printed total of 70.06 mm.
+ *
+ * Sub-group I-3 (L6 to L8) focuses. The patent prints one near state, 600 mm at 3 m (D10 11.56, D16 63.17 mm). The other
+ * near rows are calculated. Nothing behind I-3 moves for focus, so its travel is the same at every focal length.
+ *
+ * The iris is neither drawn nor printed. It is inferred 1 mm ahead of S25 and fixed with group IV, where the astigmatism
+ * curves of Figs. 14 and 15 are reproduced best. The printed D24 is therefore the listed gap plus 1 mm.
+ *
+ * Clear radii are not printed. They are measured on Fig. 13, with S1 to S6 set 0.1 mm above the reading. S19 and S20 end
+ * at 18 mm, just above the 17.98 mm that the f/5.6 beam needs there at 600 mm. The two faces would meet at 18.3 mm, so
+ * their curves may take up 97% of the gap between them (checks.gapSagFrac).
+ *
+ * Pentax's 43 mm filter behind the last lens is not in the patent and is not drawn.
+ */
 const LENS_DATA = {
   schema: 2,
-  key: "pentax-f-star-250-600mm-f56-ed-if",
+  key: "pentax-smc-f-star-250-600mm-f56-ed-if",
   maker: "Pentax",
   name: "PENTAX SMC F* 250-600mm f/5.6 ED [IF]",
-  subtitle: "US 4,848,883 A, Example 4 \u2014 closest published design",
+  subtitle: "US 4,848,883 A, Example 4 — Asahi Kogaku / Maruyama",
+  visible: true,
   catalog: {
     lensMounts: ["pentax-k"],
     imageFormat: "135-full-frame",
+    imageCircleMm: 43.2,
     elementCount: 17,
     groupCount: 15,
-    specs: ["17 ELEMENTS / 15 GROUPS", "DESIGN f = 250.01\u2013600.02 mm", "DESIGN F/5.6", "ALL SPHERICAL"],
-    focalLengthMm: { marketing: [250, 600], design: [250.01, 600.02] },
+    specs: ["17 ELEMENTS / 15 GROUPS", "ALL SPHERICAL", "4 ED-CLASS ELEMENTS", "INNER FOCUS"],
+    focalLengthMm: { marketing: [250, 600], design: [250, 600] },
     fNumber: { marketing: 5.6, design: 5.6 },
     closeFocusM: { marketing: 3.5 },
   },
@@ -41,23 +53,226 @@ const LENS_DATA = {
     assignees: ["Asahi Kogaku Kogyo Co., Ltd."],
   },
   elements: [
-    { id: 1, name: "L1", label: "Element 1", type: "Positive Meniscus", nd: 1.48749, vd: 70.2, indexReference: "d", focalLengthMm: 347.067, glass: "S-FSL5 (catalog equivalent; supplier unconfirmed)" },
-    { id: 2, name: "L2", label: "Element 2", type: "Negative Meniscus", nd: 1.68893, vd: 31.1, indexReference: "d", focalLengthMm: -443.440, glass: "S-TIM28 (catalog equivalent; supplier unconfirmed)" },
-    { id: 3, name: "L3", label: "Element 3", type: "Positive Meniscus", nd: 1.497, vd: 81.6, indexReference: "d", focalLengthMm: 294.785, glass: "FCD1 (catalog equivalent; supplier unconfirmed)", role: "ED element of the fixed front sub-group I-1." },
-    { id: 4, name: "L4", label: "Element 4", type: "Biconcave Negative", nd: 1.7725, vd: 49.6, indexReference: "d", focalLengthMm: -120.880, glass: "S-LAH66 (catalog equivalent; supplier unconfirmed)" },
-    { id: 5, name: "L5", label: "Element 5", type: "Biconvex Positive", nd: 1.68893, vd: 31.1, indexReference: "d", focalLengthMm: 260.085, glass: "S-TIM28 (catalog equivalent; supplier unconfirmed)" },
-    { id: 6, name: "L6", label: "Element 6", type: "Positive Meniscus", nd: 1.497, vd: 81.6, indexReference: "d", focalLengthMm: 441.728, glass: "FCD1 (catalog equivalent; supplier unconfirmed)", role: "ED element of the focusing sub-group I-3." },
-    { id: 7, name: "L7", label: "Element 7", type: "Positive Meniscus", nd: 1.497, vd: 81.6, indexReference: "d", focalLengthMm: 199.750, glass: "FCD1 (catalog equivalent; supplier unconfirmed)", role: "ED element of the focusing sub-group I-3." },
-    { id: 8, name: "L8", label: "Element 8", type: "Biconcave Negative", nd: 1.68893, vd: 31.1, indexReference: "d", focalLengthMm: -454.057, glass: "S-TIM28 (catalog equivalent; supplier unconfirmed)" },
-    { id: 9, name: "L9", label: "Element 9", type: "Positive Meniscus", nd: 1.80518, vd: 25.4, indexReference: "d", focalLengthMm: 80.816, glass: "S-TIH6 (catalog equivalent; supplier unconfirmed)", cemented: "C1" },
-    { id: 10, name: "L10", label: "Element 10", type: "Biconcave Negative", nd: 1.6968, vd: 55.5, indexReference: "d", focalLengthMm: -49.175, glass: "S-LAL14 (catalog equivalent; supplier unconfirmed)", cemented: "C1" },
-    { id: 11, name: "L11", label: "Element 11", type: "Biconcave Negative", nd: 1.72916, vd: 54.7, indexReference: "d", focalLengthMm: -91.740, glass: "S-LAL18 (catalog equivalent; supplier unconfirmed)" },
-    { id: 12, name: "L12", label: "Element 12", type: "Biconvex Positive", nd: 1.48749, vd: 70.2, indexReference: "d", focalLengthMm: 73.950, glass: "S-FSL5 (catalog equivalent; supplier unconfirmed)", cemented: "C2" },
-    { id: 13, name: "L13", label: "Element 13", type: "Negative Meniscus", nd: 1.68893, vd: 31.1, indexReference: "d", focalLengthMm: -141.176, glass: "S-TIM28 (catalog equivalent; supplier unconfirmed)", cemented: "C2" },
-    { id: 14, name: "L14", label: "Element 14", type: "Positive Meniscus", nd: 1.497, vd: 81.6, indexReference: "d", focalLengthMm: 219.720, glass: "FCD1 (catalog equivalent; supplier unconfirmed)", role: "ED element at the front of the fixed rear group IV." },
-    { id: 15, name: "L15", label: "Element 15", type: "Biconvex Positive", nd: 1.61484, vd: 51.2, indexReference: "d", focalLengthMm: 90.872, glass: "BSM23 (catalog equivalent; supplier unconfirmed)" },
-    { id: 16, name: "L16", label: "Element 16", type: "Biconcave Negative", nd: 1.79952, vd: 42.2, indexReference: "d", focalLengthMm: -39.196, glass: "S-LAH52 (catalog equivalent; supplier unconfirmed)" },
-    { id: 17, name: "L17", label: "Element 17", type: "Positive Meniscus", nd: 1.62588, vd: 35.7, indexReference: "d", focalLengthMm: 90.121, glass: "S-TIM1 (catalog equivalent; supplier unconfirmed)" },
+    {
+      id: 1,
+      name: "L1",
+      label: "Element 1",
+      type: "Positive Meniscus",
+      nd: 1.48749,
+      vd: 70.2,
+      indexReference: "d",
+      focalLengthMm: 347.067,
+      glass: "S-FSL5 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Front element of sub-group I-1. It takes in the full beam and starts to converge it.",
+    },
+    {
+      id: 2,
+      name: "L2",
+      label: "Element 2",
+      type: "Negative Meniscus",
+      nd: 1.68893,
+      vd: 31.1,
+      indexReference: "d",
+      focalLengthMm: -443.44,
+      glass: "FD8 (HOYA catalog equivalent; production supplier unspecified)",
+      role: "Weak negative meniscus of dense flint that offsets the color of L1 and L3.",
+    },
+    {
+      id: 3,
+      name: "L3",
+      label: "Element 3",
+      type: "Positive Meniscus",
+      nd: 1.497,
+      vd: 81.6,
+      indexReference: "d",
+      focalLengthMm: 294.785,
+      glass: "FCD1 (HOYA catalog equivalent; production supplier unspecified)",
+      apd: "inferred",
+      apdNote:
+        "The printed 1.49700 / 81.6 is the value of an extra-low-dispersion crown. Pentax states that the lens uses ED glass but does not mark which elements, and the patent names no glass.",
+      role: "Strongest positive element of sub-group I-1, in low-dispersion glass.",
+    },
+    {
+      id: 4,
+      name: "L4",
+      label: "Element 4",
+      type: "Biconcave Negative",
+      nd: 1.7725,
+      vd: 49.6,
+      indexReference: "d",
+      focalLengthMm: -120.88,
+      glass: "S-LAH66 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Negative element of sub-group I-2, with a concave front face as the patent asks. It makes the beam nearly parallel for the focusing lenses.",
+    },
+    {
+      id: 5,
+      name: "L5",
+      label: "Element 5",
+      type: "Biconvex Positive",
+      nd: 1.68893,
+      vd: 31.1,
+      indexReference: "d",
+      focalLengthMm: 260.085,
+      glass: "FD8 (HOYA catalog equivalent; production supplier unspecified)",
+      role: "High-dispersion positive element of sub-group I-2. Pentax's section shows the positive element in front of the negative one.",
+    },
+    {
+      id: 6,
+      name: "L6",
+      label: "Element 6",
+      type: "Positive Meniscus",
+      nd: 1.497,
+      vd: 81.6,
+      indexReference: "d",
+      focalLengthMm: 441.728,
+      glass: "FCD1 (HOYA catalog equivalent; production supplier unspecified)",
+      apd: "inferred",
+      apdNote:
+        "The printed 1.49700 / 81.6 is the value of an extra-low-dispersion crown. Pentax states that the lens uses ED glass but does not mark which elements, and the patent names no glass.",
+      role: "Weak low-dispersion positive element at the front of the focusing sub-group I-3.",
+    },
+    {
+      id: 7,
+      name: "L7",
+      label: "Element 7",
+      type: "Positive Meniscus",
+      nd: 1.497,
+      vd: 81.6,
+      indexReference: "d",
+      focalLengthMm: 199.75,
+      glass: "FCD1 (HOYA catalog equivalent; production supplier unspecified)",
+      apd: "inferred",
+      apdNote:
+        "The printed 1.49700 / 81.6 is the value of an extra-low-dispersion crown. Pentax states that the lens uses ED glass but does not mark which elements, and the patent names no glass.",
+      role: "Main positive element of the focusing sub-group I-3, in low-dispersion glass.",
+    },
+    {
+      id: 8,
+      name: "L8",
+      label: "Element 8",
+      type: "Biconcave Negative",
+      nd: 1.68893,
+      vd: 31.1,
+      indexReference: "d",
+      focalLengthMm: -454.057,
+      glass: "FD8 (HOYA catalog equivalent; production supplier unspecified)",
+      role: "Negative element at the rear of the focusing sub-group I-3. It corrects color and steadies spherical aberration during focusing.",
+    },
+    {
+      id: 9,
+      name: "L9",
+      label: "Element 9",
+      type: "Positive Meniscus",
+      nd: 1.80518,
+      vd: 25.4,
+      indexReference: "d",
+      focalLengthMm: 80.816,
+      glass: "PBH6 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "High-dispersion positive member of the cemented pair in group II.",
+      cemented: "C1",
+    },
+    {
+      id: 10,
+      name: "L10",
+      label: "Element 10",
+      type: "Biconcave Negative",
+      nd: 1.6968,
+      vd: 55.5,
+      indexReference: "d",
+      focalLengthMm: -49.175,
+      glass: "S-LAL14 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Negative member of the cemented pair in group II and the strongest element of that group.",
+      cemented: "C1",
+    },
+    {
+      id: 11,
+      name: "L11",
+      label: "Element 11",
+      type: "Biconcave Negative",
+      nd: 1.72916,
+      vd: 54.7,
+      indexReference: "d",
+      focalLengthMm: -91.74,
+      glass: "S-LAL18 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Second negative component of group II, which does most of the zooming.",
+    },
+    {
+      id: 12,
+      name: "L12",
+      label: "Element 12",
+      type: "Biconvex Positive",
+      nd: 1.48749,
+      vd: 70.2,
+      indexReference: "d",
+      focalLengthMm: 73.95,
+      glass: "S-FSL5 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Positive member of the cemented pair that forms group III.",
+      cemented: "C2",
+    },
+    {
+      id: 13,
+      name: "L13",
+      label: "Element 13",
+      type: "Negative Meniscus",
+      nd: 1.68893,
+      vd: 31.1,
+      indexReference: "d",
+      focalLengthMm: -141.176,
+      glass: "FD8 (HOYA catalog equivalent; production supplier unspecified)",
+      role: "Dense flint member of the cemented pair that forms group III.",
+      cemented: "C2",
+    },
+    {
+      id: 14,
+      name: "L14",
+      label: "Element 14",
+      type: "Positive Meniscus",
+      nd: 1.497,
+      vd: 81.6,
+      indexReference: "d",
+      focalLengthMm: 219.72,
+      glass: "FCD1 (HOYA catalog equivalent; production supplier unspecified)",
+      apd: "inferred",
+      apdNote:
+        "The printed 1.49700 / 81.6 is the value of an extra-low-dispersion crown. Pentax states that the lens uses ED glass but does not mark which elements, and the patent names no glass.",
+      role: "Low-dispersion positive element at the front of the fixed group IV.",
+    },
+    {
+      id: 15,
+      name: "L15",
+      label: "Element 15",
+      type: "Biconvex Positive",
+      nd: 1.61484,
+      vd: 51.2,
+      indexReference: "d",
+      focalLengthMm: 90.872,
+      glass: "BSM23 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Positive element of the rear part of group IV, far behind L14.",
+    },
+    {
+      id: 16,
+      name: "L16",
+      label: "Element 16",
+      type: "Biconcave Negative",
+      nd: 1.79952,
+      vd: 42.2,
+      indexReference: "d",
+      focalLengthMm: -39.196,
+      glass: "S-LAH52 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Strong negative element that lengthens the focal length and flattens the field.",
+    },
+    {
+      id: 17,
+      name: "L17",
+      label: "Element 17",
+      type: "Positive Meniscus",
+      nd: 1.62588,
+      vd: 35.7,
+      indexReference: "d",
+      focalLengthMm: 90.121,
+      glass: "S-TIM1 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Last element. It returns part of the convergence removed by L16.",
+    },
   ],
   surfaces: [
     { label: "1", R: 142.892, d: 14, sd: 54.8, medium: 1 },
@@ -137,7 +352,7 @@ const LENS_DATA = {
     closeFocusM: 3,
     keyframes: [0, 0.065, 0.128, 0.189, 0.249, 0.306, 0.362, 0.415, 0.467, 0.517, 0.564, 0.61, 0.653, 0.694, 0.734, 0.771, 0.807, 0.84, 0.872, 0.902, 0.93, 0.956, 0.98, 1],
     description:
-      "Inner focus: sub-group I-3 (L6 to L8) moves 23.22 mm toward the object from infinity to 3 m; everything else stays fixed. The patent prints the 3 m state at 600 mm; the other focus rows are calculated. Pentax rates the lens to 3.5 m.",
+      "Sub-group I-3 (L6 to L8) moves toward the subject to focus, by 23.22 mm from infinity to 3 m, and everything else stays in place. The patent prints only the 3 m state at 600 mm. The other near positions are calculated for a fixed image plane. Pentax gives 3.5 m as the closest focus of the lens.",
     conjugates: [
       {
         zoomStation: 34,
@@ -145,13 +360,13 @@ const LENS_DATA = {
         objectDistanceMm: 3000,
         distanceReference: "image-plane",
         source:
-          "US 4,848,883 A, Example 4, bracketed spacings for f = 600 mm focused for an object 3 m distant; the conjugate check identifies the image plane as the reference",
+          "US 4,848,883 A, Example 4, bracketed spacings for f = 600 mm focused on an object 3 m distant; the conjugate audit identifies the image plane as the reference of that distance",
       },
     ],
   },
   gaps: {
     "10": {
-      label: "D10",
+      label: "D10 · I-2 to I-3",
       values: [
         [34.78, 33.493, 32.221, 30.968, 29.712, 28.497, 27.281, 26.11, 24.941, 23.796, 22.702, 21.613, 20.579, 19.577, 18.584, 17.652, 16.732, 15.877, 15.037, 14.239, 13.485, 12.777, 12.116, 11.56],
         [34.78, 33.493, 32.221, 30.968, 29.712, 28.497, 27.281, 26.11, 24.941, 23.796, 22.702, 21.613, 20.579, 19.577, 18.584, 17.652, 16.732, 15.877, 15.037, 14.239, 13.485, 12.777, 12.116, 11.56],
@@ -191,7 +406,7 @@ const LENS_DATA = {
       ],
     },
     "16": {
-      label: "D16",
+      label: "D16 · I-3 to II",
       values: [
         [4, 5.287, 6.559, 7.812, 9.068, 10.283, 11.499, 12.67, 13.839, 14.984, 16.078, 17.167, 18.201, 19.203, 20.196, 21.128, 22.048, 22.903, 23.743, 24.541, 25.295, 26.003, 26.664, 27.22],
         [5.9358, 7.2228, 8.4948, 9.7478, 11.0038, 12.2188, 13.4348, 14.6058, 15.7748, 16.9198, 18.0138, 19.1028, 20.1368, 21.1388, 22.1318, 23.0638, 23.9838, 24.8388, 25.6788, 26.4768, 27.2308, 27.9388, 28.5998, 29.1558],
@@ -231,7 +446,7 @@ const LENS_DATA = {
       ],
     },
     "21": {
-      label: "D21",
+      label: "D21 · II to III",
       values: [
         [61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78, 61.78],
         [60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622, 60.3622],
@@ -271,7 +486,7 @@ const LENS_DATA = {
       ],
     },
     "24": {
-      label: "D24",
+      label: "D24 · III to iris",
       values: [
         [3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28, 3.28],
         [2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762, 2.762],
@@ -313,12 +528,12 @@ const LENS_DATA = {
   },
   aperture: { nominalFNumber: 5.6, fStops: [5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
   groups: [
-    { text: "I-1 (+)", fromSurface: "1", toSurface: "6" },
-    { text: "I-2 (-)", fromSurface: "7", toSurface: "10" },
-    { text: "I-3 (+, focus)", fromSurface: "11", toSurface: "16" },
-    { text: "II (-)", fromSurface: "17", toSurface: "21" },
-    { text: "III (+)", fromSurface: "22", toSurface: "24" },
-    { text: "IV (+)", fromSurface: "25", toSurface: "32" },
+    { text: "I-1", fromSurface: "1", toSurface: "6" },
+    { text: "I-2", fromSurface: "7", toSurface: "10" },
+    { text: "I-3 (focus)", fromSurface: "11", toSurface: "16" },
+    { text: "II", fromSurface: "17", toSurface: "21" },
+    { text: "III", fromSurface: "22", toSurface: "24" },
+    { text: "IV", fromSurface: "25", toSurface: "32" },
   ],
   doublets: [
     { text: "C1", fromSurface: "17", toSurface: "19" },
