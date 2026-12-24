@@ -42,6 +42,8 @@ LIMITS = {
     "focal_share": 1e-6,
     "field_share": 1e-6,
 }
+# With its glass catalog a .zmx is held at every written line: the primary as above, the others to the fit's own error.
+CATALOG_LIMITS = {**LIMITS, "index": 1e-6, "color_mm": 1e-4}
 CSV_LIMITS = {"value": 0.0, "index": 1e-8}
 
 
@@ -65,7 +67,7 @@ def load_seq(path):
     return optic, [None if g is None else dict(zip(waves, table[g], strict=True)) for g in glasses]
 
 
-def load_zmx(path):
+def load_zmx(path, agf_dirs=None):
     """Zemax: optiland's reader, with XDAT rows turned into the odd or even asphere they describe."""
 
     def read_xdat(self, data):
@@ -92,7 +94,7 @@ def load_zmx(path):
     )
     ZemaxDataParser.__init__, ZemaxDataParser._store_current_surface = init, store
     try:
-        return load_zemax_file(str(path)), None
+        return load_zemax_file(str(path), agf_dirs), None
     finally:
         ZemaxDataParser.__init__, ZemaxDataParser._store_current_surface = original_init, original_store
         zmx_converter.ZemaxToOpticConverter._configure_surface_coefficients = original_coeffs
@@ -102,7 +104,16 @@ def load_len(path):
     return load_oslo_file(str(path)), None
 
 
-READERS = {"zmx": load_zmx, "seq": load_seq, "len": load_len}
+def load_zmx_with_catalog(path):
+    """Zemax with the glass catalog in the same folder; a glass optiland had to replace by a model is a failure."""
+    optic, tables = load_zmx(path, [str(path.parent)])
+    for surface in list(optic.surfaces)[1:-1]:
+        if type(surface.material_post).__name__ not in ("AGFMaterial", "IdealMaterial"):
+            raise ValueError(f"a glass came from {type(surface.material_post).__name__}, not from the catalog")
+    return optic, tables
+
+
+READERS = {"zmx": load_zmx, "zmx+agf": load_zmx_with_catalog, "seq": load_seq, "len": load_len}
 
 
 def scalar(value):
@@ -113,17 +124,31 @@ def share(got, want):
     return abs(got - want) / abs(want)
 
 
+def ray_miss(optic, rays, nm):
+    """How far the farthest ray lands from where Surface & Stop traced it, in mm."""
+    if not rays:
+        return 0.0
+    columns = np.array([r["origin"] + r["direction"] for r in rays]).T
+    traced = RealRays(*columns, np.ones(len(rays)), np.full(len(rays), nm / 1000))
+    optic.surfaces.trace(traced)
+    landed = np.column_stack([np.asarray(traced.x), np.asarray(traced.y)])
+    miss = np.abs(landed - np.array([r["image"] for r in rays]))
+    return float(np.max(miss)) if np.all(np.isfinite(miss)) else math.inf
+
+
 def compare(optic, tables, ref, kind):
     """The largest difference of each quantity between what was read back and what was exported."""
-    worst = dict.fromkeys(LIMITS, 0.0)
+    catalog = kind == "zmx+agf"
+    worst = dict.fromkeys(CATALOG_LIMITS if catalog else LIMITS, 0.0)
     want = ref["surfaces"]
     got = list(optic.surfaces)[1:-1]
     if len(got) != len(want):
         raise ValueError(f"{len(got)} surfaces read, {len(want)} written")
-    # A Zemax model glass is each program's own fit away from d, so a .zmx is held to d; OSLO and CODE V state every line.
+    # A Zemax model glass is each program's own fit away from d, so a .zmx without its catalog is held to d; OSLO and
+    # CODE V state every line.
     primary_nm = ref["linesNm"][0]
     rays_nm = D_LINE_NM if kind == "zmx" else primary_nm
-    lines = range(3) if kind == "len" else range(1)
+    lines = range(len(ref["linesNm"])) if catalog else range(3) if kind == "len" else range(1)
     z = 0.0
     for i, (surface, row) in enumerate(zip(got, want, strict=True)):
         if hasattr(surface.geometry, "tol"):  # optiland's default, 1e-6 mm, is coarser than this comparison
@@ -159,14 +184,13 @@ def compare(optic, tables, ref, kind):
     if kind == "len" and distance is not None:
         field = distance * math.tan(math.radians(field))
     worst["field_share"] = share(float(np.max(np.abs(np.asarray(optic.fields.y_fields)))), field)
-    rays = ref["raysD" if kind == "zmx" else "rays"]
-    if rays:
-        columns = np.array([r["origin"] + r["direction"] for r in rays]).T
-        traced = RealRays(*columns, np.ones(len(rays)), np.full(len(rays), rays_nm / 1000))
-        optic.surfaces.trace(traced)
-        landed = np.column_stack([np.asarray(traced.x), np.asarray(traced.y)])
-        miss = np.abs(landed - np.array([r["image"] for r in rays]))
-        worst["image_mm"] = float(np.max(miss)) if np.all(np.isfinite(miss)) else math.inf
+    if kind == "zmx":
+        worst["image_mm"] = ray_miss(optic, ref["raysD"], D_LINE_NM)
+    else:
+        worst["image_mm"] = ray_miss(optic, ref["raysByLine"][0], primary_nm)
+    if catalog:
+        others = zip(ref["raysByLine"][1:], ref["linesNm"][1:], strict=True)
+        worst["color_mm"] = max(ray_miss(optic, rays, nm) for rays, nm in others)
     return worst
 
 
@@ -267,17 +291,19 @@ def main():
         record("all", "csv", table.name, CSV_LIMITS, lambda: compare_csv(table, ref))  # noqa: B023
         for position in ref["positions"]:
             group = "infinity" if position["position"]["objectDistanceMm"] is None else "close focus"
-            for name in position["files"]:
-                kind = name.rsplit(".", 1)[1]
+            files = [(name.rsplit(".", 1)[1], name) for name in position["files"]]
+            if "catalogFile" in position:
+                files.append(("zmx+agf", position["catalogFile"]))
+            for kind, name in files:
                 source = folder / name
                 entry = record(
                     group,
                     kind,
                     name,
-                    LIMITS,
+                    CATALOG_LIMITS if kind == "zmx+agf" else LIMITS,
                     lambda: compare(*READERS[kind](source), position, kind),  # noqa: B023
                 )
-                entry["withoutRays"] += not position["rays"]
+                entry["withoutRays"] += not position["raysByLine"][0]
     print(json.dumps(report))
 
 

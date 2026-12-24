@@ -79,6 +79,8 @@ export interface ExportMedium {
   indices: readonly number[];
   /** Indices at the d, F, C and g lines, whatever line the source states: Zemax and the Abbe number need these. */
   modelIndices: readonly [number, number, number, number];
+  /** Index at any wavelength in nm from the g to the C line, for a format that takes a dispersion formula. */
+  indexAt: (nm: number) => number;
 }
 
 /** One surface at one position, in listed order, light travelling toward +z, millimetres. */

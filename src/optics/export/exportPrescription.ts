@@ -8,6 +8,7 @@
 
 import type { RuntimeLens } from "../../types/optics.js";
 import { compiledLensFromRuntime } from "../prescription/identity.js";
+import { writeCatalogReadme, writeGlassCatalog } from "./agf.js";
 import { writeCodeV, codeVHoldsPower } from "./codev.js";
 import { writeCsv } from "./csv.js";
 import { buildExportModel, indexReferenceLines } from "./exportModel.js";
@@ -25,7 +26,7 @@ import { writeOslo } from "./oslo.js";
 import { writeZemax } from "./zemax.js";
 
 const WRITERS: Readonly<Record<ExportFormat, { extension: string; write: (model: ExportModel) => string }>> = {
-  zemax: { extension: "zmx", write: writeZemax },
+  zemax: { extension: "zmx", write: (model) => writeZemax(model) },
   codev: { extension: "seq", write: writeCodeV },
   oslo: { extension: "len", write: writeOslo },
 };
@@ -36,6 +37,8 @@ const WRITERS: Readonly<Record<ExportFormat, { extension: string; write: (model:
  * @param L - runtime lens, with a mounted teleconverter as part of it
  * @param position - position from `exportPositions`, or its station indices
  * @param format - lens-file format
+ * @param options - `glassCatalog` makes a Zemax file take its glass from the catalog of `exportGlassCatalog`, which has to
+ * travel with it; the other formats state every written index themselves and ignore it
  * @returns the file and its notes, or every reason the format cannot hold this lens
  * @throws RangeError when the source does not publish the position
  */
@@ -43,6 +46,7 @@ export function exportPrescription(
   L: RuntimeLens,
   position: Pick<ExportPosition, "zoomIndex" | "focusIndex">,
   format: ExportFormat,
+  { glassCatalog = false }: { glassCatalog?: boolean } = {},
 ): ExportResult {
   const problems = exportProblems(L, format);
   if (problems.length) return { ok: false, problems };
@@ -51,9 +55,27 @@ export function exportPrescription(
   return {
     ok: true,
     fileName: `${fileStem(L)}-${model.position.name}.${extension}`,
-    text: write(model),
+    text: format === "zemax" && glassCatalog ? writeZemax(model, fileStem(L)) : write(model),
     notes: model.notes,
   };
+}
+
+/**
+ * Write the glass catalog that Zemax files exported with `glassCatalog` need, and how to install it.
+ *
+ * @param L - runtime lens, with a mounted teleconverter as part of it
+ * @returns the `.agf` file, one for all positions of the lens, and a `README.txt`
+ * @throws RangeError when the source publishes no position
+ */
+export function exportGlassCatalog(L: RuntimeLens): readonly [catalog: ExportedFile, readme: ExportedFile] {
+  const [position] = exportPositions(L);
+  if (!position) throw new RangeError(`${L.source.key} publishes no position`);
+  const model = buildExportModel(L, position);
+  const fileName = `${fileStem(L)}.agf`;
+  return [
+    { fileName, text: writeGlassCatalog(model), notes: [] },
+    { fileName: "README.txt", text: writeCatalogReadme(model, fileName), notes: [] },
+  ];
 }
 
 /**
