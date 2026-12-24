@@ -62,7 +62,7 @@ The strongest positive element. It receives the spreading beam from G1 and begin
 
 nd = 1.613, νd = 58.6. Glass: BACD4 (Hoya) equivalent. f = +49.78 mm.
 
-L4 shares the positive power of G2, most of it at the strongly curved rear surface. The patent asks for convex surfaces at both ends of G2. Tables I and III split the group into two elements. Table II uses one element 10 mm thick.
+L4 shares the positive power of G2. All of that power comes from the strongly curved rear surface, because the weaker front surface diverges. The patent asks for convex surfaces at both ends of G2. Tables I and III split the group into two elements. Table II uses one element 10 mm thick.
 
 ### L5 — Biconcave Negative
 
@@ -96,7 +96,7 @@ The patent prints the d-line index and Abbe number to three and one decimals and
 | L6      | 1.720 / 50.3    | LAC10 (Hoya)         | 1.72000 / 50.35   |
 | L7      | 1.697 / 55.5    | LAC14 (Hoya)         | 1.69680 / 55.46   |
 
-Several of these pairs have equivalents from other makers, and the supplier of the production glass is not known. The equivalents serve only to estimate dispersion between the printed lines. No glass here has unusual partial dispersion. The patent remarks that the correction was reached without costly high-index glass.
+Several of these pairs have equivalents from other makers, and the supplier of the production glass is not known. The equivalents serve only to estimate dispersion between the printed lines. None is a low-dispersion or other special glass. The patent remarks that the correction was reached without costly high-index glass.
 
 ## Focus Mechanism
 
@@ -116,10 +116,10 @@ At 0.3 m the calculated magnification is 1:7.8. Vivitar states 1:7.5 at the same
 
 The patent sets two conditions on the group powers, where k₁ and k₂ are the powers of G1 and G2 and k₀ is the power of the whole lens. Table IV prints the values for each example.
 
-| Condition               | Table IV, Table I row | Traced from Table I | Result    |
-| ----------------------- | --------------------: | ------------------: | --------- |
+| Condition                | Table IV, Table I row | Traced from Table I | Result    |
+| ------------------------ | --------------------: | ------------------: | --------- |
 | 1.2 k₀ > \|k₁\| > 0.9 k₀ |              1.004 k₀ |            1.005 k₀ | Satisfied |
-| 1.6 k₀ > k₂ > 1.2 k₀    |              1.359 k₀ |            1.359 k₀ | Satisfied |
+| 1.6 k₀ > k₂ > 1.2 k₀     |              1.359 k₀ |            1.359 k₀ | Satisfied |
 
 The first condition keeps the front group strong enough to shorten the lens. The second gives G2 the positive power needed to balance it. No limit is set on G3 beyond its weakness: 0.092 k₀ in Table IV and 0.093 k₀ as traced. It is positive in Tables I and III and negative in Table II.
 
@@ -129,25 +129,25 @@ The first condition keeps the front group strong enough to shorten the lens. The
 
 **Clear radii (inferred).** The patent prints none. Most are the glass edges drawn in Fig. 1 less 0.5 mm. With that allowance, the edges of the glass cut the oblique beams almost exactly where the fans in Fig. 3 end. The rear of L5 and the front of L6 are the exception, because Fig. 1 draws them past the height at which they would touch. Both stop at 7.0 mm. That leaves 0.07 mm of air and just passes the f/2.8 axial beam, which reaches 6.95 and 6.97 mm there.
 
-**Field.** The corner of the 24 × 36 mm frame lies at a half-angle of 38.2°, or 76° across the diagonal, which agrees with the patent. Wide open, the beam fills about 84% of the iris at 21°, 70% at 29° and 36% at the corner. These figures depend on the inferred radii.
+**Field.** The corner of the 24 × 36 mm frame lies at a half-angle of 38.2°, or 76° across the diagonal, which agrees with the patent. Wide open, the beam fills about 83% of the iris at 21°, 71% at 29° and 36% at the corner. These figures depend on the inferred radii.
 
 **Distortion.** The traced distortion is −0.45% at 10.8°, −1.39% at 21.1°, −2.28% at 30.0° and −2.13% at 37.6°. Fig. 2B agrees within about 0.1 percentage point at each angle.
 
 ## Production Specifications
 
-| Item                     | Value                                  | Source                 |
-| ------------------------ | -------------------------------------- | ---------------------- |
-| Construction             | 7 elements in 7 groups                 | Vivitar brochure       |
-| Aperture range           | f/2.8 to f/16                          | Vivitar brochure       |
-| Diaphragm                | 6 blades, on the serial-42 version     | AllPhotoLenses         |
-| Closest focus            | 0.3 m from the film plane, at 1:7.5    | Vivitar brochure       |
-| Angle of view            | 74°                                    | Vivitar brochure       |
-| Filter thread            | 49 mm                                  | Both                   |
-| Length and weight        | 40 mm and 200 g                        | Vivitar brochure       |
-| Length and weight        | 36 mm and 126 g, serial-42 version     | AllPhotoLenses         |
-| Mounts                   | Canon FD, Nikon F, Olympus OM, Pentax K, Minolta SR, Konica AR, Contax/Yashica | AllPhotoLenses |
+| Item              | Value                                                                          | Source           |
+| ----------------- | ------------------------------------------------------------------------------ | ---------------- |
+| Construction      | 7 elements in 7 groups                                                         | Vivitar brochure |
+| Aperture range    | f/2.8 to f/16                                                                  | Vivitar brochure |
+| Diaphragm         | 6 blades, on the serial-42 version                                             | AllPhotoLenses   |
+| Closest focus     | 0.3 m from the film plane, at 1:7.5                                            | Vivitar brochure |
+| Angle of view     | 74°                                                                            | Vivitar brochure |
+| Filter thread     | 49 mm                                                                          | Both             |
+| Length and weight | 40 mm and 200 g                                                                | Vivitar brochure |
+| Length and weight | 36 mm and 126 g, serial-42 version                                             | AllPhotoLenses   |
+| Mounts            | Canon FD, Nikon F, Olympus OM, Pentax K, Minolta SR, Konica AR, Contax/Yashica | AllPhotoLenses   |
 
-The two sources give different lengths and weights, so they probably describe different versions. No confirmed introduction date was found. AllPhotoLenses says only that the lens was made for popular SLR systems of the 1970s and 1980s.
+The two sources give different lengths and weights, and Apotelyt lists a third pair, 38 mm and 281 g. They probably describe different versions. No confirmed introduction date was found. AllPhotoLenses says only that the lens was made for popular SLR systems of the 1970s and 1980s.
 
 ## Sources
 

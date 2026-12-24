@@ -78,6 +78,10 @@ Apotelyt lists other 28mm f/2.8 versions with 52 and 58 mm filters, so the name 
   - L5 has a square edge in Fig. 1 but was drawn with a slanted one, from 7.25 mm in front to 7.0 mm behind. A flat land on surface 10 now carries its rear face to 7.25 mm. The light at every field is unchanged.
   - `gapSagFrac` was lowered from 0.93 to 0.92, the smallest value to two decimals that admits the 7.0 mm radii.
   - The glass labels stand. A set from Hoya alone, with LAC11 for L2 and FDS3 for L5, matches the printed pairs equally well and moves the colour curves of Fig. 3 by no more than about 0.0006 mm, less than the plot can show.
+- 2026-12-24 final review:
+  - The share of the iris filled wide open is 83% at 21° and 71% at 29°. The notes had given 84% and 70%.
+  - The notes said that most of the power of L4 lies at its rear surface. All of it does, since the front surface diverges.
+  - Apotelyt's length and weight for the 49 mm lens, 38 mm and 281 g, were added.
 
 No radius, spacing, index or Abbe number was changed.
 
