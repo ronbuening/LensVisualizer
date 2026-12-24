@@ -114,8 +114,8 @@ const LENS_DATA = {
     { label: "6", R: 17.6025, d: 5, sd: 10.65 },
     { label: "STO", R: "flat", d: 2.5 },
     { label: "7", R: -90, d: 1.2, sd: 10.57, medium: 4 },
-    { label: "8", R: 25.3875, d: 9.975, sd: 12.56, medium: 5 },
-    { label: "9", R: -42.0375, d: 56.752, sd: 12.67 },
+    { label: "8", R: 25.3875, d: 9.975, sd: 12.6, medium: 5 },
+    { label: "9", R: -42.0375, d: 56.752, sd: 12.6 },
   ],
 
   focus: {

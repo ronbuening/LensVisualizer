@@ -13,7 +13,7 @@
 
 This prescription is a **probable** match for the first version of the Zuiko 7.5cm f/2.8, the lens of the Olympus Chrome Six II folding camera of 1948. No source that names the patent together with the lens was found, and no section drawing of the lens was found. The link rests on these points:
 
-1. **Construction.** The patent describes five elements in four groups. Camera-wiki reports that the Chrome Six II lens "is said to have five elements in four groups" and credits the count to Eiichi Sakurai of Olympus, in *Shashin Kōgyō* no. 78 (October 1958), p. 372, and to a Matsuzaki article in *Kurashikku Kamera Senka* no. 20. Those articles were read only through that page.
+1. **Construction.** The patent describes five elements in four groups. Camera-wiki reports that the Chrome Six II lens "is said to have five elements in four groups" and credits the count to Eiichi Sakurai of Olympus, in _Shashin Kōgyō_ no. 78 (October 1958), p. 372, and to a Matsuzaki article in _Kurashikku Kamera Senka_ no. 20. Those articles were read only through that page.
 2. **Aperture.** Both are f/2.8.
 3. **Timing.** The camera was released in 1948, in October according to one source, with a lens described as newly developed for it. Olympus filed the patent on 4 November 1948.
 4. **Field.** The patent states a 54° field. At 75 mm that is the diagonal of a 54 mm square, close to the 6×6 cm frame.
@@ -71,11 +71,11 @@ The cemented face is convex to the object, and the index rises by 0.108 across i
 
 ## Glass Identification
 
-| Glass | nd / νd printed | Catalog nd / νd | Elements | Use |
-|---|---|---|---|---|
-| N-SK10 (SCHOTT) | 1.6228 / 56.9 | 1.62278 / 56.98 | L1, L2, L5 | all positive elements |
-| F2 (SCHOTT) | 1.6200 / 36.3 | 1.62004 / 36.37 | L3 | flint negative |
-| KF3 (SUMITA) | 1.5145 / 54.7 | 1.51454 / 54.6 | L4 | low-index member of the rear pair |
+| Glass           | nd / νd printed | Catalog nd / νd | Elements   | Use                               |
+| --------------- | --------------- | --------------- | ---------- | --------------------------------- |
+| N-SK10 (SCHOTT) | 1.6228 / 56.9   | 1.62278 / 56.98 | L1, L2, L5 | all positive elements             |
+| F2 (SCHOTT)     | 1.6200 / 36.3   | 1.62004 / 36.37 | L3         | flint negative                    |
+| KF3 (SUMITA)    | 1.5145 / 54.7   | 1.51454 / 54.6  | L4         | low-index member of the rear pair |
 
 These are modern catalog equivalents. The patent names no glass and no supplier.
 
@@ -87,28 +87,28 @@ With these glasses the calculated G-line curve lies to the right of the d-line c
 
 The patent sets five conditions, with F the focal length of the whole lens. The example meets all of them. Values are for F = 100 mm, as printed.
 
-| Condition | Limits at F = 100 | Example |
-|---|---|---|
-| F/3 > R3 > F/4 | 33.3 to 25 | 29.27 |
-| F/4 > R6 > F/6 | 25 to 16.7 | 23.47 |
-| 1.5F > R7 > F/1.2 | 150 to 83.3 | 120.0 (magnitude; the table prints −120.0) |
-| F/2.5 > R8 > F/4 | 40 to 25 | 33.85 |
-| n5 − n4 > 0.1 | above 0.1 | 0.1083 |
+| Condition         | Limits at F = 100 | Example                                    |
+| ----------------- | ----------------- | ------------------------------------------ |
+| F/3 > R3 > F/4    | 33.3 to 25        | 29.27                                      |
+| F/4 > R6 > F/6    | 25 to 16.7        | 23.47                                      |
+| 1.5F > R7 > F/1.2 | 150 to 83.3       | 120.0 (magnitude; the table prints −120.0) |
+| F/2.5 > R8 > F/4  | 40 to 25          | 33.85                                      |
+| n5 − n4 > 0.1     | above 0.1         | 0.1083                                     |
 
 ## Aberrations Compared with the Patent
 
 The patent prints curves for spherical aberration (Fig. 2), field curvature (Fig. 3) and distortion (Fig. 4). The hand-drawn plots can be read to roughly 0.1 % of the focal length.
 
-| Quantity, % of f unless noted | Calculated | Read from the figure |
-|---|---|---|
-| Spherical aberration at f/4 | −0.63 | −0.54 |
-| Spherical aberration at f/3.5 | −0.57 | −0.64 |
-| Spherical aberration at f/2.8 | +0.46 | +0.50 |
-| Sagittal image surface at 20° | −1.08 | −0.72 |
-| Sagittal image surface at 26.5° | −0.69 | −0.70 |
-| Meridional image surface at 20° | −0.12 | +0.03 |
-| Meridional image surface at 26.5° | +1.01 | +0.92 |
-| Distortion at 26.6° (% of image height) | +0.55 | +0.62 |
+| Quantity, % of f unless noted           | Calculated | Read from the figure |
+| --------------------------------------- | ---------- | -------------------- |
+| Spherical aberration at f/4             | −0.63      | −0.54                |
+| Spherical aberration at f/3.5           | −0.57      | −0.64                |
+| Spherical aberration at f/2.8           | +0.46      | +0.50                |
+| Sagittal image surface at 20°           | −1.08      | −0.72                |
+| Sagittal image surface at 26.5°         | −0.69      | −0.70                |
+| Meridional image surface at 20°         | −0.12      | +0.03                |
+| Meridional image surface at 26.5°       | +1.01      | +0.92                |
+| Distortion at 26.6° (% of image height) | +0.55      | +0.62                |
 
 The largest difference is in the sagittal curve near 20°, which the figure draws flatter than the calculation. The text claims residual field aberrations of about 1 % or less at the 54° field and distortion of about 0.6 % or less. The calculated values are consistent with both statements.
 
@@ -123,7 +123,7 @@ The model is fixed at infinity. The patent prints no close-focus spacing and doe
 - **Iris.** The patent neither lists nor draws one. The model places it 5.0 mm behind L3, where the calculated field curves and distortion come closest to Figs. 3 and 4. The choice affects the meridional field curve most.
 - **Clear apertures.** None are printed. The model takes them from Fig. 1 at the scale of the drawn curvatures. The figure is a sketch: at that scale it draws the lens about 34.5 mm long instead of 29.2 mm. The two faces beside the iris are drawn too small for f/2.8 and are 0.5 and 0.3 mm larger in the model.
 - **Field.** The model covers the patent's 54°, an image height of 38.4 mm. The corner of a 56 mm square frame is 39.6 mm from the axis, or 27.7°, slightly beyond that field.
-- **Vignetting.** With these clear apertures the rims pass 84 % of the beam the iris would admit at 18° and 56 % at 27°. These figures depend on the measured rims and are not measurements of a camera.
+- **Vignetting.** With these clear apertures the rims pass 84 % of the beam the iris would admit at 18° and 55 % at 27°. These figures depend on the measured rims and are not measurements of a camera.
 - **Aperture scale.** The stops shown end at f/16 because no source for the camera's smallest stop was found.
 
 ## Design Heritage and Context
