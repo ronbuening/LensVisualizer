@@ -65,7 +65,7 @@ Sigma lists 23 elements in 18 groups, two FLD and one SLD element, 1.5–2.5 m c
 - The zoom table had 201 rows, 198 of them calculated. It now has 26, with the three printed rows unchanged.
 - The inventor, the glass names, element shapes, element focal lengths, cemented pairs and group brackets were missing and are filled in. The name and key follow Sigma's product name.
 - The gap allowance changed from 0.9635 to 0.97. It alters no surface or clear radius.
-- The f-number buttons start at the marketed f/2.8. The iris still opens to the printed f/2.92.
+- The f-number list starts at the marketed f/2.8. The iris opens only to the printed f/2.92, so that is the widest setting the page offers.
 - The 43.26 mm image diameter is twice the printed 21.63 mm image height.
 
 No printed radius, spacing, glass value, clear radius or back focus was changed.
