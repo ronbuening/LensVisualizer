@@ -99,4 +99,4 @@ SIGMA's [history page](https://www.sigma-global.com/en/history/) dates its produ
 | Year | Entry | Surface & Stop |
 | --- | --- | --- |
 | 2003 | APO 80–400mm F4.5–5.6 EX OS, SIGMA's first telephoto zoom with optical stabilization | [APO 80–400mm F4.5–5.6 EX OS](/lens/sigma-80-400mm-f45-56-ex-os) |
-| 2000 | APO 50–500mm F4–6.3 EX RF HSM, SIGMA's first 10× zoom to reach 500mm | [APO 50–500mm F4–6.3 EX RF HSM](/lens/sigma-apo-50-500mm-f4-63-ex-rf-hsm) |
+| 2000 | APO 50–500mm F4–6.3 EX RF HSM, which SIGMA calls the first 10× super-telephoto zoom in its EX series | [APO 50–500mm F4–6.3 EX RF HSM](/lens/sigma-apo-50-500mm-f4-63-ex-rf-hsm) |
