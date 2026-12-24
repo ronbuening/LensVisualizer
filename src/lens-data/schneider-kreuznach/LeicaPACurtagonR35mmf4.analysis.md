@@ -8,15 +8,15 @@ The catalog preserves the source index and Abbe coordinates. The following names
 |---|---|
 | 1 | N-SK16 spectral proxy (Schott; native e-line dense-crown coordinates; supplier unconfirmed) |
 | 2 | N-BK7 spectral proxy (Schott; native e-line borosilicate-crown coordinates; supplier unconfirmed) |
-| 3 | BASF7 spectral proxy (Schott; native e-line BaSF52-type coordinates; supplier unconfirmed) |
-| 4 | Unmatched (historical BaSF13-type e-line coordinate; no verified compatible catalog curve) |
+| 3 | BASF52 spectral proxy (Schott; native e-line barium dense-flint coordinates; supplier unconfirmed) |
+| 4 | BASF13 spectral proxy (Schott; native e-line barium dense-flint coordinates; supplier unconfirmed) |
 | 5 | BAFD14 spectral proxy (HOYA; native e-line BaSF14-type coordinates; supplier unconfirmed) |
 | 6 | N-SK16 spectral proxy (Schott; native e-line dense-crown coordinates; supplier unconfirmed) |
 | 7 | LAC13 spectral proxy (HOYA; native e-line lanthanum-crown coordinates; supplier unconfirmed) |
 
-Six of seven records now have native-e-line-compatible spectral proxies. Added historical HOYA BAFD14 from the official 2026-07-07 AGF for L5′. L4′ remains unresolved: the historical BaSF13 coordinate fit is not a verified catalog dispersion law.
+All seven records have native-e-line-compatible spectral proxies. The discontinued SCHOTT glasses BASF52 (1.70587 / 40.76) and BASF13 (1.70190 / 38.29) serve L3′ and L4′; each is within 0.00001 of the printed nₑ and about 0.1 of the printed νₑ. The discontinued HOYA BAFD14 serves L5′.
 
-Coefficient source: [HOYA official catalog including obsolete glasses, 2026-07-07](https://www.hoya-opticalworld.com/common/agf/HOYA20260707_include_obsolete.agf), checked 2026-10-17.
+Coefficient source for BAFD14: [HOYA official catalog including obsolete glasses, 2026-07-07](https://www.hoya-opticalworld.com/common/agf/HOYA20260707_include_obsolete.agf), checked 2026-10-17.
 
 
 ## Patent Reference and Design Identification
@@ -133,7 +133,7 @@ L2′ uses the lowest-index glass in the design. For a given surface power φ, t
 
 ### L3′ — Biconvex Positive (member III′)
 
-nₑ = 1.70586, νₑ = 40.87. Glass: BaSF52 (Schott, discontinued) — barium dense flint. f = +68.1 mm.
+nₑ = 1.70586, νₑ = 40.87. Glass: BaSF52 (Schott, discontinued) catalog equivalent, a barium dense flint; supplier unconfirmed. f = +68.1 mm.
 
 L3′ is the first member of R′. It is strongly collective (1.93 f); the patent notes that the first and last rear members of each disclosed system have focal lengths below 2 f (col. 6). It stands where the axial beam is near its widest.
 
@@ -141,7 +141,7 @@ Although positive, L3′ uses a flint-class glass (νₑ < 50). In the model it 
 
 ### L4′ — Positive Meniscus (member IV′)
 
-nₑ = 1.70189, νₑ = 38.38. Glass: BaSF13 (Schott, discontinued) — barium dense flint. f = +242.1 mm.
+nₑ = 1.70189, νₑ = 38.38. Glass: BaSF13 (Schott, discontinued) catalog equivalent, a barium dense flint; supplier unconfirmed. f = +242.1 mm.
 
 L4′ is the object-side meniscus of the stop group. It is weakly positive (6.88 f) and thick (6.262 mm, 17.79 patent units), convex to the object, and concave toward the stop through rA = r8′ = +18.547 mm.
 
@@ -197,7 +197,7 @@ Residuals use the metric √(Δnₑ² + (Δνₑ/50)²). The search was unseeded
 
 The unseeded search returns legacy Schott types for L3′, L4′, L5′ and L7′. This is consistent with a 1964 German design, but coordinate agreement does not identify the supplier or melt. For L7′ the coordinates cannot distinguish Schott, Ohara or Hoya.
 
-L4′ remains unresolved in the runtime catalog. The official HOYA catalog including obsolete glasses provides the BAFD14 dispersion curve used as a qualified L5′ proxy. The current 701411 barium flints resemble the L3′ glass but sit systematically 0.0003 low in nₑ, so they are equivalents rather than the source glass.
+In the runtime catalog, BASF52 and BASF13 from the legacy SCHOTT glass library supply the dispersion curves for L3′ and L4′. The official HOYA catalog including obsolete glasses provides the BAFD14 dispersion curve used as a qualified L5′ proxy. The current 701411 barium flints resemble the L3′ glass but sit systematically 0.0003 low in nₑ, so they are equivalents rather than the source glass.
 
 The palette has three parts:
 

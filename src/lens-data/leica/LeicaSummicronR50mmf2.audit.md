@@ -51,3 +51,16 @@ No new catalog entries were added. The issue is reference-line convention, not m
 - Evaluated US 4,123,144's L2 coordinate on the patent's e line and assigned J-BASF6 as a supplier-neutral
   ZBaF17/BaSF6-class spectral proxy.
 - The two LaF21-class elements remain unresolved because their e-line coordinate does not identify one supplier curve.
+
+## 2026-12-24 — L5 and L6 glass labels
+
+- L5 and L6 (printed nₑ 1.79227, νₑ 47.15) now name the discontinued Schott LaFN21, whose row was added to the catalog
+  today: Δnₑ −0.00001, Δνₑ +0.08. Both were `Unmatched` and traced from the Abbe number.
+- Other catalog curves fit the same pair: Sumita K-LaSFn16 (−0.00001 / +0.02), and within 0.0003 in index Ohara
+  S-LAH64, Hikari J-LASF014, Schott N-LAF21 and Hoya TAF4. All lie within 0.0022 in P_g,F. LaFN21 was chosen for its
+  maker family, since L1, L3 and L4 match Schott glasses. The label is a catalog equivalent and does not settle the
+  supplier, which was the 2026-08-21 reservation.
+- Axial colour against e moves by at most 0.027 mm: g goes from −0.010 to +0.009 mm near the axis and from +0.170 to
+  +0.197 mm at full pupil; C′ and F′ move by 0.009 mm or less.
+- The patent's Figs. 3–11 draw one line only (sagittal and tangential fans, a single curve on the axis), so they do not
+  test colour.

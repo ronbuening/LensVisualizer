@@ -86,7 +86,7 @@ L7 is the stronger of the two low-index positive relay elements in the middle of
 
 ### L8 - High-Index Negative Meniscus
 
-nd = 1.79504, νd = 28.4. Glass: Hikari J-LAFH3 class, close 795/284. f = -20.88 mm.
+nd = 1.79504, νd = 28.4. Glass: SCHOTT LAF9 (discontinued) catalog equivalent, 795/284; production supplier unspecified. f = -20.88 mm.
 
 L8 is the strongest individual element by absolute focal power. The front radius is extremely weak and the rear radius is strongly curved, so the element is nearly plano-concave in optical effect. It is the negative element embedded among the rear positives and is essential to the Sonnar-type correction strategy.
 
@@ -120,7 +120,7 @@ All 11 stored material pairs match the Example 8 table (PDF p. 22), independentl
 | 805/255 | Schott SF6 / Ohara S-TIH6 | 1.80518 | 25.5 | L4, L5b | Dense flint achromatizing partner |
 | 532/489 | Ohara S-TIL6 / LLF6 class | 1.53172 | 48.9 | L5a | Positive member of cemented L5 |
 | 501/565 | K10 class | 1.50137 | 56.5 | L6, L7, L9b | Low-index positives for Petzval balance |
-| 795/284 | Hikari J-LAFH3 class | 1.79504 | 28.4 | L8 | Strong high-index negative rear element |
+| 795/284 | SCHOTT LAF9 (discontinued) catalog equivalent | 1.79504 | 28.4 | L8 | Strong high-index negative rear element |
 | 465/658 | HOYA FC3 catalog equivalent | 1.46450 | 65.8 | L9a | Low-dispersion split rear positive |
 
 The major chromatic pattern is the patent's Abbe-number inversion in the diverging group. L1 and L3 are negative elements with higher Abbe numbers than the positive L2 and L4 elements. That arrangement is used to suppress chromatic aberration of magnification and chromatic field-curvature mismatch at the wide end. The rear group then uses the L5 cemented doublet for axial color and uses low-index positive elements around a high-index negative L8 to keep the Petzval sum near zero.
@@ -198,4 +198,4 @@ Semi-diameters are inferred. Fresh inspection of Figure 8 (PDF p. 5) supports a 
 - Schott glass datasheets for F5 and SF6.
 - Ohara glass datasheets for S-TIM5, S-TIH6, S-TIL6, and S-LAH65V-class comparison.
 - Hoya catalog/cross-reference data for M-TAF1-class comparison.
-- Hikari glass data for J-LAFH3-class comparison.
+- Schott legacy glass data for the discontinued LAF9.
