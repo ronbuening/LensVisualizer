@@ -85,6 +85,7 @@ export interface PublishedFocusStation {
 
 export type PublishedStationLimitKind =
   | "single-prescription"
+  | "focus-fixed"
   | "no-focus-travel"
   | "no-published-focus"
   | "focus-infinity-only"
@@ -93,7 +94,8 @@ export type PublishedStationLimitKind =
 /** Why a lens offers fewer published stations than its sliders suggest. */
 export interface PublishedStationLimit {
   kind: PublishedStationLimitKind;
-  text: string;
+  /** What the only prescription was read from, for `single-prescription`; absent when the lens records none. */
+  source?: LensSourceKind;
 }
 
 export interface PublishedStationAvailability {
@@ -107,13 +109,6 @@ export interface PublishedStationAvailability {
   /** Set for a host + converter system: stations are the host's, focal lengths and f-numbers are computed. */
   composed: { teleconverterName: string; hostName: string } | null;
 }
-
-/** How the single-prescription note names a lens's source; "source" when the lens records none. */
-const SINGLE_PRESCRIPTION_SOURCE: Readonly<Record<LensSourceKind, string>> = {
-  patent: "patent",
-  "maker-document": "maker-document",
-  literature: "literature",
-};
 
 /* ── Grid from lens data ── */
 
@@ -351,24 +346,23 @@ export function publishedStationAvailability(L: RuntimeLens): PublishedStationAv
 
   const limits: PublishedStationLimit[] = [];
   if (stationCount === 1) {
-    const sourceKind = sourceDocumentKind(L.source.source);
-    const source = sourceKind ? SINGLE_PRESCRIPTION_SOURCE[sourceKind] : "source";
-    limits.push({ kind: "single-prescription", text: `Single ${source} prescription — no other tabulated positions` });
+    const source = sourceDocumentKind(L.source.source);
+    limits.push({ kind: "single-prescription", ...(source ? { source } : {}) });
   }
   if (maxFocusStationCount === 0) {
-    limits.push({ kind: "no-published-focus", text: "No focus position is certified as source-tabulated" });
+    limits.push({ kind: "no-published-focus" });
   } else if (maxFocusStationCount === 1 && !isFiniteOnlyFocus(L)) {
     limits.push(
       getGroupMovementAvailability(L).focus
         ? /* Absence of a flag cannot tell a reconstructed close-focus row from one not yet reviewed. */
-          { kind: "focus-infinity-only", text: "No close-focus position is certified as source-tabulated" }
-        : { kind: "no-focus-travel", text: "Focus travel is not modeled" },
+          { kind: "focus-infinity-only" }
+        : { kind: "no-focus-travel" },
     );
   } else if (isFixedFocus(L)) {
-    limits.push({ kind: "no-focus-travel", text: "Focus is fixed" });
+    limits.push({ kind: "focus-fixed" });
   }
   if (L.isZoom && grid.zoom.length === 1) {
-    limits.push({ kind: "single-zoom-station", text: "The source tabulates one zoom position" });
+    limits.push({ kind: "single-zoom-station" });
   }
 
   const converter = L.attachedTeleconverter;

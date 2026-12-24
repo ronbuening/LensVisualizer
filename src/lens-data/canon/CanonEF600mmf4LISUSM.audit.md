@@ -2,50 +2,16 @@
 
 Patent: US 6,115,188 A, Numerical Example 22 / Figure 85
 
-## 2026-08-20 - Patent-figure, identity, and glass audit
+## Historical audits prior to 2026-09-25
 
-### Semi-diameter review
+The August reviews of US 6,115,188 A, Example 22, Figure 85 (PDF p. 56) retained the caps.
+The conflicting L1a readings of 72.9 and 65.6 mm did not justify changing 77 mm. Rear labels
+obscure several rims. The remaining usable rear measurements were within about 18%.
+Source-based element labels replaced numerical tags. The two UD and one fluorite positions
+are inferred, with vendor-neutral spectral proxies. The example supplies no partial dispersion.
+L2 moves 18.829163964 mm imageward to the modeled 5.5 m position. L1 and L3 stay fixed.
 
-- Inspected PDF page 56, Figure 85, at 600 dpi after rotating the vertical optical axis and excluding the omitted front
-  protection glass and rear filter:
-  `npm run audit:patent-figure -- src/lens-data/canon/CanonEF600mmf4LISUSM.data.ts patents/US6115188.pdf 56 0.15,0.39,0.69,0.76 --rot90 --axis=0.578 --dpi=600`.
-- Reliable optical-rim rows agree with the modeled silhouette: L1b is about 57.3 mm versus 60.5-63.8 mm, L2 is
-  31.3 mm versus 33.0 mm, and L3a is 19.4 mm versus 20.0 mm. The front L1a ENV/RIM readings disagree at
-  72.9/65.6 mm versus 77.0 mm, so they do not support a change.
-- Figure labels and subunit brackets contaminate several rear automated rows. The uncontaminated rear optical rims are
-  within about 18% of the modeled values, below the strong-evidence threshold.
-- Retained all surface and stop semi-diameters. The image-circle floor reports zero undersized surfaces and the surface
-  validator reports no geometry errors.
-
-### Glass classification
-
-- Numerical Example 22 publishes d-line index/Abbe coordinates but no production glass suppliers.
-- Retained vendor-neutral coordinate-class labels and all 15 compatible Sellmeier curves. No new catalog row or
-  source-defensible production-material identity was needed for this generation.
-- The lens remains 15/15 strict Sellmeier and trusted-chromatic covered with no coordinate mismatch.
-
-### Identity and metadata
-
-- Verified the display name `CANON EF 600mm f/4 L IS USM` against Canon's official product identity and the repository's
-  spacing policy.
-- Normalized the structured assignee to the repository-wide `Canon Inc.` spelling; the analysis retains the patent's
-  printed Canon Kabushiki Kaisha wording.
-
-## 2026-08-21 - Diagram-label and movement follow-up
-
-### Patent-figure review
-
-- Re-inspected Figure 85 at 600 dpi against the site screenshot. Optical rims remain within the accepted figure-reading
-  uncertainty, so no semi-diameter change is supported.
-- Replaced numeric element tags with the source-derived L1a/L1b/L1c/L2/L3a/L3b/L3c element identifiers already used
-  by the prescription analysis.
-
-### Glass and motion metadata
-
-- Added inferred special-dispersion tags to the two production-correlated UD positions and the fluorite-coordinate
-  position. No `dPgF` was invented because Example 22 publishes no partial-dispersion row.
-- Confirmed that L2 translates 18.829163964 mm imageward from infinity to the modeled 5.5 m state, while L1/L3 remain
-  fixed. This prime lens has no zoom travel.
+[Detailed source readings and superseded decisions](https://github.com/ronbuening/LensVisualizer/blob/aa4fb6b789ad30f0f2c2986e555d946498cca5cc/src/lens-data/canon/CanonEF600mmf4LISUSM.audit.md#L5-L49)
 
 ## 2026-09-25 — MTF image-plane census
 
@@ -204,3 +170,43 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | L3c cemented negative | 1.846658 / 23.9 | PBH53 | -0.000000 | -0.014 |
 
 The other medium has no exact catalog match and stays `Unmatched`: Drop-in filter FL (1.51633 / 64.4).
+
+## 2026-12-22 — R32, defer
+
+US 6,115,188 A, Numerical Example 22. R32 is the FC beyond the integral filter. Use this example’s 64.77 mm
+leg independently of the shorter siblings. No aperture can be transferred from their diagrams.
+
+Wide-open exact traces at 64.77 mm after S31 give peak sampled axial / all-field radii of 4.64 / 19.49 mm.
+Illustrative circular limits of 17.03 / 17.85 mm reject at most 55.7% / 33.0% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — R32 source check
+
+[US 6,115,188 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6115188), Fig. 85 and
+Numerical Example 22 (PDF 56, 78–79). FC about 18.8 mm. FC is 64.77 mm after R31 and 39.01 mm before IP. The
+integral filter stays fixed. The 300 px crop gives about 97 px across the tips and 102 px to IP. Allow at
+least ±1 mm. A similar appearance across the three focal lengths cannot supply an exact opening.
+
+## 2026-12-23 — Fixed stop FC at R32, adopted
+
+Split the space behind FL at R32: 64.77 mm to FC, then 39.01 mm to the image. FC takes `sd: 19`.
+
+[US 6,115,188 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6115188), Numerical Example 22
+(PDF 79), prints both spacings. Fig. 85 (PDF 56) draws and labels FC. Column 32, item (c-10), calls for “a fixed stop …
+in the air space between the rearmost lens surface and the image plane.” The size is not printed, so it comes from
+the drawn opening. The iris strokes SP in the same figure supply a check on scale.
+
+| Figure (lens) | FC from image, mm | SP half gap, px | FC half gap, px | FC by the iris, mm | FC by axial scale, mm |
+|---|---:|---:|---:|---:|---:|
+| 88 (EF 400mm f/2.8 L IS) | 38.95 | 120.5 | 116.0 | 19.2 | 18.9 |
+| 87 (EF 500mm f/4 L IS) | 38.94 | 101.0 | 111.5 | 19.6 | 19.0 |
+| 85 (EF 600mm f/4 L IS) | 39.01 | 99.5 | 94.5 | 19.0 | 18.5 |
+
+FC stands 39 mm before the film in all three lenses, about 5 mm inside the EF flange, and the six readings average
+19.0 mm (18.5–19.6 mm). One stroke pixel is 0.16–0.20 mm. A shared rear baffle is the simplest reading, so the three
+prescriptions use one radius. The figures are not dimensioned. A measured rear baffle would settle the last 0.5 mm.
+
+The stop acts only at the edge of the field. At infinity it leaves the sampled pupil unchanged through 90% of the
+21.63 mm height and lowers the corner from 0.436 to 0.408 of the iris area, and corner illumination from 0.435 to 0.407. At the
+closest focus, traced from the finite object, the corner falls from 0.424 to 0.392. At 30 lp/mm the corner S/T moves from .883/.768 to .888/.754 against .90/.66 read from Canon's archived
+full-aperture chart. The other compared heights do not move. Vertices, iris, image plane and drawing paths are unchanged, and no state loses axial light.

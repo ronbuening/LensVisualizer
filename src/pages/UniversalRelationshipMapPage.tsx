@@ -48,32 +48,30 @@ import {
   type UniversalMapView,
   UNIVERSAL_VIEWS,
 } from "../utils/state/universalMapUrl.js";
+import { msg } from "../i18n/mapMsg.js";
 
 const { graph: UNIVERSAL_GRAPH, insights: INSIGHTS } = getRelationshipCatalog();
 const UNIVERSAL_NODE_IDS = new Set(UNIVERSAL_GRAPH.nodes.map((node) => node.id));
 const STATS: readonly (readonly [number, string])[] = [
-  [SUMMARY_KEYS.length, "catalog lenses"],
-  [UNIVERSAL_GRAPH.stats.patents, "patents"],
-  [UNIVERSAL_GRAPH.stats.lenses, "non-patent models"],
-  [UNIVERSAL_GRAPH.stats.authors, "inventors"],
-  [UNIVERSAL_GRAPH.stats.assignees, "assignees"],
-  [UNIVERSAL_GRAPH.stats.corporateRelationships, "corporate links"],
-  [UNIVERSAL_GRAPH.stats.components, "connected networks"],
+  [SUMMARY_KEYS.length, msg("maps.stats.lenses")],
+  [UNIVERSAL_GRAPH.stats.patents, msg("maps.stats.patents")],
+  [UNIVERSAL_GRAPH.stats.lenses, msg("maps.stats.models")],
+  [UNIVERSAL_GRAPH.stats.authors, msg("maps.stats.inventors")],
+  [UNIVERSAL_GRAPH.stats.assignees, msg("maps.stats.assignees")],
+  [UNIVERSAL_GRAPH.stats.corporateRelationships, msg("maps.stats.corporate")],
+  [UNIVERSAL_GRAPH.stats.components, msg("maps.stats.networks")],
 ];
 // One row when the cards fit; otherwise balanced rows (4 + 3), with labels free to wrap.
-// Collapsed phone summary; non-breaking spaces keep each count with its noun when the line wraps.
+// Collapsed phone summary.
 const STAT_SUMMARY = [
-  [SUMMARY_KEYS.length, "lenses"],
-  [UNIVERSAL_GRAPH.stats.patents, "patents"],
-  [UNIVERSAL_GRAPH.stats.authors, "inventors"],
-  [UNIVERSAL_GRAPH.stats.assignees, "assignees"],
-]
-  .map(([value, noun]) => `${value}\u00a0${noun}`)
-  .join(" · ");
+  msg("maps.statLine.lenses", { count: SUMMARY_KEYS.length }),
+  msg("maps.statLine.patents", { count: UNIVERSAL_GRAPH.stats.patents }),
+  msg("maps.statLine.inventors", { count: UNIVERSAL_GRAPH.stats.authors }),
+  msg("maps.statLine.assignees", { count: UNIVERSAL_GRAPH.stats.assignees }),
+].join(" · ");
 const STAT_MIN_WIDTH = 112;
 const STAT_GAP = 9;
-const NETWORK_NOTE =
-  "Soft halos group hub neighborhoods; dashed boxes mark disconnected networks. Pinch or scroll to zoom, drag to pan, and select any node for details. Double-click the overview to zoom in on that spot. Hub names stay labeled; more labels appear as you zoom in.";
+const NETWORK_NOTE = msg("maps.universal.note");
 // Two lines of intro on phones, so the map starts closer to the top of the screen.
 const CLAMPED_INTRO: CSSProperties = {
   display: "-webkit-box",
@@ -205,31 +203,31 @@ export default function UniversalRelationshipMapPage() {
     [selectedNodeId],
   );
   const canonicalURL = canonicalPageUrl("/relationships/universal");
-  const seoDescription = `Explore the complete ${SITE_NAME} patent network, including every represented inventor, assignee, source patent, and sourced corporate lineage connection.`;
+  const seoDescription = msg("maps.universal.description");
 
   return (
     <StaticPageShell
       breadcrumbs={[
-        { label: "Home", to: "/" },
-        { label: "Relationship map", to: "/relationships" },
-        { label: "Universal map" },
+        { label: msg("nav.home"), to: "/" },
+        { label: msg("maps.breadcrumb"), to: "/relationships" },
+        { label: msg("maps.universal.breadcrumb") },
       ]}
       seo={
         <SEOHead
-          title={`Universal Patent Relationship Map — ${SITE_NAME}`}
+          title={`${msg("maps.universal.title")} — ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={canonicalURL}
           jsonLd={[
             collectionPageJsonLd({
-              name: "Universal Patent Relationship Map",
+              name: msg("maps.universal.title"),
               description: seoDescription,
               url: canonicalURL,
               route: "/relationships/universal",
             }),
             breadcrumbJsonLd([
-              { name: "Home", url: `${SITE_URL}/` },
-              { name: "Relationship map", url: canonicalPageUrl("/relationships") },
-              { name: "Universal map", url: canonicalURL },
+              { name: msg("nav.home"), url: `${SITE_URL}/` },
+              { name: msg("maps.breadcrumb"), url: canonicalPageUrl("/relationships") },
+              { name: msg("maps.universal.breadcrumb"), url: canonicalURL },
             ]),
           ]}
         />
@@ -276,7 +274,7 @@ export default function UniversalRelationshipMapPage() {
         const noteStyle: CSSProperties = { color: t.label, fontSize: "0.72rem", lineHeight: 1.5 };
         return (
           <>
-            <h1 style={H1_STYLE}>Universal Relationship Map</h1>
+            <h1 style={H1_STYLE}>{msg("maps.universal.heading")}</h1>
             <p
               id={introId}
               style={{
@@ -288,12 +286,7 @@ export default function UniversalRelationshipMapPage() {
                 ...(phone && !introOpen ? CLAMPED_INTRO : {}),
               }}
             >
-              Explore the entire catalog through the original network, a summary of its hub neighborhoods, connection
-              tracing, inventor affiliations, company bridges, a comparison matrix, company chords, and patent evidence
-              lanes. Patents connect their inventors and assignees; dated corporate records reconnect historical company
-              names. Non-patent models connect to the issuer of their manufacturer document or, failing that, their
-              explicit catalog maker grouping. Models reconstructed from published literature are not drawn. A
-              neighborhood halo does not imply corporate ownership.
+              {msg("maps.universal.intro")}
             </p>
             {phone && (
               <button
@@ -303,13 +296,13 @@ export default function UniversalRelationshipMapPage() {
                 onClick={() => setIntroOpen((open) => !open)}
                 style={{ ...textButton(t), display: "block", marginBottom: "0.6rem" }}
               >
-                {introOpen ? "Less" : "More"}
+                {introOpen ? msg("maps.universal.less") : msg("maps.universal.more")}
               </button>
             )}
 
             <div ref={statsLayout.ref} style={{ marginBottom: "1rem" }}>
               <CompactSection
-                title="Catalog"
+                title={msg("maps.stats.title")}
                 summary={STAT_SUMMARY}
                 expanded={statsExpanded}
                 onToggle={() => setStatsOpen(!statsExpanded)}
@@ -322,18 +315,18 @@ export default function UniversalRelationshipMapPage() {
             <ClientOnly
               fallback={
                 <div style={{ ...panelCard(t), padding: "2rem", color: t.muted, textAlign: "center" }}>
-                  Preparing the universal relationship map…
+                  {msg("maps.universal.loading")}
                 </div>
               }
             >
               <PanelErrorBoundary lensKey="universal-relationship-map">
                 <div ref={viewChoicesRef} style={{ scrollMarginTop: STICKY_NAV_SCROLL_MARGIN }}>
                   <ViewChoices
-                    views={UNIVERSAL_VIEWS}
+                    views={UNIVERSAL_VIEWS.map((id) => [id, msg(`maps.view.${id}`)] as const)}
                     value={explore.view}
                     onChange={(view) => changeExplore({ ...explore, view })}
                     theme={t}
-                    label="Relationship map views"
+                    label={msg("maps.viewsUniversal")}
                   />
                 </div>
                 <UniversalMapSearch graph={UNIVERSAL_GRAPH} theme={t} onSelectNode={focusNode} />
@@ -347,7 +340,8 @@ export default function UniversalRelationshipMapPage() {
                         onClick={() => setNetworkNoteOpen((open) => !open)}
                         style={textButton(t)}
                       >
-                        How to use the map <span aria-hidden="true">{networkNoteOpen ? "\u25B4" : "\u25BE"}</span>
+                        {msg("maps.universal.howTo")}{" "}
+                        <span aria-hidden="true">{networkNoteOpen ? "\u25B4" : "\u25BE"}</span>
                       </button>
                       <p id={networkNoteId} hidden={!networkNoteOpen} style={{ ...noteStyle, margin: "0.2rem 0 0" }}>
                         {NETWORK_NOTE}

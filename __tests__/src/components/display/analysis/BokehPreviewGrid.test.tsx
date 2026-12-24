@@ -164,7 +164,7 @@ describe("BokehPreviewGrid", () => {
       />,
     );
 
-    expect(screen.getByText("3.6 deg")).toBeTruthy();
+    expect(screen.getByText("3.6°")).toBeTruthy();
     expect(screen.getByText("Reference pair incomplete")).toBeTruthy();
     expect(screen.getByText("Sampling did not converge")).toBeTruthy();
     expect(screen.getByText("Brightness unavailable")).toBeTruthy();

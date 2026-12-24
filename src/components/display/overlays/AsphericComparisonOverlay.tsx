@@ -23,6 +23,8 @@ import { sag, conicPolySag } from "../../../optics/geometry.js";
 import type { AsphericCoefficients, ElementData, RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import { textRun } from "../../../utils/text.js";
+import { elementLabelTerm } from "../../../i18n/elementTerms.js";
+import { msg, splitMsg } from "../../../i18n/viewerMsg.js";
 
 interface AsphericComparisonOverlayProps {
   L: RuntimeLens;
@@ -212,11 +214,7 @@ export default function AsphericComparisonOverlay({ L, info, theme: t }: Aspheri
 
   /* ── No aspheric surfaces (defensive) ── */
   if (surfaces.length === 0) {
-    return (
-      <div style={{ padding: 16, color: t.muted, fontSize: 12 }}>
-        This element has no aspheric surfaces. Nothing to compare.
-      </div>
-    );
+    return <div style={{ padding: 16, color: t.muted, fontSize: 12 }}>{msg("diagram.asphere.none")}</div>;
   }
 
   /* ── Styles ── */
@@ -250,6 +248,8 @@ export default function AsphericComparisonOverlay({ L, info, theme: t }: Aspheri
     fontFamily: "monospace",
   };
 
+  const [helpBeforeFactor, helpAfterFactor] = splitMsg("diagram.asphere.help", "factor", {});
+
   return (
     <div
       style={{
@@ -261,7 +261,7 @@ export default function AsphericComparisonOverlay({ L, info, theme: t }: Aspheri
     >
       <div style={headerStyle}>
         <span style={{ fontSize: 14, fontWeight: 700, color: t.title }}>
-          {textRun(info.label, " · Aspheric departure")}
+          {msg("diagram.asphere.title", { element: elementLabelTerm(info.label).text })}
         </span>
         <span style={{ fontSize: 11, color: t.muted }}>{surfaces.map((s) => `S${s.label}`).join(" · ")}</span>
       </div>
@@ -270,14 +270,14 @@ export default function AsphericComparisonOverlay({ L, info, theme: t }: Aspheri
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "center", marginBottom: 8 }}>
         <div style={{ display: "flex", gap: 4 }}>
           <button onClick={() => setMode("base")} style={segBtn(mode === "base")}>
-            Base sphere (R)
+            {msg("diagram.asphere.base")}
           </button>
           <button onClick={() => setMode("bestFit")} style={segBtn(mode === "bestFit")}>
-            Best-fit sphere
+            {msg("diagram.asphere.bestFit")}
           </button>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 6, flex: "1 1 220px", minWidth: 200 }}>
-          <span style={{ fontSize: 10, color: t.propLabel }}>Exaggeration</span>
+          <span style={{ fontSize: 10, color: t.propLabel }}>{msg("diagram.asphere.exaggeration")}</span>
           <input
             type="range"
             min={0}
@@ -424,29 +424,31 @@ export default function AsphericComparisonOverlay({ L, info, theme: t }: Aspheri
                 R<sub>sphere</sub> = <span style={{ color: t.value }}>{R_sphere.toFixed(3)}</span> mm
               </span>
               <span>
-                peak <span style={{ color: t.value }}>{textRun(peakUm.toFixed(2), " μm")}</span>
-                {"  ·  "}rms <span style={{ color: t.value }}>{textRun(rmsUm.toFixed(2), " μm")}</span>
+                {msg("diagram.asphere.peak")}{" "}
+                <span style={{ color: t.value }}>{textRun(peakUm.toFixed(2), " μm")}</span>
+                {"  ·  "}
+                {msg("diagram.asphere.rms")} <span style={{ color: t.value }}>{textRun(rmsUm.toFixed(2), " μm")}</span>
               </span>
             </div>
           );
         })}
         <div style={{ marginLeft: "auto", display: "flex", gap: 4, alignItems: "center" }}>
           <span style={{ marginRight: 4 }}>{textRun(zoom.state.zoom.toFixed(1), "×")}</span>
-          <button onClick={zoom.zoomOut} style={zoomBtn} aria-label="zoom out">
+          <button onClick={zoom.zoomOut} style={zoomBtn} aria-label={msg("diagram.asphere.zoomOut")}>
             −
           </button>
-          <button onClick={zoom.reset} style={zoomBtn} aria-label="reset zoom">
+          <button onClick={zoom.reset} style={zoomBtn} aria-label={msg("diagram.asphere.zoomReset")}>
             0
           </button>
-          <button onClick={zoom.zoomIn} style={zoomBtn} aria-label="zoom in">
+          <button onClick={zoom.zoomIn} style={zoomBtn} aria-label={msg("diagram.asphere.zoomIn")}>
             +
           </button>
         </div>
       </div>
       <div style={{ marginTop: 6, fontSize: 9.5, color: t.muted, lineHeight: 1.4 }}>
-        Solid line: aspheric (true). Dashed: spherical replacement, displayed with{" "}
-        <span style={{ color: t.value }}>{textRun(exag, "×")}</span> departure exaggeration. Click anywhere to read the
-        true Δsag. Scroll/drag to zoom and pan.
+        <span>{helpBeforeFactor}</span>
+        <span style={{ color: t.value }}>{textRun(exag, "×")}</span>
+        <span>{helpAfterFactor}</span>
       </div>
     </div>
   );

@@ -1,7 +1,8 @@
 /**
  * errorBeacon — lightweight production error telemetry via GoatCounter events.
  *
- * Reports runtime errors as synthetic GoatCounter events under `/_error/<key>`
+ * Reports runtime errors as synthetic GoatCounter events under `/_error/<key>`,
+ * or `/_error/<language>/<key>` on the site's own translations,
  * so error rates and offending lens keys become visible in the existing
  * analytics dashboard without new infrastructure. Messages are sanitized
  * (URLs, emails, and long opaque tokens stripped) and truncated before
@@ -10,6 +11,9 @@
  * beacons are deduped and capped per session so a render loop cannot flood
  * analytics.
  */
+
+import { localePrefix } from "../i18n/locales.js";
+import { LOCALE } from "../i18n/pageLocale.js";
 
 const MAX_MESSAGE_LENGTH = 120;
 const MAX_KEY_LENGTH = 60;
@@ -155,7 +159,7 @@ export function reportErrorBeacon(
   if (typeof window === "undefined") return;
   flushPendingBeacons();
   const anonymous = telemetryId !== undefined;
-  const path = `/_error/${errorBeaconKey(anonymous ? telemetryId : lensKey || source)}`;
+  const path = `/_error${localePrefix(LOCALE)}/${errorBeaconKey(anonymous ? telemetryId : lensKey || source)}`;
   if (sentPaths.has(path) || pendingBeacons.has(path)) return;
   if (sentPaths.size + pendingBeacons.size >= MAX_BEACONS_PER_SESSION) return;
 

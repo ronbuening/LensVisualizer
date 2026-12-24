@@ -63,7 +63,7 @@ describe("optical path section availability", () => {
       ...apertureAt(L, 0),
     });
     for (const compute of [context.computeSphericalAberration, context.computeFieldCurvatureBundle]) {
-      expect(compute).toThrow("This analysis section is not available for a centrally obstructed stop yet.");
+      expect(compute).toThrow("obstructed-stop");
     }
     const result = computeAnalysisResult(context, "computeComaAnalysis");
     expect(result.meridionalComa?.reference).toBe("annulus-pair");

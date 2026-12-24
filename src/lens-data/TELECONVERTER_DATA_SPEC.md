@@ -83,6 +83,9 @@ plate and a host that folds it into its back focus resolve to the same system:
 
 - Junction gap = host back focus (air) − `masterImageDistanceMm`. It replaces the host's last gap in every focus,
   zoom and aberration-control state.
+- A fixed air stop at the rear of the host can stand behind the converter's first vertex. When every converter rim is
+  smaller than its opening, the glass passes through the ring, so the composed system leaves the stop out and closes
+  its gap. A wider converter fails the clearance rule below.
 - Final gap = converter back focus (air) − the host plates behind the converter (air). The converter's own
   `rearPlates` only convert its authored last gap and are never emitted.
 

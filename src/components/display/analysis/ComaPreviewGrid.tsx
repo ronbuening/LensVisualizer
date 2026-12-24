@@ -12,6 +12,8 @@ import type { ReactNode } from "react";
 import type { ComaPreviewFieldResult, ComaPreviewResult } from "../../../optics/analysis.js";
 import type { ComaPointCloudPreviewFieldResult, ComaPointCloudPreviewResult } from "../../hooks/analysisTransport.js";
 import type { Theme } from "../../../types/theme.js";
+import { msg } from "../../../i18n/viewerMsg.js";
+import { fieldFractionLabel } from "./fieldLabel.js";
 
 interface ComaPreviewGridProps {
   result: ComaPreviewResult | ComaPointCloudPreviewResult;
@@ -192,10 +194,12 @@ export function comaExclusionLabels({
     unaimedSampleCount === undefined
   )
     return null;
-  const unaimed = unaimedSampleCount > 0 ? ` · ${unaimedSampleCount} unaimed` : "";
+  const lost = { stray: straySampleCount, clipped: clippedSampleCount + blockedSampleCount };
   return [
-    `${obstructedSampleCount} obstructed / ${sampleCount}`,
-    `${straySampleCount} off-path · ${clippedSampleCount + blockedSampleCount} clipped${unaimed}`,
+    msg("coma.tile.obstructed", { count: obstructedSampleCount, total: sampleCount }),
+    unaimedSampleCount > 0
+      ? msg("coma.tile.offPathUnaimed", { ...lost, unaimed: unaimedSampleCount })
+      : msg("coma.tile.offPath", lost),
   ];
 }
 
@@ -226,12 +230,12 @@ function renderMeridionalTile(
     <TileShell
       key={field.label}
       geometry={geometry}
-      label={field.label}
-      angleLabel={field.usable ? `${field.fieldAngleDeg.toFixed(1)}°` : "Unavailable"}
+      label={fieldFractionLabel(field.fieldFraction)}
+      angleLabel={field.usable ? `${field.fieldAngleDeg.toFixed(1)}°` : msg("charts.unavailableTile")}
       footerLines={
         field.reference === "annulus-pair"
-          ? ["Annulus-referenced", "image height (mm)"]
-          : ["Chief-ray-centered", "image height (mm)"]
+          ? [msg("coma.tile.annulus"), msg("coma.tile.height")]
+          : [msg("coma.tile.chief"), msg("coma.tile.height")]
       }
       t={t}
     >
@@ -306,7 +310,7 @@ function renderMeridionalTile(
         </>
       ) : (
         <text x={zeroX} y={zeroY + 3} textAnchor="middle" fill={t.muted} fontSize={8.5} fontFamily="inherit">
-          Insufficient data
+          {msg("charts.insufficientData")}
         </text>
       )}
     </TileShell>
@@ -379,10 +383,12 @@ function renderPointCloudTile(
     <TileShell
       key={field.label}
       geometry={geometry}
-      label={field.label}
-      angleLabel={field.usable ? `${field.fieldAngleDeg.toFixed(1)}°` : "Unavailable"}
+      label={fieldFractionLabel(field.fieldFraction)}
+      angleLabel={field.usable ? `${field.fieldAngleDeg.toFixed(1)}°` : msg("charts.unavailableTile")}
       footerLines={
-        style === "traced" ? (exclusions ?? ["Traced real-ray", "spot footprint"]) : ["Schematic", "coma sketch"]
+        style === "traced"
+          ? (exclusions ?? [msg("coma.tile.traced1"), msg("coma.tile.traced2")])
+          : [msg("coma.tile.schematic1"), msg("coma.tile.schematic2")]
       }
       centerFooterOnTile={exclusions !== null}
       t={t}
@@ -461,7 +467,7 @@ function renderPointCloudTile(
         </>
       ) : (
         <text x={zeroX} y={zeroY + 3} textAnchor="middle" fill={t.muted} fontSize={8.5} fontFamily="inherit">
-          Insufficient data
+          {msg("charts.insufficientData")}
         </text>
       )}
     </TileShell>
@@ -486,9 +492,9 @@ export default function ComaPreviewGrid({
         <title>
           {pointCloudStyle === "traced"
             ? annular
-              ? "Annulus-referenced real-ray spot footprint grid. Each tile plots the transmitted samples on a shared square spot scale."
-              : "Chief-ray-referenced real-ray spot footprint grid. Each tile traces a fixed circular pattern of real-stop positions and plots tangential and sagittal image heights relative to the chief ray on a shared square spot scale."
-            : "Schematic coma comparison grid. Each tile converts the traced spot extent into a normalized textbook-style coma sketch on the same shared square spot scale."}
+              ? msg("coma.grid.tracedAnnulus")
+              : msg("coma.grid.traced")
+            : msg("coma.grid.schematic")}
         </title>
         {pointCloudResult.fields.map((field, index) =>
           renderPointCloudTile(field, index, pointCloudResult.sharedSpotHalfRangeMm, t, pointCloudStyle),
@@ -499,21 +505,39 @@ export default function ComaPreviewGrid({
           <MultiLineText
             x={12}
             y={-2}
-            lines={["Crosshair", annular ? "annulus reference" : "chief-ray ref."]}
+            lines={[msg("coma.key.crosshair"), annular ? msg("coma.key.annulus") : msg("coma.key.chief")]}
             fill={t.muted}
             fontSize={7.5}
           />
           <path d={diamondPath(0, 12, 2.6)} fill={t.panelBg} stroke={t.label} strokeWidth={0.9} />
-          <MultiLineText x={12} y={10} lines={["Diamond", "centroid"]} fill={t.muted} fontSize={7.5} />
+          <MultiLineText
+            x={12}
+            y={10}
+            lines={[msg("coma.key.diamond"), msg("coma.key.centroid")]}
+            fill={t.muted}
+            fontSize={7.5}
+          />
         </g>
         <g transform={`translate(${footerRightX}, ${footerTopY})`}>
           <circle cx={0} cy={0} r={3.3} fill="none" stroke={t.panelBorder} strokeWidth={1} />
-          <MultiLineText x={9} y={-2} lines={["Circle", "RMS radius"]} fill={t.muted} fontSize={7.5} />
+          <MultiLineText
+            x={9}
+            y={-2}
+            lines={[msg("coma.key.circle"), msg("coma.key.rms")]}
+            fill={t.muted}
+            fontSize={7.5}
+          />
         </g>
         {pointCloudStyle === "traced" ? (
           <g transform={`translate(${footerRightX}, ${footerBottomY})`}>
             <circle cx={0} cy={0} r={2.2} fill={t.value} opacity={0.75} />
-            <MultiLineText x={9} y={-2} lines={["Dot size / opacity", "sample weight"]} fill={t.muted} fontSize={7.5} />
+            <MultiLineText
+              x={9}
+              y={-2}
+              lines={[msg("coma.key.dot"), msg("coma.key.weight")]}
+              fill={t.muted}
+              fontSize={7.5}
+            />
           </g>
         ) : (
           <g transform={`translate(${footerRightX}, ${footerBottomY})`}>
@@ -524,16 +548,19 @@ export default function ComaPreviewGrid({
               stroke={t.value}
               strokeWidth={1.1}
             />
-            <MultiLineText x={28} y={-2} lines={["Outline", "schematic footprint"]} fill={t.muted} fontSize={7.5} />
+            <MultiLineText
+              x={28}
+              y={-2}
+              lines={[msg("coma.key.outline"), msg("coma.key.footprint")]}
+              fill={t.muted}
+              fontSize={7.5}
+            />
           </g>
         )}
         <MultiLineText
           x={VB_W / 2}
           y={VB_H - 14}
-          lines={[
-            "Sagittal (horiz.) / tangential (vert.)",
-            annular ? "scale relative to annulus reference (mm)" : "scale relative to chief ray (mm)",
-          ]}
+          lines={[msg("coma.key.axes"), annular ? msg("coma.key.scaleAnnulus") : msg("coma.key.scaleChief")]}
           fill={t.muted}
           fontSize={8.2}
           textAnchor="middle"
@@ -545,16 +572,12 @@ export default function ComaPreviewGrid({
   const meridionalResult = result as ComaPreviewResult;
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ display: "block", width: "100%", maxWidth: VB_W, height: "auto" }}>
-      <title>
-        {annular
-          ? "Meridional ray-fan previews centred on the annulus reference."
-          : "Representative meridional ray-fan preview. Each tile shows a chief-ray-centered off-axis footprint, not a full 2D spot diagram."}
-      </title>
+      <title>{annular ? msg("coma.grid.meridionalAnnulus") : msg("coma.grid.meridional")}</title>
       {meridionalResult.fields.map((field, index) =>
         renderMeridionalTile(field, index, meridionalResult.sharedRelativeHalfRangeMm, t),
       )}
       <text x={VB_W / 2} y={VB_H - 3} textAnchor="middle" fill={t.muted} fontSize={8.5} fontFamily="inherit">
-        Pupil coordinate across the real stop (−1 to +1)
+        {msg("coma.grid.pupilAxis")}
       </text>
     </svg>
   );

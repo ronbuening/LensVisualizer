@@ -1,0 +1,1 @@
+Fixed the traced distortion grid drawn at the wrong size at close focus

@@ -19,9 +19,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║                                                                    ║
  * ║  NOTE ON PATENT SURFACE 21:                                        ║
  * ║    Patent surface 21 (R = ∞, d = −1.10 mm) is a non-optical        ║
- * ║    variable-diameter flare cutter at the entrance to Gr4. It is    ║
- * ║    omitted from the sequential optical path; the −1.10 mm offset   ║
- * ║    is folded into d20 below.                                       ║
+ * ║    variable-diameter flare cutter at the entrance to Gr4 (¶0143).  ║
+ * ║    The airAperture on surface 20 carries it, 1.10 mm behind the    ║
+ * ║    vertex of 22; the −1.10 mm offset is folded into d20 below.     ║
+ * ║    Radii 9.58 / 10.53 mm are where the lower rays of Figs. 47–52   ║
+ * ║    end at W and M; 13.0 mm at T is half the printed φ21.           ║
  * ║                                                                    ║
  * ║  IMPORTANT: This file describes ONLY the optical design:           ║
  * ║    ✓ Glass elements and surfaces (front element to image plane)   ║
@@ -385,7 +387,12 @@ const LENS_DATA = {
     { label: "17", R: 200.0, d: 0.2, sd: 12.69 },
     { label: "18", R: 49.057, d: 4.2, sd: 12.79, medium: 10 },
     { label: "19", R: -78.843, d: 0.9, sd: 12.74, medium: 11 }, // junction L32→L33
-    { label: "20", R: 105.182, sd: 12.74 }, // d20 zoom variable, adjusted past omitted flare cutter
+    {
+      label: "20",
+      R: 105.182,
+      sd: 12.74,
+      airAperture: { label: "21", from: "next", offsetMm: 1.1, sd: [9.58, 10.53, 13.0] }, // flare cutter
+    }, // d20 zoom variable, adjusted past the flare cutter
     /* ── Gr4 (flare cutter + L41–L45) ── */
     { label: "22", R: 29.509, d: 0.9, sd: 13.05, medium: 12 },
     { label: "23", R: 18.62, d: 8.1, sd: 12.53, medium: 13 }, // junction L41→L42

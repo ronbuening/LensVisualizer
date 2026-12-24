@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Theme } from "../../../types/theme.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface AnalysisMetricRowProps {
   label: string;
@@ -52,7 +53,7 @@ export function AnalysisEmptyState({ children, t }: AnalysisEmptyStateProps) {
 }
 
 export function AnalysisPending({ t }: { t: Theme }) {
-  return <AnalysisEmptyState t={t}>Calculating…</AnalysisEmptyState>;
+  return <AnalysisEmptyState t={t}>{msg("charts.calculating")}</AnalysisEmptyState>;
 }
 
 interface AberrationValueDisplayProps {

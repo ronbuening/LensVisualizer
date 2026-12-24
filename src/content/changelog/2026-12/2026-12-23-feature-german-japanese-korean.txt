@@ -1,0 +1,1 @@
+Added German, Japanese and Korean draft translations with a language menu in the page header

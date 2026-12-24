@@ -35,8 +35,8 @@ lens is literally Numerical Example 25:
 
 The active LensVisualizer model follows the current prescription rules rather than Canon's marketed element count. It
 retains the front protection glass HG and required rear optical filter FL as drawn plane-parallel plates,
-counts both in the selected source configuration’s 17 elements / 13 air-separated groups, and omits the
-inactive flare-cutter bookkeeping plane. This also matches the retained manufacturer count. No source dimension is scaled. Example 25 is entirely
+counts both in the selected source configuration’s 17 elements / 13 air-separated groups, and traces the
+fixed flare-cut stop FC behind them. This also matches the retained manufacturer count. No source dimension is scaled. Example 25 is entirely
 spherical, so there are no aspheric coefficients and no coefficient transformation to perform. The USPTO Certificate of
 Correction does not amend Numerical Example 25; no numerical correction to the selected prescription is applied. [1,
 PDF pp. 79–83]
@@ -75,10 +75,10 @@ Leaders, brackets, stop strokes and mechanical marks are excluded; these values 
 not tabulated dimensions.
 
 Rear normalization is another explicit modeling boundary. Patent surfaces R30–R31 form the 2.20 mm rear optical filter
-($n_d = 1.516330$, $\nu_d = 64.1$), and R32 is the inactive flare-cutter plane. The filter is drawn as a plane-parallel
-plate element and traced by every analysis, with the printed D31 + D32 = 15.28 + 38.95 = 54.23 mm behind it and a
-inferred figure-based semi-diameter (the numerical table lists none); the FC plane is
-omitted because it does not change medium. Paraxially, the printed rear path is equivalent to an air distance of
+($n_d = 1.516330$, $\nu_d = 64.1$), and R32 is the fixed flare-cut stop FC. The filter is drawn as a plane-parallel
+plate element and traced by every analysis, with the printed D31 + D32 = 15.28 + 38.95 = 54.23 mm behind it and an
+inferred figure-based semi-diameter (the numerical table lists none). FC splits that space and has a 19 mm radius,
+scaled from Figure 88 by the drawn iris. It trims only the extreme corner of the frame. Paraxially, the printed rear path is equivalent to an air distance of
 70.680871512 mm from R29 to the source image plane; the rounded prescription's independently traced infinity focus lies
 0.016884094 mm farther back. The modeled R29→FL gap is therefore 15.016884094 mm rather than the printed 15.00 mm
 (air-equivalent R29→IMG 70.697755606 mm). This keeps the active model at paraxial best focus while preserving the source
@@ -203,8 +203,8 @@ negative stabilizer so that L3b can be made sufficiently negative for image-disp
 the positive net power required of L3. [1, cols. 28, 31–32]
 
 The final powered surface is R29. The rear filter and flare-cutter planes shown in Figure 88 lie after it in the patent
-source path. The filter is drawn and counted as a plane-parallel plate element; the FC plane
-is not represented.
+source path. The filter is drawn and counted as a plane-parallel plate element, and FC limits the beam
+without being an element.
 
 ## Glass Content and Reference Qualification
 
@@ -336,7 +336,7 @@ to a maximum absolute matrix difference of approximately $7.69\times10^{-18}$. W
 the front principal plane is at $H_1=-25.422054384$ mm. The rear principal plane is 321.441370024 mm objectward of R29
 ($z=-20.681370024$ mm in the same R1-referenced coordinate system).
 
-With the rear filter traced physically, the inactive flare-cutter omitted, and R29→FL normalized as described above,
+With the rear filter and flare-cut stop traced physically and R29→FL normalized as described above,
 the active R1→IMG track is 372.206884094 mm (371.457755606 mm air-equivalent; the filter adds
 $2.20(1 - 1/1.51633) = 0.749128$ mm). The track/EFL ratio is 0.949170, below unity, so the modeled prescription is telephoto under
 the project's explicit `TL/EFL < 1` definition. Its R29 back focus is far below the EFL, so it is not retrofocus under the

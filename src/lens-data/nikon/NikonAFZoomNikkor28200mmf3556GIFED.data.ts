@@ -27,10 +27,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  Patent conic coefficient κ was converted to standard K = κ - 1. Odd       ║
  * ║  polynomial orders are radial |h| terms and remain rotationally symmetric. ║
  * ║                                                                            ║
- * ║  Source surface 24 (fixed stop SF) is an optically neutral, coincident      ║
- * ║  flare-cutter plane with no published clear diameter. It is omitted from   ║
- * ║  the sequential model; its following 7.8500 mm air spacing is assigned to  ║
- * ║  surface 23A without changing axial position. Surface 15 is the sole STO.   ║
+ * ║  Source surface 24 (fixed stop SF) lies on the vertex plane of surface      ║
+ * ║  23A. The airAperture there carries it, and the 7.8500 mm air space stays   ║
+ * ║  on 23A. No diameter is published: 8.7 mm is where the lower rays of the    ║
+ * ║  Figs. 2-4 coma curves end at W/M/T. Surface 15 is the sole STO.            ║
  * ║                                                                            ║
  * ║  Semi-diameters are modeled, not patent-published. They were constrained    ║
  * ║  by exact d-line axial marginal rays, representative 0.6-field bundles,     ║
@@ -304,6 +304,7 @@ const LENS_DATA = {
       R: -29.2538,
       d: 7.85,
       sd: 9.2,
+      airAperture: { label: "24", from: "current", offsetMm: 0, sd: 8.7 }, // SF, "Fixed Stop" S24
       asphere: {
         K: 1.1022,
         A4: -1.2621e-5,

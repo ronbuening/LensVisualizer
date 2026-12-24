@@ -8,6 +8,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * y^2/r^2 directly in equation (a), so stored standard K = kappa - 1.
  * Rims are inferred from the exact figure; no production glass vendor or
  * motor mechanism is established by the numerical prescription.
+ * Clear radius (2026-12-23): the coma curves in Figs. 2 and 3 end their upper rays on a 24.6 mm circle at face 5, at
+ * infinity and at close focus. Its drawn rim and land are unchanged. The same curves suggest a 17.2 mm limit at face 24A,
+ * which is left out because photographs of the production lens do not show it (see the audit file).
  * Rim cuts (2026-10-27): Fig. 1 draws flat lands on faces 2 (L11), 5 (L13), 7 (L14),
  * 17 (L19) and 32A (L44). Face 2 takes its partner's sd (31.5) with the cut at the old
  * rim: the clear radius goes from 28.5 mm to the 28.5044 mm cut radius, and the wide-open
@@ -284,7 +287,7 @@ const LENS_DATA = {
     { label: "2", R: 46.02198, d: 3.54, sd: 31.5, rimCutDepthMm: 9.89 }, // 2   L11 rear → air
     { label: "3", R: 50.87481, d: 4.19, sd: 28.5, medium: 2 }, // 3   L12 front
     { label: "4", R: 62.23366, d: 16.51, sd: 26.5 }, // 4   L12 rear → air
-    { label: "5", R: -43.98849, d: 3.2, sd: 29, rimCutDepthMm: 9.69, medium: 3 }, // 5   L13 front
+    { label: "5", R: -43.98849, d: 3.2, sd: 29, clearSd: 24.6, rimCutDepthMm: 9.69, medium: 3 }, // 5   L13 front
     { label: "6", R: -158.30791, d: 4.05, sd: 29 }, // 6   L13 rear → air
     { label: "7", R: -82.01412, d: 6.7, sd: 30, rimCutDepthMm: 5.38, medium: 4 }, // 7   L14 front
     { label: "8", R: -52.72274, d: 0.1, sd: 30 }, // 8+9 L14 rear → air (collapsed: −3.000 + 3.100)

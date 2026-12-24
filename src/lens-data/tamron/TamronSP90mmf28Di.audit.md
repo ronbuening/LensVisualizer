@@ -39,3 +39,12 @@ Verification: all52 modeled nd/νd pairs freshly source-checked(48physical glass
 The patent prints a magnification and no object distance for these states. Each distance is solved from the prescription under `LENS_DATA_SPEC.md` § Finite conjugates: the distance that focuses the state on its image plane when the magnification there rounds to the print, otherwise the distance at the nearest magnification that does. Two independent readings of the patent agree on the printed value and on the gaps of the matching state.
 
 All radii, thicknesses, glasses, gaps, image-plane distances, existing conjugates and focus keyframes are retained.
+
+## 2026-12-22 — S27, retain
+
+US 9,063,253 B2, Embodiment 7. S27 is a terminal dummy. Its axial distance is retained and there is no
+supported additional field cutoff.
+
+The baseline passes 176–308 of 448 wide-open pupil cells at the sampled format corner. Splitting a retained
+air path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with
+evidence of an opaque edge.

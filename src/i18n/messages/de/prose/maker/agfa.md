@@ -1,0 +1,10 @@
+---
+translatedFrom: 9529ddda
+notableDesigns: Agfa Karat, Agfa Silette, Agfa Ambi Silette, Agfa Optima, Color-Agnar, Apotar, Solinar, Color-Solinar, Agfacolor
+---
+
+Agfa entstand 1867 in Berlin als Aktiengesellschaft für Anilinfabrikation, ein Farbstoff- und Chemieunternehmen, das Paul Mendelssohn Bartholdy und Carl Alexander von Martius gründeten. Das Fotogeschäft beruhte zunächst nicht auf Kameras, sondern auf Trockenplatten, Film, Papier und Fotochemie; durch den Entwickler Rodinal und das Warenzeichen Agfa war der Name in den Dunkelkammern vertraut, lange bevor Agfa zu einer Kameramarke für den Massenmarkt wurde. Die belgische Hälfte des späteren Agfa-Gevaert-Konzerns begann unabhängig davon 1894, als Lieven Gevaert bei Antwerpen einen Betrieb für Fotopapier gründete. 1964 schlossen sich beide Unternehmen zu Agfa-Gevaert zusammen.
+
+Bei Kameras und Objektiven gewann Agfa sein Profil durch das Münchner Kamerawerk, das auf Alexander Rietzschels optische Firma zurückging. Bayer übernahm Anfang der 1920er-Jahre die Kontrolle über Rietzschel, und das Werk wurde Teil des Fotogeschäfts von Agfa. Das Kameraangebot der Zwischenkriegs- und Nachkriegszeit reichte von einfachen Box- und Faltkameras bis zu Karat, Silette, Ambi Silette, Optima und den kompakten Kleinbildfamilien. Die Objektive trugen Namen wie Agnar, Apotar, Solinar und Color-Solinar und waren oft eher für die praktische Amateurfotografie gedacht als für prestigeträchtige Systeme mit Wechselobjektiven.
+
+Auch für die europäische Farbfotografie spielte Agfa eine zentrale Rolle. Das in den 1930er-Jahren eingeführte Agfacolor Neu begründete ein chromogenes Farbfilmverfahren, das sich von Kodaks Kodachrome-Ansatz unterschied und spätere Farbnegativ- und Farbpapiermaterialien beeinflusste. Nach dem Zweiten Weltkrieg wurde das ostdeutsche Agfa-Werk in Wolfen zu ORWO, während das westdeutsche Agfa-Geschäft unter Bayer und dann unter Agfa-Gevaert weiterlief. Die Sparte für Verbraucherfotografie wurde 2004 verkauft, und aus dem Namen AgfaPhoto wurde ein Lizenzgeschäft; Agfa-Gevaert konzentriert sich heute auf medizinische Bildgebung, Digitaldruck, Chemikalien und industrielle Bildtechnik.

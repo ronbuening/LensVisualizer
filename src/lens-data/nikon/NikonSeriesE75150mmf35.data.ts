@@ -5,6 +5,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * indices and the three printed zoom rows (f = 75.024 / 106.106 / 150.086 mm) are unchanged.
  * Stop: not printed. Placed 1 mm before r14, splitting d13 without changing its total; Nikon's
  * production section draws the iris at about this position and opening.
+ * Second stop: also unprinted. Nikon's section draws a fixed diaphragm 20.15 mm behind r17 with a 9.56 mm
+ * opening, on a scale where the iris reads 13.58 mm against 13.61 mm here. The patent's own lateral
+ * aberration curves end on the same circle (19.4 mm, 9.69 mm at infinity). Modeled at 9.6 mm.
  * Semi-diameters: inferred from the element proportions of patent Fig. 1 and Nikon's section, within
  * edge-thickness and air-gap limits. The front singlet uses 25.5 mm rims, matching
  * Fig. 1's slightly taller outline than the following doublet. Facing r8/r9 rims are 13.1 mm to pass the stated f/3.5
@@ -218,7 +221,14 @@ const LENS_DATA = {
     { label: "14", R: 33.75, d: 4.7, sd: 14.1, medium: 9 },
     { label: "15", R: 133.032, d: 1.0, sd: 14.1 },
     { label: "16", R: -462.32, d: 2.1, sd: 14.1, medium: 10 },
-    { label: "17", R: 637.0, d: 42.0, sd: 14.1 },
+    {
+      label: "17",
+      R: 637.0,
+      d: 42.0,
+      sd: 14.1,
+      // Fixed flare stop from Nikon's production section, confirmed by the patent's Figs. 2A–4A
+      airAperture: { label: "FS", from: "current", offsetMm: 20.15, sd: 9.6 },
+    },
     { label: "18", R: -19.704, d: 2.0, sd: 14.2, rimCutDepthMm: 5.05, medium: 11 },
     { label: "19", R: -28.653, d: 0.3, sd: 14.2 },
     { label: "20", R: 77.683, d: 3.9, sd: 16, medium: 12 },

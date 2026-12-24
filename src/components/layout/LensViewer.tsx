@@ -71,6 +71,8 @@ import ViewerChrome from "./lensViewer/ViewerChrome.js";
 import ViewerContent from "./lensViewer/ViewerContent.js";
 import ViewerOverlays from "./lensViewer/ViewerOverlays.js";
 import { buildLensNavigationUrl } from "../../utils/state/mtfUrlState.js";
+import { FULL_VIEW_HEIGHT } from "../../utils/style/styles.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 const ABOUT_ME_MD = stripFrontmatter(_ABOUT_ME_MD);
 const ABOUT_SITE_MD = stripFrontmatter(_ABOUT_SITE_MD);
@@ -225,11 +227,11 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
   const markdown = useLensAnalysisMarkdown(lensKeyA);
 
   const desktopViewOptions = useMemo(() => {
-    if (!ENABLE_ANALYSIS_VIEW) return [{ label: "DIAGRAM", val: "diagram" }] as const;
+    if (!ENABLE_ANALYSIS_VIEW) return [{ label: msg("viewer.view.diagram"), val: "diagram" }] as const;
     return [
-      { label: "DIAGRAM", val: "diagram" },
-      { label: "BOTH", val: "both" },
-      { label: "ANALYSIS", val: "analysis" },
+      { label: msg("viewer.view.diagram"), val: "diagram" },
+      { label: msg("viewer.view.both"), val: "both" },
+      { label: msg("viewer.view.analysis"), val: "analysis" },
     ] as const;
   }, []);
   const defaultDesktopView = ENABLE_ANALYSIS_VIEW ? "both" : "diagram";
@@ -383,10 +385,10 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
               background: t.bg,
               color: t.body,
               fontFamily: "'JetBrains Mono','SF Mono','Fira Code',monospace",
-              minHeight: "100vh",
+              minHeight: FULL_VIEW_HEIGHT,
               ...(isWide
                 ? {
-                    height: "100vh",
+                    height: FULL_VIEW_HEIGHT,
                     display: "flex",
                     flexDirection: "column",
                     overflow: "hidden",

@@ -6,6 +6,7 @@
 import type { CSSProperties } from "react";
 import type { LiteratureSource } from "../../types/optics.js";
 import { literatureCitationParts } from "../../utils/catalog/lensPatentMetadata.js";
+import { msg } from "../../i18n/msg.js";
 
 interface LiteratureCitationProps {
   literature: LiteratureSource;
@@ -23,8 +24,8 @@ export default function LiteratureCitation({ literature, color, linkStyle }: Lit
           href={literature.url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${title}, scan of the cited page (opens in a new tab)`}
-          title="View the cited page"
+          aria-label={msg("common.citation.link", { title })}
+          title={msg("common.citation.view")}
           style={{ color, textDecoration: "none", ...linkStyle }}
         >
           <cite>{title}</cite>

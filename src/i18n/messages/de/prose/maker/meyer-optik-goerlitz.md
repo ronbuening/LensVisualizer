@@ -1,0 +1,10 @@
+---
+translatedFrom: 59c21eee
+notableDesigns: Trioplan 100mm f/2.8, Trioplan 50mm f/2.9, Primoplan 58mm f/1.9, Orestor 135mm f/2.8, Orestegor 200mm f/4, Lydith 30mm f/3.5, Domiplan 50mm f/2.8
+---
+
+Meyer Optik Görlitz begann am 1. April 1896, als der Optiker Hugo Meyer und der Kaufmann Heinrich Schätze in Görlitz die Optisch-Mechanische Industrie-Anstalt Hugo Meyer & Co. gründeten. Frühe Erfolge brachten das Aristostigmat und Objektive aus dem Umfeld des Euryplan, und vor dem Ersten Weltkrieg baute die Firma ihr Angebot an Foto- und Projektionsobjektiven aus. 1920 begann Meyer die Zusammenarbeit mit dem früheren Zeiss-Konstrukteur Paul Rudolph, erhielt so Zugang zur Plasmat-Patentfamilie und stärkte seine Stellung bei lichtstarken und anastigmatischen Konstruktionen.
+
+In den 1930er-Jahren war das Unternehmen, inzwischen in Optische und Feinmechanische Werke Hugo Meyer & Co. umbenannt, ein bedeutender Objektivhersteller. Durch die Verstaatlichung in der DDR wurde daraus nach dem Krieg der VEB Feinoptisches Werk Görlitz; der Name Meyer blieb in den 1950er- und 1960er-Jahren auf vielen Objektiven für M42, Exakta, Praktica und Mittelformat sichtbar. Die Trioplan-Triplets wurden für ihre unscharfen Lichter mit hellem Rand berühmt, während Primoplan, Orestor, Orestegor, Lydith und Domiplan Meyer im Kamerabau der DDR zu einer praktischen Alternative zu Carl Zeiss Jena machten.
+
+Im Zuge der Konzentration der Industrie ging Meyer 1968 im VEB Pentacon und später im Kombinat Carl Zeiss Jena auf. Nach den frühen 1970er-Jahren verschwand der Name Meyer-Optik von neuen Objektiven, und die nach der Wiedervereinigung kurzzeitig selbstständige Feinoptisches Werk Görlitz GmbH schloss 1991. 2014 belebte net SE/Globell die Marke mit Neuinterpretationen, die durch Crowdfunding finanziert wurden; sie scheiterte erneut in der Insolvenz von 2018 und wurde anschließend von OPC Optical Precision Components Europe erworben. Das heutige Programm von Meyer Optik Görlitz konzentriert sich auf in Deutschland montierte Objektive mit eigenem Abbildungscharakter, die sich an das Trioplan, das Primoplan und andere historische Konstruktionen anlehnen.

@@ -26,3 +26,12 @@ Patent: US 2024/0151940 A1. PDF pages below use the one-based PDF page index.
 Table 1: "Object" row has D0 in Thickness, immediately before surface 1 (PDF p. 13, printed p. 3); ¶0053 specifies mm. This defines the declared distance from the object plane to the first surface.
 
 The published flags already include the declared keyframes. All gap values, surfaces, image-plane settings and existing focus controls are retained.
+
+## 2026-12-22 — Rear stack S21–23, retain
+
+US 2024/0151940 A1, Embodiment 1. The S21–23 stack mixes real plate faces with spacing references. Preserve
+each authored material and combined air distance. There is no separate aperture measurement.
+
+The baseline passes 204–226 of 448 wide-open pupil cells at the sampled format corner. Splitting a retained
+air path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with
+evidence of an opaque edge.

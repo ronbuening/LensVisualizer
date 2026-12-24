@@ -10,6 +10,7 @@ import BokehPreviewContent from "./BokehPreviewContent.js";
 import useBokehPreviewData from "./useBokehPreviewData.js";
 import usePreparedAnalysisState from "./usePreparedAnalysisState.js";
 import PerspectiveBokehAnalysis from "./perspective/PerspectiveBokehAnalysis.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface BokehTabProps {
   L: RuntimeLens;
@@ -47,7 +48,7 @@ export default function BokehTab({
         {perspectiveResult ? (
           <PerspectiveBokehAnalysis result={perspectiveResult} t={t} />
         ) : (
-          <div style={{ color: t.muted, fontSize: 10 }}>Movement-aware bokeh analysis is unavailable.</div>
+          <div style={{ color: t.muted, fontSize: 10 }}>{msg("bokeh.unavailable")}</div>
         )}
       </div>
     );
@@ -85,7 +86,7 @@ function CenteredBokehTab({
   if (!pair) return <AnalysisPending t={t} />;
   return (
     <div style={{ padding: "8px 0" }}>
-      <BokehPreviewContent pair={pair} t={t} title="Bokeh / Defocused Point Image" />
+      <BokehPreviewContent pair={pair} t={t} title={msg("bokeh.title")} />
     </div>
   );
 }

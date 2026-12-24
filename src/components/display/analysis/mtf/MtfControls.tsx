@@ -1,8 +1,9 @@
 /** MTF model, spectrum, focus, sampling, view, field-step and frequency controls. */
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import type { MtfResult, MtfFocusMode, MtfGridCap, MtfMethod, MtfSpectrum } from "../../../../types/mtf.js";
+import type { MtfFocusMode, MtfGridCap, MtfMethod, MtfNote, MtfResult, MtfSpectrum } from "../../../../types/mtf.js";
 import { MTF_MIN_WAVELENGTH_NM, MTF_MAX_WAVELENGTH_NM } from "../../../../types/mtf.js";
 import type { Theme } from "../../../../types/theme.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 import {
   MTF_CHART_FREQUENCIES,
   MTF_FIELD_STEPS,
@@ -14,6 +15,7 @@ import {
   type MtfPreferences,
   type MtfComparisonFNumber,
 } from "../../../../utils/state/mtfPreferences.js";
+import { mtfNoteText } from "./mtfNoteText.js";
 import { resolveMtfFrequencyField } from "./mtfPresentation.js";
 import { selector, toggleBtn, toggleGroup } from "../../../../utils/style/styles.js";
 import HelpTooltipButton from "../../../controls/HelpTooltipButton.js";
@@ -25,7 +27,7 @@ interface MtfControlsProps {
   /** Effective settings from resolveMtfPreferences, including lens-specific view fallback. */
   preferences: MtfPreferences;
   method: MtfMethod;
-  diffractionUnavailable?: string | null;
+  diffractionUnavailable?: MtfNote | null;
   folded?: boolean | "mixed";
   onChange: (patch: Partial<MtfPreferences>) => void;
   /** Photopic sweeps at 1 % and 2 % steps trace nine wavelengths for up to 101 fields. */
@@ -38,52 +40,45 @@ interface MtfControlsProps {
 }
 
 const METHODS: ReadonlyArray<[MtfMethod, string]> = [
-  ["diffraction", "Diffraction-corrected"],
-  ["geometric", "Geometric"],
+  ["diffraction", msg("mtf.method.diffraction")],
+  ["geometric", msg("mtf.method.geometric")],
 ];
 const SPECTRA: ReadonlyArray<[MtfSpectrum, string]> = [
-  ["photopic", "Photopic (V(λ))"],
-  ["cdf", "C/d/F (equal weights)"],
-  ["reference", "Reference line"],
-  ["single", "Single wavelength"],
+  ["photopic", msg("mtf.spectrum.photopic")],
+  ["cdf", msg("mtf.spectrum.cdf")],
+  ["reference", msg("mtf.spectrum.reference")],
+  ["single", msg("mtf.spectrum.single")],
 ];
 /** Auto keeps the design plane unless the lens data's plane contradicts its own prescription. */
 const FOCUS: ReadonlyArray<[MtfFocusMode, string]> = [
-  ["best-axial", "Best axial focus"],
-  ["auto", "Design plane (auto)"],
-  ["design", "Design plane (always)"],
+  ["best-axial", msg("mtf.plane.best")],
+  ["auto", msg("mtf.plane.auto")],
+  ["design", msg("mtf.plane.always")],
 ];
 const SAMPLING: ReadonlyArray<[MtfGridCap, string]> = [
-  [256, "Standard"],
-  [128, "Faster"],
+  [256, msg("mtf.sampling.standard")],
+  [128, msg("mtf.sampling.faster")],
 ];
 
 /* Hover/focus explanations, one line per option in menu order. */
-const METHOD_HELP = [
-  "Diffraction-corrected: ray-traced MTF including the diffraction of the lens's actual aperture. Compare with charts that include diffraction, such as Sigma's Diffraction MTF and Zeiss.",
-  "Geometric: rays only. Ignores diffraction, so it overstates contrast for sharp or stopped-down lenses. Compare with design charts that omit diffraction, as Nikon's, Sony's and Tamron's appear to.",
-].join("\n");
+const METHOD_HELP = [msg("mtf.method.diffractionHelp"), msg("mtf.method.geometricHelp")].join("\n");
 const SPECTRUM_HELP = [
-  "Photopic: nine Gauss-Legendre samples integrate the eye's sensitivity V(λ) over 470-650 nm with equal energy per wavelength.",
-  "C/d/F: the red, yellow and blue reference lines, weighted equally; gives color error more weight.",
-  "Reference line: one wavelength, so color aberrations drop out.",
-  "Single wavelength (Advanced): one chosen line from 435.8 to 656.3 nm; other than the native reference, it needs glass dispersion data.",
-  "Lenses without enough glass dispersion data use the reference line.",
+  msg("mtf.spectrum.photopicHelp"),
+  msg("mtf.spectrum.cdfHelp"),
+  msg("mtf.spectrum.referenceHelp"),
+  msg("mtf.spectrum.singleHelp"),
+  msg("mtf.spectrum.fallbackHelp"),
 ].join("\n");
 const focusHelp = (folded: NonNullable<MtfControlsProps["folded"]>) =>
   [
-    "Best axial focus: moves the image plane to where the on-axis image is sharpest, as focusing a real lens does.",
-    folded === "mixed"
-      ? "Design plane (auto): keeps the authored image plane on folded paths. For the refractive lens, it keeps the source's image plane unless it contradicts the lens's own prescription."
-      : folded
-        ? "Design plane (auto): keeps the authored image plane on folded paths."
-        : "Design plane (auto): keeps the source's image plane unless it contradicts the lens's own prescription.",
-    "Design plane (always): the source's image plane as authored, even when it is out of focus.",
+    msg("mtf.plane.bestHelp"),
+    msg(folded === "mixed" ? "mtf.plane.autoMixedHelp" : folded ? "mtf.plane.autoFoldedHelp" : "mtf.plane.autoHelp"),
+    msg("mtf.plane.alwaysHelp"),
   ].join("\n");
 const SAMPLING_HELP = [
-  "Pupil samples are positions on the real aperture stop, evenly spaced, as in OpticStudio with ray aiming and in CODE V.",
-  "Standard: grids of up to 256 samples across the stop. Most fields converge well before that; vignetted beams near the edge of fast lenses can need it.",
-  "Faster: up to 128. Fields that have not converged there are shown and labelled unconverged.",
+  msg("mtf.sampling.positionsHelp"),
+  msg("mtf.sampling.standardHelp"),
+  msg("mtf.sampling.fasterHelp"),
 ].join("\n");
 /** Wider than the default tooltip so each option fits in a few lines. */
 const HELP_WIDTH = 300;
@@ -109,10 +104,10 @@ export default function MtfControls({
   const isSweep = view === "aperture" || view === "zoom";
   const comparisonAvailable = comparisonFNumbers.includes(comparisonFNumber);
   const views: ReadonlyArray<[MtfChartView, string]> = [
-    ["field", "Image height"],
-    ["frequency", "Frequency"],
-    ...(preferences.advanced ? [["aperture", "Aperture"] as [MtfChartView, string]] : []),
-    ...(preferences.advanced && isZoom ? [["zoom", "Zoom"] as [MtfChartView, string]] : []),
+    ["field", msg("mtf.chart.field")],
+    ["frequency", msg("mtf.chart.frequency")],
+    ...(preferences.advanced ? [["aperture", msg("mtf.chart.aperture")] as [MtfChartView, string]] : []),
+    ...(preferences.advanced && isZoom ? [["zoom", msg("mtf.chart.zoom")] as [MtfChartView, string]] : []),
   ];
   const selectStyle: CSSProperties = { ...selector(t, false), fontSize: 11, padding: "5px 26px 5px 8px" };
   const touchHelp = useMediaQuery(HOVERLESS_QUERY, { ssrDefault: false });
@@ -127,8 +122,8 @@ export default function MtfControls({
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
         <Select
           t={t}
-          label="MTF method"
-          help={diffractionUnavailable ?? METHOD_HELP}
+          label={msg("mtf.method")}
+          help={diffractionUnavailable ? mtfNoteText(diffractionUnavailable) : METHOD_HELP}
           touchHelp={touchHelp}
           style={selectStyle}
           value={method}
@@ -138,7 +133,7 @@ export default function MtfControls({
         />
         <Select
           t={t}
-          label="MTF spectrum"
+          label={msg("mtf.spectrum")}
           help={SPECTRUM_HELP}
           touchHelp={touchHelp}
           style={selectStyle}
@@ -148,7 +143,7 @@ export default function MtfControls({
         />
         <Select
           t={t}
-          label="MTF image plane"
+          label={msg("mtf.plane")}
           help={focusHelp(folded)}
           touchHelp={touchHelp}
           style={selectStyle}
@@ -158,7 +153,7 @@ export default function MtfControls({
         />
         <Select
           t={t}
-          label="MTF sampling"
+          label={msg("mtf.sampling")}
           help={SAMPLING_HELP}
           touchHelp={touchHelp}
           style={selectStyle}
@@ -197,7 +192,7 @@ export default function MtfControls({
         </div>
       ) : null}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-        <ToggleGroup label="MTF chart" t={t}>
+        <ToggleGroup label={msg("mtf.chart")} t={t}>
           {views.map(([choice, text], i) => (
             <Toggle
               key={choice}
@@ -211,14 +206,14 @@ export default function MtfControls({
             </Toggle>
           ))}
         </ToggleGroup>
-        <ToggleGroup label="Field step" t={t}>
+        <ToggleGroup label={msg("mtf.fieldStep")} t={t}>
           {MTF_FIELD_STEPS.map((step, i) => (
             <Toggle
               key={step}
               t={t}
               active={preferences.fieldStepPercent === step}
               last={i === MTF_FIELD_STEPS.length - 1}
-              title={slowFieldSteps && step <= 2 ? "Slow: traces nine wavelengths at every field" : undefined}
+              title={slowFieldSteps && step <= 2 ? msg("mtf.fieldStepSlow") : undefined}
               onClick={() => onChange({ fieldStepPercent: step })}
             >
               {step} %
@@ -226,36 +221,39 @@ export default function MtfControls({
           ))}
         </ToggleGroup>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <ToggleGroup label="Diffraction reference" t={t}>
+          <ToggleGroup label={msg("mtf.limit")} t={t}>
             <Toggle
               t={t}
               active={preferences.diffractionLimit && method === "diffraction"}
               disabled={method === "geometric"}
-              title={method === "geometric" ? "Requires diffraction method." : undefined}
+              title={method === "geometric" ? msg("mtf.limitNeedsDiffraction") : undefined}
               last
               onClick={() => onChange({ diffractionLimit: !preferences.diffractionLimit })}
             >
-              Diffraction limit
+              {msg("mtf.limitButton")}
             </Toggle>
           </ToggleGroup>
-          {method === "geometric" ? <span style={{ color: t.muted }}>Requires diffraction method.</span> : null}
+          {method === "geometric" ? <span style={{ color: t.muted }}>{msg("mtf.limitNeedsDiffraction")}</span> : null}
         </span>
         {view !== "field" ? (
           <>
             <Select<MtfFrequencyField>
               t={t}
-              label="Fields"
-              help="Overview shows the center, 50 % and outermost available field. Select a computed field by its fraction of the reference image height and its image height in mm."
+              label={msg("mtf.fields")}
+              help={msg("mtf.fieldsHelp")}
               touchHelp={touchHelp}
               style={selectStyle}
               value={resolveMtfFrequencyField(result, preferences.frequencyField)}
               options={[
-                ["overview", "Fields: Overview"],
+                ["overview", msg("mtf.fieldsOverview")],
                 ...[...(result?.fields ?? [])]
                   .sort((a, b) => a.fieldFraction - b.fieldFraction)
                   .map((field): [number, string] => [
                     field.fieldFraction,
-                    `Fields: ${(field.fieldFraction * 100).toFixed(0)} % · ${(field.imageHeightMm ?? field.targetImageHeightMm)?.toFixed(2) ?? "—"} mm`,
+                    msg("mtf.fieldsAt", {
+                      percent: (field.fieldFraction * 100).toFixed(0),
+                      height: (field.imageHeightMm ?? field.targetImageHeightMm)?.toFixed(2) ?? "—",
+                    }),
                   ]),
               ]}
               onChange={(frequencyField) => onChange({ frequencyField })}
@@ -263,14 +261,14 @@ export default function MtfControls({
             {view === "frequency" ? (
               <Select<MtfPixelPitch | "none">
                 t={t}
-                label="Pixel pitch"
-                help="Nyquist is 500 divided by pixel pitch in µm, in lp/mm. It is the sampling limit of a pixel grid, not a prediction of camera or sensor MTF."
+                label={msg("mtf.pitch")}
+                help={msg("mtf.pitchHelp")}
                 touchHelp={touchHelp}
                 style={selectStyle}
                 value={preferences.pixelPitchUm ?? "none"}
                 options={[
-                  ["none", "Pixel pitch: none"],
-                  ...MTF_PIXEL_PITCHES.map((pitch): [MtfPixelPitch, string] => [pitch, `Pixel pitch: ${pitch} µm`]),
+                  ["none", msg("mtf.pitchNone")],
+                  ...MTF_PIXEL_PITCHES.map((pitch): [MtfPixelPitch, string] => [pitch, msg("mtf.pitchOf", { pitch })]),
                 ]}
                 onChange={(pitch) => onChange({ pixelPitchUm: pitch === "none" ? null : pitch })}
               />
@@ -278,32 +276,30 @@ export default function MtfControls({
           </>
         ) : null}
         {!isSweep ? (
-          <ToggleGroup label="Aperture comparison" t={t}>
+          <ToggleGroup label={msg("mtf.compare")} t={t}>
             <Toggle
               t={t}
               active={comparisonAvailable && preferences.compareF8}
               last
               disabled={!comparisonAvailable}
-              title={
-                comparisonAvailable
-                  ? `Overlay the lens stopped down to f/${comparisonFNumber} (thin lines)`
-                  : `f/${comparisonFNumber} comparison unavailable: comparisons must be slower than the charted aperture and within the lens's aperture range at this zoom position.`
-              }
+              title={msg(comparisonAvailable ? "mtf.compareTitle" : "mtf.compareUnavailable", {
+                fNumber: comparisonFNumber,
+              })}
               onClick={() => onChange({ compareF8: !preferences.compareF8 })}
             >
-              {`Compare f/${comparisonFNumber}`}
+              {msg("mtf.compareButton", { fNumber: comparisonFNumber })}
             </Toggle>
           </ToggleGroup>
         ) : null}
         {!isSweep && comparisonFNumbers.length > 0 && preferences.advanced ? (
           <Select<MtfComparisonFNumber>
             t={t}
-            label="Comparison aperture"
-            help="Choose a full stop slower than the charted aperture, within the lens's aperture range at this zoom position."
+            label={msg("mtf.compareAperture")}
+            help={msg("mtf.compareApertureHelp")}
             touchHelp={touchHelp}
             style={selectStyle}
             value={comparisonAvailable ? comparisonFNumber : ""}
-            placeholder={comparisonAvailable ? undefined : `f/${comparisonFNumber} unavailable`}
+            placeholder={comparisonAvailable ? undefined : msg("mtf.compareMissing", { fNumber: comparisonFNumber })}
             options={comparisonFNumbers.map((stop) => [stop, `f/${stop}`])}
             onChange={(comparisonFNumber) => onChange({ comparisonFNumber })}
           />
@@ -311,14 +307,14 @@ export default function MtfControls({
         {!isSweep && comparisonAvailable && preferences.compareF8 ? (
           <Select
             t={t}
-            label={`f/${comparisonFNumber} comparison image plane`}
-            help={`Refocus at f/${comparisonFNumber}: use the selected image-plane policy independently at f/${comparisonFNumber}. Hold the wide-open plane: use exactly the main curve's image plane at f/${comparisonFNumber}.`}
+            label={msg("mtf.comparePlane", { fNumber: comparisonFNumber })}
+            help={msg("mtf.comparePlaneHelp", { fNumber: comparisonFNumber })}
             touchHelp={touchHelp}
             style={selectStyle}
             value={preferences.comparisonFocus}
             options={[
-              ["refocus", `Refocus at f/${comparisonFNumber}`],
-              ["hold", "Hold the wide-open plane"],
+              ["refocus", msg("mtf.compareRefocus", { fNumber: comparisonFNumber })],
+              ["hold", msg("mtf.compareHold")],
             ]}
             onChange={(comparisonFocus) => onChange({ comparisonFocus })}
           />
@@ -326,20 +322,20 @@ export default function MtfControls({
         {view === "aperture" ? (
           <Select
             t={t}
-            label="Aperture sweep image plane"
-            help="Apply the selected image-plane policy at each aperture, or hold exactly the charted aperture's plane throughout the sweep."
+            label={msg("mtf.sweepPlane")}
+            help={msg("mtf.sweepPlaneHelp")}
             touchHelp={touchHelp}
             style={selectStyle}
             value={preferences.comparisonFocus}
             options={[
-              ["refocus", "Refocus at each aperture"],
-              ["hold", "Hold the charted aperture's plane"],
+              ["refocus", msg("mtf.sweepRefocus")],
+              ["hold", msg("mtf.sweepHold")],
             ]}
             onChange={(comparisonFocus) => onChange({ comparisonFocus })}
           />
         ) : null}
         {view !== "frequency" ? (
-          <ToggleGroup label="Chart frequencies (lp/mm)" t={t}>
+          <ToggleGroup label={msg("mtf.frequencies")} t={t}>
             {MTF_CHART_FREQUENCIES.map((frequency, i) => (
               <Toggle
                 key={frequency}
@@ -353,15 +349,15 @@ export default function MtfControls({
             ))}
           </ToggleGroup>
         ) : null}
-        <ToggleGroup label="MTF details" t={t}>
+        <ToggleGroup label={msg("mtf.details")} t={t}>
           <Toggle
             t={t}
             active={preferences.advanced}
             last
-            title="Per-field sampling details and the focus search"
+            title={msg("mtf.detailsTitle")}
             onClick={() => onChange({ advanced: !preferences.advanced })}
           >
-            Advanced
+            {msg("mtf.advanced")}
           </Toggle>
         </ToggleGroup>
       </div>
@@ -384,7 +380,7 @@ function WavelengthInput({
   return (
     <input
       type="number"
-      aria-label="MTF wavelength"
+      aria-label={msg("mtf.wavelength")}
       min={MTF_MIN_WAVELENGTH_NM}
       max={MTF_MAX_WAVELENGTH_NM}
       step={1}
@@ -494,7 +490,7 @@ function Select<T extends string | number>({
         ))}
       </select>
       {touchHelp ? (
-        <HelpTooltipButton theme={t} label={`About the ${label} options`} text={help} width={HELP_WIDTH} />
+        <HelpTooltipButton theme={t} label={msg("mtf.aboutOptions", { label })} text={help} width={HELP_WIDTH} />
       ) : null}
       <span id={helpId} hidden>
         {help}

@@ -126,7 +126,10 @@ Catalog modules live under `src/utils/catalog/`, content registries under `src/u
 ## Other Shared Utilities
 
 - `src/utils/errorReporting.ts` builds the prefilled GitHub issue URLs used by every `ErrorDisplay`.
-- `src/utils/errorBeacon.ts` reports boundary, window, and rejection errors as privacy-sanitized GoatCounter events;
+- `src/utils/pageViews.ts` counts page views in GoatCounter after each page has set its title. count.js counts the
+  first view itself, unless `public/goatcounter-config.js` passes over it: a shell has no title of its own yet.
+- `src/utils/errorBeacon.ts` reports boundary, window, and rejection errors as privacy-sanitized GoatCounter events,
+  under `/_error/<key>`, or `/_error/ja/<key>` on a translated page;
   startup events wait briefly for the async analytics script instead of being dropped. A `telemetryId` (the lens
   builder passes `"lens-builder"` through `SingleLensContent` → `LensDiagramPanel` → `PanelErrorBoundary`) replaces
   the lens key and drops the message, so a private draft's text never leaves the browser.

@@ -3,12 +3,15 @@ import type { Theme } from "../../types/theme.js";
 import type { UniversalRelationshipGraph } from "../../utils/catalog/universalRelationshipGraph.js";
 import {
   findUniversalConnectionPaths,
+  type UniversalConnectionResult,
   universalConnectionDescription,
 } from "../../utils/catalog/universalConnectionPaths.js";
 import { panelCard, toggleBtn } from "../../utils/style/styles.js";
-import { pluralize, textRun } from "../../utils/text.js";
+import { textRun } from "../../utils/text.js";
 import UniversalMapSearch from "./UniversalMapSearch.js";
 import { truncateLabel } from "./layout.js";
+import { msg } from "../../i18n/mapMsg.js";
+import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
 
 interface UniversalConnectionTraceProps {
   graph: UniversalRelationshipGraph;
@@ -19,6 +22,20 @@ interface UniversalConnectionTraceProps {
   selectedNodeId: string | null;
   onChange: (from: string | null, to: string | null, includeCorporate: boolean) => void;
   onSelectNode: (nodeId: string, keyboard?: boolean) => void;
+}
+
+/** What the trace found between its two endpoints. */
+function traceStatus(
+  from: string | null,
+  to: string | null,
+  includeCorporate: boolean,
+  { distance, paths, truncated }: UniversalConnectionResult,
+): string {
+  if (!from || !to) return msg("maps.trace.choose");
+  if (distance === null) return includeCorporate ? msg("maps.trace.notFound") : msg("maps.trace.notFoundCorporate");
+  if (distance === 0) return msg("maps.trace.same");
+  const steps = msg("maps.count.steps", { count: distance });
+  return msg(truncated ? "maps.trace.foundFirst" : "maps.trace.found", { steps, count: paths.length });
 }
 
 export default function UniversalConnectionTrace({
@@ -54,11 +71,8 @@ export default function UniversalConnectionTrace({
   };
 
   return (
-    <section aria-label="Trace connections" style={{ ...panelCard(t), padding: "1rem" }}>
-      <p style={{ color: t.body, fontSize: "0.8rem", lineHeight: 1.6, marginTop: 0 }}>
-        Choose any two entities to trace the shortest recorded connections between them. Links can be followed in either
-        direction; each step below preserves the original relationship and its evidence.
-      </p>
+    <section aria-label={msg("maps.view.trace")} style={{ ...panelCard(t), padding: "1rem" }}>
+      <p style={{ color: t.body, fontSize: "0.8rem", lineHeight: 1.6, marginTop: 0 }}>{msg("maps.trace.intro")}</p>
       <div
         style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1rem" }}
       >
@@ -69,11 +83,11 @@ export default function UniversalConnectionTrace({
               <UniversalMapSearch
                 graph={graph}
                 theme={t}
-                label={side === "start" ? "Start entity" : "End entity"}
+                label={side === "start" ? msg("maps.trace.start") : msg("maps.trace.end")}
                 onSelectNode={(nodeId) => change(side === "start" ? nodeId : from, side === "end" ? nodeId : to)}
               />
               <p style={{ color: t.title, fontSize: "0.8rem", minHeight: "1.2rem", overflowWrap: "anywhere" }}>
-                {id ? nodes.get(id)?.name : "No entity selected"}
+                {id ? nodes.get(id)?.name : msg("maps.trace.none")}
               </p>
               <button
                 type="button"
@@ -81,7 +95,7 @@ export default function UniversalConnectionTrace({
                 style={{ ...buttonStyle, opacity: selectedNodeId ? 1 : 0.5 }}
                 onClick={() => change(side === "start" ? selectedNodeId : from, side === "end" ? selectedNodeId : to)}
               >
-                {textRun("Use selection as ", side)}
+                {side === "start" ? msg("maps.trace.useAsStart") : msg("maps.trace.useAsEnd")}
               </button>
             </div>
           );
@@ -96,26 +110,20 @@ export default function UniversalConnectionTrace({
             checked={includeCorporate}
             onChange={(event) => change(from, to, event.target.checked)}
           />
-          Include corporate history
+          {msg("maps.trace.corporate")}
         </label>
         <button type="button" disabled={!from && !to} onClick={() => change(to, from)} style={buttonStyle}>
-          Swap entities
+          {msg("maps.trace.swap")}
         </button>
         <button type="button" disabled={!from && !to} onClick={() => change(null, null)} style={buttonStyle}>
-          Clear trace
+          {msg("maps.trace.clear")}
         </button>
       </div>
       <p role="status" style={{ color: t.label, fontSize: "0.78rem", lineHeight: 1.6 }}>
-        {!from || !to
-          ? "Select a start and end entity to find a connection."
-          : result.distance === null
-            ? `No connection found in the catalog${includeCorporate ? "." : " with corporate history excluded. Try including corporate history."}`
-            : result.distance === 0
-              ? "Both endpoints are the same entity: 0 steps."
-              : `${result.distance} ${pluralize(result.distance, "step")} · ${result.truncated ? "Showing the first " : ""}${result.paths.length} shortest ${pluralize(result.paths.length, "path")}${result.truncated ? "; more paths exist" : ""}.`}
+        {traceStatus(from, to, includeCorporate, result)}
       </p>
       {result.paths.length > 1 && (
-        <div role="group" aria-label="Shortest paths" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+        <div role="group" aria-label={msg("maps.trace.paths")} style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
           {result.paths.map((_, index) => (
             <button
               key={index}
@@ -124,7 +132,7 @@ export default function UniversalConnectionTrace({
               onClick={() => setPathIndex(index)}
               style={{ ...buttonStyle, background: path === result.paths[index] ? t.toggleActiveBg : t.toggleBg }}
             >
-              {textRun("Path ", index + 1)}
+              {msg("maps.trace.path", { number: index + 1 })}
             </button>
           ))}
         </div>
@@ -134,7 +142,7 @@ export default function UniversalConnectionTrace({
           <div style={{ overflowX: "auto", marginTop: "0.75rem" }}>
             <svg
               role="group"
-              aria-label="Connection path"
+              aria-label={msg("maps.trace.pathLabel")}
               viewBox={`0 0 ${path.nodeIds.length * 205} 120`}
               style={{ display: "block", width: "100%", minWidth: path.nodeIds.length * 165, height: 120 }}
             >
@@ -157,7 +165,7 @@ export default function UniversalConnectionTrace({
                     key={id}
                     role="button"
                     tabIndex={0}
-                    aria-label={`${node.name}, ${node.kind === "author" ? "inventor" : node.kind}`}
+                    aria-label={msg("maps.nodeName", { name: node.name, role: msg(`maps.kind.${node.kind}`) })}
                     onClick={(event) => onSelectNode(id, event.detail === 0)}
                     onKeyDown={(event) => {
                       if (event.key === "Enter" || event.key === " ") {
@@ -182,7 +190,7 @@ export default function UniversalConnectionTrace({
                       {truncateLabel(node.name, 22)}
                     </text>
                     <text x={x + 81.5} y={65} textAnchor="middle" fill={t.muted} fontSize={10}>
-                      {node.kind === "author" ? "inventor" : node.kind}
+                      {msg(`maps.kind.${node.kind}`)}
                     </text>
                   </g>
                 );
@@ -191,7 +199,7 @@ export default function UniversalConnectionTrace({
           </div>
           {path.edgeIds.length > 0 && (
             <ol
-              aria-label="Connection evidence"
+              aria-label={msg("maps.trace.evidence")}
               style={{ color: t.body, fontSize: "0.78rem", lineHeight: 1.6, paddingLeft: "1.5rem" }}
             >
               {path.edgeIds.map((id) => {
@@ -204,8 +212,11 @@ export default function UniversalConnectionTrace({
                       <span style={{ color: t.label }}>
                         {textRun(
                           " · ",
-                          date,
-                          edge.effectiveTo ? `–${edge.effectiveTo}` : edge.effectiveFrom ? " onward" : "",
+                          edge.effectiveTo
+                            ? `${date}–${edge.effectiveTo}`
+                            : edge.effectiveFrom
+                              ? msg("maps.onward", { date })
+                              : date,
                         )}
                       </span>
                     )}
@@ -213,11 +224,15 @@ export default function UniversalConnectionTrace({
                       <>
                         <span>{" · "}</span>
                         <a href={edge.sourceUrl} target="_blank" rel="noreferrer" style={{ color: t.descLinkColor }}>
-                          Source ↗
+                          {msg("maps.source")}
                         </a>
                       </>
                     )}
-                    {edge.note && <div style={{ color: t.muted }}>{edge.note}</div>}
+                    {edge.note && (
+                      <div lang={ENGLISH_CONTENT_LANG} style={{ color: t.muted }}>
+                        {edge.note}
+                      </div>
+                    )}
                     {(edge.kind === "authorship" || edge.kind === "assignment") && (
                       <div>
                         <button
@@ -230,7 +245,7 @@ export default function UniversalConnectionTrace({
                           }
                           style={{ ...buttonStyle, fontSize: "0.72rem" }}
                         >
-                          Inspect supporting patent
+                          {msg("maps.trace.inspect")}
                         </button>
                       </div>
                     )}
@@ -240,9 +255,7 @@ export default function UniversalConnectionTrace({
             </ol>
           )}
           {includeCorporate && (
-            <p style={{ color: t.muted, fontSize: "0.7rem", lineHeight: 1.5 }}>
-              Corporate dates apply to individual records. A path can span different periods.
-            </p>
+            <p style={{ color: t.muted, fontSize: "0.7rem", lineHeight: 1.5 }}>{msg("maps.trace.dates")}</p>
           )}
         </>
       )}

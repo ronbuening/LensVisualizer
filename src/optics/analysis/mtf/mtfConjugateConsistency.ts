@@ -302,7 +302,7 @@ function checkReference(
     limitMm: null,
     unavailableReason: null,
   };
-  if (!support.available) return { ...check, unavailableReason: support.message };
+  if (!support.available) return { ...check, unavailableReason: support.message.map(({ code }) => code).join(", ") };
   const object = mtfFiniteObjectPoint(state, conjugate, 0);
   if (!object) return { ...check, unavailableReason: "Object is not in front of the first surface." };
   const surfaces = referenceLineSurfaces(state, support);

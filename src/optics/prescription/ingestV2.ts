@@ -224,6 +224,8 @@ const SURFACE_FIELDS: Fields<SurfaceV2Input> = {
   d: true,
   sd: true,
   innerSd: true,
+  clearSd: true,
+  airAperture: true,
   rimCutDepthMm: true,
   rimCutDepthSource: true,
   rimExtensionSd: true,
@@ -429,6 +431,8 @@ const SURFACE_READ_FIELDS = [
   "R",
   "sd",
   "innerSd",
+  "clearSd",
+  "airAperture",
   "rimCutDepthMm",
   "rimCutDepthSource",
   "rimExtensionSd",
@@ -576,6 +580,8 @@ function ingestSurfaces(authored: readonly Untyped[], facts: SurfaceFacts, conte
     }
     put(out, "sd", surface.sd);
     put(out, "innerSd", surface.innerSd);
+    put(out, "clearSd", surface.clearSd);
+    put(out, "airAperture", surface.airAperture);
     put(out, "rimCutDepthMm", surface.rimCutDepthMm);
     put(out, "rimCutDepthSource", surface.rimCutDepthSource);
     put(out, "rimExtensionSd", surface.rimExtensionSd);
