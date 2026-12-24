@@ -1,43 +1,101 @@
-# smc Pentax 67 55mm F4, late 8/7 — provisional infinity candidate
+# PENTAX SMC 67 55mm f/4 — Audit Log
 
-The sole canonical model is `model/Pentax67_55f4_Late_E3_InferredIris090_INFINITY.import.json` with its exact TS export. This is a provisional patent-based infinity integration candidate under the approved database-attribution fallback, not independently established exact retail optics or measured illumination. The earlier nine-element/eight-group 55/4 is excluded. No finite or floating-focus state is active.
+## Source
 
-## Source fidelity and identity
+Ryota Ogawa and Shigetada Sato, _Small-Sized Wide-Angle Lens_, US 4,660,940 A, assigned to Asahi Kogaku Kogyo Co., Ltd. (printed "Asahi Kogaku Kogyo Kabushiki Kaisha-Nai"). Japanese priority 59-115755, June 5, 1984. Filed June 5, 1985 (application 741,434) and granted April 28, 1987. The Japanese family members are JP S60-258511 A and JP S63-31765 B2; neither was compared. Example 3 is in columns 5–6 (PDF p. 12), and Claim 6 repeats it (PDF p. 15). Fig. 5 is its section and Fig. 6 its aberrations (PDF p. 4). [Patent](https://patents.google.com/patent/US4660940A/en)
 
-Original US4660940A Example3 (PDFp12) and claim6 (p15) visually agree. All15 signed interfaces, glass nd/Vd, thicknesses and air separations are retained at exactly0.55 scale from normalizedf100. R14 is plane; the shared R12 interface retains both glasses. Computed EFL54.999915523mm, optical stack80.09705mm and paraxial BF75.005609852mm. BF is derived, not printed and not the84.95mm mount flange register. No image-plane shift or powered geometry tuning was applied.
+Product data come from Ricoh Imaging's 67II lens page, a Pentax 67 lens table, Cine Lens Wiki, Antique Cameras and All Photo Lenses. [Ricoh Imaging](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index672_wide.html) · [Lens table](https://web.mit.edu/dennis/www/pentax67/lens-info.html) · [Cine Lens Wiki](https://cinelenswiki.com/_export/xhtml/lens:pensmctak6x755mmf4ver2) · [Antique Cameras](https://antiquecameras.net/pentax6x7lenses.html) · [All Photo Lenses](https://allphotolenses.com/lenses/item/c_4406.html)
 
-Original Ricoh67II catalog p6 confirms the late lens8elements/7groups,78°,0.35m,77mm filter,92.5×78.5mm/725g. The period1990catalog confirms8/7 but gives75° and72.5mm; that unresolved source difference is retained. No exact production optical section was recovered. E1/E2 are also plausible8/7 designs; PtP's exact E3 attribution supports provisional scope only.
+## Transcription Check
 
-Parent source packet1VvNJYFWhLMvmKSIpY3k0MpTWFWdZFt-Z was actually downloaded and verified:4,012,431bytes; SHA256aed950a9f18d13394bc2eab27f82d4ff28a1f2f2d2b3d9972ec1e9ec6b8bd4c6;13unique members/12payload hashes and CRC pass. Original fullUS scan, relevant unaltered source renders and an extracted original OEM catalog spread are included here. The complete original maker PDFs remain unchanged in that owner-private source checkpoint; SOURCE_PACKET_REFERENCE records all original hashes and custody without duplicating the full catalog.
+All 15 radii with their signs, 14 thicknesses and air spaces, and 8 pairs of refractive index and Abbe number agree with the page image in both printings. Surface 14 is printed as infinity and is flat. Every length is the printed value multiplied by 0.55. All surfaces are spherical or flat.
 
-## Iris inference: new joint source constraint
+The text says that n refers to the D line. Fig. 6 labels its main curve "d-LINE", and all seven glasses match catalog glasses at the d line (587.6 nm), so the values are d-line values.
 
-The parent0.55D10 iris hypothesis matches approximate Fig6 distortion, but its edge astigmatism shifts+0.855/+1.194mm do not match the printed source curves. It is preserved in diagnostics. A bounded seat sweep within the same20.647mm source air gap used the source sagittal/tangential curves as an additional constraint; all glass and source separations stayed fixed.
+The patent's eleven conditions were recalculated from the table: 42.6, 0.68, 0.59, 1.34, 0.45f, 0.74f, 41.8, 29.5, 0.21f, 18.3 and 1.69680 < 1.83400. All agree with the printed values. The text defines l, used in condition (9), as ending at the second divergent set, but the printed formula and value use d3 + d4 + d5 + d6.
 
-Selected representative seat:0.90D10,18.5823mm behindS10,2.0647mm beforeS11; globalz63.9463mm. Source astigmatism calibration: originalp4.png,±1normalized-mm ticksx730/814,42px/normalizedmm, physicalscale0.55; tilted zero axis and raw solid/dashed samples retained. Four tan-field-height samples have approximate3px horizontal and8px vertical uncertainty; edge curves turn sharply. Independent differential Snell estimates agree with native parabasal focus calculations. Joint S/T RMS source differences:0.55seat0.586mm;0.85seat0.051mm;0.90seat0.040mm;0.95seat0.056mm. Thus0.85–0.95 is a supported region, not a uniquely measured factory seat. Approximate distortion RMS is0.111percentage points at0.90 versus0.093 at0.55, within coarse digitization uncertainty. Source-native edge distortion−1.4475%; spherical longitudinal shifts at incoming-pupil fractions.25/.5/.75/1 are−0.02685/−0.09900/−0.17246/−0.05912mm, independently reproducing the source-based scalar calculation.
+## First-Order Check
 
-App ordinary-prime aperture convention derives physical stop radius9.731238794mm for first-order entrance-pupil radius6.707306771mm and signedf/4.1. This is not an authored factory opening. The parent's earlier10.5844mm estimate used a real marginal ray at the earlier0.55seat; at0.90 that real-marginal construction gives9.9612mm. These pupil-aberration/convention differences are disclosed rather than silently authoring an unsigned diameter or forcing marketedf/4.
+| Quantity at infinity     | Patent, at 55 mm scale | Model                             |
+| ------------------------ | ---------------------- | --------------------------------- |
+| Focal length             | 55 mm                  | 55.000 mm                         |
+| Relative aperture        | f/4.1                  | f/4.10                            |
+| Full field               | 76.8°                  | 76.8° at 43.0 mm image height     |
+| Back focal distance      | not printed            | 75.006 mm, paraxial               |
+| First to last vertex     | 80.097 mm              | 80.097 mm                         |
+| Distortion at 38.4°      | about −1.5% (Fig. 6)   | −1.45%                            |
+| Focal length of L6 + L7  | not printed            | −68.71 mm                         |
 
-## Geometry and field
+Fig. 6 shows spherical aberration ending near −0.06 mm at f/4.1 with a larger zonal value near −0.17 mm. The model gives −0.059 mm at the full aperture, −0.172 mm at 0.85 and −0.163 mm at 0.7. The calculated astigmatism follows the plotted curves within 0.03 mm RMS over the field. No misprint is suspected.
 
-All SDs are estimates from patent Fig5 and normal physical checks, not certified production apertures: [32,32,25.5,18.1,20.5,20.5,20,20,20,20,11,11,11,10.5,10.5]mm in original surface order. S4 has an opaque rim extension to25.5mm to separate the shorter powered face from the drawn outer bevel. No optical opening is increased by the extension. No gap-sag/rim-angle override, hidden trim, invented plate or field trim is used. Independently sampled physical clearances are positive; smallest axial air gap0.1947mm.
+The corner of the 6×7 frame, 44.8 mm from the axis, is reached at 39.5°. The principal ray clears every rim there. The rims pass the whole axial beam at f/4.1 and 43.9% of the beam at the corner. Edge thicknesses and air spaces have no overlap.
 
-The signed native field remains76.8° (half38.4°), distinct from retail78° and the actual55×70mm corner. At38.4°, chief image radius42.9614mm; at39°,43.9585mm. The actual frame radius44.511234537mm is reached at39.324510484°. The latter is an explicitly tested extension beyond the patent field, not proof of a retail angle specification. Metadata preserves signed native field; the catalog frame remains55×70.
+## Values Not Printed in the Patent
 
-68angles through39.6° ×2apertures ×198stop-area samples =26,928rays.24,704pass;2,224clip at inferred physical caps; zero failed/unaimed rays and all136chiefs pass. Every accepted ray is independently replayed using analytic signed sphere/plane intersections and vector Snell: max position difference1.053e-13mm, no mismatches. No unresolved in-beam loss is concealed.
+**Image plane.** The patent prints no back focus. The film stands at the calculated paraxial focus.
 
-At native38.4°: passage86/198 atf/4.1 and166/198 atf/8; geometricD80 axis/edge34.12/195.18µm atf/4.1 and9.09/45.44µm atf/8. At the exact55×70corner:71/198 and151/198 passage; D80196.32µm and61.47µm. These are sampled pupil passage and geometric spots, not radiometric illumination or factory performance. Wide-open corners are weak and the estimates must remain visible during integration review.
+**Iris.** Neither the table nor Fig. 5 shows a diaphragm. It stands 18.5823 mm behind surface 10 and 2.0647 mm ahead of surface 11, at 0.90 of the 20.647 mm space. The position comes from Fig. 6. In units of f = 100, the mean difference from the plotted astigmatism is:
 
-All six native d-line diffraction MTF field/aperture calculations converge with zero unresolved rays, including the actual44.511mm corner. At30lp/mm axis/corner S/T: f/4.1 axis0.213,corner0.059/0.089; f/8 axis0.782,corner0.119/0.147. No best-focus optimization or claim of factory polychromatic MTF parity; source C/g curves require measured dispersion beyond the printed nd/Vd.
+| Position in d10 | Sagittal | Meridional |
+| --------------- | -------: | ---------: |
+| 0.55            |     0.49 |       1.01 |
+| 0.70            |     0.19 |       0.27 |
+| 0.80            |     0.06 |       0.15 |
+| 0.85            |     0.03 |       0.09 |
+| 0.90            |     0.03 |       0.04 |
+| 0.95            |     0.05 |       0.14 |
 
-## Acceptance and provenance limits
+The iris radius, 9.731 mm, follows from f/4.1.
 
-Pinned fresh main6cec6adfc73b8d043c9410eacb05a3fa26068efb. StrictTS, exactJSON/TS parity and401focused tests pass, including rerun after the iris inference changed. Genuine local Builder1440desktop and390compact import/exact export/reload pass, with focus disabled. No public site import or repository changes.
+**Clear radii.** All are measured on Fig. 5. Its 15 vertices fit the table within 0.125 mm RMS. The vertical scale is about 2% larger than the axial scale and is taken from the drawn arcs.
 
-Current main/registry, openPR patent/variant query and live catalog had no exact model.146available localZIPs/38,417small textual members were checked; the only two patent-number hits were accidental digits inside an unrelated floating-point number, not lens records. A prior Pentax survey is discovery-only and parent records Nov18 family research with no E3 build. Generic remote archive/delivery reconciliation is not exhaustive. Parent separately confirmed Nikkor105f1.8 E4 was already delivered in legacyBatch6: that prior checkpoint is revalidation only and excluded from new-lens counts.
+| Surface | Radius | Surface | Radius | Surface | Radius |
+| ------: | -----: | ------: | -----: | ------: | -----: |
+|       1 |   31.6 |       6 |   18.8 |      11 |   10.2 |
+|       2 |   30.3 |       7 |   19.0 |      12 |   10.2 |
+|       3 |   25.1 |       8 |   19.0 |      13 |   9.35 |
+|       4 |   19.2 |       9 |   18.6 |      14 |   10.2 |
+|       5 |   19.4 |      10 |   17.0 |      15 |  10.35 |
 
-## Integration checklist
+Surface 4 is the exception to a direct reading. Fig. 5 draws the corner of L2 at 19.8 mm, touching L3. The printed curves of surfaces 4 and 5 already meet at 19.43 mm, so the rim ends at 19.2 mm to keep the two elements apart. The faces are close at that height, which needs a clearance limit of 0.98 of the gap instead of the default 0.90. The slanted edge of L2 in Fig. 5 runs straight from the front rim to this corner, as in the model.
 
-Retain nativef/4.1,76.8° and exact scaled source geometry. Keep iris0.90 explicitly inferred and retain0.55 comparison; do not describe it as factory positioning. Keep SDs/opaque bevel estimated, weak corner contrast and vignette visible, and native-versus-frame field distinction. Do not activate retail0.35m floating focus without new numeric evidence. Do not infer a Macro/earlier nine-element alias or exact production selection from this family alone. No standalone user delivery or public release authorized.
+**Glass.** The labels are catalog equivalents. Differences are catalog minus printed.
 
-Primary sources: https://patents.google.com/patent/US4660940A/en ; https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4660940 ; https://www.ricoh-imaging.co.jp/japan/products/catalog/pdf/67ii.pdf .
+| Element | Printed        | Glass   |       Δnd |    Δνd |
+| ------- | -------------- | ------- | --------: | -----: |
+| L1      | 1.51633 / 64.1 | S-BSL7  |  0.000000 |  +0.04 |
+| L2      | 1.67003 / 47.3 | S-BAH10 | −0.000001 |  −0.07 |
+| L3      | 1.62004 / 36.3 | S-TIM2  | +0.000001 |  −0.04 |
+| L4      | 1.71736 / 29.5 | S-TIH1  | +0.000002 |  +0.02 |
+| L5      | 1.65844 / 50.9 | S-BSM25 | +0.000001 |  −0.02 |
+| L6, L8  | 1.69680 / 55.5 | S-LAL14 | −0.000003 |  +0.03 |
+| L7      | 1.83400 / 37.2 | S-LAH60 |  0.000000 |  −0.04 |
+
+L4 and L7 also match PBH1 and S-LAH60V. Fig. 6 decides between them. In units of f = 100, the plotted g line lies about 0.05 beyond the d line on the axis, 0.38 at 0.7 of the aperture, 0.46 at 0.85 and 0.58 at the edge. S-TIH1 with S-LAH60 gives 0.06, 0.35, 0.48 and 0.62. PBH1 with S-LAH60V gives 0.13, 0.42, 0.55 and 0.70.
+
+**Focus.** Column 2 and Claim 3 say that the whole lens moves forward while the space between L5 and L6 shortens. No distance or rate is printed, so no near setting is modelled.
+
+## Product Identification
+
+The link to the later 55 mm f/4 for the Pentax 67 is probable. Ricoh Imaging lists eight elements in seven groups, 78°, f/22, 0.35 m, a 77 mm filter, 92.5 × 78.5 mm and 725 g. The patent's eight-element examples have the same construction, f/4.1 and fields of 76.8° to 77.0°.
+
+Examples 1 and 2 share the element count, aperture and field of Example 3 and are not excluded. No Pentax section drawing of this lens was found. Photons to Photos names Example 3 as this lens, without giving its reason. Examples 4 to 8 have nine elements. [Photons to Photos](https://www.photonstophotos.net/GeneralTopics/Lenses/OpticalBench/Data/US004660940_Example03P.txt)
+
+The 55 mm f/3.5 (8 elements in 7 groups, 0.45 m, 100 mm filter) and the first 55 mm f/4 (9 elements in 8 groups, 0.4 m) are different lenses.
+
+Cine Lens Wiki gives eight diaphragm blades and 1986 as the year of introduction. Antique Cameras also gives 1986. All Photo Lenses gives 1989.
+
+## Corrections, 2026-12-23
+
+- Focus: calculated near settings down to 0.35 m, which assumed a rate for the closing air space, were removed. The patent prints no rate, so the model shows infinity only. The 0.35 m of the production lens is recorded as the maker's minimum focus.
+- Clear radii: estimated rims were replaced by measurements on Fig. 5. A flat extension of the rear face of L2 to 25.5 mm was removed, because Fig. 5 draws a slanted edge there.
+- Glass: L4 and L7 were changed from PBH1 and S-LAH60V to S-TIH1 and S-LAH60, which follow the g-line curve of Fig. 6 more closely. The printed index and Abbe number are unchanged.
+- Identity: the name, the 6×7 format, the Pentax 67 mount, the element and group counts, f/22, eight blades and the 0.35 m minimum focus describe the later 55 mm f/4.
+- No printed radius, thickness, index or Abbe number needed correction.
+
+## Remaining Questions
+
+- A Pentax section drawing could decide between Examples 1, 2 and 3.
+- The diaphragm position is inferred, and the patent gives no figure for the closing of the L5–L6 space.
+- The year of introduction, 1986 or 1989, has no Pentax source here.
+- Cine Lens Wiki lists 0.24× at the closest focus. With this prescription, focusing to 0.35 m by moving the lens needs about 0.3×, so the figure is not used.
