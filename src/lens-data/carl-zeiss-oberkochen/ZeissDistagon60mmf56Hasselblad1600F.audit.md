@@ -1,35 +1,90 @@
-# First-generation Carl Zeiss Distagon 60mm f/5.6 — private E1 infinity candidate
+# CARL ZEISS DISTAGON 60mm f/5.6 (Hasselblad 1600F / 1000F) — Audit Log
 
-This is the 1954 six-element/four-group Hasselblad 1600F/1000F lens. It is not the later C/CB. CH321571 Example1 is a provisional production association, not a factory-certified prescription. Example2 is retained solely for comparison, not a second model. Signed powered geometry and signed image planes are unchanged. No finite motion is active; the retail0.5m minimum is not simulated.
+## Source
 
-## Source and selection
+CH 321571 A, _Photographisches Objektiv_, names Günther Lange, Königsbronn, as inventor and Firma Carl Zeiss, Heidenheim a. d. Brenz, as owner. It claims German priority of 8 July 1953, was filed on 28 June 1954, registered on 15 May 1957 and published on 29 June 1957. Beispiel I is on printed page 2 and again in claim 4 on page 3. Fig. 1 shows its section. [Patent record](https://patents.google.com/patent/CH321571A/de)
 
-Original five complete CH321571 scans were actually opened, and both tables on page2 visually checked. Original source packet Drive1hvZxxWCRHlRte5yR0ASVjy1fB9UjblRP was downloaded in full:4,010,904bytes SHA53e67aa73b4470c8665b76611e668f8bd059b7a73bae7fd5840a997fe8b98202;16unique members/15payload hashes/CRC passed. Its original source files are preserved here. The factory section is H.H.Nasse, Zeiss2011,p4. Cavina's14.gif prescription is a redraw and not independent production evidence. His reproduced1979maker MTF chart is useful comparison, not a modern digital test.
+DE 947750 C, published on 23 August 1956, is the German member of the family and prints the same two examples. [German record](https://patents.google.com/patent/DE947750C/de)
 
-Scale all original normalized lengths by59.5 exactly once. Independent reduced-angle matrix yields E1 EFL59.500328458/BF66.516232817mm versus signedBF66.521; E2 EFL59.500801659/BF66.254803475 versus signed66.25325. Factory historicalBF66.29 favorsE2 (−.03520mm vsE1+.22623mm); no correction is applied. Both silhouettes fit similarly. E1 has the specific PtP/Cavina attribution and published L4BaSF51 identification consistent with its1.72342/V38 glass, unlikeE2V29.3; this is corroboration, not proof of exact factory glass melts.
+Zeiss published the lens section in H. H. Nasse's article on the Distagon, Biogon and Hologon names, December 2011, p. 4. [Zeiss article](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-lens-names-distagon-biogon-hologon.pdf)
 
-Independent endpoint-only registration uses firstx40,lastx360,axis151. All10interfaces at6preselected rows give60nearest-transition samples per example: E1RMS2.409px,median.617;E2RMS2.405,median.641. Ambiguous filled silhouettes/cement lines and artwork uncertainty~1–3px mean these are screening measurements, not unbiased precision contour metrology. No local group/contour shifts. Parent's8held-out axial measurements3.019/2.958px likewise cannot select an example. Original figure and generated overlay/samples are included.
+## Transcription Check
 
-## Iris, clearances and field
+The ten radii, nine thicknesses and air spaces, six d-line indices, six Abbe numbers and the back focus agree with the page images of both printings of Example I. The index difference divided by each radius reproduces the patent's Δn/r column, which confirms every sign and index.
 
-Estimated iris E1z28.909458375mm from OEM marker,2.862143375mm afterS7 inside signedD7. Estimated E2z29.485836734mm. Native f5.6 entrance pupil derives physical iris radius5.582239280mmE1,5.572885271E2. No unsigned element added. All glass radii are estimated from visible OEM extents:15/15/8.5/8.5/7.2/7.2/7.2/7.6/7.6/7.6mm, not certified clear transmission apertures. No ray-optimized cap expansion, rim/gap/sag override or hidden rendering trim. Both drafts pass native geometry; maxtrim0. E1 minimum unbroken signed air gap.376635mm. F1600F/1000F is not an available mount taxonomy, so the catalog mount field is omitted rather than incorrectly assigning HasselbladV; exact mount remains visible in the title/notes.
+The table is printed for a focal length of 1. All lengths are multiplied by 59.5. The ten radii in millimetres are 43.000, 18.133, 48.248, −135.983, 14.824, −43.624, 13.024, −43.000, 15.257 and −21.863.
 
-Published65°full field retained. A57×57mm format has40.3051mmcorner radius and requires~34.9174°E1/~34.9095°E2 after distortion. Both published32.5°half-field and the actualformatcorner are tested, without trimming the requested field. E1 signed-plane D80 axis17.26µm atf5.6/13.32µm atf8;32.5°edge181.12/75.65µm; actual57×57corner246.33/141.33µm. At publishededge passage125/198 and173/198; actualcorner106/198 and158/198. These stop-area sample counts include one chief and are not measured relative illumination. All E1chiefs pass.
+No printed value was changed.
 
-## Optical validation and historical MTF comparison
+## First-Order Check
 
-E1:26,136nonzero ray samples over66angles×2apertures,24,664accepted/1,472explicitrimclips,zero failed/unaimed rays; uncapped trace also passes. E2:26,136samples/24,546accepted; one native noBracket launch at actualcorner/f5.6 is independently outside firstglass radius, not an unexplained powered-glass failure. All49,210accepted E1/E2rays independently replayed with analytic signed sphere/plane intersections and vectorSnell,zero mismatches,maxposition2.31e−14mm. E1fullrawlaunch data compressed losslessly is included. E2fullraw stays local with custody hash; aggregatecases and reproducible generators included. Replaying canonical-only data has its own script, not a claim to reproduce all E2rays without generating them.
+| Quantity at infinity | Patent × 59.5 | Model |
+| --- | ---: | ---: |
+| Effective focal length | 59.5 mm | 59.500 mm |
+| Aperture | f/5.6 | f/5.60 |
+| Back focus | 66.521 mm | 66.516 mm paraxial |
+| Last glass surface to film | 66.521 mm | 66.521 mm |
+| First to last glass surface | 36.857 mm (sum) | 36.857 mm |
+| First glass surface to film | 103.378 mm (sum) | 103.378 mm |
 
-All20reference-d-line MTFfields at5imageheights×2apertures×2examples converge,zero failed/unresolved in-beam rays. Same20 separately computed diagnosticbest-axial results also converge. At signedplane axis10/20/40lpmm: E1f5.6 .920/.780/.450; E2 .930/.815/.537; E1f8 .922/.826/.643;E2 .927/.841/.675. Approximate historicalchart axis .91/.84/.70 atf5.6 and .93/.85/.70 atf8. The chart's spectral weighting and focus convention are not provided by the reproduction; no factoryMTFparity claim. Both models reproduce the field depression/recovery and very weak extremeedge qualitatively, but do not select exact production glass. Diagnostic E1axialbest shifts−.093675mm(f5.6)/−.105353mm(f8) raise40lpmm to.807/.750; these shifts are NOT applied to the canonical model or used to fit the chart. Signedplane/diagnosticcomparisons remain separate. Native working axial cone f5.65977 vs paraxial5.6, f8.02614 vs8; no axialrimvignetting.
+The image plane follows the printed back focus and lies 0.005 mm behind paraxial focus. Relative to paraxial focus, d-line rays cross the axis at +0.025 mm from the edge of the f/5.6 pupil and at −0.127 mm from 70% of its height.
 
-## Acceptance and duplication limits
+All surfaces clear one another. The rims pass the full f/5.6 beam on the axis. The chief ray reaches the corner of the 56 × 56 mm frame, 39.6 mm off axis, at 34.4°. The share of the f/5.6 beam that passes is 96% at 11.5°, 81% at 20.1°, 62% at 28.7° and 47% at the 34.4° corner. With cosine-fourth fall-off the corner loss is about 2.2 stops.
 
-Pinned main3a508702fe92c90f19355d39c92224dbaa3b77c8. StrictTypeScript and exactJSON/TS parity pass for both examples. Five relevant project regression suites,401tests pass. Actual local desktop1440/compact390 LensBuilder canonicalE1 import/export/reload exact parity and disabled finite control pass. A server disconnect was repaired, then both layouts rerun; failed connection attempts are not called acceptance. No engine/schema/catalog/repo tracked edits.
+## Values Not Printed in the Patent
 
-Exact currentmain/registry and currentopenPR search found noCH321571/Distagon60f5.6 model. Current livecatalog listing has no exact model. Available151local ZIPs/53,182textmembers contain numeric321571falsepositives. A broader alias scan found one old execution-queue source lead (Primes1039,queued/unclaimed, no outputpackage), not an authored model or delivery. LegacyDrivequeries excludeZIPs and do not establishabsence. Complete directCheckpoints3659entry nameinventory foundonlytoday's sourceaudit. GenericremoteZIPpayloads remain unexhausted; source-only November research is not a known delivery. This does not exhaust all private remote generic ZIPs or parent chat history: parent should reconcile any newly recovered exact delivery before counting. No duplicate release or user send occurs here.
+- **Clear radii.** All ten are read from Zeiss's section, scaled so that its lens vertices fit Example I. The values are 15.1, 13.2, 8.5, 7.45, 7.5, 6.65, 5.95, 6.0, 6.25 and 7.55 mm for r1 to r10. Patent Fig. 1 draws the front element slightly smaller (14.85 and 12.3 mm) and most of the others larger (6.5 to 8.95 mm). Zeiss's section shows the production lens and was preferred.
+- **Cemented faces.** Zeiss draws LIII to 7.5 mm and LIV to 6.65 mm. Their shared face ends at the smaller edge. At the second pair the shared face ends at 6.25 mm, where the bevel of LVI begins.
+- **Iris.** The section draws it 60.1% of the way from r7 to r8, which is 2.834 mm behind r7. Fig. 1 of the patent draws it at about 65%. The model's radius of 5.58 mm follows from f/5.6. The opening in the section measures 5.85 mm.
+- **Focus.** The patent gives infinity only. The model assumes that the whole lens moves. The eight positions are calculated, with the last at 0.5 m from object to film:
 
-## Disposition
+| Object to film | Last surface to film | Magnification |
+| ---: | ---: | ---: |
+| Infinity | 66.521 mm | 0 |
+| 2.717 m | 67.891 mm | −0.023 |
+| 1.420 m | 69.274 mm | −0.046 |
+| 0.988 m | 70.676 mm | −0.070 |
+| 0.773 m | 72.094 mm | −0.094 |
+| 0.645 m | 73.514 mm | −0.118 |
+| 0.561 m | 74.946 mm | −0.142 |
+| 0.500 m | 76.404 mm | −0.166 |
 
-Scoped provisional E1 infinity-only integration handoff, with estimated iris/rims, weakcorner behavior and E2 ambiguity explicit. Exactfactoryprescription and polychromatic parity remain unverified; no finite0.5m motion or focus model. The unchanged signedplane is retained, not silently refocused. Parent owns final batch eligibility and delivery. No public changes/publication/PR/push/merge/deployment or standalone delivery.
+Between these positions the paraxial image stays within 0.018 mm of the film. None of them is recorded as a published state.
 
-Primary source: https://worldwide.espacenet.com/patent/search?q=pn%3DCH321571A . Factory section: https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-lens-names-distagon-biogon-hologon.pdf . Historical reproduction: https://www.marcocavina.com/articoli_fotografici/Hasselblad_first_lenses/00_pag.htm .
+- **Glass.** The patent names no glass. Catalog minus patent differences are: N-PSK3 (Schott) for LI, 0.00000 in nd and −0.04 in νd; BACD15 (Hoya) for LII, 0.00000 and +0.02; F9 (Hoya) for LIII, 0.00000 and +0.09; J-BASF8 (Hikari) for LIV, 0.00000 and +0.03; K-SK18 (Sumita) for LVI, 0.00000 and 0.00. LV has no close equivalent, since F5 is 0.0020 higher in nd. Its dispersion is estimated from the printed pair. For LIV, Hoya BAFD8, Ohara S-BAH28 and Sumita BASF8 fit the printed pair equally well. J-BASF8 lies between the first two in blue dispersion.
+
+## Product Identification
+
+The patent is strongly linked to the 60 mm f/5.6 Distagon for the Hasselblad 1600F and 1000F. Construction, designer, priority date and aperture all agree. [Zeiss article](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-lens-names-distagon-biogon-hologon.pdf) · [Cavina, NOC Sensei](https://www.nocsensei.com/camera/tecnica/marco-cavina/marcocavina/zeiss-hasselblad-60mm-156-f/)
+
+The two examples fit Zeiss's section equally well. The table compares the ten lens vertices after the best common scale and offset.
+
+| | Example I | Example II |
+| --- | ---: | ---: |
+| RMS difference | 0.275 mm | 0.285 mm |
+| Largest difference | 0.56 mm | 0.62 mm |
+| LII thickness, Zeiss minus patent | +0.45 mm | +0.47 mm |
+| First air space, Zeiss minus patent | −0.85 mm | −0.92 mm |
+
+Example I is one of two equally likely published versions, and neither is the drawn lens exactly.
+
+- **For Example II:** a geometrical MTF calculated over the visible spectrum with estimated dispersion differs from Zeiss's chart of 30 July 1979 by 5.1 percentage points RMS, against 7.8 for Example I. [Chart, reproduced by Cavina](https://www.marcocavina.com/articoli_fotografici/Hasselblad_first_lenses/00_pag.htm)
+- **For Example I:** Cavina prints its values beside his drawing of the lens and says that the fourth element used a glass of the BaSF51 type, which is closer to Example I's νd of 38.0 than to Example II's 29.3. He gives no source for either.
+
+The mount, the 6 × 6 cm format, the f/5.6 to f/22 range and the 0.5 m close focus belong to the production lens. Cavina gives 50 cm from the film plane in one article and 1 m or 20 inches in the other. The distance scale in the mechanical section ends at 0.5.
+
+## Corrections, 2026-12-23
+
+- The clear radii were round estimates, with 15 mm on both faces of LI and 7.2 to 7.6 mm behind LII. They now follow the edges in Zeiss's section. The largest change is on r2, from 15 to 13.2 mm.
+- The iris position moved 0.03 mm forward to the position read from the same section.
+- The lens had been held at infinity. The calculated whole-lens focus positions to 0.5 m were added.
+- A 65° field limit, 32.5° to each side, was removed because it stopped short of the frame corner. An image circle of 80.6 mm was also removed. It was the diagonal of a 57 × 57 mm frame, not a published diameter.
+- The image plane was already at the printed back focus and did not change. No radius, thickness, index or Abbe number changed.
+
+## Remaining Questions
+
+- Which example, if either, was built? A Zeiss data sheet with the element spacings or the back focus would settle it.
+- How does the lens focus? No source consulted here describes the movement.
+- What are the filter size and the number of iris blades? Cavina gives a 54 × 0.75 mm internal front thread and a 57 mm push-on cap, but no filter size.
+- Which glass was used for LV? No catalog glass matches its printed pair closely.
+- Was the lens introduced in 1953, as Cavina writes, or in 1954, the date on Zeiss's section?
