@@ -2,7 +2,7 @@
 slug: manufacturer-lens-stories
 title: Lens Stories from the Manufacturers
 summary: A company-by-company index of official lens design and development articles, cross-linked to matching interactive lens diagrams on Surface & Stop.
-tag: article
+tag: guide
 series: manufacturer-lens-stories
 seriesOrder: 0
 toc: true
