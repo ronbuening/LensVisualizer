@@ -17,8 +17,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The iris is 1.5 mm in front of S15. Fig. 1 draws it there, and the position gives the exit pupil distances of
  * 95.76 and 125.77 mm in the patent's Table 7.
  * Clear radii follow Fig. 1 and lie 0.7 to 1.3 mm inside the drawn glass edges. The figure draws heights about 5% smaller
- * than lengths along the axis. With these radii the beams at 21.6 mm image height end within 0.04 of the pupil radius of
- * the lateral-aberration plots in Fig. 2, except on the upper side at the tele end, which passes more light than plotted.
+ * than lengths along the axis. The radii of L11, L21, L31 and L44 (S1, S6, S11, S21) are supported by the
+ * lateral-aberration plots in Fig. 2: they set the beam ends that agree with the plots, within 0.04 of the pupil radius.
+ * The other radii are set inside the drawn edges by the same margin. On the upper side the model passes more light than
+ * plotted, at 21.6 mm image height at the tele end and at 15.1 and 10.8 mm at both ends of the zoom.
  * The rear curve of L22 (S8) ends at 14.5 mm in a drawn flat that runs out to the edge.
  */
 

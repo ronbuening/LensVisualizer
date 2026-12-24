@@ -176,9 +176,9 @@ The patent states thirteen conditions, nine of them in the claims. All concern G
 
 - **Zoom positions.** The settings at 76.5, 150 and 293 mm use the printed spacings and back focus. The 28 settings between them are calculated. G1 and G4 follow the straight line described in the patent, G2 follows a smooth curve through its printed positions, and G3 is placed to keep the image on the film. The gap between G3 and G4 falls to about 2.3 mm near 208 mm before opening again. The depth of that minimum is calculated.
 - **Iris.** The iris is 1.5 mm in front of L41. Fig. 1 draws it there, and that position gives the exit pupil distances printed in Table 7. Its radius is calculated from the f-number.
-- **Clear apertures.** The patent prints none. They follow Fig. 1 and lie 0.7 to 1.3 mm inside the drawn glass edges, because the beams plotted in Fig. 2 end close to there. The edge of L11 cuts the lower side of the tele beam where the plot ends. The upper side passes more light than the plot shows. The rear curve of L22 ends in a flat, as drawn.
+- **Clear apertures.** The patent prints none. They follow Fig. 1 and lie 0.7 to 1.3 mm inside the drawn glass edges. The plots of Fig. 2 support the radii of L11, L21, L31 and L44, which set the beam ends that agree with the plots. The other radii are set inside the drawn edges by the same margin. The upper side of the beam passes more light than the plots show, at 21.6 mm image height at the tele end and at 15.1 and 10.8 mm at both ends of the zoom. The rear curve of L22 ends in a flat, as drawn.
 - **Corner illumination.** At an image height of 21.6 mm, the model passes about 69% of the beam at 76.5 mm, 81% at 150 mm and 66% at 293 mm with the iris fully open.
-- **Close focus.** At 293 mm and 1.5 m the front group passes about 81% of the axial beam that the open iris would accept.
+- **Close focus.** At 293 mm and 1.5 m the front element passes about 85% of the axial beam that the open iris would accept.
 
 ## Sources
 
