@@ -79,6 +79,7 @@ export default function useLensState(
       if (urlState.comparing) {
         delete urlState.configurationKey;
         delete urlState.teleconverterKey;
+        delete urlState.sensorStack;
         delete urlState.patentPositions;
         /* Each pane's converter is checked against that pane's own lens. */
         urlState.teleconverterKeyA = resolveTeleconverterKey(
@@ -92,6 +93,8 @@ export default function useLensState(
       } else if (canonicalLensKey) {
         delete urlState.teleconverterKeyA;
         delete urlState.teleconverterKeyB;
+        delete urlState.sensorStackA;
+        delete urlState.sensorStackB;
         urlState.configurationKey = resolveOpticalConfigurationKey(canonicalLensKey, parsedViewState.configurationKey);
         /* A converter mounts on the prescription actually shown, so it is checked against the resolved variant. */
         urlState.teleconverterKey = resolveTeleconverterKey(

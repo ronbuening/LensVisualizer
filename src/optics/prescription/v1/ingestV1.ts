@@ -136,6 +136,7 @@ const LENS_FIELDS: Readonly<Record<keyof LensDataInput, true>> = {
   elements: true,
   surfaces: true,
   rearPlates: true,
+  sensorStack: true,
   asph: true,
   var: true,
   varLabels: true,
@@ -1033,6 +1034,7 @@ export function ingestLensV1(input: LensDataInput, request?: IngestRequest): Ing
   for (const field of ["projection", "opticalPath", "perspectiveControl", "imageSurface"])
     put(lens, field, data[field]);
   put(lens, "rearPlates", rearPlates);
+  put(lens, "sensorStack", data.sensorStack);
   put(lens, "groups", data.groups);
   put(lens, "doublets", data.doublets);
   lens.layout = layout;
@@ -1076,6 +1078,7 @@ function recordLensReads(sources: SourcePaths, lens: Untyped): void {
     "projection",
     "opticalPath",
     "perspectiveControl",
+    "sensorStack",
     "imageSurface",
     "groups",
     "doublets",

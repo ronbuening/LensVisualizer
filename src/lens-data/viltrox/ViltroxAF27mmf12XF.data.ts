@@ -322,8 +322,16 @@ const LENS_DATA = {
       vd: 64.199,
       gapAfterMm: 0.5,
       source: "CN115840281A, Example 4 Table 10, surfaces 28–29",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table lists a parallel glass plate GL, which these makers' other patents describe as a filter. It stands 0.5 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Diagram annotations ── */
   groups: [

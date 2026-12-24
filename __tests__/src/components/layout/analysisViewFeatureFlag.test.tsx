@@ -111,6 +111,9 @@ describe("ENABLE_ANALYSIS_VIEW disabled behavior", () => {
         teleconverterOptionsB={[]}
         activeTeleconverterKeyB={null}
         onTeleconverterChange={vi.fn()}
+        sensorStackA={null}
+        sensorStackB={null}
+        onSensorStackChange={vi.fn()}
         controlsBarProps={{
           theme: themes.dark,
           showOnAxis: true,

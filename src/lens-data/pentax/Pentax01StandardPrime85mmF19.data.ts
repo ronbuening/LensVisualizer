@@ -321,7 +321,14 @@ const LENS_DATA = {
       "indexReference": "d",
       "glass": "BSC7 (HOYA)",
       "gapAfterMm": 2.02,
-      "source": "US 2012/0268834 A1, Numerical Embodiment 1 Table 1 surfaces 15–16"
+      "source": "US 2012/0268834 A1, Numerical Embodiment 1 Table 1 surfaces 15–16",
+      "identity": {
+        "role": "opticalFilter",
+        "owner": "camera",
+        "basis": "stated",
+        "evidence":
+          "The patent places the optical filter OP behind the lens and states that it is provided in the camera body (¶0056); it does not say what kind of filter it is.",
+      },
     },
     {
       "label": "CG",
@@ -331,9 +338,17 @@ const LENS_DATA = {
       "indexReference": "d",
       "glass": "BSC7 (HOYA)",
       "gapAfterMm": 0.53,
-      "source": "US 2012/0268834 A1, Numerical Embodiment 1 Table 1 surfaces 17–18; Table 3 dB = 0.53"
+      "source": "US 2012/0268834 A1, Numerical Embodiment 1 Table 1 surfaces 17–18; Table 3 dB = 0.53",
+      "identity": {
+        "role": "coverGlass",
+        "owner": "camera",
+        "basis": "stated",
+        "evidence":
+          "The patent places the cover glass CG ahead of the imaging plane and states that it is provided in the camera body (¶0056).",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 2 },
   "groups": [
     { "text": "GF (+)", "fromSurface": "1", "toSurface": "8" },
     { "text": "GR (+)", "fromSurface": "10", "toSurface": "14A" }

@@ -270,6 +270,10 @@ export const mtf = {
     "The lens data places the image plane {offset} mm in front of its own prescription's paraxial focus: the printed back focus, or its transcription, disagrees with the prescription.",
   "mtf.planeNote.behind":
     "The lens data places the image plane {offset} mm behind its own prescription's paraxial focus: the printed back focus, or its transcription, disagrees with the prescription.",
+  "mtf.planeNote.simulatedFront":
+    "With the simulated sensor glass, the image plane is {offset} mm in front of paraxial focus.",
+  "mtf.planeNote.simulatedBehind":
+    "With the simulated sensor glass, the image plane is {offset} mm behind paraxial focus.",
   "mtf.planeNote.best":
     "These curves use best axial focus ({shift}); choose “Design plane (always)” to see the authored plane.",
   "mtf.planeNote.held": "These curves use a held image plane ({shift} from the authored plane).",

@@ -427,8 +427,16 @@ const LENS_DATA = {
       indexReference: "d",
       gapAfterMm: 1,
       source: "US 8,203,795 B2, Embodiment 5, Table 10 surfaces S23–S24 and Table 11 gap G",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent says that a filter may be installed closest to the image side without saying whose it is; it stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "5" },

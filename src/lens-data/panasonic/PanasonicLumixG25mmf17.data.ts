@@ -359,8 +359,16 @@ const LENS_DATA = {
       ng: 1.52667,
       gapAfterMm: 1.00461,
       source: "US 2017/0059832 A1, Numerical Example 4 surfaces 17–19 (Tables 22–23, 25; patent θgF 0.53418)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent counts this 4.2 mm plane-parallel plate M in its third lens unit without saying what it does. It is the plate of Panasonic's other Micro Four Thirds patents. It stands 1.005 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "10" },

@@ -325,6 +325,11 @@ const LENS_DATA = {
 
   aperture: { nominalFNumber: 1.46, fStops: [1.46, 2, 2.8, 4, 5.6, 8, 11, 16], blades: 11 },
 
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source defines back focus as an air-equivalent length and lists no plate.",
+  },
+
   groups: [
     { text: "B1", fromSurface: "1", toSurface: "9" },
     { text: "B2 (OBJECTWARD FOCUS)", fromSurface: "11", toSurface: "12" },

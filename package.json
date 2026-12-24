@@ -42,6 +42,7 @@
     "audit:mtf-weighting": "node --import ./scripts/ts-js-specifier-hook-register.mjs scripts/audit-mtf-weighting.mjs",
     "audit:mtf-drift": "node --import ./scripts/ts-js-specifier-hook-register.mjs scripts/mtf-drift-signature.mjs",
     "audit:patent-figure": "node --import ./scripts/ts-js-specifier-hook-register.mjs scripts/audit-patent-figure.mjs",
+    "audit:sensor-stack": "node --import ./scripts/ts-js-specifier-hook-register.mjs scripts/audit-sensor-stack.mjs",
     "audit:surface": "node --import ./scripts/ts-js-specifier-hook-register.mjs scripts/audit-surface-probe.mjs",
     "audit:prescription-export": "node --import ./scripts/ts-js-specifier-hook-register.mjs scripts/audit-prescription-export.mjs",
     "audit:rim-cut-probe": "node --import ./scripts/ts-js-specifier-hook-register.mjs scripts/audit-rim-cut-probe.mjs",

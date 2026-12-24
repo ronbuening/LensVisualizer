@@ -482,8 +482,16 @@ const LENS_DATA = {
       glass: "Unmatched (source d-line 1.54400/66.3; material unidentified)",
       gapAfterMm: 1.09,
       source: "US 2024/0329367 A1, First Numerical Example surfaces 29–30",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent calls the two surfaces closest to the image a glass block GB without saying what it does. It stands 1.09 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

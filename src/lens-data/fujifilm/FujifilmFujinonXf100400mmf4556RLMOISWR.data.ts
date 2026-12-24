@@ -545,6 +545,13 @@ const LENS_DATA = {
       dPgF: 0.00098318,
       gapAfterMm: 0,
       source: "US 2017/0090170 A1, Example 1 Table 1 surfaces 37–38 (PP, first plate; theta_gF 0.55229)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
     {
       thicknessMm: 0.7,
@@ -553,8 +560,16 @@ const LENS_DATA = {
       dPgF: -0.0017841,
       gapAfterMm: 1.0,
       source: "US 2017/0090170 A1, Example 1 Table 1 surfaces 38–39 (PP, second plate; theta_gF 0.54959)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 2 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },

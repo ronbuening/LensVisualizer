@@ -227,8 +227,16 @@ const LENS_DATA = {
       glass: "BSC7 (HOYA equivalent)",
       gapAfterMm: 1,
       source: "JP2015075501A Numerical Example1, PDF16-17, source surfaces18-19",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent disposes a filter F, a plane-parallel plate, between the third lens group and the image plane without saying whose it is. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1a", fromSurface: "1", toSurface: "2" },

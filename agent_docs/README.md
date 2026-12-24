@@ -38,6 +38,7 @@ Tags: `[policy]` how we work · `[recipe]` steps for one change type · `[archit
 
 - [recipe] [`adding_a_lens.md`](adding_a_lens.md) — lens data workflow and validation troubleshooting; field rules live in `src/lens-data/LENS_DATA_SPEC.md`
 - [recipe] [`adding_a_teleconverter.md`](adding_a_teleconverter.md) — detachable teleconverter workflow; field rules live in `src/lens-data/TELECONVERTER_DATA_SPEC.md`
+- [recipe] [`adding_a_sensor_stack_profile.md`](adding_a_sensor_stack_profile.md) — evidence and steps for a camera sensor-glass profile or a mount default
 - [recipe] [`lens-data-integration-handoff.md`](lens-data-integration-handoff.md) — copy-ready AI handoff for constructing data/analysis pairs
 - [recipe] [`lens-patent-audit.md`](lens-patent-audit.md) — four-phase patent audit and the per-lens `*.audit.md` log format
 - [record] [`lens-review-coverage.md`](lens-review-coverage.md) — patent review log for element heights, concave trimming and glass, with coverage and per-lens audit links
@@ -65,6 +66,7 @@ Tags: `[policy]` how we work · `[recipe]` steps for one change type · `[archit
 - [queue] [`prescription-export-handoff.md`](prescription-export-handoff.md) — cloud-session setup, prompts and gates for the export stages, with samples and mockups in `agent_docs/prescription-export/`
 - [queue] [`sd-audit-queue.md`](sd-audit-queue.md) — semi-diameter floor failures, shape deviations, source blockers, MTF field and image-plane censuses, traced field-coverage shortfalls, prescription errors found in passing, stops still opened to the marketed f-number, stations whose stated axial beam does not pass, mirror-lens obstruction and source mismatches, the in-progress diagram sweep
 - [queue] [`lens-mount-format-backfill.md`](lens-mount-format-backfill.md) — mount/format metadata coverage and review queue
+- [queue] [`sensor-stack-review-queue.md`](sensor-stack-review-queue.md) — plates and lenses whose relation to camera sensor glass is unresolved or unreviewed, and mounts without a default
 - [queue] [`finite-conjugate-backfill.md`](finite-conjugate-backfill.md) — published close-focus states without `focus.conjugates`, by what the source prints and why it could not be declared
 - [queue] [`patent-example-queue.md`](patent-example-queue.md) — patent-backed lenses without `source.example`, and the schema decision each needs
 - [queue] [`glass-relabel-followup.md`](glass-relabel-followup.md) — catalog-mismatch relabel status and closed families

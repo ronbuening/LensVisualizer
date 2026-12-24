@@ -207,8 +207,16 @@ const LENS_DATA = {
       indexReference: "d",
       gapAfterMm: 0.5,
       source: "CN118244463A Example1 source 16/17; original physical plate retained, no published clear diameter",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent lists a separate 0.85 mm protective plate CG, the plate of the maker's other patent. It stands 0.5 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "11" },

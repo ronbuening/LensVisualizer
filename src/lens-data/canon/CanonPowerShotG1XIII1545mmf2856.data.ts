@@ -278,8 +278,16 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 0.5,
       source: "JP 2018-106021 A, Numerical Data 1 surfaces 20–21",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table ends with a flat plate ahead of the image plane, and its text speaks of sensor cover glass and filters there without naming the plate. It stands 0.5 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "L1 / LN", fromSurface: "1", toSurface: "6" },

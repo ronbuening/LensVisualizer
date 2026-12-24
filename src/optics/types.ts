@@ -291,6 +291,7 @@ export type LensConstants = Omit<
   RuntimeLens,
   | "source"
   | "attachedTeleconverter"
+  | "sensorStackSimulation"
   | "S"
   | "N"
   | "ES"
@@ -327,6 +328,8 @@ export interface CompiledPrescription {
   key: string;
   source: import("./prescription/canonical.js").CanonicalLens;
   attachedTeleconverter?: LensData["attachedTeleconverter"];
+  /** What a simulated camera stack did to the source prescription, for readouts. */
+  sensorStackSimulation?: RuntimeLens["sensorStackSimulation"];
   /** Numeric construction columns, discarded once constants are complete. */
   data: LensConstructionData;
   indices: CompiledIndices;

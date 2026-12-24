@@ -674,8 +674,16 @@ const LENS_DATA = {
       gapAfterMm: 2.75,
       source: "JP 2020-118807 A, Example A surfaces 35–36",
       indexReference: "d",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table ends with a flat plate CG. It stands 2.75 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "G1 (+105)",
