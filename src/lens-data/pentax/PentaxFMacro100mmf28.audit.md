@@ -1,43 +1,95 @@
-# Pentax-F 100mm f/2.8 Macro E5 — source-equation finite revision
+# PENTAX SMC F MACRO 100mm f/2.8 — Audit Log
 
-This is a revision of the already-delivered US4770516A Example5 lens, not a new optical model or a Group08 count. Preserve the original infinity checkpoint and literal-table diagnostic. For integration, replace/review the existing lens; do not add this as a second retail lens. Canonical new payload: PentaxF100Macro_E5_Equation.import.json / .data.ts. ProseSensitivity is a separate diagnostic, not another integration candidate.
+## Source
 
-## Primary evidence and the unresolved conflict
+US 4,770,516 A, _Telephoto Lens System Capable of Closeup Shooting_, by Masakazu Yamagata for Asahi Kogaku Kogyo Kabushiki Kaisha. Application 30,415 was filed on 27 March 1987 with Japanese priority 61-72026 of 28 March 1986, and granted on 13 September 1988. Example 5 is tabulated in column 6 and again in claim 8 (column 10). Figs. 17 and 19 show its sections at infinity and life size, and Figs. 18 and 20 give the aberrations. Lengths are in millimetres as printed. [Patent publication](https://patents.google.com/patent/US4770516A/en)
 
-The original US4770516 PDF was already recovered and checked. In this pass its original PDF page17 (printed3, left column near line20) was rendered and visually inspected: ΔD=m·fI²/f is explicitly printed. The new render is included. This independently corroborates the indexed Japanese JPS62227111A lines146–149 and German DE3710026C2 text; Japanese lines267–273 and German line175 repeat46.09mm for Examples1/2/5. The JP indexed formula has OCR punctuation ambiguity; it was not substituted for an unreadable source image. No JP/DE original near-table image was recovered and no J-PlatPat CAPTCHA retry was attempted. Original US page18/claim8 still print D11near48.087; those literal bytes and the failed near audit remain separately frozen. The new equation/prose pose is an inferred alternative, NOT a proven correction of that table.
+## Transcription Check
 
-Independent reduced-angle matrices of signed E5 surfaces1–11 and the whole lens give fI67.924646724524mm, f100.115353974228mm. Equation travel at m=1 is46.084416121019mm, D11=48.584416121019. This differs from printed prose46.09 by−5.583879µm and from literal D11near48.087 by+.497416121mm. The equation controls only front-to-rear group spacing; all powered radii, glass indices/Abbe numbers, center thicknesses, other air gaps, physical iris and estimated rims remain identical to the delivered infinity draft. Film/back gap47.16mm and rear group are fixed. No lens optimization, glass swap, rim expansion, aperture trim, gap-sag override, image-plane shift or mechanical cam assertion.
+All 17 radii, the 16 separations at infinity and the nine index/Abbe pairs agree with column 6 and with claim 8. The back focus agrees with column 6. The inferred iris splits the printed 10.830 mm gap after S6 into 5.90 and 4.93 mm. The life-size value of $d_{11}$ is the one departure from the printed table, described under Corrections.
 
-## Derived focus convention
+The nine glasses carry Ohara catalog labels. The largest differences from the printed values are 0.000004 in index and 0.09 in Abbe number. For L4, printed 1.68893 and 31.1, both S-TIM28 and the older PBM28 fit. The axial color plots decide between them when the other eight labels are held. Distances are from the d-line focus.
 
-129 equation-derived knots use m=i/128, ΔD=m·fI²/f. At each knot, the first-surface object distance for that exact target magnification is solved from the full literal powered matrix; these are inferred conjugates, not signed object-distance data. The focus control uses inverse calculated object-to-film distance. The rear group remains−73.55mm relative to film throughout. Infinity is exactly the previous geometry.
+| Line and state | Patent plot | With PBM28 | With S-TIM28 |
+| -------------- | ----------: | ---------: | -----------: |
+| C, infinity    |    0.108 mm |   0.108 mm |     0.110 mm |
+| g, infinity    |    0.157 mm |   0.154 mm |     0.182 mm |
+| C, life size   |     0.43 mm |   0.384 mm |     0.392 mm |
+| g, life size   |     0.32 mm |   0.318 mm |     0.412 mm |
 
-At m=1 the equation pose uses object gap145.466355802mm and object-to-image306.140771923mm. Its paraxial image misses the unchanged film by+4.353091µm; actual focused-plane magnification at the literal film is−.999939285. Printed46.09 travel gives D11=48.590, exact1× object-to-image306.142912536mm and−4.333835µm image error. The literal table remains D11=48.087, actual focused magnification−.989145884 and306.740199244mm. None is represented as measured retail geometry; factory0.31m is a separate nominal constraint.
+S-TIM28 on L4 with the older PBH6 on L3 and L7 fits the plots equally well, so the plots do not identify the melts.
 
-All256 native conjugate audits (128 finite knots per equation/prose variant) pass the unchanged checker: zero inconsistent/other-reference/ambiguous rows. Maximum offset0.4683 quarter-wave depth units versus limit25; near equation0.1892. The former literal exact1:1 audit still fails29.60>25 and is not erased. A dense513-control-state sweep of the canonical interpolant has maximum absolute defocus4.353091µm, positive/native geometry, zero trim and fixed rear/film. No artificial finite rounding or fabricated printed magnifications: ratio metadata is explicitly equation-derived, exact i:128.
+## First-Order Check
 
-Existing app limitation: finite MTF requires an explicitly documented conjugate knot. At free focus control0.5 (not a knot), MTF honestly reports finite-conjugate-unavailable; geometry and focus still operate. No engine modification to bypass that gate. MTF was actually evaluated at equation m0/.25/.5/.75/1 knots, not silently at unrelated slider fractions.
+| Quantity                                 |         Patent |                             Model |
+| ---------------------------------------- | -------------: | --------------------------------: |
+| Focal length at infinity                 |      100.12 mm |                         100.12 mm |
+| Back focus                               |       47.16 mm |                47.164 mm paraxial |
+| Wide-open f-number                       |          f/2.8 |                             f/2.8 |
+| Full field angle                         |          24.5° | 24.4° at the 21.6 mm image height |
+| $f_\mathrm{I}/f$                         |          0.678 |                             0.678 |
+| $f_{1,2,3}/f$                            |          1.607 |                            1.6075 |
+| $f_{r6}/f$                               |         −0.323 |                            −0.323 |
+| $f_{\mathrm{II}n}/f$                     |         −0.570 |                            −0.570 |
+| Travel of the front group to life size   |       46.09 mm |                         46.087 mm |
+| Magnification at life size               |          unity |                            −1.000 |
+| Spherical aberration at the f/2.8 margin | about −0.05 mm |                          −0.06 mm |
 
-## Rays, pupils and performance
+The image circle of 43.2 mm is twice the 21.6 mm image height printed in Fig. 20. A check of the surface geometry finds no thickness or overlap errors. The f/2.8 axial beam clears every rim at infinity, with 0.41 mm to spare at S4. The principal ray reaches the image corner at both ends of the focus range. About 72% of the axial light bundle reaches the corner at infinity.
 
-Both variants each have39,204 nonzero samples across33 control states×3 full-frame image radii×2 nominal apertures. Each has37,945 accepted rays and1,259 explicitly clipped rays, zero failed/unaimed rays; all198 chiefs per variant pass. Independent analytic sphere/plane intersections and vector Snell agree for all75,890 accepted rays, max position error1.32e−13mm. Full canonical Equation raw launches are archived losslessly compressed; prose full raw remains local with hash, every case summary and generator included. No raw subset is described as a full two-variant record.
+## Values Not Printed in the Patent
 
-At equation1×, nominal wide-open passage is186/198 axis,180/198 half-field and163/198 full24×36mm corner. At nominalf8 all198/198 pass at these fields. First losses are at the declared estimated S8–S12 rims, not unexplained intersection failures. No field trimming or cap changes were used.
+**Clear radii.** These are read from Fig. 17, to about ±0.3 mm. The figure draws bevels on L2, L3 and L4, shown as flat lands at S4, S6 and S7.
 
-Keep f-number definitions distinct. Native paraxial working f at1× is4.42474 for the unchanged inferred iris. The full marginal ray is clipped by S10/S11. A bounded surviving-cone search gives radius fraction.9724848 and estimated real cone f4.83707; printed near Fe4.8 is a source comparison, not proof those definitions or the physical factory iris match. At nominalf8 the real working cone is12.7118. Infinity real working cone2.97183 vs nominal/paraxial2.8 (ordinary real-ray/source-aperture distinction), no axial rim clipping. No iris re-tuning to force an f-number.
+| Surfaces | Clear radius (mm) | Land to (mm) |
+| -------- | ----------------: | -----------: |
+| S1–S2    |              18.3 |            — |
+| S3       |              16.4 |            — |
+| S4       |              15.4 |         16.4 |
+| S5       |              14.9 |            — |
+| S6       |              13.7 |         14.9 |
+| S7       |              13.2 |         14.6 |
+| S8–S9    |              14.6 |            — |
+| S10–S11  |              14.5 |            — |
+| S12–S13  |              13.9 |            — |
+| S14–S15  |              13.4 |            — |
+| S16–S17  |              17.9 |            — |
 
-Wide-open near behavior is soft, and this is not concealed. Canonical1× axial D80=119.084µm, half-field116.006µm, corner110.887µm. At nominalf8 these become20.893/28.063/49.155µm. At30lp/mm near nominal-open d-line diffraction MTF axis .03198, cornerS/T .00102/.06174; nominalf8 axis .60360, corner .25877/.11106. Infinity is unchanged:30lp axis .83853, corner .31081/.37013 atf2.8. These are calculated reference-d-line results, not measured factory MTF or chromatic parity. The source near spherical-aberration plot is retained; no claimed pointwise near-curve match. Native diagnostic axial best-focus offsets−.72899mm open and−.25575mm atf8 are reported in MTF results but are NOT applied to the model. Do not call numerical convergence proof of optical quality or exact retail behavior.
+At life size the wide-open axial beam would need up to 15.3 mm at S9–S11. The drawn rims are narrower and pass the beam to about 95% of the iris radius. They are kept as drawn.
 
-All60 requested MTF fields converge (2 variants×5 conjugate knots×2 apertures×3 fields), with zero failed/unresolved in-beam rays. Strong near aberration remains an explicit qualification; source equation resolves the conjugate failure, not every uncertainty about the real lens.
+**Iris.** The patent neither draws nor tabulates it. The astigmatism plot in Fig. 20 and its f/4.8 marking place it 5.5 to 6.5 mm behind S6, and the model uses 5.9 mm. Its radius of 12.92 mm follows from f/2.8. Two other plots do not agree with this position. The astigmatism in Fig. 18 fits an iris about 10 mm behind the front vertex, which falls inside L2. The spherical aberration in Fig. 20 matches the model only if the plot stops at about 0.89 of the model's beam.
 
-## Entry-point and integrity checks
+**Focus positions.** The states at infinity and life size come from the patent. The subject distance at life size, 145.46 mm from S1, is calculated from the prescription. The 38 positions between are calculated by moving the front group alone. The largest paraxial departure from the printed image plane is 0.0044 mm at the authored positions and 0.0197 mm between them.
 
-Pinned main3a508702fe92c90f19355d39c92224dbaa3b77c8, no tracked repo edits. Strict TypeScript, exact canonical/sensitivity JSON↔TS parity and five scoped project suites/401tests pass. Genuine local desktop1440 and compact390 Lens Builder import, focus0/.5/1 with changed rendered geometry, exact JSON export and reload all pass. No public site import.
+## Product Identification
 
-Previous delivered checkpoint1NeNB26rjndxlAi_tLQy8BAHPMOB-L4GY remains4,289,882bytes, SHA3ca0a6a70a78d419a368868cbfdac34d2a48781183330832870785bef311ea27. Original canonical infinity and literal diagnostic file hashes were checked unchanged. This task deliberately reuses that exact lens identity: no duplicate search/release credit or Group08 count. The prior production attribution remains provisional without an exact factory powered section; other9/8 examples exist. This revision does not strengthen that production identity claim.
+The link is probable. The specification table in the Pentax-F lens manual gives nine elements in eight groups, a 24.5° angle of view, f/32, a 0.306 m closest focus at 1:1, a 58 mm filter, a 103.5 mm length and a 590 g weight for the 100 mm macro. The online copy is machine-read and runs its columns together, so these figures are assigned by the printed order of the lenses. [Manual, p. 24](https://www.manualslib.com/manual/4199094/Pentax-Smc-Pentax-F-Series.html?page=26) · [Manual, p. 25](https://www.manualslib.com/manual/4199094/Pentax-Smc-Pentax-F-Series.html?page=27)
 
-## Disposition
+| Example | Elements | Printed field | Subject to image at 1:1, calculated |
+| ------- | -------: | ------------: | ----------------------------------: |
+| 1       |        9 |         24.4° |                            303.8 mm |
+| 2       |        9 |         24.4° |                            306.8 mm |
+| 3       |        9 |         24.4° |                            276.9 mm |
+| 4       |        8 |         24.5° |                                   — |
+| 5       |        9 |         24.5° |                            306.1 mm |
+| 6       |        9 |         24.4° |                            301.0 mm |
+| 7       |        9 |         24.4° |                                   — |
 
-Provisional finite-capable source-equation alternative, infinity through calculated1×, with literal table/prose conflict and near quality/aperture uncertainty prominent. It clears scoped geometry, conjugate, tracing and application acceptance; it does not prove the real Pentax cam, exact production prescription, physical aperture or factory macro quality. Preserve the former infinity-only file and literal-table HOLD as historical evidence. Parent owns replacement/integration decisions. No standalone delivery, public changes, PR/push/merge/deployment or new-lens count.
+Example 5 fits the manual's field and closest focus best. Example 2 is nearly the same lens and is not excluded: it shares eleven radii, and its calculated distance is only 0.7 mm longer. Examples 4 and 7 have no calculated distance because their tables do not trace to their stated focal lengths as printed. No Pentax section of the lens was found. Fig. 17 is the patent's own drawing of Example 5 and agrees with the table to 0.09 mm RMS, so it adds nothing about the product.
 
-Sources: https://patents.google.com/patent/US4770516A/en ; https://patents.google.com/patent/JPS62227111A/ja ; https://patents.google.com/patent/DE3710026C2/en .
+## Corrections, 2026-12-23
+
+- **Life-size spacing.** The table and claim 8 print $d_{11}$ = 48.087 mm. The model uses 48.587 mm. The printed value gives a magnification of 0.989. Column 7 states 46.09 mm of travel for Examples 1, 2 and 5 at a magnification of unity, which makes 48.59 mm, and Examples 1 and 2 print 48.587 mm. Fig. 19 also draws the gap nearer 48.587 mm, at about 49.0 mm. The structured errata list covers fixed surface values only, so the correction is recorded in the data file's header, here and in the analysis.
+- **Earlier life-size value.** The earlier file used 48.5844 mm, calculated from the patent's travel equation. It is replaced by the value printed for the sibling examples.
+- **Focus positions.** The earlier 129 positions are reduced to 40, the two patent states included, which still hold the image within 0.02 mm.
+- **Clear radii.** Estimated rims up to 1.8 mm larger than the drawing are replaced by the outlines in Fig. 17.
+- **Iris.** The earlier position, 1.9 mm behind S4, is replaced by the one inferred from Fig. 20.
+- **Construction.** The design has nine elements in eight groups. The earlier count of seven groups was wrong.
+- **Glass of L4.** The label is PBM28 in place of S-TIM28, on the evidence of the color plots above.
+
+## Remaining Questions
+
+- A Pentax section drawing would settle the choice between Examples 2 and 5.
+- No readable source was found for the release date or the number of diaphragm blades of the F lens, so both are left out.
+- The iris position rests on one figure, and two other plots disagree with it.
+- The production glass supplier and the true clear diameters are unknown.
