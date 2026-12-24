@@ -44,7 +44,7 @@ A trace reaches the frame corner, 21.63 mm, at half-angles of 47.7°, 39.2° and
 - **Film plane.** The patent prints no back focus. The distance from R22 to the film is the paraxial image distance for an object at infinity.
 - **Zoom rows.** Rows 20.5, 27 and 34.5 mm are printed. The eight others are calculated: l1 sets the focal length and the film distance holds the image. The largest distance between image and film, at or between rows, is 0.0195 mm, near 33.7 mm. The interpolated focal-length scale is within 0.018 mm of the calculated focal length.
 - **Focus.** The patent does not mention focusing. No near state is given, and `focus.closeFocusM` is 10¹⁵ m, which stands for infinity.
-- **Glass names.** Ohara equivalents. LAH66, PBH6, LAH53 and PBH53 are older, discontinued Ohara glasses, which suit a design filed in 1981 and 1982. The other six names are later glasses with the same index and Abbe number, because no catalog data for older versions were available. PBH53 (νd 23.89) is closer to the printed 23.9 than S-TIH53 (23.78). The patent plots no color curves.
+- **Glass names.** Ohara equivalents. LAH66, PBH6, LAH53 and PBH53 are older, discontinued Ohara glasses, which suit a design filed in 1981 and 1982. The other six names are later glasses with the same index and Abbe number, because the site's glass catalog does not hold the older versions. PBH53 (νd 23.89) is closer to the printed 23.9 than S-TIH53 (23.78). The patent plots no color curves.
 
 ## Product Identification
 
