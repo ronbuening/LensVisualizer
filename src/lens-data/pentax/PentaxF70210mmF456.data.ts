@@ -48,7 +48,6 @@ const LENS_DATA = {
     example: { label: "Example 1", id: "1" },
     authors: ["Hirofumi Matsuo"],
     assignees: ["Asahi Kogaku Kogyo Co., Ltd."],
-    sdSource: "figure-measured",
   },
   elements: [
     {

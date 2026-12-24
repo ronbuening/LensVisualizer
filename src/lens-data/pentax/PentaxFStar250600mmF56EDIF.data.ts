@@ -22,7 +22,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * curves of Figs. 14 and 15 are reproduced best. The printed D24 is therefore the listed gap plus 1 mm.
  *
  * Clear radii are not printed. They are measured on Fig. 13. The figure ends the curve of S4 at
- * 51 mm, inside a flat that reaches the edge of L2 at 53.6 mm. S19 and S20 end at 18 mm, just above the 17.98 mm that the
+ * 51 mm in a short bevel, modeled as an upright flat, that reaches the edge of L2 at 53.6 mm. S19 and S20 end at 18 mm, just above the 17.98 mm that the
  * f/5.6 beam needs there at 600 mm. The two faces would meet at 18.3 mm, so their curves may take up 97% of the gap
  * between them (checks.gapSagFrac). Flats carry them out to the drawn edges, 20.7 mm at S19 and 18.9 mm at S20.
  *
