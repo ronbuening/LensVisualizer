@@ -35,18 +35,19 @@ The iris is printed 1.00 mm in front of surface 14. The printed D13 of 34.69, 19
 
 The patent's lengths are sums of its printed spacings. The image plane stands at the printed back focus, and the paraxial focus is within 0.009 mm of it at every printed position.
 
-The model also follows the aberration plots. The spherical aberration at telephoto reaches −0.15 mm, as in Fig. 4A. Distortion at 21.64 mm is −2.5, +2.4 and +2.8%, against about −2.4, +2.4 and +2.7% read from Figs. 2E, 3E and 4E. The surface geometry shows no edge-thickness or overlap errors at any zoom or focus position.
+The model also follows the aberration plots. The spherical aberration at telephoto reaches −0.15 mm, as in Fig. 4A. Distortion at 21.64 mm is −2.5, +2.4 and +2.8%, against about −2.4, +2.4 and +2.7% read from Figs. 2E, 3E and 4E. The lateral color at 21.64 mm is within about 0.01 mm of Figs. 2C, 3C and 4C, with one exception: Fig. 4C draws the g line at telephoto near +0.005 mm, and the model gives −0.025 mm. No catalog glass with the printed values removes that difference. The surface geometry shows no edge-thickness or overlap errors at any zoom or focus position.
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** The patent prints none. The element edges were measured on Fig. 1, which was scaled from the prescription. The outline agrees with the prescription to 0.3 mm. The edges lie at the height of the axial beam at telephoto for about f/4.15, so each radius was raised by up to 0.5 mm to pass the printed f/4.1. The largest increases are 0.5 mm, at L1 to L3. Because of these increases the radii are not declared as pure figure readings.
-- **Contact of S17 and S18.** Fig. 1 draws the two surfaces meeting at the rim. The model lets their curves take up 95% of the 2.20 mm axial gap instead of the usual 90%, which keeps a small clearance.
+- **Clear radii.** The patent prints none. The element edges were measured on Fig. 1, which was scaled from the prescription. The outline agrees with the prescription to 0.3 mm. The edges lie at the height of the axial beam at telephoto for about f/4.15, so the edges were raised by up to 0.5 mm to pass the printed f/4.1. The largest of these increases are 0.5 mm, at L1 to L3. Because of the increases the radii are not declared as pure figure readings.
+- **Flat lands at S9 and S23.** Above and below the axis, Fig. 1 ends these two concave faces short of the element edge and continues them with a straight stroke square to the axis. The curve of S9 ends at 0.85 of the edge height, about 12.8 mm, and that of S23 at 0.93 to 0.94, about 13.8 mm. S23 uses the figure's value with the edge at 14.9 mm. S9 ends at 13.5 mm with the edge at 15.1 mm, because the f/4.1 axial beam reaches 13.44 mm there at telephoto.
+- **Contact of S17 and S18.** Fig. 1 draws the two surfaces meeting at the rim. The model lets their curves take up 96% of the 2.20 mm axial gap instead of the usual 90%, which keeps a small clearance.
 - **Iris.** Its position is printed, and the patent says that it moves with G3 (col. 5). Its radius is not printed. The model takes it from the printed f/4.1 at each position, by paraxial calculation: 13.37, 15.17 and 16.37 mm at the three printed focal lengths.
 - **Zoom positions.** The rows at 61.50, 129.98 and 242.22 mm are printed. The other 22 are calculated. The positions of G1, G3 and G4 follow smooth curves in the logarithm of the focal length through their printed values, and G2 is solved for infinity focus. At infinity the paraxial focus stays within 0.019 mm of the image plane at and between the rows. The focal length interpolated between rows is within 0.1 mm of the traced value. No group reverses, in agreement with Fig. 21.
 - **Focus.** The patent names G2 as the focusing group (col. 5) but gives neither its direction nor any near spacings. The near rows are calculated for a subject 1.1 m from the image plane by moving G2 alone. It moves toward the subject by 2.81 mm at 61.50 mm, 7.71 mm at 129.98 mm and 18.55 mm at 242.22 mm. Over the whole zoom and focus range the paraxial focus stays within 0.026 mm of the image plane.
 - **Glass names.** The patent names no glass. Eleven Ohara types and Hoya PCD4 match the printed values to within 0.00001 in nd and 0.07 in νd. For L11, Hoya PCD4 and Ohara S-PHM52 both fit the printed 1.61800 / 63.4. PCD4 was chosen because its Abbe number is exactly 63.4 and because the patent's g-line plots decide for it. Relative to the d line, Figs. 2B, 3B and 4B put the g-line focus on the axis at −0.12, −0.10 and +0.04 mm. PCD4 gives −0.12, −0.11 and +0.03 mm, and S-PHM52 gives −0.14, −0.13 and −0.01 mm.
 - **ED elements.** L2 and L8 are marked as ED from Pentax's drawing. The patent calls for low-dispersion glass in G1 and G3 but does not use the term ED.
-- **Image circle.** The 43.28 mm diameter is twice the 21.64 mm image height printed on the aberration plots.
+- **Image circle.** No diameter is stated. The aberration plots reach an image height of 21.64 mm, but Pentax describes the lens as made for the sensor size of its DSLR cameras, so the APS-C format sets the field shown.
 
 ## Product Identification
 
@@ -84,16 +85,23 @@ The prescription, the three printed zoom rows, the iris position and the image p
 - **Rims.** The radii were estimates drawn from Fig. 1, Pentax's drawing and the axial beam. They now follow Fig. 1 with the small increases described above. The largest changes are at S9 to S11, from 16.3 to 15.1 mm, and at S5 and S6, from 29.2 to 28.4 mm.
 - **Zoom rows.** It had 257 positions, of which 254 were calculated. The present 25 rows keep the image within 0.019 mm of its plane at infinity.
 - **Focus.** It was limited to infinity. The calculated movement of G2 to 1.1 m has been added.
-- **Image circle.** It was set to 28.4 mm, the APS-C diagonal. It now follows the image height printed in the patent, and the format remains APS-C.
+- **Image circle.** It was set to 28.4 mm, the APS-C diagonal, and that day to twice the image height printed in the patent. The format remains APS-C.
 - **Source.** The inventors were missing and have been added. The design is now called Embodiment 1, the patent's own term.
 - **Glass.** The elements had no catalog equivalents, so their dispersion was only estimated from the Abbe numbers.
 - **Names.** The product name, element descriptions, groups, cemented pairs and ED elements are now given in plain form.
+- 2026-12-24 review:
+  - S9 and S23 were drawn as full curves out to 15.1 and 14.9 mm. Fig. 1 ends both in a flat land, so the curves now end at 13.5 and 13.8 mm and the lands run out to the same edges.
+  - The land on S9 takes no light at any zoom or focus position. The land on S23 takes at most 1.7 percentage points, near the 35 mm corner at about 140 mm. In the APS-C corner the light changes from 99.5, 88.8 and 61.0% to 99.0, 88.2 and 60.0% at the three printed focal lengths.
+  - L9 and L10 have square edges in Fig. 1, but their front and rear radii differed by 0.2 and 0.1 mm. S17 changes from 17.3 to 17.5 mm and S18 from 17.3 to 17.4 mm, which needs 96% instead of 95% of the gap between them. No light changes.
+  - The image-circle diameter of 43.28 mm, twice the printed image height, is removed. Pentax does not claim that coverage, and the DA★ 300mm page, whose patent prints the same image height, states none either.
+  - The lateral color was compared with Figs. 2C to 4C, and the g line at telephoto was found to differ.
+  - The glasses were tested again against the d, g and C curves of Figs. 2B to 4B at four beam heights. The present set follows them within 0.02 mm. Sets of older Ohara glasses or of mostly Hoya glasses follow them less closely, so no glass name changed.
 
 ## Remaining Questions
 
 - **Production design.** No published patent with the drawn rear group was found. The differences in L3, L11 and L12 remain unexplained.
 - **Zoom path.** The true positions of the groups between the printed rows are not known. The calculated path is one of many that satisfy the printed rows and Fig. 21.
 - **Close focus.** Neither the patent nor Pentax's pages give the travel of G2. The calculated values can be checked only against the stated 0.15× magnification.
-- **Corner light.** At full aperture the estimated geometric transmission in the APS-C corner is about 100% at 61.5 mm, 89% at 130 mm and 61% at 242 mm. These values have not been compared with a published measurement.
+- **Corner light.** At full aperture the estimated geometric transmission in the APS-C corner is about 99% at 61.5 mm, 88% at 130 mm and 60% at 242 mm. These values have not been compared with a published measurement.
 - **Blade shape.** Pentax's pages do not say whether the diaphragm is rounded, so nothing is stated here.
 - **Production data.** The glass suppliers are undocumented.

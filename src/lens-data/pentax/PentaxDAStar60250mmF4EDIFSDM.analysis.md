@@ -189,7 +189,9 @@ The patent states ten conditions (cols. 2–4), and Table 6 lists the values for
 
 The patent's aberration plots reach an image height of 21.64 mm, the corner of a 35 mm frame, at half-angles of 19.8°, 9.2° and 5.0°. Pentax rates the lens for APS-C cameras, where it gives the view of a 92–383 mm lens on a 35 mm camera. At the 14.2 mm corner of that format the design covers 26.2° at the wide end and 6.6° at telephoto, against Pentax's 26.5° and 6.5°. [Pentax product page](https://www.ricoh-imaging.co.jp/english/products/lens/k/telephoto/smcpentax-das60-250/)
 
-The clear radii follow the element edges in Fig. 1. The figure draws the elements just large enough for the axial beam at about f/4.15, so the radii are raised by up to 0.5 mm to pass the printed f/4.1. At full aperture the estimated geometric transmission in the APS-C corner is about 100% at 61.5 mm, 89% at 130 mm and 61% at 242 mm. In the 35 mm corner it is about 80%, 49% and 41%.
+The clear radii follow the element edges in Fig. 1. The figure draws the elements just large enough for the axial beam at about f/4.15, so the edges are raised by up to 0.5 mm to pass the printed f/4.1. Fig. 1 also ends two concave faces, the front of L5 (S9) and the rear of L12 (S23), in a flat land short of the element edge, and the page draws both. S23 ends at 13.8 mm as in the figure. S9 is drawn to about 12.8 mm but ends at 13.5 mm here, so that the axial beam at telephoto still passes.
+
+At full aperture the estimated geometric transmission in the APS-C corner is about 99% at 61.5 mm, 88% at 130 mm and 60% at 242 mm. In the 35 mm corner it is about 78%, 47% and 40%.
 
 ## Sources
 

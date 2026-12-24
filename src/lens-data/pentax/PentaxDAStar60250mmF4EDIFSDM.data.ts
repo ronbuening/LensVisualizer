@@ -20,7 +20,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * down to Pentax's 1.1 m minimum distance, is calculated for a fixed image plane.
  *
  * Clear radii are the element edges in Fig. 1, raised by up to 0.5 mm so that the axial beam passes at the printed
- * f/4.1. S17 and S18 meet at the rim in Fig. 1, so their facing curves may take up 95% of the gap between them.
+ * f/4.1. S17 and S18 meet at the rim in Fig. 1, so their facing curves may take up 96% of the gap between them.
+ *
+ * Fig. 1 ends the concave faces S9 and S23 short of the element edge, at about 12.8 and 13.8 mm, and draws a flat land
+ * from there to the edge. S23 follows the figure. S9 ends at 13.5 mm, because the f/4.1 axial beam at telephoto
+ * reaches 13.44 mm there.
  */
 const LENS_DATA = {
   schema: 2,
@@ -33,7 +37,6 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["pentax-k"],
     imageFormat: "aps-c",
-    imageCircleMm: 43.28,
     specs: ["15 ELEMENTS / 13 GROUPS", "DESIGN f = 61.5–242.22 mm", "DESIGN F/4.1", "ALL SPHERICAL", "2 ED ELEMENTS"],
     elementCount: 15,
     groupCount: 13,
@@ -250,7 +253,7 @@ const LENS_DATA = {
     { label: "6", R: 180.812, sd: 28.4 },
     { label: "7", R: -288.152, d: 1.8, sd: 13.7, medium: 4 },
     { label: "8", R: 34.871, d: 5.4, sd: 13.7 },
-    { label: "9", R: -49.4, d: 1.8, sd: 15.1, medium: 5 },
+    { label: "9", R: -49.4, d: 1.8, sd: 13.5, rimExtensionSd: 15.1, medium: 5 },
     { label: "10", R: 67.227, d: 4.6, sd: 15.1, medium: 6 },
     { label: "11", R: -142.289, d: 0.5, sd: 15.1 },
     { label: "12", R: 63.0, d: 3.4, sd: 16.2, medium: 7 },
@@ -259,13 +262,13 @@ const LENS_DATA = {
     { label: "14", R: 82.5, d: 5.6, sd: 17.3, medium: 8 },
     { label: "15", R: -105.19, d: 0.2, sd: 17.3 },
     { label: "16", R: 75.438, d: 4.4, sd: 17.5, medium: 9 },
-    { label: "17", R: -1693.408, d: 2.2, sd: 17.3 },
-    { label: "18", R: -70.01, d: 2.1, sd: 17.3, medium: 10 },
+    { label: "17", R: -1693.408, d: 2.2, sd: 17.5 },
+    { label: "18", R: -70.01, d: 2.1, sd: 17.4, medium: 10 },
     { label: "19", R: -360.0, sd: 17.4 },
     { label: "20", R: 35.636, d: 7.3, sd: 17.7, medium: 11 },
     { label: "21", R: -564.33, d: 6.17, sd: 17.7 },
     { label: "22", R: 483.314, d: 3.2, sd: 14.9, medium: 12 },
-    { label: "23", R: 31.92, d: 3.7, sd: 14.9 },
+    { label: "23", R: 31.92, d: 3.7, sd: 13.8, rimExtensionSd: 14.9 },
     { label: "24", R: 666.343, d: 4.2, sd: 14.4, medium: 13 },
     { label: "25", R: -55.409, d: 0.3, sd: 14.4 },
     { label: "26", R: 41.0, d: 11.0, sd: 14.5, medium: 14 },
@@ -447,7 +450,7 @@ const LENS_DATA = {
   ],
 
   layout: { yScFill: 0.43 },
-  checks: { gapSagFrac: 0.95 },
+  checks: { gapSagFrac: 0.96 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;
