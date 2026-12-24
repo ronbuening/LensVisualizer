@@ -22,6 +22,8 @@ the tagged doc index lives in `README.md`.
   [`architecture/localization.md`](architecture/localization.md).
 - For comparison mode, shared sliders, normalized scale, and compare-route synchronization, read
   [`architecture/comparison.md`](architecture/comparison.md).
+- For the prescription export link and dialog, and the Zemax, CODE V, OSLO and CSV file formats, read
+  [`architecture/prescription-export.md`](architecture/prescription-export.md).
 - For test layout, coverage expectations, shared test helpers, and the per-lens test retention policy, read
   [`architecture/testing.md`](architecture/testing.md).
 - For a high-level Mermaid data/control-flow diagram, read

@@ -8,8 +8,9 @@ validation, and diagram geometry.
 
 ## Public Seam
 
-The 17 top-level barrels are `buildLens`, `teleconverter`, `sensorStack`, `optics`, `fieldGeometry`, `projection`,
-`analysis`, `mtf`, `perspective`, `diagramGeometry`, `chromatic`, `glassCatalog`, `publishedStations`, `validation`,
+The 18 top-level barrels are `buildLens`, `teleconverter`, `sensorStack`, `optics`, `fieldGeometry`, `projection`,
+`analysis`, `mtf`, `perspective`, `diagramGeometry`, `chromatic`, `glassCatalog`, `publishedStations`,
+`prescriptionExport`, `validation`,
 `geometry`, `types` and `lensDataConversion` (all `.ts`). They contain only declarations, imports and re-exports; implementations live in the
 subdirectories. The seam guard admits these and the permanent plain-Node entry
 `prescription/teleconverterCompatibility.ts`. `mount/` is outside the seam. Tests follow their internal subjects.
@@ -63,6 +64,7 @@ flowchart LR
 | `analysis/` | Requests, lazy contexts, jobs, sampling and per-family modules, including `mtf/` |
 | `perspective/` | Pose, sensor frames, targeting, shared solve contexts, diagram fans and moved analyses |
 | `diagram/` | SVG transforms, surface outlines, shapes, trim diagnostics and labels |
+| `export/` | A lens's published positions as Zemax, CODE V and OSLO files and one CSV table: the position list, a format-neutral model and one writer per format |
 | `diagnostics/` | Bounded chief-ray status snapshots |
 | `mount/` | Independent mount diagrams; outside the lens-engine seam |
 

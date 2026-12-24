@@ -36,6 +36,24 @@ describe("overlay utility components", () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it("OverlayModal rests on the bottom edge as a sheet when asked", () => {
+    const { rerender } = render(
+      <OverlayModal onClose={vi.fn()} theme={themes.dark} maxWidth={300}>
+        Body
+      </OverlayModal>,
+    );
+    const panel = () => screen.getByRole("dialog");
+    expect(panel().style.maxWidth).toBe("300px");
+    rerender(
+      <OverlayModal onClose={vi.fn()} theme={themes.dark} maxWidth={300} placement="bottom">
+        Body
+      </OverlayModal>,
+    );
+    expect(panel().style.width).toBe("100%");
+    expect(panel().style.maxWidth).toBe("none");
+    expect(panel().parentElement?.style.alignItems).toBe("flex-end");
+  });
+
   it("PanelOverlay closes from backdrop and close button", () => {
     const onClose = vi.fn();
     const { container } = render(

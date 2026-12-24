@@ -66,6 +66,7 @@ const SEAM_REGISTRY: readonly SeamRegistryEntry[] = [
     module: "src/optics/prescription/teleconverterCompatibility.ts",
     plainNodeLoader: "scripts/generate-build-metadata.mjs",
   },
+  { module: "src/optics/prescriptionExport.ts" },
   { module: "src/optics/projection.ts" },
   { module: "src/optics/publishedStations.ts" },
   { module: "src/optics/sensorStack.ts" },
