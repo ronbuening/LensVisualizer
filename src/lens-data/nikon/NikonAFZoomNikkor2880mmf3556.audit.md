@@ -108,6 +108,7 @@ sensitivity only, 30 lp/mm S/T at 90% field and infinity changes .384/.246 → .
 - Source read: `patents/JPA 1999030748-000000.pdf`, Example 1, PDF page 6.
 - The source tabulates all three infinity states. The focal lengths match (28.8 / 50 / 78 mm).
 - The zoom gap after S8 matches the print at every station.
-- The gap after S17 is the printed Bf at the middle and tele stations. At wide it is the solved 45.757 mm, 0.796 mm
-  short of the printed 46.553 mm, as the file records. The gap after S16 only places the auxiliary stop.
+- The image distance is the file's own. The printed Bf row (46.553 / 57.664 / 72.340 mm) does not focus the middle and
+  tele states, so the file reads it as the distance from the auxiliary stop: S17 holds the print at those two stations,
+  S16 places the stop, and their sum is the calculated image distance. Wide uses the calculated 45.757 mm.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
