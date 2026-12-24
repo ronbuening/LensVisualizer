@@ -29,7 +29,7 @@ The US print drops the minus sign of r12 in Example 1, where the Japanese table 
 
 The last-vertex distance uses the corrected d1. The table as printed gives 119.776 mm. Condition (3) uses the object-side surface of L3, as the Japanese claim defines it. The US text names the image-side surface, which would give 2.71.
 
-The surface geometry has no edge-thickness or overlap errors. The f/2.9 axial beam at infinity clears every rim by 1.4 to 2.1 mm. The chief ray reaches the 21.65 mm frame corner at infinity and at 4.5 m, and about 80% of the corner pupil area transmits at infinity.
+The surface geometry has no edge-thickness or overlap errors. The f/2.9 axial beam at infinity clears every rim by at least 1.4 mm. The chief ray reaches the 21.65 mm frame corner at infinity and at 4.5 m, and about 80% of the corner pupil area transmits at infinity.
 
 ## Values Not Printed in the Patent
 
@@ -66,7 +66,7 @@ Pentax's manual, p. 1, gives eight groups and eight elements, f/32, 6.2°, 4.5 m
 ## Remaining Questions
 
 - A Pentax section drawing would decide between Example 5 and Example 1, and would show the iris.
-- The release year is unsettled. Cinelens Wiki gives 1986. Another lens database appears in search results with 1984, but its page could not be opened.
+- The release year is unsettled. Cinelens Wiki gives 1986, and no Pentax source for it was found.
 - LensTip lists a closest focus of 4 m, against 4.5 m in Pentax's manual. [LensTip](https://www.lenstip.com/332-Pentax_smc_A_400_mm_f_2.8_ED_%28IF%29-lens_specifications.html)
 - The blade count rests on Cinelens Wiki alone, and no source describes the blade shape.
 - The thickness, glass and position of the 49 mm rear filter are not published in the sources consulted, so the filter is not drawn.
