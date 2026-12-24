@@ -1,45 +1,80 @@
-# Canon RF100–400 F5.6–8 IS USM — provisional E1 powered optics
+# CANON RF 100-400mm f/5.6-8 IS USM — Audit Log
 
-Scope: reference d-line, infinity-only, signed 100.31/200/388 mm stations and a 201-control inferred cam. This is a production-associated patent representative, not a certified factory prescription, full retail device or exact 400 mm model. No unsigned rear plate, finite schedule, OIS displacement or calibrated retail diaphragm law is reconstructed. One canonical JSON/TS pair.
+## Source
 
-## Sources and identity
+US 2022/0214530 A1, _Zoom Lens and Image Pickup Apparatus Having the Same_, application 17/567,279, was filed on 3 January 2022 and published on 7 July 2022. The inventors are Makoto Nakahara and Akira Mizuma, and the applicant is Canon Inc. (printed Canon Kabushiki Kaisha). It claims priority from JP 2021-001396 of 7 January 2021. Numerical Example 1 is on p. 6 of the text (¶¶0060–0064), Table 1 on pp. 9–10, the section in Fig. 1 and the aberration plots in Figs. 2A–2B. The text calls the lens Example 1, and ¶0056 states that the numerical examples correspond to the examples of the same number.
 
-The complete original US20220214530A1 PDF is preserved in the source packet. Its E1 signed table and standard signed conic/asphere definition on PDF20/printed6 were visually inspected; PDF21 supplies the closest E2 comparison. All 20 source interfaces, 11 material bodies, fixed thicknesses, three variable-gap/BF anchor columns, two K=0 rows and ten higher-order coefficients are checked by source-integrity.py. No numerical correction or glass substitution was made. Signed source n_d/V_d convention is explicit in the original description.
+Related publications are the grant US 12,372,764 B2 of 29 July 2025, JP 2022-106422 A and its grant JP 7630997 B2. They were not compared with the application. [US publication](https://patents.google.com/patent/US20220214530A1/en) · [Japanese publication](https://patents.google.com/patent/JP2022106422A/en)
 
-Canon Museum exact RF511 construction has 12 elements/9 groups. The patent's 11 powered elements/8 groups match the powered architecture; the additional apparently plane-parallel rear body in the OEM section is unsigned. It is omitted and not assigned glass, thickness or spacing. The source BF is the modeled powered system's air image-plane spacing, not a measured factory rear-register distance. This omission prevents claims of complete production optical equivalence.
+## Transcription Check
 
-First/last powered vertices alone calibrate the 400×171 OEM raster. Parent's 18 approximate held-out axial picks give RMS1.230px. A separate worker contour comparison uses rows70/76/94/100,56 isolated dark-stroke observations, a fixed7px E1-based search window and common endpoint-only registration. E1 RMS1.15947px versus E2 2.41584px with their signed polynomial sag. Thick lines, nonblind local search and ~1px raster uncertainty limit discrimination. E2 is the closest same-architecture alternative but native100–350mm. E3 is70–300 with extra powered rear pair; E4 is100–350 with G3single and additional powered rear singlet; E5 is250–600 with different asphere placement; E6 is100–350 with seven units and extra rear optics. These count/range/placement screens and E1's quantitative comparison support the explicit PTP E1 association provisionally. No factory manufacturing identity is asserted.
+The radii, fixed thicknesses, d-line indices, Abbe numbers, conic constants, ten aspheric coefficients, the five variable distances at the three printed zoom positions, the focal lengths and the f-numbers agree with the page image of p. 6. Lengths are in millimetres as printed, without scaling.
 
-Source packet1VbTRb0jST-KTpZg3i7fKCGbr_v8on1Zw:1135306bytes,SHA63969c0df4ff6d76549ba3f7ffb1ba0dac7810c6272d79b4d1fe3a2e1a60041b; CRC and all8payload hashes verified. Original maker links and parent preliminary registration are preserved in source-SourceAudit.md. Grant US12372764B2 HTML was inspected to check a motion-description conflict; no grant PDF pixels or substitute numerical table are claimed.
+The aspheric equation in ¶0058 uses $1 + k$ under the square root, and k is zero on both faces.
 
-## Signed optics and cam
+Paragraph 0050 says that the distance between the fourth and fifth units widens from wide to telephoto. The printed d17 narrows, from 18.95 to 2.07 mm. The printed focal lengths and overall lengths, and the movement of the fourth unit in Table 1 (−45.16 mm), agree with the narrowing distance, so the sentence is a slip and the table is used as printed.
 
-Calculated EFL is100.309957/199.971108/387.837524mm; source labels100.31/200/388 remain unchanged. Calculated BF48.257500/75.664566/110.243079mm versus signed48.26/75.67/110.31. The retained offsets are−2.500/−5.434/−66.921µm. Source f/5.77/7.17/8.24 and irisS9,0.6mm beforeS10, remain unchanged. No stretch to marketed100/400/f5.6/8, and no performance-driven refocus.
+## First-Order Check
 
-The patent requires G2 fixed during zoom. D8+D13+D17+BF is120.06/120.06/120.07mm at the signed stations. The inferred cam uses shape-preserving D5/D8/D13, interpolates this rounding-limited fixed-G2 sum, and solves D17 while retaining the interpolated signed focus residual. Largest departure from unconstrained PCHIP D17 is.305678mm; minimumD17 is2.07mm. Signed anchors remain exact. G2's position relative film varies only.010mm, matching the printed station rounding. This is an inferred continuous motion, not a recovered retail cam.
+| Quantity at infinity, wide / middle / tele | Patent                                        | Model                                         |
+| ------------------------------------------ | --------------------------------------------- | --------------------------------------------- |
+| Focal length (mm)                          | 100.31 / 200.00 / 388.00                      | 100.310 / 199.971 / 387.838                   |
+| Full aperture                              | f/5.77 / f/7.17 / f/8.24                      | f/5.77 / f/7.17 / f/8.24                      |
+| Back focus (mm), patent; paraxial in model | 48.26 / 75.67 / 110.31                        | 48.258 / 75.665 / 110.243                     |
+| Length, S1 to image (mm)                   | 182.61 / 225.42 / 258.53                      | 182.61 / 225.41 / 258.53                      |
+| Unit focal lengths, G1 to G5 (mm)          | 192.87 / −59.32 / 107.44 / 58.11 / −50.03     | 192.88 / −59.32 / 107.42 / 58.11 / −50.03     |
 
-IMPORTANT SOURCE CONFLICT: application paragraph0050 and grant HTML say the G4–G5 separation widens, but both signed E1 tables narrow D17 from18.95 to2.07mm. No correction to either statement is silently asserted. The detailed numerical prescription controls this representative; it is not a claim that the prose or factory motion is reproduced exactly. Other source group relations and fixed-G2 constraint are respected. G5 is identified as the focus unit; no numerical finite schedule was provided, so finite focus is disabled.
+The image plane stands at the printed back focus. It lies less than 0.01 mm behind the paraxial focus at the first two positions and 0.067 mm behind it at telephoto. The telephoto difference is within what the rounding of the printed prescription can cause at 388 mm.
 
-## Apertures and physical geometry
+The aberrations were compared with Figs. 2A and 2B. At 100.31 mm the d-line spherical aberration reaches −0.16 mm inside the aperture and returns to −0.03 mm at its edge. The g line runs from −0.13 to +0.30 mm. These values follow the plotted curves within about 0.02 mm. At 388 mm the d line ends at +0.05 mm at the edge and the g line at the same value, 0.03 to 0.04 mm short of the plot. Distortion at the 21.64 mm image height is +2.6% and +2.3%, as plotted.
 
-All clear radii are explicit estimates from the low-resolution OEM/source outlines, not signed dimensions. Front caps25.5/25.5/23.5/23.5/23.5mm; G2caps13mm; G3positive caps13.5 and negative caps12.5; remaining caps10.5mm. They were selected before the optical sweep and not changed to erase vignetting. The true iris station is signed; opening is derived by the normal source f-number contract. No guard override, powered-row edits, field crop or runtime rim trimming. The unsigned OEM plate remains absent.
+## Values Not Printed in the Patent
 
-All201cam nodes×1001radial samples/interface have positive material edges and air separations: minimumglass.653404mm,minimumair.150mm,maximumslope27.33847degrees. Max renderer trim0. The 1025-position axial sweep traces9225/9225paths; minimum non-stop axial clearance.371755mm. Peak retained paraxial residual66.9214µm occurs at tele. No source anchor is silently brought to zero focus.
+- **Clear radii.** They are measured on Fig. 1, which was scaled from the printed spacings and curvatures, to about 0.1 mm: 24.17 mm at S1 and S2, 23.79 at S3 to S5, 11.68 at S6 to S8, 11.80 at S10 and S11, 10.43 at S12 to S15, 9.68 at S16 and S17 and 9.99 at S18 to S20. At infinity the on-axis beam clears every rim at all 33 zoom positions, by at least 0.5 mm. The chief ray reaches the 21.64 mm image height at each of them. In Canon's section the edges of most lenses are larger, by up to 1.1 mm.
+- **Iris.** Its position, 0.6 mm ahead of S10, is printed. Its radius follows from the printed f-numbers: 10.74, 10.78 and 11.01 mm at the three positions. Fig. 1 draws an opening of about 10.8 mm.
+- **Zoom positions.** The rows at 100.31, 200.00 and 388.00 mm are printed. The other 30 are calculated for a fixed image plane. G2 stays still, which ¶0050 requires and the printed rows show to 0.01 mm. The gaps d5 and d13 follow smooth curves in the logarithm of the focal length through the printed values. The gaps d8 and d17 are solved for focal length and focus. No unit reverses. Between the rows the paraxial focus stays within 0.019 mm of the offsets that the rows themselves carry, and the displayed focal length is within 0.09 mm of the traced value. The f-numbers between the printed positions are interpolated.
+- **Focus.** ¶0050 names the fifth unit as the focusing unit, and Fig. 1 shows it moving toward the image. No example prints a near spacing. The travel is calculated by moving G5 alone to the closest distances that Canon gives: 3.36 mm for 1.2 m at 100.31 mm, 10.38 mm for 0.88 m at 200 mm and 20.22 mm for 1.05 m at 388 mm. Between these positions the closest distance is interpolated along the logarithm of the focal length. The paraxial focus stays within 0.02 mm of its position at infinity at the zoom rows, and within 0.036 mm between them near the closest distance. The near rows are not marked as published.
+- **Near beam.** At 388 mm and 1.05 m the on-axis beam is 0.01 to 0.02 mm larger than the rims of L41. The rims were left as measured.
+- **Glass names.** The nine catalog types match the printed values to within 0.00007 in nd and 0.1 in νd. The patent names no glass. Table 1 prints average Abbe numbers of 70.23 and 75.89 for the positive lenses of the third and first units, which fit the exact values of Ohara S-FSL5 (70.24) and S-FPL51 (81.55). For L51, Ohara S-NPH53 follows the g-line curve of Fig. 2B better than S-TIH53. On the axis the plot shows about +0.08 mm between the g and d lines, against 0.08 mm calculated with S-NPH53 and 0.04 mm with S-TIH53.
+- **Resin.** The patent does not name the material of L42. Its specific gravity can be read from Table 1. Condition (10) is 1.01 for Example 5, whose fourth unit is one lens with the same nd and νd as L42. For Example 1 it is 1.74, the average of L41 and L42. A value of 1.01 means a plastic. Zeon E48R (nd 1.53117, νd 56.0) is a stand-in for its dispersion.
 
-## Rays, MTF and retained failure classifications
+## Product Identification
 
-33zoom samples×axis/half/full native36×24corner×nativeopen/f11 yield198chief cases,39204sampled paths. All198chiefs and all on-axis cells pass. Native classifications are36332passed,2650clipped and222failed/noBracket. The222failed statuses are retained verbatim, not relabeled as a native zero-failure result. Independent analytic sphere/conic/polynomial normals plus vectorSnell reproduce every36332accepted ray with0mismatch (maxposition1.29e−13mm,maxdirection4.92e−15). Every native rejection is independently first-outside an estimated clear cap; specifically all222native failed launches are outside S1's clear aperture, with no unexplained transmitting ray lost. The finite-aperture bracket miss is distinguished from an in-beam failure. First-cap counts and raw launches are preserved; these are modeled clipping statements, not measurements of factory illumination.
+The link to the production lens is strong. The section on Canon's museum page was compared with the wide position of all six examples, using one scale and one offset along the axis. The reading uncertainty is about 0.15 mm.
 
-An initial f8 diagnostic exceeded the source tele openingf8.24 and was rejected as an invalid test request. Final stopped tests usef11. That initial dataset is retained as a clearly labeled non-release diagnostic; no source aperture changed. All source-open tests remain at their actual signed/interpolated f-numbers.
+| Example | RMS difference (mm) | Largest difference (mm) | Elements / groups | Focal lengths (mm) |
+| ------: | ------------------: | ----------------------: | ----------------: | -----------------: |
+|       1 |               0.115 |                    0.25 |            11 / 8 |      100.31–388.00 |
+|       2 |                0.91 |                     1.6 |            11 / 8 |      100.00–350.00 |
+|       3 |                 9.1 |                      13 |            13 / 9 |       70.00–300.00 |
+|       4 |                 3.2 |                     6.1 |            12 / 9 |      100.01–350.01 |
+|       5 |                  20 |                      29 |            11 / 8 |      250.00–600.00 |
+|       6 |                 8.7 |                      25 |            12 / 9 |      100.00–350.00 |
 
-Reference MTF at9zoom positions,nativeopen/f11,axis/half/actual21.64mm edge:54/54fields converge through40lp/mm,maxgrid64 under normal256cap,zero failed in-beam cells andzero unknown flux. The source imageheight21.64 and native geometric corner21.633308 are separately retained. Source half-angle diagnostics12.17/6.17/3.19degrees produce chiefs at22.2326/22.2961/22.1411mm because of distortion; these are outside the nominal21.64mm imageheight, not an extra retail-format claim. Raw source-angle clipping/bracket statuses are diagnostic and not an assertion of unobstructed full pupils beyond the frame. No digital distortion correction is modeled. Published source/factory MTF curves were not independently digitized as fitting targets.
+The curvatures of S1, S4 and S10 in the section also fit Example 1 and not Example 2. At the scale of Example 1 the drawn barrel is 164.3 mm long and 79.2 mm in diameter, against Canon's figures of about 164.7 and 79.5 mm. The UD mark falls on L13, the aspherical mark on L42 and the IS frame on L21 and L22. [Canon's page](https://global.canon/ja/c-museum/product/rf511.html) · [Canon's section](https://global.canon/ja/c-museum/wp-content/uploads/2022/09/rf511-lens-construction.png)
 
-Photopic support is UNAVAILABLE: high-Vd glasses lack partial-dispersion data. No inferred material curve or source-specific melt was supplied to bypass this guard. The qualified performance scope is the signed reference wavelength only; no polychromatic/factory MTF parity claim.
+Canon's count of 12 elements in 9 groups includes a flat plate in the section, about 8.7 mm behind S20, about 1.3 mm thick and about 15 mm in radius. No example prints it. Examples 4 and 6 also have twelve elements in nine groups, but their extra lenses are curved and their surfaces do not fit the section.
 
-## Current software and custody
+The calculated magnification at the closest distances is 0.091× at 100.31 mm and 0.416× at 388 mm, against Canon's 0.09× at 100 mm and 0.41× at 400 mm. [Canon Asia specifications](https://asia.canon/en/consumer/rf100-400mm-f-5-6-8-is-usm/main/specification)
 
-Optical sweeps and actual Builder used baseacbe2e51497adc99df42adc1015faeb479ee6292. Latest fetched mainf0cce2d1735d16d625fe39e44b1d750d949454d1 adds only manufacturer-story content and an ArticleTOC test. Git object equality verifies unchanged optics/types/Builder/native-data/dependency trees. A separate detached current-head checkout was used for fresh native validation, strictTS and13scoped suites950tests, allPASS. Fullproject suiteNOT_RUN. No tracked file in either checkout was edited; local node_modules symlink only. Actual public Builder1440/390 imports, disabled finite focus, zoom0→1→.995→0, apertureoperation, exactJSONexport/reload PASS; its served code is byte-identical to current head. The compatibility receipt preserves the distinction rather than pretending all raw sweeps were rerun at the new commit.
+Canon gives the release as October 2021, nine diaphragm blades, a smallest aperture of f/32 at 100 mm and f/45 at 400 mm and a 67 mm filter. [Canon Camera Museum](https://global.canon/en/c-museum/product/rf511.html)
 
-Fresh18openPRs/all657changedpaths have no exact candidate. No matching main native prescription or scaled/reversed radius sequence in202availablelocalZIPs; source-signature scanner covers1388mainnativefiles and preserves1802dynamic-definition limitations. Exact Drivepatent search found no older model; parent historical search also found no prior exact reference. Generic remote custody outside the available inventory is not exhaustively cleared; no absolute novelty proof or unproven RF/EF alias. Existing EF100–400 variants and RF100–500 are distinct.
+## Corrections, 2026-12-24
 
-Private owner-only staging only. Parent controls final eligibility/count and integration groups. No delivery before9a.m.Eastern, no public commit/PR/push/merge/deploy or sharing change. Existing source/earlier archives remain untouched.
+The prescription, the iris position and the image plane were already as printed and are unchanged. The earlier model differed as follows:
+
+- **Rims.** The clear radii were estimates, up to 2.1 mm larger than the readings from Fig. 1. All are now the figure readings.
+- **Zoom rows.** It had 201 zoom positions. The three printed rows and 30 calculated rows now hold the image plane to the tolerance stated above.
+- **Focus.** It was limited to infinity. The calculated movement of G5 to Canon's closest distances has been added, with those distances recorded.
+- **Aperture.** The smallest aperture was f/32 at every zoom position. It is now f/32 at the wide end and f/45 at telephoto, and the nine blades are recorded.
+- **Field.** A limit on the traced field at the printed 12.17° was removed. The field now follows the printed image height.
+- **Glass and elements.** The lenses had no glass types. They now carry catalog equivalents, the patent's own numbers (L11 to L52), their shapes, focal lengths, cemented pairs and the UD mark on L13.
+- **Names.** The product name and the form of the patent number now follow the rest of the catalog.
+
+## Remaining Questions
+
+- **Rear plate.** The glass, thickness and position of Canon's plate are not published. A plate of that thickness would move the focus by about 0.4 mm, and the patent does not say whether its back focus allows for one.
+- **Zoom path.** The positions of the units between the printed rows are not known. The calculated path is one of many that satisfy the printed rows and the text.
+- **Close focus.** The production travel of G5 is not published. The magnification is the only check on the calculated values.
+- **Corner light.** The rims pass 56%, 64% and 61% of the on-axis beam to the corner at the three printed positions, and between 56% and 71% over the zoom range. Canon's larger drawn edges would pass more. These values have not been compared with a published measurement.
+- **Materials.** The glass suppliers and the resin of L42 are undocumented.

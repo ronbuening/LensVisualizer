@@ -1,30 +1,45 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * US 2022/0214530 A1, Numerical Example 1, closely matches Canon's section of
- * the RF 100-400 mm F5.6-8 IS USM. The patent prints the spacings at 100.31,
- * 200.00 and 388.00 mm with focus at infinity, and no clear diameters. The other
- * zoom spacings are calculated for a fixed image plane, with the second unit
- * (surfaces 6-8) held still as the patent requires. The travel of the focusing doublet
- * (surfaces 18-20) to the closest focus is also calculated.
- * Figure 1 supplies the clear radii. Canon's drawing shows a flat plate behind
- * the last element; the patent does not list it, so it is not modeled.
+ * US 2022/0214530 A1, Numerical Example 1 (paragraphs 0050 and 0060-0064, Figs. 1 and 2), by Makoto Nakahara and
+ * Akira Mizuma for Canon Inc. Dimensions are in millimetres as printed, without scaling.
+ *
+ * Product link: strong. The surface positions agree with Canon's section of the RF 100-400mm F5.6-8 IS USM to
+ * 0.115 mm RMS. The next closest example of the patent differs by 0.91 mm.
+ *
+ * The patent prints the spacings and back focus at 100.31, 200.00 and 388.00 mm, for a subject at infinity. The 30
+ * rows between them are calculated for a fixed image plane, with G2 (S6-S8) held still as the patent requires.
+ * The iris is printed 0.6 mm ahead of S10. Its opening follows the printed f-numbers.
+ *
+ * The patent names G5 (S18-S20) as the focusing unit and Fig. 1 moves it toward the image, but no near spacing is
+ * printed. The travel is calculated for Canon's closest distances: 1.2 m at the wide end, 0.88 m at 200 mm and 1.05 m
+ * at the long end.
+ *
+ * Clear radii are measured on Fig. 1. Canon counts 12 elements in 9 groups. That includes a flat plate behind the last
+ * lens in Canon's section, which no example of the patent prints. It is not drawn here, so the model has 11 elements
+ * in 8 groups.
+ *
+ * The material of L42 is not named. The specific gravity in Table 1 implies a plastic, and the dispersion of ZEON E48R
+ * is used as a stand-in.
  */
 const LENS_DATA = {
   schema: 2,
   key: "canon-rf-100-400mm-f56-8-is-usm",
   maker: "Canon",
   name: "CANON RF 100-400mm f/5.6-8 IS USM",
-  subtitle: "US 2022/0214530 A1, Numerical Example 1 — Canon / Nakahara, Mizuma",
+  subtitle: "US 2022/0214530 A1, Numerical Example 1 — Canon / Nakahara & Mizuma",
+  visible: true,
 
   catalog: {
     lensMounts: ["canon-rf"],
     imageFormat: "135-full-frame",
+    imageCircleMm: 43.28,
     specs: [
-      "11 ELEMENTS / 8 GROUPS (12 / 9 MARKETED WITH A REAR PLATE)",
-      "DESIGN f = 100.31–388.00 mm",
+      "11 ELEMENTS / 8 GROUPS (CANON 12/9 INCL. REAR PLATE)",
+      "1 ASPHERICAL ELEMENT",
+      "1 UD ELEMENT",
+      "DESIGN f = 100.31–388 mm",
       "DESIGN F/5.77–8.24",
-      "2 ASPHERICAL SURFACES",
     ],
     elementCount: 11,
     groupCount: 8,
@@ -43,17 +58,157 @@ const LENS_DATA = {
   },
 
   elements: [
-    { id: 1, name: "L1", label: "Element 1", type: "Plano-Convex Positive", nd: 1.48749, vd: 70.2, indexReference: "d", focalLengthMm: 212.83, glass: "S-FSL5 (Ohara)", role: "Front positive element of the unit that extends as the lens zooms in." },
-    { id: 2, name: "L2", label: "Element 2", type: "Negative Meniscus", nd: 1.6134, vd: 44.3, indexReference: "d", focalLengthMm: -132.90, glass: "S-NBM51 (Ohara)", cemented: "D1", role: "High-dispersion partner of the front cemented doublet." },
-    { id: 3, name: "L3", label: "Element 3", type: "Positive Meniscus", nd: 1.497, vd: 81.5, indexReference: "d", focalLengthMm: 124.23, glass: "S-FPL51 (Ohara)", cemented: "D1", role: "Low-dispersion positive element cemented to L2; Canon's section marks this position as UD glass." },
-    { id: 4, name: "L4", label: "Element 4", type: "Biconcave Negative", nd: 1.7725, vd: 49.6, indexReference: "d", focalLengthMm: -29.08, glass: "S-LAH66 (Ohara)", cemented: "D2", role: "Front half of the cemented negative unit that stays fixed during zooming." },
-    { id: 5, name: "L5", label: "Element 5", type: "Positive Meniscus", nd: 2.0509, vd: 26.9, indexReference: "d", focalLengthMm: 54.48, glass: "TAFD65 (HOYA)", cemented: "D2", role: "High-index, high-dispersion half of the cemented stabilizing unit." },
-    { id: 6, name: "L6", label: "Element 6", type: "Biconvex Positive", nd: 1.48749, vd: 70.2, indexReference: "d", focalLengthMm: 41.18, glass: "S-FSL5 (Ohara)", role: "Positive element directly behind the iris." },
-    { id: 7, name: "L7", label: "Element 7", type: "Negative Meniscus", nd: 2.001, vd: 29.1, indexReference: "d", focalLengthMm: -54.11, glass: "TAFD55 (HOYA)", role: "High-index negative meniscus that completes the third unit." },
-    { id: 8, name: "L8", label: "Element 8", type: "Biconvex Positive", nd: 1.48749, vd: 70.2, indexReference: "d", focalLengthMm: 58.83, glass: "S-FSL5 (Ohara)", role: "Carries most of the power of the fourth unit." },
-    { id: 9, name: "L9", label: "Element 9", type: "Meniscus (2× Asph)", nd: 1.5311, vd: 55.9, indexReference: "d", focalLengthMm: -5532.90, glass: "E48R (ZEON)", role: "Nearly powerless resin corrector with two aspherical faces." },
-    { id: 10, name: "L10", label: "Element 10", type: "Positive Meniscus", nd: 1.84666, vd: 23.9, indexReference: "d", focalLengthMm: 52.63, glass: "S-NPH53 (Ohara)", cemented: "D3", role: "High-dispersion half of the focusing doublet." },
-    { id: 11, name: "L11", label: "Element 11", type: "Biconcave Negative", nd: 1.804, vd: 46.5, indexReference: "d", focalLengthMm: -25.54, glass: "S-LAH65VS (Ohara)", cemented: "D3", role: "Negative half of the focusing doublet." },
+    {
+      id: 1,
+      name: "L11",
+      label: "Element L11",
+      type: "Plano-Convex Positive",
+      nd: 1.48749,
+      vd: 70.2,
+      indexReference: "d",
+      focalLengthMm: 212.83,
+      glass: "S-FSL5 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Low-dispersion front element with a flat rear face. It supplies about nine tenths of the power of G1, the unit that moves toward the subject as the lens zooms to telephoto.",
+      diagramLabel: "L11",
+    },
+    {
+      id: 2,
+      name: "L12",
+      label: "Element L12",
+      type: "Negative Meniscus",
+      nd: 1.6134,
+      vd: 44.3,
+      indexReference: "d",
+      focalLengthMm: -132.9,
+      glass: "S-NBM51 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "High-dispersion member of the front cemented pair. It corrects the color of the positive elements around it.",
+      diagramLabel: "L12",
+      cemented: "C1",
+    },
+    {
+      id: 3,
+      name: "L13",
+      label: "Element L13",
+      type: "Positive Meniscus",
+      nd: 1.497,
+      vd: 81.5,
+      indexReference: "d",
+      focalLengthMm: 124.23,
+      glass: "S-FPL51 (OHARA catalog equivalent; production supplier unspecified)",
+      apd: "inferred",
+      apdNote: "Canon's section marks this element as UD (ultra-low dispersion) glass.",
+      role: "Low-dispersion member of the front cemented pair, almost as strong as L12 and of opposite sign.",
+      diagramLabel: "L13",
+      cemented: "C1",
+    },
+    {
+      id: 4,
+      name: "L21",
+      label: "Element L21",
+      type: "Biconcave Negative",
+      nd: 1.7725,
+      vd: 49.6,
+      indexReference: "d",
+      focalLengthMm: -29.08,
+      glass: "S-LAH66 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Front member of G2, the negative unit that stays in place during zooming and shifts sideways for stabilization.",
+      diagramLabel: "L21",
+      cemented: "C2",
+    },
+    {
+      id: 5,
+      name: "L22",
+      label: "Element L22",
+      type: "Positive Meniscus",
+      nd: 2.0509,
+      vd: 26.9,
+      indexReference: "d",
+      focalLengthMm: 54.48,
+      glass: "TAFD65 (HOYA catalog equivalent; production supplier unspecified)",
+      role: "High-index, high-dispersion member that corrects the color of L21 and offsets about half of its power.",
+      diagramLabel: "L22",
+      cemented: "C2",
+    },
+    {
+      id: 6,
+      name: "L31",
+      label: "Element L31",
+      type: "Biconvex Positive",
+      nd: 1.48749,
+      vd: 70.2,
+      indexReference: "d",
+      focalLengthMm: 41.18,
+      glass: "S-FSL5 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Low-dispersion positive element 0.6 mm behind the iris. It is the strongest positive element of the lens.",
+      diagramLabel: "L31",
+    },
+    {
+      id: 7,
+      name: "L32",
+      label: "Element L32",
+      type: "Negative Meniscus",
+      nd: 2.001,
+      vd: 29.1,
+      indexReference: "d",
+      focalLengthMm: -54.11,
+      glass: "TAFD55 (HOYA catalog equivalent; production supplier unspecified)",
+      role: "High-index negative meniscus, concave toward the subject, that corrects the color and spherical aberration of L31.",
+      diagramLabel: "L32",
+    },
+    {
+      id: 8,
+      name: "L41",
+      label: "Element L41",
+      type: "Biconvex Positive",
+      nd: 1.48749,
+      vd: 70.2,
+      indexReference: "d",
+      focalLengthMm: 58.83,
+      glass: "S-FSL5 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Supplies practically all the power of G4. Its front face is almost flat.",
+      diagramLabel: "L41",
+    },
+    {
+      id: 9,
+      name: "L42",
+      label: "Element L42",
+      type: "Neg. Meniscus (2× Asph)",
+      nd: 1.5311,
+      vd: 55.9,
+      indexReference: "d",
+      focalLengthMm: -5532.9,
+      glass: "E48R (ZEON catalog equivalent; stand-in for an unnamed resin)",
+      role: "Corrector with two aspherical faces and almost no power of its own. The specific gravity given in the patent implies a plastic.",
+      diagramLabel: "L42",
+    },
+    {
+      id: 10,
+      name: "L51",
+      label: "Element L51",
+      type: "Positive Meniscus",
+      nd: 1.84666,
+      vd: 23.9,
+      indexReference: "d",
+      focalLengthMm: 52.63,
+      glass: "S-NPH53 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "High-dispersion positive member of the focusing pair.",
+      diagramLabel: "L51",
+      cemented: "C3",
+    },
+    {
+      id: 11,
+      name: "L52",
+      label: "Element L52",
+      type: "Biconcave Negative",
+      nd: 1.804,
+      vd: 46.5,
+      indexReference: "d",
+      focalLengthMm: -25.54,
+      glass: "S-LAH65VS (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Stronger member of the focusing pair. It makes G5 negative, which shortens the lens at telephoto.",
+      diagramLabel: "L52",
+      cemented: "C3",
+    },
   ],
 
   surfaces: [
@@ -72,8 +227,20 @@ const LENS_DATA = {
     { label: "13", R: -75.081, sd: 10.43 },
     { label: "14", R: 415.256, d: 3.5, sd: 10.43, medium: 8 },
     { label: "15", R: -30.719, d: 6.37, sd: 10.43 },
-    { label: "16A", R: 49.641, d: 3, sd: 9.68, medium: 9, asphere: { K: 0, A4: -0.0000471184, A6: -1.69647e-7, A8: 6.4716e-10, A10: -6.68961e-12, A12: 3.22858e-14 } },
-    { label: "17A", R: 47.793, sd: 9.68, asphere: { K: 0, A4: -0.0000413756, A6: -1.60763e-7, A8: 6.71955e-10, A10: -4.98484e-12, A12: 2.62649e-14 } },
+    {
+      label: "16A",
+      R: 49.641,
+      d: 3,
+      sd: 9.68,
+      medium: 9,
+      asphere: { K: 0, A4: -0.0000471184, A6: -1.69647e-7, A8: 6.4716e-10, A10: -6.68961e-12, A12: 3.22858e-14 },
+    },
+    {
+      label: "17A",
+      R: 47.793,
+      sd: 9.68,
+      asphere: { K: 0, A4: -0.0000413756, A6: -1.60763e-7, A8: 6.71955e-10, A10: -4.98484e-12, A12: 2.62649e-14 },
+    },
     { label: "18", R: -992.387, d: 2.22, sd: 9.99, medium: 10 },
     { label: "19", R: -42.688, d: 0.95, sd: 9.99, medium: 11 },
     { label: "20", R: 39.97, sd: 9.99 },
@@ -81,7 +248,7 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 100.31, nominalFNumber: 5.77, closeFocusM: 1.2, published: true },
+      { focalLengthMm: 100.31, nominalFNumber: 5.77, closeFocusM: 1.2, label: "Wide", published: true },
       { focalLengthMm: 108.44, nominalFNumber: 5.928, closeFocusM: 1.164, published: false },
       { focalLengthMm: 117.1, nominalFNumber: 6.084, closeFocusM: 1.128, published: false },
       { focalLengthMm: 126.39, nominalFNumber: 6.239, closeFocusM: 1.093, published: false },
@@ -113,21 +280,23 @@ const LENS_DATA = {
       { focalLengthMm: 359, nominalFNumber: 8.115, closeFocusM: 1.03, published: false },
       { focalLengthMm: 368.6, nominalFNumber: 8.157, closeFocusM: 1.037, published: false },
       { focalLengthMm: 378.27, nominalFNumber: 8.199, closeFocusM: 1.043, published: false },
-      { focalLengthMm: 388, nominalFNumber: 8.24, closeFocusM: 1.05, published: true },
+      { focalLengthMm: 388, nominalFNumber: 8.24, closeFocusM: 1.05, label: "Tele", published: true },
     ],
-    step: 0.004,
   },
 
   focus: {
     closeFocusM: 1.2,
-    keyframes: [0, 0.047, 0.093, 0.139, 0.184, 0.228, 0.272, 0.316, 0.359, 0.402, 0.444, 0.485, 0.527, 0.567, 0.608, 0.648, 0.687, 0.726, 0.765, 0.803, 0.841, 0.878, 0.915, 0.952, 0.988, 1],
+    keyframes: [
+      0, 0.047, 0.093, 0.139, 0.184, 0.228, 0.272, 0.316, 0.359, 0.402, 0.444, 0.485, 0.527, 0.567, 0.608, 0.648, 0.687,
+      0.726, 0.765, 0.803, 0.841, 0.878, 0.915, 0.952, 0.988, 1,
+    ],
     description:
-      "The cemented doublet L10–L11 moves toward the image to focus. Its travel is calculated for a fixed image plane, from infinity to 1.2 m at 100 mm, 0.88 m at 200 mm and 1.05 m at the long end. Close limits between those positions are interpolated. The iris and the other units stay in place during focusing.",
+      "The patent prints spacings for infinity only and names G5, the cemented pair L51-L52, as the focusing unit. It moves toward the image while everything else stays in place. The travel is calculated for Canon's closest distances of 1.2 m at 100 mm, 0.88 m at 200 mm and 1.05 m at the long end. The closest distances between these positions are interpolated.",
   },
 
   gaps: {
     "5": {
-      label: "D5",
+      label: "d5",
       values: [
         [16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89, 16.89],
         [22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464, 22.1464],
@@ -165,7 +334,7 @@ const LENS_DATA = {
       ],
     },
     "8": {
-      label: "D8",
+      label: "d8",
       values: [
         [41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71, 41.71],
         [40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143, 40.2143],
@@ -203,7 +372,7 @@ const LENS_DATA = {
       ],
     },
     "13": {
-      label: "D13",
+      label: "d13",
       values: [
         [11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14, 11.14],
         [10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575, 10.4575],
@@ -241,7 +410,7 @@ const LENS_DATA = {
       ],
     },
     "17A": {
-      label: "D17",
+      label: "d17",
       values: [
         [18.95, 19.0885, 19.2256, 19.3644, 19.5018, 19.6377, 19.7752, 19.9143, 20.0518, 20.1909, 20.3284, 20.4641, 20.6047, 20.7401, 20.8804, 21.0189, 21.1554, 21.2935, 21.433, 21.5705, 21.7095, 21.8463, 21.9846, 22.1243, 22.2618, 22.3079],
         [18.1435, 18.2975, 18.4502, 18.6046, 18.7576, 18.909, 19.0621, 19.2171, 19.3704, 19.5256, 19.6789, 19.8303, 19.9872, 20.1383, 20.2951, 20.4498, 20.6023, 20.7566, 20.9127, 21.0664, 21.2219, 21.375, 21.5298, 21.6864, 21.8403, 21.892],
@@ -320,19 +489,17 @@ const LENS_DATA = {
 
   aperture: { fStops: [5.6, 8, 11, 16, 22, 32, 45], maxFNumber: [32, 45], blades: 9 },
 
-  projection: { kind: "rectilinear" },
-
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },
-    { text: "G2 · IS", fromSurface: "6", toSurface: "8" },
+    { text: "G2 (IS)", fromSurface: "6", toSurface: "8" },
     { text: "G3", fromSurface: "STO", toSurface: "13" },
     { text: "G4", fromSurface: "14", toSurface: "17A" },
-    { text: "G5 · FOCUS", fromSurface: "18", toSurface: "20" },
+    { text: "G5 (Focus)", fromSurface: "18", toSurface: "20" },
   ],
   doublets: [
-    { text: "D1", fromSurface: "3", toSurface: "5" },
-    { text: "D2", fromSurface: "6", toSurface: "8" },
-    { text: "D3", fromSurface: "18", toSurface: "20" },
+    { text: "C1", fromSurface: "3", toSurface: "5" },
+    { text: "C2", fromSurface: "6", toSurface: "8" },
+    { text: "C3", fromSurface: "18", toSurface: "20" },
   ],
 
   layout: { yScFill: 0.3 },
