@@ -17,13 +17,13 @@ Example 1 is the closest published design to this Pentax lens. The link is proba
 1. Pentax specifies 10 elements in 8 groups. Example 1 has the same count, and its two cemented pairs stand where the one published section drawing shows them. [Pentax manual, pp. 34–35](https://allphotolenses.com/public/files/pdfs/3ee0d46a6dba0477fce85c4aff2e2b16.pdf) · [Section drawing](https://allphotolenses.com/lenses/item/c_2005.html)
 2. The design covers 72–195 mm at f/4.1–5.6 with an angle of view from 34.4° to 12.4°. Pentax states 70–200 mm, f/4–5.6 and 34.5° to 12.5°.
 3. The patent focuses with the front group. Calculated on that basis for Pentax's 1.1 m minimum distance, the telephoto end reaches 0.248×. Pentax states 0.25×.
-4. The Japanese application of 1988 and the US filing of 1989 precede the lens, which two lens references date to 1991.
+4. The Japanese application of 1988 and the US filing of 1989 precede the lens, which one lens reference dates to 1991.
 
 The section drawing is uncredited and small, and it does not match Example 1 throughout. With one scale and one axial offset, the first 14 surfaces agree at 0.22 mm RMS, close to the 0.16 mm uncertainty of reading so small a drawing. The last two elements differ by more. L9 is drawn 2.6 to 3.1 mm further from the subject than in Example 1, and L10 about 1 mm nearer to it. The production lens may therefore use a different rear unit.
 
 The other four examples fit less well. Example 5 is the nearest, at 0.35 mm RMS over the same 14 surfaces, and shows a similar mismatch at the rear. Examples 2 and 3 cement different pairs of elements.
 
-The lens is listed as introduced in 1991. It takes a 49 mm filter and has a nine-blade diaphragm. The smallest aperture is f/32 at the wide end and f/45 at telephoto, and the closest focus is 1.1 m. [Pentax manual, pp. 12 and 35](https://allphotolenses.com/public/files/pdfs/3ee0d46a6dba0477fce85c4aff2e2b16.pdf) · [Year and blade count, All About Photographic Lenses](https://allphotolenses.com/lenses/item/c_2005.html) · [Year and blade count, iso3200.org](https://iso3200.org/blog/b/Mi)
+The lens is listed as introduced in 1991. It takes a 49 mm filter and has a nine-blade diaphragm. The smallest aperture is f/32 at the wide end and f/45 at telephoto, and the closest focus is 1.1 m. [Pentax manual, pp. 12 and 35](https://allphotolenses.com/public/files/pdfs/3ee0d46a6dba0477fce85c4aff2e2b16.pdf) · [Year and blade count, All About Photographic Lenses](https://allphotolenses.com/lenses/item/c_2005.html)
 
 ## Optical Architecture
 
@@ -107,7 +107,7 @@ Group I moves toward the subject for closer focus while the other groups and the
 
 Pentax states a maximum magnification of 0.25×, in agreement with the calculated telephoto value.
 
-The travel needed for one subject distance changes by only 0.6 mm between the zoom ends, so focus can shift slightly during zooming. Pentax's manual tells the user to confirm focus after zooming (p. 15). The lens has a motor-driven zoom that can be switched off. The manual explains that the power zoom of these FA lenses works on KAF2-mount cameras, and that pulling the ring back selects manual zooming (pp. 16–17). [Pentax manual](https://allphotolenses.com/public/files/pdfs/3ee0d46a6dba0477fce85c4aff2e2b16.pdf) · [iso3200.org](https://iso3200.org/blog/b/Mi)
+The travel needed for one subject distance changes by only 0.6 mm between the zoom ends, so focus can shift slightly during zooming. Pentax's manual tells the user to confirm focus after zooming (p. 15). The lens has a motor-driven zoom that can be switched off. The manual explains that the power zoom of these FA lenses works on KAF2-mount cameras, and that pulling the ring back selects manual zooming (pp. 16–17). [Pentax manual](https://allphotolenses.com/public/files/pdfs/3ee0d46a6dba0477fce85c4aff2e2b16.pdf)
 
 ## Conditional Expressions
 
@@ -136,4 +136,3 @@ The patent states seven conditions and lists the values for each example. Exampl
 - Example 1, conditions, Fig. 1 and Figs. 2A–2C. [US 5,061,053 A, _Telephoto zoom lens system_](https://patents.google.com/patent/US5061053A/en)
 - Construction, angle of view, closest focus, magnification, smallest aperture and filter (pp. 12, 34 and 35), zooming (pp. 15–17). [_SMC Pentax-FA Interchangeable Lenses: Operating Manual_, Asahi Optical Co., Ltd., copyright 1991](https://allphotolenses.com/public/files/pdfs/3ee0d46a6dba0477fce85c4aff2e2b16.pdf)
 - Uncredited section drawing, first year of production and blade count. [SMC Pentax-FA 70-200 mm f/4-5.6 Power Zoom, All About Photographic Lenses](https://allphotolenses.com/lenses/item/c_2005.html)
-- Year, blade count and power zoom. [Comparison of Pentax telephoto zooms, iso3200.org](https://iso3200.org/blog/b/Mi)

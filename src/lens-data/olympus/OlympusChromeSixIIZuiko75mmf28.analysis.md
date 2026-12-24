@@ -17,7 +17,7 @@ This prescription is a **probable** match for the first version of the Zuiko 7.5
 2. **Aperture.** Both are f/2.8.
 3. **Timing.** The camera was released in 1948, in October according to one source, with a lens described as newly developed for it. Olympus filed the patent on 4 November 1948.
 4. **Field.** The patent states a 54° field. At 75 mm that is the diagonal of a 54 mm square, close to the 6×6 cm frame.
-5. **Round dimensions.** The patent's f = 100 mm values look like a conversion from another focal length. Multiplied by 0.75, 13 of the 17 printed lengths return to values with one decimal: radii of 44.5, 94, 154, −900, 17.6 and −90 mm, and thicknesses of 2.3, 0.2, 5.0, 1.5, 1.5, 7.5 and 1.2 mm. Among whole focal lengths from 25 to 200 mm only 150 mm, the exact double, does as well or better. This is an inference from the numbers, not a statement in the patent.
+5. **Round dimensions.** The patent's f = 100 mm values look like a conversion from another focal length. Multiplied by 0.75, 13 of the 17 printed lengths return, within the rounding of the printed values, to values with one decimal: radii of 44.5, 94, 154, −900, 17.6 and −90 mm, and thicknesses of 2.3, 0.2, 5.0, 1.5, 1.5, 7.5 and 1.2 mm. Among whole focal lengths from 25 to 200 mm only 150 mm, the exact double, does as well or better. This is an inference from the numbers, not a statement in the patent.
 
 Some evidence points the other way. A [lens-conversion blog](http://takacustomlens.blogspot.com/2022/05/olympus-chrome-six-iizuiko-75cm-f28-and.html) describes the Chrome Six II lens as a Tessar type with four elements in three groups, without a drawing. A change of design would explain it: Sakurai is also cited for a switch of the f/2.8 lens from five elements in four groups to four elements in three groups around the release of the Chrome Six III, which was first advertised in May 1952. This page describes only the early five-element version.
 
@@ -106,7 +106,7 @@ The patent prints curves for spherical aberration (Fig. 2), field curvature (Fig
 | Spherical aberration at f/2.8 | +0.46 | +0.50 |
 | Sagittal image surface at 20° | −1.08 | −0.72 |
 | Sagittal image surface at 26.5° | −0.69 | −0.70 |
-| Meridional image surface at 20° | +0.25 | +0.03 |
+| Meridional image surface at 20° | −0.12 | +0.03 |
 | Meridional image surface at 26.5° | +1.01 | +0.92 |
 | Distortion at 26.6° (% of image height) | +0.55 | +0.62 |
 
@@ -123,7 +123,7 @@ The model is fixed at infinity. The patent prints no close-focus spacing and doe
 - **Iris.** The patent neither lists nor draws one. The model places it 5.0 mm behind L3, where the calculated field curves and distortion come closest to Figs. 3 and 4. The choice affects the meridional field curve most.
 - **Clear apertures.** None are printed. The model takes them from Fig. 1 at the scale of the drawn curvatures. The figure is a sketch: at that scale it draws the lens about 34.5 mm long instead of 29.2 mm. The two faces beside the iris are drawn too small for f/2.8 and are 0.5 and 0.3 mm larger in the model.
 - **Field.** The model covers the patent's 54°, an image height of 38.4 mm. The corner of a 56 mm square frame is 39.6 mm from the axis, or 27.7°, slightly beyond that field.
-- **Vignetting.** With these clear apertures the wide-open beam is 84 % of the axial one at 18° and 56 % at 27°. These figures depend on the measured rims and are not measurements of a camera.
+- **Vignetting.** With these clear apertures the rims pass 84 % of the beam the iris would admit at 18° and 56 % at 27°. These figures depend on the measured rims and are not measurements of a camera.
 - **Aperture scale.** The stops shown end at f/16 because no source for the camera's smallest stop was found.
 
 ## Design Heritage and Context

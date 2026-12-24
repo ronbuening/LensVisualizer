@@ -7,8 +7,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * (1948). No section drawing of that lens and no source tying the patent to it were found. About the time of the Chrome
  * Six III the lens is said to have changed to four elements in three groups; this file does not describe that version.
  * Scale: the patent prints the design for f = 100 mm. Every printed radius and thickness is multiplied by 0.75. At
- * 75 mm, 13 of the 17 printed lengths return to values with one decimal: R 44.5, 94, 154, -900, 17.6 and -90; d 2.3,
- * 0.2, 5.0, 1.5, 1.5, 7.5 and 1.2.
+ * 75 mm, 13 of the 17 printed lengths return to values with one decimal, within the rounding of the printed values:
+ * R 44.5, 94, 154, -900, 17.6 and -90; d 2.3, 0.2, 5.0, 1.5, 1.5, 7.5 and 1.2.
  * Printed: nine radii, eight thicknesses, five indices, five Abbe numbers, f = 100 mm, 1:2.8 and the 54 degree field.
  * Image plane: no back focus is printed. The last gap is the calculated paraxial back focus, 56.752 mm.
  * Iris: neither listed nor drawn. It stands 5.0 mm behind S6, two thirds of the way across the 7.5 mm air space, where

@@ -46,7 +46,6 @@ const LENS_DATA = {
     patentYear: 1991,
     authors: ["Jun Hirakawa"],
     assignees: ["Asahi Kogaku Kogyo Co., Ltd."],
-    sdSource: "figure-measured",
   },
   elements: [
     {

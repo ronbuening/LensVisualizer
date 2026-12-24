@@ -53,7 +53,7 @@ The drawing departs from Example 1 at the rear. Fitted on S1 to S14, it puts L9 
 
 A Wikipedia article on Jun Hirakawa links the FA 70-200mm f/4-5.6 to this patent but gives no further evidence. [Jun Hirakawa](https://en.wikipedia.org/wiki/Jun_Hirakawa)
 
-The year 1991 and the nine diaphragm blades come from two references that are not by Pentax. The manual gives neither. [All About Photographic Lenses](https://allphotolenses.com/lenses/item/c_2005.html) · [iso3200.org](https://iso3200.org/blog/b/Mi) The second of these gives a 52 mm filter. The manual states 49 mm on two pages, and that value is used.
+The year 1991 and the nine diaphragm blades come from one reference that is not by Pentax. The manual gives neither. [All About Photographic Lenses](https://allphotolenses.com/lenses/item/c_2005.html)
 
 ## Corrections, 2026-12-24
 

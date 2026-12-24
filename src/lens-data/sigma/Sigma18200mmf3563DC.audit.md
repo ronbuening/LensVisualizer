@@ -40,7 +40,7 @@ At the edge of the field the calculated sagittal and tangential image offsets ar
 - **Full-aperture beam.** The axial beam clears every rim. The closest place is S20 at 191.41 mm, which needs 7.29 mm of its 7.44 mm, at infinity and at 0.45 m.
 - **Iris radius.** Calculated from the f-number at each zoom position. It is about 6.9 mm at all three printed positions. The position, 0.832 mm ahead of S17, is printed, and Sigma's drawing shows the iris in the same place.
 - **Zoom positions.** Three of the 35 rows are printed: 18.78, 59.96 and 191.41 mm. The other 32 are calculated for a fixed image plane, with every group moving steadily toward the subject. Their f-numbers follow a smooth curve through the printed ones. The image stays within 0.005 mm of the plane at the rows and 0.023 mm between them.
-- **Near focus.** The patent names G2 as the focusing group (claim 1) and prints no near spacings. The travel to 0.45 m is calculated: 0.71, 2.11 and 8.42 mm at the three printed focal lengths. The 0.45 m is measured from the image plane. Twenty-five focus positions keep the image within 0.020 mm of the plane at the zoom rows and 0.023 mm between them. No near position is marked as published.
+- **Near focus.** The patent names G2 as the focusing group (claim 1) and prints no near spacings. The travel to 0.45 m is calculated: 0.71, 2.11 and 8.42 mm at the three printed focal lengths. The 0.45 m is measured from the image plane. Twenty-five focus positions keep the image within 0.020 mm of the plane at the zoom rows and 0.03 mm between them. No near position is marked as published.
 - **Glass names.** HOYA equivalents chosen by index and Abbe number. The patent names no glasses. The two resin layers (1.51840 / 52.1) match no catalog glass.
 
 ## Product Identification
@@ -59,7 +59,7 @@ The specifications come from Sigma: 15 elements in 13 groups, seven blades, f/22
 
 - **Zoom path.** The calculated path had 201 positions and let G2 move back by 0.94 mm between the printed ones. It now has 35, and every group moves steadily toward the subject.
 - **Rims.** The clear radii had been estimated. They now follow Fig. 1. The earlier 7.23 and 7.22 mm at S20 and S21 cut into the full axial beam at the long end, which needs 7.29 and 7.28 mm.
-- **Corner light.** With the new rims about 56, 64 and 63% of the axial beam's area reaches the corner at the three printed focal lengths. The estimated rims passed 36% at the wide end and 60% at the long end.
+- **Corner light.** With the new rims about 56, 64 and 63% of the beam the iris would admit at the corner passes at the three printed focal lengths. The estimated rims passed 36% at the wide end and 60% at the long end.
 - **Near focus.** The model had stopped at infinity. The G2 travel to 0.45 m has been added as a calculated state.
 - **Image circle.** A 28.4 mm diameter has been removed, because neither Sigma nor the patent publishes one. The field now follows the APS-C frame, 14.17 mm from centre to corner.
 - **Names and labels.** The product name, the inventors, the glass labels, the element descriptions and Sigma's seven-blade diaphragm have been filled in.

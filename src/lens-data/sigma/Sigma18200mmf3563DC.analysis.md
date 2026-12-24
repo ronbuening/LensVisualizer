@@ -213,7 +213,7 @@ The patent prints the position of the iris, 0.832 mm in front of L9, but no diam
 
 In both the patent figure and Sigma's drawing, four pairs of facing surfaces nearly meet at the rim: L4 and L5, L6 and L7, L10 and L11, and L14 and L15. The model ends the curves just before they touch and lets facing rims fill up to 98% of the air space. Flat edges carry the glass out to the drawn outline.
 
-These rims shade the corners at full aperture. In the corner of the APS-C frame about 56% of the axial beam's area passes at the wide end, about 64% at 60 mm and about 63% at the long end. The f/3.5 and f/6.3 figures describe the centre of the image.
+These rims shade the corners at full aperture. In the corner of the APS-C frame the rims pass about 56% of the beam the iris would admit there at the wide end, about 64% at 60 mm and about 63% at the long end. The f/3.5 and f/6.3 figures describe the centre of the image.
 
 ## Sources
 
