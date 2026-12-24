@@ -1,45 +1,73 @@
-# Nikon AF75–300 E1 — provisional infinity reference
+# NIKON AF ZOOM-NIKKOR 75-300mm f/4.5-5.6 — Audit Log
 
-Qualified scope: one source-associated provisional infinity model, not a confirmed exact factory prescription. Signed76.5/150/293mm anchors retained. No3m normal-focus or1.5m macro coverage. No public changes or worker-side package delivery;9a.m.Eastern delivery hold remains.
+## Source
 
-## Source and attribution boundary
+JP S64-78210 A (特開昭64-78210), _Telephoto Zoom Lens_ (望遠ズームレンズ), by Yoshinari Hamanishi (濱西 芳徳), application 特願昭62-234386, filed September 18, 1987 and published March 23, 1989. The front page names the applicant as 株式会社ニコン, recorded here as Nikon Corporation. The end of the specification (p. 10) still gives the older company name 日本光学工業株式会社. Google Patents lists no other member of the family. [Publication](https://patents.google.com/patent/JPS6478210A/en)
 
-Original complete16-page JPO gazette was retrieved from the parent-verified private packet1U1N9g764kaanE0klYuJjAoVTxAYOy1hA,1,215,291bytes, SHAcbe8aeece0db01f8e9f08ffb3809f5eca97a2cb804543d26912a044fb251ed6a. CRC and all8payload hashes passed locally. Table1 p7 and original Fig1/2 were visually inspected. Printed 特開昭64-78210 is preserved as JP S64-78210 A / JPS6478210A, also indexed JP1989-078210. No era-number repair or cross-example borrowing. Authorship was not transcribed; original source is retained, with no invented author name.
+Example 1 (実施例1) is in Table 1 on p. 7. The general data and the exit pupil distances (Table 7) are on p. 8, the condition values (Table 8) on p. 9, Fig. 1 on p. 10 and Fig. 2 on p. 11. The table is used at its printed scale.
 
-PTP gives exact E1 association. Parent independently verified the original Nikon owner manual13elements/11air-spaced groups, normal3m–infinity, macro1.5m at any zoom, approximate aperture curve,31°40′–8°10′ field. Those manual findings are attributed to parent custody; this worker did not materialize its bytes. The current signed source also has13/11 and two cemented contacts. Source count/specification/PTP agreement supports the authorized provisional fallback; it is not independent measured production shape proof or an E1-versus-similar-E2 factory selector.
+## Transcription Check
 
-A bounded independent search found the exact1989JAA73801-R3266.A service manual and alternate public copy, plus period/firsthand references, but did not acquire a measurable factory powered section. Parent-closed Manualslib challenge and Nodevice navigation blocks were not retried. One standard public Archive.org request failed at the network proxy with403Forbidden; no bytes were acquired and the route was stopped, without alternate access to that closed attempt. The owner-manual web endpoint was inaccessible to the worker. A paid service-manual lead remains; no purchase/contact was made. Richard Haw's actual partial front disassembly and qualitative performance account are useful corroboration, not a complete section. public-evidence.json preserves exact URLs, scope and blockers. No measured OEM overlay is claimed.
+All 24 radii with their signs, 20 fixed spacings, 13 index and Abbe pairs, and the focal length, three variable gaps and back focus at each of the three zoom settings agree with the page image. The text on p. 6 states that the index and Abbe number refer to the d line at 587.6 nm.
 
-## Native prescription, aperture and inferred cam
+The element names L11–L45 and the group names follow Fig. 1 and the text. The patent's $d_{14}$ runs from S14 to S15. The model divides it at the iris, with the last 1.5 mm fixed, so the listed gap after S14 is the printed value less 1.5 mm.
 
-All24spherical radii,13signed nd/Vd material intervals and fixed axial spacings are exact. Source gapsD5/D10/D14/BF at wide[2.6994,42.5235,11.1507,48.4141],mid[28.4463,23.8976,4.0298,67.2218],tele[50.0405,1.2197,5.1135,78.4218]mm are preserved. Literal EFL76.500124/150.000256/293.000950mm and BF48.414234957/67.221999019/78.422281386mm reproduce printed focus to+.134957/+.199019/+.481386µm. No image-plane refocus,75/300stretch, filter or finite law added.
+The explanation of condition (2) on p. 4 names L44 where the formula and Table 8 use the front part G4F. The table value agrees with the formula, so this is a slip in the text and does not affect the prescription.
 
-201inferred cam poses PCHIP-interpolate signedD5/D14/BF and solveD10 locally to preserve an interpolated signed-plane residual. Every source pose stays unchanged. The root solve rejects rational poles/nonphysical roots; allnodes independently reproduce their actual EFL/focus. MaximumD10 correction from naive unconstrained interpolation is1.151843mm. This is an optical interpolation, not a measured factory cam. G4front/rear cells remain rigidly linked by the exact43.75mm D20, not a fifth independent moving group.
+## First-Order Check
 
-Original Fig1 labels the stop immediately ahead ofG4 but gives no station or diameter. The inferred plane1mm ahead ofS15 splitsD14 intoD14−1 plus1mm, leaving total source spacings exact. Sensitivity0.5/1/1.5/2mm beforeS15 is retained; the diagram does not establish submillimetre factory placement. Endpoint native open f-numbers4.4/5.6 come from original Fig2 captions. Estimated physical stop radii13.566256/14.010613mm calibrate those endpoints and interpolate smoothly; the resulting middleFN5.182202 is derived, not a signed middle-row aperture. Parent's owner-manual curve is approximatelyf5.1 there; no worker precision measurement of that curve or forced match. Retail widef4.5 is separately preserved as marketing metadata, not silently substituted for sourcef4.4. Source Fig2's incidentH8.8/25.6mm is used literally for the source axial replay, separately from rounded FN labels and native pupil aiming.
+| Infinity quantity                  | Patent, wide / middle / tele | Model, wide / middle / tele    |
+| ---------------------------------- | ---------------------------- | ------------------------------ |
+| Effective focal length (mm)        | 76.5000 / 150.0000 / 293.0000 | 76.5001 / 150.0003 / 293.0009 |
+| Aperture                           | f/4.4 / — / f/5.6            | f/4.40 / f/5.16 / f/5.60       |
+| Back focus (mm)                    | 48.4141 / 67.2218 / 78.4218  | 48.4142 / 67.2220 / 78.4223    |
+| Exit pupil to film (mm)            | 95.76 / — / 125.77           | 95.76 / — / 125.77             |
+| Front vertex to film (mm)          | 208.54 / 227.35 / 238.55     | 208.54 / 227.35 / 238.55       |
+| Distortion at 21.6 mm (%)          | Plotted in Fig. 2            | −2.39 / — / +1.90              |
 
-## Geometry and source aberrations
+The front-vertex distances in the patent column are sums of the printed values. Distortion and d-line spherical aberration follow the curves in Fig. 2. The eight focal-ratio and shape values recalculated from Table 1 match Table 8 to its printed precision.
 
-Source clear radii are absent. Static estimates use the original schematic proportions, signed curvature/spacing feasibility and axial ray envelopes; they are not factory diameters or pupil-flux calibration. Initial conservative estimates clipped axial rays and were expanded only within positive source geometry. Allfinal interfaces pass default0.9gap-sag guards, with no allowance override, overlap, runtime cap trim or field crop.
+At all 31 zoom positions the full axial beam passes, and the chief ray reaches the corner of the 24 × 36 mm frame. The surface geometry clears everywhere without a special gap allowance. The largest paraxial image shift between zoom positions at infinity is 0.018 mm. Including focus travel it is 0.0185 mm.
 
-201poses×1001radial samples/interface give minimum glass1.437231mm, air0.2mm, maximum slope27.2790°.65native prepared states have zero render trim. All9225axial paths across1025zoom positions pass, maximum retained paraxial focus residual1.923290µm; smallest non-stop axial cap margin0.169576mm at teleS16. Full36×24corner21.63330765mm and sourceY21.6mm are separately checked.
+With the iris fully open, the corner beam at 21.6 mm image height keeps about 69%, 81% and 66% of its light at 76.5, 150 and 293 mm.
 
-At sourceY21.6, endpoint field angles16.132679/4.137707° are consistent with rounded16.1/4.1plot annotations. Sagittal/meridional shifts relative to printed plane are wide[+.134912,+.195860]mm and tele[−.063110,−.395996]mm, consistent with original d-line field curves. Independent scalar chief solves and0.01/0.001/0.0001mm perturbations reproduce the results. Source distortion−2.38593/+1.90399% is consistent with the plotted barrel-to-pincushion trend; no factory distortion parity is claimed.
+## Values Not Printed in the Patent
 
-Independent direct Snell rays at literal sourceH8.8/25.6mm give quarter/half/three-quarter/marginal longitudinal shifts wide[−.046038,−.146974,−.169651,+.172513]mm and tele[−.013925,−.048916,−.055150,+.146430]mm, consistent with the source's d-line SA reversal/scale. Native stop-normalized and fixed-incident-height fans are distinct; neither is silently relabeled. Exact g-line/melt reproduction or digitized plot RMS is not claimed from nd/Vd alone.
+- **Zoom positions.** Three of the 31 rows are printed. The other 28 are calculated. G1 and G4 move together in a straight line, as claim 1 and p. 3 state. G2 follows a smooth curve through its three printed positions, and G3 is placed for paraxial focus. The gap from S14 to S15 reaches a calculated minimum of 2.33 mm near 208 mm, compared with the printed 4.03 mm at 150 mm and 5.11 mm at 293 mm.
+- **Intermediate f-numbers.** The f-numbers between f/4.4 and f/5.6 follow an iris radius that changes in proportion to the movement of G4 between the values needed at the two ends, from 13.57 to 14.00 mm in the paraxial calculation. The f/5.16 at 150 mm is therefore calculated.
+- **Focus.** The text on p. 3 gives G1 the focusing role. No near spacings are printed. The travel of G1 to a subject 1.5 m from the film is calculated as 15.55, 15.82 and 15.98 mm at the three printed settings, with magnifications of 1:14.9, 1:7.5 and 1:3.8. The 19 focus rows are all calculated except the infinity row.
+- **Iris position.** Fig. 1 draws the iris 1.5 mm in front of S15. At that position the calculated exit pupil distances are 95.761 and 125.769 mm, against 95.76 and 125.77 mm in Table 7. An iris 1.0 mm in front would give 95.44 and 125.45 mm.
+- **Clear radii.** All are measured from Fig. 1, using the scale of its axial spacings. The drawn vertices agree with Table 1 within 0.06 mm RMS and 0.15 mm at worst. The drawn half-heights are 26.6 mm for L11, 25.9 and 25.6 mm for the front pair, 16.1 and 15.7 mm for L21 and L22, 13.8 mm for L23, 14.3 and 14.4 mm for G3, 14.3 to 14.5 mm for G4F, 14.4 mm for L44 and 14.8 mm for L45. The model stays within 0.1 mm of these, except at L44 (14.1 mm) and L45 (14.5 and 14.6 mm), which are 0.2 to 0.3 mm smaller.
+- **Height scale of the figure.** The drawn arcs alone would suggest heights about 5% greater. The axial scale is used because it places the lower ends of the tele beams at −0.517, −0.669 and −0.771 of the pupil radius, against −0.515, −0.666 and −0.776 where the plots of Fig. 2 end at 21.6, 15.1 and 10.8 mm.
+- **Glass names.** The patent names none. The catalog equivalents and their differences from the printed index and Abbe number are J-BK7A (0 / +0.04) for L11, L12, L31 and L41, S-TIH6 (0 / +0.03) for L13, J-SK16 (0 / −0.05) for L22, J-LAK8 (0 / −0.04) for L23, J-LAF7 (0 / +0.05) for L32, SF4 (0 / −0.02) for L42, KF3 (0 / 0) for L43, SF56A (0 / −0.02) for L44 and J-LAK10 (−0.00001 / −0.03) for L45. The pair 1.80458 / 25.5 of L21 has no match.
+- **Image circle.** The 43.2 mm diameter is twice the 21.6 mm image height printed in Fig. 2.
 
-## Optical and actual app gates
+## Product Identification
 
-198normal cases cover33zoom positions×axis/half/full native field×source open aperture/f8. Every chief and every axial bundle passes.36,976accepted rays independently replay with0mismatches, maximum terminal error1.12e−13mm/direction1.37e−15; all2,228rejected paths are independently first-cap clipping, not missing rays or unclassified aiming failures. Counts do not represent photometric illumination or measured photographic EV.
+The link to the AF Zoom-Nikkor 75-300mm f/4.5-5.6 is probable. No Nikon section drawing was available to compare.
 
-60/60reference and18/18nd/Vd-based photopic estimate MTF fields converge by grid128 through40lp/mm. This is an authored spectral simulation with standard model limitations, not proof of factory glass melts, exact g/Cpartial dispersion, coatings, flare or sensor performance. No chromatic optimization or glass substitution. Source/observed moderate long-end performance is not optimized away.
+- The marked range and speed, the 13 elements in 11 groups and the field of 31°40′–8°10′ agree with the patent's 76.5–293 mm, f/4.4–5.6 and 32.2°–8.2°. The patent was filed 17 months before the lens appeared in February 1989 and addresses autofocus cameras. [MIR](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF75300mm/index.htm)
+- Nikon's exploded parts drawing JAA73801-R.3266.B, dated October 18, 1995, shows a single front element followed by a cemented pair. The front member of that pair is thickest at its centre and the rear member is thickest at its edge, so the positive element comes first. The following pair has the same order, and five separate elements stand behind the iris. Examples 1 and 2 have this arrangement. Examples 4 and 5 put the negative member first in both pairs, and Examples 3 and 6 have 13 elements in 10 groups. [Drawing](http://allphotolenses.com/public/files/pdfs/2469fc4fe973bea29f3edfcc0b24a1f2.PDF) · [allphotolenses.com, item c_668](https://allphotolenses.com/lenses/item/c_668.html)
+- Example 2 is nearly the same lens and is not excluded. Table 2 repeats four radii of Table 1 exactly. The other radii of G1 and G2 differ by less than 0.4%, apart from the nearly flat rear face of L23 at about 4%. Example 1 is used as the first of the two.
+- The parts drawing calls for nine blades. The f/32 minimum aperture, 62 mm filter, 3 m autofocus limit and 1.5 m macro limit come from MIR. Nikon's repair manual shows the same aperture scale and filter size. [Repair manual, p. 4](https://www.manualslib.com/manual/4225723/Nikon-Af-Zoom-Nikkor-75-300mm-F-4-5-5-6.html?page=4)
 
-StrictTypeScript, exact canonical TS/JSON parity and11scoped engine files/913tests pass. New full-project suite NOT_RUN. Actual Desktop1440 and Compact390 Builder import,zoom0→1→.995→0, visible geometry response,aperture operation, exact JSONexport and reload pass. Focus disabled.201stations remain under actual Builder limits. Closure tof32 is illustrative and does not reproduce complete factoryf32–40closed-aperture behavior. Source and factory aperture differences, missing primary diagram, inferred iris/rims/cam and no retail finite validation remain explicit.
+## Corrections, 2026-12-24
 
-## Dedup and custody
+- The iris moves from 1.0 to 1.5 mm in front of S15, which reproduces Table 7.
+- Clear radii measured from Fig. 1 replace estimates based on the drawing's proportions and the axial beam.
+- The zoom uses 31 rows in place of 201. The three printed rows are unchanged, and the calculated rows follow the straight-line movement of G1 and G4 that the patent describes.
+- Focusing by G1 to 1.5 m is added and labelled as calculated. The earlier model covered infinity only.
+- The entrance height at the tele end of Fig. 2 is 25.9 mm. It had been misread as 25.6 mm.
+- The inventor, the catalog glass equivalents, the nine blades, the marked aperture scale from f/4.5 to f/32 and the 1.5 m closest focus are added. The name and key now give the production lens.
+- The image circle is 43.2 mm, from the patent's printed image height, in place of the 43.27 mm frame diagonal.
 
-Pinned checkout and fresh public HEADacbe2e51497adc99df42adc1015faeb479ee6292 match. No exact main/registry/live candidate. Current17open PRs and all445changed paths have no exact name/family match. A signature check scanned1388main native files plus24,692archived native file occurrences inside202availableZIPs/70,759members,106,994powered-radius windows, both orientations and positive uniform scaling within0.1%, with no match.1802native occurrences had no regex-readable literal radii; dynamic definitions and generic custody outside this inventory are not exhaustively cleared. Name/patent/manifest screens likewise found no exact candidate and no unavailable listed archive.
+The prescription in Table 1 is reproduced as printed.
 
-Complete room queries found historical source-number/original-table holds, not a qualified NikonAF75–300delivery. Allfour name-result pages were read. Full Checkpoints3741-item listing found only the new source packet plus Group01whoseNikon18–135andMinolta75–300D are different designs, not a Nikon75–300alias. AF70–300successors and other makers'75–300designs are not automatically equated. This is a source-backed continuation with no known prior native delivery, not absolute novelty proof.
+## Remaining Questions
 
-One flat owner-only private checkpoint, one canonical pair, complete original source members, scripts, cam/QA and explicit blocked/unavailable source checks. Verification requires full remote byte equality, CRC, every payload and original8source hashes, compressed/uncompressed pairs, exact Builder exports and sole-owner ACL. No user package delivery before9a.m.Eastern and no public change.
+- The production prescription is not confirmed. The repair manual has a figure titled "Construction of the Lens" (p. 17) that could not be viewed. It might separate Example 1 from Example 2.
+- The glass of L21 is unidentified, and its dispersion follows the Abbe number alone. At the tele end the calculated g-line focus lies about 0.70 mm behind the d-line focus, against about 0.47 mm in Fig. 2. At the wide end the values are about 0.11 and 0.05 mm.
+- The upper side of the tele beam passes 0.92 of the pupil radius at 21.6 mm, against 0.80 in Fig. 2. A mechanical stop that the patent does not show could account for the difference.
+- At 293 mm and 1.5 m the edges of G1 limit the axial beam to about 81% of the light that the open iris would accept, or about f/6.1 on the image side. The clear radii are not enlarged for this calculated state.
+- The closest reproduction ratio differs between sources. The poorly legible scan of Nikon's repair manual appears to read 1:3.8, and MIR gives about 1:5.6. The calculated value is 1:3.8.
+- The path of G3 between the printed settings, and so the 2.33 mm minimum gap, is not confirmed by the patent.
