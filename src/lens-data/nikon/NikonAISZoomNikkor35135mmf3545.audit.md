@@ -1,47 +1,85 @@
-# Nikon AI-S35–135 E1 — private provisional d-line infinity model
+# NIKON AI-S ZOOM-NIKKOR 35-135mm f/3.5-4.5 — Audit Log
 
-Qualified scope: one source-backed provisional infinity representative of the manual-focus AI-S15/14design. No AF-generation alias, exact factory cam/iris/rim claim, finite integration or macro claim. User delivery remains held until9a.m.Eastern; root owns packages. No public changes.
+## Source
 
-## Source and historical distinction
+Kiyotaka Inadome (稲留清隆), _Zoom Lens_ (ズームレンズ), JP S61-169808 A, Nippon Kogaku K.K. Application S60-9656 was filed on January 22, 1985 and published on July 31, 1986, with 19 pages and four examples. Example 1 (第1実施例) is on p. 5: Table 1 for the prescription and the five zoom settings, Table 2 for the near-focus movements. Figures 4A and 4B on p. 12 show the section and the zoom paths, Figure 5 the aberrations at infinity, and Figures 6 and 7 on p. 13 those at about 1.5 m. The patent record lists no US member and no later grant. [Patent record](https://patents.google.com/patent/JPS61169808A/en)
 
-Fresh packet1ofXGB0okO4wlH2cJvSF_GmZIdKrc9Ehx,2,630,707bytes, SHA4e90d8b85defbff69e214b7c2e2e1181bb8012d01ec6a2919379bf3624ec69e3, contains complete19-page original JPS61169808A gazette, selected original Nikon manual pages1/2/14, renders and measurement code/data. CRC and all12payload hashes passed. Original Table1/Table2 and Fig4/5 were visually inspected. Source prose explicitly uses d-line587.6nm; engine standard d-line reference587.5618nm is retained as the conventional reference, no wavelength/index tuning. All29signed radii, fixed intervals, glasses and Abbes are unchanged. Fifteen powered elements,14air-separated groups, one front cemented pair. No source filter/asphere added.
+The product data come from Nippon Kogaku's instruction manual for the Zoom-Nikkor 35-135mm f/3.5-4.5: the section on p. 2, the aperture diagram on p. 12 and the specifications on p. 14. [Manual](https://allphotolenses.com/public/files/pdfs/16171bcddf86f69221353d311d2c1839.pdf)
 
-The exact Nikon factory manual optical section and specifications independently support the manual-focus AI-S variant:15/14, nominal35–135f3.5–4.5,62–18°field, ordinary1.5m focus and135-only0.4m macro. PTP assigns current E1. One common5.651766px/mm scale plus separate group registration fits16boundary points;78held-out contours give0.594717px RMS/max2.099965px. E1 is the unique matching focal-range example; the others are different zoom ranges. This is strong production association evidence, not proof every original factory glass/cam/diameter is identical. The grouped drawing fit does not itself recover a production zoom pose or apertures.
+The spelling Inadome follows the catalog's other lenses by this inventor. The patent record transliterates the name as Inatome.
 
-Important history: the344,703byte November4 Acceptance103 archive19AdYVs3Aa6kXQwwoWdxajbvPh46iUGis was freshly downloaded, wholeSHA332b7747794b3af97410845778e3c764ad28c98b68aa772a6b06f693cc3a39bd, CRC29 and all28manifest payload hashes passed. It expressly records JPS6190120A E3 as qualified structural/source-family association, build_admitted=false, finished_model_credit=0, hard_numerical_hold=true. Its EFL37.0485/73.6306/138.9813 versus printed35.7/70/130.95, and BF residual1.822–3.976mm, remain held. The prior20.9MBv91source dossier was metadata-checked only; its original numeric hold is not changed. Current JPS61169808A E1 is a different coherent signed source, not a silent repair or cross-example blend of that older family. This continues known product-family research, not a new bibliographic discovery or recovered previously authored native model.
+## Transcription Check
 
-## Prescription and inferred cam
+All 29 radii with their signs, 25 fixed spacings, 15 index and Abbe-number pairs, the five focal lengths and 20 variable spacings of Table 1, and the movements and magnifications of Table 2 agree with the page image. No value was corrected and no misprint affects the prescription. The text names the d line at 587.6 nm.
 
-Signed35.7/50/70/105/130.95mm and BF53.150/60.146/66.521/72.699/75.009mm are exact. Endpointsf3.57/4.60 from Table1 control; Fig5 interiors3.8/4.0/4.3 are rounded source annotations, and its wide3.6label does not override Table1. No forced35/135 orf3.5/4.5stretch. Independent EFL35.701488/50.003089/70.003444/105.003240/130.958047 and printed-plane residual+3.603466/+4.230374/+4.100272/+4.570449/+5.877853µm agree closely. The planes stay printed, without hidden refocus.
+Small differences within the patent do not touch the model. Figure 5 labels the ends f/3.6 and f/4.6 where Table 1 prints 3.57 and 4.60, and it shortens 130.95 mm to 130.9. Figure 6 prints the magnification at 105 mm as "−.0.81", where Table 2 and Figure 7 give −0.081.
 
-201inferred poses PCHIP-interpolate signedD5/D21/BF, solveD15 to retain the interpolated signed-plane residual, and preserve every signed station. MaximumD15 departure from unconstrained PCHIP is0.091313mm. The independent scalar basis-ray replay agrees with authored cam EFL/residual within1.42e−13/1.59e−13mm. G1/G3/G4 move monotonically objectward, G2 imageward, matching the original Fig4B directions. These are inferred interpolations, not the retail mechanism. Finite and macro are disabled in the sole canonical model.
+## First-Order Check
 
-## Inferred iris and actual geometry
+| Setting (mm)                              |   35.7 |   50.0 |   70.0 |   105.0 |  130.95 |
+| ----------------------------------------- | -----: | -----: | -----: | ------: | ------: |
+| Calculated focal length (mm)              | 35.701 | 50.003 | 70.003 | 105.003 | 130.958 |
+| Patent f-number                           |   3.57 |    3.8 |    4.0 |     4.3 |    4.60 |
+| Printed back focus (mm)                   | 53.150 | 60.146 | 66.521 |  72.699 |  75.009 |
+| Calculated paraxial back focus (mm)       | 53.154 | 60.150 | 66.525 |  72.704 |  75.015 |
+| First vertex to film (mm)                 | 147.49 | 154.49 | 160.87 |  167.04 |  169.35 |
+| Half-angle at 21.6 mm image height        |  32.3° |  22.9° |  16.6° |   11.2° |    9.0° |
+| Printed magnification, near               | 0.0275 | 0.0386 | 0.0540 |  0.0810 |  0.1010 |
+| Calculated magnification, near            | 0.0271 | 0.0384 | 0.0539 |  0.0809 |  0.1010 |
+| Calculated subject-to-image distance (mm) | 1533.7 | 1524.8 | 1527.1 |  1534.2 |  1536.4 |
 
-No iris or clear radii are signed. The initial physically plausible iris1.0mm ahead ofS16, attached toG3 within variableD15, is retained because allfive source astigmatism curves agree closely. It splits the sourceD15 intoD15−1 followed by1mm air; their exact sum is unchanged. A bounded0.5/1.0/1.5mm sensitivity test is preserved. The source does not uniquely establish a factory station to submillimetre precision. No blade/housing thickness or mechanical iris reproduction is claimed.
+The printed back focus is used as the image plane. It lies 0.004 to 0.006 mm short of paraxial focus. The calculated focal length of G4 is 75.905 mm against the printed F_R of 75.9018 mm, and its magnification at infinity repeats all five printed values of β_R to four decimals.
 
-At sourceY21.6mm, independently reproduced sagittal/meridional image shifts are wide[+.364117,+.340377],50mm[+.240004,−.530610],70mm[+.021776,−.654109],105mm[−.168913,−.647496],tele[−.146983,−.424697]mm, consistent with Fig5 signs, reversals and plotted scale. Independent scalar chief solves and0.01/0.001/0.0001mm perturbations converge to the same values. Source axial SA is separately traced at the correct entrance-pupil normalization h=EFL/(2N), rather than mislabeling stop-normalized fans. Quarter/half/three-quarter/marginal values and source renders are retained; no fitted factory MTF or digitization-level curve RMS is claimed.
+At all 21 zoom positions the axial beam reaches the stated f-number and the chief ray reaches the 21.6 mm image height. The surfaces show no overlap or edge-thickness error. Geometric light at the corner, wide open, is 34, 63, 64, 64 and 69 % at the five printed settings.
 
-Inferred clear apertures distinguish powered curvature from broad physical/cylindrical drawing outlines. Radii are static authored estimates, not runtime trimming or source diameters. All default0.9gap-sag checks pass; no override.201poses×1001radial samples per interface: minimum glass0.588202mm, air0.1mm, maxslope38.2574°.65native prepared states have zero render trim.1025dense zoom positions pass9225/9225axial paths, maximum retained focus residual5.917399µm and minimum non-stop axial cap margin0.885533mm. Full native36×24corner radius21.63330765mm is checked, separately from sourceY21.6mm. Actual distorted source angle differs from nominal manufacturer field; no claimed factory angle parity or crop is introduced.
+## Values Not Printed in the Patent
 
-## Rays, MTF and app gates
+- **Iris.** No diaphragm is drawn in Figure 4A or in Nikon's section. It is placed 1.0 mm ahead of r16 and moves with G3. The astigmatism curves of Figures 5 and 7 are reproduced best from that position at all five settings. D15 is stored as the printed value less 1.0 mm. The opening is calculated from the f-number, with a radius of 9.34 mm at the wide end, 9.39 mm at 70 mm and 8.85 mm at the tele end.
+- **F-numbers.** Table 1 prints 3.57 and 4.60 for the ends. The values at 50, 70 and 105 mm are from Figure 5, and those between are interpolated.
+- **Zoom positions.** Five of the 21 positions are printed. At the other 16, D21 and the back focus follow smooth curves through the printed values and D15 is solved for focus. G1, G3 and G4 always move toward the subject and G2 toward the image, as in Figure 4B.
+- **Focus positions.** The near state is printed at the five printed zoom settings. It is interpolated at the other 16. Five positions between infinity and the near state are calculated at every setting: the G1 travel is solved, and the joint shift of G1 to G3 grows in proportion to it. The image stays within 0.02 mm of the fixed plane at and between all positions.
+- **Near distance.** The text says about 1.5 m from subject to image plane. The printed spacings focus at 1.525 to 1.536 m, and `focus.closeFocusM` carries those distances. A subject at exactly 1.5 m would be out of focus by 0.03 mm at the wide end and 0.38 mm at the tele end. The printed distance is therefore not certified as a finite conjugate.
+- **Clear radii.** All are measured on the section in Nikon's manual, less half the drawn line width. Figure 4A of the patent agrees within about 0.7 mm; the largest differences are at r22, r23, r28 and r29.
+- **Flat lands.** Nikon draws r7, r12 and r25 ending in flat rings, at outer radii of 13.4, 11.8 and 11.2 mm. The r7 curve is drawn to 10.4 mm and is held to 10.2 mm for clearance.
+- **Rim clearance.** The r7 land stands 0.14 mm from the edge of L5, across a 4.5 mm axial space. Nikon draws the two parts touching. `checks.gapSagFrac` is 0.97 for that reason.
+- **Image circle.** The 43.2 mm diameter is twice the 21.6 mm image height printed on Figures 5 to 7.
 
-198normal cases:33zooms×axis/half/full native corner×sourcef-number/f8. Every chief and axial bundle passes.36,429accepted paths independently replay with0mismatches, maxterminal position error2.28e−13mm/direction2.31e−15. All2,775rejected pupil paths are independently first-cap clipping. Counts are not photometric illumination/EV claims.
+## Product Identification
 
-60/60reference d-line diffraction MTF fields converge by grid128. Photopic analysis explicitly returns spectral-data-unavailable/high-vd-no-partial forV65.8. No partial dispersion or named melt was invented;0photopic fields certified. This is d-line qualification, not measured chromatic/factory performance. Iris/rim/cam estimates and real-production vignetting remain limitations.
+The link to the AI-S lens is strong. With one scale and one offset, 25 vertices of Example 1 at 35.7 mm lie on Nikon's section with an RMS difference of 0.10 mm and a largest difference of 0.25 mm. The best fit of Examples 2, 3 and 4 at any setting is 3.4 mm or more. The surface contours of Example 1 agree with the drawing within 0.12 mm RMS. No other example has 15 elements in 14 groups.
 
-StrictTypeScript, canonical JSON/TS parity and11scoped engine files/913tests pass. New full-project regression NOT_RUN. Actual Desktop1440/Compact390 Builder import,zoom0→1→.995→0, visible SVG motion,aperture operation, exact JSONexport/reload pass. Focus disabled. Canonical98,006bytes/201stations. Aperture closure tof22 is illustrative native operation, not a complete factory closed-aperture calibration.
+The manual also agrees with the patent on f/3.8 at 50 mm, f/4 at 70 mm and a normal closest distance of 1.5 m. Its picture angle of 62° to 18° compares with a calculated 64.6° to 18.0° at 21.6 mm image height.
 
-## Signed near-focus diagnostics — not enabled
+The autofocus 35-135mm f/3.5-4.5 of 1986 is listed with 15 elements in 12 groups and is not described by this page. [Autofocus version](https://allphotolenses.com/lenses/item/c_1171.html)
 
-Table2 extendsG1 objectward3.80mm, then translatesG1–G3 together imageward.50/1.00/1.20/1.00/.80mm. SourceD5 therefore increases3.8,D15 is unchanged,D21 decreases by those values, withG4 and printed BF fixed. Printed delta-y is relative to an uncorrected configuration, never an absolute defocus permission or plane correction.
+The patent names its inventor only. Nikon's lens history credits Tomowaki Takahashi with developing 35-135mm and 35-200mm lenses and does not say which version, so the page names no designer for the lens. [Nikon, Tale 71](https://imaging.nikon.com/imaging/information/story/0071/index.html)
 
-Literal near poses independently imply film-to-object distances1533.652/1524.824/1527.137/1534.233/1536.398mm, magnifications−.0270953/−.0383751/−.0539359/−.0809392/−.1009715 versus signed−.0275/−.0386/−.0540/−.0810/−.1010. Source wording is approximately1.5m. At exactly1500mm film distance, retained paraxial focus residual is25.311/37.218/80.517/230.079/381.684µm. This does not justify silently changing the table or relabeling the positions exact1.5m.
+## Corrections, 2026-12-24
 
-Allfive signed near states were built as a separately marked diagnostic, using their explicitly derived true conjugates:30field/aperture cases, allchiefs/allaxial bundles pass,5,237accepted rays independently match and703rejections are independently first-cap. This uses explicit conjugate support, not a claimed normal finite app round-trip. No complete finite MTF/dense focus/retail mechanical calibration or canonical finite Builder scope is certified. The active model remains infinity-only. The135mm0.4m macro mode is not reconstructed.
+- The near-focus states of Table 2 were missing and the lens was modeled at infinity only. They are entered for all five printed settings.
+- The 201 zoom positions were reduced to 21: the five printed ones and 16 calculated ones.
+- Estimated clear radii were replaced by radii measured on Nikon's section, with the three flat lands it shows.
+- The name now gives the AI-S designation, and the marketed values, aperture range, blade count and closest focus are recorded. The aperture scale starts at the marked f/3.5 and ends at f/22.
+- Glass names are limited to catalog rows within 0.0001 in index and 0.15 in Abbe number. L14 changed from S-TIL6 (Abbe number 0.26 low) to PBL6Y. L3 changed from S-LAH66 (index 0.00029 low) to unmatched. L4 and L5 have no catalog row.
 
-## Current duplicate review and private custody
+| Elements | Catalog equivalent | Δnd (×10⁻⁶) |   Δνd |
+| -------- | ------------------ | ----------: | ----: |
+| L1, L8   | S-TIH6             |          +1 | +0.03 |
+| L2       | S-BSM16            |          +1 | −0.11 |
+| L6       | J-SFH2             |           0 | +0.08 |
+| L7       | TAF4               |         +27 | −0.01 |
+| L9, L10  | KF3                |          −3 |  0.00 |
+| L11, L13 | J-LAFH3            |           0 | +0.09 |
+| L12      | E-BAF8             |           0 | −0.06 |
+| L14      | PBL6Y              |          −3 | −0.15 |
+| L15      | FK3                |           0 | −0.03 |
 
-Pinned and fresh public HEADacbe2e51497adc99df42adc1015faeb479ee6292 agree. No exact current main/registry/live model; live35–135hit is Minolta, and room AF35–135research is not this AI-S variant. All19current open PRs/531changed paths have no candidate.202available oldZIPs/70,759members/333,446,469text bytes screened, no exact169808/AI-S35–135model hit. Complete room queries return no169808record or known model delivery. Full Checkpoints3736-item name scan located source-family v91/v92 only; smallv92full verification proves no build admitted. Broader generic historical custody remains incomplete. Do not claim absolute novelty or redeliver an unknown prior package.
+Differences are catalog minus patent. No radius, spacing, index or Abbe number changed.
 
-One flat private checkpoint, no nestedZIPs, with one active canonical pair, source originals, complete flattened v92historical archive and clearly separated near diagnostics. Remote byte equality/CRC/member hashes/current12source hashes/historical28payload hashes/compressed-uncompressed hashes and sole-owner permissions must be verified before reporting saved custody. No package delivery or public change;9a.m.Eastern hold stays active.
+## Remaining Questions
+
+- The year of introduction is not settled. One database gives 1984 and another history points to 1985. No dated Nikon document was found. [Lens record](https://allphotolenses.com/lenses/item/c_1570.html) · [Van Dijk's zoom history](https://nicovandijk.net/standardzoom.htm)
+- The blade count of seven rests on one secondary source, and the shape of the blades is not described. [Lens record](https://allphotolenses.com/lenses/item/c_1570.html)
+- The true iris position is not published.
+- The group movements of the 0.4 m macro setting at 135 mm are not published.
+- The glasses of L3, L4 and L5 are unidentified. The patent plots no chromatic aberration to test the others.

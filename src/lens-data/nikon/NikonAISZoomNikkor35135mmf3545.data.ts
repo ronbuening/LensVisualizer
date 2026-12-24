@@ -1,22 +1,33 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * JP S61-169808 A, Example 1 (Tables 1 and 2, Figures 4A to 7).
- * Table 1 prints five zoom settings at infinity. Table 2 prints the same five focused on a subject about 1.5 m from
- * the image plane: G1 moves 3.80 mm toward the subject, then G1 to G3 shift together toward the image by 0.5 to 1.2 mm.
- * The other zoom and focus rows are calculated to hold the image plane within 0.02 mm.
- * D5 varies with zoom and focus, D15 with zoom only, D21 with zoom and focus, and the back focus with zoom only.
- * The patent draws no diaphragm. It sits 1 mm ahead of r16 and moves with G3, the position that reproduces the
- * astigmatism curves of Figures 5 and 7 at all five settings.
- * Clear rims follow the section in Nikon's instruction manual (6.81 px/mm axial, 6.75 px/mm vertical at 300 dpi).
+ * JP S61-169808 A, Example 1 (Tables 1 and 2, Figures 4A to 7), at the patent's own scale.
+ *
+ * Table 1 prints the prescription, the back focus and five zoom settings at infinity: 35.7, 50, 70, 105 and
+ * 130.95 mm. Table 2 prints the near focus at the same five. G1 moves 3.80 mm toward the subject, then G1, G2 and G3
+ * shift together toward the image by 0.50 to 1.20 mm. The text calls the distance about 1.5 m from subject to image
+ * plane. The printed spacings focus at 1.525 to 1.536 m, and those are the distances entered here.
+ *
+ * All other rows are calculated. Between the printed zoom settings D21 and the back focus follow smooth curves and D15
+ * is solved for focus. Between infinity and the near state the G1 travel is solved, and the shift of G1 to G3 grows in
+ * proportion to it. The image stays within 0.02 mm of the fixed plane.
+ * D5 and D21 vary with zoom and focus, D15 and the back focus with zoom only.
+ *
+ * The patent draws no diaphragm. The iris is inferred 1.0 mm ahead of r16, moving with G3, where the traced field curves
+ * agree best with the astigmatism plots of Figures 5 and 7. D15 is therefore stored as the printed value less 1.0 mm.
+ * The f-numbers at the zoom ends are from Table 1 and those at 50, 70 and 105 mm from Figure 5.
+ *
+ * Clear radii are measured on the lens section in Nikon's instruction manual. Flat lands carry r7, r12 and r25 out to
+ * the drawn edges. Nikon draws L4 touching L5 at the rim, so facing rims may fill 97% of an air gap.
+ * The lens's macro setting, 0.4 m at 135 mm, is not in the patent and is not modeled.
  */
 
 const LENS_DATA = {
   schema: 2,
-  key: "nikon-ai-zoom-nikkor-35-135mm-f35-45s",
+  key: "nikon-ais-zoom-nikkor-35-135mm-f35-45",
   maker: "Nikon",
-  name: "NIKON AI ZOOM-NIKKOR 35-135mm f/3.5-4.5 S",
-  subtitle: "JP S61-169808 A Example 1 — Kiyotaka Inadome / Nippon Kogaku",
+  name: "NIKON AI-S ZOOM-NIKKOR 35-135mm f/3.5-4.5",
+  subtitle: "JP S61-169808 A, Example 1 — Nippon Kogaku / Inadome",
   visible: true,
   catalog: {
     lensMounts: ["nikon-f"],
@@ -27,7 +38,13 @@ const LENS_DATA = {
     focalLengthMm: { marketing: [35, 135], design: [35.7, 130.95] },
     fNumber: { marketing: 3.5, design: 3.57 },
     closeFocusM: { marketing: 1.5 },
-    specs: ["15 elements / 14 groups", "35.7-130.95 mm design focal length", "f/3.57-4.6 design aperture", "Front-group focus with floating correction"],
+    specs: [
+      "15 ELEMENTS / 14 GROUPS",
+      "ALL SPHERICAL",
+      "DESIGN f = 35.7–130.95 mm",
+      "DESIGN F/3.57–4.60",
+      "FLOATING FOCUS",
+    ],
   },
   source: {
     patentNumber: "JP S61-169808 A",
@@ -48,9 +65,9 @@ const LENS_DATA = {
       vd: 25.4,
       indexReference: "d",
       focalLengthMm: -99.73,
-      glass: "S-TIH6 (Ohara catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
-      role: "Dispersive negative half of the front doublet.",
-      cemented: "D1",
+      glass: "S-TIH6 (OHARA)",
+      role: "Dispersive negative half of the front doublet, correcting the color of G1.",
+      cemented: "C1",
     },
     {
       id: 2,
@@ -62,9 +79,9 @@ const LENS_DATA = {
       vd: 60.4,
       indexReference: "d",
       focalLengthMm: 76.81,
-      glass: "S-BSM16 (Ohara catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
+      glass: "S-BSM16 (OHARA)",
       role: "Positive half of the front doublet.",
-      cemented: "D1",
+      cemented: "C1",
     },
     {
       id: 3,
@@ -76,8 +93,8 @@ const LENS_DATA = {
       vd: 49.4,
       indexReference: "d",
       focalLengthMm: 90.25,
-      glass: "S-LAH66 (Ohara catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
-      role: "Positive singlet completing the front group, which moves for focusing.",
+      glass: "Unmatched (nd 1.77279 / νd 49.4)",
+      role: "Positive singlet supplying most of the power of G1, the focusing group.",
     },
     {
       id: 4,
@@ -90,7 +107,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -26.71,
       glass: "Unmatched (nd 1.79631 / νd 41.0)",
-      role: "Strong negative meniscus at the front of the variator.",
+      role: "Strongly curved negative front element of the variator G2.",
     },
     {
       id: 5,
@@ -103,7 +120,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -41.41,
       glass: "Unmatched (nd 1.79668 / νd 45.5)",
-      role: "Biconcave negative in the variator.",
+      role: "Second negative element of G2, sharing the diverging power with L4 and L7.",
     },
     {
       id: 6,
@@ -115,8 +132,8 @@ const LENS_DATA = {
       vd: 23,
       indexReference: "d",
       focalLengthMm: 28.15,
-      glass: "J-SFH2 (Hikari catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
-      role: "High-dispersion positive in the variator.",
+      glass: "J-SFH2 (HIKARI)",
+      role: "Highly dispersive positive element balancing the color of the three negative elements in G2.",
     },
     {
       id: 7,
@@ -128,8 +145,8 @@ const LENS_DATA = {
       vd: 47.5,
       indexReference: "d",
       focalLengthMm: -25.41,
-      glass: "TAF4 (Hoya catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
-      role: "Biconcave negative behind the variator's positive element.",
+      glass: "TAF4 (HOYA)",
+      role: "Strongest negative element of G2.",
     },
     {
       id: 8,
@@ -140,9 +157,9 @@ const LENS_DATA = {
       nd: 1.80518,
       vd: 25.4,
       indexReference: "d",
-      focalLengthMm: 89.00,
-      glass: "S-TIH6 (Ohara catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
-      role: "Weak positive meniscus closing the variator.",
+      focalLengthMm: 89.0,
+      glass: "S-TIH6 (OHARA)",
+      role: "Weak, dispersive positive meniscus closing G2.",
     },
     {
       id: 9,
@@ -154,8 +171,8 @@ const LENS_DATA = {
       vd: 54.6,
       indexReference: "d",
       focalLengthMm: 83.93,
-      glass: "KF3 (Sumita catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
-      role: "Weak positive singlet behind the diaphragm.",
+      glass: "KF3 (SUMITA)",
+      role: "Weak positive element just behind the iris.",
     },
     {
       id: 10,
@@ -167,8 +184,8 @@ const LENS_DATA = {
       vd: 54.6,
       indexReference: "d",
       focalLengthMm: 38.13,
-      glass: "KF3 (Sumita catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
-      role: "Main positive element of the third group.",
+      glass: "KF3 (SUMITA)",
+      role: "Main positive element of G3.",
     },
     {
       id: 11,
@@ -180,8 +197,8 @@ const LENS_DATA = {
       vd: 28.6,
       indexReference: "d",
       focalLengthMm: -56.12,
-      glass: "J-LAFH3 (Hikari catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
-      role: "Negative meniscus separated from L10 by a thin air gap.",
+      glass: "J-LAFH3 (HIKARI)",
+      role: "Dispersive negative meniscus correcting the color of L9 and L10.",
     },
     {
       id: 12,
@@ -193,8 +210,8 @@ const LENS_DATA = {
       vd: 47.1,
       indexReference: "d",
       focalLengthMm: 81.82,
-      glass: "E-BAF8 (Hikari catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
-      role: "Thick positive meniscus at the front of the rear group.",
+      glass: "E-BAF8 (HIKARI)",
+      role: "Thick positive meniscus receiving the nearly parallel beam from G3.",
     },
     {
       id: 13,
@@ -206,8 +223,8 @@ const LENS_DATA = {
       vd: 28.6,
       indexReference: "d",
       focalLengthMm: -37.17,
-      glass: "J-LAFH3 (Hikari catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
-      role: "Negative meniscus carrying the rear group's correction.",
+      glass: "J-LAFH3 (HIKARI)",
+      role: "Negative meniscus correcting the color and field curvature of the positive elements in G4.",
     },
     {
       id: 14,
@@ -219,8 +236,8 @@ const LENS_DATA = {
       vd: 49.1,
       indexReference: "d",
       focalLengthMm: 79.33,
-      glass: "S-TIL6 (Ohara catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
-      role: "Positive meniscus of the rear group.",
+      glass: "PBL6Y (OHARA)",
+      role: "Positive meniscus sharing the converging power behind L13.",
     },
     {
       id: 15,
@@ -232,8 +249,8 @@ const LENS_DATA = {
       vd: 65.8,
       indexReference: "d",
       focalLengthMm: 73.51,
-      glass: "FK3 (Schott catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
-      role: "Rear positive element.",
+      glass: "FK3 (SCHOTT)",
+      role: "Low-dispersion positive rear element.",
     },
   ],
   surfaces: [
@@ -270,17 +287,24 @@ const LENS_DATA = {
   ],
   zoom: {
     stations: [
-      { focalLengthMm: 35.7, nominalFNumber: 3.57, label: "Wide", published: true, publishedFocus: [6], closeFocusM: 1.5337 },
-      { focalLengthMm: 40.130, nominalFNumber: 3.653, published: false, closeFocusM: 1.5304 },
-      { focalLengthMm: 44.892, nominalFNumber: 3.730, published: false, closeFocusM: 1.5269 },
+      {
+        focalLengthMm: 35.7,
+        nominalFNumber: 3.57,
+        label: "Wide",
+        published: true,
+        publishedFocus: [6],
+        closeFocusM: 1.5337,
+      },
+      { focalLengthMm: 40.13, nominalFNumber: 3.653, published: false, closeFocusM: 1.5304 },
+      { focalLengthMm: 44.892, nominalFNumber: 3.73, published: false, closeFocusM: 1.5269 },
       { focalLengthMm: 50, nominalFNumber: 3.8, published: true, publishedFocus: [6], closeFocusM: 1.5248 },
       { focalLengthMm: 54.637, nominalFNumber: 3.854, published: false, closeFocusM: 1.5243 },
       { focalLengthMm: 59.554, nominalFNumber: 3.903, published: false, closeFocusM: 1.5247 },
-      { focalLengthMm: 64.790, nominalFNumber: 3.952, published: false, closeFocusM: 1.5258 },
+      { focalLengthMm: 64.79, nominalFNumber: 3.952, published: false, closeFocusM: 1.5258 },
       { focalLengthMm: 70, nominalFNumber: 4, published: true, publishedFocus: [6], closeFocusM: 1.5271 },
       { focalLengthMm: 75.468, nominalFNumber: 4.049, published: false, closeFocusM: 1.5286 },
-      { focalLengthMm: 80.740, nominalFNumber: 4.093, published: false, closeFocusM: 1.5299 },
-      { focalLengthMm: 85.840, nominalFNumber: 4.134, published: false, closeFocusM: 1.531 },
+      { focalLengthMm: 80.74, nominalFNumber: 4.093, published: false, closeFocusM: 1.5299 },
+      { focalLengthMm: 85.84, nominalFNumber: 4.134, published: false, closeFocusM: 1.531 },
       { focalLengthMm: 90.795, nominalFNumber: 4.175, published: false, closeFocusM: 1.532 },
       { focalLengthMm: 95.628, nominalFNumber: 4.216, published: false, closeFocusM: 1.5328 },
       { focalLengthMm: 100.359, nominalFNumber: 4.257, published: false, closeFocusM: 1.5336 },
@@ -290,18 +314,25 @@ const LENS_DATA = {
       { focalLengthMm: 118.169, nominalFNumber: 4.445, published: false, closeFocusM: 1.5356 },
       { focalLengthMm: 122.467, nominalFNumber: 4.497, published: false, closeFocusM: 1.5359 },
       { focalLengthMm: 126.728, nominalFNumber: 4.549, published: false, closeFocusM: 1.5362 },
-      { focalLengthMm: 130.95, nominalFNumber: 4.6, label: "Tele", published: true, publishedFocus: [6], closeFocusM: 1.5364 },
+      {
+        focalLengthMm: 130.95,
+        nominalFNumber: 4.6,
+        label: "Tele",
+        published: true,
+        publishedFocus: [6],
+        closeFocusM: 1.5364,
+      },
     ],
   },
   focus: {
     closeFocusM: 1.5337,
-    keyframes: [0.0, 0.19, 0.37, 0.543, 0.707, 0.865, 1.0],
+    keyframes: [0, 0.19, 0.37, 0.543, 0.707, 0.865, 1.0],
     description:
-      "G1 moves 3.80 mm toward the subject for about 1.5 m, and G1 to G3 shift together toward the image by 0.5 to 1.2 mm to steady the field curvature. The patent prints these near spacings at five zoom settings. The maker's macro setting is not in the patent.",
+      "G1 moves 3.80 mm toward the subject to focus near 1.5 m, while G1, G2 and G3 shift together 0.50 to 1.20 mm toward the image to keep the field flat. The patent prints both movements at five zoom settings, where they focus at 1.52 to 1.54 m. The settings in between are calculated. The lens's 0.4 m macro setting at 135 mm is not in the patent and is not modeled.",
   },
   gaps: {
     "5": {
-      label: "D5",
+      label: "D5 (G1–G2)",
       values: [
         [1.162, 1.7968, 2.4309, 3.0732, 3.7144, 4.3647, 4.962],
         [4.1327, 4.7668, 5.4007, 6.0431, 6.685, 7.3363, 7.9327],
@@ -327,7 +358,7 @@ const LENS_DATA = {
       ],
     },
     "15": {
-      label: "D15 (to the iris)",
+      label: "D15 (G2–iris)",
       values: [
         [19.673, 19.673, 19.673, 19.673, 19.673, 19.673, 19.673],
         [17.8705, 17.8705, 17.8705, 17.8705, 17.8705, 17.8705, 17.8705],
@@ -353,7 +384,7 @@ const LENS_DATA = {
       ],
     },
     "21": {
-      label: "D21",
+      label: "D21 (G3–G4)",
       values: [
         [9.589, 9.5055, 9.422, 9.3375, 9.2532, 9.1676, 9.089],
         [8.3826, 8.2629, 8.1433, 8.022, 7.9008, 7.7779, 7.6653],
@@ -405,7 +436,7 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { fStops: [3.57, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7 },
+  aperture: { fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7 },
   projection: { kind: "rectilinear" },
   checks: { gapSagFrac: 0.97 },
   groups: [
@@ -414,7 +445,7 @@ const LENS_DATA = {
     { text: "G3", fromSurface: "STO", toSurface: "21" },
     { text: "G4", fromSurface: "22", toSurface: "29" },
   ],
-  doublets: [{ text: "D1", fromSurface: "1", toSurface: "3" }],
+  doublets: [{ text: "C1", fromSurface: "1", toSurface: "3" }],
   layout: { scFill: 0.6, yScFill: 0.5 },
 } satisfies LensDataV2Input;
 
