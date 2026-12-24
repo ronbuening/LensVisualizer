@@ -13,7 +13,7 @@ Current state from the data files: `npm run audit:sensor-stack -- --census` (add
 | `nikkor-z-50f18s` | WO 2019/220618 A1 calls FL a filter that can be inserted and removed and lists no sensor glass. Its owner is not stated. | A sibling publication or prosecution document that says where FL sits |
 | `laowa-180mm-f45-ultra-macro-apo`, `laowa-180mm-f45-ultra-macro-apo-af` | The plate stands 1 mm behind the last lens and 35.94 mm ahead of the image, yet the text calls it a filter to protect the sensor. | A teardown or a maker's drawing of the rear of the lens |
 | `canon-efm-28mm-f35-macro-is-stm` | A 1 mm plate 12.28 mm ahead of the image that the text never mentions. | A teardown of the lens |
-| `sigma-24mm-f14-art-dn`, `sony-sonnar-fe-35-f28-za`, `sony-fe-70-200mm-f4-g-oss` | No plate listed, and the last gap misses the prescription's own paraxial focus by −1.05, +0.47 and −0.81 mm, so nobody can say what it counts. | The source error behind the offset; see the image-plane census in [`sd-audit-queue.md`](sd-audit-queue.md) |
+| `sony-sonnar-fe-35-f28-za`, `sony-fe-70-200mm-f4-g-oss` | No plate listed, and as printed the last gap misses the prescription's own paraxial focus by +0.47 and −0.81 mm. The files are re-solved to focus, but nobody can say what the printed gap counts. | The source error behind the printed offset; see each lens's `*.audit.md` |
 
 `samyang-af-85mm-f14-ef` is resolved, but its source schedules the gap behind the plate with focus. A simulation refuses
 it, because that movement belongs to the lens drive and cannot be carried over to other glass by itself.

@@ -183,3 +183,29 @@ Coordinator follow-up, same day: `projection.fullFieldDeg` 25.52 → 26.4, so th
 (half-field 13.2°), the field Fig. 3's axis and Yongnuo's angle of view use; the field-value `Open:` line above is
 closed by this. The glass coverage pass's "Δnd ≤ 0.00042" is corrected in place to 0.00075 (S-FPL55 on G6).
 Engine EFL and f-number unchanged; `audit:surface` OK; field coverage reaches the corner.
+
+## 2026-12-24 — Image-plane consistency (re-solve)
+
+Back focus first, then the focus group GR2 at each printed object distance. Source: CN 220171327 U, Tables 1–2 and Fig. 2
+(PDF page 8).
+
+| Field | Before | After | Justification |
+| --- | --- | --- | --- |
+| S21 d (G10 to plate GL) | 11.5 mm (printed) | 11.532832 mm | Paraxial infinity focus |
+| X20 D10 / D15 | 9.460 / 5.728 mm | 9.389468 / 5.798532 mm | GR2 re-solved for 1127.602 mm; sum stays 15.188 mm |
+| MOD D10 / D15 | 5.903 / 9.285 mm | 5.761001 / 9.426999 mm | GR2 re-solved for 505 mm; sum stays 15.188 mm |
+| `focus.keyframes[1]` | 0.475755 | 0.476185 | X20's share of the new GR2 travel |
+| `source.errata` | also named the 0.033 mm residual | focal length and aperture only | Residual removed; entry stays `unresolved` |
+
+- Residual at infinity / X20 / MOD: +0.032832 / +0.096943 / +0.169641 mm → 0 (12.5 depths at infinity, f/1.49).
+- Why not kept: at infinity alone the real-ray best focus lay +0.004 mm (1.6 depths) from the printed plane, inside the
+  best-focus window. But Fig. 2 plots the d-line paraxial focus on the plane, so the source does not use a best-focus
+  plane, and both near rows failed the certified-conjugate audit (36 and 60 depths of focus against a limit of 25). They
+  pass now. Real-ray best focus at infinity lies −0.029 mm (10.9 depths) from the new plane.
+- EFL 58.0958 / 56.3929 / 54.6469 mm (58.0958 / 56.4281 / 54.7129 before; printed 58.066 / 56.400 / 54.687). Magnification
+  −0.0500 at X20 and −0.1096 at MOD. GR2 travel 6.785 → 6.926999 mm. S1 to image 94.998 → 95.030832 mm.
+- Close focus: MOD images at 0.60003 m object to image, so `closeFocusM` stays 0.6 and the slider's far end reads 60 cm
+  (61 cm before).
+- Aperture, image-circle, field-coverage and surface-probe audits are unchanged.
+
+Follow-ups: none.

@@ -7,13 +7,16 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * 11/9, 0.4 m, 0.1×, low-dispersion and high-index glass, no aspherical element listed); not a factory prescription.
  * R, d, nd and νd follow Table 1 as printed (nd to three decimals). The table has no row 11: the cemented G6/G7 pair
  * runs from row 10 to row 12, and no surface is missing. Row 14 is the stop. The 2 mm plate at rows 23–24 (nd 1.517,
- * νd 64.2), with its 12.5 mm and 1 mm gaps, is kept as a rear plate. The rounded table traces to 32.637 mm.
+ * νd 64.2), with its 12.5 mm (re-solved, below) and 1 mm gaps, is kept as a rear plate. The rounded table traces to 32.637 mm.
  * The printed indices are rounded catalog values: with the five-decimal indices of the labelled glasses, a Coddington
  * trace reproduces Fig. 3's tangential and sagittal field within about 1 µm at every field (corner −90 / −73 µm);
  * with the printed ones the corner tangential field is −46 µm, chiefly because G3's 1.772 stands for 1.7725.
  * The stop is sized from the entrance-pupil radius 11.1999 mm printed on Fig. 2 (F/1.457; iris radius 9.604 mm, not
- * printed), not from the header's F/1.4. The printed 1 mm image gap is kept; the paraxial focus lies 0.062 mm behind
- * it at infinity, 0.096 mm at X20 and 0.141 mm at MOD.
+ * printed), not from the header's F/1.4.
+ * Image plane re-solved for paraxial focus (LENS_DATA_SPEC Image-Plane Consistency): S22 d 12.5 -> 12.561687 mm
+ * (offset +0.061687 -> 0), then GR2 at the printed object distances: X20 d14 / d18 8.396 / 5.014 -> 8.323619 / 5.086381,
+ * MOD 5.312 / 8.098 -> 5.157977 / 8.252023 mm. Fig. 2 plots its d-line paraxial focus within 0.003 mm of the image
+ * plane; the three-decimal indices account for about half of the infinity offset.
  * Semi-diameters are not printed. They are estimated from Fig. 1, which is drawn to scale: 21.50 px/mm at 400 dpi
  * from S1 to the image (95.0 mm), with S1–S13 and S1–S22 within 0.2%, and the S2 and S13 cap ends read alike from
  * their axial and radial positions within 1%. G1 17.5, G5 16, G6 13.5, G8 10.5, G9 13.5, G10 14 and G11 13.5 mm agree
@@ -334,7 +337,7 @@ const LENS_DATA = {
     {
       "label": "22",
       "R": -1000,
-      "d": 12.5,
+      "d": 12.561687, // printed 12.5; re-solved for paraxial focus
       "sd": 13.5
     }
   ],
@@ -346,7 +349,7 @@ const LENS_DATA = {
     ],
     "keyframes": [
       0,
-      0.5325856320096998,
+      0.531157,
       1
     ],
     "conjugates": [
@@ -355,17 +358,17 @@ const LENS_DATA = {
         "keyframe": 1,
         "objectDistanceMm": 623.757,
         "distanceReference": "first-surface",
-        "source": "CN 220137479 U, Table 2, X20 object distance, read from the first surface"
+        "source": "CN 220137479 U, Table 2, X20 object distance, read from the first surface; printed d14 / d18 8.396 / 5.014 mm re-solved to 8.323619 / 5.086381 mm for paraxial focus there"
       },
       {
         "zoomStation": 0,
         "keyframe": 2,
         "objectDistanceMm": 305,
         "distanceReference": "first-surface",
-        "source": "CN 220137479 U, Table 2, MOD object distance, read from the first surface"
+        "source": "CN 220137479 U, Table 2, MOD object distance, read from the first surface; printed d14 / d18 5.312 / 8.098 mm re-solved to 5.157977 / 8.252023 mm for paraxial focus there"
       }
     ],
-    "description": "PUBLISHED inner focus: CN 220137479 U, Table 2 prints d14 and d18 at infinity, at X20 (object at 623.757 mm, 1:20) and at the minimum distance MOD (305 mm): d14 11.910 → 8.396 → 5.312 and d18 1.500 → 5.014 → 8.098 mm. The first group, the iris and the rear group stay fixed; the two-element second group (G8–G9) moves 6.598 mm toward the object. The object distances are read from the first surface: 305 mm plus the 95 mm track gives 400 mm object to image at about 0.1×, matching Yongnuo's 0.4 m minimum focus and 0.1×. The image plane stays at the printed 1 mm behind the cover plate. Intermediate positions interpolate the gaps linearly. The iris keeps its infinity f/1.46 diameter."
+    "description": "PUBLISHED inner focus: CN 220137479 U, Table 2 prints d14 and d18 at infinity, at X20 (object at 623.757 mm, 1:20) and at the minimum distance MOD (305 mm): d14 11.910 → 8.396 → 5.312 and d18 1.500 → 5.014 → 8.098 mm. The X20 and MOD gaps are re-solved for paraxial focus at those distances: d14 8.323619 and 5.157977, d18 5.086381 and 8.252023 mm. The first group, the iris and the rear group stay fixed; the two-element second group (G8–G9) moves 6.752023 mm toward the object. The object distances are read from the first surface: 305 mm plus the 95.06 mm track gives 400 mm object to image at about 0.1×, matching Yongnuo's 0.4 m minimum focus and 0.1×. The image plane stays at the printed 1 mm behind the cover plate. Intermediate positions interpolate the gaps linearly. The iris keeps its infinity f/1.46 diameter."
   },
   "gaps": {
     "STO": {
@@ -373,8 +376,8 @@ const LENS_DATA = {
       "values": [
         [
           11.91,
-          8.396,
-          5.312
+          8.323619, // printed 8.396; re-solved for paraxial focus at 623.757 mm
+          5.157977 // printed 5.312; re-solved for paraxial focus at 305 mm
         ]
       ]
     },
@@ -383,8 +386,8 @@ const LENS_DATA = {
       "values": [
         [
           1.5,
-          5.014,
-          8.098
+          5.086381, // printed 5.014; re-solved with d14
+          8.252023 // printed 8.098; re-solved with d14
         ]
       ]
     }

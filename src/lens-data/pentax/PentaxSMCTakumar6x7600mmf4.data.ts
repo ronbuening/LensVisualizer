@@ -9,9 +9,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * associated with the SMC Takumar 6x7 600mm f/4 by its architecture (Pentax's table lists 5 groups, 6 elements), by its
  * designers and by the barrel length. It is not a confirmed factory prescription.
  *
- * The image plane is the printed L × 6 = 445.2 mm from the first vertex, which gives the 174.0 mm last gap; the patent
- * prints no back focus. Table 1 computes to L = 74.166, so the 0.20 mm between this plane and the paraxial focus at
- * 173.80 mm is rounding of the printed L.
+ * Image plane re-solved for paraxial focus (LENS_DATA_SPEC Image-Plane Consistency): S11 d 174.0 -> 173.796683 mm
+ * (offset -0.203317 -> 0). The patent prints no back focus, only the distance L = 74.2 (445.2 mm at × 6) from the first
+ * vertex to the focal plane. Table 1 computes to L = 74.166, so the difference is rounding of the printed L.
  *
  * The patent prints no iris position, and its Table 2 Seidel coefficients reproduce with the pupil at r1, so they do not
  * fix one. The stop is inferred at the midpoint of the 20.0 gap between L3 and L4, and its radius follows from F/4. All
@@ -221,7 +221,7 @@ const LENS_DATA = {
     {
       "label": "11",
       "R": -878.814,
-      "d": 174.0,
+      "d": 173.796683, // 174.0 from the printed L = 74.2 x 6; re-solved for paraxial focus
       "sd": 29.7
     }
   ],

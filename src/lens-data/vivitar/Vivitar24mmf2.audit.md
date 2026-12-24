@@ -158,3 +158,18 @@ Open:
 
 - PhotonsToPhotos Optical Bench lists "Vivitar 24mm f2 Compact", US 4,258,980, Example 1: the same patent and example as this model. This validates the choice of source; it is not a maker confirmation.
 - The lens is classed as a production match in the Lens Library.
+
+## 2026-12-24 — Image-plane consistency (kept as best-focus plane)
+
+No optical value changed; the data-file header records the rule (LENS_DATA_SPEC Image-Plane Consistency).
+
+| Quantity | Value |
+| --- | --- |
+| Paraxial offset at infinity | +0.165582 mm (35.2 depths at f/2) |
+| Real-ray axial best focus | −0.031 mm (6.5 depths) |
+| S16 d (back focus) | 38.16 mm, as printed (US 4,258,980 A, Table 1: 1.59 × 24) |
+
+This agrees with the 2026-11 zonal check above, which put the printed plane at the zonal best focus. EFL 24.007581 mm is
+unchanged.
+
+Follow-ups: none.

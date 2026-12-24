@@ -7,6 +7,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 // The patent prints the asphere coefficients without the sag equation; the standard even-asphere form (conic 1 + K)
 // reproduces its spherical-aberration plot (Fig. 2).
 // The camera-side plate GL (2.5 mm, 14.08 mm air before it, 1.00 mm to the image) is the patent's own rear train.
+// Image plane kept as a best-focus plane (LENS_DATA_SPEC Image-Plane Consistency): paraxial offset
+// -0.095 mm (20.1 depths); real-ray axial best focus -0.004 mm (0.8 depths); Figs. 2 and 3 plot the d-line paraxial
+// focus about 0.105 mm ahead of the same plane.
 // Semi-diameters are inferred (the patent prints none), not factory dimensions: estimated from Fig. 1 (20.9 px/mm at
 // 300 dpi from the vertex span) and floor-checked by real-ray trace. G11 is drawn as a square blank, so its concave
 // rear cap ends at 13.0 mm with a land out to 14.3 mm (rimExtensionSd). G14 and G15 also clear the real F/2.00

@@ -15,7 +15,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * IMAGE PLANE: the last gap is the printed BFL, 1.59 x 24 = 38.16 mm. The paraxial back focus of the printed
  * prescription is 38.326 mm (1.5969 normalized). The printed plane lies 0.166 mm inside it, at the zonal best focus
- * of the undercorrected spherical aberration (-0.18 to -0.21 mm between the 0.5 and 0.85 zones), so it is kept.
+ * of the undercorrected spherical aberration (-0.18 to -0.21 mm between the 0.5 and 0.85 zones), so it is kept as a
+ * best-focus plane (LENS_DATA_SPEC Image-Plane Consistency): paraxial offset +0.166 mm (35.2 depths); real-ray axial
+ * best focus -0.031 mm (6.5 depths at f/2).
  *
  * STOP (inferred): Figure 1 draws the iris between L4 and L5 without a station; the 3.72 mm air space S4 is split
  * into two 1.86 mm halves. The stop radius is derived from the stated f/2.
