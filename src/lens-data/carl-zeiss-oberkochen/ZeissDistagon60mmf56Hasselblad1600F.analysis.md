@@ -54,13 +54,13 @@ A dense crown with a much stronger front than rear face. It almost cancels the p
 ### LIII and LIV — Cemented pair ahead of the iris
 
 - **LIII, biconvex positive.** nd = 1.62045, νd = 38.0. Hoya F9 equivalent. f = +18.43 mm in air. Its front face has the strongest converging power of any surface in the lens.
-- **LIV, biconcave negative.** nd = 1.72342, νd = 38.0. Hikari J-BASF8 equivalent. f = −13.75 mm in air. Its rear face, r7 = +13.02 mm, has the strongest diverging power.
+- **LIV, biconcave negative.** nd = 1.72342, νd = 38.0. Sumita BASF8 equivalent. f = −13.75 mm in air. Its rear face, r7 = +13.02 mm, has the strongest diverging power.
 
 The patent prints the same Abbe number for both glasses. The cemented surface therefore works mainly through the index step of 0.10 and adds little colour correction.
 
 ### LV and LVI — Cemented pair behind the iris
 
-- **LV, biconcave negative.** nd = 1.60140, νd = 38.3. No close catalog equivalent. f = −18.63 mm in air.
+- **LV, biconcave negative.** nd = 1.60140, νd = 38.3. Schott F14 equivalent (discontinued). f = −18.63 mm in air.
 - **LVI, biconvex positive.** nd = 1.63854, νd = 55.5. Sumita K-SK18 equivalent. f = +14.90 mm in air.
 
 Here the flint and crown are 17 units apart in Abbe number, so this pair does correct colour. LVI supplies most of the converging power behind the iris. Its rear face, r10 = −21.86 mm, is the second strongest converging surface.
@@ -82,15 +82,15 @@ Claim 1 secures the back focus while keeping distortion tolerable. Claims 2 and 
 
 ## Glass Identification and Selection
 
-The patent prints d-line indices and Abbe numbers without glass names or a supplier. Five of the six pairs match a modern catalog glass to 0.00001 in nd and 0.1 in νd. Those glasses supply the dispersion curves used here. They are equivalents and say nothing about the melts Zeiss used.
+The patent prints d-line indices and Abbe numbers without glass names or a supplier. All six pairs match a catalog glass to 0.00001 in nd and 0.1 in νd. Those glasses supply the dispersion curves used here. They are equivalents and say nothing about the melts Zeiss used. F14, the equivalent for LV, is no longer in Schott's catalog. A [legacy glass library](https://github.com/dinosauria123/Koko) lists it, at nd 1.60140 and νd 38.2.
 
 | Element | nd / νd | Equivalent |
 | --- | --- | --- |
 | LI | 1.55232 / 63.5 | N-PSK3 (Schott) |
 | LII | 1.62299 / 58.1 | BACD15 (Hoya) |
 | LIII | 1.62045 / 38.0 | F9 (Hoya) |
-| LIV | 1.72342 / 38.0 | J-BASF8 (Hikari) |
-| LV | 1.60140 / 38.3 | None. The nearest, F5, differs by 0.002 in nd |
+| LIV | 1.72342 / 38.0 | BASF8 (Sumita) |
+| LV | 1.60140 / 38.3 | F14 (Schott, discontinued) |
 | LVI | 1.63854 / 55.5 | K-SK18 (Sumita) |
 
 ## Focus Mechanism

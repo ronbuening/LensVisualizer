@@ -51,7 +51,7 @@ All surfaces clear one another. The rims pass the full f/5.6 beam on the axis. T
 
 Between these positions the paraxial image stays within 0.018 mm of the film. None of them is recorded as a published state.
 
-- **Glass.** The patent names no glass. Catalog minus patent differences are: N-PSK3 (Schott) for LI, 0.00000 in nd and −0.04 in νd; BACD15 (Hoya) for LII, 0.00000 and +0.02; F9 (Hoya) for LIII, 0.00000 and +0.09; J-BASF8 (Hikari) for LIV, 0.00000 and +0.03; K-SK18 (Sumita) for LVI, 0.00000 and 0.00. LV has no close equivalent, since F5 is 0.0020 higher in nd. Its dispersion is estimated from the printed pair. For LIV, Hoya BAFD8, Ohara S-BAH28 and Sumita BASF8 fit the printed pair equally well. J-BASF8 lies between the first two in blue dispersion.
+- **Glass.** The patent names no glass. Catalog minus patent differences are: N-PSK3 (Schott) for LI, 0.00000 in nd and −0.04 in νd; BACD15 (Hoya) for LII, 0.00000 and +0.02; F9 (Hoya) for LIII, 0.00000 and +0.09; BASF8 (Sumita) for LIV, 0.00000 and −0.03; F14 (Schott, discontinued) for LV, 0.00000 and −0.07; K-SK18 (Sumita) for LVI, 0.00000 and 0.00. F14 is no longer in Schott's catalog. A [legacy glass library](https://github.com/dinosauria123/Koko) lists it, and its formula there gives 1.60140 and 38.23. For LIV, Hikari J-BASF8, Hoya BAFD8 and Ohara S-BAH28 fit the printed pair equally well but disperse blue light more, with P_g,F of 0.583, 0.582 and 0.584. BASF8 has 0.578. Schott's BaSF51, the type Cavina names for this element, also has 0.578 in that library, at 1.72373 and 38.1.
 
 ## Product Identification
 
@@ -80,11 +80,14 @@ The mount, the 6 × 6 cm format, the f/5.6 to f/22 range and the 0.5 m close foc
 - The lens had been held at infinity. The calculated whole-lens focus positions to 0.5 m were added.
 - A 65° field limit, 32.5° to each side, was removed because it stopped short of the frame corner. An image circle of 80.6 mm was also removed. It was the diagonal of a 57 × 57 mm frame, not a published diameter.
 - The image plane was already at the printed back focus and did not change. No radius, thickness, index or Abbe number changed.
+- 2026-12-24 review:
+  - The glass equivalent for LIV changed from Hikari J-BASF8 to Sumita BASF8. Its blue dispersion agrees with Schott's BaSF51, and J-BASF8's is higher.
+  - LV had no glass equivalent and its dispersion was estimated. It now uses Schott's discontinued F14, which a legacy glass library lists at 1.60140 and 38.23. The question about its glass was removed.
+  - With both changes, paraxial focus at the g line moves from 0.07 to 0.09 mm ahead of d-line focus, and lateral colour at g in the frame corner falls from 2.1 to 0.4 µm.
 
 ## Remaining Questions
 
 - Which example, if either, was built? A Zeiss data sheet with the element spacings or the back focus would settle it.
 - How does the lens focus? No source consulted here describes the movement.
 - What are the filter size and the number of iris blades? Cavina gives a 54 × 0.75 mm internal front thread and a 57 mm push-on cap, but no filter size.
-- Which glass was used for LV? No catalog glass matches its printed pair closely.
 - Was the lens introduced in 1953 or 1954? One of Cavina's articles gives 1953 and the other dates the design to 1954, the year on Zeiss's section.
