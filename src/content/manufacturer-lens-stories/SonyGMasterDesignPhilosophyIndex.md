@@ -56,6 +56,7 @@ Sony's corporate interview [Pioneering the Future with Optical Elements](https:/
 
 - [FE 200–600mm F5.6–6.3 G OSS](https://www.sony.jp/ichigan/a-universe/g-lens/001/) (Japanese, 2020-03-18) is the only installment of a G Lens counterpart to the G Master series. The optical designer explains the internal zoom and how the aberrations were corrected with the [1.4× teleconverter](/teleconverters/sony-14x-teleconverter-sel14tc) and [2× teleconverter](/teleconverters/sony-2x-teleconverter-sel20tc) in mind. The lens is not in the catalog.
 - [α77 and α65 developer interview, part 5](https://www.sony.jp/ichigan/community/interview/A77A65/index05.html) (Japanese) covers the [DT 16–50mm F2.8 SSM](/lens/sony-dt-16-50mm-f28-ssm). The planner and lens designer explain why the zoom starts at 16mm and what that cost in edge illumination and field curvature. The [Vario-Sonnar T\* DT 16–80mm F3.5–4.5 ZA](/lens/sony-vario-sonnar-t-dt-16-80-f3-5-4-5-za) is named as the existing alternative.
+- [αレンズ Technical Lab](https://www.sony.jp/ichigan/tech-lab/) (Japanese) has two features on the A-mount lenses. _The G Spirit_ interviews the [designers](https://www.sony.jp/ichigan/tech-lab/2-2.html), [quality testers](https://www.sony.jp/ichigan/tech-lab/2-3.html) and [assemblers](https://www.sony.jp/ichigan/tech-lab/2-4.html) of the G lenses, and the [plant tour](https://www.sony.jp/ichigan/tech-lab/1-1.html) follows production at Minokamo.
 
 ## Cyber-shot RX Lens Developer Interviews
 
