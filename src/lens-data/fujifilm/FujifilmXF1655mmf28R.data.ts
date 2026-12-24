@@ -513,9 +513,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom lens fields ── */
     /* (moved from nominalFno) ── Aperture configuration ── */
     stations: [
-      { focalLengthMm: 16.492, nominalFNumber: 2.88, closeFocusM: 0.3, label: "Wide (16mm)" },
-      { focalLengthMm: 31.059, nominalFNumber: 2.74, closeFocusM: 0.3 },
-      { focalLengthMm: 53.436, nominalFNumber: 2.89, closeFocusM: 0.4, label: "Tele (55mm)" },
+      { focalLengthMm: 16.492, nominalFNumber: 2.88, closeFocusM: 0.3, published: true, label: "Wide (16mm)" },
+      { focalLengthMm: 31.059, nominalFNumber: 2.74, closeFocusM: 0.3, published: true },
+      { focalLengthMm: 53.436, nominalFNumber: 2.89, closeFocusM: 0.4, published: true, label: "Tele (55mm)" },
     ],
     step: 0.004,
   },
