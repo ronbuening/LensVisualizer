@@ -1,43 +1,89 @@
-# Original Zeiss Arriflex Distagon35mm f/1.2 T1.4 — E5 private infinity candidate
+# CARL ZEISS DISTAGON 35mm T1.4 (ARRIFLEX) — Audit Log
 
-Scoped provisional integration candidate for the early T1.4 Super Speed, catalog311-127, not an independently certified factory prescription or a laterT1.3 alias. One canonical model: ZeissArriflex35_E5.import.json/.data.ts. E6/E7 are comparison-only source alternatives, not extra lens candidates. Infinity only; the brochure's15inch minimum is not simulated.
+## Source
 
-## Source custody and identity
+[US 4,089,591 A, _Extremely High Speed Objective_](https://patents.google.com/patent/US4089591A/en), by Erhard Glatzel and Heinz Zajadatz, was filed March 22, 1976 as application 669,265, with German priority 2512797 of March 22, 1975, and granted May 16, 1978. The front page names Carl Zeiss Stiftung, Oberkochen, as assignee; the source record uses Carl-Zeiss-Stiftung.
 
-The supplied owner-only source packet1GoyzZOXUAewUE-6amLcTyYSGzDB4As5Z was fully downloaded:5,069,290bytes SHA1878348dc7f979ccb0d71fe22c18c5b380af138e89b55a897851ad1df707f861;15unique members/14payload hashes/CRC verified. Original US4089591 pages12–15 were actually opened and read, including E5s12=.606421, E5asphereR4=−51.95926 (not E3−51.95935), coefficienttable and total-sag equation. Original ARRI brochure was opened; its text explicitly specifies earlyT1.4,8/6,one aspheric lens, frontf1.2 engraving, and HeavyDuty steel BayonetLock mounting for35BL/35-2C/B. The current taxonomy lacks that precise mount, so the catalog mount field is omitted rather than falsely assigning Standard orPL. Source manufacturer/date scope is retained; no optical equivalence to laterT1.3 is claimed.
+The model is Example 5. Its table runs from column 10 to column 12 and refers to Fig. 5. Claim 7 (columns 22–24) repeats it. The asphere equation is in column 14 and the coefficients are in column 15.
 
-The existing source packet retains every original and derivative byte. This compact candidate includes both original PDFs, signed-page rasters, original optical section and original comparison inputs. Redundant parent overlay images and the large page2raster remain in that source checkpoint; their exact hashes and custody are listed separately. No claim that omitted duplicate renders are inside this archive.
+[ARRI Technical Data Sheet 637AF375](https://www.pacificrimcamera.com/rl/01386/01386.pdf) gives the production specification and the lens section used for the rims and the iris. The sheet carries no date.
 
-Independent replay of the supplied common-scale comparison gives axial residuals E5.634px/E6 2.343/E7 1.886 across14vertices; these all14points fit the common scale/offset, so they are fit residuals, not held-out axial errors. A separate endpoint-only fit in this pass uses only first/last vertices:12held-out axial RMS E5.906px/E6 2.747/E7 2.231. The84off-axis local edge samples give .754/1.584/1.723px with that endpoint-only registration. Local nearest-edge ambiguity/low-resolution artist outline remains; no local group or surface shifts. Both comparisons favorE5, without establishing exact production melts or dimensions.
+## Transcription Check
 
-Current main/registry, currentopenPR exact patent/priority/catalog/variant queries and live catalog show no exact model; ContarexDistagon35 is distinct.156available localZIPs/53,303textmembers with plain and punctuated patent/variant aliases have no exact hit. Complete directCheckpoints filename inventory finds only the source packet. This does not inspect every remote genericZIP payload or exhaust parentroom delivery history; any later exact recovered delivery must be reconciled before counting again.
+All 14 radii with their signs, the 13 non-zero thicknesses and spacings, the 8 index and Abbe-number pairs, the back focus and the aspheric coefficient agree with the page images at the scale factor of 35. Claim 7 agrees with the table. The two zero spacings in the table, between L3a and L3b and between L5 and L6, are the cemented surfaces.
 
-## Literal prescription and exact asphere conversion
+The patent prints the complete surface depth P = c1·H² + c2·H⁴ with c1 = 1/(2·R4) and c2 = −1.1482254 for Example 5. K = −1 and A4 = c2/35³ = −2.6780767 × 10⁻⁵ reproduce that equation exactly. A spherical base (K = 0) with the same A4 would not.
 
-All signed E5powered rows and distances are preserved at scale35. Matrix EFL34.9997091567mm; derivedBF25.1243213839 vs signed25.1244mm, residual−.078616µm. Both cemented contacts are preserved:8glass bodies/6groups. Native aperture remains source headerf1.24, distinct from TableIIintendedf1.23 and retailf1.2/T1.4. No forced opening or inferred transmission calibration.
+Example 3 has nearly the same rear section but prints R4 = −51.95935. Example 5 prints −51.95926, which is the value used.
 
-The original p14 defines TOTAL sag P=c1H²+c2H⁴+c3H⁶+c4H⁸+c5H¹⁰, with c1=1/(2R). E5p15 gives c2=−1.1482254, higher termszero in normalized units. Runtime S8 uses R−1818.5741mm,K−1,A4−2.6780767346938775e−5mm⁻³,A6=0. Thus the base is pure quadratic, not a sphere with added polynomial.129independent source-normalized sag samples exactly match runtime: maxerror3.33e−16mm, slopeerror2.78e−17. No double-addition of spherical higher orders.
+The heading of Example 5 and claim 7 give f/1.24; Table II prints f/1.23 for the same example. The model uses f/1.24.
 
-## Iris, physical extents and field
+## First-Order Check
 
-Iris marker estimatez53.4927149mm:4.6758349afterS7 and2.4923401beforeS8 within signed centralair7.168175mm. Paraxial f1.24 gives physical iris radius11.5193504mm. Endpoint-only drawing registration changes that marker estimate by~.175mm; the existing seat is within raster uncertainty and is not retuned. Iris is circular in this model, not a claim about manufactured blade geometry. Source clear apertures/stop diameter are not tabulated.
+| Quantity at infinity                | Patent, ×35           | Model                                 |
+| ----------------------------------- | --------------------- | ------------------------------------- |
+| Focal length                        | 35 mm                 | 34.9997 mm                            |
+| Aperture                            | f/1.24                | f/1.240                               |
+| Back focus                          | 25.1244 mm (0.71784 F) | 25.1243 mm paraxial, 25.1244 mm used |
+| First to last glass surface         | 76.53 mm (sum)        | 76.53 mm                              |
+| First glass surface to image        | 101.66 mm (sum)       | 101.66 mm                             |
+| Full field                          | 45.5°                 | 45.5°                                 |
+| Power ratio Q                       | 1.79905               | 1.79904                               |
+| Power of air lens δ                 | 1.50363 Φ             | 1.50364 Φ                             |
+| Power of air lens α                 | 0.06756 Φ             | 0.06756 Φ                             |
 
-All SDs are estimates from the maker section. E5 per-face radii are[23.56,20.15,20.15,18.6,18.6,18.6,17.05,12.09,12.1,12.1,13.02,13.02,13.02,13.33]mm. Treating the larger illustrated outer extents at S9/S10 as uniform powered spherical caps initially fails the default gap guard: at12.7mm shared radius,5.6130mm sag fills98.61% of signed5.692085mm air. It would exceed the authorized97%ceiling; no such override is used. Conservative12.1mm powered caps fit the source sketch's uncertain rim/edge distinction and leave.621027mm actual air,89.09%intrusion under the default90%guard. This is estimated clear geometry, not certified production clearance. No gap-sag override, hidden render trim, glass change or aperture re-tuning. Only64of26,928samples first clip on these two faces, so they cannot explain the large overall vignette; all axial samples pass.
+On the axis at f/1.24 the traced rays cross within 0.03 mm of the paraxial focus: +0.023 mm at the edge of the pupil and −0.027 mm at 0.85 of its radius.
 
-The actual brochure explicitly supports18×24mm full aperture, with quoted41°Academy/45°full diagonals. The model retains source45.5°full field and separately tests the platform22×16cine crop (13.60147mmcorner, model21.52599°half-angle) and actual18×24fullgate (15mmcorner,23.58423°). Circle30mm records the latter coverage; this is not36×24stills or a modernSuper35 substitution. Quoted angles and computed gate angles differ and are not forced to agree by changing optics. Source22.75°half-field and a23.75°overscan were also tested. No hidden field trim.
+The surfaces stay clear of each other. The iris alone limits the axial beam: the widest marginal ray in the front section is 19.26 mm at surface 3, inside its 20.35 mm rim. The chief ray reaches the 13.6 mm corner of the 22 × 16 mm frame at 21.5° without obstruction, so the format is fully covered. Geometric transmission at f/1.24 is 100 % on the axis, 95 % at 8.1°, 77 % at 13.5° and 39 % at 21.5°.
 
-## Measured ray/performance validation
+## Values Not Printed in the Patent
 
-68angles×2apertures×198stop-area samples=26,928native ray traces.23,329accepted,3,599explicitrimclips,zero failed/unaimed native traces; all136chiefs pass. Independent analytic sphere/plane intersections plus a separate Newton solution of polynomial TOTAL sag and its analytic normal reproduce all23,329accepted paths:zero mismatches,maxposition4.17e−13mm/maxdirection8.22e−15. Complete native launch records are losslessly compressed in this archive. The267cap-free noBracket misses are all already clipped by a declared aperture at or before the failing surface; none belongs to the accepted beam. Detailed classification is preserved, not erased or called an all-uncapped pass. Exact production clear apertures and illumination remain unmeasured.
+- **Clear semi-diameters.** The patent gives none and says its diagrams are not necessarily to scale. All rims are read from ARRI's section, whose scale is set by the fourteen surface vertices; one reading is good to about 0.07 mm. The drawn curves of surfaces 2, 7 and 9 end at 22.2, 13.0 and 11.7 mm. Flat edges continue to 23.7, 14.8 and 13.2 mm and are modeled as opaque lands.
+- **Iris position.** The patent gives only the central space s34 = 0.204805 F (7.168 mm). ARRI's section draws the iris 4.68 mm behind surface 7. The remaining 2.488 mm keeps the printed sum.
+- **Iris radius.** It follows from f/1.24 and is 11.52 mm. The drawn opening is 11.74 mm.
+- **Focus.** The patent prints no near state and names no focusing group. The whole lens is moved 4.20 mm for 0.381 m from subject to film, at a magnification of −0.120. The four near positions are calculated. Between them the paraxial focus stays within 0.02 mm of the film plane. None is marked as published.
+- **Dispersion.** The glass names are catalog equivalents of the printed values. Catalog minus printed differences in nd and νd:
 
-Axis passage198/198 at bothf1.24/f2.8, D8016.69/2.37µm.22×16corner passage73/198 and190/198, D8042.51/11.90µm. At signed22.75°edge passage63/198 and175/198, D8083.50/22.64µm. Full18×24corner passage53/198 and161/198, D8087.39/33.12µm. Heavy estimated wide-open edge falloff is explicit; stop-area sample fractions are not relative illumination measurements. First clips are declared source-inferred rims, with no chief loss. No arbitrary widening to improve those numbers.
+| Elements        | Catalog glass      |       Δnd |   Δνd |
+| --------------- | ------------------ | --------: | ----: |
+| L1              | N-SSK8 (SCHOTT)    |  +0.00001 | +0.05 |
+| L2, L3a, L6, L7 | K-LaSFn16 (SUMITA) |  −0.00001 | +0.05 |
+| L3b             | SF1 (SCHOTT)       |   0.00000 | −0.01 |
+| L4              | LLF1 (SCHOTT)      |   0.00000 |  0.00 |
+| L5              | PBH25 (OHARA)      |   0.00000 | +0.16 |
 
-All12reference-d-line diffractionMTFfields converge:3image radii×2apertures×2frame cases (22×16 and18×24), zero failed/unresolved in-beam rays. At40lp/mm axis .6153 open/.9069 atf2.8;22×16cornerS/T .3410/.3081 open and .7361/.6603 atf2.8;full18×24corner .1067/.02865 open and .1548/.1176 atf2.8. Fullgate performance is weaker and remains visible. Real axial working cone f1.29697 vs nominal/paraxial1.24, andf2.82412 vs2.8; no axial vignetting. These are calculated monochromatic circular-pupil results, not factoryMTF, measured transmission/T1.4 or polychromatic parity.
+N-LAF21 (SCHOTT) lies 0.00031 below the printed index of the four positive elements, so the closer SUMITA glass is used. L5 is a near match: its Abbe number differs slightly more than the 0.15 accepted for an exact one.
 
-## Application acceptance and disposition
+## Product Identification
 
-Pinned main3a508702fe92c90f19355d39c92224dbaa3b77c8. E5strictgeometry, exactJSON/TS parity and strictTypeScript pass. Five relevant project suites/401tests pass. Genuine local desktop1440/compact390 Builder import, exactJSONexport and reload pass for the final metadata; focus control disabled. E6comparison also validates with its estimatedcaps; E7source/rims combination does not and is never called qualified. No engine, schema, catalog or tracked repo modification; no publicsite import.
+The link to the Distagon 35mm T1.4 is strong on layout. ARRI states eight elements in six groups with one aspheric lens, T1.4 to T11, a 45° diagonal field at full aperture and focusing to 15 inches; its photograph shows the ring engraved 1:1.2. Only Examples 5, 6 and 7 have eight elements in six groups.
 
-Scoped provisional originalT1.4 E5 infinity integration candidate. Retail exact prescription/melts, factory iris/rims, measured vignette/Tstop, finite15inch motion and laterT1.3equivalence remain unverified. Preserve source f1.24, BF, aperture estimates and field caveats. Parent owns batch/release eligibility and delivery; no standalone delivery or public actions in this task.
+Compared at 35 mm with ARRI's section, the fourteen vertices of Example 5 lie 0.16 mm RMS from the drawing, with a worst case of 0.41 mm. The next example with the same construction, Example 6, lies 0.56 mm away. Example 8 comes to 0.27 mm but has only seven elements.
 
-Primary source URLs: https://patentimages.storage.googleapis.com/21/ba/f0/d69c99f48a2f8b/US4089591.pdf ; https://www.pacificrimcamera.com/rl/01386/01386.pdf .
+The drawing differs from Example 5 in three places: the cemented surface of the front doublet (radius near −158 mm, patent −498 mm), the front radius (near 171 mm, patent 272 mm) and the center thickness of the fourth element (1.3 mm, patent 1.83 mm). The model is not claimed to be identical to the production lens. No source was found that names this patent for the lens.
+
+Nine iris blades come from [CineLensWiki](https://www.cinelenswiki.com/_export/xhtml/lens:zeissb_speeddistagon35mmt1.4) and [The Cine Lens](https://thecinelens.com/2016/08/24/whats-in-a-name-a-guide-to-zeiss-super-speeds/). The marketed f/1.2 is the ring engraving. T1.4 is a transmission value and appears only in the name and the text. The mount is the ARRI bayonet that the data sheet names.
+
+The Distagon 35mm f/1.4 for still cameras is a different prescription, from US 3,915,558 Example 8.
+
+## Corrections, 2026-12-23
+
+- The name, key, subtitle and specifications were replaced by the product name and the patent designation. The lens is publicly listed.
+- The estimated rims were replaced by readings from ARRI's section. The rim of surface 7 was 17.05 mm, although the drawn curve ends at 13.0 mm. The rim of surface 4 was 18.6 mm and cut the f/1.24 axial beam, which needs 19.06 mm.
+- The flat edges of L1, L3b and L4 were added.
+- The iris moved by 0.004 mm, to 4.68 mm behind surface 7.
+- The 30 mm image circle was removed. It is not published, and the 18 × 24 mm corner needs 23.6°, beyond the printed 22.75°. The format is the 22 × 16 mm cine frame.
+- Calculated focus positions were added; the earlier version stopped at infinity.
+- The mount, the nine blades, the T11 limit and the 15-inch focusing distance were added from the sources above.
+- Catalog glass names, element shapes, roles and focal lengths were added, with the patent's names L1 to L7 and its components A, B, M and RG.
+- The f/1.23 of Table II was listed as an open source error. It affects no prescription value and is now only described above.
+
+No printed radius, thickness, index, Abbe number or aspheric coefficient was changed.
+
+## Remaining Questions
+
+- The production prescription is unknown where ARRI's section departs from Example 5.
+- ARRI's sheet lists coupled moving elements among the techniques of the series. Whether the 35 mm uses them is not documented.
+- CineLensWiki gives 14 inches for the closest focus; ARRI gives 15.
+- The makers of the glasses and the way the asphere is made are not documented by ZEISS or ARRI.
+- The release year 1974 rests on CineLensWiki alone; The Cine Lens says mid-1970s.
