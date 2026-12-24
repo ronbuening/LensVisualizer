@@ -37,8 +37,8 @@ Complete files: `agent_docs/prescription-export/samples/`. Code: `src/optics/exp
 - **Object.** Infinity at infinity focus. Otherwise the distance the source certifies for this station, and without one
   the distance the focus slider shows, with a note. A row in focus for no real object ahead of the lens is left out of
   the list of positions; no catalog lens has one.
-- **Header.** Source and example, any teleconverter, that this is not the maker's production data, the license and
-  credit lines, the position written, and one line per note.
+- **Header.** Source and example, any teleconverter, that this is not the maker's production data, that a gap the source
+  does not print is calculated, the license and credit lines, the position written, and one line per note.
 
 ## Field-By-Field Translation
 

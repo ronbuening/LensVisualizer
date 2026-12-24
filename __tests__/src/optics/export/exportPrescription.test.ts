@@ -128,14 +128,20 @@ describe("prescription export", () => {
     ["csv", "# ", "Surface & Stop", "— José Müller"],
   ] as const)("opens a %s file with its source, disclaimer, license and credit", (format, prefix, credit, author) => {
     const lines = format === "csv" ? exportedTable(singletFile()).comments : exportedLines(singletFile(), format);
-    const unquoted = lines.map((line) => line.replace(/^"(.*)"$/, "$1"));
+    // Short comment lines wrap, so the header is read as running text.
+    const header = lines
+      .map((line) => line.replace(/^\ufeff?"?(.*?)"?$/, "$1"))
+      .filter((line) => line.startsWith(prefix))
+      .map((line) => line.slice(prefix.length))
+      .join(" ");
     for (const text of [
       `Source: US 1,234,567 A, Example 2 ${author}`,
       "A model of the published design, not the maker's production data.",
+      "Zoom and focus positions are the source's. A gap it does not print, often the last one, is calculated.",
       "CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/",
       `Credit: ${credit}, https://surfaceandstop.com/lens/export-singlet/`,
     ])
-      expect(unquoted).toContain(`${prefix}${text}`);
+      expect(header).toContain(text);
   });
 
   // ray-optics reads a & inside a CODE V comment as a continued line, and ; and ! end or start commands.

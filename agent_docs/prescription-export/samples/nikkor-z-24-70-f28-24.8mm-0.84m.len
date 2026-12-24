@@ -2,6 +2,8 @@
 // Source: WO 2020/136749 A1, Example 1 - Kosuke Machida, Osamu Gomibuchi,
 // Kenichi Kitano, Mizuki Wayu, Tsuneo Watanabe, Makoto Horikoshi, Ichiro Imaei
 // A model of the published design, not the maker's production data.
+// Zoom and focus positions are the source's. A gap it does not print, often the
+// last one, is calculated.
 // CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
 // Credit: Surface & Stop, https://surfaceandstop.com/lens/nikkor-z-24-70-f28/
 // Published position: focal length 24.269 mm, f/2.92, object 704.889 mm before

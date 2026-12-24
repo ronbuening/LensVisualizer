@@ -164,6 +164,8 @@ export function sourceLines({ state }: ExportModel): string[] {
         ]
       : []),
     "A model of the published design, not the maker's production data.",
+    // Many patents leave the back focus out, and no field records which gaps of a lens were calculated.
+    "Zoom and focus positions are the source's. A gap it does not print, often the last one, is calculated.",
     LICENSE_LINE,
     `Credit: Surface & Stop, ${SITE_URL}${canonicalPagePath(`/lens/${converter?.hostKey ?? source.key}`)}`,
   ];

@@ -46,8 +46,10 @@ surface, and `samyang-af-35mm-f2p8-fe`, whose elements state indices at the e li
 
 1. **Export only positions the source publishes**, never interpolated ones: the zoom and focus stations of
    `publishedZoomStations` and `publishedFocusStations` in `src/optics/publishedStations.ts`, the list the viewer's
-   patent-positions mode uses. Gaps between stations are this site's interpolation, and a file that looks like the
-   patent's must hold the patent's numbers. Each position is wide open with the aberration-control ring at neutral. Its
+   patent-positions mode uses. Gaps between stations are this site's interpolation, and a file that cites the patent must
+   show a position the patent lists. Not every gap at such a position is printed: about 300 public lenses have a
+   calculated back focus and a few have adjusted element gaps, which no field records, so every file header says that a
+   gap the source does not print is calculated. Each position is wide open with the aberration-control ring at neutral. Its
    numbers come from the prepared state, which our tracer uses, so it can be checked ray by ray. A published row without
    a certified object distance is exported with the focus slider's distance and a note, because its gaps are published.
    For the same reason a lens shown with simulated sensor glass exports as its source lens, without the simulated glass;
