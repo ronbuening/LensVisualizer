@@ -343,7 +343,7 @@ export const MOUNT_DETAILS: Record<LensMountId, MountDetails> = {
       "The 1600F and the 1000F that followed it carried a focal-plane shutter in the body, so their lenses are barrel lenses with a diaphragm and no shutter. The Kodak Ektar 80mm f/2.8 was the first standard lens, followed by a Zeiss Tessar.\n\nThe mount differs from the one introduced with the leaf-shutter 500C in 1957, and lenses do not interchange between the two systems. The catalog therefore keeps these lenses apart from the Hasselblad V mount.",
   },
   "hasselblad-v": {
-    era: "Hasselblad V-system medium-format mount, 1940s-2000s",
+    era: "Hasselblad V-system medium-format mount, 1957-2000s",
     formatNotes: "Primarily 6x6 medium format, with digital-back use",
     summary:
       "Hasselblad's classic modular 6x6 SLR mount, associated with 500-series bodies and Zeiss leaf-shutter lenses.",

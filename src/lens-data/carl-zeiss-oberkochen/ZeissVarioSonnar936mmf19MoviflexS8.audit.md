@@ -37,7 +37,7 @@ The paraxial back focus is 0.056 to 0.069 mm longer than the printed 15.2 mm, ju
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** Read from Fig. 1 as the mean of the upper and lower edges, within about 0.1 mm. The figure is to scale: its 24 surface vertices agree with the table at f = 20.2 mm within 0.14 mm root mean square. It is drawn about 1.4 times life size.
+- **Clear radii.** Read from Fig. 1 as the mean of the upper and lower edges, within about 0.1 mm. The figure is to scale: its 24 surface vertices agree with the table at f = 20.2 mm within 0.14 mm root mean square. It is drawn about 1.4 times life size. One radius is outside that accuracy: r7 is set to the edge of the lens, 11.7 mm, although the drawn face ends in a small bevel at about 11.3 mm. The difference changes no corner light at the printed zoom positions.
 - **Flat rim on LX.** Fig. 1 ends the concave face r18 at about 4.4 mm and draws a flat rim from there to the edge of the lens at 5.5 mm. The model draws the same flat (`rimExtensionSd`). It passes no light and changes no ray.
 - **Iris position.** The patent places the iris in d17 = 4.00 mm. Fig. 1 draws it 31% of the way from r17 to r18, giving 1.20 and 2.80 mm.
 - **Iris radius.** 4.485 to 4.486 mm, from f/1.9 at each zoom position. Fig. 1 draws a half-opening of about 4.1 mm.
