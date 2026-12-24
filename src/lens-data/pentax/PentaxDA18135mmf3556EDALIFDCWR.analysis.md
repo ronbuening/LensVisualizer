@@ -1,41 +1,159 @@
-# Pentax DA18–135 E6 — revalidated historical infinity recovery
+# PENTAX SMC DA 18-135mm f/3.5-5.6 ED AL [IF] DC WR
 
-This is the recovered US8514496B2 Embodiment6 / US20120002298A1 Example6 infinity-only patent representative. It is a provisional production association, not a verified retail formula or new lens discovery. Exact13glass/11component topology, hybrid and molded aspheres and ED position agree with the OEM. However several examples fit the drawing similarly: parent's common-scale six-fit-vertex,17held-axis/68held-contour comparison gives E6 1.2403/.8738px versus E3 .8464/.7336px, E2 1.5396/.9162px, E4 1.2099/.9966px. Within1–2px schematic uncertainty this does not select E6 independently; exact PtP association supports provisional E6. No radii were changed to mimic E3 or force nominal135mm.
+## Patent Reference and Design Identification
 
-## Actual recovery and sources
+**Patent:** US 2012/0002298 A1\
+**Title:** High zoom-ratio zoom lens system\
+**Inventor:** Koji Kato\
+**Assignee:** Hoya Corporation\
+**Application Number:** 13/170,612\
+**Filed:** 28 June 2011\
+**Priority:** 1 July 2010 (JP 2010-151280)\
+**Published:** 5 January 2012\
+**Example details:** Tables 21–24, optical sections in Fig. 31 (telephoto) and Fig. 34 (wide), aberration plots in Figs. 32, 33, 35 and 36, zoom paths in Fig. 43.
 
-The original authored data/analysis/audit triplet was recovered from existing owner-only October30 ScopedViewer_Evidence checkpoint1pOcwQ4vovwpg9pR5d-ZWB5dLBwhhS3AQ,4175882bytes SHA2567cfa87cf17a3536e0032cc2740b1227fde4f2cbf50d7aad061ceb4b5673a0691. ZIPCRC and all175 root-manifest payload hashes pass. Original TS31466bytes SHA25624e805006c6251dd2274983f7559b4445f36bf65fa11d6b98d2f154ae07aeb66; exact triplet hashes in recovery-receipt.json/historical-bindings.json. Original bytes are retained losslessly compressed; they were not regenerated or edited. The new canonical pair is a versioned revalidation using those original optics, not checksum-identical historical export.
+The link between Embodiment 6 and the production lens is probable. The points in its favor are:
 
-New original-source packet1BTOqis2VFQwuVkLUMpnqqtJs5efecIl2,2333450bytes SHA25642d922dbb5a937d872e795eb6b4d1e95f15f700eb88df047c9f4929dca07063b, fully materialized with CRC/all17hashes verified. Actual original A1 page40 Tables21–24 was visually inspected. Every radius,following thickness,nd/V,variable anchor gap and both signed aspheres matches the recovered model; automated parity is in source-cam-check.json. Resin0.200mm and stopS15/STO0.700mm beforeS16 remain explicit. A1 names KojiKato/Hoya; recovered grant provenance names PentaxRicoh. Historical original audit records the complete grant equation resolving incomplete A1 prose; no new asphere convention or prescription correction is introduced. Original grant-source custody requirements remain documented historically; the new A1 PDF and original OEM GIF/measurements are included.
+1. Pentax specifies 13 elements in 11 groups with one ED element, one hybrid aspherical element and one glass-molded aspherical element. Embodiment 6 has the same count, and its cemented pairs, aspherical elements and low-dispersion element stand where Pentax's section drawing shows them. [Pentax product page](https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/smcpentax-da18-135/)
+2. The design covers 18.60–131.83 mm at f/3.60–5.81 with an angle of view from 76.7° to 12.0°. Pentax states 18–135 mm, f/3.5–5.6 and 76° to 11.9°.
+3. Hoya's PENTAX Imaging Systems Division announced the lens on 21 September 2010, twelve weeks after Hoya's Japanese application of 1 July 2010. [Pentax announcement, Japanese](https://www.ricoh-imaging.co.jp/japan/news/2010/201020.html)
 
-The old3.186MB replay-input payload b2c885... is a previously known transport item; only its1673byte transport manifest was read. Its binary and parts were not requested. The distinct4.175MBviewer-evidence checkpoint above succeeded through normal connector access and yielded the authored bytes. No failed transport was retried or bypassed.
+Pentax's drawing does not settle which embodiment was built. After one scale and one axial offset are applied to it, its surface vertices differ from Embodiment 3 by 0.165 mm RMS and from Embodiment 6 by 0.190 mm RMS. That difference is too small to separate the two, and the drawing matches neither exactly. Embodiment 6 is shown here because its focal lengths and angles of view are nearer the marketed ones: Embodiment 3 ends at 131.33 mm and covers 76.9° to 12.1°. Embodiment 7 reaches 134.90 mm but lies further from the drawing, at 0.360 mm RMS.
 
-## Retained model and metadata changes
+The lens was announced for sale from mid-November 2010. It takes a 62 mm filter and has a rounded seven-blade diaphragm. The smallest aperture is f/22 at the wide end and f/38 at telephoto, and the closest focus is 0.4 m throughout the zoom range. [Pentax announcement, Japanese](https://www.ricoh-imaging.co.jp/japan/news/2010/201020.html) · [Pentax announcement, English](https://www.ricoh-imaging.co.jp/english/news/2010/201020.html)
 
-All recovered surfaces,14 drawn index-bearing entries (13glass plus resin), source nd/V pairs, named dispersion-proxy labels, clear-rim estimates,65station cam, source aperture schedule and literal image planes are unchanged. The source's3published stations are18.60/70.08/131.83mm withf/3.60/5.20/5.81. No extension to135mm or aperture substitution. There are no signed finite spacings, camera filter plate or physical close-focus model.
+## Optical Architecture
 
-Only review identity/scope metadata, explicit sdSource, a28.48mm source image circle, and infinity-only focus metadata changed. OldcloseFocusM0.4 was a marketing placeholder on duplicate focus rows, not actual finite behavior; new1e15 placeholder makes the scope explicit. Retail0.4m/.24× remains contextual. Old original is unchanged. JSON/TS parity and identical prepared geometry at129zoompositions prove no optical alteration. Source14.24mm replaces the generic APS-C analysis preset without trimming the field. Analysis maxf22 is retained; it is not a claim of the manufacturer's minimum aperture at every zoom.
+The zoom has four moving groups with positive, negative, positive and positive power. Table 24 gives their focal lengths as 81.918, −12.392, 43.682 and 45.748 mm. G1 converges the incoming beam. The strong negative G2 changes the magnification and also focuses. G3 and G4 share the positive power behind the iris, which stands 0.7 mm ahead of G3 and travels with it.
 
-## Focus, motion and physical geometry
+From wide to telephoto the lens grows from 116.95 to 168.45 mm. G1 moves 51.5 mm toward the subject, G2 9.9 mm, G3 27.3 mm and G4 32.8 mm. The G1–G2 gap opens from 2.500 to 44.107 mm, the gap from G2 to the iris closes from 19.392 to 1.946 mm, and the G3–G4 gap closes from 7.397 to 1.900 mm. The back focus is never shorter than 36.82 mm. The patent sets out to combine a zoom ratio of about 7 with a compact lens and enough back focus for an SLR camera (¶0007).
 
-Recovered cam has65knots:3signed anchors plus62inferred PCHIP+G3/stop compensated intermediate states. No cam was newly generated or tuned. An independent1025position matrix sweep gives sourceEFL18.5989245/70.0822250/131.8211420mm and literal-plane errors+0.0094/−5.1264/−10.6021µm; maxabsolute error10.6021µm. Source gaps and planes are exact at each anchor. All4groups move objectward when each S1-relative state is registered to fixedfilm0 by subtracting track; this is not refocus.
+The patent compares this layout with five-group zooms, whose extra components make the lens larger and mechanically more complex (¶0005). It also limits G4 to three elements to keep that group short (¶0086).
 
-65knots×1001radial samples show minimum glass0.104414mm in the retained resin layer and minimum air0.071719mm atS19→S20. Maximum slope63.2708degrees, default guards,no overrides,no rendering trim. The previous historical audit's slight intermediate axial-clipping estimate is retained as history, not asserted as a current result: current exact stop-aimed33position sampling passes198/198axial paths at every tested wide-open state. Maximum sampled axialS17 envelope7.11580mm versus unchanged7.2mmrim. No cap was opened to make that pass.
+Table 22 prints spacings at 18.60, 70.08 and 131.83 mm. The 23 positions between them are calculated for a fixed image plane. They follow the patent's statement that all four groups move monotonically toward the subject and that G1 moves furthest (¶0068). G2 and the G3–G4 gap take smooth curves through the printed values, and the positions of G1 and G4 are solved for focal length and focus. The exact production path is not published. One iris radius of about 6.6 mm produces all three printed f-numbers, so the iris is modeled with a constant opening.
 
-## Native field, rays and MTF
+The clear radii are measured on Fig. 34. At full aperture the axial beam passes and the chief ray reaches the 14.24 mm corner at every zoom position. Estimated geometric corner transmission is about 47% at 18.6 mm, 58% at 70 mm and 61% at 131.8 mm. It is lowest at the wide end and stays between 48% and 61% at the other positions.
 
-Full signed14.24mm native field is tested at0/7.12/14.24mm across33zoompositions, wide-open source/interpolated aperture andf8:198cases,39204paths including chiefs. All chiefs pass. W/M/T corner passages are109/116/123 of198 wideopen,198/149/149 atf8. These stop-grid counts are not area-weighted pupil fractions or measured illumination. Strong inferred-rim vignetting remains. First clips includeS22/frontasphere/G2 atwide, mostlyS1/mid-rear atlonger focal lengths. Uncapped late bracket failures on rejected launches are not waived: independent tracing finds a physical cap before every native-rejected path.
+## Element-by-Element Analysis
 
-34807accepted rays independently reproduce finalposition within1.01e−12mm and direction1.09e−14; all4397rejections have a cap first. No accepted-ray mismatch or field drop. All60reference d-line diffraction MTF fields (10zoompositions,axis/half/full field,wideopen/f8) converge by128 with zero unknown flux. Source-plane telecenter contrast remains very weak: atf5.81,10/30/40lpmm about.745/.0069/.0069. Source-plane widecenter about.895/.405/.188 atf3.6. No finite-pupil best-focus shift was adopted to improve contrast.
+The patent numbers the elements 11–13, 21–24, 31–33 and 41–43. The letter L is added here. Focal lengths are calculated for each element in air.
 
-Current engine also permits a qualified photopic estimate: all18anchor/f8/native-aperture fields converge by64,zero unknown flux, with explicit photopic-estimate/catalog-proxies/glasses-estimated warnings. One glass estimate corresponds to the unresolved resin's limited nd/V data. The old historical photopic-refusal captures describe the old engine and remain history; they are not the current support result. No factory melt identity, measured secondary spectrum, broadband certification, factoryMTF or production illumination is claimed. Preserved proxy names never replace signed nd/V.
+### L11 and L12 — front cemented doublet in G1
 
-## Current application and qualification
+- **L11, negative meniscus.** nd = 1.84666, νd = 23.8. Glass equivalent FDS90 (Hoya). f = −131.02 mm. The convex front surface meets the incoming light, and the dense flint provides the dispersion needed to correct the color of G1.
+- **L12, biconvex positive.** nd = 1.51680, νd = 64.2. Glass equivalent BSC7 (Hoya). f = +104.87 mm. The crown partner of L11. The pair is only weakly positive, with a focal length of about 528 mm.
 
-Current mainacbe2e51497adc99df42adc1015faeb479ee6292 remains tracked-clean. Strict canonical TS/JSON tests and570shared regressions in11relevant suites pass. New full-project suite NOT_RUN. Actual local BuilderDesktop1440/Compact390 imports, sourcewide→tele and intermediate0.996zoom geometry, aperture operation, exactJSONexport and reload pass. Focusdisabled; no finite conjugate is invented.
+### L13 — positive meniscus
 
-Qualified scope: provisional infinity-only historical E6 recovery with estimated rims/cam, weak source-plane quality and uncertain exact retail identity preserved. This does not establish novel discovery, unrestricted production release or retail close-focus behavior. No public commit/PR/merge/deploy or user package delivery; Ron's deliveryholdactive.
+nd = 1.77250, νd = 49.6. Glass equivalent TAF1 (Hoya). f = +96.25 mm. L13 supplies most of the power of G1. Condition (3) ties its rear radius to the wide-end gap behind it, which keeps G1 small while controlling off-axis coma and field curvature (¶0083–0085).
 
-## Dedup and historical provenance
+### L21r and L21 — front hybrid asphere of G2
 
-Current main/registry exact A1/B2/product aliases, openPR and live checks find no equivalent.202accessible local ZIPmember searches have no hit, but generic old remote delivery reconciliation is not exhaustive. VisibleOctober26messages call this computationally reviewed but not finished. The recoveredOctober30record contains qualified actual-viewer evidence and acceptedbatch009 stage bindings, extending that history. It is not by itself proof of a user package delivery, nor evidence that none ever occurred. Stage as a historical recovery, not a new design slot; parent owns final delivery reconciliation. Source/historical archives and exact recovered originals stay untouched.
+- **L21r, bonded aspherical resin.** nd = 1.52972, νd = 42.7. Resin unidentified. f = −364.73 mm. The 0.2 mm layer forms the aspherical front surface at S6A.
+- **L21, negative meniscus.** nd = 1.83481, νd = 42.7. Glass equivalent TAFD5F (Hoya). f = −16.15 mm. The steep 12.54 mm rear radius makes this the strongest negative element in the lens. With its resin layer it has a focal length of −15.44 mm.
+
+### L22 — biconcave negative
+
+nd = 1.83481, νd = 42.7. Glass equivalent TAFD5F (Hoya). f = −25.96 mm. L22 shares the negative power of G2 with L21, so that neither element carries all of it.
+
+### L23 — biconvex positive
+
+nd = 1.84666, νd = 23.8. Glass equivalent FDS90 (Hoya). f = +17.79 mm. The only positive element in G2 uses the same dense flint as L11. Its high dispersion offsets the color of the three negative elements around it. Both faces have a radius of 29.258 mm.
+
+### L24 — negative meniscus
+
+nd = 1.77250, νd = 49.6. Glass equivalent TAF1 (Hoya). f = −31.00 mm. L24 is concave toward the subject and sits 0.685 mm behind L23. The thin air space between their facing surfaces lets the two radii differ, as a cemented joint would not.
+
+### L31 — biconvex positive
+
+nd = 1.48749, νd = 70.4. Glass equivalent FC5 (Hoya). f = +59.66 mm. This equiconvex singlet begins the converging group directly behind the iris.
+
+### L32 — biconvex positive
+
+nd = 1.48749, νd = 70.4. Glass equivalent FC5 (Hoya). f = +41.59 mm. L32 is the strongest element of G3. Its front surface has the shorter radius.
+
+### L33 — biconcave negative
+
+nd = 1.70154, νd = 41.2. Glass equivalent BAFD7 (Hoya). f = −49.75 mm. The one negative element of G3 follows L32 across a 0.657 mm air space and balances part of the group's spherical aberration and color.
+
+### L41 — biconvex positive ED element
+
+nd = 1.49700, νd = 81.6. Glass equivalent FCD1 (Hoya). f = +28.86 mm. L41 has the highest Abbe number in the lens and corresponds to the ED element marked in Pentax's drawing. The patent uses this one positive element where earlier designs used two (¶0086). Condition (4) sets its focal length relative to the telephoto focal length to limit spherical aberration and sensitivity to assembly errors (¶0089–0091).
+
+### L42 and L43 — rear cemented doublet with the second asphere
+
+- **L42, biconcave negative.** nd = 1.80440, νd = 39.6. Glass equivalent S-LAH63 (Ohara). f = −16.96 mm. It provides the negative power of G4 through the 14.905 mm cemented surface.
+- **L43, biconvex positive.** nd = 1.58913, νd = 61.2. Glass equivalent M-BACD5N (Hoya), a glass for molding. f = +23.18 mm. Its rear surface, S26A, is aspherical. Pentax lists one glass-molded asphere, and its drawing marks this position.
+
+Cementing the two lowers the sensitivity of the strongly curved surface between them to assembly errors (¶0087). The pair as a whole is negative, with a focal length of about −67 mm.
+
+## Glass Identification and Selection
+
+Table 21 gives d-line indices and Abbe numbers without glass names. The equivalents below match those values and supply estimated dispersion curves. The glass suppliers used in production and the resin are undocumented.
+
+| Glass equivalent   |      nd |   νd | Positions        |
+| ------------------ | ------: | ---: | ---------------- |
+| Hoya FDS90         | 1.84666 | 23.8 | L11, L23         |
+| Hoya BSC7          | 1.51680 | 64.2 | L12              |
+| Hoya TAF1          | 1.77250 | 49.6 | L13, L24         |
+| Unidentified resin | 1.52972 | 42.7 | L21r             |
+| Hoya TAFD5F        | 1.83481 | 42.7 | L21, L22         |
+| Hoya FC5           | 1.48749 | 70.4 | L31, L32         |
+| Hoya BAFD7         | 1.70154 | 41.2 | L33              |
+| Hoya FCD1          | 1.49700 | 81.6 | L41 (ED)         |
+| Ohara S-LAH63      | 1.80440 | 39.6 | L42              |
+| Hoya M-BACD5N      | 1.58913 | 61.2 | L43 (aspherical) |
+
+Dense flint is used for the negative element of positive G1 and for the positive element of negative G2, where its dispersion offsets the color of the rest of the group. Behind the iris, the three main positive elements use low-dispersion glasses with νd from 70.4 to 81.6.
+
+## Focus Mechanism
+
+G2 moves toward the subject for closer focus while the other groups and the iris stay in place (¶0074). The patent chooses G2 to avoid moving the large G1. This eases the load on the autofocus drive, keeps the front of the lens small and limits the loss of corner light at close range. Pentax describes the lens as internally focusing with a built-in DC motor. [Pentax product page](https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/smcpentax-da18-135/)
+
+The patent prints spacings for infinity only. The close-focus values below are calculated for Pentax's 0.4 m minimum distance, measured from subject to image plane, with the image plane held fixed.
+
+| Zoom position | G1–G2 gap, infinity | G1–G2 gap, 0.4 m (calculated) | Travel of G2 | Reproduction ratio at 0.4 m |
+| ------------- | ------------------: | ----------------------------: | -----------: | --------------------------: |
+| 18.60 mm      |            2.500 mm |                      1.597 mm |      0.90 mm |                      0.058× |
+| 70.08 mm      |           32.793 mm |                     29.834 mm |      2.96 mm |                      0.172× |
+| 131.83 mm     |           44.107 mm |                     38.278 mm |      5.83 mm |                      0.238× |
+
+Pentax states a maximum magnification of 0.24×, in agreement with the calculated telephoto value.
+
+## Aspherical Surfaces
+
+The two aspherical surfaces are the resin front of L21 (S6A) and the rear of L43 (S26A). The patent's K is the standard conic constant, with K = 0 for a sphere, and both surfaces have K = 0 (¶0102–0104 and Table 23). The model uses the coefficients as printed.
+
+| Surface    |           A₄ |            A₆ |            A₈ |            A₁₀ |
+| ---------- | -----------: | ------------: | ------------: | -------------: |
+| S6A (L21r) | 3.278 × 10⁻⁵ | −8.984 × 10⁻⁸ | 2.257 × 10⁻¹⁰ | −1.012 × 10⁻¹³ |
+| S26A (L43) | 5.045 × 10⁻⁵ |  1.998 × 10⁻⁷ | 5.180 × 10⁻¹⁰ |              0 |
+
+S6A is almost flat at its center, with a radius of 5919 mm. Its polynomial bends the edge about 0.43 mm toward the image. At the wide end the beams for the outer field cross this surface far from the axis, so the asphere acts mainly on distortion and other off-axis errors. The patent does not state its purpose, and this reading is an interpretation.
+
+On S26A the polynomial works against the base sphere. At the clear edge it moves the surface about 0.24 mm toward the image and more than cancels the 0.21 mm sag of the base sphere, so the rim is nearly flat. The patent places an asphere here to correct higher-order spherical aberration and off-axis coma and to make G4 less sensitive to assembly errors (¶0088).
+
+## Conditional Expressions
+
+The patent states five conditions, and Table 29 lists the values for each embodiment. Embodiment 6 satisfies all five. The values recalculated from its prescription round to the printed ones.
+
+| Condition            | Required range                 | Embodiment 6 |
+| -------------------- | ------------------------------ | -----------: |
+| (1) $f_3/f_4$        | $0.9 < f_3/f_4 < 1.3$          |         0.95 |
+| (2) $f_{123t}/f_4$   | $-3.85 < f_{123t}/f_4 < -3.04$ |        −3.82 |
+| (3) $R_{1b}/d_{1-2}$ | $55 < R_{1b}/d_{1-2} < 70$     |        59.84 |
+| (4) $f_{4p1}/f_t$    | $0.15 < f_{4p1}/f_t < 0.35$    |         0.22 |
+| (5) $\beta_{2t}$     | $-0.67 < \beta_{2t} < -0.62$   |       −0.651 |
+
+- (1) divides the positive power behind the iris between G3 and G4, balancing length at the wide end against coma, spherical aberration and back focus.
+- (2) compares the combined focal length of G1–G3 at telephoto with that of G4. It keeps the axial beam entering G4 close to parallel, which reduces sensitivity to assembly errors.
+- (3) relates the rear radius of L13 to the wide-end gap between G1 and G2.
+- (4) relates the focal length of L41 to the telephoto focal length.
+- (5) limits the magnification of G2 at telephoto, which affects spherical aberration in G3 and the focusing travel of G2.
+
+## Sources
+
+- Embodiment 6, Tables 21–24 and 29, Figs. 31–36 and 43. [US 2012/0002298 A1, _High zoom-ratio zoom lens system_](https://patents.google.com/patent/US20120002298A1/en)
+- Section drawing, construction, ED and aspherical elements, angle of view and internal focusing. [Pentax (Ricoh Imaging), smc PENTAX-DA 18-135mm product page](https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/smcpentax-da18-135/)
+- Announcement of 21 September 2010, diaphragm, aperture range, filter, closest focus and magnification. [Pentax (Ricoh Imaging), English announcement](https://www.ricoh-imaging.co.jp/english/news/2010/201020.html)
+- Issuing division and planned start of sales in mid-November 2010. [Pentax (Ricoh Imaging), Japanese announcement](https://www.ricoh-imaging.co.jp/japan/news/2010/201020.html)
