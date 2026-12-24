@@ -107,7 +107,7 @@ const LENS_DATA = {
       nd: 1.6968,
       vd: 56.47,
       indexReference: "d",
-      glass: "Unmatched (nd 1.69680, νd 56.47)",
+      glass: "LAK31 (SCHOTT catalog equivalent; production supplier unspecified)",
       role: "Biconcave negative lens of Gr1, 11.05 mm behind Element 2.",
       diagramLabel: "L3",
       focalLengthMm: -38.059747388115746,

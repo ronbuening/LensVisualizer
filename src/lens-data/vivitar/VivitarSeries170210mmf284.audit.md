@@ -116,3 +116,13 @@ An independent check of this entry on the same day. No semi-diameter or other da
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — L1 glass label
+
+- Printed pair 1.785 / 26.1. The label `785261 — dense flint (SF56A / SF11 class)` resolved to Schott SF11
+  (Δnd −0.0003, Δνd −0.34), not to SF56A as the 2026-06-23 entry intended. It now names SF56A alone (1.78470 / 26.08;
+  Δnd −0.0003, Δνd −0.02). The trace keeps the printed nd; only the dispersion curve changes.
+- On axis at infinity, relative to the d focus, g moves from +0.083 to +0.059 mm at 72 mm and from +0.756 to +0.553 mm
+  at 204 mm; F moves from +0.240 to +0.153 mm and C from +0.083 to +0.109 mm at 204 mm.
+- The four drawing sheets (PDF pages 2–5, Figs. 1–8) show lens sections only. The patent has no aberration figure, so
+  there is no colour check.

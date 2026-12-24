@@ -57,7 +57,7 @@ const LENS_DATA = {
       nd: 1.56883,
       vd: 56,
       focalLengthMm: -100.47,
-      glass: "S-BAL14 (catalog-compatible spectral proxy; production supplier unresolved)",
+      glass: "BAC4 (catalog-compatible spectral proxy; production supplier unresolved)",
       role: "First front negative meniscus; splits the retrofocus negative power while preserving the 52 mm front envelope.",
     },
     {

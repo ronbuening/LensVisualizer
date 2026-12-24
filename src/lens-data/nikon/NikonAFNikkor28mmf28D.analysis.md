@@ -44,11 +44,11 @@ A paraxial y–nθ ABCD trace of the Table 5 prescription gives EFL = 28.6012 mm
 
 ### L₁ — Biconvex Positive
 
-nd = 1.64831, νd = 33.8. Glass: SF2-class dense flint, exact catalog identity uncertain. f = +204.49 mm.
+nd = 1.64831, νd = 33.8. Glass: SF12 (SUMITA compatible spectral proxy; production supplier unspecified). f = +204.49 mm.
 
 L₁ is a very weak positive biconvex element. The first radius is R₁ = +137.071 mm, while the second radius is R₂ = −4003.097 mm, making the rear surface nearly flat. Its optical power is small relative to the full lens; its practical role is to introduce a controlled first refraction before the much stronger negative meniscus L₂.
 
-The patent glass is close to Schott SF2 / N-SF2 and Ohara S-TIM22 class values, but it is not an exact current-catalog match. Schott SF2 and N-SF2 catalog values are nd = 1.64769 with νd ≈ 33.8, while the patent table uses nd = 1.64831. The correct treatment is therefore class-level identification rather than an exact glass assertion.
+SUMITA SF12 computes to nd = 1.64831 and νd = 33.77 from its catalog coefficients, the patent's index with an Abbe number 0.03 lower, and it supplies the dispersion curve. Schott SF2 / N-SF2 and Ohara S-TIM22 belong to the same dense-flint family but have nd = 1.64769, about 0.0006 below the patent value. The patent names no glass, so SF12 is a spectral proxy and not a supplier identification.
 
 ### L₂ — Negative Meniscus, Convex to Object
 
@@ -104,7 +104,7 @@ The named current catalog curves are compatible spectral proxies for the patent�
 
 | Element | Patent nd | Patent νd | Identification used                                     | Catalog basis                                | Role                                |
 | ------- | --------: | --------: | ------------------------------------------------------- | -------------------------------------------- | ----------------------------------- |
-| L₁      |   1.64831 |      33.8 | SF2-class dense flint; exact catalog identity uncertain | Schott SF2 / N-SF2 class close but not exact | Weak front positive                 |
+| L₁      |   1.64831 |      33.8 | SF12 (Sumita)                                           | Compatible catalog coordinates               | Weak front positive                 |
 | L₂      |   1.65160 |      58.5 | S-LAL7 (Ohara)                                          | Compatible catalog coordinates                         | Strong front negative               |
 | L₃      |   1.79668 |      45.4 | J-LASF017 catalog equivalent (797454)                   | Supplier not identified                      | Strong rear positive                |
 | L₄      |   1.78470 |      26.1 | SF56A (Schott)                                          | Compatible catalog coordinates                         | Rear negative / Petzval correction  |
@@ -180,5 +180,7 @@ US Patent 5,557,473, Sugiyama and Sato, “Wide Angle Lens,” Nikon Corporation
 Nikon USA, “AF Nikkor 28mm f/2.8D,” product page and technical specifications, model 1922: https://www.nikonusa.com/p/af-nikkor-28mm-f28d/1922/overview
 
 Ohara Corporation, S-LAL7, S-LAL14, and S-LAL8 optical glass catalog pages and datasheets: https://oharacorp.com/glass/s-lal7/ ; https://oharacorp.com/glass/s-lal14/ ; https://oharacorp.com/glass/s-lal8/
+
+Sumita Optical Glass, all-glass catalog data for SF12: https://www.sumita-opt.co.jp/en/download/
 
 Schott, SF56A, SF2, and N-SF2 optical glass datasheets: https://www.schott.com/shop/advanced-optics/en/Optical-Glass/SF56A/c/glass-SF56A

@@ -147,7 +147,7 @@ const LENS_DATA = {
       nd: 1.79504,
       vd: 28.4,
       focalLengthMm: -20.877,
-      glass: "J-LAFH3 (Hikari catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
+      glass: "LAF9 (Schott catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
       role: "High-index negative element for Petzval and spherical-aberration balance in the rear group.",
     },
     {

@@ -79,7 +79,7 @@ L51 is the low-dispersion positive component of the rearmost cemented doublet. I
 
 ### L52 — Negative Meniscus Member of Cemented Doublet L5
 
-`nd = 1.78470`, `νd = 26.1`. Glass: `785261 — dense-flint class (nearest J-SFS3/S-TIH23)`. Standalone `f = −47.6671 mm`.
+`nd = 1.78470`, `νd = 26.1`. Glass: `SF56A (SCHOTT catalog equivalent; production supplier unspecified)`. Standalone `f = −47.6671 mm`.
 
 L52 is the high-index, high-dispersion negative member at the rear of the active lens. Together with L51 it forms a net-positive cemented doublet with a computed focal length of +61.1952 mm. The patent's Condition (4) is directed specifically at the refractive-index contrast of this pair. The numerical prescription gives `nn − np = 1.78470 − 1.51860 = 0.26610`.
 
@@ -102,7 +102,7 @@ The patent publishes refractive index and Abbe number at the d-line, 587.6 nm, b
 | L41 | 1.58144 / 40.8 | PBL25 | 1.581439 / 40.7534 |
 | L42 | 1.51823 / 58.9 | J-K3 | 1.518230 / 58.82 |
 | L51 | 1.51860 / 70 | J-PKH1 | 1.518600 / 69.89 |
-| L52 | 1.78470 / 26.1 | S-TIH23 | 1.784696 / 26.2912 |
+| L52 | 1.78470 / 26.1 | SF56A | 1.784701 / 26.0774 |
 
 The chromatic strategy uses ordinary crown/flint and low-/high-dispersion pairings across the three cemented doublets. The source provides no `nC`, `nF`, `ng`, `dPgF`, partial-dispersion ratio, or Sellmeier coefficients. Consequently, the model makes no APO or anomalous-dispersion claim and leaves all structured line-index fields unset.
 

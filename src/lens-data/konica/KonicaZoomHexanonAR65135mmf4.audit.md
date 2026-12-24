@@ -21,3 +21,7 @@ Table 8 (PDF p. 5, printed p. 69), headed “物像間距離Ｕと全系の焦�
 | 2 / 1 | `focus.conjugates` | Undeclared | 1500 mm, `image-plane` | d3 26.048; d8 3.102; d13-to-STO 48.012; BFD 70.888 | +0.004033043 / +0.215591 | -135.118247 |
 
 Every added declaration is `consistent` with `referenceDiscriminated: true`. The source-published flags already include these states.
+
+## 2026-12-24 — L4 glass label
+
+Printed pair 1.735 / 49.8. L4 now takes the curve of the discontinued HOYA NBF3 (1.73500 / 49.79; Δnd 0.0000, Δνd −0.01) in place of HOYA TAC4, which missed by −0.0010 in nd and +1.25 in νd. The trace keeps the printed nd; only the dispersion curve changes. L4 is the strongest negative element of G2, so the axial colour moves: relative to the d focus on axis, g goes from −0.086 to −0.002 mm at 66 mm and from −0.235 to −0.018 mm at 135 mm, F from −0.239 to −0.115 mm and C from +0.188 to +0.139 mm at 135 mm. The publication draws lens sections (Figs. 1–5) and focus-movement curves (Figs. 6–10) and no aberration curves, so there is no colour check.

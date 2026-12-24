@@ -122,7 +122,7 @@ const LENS_DATA = {
       nd: 1.68893,
       vd: 31.1,
       focalLengthMm: 64.388,
-      glass: "N-SF8 nonidentical spectral proxy (source 689311; supplier unspecified)",
+      glass: "PBM28 spectral proxy (OHARA; supplier unspecified)",
       apd: false,
       role: "Positive component at the front of the negative variator.",
       cemented: "D2",

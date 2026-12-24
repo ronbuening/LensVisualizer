@@ -35,11 +35,11 @@ All dimensional patent values are uniformly scaled by $s=0.28$, from the patent'
 
 ### L1 — Positive Meniscus, convex to object
 
-**nd = 1.64831, νd = 33.8. Glass: 648338 — H-ZF1 nonidentical spectral proxy (source 1.64831/33.8; supplier unspecified). f = +159.971080 mm.**
+**nd = 1.64831, νd = 33.8. Glass: SF12 (SUMITA) compatible spectral proxy (source 1.64831/33.8; supplier unspecified). f = +159.971080 mm.**
 
 L1 is the outer positive meniscus specified by the patent. Its positive standalone power is weak compared with the following two negative menisci, so L1 does not overturn the net divergence of the front section. The patent assigns the front positive meniscus a specific architectural purpose: it moderates the negative distortion that accompanies the strongly refracting diverging group. [P, PDF p. 5]
 
-The current H-ZF1 coefficient curve is a nonidentical spectral proxy at 1.64769/33.84 versus source 1.64831/33.8. It supplies wavelength tracing without identifying a historical supplier or melt.
+SUMITA's SF12 coefficient curve sits at 1.64831/33.77 against the source 1.64831/33.8. It supplies wavelength tracing without identifying a historical supplier or melt.
 
 ### L2 — Negative Meniscus, convex to object
 
@@ -93,7 +93,7 @@ The patent supplies six distinct nd/νd coordinates for the seven elements, with
 
 | Elements | nd / νd | Authored identification | Evidence status |
 |---|---:|---|---|
-| L1 | 1.64831 / 33.8 | H-ZF1 nonidentical spectral proxy | Source coordinate retained; supplier unspecified |
+| L1 | 1.64831 / 33.8 | SF12 (SUMITA) compatible spectral proxy | Source coordinate retained; supplier unspecified |
 | L2, L6 | 1.62041 / 60.3 | 620603 barium-crown class; S-BSM16 coordinate equivalent | Modern catalog comparison only [O2] |
 | L3 | 1.6583 / 57.3 | 658573 lanthanum-crown class; K-LaK11 coordinate equivalent | Printed-pair equivalence only [S1] |
 | L4 | 1.6695 / 51.5 | 670515 crown coordinate; H-LaK67 spectral proxy | Supplier unresolved |
