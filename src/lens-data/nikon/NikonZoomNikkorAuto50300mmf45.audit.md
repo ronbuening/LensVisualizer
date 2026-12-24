@@ -39,3 +39,10 @@ Checked the original untracked `patents/US3481666.pdf` directly; SHA-256 `db1abd
 Figure 2 on PDF page 2 is the 14-element Example 1, not this 20-element Example 3. Figure 5 on page 1 is an alternative negative fourth component, whereas the selected table gives a positive fourth component. Neither supplies exact rims or concave-end cuts for the selected embodiment. The current estimated envelope is retained; no land or end trim was copied from those different systems. The two pre-existing, explicitly documented radius-sign adoptions and inferred stop station remain unchanged.
 
 Surface, format-corner, image-circle and nominal aperture checks pass at the three published stations. All nine actual SVG states are finite with zero hidden trim. The 101-point zoom controls, source R/d, inferred stop, aperture calibration and finite-focus status are preserved.
+
+## 2026-12-24 — L10 glass label
+
+- Printed pair: 1.79504 / 28.4 (d line). New label row: LAF9 (SCHOTT, discontinued), 1.79504 / 28.39, Δnd 0.00000, Δνd −0.01.
+- The previous label's row, J-LAFH3 (HIKARI), has the same nd but Δνd +0.29. PgF changes from 0.6065 to 0.6019.
+- Axial colour at infinity: the g-line focus moves by about +0.05 mm at the wide end and +0.10 to +0.13 mm at the tele end; F moves by +0.04 and up to +0.10 mm, C by −0.02 and −0.05 mm.
+- No plot check is possible. Figure 4 (PDF p. 3) shows Example 1's aberrations only (f = 7.5–45.3 mm), and the patent draws none for Example 3. The production supplier stays open.

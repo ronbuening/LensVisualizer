@@ -351,7 +351,7 @@ const LENS_DATA = {
       vd: 28.5,
       indexReference: "e",
       focalLengthMm: -29.350742,
-      glass: "S-TIH10 — native e-line compatible spectral proxy (supplier unresolved)",
+      glass: "SF53 — native e-line compatible spectral proxy (supplier unresolved)",
       role: "Strong negative member of movable component-5 doublet.",
       diagramLabel: "L20",
       cemented: "D4",

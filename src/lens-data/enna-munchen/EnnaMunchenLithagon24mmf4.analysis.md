@@ -60,11 +60,11 @@ The six-digit code 625/356 should not be converted into an asserted historical S
 
 ### L4 - Biconvex Positive
 
-$nd = 1.51895$, $\nu_d = 57.3$. Glass: Hikari J-K3 catalog equivalent to patent 519573; production supplier unspecified. $f = +48.88$ mm at 24 mm scale.
+$nd = 1.51895$, $\nu_d = 57.3$. Glass: K4 (SCHOTT catalog equivalent); production supplier unspecified. $f = +48.88$ mm at 24 mm scale.
 
 L4 is the first positive element of group H. Its biconvex form distributes positive power across both surfaces and begins the convergence of the main rear system. It is closely followed by L5, separated by only 0.264 mm after scaling.
 
-The patent prints only the d-line index and Abbe number and does not identify a glassmaker or partial-dispersion value. Hikari J-K3 is the best normalized coordinate match among coefficient-backed crowns in the runtime window, so it supplies a qualified spectral proxy without asserting Enna's production supplier.
+The patent prints only the d-line index and Abbe number and does not identify a glassmaker or partial-dispersion value. The discontinued Schott crown K4 (1.51895 / 57.40) has the printed index and lies 0.10 higher in Abbe number, so it supplies the dispersion curve without asserting Enna's production supplier.
 
 ### L5 - Positive Meniscus, convex to object
 
@@ -95,7 +95,7 @@ The numerical pair $nd = 1.60801$, $\nu_d = 46.2$ is an exact current-catalog ma
 | L1 | 1.51680 | 64.2 | N-BK7 (Schott) | Exact current Schott match |
 | L2 | 1.62041 | 60.3 | N-SK16 (Schott) | Exact current Schott match |
 | L3 | 1.62536 | 35.6 | H-F6/F6 (CDGM equivalent), 625/356 vintage flint | Exact current CDGM equivalent; historical name unconfirmed |
-| L4 | 1.51895 | 57.3 | J-K3 equivalent; patent 519573 | Patent coordinates verified; production supplier unspecified |
+| L4 | 1.51895 | 57.3 | K4 (Schott equivalent) | Discontinued Schott glass, $\nu_d$ within 0.10; production supplier unspecified |
 | L5 | 1.62374 | 47.0 | J-BAF8 (Hikari equivalent), 624/470 barium-flint class | Exact current Hikari-equivalent code match |
 | L6 | 1.78470 | 26.1 | SF56A (Schott) | Exact current Schott match |
 | L7 | 1.60801 | 46.2 | H-BaF6 (CDGM equivalent), 608/462 barium-flint class | Exact current CDGM-equivalent match; not an exact current Schott match |
@@ -146,6 +146,7 @@ The form is a period-typical inverted-telephoto wide-angle: two front negative m
 
 - DE 1 228 820 B, "Fotografisches Retrofocus-Objektiv," Enna-Werk Optische Anstalt Dr. Appelt K.G.; filed 22 September 1960, published 17 November 1966. Primary source for prescription, field angle, aperture ratio, and back focal distance.
 - SCHOTT optical glass datasheets for N-BK7, N-SK16, and SF56A. Primary catalog confirmation for L1, L2, and L6.
+- Legacy Schott glass library distributed with the Koko / KDP-2 lens design program. Source of the K4 dispersion formula used for L4.
 - HOYA Glass Cross Reference Index. Used for six-digit code interpretation and for the caveat that cross-reference codes do not prove identical glass composition.
 - CDGM H-F6/F6 and H-BaF6 catalog data. Used for the L3 and L7 current-equivalent checks.
 - Hikari general optical glass catalog data for J-BAF8. Used for the L5 current-equivalent check.

@@ -96,23 +96,23 @@ The absence of aspherical surfaces places a premium on the designer's ability to
 
 ## 5. Glass Identification
 
-The patent gives only nₑ and νₑ for each glass. It names no glass type and no supplier. All five coordinates have catalog equivalents at the e-line: Schott SK16, SF6 and F2, SUMITA K-LaSFn16 for the LaF21 type and, as a proxy, OHARA S-BAH28 for the LaF10 class. The data therefore label them as catalog equivalents and do not assert a production melt.
+The patent gives only nₑ and νₑ for each glass. It names no glass type and no supplier. All five coordinates have catalog equivalents at the e-line: Schott SK16, SF6, F2 and the discontinued BaSF51, and SUMITA K-LaSFn16 for the LaF21 type. The data therefore label them as catalog equivalents and do not assert a production melt.
 
 | Glass | Elements | nₑ | νₑ | Catalog match | nᵈ | νᵈ | Family |
 |-------|----------|------:|------:|-------------|------:|------:|--------|
 | G1 | L1, L2, L5 | 1.62286 | 60.08 | **SK16** | 1.62041 | 60.32 | Dense barium crown |
 | G2 | L3 | 1.79227 | 47.15 | **K-LaSFn16 (SUMITA; LaF21-type catalog equivalent)** | 1.78830 | 47.42 | Lanthanum flint; catalog curve gives nₑ 1.79226 / νₑ 47.17 |
 | G3 | L4, L7 | 1.81265 | 25.24 | **SF6 (catalog equivalent)** | 1.80518 | 25.43 | Dense flint; Schott SF6 curve reproduces nₑ 1.81265 / νₑ 25.24 exactly |
-| G4 | L6 | 1.72823 | 37.85 | **LaF10 class; S-BAH28 e-line spectral proxy** | 1.72793 | 37.68 at e | Supplier unspecified |
+| G4 | L6 | 1.72823 | 37.85 | **BaSF51 (catalog equivalent)** | 1.72373 | 38.11 | Barium dense flint; discontinued Schott BaSF51 curve reproduces nₑ 1.72823 / νₑ 37.85 exactly |
 | G5 | L8 | 1.62408 | 36.11 | **F2 (catalog equivalent)** | 1.62004 | 36.37 | Flint; exact e-line catalog-curve match |
 
 The L4/L7 row was carried for a time as the bare code `813252` because no coefficient-backed match had been verified. The repo's Schott SF6 Sellmeier entry now reproduces the patent pair exactly at the e-line (nₑ = 1.81265, νₑ = 25.24), so the row carries an SF6 catalog-equivalent label. The SK16 label resolves to the N-SK16 coefficients, which are compatible at C′/e/F′. Current SCHOTT "N-" designations are later lead-free reformulations, so legacy names describe a glass family and do not prove a coefficient identity.
 
 **Glass selection rationale:** The design uses only five distinct patent glass coordinates, a modest palette for an eight-element lens. Three elements (L1, L2, L5) share the SK16-class coordinate, and L4/L7 share the SF6-class dense-flint row. L3 carries SUMITA K-LaSFn16, a LaF21-type glass whose curve gives nₑ 1.79226 / νₑ 47.17 against the printed 1.79227 / 47.15. Schott's current N-LAF21 (nₑ 1.79195) is a different coordinate and is not used.
 
-The glasses span a deliberate dispersion range. The SK16-class coordinate (νₑ ≈ 60) provides the low-dispersion crown needed for the front menisci and rear singlet. The LaF21-type row (νₑ ≈ 47) enables the strongly positive L3 element with manageable curvatures. The SF6-class glass (νₑ ≈ 25) is a high-index dense flint used for the negative elements of the cemented doublets. The LaF10-class L6 and catalog-backed F2 L8 provide intermediate dispersion values for the rear group's color correction.
+The glasses span a deliberate dispersion range. The SK16-class coordinate (νₑ ≈ 60) provides the low-dispersion crown needed for the front menisci and rear singlet. The LaF21-type row (νₑ ≈ 47) enables the strongly positive L3 element with manageable curvatures. The SF6-class glass (νₑ ≈ 25) is a high-index dense flint used for the negative elements of the cemented doublets. The BaSF51-type L6 and the F2 L8 provide intermediate dispersion values for the rear group's color correction.
 
-None of the glasses exhibit significant anomalous partial dispersion (|ΔP_{g,F}| below 0.010 for all five types). The design relies on classical achromatization through dispersion-contrast pairing of lanthanum flints with dense flints rather than the secondary spectrum correction that would become standard in later apochromatic Leica designs.
+None of the glasses exhibit significant anomalous partial dispersion (|ΔP_{g,F}| below 0.010 for all five types). The design relies on classical achromatization through dispersion-contrast pairing of a lanthanum flint and a barium flint with dense flints rather than the secondary spectrum correction that would become standard in later apochromatic Leica designs.
 
 ## 6. Optical Topology and Design Rationale
 
@@ -173,16 +173,16 @@ This group is the most complex, comprising four elements in three subgroups: a s
 
 Despite being a meniscus with both surfaces concave toward the object, L5's thick-lens behavior yields a very weakly negative focal length. Its primary role is not power contribution. At the 28 mm scale it sits 2.3 mm behind the stop in the converging beam, where the bundles of all field angles still overlap: at full field the chief ray crosses its front surface 1.6 mm from the axis, inside a 5.5 mm axial beam. It therefore acts mainly on the aperture-dependent aberrations, and its strongly curved front surface is the second-largest negative Petzval contribution in the lens (§7). The SK16 glass (same as the front menisci) provides low dispersion, limiting chromatic contributions.
 
-**L6+L7 — Cemented Doublet (LaF10 + SF6 class, f ≈ +166):**
+**L6+L7 — Cemented Doublet (BaSF51 + SF6 class, f ≈ +166):**
 
 | Element | R_front | R_rear | d | Glass | f |
 |---------|--------:|-------:|----:|-------|----:|
-| L6 | +3330.0 | −36.08 | 13.61 | LaF10 | +49.1 |
+| L6 | +3330.0 | −36.08 | 13.61 | BaSF51 type | +49.1 |
 | L7 | −36.08 | −100.50 | 6.00 | SF6 class | −72.3 |
 
 L6 has a nearly flat front surface (R₁ = +3330 is effectively planar) and a strongly curved rear surface (R₂ = −36.08). The negative R₂ places the center of curvature to the left, meaning the rear surface is convex toward the image side. By the signs of its radii the element is biconvex; in practice it is plano-convex (flat front, convex rear toward image), and taken alone in air it is strongly positive (f ≈ +49.1). In the lens that rear surface is cemented to L7, where the index step is only 0.084 (1.72823 to 1.81265), so the interface itself is weakly negative (about −1/427 at f = 100) and the doublet's net power comes from the L7 rear surface r₁₂ (+1/124). The strongly curved buried surface works on color and on the higher-order aberrations without adding an air–glass reflection.
 
-The LaF10-class/SF6-class pairing mirrors the achromatization strategy of the front doublet (L3+L4), using the dispersion contrast between a moderate-dispersion lanthanum flint and a high-dispersion dense flint (Δνₑ ≈ 13) to provide local chromatic correction in the rear group. S-BAH28 supplies a compatible C′/e/F′ spectral proxy for L6 without asserting the historical supplier.
+The BaSF51/SF6-class pairing mirrors the achromatization strategy of the front doublet (L3+L4), using the dispersion contrast between a moderate-dispersion barium dense flint and a high-dispersion dense flint (Δνₑ ≈ 13) to provide local chromatic correction in the rear group. The BaSF51 curve reproduces the L6 coordinate at C′/e/F′ without asserting the historical supplier.
 
 **L8 — Final Negative Meniscus (Schott F2, f ≈ −139):**
 
@@ -244,7 +244,7 @@ The BFD/EFL ratio of 0.657 (patent s′ = 65.70 at f = 100) places this design i
 
 ### 10.2 Chromatic Correction
 
-The design achieves achromatization through two separated cemented doublets (L3+L4 and L6+L7), each pairing a moderate-dispersion lanthanum-flint-class row with a high-dispersion dense flint. The front menisci use the low-dispersion SK16-class coordinate, while L8 uses the moderately dispersive catalog-backed F2 curve. The patent does not publish partial-dispersion data.
+The design achieves achromatization through two separated cemented doublets (L3+L4 and L6+L7), each pairing a moderate-dispersion flint (the lanthanum flint L3, the barium dense flint L6) with a high-dispersion dense flint. The front menisci use the low-dispersion SK16-class coordinate, while L8 uses the moderately dispersive catalog-backed F2 curve. The patent does not publish partial-dispersion data.
 
 ### 10.3 Distortion and Aberration Performance
 
@@ -310,7 +310,7 @@ The progression reveals Mandler's design strategy: as the field angle increases,
 
 1. **All spherical** — no aspherical surfaces. Aberration control relies entirely on glass selection, element spacing, and the three-group quasi-retrofocus topology.
 
-2. **Five patent glass coordinates**: SK16, LaF21-class, SF6, LaF10-class and F2. The patent gives only e-line values. SK16, SF6, F2 and the LaF21 type (SUMITA K-LaSFn16) are catalog equivalents, and LaF10 is a spectral proxy.
+2. **Five patent glass coordinates**: SK16, LaF21-class, SF6, BaSF51 and F2. The patent gives only e-line values, and all five names are catalog equivalents (SUMITA K-LaSFn16 for the LaF21 type).
 
 3. **Unit focus** — the entire optical assembly is modelled as translating for focusing to the 0.7m production minimum. The patent describes no floating elements.
 

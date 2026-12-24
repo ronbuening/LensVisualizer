@@ -74,7 +74,7 @@ N4 is a negative meniscus and the strongest standalone negative element in the s
 
 ### N5 — Biconcave Negative
 
-**nd = 1.69680, νd = 56.47. Glass: 697565 — lanthanum-crown class (H-LaK12 catalog equivalent). f = -43.382918 mm.**
+**nd = 1.69680, νd = 56.47. Glass: LAK31 — lanthanum-crown class (SCHOTT catalog equivalent). f = -43.382918 mm.**
 
 N5 is biconcave and air-separated from N4. Its standalone power is negative. The source provides only its geometry and d-line refractive coordinates; the class label is a conservative coordinate description, not a supplier identification.
 
@@ -133,7 +133,7 @@ N14 is the final biconvex positive element. Surface 27 is its rear surface. Beca
 
 ## Glass Identification / Selection
 
-Table 4 gives d-line refractive index and Abbe number but no glass names, manufacturers, C/F/g line indices, or partial-dispersion values.[1] The final data therefore uses six-digit coordinate codes and broad classes. Current catalog entries are useful as coordinate checks, but they are not evidence that Minolta used those specific suppliers or melts.
+Table 4 gives d-line refractive index and Abbe number but no glass names, manufacturers, C/F/g line indices, or partial-dispersion values.[1] The final data therefore uses six-digit coordinate codes and broad classes, with the name of a discontinued catalog glass for N5. Catalog entries are useful as coordinate checks, but they are not evidence that Minolta used those specific suppliers or melts.
 
 | Data label | nd | νd | Elements | Current catalog-coordinate cross-check |
 |---|---:|---:|---|---|
@@ -141,7 +141,7 @@ Table 4 gives d-line refractive index and Abbe number but no glass names, manufa
 | 517642 — borosilicate crown class | 1.51680 | 64.20 | N2, N8, N13 | BK7/K9-class coordinate |
 | 772498 — lanthanum flint class | 1.77250 | 49.77 | N3 | Catalog equivalent N-LAF34 (Schott) / TAF1 (Hoya), Δνd −0.15; supplier unresolved |
 | 755516 — lanthanum crown class | 1.75450 | 51.57 | N4 | Close equivalent S-YGH51 (OHARA) / TAC6 (Hoya), Δnd +0.0005, Δνd +0.75; supplier unresolved |
-| 697565 — lanthanum-crown class | 1.69680 | 56.47 | N5 | Catalog equivalent H-LaK12 (CDGM), Δνd −0.29; legacy lanthanum-crown coordinate family |
+| LAK31 — lanthanum-crown class | 1.69680 | 56.47 | N5 | Catalog equivalent: discontinued SCHOTT LAK31 (1.69673 / 56.42), Δνd −0.05; supplier unresolved |
 | 847238 — dense flint class | 1.84666 | 23.80 | N6 | Dense-flint coordinate family |
 | 618634 — dense phosphate crown class | 1.61800 | 63.39 | N7 | Exact coordinate of current SCHOTT N-PSK53A[4] |
 | 541472 — light flint class | 1.54072 | 47.20 | N9 | Current OHARA S-TIL2 is 1.54072 / 47.23[5] |

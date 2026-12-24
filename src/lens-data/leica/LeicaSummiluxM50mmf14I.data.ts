@@ -80,7 +80,7 @@ const LENS_DATA = {
       vd: 30.9,
       indexReference: "e",
       focalLengthMm: -27.534801,
-      glass: "SF8/ZF10 class (supplier unconfirmed)",
+      glass: "FD8 (Hoya catalog equivalent; dense flint, supplier unconfirmed)",
       diagramLabel: "III",
       cemented: "D1",
     },

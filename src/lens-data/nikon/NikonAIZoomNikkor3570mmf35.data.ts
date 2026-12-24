@@ -190,7 +190,7 @@ const LENS_DATA = {
       nd: 1.64831,
       vd: 33.8,
       focalLengthMm: 38.17,
-      glass: "648/338 dense flint; H-ZF1 compatible spectral proxy (source 1.64831/33.8; supplier unspecified)",
+      glass: "SF12 dense flint (SUMITA) compatible spectral proxy (source 1.64831/33.8; supplier unspecified)",
       apd: false,
       role: "Rear positive element controlling final convergence, field curvature, and distortion balance.",
     },

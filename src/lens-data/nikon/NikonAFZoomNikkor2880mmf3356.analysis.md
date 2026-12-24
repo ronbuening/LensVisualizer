@@ -73,7 +73,7 @@ A surface-by-surface Petzval calculation gives L5 contributions of -0.00722 mm^-
 
 ### L6 — Biconvex Positive
 
-nd = 1.64831, νd = 33.7. Glass: J-SF2 spectral proxy (patent 648337); production supplier unconfirmed. f = +37.73 mm.
+nd = 1.64831, νd = 33.7. Glass: SF12 spectral proxy from the SUMITA catalog; production supplier unconfirmed. f = +37.73 mm.
 
 L6 is the final refractive element, with R12 = +141.576 mm and R13 = -29.366 mm. It provides the final positive convergence before the image plane and works with L5 to balance longitudinal color and field curvature near the rear of the system.
 
@@ -91,7 +91,7 @@ The glass identifications below are based on independent catalog matching agains
 | L3 | 1.64000 | 60.0 | S-BSM81 (OHARA) | OHARA S-BSM81: nd 1.64000, νd 60.08 |
 | L4 | 1.51680 | 64.1 | J-BK7A / N-BK7 class | HIKARI J-BK7A: nd 1.516800, νd 64.14; SCHOTT N-BK7: nd 1.51680, νd 64.17 |
 | L5 | 1.79504 | 28.6 | J-LAFH3 spectral proxy (Hikari catalog) | Current compatible coefficient-backed curve; production supplier unconfirmed |
-| L6 | 1.64831 | 33.7 | J-SF2 / S-TIM22 / N-SF2 class | HIKARI J-SF2 and SCHOTT N-SF2 are slightly lower in nd but match the dense-flint class |
+| L6 | 1.64831 | 33.7 | SF12 (SUMITA) | SUMITA SF12: nd 1.64831, νd 33.77; HIKARI J-SF2, OHARA S-TIM22 and SCHOTT N-SF2 are 0.0006 lower in nd |
 
 The source provides d-line index and Abbe number without element-specific partial-dispersion values; the data therefore authors no patent APD claim. Primary color balancing can be described from the source power and Abbe-number pairs. L1 and L2 form the front-group chromatic pair; L3/L4 supply low-dispersion positive power after the group separation; L5 and L6 provide the negative/positive rear correction pair.
 
@@ -176,6 +176,7 @@ Nikon's later design article identifies the AF Zoom-Nikkor 28-80mm f/3.3-5.6G as
 - OHARA Corporation optical glass catalog entries for S-LAH66, S-TIH6, and S-BSM81.
 - Hikari Glass / Nikon J-series optical glass catalog entries for J-BK7A, J-SF2, and the currently available compatible J-LAFH3 curve.
 - SCHOTT optical glass catalog entries for N-BK7 and N-SF2.
+- SUMITA optical glass catalog entry for SF12.
 
 ## Current Aperture and Outline Review
 

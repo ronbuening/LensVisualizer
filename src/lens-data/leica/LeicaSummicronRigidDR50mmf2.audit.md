@@ -212,3 +212,13 @@ passes, the aperture audit reports no rim limit, and field coverage is 100 % at 
 
 The semi-diameter pass's open line on the doublet and L7 stays open. Setting them to the figure would cost 16.9
 points for the doublet (with face 9 at 7.8) and 23.0 points for L7 at 23.2°.
+
+## 2026-12-24 — L4 glass label
+
+- L4 (printed nd 1.60140, ν 38.3) now names the discontinued Schott F14, whose row was added to the catalog today:
+  Δnd +0.000001, Δνd −0.07. It was `Unmatched` because the nearest row then, F5, was 2.0e-3 off in nd. L2 stays
+  `Unmatched`.
+- Axial colour moves by at most 0.002 mm: g against d goes from −0.021 to −0.019 mm near the axis and from +0.049 to
+  +0.051 mm at full pupil.
+- The patent has no aberration curves, so there is no plot to check against. The label is a catalog equivalent; the
+  production supplier is not established.
