@@ -14,9 +14,9 @@ Hasselblad has always worked with outside lens makers. For decades it relied abo
 
 ## Designing the HC Lenses
 
-[The Evolution of Lenses](https://cdn.hasselblad.com/f/77891/x/c475c39d63/the_evolution_of_lenses.pdf) by Michael J. Hussmann compares the older Zeiss lenses with the HC series. Zeiss built V System lenses to Hasselblad's specifications, without its engineers taking part in the optical design. With the HCD 28mm f/4 the design began in Gothenburg; Fujinon then refined it and built the prototypes. Zeiss lenses were corrected for infinity, while the HC lenses were optimized for typical working distances, with focus shift and remaining aberrations corrected by the camera and software.
+[The Evolution of Lenses](https://cdn.hasselblad.com/f/77891/x/c475c39d63/the_evolution_of_lenses.pdf) by Michael J. Hussmann compares the older Zeiss lenses with the HC series. For the V System, Hasselblad wrote the specifications and Zeiss designed and built the lenses, including their shutters. With the HCD 28mm f/4 the design began in Gothenburg; Fujinon then refined it and built the prototypes. The Zeiss CF lenses were optimized for infinity and the HC lenses for more typical working distances. The camera compensates for focus shift, and the raw converter can correct chromatic aberration, distortion and vignetting.
 
-The article compares MTF charts for two pairs of lenses. The 250mm Superachromat leads the HC 210mm f/4 at infinity but costs three times as much, and the HC lens is more even at close range.
+The article compares MTF charts for two pairs of lenses. The CF 250mm Superachromat has a slight edge at infinity over the HC 210mm f/4, but in its day it cost three times what the HC lens cost in 2009. At close range the HC lens is more even across the frame.
 
 **Open on Surface & Stop:** [HC 210mm f/4](/lens/hasselblad-hc-210-f4) · [Sonnar Superachromat 250mm f/5.6](/lens/zeiss-sonnar-superachromat-250f56).
 
@@ -28,12 +28,12 @@ The article compares MTF charts for two pairs of lenses. The 250mm Superachromat
 
 ## Leaf Shutters
 
-[Central Shutters at High Speed](https://cdn.hasselblad.com/f/77891/x/5e4fbb1583/shutterathighspeed.pdf), also by Friedrich, explains the shutter built into every HC lens. Its carbon-fiber blades are 0.08mm thick and reach 1/800 second.
+[Shutter at High Speed](https://cdn.hasselblad.com/f/77891/x/5e4fbb1583/shutterathighspeed.pdf), also by Friedrich, explains the shutter built into every HC lens. Its carbon-fiber blades are 0.08mm thick and reach 1/800 second.
 
 ## Hasselblad in Space
 
 [Hasselblad in Space](https://www.hasselblad.com/about/history/hasselblad-in-space/) begins with the 500C and Planar 80mm f/2.8 that Walter Schirra took into orbit in October 1962. On Apollo 11 the camera used on the lunar surface carried a Zeiss Biogon 60mm f/5.6, which is not in the catalog.
 
-Other chapters of the [company history](https://www.hasselblad.com/about/history/) cover the Kodak lenses of the [1600F](https://www.hasselblad.com/about/history/first-consumer-camera/), the move to shutters inside the Zeiss lenses with the [500C](https://www.hasselblad.com/about/history/500-series/) and the three [XPan](https://www.hasselblad.com/about/history/xpan/) lenses made with Fuji for the 24×65mm frame.
+Other chapters of the [company history](https://www.hasselblad.com/about/history/) cover the Kodak lenses of the [1600F](https://www.hasselblad.com/about/history/first-consumer-camera/), the move to shutters inside the Zeiss lenses with the [500C](https://www.hasselblad.com/about/history/500-series/) and the [XPan](https://www.hasselblad.com/about/history/xpan/), developed with Fuji, with its three lenses for the 24×65mm frame.
 
-Hasselblad has not published a comparable design history for its XCD lenses. They are listed on the [Hasselblad maker page](/makers/hasselblad).
+We found no comparable design history of the XCD lenses on Hasselblad's site. They are listed on the [Hasselblad maker page](/makers/hasselblad).

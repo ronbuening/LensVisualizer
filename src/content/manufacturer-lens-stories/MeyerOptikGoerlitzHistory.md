@@ -13,13 +13,13 @@ seriesOrder: 15
 
 ## Paul Rudolph and the Plasmats
 
-Between 1920 and 1942 Meyer worked with Paul Rudolph, who had earlier contributed to the Protar, Planar and Tessar at Carl Zeiss Jena. The collaboration produced the Plasmat lenses. Meyer calls the Kino-Plasmat the fastest lens in the world in its day.
+From about 1920 Meyer worked with Paul Rudolph, who had earlier contributed to the Protar, Planar and Tessar at Carl Zeiss Jena. The collaboration produced the Plasmat lenses. Meyer calls the Kino-Plasmat the fastest lens in the world in its day, without naming a version.
 
-**Open on Surface & Stop:** [Kino-Plasmat 100mm f/2](/lens/meyer-optik-gorlitz-kino-plasmat-100-f2) · [Double-Plasmat 135mm f/4.5, patent model](/lens/meyer-optik-gorlitz-double-plasmat-135mm-f45). The history discusses the Plasmats as a family and does not name the Double-Plasmat.
+**Open on Surface & Stop:** [Kino-Plasmat 100mm f/2 (family example)](/lens/meyer-optik-gorlitz-kino-plasmat-100-f2) · [Double-Plasmat 135mm f/4.5, patent model](/lens/meyer-optik-gorlitz-double-plasmat-135mm-f45). The history discusses the Plasmats as a family and does not name the Double-Plasmat.
 
 ## The postwar works
 
-Meyer introduced magnesium-fluoride coating in 1952. The Trioplan, Primoplan and Telemegor were its main products in this period. The history also mentions a later patent for a five-element telephoto, without naming a lens. The catalog's [Orestor 135mm f/2.8](/lens/meyer-optik-gorlitz-orestor-135f28) comes from a Görlitz patent for a five-element telephoto. The Meyer-Optik name disappeared from the lenses after 1971, once the works had become part of VEB Pentacon.
+Meyer introduced magnesium-fluoride coating in 1952. The Trioplan, Primoplan and Telemegor were its main products in this period. The history also mentions a later patent application for a five-element telephoto, without naming a lens. For comparison, the catalog's [Orestor 135mm f/2.8](/lens/meyer-optik-gorlitz-orestor-135f28) is scaled from a 1960s VEB Pentacon patent for a telephoto of that kind. The Meyer-Optik name disappeared from the lenses after 1971, once the works had become part of VEB Pentacon.
 
 ## The revival
 

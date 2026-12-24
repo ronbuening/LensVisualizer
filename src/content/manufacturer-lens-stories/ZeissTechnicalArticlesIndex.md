@@ -48,7 +48,7 @@ The naming papers survey their families across many decades and variants rather 
 | Biogon | Lens names: Distagon, Biogon and Hologon | [Biogon 21mm f/4.5](/lens/zeiss-biogon-21-f45) · [Jena Biogon 35mm f/2.8](/lens/zeiss-biogon-35mm-f28-prewar) · [Biogon 35mm f/2.8 (post-war Contax)](/lens/carl-zeiss-biogon-35f28-contax) · [S-Biogon 40mm f/5.6](/lens/zeiss-s-biogon-40f56) |
 | Hologon | Lens names: Distagon, Biogon and Hologon | [Hologon 15mm f/8](/lens/zeiss-hologon-15f8) |
 
-Nasse's Distagon paper sets the Jena Flektogon beside a third early retrofocus lens. Harry Zöllner in Jena and Pierre Angénieux in Paris filed their patents at almost the same time, and the word _retrofocus_ comes from Angénieux's lens. The catalog has the [Angénieux Retrofocus R1 35mm f/2.5](/lens/angenieux-retrofocus-r1-35mm-f25).
+Nasse's Distagon paper also traces two patent applications of 1950, filed at almost the same time, for wide-angles that clear an SLR mirror. Harry Zöllner's design in Jena became the Flektogon. Pierre Angénieux called his lens Retrofocus, and the name came to stand for the whole type. The catalog has the [Angénieux Retrofocus R1 35mm f/2.5](/lens/angenieux-retrofocus-r1-35mm-f25).
 
 ## Lenspire Lens Histories
 
@@ -60,7 +60,7 @@ ZEISS has also published shorter lens histories on Lenspire, written for a gener
 | 2020-11-02 | [Lenses Make History](https://lenspire.zeiss.com/photo/en/article/lenses-make-history) — 130 years of ZEISS camera lenses, from the Protar to the ZX1 | [Distagon 35mm f/2 (ZX1)](/lens/zeiss-zx1-distagon-35mm-f2) |
 | 2018-05-28 | [History in the making](https://lenspire.zeiss.com/photo/en/article/the-unique-history-of-the-otus-lens-family-zeiss) — the origins of the first Otus lenses, beginning with Rudolph's Planar and Bertele's Sonnar | — |
 
-The 2018 article explains why the Sonnar succeeded before anti-reflection coatings while the Planar had to wait. A Sonnar has only six glass-to-air surfaces, against eight in the early Planar, so less stray light reached the film. The article's Otus lenses are the 2013–2015 SLR models, not the Otus ML lenses in the catalog.
+The 2018 article explains why the Sonnar succeeded before anti-reflection coatings while the Planar had to wait. Bertele's early Sonnars had only six glass-to-air surfaces, against eight in the early Planar, so less stray light reached the film. The article's Otus lenses are the 2013–2015 SLR models, not the Otus ML lenses in the catalog.
 
 ## A Note on Access
 

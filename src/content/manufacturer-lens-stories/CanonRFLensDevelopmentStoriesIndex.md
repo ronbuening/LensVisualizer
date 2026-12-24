@@ -14,13 +14,13 @@ Canon publishes lens-development material in three main places. RF Lens World co
 
 ## RF Lens World
 
-Canon's RF Lens World groups eight lens-development interviews inside its R&D and production feature. They range from product planning and optical design to Nano USM, compact construction, and ghost suppression. The links open the corresponding interview panels on the official page.
+Canon's RF Lens World groups eight lens-development interviews inside its [R&D and production feature](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/development/index.html). They range from product planning and optical design to Nano USM, compact construction, and ghost suppression. They open in panels on that page: find the slide under Developer Interview and choose “read text.”
 
-| Lens | Official interviews | Surface & Stop |
+| Lens | Interviews | Surface & Stop |
 | --- | --- | --- |
-| RF100mm F2.8 L Macro IS USM | [Product planner](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/development/index.html#pop01) · [Optical designer](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/development/index.html#pop02) | [RF100mm F2.8 L Macro](/lens/canon-rf100f28-macro) |
-| RF70–200mm F2.8 L IS USM and RF70–200mm F4 L IS USM | [Developer interview](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/development/index.html#pop03) | [RF70–200mm F2.8 L](/lens/canon-rf-70-200-f28) · [RF70–200mm F4 L](/lens/canon-rf70-200mm-f4-l-is-usm) |
-| RF15–35mm F2.8 L IS USM | [Specification](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/development/index.html#pop04) · [Small size](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/development/index.html#pop05) · [Optical design](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/development/index.html#pop06) · [Nano USM](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/development/index.html#pop07) · [Ghost suppression](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/development/index.html#pop08) | [RF15–35mm F2.8 L](/lens/canon-rf-15-35-f28) · [EF20–35mm F2.8 L (early f/2.8 wide zoom in the lineage)](/lens/canon-ef-20-35mm-f28l) |
+| RF100mm F2.8 L Macro IS USM | Product planner · Optical designer | [RF100mm F2.8 L Macro](/lens/canon-rf100f28-macro) |
+| RF70–200mm F2.8 L IS USM and RF70–200mm F4 L IS USM | Developer interview | [RF70–200mm F2.8 L](/lens/canon-rf-70-200-f28) · [RF70–200mm F4 L](/lens/canon-rf70-200mm-f4-l-is-usm) |
+| RF15–35mm F2.8 L IS USM | Specification · Small size · Optical design · Nano USM · Ghost suppression | [RF15–35mm F2.8 L](/lens/canon-rf-15-35-f28) · [EF20–35mm F2.8 L (early f/2.8 wide zoom in the lineage)](/lens/canon-ef-20-35mm-f28l) |
 
 ### Technology
 
@@ -28,15 +28,15 @@ The [Technology page](https://files.canon-europe.com/files/webcontent/rf-lens-wo
 
 | Technology | Lenses named by Canon, on Surface & Stop |
 | --- | --- |
-| [Fluorite](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/technology/index.html#pop01) | [FL-F300mm F5.6](/lens/canon-fl-f-300mm-f56) (probable patent match) |
-| [UD and Super UD glass](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/technology/index.html#pop02) | [EF400mm F5.6 L](/lens/canon-ef-400mm-f56-l-usm), the first lens with Super UD glass |
-| [Floating system](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/technology/index.html#pop05) | [EF24mm F1.4 L II](/lens/canon-ef-24mm-f14-l-ii-usm) · [EF50mm F1.2 L](/lens/canon-ef-50mm-f1p2l-usm) · [EF180mm F3.5 L Macro](/lens/canon-ef-180mm-f35l-macro-usm) · [RF70–200mm F2.8 L](/lens/canon-rf-70-200-f28) · [RF100–500mm F4.5–7.1 L](/lens/canon-rf-100-500mm-f45-71-l-is-usm) |
-| [DS coating](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/technology/index.html#pop10) | [RF85mm F1.2 L](/lens/canon-rf-85f12l), the base design of the DS version |
-| [Stepping motor](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/technology/index.html#pop16) | [EF40mm F2.8 STM](/lens/canon-ef-40-f28-stm) · [RF10–20mm F4 L](/lens/canon-rf-10-20-f4-l-is-stm) |
-| [Voice coil motor](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/technology/index.html#pop30) | [RF35mm F1.4 L VCM](/lens/canon-rf-35mm-f14-l-vcm) |
-| [Diffractive optics](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/technology/index.html#pop31) | [EF400mm F4 DO IS](/lens/canon-ef-400mm-f4-do-is-usm) · [RF600mm F11](/lens/canon-rf600mmf11-is-stm) · [RF800mm F11](/lens/canon-rf-800mm-f11-is-stm) |
+| [Fluorite](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/technology/index.html?pop=pop01) | [FL-F300mm F5.6](/lens/canon-fl-f-300mm-f56) (probable patent match) |
+| [UD and Super UD glass](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/technology/index.html?pop=pop02) | [EF400mm F5.6 L](/lens/canon-ef-400mm-f56-l-usm), the first lens with Super UD glass |
+| [Floating system](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/technology/index.html?pop=pop05) | [EF24mm F1.4 L II](/lens/canon-ef-24mm-f14-l-ii-usm) · [EF50mm F1.2 L](/lens/canon-ef-50mm-f1p2l-usm) · [EF180mm F3.5 L Macro](/lens/canon-ef-180mm-f35l-macro-usm) · [RF70–200mm F2.8 L](/lens/canon-rf-70-200-f28) · [RF100–500mm F4.5–7.1 L](/lens/canon-rf-100-500mm-f45-71-l-is-usm) |
+| [DS coating](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/technology/index.html?pop=pop10) | [RF85mm F1.2 L](/lens/canon-rf-85f12l), the base design of the DS version |
+| [Stepping motor](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/technology/index.html?pop=pop16) | [EF40mm F2.8 STM](/lens/canon-ef-40-f28-stm) · [RF10–20mm F4 L](/lens/canon-rf-10-20-f4-l-is-stm) |
+| [Voice coil motor](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/technology/index.html?pop=pop30) | [RF35mm F1.4 L VCM](/lens/canon-rf-35mm-f14-l-vcm) |
+| [Diffractive optics](https://files.canon-europe.com/files/webcontent/rf-lens-world/features/technology/index.html?pop=pop31) | [EF400mm F4 DO IS](/lens/canon-ef-400mm-f4-do-is-usm) · [RF600mm F11](/lens/canon-rf600mmf11-is-stm) · [RF800mm F11](/lens/canon-rf-800mm-f11-is-stm) |
 
-A short [history of Canon cinema lenses](https://files.canon-europe.com/files/webcontent/rf-lens-world/cinemalens/index.html#a02) runs from 2011 to 2024. Its 2014 entry is the [CINE-SERVO 17–120mm](/lens/canon-cine-servo-17-120-t295-39-ef), which Canon calls its first cinema lens with a drive unit as standard.
+A short [history of Canon cinema lenses](https://files.canon-europe.com/files/webcontent/rf-lens-world/cinemalens/index.html#a02) runs from 2011 to 2024. In 2014 Canon introduced the CINE-SERVO 17–120mm in [S/E1](/lens/canon-cine-servo-17-120-t295-39-ef) and S/P1 versions, which it calls its first cinema lenses with a drive unit as standard.
 
 ## Additional RF Development Stories
 
@@ -103,7 +103,7 @@ The following milestones have corresponding catalog diagrams. Years follow Canon
 | 2023 | RF24–105mm F2.8 L IS USM Z | [RF24–105mm F2.8 L Z](/lens/canon-rf24-105f28z) |
 | 2023 | RF200–800mm F6.3–9 IS USM | [RF200–800mm F6.3–9 IS USM](/lens/canon-rf-200-800-f63-9-is-usm) |
 | 2023 | RF10–20mm F4 L IS STM | [RF10–20mm F4 L IS STM](/lens/canon-rf-10-20-f4-l-is-stm) |
-| 2022 | RF135mm F1.8 L IS USM | [RF135mm F1.8 L](/lens/canon-rf-135f18) · [EF135mm F2 L (predecessor)](/lens/canon-ef-135-f2l-usm) |
+| 2022 | RF135mm F1.8 L IS USM | [RF135mm F1.8 L](/lens/canon-rf-135f18) · [EF135mm F2 L (earlier lens, aperture comparison)](/lens/canon-ef-135-f2l-usm) |
 | 2021 | RF100mm F2.8 L MACRO IS USM | [RF100mm F2.8 L MACRO](/lens/canon-rf100f28-macro) |
 | 2019 | RF85mm F1.2 L USM DS | [RF85mm F1.2 L (base design, without the DS coating)](/lens/canon-rf-85f12l) |
 | 2018 | EF400mm F2.8 L IS III USM and EF600mm F4 L IS III USM | [EF400mm F2.8 L IS III](/lens/canon-ef-400mm-f28l-is-iii-usm) · [EF600mm F4 L IS III](/lens/canon-ef-600f4l-is-iii-usm) |
@@ -150,7 +150,7 @@ The [Canon Camera Museum](https://global.canon/en/c-museum/) covers the lenses t
 
 ### Developers on the EOS System
 
-Six EOS developers, among them optical designer Shingo Hayakawa, look back in a two-part [30th anniversary interview](https://global.canon/en/c-museum/history/eos30th-1.html). Part 1 explains why Canon gave up the FD mount for a fully electronic one and why the optical designers argued for a mount wide enough for an f/1.0 lens. [Part 2](https://global.canon/en/c-museum/history/eos30th-2.html) covers the first image-stabilized lens, ultrasonic motors and the demands of digital sensors.
+Six EOS developers, among them optical designer Shingo Hayakawa, look back in a two-part [30th anniversary interview](https://global.canon/en/c-museum/history/eos30th-1.html). Part 1 explains why Canon gave up the FD mount for a fully electronic one and why the optical designers argued for a mount wide enough for an f/1.0 lens. [Part 2](https://global.canon/en/c-museum/history/eos30th-2.html) covers the first image-stabilized interchangeable lens for 35mm SLRs, ultrasonic motors and the demands of digital sensors.
 
 **Open on Surface & Stop:** [EF50mm F1.0 L](/lens/canon-ef-50f10l) · [EF75–300mm F4–5.6 IS](/lens/canon-ef-75-300mm-f4-56-is-usm) · [EF70–300mm F4–5.6 IS II](/lens/canon-ef-70-300mm-f4-56-is-ii-usm).
 
@@ -162,17 +162,17 @@ The museum's history chapters are organized by period. These are the ones that d
 | --- | --- | --- |
 | [2011–2015](https://global.canon/en/c-museum/history/story12.html) | The built-in extender, the 11–24mm and the first BR lens | [EF200–400mm F4 L Extender 1.4×](/lens/canon-ef-200400-f4l-is-usm-extender-14x) · [EF11–24mm F4 L](/lens/canon-ef-11-24-f4l-usm) · [EF35mm F1.4 L II](/lens/canon-ef-35mm-f14l-ii-usm) |
 | [2005–2010](https://global.canon/en/c-museum/history/story11.html) | Subwavelength coating and Hybrid IS | [EF100mm F2.8 L Macro IS](/lens/canon-ef-100mm-f28l-is-macro) |
-| [2001–2004](https://global.canon/en/c-museum/history/story10.html) | Diffractive optics and the first EF-S lens | [EF400mm F4 DO IS](/lens/canon-ef-400mm-f4-do-is-usm) · [EF-S18–55mm F3.5–5.6 (the chapter names the USM version)](/lens/canon-ef-s-18-55mm-f3p5-5p6) |
+| [2001–2004](https://global.canon/en/c-museum/history/story10.html) | Diffractive optics and the EF-S 18–55mm kit lens of the EOS Kiss Digital | [EF400mm F4 DO IS](/lens/canon-ef-400mm-f4-do-is-usm) · [EF-S18–55mm F3.5–5.6 (the chapter names the USM version)](/lens/canon-ef-s-18-55mm-f3p5-5p6) |
 | [1997–2000](https://global.canon/en/c-museum/history/story09.html) | Image-stabilized lenses | [EF75–300mm F4–5.6 IS](/lens/canon-ef-75-300mm-f4-56-is-usm) · [EF300mm F4 L IS](/lens/canon-ef-300mm-f4l-is-usm) |
 | [1987–1991](https://global.canon/en/c-museum/history/story07.html) | The EF mount and its fastest lens | [EF50mm F1.0 L](/lens/canon-ef-50f10l) |
 | [1955–1969](https://global.canon/en/c-museum/history/story04.html) | R and FL lenses, and the first fluorite telephotos | [R 58mm F1.2](/lens/canon-r-58mm-f12) · [FL-F300mm F5.6](/lens/canon-fl-f-300mm-f56) · [FL-F500mm F5.6](/lens/canon-fl-f-500mm-f56) (probable patent matches) |
 | [1946–1954](https://global.canon/en/c-museum/history/story03.html) | Hiroshi Ito's correction of coma in the fast Gauss lens | [Serenar 50mm F1.8](/lens/canon-serenar-50f18) |
 
-The [1970–1975](https://global.canon/en/c-museum/history/story05.html) and [1976–1986](https://global.canon/en/c-museum/history/story06.html) chapters set out the design goals of the FD and New FD series without following single lenses.
+The [1970–1975](https://global.canon/en/c-museum/history/story05.html) and [1976–1986](https://global.canon/en/c-museum/history/story06.html) chapters set out the design goals of the FD and New FD series, with examples such as the FD50mm F1.4 S.S.C. and the FD55mm F1.2 AL.
 
 ### Fluorite
 
-[Fluorite lenses](https://global.canon/en/c-museum/special/exhibition2.html) follows Canon's work on artificial crystal from the start of the F Project in August 1966 to the FL-F300mm F5.6 of May 1969. It explains secondary chromatic aberration, crystal growth and why fluorite takes longer to polish than glass. A closing table lists every Canon lens with a fluorite element. The following are in the catalog.
+[Fluorite lenses](https://global.canon/en/c-museum/special/exhibition2.html) follows Canon's work on artificial crystal from the start of the F Project in August 1966 to the FL-F300mm F5.6 of May 1969. It explains secondary chromatic aberration, crystal growth and why fluorite takes longer to polish than glass. A closing table lists Canon's fluorite lenses as of May 2021. The following are in the catalog.
 
 | Year | Lens on Surface & Stop |
 | --- | --- |
@@ -192,7 +192,7 @@ The [1970–1975](https://global.canon/en/c-museum/history/story05.html) and [19
 
 ### Aspherical Elements
 
-[Aspherical lens elements](https://global.canon/en/c-museum/special/exhibition1.html) begins with Canon's first research in 1963 and the FD55mm F1.2 AL of 1971. It describes four ways of making an asphere: grinding and polishing, plastic molding, glass molding and the replica process. Canon names the [New FD35–105mm F3.5–4.5](/lens/canon-new-fd-35-105mm-f35-45) of 1985 as the first interchangeable 35mm-format lens with a glass-molded asphere; the catalog design is a probable patent match. The article also pictures large elements from the [EF11–24mm F4 L](/lens/canon-ef-11-24-f4l-usm) and [RF28–70mm F2 L](/lens/canon-rf-28-70-f2).
+[Aspherical lens elements](https://global.canon/en/c-museum/special/exhibition1.html) begins with Canon's first research in 1963 and the FD55mm F1.2 AL of 1971. It describes four ways of making an asphere: grinding and polishing, plastic molding, glass molding and the replica process. Canon names the [New FD35–105mm F3.5–4.5](/lens/canon-new-fd-35-105mm-f35-45) of 1985 as the first interchangeable 35mm-format lens with a glass-molded asphere; the catalog design is a probable patent match. The article pictures the large ground asphere of the [EF11–24mm F4 L](/lens/canon-ef-11-24-f4l-usm) and the complete [RF28–70mm F2 L](/lens/canon-rf-28-70-f2).
 
 A table of RF lenses with aspherical elements, current to September 2023, includes these catalog lenses that have no story of their own above.
 

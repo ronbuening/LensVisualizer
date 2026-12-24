@@ -26,7 +26,7 @@ SIGMA's current English pages identify the episode number but do not display a p
 | Episode 7 | 24–70mm F2.8 DG DN \| Art | [Read at SIGMA](https://www.sigma-global.com/en/our-community/sein/ohsone/24-70mm-f2-8-dg-dn-art/) | [24–70mm F2.8 DG OS HSM \| Art](/lens/sigma-24-70-f28-dg-os-hsm-art) (comparison) · [14–24mm F2.8 DG DN Art (sibling)](/lens/sigma-14-24-f28-dg-dn-art) |
 | Episode 6 | 45mm F2.8 DG DN \| Contemporary | [Read at SIGMA](https://www.sigma-global.com/en/our-community/sein/ohsone/45mm-f2-8-dg-dn-contemporary/) | [45mm F2.8 DG DN](/lens/sigma-45mm-f28-dg-dn-contemporary) · [Sony Sonnar T\* FE 35mm F2.8 ZA (comparison)](/lens/sony-sonnar-fe-35-f28-za) |
 | Episode 5 | U-AF 55–200mm F4.5 | [Read at SIGMA](https://www.sigma-global.com/en/our-community/sein/ohsone/u-af-55-200-45/) | — |
-| Episode 4 | SIGMA's 28mm primes, part 2: the autofocus era | [Read at SIGMA](https://www.sigma-global.com/en/our-community/sein/ohsone/28mm_2/) | [28mm F1.8 EX DG](/lens/sigma-28mm-f18-ex-dg-aspherical-macro) · [28mm F1.4 DG HSM Art](/lens/sigma-28mm-f14-dg-hsm-art) · [24mm F1.8 EX DG](/lens/sigma-24mm-f18-ex-dg-aspherical-macro) · [40mm F1.4 DG HSM Art (sibling designs)](/lens/sigma-art-40-f14) |
+| Episode 4 | SIGMA's 28mm primes, part 2: the autofocus era | [Read at SIGMA](https://www.sigma-global.com/en/our-community/sein/ohsone/28mm_2/) | [28mm F1.8 EX DG](/lens/sigma-28mm-f18-ex-dg-aspherical-macro) · [28mm F1.4 DG HSM Art](/lens/sigma-28mm-f14-dg-hsm-art) · [24mm F1.8 EX DG (shares parts with the 28mm F1.8)](/lens/sigma-24mm-f18-ex-dg-aspherical-macro) · [40mm F1.4 DG HSM Art (developed alongside the 28mm F1.4)](/lens/sigma-art-40-f14) |
 | Episode 3 | SIGMA's 28mm primes, part 1: the manual-focus era | [Read at SIGMA](https://www.sigma-global.com/en/our-community/sein/ohsone/28mm_1/) | [H.L. Wide 28mm F2.8 (originally Non Vignetting)](/lens/sigma-hl-wide-28mm-f28) |
 | Episode 2 | 70–200mm F2.8 DG OS HSM \| Sports | [Read at SIGMA](https://www.sigma-global.com/en/our-community/sein/ohsone/70-200mm-f2-8-dg-os-hsm/) | [Nikon AI-S Zoom-Nikkor 80–200mm F2.8 ED (first of the class)](/lens/nikon-ais-zoom-nikkor-80-200mm-f28-ed) |
 | Episode 1 | 60–600mm F4.5–6.3 DG OS HSM \| Sports | [Read at SIGMA](https://www.sigma-global.com/en/our-community/sein/ohsone/60-600mm-dg-os-hsm-sports/) | [60–600mm F4.5–6.3 DG OS HSM Sports](/lens/sigma-60-600mm-f45-63-dg-os-hsm-sports) · [50–500mm F4.5–6.3 DG OS HSM (direct predecessor)](/lens/sigma-apo-50-500mm-f45-63-dg-os-hsm) · [50–500mm F4–6.3 EX RF HSM (original predecessor)](/lens/sigma-apo-50-500mm-f4-63-ex-rf-hsm) · [100–400mm F5–6.3 DG OS HSM Contemporary (companion)](/lens/sigma-100-400-f5-63-dg-os-hsm-contemporary) |
@@ -75,13 +75,13 @@ SIGMA’s Japanese site has a three-part [開発インサイドストーリー](
 
 ## Engineer Interviews
 
-These interviews are in Japanese. Two are on SIGMA’s recruiting site, which does not show publication dates; the third is from SIGMA’s official note account.
+All of these are in Japanese. SIGMA’s recruiting site hosts the interviews and Project Stories without publication dates. The report on the I series talk is from SIGMA’s official note account.
 
 | Subject | Official article | Surface & Stop |
 | --- | --- | --- |
 | Optical design, with the 85mm F1.4 DG HSM Art and a project to raise lens transmittance | [Interview: optical design](https://recruiting.sigma-photo.co.jp/interview-optical.html) | [85mm F1.4 DG HSM Art](/lens/sigma-85f14-art) |
 | Mechanical design, with the two generations of 70mm macro | [Interview: mechanical design](https://recruiting.sigma-photo.co.jp/interview-mechanism.html) | [70mm F2.8 DG Macro Art](/lens/sigma-70mm-f28-dg-macro-art) · [Macro 70mm F2.8 EX DG (predecessor)](/lens/sigma-macro-70mm-f28-ex-dg) |
-| How the 45mm F2.8 DG DN became the model for the I series | [Project Story 1](https://recruiting.sigma-photo.co.jp/projectstory01.html) · [CP+ 2021 talk](https://note.com/sigma_japan/n/n6c5c72f01f1d) (2021-03-08) | [45mm F2.8 DG DN](/lens/sigma-45mm-f28-dg-dn-contemporary) · [35mm F2 DG DN](/lens/sigma-35mm-f2-dg-dn-contemporary) · [65mm F2 DG DN](/lens/sigma-65mm-f2-dg-dn) · [24mm F3.5 DG DN](/lens/sigma-24mm-f35-dg-dn) |
+| How the 45mm F2.8 DG DN became the model for the I series | [Project Story 1](https://recruiting.sigma-photo.co.jp/projectstory01.html) · [report on a CP+ 2021 talk](https://note.com/sigma_japan/n/n6c5c72f01f1d) (published 2021-03-08) | [45mm F2.8 DG DN](/lens/sigma-45mm-f28-dg-dn-contemporary) · [35mm F2 DG DN](/lens/sigma-35mm-f2-dg-dn-contemporary) · [65mm F2 DG DN](/lens/sigma-65mm-f2-dg-dn) · [24mm F3.5 DG DN](/lens/sigma-24mm-f35-dg-dn) |
 | Optical, mechanical and firmware design of the 150–600mm F5–6.3 DG DN OS Sports | [Project Story 3](https://recruiting.sigma-photo.co.jp/projectstory03.html) | — |
 
 ## Additional SEIN Interviews
@@ -99,4 +99,4 @@ SIGMA's [history page](https://www.sigma-global.com/en/history/) dates its produ
 | Year | Entry | Surface & Stop |
 | --- | --- | --- |
 | 2003 | APO 80–400mm F4.5–5.6 EX OS, SIGMA's first telephoto zoom with optical stabilization | [APO 80–400mm F4.5–5.6 EX OS](/lens/sigma-80-400mm-f45-56-ex-os) |
-| 2000 | APO 50–500mm F4–6.3 EX RF HSM, described as the first 10× super-telephoto zoom | [APO 50–500mm F4–6.3 EX RF HSM](/lens/sigma-apo-50-500mm-f4-63-ex-rf-hsm) |
+| 2000 | APO 50–500mm F4–6.3 EX RF HSM, SIGMA's first 10× zoom to reach 500mm | [APO 50–500mm F4–6.3 EX RF HSM](/lens/sigma-apo-50-500mm-f4-63-ex-rf-hsm) |

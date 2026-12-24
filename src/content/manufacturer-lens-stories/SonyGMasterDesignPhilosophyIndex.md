@@ -1,7 +1,7 @@
 ---
 slug: sony-g-master-design-philosophy-index
 title: "Sony: G Master Design Philosophy"
-summary: An index of Sony's twelve numbered G Master developer interviews on α Universe plus developer features on other G Master, G and A-mount lenses and the fixed lenses of the RX1 and RX100, with exact Surface & Stop catalog matches.
+summary: An index of Sony's twelve numbered G Master developer interviews on α Universe plus developer features on other G Master, G and A-mount lenses and the fixed lenses of the RX1 and RX100, with links to matching lenses and related designs on Surface & Stop.
 tag: guide
 series: manufacturer-lens-stories
 seriesOrder: 10
@@ -16,13 +16,13 @@ The series is **Japanese-language only**; Sony publishes no English edition of i
 
 ## Installment Index
 
-Installments are numbered 001 through 012 and are listed here newest first, with the dates printed on Sony's pages.
+Installments are numbered 001 through 012 and are listed here from the highest number down, with the dates printed on Sony's pages.
 
 | Sequence | Published | Lens | Official interview | Surface & Stop |
 | --- | --- | --- | --- | --- |
 | 012 | 2023-02-08 | FE 24–70mm F2.8 GM II | [Read at Sony](https://www.sony.jp/ichigan/a-universe/g-master/012/) | [FE 24–70mm F2.8 GM II](/lens/sony-fe-24-70mm-f28-gm-ii) · [FE 70–200mm F2.8 GM OSS II (aperture-ring comparison)](/lens/sony-fe-70-200mm-f28-gm-ii) |
 | 011 | 2020-11-25 | FE 12–24mm F2.8 GM | [Read at Sony](https://www.sony.jp/ichigan/a-universe/g-master/011/) | [FE 12–24mm F2.8 GM](/lens/sony-fe-1224f28-gm) |
-| 010 | 2020-03-11 | FE 600mm F4 GM OSS | [Read at Sony](https://www.sony.jp/ichigan/a-universe/g-master/010/) | [FE 600mm F4 GM OSS](/lens/sony-fe-600mm-f4-gm-oss) |
+| 010 | 2020-03-11 | FE 600mm F4 GM OSS | [Read at Sony](https://www.sony.jp/ichigan/a-universe/g-master/010/) | [FE 600mm F4 GM OSS (related prototype design)](/lens/sony-fe-600mm-f4-gm-oss) |
 | 009 | 2019-07-10 | FE 135mm F1.8 GM | [Read at Sony](https://www.sony.jp/ichigan/a-universe/g-master/009/) | [FE 135mm F1.8 GM](/lens/sony-fe-135-f18-gm) |
 | 008 | 2019-07-03 | FE 24mm F1.4 GM | [Read at Sony](https://www.sony.jp/ichigan/a-universe/g-master/008/) | [FE 24mm F1.4 GM](/lens/sony-fe-24mm-f14-gm) |
 | 007 | 2018-08-01 | FE 400mm F2.8 GM OSS | [Read at Sony](https://www.sony.jp/ichigan/a-universe/g-master/007/) | [FE 400mm F2.8 GM OSS](/lens/sony-fe-400mm-f28-gm-oss) |
@@ -54,8 +54,8 @@ Sony's corporate interview [Pioneering the Future with Optical Elements](https:/
 
 ## G Lens and A-mount Interviews
 
-- [FE 200–600mm F5.6–6.3 G OSS](https://www.sony.jp/ichigan/a-universe/g-lens/001/) (Japanese, 2020-03-18) is the only installment of a G Lens counterpart to the G Master series. The optical designer explains the internal zoom and how the aberrations were corrected with the [1.4× teleconverter](/teleconverters/sony-14x-teleconverter-sel14tc) and [2× teleconverter](/teleconverters/sony-2x-teleconverter-sel20tc) in mind. The lens is not in the catalog.
-- [α77 and α65 developer interview, part 5](https://www.sony.jp/ichigan/community/interview/A77A65/index05.html) (Japanese) covers the [DT 16–50mm F2.8 SSM](/lens/sony-dt-16-50mm-f28-ssm). The planner and lens designer explain why the zoom starts at 16mm and what that cost in edge illumination and field curvature. The [Vario-Sonnar T\* DT 16–80mm F3.5–4.5 ZA](/lens/sony-vario-sonnar-t-dt-16-80-f3-5-4-5-za) is named as the existing alternative.
+- [FE 200–600mm F5.6–6.3 G OSS](https://www.sony.jp/ichigan/a-universe/g-lens/001/) (Japanese, 2020-03-18) follows the format of the G Master interviews for a G lens. The optical designer explains the internal zoom and how the aberrations were corrected with the [1.4× teleconverter](/teleconverters/sony-14x-teleconverter-sel14tc) and [2× teleconverter](/teleconverters/sony-2x-teleconverter-sel20tc) in mind. The lens is not in the catalog.
+- [α77 and α65 developer interview, part 5](https://www.sony.jp/ichigan/community/interview/A77A65/index05.html) (Japanese) covers the [DT 16–50mm F2.8 SSM](/lens/sony-dt-16-50mm-f28-ssm). The planner explains why the zoom starts at 16mm, and the lens designer describes how aspherical elements kept light falloff and field curvature under control there. The [Vario-Sonnar T\* DT 16–80mm F3.5–4.5 ZA](/lens/sony-vario-sonnar-t-dt-16-80-f3-5-4-5-za) is one of two existing zooms the planner names as alternatives.
 - [αレンズ Technical Lab](https://www.sony.jp/ichigan/tech-lab/) (Japanese) has two features on the A-mount lenses. _The G Spirit_ interviews the [designers](https://www.sony.jp/ichigan/tech-lab/2-2.html), [quality testers](https://www.sony.jp/ichigan/tech-lab/2-3.html) and [assemblers](https://www.sony.jp/ichigan/tech-lab/2-4.html) of the G lenses, and the [plant tour](https://www.sony.jp/ichigan/tech-lab/1-1.html) follows production at Minokamo.
 
 ## Cyber-shot RX Lens Developer Interviews

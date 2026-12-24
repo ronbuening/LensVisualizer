@@ -10,11 +10,11 @@ toc: true
 
 # Cooke: Lens Histories from the Triplet to the Panchro
 
-Cooke Optics keeps unusually detailed records of its older lenses. The [Cooke Compendium](https://cookeoptics.com/compendium/) documents the still lenses series by series, the _Classic Cookes_ articles each examine one surviving lens, and longer features cover the Speed Panchro, the zooms and the Technicolor lenses. The name goes back to T. Cooke & Sons of York, where H. Dennis Taylor designed and patented the Triplet in 1893. Taylor, Taylor & Hobson of Leicester made the lenses.
+Cooke Optics keeps unusually detailed records of its older lenses. The [Cooke Compendium](https://cookeoptics.com/compendium/) documents the still lenses series by series, the _Classic Cookes_ articles revisit individual lenses and series, and longer features cover the Speed Panchro, the zooms and the Technicolor lenses. The name goes back to T. Cooke & Sons of York, where H. Dennis Taylor designed and patented the Triplet in 1893. Taylor, Taylor & Hobson of Leicester made the lenses.
 
 ## The Cooke Compendium
 
-Barbara Lowry compiled the Compendium from the company's catalogs. It gives the construction, designer, patent number and production dates of each series, with period catalog text and serial-numbered examples.
+Barbara Lowry compiled the Compendium from the company's catalogs. Its entries describe how each lens was built and often give the designer, patent number and production dates, along with period catalog text and serial-numbered examples.
 
 | Series in the Compendium | What Cooke records | Surface & Stop |
 | --- | --- | --- |
@@ -29,17 +29,17 @@ The Compendium's Series O entry identifies the f/2 Opic, British patent 157,040,
 
 When synchronized sound arrived on film sets, the noise of carbon arc lamps became a recording problem. Cinematographers switched to quieter, dimmer tungsten lights, and the move to 24 frames per second gave each frame less exposure time. Cooke traces how Lee adapted the Opic to these conditions in [The History of Panchro (Part 1)](https://cookeoptics.com/news-and-events/the-history-of-panchro-part-1/).
 
-The name refers to panchromatic film. As black-and-white stocks became sensitive to a wider range of colors, differences in where the lens focused those colors could soften the image. Cooke identifies US 1,955,591 with Lee's early Speed Panchro work. The patent gives one numerical example for a 16mm motion-picture camera, with six elements in four groups around a central stop.
+Cooke says the name most likely refers to panchromatic film. As black-and-white stocks became sensitive to a wider range of colors, differences in where the lens focused those colors could soften the image. Cooke identifies US 1,955,591 with Lee's early Speed Panchro work. The patent gives one numerical example for a 16mm motion-picture camera, with six elements in four groups. The catalog model places the aperture stop midway between the two inner groups.
 
 **[Open the 1 in f/2 patent example on Surface & Stop](/lens/cooke-speed-panchro-us1955591).**
 
-In the 1950s Gordon Cook redesigned the series with new optical glasses and coatings. Cooke singles out the [75mm Series II](/lens/cooke-speed-panchro-series-ii-75mm-f2) when discussing the amber discoloration that developed in some of its thorium-bearing glass.
+Gordon Cook began redesigning the series in 1948, and the Series II lenses appeared from 1953 with new glasses and coatings. Cooke singles out the [75mm Series II](/lens/cooke-speed-panchro-series-ii-75mm-f2) when discussing the amber discoloration that developed in some of its thorium-bearing glass.
 
-[The Panchro look](https://cookeoptics.com/news-and-events/recreating-the-panchro-look/) picks up the story with the modern Panchro/i Classic. Optical designer Graham Cassely describes finding the original prescriptions in the factory's paperwork and explains why the new lenses keep single-layer coatings.
+[The Panchro look](https://cookeoptics.com/news-and-events/recreating-the-panchro-look/) picks up the story with the modern Panchro/i Classic. Optical designer Graham Cassely describes finding the original prescriptions in the factory's paperwork. The article also explains how single-layer coatings help to recreate the lower contrast of the old lenses.
 
 ## Classic Cookes
 
-Each article starts from one lens in Cooke's possession. They are listed newest first; Cooke's pages do not print a date, so the dates below come from their metadata.
+Many of these articles start from a lens in Cooke's own collection. They are listed newest first. Cooke's pages do not print a date, so the dates below come from their metadata.
 
 | Published | Lens | Official article | Surface & Stop |
 | --- | --- | --- | --- |

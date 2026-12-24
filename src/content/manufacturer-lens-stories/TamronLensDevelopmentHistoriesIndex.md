@@ -14,7 +14,7 @@ Tamron maintains three complementary first-party histories. Its brand timeline c
 
 ## Tamron Lens History
 
-The official [Tamron Lens History](https://www.tamron.com/global/consumer/brandsite/history/) begins with the 135mm F4.5 Model 280 from 1958 and follows the company's interchangeable lenses through the mirrorless era. It records model numbers, dates, and technologies including interchangeable mounts, telephoto and mirror lenses, Adaptall, SP, autofocus, vibration compensation, and Di III designs. Its entries currently end in 2020, so later mirrorless lenses in the catalog do not appear below.
+The official [Tamron Lens History](https://www.tamron.com/global/consumer/brandsite/history/) begins with the 135mm F4.5 Model 280 from 1958 and follows the company's interchangeable lenses through the mirrorless era. It records model numbers, dates, and technologies including interchangeable mounts, telephoto and mirror lenses, Adaptall, SP, autofocus, vibration compensation, and Di III designs. The timeline currently ends in 2020, so the table below leaves out later mirrorless lenses.
 
 The following models in that timeline have exact catalog matches. Years follow Tamron’s timeline; model numbers distinguish similarly named generations.
 
@@ -88,6 +88,6 @@ In 2005 Tamron set up a small group to develop its own image stabilization and f
 ## How Tamron Makes Lenses
 
 - [An Inspiring Visit to a Plant Overseas](https://www.tamron.com/global/monozukuri/blog01/) is a ten-part tour of Tamron's Foshan factory by photographer Kimio Tanaka, covering design, glass selection, grinding, aspheres, coating and assembly.
-- [Lens Test Plates](https://www.tamron.com/global/monozukuri/waza/genki/) describes the master gauges, about 2,000 pairs made since 1966, that Tamron uses to check lens surfaces by their interference fringes.
-- [Large-Aperture XGM](https://www.tamron.com/global/monozukuri/waza/xgm/) explains how the large molded front asphere of the SP 15–30mm F2.8 is made.
+- [Lens Test Plates](https://www.tamron.com/global/monozukuri/waza/genki/) describes the master gauges Tamron has made since 1966. It keeps about 2,000 pairs and uses copies of them on the production line, where interference fringes reveal errors in a lens surface.
+- [Large-Aperture XGM](https://www.tamron.com/global/monozukuri/waza/xgm/) explains how Tamron molds the large aspherical element in the front group of the SP 15–30mm F2.8.
 - The [History of Tamron](https://www.tamron.com/global/company/tamron_history_courses.html) goes back to the lens-polishing shop founded in Urawa in 1950. It explains the thinking behind the T-mount, the first 90mm F2.5 and the first 28–200mm zoom, and ends its lens account with models such as the [SP 150–600mm (A011)](/lens/tamron-sp-a011-150-600mm-f5-63-vc).

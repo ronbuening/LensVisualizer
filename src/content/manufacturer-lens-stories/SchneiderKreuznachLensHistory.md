@@ -14,7 +14,7 @@ Schneider-Kreuznach publishes an illustrated history of its Variogon zooms, a co
 
 ## The Variogon Zooms
 
-[What is a VARIOGON lens?](https://schneiderkreuznach.com/en/industrial-optics/knowledge-hub/what-is-a-variogon-lens) explains how Schneider learned to build zooms, with cross-sections of the lenses it discusses. Its first prototype was the 10–40mm f/2.8 for 8mm film cameras. The article uses that lens to show the difference between mechanical and optical compensation. The television zooms that followed reached a 30× range, with 31 lenses in 22 members, and in 1987 the TV 91 replaced mechanical cams with microprocessor control.
+[What is a VARIOGON lens?](https://schneiderkreuznach.com/en/industrial-optics/knowledge-hub/what-is-a-variogon-lens) explains how Schneider learned to build zooms, with cross-sections of the lenses it discusses. Its first prototype was the 10–40mm f/2.8 for 8mm film cameras. The article contrasts mechanical and optical compensation and uses that lens to illustrate the mechanical kind. The television zooms that followed reached a 30× range, with 31 lenses in 22 members, and in 1987 the TV 91 replaced mechanical cams with microprocessor control.
 
 | Lens in the article | Use | Surface & Stop |
 | --- | --- | --- |
@@ -40,6 +40,6 @@ Schneider also lists [its European, US and German patents](https://schneiderkreu
 | DE 1,273,853 | Karl Macher | [Leica Super-Angulon-M 21mm f/3.4](/lens/leica-super-angulon-m-21mm-f34) |
 | DE 1,107,416 | Günter Klemt, Karl Macher | [Leica Super-Angulon 21mm f/4](/lens/leica-super-angulon-21mm-f4) |
 | DE 927,540 | Wolfram W. Albrecht | [Cinegon 6.5mm f/1.9](/lens/schneider-cinegon-65f19) |
-| DE 753,329 | None named | [Xenar 50mm f/2.8](/lens/schneider-kreuznach-xenar-50f28) |
+| DE 753,329 | “Fa. Schneider” (the company) | [Xenar 50mm f/2.8](/lens/schneider-kreuznach-xenar-50f28) |
 
 Schneider designed and made the two Super-Angulon wide-angles that Leica sold for its rangefinder cameras.
