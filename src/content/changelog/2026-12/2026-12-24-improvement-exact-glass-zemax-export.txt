@@ -1,0 +1,1 @@
+Zemax downloads can include a glass catalog that keeps every glass exact across the visible range

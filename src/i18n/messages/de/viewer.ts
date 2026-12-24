@@ -173,6 +173,9 @@ export const viewer = {
   "viewer.export.positionHelp": "Nur Stellungen, die in der Quelle veröffentlicht sind, jeweils bei offener Blende.",
   "viewer.export.format": "DATEIFORMAT",
   "viewer.export.forZemax": "Für OpticStudio und Programme, die dessen Dateien importieren",
+  "viewer.export.glassCatalog": "Mit exakten Glasdaten (.agf)",
+  "viewer.export.glassCatalogHelp":
+    "Eine ZIP-Datei mit einem Glaskatalog, den Sie zuerst in OpticStudio kopieren. Ohne ihn nähert OpticStudio das Glas abseits der d-Linie nur an.",
   "viewer.export.forProgram": "Für {program}",
   "viewer.export.forSpreadsheet":
     "Für jede Tabellenkalkulation, mit allen veröffentlichten Stellungen in einer Tabelle",

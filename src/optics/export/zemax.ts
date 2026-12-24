@@ -6,6 +6,7 @@
 
 import type { ExportMedium, ExportModel, ExportSurface } from "./exportTypes.js";
 import { mediumDispersion } from "./exportModel.js";
+import { glassTable } from "./glassTable.js";
 import { asciiText, fileText, headerLines, micronText, num, wrapText, writtenFieldsDeg } from "./text.js";
 
 /** Longest text a `NOTE 0` line carries in genuine files; a longer note goes on in the next line. */
@@ -19,15 +20,19 @@ const EVENASPH_MAX_POWER = 16;
  * Write a model as a Zemax lens file.
  *
  * @param model - neutral model of a sequential, refractive lens
+ * @param catalog - name of the glass catalog that holds the lens's glasses (`agf.ts`); without one, each glass is a model
+ * glass that OpticStudio completes from three numbers
  * @returns `.zmx` text, ASCII with CRLF line ends
  */
-export function writeZemax(model: ExportModel): string {
+export function writeZemax(model: ExportModel, catalog?: string): string {
   const slots = (values: readonly number[], fill: number) =>
     [...values.map(num), ...Array<string>(FIELD_SLOTS - values.length).fill(String(fill))].join(" ");
   const fields = writtenFieldsDeg(model);
   const header = [
     ...headerLines(model),
-    "Model glasses are exact at the d line only; OpticStudio fits the other lines.",
+    catalog
+      ? `Glass comes from the catalog ${catalog}.agf, which must be in OpticStudio's glass catalog folder.`
+      : "Model glasses are exact at the d line only; OpticStudio fits the other lines.",
     "Switch on ray aiming for off-axis results.",
   ];
   const {
@@ -35,6 +40,7 @@ export function writeZemax(model: ExportModel): string {
     wavelengthsNm,
     position: { objectDistanceMm },
   } = model;
+  const { names } = glassTable(surfaces);
   return fileText([
     "VERS 140124 258 36214",
     "MODE SEQ",
@@ -44,6 +50,7 @@ export function writeZemax(model: ExportModel): string {
     "UNIT MM X W X CM MR CPMM",
     "FLOA",
     "ENVD 20 1 0",
+    ...(catalog ? [`GCAT ${catalog}`] : []),
     `FTYP 0 0 ${fields.length} ${wavelengthsNm.length} 0 0 0`,
     `XFLN ${slots([], 0)}`,
     `YFLN ${slots(fields, 0)}`,
@@ -51,7 +58,9 @@ export function writeZemax(model: ExportModel): string {
     ...wavelengthsNm.map((nm, i) => `WAVM ${i + 1} ${micronText(nm)} 1`),
     "PWAV 1",
     ...plainSurface(0, objectDistanceMm === null ? "INFINITY" : num(objectDistanceMm)),
-    ...surfaces.flatMap((surface, i) => lensSurface(surface, i + 1, i === 0 || surfaces[i - 1].medium === null)),
+    ...surfaces.flatMap((surface, i) =>
+      lensSurface(surface, i + 1, i === 0 || surfaces[i - 1].medium === null, catalog ? names[i] : null),
+    ),
     ...plainSurface(surfaces.length + 1, "0"),
   ]);
 }
@@ -61,7 +70,7 @@ function plainSurface(number: number, thickness: string): string[] {
   return [`SURF ${number}`, "  TYPE STANDARD", '  CURV 0 0 0 0 0 ""', `  DISZ ${thickness}`];
 }
 
-function lensSurface(surface: ExportSurface, number: number, airBefore: boolean): string[] {
+function lensSurface(surface: ExportSurface, number: number, airBefore: boolean, glassName: string | null): string[] {
   const { medium, clips, isStop } = surface;
   const radius = num(surface.semiDiameter);
   return [
@@ -70,7 +79,7 @@ function lensSurface(surface: ExportSurface, number: number, airBefore: boolean)
     ...shape(surface),
     `  COMM ${asciiText([surface.label, medium?.glass].filter(Boolean).join(" | "))}`,
     `  DISZ ${num(surface.thickness)}`,
-    ...(medium ? [modelGlass(medium)] : []),
+    ...(medium ? [glassLine(medium, glassName)] : []),
     `  DIAM ${radius} ${clips ? 1 : 0} 0 0 1 ""`,
     // A fixed semi-diameter stops rays at glass only; between two airs the surface needs an aperture of its own.
     ...(clips && !medium && airBefore ? [`  CLAP 0 ${radius} 0`] : []),
@@ -102,10 +111,11 @@ function shape({ radius, conic, terms }: ExportSurface): string[] {
   ];
 }
 
-/** Index at d, Abbe number, and the g partial dispersion's distance from Zemax's own normal line. */
-function modelGlass(medium: ExportMedium): string {
-  const dispersion = mediumDispersion(medium);
-  const vd = dispersion?.vd ?? 0;
-  const dPgF = dispersion ? dispersion.pgF - (0.6438 - 0.001682 * vd) : 0;
-  return `  GLAS ___BLANK 1 0 ${num(medium.modelIndices[0])} ${num(vd)} ${num(dPgF)} 0 0 0 0 0`;
+/** A named catalog glass, or a model glass: index at d, Abbe number and Zemax's partial-dispersion term. */
+function glassLine(medium: ExportMedium, name: string | null): string {
+  const { vd, dPgF } = mediumDispersion(medium) ?? { vd: 0, dPgF: 0 };
+  const nd = num(medium.modelIndices[0]);
+  return name
+    ? `  GLAS ${name} 0 0 ${nd} ${num(vd)} 0 0 0 0 0 0`
+    : `  GLAS ___BLANK 1 0 ${nd} ${num(vd)} ${num(dPgF)} 0 0 0 0 0`;
 }

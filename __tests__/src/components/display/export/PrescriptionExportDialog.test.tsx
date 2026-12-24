@@ -87,6 +87,35 @@ describe("PrescriptionExportDialog", () => {
     expect(blob.type).toBe("application/zip");
   });
 
+  it("adds the glass catalog to a Zemax download, and to no other", async () => {
+    await openDialog(zoomFile());
+    fireEvent.click(format(/^OSLO/));
+    const catalog = screen.getByRole<HTMLInputElement>("checkbox", { name: /With exact glass/ });
+    fireEvent.click(catalog);
+    expect(format(/^Zemax/).checked).toBe(true);
+    fireEvent.click(downloadButton());
+    fireEvent.click(screen.getByRole("radio", { name: /All 3 published positions/ }));
+    fireEvent.click(downloadButton());
+    fireEvent.click(format(/^OSLO/));
+    fireEvent.click(screen.getByRole("radio", { name: "Published position" }));
+    fireEvent.click(downloadButton());
+    expect(catalog.checked).toBe(true);
+    expect(vi.mocked(downloadBlob).mock.calls.map(([, fileName]) => fileName)).toEqual([
+      "export-singlet-49.2mm-inf-zmx-with-glass.zip",
+      "export-singlet-zmx-with-glass.zip",
+      "export-singlet-49.2mm-inf.len",
+    ]);
+    /* Stored, so the names and text are readable in the archive. */
+    const archive = await vi.mocked(downloadBlob).mock.calls[0][0].text();
+    for (const part of ["export-singlet-49.2mm-inf.zmx", "export-singlet.agf", "README.txt", "GCAT export-singlet"])
+      expect(archive).toContain(part);
+  });
+
+  it("offers no glass catalog where Zemax is refused", async () => {
+    await openDialog(singletFile({ imageSurface: { R: -80, sd: 10 } }));
+    expect(screen.queryByRole("checkbox")).toBeNull();
+  });
+
   it("shows a lone position as text, and the table without a position choice", async () => {
     await openDialog(singletFile());
     expect(screen.getByText("∞ (the only published position)")).toBeTruthy();
@@ -163,7 +192,7 @@ describe("PrescriptionExportDialog", () => {
 describe("packDownload", () => {
   it("keeps the extension of a lens file by giving it no text type", () => {
     const file = { fileName: "lens-inf.zmx", text: "MODE SEQ", notes: [] };
-    expect(packDownload([file], []).blob.type).toBe("application/octet-stream");
-    expect(packDownload([{ ...file, fileName: "lens.csv" }], []).blob.type).toBe("text/csv;charset=utf-8");
+    expect(packDownload([file], "").blob.type).toBe("application/octet-stream");
+    expect(packDownload([{ ...file, fileName: "lens.csv" }], "").blob.type).toBe("text/csv;charset=utf-8");
   });
 });

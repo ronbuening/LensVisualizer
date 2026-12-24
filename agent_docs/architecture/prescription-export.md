@@ -25,6 +25,8 @@ Complete files: `agent_docs/prescription-export/samples/`. Writers: `src/optics/
 - The writers load with `import()` when the dialog opens. File text is English on every page; the dialog words the codes.
 - The slider positions only choose which published position comes first. It can differ from the screen, so the menu names
   it. The stop and the aberration-control ring on screen do not reach a file.
+- "With exact glass" adds `exportGlassCatalog(L)` to a Zemax download: the `.agf` and a `README.txt`, always in a zip. It is
+  off at first, because such a `.zmx` opens correctly only where the reader has installed the catalog.
 - One file downloads as it is and several as a zip. Lens files have no text type, because some phones rename a
   `text/plain` `.zmx` to `.txt`.
 - The dialog keeps Escape to itself. The analysis drawer and the diagram's zoom mode listen for it on the document.
@@ -131,8 +133,31 @@ SURF 0 … SURF n                   object, lens surfaces, image
   `ODDASPHE` stops at r^8, and 54 of the 59 go past that.
 - Model glass: take `nd`, `vd` and `P_gF` from our indices at the d, F, C and g lines, whatever the primary is.
   `dPgF = P_gF − (0.6438 − 0.001682·vd)`. The glass is exact at d and OpticStudio's own fit elsewhere.
+- With a glass catalog, `GCAT <name>` follows `ENVD` and a glass is `GLAS LV1 0 0 nd vd 0 0 0 0 0 0`, looked up by name.
 - Off-axis results need ray aiming switched on, as our own tracing aims at the real stop. Genuine files carry
   `RAIM 0 0 1 1 …` and `RAIM 0 2 1 1 …`, but nothing found says which value switches it on, so the notes say it in words.
+
+### Glass catalog `.agf`
+
+One catalog per lens, for all of its positions, named `<key>.agf`; `GCAT` takes a name without spaces or extension.
+
+```text
+CC Glass of NIKON NIKKOR Z 50mm f/1.2 S, fitted by Surface & Stop. CC BY-NC 4.0
+NM LV1 1 1 1.64 60.078 1 3 1      name, formula 1 (Schott), placeholder, nd, vd, no substitution, special, melt
+GC S-BSM81 (…); density and transmission not modeled
+ED 0 0 0 -0.0057 1                expansion twice, density, dPgF, ignore expansion
+CD a0 a1 a2 a3 a4 a5 0 0 0 0      always ten numbers
+TD 0 0 0 0 0 0 20                 no thermal data; reference 20 °C, as in ENVD
+OD -1 -1 -1 -1 -1 -1              no data
+LD 0.435 0.657                    micrometres
+IT 0.435 1 10                     micrometres, transmission, millimetres
+IT 0.657 1 10
+```
+
+- `n² = a0 + a1·λ² + a2·λ⁻² + a3·λ⁻⁴ + a4·λ⁻⁶ + a5·λ⁻⁸`, λ in micrometres, fitted to `anchoredIndexAtWavelength` between the
+  g and C lines (`dispersionFit.ts`). The constant is then set so that the source's own line is exact.
+- OpticStudio computes from `CD` alone; nd and vd are for reference. A comment holds at most 140 characters.
+- Every entry in three vendors' catalogs has `IT` lines, so ours do too, at full transmission.
 
 ## CODE V `.seq`
 
@@ -244,6 +269,7 @@ accents. A cell or comment that holds a comma or a quote is quoted. In order:
 | Zemax `NOTE 0`, `NOTE 4`, `ENVD 20 1 0` | Genuine files in ray-optics 0.9.8, `zemax/tests/`: `US05831776-1.zmx`, `354710-C-Zemax(ZMX).zmx` and `HoO-V2C18Ex27.zmx` |
 | Zemax `XASPHERE`, `XOSPHERE` powers | ZEMAX manual (2011), p. 298, and OpticStudio 2025 help; `XDAT` line layout from a genuine file with another surface type |
 | CODE V letters, `PRV`, `WL` sorting | optiland's writer, which cites CODE V 2025.03, and ray-optics' reader |
+| `.agf` records and the Schott formula | ZEMAX manual (2011), pp. 588–590 and 599–600; the HOYA, Ohara and Sumita catalogs; read back by optiland, with rays compared at every written line |
 | `GLAS ___BLANK 1 0 …` | Read by optiland, rayopt and ray-optics; the same line, with a dPgF of 0, is in `HoO-V2C18Ex27.zmx` (`VERS 161019`) below |
 | Zemax `dPgF` line | Agrees with the `dPgF` column of the Hoya, Ohara and Sumita `.agf` files to a median of 0.001, about 1e-5 in the g index; each vendor uses its own line |
 | ANSI-only `.zmx` in OSLO and FRED | Both vendors' help pages |

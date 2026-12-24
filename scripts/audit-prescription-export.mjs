@@ -1,7 +1,7 @@
 /**
  * Round-trip audit of every exported prescription: this site writes each published position of each catalog lens as
- * .zmx, .seq and .len, and each lens as .csv; optiland reads the files back, and rays traced there must land where ours
- * do.
+ * .zmx, .seq and .len, the .zmx also with its glass catalog, and each lens as .csv; optiland reads the files back, and
+ * rays traced there must land where ours do, at every written wavelength where the file states or computes it exactly.
  *
  * On demand only: it needs Python 3.11+ with optiland, which CI does not install.
  *
@@ -29,6 +29,7 @@ import { entrancePupilAtState } from "../src/optics/fieldGeometry.js";
 import { traceEngineRay } from "../src/optics/optics.js";
 import {
   buildExportModel,
+  exportGlassCatalog,
   exportPositions,
   exportPrescription,
   exportPrescriptionTable,
@@ -128,12 +129,12 @@ function printReport({ summary, lenses, leftOut, notes, errors }) {
   const all = Object.values(lenses);
   const positions = all.reduce((total, lens) => total + lens.positions, 0);
   console.log(`${all.length} lenses, ${positions} published positions\n`);
-  console.log("positions    format  files  no rays  failed  largest differences");
+  console.log("positions    format   files  no rays  failed  largest differences");
   for (const [group, formats] of Object.entries(summary))
     for (const [format, { files, withoutRays, failed, worst }] of Object.entries(formats)) {
       const differences = Object.entries(worst).map(([quantity, value]) => `${quantity} ${value.toExponential(1)}`);
       console.log(
-        `${group.padEnd(12)} ${format.padEnd(6)} ${String(files).padStart(6)} ${String(withoutRays).padStart(8)} ${String(
+        `${group.padEnd(12)} ${format.padEnd(7)} ${String(files).padStart(6)} ${String(withoutRays).padStart(8)} ${String(
           Object.keys(failed).length,
         ).padStart(7)}  ${differences.join(", ")}`,
       );
@@ -182,9 +183,10 @@ function writeLens(out, lens, { key, visible }, result) {
       if (!listed.has(`${zoom.index}/${focus.index}`)) result.leftOut.push(`${key} ${zoom.index}/${focus.index}`);
 
   const names = new Set();
-  const write = ({ fileName, text, notes }) => {
-    if (names.has(fileName)) throw new Error(`two files are named ${fileName}`);
-    names.add(fileName);
+  const write = ({ fileName, text, notes }, folder = out) => {
+    const path = join(folder, fileName);
+    if (names.has(path)) throw new Error(`two files are named ${fileName}`);
+    names.add(path);
     const extension = fileName.slice(fileName.lastIndexOf(".") + 1);
     for (const note of notes) {
       const id = `${extension} ${note}`;
@@ -192,10 +194,17 @@ function writeLens(out, lens, { key, visible }, result) {
     }
     if (/(^|[^\r])\n|\r(?!\n)/.test(text)) throw new Error(`${fileName} has a line end other than CRLF`);
     if (extension !== "csv" && /[^\x20-\x7e\r\n]/.test(text)) throw new Error(`${fileName} is not ASCII`);
-    writeFileSync(join(out, fileName), text);
+    writeFileSync(path, text);
     return fileName;
   };
   write(exportPrescriptionTable(lens));
+  // A folder of its own for each catalog: optiland lists the whole folder for every file it reads.
+  const exact = join(out, `${key}.exact`);
+  const withCatalog = positions.length > 0 && !exportProblems(lens, "zemax").length;
+  if (withCatalog) {
+    mkdirSync(exact, { recursive: true });
+    for (const file of exportGlassCatalog(lens)) write(file, exact);
+  }
   const reference = {
     key,
     table: positions.map((position) => referencePosition(buildExportModel(lens, position, "all"))),
@@ -203,7 +212,14 @@ function writeLens(out, lens, { key, visible }, result) {
       const exported = FORMATS.map((format) => exportPrescription(lens, position, format)).filter(({ ok }) => ok);
       const model = buildExportModel(lens, position);
       checkPublishedGaps(lens, model);
-      return { files: exported.map(write), ...referencePosition(model), ...(exported.length && traced(lens, model)) };
+      const catalogFile =
+        withCatalog && write(exportPrescription(lens, position, "zemax", { glassCatalog: true }), exact);
+      return {
+        files: exported.map((file) => write(file)),
+        ...(withCatalog && { catalogFile: `${key}.exact/${catalogFile}` }),
+        ...referencePosition(model),
+        ...(exported.length && traced(lens, model)),
+      };
     }),
   };
   writeFileSync(join(out, `${key}.ref.json`), JSON.stringify(reference));
@@ -227,13 +243,13 @@ function checkPublishedGaps(lens, { position: { name, zoomIndex, focusIndex }, s
   }
 }
 
-/** What optiland must find in a lens file beyond its rows: the pupil, and rays at the primary and the d line. */
+/** What optiland must find in a lens file beyond its rows: the pupil, and rays at every written line and the d line. */
 function traced(lens, model) {
   const { position, stopSemiDiameterMm, wavelengthsNm } = model;
   const { epSD } = entrancePupilAtState(stopSemiDiameterMm, position.focusT, position.zoomT, lens);
   return {
     entrancePupilDiameterMm: 2 * epSD,
-    rays: referenceRays(model, epSD, wavelengthsNm[0]),
+    raysByLine: wavelengthsNm.map((nm) => referenceRays(model, epSD, nm)),
     raysD: referenceRays(model, epSD, LINE_NM.d),
   };
 }

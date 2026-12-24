@@ -177,6 +177,9 @@ export const viewer = {
   "viewer.export.positionHelp": "Only positions the source publishes, each wide open.",
   "viewer.export.format": "FILE FORMAT",
   "viewer.export.forZemax": "For OpticStudio and programs that import its files",
+  "viewer.export.glassCatalog": "With exact glass (.agf)",
+  "viewer.export.glassCatalogHelp":
+    "A zip with a glass catalog to copy into OpticStudio first. Without it, OpticStudio approximates the glass away from the d line.",
   "viewer.export.forProgram": "For {program}",
   "viewer.export.forSpreadsheet": "For any spreadsheet, with every published position in one table",
   "viewer.export.table": "Table",

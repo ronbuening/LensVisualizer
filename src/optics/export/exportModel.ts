@@ -90,11 +90,13 @@ export function buildExportModel(
  * Abbe number and g partial dispersion of a medium at the d, F, C and g lines.
  *
  * @param medium - exported medium
- * @returns `vd` and `pgF`, or null for a medium stated without dispersion
+ * @returns `vd` and Zemax's `dPgF`, the distance of P_gF from its normal line; null for a medium without dispersion
  */
-export function mediumDispersion(medium: ExportMedium): { vd: number; pgF: number } | null {
+export function mediumDispersion(medium: ExportMedium): { vd: number; dPgF: number } | null {
   const [nd, nF, nC, ng] = medium.modelIndices;
-  return nF === nC ? null : { vd: (nd - 1) / (nF - nC), pgF: (ng - nF) / (nF - nC) };
+  if (nF === nC) return null;
+  const vd = (nd - 1) / (nF - nC);
+  return { vd, dPgF: (ng - nF) / (nF - nC) - (0.6438 - 0.001682 * vd) };
 }
 
 /* ── Surfaces ── */
@@ -194,6 +196,7 @@ function exportMedium(
       glass: element?.glass ?? null,
       indices: wavelengthsNm.map(at),
       modelIndices: [d, F, C, g],
+      indexAt: at,
     },
     statedIndex: surface.nd,
     statedLine: element?.indexReference ?? "d",

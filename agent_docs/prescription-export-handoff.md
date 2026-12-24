@@ -48,20 +48,6 @@ failure and 2 means optiland is missing, so the audit did not run.
 
 Start each with one of these. They can run at the same time.
 
-### E3: exact glass for Zemax
-
-```text
-Implement stage E3 of PRESCRIPTION_EXPORT_PLAN.md.
-
-Fit each exported glass to AGF formula 1 (Schott: n² = a0 + a1·λ² + a2·λ⁻² + a3·λ⁻⁴ + a4·λ⁻⁶ + a5·λ⁻⁸, λ in micrometres)
-over 435.8 to 656.3 nm. Fit in a scaled variable by QR: the raw normal equations are badly conditioned. Write the .agf,
-name it in GCAT, and offer a zip (src/utils/storedZip.ts) with the .zmx, the .agf and a short text file. optiland reads .agf folders through the
-agf_dirs argument of load_zemax_file.
-
-Done when: the standard checks pass, and the audit reads each pair with every written index within 1e-6 and rays at F
-and C within 1e-4 mm.
-```
-
 ### E4: one file for every position
 
 ```text
@@ -97,6 +83,7 @@ For whoever has a license. Use `nikkor-z50f12` (a prime), `nikkor-z-24-70-f28` a
 1. The file opens with no warning. Note any warning word for word.
 2. The focal length matches the value on our page.
 3. A layout drawing matches our diagram, including the stop.
-4. In OpticStudio, read the index of the first glass at d, F and C and compare it with the `.seq` file's `PRV` rows.
+4. In OpticStudio, also open a download "with exact glass" after installing its `.agf`. Read the index of the first glass at
+   d, F and C; it must equal the `.seq` file's `PRV` row to seven decimals.
 5. Save the file from the program under a new name and send it back. A genuine saved file settles most open syntax,
    including the ray-aiming line. One saved with two configurations unblocks single-file zooms in E4.
