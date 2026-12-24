@@ -18,27 +18,27 @@ All 31 table rows, 17 index and Abbe-number pairs, the three rows of D5, D15 and
 
 ## First-Order Check
 
-| Quantity, wide / middle / tele | Patent | Model |
-| ------------------------------ | ------ | ----- |
-| Focal length (mm) | 18.78 / 59.96 / 191.41 | 18.784 / 59.964 / 191.408 |
-| Back focus (mm) | 38.58 / 59.64 / 71.97 | 38.577 / 59.635 / 71.970 |
-| f-number | 3.64 / 5.14 / 6.06 | 3.64 / 5.14 / 6.06 |
-| Half field (°) | 38.0 / 12.8 / 4.1 | 38.0 / 12.8 / 4.1 at 14.17 mm image height |
-| Focal length of G2, G4 (mm) | −11.39, 36.65 | −11.395, 36.650 |
-| Movement of G1, G2 (mm) | 51.84, 9.22 | 51.835, 9.217 |
-| Magnification of G2 at the long end | 0.98 | 0.977 |
-| Magnification of G3 and G4 at the wide end | 1.18 | 1.184 |
+| Quantity, wide / middle / tele             | Patent                 | Model                                      |
+| ------------------------------------------ | ---------------------- | ------------------------------------------ |
+| Focal length (mm)                          | 18.78 / 59.96 / 191.41 | 18.784 / 59.964 / 191.408                  |
+| Back focus (mm)                            | 38.58 / 59.64 / 71.97  | 38.577 / 59.635 / 71.970                   |
+| f-number                                   | 3.64 / 5.14 / 6.06     | 3.64 / 5.14 / 6.06                         |
+| Half field (°)                             | 38.0 / 12.8 / 4.1      | 38.0 / 12.8 / 4.1 at 14.17 mm image height |
+| Focal length of G2, G4 (mm)                | −11.39, 36.65          | −11.395, 36.650                            |
+| Movement of G1, G2 (mm)                    | 51.84, 9.22            | 51.835, 9.217                              |
+| Magnification of G2 at the long end        | 0.98                   | 0.977                                      |
+| Magnification of G3 and G4 at the wide end | 1.18                   | 1.184                                      |
 
 The image plane uses the printed back focus, which lies within 0.005 mm of the paraxial focus.
 
-At the edge of the field the calculated sagittal and tangential image offsets are +0.12/−0.67, −0.04/−0.17 and +0.10/+0.43 mm at the three focal lengths, taken through the middle of the beam that the rims let through. Figs. 4–6 read about +0.10/−0.61, −0.04/−0.17 and +0.10/+0.45 mm. The C, d and g curves of spherical aberration follow the plots to about 0.03 mm.
+At the edge of the field the calculated sagittal and tangential image offsets are +0.12/−0.60, −0.04/−0.17 and +0.09/+0.42 mm at the three focal lengths, taken through the middle of the beam that the rims let through. Figs. 4–6 read about +0.10/−0.61, −0.04/−0.17 and +0.10/+0.45 mm. The C, d and g curves of spherical aberration follow the plots to about 0.03 mm.
 
 ## Values Not Printed in the Patent
 
 - **Clear radii.** Read from the glass outlines in Fig. 1, scaled on 28 surface positions (0.043 mm RMS). One reading step is about 0.06 mm.
 - **Surfaces that nearly meet.** The outlines of S8/S9, S12/S13, S20/S21 and S29/S30 meet near the rim, both in Fig. 1 and in Sigma's drawing. The curves would touch at 8.40, 7.98, 7.52 and 8.61 mm. S9, S12, S13, S20, S21 and S29 therefore end at 8.32, 7.9, 7.9, 7.44, 7.44 and 8.5 mm. The facing curves then take up at most 97.9% of the air space, so `checks.gapSagFrac` is 0.98. Flat lands at S8, S12, S13, S20, S21 and S29 carry the glass to its drawn edge.
 - **Full-aperture beam.** The axial beam clears every rim. The closest place is S20 at 191.41 mm, which needs 7.29 mm of its 7.44 mm, at infinity and at 0.45 m.
-- **Iris radius.** Calculated from the f-number at each zoom position. It is about 6.9 mm at all three printed positions. The position, 0.832 mm ahead of S17, is printed, and Sigma's drawing shows the iris in the same place.
+- **Iris radius.** Calculated from the f-number at each zoom position. It is 6.83, 6.81 and 6.84 mm at the three printed positions. The position, 0.832 mm ahead of S17, is printed, and Sigma's drawing shows the iris in the same place.
 - **Zoom positions.** Three of the 35 rows are printed: 18.78, 59.96 and 191.41 mm. The other 32 are calculated for a fixed image plane, with every group moving steadily toward the subject. Their f-numbers follow a smooth curve through the printed ones. The image stays within 0.005 mm of the plane at the rows and 0.023 mm between them.
 - **Near focus.** The patent names G2 as the focusing group (claim 1) and prints no near spacings. The travel to 0.45 m is calculated: 0.71, 2.11 and 8.42 mm at the three printed focal lengths. The 0.45 m is measured from the image plane. Twenty-five focus positions keep the image within 0.020 mm of the plane at the zoom rows and 0.03 mm between them. No near position is marked as published.
 - **Glass names.** HOYA equivalents chosen by index and Abbe number. The patent names no glasses. The two resin layers (1.51840 / 52.1) match no catalog glass.
@@ -66,9 +66,15 @@ The specifications come from Sigma: 15 elements in 13 groups, seven blades, f/22
 
 No prescription value was changed. The table is reproduced as printed.
 
+2026-12-24 final review:
+
+- Iris radius given as 6.83, 6.81 and 6.84 mm at the printed focal lengths, in place of about 6.9 mm. The larger figure is where the outermost axial ray crosses the iris plane; the model sizes the iris from the paraxial beam.
+- Image offsets at the edge of the field recalculated with the present clear radii. The largest change is in the tangential offset at 18.78 mm, −0.60 mm instead of −0.67 mm; Fig. 4 reads −0.61 mm.
+- Sale dates of the Pentax and Konica Minolta versions added.
+
 ## Remaining Questions
 
 - Sigma does not say which mount its 78.1 mm length applies to, so the patent's overall length has not been compared with it.
 - The makers of the glasses and the resin are not known.
 - The patent prints no near spacings, so the focus travel cannot be checked against Sigma's own beyond the published 0.45 m and 1:4.4.
-- The Digital Camera Watch report of 23 March 2005 gave 2 April as the sale date for both the Sigma and Canon versions. Its report of 23 May moved the Sigma version to 27 May. No sale dates for the Pentax and Sony versions were found. [March report](https://dc.watch.impress.co.jp/cda/lens/2005/03/23/1249.html) · [May report](https://dc.watch.impress.co.jp/cda/lens/2005/05/23/1584.html)
+- The Digital Camera Watch report of 23 March 2005 gave 2 April as the sale date for both the Sigma and Canon versions. Its report of 23 May moved the Sigma version to 27 May. Later reports set the Pentax version for 11 July and the Konica Minolta version for 27 November 2005. [March report](https://dc.watch.impress.co.jp/cda/lens/2005/03/23/1249.html) · [May report](https://dc.watch.impress.co.jp/cda/lens/2005/05/23/1584.html) · [July report](https://dc.watch.impress.co.jp/cda/lens/2005/07/07/1878.html) · [November report](https://dc.watch.impress.co.jp/cda/lens/2005/11/11/2682.html)

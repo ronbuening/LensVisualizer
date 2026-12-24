@@ -24,7 +24,7 @@ The stabilised lenses that followed have other optics. The 18-200mm F3.5-6.3 DC 
 
 Sigma lists a seven-blade diaphragm closing to f/22, a 62 mm filter, a closest focus of 45 cm, a size of 70 × 78.1 mm and a weight of 405 g. It names Sigma SA, Canon EF, Nikon F, Pentax and Sony A mounts. [Sigma specifications](https://www.sigma-global.com/en/lenses/18_200_35_63/)
 
-The announcement of 14 February 2005 gave no sale date. By 23 May 2005 the Canon and Nikon versions were on sale in Japan, and the Sigma version was set for 27 May. [Announcement](https://dc.watch.impress.co.jp/cda/lens/2005/02/14/956.html) · [Sale dates](https://dc.watch.impress.co.jp/cda/lens/2005/05/23/1584.html)
+The announcement of 14 February 2005 gave no sale date. By 23 May 2005 the Canon and Nikon versions were on sale in Japan, and the Sigma version was set for 27 May. The Pentax version was set for 11 July and the Konica Minolta version, whose mount Sigma now lists as Sony A, for 27 November. [Announcement](https://dc.watch.impress.co.jp/cda/lens/2005/02/14/956.html) · [May report](https://dc.watch.impress.co.jp/cda/lens/2005/05/23/1584.html) · [July report](https://dc.watch.impress.co.jp/cda/lens/2005/07/07/1878.html) · [November report](https://dc.watch.impress.co.jp/cda/lens/2005/11/11/2682.html)
 
 The patent's figures are the design values behind the marketed ones: 18.78–191.41 mm instead of 18–200 mm, and f/3.64–6.06 instead of f/3.5–6.3. The model keeps the patent's numbers.
 
@@ -32,12 +32,12 @@ The patent's figures are the design values behind the marketed ones: 18.78–191
 
 The lens has four groups with positive, negative, positive and positive power. The patent names them G1 to G4.
 
-| Group | Elements | Focal length (mm) | Movement, wide to tele (mm) | Job |
-| ----- | -------- | ----------------: | --------------------------: | --- |
-| G1 | L1–L3 | +75.59 | 51.84 | Collects the light and sets the tele magnification |
-| G2 | L4–L8 | −11.40 | 9.22 | Does most of the zooming, and all of the focusing |
-| G3 | L9–L11 | +56.17 | 27.99 | Carries the iris and starts the rear converging section |
-| G4 | L12–L15 | +36.65 | 33.39 | Forms the image and corrects the outer field |
+| Group | Elements | Focal length (mm) | Movement, wide to tele (mm) | Job                                                     |
+| ----- | -------- | ----------------: | --------------------------: | ------------------------------------------------------- |
+| G1    | L1–L3    |            +75.59 |                       51.84 | Collects the light and sets the tele magnification      |
+| G2    | L4–L8    |            −11.40 |                        9.22 | Does most of the zooming, and all of the focusing       |
+| G3    | L9–L11   |            +56.17 |                       27.99 | Carries the iris and starts the rear converging section |
+| G4    | L12–L15  |            +36.65 |                       33.39 | Forms the image and corrects the outer field            |
 
 All four groups move toward the subject as the lens zooms in. G1 and G2 draw apart, while G2 closes on G3 and G3 closes on G4. The length from the first surface to the image grows from 120.72 mm to 172.55 mm.
 
@@ -135,22 +135,22 @@ A negative element at the very rear would help the edge of the image, but it wou
 
 ## Glass Selection and Colour Correction
 
-| Glass (HOYA equivalent) | nd | νd | Elements | Role |
-| ----------------------- | -: | -: | -------- | ---- |
-| FCD1 | 1.49700 | 81.6 | L2, L9 | Low-dispersion positive elements, SLD in Sigma's drawing |
-| FC5 | 1.48749 | 70.4 | L10, L12, L13, L15 | Positive elements of G3 and G4 |
-| TAC8 | 1.72916 | 54.7 | L3 | High-index positive element of G1 |
-| TAF3 | 1.80420 | 46.5 | L5, L7 | Negative elements of G2 |
-| TAFD5F | 1.83481 | 42.7 | L4 | Glass body of the first hybrid element |
-| NBFD13 | 1.80610 | 40.7 | L11, L14 | Negative elements of G3 and G4 |
-| E-FD13 | 1.74077 | 27.8 | L6 | High-dispersion positive element of G2 |
-| FD140 | 1.76182 | 26.6 | L8 | High-dispersion positive member of the G2 pair |
-| FDS90 | 1.84666 | 23.8 | L1 | High-dispersion negative member of the G1 pair |
-| Unmatched resin | 1.51840 | 52.1 | R1, R2 | Bonded aspherical layers |
+| Glass (HOYA equivalent) |      nd |   νd | Elements           | Role                                                     |
+| ----------------------- | ------: | ---: | ------------------ | -------------------------------------------------------- |
+| FCD1                    | 1.49700 | 81.6 | L2, L9             | Low-dispersion positive elements, SLD in Sigma's drawing |
+| FC5                     | 1.48749 | 70.4 | L10, L12, L13, L15 | Positive elements of G3 and G4                           |
+| TAC8                    | 1.72916 | 54.7 | L3                 | High-index positive element of G1                        |
+| TAF3                    | 1.80420 | 46.5 | L5, L7             | Negative elements of G2                                  |
+| TAFD5F                  | 1.83481 | 42.7 | L4                 | Glass body of the first hybrid element                   |
+| NBFD13                  | 1.80610 | 40.7 | L11, L14           | Negative elements of G3 and G4                           |
+| E-FD13                  | 1.74077 | 27.8 | L6                 | High-dispersion positive element of G2                   |
+| FD140                   | 1.76182 | 26.6 | L8                 | High-dispersion positive member of the G2 pair           |
+| FDS90                   | 1.84666 | 23.8 | L1                 | High-dispersion negative member of the G1 pair           |
+| Unmatched resin         | 1.51840 | 52.1 | R1, R2             | Bonded aspherical layers                                 |
 
 Each group is colour-corrected by pairing low and high dispersion inside it. The positive groups use low-dispersion positive elements with a more dispersive negative one. G2 does the reverse. A group that is nearly corrected on its own can move without upsetting the colour of the whole lens.
 
-The long end is the hard case. There the calculated paraxial focus lies 0.12 mm behind the d-line focus for the red C line and 0.19 mm behind it for the violet g line. At the edge of the aperture the order changes, and the g line comes to focus 0.26 mm in front. The curves in Fig. 6 show the same crossing. Over the three printed focal lengths the traced C, d and g curves follow the plots in Figs. 4–6 to about 0.03 mm.
+The long end is the hard case. There the calculated paraxial focus lies 0.12 mm behind the d-line focus for the red C line and 0.19 mm behind it for the violet g line. At the edge of the aperture the order changes, and the g line comes to focus 0.26 mm in front of that d-line focus. The curves in Fig. 6 show the same crossing. Over the three printed focal lengths the traced C, d and g curves follow the plots in Figs. 4–6 to about 0.03 mm.
 
 ## Focus Mechanism
 
@@ -160,9 +160,9 @@ The patent prints spacings for infinity only. The near positions in the model ar
 
 | Focal length at infinity (mm) | D5 at infinity → 0.45 m (mm) | D15 at infinity → 0.45 m (mm) | Calculated G2 travel (mm) | Magnification at 0.45 m |
 | ----------------------------: | ---------------------------: | ----------------------------: | ------------------------: | ----------------------: |
-| 18.78 | 2.43 → 1.72 | 20.41 → 21.12 | 0.71 | 1:19.5 |
-| 59.96 | 27.10 → 24.99 | 10.38 → 12.48 | 2.11 | 1:7.2 |
-| 191.41 | 45.05 → 36.63 | 1.64 → 10.07 | 8.42 | 1:4.4 |
+|                         18.78 |                  2.43 → 1.72 |                 20.41 → 21.12 |                      0.71 |                  1:19.5 |
+|                         59.96 |                27.10 → 24.99 |                 10.38 → 12.48 |                      2.11 |                   1:7.2 |
+|                        191.41 |                45.05 → 36.63 |                  1.64 → 10.07 |                      8.42 |                   1:4.4 |
 
 The focal length shortens as the lens focuses closer. At 0.45 m the long end works at about 79 mm, which is why its magnification stays at 1:4.4.
 
@@ -178,14 +178,14 @@ $$
 
 with the conic coefficient $A$ directly under the root. A sphere has $A = 1$, so the usual conic constant is $K = A - 1$.
 
-| Term | S6 (L4) | S27 (L14) |
-| ---- | ------: | --------: |
-| A (printed) | 6.04 | −495.63 |
-| K | 5.04 | −496.63 |
-| A4 | 2.82608 × 10⁻⁶ | −3.22568 × 10⁻⁵ |
-| A6 | 4.85491 × 10⁻⁸ | −2.22596 × 10⁻⁷ |
-| A8 | −4.20732 × 10⁻¹⁰ | 9.78721 × 10⁻¹⁰ |
-| A10 | 1.78756 × 10⁻¹² | −2.38224 × 10⁻¹² |
+| Term        |          S6 (L4) |        S27 (L14) |
+| ----------- | ---------------: | ---------------: |
+| A (printed) |             6.04 |          −495.63 |
+| K           |             5.04 |          −496.63 |
+| A4          |   2.82608 × 10⁻⁶ |  −3.22568 × 10⁻⁵ |
+| A6          |   4.85491 × 10⁻⁸ |  −2.22596 × 10⁻⁷ |
+| A8          | −4.20732 × 10⁻¹⁰ |  9.78721 × 10⁻¹⁰ |
+| A10         |  1.78756 × 10⁻¹² | −2.38224 × 10⁻¹² |
 
 S6 curves more strongly toward the rim than its base sphere, by 0.16 mm at 12.1 mm from the axis. This weakens the negative action of L4 for the outermost wide-angle rays and reduces barrel distortion.
 
@@ -197,19 +197,19 @@ The patent uses exactly two aspherical faces. It says that fewer would not corre
 
 The patent sets five conditions and prints the values for this example (¶0007 and ¶0023). $Z$ is the zoom ratio, $f_{bW}$ the back focus at the wide end, and $m_1$ and $m_2$ the movements of G1 and G2 between the zoom ends. $\beta_{2T}$ is the magnification of G2 at the long end, and $\beta_{3,4W}$ that of G3 and G4 together at the wide end.
 
-| Condition | Range | Printed | Model |
-| --------- | ----- | ------: | ----: |
-| (1) $Z \cdot f_{bW} / m_1$ | 6.0 to 8.5 | 7.58 | 7.58 |
-| (2) $m_2 / m_1$ | 0.16 to 0.20 | 0.18 | 0.178 |
-| (3) $\lvert f_2 \rvert / f_4$ | 0.2 to 0.5 | 0.31 | 0.311 |
-| (4) $\lvert \beta_{2T} \rvert$ | 0.9 to 1.0 | 0.98 | 0.977 |
-| (5) $\lvert \beta_{3,4W} \rvert$ | 1.1 to 1.3 | 1.18 | 1.184 |
+| Condition                        | Range        | Printed | Model |
+| -------------------------------- | ------------ | ------: | ----: |
+| (1) $Z \cdot f_{bW} / m_1$       | 6.0 to 8.5   |    7.58 |  7.58 |
+| (2) $m_2 / m_1$                  | 0.16 to 0.20 |    0.18 | 0.178 |
+| (3) $\lvert f_2 \rvert / f_4$    | 0.2 to 0.5   |    0.31 | 0.311 |
+| (4) $\lvert \beta_{2T} \rvert$   | 0.9 to 1.0   |    0.98 | 0.977 |
+| (5) $\lvert \beta_{3,4W} \rvert$ | 1.1 to 1.3   |    1.18 | 1.184 |
 
 The example meets all five. The first two balance the length of the lens against its corrections and the smoothness of the zoom ring. The third keeps G4 weak enough to build with normal tolerances. The fourth secures focusing at the long end, and the fifth limits the movement of G3 and G4 just above the wide end.
 
 ## Apertures and Corner Light
 
-The patent prints the position of the iris, 0.832 mm in front of L9, but no diameters. The iris radius follows from the printed f-numbers and comes to about 6.9 mm at all three printed focal lengths. The clear radii are read from the glass outlines in Fig. 1.
+The patent prints the position of the iris, 0.832 mm in front of L9, but no diameters. The iris radius follows from the printed f-numbers and comes to about 6.8 mm at all three printed focal lengths. The clear radii are read from the glass outlines in Fig. 1.
 
 In both the patent figure and Sigma's drawing, four pairs of facing surfaces nearly meet at the rim: L4 and L5, L6 and L7, L10 and L11, and L14 and L15. The model ends the curves just before they touch and lets facing rims fill up to 98% of the air space. Flat edges carry the glass out to the drawn outline.
 
@@ -222,5 +222,7 @@ These rims shade the corners at full aperture. In the corner of the APS-C frame 
 - [Digital Photography Review, announcement, February 2005](https://www.dpreview.com/?p=318664)
 - [Digital Camera Watch, announcement, 14 February 2005](https://dc.watch.impress.co.jp/cda/lens/2005/02/14/956.html)
 - [Digital Camera Watch, sale dates, 23 May 2005](https://dc.watch.impress.co.jp/cda/lens/2005/05/23/1584.html)
+- [Digital Camera Watch, Pentax version, 7 July 2005](https://dc.watch.impress.co.jp/cda/lens/2005/07/07/1878.html)
+- [Digital Camera Watch, Konica Minolta version, 11 November 2005](https://dc.watch.impress.co.jp/cda/lens/2005/11/11/2682.html)
 - [Digital Camera Watch, 18-200mm F3.5-6.3 DC OS, 25 May 2007](https://dc.watch.impress.co.jp/cda/lens/2007/05/25/6326.html)
 - [Digital Camera Watch, 18-200mm F3.5-6.3 II DC OS HSM, October 2011](https://dc.watch.impress.co.jp/docs/news/481450.html)
