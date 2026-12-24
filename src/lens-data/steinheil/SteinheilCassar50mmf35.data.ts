@@ -15,8 +15,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * elements at f/3.5, with 5 cm among its sizes. The patent never names the Cassar, however, and no source ties its
  * numbers to the 50 mm lens. The 50 mm size is this page's own scaling.
  *
- * Indices: the patent prints ND (sodium D) and NG′ (hydrogen G′, 434 nm) and no Abbe number. The model traces the D
- * line only. The NG′ values are kept in the glass labels.
+ * Indices: the patent prints ND (sodium D) and NG′ (hydrogen G′, 434 nm), and no Abbe number or glass name. Color comes
+ * from the SK3 and F3 catalog curves, shifted to the printed ND. They give the printed NG′ within 0.0001 and are
+ * stand-ins, not Steinheil's known glasses. The NG′ values are kept in the glass labels.
  *
  * Not printed in the patent:
  * - The image plane. The last gap is the calculated paraxial back focus at the D line, 41.980 mm.
@@ -61,7 +62,7 @@ const LENS_DATA = {
       nd: 1.6094,
       indexReference: "D",
       focalLengthMm: 28.98,
-      glass: "Unmatched (nD 1.6094, nG′ 1.6226; no Abbe number printed)",
+      glass: "SK3 (spectral proxy; patent nD 1.6094, nG′ 1.6226; supplier and melt unspecified)",
       role: "Front positive element, with most of its power on the front face",
     },
     {
@@ -72,7 +73,7 @@ const LENS_DATA = {
       nd: 1.6138,
       indexReference: "D",
       focalLengthMm: -17.19,
-      glass: "Unmatched (nD 1.6138, nG′ 1.6358; no Abbe number printed)",
+      glass: "F3 (spectral proxy; patent nD 1.6138, nG′ 1.6358; supplier and melt unspecified)",
       role: "Negative element in the more dispersive glass; the patent's exchangeable lens",
     },
     {
@@ -83,7 +84,7 @@ const LENS_DATA = {
       nd: 1.6094,
       indexReference: "D",
       focalLengthMm: 27.89,
-      glass: "Unmatched (nD 1.6094, nG′ 1.6226; no Abbe number printed)",
+      glass: "SK3 (spectral proxy; patent nD 1.6094, nG′ 1.6226; supplier and melt unspecified)",
       role: "Rear positive element with a nearly flat front face, in the same glass as L1",
     },
   ],

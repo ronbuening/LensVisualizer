@@ -24,7 +24,7 @@ The six radii with their signs, three thicknesses, two air spaces and six indice
 | a2       |   10.35 | 5.175 (2.5875 + 2.5875) |
 | d3       |     6.0 |                       3 |
 
-The indices ND 1.6094, 1.6138 and 1.6094 are used as printed, at the sodium D line. NG′ is 1.6226, 1.6358 and 1.6226. The G′ line lies at 434 nm and is not the modern g line at 435.8 nm, so these values are kept in the glass labels and are not used in the ray trace.
+The indices ND 1.6094, 1.6138 and 1.6094 are used as printed, at the sodium D line. NG′ is 1.6226, 1.6358 and 1.6226. The G′ line lies at 434 nm and is not the modern g line at 435.8 nm, so these values are kept in the glass labels. They serve to check the glass curves and are not traced directly.
 
 No printed value was changed.
 
@@ -49,7 +49,7 @@ All surfaces clear one another and every edge has positive thickness. The rims p
 - **Clear radii.** Abb. 1 gives 14.9 mm for L1, 12.2 mm for L2 and 13.2 mm for L3 at 100 mm. Halved, they are 7.45, 6.1 and 6.6 mm, on both faces of each lens. The drawing's vertical scale is 0.98 of its axial scale. Its curves and vertices agree with the table within 0.19 mm (0.12 mm RMS) at 100 mm.
 - **Iris.** Neither the text nor the drawing shows one. It is placed midway in the second air space, a common place for the diaphragm of a triplet. With the iris 20% of the way along that space the corner chief ray still clears the rims, and at 80% it is cut by the first surface. The radius of 5.69 mm follows from f/3.51.
 - **Coverage.** The image circle of 45.8 mm is the diagonal of the 1 × 1½ inch (25.4 × 38.1 mm) plate that the 1933 Burke & James catalogue, p. 30, lists for the 5 cm f/3.5 Cassar.
-- **Glass.** No catalog glass agrees with the printed pairs at both lines. The nearest rows are Sumita SK3 for L1 and L3 (0.00068 lower at D, 0.00073 lower at G′) and Hikari J-F3 for L2 (0.00101 and 0.00100 lower). With no Abbe number and no match, the model traces the D line only.
+- **Glass.** No catalog glass agrees exactly with the printed pairs. The nearest rows are Sumita SK3 for L1 and L3 (0.00068 lower at D, 0.00073 lower at G′) and Sumita F3 for L2 (0.00101 and 0.00110 lower). Both are used as spectral proxies: the model takes their dispersion and keeps the printed D-line index. Shifted this way, SK3 is 0.00005 and F3 0.00009 below the printed NG′, less than the rounding of two four-decimal indices. The supplier and melts are unknown, and no Abbe number is entered because none is printed.
 - **Aperture steps.** The steps after f/3.51 are ordinary values down to f/16. No source gives the smallest aperture.
 
 ## Product Identification
@@ -71,6 +71,11 @@ The mount is left open because the catalogue sells the lens in a barrel or in a 
 - The three elements were described only as spherical. Their shapes, optical roles and focal lengths were added.
 - The link to the Cassar is now stated as probable, and the 50 mm size as this page's own scaling.
 - The image plane was already at the calculated back focus and did not change. No radius, thickness, air space or index changed.
+- 2026-12-24 review:
+  - The three glasses were unmatched, so the page showed no color error. L1 and L3 now use the SK3 curve and L2 the F3 curve, each shifted to the printed ND.
+  - The patent's color table supports the pair. For the 28.5 mm beam, the 19 mm beam and the axis at 100 mm, the two curves give color errors of +0.20, −0.05 and −0.19 mm. The patent prints +0.22, −0.04 and −0.21 mm. Its spherical aberration at G′, +0.60 and −0.18 mm, traces to +0.60 and −0.20 mm.
+  - Hikari J-F3, Ohara S-TIM3 and Hoya E-F3 were also tried for L2. They put the axial color error at −0.16 to −0.17 mm, farther from the printed value.
+  - The clear radii were measured again on Abb. 1 and stay as they are. The indices, lengths and image plane did not change.
 
 ## Remaining Questions
 

@@ -38,19 +38,19 @@ The patent prints an index for the sodium D line and one for the hydrogen G′ l
 
 ### L1 — Biconvex Positive
 
-nD = 1.6094, nG′ = 1.6226. Glass: unmatched. f = +28.98 mm.
+nD = 1.6094, nG′ = 1.6226. Glass: SK3 (Sumita), spectral proxy. f = +28.98 mm.
 
 The front lens carries most of its power on its first face (R = +20.34 mm). The rear face is very weak (R = −126.45 mm), and Abb. 1 draws it as a straight line. This is the largest lens, with a clear radius of 7.45 mm.
 
 ### L2 — Biconcave Negative
 
-nD = 1.6138, nG′ = 1.6358. Glass: unmatched, the more dispersive of the two glasses. f = −17.19 mm.
+nD = 1.6138, nG′ = 1.6358. Glass: F3 (Sumita), spectral proxy, the more dispersive of the two glasses. f = −17.19 mm.
 
 L2 has almost equal curves on both sides (R = −21.77 and +20.835 mm) and is only 1 mm thick at the center. It balances the color and spherical aberration of the two positive lenses. It is also the lens the patent exchanges. Example 2 gives it slightly different curves and a glass with less dispersion, and leaves L1, L3 and both air spaces as they are.
 
 ### L3 — Biconvex Positive
 
-nD = 1.6094, nG′ = 1.6226. Glass: unmatched, the same as L1. f = +27.89 mm.
+nD = 1.6094, nG′ = 1.6226. Glass: SK3 (Sumita), spectral proxy, the same as L1. f = +27.89 mm.
 
 The rear lens reverses the shape of L1. Its front face is nearly flat (R = +206.6 mm), and about nine tenths of its power is on the rear face (R = −18.42 mm).
 
@@ -64,9 +64,9 @@ The rear lens reverses the shape of L1. Its front face is nearly flat (R = +206.
 
 The last column is a relative dispersion between the two printed lines. It is not the reciprocal of the Abbe number.
 
-The two glasses have nearly the same index and differ mainly in dispersion. The patent names no glass types, and no glass in the site's catalog agrees with either pair at both lines. The nearest are SK3, a dense barium crown, whose indices are 0.0007 lower than those of L1 and L3, and F3, a flint, whose indices are 0.0010 lower than those of L2. These show the type of glass only.
+The two glasses have nearly the same index and differ mainly in dispersion. The patent names no glass types, and no glass in the site's catalog agrees with either pair exactly. The nearest are SK3, a dense barium crown, whose indices are 0.0007 lower than those of L1 and L3, and F3, a flint, whose indices are about 0.0010 lower than those of L2.
 
-The model traces the D line alone and shows no color error. The patent's own table, below, gives an idea of the color correction.
+The model uses the dispersion curves of these two glasses, each shifted to the printed D-line index. The shifted curves give 1.62255 and 1.63571 at the G′ line, within 0.0001 of the printed 1.6226 and 1.6358. SK3 and F3 stand in for the real glasses here. Steinheil's supplier and melts are not known, and the patent has no indices at the red or blue lines to check the curves against.
 
 ## Focus Mechanism
 
@@ -87,6 +87,8 @@ The patent tabulates the spherical aberration and color error of Example 1 at 10
 | Axis    |          — |         — |           — |          — |          −0.21 |         −0.19 |
 
 The patent heads the first column "Eintrittshöhe", the height at which the ray enters. The numbers agree only when 28.5 and 19 are read as beam diameters, and 28.5 mm is also the stated opening. All values match within 0.05 mm.
+
+The traced columns use the printed NG′ indices. With the SK3 and F3 curves in their place, the G′ and color values change by no more than 0.003 mm, so the colors shown on this page follow the patent's own table.
 
 The pattern is typical of a triplet at this speed. The edge of the beam is slightly overcorrected and the zone inside it undercorrected. Example 2 exchanges only the negative lens. The patent stresses the change this makes in the spherochromatic aberration between center and edge, from 0.43 to 0.19 mm; the axial color error grows as well, from −0.21 to −0.76 mm. Both serve the softer image it wants for portraits.
 
