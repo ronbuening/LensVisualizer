@@ -22,7 +22,7 @@ visible in a signature.
 
 ## Which Optics Module To Import From
 
-The final seam is the 16 top-level barrels below. Outside `src/optics/`, imports (including types and script-loaded
+The final seam is the 17 top-level barrels below. Outside `src/optics/`, imports (including types and script-loaded
 paths) use these barrels. Focused tests may import the internal module they test. The permanent plain-Node exception
 is `prescription/teleconverterCompatibility.ts`; `mount/` is outside this boundary.
 
@@ -40,6 +40,7 @@ is `prescription/teleconverterCompatibility.ts`; `mount/` is outside this bounda
 | `chromatic.ts` | Channel metadata, spectral lines, dispersion compilation/resolution/quality and chromatic ray tracing |
 | `glassCatalog.ts` | Glass entries, catalog resolution, tolerances and index evaluation |
 | `publishedStations.ts` | Published station grids, coordinates, labels and availability |
+| `prescriptionExport.ts` | The positions a lens can be exported at (`exportPositions`: its published stations, never one between them), one position as a Zemax, CODE V or OSLO file (`exportPrescription`), every position as one CSV (`exportPrescriptionTable`), and why a format cannot hold a lens (`exportProblems`); `buildExportModel` gives the format-neutral rows to `npm run audit:prescription-export` |
 | `validation.ts` | Named `validateLensData`, `validateCanonicalLens`, `validateTeleconverterData`, the rim-cut beam rule (`validateRimCutBeams`, `rimCutBeamReach`) and its dense probe (`rimCutDenseProbe`) and schema helpers |
 | `geometry.ts` | Positional sag functions, numerical geometry constants, shared vector helpers and a surface's clear radius under a rim cut (`clearSemiDiameter`) |
 | `types.ts` | Engine types and preparation errors |

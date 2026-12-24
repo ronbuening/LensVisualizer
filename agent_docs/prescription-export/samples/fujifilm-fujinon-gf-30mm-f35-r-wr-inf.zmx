@@ -1,6 +1,22 @@
 VERS 140124 258 36214
 MODE SEQ
 NAME FUJIFILM FUJINON GF 30mm f/3.5 R WR
+NOTE 0 Source: US 2021/0231930 A1, Example 1 - Shunsuke Miyagishima
+NOTE 4
+NOTE 0 A model of the published design, not the maker's production data.
+NOTE 4
+NOTE 0 CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+NOTE 4
+NOTE 0 Credit: Surface & Stop, https://surfaceandstop.com/lens/fujifilm-fujinon-gf-30mm-f35-r-wr/
+NOTE 4
+NOTE 0 Published position: focal length 30.89 mm, f/3.51, object at infinity
+NOTE 4
+NOTE 0 Glass is given by index, stated for the d line, which is the primary wavelength.
+NOTE 4
+NOTE 0 Model glasses are exact at the d line only; OpticStudio fits the other lines.
+NOTE 4
+NOTE 0 Switch on ray aiming for off-axis results.
+NOTE 4
 UNIT MM X W X CM MR CPMM
 FLOA
 ENVD 20 1 0
@@ -275,7 +291,7 @@ SURF 26
   TYPE STANDARD
   CURV 0 0 0 0 0 ""
   COMM RP1b
-  DISZ 0.01999999999999602
+  DISZ 0.02
   DIAM 41.085 0 0 0 1 ""
 SURF 27
   TYPE STANDARD

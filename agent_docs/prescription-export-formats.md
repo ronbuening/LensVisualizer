@@ -1,19 +1,26 @@
 # Prescription Export Formats
 
-How a prepared lens state translates into Zemax `.zmx`, CODE V `.seq`, OSLO `.len` and CSV. Reference for
+How a published position of a lens translates into Zemax `.zmx`, CODE V `.seq`, OSLO `.len` and CSV. Reference for
 `PRESCRIPTION_EXPORT_PLAN.md`; stage E2 turns it into `agent_docs/architecture/prescription-export.md`.
 
-Complete files: `agent_docs/prescription-export/samples/`. Working code: `export-prototype.mjs` beside them.
+Complete files: `agent_docs/prescription-export/samples/`. Code: `src/optics/export/`, one module per format.
 
 ## Rules For Every Lens Format
 
-- **Source of numbers.** `prepareRuntimeState(L, focusT, zoomT, aberrationT)`: gaps, cover plates and the image position
+- **Positions.** Only those `exportPositions(L)` lists: the zoom and focus stations the source publishes, wide open and
+  with the aberration-control ring at neutral.
+- **File names.** `<key>-<focal length>mm-<distance>m.<extension>` on a zoom, `<key>-<distance>m.<extension>` on a prime,
+  with `inf` for infinity: `nikkor-z-24-70-f28-24.8mm-inf.zmx`, `nikkor-z50f12-0.63m.seq`. The focal length is the
+  station's and the distance the viewer's label, object to image, each to two decimals or more if two would be equal. A
+  mounted converter adds `-with-<converter key>`.
+- **Source of numbers.** `prepareRuntimeState(L, focusT, zoomT)` at the station: gaps, cover plates and the image position
   are already resolved. Never read authored rows.
 - **Frame.** Millimetres, light travelling toward +z, a positive radius with its centre toward the image. All three
   programs use the same signs, so nothing is negated.
 - **Sag.** Ours is `c·r² / (1 + √(1 − (1 + K)·c²·r²)) + Σ A_n·r^n`. All three use the same conic constant, so `K` and
   every `A_n` are written unchanged.
-- **Numbers.** The shortest text that reads back as the same double. Indices get eight decimals.
+- **Numbers.** The shortest text that reads back as the same double. Indices get eight decimals. Gaps are rounded to 13
+  significant digits first, which gives the printed 0.555 back from the 0.5550000000000002 of station arithmetic.
 - **Wavelengths.** Primary first in our model, then the short, long and g lines:
 
   | `indexReference` | Primary | Then |
@@ -24,8 +31,14 @@ Complete files: `agent_docs/prescription-export/samples/`. Working code: `export
 
 - **Indices.** `anchoredIndexAtWavelength(state, surface, nm)`: the source's index at its own line, with the resolved
   glass's dispersion around it.
-- **Text.** ASCII, CRLF. Accents are dropped (`Voigtländer` becomes `Voigtlander`).
-- **Fields.** 0, 0.7 and 1 of the half field, as angles, never above 89°.
+- **Text.** ASCII, CRLF. Accents are dropped (`Voigtländer` becomes `Voigtlander`) and common symbols spelled out; a run
+  of characters with no equivalent, such as a Japanese name, becomes one `?`.
+- **Fields.** 0, 0.7 and 1 of the half field at this zoom station, as angles, never above 89°.
+- **Object.** Infinity at infinity focus. Otherwise the distance the source certifies for this station, and without one
+  the distance the focus slider shows, with a note. A row in focus for no real object ahead of the lens is left out of
+  the list of positions; no catalog lens has one.
+- **Header.** Source and example, any teleconverter, that this is not the maker's production data, the license and
+  credit lines, the position written, and one line per note.
 
 ## Field-By-Field Translation
 
@@ -33,10 +46,10 @@ Complete files: `agent_docs/prescription-export/samples/`. Working code: `export
 | --- | --- | --- | --- | --- |
 | `surfaces[].R`, `"flat"` | `surface.R`, flat above 1e10 | `CURV` = 1/R, 0 when flat | First value of `S`, 0 when flat, with `RDM Y` | `RD`, left out when flat |
 | `d`, `gaps` | `surface.d` | `DISZ` | Second value of `S` | `TH` |
-| Last gap, `rearPlates` | `imgZ − z` of the last surface; plates are ordinary surfaces | `DISZ` | `S` | `TH` |
+| Last gap, `rearPlates` | `surface.d`, which ends on the image; plates are ordinary surfaces | `DISZ` | `S` | `TH` |
 | `sd`, `clearSd`, `rimCutDepthMm` | `evaluateAperture(...).semiDiameter` | `DIAM r 1`; also `CLAP 0 r` with air on both sides | `CIR r` | `AP CHK r` |
 | Cover plate with no printed rim | `semiDiameter` is null | `DIAM sd 0` | No `CIR` | `AP sd` |
-| `STO` | Current stop radius | `STOP`, `DIAM`, and `FLOA` in the header | `STO`, and `EPD` | `AST`, and `EBR` |
+| `STO` | Wide-open stop radius at the zoom station | `STOP`, `DIAM`, and `FLOA` in the header | `STO`, and `EPD`, the paraxial entrance pupil of the state | `AST`, and `EBR`, the axial beam's radius at surface 1 |
 | `airAperture` | On its host surface | Extra flat air surface, splitting the gap | Same | Same |
 | `asphere.K` | `surface.asphere.K` | `CONI` | `CON` or `ASP`, then `K` | `CC` |
 | `A4`–`A16`, even only | Same | `EVENASPH`, `PARM n/2` | `A`–`G` | `AD`–`AG` to `A10`, else `ASP ASR` |
@@ -44,15 +57,17 @@ Complete files: `agent_docs/prescription-export/samples/`. Working code: `export
 | Any odd term | Same | `XOSPHERE`, `XDAT` | Refused | `ASP ARA` |
 | `medium`, `elements`, `media` | Anchored index per line | `GLAS ___BLANK 1 0 nd vd dPgF` | Private glass in `PRV` | `GLA MOD name n n n` |
 | `elements[].glass` | Same | In `COMM` | Comment in `PRV` | Not written |
-| `focus.conjugates` | Object distance | `DISZ` of surface 0 | `SO` | `TH` of surface 0 |
-| `aberrationControl` | Applied to the gaps | As gaps | As gaps | As gaps |
+| `focus.conjugates`, else the slider | Object distance from surface 1 | `DISZ` of surface 0 | `SO` | `TH` of surface 0 |
+| `aberrationControl` | Neutral | Not written | Not written | Not written |
 | `projection` (fisheye) | Same surfaces | Fields capped at 89° | Same | Same |
 | `perspectiveControl` | Not applied | Lens written centered, with a note | Same | Same |
 | `opticalPath`, `interaction`, `diffractive`, `imageSurface` | — | Refused | Refused | Refused |
 | `rimExtensionSd`, `span`, `groups`, `doublets`, `layout`, `rays`, `checks` | Display only | Not written | Not written | Not written |
-| `source` | — | `NOTE` lines | `!` comments | `DES` |
+| `source` | — | `NOTE` lines | `!` comments | `//` comments |
 
-Air apertures exist in eight lenses. Leave one out, with a note, when its plane falls outside its gap.
+Air apertures exist in eight lenses. Leave one out of a lens file, with a note, when its plane falls outside its gap.
+
+A central hole or a tilted plane is refused with the mirror systems, as `folded-path`; no refractive lens has either.
 
 ## Zemax `.zmx`
 
@@ -62,8 +77,11 @@ Line-based text; each line is a keyword and its values, and surface lines are in
 VERS 140124 258 36214
 MODE SEQ
 NAME NIKON NIKKOR Z 50mm f/1.2 S
+NOTE 0 Source: …                  text of the lens notes, up to 200 characters
+NOTE 4                            ends that line of the notes
 UNIT MM X W X CM MR CPMM
 FLOA                              aperture set by the stop's size
+ENVD 20 1 0                       20 °C, 1 atmosphere
 FTYP 0 0 3 4 0 0 0                angle fields, 3 fields, 4 wavelengths
 XFLN / YFLN / FWGN                12 values each
 WAVM 1 0.5875618 1                number, micrometres, weight
@@ -87,12 +105,13 @@ SURF 0 … SURF n                   object, lens surfaces, image
   `ODDASPHE` stops at r^8, and 54 of the 59 go past that.
 - Model glass: take `nd`, `vd` and `P_gF` from our indices at the d, F, C and g lines, whatever the primary is.
   `dPgF = P_gF − (0.6438 − 0.001682·vd)`. The glass is exact at d and OpticStudio's own fit elsewhere.
-- Off-axis results need ray aiming switched on, as our own tracing aims at the real stop. No confirmed `RAIM` line was
-  found, so say it in the note.
+- Off-axis results need ray aiming switched on, as our own tracing aims at the real stop. Genuine files carry
+  `RAIM 0 0 1 1 …` and `RAIM 0 2 1 1 …`, but nothing found says which value switches it on, so the notes say it in words.
 
 ## CODE V `.seq`
 
-A command file. `!` starts a comment, `;` separates commands and `&` continues a line, so strip all three from titles.
+A command file. `!` starts a comment, `;` separates commands and `&` continues a line, so strip all three from titles
+and comments: ray-optics looks for the `&` before it removes the comment.
 
 ```text
 LEN NEW
@@ -130,9 +149,10 @@ A list of OSLO commands. Surface 0 is the object; `NXT` ends each surface.
 
 ```text
 // OSLO 6.1 0 0 0
+// Source: …                      comment
 LEN NEW "NIKON NIKKOR Z 50mm f/1.2 S" 51.289 36     name, focal length, image surface number
-EBR 20.849                        entrance beam radius
-ANG 24                            half field in degrees
+EBR 20.849                        radius of the axial beam at surface 1
+ANG 24                            half field in degrees; OBH, the object's height, for a finite object
 DES "Surface & Stop"
 UNI 1.0                           millimetres per unit
 WV 0.5875618 0.4861327 0.6562725  micrometres, primary first
@@ -155,13 +175,35 @@ END 36
   wavelengths are written.
 - `AD`, `AE`, `AF` and `AG` are r⁴ to r¹⁰. Beyond that, `ASP ASR n` with `ASi` multiplying r^(2i), or `ASP ARA n` with
   `ASi` multiplying r^i. `n` is the highest `i`.
+- `EBR` is not the entrance pupil. The two agree for an object at infinity; closer, the beam's height at surface 1 comes
+  from the ray that leaves the axial object point and meets the stop's rim.
+- `ANG` is defined for an object at infinity. For a finite one write `OBH`, the object's height in mm: the distance to
+  surface 1 times the tangent of the half field, since our field angle is measured from the first vertex.
+- An object distance of 1e8 units or more is infinite.
 - OSLO EDU opens at most 10 surfaces.
 
 ## CSV
 
-One comment block, one row per surface, UTF-8 with a byte-order mark so that spreadsheets show accents. Columns:
-`surface, radius_mm, thickness_mm, medium, glass, n_primary, vd, clear_semi_diameter_mm, stop, K, A3 … A20`, with only
-the asphere columns the lens uses. Mirror and diffractive lenses are allowed here and get an `interaction` column.
+One file per lens, `<key>.csv`, holding every published position. UTF-8 with a byte-order mark so that spreadsheets show
+accents. A cell or comment that holds a comma or a quote is quoted. In order:
+
+1. A block of `#` comments.
+2. One row per position: `position, focal_length_mm, f_number, object_distance_mm, object_distance_from,
+   stop_semi_diameter_mm, half_field_deg`. `position` is the name used in file names. `object_distance_from` is `source`
+   or `focus slider`, and empty at infinity. An air aperture that opens with the zoom adds `<label>_semi_diameter_mm`.
+3. A blank line.
+4. One row per surface: `surface, radius_mm, thickness_mm_<position> …, medium, glass, n_primary, vd,
+   clear_semi_diameter_mm, stop, K, A3 … A20`, with one thickness column per position and only the asphere columns the
+   lens uses. A clear semi-diameter that changes with the position is empty here and stands in the first table.
+
+- An air aperture always has its row. Where its plane lies outside its gap, one of the two thicknesses beside it is
+  negative, and a comment says why.
+- A flat radius is `Infinity`. A cover plate without a stated rim has an empty clear semi-diameter.
+- `n_primary` is the index at the line the source states. `vd` is the Abbe number at the d line from our index curve, so
+  it can differ from the one the source prints.
+- Every lens is allowed here. `interaction`, `inner_semi_diameter_mm` and `index_line` appear only where a lens reflects
+  or diffracts, has a central hole, or mixes index lines; a comment gives a diffractive phase, a curved image and the
+  start of a folded light path.
 
 ## How Sure Each Rule Is
 
@@ -169,9 +211,14 @@ the asphere columns the lens uses. Mirror and diffractive lenses are allowed her
 | --- | --- |
 | Geometry, conics, even aspheres, stop, clear radii in all three | Read back by optiland and ray-traced over the catalog |
 | OSLO `ASR`, `ARA`, `GLA MOD` | Same, and the OSLO Program Reference, pp. 72–74 |
+| OSLO `EBR` at surface 1, for finite objects too | OSLO Program Reference, pp. 26 and 120; read back at close focus |
+| OSLO `ANG` for infinite and `OBH` for finite objects | OSLO Program Reference, p. 121; `OBH` in optiland's sample `cox3_07.len` |
+| OSLO infinity from 1e8 | OSLO Optics Reference, p. 151, as cited by optiland's reader |
+| OSLO `//` comments | First line of saved files, and a source comment in optiland's sample `cox3_07.len` |
+| Zemax `NOTE 0`, `NOTE 4`, `ENVD 20 1 0` | Genuine files in ray-optics 0.9.8, `zemax/tests/`: `US05831776-1.zmx`, `354710-C-Zemax(ZMX).zmx` and `HoO-V2C18Ex27.zmx` |
 | Zemax `XASPHERE`, `XOSPHERE` powers | ZEMAX manual (2011), p. 298, and OpticStudio 2025 help; `XDAT` line layout from a genuine file with another surface type |
 | CODE V letters, `PRV`, `WL` sorting | optiland's writer, which cites CODE V 2025.03, and ray-optics' reader |
-| `GLAS ___BLANK 1 0 …` | Read by optiland, rayopt and ray-optics; no genuine sample seen |
+| `GLAS ___BLANK 1 0 …` | Read by optiland, rayopt and ray-optics; the same line, with a dPgF of 0, is in `HoO-V2C18Ex27.zmx` (`VERS 161019`) below |
 | Zemax `dPgF` line | Agrees with the `dPgF` column of the Hoya, Ohara and Sumita `.agf` files to a median of 0.001, about 1e-5 in the g index; each vendor uses its own line |
 | ANSI-only `.zmx` in OSLO and FRED | Both vendors' help pages |
 

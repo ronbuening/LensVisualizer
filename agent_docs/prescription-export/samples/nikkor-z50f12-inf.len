@@ -1,4 +1,11 @@
 // OSLO 6.1 0 0 0
+// Source: WO 2021/241230 A1, Example 1 - Hiroki Harada
+// A model of the published design, not the maker's production data.
+// CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+// Credit: Surface & Stop, https://surfaceandstop.com/lens/nikkor-z50f12/
+// Published position: focal length 51.289 mm, f/1.23, object at infinity
+// Glass is given by index, stated for the d line, which is the primary
+// wavelength.
 LEN NEW "NIKON NIKKOR Z 50mm f/1.2 S" 51.28923234165664 36
 EBR 20.849281439697823
 ANG 23.998863173753378
@@ -203,7 +210,7 @@ GLA MOD LV13 1.51680000 1.52240491 1.51431483
   AP 47.25
 NXT
 AIR
-  TH 0.7019999999999982
+  TH 0.702
   AP 47.25
 NXT
 AIR

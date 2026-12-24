@@ -1,4 +1,12 @@
 // OSLO 6.1 0 0 0
+// Source: US 2021/0231930 A1, Example 1 - Shunsuke Miyagishima
+// A model of the published design, not the maker's production data.
+// CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+// Credit: Surface & Stop,
+// https://surfaceandstop.com/lens/fujifilm-fujinon-gf-30mm-f35-r-wr/
+// Published position: focal length 30.89 mm, f/3.51, object at infinity
+// Glass is given by index, stated for the d line, which is the primary
+// wavelength.
 LEN NEW "FUJIFILM FUJINON GF 30mm f/3.5 R WR" 30.89012099221206 27
 EBR 4.400302135642744
 ANG 41.34827045428451
@@ -205,7 +213,7 @@ GLA MOD LV13 1.51680000 1.52237626 1.51432231
   AP 41.085
 NXT
 AIR
-  TH 0.01999999999999602
+  TH 0.02
   AP 41.085
 NXT
 AIR

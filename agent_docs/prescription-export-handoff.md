@@ -6,17 +6,15 @@ on `main`. Delete this file with the plan.
 ## Before The First Session
 
 1. Merge these documents. A cloud session starts from `main`.
-2. Answer the three questions at the end of the plan, or accept its assumptions.
+2. Answer the two questions at the end of the plan, or accept its assumptions.
 3. Give the cloud environment network access to `github.com` and `pypi.org`. Without it the round-trip audit cannot
-   install optiland, and E1 cannot pass its gate.
+   install optiland, and a stage that changes a file cannot pass its gate.
 
 ## Materials
 
 | Path under `agent_docs/prescription-export/` | Use |
 | --- | --- |
-| `export-prototype.mjs` | Working translation for all three formats. Port it; do not ship it |
-| `check_roundtrip.py` | Opens the files with optiland and compares rays with ours |
-| `samples/` | Prototype output for a plain lens and for one with odd-order aspheres |
+| `samples/` | Output for a prime, for a zoom at close focus and for a lens with odd-order aspheres |
 | `mockups/` | Desktop dialog and phone sheet |
 
 ### Running the check
@@ -25,26 +23,12 @@ on `main`. Delete this file with the plan.
 npm ci
 python3.11 -m venv /tmp/optiland
 /tmp/optiland/bin/pip install "git+https://github.com/optiland/optiland@a9e544a2"
-node --import ./scripts/ts-js-specifier-hook-register.mjs agent_docs/prescription-export/export-prototype.mjs /tmp/export
-/tmp/optiland/bin/python agent_docs/prescription-export/check_roundtrip.py /tmp/export
+npm run audit:prescription-export -- --python=/tmp/optiland/bin/python
 ```
 
-Both scripts take lens keys after the folder, and `--shard=0/4` to `--shard=3/4` to run in parallel. The exporter also
-takes `--zoom=1` and `--focus=1`; use a new folder for each position. A clean run prints an empty `failed` object for
-every format. The first optiland run is slower while it compiles.
-
-### What the prototype gets wrong on purpose
-
-| Prototype | Production |
-| --- | --- |
-| Always the wide-open stop | The stop radius on screen (`currentPhysStopSD`) |
-| `EPD` = focal length ÷ f-number at infinity | Paraxial entrance pupil of the current state, from `entrancePupilAtState` |
-| Half field of the nearer zoom end | `halfFieldAtZoom` |
-| Object always at infinity | Certified conjugate, else the slider's distance with a note |
-| Ignores the aberration-control ring | Passes `aberrationT` |
-| Drops an air aperture outside its gap silently | Adds a note |
-| No source line in the file | Source, example, page address and disclaimer |
-| No CSV | CSV |
+It writes and reads every published position of every lens, about a minute on four cores. Lens keys narrow it and
+`--out=<dir>` keeps the files; the header of `scripts/audit-prescription-export.mjs` lists the options. Exit code 1 is a
+failure and 2 means optiland is missing, so the audit did not run.
 
 ## Rules For Every Session
 
@@ -63,38 +47,23 @@ every format. The first optiland run is slower while it compiles.
 
 ## Prompts
 
-Start each with one of these. E3, E4 and E5 can run at the same time once E2 has merged, except that E3 and E4 both add
-the zip writer: whichever starts second waits for the first to merge.
-
-### E1: core and writers
-
-```text
-Implement stage E1 of PRESCRIPTION_EXPORT_PLAN.md in this repository.
-
-Read first: PRESCRIPTION_EXPORT_PLAN.md, agent_docs/prescription-export-formats.md,
-agent_docs/prescription-export-handoff.md, agent_docs/architecture/public-functions.md and the "Architecture Guards"
-section of agent_docs/architecture/testing.md.
-
-Port agent_docs/prescription-export/export-prototype.mjs into pure TypeScript under src/optics/export/, behind the
-barrel src/optics/prescriptionExport.ts. Correct every row of "What the prototype gets wrong on purpose". Add the CSV
-writer. Move the round-trip check into scripts/ as npm run audit:prescription-export.
-
-Done when: typecheck, format:check, lint and test pass; the audit has 0 failures at wide, tele and close focus, with at
-least 1,360 .zmx, 1,301 .seq and 1,360 .len files at wide; and the 15 public lenses the plan names are refused with
-the right code. No interface change. Open a pull request with the audit's summary.
-```
+Start each with one of these. E3, E4 and E5 can run at the same time once E2 has merged; E2 adds the zip writer that E3
+reuses.
 
 ### E2: link, dialog and phone sheet
 
 ```text
-Implement stage E2 of PRESCRIPTION_EXPORT_PLAN.md. E1 has merged.
+Implement stage E2 of PRESCRIPTION_EXPORT_PLAN.md. The writers are in src/optics/export/.
 
 Read first: the plan's "Where It Goes In The Interface" and E2 sections, both files in
 agent_docs/prescription-export/mockups/, agent_docs/architecture/viewer-and-diagram.md,
 agent_docs/architecture/ui-components.md, agent_docs/architecture/localization.md and agent_docs/changelog.md.
 
 Add the export link to DiagramHeader's title row and the dialog, as a bottom sheet below 900 px. Follow the mockups for
-layout and the app's own theme tokens for color. Leave out "Every published position"; that is E4. Add strings in
+layout and the app's own theme tokens for color. Offer only the positions exportPositions(lens) lists: preselect the
+published position nearest the one on screen (nearestPublishedStation), and offer the others and "All N published
+positions", which downloads one zip. Write the zip with a small stored-only writer in src/utils/storedZip.ts, with no new
+dependency. A lens with one position shows it as plain text, and the CSV has no position choice. Add strings in
 English, German, Japanese and Korean and record them.
 
 Done when: the standard checks and npm run build pass, and you have checked in a browser at 1440, 820, 390 and 360 px and
@@ -116,17 +85,18 @@ Done when: the standard checks pass, and the audit reads each pair with every wr
 and C within 1e-4 mm.
 ```
 
-### E4: every published position
+### E4: one file for every position
 
 ```text
-Implement stage E4 of PRESCRIPTION_EXPORT_PLAN.md. E2 has merged.
+Implement stage E4 of PRESCRIPTION_EXPORT_PLAN.md for <Zemax, CODE V or OSLO>. E2 has merged.
 
-Add "Every published position" to the export dialog: one file per published station, from
-src/optics/publishedStations.ts, named by focal length and focus distance, in one zip. Do not write multi-configuration
-rows unless the format doc has a genuine sample to cite.
+First show the evidence: a genuine file saved by that program with two configurations. Quote its configuration rows, say
+what each value means, and add them to agent_docs/prescription-export-formats.md. If there is no such file, stop and report
+that. Then add a single-file choice beside "All N published positions" for this format: the same positions, from
+exportPositions(lens), as configurations.
 
-Done when: the standard checks pass; a zoom's file count equals its published station count; and each file is
-byte-identical to the one exported at that station by hand.
+Done when: the standard checks pass, and the audit reads every configuration back with the gaps, stop and object distance of
+the separate file for that position.
 ```
 
 ### E5: systems the first release refuses
@@ -144,7 +114,7 @@ changes.
 
 ## Check By Hand In The Real Programs
 
-For whoever has a license. Use `nikkor-z50f12` (a prime), `nikkor-z-24-70-f28` at tele (a zoom) and
+For whoever has a license. Use `nikkor-z50f12` (a prime), `nikkor-z-24-70-f28` at 67.9 mm (a zoom) and
 `fujifilm-fujinon-gf-30mm-f35-r-wr` (odd-order aspheres; Zemax and OSLO only). For each program:
 
 1. The file opens with no warning. Note any warning word for word.
