@@ -482,14 +482,14 @@ const LENS_DATA = {
     stations: [
       {
         focalLengthMm: 10.3,
-        label: "Wide",
+        published: true, label: "Wide",
       },
       {
-        focalLengthMm: 13.5,
+        focalLengthMm: 13.5, published: true
       },
       {
         focalLengthMm: 17.5,
-        label: "Tele",
+        published: true, label: "Tele",
       },
     ],
     step: 0.004,

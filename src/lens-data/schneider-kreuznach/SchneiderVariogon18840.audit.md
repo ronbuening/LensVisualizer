@@ -61,3 +61,12 @@ Validation: focused runtime/paraxial check; full corpus gates at the ten-lens ch
 - `catalog.fNumber.design` set to 1.8: US 3,442,573, PDF p. 4, col. 3, ll. 19–25: Table I is given "for a system of
   relative aperture 1:1.8 ... with an overall focal length ranging from f_min = 8 to f_max = 40". One aperture for the
   whole range, so the constant-aperture scalar applies. The stop's `nominalFNumber` 1.8 matches it.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US3442573.pdf`, Example 1, PDF page 4.
+- The source tabulates all three infinity states. Table I prints the end spacings (d5 0.47-27.28, d10 27.74-1.78, d12
+  1.69-0.84 mm), and column 4 prints one intermediate set (18.13 / 8.34 / 3.43 mm). The source names only f = 8 to 40;
+  the file stores the traced focal lengths.
+- The zoom gaps after S5, S10 and S12 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
