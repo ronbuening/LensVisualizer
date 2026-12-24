@@ -1,10 +1,11 @@
 # Prescription Export Plan
 
-Let a reader download a lens prescription from its page and open it in optical design software. Nothing is built yet.
+Let a reader download a lens prescription from its page and open it in optical design software. The writers exist; the
+interface does not.
 
 - Format rules and the field-by-field translation: `agent_docs/prescription-export-formats.md`
 - Prompts, environment and gates for running the stages in cloud sessions: `agent_docs/prescription-export-handoff.md`
-- Working prototype, round-trip checker, sample files and mockups: `agent_docs/prescription-export/`
+- Sample files and mockups: `agent_docs/prescription-export/`
 
 Delete a stage here when it merges. When the last one closes, move the lasting rules to `agent_docs/decisions.md` and
 delete this file, the handoff and the materials folder.
@@ -16,22 +17,14 @@ delete this file, the handoff and the materials folder.
   the rule that a file is built from `prepareRuntimeState(...)`, never from authored rows, and its list of states that
   must be refused rather than approximated.
 - **The Lens Builder** exports `.data.ts` and JSON. Neither opens in another program.
-- **The prototype** writes all three lens formats. Optiland's own readers opened every file, and rays traced there land
-  where ours do.
+- **The writers** are in `src/optics/export/`, behind `src/optics/prescriptionExport.ts`. `exportPrescription(request,
+  format)` gives file text with note codes, or the reason codes for a refusal. Nothing in the interface calls it yet.
+- **The audit**, `npm run audit:prescription-export`, writes every catalog lens at wide, tele, close focus and with the
+  aberration ring turned, and traces the files in optiland.
 
-Prototype result over the whole catalog of 1,388 lens files (hidden and reference lenses included), base commit
-`66ab2ceff`, optiland `a9e544a2`:
-
-| State | `.zmx` | `.seq` | `.len` | Failures | Largest ray difference at the image |
-| --- | --- | --- | --- | --- | --- |
-| Infinity, wide | 1,360 | 1,301 | 1,360 | 0 | 1.8e-7 mm |
-| Infinity, tele (zooms) | 399 | 369 | 399 | 0 | 1.2e-12 mm |
-| Close focus, wide | 1,360 | 1,301 | 1,360 | 0 | 2.0e-7 mm |
-
-What this does not show: **no file has been opened in OpticStudio, CODE V or OSLO.** The `.zmx` rays were compared at the
-d line only. The checker supplies two readers optiland lacks (CODE V private glasses, Zemax extended aspheres), so those
-two rest on the vendors' manuals and on this repository's reading of them. The prototype always writes the object at
-infinity.
+What the audit does not show: **no file has been opened in OpticStudio, CODE V or OSLO.** The `.zmx` rays are compared at
+the d line only. The checker supplies two readers optiland lacks (CODE V private glasses, Zemax extended aspheres), so
+those two rest on the vendors' manuals and on this repository's reading of them.
 
 ## Formats
 
@@ -88,49 +81,7 @@ Places considered and rejected:
 
 ## Stages
 
-Each stage is one pull request. E1 and E2 make the first release. E3 to E5 are independent of each other.
-
-### E1. Export core and writers
-
-No visible change.
-
-- **Files to touch:** new `src/optics/export/` (`exportModel.ts`, `exportTypes.ts`, `zemax.ts`, `codev.ts`, `oslo.ts`,
-  `csv.ts`, `text.ts`); new barrel `src/optics/prescriptionExport.ts`, added to `SEAM_REGISTRY` in
-  `__tests__/src/optics/opticsArchitecture.test.ts` and to `agent_docs/architecture/public-functions.md`; new
-  `scripts/audit-prescription-export.mjs` and `.py` with an `audit:prescription-export` npm script, listed in
-  `agent_docs/workflow.md`; new test files under `__tests__/src/optics/export/`.
-- **Reference to mimic:** `agent_docs/prescription-export/export-prototype.mjs` for the translation;
-  `src/lensBuilder/serialize.ts` for text output.
-- **Data-type contract:**
-
-  ```ts
-  type ExportFormat = "zemax" | "codev" | "oslo" | "csv";
-  type ExportProblem =
-    | "folded-path" | "diffractive-surface" | "curved-image" | "mixed-index-reference" | "codev-odd-asphere";
-  interface ExportRequest { state: PreparedGeometry; stopSemiDiameterMm: number; fNumber: number }
-  type ExportResult =
-    | { ok: true; text: string; extension: "zmx" | "seq" | "len" | "csv"; notes: readonly ExportNote[] }
-    | { ok: false; problems: readonly ExportProblem[] };
-  function exportPrescription(request: ExportRequest, format: ExportFormat): ExportResult;
-  ```
-
-  `ExportNote` is a code for something left out: `movement-not-written`, `estimated-object-distance`,
-  `field-capped-at-89`, `air-aperture-not-written`.
-- **Steps:**
-  1. Port the export model. Replace the prototype's shortcuts, listed in the handoff.
-  2. Port the three writers and add CSV.
-  3. Write the object distance: the certified conjugate where the state has one, else the slider's distance with the
-     `estimated-object-distance` note.
-  4. Add the header notes: lens page address, source and example, and that this is not the maker's production data.
-  5. Move the round-trip checker into `scripts/`.
-- **Gotchas:** surfaces come from the prepared state, where cover plates are already expanded. A cover plate whose rim we
-  generated must not clip. A surface's clear radius is `evaluateAperture(...)`, not `sd`. `src/optics/` may not import
-  `msg`.
-- **Verification:** `npm run typecheck && npm run format:check && npm run lint && npm run test`; then the audit at wide,
-  tele and close focus, with 0 failures, at least 1,360 `.zmx`, 1,301 `.seq` and 1,360 `.len` files at wide, and every ray
-  within 1e-6 mm.
-- **Out of scope:** interface, zip, `.agf`, several positions in one file.
-- **Rollback:** revert the pull request.
+Each stage is one pull request. E2 makes the first release. E3 to E5 are independent of each other.
 
 ### E2. Export link, dialog and phone sheet
 
@@ -157,7 +108,7 @@ First release.
   extension, Escape closes only the dialog, and focus returns to the link. A mirror lens shows its three lens formats
   disabled with a reason. In comparison, each pane exports its own lens.
 - **Out of scope:** Lens Builder export, analytics, shareable export links.
-- **Rollback:** revert the pull request; E1 can stay.
+- **Rollback:** revert the pull request; the writers can stay.
 
 ### E3. Exact glass for Zemax
 
@@ -189,7 +140,7 @@ Each row is its own pull request and starts only with its evidence in hand.
 
 | System | Lenses | Zemax | CODE V | OSLO | Evidence needed |
 | --- | --- | --- | --- | --- | --- |
-| Odd-order aspheres | 59 | Done in E1 | `SPS ODD` | Done in E1 | A CODE V file using `SPS ODD`, or its manual page |
+| Odd-order aspheres | 59 | Written | `SPS ODD` | Written | A CODE V file using `SPS ODD`, or its manual page |
 | Diffractive surfaces | 7 public | Binary 2 | `DIF DOE` | `DFR` | Each program's phase sign and units |
 | Mirror lenses | 7 public | Repeated surfaces, `GLAS MIRROR` | `REFL` | `RFL` | LVRTC's folded path rules and a traced comparison |
 | Curved image | Reference lenses only | Radius on the image surface | `SI` radius | Image `RD` | None |

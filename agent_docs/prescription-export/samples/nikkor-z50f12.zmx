@@ -1,6 +1,22 @@
 VERS 140124 258 36214
 MODE SEQ
 NAME NIKON NIKKOR Z 50mm f/1.2 S
+NOTE 0 Source: WO 2021/241230 A1, Example 1 - Hiroki Harada
+NOTE 4
+NOTE 0 A model of the published design, not the maker's production data.
+NOTE 4
+NOTE 0 CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+NOTE 4
+NOTE 0 Credit: Surface & Stop, https://surfaceandstop.com/lens/nikkor-z50f12/
+NOTE 4
+NOTE 0 Position: focal length 51.289 mm, f/1.23, object at infinity
+NOTE 4
+NOTE 0 Glass is given by index, stated for the d line, which is the primary wavelength.
+NOTE 4
+NOTE 0 Model glasses are exact at the d line only; OpticStudio fits the other lines.
+NOTE 4
+NOTE 0 Switch on ray aiming for off-axis results.
+NOTE 4
 UNIT MM X W X CM MR CPMM
 FLOA
 ENVD 20 1 0
@@ -268,7 +284,7 @@ SURF 35
   TYPE STANDARD
   CURV 0 0 0 0 0 ""
   COMM RP1b
-  DISZ 0.7019999999999982
+  DISZ 0.702
   DIAM 47.25 0 0 0 1 ""
 SURF 36
   TYPE STANDARD

@@ -1,0 +1,37 @@
+﻿# FUJIFILM FUJINON GF 30mm f/3.5 R WR
+"# Source: US 2021/0231930 A1, Example 1 — Shunsuke Miyagishima"
+"# A model of the published design, not the maker's production data."
+# CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+"# Credit: Surface & Stop, https://surfaceandstop.com/lens/fujifilm-fujinon-gf-30mm-f35-r-wr/"
+"# Position: focal length 30.89 mm, f/3.51, object at infinity"
+"# Glass is given by index, stated for the d line, which is the primary wavelength."
+"# A radius is positive when its center lies toward the image. A thickness runs to the next row, the last one to the image."
+# A cover plate without a stated rim has no clear semi-diameter.
+"# Sag = c*r^2 / (1 + sqrt(1 - (1 + K)*c^2*r^2)) + sum of An*r^n, with c = 1/radius and r in mm."
+surface,radius_mm,thickness_mm,medium,glass,n_primary,vd,clear_semi_diameter_mm,stop,A4,A5,A6,A7,A8,A9,A10,A11,A12,A13,A14,A15,A16,A17,A18,A19,A20
+1A,131.2588,2,L11,Q-LASFH58S equivalent (coordinate-compatible catalog proxy; vendor unresolved),1.85108000,40.1237,17.5,,-0.0000028886874,-6.5306725E-7,2.0127359E-8,1.3907664E-9,1.3104211E-11,-2.3166044E-12,-1.5905045E-13,-3.5069163E-15,-4.01125E-17,-1.3482658E-18,2.3430938E-18,7.8738693E-20,6.0688836E-21,-5.842528E-22,-6.8412335E-23,4.7409996E-24,-7.1601272E-26
+2A,16.69358,8.02,air,,1.00000000,,13.8,,-0.000019266855,-6.8136315E-7,-5.1386769E-8,1.5435168E-9,-1.8823117E-10,1.2882017E-11,-5.8433378E-14,-9.246179E-14,1.158616E-14,-1.3601845E-15,2.3396195E-17,4.6200395E-18,-9.16173E-19,7.7555717E-20,-3.5245709E-22,-1.7353689E-22,3.7488999E-24
+3,-66.86544,1.07,L12,497816 low-dispersion class,1.49700000,81.6128,14,,,,,,,,,,,,,,,,,,
+4,66.86544,5.45,air,,1.00000000,,14,,,,,,,,,,,,,,,,,,
+5,438.52916,3.05,L13,S-TIH23-class (OHARA exact-coordinate candidate),1.78470000,26.2914,14.6,,,,,,,,,,,,,,,,,,
+6,-99.19269,4.69,air,,1.00000000,,14.6,,,,,,,,,,,,,,,,,,
+7,49.02177,5.25,L14,S-LAH51-class (OHARA coordinate candidate),1.78590000,44.2029,14.6,,,,,,,,,,,,,,,,,,
+8,-89.73855,6.19,air,,1.00000000,,14.6,,,,,,,,,,,,,,,,,,
+9,30.26741,1.29,L21,S-LAH52Q-class (OHARA coordinate candidate),1.79952000,42.2395,12.5,,,,,,,,,,,,,,,,,,
+10,13.865,6.75,L22,S-BSM15-class (OHARA exact-coordinate candidate),1.62299000,58.1656,11.2,,,,,,,,,,,,,,,,,,
+11,179.28363,6.56,air,,1.00000000,,10.6,,,,,,,,,,,,,,,,,,
+STO,Infinity,5,air,,1.00000000,,7.538629140836881,yes,,,,,,,,,,,,,,,,,
+13,38.64477,1.5,L23,954323 class (S-LAH98 / TAFD45L exact-coordinate candidates),1.95375000,32.3177,8.8,,,,,,,,,,,,,,,,,,
+14,12.429,5.99,L24,497816 low-dispersion class,1.49700000,81.6128,8.7,,,,,,,,,,,,,,,,,,
+15,348.93176,4.67,air,,1.00000000,,9.4,,,,,,,,,,,,,,,,,,
+16A,-153.06892,4.68,L25,Q-SK52S equivalent (qualified spectral proxy; patent 1.58135 / 59.38; vendor unresolved),1.58135000,59.3504,10.9,,1.1426426E-10,-0.0000057428082,-5.197376E-8,2.9635184E-7,-1.8237844E-8,-9.4716911E-9,8.3598439E-10,2.1406144E-10,-2.2603381E-11,-2.7933578E-12,3.2181986E-13,2.2872157E-14,-2.6332566E-15,-1.0554255E-16,9.1228254E-18,6.2511786E-19,-3.9051285E-20
+17A,-18.27655,5.22,air,,1.00000000,,11.3,,0.000021286361,-0.000011336064,0.0000032648953,-7.1293049E-7,1.0856552E-7,-4.7133356E-9,-1.9454358E-9,3.3012812E-10,1.34228E-12,-3.7812852E-12,9.4470544E-14,3.1663551E-14,-1.702131E-15,-9.4195383E-17,6.028905E-18,2.026655E-19,-1.217978E-20
+18,-161.76271,5.34,L31,E-FDS2-class (HOYA exact-coordinate candidate),2.00272000,19.3171,13,,,,,,,,,,,,,,,,,,
+19,-28.43,1.21,L32,S-NBH53V-class (OHARA exact-coordinate candidate),1.73800000,32.3266,13.4,,,,,,,,,,,,,,,,,,
+20,42.00097,3.9,air,,1.00000000,,13.33,,,,,,,,,,,,,,,,,,
+21,-67.54157,1.02,L33,FDS18-class (HOYA exact-coordinate candidate),1.94595000,17.9844,14.3,,,,,,,,,,,,,,,,,,
+22,-425.65965,3.05,air,,1.00000000,,15.1,,,,,,,,,,,,,,,,,,
+23,125.0308,6.5,L34,569560 crown class (H-BaK7GT / BAC4 near-coordinate candidates),1.56883000,56.0442,19,,,,,,,,,,,,,,,,,,
+24,-60.39887,20.812,air,,1.00000000,,19.8,,,,,,,,,,,,,,,,,,
+RP1a,Infinity,3.2,PP,N-BK7,1.51680000,64.1673,,,,,,,,,,,,,,,,,,,
+RP1b,Infinity,0.02,air,,1.00000000,,,,,,,,,,,,,,,,,,,,

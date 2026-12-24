@@ -1,3 +1,10 @@
+! Source: WO 2021/241230 A1, Example 1 - Hiroki Harada
+! A model of the published design, not the maker's production data.
+! CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+! Credit: Surface and Stop, https://surfaceandstop.com/lens/nikkor-z50f12/
+! Position: focal length 51.289 mm, f/1.23, object at infinity
+! Glass is given by index, stated for the d line, which is the primary
+! wavelength.
 LEN NEW
 RDM Y
 TITLE 'NIKON NIKKOR Z 50mm f/1.2 S'
@@ -9,19 +16,19 @@ WTW 1 1 1 1
 YAN 0 16.799204221627363 23.998863173753378
 PRV
   PWL 656.2725 587.5618 486.1327 435.8343
-  'LV1' 1.63672977 1.64000000 1.64738254 1.65310325 ! S-BSM81 (catalog equivalent; production supplier unspecified)
-  'LV2' 1.93123705 1.94595000 1.98383553 2.01826475 ! FDS18 (catalog equivalent; production supplier unspecified)
-  'LV3' 1.54992157 1.55298000 1.55996268 1.56543176 ! J-KZFH4 (catalog equivalent; production supplier unspecified)
-  'LV4' 1.59077126 1.59349000 1.59962915 1.60437504 ! J-PSKH4 (catalog equivalent; production supplier unspecified)
-  'LV5' 1.59053984 1.59319000 1.59927600 1.60402845 ! J-PSKH1 (catalog equivalent; production supplier unspecified)
-  'LV6' 1.73132271 1.73800000 1.75415219 1.76762210 ! S-NBH53V (catalog equivalent; production supplier unspecified)
-  'LV7' 1.71436782 1.72047000 1.73512578 1.74723750 ! S-NBH8 (catalog equivalent; production supplier unspecified)
-  'LV8' 1.59034126 1.59306000 1.59919915 1.60394504 ! J-PSKH4 (approximate catalog equivalent; patent nd=1.59306, vd=67.0; supplier unspecified)
-  'LV9' 1.75977883 1.76450000 1.77553198 1.78433729 ! S-LAH96 (catalog equivalent; production supplier unspecified)
-  'LV10' 1.61503618 1.61800000 1.62479404 1.63010348 ! S-PHM52 (catalog equivalent; production supplier unspecified)
-  'LV11' 1.89521903 1.90265000 1.92048538 1.93515111 ! J-LASFH9 (catalog equivalent; production supplier unspecified)
-  'LV12' 1.60851679 1.61266000 1.62230212 1.63000806 ! N-KZFS4 (catalog equivalent; production supplier unspecified)
-  'LV13' 1.51431483 1.51680000 1.52240491 1.52674100 ! J-BK7 (catalog equivalent; production supplier unspecified)
+  'LV1' 1.63672977 1.64000000 1.64738254 1.65310325 ! S-BSM81 (catalog equivalent, production supplier unspecified)
+  'LV2' 1.93123705 1.94595000 1.98383553 2.01826475 ! FDS18 (catalog equivalent, production supplier unspecified)
+  'LV3' 1.54992157 1.55298000 1.55996268 1.56543176 ! J-KZFH4 (catalog equivalent, production supplier unspecified)
+  'LV4' 1.59077126 1.59349000 1.59962915 1.60437504 ! J-PSKH4 (catalog equivalent, production supplier unspecified)
+  'LV5' 1.59053984 1.59319000 1.59927600 1.60402845 ! J-PSKH1 (catalog equivalent, production supplier unspecified)
+  'LV6' 1.73132271 1.73800000 1.75415219 1.76762210 ! S-NBH53V (catalog equivalent, production supplier unspecified)
+  'LV7' 1.71436782 1.72047000 1.73512578 1.74723750 ! S-NBH8 (catalog equivalent, production supplier unspecified)
+  'LV8' 1.59034126 1.59306000 1.59919915 1.60394504 ! J-PSKH4 (approximate catalog equivalent, patent nd=1.59306, vd=67.0, supplier unspecified)
+  'LV9' 1.75977883 1.76450000 1.77553198 1.78433729 ! S-LAH96 (catalog equivalent, production supplier unspecified)
+  'LV10' 1.61503618 1.61800000 1.62479404 1.63010348 ! S-PHM52 (catalog equivalent, production supplier unspecified)
+  'LV11' 1.89521903 1.90265000 1.92048538 1.93515111 ! J-LASFH9 (catalog equivalent, production supplier unspecified)
+  'LV12' 1.60851679 1.61266000 1.62230212 1.63000806 ! N-KZFS4 (catalog equivalent, production supplier unspecified)
+  'LV13' 1.51431483 1.51680000 1.52240491 1.52674100 ! J-BK7 (catalog equivalent, production supplier unspecified)
 END
 SO 0 1E+10
 S 280.6827 2.65 'LV1' ! 1
@@ -118,6 +125,6 @@ S -64.58764 1.8 'LV13' ! 32A
 S 423.87378 10.81 ! 33
   CIR 19.5
 S 0 1.6 'LV13' ! RP1a
-S 0 0.7019999999999982 ! RP1b
+S 0 0.702 ! RP1b
 SI 0 0
 GO

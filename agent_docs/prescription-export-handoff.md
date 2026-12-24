@@ -8,15 +8,13 @@ on `main`. Delete this file with the plan.
 1. Merge these documents. A cloud session starts from `main`.
 2. Answer the three questions at the end of the plan, or accept its assumptions.
 3. Give the cloud environment network access to `github.com` and `pypi.org`. Without it the round-trip audit cannot
-   install optiland, and E1 cannot pass its gate.
+   install optiland, and a stage that changes a file cannot pass its gate.
 
 ## Materials
 
 | Path under `agent_docs/prescription-export/` | Use |
 | --- | --- |
-| `export-prototype.mjs` | Working translation for all three formats. Port it; do not ship it |
-| `check_roundtrip.py` | Opens the files with optiland and compares rays with ours |
-| `samples/` | Prototype output for a plain lens and for one with odd-order aspheres |
+| `samples/` | Output for a plain lens and for one with odd-order aspheres |
 | `mockups/` | Desktop dialog and phone sheet |
 
 ### Running the check
@@ -25,26 +23,12 @@ on `main`. Delete this file with the plan.
 npm ci
 python3.11 -m venv /tmp/optiland
 /tmp/optiland/bin/pip install "git+https://github.com/optiland/optiland@a9e544a2"
-node --import ./scripts/ts-js-specifier-hook-register.mjs agent_docs/prescription-export/export-prototype.mjs /tmp/export
-/tmp/optiland/bin/python agent_docs/prescription-export/check_roundtrip.py /tmp/export
+npm run audit:prescription-export -- --python=/tmp/optiland/bin/python
 ```
 
-Both scripts take lens keys after the folder, and `--shard=0/4` to `--shard=3/4` to run in parallel. The exporter also
-takes `--zoom=1` and `--focus=1`; use a new folder for each position. A clean run prints an empty `failed` object for
-every format. The first optiland run is slower while it compiles.
-
-### What the prototype gets wrong on purpose
-
-| Prototype | Production |
-| --- | --- |
-| Always the wide-open stop | The stop radius on screen (`currentPhysStopSD`) |
-| `EPD` = focal length ÷ f-number at infinity | Paraxial entrance pupil of the current state, from `entrancePupilAtState` |
-| Half field of the nearer zoom end | `halfFieldAtZoom` |
-| Object always at infinity | Certified conjugate, else the slider's distance with a note |
-| Ignores the aberration-control ring | Passes `aberrationT` |
-| Drops an air aperture outside its gap silently | Adds a note |
-| No source line in the file | Source, example, page address and disclaimer |
-| No CSV | CSV |
+It writes and reads the whole catalog in every position, about a minute on four cores. `--state=wide,tele,close,ring`,
+`--out=<dir>` and lens keys narrow it; the header of `scripts/audit-prescription-export.mjs` lists the options. Exit code
+1 is a failure and 2 means optiland is missing, so the audit did not run.
 
 ## Rules For Every Session
 
@@ -66,28 +50,10 @@ every format. The first optiland run is slower while it compiles.
 Start each with one of these. E3, E4 and E5 can run at the same time once E2 has merged, except that E3 and E4 both add
 the zip writer: whichever starts second waits for the first to merge.
 
-### E1: core and writers
-
-```text
-Implement stage E1 of PRESCRIPTION_EXPORT_PLAN.md in this repository.
-
-Read first: PRESCRIPTION_EXPORT_PLAN.md, agent_docs/prescription-export-formats.md,
-agent_docs/prescription-export-handoff.md, agent_docs/architecture/public-functions.md and the "Architecture Guards"
-section of agent_docs/architecture/testing.md.
-
-Port agent_docs/prescription-export/export-prototype.mjs into pure TypeScript under src/optics/export/, behind the
-barrel src/optics/prescriptionExport.ts. Correct every row of "What the prototype gets wrong on purpose". Add the CSV
-writer. Move the round-trip check into scripts/ as npm run audit:prescription-export.
-
-Done when: typecheck, format:check, lint and test pass; the audit has 0 failures at wide, tele and close focus, with at
-least 1,360 .zmx, 1,301 .seq and 1,360 .len files at wide; and the 15 public lenses the plan names are refused with
-the right code. No interface change. Open a pull request with the audit's summary.
-```
-
 ### E2: link, dialog and phone sheet
 
 ```text
-Implement stage E2 of PRESCRIPTION_EXPORT_PLAN.md. E1 has merged.
+Implement stage E2 of PRESCRIPTION_EXPORT_PLAN.md. The writers are in src/optics/export/.
 
 Read first: the plan's "Where It Goes In The Interface" and E2 sections, both files in
 agent_docs/prescription-export/mockups/, agent_docs/architecture/viewer-and-diagram.md,
