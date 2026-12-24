@@ -12,24 +12,24 @@ No error was found in Example 1. In Example 2, which is not used here, R8 is pri
 
 ## First-Order Check
 
-| Quantity at infinity, wide / middle / tele | Patent                    | Model                       |
-| ------------------------------------------ | ------------------------- | --------------------------- |
-| Focal length (mm)                          | 72.00 / 135.01 / 195.00   | 71.986 / 135.020 / 194.988  |
-| Full aperture                              | f/4.1 / f/4.8 / f/5.6     | f/4.1 / f/4.8 / f/5.6       |
-| Back focus (mm), patent; paraxial in model | 39.85 / 52.14 / 65.88     | 39.843 / 52.147 / 65.869    |
-| Half-angle at the 35 mm frame corner       | 17.2° / 8.9° / 6.2°       | 17.2° / 8.9° / 6.2°         |
-| Distortion at that angle                   | −2.8% / +2.4% / +2.1%     | −2.8% / +1.9% / +2.0%       |
-| Condition (2), gap change over f_II        | 0.918                     | 0.918                       |
-| Condition (3), r2/r3                       | 0.959                     | 0.959                       |
-| Condition (4), r3/f_I                      | 0.372                     | 0.372                       |
-| Condition (5), average index of group II   | 1.733                     | 1.733                       |
-| Condition (7), f_IIIa/f_III                | 1.187                     | 1.187                       |
+| Quantity at infinity, wide / middle / tele | Patent                  | Model                      |
+| ------------------------------------------ | ----------------------- | -------------------------- |
+| Focal length (mm)                          | 72.00 / 135.01 / 195.00 | 71.986 / 135.020 / 194.988 |
+| Full aperture                              | f/4.1 / f/4.8 / f/5.6   | f/4.1 / f/4.8 / f/5.6      |
+| Back focus (mm), patent; paraxial in model | 39.85 / 52.14 / 65.88   | 39.843 / 52.147 / 65.869   |
+| Half-angle at the 35 mm frame corner       | 17.2° / 8.9° / 6.2°     | 17.2° / 8.9° / 6.2°        |
+| Distortion at that angle                   | −2.8% / +2.4% / +2.1%   | −2.8% / +1.9% / +2.0%      |
+| Condition (2), gap change over f_II        | 0.918                   | 0.918                      |
+| Condition (3), r2/r3                       | 0.959                   | 0.959                      |
+| Condition (4), r3/f_I                      | 0.372                   | 0.372                      |
+| Condition (5), average index of group II   | 1.733                   | 1.733                      |
+| Condition (7), f_IIIa/f_III                | 1.187                   | 1.187                      |
 
 The patent's distortion values are read from Figs. 2A–2C. The calculated spherical aberration follows the same plots. The image plane stands at the printed back focus, within 0.011 mm of the paraxial focus. The surface geometry shows no edge-thickness or overlap errors at any zoom or focus position.
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** They are measured on Fig. 1, the wide-angle section, scaled from the printed axial distances. The drawn edges are 21.43 mm at L1, 21.02 mm at L2, 10.93 mm at L3, 11.39 mm at L4, 11.44 mm at L5, 12.66 mm at L6, 12.63 mm at L7 and L8, 13.60 mm at L9 and 14.09 mm at L10. The model rounds these values. Three surfaces differ on purpose. S6 (10.75 mm) and S7 (10.95 mm) are 0.2 and 0.4 mm inside their drawn edges, because the facing corners of L3 and L4 touch in the figure. S9 is 11.5 mm, because the full-aperture beam at 195 mm needs 11.46 mm there.
+- **Clear radii.** They are measured on Fig. 1, the wide-angle section, scaled from the printed axial distances. The drawn edges are 21.43 mm at L1, 21.02 mm at L2, 10.93 mm at L3, 11.39 mm at L4, 11.44 mm at L5, 12.66 mm at L6, 12.63 mm at L7 and L8, 13.60 mm at L9 and 14.09 mm at L10. The model rounds these values, and each is uncertain by about 0.25 mm. L3 (10.9 mm) and the cemented pair L4–L5 (11.45 mm) have square edges, as drawn. The facing corners of L3 and L4 almost meet in the figure. At the edge of L3 the two faces fill 90.9% of the axial air space and leave 0.21 mm, so the permitted share is raised to 0.91 (`checks.gapSagFrac`). S9 is rounded up to 11.5 mm, because the full-aperture beam at 195 mm needs 11.46 mm there.
 - **Iris.** The patent neither tabulates nor draws it. The published section shows it 1.25 mm ahead of S10 with an opening radius of about 11.9 mm at the wide end. The model uses that position, which is an inference, and moves the iris with group III. The astigmatism plots agree with a stop just ahead of S10. The radius follows from the printed f-numbers and is 12.05, 11.86 and 11.67 mm at the three printed positions. The f-numbers of the calculated positions follow from an opening that changes evenly between those values.
 - **Zoom positions.** The rows at 72, 135.01 and 195 mm are printed. The other 12 are calculated for a fixed film plane. Group I advances evenly, as the straight arrow in Fig. 1 shows. The back focus follows a quadratic through its printed values, and D4 and D9 are solved for focus. No gap reverses. Group II moves about 1 mm toward the film and then returns. The printed rows show the same: group II is 0.42 mm nearer the film at 135 mm than at 72 mm. At infinity the paraxial focus stays within 0.025 mm of the film plane at and between the rows, and the focal length interpolated between rows is within 0.09 mm of the traced value.
 - **Focus.** The patent names group I as the focusing group (col. 1 and claim 1) and prints no near spacings. The near rows are calculated for a subject 1.1 m from the film by moving group I alone. The travel is 14.69 mm at 72 mm, 15.08 mm at 135 mm and 15.32 mm at 195 mm. Over the whole zoom and focus range the paraxial focus stays within 0.041 mm of the film plane.
@@ -68,6 +68,13 @@ The prescription and the image plane were already as printed and are unchanged. 
 - **Image circle.** A diameter of 43.26 mm was stated as if published. The patent prints no image height, so the value was removed and the 35 mm frame sets the field.
 - **Source.** The inventor was missing and has been added.
 - **Names.** The product name, element descriptions and brackets are now in plain form.
+
+2026-12-24 rim and glass review:
+
+- **S6 and S7.** S6 rises from 10.75 to 10.9 mm and S7 from 10.95 to 11.45 mm, their drawn edges. L3 and L4 are drawn with square edges, and the smaller radii gave L4 a slanted edge that the figure does not show. The permitted share of the air space between them rises from the default 0.90 to 0.91. The corner light is unchanged at 65%, 68% and 76%.
+- **Source of the clear radii.** All of them are now readings of Fig. 1, and the model says so.
+- **Other rims.** A second measurement of Fig. 1 agrees with the remaining radii to 0.1 mm.
+- **Glass.** The labels are unchanged. With the present dense flint the paraxial g-line shifts are +0.01, +0.06 and +0.18 mm at the three printed positions. With the older PBH6 they are −0.01, +0.04 and +0.14 mm. Figs. 2A–2C show about +0.01, +0.04 and +0.17 mm.
 
 ## Remaining Questions
 

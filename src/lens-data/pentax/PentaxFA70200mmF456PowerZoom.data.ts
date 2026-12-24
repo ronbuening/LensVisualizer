@@ -20,8 +20,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * The patent neither draws nor tabulates the iris. Its position, 1.25 mm ahead of S10, is inferred from the uncredited
  * section, and it moves with group III. The printed D9 is the sum of D9 here and that 1.25 mm.
- * Clear radii are measured on Fig. 1, the wide-angle section. S6 and S7 are 0.2 and 0.4 mm inside their drawn edges,
- * where L3 and L4 meet in the figure.
+ * Clear radii are measured on Fig. 1, the wide-angle section (+/-0.25 mm). L3 and the L4-L5 pair have square edges, as
+ * drawn. The facing corners of L3 and L4 almost meet in the figure: S6 and S7 fill 90.9% of their air space at the edge
+ * of L3, which needs checks.gapSagFrac 0.91. A gap of 0.21 mm remains there.
  */
 const LENS_DATA = {
   schema: 2,
@@ -46,6 +47,7 @@ const LENS_DATA = {
     patentYear: 1991,
     authors: ["Jun Hirakawa"],
     assignees: ["Asahi Kogaku Kogyo Co., Ltd."],
+    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -179,8 +181,8 @@ const LENS_DATA = {
     { label: "3", R: 40.89, d: 9.35, sd: 21, medium: 2 },
     { label: "4", R: -194.297, sd: 21 },
     { label: "5", R: -73.745, d: 1.5, sd: 10.9, medium: 3 },
-    { label: "6", R: 54.282, d: 2.3, sd: 10.75 },
-    { label: "7", R: -60.886, d: 1.6, sd: 10.95, medium: 4 },
+    { label: "6", R: 54.282, d: 2.3, sd: 10.9 },
+    { label: "7", R: -60.886, d: 1.6, sd: 11.45, medium: 4 },
     { label: "8", R: 30.057, d: 3.9, sd: 11.45, medium: 5 },
     { label: "9", R: 409.381, sd: 11.5 },
     { label: "STO", R: "flat", d: 1.25 },
@@ -292,6 +294,7 @@ const LENS_DATA = {
     { text: "C2", fromSurface: "12", toSurface: "14" },
   ],
   layout: { scFill: 0.55, yScFill: 0.7 },
+  checks: { gapSagFrac: 0.91 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;
