@@ -1,6 +1,14 @@
 /** Validates and copies portable V2 builder drafts before editing, persistence or export. */
 import type { LensDataV2Input } from "../types/lensDataV2.js";
 import { ASPHERIC_COEFFICIENT_SCHEMA } from "../types/asphericSchema.js";
+import {
+  REAR_PLATE_BASES,
+  REAR_PLATE_OWNERS,
+  REAR_PLATE_ROLES,
+  SENSOR_STACK_LAYER_ROLES,
+  SENSOR_STACK_PROFILE_KINDS,
+  SENSOR_STACK_SOURCES,
+} from "../types/sensorStack.js";
 import { sourceProvenanceIssues } from "../types/sourceProvenanceSchema.js";
 import { IMAGE_FORMAT_BY_ID, LENS_MOUNT_BY_ID } from "../utils/catalog/lensTaxonomy.js";
 
@@ -289,6 +297,31 @@ const taxonomy =
     text(v, p);
     if (!Object.hasOwn(table, v as string)) refuse(p, "Unknown taxonomy id");
   };
+const sensorStackDefault = either(
+  literal(null),
+  string("key"),
+  object(
+    {
+      name: string("name"),
+      kind: literal(...SENSOR_STACK_PROFILE_KINDS),
+      layers: array(
+        object(
+          {
+            role: literal(...SENSOR_STACK_LAYER_ROLES),
+            ...numericFields("thicknessMm", "nd", "vd", "gapAfterMm", "sd"),
+            glass: string("glass"),
+          },
+          ["role", "thicknessMm", "nd", "vd", "gapAfterMm"],
+        ),
+        10,
+        1,
+      ),
+      sources: array(freeText, 20, 1),
+      assumptions: freeText,
+    },
+    ["name", "kind", "layers", "sources"],
+  ),
+);
 const schema = object(
   {
     schema: literal(2),
@@ -451,10 +484,36 @@ const schema = object(
           glass: string("glass"),
           indexReference: literal("d", "D", "e"),
           source: freeText,
+          identity: object(
+            {
+              role: literal(...REAR_PLATE_ROLES),
+              owner: literal(...REAR_PLATE_OWNERS),
+              basis: literal(...REAR_PLATE_BASES),
+              evidence: freeText,
+            },
+            ["role", "owner", "basis", "evidence"],
+          ),
         },
         ["thicknessMm", "nd", "vd", "gapAfterMm"],
       ),
       10,
+    ),
+    sensorStack: object(
+      {
+        source: literal(...SENSOR_STACK_SOURCES),
+        plates: range(1, 10, true),
+        note: freeText,
+        defaultMount: taxonomy(LENS_MOUNT_BY_ID),
+        profile: sensorStackDefault,
+        byMount: (v, p) => {
+          if (!v || typeof v !== "object" || Array.isArray(v)) refuse(p, "Expected an object keyed by mount");
+          for (const [mount, value] of Object.entries(v as Record<string, unknown>)) {
+            taxonomy(LENS_MOUNT_BY_ID)(mount, `${p}.${mount}`);
+            sensorStackDefault(value, `${p}.${mount}`);
+          }
+        },
+      },
+      ["source"],
     ),
     imageSurface: object(
       {
