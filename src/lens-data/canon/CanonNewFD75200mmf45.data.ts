@@ -12,7 +12,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The patent's wide macro setting (60 cm, -0.164x) is not modeled.
  * Clear radii are measured on Figure 1, which is drawn 5.6% smaller across the axis than along it. R5 and R6 end at
  * 11.5 mm, just before the two faces would meet at 11.62 mm, and flat lands continue to the drawn edges. At 11.5 mm
- * the faces are 0.05 mm apart, which needs checks.gapSagFrac 0.985.
+ * the faces are 0.05 mm apart, which needs checks.gapSagFrac 0.98.
  * The iris is neither listed nor drawn. The astigmatism plots of Figure 2 fit a place about 0 to 5 mm behind R13 when
  * the corner ray is traced through the iris center; they do not fix it more closely. The model uses 1.6 mm, the stop distance printed for the nearly identical zoom section of Canon's US 4,639,095,
  * Example 2.
@@ -78,7 +78,7 @@ const LENS_DATA = {
       nd: 1.7725,
       vd: 49.6,
       indexReference: "d",
-      glass: "S-LAH66 (Ohara equivalent)",
+      glass: "LAH66 (Ohara equivalent)",
       focalLengthMm: -60.25,
       role: "Diverging singlet at the front of the moving negative group.",
     },
@@ -90,7 +90,7 @@ const LENS_DATA = {
       nd: 1.7725,
       vd: 49.6,
       indexReference: "d",
-      glass: "S-LAH66 (Ohara equivalent)",
+      glass: "LAH66 (Ohara equivalent)",
       focalLengthMm: -23.36,
       role: "Supplies most of the negative power of group II.",
       cemented: "C2",
@@ -116,7 +116,7 @@ const LENS_DATA = {
       nd: 1.7725,
       vd: 49.6,
       indexReference: "d",
-      glass: "S-LAH66 (Ohara equivalent)",
+      glass: "LAH66 (Ohara equivalent)",
       focalLengthMm: 68.45,
       role: "Front singlet of the fixed relay. Its rear face does most of the converging.",
     },
@@ -154,7 +154,7 @@ const LENS_DATA = {
       nd: 1.63854,
       vd: 55.4,
       indexReference: "d",
-      glass: "S-BSM18 (Ohara equivalent)",
+      glass: "BSM18 (Ohara equivalent)",
       focalLengthMm: 68.24,
       role: "Positive lens at the front of relay group B.",
     },
@@ -178,7 +178,7 @@ const LENS_DATA = {
       nd: 1.7725,
       vd: 49.6,
       indexReference: "d",
-      glass: "S-LAH66 (Ohara equivalent)",
+      glass: "LAH66 (Ohara equivalent)",
       focalLengthMm: -165.16,
       role: "Rear negative lens, called lens L in the patent. The wide macro setting moves it toward the image.",
     },
@@ -306,7 +306,7 @@ const LENS_DATA = {
     yScFill: 0.4,
   },
   checks: {
-    gapSagFrac: 0.985,
+    gapSagFrac: 0.98,
   },
 } satisfies LensDataV2Input;
 

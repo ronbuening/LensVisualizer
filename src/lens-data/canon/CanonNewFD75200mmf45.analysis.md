@@ -52,16 +52,16 @@ Focal lengths are for single elements in air. Glass names identify catalog equiv
 
 ### L3 — biconcave negative
 
-nd = 1.77250, νd = 49.6. Glass: S-LAH66 (Ohara equivalent). f = −60.25 mm. L3 opens the negative group. Its rear face and the front face of L4 are both concave to the air space between them, and the two faces almost touch at the rim.
+nd = 1.77250, νd = 49.6. Glass: LAH66 (Ohara equivalent). f = −60.25 mm. L3 opens the negative group. Its rear face and the front face of L4 are both concave to the air space between them, and the two faces almost touch at the rim.
 
 ### L4 and L5 — cemented doublet of group II
 
-- **L4, biconcave negative.** nd = 1.77250, νd = 49.6. Glass: S-LAH66 (Ohara equivalent). f = −23.36 mm. L4 is the strongest element of the lens and supplies most of the negative power that changes the focal length.
+- **L4, biconcave negative.** nd = 1.77250, νd = 49.6. Glass: LAH66 (Ohara equivalent). f = −23.36 mm. L4 is the strongest element of the lens and supplies most of the negative power that changes the focal length.
 - **L5, positive meniscus, convex to the subject.** nd = 1.84666, νd = 23.9. Glass: PBH53 (Ohara equivalent). f = +37.72 mm. Its high dispersion offsets the color of the two negative elements. The pair has a focal length of −61.74 mm.
 
 ### L6 — biconvex positive
 
-nd = 1.77250, νd = 49.6. Glass: S-LAH66 (Ohara equivalent). f = +68.45 mm. The patent calls this lens A1 and asks for its stronger face to point toward the film. In Example 1 the radii are +283.10 and −64.72 mm.
+nd = 1.77250, νd = 49.6. Glass: LAH66 (Ohara equivalent). f = +68.45 mm. The patent calls this lens A1 and asks for its stronger face to point toward the film. In Example 1 the radii are +283.10 and −64.72 mm.
 
 ### L7 and L8 — relay doublet
 
@@ -70,7 +70,7 @@ nd = 1.77250, νd = 49.6. Glass: S-LAH66 (Ohara equivalent). f = +68.45 mm. The 
 
 ### L9 — biconvex positive
 
-nd = 1.63854, νd = 55.4. Glass: S-BSM18 (Ohara equivalent). f = +68.24 mm. L9 is lens B1 of the patent. The long air space ahead of it lets the axial beam narrow before it reaches the rear group.
+nd = 1.63854, νd = 55.4. Glass: BSM18 (Ohara equivalent). f = +68.24 mm. L9 is lens B1 of the patent. The long air space ahead of it lets the axial beam narrow before it reaches the rear group.
 
 ### L10 — negative meniscus, concave to the subject
 
@@ -78,18 +78,18 @@ nd = 1.51633, νd = 64.1. Glass: S-BSL7 (Ohara equivalent). f = −131.40 mm. L1
 
 ### L11 — negative meniscus, concave to the subject
 
-nd = 1.77250, νd = 49.6. Glass: S-LAH66 (Ohara equivalent). f = −165.16 mm. This is the patent's lens L, also called B3. In the macro setting it alone moves toward the film. The patent says that moving only this lens keeps the barrel simple and needs no spare air space inside the lens. The iris, which would have to travel with a relay that moves as a whole, can stay in place.
+nd = 1.77250, νd = 49.6. Glass: LAH66 (Ohara equivalent). f = −165.16 mm. This is the patent's lens L, also called B3. In the macro setting it alone moves toward the film. The patent says that moving only this lens keeps the barrel simple and needs no spare air space inside the lens. The iris, which would have to travel with a relay that moves as a whole, can stay in place.
 
 ## Glass Selection
 
 | Catalog equivalent |      nd |   νd | Elements        | Use                                          |
 | ------------------ | ------: | ---: | --------------- | -------------------------------------------- |
-| S-LAH66 (Ohara)    | 1.77250 | 49.6 | L3, L4, L6, L11 | High index with moderate dispersion          |
+| LAH66 (Ohara)      | 1.77250 | 49.6 | L3, L4, L6, L11 | High index with moderate dispersion          |
 | PBH6 (Ohara)       | 1.80518 | 25.4 | L1, L8          | High-dispersion partner in positive doublets |
 | PBH53 (Ohara)      | 1.84666 | 23.9 | L5              | High-dispersion partner in the negative pair |
 | S-BAM12 (Ohara)    | 1.63930 | 44.9 | L2              | Positive partner of L1                       |
 | S-BSM71 (Ohara)    | 1.64850 | 53.0 | L7              | Positive partner of L8                       |
-| S-BSM18 (Ohara)    | 1.63854 | 55.4 | L9              | Positive lens of group B                     |
+| BSM18 (Ohara)      | 1.63854 | 55.4 | L9              | Positive lens of group B                     |
 | S-BSL7 (Ohara)     | 1.51633 | 64.1 | L10             | Low-dispersion negative meniscus             |
 
 Each of the first three groups pairs a high-dispersion element with lower-dispersion elements of the opposite sign. The patent prints no partial dispersions and does not describe any glass as anomalous.
