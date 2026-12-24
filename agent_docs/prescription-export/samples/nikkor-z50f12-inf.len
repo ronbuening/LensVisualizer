@@ -1,8 +1,8 @@
 // OSLO 6.1 0 0 0
 // Source: WO 2021/241230 A1, Example 1 - Hiroki Harada
 // A model of the published design, not the maker's production data.
-// Zoom and focus positions are the source's. A gap it does not print, often the
-// last one, is calculated.
+// Zoom and focus positions are the source's. Some gaps, often the last one, are
+// calculated or adjusted for focus.
 // CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
 // Credit: Surface & Stop, https://surfaceandstop.com/lens/nikkor-z50f12/
 // Published position: focal length 51.289 mm, f/1.23, object at infinity

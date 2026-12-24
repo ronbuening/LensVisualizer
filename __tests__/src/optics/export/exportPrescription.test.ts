@@ -137,7 +137,7 @@ describe("prescription export", () => {
     for (const text of [
       `Source: US 1,234,567 A, Example 2 ${author}`,
       "A model of the published design, not the maker's production data.",
-      "Zoom and focus positions are the source's. A gap it does not print, often the last one, is calculated.",
+      "Zoom and focus positions are the source's. Some gaps, often the last one, are calculated or adjusted for focus.",
       "CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/",
       `Credit: ${credit}, https://surfaceandstop.com/lens/export-singlet/`,
     ])
