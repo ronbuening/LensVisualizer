@@ -310,9 +310,9 @@ const LENS_DATA = {
      * aperture control only as a possible modification (¶0093).
      */
     stations: [
-      { focalLengthMm: 18.58, nominalFNumber: 3.6, label: "Wide" },
-      { focalLengthMm: 27.82, nominalFNumber: 4.27 },
-      { focalLengthMm: 53.36, nominalFNumber: 5.69, label: "Tele" },
+      { focalLengthMm: 18.58, nominalFNumber: 3.6, published: true, label: "Wide" },
+      { focalLengthMm: 27.82, nominalFNumber: 4.27, published: true },
+      { focalLengthMm: 53.36, nominalFNumber: 5.69, published: true, label: "Tele" },
     ],
     apertureModel: "fixed-iris",
     step: 0.004,

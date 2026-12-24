@@ -146,3 +146,10 @@ The source pair 1.52996/55.8 differs from the curve by +0.001200165 in nd and +0
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2015031869A.pdf`, Numerical Example 1, PDF pages 10-11.
+- The source tabulates all three infinity states. The focal lengths match (10.3 / 13.96 / 17.46 mm).
+- The zoom gaps after S10, S21, S23 and S26A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
