@@ -181,7 +181,6 @@ These declarations fail the audit; each needs its distance and close-focus gaps 
 
 | Lens key | State | Depths |
 |---|---|---|
-| `thypoch-simera-50mm-f14` | 0/1 | -101.0 |
-| `yongnuo-yn-56mm-f14s-da-dsm-wl-pro` | 0/1 | +36.2 |
-| `yongnuo-yn-56mm-f14s-da-dsm-wl-pro` | 0/2 | +59.8 |
+| `yongnuo-yn-50mm-f14` | 0/1 | +29.3 |
+| `yongnuo-yn-50mm-f14` | 0/2 | +76.5 |
 | `yongnuo-yn-85mm-f18s-df-dsm` | 0/1 | +47.5 |
