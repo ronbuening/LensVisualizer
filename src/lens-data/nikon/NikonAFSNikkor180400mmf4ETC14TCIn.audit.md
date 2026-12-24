@@ -96,8 +96,7 @@ paraxial offset, so the plane is not a best-focus plane.
 - Close focus: close rows now image at 2.000 m physical (were 2.001193 m, solved on the air-equivalent track);
   `closeFocusM` stays 2.
 
-Follow-ups: the shared analysis `NikonAFSNikkor180400mmf4ETC14.analysis.md` (converter-out stem) still quotes the old
-TC-in G1B travel table, the 2.001193 m close distance and the 51.409 mm spacing; update it with this re-solve.
+The shared analysis `NikonAFSNikkor180400mmf4ETC14.analysis.md` (converter-out stem) quotes the re-solved TC-in values.
 
 ## 2026-12-22 — Multiple including S68, retain
 

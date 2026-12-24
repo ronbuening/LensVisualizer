@@ -13,11 +13,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║ semi-diameters, and image-plane distances are scaled by s.                  ║
  * ║ Indices and Abbe numbers are unchanged. No asphere coefficients exist.      ║
  * ║                                                                              ║
- * ║ FOCUS STATUS: PUBLISHED. The printed Example-1 d8/d12 endpoints are         ║
- * ║ preserved. G2 (L5-L6) translates 4.800 native units = 14.423077 mm          ║
- * ║ imageward. The Table-1 close-distance heading "700" conflicts with the      ║
- * ║ published spacings; it is kept as an unresolved source.errata entry, and    ║
- * ║ the source values are not swapped or silently fixed.                        ║
+ * ║ FOCUS STATUS: PUBLISHED. G2 (L5-L6) translates 7.269 native units =        ║
+ * ║ 21.841947 mm imageward. MISPRINT CORRECTED: Table 1's close column prints   ║
+ * ║ d8 and d12 in each other's place (13.238 / 15.707); they are exchanged      ║
+ * ║ here. source.errata cannot name a close-row gap, so the correction is       ║
+ * ║ recorded here, on the values and in the audit log.                          ║
  * ║                                                                              ║
  * ║ STOP MODEL: the patent draws diaphragm D inside d12 but gives neither its   ║
  * ║ exact axial coordinate nor diameter. Figure 1 places it at about 66% of     ║
@@ -43,8 +43,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * (96.574519 mm at scale), but its three-decimal-index prescription focuses
  * paraxially 1.025679 mm nearer the lens (native EFL 99.270917, BFL
  * 31.798654). Surface 16's back focus is re-solved 96.574519 -> 95.548840 mm;
- * the printed d8/d12 rows are unchanged, so the close row carries the same
- * change and focuses at 3.027 m object to image (2.951 m before).
+ * the close row carries the same change and focuses at 2.158 m object to
+ * image, 718 native against the table's "700" heading (about 7f, ¶0024).
  */
 
 const LENS_DATA = {
@@ -72,12 +72,6 @@ const LENS_DATA = {
     patentYear: 1998,
     authors: ["Hideyuki Suga"],
     assignees: ["Mamiya-OP Co., Ltd."],
-    errata: [
-      {
-        status: "unresolved",
-        note: "Table 1 heads the close column with an object distance of 700 from the image plane (about 7f, as ¶0024 defines the near state), but its printed d8 = 13.238 / d12 = 15.707 focus near 1000 (about 3.03 m at scale, with catalog-class indices), not 700 (2.103 m at scale).",
-      },
-    ],
   },
 
   /* ── Elements ── */
@@ -238,21 +232,21 @@ const LENS_DATA = {
   ],
 
   focus: {
-    closeFocusM: 3.027,
+    closeFocusM: 2.158,
     description:
-      "PUBLISHED inner focus: negative G2 (L5–L6) translates 14.423 mm imageward. The printed Example-1 d8/d12 endpoints are preserved; the back focus is re-solved for paraxial focus at infinity, and the close row, carrying that change, focuses at 3.027 m object to image. The patent's '700' close-distance heading conflicts with those spacings and is kept as an unresolved erratum.",
+      "PUBLISHED inner focus: negative G2 (L5–L6) translates 21.842 mm imageward to the patent's close state, about seven focal lengths or 2.158 m from object to image. The patent prints that state's d8 and d12 in each other's place; they are exchanged here. The back focus is re-solved for paraxial focus at infinity. Mamiya markets a 3.0 m minimum.",
     // (moved from publishedStations) The close-focus row is source-tabulated.
     published: [1],
   },
 
   /* (moved from var) ── Published inner-focus motion ──
-   * Patent d8: 8.438 → 13.238; patent d12: 20.507 → 15.707.
+   * Patent d8: 8.438 → 15.707; patent d12: 20.507 → 13.238 (the table prints the two close values exchanged).
    * Because STO is modeled fixed relative to G3, only surface-12→STO carries
    * the d12 change; STO→13 remains 20.950661 mm.
    */
   gaps: {
-    "8": { label: "D8", values: [[25.354567, 39.777644]] },
-    "12": { label: "D12 → STO", values: [[40.668931, 26.245854]] },
+    "8": { label: "D8", values: [[25.354567, 47.196514]] }, // close value printed under d12
+    "12": { label: "D12 → STO", values: [[40.668931, 18.826983]] }, // close value printed under d8
   },
 
   aperture: { nominalFNumber: 4.63, fStops: [4.63, 5.6, 8, 11, 16] },

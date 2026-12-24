@@ -17,22 +17,20 @@ The smaller source gap triggered the conservative 95% sag-budget guard, although
 
 Validation: focused runtime/paraxial check; full corpus gates at the ten-lens checkpoint.
 
-## 2026-11-03 — Image-plane consistency (re-solve)
+## 2026-12-24 — R3 transcription corrected; image plane as printed
+
+Source: `patents/JPA 1982108817-000000.pdf`, Example 1 table, PDF p. 3 (printed p. 85), read at 1000 dpi. Row 3 prints
+r = **39.382**. The third digit has the flat top and shape of the leading 3 and differs from the 5s beside it. The file
+carried 39.582, and the 2026-09-25 and 2026-11-03 passes repeated the misreading, so their "all radii match" and their
+source contradiction were wrong.
 
 | Field | Before | After | Justification |
 | --- | --- | --- | --- |
-| S11 `d` (image distance) | 34.9995 | 35.379606 | Re-solved for paraxial infinity focus; printed fB 69.999 × 0.5 kept in the inline comment |
+| S3 `R` | 19.791 | 19.691 | Printed r3 = 39.382, × 0.5 |
+| S11 `d` | 35.379606 (re-solved 2026-11-03) | 34.9995 | Printed fB 69.999 × 0.5 restored |
+| L2 `focalLengthMm` | 64.158953 | 63.39346 | Follows R3 |
+| `focalLengthMm.design` | 50.248647 | 49.99468 | Follows R3 |
 
-- Residual: +0.380106 → 0 mm (99.8 depths at f/1.8 before). EFL 50.248647 mm unchanged; track 65.5245 →
-  65.904606 mm (track/EFL 1.30401 → 1.31157). No focus travel is modeled; closeFocusM 0.55 unchanged.
-- Evidence: the Example 1 table (JP S57-108817, PDF p. 3 / printed p. 85, re-read at 400 dpi) matches all 11 radii,
-  10 spacings and 6 indices at ×0.5. The table computes f = 100.497 and fB = 70.759 against the printed 100 and
-  69.999. A single-value scan for f = 100 finds no plausible digit slip that also gives fB = 69.999 (the nearest,
-  n1 1.67003 → 1.6750, would replace a real 670/472 glass). The census real-ray axial best focus, +0.348 mm, sits
-  near paraxial focus, so fB is not a best-focus plane. d9 is smudged in the scan; reading 0.20 would close the
-  Σd gap of 0.010 but not the back focus.
-- Aperture, image-circle, field-coverage and surface-probe audits are unchanged.
-- Text sync: header (source-numerics box and note), inline comments, analysis (first-order mismatch paragraph, track
-  and ratios, image-plane section).
-
-Follow-ups: none.
+- At patent scale the table now gives f = 99.989 and fB = 69.998 against the printed 100 and 69.999. Infinity offset
+  −0.0003 mm. The re-solve is no longer needed.
+- No other row changed. The Σd header (61.060 against the 61.050 row sum) stays the only open mismatch.

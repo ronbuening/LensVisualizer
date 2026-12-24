@@ -102,3 +102,29 @@ Reference basis: Table 1: OBJ | Infinity | ZD 0, immediately before surface 1; �
 State 0/1: paraxial image-minus-authored-plane residual +0.077945415123 mm (+15.057732241 diffraction depths); alternate image-plane reference +78.610457508 depths. Verdict: `consistent`; reference discriminated.
 
 Only the conjugate declaration is added; the published flags and all prescription geometry are retained.
+
+## 2026-12-24 — L9 index misprint corrected; printed ZD18 rows restored
+
+Source: JP 2022-100641 A, Table 1 (PDF p. 7) and Fig. 3 (PDF p. 16), read on the page images. This replaces the
+2026-11-03 re-solve, which had treated the misfit as rounding.
+
+| Quantity | Printed | nd 1.62999 (printed) | nd 1.62299 |
+| --- | --- | --- | --- |
+| L9 focal length | −100.00 | −98.902 | −100.002 |
+| f | 28.50 | 28.580 | 28.500 |
+| Paraxial back focus, infinity (ZD18) | 18.40 | 18.469 | 18.394 |
+| Rear group f2 | 69.2904 | — | 69.253 |
+| 587.6 nm axial focus against the plane, axis / 0.5 / full aperture | 0 / −0.02 / −0.04 (Fig. 3) | +0.069 / +0.054 / +0.030 | −0.006 / −0.027 / −0.076 |
+
+Evidence kinds: `source-summary` (element focal length, f, back focus) and `aberration-figure` (Fig. 3). The other nine
+element focal lengths match the FL column to rounding. 1.62299 / 58.12 is HOYA BACD15 exactly, which supports the
+reading but is not counted. The grant JP7546909B2 repeats 1.62999.
+
+| Field | Before | After | Justification |
+| --- | --- | --- | --- |
+| L9 `nd` | 1.62999 | 1.62299 | Corrected misprint, `source.errata` |
+| L9 `glass` | J-PSKH8 equivalent | BACD15 (HOYA) | Exact nd/νd match |
+| ZD18, infinity / near | 18.469147 / 20.407945 | 18.40 / 20.33 | Printed values restored |
+
+- Residual: infinity −0.006 mm (1.3 depths), near row −0.009 mm at ZD0 = 430 mm. `closeFocusM` stays 0.4922 m.
+- The ASP18 A6 reconstruction stays open.

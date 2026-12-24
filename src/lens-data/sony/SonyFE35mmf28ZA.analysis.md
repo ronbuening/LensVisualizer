@@ -222,7 +222,7 @@ Independent paraxial ray trace (y-nu method, all 13 surfaces) yields:
 
 The 0.3% EFL discrepancy and 0.9% G2 focal length discrepancy are within the range attributable to the patent's two-decimal truncation of refractive indices.
 
-The same rounding left the printed image plane 0.470542 mm in front of paraxial focus, about 48 times the ±2λN² depth at F2.884; the real-ray axial best focus (+0.387 mm) sat near paraxial focus, so the printed plane was not a best-focus plane. The infinity row focused beyond infinity, and the printed near row focused an object 0.406 m from the image. The model therefore re-solves the air gaps for paraxial focus: d13 = 20.500542 mm (printed 20.03; track 48.051 mm), and the near row's D(6)/D(8) = 3.228268/3.791732 mm, which focuses the printed 350 mm object, read as object to image plane (¶0079 gives no reference; this reading matches Sony's 0.35 m minimum focus distance). Radii, thicknesses and indices are unchanged; EFL stays 35.948 mm.
+The printed image plane sits 0.470542 mm in front of paraxial focus, about 48 times the ±2λN² depth at F2.884; the real-ray axial best focus (+0.387 mm) sat near paraxial focus, so the printed plane was not a best-focus plane. The infinity row focused beyond infinity, and the printed near row focused an object 0.406 m from the image. The model therefore re-solves the air gaps for paraxial focus: d13 = 20.500542 mm (printed 20.03; track 48.051 mm), and the near row's D(6)/D(8) = 3.228268/3.791732 mm, which focuses the printed 350 mm object, read as object to image plane (¶0079 gives no reference; this reading matches Sony's 0.35 m minimum focus distance). Radii, thicknesses and indices are unchanged; EFL stays 35.948 mm.
 
 ## Design Heritage and Context
 

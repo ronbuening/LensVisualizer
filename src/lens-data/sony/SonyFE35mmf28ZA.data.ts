@@ -28,7 +28,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * every radius, gap, index and all six K/A4–A10 rows at native scale.
  * Printed d13=20.03 mm precedes the image directly (no plate). EFL
  * 35.948432 / BFL 20.500542 do not reproduce source 36.06 / 20.03 mm
- * (two-decimal indices). Image plane re-solved for paraxial focus
+ * (cause open; see audit). Image plane re-solved for paraxial focus
  * (LENS_DATA_SPEC Image-Plane Consistency): d13 20.03 -> 20.500542 mm
  * (offset +0.470542 -> 0); near D6/D8 3.13/3.89 -> 3.228268/3.791732 at
  * 350 mm object to image; closeFocusM 0.406 -> 0.35 m. See audit.
@@ -225,7 +225,7 @@ const LENS_DATA = {
         objectDistanceMm: 350,
         distanceReference: "image-plane",
         source:
-          "JP 2015-041012 A, Example 1, paragraph 0079, close focus finite column, 物体距離 row (PDF p. 12): 最至近距離（物体距離350mm）; D6=3.13 mm; BF=3.89 mm. The patent does not define the distance reference. Image-plane reference identified by the conjugate audit on the re-solved rows (audit-resolved), which rejects first-surface; on the corrected image plane the printed 1.64 mm travel also sits nearer the 1.738 mm an object-to-image reading needs than the 1.488 mm a first-surface reading needs.",
+          "JP 2015-041012 A, Example 1, paragraph 0079, close focus finite column, 物体距離 row (PDF p. 12): 最至近距離（物体距離350mm）; D6=3.13 mm; BF=3.89 mm. The patent does not define the distance reference. Image-plane reference identified by the conjugate audit (audit-resolved): on the corrected image plane the printed near gaps miss an object-to-image reading by 23 depths of focus, within the limit of 25, and a first-surface reading by 36.",
       },
     ],
     // (moved from publishedStations) The close-focus row is source-tabulated.

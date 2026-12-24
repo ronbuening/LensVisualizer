@@ -97,3 +97,24 @@ surface from the lens vertex"; K(1)…K(6) for surfaces 4 and 13 as printed in t
   are updated.
 
 Follow-ups: none.
+
+## 2026-12-24 — Image plane re-solved; FIG. 2 had been misread
+
+The 2026-11-03 decision to keep the plane read FIG. 2 (sheet 2, PDF p. 3) as showing the 546 nm curve rise and cross
+zero. That curve is labelled λ1/λ4 (436 and 644 nm). The 546 nm curve, labelled λ2, λ3, leaves the axis with no slope,
+which places the patent's evaluation plane at paraxial focus.
+
+| Transverse aberration at 546 nm | Half aperture | Near the rim | RMS misfit to the curve |
+|---|---|---|---|
+| FIG. 2, λ2/λ3 | about −15 µm | about −36 µm | — |
+| Model at paraxial focus, 19.636496 mm | −13 µm | −30 µm | 4.8 µm |
+| Model at the printed 19.595 mm | −6 µm | −16 µm | 15.8 µm |
+
+The other ground for keeping a plane fails too: real-ray axial best focus was −0.045 mm from it, about 19 depths.
+
+| Field | Before | After | Justification |
+|---|---|---|---|
+| S15 `d` | 19.595 | 19.636496 | Paraxial focus; printed value kept in the inline comment |
+
+- Residual +0.041496 → 0 mm. EFL 35.411722 mm unchanged; track 66.035 → 66.076496 mm.
+- The chord-law asphere refit of 2026-11-03 stands. The lens leaves the kept list in `agent_docs/decisions.md`.

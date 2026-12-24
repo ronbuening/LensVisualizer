@@ -181,7 +181,7 @@ L2-2 supplies the dominant negative standalone power of the focus doublet. At th
 the surface to the downstream L2-2 element, matching the LensVisualizer cemented-interface convention.
 
 The complete L2 doublet, not L2-2 alone, is the moving optical unit. Its net negative power satisfies the third-embodiment
-focus-power condition and permits the required finite-distance correction with a reconstructed travel of about 18.83 mm.
+focus-power condition and permits the required finite-distance correction with a reconstructed travel of about 18.97 mm.
 
 ### L3a-1 — Negative Meniscus, Front Member of Cemented L3a
 

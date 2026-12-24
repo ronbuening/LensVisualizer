@@ -13,7 +13,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║ Prescription policy: raw Fig. 2 d-line nd/νd values are retained without repair.  ║
  * ║ ¶0018 says focal values are d-line, but the ¶0020 f = 45.027 mm and the Fig. 3     ║
  * ║ focal lengths are e-line values: catalog Ohara dispersion scaled to the printed nd ║
- * ║ gives e-line EFL 45.029 mm (d-line 45.1191604368 mm) and reproduces Fig. 3.        ║
+ * ║ gives e-line EFL 45.029 mm (d-line 45.1191604368 mm) and reproduces Fig. 3, except ║
+ * ║ L8 (−57.343 against −57.436) and C1 (23.299 against 23.268).                       ║
  * ║ focalLengthDesign and element fl values below describe the stored d-line arrays.   ║
  * ║                                                                                     ║
  * ║ Stop / f-number policy: the Fig. 2 table prints stop effective diameter             ║

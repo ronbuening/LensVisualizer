@@ -14,10 +14,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║                                                                            ║
  * ║  SOURCE NUMERICS: The ten printed d rows sum to 61.050, while the patent   ║
  * ║  separately prints Σd=61.060. The row values are retained unchanged, so    ║
- * ║  the scaled S1→S11 length is 30.525 mm. The published fB=69.999 would      ║
- * ║  give S11→IMG = 34.9995 mm, but the scaled prescription computes           ║
- * ║  BFD=35.379606 mm; the final gap is re-solved to it (note below). The      ║
- * ║  computed Gaussian EFL is 50.248647 mm; marketed focal length is 50mm.     ║
+ * ║  the scaled S1→S11 length is 30.525 mm. The published fB=69.999 gives      ║
+ * ║  S11→IMG = 34.9995 mm, which the scaled prescription reproduces            ║
+ * ║  (BFD=34.999232 mm). The computed Gaussian EFL is 49.994680 mm;            ║
+ * ║  marketed focal length is 50mm.                                            ║
  * ║                                                                            ║
  * ║  FOCUS — INFINITY ONLY:                                                    ║
  * ║  The patent publishes one infinity state and no focus kinematics. The      ║
@@ -46,11 +46,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * 2026-09-25 source recheck: Example 1 d4 prints 2.43, not 2.45 mm;
  * corrected the half-scale gap to 1.215 mm. Source row sum is 61.050
- * versus header 61.060. The source's f=100 / fB=69.999 summary does not
- * reproduce from its own table; see audit for the original scan.
- * Image-plane re-solve (LENS_DATA_SPEC Image-Plane Consistency, 2026-11-03):
- * S11 d 34.9995 → 35.379606 mm puts the infinity row in paraxial focus
- * (was +0.380106 mm, 99.8 depths at f/1.8).
+ * versus header 61.060.
+ * 2026-12-24 source recheck: Example 1 r3 prints 39.382, not 39.582;
+ * corrected S3 R 19.791 to 19.691 mm. The table now reproduces the
+ * printed f=100 and fB=69.999, and the final gap is the printed one.
  */
 
 const LENS_DATA = {
@@ -66,7 +65,7 @@ const LENS_DATA = {
     specs: ["6 ELEMENTS / 5 GROUPS", "50mm", "f/1.8-f/22", "46°", "MFD 0.55m"],
     elementCount: 6,
     groupCount: 5,
-    focalLengthMm: { marketing: 50, design: 50.248647 },
+    focalLengthMm: { marketing: 50, design: 49.99468 },
     fNumber: { marketing: 1.8, design: 1.8 },
   },
 
@@ -98,7 +97,7 @@ const LENS_DATA = {
       type: "Positive Meniscus",
       nd: 1.70154,
       vd: 41.2,
-      focalLengthMm: 64.158953,
+      focalLengthMm: 63.39346,
       glass: "702412 — supplier-neutral code (patent nd=1.70154, vd=41.2)",
       role: "Second positive meniscus; second air-separated positive group.",
       diagramLabel: "L2",
@@ -158,7 +157,7 @@ const LENS_DATA = {
   surfaces: [
     { label: "1", R: 26.13, d: 5.26, sd: 15.5, medium: 1 },
     { label: "2", R: 187.1695, d: 0.095, sd: 15.5 },
-    { label: "3", R: 19.791, d: 3.605, sd: 12.6, medium: 2 },
+    { label: "3", R: 19.691, d: 3.605, sd: 12.6, medium: 2 },
     { label: "4", R: 32.6695, d: 1.215, sd: 11.42 },
     { label: "5", R: 72.9375, d: 1.17, sd: 11.8, medium: 3 },
     // Source d6 = 9.25 mm after scaling. Figure-2 stop placement is inferred: 5.19 + 4.06 mm.
@@ -169,8 +168,8 @@ const LENS_DATA = {
     { label: "8", R: 38.389, d: 6.135, sd: 11.5, medium: 5 },
     { label: "9", R: -22.7035, d: 0.095, sd: 11.5 },
     { label: "10", R: 99.883, d: 2.725, sd: 11.8, medium: 6 },
-    // Published fB=69.999 scaled ×0.5 is 34.9995 mm, short of the prescription's paraxial BFD.
-    { label: "11", R: -57.009, d: 35.379606, sd: 11.8 }, // printed 34.9995 (fB 69.999 ×0.5); re-solved for paraxial focus
+    // Published fB=69.999 scaled ×0.5.
+    { label: "11", R: -57.009, d: 34.9995, sd: 11.8 },
   ],
 
   focus: {

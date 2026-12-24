@@ -93,3 +93,22 @@ supported additional field cutoff.
 The baseline passes 176–308 of 448 wide-open pupil cells at the sampled format corner. Splitting a retained
 air path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with
 evidence of an opaque edge.
+
+## 2026-12-24 — R4 and group 4 contradictions recorded
+
+Source: US 9,063,253 B2, Table 1 and Embodiment 7 (PDF p. 84). The 2026-11-03 entry dismissed Rn1 = −92.2729 for R4
+because it moves the offset to −0.389 mm. That is not evidence against it, because a second value is also wrong.
+
+| Quantity | Table 1 | R4 −90.2962 (prescription) | R4 −92.2729 (Rn1) |
+| --- | --- | --- | --- |
+| f1 | 51.173 | 51.405 | 51.173 |
+| (Rn1 − Rn2)/(Rn1 + Rn2) | −1.121 | −1.119 | −1.121 |
+| f4 (surfaces 17–19) | 81.567 | 81.238 | 81.238 |
+| f | 92.735 | 92.556 | 92.252 |
+
+f2, f3 and f5 match. With R4 = −92.2729, every single-digit change and near transposition of R17–R19, d17, d18 and the
+two indices was traced: none gives f4 = 81.567 and f = 92.735 together. The nearest are R17 = 111.2146 (81.620 / 92.752)
+and R19 = −90.8521 (81.560 / 92.646).
+
+- `source.errata` gains an `unresolved` entry, and the lens is queued in Section G of `agent_docs/sd-audit-queue.md`.
+- No prescription value changed. The 2026-11-03 re-solve stays until the second value is found.

@@ -10,10 +10,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║ object; printed D11 (STO→S12) is 3.83→3.36 mm and D21 (S21→IMG)    ║
  * ║ is 18.21→20.28 mm. No close-focus reconstruction is introduced.    ║
  * ║                                                                    ║
- * ║ IMAGE-PLANE RE-SOLVE (2026-11-03): D21 18.21 → 18.144592 mm at     ║
- * ║ infinity (offset −0.065408 → 0); the change is carried to the close║
- * ║ row, which is then re-solved with the G1/G2 travel ratio at the    ║
- * ║ printed D0 = 428.00 mm: D11 3.36 → 3.354995, D21 20.28 → 20.236636.║
+ * ║ SOURCE MISPRINT: Table 6 prints d10 = 3.84; corrected to 3.48      ║
+ * ║ (source.errata). The rows then sum to the stated TL 71.19 mm (71.55║
+ * ║ as printed) and give f = 28.846 against 28.84 mm. The printed D11  ║
+ * ║ and D21 rows are kept: infinity focus is 0.023 mm behind the plane.║
  * ║                                                                    ║
  * ║ SCALING: none. Radii, spacings, and asphere coefficients remain    ║
  * ║ at patent scale. The patent uses standard conic K.                 ║
@@ -27,7 +27,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║                                                                    ║
  * ║ STOP: the patent omits its diameter. The stop radius is derived    ║
  * ║ from the design f-number, F/2.06, using the                        ║
- * ║ 28.9421080118 mm paraxial EFL computed from this prescription.     ║
+ * ║ 28.8463423 mm paraxial EFL computed from this prescription.        ║
  * ║                                                                    ║
  * ║ GLASS: names are catalog-equivalent matches or explicitly          ║
  * ║ disclosed proxies, not patent-stated vendors. L9 and L13r use      ║
@@ -45,11 +45,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ╚══════════════════════════════════════════════════════════════════════╝
  *
  * 2026-09-25 source recheck: Table 6 S17 is R=580.403, d=5.45 mm,
- * correcting 580.103/5.15. Updated EFL is 28.942108 mm; BFL 18.144592
- * versus printed D21=18.21, so offset was -0.065408 mm (re-solved
- * 2026-11-03, above). Source TL 71.19 also disagrees with the printed
- * 71.55 mm sum; the earlier audit's S17 transcription and calculations
- * are superseded. No inferred plate is introduced.
+ * correcting 580.103/5.15. The earlier audit's S17 transcription and
+ * calculations are superseded. No inferred plate is introduced.
  */
 
 const LENS_DATA = {
@@ -73,7 +70,7 @@ const LENS_DATA = {
     ],
     elementCount: 12,
     groupCount: 8,
-    focalLengthMm: { marketing: 28, design: 28.94210801178852 },
+    focalLengthMm: { marketing: 28, design: 28.846342 },
     fNumber: { marketing: 2, design: 2.06 },
     closeFocusM: { marketing: 0.5 },
   },
@@ -84,6 +81,17 @@ const LENS_DATA = {
     patentYear: 2026,
     authors: ["Nozomu Mishima"],
     assignees: ["Cosina Co., Ltd."],
+    errata: [
+      {
+        status: "corrected",
+        surface: "10",
+        field: "d",
+        printed: 3.84,
+        applied: 3.48,
+        evidence: ["source-summary", "aberration-figure"],
+        note: "Transposed digits. As printed the rows sum to 71.55 mm against the stated TL 71.19 mm and give f = 28.942 mm against 28.84 mm. With 3.48 they give 71.19 and 28.846 mm, and no other spacing shortened by the same 0.36 mm restores f. Fig. 4 plots the 587.56 nm axial focus within 0.02 mm of the image plane over the whole aperture, where the printed value puts it 0.06–0.13 mm in front.",
+      },
+    ],
   },
 
   elements: [
@@ -336,7 +344,7 @@ const LENS_DATA = {
     { label: "7", R: -500.0, d: 0.31, sd: 8.5 },
     { label: "8", R: 51.264, d: 3.86, sd: 8.6, medium: 5 },
     { label: "9", R: -51.262, d: 1.0, sd: 8.6, medium: 6 },
-    { label: "10", R: 98.206, d: 3.84, sd: 8.6 },
+    { label: "10", R: 98.206, d: 3.48, sd: 8.6 }, // printed 3.84; see source.errata
     { label: "STO", R: "flat" },
     { label: "12", R: -19.549, d: 1.0, sd: 9.0, medium: 7 },
     { label: "13", R: 17.5, d: 5.84, sd: 9.0, medium: 8 },
@@ -356,12 +364,10 @@ const LENS_DATA = {
   ],
 
   focus: {
-    closeFocusM: 0.5011,
+    closeFocusM: 0.5008,
     description:
       "PUBLISHED double-floating endpoints: G1 and G2 move independently toward the object; " +
-      "printed D11 3.83→3.36 mm and BF 18.21→20.28 mm. The BF is re-solved for paraxial focus at infinity " +
-      "(18.144592 mm), and the close row is re-solved with the G1/G2 travel ratio to focus at the printed " +
-      "D0 = 428.00 mm (D11 3.354995 mm, BF 20.236636 mm), 0.5011 m from object to image.",
+      "D11 3.83→3.36 mm and BF 18.21→20.28 mm at the printed D0 = 428.00 mm, 0.5008 m from object to image.",
     // (moved from publishedStations) The close-focus row is source-tabulated.
     published: [1],
     conjugates: [
@@ -377,8 +383,8 @@ const LENS_DATA = {
   },
 
   gaps: {
-    STO: { label: "D11", values: [[3.83, 3.354995]] }, // printed 3.83/3.36; close row re-solved for paraxial focus
-    "21A": { label: "BF", values: [[18.144592, 20.236636]] }, // printed 18.21/20.28; re-solved for paraxial focus
+    STO: { label: "D11", values: [[3.83, 3.36]] },
+    "21A": { label: "BF", values: [[18.21, 20.28]] },
   },
 
   aperture: { nominalFNumber: 2.06, fStops: [2.06, 2.8, 4, 5.6, 8, 11, 16], blades: 12 },

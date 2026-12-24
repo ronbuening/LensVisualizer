@@ -84,3 +84,31 @@ Reference basis: Table 6: OBJ | INFINITY | D0; ¶0060: 「Ｄは、一の面か�
 State 0/1: paraxial image-minus-authored-plane residual -0.044408169525 mm (-8.153411169 diffraction depths); alternate image-plane reference +66.964969721 depths. Verdict: `consistent`; reference discriminated.
 
 Only the conjugate declaration is added; the published flags and all prescription geometry are retained.
+
+## 2026-12-24 — d10 digit transposition corrected; printed D11 and D21 restored
+
+Source: JP 2026-98935 A, Table 5 (PDF p. 14), Table 6 (PDF p. 15) and Fig. 4 (PDF p. 24), read on the page images. This
+replaces the 2026-11-03 re-solve, which had left f and TL unreconciled.
+
+| Quantity | Printed | d10 = 3.84 (printed) | d10 = 3.48 |
+| --- | --- | --- | --- |
+| TL | 71.19 | 71.55 | 71.19 |
+| f | 28.84 | 28.942 | 28.846 |
+| Paraxial focus against the printed D21, infinity | — | −0.065 mm (13 depths) | +0.023 mm (4.6 depths) |
+| Close row at D0 = 428.00 mm | — | −0.044 mm | +0.030 mm |
+| 587.56 nm axial focus against the plane, axis / 0.5 / full aperture | 0 / +0.01 / 0 (Fig. 4) | −0.065 / −0.065 / −0.125 | +0.023 / +0.032 / +0.003 |
+
+Evidence kinds: `source-summary` (TL and f) and `aberration-figure` (Fig. 4). Each other spacing was shortened by the
+same 0.36 mm in turn: none returns f = 28.84 (the nearest gives 28.888). f1 traces to 58.393 against the printed 58.33
+either way.
+
+| Field | Before | After | Justification |
+| --- | --- | --- | --- |
+| S10 `d` | 3.84 | 3.48 | Corrected misprint, `source.errata` |
+| D11, close | 3.354995 | 3.36 | Printed value restored |
+| D21, infinity / close | 18.144592 / 20.236636 | 18.21 / 20.28 | Printed values restored |
+| `focus.closeFocusM` | 0.5011 | 0.5008 | 428.00 mm + 72.79 mm track |
+| `focalLengthMm.design` | 28.942108 | 28.846342 | Follows d10 |
+
+- Both rows are within the 10-depth limit, so neither is re-solved.
+- No radius, index, asphere or semi-diameter changed.

@@ -13,7 +13,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Fig. 2 (F/1.494), not from the header's F/1.4.
  * Image plane re-solved for paraxial focus (LENS_DATA_SPEC Image-Plane Consistency): S21 d 11.5 -> 11.532832 mm (offset
  * +0.032832 -> 0), then GR2 at the printed object distances: X20 D10 / D15 9.460 / 5.728 -> 9.389468 / 5.798532, MOD
- * 5.903 / 9.285 -> 5.761001 / 9.426999 mm. Fig. 2 plots the d-line paraxial focus on the image plane.
+ * 5.903 / 9.285 -> 5.761001 / 9.426999 mm. Fig. 2 plots the d-line paraxial focus on the image plane
+ * (its C and d labels are interchanged; see the audit log).
  * Semi-diameters are not printed. They are estimated from Fig. 1, which is drawn to scale: 16.44 px/mm along the
  * axis at 300 dpi (S1 to image, 94.998 mm), arc fits of S1, S5, S9, S12, S13, S18 and S19 give 16.2–16.9 px/mm
  * across it, and the stop tick ends at 11.47 mm against the 11.50 mm stop. G1/G2 20, G3 19, G4 16, G6 12.5,

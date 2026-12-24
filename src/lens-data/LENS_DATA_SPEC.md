@@ -1252,9 +1252,11 @@ focus: {
 - `distanceReference` is the one the source defines (a defining sentence, or an object row whose gap precedes surface 1
   in the surface table). Where the source prints a distance without defining its reference, declare it only when the
   audit below reports `consistent`, meaning the other reference fails or is impossible, and say in `source` that the
-  conjugate audit identified the reference. Other states in the same source table then take that reference. Leave
-  the state undeclared when the source's stated reference and the audit disagree, unless the maintainer has ruled on
-  that source; then declare the ruled reference and say in `source` what the table states and why it is not followed.
+  conjugate audit identified the reference. On a re-solved near row the audit agrees with whichever reading the re-solve
+  used, so make this test on the source's printed focus gaps. Other states in the same source table then take that
+  reference. Leave the state undeclared when the source's stated reference and the audit disagree, unless the
+  maintainer has ruled on that source; then declare the ruled reference and say in `source` what the table states and
+  why it is not followed.
   Ruled so far: the Sony `d0` object rows of the FE 12-24mm F2.8 GM, FE 20-70mm F4 G, FE 70-200mm F2.8 GM II and
   FE PZ 16-35mm F4 G patents are object-to-image distances, because every state of each table focuses only that way.
 - `sourceMagnification` is for a tabulated state whose source prints a magnification and no object distance. Give the
@@ -1272,7 +1274,8 @@ focus: {
   the factor in `source`. When the source omits the image spacing at its printed object distance, identify the
   calculated spacing in `source`.
 - Every conjugate also counts as a published state (below).
-- Every certified row is in paraxial focus at its stated distance ([Image-Plane Consistency](#image-plane-consistency)).
+- Every certified row is in paraxial focus at its stated distance, except on a lens kept at a deliberate best-focus
+  plane ([Image-Plane Consistency](#image-plane-consistency)).
   The source's distance is never changed to fit the spacings.
 - Run `npm run audit:finite-conjugates` to check declared distances and focus spacings using paraxial defocus
   wavefront error on the exit-pupil sphere referenced to the authored image plane, at the open physical stop.
@@ -1315,10 +1318,16 @@ station whose rounded source row was re-solved for paraxial consistency is still
 ### Image-Plane Consistency
 
 Every authored row (zoom station × focus keyframe) is in paraxial focus on the authored image plane at its own object
-distance. That distance is infinity for keyframe 0, the source's printed distance and reference for a published near
-row, and the target it was solved for on an app-derived row. `scripts/audit-mtf.mjs --focus` checks the infinity row of
-every station. A station is out of focus beyond `MTF_IMAGE_PLANE_DEPTHS` (10) depths of focus, 2λN² at the d line and
-that station's open f-number. Once any station is out, every row of the lens is worked, so its rows stay consistent.
+distance. That distance is infinity for keyframe 0 (the far end of `focus.range` on a finite-only lens), the source's
+printed distance and reference for a published near row, and the target it was solved for on an app-derived row.
+`scripts/audit-mtf.mjs --focus` checks the infinity row of every station; it skips folded and finite-only lenses. A
+station is out of focus beyond `MTF_IMAGE_PLANE_DEPTHS` (10) depths of focus, 2λN² at the d line and that station's
+open f-number. Once any station is out, every row of the lens is worked, so its rows stay consistent.
+
+Look for a wrong value before re-solving. Read every row against the page, trace each element and group focal length,
+total length and condition value the source prints, compare its sibling examples, and check where its
+spherical-aberration curve starts. A digit that repairs all of them is a transcription error or a misprint, not
+rounding.
 
 | Cause | Action |
 | --- | --- |
@@ -1326,7 +1335,7 @@ that station's open f-number. Once any station is out, every row of the lens is 
 | Model artefact: a missing water medium, plate, or air the source omits | Fix the structure |
 | Source rounding, or an inconsistency no single value isolates | Re-solve the rows; published rows stay published |
 | Our own residual: solved cams, sampled stations, reconstructed close rows | Re-solve the rows |
-| Deliberate best-focus plane: the source evaluates at it (its own aberration plots, a stated convention), or the real-ray axial best focus lies within 10 depths of the plane at every station | Keep it, and say so in the header |
+| Deliberate best-focus plane: the source evaluates at it (its own aberration plots, a stated convention), or the real-ray axial best focus (the audit's `bestFocusShiftMm`) lies within 10 depths of the plane at every station. The second ground does not hold where the source plots its own paraxial focus on the plane | Keep it, and say so in the header |
 | A residual no rounding-sized gap change explains (focus drifting across a zoom against a claimed fixed image plane) | Keep the printed values, add an `unresolved` erratum, and queue the lens in Section G of `agent_docs/sd-audit-queue.md` |
 
 Re-solve air gaps only. Never change radii, glass, aspheres, plates or the image plane, and keep every gap above its
@@ -1335,8 +1344,10 @@ rim clearance at every row.
 - **Infinity rows:** the back-focus gap, which is the air between the last lens surface and the image plane or the first
   rear plate. Solve it per row where it is a variable gap, and once on a prime. On a zoom whose back focus is one fixed
   value, move the source's focus mechanism per station instead (the gaps its near rows move, in their own proportions).
-  Where that zoom models no focus travel, solve one value. Where the back-focus solve, or a near row after it, would
-  close a gap below rim clearance, move the focus mechanism at the infinity row as well.
+  Solve that one value, balanced over the stations, where the zoom models no focus travel, where another configuration's
+  file shares its infinity gaps, or where it brings every station within 10 depths and moving the mechanism would take
+  the focal lengths further from the printed ones. Where the back-focus solve, or a near row after it, would close a gap
+  below rim clearance, move the focus mechanism at the infinity row as well.
 - **Near rows:** move the focus mechanism at the row's object distance, after carrying the infinity row's back-focus
   change. A published row whose printed distance contradicts its own spacings keeps the carried change only, and
   gets an `unresolved` erratum.

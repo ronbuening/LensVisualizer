@@ -10,8 +10,8 @@
  * `--limit=N` audits the first N lenses only. `--focus` instead lists the zoom stations (every station of a zoom,
  * the one of a prime) whose authored image plane at infinity is inconsistent with their own paraxial focus
  * (`mtfImagePlaneOffset`), largest offset first, with the real-ray axial best-focus shift, the close row's focus label
- * and the authored close-focus distance. `--min-depths=N` lists stations beyond N depths of focus instead of the
- * flag's `MTF_IMAGE_PLANE_DEPTHS`.
+ * and the authored close-focus distance. Folded and finite-only lenses have no such row and are skipped.
+ * `--min-depths=N` lists stations beyond N depths of focus instead of the flag's `MTF_IMAGE_PLANE_DEPTHS`.
  * `--blockers` instead inventories every blocking glass, class totals and upgrade leverage, and counts
  * estimated elements in eligible lenses. It defaults to photopic; `--list` adds fallback and estimate rows.
  */
@@ -49,6 +49,8 @@ const list = process.argv.includes("--list");
 const limit = Number(process.argv.find((arg) => arg.startsWith("--limit="))?.slice(8) ?? Infinity);
 const focusCensus = process.argv.includes("--focus");
 const minDepths = Number(process.argv.find((arg) => arg.startsWith("--min-depths="))?.slice(13) ?? NaN);
+/** Reach of the axial best-focus search (`MAX_SEARCH_SHIFT_MM` in mtfFocus.ts); a plane further off has no usable optimum. */
+const BEST_FOCUS_REACH_MM = 10;
 /** The authored plane keeps the field census tied to the lens data as written. */
 const FIELD_FOCUS = "design";
 const requestedGrid = Number(process.argv.find((arg) => arg.startsWith("--grid="))?.slice(7) ?? 32);
@@ -264,8 +266,8 @@ console.log(JSON.stringify(report, null, 2));
 
 /**
  * Image-plane consistency of every zoom station at infinity, wide open. The offset is paraxial focus minus the
- * authored plane; the best-focus shift is the real-ray axial MTF optimum on the census spectrum, absent where the
- * MTF cannot trace the lens (`mtf` names why).
+ * authored plane; the best-focus shift is the real-ray axial MTF optimum on the census spectrum, null where the MTF
+ * cannot trace the lens (`mtf` names why) or paraxial focus lies beyond the search's reach.
  *
  * @param data - authored lens data
  * @param file - path below `src/lens-data`
@@ -301,7 +303,8 @@ function focusStations(data, file, L) {
     if (!offset) continue;
     const depths = (10 * Math.abs(offset.offsetMm)) / offset.limitMm;
     if (Number.isFinite(minDepths) ? depths <= minDepths : !offset.inconsistent) continue;
-    const best = assessed.available ? (computeMtf(request, options).focus?.bestAxialShiftMm ?? null) : null;
+    const searchable = assessed.available && Math.abs(offset.offsetMm) <= BEST_FOCUS_REACH_MM;
+    const best = searchable ? (computeMtf(request, options).focus?.bestAxialShiftMm ?? null) : null;
     const label = focusLabelDistanceM(1, L, zoomT);
     rows.push({
       key: data.key,

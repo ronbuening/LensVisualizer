@@ -78,3 +78,9 @@ Two independent kinds of source-internal evidence isolate d16 as printed 0.500 m
 
 Follow-ups: the Table 12 "in Air" 19.70032771 mm value remains unexplained. Allowing `source.errata` to name a
 rear-plate gap would let this correction be disclosed in the MTF tab.
+
+## 2026-12-24 — Rear gap described as printed gap plus D3
+
+Table 10's image row carries the label D3, and Table 12 gives no D3 column. The filter-to-image distance is therefore
+0.500 mm plus an untabulated gap, not a misprinted 0.500. The total, 1.000 mm, and its evidence are unchanged. The
+header, the value's comment, the plate `source` and the analysis now say so. No optical value changed.

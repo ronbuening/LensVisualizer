@@ -1,1 +1,0 @@
-Fixed infinity focus in 48 lens models and the close-focus distances it had skewed

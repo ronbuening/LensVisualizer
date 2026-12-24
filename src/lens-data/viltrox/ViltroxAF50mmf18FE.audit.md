@@ -78,3 +78,11 @@ row focuses at 500 mm from the first vertex.
   Aperture, image-circle, field-coverage and surface-probe audits are unchanged.
 
 Follow-ups: none for the image plane. Conditions (1), (4) and (6) stay as recorded in the analysis.
+
+## 2026-12-24 — L41 index 1.51 suspected, not changed
+
+CN 211955966 U Table 9 (PDF p. 17) prints F4/F = 2.68 for Example 1. The printed L41 index (S19, 1.51 / 81.4) gives
+2.50 and 1.50 gives 2.65; S17 of the same table prints 1.50 / 81.6 for what looks like the same glass. Example 4 repeats
+1.51 and shows the same conflict. Against the change, 1.50 moves the focal length from 49.07 to 49.87 mm (stated 49) and
+the infinity offset from +0.989 to +1.522 mm, so the stated focal length does not support it. The value is kept and
+queued in Section G of `agent_docs/sd-audit-queue.md`.

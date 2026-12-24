@@ -75,3 +75,16 @@ the 3.592854 mm a first-surface reading needs.
 | `focus.conjugates[0].distanceReference` | first-surface | image-plane | Audit-resolved on the re-solved rows |
 
 - The printed 0.63 m and the declared state are unchanged; `source` records the reference evidence.
+
+## 2026-12-24 — Conjugate withdrawn
+
+The 2026-11-14 reconciliation rested on the re-solved row, which was solved for the image-plane reading and so agrees
+with it by construction. On the printed focus gaps with the back focus corrected, neither reference passes the 25-depth
+limit: image-plane +86, first-surface −219. The siblings disagree as well (CN 211826699/211826700 U fit image-plane,
+CN 211955963/211955966 U first-surface).
+
+| Field | Before | After | Justification |
+| --- | --- | --- | --- |
+| `focus.conjugates` | 630 mm, `image-plane` | removed | LENS_DATA_SPEC § Finite conjugates: neither reading is identified; queued in `finite-conjugate-backfill.md` |
+
+The re-solved rows and `closeFocusM` 0.63 m are unchanged.

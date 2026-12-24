@@ -57,12 +57,9 @@ BFD from the surface-15 vertex is **19.636496 mm**. Consequently, under the proj
 neither “telephoto” (`TL/EFL = 1.31143`, not below 1) nor “retrofocus” (`BFD/EFL = 0.55452`, not above 1).
 
 The patent gives 19 mm in prose for the intercept distance but tabulates **19.595 mm** from surface 15 to image plane 16
-and explicitly defines that row as the image-plane separation. The implemented model follows the tabulated 19.595 mm.
-The plane sits 0.0415 mm in front of the calculated Gaussian BFD and 0.045 mm behind the real-ray axial best focus, so it
-is a compromise plane between the two. FIG. 2 is drawn near it: the on-axis 546 nm transverse aberration rises slightly
-and crosses zero at a quarter to a third of the plotted aperture. The model crosses at 26 % of the pupil at 19.595 mm,
-at 60 % at real-ray best focus, and never at paraxial focus.
-The image plane is therefore kept as the patent's evaluation plane (`LENS_DATA_SPEC.md`, Image-Plane Consistency).
+and explicitly defines that row as the image-plane separation. Rounded to three decimals like the rest of the table, that
+row leaves the image plane 0.0415 mm in front of the calculated Gaussian focus. The model re-solves it to **19.636496 mm**
+(`LENS_DATA_SPEC.md`, Image-Plane Consistency); see Image plane below.
 
 ## Element-by-Element Analysis
 
@@ -246,7 +243,7 @@ calculation agree for the first-order model.
 | Quantity | Final implemented result | Interpretation |
 |---|---:|---|
 | EFL | 35.411722 mm | e-line Gaussian result; patent heading gives nominal 35 mm |
-| Gaussian BFD | 19.636496 mm | from surface-15 vertex; source image-plane spacing is 19.595 mm |
+| Gaussian BFD | 19.636496 mm | from surface-15 vertex; the model's image-plane spacing (19.595 mm printed) |
 | Surface 1 → surface 15 track | 46.440 mm | physical vertex track excluding rear image spacing |
 | Petzval sum | +0.00405420 mm⁻¹ | surface-by-surface $\phi/(n n')$ over the 14 refracting surfaces |
 | Stop semi-diameter | 9.754773 mm | modeled calibration, not a published physical diaphragm dimension |
@@ -260,8 +257,8 @@ sampled ray bundles. These results support the authored geometry, but they are n
 `computeElementRenderDiagnostics()` results; those remain integration checks.
 
 The prescription contains no sensor cover glass, filter, inactive dummy plane, or mechanical plane, and no dimensional
-scale factor is applied. The precise source surface-15-to-image-plane spacing of 19.595 mm is retained directly; there is
-no air-equivalent rear-plate conversion.
+scale factor is applied. The surface-15-to-image-plane spacing is re-solved from the printed 19.595 mm; there is no
+air-equivalent rear-plate conversion.
 
 ## Sources and References
 
@@ -285,8 +282,12 @@ no air-equivalent rear-plate conversion.
 ## Image plane
 
 The e-line prescription gives a Gaussian BFL of 19.636496 mm against the published 19.595 mm intercept (offset
-+0.041496 mm, 18 depths of focus at f/1.4), and EFL 35.411722 mm against the nominal 35 mm. With the chord-law
-aspheres the real-ray axial best focus lies 0.045 mm in front of the plane, and the best-focus RMS spot is about 4 µm,
-matching the patent's "less than 7 µm in the best focusing plane". FIG. 2's on-axis curve is drawn near the published
-plane, so it is kept as the patent's evaluation plane rather than re-solved to paraxial focus. The patent's −0.07 mm
-defocus for meridional field flatness is a separate statement and is not modeled.
++0.041496 mm, 18 depths of focus at f/1.4), and EFL 35.411722 mm against the nominal 35 mm. The model sets the image
+plane at the Gaussian focus, because that is where the patent draws its aberrations. FIG. 2's on-axis 546 nm curve
+(marked λ2, λ3) leaves the origin with no slope and falls to about −15 µm at half aperture and −36 µm near the rim. The
+model gives −13 and −30 µm at Gaussian focus, but only −6 and −16 µm at 19.595 mm. The curves that first rise slightly
+are λ1 and λ4 (436 and 644 nm).
+
+With the chord-law aspheres the real-ray axial best focus lies 0.086 mm in front of this plane, and the best-focus RMS
+spot is about 4 µm, matching the patent's "less than 7 µm in the best focusing plane", which it states separately. The
+patent's −0.07 mm defocus for meridional field flatness is likewise a separate statement and is not modeled.

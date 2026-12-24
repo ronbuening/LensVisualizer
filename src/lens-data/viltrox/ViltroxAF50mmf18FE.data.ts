@@ -253,7 +253,7 @@ const LENS_DATA = {
   ],
 
   focus: {
-    closeFocusM: 0.594,
+    closeFocusM: 0.5935,
     description:
       "PUBLISHED: G3/L31 alone translates 5.691799 mm imageward (printed 5.75 mm) from infinity to the patent's 0.5 m object-distance state, read from the first vertex (0.594 m object to image). The close row is re-solved for paraxial focus: D1 6.691799 mm, D2 2.918201 mm (printed 6.75 / 2.86). Viltrox markets 0.55 m.",
     // (moved from publishedStations) The close-focus row is source-tabulated.

@@ -117,7 +117,22 @@ single value isolates, on a zoom whose back focus is one fixed value, so the foc
 - Rim clearance: d25 smallest 2.274 mm (middle, infinity, at the vertex); d28 smallest edge gap 2.367 mm (telephoto,
   close, unchanged row).
 
-Follow-ups:
+## 2026-12-24 — Back focus re-solved instead of G42
 
-- Whether the 190.0000 mm total length includes an element the tables omit stays open; a ruling could instead
-  re-solve BF to 42.1153 mm and restore the printed d25/d28.
+Review of the 2026-11-03 re-solve, which it replaces. Moving G42 focused every station but took the focal lengths about
+1 % from Table 3. The three offsets are nearly equal, and the 42.9273 mm back focus is not printed: Table 1 leaves
+`(BF)` blank and the 190.0000 mm total length implies it. One back-focus value corrects all three stations.
+
+| Field | Before | After | Justification |
+|---|---|---|---|
+| S37 `d` | 42.9273 | 42.067024 | One value for all stations, minimax in depths of focus |
+| `gaps["25"]` infinity, W / M / T | 4.363607 / 2.273991 / 2.634107 | 4.5426 / 2.4692 / 2.8188 | Table 3, printed values restored |
+| `gaps["28A"]` infinity, W / M / T | 7.271393 / 9.361009 / 9.000893 | 7.0924 / 9.1658 / 8.8162 | Table 3, printed values restored |
+| `gaps["25"]` close, W / M / T | 5.7312 / 5.1836 / 8.6472 | 5.922663 / 5.372967 / 8.843058 | App-derived; G42 solved to 1.0 / 1.25 / 1.5 m on the new plane |
+| `gaps["28A"]` close, W / M / T | 5.9038 / 6.4514 / 2.9878 | 5.712337 / 6.262033 / 2.791942 | Same move, opposite sign |
+
+- Residual at infinity: +0.048 / −0.046 / +0.006 mm (2.4 / 2.4 / 0.3 depths). G42 travel 1.3801 / 2.9038 / 6.0243 mm.
+- EFL: 72.825 / 124.215 / 195.761 → 72.160 / 122.975 / 193.912 mm (printed 72.0974 / 122.948 / 193.9726).
+- Physical track 190.0000 → 189.1397 mm.
+
+Left open: whether the 190.0000 mm total length includes an element the tables omit.

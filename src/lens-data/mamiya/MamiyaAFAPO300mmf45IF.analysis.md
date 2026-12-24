@@ -14,7 +14,7 @@ The selected production correlation is the **MAMIYA AF APO 300mm f/4.5 IF** for 
 1. Example 1 contains eight glass elements, all air-separated, matching the manufacturer's 8-element / 8-group description of the production lens.
 2. The patent uses a positive-negative-positive three-functional-group telephoto architecture and focuses by translating the negative two-element middle group internally. The production lens is identified by Mamiya as an IF lens.
 3. Example 1 publishes $f=99.84$, f/4.63, and a $13.59^\circ$ full field. Uniform scaling by $s=300/99.84=3.004807692$ places the patent design at the marketed 300 mm focal length while leaving the f-number unchanged; Mamiya's published product specification is 300 mm f/4.5 with an approximately $14^\circ$ field.
-4. The unmodified Example-1 focus spacings, after the same scale and paraxial tracing with the back focus re-solved for paraxial infinity focus, give a close conjugate of 3.027 m and $|m|=0.1134\times$. These values are close to Mamiya's 3.00 m minimum focusing distance and 0.11× maximum magnification.
+4. The patent's close state is a design state at about seven focal lengths, 2.158 m and $|m|=0.169\times$ in the model. It is closer than Mamiya's 3.00 m minimum focusing distance and 0.11× maximum magnification, so the production lens stops short of it.
 
 The model keeps the commercial and design quantities separate. The marketed specification is 300 mm f/4.5, while the scaled patent design target is 300 mm at f/4.63. Because the patent tabulates refractive indices to only three decimal places, tracing the stored rounded-index prescription gives an EFL of 298.290 mm rather than exactly 300 mm. Substituting the catalog-coordinate class values used only as a source-precision sensitivity check gives 300.037 mm. This sensitivity is consistent with loss of source precision, but the reference glass coordinates do not establish the undisclosed original prescription. The published rounded values are retained.
 
@@ -117,18 +117,18 @@ The production name includes “APO,” but that label is not treated as proof o
 
 ## Focus Mechanism
 
-Focusing is internal. The negative G2 group, consisting of L5 and L6, translates toward the image while G1, the stop, and G3 remain fixed. The patent's printed Example-1 spacings are retained as published:
+Focusing is internal. The negative G2 group, consisting of L5 and L6, translates toward the image while G1, the stop, and G3 remain fixed. The close values are the patent's Example-1 spacings with one misprint corrected, as explained below:
 
 | Gap | Infinity | Published close endpoint | Change |
 |---|---:|---:|---:|
-| d8, L4 rear to L5 front | 25.354567 mm | 39.777644 mm | +14.423077 mm |
-| d12 total, L6 rear to L7 front | 61.619592 mm | 47.196515 mm | -14.423077 mm |
+| d8, L4 rear to L5 front | 25.354567 mm | 47.196514 mm | +21.841947 mm |
+| d12 total, L6 rear to L7 front | 61.619592 mm | 39.777644 mm | -21.841948 mm |
 
-The equal and opposite changes preserve the overall optical track while translating G2 by 14.423077 mm imageward. Because the modeled stop is fixed relative to G3, only the surface-12-to-stop portion of d12 varies; the stop-to-L7 spacing remains fixed.
+The equal and opposite changes preserve the overall optical track while translating G2 by 21.841947 mm imageward. Because the modeled stop is fixed relative to G3, only the surface-12-to-stop portion of d12 varies; the stop-to-L7 spacing remains fixed.
 
-A source contradiction must be retained rather than silently repaired. Patent ¶0024 describes the “near” condition as a subject-to-image distance of approximately seven focal lengths, and the Example-1 focus column is labeled `700` (2.103 m at scale). The printed Example-1 d8/d12 values do not produce that conjugate when traced: reaching it would need 7.7 mm more G2 travel than printed. In the final scaled rounded-index model, with the re-solved back focus carried into the close row, they produce a subject-to-image distance of 3.027 m and $|m|=0.1134\times$ (2.951 m with the printed fb). Those values are instead close to the production specifications of 3.00 m and 0.11×. The model therefore keeps the focus state as published, preserves the printed spacings, and records the `700` label as an unresolved source erratum rather than swapping the two values or inventing a replacement focus state.
+Table 1 prints these two close values in each other's place, d8 = 13.238 and d12 = 15.707 at the patent's scale. The model exchanges them. Three things in the patent show the slip. The column is headed `700`, which ¶0024 explains as a subject-to-image distance of about seven focal lengths: exchanged, the row focuses at 718, and as printed at 1007. Examples 2 and 3 move the focus group 7.18 and 7.17 under the same heading, against 7.27 exchanged and 4.80 as printed. And Fig. 2, the close-focus section, draws the L4–L5 gap wider than the L6–L7 gap, scaling to about 16 and 12. The close-focus spherical aberration in Fig. 4, about −0.125, also lies nearer the exchanged state (−0.147) than the printed one (−0.090).
 
-The model's close-focus distance is that 3.027 m conjugate of the preserved patent spacings. The 3.00 m minimum-focus value is the manufacturer's marketed specification and is kept separately as the catalog marketing figure. These quantities are intentionally not conflated.
+The model's close-focus distance is that 2.158 m state. The 3.00 m minimum-focus value is the manufacturer's marketed specification and is kept separately as the catalog marketing figure.
 
 ## Chromatic Correction Strategy
 
@@ -163,7 +163,7 @@ The patent additionally specifies an anomalous-dispersion material condition for
 
 ## Verification Summary
 
-Independent reduced-angle sequential tracing and an independently assembled ABCD matrix agree to a maximum absolute difference of $1.78\times10^{-15}$ for the final modeled prescription arrays. With the patent's rounded refractive indices retained, the model gives EFL 298.290 mm and BFD 95.549 mm. Replacing only those rounded indices with the audited catalog-class coordinates gives EFL 300.037 mm and BFD 96.579 mm, closely recovering the scaled patent targets of 300.000 mm and 96.575 mm. This remains a sensitivity experiment, not permission to replace the source indices. The printed fb places the image plane 1.025679 mm beyond the rounded-index prescription's paraxial infinity focus, about 41 depths of focus at f/4.63. The model therefore re-solves the surface-16 back focus from 96.574519 mm to the paraxial 95.548840 mm, leaving every radius, thickness, index and the printed d8/d12 rows unchanged. Every radius, thickness, index, Abbe number and the infinity variable gaps matches Table 1 after the declared uniform scaling; there is no omitted plate.
+Independent reduced-angle sequential tracing and an independently assembled ABCD matrix agree to a maximum absolute difference of $1.78\times10^{-15}$ for the final modeled prescription arrays. With the patent's rounded refractive indices retained, the model gives EFL 298.290 mm and BFD 95.549 mm. Replacing only those rounded indices with the audited catalog-class coordinates gives EFL 300.037 mm and BFD 96.579 mm, closely recovering the scaled patent targets of 300.000 mm and 96.575 mm. This remains a sensitivity experiment, not permission to replace the source indices. The printed fb places the image plane 1.025679 mm beyond the rounded-index prescription's paraxial infinity focus, about 41 depths of focus at f/4.63. The model therefore re-solves the surface-16 back focus from 96.574519 mm to the paraxial 95.548840 mm, leaving every radius, thickness and index unchanged. Every radius, thickness, index, Abbe number and the infinity variable gaps matches Table 1 after the declared uniform scaling; there is no omitted plate.
 
 The inferred stop produces an entrance-pupil semi-diameter of 32.213 mm and an infinity f-number of 4.6300003 in the rounded-index model, consistent with the modeled f/4.63 aperture. The published focus movement preserves the total optical track at 277.926 mm in both defined focus states.
 

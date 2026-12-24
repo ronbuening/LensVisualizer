@@ -135,7 +135,7 @@ nd = 1.855, νd = 25.15. Glass: NBFD25 (HOYA equivalent), a dense lanthanum flin
 The last element: a concave front (R −44.5 mm) and an almost flat rear (R −1000 mm). Against G10 it leaves GR3
 weakly positive (f ≈ +149 mm). Its ratio to G10, F3b/F3a = −1.27, satisfies condition (4), −1.7 < F3b/F3a < 0.
 The patent ties the strength of this negative element to the correction of field curvature and distortion (¶0044).
-Behind it are 12.5 mm of air to the 2 mm cover plate.
+Behind it are 12.56 mm of air (12.5 mm as printed) to the 2 mm cover plate.
 
 ## Glass Identification and Selection
 

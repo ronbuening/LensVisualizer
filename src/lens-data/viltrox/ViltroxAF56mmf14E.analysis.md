@@ -32,7 +32,7 @@ The aperture-stop record requires one source correction. In the Example 1 numeri
 
 The patent also places a plane-parallel filter plate GL behind L42 and explicitly states that the plate may be converted to air (¶0073). The published physical S20-to-image path is 16.67 mm: 13.67 mm of air, 2.00 mm of glass at `nd = 1.52`, and 1.00 mm of air (15.985789 mm air-equivalent). LensVisualizer traces GL as a hidden rear plate with its 1.00 mm air; the first air gap is re-solved to 14.180324 mm for paraxial infinity focus (see Verification Summary), so the modeled S20-to-image path is 17.180324 mm.
 
-The design is not described here as telephoto or retrofocus. In the normalized active model, total track divided by computed EFL is about 1.53, and the normalized rear spacing is far shorter than the EFL, so neither project criterion is satisfied.
+The design is not described here as telephoto or retrofocus. In the normalized active model, total track divided by computed EFL is about 1.54, and the normalized rear spacing is far shorter than the EFL, so neither project criterion is satisfied.
 
 ## Element-by-Element Analysis
 
@@ -151,7 +151,7 @@ With the printed spacings, the rounded-index model put paraxial infinity focus 0
 - **From surface 1.** The printed row lands within 1% of 630 mm.
 - **Object to image.** This reading treats both rows as carrying the same rounding residual. With the infinity residual removed, the printed travel focuses at 0.652 m object to image (index-rounding spread 0.643–0.662 m), against 0.716 m for the first-surface reading.
 
-The model reads it as object to image. Re-solved there, the state's magnification is −0.101, matching Viltrox's 0.1× and 0.6 m minimum focus distance, whereas the first-surface reading gives −0.087. The sibling utility models CN 211826699 U and CN 211826700 U, which share this layout, also fit the object-to-image reading.
+The model reads it as object to image. Re-solved there, the state's magnification is −0.101, matching Viltrox's 0.1× and 0.6 m minimum focus distance, whereas the first-surface reading gives −0.087. The sibling utility models CN 211826699 U and CN 211826700 U, which share this layout, also fit the object-to-image reading, while CN 211955963 U and CN 211955966 U fit the first-surface one. The reference therefore stays open, and the state is not declared as a source-certified distance.
 
 The model therefore re-solves the S20 air gap 13.67 → 14.180324 mm for infinity, carries it to the close row, and moves L31 so the row focuses at 0.63 m object to image: D1 5.175783 mm, D2 3.684217 mm, 4% more travel than printed. `closeFocusM` is 0.63 m. Viltrox's 0.6 m minimum focus distance stays in `catalog.closeFocusM.marketing`, and its STM plus lead-screw drive is retained as product context.
 

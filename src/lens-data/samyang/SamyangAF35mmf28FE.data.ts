@@ -16,14 +16,15 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║ D1/D2 preserve all three Table 12 states and D1+D2 is constant to printed precision. ║
  * ║                                                                                      ║
  * FILTER / REAR PLANE: Table 10's rear path d14=16.862, Filter t=2.500,
- * nd=1.51680, vd=64.20 is modeled in rearPlates. CORRECTED d16 (filter to
- * image) 0.500 -> 1.000 mm (2026-11-03): with the printed 0.500 the plane sat
+ * nd=1.51680, vd=64.20 is modeled in rearPlates. The filter-to-image distance
+ * is 1.000 mm (2026-11-03): Table 10 prints 0.500 and gives the image row a
+ * further gap, D3, that no table lists. With 0.500 alone the plane sat
  * 0.500 mm before paraxial focus; with 1.000 the printed D1/D2 rows focus at
  * Table 12's own D0 (∞, 1426.235, 302.022 mm) [source-summary], and Fig. 8's
  * axial ray fan (HFOV 32.37°) is flat on a ±0.05 mm scale, which a 0.5 mm
  * defocus at F/2.9 (about ±0.086 mm) rules out [aberration-figure]. OAL 46.500
  * is first vertex to the filter rear face, so it supports d14 as printed.
- * source.errata cannot name a rear-plate gap, so the correction is recorded
+ * source.errata cannot name a rear-plate gap, so the added 0.500 is recorded
  * here, on the value and in the audit only. Table 12's “in Air”=19.70032771
  * remains unexplained.
  *
@@ -60,7 +61,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * MTF source audit: all powered radii, gaps, raw index/Abbe pairs and three
  * K/A4–A10 sets match Tables 10–12. EFL 35.182840 vs 35.179406; air BFL
  * 19.510225 vs the reduced rear path 19.010207 mm with the printed d16 and
- * 19.510207 mm with the corrected d16 = 1.000 (offset +0.500018 -> +0.000018).
+ * 19.510207 mm with 1.000 in total (offset +0.500018 -> +0.000018).
  */
 
 const LENS_DATA = {
@@ -268,8 +269,8 @@ const LENS_DATA = {
       nd: 1.5168,
       vd: 64.2,
       glass: "BSC7 (HOYA coordinate equivalent; filter material unconfirmed)",
-      gapAfterMm: 1.0, // printed d16 0.500; corrected (source-summary: Table 12 D0 rows; aberration-figure: Fig. 8 axial fan)
-      source: "KR 10-2127451 B1 Example 4 Table 10 surfaces 15–16; d16 corrected 0.500 -> 1.000 mm, see header",
+      gapAfterMm: 1.0, // printed 0.500 plus an untabulated D3; total set by Table 12's D0 rows and Fig. 8's axial fan
+      source: "KR 10-2127451 B1 Example 4 Table 10 surfaces 15–16; 0.500 mm printed plus the image row's untabulated D3, 1.000 mm in total, see header",
       identity: {
         role: "opticalFilter",
         owner: "camera",

@@ -80,7 +80,7 @@ const LENS_DATA = {
         printed: 2.586,
         applied: 4.889,
         evidence: ["source-summary", "aberration-figure"],
-        note: "Only this value reproduces Table 2's G4 focal length (−25.979; printed gives −26.505), TL 159.888/205.193/232.653 (printed spacings sum 2.302–2.304 mm short), f 28.79/100/292 and Bf (residual +0.822 → +0.001 mm at wide); FIG. 5A–C plot spherical aberration from zero, which the printed value's 0.82 mm defocus would not.",
+        note: "Only this value reproduces Table 2's G4 focal length (−25.979; printed gives −26.505), TL 159.888/205.193/232.653 (printed spacings sum 2.302–2.304 mm short), f to 0.1 % (28.82/100.00/292.03 against 28.79/100/292) and Bf (residual +0.822 → +0.001 mm at wide); FIG. 5A–C plot spherical aberration from zero, which the printed value's 0.82 mm defocus would not.",
       },
     ],
   },

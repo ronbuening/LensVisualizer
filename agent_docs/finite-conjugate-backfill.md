@@ -7,15 +7,18 @@ removes the keyframe's published flag.
 
 ## Coverage
 
-- Published finite states: **607** on 379 lenses.
-- Declared: **512** on 320 lenses.
-- Open: **95** states on 65 lenses, listed below by what the cited source prints.
+- Published finite states: **694** on 411 lenses.
+- Declared: **592** on 346 lenses.
+- Open: **102** states on 71 lenses. 94 are listed below by what the cited source prints. Not classified yet:
+  `laowa/Laowa15mmf45ZeroDShift` 0/1, `laowa/Laowa180mmf45UltraMacroAPOAF` 0/1 and 0/2, `laowa/Laowa200mmf2AFFF` 0/9,
+  `nikon/Nikon61mmf288MacroPatent` 0/1, `pentax/Pentax878mmf29MacroPatent` 0/1, `samyang/SamyangAF85mmf14EF` 0/1 and
+  `viltrox/ViltroxAF35mmf12LAB` 0/4.
 
 | What the source prints for the state | States |
 |---|---|
 | A magnification that could not be declared | 10 |
 | Neither a distance nor a magnification | 31 |
-| A distance that could not be declared | 54 |
+| A distance that could not be declared | 53 |
 
 States are written `zoomStation/keyframe`. "Depths" are the audit's signed quarter waves of defocus at the authored
 image plane for the printed distance under the source's reference and under the other one; the limit is 25.
@@ -29,7 +32,6 @@ ruling recorded in the spec (the Sony d0 rows have one); each row needs that rul
 
 | Lens file | State | Printed | Depths (declared / other) | Finding |
 |---|---|---|---|---|
-| `canon/CanonRF14mmF14LVCM` | 0/1 | First surface from object plane 240.532 | -267.7 / -5.6 | Patent says “First surface from object plane”; printed close gaps match the file, but only image-plane use passes. |
 | `canon/CanonRF20mmf14LVCM` | 0/1 | First surface from object plane 300.024 | -305.0 / -0.1 | Patent says “First surface from object plane”; printed close gaps match the file, but only image-plane use passes. |
 | `fujifilm/FujifilmXF56mmf12RWR` | 0/1 | 0.5m | +537.4 / -0.1 | ¶0062 defines “物体から像面Ｓｉｍまでの光軸Ｚ上の距離” (object to image plane); Table 5 prints 0.5m and DD[3]/DD[17]=9.855/8.902, but only first-surface use passes. |
 
@@ -59,7 +61,6 @@ difference elsewhere in the file.
 | `nikon/NikonAFS105f28G` | 0/2 | D0 = 151.4870 | +55.9 / — | Table 3 D0 and D8/D13/D14/D20/BF match: 151.487; 21.289/3.16/0/16.484/52.48113 mm; no scaling or front plate. |
 | `nikon/NikonNikkorAFS24mmf14G` | 0/2 | d0 = 112.5 | +56.7 / — | Example 3 POS3 d0=112.5, d8=0.561, BF=42.274 mm match; first-surface reference follows D0 placement and declared POS2 sibling. |
 | `samsung/Samsung45mmf18` | 0/1 | D0 407.1 | +52.7 / +367.7 | Table 1 D0=407.1 mm and D1/D2=7.01/2.78 mm match; object-row D0 is first-surface referenced. Rear plate is physically modeled; source residual retained. |
-| `sigma/Sigma24mmf14ArtDN` | 0/1 | d0 = 136.5000 | -946.0 / +2140.7 | Example 1 variable-gap data match natively; the file discloses an unresolved source EFL/BF contradiction, not a scale conversion. |
 | `sony/SonyFE50150mmF2GM` | 0/1 | d0 = 186.60 | +27.6 / — | Table 3 Wide close column matches natively (shooting distance 397 mm, d0 186.60 mm); residual exceeds the limit. |
 | `sony/SonyFE50150mmF2GM` | 1/1 | d0 = 311.09 | +39.7 / +3185.4 | Table 3 Mid close column matches natively (shooting distance 521 mm, d0 311.09 mm); residual exceeds the limit. |
 | `sony/SonyFE50150mmF2GM` | 2/1 | d0 = 535.62 | +38.4 / +2333.8 | Table 3 Tele close column matches natively (shooting distance 746 mm, d0 535.62 mm); residual exceeds the limit. |
@@ -87,13 +88,13 @@ is still certifiable, or whether its `published` flag should go.
 | `samsung/Samsung20mmf28` | 0/1 | D0 1219.62 | +0.1 / +1.6 | Table 3 intermediate D0=1219.62/D1=22.876/D2=0.46 has raw air-equivalent BF=25.0358945148; file BF=25.06412949493723 includes a documented +0.0282349802 mm closure correction, so it is not an exact gap column. |
 | `samsung/Samsung20mmf28` | 0/2 | D0 115.583 | -0.2 / +266.8 | Table 3 close D0=115.583/D1=26.186/D2=0.46 has raw air-equivalent BF=28.3458945148; file BF=28.37412949493723 includes a documented +0.0282349802 mm closure correction, so it is not an exact gap column. |
 | `samyang/SamyangAF85mmf14` | 0/1 | D0 784 | +1.0 / +669.1 | Example 3 TL=0.90m prints D1=6.99684/D2=4.86565/D3=0.033 and in-Air BFD=17.045; file follows the conflicting +0.191 mm in-Air change in S20=14.869 rather than the physical D3 row; no exact physical-gap column. |
-| `viltrox/ViltroxAF14mmf4Air` | 0/1 | 物距 0.12M | -127.0 / -30.3 | Example 1 Table 3 near 0.12M column prints D1=3.75/D2=4.65; file uses 3.75/4.56 to constrain total moving-group space; no matching source row. |
+| `viltrox/ViltroxAF14mmf4Air` | 0/1 | 物距 0.12M | -93.6 / 0.0 | Example 1 Table 3 near 0.12M column prints D1=3.75/D2=4.65. The file re-solves the row to 3.608419/4.701581 for 0.12 m object to image, so its own audit cannot identify the reference. On the unsolved gaps (3.75/4.56) image-plane misses by 19 depths and first-surface by 74, so image-plane can be declared. |
 
 ### Scaled transcription, residual beyond the limit after scaling
 
 | Lens file | State | Printed | Depths (declared / other) | Finding |
 |---|---|---|---|---|
-| `mamiya/MamiyaAFAPO300mmf45IF` | 0/1 | 被写体距離（像面から） 700 | +646.2 / +381.1 | Header SCALE states 300/99.84; printed image-plane distance 700 becomes 2103.365384615 mm. Native d8/d12=13.238/15.707 match scaled 39.777644/(26.245854+20.950661); scaled audit still fails, so no declaration. |
+| `mamiya/MamiyaAFAPO300mmf45IF` | 0/1 | 被写体距離（像面から） 700 | +64.1 / -228.9 | Header SCALE states 300/99.84, so 700 is 2103.4 mm. With the exchanged d8/d12 corrected the row focuses at 2158.3 mm (718 native). ¶0024 calls the near distance about 7f, so 700 is a nominal heading; no declaration. |
 | `nikon/NikonZ35f18S` | 0/1 | 物体距離d0 7.0mm(POS2); d13 0.283; d19 0.666; d21 0.545 | +26.8 / +2118.5 | Example 4 POS2 d13/d19/d21 match after the header factor 21.6; printed d0=7.0 mm converts to 151.2 mm, but residual exceeds 25 depths; no declaration. |
 
 ### Close-focus gaps taken from a different example than the cited one
@@ -130,8 +131,9 @@ No audit row exists until the lens is supported (diffractive surface, mirror pat
 | `nikon/NikonRUWMicroNikkor50mmf28` | 0/2 | D0 64.7658 | -612.6 / — | Patent Table 1 distances and d2/d15 match, but source object medium is water (n=1.3306); file header says app launches in air. This finite object-medium mismatch is not source rounding. |
 | `sony/SonyE35mmf18` | 0/1 | 物体距離 300 | -188.9 / +33.6 | Example 1 paragraph 0058 gaps match; 物体距離 does not expressly name its datum, and neither reference passes; the reference remains unresolved. |
 | `viltrox/ViltroxAF27mmf12XF` | 0/1 | 物距 最近(0.158m) | +167.7 / +3036.2 | Example 4 Table 11 close column has the same D1/D2 and 0.158 m; 物距 does not expressly identify its datum and neither reference passes. |
-| `viltrox/ViltroxAF33mmf14E` | 0/1 | 物距 最近(0.4m) | -53.8 / +242.8 | Example 1 Table 2 close column has the same D1/D2 and 0.4 m; 物距 does not expressly identify its datum and neither reference passes. |
-| `viltrox/ViltroxAF50mmf18FE` | 0/1 | 物距 最近(0.5m) | +241.7 / +507.3 | Example 1 Table 2 close column has the same D1/D2 and 0.5 m; 物距 does not expressly identify its datum and neither reference passes. |
+| `viltrox/ViltroxAF33mmf14E` | 0/1 | 物距 最近(0.4m) | -298.2 / 0.0 | Example 1 Table 2 close column; 物距 does not expressly identify its datum. The file re-solves D1/D2 for 0.4 m object to image; on the printed gaps neither reference passes (first-surface -207, image-plane +91). |
+| `viltrox/ViltroxAF50mmf18FE` | 0/1 | 物距 最近(0.5m) | 0.0 / +269.1 | Example 1 Table 2 close column; 物距 does not expressly identify its datum. The file re-solves D1/D2 for 0.5 m from the first surface; the printed gaps pass that reading (-12) and fail image-plane (+258), so first-surface can be declared. |
+| `viltrox/ViltroxAF56mmf14E` | 0/1 | 物距 最近(0.63m) | -304.4 / 0.0 | Example 1 Table 2 close column; 物距 does not expressly identify its datum. The file re-solves D1/D2 for 0.63 m object to image, which gives Viltrox's 0.1×; on the printed gaps neither reference passes (first-surface -219, image-plane +86), and CN 211955963 U and CN 211955966 U fit first-surface. |
 | `vivitar/VivitarSeries1135mmf23` | 0/1 | 1500 mm. or less than 59 inches | -34.4 / +145.6 | Table II matches D10=10.4 mm, but the prose only says 1500 mm or less than 59 inches without naming a datum; neither reference passes. |
 
 ## Printed Magnification, Not Declared

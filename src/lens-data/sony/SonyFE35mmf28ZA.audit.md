@@ -111,3 +111,10 @@ object-to-image reading needs than the 1.487801 mm a first-surface reading needs
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Index rounding is not the cause of the back-focus miss
+
+A review traced Examples 1–4 of JP 2015-041012 A with catalog-class indices in place of the two-decimal ones. All four
+still miss their printed back focus, by +0.41 to +0.43 mm, so the printed gap leaves out a fixed distance rather than
+carrying rounding error. What it leaves out is not stated. The header and analysis no longer name rounding as the cause.
+The re-solved values are unchanged.

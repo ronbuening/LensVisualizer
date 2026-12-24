@@ -35,13 +35,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║ Product 11873 correlation is strong but not manufacturer-confirmed here.  ║
  * ╚════════════════════════════════════════════════════════════════════════════╝
  *
- * Image plane kept as a best-focus plane (LENS_DATA_SPEC Image-Plane
- * Consistency): paraxial offset +0.041496 mm (18 depths; BFL 19.636496
- * against the published 19.595 mm intercept); real-ray axial best focus
- * −0.045 mm. FIG. 2's on-axis 546 nm transverse aberration is drawn near this
- * plane: it rises slightly and crosses zero at a quarter to a third of the
- * plotted aperture. The model crosses at 26 % of the pupil at 19.595 mm, at
- * 60 % at real-ray best focus, and never at paraxial focus.
+ * Image plane re-solved for paraxial focus (LENS_DATA_SPEC Image-Plane
+ * Consistency): surface-15 spacing 19.595 -> 19.636496 mm (offset +0.041496
+ * -> 0, 18 depths). FIG. 2 plots the on-axis 546 nm transverse aberration
+ * (λ2, λ3) leaving the axis with no slope, so the patent evaluates at
+ * paraxial focus.
  */
 
 const LENS_DATA = {
@@ -247,7 +245,7 @@ const LENS_DATA = {
       },
     },
     { label: "14", R: -31.325, d: 2.05, sd: 14.2, medium: 9 },
-    { label: "15", R: 31.325, d: 19.595, sd: 14.2 },
+    { label: "15", R: 31.325, d: 19.636496, sd: 14.2 }, // printed 19.595; re-solved for paraxial focus
   ],
 
   focus: {

@@ -104,3 +104,12 @@ gap at infinity, revisit the row inconsistency.
 | 0 / 1 | `focus.conjugates` | No entry | 300 mm, `first-surface` | 物距 最近(0.3m); Example 1, Table 2, ¶0078–0079, 最近 column; 物距/D1/D2 rows; PDF p. 8. Paraxial image minus authored plane -0.054654010 mm (-13.955199 diffraction depths); other reference +381.631125 depths; `consistent`, reference discriminated. Basis: audit-resolved. |
 
 The printed object-distance label leaves its reference plane undefined. The conjugate residual identifies the retained reference; the source string records that qualification.
+
+## 2026-12-24 — Alternative re-solve considered, not taken
+
+The infinity row was focused by moving L31 (D1 1.00 → 0.243 mm), which takes the focal length from 34.55 to 34.80 mm
+against the stated 34.5. Solving S19 instead (22.12 → 21.567805 mm) would keep every printed D1/D2 and both stated focal
+lengths, but the nearest row would then focus 347 mm from the first vertex (0.439 m object to image) against its 0.3 m
+heading and Viltrox's 0.4 m. Example 3 of the same patent carries a focus block that belongs to a 56 mm lens, so the
+headings are not beyond doubt. The current solve is kept because it meets the printed distance; the choice is queued in
+Section E of `agent_docs/sd-audit-queue.md`.

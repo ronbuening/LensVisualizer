@@ -179,3 +179,14 @@ Back focus only: the patent prints no near row. Source: US 4,134,645 A, page 6 t
   surface-probe audits are unchanged.
 
 Follow-ups: none.
+
+## 2026-12-24 — More evidence for r8 = 53.39, left for a maintainer ruling
+
+| Quantity at F = 100 | Printed | r8 53.93 (printed) | r8 53.39 |
+| --- | --- | --- | --- |
+| Petzval sum | 0.170 | 0.1786 | 0.1703 |
+| Spherical aberration from the printed image plane, 0.5 / full aperture | about −0.08 / −0.08 (Fig. 2, starting at 0 on the axis) | −0.38 / −0.37 | −0.08 / −0.08 |
+
+The stated Petzval sum joins F, the back focus and F1.2.3.4, and Fig. 2 is a second kind of evidence. Against it, the
+claims and every family print carry 53.93. The value is unchanged and queued in Section G of
+`agent_docs/sd-audit-queue.md`.

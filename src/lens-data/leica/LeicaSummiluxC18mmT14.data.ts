@@ -45,7 +45,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Image plane kept as a best-focus plane (LENS_DATA_SPEC Image-Plane Consistency): paraxial
  * offset +0.044 mm (21.7 depths); real-ray axial best focus +0.007 mm; source evidence: the
  * Figure 10a/10b ray fans balance at the printed 44.800 mm plane (paraxial focus 44.868 mm at C
- * to 44.796 mm at F), Figures 11a–11c's MTF is reproduced there within 1 µm of focus, and the
+ * to 44.796 mm at F), Figures 11a–11c print "DEFOCUSING 0.00000" at the plane and their MTF is
+ * reproduced there within 1 µm of focus, and the
  * designer prints the same F1 plane in US 8,508,864 B2 Examples 2 and 3.
  */
 

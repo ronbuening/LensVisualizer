@@ -63,3 +63,27 @@ a best-focus plane.
   native). This is recorded as an `unresolved` erratum, not a re-solve target.
 
 Follow-ups: none for the image plane. The "700" heading remains an open source conflict.
+
+## 2026-12-24 — Close-row d8 and d12 exchanged in print; corrected
+
+Source: JP H10-206729 A, Table 1 (PDF p. 4), Tables 2–3 (PDF p. 5), Figs. 2 and 4 (PDF p. 6), read on the page images.
+This resolves the "700" heading conflict left open on 2026-11-03.
+
+| At f = 99.84 | Printed (13.238 / 15.707) | Exchanged (15.707 / 13.238) | Source |
+| --- | --- | --- | --- |
+| Object to image | 1007 | 718 | heading 700; ¶0024 "about 7 times the focal length" (`source-summary`) |
+| G2 travel | 4.800 | 7.269 | Examples 2 and 3: 7.182 and 7.170 (`sibling-example`) |
+| Close-focus spherical aberration, d line, extreme | −0.090 | −0.147 | about −0.125, Fig. 4 (`aberration-figure`) |
+| L4–L5 / L6–L7 gaps | 13.2 / 15.7 | 15.7 / 13.2 | about 16.1 / 12.4 scaled from Fig. 2 |
+
+d8 + d12 is 28.945 in both columns either way.
+
+| Field | Before | After | Justification |
+| --- | --- | --- | --- |
+| `gaps["8"]` close | 39.777644 | 47.196514 | 15.707 × s |
+| `gaps["12"]` close (to STO) | 26.245854 | 18.826983 | 13.238 × s − 20.950661 |
+| `focus.closeFocusM` | 3.027 | 2.158 | Object to image of the corrected row |
+| `source.errata` | 1 `unresolved` | removed | The conflict is resolved; an entry cannot name a close-row gap |
+
+- |m| 0.1134 → 0.1692. Infinity row, back focus and EFL unchanged. `catalog.closeFocusM.marketing` 3.0 m stays.
+- The printed row's 3.03 m and 0.113× had looked like the production 3.0 m and 0.11×. That match is not patent evidence.

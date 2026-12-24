@@ -402,6 +402,7 @@ Both HG and required FL count in the selected source’s 17 elements / 13 groups
 
 The restored source R1 origin is 6.50 mm ahead of the old R3 origin, and the physical source track becomes
 411.07 mm. EFL, powered R/d, stop rule, L2 gap keyframes and 16.833981615 mm cam travel are unchanged.
+(The 2026-11-03 image-plane re-solve later set the track to 411.740443 mm and the travel to 16.640657 mm.)
 The derived close conjugate changes from 4498.297435 to 4500.000000 mm because the physical HG replaces
 its prior omission normalization; `closeFocusM` is synchronized to that existing 4.5 m reconstruction constraint.
 No finite-focus prescription is claimed as published.
