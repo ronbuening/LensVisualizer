@@ -1,0 +1,9 @@
+# Current QA and custody
+
+Baseacbe2e51497adc99df42adc1015faeb479ee6292 freshlyverifiedcurrentmain; no trackedrepowrites/publicchanges. CanonicalJSON/TS equality, native201stationvalidation, independent1025zoomABCD/sourceparity,1001radialpoints/interface/knotgeometry pass. Min glassedge.451262mm,minair.2mm,maxslope33.9222°, zerotrim/overrides. Signedgap/iris-splitsum parity retained. Allwideopenaxial andnativechiefpass; accepted/rejectedrayindependentresults inVALIDATION_SUMMARY.
+
+60referenceMTFfieldsconvergedthrough40lp/mm, maxgrid128; PHOTOPIC NOTAVAILABLE becauseV70.1partialdispersionmissing, guardretained. f4.1aperturediagnosticpass is separatefromprimaryfigure-supportedf4. Nozeroraypass. CurrentstrictTypeScriptPASS;11testfiles/570testsPASS. NewfullprojectrunNOT_RUN. Genuineprivate localhost5390Desktop1440/Compact390 Builder:import,focusdisabled,zoom0→1→.996→0 withresponsiveSVG,apertureoperation, exactJSONexportandreloadPASS; screenshots andhashreceipts included.
+
+Dedupcurrentmain/registryexactproduct/patentnegative, currentpubliccatalognegative, exactGitHubopenPRsearchcompletezero. GitHubconnectorargumentbindingfailed, normalpublicAPIreadfallbackrecorded; noauthbypass. Complete3,716Checkpointsentries found newsource12.8MB andNov10source-reserveonly. RecoveredNov10HANDOFFexplicitlysourcequalification/notbuildapproval; Nov11roomhold found, no terminaldelivery.202availableZIPs/70,759members/333MBmanifest/native-textscreen noexacthit. Oldergenericremotehistorynotexhaustive; absenceboundednotabsolute. Noexistingauthoredmodelbytesfound/rebuilt. Preserveallhistoricalsourcebytesunchanged. ParentNov29source-onlydisposition remains provenance, notanindependentlyobservedreceipt.
+
+Privateprovisional reference-d-line infinitycandidateonly. Ron's package delivery holdactive: nosend, publish, PR,commit,merge,deploy orsiteimport. ExactOEM poweredidentity,rims/iris/cam/imageplane remaininferred. No finitefocusclaim.
