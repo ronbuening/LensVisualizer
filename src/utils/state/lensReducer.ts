@@ -34,6 +34,7 @@ export const SET_LENS_A = "SET_LENS_A";
 export const SET_LENS_B = "SET_LENS_B";
 export const SET_OPTICAL_CONFIGURATION = "SET_OPTICAL_CONFIGURATION";
 export const SET_TELECONVERTER = "SET_TELECONVERTER";
+export const SET_SENSOR_STACK = "SET_SENSOR_STACK";
 export const SWAP_LENSES = "SWAP_LENSES";
 export const SET_DARK = "SET_DARK";
 export const SET_HIGH_CONTRAST = "SET_HIGH_CONTRAST";
@@ -146,6 +147,8 @@ export function createInitialState(
       selectedConfigurationKey: urlState.configurationKey ?? lensKeyA,
       teleconverterKeyA: (urlState.comparing ? urlState.teleconverterKeyA : urlState.teleconverterKey) ?? null,
       teleconverterKeyB: (urlState.comparing ? urlState.teleconverterKeyB : null) ?? null,
+      sensorStackA: (urlState.comparing ? urlState.sensorStackA : urlState.sensorStack) ?? null,
+      sensorStackB: (urlState.comparing ? urlState.sensorStackB : null) ?? null,
       comparing: urlState.comparing || false,
       scaleMode: prefs.scaleMode || "independent",
     },
@@ -244,7 +247,13 @@ export default function lensReducer(state: LensState, action: LensAction): LensS
     case SET_LENS_A: {
       const next = {
         ...state,
-        lens: { ...state.lens, lensKeyA: action.key, selectedConfigurationKey: action.key, teleconverterKeyA: null },
+        lens: {
+          ...state.lens,
+          lensKeyA: action.key,
+          selectedConfigurationKey: action.key,
+          teleconverterKeyA: null,
+          sensorStackA: null,
+        },
       };
       /* In single mode, reset sliders and close analysis drawer when switching lenses */
       if (!state.lens.comparing) {
@@ -268,7 +277,7 @@ export default function lensReducer(state: LensState, action: LensAction): LensS
     case SET_LENS_B:
       return {
         ...state,
-        lens: { ...state.lens, lensKeyB: action.key, teleconverterKeyB: null },
+        lens: { ...state.lens, lensKeyB: action.key, teleconverterKeyB: null, sensorStackB: null },
         panels: { ...state.panels, selectedElementIdB: null },
       };
     case SET_OPTICAL_CONFIGURATION:
@@ -295,6 +304,12 @@ export default function lensReducer(state: LensState, action: LensAction): LensS
             lens: { ...state.lens, teleconverterKeyA: action.key },
             panels: { ...state.panels, selectedElementId: null, selectedElementIdA: null },
           };
+    /* A camera stack stands behind the lens and changes no element, so sliders and the selection stay. */
+    case SET_SENSOR_STACK: {
+      const field = action.panel === "b" ? "sensorStackB" : "sensorStackA";
+      if (state.lens[field] === action.token) return state;
+      return { ...state, lens: { ...state.lens, [field]: action.token } };
+    }
     case SWAP_LENSES:
       return {
         ...state,
@@ -305,6 +320,8 @@ export default function lensReducer(state: LensState, action: LensAction): LensS
           selectedConfigurationKey: state.lens.lensKeyB,
           teleconverterKeyA: state.lens.teleconverterKeyB,
           teleconverterKeyB: state.lens.teleconverterKeyA,
+          sensorStackA: state.lens.sensorStackB,
+          sensorStackB: state.lens.sensorStackA,
         },
       };
 
@@ -419,6 +436,9 @@ export default function lensReducer(state: LensState, action: LensAction): LensS
       if ("teleconverterKey" in urlState) lens = { ...lens, teleconverterKeyA: urlState.teleconverterKey ?? null };
       if ("teleconverterKeyA" in urlState) lens = { ...lens, teleconverterKeyA: urlState.teleconverterKeyA ?? null };
       if ("teleconverterKeyB" in urlState) lens = { ...lens, teleconverterKeyB: urlState.teleconverterKeyB ?? null };
+      if ("sensorStack" in urlState) lens = { ...lens, sensorStackA: urlState.sensorStack ?? null };
+      if ("sensorStackA" in urlState) lens = { ...lens, sensorStackA: urlState.sensorStackA ?? null };
+      if ("sensorStackB" in urlState) lens = { ...lens, sensorStackB: urlState.sensorStackB ?? null };
       const panels = { ...state.panels };
       for (const { key, default: fallback } of VIEW_STATE_FIELDS) {
         if (key in urlState) {

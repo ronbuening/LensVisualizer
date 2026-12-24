@@ -173,7 +173,7 @@ const DiagramHeader = memo(
     /* With a converter attached the title names the whole system; photo searches and the second patent line
        still need the two parts separately. A converter covered by the lens's own patent example is not repeated. */
     const teleconverter = L.attachedTeleconverter;
-    const photoSearchName = teleconverter?.hostName ?? L.source.name;
+    const photoSearchName = teleconverter?.hostName ?? L.sensorStackSimulation?.sourceName ?? L.source.name;
     const hostExample = L.source.source.example;
     const teleconverterPatent =
       teleconverter?.patentNumber &&

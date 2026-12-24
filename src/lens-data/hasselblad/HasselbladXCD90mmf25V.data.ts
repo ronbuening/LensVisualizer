@@ -297,8 +297,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.01012,
       source: "JP 2022-99402 A, Example 1 Table 1A surfaces 20–21 (1.44 mm, 0.80 mm to BF = 0; scaled ×1.26265)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes P as a parallel plate such as a low-pass filter or cover glass ahead of the image plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

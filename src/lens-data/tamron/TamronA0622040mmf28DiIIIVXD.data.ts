@@ -2869,9 +2869,17 @@ const DATA={
       "vd": 64.17,
       "glass": "N-BK7 (SCHOTT catalog equivalent; production supplier unspecified)",
       "gapAfterMm": 1,
-      "source": "JP 2022-131391 A Numerical Example 5, surfaces 25–26: camera-side cover glass (¶0071) at its printed thickness and image gap"
+      "source": "JP 2022-131391 A Numerical Example 5, surfaces 25–26: camera-side cover glass (¶0071) at its printed thickness and image gap",
+      "identity": {
+        "role": "coverGlass",
+        "owner": "camera",
+        "basis": "stated",
+        "evidence":
+          "The patent provides a cover glass CG, a parallel plate without refractive power, on the object side of the image plane.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "groups": [
     {
       "text": "G1",

@@ -364,8 +364,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.00419,
       source: "WO 2020/158622 A1, Numerical Example 3 Table 3A surfaces 26–27, Table 3C BF (infinity)",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table ends with a flat 2.1 mm plate, the plate of Panasonic's other L-Mount patents. It stands 1.004 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

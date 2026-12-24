@@ -1284,9 +1284,16 @@ const LENS_DATA = {
       "vd": 64.14,
       "glass": "S-BSL7 (OHARA catalog equivalent; production supplier unspecified)",
       "gapAfterMm": 0.745,
-      "source": "JP 2012-173420 A Numerical Example 2, surfaces 21–22: camera-side plate C (¶0121) at its printed thickness and image gap"
+      "source": "JP 2012-173420 A Numerical Example 2, surfaces 21–22: camera-side plate C (¶0121) at its printed thickness and image gap",
+      "identity": {
+        "role": "coverGlass",
+        "owner": "camera",
+        "basis": "stated",
+        "evidence": "The patent identifies C as a cover glass (plane-parallel plate) ahead of the image plane.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "groups": [
     {
       "text": "G1",

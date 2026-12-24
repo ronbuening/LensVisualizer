@@ -48,6 +48,7 @@ const LENS_ONLY_FIELDS = [
   "aberrationControl",
   "opticalPath",
   "perspectiveControl",
+  "sensorStack",
   "imageSurface",
   "projection",
   "nominalFno",

@@ -349,8 +349,16 @@ const LENS_DATA = {
       glass: "C12 (HOYA)",
       gapAfterMm: 0.997,
       source: "JP 2019-117419 A, Numerical Example 1 surfaces 28–29 (BF from the 161.26 mm total track)",
+      identity: {
+        role: "lowPassFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent labels the plate LPF, a low-pass filter. It stands 0.997 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "L1f", fromSurface: "1", toSurface: "6" },

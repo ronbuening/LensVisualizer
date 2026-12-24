@@ -212,6 +212,48 @@ describe("useComparisonOrchestration", () => {
     expect(navigate).toHaveBeenLastCalledWith("/lens/lens-a/?v=1&tc=tc-14", { replace: false });
   });
 
+  it("carries each pane's camera into and out of comparison, against the lens's own source prescription", () => {
+    const navigate = vi.fn();
+    useComparisonModeMock.mockReturnValue({
+      comparisonLenses: null,
+      scaleRatios: null,
+      focusPair: null,
+      aperturePair: null,
+      zoomPair: null,
+      movementPair: null,
+      handleHeaderHeight: vi.fn(),
+      maxHeaderHeight: 0,
+    });
+    useStickySlidersMock.mockReturnValue({
+      handleSharedFocusChange: vi.fn(),
+      handleSharedStopdownChange: vi.fn(),
+      handleFocusPointerDown: vi.fn(),
+      handleAperturePointerDown: vi.fn(),
+      flashPanel: null,
+      resetSticky: vi.fn(),
+      prevStopdownT: { current: 0 },
+    });
+    const toggleFrom = (lens: Partial<LensState["lens"]>) => {
+      const state = buildState({ lensKeyA: "lens-a", lensKeyB: "lens-b", ...lens });
+      const { result } = renderHook(() =>
+        useComparisonOrchestration({ state, dispatch: vi.fn(), navigate, catalogKeys: ["lens-a", "lens-b"] }),
+      );
+      act(() => result.current.toggleCompare());
+      return navigate.mock.calls.at(-1)?.[0];
+    };
+
+    expect(toggleFrom({ sensorStackA: "sony-fe.auto" })).toBe("/compare/lens-a/lens-a/?v=1&a_ss=sony-fe.auto");
+    expect(useComparisonModeMock).toHaveBeenCalledWith(
+      expect.objectContaining({ sensorStackA: "sony-fe.auto", sensorStackB: null }),
+    );
+    expect(toggleFrom({ sensorStackA: "sony-fe.auto", teleconverterKeyA: "tc-14" })).toBe(
+      "/compare/lens-a/lens-a/?v=1&a_tc=tc-14&a_ss=sony-fe.auto&b_ss=sony-fe.auto",
+    );
+    expect(toggleFrom({ comparing: true, sensorStackA: "sony-fe.auto", sensorStackB: "canon-rf.auto" })).toBe(
+      "/lens/lens-a/?v=1&ss=sony-fe.auto",
+    );
+  });
+
   it.each(navigationQueries)("exits comparison and restores sliders with $label MTF settings", ({ search, suffix }) => {
     window.history.replaceState(null, "", `/compare/lens-a/lens-b/${search}`);
     const dispatch = vi.fn();

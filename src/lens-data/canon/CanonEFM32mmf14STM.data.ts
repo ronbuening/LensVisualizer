@@ -289,8 +289,16 @@ const LENS_DATA = {
       vd: 60.0,
       gapAfterMm: 1.55,
       source: "JP 2018-180366 A, Numerical Data 1 surfaces 24–25",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table ends with a plane-parallel block GB, the sign that Canon's other patents give an optical block of filters and faceplate. It stands 1.55 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "L1 moving group", fromSurface: "1", toSurface: "20A" },

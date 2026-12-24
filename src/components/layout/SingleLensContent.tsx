@@ -21,6 +21,7 @@ interface SingleLensContentProps {
   mobileView: MobileView;
   lensKey: string;
   teleconverterKey?: string | null;
+  sensorStack?: string | null;
   markdown: string | null | undefined;
   sidePanel?: ReactNode;
   runtimeLens?: RuntimeLens;
@@ -41,6 +42,7 @@ export default function SingleLensContent({
   mobileView,
   lensKey,
   teleconverterKey = null,
+  sensorStack = null,
   markdown,
   sidePanel,
   runtimeLens,
@@ -55,6 +57,7 @@ export default function SingleLensContent({
       lensKey={lensKey}
       runtimeLens={runtimeLens}
       teleconverterKey={teleconverterKey}
+      sensorStack={sensorStack}
       scaleRatio={null}
       panelId="main"
       compact={false}
