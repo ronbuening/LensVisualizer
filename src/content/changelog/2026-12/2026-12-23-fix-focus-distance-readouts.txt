@@ -1,1 +1,0 @@
-Fixed focus distances between patent positions, which read too far on most lenses
