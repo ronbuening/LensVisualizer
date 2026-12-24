@@ -327,3 +327,10 @@ Spherical aberration and distortion agree to the reading. The field curves have 
 Observations outside this review's edit list. (1) The figure draws the stop opening at about 8.3, 10.2 and 12.3 mm in its wide, middle and long panels, the F4.12 radii (8.355, 10.054 and 12.183 mm), as the first pass noted; the fixed-iris model is the owner's decision and was not touched. (2) No `zoomLabels` are set; the field is optional and the page labels the slider ends 36.05 mm and 96.99 mm. (3) Front page as read: US 2026/0036794 A1, 5 February 2026, application 19/272,642 filed 17 July 2025, priority JP 2024-125127 of 31 July 2024, Panasonic Intellectual Property Management Co., Ltd., inventors Emiri Suzuki and Naoto Nishimura; the data file's patent fields agree.
 
 Limitations. The halftone limits any single rim reading to about 0.3 mm and the bevel feet to about 0.5 mm. The engine illumination figure is a meridional curve; no rim changed, so no full-pupil comparison was needed. Close focus is not modeled, so no focus direction or travel could be checked on the page. The manufacturer's drawing was not viewed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20260036794A1.pdf`, Numerical Example 1, PDF page 26.
+- The source tabulates all three infinity states. The focal lengths match (36.0455 / 59.129 / 96.9931 mm).
+- The zoom gaps after S3, S10, S18, S22A, S26 and S30 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

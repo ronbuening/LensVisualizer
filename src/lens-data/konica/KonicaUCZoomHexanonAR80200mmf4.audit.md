@@ -140,3 +140,13 @@ The existing unresolved `source.errata` entry and Section G investigation are re
 - `catalog.fNumber.design: 4` from JP S51-37247 A printed p. 303 (PDF sheet 5), right column, the example table
   heading "f = 79.925 ~ 196.158 F4" (no text layer; read from a 110 dpi render). It is a constant-aperture zoom, and
   the scalar `aperture.nominalFNumber` 4 matches it. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JPA 1976037247-000000.pdf`, Sole example, PDF page 5.
+- The source tabulates both infinity states. The focal lengths match (79.925 / 196.158 mm).
+- The zoom gaps after S5 and S10 match the print at every station.
+- The gap after S13 is the printed d13 (11.591 mm wide, 11.216 mm tele) less a constant 2.530 mm. The source lists d5,
+  d10 and d13 tele first.
+- The gap after S24 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
