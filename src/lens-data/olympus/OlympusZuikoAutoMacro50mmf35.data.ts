@@ -3,38 +3,46 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * OLYMPUS ZUIKO AUTO-MACRO 50mm f/3.5
  *
- * Source: US 3,884,557 (Sumio Nakamura; Olympus Optical Co., Ltd.), Embodiment 1, repeated in claims 1 and 3. This is
- * a patent design associated with the production lens, not a confirmed factory prescription.
+ * Source: US 3,884,557 A (Sumio Nakamura; Olympus Optical Co., Ltd.), Embodiment 1, columns 4-5, repeated in claims 1
+ * and 3. The patent matches the production lens strongly: Olympus's 1973 section drawing fits it to 0.10 mm RMS. That
+ * drawing fits Embodiment 2 equally well (0.10 mm). Embodiment 1 is used because only it prints the floated state.
  *
  * Every R, d, n and v is the printed value, unscaled. The computed focal length is 51.779 mm (printed 51.78) at 0.1×
- * and 51.688 mm (printed 51.688) at 0.2×. The patent's plots name the d line as their reference and all five n/v pairs
- * match catalog nd/vd.
+ * and 51.688 mm (printed 51.688) at 0.2×. The patent's plots name the d line, and all five n/v pairs match catalog
+ * nd/vd.
  *
- * Focus: the patent prints two states, 0.1× (d5 = 10.90, d7 = 0.20) and 0.2× (d5 = 10.775, d7 = 0.325), and says the
- * third component is coupled to the advance of the whole lens. It prints no image distance. All other rows are
- * calculated: the third component moves 0.02417 mm toward the object, relative to the rest, for each millimetre of
- * lens extension, the rate the two printed states give. Olympus lists a straight helicoid. Its 1977 macro manual gives
- * lens-to-subject distances from 53.0 cm at 1:10 to 11.4 cm at 1:2, and this law follows them within 0.5 mm. The
- * infinity gap (0.0746 mm) and 0.5× gap (0.6972 mm) are not printed.
+ * Focus: the patent prints two states, 0.1× (d5 = 10.90, d7 = 0.20) and 0.2× (d5 = 10.775, d7 = 0.325), and says that
+ * the third component (L4) is coupled to the advance of the whole lens. It prints no object or image distance; both are
+ * solved from the prescription at the printed magnifications. Neither infinity nor 1:2 is printed. Those two ends and
+ * every other row are calculated: L4 gains 0.02417 mm on the rest of the lens for each millimeter of extension, the
+ * constant rate that the two printed states give.
  *
- * Stop: Fig. 1 draws it 15.3 mm behind S1, 5.36 mm behind S5. The printed d5 is split there. The patent's astigmatism
- * plots at 0.1× and 0.2× are reproduced with it. The iris radius follows from f/3.5; the printed object-side NA of
- * 0.013 at 0.1× gives the same f-number.
+ * How far that rate can be trusted: Olympus's 1977 macro manual tabulates film-to-subject distances from 1:10 to 1:2,
+ * and the model agrees with them within 1 mm. (The 1:7 and 1:6 rows agree at the manual's rounded magnifications, 0.14
+ * and 0.17.) Nothing published tests the infinity end, where the calculated d7 is 0.0746 mm, so infinity is the less
+ * certain end. At 0.5× the calculated d7 is 0.6972 mm.
  *
- * Semi-diameters: measured on Fig. 1 (cover print, 23.6 px/mm). S5 and S6 end at 5.95 and 5.70 mm, short of flat lands
- * drawn out to 8.1 and 7.55 mm. With them the corner beam matches the span of the patent's coma plots.
+ * Aperture: the patent prints no f-number. f/3.5 is the production aperture, and the object-side numerical aperture
+ * of 0.013 plotted at 0.1× corresponds to it. The iris radius follows from f/3.5. Fig. 1 draws the iris 15.3 mm behind
+ * S1, so the printed d5 is split 5.36 mm behind S5. With that position the patent's astigmatism plots are reproduced
+ * within about 0.02 mm.
+ *
+ * Semi-diameters: none are printed; all are measured on Fig. 1. S5 and S6 end at 5.95 and 5.70 mm, where flat lands
+ * begin that are drawn out to 8.1 and 7.55 mm. With these radii the off-axis beam at 0.1× has the width of the patent's
+ * coma plots within about 0.04 of the pupil radius.
  */
 const LENS_DATA = {
   schema: 2,
-  key: "olympus-zuiko-auto-macro-50f35",
+  key: "olympus-zuiko-auto-macro-50mm-f35",
   maker: "Olympus",
   name: "OLYMPUS ZUIKO AUTO-MACRO 50mm f/3.5",
-  subtitle: "US 3,884,557, Embodiment 1 — five-element macro with a floating third component",
+  subtitle: "US 3,884,557 A, Embodiment 1 — Olympus / Nakamura",
   visible: true,
   catalog: {
     lensMounts: ["olympus-om"],
     imageFormat: "135-full-frame",
-    specs: ["5 ELEMENTS / 4 GROUPS", "DESIGN f = 51.78 mm", "F/3.5", "ALL SPHERICAL", "FLOATING ELEMENT", "1:2 MAXIMUM"],
+    imageCircleMm: 43.26,
+    specs: ["5 ELEMENTS / 4 GROUPS", "DESIGN f = 51.78 mm", "ALL SPHERICAL", "FLOATING ELEMENT"],
     elementCount: 5,
     groupCount: 4,
     focalLengthMm: { marketing: 50, design: 51.78 },
@@ -42,7 +50,7 @@ const LENS_DATA = {
     closeFocusM: { marketing: 0.23 },
   },
   source: {
-    patentNumber: "US 3,884,557",
+    patentNumber: "US 3,884,557 A",
     example: { label: "Embodiment 1", id: "1" },
     patentYear: 1975,
     authors: ["Sumio Nakamura"],
@@ -60,7 +68,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 66.006,
       glass: "S-LAM52 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Front positive meniscus",
+      role: "Front positive meniscus; with the cemented pair it forms a weak positive unit ahead of the iris",
     },
     {
       id: 2,
@@ -72,8 +80,8 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 26.144,
       glass: "S-BAH10 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Positive half of the cemented second component",
-      cemented: "D1",
+      role: "Positive member of the cemented second component",
+      cemented: "C1",
     },
     {
       id: 3,
@@ -85,8 +93,8 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -16.706,
       glass: "PBM25 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Negative half of the cemented second component; it keeps the glass ahead of the iris nearly afocal",
-      cemented: "D1",
+      role: "Flint partner of L2; the pair is a negative meniscus that offsets most of L1's power and balances color ahead of the iris",
+      cemented: "C1",
     },
     {
       id: 4,
@@ -98,7 +106,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -61.225,
       glass: "S-TIH14 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Floating component; it moves toward the iris at close range to hold astigmatism down",
+      role: "Floating negative meniscus; it moves toward the iris at close range to control astigmatism",
     },
     {
       id: 5,
@@ -110,7 +118,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 30.33,
       glass: "S-LAL52 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Rear positive component, the main source of power",
+      role: "Rear positive meniscus, which supplies most of the lens's convergence",
     },
   ],
   surfaces: [
@@ -140,7 +148,7 @@ const LENS_DATA = {
         distanceReference: "first-surface",
         sourceMagnification: "0.1",
         source:
-          "US 3,884,557, Embodiment 1: the standard design magnification is 0.1, with d5 = 10.90 and d7 = 0.20. The object and image distances are not printed; both are solved from the prescription at that magnification.",
+          "US 3,884,557 A, Embodiment 1 (column 4): the standard design magnification is 0.1, with d5 = 10.90 and d7 = 0.20. The object and image distances are not printed; both are solved from the prescription at that magnification.",
       },
       {
         zoomStation: 0,
@@ -149,15 +157,15 @@ const LENS_DATA = {
         distanceReference: "first-surface",
         sourceMagnification: "0.2",
         source:
-          "US 3,884,557, Embodiment 1: at magnification 0.2 with the third component floated, d5 = 10.775 and d7 = 0.325. The object and image distances are not printed; both are solved from the prescription at that magnification.",
+          "US 3,884,557 A, Embodiment 1 (column 5): at magnification 0.2 with the third lens floated, d5 = 10.775 and d7 = 0.325. The object and image distances are not printed; both are solved from the prescription at that magnification.",
       },
     ],
     description:
-      "The whole lens moves toward the subject, and L4 moves slightly farther than the rest. The patent prints the spacings at 0.1× and 0.2× only. Infinity, the range to 0.5× and every image distance are calculated by moving L4 in proportion to the lens extension, at the rate those two states give.",
+      "The whole lens moves toward the subject, and L4, just behind the iris, moves slightly farther than the rest. The patent prints the spacings at 0.1× and 0.2× only, so neither infinity nor 1:2 is a printed state. Infinity, the positions in between, the range from 0.2× to 0.5× and every image distance are calculated, with L4 gaining on the lens at the constant rate those two states give. Olympus's distance table supports the calculated near range; infinity is the less certain end.",
   },
   gaps: {
     STO: {
-      label: "D5 (rear part)",
+      label: "D5 (iris to L4)",
       values: [
         [
           5.6654, 5.6343, 5.603, 5.5716, 5.54, 5.509, 5.4778, 5.4465, 5.415, 5.3789, 5.3426, 5.3061, 5.2694, 5.2323,
@@ -184,9 +192,15 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
-  doublets: [{ text: "D1", fromSurface: "3", toSurface: "5" }],
-  layout: { scFill: 0.55, yScFill: 0.3 },
+  aperture: { nominalFNumber: 3.5, fStops: [3.5, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 6 },
+  groups: [
+    { text: "I", fromSurface: "1", toSurface: "2" },
+    { text: "II", fromSurface: "3", toSurface: "5" },
+    { text: "III", fromSurface: "6", toSurface: "7" },
+    { text: "IV", fromSurface: "8", toSurface: "9" },
+  ],
+  doublets: [{ text: "C1", fromSurface: "3", toSurface: "5" }],
+  layout: { yScFill: 0.3 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;

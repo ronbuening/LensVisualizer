@@ -1,41 +1,67 @@
-# Olympus OM Zuiko Macro50mmf3.5 — US3884557 E1 finite source-magnification representative
+# OLYMPUS ZUIKO AUTO-MACRO 50mm f/3.5 — Audit Log
 
-Qualified PROVISIONAL FINITE-ONLY, 0.1× A to0.2× floated C. Not an exact retail prescription, infinity lens, full1:2macro or recovered factory focus cam. This advances a source-only historical hold; no prior native file was copied or silently replaced. Pinned currentmain acbe2e51497adc99df42adc1015faeb479ee6292; no app/catalog/public changes.
+## Source
 
-## Source and physical association
+US 3,884,557 A, _Macrolens_, by Sumio Nakamura, was assigned to Olympus Optical Co., Ltd. It was filed on March 1, 1973 with Japanese priority of March 2, 1972 (47-21678) and granted on May 20, 1975. The page uses Embodiment 1, printed in columns 4–5 and repeated in claims 1 and 3. Figure 1 is the section, and Figs. 2–7 are the plots of this embodiment. [Publication](https://patents.google.com/patent/US3884557A/en)
 
-Original17pageUS3884557 grant,612874bytes SHA5920a342f2d38013247eca481813fa6374a029b17e0fbb3cfc915591f0d06cb1, retrieved inside new parentOEMpacket1QYV4yAHFpswZqVS9tmQT2ARlaiHkWabX(4527382bytes,SHAbbaa5f3d6e2ee6a2088cae650aa81cd0e766f66a14105b2348c6e12474679602). All9packetpayloadhashesverified. Original tablePDF15 and floated prosePDF16 personally visually checked; PDF17 claim3 repeats initial geometry. Nine signed radii, five literal index/Abbe pairs, allcenterthicknesses retained, no scale to50mm. C changesd5from10.9to10.775andd7from.2to.325; source f51.78/51.688 agrees with independent51.779078/51.687507. No vendor/melt assigned. Reference wavelengthd is an explicit simulation hypothesis because table wavelength is not identified; no measured polychromatic certification.
+The product data come from Olympus's 1973 lens catalog (p. 34) and 1978 sales information sheet OMIF-0178T, and from Alan Wood and Phillip Reeve. [Alan Wood](https://alanwood.net/olympus/macro-lens-50-35.html) · [Phillip Reeve](https://phillipreeve.net/blog/review-olympus-om-zuiko-auto-macro-50mm-13-5/)
 
-Original1973OEMpage35/printed34 and1978sales/servicepage45 corroborate5elements/4groups,f3.5,automatic correction and47degrees. Independent OEM1973 optical drawing first/lastvertices only scale6.17378px/mm; parent36heldout offaxislocaldarkstroke observations at±22/35px give1.341pxRMS. These pixels and reproducible script are included. ±4pxlocal search and thick/adjacentstrokes limit exactness; no exact manufacturing identity or independent clear-diameter measurement claimed. Frontpositive meniscus, cemented negativecorrector, floatingnegative singlet and rearpositive match E1. The separate Olympus50f2 macro is different.
+## Transcription Check
 
-Earlier direct publicPDF request failed withproxy403; routeclosed andnotretried. Parent then independently supplied new legitimate source packet containing byte-verified originalPDF andOEMpages. This is the actual source receipt, not a claim that earlier blocked download worked. Prior handoff1PhXqSg0aHAiCdeMFrpi-D4CSyCn00B77 is source-only and preserved. Large old17.5MBarchive196GoAUCnhWXnnLnkyLiWqRFxAAnETvRk was not downloaded in this pass and is not required to fabricate a prior native model.
+All nine radii, eight axial spacings and five index and Abbe-number pairs agree with the page images of column 4 and claim 1. So do the floated values in column 5: d5 = 10.775, d7 = 0.325 and f = 51.688. No scale is applied.
 
-## Finite conjugates and mechanism
+- Claim 3 repeats the table but prints r8 as 54.008 without its minus sign. Column 4 and claim 1 print −54.008, and claim 3's own wording places the concave face toward the object. The negative value is used.
+- Column 5 refers to the plots of the floated state as Figs. 4a–4g. The figure list and the drawing sheets show them as Figs. 6a–6g.
+- Column 4 calls d "the lens diameter" in the plot labels 0.5d, 0.35d and 0.25d. The plots mark 0.5d as 21.63 mm, so d is the diagonal of the 24 × 36 mm frame.
+- The table names no spectral line. The plots label d, and all five pairs match catalog nd and νd.
 
-The source prints magnification0.1(A) and0.2(floatedC), but no object/image distances or infinity. For each literal configuration, reduced-angle systemM=[A B;C D] and magnificationm solve imagegapv=(m-A)/C and objectgapu=−(B+vD)/m. These are inferred conjugates uniquely chosen by signed magnification, not source-published axial distances or MTF fits.
+## First-Order Check
 
-A: objectfirst552.574476449mm, lastvertex-image42.326559933mm, film-object621.141036382mm. C:292.998397321mm,47.498586763mm,total366.736984084mm. Authored sourceMagnification strings0.1/0.2 use solved first-surface distances552.57/293.00mm per current spec; public finiteaudit reports both consistent with references discriminated and matching the prescription solve. Rounding residuals remain; no source plane was invented as printed data. The missing image spacing is explicitly calculated. No inference to retail.23m or1:2.
+| Quantity                          |     Patent |      Model |
+| --------------------------------- | ---------: | ---------: |
+| Focal length at 0.1×              |   51.78 mm |  51.779 mm |
+| Focal length at 0.2×, L4 floated  |  51.688 mm |  51.688 mm |
+| Focal length of L2                |  26.144 mm |  26.144 mm |
+| Focal length of L3                | −16.706 mm | −16.706 mm |
+| Focal length of L1 to L3          |  138.96 mm |  138.96 mm |
+| Object-side aperture, NA, at 0.1× |      0.013 |     0.0131 |
+| Object-side aperture, NA, at 0.2× |     0.0236 |     0.0240 |
+| Focal length at infinity          |          — |  51.871 mm |
+| Back focus at infinity            |          — |  37.136 mm |
 
-129intermediatekeyframes linearly floatL4by.125mm while solving lastairspacing against current app reciprocal-distance interpolation between derived finite totals. Allotherpoweredrows fixed. This interpolation is an inferred representative, not source-certified intermediate poses or retailmechanism. The changing rearairspace represents wholelens extension relative film, with local frontvertex coordinates; no source-powered radii/glasses/centerthicknesses changed or independent performance-based sensor shift applied. Published A/C endpoints preserved exactly. Normal MTF available at these source-magnification endpoints only; intermediate MTF is not certified. Unfloated0.2controlB preserved separately as diagnostic, not a second integration model.
+At 0.1× and 0.2× the solved object distances from the first vertex are 552.57 and 293.00 mm. Both states focus on the image plane within 0.0001 mm at the printed magnifications. The model's field curves agree with Figs. 2c, 4c and 6c within about 0.02 mm at an image height of 21.63 mm.
 
-## Iris and rims
+## Values Not Printed in the Patent
 
-Main iris location inferred at47percent of originalD5,5.123mm afterS5, consistent with earlier sourceFig1 bounded42–53percent estimate; source supplies no numerical stop. It stays with mainassembly whileL4floats. Nominalf3.5 comes from maker and defines the runtime prime aperture; derived initialradius5.138543mm is an estimate. No new invented V2 stopRadiusfield or custom iris bypass: normalpublic schema used. Native workingf numbers3.85590(A)/4.20260(C). Incoming marginal rayNA.0130845/.0240365 vs sourceplot.013/.0236 is an approximate check, not proof of exact NA convention; no aperture tuning toforce source plots. No exact source/factory MTF parity promised.
+- **Infinity, 1:2 and all intermediate positions.** The patent prints 0.1× and 0.2× only, so neither infinity nor 1:2 is a printed state. Between those two the last gap grows by 5.172 mm and L4 gains 0.125 mm on the other elements, or 0.02417 mm for each millimeter. The other 17 focus rows continue that constant rate from infinity to 0.5×. They are calculated, and none has a certified distance. The patent-position control on the page also stops at infinity, although infinity is a calculated state here. The largest focus shift between rows is 0.0185 mm.
+- **Reliability of the rate.** The patent states the coupling, and Olympus lists a straight helicoid, but neither gives a rate. Olympus's film-to-subject table agrees with the model within 0.9 mm in seven of its nine rows, from 1:10 to 1:2, with nothing adjusted. The 1:7 and 1:6 rows differ by 7.3 and 6.0 mm at the exact ratios, and by 0.1 mm or less at the rounded magnifications of 0.14 and 0.17 printed beside them. Infinity is the weaker end, because no source tests it. [Alan Wood](https://alanwood.net/olympus/macro-lens-50-35.html)
+- **Object and image distances.** None are printed. Those of the two printed states are solved from the prescription at the printed magnification.
+- **f-number.** f/3.5 is the production value. The numerical apertures of the plots correspond to about f/3.5 at 0.1× and f/3.6 at 0.2×.
+- **Iris.** Fig. 1 draws it 15.3 mm behind S1, or 5.36 mm behind S5. The calculated radius is 5.135 mm.
+- **Clear radii.** All are measured on Fig. 1: 12.3, 11.55, 9.4, 9.4, 5.95, 5.70, 7.55, 9.2 and 9.2 mm for S1 to S9. S5 and S6 have flat lands out to 8.1 and 7.55 mm. The beam widths of the coma plots at 0.1× are reproduced within about 0.04 of the pupil radius.
+- **Image circle.** 43.26 mm is twice the image height of 21.63 mm printed on the plots.
+- **Glass names.** The catalog names are equivalents. Catalog minus patent, the differences in nd and νd are at most 0.000001 and 0.03. PBM25 is preferred to S-TIM25 for L3 because its g-line focus shift at 0.1× (+0.05 mm) agrees with Fig. 2a, where S-TIM25 gives +0.07 mm.
 
-Allninecaps inferred consistently from source andOEM curved-face extents:11.6,11.3,10.1,9.8,6.5,6.8,7.3,8.2,8.7mm. Clearfaces not outerbevels. No guardoverride, runtime rimtrim or fieldcrop. Finite fullframecorner21.633308mm retained. Sampled passage is not measured illumination.
+## Product Identification
 
-## Current validation
+The link to the production lens is strong for the design. Olympus's 1973 section shows the same five elements in four groups. Seven surface positions on it fit Embodiment 1 to 0.10 mm RMS (largest 0.15 mm) and Embodiment 2 to 0.10 mm RMS (largest 0.18 mm), with a reading uncertainty of about 0.11 mm. The two embodiments tie. Embodiment 1 is used because only it prints the floated state.
 
-Public finiteconjugate audit:2/2consistent, zeroinconsistent/ambiguous/other-reference. Dense1025focusstates:positive real object/image configurations, monotonic0.1→0.2magnification, maximumlabel error.000987766mm, maximum paraxial residual.0000196781mm (0.019678µm). All129geometrynodes×1001radialpoints/interface: minimumair.200mm,glassedge1.083298mm,maxslope44.7116degrees; allpositive/defaultguards; maxrenderertrim0. Gapinterpolation is linear between fixedprofile controls and auditednodes.
+The film-to-subject distances, the floating correction and the design magnification of 0.1× also agree. The distances support the printed focal length of 51.78 mm without rescaling to 50 mm.
 
-Ninefocusposes×axis/half/fullnativefield×nativeopen/f8=54chiefcases,10692requestedstopcells. All54chiefs andall3564onaxispaths pass.10436accepted rays independently replayed withanalytic sphere normals/vectorSnell:0mismatch,maxposition2.14e−14mm,maxdirection8.89e−16. All256rejects independently identified asfirstcapclips; no unaimed/unresolved cells. Intermediatefinite rays use explicitly inferred conjugates for diagnostic launch, not sourceMTF certification.
+Olympus gives f/3.5–22, 0.23 m, 48 × 72 mm, 49 mm filters and 200 g. The calculated near end is 0.2259 m at 0.5×. Wood and Reeve both give six blades. Wood dates the introduction to 1972 and Reeve to 1973.
 
-Endpoint referenceMTF atf3.5/5.6/8,axis/half/corner:18/18fields converge through40lp/mm,maximumgrid64 undernormal256cap. Designplane retained, no bestfocus shift. Atwideopen, axial40lp/mm falls from.5633(A) to.1255(C); best-axial diagnostic shifts−.0501/−.1270mm remain unapplied. Near blur is retained, not presented as perfectfocus. Same-aperture controlBdiagnostic corner40lp/mmS/T.2835/.0521 vs floatedC.3886/.2628 supports qualitative marginal improvement, whileCaxisworsens; sourcecontrolBplotNA differs, so this is not a direct digitized sourceMTF fit. No factory-quality parity claim.
+## Corrections, 2026-12-24
 
-StrictTS PASS, canonical JSON/TS exact,12scopedsuites915testsPASS; fullproject suiteNOT_RUN. Actual /lens-builder/ Desktop1440/Compact390: finitefocus enabled, far0→near1→intermediate.996→far0, geometryresponds, apertureoperation, exactJSONexport/reload PASS. No synthetic infinitypose introduced.
+- Focus had been limited to the range from 0.1× to 0.2×. It now runs from infinity to 0.5×, with the two printed states kept exactly and the rest identified as calculated.
+- The clear radii had been estimated. They now follow Fig. 1. S5 changed from 6.5 to 5.95 mm and S6 from 6.8 to 5.70 mm, both with the drawn lands.
+- The iris moved from 5.123 to 5.36 mm behind S5, as drawn in Fig. 1.
+- The index values had been described as an assumed d line. The plots and the catalog matches establish it, and glass equivalents are named.
+- The aperture scale lists the engraved values 3.5, 5.6, 8, 11, 16 and 22. Olympus's ring has no f/4 mark. The blade count and the maker's close focus are added.
+- The name and key follow the product name, and the four components of the patent are marked I to IV.
 
-## Dedup and custody
+## Remaining Questions
 
-No exact target in current main;17openPR/all423paths exact-alias screen nohit. Visiblecatalog targetedexactname queries no equivalent established.202availableZIPs/1388mainnativefiles radius-signature andexactfilename/patent scan no match;1802dynamicnativeoccurrences lackliteralregexradii and arbitraryremotehistory outsideinventory not exhaustive. CurrentDriveexactpatent search found onlyoldsourcehandoff. Sourcehandoff explicitly had numericalbuildhold, not deliverednativepair; no known prior qualifieddelivery. Thus a distinct scoped source-continuation candidate, not absolute proof against everyhistoricalgenericpackage. Root owns final eligibility and groupdelivery.
-
-One canonical currentJSON/TS pair. ControlB files and all validation are supporting diagnostics. Private owner-only Checkpoints save only; no workerdelivery or publicaction. Allcompletepackages held until9a.m.Eastern. Earlier archives untouched.
+- The position of L4 at infinity is extrapolated from the two printed states. A factory drawing or service measurement would settle it.
+- At the calculated 0.5× end, floating at the constant rate leaves −0.60 mm of spherical aberration at the edge of the full aperture. The production cam may differ there, although Olympus's distances support continued floating.
+- Olympus's section ends the rear curve of L3 nearer 7 mm than the 5.95 mm of Fig. 1. The coma plots support the patent figure. The factory clear radii are unknown.
+- The production glass suppliers and the exact year of introduction are not documented.
