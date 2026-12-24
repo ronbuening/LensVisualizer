@@ -21,8 +21,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * CLEAR RADII (inferred): the glass edges drawn in Fig. 1 less 0.5 mm, an allowance that also reproduces the ends of
  * the ray fans in Fig. 3. Surfaces 10 and 11 are the exception: L5 and L6 curve toward each other across 0.85 mm of
  * air and would touch at a height of 7.30 mm, so both faces end at 7.0 mm, just above the f/2.8 axial beam at 6.95 and
- * 6.97 mm. checks.gapSagFrac is 0.93 for that one air space. Flat lands on surfaces 4 and 11 follow the square edges
- * drawn in Fig. 1.
+ * 6.97 mm. checks.gapSagFrac is 0.92 for that one air space. Flat lands on surfaces 4, 10 and 11 follow the square
+ * edges drawn in Fig. 1.
  *
  * FOCUS (calculated): the patent prints the infinity spacing only and names no focusing group. The model moves the
  * whole lens with its iris 3.606 mm toward the subject for 0.3 m, which gives 1:7.8 against Vivitar's stated 1:7.5.
@@ -148,7 +148,7 @@ const LENS_DATA = {
     { label: "8", R: -19.674, d: 0.9, sd: 7.95 },
     { label: "STO", R: "flat", d: 3.32 },
     { label: "9", R: -15.412, d: 1.5, sd: 7.25, medium: 5 },
-    { label: "10", R: 56.41, d: 0.85, sd: 7 },
+    { label: "10", R: 56.41, d: 0.85, sd: 7, rimExtensionSd: 7.25 },
     { label: "11", R: -71.028, d: 2.6, sd: 7, rimExtensionSd: 7.75, medium: 6 },
     { label: "12", R: -17.375, d: 0.2, sd: 7.75 },
     { label: "13", R: -239.3, d: 2.46, sd: 8.2, medium: 7 },
@@ -175,7 +175,7 @@ const LENS_DATA = {
     { text: "G3", fromSurface: "9", toSurface: "14" },
   ],
   layout: { yScFill: 0.3 },
-  checks: { gapSagFrac: 0.93 },
+  checks: { gapSagFrac: 0.92 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;
