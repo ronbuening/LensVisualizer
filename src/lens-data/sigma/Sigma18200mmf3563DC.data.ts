@@ -1,24 +1,24 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * JP 2006-259016 A, Example 1 (Fig. 1 and Figs. 4-6), by Norikazu Yokoi and Tetsusuke Kusakawa for Sigma Corporation.
- * Dimensions are in millimetres as printed. All three examples have Sigma's 15-element, 13-group construction. Only
- * Example 1 fits Sigma's own section of the 2005 lens: 0.03 mm RMS along the axis, against 0.30 and 0.66 mm for
- * Examples 2 and 3. The two bonded aspherical resin layers are modelled separately.
+ * JP 2006-259016 A, Example 1 (Figs. 1 and 4-6), by Norikazu Yokoi and Tetsusuke Kusakawa for Sigma Corporation.
+ * Dimensions are in millimetres as printed. Example 1 matches Sigma's own section of the 2005 lens to 0.03 mm RMS
+ * along the axis, against 0.31 and 0.67 mm for Examples 2 and 3, which have the same 15 elements in 13 groups.
+ * The two bonded aspherical resin layers have their own entries, so 17 entries describe the 15 glass elements.
  *
  * The patent's asphere equation puts its conic coefficient A directly under the root, so K = A - 1 here.
  * Printed: D5, D15, D22 and the back focus at 18.78, 59.96 and 191.41 mm, with f/3.64, f/5.14 and f/6.06. The printed
- * back focus is within 0.005 mm of the paraxial focus. The 32 intermediate rows are calculated for a fixed image plane
- * with every group moving steadily toward the subject. Their f-numbers follow a smooth curve through the printed ones.
- * The iris radius at each station is calculated from its f-number.
+ * back focus is within 0.005 mm of the paraxial focus. The other 32 zoom rows are calculated for a fixed image plane,
+ * with every group moving steadily toward the subject and f-numbers on a smooth curve through the printed ones.
+ * The iris plane is printed, 0.832 mm ahead of S17. Its radius at each zoom row is calculated from the f-number.
  *
- * Clear radii follow the glass outlines in Fig. 1 (7.94 px/mm). The outlines of four neighbouring pairs meet near the rim
- * (S8/S9, S12/S13, S20/S21, S29/S30), in Fig. 1 and in Sigma's section, so the clear radii of S9, S12, S13, S20, S21 and
- * S29 stop just short of contact. checks.gapSagFrac 0.98 admits them. Short opaque flats outside the clear radii at S8,
- * S12, S13, S20, S21 and S29 follow the same figure. With these radii the middle of the full-field beam reproduces the
- * patent's astigmatism curves at all three printed focal lengths.
- * The patent prints infinity spacings only and names G2 as the focusing group. Its travel to 0.45 m is calculated; the
- * magnification there, 1:4.4 at the long end, equals Sigma's published figure.
+ * Clear radii follow the glass outlines in Fig. 1. The outlines of four neighbouring pairs meet near the rim (S8/S9,
+ * S12/S13, S20/S21, S29/S30), in Fig. 1 and in Sigma's section, so S9, S12, S13, S20, S21 and S29 end just short of
+ * contact and facing rims may fill 98% of an air gap. Flat lands at S8, S12, S13, S20, S21 and S29 carry the glass out
+ * to its drawn edge. With these radii the middle of the full-field beam follows the patent's astigmatism curves at all
+ * three printed focal lengths.
+ * The patent prints infinity spacings only and names G2 as the focusing group. The G2 travel to 0.45 m is calculated.
+ * It gives 1:4.4 at the long end, the figure Sigma publishes.
  */
 const LENS_DATA = {
   schema: 2,
@@ -31,7 +31,6 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["sigma-sa", "canon-ef", "nikon-f", "pentax-k", "sony-a"],
     imageFormat: "aps-c",
-    imageCircleMm: 28.4,
     specs: [
       "15 ELEMENTS / 13 GROUPS",
       "DESIGN f = 18.78–191.41 mm",
@@ -64,7 +63,8 @@ const LENS_DATA = {
       vd: 23.8,
       focalLengthMm: -161.113,
       glass: "FDS90 (HOYA catalog equivalent; production supplier unspecified)",
-      role: "High-dispersion front negative member of the cemented pair in G1.",
+      role: "High-dispersion negative member of the cemented pair at the front of G1.",
+      diagramLabel: "L1",
       cemented: "C1",
     },
     {
@@ -77,8 +77,9 @@ const LENS_DATA = {
       focalLengthMm: 101.538,
       glass: "FCD1 (HOYA catalog equivalent; production supplier unspecified)",
       apd: "inferred",
-      apdNote: "Catalog match to FCD1 (νd 81.6), and Sigma's construction diagram marks this position as SLD glass. The patent states no dispersion class.",
-      role: "Low-dispersion positive member of the front cemented pair; Sigma marks this position as SLD glass.",
+      apdNote: "Sigma's construction diagram marks this element as SLD glass, and its νd of 81.6 fits. The patent names no glass class.",
+      role: "Low-dispersion positive member of the front cemented pair. It supplies the positive power of that pair and limits colour at the long end.",
+      diagramLabel: "L2",
       cemented: "C1",
     },
     {
@@ -90,18 +91,20 @@ const LENS_DATA = {
       vd: 54.7,
       focalLengthMm: 102.25,
       glass: "TAC8 (HOYA catalog equivalent; production supplier unspecified)",
-      role: "Rear positive meniscus of G1.",
+      role: "Positive meniscus that supplies most of the power of G1.",
+      diagramLabel: "L3",
     },
     {
       id: 4,
       name: "R1",
       label: "Element 4 resin layer",
-      type: "Hybrid Aspheric Resin Layer (1× Asph)",
+      type: "Hybrid Resin Negative Meniscus (1× Asph)",
       nd: 1.5184,
       vd: 52.1,
       focalLengthMm: -1486.044,
-      glass: "Unmatched (nd 1.5184 / νd 52.1; hybrid optical resin)",
-      role: "Bonded 0.08 mm layer forming the front asphere of Element 4, which corrects wide-angle distortion.",
+      glass: "Unmatched (nd 1.5184 / νd 52.1, hybrid optical resin)",
+      role: "Bonded 0.08 mm layer that forms the aspherical front face of Element 4 and corrects distortion at the wide end.",
+      diagramLabel: "R1",
       cemented: "H1",
     },
     {
@@ -113,7 +116,8 @@ const LENS_DATA = {
       vd: 42.7,
       focalLengthMm: -17.562,
       glass: "TAFD5F (HOYA catalog equivalent; production supplier unspecified)",
-      role: "Supplies most of the negative power of the hybrid aspherical element at the front of G2.",
+      role: "Glass body of the first hybrid aspherical element. Its deep rear curve bends the wide-angle beam at the front of G2.",
+      diagramLabel: "L4",
       cemented: "H1",
     },
     {
@@ -125,7 +129,8 @@ const LENS_DATA = {
       vd: 46.5,
       focalLengthMm: -23.022,
       glass: "TAF3 (HOYA catalog equivalent; production supplier unspecified)",
-      role: "Second negative element of G2.",
+      role: "Second negative element of G2. It shares the negative power with Elements 4 and 7.",
+      diagramLabel: "L5",
     },
     {
       id: 7,
@@ -136,7 +141,8 @@ const LENS_DATA = {
       vd: 27.8,
       focalLengthMm: 16.39,
       glass: "E-FD13 (HOYA catalog equivalent; production supplier unspecified)",
-      role: "High-dispersion positive element that balances the colour of the negative elements in G2.",
+      role: "High-dispersion positive element that offsets the colour of the negative elements in G2.",
+      diagramLabel: "L6",
     },
     {
       id: 8,
@@ -148,6 +154,7 @@ const LENS_DATA = {
       focalLengthMm: -14.645,
       glass: "TAF3 (HOYA catalog equivalent; production supplier unspecified)",
       role: "Negative member of the cemented pair at the rear of G2.",
+      diagramLabel: "L7",
       cemented: "C2",
     },
     {
@@ -160,6 +167,7 @@ const LENS_DATA = {
       focalLengthMm: 41.163,
       glass: "FD140 (HOYA catalog equivalent; production supplier unspecified)",
       role: "High-dispersion positive member of the cemented pair at the rear of G2.",
+      diagramLabel: "L8",
       cemented: "C2",
     },
     {
@@ -172,8 +180,9 @@ const LENS_DATA = {
       focalLengthMm: 40.713,
       glass: "FCD1 (HOYA catalog equivalent; production supplier unspecified)",
       apd: "inferred",
-      apdNote: "Catalog match to FCD1 (νd 81.6), and Sigma's construction diagram marks this position as SLD glass. The patent states no dispersion class.",
-      role: "Low-dispersion first element of G3, just behind the iris; Sigma marks this position as SLD glass.",
+      apdNote: "Sigma's construction diagram marks this element as SLD glass, and its νd of 81.6 fits. The patent names no glass class.",
+      role: "Low-dispersion positive element at the front of G3, just behind the iris.",
+      diagramLabel: "L9",
     },
     {
       id: 11,
@@ -184,7 +193,8 @@ const LENS_DATA = {
       vd: 70.4,
       focalLengthMm: 44.562,
       glass: "FC5 (HOYA catalog equivalent; production supplier unspecified)",
-      role: "Second positive element of G3.",
+      role: "Second positive element of G3, sharing the power of the group with Element 9.",
+      diagramLabel: "L10",
     },
     {
       id: 12,
@@ -195,7 +205,8 @@ const LENS_DATA = {
       vd: 40.7,
       focalLengthMm: -30.215,
       glass: "NBFD13 (HOYA catalog equivalent; production supplier unspecified)",
-      role: "Negative element closing G3.",
+      role: "Negative element at the rear of G3 that offsets the colour and field curvature of Elements 9 and 10.",
+      diagramLabel: "L11",
     },
     {
       id: 13,
@@ -206,7 +217,8 @@ const LENS_DATA = {
       vd: 70.4,
       focalLengthMm: 30.801,
       glass: "FC5 (HOYA catalog equivalent; production supplier unspecified)",
-      role: "Biconvex front element of G4 (L41 in the patent).",
+      role: "Biconvex front element of G4, L41 in the patent, and the strongest positive element of that group.",
+      diagramLabel: "L12",
     },
     {
       id: 14,
@@ -217,18 +229,20 @@ const LENS_DATA = {
       vd: 70.4,
       focalLengthMm: 85.666,
       glass: "FC5 (HOYA catalog equivalent; production supplier unspecified)",
-      role: "Second positive element of G4 (L42 in the patent), nearly flat at the rear.",
+      role: "Second positive element of G4, L42 in the patent, with a nearly flat rear face.",
+      diagramLabel: "L13",
     },
     {
       id: 15,
       name: "R2",
       label: "Element 14 resin layer",
-      type: "Hybrid Aspheric Resin Layer (1× Asph)",
+      type: "Hybrid Resin Biconvex Positive (1× Asph)",
       nd: 1.5184,
       vd: 52.1,
       focalLengthMm: 260.047,
-      glass: "Unmatched (nd 1.5184 / νd 52.1; hybrid optical resin)",
-      role: "Bonded 0.15 mm layer forming the front asphere of Element 14, which corrects off-axis rays at every focal length.",
+      glass: "Unmatched (nd 1.5184 / νd 52.1, hybrid optical resin)",
+      role: "Bonded 0.15 mm layer that forms the aspherical front face of Element 14 and corrects the outer rays at every focal length.",
+      diagramLabel: "R2",
       cemented: "H2",
     },
     {
@@ -240,7 +254,8 @@ const LENS_DATA = {
       vd: 40.7,
       focalLengthMm: -26.073,
       glass: "NBFD13 (HOYA catalog equivalent; production supplier unspecified)",
-      role: "Negative element of G4 (L43 in the patent) and substrate of the second hybrid asphere.",
+      role: "Glass body of the second hybrid aspherical element, L43 in the patent, and the only negative element of G4.",
+      diagramLabel: "L14",
       cemented: "H2",
     },
     {
@@ -252,7 +267,8 @@ const LENS_DATA = {
       vd: 70.4,
       focalLengthMm: 76.404,
       glass: "FC5 (HOYA catalog equivalent; production supplier unspecified)",
-      role: "Rear biconvex element of G4 (L44 in the patent).",
+      role: "Biconvex rear element, L44 in the patent. It makes the group less sensitive to errors in the negative element ahead of it.",
+      diagramLabel: "L15",
     },
   ],
 
@@ -348,7 +364,7 @@ const LENS_DATA = {
     closeFocusM: 0.45,
     keyframes: [0, 0.0022, 0.0063, 0.0126, 0.0211, 0.032, 0.045, 0.061, 0.08, 0.102, 0.127, 0.155, 0.187, 0.223, 0.263, 0.308, 0.358, 0.413, 0.473, 0.54, 0.615, 0.697, 0.787, 0.888, 1],
     description:
-      "The second group moves toward the subject to focus. Its travel from infinity to 0.45 m is calculated for a fixed image plane. The iris and the other groups stay in place during focusing.",
+      "G2 moves toward the subject to focus, as the patent states. The patent prints no near spacings, so the travel from infinity to 0.45 m is calculated for a fixed image plane. The iris and the other groups stay still.",
   },
 
   gaps: {
