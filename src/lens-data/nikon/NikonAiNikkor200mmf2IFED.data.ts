@@ -114,7 +114,7 @@ const LENS_DATA = {
       nd: 1.79504,
       vd: 28.4,
       focalLengthMm: 229.60181776620763,
-      glass: "J-LAFH3 (Hikari catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
+      glass: "LAF9 (Schott catalog spectral proxy; patent nd/vd retained; production supplier unspecified)",
       role: "Front element of the cemented component in the translating negative focus group.",
       diagramLabel: "L21a",
       cemented: "L21",

@@ -146,3 +146,12 @@ None of 23 single values in component 1 (r1–r15 and the eight indices), each s
 f/2.36 at 200 mm and f/3.20 at 290 mm. The maintainer chose to keep the full range and the present rims.
 
 Rays more than about 3% outside a stored front rim fail with `noBracket`, so a census that ignores rims under-reads this lens. The Section G row stays open.
+
+## 2026-12-24 — L20 glass label
+
+Printed pair 1.734 / 28.5 (e-line). L20 is now labelled SF53, a discontinued Schott glass at ne 1.73430 / νe 28.47: Δne +0.00030, Δνe −0.03. The S-TIH10
+row used before missed by +0.00028 / −0.27.
+
+Paraxial colour from the e focus at 20 mm moves from C′ +0.210, F′ −0.062, g +0.002 mm to C′ +0.230, F′ −0.099, g −0.100 mm. At the long end it moves from
+C′ +3.053, F′ −0.084, g +3.047 mm to C′ +3.123, F′ −0.210, g +2.677 mm. No sheet plots aberrations; Figs. 4–6 plot the zoom motion only, so there is no
+plot to compare.

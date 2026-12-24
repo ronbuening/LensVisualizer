@@ -20,3 +20,10 @@ The assignee is the canonical **Nippon Kogaku K.K.**, already connected to the N
 - Inspected every glass face. Two concave rear ends have resolved source vertical lands: S4 retains clear 9.9 mm and gains `rimExtensionSd: 12.7`; S6 retains clear 8.5 mm and gains `rimExtensionSd: 10.1`. Source native scale is approximately 16.8 px/mm (300 ppi scan). S4 measured q ≈ 0.774 ± 0.008, native half-edge about 212 px; adopted q 0.779528 / land 2.8 mm. S6 measured q ≈ 0.835 ± 0.011, native half-edge about 169 px; adopted q 0.841584 / land 1.6 mm. These preserve every prior optical cap; no additional clipping is introduced. Other faces have no further resolved usable lands; source chamfer-like corner strokes are not replaced by invented flat trims.
 - All seven source pairs retain compatible coefficient coverage. Explicit L1 H-ZF1 and L5 FD3 proxy names synchronize actual resolver coverage; all selected curves are unchanged. H-ZF1 1.64769/33.84 versus source 1.64831/33.8 and H-LaK67 1.670/51.7 versus 1.6695/51.5 remain nonidentical proxies, not production identities. No APD, line index or catalog-only spectral override is added.
 - Focused surface, image-circle, stated f/2.8 aperture and field checks pass; catalog consistency passes. Nine actual SVG views have connected outlines and no automatic trim; fixed focal length and no authored focus travel make those grid states repeat. The historical production correlation remains provisional.
+
+## 2026-12-24 — L1 glass label
+
+- Printed pair: 1.64831 / 33.8 (d line). New label row: SF12 (SUMITA), 1.64831 / 33.77, Δnd 0.00000, Δνd −0.03.
+- The previous label's row, H-ZF1 (CDGM), missed by Δnd −0.00062, Δνd +0.04. PgF changes from 0.5922 to 0.5887.
+- Axial colour at infinity does not move: C, F and g foci stay within 0.001 mm, because L1 is a weak element.
+- Figure 4(B) (PDF p. 4, Example 2) draws one spherical-aberration curve and the sine condition, so the patent gives no colour check for this example; the g curve in Figure 2(B) belongs to Example 1. The production supplier stays open.

@@ -22,3 +22,10 @@ Source: untracked `patents/JP_S55163511_A.pdf`, SHA-256 `7758942059fba0a5c03fa77
 S8 12.8→13.2 mm restores L4's continuous paired rim. The front S2 end is slanted, so no flat land was inferred. The weak rear curves also do not prove independent lands. A trial with S11 = 10.9 mm causes 1.204 mm intrusion across the 1.15 mm gap (1.035 mm permitted); a source-like S12 land reaches 2.977 mm intrusion across 3.15 mm (2.835 mm permitted). Those trials are rejected; no inward cap/land workaround or tolerance waiver was used.
 
 The existing 39.353836–69.653851 mm traced range against printed 37–69 mm remains an unresolved source contradiction. All powered R/d, stop, source zoom gaps, finite-focus status and aperture settings are retained. Canonical/surface, image-circle, format-corner and nominal aperture checks pass; all nine actual SVG states have zero hidden trim. An independent agent repeated the two source tables and the geometric review.
+
+## 2026-12-24 — L3 and L6 glass labels
+
+- Printed pair, both elements: 1.79504 / 28.4 (traced as d line). New label row: LAF9 (SCHOTT, discontinued), 1.79504 / 28.39, Δnd 0.00000, Δνd −0.01.
+- The previous label's row, J-LAFH3 (HIKARI), has the same nd but Δνd +0.29. PgF changes from 0.6065 to 0.6019.
+- Axial colour at infinity: the g-line focus moves by +0.02 to +0.03 mm at both ends of the zoom, F by +0.02 to +0.03 mm and C by about −0.01 mm.
+- Figure 3 (PDF p. 5, Example 1) draws one spherical-aberration curve and the sine condition, with no second wavelength, so the patent gives no colour check. The production supplier stays open.

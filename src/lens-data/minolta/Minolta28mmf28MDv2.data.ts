@@ -101,7 +101,8 @@ const LENS_DATA = {
       vd: 56.47,
       indexReference: "d",
       focalLengthMm: 47.18197285090249,
-      glass: "H-LaK12 class (coordinate-compatible spectral proxy; native d 1.6968/56.47; supplier/melt unproven)",
+      glass:
+        "LAK31 class (SCHOTT; coordinate-compatible spectral proxy; patent d 1.6968/56.47; supplier/melt unproven)",
       apd: false,
     },
   ],

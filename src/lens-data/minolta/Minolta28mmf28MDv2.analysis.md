@@ -110,13 +110,14 @@ into the model.
 
 ### L5 — Positive Meniscus
 
-`nd = 1.69680`, `νd = 56.47`. Glass: `H-LaK12 class (coordinate-compatible spectral proxy; native d 1.6968/56.47; supplier/melt unproven)`. Standalone EFL:
+`nd = 1.69680`, `νd = 56.47`. Glass: `LAK31 class (SCHOTT; coordinate-compatible spectral proxy; patent d 1.6968/56.47; supplier/melt unproven)`. Standalone EFL:
 `+47.1819728509 mm`.
 
 L5 is the final positive element of the rear convergent block. Its weaker standalone positive power follows L4 and brings
 the five-element sequence to the final rear surface from which the model's paraxial image plane is measured. The source
 coordinate is consistent with a historical lanthanum-crown class, but the available cross-vendor rows do not establish a
-specific manufacturer melt. H-LaK12 is used only as a coordinate-compatible spectral proxy.
+specific manufacturer melt. The discontinued SCHOTT glass LAK31 (1.69673 / 56.42) lies 0.0001 in index and 0.05 in Abbe
+number from the source coordinate and is used only as a coordinate-compatible spectral proxy.
 
 ## Glass Identification and Selection
 
@@ -131,7 +132,7 @@ explicit patent statement.
 | L2 | `1.80500 / 44.53` | `Unmatched (805445 coordinate)` | no defended catalog match |
 | L3 | `1.75000 / 25.14` | `Unmatched (750251 coordinate)` | no defended catalog match |
 | L4 | `1.77250 / 49.77` | `N-LAF34 spectral proxy` | close to 773496 family, not identical |
-| L5 | `1.69680 / 56.47` | `H-LaK12 spectral proxy` | supplier unresolved |
+| L5 | `1.69680 / 56.47` | `LAK31 spectral proxy` | supplier unresolved |
 
 No `nC`, `nF`, `ng`, or `dPgF` values are published for Example 1. Runtime dispersion uses compatible catalog curves for L1, L4, and L5; L2 and L3 retain Abbe fallback. It does not
 support an APO or anomalous-partial-dispersion claim.

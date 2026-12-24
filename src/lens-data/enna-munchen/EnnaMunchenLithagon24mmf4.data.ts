@@ -89,7 +89,7 @@ const LENS_DATA = {
       nd: 1.51895,
       vd: 57.3,
       focalLengthMm: 48.88,
-      glass: "J-K3 catalog equivalent (patent 519573; production supplier unspecified)",
+      glass: "K4 catalog equivalent (SCHOTT; production supplier unspecified)",
       role: "First positive element of the rear main system; closely spaced to L5.",
     },
     {

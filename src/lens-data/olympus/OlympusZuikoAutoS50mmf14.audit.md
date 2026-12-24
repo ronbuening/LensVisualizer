@@ -119,3 +119,29 @@ Result: f/1.4 traces f/1.48, limited at surface 5 (`audit:aperture`; F/N's iris 
 
 - `catalog.fNumber.design` = 1.4: `patents/US4094588.pdf` PDF p2 (drawing sheet 1), FIG. 2A spherical-aberration plot labelled "1:1.4"; PDF p5, col. 3, lines ~37–39 identify FIGS. 2A–2D as Embodiment 1. The Embodiment 1 table itself prints no F-number. Stop `nominalFNumber` 1.4 is not faster.
 - `catalog.focalLengthMm.design` = 50: `patents/US4094588.pdf` PDF p5, col. 3, Embodiment 1 table footer "f = 1.0  f_B = 0.7430", multiplied by the documented ×50 scale.
+
+## 2026-12-24 — L4 and L6 glass labels
+
+| Element | Printed pair | Previous row | New row |
+|---|---|---|---|
+| L4 | 1.7552 / 27.5 | OHARA S-TIH4 (Δνd +0.01, PgF 0.6103) | Schott SF4 (1.75520 / 27.58; Δnd 0.0000, Δνd +0.08, PgF 0.6036) |
+| L6 | 1.8061 / 40.9 | HOYA NBFD3 (1.80450 / 39.63; Δnd −0.0016, Δνd −1.26) | OHARA LAH53, discontinued (1.80610 / 40.95; Δnd 0.0000, Δνd +0.05) |
+
+The previous labels called both rows exact. L4's label named Schott SF4 first but resolved to S-TIH4, which has the same nd and nearly the same νd but a higher partial dispersion; NBFD3 is not a match for L6. The trace keeps the printed nd; only the dispersion curves change.
+
+FIG. 2A (Sheet 1, PDF page 2) draws the d and g lines. It was read at 600 dpi with 370 px for the ±0.002 axis (0.00054 mm/px at f = 50). At 0.5 of the pupil the two lines nearly merge, and at 0.9 g falls in a dash gap, so those two readings are interpolated. On-axis g focus minus d focus at infinity, in mm:
+
+| Pupil fraction | FIG. 2A | S-TIH4 + NBFD3 (previous) | SF4 + LAH53 (new) |
+|---|---:|---:|---:|
+| 0 | −0.008 | −0.015 | −0.004 |
+| 0.5 | +0.004 | −0.014 | 0.000 |
+| 0.6 | +0.006 | −0.015 | +0.001 |
+| 0.7 | +0.008 | −0.017 | +0.002 |
+| 0.8 | +0.010 | −0.017 | +0.005 |
+| 0.85 | +0.012 | −0.015 | +0.009 |
+| 0.9 | +0.017 | −0.010 | +0.016 |
+| 0.95 | +0.021 | −0.001 | +0.028 |
+| 1 | +0.034 | +0.013 | +0.045 |
+| rms difference | | 0.022 | 0.006 |
+
+Changing L6 alone would have fitted the figure worse (rms 0.030 mm, g +0.015 mm on axis and +0.085 mm at full pupil), because the errors of the two previous rows partly cancelled. The two labels therefore change together. Both are catalog equivalents; neither identifies the production supplier.

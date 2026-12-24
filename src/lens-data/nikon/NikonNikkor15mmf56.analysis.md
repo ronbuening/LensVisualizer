@@ -85,7 +85,7 @@ This negative biconcave component is the front member of D1. Its rear face is th
 
 ### L7 — Biconvex Positive
 
-nd = 1.54800, νd = 45.9. Glass: LLF1 class — J-LLF1 (HIKARI) / LLF1 (SCHOTT) at 1.54814; coordinate-compatible catalog class, supplier unconfirmed. f = +16.70 mm.
+nd = 1.54800, νd = 45.9. Glass: LLF1 class — LLF1 (SCHOTT) at 1.54814 / 45.75, Δνd −0.15; coordinate-compatible catalog class, supplier unconfirmed. f = +16.70 mm.
 
 The positive biconvex rear member of D1 follows the strongly curved cemented interface. The different source index and dispersion coordinate are retained rather than replaced with a synthetic cement layer. No anomalous-dispersion or secondary-spectrum performance follows from the two Abbe values alone. [1, spherical reference table]
 
@@ -139,7 +139,7 @@ No glass is assigned a confirmed manufacturer or melt identity. The source provi
 |---|---:|---|---|
 | 1.44772 | 67.2 | L13 | Unmatched; no coordinate-compatible catalog glass |
 | 1.50976 | 63.4 | L14 | BK1 class (nearest BK1 SUMITA, Δnd ≈ +0.0003) |
-| 1.54800 | 45.9 | L7 | LLF1 class (J-LLF1 HIKARI / LLF1 SCHOTT) |
+| 1.54800 | 45.9 | L7 | LLF1 class (LLF1 SCHOTT, Δnd ≈ +0.0001, Δνd −0.15) |
 | 1.59160 | 58.2 | L10 | SK13/BaCD13 class (nearest BACD13 HOYA, Δnd ≈ +0.0002) |
 | 1.59483 | 35.6 | L9 | Nearest FF5 HOYA (Δnd ≈ −0.0021, Δνd −0.15); dispersion curve only |
 | 1.59508 | 35.6 | L11 | Nearest FF5 HOYA (Δnd ≈ −0.0024, Δνd −0.15); dispersion curve only |

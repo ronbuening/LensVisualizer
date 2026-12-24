@@ -22,7 +22,7 @@ The computed EFL is 21.02 mm, 0.10% above the nominal 21 mm, at f/3.4. The first
 | Element | Printed nd / νd | Catalog curve   | Focal length in air | Position                               |
 | ------- | --------------- | --------------- | ------------------: | -------------------------------------- |
 | L1      | 1.52249 / 59.64 | K5 (Sumita)     |           −21.51 mm | Front negative meniscus, S1–S2         |
-| L2      | 1.72372 / 38.09 | Unmatched       |           −24.97 mm | Front of triplet C1, S3–S4             |
+| L2      | 1.72372 / 38.09 | BASF51 (Schott) |           −24.97 mm | Front of triplet C1, S3–S4             |
 | L3      | 1.60729 / 49.25 | BAF5 (Hoya)     |             7.49 mm | Positive center of C1, S4–S5           |
 | L4      | 1.56013 / 47.03 | FEL3 (Hoya)     |           −15.30 mm | Iris-side negative member of C1, S5–S6 |
 | L5      | 1.56732 / 42.82 | S-TIL26 (Ohara) |           −11.97 mm | Iris-side negative member of C2, S7–S8 |
@@ -34,7 +34,7 @@ Element focal lengths describe each element in air; they do not separate its abe
 
 ## Glass identification
 
-The glass values use the patent's yellow d line; exact catalog matches confirm the helium d line (587.6 nm). The patent prints only “(gelbe) d-Linie”. Seven catalog curves differ from the printed values by at most 5×10⁻⁶ in nd and 0.0869 in νd. These matches supply dispersion curves without proving the historical supplier or melt. L2 remains unmatched. The German table prints νd = 42.82 for L5; the US family claim prints 42.32. The German value is retained. [1, 5]
+The glass values use the patent's yellow d line; exact catalog matches confirm the helium d line (587.6 nm). The patent prints only “(gelbe) d-Linie”. The eight catalog curves differ from the printed values by at most 8×10⁻⁶ in nd and 0.0869 in νd. These matches supply dispersion curves without proving the historical supplier or melt. L2's curve is that of BaSF51, a discontinued Schott barium dense flint. The German table prints νd = 42.82 for L5; the US family claim prints 42.32. The German value is retained. [1, 5]
 
 ## Focus mechanism and conjugates
 

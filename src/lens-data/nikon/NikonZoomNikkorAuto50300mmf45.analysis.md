@@ -127,7 +127,7 @@ L9 is the convergent member of the final cemented pair in component III.
 
 ### L10 — Negative Meniscus, rear member of D3
 
-**nd = 1.79504, νd = 28.4. Glass: 795284 — high-index flint (J-LAFH3 coordinate-compatible dispersion proxy; supplier unresolved). f = −80.137 mm.**
+**nd = 1.79504, νd = 28.4. Glass: LAF9 (SCHOTT, discontinued) — high-index flint, coordinate-compatible dispersion proxy; supplier unresolved. f = −80.137 mm.**
 
 L10 is the divergent member of D3. The verified net focal length of L9+L10 is **+184.612 mm**. Together with L7 and L8, the complete component has +52.145796 mm focal length.
 
@@ -209,7 +209,7 @@ The patent is vendor-silent. It provides only d-line refractive indices and Abbe
 | 691548 — LAK9/LAL9 coordinate class | 1.69100 | 54.8 | L4 |
 | 728283 — SF10 coordinate class | 1.72825 | 28.3 | L6 |
 | 620603 — SK16/BSM16 coordinate class | 1.62041 | 60.3 | L9, L20 |
-| 795284 — J-LAFH3 spectral proxy | 1.79504 | 28.4 | L10 |
+| 795284 — LAF9 (SCHOTT, discontinued) spectral proxy | 1.79504 | 28.4 | L10 |
 | 624470 — barium-flint / mid-dispersion coordinate class | 1.62374 | 47.0 | L13 |
 | 741277 — E-FD13 spectral proxy | 1.74077 | 27.7 | L14 |
 | 664359 — BASF2 coordinate class | 1.66446 | 35.9 | L15 |
@@ -290,7 +290,7 @@ The integration review below adds project type checking, validation, runtime gla
 
 ## Integration Review — 2026-09-13 UTC
 
-US3481666.pdf pp. 1–3 were reviewed, including Fig. 2 at 600 dpi. Fig. 2 illustrates the 14-element f/1.4 example, not the selected 20-element f/4.5 Example 3. Its rims must not be transferred to this prescription. The validated ray-envelope SDs are retained; the patent does not provide an exact Example 3 silhouette for numerical refinement. J-LAFH3 and E-FD13 provide compatible spectral proxies for 795284 and 741277 (Δnd ≈ 0; Δνd ≈ +0.292 and +0.060). Coverage rises from 18/20 to 20/20. The Zoom-Nikkor Auto display name is retained.
+US3481666.pdf pp. 1–3 were reviewed, including Fig. 2 at 600 dpi. Fig. 2 illustrates the 14-element f/1.4 example, not the selected 20-element f/4.5 Example 3. Its rims must not be transferred to this prescription. The validated ray-envelope SDs are retained; the patent does not provide an exact Example 3 silhouette for numerical refinement. LAF9 and E-FD13 provide compatible spectral proxies for 795284 and 741277 (Δnd ≈ 0; Δνd ≈ −0.007 and +0.060). All 20 elements resolve to a catalog curve. The Zoom-Nikkor Auto display name is retained.
 
 The optical prescriptions, stop calibration, and source focus/zoom states are preserved. Surface validation, image-circle screening, and the shared render-diagnostics corpus were run during integration. Catalog proxies preserve patent nd/νd and do not identify the historical supplier, melt, or anomalous partial dispersion.
 
