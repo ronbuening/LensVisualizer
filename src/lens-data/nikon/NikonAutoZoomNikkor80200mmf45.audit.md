@@ -67,3 +67,13 @@ catalog metadata and close focus remains unmodeled, as disclosed in the data and
 - Axial colour at the paraxial focus: at 80 mm F from d −0.095 → −0.107 mm and g 0.069 → 0.061 mm; at 200 mm C 0.234 → 0.251 mm, F −0.113 → −0.144 mm and g 0.175 → 0.153 mm. All moves are below 0.02 % of the focal length.
 - The patent draws g-line lateral colour in Figure 4 (PDF p. 2) on a ±0.1 scale. The two curves differ there by 0.004 mm or less, which is less than the figure can show. With either row the model's lateral colour at 80 mm and 15.11° is about 0.11 mm, where the figure draws nearly zero. No axial colour is drawn.
 - The label is a catalog equivalent; the production supplier stays unspecified.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US3615125.pdf`, Example 1, PDF page 4.
+- The source prints only the two ends: f = 80~200.3 mm with d5 = 1.33~39.58, d10 = 39.40~1.04 and d13 = 10.88~10.99
+  mm. The file matches both; the claim table on PDF pages 5-6 repeats them.
+- The 126.4 mm station is not tabulated. The figures plot aberrations there, but no spacing row is printed; the file
+  solves D5, D10 and D13 for the focal length, image distance and constant sum.
+- `published` is now `true` at 80 and 200.3 mm and `false` at 126.4 mm; the file gave no answer before. No optical
+  value changed.
