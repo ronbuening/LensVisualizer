@@ -109,7 +109,7 @@ The patent states no field angle. Cavina gives 65° on the diagonal and a 57 × 
 
 ## Production History
 
-Zeiss's article dates the section to 1954. It says that Oberkochen had worked on such lenses since the end of 1952, and that a revised version of 1956 was later scaled down for the 35 mm f/4 Distagon of the Contarex. Cavina dates the lens itself to 1953 and says that about 2,200 were made in four years, until the 500C and its new 60 mm f/5.6 Distagon arrived in 1957.
+Zeiss's article dates the section to 1954. It says that Oberkochen had worked on such lenses since the end of 1952, and that a revised version of 1956 was later scaled down for the 35 mm f/4 Distagon of the Contarex. Cavina dates the lens to 1953 in one article and its design to 1954 in the other. He says that about 2,200 were made in four years, until the 500C and its new 60 mm f/5.6 Distagon arrived in 1957.
 
 According to Cavina, the aperture ring runs from f/5.6 to f/22, and the front mount has a 54 × 0.75 mm internal thread and takes a 57 mm push-on cap. No source consulted here gives a filter size or the number of iris blades.
 
@@ -119,4 +119,4 @@ According to Cavina, the aperture ring runs from f/5.6 to f/22, and the front mo
 - DE 947750 C, German member of the family with the same two examples. [Google Patents](https://patents.google.com/patent/DE947750C/de)
 - H. H. Nasse, _From the series of articles on lens names: Distagon, Biogon and Hologon_, Carl Zeiss AG, December 2011, pp. 3–4: lens section, date and origin of the Distagon. [PDF](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-lens-names-distagon-biogon-hologon.pdf)
 - Marco Cavina, article on the first Hasselblad lenses: designer, 50 cm close focus, mechanical section and MTF chart. [Page](https://www.marcocavina.com/articoli_fotografici/Hasselblad_first_lenses/00_pag.htm)
-- Marco Cavina, article on the 60 mm f/5.6 Distagon for the Hasselblad F cameras, NOC Sensei: patent filing, measured focal length, production, aperture range, front mount, field, distortion and vignetting. [Page](https://www.nocsensei.com/camera/tecnica/marco-cavina/marcocavina/zeiss-hasselblad-60mm-156-f/)
+- Marco Cavina, article on the 60 mm f/5.6 Distagon for the Hasselblad F cameras, NOC Sensei: patent filing, date of the MTF measurement, measured focal length, production, aperture range, front mount, field, distortion and vignetting. [Page](https://www.nocsensei.com/camera/tecnica/marco-cavina/marcocavina/zeiss-hasselblad-60mm-156-f/)

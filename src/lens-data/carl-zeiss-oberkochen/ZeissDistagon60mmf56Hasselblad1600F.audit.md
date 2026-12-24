@@ -68,7 +68,7 @@ The two examples fit Zeiss's section equally well. The table compares the ten le
 
 Example I is one of two equally likely published versions, and neither is the drawn lens exactly.
 
-- **For Example II:** a geometrical MTF calculated over the visible spectrum with estimated dispersion differs from Zeiss's chart of 30 July 1979 by 5.1 percentage points RMS, against 7.8 for Example I. [Chart, reproduced by Cavina](https://www.marcocavina.com/articoli_fotografici/Hasselblad_first_lenses/00_pag.htm)
+- **For Example II:** a geometrical MTF calculated over the visible spectrum with estimated dispersion differs from Zeiss's chart of 30 July 1979 by 5.1 percentage points RMS, against 7.8 for Example I. [Chart, reproduced by Cavina](https://www.marcocavina.com/articoli_fotografici/Hasselblad_first_lenses/00_pag.htm) · [its date](https://www.nocsensei.com/camera/tecnica/marco-cavina/marcocavina/zeiss-hasselblad-60mm-156-f/)
 - **For Example I:** Cavina prints its values beside his drawing of the lens and says that the fourth element used a glass of the BaSF51 type, which is closer to Example I's νd of 38.0 than to Example II's 29.3. He gives no source for either.
 
 The mount, the 6 × 6 cm format, the f/5.6 to f/22 range and the 0.5 m close focus belong to the production lens. Cavina gives 50 cm from the film plane in one article and 1 m or 20 inches in the other. The distance scale in the mechanical section ends at 0.5.
@@ -87,4 +87,4 @@ The mount, the 6 × 6 cm format, the f/5.6 to f/22 range and the 0.5 m close foc
 - How does the lens focus? No source consulted here describes the movement.
 - What are the filter size and the number of iris blades? Cavina gives a 54 × 0.75 mm internal front thread and a 57 mm push-on cap, but no filter size.
 - Which glass was used for LV? No catalog glass matches its printed pair closely.
-- Was the lens introduced in 1953, as Cavina writes, or in 1954, the date on Zeiss's section?
+- Was the lens introduced in 1953 or 1954? One of Cavina's articles gives 1953 and the other dates the design to 1954, the year on Zeiss's section.
