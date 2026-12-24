@@ -323,9 +323,9 @@ const LENS_DATA = {
      * Exact modeled/patent f-numbers control pupil and stop geometry at each published zoom state.
      */
     stations: [
-      { focalLengthMm: 24.72, nominalFNumber: 4.11, label: "Wide" },
-      { focalLengthMm: 66.67, nominalFNumber: 6.18 },
-      { focalLengthMm: 101.85, nominalFNumber: 7.31, label: "Tele" },
+      { focalLengthMm: 24.72, nominalFNumber: 4.11, published: true, label: "Wide" },
+      { focalLengthMm: 66.67, nominalFNumber: 6.18, published: true },
+      { focalLengthMm: 101.85, nominalFNumber: 7.31, published: true, label: "Tele" },
     ],
   },
 

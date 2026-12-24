@@ -123,3 +123,10 @@ At current iris, 260 fixed-angle fields of 193 samples retain all axial 193. Sou
 Preserve the actual September 23 and October 30 patent/shape review dates above. This is a rear-plate dispersion-source follow-up only. US 2024/0329367 A1, First Numerical Example (normalized Numerical Example 1), PDF page 18 / printed 6, paragraph 0083, surfaces 29–30, retains GB 1.54400/66.3; paragraph 0080 explicitly defines d/F/C, and paragraph 0081 calls the medium a glass block. A polymer curve is therefore not adopted. The official HOYA CM500 sheet (October 2020, page 1) prints n(500 nm) = 1.544 and n(600 nm) = 1.539, not source nd = 1.544, and provides neither a d-line Abbe pair nor dispersion coefficients. Its similar number at a different wavelength is rejected as material/dispersion evidence. The current catalog contains no compatible row for 1.54400/66.3. GB remains Unmatched with its published pair and physical 2.00 mm thickness / 1.09 mm rear gap unchanged. No filter chemistry, source partial, per-lens curve, shape or control is invented.
 
 Source: [official HOYA CM500 optical-property sheet](https://www.hoyacandeo.co.jp/english/products/eo_pdf/CM500.pdf). Its sparse wavelength indices are not converted into an invented dispersion fit.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20240329367A1.pdf`, Numerical Example 1, PDF pages 18-19.
+- The source tabulates all three infinity states. The focal lengths match (28.8 / 49 / 67.9 mm).
+- The zoom gaps after S2, S9, S16, S19, S23, S25 and S28 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

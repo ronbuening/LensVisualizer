@@ -69,3 +69,10 @@ The iris-adjacent probe tests possible redundancy. No second diameter is establi
 Wide-open exact traces at 0 mm after STO give peak sampled axial / all-field radii of 4.45 / 4.45 mm.
 Illustrative circular limits of 4.58 / 4.81 mm reject at most 0.0% / 0.0% of otherwise passing off-axis cells
 on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2025050505A.pdf`, Numerical Example 5, PDF page 14.
+- The source tabulates all three infinity states. The focal lengths match (14.41 / 20.03 / 29.35 mm).
+- The zoom gaps after S7, S16 and S20A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
