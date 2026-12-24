@@ -11,18 +11,18 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1385** lenses scanned
-- **1358** visible lenses scanned
-- **872** lenses fully covered by trusted chromatic data
-- **865** visible lenses fully covered by trusted chromatic data
-- **863** lenses fully covered by strict Sellmeier data
-- **856** visible lenses fully covered by strict Sellmeier data
+- **1388** lenses scanned
+- **1361** visible lenses scanned
+- **874** lenses fully covered by trusted chromatic data
+- **867** visible lenses fully covered by trusted chromatic data
+- **865** lenses fully covered by strict Sellmeier data
+- **858** visible lenses fully covered by strict Sellmeier data
 - **9** lenses fully covered only after measured line-index data
 - **9** visible lenses fully covered only after measured line-index data
-- **13212 / 14591** non-air surfaces use strict catalog Sellmeier data
+- **13229 / 14621** non-air surfaces use strict catalog Sellmeier data
 - **90.5%** strict Sellmeier surface coverage overall
-- **13227 / 14591** non-air surfaces use trusted chromatic data
-- **90.7%** trusted chromatic coverage overall
+- **13244 / 14621** non-air surfaces use trusted chromatic data
+- **90.6%** trusted chromatic coverage overall
 - **154 / 472** historical sodium D surfaces use name-verified catalog dispersion data
 - **279 / 355** native e-line surfaces use name-verified catalog Sellmeier data
 
@@ -832,6 +832,7 @@ Six-digit codes are not considered because their encoded coordinates are nd/νd.
 | [SONY FE 28-70mm f/3.5-5.6 OSS](../../src/lens-data/sony/SonyFE2870mmf3556.data.ts) | 9/9 | 9 | 9/9 |
 | [SONY FE 28mm f/2](../../src/lens-data/sony/SonyFE28mmf2.data.ts) | 9/9 | 9 | 9/9 |
 | [TAMRON 45.3mm f/2.8 MACRO (US 7,286,303 Design)](../../src/lens-data/tamron/TamronMacro45mmf28US7286303.data.ts) *(hidden)* | 9/9 | 9 | 9/9 |
+| [TOKINA AT-X 300 AF PRO 300mm f/2.8](../../src/lens-data/tokina/TokinaATX300AFPRO300mmf28.data.ts) | 9/9 | 9 | 9/9 |
 | [VOIGTLÄNDER APO-LANTHAR 180mm f/4 SL Close Focus](../../src/lens-data/voigtlander/VoigtlanderApoLanthar180mmf4.data.ts) | 9/9 | 9 | 9/9 |
 | [VOIGTLÄNDER MACRO APO-ULTRON 35mm f/2 X-Mount](../../src/lens-data/voigtlander/VoigtlanderMacroAPOUltron35mmf2X.data.ts) | 9/9 | 9 | 9/9 |
 | [VOIGTLÄNDER NOKTON 50mm f/1 Aspherical](../../src/lens-data/voigtlander/VoigtlanderNokton50f1.data.ts) | 9/9 | 9 | 9/9 |
@@ -870,6 +871,7 @@ Six-digit codes are not considered because their encoded coordinates are nd/νd.
 | [NIKON AF FISHEYE-NIKKOR 16mm f/2.8 D](../../src/lens-data/nikon/NikonAFFisheyeNikkor16mmf28D.data.ts) | 8/8 | 8 | 8/8 |
 | [NIKON AF MICRO-NIKKOR 60mm f/2.8 D](../../src/lens-data/nikon/NikonAFMicroNikkor60mmf28D.data.ts) | 8/8 | 8 | 8/8 |
 | [NIKON AF ZOOM-NIKKOR 28-80mm f/3.5-5.6 D](../../src/lens-data/nikon/NikonAFZoomNikkor2880mmf3556.data.ts) | 8/8 | 8 | 8/8 |
+| [NIKON AF ZOOM-NIKKOR 35-70mm f/3.3-4.5](../../src/lens-data/nikon/NikonAFZoomNikkor3570mmf3345.data.ts) | 8/8 | 8 | 8/8 |
 | [NIKON AI NIKKOR 28mm f/2.8 S](../../src/lens-data/nikon/NikonAINikkor28mmf28S.data.ts) | 8/8 | 8 | 8/8 |
 | [NIKON NIKKOR-O 2.1cm f/4](../../src/lens-data/nikon/NikonNikkorO21mmf4.data.ts) | 8/8 | 8 | 8/8 |
 | [NIKON PC-NIKKOR 35mm f/2.8](../../src/lens-data/nikon/NikonPCNikkor35mmf28.data.ts) | 8/8 | 8 | 8/8 |
@@ -1726,6 +1728,7 @@ Fully strict and line-index-complete trusted lenses are listed above; this table
 | 502 | [LEICA NOCTILUX-M 35mm f/1.2 ASPH.](../../src/lens-data/leica/LeicaNoctiluxM35mmf12ASPH.data.ts) | 0.0% | 0.0% | 0/10 | 0/10 | 10 | abbe: 10 |
 | 503 | [VILTROX AF 23mm f/1.4](../../src/lens-data/viltrox/ViltroxAF23mmf14E.data.ts) | 0.0% | 0.0% | 0/11 | 0/11 | 11 | abbe: 11 |
 | 504 | [VILTROX MF 20mm f/1.8](../../src/lens-data/viltrox/ViltroxMF20mmf18FE.data.ts) | 0.0% | 0.0% | 0/12 | 0/12 | 12 | abbe: 12 |
+| 505 | [NIKON AF ZOOM-NIKKOR 35-105mm f/3.5-4.5 D IF](../../src/lens-data/nikon/NikonAFZoomNikkor35105mmf3545DIF.data.ts) | 0.0% | 0.0% | 0/13 | 0/13 | 13 | abbe: 13 |
 
 ## Missing Surface Details
 
@@ -5487,4 +5490,18 @@ Incomplete visible lenses, still ordered by descending trusted chromatic complet
 | 13 | Element 7 | abbe | `Unmatched (low-dispersion crown; rounded patent coordinates)` | Explicit unmatched/proprietary annotation |
 | 14 | Element 8 | abbe | `Unmatched (dense flint; rounded patent coordinates)` | Explicit unmatched/proprietary annotation |
 | ... | ... | ... | ... | 4 more missing surfaces |
+
+### [NIKON AF ZOOM-NIKKOR 35-105mm f/3.5-4.5 D IF](../../src/lens-data/nikon/NikonAFZoomNikkor35105mmf3545DIF.data.ts) - 0.0% trusted (0/13); 0.0% Sellmeier (0/13) - US 5,337,187
+
+| Surface | Element | Runtime quality | Glass annotation | Reason |
+|---|---|---|---|---|
+| 1 | Element 1 | abbe | `Unmatched (nd 1.86074 / νd 23.0)` | Explicit unmatched/proprietary annotation |
+| 2 | Element 2 | abbe | `Unmatched (nd 1.5186 / νd 70.1)` | Explicit unmatched/proprietary annotation |
+| 4 | Element 3 | abbe | `Unmatched (nd 1.6516 / νd 58.5)` | Explicit unmatched/proprietary annotation |
+| 6A | Element 4 | abbe | `Unmatched (nd 1.67025 / νd 57.6)` | Explicit unmatched/proprietary annotation |
+| 8 | Element 5 | abbe | `Unmatched (nd 1.7481 / νd 52.3)` | Explicit unmatched/proprietary annotation |
+| 9 | Element 6 | abbe | `Unmatched (nd 1.86074 / νd 23.0)` | Explicit unmatched/proprietary annotation |
+| 11 | Element 7 | abbe | `Unmatched (nd 1.80458 / νd 25.5)` | Explicit unmatched/proprietary annotation |
+| 14 | Element 8 | abbe | `Unmatched (nd 1.5186 / νd 70.1)` | Explicit unmatched/proprietary annotation |
+| ... | ... | ... | ... | 5 more missing surfaces |
 
