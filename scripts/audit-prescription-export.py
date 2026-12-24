@@ -1,12 +1,16 @@
-"""Reads exported prescriptions back with optiland and compares them with the rays Surface & Stop traced.
+"""Reads exported prescriptions back with optiland and compares them with what Surface & Stop wrote and traced.
 
-    python check_roundtrip.py <out-dir> [--shard=i/n] [--formats=zmx,seq,len] [lens-key ...]
+Run by scripts/audit-prescription-export.mjs, which writes the files; by hand:
 
-Needs optiland (checked at a9e544a2, 0.7.0). Two readers are extended here, and only here, because optiland lacks them:
-CODE V private catalogues (PRV ... END) and Zemax extended aspheres (XASPHERE, XOSPHERE).
+    python audit-prescription-export.py <folder> [--shard=i/n] [--formats=zmx,seq,len,csv] [lens-key ...]
+
+Checked against optiland a9e544a2. Two readers are extended here, and only here, because optiland lacks them:
+CODE V private catalogues (PRV ... END) and Zemax extended aspheres (XASPHERE, XOSPHERE). For those two the check rests
+on this repository's reading of the vendors' manuals.
 Prints one JSON object: per format the files read, failures, and the largest differences.
 """
 
+import csv
 import json
 import math
 import re
@@ -25,7 +29,18 @@ from optiland.fileio.zemax.reader.parser import ZemaxDataParser  # noqa: E402
 from optiland.materials import IdealMaterial  # noqa: E402
 from optiland.rays import RealRays  # noqa: E402
 
-LIMITS = {"image_mm": 1e-6, "index": 1e-7, "position_mm": 1e-9, "aperture_mm": 1e-9}
+D_LINE_NM = 587.5618
+# Lengths in mm; the pupil and the focal length as a share of their own size.
+LIMITS = {
+    "image_mm": 1e-6,
+    "index": 1e-7,
+    "position_mm": 1e-9,
+    "aperture_mm": 1e-9,
+    "object_mm": 1e-9,
+    "pupil_share": 1e-6,
+    "focal_share": 1e-6,
+}
+CSV_LIMITS = {"value": 0.0, "index": 1e-8}
 
 
 def load_seq(path):
@@ -33,12 +48,12 @@ def load_seq(path):
     text = Path(path).read_text(encoding="ascii")
     block = re.search(r"^PRV\s*$(.*?)^END\s*$", text, re.M | re.S).group(1)
     waves = [float(v) for v in re.search(r"PWL(.*)", block).group(1).split()]
-    d_line = int(re.search(r"^REF (\d+)", text, re.M).group(1)) - 1
+    primary = int(re.search(r"^REF (\d+)", text, re.M).group(1)) - 1
     table = {
         name: [float(v) for v in row.split("!")[0].split()] for name, row in re.findall(r"^\s*'(\w+)'(.*)$", block, re.M)
     }
     original = CodeVDataParser._parse_glass
-    CodeVDataParser._parse_glass = lambda self, token: IdealMaterial(n=table[token.strip("'")][d_line])
+    CodeVDataParser._parse_glass = lambda self, token: IdealMaterial(n=table[token.strip("'")][primary])
     try:
         optic = load_codev_file(str(path))
     finally:
@@ -49,6 +64,8 @@ def load_seq(path):
 
 
 def load_zmx(path):
+    """Zemax: optiland's reader, with XDAT rows turned into the odd or even asphere they describe."""
+
     def read_xdat(self, data):
         self._current_surf_data.setdefault("xdat", {})[int(data[1])] = float(data[2])
 
@@ -86,6 +103,14 @@ def load_len(path):
 READERS = {"zmx": load_zmx, "seq": load_seq, "len": load_len}
 
 
+def scalar(value):
+    return float(np.asarray(value).ravel()[0])
+
+
+def share(got, want):
+    return abs(got - want) / abs(want)
+
+
 def compare(optic, tables, ref, kind):
     """The largest difference of each quantity between what was read back and what was exported."""
     worst = dict.fromkeys(LIMITS, 0.0)
@@ -94,7 +119,8 @@ def compare(optic, tables, ref, kind):
     if len(got) != len(want):
         raise ValueError(f"{len(got)} surfaces read, {len(want)} written")
     # A Zemax model glass is each program's own fit away from d, so a .zmx is held to d; OSLO and CODE V state every line.
-    rays_nm = 587.5618 if kind == "zmx" else ref["linesNm"][0]
+    primary_nm = ref["linesNm"][0]
+    rays_nm = D_LINE_NM if kind == "zmx" else primary_nm
     lines = range(3) if kind == "len" else range(1)
     z = 0.0
     for i, (surface, row) in enumerate(zip(got, want, strict=True)):
@@ -106,14 +132,26 @@ def compare(optic, tables, ref, kind):
             raise ValueError(f"stop flag differs at {row['label']}")
         if row["clips"] and surface.aperture is not None:
             worst["aperture_mm"] = max(worst["aperture_mm"], abs(float(surface.aperture.r_max) - row["semiDiameter"]))
+        medium = row["medium"]
         for line in lines:
-            stated = row["indexD"] if kind == "zmx" else row["indices"] and row["indices"][line]
-            n, nm = stated or 1.0, rays_nm if kind == "zmx" else ref["linesNm"][line]
-            read = float(np.asarray(surface.material_post.n(nm / 1000)).ravel()[0])
-            worst["index"] = max(worst["index"], abs(read - n))
-        if tables is not None and row["indices"]:
+            stated = medium and (medium["modelIndices"][0] if kind == "zmx" else medium["indices"][line])
+            nm = rays_nm if kind == "zmx" else ref["linesNm"][line]
+            read = scalar(surface.material_post.n(nm / 1000))
+            worst["index"] = max(worst["index"], abs(read - (stated or 1.0)))
+        if tables is not None and medium:
             for line, nm in enumerate(ref["linesNm"]):
-                worst["index"] = max(worst["index"], abs(tables[i][nm] - row["indices"][line]))
+                worst["index"] = max(worst["index"], abs(tables[i][nm] - medium["indices"][line]))
+    worst["position_mm"] = max(worst["position_mm"], abs(float(optic.surfaces[-1].geometry.cs.z) - z))
+    # The object, and the first-order numbers optiland derives from the file: a floating stop, EPD or EBR gives a pupil.
+    distance = ref["objectDistanceMm"]
+    if bool(optic.object_surface.is_infinite) != (distance is None):
+        raise ValueError("one object is at infinity and the other is not")
+    if distance is not None:
+        worst["object_mm"] = abs(float(optic.object_surface.geometry.cs.z) + distance)
+    if kind != "zmx" or primary_nm == D_LINE_NM:
+        # optiland gives an inverted pupil, which some macro lenses have at close focus, a negative diameter.
+        worst["pupil_share"] = share(abs(scalar(optic.paraxial.EPD())), ref["entrancePupilDiameterMm"])
+        worst["focal_share"] = share(scalar(optic.paraxial.f2()), ref["focalLengthMm"])
     rays = ref["raysD" if kind == "zmx" else "rays"]
     if rays:
         columns = np.array([r["origin"] + r["direction"] for r in rays]).T
@@ -125,33 +163,70 @@ def compare(optic, tables, ref, kind):
     return worst
 
 
+def compare_csv(path, ref):
+    """Reads the table as a spreadsheet would and compares every cell with the exported surface."""
+    raw = path.read_bytes()
+    if not raw.startswith(b"\xef\xbb\xbf"):
+        raise ValueError("no byte-order mark")
+    rows = list(csv.reader(raw.decode("utf-8-sig").splitlines()))
+    first = next(i for i, row in enumerate(rows) if not row[0].startswith("#"))
+    heading, table = rows[first], rows[first + 1 :]
+    want = ref["surfaces"]
+    if len(table) != len(want):
+        raise ValueError(f"{len(table)} surfaces read, {len(want)} written")
+    worst = dict.fromkeys(CSV_LIMITS, 0.0)
+    for cells, row in zip(table, want, strict=True):
+        got = dict(zip(heading, cells, strict=True))
+        terms = {f"A{term['power']}": term["coefficient"] for term in row["terms"]}
+        if set(terms) - set(heading):
+            raise ValueError(f"no column for {sorted(set(terms) - set(heading))}")
+        numbers = {
+            "radius_mm": math.inf if row["radius"] is None else row["radius"],
+            "thickness_mm": row["thickness"],
+            **({"clear_semi_diameter_mm": row["semiDiameter"]} if row["clips"] else {}),
+            **({"K": row["conic"]} if row["conic"] else {}),
+            **terms,
+        }
+        for column, value in numbers.items():
+            if float(got[column]) != value:
+                worst["value"] = max(worst["value"], abs(float(got[column]) - value))
+        empty = {"K", *(h for h in heading if re.fullmatch(r"A\d+", h))} - set(numbers)
+        if any(got.get(column) for column in empty) or (got["clear_semi_diameter_mm"] and not row["clips"]):
+            raise ValueError(f"a value the surface does not have at {row['label']}")
+        if got["surface"] != row["label"] or (got["stop"] == "yes") != row["isStop"]:
+            raise ValueError(f"label or stop differs at {row['label']}")
+        worst["index"] = max(worst["index"], abs(float(got["n_primary"]) - row["statedIndex"]))
+    return worst
+
+
 def main():
     folder = Path(sys.argv[1])
     options = dict(a[2:].split("=") for a in sys.argv[2:] if a.startswith("--"))
     keys = [a for a in sys.argv[2:] if not a.startswith("--")]
     shard, shards = (int(v) for v in options.get("shard", "0/1").split("/"))
-    refs = [folder / f"{k}.ref.json" for k in keys] or sorted(folder.glob("*.ref.json"))[shard::shards]
+    refs = sorted(p for p in folder.glob("*.ref.json") if not keys or p.name.removesuffix(".ref.json") in keys)
     report = {}
-    for kind in options.get("formats", "zmx,seq,len").split(","):
-        entry = report[kind] = {"files": 0, "withoutRays": 0, "worst": dict.fromkeys(LIMITS, 0.0), "failed": {}}
-        for path in refs:
+    for kind in options.get("formats", "zmx,seq,len,csv").split(","):
+        limits = CSV_LIMITS if kind == "csv" else LIMITS
+        entry = report[kind] = {"files": 0, "withoutRays": 0, "worst": dict.fromkeys(limits, 0.0), "failed": {}}
+        for path in refs[shard::shards]:
             ref = json.loads(path.read_text())
             source = folder / f"{ref['key']}.{kind}"
             if not source.exists():
                 continue
             entry["files"] += 1
-            entry["withoutRays"] += not ref["rays"]
+            entry["withoutRays"] += kind != "csv" and not ref["rays"]
             try:
-                worst = compare(*READERS[kind](source), ref, kind)
+                worst = compare_csv(source, ref) if kind == "csv" else compare(*READERS[kind](source), ref, kind)
             except Exception as error:  # noqa: BLE001 - every failure is a row of the report
                 entry["failed"][ref["key"]] = f"{type(error).__name__}: {error}"[:200]
                 continue
-            over = {k: v for k, v in worst.items() if not v <= LIMITS[k]}
+            over = {k: v for k, v in worst.items() if not v <= limits[k]}
             if over:
                 entry["failed"][ref["key"]] = over
             else:
                 entry["worst"] = {k: max(v, entry["worst"][k]) for k, v in worst.items()}
-    print(json.dumps(report, indent=1))
+    print(json.dumps(report))
 
 
 main()

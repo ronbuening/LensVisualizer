@@ -66,6 +66,9 @@ const runtimeInputs: Record<string, Record<string, { pattern?: string; generated
   "scripts/audit-rim-cut-probe.mjs": {
     "resolve(dataFile)": { pattern: "src/lens-data/**/*.data.ts", reason: "required CLI data path" },
   },
+  "scripts/audit-prescription-export.mjs": {
+    file: { pattern: "src/lens-data/**/*.data.ts", reason: "catalog walk" },
+  },
   "scripts/audit-mtf.mjs": {
     'resolve("src/lens-data", file)': { pattern: "src/lens-data/**/*.data.ts", reason: "catalog walk" },
   },

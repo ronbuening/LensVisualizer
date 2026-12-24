@@ -54,6 +54,7 @@ npm run audit:image-circle          # semi-diameters that cannot cover their own
 npm run audit:mtf-weighting         # Geometric magnitude/complex gaps, diffraction weight sensitivity and gated reference
 npm run audit:mtf-drift             # Opt-in MTF numerical signature check; --update replaces the baseline
 npm run audit:patent-figure         # measure a patent cross-section against a lens data file
+npm run audit:prescription-export   # Every exported file read back by optiland and ray-traced; needs Python, see the script header
 npm run audit:surface               # aspheric domain scan + validator with trial semi-diameters
 npm run audit:rim-cut-probe         # dense grid check of a lens's inferred rim cuts against its beams
 npm run benchmark:optics-rendering  # On-demand optics/render benchmark; --heavy and --memory select focused runs (not part of build or test)
