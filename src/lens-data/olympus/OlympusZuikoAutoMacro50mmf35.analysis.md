@@ -23,7 +23,7 @@ The evidence that this is the design of Olympus's 50 mm f/3.5 macro is strong:
 
 The drawing cannot separate the two embodiments. Embodiment 2 also fits to 0.10 mm RMS, with a largest difference of 0.18 mm, and the positions can only be read to about 0.11 mm. Embodiment 1 is used because only it prints the floated state. No Olympus document consulted names the patent, so small production changes cannot be ruled out.
 
-Sources disagree on the year of introduction. Alan Wood gives 1972, and Phillip Reeve gives 1973. The lens stops down to f/22, focuses to 0.23 m and reaches 1:2, covering 48 × 72 mm. It takes 49 mm filters, has six aperture blades and weighs 200 g. The single-coated and later multicoated versions share the same optics. (Olympus lens catalog, 1973, p. 34; Olympus sales information sheet, 1978) · [Alan Wood](https://alanwood.net/olympus/macro-lens-50-35.html) · [Phillip Reeve](https://phillipreeve.net/blog/review-olympus-om-zuiko-auto-macro-50mm-13-5/)
+Sources disagree on the year of introduction. Alan Wood gives 1972, and Phillip Reeve gives 1973. The lens stops down to f/22, focuses to 0.23 m and reaches 1:2, covering 48 × 72 mm. It takes 49 mm filters and weighs 200 g. The Olympus documents consulted do not give a blade count, and Wood and Reeve both give six. The single-coated and later multicoated versions share the same optics. (Olympus lens catalog, 1973, p. 34; Olympus sales information sheet, 1978) · [Alan Wood](https://alanwood.net/olympus/macro-lens-50-35.html) · [Phillip Reeve](https://phillipreeve.net/blog/review-olympus-om-zuiko-auto-macro-50mm-13-5/)
 
 ## Optical Architecture
 
@@ -63,7 +63,7 @@ The two indices differ by only 0.0027, so the cemented face hardly bends d-line 
 
 nd = 1.76182, νd = 26.55. Glass: S-TIH14 equivalent (Ohara). f = −61.23 mm.
 
-L4 is the floating element. Its radii of −10.177 and −13.869 mm make it a thin, nearly concentric shell with its hollow side toward the iris. The patent gives it the main role in correcting astigmatism and the asymmetry of coma, and asks for a glass of high index and high dispersion. (Patent, column 3)
+L4 is the floating element. Its radii of −10.177 and −13.869 mm make it a thin, nearly concentric shell with its hollow side toward the iris. The patent gives it an important role in correcting astigmatism and the asymmetry of coma, and asks for a glass of high index and high dispersion. (Patent, column 3)
 
 ### L5 — Positive Meniscus, concave to the object
 
