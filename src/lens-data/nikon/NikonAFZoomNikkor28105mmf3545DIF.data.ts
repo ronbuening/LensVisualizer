@@ -23,11 +23,12 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * Clear radii are read from Figure 1, to about 0.1 mm. The rear curve of L21 (surface 8) ends at a drawn flat. The
  * figure draws the rims of four pairs touching: L21/L22, L23/L24, L1/L2 and L3/L4. Surfaces 12, 13, 23, 24, 28 and 29
- * stop just short of the contact, and a facing pair may take up 97.5% of its air gap, which L21 and L22 need as drawn.
+ * stop just short of the contact, each with a flat out to the drawn edge. A facing pair may take up 97.5% of its air gap,
+ * which L21 and L22 need as drawn.
  * The resin is drawn out to 13.93 mm but would run out of thickness at 13.75 mm, so surface 6A ends at 13.4 mm.
  *
  * Glass: L22, L2a and L4 (nd 1.796681), L24a (1.772789) and L24b (1.804581) have no exact catalog row. The nearest
- * glass is named for color only, because it keeps the g-line focus within about 0.03 mm of Figures 2–4.
+ * glass is named for color only, because it keeps the g-line focus within about 0.01 mm of Figures 2–4.
  */
 
 const LENS_DATA = {
@@ -171,7 +172,7 @@ const LENS_DATA = {
       vd: 49.45,
       indexReference: "d",
       focalLengthMm: -20.34,
-      glass: "S-LAH66 (OHARA), nearest catalog glass to nd 1.77279 / νd 49.45",
+      glass: "M-TAF1 (HOYA), nearest catalog glass to nd 1.77279 / νd 49.45",
       role: "Negative half of the rear cemented pair of G2.",
       cemented: "C3",
     },
@@ -328,8 +329,8 @@ const LENS_DATA = {
     { label: "9", R: -50.56575, d: 1.0, sd: 11.2, medium: 6 },
     { label: "10", R: 40.83988, d: 0.5, sd: 11.2 },
     { label: "11", R: 27.38145, d: 4.0, sd: 9.3, medium: 7 },
-    { label: "12", R: -39.38317, d: 1.6, sd: 8.8 },
-    { label: "13", R: -16.515, d: 1.1, sd: 8.8, medium: 8 },
+    { label: "12", R: -39.38317, d: 1.6, sd: 8.8, rimExtensionSd: 9.3 },
+    { label: "13", R: -16.515, d: 1.1, sd: 8.8, rimExtensionSd: 9.3, medium: 8 },
     { label: "14", R: 336.30779, d: 2.35, sd: 9.3, medium: 9 },
     { label: "15", R: -35.86929, sd: 9.3 },
     { label: "STO", R: "flat", d: 1.25 },
@@ -339,13 +340,13 @@ const LENS_DATA = {
     { label: "20", R: -23.70721, d: 1.5, sd: 11.1, medium: 12 },
     { label: "21", R: 138.45459, sd: 11.1 },
     { label: "22", R: 15.0479, d: 3.2, sd: 11, medium: 13 },
-    { label: "23", R: 17.07072, d: 1.3, sd: 9.8 },
-    { label: "24", R: 27.02352, d: 1.85, sd: 9.8, medium: 14 },
+    { label: "23", R: 17.07072, d: 1.3, sd: 9.8, rimExtensionSd: 11 },
+    { label: "24", R: 27.02352, d: 1.85, sd: 9.8, rimExtensionSd: 11, medium: 14 },
     { label: "25", R: 11.88653, d: 8.5, sd: 9.05, medium: 15 },
     { label: "26", R: -39.19592, d: 1.0, sd: 9.05 },
     { label: "27", R: -92.6264, d: 6.0, sd: 10.5, medium: 16 },
-    { label: "28", R: -19.29532, d: 1.2, sd: 10.3 },
-    { label: "29", R: -14.89949, d: 1.5, sd: 10.3, medium: 17 },
+    { label: "28", R: -19.29532, d: 1.2, sd: 10.3, rimExtensionSd: 10.5 },
+    { label: "29", R: -14.89949, d: 1.5, sd: 10.3, rimExtensionSd: 10.8, medium: 17 },
     { label: "30", R: -34.25972, sd: 10.8 },
   ],
 

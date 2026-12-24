@@ -89,7 +89,7 @@ This flint is the strong positive lens of G2. It offsets the color error and the
 
 ### L24a and L24b — cemented negative pair
 
-- **L24a, biconcave negative.** nd = 1.77279, νd = 49.5. Glass: no exact catalog glass, S-LAH66 (OHARA) used for color. f = −20.34 mm.
+- **L24a, biconcave negative.** nd = 1.77279, νd = 49.5. Glass: no exact catalog glass, M-TAF1 (HOYA) used for color. f = −20.34 mm.
 - **L24b, biconvex positive.** nd = 1.80458, νd = 25.5. Glass: no exact catalog glass, SF6 (Schott) used for color. f = +40.40 mm.
 
 The pair has a focal length of −44.9 mm. The two indices are close, so the cemented face acts mainly on color. That matters in a group that moves for both zooming and focusing.
@@ -147,7 +147,7 @@ The patent prints refractive indices and Abbe numbers for the d line and names n
 | J-BK7A (Hikari)    | 1.51680 | 64.1 | L2b          | exact   |
 | J-FK5 (Hikari)     | 1.48749 | 70.4 | L3           | exact   |
 | J-LASF017 (Hikari) | 1.79668 | 45.4 | L22, L2a, L4 | nearest |
-| S-LAH66 (OHARA)    | 1.77279 | 49.5 | L24a         | nearest |
+| M-TAF1 (HOYA)      | 1.77279 | 49.5 | L24a         | nearest |
 | SF6 (Schott)       | 1.80458 | 25.5 | L24b         | nearest |
 | none               | 1.84042 | 43.4 | L21          | none    |
 | none (resin)       | 1.49521 | 56.3 | L21 layer    | none    |
@@ -157,7 +157,7 @@ The nearest glasses lend only their dispersion. Every element is traced with its
 | g-line focus relative to d on the axis (mm) |  Wide | Middle |  Tele |
 | ------------------------------------------- | ----: | -----: | ----: |
 | Figures 2 to 4                              | −0.12 |  −0.05 | +0.16 |
-| Model                                       | −0.13 |  −0.06 | +0.13 |
+| Model                                       | −0.12 |  −0.05 | +0.16 |
 
 Nikon lists no ED glass in this lens. [Nikon Imaging Japan](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_28-105mm_f35-45d_if/)
 
@@ -241,7 +241,7 @@ The patent places the iris 1.25 mm ahead of L31, and it moves with G3. The radiu
 No lens diameter is printed. The model takes them from Figure 1, to about 0.1 mm. Three details follow from the drawing:
 
 - The rear curve of L21 ends at a radius of 9.36 mm, and a flat continues outward to 13.9 mm. The front rim of L22 nearly touches that flat.
-- L23 and L24, L1 and L2, and L3 and L4 are drawn touching at their rims. The model stops each pair just short of the contact.
+- L23 and L24, L1 and L2, and L3 and L4 are drawn touching at their rims. The model stops each pair of curves just short of the contact and continues with a flat to the drawn edge.
 - The resin is drawn to the full 13.9 mm edge of L21. With the printed shape it would run out of thickness at 13.75 mm, so the aspherical surface ends at 13.4 mm.
 
 Wide open at infinity, the share of the full beam that reaches the corner of the frame is about 44% at the wide end, 78% at 50 mm and 54% at the long end. The coma plots in the patent stop at a narrower beam than the drawn glass would pass, so the finished lens may be darker in the corners.
