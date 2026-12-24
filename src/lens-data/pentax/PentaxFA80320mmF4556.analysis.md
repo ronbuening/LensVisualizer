@@ -3,7 +3,7 @@
 ## Patent Reference and Design Identification
 
 **Patent:** JP H10-148758 A (特開平10-148758)\
-**Title:** 望遠ズームレンズ (*Telephoto zoom lens*)\
+**Title:** 望遠ズームレンズ (_Telephoto zoom lens_)\
 **Inventor:** Hiroyasu Ozaki\
 **Assignee:** Asahi Kogaku Kogyo Co., Ltd.\
 **Application Number:** JP H08-308513\
@@ -25,12 +25,12 @@ The lens takes 58 mm filters, stops down to f/32 at the wide end and f/38 at the
 
 All thirteen elements have spherical surfaces. They form four groups with positive, negative, positive and very weak positive power.
 
-| Group | Elements | Focal length (mm) | Movement from 82 to 310 mm |
-| --- | --- | ---: | --- |
-| G1 | L1–L3 | +150.07 | 61.5 mm toward the subject. It also moves for focusing. |
-| G2 | L4–L6 | −30.84 | None. The printed spacings hold it in place to 0.03 mm. |
-| G3 | L7–L10 | +43.78 | 22.4 mm toward the subject, together with the iris. |
-| G4 | L11–L13 | +3,406.6 | 22.2 mm toward the subject, by a slightly different path from G3. |
+| Group | Elements | Focal length (mm) | Movement from 82 to 310 mm                                        |
+| ----- | -------- | ----------------: | ----------------------------------------------------------------- |
+| G1    | L1–L3    |           +150.07 | 61.5 mm toward the subject. It also moves for focusing.           |
+| G2    | L4–L6    |            −30.84 | None. The printed spacings hold it in place to 0.03 mm.           |
+| G3    | L7–L10   |            +43.78 | 22.4 mm toward the subject, together with the iris.               |
+| G4    | L11–L13  |          +3,406.6 | 22.2 mm toward the subject, by a slightly different path from G3. |
 
 As the focal length rises, the gap between G1 and G2 opens from 4.87 to 66.39 mm and the gap between G2 and the iris closes from 24.29 to 1.90 mm. The lens grows from 172.5 to 234.0 mm, measured from the front vertex to the film. At the long end that is about three quarters of the focal length.
 
@@ -110,17 +110,17 @@ The doublet has a focal length of −59.51 mm and cancels almost all the power o
 
 The patent prints d-line values and names no glass or supplier. Ohara catalog glasses match all thirteen printed pairs, with differences of at most 0.000003 in nd and 0.04 in νd.
 
-| Catalog equivalent | nd | νd | Elements |
-| --- | ---: | ---: | --- |
-| Ohara S-FSL5 | 1.48749 | 70.2 | L1, L3, L8, L9 |
-| Ohara S-BSL7 | 1.51633 | 64.1 | L11 |
-| Ohara S-LAH66 | 1.77250 | 49.6 | L12 |
-| Ohara S-LAM54 | 1.75700 | 47.8 | L4 |
-| Ohara S-LAM52 | 1.72000 | 43.7 | L7 |
-| Ohara S-LAH55 | 1.83481 | 42.7 | L6 |
-| Ohara S-TIH11 | 1.78472 | 25.7 | L13 |
-| Ohara S-TIH6 | 1.80518 | 25.4 | L2, L10 |
-| Ohara S-NPH53 | 1.84666 | 23.9 | L5 |
+| Catalog equivalent |      nd |   νd | Elements       |
+| ------------------ | ------: | ---: | -------------- |
+| Ohara S-FSL5       | 1.48749 | 70.2 | L1, L3, L8, L9 |
+| Ohara S-BSL7       | 1.51633 | 64.1 | L11            |
+| Ohara S-LAH66      | 1.77250 | 49.6 | L12            |
+| Ohara S-LAM54      | 1.75700 | 47.8 | L4             |
+| Ohara S-LAM52      | 1.72000 | 43.7 | L7             |
+| Ohara S-LAH55      | 1.83481 | 42.7 | L6             |
+| Ohara S-TIH11      | 1.78472 | 25.7 | L13            |
+| Ohara S-TIH6       | 1.80518 | 25.4 | L2, L10        |
+| Ohara S-NPH53      | 1.84666 | 23.9 | L5             |
 
 Each group sets a dense flint against the dispersion of its other elements. In G1 and G3 the flint is the negative element and works against low-dispersion positives, joined in G3 by the higher-index L7. In G2 and G4 the negative elements are lanthanum glasses and the flint is their positive partner. Example 3 of the patent uses one extra-low-dispersion glass with νd = 81.6. Example 6 has none, and its highest Abbe number is 70.2.
 
@@ -133,10 +133,10 @@ G1 moves toward the subject for closer focus, and the iris and the other groups 
 The near positions in the model are therefore calculated. They place the subject 1.5 m from the film, Pentax's minimum distance, and hold the film plane fixed.
 
 | Focal length at infinity | G1–G2 gap, infinity | G1–G2 gap, 1.5 m (calculated) | Travel of G1 | Magnification at 1.5 m |
-| --- | ---: | ---: | ---: | ---: |
-| 82.43 mm | 4.87 mm | 24.26 mm | 19.39 mm | 0.071× |
-| 135.00 mm | 35.19 mm | 55.15 mm | 19.96 mm | 0.120× |
-| 309.99 mm | 66.39 mm | 86.95 mm | 20.56 mm | 0.283× |
+| ------------------------ | ------------------: | ----------------------------: | -----------: | ---------------------: |
+| 82.43 mm                 |             4.87 mm |                      24.26 mm |     19.39 mm |                 0.071× |
+| 135.00 mm                |            35.19 mm |                      55.15 mm |     19.96 mm |                 0.120× |
+| 309.99 mm                |            66.39 mm |                      86.95 mm |     20.56 mm |                 0.283× |
 
 The travel changes by only 1.2 mm over the whole range, the usual advantage of focusing with the front group of a zoom.
 
@@ -144,12 +144,12 @@ The travel changes by only 1.2 mm over the whole range, the usual advantage of f
 
 The patent states four conditions, and Table 7 lists the values of each example. Example 6 satisfies all four. The values recalculated from its prescription round to the printed ones.
 
-| Condition | Required range | Example 6 |
-| --- | --- | ---: |
-| (1) $X_3/X_1$ | $0.1 < X_3/X_1 < 0.5$ | 0.364 |
-| (2) $f_1/f_W$ | $1.5 < f_1/f_W < 2.2$ | 1.821 |
-| (3) $f_3/\lvert f_4 \rvert$ | $0 < f_3/\lvert f_4 \rvert < 0.7$ | 0.013 |
-| (4) $m_{4S}$ | $0 < m_{4S} < 1.0$ | 0.764 |
+| Condition                   | Required range                    | Example 6 |
+| --------------------------- | --------------------------------- | --------: |
+| (1) $X_3/X_1$               | $0.1 < X_3/X_1 < 0.5$             |     0.364 |
+| (2) $f_1/f_W$               | $1.5 < f_1/f_W < 2.2$             |     1.821 |
+| (3) $f_3/\lvert f_4 \rvert$ | $0 < f_3/\lvert f_4 \rvert < 0.7$ |     0.013 |
+| (4) $m_{4S}$                | $0 < m_{4S} < 1.0$                |     0.764 |
 
 - (1) compares the zoom movement of G3 with that of G1. Too much movement of G3 needs a wide gap ahead of it at the short end, which makes the lens longer. A small movement also keeps the exit pupil steady, which the patent wants for autofocus cameras. Too little leaves G2 to do all the zooming, and coma becomes hard to correct (¶0013).
 - (2) sets the focal length of G1 against the shortest focal length. A weaker G1 makes the lens large. A stronger one increases the change of aberrations with zooming and focusing and leaves too little room for the camera's mirror (¶0014).
@@ -160,15 +160,15 @@ The patent states four conditions, and Table 7 lists the values of each example.
 
 The radii, thicknesses, spacings, glass values, back focus and iris position are as printed, without scaling. The following values are not in the table:
 
-- **Clear radii.** They are measured on Figures 32, 34 and 36. Surfaces 7, 11, 14 and 16 are up to 0.2 mm larger than drawn, so that the printed f/5.7 beam passes at the long end. Surface 10 is 0.15 mm smaller than drawn and stays clear of L5.
+- **Clear radii.** They are measured on Figures 32, 34 and 36. Surfaces 7, 11, 14 and 16 are up to 0.2 mm larger than drawn, so that the printed f/5.7 beam passes at the long end. Surface 10 is 0.15 mm smaller than drawn and stays clear of L5. The concave front of L12 ends at a radius of 11.7 mm, and a flat continues outward to 13.25 mm, as in the figures.
 - **Corner light.** At full aperture the rims pass an estimated 63% of the beam at the corner of the frame at both 82 and 135 mm, and 46% at 310 mm. The figure is geometric and does not include the natural falloff.
 - **Zoom positions.** The 19 rows between the printed ones keep the film in place to 0.02 mm.
 - **Focus positions.** All rows nearer than infinity are calculated.
 
 ## Sources
 
-- Table 6, Table 7, Figures 32–37 and the description of the zoom and focus movements. [JP H10-148758 A, *Telephoto zoom lens*](https://patents.google.com/patent/JPH10148758A/ja)
-- The same example in English. [US 6,052,235 A, *Telephoto zoom lens*](https://patents.google.com/patent/US6052235A/en)
+- Table 6, Table 7, Figures 32–37 and the description of the zoom and focus movements. [JP H10-148758 A, _Telephoto zoom lens_](https://patents.google.com/patent/JPH10148758A/ja)
+- The same example in English. [US 6,052,235 A, _Telephoto zoom lens_](https://patents.google.com/patent/US6052235A/en)
 - Section drawing, construction, angles, smallest aperture, minimum focus, magnification, filter, dimensions and weight. [Ricoh Imaging, discontinued 35 mm lenses](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html)
 - Number of aperture blades. [All About Photographic Lenses, SMC Pentax-FA 80-320 mm](https://allphotolenses.com/lenses/item/c_1466.html)
 - Year. [PBase camera database, SMC P-FA 80-320mm](https://pbase.com/cameras/pentax/smc_pfa_80_320_f45_56)

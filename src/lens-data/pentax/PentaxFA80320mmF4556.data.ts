@@ -18,7 +18,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Clear radii are measured on Figs. 32, 34 and 36. Surfaces 7, 11, 14 and 16 are up to 0.2 mm larger than drawn, for the
  * printed f/5.7 axial beam at the long end. Surface 10 is 0.15 mm smaller than drawn. It keeps L6 clear of L5 across the
  * 3.15 mm air space, whose two curves take up 94% of it at that radius, so checks.gapSagFrac is 0.937. A smaller surface
- * 10 would cut the same f/5.7 beam.
+ * 10 would cut the same f/5.7 beam. The curve of surface 21 ends at 11.7 mm in a flat that runs out to 13.25 mm, as in
+ * all three figures.
  * The patent names no glasses. The labels are catalog equivalents of the printed values.
  */
 const LENS_DATA = {
@@ -44,7 +45,6 @@ const LENS_DATA = {
     example: { label: "Example 6", id: "6" },
     authors: ["Hiroyasu Ozaki"],
     assignees: ["Asahi Kogaku Kogyo Co., Ltd."],
-    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -232,7 +232,7 @@ const LENS_DATA = {
     { label: "18", R: 77, sd: 11.75 },
     { label: "19", R: 76.7, d: 3.66, sd: 11.85, medium: 11 },
     { label: "20", R: -76.7, d: 17.72, sd: 11.85 },
-    { label: "21", R: -26.946, d: 1.5, sd: 13.25, medium: 12 },
+    { label: "21", R: -26.946, d: 1.5, sd: 11.7, rimExtensionSd: 13.25, medium: 12 },
     { label: "22", R: 50.845, d: 4.87, sd: 13.25, medium: 13 },
     { label: "23", R: -74.42, sd: 13.25 },
   ],
