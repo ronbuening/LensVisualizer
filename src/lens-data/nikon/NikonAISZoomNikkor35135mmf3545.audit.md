@@ -59,7 +59,7 @@ The patent names its inventor only. Nikon's lens history credits Tomowaki Takaha
 - The near-focus states of Table 2 were missing and the lens was modeled at infinity only. They are entered for all five printed settings.
 - The 201 zoom positions were reduced to 21: the five printed ones and 16 calculated ones.
 - Estimated clear radii were replaced by radii measured on Nikon's section, with the three flat lands it shows.
-- The name now follows the catalog's form, and the marketed values, blade count and closest focus are recorded. The aperture scale starts at the marked f/3.5.
+- The name now follows the catalog's form, and the marketed values, blade count and closest focus are recorded.
 - The elements had no glass types. They now carry catalog names within 0.0001 in index and 0.15 in Abbe number. Two near types lie outside those limits and are not used: S-TIL6 for L14 (Abbe number 0.26 low) and S-LAH66 for L3 (index 0.00029 low). L4 and L5 have no catalog row.
 
 | Elements | Catalog equivalent | Δnd (×10⁻⁶) |   Δνd |
