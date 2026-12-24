@@ -75,3 +75,11 @@ The four Panasonic fixed-camera lenses consistently use Panasonic maker metadata
 - Plate check against the previous data: EFL identical and paraxial defocus unchanged (worst |Δ| 4.6e-10 mm) at all
   three zoom states. Physical track grows by 0.374789 mm to 75.324000 / 81.100811 / 94.011046 mm; surface validator
   and image-circle audit pass with zero undersized surfaces.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20160054550A1.pdf`, Example 1, PDF pages 24-25.
+- The source tabulates all three infinity states. The focal lengths match (11.2612 / 19.1449 / 32.5307 mm).
+- The zoom gaps after S2, S4A, S10A, the stop and S21 match the print at every station.
+- The gap after S23A is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

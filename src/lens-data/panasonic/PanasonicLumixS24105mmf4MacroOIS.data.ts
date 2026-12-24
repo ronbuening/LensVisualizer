@@ -358,9 +358,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 25.0078, label: "Wide" },
-      { focalLengthMm: 50.1541 },
-      { focalLengthMm: 100.5897, label: "Tele" },
+      { focalLengthMm: 25.0078, published: true, label: "Wide" },
+      { focalLengthMm: 50.1541, published: true },
+      { focalLengthMm: 100.5897, published: true, label: "Tele" },
     ],
     step: 0.004,
   },
