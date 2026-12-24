@@ -1,51 +1,179 @@
-# Sony E 10–18 mm f/4 OSS SEL1018 — provisional E2 infinity representative
+# SONY E 10-18mm f/4 OSS
 
-Qualified only within this explicitly inferred patent-reconstruction scope; not a factory-exact prescription or public-release claim. Preserve Ron's delivery hold. The canonical SonySEL1018_E2 JSON/TS pair contains the signed three infinity anchors, original glass/radii/polynomial coefficients, a supported but inferred asphere convention, conservative clear-aperture estimates and a smooth inferred zoom cam. No finite or decentered OSS states, sensor plate, forced nominal18mm end or source-anchor refocus.
+## Patent Reference and Design Identification
 
-## Sources and identity
+**Patent:** WO 2014/007298 A1, _Zoom Lens_ (ズームレンズ)\
+**Application Number:** PCT/JP2013/068280\
+**Priority:** July 3, 2012 (JP 2012-149558)\
+**Filed:** July 3, 2013\
+**Published:** January 9, 2014\
+**Inventors:** Dayong Li (李 大勇); Naoki Miyagawa (宮川 直己)\
+**Applicants:** Tamron Co., Ltd.; Sony Corporation\
+**Example details:** 実施例2, ¶0061–0075, printed pp. 14–18, Figs. 3 and 4
 
-Actual full51-page WO2014007298A1 source recovered and worker inspected E2 PDFpp15–19, equationp34 andFig4p41. Sourcepacket14duUPytm51GK-KQtRBnPjeHC6jV7uNPw:2514229bytes,SHA3671ed8c5bf31f6a0164be27a4dc20dffee73e6f242ec1dff960509ef78a21ac,CRC/all12payload hashes verified. Original2012Sony brochure extracted pages33/36 are actual first-party production evidence and retained; source optical drawing shows10glass/8groups,threeasphereelements and rearSuperED. The0.2mm bonded resin betweenS4/S5 is optically separate and retained as an11th material body, not another marketed glass piece. E1 has a different rear dispersion; E2/E3 are closer. Endpoint-scale/onezoom-placement registration yields E2 .915px axialRMS versus E1 14.830/E3 2.337 over15heldout approximate marks. These are architectural/relative-dimensional controls, not manufacturing metrology or a full-contour proof. Exact PtP E2 attribution plus source/production consistency supports provisional association, not copied model data.
+The patent describes compact zoom lenses that cover more than 100° and gives five numerical examples. Example 2 is strongly linked to Sony's SEL1018 by the shape of the lens itself:
 
-The older November10source-hold archive1kNJIrnyHXLKsWDCnFwn53Prx1L4WzsVU was fully recovered:4677558bytes,SHAaa4ef9dd2756fcb3576be5d66164cddffd228e4911b008543af8082f631b09d3,22members/21payload hashes andCRC pass. It contains original scans and a source-only HOLD, no authored model. Its patentPDF is byte-identical to the new sourcePDF, SHA98ebab6aa2cb01ae0551e787c45484f7c5b5dc4c814dbe02e541197a36ea5f5a. Originals remain immutable. This is continuation of prior research, not new discovery or duplicate delivery.
+1. Sony's 2012 lens brochure prints an optical section, drawn at the wide setting. With one scale and one axial offset, the 18 visible vertices of Example 2 fall on that section to 0.055 mm RMS, with a largest difference of 0.16 mm. The same comparison gives 0.31 mm for Example 3, 0.42 mm for Example 4, 0.93 mm for Example 1 and 1.11 mm for Example 5.
+2. Sony lists 10 elements in 8 groups. Example 2 has ten glass elements in eight air-separated groups, with cemented pairs in the places Sony draws them.
+3. The section colours three aspherical elements and one Super ED element. They fall on L2, L7 and L10, the three elements with aspherical faces in the patent, and on L9, whose Abbe number is 95.10.
+4. The patent gives 10.30–17.52 mm at f/4.10 with half-fields of 55.05° to 38.28°. Sony states 10–18 mm at f/4 and 109° to 76°.
 
-## Malformed asphere convention — interpretation kept explicit
+The largest single difference is at the front of L8, where the drawing and the table disagree by about 0.16 mm. The production prescription is unpublished, so small differences from Example 2 remain possible.
 
-Original equation visibly has first-power y inside the radical and a squared denominator grouping. A literal implementation halves near-axis curvature of affected faces and yields EFL26.7066/31.2758/40.4827mm, incompatible with signed10.30/12.51/17.52. A conventional corrected conic with1+printedK retains correct paraxial power but gives grossly wrong d-line marginal focus roughly−1.24/−1.80/−3.92mm, outside the printed graph.
+Sources: [patent record](https://patents.google.com/patent/WO2014007298A1/en) · Sony, α lens brochure, Fall 2012, p. 64 · [Sony specifications](https://www.sony.jp/ichigan/products/SEL1018/spec.html) · [Sony lens page](https://www.sony.jp/ichigan/lens/e/SEL1018/)
 
-Using printedK directly as the radical multiplier, i.e. engineK=printedK−1, preserves every polynomial coefficient and gives marginal signed-plane LSA−.022216/−.018440/−.001476mm and source-scale zonal shapes consistent with originalFig4. Worker reproduced the independent scalar source calculation and separately replayed exact native accepted rays with an analytic conic/polynomial-normal/vectorSnell tracer. Source source K and equation pixels remain untouched in source.json/PDF. This is a numerically supported interpretation, not an official erratum or proof of exact production manufacture. Spectrum reference is native helium d587.56nm. No substitute glass or invented partial dispersion.
+## Optical Architecture
 
-## Anchors, cam and fixed film
+The lens is a negative-lead zoom with four moving groups. The strong negative front group shortens the focal length and leaves room behind the last element, and the three groups behind it form the image.
 
-Signed W/M/T EFL10.30/12.51/17.52mm atf/4.10 retained. Independently computed EFL10.300127180/12.510426210/17.500309861mm; source gapsD7,D13,D15,D20 unchanged at allthree anchors. Paraxial focus residual−0.06045/+0.18175/+16.94124micrometres; the tele residual is retained, not forced to zero.
+| Group | Patent name | Elements | Focal length (mm) | Function                                                   |
+| ----- | ----------- | -------- | ----------------: | ---------------------------------------------------------- |
+| G1    | G21         | L1–L3    |            −18.45 | Negative front group that takes in the wide field          |
+| G2    | G22         | L4–L6    |            +35.38 | Stabilizing element, iris and first converging pair        |
+| G3    | G23         | L7       |            +17.66 | Single positive element, used for focusing                 |
+| G4    | G24         | L8–L10   |            −18.23 | Negative rear group that shortens the track and back focus |
 
-Straight3-anchor gap interpolation gives peak−0.478114mm defocus att=.765625. A separately inferred PCHIP path through signed gaps plus small G3S14–15 translation preservesD13+D15sum and every source anchor. Largest G3 correction0.0351990mm att=.8359375. The257-station runtime samples that smooth inferred path;254stations are marked not source-published. A1025-position independent matrix sweep has max absolute residual16.94124micrometres, max additional runtime interpolation error0.05593micrometres relative solved-knot residual. G1 advances imageward and G2/G3/G4objectward monotonically relative the fixed film, as source prose specifies. No implausible jump, source anchor edit or powered redesign.
+The patent treats G2 and G3 together as one positive unit. Its focal length is 13.590 mm at the wide end and 13.502 mm at the telephoto end.
 
-Source runtime coordinates start atS1, so totaltrack changes89.2979→84.4339→79.3187mm. Register film at0 by subtracting that state's totaltrack from every vertex. This is coordinate registration, not moving the image plane to refocus. Last-vertex-to-film distances remain the signedD20values.
+Zooming toward telephoto closes the space between G1 and G2 from 20.01 to 2.96 mm. G1 moves 9.78 mm toward the sensor while G2 and G4 both move 7.27 mm toward the subject. The printed spacings keep G2 and G4 at a constant distance from each other. G3 travels between them and gains 0.30 mm on both. The lens is therefore longest at the wide end, where the front vertex is 89.30 mm from the image, and it shortens to 79.52 mm at telephoto. (¶0066, ¶0071)
 
-Mechanical check: an independent BrianSmith2022comparison reports the actualSEL1018 extends to2.87in=72.898mm atwide end; nominalSony length63.5mm is not a fixed opticalTTL over zoom. With nominalE-mount18mm registration, source front-vertex-ahead-of-flange distances71.2979mm wide and61.3187mm tele fit inside those respective approximate mechanical controls with1.60/2.18mm recess. This supports consistency without equating barrel and optical datums or proving exact production identity.
+The patent's main economy lies in the front group. The largest elements are plain spherical glass, and the aspherical correction in this group comes from a thin moulded resin layer on the rear of L2 instead of a large moulded glass element. (¶0025, ¶0062)
 
-## Estimated clear apertures and geometry
+## Element-by-Element Analysis
 
-Final optical SDs by sourceS1..20:17,12.8,12.3,10.5,10.1,10,10,5.8,5.8,derivedstop,6.5,6.5,6.5,8.4,8.4,8,8,8,7.5,7.5mm. They are heuristic, guided by originalOEM/source outline and signed curvature/sag. G2 first guesses were smaller than the visible outline and full axial envelope; revised5.8/6.5mm caps are within the source outline and physically valid, not a forced geometry override. A first12.5mmcommon front-gap estimate exceeded default intrusion guard; source-guided frontS3cap12.3mm satisfies it. No source SD was replaced because none is numerically signed.
+The glass indices below are the printed values read at the e line, as explained in the glass section. The numbers in parentheses are the patent's own element names.
 
-Native validation at257knots has zero automatic rim trim. Independent1001radial samples per interface per knot give minimum glass edge0.2mm,minimum air0.2mm and maximum slope63.5219deg. No gap-sag or rim-slope override was needed. Source S14/S15 andS17/S18 intersections outside usable radii are avoided by conservative8.4/8mm clear rims, not by changing source geometry.
+### L1 (L211) — Negative Meniscus
 
-Native prime/zoom f-number contract retains4.10. Paraxial iris radii4.307845/4.606331/5.245130mm are derived and give workingf/4.1; the source has no signed iris diameter. Parent's exact-meridional marginal-to-stop calibration4.3357/4.6471/5.3318mm is a different inferred pupil calibration and was not silently adopted as a published stop. Seven blades and f/22 minimum are maker facts; circular-iris optical simulation remains an approximation.
+ne = 1.83945, νd = 42.72. Glass: TAFD5G (HOYA). f = −35.82 mm.
 
-## Rays, native corner and performance
+L1 is the largest element and has two spherical faces, convex to the subject. It starts to bend the wide field toward the axis, so L2 receives the oblique beams at lower angles.
 
-Actual14.2mm nominalAPS-C corner is tested, not a trimmed field. Source-angle independent scalar replay gives image heights14.2423/14.2335/14.1752mm and distortion−3.36/−.223/+2.637percent at55.05/48.75/38.28deg, broadly matching sourceFig4. The native corner slightly exceeds source-angle tele image height and was separately aimed/traced successfully.
+### L2 (L212) with Resin Layer — Negative Meniscus, Aspherical Rear Face
 
-Baseline anchors plus inferred cam ninezoom positions ×axis/half/corner ×f/4.1/f/8 produce72cases,14256sampled pupil paths. All72chiefs pass. All sampled axial cells198/198 pass atf/4.1 throughout the nine primaryzoom positions.13915accepted paths independently replay with no mismatch (max position1.04e−12mm,direction2.96e−14). All341rejections first exceed a physical rim independently; no unexplained uncapped-surface failure is hidden. Counts include chiefs and are sampled stop paths, not measured relative illumination.
+Glass body: ne = 1.69980, νd = 55.46. Glass: LAC14 (HOYA). f = −24.41 mm.\
+Resin layer: n = 1.53920, νd = 41.21. Unmatched. f = −86.45 mm.
 
-Primarycorner passage atW/M/T:f/4.1 121/198,198/198,197/198;f/8 138/198,198/198,198/198. Wide residual clipping is in the conservative front clear-rim estimates. It is retained as a limitation, not normalized away or claimed factory vignetting. Focused representative PSF/MTF results and all launches are included.
+Together the body and the layer have a focal length of −18.96 mm, about as strong as the whole of G1. The layer is 0.2 mm thick on the axis and grows to about 0.6 mm at 8 mm from it. Its rear face flattens toward the rim, which weakens the negative power seen by the outer field. Sony draws L2 as one aspherical element, and the resin does not count as an eleventh element.
 
-The dense primary MTF audit samples tenzoom positions including the maximum-compensation station,threefields andtwo apertures:60reference-line diffractionMTF fields all converge,maxgrid128,unknownfluxfraction0. Additional baselineanchor results are reference checks, not counted as60moreunique primaryfields. OriginalSony2012maker charts at10/30lp/mm andmaximumaperture/f8 are included. They show directional field dependence and stopping-down behavior; modelreference-line outputs preserve those qualitative controls but are not a factory polychromatic/MTF parity claim. Marketingf4 vs sourcef4.1, inferred clear rims and missing full glassdispersion limit quantitative comparison. No aperture,plane or coefficients were tuned to fit marketing MTF.
+### L3 (L213) — Positive Meniscus
 
-## Current main and actual entry point
+ne = 1.85505, νd = 23.78. Glass: FDS90 (HOYA). f = +49.25 mm.
 
-Pinned current main49a5279c93c5501d443059ca385098a0f24f1ba1 unchanged. StrictTS passes; exact canonicalJSON/TS equality and physical parity with all testedcam states asserted. Six focused regressionfiles/421tests pass. Prior same-base381files/8064fullbaseline receipt reused explicitly, not a newly rerun full suite. No tracked repository changes.
+L3 is the only positive element of G1. Its low Abbe number lets a weak positive lens offset much of the colour introduced by L1 and L2.
 
-Actual local/lens-builder/Desktop1440 andCompact390 import,realzoom0→1→0 withdiagramresponse,apertureoperation/reset,exactJSONexport andreload pass. Infinityfocusdisabled. Currentmain/live1358catalog/openPR and198availablelocal ZIP member inventories find no admitted duplicate; full3700entry Checkpoints title scan finds only newsource and the oldsource-onlyhold. Generic older privateZIP contents/foreignaliases are not universally exhaustive. No userpackage delivery or publicchange.
+### L4 (L221) — Negative Meniscus, Stabilizing Element
 
-Qualified scope: provisional K-direct patent-associated infinity representative with inferredcam/rims and disclosed source limits. Finite0.25m/.1x,OSSdecentering,exactretailmanufacturingidentity andmeasuredillumination/MTFparity remain unverified.
+ne = 1.76857, νd = 26.61. Glass: FD140 (HOYA). f = −100.56 mm.
+
+L4 is thin, small and weak. The patent shifts it across the axis to correct for camera shake, which keeps the moving mass to a single element. (¶0066)
+
+### L5–L6 (L222–L223) — Cemented Pair Behind the Iris
+
+L5: ne = 2.00912, νd = 29.13. Glass: TAFD55 (HOYA). f = −27.76 mm.\
+L6: ne = 1.57046, νd = 42.84. Glass: E-FL6 (HOYA). f = +13.60 mm.
+
+The pair has a focal length of +27.81 mm and supplies the converging power of G2. The index difference of 0.44 at the steep cemented face gives strong correction of spherical aberration for the full f/4.1 beam, which is near its widest here.
+
+### L7 (L231) — Biconvex Positive, Both Faces Aspherical
+
+ne = 1.58547, νd = 59.46. Glass: M-BACD12 (HOYA). f = +17.66 mm.
+
+L7 is the whole of G3. The aspherical front face flattens toward the rim, while the rear face steepens slightly. Together they limit the spherical aberration of a strong single element that also has to move for focusing.
+
+### L8–L9 (L241–L242) — Cemented Pair with Super ED Glass
+
+L8: ne = 1.83945, νd = 42.72. Glass: TAFD5G (HOYA). f = −10.24 mm.\
+L9: ne = 1.43810, νd = 95.10. Glass: FCD100 (HOYA), Super ED position. f = +14.30 mm.
+
+L8 is the strongest negative element of the lens and L9 is the thickest element at 7.5 mm. The pair as a whole is weak, at −101.42 mm. The large difference in Abbe number between the two gives it strong influence over colour with little effect on focal length.
+
+### L10 (L243) — Biconcave Negative, Both Faces Aspherical
+
+ne = 1.85639, νd = 40.10. Glass: M-TAFD305 (HOYA). f = −28.66 mm.
+
+L10 sits 0.2 mm behind L9 and supplies most of the negative power of G4. The beams for different image points have separated at this depth, so its aspherical faces act mainly on the outer field.
+
+## Glass Identification
+
+The patent heads the column "nd" and defines it as the index at the d line, 587.56 nm (¶0120). In Example 2 the printed numbers are e-line indices (546.07 nm). Ten of the eleven equal a HOYA catalog index at the e line to all five decimals, with the same glass's d-line Abbe number, and none equals a catalog index at the d line. Example 3 confirms the reading. It prints the same eleven Abbe numbers in the same order, each beside the ordinary d-line index of that glass. The printed numbers are kept and traced at the e line. The catalog names identify glasses with matching data. The supplier is not stated.
+
+| Element | Printed n / νd  | Example 3 n | Catalog glass  |
+| ------- | --------------- | ----------- | -------------- |
+| L1, L8  | 1.83945 / 42.72 | 1.83481     | HOYA TAFD5G    |
+| L2      | 1.69980 / 55.46 | 1.69680     | HOYA LAC14     |
+| Resin   | 1.53920 / 41.21 | 1.53610     | Unmatched      |
+| L3      | 1.85505 / 23.78 | 1.84666     | HOYA FDS90     |
+| L4      | 1.76857 / 26.61 | 1.76182     | HOYA FD140     |
+| L5      | 2.00912 / 29.13 | 2.00100     | HOYA TAFD55    |
+| L6      | 1.57046 / 42.84 | 1.56732     | HOYA E-FL6     |
+| L7      | 1.58547 / 59.46 | 1.58313     | HOYA M-BACD12  |
+| L9      | 1.43810 / 95.10 | 1.43700     | HOYA FCD100    |
+| L10     | 1.85639 / 40.10 | 1.85135     | HOYA M-TAFD305 |
+
+At the wide end the red and violet foci of the model lie about 0.03 and 0.05 mm behind the reference focus on the axis. The C and g curves of Fig. 4 start at about the same distances.
+
+## Focus Mechanism
+
+G3 alone moves for focusing, from the image side toward the subject (¶0066). The patent gives this direction but prints spacings for infinity only. The near positions here are calculated: G3 moves until an object at Sony's minimum distance of 0.25 m, measured from the sensor, is in focus on the fixed image plane.
+
+| Zoom position (mm) | D(13), infinity → 0.25 m (mm) | D(15), infinity → 0.25 m (mm) | Travel (mm) | Calculated magnification |
+| -----------------: | ----------------------------: | ----------------------------: | ----------: | -----------------------: |
+|              10.30 |               5.1370 → 5.0145 |               1.9422 → 2.0647 |        0.12 |                   0.059× |
+|              12.51 |               5.0623 → 4.9057 |               2.0168 → 2.1734 |        0.16 |                   0.070× |
+|              17.52 |               4.8373 → 4.5975 |               2.2418 → 2.4816 |        0.24 |                   0.096× |
+
+Sony gives a maximum magnification of 0.1×, in line with the calculated telephoto value. The travel is very short because L7 is strong, and the focusing group is one light element. Sony's product page marks the lens for internal focusing with a linear motor. [Sony specifications](https://www.sony.jp/ichigan/products/SEL1018/spec.html) · [Sony product page](https://www.sony.jp/ichigan/products/SEL1018/)
+
+## Aspherical Surfaces
+
+Five faces on three elements are aspherical: the resin face of L2 (S5A), both faces of L7 (S14A, S15A) and both faces of L10 (S19A, S20A). The patent adds even powers of the height $y$ from $y^2$ to $y^{12}$ to a conic base. The $y^2$ term is zero on every face.
+
+The printed conic constant $K$ is one plus the usual value. Four of the five faces print $K = 1.0000$, which describes a sphere in that form. The table below gives the usual form, in which a sphere is zero, so S5A changes from the printed 0.7547 to −0.2453. The equation in ¶0122 is misprinted and cannot settle the convention, but Fig. 4 does. With this reading the marginal ray at f/4.1 focuses 0.022, 0.019 and 0.004 mm short at the wide, middle and telephoto positions, in agreement with the figure. Taking the printed numbers as the usual constant gives errors of 1.2 to 3.9 mm.
+
+| Term     |     S5A (L2) |   S14A (L7) |   S15A (L7) |   S19A (L10) |   S20A (L10) |
+| -------- | -----------: | ----------: | ----------: | -----------: | -----------: |
+| $K$      |      −0.2453 |           0 |           0 |            0 |            0 |
+| $A_4$    |  −1.08309e−4 | −1.12128e−4 | −3.37582e−5 |   4.47125e−4 |   5.32074e−4 |
+| $A_6$    |   3.68582e−7 | −7.81232e−7 | −1.18538e−6 |  −1.09685e−5 |  −1.02229e−5 |
+| $A_8$    |  −1.39806e−8 | −1.35955e−8 |  3.29568e−9 |   1.51057e−7 |   1.37741e−7 |
+| $A_{10}$ |  1.13388e−10 | 2.05117e−10 | 3.35122e−11 | −7.30602e−10 | −7.44289e−10 |
+| $A_{12}$ | −4.62724e−13 |           0 |           0 |            0 |            0 |
+
+S5A departs most from its base sphere: its sag at the 10.7 mm rim is 4.0 mm less than that of a sphere of the same central radius. On L7 the front face loses 0.41 mm of sag at the rim and the rear face gains 0.21 mm. On L10 both faces bend toward the image near the rim, by 0.47 mm at the front and 0.93 mm at the rear.
+
+## Image Stabilization
+
+The patent places a negative element at the front of the positive unit and moves it nearly perpendicular to the axis to correct for camera shake (¶0043, ¶0066). In Example 2 this is L4. No shift distance is printed, and the model keeps L4 centred. Sony's name for the function is Optical SteadyShot.
+
+## Conditional Expressions
+
+The patent states three conditions, each with two narrower preferred ranges. $F_1$ is the focal length of G1, $F_I$ that of G4 and $F_F$ that of L7. $F_{MW}$ and $F_{MT}$ are the focal lengths of G2 and G3 together at the wide and telephoto ends, and $F_w$ is the wide focal length of the whole lens. (¶0026–0042, ¶0072–0074)
+
+| Condition                       | Basic range  | Narrowest range | Example 2 |
+| ------------------------------- | ------------ | --------------- | --------: |
+| (1) $F_1 / F_I$                 | 0 to 1.5     | 0.75 to 1.25    |     1.012 |
+| (2) $F_F / F_I$                 | −5.0 to −0.3 | −4.0 to −0.75   |    −0.969 |
+| (3) $F_1 F_w / (F_{MW} F_{MT})$ | −2.0 to −0.2 | −1.25 to −0.4   |   −1.0355 |
+
+For condition (2) the patent prints −1.0319, which is the inverse ratio $F_I / F_F$. The printed focal lengths of 17.663 and −18.226 mm give −0.969. Both numbers satisfy the condition.
+
+## Production Lens
+
+Sony's Japanese announcement of October 30, 2012 gives November 16, 2012 as the release date. The lens was first announced on September 12, 2012, ten weeks after the patent's priority date. It takes 62 mm filters and has a circular aperture with seven blades. The smallest aperture is f/22 and the closest focus is 0.25 m. It weighs 225 g and measures 70 × 63.5 mm. [Sony announcement](https://www.sony.jp/CorporateCruise/Press/201210/12-1030/) · [DXOMARK](https://www.dxomark.com/Lenses/Sony/Sony-E-10-18mm-F4-mounted-on-Sony-NEX-7---Specifications__736) · [Sony specifications](https://www.sony.jp/ichigan/products/SEL1018/spec.html)
+
+## Model Scope
+
+- **Corrected spacing.** At the telephoto end the patent prints D(13) = 4.6373 mm. The model uses 4.8373 mm. The printed value gives a focal length of 17.500 mm, 13.444 mm for G2 and G3 together, and an image 0.017 mm behind the printed plane. With 4.8373 the same quantities are 17.516 mm, 13.502 mm and less than 0.001 mm, against 17.52 and 13.502 mm in the patent. D(13) + D(15) also becomes 7.079 mm, the sum in the other two rows, and the image is in focus on the axis as Fig. 4 shows.
+- **Zoom rows.** The patent tabulates 10.30, 12.51 and 17.52 mm. Eight calculated rows lie between them, with G2 and G4 moving together.
+- **Clear radii.** The patent prints none. They are read from the polished faces in Sony's section, to about 0.1 mm. The joint between L2 and its resin layer is hidden and takes the radius of the resin face. L1 and L2 nearly touch at the rim in the drawing, and the model leaves 0.24 mm between them at 12.7 mm height.
+- **Corner illumination.** Wide open, the rims pass about 77% of the beam to the APS-C corner at the wide end, 98% at 12.51 mm and 90% at telephoto. These figures cover mechanical vignetting only.
+- **Omitted parts.** The patent lists no filter or cover glass in Example 2, and none is modelled.
+
+## Sources
+
+- Dayong Li and Naoki Miyagawa, _Zoom Lens_, WO 2014/007298 A1, Example 2, Figs. 3 and 4. [Patent record](https://patents.google.com/patent/WO2014007298A1/en)
+- Sony, α lens brochure, Fall 2012, p. 64: optical section, aspherical and Super ED positions, dimensions and magnification.
+- Sony, SEL1018. [Specifications](https://www.sony.jp/ichigan/products/SEL1018/spec.html) · [Product page](https://www.sony.jp/ichigan/products/SEL1018/) · [Lens page](https://www.sony.jp/ichigan/lens/e/SEL1018/)
+- Sony, NEX-5R and NEX-6 announcement, October 30, 2012. [Announcement](https://www.sony.jp/CorporateCruise/Press/201210/12-1030/)
+- DXOMARK, Sony E 10-18mm F4 specifications. [Listing](https://www.dxomark.com/Lenses/Sony/Sony-E-10-18mm-F4-mounted-on-Sony-NEX-7---Specifications__736)

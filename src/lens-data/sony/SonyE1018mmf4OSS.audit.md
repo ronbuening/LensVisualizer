@@ -1,15 +1,61 @@
-# Private provisional infinity checkpoint
+# SONY E 10-18mm f/4 OSS — Audit Log
 
-Primary pair SonySEL1018_E2.import.json/.data.ts only. Source-only prior archive preserved, not an admitted duplicate. Replay inputs anchorLinear/inferredCam are numerical diagnostic reference files, not separate lens designs. No nestedZIPs or public modifications.
+## Source
 
-Sources:fulloriginal https://patentimages.storage.googleapis.com/fd/af/45/be49bdec200990/WO2014007298A1.pdf; original2012Sony brochure https://static.digitecgalaxus.ch/Files/9/6/2/4/7/6/Alpha_Lens_Brochure_Fall_2012.pdf PDF33/36 selected originals retained. Sourcepacket2514229bytes/SHA3671ed8c5bf31f6a0164be27a4dc20dffee73e6f242ec1dff960509ef78a21ac,all12innerhashes/CRC pass. Priorarchive4677558bytes/SHAaa4ef9dd2756fcb3576be5d66164cddffd228e4911b008543af8082f631b09d3,21payloadhashes/CRC pass. Both sourcePDFcopies byte-identical98ebab6aa2cb01ae0551e787c45484f7c5b5dc4c814dbe02e541197a36ea5f5a. No corrected primary source was fabricated.
+WO 2014/007298 A1, _Zoom Lens_ (ズームレンズ), by Dayong Li (李 大勇) and Naoki Miyagawa (宮川 直己) for Tamron Co., Ltd. and Sony Corporation. Priority July 3, 2012 (JP 2012-149558), filed July 3, 2013, published January 9, 2014. Example 2 (実施例2) is in ¶0061–0075, printed pp. 14–18 (PDF pp. 15–19), with the section in Fig. 3 (PDF p. 40) and the aberrations in Fig. 4 (PDF p. 41). The dimensions are used without scaling. [Patent record](https://patents.google.com/patent/WO2014007298A1/en)
 
-Malformed expression retained as evidence; engine conicK=printedK−1 is inferred from correctsourcefocalpower andd-lineLSAcurve scale/shape. Sourcecoefficientsnotmodified. Scripts reproduce literal-expression failure and conventional1+printedK failure alongside Kdirect. No hidden third-party modeldata.
+The optical section and the positions of the aspherical and Super ED elements come from Sony's α lens brochure, Fall 2012, p. 64. Specifications come from Sony's [specification page](https://www.sony.jp/ichigan/products/SEL1018/spec.html), [product page](https://www.sony.jp/ichigan/products/SEL1018/) and [lens page](https://www.sony.jp/ichigan/lens/e/SEL1018/). The release date is in Sony's [announcement of October 30, 2012](https://www.sony.jp/CorporateCruise/Press/201210/12-1030/). The first announcement date, September 12, 2012, is from [DXOMARK](https://www.dxomark.com/Lenses/Sony/Sony-E-10-18mm-F4-mounted-on-Sony-NEX-7---Specifications__736).
 
-Key receipts:canonical-parity.json,independent-geometry.json,dense-cam-check.json,cam-diagnostic.json,linear-zoom-firstorder.json,independent-rays.json,scalar-convention.log,source-chief-portable.log,strict-ts.log,scoped-regressions.log,qa/roundtrip-results.json. Native validation rawJSON and dense ray/MTF outputs are losslessXZcompressed;RAW_FILES.json includes raw/compressed bytes/SHA. Decompress before replay. Runtime scripts expect repo symlink to exact pinnedmain withdependencies installed,notbundled; node --import ./repo/scripts/ts-js-specifier-hook-register.mjs. Python independenttracing uses NumPy/SciPy, analyticconic/polynomialnormal/vectorSnell, no native trace helper. Native replay reuses native launch rays only and independently computes intersections/directions.
+## Transcription Check
 
-Registration is fixed film0 withstate-sourceS1coordinates translated by−track,not opticalrefocus. Sourceanchors untouched;inferredcam hasmax35.199micrometreG3correction. Nominal17.52sourceEFL is not forced into17.50031computedteleEFL. No focus/OIS finiteposes.
+All 99 printed values of Example 2 were compared with the page images: radii, thicknesses, eleven index and Abbe pairs, five conic constants with their polynomial terms, and the four changing spaces at three zoom positions. They agree with the file apart from the two deliberate differences below, the telephoto D(13) and the form of the conic constant.
 
-Mechanical supporting sources:https://www.sony.co.uk/electronics/camera-lenses/sel1018/specifications and https://briansmith.com/tale-of-the-tape-sony-e-pz-10-20mm-f4-g-vs-sony-e-10-18mm-f4/ . Exact OEMMTF curves remain originalsourceimages/PDF; no factoryparity claimed.
+## First-Order Check
 
-Private Checkpoints owner-only save is staging, not delivery. Ron's delivery hold applies. No sharingchange,websiteimport,commit,push,PR,merge,deploymentoroutreach.
+| Quantity                             | Patent, wide / middle / tele | Model, wide / middle / tele |
+| ------------------------------------ | ---------------------------- | --------------------------- |
+| Focal length (mm)                    | 10.30 / 12.51 / 17.52        | 10.300 / 12.510 / 17.516    |
+| Aperture                             | f/4.10 at all three          | f/4.10 at all three         |
+| Back focus (mm)                      | 17.1566 / 19.4914 / 24.4295  | 17.1565 / 19.4916 / 24.4296 |
+| Half-field to 14.175 mm image height | 55.05° / 48.75° / 38.28°     | 54.9° / 48.6° / 38.2°       |
+| G1 focal length (mm)                 | −18.448                      | −18.448                     |
+| G3 focal length (mm)                 | 17.663                       | 17.663                      |
+| G4 focal length (mm)                 | −18.226                      | −18.226                     |
+| G2 and G3 together (mm)              | 13.590 / — / 13.502          | 13.590 / 13.568 / 13.502    |
+
+The model back focus is the paraxial focus behind S20. The printed back focus is used as the image plane, and the difference is at most 0.0002 mm. The printed half-fields belong to the patent's own image height, which it does not state.
+
+A check of the surface geometry finds no edge or overlap error. No rim limits the axial f/4.1 beam at any of the eleven zoom rows, and the chief ray reaches the APS-C corner at all of them. The rims pass 77% of the corner beam at the wide end, 98% at 12.51 mm and 90% at telephoto.
+
+At f/4.1 the marginal ray focuses 0.022, 0.019 and 0.004 mm short of the paraxial focus at the three printed positions, in agreement with Fig. 4. At the wide end the red and violet foci lie 0.030 and 0.048 mm behind the reference focus, against about 0.03 and 0.05 mm for the C and g curves in Fig. 4.
+
+## Values Not Printed in the Patent
+
+- **Index line.** The column is headed nd and ¶0120 names the d line. Ten of the eleven indices equal HOYA catalog values at the e line to five decimals, with the printed Abbe number, and none equals one at the d line. Example 3 prints the same eleven Abbe numbers with d-line indices. Every element is therefore marked as e-line. The ten glass labels each resolve to the named HOYA row. The resin matches no catalog row and stays unmatched.
+- **Clear radii.** Read from the polished faces in Sony's section, to about 0.1 mm. The hidden joint S4 takes the 10.7 mm radius of S5A. S2 is 12.7 mm, where it meets the flat rear edge of L1. L1 and L2 nearly touch there, so `checks.gapSagFrac` is 0.97. The usual limit of 0.90 would cut S2 to 12.4 mm and the wide corner beam to 57%.
+- **Iris.** The position is printed (S10). The radius is calculated for f/4.1: 4.31, 4.61 and 5.25 mm at the printed positions.
+- **Zoom rows.** Three rows are printed. Eight are calculated, with G2 and G4 moving together as in the printed rows. Between rows the paraxial image stays within 0.014 mm of the image plane at infinity and 0.015 mm at 0.25 m.
+- **Focus.** No near spacing is printed. ¶0066 says that G3 moves toward the subject. The travel to 0.25 m is calculated: 0.12, 0.16 and 0.24 mm, giving 0.059×, 0.070× and 0.096×. These states are not marked as published.
+
+## Product Identification
+
+Strong. With one scale and one axial offset, 18 vertices of Example 2 agree with Sony's section to 0.055 mm RMS and 0.16 mm at worst, at the front of L8. The other examples give 0.93 (Example 1), 0.31 (Example 3), 0.42 (Example 4) and 1.11 mm (Example 5). With the group spacings left free, Example 2 gives 0.052 mm and Example 3 gives 0.121 mm. Element and group counts, cemented pairs, the three aspherical elements and the Super ED element agree with Sony's drawing and specifications.
+
+L9 carries an inferred special-dispersion mark because Sony colours that element as Super ED glass. The patent does not name it as such.
+
+## Corrections, 2026-12-23
+
+- **Telephoto D(13).** Printed 4.6373 mm, applied 4.8373 mm. The printed value gives a focal length of 17.500 mm, 13.444 mm for G2 and G3 together, an image 0.017 mm behind the printed plane, and D(13) + D(15) = 6.879 mm. The applied value gives 17.516 mm, 13.502 mm, 0.0001 mm and 7.079 mm. The patent states 17.52 mm and 13.502 mm, and the other two rows both sum to 7.079 mm. Fig. 4 shows the axial focus on the image plane. `source.errata` has no form for one value of a zoom row, so the change is recorded here, in the file header and in the analysis. The earlier file kept the printed value.
+- **Conic constant.** The file stores the printed K minus 1, so S5A holds −0.2453 for the printed 0.7547 and the other four faces hold zero for the printed 1.0000. Read as the usual constant, the printed numbers would give marginal errors of −1.24, −1.80 and −3.91 mm, which Fig. 4 rules out. The equation in ¶0122 is misprinted.
+- **Index line.** The earlier file treated the indices as d-line values.
+- **Rims.** The earlier clear radii were estimates. They now follow Sony's section.
+- **Zoom rows.** The earlier file had 257 closely spaced rows. Eleven now cover the range, of which three are printed.
+- **Focus.** The earlier file held infinity only. The calculated travel of G3 to 0.25 m is added.
+- **Inventors and image circle.** The two inventors were missing and are added. An image circle of 28.4 mm had no source and is left out, so the APS-C diagonal applies.
+- **Condition (2).** The patent prints −1.0319 for F_F / F_I. The printed focal lengths give −0.969, and −1.0319 is the inverse ratio. Both satisfy the condition. No data value depends on it.
+
+## Remaining Questions
+
+- The production prescription, finished clear diameters and glass suppliers are not published. The 0.16 mm difference at the front of L8 may be a production change or a drawing tolerance.
+- The resin of the L2 layer is not identified, so its dispersion is estimated from the printed Abbe number.
+- The patent does not state its image height, the shift distance of L4 or any near spacing.
