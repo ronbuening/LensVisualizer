@@ -11,12 +11,14 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The group separation l1 is printed at 20.5, 27 and 34.5 mm. The eight separations between them are calculated. No
  * back focus is printed, so all eleven rear-surface-to-film distances are calculated for infinity focus on one fixed
  * film plane. The image stays within 0.020 mm of that plane. Group I reaches its turning point near 33.7 mm.
- * The patent says nothing about focusing and prints no near spacings, so the model focuses at infinity only. Canon's
- * floating focus and movable flare stopper are printed nowhere and are not modeled.
+ * The patent says nothing about focusing and prints no near spacings, so the model focuses at infinity only. Canon
+ * gives no spacings or sizes for its floating focus and movable flare stopper, so neither is modeled.
  * The iris stands 1.5 mm behind R10, where Figure 2 draws it. Its radius is calculated for f/3.5.
- * Clear radii are measured on Figure 2 (+/-0.3 mm). The figure seats the tapered edge of L2 in the hollow of L1. The
- * printed R2 and R3 spheres would meet at 17.51 mm, so R3 ends at 17.35 mm, 0.25 mm clear of R2. That fills 97% of the
- * axial air space and needs checks.gapSagFrac 0.98. R2 ends at 18.2 mm and R18 at 8.8 mm in flat lands, as drawn.
+ * Clear radii are measured on Figure 2 (+/-0.3 mm), except R2, R3 and R4, which stop just inside their drawn ends. The
+ * figure seats the tapered edge of L2 in the hollow of L1. The printed R2 and R3 spheres would meet at 17.51 mm, so R3
+ * ends at 17.35 mm, 0.25 mm clear of R2, and R4 at 18.0 mm. That fills 97% of the axial air space and needs
+ * checks.gapSagFrac 0.98. R2 ends at 18.2 mm, the steepest rim slope the model allows, and R18 at 8.8 mm. Flat lands
+ * continue from both to the drawn edges.
  */
 const LENS_DATA = {
   schema: 2,
@@ -43,7 +45,6 @@ const LENS_DATA = {
     patentYear: 1984,
     authors: ["Shigeyuki Suda", "Keiji Ikemori"],
     assignees: ["Canon Inc."],
-    sdSource: "figure-measured",
   },
 
   elements: [

@@ -39,13 +39,13 @@ The lens is a retrofocus zoom of two groups. A negative group of four elements s
 
 The patent places the asphere on a front negative meniscus so that the front of the lens can stay small and the distortion of a field beyond 90° can still be corrected.
 
-| Quantity                                      |   Wide | Middle |   Tele |
-| --------------------------------------------- | -----: | -----: | -----: |
-| Printed focal length (mm)                     |   20.5 |     27 |   34.5 |
-| Calculated focal length (mm)                  |  20.49 |  26.99 |  34.49 |
-| Printed l1, group I to group II (mm)          |  25.31 |  11.19 |   1.51 |
-| Calculated back focus at infinity (mm)        |  36.42 |  43.31 |  51.27 |
-| Calculated front vertex to film (mm)          | 124.62 | 117.39 | 115.67 |
+| Quantity                               |   Wide | Middle |   Tele |
+| -------------------------------------- | -----: | -----: | -----: |
+| Printed focal length (mm)              |   20.5 |     27 |   34.5 |
+| Calculated focal length (mm)           |  20.49 |  26.99 |  34.49 |
+| Printed l1, group I to group II (mm)   |  25.31 |  11.19 |   1.51 |
+| Calculated back focus at infinity (mm) |  36.42 |  43.31 |  51.27 |
+| Calculated front vertex to film (mm)   | 124.62 | 117.39 | 115.67 |
 
 From wide to telephoto, group II moves 14.85 mm toward the subject. Group I moves 8.95 mm toward the film. It slows as the zoom approaches the long end and reaches its turning point near 33.7 mm, where the focal length of the lens equals that of group I.
 
@@ -123,26 +123,26 @@ L11 stands 0.10 mm behind L10 and shares the final convergence with it.
 
 ## Glass Selection
 
-| Catalog equivalent |      nd |   νd | Elements | Use                                           |
-| ------------------ | ------: | ---: | -------- | --------------------------------------------- |
-| S-BAH28 (Ohara)    | 1.72342 | 38.0 | L1       | Front negative meniscus                       |
-| S-TIM8 (Ohara)     | 1.59551 | 39.2 | L2       | Weak positive lens                            |
-| LAH66 (Ohara)      | 1.77250 | 49.6 | L3, L5   | High index with moderate dispersion           |
-| PBH6 (Ohara)       | 1.80518 | 25.4 | L4       | Color correction in group I                   |
-| LAH53 (Ohara)      | 1.80610 | 40.9 | L6       | High-index positive lens                      |
-| PBH53 (Ohara)      | 1.84666 | 23.9 | L7       | Color and spherical correction in group II    |
-| S-PHM52 (Ohara)    | 1.61800 | 63.4 | L8       | Low-dispersion positive lens                  |
-| S-LAH60 (Ohara)    | 1.83400 | 37.2 | L9       | High-index negative lens                      |
-| S-FPL51 (Ohara)    | 1.49700 | 81.6 | L10      | Lowest-dispersion positive lens               |
-| S-FSL5 (Ohara)     | 1.48749 | 70.1 | L11      | Low-index, low-dispersion positive lens       |
+| Catalog equivalent |      nd |   νd | Elements | Use                                        |
+| ------------------ | ------: | ---: | -------- | ------------------------------------------ |
+| S-BAH28 (Ohara)    | 1.72342 | 38.0 | L1       | Front negative meniscus                    |
+| S-TIM8 (Ohara)     | 1.59551 | 39.2 | L2       | Weak positive lens                         |
+| LAH66 (Ohara)      | 1.77250 | 49.6 | L3, L5   | High index with moderate dispersion        |
+| PBH6 (Ohara)       | 1.80518 | 25.4 | L4       | Color correction in group I                |
+| LAH53 (Ohara)      | 1.80610 | 40.9 | L6       | High-index positive lens                   |
+| PBH53 (Ohara)      | 1.84666 | 23.9 | L7       | Color and spherical correction in group II |
+| S-PHM52 (Ohara)    | 1.61800 | 63.4 | L8       | Low-dispersion positive lens               |
+| S-LAH60 (Ohara)    | 1.83400 | 37.2 | L9       | High-index negative lens                   |
+| S-FPL51 (Ohara)    | 1.49700 | 81.6 | L10      | Lowest-dispersion positive lens            |
+| S-FSL5 (Ohara)     | 1.48749 | 70.1 | L11      | Low-index, low-dispersion positive lens    |
 
-Each group corrects color with one dense flint: L4 is the positive one in the negative group, and L7 the negative one in the positive group. The three low-dispersion elements, L8, L10 and L11, all stand in the rear group. The catalog glasses agree with the printed values within 0.000003 in index and 0.14 in Abbe number. They stand in for the unknown production melts.
+Each group corrects color with one dense flint: L4 is the positive one in the negative group, and L7 the negative one in the positive group. The three low-dispersion elements, L8, L10 and L11, all stand in the rear group. The catalog glasses agree with the printed values within 0.000003 in index and 0.14 in Abbe number. They stand in for the unknown production melts. LAH66, PBH6, LAH53 and PBH53 are older Ohara names. The names that begin with S- belong to later versions with the same index and Abbe number.
 
 ## Focus Mechanism
 
 The patent does not mention focusing. It names no focusing group and prints no spacings for near subjects, so the model shows the lens at infinity only.
 
-Canon gives a minimum distance of 0.5 m and a largest magnification of 0.083×. Its brochure lists 0.05× at 20 mm and 0.08× at 35 mm. The Canon Camera Museum adds that a floating mechanism reduces the aberrations that change with subject distance. No source found gives its movement, so it is not modeled. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd236.html) · [Canon brochure, p. 7](https://www.pacificrimcamera.com/rl/00339/00339.pdf)
+Canon gives a minimum distance of 0.5 m and a largest magnification of 0.083×. Its brochure lists 0.05× at 20 mm and 0.08× at 35 mm. The Canon Camera Museum adds that a floating mechanism reduces the aberrations that change with subject distance. Canon's published descriptions do not say which elements it moves, so it is not modeled. [Canon Camera Museum](https://global.canon/en/c-museum/product/nfd236.html) · [Canon brochure, p. 7](https://www.pacificrimcamera.com/rl/00339/00339.pdf)
 
 ## Aspherical Surface
 
@@ -172,15 +172,15 @@ The added terms make the surface steeper toward its edge. It departs from the ba
 
 The patent sets five numbered conditions (columns 3 to 5) and two more relations in its claims. It does not tabulate the values of its embodiments, so the values below are calculated from the printed data. $f_1$ and $f_2$ are the focal lengths of the two groups, $f_W$ and $f_T$ those of the lens at the wide and long ends, and $l_W$ is l1 at the wide end.
 
-| Condition                                  | Embodiment 1 | Reason given in the patent                                                |
-| ------------------------------------------ | -----------: | ------------------------------------------------------------------------- |
-| (i) $0.95 < \lvert f_2/f_1 \rvert < 1.20$  |        1.061 | Balances small size against a field beyond 90°                            |
-| (ii) $1.25 < \lvert f_1/f_W \rvert < 1.95$ |        1.642 | Balances correction of distortion against size                            |
-| (iii) $1 < l_W/f_W < 1.5$                  |        1.235 | Leaves enough movement for the zoom range without a long lens             |
-| (iv) $0.2 < \Psi < 0.35$                   |        0.275 | Corrects wide-angle distortion without upsetting other aberrations        |
-| (v) $-0.4 < \Omega < -0.05$                |       −0.388 | Balances higher-order distortion and astigmatism                          |
-| Claim 1: $\lvert R_4 \rvert > \lvert R_5 \rvert$ | 109.49 > 81.11 mm | Makes the air space between L2 and L3 weakly diverging         |
-| Claim 2: $\lvert f_1 \rvert < f_T$         | 33.67 < 34.5 mm | No reason is given                                                     |
+| Condition                                        |      Embodiment 1 | Reason given in the patent                                         |
+| ------------------------------------------------ | ----------------: | ------------------------------------------------------------------ |
+| (i) $0.95 < \lvert f_2/f_1 \rvert < 1.20$        |             1.061 | Balances small size against a field beyond 90°                     |
+| (ii) $1.25 < \lvert f_1/f_W \rvert < 1.95$       |             1.642 | Balances correction of distortion against size                     |
+| (iii) $1 < l_W/f_W < 1.5$                        |             1.235 | Leaves enough movement for the zoom range without a long lens      |
+| (iv) $0.2 < \Psi < 0.35$                         |             0.275 | Corrects wide-angle distortion without upsetting other aberrations |
+| (v) $-0.4 < \Omega < -0.05$                      |            −0.388 | Balances higher-order distortion and astigmatism                   |
+| Claim 1: $\lvert R_4 \rvert > \lvert R_5 \rvert$ | 109.49 > 81.11 mm | Makes the air space between L2 and L3 weakly diverging             |
+| Claim 2: $\lvert f_1 \rvert < f_T$               |   33.67 < 34.5 mm | No reason is given                                                 |
 
 For the asphere on L1, the patent defines $\Psi = 8(N' - N)B f_W^3$ and $\Omega = 48(N' - N)C f_W^5$, where $N' - N$ is the step in index from air to glass, 0.72342. Embodiment 1 meets every condition.
 
@@ -201,3 +201,4 @@ Canon gives the lens six diaphragm blades, a smallest aperture of f/22 and a 72 
 - US 4,477,153 A, _Ultrawide Angle Zoom Objective_, Shigeyuki Suda and Keiji Ikemori: Embodiments 1 to 5, conditions, Figures 1 to 13. The Japanese counterparts are JP S57-190917 A and JP S61-51771 B2. [Publication record](https://patents.google.com/patent/US4477153A/en)
 - Canon Camera Museum, New FD 20–35 mm f/3.5 L: marketed April 1984, 11 elements in 11 groups, six blades, f/22, 0.5 m, 0.083×, 72 mm filter, aspherical first surface, movable flare stopper, floating mechanism. [Product page](https://global.canon/en/c-museum/product/nfd236.html)
 - Canon, _Canon FD Lens L-Series_ brochure, p. 7: cutaway, two-group zooming, fields of view, magnification at both ends, flare stopper. [Archive copy](https://www.pacificrimcamera.com/rl/00339/00339.pdf)
+- Canon, _New Product Announcement: FD 20-35mm f3.5L_, 5 April 1984: 11 elements in 11 groups, aspherical front element, 94° to 63°, f/22, 0.5 m, 0.083×, 72 mm filter. [Archive copy](https://www.pacificrimcamera.com/rl/01253/01253.pdf)
