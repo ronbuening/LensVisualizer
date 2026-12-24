@@ -1,41 +1,135 @@
-# Ross Telecentric 305 mm f/6.8 — recovered provisional infinity representative
+# ROSS TELECENTRIC 12 in f/6.8
 
-This version recovers the November 15 US1073950 sole-example model. It is eligible only as a representative patent-based infinity model, not an independently established factory prescription or a claim of catalog image quality. No package delivery is authorized while Ron's delivery hold remains active.
+## Patent Reference and Design Identification
 
-## Preserved prescription and explicit inferences
+**Patent:** US 1,073,950 A\
+**Title:** Photographic Lens\
+**Application Number:** Serial No. 706,955\
+**Filed:** July 1, 1912\
+**Granted:** September 23, 1913\
+**Inventor:** William F. Bielicke\
+**Assignee:** Ross Limited\
+**Example details:** Sole numerical example, table on page 1 of the specification, drawing on the preceding sheet; printed at 305 mm and f/6.8
 
-Original recovered TS/analysis/audit are preserved byte-for-byte under original/deliverable with their original declared hashes. All seven powered radii, physical thicknesses/gap, five nd/V values, 25 mm heuristic clear semidiameters, midpoint iris and computed image plane remain unchanged. There are no aspheres, protective plates, source scaling, finite states, or optical optimizations.
+The patent is headed with Bielicke's name, printed "William Bielicke", as assignor to Ross Limited of Clapham Common. It describes a telephoto lens of five elements in two cemented groups and gives one table of construction data. The table is used here at its printed millimetre scale, without any conversion.
 
-The original patent explicitly labels sodium D indices. The new canonical pair adds indexReference D to all five glasses (589.2938 nm), rather than the old default helium d reference. Historical G-prime/G1 column values are preserved as source facts but are not mapped to a modern spectral line without evidence. The inherited aperture list extends to f/32; maxFNumber32 repairs its current schema compatibility, not a sourced factory minimum setting. JSON and TS export exactly agree and prepare physically identical states to the tested native-D model.
+The link to the Ross Telecentric is strong and rests on documents:
 
-Independent first order: EFL 304.333717147670 mm; last-glass vertex BFL 157.984534957621 mm; vertex span 91.3 mm. This BFL is derived, not signed in the patent. Iris is inferred at the midpoint of the 50.2 mm air gap, split 25.1+25.1; its f/6.8 radius is 15.70936323 mm. No finite-motion claim and no modern telecentric-chief-ray claim follows from the trade name.
+1. The patent is assigned to Ross itself, and Ross sold the Telecentric as a patent lens. Ross's two-page advertisement in the _British Journal Almanac_ (pp. 46–47) is headed "Telecentric (Patent) Lenses". [Camera-wiki](https://camera-wiki.org/wiki/Telecentric) names Bielicke as the designer and gives five elements in two groups.
+2. The advertisement lists a 12-inch f/6.8 lens. Twelve inches is 304.8 mm, and the patent prints 305 mm at f/6.8.
+3. The advertised distance from back cell to screen at infinity is 6¼ inches, or 158.75 mm. The computed distance from the last glass surface to the image is 157.98 mm.
+4. The proportions fit the f/6.8 series and not the faster one. Overall length divided by focal length is 0.284–0.299 for the five advertised f/6.8 lenses and 0.328–0.347 for the five f/5.4 lenses. The patent's glass length divided by its focal length is 0.299.
 
-## Independent production controls and unresolved datums
+One figure does not fit. The glass alone is 91.3 mm long, which is 2.4 mm more than the advertised overall length of 3½ inches (88.9 mm). The advertisement's cutaway cannot settle the question, because it shows an 11-inch lens marked f/5.4. That lens has the same arrangement, a cemented triplet in front and a cemented doublet behind. No source ties this exact table to the lenses Ross made.
 
-Period Ross catalog print pages 46–47 list the 12-inch f/6.8 for 5x4 plates, a 2-inch flange inside diameter, 3.5-inch overall length (88.9 mm), and 6.25-inch rear-cell-to-screen distance (158.75 mm). The cutaway illustrates an 11-inch member, not a dimensioned 12-inch prescription. It corroborates family topology only; no exact retail contour fit is asserted.
+Camera-wiki dates the lens to about 1912, when a Ross catalogue described it as new, and says that a catalogue of about 1922 still listed it.
 
-Optical vertex span exceeds catalog mechanical overall by 2.4 mm. Computed rear vertex BFL is 0.765465 mm shorter than catalog rear-cell-to-screen. These optical/mechanical datums are not equated or fully reconciled, and production adaptation remains uncertain. The source group focal metadata also differs from the rounded glass-based reconstruction. No surface was altered to fit these controls.
+## Optical Architecture
 
-## Geometry and aperture plausibility
+The lens is a telephoto: a positive front group is followed at a distance by a negative back group, so the image forms closer behind the last glass than one focal length. The computed focal length is 304.33 mm, the back focus 157.98 mm and the distance from the first surface to the image 249.28 mm. The telephoto ratio, total length over focal length, is 0.82.
 
-Current native validation passes with zero automatic cap trim and no guard override. Independent 1001-point radial checks per interface find minimum glass edge separation 2.378057 mm, air separation 43.584292 mm and maximum surface rim slope 39.624626 degrees. Stop-to-face clearances remain positive.
+| Group | Elements | Focal length at D | Focal length at G′ | Printed |
+| ----- | -------- | ----------------: | -----------------: | ------: |
+| Front | A, B, C  |        +142.96 mm |         +142.23 mm |  +142.4 |
+| Back  | D, E     |        −162.45 mm |         −160.46 mm |  −160.6 |
 
-The original 25 mm common caps are heuristic. The source figure suggests front caps about 23.7–24 mm and rear about 25–25.25 mm, rather than signed clear apertures. A separate 23.7 mm front-cap sensitivity preserves the axial bundle/MTF and modestly reduces edge passage; it is not the canonical model. Flange diameter is not proof of optical clear aperture. No cap was widened to suppress clipping.
+All seven glass surfaces are spherical. The front group is a cemented triplet with a positive element between two negative ones. The back group is a cemented doublet of a biconcave and a biconvex element. The 50.2 mm air space between them holds the iris.
 
-## Full native field, replay, and performance limits
+The patent explains the arrangement by comparing it with two earlier kinds of telephoto lens. One adds a corrected negative attachment to a finished photographic objective. The other balances the errors of an uncorrected positive group against those of an uncorrected negative group, which the patent says leaves large zonal spherical aberration. Bielicke instead treats the whole lens as one system and makes the back group weaker than the front one. Both groups can then have shallow curves.
 
-Dense rays sample nine radial fields to the actual nominal 5x4-inch corner 81.3196778154 mm at f/6.8, f/11 and f/16: 5346 launch samples; all 27 chiefs pass; 5153 rays accepted. Independent analytic sphere/plane intersection and vector Snell replay agrees with every accepted ray (maximum position error 6.22e-14 mm, direction error 1.09e-15). All 193 rejected samples first lie outside a physical cap independently; no unexplained failed bundle is hidden. Counts include the chief and are sampled stop cells, not measured illumination.
+"Telecentric" is Ross's trade name. The lens is not telecentric in the modern sense: the computed exit pupil is about 197 mm in front of the image, not at infinity.
 
-At the actual corner the coarse grid accepts 143/198 at f/6.8, 188/198 at f/11 and 198/198 at f/16. The front-23.7 sensitivity accepts 136/198, 178/198 and 198/198. Some native noBracket labels are independently explained by first-cap rejection, not an accepted-ray intersection failure.
+## Element-by-Element Analysis
 
-Reference-line diffraction MTF at the inherited rounded image height 81.3 mm (0.01968 mm inside the nominal plate corner) converges for all 27 baseline fields, maximum grid 256 and unknown flux fraction zero. Separate old-reference and front-cap sensitivity MTF also converge. This is numerical convergence, not evidence of good factory performance. No OEM MTF is available and this report does not claim polychromatic MTF parity.
+The focal lengths below are thick-lens values for each element alone in air at the D line. The letters are the patent's own.
 
-The model is substantially soft off axis: f/6.8 axis D80 about 0.0310 mm, half field 0.288 mm and actual corner 0.5223 mm; actual corner D80 is 0.2890 mm at f/11 and 0.2052 mm at f/16. At 40 lp/mm f/6.8 MTF is about 0.0837 on axis and 0.00945/0.01834 S/T at the rounded corner. No refocus, aperture relabeling or field trimming was used to hide this. Anyone requiring catalog-level corner sharpness or an exact 12-inch production design must retain that identity/performance hold.
+### L1 (A) — Negative Meniscus, Convex to the Object
 
-## App and engineering verification
+nD = 1.6124, νD = 37.0. Glass: F3 (Sumita), spectral proxy. f = −238.1 mm.
 
-Pinned current main 49a5279c93c5501d443059ca385098a0f24f1ba1. Canonical strict TS passes. Six focused files / 421 tests pass. Full baseline 381 files / 8064 tests passed on this same pinned main in the immediately preceding session 1801; the receipt is reused explicitly rather than claiming a new full Ross suite run. No tracked repository files changed.
+The front element is a weak negative flint 4.5 mm thick. Its rear face, R2, is the first cemented surface. The index falls from 1.6124 to 1.5733 across this surface, which is convex to the incoming light, so the contact has negative power. It adds overcorrected spherical aberration, which balances the positive element behind it.
 
-Genuine localhost /lens-builder/ acceptance passes at 1440 and 390 pixels: import, aperture operation/reset, infinity focus disabled, no inappropriate zoom slider, exact JSON export and reload. Screenshots and export receipts are included.
+### L2 (B) — Biconvex Positive
 
-Current source registry/name/patent/ordered-radius checks, exact open-PR query and live catalog find no equivalent. 103 available local ZIPs have no Ross match. Full 3692-entry private Checkpoints title scan finds only this known November source model/addendum and the newly recovered source packet. Room history expressly kept the old candidate separate from delivery, awaiting app QA. Generic historical private ZIP contents and foreign aliases are not universally exhaustive; this is recovery, not a newly discovered design.
+nD = 1.5733, νD = 57.5. Glass: BAK1 (Sumita), spectral proxy. f = +55.1 mm.
+
+This crown element is 13.4 mm thick on axis and is the only positive element of the front group. Its high Abbe number, between two glasses of 37.0 and 41.0, lets the triplet correct colour.
+
+### L3 (C) — Biconcave Negative
+
+nD = 1.5781, νD = 41.0. Glass: Unmatched. f = −133.8 mm.
+
+The third element is a light flint 3.6 mm thick. Its index at D is only 0.0048 above that of L2, so the cemented surface R3 bends light very little at that wavelength. Its main effect is on colour, because the two glasses differ by 16.5 in Abbe number. The rear face is almost flat, with a radius of 282.4 mm.
+
+### L4 (D) — Biconcave Negative
+
+nD = 1.6118, νD = 56.8. Glass: Unmatched. f = −38.1 mm.
+
+L4 is the strongest element in the lens and gives the back group its negative power. It combines a high index with a crown-like Abbe number. A high index in the negative element allows weaker curves for the same power.
+
+### L5 (E) — Biconvex Positive
+
+nD = 1.5202, νD = 51.3. Glass: Unmatched. f = +55.2 mm.
+
+The last element is a low-index positive lens 16.0 mm thick, the thickest in the design. The cemented surface R6 between L4 and L5 is the one the patent stresses most. Its radius is 39.2 mm, the shortest of the seven, and the index drops there by 0.0916.
+
+## Glass Identification and Selection
+
+The patent gives indices for the D line and the G′ line together with ν. It names no glass maker and no glass types. The D indices are taken as sodium D, 589.3 nm.
+
+| Element |     nD |    nG′ |   νD | Catalog glass                 |
+| ------- | -----: | -----: | ---: | ----------------------------- |
+| L1 (A)  | 1.6124 | 1.6343 | 37.0 | F3 (Sumita), proxy            |
+| L2 (B)  | 1.5733 | 1.5860 | 57.5 | BAK1 (Sumita), proxy          |
+| L3 (C)  | 1.5781 | 1.5966 | 41.0 | No close modern catalog glass |
+| L4 (D)  | 1.6118 | 1.6256 | 56.8 | No close modern catalog glass |
+| L5 (E)  | 1.5202 | 1.5333 | 51.3 | No close modern catalog glass |
+
+The two proxies supply only the shape of the dispersion curve, and the printed index is kept. F3 differs from the printed pair by +0.0004 in nD and −0.06 in νD, and BAK1 by −0.0009 and −0.02. Shifted to the printed D index, both curves give the printed G′ index to four decimals. The labels do not identify the glass Ross used. The other three elements are traced from their index and Abbe number alone.
+
+The back group pairs a high-index negative element with a low-index positive one. Camera-wiki reports a 1922 lecture by R. S. Clay that connected the design with cemented groups made from glasses of different index, newly available from Schott in Jena.
+
+Traced with the printed indices, the G′ focus lies 0.78 mm in front of the D focus close to the axis. The two meet at about nine tenths of the full aperture radius. These are calculated values; the patent prints no aberration data.
+
+## Focus Mechanism
+
+The patent gives no focusing movement, no near distance and no focal travel, so the lens is shown at infinity only. According to the advertisement, Ross supplied the lens in an iris setting, in between-lens shutters or in focusing jackets. No closest focusing distance was found in a readable source.
+
+## Aperture, Rims and Field
+
+The printed maximum aperture is f/6.8, the same as the advertised one. It needs an entrance pupil 44.8 mm across and an iris opening 31.7 mm across. The figure draws an iris between the two groups but gives no dimension. Its position is read from the drawing at 24.3 mm behind R4 and 25.9 mm in front of R5. The figure's opening is wider than f/6.8 requires, so the diameter is calculated from the f-number.
+
+The clear radii are the glass edges drawn in the figure: 23.7 mm for the front group and 23.8 mm for the back group. The full diameters of 47.4 and 47.6 mm fit inside the 2-inch (50.8 mm) flange that Ross lists for this lens.
+
+The patent states no angle of view. Ross advertised the 12-inch f/6.8 lens for 5×4 inch plates. The model reaches the corner of that plate, 81.3 mm from the axis, at 14.0° from the axis. About 64% of the axial beam's area passes there at f/6.8. The calculated distortion at the corner is about 7%, of the pincushion kind.
+
+On axis the calculated spherical aberration is −0.07 mm at the edge of the aperture and reaches about −0.28 mm at 70% of it.
+
+No readable source gives the smallest aperture, the number of iris blades or a filter size for the 12-inch f/6.8 lens. The stop settings offered here end at f/16 for that reason. The Science Museum Group records a range of [f/5.4–32](https://collection.sciencemuseumgroup.org.uk/objects/co8204593/ross-telecentric-lens) for an 11-inch Telecentric, which belongs to the faster series.
+
+## Conditional Expressions
+
+The patent has no numbered formulas, but the text and Claims 1 and 2 state conditions in words. The example meets all of them.
+
+| Condition                                                                                                        | Value in the example                               |
+| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| The negative back group has a longer focal length than the positive front group                                  | 160.6 mm against 142.4 mm, as printed              |
+| Both groups contain cemented surfaces of negative power                                                          | R2 −0.00091, R3 −0.00004 and R6 −0.00234 mm⁻¹ at D |
+| In the front group one cemented surface is convex to the incoming light and the other concave                    | R2 = +42.8 mm, R3 = −107.0 mm                      |
+| The index difference at the cemented surface of the back group is as large as possible, preferably at least 0.09 | 1.6118 − 1.5202 = 0.0916 at D                      |
+
+## Model Scope and Limitations
+
+- **Printed:** seven radii, five glass thicknesses, the air space, the indices and Abbe numbers, the overall focal length, the two group focal lengths and the f-number.
+- **Read from the figure:** the iris position and the clear radii.
+- **Calculated:** the image plane, which is the D-line paraxial focus. The patent prints no back focus.
+- **From Ross's advertisement:** the plate size.
+
+The computed focal length of 304.33 mm is 0.2% below the printed 305 mm. At G′ it is 304.08 mm. The printed focal lengths of the two groups are closer to the G′ results than to the D results, as the table above shows.
+
+## Sources
+
+1. William F. Bielicke, [US 1,073,950 A](https://patents.google.com/patent/US1073950A/en), _Photographic Lens_, assigned to Ross Limited; filed July 1, 1912, patented September 23, 1913.
+2. Ross, "Telecentric (Patent) Lenses", advertisement in _The British Journal Almanac_, pp. 46–47: focal lengths, plate sizes, flange diameters, overall lengths, back cell to screen distances and settings.
+3. Camera-wiki, [Telecentric](https://camera-wiki.org/wiki/Telecentric): designer, dates and construction, citing Ross catalogues of 1912, 1914 and about 1922.
+4. Science Museum Group, [Ross Telecentric lens](https://collection.sciencemuseumgroup.org.uk/objects/co8204593/ross-telecentric-lens), object 1990-5036/1261: an 11-inch f/5.4 example.
