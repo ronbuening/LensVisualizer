@@ -169,7 +169,7 @@ Here LW and LT are the lengths from the first surface to the image at the wide a
 
 ## Apertures, Field and Model Limits
 
-The patent prints no clear diameters. The rims are read from Figure 9 to about 0.1 mm. L1 has a semi-diameter of 13.0 mm; its rear curve ends at 10.8 mm, and a flat runs from there to the rim. L2 and L3 measure 10.7 and 10.35 mm, G2 6.2–6.55 mm, G3 4.45 mm and G4 7.0–7.6 mm. At full aperture the corner of the 14.25 mm image height receives about 52, 68 and 74% of the axial beam's cross-section at the three printed positions.
+The patent prints no clear diameters. The rims are read from Figure 9 to about 0.1 mm. L1 has a semi-diameter of 13.0 mm; its rear curve ends at 10.8 mm, and a flat runs from there to the rim. L2 and L3 measure 10.7 and 10.35 mm, G2 6.2–6.55 mm, G3 4.45 mm and G4 7.0–7.6 mm. The front curve of L9 ends at 7.1 mm, with a flat from there to its 7.6 mm rim. At full aperture the corner of the 14.25 mm image height receives about 52, 68 and 74% of the axial beam's cross-section at the three printed positions.
 
 The 28.5 mm image circle is twice the 14.25 mm image height of Figure 10A. The traced distortion at that height is −8.5% at wide, −0.9% at the middle position and +0.5% at tele, in agreement with the plots. The barrel distortion at the wide end explains the wide printed field of 74.2°. A lens of 20.6 mm without distortion would cover 69.3° at the same height, and Samsung lists 70.2°.
 

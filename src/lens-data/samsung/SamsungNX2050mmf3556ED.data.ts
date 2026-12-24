@@ -25,8 +25,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * Iris: its radius at each position follows from the f-number, printed at three positions and interpolated at the rest.
  * Rims: the patent prints none. All are read from FIG. 9 to about 0.1 mm. The rear curve of L1 ends at 10.8 mm in a flat
- * that runs out to the 13 mm rim. The gap-sag limit is 0.94 because L1 and L2 nearly touch at the edge, as FIG. 9 draws
- * them: at 10.7 mm their curves take up 93.2 % of the 6.33 mm between them.
+ * that runs out to the 13 mm rim, and the front curve of L9 ends at 7.1 mm in a flat out to 7.6 mm. The gap-sag limit
+ * is 0.94 because L1 and L2 nearly touch at the edge, as FIG. 9 draws them: at 10.7 mm their curves take up 93.2 % of
+ * the 6.33 mm between them.
  *
  * Image circle: twice the 14.25 mm image height of FIG. 10A. Glass: the indices are d-line values (FIGS. 10A–10C plot
  * 587.56 nm). Each label names a catalog glass with the same values; the maker's suppliers are not known.
@@ -301,7 +302,8 @@ const LENS_DATA = {
       label: "17",
       R: -15.495,
       d: 1.4,
-      sd: 7.6,
+      sd: 7.1,
+      rimExtensionSd: 7.6,
       medium: 9,
     },
     {

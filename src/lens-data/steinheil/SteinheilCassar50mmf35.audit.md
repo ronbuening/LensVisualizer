@@ -79,7 +79,7 @@ The mount is left open because the catalogue sells the lens in a barrel or in a 
 
 ## Remaining Questions
 
-- Did the 5 cm f/3.5 Cassar use this prescription at half size? A Steinheil data sheet or section drawing would settle it.
+- Did the 5 cm f/3.5 Cassar use this prescription at half size? A Steinheil data sheet or section drawing would settle it. The Deutsches Museum's Steinheil archive (FA 005, items 1616 and 1617) is said to hold f/3.5 Cassar files, among them 50 mm test reports. They have not been seen.
 - Where was the iris in the production lens?
 - What were the lens's release date, filter size, number of iris blades, smallest aperture and closest focus?
 - Which glasses did Steinheil use? A glass list of the 1920s with both D and G′ indices could identify them.
