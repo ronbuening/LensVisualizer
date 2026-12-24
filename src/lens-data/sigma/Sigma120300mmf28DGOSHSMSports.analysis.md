@@ -233,7 +233,7 @@ $f_W$ and $f_T$ are the focal lengths of the whole lens at the wide and telephot
 
 The patent prints an effective radius for every surface, which ¶0047 defines as the height of the light rays. The model uses these values unchanged, including the 17.55 mm iris radius. With that iris, a traced marginal ray gives f/2.92 at all three printed focal lengths, as the patent states. The marketed f/2.8 and 120–300 mm are rounded figures for the production lens. The design values are f/2.92 and 123.60–291.00 mm.
 
-These are optical clear radii and not the edges of the glass. Fig. 11 draws the elements roughly 1–2 mm larger, and Sigma's section also draws most of them larger.
+These are optical clear radii and not the edges of the glass. Fig. 11 draws the elements roughly 1–2 mm larger, and Sigma's section also draws most of them larger. Fig. 11 also gives every element a square edge. On 12 concave or nearly plane faces, the diagram adds a flat rim from the printed radius out to the printed radius of the element's other face. These flat rims admit no extra light and block none.
 
 The printed image height of 21.63 mm covers the full-frame corner. The model reaches it at half-angles of 9.90°, 6.41° and 4.17°. The printed angles of view, 19.9°, 13.0° and 8.5°, correspond to that image height without distortion. The calculated distortion of +0.25%, +1.4% and +2.0% accounts for the difference and agrees with Figs. 12–14.
 

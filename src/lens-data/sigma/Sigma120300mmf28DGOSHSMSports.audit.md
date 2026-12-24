@@ -30,6 +30,7 @@ The calculated d, C and g spherical aberration and the distortion agree with Fig
 - **Zoom positions.** Only 123.60, 189.83 and 291.00 mm are printed. At the 23 other positions D6 lies between its printed values and D15 is solved for paraxial focus on the fixed image plane, with D6 + D15 + D20 held at the printed 97.2584 mm. The image stays within 0.02 mm of the plane at and between positions. D20 reverses once, by 1.23 mm from about 253 mm to telephoto. The travel of G2 and the fixed image plane force this turn, and Fig. 11 draws the path of G3 flattening there.
 - **Focus rows.** The patent prints infinity and one near state at each of its three focal lengths. The near rows at the 23 other zoom positions are calculated to the same 1:40 magnification. The middle focus row is calculated at every zoom position, the three printed ones included, and holds the image within 0.02 mm of the plane between infinity and the near state. Only the three printed near states carry object distances.
 - **Gap allowance.** The clear radii are the printed effective radii, which ¶0047 defines as ray heights. They bring facing surfaces close together at the rim: the sags take up 95.5% of the air gap at S11/S12, 95.3% at S13/S14, 96.3% at S24/S25 and 96.0% at S33/S34. The default limit is 90%. `checks.gapSagFrac` is 0.97, the smallest two-decimal value that keeps every printed radius. The narrowest clearance is 0.09 mm, at S24/S25.
+- **Flat rims.** The patent gives no outer diameters. Fig. 11 draws every element square-cut, and on the strongly curved concave faces the vertical flat begins within about 1 mm of the printed clear radius. Twelve faces keep their printed clear radius and carry a flat land out to the printed radius of the element's other face. The figure's glass edges lie another 1.2–3.4 mm beyond the ends of these lands.
 - **Glass.** The patent names no glass. Hoya catalog rows match every printed pair within 0.00001 in nd and 0.13 in νd (FCD100, 94.97 printed against 95.10; all others within 0.04).
 - **Special glass.** The FLD marks on L2 and L3 and the SLD mark on L12 come from the colored elements of Sigma's section and the counts in its press release, not from the patent. [Sigma specifications](https://www.sigma-global.com/en/lenses/s013_120_300_28) · [Sigma press release](https://press.sigmaphoto.com/product/01/sigma-120-300mm-f2-8-dg-os-hsm/)
 
@@ -68,6 +69,15 @@ Sigma lists 23 elements in 18 groups, two FLD and one SLD element, 1.5–2.5 m c
 - The 43.26 mm image diameter is twice the printed 21.63 mm image height.
 
 No printed radius, spacing, glass value, clear radius or back focus was changed.
+
+2026-12-24 rim and glass review:
+
+- Fig. 11 was measured again at 7.557 px/mm, a scale fitted to 36 vertices with a residual of 0.05 mm RMS. The drawn arcs follow the printed radii at the same scale across the axis. The edge heights read to about 0.1 mm.
+- Flat lands were added at S2 (to 50.1 mm), S6 (48.324), S9 (29.97), S11 (25.81), S13 (24.545), S14 (24.327), S22 (26.713), S24 (22.547), S27 (18.751), S30 (16.313), S33 (15.253) and S34 (14.687). Each squares the edge of its element, as drawn. S6, S22 and S30 are so nearly plane that the drawn arc and a flat cannot be told apart.
+- All printed clear radii are unchanged. The corner beam fills 48.2%, 50.2% and 35.9% of the iris at the three printed focal lengths, the same as before, and no field angle loses light.
+- The more strongly curved convex faces keep their printed radii without lands, because the figure continues their curves to the glass edge.
+- The gap allowance stays at 0.97. At 0.96 the printed radii at S24/S25 and S33/S34 are refused.
+- All 23 glass names stand. The calculated C and g curves were compared again with Figs. 12–14 at the axis and at the edge of the aperture, and agree within about 0.02 mm at all three focal lengths.
 
 ## Remaining Questions
 

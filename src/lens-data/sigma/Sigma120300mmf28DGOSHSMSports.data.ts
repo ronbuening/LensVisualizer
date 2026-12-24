@@ -18,6 +18,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * focuses to 1.5 m at the wide end and 2.5 m at telephoto.
  * checks.gapSagFrac 0.97 is the smallest two-decimal value that admits the printed clear radii: the facing surfaces
  * S24 and S25 take up 96.3% of their 2.4692 mm air gap at the rim and still clear by 0.09 mm.
+ * Fig. 11 draws every element square-cut, with the flats beginning at about the printed clear radii. S2, S6, S9, S11,
+ * S13, S14, S22, S24, S27, S30, S33 and S34 therefore carry flat lands out to the printed radius of the element's
+ * other face. The lands block no light. The figure's glass edges lie another 1.2–3.4 mm out.
  * Glass names are catalog equivalents of the printed nd and νd; the patent names no glass or supplier.
  */
 const LENS_DATA = {
@@ -348,19 +351,19 @@ const LENS_DATA = {
   ],
   surfaces: [
     { label: "1", R: 292.8178, d: 3.5, sd: 50.1, medium: 1 },
-    { label: "2", R: 151.5152, d: 0.1495, sd: 49.51 },
+    { label: "2", R: 151.5152, d: 0.1495, sd: 49.51, rimExtensionSd: 50.1 },
     { label: "3", R: 151.5152, d: 14.7105, sd: 49.532, medium: 2 },
     { label: "4", R: -325.9047, d: 0.15, sd: 49.503 },
     { label: "5", R: 120.4737, d: 11.2437, sd: 48.324, medium: 3 },
-    { label: "6", R: 750, sd: 47.824 },
+    { label: "6", R: 750, sd: 47.824, rimExtensionSd: 48.324 },
     { label: "7", R: 104.0988, d: 10, sd: 31.15, medium: 4 },
     { label: "8", R: -268.7154, d: 2, sd: 29.97, medium: 5 },
-    { label: "9", R: 199.7751, d: 4.7738, sd: 27.656 },
+    { label: "9", R: 199.7751, d: 4.7738, sd: 27.656, rimExtensionSd: 29.97 },
     { label: "10", R: 297.9797, d: 1.8, sd: 25.81, medium: 6 },
-    { label: "11", R: 89.2982, d: 4.2314, sd: 24.597 },
+    { label: "11", R: 89.2982, d: 4.2314, sd: 24.597, rimExtensionSd: 25.81 },
     { label: "12", R: -500, d: 1.75, sd: 24.545, medium: 7 },
-    { label: "13", R: 99.8363, d: 6.4189, sd: 23.826 },
-    { label: "14", R: -89.1845, d: 1.75, sd: 23.811, medium: 8 },
+    { label: "13", R: 99.8363, d: 6.4189, sd: 23.826, rimExtensionSd: 24.545 },
+    { label: "14", R: -89.1845, d: 1.75, sd: 23.811, rimExtensionSd: 24.327, medium: 8 },
     { label: "15", R: 625.2, sd: 24.327 },
     { label: "16", R: 339.3872, d: 8.6674, sd: 25.75, medium: 9 },
     { label: "17", R: -59.6578, d: 1.75, sd: 25.93, medium: 10 },
@@ -368,19 +371,19 @@ const LENS_DATA = {
     { label: "19", R: 404.657, d: 3.2553, sd: 26.868, medium: 11 },
     { label: "20", R: -404.657, sd: 26.895 },
     { label: "21", R: 57.6215, d: 9.0437, sd: 26.713, medium: 12 },
-    { label: "22", R: -1000, d: 8.1656, sd: 26.352 },
+    { label: "22", R: -1000, d: 8.1656, sd: 26.352, rimExtensionSd: 26.713 },
     { label: "23", R: 49.6025, d: 7.5813, sd: 22.547, medium: 13 },
-    { label: "24", R: 82.3686, d: 2.4692, sd: 20.752 },
+    { label: "24", R: 82.3686, d: 2.4692, sd: 20.752, rimExtensionSd: 22.547 },
     { label: "25", R: 800, d: 1.7, sd: 20.714, medium: 14 },
     { label: "26", R: 31.0397, d: 7.502, sd: 18.751, medium: 15 },
-    { label: "27", R: 74.6677, d: 8.1217, sd: 18.208 },
+    { label: "27", R: 74.6677, d: 8.1217, sd: 18.208, rimExtensionSd: 18.751 },
     { label: "STO", R: "flat", d: 9.3712 },
     { label: "29", R: 55.8033, d: 6.0288, sd: 16.313, medium: 16 },
-    { label: "30", R: 1000, d: 5, sd: 15.62 },
+    { label: "30", R: 1000, d: 5, sd: 15.62, rimExtensionSd: 16.313 },
     { label: "31", R: 376.9684, d: 4.0519, sd: 15.385, medium: 17 },
     { label: "32", R: -56.2108, d: 1, sd: 15.253, medium: 18 },
-    { label: "33", R: 36.2888, d: 4.7557, sd: 14.266 },
-    { label: "34", R: -62.6446, d: 1, sd: 14.259, medium: 19 },
+    { label: "33", R: 36.2888, d: 4.7557, sd: 14.266, rimExtensionSd: 15.253 },
+    { label: "34", R: -62.6446, d: 1, sd: 14.259, rimExtensionSd: 14.687, medium: 19 },
     { label: "35", R: 48.0419, d: 3.8, sd: 14.687 },
     { label: "36", R: 81.4835, d: 6.1485, sd: 15.802, medium: 20 },
     { label: "37", R: -62.6575, d: 0.15, sd: 16.2 },
