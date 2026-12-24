@@ -13,7 +13,7 @@
  */
 
 import { useMemo, useRef } from "react";
-import { resolveLensSystemData } from "../../utils/catalog/teleconverterCatalog.js";
+import { resolveCameraSystem } from "../../utils/catalog/teleconverterCatalog.js";
 import { stopSemiDiameterForFNumber, wideOpenStopAtZoom } from "../../optics/optics.js";
 import { fNumberAtStopdown } from "../../optics/optics.js";
 import { buildLens, withImageSurfaceSection } from "../../optics/buildLens.js";
@@ -43,6 +43,8 @@ interface UseLensComputationParams {
   lensKey: string;
   /** Converter composed onto the catalog lens before building; ignored when `runtimeLens` is supplied. */
   teleconverterKey?: string | null;
+  /** Sensor-stack selection; null shows the source prescription. */
+  sensorStack?: string | null;
   runtimeLens?: RuntimeLens;
   focusT: number;
   zoomT: number;
@@ -107,6 +109,7 @@ interface UseLensComputationResult {
 export default function useLensComputation({
   lensKey,
   teleconverterKey = null,
+  sensorStack = null,
   runtimeLens,
   focusT: requestedFocusT,
   zoomT: requestedZoomT,
@@ -126,12 +129,12 @@ export default function useLensComputation({
   const buildResult = useMemo((): { L: RuntimeLens; error?: undefined } | { L?: undefined; error: unknown } => {
     if (runtimeLens) return { L: runtimeLens };
     try {
-      const system = resolveLensSystemData(lensKey, teleconverterKey);
+      const system = resolveCameraSystem(lensKey, teleconverterKey, sensorStack).lens;
       return { L: buildLens(withImageSurfaceSection(system, imageSection)) };
     } catch (e) {
       return { error: e };
     }
-  }, [lensKey, teleconverterKey, runtimeLens, imageSection]);
+  }, [lensKey, teleconverterKey, sensorStack, runtimeLens, imageSection]);
 
   const L = buildResult.L;
   const buildError = buildResult.error;

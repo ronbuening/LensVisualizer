@@ -472,6 +472,45 @@ describe("useURLSync — updateURLWithSliders (debounced)", () => {
     expect(applied).not.toHaveProperty("teleconverterKey");
   });
 
+  it("writes and hydrates the chosen camera, also one that the lens cannot take", () => {
+    const dispatchMock = vi.fn();
+    const dispatch = dispatchMock as unknown as Dispatch<LensAction>;
+    const applied = () =>
+      dispatchMock.mock.calls.filter(([action]) => action.type === "APPLY_URL_VIEW_STATE").at(-1)![0].state;
+    const [key] = CATALOG_KEYS;
+    const base = makeState();
+    const state: LensState = {
+      ...base,
+      lens: { ...base.lens, lensKeyA: key, selectedConfigurationKey: key, sensorStackA: "sony-fe.auto.r" },
+    };
+    window.history.replaceState({}, "", `/lens/${key}/`);
+    replaceStateSpy.mockClear();
+    const single = renderHook(({ s }) => useURLSync(s, dispatch, null, true, false), { initialProps: { s: state } });
+    act(() => vi.advanceTimersByTime(100));
+    expect(replaceStateSpy.mock.calls.at(-1)?.[2]).toBe(`/lens/${key}/?v=1&ss=sony-fe.auto.r`);
+
+    window.history.replaceState({}, "", "?v=1&ss=no-such-mount.auto");
+    act(() => window.dispatchEvent(new PopStateEvent("popstate")));
+    expect(applied()).toMatchObject({ sensorStack: "no-such-mount.auto" });
+    window.history.replaceState({}, "", window.location.pathname);
+    act(() => window.dispatchEvent(new PopStateEvent("popstate")));
+    expect(applied()).toMatchObject({ sensorStack: null });
+    single.unmount();
+
+    const comparing: LensState = {
+      ...state,
+      lens: { ...state.lens, comparing: true, lensKeyB: key, sensorStackA: null, sensorStackB: "canon-rf.auto" },
+    };
+    window.history.replaceState({}, "", `/compare/${key}/${key}/`);
+    renderHook(() => useURLSync(comparing, dispatch, null, false, true));
+    act(() => vi.advanceTimersByTime(100));
+    expect(replaceStateSpy.mock.calls.at(-1)?.[2]).toBe(`/compare/${key}/${key}/?v=1&b_ss=canon-rf.auto`);
+    window.history.replaceState({}, "", "?v=1&a_ss=sony-fe.auto&ss=sony-fe.auto");
+    act(() => window.dispatchEvent(new PopStateEvent("popstate")));
+    expect(applied()).toMatchObject({ sensorStackA: "sony-fe.auto", sensorStackB: null });
+    expect(applied()).not.toHaveProperty("sensorStack");
+  });
+
   it("leaves a lens page's history entry as it was once comparison is entered, so Back restores the view", () => {
     const dispatch = vi.fn() as unknown as Dispatch<LensAction>;
     const base = makeState();

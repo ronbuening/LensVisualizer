@@ -260,6 +260,10 @@ export const mtf = {
     "Die Objektivdaten setzen die Bildebene {offset}\u00a0mm vor den paraxialen Fokus der eigenen Konstruktionsdaten: Die abgedruckte bildseitige Schnittweite oder ihre Übertragung stimmt nicht mit den Konstruktionsdaten überein.",
   "mtf.planeNote.behind":
     "Die Objektivdaten setzen die Bildebene {offset}\u00a0mm hinter den paraxialen Fokus der eigenen Konstruktionsdaten: Die abgedruckte bildseitige Schnittweite oder ihre Übertragung stimmt nicht mit den Konstruktionsdaten überein.",
+  "mtf.planeNote.simulatedFront":
+    "Mit dem simulierten Sensorglas liegt die Bildebene {offset}\u00a0mm vor dem paraxialen Fokus.",
+  "mtf.planeNote.simulatedBehind":
+    "Mit dem simulierten Sensorglas liegt die Bildebene {offset}\u00a0mm hinter dem paraxialen Fokus.",
   "mtf.planeNote.best":
     "Diese Kurven gelten für die beste Schärfe auf der Achse ({shift}); „Soll-Bildebene (immer)“ zeigt die hinterlegte Ebene.",
   "mtf.planeNote.held":

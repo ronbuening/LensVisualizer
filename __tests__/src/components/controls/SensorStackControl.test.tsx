@@ -1,0 +1,108 @@
+// @vitest-environment jsdom
+/** The sensor-glass control: what it offers, what it says about the glass on screen, and the way back to the source. */
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import SensorStackControl from "../../../../src/components/controls/SensorStackControl.js";
+import { ingestLens } from "../../../../src/optics/buildLens.js";
+import type { LensDataV2Input } from "../../../../src/types/lensDataV2.js";
+import type { SensorStackPolicyData } from "../../../../src/types/sensorStack.js";
+import { resolveSensorStack, sensorStackOptions } from "../../../../src/utils/catalog/sensorStackCatalog.js";
+import themes from "../../../../src/utils/theme/themes.js";
+
+afterEach(cleanup);
+
+/** An APS-C prime sold for two mounts, one with a verified default and one without. */
+function lens(policy: Partial<SensorStackPolicyData> = {}) {
+  return ingestLens({
+    schema: 2,
+    key: "test-stack-control-lens",
+    name: "Test lens",
+    catalog: { lensMounts: ["canon-rf", "sony-fe"], imageFormat: "aps-c" },
+    elements: [{ id: 1, name: "L1", label: "Element 1", type: "Biconvex Positive", nd: 1.5168, vd: 64.17 }],
+    surfaces: [
+      { label: "STO", R: "flat", d: 1 },
+      { label: "1", R: 25, d: 3, sd: 6, medium: 1 },
+      { label: "2", R: -25, d: 23, sd: 6 },
+    ],
+    focus: { closeFocusM: 0.6 },
+    aperture: { nominalFNumber: 4, fStops: [4, 5.6, 8] },
+    sensorStack: { source: "air", note: "Synthetic", ...policy },
+    layout: { yScFill: 0.55 },
+  } satisfies LensDataV2Input).prescription;
+}
+
+function open(token: string | null, data = lens()) {
+  const mounts = data.catalog.lensMounts!;
+  const { lens: system, resolution } = resolveSensorStack(data, mounts, token);
+  const onChange = vi.fn();
+  render(
+    <SensorStackControl
+      theme={themes.dark}
+      isWide
+      ariaLabel="Sensor glass"
+      onChange={onChange}
+      state={{
+        token,
+        options: sensorStackOptions(data, mounts),
+        resolution,
+        plates: system.rearPlates ?? [],
+        policy: data.sensorStack ?? null,
+      }}
+    />,
+  );
+  const trigger = screen.getByRole("button", { name: /^Sensor glass\./ });
+  fireEvent.click(trigger);
+  return { onChange, trigger, panel: within(screen.getByRole("dialog")) };
+}
+
+describe("SensorStackControl", () => {
+  it("starts at the source prescription and asks for a mount before simulating anything", () => {
+    const source = open(null);
+    expect(source.trigger.textContent).toBe("SENSOR: SOURCE");
+    expect(source.panel.queryByLabelText("Camera mount")).toBeNull();
+    fireEvent.click(source.panel.getByRole("button", { name: "Camera simulation" }));
+    expect(source.onChange).toHaveBeenCalledWith("auto.auto");
+  });
+
+  it("offers every mount without picking one, and drops the glass of the mount before", () => {
+    const { onChange, trigger, panel } = open("auto.auto");
+    expect(trigger.textContent).toBe("SENSOR: CHOOSE");
+    const mount = panel.getByLabelText("Camera mount");
+    expect((mount as HTMLSelectElement).value).toBe("");
+    expect(within(mount).getAllByRole("option").slice(1)).toHaveLength(2);
+    fireEvent.change(mount, { target: { value: "sony-fe" } });
+    expect(onChange).toHaveBeenCalledWith("sony-fe.auto");
+  });
+
+  it("shows thickness, layers, provenance and focus shift of the simulated glass, with a way back", () => {
+    const { onChange, trigger, panel } = open("sony-fe.auto");
+    expect(trigger.textContent).toBe("SENSOR: 2.00 mm");
+    panel.getByRole("region", { name: "2.00 mm of glass in 1 layer" });
+    panel.getByText("Design value from patents");
+    panel.getByText(/2\.000 mm, nd 1\.\d{4}, νd \d+\.\d, then/);
+    panel.getByText(/It does not say whether the design allows for any/);
+    panel.getByText("Assumptions");
+    panel.getByText("Sources");
+    panel.getByText(/Paraxial focus falls 0\.\d{3} mm behind the image plane/);
+    fireEvent.click(panel.getByRole("button", { name: "Refocus" }));
+    expect(onChange).toHaveBeenLastCalledWith("sony-fe.auto.r");
+    fireEvent.click(panel.getByRole("button", { name: "Reset to source" }));
+    expect(onChange).toHaveBeenLastCalledWith(null);
+  });
+
+  it("keeps the source on screen and says so when a choice cannot be honoured", () => {
+    const { onChange, trigger, panel } = open("sony-fe.retired-profile-v0");
+    expect(trigger.textContent).toBe("SENSOR: SOURCE (!)");
+    expect(panel.getByRole("status").textContent).toContain(
+      "The chosen sensor glass is no longer available. Showing the source prescription.",
+    );
+    fireEvent.click(panel.getByRole("button", { name: "Reset to source" }));
+    expect(onChange).toHaveBeenCalledWith(null);
+  });
+
+  it("explains a lens that no camera can be simulated behind", () => {
+    const { panel } = open(null, lens({ source: "unresolved" }));
+    expect((panel.getByRole("button", { name: "Camera simulation" }) as HTMLButtonElement).disabled).toBe(true);
+    expect(panel.getByRole("status").textContent).toContain("does not settle what the glass behind this lens is");
+  });
+});

@@ -107,7 +107,12 @@ export function MtfLensHeader({ model, t }: MtfSectionProps) {
       ) : null}
       {L.isFoldedOptics && shown?.focus ? <p style={muted}>{msg("mtf.header.shiftSign")}</p> : null}
       {view !== "zoom" ? (
-        <ImagePlaneNote result={shown} t={t} onUseAuto={() => updatePreferences({ focus: "auto" })} />
+        <ImagePlaneNote
+          result={shown}
+          simulated={L.sensorStackSimulation !== undefined}
+          t={t}
+          onUseAuto={() => updatePreferences({ focus: "auto" })}
+        />
       ) : null}
     </>
   );
@@ -813,10 +818,20 @@ function MtfProgressStatus({ text, color }: MtfProgressStatusProps) {
 }
 
 /**
- * Explains a lens whose authored image plane contradicts its own prescription's paraxial focus
- * (see `mtfImagePlaneOffset`); spherical-aberration focus shift alone never shows it.
+ * Explains an image plane that is off paraxial focus (see `mtfImagePlaneOffset`): one that contradicts its own
+ * prescription, or simulated sensor glass that moved the focus. Spherical-aberration focus shift alone never shows it.
  */
-function ImagePlaneNote({ result, t, onUseAuto }: { result: MtfResult | null; t: Theme; onUseAuto: () => void }) {
+function ImagePlaneNote({
+  result,
+  simulated,
+  t,
+  onUseAuto,
+}: {
+  result: MtfResult | null;
+  simulated: boolean;
+  t: Theme;
+  onUseAuto: () => void;
+}) {
   const focus = result?.focus;
   if (!focus?.imagePlaneInconsistent || focus.imagePlaneOffsetMm === null) return null;
   const offset = focus.imagePlaneOffsetMm;
@@ -824,7 +839,11 @@ function ImagePlaneNote({ result, t, onUseAuto }: { result: MtfResult | null; t:
   return (
     <p style={{ color: t.muted, margin: "4px 0" }}>
       <span>
-        {msg(offset > 0 ? "mtf.planeNote.front" : "mtf.planeNote.behind", { offset: Math.abs(offset).toFixed(2) })}
+        {simulated
+          ? msg(offset > 0 ? "mtf.planeNote.simulatedFront" : "mtf.planeNote.simulatedBehind", {
+              offset: Math.abs(offset).toFixed(2),
+            })
+          : msg(offset > 0 ? "mtf.planeNote.front" : "mtf.planeNote.behind", { offset: Math.abs(offset).toFixed(2) })}
       </span>{" "}
       {focus.mode === "best-axial" ? (
         <span>{msg("mtf.planeNote.best", { shift: mtfShiftLabel(shift) })}</span>

@@ -241,6 +241,8 @@ export const mtf = {
     "렌즈 데이터의 상면이 같은 데이터로 계산한 근축 초점보다 {offset}\u00a0mm 앞에 있습니다. 인쇄된 백포커스 또는 이를 옮겨 적은 값이 나머지 렌즈 데이터와 맞지 않습니다.",
   "mtf.planeNote.behind":
     "렌즈 데이터의 상면이 같은 데이터로 계산한 근축 초점보다 {offset}\u00a0mm 뒤에 있습니다. 인쇄된 백포커스 또는 이를 옮겨 적은 값이 나머지 렌즈 데이터와 맞지 않습니다.",
+  "mtf.planeNote.simulatedFront": "시뮬레이션한 센서 유리에서는 상면이 근축 초점보다 {offset}\u00a0mm 앞에 있습니다.",
+  "mtf.planeNote.simulatedBehind": "시뮬레이션한 센서 유리에서는 상면이 근축 초점보다 {offset}\u00a0mm 뒤에 있습니다.",
   "mtf.planeNote.best":
     "이 곡선은 축상 최적 초점({shift})을 사용합니다. 데이터에 지정된 상면의 결과를 보려면 “설계 상면(항상)”을 선택하세요.",
   "mtf.planeNote.held": "이 곡선은 고정한 상면(데이터에 지정된 상면에서 {shift})을 사용합니다.",
