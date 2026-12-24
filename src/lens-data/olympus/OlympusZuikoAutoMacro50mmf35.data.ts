@@ -13,14 +13,14 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * Focus: the patent prints two states, 0.1× (d5 = 10.90, d7 = 0.20) and 0.2× (d5 = 10.775, d7 = 0.325), and says that
  * the third component (L4) is coupled to the advance of the whole lens. It prints no object or image distance; both are
- * solved from the prescription at the printed magnifications. Neither infinity nor 1:2 is printed. Those two ends and
- * every other row are calculated: L4 gains 0.02417 mm on the rest of the lens for each millimeter of extension, the
- * constant rate that the two printed states give.
+ * solved from the prescription at the printed magnifications. The production lens focuses to infinity, but the patent
+ * prints no infinity state, so the model starts at the patent's 0.1×, 0.621 m from object to image. It ends at the
+ * production lens's 1:2, which is not printed either. Every row between the two printed states, and from 0.2× to 0.5×,
+ * is calculated: L4 gains 0.02417 mm on the rest of the lens for each millimeter of extension, the constant rate that
+ * the two printed states give. At 0.5× the calculated d7 is 0.6972 mm.
  *
- * How far that rate can be trusted: Olympus's 1977 macro manual tabulates film-to-subject distances from 1:10 to 1:2,
- * and the model agrees with them within 1 mm. (The 1:7 and 1:6 rows agree at the manual's rounded magnifications, 0.14
- * and 0.17.) Nothing published tests the infinity end, where the calculated d7 is 0.0746 mm, so infinity is the less
- * certain end. At 0.5× the calculated d7 is 0.6972 mm.
+ * Olympus's 1977 macro manual tabulates film-to-subject distances from 1:10 to 1:2, and the model agrees with them
+ * within 1 mm. (The 1:7 and 1:6 rows agree at the manual's rounded magnifications, 0.14 and 0.17.)
  *
  * Aperture: the patent prints no f-number. f/3.5 is the production aperture, and the object-side numerical aperture
  * of 0.013 plotted at 0.1× corresponds to it. The iris radius follows from f/3.5. Fig. 1 draws the iris 15.3 mm behind
@@ -42,7 +42,13 @@ const LENS_DATA = {
     lensMounts: ["olympus-om"],
     imageFormat: "135-full-frame",
     imageCircleMm: 43.26,
-    specs: ["5 ELEMENTS / 4 GROUPS", "DESIGN f = 51.78 mm", "ALL SPHERICAL", "FLOATING ELEMENT"],
+    specs: [
+      "5 ELEMENTS / 4 GROUPS",
+      "DESIGN f = 51.78 mm",
+      "ALL SPHERICAL",
+      "FLOATING ELEMENT",
+      "MODEL RANGE 0.1× TO 0.5×",
+    ],
     elementCount: 5,
     groupCount: 4,
     focalLengthMm: { marketing: 50, design: 51.78 },
@@ -135,15 +141,16 @@ const LENS_DATA = {
   ],
   focus: {
     closeFocusM: 0.2259,
+    range: { kind: "finite", farFocusM: 0.6211 },
     keyframes: [
-      0, 0.1032, 0.1977, 0.2843, 0.363686, 0.435, 0.5005, 0.5607, 0.615973, 0.6735, 0.7258, 0.7732, 0.8161, 0.8551,
-      0.8903, 0.9221, 0.9509, 0.9768, 1,
+      0, 0.112073, 0.215009, 0.309614, 0.39648, 0.486887, 0.569082, 0.643569, 0.710992, 0.77228, 0.827599, 0.877572,
+      0.922839, 0.963542, 1,
     ],
-    published: [4, 8],
+    published: [0, 4],
     conjugates: [
       {
         zoomStation: 0,
-        keyframe: 4,
+        keyframe: 0,
         objectDistanceMm: 552.57,
         distanceReference: "first-surface",
         sourceMagnification: "0.1",
@@ -152,7 +159,7 @@ const LENS_DATA = {
       },
       {
         zoomStation: 0,
-        keyframe: 8,
+        keyframe: 4,
         objectDistanceMm: 293,
         distanceReference: "first-surface",
         sourceMagnification: "0.2",
@@ -161,15 +168,15 @@ const LENS_DATA = {
       },
     ],
     description:
-      "The whole lens moves toward the subject, and L4, just behind the iris, moves slightly farther than the rest. The patent prints the spacings at 0.1× and 0.2× only, so neither infinity nor 1:2 is a printed state. Infinity, the positions in between, the range from 0.2× to 0.5× and every image distance are calculated, with L4 gaining on the lens at the constant rate those two states give. Olympus's distance table supports the calculated near range; infinity is the less certain end.",
+      "The whole lens moves toward the subject, and L4, just behind the iris, moves slightly farther than the rest. The real lens focuses to infinity, but the patent prints no infinity state, so the slider starts at the patent's 0.1×. The patent prints the spacings at 0.1× and 0.2× only. The positions in between, the range from 0.2× to 0.5× and every object and image distance are calculated, with L4 gaining on the lens at the constant rate those two states give.",
   },
   gaps: {
     STO: {
       label: "D5 (iris to L4)",
       values: [
         [
-          5.6654, 5.6343, 5.603, 5.5716, 5.54, 5.509, 5.4778, 5.4465, 5.415, 5.3789, 5.3426, 5.3061, 5.2694, 5.2323,
-          5.195, 5.1575, 5.1195, 5.0812, 5.0428,
+          5.54, 5.509, 5.4778, 5.4465, 5.415, 5.3789, 5.3426, 5.3061, 5.2694, 5.2323, 5.195, 5.1575, 5.1195, 5.0812,
+          5.0428,
         ],
       ],
     },
@@ -177,8 +184,8 @@ const LENS_DATA = {
       label: "D7",
       values: [
         [
-          0.0746, 0.1057, 0.137, 0.1684, 0.2, 0.231, 0.2622, 0.2935, 0.325, 0.3611, 0.3974, 0.4339, 0.4706, 0.5077,
-          0.545, 0.5825, 0.6205, 0.6588, 0.6972,
+          0.2, 0.231, 0.2622, 0.2935, 0.325, 0.3611, 0.3974, 0.4339, 0.4706, 0.5077, 0.545, 0.5825, 0.6205, 0.6588,
+          0.6972,
         ],
       ],
     },
@@ -186,8 +193,8 @@ const LENS_DATA = {
       label: "BF",
       values: [
         [
-          37.1361, 38.4259, 39.7205, 41.0206, 42.3266, 43.6107, 44.9004, 46.1967, 47.4986, 48.9903, 50.4938, 52.0054,
-          53.5245, 55.0595, 56.6017, 58.1548, 59.7261, 61.3083, 62.8991,
+          42.3266, 43.6107, 44.9004, 46.1967, 47.4986, 48.9903, 50.4938, 52.0054, 53.5245, 55.0595, 56.6017, 58.1548,
+          59.7261, 61.3083, 62.8991,
         ],
       ],
     },

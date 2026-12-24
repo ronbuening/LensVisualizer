@@ -89,18 +89,17 @@ L3 has two exact matches, the older PBM25 and the later S-TIM25, which differ in
 
 The whole lens moves toward the subject. L4 moves the same way and slightly farther, so the space between the iris and L4 shrinks and the space between L4 and L5 grows.
 
-The patent prints two states only, 0.1× and 0.2×. It prints neither infinity nor 1:2. The object and image distances of the two printed states are solved from the prescription at the printed magnifications.
+The real lens focuses to infinity. The patent prints no infinity state, only 0.1× and 0.2×, so this page starts at the patent's 0.1×, 0.62 m from subject to film. It ends at the production lens's 1:2, which the patent does not print either.
 
-All the other positions in this model are calculated. The two printed states imply that L4 gains 0.0242 mm on the rest of the lens for each millimeter of extension, and the model applies that constant rate over the whole range. The patent says that L4 is mechanically connected to the advance of the lens, and Olympus lists a straight helicoid, but neither states the rate. (Patent, column 2; Olympus lens catalog, 1973, p. 34)
+The object and image distances of the two printed states are solved from the prescription at the printed magnifications. The positions between them, and all those from 0.2× to 0.5×, are calculated. The two printed states imply that L4 gains 0.0242 mm on the rest of the lens for each millimeter of extension, and the model applies that constant rate throughout. The patent says that L4 is mechanically connected to the advance of the lens, and Olympus lists a straight helicoid, but neither states the rate. (Patent, column 2; Olympus lens catalog, 1973, p. 34)
 
-| State    | Source     | Extension (mm) | Iris space d5 (mm) | L4–L5 space d7 (mm) | Focal length (mm) | Object to image (m) |
-| -------- | ---------- | -------------: | -----------------: | ------------------: | ----------------: | ------------------: |
-| Infinity | Calculated |              0 |             11.025 |               0.075 |             51.87 |                   ∞ |
-| 0.1×     | Printed    |           5.19 |             10.900 |               0.200 |             51.78 |               0.621 |
-| 0.2×     | Printed    |          10.36 |             10.775 |               0.325 |             51.69 |               0.367 |
-| 0.5×     | Calculated |          25.76 |             10.403 |               0.697 |             51.41 |               0.226 |
+| State | Source     | Extension from 0.1× (mm) | Iris space d5 (mm) | L4–L5 space d7 (mm) | Focal length (mm) | Object to image (m) |
+| ----- | ---------- | -----------------------: | -----------------: | ------------------: | ----------------: | ------------------: |
+| 0.1×  | Printed    |                        0 |             10.900 |               0.200 |             51.78 |               0.621 |
+| 0.2×  | Printed    |                     5.17 |             10.775 |               0.325 |            51.688 |               0.367 |
+| 0.5×  | Calculated |                    20.57 |             10.403 |               0.697 |             51.41 |               0.226 |
 
-Olympus's 1977 table offers a check on the near side. [Manual table, reproduced by Alan Wood](https://alanwood.net/olympus/macro-lens-50-35.html)
+Olympus's 1977 distance table offers a check on this range. [Manual table, reproduced by Alan Wood](https://alanwood.net/olympus/macro-lens-50-35.html)
 
 | Engraved ratio | Film to subject, Olympus (mm) | Film to subject, model (mm) |
 | -------------- | ----------------------------: | --------------------------: |
@@ -113,8 +112,6 @@ Olympus's 1977 table offers a check on the near side. [Manual table, reproduced 
 | 1:2            |                           226 |                       225.9 |
 
 The manual's 1:7 and 1:6 rows look out of step by 6 to 7 mm. They agree within 0.1 mm if the manual's rounded magnifications of 0.14 and 0.17 were used to calculate them. At 1:2 the model would give 227.6 mm if L4 did not float at all, and 227.2 mm if it stopped at its 0.2× position. The table therefore favors a float that continues to 1:2, although it is only printed to the nearest millimeter.
-
-Nothing published tests the other end. Infinity is the less certain end of the model.
 
 ## Effect of the Floating Element
 
@@ -139,7 +136,9 @@ The patent also calls it desirable for the indices of the cemented pair to diffe
 
 The iris and all clear radii are measured on Fig. 1, since the patent prints none. The iris stands 5.36 mm behind L3, and its size follows from f/3.5. The facing surfaces of L3 and L4 end at 5.95 and 5.70 mm, where the figure draws flat lands out to 8.1 and 7.55 mm. Olympus's drawing ends L3's rear curve nearer 7 mm. The patent's coma plots support the smaller figure, because with it the off-axis beam at 0.1× is as wide as the plots show, within about 0.04 of the pupil radius.
 
-Wide open at infinity, about 62% of the corner beam passes the rims, and the light to the corner is limited mainly by L3's rear face and L4's front face. The factory clear diameters are not published.
+The model covers 0.1× to 0.5×. Infinity and the distances beyond 0.62 m, which the real lens also reaches, are left out because the patent gives no spacings for them.
+
+Wide open at 0.1×, about 70% of the corner beam passes the rims, and the light to the corner is limited mainly by L3's rear face and L4's front face. The factory clear diameters are not published.
 
 The model represents the lens alone, without the 25 mm extension tube that takes the production lens to life size.
 
