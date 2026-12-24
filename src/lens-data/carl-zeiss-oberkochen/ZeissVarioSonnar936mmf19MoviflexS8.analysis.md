@@ -84,7 +84,7 @@ ne = 1.57832, νe = 41.04. Glass: LF7 (SUMITA equivalent). No focal power. The p
 
 ### LX: Negative Meniscus
 
-ne = 1.74618, νe = 27.97. Glass: FD3 (HOYA equivalent). f = −94.2 mm. This thick meniscus stands directly behind the iris with its concave face toward it. It takes out most of the convergence, so the axial light crosses the 5.1 mm space to LXI almost parallel.
+ne = 1.74618, νe = 27.97. Glass: FD3 (HOYA equivalent). f = −94.2 mm. This thick meniscus stands directly behind the iris with its concave face toward it. It takes out most of the convergence, so the axial light crosses the 5.1 mm space to LXI almost parallel. Fig. 1 draws a flat rim around the concave face, from about 4.4 to 5.5 mm off the axis, and the model includes it.
 
 ### LXI: Biconvex Positive
 
@@ -137,7 +137,7 @@ Zeiss Ikon's brochure says the lens focuses down to 4 ft (1.22 m). Supplementary
 
 ## The Production Lens
 
-The Super 8 camera database at Filmkorn lists the Moviflex S8 as marketed in 1967. The brochure gives the following for the lens:
+The Super 8 camera database at Filmkorn lists the Moviflex S8 as marketed in 1967. The brochure points to the same year: its imprint carries the code 0667/30-2, which appears to mean June 1967. The brochure gives the following for the lens:
 
 - Aperture: f/1.9 to f/45. The brochure notes that the small stops remove the need for neutral gray filters in bright light.
 - Closest focus: 4 ft.
@@ -155,5 +155,5 @@ The Super 8 camera database at Filmkorn lists the Moviflex S8 as marketed in 196
 
 - [US 3,464,763 A (Google Patents)](https://patents.google.com/patent/US3464763A/en): table, focal lengths, Figs. 1 and 2, and the family list with the British publication date.
 - [DE 1 277 581 B (Google Patents)](https://patents.google.com/patent/DE1277581B/de): German publication with r1 = 112.200 mm.
-- [Zeiss Ikon-Voigtländer, "Moviflex S8" brochure, order no. 3549 (Pacific Rim Camera)](https://www.pacificrimcamera.com/rl/00463/00463.pdf), by PDF page: lens section and technical data (p. 3), angles of view (p. 4), zoom lever (p. 5), aperture dial (p. 7), closest focus and supplementary lenses (p. 10), filters (p. 11).
+- [Zeiss Ikon-Voigtländer, "Moviflex S8" brochure, order no. 3549 (Pacific Rim Camera)](https://www.pacificrimcamera.com/rl/00463/00463.pdf), by PDF page: lens section and technical data (p. 3), angles of view (p. 4), zoom lever (p. 5), aperture dial (p. 7), closest focus and supplementary lenses (p. 10), filters (p. 11), imprint (p. 12).
 - [Filmkorn Super 8 database, Zeiss Ikon Moviflex S8](https://www.filmkorn.org/super8data/database/cameras_list/cameras_zeiss/zeiss_moviflex_s8.htm): marketing year, aperture range and filter size.

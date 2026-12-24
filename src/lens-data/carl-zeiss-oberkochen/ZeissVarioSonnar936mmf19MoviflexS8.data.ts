@@ -13,7 +13,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * calculated: their group B positions are chosen between the printed ones and group C holds the image in place.
  * Stop: the patent puts the iris in the air space d17 = 4.00 mm but prints no position. Fig. 1 draws it 31% of the way
  * through, which gives 1.20 and 2.80 mm. Its radius, about 4.49 mm at every station, follows from f/1.9.
- * Semi-diameters: not printed; read from Fig. 1, which is drawn to scale at f = 20.2 mm.
+ * Semi-diameters: not printed; read from Fig. 1, which is drawn to scale at f = 20.2 mm, about 1.4 times life size.
+ * Fig. 1 also draws a flat rim around the concave front face of LX: r18 ends at 4.4 mm, the flat runs out to 5.5 mm.
  * Glass: the patent names none. Each label is a catalog glass that reproduces the printed e-line pair.
  * Focus: infinity only. The patent prints no near state and names no focusing group.
  */
@@ -247,7 +248,7 @@ const LENS_DATA = {
     { label: "16", R: "flat", d: 5.0, sd: 5.2, medium: 9 },
     { label: "17", R: "flat", d: 1.2, sd: 5.2 },
     { label: "STO", R: "flat", d: 2.8 },
-    { label: "18", R: -8.2937, d: 5.3, sd: 4.4, medium: 10 },
+    { label: "18", R: -8.2937, d: 5.3, sd: 4.4, rimExtensionSd: 5.5, medium: 10 },
     { label: "19", R: -11.971, d: 5.1, sd: 5.5 },
     { label: "20", R: 87.852, d: 2.8, sd: 5.9, medium: 11 },
     { label: "21", R: -24.057, d: 0.05, sd: 5.9 },
