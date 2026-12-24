@@ -79,9 +79,13 @@ No Pentax section drawing of this lens was found. The link rests on the specific
 - Elements: shapes, focal lengths, roles, the three cemented pairs and the four groups are identified. Each element names a catalog glass that matches the printed pair.
 - Product data: the name is that of the production lens, and its 1.2 m focus limit is recorded. A separate image-circle value is omitted, because the patent’s 43.2 mm is the diagonal of the 35 mm frame.
 
+2026-12-24 review:
+
+- Source errata: the difference between the table and Figure 2C at 145 mm is now an unresolved entry in `source.errata`. It was described only in this log. No prescription value changed.
+
 ## Remaining Questions
 
 - The production radii, spacings and glass suppliers are undocumented. A Pentax section drawing would test the match.
 - The iris position is not confirmed by any drawing or by a stated measurement.
-- Figure 2C differs from the table. It shows 2.5% distortion and at most 0.06 mm of negative spherical aberration. The table gives 2.8% and 0.13 mm at 145 mm. The model comes closest to Figure 2C at about 135–140 mm. Figures 2A and 2B agree with the model.
+- Figure 2C differs from the table. It shows 2.5% distortion and at most 0.06 mm of negative spherical aberration. The table gives 2.8% and 0.13 mm at 145 mm. The model comes closest to Figure 2C at about 135–140 mm. Figures 2A and 2B agree with the model. The cause is not isolated, so the printed values are kept and the difference is recorded as an unresolved entry in `source.errata`.
 - Cine Lens Wiki lists a magnification of about 0.12× without a source. No Pentax figure was found to compare with the calculated 0.15× at the long end. [Cine Lens Wiki](https://cinelenswiki.com/lens:pen-msmc75-150mmf4)

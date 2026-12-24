@@ -4,6 +4,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * US 4,331,389 A, sole example (column 4, repeated in claim 1). Ryota Ogawa and Yasuo Takahashi for Asahi Kogaku Kogyo
  * Co., Ltd. The 21 spherical radii, axial spacings and twelve d-line glass pairs are at the printed millimetre scale.
  * The heading prints the f-number as "1:41", read here as 1:4.1. The aberration plots are marked 1:4.
+ * At 145 mm the table gives more distortion and spherical aberration than Figure 2C draws, recorded in `source.errata`.
+ * Figures 2A and 2B agree with the table.
  * The two end positions use the printed limits of d5, d10 and d13. The 14 positions between them are calculated for
  * infinity focus with G1, G4 and the image fixed: G2 moves toward the image, and G3 moves toward the image and back.
  * The patent prints no back focus. The paraxial focus lies 56.153 mm behind surface 21 at the wide end and 56.124 mm at
@@ -40,6 +42,12 @@ const LENS_DATA = {
     example: { label: "Sole example", id: null },
     authors: ["Ryota Ogawa", "Yasuo Takahashi"],
     assignees: ["Asahi Kogaku Kogyo Co., Ltd."],
+    errata: [
+      {
+        status: "unresolved",
+        note: "At 145 mm the printed table does not reproduce Fig. 2C. It traces to −0.13 mm of d-line spherical aberration in the zone and +2.8 % distortion at 8.2°, where the plots show about −0.06 mm and +2.5 %. Figs. 2A and 2B agree with the table, and the printed focal lengths of the lens, G1 and G2 are reproduced. No single misprinted value is isolated, so the printed values are kept.",
+      },
+    ],
     sdSource: "figure-measured",
   },
   elements: [
