@@ -60,5 +60,7 @@ Absolute-path candidate surface, image-circle and aperture audits pass; resolver
 - Source read: `patents/US20060072213A1.pdf`, Example 2, PDF pages 36-37.
 - The source tabulates all three infinity states. The focal lengths match (18.50109 / 70.58244 / 194.9958 mm).
 - The zoom gaps after S5, S14 and S24 match the print at every station.
-- The gap after S31 is the file's calculated image distance, not a transcribed row.
+- The gap after S31 is the printed Bf at the middle and tele stations. The source prints 33.04456 mm at wide; the file
+  uses 38.04456 mm, the correction its header documents. Wide is still a tabulated state, with that one value
+  corrected.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -81,5 +81,6 @@ The four Panasonic fixed-camera lenses consistently use Panasonic maker metadata
 - Source read: `patents/US20160054550A1.pdf`, Example 1, PDF pages 24-25.
 - The source tabulates all three infinity states. The focal lengths match (11.2612 / 19.1449 / 32.5307 mm).
 - The zoom gaps after S2, S4A, S10A, the stop and S21 match the print at every station.
-- The gap after S23A is the file's calculated image distance, not a transcribed row.
+- The last gap is the file's calculated image distance. It is within 0.03 mm of the printed d23 (12.6772 / 13.6458 /
+  13.5187 mm).
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.

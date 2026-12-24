@@ -148,5 +148,6 @@ The existing unresolved `source.errata` entry and Section G investigation are re
 - The zoom gaps after S5 and S10 match the print at every station.
 - The gap after S13 is the printed d13 (11.591 mm wide, 11.216 mm tele) less a constant 2.530 mm. The source lists d5,
   d10 and d13 tele first.
-- The gap after S24 is the file's calculated image distance, not a transcribed row.
+- The gap after S24 is the file's calculated image distance, 49.50 / 49.49 mm. The source states fB = 48.523 mm, which
+  its own table does not reproduce; `source.errata` records that as unresolved.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.

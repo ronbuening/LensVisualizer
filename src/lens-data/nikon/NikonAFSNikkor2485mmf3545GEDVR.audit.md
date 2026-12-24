@@ -65,5 +65,6 @@ no duplicate assignee spelling in this batch requires consolidation.
 - The source tabulates all three infinity states. The table prints the spacings of all three states but only the end
   focal lengths, 24.70 and 87.20 mm; the file stores the traced 48.000 mm for the middle one.
 - The zoom gaps after S5, S13A, S19 and S24 match the print at every station.
-- The gap after S30 is the file's calculated image distance, not a transcribed row.
+- The gap after S30 is the file's calculated image distance. It agrees with the printed Bf at both ends (38.819 and
+  56.191 mm) to about 0.001 mm; no middle value is printed.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
