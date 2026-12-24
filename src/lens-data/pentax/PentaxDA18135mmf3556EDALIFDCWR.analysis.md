@@ -40,29 +40,29 @@ The patent numbers the elements 11–13, 21–24, 31–33 and 41–43. The lette
 
 ### L11 and L12 — front cemented doublet in G1
 
-- **L11, negative meniscus.** nd = 1.84666, νd = 23.8. Glass equivalent FDS90 (Hoya). f = −131.02 mm. The convex front surface meets the incoming light, and the dense flint provides the dispersion needed to correct the color of G1.
+- **L11, negative meniscus.** nd = 1.84666, νd = 23.8. Glass equivalent S-TIH53 (Ohara). f = −131.02 mm. The convex front surface meets the incoming light, and the dense flint provides the dispersion needed to correct the color of G1.
 - **L12, biconvex positive.** nd = 1.51680, νd = 64.2. Glass equivalent BSC7 (Hoya). f = +104.87 mm. The crown partner of L11. The pair is only weakly positive, with a focal length of about 528 mm.
 
 ### L13 — positive meniscus
 
-nd = 1.77250, νd = 49.6. Glass equivalent TAF1 (Hoya). f = +96.25 mm. L13 supplies most of the power of G1. Condition (3) ties its rear radius to the wide-end gap behind it, which keeps G1 small while controlling off-axis coma and field curvature (¶0083–0085).
+nd = 1.77250, νd = 49.6. Glass equivalent S-LAH66 (Ohara). f = +96.25 mm. L13 supplies most of the power of G1. Condition (3) ties its rear radius to the wide-end gap behind it, which keeps G1 small while controlling off-axis coma and field curvature (¶0083–0085).
 
 ### L21r and L21 — front hybrid asphere of G2
 
 - **L21r, bonded aspherical resin.** nd = 1.52972, νd = 42.7. Resin unidentified. f = −364.73 mm. The 0.2 mm layer forms the aspherical front surface at S6A.
-- **L21, negative meniscus.** nd = 1.83481, νd = 42.7. Glass equivalent TAFD5F (Hoya). f = −16.15 mm. The steep 12.54 mm rear radius makes this the strongest negative element in the lens. With its resin layer it has a focal length of −15.44 mm.
+- **L21, negative meniscus.** nd = 1.83481, νd = 42.7. Glass equivalent S-LAH55 (Ohara). f = −16.15 mm. The steep 12.54 mm rear radius makes this the strongest negative element in the lens. With its resin layer it has a focal length of −15.44 mm.
 
 ### L22 — biconcave negative
 
-nd = 1.83481, νd = 42.7. Glass equivalent TAFD5F (Hoya). f = −25.96 mm. L22 shares the negative power of G2 with L21, so that neither element carries all of it.
+nd = 1.83481, νd = 42.7. Glass equivalent S-LAH55 (Ohara). f = −25.96 mm. L22 shares the negative power of G2 with L21, so that neither element carries all of it.
 
 ### L23 — biconvex positive
 
-nd = 1.84666, νd = 23.8. Glass equivalent FDS90 (Hoya). f = +17.79 mm. The only positive element in G2 uses the same dense flint as L11. Its high dispersion offsets the color of the three negative elements around it. Both faces have a radius of 29.258 mm.
+nd = 1.84666, νd = 23.8. Glass equivalent S-TIH53 (Ohara). f = +17.79 mm. The only positive element in G2 uses the same dense flint as L11. Its high dispersion offsets the color of the three negative elements around it. Both faces have a radius of 29.258 mm.
 
 ### L24 — negative meniscus
 
-nd = 1.77250, νd = 49.6. Glass equivalent TAF1 (Hoya). f = −31.00 mm. L24 is concave toward the subject and sits 0.685 mm behind L23. The thin air space between their facing surfaces lets the two radii differ, as a cemented joint would not.
+nd = 1.77250, νd = 49.6. Glass equivalent S-LAH66 (Ohara). f = −31.00 mm. L24 is concave toward the subject and sits 0.685 mm behind L23. The thin air space between their facing surfaces lets the two radii differ, as a cemented joint would not.
 
 ### L31 — biconvex positive
 
@@ -74,35 +74,35 @@ nd = 1.48749, νd = 70.4. Glass equivalent FC5 (Hoya). f = +41.59 mm. L32 is the
 
 ### L33 — biconcave negative
 
-nd = 1.70154, νd = 41.2. Glass equivalent BAFD7 (Hoya). f = −49.75 mm. The one negative element of G3 follows L32 across a 0.657 mm air space and balances part of the group's spherical aberration and color.
+nd = 1.70154, νd = 41.2. Glass equivalent S-BAH27 (Ohara). f = −49.75 mm. The one negative element of G3 follows L32 across a 0.657 mm air space and balances part of the group's spherical aberration and color.
 
 ### L41 — biconvex positive ED element
 
-nd = 1.49700, νd = 81.6. Glass equivalent FCD1 (Hoya). f = +28.86 mm. L41 has the highest Abbe number in the lens and corresponds to the ED element marked in Pentax's drawing. The patent uses this one positive element where earlier designs used two (¶0086). Condition (4) sets its focal length relative to the telephoto focal length to limit spherical aberration and sensitivity to assembly errors (¶0089–0091).
+nd = 1.49700, νd = 81.6. Glass equivalent S-FPL51 (Ohara). f = +28.86 mm. L41 has the highest Abbe number in the lens and corresponds to the ED element marked in Pentax's drawing. The patent uses this one positive element where earlier designs used two (¶0086). Condition (4) sets its focal length relative to the telephoto focal length to limit spherical aberration and sensitivity to assembly errors (¶0089–0091).
 
 ### L42 and L43 — rear cemented doublet with the second asphere
 
 - **L42, biconcave negative.** nd = 1.80440, νd = 39.6. Glass equivalent S-LAH63 (Ohara). f = −16.96 mm. It provides the negative power of G4 through the 14.905 mm cemented surface.
-- **L43, biconvex positive.** nd = 1.58913, νd = 61.2. Glass equivalent M-BACD5N (Hoya), a glass for molding. f = +23.18 mm. Its rear surface, S26A, is aspherical. Pentax lists one glass-molded asphere, and its drawing marks this position.
+- **L43, biconvex positive.** nd = 1.58913, νd = 61.2. Glass equivalent L-BAL35 (Ohara), a glass for molding. f = +23.18 mm. Its rear surface, S26A, is aspherical. Pentax lists one glass-molded asphere, and its drawing marks this position.
 
 Cementing the two lowers the sensitivity of the strongly curved surface between them to assembly errors (¶0087). The pair as a whole is negative, with a focal length of about −67 mm.
 
 ## Glass Identification and Selection
 
-Table 21 gives d-line indices and Abbe numbers without glass names. The equivalents below match those values and supply estimated dispersion curves. The glass suppliers used in production and the resin are undocumented.
+Table 21 gives d-line indices and Abbe numbers without glass names. The equivalents below match those values and supply estimated dispersion curves. Both Hoya and Ohara list glasses with most of these values. The Ohara types are used wherever they match, because with them the calculated g-line curves follow the patent's spherical aberration plots at both ends of the zoom range (Figs. 32A and 35A). The glass suppliers used in production and the resin are undocumented.
 
 | Glass equivalent   |      nd |   νd | Positions        |
 | ------------------ | ------: | ---: | ---------------- |
-| Hoya FDS90         | 1.84666 | 23.8 | L11, L23         |
+| Ohara S-TIH53      | 1.84666 | 23.8 | L11, L23         |
 | Hoya BSC7          | 1.51680 | 64.2 | L12              |
-| Hoya TAF1          | 1.77250 | 49.6 | L13, L24         |
+| Ohara S-LAH66      | 1.77250 | 49.6 | L13, L24         |
 | Unidentified resin | 1.52972 | 42.7 | L21r             |
-| Hoya TAFD5F        | 1.83481 | 42.7 | L21, L22         |
+| Ohara S-LAH55      | 1.83481 | 42.7 | L21, L22         |
 | Hoya FC5           | 1.48749 | 70.4 | L31, L32         |
-| Hoya BAFD7         | 1.70154 | 41.2 | L33              |
-| Hoya FCD1          | 1.49700 | 81.6 | L41 (ED)         |
+| Ohara S-BAH27      | 1.70154 | 41.2 | L33              |
+| Ohara S-FPL51      | 1.49700 | 81.6 | L41 (ED)         |
 | Ohara S-LAH63      | 1.80440 | 39.6 | L42              |
-| Hoya M-BACD5N      | 1.58913 | 61.2 | L43 (aspherical) |
+| Ohara L-BAL35      | 1.58913 | 61.2 | L43 (aspherical) |
 
 Dense flint is used for the negative element of positive G1 and for the positive element of negative G2, where its dispersion offsets the color of the rest of the group. Behind the iris, the three main positive elements use low-dispersion glasses with νd from 70.4 to 81.6.
 

@@ -33,7 +33,7 @@ The image plane stands at the printed back focus. The largest distance from the 
 - **Zoom positions.** The rows at 18.60, 70.08 and 131.83 mm are printed. The other 23 are calculated for a fixed image plane. The position of G2 and the G3–G4 gap follow smooth curves in the logarithm of the focal length through their printed values, and G1 and G4 are solved for focal length and focus. At infinity the paraxial focus stays within 0.018 mm of the image plane at and between the rows. The focal length interpolated between rows is within 0.1 mm of the traced value.
 - **Group paths.** The patent says that every group moves monotonically toward the subject from wide to telephoto (¶0068), and Fig. 43 draws a plain arrow for each. The printed rows agree: from 18.60 to 70.08 and then to 131.83 mm, G1 advances 36.48 and 15.02 mm, G2 6.18 and 3.71 mm, G3 with the iris 18.93 and 8.40 mm, and G4 23.89 and 8.94 mm. In the calculated rows no group reverses, and the G3–G4 gap closes steadily.
 - **Focus.** The patent names G2 as the focusing group and its direction (¶0074) but prints no near spacings. The near rows are calculated for a subject 0.4 m from the image plane by moving G2 alone. The travel is 0.90 mm at 18.60 mm, 2.96 mm at 70.08 mm and 5.83 mm at 131.83 mm. Over the whole zoom and focus range the paraxial focus stays within 0.023 mm of the image plane, and within 0.020 mm of the small offset that the printed back focus values themselves carry.
-- **Glass names.** The eight Hoya types and Ohara S-LAH63 match the printed values to within 0.00001 in nd and 0.05 in νd. The patent names no glass. The resin has no catalog equivalent. The ED designation of L41 comes from Pentax's drawing.
+- **Glass names.** The seven Ohara types and Hoya BSC7 and FC5 match the printed values to within 0.00001 in nd and 0.06 in νd. The patent names no glass. Hoya lists types with the same values for six of the seven, so the choice rests on the g-line curves of Figs. 32A and 35A. With the Ohara types the calculated spherical aberration at the g line differs from the plots by 0.004 mm RMS at both telephoto and wide. With the Hoya types it differs by 0.038 mm at telephoto and 0.013 mm at wide. The resin has no catalog equivalent. The ED designation of L41 comes from Pentax's drawing.
 
 ## Product Identification
 
@@ -65,6 +65,8 @@ The prescription and the image plane were already as printed and are unchanged. 
 - **Focus.** It was limited to infinity. The calculated movement of G2 to 0.4 m has been added.
 - **Aperture.** The smallest aperture was f/22 at every zoom position. It is now f/22 at the wide end and f/38 at telephoto, as Pentax states, and the diaphragm is marked as rounded.
 - **Names.** The product name, element descriptions and glass labels are now in plain form, with the resin layer counted as part of L21.
+- 2026-12-24 review:
+  - **Glass equivalents.** L11 and L23 changed from Hoya FDS90 to Ohara S-TIH53, L13 and L24 from TAF1 to S-LAH66, L21 and L22 from TAFD5F to S-LAH55, L33 from BAFD7 to S-BAH27, L41 from FCD1 to S-FPL51, and L43 from M-BACD5N to L-BAL35. Both sets match the printed nd and νd, but only the Ohara set follows the g-line curves in the patent's plots.
 
 ## Remaining Questions
 
