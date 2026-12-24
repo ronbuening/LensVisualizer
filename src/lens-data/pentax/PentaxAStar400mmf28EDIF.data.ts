@@ -16,6 +16,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * of FIG. 10, which fit best between about 3 and 9 mm. Its opening is calculated for f/2.9.
  * The clear radii are measured from FIG. 9 of the Japanese publication. The flat rims outside surfaces 6 and 16 stand
  * for the chamfers drawn there.
+ * The patent prints the partial dispersion θg,d = (ng − nd)/(nF − nC) for L1, L2 and L4. Each dPgF is calculated from
+ * it with (nF − nd)/(nF − nC) taken from the named catalog glass.
  * The patent focuses by moving Gn1 (L5 and L6) toward the image and tabulates infinity only. The ten finite rows, down
  * to Pentax's 4.5 m minimum, are calculated with the image plane and the other groups held fixed.
  * The 49 mm rear filter is not in the patent and is not drawn.
@@ -68,6 +70,8 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 377.06,
       glass: "FC5 (HOYA catalog equivalent; production supplier unspecified)",
+      dPgF: 0.0042,
+      apdNote: "The patent prints θg,d = 1.22100 and states that this glass is not an anomalous-dispersion material.",
     },
     {
       id: 2,
@@ -81,6 +85,7 @@ const LENS_DATA = {
       focalLengthMm: 237.64,
       glass: "S-FPL51 (OHARA catalog equivalent; production supplier unspecified)",
       apd: "patent",
+      dPgF: 0.0306,
       apdNote: "The patent specifies anomalous dispersion for this lens and prints θg,d = 1.23153.",
     },
     {
@@ -107,6 +112,7 @@ const LENS_DATA = {
       focalLengthMm: 235.14,
       glass: "S-FPL51 (OHARA catalog equivalent; production supplier unspecified)",
       apd: "patent",
+      dPgF: 0.0306,
       apdNote: "The patent specifies anomalous dispersion for this lens and prints θg,d = 1.23153.",
     },
     {
@@ -175,7 +181,7 @@ const LENS_DATA = {
     { label: "14", R: 300.928, d: 6, sd: 33.9 },
     { label: "STO", R: "flat", d: 19.276 },
     { label: "15", R: 117.904, d: 4.592, sd: 24.5, medium: 8 },
-    { label: "16", R: 49.98, d: 121.216, sd: 22, rimExtensionSd: 24.5 },
+    { label: "16", R: 49.98, d: 121.216, sd: 22.6, rimExtensionSd: 24.5 },
   ],
   focus: {
     closeFocusM: 4.5,

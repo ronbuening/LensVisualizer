@@ -29,14 +29,15 @@ The US print drops the minus sign of r12 in Example 1, where the Japanese table 
 
 The last-vertex distance uses the corrected d1. The table as printed gives 119.776 mm. Condition (3) uses the object-side surface of L3, as the Japanese claim defines it. The US text names the image-side surface, which would give 2.71.
 
-The surface geometry has no edge-thickness or overlap errors. The f/2.9 axial beam at infinity clears every rim by at least 1.4 mm. The chief ray reaches the 21.65 mm frame corner at infinity and at 4.5 m, and about 80% of the corner pupil area transmits at infinity.
+The surface geometry has no edge-thickness or overlap errors. The f/2.9 axial beam at infinity clears every rim by at least 1.4 mm. The chief ray reaches the 21.65 mm frame corner at infinity and at 4.5 m, and about 81% of the corner pupil area transmits at infinity.
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** FIG. 9 of the Japanese publication gives 70.6 mm for L1, 66.2 mm for L2, 63.8 and 58.2 mm for the front and rear of L3, 58.2 mm for L4, 45.1 mm for L5, 44.1 mm for L6, 33.9 mm for L7, and 24.5 and 22.0 mm for L8. The axial scale follows the vertex spacings, and the vertical scale, 0.98 of it, follows the drawn curves. The US redrawing reads 1 to 3% larger. Flat rims reach 63.8 mm at surface 6 and 24.5 mm at surface 16, where the figure draws chamfers.
+- **Clear radii.** FIG. 9 of the Japanese publication gives 70.6 mm for L1, 66.2 mm for L2, 63.8 and 58.2 mm for the front and rear of L3, 58.2 mm for L4, 45.1 mm for L5, 44.1 mm for L6, 33.9 mm for L7, and 24.5 and 22.6 mm for L8. The axial scale follows the vertex spacings, and the vertical scale, 0.98 of it, follows the drawn curves. The US redrawing reads 1 to 3% larger. Flat rims reach 63.8 mm at surface 6 and 24.5 mm at surface 16, where the figure draws chamfers.
 - **Iris.** The patent neither draws nor lists it. For stop positions along the axis, the calculated sagittal and meridional curves were compared with FIG. 10. The best fit is 6 mm behind surface 14, with an rms difference of 0.0009 for f = 100. Positions 3 and 9 mm behind it give 0.0015, and 5 mm ahead of surface 13 gives 0.0053. The radius of 28.39 mm is calculated for f/2.9.
 - **Focus.** The patent names Gn1 as the moving group and its direction, and prints no travel. Ten finite positions are calculated with the film plane fixed. The travel to 4.5 m is 37.84 mm of the 47.53 mm available, and the magnification there is −0.100×. The paraxial image shifts by at most 0.019 mm between positions. Pentax publishes no magnification in the documents consulted.
-- **Glass.** The names are catalog equivalents. The largest index difference is 0.000004. The Abbe numbers agree within 0.15, except FC5, whose catalog value of 70.45 is 0.35 above the printed 70.1. The set follows the g-line and C-line curves of FIG. 10 with an rms difference of 0.0010 for f = 100. Replacing FC5 with S-FSL5 (νd 70.24) raises it to 0.0032, and using S-FSL5, S-LAL13 and S-BSM25 for L1, L7 and L8 raises it to 0.0061.
+- **Glass.** The names are catalog equivalents. The largest index difference is 0.000004. The Abbe numbers agree within 0.15, except FC5, whose catalog value of 70.45 is 0.35 above the printed 70.1. The set follows the g-line and C-line curves of FIG. 10 with an rms difference of 0.0008 for f = 100. Replacing FC5 with S-FSL5 (νd 70.24) raises it to 0.0034, and using S-FSL5, S-LAL13 and S-BSM25 for L1, L7 and L8 raises it to 0.0066.
+- **Partial dispersion.** Column 2 of the US patent defines θg,d as (ng − nd)/(nF − nC). Subtracting the catalog value of (nF − nd)/(nF − nC), 0.6909 for FC5 and 0.6943 for S-FPL51, gives θg,F = 0.5301 for L1 and 0.5372 for L2 and L4. Their `dPgF` values are +0.0042 and +0.0306 from the line 0.6438 − 0.001682·νd.
 
 ## Product Identification
 
@@ -62,6 +63,9 @@ Pentax's manual, p. 1, gives eight groups and eight elements, f/32, 6.2°, 4.5 m
 - **Iris.** The earlier position, 5 mm ahead of surface 13, came from the uncorrected table. With the corrected d1 the astigmatism curves place the iris behind L7.
 - **Clear radii.** Estimated values of 72, 70, 67, 60, 46, 44.5, 34 and 24 mm for L1 to L8 are replaced by the figure readings above.
 - **Focus.** The earlier model covered infinity only. The range now extends to 4.5 m with calculated spacings.
+- 2026-12-24 review:
+  - **Partial dispersion.** The printed θg,d values of L1, L2 and L4 now set their g-line indices, through `dPgF` of +0.0042, +0.0306 and +0.0306. The rms difference from the g-line curve of FIG. 10 falls from 0.0014 to 0.0008 for f = 100.
+  - **Rear radius of L8.** The rear curve ends at the chamfer at 22.6 mm, not 22.0 mm, when the Japanese FIG. 9 is measured at both ends. The US figure gives 22.7 mm in proportion to the drawn edge of 24.5 mm. The corner pupil transmission at infinity rises from 79.7% to 80.7%.
 
 ## Remaining Questions
 

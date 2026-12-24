@@ -91,7 +91,7 @@ L8 is the strongest element behind Gp and outweighs L7, so Gn2 is negative overa
 
 ## Glass Identification
 
-The patent specifies the d line and prints partial dispersion ratios θg,d for the three positive elements of Gp. It names no glass makers. The seven labels below are catalog equivalents of the eight printed index and Abbe pairs.
+The patent specifies the d line and prints partial dispersion ratios θg,d for the three positive elements of Gp. It defines the ratio as (ng − nd)/(nF − nC), and the model takes the g-line index of these three elements from it. The patent names no glass makers. The seven labels below are catalog equivalents of the eight printed index and Abbe pairs.
 
 | Element | nd / νd        | θg,d, printed | Catalog equivalent | Position in the design           |
 | ------- | -------------- | ------------: | ------------------ | -------------------------------- |
@@ -103,7 +103,7 @@ The patent specifies the d line and prints partial dispersion ratios θg,d for t
 | L7      | 1.69350 / 53.2 |             — | LAC13 (Hoya)       | Positive element of Gn2          |
 | L8      | 1.65844 / 50.9 |             — | BACED5 (Hoya)      | Negative element of Gn2          |
 
-Several catalog glasses share these coordinates. This set follows the g-line and C-line curves of FIG. 10 within 0.0015 for f = 100. At full aperture the model puts the g line at +0.022 and the C line at +0.020, and the figure reads about +0.021 for both. FC5 has a catalog Abbe number of 70.45, a little above the printed 70.1. Ohara S-FSL5 is nearer at 70.24, but it moves the g-line curve about 0.005 away from the figure.
+Several catalog glasses share these coordinates. This set follows the g-line and C-line curves of FIG. 10 within about 0.003 for f = 100. At full aperture the model puts the g line at +0.024 and the C line at +0.020, and the figure reads about +0.023 for both. FC5 has a catalog Abbe number of 70.45, a little above the printed 70.1. Ohara S-FSL5 is nearer at 70.24, but it moves the g-line curve about 0.005 away from the figure.
 
 ## Focus Mechanism
 
@@ -145,7 +145,7 @@ The US text defines ψn at the image-side surface of the negative element. The J
 
 ## Model Scope and Limitations
 
-The model covers the 24 × 36 mm frame to its corner. Wide open at infinity about 80% of the corner pupil area transmits, limited mainly by the rims ahead of the iris. The 49 mm rear filter has no prescription in the patent and is not drawn. The iris position, clear radii and near spacings are inferred or calculated as described above, and the production lens may differ in all three.
+The model covers the 24 × 36 mm frame to its corner. Wide open at infinity about 81% of the corner pupil area transmits, limited mainly by the rims ahead of the iris. The 49 mm rear filter has no prescription in the patent and is not drawn. The iris position, clear radii and near spacings are inferred or calculated as described above, and the production lens may differ in all three.
 
 ## Sources
 
