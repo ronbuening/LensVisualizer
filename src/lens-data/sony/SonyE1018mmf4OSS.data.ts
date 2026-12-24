@@ -9,7 +9,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * read as e-line indices with d-line Abbe numbers.
  * Conic constant: the printed K is 1 + k, so the file stores K = printed K - 1. Four of the five aspherical faces
  * print K = 1.0000, a spherical base only in this reading, and only this reading gives the spherical aberration of
- * Fig. 4. The equation in paragraph 0122 is misprinted.
+ * Fig. 4. The equation in paragraph 0122 is misprinted; it contains (1 + k), but Fig. 4 excludes that reading.
  * Telephoto D(13): printed 4.6373, applied 4.8373. The applied value gives the stated 17.52 mm focal length, the
  * stated 13.502 mm focal length of G2 and G3 together, the printed back focus, and the sum D(13) + D(15) = 7.079 mm
  * of the other two rows.

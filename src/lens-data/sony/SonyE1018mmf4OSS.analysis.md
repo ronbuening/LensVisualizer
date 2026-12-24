@@ -129,7 +129,7 @@ Sony gives a maximum magnification of 0.1×, in line with the calculated telepho
 
 Five faces on three elements are aspherical: the resin face of L2 (S5A), both faces of L7 (S14A, S15A) and both faces of L10 (S19A, S20A). The patent adds even powers of the height $y$ from $y^2$ to $y^{12}$ to a conic base. The $y^2$ term is zero on every face.
 
-The printed conic constant $K$ is one plus the usual value. Four of the five faces print $K = 1.0000$, which describes a sphere in that form. The table below gives the usual form, in which a sphere is zero, so S5A changes from the printed 0.7547 to −0.2453. The equation in ¶0122 is misprinted and cannot settle the convention, but Fig. 4 does. With this reading the marginal ray at f/4.1 focuses 0.022, 0.019 and 0.004 mm short at the wide, middle and telephoto positions, in agreement with the figure. Taking the printed numbers as the usual constant gives errors of 1.2 to 3.9 mm.
+The printed conic constant $K$ is one plus the usual value. Four of the five faces print $K = 1.0000$, which describes a sphere in that form. The table below gives the usual form, in which a sphere is zero, so S5A changes from the printed 0.7547 to −0.2453. The equation in ¶0122 is misprinted. It does contain (1 + k), which taken literally would mean the usual constant, but Fig. 4 excludes that reading. With this reading the marginal ray at f/4.1 focuses 0.022, 0.019 and 0.004 mm short at the wide, middle and telephoto positions, in agreement with the figure. Taking the printed numbers as the usual constant gives errors of 1.2 to 3.9 mm.
 
 | Term     |     S5A (L2) |   S14A (L7) |   S15A (L7) |   S19A (L10) |   S20A (L10) |
 | -------- | -----------: | ----------: | ----------: | -----------: | -----------: |

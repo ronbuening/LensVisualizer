@@ -27,7 +27,7 @@ The model back focus is the paraxial focus behind S20. The printed back focus is
 
 A check of the surface geometry finds no edge or overlap error. No rim limits the axial f/4.1 beam at any of the eleven zoom rows, and the chief ray reaches the APS-C corner at all of them. The rims pass 77% of the corner beam at the wide end, 98% at 12.51 mm and 90% at telephoto.
 
-At f/4.1 the marginal ray focuses 0.022, 0.019 and 0.004 mm short of the paraxial focus at the three printed positions, in agreement with Fig. 4. At the wide end the red and violet foci lie 0.030 and 0.048 mm behind the reference focus, against about 0.03 and 0.05 mm for the C and g curves in Fig. 4.
+At f/4.1 the marginal ray focuses 0.022, 0.019 and 0.004 mm short of the paraxial focus at the three printed positions, in agreement with Fig. 4. At the wide end the C′ (643.8 nm) and g foci lie 0.030 and 0.048 mm behind the reference focus, against about 0.03 and 0.05 mm for the C and g curves in Fig. 4.
 
 ## Values Not Printed in the Patent
 
@@ -46,7 +46,7 @@ L9 carries an inferred special-dispersion mark because Sony colours that element
 ## Corrections, 2026-12-23
 
 - **Telephoto D(13).** Printed 4.6373 mm, applied 4.8373 mm. The printed value gives a focal length of 17.500 mm, 13.444 mm for G2 and G3 together, an image 0.017 mm behind the printed plane, and D(13) + D(15) = 6.879 mm. The applied value gives 17.516 mm, 13.502 mm, 0.0001 mm and 7.079 mm. The patent states 17.52 mm and 13.502 mm, and the other two rows both sum to 7.079 mm. Fig. 4 shows the axial focus on the image plane. `source.errata` has no form for one value of a zoom row, so the change is recorded here, in the file header and in the analysis. The earlier file kept the printed value.
-- **Conic constant.** The file stores the printed K minus 1, so S5A holds −0.2453 for the printed 0.7547 and the other four faces hold zero for the printed 1.0000. Read as the usual constant, the printed numbers would give marginal errors of −1.24, −1.80 and −3.91 mm, which Fig. 4 rules out. The equation in ¶0122 is misprinted.
+- **Conic constant.** The file stores the printed K minus 1, so S5A holds −0.2453 for the printed 0.7547 and the other four faces hold zero for the printed 1.0000. Read as the usual constant, the printed numbers would give marginal errors of −1.24, −1.80 and −3.91 mm, which Fig. 4 rules out. The equation in ¶0122 is misprinted; it does contain (1 + k), which taken literally points to the rejected reading, but Fig. 4 excludes that.
 - **Index line.** The earlier file treated the indices as d-line values.
 - **Rims.** The earlier clear radii were estimates. They now follow Sony's section.
 - **Zoom rows.** The earlier file had 257 closely spaced rows. Eleven now cover the range, of which three are printed.
