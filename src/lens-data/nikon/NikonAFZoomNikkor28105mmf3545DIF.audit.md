@@ -71,7 +71,7 @@ With the film fixed, the three close rows focus at 0.499 m and the macro row at 
 - **Iris radius.** The position is printed. The radius follows from the f-number and is 7.95, 8.25 and 8.80 mm at the printed positions.
 - **Clear radii.** They are read from Figure 1, to about 0.1 mm, except on seven surfaces. The resin thickness limits surface 6A, and contact near the rim limits 12, 13, 23, 24, 28 and 29.
 - **Rear face of L21.** The drawn curve ends at about 9.4 mm in a flat that runs out to 13.9 mm. The model has the same flat. The rim of L22 at 11.2 mm takes up 97.3% of the air space in front of it, so the permitted share is raised from 0.9 to 0.975.
-- **Rims that touch.** Figure 1 draws L23 and L24, L1 and L2, and L3 and L4 touching. With the printed curves the faces would meet at 8.94, 9.95 and 10.44 mm. The model ends the curves of surfaces 12 and 13 at 8.8 mm, 23 and 24 at 9.8 mm, and 28 and 29 at 10.3 mm. From there a flat runs out to the drawn edge, at 9.3 mm for L23 and L24, 11 mm for L1 and L2, 10.5 mm for L3 and 10.8 mm for L4. The flats take no light compared with the earlier shape. The cemented rear face of L2a ends at 9.05 mm, so the edge of L2a slopes in the model where the figure draws it square.
+- **Rims that touch.** Figure 1 draws L23 and L24, L1 and L2, and L3 and L4 touching. With the printed curves the faces would meet at 8.94, 9.95 and 10.44 mm. The model ends the curves of surfaces 12 and 13 at 8.8 mm, 23 and 24 at 9.8 mm, and 28 and 29 at 10.3 mm. From there a flat runs out to the drawn edge, at 9.3 mm for L23 and L24, 11 mm for L1 and L2, 10.5 mm for L3 and 10.8 mm for L4. The flats take no light compared with the earlier shape. The cemented rear face of L2a ends at 9.05 mm, so the edge of L2a slopes in the model where the figure draws it square. L11a is the same: its edge slopes from 28.0 mm at the front to 26.4 mm at the cemented rear face.
 - **Resin layer.** Figure 1 draws L21 out to 13.93 mm. With the printed shape the resin would run out of thickness at 13.75 mm, so surface 6A ends at 13.4 mm.
 - **Glass names.** The patent names no maker. Ten elements have an exact catalog glass, within 0.00001 in index and 0.11 in Abbe number. L22, L2a, L4, L24a and L24b have none. A close glass is named for its dispersion only, and the printed index is traced. J-LASF017 differs by 0.0017 in index, M-TAF105 by 0.0003 and SF6 by 0.0006. With dispersion from the Abbe number alone, the g-line shift would be −0.05, +0.09 and +0.40 mm, which does not fit the figures. The glass and the resin of L21 have no close catalog entry and stay unmatched.
 
@@ -111,6 +111,10 @@ Example 1 is strongly linked to the AF Zoom-Nikkor 28–105mm f/3.5–4.5D IF. T
   - On the axis the g-line focus moves from −0.13, −0.07 and +0.12 mm to −0.13, −0.06 and +0.13 mm, against −0.13, −0.05 and +0.15 mm in the figures. The row for Figures 2 to 4 in the color table is corrected to these readings. At the edge of the frame the calculated lateral color moves by less than 0.001 mm.
   - Seven clear radii are limits set by the resin or by contact, so the file no longer states that all of them were measured from the figure.
   - The other glass names stay.
+
+2026-12-24 final review:
+
+- The marketed closest focus is given for both ends: 0.5 m at the wide end and 0.22 m in the macro range at 105 mm. The f-number list starts at the printed f/3.58 in place of the marked f/3.5.
 
 ## Remaining Questions
 

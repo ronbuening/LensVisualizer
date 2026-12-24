@@ -22,14 +22,13 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * and 4.57. The calculated f-numbers keep the iris radius on a smooth curve between them.
  *
  * Clear radii are read from Figure 1, to about 0.1 mm, except on seven surfaces that the resin or a contact limits (6A,
- * 12, 13, 23, 24, 28 and 29). The rear curve of L21 (surface 8) ends at a drawn flat. The
- * figure draws the rims of four pairs touching: L21/L22, L23/L24, L1/L2 and L3/L4. Surfaces 12, 13, 23, 24, 28 and 29
- * stop just short of the contact, each with a flat out to the drawn edge. A facing pair may take up 97.5% of its air gap,
- * which L21 and L22 need as drawn.
- * The resin is drawn out to 13.93 mm but would run out of thickness at 13.75 mm, so surface 6A ends at 13.4 mm.
+ * 12, 13, 23, 24, 28 and 29). The rear curve of L21 (surface 8) ends at a drawn flat. The figure draws the rims of four
+ * pairs touching: L21/L22, L23/L24, L1/L2 and L3/L4. Surfaces 12, 13, 23, 24, 28 and 29 stop just short of the contact,
+ * each with a flat out to the drawn edge. A facing pair may take up 97.5% of its air gap, which L21 and L22 need as
+ * drawn. The resin is drawn out to 13.93 mm but would run out of thickness at 13.75 mm, so surface 6A ends at 13.4 mm.
  *
- * Glass: L22, L2a and L4 (nd 1.796681), L24a (1.772789) and L24b (1.804581) have no exact catalog row. The nearest
- * glass is named for color only, because it keeps the g-line focus within about 0.02 mm of Figures 2–4.
+ * Glass: L22, L2a and L4 (nd 1.796681), L24a (1.772789) and L24b (1.804581) have no exact catalog row. A close glass is
+ * named for color only, because it keeps the g-line focus within about 0.02 mm of Figures 2–4.
  */
 
 const LENS_DATA = {
@@ -55,7 +54,7 @@ const LENS_DATA = {
     groupCount: 12,
     focalLengthMm: { marketing: [28, 105], design: [29, 102] },
     fNumber: { marketing: 3.5, design: 3.58 },
-    closeFocusM: { marketing: 0.5 },
+    closeFocusM: { marketing: [0.5, 0.22] },
   },
 
   source: {
@@ -783,7 +782,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { fStops: [3.58, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },

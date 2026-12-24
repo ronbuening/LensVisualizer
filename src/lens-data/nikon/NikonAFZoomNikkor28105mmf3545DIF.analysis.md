@@ -20,7 +20,7 @@ Sato filed a second application on the same day. Its Example 1, in JP H11-142739
 
 MIR dates the introduction of the lens to November 1998. The front thread takes 62 mm filters, and the aperture scale runs to f/22. The normal range reaches 0.5 m. A macro switch extends it to about 0.22 m between 50 and 105 mm. [MIR](https://mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF28105mm/index.htm) · [Nikon instruction manual](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/AF/AF28-105_DIF.pdf)
 
-Nikon's own documents disagree about the diaphragm. The manual describes eight blades, while Nikon's Japanese product page lists nine blades in a rounded diaphragm, as MIR does. The model leaves the number open.
+Nikon's own documents disagree about the diaphragm. The manual describes eight blades, while Nikon's Japanese product page lists nine blades in a rounded diaphragm. MIR also gives nine. The model leaves the number open.
 
 The patent's range is 29 to 102 mm at f/3.58 to f/4.57. The marked 28–105mm and f/3.5–4.5 are rounder figures, and the model keeps the patent's.
 
@@ -152,7 +152,7 @@ The patent prints refractive indices and Abbe numbers for the d line and names n
 | none               | 1.84042 | 43.4 | L21          | none    |
 | none (resin)       | 1.49521 | 56.3 | L21 layer    | none    |
 
-The nearest glasses lend only their dispersion. Every element is traced with its printed index. They are used because they reproduce the patent's color curves. The choice for L24a follows the whole curve, from the axis to 95% of the aperture. Without them the g-line focus at the long end would be about 0.25 mm too far back.
+The three glasses marked nearest or close lend only their dispersion. Every element is traced with its printed index. They are used because they reproduce the patent's color curves. The choice for L24a follows the whole curve, from the axis to 95% of the aperture. Without them the g-line focus at the long end would be about 0.25 mm too far back.
 
 | g-line focus relative to d on the axis (mm) |  Wide | Middle |  Tele |
 | ------------------------------------------- | ----: | -----: | ----: |
@@ -249,7 +249,7 @@ Wide open at infinity, the share of the full beam that reaches the corner of the
 ## Sources
 
 - Haruo Sato, ズームレンズ (Zoom Lens), JP H11-142740 A, published 28 May 1999. [Patent record](https://patents.google.com/patent/JPH11142740A/ja)
-- Haruo Sato, ズームレンズ (Zoom Lens), JP H11-142739 A, published 28 May 1999.
+- Haruo Sato, ズームレンズ (Zoom Lens), JP H11-142739 A, published 28 May 1999. [Patent record](https://patents.google.com/patent/JPH11142739A/ja)
 - Nikon Imaging Japan, AI AF Zoom-Nikkor 28–105mm f/3.5–4.5D (IF), discontinued product. [Product page](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_28-105mm_f35-45d_if/)
 - Nikon, _AF Zoom-Nikkor 28–105mm f/3.5–4.5D IF Instruction Manual_. [PDF](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/AF/AF28-105_DIF.pdf)
 - MIR, AF Zoom-Nikkor 28–105mm f/3.5–4.5D IF, with the lens section and the introduction date. [Page](https://mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF28105mm/index.htm)
