@@ -18,9 +18,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The patent prints infinity spacings only and says that G2 moves toward the subject to focus. The travel of G2 to
  * Pentax's 0.4 m minimum focus distance is calculated.
  *
- * Clear radii are measured on Fig. 34, the wide-angle section. The curve at S8 ends at 8.47 mm, and the figure
- * continues it with a flat edge to 11.48 mm. With these radii the chief ray reaches the printed 14.24 mm image height
- * at every zoom position.
+ * Clear radii are measured on Fig. 34, the wide-angle section, except in G2. The lateral aberration curves of Fig. 36
+ * are drawn over the beam the lens passes, and at the wide end that beam is slightly wider than the drawn edges of G2
+ * allow. S6A to S14 are therefore 0.07 to 0.23 mm larger than drawn. The curve at S8 ends at 8.7 mm (drawn 8.47 mm) and
+ * a flat edge continues it to the rim, as in the figure. The chief ray reaches the printed 14.24 mm image height at
+ * every zoom position.
  * The 0.2 mm resin layer on L21 is a separate medium here and part of L21 in the 13-element count.
  */
 const LENS_DATA = {
@@ -233,18 +235,18 @@ const LENS_DATA = {
       label: "6A",
       R: 5919.346,
       d: 0.2,
-      sd: 11.48,
+      sd: 11.55,
       medium: 4,
       asphere: { K: 0, A4: 0.00003278, A6: -8.984e-8, A8: 2.257e-10, A10: -1.012e-13 },
     },
-    { label: "7", R: 187.094, d: 1.25, sd: 11.48, medium: 5 },
-    { label: "8", R: 12.54, d: 5.27, sd: 8.47, rimExtensionSd: 11.48 },
-    { label: "9", R: -39.288, d: 1.22, sd: 8.27, medium: 6 },
-    { label: "10", R: 49.013, d: 0.5, sd: 8.27 },
-    { label: "11", R: 29.258, d: 3.68, sd: 7.87, medium: 7 },
-    { label: "12", R: -29.258, d: 0.685, sd: 7.87 },
-    { label: "13", R: -19.62, d: 1.25, sd: 7.65, medium: 8 },
-    { label: "14", R: -111.613, sd: 7.65 },
+    { label: "7", R: 187.094, d: 1.25, sd: 11.55, medium: 5 },
+    { label: "8", R: 12.54, d: 5.27, sd: 8.7, rimExtensionSd: 11.55 },
+    { label: "9", R: -39.288, d: 1.22, sd: 8.35, medium: 6 },
+    { label: "10", R: 49.013, d: 0.5, sd: 8.35 },
+    { label: "11", R: 29.258, d: 3.68, sd: 8.03, medium: 7 },
+    { label: "12", R: -29.258, d: 0.685, sd: 8.03 },
+    { label: "13", R: -19.62, d: 1.25, sd: 7.8, medium: 8 },
+    { label: "14", R: -111.613, sd: 7.8 },
     { label: "STO", R: "flat", d: 0.7 },
     { label: "16", R: 57.787, d: 2.282, sd: 7.12, medium: 9 },
     { label: "17", R: -57.787, d: 0.5, sd: 7.12 },

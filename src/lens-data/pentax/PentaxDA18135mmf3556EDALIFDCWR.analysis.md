@@ -32,7 +32,7 @@ The patent compares this layout with five-group zooms, whose extra components ma
 
 Table 22 prints spacings at 18.60, 70.08 and 131.83 mm. The 23 positions between them are calculated for a fixed image plane. They follow the patent's statement that all four groups move monotonically toward the subject and that G1 moves furthest (¶0068). G2 and the G3–G4 gap take smooth curves through the printed values, and the positions of G1 and G4 are solved for focal length and focus. The exact production path is not published. One iris radius of about 6.6 mm produces all three printed f-numbers, so the iris is modeled with a constant opening.
 
-The clear radii are measured on Fig. 34. At full aperture the axial beam passes and the chief ray reaches the 14.24 mm corner at every zoom position. Estimated geometric corner transmission is about 47% at 18.6 mm, 58% at 70 mm and 61% at 131.8 mm. It is lowest at the wide end and stays between 48% and 61% at the other positions.
+The clear radii are measured on Fig. 34, except in G2. The patent's lateral aberration plots cover only the beam that the lens passes, and at the wide end that beam is slightly wider than the drawn edges of G2 allow. The model therefore makes those edges 0.07 to 0.23 mm larger. At full aperture the axial beam passes and the chief ray reaches the 14.24 mm corner at every zoom position. Estimated geometric corner transmission is about 54% at 18.6 mm, 58% at 70 mm and 61% at 131.8 mm. It is lowest near 30 mm, at about 48%.
 
 ## Element-by-Element Analysis
 

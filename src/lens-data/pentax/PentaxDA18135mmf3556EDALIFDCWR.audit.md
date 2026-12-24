@@ -28,7 +28,19 @@ The image plane stands at the printed back focus. The largest distance from the 
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** All are measured on Fig. 34, the wide-angle section, which was scaled along and across the axis from the prescription. The outline agrees with the prescription to 0.04 mm RMS. Fig. 31, the telephoto section, gives radii up to 0.24 mm larger. The curve at S8 ends at 8.47 mm and the figure continues it with a flat edge to 11.48 mm, which the model draws as an opaque land.
+- **Clear radii.** Those of G1, G3 and G4 are measured on Fig. 34, the wide-angle section, which was scaled along and across the axis from the prescription. The outline agrees with the prescription to 0.04 mm RMS. Fig. 31, the telephoto section, gives radii up to 0.24 mm larger. In G2 the drawn edges are 11.48 mm at S6A and S7, 8.27 mm at S9 and S10, 7.87 mm at S11 and S12, and 7.65 mm at S13 and S14. The curve at S8 ends at 8.47 mm, and the figure continues it with a flat edge to 11.48 mm, which the model draws as an opaque land. The model widens these radii to 11.55, 8.35, 8.03, 7.8 and 8.7 mm, for the reason given next.
+- **Edges of G2.** Figs. 33 and 36 plot the lateral aberration at image heights of 7.90, 11.85 and 14.24 mm, telephoto and wide. Every curve fills the full width of its plot. Traced over the whole iris, the d-line curve at 14.24 mm and 18.6 mm would reach −0.35 mm, but the plot ends at −0.03 mm. The plots therefore cover only the beam that the lens passes, stretched to full width about its center. The two ends of each curve were found by fitting its shape:
+
+| Position, image height | Beam in Figs. 33 and 36 | Drawn edges | Model |
+| --- | ---: | ---: | ---: |
+| 18.60 mm, 7.90 mm | −1.00 to +0.85 | −1.00 to +0.86 | −1.00 to +0.86 |
+| 18.60 mm, 11.85 mm | −0.81 to +0.63 | −0.76 to +0.70 | −0.81 to +0.70 |
+| 18.60 mm, 14.24 mm | −0.50 to +0.56 | −0.37 to +0.55 | −0.49 to +0.55 |
+| 131.83 mm, 7.90 mm | −1.00 to +0.96 | −1.00 to +0.96 | −1.00 to +0.96 |
+| 131.83 mm, 11.85 mm | −0.60 to +0.90 | −0.61 to +0.91 | −0.61 to +0.91 |
+| 131.83 mm, 14.24 mm | −0.35 to +0.86 | −0.34 to +0.87 | −0.34 to +0.87 |
+
+The ends are fractions of the iris radius, good to about 0.02. The drawn edges fail at two lower ends at the wide setting. Both of those rays cross S11 at 8.02 to 8.04 mm, and one of them needs 8.70 mm at S8. The model uses the smallest radii that let them pass. The upper end at 11.85 mm remains 0.07 too far out, and no edge that explains it was found.
 - **Iris.** Table 21 places it 0.7 mm ahead of S16, and ¶0067 states that it moves with G3. Its radius is not printed. The three printed f-numbers need real-ray radii of 6.686, 6.683 and 6.683 mm, so the model keeps one opening at all zoom positions. The model sets it to 6.62 mm by paraxial calculation, 1% below those values. The f-numbers between the printed positions follow from that opening.
 - **Zoom positions.** The rows at 18.60, 70.08 and 131.83 mm are printed. The other 23 are calculated for a fixed image plane. The position of G2 and the G3–G4 gap follow smooth curves in the logarithm of the focal length through their printed values, and G1 and G4 are solved for focal length and focus. At infinity the paraxial focus stays within 0.018 mm of the image plane at and between the rows. The focal length interpolated between rows is within 0.1 mm of the traced value.
 - **Group paths.** The patent says that every group moves monotonically toward the subject from wide to telephoto (¶0068), and Fig. 43 draws a plain arrow for each. The printed rows agree: from 18.60 to 70.08 and then to 131.83 mm, G1 advances 36.48 and 15.02 mm, G2 6.18 and 3.71 mm, G3 with the iris 18.93 and 8.40 mm, and G4 23.89 and 8.94 mm. In the calculated rows no group reverses, and the G3–G4 gap closes steadily.
@@ -67,11 +79,12 @@ The prescription and the image plane were already as printed and are unchanged. 
 - **Names.** The product name, element descriptions and glass labels are now in plain form, with the resin layer counted as part of L21.
 - 2026-12-24 review:
   - **Glass equivalents.** L11 and L23 changed from Hoya FDS90 to Ohara S-TIH53, L13 and L24 from TAF1 to S-LAH66, L21 and L22 from TAFD5F to S-LAH55, L33 from BAFD7 to S-BAH27, L41 from FCD1 to S-FPL51, and L43 from M-BACD5N to L-BAL35. Both sets match the printed nd and νd, but only the Ohara set follows the g-line curves in the patent's plots.
+  - **Edges of G2.** S6A to S14 are 0.07 to 0.23 mm larger than drawn, because the lateral aberration plots show a wider beam at the wide end than the drawn edges pass. Light in the corner rises from 47% to 54% at 18.6 mm and from 59% to 62% at 20.2 mm. From 21.9 mm upward it is unchanged.
 
 ## Remaining Questions
 
 - **Front rim.** Fig. 34 gives a radius of 24.91 mm, and Pentax's drawing puts the outer edge of this element at about 25.6 mm. The figure reading was kept. It passes the corner chief ray at every zoom position.
-- **Corner light.** The estimated geometric transmission at the corner is 47% at 18.6 mm, 58% at 70 mm and 61% at 131.8 mm, and between 48% and 61% at the calculated positions. These values have not been compared with a published measurement.
+- **Corner light.** The estimated geometric transmission at the corner is 54% at 18.6 mm, 58% at 70 mm and 61% at 131.8 mm, and between 48% and 62% at the calculated positions. These values have not been compared with a published measurement.
 - **Zoom path.** The true positions of the groups between the printed rows are not known. The calculated path is one of many that satisfy the printed rows and the patent's text.
 - **Close focus.** Neither the patent nor Pentax's pages give the travel of G2, so the calculated values cannot be checked beyond the 0.24× magnification.
 - **Grant.** The prescription tables of US 8,514,496 B2, granted on 20 August 2013, were not compared with those of the application.
