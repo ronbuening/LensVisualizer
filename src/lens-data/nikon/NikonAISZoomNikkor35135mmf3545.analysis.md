@@ -47,7 +47,7 @@ The design's distinguishing feature is the space between G3 and G4. The beam fro
 | Half-angle at 21.6 mm image height   | 32.3° | 22.9° | 16.6° |  11.2° |   9.0° |
 | Light reaching the corner, wide open |  34 % |  63 % |  64 % |   64 % |   69 % |
 
-The half-angles and corner light are calculated. Nikon gives a picture angle of 62° to 18°, or 31° to 9° on each side of the axis. The wide end has about 4 % barrel distortion at the corner, and the tele end about 4 % pincushion distortion. The corner light depends on the clear radii read from Nikon's drawing and leaves out the natural falloff with angle.
+The half-angles and corner light are calculated. Nikon gives a picture angle of 62° to 18°, or 31° to 9° on each side of the axis. The wide end has about 4 % barrel distortion at the corner, and the tele end about 4 % pincushion distortion. The corner light is the share of the iris that the beam to the corner fills. It depends on the clear radii read from Nikon's drawing and leaves out the natural falloff with angle.
 
 ## Element-by-Element Analysis
 
@@ -218,14 +218,14 @@ Nikon's history of its lenses names a 35-135mm f/3.5-4.5 as the successor to the
 
 Sources disagree on the year of introduction. One lens database gives 1984 to 1998 as the production years. Nico van Dijk's lens history places the introduction two years after the 35-105mm, which Nikon dates to April 1983. That points to 1985, the year the patent was filed. [Lens record](https://allphotolenses.com/lenses/item/c_1570.html) · [Van Dijk's zoom history](https://nicovandijk.net/standardzoom.htm)
 
-| Production lens   | Value                                | Source                          |
-| ----------------- | ------------------------------------ | ------------------------------- |
-| Maximum aperture  | f/3.5 to f/4.5                       | Nikon instruction manual, p. 14 |
-| Smallest aperture | f/22                                 | Nikon instruction manual, p. 14 |
-| Closest focus     | 1.5 m; 0.4 m in macro at 135 mm only | Nikon instruction manual, p. 14 |
-| Filter thread     | 62 mm                                | Nikon instruction manual, p. 14 |
-| Weight            | About 600 g                          | Nikon instruction manual, p. 14 |
-| Diaphragm         | 7 blades                             | allphotolenses.com lens record  |
+| Production lens   | Value                                | Source                                      |
+| ----------------- | ------------------------------------ | ------------------------------------------- |
+| Maximum aperture  | f/3.5 to f/4.5                       | Nikon instruction manual, p. 14             |
+| Smallest aperture | f/22                                 | Nikon instruction manual, p. 14             |
+| Closest focus     | 1.5 m; 0.4 m in macro at 135 mm only | Nikon instruction manual, p. 14             |
+| Filter thread     | 62 mm                                | Nikon instruction manual, p. 14             |
+| Weight            | About 600 g                          | Nikon instruction manual, p. 14             |
+| Diaphragm         | 7 blades                             | allphotolenses.com and CineLensWiki records |
 
 ## Sources
 
@@ -233,4 +233,5 @@ Sources disagree on the year of introduction. One lens database gives 1984 to 19
 - Nippon Kogaku K.K., _Zoom-Nikkor 35-135mm f/3.5-4.5 Instruction Manual_, pp. 2, 10–14. [Manual](https://allphotolenses.com/public/files/pdfs/16171bcddf86f69221353d311d2c1839.pdf)
 - Nikon Corporation, _NIKKOR – The Thousand and One Nights_, [Tale 61](https://imaging.nikon.com/imaging/information/story/0061/index.html) and [Tale 71](https://imaging.nikon.com/imaging/information/story/0071/index.html)
 - allphotolenses.com, records for the [AI-S](https://allphotolenses.com/lenses/item/c_1570.html) and [autofocus](https://allphotolenses.com/lenses/item/c_1171.html) lenses
+- CineLensWiki, [record for the AI-S lens](https://www.cinelenswiki.com/lens:nikonnikkorai-s35-135mmf_3.5-4.5): blade count
 - Nico van Dijk, [_Nikkor standard zoom lenses_](https://nicovandijk.net/standardzoom.htm)

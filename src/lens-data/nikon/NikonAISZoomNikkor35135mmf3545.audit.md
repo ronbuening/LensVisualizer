@@ -30,7 +30,7 @@ Small differences within the patent do not touch the model. Figure 5 labels the 
 
 The printed back focus is used as the image plane. It lies 0.004 to 0.006 mm short of paraxial focus. The calculated focal length of G4 is 75.905 mm against the printed F_R of 75.9018 mm, and its magnification at infinity repeats all five printed values of β_R to four decimals.
 
-At all 21 zoom positions the axial beam reaches the stated f-number and the chief ray reaches the 21.6 mm image height. The surfaces show no overlap or edge-thickness error. Geometric light at the corner, wide open, is 34, 63, 64, 64 and 69 % at the five printed settings.
+At all 21 zoom positions the axial beam reaches the stated f-number and the chief ray reaches the 21.6 mm image height. The surfaces show no overlap or edge-thickness error. Wide open, the beam to the corner fills 34, 63, 64, 64 and 69 % of the iris at the five printed settings.
 
 ## Values Not Printed in the Patent
 
@@ -59,8 +59,8 @@ The patent names its inventor only. Nikon's lens history credits Tomowaki Takaha
 - The near-focus states of Table 2 were missing and the lens was modeled at infinity only. They are entered for all five printed settings.
 - The 201 zoom positions were reduced to 21: the five printed ones and 16 calculated ones.
 - Estimated clear radii were replaced by radii measured on Nikon's section, with the three flat lands it shows.
-- The name now gives the AI-S designation, and the marketed values, aperture range, blade count and closest focus are recorded. The aperture scale starts at the marked f/3.5 and ends at f/22.
-- Glass names are limited to catalog rows within 0.0001 in index and 0.15 in Abbe number. L14 changed from S-TIL6 (Abbe number 0.26 low) to PBL6Y. L3 changed from S-LAH66 (index 0.00029 low) to unmatched. L4 and L5 have no catalog row.
+- The name now follows the catalog's form, and the marketed values, blade count and closest focus are recorded. The aperture scale starts at the marked f/3.5.
+- The elements had no glass types. They now carry catalog names within 0.0001 in index and 0.15 in Abbe number. Two near types lie outside those limits and are not used: S-TIL6 for L14 (Abbe number 0.26 low) and S-LAH66 for L3 (index 0.00029 low). L4 and L5 have no catalog row.
 
 | Elements | Catalog equivalent | Δnd (×10⁻⁶) |   Δνd |
 | -------- | ------------------ | ----------: | ----: |
@@ -76,10 +76,14 @@ The patent names its inventor only. Nikon's lens history credits Tomowaki Takaha
 
 Differences are catalog minus patent. No radius, spacing, index or Abbe number changed.
 
+2026-12-24 final review:
+
+- The f-number list starts at the printed f/3.57 in place of the marked f/3.5.
+
 ## Remaining Questions
 
 - The year of introduction is not settled. One database gives 1984 and another history points to 1985. No dated Nikon document was found. [Lens record](https://allphotolenses.com/lenses/item/c_1570.html) · [Van Dijk's zoom history](https://nicovandijk.net/standardzoom.htm)
-- The blade count of seven rests on one secondary source, and the shape of the blades is not described. [Lens record](https://allphotolenses.com/lenses/item/c_1570.html)
+- The blade count of seven rests on two secondary listings, which may share a source. No Nikon document states it, and the shape of the blades is not described. [Lens record](https://allphotolenses.com/lenses/item/c_1570.html) · [CineLensWiki](https://www.cinelenswiki.com/lens:nikonnikkorai-s35-135mmf_3.5-4.5)
 - The true iris position is not published.
 - The group movements of the 0.4 m macro setting at 135 mm are not published.
 - The glasses of L3, L4 and L5 are unidentified. The patent plots no chromatic aberration to test the others.

@@ -13,8 +13,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * proportion to it. The image stays within 0.02 mm of the fixed plane.
  * D5 and D21 vary with zoom and focus, D15 and the back focus with zoom only.
  *
- * The patent draws no diaphragm. The iris is inferred 1.0 mm ahead of r16, moving with G3, where the traced field curves
- * agree best with the astigmatism plots of Figures 5 and 7. D15 is therefore stored as the printed value less 1.0 mm.
+ * The patent draws no diaphragm. The iris is inferred 1.0 mm ahead of r16, moving with G3, where the traced field
+ * curves agree best with the astigmatism plots of Figures 5 and 7. D15 is therefore stored as the printed value less
+ * 1.0 mm.
  * The f-numbers at the zoom ends are from Table 1 and those at 50, 70 and 105 mm from Figure 5.
  *
  * Clear radii are measured on the lens section in Nikon's instruction manual. Flat lands carry r7, r12 and r25 out to
@@ -436,7 +437,7 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { fStops: [3.5, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7 },
+  aperture: { fStops: [3.57, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7 },
   projection: { kind: "rectilinear" },
   checks: { gapSagFrac: 0.97 },
   groups: [
