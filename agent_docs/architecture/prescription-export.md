@@ -20,6 +20,8 @@ Complete files: `agent_docs/prescription-export/samples/`. Writers: `src/optics/
 - The title row is the only per-lens row on desktop, on phones and in both comparison panes. Each pane exports its own
   lens, with its mounted teleconverter. The top bar knows only the lens key, and the phone's button row has no room.
 - `DiagramHeader` is memoized: pass it a stable opener, never a slider value.
+- Sensor glass a reader puts behind the lens is not part of the source, so the panel exports the lens without it and the
+  dialog says so.
 - The writers load with `import()` when the dialog opens. File text is English on every page; the dialog words the codes.
 - The slider positions only choose which published position comes first. It can differ from the screen, so the menu names
   it. The stop and the aberration-control ring on screen do not reach a file.

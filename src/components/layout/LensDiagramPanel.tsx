@@ -48,7 +48,9 @@ import type { RuntimeLens } from "../../types/optics.js";
 import { foldedHitOrderLabelsForDisplay } from "../../optics/diagramGeometry.js";
 import { isHeavyLensForRayWork } from "../../optics/optics.js";
 import { normalizePanelId, selectedElementKeyForPanel } from "../../types/state.js";
-import { lensSystemKey } from "../../utils/catalog/teleconverterCatalog.js";
+import { lensSystemKey, resolveLensSystemData } from "../../utils/catalog/teleconverterCatalog.js";
+import { simulatedStackIdentity } from "../../utils/catalog/sensorStackCatalog.js";
+import { buildLens } from "../../optics/buildLens.js";
 import { msg } from "../../i18n/viewerMsg.js";
 
 interface LensDiagramPanelProps {
@@ -314,6 +316,12 @@ function DiagramPanelContent({
     imageSection: lens.comparing ? "long" : imageSection,
     skipDiagramGeometry: suspended,
   });
+  /* A reader may have put a camera's sensor glass behind the lens. A file must hold what the source publishes. */
+  const exportLens = useMemo(
+    () =>
+      exportOpen && L && simulatedStackIdentity(L) ? buildLens(resolveLensSystemData(lensKey, teleconverterKey)) : L,
+    [exportOpen, L, lensKey, teleconverterKey],
+  );
   const analysisClient = useMemo(
     () =>
       L && typeof Worker !== "undefined"
@@ -746,8 +754,16 @@ function DiagramPanelContent({
           }
         />
       ) : null}
-      {exportOpen && L && !suspended ? (
-        <PrescriptionExportDialog L={L} theme={t} isWide={isWide} zoomT={zoomT} focusT={focusT} onClose={closeExport} />
+      {exportOpen && exportLens && !suspended ? (
+        <PrescriptionExportDialog
+          L={exportLens}
+          sensorGlassLeftOut={exportLens !== L}
+          theme={t}
+          isWide={isWide}
+          zoomT={zoomT}
+          focusT={focusT}
+          onClose={closeExport}
+        />
       ) : null}
     </PanelErrorBoundary>
   );

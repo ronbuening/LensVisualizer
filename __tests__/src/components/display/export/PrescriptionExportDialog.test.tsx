@@ -21,8 +21,11 @@ vi.mock("../../../../../src/utils/downloadBlob.js", () => ({ downloadBlob: vi.fn
 
 const onClose = vi.fn();
 
-async function openDialog(file: LensDataV2Input, at: { zoomT?: number; focusT?: number; isWide?: boolean } = {}) {
-  const { zoomT = 0, focusT = 0, isWide = true } = at;
+async function openDialog(
+  file: LensDataV2Input,
+  at: { zoomT?: number; focusT?: number; isWide?: boolean; sensorGlassLeftOut?: boolean } = {},
+) {
+  const { zoomT = 0, focusT = 0, isWide = true, sensorGlassLeftOut } = at;
   const L = runtimeLens(file);
   render(
     <PrescriptionExportDialog
@@ -31,6 +34,7 @@ async function openDialog(file: LensDataV2Input, at: { zoomT?: number; focusT?: 
       isWide={isWide}
       zoomT={zoomT}
       focusT={focusT}
+      sensorGlassLeftOut={sensorGlassLeftOut}
       onClose={onClose}
     />,
   );
@@ -114,6 +118,15 @@ describe("PrescriptionExportDialog", () => {
     cleanup();
     await openDialog(focusingFile({ objectDistanceMm: 500, distanceReference: "image-plane" }), { focusT: 1 });
     expect(screen.queryByText(note)).toBeNull();
+  });
+
+  it("says when sensor glass the reader added is left out", async () => {
+    const note = /The sensor glass you chose is not written/;
+    await openDialog(singletFile());
+    expect(screen.queryByText(note)).toBeNull();
+    cleanup();
+    await openDialog(singletFile(), { sensorGlassLeftOut: true });
+    expect(screen.getByText(note)).toBeTruthy();
   });
 
   it("claims no check in any program, and links the license", async () => {

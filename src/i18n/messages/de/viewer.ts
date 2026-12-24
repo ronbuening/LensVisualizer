@@ -189,6 +189,8 @@ export const viewer = {
     "Für eine Naheinstellung in dieser Datei nennt die Quelle keine Objektentfernung. Geschrieben wird die Entfernung, die der Fokusregler anzeigt.",
   "viewer.export.noteField": "Die Feldwinkel in der Datei enden bei 89°.",
   "viewer.export.noteAirAperture": "Eine Blende zwischen den Linsen fehlt in der Datei.",
+  "viewer.export.noteSensorGlass":
+    "Das von Ihnen gewählte Sensorglas wird nicht geschrieben. Die Datei enthält das Objektiv, wie die Quelle es angibt.",
   "viewer.export.source": "Quelle:",
   "viewer.export.model":
     "Ein Modell der veröffentlichten Konstruktion, nicht die Fertigungsdaten des Herstellers. Gläser sind durch ihre Brechzahlen angegeben; Katalognamen stehen als Kommentar, wo das Format es zulässt.",

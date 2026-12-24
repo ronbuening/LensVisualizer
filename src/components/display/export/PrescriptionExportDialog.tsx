@@ -26,7 +26,10 @@ import usePrescriptionExport, { downloadExtension } from "./usePrescriptionExpor
 const LICENSE_URL = "https://creativecommons.org/licenses/by-nc/4.0/";
 
 interface PrescriptionExportDialogProps {
+  /** The source's own system, with a mounted teleconverter but no sensor glass the reader added. */
   L: RuntimeLens;
+  /** Whether the lens on screen has sensor glass that `L` leaves out. */
+  sensorGlassLeftOut?: boolean;
   theme: Theme;
   isWide: boolean;
   /** Slider positions when the dialog opened; they only pick which published position is chosen first. */
@@ -37,6 +40,7 @@ interface PrescriptionExportDialogProps {
 
 export default function PrescriptionExportDialog({
   L,
+  sensorGlassLeftOut = false,
   theme: t,
   isWide,
   zoomT,
@@ -237,6 +241,9 @@ export default function PrescriptionExportDialog({
           </fieldset>
 
           <div style={{ marginTop: 10, display: "grid", gap: 6 }}>
+            {sensorGlassLeftOut ? (
+              <p style={{ ...small, color: t.body }}>{msg("viewer.export.noteSensorGlass")}</p>
+            ) : null}
             {notes.map((note) => (
               <p key={note} style={{ ...small, color: t.body }}>
                 {exportNoteText(note)}

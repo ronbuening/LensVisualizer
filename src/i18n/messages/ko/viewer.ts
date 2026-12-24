@@ -178,6 +178,8 @@ export const viewer = {
     "이 파일의 근접 초점 위치에는 출처에 피사체 거리가 없습니다. 초점 슬라이더에 표시되는 거리를 기록합니다.",
   "viewer.export.noteField": "파일의 화각은 89°까지입니다.",
   "viewer.export.noteAirAperture": "렌즈 사이에 있는 조리개 하나는 파일에 포함되지 않습니다.",
+  "viewer.export.noteSensorGlass":
+    "선택한 센서 유리는 기록하지 않습니다. 파일에는 출처에 실린 그대로의 렌즈가 담깁니다.",
   "viewer.export.source": "출처:",
   "viewer.export.model":
     "공개된 설계를 재현한 모델이며, 제조사의 생산 데이터가 아닙니다. 유리는 굴절률로 표시하고, 형식이 허용하면 카탈로그 이름을 주석으로 적습니다.",

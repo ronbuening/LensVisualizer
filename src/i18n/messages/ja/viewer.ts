@@ -177,6 +177,8 @@ export const viewer = {
     "このファイルの近距離の位置には、出典に被写体距離の記載がありません。ピントスライダーの表示値を書き出します。",
   "viewer.export.noteField": "ファイルの画角は89°までです。",
   "viewer.export.noteAirAperture": "レンズの間にある絞りの1つは、ファイルに含まれません。",
+  "viewer.export.noteSensorGlass":
+    "選択したセンサーのガラスは書き出しません。ファイルには出典どおりのレンズが入ります。",
   "viewer.export.source": "出典：",
   "viewer.export.model":
     "公表された設計のモデルであり、メーカーの製造データではありません。硝材は屈折率で示し、形式が対応していればカタログ名をコメントに記します。",

@@ -191,6 +191,8 @@ export const viewer = {
     "The source gives no subject distance for a close-focus position in this file. The distance written is the focus slider's.",
   "viewer.export.noteField": "Field angles in the file stop at 89°.",
   "viewer.export.noteAirAperture": "One diaphragm between the elements is left out of the file.",
+  "viewer.export.noteSensorGlass":
+    "The sensor glass you chose is not written. The file holds the lens as the source gives it.",
   "viewer.export.source": "Source:",
   "viewer.export.model":
     "A model of the published design, not the maker's production data. Glass is given by index, with catalog names as comments where the format allows.",
