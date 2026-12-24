@@ -614,14 +614,14 @@ const LENS_DATA = {
     stations: [
       {
         focalLengthMm: 24.72,
-        label: "24.72 mm",
+        published: true, label: "24.72 mm",
       },
       {
-        focalLengthMm: 44.86,
+        focalLengthMm: 44.86, published: true
       },
       {
         focalLengthMm: 67.89,
-        label: "67.89 mm",
+        published: true, label: "67.89 mm",
       },
     ],
     step: 0.004,

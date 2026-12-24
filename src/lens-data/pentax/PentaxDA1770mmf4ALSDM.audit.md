@@ -58,3 +58,12 @@ The validator accepts the values (L3 edge thickness 1.90 mm at 24.4 mm), the ima
 undersized, and all three stations now reach the corner (40.2° / 21.7° / 11.6°, 100%) with every rim clear. The
 2026-07-28 rear-G5 changes are unaffected. No aspheric surface changed, and the analysis file quotes no L3
 semi-diameter.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US7804652-2.pdf`, Embodiment 4, PDF page 16.
+- The source tabulates all three infinity states. The focal lengths match (17.5 / 35 / 67.89 mm).
+- The zoom gaps after S5, S17, S25 and S31 match the print at every station.
+- The gap after the stop is the printed d22 (3.97 / 11.73 / 16.34 mm) less a constant 1.41 mm, the distance the source
+  gives from S22 to the diaphragm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

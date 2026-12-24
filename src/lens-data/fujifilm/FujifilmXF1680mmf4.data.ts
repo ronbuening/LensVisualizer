@@ -509,9 +509,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom lens configuration ── */
     // design EFL at each position (wide / mid / tele)
     stations: [
-      { focalLengthMm: 16.497, label: "Wide" },
-      { focalLengthMm: 36.533 },
-      { focalLengthMm: 77.751, label: "Tele" },
+      { focalLengthMm: 16.497, published: true, label: "Wide" },
+      { focalLengthMm: 36.533, published: true },
+      { focalLengthMm: 77.751, published: true, label: "Tele" },
     ],
     // iris radii inferred per station; no diameters published
     step: 0.004,

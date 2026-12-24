@@ -258,3 +258,11 @@ Retained all station labels, marketing values, prescription geometry and image d
 The approved proposal independently reproduced infinity EFLs of 151.7585 / 300.1933 / 595.4652 mm; those traced results remain documented separately. Both endpoint comparisons in the historical zoom-metadata check now have zero difference. This is a metadata correction, not a source-prescription correction.
 
 The wide traced EFL remains 1.172% above the printed 150 mm station; its cause is not established by this metadata change.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US4110006.pdf`, Example 4, PDF pages 18-19.
+- The source tabulates all three infinity states. The focal lengths match (150 / 300 / 600 mm).
+- The zoom gaps after S14 and S19 match the print at every station.
+- The gap after S24 is the printed l3 (115.327 / 29.419 / 4.089 mm) less a constant 0.500 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

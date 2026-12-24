@@ -86,3 +86,10 @@ Preserve the actual 2026-10-30 original shape-and-glass review and all earlier d
 The [archival ZEON manufacturer AGF](https://github.com/uasal/zmx2yaml/blob/36f3cd24da467375821b0a66698274fd84e19f6d/AGF_files/zeon.agf) carries permission to reproduce RadiantZemax data; it is an archival copy, not a direct vendor fetch. [Ansys support](https://community.zemax.com/got-a-question-7/lens-material-in-terahertz-spectral-range-780) identifies ZEON as the catalog provider. Its E48R row uses the six-term polynomial n² = a0 + a1·λ² + a2·λ⁻² + a3·λ⁻⁴ + a4·λ⁻⁶ + a5·λ⁻⁸, with λ in micrometres, at the archived 25°C reference and within 0.400–1.600 µm. C/d/F/g indices evaluate to 1.528351752 / 1.531160165 / 1.537829337 / 1.543170270, giving νd = 56.043828 and PgF = 0.563533. Against the row’s own nd = 1.531170 and νd = 56.0, residuals −0.000009835 / +0.043828 pass the stricter 0.00003 / 0.11 consistency checks. PgF belongs to the curve and is not copied into per-lens source evidence.
 
 The retained source pair 1.53110/55.9 differs from the curve by +0.000060165 in nd and +0.143828 in evaluated νd (+0.100000 against archived nominal νd). Selected-example composition remains unspecified. Change the annotation to a qualified E48R spectral proxy; coverage 13/14 → 14/14. Historical source composition, grade and supplier remain unresolved. No per-lens C/F/g/partial override, source APD badge or bare six-digit binding is added. Every numerical prescription, material pair, aperture/stop, shape and focus/zoom control is unchanged. This is a catalog-source follow-up, not another completed lens review.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20210003831A1.pdf`, Numerical Example 1, PDF page 22.
+- The source tabulates all three infinity states. The focal lengths match (24.72 / 66.67 / 101.85 mm).
+- The zoom gaps after S2, S8, S19, S21, S23A and S25 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

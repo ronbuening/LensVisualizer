@@ -59,3 +59,10 @@ Eleven of the thirteen rows are exact at the e line, a twelfth (L44) is exact in
 The section above left L44 Unmatched and asked whether an index-only match is accepted. It is: M-TAF401 is the only catalog row at L44's index (catalog ne 1.777672 against the printed 1.77767), it is a HOYA moulding glass and L44 is the lens's double-sided glass asphere, and the Abbe difference is 0.07 (47.17 against a column printed to one decimal as 47.1). Both explanations offered above, a truncated column or an earlier HOYA listing, name the same glass. The label states the residual.
 
 Twelve of thirteen surfaces now trace on catalog curves; the L12 resin stays on the Abbe estimate. Wide-state paraxial focus against green: R +13.1, B +2.3, V +12.6 µm (with L44 on the Abbe estimate: +15.2, +2.6, +15.4). The reference trace is unchanged.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2015166834A-2.pdf`, Numerical Example 1, PDF page 11.
+- The source tabulates all three infinity states. The focal lengths match (16.48 / 24.07 / 33.95 mm).
+- The zoom gaps after S9, S15, S17A and S24A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

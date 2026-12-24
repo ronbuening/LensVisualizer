@@ -170,3 +170,10 @@ image-height edge reach at every finite conjugate. The six unbracketed wide-end
 finite targets refer to that stated object-field scaling. Infinity inverse-image-
 height checks and bounding-sphere angular probes are separate scopes. This dated
 clarification changes no source-review count, R/d, caps, aspheres, glass or controls.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20240045184A1.pdf`, Numerical Example 1, PDF page 21.
+- The source tabulates all three infinity states. The focal lengths match (10.33 / 15 / 19.39 mm).
+- The zoom gaps after S9, the stop, S12 and S27A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

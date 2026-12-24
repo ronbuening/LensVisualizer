@@ -88,3 +88,10 @@ at the interval midpoint, and the other two stations state what that iris gives.
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2016114800A.pdf`, Numerical Example 1, PDF page 10.
+- The source tabulates all three infinity states. The focal lengths match (16.48 / 35 / 82.45 mm).
+- The zoom gaps after S5, S15, S23 and S30 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -200,3 +200,11 @@ and both focus states, both motion overlays and all twelve inspectors. No field 
   +0.053 / +0.091 mm against +0.057 / +0.093 plotted, so L2 now carries N-SK11 (SCHOTT catalog equivalent).
 
 **Open:** the astigmatism line above, and the four deployment-validation lines, which the patent cannot settle.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20130335617A1.pdf`, Numerical Example 4, PDF page 48.
+- The source tabulates all three infinity states. The focal lengths match (45.4004 / 80.8563 / 144.0003 mm).
+- The zoom gaps after S3, S8, S16A, S18 and S20 match the print at every station.
+- The close row of each station (`publishedFocus: [1]`, object at 1000 mm) is tabulated on PDF page 49 and matches.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

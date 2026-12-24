@@ -43,3 +43,10 @@ Surface/image-circle audits and the source-station, dispersion, and render-clear
   is reproduced by d15 + 1.09/1.51633 + 1.62. Glass label S-BSL7 (exact nd/νd match; resolves as compatible).
 - Paraxial check against the previous data: EFL identical and defocus unchanged at all three zoom stations (the old
   fold was computed exactly). Physical track grows by 1.09 × (1 − 1/1.51633) = 0.371 mm.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2016161889A.pdf`, Example 1, PDF page 13.
+- The source tabulates all three infinity states. The focal lengths match (10.5 / 19.76 / 29.9 mm).
+- The zoom gaps after S4, the stop, S13 and S15A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

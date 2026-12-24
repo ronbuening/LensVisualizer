@@ -461,9 +461,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom lens fields ── */
     // (moved from zoomCloseFocusM) Patent Table 1 [Focusing Data] imaging distances (object-to-image) at W / M / T.
     stations: [
-      { focalLengthMm: 24.8, closeFocusM: 0.4183, label: "Wide" },
-      { focalLengthMm: 50.01, closeFocusM: 0.381 },
-      { focalLengthMm: 67.85, closeFocusM: 0.3966, label: "Tele" },
+      { focalLengthMm: 24.8, closeFocusM: 0.4183, published: true, label: "Wide" },
+      { focalLengthMm: 50.01, closeFocusM: 0.381, published: true },
+      { focalLengthMm: 67.85, closeFocusM: 0.3966, published: true, label: "Tele" },
     ],
     step: 0.004,
   },

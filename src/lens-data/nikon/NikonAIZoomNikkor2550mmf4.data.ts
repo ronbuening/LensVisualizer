@@ -199,7 +199,7 @@ const LENS_DATA = {
     { label: "21", R: -58.829, sd: 13.0 },
   ],
 
-  zoom: { stations: [{ focalLengthMm: 25.5 }, { focalLengthMm: 35.15 }, { focalLengthMm: 48.805 }], step: 0.004 },
+  zoom: { stations: [{ focalLengthMm: 25.5, published: true }, { focalLengthMm: 35.15, published: true }, { focalLengthMm: 48.805, published: true }], step: 0.004 },
 
   focus: {
     closeFocusM: 0.6,

@@ -239,9 +239,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom lens fields ── */
     // Design EFLs at W / M / T (patent values)
     stations: [
-      { focalLengthMm: 51.52, label: "50 mm" },
-      { focalLengthMm: 83.69 },
-      { focalLengthMm: 135.96, label: "140 mm" },
+      { focalLengthMm: 51.52, published: true, label: "50 mm" },
+      { focalLengthMm: 83.69, published: true },
+      { focalLengthMm: 135.96, published: true, label: "140 mm" },
     ],
     apertureModel: "fixed-iris",
   },

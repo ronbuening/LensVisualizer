@@ -25,3 +25,10 @@ Retained S29/S30 at 14 mm. L15 remains deliberately smaller than the schematic r
 Wide→Tele moves G1 imageward 3.72 mm and G2A/G2B/G2C objectward 9.48/6.54/7.78 mm. The patent focus arrow for G2B is objectward, but finite focus stays disabled because no spacing table exists.
 
 All 16 glass annotations now name their coordinate-compatible catalog proxy. L8/L10/L12/L14 carry inferred APD tags; inspected L8 on site confirms the inferred badge, cemented C2 membership, qualified H-FK61 annotation and Sellmeier status.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2022155067A.pdf`, Example 1, PDF pages 18-19.
+- The source tabulates both infinity states. The focal lengths match (7.55 / 12.59 mm).
+- The zoom gaps after S11, S22A, S26A and S30 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

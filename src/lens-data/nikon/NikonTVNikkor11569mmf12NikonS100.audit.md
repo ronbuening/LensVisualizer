@@ -64,3 +64,12 @@ models no focus travel and its back focus is one fixed value, so one value is so
 - Aperture, image-circle, field-coverage and surface-probe audits are unchanged.
 
 Follow-ups: the endpoint focal-length discrepancy remains queued in Section G.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US_4437733_A.pdf`, Embodiment 1, PDF page 13.
+- The source tabulates all three infinity states. The focal lengths match (11.5 / 28 / 69 mm).
+- The zoom gaps after S5 and S10 match the print at every station.
+- The gap after S12 is the printed d12 at wide and tele. The source prints 6.99 mm at 28 mm; the file uses 5.99 mm,
+  the correction its header documents. 28 mm is still a tabulated state, with that one value corrected.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

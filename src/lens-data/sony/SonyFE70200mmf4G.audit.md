@@ -136,3 +136,10 @@ Review of the 2026-11-03 re-solve, which it replaces. Moving G42 focused every s
 - Physical track 190.0000 → 189.1397 mm.
 
 Left open: whether the 190.0000 mm total length includes an element the tables omit.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20150226945A1.pdf`, Numerical Example 1, PDF page 21.
+- The source tabulates all three infinity states. The focal lengths match (72.0974 / 122.948 / 193.9726 mm).
+- The zoom gaps after S5, S12, S17, S25 and S28A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

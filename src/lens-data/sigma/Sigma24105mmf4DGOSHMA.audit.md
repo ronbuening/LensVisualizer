@@ -193,3 +193,10 @@ All six release lenses retain 81/81 catalog-backed elements; no additional curve
 - Canonical/full inferred-cut checks pass. Nine actual SVG states inspected: finite paths,zero hidden trim,static focus. Full-format chiefs clear at all three source zooms; native f/4.06/4.11/4.07 remains iris-limited. Matched samples retain8,718,lost0,gained0 (not flux). Conditional A10=0 on28A/29A has no source-derived error bound; unresolved G4B rounding comparison and absence of finite focus remain explicit.
 
 - 2026-11-13 — `source.omissions` records `asphere-term` for "Explicitly approved modeled A10=0 gives a degree-8 polynomial on 28A/29A." `source.sdSource: "heuristic"` rests on "SEMI-DIAMETERS: modeled from qualified same-application grant Figure 11, actual conditional exact-ray requirements and validated geometric limits." Source: existing header / audit text; no optical values change.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2015055858A.pdf`, Numerical Example 2, PDF pages 15-16.
+- The source tabulates all three infinity states. The focal lengths match (24.86 / 50.58 / 101.7 mm).
+- The zoom gaps after S5, S13A, S21, S27 and S34 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

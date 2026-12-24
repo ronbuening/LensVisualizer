@@ -69,3 +69,12 @@ fixed value, so the focus mechanism (G1, D5) is re-solved per station.
   infinity row is 2.651 mm.
 
 Follow-ups: none.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US4223981.pdf`, Embodiment 1, PDF page 13.
+- The source tabulates all three infinity states. The focal lengths match (80 / 126.5 / 200 mm).
+- The zoom gaps after S10 and S13 match the print at every station. The gap after S5 holds the re-solved infinity row of
+  the image-plane pass above; the printed row is 3.229 / 28.213 / 44.014 mm. Re-solved stations stay published
+  (LENS_DATA_SPEC, Published Stations).
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

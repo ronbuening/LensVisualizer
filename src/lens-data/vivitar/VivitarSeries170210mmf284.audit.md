@@ -163,3 +163,14 @@ Follow-ups:
   at 204 mm; F moves from +0.240 to +0.153 mm and C from +0.083 to +0.109 mm at 204 mm.
 - The four drawing sheets (PDF pages 2–5, Figs. 1–8) show lens sections only. The patent has no aberration figure, so
   there is no colour check.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US4758073.pdf`, Example 4, PDF page 9.
+- The source tabulates all three infinity states. The focal lengths match (72.132 / 134.911 / 203.786 mm).
+- The zoom gap after S5 matches the print at every station. The gap after S24 holds the re-solved back focus of the
+  image-plane pass above; the printed row is 38.997 / 52.352 / 64.025 mm. Re-solved stations stay published
+  (LENS_DATA_SPEC, Published Stations).
+- The gap after S11 is the printed D2 at the middle and tele stations. The source prints 3.490 mm at wide; the file
+  uses 37.490 mm, the correction its header documents. Wide is still a tabulated state, with that one value corrected.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

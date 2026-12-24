@@ -281,7 +281,7 @@ const LENS_DATA = {
   ],
 
   zoom: {
-    stations: [{ focalLengthMm: 24.72, closeFocusM: 0.421 }, { focalLengthMm: 47, closeFocusM: 0.406 }, { focalLengthMm: 67.9, closeFocusM: 0.4 }],
+    stations: [{ focalLengthMm: 24.72, closeFocusM: 0.421, published: true }, { focalLengthMm: 47, closeFocusM: 0.406, published: true }, { focalLengthMm: 67.9, closeFocusM: 0.4, published: true }],
     apertureModel: "from-nominal-fno",
   },
 

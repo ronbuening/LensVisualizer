@@ -30,3 +30,10 @@ The 101-position zoom sweep at three focus settings reports zero hidden surface 
   is the 1.51633 class) and gapAfter 7.6391 mm. Paraxial check against the previous data: EFL identical and
   defocus unchanged (|Δ| 3e-11 mm) at all three zoom states. Physical track grows by 0.971 mm (103.459 / 97.829 /
   100.659 mm wide / intermediate / tele).
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20150131163A1.pdf`, Example 1, PDF page 19.
+- The source tabulates all three infinity states. The focal lengths match (10.33 / 15.2 / 23.36 mm).
+- The zoom gaps after S8, S14, S17 and S23 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

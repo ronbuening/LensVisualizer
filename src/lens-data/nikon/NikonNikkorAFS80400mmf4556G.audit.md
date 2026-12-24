@@ -52,3 +52,10 @@ The patent gives only `nd`/`νd` rows. It has no `θgF`, `Pg,F`, or line-index t
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 32. `fStops` lists f/22 and f/32, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20200049962A1.pdf`, Example 1, PDF page 50.
+- The source tabulates all three infinity states. The focal lengths match (81.6 / 200 / 392 mm).
+- The zoom gaps after S5, S13, S18, S21 and S33 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

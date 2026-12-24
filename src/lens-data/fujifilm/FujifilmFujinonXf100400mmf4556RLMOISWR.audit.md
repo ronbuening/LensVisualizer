@@ -26,3 +26,10 @@
   pairs left the paraxial image 0.0037 / 0.0099 / 0.0353 mm off the image plane.
 - Close-focus defocus is now below 3e-14 mm; infinity EFL (102.863094 / 178.141182 / 387.821474 mm) and the infinity
   state are unchanged. Tele magnification is 0.188621× (was 0.188532×). Surface and image-circle audits pass.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20170090170A1.pdf`, Example 1, PDF page 24.
+- The source tabulates all three infinity states. The focal lengths match (102.873 / 178.159 / 387.872 mm).
+- The zoom gaps after S5, S13, the stop, S29, S34 and S36 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

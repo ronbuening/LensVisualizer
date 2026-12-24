@@ -455,9 +455,9 @@ const LENS_DATA = {
   zoom: {
     /* (moved from zoomPositions) ── Zoom configuration ── */
     stations: [
-      { focalLengthMm: 24.78, label: "Wide" },
-      { focalLengthMm: 50.31 },
-      { focalLengthMm: 102.06, label: "Tele" },
+      { focalLengthMm: 24.78, published: true, label: "Wide" },
+      { focalLengthMm: 50.31, published: true },
+      { focalLengthMm: 102.06, published: true, label: "Tele" },
     ],
     // Physical iris schedule inferred by tracing the patent's f/2.90 entrance pupil at each zoom station.
     step: 0.004,

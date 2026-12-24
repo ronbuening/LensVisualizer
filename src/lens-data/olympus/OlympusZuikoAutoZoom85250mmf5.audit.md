@@ -90,3 +90,12 @@ Left open:
   was not examined under this row.
 - The specification table prints `r20 = 8.663` and Claim 3 prints `r20 = 28.663`; both were re-read on the page. The
   file uses 28.663 and documents it in the header, without a `sourceErrata` entry. Not examined under this row.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US4025167.pdf`, Embodiment 2, PDF page 11.
+- The source tabulates all three infinity states. The focal lengths match (85 / 151.4 / 250 mm).
+- The zoom gaps after S5 and S15 match the print at every station.
+- The gap after S12 is the printed D2 (45.0 / 27.54 / 1.49 mm) less a constant 0.75 mm.
+- The gap after S26 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

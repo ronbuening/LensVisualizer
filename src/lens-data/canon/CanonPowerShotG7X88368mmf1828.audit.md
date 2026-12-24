@@ -19,3 +19,10 @@ Patent: US 2016/0062096 A1, Numerical Example 1
 - `catalog.closeFocusM.marketing` 0.05 / 0.4 m (wide / tele) keeps the maker's figure; the focus readout names it beside the close-focus label where the two differ by more than 2 %.
 
 Text sync: header and focus.description: the close rows were aimed at the 0.05 / 0.40 m MFDs but focus at 0.109 / 0.259 / 0.468 m; analysis: the same, and the production figures are marketed metadata.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20160062096A1.pdf`, Numerical Example 1, PDF page 17.
+- The source tabulates all three infinity states. The focal lengths match (9.06 / 16.39 / 35.69 mm).
+- The zoom gaps after S3, S9, the stop, S15, S17 and S21 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

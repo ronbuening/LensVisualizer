@@ -96,3 +96,11 @@ noBracket entries occur before S1. Independent unrestricted-sphere intersections
 adopted 25 mm cap; zero are unexplained inside-cap misses. They are ordinary bounded first-aperture misses,
 alongside off-axis clipping. This is sampled rim clearance, not proof of continuous focus accuracy or production
 illumination. No source-unsupported cam, optical rim inflation or inferred cut was used to remove those limits.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP_2002365547_A.pdf`, Numerical Example 1, PDF page 8.
+- The source tabulates all three infinity states. The focal lengths match (28.9 / 50 / 101.37 mm).
+- The zoom gaps after S5, S13, S19 and S22 match the print at every station.
+- The gap after S28 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

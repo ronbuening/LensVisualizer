@@ -434,9 +434,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 10.33, label: "Wide" },
-      { focalLengthMm: 15.2 },
-      { focalLengthMm: 23.36, label: "Tele" },
+      { focalLengthMm: 10.33, published: true, label: "Wide" },
+      { focalLengthMm: 15.2, published: true },
+      { focalLengthMm: 23.36, published: true, label: "Tele" },
     ],
     // Inferred iris schedule from the published infinity f-numbers; no source diameters.
   },

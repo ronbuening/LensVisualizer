@@ -158,3 +158,11 @@ The 2026-10-30 shape/glass review above retains its actual date and geometric co
 The [OHARA S-FSL5 datasheet](https://www.ohara-inc.co.jp/assets/en/product/pdf/esfsl 05.pdf) and [OHARA_260701 vendor AGF](https://oharacorp.com/wp-content/uploads/catalogs/OHARA_260701_CATALOG.zip) verify the existing Sellmeier coefficients and nominal 1.48749/70.2363. Residuals to the source are +0.00293/+0.2363; the index is only 0.00007 inside the unchanged resolver bound. Coefficient PgF is 0.530051, with no source PgF available. This is explicitly an approximate compatible proxy, not an exact six-digit-code match or source identity.
 
 Searches of downloaded current OHARA, Nikon/Hikari and SUMITA coefficient catalogs supplied no closer row; no unverified mold-state curve or synthetic offset is created. Source nd 1.484560 is preserved rather than replaced by catalog 1.48749. Only N14's glass label and source-reference annotations change in data. All fourteen source pairs, geometry, rims, resin layer, stops, zoom/focus controls and N 10/N 12 inferred APD tags remain fixed. The 36 catalog-derived per-lens line overrides removed on Oct 30 stay removed. Current coverage is thirteen proxy curves plus one unresolved resin, superseding the earlier twelve-curve/unmatched-N14 disposition without a new shape inspection.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20050286139A1.pdf`, Numerical Embodiment 5, PDF page 23.
+- The source tabulates all three infinity states. The focal lengths match (10.3 / 15 / 21.4 mm).
+- The zoom gaps after S7, S13 and S17 match the print at every station.
+- The gap after S25A is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

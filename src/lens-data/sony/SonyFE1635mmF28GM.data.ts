@@ -392,9 +392,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 16.5, label: "16 mm" },
-      { focalLengthMm: 22.91 },
-      { focalLengthMm: 33.95, label: "35 mm" },
+      { focalLengthMm: 16.5, published: true, label: "16 mm" },
+      { focalLengthMm: 22.91, published: true },
+      { focalLengthMm: 33.95, published: true, label: "35 mm" },
     ],
     apertureModel: "from-nominal-fno",
     step: 0.004,

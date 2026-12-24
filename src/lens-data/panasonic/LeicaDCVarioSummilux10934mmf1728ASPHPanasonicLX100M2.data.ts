@@ -329,9 +329,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom control points use the patent Table 3 focal-length headings ── */
     /* (moved from nominalFno) ── Aperture configuration ── */
     stations: [
-      { focalLengthMm: 11.2612, nominalFNumber: 1.76551, label: "Wide" },
-      { focalLengthMm: 19.1449, nominalFNumber: 2.5139 },
-      { focalLengthMm: 32.5307, nominalFNumber: 2.9114, label: "Tele" },
+      { focalLengthMm: 11.2612, nominalFNumber: 1.76551, published: true, label: "Wide" },
+      { focalLengthMm: 19.1449, nominalFNumber: 2.5139, published: true },
+      { focalLengthMm: 32.5307, nominalFNumber: 2.9114, published: true, label: "Tele" },
     ],
   },
 

@@ -96,3 +96,10 @@ real-ray axial best focus lies within 10 depths of the plane at every station.
 Follow-ups:
 
 - None.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/WO_2018139160_A1.pdf`, Numerical Example 4, PDF page 31.
+- The source tabulates all three infinity states. The focal lengths match (16.5 / 22.91 / 33.95 mm).
+- The zoom gaps after S9, S11, the stop, S21A and S31 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

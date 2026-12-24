@@ -427,9 +427,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom ── */
     // (moved from zoomCloseFocusM) 0.25 / 0.20 m Canon MFDs (image-plane reference); 0.213 m interpolated
     stations: [
-      { focalLengthMm: 15.488, closeFocusM: 0.25, label: "Wide" },
-      { focalLengthMm: 24.114, closeFocusM: 0.213 },
-      { focalLengthMm: 27.16, closeFocusM: 0.2, label: "Tele" },
+      { focalLengthMm: 15.488, closeFocusM: 0.25, published: true, label: "Wide" },
+      { focalLengthMm: 24.114, closeFocusM: 0.213, published: true },
+      { focalLengthMm: 27.16, closeFocusM: 0.2, published: true, label: "Tele" },
     ],
   },
 

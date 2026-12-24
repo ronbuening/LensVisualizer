@@ -63,3 +63,10 @@ The complete 2026-10-30 shape/glass source review retains its date; no fresh sha
 The existing S-BSL7 coefficients match the [official OHARA 25-04 detailed sheet](https://www.ohara-gmbh.com/fileadmin/user_upload/export-data/pdf/product_datasheets/S-BSL7_English_.pdf), checked 2026-10-31. Evaluated nd/νd = 1.516329925 / 64.142022, with residuals −0.000000075 / +0.042022, improve on N-BK7's +0.000470035 / +0.067336. Both distinct configurations now name S-BSL7 as a qualified spectral proxy; supplier, material and melt remain unproved. This is a curve selection, not a source-pair replacement or a new catalog row. The [shared analysis](./CanonEF200400mmf4LISUSMExtender14x.analysis.md) records the common source/coefficient evidence once for both configurations.
 
 All source numeric/spectral/APD fields, geometry and controls remain unchanged under parsed-data and d-line runtime comparison. Coverage remains 24/24 EXT OUT and 32/32 EXT IN. Existing source errata, endpoint-only optical conclusions and interpolation/focus/IS limitations are retained.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20130308041A1.pdf`, Numerical Example 1, PDF page 17.
+- The source tabulates both infinity states. The focal lengths match (205 / 389.99 mm).
+- The zoom gaps after S8, S18 and S25 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

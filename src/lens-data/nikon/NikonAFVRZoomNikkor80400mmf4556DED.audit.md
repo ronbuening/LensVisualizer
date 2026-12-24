@@ -21,3 +21,11 @@ Patent: US 6,141,156 A, Working Example 4, Figure 7
 - Directly viewed `patents/US6141156.pdf`, WorkingExample4 Figure7/PDF17 at600dpi, Table4A/PDF32, Table4B/PDF33, d-line definitions/PDF30. Every face and cemented boundary inspected. Optical arcs reach their rims; hatch strokes, labels, brackets and bonded steps are excluded. No independently resolved exposed land or further trim is justified. All geometry, source apertures and constrained focus reconstruction retained.
 - All17 source nd/vd pairs exact and retained;17 current catalog curves explicitly qualified as spectral proxies. Source1.796681/45.37 atL23/L61a uses nearby currentJ-LASF0171.79500/45.31 (Δnd−.001681), with sourceindices retained and no exact-production identity claim. Existing3inferredED roles qualified. No sourceCFg/partial/APD/supplier evidence invented.
 - Surface/circle pass;3sourceapertures iris-limited within3%;3formatcorners>=99%. Nine actualSVG states17finitepaths/zero trim, finalraster inspected. Source/catalog checks and3sharedglassfiles94testspass.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US6141156.pdf`, Working Example 4, PDF pages 32-33.
+- The source tabulates all three infinity states. The focal lengths match (81.976 / 200 / 390 mm).
+- The zoom gaps after S5, S13, S20, S25 and S28 match the print at every station.
+- The gap after S18 is the printed spacing less a constant 2.500 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

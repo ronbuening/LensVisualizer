@@ -21,3 +21,11 @@ Patent: US 2013/0176385 A1, Numerical Example 4
   4.995 mm, and the independent paraxial BFD (7.576) sits closer to 7.58.
 - Paraxial check against the previous data: EFL identical; defocus changes by 0.0012 mm at wide and middle (rounding in
   the old 9.41 / 7.95 BF) and 0 at telephoto. Physical track grows by 1.56 × (1 − 1/1.51633) = 0.531 mm.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20130176385A1.pdf`, Numerical Example 4, PDF pages 24-25.
+- The source tabulates all three infinity states. The focal lengths match (15.57 / 30.33 / 58.93 mm).
+- The zoom gaps after S6, S12 and the stop match the print at every station.
+- The gap after S22A is the printed spacing less a constant 2.590 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

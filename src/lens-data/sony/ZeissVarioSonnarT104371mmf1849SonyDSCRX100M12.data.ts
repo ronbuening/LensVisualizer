@@ -255,9 +255,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 11.007, nominalFNumber: 1.86, label: "Wide" },
-      { focalLengthMm: 19.615, nominalFNumber: 3.469 },
-      { focalLengthMm: 35.426, nominalFNumber: 5.07, label: "Tele" },
+      { focalLengthMm: 11.007, nominalFNumber: 1.86, published: true, label: "Wide" },
+      { focalLengthMm: 19.615, nominalFNumber: 3.469, published: true },
+      { focalLengthMm: 35.426, nominalFNumber: 5.07, published: true, label: "Tele" },
     ],
     // Infer a physical iris at each source zoom station; a fixed wide iris
     // over-opens the middle/tele states relative to their published FNo.

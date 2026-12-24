@@ -287,9 +287,9 @@ const LENS_DATA = {
     /* (moved from zoomPositions) ── Zoom ── published infinity stations (patent focal lengths) */
     /* (moved from nominalFno) ── Aperture configuration ── */
     stations: [
-      { focalLengthMm: 14.41, nominalFNumber: 4.08, label: "Wide" },
-      { focalLengthMm: 20.03, nominalFNumber: 5.18 },
-      { focalLengthMm: 29.35, nominalFNumber: 6.43, label: "Tele" },
+      { focalLengthMm: 14.41, nominalFNumber: 4.08, published: true, label: "Wide" },
+      { focalLengthMm: 20.03, nominalFNumber: 5.18, published: true },
+      { focalLengthMm: 29.35, nominalFNumber: 6.43, published: true, label: "Tele" },
     ],
   },
 

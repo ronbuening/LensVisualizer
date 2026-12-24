@@ -130,3 +130,10 @@ trimming. Nine actual SVGs and source-scale wide/tele comparison were inspected.
 interpolation is illustrative and not focus preserving: the worst sampled infinity displacement is
 −0.892829 mm at zoom 0.28125 (EFL 9.823802 mm, BF 44.605296 mm versus image interval 45.498125 mm).
 Source fidelity, sampled runtime clearance and production correlation remain separate conclusions.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20120013996A1.pdf`, Embodiment 1, PDF page 17.
+- The source tabulates all three infinity states. The focal lengths match (8.05 / 11.85 / 15.14 mm).
+- The zoom gaps after S10 and S27 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
