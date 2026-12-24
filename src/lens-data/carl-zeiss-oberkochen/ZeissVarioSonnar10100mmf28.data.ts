@@ -21,6 +21,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * passes at about f/2.87.
  *
  * Focus: infinity only. The patent prints no close-focus spacings and names no focusing group.
+ * Stops: the values after f/2.8 are ordinary marked stops; f/16 is not a documented smallest aperture.
  */
 const LENS_DATA = {
   schema: 2,

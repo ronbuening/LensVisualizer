@@ -68,7 +68,7 @@ No Zeiss section drawing of the production lens was found. Claim 1 allows small 
 - Catalog equivalents replace sixteen "unmatched" glass entries.
 - The lens has its product name, three mounts and the inventor from the German member. The assignee is spelled Carl-Zeiss-Stiftung.
 - The image circle of 12.79 mm was the calculated diagonal of the frame and not a printed diameter. It is left out, and the 16 mm format sets the field.
-- The smallest aperture of f/22 had no source and is left out.
+- The smallest aperture of f/22 had no source and is left out. The stops listed after f/2.8 are ordinary marked values, and f/16 is not a documented smallest aperture.
 - The prescription, the printed 17.2 mm image plane and the central iris position are unchanged.
 
 ## Remaining Questions
