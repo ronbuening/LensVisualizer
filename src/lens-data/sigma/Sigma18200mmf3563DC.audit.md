@@ -71,6 +71,7 @@ No prescription value was changed. The table is reproduced as printed.
 - Iris radius given as 6.83, 6.81 and 6.84 mm at the printed focal lengths, in place of about 6.9 mm. The larger figure is where the outermost axial ray crosses the iris plane; the model sizes the iris from the paraxial beam.
 - Image offsets at the edge of the field recalculated with the present clear radii. The largest change is in the tangential offset at 18.78 mm, −0.60 mm instead of −0.67 mm; Fig. 4 reads −0.61 mm.
 - Sale dates of the Pentax and Konica Minolta versions added.
+- The f-number list starts at the printed f/3.64 in place of the marketed f/3.5. The file no longer names one origin for every clear radius, because six of them stop just short of contact with a neighbour.
 
 ## Remaining Questions
 
