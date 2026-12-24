@@ -10,8 +10,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The text describes focusing with the first group (columns 1 and 3) but prints no near spacings. The G1 travel to
  * 1.5 m is calculated. The macro setting of the production lens is not modeled.
  * The iris sits 1.47 mm ahead of S14, measured on Pentax's printed section. It stays fixed with L8.
- * Clear radii follow the same section, which shows the wide-angle setting. S9 is drawn at 11.25 mm and held to
- * 10.9 mm so that S9 and S10 keep clear of one another near their rims.
+ * Clear radii follow the same section, which shows the wide-angle setting. Pentax draws the concave faces S7, S9 and
+ * S25 with a flat from the end of the curve to the edge of the lens. The flat of S9 all but touches the rim of L6. S9
+ * reads 11.1 to 11.25 mm and is set to 11.05 mm, which leaves 0.12 mm of air there and needs checks.gapSagFrac 0.98.
  */
 const LENS_DATA = {
   schema: 2,
@@ -36,6 +37,7 @@ const LENS_DATA = {
     example: { label: "Example 5", id: "5" },
     authors: ["Takayuki Itoh"],
     assignees: ["Asahi Kogaku Kogyo Co., Ltd."],
+    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -47,7 +49,7 @@ const LENS_DATA = {
       vd: 25.4,
       indexReference: "d",
       focalLengthMm: -107.62,
-      glass: "S-TIH6 (OHARA)",
+      glass: "PBH6 (OHARA)",
       role: "High-dispersion negative member of the front doublet",
       cemented: "C1",
     },
@@ -121,7 +123,7 @@ const LENS_DATA = {
       vd: 25.4,
       indexReference: "d",
       focalLengthMm: 36.82,
-      glass: "S-TIH6 (OHARA)",
+      glass: "PBH6 (OHARA)",
       role: "High-dispersion positive that corrects color in the second group",
     },
     {
@@ -157,7 +159,7 @@ const LENS_DATA = {
       vd: 25.4,
       indexReference: "d",
       focalLengthMm: -32.55,
-      glass: "S-TIH6 (OHARA)",
+      glass: "PBH6 (OHARA)",
       role: "High-dispersion negative of the moving rear group",
     },
     {
@@ -230,9 +232,9 @@ const LENS_DATA = {
     { label: "4", R: 56.271, d: 5.9, sd: 24.3, medium: 3 },
     { label: "5", R: 241.305, sd: 24.3 },
     { label: "6", R: 661.8, d: 1.7, sd: 15.6, medium: 4 },
-    { label: "7", R: 24.79, d: 2.1, sd: 12.3 },
+    { label: "7", R: 24.79, d: 2.1, sd: 12.3, rimExtensionSd: 15.6 },
     { label: "8", R: 36.48, d: 1.5, sd: 12.7, medium: 5 },
-    { label: "9", R: 20.416, d: 4.97, sd: 10.9 },
+    { label: "9", R: 20.416, d: 4.97, sd: 11.05, rimExtensionSd: 12.7 },
     { label: "10", R: -47.422, d: 1.3, sd: 12.2, medium: 6 },
     { label: "11", R: 68.295, d: 0.15, sd: 12.2 },
     { label: "12", R: 37.22, d: 3.4, sd: 11.2, medium: 7 },
@@ -249,7 +251,7 @@ const LENS_DATA = {
     { label: "22", R: -55.891, d: 5.76, sd: 10 },
     { label: "23", R: -181.534, d: 4.2, sd: 11.7, medium: 13 },
     { label: "24", R: -23.212, d: 3.61, sd: 11.7 },
-    { label: "25", R: -16.047, d: 1.5, sd: 11.7, medium: 14 },
+    { label: "25", R: -16.047, d: 1.5, sd: 11.7, rimExtensionSd: 13.1, medium: 14 },
     { label: "26", R: -56.22, d: 0.1, sd: 13.1 },
     { label: "27", R: 186.095, d: 3.5, sd: 14, medium: 15 },
     { label: "28", R: -63.844, sd: 14 },
@@ -363,6 +365,7 @@ const LENS_DATA = {
   },
   aperture: { nominalFNumber: 3.6, fStops: [3.6, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 6 },
   layout: { yScFill: 0.38 },
+  checks: { gapSagFrac: 0.98 },
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },
     { text: "G2", fromSurface: "6", toSurface: "13" },

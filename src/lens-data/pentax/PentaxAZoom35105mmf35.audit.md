@@ -14,7 +14,7 @@ The patent states that N is the d-line index. All 15 pairs match catalog d-line 
 
 | Catalog equivalent | Elements    | Catalog nd |    νd |
 | ------------------ | ----------- | ---------: | ----: |
-| S-TIH6 (OHARA)     | L1, L7, L10 |   1.805181 | 25.43 |
+| PBH6 (OHARA)       | L1, L7, L10 |   1.805177 | 25.44 |
 | S-LAL14 (OHARA)    | L2, L8      |   1.696797 | 55.53 |
 | J-LAF04 (HIKARI)   | L3          |   1.757000 | 47.86 |
 | S-LAH55V (OHARA)   | L4          |   1.834807 | 42.73 |
@@ -55,13 +55,23 @@ The astigmatism curves follow Figure 10 as well, provided that each oblique beam
 
 A ray through the center of the diaphragm gives tangential values of −0.18, −0.48 and +0.35 mm instead.
 
+The color curves of Figure 10 decide between two glasses with the printed values of L1, L7 and L10. The older PBH6 follows the g-line curves better than the modern S-TIH6 at all three positions:
+
+| g-line focus on the axis, mm from the d-line focus | Wide | Middle | Telephoto |
+| --- | ---: | ---: | ---: |
+| Figure 10 | −0.08 | +0.01 | +0.13 |
+| With PBH6 | −0.08 | +0.03 | +0.15 |
+| With S-TIH6 | −0.06 | +0.05 | +0.18 |
+
+Over the full aperture, and measured from the d-line curve, the g-line curve lies on average 0.01, 0.01 and 0.03 mm from the figure with PBH6, and 0.03, 0.04 and 0.06 mm with S-TIH6. The C-line curves agree within about 0.03 mm with either glass.
+
 ## Values Not Printed in the Patent
 
 - **Middle back focus.** The patent says that sub-unit a′, which is L8, stays fixed relative to the image plane (column 3). The front of L8 is 87.31 mm from the film at wide angle and 87.32 mm at telephoto. The same distance at the middle position gives a back focus of 45.80 mm.
 - **Zoom positions.** Three of the 15 positions are printed. At the other 12, L1–L3 and L9–L15 advance together, L8 stays fixed, and the position of L4–L7 is calculated for a fixed film plane. The largest paraxial image shift at or between positions is 0.015 mm at infinity.
 - **Focus travel.** The patent prints no near spacings. The travel of L1–L3 to 1.5 m, measured from the film, is calculated as 4.99 mm at wide angle, 5.02 mm in the middle and 5.03 mm at telephoto. The magnifications are −0.028, −0.055 and −0.080. Five calculated steps between infinity and 1.5 m keep the image within 0.01 mm of its infinity position. These states are not marked as published. Pentax's macro setting is not modeled.
 - **Diaphragm.** Pentax's section draws it 1.47 mm ahead of L8. Figure 9 draws it 0.86 mm ahead. The model uses Pentax's distance. The radius is calculated from f/3.6 and grows from 8.52 mm at wide angle to 9.69 mm in the middle and 10.08 mm at telephoto.
-- **Clear radii.** They are measured on Pentax's section, scaled to the vertex positions of Example 5, with a reading error of about 0.15 mm. Figure 9 is drawn up to about 1.3 mm smaller at most surfaces, and larger at the cemented face of the front doublet (28.7 mm) and the rear face of L4 (12.7 mm). One value is not a direct reading. The rear face of L5 is drawn at 11.25 mm and modeled at 10.9 mm, so that the facing curves of L5 and L6 take up no more than 90% of the space between them. For that reason no single source is declared for the set. The flat flanges drawn around the concave faces of L4, L5 and L14 appear as sloped edges in the diagram.
+- **Clear radii.** They are measured on Pentax's section, scaled to the vertex positions of Example 5, with a reading error of about 0.15 mm. Figure 9 is drawn up to about 1.3 mm smaller at most surfaces, and larger at the cemented face of the front doublet (28.7 mm) and the rear face of L4 (12.7 mm). Pentax draws a flat from the end of the curve to the edge of the glass on the concave faces of L4, L5 and L14. The model has the same flats, out to 15.6, 12.7 and 13.1 mm. The curve of L5 reads 11.1 to 11.25 mm and is set to 11.05 mm. Its flat then stands 0.12 mm from the rim of L6, which Pentax draws almost touching it. The permitted share of that air space is raised to 0.98.
 
 At every zoom position the diaphragm limits the axial beam at infinity, and the ray through its center reaches the 21.63 mm frame corner. Transmission at the corner, wide open, is about 56% at wide angle and in the middle, and 54% at telephoto.
 
@@ -93,6 +103,11 @@ The six diaphragm blades and the 1984–1989 production years come from two lens
 - An image-circle diameter of 43.26 mm was listed without a source. It is removed.
 - The aperture presets are those engraved on the ring, with the design f/3.6 in place of f/3.5. The unmarked f/4 is removed.
 - All 15 glasses now carry catalog equivalents, including BASF4 for L13.
+- 2026-12-24 review:
+  - L1, L7 and L10 change from S-TIH6 to PBH6. Both have the printed index and Abbe number, and PBH6 follows the g-line curves of Figure 10 more closely.
+  - The flats that Pentax draws around the concave faces of L4, L5 and L14 are added, out to 15.6, 12.7 and 13.1 mm. They block no light.
+  - The rear face of L5 goes from 10.9 to 11.05 mm, nearer the drawn 11.1 to 11.25 mm. Corner light stays at 56% at wide angle and in the middle and 54% at telephoto. The largest change at any zoom position is a gain of about 1 point near the corner at wide angle.
+  - The clear radii are now marked as measured on a figure, since every one follows Pentax's drawing within the reading error.
 
 ## Remaining Questions
 

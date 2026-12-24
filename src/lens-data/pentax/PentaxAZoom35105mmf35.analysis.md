@@ -58,7 +58,7 @@ The focal lengths below are for single elements in air.
 
 ### L1 and L2 — front cemented doublet
 
-- **L1, negative meniscus.** nd = 1.80518, νd = 25.4. Glass: S-TIH6 (OHARA) equivalent. f = −107.62 mm.
+- **L1, negative meniscus.** nd = 1.80518, νd = 25.4. Glass: PBH6 (OHARA) equivalent. f = −107.62 mm.
 - **L2, positive meniscus.** nd = 1.69680, νd = 55.5. Glass: S-LAL14 (OHARA) equivalent. f = +83.74 mm.
 
 The two nearly balance, leaving a weak doublet of +415 mm. Its large difference in dispersion corrects color in the first unit, where the telephoto beam is widest.
@@ -81,7 +81,7 @@ nd = 1.72916, νd = 54.7. Glass: S-LAL18 (OHARA) equivalent. f = −38.20 mm. A 
 
 ### L7 — biconvex positive
 
-nd = 1.80518, νd = 25.4. Glass: S-TIH6 (OHARA) equivalent. f = +36.82 mm. The only positive lens of the second unit is also its only high-dispersion lens. It offsets the color error of the three negative lenses ahead of it.
+nd = 1.80518, νd = 25.4. Glass: PBH6 (OHARA) equivalent. f = +36.82 mm. The only positive lens of the second unit is also its only high-dispersion lens. It offsets the color error of the three negative lenses ahead of it.
 
 ### L8 — fixed biconvex positive
 
@@ -93,7 +93,7 @@ nd = 1.80610, νd = 40.9. Glass: S-LAH53 (OHARA) equivalent. f = +29.41 mm. L9 l
 
 ### L10 — biconcave negative
 
-nd = 1.80518, νd = 25.4. Glass: S-TIH6 (OHARA) equivalent. f = −32.55 mm. This high-dispersion lens helps balance the color and spherical aberration of L8 and L9.
+nd = 1.80518, νd = 25.4. Glass: PBH6 (OHARA) equivalent. f = −32.55 mm. This high-dispersion lens helps balance the color and spherical aberration of L8 and L9.
 
 ### L11 and L12 — rear cemented doublet
 
@@ -120,7 +120,7 @@ The patent states that N is the d-line index and ν the Abbe number. It names no
 
 | Catalog equivalent | nd      |   νd | Elements    |
 | ------------------ | ------- | ---: | ----------- |
-| S-TIH6 (OHARA)     | 1.80518 | 25.4 | L1, L7, L10 |
+| PBH6 (OHARA)       | 1.80518 | 25.4 | L1, L7, L10 |
 | S-LAL14 (OHARA)    | 1.69680 | 55.5 | L2, L8      |
 | J-LAF04 (HIKARI)   | 1.75700 | 47.9 | L3          |
 | S-LAH55V (OHARA)   | 1.83481 | 42.7 | L4          |
@@ -132,7 +132,7 @@ The patent states that N is the d-line index and ν the Abbe number. It names no
 | BASF4 (SUMITA)     | 1.65128 | 38.3 | L13         |
 | S-BSM25 (OHARA)    | 1.65844 | 50.9 | L15         |
 
-All 11 agree with the printed values within 0.000003 in index and 0.14 in Abbe number. The design has no aspherical surface, and neither the patent nor the booklet describes a special low-dispersion glass.
+All 11 agree with the printed values within 0.000003 in index and 0.14 in Abbe number. PBH6 is an older dense flint. S-TIH6, its modern counterpart, has the same printed values but follows the blue g-line curves of Figure 10 less closely. The design has no aspherical surface, and neither the patent nor the booklet describes a special low-dispersion glass.
 
 ## Conditional Expressions
 
@@ -168,7 +168,7 @@ The production lens also has a macro setting, which reaches 1/4× at 35 mm and 0
 
 The patent prints neither a diaphragm position nor any lens diameter. Pentax's section draws the diaphragm 1.47 mm ahead of L8, and the model uses that distance. Figure 9 of the patent draws it at 0.86 mm. In the model the diaphragm radius grows from 8.52 mm at wide angle to 10.08 mm at telephoto to hold the printed f/3.6. The aperture ring is marked 3.5, 5.6, 8, 11, 16 and 22.
 
-The lens diameters are measured on the same Pentax section. One is reduced: the rear face of L5 is drawn at 11.25 mm radius and modeled at 10.9 mm, to keep it clear of L6 near the rim. Wide open at infinity, about 54 to 56% of the full beam reaches the corner of the frame in the model, depending on the zoom position.
+The lens diameters are measured on the same Pentax section. It ends the concave faces of L4, L5 and L14 with a flat before the edge of the glass, and the model does the same. The flat of L5 lies almost against the rim of L6. Wide open at infinity, about 54 to 56% of the full beam reaches the corner of the frame in the model, depending on the zoom position.
 
 ## Sources
 
