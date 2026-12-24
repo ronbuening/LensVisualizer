@@ -1,23 +1,34 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * US 5,061,053 A, Example 1 (columns 4-5) gives radii, thicknesses, d-line indices and Abbe numbers in mm.
- * Three infinity zoom positions are printed (f = 72.00, 135.01 and 195.00 mm), with back focus 39.85,
- * 52.14 and 65.88 mm. These values are within 0.011 mm of the paraxial focus and are kept as printed.
- * The 12 positions between them are calculated. The first group advances evenly toward the subject, as the
- * straight arrow in Fig. 1 shows, the back focus follows a quadratic through its printed values, and D4 and D9 are
- * solved for a fixed film plane. The second group dips toward the film and returns, as its curved arrow shows.
- * The text assigns focusing to the first group and prints no near spacings. Its travel to 1.1 m is calculated.
- * The iris is not tabulated or drawn in the patent. It is placed 1.25 mm ahead of R10, where a published section
- * of the production lens draws it, and moves with the third group.
- * Semi-diameters are measured on Fig. 1. The facing surfaces of L3 and L4 are 0.2-0.4 mm inside their drawn rims.
+ * US 5,061,053 A, Example 1 (columns 4–5, Figs. 1 and 2A–2C), by Jun Hirakawa for Asahi Kogaku Kogyo K.K.
+ * Radii, thicknesses, d-line indices and Abbe numbers are as printed, in millimetres and without scaling.
+ *
+ * Product link: probable. This is the closest published design. Its element count, cemented pairs, specifications and
+ * calculated close-focus magnification agree with the Pentax lens. The one section drawing found is uncredited
+ * (allphotolenses.com). It fits S1 to S14 at 0.22 mm RMS, but draws L9 2.6 to 3.1 mm further back and L10 about 1 mm
+ * further forward than Example 1 places them.
+ *
+ * The patent prints three zoom positions (f = 72.00, 135.01 and 195.00 mm) at infinity, with back focus 39.85, 52.14
+ * and 65.88 mm. The back focus is kept as printed and lies within 0.011 mm of the paraxial focus.
+ * The 12 positions between them are calculated for a fixed film plane. Group I advances evenly toward the subject, as
+ * its straight arrow in Fig. 1 shows. The back focus follows a quadratic through the printed values, and D4 and D9 are
+ * solved for focus. Group II dips toward the film and returns, as its curved arrow shows.
+ *
+ * The patent says that group I focuses and prints no near spacings. Its travel to Pentax's 1.1 m minimum focus distance
+ * is calculated.
+ *
+ * The patent neither draws nor tabulates the iris. Its position, 1.25 mm ahead of S10, is inferred from the uncredited
+ * section, and it moves with group III. The printed D9 is the sum of D9 here and that 1.25 mm.
+ * Clear radii are measured on Fig. 1, the wide-angle section. S6 and S7 are 0.2 and 0.4 mm inside their drawn edges,
+ * where L3 and L4 meet in the figure.
  */
 const LENS_DATA = {
   schema: 2,
   key: "pentax-smc-fa-70-200mm-f4-56-power-zoom",
   maker: "Pentax",
   name: "PENTAX SMC FA 70-200mm f/4-5.6 POWER ZOOM",
-  subtitle: "US 5,061,053 A, Example 1 — Asahi Kogaku / Jun Hirakawa",
+  subtitle: "US 5,061,053 A, Example 1 — Asahi Kogaku / Hirakawa",
   visible: true,
   catalog: {
     lensMounts: ["pentax-k"],
@@ -26,7 +37,7 @@ const LENS_DATA = {
     groupCount: 8,
     focalLengthMm: { marketing: [70, 200], design: [72, 195] },
     fNumber: { marketing: 4, design: 4.1 },
-    specs: ["10 ELEMENTS / 8 GROUPS", "DESIGN f = 72–195 mm", "DESIGN F/4.1–5.6", "ALL SPHERICAL", "FRONT-GROUP FOCUSING"],
+    specs: ["10 ELEMENTS / 8 GROUPS", "DESIGN f = 72–195 mm", "DESIGN F/4.1–5.6", "ALL SPHERICAL", "FRONT-GROUP FOCUS"],
     closeFocusM: { marketing: 1.1 },
   },
   source: {
@@ -46,7 +57,7 @@ const LENS_DATA = {
       nd: 1.80518,
       vd: 25.4,
       glass: "S-TIH6 (OHARA)",
-      role: "Negative meniscus at the front of the focusing group",
+      role: "High-dispersion negative meniscus that corrects the color of group I.",
       focalLengthMm: -167.97,
       indexReference: "d",
     },
@@ -58,7 +69,7 @@ const LENS_DATA = {
       nd: 1.51633,
       vd: 64.1,
       glass: "S-BSL7 (OHARA)",
-      role: "Main positive element of the first group",
+      role: "Supplies the positive power of group I, the focusing group.",
       focalLengthMm: 66.32,
       indexReference: "d",
     },
@@ -70,7 +81,7 @@ const LENS_DATA = {
       nd: 1.6968,
       vd: 55.5,
       glass: "S-LAL14 (OHARA)",
-      role: "First negative element of the second group",
+      role: "First of the two negative elements in group II, which changes the magnification during zooming.",
       focalLengthMm: -44.66,
       indexReference: "d",
     },
@@ -82,7 +93,7 @@ const LENS_DATA = {
       nd: 1.6968,
       vd: 55.5,
       glass: "S-LAL14 (OHARA)",
-      role: "Negative front half of the second group's cemented doublet",
+      role: "Strongest negative element in the lens, cemented to L5.",
       cemented: "C1",
       focalLengthMm: -28.67,
       indexReference: "d",
@@ -95,7 +106,7 @@ const LENS_DATA = {
       nd: 1.80518,
       vd: 25.4,
       glass: "S-TIH6 (OHARA)",
-      role: "Positive rear half of the second group's cemented doublet",
+      role: "High-dispersion positive partner of L4 that corrects the color of group II.",
       cemented: "C1",
       focalLengthMm: 40.1,
       indexReference: "d",
@@ -108,7 +119,7 @@ const LENS_DATA = {
       nd: 1.51633,
       vd: 64.1,
       glass: "S-BSL7 (OHARA)",
-      role: "Positive singlet behind the iris",
+      role: "Equiconvex front element of unit IIIa, directly behind the iris.",
       focalLengthMm: 64.63,
       indexReference: "d",
     },
@@ -120,7 +131,7 @@ const LENS_DATA = {
       nd: 1.51633,
       vd: 64.1,
       glass: "S-BSL7 (OHARA)",
-      role: "Positive front half of the third group's cemented doublet",
+      role: "Strongest positive element of unit IIIa, cemented to L8.",
       cemented: "C2",
       focalLengthMm: 42.89,
       indexReference: "d",
@@ -133,7 +144,7 @@ const LENS_DATA = {
       nd: 1.80518,
       vd: 25.4,
       glass: "S-TIH6 (OHARA)",
-      role: "Negative rear half of the third group's cemented doublet",
+      role: "High-dispersion negative partner of L7 that corrects the color of unit IIIa.",
       cemented: "C2",
       focalLengthMm: -59.82,
       indexReference: "d",
@@ -146,7 +157,7 @@ const LENS_DATA = {
       nd: 1.58267,
       vd: 46.4,
       glass: "S-BAM3 (OHARA)",
-      role: "Weak positive singlet of the rear unit",
+      role: "Weak positive front element of the rear unit IIIb.",
       focalLengthMm: 98.31,
       indexReference: "d",
     },
@@ -158,7 +169,7 @@ const LENS_DATA = {
       nd: 1.58913,
       vd: 61.2,
       glass: "S-BAL35 (OHARA)",
-      role: "Negative meniscus in front of the film",
+      role: "Negative meniscus that completes the telephoto form of group III.",
       focalLengthMm: -68.4,
       indexReference: "d",
     },
@@ -186,7 +197,7 @@ const LENS_DATA = {
   ],
   zoom: {
     stations: [
-      { focalLengthMm: 72, nominalFNumber: 4.1, published: true },
+      { focalLengthMm: 72, nominalFNumber: 4.1, published: true, label: "Wide" },
       { focalLengthMm: 77.274, nominalFNumber: 4.15, published: false },
       { focalLengthMm: 83.335, nominalFNumber: 4.214, published: false },
       { focalLengthMm: 90.195, nominalFNumber: 4.289, published: false },
@@ -200,18 +211,18 @@ const LENS_DATA = {
       { focalLengthMm: 167.498, nominalFNumber: 5.181, published: false },
       { focalLengthMm: 178.353, nominalFNumber: 5.322, published: false },
       { focalLengthMm: 188.31, nominalFNumber: 5.471, published: false },
-      { focalLengthMm: 195, nominalFNumber: 5.6, published: true },
+      { focalLengthMm: 195, nominalFNumber: 5.6, published: true, label: "Tele" },
     ],
   },
   focus: {
     closeFocusM: 1.1,
     keyframes: [0, 0.082, 0.16, 0.236, 0.308, 0.378, 0.446, 0.511, 0.574, 0.634, 0.692, 0.748, 0.802, 0.855, 0.905, 0.953, 1],
     description:
-      "The first group moves toward the subject to focus. Its travel from infinity to 1.1 m is calculated for a fixed film plane. The iris and the other groups stay in place during focusing.",
+      "Group I moves toward the subject to focus, as the patent states. The patent prints infinity spacings only. The travel to 1.1 m is calculated for a fixed film plane, with the iris and the other groups at rest.",
   },
   gaps: {
     "4": {
-      label: "D4",
+      label: "D4 · Group I to group II",
       values: [
         [9.25, 10.1665, 11.0737, 11.993, 12.8986, 13.8137, 14.7376, 15.6553, 16.5793, 17.4931, 18.4099, 19.3286, 20.2477, 21.1838, 22.0999, 23.0116, 23.937],
         [12.559, 13.4757, 14.3835, 15.3038, 16.2109, 17.1278, 18.0539, 18.9743, 19.9014, 20.8187, 21.7394, 22.6625, 23.5864, 24.5279, 25.4497, 26.3674, 27.2994],
@@ -231,7 +242,7 @@ const LENS_DATA = {
       ],
     },
     "9": {
-      label: "D9",
+      label: "D9 · Group II to iris",
       values: [
         [22.43, 22.43, 22.43, 22.43, 22.43, 22.43, 22.43, 22.43, 22.43, 22.43, 22.43, 22.43, 22.43, 22.43, 22.43, 22.43, 22.43],
         [21.163, 21.163, 21.163, 21.163, 21.163, 21.163, 21.163, 21.163, 21.163, 21.163, 21.163, 21.163, 21.163, 21.163, 21.163, 21.163, 21.163],
@@ -251,7 +262,7 @@ const LENS_DATA = {
       ],
     },
     "18": {
-      label: "BF",
+      label: "Back focus · S18 to film",
       values: [
         [39.85, 39.85, 39.85, 39.85, 39.85, 39.85, 39.85, 39.85, 39.85, 39.85, 39.85, 39.85, 39.85, 39.85, 39.85, 39.85, 39.85],
         [40.73, 40.73, 40.73, 40.73, 40.73, 40.73, 40.73, 40.73, 40.73, 40.73, 40.73, 40.73, 40.73, 40.73, 40.73, 40.73, 40.73],
@@ -271,7 +282,16 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { fStops: [4.1, 5.6, 8, 11, 16, 22, 32, 45], maxFNumber: [32, 45] },
+  aperture: { fStops: [4.1, 5.6, 8, 11, 16, 22, 32, 45], maxFNumber: [32, 45], blades: 9 },
+  groups: [
+    { text: "I (focus)", fromSurface: "1", toSurface: "4" },
+    { text: "II", fromSurface: "5", toSurface: "9" },
+    { text: "III", fromSurface: "10", toSurface: "18" },
+  ],
+  doublets: [
+    { text: "C1", fromSurface: "7", toSurface: "9" },
+    { text: "C2", fromSurface: "12", toSurface: "14" },
+  ],
   layout: { scFill: 0.55, yScFill: 0.7 },
 } satisfies LensDataV2Input;
 
