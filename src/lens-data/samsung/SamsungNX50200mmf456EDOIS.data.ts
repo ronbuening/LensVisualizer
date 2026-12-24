@@ -23,7 +23,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Rims: the patent prints none. All are read from FIG. 7, which is drawn about 10 % taller than its axial scale; the
  * heights use their own scale, set by the drawn sags, the stop and the 14.24 mm image height. FIG. 7 ends the curves
  * of surfaces 7, 10, 19, 26 and 28 inside the rim with a flat edge. At 7, 10 and 19 the drawn ends are too small for
- * the printed f/5.77 at tele, so all five curves run out to the drawn rim.
+ * the printed f/5.77 at tele, and at 26 and 28 they would darken the wide-end corner. All five curves therefore run
+ * out to the drawn rim, and their clear radii are larger than FIG. 7 shows.
  *
  * Image circle: twice the 14.24 mm image height of FIG. 8A. Glass: the indices are d-line values (FIGS. 8A–8C plot
  * 587.56 nm), and every pair matches a HOYA catalog glass; the maker's suppliers are not known.
@@ -69,7 +70,6 @@ const LENS_DATA = {
     },
     authors: ["Shuji Yoneyama"],
     assignees: ["Samsung Electronics Co., Ltd."],
-    sdSource: "figure-measured",
   },
   elements: [
     {

@@ -186,7 +186,7 @@ Here f4-2 is the focal length of G42, L4g the length of G4 on the axis, f1 the f
 
 The patent prints no clear diameters. The rims are read from Figure 7, whose heights are drawn about 10% larger than its lengths; the lens curves, the iris and the marked image height fix the height scale. The front group is 20.3 mm in semi-diameter, G2 about 10 mm, G3 9.2–11.2 mm, G41 and G42 7.8 mm and G43 10.9–11.5 mm.
 
-Figure 7 ends five of the concave curves (surfaces 7, 10, 19, 26 and 28) inside the rim and finishes them with a flat edge. Taken literally, the edges at surfaces 7, 10 and 19 would block part of the axial beam at tele and miss the printed f/5.77. The model therefore continues all five curves to the drawn rim. At full aperture the corner of the 14.24 mm image height then receives about 67, 79 and 56% of the axial beam's cross-section at the three printed positions.
+Figure 7 ends five of the concave curves (surfaces 7, 10, 19, 26 and 28) inside the rim and finishes them with a flat edge. Taken literally, the edges at surfaces 7, 10 and 19 would block part of the axial beam at tele and miss the printed f/5.77. Those at surfaces 26 and 28 would spare the axial beam but take light from the corner at the wide end, about 18 and 5 percentage points. The model therefore continues all five curves to the drawn rim, so their clear radii are larger than the figure shows. At full aperture the corner of the 14.24 mm image height then receives about 67, 79 and 56% of the axial beam's cross-section at the three printed positions.
 
 The 28.48 mm image circle is twice the 14.24 mm image height of Figures 8A and 8B. The traced distortion at that height is −2.5% at wide, −0.3% at the middle position and +1.0% at tele, in agreement with the plots.
 

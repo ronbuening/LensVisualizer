@@ -37,7 +37,7 @@ The surfaces clear each other at every zoom position and focus setting. All 20 z
 - **Zoom positions.** Of 20 positions, 3 are printed. For the other 17, D12 is stepped, D31 follows a quadratic through its three printed values, D20 is set so that G2 stays fixed, and D5 is solved for focus. The f-numbers follow from an iris radius interpolated between the three that the printed f-numbers give (7.11, 6.99 and 7.02 mm). Along the zoom range the infinity image stays within 0.018 mm of the printed positions' own offsets.
 - **Focus settings.** Each position has 11 settings. The nine between infinity and 0.98 m are calculated everywhere, and so is the 0.98 m setting at the 17 calculated positions. D23 gains what D27 loses. With zoom and focus combined the image stays within 0.032 mm of the printed offsets.
 - **Rims.** All are read from Figure 7 at 300 dpi. The axial scale comes from 28 vertices, which fit the printed spacings to 0.10 mm RMS. The heights are drawn 1.10 times larger than that scale; the drawn sags, the 14.24 mm image height and the iris agree on the height scale. A reading is good to about 0.3 mm. In order from the front the semi-diameters are 20.3 mm (surfaces 1–3), 20.0 (4–5), 10.2 (6–7), 9.8 (8–10), 10.2 (11–12), 11.2 (13–14), 10.9 (15–16), 9.2 (17–19), 7.8 (21–27), 10.9 (28–29) and 11.5 (30–31).
-- **Flat edges.** Figure 7 ends the curves of surfaces 7, 10, 19, 26 and 28 at about 8.5, 8.5, 7.0, 6.1 and 9.3 mm and finishes each with a flat edge out to the rim. The axial beam at 193.2 mm and f/5.77 needs 8.69, 9.01 and 7.31 mm at surfaces 7, 10 and 19. With the drawn ends the axial beam loses 4–7% and the wide-end corner falls from about 67% to about 35%. The model continues the curves to the rim.
+- **Flat edges.** Figure 7 ends the curves of surfaces 7, 10, 19, 26 and 28 at about 8.5, 8.5, 7.0, 6.1 and 9.3 mm and finishes each with a flat edge out to the rim. The axial beam at 193.2 mm and f/5.77 needs 8.69, 9.01 and 7.31 mm at surfaces 7, 10 and 19. With the drawn ends the axial beam loses 4–7% and the wide-end corner falls from about 67% to about 35%. The ends at surfaces 26 and 28 spare the axial beam, but each alone lowers the wide-end corner, to about 50% and 63%. The model continues all five curves to the rim, so the clear radii at these surfaces are larger than Figure 7 shows.
 - **Image circle.** 28.48 mm is twice the 14.24 mm image height of Figures 8A and 8B. Figure 8C prints 14.23 mm.
 - **Glass.** The patent names none. The plots give 587.56 nm as the reference line. All 17 pairs match HOYA d-line catalog values within 0.00001 in index and 0.05 in Abbe number.
 
@@ -67,6 +67,9 @@ The service manual lists 17 elements in 13 groups with two low-dispersion elemen
 - The glasses were marked as unmatched. All 17 now name the HOYA catalog glass with the same values.
 - The inventor, image circle, blade count and shape, element types and element focal lengths were added.
 - The radii, thicknesses, glass values, stop position, filter plate and image plane were already as printed.
+- 2026-12-24 review:
+  - The clear radii are no longer declared as measured from the figure. The outer rims are Figure 7 readings, but at surfaces 7, 10, 19, 26 and 28 the clear radius runs past the point where the figure ends the curve. No radius changed.
+  - The reason for continuing the curves at surfaces 26 and 28 is now stated.
 
 ## Remaining Questions
 
