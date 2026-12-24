@@ -38,6 +38,7 @@ Every length in the file is the printed value × 0.75:
 
 - Element focal lengths: +133.29, +40.52, −27.83, −38.35 and +26.94 mm; cemented pair +73.63 mm.
 - Spherical aberration at f/4, f/3.5 and f/2.8 is −0.63, −0.57 and +0.46 % of f. Fig. 2 reads about −0.54, −0.64 and +0.50 %. The table has no sign of a misprint.
+- Color: the text gives 0.01 % for the paraxial rays and about 1.75 % for the spherical aberration of color, without saying how the second figure is measured. In the model the paraxial d and G foci are 0.03 % of f apart, and the G curve spans 1.60 % of f between its extremes.
 - All five of the patent's conditions hold. The third, 1.5F > R7 > F/1.2, is met by the magnitude of R7, which the table prints as −120.0.
 - Surface geometry is free of edge and overlap errors. The rims pass the full f/2.8 axial beam. The principal ray to the corner of a 56 mm square frame, 27.7°, is clear; the declared 54° field ends at 38.41 mm, 97 % of the 39.60 mm corner height. The full pupil passes 55 % of its light at 27°.
 

@@ -81,7 +81,11 @@ These are modern catalog equivalents. The patent names no glass and no supplier.
 
 The patent is inconsistent about its spectral line. The sentence before the table says that n is the index for 5893 Å, the sodium D line, while the description of the elements and the text on the aberration curves refer to the d line. The numbers settle it: for the first two glasses the catalog value rounds to the printed one at the d line (1.62278 and 1.62004) and misses it at 5893 Å (1.62268 and 1.61989). The model uses the d line.
 
-With these glasses the calculated G-line curve lies to the right of the d-line curve at f/2.8, as Fig. 2 draws it: at about +1.25 % of the focal length against +1.1 % in the figure.
+With these glasses the calculated G-line curve lies to the right of the d-line curve at f/2.8, as Fig. 2 draws it: at about +1.24 % of the focal length against +1.1 % in the figure. On the axis the text gives a color error of 0.01 %; the calculated d and G foci are 0.03 % apart.
+
+## Focus Mechanism
+
+The model is fixed at infinity. The patent prints no close-focus spacing and does not say which elements move. All Chrome Six cameras focus by turning the front cell of the lens, but no source read for this page says which elements that cell carries, so no focusing motion is modeled.
 
 ## Conditional Expressions
 
@@ -111,10 +115,6 @@ The patent prints curves for spherical aberration (Fig. 2), field curvature (Fig
 | Distortion at 26.6° (% of image height) | +0.55      | +0.62                |
 
 The largest difference is in the sagittal curve near 20°, which the figure draws flatter than the calculation. The text claims residual field aberrations of about 1 % or less at the 54° field and distortion of about 0.6 % or less. The calculated values are consistent with both statements.
-
-## Focus Mechanism
-
-The model is fixed at infinity. The patent prints no close-focus spacing and does not say which elements move. All Chrome Six cameras focus by turning the front cell of the lens, but no source read for this page says which elements that cell carries, so no focusing motion is modeled.
 
 ## Model Scope and Limitations
 
