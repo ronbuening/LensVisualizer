@@ -1,47 +1,69 @@
-# Pentax-F70–210 E1 — private provisional d-line infinity representative
+# PENTAX SMC F 70-210mm f/4-5.6 — Audit Log
 
-Disposition: qualified within the explicitly provisional d-line infinity scope. One design, not an exact factory prescription or a confirmed newly discovered lens. No package delivery before9a.m.Eastern; root owns delivery. No public repository/site changes.
+## Source
 
-## Source and production association
+US 4,871,241 A, *Compact Zoom Lens System*, Hirofumi Matsuo, Asahi Kogaku Kogyo Kabushiki Kaisha (listed here as Asahi Kogaku Kogyo Co., Ltd.). Application 153,700, filed 8 February 1988, granted 3 October 1989, priority Japan 62-26788 of 6 February 1987. Google Patents lists the family members JP S63-194216 A, JP 2558454 B2 and DE 3803484.
 
-The freshly retrieved packet1X6DlTLKnAHbyOn7utMOdQVs_u6Qf7Yx7 is3,852,790bytes, SHA4ed3c8dc02fa2e6b3dbd7fa80ab7bd9133d179d6ed82b6dff132e52099534a91. Original11members, CRC and all10payload hashes verified. Original US4871241A Example1 p12 and its repeated claim2 agree. The complete signed table was visually inspected:22spherical powered interfaces,13glass elements in9groups, four cemented contacts. Native d-line indices/Abbes retained. No asphere, camera plate or finite schedule invented.
+The model uses Example 1: columns 5–6 (PDF p. 12), repeated in claim 2 (PDF p. 13). Fig. 1 is the section at the wide end, and Figs. 2–4 are the aberration plots at the three printed zoom positions. All values are at the printed millimeter scale.
 
-The original manufacturer F-lens manual PDFp26/printed24 independently identifies the F70–210f4–5.6 as13/9,34.5–11.8° diagonal. Photons to Photos assigns E1. The named APL W/T diagram favors E1:28held-out resolved axial vertices combined RMS0.476119px versus E2 2.852263/E3 1.888751px; E4 architecture differs. APL provenance is unknown and may be patent-derived, so this is not independent factory shape proof. No authenticated maker powered section was found in the supplied focused search. The standing provisional attribution fallback applies; no A/FA optical aliases are claimed.
+Product data come from Pentax's manual *SMC Pentax-F Interchangeable Lenses* (copyright 1987, printed 9/89), pp. 14, 19, 24 and 25: https://allphotolenses.com/public/files/pdfs/2d81179e3709a8c6779400d2b56e44e6.pdf. Blade count, production years and the section drawing come from https://allphotolenses.com/lenses/item/c_374.html.
 
-## Signed prescription and inferred motion
+## Transcription Check
 
-Source stations72.30/135/203.49mm, f3.9/4.7/5.7, BF39.88/51.88/68.36mm, D6 2/20.86/26.67mm and D12 21.39/8.92/.69mm are exact. Independent matrix gives EFL72.303954/134.978544/203.526589 and source-plane residuals+8.132497/−4.613964/−.585047µm. No source-plane shift, endpoint stretch to70/210 or aperture scaling to marketf4/5.6.
+All 22 radii, all fixed spacings, 13 index and Abbe pairs, and the three printed zoom positions (focal length, f-number, d6, d12 and back focus) were read on the page images and compared with the model: 82 values, no differences. The table and its repeat in claim 2 agree.
 
-The201-node physical three-unit cam PCHIP-interpolates signed D6 and BF and solves D12 to retain the interpolated signed-plane residual. It preserves allthree signed gap/BF anchors and every powered radius, glass and fixed total spacing. The maximum D12 departure from an unconstrained PCHIP guess is0.463055mm. This is inferred optical compensation, not a retail mechanism. No finite focus is enabled or reconstructed.
+Text slips in the patent that do not affect the numbers:
 
-## Iris inference and source-curve check
+- The summary in column 1 describes G1 as negative, negative, positive and the G2 doublets as positive, each with its positive element in front. The abstract, claim 1 and the tables give G1 as positive, negative, positive and the G2 doublets as negative, each with its negative element in front. The tables are followed.
+- Claim 2 prints condition (4) as (ν1 − ν3)/2. The value 75.9 is (ν1 + ν3)/2, as in the description.
+- The Example 4 table in column 7 stops at surface 17. Claim 5 prints surfaces 18–22, so Example 4 also has 13 elements in 9 groups.
 
-No stop position or diameter is signed. APL tentatively suggested1.8–2mm behindS17. That hypothesis was tested, retained under iris17-diagnostic, and rejected as a source-curve reconstruction. A bounded sweep across1.3–16mm within D17 could not reproduce the source astigmatism curves at allthree stations. The original patent Fig1 does not label an iris, so APL's marker is not treated as authoritative production evidence.
+## First-Order Check
 
-A zero-thickness iris at the midpoint of the existing0.10mm air interval betweenS14/S15 reproduces the original Fig2–4 d-line astigmatism behavior much more closely. No powered surface or source air total changes:0.05mm before and after the plane sum to the signed0.10mm. This is a source-curve-supported inference, not a signed stop or a reconstruction of blade thickness/housing.
+| | Wide | Middle | Long |
+|---|---:|---:|---:|
+| Focal length, printed | 72.30 | 135.00 | 203.49 |
+| Focal length, calculated | 72.304 | 134.979 | 203.527 |
+| Back focus, printed | 39.88 | 51.88 | 68.36 |
+| Back focus, calculated | 39.888 | 51.875 | 68.359 |
+| f-number, printed | 3.9 | 4.7 | 5.7 |
+| Half angle, printed | 17.1° | 8.9° | 5.9° |
+| Half angle at the frame corner, calculated | 17.1° | 8.9° | 5.9° |
 
-At signed maximum half-fields17.1/8.9/5.9°, native and independently solved chief-centered differential fans give sagittal/tangential image shifts respectively[+.005294,+.023679]/[−.077667,−.137252]/[−.106164,−.121519]mm. These reproduce the signs and approximate extents of the source plots, rather than the incorrect after-S17 hypothesis. Exact source curves were not supplied numerically; no fitted factory MTF parity or digitization-level RMS is claimed. Full field distortion−2.5746/+2.1594/+2.0758% agrees broadly with the plotted barrel-to-pincushion behavior.
+Lengths are in millimeters. The printed back focus is used. The overall length of 142.43 mm at the wide end and all values of conditions (1)–(8) are reproduced.
 
-The source SA comparison uses the proper incident entrance-pupil normalization h=EFL/(2N). Independent direct Snell tracing at pupil fractions.25/.5/.75/1 gives wide[−.04251,−.16266,−.24546,−.07947]mm, mid[−.04053,−.11731,−.13046,+.12369]mm, tele[−.01468,−.03269,+.02426,+.28054]mm relative to signed planes, consistent with the original d-line curve shapes and scales. Runtime stop-normalized fans differ through pupil aberration and are not misrepresented as the patent SA normalization. Exact g/C-line or photopic reproduction remains unsupported because partial dispersion is not signed.
+The surfaces show no overlap or edge-thickness errors. The clear radii do not restrict the stated f-number at any of the 17 zoom positions. The 35 mm frame is covered to the corner at all 17. Light at the extreme corner, wide open, is 71%, 74% and 76% at the three printed positions.
 
-## Clear apertures and geometry
+## Values Not Printed in the Patent
 
-No clear radii are signed. Estimates use the source diagram's radial proportions, source curvature/spacing limits and full-aperture ray validation. The crude initial common outline estimates physically overlapped; initial-estimate-geometry.json preserves that failure. Physical glass outline and effective powered aperture are distinguished, and all final source limitations remain explicit. No runtime trim or hidden field crop is used.
+- **Zoom positions between the printed ones.** 14 calculated rows. The back focus follows a quadratic in focal length through the three printed values; d6 and d12 are solved for focal length and a fixed image plane. The image stays within 0.017 mm of the fixed plane at and between the rows, and the displayed focal length is within 0.09 mm of the traced value. With the three printed rows alone the shift would reach 1.2 mm. The intermediate f-numbers are interpolated.
+- **Near focus.** Calculated, not printed. The patent names no focusing group. G1 was chosen because only it reproduces Pentax's 0.25x at 1.1 m: at the long end G1 gives 0.250x, G2 0.145x, G3 0.157x and the whole lens 0.418x. G1 moves 12.01, 12.28 and 12.50 mm at the three printed positions. There are 16 focus rows, with an image shift of at most 0.018 mm between them. The near rows are not marked as published and carry no source-certified object distance.
+- **Iris.** 2.0 mm behind surface 17, read from the published section, which shows it there at both zoom ends. The middle of the beam limited by the clear radii follows the patent's astigmatism plots to 0.009 mm RMS. The plots alone allow about 1 to 8.5 mm behind surface 17. The iris radius is derived from the f-number.
+- **Clear radii.** Measured on Fig. 1 and within 0.4 mm of the published section. Surfaces 6, 17 and 20 stop at the drawn bevels. Fig. 1 draws surfaces 4 and 5, and 9 and 10, meeting at the rim, so the gap limit is 0.98 instead of 0.9. Surfaces 9 and 10 are 11.95 mm for this reason.
+- **Glass names.** Catalog equivalents, each within 0.00001 in nd and 0.06 in νd of the printed pair: S-FSL5, S-TIH6, S-FPL51, S-LAH66, S-LAM60, S-LAH51 and S-FTM16 (OHARA) and SF2 (Schott). S-TIH6 and SF2 follow the patent's g-line plots better than SF6 and S-TIM22. At the long end the g line focuses 0.41 mm behind the d line, against 0.49 mm plotted; the C line agrees to 0.015 mm at all three positions.
+- **L3.** Marked as inferred ED-class glass. The patent says its examples use a glass of extraordinary partial dispersion in at least one positive of G1 but does not name the element.
 
-The final small S9/S10 estimate11.51mm admits the full nominal-f-number axial marginal rays. Independent sag intrusion2.306867258mm into signed2.56mm leaves0.253132742mm positive clearance. Minimal four-decimal allowance0.9012 is required versus default0.9; every other air pair passes0.9. No greater override or overlap. The tightest axial non-stop ray clearance is5.548µm at teleS10: this is a model estimate, not a manufacturing tolerance guarantee. G3 clear radii13.0mm are consistent with the source diagram proportions and contain the inferred iris12.481–12.866mm. Uncertainty in real factory apertures/vignetting remains.
+## Product Identification
 
-201knots×1001radial samples per interface: minimum glass1.2mm, minimum air0.0150744mm, maximum slope30.8668°. All physical clearances positive.65native prepared states, zero render trim.1025dense zoom positions:9225/9225axial paths pass, peak retained focus residual8.148681µm. No unsupported finite state or source endpoint extrapolation.
+Probable. Pentax's manual lists the SMC Pentax-F Zoom 70-210mm f/4-5.6 with 9 groups and 13 elements, 34.5–11.8° (patent 34.2–11.8°), f/32–45, 1.1 m, 0.25x, 71 × 98.5 mm (patent 97.0 mm from the mount at the wide end), 555 g and a 49 mm filter.
 
-## Optical and app QA
+A published section showing the wide and long ends fits Example 1 at 0.12 mm RMS (largest difference 0.27 mm), Example 3 at 0.55 mm, Example 2 at 1.00 mm and Example 4 at 1.19 mm. The drawing is uncredited. It shows an iris, a second zoom position and rounded bevels, which Fig. 1 does not, but it may still be drawn from the patent data. It is therefore not treated as independent proof.
 
-198normal full-frame cases cover33zooms×axis/half/21.63mm corner×sourcef-number/f8. Allchiefs and allaxial bundles pass.36,955accepted rays independently replay with0mismatches, maximum terminal position error6.76e−14mm and direction2.24e−15. All2,249rejected pupil samples are independently first-cap clipping; pass fractions are not advertised photographic illumination/EV.
+## Corrections, 2026-12-24
 
-60/60reference d-line diffraction MTF fields converge by grid128 at source and intermediate zooms. Photopic MTF explicitly returns spectral-data-unavailable/high-vd-no-partial (first gap V70.2);0spectral fields certified. No glass substitution or invented partial dispersion bypass. Qualification is d-line infinity only, not color performance or factory MTF parity.
+- **Iris:** moved from the 0.10 mm space between surfaces 14 and 15, where no diaphragm fits, to 2.0 mm behind surface 17.
+- **Clear radii:** estimated values replaced by measurements of Fig. 1.
+- **Zoom rows:** 201 rows reduced to 17, three printed and 14 calculated.
+- **Focus:** calculated front-group focus to 1.1 m added; the earlier model had infinity only.
+- **Name:** set to the product name. Pentax's manual prints no ED mark for this lens, so none is used.
+- **Aperture:** smallest aperture set to f/32 at the wide end and f/45 at the long end, from Pentax's manual, in place of f/22. Nine blades added.
+- **Field:** a 43.26 mm image circle and fixed field limits removed; the patent prints no image height.
+- **Elements:** catalog glass equivalents, shapes, optical roles, focal lengths and the four cemented pairs added.
 
-Strict TypeScript and exact canonical TS/JSON parity pass. Current-main scoped engine regression11files/913tests passes; no new full-project suite run. Actual Desktop1440 and Compact390 Builder import, zoom0→1→.995→0, geometry response, aperture operation, exact JSON export and reload pass; focus disabled. Canonical JSON81,454bytes/201stations. Model closure limited tof22; not a complete calibrated factory closed-aperture mechanism.
+Radii, thicknesses, index and Abbe values, printed zoom rows and back focus are unchanged.
 
-## Duplicate/custody review
+## Remaining Questions
 
-Pinned and fresh public remote HEADacbe2e51497adc99df42adc1015faeb479ee6292 agree. No exact main/registry/live entry. All19current open PRs and531changed paths checked, no exact candidate.202available old ZIPs/70,759members/333,446,469text bytes screened, no exact candidate. Complete room patent query returns0; name search includes November5 saved research with two historical transcription corrections, not a qualified delivery. Complete Checkpoints listing3735items finds the current source packet and an older November5 SourceContinuation archive, plus generic split unpaired70–210archives; no known model delivery. The16,177,934byte November5 SourceContinuation metadata/SHA93776343ad6eb7b8b9d3924198680cf4e86378ef0101c2673d155c44205a5095 is preserved in history-room-summary.json; its full contents were not retrieved. Generic historical custody is not exhausted and root should retain this caveat rather than claim absolute novelty. This continues known source research.
-
-Flat private checkpoint only, one active canonical pair, rejected iris hypothesis compressed and separately labeled. All original source bytes, scripts, results and limitations retained. Save verification requires full remote bit equality, CRC, all member hashes, original10source hashes, compressed/raw pairs and unchanged sole-owner ACL. No worker delivery; Ron's9a.m.Eastern hold remains active.
+- No section drawing credited to Pentax was found.
+- The focusing group is inferred from the maker's magnification alone.
+- The blade count and production years rest on one lens database, not on a Pentax document.

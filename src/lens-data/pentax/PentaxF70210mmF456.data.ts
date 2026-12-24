@@ -1,25 +1,34 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * US 4,871,241 A, Example 1 (columns 5-6, repeated in claim 2). Hirofumi Matsuo for Asahi Kogaku Kogyo Kabushiki Kaisha.
- * The 22 spherical radii, the spacings and the thirteen d-line glass pairs are at the printed millimetre scale.
- * The printed positions are 72.30, 135.00 and 203.49 mm at f/3.9, f/4.7 and f/5.7. All three groups move.
- * The 14 positions between them are calculated: the back focus follows a smooth curve through the three printed values,
- * and d6 and d12 are solved for the focal length with the image plane fixed. Their f-numbers are interpolated.
- * The printed back focus is kept. It lies within 0.009 mm of the paraxial focus at each printed position.
- * The patent prints infinity focus only and does not say which group focuses. The near rows are calculated for front-group
- * focusing to Pentax's 1.1 m: G1 moves 12.0 mm at the wide end and 12.5 mm at the long end. At 1.1 m this gives 0.250x,
- * the magnification in Pentax's manual. The same check gives 0.14x for G2, 0.16x for G3 and 0.42x for the whole lens.
- * The patent does not draw or mention a diaphragm. The iris is placed 2 mm behind surface 17, where a published section of
- * this lens draws it. With the rims below, the middle of the beam then follows the patent's astigmatism plots to 0.009 mm RMS.
- * Clear radii are measured on Figure 1, drawn at the wide end. Surfaces 6, 17 and 20 stop at the bevels drawn there.
- * Figure 1 draws surfaces 4 and 5, and 9 and 10, meeting at the rim. The gap limit is 0.98 so that they can nearly touch.
+ * US 4,871,241 A, Example 1 (columns 5-6, repeated in claim 2). Hirofumi Matsuo for Asahi Kogaku Kogyo Co., Ltd.
+ * Probable design of the SMC PENTAX-F 70-210mm f/4-5.6. Element and group count, angles of view, length and
+ * magnification agree with Pentax's lens manual. A published section of the lens also fits this example, but the section
+ * is uncredited and may itself be drawn from the patent.
+ *
+ * PRINTED: 22 spherical radii, all spacings, and thirteen d-line nd/vd pairs, in millimeters and not scaled here. Three
+ * zoom positions are printed: 72.30, 135.00 and 203.49 mm at f/3.9, f/4.7 and f/5.7. All three groups move in zooming.
+ * The printed back focus is kept; it lies within 0.009 mm of the calculated paraxial focus at each printed position.
+ *
+ * CALCULATED ZOOM POSITIONS: the 14 positions between the printed ones. The back focus follows a smooth curve through the
+ * three printed values, and d6 and d12 are solved for the focal length and a fixed image plane. Their f-numbers are
+ * interpolated.
+ *
+ * CALCULATED FOCUS: the patent prints infinity only and names no focusing group. The near spacings move the front group G1
+ * to Pentax's 1.1 m minimum distance, by 12.0 mm at the wide end and 12.5 mm at the long end. G1 was chosen because only it
+ * reproduces the 0.25x in Pentax's manual: at the long end G1 gives 0.250x, G2 0.145x, G3 0.157x and the whole lens 0.418x.
+ *
+ * IRIS: not drawn or mentioned in the patent. It is placed 2.0 mm behind surface 17, where the published section draws it.
+ * With the clear radii below, the middle of the beam then follows the patent's astigmatism plots to 0.009 mm RMS.
+ *
+ * CLEAR RADII: measured on Figure 1, which shows the wide end. Surfaces 6, 17 and 20 stop at the bevels drawn there.
+ * Figure 1 draws surfaces 4 and 5, and surfaces 9 and 10, meeting at the rim, so the gap limit is 0.98 instead of 0.9.
  */
 const LENS_DATA = {
   schema: 2,
-  key: "pentax-smc-f-zoom-70-210mm-f4-56",
+  key: "pentax-smc-f-70-210mm-f4-56",
   maker: "Pentax",
-  name: "PENTAX SMC F ZOOM 70-210mm f/4-5.6",
+  name: "PENTAX SMC F 70-210mm f/4-5.6",
   subtitle: "US 4,871,241 A, Example 1 — Asahi Kogaku / Matsuo",
   visible: true,
   catalog: {
@@ -30,7 +39,7 @@ const LENS_DATA = {
     focalLengthMm: { marketing: [70, 210], design: [72.3, 203.49] },
     fNumber: { marketing: 4, design: 3.9 },
     closeFocusM: { marketing: 1.1 },
-    specs: ["13 ELEMENTS / 9 GROUPS", "DESIGN f = 72.3–203.5 mm", "DESIGN F/3.9–5.7", "ALL SPHERICAL"],
+    specs: ["13 ELEMENTS / 9 GROUPS", "DESIGN f = 72.30–203.49 mm", "DESIGN F/3.9–5.7", "ALL SPHERICAL"],
   },
   source: {
     patentNumber: "US 4,871,241 A",
@@ -51,7 +60,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 177.16,
       glass: "S-FSL5 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "First of the two low-dispersion positives in the front group G1.",
+      role: "Front positive of the front group G1. It shares the group's converging power with L3 and has low dispersion.",
     },
     {
       id: 2,
@@ -63,7 +72,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -185.06,
       glass: "S-TIH6 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "High-dispersion negative of G1. It corrects the chromatic aberration of the two positives.",
+      role: "High-dispersion negative of G1. It balances the color of the two positives on either side.",
     },
     {
       id: 3,
@@ -75,7 +84,10 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 101.58,
       glass: "S-FPL51 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Positive of G1 in a glass with ED-class dispersion. The patent describes one element here as having extraordinary partial dispersion.",
+      apd: "inferred",
+      apdNote:
+        "The printed 1.49700/81.6 is an ED-class glass. The patent says its examples use a glass of extraordinary partial dispersion in at least one positive of the first group, without naming the element. Pentax's manual does not mark this lens as ED.",
+      role: "Strongest positive of G1, in an ED-class glass that reduces lateral color at the long end.",
     },
     {
       id: 4,
@@ -87,7 +99,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -39.27,
       glass: "S-LAH66 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Front negative of the zooming group G2, cemented to L5.",
+      role: "Front negative of the diverging middle group G2, cemented to L5.",
       cemented: "C1",
     },
     {
@@ -100,7 +112,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 105.19,
       glass: "S-TIH6 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "High-dispersion positive cemented to L4.",
+      role: "High-dispersion positive cemented to L4. It balances the color of the front half of G2.",
       cemented: "C1",
     },
     {
@@ -113,7 +125,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -26.41,
       glass: "S-LAM60 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Second negative of G2, cemented to L7.",
+      role: "Strongest negative of G2, cemented to L7.",
       cemented: "C2",
     },
     {
@@ -126,7 +138,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 45.68,
       glass: "S-TIH6 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "High-dispersion positive cemented to L6.",
+      role: "High-dispersion positive cemented to L6. Their curved joint also controls spherical aberration in short-wavelength light.",
       cemented: "C2",
     },
     {
@@ -139,7 +151,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 57.76,
       glass: "S-LAM60 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Leading positive of the rear group G3.",
+      role: "Leading positive of the converging rear group G3.",
     },
     {
       id: 9,
@@ -151,7 +163,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 35.61,
       glass: "S-FSL5 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Low-dispersion positive cemented to L10. With L8 it supplies the main converging power of G3.",
+      role: "Low-dispersion positive of G3, cemented to L10.",
       cemented: "C3",
     },
     {
@@ -164,7 +176,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -35.42,
       glass: "S-TIH6 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "High-dispersion negative cemented to L9.",
+      role: "High-dispersion negative cemented to L9. It nearly cancels the power of L9 and corrects color and spherical aberration.",
       cemented: "C3",
     },
     {
@@ -177,7 +189,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 54.09,
       glass: "SF2 (Schott catalog equivalent; production supplier unspecified)",
-      role: "Middle positive of G3, alone behind the iris.",
+      role: "Single positive in the middle of G3, between the iris and the rear doublet.",
     },
     {
       id: 12,
@@ -202,7 +214,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 85.58,
       glass: "S-FTM16 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Positive cemented to L12. Together the two form a negative meniscus that shortens the lens.",
+      role: "Positive cemented to L12. Together they form a negative meniscus that shortens the back focus and the lens.",
       cemented: "C4",
     },
   ],
@@ -325,9 +337,9 @@ const LENS_DATA = {
     closeFocusM: 1.1,
     keyframes: [0, 0.085, 0.166, 0.245, 0.321, 0.394, 0.465, 0.533, 0.599, 0.662, 0.724, 0.783, 0.84, 0.895, 0.949, 1],
     description:
-      "The front group G1 moves toward the subject to focus from infinity to 1.1 m, by 12.0 mm at the wide end and 12.5 mm at the long end. The patent prints no near spacings. This travel is calculated from Pentax's 1.1 m minimum distance and reproduces the maker's 0.25x at the long end.",
+      "Calculated front-group focusing: G1 moves toward the subject from infinity to 1.1 m, by 12.0 mm at the wide end and 12.5 mm at the long end, while G2, G3 and the image plane stay fixed. The patent prints infinity spacings only and names no focusing group. G1 was chosen because only it reproduces the 0.25x that Pentax gives at its 1.1 m minimum distance.",
   },
-  aperture: { fStops: [3.9, 4, 5.6, 8, 11, 16, 22, 32, 45], maxFNumber: [32, 45] },
+  aperture: { fStops: [3.9, 5.6, 8, 11, 16, 22, 32, 45], maxFNumber: [32, 45], blades: 9 },
   layout: { yScFill: 0.5 },
   checks: { gapSagFrac: 0.98 },
   doublets: [
