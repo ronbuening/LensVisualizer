@@ -17,10 +17,11 @@ delete this file, the handoff and the materials folder.
   the rule that a file is built from `prepareRuntimeState(...)`, never from authored rows, and its list of states that
   must be refused rather than approximated.
 - **The Lens Builder** exports `.data.ts` and JSON. Neither opens in another program.
-- **The writers** are in `src/optics/export/`, behind `src/optics/prescriptionExport.ts`. `exportPrescription(request,
-  format)` gives file text with note codes, or the reason codes for a refusal. Nothing in the interface calls it yet.
-- **The audit**, `npm run audit:prescription-export`, writes every catalog lens at wide, tele, close focus and with the
-  aberration ring turned, and traces the files in optiland.
+- **The writers** are in `src/optics/export/`, behind `src/optics/prescriptionExport.ts`: `exportPositions(lens)` lists
+  what can be exported, `exportPrescription(lens, position, format)` gives a named file with note codes or the reason
+  codes for a refusal, and `exportPrescriptionTable(lens)` gives the CSV. Nothing in the interface calls them yet.
+- **The audit**, `npm run audit:prescription-export`, writes every published position of every catalog lens and traces the
+  files in optiland.
 
 What the audit does not show: **no file has been opened in OpticStudio, CODE V or OSLO.** The `.zmx` rays are compared at
 the d line only. The checker supplies two readers optiland lacks (CODE V private glasses, Zemax extended aspheres), so
@@ -43,19 +44,25 @@ surface, and `samyang-af-35mm-f2p8-fe`, whose elements state indices at the e li
 
 ## Decisions
 
-1. **Export the prepared state, as shown.** The file holds the zoom, focus, aperture and aberration-control position on
-   screen. This is what our tracer uses, so it can be checked ray by ray.
+1. **Export only positions the source publishes**, never interpolated ones: the zoom and focus stations of
+   `publishedZoomStations` and `publishedFocusStations` in `src/optics/publishedStations.ts`, the list the viewer's
+   patent-positions mode uses. Gaps between stations are this site's interpolation, and a file that looks like the
+   patent's must hold the patent's numbers. Each position is wide open with the aberration-control ring at neutral. Its
+   numbers come from the prepared state, which our tracer uses, so it can be checked ray by ray. A published row without
+   a certified object distance is exported with the focus slider's distance and a note, because its gaps are published.
 2. **Glass is written by index; the catalog name is a comment.** We trace the source's printed index. A catalog name
    would make the other program use its own index, which can differ enough to defocus the lens, and many of our names
    are stated equivalents, not the maker's glass.
 3. **The primary wavelength is the line the source prints its index for** (d, D or e). Written at d instead, 116 of the
    142 exported D- and e-line lenses miss our image points, by up to 0.05 mm.
-4. **Refuse, never approximate.** A state a format cannot hold is a disabled choice with its reason.
+4. **Refuse, never approximate.** A format that cannot hold a lens is a disabled choice with its reason.
 5. **ASCII text, CRLF line ends.** OSLO and FRED both document that they refuse Unicode `.zmx` files.
 6. **Writers are pure functions** in `src/optics/export/` behind a new barrel, `src/optics/prescriptionExport.ts`. File
    text is English on every page; the interface translates reason codes.
 7. **No Python in CI.** CI pins file text on small synthetic lenses. The optiland round trip is an on-demand audit.
-8. **No new dependency.** The zip in E3 is a small stored-only writer.
+8. **No new dependency.** The zip in E2 is a small stored-only writer.
+9. **Exported files are CC BY-NC 4.0**, with credit to Surface & Stop and the lens page, and every file header says so.
+   The terms cover the file; no claim is made to the values a patent prints.
 
 ## Where It Goes In The Interface
 
@@ -67,8 +74,11 @@ and the resolved slider positions.
 - **Phone (below 900 px):** the link has a taller tap area, and the same content opens as a bottom sheet with full-width
   rows and 44 px buttons. Mockup `mockups/02-phone-sheet.svg`.
 - **Comparison:** one link per pane, exporting that pane's lens. The mounted teleconverter is part of the lens.
-- **Dialog content:** position (as shown, or every published position from E4), format, a source line, Copy text and
-  Download. A refused format stays visible and disabled with its reason.
+- **Dialog content:** position, format, a source line, Copy text and Download. A refused format stays visible and
+  disabled with its reason.
+- **Position:** one published position, chosen from a list and set to the one nearest the screen
+  (`nearestPublishedStation`), or "All N published positions" as one zip. A lens with one position shows it as plain text.
+  The CSV holds every position, so it has no position choice.
 
 Places considered and rejected:
 
@@ -91,22 +101,27 @@ First release.
   `usePrescriptionExport.ts`, `exportText.ts`); modified `DiagramHeader.tsx`, `LensDiagramPanel.tsx`,
   `LensDiagramLoadedState.tsx`; `src/i18n/messages/en/viewer.ts` and the German, Japanese and Korean files; one shared
   `src/utils/downloadBlob.ts` taken from `downloadMtfBlob`, used by MTF and the Lens Builder too; new
-  `agent_docs/architecture/prescription-export.md`, replacing the format doc; a changelog entry.
+  `src/utils/storedZip.ts`; new `agent_docs/architecture/prescription-export.md`, replacing the format doc; a changelog
+  entry.
 - **Reference to mimic:** `LensDetailOverlays` in `LensDiagramLoadedState.tsx` for hosting the dialog;
   `src/components/relationshipMap/UniversalDetailSheet.tsx` for the sheet's styles.
 - **Steps:**
   1. Add the link, gated by a prop as `showPhotoSearch` is, and off in the Lens Builder.
   2. Build the dialog, then the sheet variant on `useModalDialog`.
   3. Load the writers with `import()` when the dialog opens, through `loadChunkWithReload`.
-  4. Add strings in all four languages and record them with `npm run i18n:record -- de`, `ja` and `ko`.
+  4. List the positions with `exportPositions(lens)` and preselect the nearest one to the screen. Write "All N published
+     positions" as a zip with a stored-only writer: no compression, one entry per file under the name the export gives it.
+  5. Add strings in all four languages and record them with `npm run i18n:record -- de`, `ja` and `ko`.
 - **Gotchas:** pass `DiagramHeader` a stable `onOpenExport`, never slider values: it is memoized and would re-render on
-  every drag. Read `focusT`, `zoomT` and `currentPhysStopSD` from `useLensComputation`, which are snapped to published
-  stations in patent mode. `useModalDialog` handles Escape without `preventDefault`, so an open analysis drawer would
-  close with the dialog.
+  every drag. Read `focusT` and `zoomT` from `useLensComputation` when the dialog opens, only to preselect a position; the
+  iris and the aberration-control ring on screen do not reach the file. The nearest published position can differ from the
+  one on screen, so the dialog names it. `useModalDialog` handles Escape without `preventDefault`, so an open analysis
+  drawer would close with the dialog.
 - **Verification:** the standard chain and `npm run build`. In the browser at 1440, 820, 390 and 360 px and in all four
   themes: the link is visible, no header control overlaps, each format downloads a non-empty file with the right
   extension, Escape closes only the dialog, and focus returns to the link. A mirror lens shows its three lens formats
-  disabled with a reason. In comparison, each pane exports its own lens.
+  disabled with a reason. In comparison, each pane exports its own lens. The zip of a zoom opens with the system's own
+  unzip tool, holds one file per published position, and each equals the file downloaded alone.
 - **Out of scope:** Lens Builder export, analytics, shareable export links.
 - **Rollback:** revert the pull request; the writers can stay.
 
@@ -116,23 +131,23 @@ A `.zmx` model glass is exact at the d line and approximate elsewhere, because O
 three numbers. A companion `.agf` catalog fixes that. A six-term fit to our index curve stays within 6e-7 from 436 to
 656 nm over all 3,187 distinct glasses in the catalog.
 
-- **Files to touch:** new `src/optics/export/agf.ts` and `src/utils/storedZip.ts`; modified `zemax.ts`, the dialog and
-  the audit.
+- **Files to touch:** new `src/optics/export/agf.ts`; modified `zemax.ts`, the dialog and the audit. The zip writer is
+  E2's `src/utils/storedZip.ts`.
 - **Steps:** fit each glass; write `NM`, `CD` and `LD` records; name the catalog in `GCAT`; offer `.zmx` alone or a zip
   of `.zmx`, `.agf` and a short text file saying where OpticStudio keeps glass catalogs.
 - **Verification:** optiland reads the pair through `agf_dirs`; indices match ours within 1e-6 at every written line, and
   rays at F and C match within 1e-4 mm.
 - **Needs first:** one `.zmx` and `.agf` pair opened in OpticStudio.
 
-### E4. Every published position
+### E4. One file for every position
 
-One file per published zoom and focus station, named by position, in one zip. This needs no new syntax. A single file
-with configurations (`MNUM`/`THIC` in Zemax, `ZOO` in CODE V, `CFG` in OSLO) is better for the user, but no genuine
-sample of those rows was found, so it waits for one from each program.
+A zoom's published positions as configurations of a single lens file (`MNUM`/`THIC` in Zemax, `ZOO` in CODE V, `CFG` in
+OSLO), beside E2's zip of separate files. This is better for the user, but no genuine sample of those rows was found, so
+each format waits for one saved by its own program.
 
-- **Files to touch:** the export hook and dialog; `storedZip.ts` if E3 has not landed.
-- **Reference to mimic:** `src/optics/publishedStations.ts` for the station list.
-- **Verification:** a zoom with five stations gives five files; each equals the file exported at that station by hand.
+- **Files to touch:** the format's writer, the dialog and the audit.
+- **Verification:** optiland reads each configuration, or a reader is added to the audit; its gaps, stop and object
+  distance equal those of the separate file for that position.
 
 ### E5. Systems the first release refuses
 
@@ -151,7 +166,5 @@ Each row is its own pull request and starts only with its evidence in hand.
 1. **Who can open files in the real programs?** One prime, one zoom and one odd-order asphere lens in OpticStudio and
    CODE V would settle most of what is unproven. OSLO EDU is free but Windows-only and limited to 10 surfaces; 140 of
    our lenses fit.
-2. **What may people do with the files?** The repository has no license. The header can state the source and stay silent
-   on reuse, or carry terms you choose. The plan assumes source only.
-3. **Label formats as untested until someone has opened them?** The plan ships all three without a label only if
+2. **Label formats as untested until someone has opened them?** The plan ships all three without a label only if
    question 1 is answered first; otherwise CODE V and OSLO carry "not yet checked in CODE V" and "in OSLO".

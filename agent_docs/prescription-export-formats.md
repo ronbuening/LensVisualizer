@@ -1,19 +1,26 @@
 # Prescription Export Formats
 
-How a prepared lens state translates into Zemax `.zmx`, CODE V `.seq`, OSLO `.len` and CSV. Reference for
+How a published position of a lens translates into Zemax `.zmx`, CODE V `.seq`, OSLO `.len` and CSV. Reference for
 `PRESCRIPTION_EXPORT_PLAN.md`; stage E2 turns it into `agent_docs/architecture/prescription-export.md`.
 
 Complete files: `agent_docs/prescription-export/samples/`. Code: `src/optics/export/`, one module per format.
 
 ## Rules For Every Lens Format
 
-- **Source of numbers.** `prepareRuntimeState(L, focusT, zoomT, aberrationT)`: gaps, cover plates and the image position
+- **Positions.** Only those `exportPositions(L)` lists: the zoom and focus stations the source publishes, wide open and
+  with the aberration-control ring at neutral.
+- **File names.** `<key>-<focal length>mm-<distance>m.<extension>` on a zoom, `<key>-<distance>m.<extension>` on a prime,
+  with `inf` for infinity: `nikkor-z-24-70-f28-24.8mm-inf.zmx`, `nikkor-z50f12-0.63m.seq`. The focal length is the
+  station's and the distance the viewer's label, object to image, each to two decimals or more if two would be equal. A
+  mounted converter adds `-with-<converter key>`.
+- **Source of numbers.** `prepareRuntimeState(L, focusT, zoomT)` at the station: gaps, cover plates and the image position
   are already resolved. Never read authored rows.
 - **Frame.** Millimetres, light travelling toward +z, a positive radius with its centre toward the image. All three
   programs use the same signs, so nothing is negated.
 - **Sag.** Ours is `c·r² / (1 + √(1 − (1 + K)·c²·r²)) + Σ A_n·r^n`. All three use the same conic constant, so `K` and
   every `A_n` are written unchanged.
-- **Numbers.** The shortest text that reads back as the same double. Indices get eight decimals.
+- **Numbers.** The shortest text that reads back as the same double. Indices get eight decimals. Gaps are rounded to 13
+  significant digits first, which gives the printed 0.555 back from the 0.5550000000000002 of station arithmetic.
 - **Wavelengths.** Primary first in our model, then the short, long and g lines:
 
   | `indexReference` | Primary | Then |
@@ -26,10 +33,10 @@ Complete files: `agent_docs/prescription-export/samples/`. Code: `src/optics/exp
   glass's dispersion around it.
 - **Text.** ASCII, CRLF. Accents are dropped (`Voigtländer` becomes `Voigtlander`) and common symbols spelled out; a run
   of characters with no equivalent, such as a Japanese name, becomes one `?`.
-- **Fields.** 0, 0.7 and 1 of the half field at this zoom position, as angles, never above 89°.
+- **Fields.** 0, 0.7 and 1 of the half field at this zoom station, as angles, never above 89°.
 - **Object.** Infinity at infinity focus. Otherwise the distance the source certifies for this station, and without one
-  the distance the focus slider shows, with a note. Where no focus travel is modeled, the slider's distance can end
-  inside the lens or be a placeholder of 1e6 m or more; the gaps are then the infinity ones, and so is the object.
+  the distance the focus slider shows, with a note. A row in focus for no real object ahead of the lens is left out of
+  the list of positions; no catalog lens has one.
 - **Header.** Source and example, any teleconverter, that this is not the maker's production data, the license and
   credit lines, the position written, and one line per note.
 
@@ -42,7 +49,7 @@ Complete files: `agent_docs/prescription-export/samples/`. Code: `src/optics/exp
 | Last gap, `rearPlates` | `surface.d`, which ends on the image; plates are ordinary surfaces | `DISZ` | `S` | `TH` |
 | `sd`, `clearSd`, `rimCutDepthMm` | `evaluateAperture(...).semiDiameter` | `DIAM r 1`; also `CLAP 0 r` with air on both sides | `CIR r` | `AP CHK r` |
 | Cover plate with no printed rim | `semiDiameter` is null | `DIAM sd 0` | No `CIR` | `AP sd` |
-| `STO` | Current stop radius | `STOP`, `DIAM`, and `FLOA` in the header | `STO`, and `EPD`, the paraxial entrance pupil of the state | `AST`, and `EBR`, the axial beam's radius at surface 1 |
+| `STO` | Wide-open stop radius at the zoom station | `STOP`, `DIAM`, and `FLOA` in the header | `STO`, and `EPD`, the paraxial entrance pupil of the state | `AST`, and `EBR`, the axial beam's radius at surface 1 |
 | `airAperture` | On its host surface | Extra flat air surface, splitting the gap | Same | Same |
 | `asphere.K` | `surface.asphere.K` | `CONI` | `CON` or `ASP`, then `K` | `CC` |
 | `A4`–`A16`, even only | Same | `EVENASPH`, `PARM n/2` | `A`–`G` | `AD`–`AG` to `A10`, else `ASP ASR` |
@@ -51,14 +58,14 @@ Complete files: `agent_docs/prescription-export/samples/`. Code: `src/optics/exp
 | `medium`, `elements`, `media` | Anchored index per line | `GLAS ___BLANK 1 0 nd vd dPgF` | Private glass in `PRV` | `GLA MOD name n n n` |
 | `elements[].glass` | Same | In `COMM` | Comment in `PRV` | Not written |
 | `focus.conjugates`, else the slider | Object distance from surface 1 | `DISZ` of surface 0 | `SO` | `TH` of surface 0 |
-| `aberrationControl` | Applied to the gaps | As gaps | As gaps | As gaps |
+| `aberrationControl` | Neutral | Not written | Not written | Not written |
 | `projection` (fisheye) | Same surfaces | Fields capped at 89° | Same | Same |
 | `perspectiveControl` | Not applied | Lens written centered, with a note | Same | Same |
 | `opticalPath`, `interaction`, `diffractive`, `imageSurface` | — | Refused | Refused | Refused |
 | `rimExtensionSd`, `span`, `groups`, `doublets`, `layout`, `rays`, `checks` | Display only | Not written | Not written | Not written |
 | `source` | — | `NOTE` lines | `!` comments | `//` comments |
 
-Air apertures exist in eight lenses. Leave one out, with a note, when its plane falls outside its gap.
+Air apertures exist in eight lenses. Leave one out of a lens file, with a note, when its plane falls outside its gap.
 
 A central hole or a tilted plane is refused with the mirror systems, as `folded-path`; no refractive lens has either.
 
@@ -177,10 +184,20 @@ END 36
 
 ## CSV
 
-One comment block of `#` lines, one row per surface, UTF-8 with a byte-order mark so that spreadsheets show accents.
-Columns: `surface, radius_mm, thickness_mm, medium, glass, n_primary, vd, clear_semi_diameter_mm, stop, K, A3 … A20`,
-with only the asphere columns the lens uses. A cell or comment that holds a comma or a quote is quoted.
+One file per lens, `<key>.csv`, holding every published position. UTF-8 with a byte-order mark so that spreadsheets show
+accents. A cell or comment that holds a comma or a quote is quoted. In order:
 
+1. A block of `#` comments.
+2. One row per position: `position, focal_length_mm, f_number, object_distance_mm, object_distance_from,
+   stop_semi_diameter_mm, half_field_deg`. `position` is the name used in file names. `object_distance_from` is `source`
+   or `focus slider`, and empty at infinity. An air aperture that opens with the zoom adds `<label>_semi_diameter_mm`.
+3. A blank line.
+4. One row per surface: `surface, radius_mm, thickness_mm_<position> …, medium, glass, n_primary, vd,
+   clear_semi_diameter_mm, stop, K, A3 … A20`, with one thickness column per position and only the asphere columns the
+   lens uses. A clear semi-diameter that changes with the position is empty here and stands in the first table.
+
+- An air aperture always has its row. Where its plane lies outside its gap, one of the two thicknesses beside it is
+  negative, and a comment says why.
 - A flat radius is `Infinity`. A cover plate without a stated rim has an empty clear semi-diameter.
 - `n_primary` is the index at the line the source states. `vd` is the Abbe number at the d line from our index curve, so
   it can differ from the one the source prints.
