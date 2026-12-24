@@ -88,7 +88,7 @@ The patent tabulates the spherical aberration and color error of Example 1 at 10
 
 The patent heads the first column "Eintrittshöhe", the height at which the ray enters. The numbers agree only when 28.5 and 19 are read as beam diameters, and 28.5 mm is also the stated opening. All values match within 0.05 mm.
 
-The pattern is typical of a triplet at this speed. The edge of the beam is slightly overcorrected and the zone inside it undercorrected. In Example 2 the axial color error grows from −0.21 to −0.76 mm, which is the softening the patent wants.
+The pattern is typical of a triplet at this speed. The edge of the beam is slightly overcorrected and the zone inside it undercorrected. Example 2 exchanges only the negative lens. The patent stresses the change this makes in the spherochromatic aberration between center and edge, from 0.43 to 0.19 mm; the axial color error grows as well, from −0.21 to −0.76 mm. Both serve the softer image it wants for portraits.
 
 ## Model Scope and Limitations
 
@@ -104,7 +104,7 @@ The pattern is typical of a triplet at this speed. The edge of the beam is sligh
 
 **Coverage.** The patent states no field. The 1933 catalogue lists a 1 × 1½ inch plate for the 5 cm f/3.5 Cassar, which has a diagonal of 45.8 mm. The model reaches that corner at 24.0° from the axis, or 48° in all.
 
-**Corner light.** With the drawn lens edges, the share of the full f/3.5 beam that passes is 83% at 10.7°, 65% at 16.0° and 31% at the 24.0° corner. Adding cosine-fourth fall-off, the corner is about 2.2 stops darker than the center. This is a result for the patent drawing at half size and not a measurement of a Cassar.
+**Corner light.** With the drawn lens edges, the share of the full f/3.5 beam that passes is 83% at 10.7°, 65% at 16.0° and 31% at the 24.0° corner. Including the natural fall-off toward the corner, the corner is about 2 stops darker than the center. This is a result for the patent drawing at half size and not a measurement of a Cassar.
 
 **Production details.** The catalogue offers the 5 cm lens in a barrel with an iris diaphragm or in a shutter. It calls the Cassar lenses a relatively recent introduction and gives no year. No source was found for the 5 cm lens's release date, filter size, number of iris blades, smallest aperture or closest focus, so none is stated here. The aperture steps down to f/16 are not from Steinheil.
 
