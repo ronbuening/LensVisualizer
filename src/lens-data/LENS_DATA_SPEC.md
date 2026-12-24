@@ -1763,7 +1763,9 @@ rearPlates: [
 - Not with `opticalPath`, non-refracting surfaces or `perspectiveControl`: keep the air-equivalent fold for those
   lenses. A plate ahead of the last lens surface cannot use `rearPlates`, and a drop-in filter in the lens's own holder
   is a drawn element wherever it sits ([Scope: What to Include](#scope-what-to-include)).
-- Do not invent a camera stack: `rearPlates` holds only plates the source lists.
+- Do not invent a camera stack: `rearPlates` holds only plates the source lists. A plate the patent leaves out needs the
+  patent's own aberration plots to require it, the maker's printed values for the same mount and period, and the
+  owner's approval for that lens (Sony E 10-18mm f/4 OSS). Say in `source` that it is inferred.
 
 ## Image Surface
 

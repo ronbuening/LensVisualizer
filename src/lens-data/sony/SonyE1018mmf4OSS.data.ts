@@ -14,6 +14,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * stated 13.502 mm focal length of G2 and G3 together, the printed back focus, and the sum D(13) + D(15) = 7.079 mm
  * of the other two rows.
  *
+ * Cover plate: the patent lists none, but the field curves of Fig. 4 need about 2 mm of plane glass in front of the
+ * image. The model adds the 2.0 mm plate that Sony prints for its E 50mm f/1.8 (JP 2012-242690 A). The printed back
+ * focus is kept as its equivalent in air, so D20 = back focus - 2.0 / 1.51872 - 1.0. Where the plate stands in that
+ * space has no optical effect.
+ *
  * Printed: the wide, middle and telephoto rows at infinity, the iris position and the back focus.
  * Calculated: eight further zoom rows, the travel of G3 to 0.25 m, and the iris radius for f/4.1.
  * Clear radii end where the curved faces end in Sony's own optical section (1.469 mm per PDF point, both axes), to about
@@ -322,22 +327,35 @@ const LENS_DATA = {
       ],
     },
     "20A": {
-      label: "BF",
+      label: "D20",
       values: [
-        [17.1566, 17.1566, 17.1566, 17.1566, 17.1566],
-        [17.9172, 17.9172, 17.9172, 17.9172, 17.9172],
-        [18.6959, 18.6959, 18.6959, 18.6959, 18.6959],
-        [19.4914, 19.4914, 19.4914, 19.4914, 19.4914],
-        [20.1724, 20.1724, 20.1724, 20.1724, 20.1724],
-        [20.8636, 20.8636, 20.8636, 20.8636, 20.8636],
-        [21.5637, 21.5637, 21.5637, 21.5637, 21.5637],
-        [22.2716, 22.2716, 22.2716, 22.2716, 22.2716],
-        [22.9861, 22.9861, 22.9861, 22.9861, 22.9861],
-        [23.7058, 23.7058, 23.7058, 23.7058, 23.7058],
-        [24.4295, 24.4295, 24.4295, 24.4295, 24.4295],
+        [14.8397, 14.8397, 14.8397, 14.8397, 14.8397],
+        [15.6003, 15.6003, 15.6003, 15.6003, 15.6003],
+        [16.3790, 16.3790, 16.3790, 16.3790, 16.3790],
+        [17.1745, 17.1745, 17.1745, 17.1745, 17.1745],
+        [17.8555, 17.8555, 17.8555, 17.8555, 17.8555],
+        [18.5467, 18.5467, 18.5467, 18.5467, 18.5467],
+        [19.2468, 19.2468, 19.2468, 19.2468, 19.2468],
+        [19.9547, 19.9547, 19.9547, 19.9547, 19.9547],
+        [20.6692, 20.6692, 20.6692, 20.6692, 20.6692],
+        [21.3889, 21.3889, 21.3889, 21.3889, 21.3889],
+        [22.1126, 22.1126, 22.1126, 22.1126, 22.1126],
       ],
     },
   },
+  rearPlates: [
+    {
+      label: "CG",
+      thicknessMm: 2,
+      nd: 1.51872,
+      vd: 63.96,
+      indexReference: "e",
+      glass: "N-BK7",
+      gapAfterMm: 1,
+      source:
+        "Not listed in WO 2014/007298 A1. Inferred from the field curves of Fig. 4 and taken from Sony's plate in JP 2012-242690 A, Example 2 (2.0 mm, nd 1.5168, νd 64.2).",
+    },
+  ],
   aperture: { nominalFNumber: 4.1, fStops: [4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7, bladeRoundedness: 1 },
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "7" },

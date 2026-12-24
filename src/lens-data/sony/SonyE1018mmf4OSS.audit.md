@@ -17,15 +17,15 @@ All 99 printed values of Example 2 were compared with the page images: radii, th
 | Focal length (mm)                    | 10.30 / 12.51 / 17.52        | 10.300 / 12.510 / 17.516    |
 | Aperture                             | f/4.10 at all three          | f/4.10 at all three         |
 | Back focus (mm)                      | 17.1566 / 19.4914 / 24.4295  | 17.1565 / 19.4916 / 24.4296 |
-| Half-field to 14.175 mm image height | 55.05° / 48.75° / 38.28°     | 54.9° / 48.6° / 38.2°       |
+| Half-field to 14.175 mm image height | 55.05° / 48.75° / 38.28°     | 55.0° / 48.7° / 38.2°       |
 | G1 focal length (mm)                 | −18.448                      | −18.448                     |
 | G3 focal length (mm)                 | 17.663                       | 17.663                      |
 | G4 focal length (mm)                 | −18.226                      | −18.226                     |
 | G2 and G3 together (mm)              | 13.590 / — / 13.502          | 13.590 / 13.568 / 13.502    |
 
-The model back focus is the paraxial focus behind S20. The printed back focus is used as the image plane, and the difference is at most 0.0002 mm. The printed half-fields belong to the patent's own image height, which it does not state.
+The model back focus is the paraxial focus behind S20, in air. The printed back focus is used as the image plane, with the cover plate converted to its equivalent in air, and the difference is at most 0.0002 mm. The printed half-fields belong to the patent's own image height, which it does not state.
 
-A check of the surface geometry finds no edge or overlap error. No rim limits the axial f/4.1 beam at any of the eleven zoom rows, and the chief ray reaches the APS-C corner at all of them. The rims pass 77% of the corner beam at the wide end, 96% at 12.51 mm and 87% at telephoto.
+A check of the surface geometry finds no edge or overlap error. No rim limits the axial f/4.1 beam at any of the eleven zoom rows, and the chief ray reaches the APS-C corner at all of them. The rims pass 75% of the corner beam at the wide end, 96% at 12.51 mm and 87% at telephoto.
 
 At f/4.1 the marginal ray focuses 0.022, 0.019 and 0.004 mm short of the paraxial focus at the three printed positions, in agreement with Fig. 4. At the wide end the C′ (643.8 nm) and g foci lie 0.030 and 0.048 mm behind the reference focus, against about 0.03 and 0.05 mm for the C and g curves in Fig. 4.
 
@@ -36,6 +36,13 @@ At f/4.1 the marginal ray focuses 0.022, 0.019 and 0.004 mm short of the paraxia
 - **Iris.** The position is printed (S10). The radius is calculated for f/4.1: 4.31, 4.61 and 5.25 mm at the printed positions.
 - **Zoom rows.** Three rows are printed. Eight are calculated, with G2 and G4 moving together as in the printed rows. Between rows the paraxial image stays within 0.014 mm of the image plane at infinity and 0.015 mm at 0.25 m.
 - **Focus.** No near spacing is printed. ¶0066 says that G3 moves toward the subject. The travel to 0.25 m is calculated: 0.12, 0.16 and 0.24 mm, giving 0.059×, 0.070× and 0.096×. These states are not marked as published.
+
+- **Cover plate.** The data table and Fig. 3 show no plate in front of the image. The model adds one, for these reasons:
+  - Without it the meridional field curve lies 0.15 to 0.3 mm too far toward the lens at full field in all three states of Fig. 4. With about 2 mm of plane glass the curves agree with the figure.
+  - With the plate the half-fields to 14.175 mm are 55.01°, 48.70° and 38.23°, against the printed 55.05°, 48.75° and 38.28°. Without it they are 54.93°, 48.64° and 38.19°.
+  - Sony prints such a plate for the E 50mm f/1.8 of the same year: 2.0 mm, nd 1.5168, νd 64.2 ([JP 2012-242690 A](https://patents.google.com/patent/JP2012242690A/en), Example 2, surfaces 19–20). The model uses these values.
+  - [Sony's MTF chart](https://www.sony.co.uk/electronics/camera-lenses/sel1018) agrees. At full aperture, 10 and 30 lp/mm and six image heights from 0 to 14.2 mm, the model with the plate differs from it by 0.07 RMS at 10 mm and 0.03 at 18 mm. Without the plate the differences are 0.12 and 0.04. The resin was given nd 1.5361 for this comparison, which corresponds to its printed e-line index. The chart did not set the thickness.
+  - The printed back focus is kept as the equivalent in air, so S20 stands 2.0/1.51872 + 1.0 mm nearer to the plate than the printed value. The 1.0 mm behind the plate is arbitrary and has no optical effect.
 
 ## Product Identification
 
@@ -57,10 +64,11 @@ L9 carries an inferred special-dispersion mark because Sony colours that element
   - **Clear radii.** The ends of the curved faces were read again from the line art of Sony's section. S1 changes from 17.3 to 17.5 mm (drawn 17.5), S7 from 10.3 to 10.0 (drawn 9.8), S8 from 5.3 to 5.1 (drawn 5.0), S16 from 7.6 to 7.4 (drawn 7.4) and S19A from 7.1 to 7.35 (drawn 7.35). The other radii agree with the drawing to about 0.1 mm.
   - **Flat rims.** The flats Sony draws outside the curved faces are added: S2 to 17.5 mm, S7 to 11.0, S8 to 5.8, S14A and S15A to 8.0, S16 to 8.8, S19A and S20A to 8.5.
   - **Corner light.** Unchanged at 77% at the wide end, 98% to 96% at 12.51 mm and 90% to 87% at telephoto. The largest loss at any zoom row is 2.8 points at infinity and 2.9 points at 0.25 m. The drawn 9.8 mm at S7 and 5.0 mm at S8 would cost up to 5.6 points.
+  - **Cover plate.** A 2.0 mm sensor cover plate is added in front of the image. Light in the corner at the wide end changes from 77% to 75%, because the image height is reached at a slightly larger angle. At the other positions it stays within half a point.
 
 ## Remaining Questions
 
 - The production prescription, finished clear diameters and glass suppliers are not published. The 0.16 mm difference at the front of L8 may be a production change or a drawing tolerance.
 - The resin of the L2 layer is not identified, so its dispersion is estimated from the printed Abbe number.
 - The patent does not state its image height, the shift distance of L4 or any near spacing.
-- The field curves of Fig. 4 may include a sensor cover plate. The model follows them closely with about 2 mm of plane glass in front of the image and the printed back focus taken as its equivalent in air. Without the plate the meridional curve lies 0.15 to 0.3 mm too far toward the lens at full field. The data table and Fig. 3 show no plate, so the model has none.
+- The cover plate is inferred. Its true thickness, glass and position in the design are not published.
