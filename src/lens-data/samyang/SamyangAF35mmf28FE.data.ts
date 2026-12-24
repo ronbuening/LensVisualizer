@@ -270,8 +270,16 @@ const LENS_DATA = {
       glass: "BSC7 (HOYA coordinate equivalent; filter material unconfirmed)",
       gapAfterMm: 1.0, // printed d16 0.500; corrected (source-summary: Table 12 D0 rows; aberration-figure: Fig. 8 axial fan)
       source: "KR 10-2127451 B1 Example 4 Table 10 surfaces 15–16; d16 corrected 0.500 -> 1.000 mm, see header",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table names the plate Filter without saying whose it is. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G14", fromSurface: "1", toSurface: "4" },

@@ -396,9 +396,17 @@ const LENS_DATA = {
       "vd": 64.2,
       "gapAfterMm": 1,
       "glass": "H-K9L (CDGM catalog equivalent; nearest row to the printed nd 1.517, νd 64.2)",
-      "source": "CN 220171327 U Table 1, S22\u2013S23: plate thickness, index and the gap to the image as printed"
+      "source": "CN 220171327 U Table 1, S22\u2013S23: plate thickness, index and the gap to the image as printed",
+      "identity": {
+        "role": "sensorStack",
+        "owner": "camera",
+        "basis": "inferred",
+        "evidence":
+          "The patent's table ends with a flat plate ahead of the image plane without saying what it is. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "groups": [
     {
       "text": "GR1",

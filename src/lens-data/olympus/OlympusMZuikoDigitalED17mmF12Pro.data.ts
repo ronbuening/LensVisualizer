@@ -404,8 +404,15 @@ const LENS_DATA = {
       indexReference: "d",
       gapAfterMm: 2.05,
       source: "US 10,073,255 B2, Example 4, PDF page 30, surfaces 28–29; Figure 4 camera-side cover plate C.",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent identifies C as the cover glass of the image sensor ahead of the image plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "12" },

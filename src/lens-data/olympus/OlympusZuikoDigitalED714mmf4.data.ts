@@ -929,6 +929,8 @@ const LENS_DATA = {
     maxFNumber: 22,
     blades: 7,
   },
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+
   groups: [
     {
       text: "FG1 (-)",

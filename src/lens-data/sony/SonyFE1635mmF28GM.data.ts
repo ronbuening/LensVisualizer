@@ -460,8 +460,16 @@ const LENS_DATA = {
       glass: "S-BSL7 (OHARA) / N-BK7 (Schott)",
       gapAfterMm: 1.0,
       source: "WO 2018/139160 A1, Example 4 Table 13 surfaces 32–33; BF = 1.00 mm from Table 16",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table names the plate ahead of the image plane as cover glass. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1A", toSurface: "9" },

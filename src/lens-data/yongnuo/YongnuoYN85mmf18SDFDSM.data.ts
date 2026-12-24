@@ -365,9 +365,17 @@ const LENS_DATA = {
       "vd": 64.2,
       "gapAfterMm": 1,
       "glass": "H-K9L (CDGM catalog equivalent; cover-glass material not named by the patent)",
-      "source": "CN 110146970 B Example 1, surfaces 19\u201320, PDF p. 9"
+      "source": "CN 110146970 B Example 1, surfaces 19\u201320, PDF p. 9",
+      "identity": {
+        "role": "opticalFilter",
+        "owner": "camera",
+        "basis": "inferred",
+        "evidence":
+          "The patent places a parallel glass plate acting as a filter between the last lens and the image plane without saying whose it is; it stands within 2 mm of the image, inside the camera body.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "groups": [
     {
       "text": "GR1",

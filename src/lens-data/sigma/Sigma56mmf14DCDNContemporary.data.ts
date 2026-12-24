@@ -421,8 +421,15 @@ const LENS_DATA = {
       gapAfterMm: 1,
       source:
         "JP 2020-030383 A, Numerical Example 1, surfaces 18–19: camera filter F, a 2 mm plate followed by 1 mm of air. The patent gives no clear aperture for it.",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent's list of reference signs calls F the filter in the camera.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "G1",

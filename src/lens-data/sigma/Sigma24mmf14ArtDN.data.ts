@@ -427,6 +427,12 @@ const LENS_DATA = {
 
   aperture: { nominalFNumber: 1.46, fStops: [1.46, 2, 2.8, 4, 5.6, 8, 11, 16], maxFNumber: 16, blades: 11 },
 
+  sensorStack: {
+    source: "unresolved",
+    note:
+      "The source table lists no cover glass or filter, but its last gap as printed ends 1.05 mm behind the prescription's own paraxial focus. The gap here is set to that focus, so what the printed gap counts is open.",
+  },
+
   groups: [
     { text: "G1", fromSurface: "1A", toSurface: "10A" },
     { text: "G2 focus", fromSurface: "11", toSurface: "12" },

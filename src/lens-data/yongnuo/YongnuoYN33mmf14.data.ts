@@ -415,9 +415,17 @@ const LENS_DATA = {
       "vd": 64.2,
       "glass": "H-K9L (CDGM catalog equivalent; production supplier unspecified)",
       "gapAfterMm": 1,
-      "source": "CN 220137479 U literal rear plate"
+      "source": "CN 220137479 U literal rear plate",
+      "identity": {
+        "role": "opticalFilter",
+        "owner": "camera",
+        "basis": "inferred",
+        "evidence":
+          "The patent's table lists a parallel glass plate GL, which these makers' other patents describe as a filter. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "projection": {
     "kind": "rectilinear",
     "fullFieldDeg": 48.74

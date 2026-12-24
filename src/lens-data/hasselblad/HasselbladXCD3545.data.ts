@@ -263,6 +263,8 @@ const LENS_DATA = {
   // f-number, from which the stop radius is derived.
   aperture: { nominalFNumber: 3.4160659989790303, fStops: [3.5, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
 
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "7" },
     { text: "G2", fromSurface: "9", toSurface: "17" },

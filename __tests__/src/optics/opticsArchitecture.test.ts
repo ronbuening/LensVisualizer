@@ -68,6 +68,7 @@ const SEAM_REGISTRY: readonly SeamRegistryEntry[] = [
   },
   { module: "src/optics/projection.ts" },
   { module: "src/optics/publishedStations.ts" },
+  { module: "src/optics/sensorStack.ts" },
   { module: "src/optics/teleconverter.ts" },
   { module: "src/optics/types.ts" },
   { module: "src/optics/validation.ts" },

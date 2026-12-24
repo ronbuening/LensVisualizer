@@ -331,8 +331,16 @@ const LENS_DATA = {
       indexReference: "d",
       gapAfterMm: 1,
       source: "CN 113126266 A, Example 1 table, surface 20: filter-coated plate protecting the sensor ([0101]), 1.00 mm before the image",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent gives the parallel glass plate GL a filter layer that protects the color sensor at the image plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   aperture: {
     nominalFNumber: 2,
     fStops: [2, 2.8, 4, 5.6, 8, 11, 16],

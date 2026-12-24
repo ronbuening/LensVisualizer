@@ -21,6 +21,7 @@ export function runtimeView(lens: CompiledLens): RuntimeLens {
   const runtime = Object.freeze({
     source: lens.source,
     ...(lens.attachedTeleconverter ? { attachedTeleconverter: lens.attachedTeleconverter } : {}),
+    ...(lens.sensorStackSimulation ? { sensorStackSimulation: lens.sensorStackSimulation } : {}),
     S: lens.constructionSurfaces.map((surface, i) => ({ ...surface, sd: lens.surfaces[i].sd })),
     N: lens.surfaces.length,
     ES: lens.displayElementSpans,

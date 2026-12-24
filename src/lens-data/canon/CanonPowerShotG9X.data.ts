@@ -302,8 +302,16 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 1.62,
       source: "JP 2016-161889 A, Example 1 surfaces 16–17 (¶0074)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent calls the block an optical block corresponding to a filter, a faceplate, a low-pass filter or an infrared-cut filter.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "L1 (-)", fromSurface: "1A", toSurface: "4" },

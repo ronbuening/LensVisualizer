@@ -435,6 +435,11 @@ const LENS_DATA = {
 
   aperture: { fStops: [3.5, 4, 4.5, 5.6, 6.3, 8, 11, 16, 22, 32, 40], maxFNumber: 40, blades: 7 },
 
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source lists plates behind the lens; the last gap holds them as air (t/n).",
+  },
+
   groups: [
     { text: "G1", fromSurface: "2", toSurface: "6" },
     { text: "G2", fromSurface: "7A", toSurface: "15A" },

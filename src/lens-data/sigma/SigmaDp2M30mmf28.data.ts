@@ -240,8 +240,16 @@ const LENS_DATA = {
       glass: "C12 (HOYA)",
       gapAfterMm: 4.93,
       source: "JP 2013-156459 A, Numerical Example 4 surfaces 16–17",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes F as an optical filter such as an infrared-cut or low-pass filter, chosen to suit the camera and not part of the last lens group.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [
