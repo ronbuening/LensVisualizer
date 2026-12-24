@@ -99,3 +99,10 @@ Direct source: `patents/US20100238560A1.pdf`, PDF p. 2 FIG. 1 (600 dpi/native 30
 - Reject extending S7A to the hybrid body's 17 mm rim: exact geometry gives −0.561 mm resin edge thickness against cemented S6. Do not bypass this domain/interface rule or change source coefficients. Other G2–G4 endpoints and cemented steps contain no separately resolved new flat land; no inferred concave cuts are invented.
 - Fresh Table 1 verification retains all 18 source nd/vd pairs (17 glass + inferred resin); d-line is 587.6 nm. No partial-dispersion or spectral-line rows are supplied. All 17 resolver curves are now explicitly qualified spectral proxies, with coordinates and unspecified supplier. J-LASFH2 remains near (Δnd−0.00006/Δvd−0.07), both J-FKH1 rows retain source82.51 versus catalog82.57; resin identity/UV curing remains an inference. APD remains inferred, without source partial data.
 - Canonical/full cut validation, surface, circle, all three format corners and f/4.1 aperture pass. Nine actual SVG states were checked with zero render trim. No finite focus law is published, so no invented near-focus validation. Source TL discrepancy0.68 mm and modeled/marketed group-count distinction remain disclosed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20100238560A1.pdf`, Example 1, PDF page 25.
+- The source tabulates all three infinity states. The focal lengths match (16.48 / 24 / 33.94 mm).
+- The zoom gaps after S9, S14, S22 and S30A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

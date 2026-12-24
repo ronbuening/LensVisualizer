@@ -250,3 +250,11 @@ held-plane result slightly worse. It is included because the curves locate it as
 all-field errors on the held planes change from 0.056 to 0.044 at wide and from 0.033 to 0.038 at tele. Nikon states no
 focus criterion or spectrum. A dimensioned rear baffle or a pupil photograph at 24 mm would test the openings on the
 production lens.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20200142168A1.pdf`, Example 1, PDF page 48.
+- The source tabulates all three infinity states. The focal lengths match (24.8 / 50.01 / 67.85 mm).
+- The zoom gaps after S7, the stop, S30, S39A and S40 match the print at every station.
+- The gap after S18 is the printed spacing plus a constant 1.200 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

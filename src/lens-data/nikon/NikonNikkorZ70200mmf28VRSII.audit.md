@@ -970,3 +970,10 @@ Owner's rule: a land stays only if vignetting improves, drops slightly, or spaci
 Worst loss against lands open: 4.4 points before, 2.8 at 6.2° and 196 mm now. Corners wide open at infinity: 48.0 → 49.7 % at
 71.4 mm, 36.4 → 38.5 % at 135 mm, 29.4 → 30.9 % at 196 mm. S34A's departure at its rim is now +563.0 µm. The S4 and S8 cuts are
 unchanged and pass the beam rule.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/WO_2026172598_A1.pdf`, Example 1, PDF page 35.
+- The source tabulates all three infinity states. The focal lengths match (71.402 / 134.997 / 195.996 mm).
+- The zoom gaps after S6, S8, S14, S27, S31 and S33 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

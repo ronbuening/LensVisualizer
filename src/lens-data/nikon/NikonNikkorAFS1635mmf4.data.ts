@@ -393,9 +393,9 @@ const LENS_DATA = {
   zoom: {
     /* (moved from zoomPositions) ── Variable air spacings (Table 1 W / M / T, infinity focus only — no close-focus data published) ── */
     stations: [
-      { focalLengthMm: 16.48, label: "Wide" },
-      { focalLengthMm: 24.0 },
-      { focalLengthMm: 33.94, label: "Tele" },
+      { focalLengthMm: 16.48, published: true, label: "Wide" },
+      { focalLengthMm: 24.0, published: true },
+      { focalLengthMm: 33.94, published: true, label: "Tele" },
     ],
     step: 0.004,
   },
