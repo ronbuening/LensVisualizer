@@ -540,3 +540,11 @@ row, code 682482) to the catalog; L3 and L5 now read `LaF20 class (Schott, obsol
 evaluates to 95.00), and L2 `apd` "inferred" → "patent" (the table names "Fluorspar" and the text selects glasses by
 partial dispersion). A corpus-wide resolution dump before and after changed only these four elements. L1 (LaFN8) and
 L6 (LF8) stay unresolved: no catalog row lies within the index window.
+
+## 2026-12-24 — L6 dispersion curve
+
+The label, which carries the patent's own glass name "LF 8", is unchanged. It now resolves to a catalog row for the discontinued Schott LF8 at
+1.56444 / 43.75: Δnd −0.00001, Δνd 0.00 against the stored 1.56445 / 43.75. L6 had no catalog curve before and was traced from νd and the stored ΔPgF, which
+still sets the g line.
+
+Paraxial colour from the d focus moves by 0.002 mm: C +0.021 → +0.019, F −0.010 → −0.012, g −0.028 → −0.030 mm. The patent has no aberration plots.

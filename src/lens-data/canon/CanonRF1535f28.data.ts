@@ -1,13 +1,8 @@
 /** US20200257181A1 Numerical Example 1, PDF pages 14–15, Figures 1A–1B.
  * Source A16 terms and published physical iris schedule retained.
  * Native Figure 1 resolves outer air shoulders at S2A/S4A; clear sd stays source-backed.
- * Air-only flare diaphragm S21 remains omitted; d20+d21 preserves vertex spacing
- * but does not simulate its clipping. Source row21 is fully dimensioned: d20=3.52,
- * d21=7.04/1.27/-1.05 and flare diameters25.93/22.49/21.91 (PDF15/printed6).
- * Literal restoration is rejected by ordinary negative-gap validation at tele;
- * the schema also cannot schedule a secondary surface's sd independently of STO.
- * The omitted plane is a source-model representation limit, not missing evidence.
- * No constant secondary aperture or refraction reordering substitutes for it.
+ * S21 is a flare diaphragm 3.52 mm behind S20. Source d21 = 7.04/1.27/−1.05 mm.
+ * Its opening follows the diameter table on PDF p. 15 independently of the iris.
  * No cover glass or filter block is present.
  * Finite-focus gaps are unpublished and focus remains disabled.
  */
@@ -241,8 +236,7 @@ const LENS_DATA = {
   ],
 
   // ─── Surfaces (front to rear) ──────────────────────────────────────────────
-  // Patent surface 21 (flare cutting stop FS) removed; its variable gap is
-  // combined into surface "20" (see file header comment).
+  // S20 carries the S21 aperture in its air interval, retaining d20 + d21.
   // (moved from asph) ─── Aspherical coefficients ───────────────────────────────────────────────
   // Complete source aspheric coefficients, including A16 on surfaces 1, 3 and 27.
   surfaces: [
@@ -329,7 +323,12 @@ const LENS_DATA = {
     // ── B4 (IS unit) ──
     { label: "18", R: -67.558, d: 4.31, sd: 10.99, medium: 10 },
     { label: "19", R: -20.948, d: 0.77, sd: 11.24, medium: 11 },
-    { label: "20", R: 136.126, sd: 11.89 },
+    {
+      label: "20",
+      R: 136.126,
+      sd: 11.89,
+      airAperture: { label: "21", from: "current", offsetMm: 3.52, sd: [12.965, 11.245, 10.955] },
+    },
     // ── B5 (PL unit) ──
     { label: "22", R: 30.487, d: 11.2, sd: 17.43, medium: 12 },
     { label: "23", R: -50.182, d: 0.15, sd: 17.34 },
@@ -376,7 +375,7 @@ const LENS_DATA = {
   focus: {
     closeFocusM: 0.28,
     description:
-      "Infinity-focus model: B2 (L5–L7) moves imageward for close focus, but the patent publishes no finite-focus gaps. The disabled 0.28 m endpoint is retained retail metadata. Source iris diameters vary with zoom. IS is centered; omitted flare diaphragm S21 clipping is not simulated.",
+      "Infinity-focus model: B2 (L5–L7) moves imageward for close focus, but the patent publishes no finite-focus gaps. The disabled 0.28 m endpoint is retained retail metadata. Source iris diameters vary with zoom. IS is centered. The independent flare diaphragm S21 follows B4.",
   },
 
   // (moved from var) ─── Variable air spacings (zoom format) ───────────────────────────────────

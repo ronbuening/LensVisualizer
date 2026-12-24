@@ -37,6 +37,8 @@ export interface TraceHit {
   fallback: boolean;
   failureReason: TraceFailureReason | null;
   clipReason?: FoldedPathClipReason;
+  /** Interception before this hit, kept separate from the glass intersection. */
+  airClip?: { label: string; point: Vec3 };
 }
 
 /** Observation storage requested independently of traversal and optical state. */
@@ -44,6 +46,8 @@ export type TraceCapture = "terminal" | "hits" | "diagnostics";
 
 /** Terminal ray state with the histories requested before traversal. */
 export interface EngineTraceResult<C extends TraceCapture = "diagnostics"> {
+  /** Source label when a diaphragm in the air gap ended traversal. */
+  blockedByAperture?: string;
   /** Sequential capture only: OPL from input origin to the last exact surface hit, in mm. */
   opticalPathLengthMm?: number;
   input: Ray3;

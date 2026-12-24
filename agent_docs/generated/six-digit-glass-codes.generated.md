@@ -9,9 +9,9 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 
 ## Summary
 
-- **1385** lenses scanned
-- **1688** total code-only elements found
-- **1688** elements in this report
+- **1388** lenses scanned
+- **1686** total code-only elements found
+- **1686** elements in this report
 - **274** distinct lens files affected
 
 ## Codes by Frequency
@@ -53,7 +53,6 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 | 589612 | 10 | 10 | patents/JP_2003241093_A.pdf<br>patents/US4452513.pdf<br>patents/US4223981.pdf<br>patents/US20160327774A1.pdf | No review-record hit |
 | 593686 | 10 | 9 | patents/JP2016148731A.pdf<br>patents/US20130308041A1.pdf<br>patents/JP2023033114A.pdf<br>patents/JP2020086133A.pdf | No review-record hit |
 | 640602 | 10 | 6 | patents/US3584935.pdf<br>patents/US6563644.pdf<br>patents/JP_2003177313_A.pdf<br>patents/US3459469.pdf | No review-record hit |
-| 648338 | 10 | 10 | patents/US2968221.pdf<br>patents/US20200166730A1.pdf<br>patents/US8422143.pdf<br>patents/US3482900.pdf | No review-record hit |
 | 773495 | 10 | 7 | patents/US20200166730A1.pdf<br>patents/US5717527.pdf<br>patents/JP_2001083421_A.pdf<br>patents/US5734508.pdf | 3/10 rows have review records |
 | 851401 | 10 | 8 | patents/JP2016148731A.pdf<br>patents/US20130335830A1.pdf<br>patents/JP2022140076A.pdf<br>patents/JP2023044106A.pdf | No review-record hit |
 | 603655 | 9 | 5 | patents/US20220011542A1.pdf<br>patents/JP2023001878A.pdf<br>patents/US20050157403A1.pdf<br>patents/US20030133200A1.pdf | No review-record hit |
@@ -62,6 +61,7 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 | 741527 | 9 | 4 | patents/US6940655.pdf<br>patents/US20050157403A1.pdf<br>patents/US20030133200A1.pdf<br>patents/CN211826699U.pdf | No review-record hit |
 | 497815 | 8 | 4 | patents/JP2018049102A.pdf<br>patents/US20140098253A1.pdf<br>patents/US20210033835A1.pdf<br>patents/US20120063011A1.pdf | 2/8 rows have review records |
 | 583595 | 8 | 4 | patents/JP2023033114A.pdf<br>patents/US20220011542A1.pdf<br>patents/JP2023044106A.pdf<br>patents/US20140347522A1.pdf | No review-record hit |
+| 648338 | 8 | 8 | patents/US20200166730A1.pdf<br>patents/US8422143.pdf<br>patents/WO_2025220324_A1.pdf<br>patents/US20240295723A1.pdf | No review-record hit |
 | 720502 | 8 | 6 | patents/JP2018049102A.pdf<br>patents/US20060023317A1.pdf<br>patents/JPB 1980024081-000000.pdf<br>patents/JP_S52141223_A.pdf | 1/8 rows have review records |
 | 946180 | 8 | 8 | patents/JP2016148731A.pdf<br>patents/WO2025013477A1.pdf<br>patents/US20160282590A1.pdf<br>patents/US20140139720A1.pdf | 2/8 rows have review records |
 | 517696 | 7 | 2 | patents/JPA 1994082698-000000.pdf<br>patents/US3481666.pdf | No review-record hit |
@@ -870,7 +870,6 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 |---|---|---|---|---|---|---|---|
 | L1 (Element I) | 1 | `668419 — coordinate class (supplier unresolved)` | 1.66760 / 41.90 | J-BASF6 (trusted Sellmeier) | sellmeier | patents/US2968221.pdf | No review-record hit |
 | L2 (Element II) | 3 | `658508 — coordinate class (supplier unresolved)` | 1.65840 / 50.80 | J-SSK5 (trusted Sellmeier) | sellmeier | patents/US2968221.pdf | No review-record hit |
-| L3 (Element III) | 4 | `648338 — coordinate class (supplier unresolved)` | 1.64830 / 33.80 | H-ZF1 (trusted Sellmeier) | sellmeier | patents/US2968221.pdf | No review-record hit |
 | L4 (Element IV) | 6 | `728283 — coordinate class (supplier unresolved)` | 1.72830 / 28.30 | H-ZF4A (trusted Sellmeier) | sellmeier | patents/US2968221.pdf | No review-record hit |
 | L5 (Element V) | 8 | `620603 — coordinate class (supplier unresolved)` | 1.62040 / 60.30 | N-SK16 (trusted Sellmeier) | sellmeier | patents/US2968221.pdf | No review-record hit |
 
@@ -2803,7 +2802,6 @@ Preview the full glass report set with `npm run generate:glass-reports`.
 | L9 (Element 9) | 14 | `658508 coordinate class (supplier unresolved)` | 1.65844 / 50.84 | J-SSK5 (trusted Sellmeier) | sellmeier | patents/US3482900.pdf | No review-record hit |
 | L10 (Element 10) | 16 | `620603 coordinate class (supplier unresolved)` | 1.62041 / 60.29 | J-SK16 (trusted Sellmeier) | sellmeier | patents/US3482900.pdf | No review-record hit |
 | L12 (Element 12) | 19 | `620603 coordinate class (supplier unresolved)` | 1.62041 / 60.29 | J-SK16 (trusted Sellmeier) | sellmeier | patents/US3482900.pdf | No review-record hit |
-| L13 (Element 13) | 21 | `648338 coordinate class (supplier unresolved)` | 1.64831 / 33.77 | H-ZF1 (trusted Sellmeier) | sellmeier | patents/US3482900.pdf | No review-record hit |
 | L14 (Element 14) | 23 | `580539 coordinate class (supplier unresolved)` | 1.57957 / 53.86 | N-BALF4 (trusted Sellmeier) | sellmeier | patents/US3482900.pdf | No review-record hit |
 
 ### [SCHNEIDER-KREUZNACH VARIOGON 8-40mm f/1.8](../../src/lens-data/schneider-kreuznach/SchneiderVariogon18840.data.ts) - US 3,442,573

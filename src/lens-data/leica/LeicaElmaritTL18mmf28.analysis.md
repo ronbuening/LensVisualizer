@@ -56,7 +56,7 @@ Although L1 is positive, it sits inside a net-negative G1A. This is a common com
 
 ### L2 — Negative Meniscus, convex to object; both surfaces aspheric
 
-`nd = 1.69384, νd = 53.1. Glass: Sumita K-VC80 / HOYA M-LAC130-class moldable lanthanum crown. f = -23.84 mm.`
+`nd = 1.69384, νd = 53.1. Glass: Sumita K-VC80 equivalent, a moldable lanthanum crown. f = -23.84 mm.`
 
 L2 is the principal negative element in G1A. Both faces are aspherical in Table 8, despite a misleading third-embodiment prose sentence that mentions only the object-side surface. The prescription table and aspheric coefficient table are controlling.
 
@@ -117,7 +117,7 @@ The glass assignments are based on independent nd/νd matching against manufactu
 | Element | nd | νd | Catalog match / class | Role |
 |---|---:|---:|---|---|
 | L1, L6 | 2.00100 | 29.1 | OHARA S-LAH99 class | Very-high-index lanthanum dense flint for compact positive power |
-| L2 | 1.69384 | 53.1 | Sumita K-VC80 / HOYA M-LAC130-class moldable lanthanum crown | Double-sided aspheric negative front-group element |
+| L2 | 1.69384 | 53.1 | Sumita K-VC80 equivalent, a moldable lanthanum crown | Double-sided aspheric negative front-group element |
 | L3 | 1.83481 | 42.7 | OHARA S-LAH55V class | Strong positive element in G1B |
 | L4 | 1.84666 | 23.8 | OHARA S-TIH53 class | Dense-flint negative partner for L3 |
 | L5 | 1.69895 | 30.0 | OHARA S-TIM35 class | Negative element in second cemented pair |

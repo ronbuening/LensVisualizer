@@ -75,3 +75,54 @@ At infinity the model gives 302.21, 500.70 and 775.24 mm effective focal length 
 The patent supplies no spacings for the retail 6 m setting or measured zoom and focus cams. Sigma gives the diaphragm blade count but no blade curvature. The factory glass melts, clear bores, precise land profiles, diameter of the r28 flare stop and optical stock of the polarizing filter remain unknown. These details limit an estimate of corner illumination from the section alone.
 
 The patent gives no individual partial dispersions to settle the remaining telephoto colour difference. At the 21.63 mm corner and telephoto infinity, the calculated sagittal and tangential image offsets are +0.026 and −0.129 mm. Figure 11 gives approximately +0.06 and −0.08 mm. Both indicate pincushion distortion, but the model gives +0.94% there and the printed ±0.2% scale implies about +0.10%. The reason for the scale difference is unresolved. [Figure 11, p. 13](https://patents.google.com/patent/JP2004085846A/ja)
+
+## 2026-12-22 — R28, defer
+
+JP 2004-085846 A, Numerical Example 2. Figure 8 and the gap transcription place fixed R28 at 36.5282 mm in the
+70.4470 mm space after R27. With the R31–32 filter retained, a diagnostic 15.15 mm radius changes 90% lower 30
+lp/mm from .652/.744/.672 to .662/.760/.695 at infinity and .725/.740/.667 to .727/.718/.666 at 7 m. Require a
+measured R28 diameter. The response even changes sign with focus.
+
+The wide-end 15.15 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.608 to 0.522 and
+relative illumination from 0.600 to 0.517. These are wide-open sensitivities. The positions come from the
+existing transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — R28 source check
+
+[JP 2004-085846 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002004085846A), Fig. 8
+and Numerical Example 2 (printed pp. 7–8, 12). R28 roughly 15–16 mm. The fixed mark lies 36.5282 mm behind R27
+and 33.9188 mm before R29. R31–32 remain the integral filter. In the 530 px crop, R28–29 covers about 83 px
+and the tips are about 76 px apart. Allow at least ±1.5 mm for coarse strokes. The imaging beam reaches beyond
+this mark. Its exact clipping threshold is uncertain. The tabulated zero curvature gives no precise bore.
+
+## 2026-12-23 — R28 from the lateral aberration curves, adopted
+
+Add an `airAperture` for R28 at the printed 36.5282 mm behind the iris with a 14.8 mm radius.
+
+[JP 2004-085846 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002004085846A), Figs. 9–14
+(printed p. 13), plots lateral aberration for Numerical Example 2 at field ratios 1.00, 0.70 and 0.50 in three zoom
+states at infinity and 7 m. The arrow on each curve marks the principal ray, and the on-axis curve sets the full
+width. The archived scan is 150 ppi with a half width of about 101 px. Each end reads to about ±1 px.
+
+| Infinity, lower end (fraction of iris radius) | 1.00 | 0.70 | 0.50 |
+|---|---:|---:|---:|
+| 302 mm | 0.730 | 0.813 | 0.865 |
+| 501 mm | 0.727 | 0.810 | 0.855 |
+| 775 mm | 0.742 | 0.826 | 0.883 |
+
+Traced with all rims open, the nine rays cross the printed R28 plane at 14.58–14.98 mm (mean 14.81, standard
+deviation 0.13 mm). On R29 they spread over 15.3–17.8 mm. A search that ignores Table 2 puts the common plane 36.0 mm
+behind the iris (31.5–39.5 mm, 5–95%). The table prints 36.5282 mm. One 14.8 mm circle predicts all nine ends within
+0.02 of the iris radius. The former model put them at 0.84 to 1.00. The 7 m ends, traced from
+the finite object, give 14.4–14.9 mm at 302 and 501 mm and 15.9–16.0 mm at 775 mm if the field ratios keep the infinity
+image heights, which the patent does not state.
+
+Fig. 8 agrees. Its R28 ticks end about 10.6 px from the axis, or 15.2 ± 1.4 mm at 0.70 px/mm.
+
+Sigma's [construction drawing](https://www.sigma-global.com/lenses/300_800_56_specification_01.jpg) marks the iris
+and no second stop. It also places the rear filter elsewhere, so it does not settle whether the production barrel
+carries this stop.
+
+No axial light is lost in any state, and vertices, iris, image plane and drawing paths are unchanged. The archive
+holds no Sigma MTF chart. As sensitivity only, 30 lp/mm S/T at 90% field and infinity changes .658/.651 → .670/.663 at
+302 mm and .683/.672 → .707/.698 at 775 mm. Corner illumination changes .603 → .499 and .539 → .445.

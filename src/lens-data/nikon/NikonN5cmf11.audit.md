@@ -127,3 +127,10 @@ beam, so the drawing cannot be taken literally there.
 Coordinator addendum, batch gate: the render diagnostics sweep trimmed the drawn r₇/r₈ rims by 0.48 / 0.38 mm
 under the default 0.90 gap-sag fraction, because the F/1.1 rims leave only 0.28 mm (2.2 %) of the 12.6 mm iris gap.
 `gapSagFrac: 0.98` is set so the validator and renderer accept the traced clearance; no rim value changed.
+
+## 2026-12-24 — L5 glass label
+
+- Printed pair: 1.6483 / 33.8. New label row: SF12 (SUMITA), 1.64831 / 33.77, Δnd +0.00001, Δνd −0.03. This closes the open limitation "L5 has no exact catalog glass" in the 2026-09-21 section.
+- The previous label's row, S-TIM22 (OHARA), missed by Δnd −0.00061, Δνd −0.01. PgF changes from 0.5939 to 0.5887.
+- Axial colour at infinity: the g-line focus moves by −0.003 to −0.006 mm, C and F by 0.002 mm at most.
+- The patent has no aberration figure, so there is no colour check. The production supplier stays open.

@@ -56,7 +56,7 @@ The front doublet pairs a high-dispersion flint meniscus, convex to the object, 
 
 ### L3 — Positive Meniscus
 
-nd = 1.69680, νd = 56.47. Glass: Unmatched (no catalog glass at these values). f = +112.89 mm.
+nd = 1.69680, νd = 56.47. Glass: LAK31 equivalent (Schott catalog, discontinued); supplier not stated. f = +112.89 mm.
 
 The air-spaced meniscus, convex to the object, carries most of Gr1's positive power. Splitting that power between L2 and L3 keeps the individual curvatures moderate in the group with the largest diameter.
 
@@ -116,14 +116,14 @@ The last element is a negative meniscus, convex to the object, with both faces a
 
 ## Glass Identification and Selection
 
-The patent prints Nd and νd at the d-line (¶0037) and names no supplier. Six elements match five Hoya catalog glasses at the printed nd and within 0.15 in νd, and carry their names as equivalents. L6 carries the nearest Hoya row, FF8 (nd 1.75211, νd 25.05), with its dispersion curve applied at the printed nd. Like most dense flints it lies above the normal partial-dispersion line (PgF 0.6192), and with it the traced g-line focus follows the patent's aberration curves (Fig. 7) within about 0.02 mm at the wide and middle positions and about 0.08 mm short of them at the tele end. The other five elements and the cement have no catalog glass at their printed values and use dispersion estimated from νd.
+The patent prints Nd and νd at the d-line (¶0037) and names no supplier. Six elements match five Hoya catalog glasses at the printed nd and within 0.15 in νd, and carry their names as equivalents. L3 matches the discontinued Schott LAK31 (nd 1.69673, νd 56.42) and carries its name in the same way. L6 carries the nearest Hoya row, FF8 (nd 1.75211, νd 25.05), with its dispersion curve applied at the printed nd. Like most dense flints it lies above the normal partial-dispersion line (PgF 0.6192), and with it the traced g-line focus follows the patent's aberration curves (Fig. 7) within about 0.02 mm at the wide and middle positions and about 0.07 mm short of them at the tele end. The other four elements and the cement have no catalog glass at their printed values and use dispersion estimated from νd.
 
 | Element | nd      | νd    | Identification          | Role                         |
 | ------- | ------- | ----- | ----------------------- | ---------------------------- |
 | L1      | 1.83350 | 21.00 | Unmatched               | Flint of the front doublet   |
 | Cement  | 1.51400 | 42.83 | Unmatched (cement)      | 0.010 mm cement layer        |
 | L2      | 1.61800 | 63.39 | PCD4 (Hoya) equivalent  | Crown of the front doublet   |
-| L3      | 1.69680 | 56.47 | Unmatched               | Gr1 positive meniscus        |
+| L3      | 1.69680 | 56.47 | LAK31 (Schott) equiv.   | Gr1 positive meniscus        |
 | L4      | 1.85000 | 40.04 | Unmatched               | Gr2 aspherical negative      |
 | L5      | 1.77250 | 49.77 | TAF1 (Hoya) equivalent  | Gr2 negative                 |
 | L6      | 1.75000 | 25.14 | FF8 (Hoya) nearest row  | Gr2 flint positive           |
@@ -133,7 +133,7 @@ The patent prints Nd and νd at the d-line (¶0037) and names no supplier. Six e
 | L10     | 1.75520 | 27.51 | E-FD4 (Hoya) equivalent | Gr3 flint negative           |
 | L12     | 1.77450 | 44.46 | Unmatched               | Gr4 aspherical negative      |
 
-Gr1, Gr2 and Gr3 each carry their own flint: L1 against L2 in Gr1, L6 against L4, L5 and L7 in Gr2, and L10 against L8 and L9 in Gr3. The patent does not discuss color correction, but this pairing suggests each group is corrected largely on its own, so that the correction holds as the group spacings change over the 4.15× range. The nearest catalog glass to L3 at nd 1.69680 is 0.29 lower in νd (CDGM H-LaK12) and the common 697/555 lanthanum crowns about 1.0 lower, so L3 stays unmatched. The patent identifies no anomalous-dispersion glass, and the model makes no apochromatic claim.
+Gr1, Gr2 and Gr3 each carry their own flint: L1 against L2 in Gr1, L6 against L4, L5 and L7 in Gr2, and L10 against L8 and L9 in Gr3. The patent does not discuss color correction, but this pairing suggests each group is corrected largely on its own, so that the correction holds as the group spacings change over the 4.15× range. L3's νd is about 1.0 above the common 697/555 lanthanum crowns; LAK31 is 0.05 lower than the printed value. The patent identifies no anomalous-dispersion glass, and the model makes no apochromatic claim.
 
 ## Focus Mechanism
 

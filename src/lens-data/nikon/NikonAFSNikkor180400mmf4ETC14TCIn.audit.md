@@ -71,3 +71,21 @@ The TC-engaged prescription retains its authored labels and patent coordinates. 
 - Current compatible curves cover 26/35 powered elements, plus each filter plate separately (27/36 drawn media). The shared unresolved coordinates L23, L43, L44, L45, L47, L48, L49, L410 and converter Lx2 remain at source coordinates without forced identities. Catalog/plate labels now explicitly remain qualified spectral proxies; common public analysis records both configurations' coverage. The patent's 8/4 converter versus marketed 8/5 group distinction, reconstructed focus, and physical filters are preserved.
 - Full current catalog inspection found no strict coordinate match for the unresolved media. L23/L49/L410 have only looser nonidentical candidates (e.g. L49 LAH53 differs by about 0.000178 in index and −0.8415 in Abbe number), so no source coordinate or unresolved label is changed merely to force coverage.
 - Actual verification: focused surface audit passes; image-circle audit checks all three candidates with zero undersized/skipped. Native SVG output was inspected at nine focus/zoom states per lens (27 total), with zero renderer trims. Current resolver/catalog consistency passes; the shared dispersion and partial-dispersion suites pass 93 tests. No clear-cap change required an aperture recalibration.
+
+## 2026-12-22 — Multiple including S68, retain
+
+WO 2019/131993 A1, Table 10. Table 10 describes the converter-in configuration. Test its own ray envelopes
+including the S68 interval before FL2. The changed beam cannot supply an aperture size for the converter-out
+state.
+
+Wide-open exact traces on a 24 × 24 pupil grid. Loss is the largest extra rejection among passing
+off-axis cells at either illustrative radius. The existing transcription supplies no measured openings.
+
+| Test location | Peak axial / all rays, mm | Trial radii, mm | Extra loss, % |
+| --- | ---: | ---: | ---: |
+| 50% of gap after S9 | 30.50 / 32.58 | 31.42 / 32.94 | 4.9 / 0.0 |
+| 50% of gap after S15 | 20.60 / 20.68 | 21.22 / 22.25 | 0.0 / 0.0 |
+| 50% of gap after S28 | 17.86 / 17.90 | 18.40 / 19.29 | 0.0 / 0.0 |
+| 50% of gap after S39 | 16.19 / 16.24 | 16.68 / 17.49 | 0.0 / 0.0 |
+| 50% of gap after S45 | 16.17 / 16.27 | 16.65 / 17.46 | 0.0 / 0.0 |
+| 50% of gap after S67 | 2.40 / 16.92 | 15.89 / 16.66 | 35.1 / 5.3 |

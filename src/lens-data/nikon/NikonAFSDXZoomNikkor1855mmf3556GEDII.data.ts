@@ -12,7 +12,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  Zoom positions: 18.5 / 35.0 / 53.5 mm (patent design values; marketed range is 18-55 mm).             ║
  * ║  Wide-open design FNO: 3.56 / 4.65 / 5.90. nominalFNumber uses these modeled values, not 3.5-5.6.      ║
  * ║  Zoom + focus gap: D5 at surface 5. G1 translates toward the object for close focus.                    ║
- * ║  Zoom-only rear gap: surface 14 stores normalized D14 + D15 after omission of flare stopper F.         ║
+ * ║  Zoom-only rear gaps: surface 14 stores D14 and surface 15, flare stopper F, stores D15.                 ║
  * ║  G1 reverses axial direction between the mid and tele infinity states; piecewise zoom interpolation     ║
  * ║  therefore retains all three patent zoom positions.                                                     ║
  * ║                                                                                                          ║
@@ -23,9 +23,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  Closest endpoints independently solve to about 0.250 m from the focal plane. Nikon markets 0.28 m     ║
  * ║  and 0.31x; those production values are not used to alter the patent focus spacings.                    ║
  * ║                                                                                                          ║
- * ║  Source surface 15 is a moving flare stopper with no published clear aperture. It is omitted from the  ║
- * ║  ordinary sequential prescription. Surface 14 rear spacing is D14+D15, preserving the source image     ║
- * ║  plane station: 41.84285 / 62.00951 / 84.62063 mm.                                                     ║
+ * ║  Surface 15 is flare stopper F. Paragraph 0133 gives it a fixed diameter and its own zoom track, and     ║
+ * ║  Table 4 tabulates that track. The diameter itself is not printed. The 7.7 mm radius is where the lower  ║
+ * ║  rays of the Figs. 14-16 coma curves end. D14+D15 keeps the image plane at                               ║
+ * ║  41.84285 / 62.00951 / 84.62063 mm behind surface 14.                                                    ║
  * ║                                                                                                          ║
  * ║  Asphere: patent surface 3 uses sqrt(1-kappa*(y/R)^2) with kappa=0.0375. LensVisualizer uses           ║
  * ║  sqrt(1-(1+K)*(h/R)^2), so K=-0.9625. The patent C3|y|^3 term is stored as radial A3*h^3.              ║
@@ -203,6 +204,7 @@ const LENS_DATA = {
     { label: "12", R: 54.1555, d: 0.8, sd: 9.2, medium: 7 },
     { label: "13", R: 15.5723, d: 4.5, sd: 8.95, medium: 8 },
     { label: "14", R: -35.4635, sd: 8.95 },
+    { label: "15", R: "flat", sd: 7.7 }, // flare stopper F, fixed diameter (¶0133); radius read from Figs. 14–16
   ],
 
   zoom: {
@@ -260,11 +262,19 @@ const LENS_DATA = {
       ],
     },
     "14": {
-      label: "BF (D14+D15)",
+      label: "D14",
+      values: [
+        [0, 0],
+        [11.09166, 11.09166],
+        [23.52778, 23.52778],
+      ],
+    },
+    "15": {
+      label: "D15",
       values: [
         [41.84285, 41.84285],
-        [62.00951, 62.00951],
-        [84.62063, 84.62063],
+        [50.91785, 50.91785],
+        [61.09285, 61.09285],
       ],
     },
   },

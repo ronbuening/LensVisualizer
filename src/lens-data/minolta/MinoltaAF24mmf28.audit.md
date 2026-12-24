@@ -151,3 +151,7 @@ Open: none.
 ## 2026-11-04 — L1 glass label
 
 L1's printed 1.71060/43.25 has no exact catalog row. HOYA LAFL4 (1.71270/43.30) is 0.002 higher in nd and 0.05 off in νd, inside the 0.25 νd limit for a nearest-row proxy, so L1 now takes its dispersion curve; the trace keeps the printed nd. The patent prints d-line curves only, so there is no colour check. L4, L7 and L8 have no row within 0.003 in nd and 0.25 in νd.
+
+## 2026-12-24 — L4 glass label
+
+Printed pair 1.77551 / 37.9. L4 had no catalog row and was traced from νd; it now takes the curve of the discontinued SCHOTT LAF13 (1.77551 / 37.84; Δnd 0.0000, Δνd −0.06). The trace keeps the printed nd; only the dispersion curve changes. On axis at infinity no line moves by more than 0.001 mm. The patent prints d-line curves only, so there is no colour check.

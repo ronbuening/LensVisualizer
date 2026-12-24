@@ -178,7 +178,7 @@ const LENS_DATA = {
       nd: 1.7847,
       vd: 26.1,
       focalLengthMm: 60.9,
-      glass: "S-TIH11 class (OHARA)",
+      glass: "SF56A catalog-coordinate proxy (SCHOTT; production supplier unspecified)",
       role: "Dense-flint positive component of the near-afocal G3 doublet.",
       cemented: "D2",
     },

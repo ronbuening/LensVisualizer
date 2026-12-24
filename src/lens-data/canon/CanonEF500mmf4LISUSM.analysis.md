@@ -50,7 +50,7 @@ transversely for image stabilization.
 The physical Example 24 design contains 17 elements in 13 air-separated groups when the plane HG protection plate and
 plane FL rear filter are counted, matching Canon's published production count. The active LensVisualizer prescription
 now contains all 17 source media / 13 air-separated groups, including integral HG and required drawn FL.
-The inactive FC is omitted because it does not change medium. Catalog 17/13 counts therefore describe the
+The flare-cut stop FC is traced but is not an element. Catalog 17/13 counts therefore describe the
 actual selected source configuration as well as the retained production count.
 
 The computed net focal lengths below describe the actual multi-element subunits in air; they are not simple sums of the
@@ -71,8 +71,8 @@ standalone element powers listed later. The final row describes the complete act
 
 The physical track from the first powered surface to the image plane is 404.57 mm.
 The rear filter FL is now traced with D29=30.00 mm, thickness 2.20 mm, $n_d = 1.516330$,
-$\nu_d = 64.1$, and trailing air D31+D32=31.34+38.94=70.28 mm. FC is an inactive plane;
-combining its adjacent air gaps changes no optical power. The front protection plate
+$\nu_d = 64.1$, and trailing air D31+D32=31.34+38.94=70.28 mm. FC is a fixed stop
+between those two gaps with a 19 mm radius, scaled from Figure 87 by the drawn iris. It trims only the extreme corner. The front protection plate
 HG is traced ahead of L1a, and the previously normalized finite-object reference is retained.
 
 All powered R/d/index values match Numerical Example 24 (PDF p.79, columns 33–34).
@@ -368,8 +368,7 @@ are no aspherical coefficients in Example 24 in any event. The patent's Certific
 numerical examples but does not alter the Example 24 numeric prescription; no silent source correction is present in the
 modeled surfaces.
 
-The model now traces HG and FL physically at the selected source positions and omits only the inactive
-FC bookkeeping plane. The existing powered prescription, source rear path and focus gaps are unchanged.
+The model traces HG, FL and the fixed stop FC physically at the selected source positions. The existing powered prescription, source rear path and focus gaps are unchanged.
 The source physical R29-to-image path is 30.00 + 2.20 + 31.34 + 38.94 = 102.48 mm, while the literal
 array’s paraxial infinity focus is 103.150443 mm behind R29. The source plane is therefore 0.670443 mm
 ahead of focus; this and the focal-length/condition discrepancy are formalized as unresolved `source.errata`.

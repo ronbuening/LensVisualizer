@@ -30,8 +30,8 @@ statement that this patent is the production prescription. Four independent feat
    focusing and image-stabilization functions, and the patent predates Canon's September 1999 market introduction.
 
 The current model contains **17 elements in 13 groups**, including **15 powered elements in 11 groups** plus
-explicit source HG and FL plates. HG restores R1–R2, a 6.00 mm front plate followed by 1.50 mm air; only inactive
-FC remains omitted. FL retains D29 = 12.00 mm, t = 2.00 mm, $n_d$ = 1.516330, $\nu_d$ = 64.4 and trailing air
+explicit source HG and FL plates. HG restores R1–R2, a 6.00 mm front plate followed by 1.50 mm air; the fixed
+flare-cut stop FC is traced behind FL. FL retains D29 = 12.00 mm, t = 2.00 mm, $n_d$ = 1.516330, $\nu_d$ = 64.4 and trailing air
 D31+D32 = 103.78 mm. The count includes both source plates and agrees with the established production correlation;
 it does not prove a one-to-one production prescription. No scaling is applied.
 The 2001 Certificate of Correction does not alter Numerical Example 22.
@@ -264,7 +264,7 @@ L3c-1 contributes substantial additional power.
 **$n_d$ = 1.846658, $\nu_d$ = 23.9. Glass: PBH53 (spectral proxy; d-line inferred from printed coordinates; supplier, melt and chemistry unspecified). Standalone f = −121.262876 mm.**
 
 L3c-3 is the final powered element of the active model. Its negative standalone power tempers the strong positive
-L3c-2 while leaving both the cemented pair and the complete L3c subunit positive. The rear filter is drawn as a plane-parallel plate; the inactive flare-cutter plane is omitted.
+L3c-2 while leaving both the cemented pair and the complete L3c subunit positive. The rear filter is drawn as a plane-parallel plate, and the fixed flare-cut stop FC follows it.
 
 The final authored spacing is the source's 12.00 mm physical air gap to FL.
 
@@ -273,8 +273,8 @@ The final authored spacing is the source's 12.00 mm physical air gap to FL.
 **Stored $n_d$ = 1.516330, $\nu_d$ = 64.4. Glass: Unmatched (1.51633/64.4 outside the exact d-line window; S-BSL7 is a near candidate). No net paraxial lens power.**
 
 Original rows R30–R31 on PDF page 79 / column 33 give flat faces, 2.00 mm physical thickness, $n_d$ 1.516330 and $\nu_d$ 64.4.
-The source leading air gap is D29 12.00 mm; D31 64.77 plus D32 39.01 gives 103.78 mm air after the filter when the
-inactive FC plane is omitted. These physical values remain, with no manual air-equivalent replacement of the plate.
+The source leading air gap is D29 12.00 mm; D31 64.77 plus D32 39.01 gives 103.78 mm of air after the filter,
+split by the fixed stop FC. Its 19 mm radius is scaled from Figure 85 by the drawn iris, and it trims only the extreme corner. These physical values remain, with no manual air-equivalent replacement of the plate.
 
 No optical aperture is tabulated. The retained clear radius 17.5 mm is a qualified ray estimate. A current 193-sample
 pupil census across 21 focus positions, axial/half/corner format fields and the actual configured diagram field gives
@@ -422,7 +422,7 @@ source.errata without changing any printed number or inventing an isolated mispr
 
 Active-15 cap/clearance conclusions reuse the 2026-08-20/21 review; the old 600 dpi renders were upsampled from the
 original's native 2320 × 3408 one-bit 300 ppi pages. Current Figure 85 comparison uses a native 90° rotation only, including explicit HG and FL while excluding
-labels, brackets, stop marks and inactive FC from optical rim measurements. Axial first-active-vertex to R29
+labels, brackets, stop marks and FC from optical rim measurements. Axial first-active-vertex to R29
 scale is about 5.1 px/mm. Native vertical sizing is approximately 8% compressed relative to that axial calibration,
 so shoulder height is conservatively anchored to the existing S11 cap rather than treated as a precise mechanical
 measurement; practical relative-rim reading uncertainty is ±0.8 mm.
@@ -440,7 +440,7 @@ not certify full-aperture or production illumination, or erase the source image-
 
 Actual generated SVGs compare the connected 17-medium configuration with native Figure 85. Twenty-one focus states
 produce 357 finite connected closed paths and zero hidden renderer trimming. No asphere, folded path, scaling,
-existing powered R/d, numeric stop/control or guard change is applied. HG and FL are physically drawn/traced; only inactive FC is omitted. Powered source geometry and internal cams remain
+existing powered R/d, numeric stop/control or guard change is applied. HG and FL are physically drawn and traced, and FC is traced as a stop. Powered source geometry and internal cams remain
 unchanged. Source fidelity, sampled runtime and production correlation remain separate.
 
 ## Sources and References

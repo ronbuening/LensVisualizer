@@ -172,8 +172,9 @@ export interface AimedPupilBlockedRay extends AimedPupilRayBase {
   achievedStopMm: null;
   origin: Vec3;
   direction: Vec3;
-  /** Surface whose clear aperture blocks the ray, or where it reflects totally. */
+  /** Blocking face or the face immediately before an air diaphragm. */
   blockedAtSurfaceIndex: number;
+  blockedByAperture?: string;
 }
 
 /** A sample no ray was found for; it is counted with its reason and never traced. */
@@ -239,11 +240,16 @@ interface LaunchFrame {
   axial: boolean;
 }
 
+interface PupilBlock {
+  surfaceIndex: number;
+  blockedByAperture?: string;
+}
+
 interface FieldModel {
   frame: LaunchFrame;
   stopAt: (launch: Vec2) => Vec2 | null;
   /** Surface whose clear aperture clips a launch before the stop, or null. */
-  blockedAt: (launch: Vec2) => number | null;
+  blockedAt: (launch: Vec2) => PupilBlock | null;
   toleranceMm: number;
   chief: Vec2;
   chiefStop: Vec2 | null;
@@ -278,7 +284,7 @@ interface SampleSolve {
   stop: Vec2 | null;
   iterations: number;
   /** For a blocked sample: the blocking launch and the surface that clips it. */
-  blocked?: { launch: Vec2; surfaceIndex: number };
+  blocked?: PupilBlock & { launch: Vec2 };
 }
 
 /** How a sample's canonical solve maps back onto it: mirrored across the meridian, negated on the axis, or as is. */
@@ -621,6 +627,7 @@ function aimedLaunch(
         origin: ray.origin,
         direction: ray.direction,
         blockedAtSurfaceIndex: solve.blocked.surfaceIndex,
+        ...(solve.blocked.blockedByAperture && { blockedByAperture: solve.blocked.blockedByAperture }),
       };
     }
     return { ...base, status: "unaimed", reason: solve.reason ?? "aim-not-converged", origin: null, direction: null };
@@ -1170,7 +1177,7 @@ function apertureBlockTracer(
   frame: LaunchFrame,
   clipSemiDiameterMm: number,
   spectrum: AimedPupilSpectrum | undefined,
-): (launch: Vec2) => number | null {
+): FieldModel["blockedAt"] {
   const stopIndex = state.lens.stop.surfaceIndex;
   // Generalized paths have no ordered surface to blame before the stop; their unreachable targets stay unaimed.
   if (state.lens.flags.isFoldedOptics) return () => null;
@@ -1190,7 +1197,7 @@ function apertureBlockTracer(
     // A clip or total internal reflection ends the trace at its own surface; a proven miss is of the next one.
     const missed = result.failureReason === "noBracket" || result.failureReason === "noConvergedIntersection";
     const surfaceIndex = missed ? result.terminalSurfaceIndex + 1 : result.terminalSurfaceIndex;
-    return surfaceIndex < stopIndex ? surfaceIndex : null;
+    return surfaceIndex < stopIndex ? { surfaceIndex, blockedByAperture: result.blockedByAperture } : null;
   };
 }
 
@@ -1204,7 +1211,7 @@ function apertureBlockTracer(
 function fieldModel(
   frame: LaunchFrame,
   stopAt: (launch: Vec2) => Vec2 | null,
-  blockedAt: (launch: Vec2) => number | null,
+  blockedAt: (launch: Vec2) => PupilBlock | null,
   toleranceMm: number,
   launchScale: number,
   stopSemiDiameterMm: number,
@@ -1503,8 +1510,8 @@ function newtonAim(model: FieldModel, target: Vec2, start: SolveStart, pinA: boo
     iterations++;
     if (!trialStop) {
       atEdge = true;
-      const surfaceIndex = model.blockedAt(trial);
-      lastBlock = surfaceIndex === null ? undefined : { launch: trial, surfaceIndex };
+      const block = model.blockedAt(trial);
+      lastBlock = block === null ? undefined : { launch: trial, ...block };
       // Already vignetted on the way and blocked beyond: every ray left toward the target is lost too.
       if (lastBlock && model.blockedAt(launch) !== null) return endUnconverged("stop-unreachable", true);
       lambda /= 2;

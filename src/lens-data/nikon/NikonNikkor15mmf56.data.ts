@@ -209,7 +209,7 @@ const LENS_DATA = {
       indexReferenceNote: "Patent n/ν spectral line not stated; values are traced as d-line on that assumption.",
       focalLengthMm: 16.704838914558806,
       glass:
-        "J-LLF1 (catalog-compatible spectral proxy; production supplier unresolved; catalog Δnd=0.000140, Δvd=-0.390)",
+        "LLF1 (catalog-compatible spectral proxy; production supplier unresolved; catalog Δnd=0.000140, Δvd=-0.150)",
       role: "Thick positive rear member of cemented doublet D1.",
       cemented: "D1",
     },

@@ -27,9 +27,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║  design f-number (f/3.58 at the wide end) at each zoom station; nominalFno supplies the            ║
  * ║  zoom-dependent wide-open aperture states.                                                         ║
  * ║                                                                                                    ║
- * ║  Source s21 is a fixed-diameter flare-cut stop (FS), not an active refractive surface. It is        ║
- * ║  omitted from the ordinary sequential model. The source s20->FS 0.20 mm plus FS->image 10.60 mm   ║
- * ║  is preserved as the 10.80 mm air-equivalent rear spacing on surface 20.                            ║
+ * ║  Source s21 is the fixed flare stop behind L5 (paragraph 0022, Numerical Example 8). Its flat      ║
+ * ║  air-to-air row uses the printed 26.13 mm effective diameter. The two physical air spaces total    ║
+ * ║  10.80 mm at every zoom and focus setting.                                                        ║
  * ║                                                                                                    ║
  * ║  Refracting-surface semi-diameters are half of the patent-published effective diameters; the stop  ║
  * ║  radius is derived. The patent asphere equation has a printed missing H^2 numerator; the intended  ║
@@ -270,7 +270,8 @@ const LENS_DATA = {
       asphere: { K: 0, A4: -9.1218e-5, A6: 7.47765e-6, A8: -4.31892e-7, A10: 1.19972e-8, A12: -1.18378e-10, A14: 0 },
     },
     { label: "19", R: -77.439, d: 3.99, sd: 12.33, medium: 10 },
-    { label: "20", R: -25.775, d: 10.8, sd: 12.75 },
+    { label: "20", R: -25.775, d: 0.2, sd: 12.75 },
+    { label: "21", R: "flat", d: 10.6, sd: 13.065 }, // FS, fixed independently of the iris at s12
   ],
 
   zoom: {

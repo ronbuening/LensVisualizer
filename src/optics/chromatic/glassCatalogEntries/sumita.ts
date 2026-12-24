@@ -916,4 +916,14 @@ export const SUMITA_GLASS_ENTRIES: readonly GlassEntry[] = [
     source:
       "SUMITA all-glass Zemax catalog (sumita-2025-11-07-all.agf), K-SFLD8W row; vendor formula-1 polynomial. It shares the six-digit code 689312 with E-FD8 and other rows, so code6 is omitted.",
   },
+  {
+    name: "K-VC80",
+    vendor: "Sumita",
+    polynomial: [2.8135722, -0.012577591, 0.019933465, 0.00015711222, 4.0676176e-5, -2.4977604e-6],
+    nd: 1.693842,
+    vd: 53.11,
+    PgF: 0.5484,
+    source:
+      "SUMITA all-glass Zemax catalog (sumita-2025-11-07-all.agf), K-VC80 row; vendor formula-1 polynomial. It shares the six-digit code 694531 with other rows, so code6 is omitted.",
+  },
 ];

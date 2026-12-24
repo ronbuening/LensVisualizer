@@ -124,6 +124,8 @@ export interface TeleconverterGeometry {
   finalGapMm: number;
   /** How far the converter moves the image plane back from the host's native image plane. */
   extensionMm: number;
+  /** Trailing host air stops the converter's glass passes through; composition leaves them out. Absent when none. */
+  passedAirStops?: number;
 }
 
 export type TeleconverterCompatibility =

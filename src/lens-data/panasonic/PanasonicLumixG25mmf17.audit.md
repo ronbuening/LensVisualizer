@@ -95,3 +95,12 @@ Patent: US 2017/0059832 A1.
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-22 — Rear reference, retain
+
+US 2017/0059832 A1, Numerical Example 4. The near-image dummy accounts for a small terminal distance already
+included in propagation. It supplies no field-stop boundary.
+
+The baseline passes 156–288 of 448 wide-open pupil cells at the sampled format corner. Splitting a retained
+air path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with
+evidence of an opaque edge.

@@ -83,3 +83,36 @@ Corner illumination at full aperture changes from 66.7% to 65.8% at 36.35 mm and
 - The factory edge profiles of L3 to L7 and L11 remain unknown. The lands at R5, R7, R8 and R20 follow the drawn outlines.
 - At a half-angle of 30.5°, the wide-end infinity trace gives −5.2% distortion and +0.34 mm meridional field curvature. Figure 11(A) gives about −1.7% and −0.85 mm near the outer field. At the 21.63 mm frame corner the traced half-angle is 32.2° and distortion is −5.5%. Advancing the front group by about 2.8 mm, corresponding to an object near 1.8 m, reproduces the plotted distortion to 0.1 percentage point at four image heights. Figure 3 draws D5 at about 4.25 mm beside a table value of 1.472 mm. The same offset in Example 2 argues against a misprint in either table. A finite-distance plot is an inference. The patent states no object distance.
 - The infinity trace agrees with Figure 11(B) through 70% of the telephoto field, where distortion is +1.90% against +1.87% plotted. Near the edge of the plotted field, the trace gives +4.2% distortion at 11.6° against about +3.6% plotted. At the 21.63 mm frame corner it gives +4.0% at 11.39°. Longitudinal spherical aberration also differs in both Japanese publications. At the modelled iris edge the d and g lines give +0.25 and +0.37 mm against about −0.10 and +0.11 mm plotted. Near the axis the g line lies +0.017 mm behind the d line in the model and about +0.06 mm behind it in the figure. The printed glass values and the curves do not isolate the cause.
+
+## 2026-12-22 — Behind R22, defer
+
+JP S61-212814 A, Example 3. Figure 3 indicates a possible separate stop behind R22 at wide. An assumed 9 mm
+ring 2.9 mm behind 22A overlaps S23 at short zoom settings. Reject that placement. A distinct 9 mm effective
+opening on L12 itself, retaining its 9.5 mm rim, changes the wide 90% lower 30 lp/mm only .0405 → .0434.
+Measure both position and radius independently of the L12 edge.
+
+The wide-end 9 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.661 to 0.598 and
+relative illumination from 0.429 to 0.403. These are wide-open sensitivities. The positions come from the
+existing transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — Behind R22 source check
+
+[JP S61-212814 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP000S61212814A), Fig. 3,
+wide section (printed p. 11). Separate pair of strokes, uncertain tips. The mark lies between L3 and L4. Its
+attachment within the changing D22 space is unspecified. The mark labelled 2 is distinct in the lower sketch.
+The upper section has no corresponding dimensioned edge. The 2.9 mm offset trial intersects the following
+glass during zoom. A curved opening on 22A is a different constraint.
+
+## 2026-12-23 — Stop 2 measured at both zoom ends, still deferred
+
+[JP S61-212814 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP000S61212814A) says that stop 2, between the third and fourth groups, is linked to the zoom and removes upper coma flare at intermediate
+fields. Claim 5 repeats that it moves with zooming. Fig. 3 (printed p. 11) draws Example 3 at both zoom ends, each with the iris (1) and stop 2.
+
+| Zoom end | Scale, native px/mm | Iris, drawn / calculated, mm | Stop 2, mm | Behind R22, mm |
+|---|---:|---:|---:|---:|
+| Wide | 3.683 | 9.33 / 9.29 | 7.3 ± 0.2 | 0.0 ± 0.15 |
+| Tele | 3.592 | 9.40 / 9.37 | 7.1 ± 0.2 | 6.8 ± 0.15 |
+
+The iris strokes are to scale at both ends, and stop 2 has one opening of about 7.2 mm within the error. The axial beam needs
+6.52 and 6.29 mm there. The patent gives no position between the ends, and the stop follows neither group. Keep it omitted until an
+intermediate position or a cam table is found. It would matter: at 70% field the passed area would fall from 99 to about 75% at both ends.

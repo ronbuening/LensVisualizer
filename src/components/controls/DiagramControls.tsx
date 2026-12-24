@@ -108,10 +108,16 @@ function signed(value: number, digits: number, unit: string) {
   return `${value > 0 ? "+" : ""}${value.toFixed(digits)}${unit}`;
 }
 
+/** Joins a figure to its unit with a no-break space, so a wrapped note never splits "23 cm". */
+function unbroken(figure: string) {
+  return figure.replace(" ", "\u00a0");
+}
+
 /** The maker's figure in words, or no note where there is none to name. */
 function marketedNote(figure: string | MarketedEnds) {
-  if (typeof figure !== "string") return msg("viewer.marketedEnds", { wide: figure.wide, tele: figure.tele });
-  return figure && msg("viewer.marketed", { value: figure });
+  if (typeof figure !== "string")
+    return msg("viewer.marketedEnds", { wide: unbroken(figure.wide), tele: unbroken(figure.tele) });
+  return figure && msg("viewer.marketed", { value: unbroken(figure) });
 }
 
 const MOTION_CHART_LABEL: Record<GroupMovementMode, string> = {

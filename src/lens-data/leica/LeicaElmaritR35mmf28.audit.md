@@ -28,3 +28,19 @@ Patent: FR 1 471 493, single numerical prescription
 - Evaluated FR 1,471,493's L2 coordinate on the patent's e line and assigned J-BASF6 as a supplier-neutral
   BaSF6-class spectral proxy.
 - L3, L6, and L7 remain unresolved because their historical e-line families are not unique catalog identities.
+
+## 2026-12-24 — L3, L6 and L7 glass labels
+
+All three were `Unmatched` and traced from the Abbe number. Residuals are catalog minus printed at the e line.
+
+- L3 (1.6299 / 38.8): Hoya BAFD1, −0.00004 / +0.01. CDGM H-BaF8 (−0.00006 / −0.01) and Ohara BAM21 (−0.00006 / +0.14) also
+  fit. BAFD1 was chosen for the closest index.
+- L6 (1.6734 / 46.9): Hoya BAF10, 0.00000 / 0.00. CDGM H-ZBaF52, Ohara S-BAH10, Hikari J-BAF10 and Schott N-BAF10 also fit,
+  within 0.07 in νₑ. BAF10 was chosen for the closest Abbe number.
+- L7 (1.6940 / 54.6): Schott N-LAK9, +0.00001 / −0.12. Ohara S-LAL9 (−0.01), Hikari J-LAK9 (+0.11) and Sumita K-LaK9 (−0.10)
+  also fit. N-LAK9 was chosen for its maker family.
+- For each element the fitting curves agree within about 0.003 in P_g,F. The labels are catalog equivalents and do not
+  settle the supplier, which was the 2026-08-21 reservation.
+- Axial colour against e: C′ moves from +0.094 to +0.104 mm and g from −0.067 to −0.054 mm near the axis; at full pupil g
+  goes from +0.248 to +0.268 mm.
+- The patent's only figure is the section drawing, so there is no plot to check against.

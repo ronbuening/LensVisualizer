@@ -97,7 +97,7 @@ const LENS_DATA = {
       nd: 1.648311,
       vd: 33.75,
       focalLengthMm: -537.323355,
-      glass: "S-TIM22 (OHARA compatible spectral proxy; source coordinates differ; production supplier unspecified)",
+      glass: "SF12 (SUMITA catalog equivalent; production supplier unspecified)",
       role: "Weak negative cemented partner that moderates G1 power and longitudinal color.",
       diagramLabel: "L2",
       cemented: "L1/L2",

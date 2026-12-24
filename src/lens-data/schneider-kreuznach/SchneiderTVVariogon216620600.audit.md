@@ -120,3 +120,38 @@ Retained all station labels, marketing values, prescription geometry and image d
 The approved proposal independently reproduced infinity EFLs of 19.833025763378–613.643291786978 mm; those traced results remain documented separately. Both endpoint comparisons in the historical zoom-metadata check now have zero difference. This is a metadata correction, not a source-prescription correction.
 
 The existing unresolved `source.errata` entry and Section G investigation are retained unchanged; metadata agreement does not resolve the source contradiction.
+
+## 2026-12-23 — Why the on-axis beam stops at S39, no change
+
+The 2026-10-07 entry left the rim limits open: the axial beam traces f/4.2–4.3 from 20 to 290 mm against about f/2.1, limited by S39 (8.4 mm). The limit
+comes from the patent's own numbers.
+
+**L23 and L24 collide at 592 mm.** With r39 = +4.67, r40 = +12.23 and d39 = 0.014, the two faces touch 9.19 mm from the axis at scale ×20.
+S39 needs 17.0 mm to pass f/2.1 at 20 mm and 17.4 mm at 290 mm (paraxial). At 17.2 mm the faces clear by 7.05 mm at 500 mm and overlap by 0.71 mm at 592 mm.
+Fig. 1 draws L23 about 15 mm in radius by the length of prism P.
+
+**No misprint is isolated.**
+
+- Example 2 repeats the collision: r39′ = 5.88, r40′ = 15.38 and d39′ = 0.013 touch at 0.50 of its fmin, against 0.46 in Example 1.
+- Fig. 1 draws both elements with the printed shapes. Reversing L24 removes the collision, but it moves the focal lengths up to 9.5% from the stated values.
+- [DE 22 45 105 B2](https://patents.google.com/patent/DE2245105B2/en) prints the same r38, r39, r40 and final d39. It was read in the Google text layer, which garbles other cells, so
+  this is not a full comparison.
+- No sheet plots aberrations. Figs. 4–6 plot the zoom motion only.
+
+**The table does not reach a clean f/2.1 at 290 mm either.** The patent states a constant 1:2.1 up to fmed. In an exact axial trace without rims the ray crosses the axis 0.5 mm
+short of the paraxial focus at f/2.5 and 48 mm short at f/2.1. The outer rays fold back before the iris and reach at most 20.4 mm there, against 22.35 mm.
+None of 23 single values in component 1 (r1–r15 and the eight indices), each set to give f1 = 6.901, repairs this. Neither does any of 1,500 random draws within the print rounding.
+
+**Alternative not taken.** Ending the zoom at 500 mm would allow 17.2 mm on S38 and S39. The axial beam would then trace f/2.12–2.13 from 20 to 140 mm,
+f/2.36 at 200 mm and f/3.20 at 290 mm. The maintainer chose to keep the full range and the present rims.
+
+Rays more than about 3% outside a stored front rim fail with `noBracket`, so a census that ignores rims under-reads this lens. The Section G row stays open.
+
+## 2026-12-24 — L20 glass label
+
+Printed pair 1.734 / 28.5 (e-line). L20 is now labelled SF53, a discontinued Schott glass at ne 1.73430 / νe 28.47: Δne +0.00030, Δνe −0.03. The S-TIH10
+row used before missed by +0.00028 / −0.27.
+
+Paraxial colour from the e focus at 20 mm moves from C′ +0.210, F′ −0.062, g +0.002 mm to C′ +0.230, F′ −0.099, g −0.100 mm. At the long end it moves from
+C′ +3.053, F′ −0.084, g +3.047 mm to C′ +3.123, F′ −0.210, g +2.677 mm. No sheet plots aberrations; Figs. 4–6 plot the zoom motion only, so there is no
+plot to compare.

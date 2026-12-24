@@ -679,7 +679,7 @@ aberration and distortion move real chief rays off their paraxial heights in eit
 first re-solves from its converged neighbour, and the final field is confirmed with the full solve the analyses use
 (an unseeded walk runs when it fails), so the edge never lands where analysis chief rays fall back. Declared-coverage
 projections (fisheye, rectilinear `fullFieldDeg`/`maxTraceFieldDeg`) and folded paths keep the raw field, capped to
-the format. `npm run audit:field-coverage` reports each lens's modeled edge against its corner and names the stopping
+the format, also when the chief ray at a declared edge fails partway through the lens. `npm run audit:field-coverage` reports each lens's modeled edge against its corner and names the stopping
 rim.
 
 **Stop rule.** One rule turns an f-number into a stop at every N (`src/optics/state/apertureStop.ts`, exported
@@ -1647,6 +1647,18 @@ authored prescription. The model is geometric-ray only: it does not simulate bla
 interference, PSF/MTF, scatter, or characteristic PF flare, and it has no freeform, decentered, or user-selectable-order
 surfaces.
 
+## Independent apertures
+
+See [the prescription contract](../../src/lens-data/LENS_DATA_SPEC.md#independent-clear-apertures).
+`compileSurfaces` keeps the physical outline and the narrower `clearSd` on the same face.
+`evaluateAperture` uses the latter for the exact hit. The stop override remains local to the iris.
+An `airApertureSchedule` resolves to a radius in both station calculations and prepared states.
+`traceSequential` bounds the plane crossing by the two physical hits, before interacting with the
+next face. A terminal clip ends on the plane with the last real surface index and a separate
+`blockedByAperture` label. Ghost traces record the crossing before continuing. Surviving rays
+retain the original hits, dispersion and path lengths. Chief aiming can still disable clipping.
+The diaphragm has no glass span, synthetic medium or independent refraction.
+
 ## Rim Lands: Cuts And Extensions
 
 `rimCutDepthMm` (`src/lens-data/LENS_DATA_SPEC.md`, Rim cuts) is resolved once, in `compileSurfaces`, into
@@ -2287,11 +2299,17 @@ primers aligned to that convention.
 Rectilinear ideals are `scale × tan`, with the scale from a near-axis real chief-ray probe. When
 `isInfinityFocus(lens, focusT)` is true, the tangent is that of the object-space chief-ray angle. At finite focus it
 is the paraxial entrance-pupil tangent of the chief ray's object point, taken on the paraxial object plane conjugate to the current image
-plane (`paraxialObjectVergence`), so the ideal is that point's paraxial image, magnification × object height; the field
-grid rescales each cell's slope launch so its chief ray starts from that object point. Pupil aberration moves the real
+plane (`paraxialObjectVergence`), so the ideal is that point's paraxial image, magnification × object height. The field
+grid's circle ends at the object point of the half-field chief ray, where the curve ends, and the grid rescales each
+cell's slope launch so its chief ray starts from the cell's object point. Pupil aberration moves the real
 chief ray off the paraxial pupil centre, so `scale × tan(theta)` is an infinity-conjugate reference that misreads
 close-focus distortion by several percent on wide-angles. Fisheyes keep their declared mapping at the object-space angle
 and folded paths keep the infinity reference.
+
+On long macros the entrance pupil recedes through infinity near 1:1 and returns beyond the object, so a positive field
+lands above the axis instead of below it. The sequential inversion searches on the side its table leaves the axis, the
+reference's `heightSign` puts ideals and grid launches on that side, and the scale probe's launch height is capped at a
+share of the front semi-diameter. Never assume chief heights are negative.
 
 For folded and centrally obstructed paths, `prepareCompleteImageHeightBranch` owns the common boundary used by the
 curve, grid and both height inversions. It stops at the first incomplete reference or loss of monotonicity. At

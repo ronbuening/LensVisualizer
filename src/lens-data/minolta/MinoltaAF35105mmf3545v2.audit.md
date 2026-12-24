@@ -135,3 +135,11 @@ After #933's paraxial stop rule, `npm run audit:aperture -- --raise` lists 14: 8
 "nominalFno faster than design". The stations carry the marketed f/3.5, f/4.2 and f/4.5 against the 3.6 design value,
 which is the `sd-audit-queue.md` Section H row. Section I raises wait for the source's design f-number at every
 station, so the rims are unchanged. Rerun the raise once that row is closed.
+
+## 2026-12-24 — L3 glass label
+
+Printed pair 1.69680 / 56.47. L3 now takes the curve of the discontinued SCHOTT LAK31 (1.69673 / 56.42; Δnd −0.0001,
+Δνd −0.05) in place of CDGM H-LaK12, which missed by −0.29 in νd. The trace keeps the printed nd; only the dispersion
+curve changes. On axis at infinity, relative to the d focus, g moves by +0.002 mm at wide and +0.014 mm at tele
+(+0.180 to +0.194 mm), F by +0.001 and +0.007 mm. Figs. 27a–29a (PDF page 15) draw the d line and the sine condition
+only, so there is no colour check.

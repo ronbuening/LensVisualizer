@@ -93,3 +93,26 @@ Catalog source reinspection: [OHARA official downloads](https://www.ohara-gmbh.c
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-22 — R16, defer
+
+JP 2007-108398 A, Numerical Example 1. R16 is a mechanical flare stop near the iris. Test the
+coincident-vertex interpretation of the zero interval. Resolve the edge in the source section before
+attributing peripheral shading to it.
+
+Wide-open exact traces at +0 mm from vertex after S15 give peak sampled axial / all-field radii of 9.21 / 9.41
+mm. Illustrative circular limits of 9.48 / 9.94 mm reject at most 0.0% / 0.0% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — R16 source check
+
+[JP 2007-108398 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002007108398A), Fig. 1
+and Numerical Example 1 (printed pp. 10–11, 19). SSP and SP are separate labels. D15 is 17.20 / 9.08 / 2.26
+mm. D16 is zero, placing SSP at the S17 vertex as L3 moves. SP is farther back. The flare stop and glass
+almost coincide in the section. No opening is given. A vertex crossing differs from a surface hit. Do not
+transfer the adjacent glass radius to SSP.
+
+## 2026-12-23 — R16 in the section drawing, still deferred
+
+[JP 2007-108398 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002007108398A), Fig. 1 (printed p. 19), draws SSP as a line on the nearly flat front face of S17, because D16 = 0. The face hides
+both inner tips. The aberration sheets plot no ray curves. The opening cannot be read from this source.

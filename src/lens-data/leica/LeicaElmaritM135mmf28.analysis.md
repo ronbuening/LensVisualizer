@@ -50,11 +50,11 @@ The thin air gap between L1 and L2 is optically intentional, not merely a mechan
 
 ### L3 — Plano-convex Positive Crown, front element of the cemented member
 
-$n_e = 1.55897$, $\nu_e = 58.3$. Glass: unmatched vintage BaK/SK-class crown. $f = +73.5$ mm.
+$n_e = 1.55897$, $\nu_e = 58.3$. Glass: Schott BaK5 equivalent, a discontinued barium crown. $f = +73.5$ mm.
 
 L3 is the positive crown half of the cemented negative member. Its front surface is the strongly convex $r_5=+0.30417$ surface, and its rear surface is the planar cemented interface $r_6=\infty$. Because the interface is flat in Example 2, L3’s contribution is concentrated at its front surface.
 
-No current Schott glass in the checked catalog matches this e-line pair as cleanly as N-SK16, SF5, or N-SF8 match the other patent glasses. The value lies in the barium-crown / short-flint crown neighborhood, and is best recorded as an unmatched vintage crown or Leitz/Schott special melt rather than forced into a precise catalog identity.
+The catalog curve of Schott BaK5 gives $n_e = 1.55897$, $\nu_e = 58.37$, against the patent's $1.55897 / 58.3$. The patent names no glass, so BaK5 is a catalog equivalent and the production supplier is not established.
 
 ### L4 — Plano-concave Negative Flint, rear element of the cemented member
 
@@ -66,7 +66,7 @@ Together L3 and L4 form the patent’s thick cemented negative meniscus member. 
 
 ### L5 — Rear Positive Meniscus, convex to object
 
-$n_e = 1.69416$, $\nu_e = 30.9$. Glass: explicit unmatched N-SF8 / SF8-class dense flint because the stored prescription uses e-line values rather than d-line `nd`. $f = +154.8$ mm.
+$n_e = 1.69416$, $\nu_e = 30.9$. Glass: Hoya FD8 equivalent, a discontinued SF8-type dense flint; its catalog curve gives $1.69416 / 30.93$. $f = +154.8$ mm.
 
 L5 is the back lens behind the aperture stop. Both radii are positive ($r_8=+0.51413$, $r_9=+1.41901$), so it is a positive meniscus convex toward the object. It adds rear positive power after the negative cemented member and helps set the large back focal distance.
 
@@ -79,9 +79,9 @@ The patent gives e-line values. The data file preserves those values in the `nd`
 | Element(s) | Patent $n_e/\nu_e$ | Closest public catalog context | Assessment |
 |---|---:|---|---|
 | L1, L2 | 1.62303 / 60.1 | Schott N-SK16: $n_e=1.62286$, $\nu_e=60.08$ | Very close optical match; period Leitz literature indicates proprietary Leitz special glass. |
-| L3 | 1.55897 / 58.3 | Between BaK/SK crown families | No clean current-catalog match; recorded as unmatched vintage crown. |
+| L3 | 1.55897 / 58.3 | Schott BaK5: $n_e=1.55897$, $\nu_e=58.37$ | E-line catalog-curve match; production supplier unspecified. |
 | L4 | 1.67764 / 32.0 | Schott SF5: $n_e=1.677639$, $\nu_e=31.971$ | Exact e-line catalog-curve match. |
-| L5 | 1.69416 / 30.9 | Schott N-SF8 e-line class: $n_e=1.69413$, $\nu_e=31.06$ | Confident class match; explicit unmatched for d-line catalog resolution. |
+| L5 | 1.69416 / 30.9 | Hoya FD8: $n_e=1.69416$, $\nu_e=30.93$ | E-line catalog-curve match for the SF8 type; production supplier unspecified. |
 
 The chromatic correction is conventional. There is no ED, fluorite, anomalous-partial-dispersion, or apochromatic glass claim in the patent. The L3–L4 crown/flint pairing supplies a large Abbe contrast, while L5 gives the designer a rear dense-flint balancing element. The flat cemented interface prevents the cemented member from behaving like a compact, self-contained achromat; the color correction is instead spread through the powers of all five elements.
 
@@ -156,7 +156,7 @@ Later secondary sources do not always agree on designer attribution, with some L
 ## Sources / References
 
 - US Patent 3,108,152, “Four Member Objective Lens,” Eugen Hermanni, assigned to Ernst Leitz GmbH; filed December 28, 1960; granted October 22, 1963. Prescription source: Table II and claim 2.
-- SCHOTT, _Optical Glass Pocket Catalog_ (2020), especially the N-SK16, SF5/N-SF5, and N-SF8 optical-property tables.
+- SCHOTT, _Optical Glass Pocket Catalog_ (2020), especially the N-SK16 and SF5/N-SF5 optical-property tables; legacy SCHOTT data for the discontinued BaK5; HOYA catalog data for FD8.
 - Wetzlar Historica Italia, “Elmarit 135mm f/2,8 R,” for the Hermanni attribution and statement that the R optical scheme is identical to the M-system 11829.
 - LENS-DB.COM, “Leitz Canada ELMARIT-M 135mm F/2.8 [I] with OVU,” including the 1963 notice that the first two elements used special glass developed by the Leitz glass research laboratory.
 - Leica Wiki / l-camera-forum and specialist dealer references for production variants, exterior specifications, 12-blade diaphragm reports, close-focus variants, and filter/diameter information.
