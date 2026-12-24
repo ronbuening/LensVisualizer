@@ -22,7 +22,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Iris: the f-numbers give a radius of 9.14 to 9.15 mm throughout the zoom range.
  * Rims: read from Fig. 1. The facing curves of S8/S9 and S22/S23 are drawn until they touch, so their clear radii stop
  * just short of contact and the glass continues as a flat land to the drawn rim. The gap allowance of 0.97 lets S8 pass
- * the telephoto axial beam, which needs 8.53 mm.
+ * the f/5.72 axial beam at the long end, which needs 8.59 mm.
  * Glass: the printed values are kept. HOYA catalog equivalents supply the dispersion curves; no supplier is named.
  */
 const LENS_DATA = {
