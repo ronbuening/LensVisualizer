@@ -18,6 +18,8 @@ Example 5 is a probable match for the PENTAX SMC F MACRO 100mm f/2.8, based on t
 2. The manual gives a 24.5° angle of view. Examples 4 and 5 print 24.5°, the other five print 24.4°, and Example 4 has only eight elements.
 3. Both reach life size without an accessory. The manual gives a closest focus of 0.306 m, and Example 5 calculates to 0.3061 m from subject to image at 1:1.
 
+A collector's list of Pentax designs also ties this patent to the Pentax-F 100 mm macro, with nine elements in eight groups. [Known Pentax Lens Designs and Designers](https://douglasviewfinder.blogspot.com/p/known-pentax-lens-designs-and-designers.html)
+
 Example 2 is nearly the same lens and is not excluded. It shares eleven of Example 5's 17 radii, has the same element count and calculates to 0.3068 m at 1:1. The main difference is the glass and curvature of its cemented pair. No Pentax section of this lens was found, so the two cannot be told apart by their drawings. The online manual is a machine-read copy, and its figures are assigned here by the printed order of the lenses. [Patent, cols. 5–7](https://patents.google.com/patent/US4770516A/en) · [Pentax-F lens manual, specification table, pp. 24–25](https://www.manualslib.com/manual/4199094/Pentax-Smc-Pentax-F-Series.html?page=26)
 
 For the same lens the manual lists an f/32 smallest aperture, a 58 mm filter, a length of 103.5 mm without the mount and a weight of 590 g. [Pentax-F lens manual, p. 25](https://www.manualslib.com/manual/4199094/Pentax-Smc-Pentax-F-Series.html?page=27) Pentax later sold an FA version of the 100mm f/2.8 Macro, and this page describes only the F lens. [LensTip, FA 100mm f/2.8 Macro](https://www.lenstip.com/338-Pentax_smc_FA_100_mm_f_2.8_Macro-lens_specifications.html)
