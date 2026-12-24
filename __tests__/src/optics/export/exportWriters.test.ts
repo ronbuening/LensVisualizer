@@ -4,7 +4,9 @@
  */
 import { describe, expect, it } from "vitest";
 import { num, asciiText, wrapText } from "../../../../src/optics/export/text.js";
-import { exportedLines, exportedTable, singletFile, singletWith, zoomFile } from "./exportFixtures.js";
+import { schottIndex } from "../../../../src/optics/export/dispersionFit.js";
+import { exportGlassCatalog, exportPositions, exportPrescription } from "../../../../src/optics/prescriptionExport.js";
+import { exportedLines, exportedTable, runtimeLens, singletFile, singletWith, zoomFile } from "./exportFixtures.js";
 
 /** Authored radii, gaps and indices survive unchanged; stop, field and focal length are the engine's own numbers. */
 const NUMBER = expect.stringMatching(/^\d+(\.\d+)?$/) as unknown as string;
@@ -82,6 +84,40 @@ describe("export writers", () => {
         DISZ 0
       `),
     );
+  });
+
+  it("writes a glass catalog, and Zemax files that name it", () => {
+    const lens = runtimeLens(file);
+    const [catalog, readme] = exportGlassCatalog(lens);
+    expect(catalog.fileName).toBe("export-singlet.agf");
+    const rows = catalog.text.split("\r\n").slice(0, -1);
+    const words = rows.map((row) => row.split(" "));
+    expect(words.map(([tag]) => tag)).toEqual(["CC", "NM", "GC", "ED", "CD", "TD", "OD", "LD", "IT", "IT"]);
+    const [, name, formula, placeholder, nd, vd, ...flags] = words[1];
+    expect([name, formula, placeholder, ...flags]).toEqual(["LV1", "1", "1", "1", "3", "1"]);
+    expect(Number(nd)).toBeCloseTo(1.5168, 12);
+    expect(Number(vd)).toBeCloseTo(64.17, 1);
+    /* Ten coefficients, of which the Schott formula uses six. */
+    const [a0, a1, a2, a3, a4, a5, ...unused] = words[4].slice(1).map(Number);
+    expect(unused).toEqual([0, 0, 0, 0]);
+    expect(schottIndex([a0, a1, a2, a3, a4, a5], 587.5618)).toBeCloseTo(1.5168, 12);
+    expect(rows.slice(5)).toEqual([
+      "TD 0 0 0 0 0 0 20",
+      "OD -1 -1 -1 -1 -1 -1",
+      "LD 0.435 0.657",
+      "IT 0.435 1 10",
+      "IT 0.657 1 10",
+    ]);
+    expect(readme.text).toContain("Copy export-singlet.agf into OpticStudio's");
+
+    const result = exportPrescription(lens, exportPositions(lens)[0], "zemax", { glassCatalog: true });
+    if (!result.ok) throw new Error("refused");
+    const lines = result.text.split("\r\n");
+    expect(lines).toContain("GCAT export-singlet");
+    expect(lines.filter((line) => line.includes("GLAS "))).toEqual([
+      expect.stringMatching(/^ {2}GLAS LV1 0 0 1\.51\d+ 64\.\d+ 0 0 0 0 0 0$/),
+    ]);
+    expect(result.text).not.toContain("Model glasses");
   });
 
   it("writes CODE V, wavelengths from long to short", () => {

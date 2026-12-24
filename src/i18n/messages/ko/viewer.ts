@@ -164,6 +164,9 @@ export const viewer = {
   "viewer.export.positionHelp": "출처에 실린 위치만 내보내며, 모두 최대 개방입니다.",
   "viewer.export.format": "파일 형식",
   "viewer.export.forZemax": "OpticStudio와 그 파일을 가져올 수 있는 프로그램용",
+  "viewer.export.glassCatalog": "정확한 유리 데이터 포함(.agf)",
+  "viewer.export.glassCatalogHelp":
+    "먼저 OpticStudio에 복사해야 하는 유리 카탈로그가 든 ZIP입니다. 없으면 d선 이외의 굴절률은 OpticStudio의 근삿값입니다.",
   "viewer.export.forProgram": "{program}용",
   "viewer.export.forSpreadsheet": "스프레드시트용. 출처에 실린 모든 위치를 한 표에 담습니다",
   "viewer.export.table": "표",

@@ -1,7 +1,7 @@
 # Prescription Export Plan
 
 Let a reader download a lens prescription from its page and open it in optical design software. The first release is
-built; what is left makes the files exact at every color, joins a zoom's positions, and covers the refused systems.
+built; what is left joins a zoom's positions in one file and covers the refused systems.
 
 - How the export works, format rules and the field-by-field translation: `agent_docs/architecture/prescription-export.md`
 - Prompts, environment and gates for running the stages in cloud sessions: `agent_docs/prescription-export-handoff.md`
@@ -19,13 +19,14 @@ delete this file, the handoff and the materials folder.
 - **The Lens Builder** exports `.data.ts` and JSON. Neither opens in another program.
 - **The writers** are in `src/optics/export/`, behind `src/optics/prescriptionExport.ts`: `exportPositions(lens)` lists
   what can be exported, `exportPrescription(lens, position, format)` gives a named file with note codes or the reason
-  codes for a refusal, and `exportPrescriptionTable(lens)` gives the CSV.
+  codes for a refusal, `exportPrescriptionTable(lens)` gives the CSV, and `exportGlassCatalog(lens)` the glass catalog
+  that makes a `.zmx` exact at every line.
 - **The export link** in the lens title row opens the dialog: one published position, or all of them as a zip.
 - **The audit**, `npm run audit:prescription-export`, writes every published position of every catalog lens and traces the
   files in optiland.
 
-What the audit does not show: **no file has been opened in OpticStudio, CODE V or OSLO.** The `.zmx` rays are compared at
-the d line only. The checker supplies two readers optiland lacks (CODE V private glasses, Zemax extended aspheres), so
+What the audit does not show: **no file has been opened in OpticStudio, CODE V or OSLO.** A `.zmx`
+without its glass catalog is compared at the d line only. The checker supplies two readers optiland lacks (CODE V private glasses, Zemax extended aspheres), so
 those two rest on the vendors' manuals and on this repository's reading of them.
 
 ## Formats
@@ -36,7 +37,7 @@ those two rest on the vendors' manuals and on this repository's reading of them.
 | CODE V `.seq` | CODE V | First release | 1,301; 59 with odd-order aspheres wait for E5 |
 | OSLO `.len` | OSLO | First release | 1,360 |
 | Surface table `.csv` | Any spreadsheet | First release | All, folded and diffractive included |
-| Zemax glass catalog `.agf` | OpticStudio, beside the `.zmx` | E3 | Same as `.zmx` |
+| Zemax glass catalog `.agf` | OpticStudio, beside the `.zmx` | An option of the Zemax download | Same as `.zmx` |
 | optiland Python script | optiland | Not planned; optiland already reads the three above | |
 | PhotonsToPhotos Optical Bench | Its web page | Not offered: the site says the input format is undocumented | |
 
@@ -68,20 +69,6 @@ surface, and `samyang-af-35mm-f2p8-fe`, whose elements state indices at the e li
 ## Stages
 
 Each stage is one pull request, and they are independent of each other.
-
-### E3. Exact glass for Zemax
-
-A `.zmx` model glass is exact at the d line and approximate elsewhere, because OpticStudio rebuilds dispersion from
-three numbers. A companion `.agf` catalog fixes that. A six-term fit to our index curve stays within 6e-7 from 436 to
-656 nm over all 3,187 distinct glasses in the catalog.
-
-- **Files to touch:** new `src/optics/export/agf.ts`; modified `zemax.ts`, the dialog and the audit. The zip writer is
-  `src/utils/storedZip.ts`.
-- **Steps:** fit each glass; write `NM`, `CD` and `LD` records; name the catalog in `GCAT`; offer `.zmx` alone or a zip
-  of `.zmx`, `.agf` and a short text file saying where OpticStudio keeps glass catalogs.
-- **Verification:** optiland reads the pair through `agf_dirs`; indices match ours within 1e-6 at every written line, and
-  rays at F and C match within 1e-4 mm.
-- **Needs first:** one `.zmx` and `.agf` pair opened in OpticStudio.
 
 ### E4. One file for every position
 
