@@ -17,8 +17,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * puts it at 1.5 mm.
  *
  * Semi-diameters are not printed. All are read from Fig. 1 (f = 47.78 mm), whose vertices fit the table within 0.18 mm
- * RMS. S17-S23 use the outer edge of the drawn line, 0.1-0.25 mm outside its center. With them the axial beam
- * passes at about f/2.87.
+ * RMS. S2, S10, S13, S16 and S24 are checked on the larger print of the same figure in DE 1 253 477. S17-S23 use the
+ * outer edge of the drawn line, 0.1-0.25 mm outside its center, and S24 stands 0.1 mm outside its drawn corner. With
+ * them the axial beam passes at about f/2.87. The curve of S10 ends at 10.3 mm, and a flat square to the axis
+ * continues to the edge of L5 (`rimExtensionSd`), as drawn. Its clearance to L6 needs `gapSagFrac` 0.94.
  *
  * Focus: infinity only. The patent prints no close-focus spacings and names no focusing group.
  * Stops: the values after f/2.8 are ordinary marked stops; f/16 is not a documented smallest aperture.
@@ -232,7 +234,7 @@ const LENS_DATA = {
       vd: 59.22,
       indexReference: "e",
       focalLengthMm: 17.53,
-      glass: "K5 (Sumita; nearest catalog row, νe 59.39 against the printed 59.22)",
+      glass: "N-K5 (Schott catalog equivalent; production supplier unspecified)",
       role: "Low-index crown cemented to the strong flint.",
       cemented: "C4",
     },
@@ -251,7 +253,7 @@ const LENS_DATA = {
   ],
   surfaces: [
     { label: "1", R: 480, d: 2.5, sd: 30.9, medium: 1 },
-    { label: "2", R: 64.01, d: 5, sd: 29.1 },
+    { label: "2", R: 64.01, d: 5, sd: 29.6 },
     { label: "3", R: 72.86, d: 8.6, sd: 29.6, medium: 2 },
     { label: "4", R: -1540, d: 0.1, sd: 29.6 },
     { label: "5", R: 89.123, d: 6.8, sd: 29, medium: 3 },
@@ -259,13 +261,13 @@ const LENS_DATA = {
     { label: "7", R: 61.769, d: 5.8, sd: 26.4, medium: 4 },
     { label: "8", R: 205.34, sd: 26.4 },
     { label: "9", R: 129.56, d: 1, sd: 13.1, medium: 5 },
-    { label: "10", R: 15.623, d: 4.5, sd: 10.1 },
+    { label: "10", R: 15.623, d: 4.5, sd: 10.3, rimExtensionSd: 13.1 },
     { label: "11", R: -175.292, d: 2.6, sd: 10.6, medium: 6 },
     { label: "12", R: -39.809, d: 0.8, sd: 10.6, medium: 7 },
-    { label: "13", R: 18.97, d: 3.5, sd: 9.7 },
+    { label: "13", R: 18.97, d: 3.5, sd: 9.9 },
     { label: "14", R: 21.286, d: 2.6, sd: 9.7, medium: 8 },
     { label: "15", R: 44.666, sd: 9.7 },
-    { label: "16", R: -25.484, d: 0.8, sd: 6.6, medium: 9 },
+    { label: "16", R: -25.484, d: 0.8, sd: 6.4, medium: 9 },
     { label: "17", R: 31.851, d: 2.5, sd: 7.1, medium: 10 },
     { label: "18", R: -163.146, sd: 7.1 },
     { label: "19", R: 91.068, d: 3, sd: 7.7, medium: 11 },
@@ -274,7 +276,7 @@ const LENS_DATA = {
     { label: "21", R: 19.246, d: 9, sd: 7.55, medium: 12 },
     { label: "22", R: -12.863, d: 1, sd: 7.55, medium: 13 },
     { label: "23", R: -57.46, d: 1.2, sd: 7.55 },
-    { label: "24", R: -22.224, d: 8, sd: 6.3, medium: 14 },
+    { label: "24", R: -22.224, d: 8, sd: 6, medium: 14 },
     { label: "25", R: 11.06, d: 8, sd: 6.8, medium: 15 },
     { label: "26", R: -40.972, d: 12, sd: 6.8 },
     { label: "27", R: 40.972, d: 8, sd: 7.3, medium: 16 },
@@ -407,6 +409,7 @@ const LENS_DATA = {
     { text: "C4", fromSurface: "24", toSurface: "26" },
   ],
   layout: { yScFill: 0.72 },
+  checks: { gapSagFrac: 0.94 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;

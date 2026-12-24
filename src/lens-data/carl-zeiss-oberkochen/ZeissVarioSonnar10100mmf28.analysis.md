@@ -49,7 +49,7 @@ The three spaces always add up to 49.117 mm. The model keeps these five rows and
 
 The iris stays in the fixed rear group and nothing behind it moves, so one iris opening gives f/2.8 at every focal length. The table reserves 3.0 mm between L11 and L12 as "aperture space". Fig. 1 draws the iris almost in the middle, and the model puts it exactly there.
 
-The patent prints no clear diameters. The model reads them from Fig. 1, which draws the lens at 47.78 mm. At full aperture these edges pass about 34% of the pupil to the corner of the frame at 10.59 mm, and 44% to 47% at the other printed settings.
+The patent prints no clear diameters. The model reads them from Fig. 1, which draws the lens at 47.78 mm. At full aperture these edges pass about 41% of the pupil to the corner of the frame at 10.59 mm, and 43% to 46% at the other printed settings.
 
 ## Element-by-Element Analysis
 
@@ -78,7 +78,7 @@ L4 completes the positive power of the front group. Dividing that power among th
 
 ne = 1.71616, νe = 53.61. Glass equivalent N-LAK8 (Schott). f = −24.90 mm.
 
-L5 leads the moving group B. Its deep rear face, 15.623 mm in radius, does most of the work. At the short end its 10.1 mm clear radius and the edge of L16 are the two limits that cut the beam to the corner of the frame.
+L5 leads the moving group B. Its deep rear face, 15.623 mm in radius, does most of the work. At the short end its 10.3 mm clear radius and the edge of L16 are the two main limits that cut the beam to the corner of the frame. Outside that radius Fig. 1 draws a flat ring, square to the axis, out to the edge of the element.
 
 ### L6 and L7 — Cemented Negative Doublet
 
@@ -116,7 +116,7 @@ Behind the iris stands the strongest positive element of the lens, 9 mm thick, w
 ### L14 and L15 — Cemented Negative Doublet
 
 - L14, biconcave negative: ne = 1.72311, νe = 29.29. Glass equivalent SF1 (Schott). f = −9.28 mm.
-- L15, biconvex positive: ne = 1.52458, νe = 59.22. Glass close to K5 (Sumita). f = +17.53 mm.
+- L15, biconvex positive: ne = 1.52458, νe = 59.22. Glass equivalent N-K5 (Schott), standing in for the older K5. f = +17.53 mm.
 
 L14 is the strongest element in the lens. This flint supplies the negative power of the rear group and corrects the color of its four crown positives. The cemented face at 11.06 mm radius has an index step of 0.20 and a large difference in Abbe number. The doublet has a focal length of −28.66 mm, and the 12 mm air space behind it lets the oblique beams move away from the axis before the last element.
 
@@ -138,9 +138,9 @@ The 16 elements use seven glasses. The patent prints no names. The labels below 
 | 1.71616 / 53.61 | N-LAK8 (Schott) | L5, L7, L9 | Lanthanum crown negatives |
 | 1.72311 / 29.29 | SF1 (Schott) | L10, L14 | Flint of groups C and D |
 | 1.57088 / 62.85 | PCD2 (Hoya) | L13 | Thin cemented crown |
-| 1.52458 / 59.22 | K5 (Sumita), νe 59.39 | L15 | Low-index crown |
+| 1.52458 / 59.22 | N-K5 (Schott) | L15 | Low-index crown |
 
-The first six agree with the printed pair within 0.00003 in ne and 0.1 in νe. For L15 the index agrees and the Abbe number differs by 0.17. The equivalents do not establish which works made the production glass.
+All seven agree with the printed pair within 0.00003 in ne and 0.1 in νe. N-K5 is Schott's later version of K5 and stands in here for the older glass. The equivalents do not show which glasses Zeiss used or which works made them.
 
 The palette shows the color strategy. Each of the four groups pairs crown and flint so that its own positive and negative contributions roughly cancel. A zoom whose groups move against each other needs this, because color left in one group would change with the focal length. No element has the high Abbe number of an extra-low-dispersion glass.
 
