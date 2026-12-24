@@ -20,9 +20,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * The patent neither draws nor tabulates the iris. Its position, 1.25 mm ahead of S10, is inferred from the uncredited
  * section, and it moves with group III. The printed D9 is the sum of D9 here and that 1.25 mm.
- * Clear radii are measured on Fig. 1, the wide-angle section (+/-0.25 mm). L3 and the L4-L5 pair have square edges, as
- * drawn. The facing corners of L3 and L4 almost meet in the figure: S6 and S7 fill 90.8% of their air space at the edge
- * of L3, which needs checks.gapSagFrac 0.91. A gap of 0.21 mm remains there.
+ * Clear radii are measured on Fig. 1, the wide-angle section (+/-0.25 mm). S9 alone is 0.06 mm above its drawn edge, to
+ * pass the f/5.6 beam at 195 mm. L3 and the L4-L5 pair have square edges, as drawn. The facing corners of L3 and L4
+ * almost meet in the figure: S6 and S7 fill 90.8% of their air space at the edge of L3, which needs checks.gapSagFrac
+ * 0.91. A gap of 0.21 mm remains there.
  */
 const LENS_DATA = {
   schema: 2,

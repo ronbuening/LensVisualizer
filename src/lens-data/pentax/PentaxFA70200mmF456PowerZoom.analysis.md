@@ -23,7 +23,7 @@ The section drawing is uncredited and small, and it does not match Example 1 thr
 
 The other four examples fit less well. Example 5 is the nearest, at 0.35 mm RMS over the same 14 surfaces, and shows a similar mismatch at the rear. Examples 2 and 3 cement different pairs of elements.
 
-The lens is listed as introduced in 1991. It takes a 49 mm filter and has a nine-blade diaphragm. The smallest aperture is f/32 at the wide end and f/45 at telephoto, and the closest focus is 1.1 m. [Pentax manual, pp. 12 and 35](https://allphotolenses.com/public/files/pdfs/3ee0d46a6dba0477fce85c4aff2e2b16.pdf) · [Year and blade count, All About Photographic Lenses](https://allphotolenses.com/lenses/item/c_2005.html)
+The lens takes a 49 mm filter. Its smallest aperture is f/32 at the wide end and f/45 at telephoto, and its closest focus is 1.1 m. [Pentax manual, pp. 12 and 35](https://allphotolenses.com/public/files/pdfs/3ee0d46a6dba0477fce85c4aff2e2b16.pdf) The year 1991 and the nine diaphragm blades come from an independent lens database, because the manual gives neither. [All About Photographic Lenses](https://allphotolenses.com/lenses/item/c_2005.html)
 
 ## Optical Architecture
 
@@ -113,16 +113,16 @@ The travel needed for one subject distance changes by only 0.6 mm between the zo
 
 The patent states seven conditions and lists the values for each example. Example 1 satisfies all seven. The values recalculated from its prescription round to the printed ones.
 
-| Condition                                                | Required range | Example 1 |
-| -------------------------------------------------------- | -------------- | --------: |
-| (1) $\bar{n}_{\text{IIIap}}$                             | < 1.6          |   1.51633 |
+| Condition                                                  | Required range | Example 1 |
+| ---------------------------------------------------------- | -------------- | --------: |
+| (1) $\bar{n}_{\text{IIIap}}$                               | < 1.6          |   1.51633 |
 | (2) $\lvert \Delta D_{\text{I-II}} / f_{\text{II}} \rvert$ | 0.8 to 1.2     |     0.918 |
-| (3) $r_2 / r_3$                                          | 0.8 to 1.0     |     0.959 |
-| (4) $r_3 / f_{\text{I}}$                                 | 0.3 to 0.5     |     0.372 |
-| (5) $\bar{n}_{\text{II}}$                                | > 1.65         |     1.733 |
-| (6) $\nu_{\text{IIp}}$                                   | < 35           |      25.4 |
-| (6) $\nu_{\text{IIn}}$                                   | > 50           |      55.5 |
-| (7) $f_{\text{IIIa}} / f_{\text{III}}$                   | 1.0 to 1.4     |     1.187 |
+| (3) $r_2 / r_3$                                            | 0.8 to 1.0     |     0.959 |
+| (4) $r_3 / f_{\text{I}}$                                   | 0.3 to 0.5     |     0.372 |
+| (5) $\bar{n}_{\text{II}}$                                  | > 1.65         |     1.733 |
+| (6) $\nu_{\text{IIp}}$                                     | < 35           |      25.4 |
+| (6) $\nu_{\text{IIn}}$                                     | > 50           |      55.5 |
+| (7) $f_{\text{IIIa}} / f_{\text{III}}$                     | 1.0 to 1.4     |     1.187 |
 
 - (1) limits the average index of the positive elements in unit IIIa, L6 and L7, so that inexpensive crown glass can be used.
 - (2) compares the change in the gap between groups I and II during zooming with the focal length of group II. It secures the zoom ratio without making the lens long or group II too strong.
