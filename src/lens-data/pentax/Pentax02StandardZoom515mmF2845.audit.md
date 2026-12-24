@@ -34,3 +34,10 @@ Patent: US 8,824,059 B2, Numerical Embodiment 1
 - Paraxial check against the previous data: EFL and defocus identical at all three zoom stations and both focus
   keyframes; the constrained close pairs and source-quoted 0.3 m MFD are unchanged. Physical track grows by 0.341 mm,
   2 × 0.500 (1 − 1/1.51633).
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US8824059.pdf`, Example 1, PDF page 36.
+- The source tabulates all three infinity states. The focal lengths match (5.14 / 10 / 14.83 mm).
+- The zoom gaps after S7, S9 and S17A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

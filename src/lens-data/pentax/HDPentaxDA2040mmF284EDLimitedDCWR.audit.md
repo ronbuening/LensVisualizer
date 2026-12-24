@@ -48,3 +48,11 @@ opening.
 [JP 2015-011156 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP002015011156A), Figs. 3 and 6
 (printed p. 18), draws every curve across the full axis at all eight image heights up to 14.24 mm. The plots omit vignetting, so
 they give S19 no size. It stays omitted.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2015011156A.pdf`, Numerical Example 1, PDF page 10.
+- The source tabulates all three infinity states. The focal lengths match (20.6 / 30 / 39 mm).
+- The zoom gap after S6 matches the print at every station.
+- The gap after S18 is the sum of two printed rows.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
