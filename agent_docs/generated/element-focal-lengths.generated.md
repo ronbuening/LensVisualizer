@@ -11982,7 +11982,6 @@ Sorted by absolute percentage difference, largest first.
 | [FUJIFILM FUJINON XF 8-16mm f/2.8 R LM WR](../../src/lens-data/fujifilm/FujifilmFujinonXf816mmf28RLMWR.data.ts) | L11 | Negative Meniscus | -71.65 | -71.65 | 0.00 | 0.00% | — |
 | [CANON EF 100mm f/2 USM](../../src/lens-data/canon/CanonEF100mmf2USM.data.ts) | L7 | Negative Meniscus | -119.53 | -119.53 | 0.00 | 0.00% | — |
 | [NIKON ZOOM-NIKKOR 28-45mm f/4.5](../../src/lens-data/nikon/NikonZoomNikkor2845mmf45.data.ts) | L2 | Positive Meniscus | 96.71 | 96.71 | 0.00 | 0.00% | — |
-| [PENTAX SMC M 120mm f/2.8](../../src/lens-data/pentax/PentaxM120mmf28.data.ts) | L4 | Positive Meniscus | 99.99 | 99.99 | 0.00 | 0.00% | — |
 | [VOIGTLÄNDER COLOR-HELIAR 105mm f/3.5 (Voigtländer Bessa II)](../../src/lens-data/voigtlander/VoigtlanderColorHeliar105mmf35.data.ts) | L5 | Biconvex Positive | 31.42 | 31.42 | 0.00 | 0.00% | — |
 | [FUJIFILM FUJINON XF 8-16mm f/2.8 R LM WR](../../src/lens-data/fujifilm/FujifilmFujinonXf816mmf28RLMWR.data.ts) | L14 | Biconcave Negative | -38.10 | -38.10 | 0.00 | 0.00% | — |
 | [LAOWA 90mm f/2.8 2× Ultra Macro APO](../../src/lens-data/laowa/Laowa90mmf28UltraMacroAPO.data.ts) | L1 | Positive Meniscus | 624.74 | 624.74 | 0.00 | 0.00% | — |
@@ -12837,6 +12836,7 @@ Sorted by absolute percentage difference, largest first.
 | [ZEISS OTUS ML 85mm f/1.4](../../src/lens-data/carl-zeiss-oberkochen/ZeissOtusML85mmf14.data.ts) | L6f | Positive Meniscus | 101.02 | 101.02 | 0.00 | 0.00% | — |
 | [VOIGTLÄNDER NOKTON 23mm f/1.2 Aspherical X-Mount](../../src/lens-data/voigtlander/VoigtlanderNokton23mmf12X.data.ts) | L2f | Negative Meniscus | -101.12 | -101.12 | 0.00 | 0.00% | — |
 | [CANON EF 400mm f/4 DO IS USM](../../src/lens-data/canon/CanonEF400mmf4DOISUSM.data.ts) | L5 | Positive Meniscus | 202.34 | 202.34 | 0.00 | 0.00% | — |
+| [PENTAX SMC M 120mm f/2.8](../../src/lens-data/pentax/PentaxM120mmf28.data.ts) | L4 | Positive Meniscus | 101.21 | 101.21 | 0.00 | 0.00% | — |
 | [P. ANGÉNIEUX RETROFOCUS TYPE R1 35mm f/2.5](../../src/lens-data/angenieux/AngenieuxRetrofocusR135mmf25.data.ts) | L2 | Biconvex Positive | 50.62 | 50.62 | 0.00 | 0.00% | — |
 | [LEICA SUMMICRON-C 40mm f/2](../../src/lens-data/leica/LeicaSummicronC40mmf2.data.ts) | L1 | Positive Meniscus | 50.63 | 50.63 | 0.00 | 0.00% | — |
 | [KONICA HEXANON AR 21mm f/2.8](../../src/lens-data/konica/KonicaHexanonAR21mmf28.data.ts) | L2 | Negative Meniscus | -25.33 | -25.33 | 0.00 | 0.00% | — |
