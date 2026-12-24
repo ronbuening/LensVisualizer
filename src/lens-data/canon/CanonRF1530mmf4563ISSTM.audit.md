@@ -79,3 +79,10 @@ Private proof confirms canonical deep equality after excluding only glass labels
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/EP4174551A1.pdf`, Numerical Embodiment 2, PDF page 11.
+- The source tabulates all three infinity states. The focal lengths match (15.45 / 20.53 / 29.15 mm).
+- The zoom gaps after S8, S19, S21 and S23A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

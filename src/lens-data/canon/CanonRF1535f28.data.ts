@@ -366,9 +366,9 @@ const LENS_DATA = {
     // (moved from zoomPositions) ─── Zoom ───────────────────────────────────────────────────────────────────
     // (moved from zoomStopSemiDiameters) ─── Rendering & layout ────────────────────────────────────────────────────
     stations: [
-      { focalLengthMm: 15.45, stopSemiDiameter: 8.26, label: "15.45 mm" },
-      { focalLengthMm: 24.0, stopSemiDiameter: 10.465 },
-      { focalLengthMm: 33.95, stopSemiDiameter: 13.325, label: "33.95 mm" },
+      { focalLengthMm: 15.45, stopSemiDiameter: 8.26, published: true, label: "15.45 mm" },
+      { focalLengthMm: 24.0, stopSemiDiameter: 10.465, published: true },
+      { focalLengthMm: 33.95, stopSemiDiameter: 13.325, published: true, label: "33.95 mm" },
     ],
   },
 
