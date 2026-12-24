@@ -44,11 +44,13 @@ With the iris fully open, the corner beam at 21.6 mm image height keeps about 69
 
 ## Product Identification
 
-The link to the AF Zoom-Nikkor 75-300mm f/4.5-5.6 is probable. No Nikon section drawing was available to compare.
+The link to the AF Zoom-Nikkor 75-300mm f/4.5-5.6 is strong. Nikon's own assembly drawing gives Example 1's wide-end back focus to three decimals, which no other example shares.
 
+- The drawing is Fig. 2, "Construction of the Lens" (組立図), in Nikon's repair manual JAA73801-R.3266. It states a back focus of 48.414 mm at the 75 mm setting. Example 1 prints 48.4141 mm at the wide end, while Examples 2 to 6 print 47.4174, 47.7489, 48.0996, 49.4123 and 48.6671 mm. [Repair manual, p. 17](https://www.manualslib.com/manual/4225723/Nikon-Af-Zoom-Nikkor-75-300mm-F-4-5-5-6.html?page=17)
+- The same drawing shows a single front element followed by a cemented pair, a cemented pair opening the second group, and five separate elements behind the iris. At the scale of its 163.5 mm body length the front element is roughly 53 mm across, in rough agreement with the 53.0 mm clear diameter taken from the patent's Fig. 1. The remaining surfaces were not measured from the drawing.
 - The marked range and speed, the 13 elements in 11 groups and the field of 31°40′–8°10′ agree with the patent's 76.5–293 mm, f/4.4–5.6 and 32.2°–8.2°. The patent was filed 17 months before the lens appeared in February 1989 and addresses autofocus cameras. [MIR](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF75300mm/index.htm)
 - Nikon's exploded parts drawing JAA73801-R.3266.B, dated October 18, 1995, shows a single front element followed by a cemented pair. The front member of that pair is thickest at its centre and the rear member is thickest at its edge, so the positive element comes first. The following pair has the same order, and five separate elements stand behind the iris. Examples 1 and 2 have this arrangement. Examples 4 and 5 put the negative member first in both pairs, and Examples 3 and 6 have 13 elements in 10 groups. [Drawing](http://allphotolenses.com/public/files/pdfs/2469fc4fe973bea29f3edfcc0b24a1f2.PDF) · [allphotolenses.com, item c_668](https://allphotolenses.com/lenses/item/c_668.html)
-- Example 2 is nearly the same lens and is not excluded. Table 2 repeats four radii of Table 1 exactly. The other radii of G1 and G2 differ by less than 0.4%, apart from the nearly flat rear face of L23 at about 4%. Example 1 is used as the first of the two.
+- Example 2 is nearly the same lens, but its wide-end back focus is 1.00 mm shorter than the figure on Nikon's drawing. Table 2 repeats four radii of Table 1 exactly. The other radii of G1 and G2 differ by less than 0.4%, apart from the nearly flat rear face of L23 at about 4%.
 - The parts drawing calls for nine blades. The f/32 minimum aperture, 62 mm filter, 3 m autofocus limit and 1.5 m macro limit come from MIR. Nikon's repair manual shows the same aperture scale and filter size. [Repair manual, p. 4](https://www.manualslib.com/manual/4225723/Nikon-Af-Zoom-Nikkor-75-300mm-F-4-5-5-6.html?page=4)
 
 ## Corrections, 2026-12-24
@@ -65,7 +67,6 @@ The prescription in Table 1 is reproduced as printed.
 
 ## Remaining Questions
 
-- The production prescription is not confirmed. The repair manual has a figure titled "Construction of the Lens" (p. 17) that could not be viewed. It might separate Example 1 from Example 2.
 - The glass of L21 is unidentified, and its dispersion follows the Abbe number alone. At the tele end the calculated g-line focus lies about 0.70 mm behind the d-line focus, against about 0.47 mm in Fig. 2. At the wide end the values are about 0.11 and 0.05 mm.
 - The upper side of the tele beam passes 0.92 of the pupil radius at 21.6 mm, against 0.80 in Fig. 2. A mechanical stop that the patent does not show could account for the difference.
 - At 293 mm and 1.5 m the edges of G1 limit the axial beam to about 81% of the light that the open iris would accept, or about f/6.1 on the image side. The clear radii are not enlarged for this calculated state.

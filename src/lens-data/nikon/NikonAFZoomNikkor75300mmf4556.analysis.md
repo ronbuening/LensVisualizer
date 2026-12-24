@@ -10,14 +10,15 @@
 **Published:** March 23, 1989\
 **Example details:** 実施例1, Table 1 (p. 7), Tables 7 and 8, Figs. 1 and 2
 
-Example 1 is a probable match for the AF Zoom-Nikkor 75–300 mm f/4.5–5.6, introduced in February 1989. The patent was filed 17 months earlier. No Nikon section drawing was available to compare, so the match rests on the points below, and Example 2 is not excluded. [Patent](https://patents.google.com/patent/JPS6478210A/en) · [MIR, AF Zoom-Nikkor 75–300 mm](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF75300mm/index.htm)
+Example 1 is a strong match for the AF Zoom-Nikkor 75–300 mm f/4.5–5.6, introduced in February 1989. The patent was filed 17 months earlier. Nikon's own assembly drawing gives the back focus of Example 1 at the wide end to three decimals, and no other example shares it. [Patent](https://patents.google.com/patent/JPS6478210A/en) · [Nikon assembly drawing](https://www.manualslib.com/manual/4225723/Nikon-Af-Zoom-Nikkor-75-300mm-F-4-5-5-6.html?page=17) · [MIR, AF Zoom-Nikkor 75–300 mm](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF75300mm/index.htm)
 
-1. **Specification.** The patent gives 76.5–293 mm at f/4.4–5.6 with a full field of 32.2°–8.2°. Nikon's lens is marked 75–300 mm f/4.5–5.6 and covers 31°40′–8°10′.
-2. **Element count.** Nikon's lens has 13 elements in 11 groups. Examples 1, 2, 4 and 5 have that count. Examples 3 and 6 cement L41 to L42 and have 10 groups.
-3. **Front groups.** Nikon's exploded parts drawing shows a single front element followed by a cemented pair with its positive member in front. The next pair also starts with its positive member. Examples 1 and 2 have both pairs in that order, while Examples 4 and 5 put the negative member first. [Nikon parts sheet JAA73801-R.3266.B](http://allphotolenses.com/public/files/pdfs/2469fc4fe973bea29f3edfcc0b24a1f2.PDF)
-4. **Purpose.** The patent describes a zoom of 3 to 4 times range for autofocus single-lens reflex cameras. It limits the movement of the exit pupil because a large shift disturbs the camera's distance measurement.
+1. **Back focus.** The assembly drawing in Nikon's repair manual states 48.414 mm at the 75 mm setting. Example 1 prints 48.4141 mm at its wide end. Examples 2 to 6 print 47.4174, 47.7489, 48.0996, 49.4123 and 48.6671 mm. [Nikon assembly drawing, Fig. 2](https://www.manualslib.com/manual/4225723/Nikon-Af-Zoom-Nikkor-75-300mm-F-4-5-5-6.html?page=17)
+2. **Specification.** The patent gives 76.5–293 mm at f/4.4–5.6 with a full field of 32.2°–8.2°. Nikon's lens is marked 75–300 mm f/4.5–5.6 and covers 31°40′–8°10′.
+3. **Element count.** Nikon's lens has 13 elements in 11 groups. Examples 1, 2, 4 and 5 have that count. Examples 3 and 6 cement L41 to L42 and have 10 groups.
+4. **Element arrangement.** The assembly drawing shows a single front element followed by a cemented pair, another cemented pair at the front of the second group, and five separate elements behind the iris. Nikon's exploded parts drawing agrees and shows the positive member in front in both pairs. Examples 1 and 2 have both pairs in that order, while Examples 4 and 5 put the negative member first. [Nikon parts sheet JAA73801-R.3266.B](http://allphotolenses.com/public/files/pdfs/2469fc4fe973bea29f3edfcc0b24a1f2.PDF)
+5. **Purpose.** The patent describes a zoom of 3 to 4 times range for autofocus single-lens reflex cameras. It limits the movement of the exit pupil because a large shift disturbs the camera's distance measurement.
 
-Example 2 has nearly the same front group as Example 1. It uses different glass in L21, L32 and four of the five elements of G4, with slightly different curvatures. The parts drawing is a perspective view without dimensions and cannot tell the two apart.
+Example 2 has nearly the same front group as Example 1. It uses different glass in L21, L32 and four of the five elements of G4, with slightly different curvatures. Its wide-end back focus is 1.00 mm shorter than the figure on Nikon's drawing. The front element in that drawing is roughly 53 mm across, in rough agreement with Fig. 1 of the patent. The other surfaces were not measured from Nikon's drawing.
 
 ## Optical Architecture
 
@@ -184,6 +185,6 @@ The patent states thirteen conditions, nine of them in the claims. All concern G
 - Yoshinari Hamanishi, _Telephoto Zoom Lens_, JP S64-78210 A, Tables 1, 7 and 8, Figs. 1 and 2. [Publication](https://patents.google.com/patent/JPS6478210A/en)
 - MIR, _AF Zoom-Nikkor 75–300mm f/4.5–5.6S_, for the dates, field, focus limits, aperture range, filter and weight. [Page](https://www.mir.com.my/rb/photography/companies/nikon/nikkoresources/AFNikkor/AF75300mm/index.htm)
 - Nikon, _AF 75–300mm f/4.5–5.6_, exploded drawing JAA73801-R.3266.B, October 18, 1995, for the element arrangement and nine diaphragm blades. [Drawing](http://allphotolenses.com/public/files/pdfs/2469fc4fe973bea29f3edfcc0b24a1f2.PDF)
-- Nikon, _AF Zoom-Nikkor 75–300mm f/4.5–5.6 Repair Manual_, 1989, for the aperture scale, filter and reproduction ratio. [Specifications, p. 4](https://www.manualslib.com/manual/4225723/Nikon-Af-Zoom-Nikkor-75-300mm-F-4-5-5-6.html?page=4)
+- Nikon, _AF Zoom-Nikkor 75–300mm f/4.5–5.6 Repair Manual_, 1989, JAA73801-R.3266, for the back focus, element arrangement, aperture scale, filter and reproduction ratio. [Specifications, p. 4](https://www.manualslib.com/manual/4225723/Nikon-Af-Zoom-Nikkor-75-300mm-F-4-5-5-6.html?page=4) · [Assembly drawing, Fig. 2, p. 17](https://www.manualslib.com/manual/4225723/Nikon-Af-Zoom-Nikkor-75-300mm-F-4-5-5-6.html?page=17)
 - allphotolenses.com, _Nikon AF Nikkor 75–300 mm f/4.5–5.6_, for the element count, blades and dates. [Page](https://allphotolenses.com/lenses/item/c_668.html)
 - Richard Haw, _Repair: AF Zoom-Nikkor 75–300mm f/4.5–5.6_, for the turning front and the 1.5 m limit. [Page](https://richardhaw.com/2021/02/04/repair-af-zoom-nikkor-75-300mm-f-4-5-5-6/)

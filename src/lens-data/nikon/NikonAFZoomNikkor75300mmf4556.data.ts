@@ -2,8 +2,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * JP S64-78210 A, Example 1 (Table 1, Fig. 1), at the printed scale. Yoshinari Hamanishi for Nikon, filed in 1987.
- * The link to the AF Zoom-Nikkor 75-300mm f/4.5-5.6 is probable. No Nikon section drawing was available to compare, and
- * Example 2 of the same patent is nearly the same lens and is not excluded.
+ * The link to the AF Zoom-Nikkor 75-300mm f/4.5-5.6 is strong. Nikon's assembly drawing (repair manual JAA73801-R.3266,
+ * Fig. 2) gives a back focus of 48.414 mm at the 75 mm setting. Example 1 prints 48.4141 mm, and no other example of
+ * the patent shares that value.
  *
  * Printed: every radius, thickness, index and Abbe number, and the spacings and back focus at 76.5, 150 and 293 mm.
  * The printed d14 (S14 to S15) is divided at the iris, whose last 1.5 mm to S15 is fixed.
