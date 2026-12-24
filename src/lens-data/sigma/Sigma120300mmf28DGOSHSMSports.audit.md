@@ -72,7 +72,7 @@ No printed radius, spacing, glass value, clear radius or back focus was changed.
 
 2026-12-24 rim and glass review:
 
-- Fig. 11 was measured again at 7.557 px/mm, a scale fitted to 36 vertices with a residual of 0.05 mm RMS. The drawn arcs follow the printed radii at the same scale across the axis. The edge heights read to about 0.1 mm.
+- Fig. 11 was measured again, at a scale fitted to 36 vertices with a residual of 0.05 mm RMS. The drawn arcs follow the printed radii at the same scale across the axis. The edge heights read to about 0.1 mm.
 - Flat lands were added at S2 (to 50.1 mm), S6 (48.324), S9 (29.97), S11 (25.81), S13 (24.545), S14 (24.327), S22 (26.713), S24 (22.547), S27 (18.751), S30 (16.313), S33 (15.253) and S34 (14.687). Each squares the edge of its element, as drawn. S6, S22 and S30 are so nearly plane that the drawn arc and a flat cannot be told apart.
 - All printed clear radii are unchanged. The corner beam fills 48.2%, 50.2% and 35.9% of the iris at the three printed focal lengths, the same as before, and no field angle loses light.
 - The more strongly curved convex faces keep their printed radii without lands, because the figure continues their curves to the glass edge.
