@@ -356,7 +356,7 @@ const LENS_DATA = {
         "Not listed in WO 2014/007298 A1. Inferred from the field curves of Fig. 4 and taken from Sony's plate in JP 2012-242690 A, Example 2 (2.0 mm, nd 1.5168, νd 64.2).",
     },
   ],
-  aperture: { nominalFNumber: 4.1, fStops: [4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7, bladeRoundedness: 1 },
+  aperture: { nominalFNumber: 4.1, fStops: [4.1, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7, bladeRoundedness: 1 },
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "7" },
     { text: "G2", fromSurface: "8", toSurface: "13" },

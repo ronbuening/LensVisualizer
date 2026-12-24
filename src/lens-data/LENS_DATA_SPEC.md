@@ -87,10 +87,11 @@ and log format.
 **Do not include:**
 
 - **Optional front or mid-lens filters**: accessory UV, ND, polarizing or protection plates mounted ahead of or inside
-  the lens, and any plate the source does not list (required drop-in filters are included; see above). A listed filter
-  that the source itself calls optional, removable or free to sit elsewhere is also left out, as several fisheye
-  patents do: keep its air-equivalent spacing (gap before + t/n + gap after) where it stood, so the published
-  first-order values hold, and quote the source's wording in the file header and the `*.audit.md` sidecar.
+  the lens, and any plate the source does not list (required drop-in filters are included; see above.
+  [Rear Plates](#rear-plates) allows one exception, approved lens by lens). A listed filter that the source itself calls
+  optional, removable or free to sit elsewhere is also left out, as several fisheye patents do: keep its air-equivalent
+  spacing (gap before + t/n + gap after) where it stood, so the published first-order values hold, and quote the
+  source's wording in the file header and the `*.audit.md` sidecar.
 - **Dummy / flare-cutter planes**: source-table bookkeeping surfaces that do not change medium and are not active
   blockers in the modeled path.
 - **Mechanical components**: focus motors, aperture blades (mechanical detail), barrel, mounts.
@@ -104,8 +105,9 @@ does not.
 Older files may fold a listed rear plate into the last air gap as the air-equivalent distance (gap before + t/n + gap
 after). New work uses `rearPlates` with source-backed physical gaps and glass values. Where usable plate data is
 missing or the path is unsupported, keep the documented omission and any source-backed spacing conversion; do not
-invent plate parameters. An air-equivalent replacement preserves paraxial propagation, not higher-order or chromatic
-behavior; see [`Omitted Sensor Optics`](../../agent_docs/architecture/optics-engine.md#omitted-sensor-optics).
+invent plate parameters outside the exception in [Rear Plates](#rear-plates). An air-equivalent replacement preserves
+paraxial propagation, not higher-order or chromatic behavior; see
+[`Omitted Sensor Optics`](../../agent_docs/architecture/optics-engine.md#omitted-sensor-optics).
 
 ## File Shape
 

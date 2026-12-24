@@ -72,14 +72,14 @@ Pentax gives the diaphragm as rounded with seven blades, the smallest aperture a
 The prescription and the image plane were already as printed and are unchanged. The earlier model differed as follows:
 
 - **Source.** It cited the later grant, US 8,514,496 B2, and its later assignee. The tables were read from the 2012 application, so the application and Hoya Corporation are now given.
-- **Rims.** The radii were estimates. The radius at S8 was 11.2 mm, although Fig. 34 ends the curve at 8.47 mm. All radii now follow the figure.
+- **Rims.** The radii were estimates. The radius at S8 was 11.2 mm, although Fig. 34 ends the curve at 8.47 mm. All radii were first set to the figure; those of G2 were widened later (below).
 - **Zoom rows.** It had 65 positions, and its calculated G3–G4 gap reversed direction twice. The present 26 rows open or close each gap steadily and move every group only toward the subject.
 - **Focus.** It was limited to infinity. The calculated movement of G2 to 0.4 m has been added.
 - **Aperture.** The smallest aperture was f/22 at every zoom position. It is now f/22 at the wide end and f/38 at telephoto, as Pentax states, and the diaphragm is marked as rounded.
 - **Names.** The product name, element descriptions and glass labels are now in plain form, with the resin layer counted as part of L21.
 - 2026-12-24 review:
   - **Glass equivalents.** L11 and L23 changed from Hoya FDS90 to Ohara S-TIH53, L13 and L24 from TAF1 to S-LAH66, L21 and L22 from TAFD5F to S-LAH55, L33 from BAFD7 to S-BAH27, L41 from FCD1 to S-FPL51, and L43 from M-BACD5N to L-BAL35. Both sets match the printed nd and νd, but only the Ohara set follows the g-line curves in the patent's plots.
-  - **Edges of G2.** S6A to S14 are 0.07 to 0.23 mm larger than drawn, because the lateral aberration plots show a wider beam at the wide end than the drawn edges pass. Light in the corner rises from 47% to 54% at 18.6 mm and from 59% to 62% at 20.2 mm. From 21.9 mm upward it is unchanged.
+  - **Edges of G2.** S6A to S14 are 0.07 to 0.23 mm larger than drawn, because the lateral aberration plots show a wider beam at the wide end than the drawn edges pass. Light in the corner rises from 47% to 54% at 18.6 mm and from 59% to 62% at 20.2 mm. From 21.9 mm upward it is unchanged. The clear radii now rest on two kinds of evidence, the section and the plots, so `source.sdSource` is no longer declared.
 
 ## Remaining Questions
 

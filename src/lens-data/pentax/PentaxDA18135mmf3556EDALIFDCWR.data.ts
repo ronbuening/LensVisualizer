@@ -57,7 +57,6 @@ const LENS_DATA = {
     patentYear: 2012,
     authors: ["Koji Kato"],
     assignees: ["Hoya Corporation"],
-    sdSource: "figure-measured",
   },
 
   elements: [
