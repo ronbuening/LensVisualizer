@@ -16,3 +16,10 @@ The existing catalog already contains these curves. Supplier identity remains un
 Live localhost review confirms the authored wide/middle/long order and stationary G4. G1 reverses after the middle station; G2/G3 move objectward. This checks the supplied spacing table, not the missing original Example 17 figure. SDs remain unchanged pending that exact PDF. A changing inferred iris follows the supplied source f-number sequence. L21/L22/L24 receive inferred APD colors supported independently by compatible catalog curves, without upgrading them to patent-verified APD flags.
 
 The 101-position zoom sweep at three focus settings reports zero hidden surface trimming (303 states). Focus remains disabled because numerical finite-focus prescriptions are absent. The assignee uses the existing Fujifilm Corporation identity; historical Fuji entities are kept separate.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/WO_2024057734_A1.pdf`, Example 17, PDF page 100.
+- The source tabulates all three infinity states. The focal lengths match (16.49 / 31.51 / 48.57 mm).
+- The zoom gaps after S6, S17A and S19A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
