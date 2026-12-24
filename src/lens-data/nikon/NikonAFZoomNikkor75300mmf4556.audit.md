@@ -1,0 +1,45 @@
+# Nikon AF75–300 E1 — provisional infinity reference
+
+Qualified scope: one source-associated provisional infinity model, not a confirmed exact factory prescription. Signed76.5/150/293mm anchors retained. No3m normal-focus or1.5m macro coverage. No public changes or worker-side package delivery;9a.m.Eastern delivery hold remains.
+
+## Source and attribution boundary
+
+Original complete16-page JPO gazette was retrieved from the parent-verified private packet1U1N9g764kaanE0klYuJjAoVTxAYOy1hA,1,215,291bytes, SHAcbe8aeece0db01f8e9f08ffb3809f5eca97a2cb804543d26912a044fb251ed6a. CRC and all8payload hashes passed locally. Table1 p7 and original Fig1/2 were visually inspected. Printed 特開昭64-78210 is preserved as JP S64-78210 A / JPS6478210A, also indexed JP1989-078210. No era-number repair or cross-example borrowing. Authorship was not transcribed; original source is retained, with no invented author name.
+
+PTP gives exact E1 association. Parent independently verified the original Nikon owner manual13elements/11air-spaced groups, normal3m–infinity, macro1.5m at any zoom, approximate aperture curve,31°40′–8°10′ field. Those manual findings are attributed to parent custody; this worker did not materialize its bytes. The current signed source also has13/11 and two cemented contacts. Source count/specification/PTP agreement supports the authorized provisional fallback; it is not independent measured production shape proof or an E1-versus-similar-E2 factory selector.
+
+A bounded independent search found the exact1989JAA73801-R3266.A service manual and alternate public copy, plus period/firsthand references, but did not acquire a measurable factory powered section. Parent-closed Manualslib challenge and Nodevice navigation blocks were not retried. One standard public Archive.org request failed at the network proxy with403Forbidden; no bytes were acquired and the route was stopped, without alternate access to that closed attempt. The owner-manual web endpoint was inaccessible to the worker. A paid service-manual lead remains; no purchase/contact was made. Richard Haw's actual partial front disassembly and qualitative performance account are useful corroboration, not a complete section. public-evidence.json preserves exact URLs, scope and blockers. No measured OEM overlay is claimed.
+
+## Native prescription, aperture and inferred cam
+
+All24spherical radii,13signed nd/Vd material intervals and fixed axial spacings are exact. Source gapsD5/D10/D14/BF at wide[2.6994,42.5235,11.1507,48.4141],mid[28.4463,23.8976,4.0298,67.2218],tele[50.0405,1.2197,5.1135,78.4218]mm are preserved. Literal EFL76.500124/150.000256/293.000950mm and BF48.414234957/67.221999019/78.422281386mm reproduce printed focus to+.134957/+.199019/+.481386µm. No image-plane refocus,75/300stretch, filter or finite law added.
+
+201inferred cam poses PCHIP-interpolate signedD5/D14/BF and solveD10 locally to preserve an interpolated signed-plane residual. Every source pose stays unchanged. The root solve rejects rational poles/nonphysical roots; allnodes independently reproduce their actual EFL/focus. MaximumD10 correction from naive unconstrained interpolation is1.151843mm. This is an optical interpolation, not a measured factory cam. G4front/rear cells remain rigidly linked by the exact43.75mm D20, not a fifth independent moving group.
+
+Original Fig1 labels the stop immediately ahead ofG4 but gives no station or diameter. The inferred plane1mm ahead ofS15 splitsD14 intoD14−1 plus1mm, leaving total source spacings exact. Sensitivity0.5/1/1.5/2mm beforeS15 is retained; the diagram does not establish submillimetre factory placement. Endpoint native open f-numbers4.4/5.6 come from original Fig2 captions. Estimated physical stop radii13.566256/14.010613mm calibrate those endpoints and interpolate smoothly; the resulting middleFN5.182202 is derived, not a signed middle-row aperture. Parent's owner-manual curve is approximatelyf5.1 there; no worker precision measurement of that curve or forced match. Retail widef4.5 is separately preserved as marketing metadata, not silently substituted for sourcef4.4. Source Fig2's incidentH8.8/25.6mm is used literally for the source axial replay, separately from rounded FN labels and native pupil aiming.
+
+## Geometry and source aberrations
+
+Source clear radii are absent. Static estimates use the original schematic proportions, signed curvature/spacing feasibility and axial ray envelopes; they are not factory diameters or pupil-flux calibration. Initial conservative estimates clipped axial rays and were expanded only within positive source geometry. Allfinal interfaces pass default0.9gap-sag guards, with no allowance override, overlap, runtime cap trim or field crop.
+
+201poses×1001radial samples/interface give minimum glass1.437231mm, air0.2mm, maximum slope27.2790°.65native prepared states have zero render trim. All9225axial paths across1025zoom positions pass, maximum retained paraxial focus residual1.923290µm; smallest non-stop axial cap margin0.169576mm at teleS16. Full36×24corner21.63330765mm and sourceY21.6mm are separately checked.
+
+At sourceY21.6, endpoint field angles16.132679/4.137707° are consistent with rounded16.1/4.1plot annotations. Sagittal/meridional shifts relative to printed plane are wide[+.134912,+.195860]mm and tele[−.063110,−.395996]mm, consistent with original d-line field curves. Independent scalar chief solves and0.01/0.001/0.0001mm perturbations reproduce the results. Source distortion−2.38593/+1.90399% is consistent with the plotted barrel-to-pincushion trend; no factory distortion parity is claimed.
+
+Independent direct Snell rays at literal sourceH8.8/25.6mm give quarter/half/three-quarter/marginal longitudinal shifts wide[−.046038,−.146974,−.169651,+.172513]mm and tele[−.013925,−.048916,−.055150,+.146430]mm, consistent with the source's d-line SA reversal/scale. Native stop-normalized and fixed-incident-height fans are distinct; neither is silently relabeled. Exact g-line/melt reproduction or digitized plot RMS is not claimed from nd/Vd alone.
+
+## Optical and actual app gates
+
+198normal cases cover33zoom positions×axis/half/full native field×source open aperture/f8. Every chief and every axial bundle passes.36,976accepted rays independently replay with0mismatches, maximum terminal error1.12e−13mm/direction1.37e−15; all2,228rejected paths are independently first-cap clipping, not missing rays or unclassified aiming failures. Counts do not represent photometric illumination or measured photographic EV.
+
+60/60reference and18/18nd/Vd-based photopic estimate MTF fields converge by grid128 through40lp/mm. This is an authored spectral simulation with standard model limitations, not proof of factory glass melts, exact g/Cpartial dispersion, coatings, flare or sensor performance. No chromatic optimization or glass substitution. Source/observed moderate long-end performance is not optimized away.
+
+StrictTypeScript, exact canonical TS/JSON parity and11scoped engine files/913tests pass. New full-project suite NOT_RUN. Actual Desktop1440 and Compact390 Builder import,zoom0→1→.995→0, visible geometry response,aperture operation, exact JSONexport and reload pass. Focus disabled.201stations remain under actual Builder limits. Closure tof32 is illustrative and does not reproduce complete factoryf32–40closed-aperture behavior. Source and factory aperture differences, missing primary diagram, inferred iris/rims/cam and no retail finite validation remain explicit.
+
+## Dedup and custody
+
+Pinned checkout and fresh public HEADacbe2e51497adc99df42adc1015faeb479ee6292 match. No exact main/registry/live candidate. Current17open PRs and all445changed paths have no exact name/family match. A signature check scanned1388main native files plus24,692archived native file occurrences inside202availableZIPs/70,759members,106,994powered-radius windows, both orientations and positive uniform scaling within0.1%, with no match.1802native occurrences had no regex-readable literal radii; dynamic definitions and generic custody outside this inventory are not exhaustively cleared. Name/patent/manifest screens likewise found no exact candidate and no unavailable listed archive.
+
+Complete room queries found historical source-number/original-table holds, not a qualified NikonAF75–300delivery. Allfour name-result pages were read. Full Checkpoints3741-item listing found only the new source packet plus Group01whoseNikon18–135andMinolta75–300D are different designs, not a Nikon75–300alias. AF70–300successors and other makers'75–300designs are not automatically equated. This is a source-backed continuation with no known prior native delivery, not absolute novelty proof.
+
+One flat owner-only private checkpoint, one canonical pair, complete original source members, scripts, cam/QA and explicit blocked/unavailable source checks. Verification requires full remote byte equality, CRC, every payload and original8source hashes, compressed/uncompressed pairs, exact Builder exports and sole-owner ACL. No user package delivery before9a.m.Eastern and no public change.
