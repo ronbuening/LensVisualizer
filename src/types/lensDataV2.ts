@@ -35,6 +35,7 @@ import type {
   SemiDiameterSource,
   SurfaceInteraction,
 } from "./optics.js";
+import type { SensorStackPolicyData } from "./sensorStack.js";
 
 /* ── Prescription ── */
 
@@ -259,6 +260,9 @@ export type LiteratureSourceV2Input = LiteratureSource;
  */
 export type TeleconverterSourceV2Input = Omit<SourceV2Input, "errata" | "issuer" | "literature">;
 
+/** How the lens relates to camera sensor glass; see LENS_DATA_SPEC.md § Sensor Stack. */
+export type SensorStackPolicyV2Input = SensorStackPolicyData;
+
 /** Diagram layout. Every member but `yScFill` has a schema default. */
 export interface LayoutV2Input {
   svgW?: number;
@@ -312,6 +316,8 @@ export interface LensDataV2Input {
   opticalPath?: OpticalPathData;
   perspectiveControl?: PerspectiveControlConfig;
   rearPlates?: RearPlateData[];
+  /** Reviewed relation to camera sensor glass; left out, the lens shows its source prescription only. */
+  sensorStack?: SensorStackPolicyV2Input;
   /** A curved image surface; left out, the image is flat. */
   imageSurface?: ImageSurfaceData;
   groups?: AnnotationData[];

@@ -61,7 +61,8 @@ export default function useComparisonOrchestration({
   catalogKeys,
 }: UseComparisonOrchestrationParams): ComparisonOrchestration {
   const { lens, sharedSliders } = state;
-  const { lensKeyA, lensKeyB, teleconverterKeyA, teleconverterKeyB, comparing, scaleMode } = lens;
+  const { lensKeyA, lensKeyB, teleconverterKeyA, teleconverterKeyB, sensorStackA, sensorStackB, comparing, scaleMode } =
+    lens;
   const { sharedFocusT, sharedStopdownT, sharedZoomT, sharedShiftMm, sharedTiltDeg } = sharedSliders;
 
   /* ── Comparison mode: lens building, slider pairs, scale ratios, header alignment ── */
@@ -80,6 +81,8 @@ export default function useComparisonOrchestration({
     lensKeyB,
     teleconverterKeyA,
     teleconverterKeyB,
+    sensorStackA,
+    sensorStackB,
     scaleMode,
     sharedFocusT,
     sharedStopdownT,
@@ -123,9 +126,10 @@ export default function useComparisonOrchestration({
   const toggleCompare = useCallback(() => {
     if (!comparing) {
       const comparisonKeyA = lens.selectedConfigurationKey;
-      /* Mirrors ENTER_COMPARE: a mounted converter is compared against its own bare host. */
+      /* Mirrors ENTER_COMPARE: a mounted converter is compared against its own bare host, and a simulated camera
+         against the lens's source prescription. */
       const autoB =
-        teleconverterKeyA !== null
+        teleconverterKeyA !== null || sensorStackA !== null
           ? comparisonKeyA
           : comparisonKeyA === lensKeyB && catalogKeys.length > 1
             ? catalogKeys[(catalogKeys.indexOf(comparisonKeyA) + 1) % catalogKeys.length]
@@ -136,7 +140,12 @@ export default function useComparisonOrchestration({
         justEnteredCompare.current = true;
         /* The compare route mounts a fresh viewer that initializes from the URL, so a mounted converter has to
            travel in the navigation itself; the debounced URL writer would run too late to carry it across. */
-        const params = buildLensViewQuery({ comparing: true, teleconverterKeyA });
+        const params = buildLensViewQuery({
+          comparing: true,
+          teleconverterKeyA,
+          sensorStackA,
+          sensorStackB: teleconverterKeyA !== null ? sensorStackA : null,
+        });
         void navigate(buildLensNavigationUrl(`/compare/${comparisonKeyA}/${autoB}`, window.location.search, params), {
           replace: false,
         });
@@ -148,8 +157,8 @@ export default function useComparisonOrchestration({
         stopdownA: aperturePair?.stopdownA,
         ...(movementPair ? { shiftA: movementPair.shiftA, tiltA: movementPair.tiltA } : {}),
       });
-      /* Same remount on the way out: pane A's converter follows its lens back to the single-lens route. */
-      const params = buildLensViewQuery({ teleconverterKey: teleconverterKeyA });
+      /* Same remount on the way out: pane A's converter and camera follow its lens back to the single-lens route. */
+      const params = buildLensViewQuery({ teleconverterKey: teleconverterKeyA, sensorStack: sensorStackA });
       void navigate(buildLensNavigationUrl(`/lens/${lensKeyA}`, window.location.search, params), { replace: false });
     }
   }, [
@@ -157,6 +166,7 @@ export default function useComparisonOrchestration({
     lensKeyA,
     lensKeyB,
     teleconverterKeyA,
+    sensorStackA,
     lens.selectedConfigurationKey,
     focusPair,
     aperturePair,

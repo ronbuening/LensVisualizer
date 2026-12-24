@@ -308,8 +308,16 @@ const LENS_DATA = {
       gapAfterMm: 0.8,
       sd: 16.0,
       source: "EP 3 029 504 A1, Example 4 surfaces 22–23 (¶0065) and bf (¶0067)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PT as a glass plate equivalent to the total optical thickness of the image sensor's cover glass and optical filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "Gr1a", fromSurface: "1", toSurface: "8" },

@@ -797,8 +797,16 @@ const LENS_DATA = {
       gapAfterMm: 1,
       source:
         "JP 2023-020586 A, Example 1, Table 1B S43–S44. The patent gives no clear aperture for the plate; the model uses a default rim that does not clip.",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   zoom: {
     stations: [
       {

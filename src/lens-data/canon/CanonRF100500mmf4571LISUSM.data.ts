@@ -497,8 +497,16 @@ const LENS_DATA = {
       gapAfterMm: 1,
       source:
         "US 2021/0003832 A1, Example 2 ¶0065 PDF p19, source S36–37: thickness 1 mm, nd 1.51633 / vd 64.14, theta_gF 0.5353, trailing air 1 mm. Source-derived dPgF retains that published ratio; curve is a qualified proxy. No plate diameter is printed.",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent calls the block an optical block corresponding to a filter, a faceplate, a low-pass filter or an infrared-cut filter.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "L1 (+)", fromSurface: "1", toSurface: "5" },

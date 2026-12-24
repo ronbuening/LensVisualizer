@@ -308,8 +308,16 @@ const LENS_DATA = {
       glass: "J-BK7",
       gapAfterMm: 0.86,
       source: "WO 2022/071249 A1, Example 2 Table 2 surfaces 20–21",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent lists a filter FL between the last lens group and the image plane without saying whose it is. It stands 0.86 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

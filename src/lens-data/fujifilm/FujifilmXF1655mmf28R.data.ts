@@ -589,6 +589,13 @@ const LENS_DATA = {
       glass: "N-BALF5",
       gapAfterMm: 0,
       source: "US 2016/0154221 A1, Example 1 Table 1 surfaces 31–32 (PP, first plate)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
     {
       thicknessMm: 0.7,
@@ -596,8 +603,16 @@ const LENS_DATA = {
       vd: 54.98,
       gapAfterMm: 0.513,
       source: "US 2016/0154221 A1, Example 1 Table 1 surfaces 32–33 (PP, second plate)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 2 },
 
   /* ── Group and doublet annotations ── */
   groups: [

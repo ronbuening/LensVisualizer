@@ -251,6 +251,8 @@ const LENS_DATA = {
     bladeRoundedness: 1,
   },
 
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+
   groups: [
     { text: "G1a", fromSurface: "1", toSurface: "8" },
     { text: "G1b", fromSurface: "10", toSurface: "11" },

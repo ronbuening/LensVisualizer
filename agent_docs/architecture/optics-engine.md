@@ -8,9 +8,9 @@ validation, and diagram geometry.
 
 ## Public Seam
 
-The 16 top-level barrels are `buildLens`, `teleconverter`, `optics`, `fieldGeometry`, `projection`, `analysis`, `mtf`,
-`perspective`, `diagramGeometry`, `chromatic`, `glassCatalog`, `publishedStations`, `validation`, `geometry`, `types` and
-`lensDataConversion` (all `.ts`). They contain only declarations, imports and re-exports; implementations live in the
+The 17 top-level barrels are `buildLens`, `teleconverter`, `sensorStack`, `optics`, `fieldGeometry`, `projection`,
+`analysis`, `mtf`, `perspective`, `diagramGeometry`, `chromatic`, `glassCatalog`, `publishedStations`, `validation`,
+`geometry`, `types` and `lensDataConversion` (all `.ts`). They contain only declarations, imports and re-exports; implementations live in the
 subdirectories. The seam guard admits these and the permanent plain-Node entry
 `prescription/teleconverterCompatibility.ts`. `mount/` is outside the seam. Tests follow their internal subjects.
 
@@ -92,7 +92,9 @@ Consequences depend on the analysis, not just whether its numerical solver conve
 
 These are model limitations, not corrections to apply empirically or proof of an error in the manufactured lens.
 Use the source-prescription label for results. Model additional source-backed plates through the shared `rearPlates`
-contract in `src/lens-data/LENS_DATA_SPEC.md`; do not add an analysis-specific stack or infer missing plate data.
+contract in `src/lens-data/LENS_DATA_SPEC.md`; do not add an analysis-specific stack or infer missing plate data. A
+reader who wants a camera's glass behind such a lens chooses it, and every analysis then reads the one simulated system;
+see [Sensor Stack Simulation](#sensor-stack-simulation).
 
 ## Simulated MTF
 
@@ -827,6 +829,85 @@ What is hidden, and where:
 
 Folded paths and perspective-control lenses reject `rearPlates`; a camera-fixed plate would otherwise tilt with the
 lens. Lenses whose notes still fold a plate as t/n remain valid; see `src/lens-data/LENS_DATA_SPEC.md`.
+
+Each plate can carry an `identity` (function, owner, evidence) and the lens a `sensorStack` policy. Both are metadata:
+the compiler never reads them.
+
+### Sensor Stack Simulation
+
+A reader can put another camera's sensor glass behind a lens. The source prescription stays the starting view, and
+nothing changes it.
+
+| Step | Module |
+| --- | --- |
+| What the source has behind the lens | `rearPlates[].identity` and `sensorStack` in the lens file (`LENS_DATA_SPEC.md` § Sensor Stack) |
+| Which camera glass exists, and which mounts have a default | `src/utils/catalog/sensorStackProfiles.ts` |
+| What a reader's choice comes to | `resolveSensorStack()` in `src/utils/catalog/sensorStackCatalog.ts` |
+| Lens, then converter, then camera, as one system | `resolveCameraSystem()` in `src/utils/catalog/teleconverterCatalog.ts` |
+| The changed prescription | `simulateSensorStack()` in `src/optics/prescription/sensorStack.ts` |
+
+`simulateSensorStack()` works on the canonical prescription before `buildLens()`, as converter composition does. It
+returns an independent `CanonicalLens` whose rear plates are the chosen layers, so expansion, the exact tracer, the
+workers and every analysis see one physical system and none of them knows about simulation. Do not add a plate
+correction to an analysis. The descriptor `sensorStackSimulation` travels beside the prescription in
+`IngestedPrescription`, reaches `RuntimeLens.sensorStackSimulation` for labels and notes, and crosses to workers with
+`canonicalLensFromRuntime()`. The simulated prescription has its own key (`<lens>-s-<profile>[-rf]`) and a name that
+says "(simulated: …)", so caches, comparison columns and exports cannot take it for the source.
+
+**Placement.** The change is anchored at the last surface that stays: the last lens surface, a converter's, or a rear
+plate that is no sensor glass. Everything ahead keeps its vertices, clear apertures and stop.
+
+- `assembly`: the source's trailing assembly is taken out as one unit and its length joins the free space, so a stack
+  is never counted twice.
+- `air`: the free space is the last gap.
+- `airEquivalent`: the gap already counts glass as t/n and the physical plane is not recorded. The new stack is placed
+  so that Σ(gap + t/n) holds, which leaves the image where the source focuses.
+
+The stack and its last air then stand against the image plane, and what is left is the air ahead of it.
+
+**Image plane.** By default the physical plane stays, as it does when a lens is moved between cameras, and paraxial
+focus shifts by the difference of Σ t(1 − 1/n) between the two stacks. The control reports that shift. With `refocused`
+the plane moves by it instead, which leaves the glass's own aberrations. A plate's distance from the image does not
+change its aberrations while it stays in the image space, so a profile's air gaps decide clearance and little else.
+
+**What a result means.** Behind a source that lists its own plate, another stack shows the difference between two
+cameras. Behind a source that lists none, it rests on an open question: patents rarely say whether the tabulated design
+already allows for camera glass. In the catalog some of these lenses gain from added glass and others lose. Neither
+outcome shows which the maker meant, so the control states the question, and a gain or loss in MTF is no ground for
+changing `sensorStack.source`.
+
+**Refusals.** `sensorStackEligibility()` gives the reason, and the interface words it: not reviewed, unresolved or no
+digital sensor; folded paths, perspective control and curved image surfaces; an assembly whose last gap is scheduled
+(its movement cannot be carried over to other glass); a plate ahead of a converter; finite-only focus with an image
+plane that would lose focus; a stack already simulated; and less than 0.1 mm between the last surface, over its whole
+aperture, and the first layer. Table entries interpolate linearly, so that check at every entry covers every focus,
+zoom and aberration-control state. A stack that does not fit is refused, never squeezed.
+
+**Certified conjugates** (`focus.conjugates`) survive only where paraxial focus does. When the plane stays and focus
+moves they are removed, which makes the analyses that need them unavailable at close focus. When the plane moves,
+distances counted from it follow, as they do behind a converter.
+
+**Converters.** The stack goes behind the converter, in place of the host's camera plates. A host without plates
+becomes `airEquivalent` when composed, because its last gap then holds the converter's own reference glass as t/n.
+
+**MTF notes.** `mtfDataLimitations.ts` subtracts the simulation's own focus shift before it blames an image plane on
+the lens data.
+
+**Resolution.** A selection is a token of mount, profile and image plane (`src/utils/state/sensorStackToken.ts`); `null`
+is the source.
+
+- Mount: the reader's, else `sensorStack.defaultMount`, else the only one. A lens for several mounts asks; the order of
+  `catalog.lensMounts` never decides.
+- Profile: the reader's, else the lens file's for that mount, else the lens file's own, else the source's assembly,
+  else the mount's default for the image format. `null` in the file ends the search.
+- A choice that cannot be honoured keeps the source on screen and stays selected, with its reason. No other camera is
+  put in its place.
+
+**Evidence.** A profile is `measured` (every layer thickness read on a camera), `patentEquivalent` (the plate that lens
+patents for the mount design for) or `estimated` (at least one thickness assumed); the interface shows which. Defaults
+exist only where the evidence for a mount agrees. Thicknesses are never chosen by comparing a curve with a published
+chart. [Adding a Sensor-Stack Profile](../adding_a_sensor_stack_profile.md) has the rules. `npm run audit:sensor-stack`
+lists what every lens file says about its plates (`--census`) and compares source, default and other stacks by number.
 
 ### Teleconverter Composition
 

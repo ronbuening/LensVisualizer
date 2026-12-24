@@ -316,6 +316,13 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 0.15,
       source: "US 2013/0314585 A1, Example 3 Table 9 surfaces 16–17 (first SG plate)",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent disposes a filter SG, of two plates, between the fourth lens group and the image plane; it does not say what each plate does.",
+      },
     },
     {
       label: "SG",
@@ -325,8 +332,16 @@ const LENS_DATA = {
       glass: "BAL15Y",
       gapAfterMm: 1.0,
       source: "US 2013/0314585 A1, Example 3 Table 9 surfaces 18–19 (second SG plate)",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent disposes a filter SG, of two plates, between the fourth lens group and the image plane; it does not say what each plate does.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 2 },
 
   groups: [
     { text: "GR1", fromSurface: "1A", toSurface: "4" },

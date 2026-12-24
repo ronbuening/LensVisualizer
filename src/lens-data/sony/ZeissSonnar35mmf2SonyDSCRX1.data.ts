@@ -282,6 +282,13 @@ const LENS_DATA = {
       glass: "Unmatched (source plate; 1.549 / 64.2; supplier unconfirmed)",
       gapAfterMm: 0.0,
       source: "US 2014/0071333 A1, Example 4, Table 13 source surfaces 17-18",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent arranges a filter FL, of three plates, between the third lens group and the image plane without saying what each plate does. The stack belongs to a fixed-lens camera.",
+      },
     },
     {
       label: "FL2",
@@ -291,6 +298,13 @@ const LENS_DATA = {
       glass: "BK7G18 class (Schott spectral proxy; supplier unconfirmed)",
       gapAfterMm: 0.42,
       source: "US 2014/0071333 A1, Example 4, Table 13 source surfaces 18-20",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent arranges a filter FL, of three plates, between the third lens group and the image plane without saying what each plate does. The stack belongs to a fixed-lens camera.",
+      },
     },
     {
       label: "FL3",
@@ -300,8 +314,16 @@ const LENS_DATA = {
       glass: "N-BK7 class (Schott spectral proxy; supplier unconfirmed)",
       gapAfterMm: 0.92,
       source: "US 2014/0071333 A1, Example 4, Table 13 source surfaces 20-21 to image plane",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent arranges a filter FL, of three plates, between the third lens group and the image plane without saying what each plate does. The stack belongs to a fixed-lens camera.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 3 },
 
   groups: [
     { text: "GR1", fromSurface: "1", toSurface: "2" },

@@ -16,6 +16,7 @@ import { mtfImage } from "./mtfImage.js";
 import { mtfNotes } from "./mtfNotes.js";
 import { perspective } from "./perspective.js";
 import { reasons } from "./reasons.js";
+import { sensorStack } from "./sensorStack.js";
 import { summary } from "./summary.js";
 import { viewer } from "./viewer.js";
 import { vignetting } from "./vignetting.js";
@@ -37,6 +38,7 @@ export const viewerAreas = {
   ...mtfNotes,
   ...perspective,
   ...reasons,
+  ...sensorStack,
   ...summary,
   ...viewer,
   ...vignetting,

@@ -91,6 +91,9 @@ most often while authoring:
 - **Source-tabulated stations** — [Published Stations](../src/lens-data/LENS_DATA_SPEC.md#published-stations):
   `zoom.stations[].published` / `.publishedFocus` and `focus.published` drive patent-positions mode.
 - **Finite-only lenses** — [Focus](../src/lens-data/LENS_DATA_SPEC.md#focus-focus) describes fixed distances and finite focus ranges.
+- **Rear plates and sensor glass** — [Rear-plate identity](../src/lens-data/LENS_DATA_SPEC.md#rear-plate-identity) and
+  [Sensor Stack](../src/lens-data/LENS_DATA_SPEC.md#sensor-stack): say what each listed plate is, and for a lens made
+  for digital cameras what the source has ahead of the sensor, also when it lists no plate.
 - **Line indices (`nC` / `nF` / `ng` / `dPgF`)** —
   [Elements](../src/lens-data/LENS_DATA_SPEC.md#elements-elements) spectral-data notes: fields on `ElementV2Input`.
   The backlog is [proprietary-glass-backfill.md](proprietary-glass-backfill.md).

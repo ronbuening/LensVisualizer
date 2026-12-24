@@ -386,8 +386,16 @@ const LENS_DATA = {
       glass: "N-BK7 (catalog-compatible spectral proxy; production supplier unspecified)",
       gapAfterMm: 1.0,
       source: "US 9,256,059 B2, Example 1 surfaces 28–29 (BF 1.00)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PT as a glass plate equivalent to the total optical thickness of the image sensor's cover glass and optical filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "Gr1 (-)", fromSurface: "1", toSurface: "10" },

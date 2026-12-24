@@ -554,8 +554,16 @@ const LENS_DATA = {
       gapAfterMm: 1.0,
       source:
         "JP 2025-043459 A, Numerical Example 1, surfaces 37–38 (PDF p. 18); filter FL on the camera side in Figure 1. The printed back-focus variation (at most 0.0004 mm) is carried in d36.",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent names the plate a filter without saying whose it is. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },

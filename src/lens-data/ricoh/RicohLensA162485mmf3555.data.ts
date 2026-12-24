@@ -357,6 +357,13 @@ const LENS_DATA = {
       vd: 66.6,
       gapAfterMm: 1.5,
       source: "US 2012/0307375 A1, Embodiment 3 table surfaces 22–23",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent uses virtual parallel plates F for the filters and the cover glass of the sensor (¶¶0102–0104).",
+      },
     },
     {
       label: "F",
@@ -366,8 +373,16 @@ const LENS_DATA = {
       gapAfterMm: 0.500027,
       source:
         "US 2012/0307375 A1, Embodiment 3 table surfaces 24–25; gap to FP derived, not printed (previous Gaussian image plane)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent uses virtual parallel plates F for the filters and the cover glass of the sensor (¶¶0102–0104).",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 2 },
 
   /* ── Group annotations ── */
   groups: [

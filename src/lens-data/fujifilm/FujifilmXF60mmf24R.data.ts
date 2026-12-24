@@ -334,8 +334,16 @@ const LENS_DATA = {
       gapAfterMm: 0.001,
       source:
         "US 2014/0247506 A1, Example 1 Table 1 surfaces 20–21; gap after GC derived, not printed (image on GC rear face)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent says that optical members GC, such as a cover glass protecting the imaging surface or an infrared-cut filter, may stand ahead of the image sensor to suit the camera.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

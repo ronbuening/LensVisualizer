@@ -362,8 +362,16 @@ const LENS_DATA = {
       dPgF: -0.00035,
       gapAfterMm: 1.0,
       source: "JP 2018-005099 A, Example 4 surfaces 28–29 (patent θgF 0.5449)",
+      identity: {
+        role: "lowPassFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent's reference signs identify the plate ahead of the image plane as LPF, a low-pass filter; it stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

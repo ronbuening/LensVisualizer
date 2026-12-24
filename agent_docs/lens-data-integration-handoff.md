@@ -17,7 +17,8 @@ Use [Reading V1 Audits](../src/lens-data/LENS_DATA_SPEC.md#reading-v1-audits) fo
 
 Transcribe one identified patent embodiment, preserve its signs and precision, and record every deviation from it.
 Follow [Scope: What to Include](../src/lens-data/LENS_DATA_SPEC.md#scope-what-to-include) for filters, `rearPlates`,
-dummy planes and active mirror/blocking surfaces. Use exactly one `STO`, with radius authority from
+dummy planes and active mirror/blocking surfaces, and state what stands ahead of the sensor in
+[`sensorStack`](../src/lens-data/LENS_DATA_SPEC.md#sensor-stack). Use exactly one `STO`, with radius authority from
 [Stop and Aperture](../src/lens-data/LENS_DATA_SPEC.md#stop-and-aperture). Check cemented-interface `medium`
 assignments, `gaps` rows, `zoom.stations[]` and `focus.keyframes` against
 [Surfaces](../src/lens-data/LENS_DATA_SPEC.md#surfaces) and [States](../src/lens-data/LENS_DATA_SPEC.md#states).

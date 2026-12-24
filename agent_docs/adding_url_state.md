@@ -15,6 +15,8 @@ coordinated edits; `src/utils/state/lensViewUrlState.ts` is the code-level sourc
 - `configurationKey` → `cfg` deliberately stays out of the table: generic parsing enforces only a bounded key syntax,
   while `useLensState` and `useURLSync` validate group membership against the canonical lens before hydration.
   Teleconverter keys (`tc`, `a_tc`, `b_tc`) follow the same pattern and are resolved against the lens they mount on.
+  Camera choices (`ss`, `a_ss`, `b_ss`) are checked for shape only and resolved when the lens is built, because a stale
+  one has to stay visible.
 
 ## The Three Coordinated Edits
 
@@ -30,8 +32,8 @@ Every new field touches exactly these three places. Using `myOverlayOpen` → pa
    `parseBooleanParam(params, "myo")` and assign only when not `undefined`; in `buildLensViewQuery()` destructure the
    option, `params.set("myo", "1")` when true, and add it to the `usesV1ViewState` disjunction; in
    `buildLensViewQueryFromState()` read `state.panels.myOverlayOpen`. Pick a short, unused param key — existing keys:
-   `el`, `a_el`, `b_el`, `gm`, `chr`, `ptz`, `ad`, `tab`, `cmp`, `mv`, `cfg`, `tc`, `a_tc`, `b_tc`, `pp`, `ims`, `mtf`,
-   `fm`.
+   `el`, `a_el`, `b_el`, `gm`, `chr`, `ptz`, `ad`, `tab`, `cmp`, `mv`, `cfg`, `tc`, `a_tc`, `b_tc`, `ss`, `a_ss`,
+   `b_ss`, `pp`, `ims`, `mtf`, `fm`.
 
 ### Custom-Encoded Fields
 
