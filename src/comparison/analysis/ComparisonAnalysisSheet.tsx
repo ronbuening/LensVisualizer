@@ -17,6 +17,7 @@ import { headerStrip, toggleBtn, toggleGroup } from "../../utils/style/styles.js
 import type { RuntimeLens } from "../../types/optics.js";
 import type { AnalysisPresentation } from "../../types/state.js";
 import type { Theme } from "../../types/theme.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import { ComparisonSliderContext } from "../ComparisonContent.js";
 import { ComparisonAnalysisBody } from "./ComparisonAnalysisPanel.js";
 import { usePaneAnalysisFeed, type ComparisonAnalysisStore } from "./comparisonAnalysisStore.js";
@@ -30,7 +31,7 @@ type SheetView = "a" | "b" | "both";
 const VIEWS: ReadonlyArray<[SheetView, string]> = [
   ["a", "A"],
   ["b", "B"],
-  ["both", "Both"],
+  ["both", msg("compare.both")],
 ];
 
 interface ComparisonAnalysisSheetProps {
@@ -93,7 +94,7 @@ export default function ComparisonAnalysisSheet({
 
   return (
     <section
-      aria-label={`${activeLabel} comparison analysis`}
+      aria-label={msg("compare.panel", { tab: activeLabel })}
       style={{
         position: "fixed",
         left: 0,
@@ -133,7 +134,7 @@ export default function ComparisonAnalysisSheet({
         </div>
         <button
           type="button"
-          aria-label="Close analysis"
+          aria-label={msg("compare.close")}
           onClick={() => onAnalysisDrawerToggle(false)}
           style={{
             flex: "0 0 auto",
@@ -153,7 +154,7 @@ export default function ComparisonAnalysisSheet({
         </button>
       </div>
       <div style={{ flex: "0 0 auto", padding: "6px 8px", borderBottom: divider }}>
-        <div role="group" aria-label="Lenses shown" style={toggleGroup(t)}>
+        <div role="group" aria-label={msg("compare.lensesShown")} style={toggleGroup(t)}>
           {VIEWS.map(([option, label], index) => (
             <button
               key={option}
@@ -207,7 +208,7 @@ export default function ComparisonAnalysisSheet({
             textAlign: "left",
           }}
         >
-          <span style={{ color: t.muted, letterSpacing: "0.08em" }}>SLIDERS</span>
+          <span style={{ color: t.muted, letterSpacing: "0.08em" }}>{msg("viewer.positions.sliders")}</span>
           <span
             style={{ flex: "1 1 auto", minWidth: 0, whiteSpace: "pre", overflow: "hidden", textOverflow: "ellipsis" }}
           >

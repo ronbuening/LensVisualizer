@@ -7,6 +7,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { mtfNotesText } from "../src/components/display/analysis/mtf/mtfNoteText.ts";
 import { createAnalysisRequest } from "../src/optics/analysis.ts";
 import { buildLens, prepareRuntimeState } from "../src/optics/buildLens.ts";
 import { entrancePupilAtState } from "../src/optics/fieldGeometry.ts";
@@ -254,7 +255,7 @@ async function measureStation(station, grid) {
     };
     apertures.push(aperture);
     try {
-      if (!support.available) throw new Error(support.message);
+      if (!support.available) throw new Error(mtfNotesText(support.message));
       const geometry = resolveMtfGeometry(request, options);
       if (!geometry) throw new Error("No field geometry.");
       const targets = resolveMtfFieldTargets(

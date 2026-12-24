@@ -2,6 +2,8 @@
 export { computeMtf, computeMtfSteps, mtfUnresolvedFluxFraction, resolveMtfGeometry } from "./analysis/mtf/mtf.js";
 export type { MtfJobCache } from "./analysis/mtf/mtf.js";
 export {
+  formatMtfTolerance,
+  MTF_CONVERGENCE_BAND_LPMM,
   MTF_ESTIMATED_DISPERSION_MAX_VD,
   MTF_FIELDS,
   MTF_FREQUENCIES,

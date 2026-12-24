@@ -16,6 +16,7 @@ type HitGeometry = Pick<SurfaceIntersectionSuccess, "point" | "normal" | "radius
 export interface TraceRecorder {
   readonly hits: TraceHit[] | undefined;
   readonly recordCandidates: boolean;
+  airClip(label: string, point?: Vec3): void;
   hit(index: number, geometry: HitGeometry, incident: Vec3, clipped: boolean, reason?: FoldedPathClipReason): void;
   failure(reason: TraceFailureReason, clipReason?: FoldedPathClipReason): void;
   outgoing(direction: Vec3): void;
@@ -31,6 +32,7 @@ const ignore = () => {};
 const TERMINAL_RECORDER: TraceRecorder = Object.freeze({
   hits: undefined,
   recordCandidates: false,
+  airClip: ignore,
   hit: ignore,
   failure: ignore,
   outgoing: ignore,
@@ -53,6 +55,10 @@ export function createTraceRecorder(
   return {
     hits,
     recordCandidates: capture === "diagnostics",
+    airClip(label, point) {
+      if (point) hits[hits.length - 1].airClip = { label, point };
+      clipEvents?.push({ surfaceIdx: null, surfaceLabel: label, reason: "air-aperture" });
+    },
     hit(index, hit, incident, clipped, clipReason) {
       const row: TraceHit = {
         surfaceIndex: index,

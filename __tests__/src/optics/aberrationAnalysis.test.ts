@@ -83,7 +83,7 @@ import {
   computeBestFocusZ,
   computeBokehPreview,
   computeBokehPreviewPair,
-  describeBokehDefocusSide,
+  bokehDefocusSide,
 } from "../../../src/optics/analysis.js";
 import CurvedMirror from "../../../src/lens-data/reference/ReferenceConcentricMirrorCurvedFocus.data.js";
 import Mangin from "../../../src/lens-data/reference/ReferenceManginSecondSurfaceMirror.data.js";
@@ -253,7 +253,7 @@ describe("annular-zone spherical aberration", () => {
     expect(blur.rearDefocus.brightnessCharacter).toBe("center-bright");
     const grid = computeBokehPreviewPair(request).infinity!;
     expect(grid.defocusDeltaMm).toBeCloseTo(0, 9);
-    expect(describeBokehDefocusSide(grid.defocusDeltaMm)).toBe("Near focus plane");
+    expect(bokehDefocusSide(grid.defocusDeltaMm)).toBe("focus");
   });
 
   it("keeps the classical definition on a clear returning mirror", () => {
@@ -309,7 +309,7 @@ describe("annular-zone spherical aberration", () => {
     expect(result?.bestFocusZ).toBeNull();
     expect(computeSAProfile(request)).toStrictEqual(profile);
     expect(computeSphericalAberrationBlurCharacter(request, result)).toMatchObject({
-      unavailableReason: expect.stringMatching(/best-focus plane/),
+      unavailableReason: "best-focus-unreachable",
     });
   });
 
@@ -318,7 +318,7 @@ describe("annular-zone spherical aberration", () => {
     expect(computeSphericalAberration(request)).toBeNull();
     expect(computeSAProfile(request)).toEqual([]);
     expect(computeSphericalAberrationBlurCharacter(request)).toEqual({
-      unavailableReason: "Spherical aberration is unsupported on a side-facing image plane.",
+      unavailableReason: "spherical-side-plane",
     });
   });
 
@@ -335,7 +335,7 @@ describe("annular-zone spherical aberration", () => {
       expect(profile).toEqual([]);
       expect(result).toBeNull();
       expect(context.computeSphericalAberrationBlurCharacter()).toEqual({
-        unavailableReason: "The M1 annulus reference pair is blocked at this aperture.",
+        unavailableReason: "annulus-pair-blocked",
       });
     } else {
       expect(profile).toHaveLength(profileFractions.length);
@@ -376,11 +376,11 @@ describe("annular-zone spherical aberration", () => {
     expect(result).toMatchObject({
       longitudinalSaMm: null,
       bestFocusZ: null,
-      unavailableReason: expect.stringMatching(/virtual/i),
+      unavailableReason: "axial-focus-virtual",
     });
     expect(computeSAProfile(request)).toEqual([]);
     expect(computeSphericalAberrationBlurCharacter(request, result)).toMatchObject({
-      unavailableReason: expect.stringMatching(/virtual/i),
+      unavailableReason: "axial-focus-virtual",
     });
   });
 
@@ -389,7 +389,7 @@ describe("annular-zone spherical aberration", () => {
     const result = computeSphericalAberration(request);
     expect(result?.longitudinalSaMm).toBeCloseTo(0.000176552, 8);
     expect(computeSphericalAberrationBlurCharacter(request, result)).toMatchObject({
-      unavailableReason: expect.stringMatching(/too small/i),
+      unavailableReason: "defocus-too-small",
     });
   });
 
@@ -400,7 +400,7 @@ describe("annular-zone spherical aberration", () => {
     expect(computeSphericalAberration(request)).toMatchObject({
       reference: "annulus-zone",
       longitudinalSaMm: null,
-      unavailableReason: expect.stringMatching(/marginal/i),
+      unavailableReason: "no-open-marginal-zone",
     });
   });
 
@@ -414,13 +414,13 @@ describe("annular-zone spherical aberration", () => {
     expect(preview.defocusDeltaMm).toBeCloseTo(0, 9);
     const bestFocusZ = computeBestFocusZ(request);
     for (const [sensorZ, label] of [
-      [bestFocusZ + 0.5, "Front defocus"],
-      [bestFocusZ - 0.5, "Rear defocus"],
+      [bestFocusZ + 0.5, "front"],
+      [bestFocusZ - 0.5, "rear"],
     ] as const) {
       const side = computeBokehPreview(request, sensorZ, label);
       if (!side) throw new Error("Expected a physical defocus preview");
       expect(side.defocusDeltaMm).toBeCloseTo(bestFocusZ - sensorZ, 9);
-      expect(describeBokehDefocusSide(side.defocusDeltaMm)).toBe(label);
+      expect(bokehDefocusSide(side.defocusDeltaMm)).toBe(label);
     }
   });
 
@@ -429,7 +429,7 @@ describe("annular-zone spherical aberration", () => {
     const preview = computeBokehPreview(request, 35.05, "Probe");
     if (!preview) throw new Error("Expected a physical defocus preview");
     expect(preview.defocusDeltaMm).toBeCloseTo(0.08772654, 9);
-    expect(describeBokehDefocusSide(preview.defocusDeltaMm)).toBe("Rear defocus");
+    expect(bokehDefocusSide(preview.defocusDeltaMm)).toBe("rear");
   });
 
   it("keeps the nominal footprint without a focus fit for parallel design rays", () => {
@@ -437,14 +437,14 @@ describe("annular-zone spherical aberration", () => {
     const imageZ = request.preparedGeometry.imgZ;
     expect(computeSphericalAberration(request)).toBeNull();
     expect(computeSphericalAberrationBlurCharacter(request)).toEqual({
-      unavailableReason: "The transmitted rays are parallel, so there is no finite axial crossing.",
+      unavailableReason: "axial-rays-parallel",
     });
     expect(computeBestFocusZ(request)).toBe(imageZ);
     for (const grid of Object.values(computeBokehPreviewPair(request))) {
       expect(grid?.usableFieldCount).toBe(4);
       expect(grid?.fields[0].passedRays).toBe(277);
       expect(grid?.defocusDeltaMm).toBeNaN();
-      expect(describeBokehDefocusSide(grid!.defocusDeltaMm)).toBe("Focus fit unavailable");
+      expect(bokehDefocusSide(grid!.defocusDeltaMm)).toBeNull();
     }
     expect(computeBokehPreview(request, imageZ + 1, "Shifted")?.defocusDeltaMm).toBeNaN();
   });
@@ -454,7 +454,7 @@ describe("annular-zone spherical aberration", () => {
     expect(Math.abs(computeBestFocusZ(request) - 142.92041441733454)).toBeLessThanOrEqual(1e-9);
     const preview = computeBokehPreviewPair(request).infinity!;
     expect(preview.defocusDeltaMm).toBeCloseTo(0, 9);
-    expect(describeBokehDefocusSide(preview.defocusDeltaMm)).toBe("Near focus plane");
+    expect(bokehDefocusSide(preview.defocusDeltaMm)).toBe("focus");
     // Independent transfer from the last physical hit to the filtered datum.
     expect(Math.abs(preview.fields[0].rmsRadiusMm - 0.002630217259901164)).toBeLessThanOrEqual(1e-9);
     expect(preview.fields[0].points).toHaveLength(216);
@@ -1389,7 +1389,7 @@ describe("folded coma", () => {
     const lens = build(CATALOG_CONSTRUCTION_FIXTURES["reference-newtonian-side-focus"]);
     expect(analysisSectionAvailability("coma", null, lens)).toMatchObject({
       available: false,
-      reason: "Coma analysis requires an axial image plane on a folded optical path.",
+      reason: "axial-plane-coma",
     });
   });
 

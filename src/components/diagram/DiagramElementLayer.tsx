@@ -9,6 +9,7 @@ import { memo, useMemo } from "react";
 import { ENABLE_ASPH_DIAMOND_FILL } from "../../utils/featureFlags.js";
 import type { RuntimeLens, ElementShape, SurfaceAccentPathData } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 interface DiagramElementLayerProps {
   lens: RuntimeLens;
@@ -21,6 +22,11 @@ interface DiagramElementLayerProps {
   zoomPanActive?: boolean;
   onHover: (eid: number | null) => void;
   onSelect: (eid: number | null) => void;
+}
+
+/** The two elements of a cemented pair both list the surface they share; draw its mark once. */
+function onePerSurface<Mark>(marks: Mark[], surfaceKey: (mark: Mark) => string | number): Mark[] {
+  return [...new Map(marks.map((mark) => [surfaceKey(mark), mark])).values()];
 }
 
 const DiagramElementLayer = memo(function DiagramElementLayer({
@@ -37,7 +43,14 @@ const DiagramElementLayer = memo(function DiagramElementLayer({
 }: DiagramElementLayerProps) {
   const elementById = useMemo(() => new Map(L.elements.map((element) => [element.id, element])), [L.elements]);
 
-  const accents = [...shapes.flatMap(({ surfaceAccentPaths }) => surfaceAccentPaths || []), ...standaloneMirrors];
+  const accents = onePerSurface(
+    [...shapes.flatMap(({ surfaceAccentPaths }) => surfaceAccentPaths || []), ...standaloneMirrors],
+    ({ kind, surfIdx }) => `${kind}-${surfIdx}`,
+  );
+  const asphMarks = onePerSurface(
+    shapes.flatMap(({ asphPaths }) => asphPaths || []),
+    ({ surfIdx }) => surfIdx,
+  );
 
   return (
     <>
@@ -55,7 +68,7 @@ const DiagramElementLayer = memo(function DiagramElementLayer({
             stroke={t.elemStroke(element, highlighted)}
             strokeWidth={highlighted ? t.elemStrokeActive : t.elemStrokeIdle}
             role="button"
-            aria-label={`Select lens element ${element.name}`}
+            aria-label={msg("diagram.selectElement", { name: element.name })}
             aria-pressed={selected}
             tabIndex={zoomPanActive ? -1 : 0}
             style={{
@@ -86,10 +99,10 @@ const DiagramElementLayer = memo(function DiagramElementLayer({
       })}
 
       {ENABLE_ASPH_DIAMOND_FILL &&
-        shapes.flatMap(({ asphPaths }) =>
+        shapes.flatMap(({ eid, asphPaths }) =>
           (asphPaths || []).map(({ surfIdx, halfPathD }) => (
             <path
-              key={`asph-df-${surfIdx}`}
+              key={`asph-df-${eid}-${surfIdx}`}
               d={halfPathD}
               fill={`url(#${filterId}-asph-dm)`}
               stroke="none"
@@ -98,19 +111,17 @@ const DiagramElementLayer = memo(function DiagramElementLayer({
           )),
         )}
 
-      {shapes.flatMap(({ asphPaths }) =>
-        (asphPaths || []).map(({ surfIdx, pathD }) => (
-          <path
-            key={`asph-${surfIdx}`}
-            d={pathD}
-            fill="none"
-            stroke={t.asphStroke}
-            strokeWidth={t.asphStrokeWidth}
-            strokeLinecap="round"
-            style={{ pointerEvents: "none" }}
-          />
-        )),
-      )}
+      {asphMarks.map(({ surfIdx, pathD }) => (
+        <path
+          key={`asph-${surfIdx}`}
+          d={pathD}
+          fill="none"
+          stroke={t.asphStroke}
+          strokeWidth={t.asphStrokeWidth}
+          strokeLinecap="round"
+          style={{ pointerEvents: "none" }}
+        />
+      ))}
 
       {accents.flatMap(({ surfIdx, pathD, kind }) => [
         <path
@@ -140,23 +151,21 @@ const DiagramElementLayer = memo(function DiagramElementLayer({
         />,
       ])}
 
-      {shapes.flatMap(({ asphPaths }) =>
-        (asphPaths || []).map(({ surfIdx, labelX, labelY }) => (
-          <text
-            key={`asph-lbl-${surfIdx}`}
-            x={labelX}
-            y={labelY}
-            textAnchor="middle"
-            fill={t.asphLabel}
-            fontSize={9}
-            fontFamily="inherit"
-            fontWeight={500}
-            style={{ pointerEvents: "none", letterSpacing: "0.06em" }}
-          >
-            A
-          </text>
-        )),
-      )}
+      {asphMarks.map(({ surfIdx, labelX, labelY }) => (
+        <text
+          key={`asph-lbl-${surfIdx}`}
+          x={labelX}
+          y={labelY}
+          textAnchor="middle"
+          fill={t.asphLabel}
+          fontSize={9}
+          fontFamily="inherit"
+          fontWeight={500}
+          style={{ pointerEvents: "none", letterSpacing: "0.06em" }}
+        >
+          A
+        </text>
+      ))}
 
       {accents.map(({ surfIdx, kind, labelX, labelY }) => (
         <text

@@ -164,3 +164,31 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | Element 8 | 1.7552 / 27.5 | SF4 | +0.000001 | +0.080 |
 | Element 9 | 1.834 / 37.2 | J-LASF010 | +0.000000 | -0.016 |
 | Element 10 | 1.60311 / 60.7 | J-SK14 | +0.000000 | -0.006 |
+
+## 2026-12-22 — R18, defer
+
+JP H01-189622 A, Numerical Example 1. R18 is identified as a flare cutter inside combined D17. The midpoint is
+a placement sensitivity check only. Recover both the split along the moving gap and the opening.
+
+Wide-open exact traces at 50% of gap after S17 give peak sampled axial / all-field radii of 5.81 / 10.74 mm.
+Illustrative circular limits of 7.94 / 8.32 mm reject at most 37.8% / 32.1% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — R18 source check
+
+[JP H01-189622 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP000H01189622A), Fig. 1
+and Numerical Example 1 (printed pp. 4, 6). R18 explicitly labelled flare cut. D17 is 0.275 / 7.534 / 13.750
+mm. D18 is 2.400 / 12.209 / 20.600 mm at 29.09 / 50 / 67.89 mm. Both legs vary. The split is recoverable but
+the table has no radius. Replace the midpoint probe with the printed split for analysis. Leave the combined
+gap intact until a bore is established. The peak sampled radii at the printed positions are 10.305 mm,
+excluding unsolved field targets.
+
+## 2026-12-23 — R18 measured at tele, still deferred
+
+[JP H01-189622 A](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=JP000H01189622A), Fig. 1 (printed p. 6), draws Example 1 at the tele setting: the flare-cut stop SP stands 13.6 mm behind R17, and
+D17 prints 13.750 mm there. At 5.158 native px/mm the SP strokes leave a radius of 7.2 mm. The iris strokes leave 10.6 mm against the
+calculated 10.02 mm, so the stroke gaps run about 5% large. Corrected by the iris, SP is 6.8 mm. The axial beam needs 6.2 mm.
+
+The text says that SP mainly cuts flare at intermediate fields and moves with zoom, and the table prints its track. It does not say
+that the opening is constant. Keep R18 omitted. A drawing at another setting or a dimensioned part would settle an opening of
+6.8–7.2 mm.

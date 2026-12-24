@@ -23,8 +23,14 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * ║                                                                      ║
  * ║  SURFACE LABELS follow the patent numbering. Patent surface 19 (FC1, ║
  * ║  flat, d = 1.200) is omitted and its spacing folded into gap "18"    ║
- * ║  (D18 + 1.200). Patent 20 is STO. Patent 40 (FC2) is omitted and     ║
- * ║  gap "39A" = D39 + D40, which equals the patent's BF.                ║
+ * ║  (D18 + 1.200). Patent 20 is STO. Row "40" is the fixed diaphragm    ║
+ * ║  FC2: gaps "39A" and "40" are D39 and D40, which sum to patent BF.   ║
+ * ║                                                                      ║
+ * ║  FLARE DIAPHRAGM: Table 1 fixes FC2 about 38.5 mm before the image   ║
+ * ║  and prints no diameter. The 16.4 mm radius is where the lower rays  ║
+ * ║  of the Fig. 2 lateral aberration curves at Y = 21.6 mm end, at      ║
+ * ║  W/M/T. FC1 leaves no trace in those curves and stays omitted.       ║
+ * ║  The same curves limit faces 8 and 31A to 16.9 and 14.35 mm.         ║
  * ║                                                                      ║
  * ║  ASPHERES: Eq. (a) uses κ with κ = 1 for a sphere, so K = κ − 1.     ║
  * ║  2A: κ = 0 → K = −1; 3A, 31A, 39A: κ = 1 → K = 0.                    ║
@@ -382,7 +388,7 @@ const LENS_DATA = {
     { label: "7", R: 146.47986, sd: 24.9 }, // D7 variable (zoom+focus)
 
     // ── G21 (focusing, positive): L21, L22, L23+L24 (cemented), L25 ──
-    { label: "8", R: 148.41161, d: 3.0, sd: 17.8, medium: 5 },
+    { label: "8", R: 148.41161, d: 3.0, sd: 17.8, clearSd: 16.9, medium: 5 }, // useful opening read from the Fig. 2 ray fans; sd keeps the drawn rim
     { label: "9", R: -517.10678, d: 0.1, sd: 17.8 },
     { label: "10", R: 49.87002, d: 3.5, sd: 18.7, medium: 6 },
     { label: "11", R: 157.3519, d: 4.762, sd: 18.7 },
@@ -419,6 +425,7 @@ const LENS_DATA = {
       R: 119.87584,
       d: 4.7,
       sd: 18.4,
+      clearSd: 14.35, // useful opening read from the Fig. 2 ray fans at W and M; sd keeps the drawn rim
       medium: 16,
       asphere: {
         K: 0,
@@ -446,7 +453,8 @@ const LENS_DATA = {
         A8: 5.6174e-12,
         A10: -8.0775e-15,
       },
-    }, // L46 asph rear; gap = D39 + D40 (FC2 omitted)
+    }, // L46 asph rear
+    { label: "40", R: "flat", sd: 16.4 }, // FC2, fixed to the image; radius read from the Fig. 2 ray fans
   ],
 
   zoom: {
@@ -514,13 +522,22 @@ const LENS_DATA = {
         [1.492, 1.492],
       ],
     },
-    // G4 → image: zoom only (= patent D39 + D40 = patent BF)
+    // G4 → FC2: zoom only
     "39A": {
-      label: "D39 + D40 (BF)",
+      label: "D39",
       values: [
-        [41.035, 41.035],
-        [48.522, 48.522],
-        [55.686, 55.686],
+        [2.53, 2.53],
+        [10.0, 10.0],
+        [17.18, 17.18],
+      ],
+    },
+    // FC2 → image: fixed within the rounding of Table 1 (D39 + D40 = patent BF)
+    "40": {
+      label: "D40",
+      values: [
+        [38.505, 38.505],
+        [38.522, 38.522],
+        [38.506, 38.506],
       ],
     },
   },

@@ -114,3 +114,30 @@ Field and aperture. Engine half-field at wide 25.38° and F/4.08-8.05 are unchan
 Live page. After the edits the page shows L4 square with a short chamfer on L5, L8 square with a gentle rise along L7, and the four brackets clear of each other and of C1 and C2 at wide and tele. The gap values read correctly at all 11 stations.
 
 Limitations. The L5 chamfer and the L7 rise stand in for steps of 0.72 and 0.41 mm that the renderer cannot draw on a cemented face. Both open items from the deployment section remain open.
+
+## 2026-12-22 — SF, defer
+
+US 5,530,593, Embodiment 1. SF is described as a fixed flare stopper. Its location and diameter are missing.
+The rear gap probe is illustrative and the centered stabilization group is unchanged.
+
+Wide-open exact traces at 50% of gap after S17 give peak sampled axial / all-field radii of 4.97 / 7.78 mm.
+Illustrative circular limits of 6.63 / 6.95 mm reject at most 28.1% / 19.8% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — SF source check
+
+[US 5,530,593](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5530593), Fig. 3 (PDF 4). SF
+roughly 5.7 mm in the centered wide sketch. SF lies just behind GR. The drawing suggests an offset of order 1
+mm. Its axial attachment is uncertain. In the 320 px crop the tips span about 118 px at an estimated 10.4
+px/mm from the wide track. Allow ±0.8 mm and unknown drawing distortion. The mark identifies a separate edge
+but cannot set its axial law or aperture precisely. Keep stabilization centered.
+
+## 2026-12-23 — SF from the native Fig. 3 raster, still deferred
+
+[US 5,530,593 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5530593), Fig. 3 (PDF 4), read at the
+native 2320 × 3408 px. S1 to S17 gives 20.9 px/mm and S1 to S23 gives 20.8, so the axis is to scale. SF stands 17 px
+behind S17, or 0.81 ± 0.05 mm. Its strokes end 119.5 px from the axis, or 5.75 mm.
+
+The iris strokes in the same figure end at 4.45 mm against the 4.99 mm that the printed f-number needs, so the stroke gaps are not to
+scale. Corrected by the iris, SF would be 6.45 mm. The axial beam needs 5.32 mm there, so both values are possible, and the
+patent plots no aberration curves to choose between them. The position is now known. The opening is not, and SF stays omitted.

@@ -12,7 +12,8 @@ import LensEntryLink from "../content/LensEntryLink.js";
 import type { Theme } from "../../types/theme.js";
 import { searchCatalog } from "../../utils/catalog/searchCatalog.js";
 import { countSuffix } from "../../utils/style/styles.js";
-import { pluralize, textRun } from "../../utils/text.js";
+import { textRun } from "../../utils/text.js";
+import { msg } from "../../i18n/msg.js";
 
 interface CatalogSearchResultsProps {
   query: string;
@@ -46,9 +47,7 @@ function ResultSection({ title, count, theme: t, children }: ResultSectionProps)
       </h2>
       {children}
       {count > RESULT_LIMIT && (
-        <p style={{ color: t.muted, fontSize: "0.72rem" }}>
-          {textRun("Showing the first ", RESULT_LIMIT, "; refine your search.")}
-        </p>
+        <p style={{ color: t.muted, fontSize: "0.72rem" }}>{msg("search.results.limit", { limit: RESULT_LIMIT })}</p>
       )}
     </section>
   );
@@ -72,21 +71,13 @@ export default function CatalogSearchResults({ query, theme: t }: CatalogSearchR
   const total = results.lenses.length + results.teleconverters.length + results.patents.length + results.authors.length;
 
   if (!trimmedQuery) {
-    return (
-      <p style={{ color: t.muted, fontSize: "0.82rem", lineHeight: 1.6 }}>
-        Enter a lens or teleconverter name, a published patent number, or an inventor name to search the catalog.
-      </p>
-    );
+    return <p style={{ color: t.muted, fontSize: "0.82rem", lineHeight: 1.6 }}>{msg("search.results.prompt")}</p>;
   }
 
   if (total === 0) {
     return (
       <p aria-live="polite" style={{ color: t.muted, fontSize: "0.82rem" }}>
-        {textRun(
-          "No results for “",
-          trimmedQuery,
-          "”. Try a shorter name or enter the patent number without punctuation.",
-        )}
+        {msg("search.results.none", { query: trimmedQuery })}
       </p>
     );
   }
@@ -94,10 +85,10 @@ export default function CatalogSearchResults({ query, theme: t }: CatalogSearchR
   return (
     <div aria-live="polite">
       <p style={{ color: t.muted, fontSize: "0.75rem", margin: 0 }}>
-        {textRun(total, " ", pluralize(total, "match"), " for “", trimmedQuery, "”")}
+        {msg("search.results.count", { count: total, query: trimmedQuery })}
       </p>
 
-      <ResultSection title="Lens names" count={results.lenses.length} theme={t}>
+      <ResultSection title={msg("search.results.lenses")} count={results.lenses.length} theme={t}>
         {results.lenses.slice(0, RESULT_LIMIT).map((match) => (
           <LensEntryLink
             key={match.key}
@@ -111,26 +102,21 @@ export default function CatalogSearchResults({ query, theme: t }: CatalogSearchR
         ))}
       </ResultSection>
 
-      <ResultSection title="Teleconverters" count={results.teleconverters.length} theme={t}>
+      <ResultSection title={msg("nav.teleconverters")} count={results.teleconverters.length} theme={t}>
         {results.teleconverters.slice(0, RESULT_LIMIT).map(({ key, data }) => (
           <Link key={key} to={`/teleconverters/${key}/`} style={resultLinkStyle(t)}>
             <span>{data.name}</span>
             <span style={{ color: t.label, fontSize: "0.7rem", marginLeft: "0.5rem" }}>
-              {textRun(
-                "— ",
-                data.magnification,
-                "× · ",
-                data.compatibleLensKeys.length,
-                " compatible",
-                " ",
-                pluralize(data.compatibleLensKeys.length, "lens"),
-              )}
+              {msg("search.results.teleconverterMeta", {
+                factor: data.magnification,
+                count: data.compatibleLensKeys.length,
+              })}
             </span>
           </Link>
         ))}
       </ResultSection>
 
-      <ResultSection title="Patent numbers" count={results.patents.length} theme={t}>
+      <ResultSection title={msg("search.results.patents")} count={results.patents.length} theme={t}>
         {results.patents.slice(0, RESULT_LIMIT).map((match) => (
           <LensEntryLink
             key={match.key}
@@ -144,12 +130,12 @@ export default function CatalogSearchResults({ query, theme: t }: CatalogSearchR
         ))}
       </ResultSection>
 
-      <ResultSection title="Authors" count={results.authors.length} theme={t}>
+      <ResultSection title={msg("nav.authors")} count={results.authors.length} theme={t}>
         {results.authors.slice(0, RESULT_LIMIT).map(({ author }) => (
           <Link key={author.slug} to={`/authors/${author.slug}/`} style={resultLinkStyle(t)}>
             <span>{author.name}</span>
             <span style={{ color: t.label, fontSize: "0.7rem", marginLeft: "0.5rem" }}>
-              {textRun("— ", author.patentCount, " ", pluralize(author.patentCount, "patent"))}
+              {msg("search.results.authorMeta", { count: author.patentCount })}
             </span>
           </Link>
         ))}

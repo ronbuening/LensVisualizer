@@ -21,6 +21,7 @@ import type { Theme } from "../../../types/theme.js";
 import type { FieldGeometryState } from "../../../optics/fieldGeometry.js";
 import PerspectivePupilView from "./perspective/PerspectivePupilView.js";
 import { exitPupilCoverageNote } from "./pupilCoverageNote.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface PupilAberrationTabProps {
   L: RuntimeLens;
@@ -96,18 +97,20 @@ function CenteredPupilContent({ L, t, fieldGeometry, preparedState, analysisCont
     return (
       <div style={{ display: "grid", gap: 6, padding: "8px 0" }}>
         <AnalysisMetricRow
-          label="Paraxial EP Z"
+          label={msg("vignetting.pupils.paraxialEp")}
           value={`${profiles.ep.paraxialEpZRelStop.toFixed(1)} mm`}
-          note="relative to the stop"
+          note={msg("vignetting.pupils.fromStop")}
           t={t}
         />
         <AnalysisMetricRow
-          label="Paraxial XP Z"
-          value={telecentricXP ? "∞ (telecentric)" : `${profiles.xp.paraxialXpZRelLastSurf.toFixed(1)} mm`}
-          note="relative to the last surface"
+          label={msg("vignetting.pupils.paraxialXp")}
+          value={
+            telecentricXP ? msg("vignetting.pupils.telecentric") : `${profiles.xp.paraxialXpZRelLastSurf.toFixed(1)} mm`
+          }
+          note={msg("vignetting.pupils.fromLastSurface")}
           t={t}
         />
-        <span style={{ color: t.muted, fontSize: 10 }}>Angular pupil shifts require a collimated object beam.</span>
+        <span style={{ color: t.muted, fontSize: 10 }}>{msg("vignetting.pupils.needCollimated")}</span>
       </div>
     );
   }
@@ -115,7 +118,7 @@ function CenteredPupilContent({ L, t, fieldGeometry, preparedState, analysisCont
   if (profiles.ep.samples.length < 2) {
     return (
       <div style={{ color: t.muted, fontSize: 10, padding: "8px 0", transition: "color 0.3s" }}>
-        Unable to compute pupil aberration profile for this lens state.
+        {msg("vignetting.pupils.unusable")}
       </div>
     );
   }
@@ -126,7 +129,7 @@ function CenteredPupilContent({ L, t, fieldGeometry, preparedState, analysisCont
     <div>
       <div style={{ marginBottom: 8 }}>
         <span style={{ fontSize: 10.5, color: t.muted, transition: "color 0.3s" }}>
-          Pupil aberration (EP &amp; XP shift vs field)
+          {msg("vignetting.pupils.title")}
         </span>
       </div>
       <PupilAberrationChart profiles={profiles} obstructedStop={obstructedStop} t={t} />
@@ -140,19 +143,27 @@ function CenteredPupilContent({ L, t, fieldGeometry, preparedState, analysisCont
           marginTop: 10,
         }}
       >
-        <AnalysisMetricRow label="Max EP shift" value={`${profiles.maxAbsEpShiftMm.toFixed(3)} mm`} t={t} />
         <AnalysisMetricRow
-          label="Max XP shift"
+          label={msg("vignetting.pupils.maxEp")}
+          value={`${profiles.maxAbsEpShiftMm.toFixed(3)} mm`}
+          t={t}
+        />
+        <AnalysisMetricRow
+          label={msg("vignetting.pupils.maxXp")}
           value={
-            telecentricXP ? "∞ (telecentric)" : maxAbsXpShiftMm === null ? "—" : `${maxAbsXpShiftMm.toFixed(3)} mm`
+            telecentricXP
+              ? msg("vignetting.pupils.telecentric")
+              : maxAbsXpShiftMm === null
+                ? "—"
+                : `${maxAbsXpShiftMm.toFixed(3)} mm`
           }
           t={t}
         />
-        <AnalysisMetricRow label="Field" value={`${profiles.halfFieldDeg.toFixed(1)}°`} t={t} />
+        <AnalysisMetricRow label={msg("vignetting.field")} value={`${profiles.halfFieldDeg.toFixed(1)}°`} t={t} />
         <AnalysisMetricRow
-          label="EP Z"
+          label={msg("vignetting.pupils.epZ")}
           value={`${profiles.ep.paraxialEpZRelStop.toFixed(1)} mm`}
-          note="rel. stop"
+          note={msg("vignetting.pupils.fromStopShort")}
           t={t}
         />
       </div>

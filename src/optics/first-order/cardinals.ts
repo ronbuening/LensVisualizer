@@ -55,7 +55,7 @@ export interface CardinalElements {
   frontVertexZ: number;
   /** Rear vertex of the traced system (matrix reference; includes synthetic rear plates). */
   rearVertexZ: number;
-  /** Rear lens vertex used for BFD; differs from `rearVertexZ` only when rear plates are modeled. */
+  /** BFD reference before any terminal air stops or synthetic rear plates. */
   rearLensVertexZ: number;
   imagePlaneZ: number;
   objectIndex: number;
@@ -78,12 +78,18 @@ export function computeCardinalElementsFromState(state: PreparedOpticalState): C
   if (state.z.length < state.surfaces.length) return null;
 
   const matrix = computeSystemMatrix(state);
+  // A terminal flare stop extends the matrix by an air transfer. BFD still starts at the lens.
+  let rear = state.lens.lastLensSurfaceIndex ?? state.surfaces.length - 1;
+  while (rear > 0 && rear !== state.lens.stop.surfaceIndex) {
+    const row = state.surfaces[rear];
+    if (row.profile.kind !== "flat" || row.diffractive || row.nd !== 1 || state.surfaces[rear - 1].nd !== 1) break;
+    rear--;
+  }
   return buildCardinalElementsFromMatrix({
     ...matrix,
     frontVertexZ: state.z[0],
     rearVertexZ: state.z[state.surfaces.length - 1],
-    /* BFD starts at the last drawn lens vertex, before any hidden rear plates. */
-    rearLensVertexZ: state.z[state.lens.lastLensSurfaceIndex ?? state.surfaces.length - 1],
+    rearLensVertexZ: state.z[rear],
     imagePlaneZ: state.imgZ,
   });
 }
@@ -115,7 +121,7 @@ export function buildCardinalElementsFromMatrix({
   D: number;
   frontVertexZ: number;
   rearVertexZ: number;
-  /** Last authored lens vertex; BFD is measured from here so modeled rear plates count as back focus. */
+  /** Rear lens vertex from which to measure BFD, including any intervening rear plates. */
   rearLensVertexZ?: number;
   imagePlaneZ: number;
   objectIndex: number;

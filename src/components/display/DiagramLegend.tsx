@@ -15,16 +15,26 @@ import { collapseBtn } from "../../utils/style/styles.js";
 import CollapseButton from "../controls/CollapseButton.js";
 import { formatChromaticZone, formatSpreadUmFromMm } from "./analysis/chromaticChartUtils.js";
 import type { RuntimeLens, ChromaticRayFanSpread, ChromaticRayFanSpreadByAxis } from "../../types/optics.js";
-import type { Theme } from "../../types/theme.js";
+import type { LegendSwatchId, Theme } from "../../types/theme.js";
 import { describeImageSurface } from "./imageSurfaceText.js";
 import { finiteDiagramFieldAngle } from "../hooks/offAxisRayUtils.js";
 import type { OffAxisMode } from "../../types/state.js";
 import type { CSSProperties } from "react";
+import { msg } from "../../i18n/viewerMsg.js";
+import { textRun } from "../../utils/text.js";
 
 /** A spread's zone, stated in the legend only when a selected channel is left out of the comparison. */
 function zoneNote(spread: ChromaticRayFanSpread, radius: "R" | "EP"): string {
   return spread.omittedChannels?.length ? ` (${formatChromaticZone(spread, radius)})` : "";
 }
+
+const SWATCH_LABEL: Record<LegendSwatchId, string> = {
+  apdPatent: msg("diagram.legend.apdPatent"),
+  apdInferred: msg("diagram.legend.apdInferred"),
+  highIndex: msg("diagram.legend.highIndex"),
+  midIndex: msg("diagram.legend.midIndex"),
+  lowIndex: msg("diagram.legend.lowIndex"),
+};
 
 interface DiagramLegendProps {
   L: RuntimeLens;
@@ -89,10 +99,10 @@ export default function DiagramLegend({
       ? finiteDiagramFieldAngle(L, prepareRuntimeState(L, focusT, zoomT, aberrationT))
       : null;
   const raySource = finiteOnly
-    ? `from object at ${formatDist(focusT, L, zoomT, aberrationT)}`
+    ? msg("diagram.legend.fromObject", { distance: formatDist(focusT, L, zoomT, aberrationT) })
     : rayTracksF
-      ? "tracks focus"
-      : "from \u221e";
+      ? msg("diagram.legend.tracksFocus")
+      : msg("diagram.legend.fromInfinity");
   return (
     <div style={{ padding: "6px 0" }}>
       <div
@@ -104,22 +114,22 @@ export default function DiagramLegend({
         }}
       >
         <span style={{ fontSize: 10.5, color: t.muted, transition: "color 0.3s" }}>
-          {`${isWide ? "Hover" : "Tap"} an element for optical details`}
+          {isWide ? msg("diagram.legend.hover") : msg("diagram.legend.tap")}
         </span>
         {!isWide && (
           <CollapseButton
             expanded={legendExpanded}
             onToggle={() => onLegendExpandedChange?.(!legendExpanded)}
             theme={t}
-            label="LEGEND"
+            label={msg("diagram.legend.title")}
             style={{ marginLeft: "auto" }}
           />
         )}
       </div>
       {(isWide || legendExpanded) && (
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontSize: 9.5 }}>
-          {t.legendSwatches.map(([bg, bd, lb]) => (
-            <div key={lb} style={{ display: "flex", alignItems: "center", gap: 4 }}>
+          {t.legendSwatches.map(([bg, bd, swatch]) => (
+            <div key={swatch} style={{ display: "flex", alignItems: "center", gap: 4 }}>
               <div
                 style={{
                   width: 11,
@@ -130,7 +140,7 @@ export default function DiagramLegend({
                   transition: "all 0.3s",
                 }}
               />
-              <span style={{ color: t.legendText, transition: "color 0.3s" }}>{lb}</span>
+              <span style={{ color: t.legendText, transition: "color 0.3s" }}>{SWATCH_LABEL[swatch]}</span>
             </div>
           ))}
           <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
@@ -147,7 +157,7 @@ export default function DiagramLegend({
               )}
               <path d="M5,1 Q2,5.5 5,10" fill="none" stroke={t.asphStroke} strokeWidth={1.6} strokeLinecap="round" />
             </svg>
-            <span style={{ color: t.legendText }}>Aspheric surface</span>
+            <span style={{ color: t.legendText }}>{msg("diagram.legend.asphere")}</span>
           </div>
           {[...mirrorKinds].map((kind) => (
             <div key={kind} style={{ display: "flex", alignItems: "center", gap: 4 }}>
@@ -161,7 +171,7 @@ export default function DiagramLegend({
                 />
               </svg>
               <span style={{ color: t.legendText }}>
-                {kind === "second-surface" ? "S: silvered rear surface" : "M: reflecting surface"}
+                {kind === "second-surface" ? msg("diagram.legend.mirrorRear") : msg("diagram.legend.mirrorFront")}
               </span>
             </div>
           ))}
@@ -177,26 +187,26 @@ export default function DiagramLegend({
                   strokeLinecap="round"
                 />
               </svg>
-              <span style={{ color: t.legendText }}>Diffractive phase surface</span>
+              <span style={{ color: t.legendText }}>{msg("diagram.legend.diffractive")}</span>
             </div>
           )}
           <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
             <div style={{ width: 3, height: 11, background: t.stop, borderRadius: 1 }} />
-            <span style={{ color: t.legendText }}>Stop</span>
+            <span style={{ color: t.legendText }}>{msg("diagram.legend.stop")}</span>
           </div>
           {L.imageSurface ? (
             <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
               <svg width="11" height="11" viewBox="0 0 11 11">
                 <path d="M7,0.5 Q2,5.5 7,10.5" fill="none" stroke={t.imgLine} strokeWidth="1" />
               </svg>
-              <span
-                style={{ color: t.legendText }}
-              >{`Image surface (fixed, ${describeImageSurface(L.imageSurface)})`}</span>
+              <span style={{ color: t.legendText }}>
+                {msg("diagram.legend.imageSurface", { shape: describeImageSurface(L.imageSurface) })}
+              </span>
             </div>
           ) : (
             <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
               <div style={{ width: 11, height: 1, background: t.imgLine }} />
-              <span style={{ color: t.legendText }}>Image plane (fixed)</span>
+              <span style={{ color: t.legendText }}>{msg("diagram.legend.imagePlane")}</span>
             </div>
           )}
           {showOnAxis && (
@@ -205,7 +215,7 @@ export default function DiagramLegend({
                 <line x1="0" y1="3" x2="14" y2="3" stroke={t.rayWarm} strokeWidth="1.5" />
                 <line x1="0" y1="7" x2="14" y2="7" stroke={t.rayCool} strokeWidth="1.5" />
               </svg>
-              <span style={{ color: t.legendText }}>{`On-axis rays (${raySource})`}</span>
+              <span style={{ color: t.legendText }}>{msg("diagram.legend.onAxis", { source: raySource })}</span>
             </div>
           )}
           {showOffAxis !== "off" && (
@@ -232,8 +242,20 @@ export default function DiagramLegend({
               </svg>
               <span style={{ color: t.legendText }}>
                 {finiteOnly && finiteAngle === null
-                  ? `Off-axis rays (${raySource})`
-                  : `Off-axis rays (${(finiteAngle ?? closeFocusFieldAngleDegForRuntimeLens(halfFieldAtZoom(zoomT, L) * L.offAxisFieldFrac, focusT, zoomT, L, aberrationT)).toFixed(1)}\u00b0${ENABLE_EDGE_PROJECTION && showOffAxis === "edge" ? ", edge proj" : ""}) ${raySource}`}
+                  ? msg("diagram.legend.offAxis", { source: raySource })
+                  : `${msg("diagram.legend.offAxisAngle", {
+                      angle: (
+                        finiteAngle ??
+                        closeFocusFieldAngleDegForRuntimeLens(
+                          halfFieldAtZoom(zoomT, L) * L.offAxisFieldFrac,
+                          focusT,
+                          zoomT,
+                          L,
+                          aberrationT,
+                        )
+                      ).toFixed(1),
+                      source: raySource,
+                    })}${ENABLE_EDGE_PROJECTION && showOffAxis === "edge" ? ", edge proj" : ""}`}
               </span>
             </div>
           )}
@@ -251,14 +273,17 @@ export default function DiagramLegend({
                   opacity="0.35"
                 />
               </svg>
-              <span style={{ color: t.legendText }}>Vignetted (ghost)</span>
+              <span style={{ color: t.legendText }}>{msg("diagram.legend.vignetted")}</span>
             </div>
           )}
           {showChromatic &&
             (() => {
               const active = { R: chromR, G: chromG, B: chromB, V: chromV };
               const activeCh = CHROMATIC_CHANNEL_ORDER.filter((channel) => active[channel]);
-              const chromLabel = activeCh.length > 0 ? `Chromatic (${activeCh.join("/")})` : "Chromatic (none)";
+              const chromLabel =
+                activeCh.length > 0
+                  ? msg("diagram.legend.chromatic", { channels: activeCh.join("/") })
+                  : msg("diagram.legend.chromaticNone");
               const axial = !missingDispersion && showOnAxis && axisSpreads.onAxis;
               const fan = !missingDispersion && showOffAxis !== "off" && axisSpreads.offAxis;
               return (
@@ -270,17 +295,31 @@ export default function DiagramLegend({
                     {chromV && <line x1="0" y1="15" x2="22" y2="15" stroke={t.rayChromV} strokeWidth="1.8" />}
                   </svg>
                   <span style={{ color: t.legendText }}>
-                    <span>{missingDispersion ? `${chromLabel} · No dispersion data` : chromLabel}</span>
+                    <span>
+                      {missingDispersion ? msg("diagram.legend.noDispersion", { chromatic: chromLabel }) : chromLabel}
+                    </span>
                     {axial && (
                       <span
                         aria-busy={chromaticSpreadStale || undefined}
                         style={{ opacity: chromaticSpreadStale ? 0.65 : undefined }}
                       >
-                        {` · LoCA ${formatSpreadUmFromMm(axial.axialInterceptSpreadMm)}${zoneNote(axial, "R")}`}
+                        {textRun(
+                          " · ",
+                          msg("diagram.legend.loca", {
+                            spread: `${formatSpreadUmFromMm(axial.axialInterceptSpreadMm)}${zoneNote(axial, "R")}`,
+                          }),
+                        )}
                       </span>
                     )}
                     {fan && (
-                      <span>{`${axial ? " / " : " · "}off-axis fan spread ${formatSpreadUmFromMm(fan.imagePlaneHeightSpreadMm)}${zoneNote(fan, "EP")}`}</span>
+                      <span>
+                        {textRun(
+                          axial ? " / " : " · ",
+                          msg("diagram.legend.fan", {
+                            spread: `${formatSpreadUmFromMm(fan.imagePlaneHeightSpreadMm)}${zoneNote(fan, "EP")}`,
+                          }),
+                        )}
+                      </span>
                     )}
                   </span>
                 </div>
@@ -290,9 +329,9 @@ export default function DiagramLegend({
             <button
               onClick={onOpenAbbeDiagram}
               style={{ ...collapseBtn(t), marginLeft: "auto" } as CSSProperties}
-              title="Open Abbe glass map"
+              title={msg("diagram.legend.abbeTitle")}
             >
-              Abbe ↗
+              {msg("diagram.legend.abbe")}
             </button>
           )}
           {showChromatic && hasMetricAxis && !missingDispersion && (
@@ -308,7 +347,9 @@ export default function DiagramLegend({
             >
               {showOnAxis && (
                 <>
-                  <span style={{ fontSize: 10, color: t.label, letterSpacing: "0.1em" }}>LoCA / Axial color</span>
+                  <span style={{ fontSize: 10, color: t.label, letterSpacing: "0.1em" }}>
+                    {msg("diagram.legend.locaTitle")}
+                  </span>
                   <span
                     aria-busy={chromaticSpreadStale || undefined}
                     style={{
@@ -322,10 +363,10 @@ export default function DiagramLegend({
                     {axisSpreads.onAxis
                       ? formatSpreadUmFromMm(axisSpreads.onAxis.axialInterceptSpreadMm)
                       : chromaticSpreadStale
-                        ? "pending"
+                        ? msg("diagram.legend.pending")
                         : activeChannelCount >= 2
-                          ? "unavailable"
-                          : "need 2 channels"}
+                          ? msg("diagram.legend.unavailable")
+                          : msg("diagram.legend.needChannels")}
                   </span>
                   {axisSpreads.onAxis?.omittedChannels?.length ? (
                     <span
@@ -340,7 +381,7 @@ export default function DiagramLegend({
               {showOffAxis !== "off" && (
                 <>
                   <span style={{ fontSize: 10, color: t.label, letterSpacing: "0.1em", marginLeft: 6 }}>
-                    Off-axis fan spread
+                    {msg("diagram.legend.fanTitle")}
                   </span>
                   <span
                     style={{
@@ -353,8 +394,8 @@ export default function DiagramLegend({
                     {axisSpreads.offAxis
                       ? formatSpreadUmFromMm(axisSpreads.offAxis.imagePlaneHeightSpreadMm)
                       : activeChannelCount >= 2
-                        ? "unavailable"
-                        : "need 2 channels"}
+                        ? msg("diagram.legend.unavailable")
+                        : msg("diagram.legend.needChannels")}
                   </span>
                   {axisSpreads.offAxis?.omittedChannels?.length ? (
                     <span style={{ fontSize: 10, color: t.muted }}>

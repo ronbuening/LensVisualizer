@@ -8,7 +8,7 @@ export function syntheticMtfResult(): MtfResult {
     support: {
       available: true,
       reason: null,
-      message: "",
+      message: [],
       referenceWavelengthNm: 550,
       useResolvedReference: false,
       spectralLines: [{ wavelengthNm: 550, weight: 1 }],
@@ -24,7 +24,7 @@ export function syntheticMtfResult(): MtfResult {
       tangential: [1, 0.8 - 0.2 * fraction, 0.6 - 0.2 * fraction, 0.4 - 0.2 * fraction, 0.05],
       status: "converged",
       reason: null,
-      message: "",
+      message: [],
       notes: [],
       pupilSampling: "stop",
       gridSize: 32,

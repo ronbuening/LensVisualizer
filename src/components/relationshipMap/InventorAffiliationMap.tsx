@@ -3,12 +3,14 @@ import type { Theme } from "../../types/theme.js";
 import type { UniversalRelationshipGraph } from "../../utils/catalog/universalRelationshipGraph.js";
 import type { RelationshipInsights } from "../../utils/catalog/relationshipInsights.js";
 import { panelCard, searchInput, toggleBtn } from "../../utils/style/styles.js";
-import { pluralize, textRun } from "../../utils/text.js";
+import { textRun } from "../../utils/text.js";
 import useViewBoxZoom from "../hooks/useViewBoxZoom.js";
 import useSvgViewport from "../hooks/useSvgViewport.js";
 import { layoutInventorAffiliations } from "./inventorAffiliationLayout.js";
 import { truncateLabel } from "./layout.js";
 import { PatentEvidence } from "./RelationshipViewShared.js";
+import { msg } from "../../i18n/mapMsg.js";
+import { sentences } from "../../i18n/lists.js";
 
 interface InventorAffiliationMapProps {
   graph: UniversalRelationshipGraph;
@@ -102,25 +104,19 @@ export default function InventorAffiliationMap({
   };
 
   return (
-    <section aria-label="Inventor affiliations">
-      <p style={{ color: t.body, fontSize: "0.8rem", lineHeight: 1.6, marginTop: 0 }}>
-        Inventors sit between their recorded assignees, pulled toward companies with more shared patents. Thicker lines
-        mean more distinct catalog patents. Select an inventor to compare counts and inspect the supporting patents.
-      </p>
-      <p style={{ color: t.muted, fontSize: "0.72rem", lineHeight: 1.6 }}>
-        These are patent attribution links, not employment records. Historical assignee names remain separate. Positions
-        include spacing offsets; the counts give the exact strength of each connection.
-      </p>
+    <section aria-label={msg("maps.view.affiliations")}>
+      <p style={{ color: t.body, fontSize: "0.8rem", lineHeight: 1.6, marginTop: 0 }}>{msg("maps.aff.intro")}</p>
+      <p style={{ color: t.muted, fontSize: "0.72rem", lineHeight: 1.6 }}>{msg("maps.aff.caveat")}</p>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "end", gap: "0.75rem", marginBottom: "0.75rem" }}>
         <label
           style={{ color: t.body, fontSize: "0.75rem", display: "flex", alignItems: "center", gap: 6, minHeight: 44 }}
         >
           <input type="checkbox" checked={includeSingle} onChange={(event) => setIncludeSingle(event.target.checked)} />
-          Include single-assignee inventors
+          {msg("maps.includeSingle")}
         </label>
         <div style={{ flex: "1 1 240px", maxWidth: "28rem" }}>
           <label htmlFor={filterId} style={{ color: t.label, fontSize: "0.72rem", display: "block", marginBottom: 5 }}>
-            Organization
+            {msg("maps.label.organization")}
           </label>
           <select
             id={filterId}
@@ -128,7 +124,7 @@ export default function InventorAffiliationMap({
             onChange={(event) => setAssigneeFilter(event.target.value)}
             style={{ ...searchInput(t), width: "100%", minHeight: 44 }}
           >
-            <option value="">All organizations</option>
+            <option value="">{msg("maps.aff.all")}</option>
             {network.assignees.map((assignee) => (
               <option key={assignee.id} value={assignee.id}>
                 {assignee.name}
@@ -138,35 +134,20 @@ export default function InventorAffiliationMap({
         </div>
       </div>
       <p role="status" style={{ color: t.label, fontSize: "0.72rem", lineHeight: 1.6 }}>
-        {textRun(
-          "Showing ",
-          records.length,
-          " ",
-          pluralize(records.length, "inventor"),
-          " and ",
-          layout.assignees.length,
-          " ",
-          pluralize(layout.assignees.length, "assignee"),
-          ". The catalog has ",
-          multiCount,
-          " ",
-          pluralize(multiCount, "inventor"),
-          " with multiple assignees; ",
-          unassignedCount,
-          " ",
-          pluralize(unassignedCount, "inventor"),
-          " without a named assignee ",
-          unassignedCount === 1 ? "is" : "are",
-          " excluded from this view.",
-        )}
+        {msg("maps.aff.status", {
+          inventors: msg("maps.count.inventors", { count: records.length }),
+          assignees: msg("maps.count.assignees", { count: layout.assignees.length }),
+          multi: msg("maps.count.inventors", { count: multiCount }),
+          count: unassignedCount,
+        })}
       </p>
       {hiddenInventor && (
         <p style={{ color: t.label, fontSize: "0.75rem" }}>
           {hiddenInventor.affiliations.length === 0 ? (
-            `${hiddenInventor.inventor.name} has no named assignee in this catalog.`
+            msg("maps.aff.noAssignee", { inventor: hiddenInventor.inventor.name })
           ) : (
             <>
-              <span>{textRun(hiddenInventor.inventor.name, " is hidden by the current filters. ")}</span>
+              <span>{textRun(msg("maps.aff.hidden", { inventor: hiddenInventor.inventor.name }), " ")}</span>
               <button
                 type="button"
                 onClick={() => {
@@ -175,38 +156,36 @@ export default function InventorAffiliationMap({
                 }}
                 style={buttonStyle}
               >
-                Show selected inventor
+                {msg("maps.aff.show")}
               </button>
             </>
           )}
         </p>
       )}
       {records.length === 0 ? (
-        <p style={{ ...panelCard(t), padding: "1.5rem", color: t.muted }}>
-          No inventors match these filters. Include single-assignee inventors or choose another organization.
-        </p>
+        <p style={{ ...panelCard(t), padding: "1.5rem", color: t.muted }}>{msg("maps.aff.empty")}</p>
       ) : (
         <>
           <div
             role="group"
-            aria-label="Affiliation map navigation"
+            aria-label={msg("maps.aff.nav")}
             style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}
           >
             <button type="button" disabled={!zoom.canZoomIn} onClick={zoom.zoomIn} style={buttonStyle}>
-              Zoom in
+              {msg("maps.zoomIn")}
             </button>
             <button type="button" disabled={!zoom.canZoomOut} onClick={zoom.zoomOut} style={buttonStyle}>
-              Zoom out
+              {msg("maps.zoomOut")}
             </button>
             <button type="button" onClick={zoom.reset} style={buttonStyle}>
-              Fit affiliations
+              {msg("maps.aff.fit")}
             </button>
           </div>
           <div style={{ ...panelCard(t), height: "65vh", minHeight: 420, maxHeight: 720, overflow: "hidden" }}>
             <svg
               ref={svgRef}
               role="group"
-              aria-label="Inventor affiliation map"
+              aria-label={msg("maps.aff.map")}
               viewBox={zoom.viewBox}
               style={{
                 width: "100%",
@@ -237,8 +216,11 @@ export default function InventorAffiliationMap({
                       opacity={activeId && !active ? 0.12 : active ? 0.95 : 0.45}
                     >
                       <title>
-                        {nodes.get(inventor.id)!.name} — {nodes.get(company.id)!.name}: {link.patentIds.length} distinct
-                        patents
+                        {msg("maps.aff.link", {
+                          inventor: nodes.get(inventor.id)!.name,
+                          assignee: nodes.get(company.id)!.name,
+                          count: link.patentIds.length,
+                        })}
                       </title>
                     </line>
                   );
@@ -253,7 +235,10 @@ export default function InventorAffiliationMap({
                     key={point.id}
                     role="button"
                     tabIndex={0}
-                    aria-label={`${node.name}, ${company ? "assignee" : "inventor"}`}
+                    aria-label={msg("maps.nodeName", {
+                      name: node.name,
+                      role: msg(company ? "maps.kind.assignee" : "maps.kind.author"),
+                    })}
                     aria-pressed={selectedNodeId === point.id}
                     onPointerDown={(event) => event.stopPropagation()}
                     onTouchStart={(event) => event.stopPropagation()}
@@ -314,28 +299,20 @@ export default function InventorAffiliationMap({
               })}
             </svg>
           </div>
-          <p style={{ color: t.muted, fontSize: "0.7rem", lineHeight: 1.5 }}>
-            ○ Inventor · □ Assignee · Scroll or pinch to zoom, drag to pan. Hover or select a node to read its name;
-            company labels appear as you zoom. Organization filtering retains every affiliation of the matching
-            inventors.
-          </p>
+          <p style={{ color: t.muted, fontSize: "0.7rem", lineHeight: 1.5 }}>{msg("maps.aff.legend")}</p>
         </>
       )}
       {inspected && (
-        <section aria-label="Affiliation evidence" style={{ ...panelCard(t), padding: "1rem", marginTop: "1rem" }}>
+        <section aria-label={msg("maps.aff.evidence")} style={{ ...panelCard(t), padding: "1rem", marginTop: "1rem" }}>
           <h3 style={{ color: t.title, fontSize: "0.9rem", margin: "0 0 0.5rem" }}>
-            {textRun(inspected.inventor.name, ": assignee connections")}
+            {msg("maps.aff.heading", { inventor: inspected.inventor.name })}
           </h3>
           <p style={{ color: t.muted, fontSize: "0.72rem", lineHeight: 1.6 }}>
-            {textRun(
-              "Percentages use this inventor’s ",
-              inspected.assignedPatentCount,
-              " distinct assigned ",
-              pluralize(inspected.assignedPatentCount, "patent"),
-              ". A jointly assigned patent counts for each named assignee, so percentages can total more than 100%.",
+            {sentences([
+              msg("maps.aff.percentNote", { count: inspected.assignedPatentCount }),
               inspected.unassignedPatentCount > 0 &&
-                ` Another ${inspected.unassignedPatentCount} ${pluralize(inspected.unassignedPatentCount, "patent")} ${inspected.unassignedPatentCount === 1 ? "has" : "have"} no named assignee and ${inspected.unassignedPatentCount === 1 ? "is" : "are"} excluded from these percentages.`,
-            )}
+                msg("maps.aff.percentExtra", { count: inspected.unassignedPatentCount }),
+            ])}
           </p>
           {inspected.affiliations.map((link) => (
             <div
@@ -352,9 +329,7 @@ export default function InventorAffiliationMap({
               <span style={{ color: t.label }}>
                 {textRun(
                   " · ",
-                  link.patentIds.length,
-                  " ",
-                  pluralize(link.patentIds.length, "patent"),
+                  msg("common.patentCount", { count: link.patentIds.length }),
                   " · ",
                   Math.round(link.share * 100),
                   "%",
@@ -370,15 +345,15 @@ export default function InventorAffiliationMap({
           ))}
         </section>
       )}
-      <section aria-label="Inventor connection list" style={{ marginTop: "1rem" }}>
-        <h3 style={{ color: t.title, fontSize: "0.85rem" }}>Compare inventor connections</h3>
+      <section aria-label={msg("maps.aff.list")} style={{ marginTop: "1rem" }}>
+        <h3 style={{ color: t.title, fontSize: "0.85rem" }}>{msg("maps.aff.compare")}</h3>
         <div style={{ overflowX: "auto", maxHeight: "24rem", overflowY: "auto", ...panelCard(t) }}>
           <table
             style={{ borderCollapse: "collapse", width: "100%", fontSize: "0.75rem", color: t.body, textAlign: "left" }}
           >
             <thead>
               <tr>
-                {["Inventor", "Assignee connections · distinct patents"].map((label) => (
+                {[msg("maps.label.inventor"), msg("maps.aff.listConnections")].map((label) => (
                   <th
                     key={label}
                     scope="col"

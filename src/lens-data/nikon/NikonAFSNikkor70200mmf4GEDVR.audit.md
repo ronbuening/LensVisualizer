@@ -27,3 +27,27 @@ Compared wide/middle/tele local-site sections with Fig. 1; retained SDs. G2 move
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-22 — S25, defer
+
+US 2017/0315337 A1, Example 1. S25 is a flare stop 0.5 mm before S26. A common 11.3 mm trial leaves 90% lower
+30 lp/mm at .540/.372 at the two ends. A measured opening is needed even for this low-sensitivity plane.
+
+The wide-end 11.3 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.402 to 0.402 and
+relative illumination from 0.376 to 0.376. These are wide-open sensitivities. The positions come from the
+existing transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — S25 source check
+
+[US 2017/0315337 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20170315337), Fig. 1 and
+Table 1 (PDF 2, 35). FS opening unresolved. Flare stopper FS at S25 stays 0.50 mm ahead of S26 in the rear
+assembly. FS is drawn as a line across the axis. The adjacent lens rim cannot supply its opening. The 11.3 mm
+trial passes all sampled interior cells at the design fields. No separate usable tip pair is printed.
+
+## 2026-12-23 — S25 against the printed coma curves, no change
+
+[US 2017/0315337 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20170315337), Figs. 2A–2C (PDF
+3), plots coma at Y = 21.60, 18.40, 15.10 and 10.80 mm. The readable lower ends at W/M/T, traced without rims, cross S26–S28 at
+10.7–11.4 mm for all ten rays. The catalog rims there are 11.3 mm. At S25, 0.5 mm ahead of S26,
+the same rays cross at 10.5–11.3 mm. The curves cannot separate FS from the rim behind it, and an FS near 11 mm would
+pass almost the same light as the present model. S25 stays omitted.

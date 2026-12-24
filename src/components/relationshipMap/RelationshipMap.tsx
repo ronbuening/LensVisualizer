@@ -14,7 +14,7 @@ import { toggleBtn } from "../../utils/style/styles.js";
 import type { Theme } from "../../types/theme.js";
 import type { PartyRef, RelationshipGraph } from "../../utils/catalog/relationshipGraph.js";
 import { layoutRelationshipGraph } from "./layout.js";
-import { pluralize } from "../../utils/text.js";
+import { msg } from "../../i18n/mapMsg.js";
 
 interface RelationshipMapProps {
   graph: RelationshipGraph;
@@ -62,10 +62,11 @@ export default function RelationshipMap({
   const activeNodeId = hoveredNodeId ?? selectedPatentId;
 
   const centerName = graph.center.ref.name;
-  const ariaLabel = `Relationship map centered on ${centerName}: ${graph.patents.length} ${pluralize(
-    graph.patents.length,
-    "patent",
-  )}, ${graph.parties.length} related ${graph.parties.length === 1 ? "inventor or assignee" : "inventors and assignees"}`;
+  const ariaLabel = msg("maps.focus.label", {
+    name: centerName,
+    patents: msg("common.patentCount", { count: graph.patents.length }),
+    parties: msg("maps.focus.parties", { count: graph.parties.length }),
+  });
 
   const legendItemStyle: CSSProperties = { display: "flex", alignItems: "center", gap: 6 };
   const legendSwatch = (stroke: string, square: boolean): CSSProperties => ({
@@ -93,7 +94,7 @@ export default function RelationshipMap({
             border: `1px solid ${t.toggleBorder}`,
           }}
         >
-          Reset view
+          {msg("maps.focus.reset")}
         </button>
       )}
       {/* Bordered viewport: makes the zoom/pan region visually distinct from
@@ -166,7 +167,11 @@ export default function RelationshipMap({
                   key={node.id}
                   role="button"
                   tabIndex={0}
-                  aria-label={`Patent ${patent.patentNumber}${year ? `, ${year}` : ""}`}
+                  aria-label={
+                    year
+                      ? msg("maps.focus.patentYear", { patent: patent.patentNumber, year })
+                      : msg("maps.focus.patent", { patent: patent.patentNumber })
+                  }
                   style={{ cursor: "pointer" }}
                   onPointerDown={stopNodePointerDown}
                   onPointerEnter={() => setHoveredNodeId(node.id)}
@@ -218,7 +223,9 @@ export default function RelationshipMap({
                 key={node.id}
                 role="button"
                 tabIndex={0}
-                aria-label={`Recenter map on ${party.ref.name}${isAssignee ? " (assignee)" : " (inventor)"}`}
+                aria-label={msg(isAssignee ? "maps.focus.recenterAssignee" : "maps.focus.recenterInventor", {
+                  name: party.ref.name,
+                })}
                 style={{ cursor: "pointer" }}
                 onPointerDown={stopNodePointerDown}
                 onPointerEnter={() => setHoveredNodeId(node.id)}
@@ -282,15 +289,15 @@ export default function RelationshipMap({
         }}
       >
         <span style={legendItemStyle}>
-          <span style={legendSwatch(t.rayWarm, false)} /> Inventor
+          <span style={legendSwatch(t.rayWarm, false)} /> {msg("maps.label.inventor")}
         </span>
         <span style={legendItemStyle}>
-          <span style={legendSwatch(t.rayCool, true)} /> Assignee
+          <span style={legendSwatch(t.rayCool, true)} /> {msg("maps.label.assignee")}
         </span>
         <span style={legendItemStyle}>
-          <span style={legendSwatch(t.stop, false)} /> Patent
+          <span style={legendSwatch(t.stop, false)} /> {msg("maps.label.patent")}
         </span>
-        <span style={{ marginLeft: "auto" }}>Pinch or scroll to zoom · drag to pan</span>
+        <span style={{ marginLeft: "auto" }}>{msg("maps.focus.hint")}</span>
       </div>
     </div>
   );

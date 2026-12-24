@@ -5,7 +5,7 @@
  */
 
 import { clearSemiDiameter } from "../geometry/rimCut.js";
-import type { CompiledStateSurface } from "../types.js";
+import type { CompiledStateSurface, Vec3 } from "../types.js";
 import type { TraceGeometry } from "./types.js";
 
 /** Radial relationship between a ray hit and a surface's active aperture band. */
@@ -77,7 +77,28 @@ function activeSemiDiameter(
 ): number | null {
   if (surface.physicalIndex === geometry.stopSurfaceIndex && stopSemiDiameter !== undefined) return stopSemiDiameter;
   if (typeof surface.sd !== "number" || !surface.clips) return null;
-  return clearSemiDiameter(surface.sd, surface.rimCut);
+  return clearSemiDiameter(surface.clearSd ?? surface.sd, surface.rimCut);
+}
+
+/**
+ * Test only the actual air segment. A concave rim can cross the aperture plane
+ * even when its vertex does not. Extending a ray past the next glass hit would
+ * test a fictitious crossing on the wrong side of the refraction.
+ */
+export function airApertureClip(
+  aperture: NonNullable<CompiledStateSurface["airAperture"]>,
+  currentZ: number,
+  nextZ: number,
+  start: Vec3,
+  end: Vec3,
+): Vec3 | null {
+  const z = (aperture.from === "current" ? currentZ : nextZ) + aperture.offsetMm;
+  if (z < start[2] - TRACE_CLIP_ABS_TOLERANCE || z > end[2] + TRACE_CLIP_ABS_TOLERANCE) return null;
+  const dz = end[2] - start[2];
+  const t = dz > 0 ? Math.max(0, Math.min(1, (z - start[2]) / dz)) : 0;
+  const x = start[0] + (end[0] - start[0]) * t;
+  const y = start[1] + (end[1] - start[1]) * t;
+  return exceedsAperture(Math.hypot(x, y), aperture.sd) ? [x, y, z] : null;
 }
 
 function exceedsAperture(radius: number, semiDiameter: number): boolean {

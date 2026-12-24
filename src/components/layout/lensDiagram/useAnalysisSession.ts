@@ -24,6 +24,8 @@ import type { AnalysisTabId } from "../../../types/state.js";
 import { analysisJobKey, analysisJobState, type AnalysisClient } from "../../hooks/analysisWorkerClient.js";
 import type { AnalysisJobSource } from "../../hooks/useAnalysisJob.js";
 import type { AnalysisTabRendererContext } from "./analysisTabRenderers.js";
+import { msg } from "../../../i18n/viewerMsg.js";
+import { analysisReasonText } from "../../display/analysis/analysisReasonText.js";
 
 /** What a panel knows about its lens at the current slider state; everything a session derives from. */
 export interface AnalysisSessionInput {
@@ -82,10 +84,8 @@ const ANALYSIS_TAB_SECTIONS: Record<AnalysisTabId, readonly AnalysisSectionId[]>
   fieldMap: ["mtf", "field-curvature", "vignetting", "distortion", "chromatic"],
 };
 
-const FOLDED_PATH_NOTICE =
-  "Folded mirror optical path. Analyses count only rays on the design path; stray light, baffles and mirror reflectance are not modelled.";
-const MOVEMENT_GUARD_TEXT =
-  "This analysis tab is not available while tilt or shift is active. Its centered-lens computation is suppressed until each section uses the fixed-sensor perspective trace context.";
+const FOLDED_PATH_NOTICE = msg("analysis.foldedNotice");
+const MOVEMENT_GUARD_TEXT = msg("analysis.movementNotice");
 
 /**
  * Derive one lens's analysis session for the active tab.
@@ -210,9 +210,13 @@ export default function useAnalysisSession(
     if (!isFisheyeProjection(projection)) return null;
     const fullFieldDeg = projectionValueAtZoom(projection.fullFieldDeg, analysisInputs.zoomT);
     const imageCircleMm = projectionValueAtZoom(projection.imageCircleMm, analysisInputs.zoomT);
-    return `Circular fisheye projection (${projection.kind === "fisheye-equisolid" ? "equisolid" : "equidistant"}): ${fullFieldDeg?.toFixed(0) ?? "unknown"}° field${
-      imageCircleMm ? ` over a ${imageCircleMm.toFixed(1)} mm image circle` : ""
-    }. Projection-aware tabs use vector field launch beyond the slope-safe cone; scalar-only sections stay within their validated tracing range.`;
+    const values = {
+      projection: projection.kind === "fisheye-equisolid" ? msg("analysis.equisolid") : msg("analysis.equidistant"),
+      field: fullFieldDeg?.toFixed(0) ?? "?",
+    };
+    return imageCircleMm
+      ? msg("analysis.fisheyeCircleNotice", { ...values, circle: imageCircleMm.toFixed(1) })
+      : msg("analysis.fisheyeNotice", values);
   })();
   const foldedTraceDiagnostics = useMemo(() => {
     const env = (import.meta as { env?: { DEV?: boolean } }).env;
@@ -258,7 +262,10 @@ export default function useAnalysisSession(
     analysisRequest.pose?.active &&
     sections.every((section) => !analysisSectionAvailability(section, snapshotPerspectiveContext, L).available);
   const guard: AnalysisSession["guard"] = centeredGuard?.reason
-    ? { kind: centeredGuard.unsupportedPath ? "optical-path" : "finite-focus", text: centeredGuard.reason }
+    ? {
+        kind: centeredGuard.unsupportedPath ? "optical-path" : "finite-focus",
+        text: analysisReasonText(centeredGuard.reason),
+      }
     : movementUnsupported
       ? { kind: "movement", text: MOVEMENT_GUARD_TEXT }
       : null;

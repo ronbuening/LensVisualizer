@@ -3,6 +3,7 @@ import { canonicalPagePath } from "../../utils/seo/siteUrls.js";
 import type { Theme } from "../../types/theme.js";
 import { ARTICLES } from "../../utils/content/homepageContent.js";
 import useMediaQuery from "../../utils/useMediaQuery.js";
+import { msg } from "../../i18n/msg.js";
 
 interface TrustStripProps {
   theme: Theme;
@@ -11,11 +12,11 @@ interface TrustStripProps {
 export default function TrustStrip({ theme: t }: TrustStripProps) {
   const isWide = useMediaQuery("(min-width: 720px)", { ssrDefault: false });
 
-  const stats = ["Patent-derived optical models", `${ARTICLES.length} articles & guides on numerous topics`];
+  const stats = [msg("home.stats.models"), msg("home.stats.articles", { count: ARTICLES.length })];
 
   const links: { label: string; to: string }[] = [
-    { label: "About Surface & Stop", to: "/articles/about-site" },
-    { label: "About the Author", to: "/articles/about-author" },
+    { label: msg("home.aboutSite"), to: "/articles/about-site" },
+    { label: msg("home.aboutAuthor"), to: "/articles/about-author" },
   ];
 
   return (

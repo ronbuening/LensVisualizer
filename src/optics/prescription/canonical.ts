@@ -20,6 +20,7 @@ import type { AsphericCoefficients } from "../../types/asphericSchema.js";
 import type { FocusV2Input } from "../../types/lensDataV2.js";
 import type {
   AnnotationData,
+  AirAperture,
   DiffractivePhaseSurface,
   FiniteConjugate,
   LensProjectionConfig,
@@ -71,6 +72,9 @@ export interface CanonicalSurface {
   /** Clear semi-diameter in mm. Absent only on a stop whose radius the engine derives or takes from a schedule. */
   sd?: number;
   innerSd?: number;
+  /** Effective radius at the exact hit, independent of the drawn cap. */
+  clearSd?: number;
+  airAperture?: AirAperture;
   rimCutDepthMm?: number;
   rimCutDepthSource?: string;
   rimExtensionSd?: number;

@@ -18,6 +18,8 @@ import type { Theme } from "../../types/theme.js";
 import type { GraphPatentNode, PartyRef } from "../../utils/catalog/relationshipGraph.js";
 import type { PatentPartyRole } from "../../types/catalog.js";
 import { panelCard } from "../../utils/style/styles.js";
+import { msg } from "../../i18n/mapMsg.js";
+import { textRun } from "../../utils/text.js";
 
 interface PatentDetailCardProps {
   patent: GraphPatentNode;
@@ -76,7 +78,7 @@ export default function PatentDetailCard({
       <button
         type="button"
         onClick={onClose}
-        aria-label="Close patent details"
+        aria-label={msg("maps.closePatent")}
         style={{
           position: "absolute",
           top: "0.5rem",
@@ -88,7 +90,7 @@ export default function PatentDetailCard({
           fontSize: "0.85rem",
         }}
       >
-        Close
+        {msg("maps.close")}
       </button>
 
       <h3
@@ -106,13 +108,15 @@ export default function PatentDetailCard({
 
       {patent.assignees.length > 0 && (
         <p style={{ color: t.muted, fontSize: "0.72rem", margin: "0.2rem 0" }}>
-          Assignee: <PatentPartyList names={patent.assignees} renderName={(name) => renderParty(name, "assignee")} />
+          <span>{textRun(msg("maps.patent.assignee"), " ")}</span>
+          <PatentPartyList names={patent.assignees} renderName={(name) => renderParty(name, "assignee")} />
         </p>
       )}
 
       {patent.authors.length > 0 && (
         <p style={{ color: t.muted, fontSize: "0.72rem", margin: "0.2rem 0 0.55rem" }}>
-          Inventors: <PatentPartyList names={patent.authors} renderName={(name) => renderParty(name, "author")} />
+          <span>{textRun(msg("maps.patent.inventors"), " ")}</span>
+          <PatentPartyList names={patent.authors} renderName={(name) => renderParty(name, "author")} />
         </p>
       )}
 

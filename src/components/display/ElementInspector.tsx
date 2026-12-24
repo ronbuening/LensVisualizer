@@ -7,19 +7,30 @@
  */
 
 import type { CSSProperties } from "react";
-import type { RuntimeLens, ElementData, ImagePlaneNormal, SurfaceData, ChromaticChannel } from "../../types/optics.js";
+import type {
+  RuntimeLens,
+  ElementData,
+  ImagePlaneNormal,
+  SurfaceData,
+  SurfaceInteraction,
+  ChromaticChannel,
+} from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
 import type { DispersionQuality } from "../../optics/chromatic.js";
 import {
   CHROMATIC_CHANNEL_METADATA,
   CHROMATIC_CHANNEL_ORDER,
   chromaticChannelIndexLabel,
-  chromaticChannelWavelengthLabel,
 } from "../../optics/chromatic.js";
 import { getAsphericEntriesForElement } from "./asphericElementUtils.js";
 import { withAlpha } from "../../utils/style/styles.js";
 import { textRun } from "../../utils/text.js";
+import { chromaticChannelWavelengthLabel } from "./chromaticChannelText.js";
 import { describeImageSurface } from "./imageSurfaceText.js";
+import { msg } from "../../i18n/viewerMsg.js";
+import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
+import { elementLabelTerm, elementTypeTerm } from "../../i18n/elementTerms.js";
+import { displayList } from "../../i18n/lists.js";
 
 interface ElementInspectorProps {
   info: ElementData;
@@ -38,11 +49,30 @@ const INSPECTOR_GRID: CSSProperties = {
 };
 
 const DISPERSION_QUALITY_LABEL: Record<DispersionQuality, string> = {
-  air: "Air",
-  sellmeier: "Sellmeier",
-  lineIndices: "Measured line indices",
-  abbe: "Abbe estimate",
-  constant: "No dispersion data",
+  air: msg("diagram.element.quality.air"),
+  sellmeier: msg("diagram.element.quality.sellmeier"),
+  lineIndices: msg("diagram.element.quality.lines"),
+  abbe: msg("diagram.element.quality.abbe"),
+  constant: msg("diagram.dispersion.none"),
+};
+
+const INTERACTION_LABEL: Record<SurfaceInteraction["type"], string> = {
+  refract: msg("diagram.surface.refract"),
+  reflect: msg("diagram.surface.reflect"),
+  block: msg("diagram.surface.block"),
+};
+const MIRROR_LABEL: Record<NonNullable<SurfaceInteraction["mirrorKind"]>, string> = {
+  "first-surface": msg("diagram.surface.firstSurface"),
+  "second-surface": msg("diagram.surface.secondSurface"),
+};
+const ACTIVE_SIDE_LABEL: Record<NonNullable<SurfaceInteraction["incidentSide"]>, string> = {
+  front: msg("diagram.surface.activeFront"),
+  rear: msg("diagram.surface.activeRear"),
+  both: msg("diagram.surface.activeBoth"),
+};
+const INACTIVE_SIDE_LABEL: Record<NonNullable<SurfaceInteraction["inactiveSide"]>, string> = {
+  ignore: msg("diagram.surface.inactiveIgnore"),
+  block: msg("diagram.surface.inactiveBlock"),
 };
 
 function fmtNumber(value: number): string {
@@ -77,23 +107,27 @@ function surfaceSummary(surface: SurfaceData): string | null {
   const interaction = surface.interaction;
   const pieces: string[] = [];
   if (interaction) {
-    pieces.push(interaction.type);
-    if (interaction.mirrorKind) pieces.push(interaction.mirrorKind);
-    pieces.push(`active ${interaction.incidentSide ?? "both"}`);
+    pieces.push(INTERACTION_LABEL[interaction.type]);
+    if (interaction.mirrorKind) pieces.push(MIRROR_LABEL[interaction.mirrorKind]);
+    pieces.push(ACTIVE_SIDE_LABEL[interaction.incidentSide ?? "both"]);
     if ((interaction.incidentSide ?? "both") !== "both") {
-      pieces.push(`inactive ${interaction.inactiveSide ?? "ignore"}`);
+      pieces.push(INACTIVE_SIDE_LABEL[interaction.inactiveSide ?? "ignore"]);
     }
-    if (interaction.normal) pieces.push(`normal ${fmtNormal(interaction.normal)}`);
+    if (interaction.normal) pieces.push(msg("diagram.element.normal", { vector: fmtNormal(interaction.normal) }));
   }
-  if (surface.innerSd !== undefined) pieces.push(`innerSd ${fmtMm(surface.innerSd)}`);
+  if (surface.innerSd !== undefined)
+    pieces.push(msg("diagram.surface.innerRadius", { radius: fmtMm(surface.innerSd) }));
   if (surface.diffractive) {
     const order = surface.diffractive.diffractionOrder;
     pieces.push(
-      `diffractive radial phase, order ${order > 0 ? "+" : ""}${order}, λ₀ ${fmtNumber(surface.diffractive.referenceWavelengthNm)} nm`,
+      msg("diagram.surface.diffractive", {
+        order: `${order > 0 ? "+" : ""}${order}`,
+        wavelength: fmtNumber(surface.diffractive.referenceWavelengthNm),
+      }),
     );
   }
   if (pieces.length === 0) return null;
-  return pieces.join(", ");
+  return displayList(pieces);
 }
 
 interface ElementDispersionRow {
@@ -115,9 +149,11 @@ function elementDispersionRows(info: ElementData, L: RuntimeLens): ElementDisper
       quality: entry.quality,
       qualityLabel:
         entry.quality === "lineIndices" && info.ng === undefined
-          ? `Measured ${info.indexReference === "e" ? "C′/e/F′" : `C/${info.indexReference ?? "d"}/F`}; g estimated`
+          ? msg("diagram.element.quality.linesEstimated", {
+              lines: info.indexReference === "e" ? "C′/e/F′" : `C/${info.indexReference ?? "d"}/F`,
+            })
           : entry.quality === "sellmeier" && (entry.glassEntry?.polynomial || entry.glassEntry?.powerSeries)
-            ? "Catalog polynomial"
+            ? msg("diagram.element.quality.polynomial")
             : DISPERSION_QUALITY_LABEL[entry.quality],
       glassName: entry.glassEntry?.name ?? null,
       indices: {
@@ -132,6 +168,8 @@ function elementDispersionRows(info: ElementData, L: RuntimeLens): ElementDisper
 }
 
 export default function ElementInspector({ info, L, t, showChromatic, onOpenAsphericCompare }: ElementInspectorProps) {
+  const label = elementLabelTerm(info.label);
+  const type = elementTypeTerm(info.type);
   const indexReference = info.indexReference ?? "d";
   const foldedSurfaceRows = surfaceIndexesForElement(info, L)
     .map((idx) => ({ surface: L.S[idx], summary: surfaceSummary(L.S[idx]) }))
@@ -139,12 +177,18 @@ export default function ElementInspector({ info, L, t, showChromatic, onOpenAsph
   const imagePlane = L.isFoldedOptics && L.source.opticalPath?.imagePlane ? L.imagePlane : null;
   const dispersionRows = showChromatic ? elementDispersionRows(info, L) : [];
   const cementedCount = info.cemented ? L.elements.filter((element) => element.cemented === info.cemented).length : 0;
-  const cementedLabel = cementedCount === 2 ? "DOUBLET" : cementedCount === 3 ? "TRIPLET" : "CEMENTED";
+  const cementedLabel = (group: string) =>
+    cementedCount === 2
+      ? msg("diagram.element.doublet", { group })
+      : cementedCount === 3
+        ? msg("diagram.element.triplet", { group })
+        : msg("diagram.element.cemented", { group });
 
   return (
     <div>
       <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 6, flexWrap: "wrap" }}>
         <span
+          lang={label.lang}
           style={{
             fontSize: 14,
             fontWeight: 700,
@@ -153,7 +197,7 @@ export default function ElementInspector({ info, L, t, showChromatic, onOpenAsph
             transition: "color 0.3s",
           }}
         >
-          {info.label}
+          {label.text}
         </span>
         {info.name !== info.label && (
           <span style={{ fontSize: 11, color: t.muted, transition: "color 0.3s" }}>{info.name}</span>
@@ -171,7 +215,7 @@ export default function ElementInspector({ info, L, t, showChromatic, onOpenAsph
               transition: "all 0.3s",
             }}
           >
-            {info.apd === "patent" ? "APD (PATENT)" : "APD (INFERRED)"}
+            {info.apd === "patent" ? msg("diagram.element.apdPatent") : msg("diagram.element.apdInferred")}
           </span>
         )}
         {info.cemented && (
@@ -186,7 +230,7 @@ export default function ElementInspector({ info, L, t, showChromatic, onOpenAsph
               transition: "all 0.3s",
             }}
           >
-            {textRun(cementedLabel, " ", info.cemented)}
+            {cementedLabel(info.cemented)}
           </span>
         )}
         {(() => {
@@ -207,7 +251,7 @@ export default function ElementInspector({ info, L, t, showChromatic, onOpenAsph
                   transition: "all 0.3s",
                 }}
               >
-                {count === 2 ? "ASPH \u00d72" : "ASPH"}
+                {count === 2 ? msg("diagram.element.asphereTwice") : msg("diagram.element.asphere")}
               </span>
               {onOpenAsphericCompare && (
                 <button
@@ -224,43 +268,49 @@ export default function ElementInspector({ info, L, t, showChromatic, onOpenAsph
                     transition: "color 0.3s",
                   }}
                 >
-                  Compare to sphere {"\u2192"}
+                  {msg("diagram.element.compare")}
                 </button>
               )}
             </>
           );
         })()}
       </div>
-      <div style={{ fontSize: 10.5, color: t.elemType, marginBottom: 5, transition: "color 0.3s" }}>{info.type}</div>
+      <div lang={type.lang} style={{ fontSize: 10.5, color: t.elemType, marginBottom: 5, transition: "color 0.3s" }}>
+        {type.text}
+      </div>
       {info.indexReferenceNote && (
-        <div style={{ fontSize: 10.5, color: t.muted, marginBottom: 5 }}>{info.indexReferenceNote}</div>
+        <div lang={ENGLISH_CONTENT_LANG} style={{ fontSize: 10.5, color: t.muted, marginBottom: 5 }}>
+          {info.indexReferenceNote}
+        </div>
       )}
       <div style={INSPECTOR_GRID}>
         <div>
           <span style={{ color: t.propLabel }}>
-            {textRun(info.indexReferenceNote ? "n (source)" : `n${indexReference}`, " = ")}
+            {textRun(info.indexReferenceNote ? msg("diagram.element.sourceIndex") : `n${indexReference}`, " = ")}
           </span>
           <span style={{ color: t.value }}>{info.nd}</span>
         </div>
         <div>
           <span style={{ color: t.propLabel }}>
-            {textRun(info.indexReferenceNote ? "ν (source)" : `ν${indexReference}`, " = ")}
+            {textRun(info.indexReferenceNote ? msg("diagram.element.sourceAbbe") : `ν${indexReference}`, " = ")}
           </span>
-          <span style={{ color: t.value }}>{info.vd ?? "not supplied"}</span>
+          <span style={{ color: t.value }}>{info.vd ?? msg("diagram.element.notSupplied")}</span>
         </div>
         <div>
-          <span style={{ color: t.propLabel }}>FL = </span>
+          <span style={{ color: t.propLabel }}>{msg("diagram.element.focal")}</span>
           <span style={{ color: t.value }}>
             {info.fl === undefined ? "—" : `${info.fl > 0 ? "+" : ""}${Number(info.fl.toFixed(2))} mm`}
           </span>
         </div>
         <div>
-          <span style={{ color: t.propLabel }}>Glass: </span>
-          <span style={{ color: t.value }}>{info.glass}</span>
+          <span style={{ color: t.propLabel }}>{msg("diagram.element.glass")}</span>
+          <span lang={ENGLISH_CONTENT_LANG} style={{ color: t.value }}>
+            {info.glass}
+          </span>
         </div>
         {info.absorptionCoefficientPerMm !== undefined && (
           <div>
-            <span style={{ color: t.propLabel }}>Bulk absorption: </span>
+            <span style={{ color: t.propLabel }}>{msg("diagram.element.absorption")}</span>
             <span style={{ color: t.value }}>
               {textRun("α = ", fmtNumber(info.absorptionCoefficientPerMm), " mm⁻¹")}
             </span>
@@ -271,7 +321,9 @@ export default function ElementInspector({ info, L, t, showChromatic, onOpenAsph
           if (entries.length === 0) return null;
           return entries.map(({ label, coeffs }) => (
             <div key={label} style={{ gridColumn: "1 / -1" }}>
-              <span style={{ color: t.asphLabel, fontSize: 9.5 }}>{textRun("Asph (", label, "): ")}</span>
+              <span style={{ color: t.asphLabel, fontSize: 9.5 }}>
+                {label === "front" ? msg("diagram.element.asphereFront") : msg("diagram.element.asphereRear")}
+              </span>
               <span style={{ color: t.muted, fontSize: 9 }}>
                 {`K=${coeffs.K?.toExponential(2) ?? ""}${coeffs.A4 ? ` A4=${coeffs.A4.toExponential(2)}` : ""}${coeffs.A6 ? ` A6=${coeffs.A6.toExponential(2)}` : ""}`}
               </span>
@@ -289,15 +341,17 @@ export default function ElementInspector({ info, L, t, showChromatic, onOpenAsph
           ))}
           {imagePlane && (
             <div style={{ gridColumn: "1 / -1" }}>
-              <span style={{ color: t.propLabel }}>{textRun("Image plane ", imagePlane.label, ": ")}</span>
+              <span style={{ color: t.propLabel }}>
+                {msg("diagram.element.imagePlane", { name: imagePlane.label })}
+              </span>
               <span style={{ color: t.value }}>
                 {textRun(
                   "z=",
                   fmtMm(imagePlane.z),
                   " y=",
                   fmtMm(imagePlane.y),
-                  " normal ",
-                  fmtNormal(imagePlane.normal),
+                  " ",
+                  msg("diagram.element.normal", { vector: fmtNormal(imagePlane.normal) }),
                   L.imageSurface ? `, ${describeImageSurface(L.imageSurface)}` : null,
                 )}
               </span>
@@ -311,7 +365,9 @@ export default function ElementInspector({ info, L, t, showChromatic, onOpenAsph
             <div key={row.surfaceLabel} style={{ display: "contents" }}>
               <div>
                 <span style={{ color: t.propLabel }}>
-                  {`Dispersion${dispersionRows.length > 1 ? ` ${row.surfaceLabel}` : ""}: `}
+                  {dispersionRows.length > 1
+                    ? msg("diagram.element.dispersionAt", { surface: row.surfaceLabel })
+                    : msg("diagram.element.dispersion")}
                 </span>
                 <span style={{ color: t.value }}>
                   {`${row.qualityLabel}${row.glassName ? ` (${row.glassName})` : ""}`}
@@ -337,9 +393,11 @@ export default function ElementInspector({ info, L, t, showChromatic, onOpenAsph
                       const channelWavelengthLabel = chromaticChannelWavelengthLabel(ch, indexReference);
                       const wavelengthLabel =
                         usesNativeELineChannels && ch === "G"
-                          ? `Authored mercury e-line reference (${CHROMATIC_CHANNEL_METADATA.G.eLine.wavelengthNm.toFixed(1)} nm)`
+                          ? msg("diagram.element.mercuryLine", {
+                              wavelength: CHROMATIC_CHANNEL_METADATA.G.eLine.wavelengthNm.toFixed(1),
+                            })
                           : usesNativeELineChannels && (ch === "R" || ch === "B")
-                            ? `Cadmium ${channelWavelengthLabel}`
+                            ? msg("diagram.element.cadmiumLine", { line: channelWavelengthLabel })
                             : channelWavelengthLabel;
                       return (
                         <span key={ch} style={{ marginLeft: idx === 0 ? 0 : 10, whiteSpace: "nowrap" }}>
@@ -372,16 +430,26 @@ export default function ElementInspector({ info, L, t, showChromatic, onOpenAsph
                   color: info.vd >= 55 ? t.chromDispLow : info.vd >= 35 ? t.chromDispMid : t.chromDispHigh,
                 }}
               >
-                {info.vd >= 55 ? "Low dispersion" : info.vd >= 35 ? "Normal dispersion" : "High dispersion"}
+                {info.vd >= 55
+                  ? msg("diagram.element.lowDispersion")
+                  : info.vd >= 35
+                    ? msg("diagram.element.normalDispersion")
+                    : msg("diagram.element.highDispersion")}
               </span>
             </div>
           )}
         </div>
       )}
       {info.apdNote && (
-        <div style={{ fontSize: 9.5, color: t.apdNote, marginTop: 3, transition: "color 0.3s" }}>{info.apdNote}</div>
+        <div
+          lang={ENGLISH_CONTENT_LANG}
+          style={{ fontSize: 9.5, color: t.apdNote, marginTop: 3, transition: "color 0.3s" }}
+        >
+          {info.apdNote}
+        </div>
       )}
       <div
+        lang={ENGLISH_CONTENT_LANG}
         style={{
           fontSize: 9.5,
           color: t.role,

@@ -7,6 +7,7 @@ import type { ChromaticChannel } from "../../../../types/optics.js";
 import type { Theme } from "../../../../types/theme.js";
 import { channelColor } from "./PerspectiveChromaticCurves.js";
 import { perspectiveFieldLabel, perspectiveStatusLabel } from "./perspectiveAnalysisUi.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 
 interface PerspectiveChromaticRayFansProps {
   result: PerspectiveChromaticAnalysis;
@@ -29,7 +30,7 @@ export default function PerspectiveChromaticRayFans({ result, t }: PerspectiveCh
   return (
     <div
       style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(176px, 1fr))", gap: 8 }}
-      aria-label="Movement-aware chromatic ray fans from sensor top through center to bottom"
+      aria-label={msg("perspective.chromatic.fans")}
     >
       {result.samples.map((field) => (
         <ChromaticFanTile
@@ -83,7 +84,7 @@ function ChromaticFanTile({
         width="100%"
         style={{ display: "block" }}
         role="img"
-        aria-label={`${perspectiveFieldLabel(field.requestedSensorUv)} fixed-sensor chromatic ray fan`}
+        aria-label={msg("perspective.chromatic.fan", { field: perspectiveFieldLabel(field.requestedSensorUv) })}
       >
         <rect x={22} y={10} width={166} height={88} rx={4} fill="none" stroke={t.panelBorder} />
         <line x1={28} y1={59} x2={182} y2={59} stroke={t.axis} strokeWidth={0.7} strokeDasharray="3,3" />
@@ -105,7 +106,7 @@ function ChromaticFanTile({
           -1
         </text>
         <text x={105} y={106} textAnchor="middle" fill={t.muted} fontSize={7} fontFamily="inherit">
-          pupil 0
+          {msg("perspective.chromatic.pupilZero")}
         </text>
         <text x={182} y={106} textAnchor="end" fill={t.muted} fontSize={7} fontFamily="inherit">
           +1

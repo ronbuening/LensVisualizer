@@ -1,0 +1,10 @@
+---
+translatedFrom: 34b9286b
+notableDesigns: コダックBrownie、コダックRetina、コダックEktra、コダックMedalist、Ektarレンズ、Kodak Anastigmat、Aero-Ektar、Cine Ektar、Instamatic
+---
+
+コダックは、ロチェスターにあったGeorge Eastmanの乾板事業から発展した。1881年にEastmanとHenry StrongがEastman Dry Plate Companyを設立した。1888年には、使う人はボタンを押すだけでよいとうたったカメラKodakが登場し、1892年にEastman Kodak Companyが設立された。コダックの事業は、カメラ、フィルム、現像、プリント、流通を一つの消費者向けの仕組みにまとめたもので、スナップ写真を世界規模で手頃で身近なものにした。
+
+コダックのカメラは、一般向けのほぼすべての分野に及んだ。箱型カメラのBrownie、ロールフィルムを使う折りたたみカメラ、ドイツのKodak AGが製造した35mmカメラのRetinaとRetinette、カートリッジ式のInstamatic、業務用の航空写真機器と映画用機器、のちにはコンパクトデジタルカメラがある。レンズには、Kodak Anastigmat、Ektar、Anaston、Anastar、Ektanonなどの名が付けられた。コダックが自社で設計・製造したものもあるが、多くのカメラには、Schneider KreuznachやRodenstockなどの協力会社や専門メーカーの光学系が使われた。
+
+Ektarはコダックの高級写真用レンズの名称となり、Ektra、Medalist、大判、航空写真、製版などに用いる高品質の撮影レンズに使われた。コダックの映画用フィルム事業も、撮影と映写の標準を定めることで、映画用光学系に間接的な影響を与えた。同社は2012年に連邦破産法第11章の適用を申請し、規模を縮小して再建された。現在は主に、印刷、先端材料、化学製品、映画用フィルム、ライセンスによる消費者向け製品を手がけている。それでも、コダックのカメラとレンズの歴史は、20世紀の写真の土台であり続けている。
