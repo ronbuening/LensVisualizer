@@ -1,24 +1,29 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * JP H10-148758 A, Example 6 (Table 6, p. 8; Figs. 32–37). Hiroyasu Ozaki for Asahi Kogaku Kogyo Co., Ltd. US 6,052,235 A
- * is the same family and prints the same table. The 23 spherical radii, axial spacings and thirteen d-line glass pairs
- * are at the printed millimetre scale.
+ * JP H10-148758 A, Example 6 (Table 6 on p. 8, Figs. 32–37). Hiroyasu Ozaki for Asahi Kogaku Kogyo Co., Ltd. The US
+ * family member, US 6,052,235 A, prints the same table. The 23 spherical radii, axial spacings and thirteen d-line glass
+ * pairs are at the printed millimetre scale.
+ * The link to the production lens is strong. The surface vertices of Example 6 follow the section drawing on Ricoh's
+ * page for this lens to 0.19 mm RMS; the next closest example, Example 5, differs by 0.81 mm.
  * The rows at 82.43, 135.00 and 309.99 mm use the printed spacings and printed back focus. The paraxial focus lies
  * 0.009 mm and 0.017 mm in front of the printed image plane at the first two and 0.017 mm behind it at the third.
  * The 19 rows between them are calculated for a fixed film plane. G2 stands still, as the printed rows show to 0.03 mm.
  * The G3–G4 gap falls to its printed 24.97 mm at 135 mm and then widens, as paragraph 0010 describes.
  * The patent focuses with G1 and prints no near spacings. The focus rows are calculated for Pentax's 1.5 m minimum
- * distance: G1 moves 19.4 mm toward the subject at the wide end and 20.6 mm at the long end.
+ * distance: G1 moves 19.4 mm toward the subject at the wide end and 20.6 mm at the long end. The calculated
+ * magnification there is 0.283×, against Pentax's 0.28×.
  * The iris is printed 0.60 mm ahead of surface 12 and moves with G3. The printed f-numbers give nearly one iris radius,
  * 12.72–12.74 mm. The f-numbers of the calculated rows follow from it.
- * Clear radii are measured on Figs. 32, 34 and 36. Surfaces 7, 11, 14 and 16 are 0.1 to 0.2 mm larger than drawn, for the
+ * Clear radii are measured on Figs. 32, 34 and 36. Surfaces 7, 11, 14 and 16 are up to 0.2 mm larger than drawn, for the
  * printed f/5.7 axial beam at the long end. Surface 10 is 0.15 mm smaller than drawn. It keeps L6 clear of L5 across the
- * 3.15 mm air gap and needs checks.gapSagFrac 0.937. Glass names identify catalog equivalents of the printed values.
+ * 3.15 mm air space, whose two curves take up 94% of it at that radius, so checks.gapSagFrac is 0.937. A smaller surface
+ * 10 would cut the same f/5.7 beam.
+ * The patent names no glasses. The labels are catalog equivalents of the printed values.
  */
 const LENS_DATA = {
   schema: 2,
-  key: "pentax-fa-80-320mm-f45-56",
+  key: "pentax-smc-fa-80-320mm-f45-56",
   maker: "Pentax",
   name: "PENTAX SMC FA 80-320mm f/4.5-5.6",
   subtitle: "JP H10-148758 A, Example 6 — Asahi Kogaku / Ozaki",
@@ -31,7 +36,7 @@ const LENS_DATA = {
     focalLengthMm: { marketing: [80, 320], design: [82.43, 309.99] },
     fNumber: { marketing: 4.5, design: 4.5 },
     closeFocusM: { marketing: 1.5 },
-    specs: ["13 ELEMENTS / 10 GROUPS", "DESIGN f = 82.4–310.0 mm", "DESIGN F/4.5–5.7", "ALL SPHERICAL"],
+    specs: ["13 ELEMENTS / 10 GROUPS", "DESIGN f = 82.43–309.99 mm", "DESIGN F/4.5–5.7", "ALL SPHERICAL"],
   },
   source: {
     patentNumber: "JP H10-148758 A",
@@ -52,7 +57,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 207.33,
       glass: "S-FSL5 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Front positive of the focusing group G1.",
+      role: "Front positive of the focusing group G1. It supplies nearly half of the group's converging power.",
     },
     {
       id: 2,
@@ -64,7 +69,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -245.54,
       glass: "S-TIH6 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Dense-flint negative of G1. It corrects the chromatic aberration of L1 and L3.",
+      role: "Dense-flint negative of G1. It offsets the chromatic aberration of the two low-dispersion positives around it.",
     },
     {
       id: 3,
@@ -76,7 +81,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 167.57,
       glass: "S-FSL5 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Second positive of G1, separated from L2 by a thin air gap.",
+      role: "Second positive of G1 and its strongest element, 0.41 mm behind L2.",
     },
     {
       id: 4,
@@ -88,8 +93,8 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -25.98,
       glass: "S-LAM54 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Strongest negative of G2, cemented to L5.",
-      cemented: "D1",
+      role: "Leading negative of G2, with its power on the strongly curved cemented face.",
+      cemented: "C1",
     },
     {
       id: 5,
@@ -101,8 +106,8 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 34.33,
       glass: "S-NPH53 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Dense-flint positive cemented to L4. It offsets the chromatic aberration of the negatives in G2.",
-      cemented: "D1",
+      role: "Dense-flint positive cemented to L4. It offsets the chromatic aberration of the two negatives in G2.",
+      cemented: "C1",
     },
     {
       id: 6,
@@ -114,7 +119,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -47.84,
       glass: "S-LAH55 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Rear negative of G2.",
+      role: "Rear negative of G2. It spreads the diverging power of the group over a second element.",
     },
     {
       id: 7,
@@ -126,7 +131,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 75.94,
       glass: "S-LAM52 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "First positive of G3, directly behind the iris.",
+      role: "First positive of G3, 0.6 mm behind the iris. It begins to converge the diverging beam from G2.",
     },
     {
       id: 8,
@@ -138,7 +143,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 77.77,
       glass: "S-FSL5 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Second positive of G3.",
+      role: "Second positive of G3, with the more curved face in front. It shares the converging power with L7 and L9.",
     },
     {
       id: 9,
@@ -150,8 +155,8 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 50.36,
       glass: "S-FSL5 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Third positive of G3, cemented to L10.",
-      cemented: "D2",
+      role: "Strongest positive of G3, cemented to L10.",
+      cemented: "C2",
     },
     {
       id: 10,
@@ -164,7 +169,7 @@ const LENS_DATA = {
       focalLengthMm: -36.67,
       glass: "S-TIH6 (OHARA catalog equivalent; production supplier unspecified)",
       role: "Dense-flint negative cemented to L9. It corrects the chromatic aberration of G3.",
-      cemented: "D2",
+      cemented: "C2",
     },
     {
       id: 11,
@@ -176,7 +181,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 74.88,
       glass: "S-BSL7 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Front positive of the nearly afocal rear group G4.",
+      role: "Front positive of the rear group G4, which has almost no net power.",
     },
     {
       id: 12,
@@ -188,8 +193,8 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -22.61,
       glass: "S-LAH66 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Negative of the rear doublet in G4.",
-      cemented: "D3",
+      role: "Strongest negative of the lens, concave toward the subject. It offsets the converging power of L11 and L13.",
+      cemented: "C3",
     },
     {
       id: 13,
@@ -201,8 +206,8 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 39.16,
       glass: "S-TIH11 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "Positive of the rear doublet in G4, cemented to L12.",
-      cemented: "D3",
+      role: "Dense-flint positive cemented to L12. It balances the power and chromatic aberration of the negative.",
+      cemented: "C3",
     },
   ],
   surfaces: [
@@ -260,7 +265,7 @@ const LENS_DATA = {
   },
   gaps: {
     "6": {
-      label: "d6",
+      label: "D6 · G1 to G2",
       values: [
         [4.87, 6.0325, 7.4602, 8.8806, 10.3074, 11.7204, 13.1341, 14.5459, 15.9531, 17.3526, 18.7631, 20.1605, 21.5409, 22.9494, 24.2589],
         [11.4148, 12.5878, 14.0172, 15.4404, 16.8712, 18.2893, 19.7093, 21.1286, 22.5445, 23.9538, 25.3754, 26.785, 28.1787, 29.602, 30.9264],
@@ -287,7 +292,7 @@ const LENS_DATA = {
       ],
     },
     "11": {
-      label: "d11",
+      label: "D11 · G2 to iris",
       values: [
         [24.29, 24.29, 24.29, 24.29, 24.29, 24.29, 24.29, 24.29, 24.29, 24.29, 24.29, 24.29, 24.29, 24.29, 24.29],
         [23.1238, 23.1238, 23.1238, 23.1238, 23.1238, 23.1238, 23.1238, 23.1238, 23.1238, 23.1238, 23.1238, 23.1238, 23.1238, 23.1238, 23.1238],
@@ -314,7 +319,7 @@ const LENS_DATA = {
       ],
     },
     "18": {
-      label: "d18",
+      label: "D18 · G3 to G4",
       values: [
         [27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27],
         [26.404, 26.404, 26.404, 26.404, 26.404, 26.404, 26.404, 26.404, 26.404, 26.404, 26.404, 26.404, 26.404, 26.404, 26.404],
@@ -372,15 +377,15 @@ const LENS_DATA = {
     closeFocusM: 1.5,
     keyframes: [0, 0.08, 0.17, 0.256, 0.339, 0.418, 0.494, 0.567, 0.637, 0.704, 0.769, 0.831, 0.89, 0.948, 1],
     description:
-      "The front group G1 moves toward the subject to focus. The patent prints no near spacings, so the travel from infinity to Pentax's 1.5 m minimum distance is calculated for a fixed film plane: 19.4 mm at the wide end and 20.6 mm at the long end. The iris and the other groups stay in place during focusing.",
+      "The front group G1 moves toward the subject to focus, as the patent states. The patent prints spacings for infinity only. The travel to Pentax's 1.5 m minimum distance is calculated for a fixed film plane: 19.4 mm at the wide end and 20.6 mm at the long end. The iris and the other groups stay in place.",
   },
-  aperture: { fStops: [4.5, 5.6, 8, 11, 16, 22, 32, 38], maxFNumber: [32, 38] },
+  aperture: { fStops: [4.5, 5.6, 8, 11, 16, 22, 32, 38], maxFNumber: [32, 38], blades: 8 },
   layout: { scFill: 0.62, yScFill: 0.34 },
   checks: { gapSagFrac: 0.937 },
   doublets: [
-    { text: "D1", fromSurface: "7", toSurface: "9" },
-    { text: "D2", fromSurface: "16", toSurface: "18" },
-    { text: "D3", fromSurface: "21", toSurface: "23" },
+    { text: "C1", fromSurface: "7", toSurface: "9" },
+    { text: "C2", fromSurface: "16", toSurface: "18" },
+    { text: "C3", fromSurface: "21", toSurface: "23" },
   ],
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "6" },
