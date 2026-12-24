@@ -10,7 +10,7 @@ toc: true
 
 # Hasselblad: Lens Design and History Features
 
-Hasselblad has always worked with outside lens makers. For decades it relied above all on Carl Zeiss, and it developed the HC lenses of the H System together with Fujinon. Three technical articles from 2008 and 2009 describe how that second partnership worked.
+Hasselblad has long worked with outside lens makers. For decades it relied above all on Carl Zeiss, and it developed the HC lenses of the H System together with Fujinon. Three technical articles from 2008 and 2009 describe how that second partnership worked.
 
 ## Designing the HC Lenses
 

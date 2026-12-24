@@ -9,7 +9,7 @@ seriesOrder: 23
 
 # Samsung: NX Lens Stories
 
-Samsung made interchangeable lenses for only a few years. Its newsroom still has interviews with the people behind the NX lenses, most of them in Korean.
+Samsung's newsroom still has interviews with the people behind its NX lenses, most of them in Korean.
 
 | Published | Article | Language | Surface & Stop |
 | --- | --- | --- | --- |
