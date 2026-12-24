@@ -8,7 +8,7 @@
 **Filed:** January 3, 2022\
 **Published:** July 7, 2022\
 **Inventors:** Makoto Nakahara, Akira Mizuma\
-**Assignee:** Canon Inc.\
+**Applicant:** Canon Inc.\
 **Title:** Zoom Lens and Image Pickup Apparatus Having the Same\
 **Example details:** Numerical Example 1, ¶¶0060–0064, Table 1, Figs. 1 and 2A–2B. It is the numerical data of the zoom lens that the text calls Example 1 (¶0050).
 
@@ -117,12 +117,12 @@ G5 moves toward the image to focus on nearer subjects. The patent names it as th
 
 No near spacing is printed, so the movement shown here is calculated. G5 alone moves, the image plane stays fixed, and the travel ends at Canon's closest distances. Between the three positions the closest distance is interpolated along the logarithm of the focal length.
 
-| Closest focus, calculated          |  Wide | Middle | Telephoto |
-| ---------------------------------- | ----: | -----: | --------: |
-| Subject to image plane (m)         |  1.20 |   0.88 |      1.05 |
-| Travel of G5 toward the image (mm) |  3.36 |  10.38 |     20.22 |
-| Gap ahead of G5, d17 (mm)          | 22.31 |  22.27 |     22.29 |
-| Magnification                      | 0.091× | 0.249× |   0.416× |
+| Closest focus, calculated          |   Wide | Middle | Telephoto |
+| ---------------------------------- | -----: | -----: | --------: |
+| Subject to image plane (m)         |   1.20 |   0.88 |      1.05 |
+| Travel of G5 toward the image (mm) |   3.36 |  10.38 |     20.22 |
+| Gap ahead of G5, d17 (mm)          |  22.31 |  22.27 |     22.29 |
+| Magnification                      | 0.091× | 0.249× |    0.416× |
 
 Canon gives 0.09× at 100 mm and 0.41× at 400 mm, which agrees with the calculated values. This supports G5 as the focusing unit of the production lens. [Canon Asia specifications](https://asia.canon/en/consumer/rf100-400mm-f-5-6-8-is-usm/main/specification) MTF is available at infinity only, because the near positions are calculated.
 
@@ -141,20 +141,20 @@ Both faces depart from their base spheres in the same direction, toward the subj
 
 The patent states twelve conditions (¶¶0034–0046) and prints the values of each example in Table 1. Example 1 meets all of them, including the two narrower sets of ranges in ¶¶0047 and 0048.
 
-| Condition                                                   | Range                | Example 1 |
-| ----------------------------------------------------------- | -------------------- | --------: |
-| (1) Overall length at telephoto / focal length at telephoto | 0.10 to 0.80         |      0.67 |
-| (2) Average index of the fourth unit                        | 1.40 to 1.70         |     1.509 |
-| (3) $f_{L2}/f_t$                                            | −0.30 to −0.10       |    −0.153 |
-| (4) $f_{L3}/f_t$                                            | 0.15 to 0.90         |     0.277 |
-| (5) $M_{L4}/M_{L1}$                                         | 0.30 to 3.00         |      0.59 |
-| (6) $f_{L2}/f_{L1}$                                         | −0.80 to −0.20       |     −0.31 |
-| (7) $f_{L4}/f_t$                                            | 0.05 to 0.50         |      0.15 |
-| (8) $f_{L4}/f_{L1}$                                         | 0.10 to 0.70         |      0.30 |
-| (9) $f_{L4}/f_{L3}$                                         | 0.05 to 1.00         |      0.54 |
-| (10) Average specific gravity of the fourth unit            | 0.90 to 2.80         |      1.74 |
-| (11) Average νd of the positive lenses in the first unit    | 55 to 99             |     75.89 |
-| (12) Average νd of the positive lenses in the third unit    | 55 to 99             |     70.23 |
+| Condition                                                   | Range          | Example 1 |
+| ----------------------------------------------------------- | -------------- | --------: |
+| (1) Overall length at telephoto / focal length at telephoto | 0.10 to 0.80   |      0.67 |
+| (2) Average index of the fourth unit                        | 1.40 to 1.70   |     1.509 |
+| (3) $f_{L2}/f_t$                                            | −0.30 to −0.10 |    −0.153 |
+| (4) $f_{L3}/f_t$                                            | 0.15 to 0.90   |     0.277 |
+| (5) $M_{L4}/M_{L1}$                                         | 0.30 to 3.00   |      0.59 |
+| (6) $f_{L2}/f_{L1}$                                         | −0.80 to −0.20 |     −0.31 |
+| (7) $f_{L4}/f_t$                                            | 0.05 to 0.50   |      0.15 |
+| (8) $f_{L4}/f_{L1}$                                         | 0.10 to 0.70   |      0.30 |
+| (9) $f_{L4}/f_{L3}$                                         | 0.05 to 1.00   |      0.54 |
+| (10) Average specific gravity of the fourth unit            | 0.90 to 2.80   |      1.74 |
+| (11) Average νd of the positive lenses in the first unit    | 55 to 99       |     75.89 |
+| (12) Average νd of the positive lenses in the third unit    | 55 to 99       |     70.23 |
 
 Here $f_t$ is the focal length at telephoto, $f_{L1}$ to $f_{L4}$ are the focal lengths of the first four units, and $M_{L1}$ and $M_{L4}$ are their movements during zooming. Conditions (1), (3) and (6) to (9) balance a short lens against strong units that are hard to correct. Conditions (2) and (10) keep the fourth unit light, and in Example 1 the light L42 lowers the value of (10).
 
@@ -166,7 +166,7 @@ G2 shifts at right angles to the optical axis to stabilize the image. The patent
 
 - **Printed and calculated zoom positions.** The rows at 100.31, 200.00 and 388.00 mm are printed. The 30 rows between them are calculated. G2 stays still, the gaps d5 and d13 follow smooth curves through the printed values, and d8 and d17 are solved for focal length and focus.
 - **Clear radii.** The patent prints none. They are measured on Fig. 1, the section at the wide end. The full on-axis beam passes at infinity at every zoom position.
-- **Corner light.** The rims pass 56% of the on-axis beam to the corner at the wide end, 64% at 200 mm and 61% at the long end, wide open and by geometry alone.
+- **Corner light.** Wide open, the beam to the corner of the frame fills 56% of the iris at the wide end, 64% at 200 mm and 61% at the long end. The figures are geometric and depend on the clear radii.
 - **Rear plate.** Canon's plate stands about 9 mm behind L52 at the wide end and is a little over 1 mm thick in the section. Its glass and exact position are not published. The patent's back focus is used without it.
 
 ## Sources

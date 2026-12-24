@@ -16,13 +16,13 @@ Paragraph 0050 says that the distance between the fourth and fifth units widens 
 
 ## First-Order Check
 
-| Quantity at infinity, wide / middle / tele | Patent                                        | Model                                         |
-| ------------------------------------------ | --------------------------------------------- | --------------------------------------------- |
-| Focal length (mm)                          | 100.31 / 200.00 / 388.00                      | 100.310 / 199.971 / 387.838                   |
-| Full aperture                              | f/5.77 / f/7.17 / f/8.24                      | f/5.77 / f/7.17 / f/8.24                      |
-| Back focus (mm), patent; paraxial in model | 48.26 / 75.67 / 110.31                        | 48.258 / 75.665 / 110.243                     |
-| Length, S1 to image (mm)                   | 182.61 / 225.42 / 258.53                      | 182.61 / 225.41 / 258.53                      |
-| Unit focal lengths, G1 to G5 (mm)          | 192.87 / −59.32 / 107.44 / 58.11 / −50.03     | 192.88 / −59.32 / 107.42 / 58.11 / −50.03     |
+| Quantity at infinity, wide / middle / tele | Patent                                    | Model                                     |
+| ------------------------------------------ | ----------------------------------------- | ----------------------------------------- |
+| Focal length (mm)                          | 100.31 / 200.00 / 388.00                  | 100.310 / 199.971 / 387.838               |
+| Full aperture                              | f/5.77 / f/7.17 / f/8.24                  | f/5.77 / f/7.17 / f/8.24                  |
+| Back focus (mm), patent; paraxial in model | 48.26 / 75.67 / 110.31                    | 48.258 / 75.665 / 110.243                 |
+| Length, S1 to image (mm)                   | 182.61 / 225.42 / 258.53                  | 182.61 / 225.41 / 258.53                  |
+| Unit focal lengths, G1 to G5 (mm)          | 192.87 / −59.32 / 107.44 / 58.11 / −50.03 | 192.88 / −59.32 / 107.42 / 58.11 / −50.03 |
 
 The image plane stands at the printed back focus. It lies less than 0.01 mm behind the paraxial focus at the first two positions and 0.067 mm behind it at telephoto. The telephoto difference is within what the rounding of the printed prescription can cause at 388 mm.
 
@@ -71,10 +71,15 @@ The prescription, the iris position and the image plane were already as printed 
 - **Glass and elements.** The lenses had no glass types. They now carry catalog equivalents, the patent's own numbers (L11 to L52), their shapes, focal lengths, cemented pairs and the UD mark on L13.
 - **Names.** The product name and the form of the patent number now follow the rest of the catalog.
 
+2026-12-24 final review:
+
+- The notes on L12 and L13 were corrected. L13 is slightly stronger than L12, and L12 is the member of higher dispersion in the pair, not a high-dispersion glass.
+- The f-number list starts at the printed f/5.77 in place of the marketed f/5.6.
+
 ## Remaining Questions
 
 - **Rear plate.** The glass, thickness and position of Canon's plate are not published. A plate of that thickness would move the focus by about 0.4 mm, and the patent does not say whether its back focus allows for one.
 - **Zoom path.** The positions of the units between the printed rows are not known. The calculated path is one of many that satisfy the printed rows and the text.
 - **Close focus.** The production travel of G5 is not published. The magnification is the only check on the calculated values.
-- **Corner light.** The rims pass 56%, 64% and 61% of the on-axis beam to the corner at the three printed positions, and between 56% and 71% over the zoom range. Canon's larger drawn edges would pass more. These values have not been compared with a published measurement.
+- **Corner light.** Wide open, the beam to the corner fills 56%, 64% and 61% of the iris at the three printed positions, and between 56% and 71% over the zoom range. Canon's larger drawn edges would pass more. These values have not been compared with a published measurement.
 - **Materials.** The glass suppliers and the resin of L42 are undocumented.

@@ -81,7 +81,7 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: -132.9,
       glass: "S-NBM51 (OHARA catalog equivalent; production supplier unspecified)",
-      role: "High-dispersion member of the front cemented pair. It corrects the color of the positive elements around it.",
+      role: "Higher-dispersion member of the front cemented pair. It corrects the color of the positive elements around it.",
       diagramLabel: "L12",
       cemented: "C1",
     },
@@ -97,7 +97,7 @@ const LENS_DATA = {
       glass: "S-FPL51 (OHARA catalog equivalent; production supplier unspecified)",
       apd: "inferred",
       apdNote: "Canon's section marks this element as UD (ultra-low dispersion) glass.",
-      role: "Low-dispersion member of the front cemented pair, almost as strong as L12 and of opposite sign.",
+      role: "Low-dispersion member of the front cemented pair, slightly stronger than L12 and of opposite sign.",
       diagramLabel: "L13",
       cemented: "C1",
     },
@@ -487,7 +487,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { fStops: [5.6, 8, 11, 16, 22, 32, 45], maxFNumber: [32, 45], blades: 9 },
+  aperture: { fStops: [5.77, 8, 11, 16, 22, 32, 45], maxFNumber: [32, 45], blades: 9 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },
