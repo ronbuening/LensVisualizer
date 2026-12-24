@@ -23,6 +23,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * CLEAR RADII: measured on Figure 1, which shows the wide end. Surfaces 6, 17 and 20 stop at the bevels drawn there.
  * Figure 1 draws surfaces 4 and 5, and surfaces 9 and 10, meeting at the rim, so the gap limit is 0.98 instead of 0.9.
+ * Flat lands carry surfaces 9 and 10 from 11.95 mm out to the square edges of the two pairs, at 12.7 and 12.8 mm.
  */
 const LENS_DATA = {
   schema: 2,
@@ -227,8 +228,8 @@ const LENS_DATA = {
     { label: "6", R: -533.185, sd: 19.1 },
     { label: "7", R: -146.228, d: 1.28, sd: 12.7, medium: 4 },
     { label: "8", R: 38.421, d: 2.11, sd: 12.7, medium: 5 },
-    { label: "9", R: 68.597, d: 2.56, sd: 11.95 },
-    { label: "10", R: -50.31, d: 1.28, sd: 11.95, medium: 6 },
+    { label: "9", R: 68.597, d: 2.56, sd: 11.95, rimExtensionSd: 12.7 },
+    { label: "10", R: -50.31, d: 1.28, sd: 11.95, rimExtensionSd: 12.8, medium: 6 },
     { label: "11", R: 32.535, d: 3.86, sd: 12.8, medium: 7 },
     { label: "12", R: 267.123, sd: 12.8 },
     { label: "13", R: 132.321, d: 3.6, sd: 13.8, medium: 8 },

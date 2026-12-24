@@ -26,25 +26,25 @@ The section drawing is weaker evidence than its close fit suggests. The page tha
 All four examples in the patent have 13 elements in 9 groups and nearly the same zoom range, so the count alone cannot choose between them. The section can:
 
 | Example | RMS difference from the section | Largest difference |
-|---|---:|---:|
-| 1 | 0.12 mm | 0.27 mm |
-| 3 | 0.55 mm | 1.04 mm |
-| 2 | 1.00 mm | 3.09 mm |
-| 4 | 1.19 mm | 3.17 mm |
+| ------- | ------------------------------: | -----------------: |
+| 1       |                         0.12 mm |            0.27 mm |
+| 3       |                         0.55 mm |            1.04 mm |
+| 2       |                         1.00 mm |            3.09 mm |
+| 4       |                         1.19 mm |            3.17 mm |
 
 ### Production Lens
 
-| Property | Production lens | Example 1 |
-|---|---|---|
-| Focal length | 70–210 mm [1] | 72.30–203.49 mm |
-| Maximum aperture | f/4–5.6 [1] | f/3.9–5.7 |
-| Smallest aperture | f/32–45 [1] | not stated |
-| Closest focus | 1.1 m [1] | infinity only |
-| Largest magnification | 0.25x [1] | not stated |
-| Filter thread | 49 mm [1] | not stated |
-| Size and weight | 71 × 98.5 mm, 555 g [1] | not stated |
-| Diaphragm blades | 9 [2] | not stated |
-| Production years | 1987–1991 [2] | not stated |
+| Property              | Production lens         | Example 1       |
+| --------------------- | ----------------------- | --------------- |
+| Focal length          | 70–210 mm [1]           | 72.30–203.49 mm |
+| Maximum aperture      | f/4–5.6 [1]             | f/3.9–5.7       |
+| Smallest aperture     | f/32–45 [1]             | not stated      |
+| Closest focus         | 1.1 m [1]               | infinity only   |
+| Largest magnification | 0.25x [1]               | not stated      |
+| Filter thread         | 49 mm [1]               | not stated      |
+| Size and weight       | 71 × 98.5 mm, 555 g [1] | not stated      |
+| Diaphragm blades      | 9 [2]                   | not stated      |
+| Production years      | 1987–1991 [2]           | not stated      |
 
 The blade count and the production years come from the lens database, not from Pentax.
 
@@ -52,11 +52,11 @@ The blade count and the production years come from the lens database, not from P
 
 The lens has three groups with positive, negative and positive power. The patent contrasts this layout with the older four-group zoom, which keeps its length fixed while zooming. Here all three groups move and the lens grows toward the long end, so it can be short when it is set to 70 mm. G2 and G3 share the zoom action almost equally: from wide to long, the magnification of G2 rises 1.74 times and that of G3 1.62 times.
 
-| Group | Elements | Focal length | Task |
-|---|---|---:|---|
-| G1 | L1, L2, L3 | +100.8 mm | Collects the light. Moves forward in zooming, and for focus in this model. |
-| G2 | L4 + L5, L6 + L7 | −30.1 mm | Diverges the light. Moves in zooming. |
-| G3 | L8, L9 + L10, L11, L12 + L13 | +33.2 mm | Forms the image. Moves in zooming. |
+| Group | Elements                     | Focal length | Task                                                                       |
+| ----- | ---------------------------- | -----------: | -------------------------------------------------------------------------- |
+| G1    | L1, L2, L3                   |    +100.8 mm | Collects the light. Moves forward in zooming, and for focus in this model. |
+| G2    | L4 + L5, L6 + L7             |     −30.1 mm | Diverges the light. Moves in zooming.                                      |
+| G3    | L8, L9 + L10, L11, L12 + L13 |     +33.2 mm | Forms the image. Moves in zooming.                                         |
 
 The patent splits G3 into three parts. The front part, L8 to L10, has a focal length of +47.9 mm. The middle part is L11 alone, at +54.1 mm. The rear part is the doublet L12 + L13, at −41.2 mm. Placing negative power behind the positive parts pulls the image forward and shortens the lens.
 
@@ -64,14 +64,14 @@ At the long end the distance from the front surface to the image is 174.9 mm, or
 
 ### Zoom Movement
 
-| | Wide | Middle | Long |
-|---|---:|---:|---:|
-| Focal length | 72.30 mm | 135.00 mm | 203.49 mm |
-| Aperture | f/3.9 | f/4.7 | f/5.7 |
-| Space between G1 and G2 | 2.00 mm | 20.86 mm | 26.67 mm |
-| Space between G2 and G3 | 21.39 mm | 8.92 mm | 0.69 mm |
-| Back focus | 39.88 mm | 51.88 mm | 68.36 mm |
-| Front surface to image | 142.43 mm | 160.82 mm | 174.88 mm |
+|                         |      Wide |    Middle |      Long |
+| ----------------------- | --------: | --------: | --------: |
+| Focal length            |  72.30 mm | 135.00 mm | 203.49 mm |
+| Aperture                |     f/3.9 |     f/4.7 |     f/5.7 |
+| Space between G1 and G2 |   2.00 mm |  20.86 mm |  26.67 mm |
+| Space between G2 and G3 |  21.39 mm |   8.92 mm |   0.69 mm |
+| Back focus              |  39.88 mm |  51.88 mm |  68.36 mm |
+| Front surface to image  | 142.43 mm | 160.82 mm | 174.88 mm |
 
 These three positions are printed in the patent. From wide to long, G1 moves forward by 32.5 mm and G3 by 28.5 mm. G2 first moves back slightly and then forward, ending 7.8 mm ahead of its starting point.
 
@@ -143,16 +143,16 @@ The front surface has a radius of 23 mm, the shortest in the lens, and is hollow
 
 The patent prints d-line index and Abbe number for each element.
 
-| Equivalent glass | nd | νd | Used in | Use |
-|---|---:|---:|---|---|
-| S-FSL5 (OHARA) | 1.48749 | 70.2 | L1, L9 | Low-dispersion positives |
-| S-FPL51 (OHARA) | 1.49700 | 81.6 | L3 | ED-class positive of G1 |
-| S-TIH6 (OHARA) | 1.80518 | 25.4 | L2, L5, L7, L10 | High-dispersion partner in G1, G2 and G3 |
-| S-LAH66 (OHARA) | 1.77250 | 49.6 | L4 | High-index negative |
-| S-LAM60 (OHARA) | 1.74320 | 49.3 | L6, L8 | High-index negative and positive |
-| SF2 (Schott) | 1.64769 | 33.8 | L11 | Middle positive of G3 |
-| S-LAH51 (OHARA) | 1.78590 | 44.2 | L12 | Rear negative |
-| S-FTM16 (OHARA) | 1.59270 | 35.3 | L13 | Rear positive |
+| Equivalent glass |      nd |   νd | Used in         | Use                                      |
+| ---------------- | ------: | ---: | --------------- | ---------------------------------------- |
+| S-FSL5 (OHARA)   | 1.48749 | 70.2 | L1, L9          | Low-dispersion positives                 |
+| S-FPL51 (OHARA)  | 1.49700 | 81.6 | L3              | ED-class positive of G1                  |
+| S-TIH6 (OHARA)   | 1.80518 | 25.4 | L2, L5, L7, L10 | High-dispersion partner in G1, G2 and G3 |
+| S-LAH66 (OHARA)  | 1.77250 | 49.6 | L4              | High-index negative                      |
+| S-LAM60 (OHARA)  | 1.74320 | 49.3 | L6, L8          | High-index negative and positive         |
+| SF2 (Schott)     | 1.64769 | 33.8 | L11             | Middle positive of G3                    |
+| S-LAH51 (OHARA)  | 1.78590 | 44.2 | L12             | Rear negative                            |
+| S-FTM16 (OHARA)  | 1.59270 | 35.3 | L13             | Rear positive                            |
 
 The color plots in Figs. 2–4 were used to choose between catalog glasses with the same index and Abbe number. With the glasses above, the C-line focus on the axis agrees with the plots to 0.015 mm at all three positions. The g-line focus agrees to 0.02 mm at the wide end and 0.05 mm in the middle. At the long end it lies 0.41 mm behind the d-line focus, against 0.49 mm in the plot. The equivalents therefore describe the color well, but they do not prove which melts Pentax used.
 
@@ -160,20 +160,20 @@ The color plots in Figs. 2–4 were used to choose between catalog glasses with 
 
 The patent gives eight numbered conditions and prints the values for each example. All are recalculated here from the printed surfaces and agree with the printed figures. In the table, fS is the focal length at the wide end, and fIII1 and fIII2 are the focal lengths of the front and middle parts of G3.
 
-| Condition | Limits | Example 1 |
-|---|---|---:|
-| (1) fI / fS | 1.3 to 1.5 | 1.394 |
-| (2) \|fII\| / fS | 0.37 to 0.45 | 0.417 |
-| (3) fIII / fS | 0.4 to 0.5 | 0.459 |
-| (4) (ν1 + ν3) / 2 | above 70 | 75.9 |
-| (4) ν2 | below 40 | 25.4 |
-| (5) (n4 + n5 + n6 + n7) / 4 | above 1.73 | 1.782 |
-| (6) r8 / fS | 0.4 to 0.7 | 0.531 |
-| (6) r11 / fS | 0.4 to 0.6 | 0.450 |
-| (7) fIII / fIII1 | 0.6 to 0.8 | 0.692 |
-| (7) fIII / fIII2 | 0.5 to 0.7 | 0.613 |
-| (8) d17 / fS | 0.1 to 0.35 | 0.236 |
-| (8) d19 / fS | 0.1 to 0.35 | 0.239 |
+| Condition                   | Limits       | Example 1 |
+| --------------------------- | ------------ | --------: |
+| (1) fI / fS                 | 1.3 to 1.5   |     1.394 |
+| (2) \|fII\| / fS            | 0.37 to 0.45 |     0.417 |
+| (3) fIII / fS               | 0.4 to 0.5   |     0.459 |
+| (4) (ν1 + ν3) / 2           | above 70     |      75.9 |
+| (4) ν2                      | below 40     |      25.4 |
+| (5) (n4 + n5 + n6 + n7) / 4 | above 1.73   |     1.782 |
+| (6) r8 / fS                 | 0.4 to 0.7   |     0.531 |
+| (6) r11 / fS                | 0.4 to 0.6   |     0.450 |
+| (7) fIII / fIII1            | 0.6 to 0.8   |     0.692 |
+| (7) fIII / fIII2            | 0.5 to 0.7   |     0.613 |
+| (8) d17 / fS                | 0.1 to 0.35  |     0.236 |
+| (8) d19 / fS                | 0.1 to 0.35  |     0.239 |
 
 Conditions (1) to (3) set the balance between a short lens and strong surfaces. Condition (4) controls lateral color at the long end. Condition (5) calls for high-index glass in G2, and condition (6) shapes its two cemented joints. Conditions (7) and (8) set the powers and spacing inside G3.
 
@@ -183,22 +183,22 @@ The patent prints spacings for infinity only and does not say which group focuse
 
 Each possible focusing group was tested at Pentax's closest distance of 1.1 m, measured from subject to film, at the long end:
 
-| Group that moves | Magnification at 1.1 m |
-|---|---:|
-| G1 | 0.250x |
-| G2 | 0.145x |
-| G3 | 0.157x |
-| Whole lens | 0.418x |
-| Pentax's manual [1] | 0.25x |
+| Group that moves    | Magnification at 1.1 m |
+| ------------------- | ---------------------: |
+| G1                  |                 0.250x |
+| G2                  |                 0.145x |
+| G3                  |                 0.157x |
+| Whole lens          |                 0.418x |
+| Pentax's manual [1] |                  0.25x |
 
 Only G1 gives Pentax's figure, so the model focuses with G1. G2 would also need 3.2 mm of forward movement at the wide end, where the space ahead of it is only 2.0 mm.
 
-| | Wide | Middle | Long |
-|---|---:|---:|---:|
-| Space between G1 and G2 at infinity | 2.00 mm | 20.86 mm | 26.67 mm |
-| Same space at 1.1 m | 14.01 mm | 33.14 mm | 39.17 mm |
-| Movement of G1 | 12.01 mm | 12.28 mm | 12.50 mm |
-| Magnification at 1.1 m | 0.086x | 0.163x | 0.250x |
+|                                     |     Wide |   Middle |     Long |
+| ----------------------------------- | -------: | -------: | -------: |
+| Space between G1 and G2 at infinity |  2.00 mm | 20.86 mm | 26.67 mm |
+| Same space at 1.1 m                 | 14.01 mm | 33.14 mm | 39.17 mm |
+| Movement of G1                      | 12.01 mm | 12.28 mm | 12.50 mm |
+| Magnification at 1.1 m              |   0.086x |   0.163x |   0.250x |
 
 The required movement differs by 0.5 mm between the ends of the zoom range. A front group with a simple focusing thread would not hold focus exactly while zooming. Pentax's manual warns users of its F-series zooms that focus may shift slightly when the zoom ring is turned, and tells them to check focus again [1].
 
@@ -212,7 +212,7 @@ None. All 22 surfaces are spherical.
 
 The patent neither draws nor mentions a diaphragm. The iris is placed 2.0 mm behind surface 17, where the published section draws it at both ends of the zoom range. It moves with G3. The patent's astigmatism plots support this position: the middle of the beam, as limited by the lens edges, follows the plotted curves to 0.009 mm RMS. The plots alone would allow any position from about 1 to 8.5 mm behind that surface.
 
-The clear radii are measured from Fig. 1, which shows the lens at the wide end. They agree with the published section within 0.4 mm. Fig. 1 draws surfaces 4 and 5 meeting at the rim, and also surfaces 9 and 10. Surfaces 9 and 10 are set to 11.95 mm so that the glass nearly touches there without overlapping.
+The clear radii are measured from Fig. 1, which shows the lens at the wide end. They agree with the published section within 0.4 mm. Fig. 1 draws surfaces 4 and 5 meeting at the rim, and also surfaces 9 and 10. Surfaces 9 and 10 are set to 11.95 mm so that the glass nearly touches there without overlapping. Beyond that, flat lands carry both faces out to the square edges the figure draws, at 12.7 and 12.8 mm.
 
 With these radii the lens edges leave the stated aperture free at every zoom position, and the full 35 mm frame is covered. Wide open, the extreme corner receives about 71% of the light beam at the wide end, 74% in the middle and 76% at the long end. These figures count only the light cut off by the lens edges.
 
@@ -225,6 +225,6 @@ With these radii the lens edges leave the stated aperture free at every zoom pos
 
 ## Sources
 
-1. Asahi Optical, *SMC Pentax-F Interchangeable Lenses*, instruction manual, copyright 1987, pp. 14, 19, 24 and 25: https://allphotolenses.com/public/files/pdfs/2d81179e3709a8c6779400d2b56e44e6.pdf
+1. Asahi Optical, _SMC Pentax-F Interchangeable Lenses_, instruction manual, copyright 1987, pp. 14, 19, 24 and 25: https://allphotolenses.com/public/files/pdfs/2d81179e3709a8c6779400d2b56e44e6.pdf
 2. All Photo Lenses, "SMC Pentax-F ZOOM 70-210 mm f/4-5.6", with production years, blade count and an uncredited section drawing: https://allphotolenses.com/lenses/item/c_374.html
-3. US 4,871,241 A, *Compact Zoom Lens System*, Asahi Kogaku Kogyo, October 3, 1989: https://patents.google.com/patent/US4871241A/en
+3. US 4,871,241 A, _Compact Zoom Lens System_, Asahi Kogaku Kogyo, October 3, 1989: https://patents.google.com/patent/US4871241A/en
