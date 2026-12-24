@@ -128,3 +128,11 @@ finite production field map; the source publishes 1 m plots but no numerical clo
 
 Source fidelity, sampled runtime clearance and production correlation remain separate. There is no missing-original
 blocker, no inferred cut to exempt, and no tolerance relaxation or source-prescription tuning.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US5000550.pdf`, Numerical Example 1, PDF page 61.
+- The source tabulates all three infinity states. The focal lengths match (20.6 / 27.2 / 34 mm).
+- The zoom gaps after S8, S13 and S19 match the print at every station.
+- The gap after S28 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -82,3 +82,10 @@ actual EFL 85.348989573 versus displayed 91.375 mm. At the three source stations
 −0.015235583/−0.026102621/−0.008967804 mm. The piecewise-linear cam is illustrative, not focus-preserving; no
 source R/d or control is tuned to remove this limitation. The analysis now states that quantitative source comparison
 rests on the three published stations. This follow-up adds no fresh source-review count.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2015094867A.pdf`, Numerical Example 1, PDF page 13.
+- The source tabulates all three infinity states. The focal lengths match (17 / 51 / 119 mm).
+- The zoom gaps after S18, S26 and S29 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

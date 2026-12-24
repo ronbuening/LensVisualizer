@@ -102,3 +102,10 @@ M-FCD1 and FCD1 were also tested. FCD1's largest anchored line residual1.88627×
 All forty-eight genuine source C/F/g values, all sixteen pairs and all derived partial/APD fields remain unchanged. Complete source line indices already control the actual R/G/B/V channels, so all compared catalog labels leave those traced channels exactly identical. No data-file change is needed. The source's claimed nonlinear material conditions are not relabeled as the engine's normal line; derived dPgF is not described as a directly printed source deviation.
 
 This is a scoped catalog-assignment follow-up. The selected original reference/spectral pages were freshly rendered for numerical reading and native figure pixels inspected for the relevant body/interface only. The prior whole-lens shape pass is reused with its actual date. Source R/d, caps, aspheres, stops, gaps, zoom/focus controls, source spectral values, source errata, field/interpolation limits and production-correlation qualifications are preserved. No source-medium identity or new whole-review count is claimed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2014041222A.pdf`, Numerical Example 1, PDF pages 10-11.
+- The source tabulates all three infinity states. The focal lengths match (24.9 / 35.13 / 68.14 mm).
+- The zoom gaps after S6, S13, the stop, S25 and S29 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
