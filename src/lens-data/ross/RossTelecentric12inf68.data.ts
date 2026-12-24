@@ -40,6 +40,12 @@ const LENS_DATA = {
     patentYear: 1913,
     authors: ["William F. Bielicke"],
     assignees: ["Ross Limited"],
+    errata: [
+      {
+        status: "unresolved",
+        note: "The printed table traces to a D-line focal length of 304.33 mm against the stated 305 mm, and to −162.45 mm for the back group against −160.6 mm. The printed G′ indices give −160.46 mm for the back group, so the stated group values may have been calculated at G′. The printed values are kept.",
+      },
+    ],
     sdSource: "figure-measured",
   },
   elements: [

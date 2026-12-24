@@ -70,7 +70,8 @@ The service manual lists 17 elements in 13 groups with two low-dispersion elemen
 - 2026-12-24 review:
   - The clear radii are no longer declared as measured from the figure. The outer rims are Figure 7 readings, but at surfaces 7, 10, 19, 26 and 28 the clear radius runs past the point where the figure ends the curve. No radius changed.
   - The reason for continuing the curves at surfaces 26 and 28 is now stated.
-  - The model was compared with [Samsung's MTF chart, published for version II](https://allphotolenses.com/public/files/mtf/e86172df0e8f17966c8f06459188bf0c.jpg). At 30 lp/mm, full aperture and one focus plane per zoom position, the sagittal and tangential curves differ from the chart by 0.06 RMS at 50 mm and 0.04 at 200 mm, over seven image heights from 0 to 14 mm. Samsung does not say how the chart was made. The chart gives no aperture sizes and nothing was fitted to it, so no radius changed.
+  - The model was compared with [Samsung's MTF chart, published for version II](https://allphotolenses.com/public/files/mtf/e86172df0e8f17966c8f06459188bf0c.jpg). At 30 lp/mm and full aperture the sagittal and tangential curves differ from the chart by 0.06 RMS at 50 mm and 0.04 at 200 mm, over seven image heights from 0 to 14 mm. One focus plane per zoom position was chosen for the closest match; at the design focus the differences are 0.10 and 0.06. Samsung does not say how the chart was made. The chart gives no aperture sizes and no lens data was fitted to it, so no radius changed.
+  - The filter plate now names HOYA BSC7, whose nd and νd equal the printed pair.
 
 ## Remaining Questions
 

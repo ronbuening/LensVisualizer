@@ -795,6 +795,7 @@ const LENS_DATA = {
       nd: 1.5168,
       vd: 64.2,
       indexReference: "d",
+      glass: "BSC7 (HOYA catalog equivalent; production supplier unspecified)",
       gapAfterMm: 0.53,
       source:
         "US 2011/0157719 A1, Embodiment 4, surfaces 32–33 (filter P in FIG. 7), with the printed 0.53 mm to the image plane.",

@@ -124,7 +124,7 @@ L14 is the strongest element in the lens. This flint supplies the negative power
 
 ne = 1.62541, νe = 56.62. Glass equivalent N-SK10 (Schott). f = +48.25 mm.
 
-The last element stands alone 17.2 mm in front of the film. At the short end the beam to the corner crosses it about 5.4 mm from the axis, against 3.9 mm for the edge of the axial beam, so the element acts most strongly on the outer field.
+The last element stands alone 17.2 mm in front of the film. At the short end the beam to the corner enters it about 5.1 mm from the axis, against 3.9 mm for the edge of the axial beam, so the element acts most strongly on the outer field.
 
 ## Glass Identification
 
