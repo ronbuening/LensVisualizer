@@ -22,8 +22,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *   are measured on ARRI's section. The curves of surfaces 2, 7 and 9 end in flat lands there: `sd` is the end of
  *   the curve and `rimExtensionSd` the outer edge of the land.
  * - The iris position. The patent gives only the 7.168 mm central space between L3b and L4. ARRI's section draws the
- *   iris 4.68 mm behind surface 7. Its drawn opening, 11.7 mm in semi-diameter, agrees with the 11.5 mm that f/1.24
- *   needs.
+ *   iris 4.68 mm behind surface 7, with an opening of 11.7 mm in semi-diameter. f/1.24 needs 11.5 mm by the paraxial
+ *   rule the model uses; the traced edge ray crosses at 12.1 mm.
  * - Focus. The patent prints infinity only and names no focusing group. The focus rows are calculated for a movement
  *   of the whole lens, 4.20 mm to ARRI's 15-inch (0.381 m) minimum distance, at a magnification of −0.120.
  */

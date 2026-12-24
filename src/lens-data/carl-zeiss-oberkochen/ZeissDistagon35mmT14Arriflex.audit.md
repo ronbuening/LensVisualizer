@@ -40,7 +40,7 @@ The surfaces stay clear of each other. The iris alone limits the axial beam: the
 
 - **Clear semi-diameters.** The patent gives none and says its diagrams are not necessarily to scale. All rims are read from ARRI's section, whose scale is set by the fourteen surface vertices; one reading is good to about 0.07 mm. The drawn curves of surfaces 2, 7 and 9 end at 22.2, 13.0 and 11.7 mm. Flat edges continue to 23.7, 14.8 and 13.2 mm and are modeled as opaque lands.
 - **Iris position.** The patent gives only the central space s34 = 0.204805 F (7.168 mm). ARRI's section draws the iris 4.68 mm behind surface 7. The remaining 2.488 mm keeps the printed sum.
-- **Iris radius.** It follows from f/1.24 and is 11.52 mm. The drawn opening is 11.74 mm.
+- **Iris radius.** It follows from f/1.24 by the paraxial rule and is 11.52 mm. The traced edge ray crosses the iris at 12.09 mm, slightly more than the drawn opening of 11.74 mm, which passes about f/1.27.
 - **Focus.** The patent prints no near state and names no focusing group. The whole lens is moved 4.20 mm for 0.381 m from subject to film, at a magnification of −0.120. The four near positions are calculated. Between them the paraxial focus stays within 0.02 mm of the film plane. None is marked as published.
 - **Dispersion.** The glass names are catalog equivalents of the printed values. Catalog minus printed differences in nd and νd:
 
@@ -68,7 +68,7 @@ The Distagon 35mm f/1.4 for still cameras is a different prescription, from US 3
 
 ## Corrections, 2026-12-23
 
-- The name, key, subtitle and specifications were replaced by the product name and the patent designation. The lens is publicly listed.
+- The name, key, subtitle and specifications were replaced by the product name and the patent designation.
 - The estimated rims were replaced by readings from ARRI's section. The rim of surface 7 was 17.05 mm, although the drawn curve ends at 13.0 mm. The rim of surface 4 was 18.6 mm and cut the f/1.24 axial beam, which needs 19.06 mm.
 - The flat edges of L1, L3b and L4 were added.
 - The iris moved by 0.004 mm, to 4.68 mm behind surface 7.
@@ -83,7 +83,7 @@ No printed radius, thickness, index, Abbe number or aspheric coefficient was cha
 ## Remaining Questions
 
 - The production prescription is unknown where ARRI's section departs from Example 5.
-- ARRI's sheet lists coupled moving elements among the techniques of the series. Whether the 35 mm uses them is not documented.
+- ARRI's sheet lists coupled moving elements among the techniques of the series. CineLensWiki, writing about the later T1.3 series, names only the 18 mm and 25 mm as having a floating element; no ZEISS or ARRI source seen here settles it for the 35 mm.
 - CineLensWiki gives 14 inches for the closest focus; ARRI gives 15.
 - The makers of the glasses and the way the asphere is made are not documented by ZEISS or ARRI.
 - The release year 1974 rests on CineLensWiki alone; The Cine Lens says mid-1970s.

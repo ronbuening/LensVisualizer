@@ -104,7 +104,7 @@ All four positive elements share one high-index lanthanum glass. SCHOTT's presen
 
 ## Focus Mechanism
 
-The patent prints the lens at infinity only and names no focusing group. ARRI gives a range from infinity to 15 inches (0.381 m). Its data sheet lists coupled moving elements among the techniques used in the series, but does not say which lenses have them.
+The patent prints the lens at infinity only and names no focusing group. ARRI gives a range from infinity to 15 inches (0.381 m). Its data sheet lists coupled moving elements among the techniques used in the series, but does not say which lenses have them. CineLensWiki, writing about the later T1.3 series, gives a floating element only to the 18 mm and 25 mm lenses, so the model moves the 35 mm as a whole. That is an assumption, not a documented fact.
 
 The model moves the whole lens as one unit. These positions are calculated and are not published by ZEISS or ARRI:
 
@@ -171,7 +171,7 @@ The iris has nine blades according to CineLensWiki and The Cine Lens, which adds
 
 ARRI's marks are T-stops, which measure transmitted light. The model's aperture control uses geometric f-numbers.
 
-The patent gives no lens diameters and says its figures are not necessarily to scale. The clear diameters and the iris position come from ARRI's section. In that drawing the rear curves of L1, L3b and L4 end in flat edges, which the model shows as opaque lands. The drawn iris opening is 11.7 mm in semi-diameter, and f/1.24 needs 11.5 mm in the model.
+The patent gives no lens diameters and says its figures are not necessarily to scale. The clear diameters and the iris position come from ARRI's section. In that drawing the rear curves of L1, L3b and L4 end in flat edges, which the model shows as opaque lands. The drawn iris opening is 11.7 mm in semi-diameter, and the model gives the iris 11.5 mm, the paraxial height for f/1.24. The traced edge ray of a full f/1.24 beam crosses the iris at 12.1 mm, slightly more than the drawn opening, which passes about f/1.27.
 
 The image format is the 22 × 16 mm 35 mm cine frame, whose corner lies 21.5° off axis. With the drawn rims about 39 % of the full-aperture beam reaches that corner at f/1.24. This is a geometric figure and leaves out the additional natural falloff. ARRI's full 18 × 24 mm gate would need 23.6° at the corner, slightly beyond the 22.75° half-field that the patent states.
 
@@ -180,5 +180,5 @@ The image format is the 22 × 16 mm 35 mm cine frame, whose corner lies 21.5° o
 - [US 4,089,591 A, Google Patents](https://patents.google.com/patent/US4089591A/en): prescription, asphere, conditions and Fig. 5.
 - [ARRI Technical Data Sheet 637AF375, "New 'Super Speed' Zeiss Lenses for ARRI 35BL & ARRI 35-2C/B Cameras"](https://www.pacificrimcamera.com/rl/01386/01386.pdf): lens section, construction, field, focusing range, T-stops, filter thread and mount.
 - [CineLensWiki, Zeiss B-Speed Distagon 35mm T1.4](https://www.cinelenswiki.com/_export/xhtml/lens:zeissb_speeddistagon35mmt1.4): 1974 date, 8/6 construction, nine iris blades, T11, 67 mm filter.
-- [CineLensWiki, Zeiss Super Speed Distagon 35mm T1.3](https://cinelenswiki.com/_export/raw/lens:zeisssuperspeeddistagon35mmt1.3): position of the asphere and interchange of T1.3 and T1.4 elements.
+- [CineLensWiki, Zeiss Super Speed Distagon 35mm T1.3](https://cinelenswiki.com/_export/raw/lens:zeisssuperspeeddistagon35mmt1.3): position of the asphere, interchange of T1.3 and T1.4 elements and the lenses with a floating element.
 - [The Cine Lens, "What's in a Name? A Guide to Zeiss Super Speeds" (2016)](https://thecinelens.com/2016/08/24/whats-in-a-name-a-guide-to-zeiss-super-speeds/): mid-1970s introduction, bayonet mount, nine-blade iris.
