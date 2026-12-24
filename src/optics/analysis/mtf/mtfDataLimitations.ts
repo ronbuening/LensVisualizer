@@ -10,6 +10,7 @@ import type { MtfDataLimitation, MtfResult, MtfSpectrum } from "../../../types/m
 import { annularStopZoneForState } from "../../field/geometry.js";
 import type { PreparedGeometry } from "../../types.js";
 import { channelWavelengths, CHROMATIC_CHANNEL_ORDER } from "../../chromatic/channels.js";
+import { mtfImagePlaneOffset } from "./mtfFocus.js";
 import {
   assessMtfSpectralData,
   mtfReferenceLines,
@@ -129,12 +130,13 @@ export function assessMtfDataLimitations(state: PreparedGeometry, input: MtfData
     focus.imagePlaneOffsetMm !== null &&
     (usesAuthoredPlane || automaticallyRefocused)
   ) {
-    limitations.push({
-      kind: "image-plane",
-      blocking: true,
-      offsetMm: focus.imagePlaneOffsetMm,
-      refocused: automaticallyRefocused,
-    });
+    /* Glass a reader put behind the lens moves focus on purpose; only the rest of the offset is the data's. */
+    const simulatedMm = state.lens.sensorStackSimulation?.focusShiftMm ?? 0;
+    const offsetMm = focus.imagePlaneOffsetMm - simulatedMm;
+    const limitMm = simulatedMm === 0 ? 0 : (mtfImagePlaneOffset(state, input.result!.support)?.limitMm ?? 0);
+    if (Math.abs(offsetMm) > limitMm) {
+      limitations.push({ kind: "image-plane", blocking: true, offsetMm, refocused: automaticallyRefocused });
+    }
   }
 
   const geometry = input.result?.geometry;
