@@ -46,7 +46,14 @@ The middle half angle comes from Figure 10(b). The ratios for conditions (1) to 
 
 The calculated spherical aberration and distortion follow Figures 10(a) to 10(c). Distortion at the edge of the plotted field is −5.5% at wide angle, +2.0% in the middle and +2.7% at telephoto.
 
-The corner tangential field does not follow Figure 10. At the edge of the plotted field the patent shows about −0.65, −0.65 and 0 mm at the three focal lengths. The model gives −0.18, −0.48 and +0.35 mm. The sagittal curves agree more closely, within about 0.2 mm. Placing the diaphragm 0.86 mm ahead of L8, as in Figure 9, changes the wide-angle value only to about −0.3 mm. The wide-angle and middle plots could be matched only by a diaphragm that travels, from behind L8 at wide angle to nearly 3 mm ahead of it in the middle. No position in the air space ahead of L8 matches the telephoto plot. A moving diaphragm would also contradict claim 4, Figure 9 and Pentax's section, so the drawn position is kept. The printed table is unchanged.
+The astigmatism curves follow Figure 10 as well, provided that each oblique beam is traced through the middle of the part the rims let through. The corner beams are strongly vignetted, so that ray differs from the one through the center of the diaphragm. At the edge of the plotted field, relative to the film plane:
+
+| Corner focus, mm | Wide, tangential / sagittal | Middle | Telephoto |
+| --- | ---: | ---: | ---: |
+| Figure 10 | −0.64 / −0.18 | −0.69 / −0.17 | −0.07 / +0.14 |
+| Model, middle of the beam | −0.65 / −0.19 | −0.70 / −0.20 | +0.01 / +0.13 |
+
+A ray through the center of the diaphragm gives tangential values of −0.18, −0.48 and +0.35 mm instead.
 
 ## Values Not Printed in the Patent
 
@@ -56,7 +63,7 @@ The corner tangential field does not follow Figure 10. At the edge of the plotte
 - **Diaphragm.** Pentax's section draws it 1.47 mm ahead of L8. Figure 9 draws it 0.86 mm ahead. The model uses Pentax's distance. The radius is calculated from f/3.6 and grows from 8.52 mm at wide angle to 9.69 mm in the middle and 10.08 mm at telephoto.
 - **Clear radii.** They are measured on Pentax's section, scaled to the vertex positions of Example 5, with a reading error of about 0.15 mm. Figure 9 is drawn up to about 1.3 mm smaller at most surfaces, and larger at the cemented face of the front doublet (28.7 mm) and the rear face of L4 (12.7 mm). One value is not a direct reading. The rear face of L5 is drawn at 11.25 mm and modeled at 10.9 mm, so that the facing curves of L5 and L6 take up no more than 90% of the space between them. For that reason no single source is declared for the set. The flat flanges drawn around the concave faces of L4, L5 and L14 appear as sloped edges in the diagram.
 
-At every zoom position the diaphragm limits the axial beam at infinity, and the ray through its center reaches the 21.65 mm frame corner. Transmission at the corner, wide open, is about 56% at wide angle and in the middle, and 54% at telephoto.
+At every zoom position the diaphragm limits the axial beam at infinity, and the ray through its center reaches the 21.63 mm frame corner. Transmission at the corner, wide open, is about 56% at wide angle and in the middle, and 54% at telephoto.
 
 ## Product Identification
 
@@ -89,6 +96,5 @@ The six diaphragm blades and the 1984–1989 production years come from two lens
 
 ## Remaining Questions
 
-- The patent plots a corner tangential field that its own table does not reproduce with a fixed diaphragm.
 - The factory prescription is not published. The reason for the 0.5 mm difference at L13 is unknown.
 - Pentax's own release date, blade count and magnification at 1.5 m were not found.
