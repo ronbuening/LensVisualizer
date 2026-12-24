@@ -16,8 +16,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * Printed: the wide, middle and telephoto rows at infinity, the iris position and the back focus.
  * Calculated: eight further zoom rows, the travel of G3 to 0.25 m, and the iris radius for f/4.1.
- * Clear radii are read from the polished faces in Sony's own optical section; the hidden glass-to-resin joint takes the
- * radius of the resin face. L1 and L2 nearly touch at the rim there, so their profiles may fill 97% of the gap.
+ * Clear radii end where the curved faces end in Sony's own optical section (1.469 mm per PDF point, both axes), to about
+ * 0.1 mm; the hidden glass-to-resin joint takes the radius of the resin face. S7 is drawn to 9.8 mm and set to 10.0 mm.
+ * The flat rims drawn outside S2, S7, S8, S14, S15, S16, S19 and S20 are rimExtensionSd. L1 and L2 nearly touch at the
+ * rim, so their profiles may fill 97% of the gap.
  */
 const LENS_DATA = {
   schema: 2,
@@ -228,26 +230,26 @@ const LENS_DATA = {
     },
   ],
   surfaces: [
-    { label: "1", R: 28.4, d: 1.3, sd: 17.3, medium: 1 },
-    { label: "2", R: 14.3, d: 7.07, sd: 12.7 },
+    { label: "1", R: 28.4, d: 1.3, sd: 17.5, medium: 1 },
+    { label: "2", R: 14.3, d: 7.07, sd: 12.7, rimExtensionSd: 17.5 },
     { label: "3", R: 90.8, d: 1.2, sd: 13.7, medium: 2 },
     { label: "4", R: 14.3, d: 0.2, sd: 10.7, medium: 3 },
     { label: "5A", R: 10.8893, d: 7.58, sd: 10.7, asphere: { K: -0.2453, A4: -0.000108309, A6: 3.68582e-07, A8: -1.39806e-08, A10: 1.13388e-10, A12: -4.62724e-13 } },
     { label: "6", R: 30.69, d: 3, sd: 11, medium: 4 },
-    { label: "7", R: 108.03, sd: 10.3 },
-    { label: "8", R: -30, d: 0.8, sd: 5.3, medium: 5 },
+    { label: "7", R: 108.03, sd: 10, rimExtensionSd: 11 },
+    { label: "8", R: -30, d: 0.8, sd: 5.1, rimExtensionSd: 5.8, medium: 5 },
     { label: "9", R: -49.6, d: 4, sd: 5.8 },
     { label: "STO", R: "flat", d: 1 },
     { label: "11", R: 12.864, d: 0.8, sd: 7.1, medium: 6 },
     { label: "12", R: 8.54, d: 4, sd: 6.1, medium: 7 },
     { label: "13", R: -70.2, sd: 5.9 },
-    { label: "14A", R: 18.7628, d: 4, sd: 7.1, medium: 8, asphere: { K: 0, A4: -0.000112128, A6: -7.81232e-07, A8: -1.35955e-08, A10: 2.05117e-10 } },
-    { label: "15A", R: -21.2252, sd: 7.15, asphere: { K: 0, A4: -3.37582e-05, A6: -1.18538e-06, A8: 3.29568e-09, A10: 3.35122e-11 } },
-    { label: "16", R: -64.7, d: 1.2, sd: 7.6, medium: 9 },
+    { label: "14A", R: 18.7628, d: 4, sd: 7.1, rimExtensionSd: 8, medium: 8, asphere: { K: 0, A4: -0.000112128, A6: -7.81232e-07, A8: -1.35955e-08, A10: 2.05117e-10 } },
+    { label: "15A", R: -21.2252, sd: 7.15, rimExtensionSd: 8, asphere: { K: 0, A4: -3.37582e-05, A6: -1.18538e-06, A8: 3.29568e-09, A10: 3.35122e-11 } },
+    { label: "16", R: -64.7, d: 1.2, sd: 7.4, rimExtensionSd: 8.8, medium: 9 },
     { label: "17", R: 10, d: 7.5, sd: 6.85, medium: 10 },
     { label: "18", R: -12.9374, d: 0.2, sd: 7.4 },
-    { label: "19A", R: -27.0707, d: 1.2, sd: 7.1, medium: 11, asphere: { K: 0, A4: 0.000447125, A6: -1.09685e-05, A8: 1.51057e-07, A10: -7.30602e-10 } },
-    { label: "20A", R: 268.11, sd: 7.8, asphere: { K: 0, A4: 0.000532074, A6: -1.02229e-05, A8: 1.37741e-07, A10: -7.44289e-10 } },
+    { label: "19A", R: -27.0707, d: 1.2, sd: 7.35, rimExtensionSd: 8.5, medium: 11, asphere: { K: 0, A4: 0.000447125, A6: -1.09685e-05, A8: 1.51057e-07, A10: -7.30602e-10 } },
+    { label: "20A", R: 268.11, sd: 7.8, rimExtensionSd: 8.5, asphere: { K: 0, A4: 0.000532074, A6: -1.02229e-05, A8: 1.37741e-07, A10: -7.44289e-10 } },
   ],
   zoom: {
     stations: [

@@ -140,7 +140,7 @@ The printed conic constant $K$ is one plus the usual value. Four of the five fac
 | $A_{10}$ |  1.13388e−10 | 2.05117e−10 | 3.35122e−11 | −7.30602e−10 | −7.44289e−10 |
 | $A_{12}$ | −4.62724e−13 |           0 |           0 |            0 |            0 |
 
-S5A departs most from its base sphere: its sag at the 10.7 mm rim is 4.0 mm less than that of a sphere of the same central radius. On L7 the front face loses 0.41 mm of sag at the rim and the rear face gains 0.21 mm. On L10 both faces bend toward the image near the rim, by 0.47 mm at the front and 0.93 mm at the rear.
+S5A departs most from its base sphere: its sag at the 10.7 mm rim is 4.0 mm less than that of a sphere of the same central radius. On L7 the front face loses 0.41 mm of sag at the rim and the rear face gains 0.21 mm. On L10 both faces bend toward the image near the rim, by 0.53 mm at the front and 0.93 mm at the rear.
 
 ## Image Stabilization
 
@@ -166,8 +166,8 @@ Sony's Japanese announcement of October 30, 2012 gives November 16, 2012 as the 
 
 - **Corrected spacing.** At the telephoto end the patent prints D(13) = 4.6373 mm. The model uses 4.8373 mm. The printed value gives a focal length of 17.500 mm, 13.444 mm for G2 and G3 together, and an image 0.017 mm behind the printed plane. With 4.8373 the same quantities are 17.516 mm, 13.502 mm and less than 0.001 mm, against 17.52 and 13.502 mm in the patent. D(13) + D(15) also becomes 7.079 mm, the sum in the other two rows, and the image is in focus on the axis as Fig. 4 shows.
 - **Zoom rows.** The patent tabulates 10.30, 12.51 and 17.52 mm. Eight calculated rows lie between them, with G2 and G4 moving together.
-- **Clear radii.** The patent prints none. They are read from the polished faces in Sony's section, to about 0.1 mm. The joint between L2 and its resin layer is hidden and takes the radius of the resin face. L1 and L2 nearly touch at the rim in the drawing, and the model leaves 0.24 mm between them at 12.7 mm height.
-- **Corner illumination.** Wide open, the rims pass about 77% of the beam to the APS-C corner at the wide end, 98% at 12.51 mm and 90% at telephoto. These figures cover mechanical vignetting only.
+- **Clear radii.** The patent prints none. They end where the curved faces end in Sony's section, to about 0.1 mm. The rear of L3 is the exception: its curve is drawn to 9.8 mm and the model uses 10.0 mm, because the light in the outer field depends strongly on this edge. The flat rims Sony draws outside the curves of L1, L3, L4, L7, L8 and L10 are included. The joint between L2 and its resin layer is hidden and takes the radius of the resin face. L1 and L2 nearly touch at the rim in the drawing, and the model leaves 0.24 mm between them at 12.7 mm height.
+- **Corner illumination.** Wide open, the rims pass about 77% of the beam to the APS-C corner at the wide end, 96% at 12.51 mm and 87% at telephoto. These figures cover mechanical vignetting only.
 - **Omitted parts.** The patent lists no filter or cover glass in Example 2, and none is modelled.
 
 ## Sources
