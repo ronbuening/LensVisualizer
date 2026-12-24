@@ -1,35 +1,157 @@
-# Vivitar MC28mm f/2.8 Compact — provisional infinity representative
+# VIVITAR 28mm f/2.8 (49 mm FILTER COMPACT)
 
-Source-review gate closed by actual original evidence. Qualified provisionally as a TableI/claim5 patent representative associated with the49mm-filter,seven-element/seven-group Compact. This is not a factory-signed prescription, proof of supplier/rebrand equivalence, or exact production iris/rim reconstruction. No delivery or public change.
+## Patent Reference and Design Identification
 
-All powered surfaces,roundedsource nd/Vd,thicknesses,air gaps,signedBF39mm,estimatedD6midpointiris andclearapertures are identical to the engineering review checkpoint1RZhjDBe5aaJK9uMFHz-b9fBJDesTdddd. Its original698820byteZIP,SHAde269f205b34349c002a877cff05070d6744b8136d557157e07967e6a47b4a2d,remains untouched and all payloads are preserved as prior evidence here.
+**Patent:** US 4,333,714 A\
+**Application Number:** 118,519\
+**Filed:** February 4, 1980, as a continuation-in-part of application 941,529 of September 11, 1978\
+**Granted:** June 8, 1982\
+**Inventor:** Melvyn H. Kreitzer\
+**Assignee:** Vivitar Corporation\
+**Title:** Compact Wide Angle Lens\
+**Example details:** Table I, repeated in claim 5. Fig. 1 is its section, Figs. 2A and 2B its field curves and distortion, and Fig. 3 its ray fans.
 
-One evidence-required control correction: newly inspected originalOEMspecpage11statesf/2.8–16. The prior authored aperture list/max exposed22. OnlyfStops removalof22andmaxFNumber22→16were changed. All other JSONdata match exactly, verified in aperture-range-correction.json. Opticalcore is unchanged, no power/plane/iris/rim fitting or rebuild. NewcanonicalJSON d1ed36e701103f366b74d2f19f6ebc078559dbfd2b521e566b839e9b624de0c2;TS e1568122802cc5cdedc93889b83cf69819b565003aea4179088c65f9f95b3785. Oldpairhashes retained in comparison-summary.json.
+Kreitzer's patent describes a short retrofocus lens for the 24 × 36 mm frame that needs only six or seven elements. It prints three prescriptions at f/2.8. Tables I and III have seven elements and a 28 mm focal length. Table II has six elements and a 28.5 mm focal length. The model is Table I, at the size the patent prints it.
 
-## Primary evidence now received
+The design is strongly linked to the Vivitar 28mm f/2.8 with seven elements in seven groups and a 49 mm filter thread:
 
-Distinct parent supplement1f65qAg9xc0bkoyyuLMvgunW3tfxdlfVN,1559547bytes,SHA6ba0636ef8adde5448e76c58b5ebfda81a7a4b22fc1e8b99e1ad36284cce4ce4,10members/9payloadhashes,CRC and allSHAchecks pass. Includes complete originalUS4333714PDF,Fig1/2pixelrender,signedTablesI–III/claims5–7,and originalVivitarcatalogpages8/11. Personally visually inspected here. Full13MBarchive transport remains closed and parent-owned; this new supplement is independent authorized evidence, not a retry/bypass.
+1. **Construction.** Vivitar's lens brochure lists the 28 mm f/2.8 Compact with seven elements in seven groups. Table II, with six elements, does not fit.
+2. **Section.** AllPhotoLenses publishes an optical section of the lens. The centres of the seven drawn elements lie within 0.09 mm RMS of Table I, and 0.15 mm at worst. For Table III the figures are 0.37 and 0.70 mm.
+3. **Specifications.** The brochure gives f/2.8, 74° and a 49 mm accessory size. The patent gives f/2.8 and a field of about 76° on the same frame.
+4. **Assignee and aim.** The patent belongs to Vivitar and sets out to make the lens compact and moderate in cost.
 
-OriginalTableI/claim5exactly repeat all14radii andseven nd/Vd pairs used in the frozenmodel. SourceBFL39mm is preserved despite independently computed39.0391865mm (+39.19µm paraxial difference). EFL28.0385568mm. OEMpage11explicitly labels28/f2.8Compact:7/7,74degrees,49mm,40mm,200g,f2.8–16,0.3m and1:7.5. Those finite specs are context only: no signedfiniteposes or calibratedmotion are added. The source tracing envelope75.28degrees and native24×36corner stay explicit, not forced to OEM74.
+The published section and Table I differ in detail. Each element is drawn about 0.4 mm thinner than the table, so the individual vertices lie 0.25 mm RMS from it and 0.45 mm at worst. With that difference allowed for, the figures are 0.13 mm and 0.34 mm, the largest at the rear face of L2. The section is drawn from the version with serial numbers beginning 42, which AllPhotoLenses attributes to Bauer. Vivitar's lenses came from several makers. Which maker's version uses Table I is not settled, and no source found connects the patent number with the lens.
 
-OriginalFig1has no identifiable iris symbol; physical schematic edges are not signed opticalclearapertures. Retain D6midpointestimatediris atz24.48mm,0.69behindS6,radius7.1318691mm forf2.8. No newsourceiris claim. Existingclearcaps remainexplicitestimates; some differ from schematicphysicaloutline, which has steppededges/limitedresolution. No guardoverride,fieldcrop or renderingtrim. Do not equate visible physicaldiameter to activeclearaperture.
+Vivitar sold other 28 mm f/2.8 lenses with 52 and 58 mm filter threads. The eight-element Vivitar 28mm f/2 is a different design from a different patent.
 
-TableIIhas sixelements, ruled out by OEMseven/seven. TableIIIalso hasseven/seven and cannot be uniquely excluded by the catalog. ItsTableIII L3nd1.742 vsclaim7 1.762 conflict is visibly real in the original; neither affects E1. Exact numbered PtPassociation plus originalVivitar-assigned KreitzerTableI and matchingperiodOEMspecs support Ron's accepted representative-attribution workflow, without uniqueOEM opticaldiscrimination. No exactproduction section, supplier identity, other MC/CF alias or alternative-examplemanufacturing claim.
+## Optical Architecture
 
-## Plot evidence and limits
+Seven spherical elements stand apart in air, in the three groups the patent names:
 
-Parent independentFig2Bmanualdigitization at10.81/21.08/30.04/37.64degrees compared to frozen native interpolation gives0.118565percentage-pointRMS. A new independent forward sphere/vectorSnell solve at exactangles,still frozenD6geometry,gives0.131683percentage-pointRMS(d-line). Difference in methods is disclosed, not fitted away. SourceFig2Bwavelength is unspecified. Modeldistortioncurve has the same barrel trend/edge recovery; not exactsourceorOEMparity.
+- **G1 (L1, L2):** a weak positive element and a strongly negative meniscus. Focal length −27.90 mm.
+- **G2 (L3, L4):** two positive elements. Focal length +20.63 mm.
+- **G3 (L5 to L7):** a biconcave negative and two positive menisci. Together they are almost without power, with a focal length of +302.9 mm.
 
-Fig2Apixelcomparison: six readable unambiguous T/Sstrokes, manually chosen withoutfit, against modelparabasal focus at546.1nm using existing nd/Vdnormaldispersionestimate. RMSdifference0.033523mm,maximum0.073332mm at30.04degreeT. The latter exceeds rasteruncertainty and remains a genuine source/modeldifference. Neither focuszero nor powereddata was adjusted. Sourcefocus-definition/referencewavelength and exactspectralglassindices are not fully specified, and actualiris is unknown; their contributions cannot be isolated from this comparison. At37.64degrees modelT/Sshifts−0.6922/+0.1056mm reproduce the large tangentialcurvature/near-axis-to-positiveSagittal trend ofFig2A. D-lineaxis39.19µm residual retained separately.
+The strong negative front group moves the principal plane back toward the film. That gives a 39.0 mm back focus from a 28 mm lens, enough to clear a reflex camera's mirror. The patent puts all of that negative power in two elements to keep the lens short. The glass measures 41.0 mm from the first vertex to the last, and the film lies 80.0 mm behind the first vertex. The patent notes the price. Strong groups in so asymmetric a lens make coma, lateral colour and distortion hard to correct.
 
-Fig3originalfans at0/19.65/28.58/37.84degrees and480/546.1/643.8nm were visually reviewed. Newindependent spectralfan diagnostics show small axialerror, intermediate-fieldfan structure and strong edgeastigmatism/coma with sagittalspread growth. They are qualitative corroboration only: horizontalpupilnormalization/truncation is not numerically labeled, and seven glassdispersionfunctions are estimated from roundednd/Vd rather than source exactlineindices. Highfield shape/amplitude differences remain; no exactcurvefit or factoryMTFclaim. Fullpupildiagnostic extensions beyond estimatedcaps include clipped/no-forward paths; these are not accepted-beamfailures or proof that caps can be removed. Initialfailedunbracketedindependentaimingdataset is retained; boundedbracketselection resolves all32chief states withoutchangingoptics.
+Traced from Table I, the focal length is 28.04 mm.
 
-This level of primaryidentity/plotcorroboration plus the existing physical/nativeQA supports a disclosed representative provisional model. It does not support stronger exact-factory or exact-source-pupil claims.
+## Element-by-Element Analysis
 
-## Retained engineering and current UI checks
+The focal lengths are for each element alone in air. Glass names are catalogue equivalents, discussed in the next section.
 
-Previous fullyverified QA is reused without rerunning unchanged opticalsweeps:No variablezoom/focus exists; actualdensefield13positions×f2.8/f11gave26/26chiefs,5148paths,4577accepted independently reproduced,571firstcapclips,zero nativefailed/unaimed. Maxindependentpointdelta9.482e-14mm. Allaxialopenpaths passed in the sampled entrancepupil. Positivegeometry air≥0.112389mm,glass≥0.604368mm,maxslope61.60085degrees,nooverrides/trim.
+### L1 — Positive Meniscus, Convex to Object
 
-Nine d-line andnine estimated-photopicMTFfields converge≤128through40lp/mm. Photopicis explicit dispersionestimate,notmeasuredsupplierglass. Existing13suites950testsPASSonmainf0cce2d1735d16d625fe39e44b1d750d949454d1. Main still same, no optics/runtimecodechange. StrictTypeScript andactualdesktop/compactBuilder rerun only because OEM aperture-control boundchanged; exactexport/reload andf16controlverificationincluded. No finite/zoom controls invented for thisprime.
+nd = 1.564, νd = 60.8. Glass: BACD11 (Hoya) equivalent. f = +123.98 mm.
 
-Currentmain andfresh18openPR/allchangedpathscreen have no target; prior202ZIP/70759members/24692nativefiles foundnoname/patent/14radiussignatureduplicate.1802dynamic/no-literalradiusfilesandexternalgenericdeliveryhistorylimitcompleteness; no absoluteexhaustive-historyclaim. Parentreceipts/sourceassociation retained.
+The weakest element. A positive element ahead of the negative meniscus offsets part of the barrel distortion that L2 introduces. This is an interpretation, since the patent does not assign the role.
+
+### L2 — Negative Meniscus, Convex to Object
+
+nd = 1.658, νd = 57.3. Glass: K-LaK11 (Sumita) equivalent. f = −22.03 mm.
+
+L2 supplies the negative power of G1. Its 10.69 mm rear radius is the steepest curve in the lens. Fig. 1 ends that curve well inside the edge of the glass and continues it as a flat shoulder. A 13.51 mm air space follows, the longest in the lens.
+
+### L3 — Biconvex Positive
+
+nd = 1.723, νd = 38.0. Glass: BAFD8 (Hoya) equivalent. f = +29.94 mm.
+
+The strongest positive element. It receives the spreading beam from G1 and begins to converge it. Its fairly dispersive glass, in a positive element ahead of the iris, offsets part of the lateral colour of L2, as L5 does from behind the iris (an interpretation).
+
+### L4 — Positive Meniscus, Concave to Object
+
+nd = 1.613, νd = 58.6. Glass: BACD4 (Hoya) equivalent. f = +49.78 mm.
+
+L4 shares the positive power of G2, most of it at the strongly curved rear surface. The patent asks for convex surfaces at both ends of G2. Tables I and III split the group into two elements. Table II uses one element 10 mm thick.
+
+### L5 — Biconcave Negative
+
+nd = 1.785, νd = 26.1. Glass: SF56A (Schott) equivalent. f = −15.28 mm.
+
+The strongest element in the lens and the most dispersive glass. It corrects most of the axial colour left by the positive elements, and its concave front surface faces the iris.
+
+### L6 — Positive Meniscus, Concave to Object
+
+nd = 1.720, νd = 50.3. Glass: LAC10 (Hoya) equivalent. f = +31.31 mm.
+
+L6 offsets about half of the negative power of L5. The facing surfaces of the two elements curve toward each other across 0.85 mm of air and would touch at a height of 7.30 mm.
+
+### L7 — Positive Meniscus, Concave to Object
+
+nd = 1.697, νd = 55.5. Glass: LAC14 (Hoya) equivalent. f = +42.68 mm.
+
+The rear element is almost flat in front. It completes the convergence toward the film and leaves G3 very slightly positive.
+
+## Glass Identification
+
+The patent prints the d-line index and Abbe number to three and one decimals and names no glass. Every pair equals a catalogue glass at that precision:
+
+| Element | Printed nd / νd | Catalogue equivalent | Catalogue nd / νd |
+| ------- | --------------- | -------------------- | ----------------- |
+| L1      | 1.564 / 60.8    | BACD11 (Hoya)        | 1.56384 / 60.83   |
+| L2      | 1.658 / 57.3    | K-LaK11 (Sumita)     | 1.65830 / 57.30   |
+| L3      | 1.723 / 38.0    | BAFD8 (Hoya)         | 1.72342 / 37.99   |
+| L4      | 1.613 / 58.6    | BACD4 (Hoya)         | 1.61272 / 58.58   |
+| L5      | 1.785 / 26.1    | SF56A (Schott)       | 1.78470 / 26.08   |
+| L6      | 1.720 / 50.3    | LAC10 (Hoya)         | 1.72000 / 50.35   |
+| L7      | 1.697 / 55.5    | LAC14 (Hoya)         | 1.69680 / 55.46   |
+
+Several of these pairs have equivalents from other makers, and the supplier of the production glass is not known. The equivalents serve only to estimate dispersion between the printed lines. No glass here has unusual partial dispersion. The patent remarks that the correction was reached without costly high-index glass.
+
+## Focus Mechanism
+
+The patent gives the infinity spacing only and does not say how the lens focuses. The near positions in the model are calculated on the assumption that the whole lens moves as one unit, iris included.
+
+| Subject distance from the film | Last surface to film | Movement | Magnification |
+| ------------------------------ | -------------------: | -------: | ------------: |
+| Infinity (printed)             |             39.00 mm |        — |             — |
+| 0.984 m (calculated)           |             39.87 mm |  0.87 mm |       −0.0310 |
+| 0.526 m (calculated)           |             40.76 mm |  1.76 mm |       −0.0628 |
+| 0.375 m (calculated)           |             41.67 mm |  2.67 mm |       −0.0954 |
+| 0.300 m (calculated)           |             42.61 mm |  3.61 mm |       −0.1286 |
+
+At 0.3 m the calculated magnification is 1:7.8. Vivitar states 1:7.5 at the same distance. The two are close enough to support whole-lens focusing without proving it.
+
+## Conditional Expressions
+
+The patent sets two conditions on the group powers, where k₁ and k₂ are the powers of G1 and G2 and k₀ is the power of the whole lens. Table IV prints the values for each example.
+
+| Condition               | Table IV, Table I row | Traced from Table I | Result    |
+| ----------------------- | --------------------: | ------------------: | --------- |
+| 1.2 k₀ > \|k₁\| > 0.9 k₀ |              1.004 k₀ |            1.005 k₀ | Satisfied |
+| 1.6 k₀ > k₂ > 1.2 k₀    |              1.359 k₀ |            1.359 k₀ | Satisfied |
+
+The first condition keeps the front group strong enough to shorten the lens. The second gives G2 the positive power needed to balance it. No limit is set on G3 beyond its weakness: 0.092 k₀ in Table IV and 0.093 k₀ as traced. It is positive in Tables I and III and negative in Table II.
+
+## Iris, Clear Radii and Field
+
+**Iris (inferred).** The patent does not draw or mention one. The model places it between L4 and L5, 0.9 mm behind the rear surface of L4. With the iris there, the traced field curves fit Fig. 2A best and the ray fans stay close to Fig. 3. The position is good to about 0.4 mm either way. Its 6.95 mm radius is calculated for f/2.8. Traced exactly, that opening admits a beam of about f/2.86.
+
+**Clear radii (inferred).** The patent prints none. Most are the glass edges drawn in Fig. 1 less 0.5 mm. With that allowance, the edges of the glass cut the oblique beams almost exactly where the fans in Fig. 3 end. The rear of L5 and the front of L6 are the exception, because Fig. 1 draws them past the height at which they would touch. Both stop at 7.0 mm. That leaves 0.07 mm of air and just passes the f/2.8 axial beam, which reaches 6.95 and 6.97 mm there.
+
+**Field.** The corner of the 24 × 36 mm frame lies at a half-angle of 38.2°, or 76° across the diagonal, which agrees with the patent. Wide open, about 84% of the axial light reaches 21°, 70% reaches 29° and 36% reaches the corner. These figures count only the area of the beam and depend on the inferred radii.
+
+**Distortion.** The traced distortion is −0.45% at 10.8°, −1.39% at 21.1°, −2.28% at 30.0° and −2.13% at 37.6°. Fig. 2B agrees within about 0.1 percentage point at each angle.
+
+## Production Specifications
+
+| Item                     | Value                                  | Source                 |
+| ------------------------ | -------------------------------------- | ---------------------- |
+| Construction             | 7 elements in 7 groups                 | Vivitar brochure       |
+| Aperture range           | f/2.8 to f/16                          | Vivitar brochure       |
+| Diaphragm                | 6 blades, on the serial-42 version     | AllPhotoLenses         |
+| Closest focus            | 0.3 m from the film plane, at 1:7.5    | Vivitar brochure       |
+| Angle of view            | 74°                                    | Vivitar brochure       |
+| Filter thread            | 49 mm                                  | Both                   |
+| Length and weight        | 40 mm and 200 g                        | Vivitar brochure       |
+| Length and weight        | 36 mm and 126 g, serial-42 version     | AllPhotoLenses         |
+| Mounts                   | Canon FD, Nikon F, Olympus OM, Pentax K, Minolta SR, Konica AR, Contax/Yashica | AllPhotoLenses |
+
+The two sources give different lengths and weights, so they probably describe different versions. No confirmed introduction date was found. AllPhotoLenses says only that the lens was made for popular SLR systems of the 1970s and 1980s.
+
+## Sources
+
+- US 4,333,714 A, "Compact Wide Angle Lens", Melvyn H. Kreitzer, Vivitar Corporation, June 8, 1982: Tables I to IV, claims 1 to 7, Figs. 1 to 3. [Google Patents](https://patents.google.com/patent/US4333714A/en)
+- Vivitar lens brochure, pages headed "Wide Angle Lenses" and "Lens Specifications" (28/f2.8 Compact). The two pages carry no date.
+- [AllPhotoLenses, Vivitar MC 28 mm f/2.8 (Bauer)](https://allphotolenses.com/lenses/item/c_1028.html): optical section, blades, mounts, dimensions.
+- [Apotelyt, Vivitar lens catalogue](https://www.apotelyt.com/photo-lens/vivitar-catalog): the 49, 52 and 58 mm filter versions of the 28mm f/2.8, and serial numbers as a guide to the maker.
