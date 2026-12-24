@@ -77,7 +77,7 @@ L4 stands directly behind the iris, and its front surface is the lens's only asp
 
 ### L5 and L6: Cemented Rear Doublet
 
-L5: nd = 1.76180, νd = 26.95. Glass: PBH25 (OHARA) equivalent. f = −20.1 mm. Biconcave Negative.\
+L5: nd = 1.76180, νd = 26.95. Glass: SF55 (SCHOTT) equivalent. f = −20.1 mm. Biconcave Negative.\
 L6: nd = 1.78831, νd = 47.37. Glass: K-LaSFn16 (SUMITA) equivalent. f = +20.6 mm. Biconvex Positive.
 
 L5 is the strongest negative element and L6 the strongest positive one. Together they form a weak positive doublet, f = +185.7 mm. The two indices are close and the two Abbe numbers are far apart, so the cemented surface acts mainly on color.
@@ -98,9 +98,9 @@ The patent prints nd and νd for the helium d line and names no glass type or su
 | L2, L3a, L6, L7 | 1.78831 / 47.37 | K-LaSFn16 (SUMITA) | 1.78830 / 47.42 |
 | L3b             | 1.71736 / 29.52 | SF1 (SCHOTT)       | 1.71736 / 29.51 |
 | L4              | 1.54814 / 45.75 | LLF1 (SCHOTT)      | 1.54814 / 45.75 |
-| L5              | 1.76180 / 26.95 | PBH25 (OHARA)      | 1.76180 / 27.11 |
+| L5              | 1.76180 / 26.95 | SF55 (SCHOTT)      | 1.76180 / 26.95 |
 
-All four positive elements share one high-index lanthanum glass. SCHOTT's present-day glass of this kind, N-LAF21, is listed at 1.78800 / 47.49 and is a slightly poorer match. The two dense flints, L3b and L5, stand on either side of the iris and carry the color correction. The patent mentions no special-dispersion glass and claims no apochromatic correction.
+All four positive elements share one high-index lanthanum glass. SCHOTT's present-day glass of this kind, N-LAF21, is listed at 1.78800 / 47.49 and is a slightly poorer match. SF55 is a discontinued SCHOTT lead glass whose listed values equal the printed ones for L5. The two dense flints, L3b and L5, stand on either side of the iris and carry the color correction. The patent mentions no special-dispersion glass and claims no apochromatic correction.
 
 ## Focus Mechanism
 
@@ -167,7 +167,7 @@ Example 5 meets every condition. For M, the patent says the thickness of the ele
 | Filter                | M67 × 0.75 screw-in         | none listed                          |
 | Mount                 | ARRI steel bayonet          | none listed                          |
 
-The iris has nine blades according to CineLensWiki and The Cine Lens, which adds that it closes to a triangular opening. CineLensWiki dates the lens to 1974, and The Cine Lens places the series in the mid-1970s. ARRI's undated sheet calls the lenses new. CineLensWiki gives 14 inches for the closest focus; ARRI's 15 inches is used here.
+The iris has nine blades according to CineLensWiki and The Cine Lens, which adds that it closes to a triangular opening. ARRI's company history says the Super Speed lenses were introduced in 1975. CineLensWiki lists this lens under 1974, and The Cine Lens places the series in the mid-1970s. ARRI's undated sheet calls the lenses new. CineLensWiki gives 14 inches for the closest focus; ARRI's 15 inches is used here.
 
 ARRI's marks are T-stops, which measure transmitted light. The model's aperture control uses geometric f-numbers.
 
@@ -179,6 +179,7 @@ The image format is the 22 × 16 mm 35 mm cine frame, whose corner lies 21.5° o
 
 - [US 4,089,591 A, Google Patents](https://patents.google.com/patent/US4089591A/en): prescription, asphere, conditions and Fig. 5.
 - [ARRI Technical Data Sheet 637AF375, "New 'Super Speed' Zeiss Lenses for ARRI 35BL & ARRI 35-2C/B Cameras"](https://www.pacificrimcamera.com/rl/01386/01386.pdf): lens section, construction, field, focusing range, T-stops, filter thread and mount.
+- [ARRI, "The History of ARRI in a Century of Cinema"](https://www.arri.com/news-en/the-history-of-arri-in-a-century-of-cinema/45740-45740): introduction of the Super Speed lenses in 1975, with a T1.4 maximum aperture and a bayonet mount.
 - [CineLensWiki, Zeiss B-Speed Distagon 35mm T1.4](https://www.cinelenswiki.com/_export/xhtml/lens:zeissb_speeddistagon35mmt1.4): 1974 date, 8/6 construction, nine iris blades, T11, 67 mm filter.
 - [CineLensWiki, Zeiss Super Speed Distagon 35mm T1.3](https://cinelenswiki.com/_export/raw/lens:zeisssuperspeeddistagon35mmt1.3): position of the asphere, interchange of T1.3 and T1.4 elements and the lenses with a floating element.
 - [The Cine Lens, "What's in a Name? A Guide to Zeiss Super Speeds" (2016)](https://thecinelens.com/2016/08/24/whats-in-a-name-a-guide-to-zeiss-super-speeds/): mid-1970s introduction, bayonet mount, nine-blade iris.

@@ -50,9 +50,9 @@ The surfaces stay clear of each other. The iris alone limits the axial beam: the
 | L2, L3a, L6, L7 | K-LaSFn16 (SUMITA) |  −0.00001 | +0.05 |
 | L3b             | SF1 (SCHOTT)       |   0.00000 | −0.01 |
 | L4              | LLF1 (SCHOTT)      |   0.00000 |  0.00 |
-| L5              | PBH25 (OHARA)      |   0.00000 | +0.16 |
+| L5              | SF55 (SCHOTT)      |   0.00000 |  0.00 |
 
-N-LAF21 (SCHOTT) lies 0.00031 below the printed index of the four positive elements, so the closer SUMITA glass is used. L5 is a near match: its Abbe number differs slightly more than the 0.15 accepted for an exact one.
+N-LAF21 (SCHOTT) lies 0.00031 below the printed index of the four positive elements, so the closer SUMITA glass is used. SF55 is a discontinued SCHOTT glass; its dispersion comes from an older published glass library. It matches the printed index and Abbe number of L5, which does not show that ZEISS used it.
 
 ## Product Identification
 
@@ -80,10 +80,15 @@ The Distagon 35mm f/1.4 for still cameras is a different prescription, from US 3
 
 No printed radius, thickness, index, Abbe number or aspheric coefficient was changed.
 
+2026-12-24 review:
+
+- ARRI's own date for the Super Speed series, 1975, was added to the analysis with its source. The text had relied on CineLensWiki's 1974 for the year.
+- The catalog glass for L5 was changed from PBH25 (OHARA), whose Abbe number is 0.16 too high, to SF55 (SCHOTT), which matches the printed 1.76180 / 26.95.
+
 ## Remaining Questions
 
 - The production prescription is unknown where ARRI's section departs from Example 5.
 - ARRI's sheet lists coupled moving elements among the techniques of the series. CineLensWiki, writing about the later T1.3 series, names only the 18 mm and 25 mm as having a floating element; no ZEISS or ARRI source seen here settles it for the 35 mm.
 - CineLensWiki gives 14 inches for the closest focus; ARRI gives 15.
 - The makers of the glasses and the way the asphere is made are not documented by ZEISS or ARRI.
-- The release year 1974 rests on CineLensWiki alone; The Cine Lens says mid-1970s.
+- The sources differ on the release year. [ARRI's company history](https://www.arri.com/news-en/the-history-of-arri-in-a-century-of-cinema/45740-45740) gives 1975 for the Super Speed series, CineLensWiki gives 1974 for this lens and The Cine Lens says mid-1970s.

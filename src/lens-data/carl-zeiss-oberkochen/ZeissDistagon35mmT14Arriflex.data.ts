@@ -133,7 +133,7 @@ const LENS_DATA = {
       nd: 1.7618,
       vd: 26.95,
       focalLengthMm: -20.13,
-      glass: "PBH25 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "SF55 (SCHOTT catalog equivalent; production supplier unspecified)",
       apd: false,
       cemented: "C2",
       role: "Dense flint of the rear doublet: the strongest negative element and the main color corrector",
