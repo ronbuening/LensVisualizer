@@ -151,3 +151,10 @@ The Oct 30 complete source-shape/glass review and June 25/Oct 12 history remain 
 Reject alternate FCD1 after balancing the published source constraints. Its raw θ error−0.000148168 beats S-FPL51−0.001540461, but evaluatedν81.608950 is farther from source 81.5 than81.545888. Source C–F span0.00609815951 is closer to current0.00609471922 than proposed0.00609001633; effective runtimeν worsens81.546004→81.608977. Both variants already preserve publishedθ0.539 through the source partial override. The documented FCD1 coefficient-normalization decision and catalog ranking are untouched.
 
 Keep S-FPL51, all 23 source pairs, the two genuine dPgF fields and current APD dispositions; no catalog line copies or partial propagation to other UD-class bodies. Data is byte-identical, so current surface geometry and all channels/controls remain equal. Only this scoped audit/analysis record changes, with no new row, complete shape review count or improved-production-spectrum claim.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20090296231A1.pdf`, Numerical Embodiment 2, PDF page 20.
+- The source tabulates all three infinity states. The focal lengths match (72.14 / 135 / 193.97 mm).
+- The zoom gaps after S6, S10, S17 and S23 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
