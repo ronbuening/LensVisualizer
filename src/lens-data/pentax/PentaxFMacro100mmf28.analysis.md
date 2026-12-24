@@ -20,9 +20,11 @@ Example 5 is a probable match for the PENTAX SMC F MACRO 100mm f/2.8, based on t
 
 A collector's list of Pentax designs also ties this patent to the Pentax-F 100 mm macro, with nine elements in eight groups. [Known Pentax Lens Designs and Designers](https://douglasviewfinder.blogspot.com/p/known-pentax-lens-designs-and-designers.html)
 
-Example 2 is nearly the same lens and is not excluded. It shares eleven of Example 5's 17 radii, has the same element count and calculates to 0.3068 m at 1:1. The main difference is the glass and curvature of its cemented pair. No Pentax section of this lens was found, so the two cannot be told apart by their drawings. The online manual is a machine-read copy, and its figures are assigned here by the printed order of the lenses. [Patent, cols. 5–7](https://patents.google.com/patent/US4770516A/en) · [Pentax-F lens manual, specification table, pp. 24–25](https://www.manualslib.com/manual/4199094/Pentax-Smc-Pentax-F-Series.html?page=26)
+Example 2 is nearly the same lens and is not excluded. It shares eleven of Example 5's 17 radii, has the same element count and calculates to 0.3068 m at 1:1. The main difference is the glass and curvature of its cemented pair. The online manual is a machine-read copy, and its figures are assigned here by the printed order of the lenses. [Patent, cols. 5–7](https://patents.google.com/patent/US4770516A/en) · [Pentax-F lens manual, specification table, pp. 24–25](https://www.manualslib.com/manual/4199094/Pentax-Smc-Pentax-F-Series.html?page=26)
 
-For the same lens the manual lists an f/32 smallest aperture, a 58 mm filter, a length of 103.5 mm without the mount and a weight of 590 g. [Pentax-F lens manual, p. 25](https://www.manualslib.com/manual/4199094/Pentax-Smc-Pentax-F-Series.html?page=27) Pentax later sold an FA version of the 100mm f/2.8 Macro, and this page describes only the F lens. [LensTip, FA 100mm f/2.8 Macro](https://www.lenstip.com/338-Pentax_smc_FA_100_mm_f_2.8_Macro-lens_specifications.html)
+No Pentax section of the F lens itself was found. Pentax did publish a section of the later smc PENTAX-FA MACRO 100mm f/2.8. That lens matches the F in these published figures: nine elements in eight groups, 24.5°, f/32, 0.306 m and a 58 mm filter. Its section fits Example 5 to 0.29 mm RMS and Example 2 to 0.31 mm. The drawing is small and reads only to about 0.3 mm, so it supports both examples and does not decide between them. It also does not show that the F and FA lenses share one optical design. [Ricoh Imaging, discontinued 35 mm lenses](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [FA Macro 100mm section](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/m-fam100f28.jpg)
+
+For the F lens the manual lists an f/32 smallest aperture, a 58 mm filter, a length of 103.5 mm without the mount and a weight of 590 g. [Pentax-F lens manual, p. 25](https://www.manualslib.com/manual/4199094/Pentax-Smc-Pentax-F-Series.html?page=27) ISO3200.org, an enthusiast site, dates the F lens to 1987 and gives it eight diaphragm blades. [Comparison of the Pentax autofocus 100 mm macros](https://iso3200.org/blog/choosing-a-pentax-100mm-macro-auto-focus-lens/) Pentax later sold an FA version of the 100mm f/2.8 Macro, and this page describes only the F lens. [LensTip, FA 100mm f/2.8 Macro](https://www.lenstip.com/338-Pentax_smc_FA_100_mm_f_2.8_Macro-lens_specifications.html)
 
 ## Optical Architecture
 
@@ -32,7 +34,7 @@ The negative rear group enlarges the image that G1 forms. This is why G1 can be 
 
 The model keeps the printed back focus of 47.16 mm. The paraxial image falls 0.004 mm behind that plane. The clear radii follow Fig. 17, which draws bevels at the rear of L2 and L3 and at the front of L4.
 
-The patent does not show the iris. The model places it in the wide air space between L3 and L4, 5.9 mm behind L3. That position is inferred from the astigmatism plot and the f/4.8 marking at life size in Fig. 20. The iris moves with G1.
+The patent does not show the iris. The model places it in the wide air space between L3 and L4, 5.9 mm behind L3. That position is inferred from the astigmatism plot and the f/4.8 marking at life size in Fig. 20. Pentax's section of the later FA lens draws its iris in the same space, about 5.2 mm behind L3. The iris moves with G1. [FA Macro 100mm section](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/m-fam100f28.jpg)
 
 ## Element-by-Element Analysis
 
@@ -139,4 +141,6 @@ Condition (1) balances a short focusing travel against a rear group too strong t
 
 - Masakazu Yamagata, _Telephoto Lens System Capable of Closeup Shooting_, US 4,770,516 A, cols. 1–8, claims 1 and 8, and Figs. 17–20. [Patent publication](https://patents.google.com/patent/US4770516A/en)
 - Pentax, _SMC Pentax-F Series_ lens manual, macro section and specification table, pp. 24–25. [Table, first page](https://www.manualslib.com/manual/4199094/Pentax-Smc-Pentax-F-Series.html?page=26) · [Table, second page](https://www.manualslib.com/manual/4199094/Pentax-Smc-Pentax-F-Series.html?page=27) · [Macro section](https://www.manualslib.com/manual/4199094/Pentax-Smc-Pentax-F-Series.html?page=18)
+- ISO3200.org, _Choosing a Pentax 100mm macro auto-focus lens_, comparison table, for the year and blade count of the F lens. [Article](https://iso3200.org/blog/choosing-a-pentax-100mm-macro-auto-focus-lens/)
+- Ricoh Imaging, discontinued 35 mm lenses, specifications and section of the later smc PENTAX-FA MACRO 100mm f/2.8. [Specifications](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [Section](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/m-fam100f28.jpg)
 - LensTip, _Pentax smc FA 100 mm f/2.8 Macro_, specifications of the later FA version. [LensTip listing](https://www.lenstip.com/338-Pentax_smc_FA_100_mm_f_2.8_Macro-lens_specifications.html)

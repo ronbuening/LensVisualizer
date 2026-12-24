@@ -57,7 +57,7 @@ The image circle of 43.2 mm is twice the 21.6 mm image height printed in Fig. 20
 
 At life size the wide-open axial beam would need up to 15.3 mm at S9–S11. The drawn rims are narrower and pass the beam to about 95% of the iris radius. They are kept as drawn.
 
-**Iris.** The patent neither draws nor tabulates it. The astigmatism plot in Fig. 20 and its f/4.8 marking place it 5.5 to 6.5 mm behind S6, and the model uses 5.9 mm. Its radius of 12.92 mm follows from f/2.8. Two other plots do not agree with this position. The astigmatism in Fig. 18 fits an iris about 10 mm behind the front vertex, which falls inside L2. The spherical aberration in Fig. 20 matches the model only if the plot stops at about 0.89 of the model's beam.
+**Iris.** The patent neither draws nor tabulates it. The astigmatism plot in Fig. 20 and its f/4.8 marking place it 5.5 to 6.5 mm behind S6, and the model uses 5.9 mm. Its radius of 12.92 mm follows from f/2.8. Two other plots do not agree with this position. The astigmatism in Fig. 18 fits an iris about 10 mm behind the front vertex, which falls inside L2. The spherical aberration in Fig. 20 matches the model only if the plot stops at about 0.89 of the model's beam. Pentax's section of the later FA lens draws the iris about 5.2 mm (±0.3 mm) behind S6, between L3 and L4. That supports the space chosen, and the 5.9 mm position is unchanged. [FA Macro 100mm section](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/m-fam100f28.jpg)
 
 **Focus positions.** The states at infinity and life size come from the patent. The subject distance at life size, 145.46 mm from S1, is calculated from the prescription. The 38 positions between are calculated by moving the front group alone. The largest paraxial departure from the printed image plane is 0.0044 mm at the authored positions and 0.0197 mm between them.
 
@@ -75,7 +75,18 @@ The link is probable. The specification table in the Pentax-F lens manual gives 
 | 6       |        9 |         24.4° |                            301.0 mm |
 | 7       |        9 |         24.4° |                                   — |
 
-Example 5 fits the manual's field and closest focus best. Example 2 is nearly the same lens and is not excluded: it shares eleven radii, and its calculated distance is only 0.7 mm longer. Examples 4 and 7 have no calculated distance because their tables do not trace to their stated focal lengths as printed. No Pentax section of the lens was found. Fig. 17 is the patent's own drawing of Example 5 and agrees with the table to 0.09 mm RMS, so it adds nothing about the product.
+Example 5 fits the manual's field and closest focus best. Example 2 is nearly the same lens and is not excluded: it shares eleven radii, and its calculated distance is only 0.7 mm longer. Examples 4 and 7 have no calculated distance because their tables do not trace to their stated focal lengths as printed. Fig. 17 is the patent's own drawing of Example 5 and agrees with the table to 0.09 mm RMS, so it adds nothing about the product.
+
+No Pentax section of the F lens itself was found. Ricoh Imaging publishes Pentax's section of the later smc PENTAX-FA MACRO 100mm f/2.8, with nine elements in eight groups, 24.5°, f/32, 0.306 m and a 58 mm filter, all as in the F manual. The drawing is small, and a line in it reads to about 0.3 mm at lens size. [Ricoh Imaging, discontinued 35 mm lenses](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [FA Macro 100mm section](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/image/construct/m-fam100f28.jpg)
+
+| Example | Difference from the FA section, RMS |
+| ------- | ----------------------------------: |
+| 5       |                             0.29 mm |
+| 2       |                             0.31 mm |
+| 1       |                             0.54 mm |
+| 3 and 6 |                        about 0.8 mm |
+
+Examples 4 and 7 were not compared. The section supports the design of Examples 5 and 2. The 0.02 mm between them is far below the reading error, so it does not decide between them. Matching published figures do not prove that the F and FA lenses share the same optics, so the product link stays probable.
 
 ## Corrections, 2026-12-23
 
@@ -86,10 +97,13 @@ Example 5 fits the manual's field and closest focus best. Example 2 is nearly th
 - **Iris.** The earlier position, 1.9 mm behind S4, is replaced by the one inferred from Fig. 20.
 - **Construction.** The design has nine elements in eight groups. The earlier count of seven groups was wrong.
 - **Glass of L4.** The label is PBM28 in place of S-TIM28, on the evidence of the color plots above.
+- 2026-12-24 review:
+  - Eight diaphragm blades are added to the lens data, and the 1987 date to the analysis. Both come from ISO3200.org, whose f/32, 0.306 m, 58 mm and 590 g for the F lens agree with the Pentax manual.
+  - Pentax's section of the later FA Macro 100mm f/2.8 is added as evidence for the design and for the space that holds the iris. The statements that no Pentax section was found now refer to the F lens alone. The product link, the prescription and the iris position are unchanged.
 
 ## Remaining Questions
 
-- A Pentax section drawing would settle the choice between Examples 2 and 5.
-- No readable source was found for the release date or the number of diaphragm blades of the F lens, so both are left out.
-- The iris position rests on one figure, and two other plots disagree with it.
+- The choice between Examples 2 and 5 is open. No Pentax section of the F lens itself was found, and the small section of the later FA lens fits both. A larger Pentax drawing of the F lens could settle it.
+- The 1987 date and the eight diaphragm blades rest on ISO3200.org alone. Its table names no source, and no Pentax document giving either value was found. No source describes the blade shape. [Comparison table](https://iso3200.org/blog/choosing-a-pentax-100mm-macro-auto-focus-lens/)
+- The 5.9 mm iris position rests on Fig. 20, and two other plots disagree with it. The FA section places the iris about 5.2 mm (±0.3 mm) behind S6, in the same space but slightly farther forward.
 - The production glass supplier and the true clear diameters are unknown.

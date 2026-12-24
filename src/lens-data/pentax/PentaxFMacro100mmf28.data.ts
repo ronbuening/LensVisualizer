@@ -2,7 +2,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * US 4,770,516 A, Example 5, is a probable match for the PENTAX SMC F MACRO 100mm f/2.8. Example 2 is nearly the same
- * lens and cannot be excluded. A Pentax section drawing has yet to be found.
+ * lens and cannot be excluded. No Pentax section of the F lens itself was found. Pentax's section of the later FA
+ * Macro 100mm f/2.8, which matches the F in construction, angle and close focus, supports both examples and does not
+ * decide between them.
  * The table in column 6 gives the prescription in millimetres, with a 47.16 mm back focus, and claim 8 repeats it.
  * Both print d11 = 48.087 mm for life size, which gives only 0.989×. The model uses 48.587 mm. The patent states
  * 46.09 mm of travel for Examples 1, 2 and 5 at a magnification of unity, and Examples 1 and 2 print 48.587 mm.
@@ -211,7 +213,7 @@ const LENS_DATA = {
     },
   },
 
-  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32 },
+  aperture: { nominalFNumber: 2.8, fStops: [2.8, 4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 8 },
   groups: [
     { text: "G1 (focus)", fromSurface: "1", toSurface: "11" },
     { text: "G2", fromSurface: "12", toSurface: "17" },
