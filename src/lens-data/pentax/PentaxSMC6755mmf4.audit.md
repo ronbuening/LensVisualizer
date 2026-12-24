@@ -47,7 +47,7 @@ The corner of the 6×7 frame, 44.8 mm from the axis, is reached at 39.5°. The p
 
 The iris radius, 9.731 mm, follows from f/4.1.
 
-**Clear radii.** All are measured on Fig. 5. Its 15 vertices fit the table within 0.125 mm RMS. The vertical scale is about 2% larger than the axial scale and is taken from the drawn arcs.
+**Clear radii.** All but that of surface 4 are measured on Fig. 5. Its 15 vertices fit the table within 0.125 mm RMS. The vertical scale is about 2% larger than the axial scale and is taken from the drawn arcs.
 
 | Surface | Radius | Surface | Radius | Surface | Radius |
 | ------: | -----: | ------: | -----: | ------: | -----: |

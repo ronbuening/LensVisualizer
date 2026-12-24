@@ -35,7 +35,7 @@ S-TIM28 on L4 with the older PBH6 on L3 and L7 fits the plots equally well, so t
 | Magnification at life size               |          unity |                            −1.000 |
 | Spherical aberration at the f/2.8 margin | about −0.05 mm |                          −0.06 mm |
 
-The image circle of 43.2 mm is twice the 21.6 mm image height printed in Fig. 20. A check of the surface geometry finds no thickness or overlap errors. The f/2.8 axial beam clears every rim at infinity, with 0.41 mm to spare at S4. The principal ray reaches the image corner at both ends of the focus range. About 72% of the axial light bundle reaches the corner at infinity.
+The image circle of 43.2 mm is twice the 21.6 mm image height printed in Fig. 20. A check of the surface geometry finds no thickness or overlap errors. The f/2.8 axial beam clears every rim at infinity, with 0.27 mm to spare at S4 and S12. The principal ray reaches the image corner at both ends of the focus range. About 72% of the axial light bundle reaches the corner at infinity.
 
 ## Values Not Printed in the Patent
 

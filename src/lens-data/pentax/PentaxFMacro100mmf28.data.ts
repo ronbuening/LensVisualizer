@@ -125,7 +125,7 @@ const LENS_DATA = {
       nd: 1.80518,
       vd: 25.4,
       indexReference: "d",
-      focalLengthMm: 89.7,
+      focalLengthMm: 89.6,
       glass: "S-TIH6 (OHARA)",
       role: "High-dispersion positive at the front of the fixed rear group, ahead of the strong negative L8.",
     },

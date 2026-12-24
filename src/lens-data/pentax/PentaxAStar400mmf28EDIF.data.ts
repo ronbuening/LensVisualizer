@@ -69,7 +69,7 @@ const LENS_DATA = {
       vd: 70.1,
       indexReference: "d",
       focalLengthMm: 377.06,
-      glass: "FC5 (HOYA catalog equivalent; production supplier unspecified)",
+      glass: "FC5 (HOYA spectral proxy, νd 0.35 above the patent value; production supplier unspecified)",
       dPgF: 0.0042,
       apdNote: "The patent prints θg,d = 1.22100 and states that this glass is not an anomalous-dispersion material.",
     },

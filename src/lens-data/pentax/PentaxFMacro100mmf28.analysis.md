@@ -73,7 +73,7 @@ L6 supplies most of the converging power behind the iris and completes the movin
 
 ### L7 · Positive meniscus (21)
 
-nd = 1.80518, νd = 25.4. Glass: S-TIH6 equivalent (Ohara). f = +89.7 mm.
+nd = 1.80518, νd = 25.4. Glass: S-TIH6 equivalent (Ohara). f = +89.6 mm.
 
 L7 opens the fixed rear group. It is a high-dispersion positive placed close to the negative L8, so the two offset each other's color.
 
