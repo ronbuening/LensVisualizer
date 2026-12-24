@@ -83,6 +83,7 @@ The service manual (p. 1-1) lists 9 elements in 8 groups with one aspherical and
 - 2026-12-24 review:
   - Samsung's graphic of the ED II was compared with that of the first version. The sections are the same drawing, so the statement that nothing links their optics was replaced.
   - The two elements coloured in that graphic were added as evidence for L7 as the ED element.
+  - The model was compared with [Samsung's MTF chart](https://allphotolenses.com/public/files/mtf/abad8ebd12cf3b8323f13152b3d166b3.jpg) at 30 lp/mm and full aperture, with one focus plane per zoom position, at seven image heights from 0 to 14 mm. At 50 mm Embodiment 5 differs from the chart by 0.03 RMS and Embodiment 6 by 0.05. At 20 mm both differ by 0.07. The chart therefore favours Embodiment 5 slightly. At 20 mm the model's tangential value in the corner is lower than Samsung's, 0.45 against 0.60. Samsung does not say how the chart was made. Nothing was fitted to it, so no radius changed.
 
 ## Remaining Questions
 
