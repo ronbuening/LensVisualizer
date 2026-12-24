@@ -220,8 +220,15 @@ const LENS_DATA = {
       gapAfterMm: 0.5,
       source:
         "CN118534627A Example1 Table 1a S16/S17, PDFp8; camera sensor protective plate per paragraph0077. D15 is physical lens-to-plate gap.",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent describes CG as the camera's protective plate (¶0077).",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "7" },

@@ -777,8 +777,15 @@ const LENS_DATA = {
       gapAfterMm: 2.07,
       source:
         "JP 2020-154139 A, Example 1, S29–S30: camera cover glass (¶0091). Trailing gap 2.07 mm as printed at W, Int.2 and Int.3; d28 held at 12.93 mm.",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent identifies C as a cover glass (plane-parallel plate) ahead of the image plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "G1",

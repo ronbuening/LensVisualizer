@@ -243,8 +243,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 0.53,
       source: "WO 2021/085655 A1, Example 3 Table 5 surfaces 21–22 (0.5 mm + Table 6 D3 0.03 mm after)",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent shapes the last lens surface to disperse reflections from the sensor cover glass behind it (¶¶60–64) without naming this plate in the table. It stands 0.53 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G310 (+)", fromSurface: "1", toSurface: "7" },

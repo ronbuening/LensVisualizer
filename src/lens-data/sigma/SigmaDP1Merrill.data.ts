@@ -326,8 +326,16 @@ const LENS_DATA = {
       gapAfterMm: 4.9327,
       source:
         "JP 2013-137377 A Example 4, surfaces 19–20; not a claim of exact retail sensor stack.",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes F as an optical filter such as an infrared-cut or low-pass filter, chosen to suit the camera and not part of the last lens group.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "L1",

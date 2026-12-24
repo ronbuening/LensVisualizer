@@ -400,6 +400,13 @@ const LENS_DATA = {
       vd: 62.84,
       gapAfterMm: 1.0,
       source: "US 2003/0072086 A1, Example 1 surfaces 29–30 (d29 filter plate, d30 air)",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent lists filters such as a low-pass and an infrared-cut filter in the plane-parallel train behind its prism.",
+      },
     },
     {
       thicknessMm: 0.8,
@@ -407,8 +414,15 @@ const LENS_DATA = {
       vd: 55.0,
       gapAfterMm: 1.29,
       source: "US 2003/0072086 A1, Example 1 surfaces 31–32 (d31 sensor cover, L = 1.290 to image)",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent lists a cover glass as the last plate of the train ahead of the sensor.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 2 },
 
   groups: [
     { text: "G1 +", fromSurface: "1", toSurface: "5" },

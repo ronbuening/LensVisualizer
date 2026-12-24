@@ -228,8 +228,16 @@ const LENS_DATA = {
       gapAfterMm: 0.7,
       source:
         'US 2022/0026670 A1, Example 3 Table 3 surfaces 14–15 ("various filters"; d15 not printed, 0.70 mm is the earlier paraxial-focus reconstruction)',
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent uses one parallel plate F for the low-pass and infrared-cut filters and the cover glass (seal glass) of the sensor.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

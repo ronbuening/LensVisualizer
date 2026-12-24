@@ -689,8 +689,19 @@ const LENS_DATA = {
       indexReference: "e",
       gapAfterMm: 3.24,
       source: "US 3,912,373, Example 1, Table I and p. 5 BFD statement; all lengths scaled 20×",
+      identity: {
+        role: "prism",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent follows the last component with a prism P and measures its back focus from the prism's rear face; a television camera's color separation prism belongs to the camera.",
+      },
     },
   ],
+  sensorStack: {
+    source: "none",
+    note: "The lens was designed for television camera tubes; the plate is the camera's prism.",
+  },
 
   groups: [
     { text: "C1", fromSurface: "1", toSurface: "15" },

@@ -547,8 +547,16 @@ const LENS_DATA = {
       glass: "J-BK7 (Hikari catalog equivalent; production supplier unspecified)",
       gapAfterMm: 0.114,
       source: "WO 2019/131993 A1, second embodiment Example 1, Table 8 surfaces 57–58",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent lists two optical filters (¶0254). FL1 is the slip-in filter of the lens and is drawn; FL2 stands behind the last lens group. It stands 0.114 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "15" },

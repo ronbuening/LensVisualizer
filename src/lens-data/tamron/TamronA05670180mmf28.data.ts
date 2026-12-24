@@ -503,8 +503,16 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 1.0,
       source: "JP 2021-43375 A, Example 1 Table 1 surfaces 37–38",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent provides a cover glass CG, a parallel plate without refractive power, on the object side of the image plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and cemented-stack annotations ── */
   groups: [

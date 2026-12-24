@@ -419,8 +419,16 @@ const LENS_DATA = {
       gapAfterMm: 0.5,
       source:
         "KR 10-1933088 B1, Example 1 Table 1 surfaces 26-27 (p. 12); gapAfter = Table 3 D4 + D5 = 0.500000 mm in every state (derived, not printed)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes the rear optical device as a low-pass filter, an infrared-cut filter or a cover glass.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G11 (FIXED -)", fromSurface: "1", toSurface: "8" },

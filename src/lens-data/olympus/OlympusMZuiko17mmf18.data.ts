@@ -251,8 +251,16 @@ const lensData = {
       glass: "S-BSL7",
       gapAfterMm: 0.745,
       source: "JP 2013-186458 A, Numerical Example 3 surfaces 17–18",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent draws the dust-reduction, infrared-cut and low-pass filters and the cover glass as one optically equivalent parallel plate.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (+ fixed)", fromSurface: "1A", toSurface: "8" },

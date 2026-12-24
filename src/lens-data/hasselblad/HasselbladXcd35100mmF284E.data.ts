@@ -460,8 +460,16 @@ const LENS_DATA = {
       dPgF: -0.0015156000000000613,
       gapAfterMm: 1.0,
       source: "US 2026/0036794 A1, Example 1 Table 1A surfaces 31–32; paragraph 0031.",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes the plate ahead of the image plane as a low-pass filter, cover glass or similar camera glass.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1 (+)", fromSurface: "1", toSurface: "3" },

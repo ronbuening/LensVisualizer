@@ -499,6 +499,8 @@ const LENS_DATA = {
 
   aperture: { fStops: [4, 4.5, 5, 5.6, 6.3, 8, 11, 16, 22], maxFNumber: 22 },
 
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+
   /* ── Group and doublet annotations ── */
   groups: [
     { text: "G1 (+136.58)", fromSurface: "1", toSurface: "3" },

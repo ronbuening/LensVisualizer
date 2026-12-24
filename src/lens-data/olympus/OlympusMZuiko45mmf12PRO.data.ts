@@ -357,8 +357,16 @@ const LENS_DATA = {
       gapAfterMm: 1.0,
       source:
         "JP 2019-023693 A, Example 1, surfaces 26–27: 4 mm filter plate and 1 mm air gap to the image, as printed; dispersion follows a BSC7-type curve at the printed nd/νd",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent disposes an optical filter F between the fourth lens group and the image plane without saying whose it is. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "6" },
