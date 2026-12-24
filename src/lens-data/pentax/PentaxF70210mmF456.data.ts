@@ -10,16 +10,17 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * zoom positions are printed: 72.30, 135.00 and 203.49 mm at f/3.9, f/4.7 and f/5.7. All three groups move in zooming.
  * The printed back focus is kept; it lies within 0.009 mm of the calculated paraxial focus at each printed position.
  *
- * CALCULATED ZOOM POSITIONS: the 14 positions between the printed ones. The back focus follows a smooth curve through the
- * three printed values, and d6 and d12 are solved for the focal length and a fixed image plane. Their f-numbers are
- * interpolated.
+ * CALCULATED ZOOM POSITIONS: the 14 positions between the printed ones. The back focus follows a smooth curve through
+ * the three printed values, and d6 and d12 are solved for the focal length and a fixed image plane. Their f-numbers
+ * are interpolated.
  *
- * CALCULATED FOCUS: the patent prints infinity only and names no focusing group. The near spacings move the front group G1
- * to Pentax's 1.1 m minimum distance, by 12.0 mm at the wide end and 12.5 mm at the long end. G1 was chosen because only it
- * reproduces the 0.25x in Pentax's manual: at the long end G1 gives 0.250x, G2 0.145x, G3 0.157x and the whole lens 0.418x.
+ * CALCULATED FOCUS: the patent prints infinity only and names no focusing group. The near spacings move the front
+ * group G1 to Pentax's 1.1 m minimum distance, by 12.0 mm at the wide end and 12.5 mm at the long end. G1 was chosen
+ * because only it reproduces the 0.25x in Pentax's manual: at the long end G1 gives 0.250x, G2 0.145x, G3 0.157x and
+ * the whole lens 0.418x.
  *
- * IRIS: not drawn or mentioned in the patent. It is placed 2.0 mm behind surface 17, where the published section draws it.
- * With the clear radii below, the middle of the beam then follows the patent's astigmatism plots to 0.009 mm RMS.
+ * IRIS: not drawn or mentioned in the patent. It is placed 2.0 mm behind surface 17, where the published section draws
+ * it. With the clear radii below, the middle of the beam then follows the patent's astigmatism plots to 0.009 mm RMS.
  *
  * CLEAR RADII: measured on Figure 1, which shows the wide end. Surfaces 6, 17 and 20 stop at the bevels drawn there.
  * Figure 1 draws surfaces 4 and 5, and surfaces 9 and 10, meeting at the rim, so the gap limit is 0.98 instead of 0.9.

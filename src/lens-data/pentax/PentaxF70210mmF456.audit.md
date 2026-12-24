@@ -71,11 +71,15 @@ Radii, thicknesses, index and Abbe values, printed zoom rows and back focus are 
 
 | Glass set                | Wide (mm) | Middle (mm) | Long (mm) |
 | ------------------------ | --------: | ----------: | --------: |
-| Plotted                  |     −0.06 |       +0.13 |     +0.48 |
+| Plotted                  |     −0.06 |       +0.13 |     +0.49 |
 | S-TIH6 with SF2, as used |     −0.07 |       +0.09 |     +0.41 |
 | S-TIH6 with S-TIM22      |     −0.09 |       +0.05 |     +0.35 |
 | SF6 with SF2             |     −0.10 |       +0.06 |     +0.38 |
 | PBH6 with PBM22 and FF5  |     −0.10 |       +0.05 |     +0.37 |
+
+2026-12-24 final review:
+
+- **Plotted g line:** the long-end reading in the table above is +0.49 mm, as in the rest of this page, not +0.48 mm.
 
 ## Remaining Questions
 
