@@ -7,24 +7,25 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Product link: Example 4 is the closest published design to this lens, not its production prescription. Count (17
  * elements in 15 groups), range, speed and focusing method agree, and no other example has that count. Pentax's own
  * section (1/8 scale, printed p. 3 of the operating manual) puts the positive element of sub-group I-2 in front of the
- * negative one, while the example prints the negative one first. The surface vertices of the example fit that section at
- * 1.1 mm RMS, 3.4 mm at worst. Swapping the printed pair, with the air space as drawn, would change 600 mm to about
+ * negative one, while the example prints the negative one first. The surface vertices of the example fit that section
+ * at 1.1 mm RMS, 3.4 mm at worst. Swapping the printed pair, with the air space as drawn, would change 600 mm to about
  * 405 mm, so the printed order is not a misprint.
  *
  * The table prints the spacings at 250 and 600 mm and a back focus of 87.30 mm, where the image plane stands. The other
  * 33 zoom rows are calculated: group II moves steadily and group III is solved for infinity focus, with
  * D16 + D21 + D24 held at the printed total of 70.06 mm.
  *
- * Sub-group I-3 (L6 to L8) focuses. The patent prints one near state, 600 mm at 3 m (D10 11.56, D16 63.17 mm). The other
- * near rows are calculated. Nothing behind I-3 moves for focus, so its travel is the same at every focal length.
+ * Sub-group I-3 (L6 to L8) focuses. The patent prints one near state, 600 mm at 3 m (D10 11.56, D16 63.17 mm). The
+ * other near rows are calculated. Nothing behind I-3 moves for focus, so its travel is the same at every focal length.
  *
- * The iris is neither drawn nor printed. It is inferred 1 mm ahead of S25 and fixed with group IV, where the astigmatism
- * curves of Figs. 14 and 15 are reproduced best. The printed D24 is therefore the listed gap plus 1 mm.
+ * The iris is neither drawn nor printed. It is inferred 1 mm ahead of S25 and fixed with group IV, where the
+ * astigmatism curves of Figs. 14 and 15 are reproduced best. The printed D24 is therefore the listed gap plus 1 mm.
  *
- * Clear radii are not printed. They are measured on Fig. 13. The figure ends the curve of S4 at 51 mm in a short bevel,
- * modeled as an upright flat, that reaches the edge of L2 at 53.6 mm. S19 and S20 end at 18 mm, just above the 17.98 mm
- * that the f/5.6 beam needs there at 600 mm. The two faces would meet at 18.3 mm, so their curves may take up 97% of the
- * gap between them (checks.gapSagFrac). Flats carry them out to the drawn edges, 20.7 mm at S19 and 18.9 mm at S20.
+ * Clear radii are not printed. They are measured on Fig. 13. The figure ends the curve of S4 at 51 mm in a short
+ * bevel, modeled as an upright flat, that reaches the edge of L2 at 53.6 mm. S19 and S20 end at 18 mm, just above the
+ * 17.98 mm that the f/5.6 beam needs there at 600 mm. The two faces would meet at 18.3 mm, so their curves may take up
+ * 97% of the gap between them (checks.gapSagFrac). Flats carry them out to the drawn edges, 20.7 mm at S19 and 18.9 mm
+ * at S20.
  *
  * Pentax's 43 mm filter behind the last lens is not in the patent and is not drawn.
  */

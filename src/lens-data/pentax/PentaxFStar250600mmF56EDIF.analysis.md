@@ -16,7 +16,7 @@ Example 4 is the closest published design to this lens. It is not the production
 
 1. Pentax's operating manual gives the lens 17 elements in 15 groups. Example 4 has the same count. The other four examples have 15, 16, 18 and 16 elements. [Pentax manual, p. 2](https://dl.photo-manuals.com/642.pdf)
 2. The table is headed f = 250 to 600 mm at f/5.6, the range and speed of the Pentax lens. The calculated angle of view is 9.9° to 4.1°, as in the manual.
-3. Both focus by moving lenses inside the barrel.
+3. Both focus by moving lenses inside the barrel. Pentax lists a largest magnification of 0.2× at the closest distance of 3.5 m, and the design gives 0.203× there. [Pentax-F lens manual, p. 25](https://allphotolenses.com/public/files/pdfs/2d81179e3709a8c6779400d2b56e44e6.pdf)
 4. From its first surface to the mount flange the design measures 424 mm, taking 45.46 mm for the K mount. Pentax gives the lens a length of 439 mm.
 5. The Japanese application behind the patent was filed in January 1987 by Asahi Kogaku, the maker of Pentax lenses.
 
@@ -162,7 +162,7 @@ At 600 mm the C and d lines focus almost together, while the g line falls about 
 
 ## Focus Mechanism
 
-Sub-group I-3 (L6 to L8) moves toward the subject. Everything else, including the iris, stays in place, so the length of the lens does not change. The patent prints one near state, 600 mm focused at 3 m. The distance is measured from the image plane: with the printed spacings the design focuses at 2,999.8 mm from there.
+Sub-group I-3 (L6 to L8) moves toward the subject. Everything else, including the iris, stays in place, so the length of the lens does not change. The patent prints one near state, 600 mm focused at 3 m. The distance is measured from the image plane: with the printed spacings the design focuses at 2,999.7 mm from there.
 
 | Zoom position and distance | Gap I-2 to I-3 | Gap I-3 to II | Magnification | Source                                 |
 | -------------------------- | -------------: | ------------: | ------------: | -------------------------------------- |
@@ -173,7 +173,7 @@ Sub-group I-3 (L6 to L8) moves toward the subject. Everything else, including th
 
 The travel is 23.22 mm. The lenses behind I-3 receive the same image from it at every zoom setting, so the same travel serves the whole range, and the focus does not shift on zooming. The near positions between infinity and 3 m, and all near positions at other focal lengths, are calculated on that basis for a fixed image plane.
 
-Pentax's lens focuses only to 3.5 m. At that distance the design needs 19.35 mm of travel and gives 0.203× at 600 mm. The focal length also changes with distance: the 600 mm setting becomes about 418 mm at 3.5 m and 393 mm at 3 m. The manual notes that the focal length of these internally focusing lenses varies with the distance to the subject. [Pentax manual, p. 2](https://dl.photo-manuals.com/642.pdf)
+Pentax's lens focuses only to 3.5 m. At that distance the design needs 19.35 mm of travel and gives 0.203× at 600 mm, against the 0.2× in the Pentax-F lens manual. The focal length also changes with distance: the 600 mm setting becomes about 418 mm at 3.5 m and 393 mm at 3 m. The manual notes that the focal length of these internally focusing lenses varies with the distance to the subject. [Pentax manual, p. 2](https://dl.photo-manuals.com/642.pdf)
 
 On the Pentax lens one ring does both jobs. It focuses by hand when pushed forward and zooms when pulled back, and a limiter ring selects manual or automatic focus. [Pentax manual, p. 5](https://dl.photo-manuals.com/642.pdf)
 
@@ -207,7 +207,7 @@ The clear radii follow Fig. 13. The figure ends the curved rear surface of L2 at
 
 The curves in Fig. 16 are drawn to an image height of 21.6 mm, the corner of a 35 mm frame. At full aperture the estimated geometric transmission in the corner is about 74% at 250 mm, 72% near 400 mm and 63% at 600 mm.
 
-At 600 mm the drawn edges of I-2 and I-3 are a little small for near subjects. The beam that fills the iris at 3.5 m or 3 m is wider there than at infinity, and the edges limit it to about f/6.2 and f/6.3. Pentax's section draws these elements about 2 to 4 mm larger in radius, which would leave about f/5.8 at both distances.
+At 600 mm the drawn edges of I-2 and I-3 are a little small for near subjects. The beam that fills the iris at 3.5 m or 3 m is wider there than at infinity, and the edges limit it to about f/6.2 and f/6.3. Pentax's section draws these elements about 2 to 4 mm larger in radius, which would leave about f/5.7 at 3.5 m and f/5.8 at 3 m.
 
 Pentax's section also shows the 43 mm filter behind the last lens. The patent gives no data for a filter, so none is drawn here.
 
@@ -215,4 +215,5 @@ Pentax's section also shows the 43 mm filter behind the last lens. The patent gi
 
 - Example 4, the conditions and Figs. 13–16. [US 4,848,883 A, _Telephoto zoom lens system having four lens groups_](https://patents.google.com/patent/US4848883A/en)
 - Construction, angle of view, smallest aperture, closest focus, filters, dimensions, operation and the 1/8-scale section. [Pentax, operating manual for the F★ 600mm f/4 and F★ Zoom 250–600mm f/5.6](https://dl.photo-manuals.com/642.pdf)
+- Largest magnification. [Asahi Optical, _SMC Pentax-F Interchangeable Lenses_, instruction manual, copyright 1987, pp. 24–25](https://allphotolenses.com/public/files/pdfs/2d81179e3709a8c6779400d2b56e44e6.pdf)
 - Element count of the FA\* version. [LensTip, Pentax smc FA 250-600 mm f/5.6](<https://www.lenstip.com/307-Pentax_smc_FA_250-600_mm_f_5.6_DE_(IF)-lens_specifications.html>)

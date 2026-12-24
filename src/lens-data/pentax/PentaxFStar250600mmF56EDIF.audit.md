@@ -6,7 +6,7 @@ US 4,848,883 A, _Telephoto zoom lens system having four lens groups_, granted on
 
 Example 4 is given in column 7, with its condition values below the table. Fig. 13 shows the section at 250 mm. Figs. 14, 15 and 16 show the aberrations at 250 mm, at 600 mm and at 600 mm focused at 3 m. All lengths are in millimetres as printed, without scaling.
 
-Product data come from Pentax's operating manual for the F★ 600mm f/4 and F★ Zoom 250–600mm f/5.6, printed pp. 1–8. [Pentax manual](https://dl.photo-manuals.com/642.pdf)
+Product data come from Pentax's operating manual for the F★ 600mm f/4 and F★ Zoom 250–600mm f/5.6, printed pp. 1–8. [Pentax manual](https://dl.photo-manuals.com/642.pdf) The largest magnification comes from Pentax's manual _SMC Pentax-F Interchangeable Lenses_ (copyright 1987, printed 9/89), pp. 24 and 25. [Pentax-F lens manual](https://allphotolenses.com/public/files/pdfs/2d81179e3709a8c6779400d2b56e44e6.pdf)
 
 ## Transcription Check
 
@@ -22,7 +22,7 @@ The iris splits the printed D24. The printed 4.28 and 29.13 mm become 3.28 and 2
 | Full aperture                              | f/5.6       | f/5.60 / f/5.60 |
 | Back focus, patent; paraxial in model (mm) | 87.30       | 87.302 / 87.298 |
 | Half field, patent; at 21.6 mm in model    | 5.0° / 2.0° | 4.9° / 2.0°     |
-| Object to image, 600 mm near state (mm)    | 3,000       | 2,999.8         |
+| Object to image, 600 mm near state (mm)    | 3,000       | 2,999.7         |
 | Condition (1)                              | 0.1131      | 0.1132          |
 | Condition (2)                              | 0.643       | 0.643           |
 | Condition (3)                              | 0.702       | 0.702           |
@@ -43,7 +43,7 @@ The surfaces show no edge-thickness or overlap errors at any zoom or focus posit
 - **Iris position.** Neither drawn nor printed. The astigmatism curves of Figs. 14 and 15 were compared with the calculated ones, followed through the middle of the beam that the clear radii let pass. With the iris anywhere from 4 mm ahead of S25 to S25 itself the two agree to 0.008 mm RMS. With the iris 10 mm behind S26 the difference is 0.023 mm, and it grows further back. The model uses 1 mm ahead of S25, fixed with group IV.
 - **Iris radius.** 18.78 mm, by paraxial calculation from the printed f/5.6. It is the same at every focal length, because group IV and the image do not move.
 - **Zoom positions.** The rows at 250 and 600 mm are printed. The other 33 are calculated. D16 increases steadily, D16 + D21 + D24 stays at the printed total of 70.06 mm, and D24 is solved for infinity focus. The paraxial focus stays within 0.020 mm of the image plane at and between the rows, and the focal length interpolated between rows is within 0.034 mm of the traced value. Group III reverses once, near 296 mm. The printed end rows require that turn.
-- **Focus.** One near state is printed, 600 mm at 3 m: D10 11.56, D16 63.17, D21 0.98 and D24 29.13 mm. The patent does not say from where the 3 m is measured. Measured from the image plane the printed spacings are in focus at 2,999.8 mm, while the first surface as reference misses the image plane by about 22 mm. All other near rows are calculated for I-3 moving alone. The travel at 3 m is 23.22 mm at every focal length, because the lenses behind I-3 receive the same image. The largest image shift between focus rows is 0.02 mm. Only the printed state is marked as published.
+- **Focus.** One near state is printed, 600 mm at 3 m: D10 11.56, D16 63.17, D21 0.98 and D24 29.13 mm. For this example the patent does not say from where the 3 m is measured. Measured from the image plane the printed spacings are in focus at 2,999.7 mm, while the first surface as reference misses the image plane by about 22 mm. The list of drawings says "4 m from the lens" for Example 1, but the printed spacings of that example also focus at 4 m from the image plane (4,001 mm, or 3,501 mm from the first surface). All other near rows are calculated for I-3 moving alone. The travel at 3 m is 23.22 mm at every focal length, because the lenses behind I-3 receive the same image. The largest image shift between focus rows is 0.02 mm. Only the printed state is marked as published.
 - **Glass names.** The patent names no glass. The equivalents agree with the printed values to 0.00001 in nd and 0.06 in νd. For L2, L5, L8 and L13 (1.68893 / 31.1) and L9 (1.80518 / 25.4) several catalog glasses fit, and the g-line plots decide between them. Relative to the d line, Figs. 14, 15 and 16 put the g-line focus on the axis at −0.075, +0.58 and +0.15 mm. Hoya FD8 with Ohara PBH6 gives −0.074, +0.596 and +0.169 mm. Ohara S-TIM28 with S-TIH6 gives −0.007, +0.675 and +0.259 mm.
 - **ED-class elements.** L3, L6, L7 and L14 are marked from their printed 1.49700 / 81.6. Pentax states that the lens uses ED glass but gives neither the number nor the positions.
 - **Image circle.** 43.2 mm, twice the image height of 21.6 mm printed on Fig. 16.
@@ -52,7 +52,7 @@ The surfaces show no edge-thickness or overlap errors at any zoom or focus posit
 
 Probable as a design family, but not the production prescription. Example 4 is the closest published design.
 
-Pentax's manual gives 15 groups and 17 elements, 9.9° to 4.1°, f/32, 3.5 m closest focus, 149 × 439 mm, 5.4 kg, the KAF mount and a 43 mm filter near the mount. Example 4 is the only example with 17 elements in 15 groups. Its range, speed and inner focusing agree, and its calculated angle of view is 9.9° to 4.1°. From the first surface to the K-mount flange, 45.46 mm ahead of the image, it measures 423.9 mm.
+Pentax's manual gives 15 groups and 17 elements, 9.9° to 4.1°, f/32, 3.5 m closest focus, 149 × 439 mm, 5.4 kg, the KAF mount and a 43 mm filter near the mount. Pentax's F-lens manual lists 0.2× at 3.5 m, where the model gives 0.203× at 600 mm. It gives the size as 149 × 434.5 mm and the weight as 4.9 kg. Example 4 is the only example with 17 elements in 15 groups. Its range, speed and inner focusing agree, and its calculated angle of view is 9.9° to 4.1°. From the first surface to the K-mount flange, 45.46 mm ahead of the image, it measures 423.9 mm.
 
 The section on printed p. 3 of the manual, marked 1/8×, was compared with the 600 mm position of each example. The scale was held at 1/8 and groups II and III were free to slide, because the manual does not state the zoom setting of the drawing. Surfaces were matched by position.
 
@@ -99,13 +99,19 @@ The radii, thicknesses, glass values, end spacings and image plane were already 
 - **Other rims.** All were read again from Fig. 13 on both sides of the axis and agree with the values in use to 0.2 mm.
 - **Glass.** The catalog equivalents are unchanged. Sets of older Ohara glasses and of older Hoya glasses put the g line at 600 mm at +0.68 and +0.50 mm. The set in use gives +0.60 mm, against +0.57 to +0.58 mm in Fig. 15.
 
+2026-12-24 final review:
+
+- **Printed near state.** The object distance at which the printed 3 m spacings focus is 2,999.7 mm, not 2,999.8 mm.
+- **Near beam with Pentax's larger edges.** About f/5.7 at 3.5 m and f/5.8 at 3 m, not f/5.8 at both. The change to S4 now sets the limit at 3.5 m.
+- **Magnification.** Pentax's printed 0.2× at 3.5 m was added, with its source.
+
 ## Remaining Questions
 
 - **Production design.** No published prescription has the I-2 order that Pentax draws together with 17 elements in 15 groups.
-- **Diaphragm blades and sale date.** The manual gives neither, and no other source could be read, so both are left out.
+- **Diaphragm blades and sale date.** Neither manual gives them, and no other source could be read, so both are left out. The back page of the operating manual carries the code 01-8803, which may stand for March 1988 but does not date the sale.
 - **ED elements.** Their number and positions in the Pentax lens are not documented.
 - **43 mm filter.** Pentax draws it behind the last lens. Its thickness and glass are not published, so it is not drawn here.
-- **Near focus at full aperture.** At 600 mm the edges read from Fig. 13 limit the axial beam to about f/6.2 at 3.5 m and f/6.3 at 3 m. Pentax's larger drawn edges would give about f/5.8 at both distances.
+- **Near focus at full aperture.** At 600 mm the edges read from Fig. 13 limit the axial beam to about f/6.2 at 3.5 m and f/6.3 at 3 m. Pentax's larger drawn edges would give about f/5.7 at 3.5 m and f/5.8 at 3 m.
 - **Rear edge of L4.** Fig. 13 draws a bevel there that starts about 33 mm from the axis. The f/5.6 beam at 600 mm needs about 34 mm, so S8 keeps its curve to the edge at 36.1 mm.
 - **Zoom path.** The positions of groups II and III between the printed rows are not known.
 - **Corner light.** At full aperture the estimated geometric transmission in the corner is about 74% at 250 mm, 72% near 400 mm and 63% at 600 mm. These values have not been compared with a measurement.
