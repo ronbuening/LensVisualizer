@@ -1,43 +1,96 @@
-# Private provisional infinity validation — US5546232A Example 3
+# PENTAX SMC F 35-80mm f/4-5.6 — Audit Log
 
-## Disposition and exact scope
+## Source
 
-Qualified for private provisional infinity integration as one F-associated design. This is a source-backed continuation of earlier source-held research, not recovered checksum-identical authored model bytes or exact manufacturing identity. No standalone worker delivery, public repository change, publication or deployment was performed. Root owns batch delivery.
+Jun Hirakawa's _Two-Group Zoom Lens_, US 5,546,232 A, was filed on 13 June 1994 and granted on 13 August 1996. It claims priority from Japanese application 5-141961 of 14 June 1993. The front page names the assignee as Asahi Kogaku Kogyo Kabushiki Kaisha, recorded here as Asahi Kogaku Kogyo Co., Ltd. Example 3 is the third embodiment, in Table 3 (columns 5 and 6). Figure 9 shows the section and Figures 10 to 12 the aberrations. No published Japanese counterpart was found. [Patent record](https://patents.google.com/patent/US5546232A/en)
 
-The original signed patent and actual named 2006 manufacturer catalog were retrieved in the parent source ZIP, 6,268,205 bytes, SHA256 fb19837859cb7034971abbd4f0d71192602dbc872a65f92841594348f9cc518d, ID 1tmac9DpVakbD3eLfybJVGGR0BM3JiGSP. Full local ZIP CRC and all13 payload hashes passed. The actual Table3 images, full original patent, manufacturer page9, A/F manual pages44–45 and production crop were inspected. Source files remain unchanged. This compact validation archive includes exact source payloads except the two full maker PDFs, retained at the original source checkpoint; their SHA-bound page subsets and exact crop are included. EXTERNAL_SOURCE.json distinguishes derived subsets from original bytes.
+Two Pentax documents describe the product. The Japanese catalog _デジタル／35ミリ一眼レフ用レンズ_, dated July 2006, has the section of the A 35–80mm f/4–5.6 on PDF page 9 and its specifications on PDF page 10. The _35mm Interchangeable Lenses Operating Manual_ lists the A and F versions on printed pages 42 and 43.
 
-## Attribution and independent production comparison
+## Transcription Check
 
-Exact PtP assignment is Pentax-F, Example3. The exact manufacturer 2006 catalog names A35–80mmf4–5.6 and depicts the matching 7/6 topology. Original-source four-mark registration uses S1/S6/S7/S13 only, one isotropic scale and two group translations. Five other resolvable axial positions give E3 RMS0.576908px versus E1 7.684603/E2 14.903655px; two unresolved neighboring pairs are excluded from the axis score. That registration is not a fit of all surfaces or proof of every production dimension.
+The 13 radii and their signs, the 11 fixed thicknesses and air spaces, the 1.20 mm from the diaphragm to surface 7, the seven index and Abbe-number pairs, the three values of d6 and the three back focuses agree with the page image of Table 3. The dimensions are unscaled. The certificate of correction changes only a missing "<" in claim 8.
 
-A new separate held-out contour check extracts13 ordered dark-stroke centers at each of four fixed rows (300,310,409,419), with no nearest predicted-edge selection or contour refitting. E3 has52 observations RMS0.604055px, maximum1.336420px; E1/E2 RMS7.308373/11.256926px. Scale is10.175707px/mm. Top/bottom strokes are mirrored artwork, not independent diagrams. This corroborates E3 curvature while respecting source stroke thickness3–5px. The secondary named A section probably derives from the same maker artwork and is not counted as a second independent shape source.
+The table does not name the spectral line of its indices. The d line is assumed, since the aberration plots use d, g and C. All seven pairs match catalog d-line values within 0.000003 in index and 0.04 in Abbe number.
 
-The manual explicitly lists F35–80 atf4–5.6,7/6,63–30.5degrees,0.4m,65×58mm,185g,49mm. Its A35–80 line instead saysf4.5–5.6, despite matching basic counts/dimensions; the 2006 catalog names A f4–5.6. Earlier A-version identity is therefore not silently merged. FA equivalence and all-mount/all-variant manufacturing identity remain unproven. Only one provisional F-associated model is authored.
+| Catalog equivalent | Element | Catalog nd |    νd |
+| ------------------ | ------- | ---------: | ----: |
+| S-LAH66 (OHARA)    | L1      |   1.772499 | 49.60 |
+| S-LAH53 (OHARA)    | L2      |   1.806098 | 40.93 |
+| S-TIH6 (OHARA)     | L3      |   1.805181 | 25.43 |
+| S-LAL14 (OHARA)    | L4      |   1.696797 | 55.53 |
+| S-BSL7 (OHARA)     | L5      |   1.516330 | 64.14 |
+| S-LAH60 (OHARA)    | L6      |   1.834000 | 37.16 |
+| S-BAM3 (OHARA)     | L7      |   1.582673 | 46.42 |
 
-## Signed prescription, cam and aperture
+The names are equivalents. The patent names no glass maker, and the trace uses the printed indices.
 
-All14 rows including the explicit stop, all glass values, fixed spacings, source d6=27.99/14.73/3.42 mm and signed BF42.60/52.50/70.13 mm remain literal. d6 excludes the signed1.20mm stop-to-S7 gap; iris moves with the rear group. Independent matrix EFL is35.951691/49.991311/74.959047mm; paraxial BF42.593777/52.493244/70.098227mm, signed-plane offsets -6.223/-6.756/-31.773µm. Station labels35.96/50/75 and f3.9/4.6/5.9 remain source values, never forced to marketed80 orf5.6.
+## First-Order Check
 
-There are201 inferred two-group knots. d6 is piecewise interpolated through exact source anchors. Intermediate image distance is computed paraxial BF plus piecewise interpolation of the source-anchor residuals; source BF anchors remain unchanged. Native coordinates are first-vertex-relative; source-and-cam.json separately registers front/stop positions to a fixed film plane, with S7 exactly1.20mm after stop. No extra moving group or free image-plane optimization is introduced. Dense1025-state evaluation finds maximum focus residual0.031986775mm near zoomT0.998046875. No signed finite motion is available; finite is disabled, and0.4m is not claimed as a calibrated conjugate.
+| Quantity                               |   Wide | Middle |   Tele |
+| -------------------------------------- | -----: | -----: | -----: |
+| Printed focal length (mm)              |  35.96 |  50.00 |  75.00 |
+| Calculated focal length (mm)           | 35.952 | 49.991 | 74.959 |
+| Printed back focus, used in the model  |  42.60 |  52.50 |  70.13 |
+| Calculated paraxial back focus (mm)    | 42.594 | 52.493 | 70.098 |
+| Printed f-number, used in the model    |    3.9 |    4.6 |    5.9 |
+| Printed half angle                     |  32.1° |  23.4° |  15.9° |
+| Traced half angle at 21.63 mm          |  32.1° |  23.4° |  15.9° |
+| Distortion at the printed angle, model |  −4.2% |  +0.2% |  +1.4% |
+| Distortion, Figures 10 to 12           |  −4.1% |  +0.3% |  +1.4% |
 
-Iris radii are derived from signed nominal f-numbers, approximately8.005272/7.969012/7.851916mm. Maker closed-aperture limits22wide/32tele are included with inferred intermediate closure mapping. Clear radii are estimates, not signed optical diameters. Manufacturer outlines initially suggest some body radii that cannot be used as common optical clear caps. Specifically a13.5mm common S2/S3 radius would physically overlap in the6.51mm gap; the final S2 powered clear radius12.0mm is separate from15.0mm front/body outline. This is disclosed aperture inference, not a change to any source row or an arbitrary runtime trim. Final radii are listed in canonical JSON; all necessary axial/chief paths and the full native field are tested.
+The two groups have calculated focal lengths of −49.065 and +34.596 mm, against the printed −49.063 and 34.598 mm.
 
-## Geometry, rays and performance
+- **f-number at 50 mm.** Table 3 prints 4.6, and Figure 11 is headed 4.9, the value of Examples 1 and 2. The table is followed: the full-aperture ray in Figure 11 crosses the axis within about 0.03 mm of the d-line focus, and the model gives +0.05 mm at f/4.6 and −0.10 mm at f/4.9.
+- **Condition (c).** Table 4 prints 0.817 for Example 3. The printed spacings give (27.99 + 1.20) / 35.96 = 0.812. The same sum reproduces the printed 0.825 and 0.828 of Examples 1 and 2, so 0.817 is taken as a slip. It does not affect the model. The other three printed values, 0.31767, −1.246 and 0.095, are reproduced.
 
-Independent201-knot×1001radial-point clearance audit: minimum glass edge1.500093mm, minimum air0.100000mm, maximum slope45.356322degrees, all positive. No geometry override is authored and no runtime trimming occurs at65 prepared states. Dense1025zoom positions×9actual axial pupil/chief paths gives9225/9225 accepted, minimum non-stop cap clearance0.622051mm. No field or focal-range crop is used.
+The color curves agree with Figures 10 to 12 as well. Distances are measured on the axis from the d-line focus.
 
-The normal 33zoom×3field×2aperture sweep uses full-frame0/10.815/21.63mm at source wide-open andf8:198cases,39204 actual paths. All sampled chiefs and axial cases pass. There are38424 accepted and780 physically rim-rejected paths. Independent analytic spherical/plane intersection plus vector Snell replay reproduces all38424 accepted paths, maximum position discrepancy3.28627e-14mm and direction1.67922e-15. Every780 rejected path first exceeds a clear cap independently; no unexplained rejected path is silently called accepted. Counts are pupil sampling, not photographic illumination/EV.
+| Focus shift on the axis (mm) |  Wide | Middle |  Tele |
+| ---------------------------- | ----: | -----: | ----: |
+| g line, figures              | −0.17 |  −0.11 | +0.14 |
+| g line, model                | −0.19 |  −0.11 | +0.15 |
+| C line, figures              | +0.14 |  +0.14 | +0.06 |
+| C line, model                | +0.12 |  +0.12 | +0.08 |
 
-All60 reference diffraction MTF fields (10zoom×2apertures×axis/half/fullfield) converge by grid128. All18 source-nd/Vd photopic-estimate fields (W/M/T×2apertures×3fields) likewise converge by128. Reference is native d-line; photopic is an nd/Vd-based estimate with explicit spectral limitations, not a verified glass supplier/partial-dispersion or factory MTF claim. Wide-open contrast at the literal source planes varies strongly and is not optimized away; for example wide axial10/30lp/mm is0.390831/0.199130 while tele axial is0.949310/0.840609. Numerical convergence does not assert retail sharpness parity.
+The older OHARA glass PBH6 has the same printed values as S-TIH6. It would give −0.18, −0.10 and +0.17 mm for the g line. That is further from Figure 12 at the long end, so S-TIH6 is kept for L3.
 
-Source Figures10–12 were inspected. Computed full-angle distortion is -4.220718/+0.206121/+1.419087percent at32.1/23.4/15.9degrees, consistent in sign and broad scale with the source plots. Independent collimated marginal spherical-aberration diagnostics at source apertures give -0.216211/+0.042224/+0.078013mm at the signed image planes. Table3 says middlef4.6 while Figure11 labelsf4.9; a separatef4.9 diagnostic gives -0.108152mm and is not substituted into the model. Small and finite pupil field-fan conventions are preserved separately: tele tangential focus is+1.157287mm for an infinitesimal fan versus+0.808669mm at half pupil, broadly illustrating the source's strong meridional field curvature. Exact digitized source-curve parity is not claimed. Full uncapped pupil fans include wide failures and nonphysical/outside-cap paths; they are diagnostic, not qualifying ray counts. No glass, powered spacing, iris station or image plane was tuned to force a plot match.
+## Values Not Printed in the Patent
 
-## Code, app and duplicate evidence
+- **Zoom positions.** Three of the 18 positions are printed. The other 15 are calculated from spacings of d6 between the printed values. Their back focus is the paraxial value plus the small offset of the printed ones, which is 0.006, 0.007 and 0.032 mm. Between positions the image moves by at most 0.018 mm, and the focal-length reading is within 0.025 mm.
+- **Diaphragm radius.** The position is printed. The radius follows from the f-number and is 8.01, 7.97 and 7.85 mm at the three printed positions.
+- **Clear radii.** They are measured on Pentax's section of the A version, with a reading error of about 0.03 mm, and set up to 0.07 mm inside the drawn edge. No section of the F version was found. Figure 9 of the patent is drawn less exactly, with lens diameters 4 to 12% smaller, and is not used.
+- **Contact of L1 and L2.** Pentax draws the rear edge of L1 touching the front of L2. The curve of surface 2 ends at 12.6 mm, where it takes up 98.6% of the 6.51 mm air space and leaves 0.09 mm. The permitted share is raised to 0.99 for this reason. A radius of 12.1 mm would pass the usual limit of 0.9 but would lower the corner light at the wide end from 62% to 56%.
+- **Rear face of L6.** The drawn curve ends at 6.5 mm in a flat that runs out to about 7.4 mm. The model has the same flat.
 
-Canonical JSON/TS exact object parity and strict TypeScript pass. Final metadata/closed-aperture updates do not change surfaces, glasses, zoom gaps, source-open f-numbers or focus; optical-input-signature.json binds those fields. Actual desktop1440 and compact390 localhost /lens-builder/ pass import, zoom0→1→0.996→0, responding SVG geometry, aperture operation, exact JSON export and reload; finite disabled. Screenshots and exports are included. Current-main scoped regressions:11files/913tests pass. A new full-project suite was not run; no stale previous-candidate pass is attributed here.
+At every zoom position the diaphragm limits the axial beam, and the ray through its center reaches the 21.63 mm frame corner. The share of the full beam that reaches the corner, wide open, is 62% at the wide end, 84% at 50 mm and 88% at the long end.
 
-Main acbe2e51497adc99df42adc1015faeb479ee6292 was checked against fresh git ls-remote; exact patent and F/A/FA name searches in main/registry and openPR queries found no exact model. Live catalog exact-name searches found no entry. Completed room searches: patent0messages and broader Pentax35/80 two pages17messages; exact prior records describe source-only or unresolved research, not a finished delivery.202localarchives/70759members/333446469textbytes show no exact hit, with no unavailable listed archive. This is bounded reconciliation, not proof about every generic historical package.
+## Product Identification
 
-Complete3728-entry private Checkpoints scan also found November source/hold archives and a misleadingly Batch07-named evidence ZIP. That2,871,596-byte archive, ID1wK9LryizdBvePQ4u9yHz879LbsqpI0Rs, SHA b189950def657c310e5b9ee789b698e737f470f71d333b7b659b53b83b9b0ca6, was fully retrieved, CRC/all15payload hashes checked. README explicitly says private evidence checkpoint, not lens batch; it contains no native model. historical-evidence-summary.json retains the receipt. Three larger November source/hold archives (1ShbRjmuaD-YUMZws0U9ccHM9qUagqXmi,1qIO0NKsRck-iM_y50jsw5nzo0Vn4-zpM,153DfifvxZD5RkTEitJn5GJn0ADX5bYbU) were not downloaded/read back in this pass. They remain untouched and are the explicit remaining exhaustive-history limitation.
+The design is strongly linked to the PENTAX-A 35–80mm f/4–5.6. Pentax's section was compared with all three examples, with one scale for the whole drawing and the space between the two groups left free. The accuracy of a reading is about 0.02 mm.
 
-Source URLs and primary/secondary distinctions remain in source/SOURCE_NOTES.md. No duplicate alias model, finite claim, exact retail identity or public release is implied. Private provisional infinity candidate only.
+| Example | RMS difference of the vertices (mm) | Largest (mm) | RMS difference of the curves (mm) |
+| ------- | ----------------------------------: | -----------: | --------------------------------: |
+| 1       |                                0.63 |         1.22 |                              0.66 |
+| 2       |                                1.05 |         2.97 |                              1.05 |
+| 3       |                                0.03 |         0.05 |                              0.03 |
+
+The drawing shows the lens at a middle zoom setting. The space between the groups corresponds to about 49 mm, where the lens is shortest.
+
+The F version is probable. Pentax's manual prints the same count, angle of view, closest focus, smallest aperture, size, weight and filter for both versions. No section of the F version was found. The manual lists the A version as f/4.5–5.6 and the F version as f/4–5.6. The 2006 catalog and Ricoh's page give f/4–5.6 for the A version. Cine Lens Wiki says that the two share one optical formula. [Ricoh Imaging](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [Cine Lens Wiki](https://cinelenswiki.com/lens:pen-asmc35-80mmf4-5.6)
+
+The six diaphragm blades are listed for the A version by Cine Lens Wiki, not by Pentax.
+
+## Corrections, 2026-12-24
+
+- The printed prescription needed no correction. The printed back focuses are used as they stand.
+- The clear radii were estimates. They now follow Pentax's section. Surface 2 goes from 12.0 to 12.6 mm, surface 6 from 12.0 to 11.4 mm and surface 11 from 8.4 to 6.5 mm with a flat out to 7.4 mm. The others change by 0.1 mm or less.
+- The zoom path used 201 positions. It now uses 18, and the image stays within 0.02 mm of the film.
+- An image-circle diameter of 43.26 mm was listed without a source. It is removed.
+- Pentax's closest focus of 0.4 m, the element types, focal lengths and roles, the glass names, the group and doublet marks and the six blades are added.
+- The name, subtitle and specification lines now use the product name and the patent's figures.
+
+## Remaining Questions
+
+- A section drawing of the F version would confirm or refute the link to that lens.
+- The release year of the F version was not found in a readable source, and neither was a blade count for it.
+- The patent prints no close-focus spacings and does not say which group focuses, so the approach to 0.4 m is not modeled.
