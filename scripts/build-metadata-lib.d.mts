@@ -94,7 +94,11 @@ export interface GitHistory {
   firstFileFreshness(filePaths: string[], options?: { fallbackDate?: string }): FreshnessEntry | null;
 }
 
-export function gitHistory(options?: { cwd?: string; execFileImpl?: ExecFileSyncLike }): GitHistory;
+export function gitHistory(options?: {
+  cwd?: string;
+  execFileImpl?: ExecFileSyncLike;
+  formatOnlyFiles?: ReadonlyMap<string, ReadonlySet<string>>;
+}): GitHistory;
 
 export function mapLimit<T, R>(
   items: T[],
