@@ -63,7 +63,9 @@ export default function useURLSync(
     if (urlUpdateTimer.current != null) clearTimeout(urlUpdateTimer.current);
     urlUpdateTimer.current = setTimeout(() => {
       const fresh = stateRef.current;
-      if ((isLensPage && !fresh.lens.comparing) || isComparePage) {
+      /* A lens page that has just entered comparison is about to be left; its entry stays as it was. */
+      if (isLensPage && fresh.lens.comparing) return;
+      if (isLensPage || isComparePage) {
         const url = buildRouteLensViewUrl(
           fresh,
           comparisonLenses,
@@ -137,8 +139,9 @@ export default function useURLSync(
 
   /* ── 3. Immediate URL update on lens-identity change (legacy surface) ── */
   useEffect(() => {
-    // On lens pages in single-lens mode, navigation is handled by LensViewer via React Router
-    if (isLensPage && !comparing) return;
+    /* On lens pages navigation is handled by LensViewer via React Router. That includes the moment comparison is
+       entered: the lens page's own history entry must keep its query, so Back returns to the same converter and view. */
+    if (isLensPage) return;
     // On compare pages, navigation is handled by LensViewer via React Router
     if (isComparePage) return;
     const url = buildLegacyLensIdentityUrl(stateRef.current, window.location.search);

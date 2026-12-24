@@ -472,6 +472,30 @@ describe("useURLSync — updateURLWithSliders (debounced)", () => {
     expect(applied).not.toHaveProperty("teleconverterKey");
   });
 
+  it("leaves a lens page's history entry as it was once comparison is entered, so Back restores the view", () => {
+    const dispatch = vi.fn() as unknown as Dispatch<LensAction>;
+    const base = makeState();
+    const state: LensState = {
+      ...base,
+      lens: {
+        ...base.lens,
+        lensKeyA: teleconverterHostKey,
+        selectedConfigurationKey: teleconverterHostKey,
+        teleconverterKeyA: teleconverterKey,
+      },
+    };
+    window.history.replaceState({}, "", `/lens/${teleconverterHostKey}/?v=1&tc=${teleconverterKey}`);
+    const { rerender } = renderHook(({ s }) => useURLSync(s, dispatch, null, true, false), {
+      initialProps: { s: state },
+    });
+    act(() => vi.advanceTimersByTime(100));
+    replaceStateSpy.mockClear();
+
+    rerender({ s: { ...state, lens: { ...state.lens, comparing: true, lensKeyB: teleconverterHostKey } } });
+    act(() => vi.advanceTimersByTime(100));
+    expect(replaceStateSpy).not.toHaveBeenCalled();
+  });
+
   it("strips configuration params from compare-mode history navigation", () => {
     const dispatchMock = vi.fn();
     const dispatch = dispatchMock as unknown as Dispatch<LensAction>;
