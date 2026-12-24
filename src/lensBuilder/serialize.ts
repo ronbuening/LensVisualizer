@@ -91,6 +91,8 @@ const ORDERS: Record<string, string[]> = {
     "d",
     "sd",
     "innerSd",
+    "clearSd",
+    "airAperture",
     "rimCutDepthMm",
     "rimCutDepthSource",
     "rimExtensionSd",

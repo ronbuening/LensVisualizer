@@ -5,7 +5,9 @@ import MtfDataWarning, {
   MtfWarningCover,
   mtfWarningShowsNotes,
 } from "../../../../../../src/components/display/analysis/mtf/MtfDataWarning.js";
+import { mtfLimitationText } from "../../../../../../src/components/display/analysis/mtf/mtfNoteText.js";
 import type { MtfDataLimitation } from "../../../../../../src/types/mtf.js";
+import type { SourceOmission } from "../../../../../../src/types/optics.js";
 import {
   dismissMtfDataWarnings,
   getDismissedMtfDataWarnings,
@@ -13,8 +15,13 @@ import {
 } from "../../../../../../src/utils/state/mtfDataWarnings.js";
 import { mockTheme } from "../../../../../testUtils.js";
 
-const NOTE: MtfDataLimitation = { kind: "source-erratum", text: "One printed value is corrected.", blocking: false };
-const GAP: MtfDataLimitation = { kind: "scale", text: "Frequencies are at the prescription's scale.", blocking: true };
+const NOTE: MtfDataLimitation = { kind: "source-inconsistent", notes: ["Two tables disagree."], blocking: false };
+const GAP: MtfDataLimitation = { kind: "scale", designMm: 50, marketingMm: 58, blocking: true };
+const omission = (kind: SourceOmission["kind"]): MtfDataLimitation => ({
+  kind: "incomplete-prescription",
+  blocking: kind === "asphere-coefficients",
+  omissions: [{ kind, surfaces: ["9A"], note: "See the audit note." }],
+});
 
 function renderWarning(limitations: MtfDataLimitation[], acknowledged = false) {
   const onAcknowledge = vi.fn();
@@ -31,25 +38,21 @@ describe("MTF data warning", () => {
     cleanup();
     resetMtfDataWarnings();
   });
-  it.each([
-    NOTE,
-    {
-      kind: "incomplete-prescription",
-      blocking: false,
-      text: "A10 is blank and taken as zero; the curves rest on that assumption.",
-    } satisfies MtfDataLimitation,
-  ])("lists a non-blocking $kind note beside the chart without blurring it", (note) => {
-    renderWarning([note]);
-    expect(screen.queryByRole("note")).toBeNull();
-    expect(screen.getByRole("figure", { name: "chart" }).closest("[inert]")).toBeNull();
-    expect(screen.getByText(/Notes on this lens's data \(1\)/)).toBeTruthy();
-    expect(screen.getByText(note.text)).toBeTruthy();
-  });
+  it.each([NOTE, omission("asphere-term")])(
+    "lists a non-blocking $kind note beside the chart without blurring it",
+    (note) => {
+      renderWarning([note]);
+      expect(screen.queryByRole("note")).toBeNull();
+      expect(screen.getByRole("figure", { name: "chart" }).closest("[inert]")).toBeNull();
+      expect(screen.getByText(/Notes on this lens's data \(1\)/)).toBeTruthy();
+      expect(screen.getByText(mtfLimitationText(note))).toBeTruthy();
+    },
+  );
   it("blurs the chart for a blocking gap and shows notes with it", () => {
     const onAcknowledge = renderWarning([GAP, NOTE]);
     const warning = screen.getByRole("note", { name: "Limited data for this chart" });
-    expect(warning.textContent).toContain(GAP.text);
-    expect(warning.textContent).toContain(NOTE.text);
+    expect(warning.textContent).toContain(mtfLimitationText(GAP));
+    expect(warning.textContent).toContain(mtfLimitationText(NOTE));
     expect(screen.getByRole("figure", { name: "chart" }).closest<HTMLElement>("[inert]")!.style.filter).toContain(
       "blur",
     );
@@ -57,19 +60,11 @@ describe("MTF data warning", () => {
     expect(onAcknowledge).toHaveBeenCalledOnce();
   });
   it("holds an incomplete prescription behind the warning while aperture notes stay non-blocking", () => {
-    const missing: MtfDataLimitation = {
-      kind: "incomplete-prescription",
-      blocking: true,
-      text: "Aspheric coefficients are missing on surface 9A; the curves describe the stand-in.",
-    };
-    const apertures: MtfDataLimitation = {
-      kind: "estimated-apertures",
-      blocking: false,
-      text: "Off-axis curves depend on estimated clear apertures.",
-    };
+    const missing = omission("asphere-coefficients");
+    const apertures: MtfDataLimitation = { kind: "estimated-apertures", blocking: false, measured: false };
     renderWarning([missing, apertures]);
-    expect(screen.getByRole("note").textContent).toContain(missing.text);
-    expect(screen.getByRole("note").textContent).toContain(apertures.text);
+    expect(screen.getByRole("note").textContent).toContain(mtfLimitationText(missing));
+    expect(screen.getByRole("note").textContent).toContain(mtfLimitationText(apertures));
     expect(screen.getByRole("figure").closest("[inert]")).toBeTruthy();
     cleanup();
     renderWarning([apertures]);

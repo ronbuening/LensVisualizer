@@ -1,0 +1,12 @@
+---
+translatedFrom: 3ce2ea86
+notableDesigns: シャッターOptimo、アナスチグマートRoyal、Velostigmat、シネ用レンズCine VelostigmatとCine Raptar
+---
+
+Andrew Wollensakは、Bausch & Lombで機械工と職長を務めたのち、1899年に兄弟のJohnとともに、Stephen Rauberの出資を得てRauber and Wollensakを設立した。ロチェスターのこの会社は、当初は写真用シャッターを製造した。1901年にRauberが死去すると、Wollensak Optical Companyとなり、1902年にレンズの製造を加えた。
+
+1905年にRochester Lens Companyを買収し、アナスチグマートのRoyalシリーズを手に入れた。Andrew Wollensakは1909年にシャッターOptimoを設計し、これは1930年まで販売された。会社は1913年にClinton Avenue North、1924年にHudson Avenueへ移り、1938年にはその近くのより広い建物に移った。
+
+Wollensakは写真用レンズを製造し、映画カメラ用にはCine VelostigmatとCine Raptarの各シリーズを発売した。第二次世界大戦後、American Bolex Companyは、Kernのレンズと並べてWollensakのレンズを販売した。シネ用レンズには、8mmカメラ用と16mmカメラ用の両方があった。
+
+同社は第二次世界大戦中に軍用光学機器を供給し、最盛期の1958年には1,200人を超える従業員がいた。のちの所有者には、Revere Camera Companyと3Mがある。Wollensakは1972年に営業を終えた。

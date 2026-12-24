@@ -31,23 +31,30 @@ import {
   type AuthorSort,
 } from "../utils/state/authorSortPreference.js";
 import { catalogCollator } from "../utils/catalog/collation.js";
-import { pluralize, textRun } from "../utils/text.js";
+import { msg } from "../i18n/msg.js";
+import { splitMsg } from "../i18n/splitMsg.js";
 
 const AUTHOR_ASSIGNEE_FILTER_OPTIONS = [
-  { key: ALL_AUTHOR_ASSIGNEES, label: `All companies and assignees (${AUTHORS.length} authors)` },
+  { key: ALL_AUTHOR_ASSIGNEES, label: msg("pages.authors.filterAll", { count: AUTHORS.length }) },
   ...AUTHOR_ASSIGNEE_STRATA.map((assignee) => ({
     key: assignee.slug,
-    label: `${assignee.name} (${assignee.authorCount} ${pluralize(assignee.authorCount, "author")} · ${assignee.patentCount} ${pluralize(assignee.patentCount, "patent")})`,
+    label: msg("pages.authors.filterAssignee", {
+      assignee: assignee.name,
+      count: assignee.authorCount,
+      patents: msg("common.patentCount", { count: assignee.patentCount }),
+    }),
   })),
   ...(UNASSIGNED_AUTHOR_COUNT > 0
-    ? [{ key: UNASSIGNED_AUTHORS, label: `No named assignee (${UNASSIGNED_AUTHOR_COUNT} authors)` }]
+    ? [{ key: UNASSIGNED_AUTHORS, label: msg("pages.authors.filterUnassigned", { count: UNASSIGNED_AUTHOR_COUNT }) }]
     : []),
 ];
 
 export default function AuthorsIndexPage() {
   const [sortBy, setSortBy] = useState<AuthorSort>(DEFAULT_AUTHOR_SORT);
   const [assigneeFilter, setAssigneeFilter] = useState(ALL_AUTHOR_ASSIGNEES);
-  const seoDescription = `Browse ${AUTHORS.length} named optical patent authors and open their related patents and interactive lens diagrams.`;
+  const seoDescription = msg("pages.authors.description", { count: AUTHORS.length });
+  const heading = msg("pages.authors.heading");
+  const [introBeforeMap, introAfterMap] = splitMsg("pages.authors.intro", "map", { count: AUTHORS.length });
   const filteredAuthors = useMemo(
     () => filterAuthorsByAssignee(AUTHOR_DIRECTORY_ENTRIES, assigneeFilter),
     [assigneeFilter],
@@ -75,21 +82,21 @@ export default function AuthorsIndexPage() {
 
   return (
     <StaticPageShell
-      breadcrumbs={[{ label: "Home", to: "/" }, { label: "Authors" }]}
+      breadcrumbs={[{ label: msg("nav.home"), to: "/" }, { label: msg("nav.authors") }]}
       seo={
         <SEOHead
-          title={`Lens Patent Authors — ${SITE_NAME}`}
+          title={`${heading} — ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={`${SITE_URL}/authors`}
           jsonLd={[
             collectionPageJsonLd({
-              name: "Lens Patent Authors",
+              name: heading,
               description: seoDescription,
               url: `${SITE_URL}/authors`,
               route: "/authors",
             }),
             itemListJsonLd({
-              name: "Lens Patent Authors",
+              name: heading,
               url: `${SITE_URL}/authors`,
               items: AUTHORS.map((author) => ({
                 name: author.name,
@@ -102,35 +109,33 @@ export default function AuthorsIndexPage() {
     >
       {({ theme: t }) => (
         <>
-          <h1 style={H1_STYLE}>Lens Patent Authors</h1>
+          <h1 style={H1_STYLE}>{heading}</h1>
           <p style={{ color: t.muted, fontSize: "0.8rem", lineHeight: 1.5, marginBottom: "1.5rem" }}>
-            <span>
-              {textRun(
-                AUTHORS.length,
-                " named inventors represented in the Surface & Stop catalog. Explore how they connect through shared patents in the",
-                " ",
-              )}
-            </span>
+            <span>{introBeforeMap}</span>
             <Link to="/relationships/" style={{ color: t.descLinkColor, textDecoration: "none" }}>
-              patent relationship map
+              {msg("pages.authors.mapLink")}
             </Link>
-            <span>{". Profiles with a curated biography are labeled below."}</span>
+            <span>{introAfterMap}</span>
           </p>
 
           <div
             role="group"
-            aria-label="Author directory controls"
+            aria-label={msg("pages.authors.controls")}
             style={{ display: "flex", alignItems: "flex-end", flexWrap: "wrap", gap: "1rem", marginBottom: "0.65rem" }}
           >
             <div>
               <div style={{ color: t.label, fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                Sort by
+                {msg("pages.authors.sortBy")}
               </div>
-              <div role="group" aria-label="Sort authors" style={{ ...toggleGroup(t), marginTop: "0.4rem" }}>
+              <div
+                role="group"
+                aria-label={msg("pages.authors.sortLabel")}
+                style={{ ...toggleGroup(t), marginTop: "0.4rem" }}
+              >
                 {(
                   [
-                    { value: "alphabetical", label: "Alphabetical" },
-                    { value: "patents", label: "Patent count" },
+                    { value: "alphabetical", label: msg("pages.authors.sortName") },
+                    { value: "patents", label: msg("pages.authors.sortPatents") },
                   ] as const
                 ).map((option, index) => {
                   const selected = sortBy === option.value;
@@ -160,10 +165,10 @@ export default function AuthorsIndexPage() {
                 textTransform: "uppercase",
               }}
             >
-              Company / assignee
+              {msg("pages.authors.assigneeFilter")}
               <LensSelector
                 id="author-assignee-filter"
-                ariaLabel="Company / assignee"
+                ariaLabel={msg("pages.authors.assigneeFilter")}
                 theme={t}
                 isWide
                 value={assigneeFilter}
@@ -182,10 +187,17 @@ export default function AuthorsIndexPage() {
 
           <p role="status" aria-live="polite" style={{ color: t.muted, fontSize: "0.72rem", margin: "0 0 1.25rem" }}>
             {assigneeFilter === ALL_AUTHOR_ASSIGNEES
-              ? `${sortedAuthors.length} authors across ${AUTHOR_ASSIGNEE_STRATA.length} named assignees.`
+              ? msg("pages.authors.statusAll", {
+                  shown: sortedAuthors.length,
+                  assignees: AUTHOR_ASSIGNEE_STRATA.length,
+                })
               : assigneeFilter === UNASSIGNED_AUTHORS
-                ? `${sortedAuthors.length} of ${AUTHORS.length} authors have no named assignee.`
-                : `${sortedAuthors.length} of ${AUTHORS.length} authors shown for ${selectedAssignee?.name ?? "the selected assignee"}.`}
+                ? msg("pages.authors.statusUnassigned", { shown: sortedAuthors.length, total: AUTHORS.length })
+                : msg("pages.authors.statusAssignee", {
+                    shown: sortedAuthors.length,
+                    total: AUTHORS.length,
+                    assignee: selectedAssignee?.name ?? msg("pages.authors.selectedAssignee"),
+                  })}
           </p>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "0.75rem" }}>
@@ -218,27 +230,22 @@ export default function AuthorsIndexPage() {
                         textTransform: "uppercase",
                       }}
                     >
-                      Biography
+                      {msg("pages.authors.biography")}
                     </span>
                   )}
                 </div>
                 <div style={{ color: t.label, fontSize: "0.7rem", marginTop: "0.3rem" }}>
-                  {textRun(
-                    author.patentCount,
-                    " ",
-                    pluralize(author.patentCount, "patent"),
-                    " · ",
-                    author.lensKeys.length,
-                    " ",
-                    pluralize(author.lensKeys.length, "lens diagram"),
-                  )}
+                  {msg("pages.authors.cardMeta", {
+                    patents: msg("common.patentCount", { count: author.patentCount }),
+                    count: author.lensKeys.length,
+                  })}
                 </div>
                 <div style={{ color: t.muted, fontSize: "0.68rem", lineHeight: 1.5, marginTop: "0.35rem" }}>
                   {assignees.length === 0 ? (
-                    "No named patent assignee"
+                    msg("pages.authors.noAssignee")
                   ) : (
                     <>
-                      <span>{textRun(pluralize(assignees.length, "Assignee"), ":", " ")}</span>
+                      <span>{msg("pages.authors.assignees", { count: assignees.length })}</span>
                       {assignees.map((assignee, index) => (
                         <span key={assignee.slug}>
                           <span>{index > 0 && " · "}</span>

@@ -41,7 +41,7 @@ Marketing and exact model values are deliberately separated:
 | Minimum focus distance | 0.44 m | 0.430 m from the image plane |
 | Telephoto reproduction ratio | 1:3.2 | approximately 1:3.175 from computed magnification |
 
-The model remains at the patent's 1:1 scale. No radii, thicknesses, image-plane distances, or aspherical coefficients were scaled. Source surface 24, a neutral plane labeled fixed stop `SF`, is omitted because the patent gives no clear diameter and it does not change refractive medium. Its following 7.8500 mm air spacing is retained on data surface `23A`, preserving the axial position of source surface 25. The sole modeled aperture stop is the patent's surface 15, labeled `STO` in the data file.
+The model remains at the patent's 1:1 scale. No radii, thicknesses, image-plane distances, or aspherical coefficients were scaled. Source surface 24, a neutral plane labeled fixed stop `SF`, lies on the vertex plane of surface `23A`, and the model carries it there as a fixed opening of 8.7 mm radius. The patent gives no diameter; the radius is where the lower rays of its coma curves (Figs. 2–4) end at all three zoom settings. The following 7.8500 mm air spacing stays on data surface `23A`, preserving the axial position of source surface 25. The sole modeled aperture stop is the patent's surface 15, labeled `STO` in the data file.
 
 The patent does not publish semi-diameters. Every authored semi-diameter is therefore a modeling inference constrained by traced rays, edge thickness, actual aspherical rim slope, conic domains, cross-gap clearance, off-axis containment, and render diagnostics. These values are not presented as manufacturer or patent dimensions.
 
@@ -173,7 +173,7 @@ L2 is a bonded resin/glass component. The thin resin layer is positive as an iso
 
 The object-side surface `25A` is aspherical. The patent describes the negative master-group component as becoming more strongly negative toward the periphery, using the asphere to supplement the correction available from a two-component rear group [1, cols. 8–10].
 
-L1 and L2 together form a net-positive Gm with computed focal length +72.034 mm. The 7.8500 mm air separation between them is also the spacing used in the patent's `dpn/dm` condition. The neutral source plane `SF` lies at the rear vertex of L1 but is omitted from the sequential data because no active diameter is published.
+L1 and L2 together form a net-positive Gm with computed focal length +72.034 mm. The 7.8500 mm air separation between them is also the spacing used in the patent's `dpn/dm` condition. The fixed stop `SF` lies at the rear vertex of L1. Its 8.7 mm radius comes from the coma curves, because no diameter is published.
 
 ## Glass Identification and Selection
 
@@ -369,7 +369,7 @@ The following source and modeling actions are explicit:
 - Surface `25A` uses `A12 = 1.6919e-14`, confirmed from the rendered patent page.
 - Patent conic coefficient κ was converted to standard `K = κ - 1`.
 - Odd polynomial powers are radial absolute-height terms.
-- Source surface 24 (`SF`) is omitted as an optically neutral plane with no published clear diameter; its 7.8500 mm spacing is preserved on `23A`.
+- Source surface 24 (`SF`) is a fixed opening on the vertex plane of `23A` with an 8.7 mm radius read from the coma curves; its 7.8500 mm spacing is preserved on `23A`.
 - No sensor cover glass, filter, folded path, or mechanical component is included.
 - No uniform scale was applied.
 - Close-focus states are published, not reconstructed.

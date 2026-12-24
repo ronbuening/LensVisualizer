@@ -26,7 +26,6 @@ import {
 import {
   computeAnalysisFieldGeometryAtState,
   chiefRayImageHeightAccurateForRuntimeLens as chiefRayImageHeightAccurate,
-  paraxialObjectVergenceForRuntimeLens as paraxialObjectVergence,
   solveChiefRayForRuntimeLens as solveChiefRay,
   traceParaxialRayForRuntimeLens as traceParaxialRay,
 } from "../../../../../src/optics/state/fieldAdapters.js";
@@ -43,8 +42,10 @@ import NikonZ100400Raw from "../../../../../src/lens-data/nikon/NikonNikkorZ1004
 import NikonFisheye6mmf28Raw from "../../../../../src/lens-data/nikon/NikonFisheyeNikkor6mmf28.data.js";
 import MinoltaAF100MacroRaw from "../../../../../src/lens-data/minolta/MinoltaAF100mmf28Macro.data.js";
 import {
+  analysisRequestForLens,
   apertureAt,
   build,
+  buildRecedingPupilFocusLens,
   buildVariableStopGapLens,
   sharedApoLanthar50f2,
   sharedNikkorZ70200,
@@ -546,6 +547,22 @@ describe("computeDistortionCurve", () => {
       };
     };
     const tanDeg = (deg: number) => Math.tan((deg * Math.PI) / 180);
+    const paraxialImageOfField = (
+      lens: RuntimeLens,
+      focusT: number,
+      fieldAngleDeg: number,
+      geometry: ReturnType<typeof computeAnalysisFieldGeometryAtState>,
+    ) => {
+      // An axial object at s in front of the first vertex launches y = s·u; the parallel ray's height is the magnification.
+      const imageGap = thick(lens.N - 1, focusT, 0, lens);
+      const imageHeight = (y0: number, u0: number) => {
+        const ray = traceParaxialRay(y0, u0, focusT, 0, lens);
+        return ray.y + imageGap * ray.u;
+      };
+      const objectDistance = -imageHeight(0, 1) / imageHeight(1, 0);
+      const chief = solveChiefRay(fieldAngleDeg, focusT, 0, lens, geometry);
+      return { objectDistance, paraxialImage: imageHeight(1, 0) * (chief.yLaunch - chief.uField * objectDistance) };
+    };
 
     it("keeps the F-tan(theta) reference at infinity", () => {
       const samples = curveAt(0).samples.slice(1);
@@ -557,21 +574,42 @@ describe("computeDistortionCurve", () => {
       const focusT = 1;
       const { geometry, samples } = curveAt(focusT);
       const edge = samples.at(-1)!;
-      // An axial object at s in front of the first vertex launches y = s·u; the parallel ray's height is the magnification.
-      const imageGap = thick(L.N - 1, focusT, 0, L);
-      const imageHeight = (y0: number, u0: number) => {
-        const ray = traceParaxialRay(y0, u0, focusT, 0, L);
-        return ray.y + imageGap * ray.u;
-      };
-      const objectDistance = -imageHeight(0, 1) / imageHeight(1, 0);
-      const chief = solveChiefRay(edge.fieldAngleDeg, focusT, 0, L, geometry);
-      const paraxialImage = imageHeight(1, 0) * (chief.yLaunch - chief.uField * objectDistance);
+      const { objectDistance, paraxialImage } = paraxialImageOfField(L, focusT, edge.fieldAngleDeg, geometry);
       const infinityConjugateIdeal =
         (samples[1].idealHeight / tanDeg(samples[1].fieldAngleDeg)) * tanDeg(edge.fieldAngleDeg);
 
       expect(objectDistance).toBeGreaterThan(0);
       expect(Math.abs(edge.idealHeight / paraxialImage - 1)).toBeLessThan(1e-4);
       expect(Math.abs(infinityConjugateIdeal / paraxialImage - 1)).toBeGreaterThan(1e-2);
+    });
+
+    // A macro lens's entrance pupil can recede through infinity before 1:1 and come back beyond the object. A field
+    // then lands on the other side of the axis, and around the crossing the whole field spans a fraction of a degree.
+    it.each([
+      { pupil: "at infinity", key: "test-distortion-pupil-at-infinity", closeStopGapMm: 47.54 },
+      { pupil: "beyond the near object", key: "test-distortion-pupil-beyond-object", closeStopGapMm: 60 },
+    ])("measures every field with the entrance pupil $pupil", ({ key, closeStopGapMm }) => {
+      const macro = buildRecedingPupilFocusLens(key, { closeStopGapMm });
+      const { z } = doLayout(1, 0, macro);
+      const geometry = computeAnalysisFieldGeometryAtState(1, 0, macro);
+      const request = analysisRequestForLens(macro, 1);
+      const { samples } = computeDistortionCurve(request);
+
+      expect(samples).toHaveLength(21);
+      for (const sample of samples.slice(1)) {
+        const traced = chiefRayImageHeightAccurate(sample.fieldAngleDeg, z, 1, 0, macro, geometry);
+        expect(Math.abs(traced - sample.realHeight)).toBeLessThan(1e-4);
+        const { paraxialImage } = paraxialImageOfField(macro, 1, sample.fieldAngleDeg, geometry);
+        expect(Math.abs(sample.idealHeight / paraxialImage - 1)).toBeLessThan(1e-3);
+      }
+      // The grid's circle ends at the same object point as the curve, so no cell inside it falls beyond the field.
+      const grid = computeDistortionFieldGrid(request);
+      expect(Math.abs(grid.idealFieldRadius / Math.abs(samples.at(-1)!.idealHeight) - 1)).toBeLessThan(1e-4);
+      const usable = grid.lines.flatMap((line) => line.points).filter((point) => point.usable);
+      expect(usable).toHaveLength(90);
+      for (const { idealX, idealY, tracedX, tracedY } of usable) {
+        expect(tracedX! * idealX + tracedY! * idealY).toBeGreaterThanOrEqual(0);
+      }
     });
   });
 });
@@ -718,39 +756,9 @@ describe("computeDistortionFieldGrid", () => {
     expect(edgePoint.usable).toBe(true);
     expect(grid.idealFieldRadius).toBeGreaterThan(0);
 
-    const rectilinearScale = grid.idealFieldRadius / Math.tan((geometry.halfFieldDeg * Math.PI) / 180);
-    const paraxialSlopeX = edgePoint.idealX / rectilinearScale;
-    const paraxialSlopeY = -edgePoint.idealY / rectilinearScale;
-    const paraxialSlope = Math.hypot(paraxialSlopeX, paraxialSlopeY);
-    const pupilCorrection = (angleDeg: number) => {
-      const paraxialYChief = geometry.epRatio * Math.tan((angleDeg * Math.PI) / 180);
-      const solvedYChief = solveChiefRay(angleDeg, focusT, zoomT, L, geometry).yLaunch;
-      return Math.abs(paraxialYChief) > 1e-12 ? solvedYChief / paraxialYChief : 1;
-    };
-    // Aim the chief ray at the object point whose paraxial image is the ideal grid point.
-    const pupilVergence = geometry.epRatio * paraxialObjectVergence(focusT, zoomT, L);
-    let correction = pupilCorrection(Math.min((Math.atan(paraxialSlope) * 180) / Math.PI, geometry.halfFieldDeg));
-    let slopeScale = 1;
-    for (let pass = 0; pass < 4; pass++) {
-      slopeScale = (1 + pupilVergence) / (1 + pupilVergence * correction);
-      correction = pupilCorrection(
-        Math.min((Math.atan(slopeScale * paraxialSlope) * 180) / Math.PI, geometry.halfFieldDeg),
-      );
-    }
-    const fieldSlopeX = paraxialSlopeX * slopeScale;
-    const fieldSlopeY = paraxialSlopeY * slopeScale;
-    const correctedEpRatio = geometry.epRatio * correction;
-    const trace = traceSkewRay(
-      -correctedEpRatio * fieldSlopeX,
-      -correctedEpRatio * fieldSlopeY,
-      fieldSlopeX,
-      fieldSlopeY,
-      focusT,
-      zoomT,
-      currentPhysStopSD,
-      true,
-      L,
-    );
+    // The grid's circle ends at the object point of the half-field chief ray, so the edge point is that ray's image.
+    const chief = solveChiefRay(geometry.halfFieldDeg, focusT, zoomT, L, geometry);
+    const trace = traceSkewRay(-chief.yLaunch, 0, -chief.uField, 0, focusT, zoomT, currentPhysStopSD, true, L);
 
     const lastSurfZ = zPos[L.N - 1];
     const currentImage = skewImagePlaneIntercept(
@@ -774,7 +782,6 @@ describe("computeDistortionFieldGrid", () => {
 
     expect(currentImage).not.toBeNull();
     expect(staleImage).not.toBeNull();
-    // The grid interpolates the pupil correction between solved fields; this check solves it exactly.
     expect(edgePoint.tracedX).toBeCloseTo(currentImage!.x, 5);
     expect(edgePoint.tracedY).toBeCloseTo(-currentImage!.y, 5);
     expect(Math.abs(edgePoint.tracedX! - staleImage!.x)).toBeGreaterThan(1);

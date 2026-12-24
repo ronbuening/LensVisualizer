@@ -15,6 +15,7 @@ import type {
   LensMountMetadata,
 } from "../../utils/catalog/lensTaxonomy.js";
 import type { PatentPartyRole } from "../../types/catalog.js";
+import { msg } from "../../i18n/msg.js";
 
 export type GroupMode = "maker" | PatentPartyRole | "focal" | "year-asc" | "year-desc" | "mount" | "format";
 export type LensIndexViewMode = "visible" | "all" | "debug";
@@ -52,9 +53,9 @@ export type { LensSourceKind };
 export type ProductionMatchFilter = "all" | "matched" | "unmatched";
 
 export const PRODUCTION_MATCH_OPTIONS: ReadonlyArray<readonly [ProductionMatchFilter, string]> = [
-  ["all", "Any match status"],
-  ["matched", "Has production match"],
-  ["unmatched", "No known production match"],
+  ["all", msg("library.production.all")],
+  ["matched", msg("library.production.matched")],
+  ["unmatched", msg("library.production.unmatched")],
 ];
 
 export interface SourceKindOption {
@@ -94,16 +95,22 @@ export interface PatentPartyGroup {
 }
 
 export interface YearGroup {
-  decade: string;
+  /** Stable in every language: "1980s", or "unknown-year". Anchors are built from it. */
+  id: string;
+  label: string;
   lenses: CatalogLensEntry[];
 }
 
 export interface FocalSubGroup {
+  /** Stable in every language; anchors are built from it. */
+  id: string;
   label: string;
   lenses: CatalogLensEntry[];
 }
 
 export interface PrimeZoomSection {
+  /** Stable in every language; anchors are built from it. */
+  id: string;
   label: string;
   subGroups: FocalSubGroup[];
 }

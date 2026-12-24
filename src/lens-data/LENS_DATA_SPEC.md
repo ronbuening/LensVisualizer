@@ -1,6 +1,6 @@
 # Lens Data Specification
 
-Reference for writing `*.data.ts` lens files in `src/lens-data/`, in lens-data format V2.1 (`schema: 2`). The sections
+Reference for writing `*.data.ts` lens files in `src/lens-data/`, in lens-data format V2.2 (`schema: 2`). The sections
 follow the order a file is written in. Teleconverters have their own spec,
 [TELECONVERTER_DATA_SPEC.md](TELECONVERTER_DATA_SPEC.md); the optional `*.analysis.md` companion follows
 [LENS_ANALYSIS_SPEC.md](LENS_ANALYSIS_SPEC.md).
@@ -26,8 +26,9 @@ between spec revisions requires no file changes.
 
 | Revision | Coverage |
 | --- | --- |
-| V2.0 (2026-10-16) | Baseline as of 2026-10-16, including [rear plates](#rear-plates), plus optional fields added in place before V2.1: [rear-plate gap schedules](#rear-plates), [image surfaces](#image-surface), [`source.literature`](#literature-reconstructions-sourceliterature), [`source.issuer`](#patent-metadata-source), [`source.example`](#the-transcribed-example-sourceexample), [`source.omissions`](#surface-definition-omissions-sourceomissions), [`source.sdSource`](#clear-aperture-provenance-sourcesdsource), [`sourceMagnification`](#finite-conjugates-focusconjugates), [`rimCutDepthMm` and `rimCutDepthSource`](#rim-cuts-rimcutdepthmm), [`rimExtensionSd`](#rim-extensions-rimextensionsd), [native sodium D](#elements-elements), [`catalog.closeFocusM.marketing`](#catalog-catalog) and [teleconverter image formats](TELECONVERTER_DATA_SPEC.md#optional). |
+| V2.0 (2026-10-16) | Baseline as of 2026-10-16, including [rear plates](#rear-plates), plus optional fields added in place before V2.1: [rear-plate gap schedules](#rear-plates), [image surfaces](#image-surface), [`source.literature`](#literature-reconstructions-sourceliterature), [`source.issuer`](#patent-metadata-source), [`source.example`](#the-transcribed-example-sourceexample), [`source.omissions`](#surface-definition-omissions-sourceomissions), [`source.sdSource`](#clear-aperture-provenance-sourcesdsource), [`sourceMagnification`](#finite-conjugates-focusconjugates), [`rimCutDepthMm` and `rimCutDepthSource`](#rim-cuts-rimcutdepthmm), [`rimExtensionSd`](#rim-extensions-rimextensionsd), [native sodium D](#elements-elements), [`catalog.closeFocusM.marketing`](#catalog-catalog), a [`[wide, tele]` `aperture.maxFNumber`](#zoom-apertures) and [teleconverter image formats](TELECONVERTER_DATA_SPEC.md#optional). |
 | V2.1 (2026-12-02) | [Finite-only focus](#focus-focus), including fixed focus and [zoom station far distances](#zoom-zoom). |
+| V2.2 (2026-12-22) | [Independent clear apertures](#independent-clear-apertures) on a face or in an air interval. |
 
 ## Quick Start
 
@@ -221,7 +222,7 @@ Everything the catalog, header and index read about the product, as opposed to t
 | `opticalConfiguration` | `object` | Links complete prescriptions that are switchable optical states of one catalog lens. See below. |
 | `focalLengthMm` | `{ marketing?, design? }` | Each a number for a prime or `[wide, tele]` for a zoom. `marketing` is the marketed focal length; `design` the prescription focal length at the file's scale, which may differ: normally the source's stated design value; for a historical reconstruction it may be an explicitly identified computed paraxial EFL when the source does not establish one. Identify that computation in specs/source notes; do not populate `marketing` from an ambiguous historical focal-distance statement. A sequential rectilinear lens's traced EFL must lie within 0.8 to 1.25 times `design` (its first value on a zoom), or `buildLens()` refuses it ([Validation Rules](#validation-rules)). A folded system takes its EFL from `design` ([Folded Paths](#folded-paths)). |
 | `fNumber` | `{ marketing?, design? }` | `marketing` is the marketed maximum f-number (`1.8` for an "f/1.8" lens), shown beside the wide-open readout when it differs from the design value. `design` is the source's stated design maximum f-number (`1.85`). |
-| `closeFocusM` | `{ marketing? }` | `marketing` is the maker's minimum focus distance in metres, a number or `[wide, tele]` on a zoom. The focus readout names it beside the close-focus label when they differ by more than 2 % (a pair at its own zoom end; between the ends, only when the label leaves the range). It never moves the optics: `focus.closeFocusM` stays where the close row focuses. |
+| `closeFocusM` | `{ marketing? }` | `marketing` is the maker's minimum focus distance in metres, a number or `[wide, tele]` on a zoom. The focus readout names it beside the close-focus label when they differ by more than 2 % (a pair at its own zoom end; between the ends, as "25 cm wide / 65 cm tele", only when the label is nearer or farther than both). A nearer distance the maker states between the ends has no field: put it in the analysis. The figure never moves the optics: `focus.closeFocusM` stays where the close row focuses. |
 
 `catalog.fNumber.design` and the f-number the stop opens to must agree: the design f-number on the aperture (or the
 first station's) may not be faster than `catalog.fNumber.design` by more than 0.5%. A corpus sweep enforces this
@@ -710,7 +711,9 @@ in particular, choose either a rim cut or a rim extension on one face.
 | `R < 0` | Center of curvature to the left. |
 | `R: "flat"` | A flat surface. Ingest also reads a number past `1e10` as flat and keeps the number as provenance; new files write `"flat"`. |
 | `d` | Axial displacement to the next listed surface. Non-negative for ordinary sequential lenses; folded models may use negative values for a return toward object space and `0` for coincident or passive planes. |
-| `sd` | Clear semi-diameter: a hard clip. A ray beyond it is clipped, with no margin. |
+| `sd` | Cap semi-diameter in mm. This is the outer clip unless a rim cut or independent opening limits it further. |
+| `clearSd` | Optional smaller clear radius at the exact surface hit. Leaves the drawn cap and its land intact. |
+| `airAperture` | Optional circular diaphragm in the following sequential air interval. See [Independent clear apertures](#independent-clear-apertures). |
 | `medium` left out | Air after the surface. |
 | `medium: <element id>` | That element's glass after the surface. |
 | `medium: "<media id>"` | That undrawn medium after the surface. |
@@ -856,6 +859,52 @@ Surfaces refract by default. `interaction` and `innerSd` are for mirrors, blocke
 planes and annular apertures; they are described with the folded-path model in [Folded Paths](#folded-paths). Leave
 them off ordinary refractive lenses.
 
+### Independent clear apertures
+
+Use `clearSd` when a source distinguishes the useful opening on a face from the physical cap.
+The positive radius in mm must exceed `innerSd` and fit inside both `sd` and any rim cut.
+It applies at the exact curved hit. A flat mask at the vertex can intercept a different ray.
+Keep the blank, rim cut, extension and sag as measured. The primary `STO` has its own aperture rule.
+
+Use `airAperture` for one thin, centered circular diaphragm between consecutive sequential
+surfaces. Put the record on the row that starts the air gap and keep the full vertex-to-vertex
+spacing in `d` or `gaps`. For example, Canon RF 15–35 mm S20 carries the following record.
+
+```ts
+airAperture: {
+  label: "21",
+  from: "current",
+  offsetMm: 3.52,
+  sd: [12.965, 11.245, 10.955],
+},
+```
+
+- Give the aperture a unique source label. It adds no surface index, optical power or optical path.
+- Measure the signed offset from the host vertex (`"current"`) or the following vertex (`"next"`).
+  Positive is imageward. The opening moves with its anchor through focus and zoom.
+- Supply a positive radius in mm or one radius per zoom station in station order. Divide printed
+  diameters by two. Linear interpolation follows the zoom control. Stopping down changes only `STO`.
+- A vertex can project through the opening. Verify that the opaque annulus clears both complete
+  outlines throughout travel, including at intermediate zooms. The validator samples these outlines.
+  A ray encounters the diaphragm only where it crosses its plane in air between the two actual hits.
+  This rule preserves the order of refractions and the nonnegative sequential gap requirement.
+  Check the opaque material all the way from the aperture radius to the outer edge of each
+  adjacent blank. A clear ray at the inner edge can coexist with a collision farther out on a
+  concave face or its flat land. A virtual surface with a tabulated spacing alone supplies no
+  evidence for a physical opening. Keep such trials out of the prescription.
+- Use this form only for an internal air gap in a sequential path. Folded paths, noncircular masks
+  and multiple masks in one gap require separate modeling. A same-index reference without a
+  demonstrated clipping boundary can remain folded into the adjoining air space.
+
+For a documented circular stop in the final air space, a separate flat air-to-air row works
+when the entire plane clears the glass and both spacings are nonnegative. Split the existing
+gap at the source position, use the printed opening radius as `sd` and leave the working iris
+alone. For example, Canon EF-M 15–45 mm S20 to image is 0.20 mm to FS followed by 10.60 mm.
+On a zoom, split the final gap at every station so that the stop keeps its own track, as flare stopper F does on the
+Nikon 18–55mm f/3.5–5.6 G ED II. The system matrix includes this air transfer. The back focal distance still starts at the
+rear lens vertex. Check that the glass, image position and surviving ray intercepts agree
+through travel. Keep any camera-side plates and their physical gaps intact.
+
 ### Rim cuts (`rimCutDepthMm`)
 
 A deeply curved surface whose rim bends into the air beside it carries glass past its vertex plane there: a concave
@@ -983,7 +1032,7 @@ Exactly one surface is labelled `"STO"`. It is normally flat (`R: "flat"`) in an
 | --- | --- | --- | --- |
 | `nominalFNumber` | `number` | | The f-number the stop opens to: the source's design value, never the faster marketed number (that is `catalog.fNumber.marketing`). A prime or a constant-aperture zoom writes it here; a variable-aperture zoom writes one per station instead (`zoom.stations[i].nominalFNumber`). Exactly one of the two. |
 | `fStops` | `number[]` | required | F-stop values for the quick-select buttons. |
-| `maxFNumber` | `number` | `16` | Largest f-number on the aperture slider. Validation rejects any `fStops` entry above it, so set it when the stops pass f/16. |
+| `maxFNumber` | `number` \| `[wide, tele]` | `16` | Largest f-number on the aperture slider: the smallest aperture. Write the pair on a zoom whose maker states a different one at each end ([Zoom apertures](#zoom-apertures)). Validation rejects any `fStops` entry above it (above the larger of a pair), so set it when the stops pass f/16. |
 | `step` | `number` | `0.004` | Aperture slider step. |
 | `blades` | `number` | | Number of aperture blades (reserved for polygonal bokeh). |
 | `bladeRoundedness` | `number` | | Blade roundedness 0–1 (reserved; 0 straight polygon, 1 circular). |
@@ -1012,6 +1061,15 @@ radii; focus keeps the current zoom radius. These radii are calculated, not read
 - **A variable-aperture zoom** (e.g. f/4.5–5.6) states `nominalFNumber` on every station and none on `aperture`. The
   aperture slider clamps to the zoom-dependent wide-open f-number, so f/8 stays at f/8 while zooming, and quick-select
   buttons faster than the current wide-open value are hidden. A constant-aperture zoom keeps one value on `aperture`.
+- **A smallest aperture that changes with zoom** (e.g. f/22 at wide and f/32 at tele) is `aperture.maxFNumber: [22, 32]`,
+  the maker's two figures. List `fStops` up to the larger. Between the ends the limit is calculated, not published: it
+  follows the wide-open f-number, because the iris closes to nearly one smallest opening, with the ratio of the two
+  running evenly over the zoom slider from its wide to its tele value, and it never leaves the span of the two
+  figures. The slider keeps its scale, so an f/32 request reads f/22 at wide and f/32 again at tele. Its end label,
+  the quick-select buttons and the MTF comparison stops follow the limit at the current zoom. Two equal figures behave
+  as a single value. An attached teleconverter scales each figure by its own zoom end's ratio. V1 export refuses the
+  pair with
+  `V1 cannot represent a smallest aperture that changes with zoom`, and the corpus conversion sweep skips the file.
 - A stop inside drawn glass (`stopPlacement: "inside-element"`) keeps its authored radius at every station, unless the
   zoom publishes a schedule, which comes first ([Stop and Aperture](#stop-and-aperture)).
 
@@ -1823,7 +1881,7 @@ only when the default does not serve the lens.
 | `focus.keyframes` | `[0, 1]` | Endpoints for traveling focus. Fixed focus authors a single row without `keyframes`. |
 | `focus.step` | `0.004` | Focus slider step. |
 | `zoom.stations[i].published`, `.publishedFocus`; `focus.published` | `true`, `[]`; `[]` | Every station contributes its infinity row unless `focus.range` is present. See [Published Stations](#published-stations). |
-| `aperture.maxFNumber` | `16` | Largest f-number on the aperture slider; every `aperture.fStops` entry must be at or below it. |
+| `aperture.maxFNumber` | `16` | Largest f-number on the aperture slider; every `aperture.fStops` entry must be at or below it (the larger of a `[wide, tele]` pair). |
 | `aperture.step` | `0.004` | Aperture slider step. |
 | `layout.svgW` | `1080` | Diagram width (px). |
 | `layout.svgH` | `490` | Diagram height (px). |
@@ -1892,7 +1950,7 @@ Code: `src/optics/prescription/validate/`.
 
 | Rule | Function |
 | --- | --- |
-| `key` matches `LENS_KEY_PATTERN`; required strings and numbers present and finite; `checks.gapSagFrac` in (0, 1]; `zoom.apertureModel` valid; station close-focus distances positive; design f-numbers finite and consistent with the stations; `visible` and `catalog.acceptsTeleconverters` booleans; `catalog.imageCircleMm` positive | `validateTopLevel` (`schema.ts`) |
+| `key` matches `LENS_KEY_PATTERN`; required strings and numbers present and finite; `checks.gapSagFrac` in (0, 1]; `zoom.apertureModel` valid; station close-focus distances positive; design f-numbers positive, finite and consistent with the stations; `visible` and `catalog.acceptsTeleconverters` booleans; `catalog.imageCircleMm` positive | `validateTopLevel` (`schema.ts`) |
 | `catalog.lensMounts` and `catalog.imageFormat` known canonical ids, no duplicate mount | `validateLensMounts`, `validateImageFormat` (`schema.ts`) |
 | `catalog.opticalConfiguration` fields | `validateOpticalConfiguration` (`schema.ts`) |
 | `projection` kind, fields and field-angle bounds | `validateProjection` (`schema.ts`) |
@@ -1908,6 +1966,7 @@ Code: `src/optics/prescription/validate/`.
 | Element spans: both ends, in order; internal surfaces only an embedded stop or the folded exceptions | `validateSpans` (`references.ts`) |
 | `groups` and `doublets` name existing surfaces | `validateAnnotations` (`references.ts`) |
 | Stations increasing; keyframes begin at 0, end at 1, strictly increasing; conjugates name distinct authored states | `validateStations` (`controls.ts`) |
+| A pair in `aperture.maxFNumber` holds two positive finite f-numbers, stands only on a zoom, and is no faster at either end than the design f-number there | `validateMaxFstopRange` (`schema.ts`) |
 | With `focus.range`, `focus.closeFocusM must be finite and positive`. For `kind: "finite"`, `focus.range.farFocusM must be finite and greater than focus.closeFocusM`. At each zoom station the effective far distance must be finite and greater than the effective close distance, including overrides | `validateFocusRange` (`schema.ts`) |
 | With `kind: "finite"`, `finite focus endpoints must differ in at least one gap` at each zoom station | `validateControls` (`controls.ts`) |
 | With `focus.range`, the solved object lies ahead of the front surface at every authored focus row of every zoom station. Modeled object-to-image distances decrease toward close focus, and the endpoints or sole fixed row agree with the authored distances within 5 % | `validateFiniteFocusRows` (`controls.ts`) |

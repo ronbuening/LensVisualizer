@@ -81,3 +81,15 @@ re-solve was needed: every infinity row is within one depth after the erratum.
 
 Follow-ups: the middle-station corner clip at the B1 rims (S2/S3 sd 16.1) needs a patent-figure rim review before any
 widening; no rim was changed here.
+
+## 2026-12-22 — S10, retain
+
+US 2015/0219882 A1, Numerical Example 2. S10 is an air reference with a negative following distance. Check
+crossings 0.10 mm beyond the next vertex only where air exists. There is no supported opaque ring.
+
+Wide-open exact traces at +0.1 mm from vertex after S9 give peak sampled axial / all-field radii of 7.75 /
+8.86 mm. Illustrative circular limits of 7.98 / 8.37 mm reject at most 4.7% / 1.4% of otherwise passing
+off-axis cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+The field solve fell back to a modeled angle for two points. The achieved heights were 7.156 and 7.942 mm.
+The loss comparison excludes these fields.

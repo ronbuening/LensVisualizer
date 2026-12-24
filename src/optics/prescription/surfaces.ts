@@ -36,6 +36,13 @@ export function compileSurfaces(
         (surface.rimExtensionSd === undefined
           ? null
           : resolveRimExtension(profile.sag, surface.sd, surface.rimExtensionSd));
+      const aperture = surface.airAperture;
+      const schedule =
+        aperture &&
+        Object.freeze({
+          ...aperture,
+          sd: typeof aperture.sd === "number" ? aperture.sd : Object.freeze([...aperture.sd]),
+        });
       return Object.freeze({
         physicalIndex,
         label: surface.label,
@@ -44,6 +51,8 @@ export function compileSurfaces(
         nd: surface.nd,
         sd: surface.sd,
         innerSd: surface.innerSd ?? null,
+        ...(surface.clearSd === undefined ? {} : { clearSd: surface.clearSd }),
+        ...(schedule && { airApertureSchedule: schedule }),
         rimCut,
         rimLand: rimLand && Object.freeze(rimLand),
         clips: surface.clips !== false,

@@ -17,7 +17,7 @@ import {
 import { getGroupMovementAvailability } from "../optics/analysis.js";
 import type { RuntimeLens } from "../types/optics.js";
 import { FOCUS_INFINITY_CUTOFF, fopenAtZoomClamped as fopenAtZoom } from "../optics/optics.js";
-import { fNumberAtStopdown } from "../optics/optics.js";
+import { fNumberAtStopdown, maxFstopAtZoom } from "../optics/optics.js";
 import { clampLensMovement, perspectiveControlSteps } from "../optics/perspective.js";
 import { snapToStop } from "../utils/style/sliderStops.js";
 
@@ -42,7 +42,10 @@ export interface AperturePairResult {
   widerFOPEN: number;
   /** Slower of the two current-zoom wide-open apertures. */
   narrowerFOPEN: number;
+  /** Fixed request-scale end, independent of the current zoom positions. */
   sharedMaxFstop: number;
+  /** Largest f-number either lens reaches at its current zoom position. */
+  attainableMaxFstop: number;
 }
 
 export interface ZoomPairResult {
@@ -191,6 +194,8 @@ export function computeAperturePair(
   const fopenB = fopenAtZoom(zoomB, LB);
   const narrowerFOPEN = Math.max(fopenA, fopenB);
   const sharedMaxFstop: number = Math.max(LA.maxFstop, LB.maxFstop);
+  const maxFstopA = maxFstopAtZoom(zoomA, LA);
+  const maxFstopB = maxFstopAtZoom(zoomB, LB);
 
   /* Shared f-number at this slider position (logarithmic interpolation) */
   const fShared: number = widerFOPEN * Math.pow(sharedMaxFstop / widerFOPEN, sharedT);
@@ -202,7 +207,7 @@ export function computeAperturePair(
   /* Keep the request scale stable while moving the marker to the current zoom limit.
    * No marker is meaningful when the lenses have no overlapping aperture range. */
   const commonPoint: number =
-    sharedMaxFstop <= widerFOPEN || narrowerFOPEN > Math.min(LA.maxFstop, LB.maxFstop)
+    sharedMaxFstop <= widerFOPEN || narrowerFOPEN > Math.min(maxFstopA, maxFstopB)
       ? 0
       : Math.log(narrowerFOPEN / widerFOPEN) / Math.log(sharedMaxFstop / widerFOPEN);
 
@@ -216,13 +221,15 @@ export function computeAperturePair(
     widerFOPEN,
     narrowerFOPEN,
     sharedMaxFstop,
+    attainableMaxFstop: Math.max(maxFstopA, maxFstopB),
   };
 }
 
 /**
- * Convert an f-number to a per-lens stopdownT value, clamped to [0, 1].
+ * Convert an f-number to a slider position on the scale from FOPEN to maxFstop, clamped to [0, 1].
+ * A scale with no travel (one fixed aperture) gives an endpoint.
  */
-function fToStopdownT(fNumber: number, FOPEN: number, maxFstop: number): number {
+export function fToStopdownT(fNumber: number, FOPEN: number, maxFstop: number): number {
   if (fNumber <= FOPEN) return 0;
   if (fNumber >= maxFstop) return 1;
   return Math.log(fNumber / FOPEN) / Math.log(maxFstop / FOPEN);

@@ -122,3 +122,12 @@ The patent names no spectral line for its index and Abbe columns, and the 2026-1
 | Element 17 | 1.7725 / 49.6 | J-LASF016 | +0.000000 | +0.020 |
 
 The other medium has no exact catalog match and stays `Unmatched`: Element 9 (1.62012 / 49.5).
+
+## 2026-12-22 — S7, retain
+
+JP 2000-47107 A, Numerical Example 2. S7 is a bookkeeping row with d7 = 2.00 mm. A split preserves the same
+propagation. A separate opaque boundary is unverified.
+
+Wide-open exact traces at -2 mm from vertex after S6 give peak sampled axial / all-field radii of 14.05 /
+14.43 mm. Illustrative circular limits of 14.47 / 15.17 mm reject at most 0.0% / 0.0% of otherwise passing
+off-axis cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

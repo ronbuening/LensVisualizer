@@ -27,6 +27,8 @@ entries below are kept in full.
   bundles unchanged; field coverage stayed 100% of the corner. Filter labelled S-BSL7 by index; Example 22 prints νd 64.4
   where Examples 1, 24 and 25 print 64.1, and the printed value is kept.
 
+[Detailed source readings and superseded decisions](https://github.com/ronbuening/LensVisualizer/blob/aa4fb6b789ad30f0f2c2986e555d946498cca5cc/src/lens-data/canon/CanonEF600mmf4LISUSM.audit.md#L5-L49)
+
 ## 2026-10-30 — Scoped HG/FL configuration, source-reference and shoulder follow-up
 
 ### Coverage reused and source scope
@@ -185,3 +187,57 @@ reconstructed close row carries it, then L2 is re-solved for that row's 5.5 m ta
   surface-probe audits are unchanged.
 
 Follow-ups: none.
+
+## 2026-12-22 — R32, defer
+
+US 6,115,188 A, Numerical Example 22. R32 is the FC beyond the integral filter. Use this example’s 64.77 mm
+leg independently of the shorter siblings. No aperture can be transferred from their diagrams.
+
+Wide-open exact traces at 64.77 mm after S31 give peak sampled axial / all-field radii of 4.64 / 19.49 mm.
+Illustrative circular limits of 17.03 / 17.85 mm reject at most 55.7% / 33.0% of otherwise passing off-axis
+cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — R32 source check
+
+[US 6,115,188 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6115188), Fig. 85 and
+Numerical Example 22 (PDF 56, 78–79). FC about 18.8 mm. FC is 64.77 mm after R31 and 39.01 mm before IP. The
+integral filter stays fixed. The 300 px crop gives about 97 px across the tips and 102 px to IP. Allow at
+least ±1 mm. A similar appearance across the three focal lengths cannot supply an exact opening.
+
+## 2026-12-23 — Fixed stop FC at R32, adopted
+
+Split the space behind FL at R32: 64.77 mm to FC, then 39.01 mm to the image. FC takes `sd: 19`.
+
+[US 6,115,188 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6115188), Numerical Example 22
+(PDF 79), prints both spacings. Fig. 85 (PDF 56) draws and labels FC. Column 32, item (c-10), calls for “a fixed stop …
+in the air space between the rearmost lens surface and the image plane.” The size is not printed, so it comes from
+the drawn opening. The iris strokes SP in the same figure supply a check on scale.
+
+| Figure (lens) | FC from image, mm | SP half gap, px | FC half gap, px | FC by the iris, mm | FC by axial scale, mm |
+|---|---:|---:|---:|---:|---:|
+| 88 (EF 400mm f/2.8 L IS) | 38.95 | 120.5 | 116.0 | 19.2 | 18.9 |
+| 87 (EF 500mm f/4 L IS) | 38.94 | 101.0 | 111.5 | 19.6 | 19.0 |
+| 85 (EF 600mm f/4 L IS) | 39.01 | 99.5 | 94.5 | 19.0 | 18.5 |
+
+FC stands 39 mm before the film in all three lenses, about 5 mm inside the EF flange, and the six readings average
+19.0 mm (18.5–19.6 mm). One stroke pixel is 0.16–0.20 mm. A shared rear baffle is the simplest reading, so the three
+prescriptions use one radius. The figures are not dimensioned. A measured rear baffle would settle the last 0.5 mm.
+
+The stop acts only at the edge of the field. At infinity it leaves the sampled pupil unchanged through 90% of the
+21.63 mm height and lowers the corner from 0.436 to 0.408 of the iris area, and corner illumination from 0.435 to 0.407. At the
+closest focus, traced from the finite object, the corner falls from 0.424 to 0.392. At 30 lp/mm the corner S/T moves from .883/.768 to .888/.754 against .90/.66 read from Canon's archived
+full-aperture chart. The other compared heights do not move. Vertices, iris, image plane and drawing paths are unchanged, and no state loses axial light.
+
+## 2026-12-23 — FC on the re-solved image plane
+
+The FC split above and the 2026-11-03 re-solve edit the same trailing air. FC keeps its printed 64.77 mm behind FL and
+the last gap takes the whole correction.
+
+| Field | Before | After | Justification |
+| --- | --- | --- | --- |
+| S32 d (FC → image) | 39.01 mm (printed) | 38.516743 mm | Paraxial infinity focus; S31 + S32 stays 103.286743 mm |
+
+At infinity the corner now passes 0.399 of the iris area (0.431 with FC open), against 0.405 (0.432) on the
+printed plane; at the closest focus 0.391 (0.424), against 0.394 (0.426) (64-cell stop lattice). At 90% of the field
+FC blocks nothing. The FC radius stays 19 mm. The drawn-scale readings in the previous entry
+use the printed FC-to-image distance.

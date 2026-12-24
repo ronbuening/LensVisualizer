@@ -35,6 +35,7 @@ import {
   formatFieldMapValue,
 } from "./fieldMapMetrics.js";
 import type { FieldMapLayer } from "./useFieldMapLayers.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 
 /** The point being read: where it is about the optical axis, and whether it stays when the pointer leaves. */
 export interface FieldMapProbe {
@@ -270,7 +271,7 @@ export default function FieldMapSvg({
     <div
       tabIndex={0}
       role="group"
-      aria-label={`${ariaLabel}. Arrow keys move the readout outward from the optical axis.`}
+      aria-label={msg("fieldMap.labelKeys", { label: ariaLabel })}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerLeave={() => (probe?.pinned ? undefined : onProbe(null))}
@@ -425,12 +426,19 @@ export default function FieldMapSvg({
           }}
         >
           <div style={{ color: t.muted, fontSize: 10 }}>
-            {`${probe.radiusMm.toFixed(1)} mm from axis${typeof probeAngleDeg === "number" ? ` · ${probeAngleDeg.toFixed(1)}°` : ""}`}
+            {typeof probeAngleDeg === "number"
+              ? msg("fieldMap.read.distanceAngle", {
+                  distance: probe.radiusMm.toFixed(1),
+                  angle: probeAngleDeg.toFixed(1),
+                })
+              : msg("fieldMap.read.distance", { distance: probe.radiusMm.toFixed(1) })}
           </div>
           {readings.map(({ layer, reading }) => (
             <div key={layer.metric.id}>
               <span style={{ color: t.muted }}>{`${layer.label}: `}</span>
-              <strong>{reading ? formatFieldMapValue(layer.metric, reading.value, true) : "no sample"}</strong>
+              <strong>
+                {reading ? formatFieldMapValue(layer.metric, reading.value, true) : msg("fieldMap.read.noSample")}
+              </strong>
             </div>
           ))}
         </div>

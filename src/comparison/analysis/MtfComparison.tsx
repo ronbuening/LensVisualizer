@@ -18,7 +18,8 @@ import MtfDataWarning, {
 } from "../../components/display/analysis/mtf/MtfDataWarning.js";
 import MtfComparisonChart from "../../components/display/analysis/mtf/MtfComparisonChart.js";
 import MtfComparisonTable from "../../components/display/analysis/mtf/MtfComparisonTable.js";
-import { MTF_EXPORT_DISCLAIMER } from "../../components/display/analysis/mtf/mtfExportContext.js";
+import { MTF_DISCLAIMER } from "../../components/display/analysis/mtf/mtfExportContext.js";
+import { mtfNoteText } from "../../components/display/analysis/mtf/mtfNoteText.js";
 import { buildMtfOverlay } from "../../components/display/analysis/mtf/mtfOverlay.js";
 import {
   MtfAssumptions,
@@ -36,6 +37,8 @@ import useMtfTabModel, {
   type MtfTabModelInput,
 } from "../../components/display/analysis/mtf/useMtfTabModel.js";
 import { resolveMtfMethod } from "../../optics/mtf.js";
+import type { MtfNote } from "../../types/mtf.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import type { ComparisonSide } from "./comparisonAnalysisStore.js";
 import type { ComparisonLensColumn, ComparisonTabProps } from "./comparisonTabs.js";
 import ComparisonTabFrame, { type ComparisonRow } from "./ComparisonTabFrame.js";
@@ -45,6 +48,9 @@ interface LinkedCrosshair {
   side: ComparisonSide;
   x: number;
 }
+
+/** Why neither lens is charted with diffraction when only one of them could be. */
+const BOTH_GEOMETRIC: MtfNote = { code: "both-geometric" };
 
 export default function MtfComparison({ a, b, t, presentation }: ComparisonTabProps) {
   const lensA = a.feed.L;
@@ -56,17 +62,17 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
   const diffractionUnavailable =
     resolveMtfMethod(stateA, "diffraction").diffractionUnavailable ||
     resolveMtfMethod(stateB, "diffraction").diffractionUnavailable
-      ? "This comparison uses geometric MTF for both lenses because one or both lenses have no diffraction estimate."
+      ? BOTH_GEOMETRIC
       : null;
   const shared = useMemo(
     () => ({
       ...mtfSharedOptions([
-        { L: lensA, fNumber: fNumberA },
-        { L: lensB, fNumber: fNumberB },
+        { L: lensA, fNumber: fNumberA, zoomT: stateA.zoomT },
+        { L: lensB, fNumber: fNumberB, zoomT: stateB.zoomT },
       ]),
       diffractionUnavailable,
     }),
-    [lensA, fNumberA, lensB, fNumberB, diffractionUnavailable],
+    [lensA, fNumberA, stateA.zoomT, lensB, fNumberB, stateB.zoomT, diffractionUnavailable],
   );
   const modelA = useMtfTabModel(modelInput(a, shared));
   const modelB = useMtfTabModel(modelInput(b, shared));
@@ -151,12 +157,20 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
         t,
       )
     : null;
-  const sideOnly = [
-    ...(lenses.some(({ model }) => model.comparisonEnabled) ? [`the f/${modelA.comparisonFNumber} comparison`] : []),
-    ...(modelA.preferences.diffractionLimit && lenses.some(({ model }) => model.options.method === "diffraction")
-      ? ["the diffraction limit"]
-      : []),
-  ];
+  const comparedApertures = lenses.some(({ model }) => model.comparisonEnabled);
+  const limitDrawn =
+    modelA.preferences.diffractionLimit && lenses.some(({ model }) => model.options.method === "diffraction");
+  const sideOnly =
+    comparedApertures || limitDrawn
+      ? msg(
+          !limitDrawn
+            ? "compare.mtf.sideOnlyAperture"
+            : comparedApertures
+              ? "compare.mtf.sideOnlyBoth"
+              : "compare.mtf.sideOnlyLimit",
+          { fNumber: modelA.comparisonFNumber },
+        )
+      : null;
   const overlayRows: ComparisonRow[] = overlayModel
     ? [
         /* Each lens's own chart stays mounted, out of view, so its warning and its SVG and PNG export keep working. */
@@ -171,9 +185,9 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
           id: "overlay",
           full: overlayModel.curves.length ? (
             <>
-              {sideOnly.length ? (
+              {sideOnly ? (
                 <p role="note" style={{ color: t.muted, margin: "0 0 4px" }}>
-                  {`Overlay draws each lens's main curves; ${sideOnly.join(" and ")} ${sideOnly.length > 1 ? "are" : "is"} drawn in Side by side.`}
+                  {sideOnly}
                 </p>
               ) : null}
               <MtfComparisonChart model={overlayModel} t={t} />
@@ -207,7 +221,7 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
           <MtfSettingsNotice model={modelA} t={t} />
           {diffractionUnavailable ? (
             <p role="note" style={{ color: t.muted, margin: "4px 0" }}>
-              {diffractionUnavailable}
+              {mtfNoteText(diffractionUnavailable)}
             </p>
           ) : null}
           <MtfControls
@@ -226,17 +240,17 @@ export default function MtfComparison({ a, b, t, presentation }: ComparisonTabPr
           {overlayModel ? null : (
             <label style={{ display: "inline-flex", alignItems: "center", gap: 4, color: t.muted, cursor: "pointer" }}>
               <input type="checkbox" checked={sharedAxes} onChange={(event) => setSharedAxes(event.target.checked)} />
-              <span>Shared axes</span>
+              <span>{msg("compare.mtf.sharedAxes")}</span>
             </label>
           )}
           {presentation === "overlay" && !overlayModel ? (
             <span role="note" style={{ color: t.muted }}>
-              Aperture and zoom sweeps are compared side by side.
+              {msg("compare.mtf.sweepsSideBySide")}
             </span>
           ) : null}
         </div>
       }
-      footer={<p style={{ color: t.muted, fontSize: 12, margin: 0 }}>{MTF_EXPORT_DISCLAIMER}</p>}
+      footer={<p style={{ color: t.muted, fontSize: 12, margin: 0 }}>{MTF_DISCLAIMER}</p>}
     />
   );
 }

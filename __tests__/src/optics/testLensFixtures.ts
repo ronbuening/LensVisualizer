@@ -9,7 +9,7 @@ import { compileConstruction } from "../../../src/optics/prescription/compileCon
 import { ingestLens } from "../../../src/optics/lensDataConversion.js";
 import { paraxialTrace } from "../../../src/optics/first-order/lensConstants.js";
 import { canonicalConstructionData } from "../../../src/optics/prescription/constructionData.js";
-import { fopenAtZoomClamped as fopenAtZoom } from "../../../src/optics/state/runtimeAdapters.js";
+import { fNumberAtStopdown } from "../../../src/optics/state/aperture.js";
 import { stopSemiDiameterForFNumber } from "../../../src/optics/state/apertureStop.js";
 import { entrancePupilAtState } from "../../../src/optics/state/fieldAdapters.js";
 import ApoLantharRaw from "../../../src/lens-data/voigtlander/VoigtlanderApoLanthar50f2.data.js";
@@ -59,9 +59,7 @@ export function apertureAt(
   zoomT: number,
   stopdownT = 0,
 ): { currentPhysStopSD: number; currentEPSD: number } {
-  const currentFOPEN = fopenAtZoom(zoomT, L);
-  const rawFNumber = L.FOPEN * Math.pow(L.maxFstop / L.FOPEN, stopdownT);
-  const fNumber = Math.max(rawFNumber, currentFOPEN);
+  const fNumber = fNumberAtStopdown(stopdownT, zoomT, L);
   // As the aperture control sizes them: the stop rule's stop and its paraxial entrance pupil at infinity focus.
   const currentPhysStopSD = stopSemiDiameterForFNumber(fNumber, zoomT, L);
   return { currentPhysStopSD, currentEPSD: entrancePupilAtState(currentPhysStopSD, 0, zoomT, L).epSD };
@@ -249,12 +247,37 @@ export function finiteFocusZoomFile(): LensDataV2Input {
   };
 }
 
+/** A three-station zoom whose maker states a smallest aperture at each end: f/22 at wide and f/40 at tele. */
+export function zoomSmallestApertureFile(
+  wideOpen: [number, number, number] = [4, 6, 7],
+  maxFNumber: [number, number] = [22, 40],
+): LensDataV2Input {
+  const lens = finiteFocusLensFile();
+  const [, front, rear] = lens.surfaces;
+  delete front.d;
+  rear.d = 47.5;
+  return {
+    ...lens,
+    key: "test-zoom-smallest-aperture",
+    zoom: {
+      stations: [49, 50, 51].map((focalLengthMm, index) => ({ focalLengthMm, nominalFNumber: wideOpen[index] })),
+    },
+    focus: { closeFocusM: 0.5 },
+    aperture: { fStops: [8, 16, 22, 32, 40].filter((stop) => stop <= Math.max(...maxFNumber)), maxFNumber },
+    gaps: { "1": { values: [[5], [8], [11]].map(([gap]) => [gap, gap]) } },
+  };
+}
+
 /**
  * Two singlets with the stop between them. Focusing moves the stop and the rear singlet back until the stop sits at the
  * front singlet's rear focus, so at close focus the paraxial entrance pupil is at infinity while the lens images an
- * object about 56 mm ahead, as a macro lens's pupil can recede through infinity before 1:1.
+ * object about 56 mm ahead, as a macro lens's pupil can recede through infinity before 1:1. A longer `closeStopGapMm`
+ * carries the pupil past infinity, so it lies ahead of the lens and beyond the object.
  */
-export function buildRecedingPupilFocusLens(key = "test-receding-pupil-focus"): RuntimeLens {
+export function buildRecedingPupilFocusLens(
+  key = "test-receding-pupil-focus",
+  { closeStopGapMm = 47.54 }: { closeStopGapMm?: number } = {},
+): RuntimeLens {
   return buildFixture({
     key,
     nominalFno: 4,
@@ -267,7 +290,7 @@ export function buildRecedingPupilFocusLens(key = "test-receding-pupil-focus"): 
       { label: "3", R: 50, nd: 1.5168, sd: 15, d: 5, elemId: 2 },
       { label: "4", R: -50, nd: 1.0, sd: 15, d: 30, elemId: 0 },
     ],
-    var: { "2": [30, 47.54], "4": [30, 40] },
+    var: { "2": [30, closeStopGapMm], "4": [30, 40] },
   });
 }
 

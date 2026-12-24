@@ -170,6 +170,15 @@ describe("patent station notes", () => {
     });
   });
 
+  it("names what a lens's only prescription was read from", () => {
+    const L = buildVariableStopGapLens([1, 1], "test-notes-single-patent", undefined, {
+      patentNumber: "US 1,234,567",
+      patentAuthors: [],
+      patentAssignees: [],
+    });
+    expect(patentStationNotes(L, 0)).toEqual({ focus: "Single patent prescription — no other tabulated positions" });
+  });
+
   it("flags a converter-mounted system on the zoom row", () => {
     const composed = build(attachTeleconverter(teleconverterZoomHostData(), teleconverterFixture()));
     expect(patentStationNotes(composed, 0).zoom).toBe(

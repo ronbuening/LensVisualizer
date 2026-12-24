@@ -10,7 +10,65 @@ Work queue: [sd-audit-queue.md](sd-audit-queue.md).
 ## What you are deciding
 
 `sd` is the outer semi-diameter (half clear aperture) of one surface, in mm. The renderer draws each element's
-silhouette out to it, so `sd` controls both the physics (where rays clip) and the picture.
+silhouette out to it unless a land extends the blank. A rim cut or independent clear opening can
+limit the transmitted beam inside that outline.
+
+### Check numbering gaps and secondary stops
+
+1. Reconcile every source row with the authored media, gap sums and group travel. Distinguish a
+   datum, an iris bracket, a mechanical stop, a curved clear boundary and a rear plate. Record
+   the example, figure, page, conjugate, scale and uncertainty. Keep signed vertex offsets.
+2. Establish position, radius and movement separately. Prefer explicit effective diameters. A
+   barrel edge, leader or fan endpoint alone cannot establish all three. Document plausible
+   alternatives and any unverified source access in the audit sidecar.
+3. Trace an unlimited control first, then isolate each opening and their combination. Compare
+   [independent apertures](../src/lens-data/LENS_DATA_SPEC.md#independent-clear-apertures)
+   with a literal flat in positive air where possible. Check the annulus against the whole
+   cap and land, including intermediate travel. Verify all physical vertices and SVG paths.
+4. At source conjugates and zoom stations compare aimed axial NA, primary iris, admitted pupil,
+   field coverage, weighted illumination and stopped-down footprints. Separate rejected rays,
+   misses and failed aims. Report trials with unknown dimensions as sensitivity bounds.
+5. Pair only supported chart fields and frequencies. Record both model orientations, the lower
+   curve, target and achieved height, sampling convergence and full and peripheral errors.
+   Hold the image plane fixed for aperture comparisons and report refocusing separately.
+   Improved chart agreement cannot supply a missing dimension. Keep unverified masks out of
+   the prescription and state which evidence could resolve them.
+
+For a published ray fan, record both signed endpoints relative to the central ray and read
+the ordinate scale from that same panel. Use the pixels in the actual scan delivered by the
+source. Enlarging the page does not improve its precision. Compare axial numerical aperture
+and fan displacement on the **same** transmitted boundary ray at the tabulated image plane.
+Check the rounding interval and the stroke width separately. Label any assumptions about
+the aperture or the horizontal coordinate when the publication leaves them undefined.
+
+A fan that stops short of the axis ticks also records the admitted pupil, and can size an opening that
+the source only names. The [Sigma 300–800mm audit](../src/lens-data/sigma/SigmaAPO300800mmf56EXDGHSM.audit.md)
+is a worked example.
+
+1. Read both ends as fractions of the on-axis half width, at every printed field, zoom and focus state.
+2. Trace the ray at each end with all rims open. Start close-focus rays from the finite object point. A parallel
+   bundle at a close-focus setting moves the crossings by millimetres. The limiter is the plane where rays from different
+   states meet at one height.
+3. Settle what the horizontal axis measures. Patents use the fraction of the iris radius, or of the image-side cone
+   (the tangent or sine of the ray angle, less that of the chief ray). Try both orientations. The right reading puts the common
+   plane at a position that the source prints and makes the front rim constant.
+   The [Nikon 1 10mm](../src/lens-data/nikon/Nikon1Nikkor10mmf28.audit.md) and
+   [Nikon 28–200mm](../src/lens-data/nikon/NikonAFZoomNikkor28200mmf3556GIFED.audit.md) audits needed the cone.
+   Printed effective diameters test the reading directly: on the
+   [Sony 24–70mm GM II](../src/lens-data/sony/SonyFE2470mmf28GMII.audit.md) most ends land on them.
+4. Search for the common plane without using the tabulated position, then compare. Rays that share one image
+   height cannot locate a plane fixed to the image, so its distance must come from the source.
+5. Fix the radius before opening a chart. Predict every end with the limit in place and report the residual.
+6. Reject an opening that trims the axial beam, unless the source prints the smaller aperture for that state. Reject a
+   fixed opening that needs different radii at two conjugates. Leave a limit out when the readings disagree on its face.
+
+Where a drawing shows the opening as strokes, measure the iris strokes in the same figure first. Strokes that
+reproduce the calculated iris radius are to scale. On a wide-angle lens compare them with the traced axial ray too: the
+real ray can meet the stop plane well outside the paraxial iris radius
+([Olympus 21mm f/2](../src/lens-data/olympus/OlympusZuikoAuto21mmf2.audit.md)). A drawing of one zoom state sizes that state only, unless the printed
+spacings keep the stop fixed to the image.
+
+### Assess the glass outline
 
 Almost no patent publishes a per-surface effective-radius column, so nearly every `sd` in this repo is an estimate.
 Your job is to find the ones that are **wrong**, not to repaint the ones that are merely approximate.

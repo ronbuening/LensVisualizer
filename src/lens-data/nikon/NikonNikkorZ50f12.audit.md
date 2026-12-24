@@ -2,10 +2,14 @@
 
 Patent: WO 2021/241230 A1
 
-## 2026-06-04 — Sweep 1 local patent relabel
+## Historical audits prior to 2026-09-08
 
-- Local patent source: `patents/WO2021241230A1.pdf` (untracked local file).
-- The local PDF is image-based under `pdftotext -layout`; matching rows were cross-checked against Google Patents OCR for the same WO publication.
+The May–August review of WO 2021/241230 A1, Example 1 replaced early missing-source flags.
+The June relabels below kept the patent coordinates. The August surface-6 review then matched
+L13 to HIKARI J-KZFH4 (1.552981/55.07). L44 had been matched to J-BK7. All 17 media have compatible
+catalog curves. Supplier identity remains unverified. Geometry was unchanged.
+
+[Detailed source readings and superseded decisions](https://github.com/ronbuening/LensVisualizer/blob/aa4fb6b789ad30f0f2c2986e555d946498cca5cc/src/lens-data/nikon/NikonNikkorZ50f12.audit.md#L5-L51)
 
 | Element / row | Patent nd/vd | Before | After | Disposition |
 |---|---|---|---|---|
@@ -13,41 +17,6 @@ Patent: WO 2021/241230 A1
 | L13 / row 5 | 1.55298 / 55.1 | `S-TIL25 (OHARA)` | `Unmatched (patent nd=1.55298/vd=55.10; no public catalog candidate)` | No public catalog candidate clears the consistency threshold. |
 | L19 / row 17 | 1.73800 / 32.3 | `S-NBH52V (OHARA)` | `S-NBH53V (OHARA, patent nd/vd match)` | OHARA S-NBH53V clears the prior S-NBH52V mismatch. |
 | L32 / row 26 | 1.76450 / 49.1 | `S-NBH56 (OHARA)` | `S-LAH96 (OHARA, patent nd/vd match)` | OHARA S-LAH96 round-trips the stored patent pair. |
-| L42 / row 30 | 1.90265 / 35.8 | `S-LAH79 (OHARA)` | `J-LASFH9 (Hikari, patent nd/vd match)` | Hikari J-LASFH9 clears the prior S-LAH79 mismatch. |
-
-## 2026-05-20 — Patent unavailable disposition
-
-### Phase 1 — Glass corrections
-
-- Deferred. The local untracked `patents/` folder does not contain a readable WO 2021/241230 A1 PDF (`find patents -maxdepth 1 -type f -iname '*241230*'` returned no matches).
-- No glass labels were changed because the requested workflow requires reviewing the actual local patent file.
-
-### Phase 2 — Retained-information audit
-
-- Deferred until the patent PDF is added to `patents/`.
-
-### Phase 3 — Spectral / metadata enrichment
-
-- Deferred.
-
-## 2026-05-31 — First-10 mismatch queue recheck
-
-- Rechecked the local untracked `patents/` folder for WO 2021/241230 A1 / `241230`; no matching local PDF is present.
-- No glass or SD changes made. Patent figure/table review remains blocked until the source PDF or a verified local family equivalent is added.
-
-## 2026-07-29 - Remaining catalog-mismatch audit
-
-- The local source is now present. Rechecked WO 2021/241230 A1 Example 1 surface 32A; stored `R`, `d`, `nd=1.51680`, and `νd=64.00` agree with the patent.
-- Relabeled L44 from incorrect OHARA `S-NSL3` to Hikari `J-BK7`, the exact standard-crown coordinate in Nikon/Hikari context.
-- Synchronized the L44 analysis and glass summary. No prescription geometry changed.
-
-## 2026-08-07 — Remaining glass coverage audit
-
-- Visually rechecked the image-based local WO 2021/241230 A1 Example 1 table at surface 6: L13 is
-  `nd=1.55298`, `νd=55.1`.
-- HIKARI J-KZFH4 (`1.552981 / 55.07`) is the exact coefficient-backed catalog equivalent. The label leaves the
-  production supplier unspecified.
-- Strict and trusted catalog coverage are now complete at `17/17`; no geometry changed.
 
 ## 2026-09-08 — First-hosted audit, lens 11
 
@@ -199,3 +168,133 @@ Reference basis: patent-defined. Paragraph 0112 (PDF pp. 26–27): 「ｄ０は�
 The source gap columns match the authored keyframes. The declarations preserve all optical surfaces, gaps, rear plates and the authored image plane.
 
 Patent d19=11.437, d23=3.584, d27=8.043, d34=10.810, d36=0.701 mm. The existing model carries the d36 decrease of 0.001 mm in gap 33 (10.809), with rearPlates.gapAfterMm=0.702; this leaves the physical last-surface-to-image distance equal to the printed stack. No gap is changed.
+
+## 2026-12-22 — S9, defer
+
+WO 2021/241230 A1, Example 1. S9 has signed intervals −3.000 and +3.100 mm. Keep the net 0.100 mm. The 90%
+lower 30 lp/mm goes .560 → .599 or .568 for 28.45 or 29.85 mm. The archived 28.45 mm trial improves the lower
+chart error while worsening the upper. A virtual row and opposite chart trends cannot identify a diaphragm.
+Require a source opening.
+
+The 28.45 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.359 to 0.339 and relative
+illumination from 0.271 to 0.256. These are wide-open sensitivities. The positions come from the existing
+transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — S9 source check
+
+[WO 2021/241230 A1](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=WO002021241230A1), Fig.
+1 and Example 1 (PDF 29–31, 63). No separate S9 tip pair. The signed −3.000 / +3.100 mm intervals place the
+flat row inside the S8 projection, leaving 0.100 mm vertex spacing in group A. The FL plate and working S19
+are distinct. The S9 row lacks a clear diameter. Retain the signed sum and FL. An inferred radius would
+require identifying an actual independent edge.
+
+## 2026-12-23 — Patent S9 and S8, geometry resolved, no opening
+
+[WO 2021/241230 A1](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=WO002021241230A1), Example 1,
+Table 1 (PDF 29): S8 is followed by −3.000 mm, S9 is plane (r = 0.00000), and S9 is followed by +3.100 mm to S10, the
+catalog's row 9. The iris is S19, labelled 絞り.
+
+- **Air region.** The S9 plane lies inside L14 up to 17.53 mm from the axis and in air beyond. An opening larger than
+  that would be a real ring. At 28.45 mm it would clear the S8 cap by 5.3 mm and L15 by 6.7 mm. L14, S9 and L15 belong to group
+  A, whose spacings do not change with focus, so the clearance holds throughout.
+- **Bounds.** The f/1.23 axial beam reaches 27.42 mm at that plane, and no modeled ray passes beyond 30.62 mm at any
+  focus. Only an opening between those radii could act. On S8 itself the axial beam reaches 26.36 mm.
+- **Figure 1** (PDF 63, 4.63 px/mm). The only ink at the S9 plane in either panel is the axis and the S8 curve, at
+  ±17.5 mm. The iris is drawn as a stroke pair. No stroke marks S9.
+
+The source places S9 and gives it no edge. The coma curves below end elsewhere, so keep both faces unlimited and S9 omitted.
+
+## 2026-12-23 — S5 opening from the printed coma curves, adopted; S24A read and left out
+
+Add `clearSd: 24.6` on S5 (L13 front) and keep its drawn rim and land. The same curves give a 17.2 mm limit on S24A (L31
+rear). It was modeled for a time in this pull request and then removed by the maintainer's decision, because photographs of the production
+lens fit S5 alone better. The readings are kept here for reuse.
+
+Figs. 2 and 3 of the same publication plot coma at Y = 21.6, 15.1 and 10.8 mm at infinity and at NA 0.36.
+The Google Patents copies ([Fig. 2](https://patentimages.storage.googleapis.com/4e/ff/47/ede40ef8115dcc/JPOXMLDOC01-appb-D000002.png),
+[Fig. 3](https://patentimages.storage.googleapis.com/d4/1b/49/8a3a720804def3/JPOXMLDOC01-appb-D000003.png)) are
+2677 × 3812 px. The half axis spans about 479 px and each end reads to about ±0.003.
+
+| Y, mm | Infinity, upper / lower end | Close, upper / lower end |
+|---|---:|---:|
+| 21.6 | −0.4426 / 0.2610 | −0.5303 / 0.4280 |
+| 15.1 | −0.6375 / 0.5177 | −0.7625 / 0.6284 |
+| 10.8 | −0.7704 / 0.6868 | −0.9102 / 0.7557 |
+
+The axis is a fraction of the iris radius. The close curves start from the certified object point, 467.5 mm ahead of S1, and
+their unit is the iris fraction that gives the printed NA, 0.918. Traced with all rims open:
+
+- **S5.** The upper ends cross it at 24.76 / 24.63 / 24.44 mm at infinity and 24.92 / 24.86 / 24.53 mm close up. No other
+  face comes as near to one height (standard deviation 0.17 mm). S8 spreads over 26.8–28.1 mm and patent S9 over
+  26.7–28.9 mm, so neither is the limiter. The radius is the infinity mean. The f/1.23 axial beam needs 22.0 mm.
+- **S24A.** The lower ends cross it at 17.16 / 17.14 / 17.31 and 16.78 / 17.11 / 17.37 mm, and the next best face is
+  twice as scattered. The radius is again the infinity mean. The infinity axial beam needs 16.6 mm.
+- **The printed close NA.** The open iris gives NA 0.391, which would print as 0.39. An S24A radius between 17.02 and
+  17.66 mm gives a value that prints as 0.36, and 17.2 mm gives 0.358. The opening read from the infinity curves
+  therefore accounts for the reduced close NA, a third and independent agreement.
+
+S5 lowers the RMS miss over the twelve ends from 0.085 to 0.067 of the iris radius. With S24A it would be 0.011, so the model
+still passes too much of the lower side of the patent's beam, and its close-focus NA stays near 0.38. At infinity S5 lowers the passed iris area
+from 46.1 to 40.7% at 90% field and from 36.1 to 30.9% at the corner. With S24A those would be 32.9 and 24.4%, and
+the axial area at the closest focus would fall from 94.0 to 83.6%. S5 removes no axial light. Iris, entrance
+pupil, vertices, image plane and drawing paths are unchanged.
+
+### Chart comparison
+
+Both radii were fixed before these charts were opened. Values are mean absolute errors at f/1.2, photopic diffraction,
+on the former model's best axial plane (−51.1 µm) and on the design plane.
+
+| Plane, model | Nikon all / 50–90% / corner | LABORI raw | LABORI corrected | Corner illumination |
+|---|---:|---:|---:|---:|
+| Held, before | 0.030 / 0.031 / 0.051 | 0.034 | 0.037 | 0.271 |
+| Held, S5 | 0.025 / 0.022 / 0.038 | 0.035 | 0.035 | 0.235 |
+| Held, S5 + S24A | 0.042 / 0.040 / 0.081 | 0.059 | 0.056 | 0.185 |
+| Design, before | 0.304 / 0.245 / 0.148 | 0.260 | 0.263 | 0.271 |
+| Design, S5 | 0.286 / 0.207 / 0.145 | 0.253 | 0.257 | 0.235 |
+| Design, S5 + S24A | 0.264 / 0.176 / 0.162 | 0.244 | 0.248 | 0.185 |
+
+S24A would make the held-plane agreement worse. The model then reads too high in the tangential direction at 30 lp/mm
+(error 0.035 → 0.104, mostly in the outer 20% of the field). On the design plane the average improves and the corner gets
+worse. The charts were not used to accept or reject either opening.
+
+### Measurements of the production lens
+
+Checked after both radii were fixed. They did not set a radius, but the blur discs decided against modeling S24A.
+
+**Light falloff.** Full-frame corner, EV below the center, infinity. The model scales the iris from f/1.23 and has no sensor
+falloff. [LensTip](https://www.lenstip.com/609.8-Lens_review-Nikon_Nikkor_Z_50_mm_f_1.2_S_Vignetting.html) used a Z7 and
+[Phillip Reeve](https://phillipreeve.net/blog/review-nikon-nikkor-z-50mm-f-1-2-s/) a Z7 II with corrections off.
+
+| Aperture | LensTip | Reeve | Before | S5 | S24A | S5 + S24A |
+|---|---:|---:|---:|---:|---:|---:|
+| f/1.2 | 2.43 | 2.6 | 1.89 | 2.09 | 2.21 | 2.43 |
+| f/1.4 | 1.92 | 2.0 | 1.53 | 1.73 | 1.85 | 2.08 |
+| f/1.8 | – | 1.4 | 1.02 | 1.16 | 1.28 | 1.45 |
+| f/2 | 1.02 | – | 0.85 | 0.97 | 1.10 | 1.23 |
+| f/2.8 | 0.68 | 1.1 | 0.55 | 0.56 | 0.74 | 0.74 |
+| f/4 | 0.46 | 0.7 | 0.46 | 0.46 | 0.52 | 0.52 |
+
+At f/1.2 only the pair of openings reaches the measured corner. Sensor falloff could supply part of that. The pair is 0.16 and
+0.21 EV darker than LensTip at f/1.4 and f/2, and 0.16 EV darker at the APS-C corner at f/1.2 (1.03 against 0.87).
+
+**Blur discs.** LensTip's [out-of-focus discs](https://www.lenstip.com/609.7-Lens_review-Nikon_Nikkor_Z_50_mm_f_1.2_S_Coma__astigmatism_and_bokeh.html)
+were measured at half level on the 215 px images. At the full-frame corner the disc keeps 0.583 of the center disc's area at f/1.2,
+0.982 at f/1.8 and 1.00 at f/2.5. Its narrow width is 0.66, 0.95 and 0.98 of the center disc. The page does not
+give the field height or the focus setting. The model discs were therefore matched to the f/1.2 area by moving the field
+height, and compared at f/1.8, in five combinations of focus setting and light distance.
+
+| Model | Field height that matches f/1.2, mm | Area at f/1.8 | Narrow width at f/1.8 |
+|---|---:|---:|---:|
+| Photograph | not stated | 0.98 | 0.95 |
+| Before | 15.9–19.6 | 0.95–1.02 | 0.90–0.96 |
+| S5 | 14.3–17.5 | 0.97–1.01 | 0.92–0.97 |
+| S24A | 14.1–19.5 | 0.88–0.96 | 0.83–0.92 |
+| S5 + S24A | 12.7–17.4 | 0.90–0.98 | 0.85–0.97 |
+
+S5 alone agrees in all five. The pair agrees in one, at a field height of 13.6 mm, which is far in for a full-frame corner. LensTip
+also reports no mechanical vignetting by f/2.5, where the model with S24A loses 11% of the iris area at 90% field, against 1%
+without it.
+
+The discs suggest that the production lens opens wider at the rear than the patent example, so S24A is left out. S5 agrees with
+the patent curves and with the discs. A blur disc photographed at a known field height and focus setting would test the
+rear opening, as would a dimensioned L31 mount.

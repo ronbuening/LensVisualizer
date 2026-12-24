@@ -24,7 +24,9 @@ import { collectionPageJsonLd, itemListJsonLd } from "../utils/seo/structuredDat
 import { H1_STYLE, STICKY_NAV_SCROLL_MARGIN } from "../utils/style/pageStyles.js";
 import { countSuffix, panelCard } from "../utils/style/styles.js";
 import { patentPartyGroupAnchorId } from "./lensIndex/groupAnchors.js";
-import { pluralize, textRun } from "../utils/text.js";
+import { textRun } from "../utils/text.js";
+import { msg } from "../i18n/msg.js";
+import { jurisdictionLabel } from "../i18n/taxonomyLabels.js";
 
 interface PatentCardProps {
   patent: PatentRecord;
@@ -57,13 +59,14 @@ function PatentCard({ patent, groupedAssignee, theme: t }: PatentCardProps) {
 
       {otherAssignees.length > 0 && (
         <p style={{ color: t.muted, fontSize: "0.7rem", lineHeight: 1.5, margin: "0.2rem 0" }}>
-          {textRun("Also assigned to: ", otherAssignees.join(", "))}
+          {msg("pages.patent.alsoAssigned", { names: otherAssignees.join(", ") })}
         </p>
       )}
 
       {patent.authors.length > 0 && (
         <p style={{ color: t.muted, fontSize: "0.7rem", lineHeight: 1.5, margin: "0.2rem 0 0.4rem" }}>
-          Inventors: <InventorLinks names={patent.authors} theme={t} />
+          {msg("pages.patent.inventors")}
+          <InventorLinks names={patent.authors} theme={t} />
         </p>
       )}
 
@@ -73,25 +76,26 @@ function PatentCard({ patent, groupedAssignee, theme: t }: PatentCardProps) {
 }
 
 export default function PatentsIndexPage() {
-  const seoDescription = `Browse ${PATENTS.length} optical patents by publication country and assignee, with links to their interactive lens diagrams.`;
+  const seoDescription = msg("pages.patents.description", { count: PATENTS.length });
+  const heading = msg("pages.patents.heading");
 
   return (
     <StaticPageShell
-      breadcrumbs={[{ label: "Home", to: "/" }, { label: "Patents" }]}
+      breadcrumbs={[{ label: msg("nav.home"), to: "/" }, { label: msg("nav.patents") }]}
       seo={
         <SEOHead
-          title={`Lens Patents by Country and Assignee — ${SITE_NAME}`}
+          title={`${heading} — ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={`${SITE_URL}/patents`}
           jsonLd={[
             collectionPageJsonLd({
-              name: "Lens Patents by Country and Assignee",
+              name: heading,
               description: seoDescription,
               url: `${SITE_URL}/patents`,
               route: "/patents",
             }),
             itemListJsonLd({
-              name: "Lens Patents",
+              name: msg("pages.patents.listName"),
               url: `${SITE_URL}/patents`,
               items: PATENTS.map((patent) => ({
                 name: patent.patentNumber,
@@ -104,29 +108,22 @@ export default function PatentsIndexPage() {
     >
       {({ theme: t }) => (
         <>
-          <h1 style={H1_STYLE}>Lens Patents by Country and Assignee</h1>
+          <h1 style={H1_STYLE}>{heading}</h1>
           <p style={{ color: t.muted, fontSize: "0.8rem", lineHeight: 1.6, marginBottom: "0.5rem" }}>
-            {textRun(
-              PATENTS.length,
-              " unique source patents represented in the Surface & Stop catalog. Country identifies the publication authority at the start of each patent number; WO publications appear under International (WIPO).",
-            )}
+            {msg("pages.patents.intro", { count: PATENTS.length })}
           </p>
           <p style={{ color: t.label, fontSize: "0.7rem", lineHeight: 1.5, margin: "0 0 1.5rem" }}>
-            {textRun(
-              "Jointly assigned patents appear in each named assignee section. Patents without a published assignee are collected under “",
-              PATENT_ASSIGNEE_FALLBACK,
-              ".” Patent numbers open their worldwide Espacenet record search in a new tab.",
-            )}
+            {msg("pages.patents.note", { fallback: PATENT_ASSIGNEE_FALLBACK })}
           </p>
 
           <SidebarLayout
             sidebar={
               <LinkListSidebar
-                title="Countries"
-                ariaLabel="Patent country sections"
+                title={msg("pages.patents.countries")}
+                ariaLabel={msg("pages.patents.countriesLabel")}
                 items={PATENT_COUNTRY_GROUPS.map((country) => ({
                   id: country.jurisdiction.code,
-                  label: `${country.jurisdiction.label} (${country.patentCount})`,
+                  label: `${jurisdictionLabel(country.jurisdiction)} (${country.patentCount})`,
                   children: country.assignees.map((assignee) => ({
                     id: `${country.jurisdiction.code}:${assignee.id}`,
                     label: `${assignee.label} (${assignee.patents.length})`,
@@ -152,15 +149,12 @@ export default function PatentsIndexPage() {
                     margin: "0 0 1rem",
                   }}
                 >
-                  <span>{country.jurisdiction.label}</span>
+                  <span>{jurisdictionLabel(country.jurisdiction)}</span>
                   <span style={{ color: t.label, fontSize: "0.7rem", marginLeft: "0.5rem", fontWeight: 400 }}>
-                    {textRun(
-                      country.jurisdiction.code,
-                      " · ",
-                      country.patentCount,
-                      " ",
-                      pluralize(country.patentCount, "patent"),
-                    )}
+                    {msg("pages.patents.countryMeta", {
+                      code: country.jurisdiction.code,
+                      patents: msg("common.patentCount", { count: country.patentCount }),
+                    })}
                   </span>
                 </h2>
 

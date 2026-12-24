@@ -25,13 +25,15 @@ import {
   analysisRequestForLens,
   buildChromaticPositiveElementLens,
   buildSimplePositiveElementLens,
+  zoomSmallestApertureFile,
 } from "../../../optics/testLensFixtures.js";
 import { fopenAtZoomClamped, prepareRuntimeState } from "../../../../../src/optics/state/runtimeAdapters.js";
 import { stopSemiDiameterForFNumber } from "../../../../../src/optics/state/apertureStop.js";
 import { assessMtfSupport } from "../../../../../src/optics/analysis/mtf/mtfSupport.js";
 import { computeMtf } from "../../../../../src/optics/analysis/mtf/mtf.js";
 import { mtfImagePlaneOffset } from "../../../../../src/optics/analysis/mtf/mtfFocus.js";
-import type { MtfResult } from "../../../../../src/types/mtf.js";
+import type { MtfNote, MtfResult } from "../../../../../src/types/mtf.js";
+import { mtfNoteText } from "../../../../../src/components/display/analysis/mtf/mtfNoteText.js";
 import type { MtfJob, MtfWorkerReply, MtfWorkerRequest } from "../../../../../src/components/hooks/mtfWorkerClient.js";
 import {
   DEFAULT_MTF_PREFERENCES,
@@ -52,7 +54,7 @@ import { createAnalysisRequest } from "../../../../../src/optics/analysis.js";
 import { mtfSweepFields } from "../../../../../src/components/display/analysis/mtf/mtfPresentation.js";
 import {
   buildMtfExportContext,
-  MTF_EXPORT_DISCLAIMER,
+  MTF_DISCLAIMER,
 } from "../../../../../src/components/display/analysis/mtf/mtfExportContext.js";
 import { createTemplate } from "../../../../../src/lensBuilder/draft.js";
 
@@ -813,6 +815,7 @@ describe("MTF chart", () => {
       },
     })),
   };
+  const ownNote = (field: number): MtfNote => ({ code: "phase-undersampled", frequency: field });
   // Supplied diagnostics isolate presentation from the engine's numerical decisions.
   const diagnostics: MtfResult = {
     ...result,
@@ -839,10 +842,13 @@ describe("MTF chart", () => {
       unaimedRays: i,
       failedRays: i * 2,
       pupilSampling: i === 1 ? "launch-plane" : "stop",
-      notes: i === 2 ? [] : ["Shared sampling note.", `Only field ${i}.`],
-      message: `Field ${i} message.`,
+      notes: i === 2 ? [] : [{ code: "chief-ray-clipped" }, ownNote(i)],
+      message: [{ code: "outside-annulus", edgeHeightMm: i }],
     })),
   };
+  const sharedText = mtfNoteText({ code: "chief-ray-clipped" });
+  const ownText = (field: number) => mtfNoteText(ownNote(field));
+  const messageText = (field: number) => mtfNoteText({ code: "outside-annulus", edgeHeightMm: field });
   const advancedHeaders = [
     "Grid size",
     "Max ΔMTF",
@@ -859,7 +865,7 @@ describe("MTF chart", () => {
     const props = { result: diagnostics, frequencies: [10, 30] as const, t: mockTheme };
     const { container, rerender } = render(<MtfFieldSummary {...props} />);
     const original = container.innerHTML;
-    expect(screen.getAllByText("Shared sampling note.")).toHaveLength(1);
+    expect(screen.getAllByText(sharedText)).toHaveLength(1);
     expect(
       within(screen.getByRole("table"))
         .getAllByRole("columnheader")
@@ -891,8 +897,8 @@ describe("MTF chart", () => {
       "0",
       "0",
       "",
-      "Shared sampling note.Only field 0.",
-      "Field 0 message.",
+      `${sharedText}${ownText(0)}`,
+      messageText(0),
     ]);
     expect(cells[1].slice(3)).toEqual([
       "unconverged",
@@ -903,8 +909,8 @@ describe("MTF chart", () => {
       "1",
       "2",
       "Launch plane",
-      "Shared sampling note.Only field 1.",
-      "Field 1 message.",
+      `${sharedText}${ownText(1)}`,
+      messageText(1),
     ]);
     expect(cells[2].slice(3)).toEqual([
       "unavailable",
@@ -916,24 +922,33 @@ describe("MTF chart", () => {
       "4",
       "",
       "",
-      "Field 2 message.",
+      messageText(2),
     ]);
     expect(cells[0][0]).not.toBe("—");
     expect(cells[1].slice(0, 2)).toEqual(["—", "—"]);
     expect(cells[2].slice(0, 2)).toEqual(["—", "—"]);
-    expect(within(rows[0]).queryByText("Only field 1.")).toBeNull();
-    expect(within(rows[1]).queryByText("Only field 0.")).toBeNull();
-    expect(screen.getAllByText("Shared sampling note.")).toHaveLength(2);
+    expect(within(rows[0]).queryByText(ownText(1))).toBeNull();
+    expect(within(rows[1]).queryByText(ownText(0))).toBeNull();
+    expect(screen.getAllByText(sharedText)).toHaveLength(2);
   });
 
   it.each(["geometric", "diffraction"] as const)(
     "uses each aperture's own %s notes and sampling diagnostics",
     (method) => {
-      const fluxNote =
-        method === "geometric"
-          ? "Unresolved flux 0.3%; MTF error ≤ 2ε."
-          : "Unresolved flux 0.3%; the diffraction estimate does not account for it.";
-      const main = { ...diagnostics, method, fields: diagnostics.fields.map((f) => ({ ...f, notes: [fluxNote] })) };
+      const unresolved: MtfNote = {
+        code: "unresolved-samples",
+        samples: 3,
+        inBeam: 3,
+        fluxFraction: 0.003,
+        errorBound: method === "geometric" ? 0.006 : null,
+        folded: false,
+      };
+      const fluxNote = mtfNoteText(unresolved);
+      const main: MtfResult = {
+        ...diagnostics,
+        method,
+        fields: diagnostics.fields.map((f) => ({ ...f, notes: [unresolved] })),
+      };
       const comparison: MtfResult = {
         ...main,
         fields: main.fields.map((field) => ({
@@ -944,8 +959,8 @@ describe("MTF chart", () => {
           unknownFluxFraction: 0.001,
           unaimedRays: 5,
           failedRays: 7,
-          notes: ["Comparison sampling note."],
-          message: "Comparison message.",
+          notes: [{ code: "open-border" }],
+          message: [{ code: "too-little-pupil" }],
         })),
       };
       render(<MtfFieldSummary result={main} comparison={comparison} frequencies={[10]} t={mockTheme} advanced />);
@@ -966,8 +981,8 @@ describe("MTF chart", () => {
           "5",
           "7",
           row === rows[1] ? "Launch plane" : "",
-          "Comparison sampling note.",
-          "Comparison message.",
+          "Transmitted rays reach the edge of the sampled pupil region; some flux may be missing.",
+          "Too little pupil remains to estimate MTF.",
         ]);
         expect(within(row).queryByText(fluxNote)).toBeNull();
       }
@@ -2626,7 +2641,7 @@ describe("MTF download actions", () => {
     const viewCsv = await readBlob(blobs[0]);
     expect(viewCsv).toContain(`# lens_key: ${focusedL.source.key}`);
     expect(viewCsv).toContain("# aperture: selected f/2.8;");
-    expect(viewCsv).toContain(`# disclaimer: ${MTF_EXPORT_DISCLAIMER}`);
+    expect(viewCsv).toContain(`# disclaimer: ${MTF_DISCLAIMER}`);
     expect(viewCsv).toContain("# status: complete");
     const link = viewCsv
       .split("\n")
@@ -2683,7 +2698,7 @@ describe("MTF download actions", () => {
       await vi.waitFor(() => expect(clicks).toHaveLength(1));
       expect(clicks[0].filename).toMatch(/\.svg$/);
       const svg = await readBlob(blobs[0]);
-      expect(svg).toContain(MTF_EXPORT_DISCLAIMER);
+      expect(svg).toContain(MTF_DISCLAIMER);
       expect(svg).toContain('stroke-width="2"');
       expect(svg).toContain("font-family=");
       vi.stubGlobal(
@@ -2826,6 +2841,19 @@ describe("MTF aperture sweeps", () => {
       expect(sample.request.preparedGeometry).toBe(request.preparedGeometry);
     }
     expect(mtfApertureRequests(lens, request, undefined)).toEqual([]);
+  });
+
+  it("bounds the stops by the current zoom's smallest aperture, offering it only where the maker states it", () => {
+    const zoom = build(zoomSmallestApertureFile());
+    const stops = (zoomT: number, lens = zoom) =>
+      mtfApertureRequests(lens, analysisRequestForLens(lens, 0, zoomT), 16).map((sample) => sample.fNumber);
+    expect(stops(0)).toEqual([16, 22]);
+    expect(stops(0.5)).toEqual([16, 22, 32]);
+    expect(stops(1)).toEqual([16, 22, 32, 40]);
+    // Comparison mode can reach tele one rounding step short of 1.
+    expect(stops(1 - Number.EPSILON / 2)).toEqual([16, 22, 32, 40]);
+    // Two equal figures are stated at every zoom position.
+    expect(stops(0.5, build(zoomSmallestApertureFile([4, 4, 4], [20, 20])))).toEqual([16, 20]);
   });
 
   it("uses the current zoom's stop rule and preserves ordinary image-height values at each aperture", () => {
@@ -3519,7 +3547,7 @@ describe("MTF zoom sweeps", () => {
           ? {
               ...result,
               fields: [],
-              support: { ...result.support, available: false, message: "Synthetic station unsupported" },
+              support: { ...result.support, available: false, message: [{ code: "unverified-scale" }] },
             }
           : result;
       },
@@ -3536,7 +3564,7 @@ describe("MTF zoom sweeps", () => {
     await screen.findByRole("figure", { name: "Simulated MTF versus focal length" });
     await vi.waitFor(() =>
       expect(screen.getByRole("list", { name: "Zoom station limitations" }).textContent).toContain(
-        "Synthetic station unsupported",
+        "Prescription scale needs verification before reporting lp/mm.",
       ),
     );
     expect(screen.getByRole("table", { name: /MTF by focal length/ }).textContent).toContain("unavailable");

@@ -23,7 +23,7 @@ G1 consists of L1 through L4. L1 is a weak positive biconvex corrector, L2 and L
 
 G2 consists of L5 through L8 in a positive-positive-negative-positive sequence. L5 is biconvex, L6 is an object-convex positive meniscus, L7 is biconcave, and L8 is biconvex. The iris diaphragm is placed approximately midway between L5 and L6, not in the main G1-G2 zoom gap. The patent states that this stop placement prevents excessive front-element diameter and avoids mechanically constraining the zoom groups (¶0021-¶0022).
 
-The patent also specifies an additional fixed-diameter stop on the image side of G2. That auxiliary stop moves along the optical axis during zooming and blocks excess light bundles that would otherwise contribute upper coma (¶0025). The data file does not model this auxiliary stop because the patent gives no numerical axial location or aperture diameter for it.
+The patent also specifies an additional fixed-diameter stop on the image side of G2. That auxiliary stop moves along the optical axis during zooming and blocks excess light bundles that would otherwise contribute upper coma (¶0025). The patent draws no such stop and names no number for it, but its table and coma curves locate it. The printed Bf row matches the distance from this stop to the image, which puts the stop at the rear of L8 at 28.8 mm, 7.6 mm behind it at 50 mm and 18.7 mm behind it at 78 mm. The lower rays of the coma curves end on a circle of about 7.15 mm radius at those places. The model includes the stop there.
 
 Zooming is performed by changing the G1-G2 air gap $d_8$. From wide to mid and then to telephoto, the patent states that G1 first moves slightly toward the image side and then substantially toward the object side, while G2 moves monotonically toward the object side (¶0027). With the optically corrected image positions used in the data file, the front-vertex-to-image tracks are 130.698923 mm, 127.435564 mm, and 142.084686 mm at 28.8, 50.0, and 78.0 mm respectively. These are optical model tracks, not a mechanical barrel-length claim.
 
@@ -172,7 +172,7 @@ The patent defines Bf as back focus in the Table 1 legend, and Table 1 prints Bf
 
 A finite spherical D-line trace was also run at representative full-aperture axial ray heights. The finite-ray focus positions remain close to the paraxial BFDs, with approximate full-aperture results of 45.674 mm, 65.574 mm, and 91.027 mm at wide, mid, and tele respectively. This confirms that the mid and tele Bf discrepancy is not a finite-ray best-focus convention. The same pattern occurs in Examples 2-4: their EFLs reproduce correctly, while their printed mid and tele Bf rows are shorter than the traced image distances.
 
-For this reason, the data file preserves the patent prescription and $d_8$ zoom spacings but uses the independently traced BFDs for the rendered model. The printed Bf row is documented as a published inconsistency rather than silently copied into an optically defocused data file.
+For this reason, the data file preserves the patent prescription and $d_8$ zoom spacings but uses the independently traced BFDs for the rendered model. The printed Bf row fits the moving auxiliary stop instead. Measured from that stop, the row puts it at the rear of L8 at the wide end and progressively farther behind it as the lens zooms in, which is where the coma curves show the beam being cut.
 
 Standalone thick-lens focal lengths were recomputed as follows.
 

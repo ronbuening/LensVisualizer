@@ -5,6 +5,7 @@
  * validating state-dependent thicknesses before tracing.
  */
 
+import { airApertureAtZoom } from "./stationTables.js";
 import { wideOpenStop } from "./apertureStop.js";
 import { createTraceGeometry } from "../trace/geometry.js";
 import type { AberrationVarRange, VarRange } from "../../types/optics.js";
@@ -130,6 +131,7 @@ function buildPreparedState(
       Object.freeze({
         ...surface,
         base: surface,
+        ...(surface.airApertureSchedule && { airAperture: airApertureAtZoom(surface.airApertureSchedule, zoomT) }),
         // A zoom's iris follows the zoom and is held across focus: the stop rule reads infinity focus.
         sd: index === lens.stop.surfaceIndex && lens.constants.zoomStopSDs ? wideOpenStop(lens, zoomT) : surface.sd,
         d: thicknesses[index],

@@ -8,8 +8,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * included in the selected numerical configuration and figure. The general c-7 alternative-member clause
  * does not describe an optional/removable accessory. All 17 media / 13 groups now include HG and required FL.
  * The HG restoration left powered R/d, L2 focus keyframes, stop/aperture rule and gapSagFrac 0.96 unchanged.
- * Source plates are physical: FL t=2.20 mm, D29=30.00 mm and printed trailing D31+D32=70.28 mm (re-solved below);
- * inactive FC is omitted.
+ * Source plates are physical: FL t=2.20 mm, D29=30.00 mm, and printed D31+D32=70.28 mm split by fixed stop FC (R32);
+ * the FC-to-image leg is re-solved below.
  *
  * The patent names no spectral line (PDF p. 78 col. 32). 17 of 17 printed pairs, including HG and FL, match catalog
  * d-line coordinates and none match the e-line, so the table is read as d-line. 17 media use catalog curves as
@@ -20,8 +20,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Source f=490.56 mm differs from literal EFL=491.356789 mm, and Table 3 condition (21) also differs slightly.
  * These contradictions remain source.errata unresolved; no radius is fitted to hide them.
  * Image-plane re-solve (2026-11-03): the printed 102.48 mm physical R29-to-image path was 0.670443 mm short of
- * paraxial infinity focus, so the final gap S31 is 70.28 -> 70.950443 mm and the reconstructed close row's L2 gaps
- * are re-solved for 4.5 m (D12 37.353982 -> 37.160657, D15 76.716018 -> 76.909343 mm).
+ * paraxial infinity focus, so the final gap (FC to image, S32) is 38.94 -> 39.610443 mm and the reconstructed close row's
+ * L2 gaps are re-solved for 4.5 m (D12 37.353982 -> 37.160657, D15 76.716018 -> 76.909343 mm).
  *
  * Figure-based caps and five outer shoulders preserve clear apertures and connected bonded geometry.
  * No inferred cut, interface land, resin wing or unsupported compound block is introduced. Source infinity
@@ -318,9 +318,11 @@ const LENS_DATA = {
     { label: "29", R: -235.693, d: 30.0, sd: 17.5 },
     // Drop-in filter FL (US 6,115,188 A, Numerical Example 24, R30–R31), drawn as a plane-parallel plate.
     // Its sd follows original Fig. 87; the numerical table lists none.
-    // Gap to the image: D31 + D32 to the image, inactive FC plane R32 omitted
+    // R32 is the fixed stop FC in Fig. 87, printed 38.94 mm before the image. The radius follows its drawn opening, scaled
+    // by the iris strokes; Figs. 85 and 88 draw the same stop on the 600 and 400 mm.
     { label: "30", R: "flat", d: 2.2, sd: 25, medium: 17 },
-    { label: "31", R: "flat", d: 70.950443, sd: 25 }, // drop-in filter → image plane; printed 31.34 + 38.94 = 70.28; re-solved for paraxial focus
+    { label: "31", R: "flat", d: 31.34, sd: 25 }, // drop-in filter → FC
+    { label: "32", R: "flat", d: 39.610443, sd: 19 }, // FC → image plane; printed 38.94; re-solved for paraxial focus
   ],
 
   /* ── Focus configuration ── */

@@ -15,6 +15,7 @@ import AsphericComparisonOverlay from "../../display/overlays/AsphericComparison
 import type { RuntimeLens } from "../../../types/optics.js";
 import type { Theme } from "../../../types/theme.js";
 import type { LensDiagramLoadedStateProps } from "./panelModel.js";
+import { msg } from "../../../i18n/viewerMsg.js";
 
 interface LensDetailOverlaysProps extends Pick<LensDiagramLoadedStateProps, "overlays" | "adapters"> {
   L: RuntimeLens;
@@ -331,7 +332,7 @@ const LensDetailOverlays = memo(function LensDetailOverlays({
           onClose={() => adapters.onGlassMapOpenChange(false)}
           theme={t}
           maxWidth={580}
-          ariaLabel="Glass map"
+          ariaLabel={msg("viewer.overlay.glassMap")}
         >
           <AbbeDiagram
             L={L}
@@ -351,7 +352,7 @@ const LensDetailOverlays = memo(function LensDetailOverlays({
               onClose={overlays.closeAsphCompare}
               theme={t}
               maxWidth={760}
-              ariaLabel="Aspheric surface comparison"
+              ariaLabel={msg("viewer.overlay.asphere")}
             >
               <AsphericComparisonOverlay key={targetInfo.id} L={L} info={targetInfo} theme={t} />
             </OverlayModal>

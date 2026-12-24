@@ -5,6 +5,7 @@
  * they are requested only once More metrics is opened.
  */
 import { useState } from "react";
+import { vignettingObjectNote } from "../../components/display/analysis/vignettingCoverage.js";
 import { AnalysisNotice } from "../../components/layout/lensDiagram/AnalysisDrawerContent.js";
 import { analysisSectionAvailability, type AnalysisSectionId } from "../../optics/analysis.js";
 import { annularStopZone, wideOpenStopAtZoom } from "../../optics/optics.js";
@@ -18,6 +19,8 @@ import {
   type ScorecardHeavyInputs,
 } from "./scorecard.js";
 import useLensAnalysisJob, { sessionAnalysisRequest } from "./useLensAnalysisJob.js";
+import { analysisReasonText } from "../../components/display/analysis/analysisReasonText.js";
+import { msg } from "../../i18n/viewerMsg.js";
 
 const HEAVY_SECTIONS: Record<ScorecardHeavyId, AnalysisSectionId> = {
   edgeDistortion: "distortion",
@@ -27,7 +30,7 @@ const HEAVY_SECTIONS: Record<ScorecardHeavyId, AnalysisSectionId> = {
   pupilShift: "pupils",
 };
 const HEAVY_IDS = Object.keys(HEAVY_SECTIONS) as ScorecardHeavyId[];
-const MOVEMENT_REASON = "Not computed while shift or tilt is applied.";
+const MOVEMENT_REASON = msg("compare.reason.movement");
 
 export default function SummaryComparison({ a, b, t }: ComparisonTabProps) {
   const [more, setMore] = useState(false);
@@ -40,6 +43,14 @@ export default function SummaryComparison({ a, b, t }: ComparisonTabProps) {
     ...column.session.notices,
     ...(column.session.guard ? [column.session.guard.text] : []),
   ]);
+
+  const heavyNotices = [
+    { side: "A", name: names.lensA, vignetting: heavyA.vignetting },
+    { side: "B", name: names.lensB, vignetting: heavyB.vignetting },
+  ].flatMap(({ side, name, vignetting }) => {
+    const note = vignetting && vignettingObjectNote(vignetting);
+    return note ? [`${side} · ${name}: ${note}`] : [];
+  });
 
   return (
     <ComparisonTabFrame
@@ -60,7 +71,7 @@ export default function SummaryComparison({ a, b, t }: ComparisonTabProps) {
               ))}
               <ComparisonMetricsTable
                 rows={buildScorecardRows(summaryA, summaryB)}
-                caption="At the shared focus, zoom and aperture"
+                caption={msg("compare.table.shared")}
                 t={t}
                 {...names}
               />
@@ -80,15 +91,22 @@ export default function SummaryComparison({ a, b, t }: ComparisonTabProps) {
                   fontSize: 11,
                 }}
               >
-                {more ? "Hide more metrics" : "More metrics"}
+                {msg(more ? "compare.table.less" : "compare.table.more")}
               </button>
               {more ? (
-                <ComparisonMetricsTable
-                  rows={buildHeavyScorecardRows(heavyA, heavyB)}
-                  caption="Aberrations and illumination, from each tab's own analysis"
-                  t={t}
-                  {...names}
-                />
+                <>
+                  {heavyNotices.map((notice) => (
+                    <AnalysisNotice key={notice} t={t}>
+                      {notice}
+                    </AnalysisNotice>
+                  ))}
+                  <ComparisonMetricsTable
+                    rows={buildHeavyScorecardRows(heavyA, heavyB)}
+                    caption={msg("compare.table.heavy")}
+                    t={t}
+                    {...names}
+                  />
+                </>
               ) : null}
             </>
           ),
@@ -104,7 +122,11 @@ function useHeavyInputs({ session, feed }: ComparisonLensColumn, enabled: boolea
   const unavailable: Partial<Record<ScorecardHeavyId, string>> = {};
   for (const id of HEAVY_IDS) {
     const availability = analysisSectionAvailability(HEAVY_SECTIONS[id], null, feed.L);
-    const reason = availability.reason ?? (request?.pose?.active ? MOVEMENT_REASON : session.guard?.text);
+    const reason = availability.reason
+      ? analysisReasonText(availability.reason)
+      : request?.pose?.active
+        ? MOVEMENT_REASON
+        : session.guard?.text;
     if (reason) unavailable[id] = reason;
   }
   const wanted = (id: ScorecardHeavyId) => enabled && !unavailable[id];
@@ -124,7 +146,8 @@ function useHeavyInputs({ session, feed }: ComparisonLensColumn, enabled: boolea
     distortion: useLensAnalysisJob(session, "computeDistortionCurve", wanted("edgeDistortion")).data,
     vignetting: useLensAnalysisJob(session, "computeVignettingCurve", wanted("edgeIllumination")).data,
     sphericalAberration,
-    sphericalAberrationReason: blur && "unavailableReason" in blur ? blur.unavailableReason : undefined,
+    sphericalAberrationReason:
+      blur && "unavailableReason" in blur ? analysisReasonText(blur.unavailableReason) : undefined,
     coma: useLensAnalysisJob(session, "computeComaAnalysis", wanted("comaSpan")).data,
     pupils: useLensAnalysisJob(session, "computeBothPupilAberrationProfiles", wanted("pupilShift")).data,
     unavailable,

@@ -6,7 +6,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Figure 85, PDF page 56 / sheet 54, corresponding aberrations Figures 89A-89D.
  * Source gives 15 powered elements plus front protection HG and rear optical filter FL.
  * Restore source HG and draw physical FL: 17 media / 13 groups, including 15 powered elements.
- * Only inactive FC remains omitted; integral source HG is not treated as an optional accessory.
+ * Fixed stop FC (R32) is modeled; integral source HG is not treated as an optional accessory.
  * Production correlation is inferred; source does not name the marketed lens.
  *
  * DATED REUSE: retain active-15 coverage from 2026-08-20/21, source/image-plane review
@@ -39,7 +39,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * source decenter schedule and remains centered. Existing near-focus clipping remains.
  *
  * Image-plane re-solve (2026-11-03): the printed R29-to-IP path 117.78 mm sat 0.493257 mm
- * beyond paraxial focus (117.286743 mm), so the final gap S31 is 103.78 -> 103.286743 mm and
+ * beyond paraxial focus (117.286743 mm), so the final gap (FC to image, S32) is 39.01 -> 38.516743 mm and
  * the reconstructed close row's L2 gaps are re-solved for 5.5 m (D12 64.689164 -> 64.829647,
  * D15 80.080836 -> 79.940353 mm). All printed R/d/N/nu are otherwise preserved.
  */
@@ -333,7 +333,7 @@ const LENS_DATA = {
     },
   ],
 
-  /* ── Surface prescription: source R1–R31, R16 relabeled STO; inactive FC R32 omitted ── */
+  /* ── Surface prescription: source R1–R32, R16 relabeled STO ── */
   surfaces: [
     // Integral source HG, Numerical Example 22 R1/R2: no optional/removable status is supplied.
     // Native blank matches the first powered outer height; clear 77 mm remains an inferred cap.
@@ -368,9 +368,11 @@ const LENS_DATA = {
     { label: "29", R: 218.38, d: 12.0, sd: 15.5 },
     // Drop-in filter FL (US 6,115,188 A, Numerical Example 22, R30–R31), drawn as a plane-parallel plate.
     // Its sd is a ray-trace estimate (the source lists none).
-    // Gap to the image: D31 + D32 to the image, inactive FC plane R32 omitted
+    // R32 is the fixed stop FC in Fig. 85, printed 39.01 mm before the image. The radius follows its drawn opening, scaled
+    // by the iris strokes; Figs. 87 and 88 draw the same stop on the 500 and 400 mm.
     { label: "30", R: "flat", d: 2.0, sd: 17.5, medium: 17 },
-    { label: "31", R: "flat", d: 103.286743, sd: 17.5 }, // drop-in filter → image plane; printed 64.77 + 39.01 = 103.78; re-solved for paraxial focus
+    { label: "31", R: "flat", d: 64.77, sd: 17.5 }, // drop-in filter → FC
+    { label: "32", R: "flat", d: 38.516743, sd: 19 }, // FC → image plane; printed 39.01; re-solved for paraxial focus
   ],
 
   focus: {

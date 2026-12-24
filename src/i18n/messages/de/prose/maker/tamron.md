@@ -1,0 +1,10 @@
+---
+translatedFrom: aba67981
+notableDesigns: T-Mount, Adapt-A-Matic, Adaptall und Adaptall-2, Reihe SP 90mm Macro, SP AF 60mm f/2 Di II Macro, SP AF 180mm f/3.5 Di Macro, Reisezoom 28-200mm, 28-75mm f/2.8, 35-150mm f/2-2.8, SP 150-600mm
+---
+
+Tamron begann im November 1950 in Urawa, heute ein Teil der Stadt Saitama, als Taisei Optical Equipment Manufacturing, gegründet von Fujio Watanabe und Takeyuki Arai zur Herstellung von Kamera- und Fernglasoptik. 1952 wurde das Unternehmen als Gesellschaft eingetragen; damals trat der Optikkonstrukteur Uhyoue Tamura ein und half beim Aufbau der Konstruktionsabteilung. Sein Nachname war das Vorbild für das 1958 eingetragene Warenzeichen Tamron; 1970 nahm Taisei Optical den Firmennamen Tamron Co., Ltd. an.
+
+Sein frühes Profil bei Wechselobjektiven gründete das Unternehmen auf anpassbare Anschlüsse und praxisgerechte Zoomobjektive. 1957 entwickelte es das T-Mount-System, 1959 begann die Serienfertigung des preiswerten Telezooms 95-205mm f/6.3, in den 1960er-Jahren wurde Adapt-A-Matic eingeführt, und 1976 folgte Adaptall. Die Reihe SP (Super Performance) erschien 1979, in derselben Zeit wie das erste Makroobjektiv SP 90mm f/2.5. Die 90-mm-Reihe wurde zu einem Markenzeichen von Tamron und entwickelte sich über Autofokus, den Abbildungsmaßstab 1:1, Innenfokussierung und VC-Bildstabilisierung bis zu Ausführungen für spiegellose Kameras weiter.
+
+Über Wechselobjektive für Fotokameras hinaus dehnte sich Tamron auf Optik für Fernsehen, Überwachung, Fahrzeuge, Medizin und Industrie aus. 1995 erwarb es den Mittelformatkamera-Hersteller Bronica, 1998 ging dieser in Tamron auf. In der Fotografie trug das Unternehmen dazu bei, kompakte Reisezooms zu verbreiten, erweiterte dann sein Angebot an hochwertigen SP-Festbrennweiten und SP-Zooms und baute umfangreiche Reihen eigens für spiegellose Kameras auf. Mit heutigen Objektiven wie dem 28-75mm f/2.8, dem 35-150mm f/2-2.8 und dem 150-600mm bleibt es eine bedeutende unabhängige Alternative zu den Herstellern der Kamerasysteme.

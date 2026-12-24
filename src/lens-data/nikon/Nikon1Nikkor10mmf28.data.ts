@@ -154,8 +154,9 @@ const LENS_DATA = {
   /* ── Surface prescription ──
    * d14 is the patent's physical gap from surface 14A to the first filter plate (10.5166 mm
    * at infinity); the three-plate filter stack follows in `rearPlates`.
-   * Flare-cut stops FS1/FS2 are non-refracting mechanical apertures; their axial spaces are
-   * retained around the single optical aperture stop STO.
+   * Flare-cut stops FS1/FS2 (patent surfaces 7 and 9) are `airAperture` records at their tabulated
+   * distances from surface 6 and the stop. Table 1 prints no radius: 2.31 and 2.34 mm are where the
+   * coma curves of Fig. 2 end. The land on surface 10 is the one drawn in Fig. 1.
    */
   /* (moved from asph) Patent tabulates κ in sqrt(1 − κ h²/R²); standard renderer K = κ − 1. */
   surfaces: [
@@ -170,9 +171,20 @@ const LENS_DATA = {
       asphere: { K: -0.4472, A4: 7.226e-5, A6: -3.0492e-6, A8: 2.2154e-7, A10: -7.9802e-10 },
     },
     { label: "5", R: 9.014, d: 2.5, sd: 4.35, medium: 3 },
-    { label: "6", R: 79.5499, d: 2.0, sd: 3.75 },
-    { label: "STO", R: "flat", d: 2.3 },
-    { label: "10", R: -8.6375, d: 1.2, sd: 3.75, medium: 4 },
+    {
+      label: "6",
+      R: 79.5499,
+      d: 2.0,
+      sd: 3.75,
+      airAperture: { label: "7", from: "current", offsetMm: 0.3, sd: 2.31 }, // FS1
+    },
+    {
+      label: "STO",
+      R: "flat",
+      d: 2.3,
+      airAperture: { label: "9", from: "current", offsetMm: 1.55, sd: 2.34 }, // FS2
+    },
+    { label: "10", R: -8.6375, d: 1.2, sd: 3.75, rimCutDepthMm: 0.57, medium: 4 },
     { label: "11", R: 113.7348, d: 2.5, sd: 3.75, medium: 5 },
     { label: "12", R: -10.6165, d: 0.4, sd: 4.0 },
     { label: "13", R: 21.1214, d: 2.95, sd: 4.9, medium: 6 },

@@ -77,7 +77,11 @@ export {
   ORTHOGONAL_PUPIL_FAN_SAMPLE_COUNT,
 } from "./analysis/aberration/types.js";
 export { createAnalysisComputationContext } from "./analysis/analysisContext.js";
-export { modeledFiniteHalfField, solveModeledFiniteChiefRay } from "./analysis/pupils/finiteObjectField.js";
+export {
+  isFocusedNear,
+  modeledFiniteHalfField,
+  solveModeledFiniteChiefRay,
+} from "./analysis/pupils/finiteObjectField.js";
 export type { AnalysisComputationContext, AnalysisComputationContextParams } from "./analysis/analysisContext.js";
 export { analysisJobs, analysisPreviewJobs } from "./analysis/analysisJobs.js";
 export {
@@ -112,7 +116,7 @@ export {
   computeBokehFieldFootprint,
   computeBokehPreview,
   computeBokehPreviewPair,
-  describeBokehDefocusSide,
+  bokehDefocusSide,
 } from "./analysis/bokeh/bokeh.js";
 export {
   DEFAULT_CHROMATIC_ANALYSIS_CHANNELS,
@@ -197,6 +201,7 @@ export type {
   PupilAberrationProfile,
   PupilAberrationSample,
 } from "./analysis/pupils/pupilAberration.js";
+export type { AnalysisUnavailableReason } from "./analysis/reasons.js";
 export { createAnalysisRequest } from "./analysis/request.js";
 export type { AnalysisRequest, AnalysisRequestParams } from "./analysis/request.js";
 export {
@@ -218,9 +223,9 @@ export {
   isGroupMovementModeAvailable,
 } from "./analysis/summary/groupMovement.js";
 export type { GroupMovementPoint, GroupMovementProfile } from "./analysis/summary/groupMovement.js";
-export { computeOpticalSummary, FINITE_LAUNCH_UNAVAILABLE } from "./analysis/summary/summary.js";
+export { computeOpticalSummary } from "./analysis/summary/summary.js";
 export type { OpticalSummaryMetrics } from "./analysis/summary/summary.js";
-export { computeWorkingFNumber, WORKING_F_NUMBER_AXIAL_PLANE_REASON } from "./analysis/summary/fNumbers.js";
+export { computeWorkingFNumber } from "./analysis/summary/fNumbers.js";
 export type { WorkingFNumberResult } from "./analysis/summary/fNumbers.js";
 export {
   BEAM_GRID_CELLS,
@@ -243,6 +248,7 @@ export type {
   RelativeIlluminationUnavailableReason,
   VignettingCellResult,
   VignettingCurve,
+  InfinityObjectReason,
   VignettingCurveUnavailableReason,
   VignettingFieldResult,
   VignettingFieldUnavailableReason,

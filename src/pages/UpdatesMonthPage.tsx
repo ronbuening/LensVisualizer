@@ -11,12 +11,12 @@ import SEOHead from "../components/SEOHead.js";
 import UpdatesView from "../components/content/UpdatesView.js";
 import StaticPageShell from "../components/layout/StaticPageShell.js";
 import { SITE_NAME, SITE_URL } from "../utils/catalog/lensMetadata.js";
-import { formatUpdateMonth } from "../utils/content/updateMonths.js";
 import { UPDATE_MONTHS, hasUpdateMonth } from "../utils/content/updatesArchive.js";
 import { canonicalPageUrl } from "../utils/seo/siteUrls.js";
 import { breadcrumbJsonLd, collectionPageJsonLd } from "../utils/seo/structuredData.js";
 import { H1_STYLE } from "../utils/style/pageStyles.js";
-import { pluralize, textRun } from "../utils/text.js";
+import { displayMonth } from "../i18n/dates.js";
+import { msg } from "../i18n/msg.js";
 
 export default function UpdatesMonthPage() {
   const { month } = useParams<{ month: string }>();
@@ -25,31 +25,34 @@ export default function UpdatesMonthPage() {
   const summary = UPDATE_MONTHS.find((entry) => entry.month === month);
   if (!hasUpdateMonth(month) || !summary) return <Navigate to="/updates/" replace />;
 
-  const label = formatUpdateMonth(month);
+  const label = displayMonth(month);
+  const title = msg("articles.updates.monthTitle", { month: label });
   const canonicalURL = canonicalPageUrl(`/updates/${month}`);
-  const { changelogCount, lensCount } = summary;
-  const seoDescription =
-    `Everything that changed on ${SITE_NAME} in ${label}: ${changelogCount} changelog ` +
-    `${pluralize(changelogCount, "entry")} and ${lensCount} newly added lens ${pluralize(lensCount, "diagram")}.`;
+  const entries = msg("articles.updates.entries", { count: summary.changelogCount });
+  const seoDescription = msg("articles.updates.monthDescription", {
+    month: label,
+    entries,
+    diagrams: msg("articles.updates.newDiagrams", { count: summary.lensCount }),
+  });
 
   return (
     <StaticPageShell
-      breadcrumbs={[{ label: "Home", to: "/" }, { label: "Updates", to: "/updates/" }, { label }]}
+      breadcrumbs={[{ label: msg("nav.home"), to: "/" }, { label: msg("nav.updates"), to: "/updates/" }, { label }]}
       seo={
         <SEOHead
-          title={`${label} Updates — ${SITE_NAME}`}
+          title={`${title} — ${SITE_NAME}`}
           description={seoDescription}
           canonicalURL={canonicalURL}
           jsonLd={[
             collectionPageJsonLd({
-              name: `${label} Updates`,
+              name: title,
               description: seoDescription,
               url: canonicalURL,
               route: `/updates/${month}`,
             }),
             breadcrumbJsonLd([
-              { name: "Home", url: SITE_URL },
-              { name: "Updates", url: `${SITE_URL}/updates` },
+              { name: msg("nav.home"), url: SITE_URL },
+              { name: msg("nav.updates"), url: `${SITE_URL}/updates` },
               { name: label, url: canonicalURL },
             ]),
           ]}
@@ -58,20 +61,13 @@ export default function UpdatesMonthPage() {
     >
       {({ theme: t }) => (
         <>
-          <h1 style={H1_STYLE}>{textRun(label, " Updates")}</h1>
+          <h1 style={H1_STYLE}>{title}</h1>
           <p style={{ fontSize: "0.875rem", color: t.muted, marginBottom: "1.5rem" }}>
-            {textRun(
-              changelogCount,
-              " changelog ",
-              pluralize(changelogCount, "entry"),
-              " and ",
-              lensCount,
-              " newly added ",
-              pluralize(lensCount, "lens"),
-              " from ",
-              label,
-              ".",
-            )}
+            {msg("articles.updates.monthIntro", {
+              month: label,
+              entries,
+              lenses: msg("articles.updates.newLenses", { count: summary.lensCount }),
+            })}
           </p>
 
           <UpdatesView theme={t} months={months} currentMonth={month} />

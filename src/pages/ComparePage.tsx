@@ -14,6 +14,7 @@ import { deriveMaker, lensDisplaySubtitle } from "../utils/catalog/lensMetadata.
 import { comparePageTitle, comparePageDescription, compareCanonicalURL } from "../comparison/comparisonURLSync.js";
 import { textRun } from "../utils/text.js";
 import { buildLensNavigationUrl } from "../utils/state/mtfUrlState.js";
+import { msg } from "../i18n/viewerMsg.js";
 
 const CONTENT_STYLE: React.CSSProperties = {
   maxWidth: 960,
@@ -77,25 +78,23 @@ export default function ComparePage() {
           <div style={CONTENT_STYLE}>
             <nav style={NAV_STYLE}>
               <Link to="/" style={NAV_LINK_STYLE}>
-                Home
+                {msg("nav.home")}
               </Link>
               {" / "}
               <Link to="/lenses/" style={NAV_LINK_STYLE}>
-                Lenses
+                {msg("nav.lenses")}
               </Link>
-              {" / Compare"}
+              <span>{textRun(" / ", msg("pages.compare.breadcrumb"))}</span>
             </nav>
 
             <h1 style={{ fontSize: "1.25rem", fontWeight: 600, marginBottom: "1rem" }}>
-              {textRun(lensA.name, " vs ", lensB.name)}
+              {msg("viewer.versus", { a: lensA.name, b: lensB.name })}
             </h1>
 
             <LensSummary lensKey={slugA} />
             <LensSummary lensKey={slugB} />
 
-            <p style={{ fontSize: "0.8rem", color: "#999" }}>
-              Interactive side-by-side comparison available in the viewer above.
-            </p>
+            <p style={{ fontSize: "0.8rem", color: "#999" }}>{msg("pages.compare.note")}</p>
           </div>
         }
       >

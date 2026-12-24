@@ -1,15 +1,10 @@
-export const INVENTOR_VIEWS = [
-  ["relationships", "Relationships"],
-  ["assignees", "Assignees"],
-  ["timeline", "Timeline"],
-  ["co-inventors", "Co-inventors"],
-  ["evidence", "Evidence lanes"],
-] as const;
-export type InventorRelationshipView = (typeof INVENTOR_VIEWS)[number][0];
+/** Views of one inventor; `maps.view.*` names them. */
+export const INVENTOR_VIEWS = ["relationships", "assignees", "timeline", "co-inventors", "evidence"] as const;
+export type InventorRelationshipView = (typeof INVENTOR_VIEWS)[number];
 
 export function inventorViewFromHash(hash: string): InventorRelationshipView {
   const view = new URLSearchParams(hash.replace(/^#/, "")).get("view");
-  return INVENTOR_VIEWS.find(([id]) => id === view)?.[0] ?? "relationships";
+  return INVENTOR_VIEWS.find((id) => id === view) ?? "relationships";
 }
 
 /** Patch only this view's parameters, preserving the focus, selection, and unrelated fragment state. */

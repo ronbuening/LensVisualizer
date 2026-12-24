@@ -11,16 +11,16 @@ export {
   formatDist,
   formatDistanceM,
   formatFNumber,
-  formatParaxialWorkingFNumber,
   formatPetzvalRadius,
   marketedApertureNote,
   marketedCloseFocusNote,
   showsParaxialWorkingFNumber,
 } from "./first-order/format.js";
+export type { MarketedEnds } from "./first-order/format.js";
 export { paraxialTrace, realTraceToStop } from "./first-order/lensConstants.js";
 export { computeElementFocalLength } from "./first-order/thickLens.js";
 export type { ProjectionReferenceKind } from "./projection.js";
-export { fNumberAtStopdown } from "./state/aperture.js";
+export { fNumberAtStopdown, maxFstopAtZoom, statedMaxFstopAtZoom } from "./state/aperture.js";
 export {
   fNumberRuleStopSemiDiameter,
   stopSemiDiameterForFNumber,

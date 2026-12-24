@@ -16,11 +16,15 @@ import { headerStrip, toggleBtn, toggleGroup } from "../../utils/style/styles.js
 import type { RuntimeLens } from "../../types/optics.js";
 import { ANALYSIS_PRESENTATIONS, type AnalysisPresentation, type AnalysisTabId } from "../../types/state.js";
 import type { Theme } from "../../types/theme.js";
+import { msg } from "../../i18n/viewerMsg.js";
 import { usePaneAnalysisFeed, type ComparisonAnalysisStore } from "./comparisonAnalysisStore.js";
 import { COMPARISON_TABS } from "./comparisonTabs.js";
 import FallbackComparison from "./FallbackComparison.js";
 
-const PRESENTATION_LABELS: Record<AnalysisPresentation, string> = { side: "Side by side", overlay: "Overlay" };
+const PRESENTATION_LABELS: Record<AnalysisPresentation, string> = {
+  side: msg("compare.sideBySide"),
+  overlay: msg("compare.overlay"),
+};
 
 interface ComparisonAnalysisPanelProps {
   theme: Theme;
@@ -65,7 +69,7 @@ export default function ComparisonAnalysisPanel({
 
   return (
     <section
-      aria-label={`${activeLabel} comparison analysis`}
+      aria-label={msg("compare.panel", { tab: activeLabel })}
       style={{
         flex: "1 1 0",
         minHeight: 0,
@@ -96,8 +100,8 @@ export default function ComparisonAnalysisPanel({
         />
         <div
           role="group"
-          aria-label="Presentation"
-          title={overlayOffered ? undefined : "This tab compares side by side only."}
+          aria-label={msg("compare.presentation")}
+          title={overlayOffered ? undefined : msg("compare.sideOnly")}
           style={{ ...toggleGroup(t), flex: "0 0 auto", opacity: overlayOffered ? 1 : 0.5 }}
         >
           {ANALYSIS_PRESENTATIONS.map((option, index) => (
@@ -123,7 +127,7 @@ export default function ComparisonAnalysisPanel({
         </div>
         <button
           type="button"
-          aria-label="Close analysis"
+          aria-label={msg("compare.close")}
           onClick={() => onAnalysisDrawerToggle(false)}
           style={{
             flex: "0 0 auto",

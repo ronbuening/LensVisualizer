@@ -341,7 +341,8 @@ exits 0 unless `--strict` finds an `inconsistent` or `other-reference` row or a 
 are informational and pass strict checks.
 
 **Data limitations** (`mtfDataLimitations.ts`). `MtfSupport.limitations` are the model's standing assumptions;
-`assessMtfDataLimitations` lists what the lens data lacks for the chart on screen. Each item is `blocking` (the tab
+`assessMtfDataLimitations` lists what the lens data lacks for the chart on screen, as kinds with their facts;
+`mtfNoteText.ts` holds the sentences. Each item is `blocking` (the tab
 holds the chart behind a warning until the reader has seen it) or a note listed beside the chart. A gap is listed
 only when it changes that display; the first five are blocking:
 
@@ -433,8 +434,9 @@ focus policy independently by default; a persisted control can instead hold the 
 once its focus is available on the first partial result. Held shifts are part of both worker cache keys.
 `mtfComparisonFNumbers` shares the attainable stops between the tab, select and aperture sweep: standard full stops
 through f/128 slower than the charted aperture (a gap greater than 0.05 f-number for rounded labels), with the exact
-bound `stop <= L.maxFstop`, the slider's minimum aperture. The minimum itself is also offered when it is within
-f/1–f/128, slower than the charted aperture by more than 0.05, and more than 0.05 from every returned attainable
+bound `stop <= maxFstopAtZoom(zoomT, L)`, the minimum aperture at the charted zoom position. Where the maker states
+that minimum (`statedMaxFstopAtZoom`: everywhere, or at the zoom ends when they differ), it is also offered when it is
+within f/1–f/128, slower than the charted aperture by more than 0.05, and more than 0.05 from every returned attainable
 full stop. A minimum just below a full stop is offered exactly; the unattainable full stop stays excluded. The
 preference defaults to f/8. In Advanced, a stored stop outside this list disables the overlay without substitution or preference
 changes; its disabled toggle's title explains the aperture-range requirement. Advanced reveals the comparison aperture
@@ -677,7 +679,7 @@ aberration and distortion move real chief rays off their paraxial heights in eit
 first re-solves from its converged neighbour, and the final field is confirmed with the full solve the analyses use
 (an unseeded walk runs when it fails), so the edge never lands where analysis chief rays fall back. Declared-coverage
 projections (fisheye, rectilinear `fullFieldDeg`/`maxTraceFieldDeg`) and folded paths keep the raw field, capped to
-the format. `npm run audit:field-coverage` reports each lens's modeled edge against its corner and names the stopping
+the format, also when the chief ray at a declared edge fails partway through the lens. `npm run audit:field-coverage` reports each lens's modeled edge against its corner and names the stopping
 rim.
 
 **Stop rule.** One rule turns an f-number into a stop at every N (`src/optics/state/apertureStop.ts`, exported
@@ -1623,6 +1625,18 @@ authored prescription. The model is geometric-ray only: it does not simulate bla
 interference, PSF/MTF, scatter, or characteristic PF flare, and it has no freeform, decentered, or user-selectable-order
 surfaces.
 
+## Independent apertures
+
+See [the prescription contract](../../src/lens-data/LENS_DATA_SPEC.md#independent-clear-apertures).
+`compileSurfaces` keeps the physical outline and the narrower `clearSd` on the same face.
+`evaluateAperture` uses the latter for the exact hit. The stop override remains local to the iris.
+An `airApertureSchedule` resolves to a radius in both station calculations and prepared states.
+`traceSequential` bounds the plane crossing by the two physical hits, before interacting with the
+next face. A terminal clip ends on the plane with the last real surface index and a separate
+`blockedByAperture` label. Ghost traces record the crossing before continuing. Surviving rays
+retain the original hits, dispersion and path lengths. Chief aiming can still disable clipping.
+The diaphragm has no glass span, synthetic medium or independent refraction.
+
 ## Rim Lands: Cuts And Extensions
 
 `rimCutDepthMm` (`src/lens-data/LENS_DATA_SPEC.md`, Rim cuts) is resolved once, in `compileSurfaces`, into
@@ -1865,8 +1879,8 @@ and its own target, so an external cross-checker calling it gets the tabs' rays 
   real-ray fans, spherical blur character); the spherical-aberration, best-focus and axial-colour zones
   (`prepareAxialZoneLaunch` in `aberration/shared.ts`); both chromatic ray fans, aimed per channel at that channel's
   indices; the perspective analysis bundles, aimed in the intrinsic lens frame; and the stop lattices, through
-  `prepareAimedStopLattice`, of the vignetting tab and of the MTF (one per spectral line), so the two tabs trace the
-  same rays for one field.
+  `prepareAimedStopLattice`, of the vignetting tab and of the MTF (one per spectral line), so at infinity the two tabs
+  trace the same rays for one field.
 - **Not aimed.** Diagram rays (`useOnAxisRays`, `useOffAxisRays`, `useChromaticRays`' segments, folded display fans and
   the moved-lens diagram fan, `launch: "paraxial-entrance"`) are rendering samplers and keep paraxial entrance-pupil
   fractions. Fans in Tracks Focus at finite distances use an object point for the axial fan, for an off-axis slope
@@ -2263,11 +2277,17 @@ primers aligned to that convention.
 Rectilinear ideals are `scale × tan`, with the scale from a near-axis real chief-ray probe. When
 `isInfinityFocus(lens, focusT)` is true, the tangent is that of the object-space chief-ray angle. At finite focus it
 is the paraxial entrance-pupil tangent of the chief ray's object point, taken on the paraxial object plane conjugate to the current image
-plane (`paraxialObjectVergence`), so the ideal is that point's paraxial image, magnification × object height; the field
-grid rescales each cell's slope launch so its chief ray starts from that object point. Pupil aberration moves the real
+plane (`paraxialObjectVergence`), so the ideal is that point's paraxial image, magnification × object height. The field
+grid's circle ends at the object point of the half-field chief ray, where the curve ends, and the grid rescales each
+cell's slope launch so its chief ray starts from the cell's object point. Pupil aberration moves the real
 chief ray off the paraxial pupil centre, so `scale × tan(theta)` is an infinity-conjugate reference that misreads
 close-focus distortion by several percent on wide-angles. Fisheyes keep their declared mapping at the object-space angle
 and folded paths keep the infinity reference.
+
+On long macros the entrance pupil recedes through infinity near 1:1 and returns beyond the object, so a positive field
+lands above the axis instead of below it. The sequential inversion searches on the side its table leaves the axis, the
+reference's `heightSign` puts ideals and grid launches on that side, and the scale probe's launch height is capped at a
+share of the front semi-diameter. Never assume chief heights are negative.
 
 For folded and centrally obstructed paths, `prepareCompleteImageHeightBranch` owns the common boundary used by the
 curve, grid and both height inversions. It stops at the first incomplete reference or loss of monotonicity. At
@@ -2302,6 +2322,18 @@ reference sphere; `computeVignettingCurve` returns the tab's curve and the reaso
 pupil once for all its fields. `exitPupilZ`, `referenceSphere` and `referredDirection` are exported pure functions, so a
 cross-checker can restate Rimmer's sum from a field's cells.
 
+- **Object distance.** Away from infinity focus a refractive path's rays leave the field's object point
+  (`finiteObjectFieldForChief`): where the field's solved chief ray meets the paraxial object plane conjugate to the
+  current image plane, the plane finite-focus distortion uses. A chief ray crosses the stop centre at any object
+  distance, so the field angle, half field, image height and exit pupil are those of the infinity launch and only the
+  beam around the chief changes. Aiming scales by `axialFanSemiDiameter`, since the entrance pupil can recede to
+  infinity. The launch stays collimated for a lens or zoom station without focus travel (its solved conjugate is print
+  rounding; `hasModeledFocusTravel` is the focus control's own test), for an object past
+  `COLLIMATED_OBJECT_DISTANCE_MM`, and where the spacings bring no real object into focus. Folded and annular paths, and
+  the moved-lens analysis, are collimated at every focus. A curve traced from infinity at close focus gives the reason in
+  `infinityObjectReason`; the tab, Field Map and comparison views show it, and a comparison gives no difference between
+  curves traced from different objects. Finite-only lenses stay behind their
+  [guard](../decisions.md#standing-maintainer-decisions).
 - **Vignetting** (`unvignettedFraction`): the share of the lattice's samples that reach the image, as OpticStudio's
   Vignetting Diagram counts rays. On ordinary sequential paths it is geometric (no absorption or coating loss),
   absolute and at most 1; the axis reads

@@ -33,7 +33,7 @@ describe("tab overlay readers", () => {
       x: edge.normalizedImageHeight * 100,
       y: edge.distortionPercent,
     });
-    expect(metrics.angle).toMatchObject({ value: edge.fieldAngleDeg, basis: "chief ray" });
+    expect(metrics.angle).toMatchObject({ value: edge.fieldAngleDeg, basis: "chief-ray" });
     expect(metrics.height?.value).toBe(Math.abs(edge.imageHeight));
 
     expect(readDistortionOverlay({ ...curve, samples: [] })).toEqual({
@@ -57,6 +57,21 @@ describe("tab overlay readers", () => {
     expect(series.illumination[0].points.at(-1)!.x).toBeCloseTo(100, 6);
     expect(metrics.unvignetted?.value).toBeCloseTo(curve.samples.at(-1)!.unvignettedFraction! * 100, 9);
     expect(readVignettingOverlay({ ...curve, available: false })).toHaveProperty("unavailable");
+  });
+
+  it("carries the note on a curve traced with an object at infinity, and compares it only with its like", () => {
+    const near = context.computeVignettingCurve();
+    const mirror = read(readVignettingOverlay({ ...near, infinityObjectReason: "design-path" }));
+    const refractive = read(readVignettingOverlay(near));
+    expect(mirror.notice).toContain("traced with an object at infinity");
+    expect(refractive.notice).toBeUndefined();
+    const edge = (a: typeof mirror, b: typeof mirror) =>
+      buildScorecardRow("unvignetted", "Edge", [a.metrics.unvignetted, b.metrics.unvignetted], "share");
+    expect(edge(mirror, refractive)).toMatchObject({
+      label: "Edge (A object at infinity, B object in focus)",
+      delta: null,
+    });
+    expect(edge(mirror, mirror)).toMatchObject({ label: "Edge", delta: 0 });
   });
 
   it("leaves gaps in the exit-pupil series and reports its measured maximum", () => {
@@ -161,7 +176,7 @@ describe("tab overlay readers", () => {
     );
     const chief = read(reading);
     expect([chief, zoneMean].map(({ series }) => series.lateral[0].key)).toEqual(["spread", "zoneSpread"]);
-    expect([chief, zoneMean].map(({ metrics }) => metrics.lateral?.basis)).toEqual(["chief ray", "zone mean"]);
+    expect([chief, zoneMean].map(({ metrics }) => metrics.lateral?.basis)).toEqual(["chief-ray", "zone-mean"]);
     expect(chief.metrics.lateral?.coverage?.fraction).toBe(1);
     expect(readChromaticOverlay({ lateralColor: null, longitudinalFocus: null })).toEqual({
       unavailable: "No chromatic analysis for this lens state.",

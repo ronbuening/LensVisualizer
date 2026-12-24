@@ -375,6 +375,7 @@ describe("builder untrusted input gate", () => {
       focalLengthMm: { marketing: [50, 55], design: 50 },
       fNumber: { marketing: 2.8, design: 2.8 },
     };
+    draft.aperture.maxFNumber = [16, 22];
     draft.media = [{ id: "cement", name: "Cement", nd: 1.5 }];
     draft.elements[0] = {
       ...draft.elements[0],

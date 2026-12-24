@@ -31,6 +31,7 @@ import {
 import { curveValue, fieldHeight, sortedFields } from "../mtf/mtfChartSeries.js";
 import type { FieldMapDetail, FieldMapMetricId, FieldMapScale } from "../../../../utils/state/fieldMapUrlState.js";
 import { rampPosition } from "./fieldMapColor.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
 
 /** The analysis result a measure reads. */
 export type FieldMapFamily = "mtf" | "fieldCurvature" | "vignetting" | "distortion" | "chromatic";
@@ -53,7 +54,7 @@ export interface FieldMapMetric {
 export const FIELD_MAP_METRICS = [
   {
     id: "mtfSagittal",
-    label: "MTF sagittal",
+    label: msg("fieldMap.measure.mtfSagittal"),
     family: "mtf",
     section: "mtf",
     signed: false,
@@ -63,7 +64,7 @@ export const FIELD_MAP_METRICS = [
   },
   {
     id: "mtfTangential",
-    label: "MTF tangential",
+    label: msg("fieldMap.measure.mtfTangential"),
     family: "mtf",
     section: "mtf",
     signed: false,
@@ -73,7 +74,7 @@ export const FIELD_MAP_METRICS = [
   },
   {
     id: "astigmatism",
-    label: "Astigmatism (real-ray)",
+    label: msg("fieldMap.measure.astigmatism"),
     family: "fieldCurvature",
     section: "field-curvature",
     signed: false,
@@ -82,7 +83,7 @@ export const FIELD_MAP_METRICS = [
   },
   {
     id: "tangentialFocus",
-    label: "Tangential focus shift",
+    label: msg("fieldMap.measure.tangentialFocus"),
     family: "fieldCurvature",
     section: "field-curvature",
     signed: true,
@@ -91,7 +92,7 @@ export const FIELD_MAP_METRICS = [
   },
   {
     id: "sagittalFocus",
-    label: "Sagittal focus shift",
+    label: msg("fieldMap.measure.sagittalFocus"),
     family: "fieldCurvature",
     section: "field-curvature",
     signed: true,
@@ -100,7 +101,7 @@ export const FIELD_MAP_METRICS = [
   },
   {
     id: "illumination",
-    label: "Relative illumination",
+    label: msg("fieldMap.measure.illumination"),
     family: "vignetting",
     section: "vignetting",
     signed: false,
@@ -110,7 +111,7 @@ export const FIELD_MAP_METRICS = [
   },
   {
     id: "unvignetted",
-    label: "Unvignetted share",
+    label: msg("fieldMap.measure.unvignetted"),
     family: "vignetting",
     section: "vignetting",
     signed: false,
@@ -120,7 +121,7 @@ export const FIELD_MAP_METRICS = [
   },
   {
     id: "distortion",
-    label: "Distortion",
+    label: msg("fieldMap.measure.distortion"),
     family: "distortion",
     section: "distortion",
     signed: true,
@@ -129,7 +130,7 @@ export const FIELD_MAP_METRICS = [
   },
   {
     id: "lateralColor",
-    label: "Lateral color spread",
+    label: msg("fieldMap.measure.lateralColor"),
     family: "chromatic",
     section: "chromatic",
     signed: false,
@@ -146,7 +147,9 @@ export type { FieldMapMetricId };
  */
 export function fieldMapMetric(id: FieldMapMetricId, obstructedStop = false): FieldMapMetric {
   const metric = FIELD_MAP_METRICS.find((metric) => metric.id === id)!;
-  return id === "astigmatism" && obstructedStop ? { ...metric, label: "Astigmatism (annulus-zone)" } : metric;
+  return id === "astigmatism" && obstructedStop
+    ? { ...metric, label: msg("fieldMap.measure.astigmatismZone") }
+    : metric;
 }
 
 /**

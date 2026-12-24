@@ -60,3 +60,12 @@ The actual October 1 and October 30 original-patent/shape review dates are prese
 [Hyperion Optics’ Designer Download Center](https://www.hypoptics.com/about-us/download-center/designer/) publicly distributes [ZEON_UV.AGF](https://www.hypoptics.com/uploads/file/ZEON_UV.AGF). This is a named independent optical manufacturer’s publication of replayable coefficients, not a direct ZEON fetch or proof of the original manufacturer’s provenance. The native published row is **K26R_25**, exposed as canonical **K26R-25**, at 25°C, with valid range 0.404656–1.083030 µm; it is distinct from the unverified 2017 combined-name row. Its six coefficients are used as published in n² = a0 + a1·λ² + a2·λ⁻² + a3·λ⁻⁴ + a4·λ⁻⁶ + a5·λ⁻⁸, λ in micrometres, without a nominal-material fit.
 
 C/d/F/g indices evaluate to 1.532176007 / 1.535011329 / 1.541792616 / 1.547204198, giving νd = 55.634094 and curve PgF = 0.562733. Its own printed nd = 1.535011 / νd = 55.634094 round trips with residuals +0.000000329 / −0.000000490, passing the stricter 0.00003 / 0.11 guards. Relative to each retained patent pair, residuals are −0.000028671 / −0.065906. Both media therefore use **K26R-25 qualified spectral proxies**; this identifies neither Canon’s historical formulation/grade nor its supplier or process. No source partial/APD claim, per-lens spectral override, code alias or source numeric field is added. Earlier E48R rejection remains valid. Every shape, R/d, full asphere, stop and focus/zoom control is unchanged; current qualified coverage becomes 10/10.
+
+## 2026-12-22 — S1 and S11, retain
+
+JP 2025-50505 A, Numerical Example 5. S1 is a front datum. S11 follows the working iris with d11 = 1.00 mm.
+The iris-adjacent probe tests possible redundancy. No second diameter is established.
+
+Wide-open exact traces at 0 mm after STO give peak sampled axial / all-field radii of 4.45 / 4.45 mm.
+Illustrative circular limits of 4.58 / 4.81 mm reject at most 0.0% / 0.0% of otherwise passing off-axis cells
+on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.

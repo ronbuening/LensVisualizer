@@ -23,3 +23,31 @@ Patent: DE 27 29 831 B1, sole numerical example in Claim 1
 `focus.closeFocusM` 1 → 1.125 m. The close-focus distance now records where the authored close row focuses — its paraxial in-focus object-to-image distance — so the close-focus label and `closeFocusM` agree within 2 %. The old value was up to 12.5 % from that row. No gap, keyframe, published flag or other optical value changed.
 
 - Why the old value differed: bellows focus; the focus description calls the 1.0 m extension representative.
+
+## 2026-12-22 — After l3, defer
+
+DE 27 29 831 B1, Sole example. The stray-light baffle behind l3 has an axial location in prescription units.
+The near-axial and outer envelopes are close there. A measured edge is needed to distinguish suppression of
+stray rays from clipping of imaging rays.
+
+Wide-open exact traces at 4.68 mm after STO give peak sampled axial / all-field radii of 6.44 / 6.67 mm.
+Illustrative circular limits of 6.63 / 6.96 mm reject at most 1.3% / 0.0% of otherwise passing off-axis cells
+on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-22 — After l3 source check
+
+[DE 27 29 831 B1](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=DE000002729831B1), Drawing
+and claim (PDF 2–3). Fixed stray-light baffle about 6.7 mm. The Streulichtblende lies after l3 = 4.68 and
+before l4 = 1.47 in the 100 mm example. At 400 px page width the drawing spans 242 px over 31.18 mm, with
+about 104 px between tips. Allow ±0.35 mm. The inferred radius overlaps the sampled beam envelope within
+reading precision. The working stop remains separate.
+
+## 2026-12-23 — Stray-light stop measured, no change; inner rims too small
+
+[DE 27 29 831 B1](https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=DE000002729831B1), drawing (PDF 3), 25.15 px/mm over r1 to r10. The working stop leaves 6.94 mm against the calculated 6.93 mm, so its strokes
+are to scale. The stray-light stop (Streulichtblende), l3 = 4.68 mm behind it, leaves 6.92 ± 0.03 mm. The axial beam needs 6.72 mm at infinity and
+6.77 mm at close focus.
+
+In the present model it stops nothing, because S5 and S6 end at 6.9 mm. The same drawing carries those faces to about 8.2 and 8.0 mm. The stored rims
+also stop 7% of the axial beam. With the drawn rims the axial beam passes in full, and the stray-light stop then takes 3% at 10°
+off axis and less than 1% beyond 20°. Add the stop when the S5 and S6 rims are corrected in a rim review.

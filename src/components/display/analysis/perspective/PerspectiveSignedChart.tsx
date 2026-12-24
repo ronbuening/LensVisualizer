@@ -1,10 +1,12 @@
+import type { PerspectiveFieldStatus } from "../../../../optics/perspective.js";
 import type { Theme } from "../../../../types/theme.js";
-import { textRun } from "../../../../utils/text.js";
+import { msg } from "../../../../i18n/viewerMsg.js";
+import { perspectiveStatusLabel } from "./perspectiveAnalysisUi.js";
 
 export interface PerspectiveSignedChartPoint {
   v: number;
   value: number | null;
-  status: string;
+  status: PerspectiveFieldStatus;
 }
 
 export interface PerspectiveSignedChartSeries {
@@ -51,14 +53,11 @@ export default function PerspectiveSignedChart({ title, valueLabel, series, t }:
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         role="img"
-        aria-label={`${title}, signed fixed-sensor field from top through center to bottom`}
+        aria-label={msg("perspective.chart.label", { title })}
         style={{ width: "100%", maxWidth: WIDTH, height: "auto", display: "block" }}
       >
         <title>{title}</title>
-        <desc>
-          The horizontal axis runs from the top of the fixed sensor through its center to the bottom. Crosses retain
-          unavailable requested samples.
-        </desc>
+        <desc>{msg("perspective.chart.description")}</desc>
         {[-1, 0, 1].map((v) => (
           <line
             key={`vertical-${v}`}
@@ -92,7 +91,13 @@ export default function PerspectiveSignedChart({ title, valueLabel, series, t }:
                 }
                 const y = TOP + plotHeight - 3;
                 return (
-                  <g key={index} aria-label={`${entry.label}: ${point.status}`}>
+                  <g
+                    key={index}
+                    aria-label={msg("perspective.chart.point", {
+                      series: entry.label,
+                      status: perspectiveStatusLabel(point.status),
+                    })}
+                  >
                     <line x1={x - 3} x2={x + 3} y1={y - 3} y2={y + 3} stroke={entry.color} strokeWidth={1.2} />
                     <line x1={x - 3} x2={x + 3} y1={y + 3} y2={y - 3} stroke={entry.color} strokeWidth={1.2} />
                   </g>
@@ -102,13 +107,13 @@ export default function PerspectiveSignedChart({ title, valueLabel, series, t }:
           );
         })}
         <text x={LEFT} y={HEIGHT - 12} fill={t.muted} fontSize={9} textAnchor="start">
-          TOP -100%
+          {msg("perspective.chart.top")}
         </text>
         <text x={LEFT + plotWidth / 2} y={HEIGHT - 12} fill={t.muted} fontSize={9} textAnchor="middle">
-          CENTER 0%
+          {msg("perspective.chart.center")}
         </text>
         <text x={LEFT + plotWidth} y={HEIGHT - 12} fill={t.muted} fontSize={9} textAnchor="end">
-          BOTTOM +100%
+          {msg("perspective.chart.bottom")}
         </text>
         <text
           x={12}
@@ -131,9 +136,7 @@ export default function PerspectiveSignedChart({ title, valueLabel, series, t }:
             <span>{entry.label}</span>
           </span>
         ))}
-        {unavailableCount > 0 ? (
-          <span>{textRun(unavailableCount, " unavailable sample(s) retained as crosses")}</span>
-        ) : null}
+        {unavailableCount > 0 ? <span>{msg("perspective.chart.unavailable", { count: unavailableCount })}</span> : null}
       </div>
     </div>
   );

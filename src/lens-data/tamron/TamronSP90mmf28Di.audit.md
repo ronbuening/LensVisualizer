@@ -84,3 +84,12 @@ to 215.45 and 140.61 mm from the first surface (paraxial magnification 0.50000 a
 | `focus.conjugates[1].objectDistanceMm` (1:1) | 140.55 | 140.61 | Audit solved distance on the re-solved 1:1 row |
 
 - Verdicts consistent (−0.10 / −0.32 depths), magnifications match the solve. No gap, radius or image-plane value changed.
+
+## 2026-12-22 — S27, retain
+
+US 9,063,253 B2, Embodiment 7. S27 is a terminal dummy. Its axial distance is retained and there is no
+supported additional field cutoff.
+
+The baseline passes 176–308 of 448 wide-open pupil cells at the sampled format corner. Splitting a retained
+air path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with
+evidence of an opaque edge.

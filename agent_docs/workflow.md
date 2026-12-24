@@ -26,6 +26,8 @@ npm run build              # Organize lens data, generate metadata, build, prere
 npm run generate:metadata  # Organize lens data, refresh src/generated/build-metadata.json
 npm run generate:readmes   # Write the gitignored src/**/readme.md folder maps on demand; never committed
 npm run generate:feeds     # Rebuild dist/feeds/ RSS from metadata, lens summaries, changelog
+npm run i18n:status        # Missing and outdated translations per language, and lens wording without one
+npm run i18n:record -- <id> [keys] # Record the English source of new or updated translations
 npm run organize:lens-data # Convert archived V1 files and file root-level lenses/converters under their makers
 npm run convert:lens-data -- --input <file|dir> # Convert lens files between V1 and V2; dry run unless --write
 npm run preview
