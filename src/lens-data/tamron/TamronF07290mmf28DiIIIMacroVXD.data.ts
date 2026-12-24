@@ -328,8 +328,16 @@ const LENS_DATA = {
       gapAfterMm: 1,
       source:
         "JP 2026-57675 A, Example 1, PDF p12 paragraph 0076, surfaces 29–30. Physical plate and trailing gap retained.",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent draws the plate CG, as Tamron's other patents draw a cover glass. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "9" },

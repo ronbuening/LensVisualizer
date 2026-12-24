@@ -368,8 +368,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.0,
       source: "WO 2025/239028 A1, Example 2 Table 6 surfaces 27–28",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table names the plate ahead of the image plane as cover glass. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

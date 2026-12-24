@@ -296,6 +296,13 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 0.62,
       source: "US 8,824,059 B2, Numerical Embodiment 1 Table 1 surfaces 18–19",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent positions the optical filter OP behind the third lens group; it does not say what kind of filter it is.",
+      },
     },
     {
       label: "CG",
@@ -305,8 +312,15 @@ const LENS_DATA = {
       glass: "S-BSL7",
       gapAfterMm: 0.53,
       source: "US 8,824,059 B2, Numerical Embodiment 1 Table 1 surfaces 20–21; Table 2 fB = 0.53",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent positions the cover glass CG between the optical filter and the imaging plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 2 },
 
   groups: [
     { text: "G1 (-)", fromSurface: "1", toSurface: "7" },

@@ -354,8 +354,16 @@ const LENS_DATA = {
       gapAfterMm: 1,
       source:
         "Not listed in WO 2014/007298 A1. Inferred from the field curves of Fig. 4 and taken from Sony's plate in JP 2012-242690 A, Example 2 (2.0 mm, nd 1.5168, νd 64.2).",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent lists no plate for this example, but its field curves need about 2 mm of plane glass ahead of the image. The values are those of the cover glass that Sony's patent JP 2012-242690 A prints for the E 50mm f/1.8.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   aperture: { nominalFNumber: 4.1, fStops: [4.1, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7, bladeRoundedness: 1 },
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "7" },

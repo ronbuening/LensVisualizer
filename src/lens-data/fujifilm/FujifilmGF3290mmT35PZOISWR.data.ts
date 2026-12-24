@@ -889,8 +889,16 @@ const LENS_DATA = {
       gapAfterMm: 0.991,
       source:
         "JP 2026-091132 A, Example 1, Table 1B surfaces 46-47. The printed ED values are maximum effective diameters, not a common clear rim, so the plate does not limit the beam.",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   zoom: {
     stations: [
       {

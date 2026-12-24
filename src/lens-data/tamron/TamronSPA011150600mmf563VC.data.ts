@@ -463,8 +463,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.0,
       source: "US 10,545,321 B2, Example 4 Table 10 surfaces 43–44",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent's table ends with a flat plate ahead of the image plane without saying what it is. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "6" },

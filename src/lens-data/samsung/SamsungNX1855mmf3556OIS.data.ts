@@ -801,9 +801,17 @@ const LENS_DATA = {
       "vd": 64.14,
       "glass": "S-BSL7 (Ohara catalog equivalent; production supplier unspecified)",
       "gapAfterMm": 0.1,
-      "source": "US 8,385,002 B2, Embodiment 1, Table 1, surfaces 23–24."
+      "source": "US 8,385,002 B2, Embodiment 1, Table 1, surfaces 23–24.",
+      "identity": {
+        "role": "lowPassFilter",
+        "owner": "camera",
+        "basis": "inferred",
+        "evidence":
+          "The patent labels the plate ahead of the image plane LPF; it stands 0.1 mm ahead of the image, inside the camera body.",
+      },
     }
   ],
+  "sensorStack": { "source": "assembly", "plates": 1 },
   "aperture": {
     "fStops": [
       3.5,

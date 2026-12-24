@@ -54,6 +54,8 @@ interface LensDiagramPanelProps {
   lensKey: string;
   /** Converter mounted on this panel's lens; ignored when a prebuilt `runtimeLens` is supplied. */
   teleconverterKey?: string | null;
+  /** Sensor-stack selection for this panel; with a prebuilt `runtimeLens` it only identifies the system. */
+  sensorStack?: string | null;
   runtimeLens?: RuntimeLens;
   focusT?: number;
   zoomT?: number;
@@ -97,14 +99,15 @@ function LensDiagramPanel(props: LensDiagramPanelProps) {
   const {
     lensKey,
     teleconverterKey = null,
+    sensorStack = null,
     sideLayoutEnabled = false,
     showSliders = true,
     showControls = true,
   } = props;
   const { state } = useLensCtx();
   /* Every lens-keyed reset below (overlays, header height, hover, error boundary) must also fire when a converter
-     is mounted or removed, so they key on the lens-plus-converter system rather than the lens alone. */
-  const systemKey = lensSystemKey(lensKey, teleconverterKey);
+     is mounted or removed or the camera behind the lens changes, so they key on the system rather than the lens. */
+  const systemKey = lensSystemKey(lensKey, teleconverterKey, sensorStack);
   /* Observe layout independently of slider commits. The callback ref also reports replacements after a panel error. */
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   const useSideLayout = useSideLayoutDetection({
@@ -128,6 +131,7 @@ function DiagramPanelContent({
   useSideLayout,
   lensKey,
   teleconverterKey = null,
+  sensorStack = null,
   runtimeLens,
   focusT: focusTProp,
   zoomT: zoomTProp,
@@ -284,6 +288,7 @@ function DiagramPanelContent({
   } = useLensComputation({
     lensKey,
     teleconverterKey,
+    sensorStack,
     runtimeLens,
     focusT: requestedFocusT,
     zoomT: requestedZoomT,

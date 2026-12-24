@@ -389,8 +389,16 @@ const LENS_DATA = {
       dPgF: -0.0015156, // Table 1: θgF=0.53430; ΔPgF=θgF−(0.6438−0.001682νd).
       gapAfterMm: 1.094,
       source: "CN 116500768 A, Example 1 Table 1 surfaces 22–23",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes PP, a plane-parallel optical member between the lens and the image plane, as standing for camera-side cover glass and filters.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and cemented-component annotations ── */
   groups: [

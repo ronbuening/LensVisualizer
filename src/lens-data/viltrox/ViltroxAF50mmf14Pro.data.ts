@@ -476,8 +476,16 @@ const LENS_DATA = {
       gapAfterMm: 0.996353414192,
       source:
         "CN 120871380 A Example 1, Table 1, S28/S29. Printed final air 1.000 mm; the fitted image plane sits 0.004 mm closer.",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent places a parallel glass plate acting as a filter between the last lens and the image plane without saying whose it is; it stands within 2 mm of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "G1",

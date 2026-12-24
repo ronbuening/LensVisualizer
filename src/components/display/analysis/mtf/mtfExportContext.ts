@@ -14,6 +14,7 @@ import { ENGLISH_WORDS, msg } from "../../../../i18n/viewerMsg.js";
 import type { MtfPreferences } from "../../../../utils/state/mtfPreferences.js";
 import { mtfErrorText, mtfLimitationText, mtfNoteText, mtfNotesText } from "./mtfNoteText.js";
 import { mtfShiftLabel, mtfSweepCaption, mtfSweepLabel, type MtfSweepPolicy } from "./mtfPresentation.js";
+import type { SensorStackSimulation } from "../../../../types/sensorStack.js";
 import { SITE_NAME } from "../../../../utils/catalog/lensMetadata.js";
 import { literatureCitation } from "../../../../utils/catalog/lensPatentMetadata.js";
 import { fopenAtZoomClamped, formatFNumber, isFiniteOnlyFocus } from "../../../../optics/optics.js";
@@ -64,6 +65,16 @@ function marketedFNumberAtZoom(value: number | readonly number[] | undefined, zo
   // Marketed values are discrete, with midpoint ties going wider as for focal lengths.
   const index = Math.max(0, Math.min(value.length - 1, Math.ceil(zoomT * (value.length - 1) - 0.5)));
   return value[index];
+}
+
+/** The simulated camera glass a chart was traced through, which its source does not list. */
+function simulatedGlass(simulation: SensorStackSimulation): string {
+  const { profileId, profile, glassMm, imagePlane, focusShiftMm, imagePlaneShiftMm } = simulation;
+  const plane =
+    imagePlane === "refocused"
+      ? `image plane moved ${imagePlaneShiftMm} mm to hold paraxial focus`
+      : `image plane kept, paraxial focus ${focusShiftMm} mm from it`;
+  return `simulated, ${profile.name} (${profileId}, ${profile.kind}); ${glassMm} mm in ${profile.layers.length} layer(s); ${plane}`;
 }
 
 /** Facts of the charted state that both the metadata and the caption name. */
@@ -129,6 +140,7 @@ export function buildMtfExportContext(input: MtfExportInput): MtfExportContext {
     lens_name: lens.source.name,
     lens_key: lens.source.key,
     source: facts.source.join("; ") || "not recorded",
+    ...(lens.sensorStackSimulation ? { sensor_glass: simulatedGlass(lens.sensorStackSimulation) } : {}),
     station: `${input.focalLengthMm} mm; ${stationDistance}; zoom ${input.zoomT}; focus ${input.focusT}`,
     aperture: [
       input.fNumber ? `selected f/${input.fNumber}` : "selected f-number not recorded",

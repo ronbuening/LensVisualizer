@@ -52,6 +52,13 @@ modeled group movement is available. Without modeled focus travel, the disabled 
 Shift/tilt sliders expose independent zero-reset actions through the shared
 `SliderResetButton`, which comparison mode's shared sliders reuse.
 
+`SensorStackControl` in `TopBar` chooses the camera glass behind a pane's lens (`optics-engine.md`, Sensor Stack
+Simulation). It is offered for a lens whose source lists rear plates or that has been reviewed. The button always names
+what is on screen: `SENSOR: SOURCE`, the simulated thickness, a request to choose, or a warning when a choice cannot be
+honoured. The panel shows thickness, layers, the basis of the numbers, assumptions, sources and the focus shift, and
+returns to the source in one click. Waiting for a mount or for a glass is not an error and is not shown as one. Profile
+names, evidence and sources are English data and carry `lang`.
+
 Patent-positions mode is the SLIDERS / PATENT POSITIONS group drawn by `PositionModeToggle` in `BreadcrumbBar`, ahead
 of the search link and theme toggles. Below the wide breakpoint it collapses to one PATENT on/off button so the
 breadcrumb trail keeps its room. It changes how the page's zoom and
@@ -83,7 +90,7 @@ viewport. How it is launched depends on `AnalysisControlsMode` (`lensDiagram/pan
 `LensDiagramPanel`:
 
 - `pill` (mobile, below the 900px `isWide` breakpoint): the "ABERRATIONS & DISTORTIONS" pill and the FIELD MAP and
-  ZOOM buttons float on the diagram (FIELD MAP opens the drawer on that tab); the drawer slides down with its own horizontal tab strip, which scrolls itself (never the page) to keep
+  ZOOM buttons float on the diagram in one row that wraps on narrow phones (FIELD MAP opens the drawer on that tab); the drawer slides down with its own horizontal tab strip, which scrolls itself (never the page) to keep
   the active tab in view with a margin, and marks it `aria-pressed`.
 - `dock` (desktop single-lens): `AnalysisDock` renders two rows of tab buttons and a final column holding ZOOM above
   the tab marked `dock: "zoom-column"` (FIELD MAP), in the bottom band of `DiagramViewport`, below a `position: relative` stage that holds the SVG, overlays, and drawer. The

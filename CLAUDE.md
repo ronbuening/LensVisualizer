@@ -106,6 +106,10 @@ Read the smallest relevant doc before changing an area. `agent_docs/README.md` i
 - Source-listed camera-side cover glass / filter plates go in `LensDataV2Input.rearPlates` with the source's physical gaps;
   never fold t/n into the last gap by hand. `buildLens()` traces them everywhere and hides them from drawing via
   `synthetic`. A required drop-in filter in the lens's own holder is a drawn `Plane-Parallel Plate` element instead.
+- Another camera's sensor glass is the reader's choice: `simulateSensorStack()` swaps it in before `buildLens()`, and the
+  source prescription stays the default. Lens files state `rearPlates[].identity` and `sensorStack`; profiles come from
+  `src/utils/catalog/sensorStackProfiles.ts` on evidence, never from fitting MTF charts
+  (`agent_docs/adding_a_sensor_stack_profile.md`).
 - Detachable teleconverters are `*.teleconverter.ts` entities composed onto a host by `attachTeleconverter()` before
   `buildLens()`; never author a host + converter copy, and keep `buildLens()` and analyses converter-unaware. Built-in
   converters stay on `catalog.opticalConfiguration`.
@@ -141,6 +145,7 @@ Read the smallest relevant doc before changing an area. `agent_docs/README.md` i
 - Lens: `agent_docs/adding_a_lens.md` (template, `satisfies LensDataV2Input`, optional `*.analysis.md`, canonical mount/format ids).
   A prescription from a book or journal is a literature reconstruction in its own `literature/` folder:
   `src/lens-data/LENS_DATA_SPEC.md` § Literature reconstructions.
+- Camera sensor glass: `agent_docs/adding_a_sensor_stack_profile.md`.
 - Teleconverter: `agent_docs/adding_a_teleconverter.md` (`satisfies TeleconverterDataV2Input`;
   hosts declare `catalog.acceptsTeleconverters`).
 - Mount diagram: `src/mounts/MOUNT_SVG_SPEC.md`, then preview with `npm run generate:mount-svgs`.
