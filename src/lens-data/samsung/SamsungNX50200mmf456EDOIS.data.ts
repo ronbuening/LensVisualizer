@@ -799,8 +799,16 @@ const LENS_DATA = {
       gapAfterMm: 0.53,
       source:
         "US 2011/0157719 A1, Embodiment 4, surfaces 32–33 (filter P in FIG. 7), with the printed 0.53 mm to the image plane.",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent says only that the letter P denotes a filter (¶0039), without its kind or whose it is; it stands 0.53 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "G1",
