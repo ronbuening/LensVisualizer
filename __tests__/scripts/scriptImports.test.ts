@@ -305,7 +305,7 @@ function scan(file: string, text?: string): { references: Reference[]; problems:
 
 describe("script module paths through the optics seam", () => {
   it("resolves static imports, loader calls, URL constants, bundle entries and report/benchmark globs", () => {
-    expect(registered.size).toBe(17);
+    expect(registered.size).toBe(18);
     const results = ["scripts", "reports", "src/benchmarks"].flatMap(filesUnder).map((file) => scan(file));
     expect(results.flatMap((result) => result.problems)).toEqual([]);
     const references = results.flatMap((result) => result.references);
