@@ -1,29 +1,143 @@
-# Wray reducing64mm — provisional source-printed15.8:1 fixed finite representative
+# WRAY 64mm f/0.71 (16:1 REDUCING)
 
-This explicitly selected scope represents the printed subject-to-image reduction15.8:1 in GB696902A's sole example. It is finite-only and is not perfect true focus, a correction to the patent, a retailf/0.71 prescription, or the different true-conjugate state. The previous true-conjugate HOLD archive1YQPWPzLrCr57ktuo6IqQ5tcZ2TlWGB-o remains immutable:1545571bytes SHA2566c52ba5daabdfe300ff9e960e8cc8b753bb371de5f659ec8a3b33f93d40b0cd0.
+## Patent Reference and Design Identification
 
-## Source and retained discrepancy
+**Patent:** GB 696,902 A\
+**Application Number:** 17752/50\
+**Filed:** 15 July 1950; complete specification 12 October 1951\
+**Published:** 9 September 1953\
+**Inventor:** Charles Gorrie Wynne\
+**Assignee:** Wray (Optical Works) Limited\
+**Title:** Improvements relating to Optical Lenses\
+**Example details:** Unnumbered table on page 2, printed again on page 4, with one drawing; f/0.74, focal length 1, scaled here by 64.
 
-Original Espacenet pages2/5 supply normalized prescription/drawing. Source packet1GKH3qM1a1r65QCyTfAKsMAmOmOpvzokX,665304bytes SHA256def92f72a89bc4a73114d127cae6c0a4cb703de69defbcce7ae1e5ed3963313f, was fully materialized and all12 payload hashes/CRC verified. The actual original images were inspected and are included byte-identical. All signed radii, thicknesses, source nD/V, nominalf/0.74, zero D2/D5 air contacts and rear plane0.036*64=2.304mm remain unchanged. Scale64mm is an inference from the named survivor, not a signed patent length.
+The patent is a joint application by Wray (Optical Works) Limited, of Bromley in Kent, and Charles Gorrie Wynne. It describes lenses of f/1.0 and faster that are corrected over a flat field. It contains one numerical example, a seven-element lens in four components, corrected for a subject 15.8 times the size of its image. The same table appears in both the 1950 specification and the complete specification of 1951, and the two agree in every value.
 
-The printed ratio is declared as sourceMagnification5:79. Object distance1070.95mm from S1 is solved under the normal finite-conjugate audit rule, not claimed as a printed distance. Fixed object-to-image metadata1.175084682m retains the previously tested variant. The unchanged signed image plane has26.3069µm defocus at that printed-ratio distance; it is not silently shifted. The normal current audit reports23.807 quarter-wave defocus depths, below its25-depth threshold. This is a tolerance-qualified source-ratio representative, not perfectly focused conjugates.
+The link to the Wray 64mm f/0.71 marked "16:1 REDUCING" is strong. It rests on four points:
 
-The different true paraxial signed-plane conjugate remains1077.560401mm from S1, actual15.903128:1 reduction and1.181694801m object-to-image. No source certificate is fabricated for that calculated distance. Its separate HOLD remains held. Infinity BFL is negative−1.726412mm, so no infinity state exists. Derived EFL64.096152mm and vertex span101.8304mm are not forced to nominal64.
+1. **Designer and maker.** In 1951 Wynne, writing from Wray, published "A new form of f/0.71 lens for 35 mm cine-radiography" in the *Journal of Scientific Instruments*. The patent was filed by Wynne and Wray in July 1950.
+2. **Construction.** The DeltaLenses collector database lists the 64mm f/0.71 as a seven-element, four-group lens developed by Wynne. The patent example has seven elements in four components.
+3. **Reduction.** The same listing says that early examples of the lens are marked 16:1. The patent example is corrected for 15.8:1.
+4. **Aperture.** The lens is marked f/0.71. The patent example is f/0.74, and the 1950 specification speaks of apertures "up to f/0.7".
 
-## Aperture, geometry and field
+PhotonsToPhotos also identifies this patent example with the Wray 64mm lens. No Wray section drawing was found, so the radii and glasses of the lens as made cannot be compared with the table. The model follows the patent and keeps its f/0.74.
 
-Iris plane near S9 front vertex follows the source's stop immediately behind the thick S8 meniscus, but exact split/diameter is inferred. Normal nominalf/0.74 aperture contract derives radius8.568122mm, paraxial workingf/0.967533 (real axial working aboutf/1.01709). A separate finite-front-height construction yields11.694865mm and sine-workingf/0.78258; that larger opening is not signed and is not substituted for the same native nominalf-number. No claim of measured retail NA orf/0.71 coverage.
+The patent prints every length for a focal length of 1. All radii and thicknesses are multiplied by 64 to reach the marked focal length in millimetres. The rounded table then traces to 64.10 mm.
 
-Both tangent air contacts stay zero and separate media, not cement. Clear rims remain source-figure estimates, with S8 chosen13.3mm within drawing uncertainty and beyond all sampled uncapped envelopes10.92512mm. No ray set was trimmed by that estimate adjustment. Default guards pass without waivers; maximum slope63.704degrees, minimum glass thickness0.197299mm, no negative separation or automatic render trim. Zero contacts touch on-axis and open positively off-axis.
+## Optical Architecture
 
-Nine canonical field/aperture cases use0/3.5/7degrees andf/0.74,f/1.4,f/2,198 stop-grid paths each. At full opening, axis/3.5degrees pass198/198,7degrees171/198 with27physicalS1 clips. Atf/1.4/f2 all tested fields pass198/198. Source-ratio7degreechief reaches−8.424501mm. The ±7degree context and16.9mm diagnostic image circle are not numeric patent format dimensions or a promise for the entire16mmfilm format. Grid counts are not measured illumination.
+The patent divides the lens into three parts, and the diagram uses the same division:
 
-Independent exact sphere/plane vector-Snell replay of1755 accepted canonical rays agrees within1.75e−13mm position and8.89e−15 direction; all27rejected paths meet a physical cap first. No accepted ray is waived. All9 normal sodium-D reference diffraction MTF fields converge by128 with zero unknown flux. Axial10/30lpmm at nominalf/0.74 is approximately.946/.635. No source-support guard bypass, automatic best-focus shift, factoryMTF parity, throughput or coating claim.
+| Part | Elements | Focal length | Function |
+| --- | --- | ---: | --- |
+| Front part | A, B1 + B2 | +98.0 mm | Converges the beam from the subject |
+| Intermediate meniscus | C1 + C2 | −79.6 mm | Converges further at its front, then diverges strongly at its deep rear face |
+| Back part | D1 + D2 | +38.1 mm | Restores the convergence next to the image |
 
-## Application and custody
+The front part and the front of the meniscus do most of the converging. According to the patent, everything up to but not including the rear face of the meniscus is substantially corrected for spherical aberration and coma. That leaves field curvature and astigmatism, which are corrected by two surfaces: the concave rear face of the meniscus, r8, and the convex front face of the back part, r9. Both are placed where the beam is already narrow. A paraxial ray from the subject meets r8 at only 0.311 of its height on the first surface, so these two surfaces can be curved for the field without adding much spherical aberration or coma.
 
-Current baseacbe2e51497adc99df42adc1015faeb479ee6292. New canonical JSON/TS validates, strictly compiles and has exact structural export parity; its prepared surfaces, positions, image plane, focus and aperture match the previously validated ratioAudit input. Only key/name/subtitle/scope specs changed. Both actual Desktop1440/Compact390 Builder imports show Fixed focus/no zoom, operate aperture, export exact JSON values and reload. Canonical ray/MTF and normal finite audit were rerun; the570-test/11-file current-main normal regression receipt is reused because no engine change occurred. A new full-project run is not claimed.
+The loss of convergence at r8 and r9 is made up by the back part. Its rear face is flat and lies only 2.3 mm from the image, where it introduces little aberration.
 
-Production association is provisional: exact PtP assignment and engraved survivor/database association support the Wray family, but no factory powered cutaway or measured aperture was recovered. No exact current main/live/open PR entry was found in the preceding bounded audit. Generic old delivery ZIP reconciliation remains incomplete. Nov13 checkpoint1a-8fKHAxN3J9FW3OHsKfct8d8Hn9ALBB metadata is known,12742836bytes SHA256210646f031df92cd59b2563e7ae60953bbb23ce915e568c9935522a386183d7f; raw fetch Transport closed once, no retry/alternate route. Do not call this a proven new discovery or automatically double-count old Wray work.
+The two air spaces inside the front half are printed as zero. A touches B1, and B2 touches C1, on the axis only. These faces have different curves and open away from each other towards the rim, so they are separate air spaces and not cemented joins.
 
-One canonical pair only. Prior true-conjugate HOLD and all source archives untouched. Private owner-only staging, delivery hold active; no public changes, commit, PR, merge, deployment or user package delivery.
+The aperture stop is "immediately to the rear" of the thick meniscus. The drawing shows it level with the front vertex of D1.
+
+## Element-by-Element Analysis
+
+The letters are the patent's own. All indices are sodium D values, as the table is headed. Focal lengths are for each element alone in air, after scaling.
+
+### A — Biconvex Positive
+
+nD = 1.717, νD = 47.9. Glass: S-LAM3 class (Ohara), as a dispersion match only. f = +193.4 mm.
+
+A is the largest and weakest positive element. Its rear face is nearly flat, with a radius of 1547.5 mm. It shares the first convergence of the beam with B1, so neither element has to be bent very steeply.
+
+### B1 + B2 — Cemented Meniscus
+
+B1: nD = 1.691, νD = 54.8. Glass: S-LAL9 class (Ohara), as a dispersion match only. f = +79.3 mm.\
+B2: nD = 1.748, νD = 27.8. Glass: unmatched extra dense flint. f = −114.5 mm.
+
+The pair has a focal length of +204.7 mm and is convex towards the subject. B1 supplies most of the positive power of the front part. B2 is only 1.9 mm thick on the axis and brings high dispersion to offset the colour of A and B1. Its index is 0.057 higher than that of B1; the patent asks for at least 0.04. The cemented face therefore also diverges the beam and helps to correct spherical aberration.
+
+### C1 + C2 — Thick Cemented Meniscus
+
+C1: nD = 1.651, νD = 58.6. Glass: S-LAL7 class (Ohara), as a dispersion match only. f = +64.1 mm.\
+C2: nD = 1.748, νD = 27.8. Glass: unmatched extra dense flint. f = −22.3 mm.
+
+Together these elements are 34.4 mm thick, 0.537 of the focal length. The thickness lets the beam contract between the converging front face, r6, and the diverging rear face, r8. The rear radius is only 14.8 mm. Because the beam is narrow there, r8 takes away less convergence than its curvature suggests, while it contributes in full to flattening the field. The index step at the cemented face is 0.097.
+
+### D1 + D2 — Cemented Back Part
+
+D1: nD = 1.572, νD = 57.7. Glass: S-BAL11 class (Ohara), as a dispersion match only. f = −43.8 mm.\
+D2: nD = 1.744, νD = 44.7. Glass: S-LAM2 class (Ohara), as a dispersion match only. f = +19.6 mm.
+
+D1 is a thin negative meniscus in the lowest-index glass of the lens. D2 is a thick plano-convex element in a high-index glass and supplies the positive power of the back part. The cemented face r10 has a radius of 14.5 mm and is drawn almost to a hemisphere. The flat rear face, r11, is the last surface before the image.
+
+## The Air Lens Between r8 and r9
+
+The patent describes the space between the meniscus and the back part as an "air lens" for correcting field curvature and astigmatism. Its front boundary, r8, is much more strongly curved than its rear boundary, r9: 14.8 mm against 38.4 mm.
+
+The contributions to the Petzval sum show the effect. The front part adds 0.00569 per mm and the back part 0.01379 per mm, while the meniscus subtracts 0.01753 per mm. The remainder is 0.00195 per mm, a Petzval radius of about 514 mm, or eight times the focal length.
+
+## Glass Identification and Selection
+
+| Elements | nD | νD | Dispersion data used | Role |
+| --- | ---: | ---: | --- | --- |
+| A | 1.717 | 47.9 | S-LAM3 (Ohara) | High-index positive |
+| B1 | 1.691 | 54.8 | S-LAL9 (Ohara) | High-index positive |
+| B2, C2 | 1.748 | 27.8 | Printed values only | Extra dense flint negative |
+| C1 | 1.651 | 58.6 | S-LAL7 (Ohara) | High-index positive |
+| D1 | 1.572 | 57.7 | S-BAL11 (Ohara) | Crown negative |
+| D2 | 1.744 | 44.7 | S-LAM2 (Ohara) | High-index positive |
+
+The patent points to the glass catalogue of Chance Brothers. It recommends that maker's "Special Barium Crown" and "Special Barium Flint", which it calls rare earth oxide glasses, for the positive elements, and extra dense flint for the negative elements of the front part and the meniscus. It gives no type names for the example itself.
+
+The modern Ohara names in the table do not identify the glass Wray used. They supply only the variation of index with wavelength, and the printed index at the D line is kept. Each agrees with the printed pair within 0.0005 in index and 0.1 in Abbe number. No glass in the catalogues checked matches 1.748 / 27.8, so B2 and C2 use the printed values alone. The patent gives no partial dispersions, and no claim about secondary colour is made.
+
+## Focus Mechanism
+
+The lens has one working distance. The patent corrects it for a subject 15.8 times the size of the image and places the image 0.036 of the focal length behind r11, which is 2.304 mm at this scale. It describes no focusing movement. A collector's description of a surviving 64mm f/0.71 mentions an aperture ring but no focus ring.
+
+The patent does not print the distance to the subject. At 15.8:1 it is calculated as 1070.95 mm from the first surface, or 1.175 m from subject to image. The printed image distance and the printed ratio agree within rounding: exactly 15.8:1 calls for 2.330 mm, which also rounds to 0.036 of the focal length.
+
+There is no infinity setting. Parallel light would come to a focus 1.7 mm inside the rear element, where no film can be placed.
+
+## Aperture at the Working Distance
+
+The site sizes the iris for parallel light, so the beam drawn here is narrower than the patent's f/0.74 beam at the working ratio. At f/0.74 the drawn iris has a radius of 8.6 mm and accepts a beam 66.5 mm wide at the first surface. The printed aperture at 15.8:1 corresponds to a beam about 87 mm wide and an iris radius of about 11.7 mm. In terms of the cone of light reaching the image, the drawn beam works at about f/1.02 and the patent's full beam at about f/0.78. The clear diameters in the model are large enough to pass the full axial beam.
+
+## Conditional Expressions
+
+The patent states its conditions in words. The example meets all of them. Lengths are in units of the focal length.
+
+| Condition | Requirement | Example |
+| --- | --- | ---: |
+| Relative aperture | f/1.0 or larger | f/0.74 |
+| Index of B1 below that of B2 | at least 0.04 | 0.057 |
+| Index of C1 below that of C2 | at least 0.04 | 0.097 |
+| Axial thickness of the front part | greater than 0.35 | 0.541 |
+| Axial thickness of the meniscus | greater than 0.4 | 0.537 |
+| Axial thickness of the back part | greater than 0.35 | 0.394 |
+| Distance from r11 to the image | not more than 0.1 | 0.036 |
+| Radius of r11 | preferably greater than 3 | plane |
+| r8 divided by lc | 0.33 to 0.5 | 0.412 |
+| hi divided by ho | less than 0.4 | 0.311 |
+| r9 divided by lv | 0.67 to 2.0 | 1.352 |
+| Positive elements A, B1, C1 and D2 | index at least 1.65, V at least 40 | lowest 1.651 and 44.7 |
+| Negative elements B2 and C2 | index at least 1.65, V below 35 | 1.748 and 27.8 |
+
+Here lc and lv are the distances from r8 and r9 to the point where a paraxial ray from the subject, after leaving r8, would cross the axis. The patent prints lc = 0.5633 and lv = 0.444. The heights hi and ho are those of the same ray at r8 and at r1.
+
+## Production Lens
+
+DeltaLenses dates production from 1951, the year of Wynne's paper. It lists an aperture range of f/0.71 to f/2 and a diaphragm of 12 blades, and describes the lens as made for photographing X-ray and cathode-ray screens, including mass screening for tuberculosis. It says that later versions in other mounts served industrial uses.
+
+The sources differ on film size. DeltaLenses connects the 16:1 marking with 16 mm film, while the title of Wynne's paper names 35 mm film. The patent gives neither an image size nor a field angle, so no film format is assigned here.
+
+## Sources
+
+- [GB 696,902 A](https://patents.google.com/patent/GB696902A/en), *Improvements relating to Optical Lenses*: text, tables on pages 2 and 4, claims and drawing.
+- C. G. Wynne, ["A new form of f/0.71 lens for 35 mm cine-radiography"](https://iopscience.iop.org/article/10.1088/0950-7671/28/6/303), *Journal of Scientific Instruments* 28, 172 (1951). Only the abstract was read.
+- [DeltaLenses, Wray Reducing 64mm f/0.71](https://deltalenses.com/product/wray-reducing-64-0-71/): elements and groups, aperture range, blades, production date, marking and use.
+- [PhotonsToPhotos, GB 696,902 example](https://www.photonstophotos.net/GeneralTopics/Lenses/OpticalBench/Data/GB0696902_Example01P.txt): association of the patent example with the Wray 64mm lens.
+- [Collectors Weekly, Wray London 64mm f/0.71](https://www.collectorsweekly.com/stories/153147-wray-london-reduction-64mm-f-0-71-lens): an owner's description of the lens.
