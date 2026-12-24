@@ -61,8 +61,11 @@ The cutaway in the advertisement is marked as an 11-inch f/5.4, so it is not a s
 - **Name and identity:** the lens carried its patent focal length of 305 mm as its name. It is now named as Ross sold it, 12 in f/6.8. The marketed focal length is 304.8 mm and the design value 305 mm.
 - **f-stops:** the list ran to f/32 without a source. It now ends at f/16.
 - **Cemented groups:** C1 (R1–R4) and C2 (R5–R7) are marked on the elements and on the diagram.
-- **Glass:** L1 and L2 carry F3 and BAK1 as spectral proxies. At sodium D the catalog glasses differ from the printed pairs by +0.0004 and −0.06 for F3, and by −0.0009 and −0.02 for BAK1. L3, L4 and L5 have no catalog glass within 0.002 in index and 0.3 in Abbe number and are marked as unmatched.
+- **Glass:** L1 and L2 carry F3 and BAK1 as spectral proxies. At sodium D the catalog glasses differ from the printed pairs by +0.0004 and −0.06 for F3, and by −0.0009 and −0.02 for BAK1. L3, L4 and L5 are marked as unmatched.
 - **Patent figures:** the lens letters A–E now label the elements on the diagram.
+- **2026-12-24 review:**
+  - **Glass text:** this log and the analysis said that no catalog glass comes close to L3, L4 or L5. That was wrong for L4. SK1 (Sumita) is −0.0016 in nD and −0.30 in νD from the printed pair, and the discontinued BACD1 (Hoya) is −0.0016 and −0.16. The text now names both. No catalog glass was found within 0.002 and 0.3 of L3 or L5.
+  - **Glass labels:** unchanged. With the present labels the indices at G′ come out as 1.6343, 1.5860, 1.5966, 1.6256 and 1.5333, as printed for all five elements, and the G′ focus lies 0.80 mm in front of the D focus. The printed indices give 0.78 mm. The nearest catalog curves for L3, L4 and L5 (FL57, SK1 and KF5) would move it to 1.15 mm.
 
 No radius, thickness, air space, index or Abbe number was changed. The image plane is also unchanged.
 
@@ -71,5 +74,5 @@ No radius, thickness, air space, index or Abbe number was changed. The image pla
 - Why the glass is 2.4 mm longer than the overall length Ross advertised is not known. The advertised figure may belong to a later or slightly different version, or it may be measured in another way.
 - The smallest aperture, number of iris blades, filter size and closest focusing distance of the 12-inch f/6.8 are not documented in a source that could be read. The Science Museum Group gives [f/5.4–32](https://collection.sciencemuseumgroup.org.uk/objects/co8204593/ross-telecentric-lens) for an 11-inch lens of the faster series, which is not evidence for this one.
 - No Ross section drawing of the 12-inch f/6.8 was found.
-- The glass makers and glass types are not named. The full dispersion curves of L3, L4 and L5 are unknown, so their colour behaviour is estimated from the Abbe number.
+- The glass makers and glass types are not named. The full dispersion curves of L3, L4 and L5 are unknown, so their colour behaviour is estimated from the Abbe number. The estimate agrees with the printed G′ indices to four decimals.
 - The year of the _British Journal Almanac_ volume with the advertisement is not established.

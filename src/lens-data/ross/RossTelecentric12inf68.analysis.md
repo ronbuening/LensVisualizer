@@ -77,15 +77,17 @@ The last element is a low-index positive lens 16.0 mm thick, the thickest in the
 
 The patent gives indices for the D line and the G′ line together with ν. It names no glass maker and no glass types. The D indices are taken as sodium D, 589.3 nm.
 
-| Element |     nD |    nG′ |   νD | Catalog glass                 |
-| ------- | -----: | -----: | ---: | ----------------------------- |
-| L1 (A)  | 1.6124 | 1.6343 | 37.0 | F3 (Sumita), proxy            |
-| L2 (B)  | 1.5733 | 1.5860 | 57.5 | BAK1 (Sumita), proxy          |
-| L3 (C)  | 1.5781 | 1.5966 | 41.0 | No close modern catalog glass |
-| L4 (D)  | 1.6118 | 1.6256 | 56.8 | No close modern catalog glass |
-| L5 (E)  | 1.5202 | 1.5333 | 51.3 | No close modern catalog glass |
+| Element |     nD |    nG′ |   νD | Catalog glass                  |
+| ------- | -----: | -----: | ---: | ------------------------------ |
+| L1 (A)  | 1.6124 | 1.6343 | 37.0 | F3 (Sumita), proxy             |
+| L2 (B)  | 1.5733 | 1.5860 | 57.5 | BAK1 (Sumita), proxy           |
+| L3 (C)  | 1.5781 | 1.5966 | 41.0 | Unmatched                      |
+| L4 (D)  | 1.6118 | 1.6256 | 56.8 | Unmatched; SK1 type is nearest |
+| L5 (E)  | 1.5202 | 1.5333 | 51.3 | Unmatched                      |
 
 The two proxies supply only the shape of the dispersion curve, and the printed index is kept. F3 differs from the printed pair by +0.0004 in nD and −0.06 in νD, and BAK1 by −0.0009 and −0.02. Shifted to the printed D index, both curves give the printed G′ index to four decimals. The labels do not identify the glass Ross used. The other three elements are traced from their index and Abbe number alone.
+
+The dispersion estimated in that way for L3, L4 and L5 also gives their printed G′ indices to four decimals. The nearest catalog glasses for L4 are of the SK1 type: SK1 (Sumita) and the discontinued BACD1 (Hoya) are both 0.0016 lower in nD, and 0.30 and 0.16 lower in νD. No catalog glass was found within 0.002 in nD and 0.3 in νD of L3 or L5.
 
 The back group pairs a high-index negative element with a low-index positive one. Camera-wiki reports a 1922 lecture by R. S. Clay that connected the design with cemented groups made from glasses of different index, newly available from Schott in Jena.
 
