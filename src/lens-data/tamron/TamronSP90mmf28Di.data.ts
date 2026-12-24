@@ -85,7 +85,7 @@ const LENS_DATA = {
     errata: [
       {
         status: "unresolved",
-        note: "Table 1 prints R4 as −92.2729 mm (Rn1) where the prescription prints −90.2962. Only −92.2729 gives the table's first-group focal length (51.173 mm) and its Rn1/Rn2 ratio (−1.121), but it takes the whole lens from f = 92.56 to 92.25 mm against the stated 92.74. The fourth group also traces to 81.24 mm against the stated 81.567, so a second value in surfaces 17–19 is wrong, and no single digit there repairs both. The prescription's values are kept.",
+        note: "Table 1 prints R4 as −92.2729 mm (Rn1) where the prescription prints −90.2962. Only −92.2729 gives the table's first-group focal length (51.173 mm) and its (Rn1 − Rn2)/(Rn1 + Rn2) value (−1.121), but it takes the whole lens from f = 92.56 to 92.25 mm against the stated 92.74. The fourth group also traces to 81.24 mm against the stated 81.567, so a second value in surfaces 17–19 is wrong, and no single digit there repairs both. The prescription's values are kept.",
       },
     ],
   },

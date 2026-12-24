@@ -99,7 +99,9 @@ replaces the 2026-11-03 re-solve, which had left f and TL unreconciled.
 | 587.56 nm axial focus against the plane, axis / 0.5 / full aperture | 0 / +0.01 / 0 (Fig. 4) | −0.065 / −0.065 / −0.125 | +0.023 / +0.032 / +0.003 |
 
 Evidence kinds: `source-summary` (TL and f) and `aberration-figure` (Fig. 4). Each other spacing was shortened by the
-same 0.36 mm in turn: none returns f = 28.84 (the nearest gives 28.888). f1 traces to 58.393 against the printed 58.33
+same 0.36 mm in turn: only D11 returns f = 28.846, because it is the other half of the same air space across the stop;
+the rest give 28.888 or more. D11 is printed for both focus states and its 0.47 mm change equals the stated X2 − X1, so
+the transposed digits are d10's. f1 traces to 58.393 against the printed 58.33
 either way.
 
 | Field | Before | After | Justification |
@@ -107,7 +109,7 @@ either way.
 | S10 `d` | 3.84 | 3.48 | Corrected misprint, `source.errata` |
 | D11, close | 3.354995 | 3.36 | Printed value restored |
 | D21, infinity / close | 18.144592 / 20.236636 | 18.21 / 20.28 | Printed values restored |
-| `focus.closeFocusM` | 0.5011 | 0.5008 | 428.00 mm + 72.79 mm track |
+| `focus.closeFocusM` | 0.5011 | 0.5074 | Where the printed row is paraxially in focus; the printed D0 puts it at 0.5008 |
 | `focalLengthMm.design` | 28.942108 | 28.846342 | Follows d10 |
 
 - Both rows are within the 10-depth limit, so neither is re-solved.

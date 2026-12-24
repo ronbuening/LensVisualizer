@@ -235,7 +235,7 @@ const LENS_DATA = {
 
   /* ── Focus configuration ── */
   focus: {
-    closeFocusM: 0.4922,
+    closeFocusM: 0.4903,
     description:
       "Source near station: ZD0=430 mm from the first surface. All lenses and stop move together. ZD18, the last lens to the image, grows from 18.40 to 20.33 mm as printed, which puts the near station 49.22 cm from object to image.",
     // (moved from publishedStations) The close-focus row is source-tabulated.

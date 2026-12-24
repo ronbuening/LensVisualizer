@@ -89,7 +89,7 @@ const LENS_DATA = {
         printed: 3.84,
         applied: 3.48,
         evidence: ["source-summary", "aberration-figure"],
-        note: "Transposed digits. As printed the rows sum to 71.55 mm against the stated TL 71.19 mm and give f = 28.942 mm against 28.84 mm. With 3.48 they give 71.19 and 28.846 mm, and no other spacing shortened by the same 0.36 mm restores f. Fig. 4 plots the 587.56 nm axial focus within 0.02 mm of the image plane over the whole aperture, where the printed value puts it 0.06–0.13 mm in front.",
+        note: "Transposed digits. As printed the rows sum to 71.55 mm against the stated TL 71.19 mm and give f = 28.942 mm against 28.84 mm. With 3.48 they give 71.19 and 28.846 mm, and no spacing outside this air gap shortened by the same 0.36 mm restores f (D11, the other half of the gap, is printed for both focus states and its change matches the stated travel). Fig. 4 plots the 587.56 nm axial focus within 0.02 mm of the image plane over the whole aperture, where the printed value puts it 0.06–0.13 mm in front.",
       },
     ],
   },
@@ -364,7 +364,7 @@ const LENS_DATA = {
   ],
 
   focus: {
-    closeFocusM: 0.5008,
+    closeFocusM: 0.5074,
     description:
       "PUBLISHED double-floating endpoints: G1 and G2 move independently toward the object; " +
       "D11 3.83→3.36 mm and BF 18.21→20.28 mm at the printed D0 = 428.00 mm, 0.5008 m from object to image.",

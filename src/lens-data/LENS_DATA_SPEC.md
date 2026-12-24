@@ -1253,8 +1253,8 @@ focus: {
   in the surface table). Where the source prints a distance without defining its reference, declare it only when the
   audit below reports `consistent`, meaning the other reference fails or is impossible, and say in `source` that the
   conjugate audit identified the reference. On a re-solved near row the audit agrees with whichever reading the re-solve
-  used, so make this test on the source's printed focus gaps. Other states in the same source table then take that
-  reference. Leave the state undeclared when the source's stated reference and the audit disagree, unless the
+  used, so make this test on the source's printed focus gaps, with the printed or the re-solved back focus. Other states
+  in the same source table then take that reference. Leave the state undeclared when the source's stated reference and the audit disagree, unless the
   maintainer has ruled on that source; then declare the ruled reference and say in `source` what the table states and
   why it is not followed.
   Ruled so far: the Sony `d0` object rows of the FE 12-24mm F2.8 GM, FE 20-70mm F4 G, FE 70-200mm F2.8 GM II and
@@ -1335,7 +1335,7 @@ rounding.
 | Model artefact: a missing water medium, plate, or air the source omits | Fix the structure |
 | Source rounding, or an inconsistency no single value isolates | Re-solve the rows; published rows stay published |
 | Our own residual: solved cams, sampled stations, reconstructed close rows | Re-solve the rows |
-| Deliberate best-focus plane: the source evaluates at it (its own aberration plots, a stated convention), or the real-ray axial best focus (the audit's `bestFocusShiftMm`) lies within 10 depths of the plane at every station. The second ground does not hold where the source plots its own paraxial focus on the plane | Keep it, and say so in the header |
+| Deliberate best-focus plane: the source evaluates at it (its own aberration plots, a stated convention), or the real-ray axial best focus (the audit's `bestFocusShiftMm`) lies within 10 depths of the plane at every station. The second ground does not hold where a published near row then fails the conjugate audit | Keep it, and say so in the header |
 | A residual no rounding-sized gap change explains (focus drifting across a zoom against a claimed fixed image plane) | Keep the printed values, add an `unresolved` erratum, and queue the lens in Section G of `agent_docs/sd-audit-queue.md` |
 
 Re-solve air gaps only. Never change radii, glass, aspheres, plates or the image plane, and keep every gap above its

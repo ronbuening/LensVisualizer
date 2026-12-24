@@ -126,5 +126,6 @@ reading but is not counted. The grant JP7546909B2 repeats 1.62999.
 | L9 `glass` | J-PSKH8 equivalent | BACD15 (HOYA) | Exact nd/νd match |
 | ZD18, infinity / near | 18.469147 / 20.407945 | 18.40 / 20.33 | Printed values restored |
 
-- Residual: infinity −0.006 mm (1.3 depths), near row −0.009 mm at ZD0 = 430 mm. `closeFocusM` stays 0.4922 m.
+- Residual: infinity −0.006 mm (1.3 depths), near row −0.009 mm at ZD0 = 430 mm. `closeFocusM` 0.4922 → 0.4903 m, where the
+  printed row is paraxially in focus.
 - The ASP18 A6 reconstruction stays open.

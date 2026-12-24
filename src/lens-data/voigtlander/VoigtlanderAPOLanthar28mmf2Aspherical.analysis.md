@@ -15,7 +15,7 @@ The data file correlates Example 2 with the **VOIGTLÄNDER APO-LANTHAR 28mm f/2 
 2. The manufacturer gives a 74.0° angle of view; Example 2 gives a 37.02° half field, or 74.04° full field.
 3. Both sources specify 12 elements in 8 groups.
 4. The manufacturer identifies six anomalous-partial-dispersion elements, two double-sided aspherical elements, and a floating mechanism. Example 2 contains four aspherical surfaces on two elements, publishes $\Delta P_{gF}$ for every glass, and moves G1 and G2 independently during close focusing.
-5. The production VM lens focuses to 0.5 m. Example 2's printed D0 of 428.00 mm puts its close state 0.5008 m from object to image plane.
+5. The production VM lens focuses to 0.5 m. Example 2's printed D0 of 428.00 mm puts its close state 0.5008 m from object to image plane; the rounded spacings focus at 0.5074 m.
 6. The patent application was filed before the VM lens entered production; Cosina lists the VM release date as 2025-07-24.
 
 The VM scope is deliberate. Cosina's later Sony E- and Nikon Z-mount versions specify 0.28 m minimum focus and mount-optimized optics, whereas Example 2 provides a 0.5 m-class focus endpoint. A common published section drawing does not establish numerical identity across those variants.
@@ -171,7 +171,7 @@ The patent describes a two-unit floating focus system. G1 and G2 both move towar
 | D11, STO to S12 | 3.83 mm | 3.36 mm | −0.47 mm |
 | D21, S21A to image plane | 18.21 mm | 20.28 mm | +2.07 mm |
 
-Both states are in focus on the image plane once one misprint is corrected. Table 6 prints d10, the gap from L12r to the stop, as 3.84 mm; the digits are transposed and the value is 3.48 mm. As printed, the rows sum to 71.55 mm against the patent's stated total length of 71.19 mm, trace to 28.942 mm against the stated 28.84 mm, and leave infinity focus 0.065 mm in front of the image plane. With 3.48 mm they sum to 71.19 mm and trace to 28.846 mm, infinity focus lies 0.023 mm behind the plane, and the close state 0.030 mm behind it, both within the rounding of two-decimal spacings. No other gap or thickness shortened by the same 0.36 mm restores the focal length. The patent's Fig. 4 agrees: its 587.56 nm spherical-aberration curve stays within 0.02 mm of the plane across the aperture.
+Both states are in focus on the image plane once one misprint is corrected. Table 6 prints d10, the gap from L12r to the stop, as 3.84 mm; the digits are transposed and the value is 3.48 mm. As printed, the rows sum to 71.55 mm against the patent's stated total length of 71.19 mm, trace to 28.942 mm against the stated 28.84 mm, and leave infinity focus 0.065 mm in front of the image plane. With 3.48 mm they sum to 71.19 mm and trace to 28.846 mm, infinity focus lies 0.023 mm behind the plane, and the close state 0.030 mm behind it, both within the rounding of two-decimal spacings. No other gap or thickness shortened by the same 0.36 mm restores the focal length, except D11, the other half of the same air space across the stop. D11 is printed for both focus states and its change matches the patent's stated travel, so the slip is in d10. The patent's Fig. 4 agrees: its 587.56 nm spherical-aberration curve stays within 0.02 mm of the plane across the aperture.
 
 The printed spacings encode 1.60 mm forward travel for G1 and 2.07 mm for G2, matching the patent summary values $X_1=1.61$ mm and $X_2=2.08$ mm to rounding.
 

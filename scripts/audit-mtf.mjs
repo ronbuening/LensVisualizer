@@ -34,6 +34,7 @@ import {
   assessMtfSupport,
   collectMtfSpectralBlockers,
   computeMtf,
+  MAX_SEARCH_SHIFT_MM,
   resolveMtfGeometry,
 } from "../src/optics/mtf.js";
 import { mtfImagePlaneOffset } from "../src/optics/mtf.js";
@@ -49,8 +50,6 @@ const list = process.argv.includes("--list");
 const limit = Number(process.argv.find((arg) => arg.startsWith("--limit="))?.slice(8) ?? Infinity);
 const focusCensus = process.argv.includes("--focus");
 const minDepths = Number(process.argv.find((arg) => arg.startsWith("--min-depths="))?.slice(13) ?? NaN);
-/** Reach of the axial best-focus search (`MAX_SEARCH_SHIFT_MM` in mtfFocus.ts); a plane further off has no usable optimum. */
-const BEST_FOCUS_REACH_MM = 10;
 /** The authored plane keeps the field census tied to the lens data as written. */
 const FIELD_FOCUS = "design";
 const requestedGrid = Number(process.argv.find((arg) => arg.startsWith("--grid="))?.slice(7) ?? 32);
@@ -303,7 +302,7 @@ function focusStations(data, file, L) {
     if (!offset) continue;
     const depths = (10 * Math.abs(offset.offsetMm)) / offset.limitMm;
     if (Number.isFinite(minDepths) ? depths <= minDepths : !offset.inconsistent) continue;
-    const searchable = assessed.available && Math.abs(offset.offsetMm) <= BEST_FOCUS_REACH_MM;
+    const searchable = assessed.available && Math.abs(offset.offsetMm) <= MAX_SEARCH_SHIFT_MM;
     const best = searchable ? (computeMtf(request, options).focus?.bestAxialShiftMm ?? null) : null;
     const label = focusLabelDistanceM(1, L, zoomT);
     rows.push({
