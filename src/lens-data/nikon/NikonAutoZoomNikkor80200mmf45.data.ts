@@ -299,9 +299,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 80, label: "80 mm" },
-      { focalLengthMm: 126.4 },
-      { focalLengthMm: 200.3, label: "200 mm" },
+      { focalLengthMm: 80, label: "80 mm", published: true },
+      { focalLengthMm: 126.4, published: false }, // Plotted in the patent, but its gaps are solved.
+      { focalLengthMm: 200.3, label: "200 mm", published: true },
     ],
     apertureModel: "fixed-iris",
   },

@@ -263,7 +263,12 @@ const LENS_DATA = {
   ],
 
   zoom: {
-    stations: [{ focalLengthMm: 10, label: "Wide" }, { focalLengthMm: 20 }, { focalLengthMm: 40, label: "Tele" }],
+    // The patent's one table is the intermediate state; wide and tele are solved.
+    stations: [
+      { focalLengthMm: 10, label: "Wide", published: false },
+      { focalLengthMm: 20, published: true },
+      { focalLengthMm: 40, label: "Tele", published: false },
+    ],
     apertureModel: "fixed-iris",
   },
 
