@@ -56,7 +56,7 @@ The link to the 150-600mm Contemporary is strong. After fitting scale and axial 
 
 Sigma lists 20 elements in 14 groups, one FLD and three SLD elements, nine rounded blades, f/22, 2.8 m, 1:4.9, a 95 mm filter, and Sigma SA, Canon EF and Nikon F mounts. Its section marks the FLD and SLD positions that the printed glass values indicate. The calculated magnification at 2.80 m is 0.2037×, or 1:4.91. [Sigma specifications](https://www.sigma-global.com/en/lenses/c015_150_600_5_63/)
 
-Ogasawara and Fujita spoke for Sigma in an interview published May 20, 2015. They describe the Contemporary's fourth group as the focusing group, its stabilizer in the second group and the added G2a. All three agree with the patent. [Digital Camera Watch interview](https://dc.watch.impress.co.jp/docs/news/interview_dcm/702149.html)
+Ogasawara, Fujita and other Sigma designers spoke in an interview published May 20, 2015. They describe the Contemporary's fourth group as the focusing group, its stabilizer in the second group and the added G2a. All three agree with the patent. [Digital Camera Watch interview](https://dc.watch.impress.co.jp/docs/news/interview_dcm/702149.html)
 
 Release dates in Japan are March 19, 2015 for Canon and May 29, 2015 for Sigma and Nikon. [Canon release](https://dc.watch.impress.co.jp/docs/news/690431.html) · [Sigma and Nikon release](https://dc.watch.impress.co.jp/docs/news/703262.html)
 

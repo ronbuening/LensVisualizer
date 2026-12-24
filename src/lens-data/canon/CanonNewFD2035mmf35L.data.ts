@@ -165,6 +165,8 @@ const LENS_DATA = {
       indexReference: "d",
       focalLengthMm: 56.91,
       glass: "S-FPL51 (Ohara equivalent)",
+      apd: "inferred",
+      apdNote: "Inferred from the printed index and Abbe number; Canon names no special glass for this lens.",
       role: "Very low-dispersion positive lens, concave to the subject. Its strong rear surface supplies its power.",
     },
     {

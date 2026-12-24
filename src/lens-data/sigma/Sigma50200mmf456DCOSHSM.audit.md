@@ -82,7 +82,7 @@ Sigma's specifications supply the mounts, 14/10 construction, 1.1 m minimum focu
 - The radii, spacings and glass values were already exact and did not change.
 - The clear radii had been estimated from Sigma's drawing and the surface geometry. They now follow Fig. 1, with flats at S8, S9, S22 and S23.
 - The printed near spacings had been left out. They are now included at all three printed zoom positions.
-- The zoom range had 201 calculated positions. It now has 20, with the three printed rows kept exactly.
+- The zoom range had 201 positions, 198 of them calculated. It now has 20, with the three printed rows kept exactly.
 - The image circle is 29 mm, from the 14.5 mm image height on the patent's plots.
 - The name, element forms, roles, focal lengths, cemented pairs, group labels, authors, mounts, diaphragm blades and smallest aperture were completed from the patent and Sigma's specifications.
 
