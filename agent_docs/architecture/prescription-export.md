@@ -1,9 +1,35 @@
-# Prescription Export Formats
+# Prescription Export
 
-How a published position of a lens translates into Zemax `.zmx`, CODE V `.seq`, OSLO `.len` and CSV. Reference for
-`PRESCRIPTION_EXPORT_PLAN.md`; stage E2 turns it into `agent_docs/architecture/prescription-export.md`.
+Read this for the export link and dialog on lens pages, and for how a published position of a lens translates into Zemax
+`.zmx`, CODE V `.seq`, OSLO `.len` and CSV. Open work is in `PRESCRIPTION_EXPORT_PLAN.md`.
 
-Complete files: `agent_docs/prescription-export/samples/`. Code: `src/optics/export/`, one module per format.
+Complete files: `agent_docs/prescription-export/samples/`. Writers: `src/optics/export/`, one module per format, behind
+`src/optics/prescriptionExport.ts`. Check them with `npm run audit:prescription-export`.
+
+## Interface
+
+| Module | Role |
+| --- | --- |
+| `controls/DiagramHeader.tsx` | The `export ↓` link in the lens title row, shown when `onOpenExport` is passed |
+| `layout/LensDiagramPanel.tsx` | Holds whether the dialog is open and renders it; `showExport={false}` removes both (the lens builder) |
+| `display/export/PrescriptionExportDialog.tsx` | The dialog, centred on a wide screen and a bottom sheet below 900 px |
+| `display/export/usePrescriptionExport.ts` | The choices and the files they stand for; `packDownload` makes the download |
+| `display/export/exportText.ts` | Words for formats, positions, refusal codes and note codes |
+| `src/utils/storedZip.ts`, `src/utils/downloadBlob.ts` | Zip without compression or a dependency; hand a file to the reader |
+
+- The title row is the only per-lens row on desktop, on phones and in both comparison panes. Each pane exports its own
+  lens, with its mounted teleconverter. The top bar knows only the lens key, and the phone's button row has no room.
+- `DiagramHeader` is memoized: pass it a stable opener, never a slider value.
+- Sensor glass a reader puts behind the lens is not part of the source, so the panel exports the lens without it and the
+  dialog says so.
+- The writers load with `import()` when the dialog opens. File text is English on every page; the dialog words the codes.
+- The slider positions only choose which published position comes first. It can differ from the screen, so the menu names
+  it. The stop and the aberration-control ring on screen do not reach a file.
+- One file downloads as it is and several as a zip. Lens files have no text type, because some phones rename a
+  `text/plain` `.zmx` to `.txt`.
+- The dialog keeps Escape to itself. The analysis drawer and the diagram's zoom mode listen for it on the document.
+- Every lens format says it has not been checked in its program. Remove a program's `unchecked` text in
+  `exportText.ts` only after a file has been opened there.
 
 ## Rules For Every Lens Format
 

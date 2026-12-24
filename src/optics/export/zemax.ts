@@ -1,7 +1,7 @@
 /**
  * Zemax writer — an export model as OpticStudio `.zmx` text.
  *
- * Syntax and its evidence: agent_docs/prescription-export-formats.md, "Zemax `.zmx`".
+ * Syntax and its evidence: agent_docs/architecture/prescription-export.md, "Zemax `.zmx`".
  */
 
 import type { ExportMedium, ExportModel, ExportSurface } from "./exportTypes.js";
