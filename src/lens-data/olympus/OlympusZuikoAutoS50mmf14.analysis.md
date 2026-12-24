@@ -45,7 +45,7 @@ The design achieves f/1.4 maximum aperture over a 46° full field (2ω ≈ 46°,
 
 This is characteristic of the era and design philosophy. In 1975, aspherical surfaces were extremely expensive to manufacture — precision glass molding (PGM) technology for consumer optics was still in its infancy in Japan, and hand-polished aspherics were reserved for ultra-premium designs. Nakagawa's approach instead relies on careful glass selection and the judicious balancing of surface curvatures to control aberrations, particularly the coma flare and chromatic spherical aberration that the patent identifies as the primary design challenges.
 
-The all-spherical construction has a practical consequence: each surface can be ground and polished on conventional optical machinery, keeping manufacturing costs manageable for a consumer lens. The seven-element configuration provides sufficient degrees of freedom (thirteen surface curvatures, six center thicknesses, six air spacings, and seven glass types) to achieve the f/1.4 aperture with acceptable aberration correction across the field.
+The all-spherical construction has a practical consequence: each surface can be ground and polished on conventional optical machinery, keeping manufacturing costs manageable for a consumer lens. The seven-element configuration provides sufficient degrees of freedom (thirteen surface curvatures, six center thicknesses, six air spacings, and six glass types) to achieve the f/1.4 aperture with acceptable aberration correction across the field.
 
 ---
 
@@ -155,7 +155,7 @@ The relatively low refractive index of L3's glass (1.5814) compared to L1 and L2
 
 **Shape:** Biconcave. R₇ = −0.2984 (strongly concave front, center of curvature to the left) and R₈ = +15.8469 (nearly flat rear → junction surface with L5). The junction radius is so long that this element is very nearly plano-concave, with essentially all its power concentrated in the front surface.
 
-**Glass:** nd = 1.7552, νd = 27.5. Six-digit code 755-275. This is a dense flint glass: Schott SF4 (nd = 1.75520, νd = 27.53) or OHARA S-TIH4. Confidence: exact match. The high dispersion (low νd) provides the chromatic correction counterbalance within the cemented doublet.
+**Glass:** nd = 1.7552, νd = 27.5. Six-digit code 755-275. This is a dense flint glass. The data file uses Schott SF4 (nd = 1.75520, νd = 27.58) as its catalog equivalent; the production supplier is not known. The high dispersion (low νd) provides the chromatic correction counterbalance within the cemented doublet.
 
 **Optical role:** L4 is the thin (d₇ = 0.0193, ≈ 1.0 mm scaled), strongly negative flint component of the rear cemented doublet. Its front surface r₇ is one of the steepest in the system and is paired with r₆ across the central air gap — together, these two surfaces form the "waist" of the Double Gauss where the beam diameter is smallest and where aberration balancing is most critical. The patent specifically discusses this surface in condition (1): the radius |r₇| must be slightly larger than r₆ (by up to 10%) to prevent coma flare while maintaining spherical aberration control.
 
@@ -175,7 +175,7 @@ The nearly flat cemented junction (R₈ = +15.8469, ≈ 792 mm scaled) means the
 
 **Shape:** Positive meniscus, concave toward the object. Both surfaces have negative R (R₁₀ = −1.0617 and R₁₁ = −0.4676), with the rear surface significantly steeper, producing net positive power.
 
-**Glass:** nd = 1.8061, νd = 40.9. Six-digit code 806-409. This matches the dense lanthanum flint family: Schott LaSF3 (nd = 1.80610, νd = 40.93) or its HOYA equivalent NBFD3. Confidence: exact match. This is the highest refractive index glass in the design.
+**Glass:** nd = 1.8061, νd = 40.9. Six-digit code 806-409. This is a dense lanthanum flint. The data file uses the discontinued OHARA LAH53 (nd = 1.80610, νd = 40.95) as its catalog equivalent; the production supplier is not known. This is the highest refractive index glass in the design.
 
 **Note on glass composition:** Early production copies of the Zuiko 50mm f/1.4 (particularly the silver-nose generation) are confirmed to be measurably radioactive, indicating the use of thorium-doped optical glass in at least one element. Thorium oxide (ThO₂) was used by glass manufacturers in this era to achieve high refractive index with moderate dispersion. User reports and Geiger counter measurements indicate the radioactive element is toward the rear of the lens, which is consistent with L6 being the thorium-doped element — its high refractive index (nd = 1.8061) matches the profile of thoriated lanthanum glasses. However, this attribution is based on refractive index inference rather than confirmed materials data, and the specific element cannot be definitively identified from the patent alone. The characteristic yellow-brown discoloration that develops in thorium glass over decades is reversible through extended UV exposure.
 
@@ -195,16 +195,16 @@ The rear surface r₁₁ is constrained by condition (3): 0.4f < |r₁₁| < 0.4
 
 ## 5. Glass Selection Strategy
 
-The design uses four distinct glass types across seven elements:
+The design uses six distinct glass types across seven elements:
 
 | Glass | Used in | nd | νd | Six-digit code | Catalog match |
 |:--|:--|--:|--:|:--|:--|
 | SK16-type | L1 | 1.6204 | 60.3 | 620-603 | Schott SK16 / HOYA BACD5 — exact |
 | LaK-type A | L2, L7 | 1.6935 | 50.8 | 694508 | No exact coefficient-backed current catalog match (likely discontinued OHARA or HOYA formulation) |
 | PBL25 | L3 | 1.5814 | 40.8 | 581408 | OHARA PBL25 — coefficient-backed match |
-| SF4-type | L4 | 1.7552 | 27.5 | 755-275 | Schott SF4 / OHARA S-TIH4 — exact |
+| SF4-type | L4 | 1.7552 | 27.5 | 755-275 | Schott SF4 — catalog equivalent, νd within 0.08 |
 | LAC13 | L5 | 1.6935 | 53.3 | 694533 | HOYA LAC13 — coefficient-backed match |
-| LaSF3-type | L6 | 1.8061 | 40.9 | 806-409 | Schott LaSF3 / HOYA NBFD3 — exact |
+| LAH53 | L6 | 1.8061 | 40.9 | 806-409 | OHARA LAH53 (discontinued) — catalog equivalent, νd within 0.05 |
 
 A notable feature is the use of two glasses with identical refractive index (nd = 1.6935) but different Abbe numbers (50.8 for L2/L7 vs. 53.3 for L5). This is unusual and intentional: by keeping the nd identical, these elements produce identical monochromatic refraction at any given surface curvature, but differ in their chromatic contributions. This allows the designer to fine-tune chromatic correction independently of monochromatic aberration balance — effectively decoupling the two optimization problems at the glass-selection level.
 

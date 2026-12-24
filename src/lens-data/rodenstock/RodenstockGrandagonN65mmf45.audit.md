@@ -24,3 +24,12 @@ Patent: DE 2444954 A1, Claim 4 / worked data set 4
 - The legacy Schott SF5 curve reproduces `1.677639 / 31.971`, so L2 now uses its full catalog curve.
 - Strict coverage rises by one surface. The other unresolved historical classes remain on their authored fallbacks;
   no source values or geometry changed.
+
+## 2026-12-24 — L6 glass label
+
+- L6 (printed nₑ 1.6113, νₑ 58.65) now names Sumita SK3: Δnₑ −0.00002, Δνₑ −0.03. It was `Unmatched` and traced from the
+  Abbe number; the nearby N-SK4 does not fit in index.
+- Axial colour against e: C′ moves from +0.089 to +0.098 mm and g from +0.082 to +0.087 mm near the axis; at full pupil C′
+  goes from −0.168 to −0.155 mm.
+- The patent's only figure is the section drawing, so there is no plot to check against. The label is a catalog
+  equivalent; the production supplier is not established.

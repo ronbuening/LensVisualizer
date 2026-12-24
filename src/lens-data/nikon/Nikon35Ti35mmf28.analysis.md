@@ -156,7 +156,7 @@ L3 is the optically dominant component: f₃ = +82.0 mm normalized (+28.69 mm at
 
 **Optical role:** The strongly concave front surface (S6) is the primary spherical-aberration corrector in the posterior half of the lens. Because this concave surface directly faces the stop, off-axis rays pass through it at moderate angles, limiting off-axis aberration generation. The surface shares the spherical-aberration correction duty with the L2 cemented surface (S4), allowing the correction load to be distributed. Patent condition (2), r₃₁/f₃ = −0.537, governs the balance between the front-surface curvature of L3 and the component's focal length.
 
-**Glass:** nd = 1.64831, νd = 33.8. Six-digit code 648338. This matches Ohara S-TIM22 (equivalent to Schott N-SF2 family: nd = 1.64769, νd = 33.82) within Δnd = +0.001 and Δνd = −0.02 — a very close match.
+**Glass:** nd = 1.64831, νd = 33.8. Six-digit code 648338. The dispersion curve is SUMITA SF12 (nd = 1.64831, νd = 33.77), which has the same index and an Abbe number 0.03 lower. Ohara S-TIM22 and Schott N-SF2 have nearly the same Abbe number, but their index is 0.0006 lower. The patent names no glass, so the production supplier is open.
 
 #### 4.4b L32 — Positive Biconvex (rear sub-element, cemented to L31)
 
@@ -262,7 +262,7 @@ The focusing helix advances the entire barrel toward the object, and the BFD inc
 | L1 | 1.69680 | 55.6 | 697556 | OHARA S-LAL14 | ≈0 | +0.1 | High |
 | L21 | 1.59507 | 35.5 | 595355 | No standard catalog match identified | — | — | Low |
 | L22 | 1.74443 | 49.5 | 744495 | No standard catalog match | — | — | Unidentified |
-| L31 | 1.64831 | 33.8 | 648338 | Ohara S-TIM22 / Schott N-SF2 equiv. (1.64769 / 33.82) | +0.001 | −0.02 | High |
+| L31 | 1.64831 | 33.8 | 648338 | SUMITA SF12 (1.64831 / 33.77) | ≈0 | +0.03 | High |
 | L32 | 1.84042 | 43.3 | 840433 | No standard catalog match | — | — | Unidentified |
 | L4 | 1.56883 | 56.0 | 569560 | Schott N-BAK4 (1.56883 / 56.04) | ≈0 | −0.04 | High |
 

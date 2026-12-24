@@ -72,3 +72,10 @@ Rim margins against the on-axis ray to the iris rim (`audit:aperture --raise`), 
 
 - Why the old value differed: close rows are beta = -0.25 proxies; 0.35 m is the old (production) value.
 - `catalog.closeFocusM.marketing` 0.35 m keeps the maker's figure; the focus readout names it beside the close-focus label where the two differ by more than 2 %.
+
+## 2026-12-24 — L10 glass label
+
+- Printed pair: 1.64831 / 33.8 (d line). New label row: SF12 (SUMITA), 1.64831 / 33.77, Δnd 0.00000, Δνd −0.03.
+- The previous label's row, H-ZF1 (CDGM), missed by Δnd −0.00062, Δνd +0.04. PgF changes from 0.5922 to 0.5887.
+- Axial colour at infinity: the g-line focus moves by 0.002 mm at most; F moves by −0.003 mm at the wide end and up to −0.009 mm at the tele end, C by +0.002 and +0.004 mm.
+- Figure 6 (PDF p. 5, Second Embodiment) draws one spherical-aberration curve and the sine condition, with no second wavelength, so the patent gives no colour check. The production supplier stays open.

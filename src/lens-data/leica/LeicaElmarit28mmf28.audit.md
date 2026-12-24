@@ -294,3 +294,17 @@ Open.
 ## 2026-11-10 — Metadata fill
 
 - `catalog.fNumber.design` = 2.8: `patents/US3591257.pdf` PDF p. 11 (col. 3, top), Example 3 table heading "Focal length=100; Field angle=±37°; Relative opening=f:2.8"; the claim 4 restatement (PDF p. 12) prints the same f:2.8. The stop's `nominalFNumber` 2.8 passes the 0.5% guard.
+
+## 2026-12-24 — L6 glass label
+
+- L6 (printed nₑ 1.72823, νₑ 37.85) now names the discontinued Schott BaSF51, whose row (code 724381) was added to the
+  catalog today: Δnₑ +0.000002, Δνₑ 0.00. This closes the open L6 item of the 2026-10-13 review. The previous label's
+  S-BAH28 misses by −0.00030 and −0.17, and its LaF10 class name did not fit the pair.
+- Axial colour against e: g moves from +0.050 to +0.062 mm near the axis and from +0.336 to +0.354 mm at full pupil; F′
+  moves by 0.004–0.006 mm and C′ by 0.002 mm or less.
+- Plot check, Fig. 3d (PDF page 5, 400 dpi). The three axial curves are not named; their shapes match the model's C′, e
+  and F′, and no g curve is drawn. Scaled to the e extreme (21.4 µm at 28 mm), the printed F′ extreme is about 15 µm
+  (model 14.2 with S-BAH28, 13.5 with BaSF51) and its zero lies at 0.963 of the aperture (0.948, 0.944); the printed C′
+  extreme is about 14 µm (16.4, 16.6). The two labels differ by at most 1.1 µm, about one drawn line width, and both miss
+  the printed C′ by about 2 µm, so the plot does not separate them. The printed pair decides.
+- The label is a catalog equivalent; the production supplier is not established.
