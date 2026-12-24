@@ -60,7 +60,7 @@ L11 supplies most of the converging power of G1. It is ordinary borosilicate cro
 ### L12 and L13 — Cemented Pair
 
 - L12, biconvex positive: nd = 1.51680, νd = 64.1. Glass equivalent: J-BK7A (Hikari). f = +152.49 mm.
-- L13, biconcave negative: nd = 1.80518, νd = 25.4. Glass equivalent: S-TIH6 (Ohara). f = −201.27 mm.
+- L13, biconcave negative: nd = 1.80518, νd = 25.4. Glass equivalent: S-TIH6 (OHARA). f = −201.27 mm.
 
 The pair has a focal length of only +587.18 mm. Its main task is to correct the colour and spherical aberration of the front group. The cemented face is weakly curved, with a radius of 272.793 mm, but the index step across it is large at 0.288. According to the patent, G1 corrects spherical aberration and astigmatism at the tele end in particular.
 
@@ -126,7 +126,7 @@ Table 1 gives the refractive index and Abbe number at the 587.6 nm d line. Twelv
 | Elements           | Catalog glass       |   $n_d$ | $\nu_d$ | Role                                 |
 | ------------------ | ------------------- | ------: | ------: | ------------------------------------ |
 | L11, L12, L31, L41 | J-BK7A (Hikari)     | 1.51680 |    64.1 | Main positive crown                  |
-| L13                | S-TIH6 (Ohara)      | 1.80518 |    25.4 | Flint in the front pair              |
+| L13                | S-TIH6 (OHARA)      | 1.80518 |    25.4 | Flint in the front pair              |
 | L21                | SF6 (Schott), close | 1.80458 |    25.5 | Flint in the second pair             |
 | L22                | J-SK16 (Hikari)     | 1.62041 |    60.3 | Negative dense crown                 |
 | L23                | J-LAK8 (Hikari)     | 1.71300 |    54.0 | Negative lanthanum crown             |

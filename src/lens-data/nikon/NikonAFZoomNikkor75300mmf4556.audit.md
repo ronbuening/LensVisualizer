@@ -40,7 +40,7 @@ With the iris fully open, the corner beam at 21.6 mm image height keeps about 69
 - **Height scale of the figure.** Fig. 1 is drawn to two scales. Along the axis, the drawn vertices agree with Table 1 within 0.06 mm RMS and 0.15 mm at worst. Heights are drawn about 5% smaller. The eleven most strongly curved faces give 4.5% on average, and the drawn image line gives 4.1% when its half-height is taken as the 21.6 mm image height.
 - **Drawn glass edges.** At that height scale the edges lie at 27.8 mm for L11, 27.1 and 26.8 mm for the front pair, 16.9 and 16.5 mm for L21 and L22, 14.5 mm for L23, 15.0 and 15.1 mm for G3, 15.0 to 15.2 mm for G4F, 15.0 mm for L44 and 15.6 mm for L45, each to about 0.25 mm.
 - **Rear face of L22.** The drawn curve ends at 14.5 mm, level with the edge of L23, and a flat runs from there to the edge of L22. The model has the same flat, from 14.5 to 15.7 mm. It takes no light at infinity, or at 1.5 m at either end of the zoom.
-- **Clear radii.** The model's clear radii lie 0.7 to 1.3 mm inside those edges. The plots of Fig. 2 support four of them. L11, L21, L31 and L44 set the beam ends that agree with the plots, within 0.04 of the pupil radius. The other radii are set inside the drawn edges by the same margin and have no such check. The table gives the ends of the beam as fractions of the pupil radius.
+- **Clear radii.** The model's clear radii lie 0.7 to 1.3 mm inside those edges. The plots of Fig. 2 support four of them. L11, L21, L31 and L44 set the beam ends that agree with the plots, within 0.04 of the pupil radius. The other radii are set inside the drawn edges by the same margin and have no such check. The table gives the ends of the beam as fractions of the pupil radius. It counts the glass edges alone. At 76.5 mm the model's own iris, which follows f/4.4, ends two of the upper beams slightly sooner, at +0.960 for 15.1 mm and +0.965 for 10.8 mm.
 
 | Beam end (image height) | Fig. 2 |  Model | Limited by | Radii at the drawn edges |
 | ----------------------- | -----: | -----: | ---------- | -----------------------: |
@@ -85,6 +85,9 @@ The link to the AF Zoom-Nikkor 75-300mm f/4.5-5.6 is strong. Nikon's own assembl
   - The other clear radii stay. Their earlier explanation is replaced: heights in Fig. 1 are drawn about 5% smaller than axial lengths, and the clear radii lie inside the drawn glass edges.
   - At 293 mm and 1.5 m the share of the axial beam that passes is corrected from 81% to 85%.
   - All glass names stay. With S-TIH6 for L13 the calculated g-line focus at 293 mm lies 0.44 mm behind the d-line focus, against 0.47 mm plotted. SF6 or PBH6 would give about 0.34 or 0.33 mm.
+- 2026-12-24 final review:
+  - The first aperture setting is f/4.4, the patent's maximum aperture, in place of the marked f/4.5. The other settings follow Nikon's scale.
+  - The table of beam ends now says that it counts the glass edges alone, and gives the two values where the model's iris closes first.
 
 The prescription in Table 1 is reproduced as printed.
 

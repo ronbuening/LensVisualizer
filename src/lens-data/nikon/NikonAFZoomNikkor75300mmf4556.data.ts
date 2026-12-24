@@ -16,11 +16,11 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * The iris is 1.5 mm in front of S15. Fig. 1 draws it there, and the position gives the exit pupil distances of
  * 95.76 and 125.77 mm in the patent's Table 7.
- * Clear radii follow Fig. 1 and lie 0.7 to 1.3 mm inside the drawn glass edges. The figure draws heights about 5% smaller
- * than lengths along the axis. The radii of L11, L21, L31 and L44 (S1, S6, S11, S21) are supported by the
- * lateral-aberration plots in Fig. 2: they set the beam ends that agree with the plots, within 0.04 of the pupil radius.
- * The other radii are set inside the drawn edges by the same margin. On the upper side the model passes more light than
- * plotted, at 21.6 mm image height at the tele end and at 15.1 and 10.8 mm at both ends of the zoom.
+ * Clear radii follow Fig. 1 and lie 0.7 to 1.3 mm inside the drawn glass edges. The figure draws heights about 5%
+ * smaller than lengths along the axis. The radii of L11, L21, L31 and L44 (S1, S6, S11, S21) are supported by the
+ * lateral-aberration plots in Fig. 2: they set the beam ends that agree with the plots, within 0.04 of the pupil
+ * radius. The other radii are set inside the drawn edges by the same margin. On the upper side the model passes more
+ * light than plotted, at 21.6 mm image height at the tele end and at 15.1 and 10.8 mm at both ends of the zoom.
  * The rear curve of L22 (S8) ends at 14.5 mm in a drawn flat that runs out to the edge.
  */
 
@@ -35,17 +35,17 @@ const LENS_DATA = {
     lensMounts: ["nikon-f"],
     imageFormat: "135-full-frame",
     imageCircleMm: 43.2,
+    specs: ["13 ELEMENTS / 11 GROUPS", "ALL SPHERICAL", "DESIGN f = 76.5–293 mm", "DESIGN F/4.4–5.6"],
     elementCount: 13,
     groupCount: 11,
     focalLengthMm: { marketing: [75, 300], design: [76.5, 293] },
     fNumber: { marketing: 4.5, design: 4.4 },
     closeFocusM: { marketing: 1.5 },
-    specs: ["13 ELEMENTS / 11 GROUPS", "ALL SPHERICAL", "DESIGN f = 76.5–293 mm", "DESIGN F/4.4–5.6"],
   },
   source: {
     patentNumber: "JP S64-78210 A",
-    patentYear: 1989,
     example: { label: "Example 1", id: "1" },
+    patentYear: 1989,
     authors: ["Yoshinari Hamanishi"],
     assignees: ["Nikon Corporation"],
   },
@@ -87,7 +87,7 @@ const LENS_DATA = {
       vd: 25.4,
       indexReference: "d",
       focalLengthMm: -201.27,
-      glass: "S-TIH6 (Ohara)",
+      glass: "S-TIH6 (OHARA)",
       role: "High-dispersion negative member that corrects the colour of G1",
       cemented: "C1",
     },
@@ -813,7 +813,7 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { fStops: [4.5, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 9 },
+  aperture: { fStops: [4.4, 5.6, 8, 11, 16, 22, 32], maxFNumber: 32, blades: 9 },
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },
     { text: "G2", fromSurface: "6", toSurface: "10" },
