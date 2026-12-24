@@ -265,9 +265,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 200, nominalFNumber: 5.16, label: "200mm" },
-      { focalLengthMm: 300.32, nominalFNumber: 5.722 },
-      { focalLengthMm: 490, nominalFNumber: 6.25, label: "490mm" },
+      { focalLengthMm: 200, nominalFNumber: 5.16, published: true, label: "200mm" },
+      { focalLengthMm: 300.32, nominalFNumber: 5.722, published: true },
+      { focalLengthMm: 490, nominalFNumber: 6.25, published: true, label: "490mm" },
     ],
     apertureModel: "fixed-iris",
   },

@@ -28,3 +28,10 @@ Patent: US 8,810,918 B2, Example 4
 - Reject fullS9frontland14mm:9.401mm intrusion>7.818allowed in8.687gap, everyzoom. Weak few-pixel endpoints elsewhere do not support extra trim. New numeric cuts:none. NO_INTERNAL_RECONSTRUCTION/infinity-only zoom stays;.38m productionMOD metadata, not reconstructed movement.
   -144405same collimated launches at3zoom×3focus×5 formatfield fractions:131055retained,0lost,153gained,13197bothblocked. Counts notflux; no actual finitefocus prescription exists.
 - Four focused audits pass:0 surface errors/undersized apertures,9/9 stations≥99% field corner and within3% FNO, no rim/iris/trace failures.27 actual SVG zoom/focus states viewed with0trim and connected compounds.94 shared dispersion/resolver/partial-line tests pass. Source R/d/asphere coefficients/nd/vd/stop/zoom/focus/normalization/tolerances invariant. No live/shared engine/catalog/report/test changes.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US8810918.pdf`, Example 4, PDF page 35.
+- The source tabulates all three infinity states. The focal lengths match (24.7 / 42.5 / 67.799 mm).
+- The zoom gaps after S5, S13, S19, S22 and S31 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
