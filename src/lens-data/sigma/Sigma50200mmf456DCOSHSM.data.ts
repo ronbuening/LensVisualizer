@@ -1,42 +1,53 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * JP 5562552 B2, Example 1 (Table 1, p. 7, and Fig. 1), by Yukihiro Yamamoto and Shizuka Yoshino for Sigma Corporation;
- * the application is JP 2010-152247 A. This is the closest published example to Sigma's 50-200mm f/4-5.6 DC OS HSM:
- * 14 elements in 10 groups with one SLD element, L3, in the place Sigma's section marks. Sigma's section differs from
- * all five examples of the patent. Against Example 1 its vertices fit to 0.34 mm RMS, 0.20 mm without the rear
- * face of L10, which the example makes 2.52 mm thick and the section 1.00 mm. The section draws the iris with a
- * 9.14 mm half-opening; the f-numbers of Example 1 give 9.14 to 9.15 mm, those of Examples 2 and 3 9.2 and 8.9 mm.
+ * JP 5562552 B2, Example 1 (Table 1, p. 7, and Fig. 1), by Yukihiro Yamamoto and Shizuka Yoshino for Sigma Corporation.
+ * The application was published as JP 2010-152247 A. It leaves the index and Abbe number of surface 16 (L9) blank; the
+ * grant prints 1.4875 / 70.4412, underlined as an amendment, and that is the value used.
  *
- * Printed: every radius, thickness, index and Abbe number, the stop (surface 11), and the gaps, focal lengths and
- * f-numbers at 51.59, 99.94 and 194.18 mm, each at infinity and with L2-L3 moved forward to focus. The application
- * leaves the glass of L9 blank; the grant prints it. No back focus is printed, so BF is the calculated paraxial focus.
- * Zoom: the other 17 of the 20 zoom positions are calculated. G1, G3 and G4 move toward the object and G2 by only
- * 0.18 mm; the image stays within 0.02 mm of the image plane.
- * Focus: L2-L3 (Gr1b) moves 9.08 mm toward the object, the same amount at every zoom position, and L1 stays still.
- * The printed near spacings focus at 0.977, 0.990 and 1.000 m from the image plane, against Sigma's 1.1 m minimum;
- * the patent's text names 1.1 m. The rows between infinity and the near state are calculated.
- * Iris: its radius follows from the f-numbers and stays within 0.02 mm of 9.14 mm over the zoom range.
- * Rims: read from Fig. 1, where the facing curves of S8/S9 and S22/S23 run until they meet. Their clear radii stop
- * just short of contact and the glass continues as a flat land to the drawn rim.
+ * Example 1 is the closest published design to Sigma's 50-200mm f/4-5.6 DC OS HSM and a probable match. No example of
+ * the patent is Sigma's section exactly. Example 1 has the 14 elements in 10 groups, the single low-dispersion element
+ * where Sigma marks SLD glass, and the drawn iris half-opening (9.14 mm). Its axial vertices fit the section to 0.34 mm
+ * RMS. Example 2 fits them slightly better, 0.22 mm, but has no low-dispersion glass. The clearest difference is L10,
+ * 2.52 mm thick in the example and 1.0 mm as drawn.
+ *
+ * Printed, in millimetres and without scaling: every radius, thickness, index and Abbe number, the iris position, and
+ * the variable gaps at 51.59, 99.94 and 194.18 mm, each at infinity and with L2-L3 moved forward to focus.
+ * Calculated: the back focus, for which the patent prints only the symbol FB, is the paraxial focus at each position.
+ * Seventeen zoom positions lie between the three printed ones. G1, G3 and G4 move toward the object and G2 stays within
+ * 0.2 mm of its place. The image keeps within 0.02 mm of the image plane between rows.
+ * Focus: L2-L3 (Gr1b in the patent) moves 9.08 mm toward the object at every zoom position and L1 stays still. The
+ * printed near spacings focus at 0.977, 0.990 and 1.000 m from the image plane. The patent's text refers them to 1.1 m,
+ * which is also Sigma's minimum. The rows between infinity and the near state are calculated.
+ * Iris: the f-numbers give a radius of 9.14 to 9.15 mm throughout the zoom range.
+ * Rims: read from Fig. 1. The facing curves of S8/S9 and S22/S23 are drawn until they touch, so their clear radii stop
+ * just short of contact and the glass continues as a flat land to the drawn rim. The gap allowance of 0.97 lets S8 pass
+ * the telephoto axial beam, which needs 8.53 mm.
+ * Glass: the printed values are kept. HOYA catalog equivalents supply the dispersion curves; no supplier is named.
  */
 const LENS_DATA = {
   schema: 2,
   key: "sigma-50-200mm-f4-56-dc-os-hsm",
   maker: "Sigma",
   name: "SIGMA 50-200mm f/4-5.6 DC OS HSM",
-  subtitle: "JP 5562552 B2, Example 1 — closest published design",
+  subtitle: "JP 5562552 B2, Example 1 — Sigma / Yamamoto & Yoshino",
   visible: true,
   catalog: {
     lensMounts: ["sigma-sa", "canon-ef", "nikon-f", "sony-a", "pentax-k"],
     imageFormat: "aps-c",
-    imageCircleMm: 28.4,
+    imageCircleMm: 29,
     elementCount: 14,
     groupCount: 10,
     focalLengthMm: { marketing: [50, 200], design: [51.59, 194.18] },
     fNumber: { marketing: 4, design: 4.12 },
     closeFocusM: { marketing: 1.1 },
-    specs: ["14 ELEMENTS / 10 GROUPS", "DESIGN f = 51.59–194.18 mm", "DESIGN F/4.12–5.72", "ALL SPHERICAL", "1 SLD ELEMENT"],
+    specs: [
+      "14 ELEMENTS / 10 GROUPS",
+      "DESIGN f = 51.59–194.18 mm",
+      "DESIGN F/4.12–5.72",
+      "ALL SPHERICAL",
+      "1 SLD ELEMENT",
+    ],
   },
   source: {
     patentNumber: "JP 5562552 B2",
@@ -47,20 +58,185 @@ const LENS_DATA = {
     sdSource: "figure-measured",
   },
   elements: [
-    { id: 1, name: "L1", label: "Element 1", type: "Biconvex Positive", nd: 1.5168, vd: 64.1983, glass: "BSC7 (HOYA catalog equivalent; production supplier unspecified)" },
-    { id: 2, name: "L2", label: "Element 2", type: "Negative Meniscus (convex to object)", nd: 1.8052, vd: 25.4564, glass: "FD60 (HOYA catalog equivalent; production supplier unspecified)" },
-    { id: 3, name: "L3", label: "Element 3", type: "Biconvex Positive", nd: 1.497, vd: 81.6084, glass: "FCD1 (HOYA catalog equivalent; production supplier unspecified)" },
-    { id: 4, name: "L4", label: "Element 4", type: "Biconcave Negative", nd: 1.713, vd: 53.9389, glass: "LAC8 (HOYA catalog equivalent; production supplier unspecified)" },
-    { id: 5, name: "L5", label: "Element 5", type: "Positive Meniscus (convex to object)", nd: 1.8052, vd: 25.4564, glass: "FD60 (HOYA catalog equivalent; production supplier unspecified)" },
-    { id: 6, name: "L6", label: "Element 6", type: "Biconcave Negative", nd: 1.8042, vd: 46.5025, glass: "TAF3 (HOYA catalog equivalent; production supplier unspecified)" },
-    { id: 7, name: "L7", label: "Element 7", type: "Biconvex Positive", nd: 1.5168, vd: 64.1983, glass: "BSC7 (HOYA catalog equivalent; production supplier unspecified)" },
-    { id: 8, name: "L8", label: "Element 8", type: "Positive Meniscus (convex to object)", nd: 1.4875, vd: 70.4412, glass: "FC5 (HOYA catalog equivalent; production supplier unspecified)" },
-    { id: 9, name: "L9", label: "Element 9", type: "Biconvex Positive", nd: 1.4875, vd: 70.4412, glass: "FC5 (HOYA catalog equivalent; production supplier unspecified)" },
-    { id: 10, name: "L10", label: "Element 10", type: "Biconcave Negative", nd: 1.8052, vd: 25.4564, glass: "FD60 (HOYA catalog equivalent; production supplier unspecified)" },
-    { id: 11, name: "L11", label: "Element 11", type: "Biconvex Positive", nd: 1.7847, vd: 25.7208, glass: "FD110 (HOYA catalog equivalent; production supplier unspecified)" },
-    { id: 12, name: "L12", label: "Element 12", type: "Positive Meniscus (convex to object)", nd: 1.5168, vd: 64.1983, glass: "BSC7 (HOYA catalog equivalent; production supplier unspecified)" },
-    { id: 13, name: "L13", label: "Element 13", type: "Biconcave Negative", nd: 1.8042, vd: 46.5025, glass: "TAF3 (HOYA catalog equivalent; production supplier unspecified)" },
-    { id: 14, name: "L14", label: "Element 14", type: "Biconvex Positive", nd: 1.5814, vd: 40.8907, glass: "E-FL5 (HOYA catalog equivalent; production supplier unspecified)" },
+    {
+      id: 1,
+      name: "L1",
+      label: "Element 1",
+      type: "Biconvex Positive",
+      nd: 1.5168,
+      vd: 64.1983,
+      indexReference: "d",
+      glass: "BSC7 (HOYA catalog equivalent)",
+      focalLengthMm: 231.33,
+      role: "Weak positive front element; stays still while L2 and L3 focus behind it.",
+    },
+    {
+      id: 2,
+      name: "L2",
+      label: "Element 2",
+      type: "Negative Meniscus",
+      nd: 1.8052,
+      vd: 25.4564,
+      indexReference: "d",
+      glass: "FD60 (HOYA catalog equivalent)",
+      focalLengthMm: -149.7,
+      cemented: "C1",
+      role: "High-dispersion negative member of the moving focus doublet.",
+    },
+    {
+      id: 3,
+      name: "L3",
+      label: "Element 3",
+      type: "Biconvex Positive",
+      nd: 1.497,
+      vd: 81.6084,
+      indexReference: "d",
+      glass: "FCD1 (HOYA catalog equivalent)",
+      apd: "inferred",
+      apdNote:
+        "Sigma's section marks this element as SLD glass, and the patent recommends a low-dispersion glass with νd of 80 or more here.",
+      focalLengthMm: 64.95,
+      cemented: "C1",
+      role: "Low-dispersion positive that gives the focus doublet its power and limits its color.",
+    },
+    {
+      id: 4,
+      name: "L4",
+      label: "Element 4",
+      type: "Biconcave Negative",
+      nd: 1.713,
+      vd: 53.9389,
+      indexReference: "d",
+      glass: "LAC8 (HOYA catalog equivalent)",
+      focalLengthMm: -17.97,
+      cemented: "C2",
+      role: "Strong negative lead element of the stabilizing group G2.",
+    },
+    {
+      id: 5,
+      name: "L5",
+      label: "Element 5",
+      type: "Positive Meniscus",
+      nd: 1.8052,
+      vd: 25.4564,
+      indexReference: "d",
+      glass: "FD60 (HOYA catalog equivalent)",
+      focalLengthMm: 27.51,
+      cemented: "C2",
+      role: "High-dispersion positive cemented to L4; corrects the color of G2.",
+    },
+    {
+      id: 6,
+      name: "L6",
+      label: "Element 6",
+      type: "Biconcave Negative",
+      nd: 1.8042,
+      vd: 46.5025,
+      indexReference: "d",
+      glass: "TAF3 (HOYA catalog equivalent)",
+      focalLengthMm: -43.13,
+      role: "Rear negative singlet of G2; carries about half of the group's diverging power.",
+    },
+    {
+      id: 7,
+      name: "L7",
+      label: "Element 7",
+      type: "Biconvex Positive",
+      nd: 1.5168,
+      vd: 64.1983,
+      indexReference: "d",
+      glass: "BSC7 (HOYA catalog equivalent)",
+      focalLengthMm: 66.79,
+      role: "First positive behind the iris; begins to converge the beam spread by G2.",
+    },
+    {
+      id: 8,
+      name: "L8",
+      label: "Element 8",
+      type: "Positive Meniscus",
+      nd: 1.4875,
+      vd: 70.4412,
+      indexReference: "d",
+      glass: "FC5 (HOYA catalog equivalent)",
+      focalLengthMm: 73.07,
+      role: "Second positive singlet of G3; eases the beam into the cemented pair behind it.",
+    },
+    {
+      id: 9,
+      name: "L9",
+      label: "Element 9",
+      type: "Biconvex Positive",
+      nd: 1.4875,
+      vd: 70.4412,
+      indexReference: "d",
+      glass: "FC5 (HOYA catalog equivalent)",
+      focalLengthMm: 36.94,
+      cemented: "C3",
+      role: "Positive crown of the G3 doublet.",
+    },
+    {
+      id: 10,
+      name: "L10",
+      label: "Element 10",
+      type: "Biconcave Negative",
+      nd: 1.8052,
+      vd: 25.4564,
+      indexReference: "d",
+      glass: "FD60 (HOYA catalog equivalent)",
+      focalLengthMm: -29.07,
+      cemented: "C3",
+      role: "High-dispersion negative cemented to L9; corrects the color of G3.",
+    },
+    {
+      id: 11,
+      name: "L11",
+      label: "Element 11",
+      type: "Biconvex Positive",
+      nd: 1.7847,
+      vd: 25.7208,
+      indexReference: "d",
+      glass: "FD110 (HOYA catalog equivalent)",
+      focalLengthMm: 43.26,
+      role: "Positive front element of G4; bends off-axis rays toward the axis and lowers their height behind it.",
+    },
+    {
+      id: 12,
+      name: "L12",
+      label: "Element 12",
+      type: "Positive Meniscus",
+      nd: 1.5168,
+      vd: 64.1983,
+      indexReference: "d",
+      glass: "BSC7 (HOYA catalog equivalent)",
+      focalLengthMm: 78.29,
+      role: "Positive partner to L13 in correcting tangential astigmatism.",
+    },
+    {
+      id: 13,
+      name: "L13",
+      label: "Element 13",
+      type: "Biconcave Negative",
+      nd: 1.8042,
+      vd: 46.5025,
+      indexReference: "d",
+      glass: "TAF3 (HOYA catalog equivalent)",
+      focalLengthMm: -15.23,
+      cemented: "C4",
+      role: "Strong negative element that offsets the remaining distortion and field errors.",
+    },
+    {
+      id: 14,
+      name: "L14",
+      label: "Element 14",
+      type: "Biconvex Positive",
+      nd: 1.5814,
+      vd: 40.8907,
+      indexReference: "d",
+      glass: "E-FL5 (HOYA catalog equivalent)",
+      focalLengthMm: 41.09,
+      cemented: "C4",
+      role: "Cemented to L13 so that its front curve can stay shallow; the convex last face limits reflections from the sensor.",
+    },
   ],
   surfaces: [
     { label: "1", R: 292.0686, d: 3.7068, sd: 22.4, medium: 1 },
@@ -117,7 +293,7 @@ const LENS_DATA = {
     closeFocusM: 0.9768,
     keyframes: [0, 0.1, 0.197, 0.29, 0.38, 0.467, 0.551, 0.632, 0.711, 0.787, 0.86, 0.931, 1],
     description:
-      "Inner focus: L2-L3 (Gr1b) moves 9.08 mm toward the object while L1 stays still. The near spacings are printed and focus at 0.98 m (wide) to 1.00 m (tele) from the image plane; Sigma states 1.1 m.",
+      "Inner focus: L2 and L3 move 9.08 mm toward the subject at every zoom position while L1 stays still. The patent prints the near spacings, which focus at 0.98 m (wide) to 1.00 m (tele) from the image plane. Sigma states 1.1 m for the lens.",
   },
   gaps: {
     "2": {
@@ -246,7 +422,7 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { fStops: [4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  aperture: { fStops: [4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 8 },
   groups: [
     { text: "G1a", fromSurface: "1", toSurface: "2" },
     { text: "G1b (focus)", fromSurface: "3", toSurface: "5" },
