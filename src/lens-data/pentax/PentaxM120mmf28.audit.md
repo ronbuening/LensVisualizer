@@ -162,31 +162,35 @@ axial clip or chief-ray block. Corner transmission at f/2.8: 97.8 % at 5.1°, 91
 72.8 % at 10.2° (97.0, 89.8, 81.3 and 71.1 % at the old stop), 99.6 % at the edge at f/4; rims unchanged, worst loss
 against the baseline rims 0.0 points.
 
-## 2026-12-24 — Image-plane consistency (re-solve)
+## 2026-12-24 — r8 corrected to 53.39; printed back focus restored
 
-Back focus only: the patent prints no near row. Source: US 4,134,645 A, page 6 table and Fig. 2 (PDF page 2).
+Source: US 4,134,645 A, Example 1 table (PDF p. 6) and Fig. 2 (PDF p. 2). The maintainer ruled that r8 = 53.93 is a
+transposition of 53.39, although claim 1, GB 1584416, DE 2738365 and JP S53-27421 A repeat it. This replaces two entries
+of the same day: a back-focus re-solve (42.624 → 42.249315 mm) and the note that queued the ruling
+([both entries](https://github.com/ronbuening/LensVisualizer/blob/c7214908ad561b7ad8c6f4a300c4da20830b073a/src/lens-data/pentax/PentaxM120mmf28.audit.md#L165-L192)).
+
+| At F = 100 | Stated or plotted | r8 53.93 (printed) | r8 53.39 |
+| --- | --- | --- | --- |
+| f | 100 | 99.23 | 99.98 |
+| Back focus | 35.52 | 35.21 | 35.51 |
+| F1.2.3.4 | 52.73 | 52.54 | 52.73 |
+| Petzval sum | 0.170 | 0.179 | 0.170 |
+| d line from the printed plane: axis, 0.52, 0.71, 0.99 of the pupil | 0, −0.086, −0.094, −0.075 | −0.312, −0.379, −0.392, −0.366 | −0.008, −0.078, −0.094, −0.074 |
+| g line from the printed plane: axis, 0.99 of the pupil | +0.160, +0.120 | −0.156, −0.191 | +0.169, +0.122 |
+
+Evidence kinds: `source-summary` and `aberration-figure`. The 2026-11-09 colour note found the g line 0.012 to 0.018 too
+far out with 53.39. It measured each reading from its own d-line paraxial focus. Fig. 2 is drawn from the image plane,
+and measured from there 53.39 fits both lines within 0.01 while 53.93 misses both by about 0.3.
 
 | Field | Before | After | Justification |
 | --- | --- | --- | --- |
-| S10 d (back focus) | 42.624 mm (printed 35.52 × 1.2) | 42.249315 mm | Paraxial infinity focus |
+| S8 `R` | 64.716 | 64.068 | 53.39 × 1.2; `source.errata`, corrected |
+| S10 `d` (back focus) | 42.249315 | 42.624 | Printed 35.52 × 1.2 restored |
+| L4 `focalLengthMm` | 99.992 | 101.212 | Follows R8 |
 
-- Residual: −0.374685 mm (40.7 depths at f/2.8) → 0. EFL unchanged at 119.081454 mm. S1 to image 106.776 → 106.401315 mm.
-- Evidence: Fig. 2 starts its d-line curve at zero on the axis, so the patent evaluates at paraxial focus. Real-ray best
-  focus lay −0.454 mm from the printed plane, so that plane was not a best-focus plane. It now lies −0.080 mm (8.7 depths)
-  from the modeled one.
-- r8 stays 53.93: every family print has it, and the erratum remains `unresolved` for the focal length and F1.2.3.4.
-- The declared 10.2° field now lands at 21.612 mm (99.8 % of the corner, 100 % before). Aperture, image-circle and
-  surface-probe audits are unchanged.
-
-Follow-ups: none.
-
-## 2026-12-24 — More evidence for r8 = 53.39, left for a maintainer ruling
-
-| Quantity at F = 100 | Printed | r8 53.93 (printed) | r8 53.39 |
-| --- | --- | --- | --- |
-| Petzval sum | 0.170 | 0.1786 | 0.1703 |
-| Spherical aberration from the printed image plane, 0.5 / full aperture | about −0.08 / −0.08 (Fig. 2, starting at 0 on the axis) | −0.38 / −0.37 | −0.08 / −0.08 |
-
-The stated Petzval sum joins F, the back focus and F1.2.3.4, and Fig. 2 is a second kind of evidence. Against it, the
-claims and every family print carry 53.93. The value is unchanged and queued in Section G of
-`agent_docs/sd-audit-queue.md`.
+- EFL 119.081 → 119.980 mm. Infinity offset −0.009 mm (1.0 depth), so no re-solve is needed. Real-ray best focus lies
+  −0.098 mm from the plane.
+- Stop radius 13.641 → 13.744 mm. Astigmatism at 5.1°, 7.65° and 10.2°: ΔS −0.074, −0.145, −0.216 and ΔM −0.073,
+  −0.124, −0.159, still following Fig. 2. Edge distortion +0.91 % against +0.92 % plotted.
+- Transmission at f/2.8: 97 % at 5.1° and 72 % at the field edge (98 % and 72 % before). No semi-diameter changed.
+  Surface, aperture, image-circle and field-coverage audits pass.
