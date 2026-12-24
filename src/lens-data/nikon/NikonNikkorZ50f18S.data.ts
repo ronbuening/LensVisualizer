@@ -367,8 +367,20 @@ const LENS_DATA = {
       glass: "J-BK7A",
       gapAfterMm: 1.0,
       source: "WO 2019/220618 A1, Example 9 Table 9 surfaces 25–26 (D26 = 1.000 at both focus states)",
+      identity: {
+        role: "opticalFilter",
+        owner: "unknown",
+        basis: "stated",
+        evidence:
+          "The patent disposes an optical filter FL that can be inserted and removed, and names neutral, color, polarizing, ND and infrared-cut filters as examples (¶0127). It does not say whether FL sits in the lens or the camera, and it lists no sensor glass.",
+      },
     },
   ],
+  sensorStack: {
+    source: "unresolved",
+    note:
+      "FL is a removable filter in the source, although its 1.6 mm and its place match the camera plate of other Nikon Z patents. Until that is settled it is neither replaced nor joined by a second stack.",
+  },
 
   // §7 — Group and doublet annotations
   groups: [

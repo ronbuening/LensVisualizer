@@ -25,6 +25,7 @@ export const summary = {
   "summary.state.surfaces": "Surfaces",
   "summary.state.rearPlates": "Rear plates",
   "summary.state.rearPlatesNote": "cover/filter glass, traced but not drawn",
+  "summary.state.rearPlatesSimulated": "simulated camera glass, not the source's; traced but not drawn",
   "summary.state.focus": "Focus",
   "summary.state.zoom": "Zoom",
   "summary.state.aberration": "Aberration",

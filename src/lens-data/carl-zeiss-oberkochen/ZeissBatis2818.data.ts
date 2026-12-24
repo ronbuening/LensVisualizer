@@ -362,8 +362,15 @@ const LENS_DATA = {
       gapAfterMm: 1.0,
       source:
         "JP 2016-188967 A, Example 1 surfaces 23–24 (¶0095); preceding d22 = 22.106 corrects the printed 25.606, which includes this plate and its air space",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent disposes a cover glass CG between the third lens group and the image plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G11", fromSurface: "1", toSurface: "14A" },

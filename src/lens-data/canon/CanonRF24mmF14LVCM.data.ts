@@ -357,8 +357,16 @@ const LENS_DATA = {
       gapAfterMm: 1,
       source:
         "JP2025015010A Numerical Example3 ¶0089 PDFp15 source S28–29: t1mm, nd1.51633/vd64.1, physical D27=13.52mm, trailing air1mm. Camera-side optical block defined¶0017 p5, not lens-holder filter. No plate diameter is printed; source d reference¶0082 p12, no numerical partials. Qualified compatible curve, material and supplier unidentified.",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent calls the block an optical block corresponding to a filter, a faceplate, a low-pass filter or an infrared-cut filter.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Patent functional groups and cemented components ── */
   groups: [

@@ -25,6 +25,8 @@ export const summary = {
   "summary.state.surfaces": "Flächen",
   "summary.state.rearPlates": "Hintere Planplatten",
   "summary.state.rearPlatesNote": "Deckglas/Filter, durchgerechnet, aber nicht gezeichnet",
+  "summary.state.rearPlatesSimulated":
+    "simuliertes Kameraglas, nicht aus der Quelle; durchgerechnet, aber nicht gezeichnet",
   "summary.state.focus": "Fokus",
   "summary.state.zoom": "Zoom",
   "summary.state.aberration": "Aberrationsregler",

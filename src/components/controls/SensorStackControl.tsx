@@ -1,0 +1,485 @@
+/**
+ * SensorStackControl — chooses which camera sensor glass stands behind a lens, and says what the choice came to.
+ *
+ * Rendered by TopBar once per pane, for lenses whose source lists rear plates or whose sensor glass has been reviewed.
+ * The button always names what is on screen; the panel holds the choices, the physical glass, where its numbers come
+ * from and what they assume. The source prescription is one click away in every state, a failed one included.
+ */
+
+import { useCallback, useRef, useState } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import type { Theme } from "../../types/theme.js";
+import type { CanonicalLens } from "../../optics/buildLens.js";
+import type { SensorStackLayer } from "../../types/sensorStack.js";
+import type { SensorStackOptions, SensorStackResolution } from "../../utils/catalog/sensorStackCatalog.js";
+import { isLensMountId } from "../../utils/catalog/lensTaxonomy.js";
+import type { LensMountId } from "../../utils/catalog/lensTaxonomy.js";
+import { AUTOMATIC_SENSOR_STACK, parseSensorStackToken, sensorStackToken } from "../../utils/state/sensorStackToken.js";
+import type { SensorStackSelection } from "../../utils/state/sensorStackToken.js";
+import { labelStyle as makeLabelStyle, selector, toggleBtn, toggleGroup } from "../../utils/style/styles.js";
+import { ENGLISH_CONTENT_LANG } from "../../i18n/pageLocale.js";
+import { mountLabel } from "../../i18n/taxonomyLabels.js";
+import { sentences } from "../../i18n/lists.js";
+import { msg } from "../../i18n/viewerMsg.js";
+import { textRun } from "../../utils/text.js";
+import DropdownPanel from "../layout/DropdownPanel.js";
+
+export interface SensorStackControlState {
+  /** The selection in state; null is the source prescription. */
+  token: string | null;
+  /** What can be chosen; null for a lens with no plates and no review. */
+  options: SensorStackOptions | null;
+  resolution: SensorStackResolution;
+  /** Plates of the prescription on screen, simulated ones included. */
+  plates: NonNullable<CanonicalLens["rearPlates"]>;
+  policy: CanonicalLens["sensorStack"] | null;
+}
+
+interface SensorStackControlProps {
+  theme: Theme;
+  isWide: boolean;
+  state: SensorStackControlState;
+  onChange: (token: string | null) => void;
+  ariaLabel: string;
+}
+
+const PANEL_WIDTH = 380;
+const VIEWPORT_MARGIN = 8;
+/** Below this a focus or plane movement prints as zero. */
+const SHOWN_SHIFT_MM = 0.0005;
+
+const mm = (value: number, decimals = 2) => value.toFixed(decimals);
+
+/** Whether a simulation only waits for the reader to pick something, which is no error. */
+const awaitsChoice = (resolution: SensorStackResolution) =>
+  resolution.status === "unavailable" && (resolution.problem === "choose-mount" || resolution.problem === "no-default");
+
+export default function SensorStackControl({ theme: t, isWide, state, onChange, ariaLabel }: SensorStackControlProps) {
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState<{ top: number; left: number; width: number; maxHeight: number } | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const { resolution } = state;
+
+  const openPanel = useCallback(() => {
+    if (!triggerRef.current) return;
+    const rect = triggerRef.current.getBoundingClientRect();
+    const width = Math.min(PANEL_WIDTH, window.innerWidth - 2 * VIEWPORT_MARGIN);
+    const left = Math.max(VIEWPORT_MARGIN, Math.min(rect.left, window.innerWidth - width - VIEWPORT_MARGIN));
+    const top = rect.bottom + 2;
+    setPos({ top, left, width, maxHeight: Math.max(200, window.innerHeight - top - VIEWPORT_MARGIN) });
+    setOpen(true);
+  }, []);
+
+  const simulated = resolution.status === "simulated";
+  const asking = awaitsChoice(resolution);
+  const failed = resolution.status === "unavailable" && !asking;
+  const buttonText = simulated
+    ? msg("sensorStack.button.simulated", { thickness: mm(resolution.simulation.glassMm) })
+    : asking
+      ? msg("sensorStack.button.choose")
+      : failed
+        ? msg("sensorStack.button.problem")
+        : msg("sensorStack.button.source");
+  const accent = failed ? t.error : t.sliderAccent;
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-label={`${ariaLabel}. ${buttonText}`}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={open ? () => setOpen(false) : openPanel}
+        style={{
+          backgroundColor: simulated ? t.toggleActiveBg : t.selectorBg,
+          border: `1.5px solid ${simulated || asking || failed ? accent : `${t.sliderAccent}40`}`,
+          borderRadius: 6,
+          padding: isWide ? "5px 12px" : "5px 9px",
+          cursor: "pointer",
+          fontSize: 10,
+          color: failed ? t.error : simulated ? t.toggleActiveText : t.selectorText,
+          fontFamily: "inherit",
+          letterSpacing: "0.08em",
+          whiteSpace: "nowrap",
+          flexShrink: 0,
+        }}
+      >
+        {buttonText}
+      </button>
+      {open && (
+        <DropdownPanel open={open} pos={pos} triggerRef={triggerRef} onClose={() => setOpen(false)} theme={t}>
+          <div role="dialog" aria-label={ariaLabel}>
+            <SensorStackPanel theme={t} state={state} onChange={onChange} />
+          </div>
+        </DropdownPanel>
+      )}
+    </>
+  );
+}
+
+function SensorStackPanel({
+  theme: t,
+  state,
+  onChange,
+}: Pick<SensorStackControlProps, "theme" | "state" | "onChange">) {
+  const { token, options, resolution } = state;
+  const selection = parseSensorStackToken(token);
+  const refusal = options ? options.refusal : "unreviewed";
+  const canSimulate = refusal === null;
+  const change = (part: Partial<SensorStackSelection>) =>
+    onChange(sensorStackToken({ ...(selection ?? AUTOMATIC_SENSOR_STACK), ...part }));
+  const text: CSSProperties = { margin: 0, fontSize: 11.5, lineHeight: 1.5, color: t.body };
+
+  return (
+    <div style={{ padding: 14, display: "grid", gap: 12 }}>
+      <p style={{ ...text, color: t.muted }}>{msg("sensorStack.intro")}</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+        <div role="group" aria-label={msg("sensorStack.view")} style={toggleGroup(t)}>
+          <button
+            type="button"
+            aria-pressed={selection === null}
+            onClick={() => onChange(null)}
+            style={toggleBtn(t, selection === null, { hasRightBorder: true, padding: "6px 9px" })}
+          >
+            {msg("sensorStack.view.source")}
+          </button>
+          <button
+            type="button"
+            aria-pressed={selection !== null}
+            disabled={!canSimulate && selection === null}
+            onClick={() => selection === null && change({})}
+            style={{
+              ...toggleBtn(t, selection !== null, { hasRightBorder: false, padding: "6px 9px" }),
+              ...(!canSimulate && selection === null ? { opacity: 0.5, cursor: "not-allowed" } : {}),
+            }}
+          >
+            {msg("sensorStack.view.camera")}
+          </button>
+        </div>
+        {selection !== null && (
+          <button
+            type="button"
+            onClick={() => onChange(null)}
+            style={{
+              background: "none",
+              border: "none",
+              padding: "4px 2px",
+              color: t.sliderAccent,
+              cursor: "pointer",
+              fontFamily: "inherit",
+              fontSize: 11,
+              textDecoration: "underline",
+            }}
+          >
+            {msg("sensorStack.reset")}
+          </button>
+        )}
+      </div>
+
+      <div role="status" aria-live="polite" style={{ display: "grid", gap: 6 }}>
+        {selection === null && refusal !== null ? (
+          <p style={text}>{msg(`sensorStack.problem.${refusal}`)}</p>
+        ) : resolution.status === "unavailable" ? (
+          <p style={{ ...text, color: awaitsChoice(resolution) ? t.value : t.error }}>
+            {sentences([msg(`sensorStack.problem.${resolution.problem}`), msg("sensorStack.shown.source")])}
+          </p>
+        ) : resolution.status === "source-stack" ? (
+          <p style={text}>{msg("sensorStack.shown.sourceStack")}</p>
+        ) : null}
+      </div>
+
+      {selection !== null && options && canSimulate && (
+        <SensorStackChoices theme={t} state={state} options={options} selection={selection} change={change} />
+      )}
+      {resolution.status === "simulated" ? (
+        <SimulationDetails theme={t} resolution={resolution} />
+      ) : (
+        <SourceDetails theme={t} state={state} />
+      )}
+    </div>
+  );
+}
+
+function SensorStackChoices({
+  theme: t,
+  state: { resolution },
+  options,
+  selection,
+  change,
+}: {
+  theme: Theme;
+  state: SensorStackControlState;
+  options: SensorStackOptions;
+  selection: SensorStackSelection;
+  change: (part: Partial<SensorStackSelection>) => void;
+}) {
+  const label = makeLabelStyle(t);
+  const select: CSSProperties = { ...selector(t, false), width: "100%", minWidth: 0 };
+  const mountId: LensMountId | null =
+    resolution.status === "source"
+      ? null
+      : (resolution.mountId ??
+        (selection.mountId !== null && isLensMountId(selection.mountId) ? selection.mountId : null));
+  const listed = mountId !== null && options.mounts.includes(mountId);
+  const profiles = (listed && options.profiles[mountId]) || [];
+  const chosen = profiles.find((option) => option.id === selection.profileId);
+  const defaultOption = profiles.find((option) => option.isDefault);
+  const autoLabel = defaultOption
+    ? msg("sensorStack.profile.autoNamed", { name: defaultOption.profile.name })
+    : resolution.status === "source-stack"
+      ? msg("sensorStack.profile.sourceStack")
+      : !listed || selection.profileId !== null
+        ? msg("sensorStack.profile.auto")
+        : msg("sensorStack.profile.none");
+  const asAir = resolution.status === "simulated" && resolution.simulation.sourceState === "airEquivalent";
+
+  return (
+    <div style={{ display: "grid", gap: 10 }}>
+      {options.mounts.length > 1 && (
+        <label style={{ display: "grid", gap: 4 }}>
+          <span style={label}>{msg("sensorStack.mount")}</span>
+          <select
+            style={select}
+            value={listed ? mountId : ""}
+            onChange={(event) => change({ mountId: event.target.value, profileId: null })}
+          >
+            {!listed && (
+              <option value="" disabled>
+                {msg("sensorStack.mount.choose")}
+              </option>
+            )}
+            {options.mounts.map((mount) => (
+              <option key={mount} value={mount}>
+                {mountLabel(mount)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {listed && (
+        <label style={{ display: "grid", gap: 4 }}>
+          <span style={label}>{msg("sensorStack.profile")}</span>
+          <select
+            style={select}
+            value={chosen ? chosen.id : ""}
+            onChange={(event) => change({ profileId: event.target.value || null })}
+          >
+            <option value="">{autoLabel}</option>
+            {profiles.map((option) => (
+              <option key={option.id} value={option.id} lang={ENGLISH_CONTENT_LANG}>
+                {`${option.profile.name} (${mm(option.profile.layers.reduce((sum, layer) => sum + layer.thicknessMm, 0))} mm)`}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {(listed || options.mounts.length === 0) && (
+        <div style={{ display: "grid", gap: 4 }}>
+          <span style={label}>{msg("sensorStack.plane")}</span>
+          {asAir ? null : (
+            <div role="group" aria-label={msg("sensorStack.plane")} style={{ ...toggleGroup(t), justifySelf: "start" }}>
+              <button
+                type="button"
+                aria-pressed={!selection.refocused}
+                onClick={() => change({ refocused: false })}
+                style={toggleBtn(t, !selection.refocused, { hasRightBorder: true, padding: "5px 9px" })}
+              >
+                {msg("sensorStack.plane.fixed")}
+              </button>
+              <button
+                type="button"
+                aria-pressed={selection.refocused}
+                onClick={() => change({ refocused: true })}
+                style={toggleBtn(t, selection.refocused, { hasRightBorder: false, padding: "5px 9px" })}
+              >
+                {msg("sensorStack.plane.refocused")}
+              </button>
+            </div>
+          )}
+          <span style={{ fontSize: 10.5, lineHeight: 1.45, color: t.muted }}>
+            {asAir
+              ? msg("sensorStack.plane.airNote")
+              : selection.refocused
+                ? msg("sensorStack.plane.refocusedNote")
+                : msg("sensorStack.plane.fixedNote")}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Details({
+  theme: t,
+  title,
+  badge,
+  children,
+}: {
+  theme: Theme;
+  title: string;
+  badge?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      aria-label={title}
+      style={{
+        border: `1px solid ${t.panelDivider}`,
+        borderRadius: 6,
+        padding: 10,
+        display: "grid",
+        gap: 6,
+        fontSize: 11,
+        lineHeight: 1.5,
+        color: t.body,
+      }}
+    >
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "baseline" }}>
+        <strong style={{ color: t.value }}>{title}</strong>
+        {badge && (
+          <span
+            style={{
+              border: `1px solid ${t.sliderAccent}60`,
+              borderRadius: 4,
+              padding: "0 6px",
+              color: t.sliderAccent,
+            }}
+          >
+            {badge}
+          </span>
+        )}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+const listStyle: CSSProperties = { margin: 0, paddingLeft: 16, display: "grid", gap: 3 };
+
+function layerText(layer: Pick<SensorStackLayer, "thicknessMm" | "nd" | "vd" | "gapAfterMm">, role: string): string {
+  return msg("sensorStack.layer", {
+    role,
+    thickness: mm(layer.thicknessMm, 3),
+    nd: layer.nd.toFixed(4),
+    vd: layer.vd.toFixed(1),
+    gap: mm(layer.gapAfterMm, 3),
+  });
+}
+
+function SimulationDetails({
+  theme: t,
+  resolution: { simulation, identical },
+}: {
+  theme: Theme;
+  resolution: Extract<SensorStackResolution, { status: "simulated" }>;
+}) {
+  const { profile, focusShiftMm, imagePlaneShiftMm, sourceState } = simulation;
+  const shift = (value: number) => mm(Math.abs(value), 3);
+  return (
+    <Details
+      theme={t}
+      title={msg("sensorStack.glass", { count: profile.layers.length, thickness: mm(simulation.glassMm) })}
+      badge={msg(`sensorStack.kind.${profile.kind}`)}
+    >
+      <span lang={ENGLISH_CONTENT_LANG}>{profile.name}</span>
+      <ul style={listStyle}>
+        {profile.layers.map((layer, index) => (
+          <li key={index}>{layerText(layer, msg(`sensorStack.role.${layer.role}`))}</li>
+        ))}
+      </ul>
+      {identical ? (
+        <span>{msg("sensorStack.shown.identical")}</span>
+      ) : (
+        <>
+          <span>
+            {sourceState === "assembly"
+              ? msg("sensorStack.replaces", { thickness: mm(simulation.sourceGlassMm) })
+              : sourceState === "air"
+                ? sentences([msg("sensorStack.shown.sourceNoGlass"), msg("sensorStack.shown.designUnknown")])
+                : msg("sensorStack.shown.sourceAsAir")}
+          </span>
+          <span>{msg("sensorStack.frontGap", { gap: mm(simulation.frontGapMm, 3) })}</span>
+          <strong style={{ color: Math.abs(focusShiftMm) > SHOWN_SHIFT_MM ? t.error : t.value }}>
+            {Math.abs(focusShiftMm) <= SHOWN_SHIFT_MM
+              ? msg("sensorStack.focus.held")
+              : focusShiftMm > 0
+                ? msg("sensorStack.focus.behind", { shift: shift(focusShiftMm) })
+                : msg("sensorStack.focus.ahead", { shift: shift(focusShiftMm) })}
+          </strong>
+          {Math.abs(imagePlaneShiftMm) > SHOWN_SHIFT_MM && (
+            <span>
+              {imagePlaneShiftMm > 0
+                ? msg("sensorStack.planeMoved.back", { shift: shift(imagePlaneShiftMm) })
+                : msg("sensorStack.planeMoved.forward", { shift: shift(imagePlaneShiftMm) })}
+            </span>
+          )}
+          {simulation.droppedConjugates && <span>{msg("sensorStack.conjugates")}</span>}
+        </>
+      )}
+      {profile.assumptions && (
+        <div>
+          <span style={{ color: t.muted }}>{msg("sensorStack.assumptions")}</span>
+          <div lang={ENGLISH_CONTENT_LANG}>{profile.assumptions}</div>
+        </div>
+      )}
+      <details>
+        <summary style={{ cursor: "pointer", color: t.muted }}>{msg("sensorStack.sources")}</summary>
+        <ul lang={ENGLISH_CONTENT_LANG} style={{ ...listStyle, overflowWrap: "anywhere" }}>
+          {profile.sources.map((source) => (
+            <li key={source}>{source}</li>
+          ))}
+        </ul>
+      </details>
+    </Details>
+  );
+}
+
+/** The glass of the source prescription, and how its source identifies it. */
+function SourceDetails({ theme: t, state: { plates, policy } }: { theme: Theme; state: SensorStackControlState }) {
+  if (plates.length === 0) {
+    if (!policy) return null;
+    return (
+      <Details
+        theme={t}
+        title={
+          policy.source === "airEquivalent"
+            ? msg("sensorStack.shown.sourceAsAir")
+            : msg("sensorStack.shown.sourceNoGlass")
+        }
+      >
+        {policy.note && <span lang={ENGLISH_CONTENT_LANG}>{policy.note}</span>}
+      </Details>
+    );
+  }
+  const total = plates.reduce((sum, plate) => sum + plate.thicknessMm, 0);
+  return (
+    <Details
+      theme={t}
+      title={msg("sensorStack.glass", { count: plates.length, thickness: mm(total) })}
+      badge={msg("sensorStack.view.source")}
+    >
+      <ul style={listStyle}>
+        {plates.map((plate, index) => (
+          <li key={index}>
+            <span>
+              {layerText(
+                plate,
+                plate.identity ? msg(`sensorStack.role.${plate.identity.role}`) : msg("sensorStack.role.unreviewed"),
+              )}
+            </span>
+            {plate.identity && (
+              <details>
+                <summary style={{ cursor: "pointer", color: t.muted }}>{msg("sensorStack.evidence")}</summary>
+                <span lang={ENGLISH_CONTENT_LANG} style={{ overflowWrap: "anywhere" }}>
+                  {textRun(plate.identity.evidence, plate.source && ` (${plate.source})`)}
+                </span>
+              </details>
+            )}
+          </li>
+        ))}
+      </ul>
+      {policy?.note && <span lang={ENGLISH_CONTENT_LANG}>{policy.note}</span>}
+    </Details>
+  );
+}

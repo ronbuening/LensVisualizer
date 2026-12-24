@@ -1044,8 +1044,16 @@ const LENS_DATA = {
       glass: "S-BSL7 (catalog equivalent; supplier unconfirmed)",
       gapAfterMm: 2.5,
       source: "US 2008/0062534 A1, Example 1, r23-r24: camera-side filter block F, separate from the 12 lens elements",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent uses F for various filters: low-pass filter, infrared-cut filter, dustproof vibration filter and sensor cover glass.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "G1 (+)",

@@ -259,8 +259,15 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 9.15,
       source: "JP 2012-242690 A, Example 2 surfaces 19–20",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence: "The patent disposes a cover glass CG between the third lens group and the image plane.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G21", fromSurface: "1", toSurface: "12" },

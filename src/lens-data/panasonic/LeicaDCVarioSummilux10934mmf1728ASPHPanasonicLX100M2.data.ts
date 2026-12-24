@@ -406,8 +406,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 0.82178,
       source: "US 2016/0054550 A1, Example 1 Table 1 surfaces 24–25; BF from Table 3 (wide)",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent lists a parallel plate P behind the last lens group without saying what it does. It stands 0.822 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and cemented-pair annotations ── */
   groups: [

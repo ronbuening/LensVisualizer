@@ -517,8 +517,16 @@ const LENS_DATA = {
       glass: "J-BK7A",
       gapAfterMm: 1.0,
       source: "WO 2022/264542 A1, Example 1 Table 1 surfaces 34–35",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent lists a parallel plate PP between the last lens group and the image plane, read as sensor cover glass. It stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group & Doublet Annotations ── */
   groups: [

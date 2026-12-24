@@ -426,6 +426,13 @@ const LENS_DATA = {
       glass: "N-PSK3",
       gapAfterMm: 2.1,
       source: "US 2008/0218875 A1, Example 1 Table 1 surfaces 26–27",
+      identity: {
+        role: "lowPassFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent provides a parallel, planar low-pass filter LPF between the last lens and the imaging surface (¶0057).",
+      },
     },
     {
       thicknessMm: 0.5,
@@ -434,8 +441,16 @@ const LENS_DATA = {
       glass: "BAL15Y",
       gapAfterMm: 1.0,
       source: "US 2008/0218875 A1, Example 1 Table 1 surfaces 28–29",
+      identity: {
+        role: "opticalFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent's table lists this plate behind the low-pass filter; its text speaks of low-pass and infrared-cut glass near the sensor without naming the plate.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 2 },
 
   groups: [
     { text: "GR1", fromSurface: "1", toSurface: "2" },

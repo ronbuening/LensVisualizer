@@ -229,6 +229,11 @@ const LENS_DATA = {
     maxTraceFieldDeg: 52.9,
   },
 
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source defines back focus as an air-equivalent length and lists no plate.",
+  },
+
   groups: [
     { text: "Front group", fromSurface: "1", toSurface: "6" },
     { text: "Rear group", fromSurface: "8", toSurface: "17" },

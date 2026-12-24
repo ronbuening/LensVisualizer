@@ -440,6 +440,11 @@ const LENS_DATA = {
     bladeRoundedness: 1,
   },
 
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source lists plates behind the lens; the last gap holds them as air (t/n).",
+  },
+
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "3" },
     { text: "G2", fromSurface: "4", toSurface: "12" },

@@ -606,6 +606,8 @@ const LENS_DATA = {
     kind: "rectilinear",
     fullFieldDeg: 5.06,
   },
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+
   layout: {
     yScFill: 0.78,
   },

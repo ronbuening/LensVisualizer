@@ -401,8 +401,16 @@ const LENS_DATA = {
       gapAfterMm: 1.0,
       source:
         "JP 2019-219472 A, Numerical Example 5, PDF pp21-22, printed pp20-21, surfaces 31–32; physical dimensions retained.",
+      identity: {
+        role: "lowPassFilter",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent's reference signs identify the plate ahead of the image plane as LPF, a low-pass filter; it stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "L1 FIXED", fromSurface: "1", toSurface: "14" },
