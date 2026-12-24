@@ -14,7 +14,7 @@ Samsung made interchangeable lenses for only a few years. Its newsroom still has
 | Published | Article | Language | Surface & Stop |
 | --- | --- | --- | --- |
 | 2014-12-10 | [How the premium S 50–150mm F2.8 came about](https://news.samsung.com/kr/%ed%94%84%eb%a6%ac%eb%af%b8%ec%97%84-s-%eb%a0%8c%ec%a6%88-50-150mm-f2-8-%ed%83%84%ec%83%9d-%eb%b9%84%ed%99%94) | Korean | — |
-| 2011-07-06 | [Imaging Innovation: How NX Lenses Came to Be](https://news.samsung.com/global/making-the-impossible-possible-%E2%80%93-how-nx-lenses-came-to-be) | English | [20mm f/2.8](/lens/samsung-nx-20mm-f28) · [18–55mm f/3.5–5.6 OIS](/lens/samsung-nx-18-55mm-f35-56-ois) |
+| 2011-07-06 | [Imaging Innovation: How NX Lenses Came to Be](https://news.samsung.com/global/making-the-impossible-possible-%E2%80%93-how-nx-lenses-came-to-be) | English | [20mm f/2.8](/lens/samsung-nx-20mm-f28) · [18–55mm f/3.5–5.6 OIS (the article does not say which version)](/lens/samsung-nx-18-55mm-f35-56-ois) |
 | 2011-05-17 | [The planners, marketers and designers of the NX lenses](https://news.samsung.com/kr/1203) | Korean | — |
 | 2011-05-04 | [The people who made the small, strong NX lenses](https://news.samsung.com/kr/1173) | Korean | [18–200mm f/3.5–6.3 ED OIS](/lens/samsung-nx-18-200mm-f35-63-ed-ois) · [60mm f/2.8 Macro ED OIS SSA](/lens/samsung-60mm-f28-macro-ed-ois-ssa) · [85mm f/1.4 ED SSA](/lens/samsung-85mm-f14-ed-ssa) |
 

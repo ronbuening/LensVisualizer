@@ -10,36 +10,37 @@ toc: true
 
 # Ricoh: GR Lens Stories
 
-The GR line has always been built around a fixed lens. Ricoh Imaging tells its story in three places: interviews with the developers of the first GR DIGITAL, a library of its film cameras, and an illustrated GR history.
+GR cameras have always had a built-in prime lens. Ricoh Imaging tells its story in three places: interviews with the developers of the first GR DIGITAL, a library of its film cameras, and an illustrated GR history.
 
 ## GR DIGITAL Developer Interviews
 
-These English interviews accompanied the GR DIGITAL of October 2005. Lens developers Ikuya Tsurukawa and Takao Saito wanted sharpness and brightness to stay nearly even from the center to the edge of the picture. A fixed lens would have made that easier, but a small camera needed one that retracts, so Ricoh developed a lens-alignment process along with the lens.
+These English interviews accompanied the GR DIGITAL of October 2005. Lens developers Ikuya Tsurukawa and Takao Saito wanted sharpness and brightness to stay nearly even from the center to the edge of the picture. A lens group that stays in place would have made that easier. A small camera needed one that retracts, so Ricoh developed a lens-alignment process along with the lens.
 
 | Interview | Subject | Surface & Stop |
 | --- | --- | --- |
 | [Planning](https://www.ricoh-imaging.co.jp/english/r_dc/gr/gr_digital/story/01.html) | The film GR1 as the model for the digital camera | [GR1 28mm F2.8](/lens/ricoh-gr1-28f28) |
-| [High quality pictures: GR lens design](https://www.ricoh-imaging.co.jp/english/r_dc/gr/gr_digital/story/02/02.html) | Optical targets, the retracting lens and the seven-blade diaphragm | — |
-| [High quality pictures: image engine](https://www.ricoh-imaging.co.jp/english/r_dc/gr/gr_digital/story/02/03.html) | Image processing and out-of-focus rendering | — |
+| [High quality pictures: GR lens design](https://www.ricoh-imaging.co.jp/english/r_dc/gr/gr_digital/story/02/02.html) | Optical targets, the retracting lens group and its alignment | — |
+| [High quality pictures: image engine](https://www.ricoh-imaging.co.jp/english/r_dc/gr/gr_digital/story/02/03.html) | Image processing, out-of-focus rendering and the seven-blade diaphragm | — |
 
 The 5.9mm F2.4 lens of the first GR DIGITAL is not in the catalog.
 
 ## The Film GR Lenses
 
-Ricoh's film camera library is in Japanese. Its most detailed lens article is about the GR lenses made in Leica screw mount.
+Ricoh's film camera library, in Japanese, includes an article on the GR lenses made in Leica screw mount.
 
 | Camera or lens | Official article | Surface & Stop |
 | --- | --- | --- |
 | GR21, with its 21mm F3.5 | [Read at Ricoh](https://www.ricoh-imaging.co.jp/japan/products/ricoh-filmcamera_lib/library/2001.html) | — |
-| GR 28mm F2.8 (1997) and 21mm F3.5 (1999) in Leica screw mount | [Read at Ricoh](https://www.ricoh-imaging.co.jp/japan/products/ricoh-filmcamera_lib/library/1997.html) | [GR1 28mm F2.8 (the lens it was based on)](/lens/ricoh-gr1-28f28) |
+| GR 28mm F2.8 (1997) and 21mm F3.5 (1999) in Leica screw mount | [Read at Ricoh](https://www.ricoh-imaging.co.jp/japan/products/ricoh-filmcamera_lib/library/1997.html) | [GR1 28mm F2.8 (basis of the screw-mount 28mm)](/lens/ricoh-gr1-28f28) |
 | GR1 (1996) | [Read at Ricoh](https://www.ricoh-imaging.co.jp/japan/products/ricoh-filmcamera_lib/library/1996.html) | [GR1 28mm F2.8](/lens/ricoh-gr1-28f28) |
-| XR Rikenon 50mm F2 (1980), with molded plastic barrel parts | [Read at Ricoh](https://www.ricoh-imaging.co.jp/japan/products/ricoh-filmcamera_lib/library/1980a2.html) | — |
 
-The article on the Leica-mount lenses says that the seven elements of the 28mm are cemented into four groups to limit decentering errors and internal reflections. Each lens was adjusted individually, twice for centering and once for spacing.
+The article on the Leica-mount lenses says that cementing the 28mm's seven elements into four groups reduced internal reflections and made the image less sensitive to decentering. Each lens was adjusted for centering at two points and for spacing at one.
+
+The same library covers the [XR Rikenon 50mm F2](https://www.ricoh-imaging.co.jp/japan/products/ricoh-filmcamera_lib/library/1980a2.html) of 1980, an SLR lens that used molded plastic barrel parts to save weight.
 
 ## GR History
 
-Ricoh's [GR series page](https://www.ricoh-imaging.co.jp/english/brand/gr/) has an entry for each camera. These describe or announce the lenses in the catalog.
+Ricoh's [GR series page](https://www.ricoh-imaging.co.jp/english/brand/gr/) dates each camera. The last column links to the diagram of the lens it carried.
 
 | Date | Camera | Surface & Stop |
 | --- | --- | --- |

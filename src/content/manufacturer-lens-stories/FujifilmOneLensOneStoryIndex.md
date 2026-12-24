@@ -83,7 +83,7 @@ Fujifilm's stories archive also holds standalone lens features outside the named
 | 2016-02-25 | XF100–400mmF4.5–5.6 R LM OIS WR | [XF100-400mmF4.5-5.6 R LM OIS WR -The Final Piece-](https://www.fujifilm-x.com/global/stories/xf100-400mmf45-56-r-lm-ois-wr-the-final-piece/) | [XF100–400mmF4.5–5.6](/lens/fujifilm-fujinon-xf-100-400mm-f45-56-r-lm-ois-wr) · [XF50–140mmF2.8 (source of the weight-saving method)](/lens/fuji-xf-50140mm-f28) |
 | 2015-06-03 | XF90mmF2 R LM WR, lens design | [Lens design of XF90mmF2 R LM WR](https://www.fujifilm-x.com/global/stories/lens-design-of-xf90mmf2-r-lm-wr/) | [XF90mmF2 R LM WR](/lens/fujifilm-xf90f2) |
 | 2015-05-11 | XF90mmF2 R LM WR, autofocus motor | [Quad Linear Motor of XF90mmF2 LM WR](https://www.fujifilm-x.com/global/stories/quad-linear-motor-of-xf90mmf2-r-lm-wr/) | [XF90mmF2 R LM WR](/lens/fujifilm-xf90f2) |
-| 2015-01-21 | Weather sealing in extending zooms | [Weather Resistant technology](https://www.fujifilm-x.com/global/stories/weather-resistant-technology/) | [XF16–55mmF2.8 R LM WR](/lens/fuji-xf-16-55-f28) · [XF50–140mmF2.8](/lens/fuji-xf-50140mm-f28) · [XF18–135mmF3.5–5.6](/lens/fujifilm-fujinon-xf-18-135mm-f35-56-r-lm-ois-wr) |
+| 2015-01-21 | Weather sealing in three WR zooms, and ventilation in those that extend | [Weather Resistant technology](https://www.fujifilm-x.com/global/stories/weather-resistant-technology/) | [XF16–55mmF2.8 R LM WR](/lens/fuji-xf-16-55-f28) · [XF50–140mmF2.8](/lens/fuji-xf-50140mm-f28) · [XF18–135mmF3.5–5.6](/lens/fujifilm-fujinon-xf-18-135mm-f35-56-r-lm-ois-wr) |
 | 2014-12-16 | Weight targets for the XF50–140mmF2.8 | [The challenge to cut the weight under 1kg](https://www.fujifilm-x.com/global/stories/the-challenge-to-cut-the-weight-under-1kg/) | [XF50–140mmF2.8](/lens/fuji-xf-50140mm-f28) |
 | 2014-10-09 | FUJINON lens manufacturing (video) | [Craftsmanship of FUJINON](https://www.fujifilm-x.com/global/stories/craftsmanship-of-fujinon/) | — |
 
@@ -91,7 +91,7 @@ GFX ETERNA 55 Development Stories #1–4 cover the camera body and are not liste
 
 ## MK Cine Lens Interview
 
-[Realizing Cinelens Weighing Less than 1kg](https://www.fujifilm.com/us/en/business/cine-and-broadcast/cine-lens/case-studies/less-than-1kg) ([Japanese original](https://www.fujifilm.com/jp/ja/business/cine-and-broadcast/cinelens/case-studies/less-than-1kg)) brings together the planner, optical and mechanical designers and production engineers of the MK18–55mm and MK50–135mm. The front element had to shrink from about 90mm to under 60mm so that both zooms could share a filter size. The designers adapted the zoom layout of an earlier 8K lens, and chose glasses that offset the effect of temperature on the plastic barrel.
+[Realizing Cinelens Weighing Less than 1kg](https://www.fujifilm.com/us/en/business/cine-and-broadcast/cine-lens/case-studies/less-than-1kg) ([Japanese original](https://www.fujifilm.com/jp/ja/business/cine-and-broadcast/cinelens/case-studies/less-than-1kg)) brings together product planners, optical and mechanical designers and optical engineers to explain how the MK18–55mm and MK50–135mm were designed and built. The front element had to shrink from about 90mm to under 60mm so that both zooms could share a filter size. The designers adapted the zoom layout of an earlier 8K lens. To keep focus steady as the plastic barrel warmed or cooled, they optimized lens shapes and glass types together.
 
 The interview is about the E-mount MK lenses. The catalog has their X-mount versions.
 

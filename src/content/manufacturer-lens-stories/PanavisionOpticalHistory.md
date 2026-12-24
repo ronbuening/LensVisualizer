@@ -15,7 +15,7 @@ The anniversary article goes through the lenses series by series. These are some
 
 - The APO Panatar used prisms to squeeze the picture by 1.25×, following a system patented by Walter Wallin. It was made for MGM's Camera 65, later called Ultra Panavision 70.
 - The Auto Panatar of 1958 was a 2× anamorphic camera lens for 35mm film. It removed the distortion that early CinemaScope lenses were known for.
-- One Sphero Panatar was built for a single shot, the long take in _Lawrence of Arabia_ in which Omar Sharif rides out of the desert haze. The article shows the lens with its designer, George Kraemer.
-- The Super Speed primes followed in 1976, and Panavision calls the Primo series the first completely matched family of primes and zooms made for motion pictures.
+- One Sphero Panatar was built for a single shot, the long take in _Lawrence of Arabia_ in which Omar Sharif rides out of the desert haze. The article shows Panavision optical designer George Kraemer holding the lens.
+- The Super Speed primes followed in the 1970s, and Panavision calls the Primo series the first completely matched family of primes and zooms made for motion pictures.
 
 Panavision has rented rather than sold its lenses since 1964, and most of the series in the article are still in use. The catalog has no Panavision designs.

@@ -20,9 +20,8 @@ The two-part 90mm Macro story follows the same lens from optical design through 
 | --- | --- | --- |
 | M.Zuiko Digital ED 90mm f/3.5 Macro IS PRO | [Part 1, optical design](https://note.jp.omsystem.com/n/n01bd98421f43) · [Part 2, mechanical design and stabilization](https://note.jp.omsystem.com/n/nbba823d6a8cf) (Japanese, both 2023-03-23) · [photographer and developer discussion](https://jp.omsystem.com/showroom/contens/detail/29) (Japanese video) | [90mm f/3.5 Macro IS PRO](/lens/om-system-mzuiko-digital-ed-90mm-f35-macro-is-pro) · [30mm f/3.5 Macro (existing macro in the range)](/lens/olympus-mzuiko-digital-ed-30mm-f35-macro) |
 | M.Zuiko Digital ED 20mm f/1.4 PRO | [Photographer and developer discussion](https://jp.omsystem.com/showroom/contens/detail/19) (Japanese video) | [20mm f/1.4 PRO](/lens/om-system-mzuiko-digital-ed-20mm-f14-pro) |
-| M.Zuiko Digital ED 8–25mm f/4 PRO | [Photographer and developer discussion](https://youtu.be/CmBe-oWyENw) (Japanese video) | [8–25mm f/4 PRO](/lens/olympus-mzuiko-8-25-f4-pro) |
 
-Olympus also published a developer interview on the [M.Zuiko Digital ED 150–400mm f/4.5 TC1.25× IS PRO](/lens/olympus-mzuiko-150400mm-f45-tc125-is-pro), but that page is no longer online. A [2021 award notice](https://jp.omsystem.com/content/000116220.pdf) (Japanese) names members of the development team.
+Olympus also published a developer interview on the [M.Zuiko Digital ED 150–400mm f/4.5 TC1.25× IS PRO](/lens/olympus-mzuiko-150400mm-f45-tc125-is-pro), but that page is no longer online. A [2021 award notice](https://jp.omsystem.com/content/000116220.pdf) (Japanese) names members of the development team. A video talk on the [M.Zuiko Digital ED 8–25mm f/4 PRO](/lens/olympus-mzuiko-8-25-f4-pro) has since been made private.
 
 ## Olympus XA
 
@@ -35,7 +34,7 @@ In his [XA design lecture](https://www.olympus-global.com/technology/museum/lect
 The XA chapters belong to a longer series of lectures that Maitani gave at the JCII Camera Museum in 2005. Two more parts deal with lenses.
 
 - [The Olympus Pen](https://www.olympus-global.com/technology/museum/lecture/vol1_02/): Maitani asked the lens department for a lens as good as the Leica's without setting a price limit. The resulting D-Zuiko used up most of the budget for a camera that had to sell for 6,000 yen.
-- [The OM-1](https://www.olympus-global.com/technology/museum/lecture/vol2_02/): the goal was to halve the weight of the whole SLR system, lenses included.
+- [The OM-1](https://www.olympus-global.com/technology/museum/lecture/vol2_04/): the goal was to halve the weight of the whole SLR system, lenses included.
 
 ## Lens Manufacture
 

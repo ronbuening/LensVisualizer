@@ -28,7 +28,7 @@ This guide gathers those first-party articles in one place. Each company page li
 - **[Ricoh — GR Lens Stories](/articles/ricoh-gr-lens-stories-index)** — the first GR DIGITAL’s lens developers, the film GR lenses, and a history of the GR series.
 - **[SIGMA — Ohsone's Anecdotes](/articles/sigma-ohsones-anecdotes-index)** — Ohsone’s ten product tales, the eight-part GROUND BREAKING history series, engineer interviews, and reports on how SIGMA makes lenses.
 - **[Tamron — Lens Development Histories](/articles/tamron-lens-development-histories-index)** — the company's lens timeline, its 90mm Macro and all-in-one zoom histories, and articles on stabilization, focus motors and lens making.
-- **[Tokina — Product Manager's Diary](/articles/tokina-product-managers-diary-index)** — nine memoirs of Tokina’s early autofocus lenses and the company history.
+- **[Tokina — Product Manager's Diary](/articles/tokina-product-managers-diary-index)** — a nine-part diary on product planning and Tokina’s early autofocus lenses, plus the company history.
 - **[Cosina — The Makers of the APO-LANTHAR 50mm F2](/articles/cosina-apo-lanthar-development-stories-index)** — four interviews on designing, planning, and manufacturing the Voigtländer APO-LANTHAR.
 - **[Konica and Minolta — Lens Design Histories](/articles/konica-minolta-lens-histories-index)** — technical papers on lens design at Konica from the 1931 Hexar to the M-Hexanon lenses, and on two Minolta designs.
 

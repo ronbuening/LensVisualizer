@@ -16,7 +16,7 @@ Voigtländer began in Vienna in 1756 and later moved to Brunswick. Cosina has ma
 
 Two Cosina articles cover the historic lenses.
 
-[フォクトレンダーとは](https://www.cosina.co.jp/news/%E3%83%95%E3%82%A9%E3%82%AF%E3%83%88%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%81%A8%E3%81%AF/) (What is Voigtländer?, 2000-02-01) runs from the company's founding to its absorption by Zeiss Ikon. Its milestones include Petzval's portrait lens of 1840, which Cosina calls the first photographic lens designed by calculation, Hans Harting's Heliar of 1900 and the group of lenses that Albrecht Wilhelm Tronnier introduced in 1950.
+[フォクトレンダーとは](https://www.cosina.co.jp/news/%E3%83%95%E3%82%A9%E3%82%AF%E3%83%88%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%81%A8%E3%81%AF/) (What is Voigtländer?, 2000-02-01) traces the company from its founding through the merger with Zeiss Ikon to the brand's later years under Rollei and Plusfoto. Its milestones include Petzval's portrait lens of 1840, which Cosina calls the first photographic lens designed by calculation, Hans Harting's Heliar of 1900 and the lenses by Albrecht Wilhelm Tronnier, the Ultron and Nokton among them, that Voigtländer announced in 1950.
 
 [APO-LANTHARの誕生の歴史](https://www.cosina.co.jp/news/apo-lanthar%E3%81%AE%E8%AA%95%E7%94%9F%E3%81%AE%E6%AD%B4%E5%8F%B2/) (The birth of the APO-LANTHAR, 2017-07-20) follows one line of descent. Harting's Heliar had five elements in three groups. Tronnier kept that arrangement for the Apo-Lanthar but used new glasses to correct the longitudinal color error that mattered more once photographers turned to color film. The Bessa II was offered with an Apo-Lanthar, a Color-Heliar or a Color-Skopar.
 
@@ -40,7 +40,7 @@ Cosina names the Nokton and Ultron only as families, so those links are examples
 | --- | --- | --- |
 | 2003 | NOKTON 35mm F1.2 Aspherical | [NOKTON 35mm f/1.2](/lens/voigtlander-nokton-35-f12) |
 | 2000 | ULTRA WIDE-HELIAR 12mm F5.6 | [ULTRA WIDE-HELIAR 12mm f/5.6](/lens/voigtlander-ultra-wide-heliar-12mm-f56-aspherical-l39) |
-| 1999 | SUPER WIDE-HELIAR 15mm F4.5 | [SUPER WIDE-HELIAR 15mm f/4.5 (later SL-mount version)](/lens/voigtlander-super-wide-heliar-15mm-f45-aspherical-sl) |
+| 1999 | SUPER WIDE-HELIAR 15mm F4.5 | [SUPER WIDE-HELIAR 15mm f/4.5 SL (2003 version for Nikon F)](/lens/voigtlander-super-wide-heliar-15mm-f45-aspherical-sl) |
 
 The four-part development series on a more recent lens has [its own page](/articles/cosina-apo-lanthar-development-stories-index).
 

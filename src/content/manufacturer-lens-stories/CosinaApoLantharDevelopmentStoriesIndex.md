@@ -21,6 +21,6 @@ Cosina's 2019 [APO-LANTHAR development series](https://www.cosina.co.jp/category
 
 **[Open the Voigtländer APO-LANTHAR 50mm f/2 Aspherical on Surface & Stop](/lens/apo-lanthar-50f2).** The series covers the original Sony E-mount lens.
 
-In Volume 1, optical designer Hirokazu Shimada also talks about lenses whose light path he finds beautiful. One of them is the [NOKTON 75mm F1.5 for Leica M](/lens/voigtlander-nokton-vintage-line-vm-75mm-f1-5-aspherical). The introduction's timeline marks two wide-angles as world firsts, the [ULTRA WIDE-HELIAR 12mm F5.6](/lens/voigtlander-ultra-wide-heliar-12mm-f56-aspherical-l39) and the [NOKTON 35mm F1.2](/lens/voigtlander-nokton-35-f12).
+In Volume 1, optical designer Hirokazu Shimada also talks about lenses whose light path he finds beautiful. One of them is the [NOKTON 75mm F1.5 for Leica M](/lens/voigtlander-nokton-vintage-line-vm-75mm-f1-5-aspherical). Among the lenses that the introduction's timeline marks as world firsts are the [ULTRA WIDE-HELIAR 12mm F5.6](/lens/voigtlander-ultra-wide-heliar-12mm-f56-aspherical-l39) and the [NOKTON 35mm F1.2](/lens/voigtlander-nokton-35-f12).
 
 For the older lenses behind these names, see [Voigtländer: From Petzval to Cosina](/articles/voigtlander-lens-history).
