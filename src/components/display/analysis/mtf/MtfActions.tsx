@@ -8,7 +8,8 @@ import { mtfCsv } from "./mtfCsv.js";
 import type { MtfExportInfo } from "./mtfExportContext.js";
 import { mtfSweepCsv, mtfAllSamplesCsv, mtfViewCsv } from "./mtfExportCsv.js";
 import { buildMtfSvg } from "./mtfExportImage.js";
-import { downloadMtfBlob, mtfPngBlob, snapshotMtfChart } from "./mtfDownload.js";
+import { downloadBlob } from "../../../../utils/downloadBlob.js";
+import { mtfPngBlob, snapshotMtfChart } from "./mtfDownload.js";
 
 interface MtfActionsProps {
   result: MtfResult | null;
@@ -122,7 +123,7 @@ export default function MtfActions({
       const stem = `${context.lens_key.replace(/[^a-zA-Z0-9_-]/g, "-")}-${view === "field" ? "image-height" : view}-${context.generation_date}`;
       if (kind === "view" || kind === "all") {
         const csv = kind === "view" ? mtfViewCsv(options) : mtfAllSamplesCsv(options);
-        downloadMtfBlob(
+        downloadBlob(
           new Blob([csv], { type: "text/csv;charset=utf-8" }),
           `${stem}-${kind === "all" ? "all-sampled-values" : "this-view"}.csv`,
         );
@@ -131,7 +132,7 @@ export default function MtfActions({
         const image = buildMtfSvg(snapshotMtfChart(chartRef.current), info, t);
         const blob =
           kind === "png" ? await mtfPngBlob(image) : new Blob([image.svg], { type: "image/svg+xml;charset=utf-8" });
-        downloadMtfBlob(blob, `${stem}.${kind}`);
+        downloadBlob(blob, `${stem}.${kind}`);
       }
     } catch {
       setExportError(msg(kind === "png" ? "mtf.exportPngFailed" : "mtf.exportFailed"));

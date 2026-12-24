@@ -106,6 +106,8 @@ interface DiagramHeaderProps {
   comparisonDetails?: { expanded: boolean; onChange: (expanded: boolean) => void };
   /** The lens builder's drafts have no production lens to photograph, so it hides the Flickr search link. */
   showPhotoSearch?: boolean;
+  /** Opens the prescription export. Left out, there is no export link; pass a stable function, since this is memoized. */
+  onOpenExport?: () => void;
 }
 
 const DiagramHeader = memo(
@@ -161,6 +163,7 @@ const DiagramHeader = memo(
       minHeaderHeight,
       comparisonDetails,
       showPhotoSearch = true,
+      onOpenExport,
     },
     ref,
   ) {
@@ -230,6 +233,32 @@ const DiagramHeader = memo(
                 >
                   flickr ↗
                 </a>
+              )}
+              {onOpenExport && (
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  title={msg("viewer.export.title")}
+                  onClick={onOpenExport}
+                  style={{
+                    background: isWide ? "none" : t.toggleBg,
+                    border: isWide ? "none" : `1px solid ${t.toggleBorder}`,
+                    borderBottom: isWide ? `1px solid ${t.descLinkColor}40` : undefined,
+                    borderRadius: isWide ? 0 : 5,
+                    color: t.descLinkColor,
+                    cursor: "pointer",
+                    fontFamily: "inherit",
+                    fontSize: compact ? 10 : 11,
+                    letterSpacing: "0.06em",
+                    lineHeight: "inherit",
+                    minHeight: isWide ? undefined : 28,
+                    padding: isWide ? 0 : "4px 10px",
+                    transition: "color 0.3s, border-color 0.3s",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {msg("viewer.export.open")}
+                </button>
               )}
               <LensTaxonomyBadges
                 key={L.source.key}
