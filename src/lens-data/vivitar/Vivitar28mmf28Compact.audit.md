@@ -1,0 +1,11 @@
+# Source gate closure and limited control correction
+
+DispositionQUALIFIED_PROVISIONAL_INFINITY_REPRESENTATIVE. One model; canonicalpoweredoptics andallsourceR/d/nd/Vd/BF/estimatediris/rim data match priorverifiedreviewexactly. No opticalrebuild, refocus or optimization. OnlyOEM-primaryapertureboundf22→f16andremovaloff22listentrycorrected. This falls under explicit permission to preserve canonicaldata unless new evidence requirescorrection. Priorreviewfiles/ZIPremainimmutable; fullpriorpayloads preserved underprior- names.
+
+The9newsourcepayloadhashes andCRCindependentlypass. Original signedPDF/TableI/claim5,otherexamples,Fig1/2/3andOEMpages8/11personallyinspected. Former originalpixel/iris-reviewblocker is closed; lack ofsignediris now remainsanexplicitestimatewithinacceptedrepresentativescope, not falsely claimed a measuredfactoryiris. ExactsameD6placement is independently supportedby distortion/focus behavior atrepresentativeprecision; notexact-sourcecurveparity.
+
+Opticaldataidentityproof: comparison-summary.json establishes pre-correctionbothcanonicalbytehashes againstoriginalreviewZIP. aperture-range-correction.json provesonlytwoaperturecontrolfields changed. source-plots.py changes no authoredopticalrow: independentforwardSnell is analysis, existingestimated spectralresolver output used only diagnosticwavelengths. SourceFig2Afocusdelta0.073332mmmaximumexceedsrasteruncertaintyandisretained; no hiddenfocuszero alignment. Fig3pupilaxis/cutoffandglasslineuncertainty preventexactwavefanidentityclaim.
+
+Prior950scopedregressionsandfulloptical/nativeMTF/rayreceiptsare reusedonunchangedruntime/mainheadf0cce2d. No claim thattheywereallrerun. NewstrictTS andbothBuilderexport/reload verify corrected aperturecontrolrange,f16endpoint. Rerunlimitedtochangedcontrols/sourceanalysis. Actualappserveracbe2e5hasidenticaloptics/types/Buildertrees tocurrentmain; prioridentityproof retained.
+
+Previous bigsourcepacketdownloadclosedwithoutretry. New separately providedsource supplement fetchednormallywithfullbyteSHA/CRC9payloadhashverification. Neither bypassnorredoofblockedsourceaction. Owner-privateCheckpoints only,nestedZIPsnone,rootallpayloadhashesandremotereadbackrequired. No packageuserdelivery,commit,PR,merge,deploymentorsharingchange.
