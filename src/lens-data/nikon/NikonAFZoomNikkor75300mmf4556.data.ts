@@ -98,7 +98,7 @@ const LENS_DATA = {
       vd: 25.5,
       indexReference: "d",
       focalLengthMm: 58.09,
-      glass: "Unmatched (nd 1.80458 / νd 25.5)",
+      glass: "SF6 (Schott), close catalog glass to nd 1.80458 / νd 25.5",
       role: "High-dispersion positive member of the cemented pair in G2",
       cemented: "C2",
     },

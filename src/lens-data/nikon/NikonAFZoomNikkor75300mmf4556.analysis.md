@@ -66,7 +66,7 @@ The pair has a focal length of only +587.18 mm. Its main task is to correct the 
 
 ### L21 and L22 — Cemented Pair
 
-- L21, positive meniscus, convex toward the film: nd = 1.80458, νd = 25.5. Glass: Unmatched. f = +58.09 mm.
+- L21, positive meniscus, convex toward the film: nd = 1.80458, νd = 25.5. Glass: no exact catalog glass, SF6 (Schott) used for colour. f = +58.09 mm.
 - L22, biconcave negative: nd = 1.62041, νd = 60.3. Glass equivalent: J-SK16 (Hikari). f = −39.22 mm.
 
 The pair diverges with a focal length of −122.47 mm. L21 is made of dense flint and offsets the colour of the two negative elements in G2. Its glass is almost the same type as that of L13, although the printed index and Abbe number differ slightly.
@@ -121,13 +121,13 @@ L45 gives G4 its telephoto effect. The strongly curved front face, with a radius
 
 ## Glass Identification
 
-Table 1 gives the refractive index and Abbe number at the 587.6 nm d line. Twelve of the thirteen pairs agree with a catalog glass within 0.00001 in index and 0.05 in Abbe number. These names supply dispersion curves and do not identify Nikon's suppliers. [Patent, pp. 6–7](https://patents.google.com/patent/JPS6478210A/en)
+Table 1 gives the refractive index and Abbe number at the 587.6 nm d line. Twelve of the thirteen pairs agree with a catalog glass within 0.00001 in index and 0.05 in Abbe number. L21 has no exact match. These names supply dispersion curves and do not identify Nikon's suppliers. [Patent, pp. 6–7](https://patents.google.com/patent/JPS6478210A/en)
 
 | Elements           | Catalog glass    |   $n_d$ | $\nu_d$ | Role                                     |
 | ------------------ | ---------------- | ------: | ------: | ---------------------------------------- |
 | L11, L12, L31, L41 | J-BK7A (Hikari)  | 1.51680 |    64.1 | Main positive crown                      |
 | L13                | S-TIH6 (Ohara)   | 1.80518 |    25.4 | Flint in the front pair                  |
-| L21                | Unmatched        | 1.80458 |    25.5 | Flint in the second pair                 |
+| L21                | SF6 (Schott), close   | 1.80458 |    25.5 | Flint in the second pair            |
 | L22                | J-SK16 (Hikari)  | 1.62041 |    60.3 | Negative dense crown                     |
 | L23                | J-LAK8 (Hikari)  | 1.71300 |    54.0 | Negative lanthanum crown                 |
 | L32                | J-LAF7 (Hikari)  | 1.74950 |    35.2 | Negative lanthanum flint                 |
@@ -136,7 +136,7 @@ Table 1 gives the refractive index and Abbe number at the 587.6 nm d line. Twelv
 | L44                | SF56A (Schott)   | 1.78470 |    26.1 | Positive flint for lateral colour        |
 | L45                | J-LAK10 (Hikari) | 1.72000 |    50.3 | Negative lanthanum crown at the rear     |
 
-No catalog glass matches L21 closely enough, so its dispersion follows the Abbe number alone. Fig. 2 plots the g line (435.8 nm) about 0.47 mm behind the d-line focus at the tele end. The model gives about 0.70 mm, and the missing curve for L21 is the most likely reason.
+The nearest catalog glasses to L21 are of the SF6 type. Schott's SF6, with an index 0.0006 higher and an Abbe number 0.07 lower than printed, follows the patent's colour plots best. It is an approximation, not an identified glass. The model keeps the printed index and Abbe number and takes only the shape of the dispersion curve from SF6. The g-line focus (435.8 nm) then lies 0.06 mm behind the d-line focus at the wide end and 0.44 mm behind it at the tele end. Fig. 2 plots about 0.05 and 0.47 mm.
 
 ## Focus Mechanism
 
