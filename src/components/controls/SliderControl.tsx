@@ -15,6 +15,7 @@ interface SliderControlProps {
   compact: boolean;
   useSideLayout: boolean;
   label: string;
+  /** Width the label column takes to line the readouts up, given back when the row is too tight for it. */
   labelMinWidth: number;
   displayValue: string;
   displayValueStyle?: React.CSSProperties;
@@ -120,6 +121,9 @@ export default function SliderControl({
             }
       }
     >
+      {/* The label starts at its text and the note at its longest word; the buttons keep their width. Spare room goes to
+          the label's alignment padding first, then to the note, so a tight row wraps the note and closes up the padding
+          before it pushes a button past the edge. */}
       <div
         style={{
           display: "flex",
@@ -129,22 +133,46 @@ export default function SliderControl({
           ...(noteBelow && { flexWrap: "wrap" }),
         }}
       >
-        <span style={{ ...SLIDER_LABEL, color: t.label, minWidth: labelMinWidth }}>{label}</span>
+        <span
+          style={{
+            ...SLIDER_LABEL,
+            color: t.label,
+            flex: "1000 0 auto",
+            minWidth: "max-content",
+            maxWidth: labelMinWidth,
+          }}
+        >
+          {label}
+        </span>
         <span style={{ ...SLIDER_VALUE_BASE, color: t.focusDist, ...displayValueStyle }}>{displayValue}</span>
         {displayNote && (
           <span
-            style={{ fontSize: 9.5, color: t.desc, minWidth: 0, ...(noteBelow && { order: 1, flexBasis: "100%" }) }}
+            style={{
+              fontSize: 9.5,
+              color: t.desc,
+              /* Japanese and Korean would otherwise break inside a word. */
+              wordBreak: "keep-all",
+              ...(noteBelow
+                ? { order: 1, flexBasis: "100%" }
+                : { flex: "1 0 auto", width: "min-content", maxWidth: "max-content", lineHeight: 1 }),
+            }}
           >
             {displayNote}
           </span>
         )}
-        {action && <span style={{ marginLeft: "auto", display: "flex", alignItems: "center" }}>{action}</span>}
+        {action && (
+          <span
+            style={{ marginLeft: "auto", display: "flex", alignItems: "center", flexShrink: 0, whiteSpace: "nowrap" }}
+          >
+            {action}
+          </span>
+        )}
         {collapsible && (
           <CollapseButton
             expanded={!!expanded}
             onToggle={() => onExpandedChange?.(!expanded)}
             theme={t}
-            style={{ marginLeft: action ? 0 : "auto" }}
+            style={{ marginLeft: action ? 0 : "auto", flexShrink: 0 }}
           />
         )}
       </div>
