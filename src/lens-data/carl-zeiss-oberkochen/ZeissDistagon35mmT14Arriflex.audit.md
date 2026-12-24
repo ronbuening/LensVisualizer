@@ -47,12 +47,12 @@ The surfaces stay clear of each other. The iris alone limits the axial beam: the
 | Elements        | Catalog glass      |       Δnd |   Δνd |
 | --------------- | ------------------ | --------: | ----: |
 | L1              | N-SSK8 (SCHOTT)    |  +0.00001 | +0.05 |
-| L2, L3a, L6, L7 | K-LaSFn16 (SUMITA) |  −0.00001 | +0.05 |
+| L2, L3a, L6, L7 | LAFN21 (SCHOTT)    |   0.00000 | +0.10 |
 | L3b             | SF1 (SCHOTT)       |   0.00000 | −0.01 |
 | L4              | LLF1 (SCHOTT)      |   0.00000 |  0.00 |
 | L5              | SF55 (SCHOTT)      |   0.00000 |  0.00 |
 
-N-LAF21 (SCHOTT) lies 0.00031 below the printed index of the four positive elements, so the closer SUMITA glass is used. SF55 is a discontinued SCHOTT glass; its dispersion comes from an older published glass library. It matches the printed index and Abbe number of L5, which does not show that ZEISS used it.
+N-LAF21 (SCHOTT) lies 0.00031 below the printed index of the four positive elements. LAFN21 and SF55 are discontinued SCHOTT glasses; their dispersion comes from an older published glass library. They match the printed values, which does not show that ZEISS used them. SUMITA's K-LaSFn16 (1.78830 / 47.42) is as close; LAFN21 is used because the other ZEISS lenses here with this printed pair carry it.
 
 ## Product Identification
 
@@ -84,6 +84,7 @@ No printed radius, thickness, index, Abbe number or aspheric coefficient was cha
 
 - ARRI's own date for the Super Speed series, 1975, was added to the analysis with its source. The text had relied on CineLensWiki's 1974 for the year.
 - The catalog glass for L5 was changed from PBH25 (OHARA), whose Abbe number is 0.16 too high, to SF55 (SCHOTT), which matches the printed 1.76180 / 26.95.
+- The catalog glass for L2, L3a, L6 and L7 was changed from K-LaSFn16 (SUMITA) to LAFN21 (SCHOTT) once that row was in the catalog. The paraxial C, F and g foci move by less than 0.003 mm against d.
 
 ## Remaining Questions
 

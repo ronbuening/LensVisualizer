@@ -58,13 +58,13 @@ The front element is weakly curved toward the subject and strongly curved at the
 
 ### L2: Biconvex Positive
 
-nd = 1.78831, νd = 47.37. Glass: K-LaSFn16 (SUMITA) equivalent. f = +50.7 mm.
+nd = 1.78831, νd = 47.37. Glass: LAFN21 (SCHOTT) equivalent. f = +50.7 mm.
 
 L2 collects the diverging beam. High-index glass keeps its curves moderate at f/1.24. Its front radius (53.5 mm) differs on purpose from the rear radius of L1 (37.1 mm): the patent asks for unequal curvatures on the two sides of the air space α.
 
 ### L3a and L3b: Cemented Meniscus M
 
-L3a: nd = 1.78831, νd = 47.37. Glass: K-LaSFn16 (SUMITA) equivalent. f = +41.2 mm. Biconvex Positive.\
+L3a: nd = 1.78831, νd = 47.37. Glass: LAFN21 (SCHOTT) equivalent. f = +41.2 mm. Biconvex Positive.\
 L3b: nd = 1.71736, νd = 29.52. Glass: SF1 (SCHOTT) equivalent. f = −39.3 mm. Biconcave Negative.
 
 The pair is a thick, weak positive meniscus, f = +246.7 mm. The patent makes this component thicker than a third of the focal length and joins two glasses with an index difference above 0.066. It gives the purpose as relieving errors of the tangential image shell away from the axis. The flint L3b also corrects color ahead of the iris.
@@ -78,13 +78,13 @@ L4 stands directly behind the iris, and its front surface is the lens's only asp
 ### L5 and L6: Cemented Rear Doublet
 
 L5: nd = 1.76180, νd = 26.95. Glass: SF55 (SCHOTT) equivalent. f = −20.1 mm. Biconcave Negative.\
-L6: nd = 1.78831, νd = 47.37. Glass: K-LaSFn16 (SUMITA) equivalent. f = +20.6 mm. Biconvex Positive.
+L6: nd = 1.78831, νd = 47.37. Glass: LAFN21 (SCHOTT) equivalent. f = +20.6 mm. Biconvex Positive.
 
 L5 is the strongest negative element and L6 the strongest positive one. Together they form a weak positive doublet, f = +185.7 mm. The two indices are close and the two Abbe numbers are far apart, so the cemented surface acts mainly on color.
 
 ### L7: Biconvex Positive
 
-nd = 1.78831, νd = 47.37. Glass: K-LaSFn16 (SUMITA) equivalent. f = +39.2 mm.
+nd = 1.78831, νd = 47.37. Glass: LAFN21 (SCHOTT) equivalent. f = +39.2 mm.
 
 The last element, LP in the patent, completes the convergence. The patent treats its strength as an important departure from earlier lenses of this type: those kept the rear elements as weak as possible, while here the power of L7 is 1.8 times that of the front component. The 0.10 mm air space between L6 and L7 is the air lens δ.
 
@@ -95,12 +95,12 @@ The patent prints nd and νd for the helium d line and names no glass type or su
 | Elements        | Printed nd / νd | Catalog equivalent | Catalog nd / νd |
 | --------------- | --------------- | ------------------ | --------------- |
 | L1              | 1.61772 / 49.78 | N-SSK8 (SCHOTT)    | 1.61773 / 49.83 |
-| L2, L3a, L6, L7 | 1.78831 / 47.37 | K-LaSFn16 (SUMITA) | 1.78830 / 47.42 |
+| L2, L3a, L6, L7 | 1.78831 / 47.37 | LAFN21 (SCHOTT)    | 1.78831 / 47.47 |
 | L3b             | 1.71736 / 29.52 | SF1 (SCHOTT)       | 1.71736 / 29.51 |
 | L4              | 1.54814 / 45.75 | LLF1 (SCHOTT)      | 1.54814 / 45.75 |
 | L5              | 1.76180 / 26.95 | SF55 (SCHOTT)      | 1.76180 / 26.95 |
 
-All four positive elements share one high-index lanthanum glass. SCHOTT's present-day glass of this kind, N-LAF21, is listed at 1.78800 / 47.49 and is a slightly poorer match. SF55 is a discontinued SCHOTT lead glass whose listed values equal the printed ones for L5. The two dense flints, L3b and L5, stand on either side of the iris and carry the color correction. The patent mentions no special-dispersion glass and claims no apochromatic correction.
+All four positive elements share one high-index lanthanum glass. LAFN21 is a discontinued SCHOTT lanthanum flint with the printed index and an Abbe number 0.10 higher. SCHOTT's present-day glass of this kind, N-LAF21, is listed at 1.78800 / 47.49 and is a slightly poorer match. SF55 is a discontinued SCHOTT lead glass whose listed values equal the printed ones for L5. The two dense flints, L3b and L5, stand on either side of the iris and carry the color correction. The patent mentions no special-dispersion glass and claims no apochromatic correction.
 
 ## Focus Mechanism
 
