@@ -17,11 +17,11 @@ Pentax sold a 35–80mm f/4–5.6 zoom in an autofocus F version and a manual-fo
 2. **Construction.** Pentax lists 7 elements in 6 groups for both versions, as in the example.
 3. **Angle of view.** The patent's half angles of 32.1° and 15.9° give 64.2° to 31.8°. Pentax lists 63° to 30.5°.
 
-The A and F versions have the same specifications in Pentax's manual: 7 elements in 6 groups, 63° to 30.5°, a closest focus of 0.4 m, a smallest aperture of f/22 to f/32, a 65 × 58 mm barrel, 185 g and a 49 mm filter. (Pentax, _35mm Interchangeable Lenses Operating Manual_, printed pages 42 and 43) No section of the F version was found, so its glass is not confirmed by a drawing. Cine Lens Wiki calls the A lens a manual-focus counterpart of the F lens with the same optical formula. [Cine Lens Wiki](https://cinelenswiki.com/lens:pen-asmc35-80mmf4-5.6)
+Apart from the maximum aperture, the A and F versions have the same specifications in Pentax's manual: 7 elements in 6 groups, 63° to 30.5°, a closest focus of 0.4 m, a smallest aperture of f/22 to f/32, a 65 × 58 mm barrel, 185 g and a 49 mm filter. (Pentax, _35mm Interchangeable Lenses Operating Manual_, printed pages 42 and 43) No section of the F version was found, so its glass is not confirmed by a drawing. Cine Lens Wiki calls the A lens a manual-focus counterpart of the F lens with the same optical formula. [Cine Lens Wiki](https://cinelenswiki.com/lens:pen-asmc35-80mmf4-5.6)
 
 The maximum aperture differs in one place. The manual lists the A version as f/4.5–5.6, while the 2006 catalog and Ricoh's page of discontinued lenses give f/4–5.6. [Ricoh Imaging, discontinued 35mm lenses](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html)
 
-Cine Lens Wiki gives 1995 to 2004 as the production years of the A version and lists six diaphragm blades. Pentax's specification tables give no release year or blade count for either lens. The model uses six blades. [Cine Lens Wiki](https://cinelenswiki.com/lens:pen-asmc35-80mmf4-5.6)
+Cine Lens Wiki gives 1995 to 2004 as the production years of the A version and lists six diaphragm blades. Pentax's specification tables give no release year or blade count for either lens. [Cine Lens Wiki](https://cinelenswiki.com/lens:pen-asmc35-80mmf4-5.6)
 
 The patent's range is 35.96 to 75.00 mm at f/3.9 to f/5.9. The marked 35–80mm and f/4–5.6 are rounder figures, and the model keeps the patent's.
 
@@ -45,7 +45,7 @@ G2 does the zooming. It forms a real image of the virtual image made by G1, at �
 | Printed back focus (mm)              | 42.60 |  52.50 | 70.13 |
 | Front of L1 to the film (mm)         | 104.3 |  100.9 | 107.2 |
 
-The long back focus at the wide end leaves room for the mirror of a reflex camera. Only these three positions are printed. The model adds 15 calculated positions between them, chosen so that the image stays within 0.02 mm of the film.
+The long back focus at the wide end leaves room for the mirror of a reflex camera. Only these three positions are printed. The model adds 15 calculated positions between them, chosen so that the image stays within 0.02 mm of the film, apart from the offsets of the printed back focuses, which reach 0.03 mm.
 
 ## Element-by-Element Analysis
 

@@ -78,15 +78,15 @@ The drawing shows the lens at a middle zoom setting. The space between the group
 
 The F version is probable. Pentax's manual prints the same count, angle of view, closest focus, smallest aperture, size, weight and filter for both versions. No section of the F version was found. The manual lists the A version as f/4.5–5.6 and the F version as f/4–5.6. The 2006 catalog and Ricoh's page give f/4–5.6 for the A version. Cine Lens Wiki says that the two share one optical formula. [Ricoh Imaging](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index35_others.html) · [Cine Lens Wiki](https://cinelenswiki.com/lens:pen-asmc35-80mmf4-5.6)
 
-The six diaphragm blades are listed for the A version by Cine Lens Wiki, not by Pentax.
+Cine Lens Wiki lists six diaphragm blades for the A version. No readable source gives a count for the F version, so none is entered.
 
 ## Corrections, 2026-12-24
 
 - The printed prescription needed no correction. The printed back focuses are used as they stand.
 - The clear radii were estimates. They now follow Pentax's section. Surface 2 goes from 12.0 to 12.6 mm, surface 6 from 12.0 to 11.4 mm and surface 11 from 8.4 to 6.5 mm with a flat out to 7.4 mm. The others change by 0.1 mm or less.
-- The zoom path used 201 positions. It now uses 18, and the image stays within 0.02 mm of the film.
+- The zoom path used 201 positions. It now uses 18, and the image stays within 0.02 mm of the film apart from the offsets of the printed back focuses.
 - An image-circle diameter of 43.26 mm was listed without a source. It is removed.
-- Pentax's closest focus of 0.4 m, the element types, focal lengths and roles, the glass names, the group and doublet marks and the six blades are added.
+- Pentax's closest focus of 0.4 m, the element types, focal lengths and roles, the glass names, and the group and doublet marks are added.
 - The name, subtitle and specification lines now use the product name and the patent's figures.
 
 ## Remaining Questions

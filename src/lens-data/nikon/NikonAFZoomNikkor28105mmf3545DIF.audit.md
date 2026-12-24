@@ -6,7 +6,7 @@ Haruo Sato's ズームレンズ (Zoom Lens), JP H11-142740 A, was filed on 6 Nov
 
 JP H11-142739 A was filed on the same day by the same inventor. All numbers in its Table 1 are the same.
 
-Four sources describe the product:
+Three sources describe the product:
 
 - Nikon Imaging Japan, discontinued product page. [Page](https://nij.nikon.com/products/lineup/nikkor/fmount/ai_af_zoom_nikkor_28-105mm_f35-45d_if/)
 - Nikon, instruction manual, two large sheets in several languages. The specifications in English are on the first. [PDF](https://cdn-10.nikon-cdn.com/pdf/manuals/lenses/AF/AF28-105_DIF.pdf)
