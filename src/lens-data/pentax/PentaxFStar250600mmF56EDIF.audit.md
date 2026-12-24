@@ -1,4 +1,4 @@
-# PENTAX SMC F* 250-600mm f/5.6 ED [IF] — Audit Log
+# PENTAX SMC F\* 250-600mm f/5.6 ED [IF] — Audit Log
 
 ## Source
 
@@ -37,9 +37,10 @@ The surfaces show no edge-thickness or overlap errors at any zoom or focus posit
 
 ## Values Not Printed in the Patent
 
-- **Clear radii.** Measured on Fig. 13, which was scaled from the prescription. The outline agrees with the prescription to 0.5 mm RMS along the axis. S1 to S18 and S21 to S32 follow the reading. S1 to S6 stand at 54.7, 53.6 and 52.0 mm, close to Pentax's section (54.8, 54.1 and 52.4 mm).
-- **S19 and S20.** Fig. 13 draws L10 with an edge height of 20.7 mm and L11 with 18.9 mm. Their facing surfaces would meet at 18.3 mm. The ray through the edge of the iris at 600 mm crosses S19 at about 17.98 mm, so both surfaces end at 18.0 mm. There the two curves take up 96.9% of the 4.8 mm gap and leave 0.15 mm, which is why the gap limit is 0.97 instead of the usual 0.9. Because these two radii follow the beam and not the drawn edge, the clear radii are not declared as pure figure readings.
-- **Iris position.** Neither drawn nor printed. The astigmatism curves of Figs. 14 and 15 were compared with the calculated ones, followed through the middle of the beam that the clear radii let pass. With the iris anywhere from 4 mm ahead of S25 to S25 itself the two agree to 0.008–0.009 mm RMS. With the iris 10 mm behind S26 the difference is 0.025 mm, and it grows further back. The model uses 1 mm ahead of S25, fixed with group IV.
+- **Clear radii.** Measured on Fig. 13, which was scaled from the prescription. The outline agrees with the prescription to 0.5 mm RMS along the axis. S1 to S18 and S21 to S32 follow the reading. The edges of L1 to L3 stand at 54.7, 53.6 and 52.0 mm, close to Pentax's section (54.8, 54.1 and 52.4 mm).
+- **Flat on S4.** Fig. 13 ends the curved rear face of L2 at about 51 mm, above and below the axis, and draws a nearly upright flat from there to the edge at 53.6 mm. S4 therefore ends at 51.0 mm with a flat outside it. The f/5.6 beam at 600 mm needs about 50.4 mm there.
+- **S19 and S20.** Fig. 13 draws L10 with an edge height of 20.7 mm and L11 with 18.9 mm. Their facing surfaces would meet at 18.3 mm. The ray through the edge of the iris at 600 mm crosses S19 at about 17.98 mm, so both surfaces end at 18.0 mm. There the two curves take up 96.9% of the 4.8 mm gap and leave 0.15 mm, which is why the gap limit is 0.97 instead of the usual 0.9. Flats outside the curves carry S19 to 20.7 mm and S20 to 18.9 mm, so both elements have the square edges of Fig. 13. Because these two radii follow the beam and not the drawn edge, the clear radii are not declared as pure figure readings.
+- **Iris position.** Neither drawn nor printed. The astigmatism curves of Figs. 14 and 15 were compared with the calculated ones, followed through the middle of the beam that the clear radii let pass. With the iris anywhere from 4 mm ahead of S25 to S25 itself the two agree to 0.008 mm RMS. With the iris 10 mm behind S26 the difference is 0.023 mm, and it grows further back. The model uses 1 mm ahead of S25, fixed with group IV.
 - **Iris radius.** 18.78 mm, by paraxial calculation from the printed f/5.6. It is the same at every focal length, because group IV and the image do not move.
 - **Zoom positions.** The rows at 250 and 600 mm are printed. The other 33 are calculated. D16 increases steadily, D16 + D21 + D24 stays at the printed total of 70.06 mm, and D24 is solved for infinity focus. The paraxial focus stays within 0.020 mm of the image plane at and between the rows, and the focal length interpolated between rows is within 0.034 mm of the traced value. Group III reverses once, near 296 mm. The printed end rows require that turn.
 - **Focus.** One near state is printed, 600 mm at 3 m: D10 11.56, D16 63.17, D21 0.98 and D24 29.13 mm. The patent does not say from where the 3 m is measured. Measured from the image plane the printed spacings are in focus at 2,999.8 mm, while the first surface as reference misses the image plane by about 22 mm. All other near rows are calculated for I-3 moving alone. The travel at 3 m is 23.22 mm at every focal length, because the lenses behind I-3 receive the same image. The largest image shift between focus rows is 0.02 mm. Only the printed state is marked as published.
@@ -91,14 +92,21 @@ The radii, thicknesses, glass values, end spacings and image plane were already 
 - **Product link.** It was left open because no Pentax section had been found. The section in the manual has now been compared, and the difference in I-2 is stated on the page.
 - **Names and data.** The product name, element descriptions, groups, cemented pairs, ED-class marks, closest focus, image circle and smallest aperture are now given.
 
+2026-12-24 rim and glass review:
+
+- **S4.** The clear radius changed from 53.6 to 51.0 mm, with a flat out to 53.6 mm, as Fig. 13 draws it. Both sides of the axis show the flat. It costs at most 1.4 points of light, at 600 mm. The corner there falls from 64.5% to 63.4%. The calculated astigmatism at 600 mm follows Fig. 15 slightly better with it, 0.009 instead of 0.011 mm RMS.
+- **S19 and S20.** Flats were added outside the curves, to 20.7 and 18.9 mm. The clear radii and the light are unchanged.
+- **Other rims.** All were read again from Fig. 13 on both sides of the axis and agree with the values in use to 0.2 mm.
+- **Glass.** The catalog equivalents are unchanged. Sets of older Ohara glasses and of older Hoya glasses put the g line at 600 mm at +0.68 and +0.50 mm. The set in use gives +0.60 mm, against +0.57 to +0.58 mm in Fig. 15.
+
 ## Remaining Questions
 
 - **Production design.** No published prescription has the I-2 order that Pentax draws together with 17 elements in 15 groups.
 - **Diaphragm blades and sale date.** The manual gives neither, and no other source could be read, so both are left out.
 - **ED elements.** Their number and positions in the Pentax lens are not documented.
 - **43 mm filter.** Pentax draws it behind the last lens. Its thickness and glass are not published, so it is not drawn here.
-- **Near focus at full aperture.** At 600 mm the edges read from Fig. 13 limit the axial beam to about f/6.2 at 3.5 m and f/6.3 at 3 m. Pentax's larger drawn edges would give about f/5.7 and f/5.8.
-- **Edges of L10 and L11.** Fig. 13 draws both elements with square edges, to 20.7 and 18.9 mm. The page ends S19 and S20 at 18 mm without a flat outside the curve.
+- **Near focus at full aperture.** At 600 mm the edges read from Fig. 13 limit the axial beam to about f/6.2 at 3.5 m and f/6.3 at 3 m. Pentax's larger drawn edges would give about f/5.8 at both distances.
+- **Rear edge of L4.** Fig. 13 draws a bevel there that starts about 33 mm from the axis. The f/5.6 beam at 600 mm needs about 34 mm, so S8 keeps its curve to the edge at 36.1 mm.
 - **Zoom path.** The positions of groups II and III between the printed rows are not known.
-- **Corner light.** At full aperture the estimated geometric transmission in the corner is about 74% at 250 mm, 72% near 400 mm and 65% at 600 mm. These values have not been compared with a measurement.
+- **Corner light.** At full aperture the estimated geometric transmission in the corner is about 74% at 250 mm, 72% near 400 mm and 63% at 600 mm. These values have not been compared with a measurement.
 - **Production data.** The glass suppliers are undocumented.

@@ -21,9 +21,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The iris is neither drawn nor printed. It is inferred 1 mm ahead of S25 and fixed with group IV, where the astigmatism
  * curves of Figs. 14 and 15 are reproduced best. The printed D24 is therefore the listed gap plus 1 mm.
  *
- * Clear radii are not printed. They are measured on Fig. 13. S19 and S20 end
- * at 18 mm, just above the 17.98 mm that the f/5.6 beam needs there at 600 mm. The two faces would meet at 18.3 mm, so
- * their curves may take up 97% of the gap between them (checks.gapSagFrac).
+ * Clear radii are not printed. They are measured on Fig. 13 (2.77 px/mm at 300 dpi). The figure ends the curve of S4 at
+ * 51 mm, inside a flat that reaches the edge of L2 at 53.6 mm. S19 and S20 end at 18 mm, just above the 17.98 mm that the
+ * f/5.6 beam needs there at 600 mm. The two faces would meet at 18.3 mm, so their curves may take up 97% of the gap
+ * between them (checks.gapSagFrac). Flats carry them out to the drawn edges, 20.7 mm at S19 and 18.9 mm at S20.
  *
  * Pentax's 43 mm filter behind the last lens is not in the patent and is not drawn.
  */
@@ -278,7 +279,7 @@ const LENS_DATA = {
     { label: "1", R: 142.892, d: 14, sd: 54.7, medium: 1 },
     { label: "2", R: 889.737, d: 0.5, sd: 54.7 },
     { label: "3", R: 321.865, d: 5.6, sd: 53.6, medium: 2 },
-    { label: "4", R: 155.622, d: 2.4, sd: 53.6 },
+    { label: "4", R: 155.622, d: 2.4, sd: 51, rimExtensionSd: 53.6 },
     { label: "5", R: 137.792, d: 13.1, sd: 52, medium: 3 },
     { label: "6", R: 2243.061, d: 67.9, sd: 52 },
     { label: "7", R: -282.635, d: 4.2, sd: 36.1, medium: 4 },
@@ -293,8 +294,8 @@ const LENS_DATA = {
     { label: "16", R: 3882.868, sd: 31 },
     { label: "17", R: -5180.327, d: 5.4, sd: 20.7, medium: 9 },
     { label: "18", R: -64.294, d: 2.3, sd: 20.7, medium: 10 },
-    { label: "19", R: 74.441, d: 4.8, sd: 18 },
-    { label: "20", R: -67.581, d: 2.1, sd: 18, medium: 11 },
+    { label: "19", R: 74.441, d: 4.8, sd: 18, rimExtensionSd: 20.7 },
+    { label: "20", R: -67.581, d: 2.1, sd: 18, rimExtensionSd: 18.9, medium: 11 },
     { label: "21", R: 6659.197, sd: 18.9 },
     { label: "22", R: 155.984, d: 8.2, sd: 20.2, medium: 12 },
     { label: "23", R: -46.078, d: 2.4, sd: 20.2, medium: 13 },

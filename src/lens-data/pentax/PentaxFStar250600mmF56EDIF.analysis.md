@@ -1,4 +1,4 @@
-# PENTAX SMC F* 250-600mm f/5.6 ED [IF]
+# PENTAX SMC F\* 250-600mm f/5.6 ED [IF]
 
 ## Patent Reference and Design Identification
 
@@ -37,7 +37,7 @@ The manual prints a section of the lens at 1/8 scale (printed p. 3). Example 4 w
 
 The changed order cannot be explained as a misprint. With the two elements of I-2 exchanged and the drawn air space between them, the 600 mm setting falls to about 405 mm and the image no longer forms behind the lens. Examples 2, 3 and 5 of the patent do place the positive element first, but none of them has the count of the Pentax lens. The production lens therefore appears to be a further version of the same design that the patent does not print. The drawing gives no glass data and is too small to supply a prescription, so this page shows Example 4 as printed.
 
-The lens closes to f/32 and focuses to 3.5 m. It takes 43 mm filters in a holder near the mount, and the front ring has a 112 mm thread. [Pentax manual, pp. 2 and 7](https://dl.photo-manuals.com/642.pdf) The FA* 250-600mm f/5.6 is a separate lens, listed with 18 elements in 16 groups, and is not covered here. [LensTip](<https://www.lenstip.com/307-Pentax_smc_FA_250-600_mm_f_5.6_DE_(IF)-lens_specifications.html>)
+The lens closes to f/32 and focuses to 3.5 m. It takes 43 mm filters in a holder near the mount, and the front ring has a 112 mm thread. [Pentax manual, pp. 2 and 7](https://dl.photo-manuals.com/642.pdf) The FA\* 250-600mm f/5.6 is a separate lens, listed with 18 elements in 16 groups, and is not covered here. [LensTip](<https://www.lenstip.com/307-Pentax_smc_FA_250-600_mm_f_5.6_DE_(IF)-lens_specifications.html>)
 
 ## Optical Architecture
 
@@ -203,11 +203,11 @@ The values recalculated from the prescription are 0.1132, 0.643, 0.702, −50.5 
 
 The patent prints no iris and no diameters. The iris is placed 1 mm ahead of L14, fixed with group IV. That position is inferred from the astigmatism curves of Figs. 14 and 15, which the design follows best with the iris close to the front of group IV.
 
-The clear radii follow the element edges in Fig. 13. The facing surfaces of L10 and L11 are the exception. They would meet at a height of 18.3 mm, and the f/5.6 beam at 600 mm needs almost 18 mm there, so both end at 18 mm, with 0.15 mm of air left between them at the rim.
+The clear radii follow Fig. 13. The figure ends the curved rear surface of L2 at a height of 51 mm and draws a flat from there to the edge of the element at 53.6 mm. The facing surfaces of L10 and L11 are the exception. They would meet at a height of 18.3 mm, and the f/5.6 beam at 600 mm needs almost 18 mm there, so both curves end at 18 mm, with 0.15 mm of air left between them. Flats continue from there to the drawn edges of the two elements, at 20.7 and 18.9 mm.
 
-The curves in Fig. 16 are drawn to an image height of 21.6 mm, the corner of a 35 mm frame. At full aperture the estimated geometric transmission in the corner is about 74% at 250 mm, 72% near 400 mm and 65% at 600 mm.
+The curves in Fig. 16 are drawn to an image height of 21.6 mm, the corner of a 35 mm frame. At full aperture the estimated geometric transmission in the corner is about 74% at 250 mm, 72% near 400 mm and 63% at 600 mm.
 
-At 600 mm the drawn edges of I-2 and I-3 are a little small for near subjects. The beam that fills the iris at 3.5 m or 3 m is wider there than at infinity, and the edges limit it to about f/6.2 and f/6.3. Pentax's section draws these elements about 2 to 4 mm larger in radius, which would leave about f/5.7 and f/5.8.
+At 600 mm the drawn edges of I-2 and I-3 are a little small for near subjects. The beam that fills the iris at 3.5 m or 3 m is wider there than at infinity, and the edges limit it to about f/6.2 and f/6.3. Pentax's section draws these elements about 2 to 4 mm larger in radius, which would leave about f/5.8 at both distances.
 
 Pentax's section also shows the 43 mm filter behind the last lens. The patent gives no data for a filter, so none is drawn here.
 
@@ -215,4 +215,4 @@ Pentax's section also shows the 43 mm filter behind the last lens. The patent gi
 
 - Example 4, the conditions and Figs. 13–16. [US 4,848,883 A, _Telephoto zoom lens system having four lens groups_](https://patents.google.com/patent/US4848883A/en)
 - Construction, angle of view, smallest aperture, closest focus, filters, dimensions, operation and the 1/8-scale section. [Pentax, operating manual for the F★ 600mm f/4 and F★ Zoom 250–600mm f/5.6](https://dl.photo-manuals.com/642.pdf)
-- Element count of the FA* version. [LensTip, Pentax smc FA 250-600 mm f/5.6](<https://www.lenstip.com/307-Pentax_smc_FA_250-600_mm_f_5.6_DE_(IF)-lens_specifications.html>)
+- Element count of the FA\* version. [LensTip, Pentax smc FA 250-600 mm f/5.6](<https://www.lenstip.com/307-Pentax_smc_FA_250-600_mm_f_5.6_DE_(IF)-lens_specifications.html>)
