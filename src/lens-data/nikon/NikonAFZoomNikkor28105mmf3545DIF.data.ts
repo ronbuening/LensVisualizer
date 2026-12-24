@@ -21,14 +21,15 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * length through the printed values. D5 and D15 are solved for focal length and focus. Figures 2–4 print f/3.58, 4.19
  * and 4.57. The calculated f-numbers keep the iris radius on a smooth curve between them.
  *
- * Clear radii are read from Figure 1, to about 0.1 mm. The rear curve of L21 (surface 8) ends at a drawn flat. The
+ * Clear radii are read from Figure 1, to about 0.1 mm, except on seven surfaces that the resin or a contact limits (6A,
+ * 12, 13, 23, 24, 28 and 29). The rear curve of L21 (surface 8) ends at a drawn flat. The
  * figure draws the rims of four pairs touching: L21/L22, L23/L24, L1/L2 and L3/L4. Surfaces 12, 13, 23, 24, 28 and 29
  * stop just short of the contact, each with a flat out to the drawn edge. A facing pair may take up 97.5% of its air gap,
  * which L21 and L22 need as drawn.
  * The resin is drawn out to 13.93 mm but would run out of thickness at 13.75 mm, so surface 6A ends at 13.4 mm.
  *
  * Glass: L22, L2a and L4 (nd 1.796681), L24a (1.772789) and L24b (1.804581) have no exact catalog row. The nearest
- * glass is named for color only, because it keeps the g-line focus within about 0.01 mm of Figures 2–4.
+ * glass is named for color only, because it keeps the g-line focus within about 0.02 mm of Figures 2–4.
  */
 
 const LENS_DATA = {
@@ -63,7 +64,6 @@ const LENS_DATA = {
     patentYear: 1999,
     authors: ["Haruo Sato"],
     assignees: ["Nikon Corporation"],
-    sdSource: "figure-measured",
   },
 
   elements: [
@@ -172,7 +172,7 @@ const LENS_DATA = {
       vd: 49.45,
       indexReference: "d",
       focalLengthMm: -20.34,
-      glass: "M-TAF1 (HOYA), nearest catalog glass to nd 1.77279 / νd 49.45",
+      glass: "M-TAF105 (HOYA), close catalog glass to nd 1.77279 / νd 49.45",
       role: "Negative half of the rear cemented pair of G2.",
       cemented: "C3",
     },

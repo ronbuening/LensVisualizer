@@ -41,8 +41,8 @@ The color curves agree with the figures as well. Distances are measured on the a
 
 | g-line focus shift on the axis (mm) |  Wide | Middle |  Tele |
 | ----------------------------------- | ----: | -----: | ----: |
-| Figures 2 to 4                      | −0.12 |  −0.05 | +0.16 |
-| Model                               | −0.12 |  −0.05 | +0.16 |
+| Figures 2 to 4                      | −0.13 |  −0.05 | +0.15 |
+| Model                               | −0.13 |  −0.06 | +0.13 |
 
 ### Near rows
 
@@ -69,11 +69,11 @@ With the film fixed, the three close rows focus at 0.499 m and the macro row at 
 - **Focus rows.** Each position has infinity and 15 near rows, and seven of these 285 near rows are printed. The others move G2 alone. They follow the same rule as the printed magnifications, with the object 5.87 mm farther away and the film fixed, which returns the printed spacings to 0.002 mm. The near limit is printed at 29 mm and 50 mm (0.493 m) and at 102 mm (0.210 m). At the other positions it is calculated.
 - **Focus error between rows.** The image moves by at most 0.019 mm at the 19 zoom positions. Between two positions near the long end, close to the macro limit, it reaches 0.11 mm.
 - **Iris radius.** The position is printed. The radius follows from the f-number and is 7.95, 8.25 and 8.80 mm at the printed positions.
-- **Clear radii.** They are read from Figure 1, to about 0.1 mm.
-- **Rear face of L21.** The drawn curve ends at about 9.4 mm in a flat that runs out to 13.9 mm. The model has the same flat. The rim of L22 at 11.2 mm takes up 97.2% of the air space in front of it, so the permitted share is raised from 0.9 to 0.975.
-- **Rims that touch.** Figure 1 draws L23 and L24, L1 and L2, and L3 and L4 touching. With the printed curves the faces would meet at 8.94, 9.95 and 10.44 mm. The model ends the curves of surfaces 12 and 13 at 8.8 mm, 23 and 24 at 9.8 mm, and 28 and 29 at 10.3 mm. From there a flat runs out to the drawn edge, at 9.3 mm for L23 and L24, 11 mm for L1 and L2, 10.5 mm for L3 and 10.8 mm for L4. The flats take no light. The cemented rear face of L2a ends at 9.05 mm, so the edge of L2a slopes in the model where the figure draws it square.
+- **Clear radii.** They are read from Figure 1, to about 0.1 mm, except on seven surfaces. The resin thickness limits surface 6A, and contact near the rim limits 12, 13, 23, 24, 28 and 29.
+- **Rear face of L21.** The drawn curve ends at about 9.4 mm in a flat that runs out to 13.9 mm. The model has the same flat. The rim of L22 at 11.2 mm takes up 97.3% of the air space in front of it, so the permitted share is raised from 0.9 to 0.975.
+- **Rims that touch.** Figure 1 draws L23 and L24, L1 and L2, and L3 and L4 touching. With the printed curves the faces would meet at 8.94, 9.95 and 10.44 mm. The model ends the curves of surfaces 12 and 13 at 8.8 mm, 23 and 24 at 9.8 mm, and 28 and 29 at 10.3 mm. From there a flat runs out to the drawn edge, at 9.3 mm for L23 and L24, 11 mm for L1 and L2, 10.5 mm for L3 and 10.8 mm for L4. The flats take no light compared with the earlier shape. The cemented rear face of L2a ends at 9.05 mm, so the edge of L2a slopes in the model where the figure draws it square.
 - **Resin layer.** Figure 1 draws L21 out to 13.93 mm. With the printed shape the resin would run out of thickness at 13.75 mm, so surface 6A ends at 13.4 mm.
-- **Glass names.** The patent names no maker. Ten elements have an exact catalog glass, within 0.00001 in index and 0.11 in Abbe number. L22, L2a, L4, L24a and L24b have none. The nearest glass is named for its dispersion only, and the printed index is traced. J-LASF017 differs by 0.0017 in index, M-TAF1 by 0.0003 and SF6 by 0.0006. With dispersion from the Abbe number alone, the g-line shift would be −0.05, +0.09 and +0.40 mm, which does not fit the figures. The glass and the resin of L21 have no close catalog entry and stay unmatched.
+- **Glass names.** The patent names no maker. Ten elements have an exact catalog glass, within 0.00001 in index and 0.11 in Abbe number. L22, L2a, L4, L24a and L24b have none. A close glass is named for its dispersion only, and the printed index is traced. J-LASF017 differs by 0.0017 in index, M-TAF105 by 0.0003 and SF6 by 0.0006. With dispersion from the Abbe number alone, the g-line shift would be −0.05, +0.09 and +0.40 mm, which does not fit the figures. The glass and the resin of L21 have no close catalog entry and stay unmatched.
 
 At every zoom position the iris limits the axial beam, and the ray through its center reaches the 21.63 mm frame corner at infinity and at the near limits. The share of the full beam that reaches the corner, wide open at infinity, is 44% at the wide end, 78% at 50 mm and 54% at the long end.
 
@@ -107,7 +107,9 @@ Example 1 is strongly linked to the AF Zoom-Nikkor 28–105mm f/3.5–4.5D IF. T
 - The name, key, subtitle and specification lines now use the product name and the patent's figures.
 - 2026-12-24 rim and glass review:
   - Surfaces 12, 13, 23, 24, 28 and 29 gain flats out to the drawn edges, at 9.3, 9.3, 11, 11, 10.5 and 10.8 mm. Apart from the rear of L2a, these elements are now square-cut as in Figure 1. Before, their edges sloped into a notch between the touching pairs. The clear radii and the light at every image height are unchanged.
-  - The color of L24a now comes from M-TAF1 in place of S-LAH66. Both differ by 0.0003 from the printed index, but M-TAF1 is within 0.01 of the printed Abbe number, against 0.15. The g-line focus moves from −0.13, −0.07 and +0.12 mm to −0.12, −0.05 and +0.16 mm, against −0.12, −0.05 and +0.16 mm in Figures 2 to 4. At the edge of the frame the calculated lateral color moves by up to 0.002 mm away from the plotted curves.
+  - The color of L24a now comes from M-TAF105 in place of S-LAH66. Both differ by 0.0003 from the printed index, and M-TAF105 is within 0.05 of the printed Abbe number, against 0.15. The choice follows the whole curve. From near the axis to 95% of the aperture, at the three printed settings, the calculated distance between the g-line and d-line foci differs from Figures 2 to 4 by 0.006 mm RMS. S-LAH66 gives 0.012 mm and M-TAF1 0.014 mm. M-TAF1 is 0.01 from the printed Abbe number and fits best on the axis alone, but less well toward the edge of the aperture.
+  - On the axis the g-line focus moves from −0.13, −0.07 and +0.12 mm to −0.13, −0.06 and +0.13 mm, against −0.13, −0.05 and +0.15 mm in the figures. The row for Figures 2 to 4 in the color table is corrected to these readings. At the edge of the frame the calculated lateral color moves by less than 0.001 mm.
+  - Seven clear radii are limits set by the resin or by contact, so the file no longer states that all of them were measured from the figure.
   - The other glass names stay.
 
 ## Remaining Questions
