@@ -25,3 +25,10 @@ The source/analysis notes retain static-focus, rounded-prescription and pupil-co
 ### Diagram and travel review
 
 The local wide and tele diagrams preserve Fig. 1’s G1 > G2 and G3 > G2 rim ordering, L11–L31 labels, the L22/L23 cemented pair, and the two aspheric surfaces. Source d6/d12 rows are ordered 5.97 → 10.00 → 16.88 mm; G1 reverses around the intermediate station and G2 moves objectward relative to fixed G3. No unsupported APD tag or numerical focus travel is added. All seven visible bodies retain compatible dispersion curves.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20030072085A1.pdf`, Example 1, PDF page 16.
+- The source tabulates all three infinity states. The focal lengths match (5.97 / 10 / 16.88 mm).
+- The zoom gaps after S6 and S12 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

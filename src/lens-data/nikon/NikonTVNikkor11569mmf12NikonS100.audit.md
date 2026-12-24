@@ -40,3 +40,12 @@ Retained all station labels, marketing values, prescription geometry and image d
 The approved proposal independently reproduced infinity EFLs of 11.735474477 / 28.031359056 / 66.962358248 mm; those traced results remain documented separately. Both endpoint comparisons in the historical zoom-metadata check now have zero difference. This is a metadata correction, not a source-prescription correction.
 
 Added an `unresolved` `source.errata` entry, a header disclosure, and a Section G queue row. US 4,437,733, First Embodiment, PDF p. 13, states FW/FM/FT = 11.5/28.0/69.0 mm. The modeled prescription traces to 11.735474/28.031359/66.962358 mm with the separately documented middle D12 = 5.99 mm correction. The endpoint discrepancy is unaffected by that correction; its cause is unresolved. Printed focal-length metadata is retained.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US_4437733_A.pdf`, Embodiment 1, PDF page 13.
+- The source tabulates all three infinity states. The focal lengths match (11.5 / 28 / 69 mm).
+- The zoom gaps after S5 and S10 match the print at every station.
+- The gap after S12 is the printed d12 at wide and tele. The source prints 6.99 mm at 28 mm; the file uses 5.99 mm,
+  the correction its header documents. 28 mm is still a tabulated state, with that one value corrected.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
