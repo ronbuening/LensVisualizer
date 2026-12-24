@@ -258,6 +258,21 @@ describe("page dates skip format-only conversion commits", () => {
     expect(history.fileFreshness(path)).toMatchObject({ lastModified: "2026-03-01", lastModifiedCommit: "added" });
   });
 
+  it("skips a mixed commit for the files it only annotated", () => {
+    const annotated = "src/lens-data/fixture/Annotated.data.ts";
+    const changed = "src/lens-data/fixture/Changed.data.ts";
+    const mixed: [string, string, string] = ["2026-12-24T12:00:00Z", "mixed", "Re-solve the image planes (#957)"];
+    const touched = (fields: [string, string, string], status: string) =>
+      `\x1e${fields.join("\t")}\0\n${status}\0${annotated}\0${status}\0${changed}\0`;
+    const historyLog = touched(mixed, "M") + touched(CONTENT_ADDED, "A");
+    const history = gitHistory({
+      execFileImpl: (_file, args) => (args[0] === "rev-parse" ? "\n" : historyLog),
+      formatOnlyFiles: new Map([["mixed", new Set([annotated])]]),
+    });
+    expect(history.fileFreshness(annotated)).toMatchObject({ lastModified: "2026-03-01", lastModifiedCommit: "added" });
+    expect(history.fileFreshness(changed)).toMatchObject({ lastModified: "2026-12-24", lastModifiedCommit: "mixed" });
+  });
+
   it("still takes a newer analysis sidecar's date", () => {
     const data = parseGitLogDates(log(CONVERTED, CONTENT_ADDED));
     const analysis = parseGitLogDates(log(["2026-11-03T12:00:00Z", "analysis", "Expand the coma section"]));

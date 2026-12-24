@@ -40,3 +40,44 @@ export const FORMAT_ONLY_COMMITS = new Set([
   "e5650f89f1c6f3f832bf452baaac3676ca179822",
   "09cd9733c07141e5372939918dc1cc3994959a62",
 ]);
+
+/**
+ * Files a mixed commit left as they were for a reader, where the same commit changed other files' content. A page's
+ * modified date skips the commit for these files alone (`gitHistory` in build-metadata-lib.mjs).
+ *
+ * Each key is a full 40-character commit id; its set holds repository paths as that commit names them.
+ *
+ * @type {ReadonlyMap<string, ReadonlySet<string>>}
+ */
+export const FORMAT_ONLY_FILES = new Map([
+  [
+    // #957: 21 lenses keep their best-focus or printed image plane; it added only notes to them.
+    "f56f1d51802b5f33e82d55a76b512dc7aea69f28",
+    new Set([
+      "src/lens-data/carl-zeiss-oberkochen/CarlZeissOlympiaSonnar180mmf28.data.ts",
+      "src/lens-data/kinoptik/KinoptikSuperTegea19mmf19Fisheye.data.ts",
+      "src/lens-data/kmz/KMZZenitar35mmf1.analysis.md",
+      "src/lens-data/kmz/KMZZenitar35mmf1.data.ts",
+      "src/lens-data/kmz/KMZZenitar50mmf095.analysis.md",
+      "src/lens-data/kmz/KMZZenitar50mmf095.data.ts",
+      "src/lens-data/kmz/ZenitMCZenitar85mmf14.data.ts",
+      "src/lens-data/kodak/KodakUS2346086.analysis.md",
+      "src/lens-data/kodak/KodakUS2346086.data.ts",
+      "src/lens-data/leica/LeicaSummiluxC100mmT14.data.ts",
+      "src/lens-data/leica/LeicaSummiluxC18mmT14.data.ts",
+      "src/lens-data/leica/LeicaSummiluxC40mmT14.data.ts",
+      "src/lens-data/leica/LeicaSummiluxSL50mmf14AsphI.data.ts",
+      "src/lens-data/miranda/MirandaAutoEC200mmf35.data.ts",
+      "src/lens-data/schneider-kreuznach/SchneiderTVVariogon216620600.data.ts",
+      "src/lens-data/schneider-kreuznach/SchneiderVariogon18840.data.ts",
+      "src/lens-data/sony/SonyE50mmf18OSS.data.ts",
+      "src/lens-data/sony/SonyFE1224mmf28GM.data.ts",
+      "src/lens-data/sony/SonyFE1635mmF28GM.data.ts",
+      "src/lens-data/tamron/TamronSPA00970200mmf28VC.data.ts",
+      "src/lens-data/viltrox/ViltroxAF27mmf12XF.data.ts",
+      "src/lens-data/vivitar/Vivitar24mmf2.data.ts",
+      "src/lens-data/voigtlander/VoigtlanderNokton50mmf15AsphericalVM.data.ts",
+      "src/lens-data/yongnuo/YongnuoYN35mmf2SDFDSM.data.ts",
+    ]),
+  ],
+]);
