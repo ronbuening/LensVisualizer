@@ -1,7 +1,7 @@
 ---
 slug: tamron-lens-development-histories-index
 title: "Tamron: Lens Development Histories"
-summary: An index of Tamron's official lens, 90mm Macro, and all-in-one zoom histories, with exact Surface & Stop matches where available.
+summary: An index of Tamron's official lens, 90mm Macro and all-in-one zoom histories and its articles on stabilization, autofocus motors and lens making, with exact Surface & Stop matches where available.
 tag: guide
 series: manufacturer-lens-stories
 seriesOrder: 8
@@ -14,7 +14,7 @@ Tamron maintains three complementary first-party histories. Its brand timeline c
 
 ## Tamron Lens History
 
-The official [Tamron Lens History](https://www.tamron.com/global/consumer/brandsite/history/) begins with the 135mm F4.5 Model 280 from 1958 and follows the company's interchangeable lenses through the mirrorless era. It records model numbers, dates, and technologies including interchangeable mounts, telephoto and mirror lenses, Adaptall, SP, autofocus, vibration compensation, and current Di III designs.
+The official [Tamron Lens History](https://www.tamron.com/global/consumer/brandsite/history/) begins with the 135mm F4.5 Model 280 from 1958 and follows the company's interchangeable lenses through the mirrorless era. It records model numbers, dates, and technologies including interchangeable mounts, telephoto and mirror lenses, Adaptall, SP, autofocus, vibration compensation, and Di III designs. Its entries currently end in 2020, so later mirrorless lenses in the catalog do not appear below.
 
 The following models in that timeline have exact catalog matches. Years follow Tamron’s timeline; model numbers distinguish similarly named generations.
 
@@ -40,7 +40,7 @@ The following models in that timeline have exact catalog matches. Years follow T
 | 2004 | AF 28–300mm F3.5–6.3 XR Di LD Aspherical [IF] MACRO (A061) | [A061](/lens/tamron-a061-28-300-f35-63) |
 | 2003 | SP AF 28–75mm F2.8 XR Di LD Aspherical [IF] MACRO (A09) | [A09](/lens/tamron-sp-af-28-75-f28-xr-di-a09) |
 | 2003 | SP AF 180mm F3.5 Di LD [IF] MACRO 1:1 (B01) | [B01](/lens/tamron-sp-af-180mm-f35-di) |
-| 2001 | AF 28–200mm SUPER XR F3.8–5.6 Aspherical [IF] MACRO (A03) | [A03](/lens/tamron-a03-28-200mm-f3p8-5p6) |
+| 2001 | AF 28–200mm Super Zoom F3.8–5.6 Aspherical XR [IF] MACRO (A03) | [A03](/lens/tamron-a03-28-200mm-f3p8-5p6) |
 | 1980 | SP 70–150mm F2.8 SOFT, Adaptall-2 (51A) | [51A](/lens/tamron-sp-70-150mm-f28-soft-51a) |
 
 Because this is a broad catalog rather than a single-lens article, the two lineage features below provide the more detailed development narratives.
@@ -75,3 +75,19 @@ _The History of Tamron's All-In-One Zoom_ was updated through the 2025 25–200m
 | 1 — 1992–2000 | 28–200mm 71D/171D/371D; 28–300mm 185D | [Introduction Period](https://www.tamron.com/global/consumer/sp/all_in_one/) | — |
 
 The tables use Tamron's model numbers to distinguish generations that otherwise share similar focal lengths and apertures. Surface & Stop links are added only when the catalog prescription identifies the same model or generation.
+
+## Stabilization and Autofocus Motors
+
+In 2005 Tamron set up a small group to develop its own image stabilization and focusing motors. [Tamron's Unique Technology](https://www.tamron.com/global/monozukuri/column2/index.html) tells that story in two parts.
+
+| Part | Technology | Surface & Stop |
+| --- | --- | --- |
+| [Vibration compensation](https://www.tamron.com/global/monozukuri/column2/vc.html) | The three-coil unit of 2007 and the smaller 2010 version | [18–270mm (B008)](/lens/tamron-18-270mm-f35-63-di-ii-vc-pzd-b008) |
+| [Autofocus drives](https://www.tamron.com/global/monozukuri/column2/af.html) | The USD ring motor, the PZD piezo motor and the HLD motor | [SP 70–300mm (A005)](/lens/tamron-a005-70-300-f4-5-6-vc) · [18–270mm (B008)](/lens/tamron-18-270mm-f35-63-di-ii-vc-pzd-b008) · [18–400mm (B028)](/lens/tamron-b028-18-400-f35-63) |
+
+## How Tamron Makes Lenses
+
+- [An Inspiring Visit to a Plant Overseas](https://www.tamron.com/global/monozukuri/blog01/) is a ten-part tour of Tamron's Foshan factory by photographer Kimio Tanaka, covering design, glass selection, grinding, aspheres, coating and assembly.
+- [Lens Test Plates](https://www.tamron.com/global/monozukuri/waza/genki/) describes the master gauges, about 2,000 pairs made since 1966, that Tamron uses to check lens surfaces by their interference fringes.
+- [Large-Aperture XGM](https://www.tamron.com/global/monozukuri/waza/xgm/) explains how the large molded front asphere of the SP 15–30mm F2.8 is made.
+- The [History of Tamron](https://www.tamron.com/global/company/tamron_history_courses.html) goes back to the lens-polishing shop founded in Urawa in 1950. It explains the thinking behind the T-mount, the first 90mm F2.5 and the first 28–200mm zoom, and ends its lens account with models such as the [SP 150–600mm (A011)](/lens/tamron-sp-a011-150-600mm-f5-63-vc).
