@@ -170,7 +170,9 @@ One dated bullet per decision with a source pointer; delete a bullet only when t
   - Tamron SP A009 and Viltrox AF 27 mm f/1.2;
   - Kinoptik 1.9 mm fisheye, Miranda Auto EC 200 mm and Contarex Olympia Sonnar 180 mm;
   - Yongnuo YN 35 mm f/2 S, Kodak 100 mm f/4.5 (US 2,346,086), Vivitar 24 mm f/2 and Zenit MC Zenitar 85 mm f/1.4
-    (added 2026-12-24).
+    (added 2026-12-24);
+  - KMZ Zenitar 35 mm f/1 and 50 mm f/0.95, whose patents put the image in the "plane of best setting" (added
+    2026-12-24).
 
   The Schneider TV-Variogon 20–600 keeps its printed rows: its 12.8 mm paraxial focus drift across the zoom contradicts the patent's claimed fixed image plane and no rounding-sized gap change removes it (its `unresolved` erratum). (Image-plane audit, 2026-11-03)
 - 2026-10-06 — `publishedStations` backfill is closed: every lens with modeled focus travel was reviewed against its own notes, and the 19 those notes did not settle were read against their patents (dated `Patent read` comments beside `closeFocusM`). 300 files declare the field. A lens with focus travel and no focus flag was judged a reconstruction or a production minimum-focus endpoint; do not flag it without a source table. The Canon EF 100-300mm f/5.6 keeps all four zoom stations: its analysis records a four-column patent spacing table (69 / 100 / 198 / 290 mm). (patent-positions PR; queue doc deleted 2026-10-06)
