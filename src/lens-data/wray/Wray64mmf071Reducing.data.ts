@@ -82,7 +82,7 @@ const LENS_DATA = {
       nd: 1.748,
       vd: 27.8,
       indexReference: "D",
-      glass: "Unmatched (extra dense flint, nD 1.748 / ν 27.8)",
+      glass: "DEDF748278 (Chance, discontinued; agrees with patent nD 1.748 / ν 27.8 at printed precision; supplier and melt unspecified)",
       cemented: "B",
       focalLengthMm: -114.47,
     },
@@ -110,7 +110,7 @@ const LENS_DATA = {
       nd: 1.748,
       vd: 27.8,
       indexReference: "D",
-      glass: "Unmatched (extra dense flint, nD 1.748 / ν 27.8)",
+      glass: "DEDF748278 (Chance, discontinued; agrees with patent nD 1.748 / ν 27.8 at printed precision; supplier and melt unspecified)",
       cemented: "C",
       focalLengthMm: -22.29,
     },
@@ -177,7 +177,7 @@ const LENS_DATA = {
     ],
   },
 
-  aperture: { nominalFNumber: 0.74, fStops: [0.74, 1, 1.4, 2], maxFNumber: 2, blades: 12 },
+  aperture: { nominalFNumber: 0.74, fStops: [0.74, 1, 1.4, 2], maxFNumber: 2, blades: 12, bladeRoundedness: 1 },
 
   checks: { maxRimAngleDeg: 80 },
 

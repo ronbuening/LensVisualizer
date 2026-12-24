@@ -43,7 +43,7 @@ Parallel light focuses 1.73 mm ahead of r11, inside the glass. The lens has no i
 | S3, S4 | 42.0 mm | — | Drawn at 42.2 mm, where B1 comes to a knife edge; 42.0 mm leaves 0.2 mm |
 | S5 | 36.0 mm | 42.0 mm | Curve drawn to 33.2 ± 1.5 mm; raised because the f/0.74 axial beam needs 35.7 mm at the working distance |
 | S6, S7 | 31.3 mm | — | Drawn rim |
-| S8 | 12.8 mm | 31.3 mm | Drawn depth of the curve, 7.36 mm; the drawn height of 13.6 mm would carry the printed radius past the stop plane |
+| S8 | 12.8 mm | 31.3 mm | Drawn depth of the curve, 7.36 mm; the drawn height of about 14 mm would carry the printed radius past the stop plane |
 | S9 to S11 | 14.3 mm | — | Drawn rim |
 
 The S5 value goes beyond the drawing, so no single origin is declared for the clear diameters. S10 reaches a slope of 79.4° at its rim, as drawn, and the permitted rim angle is raised to 80° for it.
@@ -72,13 +72,20 @@ No Wray section drawing was found, and only the abstract of the 1951 paper was a
 | D1 | 1.572 / 57.7 | S-BAL11 (Ohara) | 1.57241 / 57.73 |
 | D2 | 1.744 / 44.7 | S-LAM2 (Ohara) | 1.74385 / 44.78 |
 
-B2 and C2 (1.748 / 27.8) have no catalogue match.
+B2 and C2 (1.748 / 27.8) had no catalogue match at that date; see the 2026-12-24 review below.
 
 The image plane, the subject distance and the fixed focus are unchanged. No radius, thickness, index or V number differs from the patent table.
+
+2026-12-24 review:
+
+- B2 and C2 now take their dispersion curve from DEDF748278, a discontinued double extra dense flint of Chance, in place of an estimate from the printed values. Its nD / νD are 1.74819 / 27.84, which round to the printed 1.748 / 27.8, and its partial dispersion PgF is 0.6030. The curve comes from a Chance glass library distributed with the open-source Koko lens design program, not from a Chance publication. The printed indices are unchanged.
+- The diaphragm is recorded as circular, as DeltaLenses describes it ("12 (Circular)").
+- The analysis now says that DeltaLenses calls the lens a thorium lens. No other source for this was found, and the patent does not mention thorium.
+- The drawn height of the S8 curve was read again as about 14 mm, level with the drawn rim of S9, instead of 13.6 mm. The clear radius of S8 still follows the drawn depth and stays at 12.8 mm.
 
 ## Remaining Questions
 
 - A Wray section drawing or the full text of the 1951 paper would allow a direct comparison with the lens as made, and might give its field.
 - The film format is not settled: DeltaLenses connects the 16:1 marking with 16 mm film, Wynne's title names 35 mm. No mount and no format are recorded.
-- No readable source gives a filter size. The aperture range (f/0.71 to f/2) and the 12 blades rest on DeltaLenses alone.
-- The Chance glass types used by Wray are not identified.
+- No readable source gives a filter size. The aperture range (f/0.71 to f/2) and the 12 circular blades rest on DeltaLenses alone.
+- The glasses used by Wray are not identified. Chance is named in the patent, and DEDF748278 agrees with B2 and C2 at the printed precision, but no source confirms its use.

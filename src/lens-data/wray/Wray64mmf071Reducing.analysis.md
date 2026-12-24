@@ -55,14 +55,14 @@ A is the largest and weakest positive element. Its rear face is nearly flat, wit
 ### B1 + B2 — Cemented Meniscus
 
 B1: nD = 1.691, νD = 54.8. Glass: S-LAL9 class (Ohara), as a dispersion match only. f = +79.3 mm.\
-B2: nD = 1.748, νD = 27.8. Glass: unmatched extra dense flint. f = −114.5 mm.
+B2: nD = 1.748, νD = 27.8. Glass: DEDF748278 class (Chance, discontinued), which agrees at the printed precision. f = −114.5 mm.
 
 The pair has a focal length of +204.7 mm and is convex towards the subject. B1 supplies most of the positive power of the front part. B2 is only 1.9 mm thick on the axis and brings high dispersion to offset the colour of A and B1. Its index is 0.057 higher than that of B1; the patent asks for at least 0.04. The cemented face therefore also diverges the beam and helps to correct spherical aberration.
 
 ### C1 + C2 — Thick Cemented Meniscus
 
 C1: nD = 1.651, νD = 58.6. Glass: S-LAL7 class (Ohara), as a dispersion match only. f = +64.1 mm.\
-C2: nD = 1.748, νD = 27.8. Glass: unmatched extra dense flint. f = −22.3 mm.
+C2: nD = 1.748, νD = 27.8. Glass: DEDF748278 class (Chance, discontinued), which agrees at the printed precision. f = −22.3 mm.
 
 Together these elements are 34.4 mm thick, 0.537 of the focal length. The thickness lets the beam contract between the converging front face, r6, and the diverging rear face, r8. The rear radius is only 14.8 mm. Because the beam is narrow there, r8 takes away less convergence than its curvature suggests, while it contributes in full to flattening the field. The index step at the cemented face is 0.097.
 
@@ -85,14 +85,16 @@ The contributions to the Petzval sum show the effect. The front part adds 0.0056
 | --- | ---: | ---: | --- | --- |
 | A | 1.717 | 47.9 | S-LAM3 (Ohara) | High-index positive |
 | B1 | 1.691 | 54.8 | S-LAL9 (Ohara) | High-index positive |
-| B2, C2 | 1.748 | 27.8 | Printed values only | Extra dense flint negative |
+| B2, C2 | 1.748 | 27.8 | DEDF748278 (Chance) | Extra dense flint negative |
 | C1 | 1.651 | 58.6 | S-LAL7 (Ohara) | High-index positive |
 | D1 | 1.572 | 57.7 | S-BAL11 (Ohara) | Crown negative |
 | D2 | 1.744 | 44.7 | S-LAM2 (Ohara) | High-index positive |
 
-The patent points to the glass catalogue of Chance Brothers. It recommends that maker's "Special Barium Crown" and "Special Barium Flint", which it calls rare earth oxide glasses, for the positive elements, and extra dense flint for the negative elements of the front part and the meniscus. It gives no type names for the example itself.
+The patent points to the glass catalogue of Chance Brothers. It recommends that maker's "Special Barium Crown" and "Special Barium Flint", which it calls rare earth oxide glasses, for the positive elements, and extra dense flint for the negative elements of the front part and the meniscus. The 1950 specification names Chance's "Extra Dense Flints" and "Double Extra Dense Flints" as examples for the negative elements. The patent gives no type names for the numerical example itself.
 
-The modern Ohara names in the table do not identify the glass Wray used. They supply only the variation of index with wavelength, and the printed index at the D line is kept. Each agrees with the printed pair within 0.0005 in index and 0.1 in Abbe number. No glass in the catalogues checked matches 1.748 / 27.8, so B2 and C2 use the printed values alone. The patent gives no partial dispersions, and no claim about secondary colour is made.
+The modern Ohara names in the table do not identify the glass Wray used. They supply only the variation of index with wavelength, and the printed index at the D line is kept. Each agrees with the printed pair within 0.0005 in index and 0.1 in Abbe number.
+
+B2 and C2 take their dispersion from DEDF748278, a discontinued double extra dense flint of Chance. Its sodium D values, 1.74819 and 27.84, round to the printed 1.748 and 27.8. Chance was a British supplier and Wray a British maker, but no source shows that Wray used this glass. The patent gives no partial dispersions, and no claim about secondary colour is made.
 
 ## Focus Mechanism
 
@@ -130,7 +132,7 @@ Here lc and lv are the distances from r8 and r9 to the point where a paraxial ra
 
 ## Production Lens
 
-DeltaLenses dates production from 1951, the year of Wynne's paper. It lists an aperture range of f/0.71 to f/2 and a diaphragm of 12 blades, and describes the lens as made for photographing X-ray and cathode-ray screens, including mass screening for tuberculosis. It says that later versions in other mounts served industrial uses.
+DeltaLenses dates production from 1951, the year of Wynne's paper. It lists an aperture range of f/0.71 to f/2 and a circular diaphragm of 12 blades, and describes the lens as made for photographing X-ray and cathode-ray screens, including mass screening for tuberculosis. It says that later versions in other mounts served industrial uses. It also calls the 64mm a thorium lens, without giving a source or saying which elements are meant; the patent recommends rare earth oxide glasses and does not mention thorium.
 
 The sources differ on film size. DeltaLenses connects the 16:1 marking with 16 mm film, while the title of Wynne's paper names 35 mm film. The patent gives neither an image size nor a field angle, so no film format is assigned here.
 
@@ -138,6 +140,6 @@ The sources differ on film size. DeltaLenses connects the 16:1 marking with 16 m
 
 - [GB 696,902 A](https://patents.google.com/patent/GB696902A/en), *Improvements relating to Optical Lenses*: text, tables on pages 2 and 4, claims and drawing.
 - C. G. Wynne, ["A new form of f/0.71 lens for 35 mm cine-radiography"](https://iopscience.iop.org/article/10.1088/0950-7671/28/6/303), *Journal of Scientific Instruments* 28, 172 (1951). Only the abstract was read.
-- [DeltaLenses, Wray Reducing 64mm f/0.71](https://deltalenses.com/product/wray-reducing-64-0-71/): elements and groups, aperture range, blades, production date, marking and use.
+- [DeltaLenses, Wray Reducing 64mm f/0.71](https://deltalenses.com/product/wray-reducing-64-0-71/): elements and groups, aperture range, blades, thorium glass, production date, marking and use.
 - [PhotonsToPhotos, GB 696,902 example](https://www.photonstophotos.net/GeneralTopics/Lenses/OpticalBench/Data/GB0696902_Example01P.txt): association of the patent example with the Wray 64mm lens.
 - [Collectors Weekly, Wray London 64mm f/0.71](https://www.collectorsweekly.com/stories/153147-wray-london-reduction-64mm-f-0-71-lens): an owner's description of the lens.
