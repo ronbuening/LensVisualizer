@@ -32,7 +32,7 @@ Nikon does not display a publication date on the current index or individual Eng
 | No. 87 | [New Nikkor 200mm f/4](https://imaging.nikon.com/imaging/information/story/0087/) | [AI Nikkor ED 180mm f/2.8 (same five-element structure)](/lens/nikon-ai-nikkor-180mm-f28-ed) |
 | No. 86 | [AI Nikkor 24mm f/2.8](https://imaging.nikon.com/imaging/information/story/0086/) | [Nikkor-N Auto 24mm f/2.8 (1967 predecessor)](/lens/nikkor-24f28) |
 | No. 85 | [Micro-Nikkor Auto 55mm f/3.5](https://imaging.nikon.com/imaging/information/story/0085/) | [AI Micro-Nikkor 55mm f/2.8 (1980 successor)](/lens/nikon-ai-micro-nikkor-55f28) |
-| No. 84 | [AI Nikkor 35mm f/2S](https://imaging.nikon.com/imaging/information/story/0084/) | [AI Nikkor 35mm f/2](/lens/nikon-ai-nikkor-35mm-f2) |
+| No. 84 | [AI Nikkor 35mm f/2S](https://imaging.nikon.com/imaging/information/story/0084/) | [AI Nikkor 35mm f/2 (1977 predecessor with the same basic layout)](/lens/nikon-ai-nikkor-35mm-f2) |
 | No. 83 | [IX-Nikkor 30–60mm f/4–5.6](https://imaging.nikon.com/imaging/information/story/0083/) | [IX-Nikkor 30–60mm f/4–5.6](/lens/nikon-ix-nikkor-30-60mm-f4-56) |
 | No. 82 | [AF-S DX VR Zoom-Nikkor 18–200mm f/3.5–5.6G IF-ED](https://imaging.nikon.com/imaging/information/story/0082/) | [AF-S DX VR 18–200mm](/lens/nikon-af-s-dx-vr-zoom-nikkor-18-200-f35-56g-if-ed) · [AF-S VR 24–120mm f/3.5–5.6G (size and price reference)](/lens/nikon-afs-vr-zoom-nikkor-24-120-f35-56g-if-ed) |
 | No. 81 | [GN Auto NIKKOR 45mm f/2.8](https://imaging.nikon.com/imaging/information/story/0081/) | — |
@@ -88,13 +88,13 @@ Nikon does not display a publication date on the current index or individual Eng
 | No. 31 | [Ai Nikkor ED 200mm F2S (IF)](https://imaging.nikon.com/imaging/information/story/0031/) | [AI Nikkor ED 200mm f/2S IF](/lens/nikon-ai-nikkor-200mm-f2-if-ed) |
 | No. 30 | [Ai Nikkor 135mm F2](https://imaging.nikon.com/imaging/information/story/0030/) | [AI Nikkor 135mm F2](/lens/nikon-ai-nikkor-135f2) |
 | No. 29 | [W-Nikkor·C 2.5cm F4](https://imaging.nikon.com/imaging/information/story/0029/) | — |
-| No. 28 | [Ai AF Nikkor 28mm F1.4D](https://imaging.nikon.com/imaging/information/story/0028/) | [AF Nikkor 28mm F1.4D](/lens/nikkor-28f14d) · [Nikkor-N Auto 28mm f/2 (Nikon compared a rejected prototype with its 28mm f/2)](/lens/nikkor-n-28f2) |
-| No. 27 | [Ai Nikkor 35mm F1.4S](https://imaging.nikon.com/imaging/information/story/0027/) | [AI Nikkor 35mm F1.4S](/lens/nikon-ai-nikkor-35mm-f14-s) |
+| No. 28 | [Ai AF Nikkor 28mm F1.4D](https://imaging.nikon.com/imaging/information/story/0028/) | [AF Nikkor 28mm F1.4D](/lens/nikkor-28f14d) · [Nikkor-N Auto 28mm f/2 (family example; Nikon compared a rejected f/1.4 prototype with an unspecified 28mm f/2)](/lens/nikkor-n-28f2) |
+| No. 27 | [Ai Nikkor 35mm F1.4S](https://imaging.nikon.com/imaging/information/story/0027/) | [35mm f/1.4 (Shimizu’s earlier patent design, before the later revision)](/lens/nikon-ai-nikkor-35mm-f14-s) |
 | No. 26 | [Ai Micro Nikkor 55mm f/2.8, latter part](https://imaging.nikon.com/imaging/information/story/0026/) | [AI Micro-Nikkor 55mm f/2.8](/lens/nikon-ai-micro-nikkor-55f28) · [AI Zoom-Nikkor 80–200mm f/4](/lens/nikon-ai-zoom-nikkor-80-200mm-f4) · [AI-S 80–200mm f/2.8 ED](/lens/nikon-ais-zoom-nikkor-80-200mm-f28-ed) · [AF 80–200mm f/2.8 ED (other Hamanishi designs)](/lens/nikon-af-zoom-nikkor-80-200mm-f28-ed) |
 | No. 25 | [Ai Micro Nikkor 55mm F2.8, first part](https://imaging.nikon.com/imaging/information/story/0025/) | [AI Micro-Nikkor 55mm f/2.8](/lens/nikon-ai-micro-nikkor-55f28) |
 | No. 24 | [Converter lenses for COOLPIX 4300](https://imaging.nikon.com/imaging/information/story/0024/) | [COOLPIX 4300 with TC-E3ED converter](/lens/nikon-tc-e3ed-coolpix-4300) |
 | No. 23 | [AI AF Nikkor 80mm F2.8S](https://imaging.nikon.com/imaging/information/story/0023/) | [AI AF Nikkor 85mm f/1.8S](/lens/nikon-ai-af-nikkor-85f18s) · [AF Nikkor 85mm f/1.4D (later rear-focusing lenses)](/lens/nikkor-85f14d) |
-| No. 22 | [COOLPIX 4300](https://imaging.nikon.com/imaging/information/story/0022/) | [COOLPIX 4300 8–24mm](/lens/nikon-zoom-nikkor-8-24-f28-49-coolpix-4300) · [COOLPIX SQ 5.6–16.8mm — comparison design in Fig. 2](/lens/nikon-zoom-nikkor-56-168-f27-48-coolpix-sq) |
+| No. 22 | [COOLPIX 4300](https://imaging.nikon.com/imaging/information/story/0022/) | [COOLPIX 4300 8–24mm](/lens/nikon-zoom-nikkor-8-24-f28-49-coolpix-4300) · [COOLPIX SQ 5.6–16.8mm (related patent design; it focuses differently from the lens in Fig. 2)](/lens/nikon-zoom-nikkor-56-168-f27-48-coolpix-sq) |
 | No. 21 | [Nikkor-T 10.5cm F4](https://imaging.nikon.com/imaging/information/story/0021/) | — |
 | No. 20 | [Nikkor Auto 20mm f/4 from New Nikkor-UD Auto 20mm f/3.5](https://imaging.nikon.com/imaging/information/story/0020/) | [New Nikkor 20mm f/4](/lens/nikon-nikkor-20mm-f4) · [AF Nikkor 20mm f/2.8D (later 20mm)](/lens/nikon-af-nikkor-20mm-f28d) |
 | No. 19 | [Nikkor-S·C 8.5cm F1.5](https://imaging.nikon.com/imaging/information/story/0019/) | — |
@@ -128,7 +128,7 @@ On May 6, 2026, [Nikon Asia published two companion interviews](https://www.niko
 | Lens | Official interview | Design topics | Surface & Stop |
 | --- | --- | --- | --- |
 | NIKKOR Z 24–70mm f/2.8 S II | [Is the NIKKOR Z 24–70mm f/2.8 S II worth the upgrade?](https://www.nikon-asia.com/articles/is-the-nikkor-z-24-70mm-f2-8-s-ii-worth-the-upgrade) | Concave-leading internal zoom, double-aspherical front element, and multi-group focusing | [NIKKOR Z 24–70mm f/2.8 S II](/lens/nikon-nikkor-z-24-70mm-f28-s-ii) |
-| NIKKOR Z 70–200mm f/2.8 VR S II | [Is the NIKKOR Z 70–200mm f/2.8 VR S II worth the upgrade?](https://www.nikon-asia.com/articles/is-the-nikkor-z-70-200mm-f2-8-vr-s-ii-worth-the-upgrade) | Lighter optical and mechanical design, faster focusing, and closer working distances | [NIKKOR Z 70–200mm f/2.8 VR S II](/lens/nikkor-z-70-200f28-vr-s-ii) |
+| NIKKOR Z 70–200mm f/2.8 VR S II | [Is the NIKKOR Z 70–200mm f/2.8 VR S II worth the upgrade?](https://www.nikon-asia.com/articles/is-the-nikkor-z-70-200mm-f2-8-vr-s-ii-worth-the-upgrade) | Lighter optical and mechanical design, faster focusing, and a shorter minimum focus distance | [NIKKOR Z 70–200mm f/2.8 VR S II](/lens/nikkor-z-70-200f28-vr-s-ii) |
 
 ## Nikon Research Reports
 
@@ -142,7 +142,7 @@ Nikon's corporate _Research Report_ series includes three detailed papers devote
 
 ## Frontiers of Vision
 
-_[Frontiers of Vision](https://www.nikon.com/company/corporate/history/frontier/)_ is a Nikon corporate history series in which WIRED Japan's editorial team revisits products Nikon regards as epoch-making. It is deliberately broader than the lens collections above: its ten installments cover binoculars, a microscope, a film scanner, a profile projector, underwater and digital cameras, and two subjects that are directly optical. Only those two name a specific NIKKOR lens, so the catalog column here is sparse by the series' nature rather than by omission.
+_[Frontiers of Vision](https://www.nikon.com/company/corporate/history/frontier/)_ is a Nikon corporate history series in which WIRED Japan's editorial team revisits products Nikon regards as epoch-making. It is deliberately broader than the lens collections above: its ten installments cover binoculars, a microscope, a film scanner, a profile projector, underwater and digital cameras, and lens subjects from space photography to photomask printing. Only Nos. 9 and 10 give the full names of NIKKOR lenses in the catalog.
 
 Nikon prints a year alongside each installment number, so the years below are the manufacturer's own and are not inferred.
 

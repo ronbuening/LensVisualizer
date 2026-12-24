@@ -34,6 +34,6 @@ The article compares MTF charts for two pairs of lenses. The CF 250mm Superachro
 
 [Hasselblad in Space](https://www.hasselblad.com/about/history/hasselblad-in-space/) begins with the 500C and Planar 80mm f/2.8 that Walter Schirra took into orbit in October 1962. On Apollo 11 the camera used on the lunar surface carried a Zeiss Biogon 60mm f/5.6, which is not in the catalog.
 
-Other chapters of the [company history](https://www.hasselblad.com/about/history/) cover the Kodak lenses of the [1600F](https://www.hasselblad.com/about/history/first-consumer-camera/), the move to shutters inside the Zeiss lenses with the [500C](https://www.hasselblad.com/about/history/500-series/) and the [XPan](https://www.hasselblad.com/about/history/xpan/), developed with Fuji, with its three lenses for the 24×65mm frame.
+Other chapters of the [company history](https://www.hasselblad.com/about/history/) cover the Kodak lenses of the [1600F](https://www.hasselblad.com/about/history/first-consumer-camera/) and the shutters built into the Zeiss lenses of the [500C](https://www.hasselblad.com/about/history/500-series/). A further chapter describes the [XPan](https://www.hasselblad.com/about/history/xpan/), developed with Fuji, and its three lenses for the 24×65mm frame.
 
 We found no comparable design history of the XCD lenses on Hasselblad's site. They are listed on the [Hasselblad maker page](/makers/hasselblad).

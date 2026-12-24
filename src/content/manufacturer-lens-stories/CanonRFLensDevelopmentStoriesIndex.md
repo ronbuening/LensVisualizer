@@ -86,7 +86,7 @@ Canon's global site adds lens material in two further collections: the numbered 
 | Published | Article | Surface & Stop |
 | --- | --- | --- |
 | 2025-05-21 | [Quality story Vol. 10 — High image quality in a small and lightweight body](https://global.canon/en/quality/story/2025-small-light.html) | [EF35mm F1.4 L II](/lens/canon-ef-35mm-f14l-ii-usm) · [RF35mm F1.4 L VCM](/lens/canon-rf-35mm-f14-l-vcm) |
-| 2024 | [Quality story Vol. 9 — High image quality lens enabled by a mirrorless structure and large aperture mount](https://global.canon/en/quality/story/2024-high-image-quality.html) | [RF50mm F1.2 L](/lens/canon-rf-50-f12-l) |
+| Not shown | [Quality story Vol. 9 — High image quality lens enabled by a mirrorless structure and large aperture mount](https://global.canon/en/quality/story/2024-high-image-quality.html) | [RF50mm F1.2 L](/lens/canon-rf-50-f12-l) |
 | Not shown | [Quality story Vol. 2 — The reason behind the "white lens": searching for a brand-new coating](https://global.canon/en/quality/story/vol02.html) | [EF400mm F2.8 L IS III](/lens/canon-ef-400mm-f28l-is-iii-usm) · [EF600mm F4 L IS III](/lens/canon-ef-600f4l-is-iii-usm) · [RF70–200mm F2.8 L](/lens/canon-rf-70-200-f28) |
 | 2018-09-27 | [Leading-edge production technologies behind Canon's high-performance lenses](https://global.canon/en/technology/canon-tech/interview/element/) | [EF35mm F1.4 L II](/lens/canon-ef-35mm-f14l-ii-usm) · [EF11–24mm F4 L](/lens/canon-ef-11-24-f4l-usm) |
 | 2017-07-04 | [Developing the UHD-DIGISUPER 27, a 27× 4K studio broadcast zoom](https://global.canon/en/technology/canon-tech/interview/4k-bctv-lens/) | — |
@@ -129,7 +129,7 @@ The following milestones have corresponding catalog diagrams. Years follow Canon
 | 1953 | Serenar 100mm F3.5 I | [Serenar 100mm F3.5 I](/lens/canon-serenar-100mm-f35) |
 | 1951 | Serenar 50mm F1.8 I | [Serenar 50mm F1.8](/lens/canon-serenar-50f18) |
 
-The 2012 and 2018 rows each mark a single milestone that Canon credits to a pair of lenses, and both lenses of each pair are in the catalog.
+Canon pairs two lenses in some milestones. The catalog has both lenses of the 2012 stepping-motor pair and both of the 2018 super-telephotos, but only the 28mm of the two stabilized wide-angles of 2012.
 
 ## L Lens World
 

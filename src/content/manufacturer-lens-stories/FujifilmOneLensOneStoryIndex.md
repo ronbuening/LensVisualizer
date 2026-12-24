@@ -29,7 +29,7 @@ Fujifilm's official _One Lens, One Story_ series ran for 12 installments in 2015
 | 2015-08-21 | XF23mmF1.4 R | [One Lens, One Story #2](https://www.fujifilm-x.com/global/stories/one-lens-one-story-2/) | [XF23mmF1.4 R](/lens/fujinon-xf-23mm-f14-r) · [XF35mmF1.4 R (design comparison)](/lens/fujifilm-xf35-f14-r) |
 | 2015-08-19 | XF14mmF2.8 R | [One Lens, One Story #1](https://www.fujifilm-x.com/global/stories/one-lens-one-story-1/) | [XF14mm F2.8 R](/lens/fujifilm-fujinon-xf-14mm-f28-r) · [XF10–24mmF4 R OIS (comparison)](/lens/fujifilm-fujinon-xf-10-24mm-f4-r-ois) |
 
-For installments 11 and 12, the catalog links point to the XF1.4X TC WR and to the exact XF50–140mmF2.8 lens used throughout both articles. A teleconverter has no diagram of its own: its page opens it mounted on that lens.
+For installments 11 and 12, the catalog links point to the XF1.4X TC WR and to the exact XF50–140mmF2.8 lens used throughout both articles. A teleconverter has no diagram of its own: choose the XF50–140mmF2.8 on its page to see the two together.
 
 ## The History of FUJINON
 

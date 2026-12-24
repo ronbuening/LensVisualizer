@@ -10,7 +10,7 @@ toc: true
 
 # Sony: G Master Design Philosophy
 
-Sony's α Universe hosts a numbered run of developer interviews in which the engineering team explains the design thinking behind each G Master lens. Every installment takes one lens and works through its optical concept, the aspherical and extra-low-dispersion elements it required, the bokeh and resolution targets Sony set for it, and the focus actuators chosen to move its groups.
+Sony's α Universe hosts a numbered run of developer interviews in which the engineering team explains the design thinking behind each G Master lens. Each installment focuses on one lens. The engineers discuss resolution, bokeh and autofocus, with topics that range from aspherical and extra-low-dispersion elements to fluorite and apodization.
 
 The series is **Japanese-language only**; Sony publishes no English edition of it. The interviews are the closest Sony analogue to Canon's RF Lens World developer panels and Panasonic's Optical Design Department essays.
 
@@ -39,7 +39,7 @@ Sony's own [interview sub-index](https://www.sony.jp/ichigan/a-universe/g-master
 
 ## Additional Sony Lens Design Material
 
-Sony has also published G Master developer interviews outside the numbered series. The three Japanese features below are linked from the G Master landing page; the FE 50mm F1.2 GM interview also has an English edition on Alpha Universe. They are listed newest lens first.
+Sony has also published G Master developer interviews outside the numbered series. The three Japanese features below are linked from the G Master landing page; Alpha Universe also published English excerpts from an FE 50mm F1.2 GM interview. They are listed newest lens first.
 
 | Lens | Published | Official article | Surface & Stop |
 | --- | --- | --- | --- |

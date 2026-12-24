@@ -1,7 +1,7 @@
 ---
 slug: sigma-ohsones-anecdotes-index
 title: "SIGMA: Ohsone's Anecdotes"
-summary: An index of SIGMA's Ohsone's Anecdotes, GROUND BREAKING and RETICENCE series, its engineer interviews and its product timeline, with exact Surface & Stop lens matches where available.
+summary: An index of SIGMA's Ohsone's Anecdotes, GROUND BREAKING and RETICENCE series, its engineer interviews and its product timeline, with matching Surface & Stop diagrams where available.
 tag: guide
 series: manufacturer-lens-stories
 seriesOrder: 3
@@ -52,7 +52,7 @@ SIGMA's eight-part _GROUND BREAKING_ collection covers the products, materials, 
 
 ## RETICENCE
 
-_RETICENCE_ is SEIN's eight-part account of how lenses are actually built at SIGMA's Aizu factory. Each article takes one production process and explains what it contributes to a finished lens, from grinding and polishing glass to the metal patterns, presses, and molding that produce barrel components, and the surface treatments and paints that control internal reflection.
+_RETICENCE_ is SEIN's eight-part account of how lenses are actually built at SIGMA's Aizu factory. Each article takes one production process. Together they cover glass polishing, molds, stamping, injection molding, precision parts, jigs and tools, plating the lens mount, and painting glass edges black to suppress internal reflections.
 
 It is the only collection in this index devoted to lens manufacture rather than lens design, which is why it is listed separately from the two narrative series above. No single lens is its subject, so there is no catalog column.
 
@@ -86,7 +86,7 @@ All of these are in Japanese. SIGMA’s recruiting site hosts the interviews and
 
 ## Additional SEIN Interviews
 
-[The core technology of SIGMA](https://www.sigma-global.com/en/our-community/sein/voice/ThecoretechnologyofSIGMA/) is a _Voice_ interview from 2015 with staff from optical design, manufacturing, and inspection. It follows the decisions those teams make together when a design moves from the computer to the production line.
+In [The core technology of SIGMA](https://www.sigma-global.com/en/our-community/sein/voice/ThecoretechnologyofSIGMA/), a _Voice_ feature from winter 2015, SIGMA's optical and mechanical designers discuss working with the Aizu factory and outside suppliers. CEO Kazuto Yamaki explains how finished lenses are tested.
 
 [SIGMA's foray into cinema](https://www.sigma-global.com/en/our-community/sein/voice/SIGMAsForayintoCinema/), from autumn 2016, explains how filmmakers' use of the [18–35mm F1.8 DC HSM Art](/lens/sigma-18-35-f18-dc-hsm-art) led to cine lenses that keep the Art optics inside a new mechanical design.
 

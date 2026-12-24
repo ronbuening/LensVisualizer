@@ -14,7 +14,7 @@ Cooke Optics keeps unusually detailed records of its older lenses. The [Cooke Co
 
 ## The Cooke Compendium
 
-Barbara Lowry compiled the Compendium from the company's catalogs. Its entries describe how each lens was built and often give the designer, patent number and production dates, along with period catalog text and serial-numbered examples.
+Barbara Lowry compiled the Compendium from the company's catalogs. Its entries often describe the optical construction and may give the designer, patent number and production dates, along with period catalog text and serial-numbered examples.
 
 | Series in the Compendium | What Cooke records | Surface & Stop |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Gordon Cook began redesigning the series in 1948, and the Series II lenses appea
 
 ## Classic Cookes
 
-Many of these articles start from a lens in Cooke's own collection. They are listed newest first. Cooke's pages do not print a date, so the dates below come from their metadata.
+Several of these articles feature a lens on display at Cooke's London showroom. They are listed newest first. Cooke's pages do not print a date, so the dates below come from their metadata.
 
 | Published | Lens | Official article | Surface & Stop |
 | --- | --- | --- | --- |

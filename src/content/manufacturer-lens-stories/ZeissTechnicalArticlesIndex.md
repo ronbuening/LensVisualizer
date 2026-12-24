@@ -27,7 +27,7 @@ These are the most technical documents in this whole index. Rather than telling 
 | Lens names: Distagon, Biogon and Hologon | Hubert Nasse | [Read at ZEISS](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-lens-names-distagon-biogon-hologon.pdf) |
 | About the irradiance and apertures of camera lenses | Vladan Blahnik | [Read at ZEISS](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-about-the-irradiance-and-apertures-of-camera-lenses.pdf) |
 | Optical design of camera optics for mobile phones | Thomas Steinich, Vladan Blahnik | [Read at ZEISS](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-optical-design-of-camera-optics-for-mobile-phones.pdf) |
-| T\*-coating and reduction of reflections in lenses | Vladan Blahnik, Benjamin Voelker | [Read at ZEISS](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-about-the-reduction-of-reflections-for-camera-lenses.pdf) |
+| About the reduction of reflections for camera lenses — How T\*-coating made glass invisible | Vladan Blahnik, Benjamin Voelker | [Read at ZEISS](https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-about-the-reduction-of-reflections-for-camera-lenses.pdf) |
 
 Every paper except _Optical design of camera optics for mobile phones_, which is English-only, is also published in German from the same overview page. The first four and the last three are mainly optical theory rather than accounts of particular lenses, so they carry no catalog column. The coating paper does include a history section, which mentions the coated Sonnar 50mm f/1.5 made for the Contax in 1941.
 

@@ -11,7 +11,7 @@ seriesOrder: 19
 
 LK Samyang's [company history](https://www.lksamyang.com/en/company/history) follows the Korean maker from its founding as Korea WAKO in 1972 to the present. It is a dated list of launches rather than a set of design stories, but it marks several turning points. Hybrid and plastic asphere production began in 2006, the first DSLR lens on the list is an 85mm f/1.4 from 2008, and the autofocus lenses that appear from 2016 were joined by a zoom in 2021.
 
-The entries below match lenses in the catalog. Dates and names follow Samyang's page, where recent years have to be expanded to show every launch.
+The entries below match lenses in the catalog. Dates and names follow Samyang's page. Select “more” where it appears there to see the remaining launches for a year.
 
 | Year | Timeline entry | Surface & Stop |
 | --- | --- | --- |

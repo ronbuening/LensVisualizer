@@ -9,7 +9,7 @@ seriesOrder: 7
 
 # Leica: Centennial Lens Stories
 
-Leica's _Time Travel Through a Century_ was published for the company's 2025 centennial. The larger timeline places Leica products alongside a century of photography and world events; four of its chapters focus specifically on landmark lens families and the optical advances behind them. A fifth covers the Leica Q and its fixed lens.
+Leica published _Time Travel Through a Century_ in 2025 to mark 100 years since the public debut of the Leica I. The larger timeline places Leica products alongside a century of photography and world events; four of its chapters focus specifically on landmark lens families and the optical advances behind them. A fifth covers the Leica Q and its fixed lens.
 
 ## Lens Milestones
 

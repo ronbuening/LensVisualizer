@@ -70,7 +70,7 @@ _The History of Tamron's All-In-One Zoom_ was updated through the 2025 25–200m
 | 6 — 2014–2015 | 16–300mm B016; 28–300mm A010; 14–150mm C001; 18–200mm B018 | [Maturity of Functionality and Performance](https://www.tamron.com/global/consumer/sp/all_in_one/) | [28–300mm (A010)](/lens/tamron-a010-28-300-f35-63); [14–150mm (C001)](/lens/tamron-c001-14-150mm-f3p5-5p8) |
 | 5 — 2010–2011 | 18–270mm B008; 18–200mm B011 | [New Actuator Introduction and VC Downsizing](https://www.tamron.com/global/consumer/sp/all_in_one/) | [18–270mm (B008)](/lens/tamron-18-270mm-f35-63-di-ii-vc-pzd-b008) · [18–200mm (B011)](/lens/tamron-b011-18-200mm-f35-63-di-iii-vc) |
 | 4 — 2007–2008 | 18–250mm A18; 28–300mm A20; 18–270mm B003 | [VC Introduction Period](https://www.tamron.com/global/consumer/sp/all_in_one/) | [18–250mm (A18)](/lens/tamron-a18-18-250mm-f35-63-di-ii) · [18–270mm (B003)](/lens/tamron-b003-18-270mm-f35-63-di-ii-vc) |
-| 3 — 2004–2006 | 28–300mm A061; 18–200mm A14; 28–200mm A031 | [Digital Technology Introduction Period](https://www.tamron.com/global/consumer/sp/all_in_one/) | [28–300mm (A061)](/lens/tamron-a061-28-300-f35-63) |
+| 3 — 2004–2007 | 28–300mm A061; 18–200mm A14; 28–200mm A031 | [Digital Technology Introduction Period](https://www.tamron.com/global/consumer/sp/all_in_one/) | [28–300mm (A061)](/lens/tamron-a061-28-300-f35-63) |
 | 2 — 2001–2002 | 28–200mm A03; 28–300mm A06 | [Downsizing Period](https://www.tamron.com/global/consumer/sp/all_in_one/) | [28–200mm (A03)](/lens/tamron-a03-28-200mm-f3p8-5p6) |
 | 1 — 1992–2000 | 28–200mm 71D/171D/371D; 28–300mm 185D | [Introduction Period](https://www.tamron.com/global/consumer/sp/all_in_one/) | — |
 
@@ -88,6 +88,6 @@ In 2005 Tamron set up a small group to develop its own image stabilization and f
 ## How Tamron Makes Lenses
 
 - [An Inspiring Visit to a Plant Overseas](https://www.tamron.com/global/monozukuri/blog01/) is a ten-part tour of Tamron's Foshan factory by photographer Kimio Tanaka, covering design, glass selection, grinding, aspheres, coating and assembly.
-- [Lens Test Plates](https://www.tamron.com/global/monozukuri/waza/genki/) describes the master gauges Tamron has made since 1966. It keeps about 2,000 pairs and uses copies of them on the production line, where interference fringes reveal errors in a lens surface.
+- [Lens Test Plates](https://www.tamron.com/global/monozukuri/waza/genki/) describes the master gauges Tamron has made since 1966. It keeps about 2,000 pairs and uses copies of them for production inspection. The article shows how interference fringes reveal errors in a surface.
 - [Large-Aperture XGM](https://www.tamron.com/global/monozukuri/waza/xgm/) explains how Tamron molds the large aspherical element in the front group of the SP 15–30mm F2.8.
 - The [History of Tamron](https://www.tamron.com/global/company/tamron_history_courses.html) goes back to the lens-polishing shop founded in Urawa in 1950. It explains the thinking behind the T-mount, the first 90mm F2.5 and the first 28–200mm zoom, and ends its lens account with models such as the [SP 150–600mm (A011)](/lens/tamron-sp-a011-150-600mm-f5-63-vc).

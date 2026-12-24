@@ -37,7 +37,7 @@ The series first appears in Japanese as [こちら、光学設計部](https://no
 
 In edition 8, the team behind the collapsible S 18–40mm says it drew on experience with compact cameras and earlier retracting zooms, especially the G Vario 12–32mm. It also explains why the new zoom needs only three moving groups where the S 14–28mm and S PRO 16–35mm have four.
 
-In [edition 11](https://www.panasonic.com/in/consumer/cameras-camcorders/lenses-learn/article/this-is-the-optical-design-department-eleventh-edition.html), Kurioka explains that the Leica DG 12–60mm f/2.8–4 uses the basic optical layout of the earlier [LUMIX G Vario 12–60mm f/3.5–5.6](/lens/panasonic-lumix-g-vario-12-60mm-f35-56). The catalog diagram shows that earlier lens.
+In [edition 11](https://www.panasonic.com/in/consumer/cameras-camcorders/lenses-learn/article/this-is-the-optical-design-department-eleventh-edition.html), Kurioka explains that the team took the layout of the earlier [LUMIX G Vario 12–60mm f/3.5–5.6](/lens/panasonic-lumix-g-vario-12-60mm-f35-56) as a reference for the Leica DG 12–60mm f/2.8–4 and moved the stabilization group. The catalog diagram shows that earlier lens.
 
 ## How LUMIX Lenses Evolved
 
@@ -83,7 +83,7 @@ Panasonic's optical design department has run its own [note.com account](https:/
 | 2026-11-05 | [G 25mm F1.7](https://note.com/lumix_lens/n/nd3b6ae5cb3ba) — high-index glass, two aspheres and even resolution across the frame | [G 25mm F1.7](/lens/panasonic-lumix-g-25mm-f17) |
 | 2025-12-23 | [LEICA DG 15mm F1.7](https://note.com/lumix_lens/n/n345c26faafa6) — size, bokeh and the aperture ring | [LEICA DG 15mm F1.7](/lens/panasonic-leica-dg-15f17) |
 | 2025-12-02 | [S PRO 70–200mm F4](https://note.com/lumix_lens/n/n558853661c27) — an actuator engineer on the linear focus motor and internal zoom | [S PRO 70–200mm F4 O.I.S.](/lens/panasonic-lumix-s-pro-70-200-f4-ois) |
-| 2024-11-14 | [Nocticron 42.5mm F1.2](https://note.com/lumix_lens/n/n66f6ab15bdce) — a mechanical designer who also works on diaphragms, on bokeh and starbursts | [Nocticron 42.5mm F1.2](/lens/panasonic-dg-nocticron-42mm-f12) |
+| 2024-11-14 | [Nocticron 42.5mm F1.2](https://note.com/lumix_lens/n/n66f6ab15bdce) — bokeh and starbursts, by a mechanical designer who also works on diaphragms | [Nocticron 42.5mm F1.2](/lens/panasonic-dg-nocticron-42mm-f12) |
 | 2024-10-03 | [LEICA DG 8–18mm F2.8–4.0](https://note.com/lumix_lens/n/n2767ca375e8e) — internal zoom and stepping motors | [LEICA DG 8–18mm F2.8–4.0](/lens/panasonic-leica-dg-vario-elmarit-8-18mm-f28-4) |
 | 2024-07-11 | [LEICA DG 9mm F1.7](https://note.com/lumix_lens/n/n7617611f6f5d) — by one of its optical designers | [LEICA DG 9mm F1.7](/lens/panasonic-leica-dg-9f17) |
 
@@ -100,7 +100,7 @@ The [four-part LUMIX LX100 development story](https://www.panasonic.com/au/consu
 | 3 — Great Lens, Compact Body | [Read at Panasonic](https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-digital-cameras-learn/article/the-story-behind-lumix-lx100-development/great-lens-compact-body.html) |
 | 4 — Designed for Enjoyment | [Read at Panasonic](https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-digital-cameras-learn/article/the-story-behind-lumix-lx100-development/designed-for-enjoyment.html) |
 
-**[Open the LEICA DC VARIO-SUMMILUX 10.9–34mm F1.7–2.8 ASPH. on Surface & Stop](/lens/leica-dc-vario-summilux-10934-f1728-lx100m2).** The catalog prescription is the shared LX100 and LX100 II optic, so it is the same lens the development story describes.
+**[Open the LEICA DC VARIO-SUMMILUX 10.9–34mm F1.7–2.8 ASPH. on Surface & Stop](/lens/leica-dc-vario-summilux-10934-f1728-lx100m2).** The diagram uses a Panasonic patent example that closely matches the lens shared by the LX100 and LX100 II.
 
 The [lens chapter of the LUMIX L10 story](https://note.com/lumix_magazine/n/n92fec0a68a30) (2026-05-29, Japanese) explains how that camera's fixed F1.7–2.8 zoom takes over part of the LX100 design with a new internal structure. It is not the lens in the catalog.
 
