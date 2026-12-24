@@ -107,9 +107,10 @@ The six diaphragm blades and the 1984–1989 production years come from two lens
   - L1, L7 and L10 change from S-TIH6 to PBH6. Both have the printed index and Abbe number, and PBH6 follows the g-line curves of Figure 10 more closely.
   - The flats that Pentax draws around the concave faces of L4, L5 and L14 are added, out to 15.6, 12.7 and 13.1 mm. They block no light.
   - The rear face of L5 goes from 10.9 to 11.05 mm, nearer the drawn 11.1 to 11.25 mm. Corner light stays at 56% at wide angle and in the middle and 54% at telephoto. The largest change at any zoom position is a gain of about 1 point near the corner at wide angle.
-  - The clear radii are now marked as measured on a figure, since every one follows Pentax's drawing within the reading error.
+  - The clear radii are now marked as measured on a figure, since they follow Pentax's drawing. The rear face of L4 is the least certain (see Remaining Questions).
 
 ## Remaining Questions
 
 - The factory prescription is not published. The reason for the 0.5 mm difference at L13 is unknown.
 - Pentax's own release date, blade count and magnification at 1.5 m were not found.
+- The clear radius of the rear face of L4 (S7) is uncertain. The end of the drawn curve reads 12.3 to 12.5 mm, and the depth of the drawn flat and Figure 9 suggest up to 12.7 mm. The model keeps 12.3 mm. A radius of 12.5 mm would add 2 points of corner light at the wide end and none at the other printed positions.

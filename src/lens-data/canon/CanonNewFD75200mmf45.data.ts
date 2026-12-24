@@ -14,8 +14,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * 11.5 mm, just before the two faces would meet at 11.62 mm, and flat lands continue to the drawn edges. At 11.5 mm
  * the faces are 0.05 mm apart, which needs checks.gapSagFrac 0.98.
  * The iris is neither listed nor drawn. The astigmatism plots of Figure 2 fit a place about 0 to 5 mm behind R13 when
- * the corner ray is traced through the iris center; they do not fix it more closely. The model uses 1.6 mm, the stop distance printed for the nearly identical zoom section of Canon's US 4,639,095,
- * Example 2.
+ * the corner ray is traced through the iris center; they do not fix it more closely. The model uses 1.6 mm, the stop
+ * distance printed for the nearly identical zoom section of Canon's US 4,639,095, Example 2.
  */
 const LENS_DATA = {
   schema: 2,

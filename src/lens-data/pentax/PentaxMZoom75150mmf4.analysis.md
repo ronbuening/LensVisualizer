@@ -116,7 +116,7 @@ The twelve elements use eight different glasses. The patent prints only d-line i
 | Ohara S-LAH53 | 1.80610 / 40.9 | L11 | High-index negative of G4 |
 | Ohara S-BSM71 | 1.64850 / 53.0 | L12 | Rear positive |
 
-Each catalog glass agrees with the printed pair within 0.00001 in nd and 0.15 in νd. For the flints and for L4 and L5, more than one maker lists a matching glass. The labels name SF6 and PCD4 because their dispersion follows the patent’s g-line curves more closely than that of Ohara’s S-TIH6 and S-PHM52. At 145 mm they place the axial g-line focus 0.18 mm behind the d-line focus, against 0.14 mm in Figure 2C.
+Each catalog glass agrees with the printed pair within 0.00001 in nd and 0.18 in νd. For the flints and for L4 and L5, more than one maker lists a matching glass. The labels name SF6 and PCD4 because their dispersion follows the patent’s g-line curves more closely than that of Ohara’s S-TIH6 and S-PHM52. At 145 mm they place the axial g-line focus 0.18 mm behind the d-line focus, against 0.14 mm in Figure 2C.
 
 ## Zoom and Focus Mechanism
 

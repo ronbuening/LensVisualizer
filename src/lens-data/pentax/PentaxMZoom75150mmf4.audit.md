@@ -55,7 +55,7 @@ At the frame corner the rims pass 63% of the wide-open beam at the wide end, 61%
 | L3, L10 | Ohara S-FSL5 | 0.000000 | +0.14 |
 | L4, L5 | HOYA PCD4 | −0.000002 | 0.00 |
 | L7 | Ohara S-BSM36 | −0.000005 | −0.03 |
-| L9 | Sumita BK4 | −0.000002 | +0.10 |
+| L9 | Sumita BK4 | −0.000002 | +0.18 |
 | L11 | Ohara S-LAH53 | −0.000002 | +0.03 |
 | L12 | Ohara S-BSM71 | −0.000002 | +0.02 |
 

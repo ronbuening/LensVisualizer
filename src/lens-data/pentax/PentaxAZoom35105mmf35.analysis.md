@@ -168,7 +168,7 @@ The production lens also has a macro setting, which reaches 1/4× at 35 mm and 0
 
 The patent prints neither a diaphragm position nor any lens diameter. Pentax's section draws the diaphragm 1.47 mm ahead of L8, and the model uses that distance. Figure 9 of the patent draws it at 0.86 mm. In the model the diaphragm radius grows from 8.52 mm at wide angle to 10.08 mm at telephoto to hold the printed f/3.6. The aperture ring is marked 3.5, 5.6, 8, 11, 16 and 22.
 
-The lens diameters are measured on the same Pentax section. It ends the concave faces of L4, L5 and L14 with a flat before the edge of the glass, and the model does the same. The flat of L5 lies almost against the rim of L6. Wide open at infinity, about 54 to 56% of the full beam reaches the corner of the frame in the model, depending on the zoom position.
+The lens diameters are measured on the same Pentax section. It ends the concave faces of L4, L5 and L14 with a flat before the edge of the glass, and the model does the same. The flat of L5 lies almost against the rim of L6. Wide open at infinity, the share of the full beam that reaches the corner of the frame in the model is about 56% at the wide end, 70% near 44 mm and 54% at the long end.
 
 ## Sources
 
