@@ -32,3 +32,11 @@ Patent: US 4,560,253, Example 2 / Table 2
   `S-LAL52 (OHARA catalog-equivalent to 670571; patent vendor unspecified)`. The exact d-line agreement
   and `+0.258` Abbe difference justify the optical model, but not a supplier attribution.
 - Synchronized both element narratives and the glass table. No geometry, APD status, or semi-diameter changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US_4560253_A.pdf`, Embodiment 2, PDF page 7.
+- The source tabulates all three infinity states. The focal lengths match (36 / 50 / 68.2 mm).
+- The zoom gap after S4A matches the print at every station.
+- The gap after S12 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

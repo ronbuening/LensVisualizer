@@ -274,3 +274,11 @@ Patent: JP 2000-187161 A, Example 3 (Minolta Co., Ltd.; Mamoru Terada)
   aperture) moves from −0.018 / +0.107 to −0.002 / +0.123 mm, toward the figure's +0.06 / +0.20 mm; it is now
   0.06–0.08 mm short. Tele C moves from +0.121 / +0.015 to +0.127 / +0.020 mm (figure +0.12 / +0.05). Wide and mid
   move by 0.004 mm or less.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2000187161A.pdf`, Example 3, PDF page 11.
+- The source tabulates all three infinity states. The focal lengths match (24.71 / 50 / 102.5 mm).
+- The zoom gaps after S6, S14 and S21 match the print at every station.
+- The gap after S25A is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

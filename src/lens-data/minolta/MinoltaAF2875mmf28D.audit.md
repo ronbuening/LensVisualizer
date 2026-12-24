@@ -31,3 +31,12 @@ Patent: JP 2004-101739 A, sole numerical embodiment
 - Figure 1 was inspected at native resolution and 600 dpi after the correct rotation. Exposed S2/S9 show flat outer lands; modeled `rimExtensionSd` becomes 30.2/14.5 mm. No cemented interface gets an opaque land. Raise the entire first hybrid compound S7A/S8 together to 14.5 mm, so the layer creates no independent wing. A 15 mm trial makes its edge negative and is rejected. S10/S11 become 10.6 mm together; Figure 1 suggests a larger body (~12.3 mm), but unchanged edge/gap rules prevent literal adoption. Common continuous rims S14–16=11.6, S18/S19=13.7 and S20A–22=14.1 mm better follow Figure 1 and contain the native aperture beam. These are inferred heights, never printed dimensions. No inferred axial cut is added; oblique/weak corners are retained.
 - All R/d, aspheres, source media, stop, zoom/focus/aperture controls and tolerances remain unchanged. Canonical validation and the full inferred-cut guard pass. Actual buildLens/computeElementShapes SVGs were inspected at nine focus/zoom states: finite paths and zero hidden trim. Image-circle: zero undersized; all three format-corner chiefs clear. Exact native f/2.91 is iris-limited at all three zoom stations.
 - Matched 16-point stop-lattice vignetting samples at focus/zoom 0/.5/1 and five common field fractions retain 8,664 previous passing samples, lose zero and gain 152. These sampled counts are not flux or a continuum guarantee. Inferred close focus and unresolved layer spectra remain limitations.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2004101739A.pdf`, Sole example, PDF pages 7-8.
+- The source tabulates all three infinity states. The focal lengths match (28.87166178015695 / 49.98203840232015 /
+  72.6521152502488 mm).
+- The zoom gaps after S6, S16 and S25 match the print at every station.
+- The gap after S35A is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
