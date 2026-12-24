@@ -57,3 +57,13 @@ edge, and its corner chief ray is 8.49 mm, so the strongly curved front of L7 ke
 
 The validator accepts the new value, the traced edge now reaches 21.65 mm at 30.6° with every rim clear, and the
 image-circle floor no longer reports surface 11. No aspheric surface changed.
+
+## 2026-12-24 — L4 glass label
+
+Printed pair 1.6890 / 31.0 (d-line). L4 is now labelled PBM28, OHARA's discontinued leaded SF8-type glass at 1.68893 / 31.08: Δnd −0.00007, Δνd +0.08. The
+N-SF8 label used before missed by −0.00006 / +0.31. N-SF8 is a modern lead-free glass, and its P_g,F is 0.5999 against 0.5942 for PBM28.
+
+The stored `nC` 1.68254, `nF` 1.70455 and `ng` 1.71775 were removed. They were N-SF8 catalog values, not patent values, and they overrode the catalog curve.
+
+Paraxial colour from the d focus moves from C +0.073, F −0.147, g −0.221 mm to C +0.074, F −0.136, g −0.212 mm. The patent's one figure is the lens section,
+so there is no aberration plot to compare.

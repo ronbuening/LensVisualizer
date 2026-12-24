@@ -62,11 +62,11 @@ The earlier BaSF10-class assignment is too weakly supported. A BaSF6-class legac
 
 ### L3 — Negative Meniscus, concave to object, rear element of D1
 
-$n_e = 1.6299$, $\nu_e = 38.8$. Glass: unmatched flint / barium-flint position; no confident public catalog match. $f = -23.18\ \mathrm{mm}$.
+$n_e = 1.6299$, $\nu_e = 38.8$. Glass: Hoya BAFD1 equivalent, a barium dense flint; production supplier unspecified. $f = -23.18\ \mathrm{mm}$.
 
 L3 is cemented to L2 at R4 and exits through the weakly curved $R_5 = -115.255\ \mathrm{mm}$ surface. Most of L3’s optical work is therefore at the cemented interface, not at its rear air surface. At R4, the index step is $1.6299 - 1.6713 = -0.0414$ and the radius is negative, giving a positive surface power. This is one of the patent’s required convergent cemented surfaces.
 
-A BaSF51 identification is not reliable: modern Schott N-BASF51 is in a much higher-index region than this patent value. Because the patent does not identify a glass name and no public Schott entry cleanly matches this pair, L3 is better treated as an unmatched vintage or proprietary flint-type glass.
+The patent names no glass. Hoya's discontinued BAFD1 evaluates to $n_e = 1.62986$, $\nu_e = 38.81$, which rounds to the printed pair, and CDGM H-BaF8 and Ohara BAM21 lie within 0.0001 of the same index. BAFD1 supplies the dispersion curve; the supplier of the glass is not established.
 
 ### L4 — Biconvex Positive, front member of the triplet-like rear system
 
@@ -86,19 +86,19 @@ This element provides the dominant negative Petzval and chromatic counterweight 
 
 ### L6 — Negative Meniscus, front element of D2
 
-$n_e = 1.6734$, $\nu_e = 46.9$. Glass: unmatched BaF13-class e-line barium flint. $f = -19.24\ \mathrm{mm}$.
+$n_e = 1.6734$, $\nu_e = 46.9$. Glass: Hoya BAF10 equivalent, a barium flint; production supplier unspecified. $f = -19.24\ \mathrm{mm}$.
 
 L6 is a thin negative meniscus with a nearly flat front surface, $R_{10} = +400.925\ \mathrm{mm}$, and a strongly curved cemented rear surface, $R_{11} = +12.530\ \mathrm{mm}$. Nearly all of its standalone negative power comes from the cemented interface geometry.
 
-At R11, the index step is $1.6940 - 1.6734 = +0.0206$ and the radius is positive, again giving a weak positive cemented-interface power. This is the second cemented surface targeted by the patent’s condition. BaF13 describes the historical family region, but the e-line coordinate is not assigned a d-line catalog row.
+At R11, the index step is $1.6940 - 1.6734 = +0.0206$ and the radius is positive, again giving a weak positive cemented-interface power. This is the second cemented surface targeted by the patent’s condition. The glass coordinate is that of the BaF10 type. Hoya BAF10 evaluates to $1.67340 / 46.90$, and the Schott, Ohara, Hikari and CDGM glasses of the type fit the same pair, so the supplier is not established.
 
 ### L7 — Biconvex Positive, rear element of D2
 
-$n_e = 1.6940$, $\nu_e = 54.6$. Glass: unmatched LAK9-class lanthanum crown; the data file keeps the patent e-line value off the d-line catalog resolver. $f = +12.08\ \mathrm{mm}$.
+$n_e = 1.6940$, $\nu_e = 54.6$. Glass: Schott N-LaK9 equivalent, a lanthanum crown; production supplier unspecified. $f = +12.08\ \mathrm{mm}$.
 
 L7 is the final and strongest standalone positive element. It uses the cemented $R_{11} = +12.530\ \mathrm{mm}$ front surface and the strongly curved $R_{12} = -20.125\ \mathrm{mm}$ rear surface. The element’s high index permits large positive power while keeping the rear air surface within practical curvature.
 
-The lanthanum-crown class is plausible for the published index and Abbe number. In the rear doublet, L7 supplies the final convergence while L6 moderates the chromatic and field effects through the weak cemented interface.
+N-LaK9 evaluates to $1.69401 / 54.48$ against the printed $1.6940 / 54.6$. Ohara S-LAL9, Hikari J-LAK9 and Sumita K-LaK9 fit the same pair, so the supplier is not established. In the rear doublet, L7 supplies the final convergence while L6 moderates the chromatic and field effects through the weak cemented interface.
 
 ## Glass Identification and Selection
 
@@ -108,11 +108,11 @@ The patent tabulates $n_e$ and $\nu_e$, not $n_d$ and $\nu_d$. These values are 
 |---|---:|---:|---|---|
 | L1 | 1.4892 | 69.9 | FK5 / N-FK5 class | High class match |
 | L2 | 1.6713 | 41.6 | BaSF6 class; J-BASF6 e-line spectral proxy | Compatible curve; supplier unspecified |
-| L3 | 1.6299 | 38.8 | Unmatched flint / barium-flint position | Low; no confident public match |
+| L3 | 1.6299 | 38.8 | BAFD1 (Hoya) catalog equivalent | Compatible curve; supplier unspecified |
 | L4 | 1.6241 | 60.1 | Unmatched SK16-class e-line crown | D-line comparison only |
 | L5 | 1.7046 | 34.6 | Unmatched dense flint | Low; no confident public match |
-| L6 | 1.6734 | 46.9 | Unmatched BaF13-class e-line barium flint | Historical family only |
-| L7 | 1.6940 | 54.6 | Unmatched LAK9-class e-line row | Good class match, not a d-line catalog row |
+| L6 | 1.6734 | 46.9 | BAF10 (Hoya) catalog equivalent | Compatible curve; supplier unspecified |
+| L7 | 1.6940 | 54.6 | N-LaK9 (Schott) catalog equivalent | Compatible curve; supplier unspecified |
 
 The practical chromatic strategy is distributed. The front doublet D1 does not behave like a simple high-Abbe crown plus low-Abbe flint achromat; its two glasses are relatively close in both index and dispersion because the patent’s cemented-surface condition limits the index step. The same is true, more weakly, for D2. L5 supplies the strongest dense-flint counterweight in the triplet-like rear system.
 

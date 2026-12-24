@@ -90,7 +90,7 @@ L9 is a positive singlet at the rear of G2. Its rear surface, R15 = -1305.526 mm
 
 ### L10 + L11 — Near-Afocal Cemented Doublet in G3
 
-L10: nd = 1.78470, νd = 26.1. Glass: S-TIH11 class (OHARA). f = +60.9 mm standalone.
+L10: nd = 1.78470, νd = 26.1. Glass: SF56A catalog-coordinate proxy (SCHOTT; production supplier unspecified). f = +60.9 mm standalone.
 L11: nd = 1.51680, νd = 64.1. Glass: S-BSL7 / N-BK7 class. f = -58.4 mm standalone.
 Cemented doublet net focal length: approximately -1240 mm.
 
@@ -145,7 +145,7 @@ The patent gives refractive index and Abbe number only. It does not name glass c
 | L7 | 1.48749 | 70.2 | S-FSL5 (OHARA) | same glass as L1 |
 | L8 | 1.58144 | 40.8 | E-FL5 equivalent (legacy LF5 class) | catalog-backed equivalent |
 | L9 | 1.60311 | 60.7 | S-BSM14 (OHARA) | exact/close catalog match |
-| L10 | 1.78470 | 26.1 | S-TIH11 class (OHARA) | close class match |
+| L10 | 1.78470 | 26.1 | SF56A catalog-coordinate proxy (SCHOTT; production supplier unspecified) | Same nd; νd 26.08 versus source 26.1 |
 | L11 | 1.51680 | 64.1 | S-BSL7 / N-BK7 class | standard borosilicate crown class |
 | L12 | 1.51835 | 60.3 | BALK3 (SUMITA catalog equivalent) | Exact catalog coordinate; production supplier unspecified |
 | L13 | 1.58913 | 61.2 | SK5 type (589/612) | class match |
@@ -213,6 +213,6 @@ The optical design is more complex than a simple two-group standard zoom but rem
 
 - US Patent 4,806,000, "Zoom Lens Capable of Macro Photography," Nikon Corporation, granted February 21, 1989. Tables 1 and 2 provide the numerical prescription and variable spacings; Figs. 9, 10, and 15 show the four-group kinematics and lens construction.
 - Nikon-published product and compatibility literature for the AF Zoom-Nikkor 28-85 mm f/3.5-4.5 family, used for production naming and marketed aperture range.
-- OHARA optical glass data sheets for S-FSL5, S-LAM3, S-TIH6/S-TIH11 class matches, S-BSM14, S-BSM10, and comparison against S-NSL3.
+- OHARA optical glass data sheets for S-FSL5, S-LAM3, S-TIH6 class match, S-BSM14, S-BSM10, and comparison against S-NSL3.
 - Hikari optical glass data for coefficient-backed J-SFH2 and the qualified current J-LAFH3 proxy.
-- Schott historical/catalog data for LF5/E-FL5 and N-BK7-class comparisons.
+- Schott historical/catalog data for SF56A, LF5/E-FL5 and N-BK7-class comparisons.

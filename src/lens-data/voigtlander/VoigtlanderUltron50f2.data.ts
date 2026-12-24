@@ -108,7 +108,7 @@ const LENS_DATA = {
       nd: 1.72381,
       vd: 38.0,
       focalLengthMm: 45.62,
-      glass: "S-BAH28 coordinate proxy (catalog nd=1.72342, νd=37.955602; source 1.72381/38.0; supplier unspecified)",
+      glass: "BASF8 (SUMITA; catalog 1.72342 / 37.97 against patent nd 1.72381, νd 38.0; production glass unspecified)",
       apd: false,
       role: "Rear collective element — highest index in the system, satisfying Tronnier's progressive-index condition.",
     },

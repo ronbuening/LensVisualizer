@@ -145,7 +145,7 @@ const LENS_DATA = {
       vd: 56.47,
       indexReference: "d",
       focalLengthMm: -43.382918,
-      glass: "697565 — lanthanum-crown class (H-LaK12 catalog equivalent)",
+      glass: "LAK31 — lanthanum-crown class (SCHOTT catalog equivalent, Δνd −0.05)",
       role: "Second negative member of L2.",
       diagramLabel: "N5",
     },

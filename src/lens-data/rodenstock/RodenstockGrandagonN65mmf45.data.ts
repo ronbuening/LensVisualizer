@@ -131,7 +131,7 @@ const LENS_DATA = {
       vd: 58.65,
       indexReference: "e",
       focalLengthMm: 11.47,
-      glass: "Unmatched dense crown, SK-class (patent e-line values)",
+      glass: "SK3 (SUMITA catalog equivalent; dense crown, production supplier unspecified)",
       role: "Main positive element of the rear cemented triplet.",
       cemented: "T2",
     },

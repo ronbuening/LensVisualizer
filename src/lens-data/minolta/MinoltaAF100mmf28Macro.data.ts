@@ -118,7 +118,7 @@ const LENS_DATA = {
       nd: 1.6968,
       vd: 56.47,
       focalLengthMm: -98.1,
-      glass: "H-LAK12 (CDGM equivalent; patent 697565)",
+      glass: "LAK31 (SCHOTT equivalent; production supplier unspecified)",
       apd: false,
       role: "Negative member of the floating Group II compensator.",
     },

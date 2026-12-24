@@ -31,7 +31,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * 2026-10-30 Figure1: continuous S2/S4 caps12.4; iris-side inferred
  * cuts S7 depth3.50, S8 depth3.16/outer10.1. Measured q is adjusted
  * outward for full-beam clearance; no stop/R/d/source-pair change.
- * All seven curves are qualified proxies, including nonidentical SF2.
+ * All seven curves are qualified catalog proxies.
  * ╚════════════════════════════════════════════════════════════════════════════╝
  *
  * Manufacturer identity and release source:
@@ -111,7 +111,7 @@ const LENS_DATA = {
       nd: 1.6483,
       vd: 33.8,
       focalLengthMm: -37.651,
-      glass: "SF2 (Schott; qualified spectral proxy, source 1.6483 / 33.8, native 1.64769 / 33.85; supplier unconfirmed)",
+      glass: "SF12 (Sumita; qualified spectral proxy, source 1.6483 / 33.8, native 1.64831 / 33.77; supplier unconfirmed)",
       apd: false,
       role: "Negative flint member facing the stop; the D1 cemented group is weakly negative in situ.",
       cemented: "D1",
