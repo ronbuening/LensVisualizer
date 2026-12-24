@@ -21,7 +21,7 @@ The link between Embodiment 5 and Samsung's 20-50mm zoom for the NX mount is pro
 
 The match is not exact. The exploded view draws the edge of the cemented doublet 2.11 mm thick, against 3.07 mm in Embodiment 5. The production lens therefore differs from the example, at least in that doublet.
 
-Samsung announced the lens on September 14, 2010, as the kit zoom of the NX100. [Digital Camera Watch](https://dc.watch.impress.co.jp/docs/news/393757.html) It takes 40.5 mm filters. Its seven-blade diaphragm has a circular opening and closes to f/22, and the closest focus is 0.28 m. [Service manual, p. 1-1](https://nxfiles.ydns.eu/files/Lens/Service-Manual/XL1015_SM_ENG_121017_20-50mm.pdf) The patent design runs from 20.6 to 48.5 mm and from f/3.57 to f/5.82, against the marked 20–50 mm and f/3.5–5.6. A later [ED II version](https://allphotolenses.com/lenses/item/c_3378.html) is listed with the same element counts, but nothing found shows whether its optics are the same.
+Samsung announced the lens on September 14, 2010, as the kit zoom of the NX100. [Digital Camera Watch](https://dc.watch.impress.co.jp/docs/news/393757.html) It takes 40.5 mm filters. Its seven-blade diaphragm has a circular opening and closes to f/22, and the closest focus is 0.28 m. [Service manual, p. 1-1](https://nxfiles.ydns.eu/files/Lens/Service-Manual/XL1015_SM_ENG_121017_20-50mm.pdf) The patent design runs from 20.6 to 48.5 mm and from f/3.57 to f/5.82, against the marked 20–50 mm and f/3.5–5.6. A later [ED II version](https://allphotolenses.com/lenses/item/c_3378.html) is listed with the same element counts, and [Samsung's graphic for it](https://allphotolenses.com/public/files/optical/c801e8067e32295b7d0203d760c5a81c.jpg) repeats the same section, which is too small to prove that the optics are identical.
 
 ## Optical Architecture
 
@@ -113,7 +113,7 @@ Figures 10A–10C plot the reference curves at 587.56 nm, so the printed indices
 | L8      | Ohara L-BAL35  | 1.58913 | 61.1 |
 | L9      | HOYA E-FL5     | 1.58144 | 40.9 |
 
-Each group except G3 pairs elements of low and high dispersion. G3 has no such partner and relies on its very low dispersion. The patent does not use the term ED. The designation is inferred: Samsung lists one low-dispersion element, and L7 is the only one with an Abbe number above 80.
+Each group except G3 pairs elements of low and high dispersion. G3 has no such partner and relies on its very low dispersion. The patent does not use the term ED. The designation is inferred: Samsung lists one low-dispersion element, and L7 is the only one with an Abbe number above 80. [Samsung's graphic of the ED II](https://allphotolenses.com/public/files/optical/c801e8067e32295b7d0203d760c5a81c.jpg) carries the same section and colours two elements, the seventh and the eighth. The eighth is the asphere, which leaves the seventh as the ED element.
 
 With these glasses the red C-line focuses 0.053 mm behind the d-line focus on the axis at the wide end, and the blue F-line 0.030 mm ahead of it. Figure 10A shows about 0.055 and 0.025 mm.
 
@@ -179,6 +179,6 @@ The model keeps the printed 1.000 mm between the filter and the image plane. The
 
 - [US 2012/0057246 A1](https://patents.google.com/patent/US20120057246A1/en), _Compact Zoom Lens_: ¶0005–0006, ¶0036–0056, ¶0065–0066 and ¶0069, Tables 5 and 7, Figures 9 and 10A–10C. Granted as [US 8,462,444 B2](https://patents.google.com/patent/US8462444B2/en) on June 11, 2013.
 - [Samsung, _NX Lens XL1015 Service Manual_](https://nxfiles.ydns.eu/files/Lens/Service-Manual/XL1015_SM_ENG_121017_20-50mm.pdf): specifications (p. 1-1), exploded view and parts list (pp. 3-3, 3-4 and 3-6).
-- [AllPhotoLenses, Samsung NX 20-50 mm f/3.5-5.6](https://allphotolenses.com/lenses/item/c_2472.html): specifications and [Samsung's graphic with the section](https://allphotolenses.com/public/files/optical/d66f7a3c4916391600aa4fe0b56b1703.jpg); [ED II page](https://allphotolenses.com/lenses/item/c_3378.html).
+- [AllPhotoLenses, Samsung NX 20-50 mm f/3.5-5.6](https://allphotolenses.com/lenses/item/c_2472.html): specifications and [Samsung's graphic with the section](https://allphotolenses.com/public/files/optical/d66f7a3c4916391600aa4fe0b56b1703.jpg); [ED II page](https://allphotolenses.com/lenses/item/c_3378.html) and [its graphic](https://allphotolenses.com/public/files/optical/c801e8067e32295b7d0203d760c5a81c.jpg).
 - [LensTip, Samsung NX 20-50 mm f/3.5-5.6 ED](https://www.lenstip.com/952-Samsung_NX_20-50_mm_f_3.5-5.6_ED-lens_specifications.html): specifications.
 - [Digital Camera Watch, September 14, 2010](https://dc.watch.impress.co.jp/docs/news/393757.html): announcement of the NX100 with this lens.

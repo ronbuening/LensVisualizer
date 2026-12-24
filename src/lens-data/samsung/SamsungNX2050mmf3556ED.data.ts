@@ -161,7 +161,7 @@ const LENS_DATA = {
       glass: "FCD1 (HOYA catalog equivalent; production supplier unspecified)",
       apd: "inferred",
       apdNote:
-        "Samsung lists one low-dispersion element. This is the only element of the example with an Abbe number above 80 (1.49700/81.6), a value typical of ED glass.",
+        "Samsung lists one low-dispersion element. This is the only element of the example with an Abbe number above 80 (1.49700/81.6), a value typical of ED glass. Samsung's graphic of the later ED II colours only this element and the aspherical L8.",
       role: "Low-dispersion negative element; forms G3 alone, so its colour changes little during zooming.",
     },
     {

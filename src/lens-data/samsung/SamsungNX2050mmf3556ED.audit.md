@@ -67,17 +67,22 @@ The section is part of a [Samsung graphic](https://allphotolenses.com/public/fil
 
 The exploded view draws the edge of that doublet 2.11 mm thick. Embodiment 5 gives 3.07 mm and Embodiment 6 gives 3.47 mm. Neither is exactly the production lens.
 
+Samsung's [graphic of the ED II](https://allphotolenses.com/public/files/optical/c801e8067e32295b7d0203d760c5a81c.jpg) carries the same section, line for line. It colours the seventh and eighth elements and has no legend. The eighth is the asphere, so the seventh is taken as the low-dispersion element, as the Abbe numbers suggest.
+
 The service manual (p. 1-1) lists 9 elements in 8 groups with one aspherical and one low-dispersion element, 70.2–31.4°, f/22, seven blades with a circular opening, 0.28 m, about 0.22× and a 40.5 mm filter.
 
 ## Corrections, 2026-12-23
 
 - The model was built on Embodiment 6. Both published drawings are nearer to Embodiment 5, so the whole prescription, the zoom and focus states and the rims now come from Embodiment 5.
-- The name no longer covers the ED II version. The drawings and the service manual describe the first version, and no source shows that the later one has the same optics.
+- The name no longer covers the ED II version. The service manual describes the first version. Samsung's section of the later one is the same drawing, but it is too small to prove that the optics are identical.
 - The model had 129 zoom rows. It now has the three printed positions and 15 calculated ones.
 - The model had two focus settings, infinity and near. With only those, the image would drift by up to 0.56 mm between them. Six calculated settings now hold it.
 - The rims were estimates, and L1 had no flat behind its rear curve. Both are now read from Figure 9.
 - The glasses now name catalog glasses with the printed values. The last element is matched to HOYA E-FL5 (νd 40.89), which is nearer to the printed 40.9 than Ohara S-TIL25 (40.75).
 - The inventors, image circle, blade count and shape, smallest aperture, element types and element focal lengths were added.
+- 2026-12-24 review:
+  - Samsung's graphic of the ED II was compared with that of the first version. The sections are the same drawing, so the statement that nothing links their optics was replaced.
+  - The two elements coloured in that graphic were added as evidence for L7 as the ED element.
 
 ## Remaining Questions
 
