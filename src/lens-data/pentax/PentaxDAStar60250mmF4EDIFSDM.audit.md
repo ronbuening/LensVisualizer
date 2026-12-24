@@ -1,15 +1,99 @@
-# Private integration audit
+# PENTAX DA* 60-250mm f/4 ED [IF] SDM — Audit Log
 
-Disposition: PROVISIONAL_PATENT_ASSOCIATED_INFINITY. One canonical JSON/TS pair; not exact factory validation or a new optical design discovery. Ron's delivery hold applies.
+## Source
 
-- Source28 rows verified against actual original patent rendering; exact original media and parent comparison receipts preserved.
-- Three signed zoom anchors, all powered surfaces/glasses, signed BF and stop1mm beforeS14 retained. No scaling/refocus.
-- Literal linear-gap diagnostic retained separately. Inferred257-knot G2-compensated cam is explicitly unpublished between anchors; no finite states.
-- Source/OEM rim estimates revised after initial smaller illustrative caps clipped axial bundles. Initial estimate retained as diagnostic. Final17.3mm G3 cell requires0.94671575 sag fraction, adopt0.947 with0.117225mm physical reserve, no overrides above0.97, no automatic trim. Full numerical geometry/ray evidence included.
-- Native14.2mm corner and source21.64mm diagnostic tested separately. Native edge vignetting retained; no forced coverage or claimed photometry.
-- Independent sphere/plane vector-Snell accepted-ray parity, dense focus/geometry/MTF, strict TS,421 focused tests, Desktop+Compact actual import/zoom/export/reload pass.
-- Same pinned-main full baseline381files8064tests receipt reused, not rerun; no public source changes.
-- Exact main/registry/open PR/live check negative.184 available local ZIP rosters/members negative. Complete3704-entry Checkpoints scan found October26 unfinished reviewedv002 package. Its transport manifest confirms no old project/viewer qualification. First-part materialization failed once with proxy403; no retry or alternative. Authored historical bytes remain inaccessible. This is a source-backed continuation, not exact old-byte recovery; older generic remote delivery reconciliation is incomplete. No complete terminal old delivery found in bounded room query.
-- Existing source/historical checkpoints unchanged. No package delivery, public commit, PR, merge, publish or deployment.
+US 7,489,452 B2, _Telephoto zoom lens system_, granted on 10 February 2009. Chikara Yamamoto and Takayuki Ito are the inventors and Hoya Corporation the assignee. It was filed on 15 August 2007 as application 11/838,923 and claims priority from JP 2006-221340 of 15 August 2006. Embodiment 1 is given in Table 1 (cols. 9–10), with the values of the conditions in Table 6 (col. 14). Fig. 1 shows the section at the wide end, Figs. 2–4 the aberrations at the three printed focal lengths and Fig. 21 the zoom paths. [US 7,489,452 B2](https://patents.google.com/patent/US7489452B2/en)
 
-The archive's local SHA256SUMS covers every payload including source/SHA256SUMS; RAW_FILES records both raw and XZ hashes. Post-save full remote equality/CRC/member/ACL receipt is kept outside the immutable archive.
+## Transcription Check
+
+All 28 radii, the fixed thicknesses and air spaces, the 15 pairs of d-line index and Abbe number, and the three rows of D6, D13, D19 and back focus agree with the page images of Table 1. Lengths are in millimetres as printed, without scaling. All surfaces are spherical.
+
+The iris is printed 1.00 mm in front of surface 14. The printed D13 of 34.69, 19.65 and 3.92 mm is therefore divided into 33.69, 18.65 and 2.92 mm ahead of the iris and 1.00 mm behind it.
+
+## First-Order Check
+
+| Quantity at infinity, wide / middle / tele | Patent                   | Model                      |
+| ------------------------------------------ | ------------------------ | -------------------------- |
+| Focal length (mm)                          | 61.50 / 129.98 / 242.22  | 61.504 / 129.974 / 242.250 |
+| Full aperture                              | f/4.1 / f/4.1 / f/4.1    | f/4.10 / f/4.10 / f/4.10   |
+| Back focus (mm), patent; paraxial in model | 67.50 / 80.69 / 89.21    | 67.505 / 80.682 / 89.219   |
+| Length, S1 to image (mm)                   | 208.42 / 244.48 / 259.94 | 208.42 / 244.48 / 259.94   |
+| Half-angle at 21.64 mm image height        | 19.8° / 9.2° / 5.0°      | 19.8° / 9.2° / 5.0°        |
+
+| Condition | Patent, Table 6 |  Model |
+| --------- | --------------: | -----: |
+| (1)       |           1.805 |  1.805 |
+| (2)       |           0.646 |  0.646 |
+| (3)       |           0.162 |  0.162 |
+| (4)       |          −0.216 | −0.216 |
+| (5)       |           0.838 |  0.838 |
+| (6)       |          −0.276 | −0.276 |
+| (7)       |           0.129 |  0.129 |
+| (8)       |            81.6 |   81.6 |
+| (9)       |            95.0 |   95.0 |
+| (10)      |           0.127 |  0.127 |
+
+The patent's lengths are sums of its printed spacings. The image plane stands at the printed back focus, and the paraxial focus is within 0.009 mm of it at every printed position.
+
+The model also follows the aberration plots. The spherical aberration at telephoto reaches −0.15 mm, as in Fig. 4A. Distortion at 21.64 mm is −2.5, +2.4 and +2.8%, against about −2.4, +2.4 and +2.7% read from Figs. 2E, 3E and 4E. The surface geometry shows no edge-thickness or overlap errors at any zoom or focus position.
+
+## Values Not Printed in the Patent
+
+- **Clear radii.** The patent prints none. The element edges were measured on Fig. 1, which was scaled from the prescription. The outline agrees with the prescription to 0.3 mm. The edges lie at the height of the axial beam at telephoto for about f/4.15, so each radius was raised by up to 0.5 mm to pass the printed f/4.1. The largest increases are 0.5 mm, at L1 to L3. Because of these increases the radii are not declared as pure figure readings.
+- **Contact of S17 and S18.** Fig. 1 draws the two surfaces meeting at the rim. The model lets their curves take up 95% of the 2.20 mm axial gap instead of the usual 90%, which keeps a small clearance.
+- **Iris.** Its position is printed, and the patent says that it moves with G3 (col. 5). Its radius is not printed. The model takes it from the printed f/4.1 at each position, by paraxial calculation: 13.37, 15.17 and 16.37 mm at the three printed focal lengths.
+- **Zoom positions.** The rows at 61.50, 129.98 and 242.22 mm are printed. The other 22 are calculated. The positions of G1, G3 and G4 follow smooth curves in the logarithm of the focal length through their printed values, and G2 is solved for infinity focus. At infinity the paraxial focus stays within 0.019 mm of the image plane at and between the rows. The focal length interpolated between rows is within 0.1 mm of the traced value. No group reverses, in agreement with Fig. 21.
+- **Focus.** The patent names G2 as the focusing group (col. 5) but gives neither its direction nor any near spacings. The near rows are calculated for a subject 1.1 m from the image plane by moving G2 alone. It moves toward the subject by 2.81 mm at 61.50 mm, 7.71 mm at 129.98 mm and 18.55 mm at 242.22 mm. Over the whole zoom and focus range the paraxial focus stays within 0.026 mm of the image plane.
+- **Glass names.** The patent names no glass. Eleven Ohara types and Hoya PCD4 match the printed values to within 0.00001 in nd and 0.07 in νd. For L11, Hoya PCD4 and Ohara S-PHM52 both fit the printed 1.61800 / 63.4. PCD4 was chosen because its Abbe number is exactly 63.4 and because the patent's g-line plots decide for it. Relative to the d line, Figs. 2B, 3B and 4B put the g-line focus on the axis at −0.12, −0.10 and +0.04 mm. PCD4 gives −0.12, −0.11 and +0.03 mm, and S-PHM52 gives −0.14, −0.13 and −0.01 mm.
+- **ED elements.** L2 and L8 are marked as ED from Pentax's drawing. The patent calls for low-dispersion glass in G1 and G3 but does not use the term ED.
+- **Image circle.** The 43.28 mm diameter is twice the 21.64 mm image height printed on the aberration plots.
+
+## Product Identification
+
+Embodiment 1 is the closest published design to this lens. Pentax specifies 15 elements in 13 groups, two ED elements, 1.1 m closest focus and 0.15× magnification. Embodiment 1 has the same count, and its elements L2 and L8 stand where Pentax's drawing marks ED glass. The calculated magnification at 1.1 m is 0.143×. From its first surface to the K-mount flange, 45.46 mm ahead of the image, the design measures 163 mm at the wide end, against Pentax's length of 167.5 mm. [Pentax product page](https://www.ricoh-imaging.co.jp/english/products/lens/k/telephoto/smcpentax-das60-250/)
+
+[Pentax's section drawing](https://www.ricoh-imaging.co.jp/japan/products/lens/img/img-smcpentax-das60-250_02_en.gif) was compared with the embodiments at 28 surface vertices at the wide end, using one scale and one axial offset. The reading uncertainty is about 0.1 mm. Embodiments 3 and 4 have one more element, and their extra cemented surface was left out.
+
+| Embodiment | Elements | RMS difference (mm) | Largest difference (mm) |
+| ---------: | -------: | ------------------: | ----------------------: |
+|          1 |       15 |                1.10 |            4.24, at S21 |
+|          2 |       15 |                3.42 |            5.47, at S10 |
+|          3 |       16 |                2.26 |                    4.78 |
+|          4 |       16 |                1.80 |                    4.39 |
+|          5 |       14 |        not compared |                         |
+
+The drawing does not show Embodiment 1 exactly:
+
+- L11 is drawn about 8.7 mm thick, against 7.30 mm.
+- The gap behind L11 is drawn at about 2.2 mm, against 6.17 mm.
+- L12 is drawn about 1.7 mm thick, against 3.20 mm, with a front radius of about 113 mm against 483.314 mm.
+- The gap between G3 and G4 is drawn at about 13.1 mm, against 10.62 mm at the wide end.
+- S5 and S6 are drawn with radii of about 61 and 86 mm, against 106.3 and 180.812 mm.
+- S1, S2 and S3 are drawn with radii about 10% longer.
+
+If each group is allowed its own axial offset, Embodiment 2 fits better than Embodiment 1, at 0.72 against 1.09 mm. The gap between G1 and G2 rules it out, however. Pentax draws about 7.7 mm there, Embodiment 1 prints 7.79 mm at the wide end, and Embodiment 2 never has less than 16.23 mm.
+
+The production prescription therefore differs from every published embodiment. The drawing cannot supply it: the drawn shapes combined with the patent's glasses give a focal length of about 45–49 mm at the wide end.
+
+Pentax gives the diaphragm nine blades, the smallest aperture as f/32 and the filter as 67 mm. The lens was announced on 22 September 2008 for January 2009, postponed in December 2008 to spring 2009, and then set for sale on 24 April 2009. [Pentax announcement](https://www.ricoh-imaging.co.jp/japan/news/2008/200818.html) · [Digital Camera Watch, 9 December 2008](https://dc.watch.impress.co.jp/cda/lens/2008/12/09/9799.html) · [Digital Camera Watch, 6 April 2009](https://dc.watch.impress.co.jp/cda/lens/2009/04/06/10629.html)
+
+## Corrections, 2026-12-23
+
+The prescription, the three printed zoom rows, the iris position and the image plane were already as printed and are unchanged. The earlier model differed as follows:
+
+- **Rims.** The radii were estimates drawn from Fig. 1, Pentax's drawing and the axial beam. They now follow Fig. 1 with the small increases described above. The largest changes are at S9 to S11, from 16.3 to 15.1 mm, and at S5 and S6, from 29.2 to 28.4 mm.
+- **Zoom rows.** It had 257 positions, of which 254 were calculated. The present 25 rows keep the image within 0.019 mm of its plane at infinity.
+- **Focus.** It was limited to infinity. The calculated movement of G2 to 1.1 m has been added.
+- **Image circle.** It was set to 28.4 mm, the APS-C diagonal. It now follows the image height printed in the patent, and the format remains APS-C.
+- **Source.** The inventors were missing and have been added. The design is now called Embodiment 1, the patent's own term.
+- **Glass.** The elements had no catalog equivalents, so their dispersion was only estimated from the Abbe numbers.
+- **Names.** The product name, element descriptions, groups, cemented pairs and ED elements are now given in plain form.
+
+## Remaining Questions
+
+- **Production design.** No published patent with the drawn rear group was found. The differences in L3, L11 and L12 remain unexplained.
+- **Zoom path.** The true positions of the groups between the printed rows are not known. The calculated path is one of many that satisfy the printed rows and Fig. 21.
+- **Close focus.** Neither the patent nor Pentax's pages give the travel of G2. The calculated values can be checked only against the stated 0.15× magnification.
+- **Corner light.** At full aperture the estimated geometric transmission in the APS-C corner is about 100% at 61.5 mm, 89% at 130 mm and 61% at 242 mm. These values have not been compared with a published measurement.
+- **Blade shape.** Pentax's pages do not say whether the diaphragm is rounded, so nothing is stated here.
+- **Production data.** The glass suppliers are undocumented.
