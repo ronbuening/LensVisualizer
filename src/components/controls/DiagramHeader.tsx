@@ -242,8 +242,9 @@ const DiagramHeader = memo(
                   onClick={onOpenExport}
                   style={{
                     background: isWide ? "none" : t.toggleBg,
-                    border: isWide ? "none" : `1px solid ${t.toggleBorder}`,
-                    borderBottom: isWide ? `1px solid ${t.descLinkColor}40` : undefined,
+                    borderStyle: "solid",
+                    borderWidth: isWide ? "0 0 1px" : 1,
+                    borderColor: isWide ? `${t.descLinkColor}40` : t.toggleBorder,
                     borderRadius: isWide ? 0 : 5,
                     color: t.descLinkColor,
                     cursor: "pointer",

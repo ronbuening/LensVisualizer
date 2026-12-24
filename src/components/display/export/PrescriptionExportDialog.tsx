@@ -62,6 +62,8 @@ export default function PrescriptionExportDialog({
   const table = choice === "csv";
   const notes = [...new Set<ExportNote>(files.flatMap((file) => file.notes))];
   const source = lensDisplaySubtitle(L.source);
+  const statusText =
+    status === "failed" ? msg("viewer.export.failed") : status === "loading" ? msg("viewer.export.loading") : message;
   const [licenseBefore, licenseAfter] = splitMsg("viewer.export.license", "license", {});
 
   /* The drawer behind the dialog, and the diagram's zoom mode, also close on Escape: keep the key here. */
@@ -133,7 +135,7 @@ export default function PrescriptionExportDialog({
         placement={isWide ? "center" : "bottom"}
         ariaLabel={msg("viewer.export.title")}
       >
-        <div style={{ padding: isWide ? "18px 22px 20px" : "16px 16px 14px" }} aria-busy={status === "loading"}>
+        <div style={{ padding: isWide ? "18px 22px 12px" : "16px 16px 10px" }} aria-busy={status === "loading"}>
           <h2 style={{ color: t.title, fontSize: 15, lineHeight: 1.3, margin: 0 }}>{msg("viewer.export.title")}</h2>
           <p style={{ ...small, marginTop: 2 }}>{L.source.name}</p>
 
@@ -145,7 +147,7 @@ export default function PrescriptionExportDialog({
               </p>
             ) : (
               <>
-                <div style={row(!allPositions, table)}>
+                <div style={{ ...row(!allPositions, table), flexWrap: "wrap", rowGap: 4 }}>
                   <label
                     style={{ display: "flex", alignItems: "center", gap: 10, flex: "1 1 auto", cursor: "inherit" }}
                   >
@@ -174,7 +176,8 @@ export default function PrescriptionExportDialog({
                       /* iOS zooms the page into a control with smaller text. */
                       fontSize: isWide ? 12.5 : 16,
                       padding: "3px 6px",
-                      maxWidth: "60%",
+                      marginLeft: "auto",
+                      maxWidth: "100%",
                     }}
                   >
                     {positions.map((position, index) => (
@@ -258,24 +261,22 @@ export default function PrescriptionExportDialog({
               {licenseAfter ? <span>{licenseAfter}</span> : null}
             </p>
           </div>
+        </div>
 
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              justifyContent: "flex-end",
-              gap: 8,
-              marginTop: 14,
-            }}
-          >
-            <span role="status" style={{ ...small, flex: "1 1 120px" }}>
-              {status === "failed"
-                ? msg("viewer.export.failed")
-                : status === "loading"
-                  ? msg("viewer.export.loading")
-                  : message}
-            </span>
+        {/* Always in reach, however much text a short screen has to scroll. */}
+        <div
+          style={{
+            position: "sticky",
+            bottom: 0,
+            padding: isWide ? "10px 22px 14px" : "10px 16px calc(10px + env(safe-area-inset-bottom, 0px))",
+            background: t.descBg,
+            borderTop: `1px solid ${t.descBorder}`,
+          }}
+        >
+          <p role="status" style={{ ...small, marginBottom: statusText ? 8 : 0 }}>
+            {statusText}
+          </p>
+          <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
             {files.length > 1 ? null : (
               <button type="button" disabled={!ready} onClick={() => void copy()} style={button(false)}>
                 {msg("viewer.export.copy")}

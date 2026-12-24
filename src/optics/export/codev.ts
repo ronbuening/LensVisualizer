@@ -1,7 +1,7 @@
 /**
  * CODE V writer — an export model as a `.seq` command file.
  *
- * Syntax and its evidence: agent_docs/prescription-export-formats.md, "CODE V `.seq`".
+ * Syntax and its evidence: agent_docs/architecture/prescription-export.md, "CODE V `.seq`".
  */
 
 import { entrancePupil } from "../field/geometry.js";

@@ -395,7 +395,7 @@ export function overlayModal(t: Theme, maxWidth?: number): CSSProperties {
 }
 
 /**
- * Overlay panel resting on the bottom edge, for a dialog on a phone: full width, clear of the home indicator.
+ * Overlay panel resting on the bottom edge, for a dialog on a phone. Its content keeps clear of the home indicator.
  */
 export function overlaySheet(t: Theme): CSSProperties {
   return {
@@ -404,7 +404,6 @@ export function overlaySheet(t: Theme): CSSProperties {
     maxWidth: "none",
     maxHeight: "88vh",
     boxSizing: "border-box",
-    paddingBottom: "env(safe-area-inset-bottom, 0px)",
     borderWidth: "1px 0 0",
     borderRadius: "10px 10px 0 0",
   };

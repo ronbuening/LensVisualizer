@@ -1,7 +1,7 @@
 /**
  * OSLO writer — an export model as a `.len` file, a list of OSLO commands.
  *
- * Syntax and its evidence: agent_docs/prescription-export-formats.md, "OSLO `.len`".
+ * Syntax and its evidence: agent_docs/architecture/prescription-export.md, "OSLO `.len`".
  */
 
 import { axialFanSemiDiameter, entrancePupil } from "../field/geometry.js";
