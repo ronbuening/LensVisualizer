@@ -10,7 +10,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Image plane: the printed back focal length s' = 15.2 mm. The computed paraxial focus lies 0.06 mm behind it
  * (0.056 to 0.069 mm over the zoom range), a little more than the rounding of the last printed digit allows.
  * Zoom: the five stations at 9.3, 13.2, 20.2, 26.2 and 35.4 mm are printed. The six stations between them are
- * calculated: group B moves evenly between printed positions and group C keeps the image at a constant distance.
+ * calculated: their group B positions are chosen between the printed ones and group C holds the image in place.
  * Stop: the patent puts the iris in the air space d17 = 4.00 mm but prints no position. Fig. 1 draws it 31% of the way
  * through, which gives 1.20 and 2.80 mm. Its radius, about 4.49 mm at every station, follows from f/1.9.
  * Semi-diameters: not printed; read from Fig. 1, which is drawn to scale at f = 20.2 mm.

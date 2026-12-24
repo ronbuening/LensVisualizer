@@ -33,18 +33,18 @@ Paraxial values at the e line, in millimetres.
 | Paraxial back focus | 15.2 (as s′) | 15.256 to 15.269 |
 | f-number | 1.9 | 1.90 at every position |
 
-The paraxial back focus is 0.056 to 0.069 mm longer than the printed 15.2 mm, just beyond the rounding of one decimal. No misprint explains it: many different one-digit changes in the table would remove the difference, so none can be singled out. At f/1.9, rays at 50 to 85% of the pupil radius cross the axis at 15.22 to 15.25 mm, which agrees with 15.2 as a rounded focus for the open lens. That reading is an inference. The image plane stays at the printed 15.2 mm.
+The paraxial back focus is 0.056 to 0.069 mm longer than the printed 15.2 mm, just beyond the rounding of one decimal. No misprint explains it: many different one-digit changes in the table would remove the difference, so none can be singled out. Group D computes to 18.66 mm against the printed 18.6, also slightly beyond rounding and equally without one clear cause. At f/1.9, rays at 50 to 85% of the pupil radius cross the axis at 15.22 to 15.25 mm, which agrees with 15.2 as a rounded focus for the open lens. That reading is an inference. The image plane stays at the printed 15.2 mm.
 
 ## Values Not Printed in the Patent
 
 - **Clear radii.** Read from Fig. 1 as the mean of the upper and lower edges, within about 0.1 mm. The figure is to scale: its 24 surface vertices agree with the table at f = 20.2 mm within 0.14 mm root mean square.
 - **Iris position.** The patent places the iris in d17 = 4.00 mm. Fig. 1 draws it 31% of the way from r17 to r18, giving 1.20 and 2.80 mm.
 - **Iris radius.** 4.485 to 4.486 mm, from f/1.9 at each zoom position. Fig. 1 draws a half-opening of about 4.1 mm.
-- **Zoom positions.** Rows at 11.17, 15.33, 17.65, 23.08, 29.11 and 32.17 mm are calculated and marked as unpublished. Group B moves evenly between the printed positions, and d13 is solved to hold the focus. The three variable spaces add up to 35.195 mm in every row, as they do in the printed rows. The focal length increases steadily through the range. Between rows, the computed focus leaves the straight line between its neighbors by at most 0.010 mm.
+- **Zoom positions.** Rows at 11.17, 15.33, 17.65, 23.08, 29.11 and 32.17 mm are calculated and marked as unpublished. Their group B positions were chosen between the printed ones, and d13 is solved to hold the focus. The three variable spaces add up to 35.195 mm in every row, as they do in the printed rows. The focal length increases steadily through the range. Between rows, the computed focus leaves the straight line between its neighbors by at most 0.010 mm.
 - **Glass names.** Catalog equivalents at the e line; the supplier is not known.
 - **Close focus.** The maker's 4 ft is stored as 1.22 m in `catalog.closeFocusM.marketing`. No near state is modeled.
 
-With the final file, the surface geometry has no errors, the open aperture passes on axis at all 11 zoom positions, and the 3.6 mm image corner is reached at all 11. Between 43 and 54% of the full beam reaches that corner at the five positions checked across the range.
+In the model, the surface geometry has no errors, the open aperture passes on axis at all 11 zoom positions, and the 3.6 mm image corner is reached at all 11. Between 43 and 54% of the full beam reaches that corner at the five positions checked across the range.
 
 ## Product Identification
 

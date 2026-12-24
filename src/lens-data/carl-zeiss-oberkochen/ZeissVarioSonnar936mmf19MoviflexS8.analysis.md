@@ -41,7 +41,7 @@ The four lens groups follow the classic positive-negative-negative-positive arra
 
 Group B changes the focal length. Its magnification runs from −0.51 at the wide end to −1.95 at the long end, a factor of 3.8 that accounts for the whole zoom range. It passes −1 almost exactly at 20.2 mm. That is where group C stands farthest forward and turns around, as Fig. 2 shows. Group C keeps the image in place and has the same magnification, about 0.50, at both ends of the range.
 
-Because groups A and D are fixed, the lens keeps its length: 107.4 mm from the first surface to the film. The iris is in the fixed rear group, so one iris radius serves the whole range at f/1.9.
+Because groups A and D are fixed, the lens keeps its length: 107.4 mm from the first surface to the film. The iris is in the fixed rear group, so one iris radius serves the whole range at f/1.9. The computed focal length of group D, 18.66 mm, is slightly more than the printed 18.6; no single misprint explains it.
 
 ## Element-by-Element Analysis
 
@@ -147,7 +147,7 @@ The Super 8 camera database at Filmkorn lists the Moviflex S8 as marketed in 196
 ## Model Scope and Limitations
 
 - **Image plane.** The model uses the printed back focal length of 15.2 mm. The computed paraxial focus lies 0.06 mm behind that plane at every zoom position, slightly more than rounding to one decimal explains. At f/1.9, rays from the middle zone of the pupil focus only 0.02 to 0.05 mm behind it. The printed value may therefore be a rounded focus for the open lens; the patent does not say.
-- **Zoom positions.** The five positions at 9.3, 13.2, 20.2, 26.2 and 35.4 mm are printed. Six positions between them are calculated. Group B moves evenly between the printed positions, and group C keeps the image in place. Over the whole range the computed focus shifts by no more than 0.013 mm.
+- **Zoom positions.** The five positions at 9.3, 13.2, 20.2, 26.2 and 35.4 mm are printed. Six positions between them are calculated. Their group B positions were chosen between the printed ones, and group C is placed to hold the image. Over the whole range the computed focus shifts by no more than 0.013 mm.
 - **Iris.** The patent gives the 4.00 mm air space that holds the iris, not its place in it. Fig. 1 draws the iris 31% of the way back from the prism, and the model follows the drawing. The iris radius of 4.49 mm follows from f/1.9.
 - **Glass edges.** The patent prints no diameters. They are read from Fig. 1, which is drawn to scale. With these edges, 43 to 54% of the full f/1.9 beam reaches the corner of the 7.2 mm image, and about 76 to 78% reaches two thirds of the way out. The brochure's section draws most of the glass roughly 5 to 25% larger. With edges of that size, the corner figure would be about 65 to 74%.
 
