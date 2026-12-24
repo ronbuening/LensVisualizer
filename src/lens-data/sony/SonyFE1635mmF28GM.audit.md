@@ -989,3 +989,10 @@ Example 5 (Table 17 s4, p34), the same hybrid construction, and is not named. Ev
 Δνd 0.05; L11 resolves to FCD705 at Δnd 2.4E−4, the only row near that coordinate.
 
 Open: none.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/WO_2018139160_A1.pdf`, Numerical Example 4, PDF page 31.
+- The source tabulates all three infinity states. The focal lengths match (16.5 / 22.91 / 33.95 mm).
+- The zoom gaps after S9, S11, the stop, S21A and S31 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

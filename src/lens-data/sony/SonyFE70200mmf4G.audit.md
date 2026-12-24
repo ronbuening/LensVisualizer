@@ -91,3 +91,10 @@ telephoto end columns; read from the page image and from the text layer.
 
 - Why the old value differed: derived close rows approximate Sony's range; 1 m is the old (production) value.
 - `catalog.closeFocusM.marketing` 1 / 1.5 m (wide / tele) keeps the maker's figure; the focus readout names it beside the close-focus label where the two differ by more than 2 %.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20150226945A1.pdf`, Numerical Example 1, PDF page 21.
+- The source tabulates all three infinity states. The focal lengths match (72.0974 / 122.948 / 193.9726 mm).
+- The zoom gaps after S5, S12, S17, S25 and S28A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
