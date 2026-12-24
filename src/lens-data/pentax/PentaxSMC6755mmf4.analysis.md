@@ -11,13 +11,15 @@
 **Assignee:** Asahi Kogaku Kogyo Co., Ltd.\
 **Example details:** The table is in columns 5–6 and is repeated as Claim 6. Fig. 5 shows the section and Fig. 6 the aberrations. The printed focal length of 100 is scaled by 0.55.
 
-The patent describes eight retrofocus wide-angle lenses at f/4.1. Example 3 is a probable match for the later 55 mm f/4 made for the Pentax 67. The evidence is:
+The patent describes eight retrofocus wide-angle lenses, six of them at f/4.1. Example 3 is a probable match for the later 55 mm f/4 made for the Pentax 67. The evidence is:
 
 1. Pentax lists eight elements in seven groups for that lens. Example 3 has the same count, with one cemented pair. [Ricoh Imaging, 67II wide-angle lenses](https://www.ricoh-imaging.co.jp/japan/products/filmcamera/lens/index672_wide.html)
 2. The marketed aperture is f/4 and the patent's is f/4.1. The patent gives a full field of 76.8° and Pentax lists 78°.
 3. The Japanese priority date of June 1984 comes two to five years before the introduction dates given for the lens.
 
-The choice of Example 3 is less certain than the choice of patent. Examples 1 and 2 also have eight elements in seven groups, f/4.1 and fields of 76.9° and 77.0°, so they are not excluded. No Pentax section drawing of this lens was found that could separate the three. The Photons to Photos optical bench names Example 3 as the 55 mm f/4. Examples 4 to 8 have nine elements and wider fields. [Photons to Photos, Example 3](https://www.photonstophotos.net/GeneralTopics/Lenses/OpticalBench/Data/US004660940_Example03P.txt) · [Patent, columns 3–10](https://patents.google.com/patent/US4660940A/en)
+The choice of Example 3 is less certain than the choice of patent. Examples 1 and 2 also have eight elements in seven groups, f/4.1 and fields of 76.9° and 77.0°, so they are not excluded. No Pentax section drawing of this lens was found that could separate the three. The Photons to Photos optical bench names Example 3 as the 6×7 55 mm f/4, without saying which version. Examples 4 to 8 have nine elements and wider fields. [Photons to Photos, Example 3](https://www.photonstophotos.net/GeneralTopics/Lenses/OpticalBench/Data/US004660940_Example03P.txt) · [Patent, columns 3–10](https://patents.google.com/patent/US4660940A/en)
+
+One source disagrees. A collector's list of Pentax designs assigns this patent to a 24 mm or 28 mm prototype for 35 mm film that never went into production. It gives no evidence, and the patent itself names no format. The later 6×7 lens agrees with the patent in construction, aperture and field, so it is kept here, but the conflict is one more reason to call the match probable. [Known Pentax Lens Designs and Designers](https://douglasviewfinder.blogspot.com/p/known-pentax-lens-designs-and-designers.html)
 
 Two earlier 55 mm lenses for the same mount are different designs. The f/3.5 has eight elements in seven groups, a 100 mm filter thread and a 0.45 m minimum focus. The first f/4 has nine elements in eight groups and focuses to 0.4 m. [Pentax 67 lens table](https://web.mit.edu/dennis/www/pentax67/lens-info.html)
 
@@ -147,4 +149,5 @@ At the 55 mm scale the printed table gives a focal length of 55.00 mm. The paten
 - Antique Cameras, Pentax 6×7 lens list with years and element counts. [Lens list](https://antiquecameras.net/pentax6x7lenses.html)
 - All Photo Lenses, the two versions of the 55 mm f/4, with 1989 for the second. [Lens entry](https://allphotolenses.com/lenses/item/c_4406.html)
 - Pentax 67 lens table with the specifications of all three 55 mm lenses. [Lens table](https://web.mit.edu/dennis/www/pentax67/lens-info.html)
+- A collector's list of Pentax patents, with a different assignment. [Known Pentax Lens Designs and Designers](https://douglasviewfinder.blogspot.com/p/known-pentax-lens-designs-and-designers.html)
 - Photons to Photos, Optical Bench data for Example 3. [Data file](https://www.photonstophotos.net/GeneralTopics/Lenses/OpticalBench/Data/US004660940_Example03P.txt)

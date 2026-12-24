@@ -57,7 +57,7 @@ The iris radius, 9.731 mm, follows from f/4.1.
 |       4 |   19.2 |       9 |   18.6 |      14 |   10.2 |
 |       5 |   19.4 |      10 |   17.0 |      15 |  10.35 |
 
-Surface 4 is the exception to a direct reading. Fig. 5 draws the corner of L2 at 19.8 mm, touching L3. The printed curves of surfaces 4 and 5 already meet at 19.43 mm, so the rim ends at 19.2 mm to keep the two elements apart. The faces are close at that height, which needs a clearance limit of 0.98 of the gap instead of the default 0.90. The slanted edge of L2 in Fig. 5 runs straight from the front rim to this corner, as in the model.
+Surface 4 is the exception to a direct reading. Fig. 5 draws the corner of L2 at 19.8 mm, touching L3. The printed curves of surfaces 4 and 5 already meet at 19.43 mm, so the rim ends at 19.2 mm to keep the two elements apart. The faces are close at that height, which needs a clearance limit of 0.98 of the gap instead of the default 0.90. Fig. 5 draws a short flat edge on L2 and then a slant to this corner; the model joins the two rims with one straight line.
 
 **Glass.** The labels are catalog equivalents. Differences are catalog minus printed.
 
@@ -79,7 +79,7 @@ L4 and L7 also match PBH1 and S-LAH60V. Fig. 6 decides between them. In units of
 
 The link to the later 55 mm f/4 for the Pentax 67 is probable. Ricoh Imaging lists eight elements in seven groups, 78°, f/22, 0.35 m, a 77 mm filter, 92.5 × 78.5 mm and 725 g. The patent's eight-element examples have the same construction, f/4.1 and fields of 76.8° to 77.0°.
 
-Examples 1 and 2 share the element count, aperture and field of Example 3 and are not excluded. No Pentax section drawing of this lens was found. Photons to Photos names Example 3 as this lens, without giving its reason. Examples 4 to 8 have nine elements. [Photons to Photos](https://www.photonstophotos.net/GeneralTopics/Lenses/OpticalBench/Data/US004660940_Example03P.txt)
+Examples 1 and 2 share the element count, aperture and field of Example 3 and are not excluded. No Pentax section drawing of this lens was found. Photons to Photos names Example 3 as the smc Pentax 6×7 55 mm f/4, without its reason or the version. A collector's list assigns the patent to an unproduced 24 mm or 28 mm prototype instead, also without evidence. [Known Pentax Lens Designs and Designers](https://douglasviewfinder.blogspot.com/p/known-pentax-lens-designs-and-designers.html) Examples 4 to 8 have nine elements. [Photons to Photos](https://www.photonstophotos.net/GeneralTopics/Lenses/OpticalBench/Data/US004660940_Example03P.txt)
 
 The 55 mm f/3.5 (8 elements in 7 groups, 0.45 m, 100 mm filter) and the first 55 mm f/4 (9 elements in 8 groups, 0.4 m) are different lenses.
 
