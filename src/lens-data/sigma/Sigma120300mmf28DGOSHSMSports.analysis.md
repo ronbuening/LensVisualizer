@@ -31,7 +31,7 @@ The section departs from Example 2 in these places:
 
 The largest single departure from Example 2 is 1.1 mm, at the cemented face between L14 and L15. The gap ahead of the iris and the curvature of S30 match neither example, so the section describes a variant that this patent does not print. Example 5 follows it better in L13 and L14, while Example 2 follows it better in G2, G3 and L21 and in the surface curvatures overall.
 
-Sigma announced the lens on January 6, 2013. It went on sale in Japan on April 26, 2013 in Canon and Sigma mounts. The specifications list a 105 mm filter, a rounded nine-blade diaphragm, a smallest aperture of f/22, closest focus from 1.5 m at the wide end to 2.5 m at telephoto, and Sigma SA, Canon EF and Nikon F versions. The earlier APO 120-300mm F2.8 EX DG OS HSM, announced on September 21, 2010, is a separate model. [Sigma press release](https://press.sigmaphoto.com/product/01/sigma-120-300mm-f2-8-dg-os-hsm/) · [Digital Camera Watch, sale date](https://dc.watch.impress.co.jp/docs/news/595668.html) · [Sigma specifications](https://www.sigma-global.com/en/lenses/s013_120_300_28) · [DPReview, 2010 announcement](https://www.dpreview.com/articles/0617109655/sigma100300/)
+Sigma presented the lens at Photokina in September 2012, and its press release is dated January 6, 2013. It went on sale in Japan on April 26, 2013 in Canon and Sigma mounts. The specifications list a 105 mm filter, a rounded nine-blade diaphragm, a smallest aperture of f/22, closest focus from 1.5 m at the wide end to 2.5 m at telephoto, and Sigma SA, Canon EF and Nikon F versions. Digital Camera Watch reports that it keeps the optical design of the earlier APO 120-300mm F2.8 EX DG OS HSM, which was announced on September 21, 2010, two months after this patent was filed. [Sigma press release](https://press.sigmaphoto.com/product/01/sigma-120-300mm-f2-8-dg-os-hsm/) · [Digital Camera Watch, Photokina 2012](https://dc.watch.impress.co.jp/docs/news/561588.html) · [Digital Camera Watch, sale date](https://dc.watch.impress.co.jp/docs/news/595668.html) · [Digital Camera Watch, lens review](https://dc.watch.impress.co.jp/docs/review/lens_review/600443.html) · [Sigma specifications](https://www.sigma-global.com/en/lenses/s013_120_300_28) · [DPReview, 2010 announcement](https://www.dpreview.com/articles/0617109655/sigma100300/)
 
 ## Optical Architecture
 
@@ -237,7 +237,7 @@ These are optical clear radii and not the edges of the glass. Fig. 11 draws the 
 
 The printed image height of 21.63 mm covers the full-frame corner. The model reaches it at half-angles of 9.90°, 6.41° and 4.17°. The printed angles of view, 19.9°, 13.0° and 8.5°, correspond to that image height without distortion. The calculated distortion of +0.25%, +1.4% and +2.0% accounts for the difference and agrees with Figs. 12–14.
 
-At full aperture and infinity the printed radii pass about 48%, 50% and 36% of the on-axis beam area to the corner at the three printed focal lengths.
+At full aperture and infinity the corner beam fills about 48%, 50% and 36% of the iris at the three printed focal lengths.
 
 ## Sources
 

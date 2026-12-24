@@ -22,7 +22,7 @@ The design is strongly linked to the Vivitar 28mm f/2.8 with seven elements in s
 
 The published section and Table I differ in detail. Each element is drawn about 0.4 mm thinner than the table, so the individual vertices lie 0.25 mm RMS from it and 0.45 mm at worst. With that difference allowed for, the figures are 0.13 mm and 0.34 mm, the largest at the rear face of L2. The section is drawn from the version with serial numbers beginning 42, which AllPhotoLenses attributes to Bauer. Vivitar's lenses came from several makers. Which maker's version uses Table I is not settled, and no source found connects the patent number with the lens.
 
-Vivitar sold other 28 mm f/2.8 lenses with 52 and 58 mm filter threads. The eight-element Vivitar 28mm f/2 is a different design from a different patent.
+Vivitar sold other 28 mm f/2.8 lenses with 52 and 58 mm filter threads. The 52 mm version is also listed with seven elements in seven groups, so the count alone does not single out this one. The eight-element Vivitar 28mm f/2 is a different design from a different patent.
 
 ## Optical Architecture
 
@@ -129,7 +129,7 @@ The first condition keeps the front group strong enough to shorten the lens. The
 
 **Clear radii (inferred).** The patent prints none. Most are the glass edges drawn in Fig. 1 less 0.5 mm. With that allowance, the edges of the glass cut the oblique beams almost exactly where the fans in Fig. 3 end. The rear of L5 and the front of L6 are the exception, because Fig. 1 draws them past the height at which they would touch. Both stop at 7.0 mm. That leaves 0.07 mm of air and just passes the f/2.8 axial beam, which reaches 6.95 and 6.97 mm there.
 
-**Field.** The corner of the 24 × 36 mm frame lies at a half-angle of 38.2°, or 76° across the diagonal, which agrees with the patent. Wide open, about 84% of the axial light reaches 21°, 70% reaches 29° and 36% reaches the corner. These figures count only the area of the beam and depend on the inferred radii.
+**Field.** The corner of the 24 × 36 mm frame lies at a half-angle of 38.2°, or 76° across the diagonal, which agrees with the patent. Wide open, the beam fills about 84% of the iris at 21°, 70% at 29° and 36% at the corner. These figures depend on the inferred radii.
 
 **Distortion.** The traced distortion is −0.45% at 10.8°, −1.39% at 21.1°, −2.28% at 30.0° and −2.13% at 37.6°. Fig. 2B agrees within about 0.1 percentage point at each angle.
 
