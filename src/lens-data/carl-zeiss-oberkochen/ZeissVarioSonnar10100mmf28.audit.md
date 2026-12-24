@@ -1,0 +1,5 @@
+# Private audit —2026-12-23
+
+Qualifiedprovisionalinfinityengineeringcandidate, saveonly; all deliveriesheld. ControllingGBTableI, notTVTableII/laterF1.8. Originaltablepagesand1973maker/distributorpricepage viewedfromverifiedcompactPDF; exactreadablecoreverified. R/d/ne/Ve and5sourceanchors retained. FixedprintedBF17.2, no refocus. Physicaliris/rims/cam are inferred and narrowS10rim sensitivity remains apublicreleasecaveat. Strongnamedbridge notexactfactoryidentity.
+
+Checks:129nativegeometry,1025independentscalarstates,54convergedreferenceeMTFfields,59599independentacceptedrays,513tests,strictTS,bothBuilderlayoutsandactualzoom/export/reload,canonicalparity. Wideopencornersoften48–100micrometerD80, nofactoryMTF claim.159rawnativefailuresallprecap independently, notzero-rawfailureclaim. Main49a5279c unchanged, no publicactions.94localarchiveandcurrentdedupbounded, Record70sourceonly.
