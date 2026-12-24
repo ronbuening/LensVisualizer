@@ -119,7 +119,7 @@ const LENS_DATA = {
       vd: 44.5,
       indexReference: "d",
       focalLengthMm: -34.3316,
-      glass: "BAF22 (683445 barium-flint coordinate; catalog equivalent, vendor undetermined)",
+      glass: "BAF50 (SCHOTT barium flint; catalog equivalent, vendor undetermined)",
       role: "Negative member of the cemented L4-L5 positive doublet.",
       diagramLabel: "L4",
       cemented: "D1",

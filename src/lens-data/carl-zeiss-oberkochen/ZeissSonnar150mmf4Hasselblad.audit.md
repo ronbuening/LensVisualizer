@@ -182,3 +182,11 @@ and the readout at infinity. The movement dialog says the lens has no modeled fo
 Engine half field 14°, f/4.00 and stop radius 11.915 mm are unchanged. `audit:surface` prints OK, the image-circle audit reports
 nothing undersized, field coverage stays 96 % at the declared 14°, and the trace shows no axial clip or blocked chief ray. All five
 `glass` labels resolve; the patent gives only nd and V, so LV's proxy can gain nothing further from it.
+
+## 2026-12-24 — LV glass label
+
+Printed pair 1.6014 / 38.3 (d-line). LV is now labelled F14, a discontinued Schott glass at 1.60140 / 38.23: Δnd 0.00000, Δνd −0.07.
+The F5 row it used before missed by +0.00202 / −0.27.
+
+Paraxial colour from the d focus moves from C +0.161, F −0.132, g −0.040 mm to C +0.171, F −0.159, g −0.091 mm. For the f/4 marginal ray, g moves
+from +0.538 to +0.474 mm. The patent has no aberration figures, only the four sections, so there is no plot to compare.

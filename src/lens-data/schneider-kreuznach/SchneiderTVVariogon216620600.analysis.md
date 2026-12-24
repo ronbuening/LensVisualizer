@@ -165,7 +165,7 @@ Component 5 is a single cemented doublet. It is stationary in the lower zoom sub
 
 **L19:** n_e = 1.761, ν_e = 27.4. Glass: SF4 — native e-line compatible spectral proxy (supplier unresolved). Isolated f = +40.756 mm.
 
-**L20:** n_e = 1.734, ν_e = 28.5. Glass: S-TIH10 — native e-line compatible spectral proxy (supplier unresolved). Isolated f = -29.351 mm.
+**L20:** n_e = 1.734, ν_e = 28.5. Glass: SF53 — native e-line compatible spectral proxy (supplier unresolved). Isolated f = -29.351 mm.
 
 The complete L19-L20 doublet has a computed net focal length of **-106.254 mm**, matching the complete component-5 power because no additional lenses belong to this component. The patent specifically notes compound members in at least some components, particularly the fifth, as advantageous for suppressing spherical aberration; that statement is a source claim, not an independently decomposed aberration budget. [US 3,912,373, PDF p. 8, printed col. 2.]
 
@@ -250,7 +250,7 @@ TABLE I is explicitly tabulated in native **n_e / ν_e** coordinates. The data p
 | n_e 1.727, ν_e 29.0 | L14 | S-TIH18 spectral proxy |
 | n_e 1.503, ν_e 56.2 | L15, L16 | K10 spectral proxy |
 | n_e 1.499, ν_e 66.8 | L17 | BSC3 native e-line proxy |
-| n_e 1.734, ν_e 28.5 | L20 | S-TIH10 spectral proxy |
+| n_e 1.734, ν_e 28.5 | L20 | SF53 spectral proxy |
 | n_e 1.489, ν_e 70.2 | L24, L25, L27, L30, L31 | N-FK5 spectral proxy |
 | n_e 1.518, ν_e 64.0 | Prism P | N-BK7 spectral proxy |
 

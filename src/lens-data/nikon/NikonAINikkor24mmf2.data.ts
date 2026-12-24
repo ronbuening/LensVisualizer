@@ -127,7 +127,7 @@ const LENS_DATA = {
       nd: 1.7495,
       vd: 35,
       focalLengthMm: 35.915,
-      glass: "750350 lanthanum flint class (S-LAM7 close, OHARA)",
+      glass: "LAFN7 catalog proxy (SCHOTT; lanthanum flint class)",
       role: "First major rear-group positive element and strongest positive component in the system.",
     },
     {

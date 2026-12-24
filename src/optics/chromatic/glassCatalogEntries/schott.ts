@@ -802,17 +802,6 @@ export const SCHOTT_GLASS_ENTRIES: readonly GlassEntry[] = [
       "Legacy SCHOTT glass library (SCHOTT.DAT, PK51A record) distributed with the open-source Koko / KDP-2 lens design program, https://github.com/dinosauria123/Koko (accessed 2026-12-24); discontinued fluorophosphate crown, code 529-770, not a current SCHOTT publication. Code left out so bare six-digit annotations keep their existing rows.",
   },
   {
-    name: "PSK52",
-    vendor: "Schott",
-    B: [1.23651155, 0.296554553, 0.938996044],
-    C: [0.00627578565, 0.0190340962, 97.6590882],
-    nd: 1.603101,
-    vd: 65.41,
-    PgF: 0.5387,
-    source:
-      "Legacy SCHOTT glass library (SCHOTT.DAT, PSK52 record) distributed with the open-source Koko / KDP-2 lens design program, https://github.com/dinosauria123/Koko (accessed 2026-12-24); discontinued dense phosphate crown, code 603-654, not a current SCHOTT publication. Code left out so bare six-digit annotations keep their existing rows.",
-  },
-  {
     name: "K4",
     vendor: "Schott",
     B: [1.18909486, 0.0841359214, 0.930219822],
@@ -943,5 +932,49 @@ export const SCHOTT_GLASS_ENTRIES: readonly GlassEntry[] = [
     PgF: 0.6016,
     source:
       "Legacy SCHOTT glass library (SCHOTT.DAT, SF53 record) distributed with the open-source Koko / KDP-2 lens design program, https://github.com/dinosauria123/Koko (accessed 2026-12-24); discontinued dense flint, code 728-287, not a current SCHOTT publication. Code left out so bare six-digit annotations keep their existing rows.",
+  },
+  {
+    name: "LAFN21",
+    vendor: "Schott",
+    B: [1.88298347, 0.240214668, 1.23537623],
+    C: [0.00936029744, 0.0354026371, 84.3919934],
+    nd: 1.788309,
+    vd: 47.47,
+    PgF: 0.556,
+    source:
+      "Legacy SCHOTT glass library (SCHOTT.DAT, LAFN21 record) distributed with the open-source Koko / KDP-2 lens design program, https://github.com/dinosauria123/Koko (accessed 2026-12-24); discontinued lanthanum flint, code 788-475, not a current SCHOTT publication. Code left out so bare six-digit annotations keep their existing rows.",
+  },
+  {
+    name: "BASF52",
+    vendor: "Schott",
+    B: [1.63872281, 0.184589266, 1.00747347],
+    C: [0.00993238976, 0.0462893289, 81.6163799],
+    nd: 1.70181,
+    vd: 41.01,
+    PgF: 0.5713,
+    source:
+      "Legacy SCHOTT glass library (SCHOTT.DAT, BASF52 record) distributed with the open-source Koko / KDP-2 lens design program, https://github.com/dinosauria123/Koko (accessed 2026-12-24); discontinued barium dense flint, code 702-410, not a current SCHOTT publication. Code left out so bare six-digit annotations keep their existing rows.",
+  },
+  {
+    name: "BAF4",
+    vendor: "Schott",
+    B: [1.3749259, 0.1463545, 0.912643359],
+    C: [0.00929554343, 0.0440426654, 116.607899],
+    nd: 1.605621,
+    vd: 43.93,
+    PgF: 0.5705,
+    source:
+      "Legacy SCHOTT glass library (SCHOTT.DAT, BAF4 record) distributed with the open-source Koko / KDP-2 lens design program, https://github.com/dinosauria123/Koko (accessed 2026-12-24); discontinued barium flint, code 606-439, not a current SCHOTT publication. Code left out so bare six-digit annotations keep their existing rows.",
+  },
+  {
+    name: "LF8",
+    vendor: "Schott",
+    B: [1.2662783, 0.130098033, 0.867351579],
+    C: [0.00915809921, 0.0447614219, 107.013243],
+    nd: 1.564435,
+    vd: 43.75,
+    PgF: 0.5696,
+    source:
+      "Legacy SCHOTT glass library (SCHOTT.DAT, LF8 record) distributed with the open-source Koko / KDP-2 lens design program, https://github.com/dinosauria123/Koko (accessed 2026-12-24); discontinued light flint, code 564-438, not a current SCHOTT publication. Code left out so bare six-digit annotations keep their existing rows.",
   },
 ];

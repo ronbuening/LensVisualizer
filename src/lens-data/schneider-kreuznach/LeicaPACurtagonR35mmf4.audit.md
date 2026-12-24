@@ -861,3 +861,12 @@ The construction claim map (Stages 2–3) is retained and still passes, except A
   FIG. 2 system defines "an objective of an aperture ratio of 1:4". Table II itself prints no f-number. The stop's
   `nominalFNumber` 4 matches it. The `marketing` line's comment said the design value was omitted; it now carries the
   source location on the `design` line instead.
+
+## 2026-12-24 — L3′ and L4′ glass labels
+
+- L3′, printed 1.70586 / 40.87 (e-line): now BASF52, a discontinued Schott glass at ne 1.70587 / νe 40.76 (Δne +0.00001, Δνe −0.11). The BASF7 row used
+  before missed by −0.00027 / +0.01.
+- L4′, printed 1.70189 / 38.38: now BASF13, a discontinued Schott glass at ne 1.70190 / νe 38.29 (Δne +0.00001, Δνe −0.09). It had no catalog curve and was
+  traced from νe; the catalog row now exists. Both glasses are the ones the Stage 1 search found in the 1980 Schott catalog.
+- The colour hardly moves: paraxial C′ +0.104 → +0.106, F′ −0.042 → −0.044, g −0.019 → −0.023 mm from the e focus. The drawings are lens sections only, so
+  there is no aberration plot to compare.

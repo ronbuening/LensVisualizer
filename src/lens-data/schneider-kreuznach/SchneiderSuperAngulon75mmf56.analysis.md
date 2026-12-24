@@ -117,11 +117,11 @@ The combination $n_d = 1.56138$, $\nu_d = 45.3$ (code 561453) exactly matches SU
 
 ### L5 — Thin Biconcave Negative (Inner Negative of Rear Triplet)
 
-$n_d = 1.56883$, $\nu_d = 56.0$. Glass: **BaK4 (Schott) / S-BAL14 optical equivalent** — barium crown. $f = -41.0$.
+$n_d = 1.56883$, $\nu_d = 56.0$. Glass: **N-BAK4 (SCHOTT catalog equivalent)** — barium crown; production supplier unspecified. $f = -41.0$.
 
 L5 is the symmetry partner of L4, forming the innermost element of the rear cemented triplet (Group III). Like L4, it is extremely thin ($d_7 = 1.48$) and biconcave in shape — $r_7 = -1052.61$ (negative) and $r_8 = +23.84$ (positive) have opposite signs. The nearly flat front surface ($r_7$, adjacent to the diaphragm space) and the strongly curved rear surface ($r_8$, cemented to L6) make this element effectively plano-concave, with its dominant concavity facing the diaphragm — mirroring L4's orientation.
 
-The glass is positively identified as **Schott BaK4** ($n_d = 1.56883$, $\nu_d \approx 56.0$), matching the patent values. The local coefficient-backed catalog does not carry BaK4 by name, but OHARA S-BAL14 is a close barium-crown optical equivalent, so the data file includes that resolver target while preserving the historical Schott assignment.
+Schott N-BAK4 (1.56883 / 55.98), the present version of the older BaK4, matches both patent values and supplies the dispersion curve. The patent names no glass, so this is an optical equivalent.
 
 Despite occupying a symmetric position to L4, L5 uses a distinctly different glass. While L4 has $\nu_d = 45.3$ (a flint), L5 has $\nu_d = 56.0$ (a crown). This asymmetry in Abbe number ($\Delta\nu_d = 10.7$) between the inner negatives is the largest departure from symmetry in the design. The patent text does not explicitly address this difference, but it is consistent with the patent's broader claim that "the $\nu$ value of the outer negative lens and of the positive lens of one triplet differ from those of the corresponding lenses of the other triplet by not more than 8 units." This constraint applies to the outer negatives (L2 vs L7: $\Delta\nu_d = 6.8$) and the positives (L3 vs L6: $\Delta\nu_d = 1.2$), but the inner negatives are free to differ — and differ they do, providing the designer with additional degrees of freedom for chromatic balancing between the front and rear halves.
 
@@ -137,7 +137,7 @@ L6 is slightly shorter in focal length than L3 ($+18.2$ vs $+20.2$), compensatin
 
 ### L7 — Negative Meniscus (Outer Negative of Rear Triplet), Cemented
 
-$n_d = 1.70181$, $\nu_d = 41.1$. Glass: **BaSF-class barium dense flint (702411)** — historical Schott-family row with S-BAH27 / BAFD7 optical equivalents. $f = -61.4$.
+$n_d = 1.70181$, $\nu_d = 41.1$. Glass: **BASF52 (SCHOTT catalog equivalent)** — barium dense flint; production supplier unspecified. $f = -61.4$.
 
 L7 is the outermost element of the rear triplet, with surfaces $r_9 = -16.29$ (cemented junction with L6) and $r_{10} = -34.74$ (rear surface facing the air gap to L8). It is a substantial element ($d_9 = 12.89$) and the symmetry partner of L2.
 
@@ -145,17 +145,17 @@ L7 has the highest refractive index in the rear triplet ($n_d = 1.702$), satisfy
 
 Compared to its symmetry partner L2 ($\nu_d = 47.9$), L7 has a notably lower Abbe number ($\nu_d = 41.1$, $\Delta\nu_d = 6.8$). This difference, while within the patent's $\leq 8$ unit tolerance, represents a deliberate chromatic asymmetry between the triplets. L7's higher dispersion provides stronger color correction in the rear triplet to compensate for the different glass properties of L5 (which has higher $\nu_d$ than L4).
 
-The glass identification is historical-family plus modern optical equivalent. The combination $n_d = 1.702$, $\nu_d = 41.1$ (code 702411) falls in the barium dense flint / high-index barium region. Modern coefficient-backed catalog rows OHARA S-BAH27 and HOYA BAFD7 round-trip this optical position closely, but the physical glass in a 1960s Schneider design is still best described as a historical Schott BaSF-class formulation.
+The combination $n_d = 1.70181$, $\nu_d = 41.1$ (code 702411) falls in the barium dense flint region. The discontinued Schott BASF52 (1.70181 / 41.01) has the same index and an Abbe number 0.09 lower, and it supplies the dispersion curve. The patent names no glass, so this is an optical equivalent.
 
 ### L8 — Negative Meniscus (Dispersive Singlet), Concave to Object
 
-$n_d = 1.52015$, $\nu_d = 63.6$. Glass: **BK7G18 optical match (Schott 520636)** — K/BK crown class. $f = -63.5$.
+$n_d = 1.52015$, $\nu_d = 63.6$. Glass: **BK8 (SCHOTT catalog equivalent)** — borosilicate crown; production supplier unspecified. $f = -63.5$.
 
 L8 is the rearmost element, forming Group IV — the symmetry partner of L1. It is a negative meniscus ($d_{11} = 4.27$) with both surfaces having their centers of curvature to the left: $r_{11} = -25.98$ (the strongly curved front surface facing the triplet) and $r_{12} = -128.32$ (the gently curved rear surface facing the image plane). As with L1, the radius ratio ($|r_{12}|/|r_{11}| \approx 4.9$) approximates the patent's 1:5 specification.
 
 L8 serves the same three roles as L1 — field lens, Petzval flattener, and low-reflection exit element — but on the image side. Its rear surface contributes $+0.00267$ to the Petzval sum, while its front surface contributes $-0.01317$, giving a net negative Petzval contribution that helps balance the positive contributions of the triplet.
 
-Unlike L1 (FK3 fluorophosphate crown), L8 uses a different crown glass: $n_d = 1.520$, $\nu_d = 63.6$ (code 520636), which has a higher refractive index than FK3. This asymmetry ($\Delta n_d = 0.056$ between L1 and L8) is the second-largest glass asymmetry in the design after the L4/L5 Abbe number difference. The local catalog's Schott BK7G18 entry is an excellent optical match to this code, so the data file now uses that resolver target while still describing the historical role as a K/BK crown-class rear field lens.
+Unlike L1 (FK3 fluorophosphate crown), L8 uses a different crown glass: $n_d = 1.520$, $\nu_d = 63.6$ (code 520636), which has a higher refractive index than FK3. This asymmetry ($\Delta n_d = 0.056$ between L1 and L8) is the second-largest glass asymmetry in the design after the L4/L5 Abbe number difference. The discontinued Schott BK8 (1.52015 / 63.69) has the same index and an Abbe number 0.09 higher, and it supplies the dispersion curve.
 
 ---
 
@@ -167,14 +167,14 @@ Unlike L1 (FK3 fluorophosphate crown), L8 uses a different crown glass: $n_d = 1
 | L2 | 1.71700 | 47.9 | LaF3 / S-LAM3 optical equivalent (717479) | Schott / OHARA equivalent | Exact optical match | Lanthanum flint, high-index outer negative |
 | L3 | 1.61405 | 55.1 | SSK class / Hikari SK9 optical equivalent (614551) | Schott historical / Hikari equivalent | Exact optical match | Dense barium crown, central positive |
 | L4 | 1.56138 | 45.3 | LLF4 catalog equivalent (561453) | SUMITA coefficients; supplier unspecified | Exact coordinate | Barium light flint, thin biconcave inner corrector |
-| L5 | 1.56883 | 56.0 | BaK4 / S-BAL14 optical equivalent | Schott / OHARA equivalent | High | Barium crown, thin biconcave inner corrector |
+| L5 | 1.56883 | 56.0 | N-BAK4 catalog equivalent | SCHOTT coefficients; supplier unspecified | Exact coordinate | Barium crown, thin biconcave inner corrector |
 | L6 | 1.61375 | 56.3 | BACD6 | HOYA catalog-equivalent | Coefficient-backed | Dense barium crown, central positive |
-| L7 | 1.70181 | 41.1 | BaSF class / S-BAH27 or BAFD7 optical equivalent (702411) | Schott historical / OHARA-HOYA equivalent | High | Barium dense flint, high-index outer negative |
-| L8 | 1.52015 | 63.6 | BK7G18 optical match (520636) | Schott | Exact optical match | Crown, low-index field lens |
+| L7 | 1.70181 | 41.1 | BASF52 catalog equivalent (702411) | SCHOTT coefficients; supplier unspecified | Exact index, $\nu_d$ within 0.09 | Barium dense flint, high-index outer negative |
+| L8 | 1.52015 | 63.6 | BK8 catalog equivalent (520636) | SCHOTT coefficients; supplier unspecified | Exact index, $\nu_d$ within 0.09 | Crown, low-index field lens |
 
-After the June 2026 audit, five rows have coefficient-backed optical equivalents in the local catalog (L2, L3, L5, L7, L8), while L4 and L6 remain deliberate historical code-only rows. These modern equivalents are used to improve chromatic tracing where the optical constants round-trip, but they should not be read as proof that Schneider procured those exact modern catalog glasses.
+All eight elements resolve to catalog dispersion curves. These equivalents are used for chromatic tracing where the optical constants round-trip, but they should not be read as proof that Schneider procured those exact glasses.
 
-All glasses are attributed to Schott because Schneider-Kreuznach, as a German optical manufacturer based in the Rhineland, was the natural customer for Schott optical glass produced in Mainz, approximately 80 km from Schneider's Bad Kreuznach facility.
+The patent names no glass maker. Schneider-Kreuznach, in the Rhineland, was a natural customer for Schott optical glass produced in Mainz, approximately 80 km from Schneider's Bad Kreuznach facility, so a Schott origin is plausible but not documented.
 
 ---
 

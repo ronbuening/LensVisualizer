@@ -127,7 +127,7 @@ const LENS_DATA = {
       "nd": 1.6014,
       "vd": 38.3,
       "indexReference": "d",
-      "glass": "F5 coordinate proxy (source nd=1.60140, νd=38.3; production glass unspecified)",
+      "glass": "F14 (SCHOTT, coordinate equivalent)",
       "focalLengthMm": -46.9440448270829,
       "cemented": "C2",
       "role": "Larger negative meniscus closing the rear component"

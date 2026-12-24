@@ -49,3 +49,12 @@ Source: local `patents/US4123144.pdf` (13 pages, 300 dpi CCITT scans). Pages use
 - The glass supplier is not named in the patent. The e-line coordinates identify the families with confidence (SF10 exactly), but which vendor's melt Leitz used is unconfirmed, and the modern N-LAF21 stands in for the 1970s LaFN21.
 - The patent does not state which example went into production; the Example 9 attribution rests on Leica literature and the FIG. 2 form.
 - Production EFL is nominally 50 mm here; if the marketed lens is longer than 50.0 mm the uniform scale would shift slightly, but no patent value supports a different factor.
+
+## 2026-12-24 — L1 glass label
+
+- L1 (printed nₑ 1.79227, νₑ 47.15) now names the discontinued Schott LaFN21, whose row was added to the catalog today:
+  Δnₑ −0.00001, Δνₑ +0.08. The previous label's N-LAF21 misses by −0.00032 and +0.10 and stood in for LaFN21.
+- Sumita K-LaSFn16 fits equally (−0.00001 / +0.02). LaFN21 was chosen for its maker family; the supplier is not
+  established.
+- Axial colour moves by at most 0.002 mm (g against e, +0.038 to +0.036 mm near the axis).
+- The patent's Figs. 3–11 draw one line only, so they do not test colour.

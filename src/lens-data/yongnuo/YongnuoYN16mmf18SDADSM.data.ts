@@ -184,7 +184,7 @@ const LENS_DATA = {
       vd: 56.42017,
       indexReference: "d",
       focalLengthMm: 24.567741765479997,
-      glass: "Unmatched (patent nd 1.696732 / νd 56.42; no exact catalog row)",
+      glass: "Unmatched (patent nd 1.696732 / νd 56.42; coordinates of the discontinued Schott LaK31)",
       role: "Positive rear element of the fixed rear group, ahead of the sensor cover plate.",
     },
   ],

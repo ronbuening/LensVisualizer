@@ -49,3 +49,9 @@ All six source nd/νd pairs match Table 5, with explicit d-line wavelength 587.6
 | L6 | 1.713000 / 54 | S-LAL8 |
 
 All selected curves are qualified spectral proxies; source coordinates and any source θgF remain authoritative. No tolerance was relaxed. Focused surface, image-circle and aperture audits pass on this absolute-path candidate; current-label resolver and `assertCatalogConsistent()` pass. Native SVG geometry at nine focus/zoom states has no hidden rim trim; the rendered outlines were inspected. Shared dispersion/partial-dispersion suites passed 2 files / 93 tests for this wave. Full gates and commit integration are performed by the coordinator.
+
+## 2026-12-24 — L1 glass label
+
+- Printed pair: 1.64831 / 33.8. Label is now SUMITA SF12 (1.64831 / 33.77; Δnd 0.00000, Δνd −0.03). The previous row, SCHOTT SF2, missed by Δnd −0.00062 and Δνd +0.05, which is why the label stayed at class level.
+- L1 is weak and the two curves have the same partial dispersion (P_g,F 0.5887 and 0.5886), so the axial colour moves by at most 0.001 mm.
+- The patent has lens sections only and no aberration plots, so there is no figure to check the curve against. The label is a catalog equivalent; the production supplier stays unspecified.

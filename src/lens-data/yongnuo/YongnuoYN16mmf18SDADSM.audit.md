@@ -187,3 +187,7 @@ Rear plate GL labelled S-BSL7 (OHARA; Δnd 0, Δνd −0.008), so it traces on a
 discontinued OHARA BSL7 to every digit, and G9's printed νd 26.553651 likewise equals discontinued PBH14; neither row was
 added to the catalog, because both would change how other lenses' labels resolve (Mamiya Sekor AF 55, Fujifilm XF 23,
 Olympus Zuiko 85-250, Panasonic Leica DG 15). The current exact rows S-BSL7, S-TIH14 and H-FK61 stand.
+
+## 2026-12-24 — G10 glass label wording
+
+- G10 (printed nd 1.696732, νd 56.42017) equals the catalog's discontinued Schott LAK31 row to the last digit. The label stays Unmatched, because a 2021 design is not assumed to use that glass, and now names the coincidence. The element still traces from its Abbe number.
