@@ -8,8 +8,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * elements in 15 groups), range, speed and focusing method agree, and no other example has that count. Pentax's own
  * section (1/8 scale, printed p. 3 of the operating manual) puts the positive element of sub-group I-2 in front of the
  * negative one, while the example prints the negative one first. The surface vertices of the example fit that section at
- * 1.1 mm RMS, 3.4 mm at worst. Swapping the printed pair would change 600 mm to about 405 mm, so the printed order is
- * not a misprint.
+ * 1.1 mm RMS, 3.4 mm at worst. Swapping the printed pair, with the air space as drawn, would change 600 mm to about
+ * 405 mm, so the printed order is not a misprint.
  *
  * The table prints the spacings at 250 and 600 mm and a back focus of 87.30 mm, where the image plane stands. The other
  * 33 zoom rows are calculated: group II moves steadily and group III is solved for infinity focus, with
@@ -21,7 +21,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The iris is neither drawn nor printed. It is inferred 1 mm ahead of S25 and fixed with group IV, where the astigmatism
  * curves of Figs. 14 and 15 are reproduced best. The printed D24 is therefore the listed gap plus 1 mm.
  *
- * Clear radii are not printed. They are measured on Fig. 13, with S1 to S6 set 0.1 mm above the reading. S19 and S20 end
+ * Clear radii are not printed. They are measured on Fig. 13. S19 and S20 end
  * at 18 mm, just above the 17.98 mm that the f/5.6 beam needs there at 600 mm. The two faces would meet at 18.3 mm, so
  * their curves may take up 97% of the gap between them (checks.gapSagFrac).
  *
@@ -275,12 +275,12 @@ const LENS_DATA = {
     },
   ],
   surfaces: [
-    { label: "1", R: 142.892, d: 14, sd: 54.8, medium: 1 },
-    { label: "2", R: 889.737, d: 0.5, sd: 54.8 },
-    { label: "3", R: 321.865, d: 5.6, sd: 53.7, medium: 2 },
-    { label: "4", R: 155.622, d: 2.4, sd: 53.7 },
-    { label: "5", R: 137.792, d: 13.1, sd: 52.1, medium: 3 },
-    { label: "6", R: 2243.061, d: 67.9, sd: 52.1 },
+    { label: "1", R: 142.892, d: 14, sd: 54.7, medium: 1 },
+    { label: "2", R: 889.737, d: 0.5, sd: 54.7 },
+    { label: "3", R: 321.865, d: 5.6, sd: 53.6, medium: 2 },
+    { label: "4", R: 155.622, d: 2.4, sd: 53.6 },
+    { label: "5", R: 137.792, d: 13.1, sd: 52, medium: 3 },
+    { label: "6", R: 2243.061, d: 67.9, sd: 52 },
     { label: "7", R: -282.635, d: 4.2, sd: 36.1, medium: 4 },
     { label: "8", R: 140.358, d: 3.5, sd: 36.1 },
     { label: "9", R: 216.567, d: 8, sd: 35.4, medium: 5 },

@@ -17,7 +17,7 @@ Example 1 is the probable design of the smc PENTAX-F Zoom 70-210mm f/4-5.6, an a
 1. **Construction.** Pentax's lens manual lists 9 groups and 13 elements [1]. Example 1 has the same count, with four cemented pairs.
 2. **Angle of view.** Pentax gives 34.5° to 11.8°. The patent's half angles of 17.1° and 5.9° give 34.2° to 11.8°.
 3. **Length.** Pentax gives 98.5 mm without the mount. At the wide end the front surface of Example 1 stands 97.0 mm ahead of the lens mount.
-4. **Magnification.** Pentax gives 0.25x at 1.1 m. Example 1 reaches 0.250x at that distance when its front group focuses.
+4. **Magnification.** Pentax gives 0.25x at 1.1 m. Example 1 reaches 0.250x at that distance when its front group focuses. The patent names no focusing group and the front group is inferred from this figure, so this is not independent evidence.
 5. **Section drawing.** A published section of the lens [2] shows the wide and long ends. Example 1 fits its surface positions to 0.12 mm RMS, with a largest difference of 0.27 mm.
 6. **Date.** The Japanese application was filed in February 1987. Pentax's manual carries a 1987 copyright, and a lens database gives 1987 as the first year of production [2].
 

@@ -2,8 +2,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * US 4,871,241 A, Example 1 (columns 5-6, repeated in claim 2). Hirofumi Matsuo for Asahi Kogaku Kogyo Co., Ltd.
- * Probable design of the SMC PENTAX-F 70-210mm f/4-5.6. Element and group count, angles of view, length and
- * magnification agree with Pentax's lens manual. A published section of the lens also fits this example, but the section
+ * Probable design of the SMC PENTAX-F 70-210mm f/4-5.6. Element and group count, angles of view and length
+ * agree with Pentax's lens manual. A published section of the lens also fits this example, but the section
  * is uncredited and may itself be drawn from the patent.
  *
  * PRINTED: 22 spherical radii, all spacings, and thirteen d-line nd/vd pairs, in millimeters and not scaled here. Three

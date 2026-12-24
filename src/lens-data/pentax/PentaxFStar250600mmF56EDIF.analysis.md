@@ -52,7 +52,7 @@ The design has four groups with positive, negative, positive and positive power.
 | III  | L12–L13  |            +155.9 | 24.85 mm toward the subject over the same range |
 | IV   | L14–L17  |            +235.3 | Fixed                                           |
 
-The patent wants the heavy front elements to stay in place so that the balance of a long lens on a tripod does not shift (cols. 3–4). It also wants a small focusing group that a motor can move. I-1 and I-2 serve that aim. I-1 converges the beam, the long gap behind it lets the beam narrow, and I-2 straightens it again. Together the two have a focal length of +855 mm, so the light reaching I-3 converges only slightly. The clear radius drops from 54.8 mm at the front to 33 mm at I-3.
+The patent wants the heavy front elements to stay in place so that the balance of a long lens on a tripod does not shift (cols. 3–4). It also wants a small focusing group that a motor can move. I-1 and I-2 serve that aim. I-1 converges the beam, the long gap behind it lets the beam narrow, and I-2 straightens it again. Together the two have a focal length of +855 mm, so the light reaching I-3 converges only slightly. The clear radius drops from 54.7 mm at the front to 33 mm at I-3.
 
 Group II does most of the zooming. Its calculated magnification rises from −0.84 to −2.00. Group III keeps the image in place. In the calculated path it first moves about 1.5 mm toward the image, turns near 300 mm and then runs toward the subject. The beam leaves it almost parallel. Group IV and the image both stand still, so an iris fixed with group IV keeps the same diameter, 37.6 mm at f/5.6, at every focal length.
 
@@ -203,7 +203,7 @@ The values recalculated from the prescription are 0.1132, 0.643, 0.702, −50.5 
 
 The patent prints no iris and no diameters. The iris is placed 1 mm ahead of L14, fixed with group IV. That position is inferred from the astigmatism curves of Figs. 14 and 15, which the design follows best with the iris close to the front of group IV.
 
-The clear radii follow the element edges in Fig. 13, with L1 to L3 set 0.1 mm above the reading. The facing surfaces of L10 and L11 are the exception. They would meet at a height of 18.3 mm, and the f/5.6 beam at 600 mm needs almost 18 mm there, so both end at 18 mm, with 0.15 mm of air left between them at the rim.
+The clear radii follow the element edges in Fig. 13. The facing surfaces of L10 and L11 are the exception. They would meet at a height of 18.3 mm, and the f/5.6 beam at 600 mm needs almost 18 mm there, so both end at 18 mm, with 0.15 mm of air left between them at the rim.
 
 The curves in Fig. 16 are drawn to an image height of 21.6 mm, the corner of a 35 mm frame. At full aperture the estimated geometric transmission in the corner is about 74% at 250 mm, 72% near 400 mm and 65% at 600 mm.
 
