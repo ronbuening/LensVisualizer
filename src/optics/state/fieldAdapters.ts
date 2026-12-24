@@ -565,7 +565,9 @@ function stationFocus(compiled: CompiledLens): StationFocus[] {
  *   label jump at the infinity cutoff. The residual is subtracted in full at the infinity row and fades linearly to
  *   nothing at the first near row. Every authored row therefore keeps its own distance.
  * - Between zoom stations the interpolated gaps also leave a defocus that has nothing to do with focusing. The label
- *   solves the two bracketing stations instead and interpolates their inverse distances.
+ *   solves the two bracketing stations instead and interpolates their inverse distances. A station authored without
+ *   focus travel has no state to solve and gives its slider-convention distance, so the label blends from one rule to
+ *   the other across the segment instead of jumping at the solved station.
  *
  * Object-to-image distance has a minimum around 1:1, so the label turns back up on a lens whose travel passes it.
  *
@@ -574,7 +576,7 @@ function stationFocus(compiled: CompiledLens): StationFocus[] {
  * @param zoomT - normalized zoom position
  * @param aberrationT - normalized aberration control position for the real-object check
  * @returns metres; a finite-only state with no real object returns null.
- *   A finite-only lens falls back to the slider convention if a bracketing row has no modeled distance.
+ *   A finite-only lens falls back to the slider convention if no bracketing station has a modeled distance.
  *   An infinity-inclusive lens returns `Infinity` at or beyond infinity, or `null` when no modeled value is available
  */
 export function modeledFocusDistanceAt(focusT: number, L: RuntimeLens, zoomT = 0, aberrationT = 0): number | null {
@@ -592,23 +594,29 @@ export function modeledFocusDistanceAt(focusT: number, L: RuntimeLens, zoomT = 0
       : { fromIndex: 0, toIndex: 0, fraction: 0 };
   const control = isFixedFocus(L) ? 0 : clampStationControl(focusT);
   const focus = focusInterpolationSegment(compiled.variables.focusPositions, control);
-  const weights: [number, number][] = [
-    [zoom.fromIndex, 1 - zoom.fraction],
-    [zoom.toIndex, zoom.fraction],
-  ];
-  let inverse = 0;
-  for (const [index, weight] of weights) {
-    if (weight === 0) continue;
-    const { zoomT: stationT, infinityResidual, modeled } = stations[index];
+  /** Inverse distance one station's state is in focus at, or null where a bracketing row has no modeled distance. */
+  const solveStation = ({ zoomT: stationT, infinityResidual, modeled }: StationFocus): number | null => {
     // A bracketing row with zero weight may lack a modeled distance without effect.
-    if (focus.fraction < 1 && !modeled[focus.fromIndex]) return fallback();
-    if (focus.fraction > 0 && !modeled[focus.toIndex]) return fallback();
+    if (focus.fraction < 1 && !modeled[focus.fromIndex]) return null;
+    if (focus.fraction > 0 && !modeled[focus.toIndex]) return null;
     const state = prepareStateUncached(compiled, control, stationT, 0);
     const residual = focus.fromIndex === 0 ? infinityResidual * (1 - focus.fraction) : 0;
     const vergence = paraxialInFocusVergence(state) - residual;
     // At or beyond infinity a station adds no inverse distance; a real object adds the inverse of its distance.
-    if (vergence > 0) inverse += (weight * 1000) / (1 / vergence + state.totalTrack);
-    else if (finiteOnly) return fallback();
+    if (vergence > 0) return 1000 / (1 / vergence + state.totalTrack);
+    return finiteOnly ? null : 0;
+  };
+  const bracket = [
+    { station: stations[zoom.fromIndex], weight: 1 - zoom.fraction },
+    { station: stations[zoom.toIndex], weight: zoom.fraction },
+  ]
+    .filter(({ weight }) => weight > 0)
+    .map(({ station, weight }) => ({ station, weight, solved: solveStation(station) }));
+  if (bracket.every(({ solved }) => solved === null)) return fallback();
+  let inverse = 0;
+  for (const { station, weight, solved } of bracket) {
+    const conventionM = solved === null ? focusDistanceAt(control, L, station.zoomT) : null;
+    inverse += weight * (solved ?? (conventionM === null ? 0 : 1 / conventionM));
   }
   const distance = inverse > 0 ? 1 / inverse : Infinity;
   return finiteOnly && (!Number.isFinite(distance) || distance <= 0) ? fallback() : distance;

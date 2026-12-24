@@ -1093,18 +1093,19 @@ Two corrections apply. `STATION_FOCUS` holds each station's residual, and which 
   row, so every authored row keeps its own distance.
 - **Zoom stations.** The label solves the two bracketing stations at the current focus position and interpolates their
   inverse distances. Between stations the interpolated gaps leave the image out of focus even at infinity (median worst
-  case 0.7 m⁻¹ across the catalog's zooms), and that is not a focus distance.
+  case 0.7 m⁻¹ across the catalog's zooms), and that is not a focus distance. A station authored without focus travel
+  gives `focusDistanceAt` instead, so the label blends between the two rules rather than jumping at the solved station.
 
 At an authored station the label's vergence therefore differs from the traced state's by at most the infinity row's own
-residual. Between 20 % and 80 % of travel, the distance agrees within 1 % on 681 of 817 lenses (December 2026); the
+residual. Between 20 % and 80 % of travel, the distance agrees within 1 % on 683 of 819 lenses (December 2026); the
 rest carry a larger printed residual, or a station authored without focus travel. Between stations no such bound holds.
 Object-to-image distance has its minimum around 1:1, and on two lenses (Laowa 58mm 2X, Kodak Enlarging Ektar 100mm) the
 travel passes it and the label turns back up.
 
 Finite-only lenses have no residual and solve every position, including the far or fixed row. On an infinity-capable lens
-a row whose spacings equal its infinity row has no solved distance, and a label next to such a row falls back to
-`focusDistanceAt`. So do folded paths, runtimes the canonical compiler did not build, and finite-only rows without a real
-solved object. Summary uses `focusLabelDistanceM` for both focus domains.
+a row whose spacings equal its infinity row has no solved distance, and a station's distance next to such a row falls
+back to `focusDistanceAt`. So do folded paths, runtimes the canonical compiler did not build, and finite-only rows
+without a real solved object. Summary uses `focusLabelDistanceM` for both focus domains.
 
 `first-order/focusRemap.ts` inverts the label. `focusAtLabelDistance` finds the focus position that reads a distance,
 staying on the far side of a 1:1 turn, and `focusLabelEnds` gives the distances at both ends. `remapFocusAcrossZoom` uses

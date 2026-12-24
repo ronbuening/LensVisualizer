@@ -55,20 +55,17 @@ import {
 } from "./testLensFixtures.js";
 
 /** The finite-focus zoom fixture with an infinity row at each station and one authored close distance for both. */
-function infinityFocusZoom(): RuntimeLens {
+function infinityFocusZoom(teleImageGaps = [46.5, 55], key = "test-infinity-focus-zoom"): RuntimeLens {
   const file = finiteFocusZoomFile();
   return buildLens({
     ...file,
-    key: "test-infinity-focus-zoom",
+    key,
     zoom: { stations: [{ focalLengthMm: 49 }, { focalLengthMm: 50 }] },
     focus: { closeFocusM: 0.3 },
     gaps: {
       ...file.gaps,
       "2": {
-        values: [
-          [47.54, 60],
-          [46.5, 55],
-        ],
+        values: [[47.54, 60], teleImageGaps],
       },
     },
   });
@@ -162,6 +159,18 @@ describe("focus labels", () => {
     const [wide, tele, between] = [0, 1, 0.25].map((zoomT) => 1 / focusLabelDistanceM(0.4, zoom, zoomT)!);
     expect(between).toBeCloseTo(0.75 * wide + 0.25 * tele, 12);
     expect(wide / tele).toBeGreaterThan(1.2);
+  });
+
+  it("blends from the solved distance to the slider convention toward a station without focus travel", () => {
+    const zoom = infinityFocusZoom([46.5, 46.5], "test-infinity-focus-zoom-no-tele-travel");
+    const inverse = (zoomT: number) => 1 / focusLabelDistanceM(0.5, zoom, zoomT)!;
+    expect(inverse(1)).toBeCloseTo(0.5 / 0.3, 12);
+    // The two rules disagree here, so switching between them at the solved station would make the label jump.
+    expect(inverse(0) / inverse(1)).toBeGreaterThan(1.2);
+    expect(inverse(1e-9)).toBeCloseTo(inverse(0), 6);
+    expect(inverse(0.25)).toBeCloseTo(0.75 * inverse(0) + 0.25 * inverse(1), 12);
+    // A zoom change that keeps the distance therefore moves the focus control gradually too.
+    expect(remapFocusAcrossZoom(0.5, zoom, 0, 1e-9)).toBeCloseTo(0.5, 6);
   });
 
   it("reads ∞ when the state focuses at or beyond infinity", () => {
