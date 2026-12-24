@@ -25,3 +25,10 @@ Patent: US 5,485,314, Fourth Embodiment / Table 4
 - The Abbe numbers agree either way; the partial dispersion differs (P_g,F 0.5887 for SF12, 0.5930 for J-SF2).
 - Axial colour at the paraxial focus, g from d: −0.079 → −0.071 mm at 28.8 mm and −0.205 → −0.179 mm at 77.6 mm; C and F move by 0.004 mm or less.
 - The patent has lens sections only and no aberration plots, so there is no figure to check the curve against. The label is a catalog equivalent; the production supplier stays unconfirmed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US5485314.pdf`, Embodiment 4, PDF pages 11-12.
+- The source tabulates all three infinity states. The focal lengths match (28.8 / 50 / 77.6 mm).
+- The zoom gaps after S5, S13 and S14 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

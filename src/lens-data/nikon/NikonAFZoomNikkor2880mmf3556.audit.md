@@ -102,3 +102,12 @@ vertices, iris, image plane and drawing paths are unchanged, and no state loses 
 This replaces the earlier conclusion that the Bf row cannot describe the stop. No MTF chart is held for this lens. As
 sensitivity only, 30 lp/mm S/T at 90% field and infinity changes .384/.246 → .546/.341 at 28.8 mm and .338/.231 →
 .543/.434 at 78 mm. Corner illumination changes .389 → .231 and .767 → .410.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JPA 1999030748-000000.pdf`, Example 1, PDF page 6.
+- The source tabulates all three infinity states. The focal lengths match (28.8 / 50 / 78 mm).
+- The zoom gap after S8 matches the print at every station.
+- The gap after S17 is the printed Bf at the middle and tele stations. At wide it is the solved 45.757 mm, 0.796 mm
+  short of the printed 46.553 mm, as the file records. The gap after S16 only places the auxiliary stop.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

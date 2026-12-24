@@ -31,3 +31,12 @@ Patent: US 6,320,698 B1, Example 3 / Table 3
 - Actual runtime limitation checked in the current material resolver: an ng-only source anchor does not override an otherwise compatible catalog curve; only complete C/F/g anchors or authored dPgF take the higher-priority branch. The retained source indices are evidence, not a claim that the current traced g channel honors them. Public analysis now states that limitation; no engine/catalog change, fake θ, or source-line duplication is added.
 - Corrected stale public iris-radius prose to the current derived wide-state 10.131041 mm, rather than the obsolete 11.2 mm literal. All source R/d, gap splits, source-only infinity control state, and the explicit patent-VR versus non-VR production correlation remain unchanged.
 - Actual verification: focused surface and image-circle audits pass all three candidates, zero undersized/skipped. Aperture audit clears all seven source stations after the S14 beam-floor correction; format-field checks reach at least 99% at all seven with zero unsolved. Native SVGs were inspected at nine focus/zoom controls per lens (27 views), zero renderer trims; the 35–70 source remains infinity-only despite repeated focus controls. Current resolver/catalog consistency passes; no engine, catalog, tolerance, or per-lens test changes.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US6320698.pdf`, Embodiment 3, PDF page 16.
+- The source tabulates both infinity states. The focal lengths match (36 / 68.5 mm).
+- The zoom gaps after S8 and S27 match the print at every station.
+- The gap after S16 is the printed spacing less a constant 1.500 mm.
+- The gap after S21 is the printed spacing less a constant 2.000 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

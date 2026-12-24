@@ -54,3 +54,11 @@ no duplicate assignee spelling in this batch requires consolidation.
 - Freshly checked all **15 physical glass/substrate positions plus the thin layer** against all 16 source d-line nd/vd rows. All source coordinates remain, including L6 νd 22.8 (the source's material condition), and the source Table 5/asphere and zoom data are untouched. Neither C/F/g nor θgF is tabulated; no spectral override is invented. Current compatible curves cover 15/16 media. The unnamed 1.55389/38.1 layer has no strict current catalog match and remains unresolved; the source does not identify its resin chemistry. L13 retains only the qualified production-correlated single-ED/APD inference and J-FKH1 proxy. Public L13 material wording is synchronized with that annotation.
 - At the adopted 13.0 mm S6A rim, sag is 1.465729038 mm, spherical departure −0.101379981 mm, and polynomial departure −0.061141123 mm; public values are synchronized. A larger 9.3 mm S8 curved-cap trial is rejected by the existing shared-gap rule: intrusion 5.328 mm into the 5.450 mm gap to S9 exceeds the unchanged 4.905 mm allowance. Retaining 8.8 mm preserves that pre-existing optical constraint while the land reaches the full source outer rim.
 - Actual final verification: focused surface and image-circle audits pass all three zooms plus the revised B2 35mm candidate (zero undersized/skipped). Aperture and format-field audits pass all 10 source stations; all reach at least 99% of the format corner with no unresolved field. Native SVGs were inspected at nine focus/zoom states per lens, zero renderer trims, with the hybrid compound connected. Source/cap-derived aspheric departures and current glass resolver/catalog consistency pass; no shared engine or tolerance change.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP_2003241093_A.pdf`, Example 2, PDF pages 4 and 6.
+- The source tabulates all three infinity states. The focal lengths match (25 / 50 / 82.5 mm).
+- The zoom gaps after S5, S18, S22 and S28 match the print at every station.
+- The gap after S13 is the printed spacing less a constant 0.800 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
