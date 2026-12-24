@@ -188,6 +188,6 @@ discontinued OHARA BSL7 to every digit, and G9's printed νd 26.553651 likewise 
 added to the catalog, because both would change how other lenses' labels resolve (Mamiya Sekor AF 55, Fujifilm XF 23,
 Olympus Zuiko 85-250, Panasonic Leica DG 15). The current exact rows S-BSL7, S-TIH14 and H-FK61 stand.
 
-## 2026-12-24 — G10 glass label wording
+## 2026-12-24 — G10 relabelled to LAK31
 
-- G10 (printed nd 1.696732, νd 56.42017) equals the catalog's discontinued Schott LAK31 row to the last digit. The label stays Unmatched, because a 2021 design is not assumed to use that glass, and now names the coincidence. The element still traces from its Abbe number.
+- G10 (printed nd 1.696732, νd 56.42017) equals the catalog's discontinued Schott LAK31 row to the last digit. The label changes from Unmatched to LAK31, as a catalog equivalent rather than a claim about the production glass; G7 (ADF455) follows the same rule for a discontinued glass. The element now traces C, F and g from that row instead of from its Abbe number. Paraxial C and F foci move from 13.4 and 28.4 µm to 14.1 and 29.1 µm behind d; Figure 2 reads 12 and 26 µm, so a 0.7 µm move does not decide for or against the glass. The patent index, Abbe number and geometry are unchanged.
