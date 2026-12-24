@@ -1,0 +1,15 @@
+# Audit and qualified scope
+
+Disposition: provisional representative patent-derived infinity recovery, with visible source/production/performance limitations; not verified exact factory production and not a high-quality corner claim. Preserve delivery hold. Parent may elect a stricter production-only gate and retain that hold without altering this artifact.
+
+Canonical model: RossTelecentric305mmf68.import.json and .data.ts. Original November triplet is immutable in original/deliverable. Optical values and inferred baseline plane are unchanged. New source-supported metadata: sodium-D reference; current-schema maxFNumber32 matching inherited list. Inferred: midpoint iris, 25 mm caps, image plane, format association. No finite focus, plates, mechanical mount reproduction, measured illumination or factory MTF claims.
+
+Receipts: canonical-parity.json; native-validation.json; independent-geometry.json; validation-summary.json; dense-independent.json; qa/roundtrip-results.json; scoped-regressions.log; strict-ts-final.log; reused-baseline/regression-followup-20261223.json. Empty strict-ts log indicates successful zero-diagnostic command; canonical export is also imported and asserted for equality. baseline receipts are explicitly not a newly rerun full suite.
+
+Source packet 1WCcrvieWxu-LuDqSXpHH0_-XA-Q7Ez0C was fully downloaded: 4218837 bytes, SHA256 6b637c24bbc5634bbd174c1ea9ad4f004cded125c6fb0882cf38df51c7a5e8ac; all 14 payload hashes and CRC passed. Includes actual original US1073950 PDF, worker visually inspected source pages 1–2. Original source https://patents.google.com/patent/US1073950A/en. Period maker catalog https://www.pacificrimcamera.com/rl/02488/02488.pdf. Catalog pages are actual recovered images; the illustrated 11-inch member is not a calibrated exact 12-inch factory section. Survivor auction URL supplied by parent was not personally retrievable in this pass and is not treated as geometric evidence.
+
+Original older tar 17DBUDOrBux27hu_B6BzO4yo2veSxoCC6: parent verified 7992538 bytes, SHA256 63d9133198fd30e5995bd7a474b87b4de345f4a26015b77d3c4a57eee1c729f7. Worker did not redownload this larger tar; the recovered exact triplet is checked against its declared archive hashes in original-triplet-receipt.json. No denied source transport was retried.
+
+Raw high-volume JSON is losslessly XZ compressed. RAW_FILES.json supplies raw and compressed SHA256/bytes. Decompress to original basename before running scripts. Scripts expect a repo symlink to the exact pinned LensVisualizer checkout and its installed dependencies; repo/dependencies are not bundled. Native runners use node --import ./repo/scripts/ts-js-specifier-hook-register.mjs. Independent geometry/replay are separate Python scalar/vector calculations. Browser runner uses local Chromium and localhost port 5388. No remote website import or tunnel.
+
+Do not mistake aperture-cell passage for illumination, MTF convergence for quality, historical database association for production certification, or a private checkpoint for delivery. No public changes.
