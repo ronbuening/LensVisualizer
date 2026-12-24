@@ -203,7 +203,7 @@ The values recalculated from the prescription are 0.1132, 0.643, 0.702, −50.5 
 
 The patent prints no iris and no diameters. The iris is placed 1 mm ahead of L14, fixed with group IV. That position is inferred from the astigmatism curves of Figs. 14 and 15, which the design follows best with the iris close to the front of group IV.
 
-The clear radii follow Fig. 13. The figure ends the curved rear surface of L2 at a height of 51 mm and draws a flat from there to the edge of the element at 53.6 mm. The facing surfaces of L10 and L11 are the exception. They would meet at a height of 18.3 mm, and the f/5.6 beam at 600 mm needs almost 18 mm there, so both curves end at 18 mm, with 0.15 mm of air left between them. Flats continue from there to the drawn edges of the two elements, at 20.7 and 18.9 mm.
+The clear radii follow Fig. 13. The figure ends the curved rear surface of L2 at a height of 51 mm and draws a short bevel from there to the edge of the element at 53.6 mm, which the model shows as an upright flat. The facing surfaces of L10 and L11 are the exception. They would meet at a height of 18.3 mm, and the f/5.6 beam at 600 mm needs almost 18 mm there, so both curves end at 18 mm, with 0.15 mm of air left between them. Flats continue from there to the drawn edges of the two elements, at 20.7 and 18.9 mm.
 
 The curves in Fig. 16 are drawn to an image height of 21.6 mm, the corner of a 35 mm frame. At full aperture the estimated geometric transmission in the corner is about 74% at 250 mm, 72% near 400 mm and 63% at 600 mm.
 
