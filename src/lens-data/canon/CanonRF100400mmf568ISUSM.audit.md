@@ -1,0 +1,45 @@
+# Canon RF100–400 F5.6–8 IS USM — provisional E1 powered optics
+
+Scope: reference d-line, infinity-only, signed 100.31/200/388 mm stations and a 201-control inferred cam. This is a production-associated patent representative, not a certified factory prescription, full retail device or exact 400 mm model. No unsigned rear plate, finite schedule, OIS displacement or calibrated retail diaphragm law is reconstructed. One canonical JSON/TS pair.
+
+## Sources and identity
+
+The complete original US20220214530A1 PDF is preserved in the source packet. Its E1 signed table and standard signed conic/asphere definition on PDF20/printed6 were visually inspected; PDF21 supplies the closest E2 comparison. All 20 source interfaces, 11 material bodies, fixed thicknesses, three variable-gap/BF anchor columns, two K=0 rows and ten higher-order coefficients are checked by source-integrity.py. No numerical correction or glass substitution was made. Signed source n_d/V_d convention is explicit in the original description.
+
+Canon Museum exact RF511 construction has 12 elements/9 groups. The patent's 11 powered elements/8 groups match the powered architecture; the additional apparently plane-parallel rear body in the OEM section is unsigned. It is omitted and not assigned glass, thickness or spacing. The source BF is the modeled powered system's air image-plane spacing, not a measured factory rear-register distance. This omission prevents claims of complete production optical equivalence.
+
+First/last powered vertices alone calibrate the 400×171 OEM raster. Parent's 18 approximate held-out axial picks give RMS1.230px. A separate worker contour comparison uses rows70/76/94/100,56 isolated dark-stroke observations, a fixed7px E1-based search window and common endpoint-only registration. E1 RMS1.15947px versus E2 2.41584px with their signed polynomial sag. Thick lines, nonblind local search and ~1px raster uncertainty limit discrimination. E2 is the closest same-architecture alternative but native100–350mm. E3 is70–300 with extra powered rear pair; E4 is100–350 with G3single and additional powered rear singlet; E5 is250–600 with different asphere placement; E6 is100–350 with seven units and extra rear optics. These count/range/placement screens and E1's quantitative comparison support the explicit PTP E1 association provisionally. No factory manufacturing identity is asserted.
+
+Source packet1VbTRb0jST-KTpZg3i7fKCGbr_v8on1Zw:1135306bytes,SHA63969c0df4ff6d76549ba3f7ffb1ba0dac7810c6272d79b4d1fe3a2e1a60041b; CRC and all8payload hashes verified. Original maker links and parent preliminary registration are preserved in source-SourceAudit.md. Grant US12372764B2 HTML was inspected to check a motion-description conflict; no grant PDF pixels or substitute numerical table are claimed.
+
+## Signed optics and cam
+
+Calculated EFL is100.309957/199.971108/387.837524mm; source labels100.31/200/388 remain unchanged. Calculated BF48.257500/75.664566/110.243079mm versus signed48.26/75.67/110.31. The retained offsets are−2.500/−5.434/−66.921µm. Source f/5.77/7.17/8.24 and irisS9,0.6mm beforeS10, remain unchanged. No stretch to marketed100/400/f5.6/8, and no performance-driven refocus.
+
+The patent requires G2 fixed during zoom. D8+D13+D17+BF is120.06/120.06/120.07mm at the signed stations. The inferred cam uses shape-preserving D5/D8/D13, interpolates this rounding-limited fixed-G2 sum, and solves D17 while retaining the interpolated signed focus residual. Largest departure from unconstrained PCHIP D17 is.305678mm; minimumD17 is2.07mm. Signed anchors remain exact. G2's position relative film varies only.010mm, matching the printed station rounding. This is an inferred continuous motion, not a recovered retail cam.
+
+IMPORTANT SOURCE CONFLICT: application paragraph0050 and grant HTML say the G4–G5 separation widens, but both signed E1 tables narrow D17 from18.95 to2.07mm. No correction to either statement is silently asserted. The detailed numerical prescription controls this representative; it is not a claim that the prose or factory motion is reproduced exactly. Other source group relations and fixed-G2 constraint are respected. G5 is identified as the focus unit; no numerical finite schedule was provided, so finite focus is disabled.
+
+## Apertures and physical geometry
+
+All clear radii are explicit estimates from the low-resolution OEM/source outlines, not signed dimensions. Front caps25.5/25.5/23.5/23.5/23.5mm; G2caps13mm; G3positive caps13.5 and negative caps12.5; remaining caps10.5mm. They were selected before the optical sweep and not changed to erase vignetting. The true iris station is signed; opening is derived by the normal source f-number contract. No guard override, powered-row edits, field crop or runtime rim trimming. The unsigned OEM plate remains absent.
+
+All201cam nodes×1001radial samples/interface have positive material edges and air separations: minimumglass.653404mm,minimumair.150mm,maximumslope27.33847degrees. Max renderer trim0. The 1025-position axial sweep traces9225/9225paths; minimum non-stop axial clearance.371755mm. Peak retained paraxial residual66.9214µm occurs at tele. No source anchor is silently brought to zero focus.
+
+## Rays, MTF and retained failure classifications
+
+33zoom samples×axis/half/full native36×24corner×nativeopen/f11 yield198chief cases,39204sampled paths. All198chiefs and all on-axis cells pass. Native classifications are36332passed,2650clipped and222failed/noBracket. The222failed statuses are retained verbatim, not relabeled as a native zero-failure result. Independent analytic sphere/conic/polynomial normals plus vectorSnell reproduce every36332accepted ray with0mismatch (maxposition1.29e−13mm,maxdirection4.92e−15). Every native rejection is independently first-outside an estimated clear cap; specifically all222native failed launches are outside S1's clear aperture, with no unexplained transmitting ray lost. The finite-aperture bracket miss is distinguished from an in-beam failure. First-cap counts and raw launches are preserved; these are modeled clipping statements, not measurements of factory illumination.
+
+An initial f8 diagnostic exceeded the source tele openingf8.24 and was rejected as an invalid test request. Final stopped tests usef11. That initial dataset is retained as a clearly labeled non-release diagnostic; no source aperture changed. All source-open tests remain at their actual signed/interpolated f-numbers.
+
+Reference MTF at9zoom positions,nativeopen/f11,axis/half/actual21.64mm edge:54/54fields converge through40lp/mm,maxgrid64 under normal256cap,zero failed in-beam cells andzero unknown flux. The source imageheight21.64 and native geometric corner21.633308 are separately retained. Source half-angle diagnostics12.17/6.17/3.19degrees produce chiefs at22.2326/22.2961/22.1411mm because of distortion; these are outside the nominal21.64mm imageheight, not an extra retail-format claim. Raw source-angle clipping/bracket statuses are diagnostic and not an assertion of unobstructed full pupils beyond the frame. No digital distortion correction is modeled. Published source/factory MTF curves were not independently digitized as fitting targets.
+
+Photopic support is UNAVAILABLE: high-Vd glasses lack partial-dispersion data. No inferred material curve or source-specific melt was supplied to bypass this guard. The qualified performance scope is the signed reference wavelength only; no polychromatic/factory MTF parity claim.
+
+## Current software and custody
+
+Optical sweeps and actual Builder used baseacbe2e51497adc99df42adc1015faeb479ee6292. Latest fetched mainf0cce2d1735d16d625fe39e44b1d750d949454d1 adds only manufacturer-story content and an ArticleTOC test. Git object equality verifies unchanged optics/types/Builder/native-data/dependency trees. A separate detached current-head checkout was used for fresh native validation, strictTS and13scoped suites950tests, allPASS. Fullproject suiteNOT_RUN. No tracked file in either checkout was edited; local node_modules symlink only. Actual public Builder1440/390 imports, disabled finite focus, zoom0→1→.995→0, apertureoperation, exactJSONexport/reload PASS; its served code is byte-identical to current head. The compatibility receipt preserves the distinction rather than pretending all raw sweeps were rerun at the new commit.
+
+Fresh18openPRs/all657changedpaths have no exact candidate. No matching main native prescription or scaled/reversed radius sequence in202availablelocalZIPs; source-signature scanner covers1388mainnativefiles and preserves1802dynamic-definition limitations. Exact Drivepatent search found no older model; parent historical search also found no prior exact reference. Generic remote custody outside the available inventory is not exhaustively cleared; no absolute novelty proof or unproven RF/EF alias. Existing EF100–400 variants and RF100–500 are distinct.
+
+Private owner-only staging only. Parent controls final eligibility/count and integration groups. No delivery before9a.m.Eastern, no public commit/PR/push/merge/deploy or sharing change. Existing source/earlier archives remain untouched.
