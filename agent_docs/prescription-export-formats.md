@@ -145,7 +145,7 @@ A list of OSLO commands. Surface 0 is the object; `NXT` ends each surface.
 // Source: …                      comment
 LEN NEW "NIKON NIKKOR Z 50mm f/1.2 S" 51.289 36     name, focal length, image surface number
 EBR 20.849                        radius of the axial beam at surface 1
-ANG 24                            half field in degrees
+ANG 24                            half field in degrees; OBH, the object's height, for a finite object
 DES "Surface & Stop"
 UNI 1.0                           millimetres per unit
 WV 0.5875618 0.4861327 0.6562725  micrometres, primary first
@@ -170,6 +170,8 @@ END 36
   `ASi` multiplying r^i. `n` is the highest `i`.
 - `EBR` is not the entrance pupil. The two agree for an object at infinity; closer, the beam's height at surface 1 comes
   from the ray that leaves the axial object point and meets the stop's rim.
+- `ANG` is defined for an object at infinity. For a finite one write `OBH`, the object's height in mm: the distance to
+  surface 1 times the tangent of the half field, since our field angle is measured from the first vertex.
 - An object distance of 1e8 units or more is infinite.
 - OSLO EDU opens at most 10 surfaces.
 
@@ -192,8 +194,9 @@ with only the asphere columns the lens uses. A cell or comment that holds a comm
 | --- | --- |
 | Geometry, conics, even aspheres, stop, clear radii in all three | Read back by optiland and ray-traced over the catalog |
 | OSLO `ASR`, `ARA`, `GLA MOD` | Same, and the OSLO Program Reference, pp. 72–74 |
-| OSLO `EBR` at surface 1, infinity from 1e8 | optiland's reader and writer, which cite the Program Reference, p. 120, and the Optics Reference, p. 151; read back at close focus |
-| OSLO `ANG` for a finite object | Written as the same half field; no manual page checked |
+| OSLO `EBR` at surface 1, for finite objects too | OSLO Program Reference, pp. 26 and 120; read back at close focus |
+| OSLO `ANG` for infinite and `OBH` for finite objects | OSLO Program Reference, p. 121; `OBH` in optiland's sample `cox3_07.len` |
+| OSLO infinity from 1e8 | OSLO Optics Reference, p. 151, as cited by optiland's reader |
 | OSLO `//` comments | First line of saved files, and a source comment in optiland's sample `cox3_07.len` |
 | Zemax `NOTE 0`, `NOTE 4`, `ENVD 20 1 0` | Genuine files in ray-optics 0.9.8, `zemax/tests/`: `US05831776-1.zmx`, `354710-C-Zemax(ZMX).zmx` and `HoO-V2C18Ex27.zmx` |
 | Zemax `XASPHERE`, `XOSPHERE` powers | ZEMAX manual (2011), p. 298, and OpticStudio 2025 help; `XDAT` line layout from a genuine file with another surface type |

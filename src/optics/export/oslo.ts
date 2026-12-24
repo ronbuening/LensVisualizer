@@ -26,7 +26,6 @@ export function writeOslo(model: ExportModel, notes: readonly ExportNote[]): str
   const imageNumber = model.surfaces.length + 1;
   const wavelengths = `WV ${model.wavelengthsNm.slice(0, WAVELENGTHS).map(micronText).join(" ")}`;
   const { names } = glassTable(model.surfaces);
-  const fields = writtenFieldsDeg(model);
   return fileText([
     "// OSLO 6.1 0 0 0",
     ...headerLines(model, notes).flatMap((line) =>
@@ -34,7 +33,7 @@ export function writeOslo(model: ExportModel, notes: readonly ExportNote[]): str
     ),
     `LEN NEW "${asciiText(model.name).replace(/["\\]/g, "")}" ${num(model.focalLengthMm)} ${imageNumber}`,
     `EBR ${num(beamRadius(model))}`,
-    `ANG ${num(fields[fields.length - 1])}`,
+    fieldLine(model),
     'DES "Surface & Stop"',
     "UNI 1.0",
     // GLA MOD reads its indices against the wavelengths already set.
@@ -58,6 +57,17 @@ function beamRadius({ request, objectDistanceMm }: ExportModel): number {
   const { state, stopSemiDiameterMm: stopSD } = request;
   const slopePerHeight = objectDistanceMm === null ? 0 : 1 / objectDistanceMm;
   return axialFanSemiDiameter(state, { stopSD, slopePerHeight }) ?? entrancePupil(state, { stopSD }).epSD;
+}
+
+/**
+ * OSLO states the field as an angle for an object at infinity and as the object's height for one at a finite distance.
+ * The height is taken from the first vertex, where this site measures the field angle of a finite object.
+ */
+function fieldLine(model: ExportModel): string {
+  const angleDeg = writtenFieldsDeg(model).at(-1)!;
+  if (model.objectDistanceMm === null) return `ANG ${num(angleDeg)}`;
+  // eslint-disable-next-line no-restricted-syntax -- height of an object point, not a field launch
+  return `OBH ${num(model.objectDistanceMm * Math.tan((angleDeg * Math.PI) / 180))}`;
 }
 
 function lensSurface(surface: ExportSurface, glass: string | null): string[] {

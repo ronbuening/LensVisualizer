@@ -30,6 +30,7 @@ from optiland.materials import IdealMaterial  # noqa: E402
 from optiland.rays import RealRays  # noqa: E402
 
 D_LINE_NM = 587.5618
+MAX_FIELD_DEG = 89
 # Lengths in mm; the pupil and the focal length as a share of their own size.
 LIMITS = {
     "image_mm": 1e-6,
@@ -39,6 +40,7 @@ LIMITS = {
     "object_mm": 1e-9,
     "pupil_share": 1e-6,
     "focal_share": 1e-6,
+    "field_share": 1e-6,
 }
 CSV_LIMITS = {"value": 0.0, "index": 1e-8}
 
@@ -152,6 +154,11 @@ def compare(optic, tables, ref, kind):
         # optiland gives an inverted pupil, which some macro lenses have at close focus, a negative diameter.
         worst["pupil_share"] = share(abs(scalar(optic.paraxial.EPD())), ref["entrancePupilDiameterMm"])
         worst["focal_share"] = share(scalar(optic.paraxial.f2()), ref["focalLengthMm"])
+    # Zemax and CODE V state the outer field as an angle; OSLO states a finite object's height.
+    field = min(ref["halfFieldDeg"], MAX_FIELD_DEG)
+    if kind == "len" and distance is not None:
+        field = distance * math.tan(math.radians(field))
+    worst["field_share"] = share(float(np.max(np.abs(np.asarray(optic.fields.y_fields)))), field)
     rays = ref["raysD" if kind == "zmx" else "rays"]
     if rays:
         columns = np.array([r["origin"] + r["direction"] for r in rays]).T

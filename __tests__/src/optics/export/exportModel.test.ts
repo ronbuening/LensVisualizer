@@ -123,6 +123,17 @@ describe("export model", () => {
       expect(at(certified(480, "first-surface"), 0.5).notes).toEqual(["estimated-object-distance"]);
     });
 
+    // OSLO Program Reference, p. 121: the field angle is for infinite conjugates, the object height for finite ones.
+    it("turns OSLO's field from an angle into the height of the object", () => {
+      const [far, near] = [0, 1].map((focusT) =>
+        exportedLines(requestAt(certified(480, "first-surface"), { focusT }), "oslo"),
+      );
+      const angle = valueOf(far, "ANG");
+      expect(far.some((line) => line.startsWith("OBH"))).toBe(false);
+      expect(near.some((line) => line.startsWith("ANG"))).toBe(false);
+      expect((Math.atan(valueOf(near, "OBH") / 480) * 180) / Math.PI).toBeCloseTo(angle, 10);
+    });
+
     it("is otherwise the focus slider's, with a note", () => {
       const file = singletFile({ gaps: {}, focus: { closeFocusM: 0.5 } });
       file.surfaces[2] = { ...file.surfaces[2], d: 47 };
