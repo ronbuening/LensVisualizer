@@ -148,3 +148,12 @@ off-axis cells at either illustrative radius. The existing transcription supplie
 | 50% of gap after S39 | 16.19 / 16.19 | 16.68 / 17.49 | 0.0 / 0.0 |
 | 50% of gap after S45 | 14.60 / 14.60 | 15.04 / 15.77 | 0.0 / 0.0 |
 | 50% of gap after S55 | 3.33 / 17.15 | 17.21 / 18.04 | 0.0 / 0.0 |
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/WO2019131993A1.pdf`, Table 8, PDF pages 59 and 62.
+- The source tabulates all three infinity states. The focal lengths match (183.6 / 300 / 392 mm).
+- The zoom gap after S23 matches the print at every station.
+- The spacings are in Table 9. The gap after S15 is D1 (2.000 / 26.918 / 35.309 mm) plus a constant 0.100 mm, and the
+  gap after S28 is D3 (9.648 / 8.208 / 17.235 mm) plus a constant 2.600 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
