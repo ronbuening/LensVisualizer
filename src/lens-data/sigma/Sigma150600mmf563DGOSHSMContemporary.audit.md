@@ -70,6 +70,10 @@ The 150-600mm Sports has 24 elements in 16 groups and comes from a different app
 - **Product link.** The earlier text called the example a related variant and Example 8 an equal alternative. Sigma's section separates the two clearly, and the link is now stated as strong.
 - **Catalog data.** The patent's printed focal lengths and f-numbers are recorded separately from the marketed 150–600 mm at f/5–6.3. The printed 21.63 mm image height gives the 43.26 mm image circle. Sigma's page supplies the mounts, closest focus, blade count and smallest aperture.
 
+2026-12-24 final review:
+
+- The f-number list starts at the printed f/5.15 in place of the marketed f/5. The file no longer names one origin for every clear radius, because S12 and S13 are held clear of each other.
+
 ## Remaining Questions
 
 - Sigma has not published the production radii, spacings, clear apertures or glass types.

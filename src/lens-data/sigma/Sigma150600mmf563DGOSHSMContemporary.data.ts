@@ -50,7 +50,6 @@ const LENS_DATA = {
     patentYear: 2016,
     authors: ["Noriyuki Ogasawara", "Kenta Fujita"],
     assignees: ["Sigma Corporation"],
-    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -580,7 +579,7 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { fStops: [5, 5.6, 6.3, 8, 11, 16, 22], maxFNumber: 22, blades: 9, bladeRoundedness: 1 },
+  aperture: { fStops: [5.15, 5.6, 6.3, 8, 11, 16, 22], maxFNumber: 22, blades: 9, bladeRoundedness: 1 },
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "5" },
     { text: "G2a", fromSurface: "6", toSurface: "10" },
