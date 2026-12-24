@@ -1,36 +1,46 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * ╔══════════════════════════════════════════════════════════════════════╗
- * ║ LENS DATA — Steinheil Cassar Series 0 50mm f/3.5 — E1 representative ║
- * ╠══════════════════════════════════════════════════════════════════════╣
- * ║ Exported from Build your own lens. Verify data and provenance.       ║
- * ╚══════════════════════════════════════════════════════════════════════╝
+ * STEINHEIL CASSAR 50mm f/3.5
+ *
+ * Source: DE 434759 C, "Wechsellinse" (interchangeable lens), Firma C. A. Steinheil Söhne in München, patented from
+ * 19 December 1924 and issued 29 September 1926. No inventor is printed. The model is Example 1 (Beispiel 1, p. 2,
+ * Abb. 1), three air-spaced elements.
+ *
+ * Scale: the patent prints Example 1 for a focal length of 100 mm and an opening of 28.5 mm. Every radius, thickness,
+ * air space and clear radius here is half the patent value. The focal length traces to 50.03 mm at f/3.51.
+ *
+ * Production lens: the design is probably of the Cassar f/3.5 family. The patent calls Example 1 a three-lens
+ * anastigmat of known type, and the 1933 Burke & James catalogue lists the Steinheil Cassar as three uncemented
+ * elements at f/3.5, with 5 cm among its sizes. The patent never names the Cassar, however, and no source ties its
+ * numbers to the 50 mm lens. The 50 mm size is this page's own scaling.
+ *
+ * Indices: the patent prints ND (sodium D) and NG′ (hydrogen G′, 434 nm) and no Abbe number. The model traces the D
+ * line only. The NG′ values are kept in the glass labels.
+ *
+ * Not printed in the patent:
+ * - The image plane. The last gap is the calculated paraxial back focus at the D line, 41.980 mm.
+ * - The iris. It is placed in the middle of the second air space (5.175 mm), and its radius follows from f/3.51.
+ * - The clear radii. They are measured on Abb. 1, which gives 14.9, 12.2 and 13.2 mm for the three elements at 100 mm.
+ * - The field. The image circle is the 45.8 mm diagonal of the 1 × 1½ inch plate that the catalogue lists for the 5 cm
+ *   f/3.5 Cassar.
+ * - Focus. The patent gives infinity only and names no focusing group.
  */
-
 const LENS_DATA = {
   schema: 2,
-  key: "steinheil-cassar-series-0-50mm-de434759-e1",
+  key: "steinheil-cassar-50mm-f35",
   maker: "Steinheil",
-  name: "Steinheil Cassar Series 0 50mm f/3.5 — E1 representative",
-  subtitle: "Provisional half-scale patent infinity model; exact nD, independent signed Gprime replay, estimated iris/rims",
+  name: "STEINHEIL CASSAR 50mm f/3.5",
+  subtitle: "DE 434759 C, Example 1 — Steinheil; probably of the Cassar f/3.5 family",
+  visible: true,
 
   catalog: {
-    imageCircleMm: 45.79050119839266,
-    specs: [
-      "3 uncemented source elements; DE434759C Example1 half-scale inferred",
-      "Historical1933 5cmf3.5 Series0 plate1x1.5inch; exact factory scale and powered section unproven",
-      "No signed Abbe, stop, rims or BF; nativeD only, Gprime exact values retained in audit",
-      "Iris fraction0.5 of rear air gap inferred, not factory stop",
-      "Infinity only; no signed finite focus",
-      "Iris at rear-gap midpoint is a neutral inference;20/80percent sensitivities preserved, not factory geometry",
-      "Historical full plate circle tested with strong edge vignetting and weak tangential contrast retained",
-      "Native model is D-reference only; exact signed Gprime replay separate, Cauchy V estimates not source-Abbe",
-    ],
+    imageCircleMm: 45.8,
+    specs: ["3 ELEMENTS / 3 GROUPS", "ALL SPHERICAL", "DESIGN f = 100 mm (SCALED 0.5× TO 50 mm)", "DESIGN F/3.51"],
     elementCount: 3,
     groupCount: 3,
     focalLengthMm: { marketing: 50, design: 50 },
-    fNumber: { marketing: 3.5, design: 3.5 },
+    fNumber: { marketing: 3.5, design: 3.51 },
   },
 
   source: {
@@ -38,7 +48,7 @@ const LENS_DATA = {
     example: { label: "Example 1", id: "1" },
     patentYear: 1926,
     authors: [],
-    assignees: ["Optische Werke C. A. Steinheil Söhne GmbH"],
+    assignees: ["C. A. Steinheil Söhne"],
     sdSource: "figure-measured",
   },
 
@@ -46,48 +56,53 @@ const LENS_DATA = {
     {
       id: 1,
       name: "L1",
-      label: "Native D index; signed Gprime retained in evidence",
-      type: "Spherical",
+      label: "Element 1",
+      type: "Biconvex Positive",
       nd: 1.6094,
       indexReference: "D",
-      indexReferenceNote: "Source signs nD and nGprime (434.05nm), no Abbe. No named glass or interpolated dispersion asserted.",
-      glass: "Unmatched (historical nD/nGprime only; no Abbe published)",
+      focalLengthMm: 28.98,
+      glass: "Unmatched (nD 1.6094, nG′ 1.6226; no Abbe number printed)",
+      role: "Front positive element, with most of its power on the front face",
     },
     {
       id: 2,
       name: "L2",
-      label: "Native D index; signed Gprime retained in evidence",
-      type: "Spherical",
+      label: "Element 2",
+      type: "Biconcave Negative",
       nd: 1.6138,
       indexReference: "D",
-      indexReferenceNote: "Source signs nD and nGprime (434.05nm), no Abbe. No named glass or interpolated dispersion asserted.",
-      glass: "Unmatched (historical nD/nGprime only; no Abbe published)",
+      focalLengthMm: -17.19,
+      glass: "Unmatched (nD 1.6138, nG′ 1.6358; no Abbe number printed)",
+      role: "Negative element in the more dispersive glass; the patent's exchangeable lens",
     },
     {
       id: 3,
       name: "L3",
-      label: "Native D index; signed Gprime retained in evidence",
-      type: "Spherical",
+      label: "Element 3",
+      type: "Biconvex Positive",
       nd: 1.6094,
       indexReference: "D",
-      indexReferenceNote: "Source signs nD and nGprime (434.05nm), no Abbe. No named glass or interpolated dispersion asserted.",
-      glass: "Unmatched (historical nD/nGprime only; no Abbe published)",
+      focalLengthMm: 27.89,
+      glass: "Unmatched (nD 1.6094, nG′ 1.6226; no Abbe number printed)",
+      role: "Rear positive element with a nearly flat front face, in the same glass as L1",
     },
   ],
+
   surfaces: [
-    { label: "1", R: 20.34, d: 3, sd: 7.4, medium: 1 },
-    { label: "2", R: -126.45, d: 4.77, sd: 7.4 },
+    { label: "1", R: 20.34, d: 3, sd: 7.45, medium: 1 },
+    { label: "2", R: -126.45, d: 4.77, sd: 7.45 },
     { label: "3", R: -21.77, d: 1, sd: 6.1, medium: 2 },
     { label: "4", R: 20.835, d: 2.5875, sd: 6.1 },
     { label: "STO", R: "flat", d: 2.5875 },
     { label: "5", R: 206.6, d: 3, sd: 6.6, medium: 3 },
-    { label: "6", R: -18.42, d: 41.98021726801367, sd: 6.6 },
+    { label: "6", R: -18.42, d: 41.980218, sd: 6.6 },
   ],
 
-  focus: { closeFocusM: 1000000000000000, description: "Infinity only. Source has no signed finite schedule." },
-
-  aperture: { nominalFNumber: 3.5, fStops: [3.5, 4, 5.6, 8, 11, 16], maxFNumber: 16 },
-
+  focus: {
+    closeFocusM: 1e15,
+    description: "Infinity focus only; the patent gives no close-focus data.",
+  },
+  aperture: { nominalFNumber: 3.51, fStops: [3.51, 4, 5.6, 8, 11, 16] },
   layout: { yScFill: 0.43 },
 } satisfies LensDataV2Input;
 

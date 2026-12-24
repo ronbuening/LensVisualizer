@@ -1,35 +1,115 @@
-# Steinheil Cassar Series 0 50mm f/3.5 — provisional E1 infinity representative
+# STEINHEIL CASSAR 50mm f/3.5
 
-This model is a provisional production-associated half-scale transcription of DE434759C Example1, not a verified factory prescription. The1933 Burke & James original catalog p30/PDF17 identifies Cassar Series0, three uncemented elements,5cm f/3.5 and a1×1.5inch plate. Exact Example1 attribution is from Photons to Photos; the catalog establishes the named product family/specifications, not literal radii or an exact manufacturing section. Example2 is a deliberate color-correction variant and is not substituted.
+## Patent Reference and Design Identification
 
-## Signed material and dimensional evidence
+**Patent:** DE 434759 C (Reichspatentamt, Patentschrift Nr. 434759, Klasse 42h, Gruppe 4)\
+**Filed:** December 19, 1924 (patented in the German Reich from that date)\
+**Published:** September 29, 1926\
+**Inventor:** None printed\
+**Assignee:** C. A. Steinheil Söhne (printed "Firma C. A. Steinheil Söhne in München")\
+**Title:** _Wechsellinse_ (interchangeable lens)\
+**Example details:** Beispiel 1, table on p. 2, section in Abb. 1. Printed for a focal length of 100 mm; all lengths in the model are multiplied by 0.5.
 
-The original three patent scans and period catalog page were materialized from source checkpoint1vN4KBDC2qPVA7RnzDgmHXJd8oxFMPXjK,769164bytes SHA2569443840212c5a31a788d0bfce4657a0553bb2d472761b586b59f46be731a103a. ZIP CRC/all8 payload hashes pass. Actual original page2 table and page3 figure, plus rendered catalog page, were visually inspected; all six source radii/thickness/spacing rows remain literal before uniform0.5 scaling. There is no powered-surface correction or independent image-plane refocus.
+The patent is about changing the character of an objective by exchanging one of its lenses. A portrait photographer who finds an anastigmat too sharp could swap a single element and get a softer image without adding glass. Example 1 is the ordinary sharp objective, and the patent describes it as "ein dreilinsiger Anastigmat von bekanntem Typus", a three-lens anastigmat of known type. Example 2 differs only in its negative lens, which softens the image.
 
-Source signs sodium nD and Gprime434.05nm only, no Abbe number and no named glass. Canonical elements retain exact nD1.6094/1.6138/1.6094, `indexReference:D`, no authored vd and explicit unmatched historical-glass notes. Exact Gprime1.6226/1.6358/1.6226 is retained in source/evidence and independently replayed, not misidentified as the modern435.8nm g line. Cauchy two-point fitted V58.7053/35.4775 is a labeled extrapolation diagnostic only; it is not signed Abbe or catalog glass and is not fed back into the canonical model. Native polychromatic color/MTF is therefore not asserted.
+Example 1 is used here because it is the normal, sharply drawing lens.
 
-Half-scale is inferred from the5cm named product; the original is normalized100mm. Scaled D EFL50.032141mm and derived BFL41.980217mm; Gprime EFL49.933210mm/BFL41.886962mm. BF is calculated because the source does not sign a sensor plane. The circle45.79050mm is the diagonal of the period catalog's1×1.5inch plate, not a modern-format label or a manufactured image-circle measurement.
+### Link to the Cassar
 
-## Source axial/color replay
+The design is probably of the Cassar f/3.5 family. The evidence is circumstantial:
 
-The original table's28.5 and19 entries are reproduced as entrance diameters, not literal ray heights. In normalized100mm units, independent D/Gprime replay at h14.25 gives LSA+.21556/+.60593mm versus printed+.17/+.60; differential color+.20386 versus+.22. At h9.5 it gives−.33220/−.19797 versus−.35/−.18, differential−.05228 versus−.04. Axial Gprime−D BFL−.18651mm versus printed−.21. These residuals are retained, not forced away. The half-scale exact-index current-engine sphere replay agrees with the independent Snell calculation to4.27e−14mm for both source wavelengths and both ray heights. The Gprime engine check is an isolated numeric-index geometric fixture, never exported as a D-line authored model.
+1. The patent belongs to Steinheil and calls the example a known type, so it describes a lens form already in use in 1924.
+2. The Burke & James catalogue of 1933 lists the "Steinheil Triplet-Anastigmat Cassar, Series 0" as three uncemented elements. The sizes from 5 cm to 30 cm are rated f/3.5. Example 1 has the same construction and a printed opening of 28.5 mm at 100 mm, or f/3.51.
+3. The Science Museum in London holds a 120 mm f/3.5 Steinheil "Cassar" made in Munich around 1924, the year the patent was filed.
 
-## Iris and clear-aperture estimates
+The limits matter as much. The patent never names the Cassar. It prints a 100 mm lens, a size the 1933 catalogue does not list. No source ties its numbers to the 50 mm lens, and no Steinheil section drawing was found to compare. The 50 mm size is this page's own scaling, chosen because the catalogue includes a 5 cm f/3.5 Cassar. The real 5 cm lens may have had different curves and glasses.
 
-No iris location or rims are signed. Source Figure1 endpoint and height measurements imply half-scale clear radii about7.37/6.05/6.54mm for the three lenses; conservative rounded estimates7.4/6.1/6.6mm are used and explicitly remain uncertain. No radii were enlarged to force field coverage. Iris fraction20/50/80% of the5.175mm rear air gap was tested at unchanged f/3.5. The first two positions pass the catalog-corner chief;80% clips it with the figure rims. The midpoint is retained as a neutral inferred triplet estimate, not a fitted factory stop or optimized field performance. It lies2.5875mm after S4, z11.3575mm from S1; paraxial iris radius5.704904mm gives native f/3.5. Other positions remain sensitivity inputs.
+## Optical Architecture
 
-Geometry is positive under default guards, maximum rim angle21.335°, minimum glass thickness1.0mm, minimum sampled nonzero air separation1.791245mm, automatic trim zero. No slope/gap/clearance override. Tested analysis aperture range3.5–16 is not claimed as the factory's minimum aperture. No finite-focus schedule is supplied; focus stays disabled.
+The lens is a positive–negative–positive triplet with three air-spaced elements in three groups. All surfaces are spherical and nothing is cemented. The glass and air spaces add up to 16.9 mm from the first surface to the last, about a third of the focal length.
 
-## Native plate field and performance
+The two outer lenses are close in power, with focal lengths of +28.98 mm and +27.89 mm, and are made of the same glass. The negative lens between them has a focal length of −17.19 mm. Because light meets the negative lens at a lower height, it can balance the color and field curvature of the outer pair and still leave the whole lens strongly positive. The Petzval radius is 121 mm, or 2.4 times the focal length.
 
-Native plate radius22.895mm is tested without trimming it to a smaller still-camera field. For midpoint iris, sampled on-axis paths pass198/198 at f/3.5 and f/8. Half-field passes150/198 wide open and198/198 at f/8; corner passes63/198 and119/198 respectively, with chief passing. First clipping is mainly S1, then rear S5/S6. Some uncapped extensions fail a later bracket, but the independent tracer finds a prior physical cap for every rejected launch. These are stop-grid path counts, not measured pupil area or illumination.
+The front air space is slightly the smaller of the two, at 4.77 mm against 5.175 mm. The patent shows no diaphragm. The model places the iris in the middle of the second air space, 2.59 mm behind the negative lens. That position is inferred.
 
-Across all three iris sensitivities,2777 accepted rays independently agree to2.18e−14mm final position and7.78e−16 direction; all787 rejected paths meet a cap first. No accepted ray is waived. Primary-midpoint nine reference-D MTF fields at0/half/full plate radius and f/3.5,f/8,f/16 converge by128 with unknown flux zero. On-axis10/30lpmm is roughly.843/.199 at f/3.5 and.932/.782 at f/8. Corner tangential contrast is weak: approximately.091/.019 wide open and.062/.007 at f/8. Substantial vignetting, field curvature/astigmatism and poor flat-plane edge contrast remain in the model. The catalog's qualitative advertising is not treated as measured MTF, and no factory MTF equality or modern image-quality promise is made.
+## Element-by-Element Analysis
 
-## Qualification and validation scope
+The patent prints an index for the sodium D line and one for the hydrogen G′ line (434 nm). It prints no Abbe number, so none is given below.
 
-Provisional infinity-only D-reference patent-associated representative; not exact factory scale, iris, rim, glass composition, mount, finite mechanics or polychromatic performance. This scope preserves the historical optical behavior rather than tuning a sharper lens. Source-original and sensitivity evidence remain included.
+### L1 — Biconvex Positive
 
-Current pinned main acbe2e51497adc99df42adc1015faeb479ee6292, strict canonical TS/JSON parity, native geometry, independent D/Gprime source replay and accepted-vector replay are recorded. Actual Desktop1440/Compact390 Lens Builder import, aperture operation, exact JSON export and reload pass; no zoom control and infinity-only focus disabled. Focused current regression result is in scoped-regressions.log; no new full-project suite is claimed.
+nD = 1.6094, nG′ = 1.6226. Glass: unmatched. f = +28.98 mm.
 
-Exact current main/registry/open PR/visible patent history checks show no model. Complete3708-entry Checkpoints listing finds only today's source packet;202 accessible local archive member-path checks find no Cassar. Older generic remote delivery contents are not exhaustively reconciled, so do not claim absolute historical novelty. No copied competitor model, public code changes, commit/PR/merge/deployment or package delivery. Owner-only checkpoint, delivery hold active.
+The front lens carries most of its power on its first face (R = +20.34 mm). The rear face is very weak (R = −126.45 mm), and Abb. 1 draws it as a straight line. This is the largest lens, with a clear radius of 7.45 mm.
+
+### L2 — Biconcave Negative
+
+nD = 1.6138, nG′ = 1.6358. Glass: unmatched, the more dispersive of the two glasses. f = −17.19 mm.
+
+L2 has almost equal curves on both sides (R = −21.77 and +20.835 mm) and is only 1 mm thick at the center. It balances the color and spherical aberration of the two positive lenses. It is also the lens the patent exchanges. Example 2 gives it slightly different curves and a glass with less dispersion, and leaves L1, L3 and both air spaces as they are.
+
+### L3 — Biconvex Positive
+
+nD = 1.6094, nG′ = 1.6226. Glass: unmatched, the same as L1. f = +27.89 mm.
+
+The rear lens reverses the shape of L1. Its front face is nearly flat (R = +206.6 mm), and about nine tenths of its power is on the rear face (R = −18.42 mm).
+
+## Glass Identification and Selection
+
+| Element         |     nD |    nG′ | (nG′ − nD) / (nD − 1) |
+| --------------- | -----: | -----: | --------------------: |
+| L1, L3          | 1.6094 | 1.6226 |                0.0217 |
+| L2              | 1.6138 | 1.6358 |                0.0358 |
+| L2 in Example 2 | 1.6142 | 1.6340 |                0.0322 |
+
+The last column is a relative dispersion between the two printed lines. It is not the reciprocal of the Abbe number.
+
+The two glasses have nearly the same index and differ mainly in dispersion. The patent names no glass types, and no glass in the site's catalog agrees with either pair at both lines. The nearest are SK3, a dense barium crown, whose indices are 0.0007 lower than those of L1 and L3, and F3, a flint, whose indices are 0.0010 lower than those of L2. These show the type of glass only.
+
+The model traces the D line alone and shows no color error. The patent's own table, below, gives an idea of the color correction.
+
+## Focus Mechanism
+
+The patent describes the lens at infinity only and says nothing about focusing. The model stays at infinity.
+
+## Conditional Expressions
+
+The patent sets no numerical conditions. Its two claims cover a lens or lens group that replaces another in an objective and so changes the spherochromatic aberration (claim 1) and also the color and spherical aberration (claim 2).
+
+## Aberrations Printed in the Patent
+
+The patent tabulates the spherical aberration and color error of Example 1 at 100 mm. A ray trace of the printed table gives similar values. Lengths are in millimeters at the patent's scale.
+
+| Beam    | D, printed | D, traced | G′, printed | G′, traced | Color, printed | Color, traced |
+| ------- | ---------: | --------: | ----------: | ---------: | -------------: | ------------: |
+| 28.5 mm |      +0.17 |     +0.22 |       +0.60 |      +0.61 |          +0.22 |         +0.20 |
+| 19 mm   |      −0.35 |     −0.33 |       −0.18 |      −0.20 |          −0.04 |         −0.05 |
+| Axis    |          — |         — |           — |          — |          −0.21 |         −0.19 |
+
+The patent heads the first column "Eintrittshöhe", the height at which the ray enters. The numbers agree only when 28.5 and 19 are read as beam diameters, and 28.5 mm is also the stated opening. All values match within 0.05 mm.
+
+The pattern is typical of a triplet at this speed. The edge of the beam is slightly overcorrected and the zone inside it undercorrected. In Example 2 the axial color error grows from −0.21 to −0.76 mm, which is the softening the patent wants.
+
+## Model Scope and Limitations
+
+| Quantity              | Patent × 0.5 |                Model |
+| --------------------- | -----------: | -------------------: |
+| Focal length          |        50 mm |             50.03 mm |
+| Opening               |     14.25 mm |             14.25 mm |
+| Aperture              |       f/3.51 |               f/3.51 |
+| First to last surface |    16.945 mm |            16.945 mm |
+| Back focus            |  not printed | 41.98 mm, calculated |
+
+**Clear radii.** The patent prints no diameters. The model uses the edges drawn in Abb. 1. The drawing follows the table closely, within 0.2 mm at the patent's scale.
+
+**Coverage.** The patent states no field. The 1933 catalogue lists a 1 × 1½ inch plate for the 5 cm f/3.5 Cassar, which has a diagonal of 45.8 mm. The model reaches that corner at 24.0° from the axis, or 48° in all.
+
+**Corner light.** With the drawn lens edges, the share of the full f/3.5 beam that passes is 83% at 10.7°, 65% at 16.0° and 31% at the 24.0° corner. Adding cosine-fourth fall-off, the corner is about 2.2 stops darker than the center. This is a result for the patent drawing at half size and not a measurement of a Cassar.
+
+**Production details.** The catalogue offers the 5 cm lens in a barrel with an iris diaphragm or in a shutter. It calls the Cassar lenses a relatively recent introduction and gives no year. No source was found for the 5 cm lens's release date, filter size, number of iris blades, smallest aperture or closest focus, so none is stated here. The aperture steps down to f/16 are not from Steinheil.
+
+## Sources
+
+- DE 434759 C, C. A. Steinheil Söhne, _Wechsellinse_, published September 29, 1926. [Google Patents](https://patents.google.com/patent/DE434759C/de)
+- Burke & James, Inc., Chicago, catalogue of 1933, p. 30, "Steinheil Triplet-Anastigmat Cassar F:3.5–F:5, Series 0". [Catalogue scan, PDF p. 17](https://piercevaubel.com/cam/catalogs/1933burke%26james270lp984-all-83-189.pdf)
+- Science Museum Group, "Steinheil Anastigmat Cassar Lens", 120 mm f/3.5, circa 1924, object 1979-559/1246. [Collection record](https://collection.sciencemuseumgroup.org.uk/objects/co8092768/steinheil-anastigmat-cassar-lens)
