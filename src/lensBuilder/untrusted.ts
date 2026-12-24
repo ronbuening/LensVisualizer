@@ -235,6 +235,13 @@ const surface = object(
     label: surfaceLabel,
     R: either(number, literal("flat")),
     ...numericFields("d", "sd", "innerSd", "rimCutDepthMm", "rimExtensionSd"),
+    clearSd: number,
+    airAperture: object({ label: surfaceLabel, from: literal("current", "next"), offsetMm: number, sd: zoomValue }, [
+      "label",
+      "from",
+      "offsetMm",
+      "sd",
+    ]),
     rimCutDepthSource: text,
     medium: either(number, text),
     asphere: object(numericFields(...ASPHERIC_COEFFICIENT_SCHEMA.map((c) => c.key))),

@@ -164,3 +164,89 @@ The figure is native 300 ppi, displayed at 600 dpi; the 179.214 mm front-to-last
 Twenty compatible catalog curves and the one unresolved 1.56093/36.6 resin fallback are retained. Every source nd/vd pair was checked; no per-material partial dispersion or C/F/g indices are printed. Curve/vendor names and ED/ASP-ED position flags now distinguish catalog spectral proxies and product-position inference from production identities. All source R/d, aspheric coefficients, stop and zoom/focus controls, air-plane spacings and tolerances remain unchanged. Public departures/slopes are synchronized with the adopted caps: S2A −2.2758 mm/47.0747°; S3A −.2451 mm/10.9321°.
 
 Surface, image-circle, aperture and field checks pass at all three nominal zoom stations (all ≥99% field coverage). Nine actual SVG focus/zoom states were inspected: finite outlines, zero hidden trim and a continuous hybrid compound. The shared glass suites pass 2 files/93 tests; source/curve invariants and duplicate-key checks pass. No inferred numeric cut is introduced.
+
+## 2026-12-22 — S19 and S40, defer
+
+US 2020/0142168 A1, Example 1. Table 1 places FC1 1.2 mm ahead of the iris and FC2 38.505/38.522/38.506 mm
+before the image. The wide-only 9.9 mm FC1 trial leaves the 90% lower 30 lp/mm value .443 but removes axial
+rays at longer settings. A separate 16.35 mm FC2 trial changes .443 → .516 at wide and leaves .482 at tele.
+Require independent radii for each stop and evidence of any moving opening.
+
+The wide-end 16.35 mm trial at infinity changes the 21.63 mm corner pupil fraction from 0.467 to 0.320 and
+relative illumination from 0.358 to 0.252. These are wide-open sensitivities. The positions come from the
+existing transcription or section readings. No fresh scan measurement was available.
+
+## 2026-12-22 — S19 and S40 source check
+
+[US 2020/0142168 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20200142168), Fig. 1
+W/M/T and Table 1 (PDF 2, 47–48). FC1 about 10 mm wide, FC2 size unresolved. FC1 is 1.2 mm ahead of S. FC2
+lies 38.505 / 38.522 / 38.506 mm ahead of the image. The wide FC1 tips span about 130 px at 6.5 px/mm from FC2
+to image in the enlarged crop. Allow ±0.6 mm. The two adjacent stop marks nearly merge. The long settings lose
+axial rays at FC1 of 9.9 mm. FC2 is independent and its opening law is absent.
+
+## 2026-12-23 — FC2 and the S8 and S31A openings from the printed ray fans
+
+Restore FC2 (patent surface 40) as flat row `"40"` with `sd: 16.4` and split the last gap into the printed
+D39 = 2.530 / 10.000 / 17.180 mm and D40 = 38.505 / 38.522 / 38.506 mm. Add `clearSd: 14.35` on 31A and
+`clearSd: 16.9` on S8, and keep their 18.4 and 17.8 mm drawn rims. FC1 stays omitted.
+
+[US 2020/0142168 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20200142168), Table 1
+(PDF 47–48) names both flare-cut diaphragms and prints their spacings without a diameter. ¶0153 says that FC1, S and
+FC2 do not move with zoom. Fig. 2(a)–(c) (PDF 3) plots lateral aberration at Y = 21.60, 15.10 and 10.80 mm for
+W/M/T. Vignetting shortens each curve, so its two ends record the admitted pupil. The archived USPTO raster is
+2560 × 3300 px. Its half axis spans about 200 px and each end reads to about ±3 px, or ±0.015 of the iris radius.
+
+| State, Y (mm) | Upper end | Lower end |
+|---|---:|---:|
+| W 21.6 / 15.1 / 10.8 | −0.42 / −0.80 / −0.99 | 0.12 / 0.52 / 0.78 |
+| M 21.6 / 15.1 / 10.8 | −0.28 / −0.56 / −0.75 | 0.385 / 0.71 / 0.87 |
+| T 21.6 / 15.1 / 10.8 | −0.18 / −0.42 / −0.61 | 0.525 / 0.715 / 0.81 |
+
+Trace the ray at each end through the prescription with all rims open. A true limiter gives the same height for every
+end that it cuts. Reading the axis as a fraction of the iris satisfies that test: S8 scatters by 0.14 mm, against
+0.73 mm for a fraction of the entrance pupil.
+
+- **FC2.** The lower ends at Y = 21.6 cross the printed FC2 plane at 16.33, 16.45 and 16.46 mm. Every glass face
+  behind the iris moves with zoom, and on 39A the same rays run from 14.25 to 16.09 mm. The rays share nearly one image point, so they
+  show an image-fixed limit without measuring its distance. Table 1 supplies the distance. Reading errors give
+  16.35–16.48 mm (5–95%) at that distance.
+- **S31A.** The lower ends at 15.1 and 10.8 mm meet 31A at 14.38, 14.32, 14.38 and 14.33 mm in W and M. The wide 21.6 mm
+  end passes at 14.67 mm, about two reading errors outside. A ring roughly 2 mm ahead of the vertex would fit all five
+  ends at 13.5 ± 0.1 mm, so the face is an estimate of the station.
+- **FC1.** No end crosses that plane near the iris rim. The wide-open curves give it no size.
+- **S8.** Seven upper ends meet S8 at 16.92 ± 0.14 mm against the 17.8 mm rim, within the reading error. The eighth, wide
+  at 21.6 mm, passes at 15.9 mm and is stopped elsewhere. Traced from the finite object, the tele close-focus axial
+  beam needs 17.0 mm there for the full iris, and other rims already stop it at 0.988 of the iris radius. The 16.9 mm
+  opening removes no axial light in any state.
+- **S30, not adopted.** Two tele ends give 12.6 mm, 0.1 mm outside the axial beam.
+
+The eighteen ends sat 0.151 of the iris radius (RMS) from the former model and sit 0.030 from the new one. Iris, entrance pupil, vertices, image plane and all 29 drawing paths are unchanged at
+27 zoom and focus states, and no state loses axial light.
+
+### Nikon chart
+
+Radii were fixed before the charts were opened. Nikon's
+[wide](https://imaging.nikon.com/imaging/lineup/lens/f-mount/zoom/normalzoom/af-s_24-70mmf_28e_ed_vr/img/mtf_wide.jpg)
+and [tele](https://imaging.nikon.com/imaging/lineup/lens/f-mount/zoom/normalzoom/af-s_24-70mmf_28e_ed_vr/img/mtf_tele.jpg)
+charts show S and M at 10 and 30 lp/mm, f/2.8. Values are mean absolute errors over eleven heights to 21.63 mm,
+photopic diffraction. The held plane is the former model's axial optimum.
+
+| Zoom, plane | Model | All | 50–90% field | Corner | Weaker direction | Corner illumination |
+|---|---|---:|---:|---:|---:|---:|
+| Wide, held −39.7 µm | Before | 0.071 | 0.109 | 0.083 | 0.068 | 0.358 |
+| | FC2 | 0.056 | 0.084 | 0.046 | 0.049 | 0.258 |
+| | FC2 + S31A | 0.037 | 0.043 | 0.049 | 0.032 | 0.207 |
+| | FC2 + S31A + S8 | 0.039 | 0.044 | 0.069 | 0.037 | 0.177 |
+| Wide, design | Before | 0.149 | 0.187 | 0.070 | 0.145 | 0.358 |
+| | FC2 + S31A + S8 | 0.133 | 0.139 | 0.133 | 0.129 | 0.177 |
+| Tele, held −85.6 µm | Before | 0.035 | 0.039 | 0.040 | 0.038 | 0.313 |
+| | FC2 + S31A + S8 | 0.035 | 0.035 | 0.049 | 0.028 | 0.253 |
+| Tele, design | Before | 0.235 | 0.250 | 0.240 | 0.301 | 0.313 |
+| | FC2 + S31A + S8 | 0.208 | 0.214 | 0.184 | 0.289 | 0.253 |
+
+The corner error rises at wide on the design plane and at tele on the held plane. Wide sagittal 30 lp/mm error on
+the design plane rises from 0.267 to 0.301, and tele tangential 30 lp/mm error on the held plane from 0.031 to 0.082. S8 on its own makes the wide
+held-plane result slightly worse. It is included because the curves locate it as firmly as S31A. Without diffraction, the
+all-field errors on the held planes change from 0.056 to 0.044 at wide and from 0.033 to 0.038 at tele. Nikon states no
+focus criterion or spectrum. A dimensioned rear baffle or a pupil photograph at 24 mm would test the openings on the
+production lens.

@@ -46,3 +46,35 @@ changed semi-diameters.
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 32. `fStops` lists f/22 and f/32, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-22 — fc1 and fc2, defer
+
+US 2003/0011895 A1, Example 4. The two flare apertures require separate evidence. The fc2 position follows G2,
+so a body-fixed substitute would be wrong. Check both offsets independently and obtain radii and a measured
+focus law before extending the model.
+
+Wide-open exact traces on a 24 × 24 pupil grid. Loss is the largest extra rejection among passing
+off-axis cells at either illustrative radius. The existing transcription supplies no measured openings.
+
+| Test location | Peak axial / all rays, mm | Trial radii, mm | Extra loss, % |
+| --- | ---: | ---: | ---: |
+| -6.81 mm from vertex after S11 | 9.42 / 10.31 | 9.70 / 10.17 | 3.1 / 0.6 |
+| -2.585 mm from vertex after STO | 8.77 / 9.17 | 9.03 / 9.47 | 0.0 / 0.0 |
+
+## 2026-12-22 — fc1 and fc2 source check
+
+[US 2003/0011895 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20030011895), Figs. 4
+and 8 (PDF 5, 9). Two distinct fc entries, no diameters. At 50 mm scale the first is 6.810 mm before St. The
+second follows G2 at 2.585 mm before R12. The normalized 0.1362 and 0.0517 legs fix the test planes. Figure 4
+uses guide lines for both marks. The rear mark moves with G2. Neither row defines a unique clipping edge.
+
+## 2026-12-23 — fc2 from the coma curves, no change
+
+[US 2003/0011895 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20030011895), Figs. 17A–17C
+(PDF 18), plots meridional coma for Example 4 at 34.7, 25.9 and 19.1°. The lower ends stand at 0.395, 0.605 and 0.745 of the half axis.
+Read as fractions of the image-side cone (tangent) and traced without rims, they cross fc2 at 9.57, 9.55 and 9.55 mm. A search that ignores
+the table puts their common plane 9.79 mm behind the iris. The table prints 9.815 mm. An fc2 radius of 9.55 mm follows. The
+axial beam needs 8.77 mm there at infinity.
+
+That opening changes nothing in the model. The rims behind it already stop every ray it would, as the
+9.03 mm trial above shows for a smaller one. fc1 has two usable ends, too few to test both its plane and its radius. Both stay omitted.

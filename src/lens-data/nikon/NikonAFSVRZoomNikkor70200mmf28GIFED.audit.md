@@ -37,3 +37,36 @@ Patent: US20030133200A1, Example 1.
 | 2/1 | `focus.conjugates` | None | 1241.9566 mm, `first-surface` | PDF p. 64, Example 1, Table 1, Variable distance upon focusing and zooming, <Focused at closest distance>, Telephoto column, D0 row; D0 = 1241.9566; D5=4.43994 mm, D9=40.87095 mm, D16=1.96176 mm, D21=11.40223 mm. Image minus authored plane: +0.0001311226 mm (+0.01345266 diffraction depths), `consistent`. Alternate reference: 807.0329954648524 depths. |
 
 Reference definition (¶0110, PDF p. 63 (printed p. 5); units ¶0111): “D0 denotes the distance between an object and the object side surface of the lens L11 in the first lens group G1.”
+
+## 2026-12-22 — S28 and S34, defer
+
+US 2003/0133200 A1, Example 1. The rear S2 and S3 field stops occupy different spaces behind S27 and S33. Test
+the two spaces separately. Obtain both splits and radii before assigning the observed shading to either.
+
+Wide-open exact traces on a 24 × 24 pupil grid. Loss is the largest extra rejection among passing
+off-axis cells at either illustrative radius. The existing transcription supplies no measured openings.
+
+| Test location | Peak axial / all rays, mm | Trial radii, mm | Extra loss, % |
+| --- | ---: | ---: | ---: |
+| 50% of gap after S27 | 15.20 / 16.32 | 15.66 / 16.42 | 1.4 / 0.0 |
+| 50% of gap after S33 | 12.08 / 14.65 | 12.44 / 13.04 | 20.3 / 12.3 |
+
+## 2026-12-22 — S28 and S34 source check
+
+[US 2003/0133200 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20030133200), Fig. 1 and
+Table 1 (PDF 2, 64). S2 and S3 flank the vibration reduction subunit. S28 is 19.0000 mm behind S27, then
+1.6216 mm to S29. S34 is 2.6784 mm behind S33, then 4.0000 mm to S35. These axial legs are constant. The φM =
+30.4 mm annotation is on S29. It cannot size both field stops. Keep separate probe positions and the centered
+group. Neither field stop has a confirmed opening. The peak sampled radii at the printed positions are 15.104
+and 14.529 mm, excluding unsolved field targets.
+
+## 2026-12-23 — S28 and S34 against the printed coma curves, no change
+
+[US 2003/0133200 A1](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20030133200), Figs. 2–4 (PDF
+3–5), plots coma at five image heights in three zoom states at infinity. Traced without rims, the lower ends at Y = 21.6 and 15.1 mm meet S38 at
+17.2–17.5 mm in all three states. The 10.8 mm ends meet S29 at 14.95–15.03 mm, within 1.7% of the printed φM = 30.4 mm.
+The same rays spread over 12.0–15.2 mm at S28 and 13.9–15.4 mm at S34. Neither field stop ends them, so S2 must be at least 15.2 mm
+and S3 at least 15.4 mm in radius. Both stay omitted.
+
+The rear rims S35–S39 are 15.6–15.8 mm, smaller than the 17.4 mm that these rays need. The model vignettes the lower
+beam more than the patent does. That is a rim question for a separate figure pass.

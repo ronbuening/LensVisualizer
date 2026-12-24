@@ -7,9 +7,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Restored front S1/S2: 4.0 mm, nd 1.5168/vd 64.10, followed by the printed0.6 mm gap. Its unprinted sd55.5 mm
  * is the full-field/focus beam floor 52.4131 mm plus 5%, rounded upward to 0.5 mm.
  * Rear S24/S25 remains2 mm, nd 1.5168/vd 64.10, after d22+d23=21.5 mm, then10+Bf74.1335=84.1335 mm.
- * Inactive source field-stop planes remain folded out. Physical track from source S1 is319.6747 mm.
- * Published negative-G2 motion10.8239 mm is retained. The complete finite endpoint is2.515307 m object-to-image,
- * consistent with the rounded2.5 m production correlation; no source spacing is changed to force that marketing value.
+ * Inactive source field-stop planes remain folded out. Physical track from source S1 is 304.3747 mm.
+ * d16 (iris to L31) is the printed 1.7000 mm; the 17 mm stored until 2026-12-23 was a decimal slip. D0 plus the track now
+ * gives the patent's R = 2500 mm exactly. Published negative-G2 motion 10.8239 mm is retained.
  * Fig. 1 and nominal beams restore L33 caps 19.5/19.6 mm. Other small raises keep conservative G2 caps 19.9 mm;
  * a20.3 mm common cap exceeds the unchanged90% gap policy (4.2063>4.059 mm; contact radius 21.006 mm).
  * All faces were inspected. No reliably resolved cap/land break justified a rim extension or inferred cut.
@@ -32,13 +32,13 @@ const LENS_DATA = {
       "11 ELEMENTS / 8 GROUPS",
       "3 ED ELEMENTS",
       "300mm f/2.8 (MARKETED)",
-      "f = 294.13 mm / F/2.88 (MODEL)",
+      "f = 294.0 mm / F/2.88 (MODEL)",
       "2.5 m MFD",
     ],
     elementCount: 11,
     groupCount: 8,
     acceptsTeleconverters: true, // Nikon lists this lens as compatible with the AF-S TC-20E III
-    focalLengthMm: { marketing: 300, design: 294.129638 },
+    focalLengthMm: { marketing: 300, design: 294.00138 },
     fNumber: { marketing: 2.8, design: 2.88 },
   },
 
@@ -228,7 +228,7 @@ const LENS_DATA = {
     { label: "13", R: -192.9273, d: 7, sd: 19.9, medium: 7 },
     { label: "14", R: -43.081, d: 2.8, sd: 19.9, medium: 8 },
     { label: "15", R: 83.8867, sd: 19.9 },
-    { label: "STO", R: "flat", d: 17 },
+    { label: "STO", R: "flat", d: 1.7 },
     { label: "17", R: 194.0386, d: 5.8, sd: 19.6, medium: 9 },
     { label: "18", R: -90.9579, d: 3.1, sd: 19.6 },
     { label: "19", R: -43.5951, d: 3.5, sd: 19.6, medium: 10 },

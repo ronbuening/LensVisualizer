@@ -357,6 +357,8 @@ function surfaceView(
   out.elemId = elemId;
   put(out, "sd", surface.sd ?? ignoredAt(view, `${at}.sd`) ?? view.stopRadius);
   put(out, "innerSd", surface.innerSd);
+  put(out, "clearSd", surface.clearSd);
+  put(out, "airAperture", surface.airAperture);
   put(out, "rimCutDepthMm", surface.rimCutDepthMm);
   put(out, "rimCutDepthSource", surface.rimCutDepthSource);
   put(out, "rimExtensionSd", surface.rimExtensionSd);

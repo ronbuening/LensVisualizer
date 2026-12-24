@@ -289,6 +289,7 @@ const LENS_DATA = {
       R: 80.11,
       d: 9.67,
       sd: 21.3,
+      clearSd: 20.75, // JP 2020-038295 A, Example 2, S1 D = 41.50 mm. Inferred optical extent on G1.
       medium: 1,
       asphere: {
         K: 0,
