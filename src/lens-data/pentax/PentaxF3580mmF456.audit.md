@@ -59,7 +59,7 @@ The older OHARA glass PBH6 has the same printed values as S-TIH6. It would give 
 - **Zoom positions.** Three of the 18 positions are printed. The other 15 are calculated from spacings of d6 between the printed values. Their back focus is the paraxial value plus the small offset of the printed ones, which is 0.006, 0.007 and 0.032 mm. Between positions the image moves by at most 0.018 mm, and the focal-length reading is within 0.025 mm.
 - **Diaphragm radius.** The position is printed. The radius follows from the f-number and is 8.01, 7.97 and 7.85 mm at the three printed positions.
 - **Clear radii.** They are measured on Pentax's section of the A version, with a reading error of about 0.03 mm, and set up to 0.07 mm inside the drawn edge. No section of the F version was found. Figure 9 of the patent is drawn less exactly, with lens diameters 4 to 12% smaller, and is not used.
-- **Contact of L1 and L2.** Pentax draws the rear edge of L1 touching the front of L2. The curve of surface 2 ends at 12.6 mm, where it takes up 98.6% of the 6.51 mm air space and leaves 0.09 mm. The permitted share is raised to 0.99 for this reason. A radius of 12.1 mm would pass the usual limit of 0.9 but would lower the corner light at the wide end from 62% to 56%.
+- **Contact of L1 and L2.** Pentax draws the rear edge of L1 touching the front of L2. The curve of surface 2 ends at 12.57 mm on the drawing, and a flat continues to 13.05 mm. The model uses 12.5 and 13.0 mm. At the outer end of the flat the two faces take up 97.7% of the 6.51 mm air space and leave 0.15 mm. The permitted share is raised to 0.98 for this reason. A radius of 12.1 mm without the flat would pass the usual limit of 0.9 but would lower the corner light at the wide end from 62% to 56%.
 - **Rear face of L6.** The drawn curve ends at 6.5 mm in a flat that runs out to about 7.4 mm. The model has the same flat.
 
 At every zoom position the diaphragm limits the axial beam, and the ray through its center reaches the 21.63 mm frame corner. The share of the full beam that reaches the corner, wide open, is 62% at the wide end, 84% at 50 mm and 88% at the long end.
@@ -88,6 +88,11 @@ Cine Lens Wiki lists six diaphragm blades for the A version. No readable source 
 - An image-circle diameter of 43.26 mm was listed without a source. It is removed.
 - Pentax's closest focus of 0.4 m, the element types, focal lengths and roles, the glass names, and the group and doublet marks are added.
 - The name, subtitle and specification lines now use the product name and the patent's figures.
+- 2026-12-24 rim and glass review:
+  - Every lens edge was measured again on Pentax's section. The vertical and horizontal scales agree within 0.5%, and the 13 curves follow the drawing to 0.03 mm.
+  - Surface 2 goes from 12.6 to 12.5 mm and gains the drawn flat, out to 13.0 mm. The permitted share of the air space falls from 0.99 to 0.98. The light at the corner does not change: 62%, 84% and 88%.
+  - The other edges are within 0.1 mm of the new readings and stay as they were.
+  - The glass names stay. The seven OHARA glasses follow the g and C curves of Figures 10 to 12 to 0.02 mm RMS. A set with the older lead glass PBH6 for L3 gives 0.024 mm and a set of HOYA glasses 0.025 mm.
 
 ## Remaining Questions
 

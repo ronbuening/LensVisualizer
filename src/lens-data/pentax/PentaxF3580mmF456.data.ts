@@ -13,8 +13,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * from the offsets of the printed back focuses (0.006, 0.007 and 0.032 mm behind the paraxial image). The iris radius
  * follows from the f-number and stays between 7.85 and 8.01 mm.
  * Clear radii are not printed. They are read from Pentax's section of the A version, to about 0.03 mm. The curve of
- * surface 11 ends at 6.5 mm in a flat that runs out to 7.4 mm. Surface 2 is drawn to 12.6 mm, where the rear edge of L1
- * touches the front of L2. That contact needs checks.gapSagFrac 0.99.
+ * surface 11 ends at 6.5 mm in a flat that runs out to 7.4 mm. The curve of surface 2 ends at 12.5 mm in a flat that
+ * runs out to 13.0 mm, where the rear edge of L1 is drawn against the front of L2. That edge needs checks.gapSagFrac 0.98.
  * Focus: infinity only. The patent prints no near spacings and does not say which group focuses.
  * Glass names are catalog equivalents of the printed indices and Abbe numbers.
  */
@@ -133,7 +133,7 @@ const LENS_DATA = {
   ],
   surfaces: [
     { label: "1", R: 39.54, d: 1.65, sd: 14.9, medium: 1 },
-    { label: "2", R: 16.866, d: 6.51, sd: 12.6 },
+    { label: "2", R: 16.866, d: 6.51, sd: 12.5, rimExtensionSd: 13 },
     { label: "3", R: -103.932, d: 1.6, sd: 13.4, medium: 2 },
     { label: "4", R: -518.96, d: 0.1, sd: 13.4 },
     { label: "5", R: 22.598, d: 2.77, sd: 11.9, medium: 3 },
@@ -229,7 +229,7 @@ const LENS_DATA = {
   ],
   doublets: [{ text: "C1", fromSurface: "9", toSurface: "11" }],
   layout: { yScFill: 0.5 },
-  checks: { gapSagFrac: 0.99 },
+  checks: { gapSagFrac: 0.98 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;

@@ -131,7 +131,7 @@ The patent places the diaphragm 1.20 mm ahead of L4, and it moves with G2. The r
 
 No lens diameter is printed. The model takes them from Pentax's section of the A version, to about 0.03 mm. Two details of that drawing are kept:
 
-- The rear edge of L1 touches the front face of L2. The curve is drawn to a radius of 12.6 mm, and the two faces would meet at 12.67 mm.
+- The rear edge of L1 is drawn against the front face of L2. The curve ends at a radius of 12.5 mm, and a flat continues outward to 13.0 mm. The model leaves 0.15 mm of air there.
 - The curve of the rear face of L6 ends at a radius of 6.5 mm. A flat continues outward to 7.4 mm.
 
 Wide open at infinity, the share of the full beam that reaches the corner of the frame is about 62% at the wide end, 84% at 50 mm and 88% at the long end.
