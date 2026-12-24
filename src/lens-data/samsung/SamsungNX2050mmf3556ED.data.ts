@@ -575,8 +575,16 @@ const LENS_DATA = {
       gapAfterMm: 1,
       source:
         "US 2012/0057246 A1, Embodiment 5, Table 5, surfaces 19 and 20 (infrared filter 500 in FIG. 9), with the printed 1.000 mm to the image plane.",
+      identity: {
+        role: "infraredCutFilter",
+        owner: "camera",
+        basis: "inferred",
+        evidence:
+          "The patent installs an infrared filter 500 between the last lens group and the image plane (¶0036) without saying whose it is; it stands 1 mm ahead of the image, inside the camera body.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
   groups: [
     {
       text: "G1",
