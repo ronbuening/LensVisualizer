@@ -25,6 +25,7 @@ Patent: JP2020020948A,Numerical Example1 / Figure1. Earlier reviews are consolid
 - Source read: `patents/JP2020020948A.pdf`, Numerical Example 1, PDF pages 25-26.
 - The source tabulates all three infinity states. The focal lengths match (62.03 / 183.64 / 577.73 mm).
 - The zoom gaps after S5, S10, S19, S32, S38 and S45 match the print at every station.
-- The same tables print finite states at 13 m and 2.6 m for every station, and the file's keyframes 1 and 2 match
-  them. They are not listed in `publishedFocus`; that is left as it was and reported.
+- The same tables print finite states at 13 m and 2.6 m for every station. Keyframes 1 and 2 match them, so each station
+  now lists `publishedFocus: [1, 2]`. The source does not say where the distance is measured from, so no
+  conjugate is declared. Read as object to image, the 13 m rows focus at 13.08 / 13.02 / 13.01 m.
 - `published: true` is now written on every station; the file gave no answer before. No optical value changed.
