@@ -63,7 +63,7 @@ flowchart LR
 | `analysis/` | Requests, lazy contexts, jobs, sampling and per-family modules, including `mtf/` |
 | `perspective/` | Pose, sensor frames, targeting, shared solve contexts, diagram fans and moved analyses |
 | `diagram/` | SVG transforms, surface outlines, shapes, trim diagnostics and labels |
-| `export/` | One prepared state as a Zemax, CODE V, OSLO or CSV file: a format-neutral model and one writer per format |
+| `export/` | A lens's published positions as Zemax, CODE V and OSLO files and one CSV table: the position list, a format-neutral model and one writer per format |
 | `diagnostics/` | Bounded chief-ray status snapshots |
 | `mount/` | Independent mount diagrams; outside the lens-engine seam |
 

@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { num, asciiText, wrapText } from "../../../../src/optics/export/text.js";
-import { exportedLines, requestAt, singletFile, singletWith } from "./exportFixtures.js";
+import { exportedLines, exportedTable, singletFile, singletWith, zoomFile } from "./exportFixtures.js";
 
 /** Authored radii, gaps and indices survive unchanged; stop, field and focal length are the engine's own numbers. */
 const NUMBER = expect.stringMatching(/^\d+(\.\d+)?$/) as unknown as string;
@@ -22,10 +22,10 @@ const split = (text: string) =>
     .map((words) => words.map((word) => (word === "#" ? NUMBER : word)));
 
 describe("export writers", () => {
-  const request = requestAt(singletWith({ asphere: { K: -0.5, A4: 1e-7 } }));
+  const file = singletWith({ asphere: { K: -0.5, A4: 1e-7 } });
 
   it("writes Zemax", () => {
-    const lines = body(exportedLines(request, "zemax"), /^NOTE /);
+    const lines = body(exportedLines(file, "zemax"), /^NOTE /);
     const glass = lines.findIndex(([, , command]) => command === "GLAS");
     expect(lines[glass].slice(2, 6)).toEqual(["GLAS", "___BLANK", "1", "0"]);
     const [nd, vd, dPgF, ...unused] = lines[glass].slice(6).map(Number);
@@ -85,7 +85,7 @@ describe("export writers", () => {
   });
 
   it("writes CODE V, wavelengths from long to short", () => {
-    expect(body(exportedLines(request, "codev"), /^!/)).toEqual(
+    expect(body(exportedLines(file, "codev"), /^!/)).toEqual(
       split(`
       LEN NEW
       RDM Y
@@ -118,7 +118,7 @@ describe("export writers", () => {
   });
 
   it("writes OSLO, three wavelengths with the primary first", () => {
-    expect(body(exportedLines(request, "oslo"), /^\/\/ (?!OSLO)/)).toEqual(
+    expect(body(exportedLines(file, "oslo"), /^\/\/ (?!OSLO)/)).toEqual(
       split(`
       // OSLO 6.1 0 0 0
       LEN NEW "Muller & Son Test; 12 1/4 in f/4!" # 4
@@ -156,26 +156,42 @@ describe("export writers", () => {
   });
 
   it("tabulates the lens, with only the asphere columns it uses", () => {
-    const rows = exportedLines(request, "csv").filter((line) => !/^\ufeff?"?#/.test(line));
-    expect(rows.map((row) => row.replace(/\d+\.\d{6,}(?=,yes)/, "#"))).toEqual([
-      "surface,radius_mm,thickness_mm,medium,glass,n_primary,vd,clear_semi_diameter_mm,stop,K,A4",
+    const { positions, surfaces } = exportedTable(file);
+    expect(positions[0]).toBe(
+      "position,focal_length_mm,f_number,object_distance_mm,object_distance_from,stop_semi_diameter_mm,half_field_deg",
+    );
+    expect(positions[1]).toMatch(/^inf,[\d.]+,4,Infinity,,[\d.]+,[\d.]+$/);
+    expect(surfaces.map((row) => row.replace(/\d+\.\d{6,}(?=,yes)/, "#"))).toEqual([
+      "surface,radius_mm,thickness_mm_inf,medium,glass,n_primary,vd,clear_semi_diameter_mm,stop,K,A4",
       "STO,Infinity,2,air,,1.00000000,,#,yes,,",
       expect.stringMatching(/^1,50,5,L1,N-BK7 \(equivalent; supplier unknown\),1\.51680000,64\.17\d*,12,,-0\.5,1E-7$/),
       "2,-50,47,air,,1.00000000,,12,,,",
     ]);
-    const plain = exportedLines(requestAt(singletFile()), "csv");
-    expect(plain.find((line) => line.startsWith("surface,"))).not.toMatch(/,K|,A\d/);
+    expect(exportedTable(singletFile()).surfaces[0]).not.toMatch(/,K|,A\d/);
+  });
+
+  it("tabulates every published position of a zoom, one thickness column each", () => {
+    const { positions, surfaces } = exportedTable(zoomFile());
+    const names = positions.slice(1).map((row) => row.split(",")[0]);
+    expect(names).toHaveLength(3);
+    const columns = surfaces.map((row) => row.split(",").slice(2, 5));
+    expect(columns).toEqual([
+      names.map((name) => `thickness_mm_${name}`),
+      ["2", "2", "9.1"],
+      ["5", "5", "5"],
+      ["47", "53", "45.3"],
+    ]);
   });
 
   it("quotes a table cell that holds a comma or a quote", () => {
-    const file = singletFile();
-    file.elements[0] = { ...file.elements[0], glass: 'BK7, "crown"' };
-    expect(exportedLines(requestAt(file), "csv").some((line) => line.includes(',"BK7, ""crown""",'))).toBe(true);
+    const named = singletFile();
+    named.elements[0] = { ...named.elements[0], glass: 'BK7, "crown"' };
+    expect(exportedTable(named).surfaces[2]).toContain(',"BK7, ""crown""",');
   });
 
   describe("aspheres", () => {
     const shape = (asphere: Record<string, number>, format: "zemax" | "codev" | "oslo", command: RegExp) =>
-      exportedLines(requestAt(singletWith({ asphere })), format)
+      exportedLines(singletWith({ asphere }), format)
         .map((line) => line.trim())
         .filter((line) => command.test(line));
 

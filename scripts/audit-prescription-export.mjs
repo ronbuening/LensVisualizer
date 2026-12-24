@@ -1,6 +1,7 @@
 /**
- * Round-trip audit of every exported prescription: this site writes each catalog lens as .zmx, .seq, .len and .csv,
- * optiland reads the files back, and rays traced there must land where ours do.
+ * Round-trip audit of every exported prescription: this site writes each published position of each catalog lens as
+ * .zmx, .seq and .len, and each lens as .csv; optiland reads the files back, and rays traced there must land where ours
+ * do.
  *
  * On demand only: it needs Python 3.11+ with optiland, which CI does not install.
  *
@@ -8,10 +9,8 @@
  *   /tmp/optiland/bin/pip install "git+https://github.com/optiland/optiland@a9e544a2"
  *   npm run audit:prescription-export -- --python=/tmp/optiland/bin/python
  *
- * --state=wide,tele,close,ring picks positions: infinity at the first zoom station, infinity at the last one (zooms),
- * close focus at the first, and the aberration-control ring at its far end (lenses that have one). --jobs=n sets the
- * number of processes, --out=dir keeps the files, --json prints the full report, and lens keys narrow the catalog.
- * Exits 1 on any failure and 2 when optiland is missing, which means the audit did not run.
+ * --jobs=n sets the number of processes, --out=dir keeps the files, --json prints the full report, and lens keys narrow
+ * the catalog. Exits 1 on any failure and 2 when optiland is missing, which means the audit did not run.
  *
  * What it cannot show: that OpticStudio, CODE V or OSLO opens the files.
  */
@@ -27,31 +26,24 @@ import { promisify } from "node:util";
 import { buildLens } from "../src/optics/buildLens.js";
 import { LINE_NM, anchoredIndexAtWavelength } from "../src/optics/chromatic.js";
 import { entrancePupilAtState } from "../src/optics/fieldGeometry.js";
+import { traceEngineRay } from "../src/optics/optics.js";
 import {
-  fopenAtZoomClamped,
-  prepareRuntimeState,
-  stopSemiDiameterForFNumber,
-  traceEngineRay,
-} from "../src/optics/optics.js";
-import { buildExportModel, exportPrescription } from "../src/optics/prescriptionExport.js";
+  buildExportModel,
+  exportPositions,
+  exportPrescription,
+  exportPrescriptionTable,
+  exportProblems,
+} from "../src/optics/prescriptionExport.js";
+import { publishedFocusStations, publishedZoomStations } from "../src/optics/publishedStations.js";
 
 const run = promisify(execFile);
 const MAX_OUTPUT_BYTES = 256 * 1024 * 1024;
 const OPTILAND = "git+https://github.com/optiland/optiland@a9e544a2";
-const FORMATS = ["zemax", "codev", "oslo", "csv"];
-const STATES = {
-  wide: { controls: { focusT: 0, zoomT: 0, aberrationT: 0 }, applies: () => true },
-  tele: { controls: { focusT: 0, zoomT: 1, aberrationT: 0 }, applies: (lens) => lens.isZoom },
-  close: { controls: { focusT: 1, zoomT: 0, aberrationT: 0 }, applies: () => true },
-  ring: { controls: { focusT: 0, zoomT: 0, aberrationT: 1 }, applies: (lens) => Boolean(lens.aberrationControl) },
-};
+const FORMATS = ["zemax", "codev", "oslo"];
 
 const args = process.argv.slice(2);
 const option = (name) => args.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
 const keys = args.filter((arg) => !arg.startsWith("--"));
-const states = (option("state") ?? Object.keys(STATES).join(",")).split(",");
-const unknown = states.filter((state) => !STATES[state]);
-if (unknown.length) throw new Error(`Unknown --state ${unknown.join(", ")}; use ${Object.keys(STATES).join(", ")}.`);
 
 const worker = option("worker");
 if (worker) {
@@ -77,23 +69,20 @@ async function main() {
   const out = kept ? resolve(kept) : mkdtempSync(join(tmpdir(), "prescription-export-"));
   const shards = Array.from({ length: jobs }, (_, i) => `${i}/${jobs}`);
   try {
-    for (const state of states) mkdirSync(join(out, state), { recursive: true });
-    const written = await inParallel(jobs, shards, (shard) =>
-      runJson(process.execPath, [
-        ...process.execArgv,
-        fileURLToPath(import.meta.url),
-        `--worker=${shard}`,
-        `--out=${out}`,
-        `--state=${states.join(",")}`,
-        ...keys,
-      ]),
+    mkdirSync(out, { recursive: true });
+    const written = await Promise.all(
+      shards.map((shard) =>
+        runJson(process.execPath, [
+          ...process.execArgv,
+          fileURLToPath(import.meta.url),
+          `--worker=${shard}`,
+          `--out=${out}`,
+          ...keys,
+        ]),
+      ),
     );
     const checker = fileURLToPath(new URL("audit-prescription-export.py", import.meta.url));
-    const tasks = states.flatMap((state) => shards.map((shard) => ({ state, shard })));
-    const read = await inParallel(jobs, tasks, async ({ state, shard }) => ({
-      state,
-      formats: await runJson(python, [checker, join(out, state), `--shard=${shard}`, ...keys]),
-    }));
+    const read = await Promise.all(shards.map((shard) => runJson(python, [checker, out, `--shard=${shard}`, ...keys])));
     report(written, read);
   } finally {
     if (!kept) rmSync(out, { recursive: true, force: true });
@@ -105,37 +94,21 @@ async function runJson(command, commandArgs) {
   return JSON.parse(stdout);
 }
 
-async function inParallel(limit, tasks, perform) {
-  const results = [];
-  let next = 0;
-  await Promise.all(
-    Array.from({ length: Math.min(limit, tasks.length) }, async () => {
-      while (next < tasks.length) {
-        const index = next++;
-        results[index] = await perform(tasks[index]);
-      }
-    }),
-  );
-  return results;
-}
-
 function report(written, read) {
   const summary = {};
-  for (const state of states) {
-    summary[state] = {};
-    for (const { formats } of read.filter((entry) => entry.state === state)) {
+  for (const groups of read)
+    for (const [group, formats] of Object.entries(groups))
       for (const [format, entry] of Object.entries(formats)) {
-        const total = (summary[state][format] ??= { files: 0, withoutRays: 0, worst: {}, failed: {} });
+        const total = ((summary[group] ??= {})[format] ??= { files: 0, withoutRays: 0, worst: {}, failed: {} });
         total.files += entry.files;
         total.withoutRays += entry.withoutRays;
         Object.assign(total.failed, entry.failed);
         for (const [quantity, value] of Object.entries(entry.worst))
           total.worst[quantity] = Math.max(total.worst[quantity] ?? 0, value);
       }
-    }
-  }
-  const refused = Object.assign({}, ...written.map((shard) => shard.refused));
+  const lenses = Object.assign({}, ...written.map((shard) => shard.lenses));
   const errors = written.flatMap((shard) => shard.errors);
+  const leftOut = written.flatMap((shard) => shard.leftOut);
   const notes = {};
   for (const shard of written)
     for (const [note, count] of Object.entries(shard.notes)) notes[note] = (notes[note] ?? 0) + count;
@@ -145,37 +118,43 @@ function report(written, read) {
       .flatMap((formats) => Object.values(formats))
       .reduce((total, { failed }) => total + Object.keys(failed).length, 0);
 
-  if (args.includes("--json")) console.log(JSON.stringify({ summary, refused, notes, errors }, null, 1));
-  else {
-    console.log("state  format  files  no rays  failed  largest differences");
-    for (const [state, formats] of Object.entries(summary))
-      for (const [format, { files, withoutRays, failed, worst }] of Object.entries(formats)) {
-        const differences = Object.entries(worst).map(([quantity, value]) => `${quantity} ${value.toExponential(1)}`);
-        console.log(
-          `${state.padEnd(6)} ${format.padEnd(6)} ${String(files).padStart(6)} ${String(withoutRays).padStart(8)} ${String(
-            Object.keys(failed).length,
-          ).padStart(7)}  ${differences.join(", ")}`,
-        );
-        for (const [key, reason] of Object.entries(failed)) console.log(`  FAILED ${key}: ${JSON.stringify(reason)}`);
-      }
-    for (const error of errors) console.log(`  FAILED ${error}`);
-    console.log(`\nNotes on written files, by state: ${JSON.stringify(notes)}`);
-    console.log("\nRefused for the lens formats (hidden lenses in brackets):");
-    const byProblem = {};
-    for (const [key, { problems, visible }] of Object.entries(refused).sort())
-      (byProblem[problems.join(" + ")] ??= []).push(visible ? key : `[${key}]`);
-    for (const [problem, lenses] of Object.entries(byProblem))
-      console.log(`  ${problem} (${lenses.length}): ${lenses.join(" ")}`);
-  }
+  if (args.includes("--json")) console.log(JSON.stringify({ summary, lenses, leftOut, notes, errors }, null, 1));
+  else printReport({ summary, lenses, leftOut, notes, errors });
   console.log(failures ? `\n${failures} failures.` : "\n0 failures.");
   if (failures) process.exitCode = 1;
+}
+
+function printReport({ summary, lenses, leftOut, notes, errors }) {
+  const all = Object.values(lenses);
+  const positions = all.reduce((total, lens) => total + lens.positions, 0);
+  console.log(`${all.length} lenses, ${positions} published positions\n`);
+  console.log("positions    format  files  no rays  failed  largest differences");
+  for (const [group, formats] of Object.entries(summary))
+    for (const [format, { files, withoutRays, failed, worst }] of Object.entries(formats)) {
+      const differences = Object.entries(worst).map(([quantity, value]) => `${quantity} ${value.toExponential(1)}`);
+      console.log(
+        `${group.padEnd(12)} ${format.padEnd(6)} ${String(files).padStart(6)} ${String(withoutRays).padStart(8)} ${String(
+          Object.keys(failed).length,
+        ).padStart(7)}  ${differences.join(", ")}`,
+      );
+      for (const [name, reason] of Object.entries(failed)) console.log(`  FAILED ${name}: ${JSON.stringify(reason)}`);
+    }
+  for (const error of errors) console.log(`  FAILED ${error}`);
+  console.log(`\nNotes on written files: ${JSON.stringify(notes)}`);
+  console.log(`\nPublished positions left out for want of an object distance: ${leftOut.join(", ") || "none"}`);
+  console.log("\nRefused for the lens formats (hidden lenses in brackets):");
+  const byProblem = {};
+  for (const [key, { problems, visible }] of Object.entries(lenses).sort())
+    if (problems.length) (byProblem[problems.join(" + ")] ??= []).push(visible ? key : `[${key}]`);
+  for (const [problem, refused] of Object.entries(byProblem))
+    console.log(`  ${problem} (${refused.length}): ${refused.join(" ")}`);
 }
 
 /* ── Worker: files and reference rays ── */
 
 async function writeShard(out, shard, shards) {
   const wanted = new Set(keys);
-  const result = { refused: {}, notes: {}, errors: [] };
+  const result = { lenses: {}, leftOut: [], notes: {}, errors: [] };
   const files = readdirSync("src/lens-data", { recursive: true })
     .filter((file) => file.endsWith(".data.ts"))
     .sort()
@@ -184,67 +163,83 @@ async function writeShard(out, shard, shards) {
   for (const file of files) {
     const data = (await import(pathToFileURL(file))).default;
     if (wanted.size && !wanted.has(data.key)) continue;
-    const lens = buildLens(data);
-    for (const state of states) {
-      if (!STATES[state].applies(lens)) continue;
-      try {
-        writeState(join(out, state), data, lens, STATES[state].controls, state, result);
-      } catch (error) {
-        result.errors.push(`${data.key} at ${state}: ${error.message}`);
-      }
+    try {
+      writeLens(out, buildLens(data), data, result);
+    } catch (error) {
+      result.errors.push(`${data.key}: ${error.message}`);
     }
   }
   return result;
 }
 
-function writeState(folder, data, lens, { focusT, zoomT, aberrationT }, stateName, result) {
-  const { key } = data;
-  const fNumber = fopenAtZoomClamped(zoomT, lens);
-  const stopSemiDiameterMm = stopSemiDiameterForFNumber(fNumber, zoomT, lens);
-  const state = prepareRuntimeState(lens, focusT, zoomT, aberrationT);
-  const request = { state, stopSemiDiameterMm, fNumber };
-  for (const format of FORMATS) {
-    const exported = exportPrescription(request, format);
-    if (!exported.ok) {
-      const known = result.refused[key]?.problems ?? [];
-      result.refused[key] = {
-        problems: [...new Set([...known, ...exported.problems])],
-        visible: data.visible !== false,
-      };
-      continue;
-    }
-    for (const note of exported.notes) {
-      const id = `${stateName} ${exported.extension} ${note}`;
+function writeLens(out, lens, { key, visible }, result) {
+  const positions = exportPositions(lens);
+  const problems = [...new Set(FORMATS.flatMap((format) => exportProblems(lens, format)))];
+  result.lenses[key] = { positions: positions.length, problems, visible: visible !== false };
+  const listed = new Set(positions.map(({ zoomIndex, focusIndex }) => `${zoomIndex}/${focusIndex}`));
+  for (const zoom of publishedZoomStations(lens))
+    for (const focus of publishedFocusStations(lens, zoom.index))
+      if (!listed.has(`${zoom.index}/${focus.index}`)) result.leftOut.push(`${key} ${zoom.index}/${focus.index}`);
+
+  const names = new Set();
+  const write = ({ fileName, text, notes }) => {
+    if (names.has(fileName)) throw new Error(`two files are named ${fileName}`);
+    names.add(fileName);
+    const extension = fileName.slice(fileName.lastIndexOf(".") + 1);
+    for (const note of notes) {
+      const id = `${extension} ${note}`;
       result.notes[id] = (result.notes[id] ?? 0) + 1;
     }
-    if (/(^|[^\r])\n|\r(?!\n)/.test(exported.text)) throw new Error(`${format} has a line end other than CRLF`);
-    if (format !== "csv" && /[^\x20-\x7e\r\n]/.test(exported.text)) throw new Error(`${format} is not ASCII`);
-    writeFileSync(join(folder, `${key}.${exported.extension}`), exported.text);
-  }
-  const model = buildExportModel(request);
-  const sequential = !lens.isFoldedOptics && model.primaryLine !== null;
-  const pupil = sequential
-    ? entrancePupilAtState(stopSemiDiameterMm, focusT, zoomT, lens, undefined, aberrationT)
-    : null;
-  writeFileSync(
-    join(folder, `${key}.ref.json`),
-    JSON.stringify({
-      key,
-      surfaces: model.surfaces,
-      linesNm: model.wavelengthsNm,
-      objectDistanceMm: model.objectDistanceMm,
-      focalLengthMm: model.focalLengthMm,
-      entrancePupilDiameterMm: pupil && 2 * pupil.epSD,
-      halfFieldDeg: model.halfFieldDeg,
-      rays: pupil ? referenceRays(model, pupil.epSD, model.wavelengthsNm[0]) : [],
-      raysD: pupil ? referenceRays(model, pupil.epSD, LINE_NM.d) : [],
+    if (/(^|[^\r])\n|\r(?!\n)/.test(text)) throw new Error(`${fileName} has a line end other than CRLF`);
+    if (extension !== "csv" && /[^\x20-\x7e\r\n]/.test(text)) throw new Error(`${fileName} is not ASCII`);
+    writeFileSync(join(out, fileName), text);
+    return fileName;
+  };
+  write(exportPrescriptionTable(lens));
+  const reference = {
+    key,
+    table: positions.map((position) => referencePosition(buildExportModel(lens, position, "all"))),
+    positions: positions.map((position) => {
+      const exported = FORMATS.map((format) => exportPrescription(lens, position, format)).filter(({ ok }) => ok);
+      const model = buildExportModel(lens, position);
+      checkPublishedGaps(lens, model);
+      return { files: exported.map(write), ...referencePosition(model), ...(exported.length && traced(lens, model)) };
     }),
-  );
+  };
+  writeFileSync(join(out, `${key}.ref.json`), JSON.stringify(reference));
+}
+
+function referencePosition({ position, surfaces, wavelengthsNm, focalLengthMm, halfFieldDeg, stopSemiDiameterMm }) {
+  return { position, surfaces, linesNm: wavelengthsNm, focalLengthMm, halfFieldDeg, stopSemiDiameterMm };
+}
+
+/** A position must hold the gaps the lens data lists for its stations, not a blend of two rows. */
+function checkPublishedGaps(lens, { position: { name, zoomIndex, focusIndex }, surfaces }) {
+  for (const { surface, values } of lens.source.gaps) {
+    const index = surfaces.findIndex(({ label }) => label === surface);
+    // An extra aperture splits its gap in two rows.
+    const isSplit = lens.source.surfaces.some(({ label, airAperture }) => label === surface && airAperture);
+    if (isSplit) continue;
+    if (index < 0) throw new Error(`no surface ${surface} for a listed gap`);
+    const listed = Number(values[zoomIndex][focusIndex].toPrecision(13));
+    if (surfaces[index].thickness !== listed)
+      throw new Error(`the gap after ${surface} at ${name} is ${surfaces[index].thickness}, not ${listed}`);
+  }
+}
+
+/** What optiland must find in a lens file beyond its rows: the pupil, and rays at the primary and the d line. */
+function traced(lens, model) {
+  const { position, stopSemiDiameterMm, wavelengthsNm } = model;
+  const { epSD } = entrancePupilAtState(stopSemiDiameterMm, position.focusT, position.zoomT, lens);
+  return {
+    entrancePupilDiameterMm: 2 * epSD,
+    rays: referenceRays(model, epSD, wavelengthsNm[0]),
+    raysD: referenceRays(model, epSD, LINE_NM.d),
+  };
 }
 
 /** Skew rays across the pupil on axis and at a moderate slope, and from the axial object point when it is finite. */
-function referenceRays({ request, halfFieldDeg, objectDistanceMm }, pupilRadius, wavelengthNm) {
-  const { state } = request;
+function referenceRays({ state, halfFieldDeg, position: { objectDistanceMm } }, pupilRadius, wavelengthNm) {
   const z0 = -50;
   const reach = Math.min(pupilRadius, state.surfaces[0].sd);
   const slope = 0.3 * Math.tan((Math.min(halfFieldDeg, 60) * Math.PI) / 180);

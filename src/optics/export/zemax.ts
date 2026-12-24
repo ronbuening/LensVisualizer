@@ -4,7 +4,7 @@
  * Syntax and its evidence: agent_docs/prescription-export-formats.md, "Zemax `.zmx`".
  */
 
-import type { ExportMedium, ExportModel, ExportNote, ExportSurface } from "./exportTypes.js";
+import type { ExportMedium, ExportModel, ExportSurface } from "./exportTypes.js";
 import { mediumDispersion } from "./exportModel.js";
 import { asciiText, fileText, headerLines, micronText, num, wrapText, writtenFieldsDeg } from "./text.js";
 
@@ -18,20 +18,23 @@ const EVENASPH_MAX_POWER = 16;
 /**
  * Write a model as a Zemax lens file.
  *
- * @param model - neutral model of a sequential, refractive state
- * @param notes - notes to repeat in the header
+ * @param model - neutral model of a sequential, refractive lens
  * @returns `.zmx` text, ASCII with CRLF line ends
  */
-export function writeZemax(model: ExportModel, notes: readonly ExportNote[]): string {
+export function writeZemax(model: ExportModel): string {
   const slots = (values: readonly number[], fill: number) =>
     [...values.map(num), ...Array<string>(FIELD_SLOTS - values.length).fill(String(fill))].join(" ");
   const fields = writtenFieldsDeg(model);
   const header = [
-    ...headerLines(model, notes),
+    ...headerLines(model),
     "Model glasses are exact at the d line only; OpticStudio fits the other lines.",
     "Switch on ray aiming for off-axis results.",
   ];
-  const { surfaces, wavelengthsNm } = model;
+  const {
+    surfaces,
+    wavelengthsNm,
+    position: { objectDistanceMm },
+  } = model;
   return fileText([
     "VERS 140124 258 36214",
     "MODE SEQ",
@@ -47,7 +50,7 @@ export function writeZemax(model: ExportModel, notes: readonly ExportNote[]): st
     `FWGN ${slots([], 1)}`,
     ...wavelengthsNm.map((nm, i) => `WAVM ${i + 1} ${micronText(nm)} 1`),
     "PWAV 1",
-    ...plainSurface(0, model.objectDistanceMm === null ? "INFINITY" : num(model.objectDistanceMm)),
+    ...plainSurface(0, objectDistanceMm === null ? "INFINITY" : num(objectDistanceMm)),
     ...surfaces.flatMap((surface, i) => lensSurface(surface, i + 1, i === 0 || surfaces[i - 1].medium === null)),
     ...plainSurface(surfaces.length + 1, "0"),
   ]);

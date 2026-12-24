@@ -5,7 +5,7 @@
  */
 
 import { entrancePupil } from "../field/geometry.js";
-import type { ExportModel, ExportNote, ExportSurface } from "./exportTypes.js";
+import type { ExportModel, ExportSurface } from "./exportTypes.js";
 import { asciiText, fileText, headerLines, indexText, num, wrapText, writtenFieldsDeg } from "./text.js";
 import { glassTable } from "./glassTable.js";
 
@@ -36,21 +36,19 @@ export function codeVHoldsPower(power: number): boolean {
 /**
  * Write a model as a CODE V command file.
  *
- * @param model - neutral model of a sequential, refractive state whose aspheres `codeVHoldsPower` admits
- * @param notes - notes to repeat in the header
+ * @param model - neutral model of a sequential, refractive lens whose aspheres `codeVHoldsPower` admits
  * @returns `.seq` text, ASCII with CRLF line ends
  */
-export function writeCodeV(model: ExportModel, notes: readonly ExportNote[]): string {
-  const { state, stopSemiDiameterMm } = model.request;
+export function writeCodeV(model: ExportModel): string {
+  const { state, stopSemiDiameterMm } = model;
+  const { objectDistanceMm } = model.position;
   const { epSD } = entrancePupil(state, { stopSD: stopSemiDiameterMm });
   // CODE V sorts WL from long to short, then applies REF by position, so every list is written in that order.
   const order = model.wavelengthsNm.map((_, i) => i).sort((a, b) => model.wavelengthsNm[b] - model.wavelengthsNm[a]);
   const wavelengths = order.map((i) => num(model.wavelengthsNm[i])).join(" ");
   const { names, glasses } = glassTable(model.surfaces);
   return fileText([
-    ...headerLines(model, notes).flatMap((line) =>
-      wrapText(commandText(line), COMMENT_WIDTH).map((text) => `! ${text}`),
-    ),
+    ...headerLines(model).flatMap((line) => wrapText(commandText(line), COMMENT_WIDTH).map((text) => `! ${text}`)),
     "LEN NEW",
     "RDM Y",
     `TITLE '${commandText(model.name).replace(/'/g, " ")}'`,
@@ -67,7 +65,7 @@ export function writeCodeV(model: ExportModel, notes: readonly ExportNote[]): st
         `  '${name}' ${order.map((i) => indexText(indices[i])).join(" ")}${glass ? ` ! ${commandText(glass)}` : ""}`,
     ),
     "END",
-    `SO 0 ${model.objectDistanceMm === null ? "1E+10" : num(model.objectDistanceMm)}`,
+    `SO 0 ${objectDistanceMm === null ? "1E+10" : num(objectDistanceMm)}`,
     ...model.surfaces.flatMap((surface, i) => lensSurface(surface, names[i])),
     "SI 0 0",
     "GO",

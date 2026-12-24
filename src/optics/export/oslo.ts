@@ -5,7 +5,7 @@
  */
 
 import { axialFanSemiDiameter, entrancePupil } from "../field/geometry.js";
-import type { ExportAsphereTerm, ExportModel, ExportNote, ExportSurface } from "./exportTypes.js";
+import type { ExportAsphereTerm, ExportModel, ExportSurface } from "./exportTypes.js";
 import { glassTable } from "./glassTable.js";
 import { asciiText, fileText, headerLines, indexText, micronText, num, wrapText, writtenFieldsDeg } from "./text.js";
 
@@ -18,19 +18,17 @@ const LETTERS: Readonly<Record<number, string>> = { 4: "AD", 6: "AE", 8: "AF", 1
 /**
  * Write a model as an OSLO lens file.
  *
- * @param model - neutral model of a sequential, refractive state
- * @param notes - notes to repeat in the header
+ * @param model - neutral model of a sequential, refractive lens
  * @returns `.len` text, ASCII with CRLF line ends
  */
-export function writeOslo(model: ExportModel, notes: readonly ExportNote[]): string {
+export function writeOslo(model: ExportModel): string {
+  const { objectDistanceMm } = model.position;
   const imageNumber = model.surfaces.length + 1;
   const wavelengths = `WV ${model.wavelengthsNm.slice(0, WAVELENGTHS).map(micronText).join(" ")}`;
   const { names } = glassTable(model.surfaces);
   return fileText([
     "// OSLO 6.1 0 0 0",
-    ...headerLines(model, notes).flatMap((line) =>
-      wrapText(asciiText(line), COMMENT_WIDTH).map((text) => `// ${text}`),
-    ),
+    ...headerLines(model).flatMap((line) => wrapText(asciiText(line), COMMENT_WIDTH).map((text) => `// ${text}`)),
     `LEN NEW "${asciiText(model.name).replace(/["\\]/g, "")}" ${num(model.focalLengthMm)} ${imageNumber}`,
     `EBR ${num(beamRadius(model))}`,
     fieldLine(model),
@@ -39,7 +37,7 @@ export function writeOslo(model: ExportModel, notes: readonly ExportNote[]): str
     // GLA MOD reads its indices against the wavelengths already set.
     wavelengths,
     "AIR",
-    `  TH ${model.objectDistanceMm === null ? "1.0E+20" : num(model.objectDistanceMm)}`,
+    `  TH ${objectDistanceMm === null ? "1.0E+20" : num(objectDistanceMm)}`,
     "NXT",
     ...model.surfaces.flatMap((surface, i) => lensSurface(surface, names[i])),
     "AIR",
@@ -53,8 +51,7 @@ export function writeOslo(model: ExportModel, notes: readonly ExportNote[]): str
  * OSLO's entrance beam radius is the axial beam's height at surface 1, not the entrance pupil. The two agree for an
  * object at infinity and part as it comes closer.
  */
-function beamRadius({ request, objectDistanceMm }: ExportModel): number {
-  const { state, stopSemiDiameterMm: stopSD } = request;
+function beamRadius({ state, stopSemiDiameterMm: stopSD, position: { objectDistanceMm } }: ExportModel): number {
   const slopePerHeight = objectDistanceMm === null ? 0 : 1 / objectDistanceMm;
   return axialFanSemiDiameter(state, { stopSD, slopePerHeight }) ?? entrancePupil(state, { stopSD }).epSD;
 }
@@ -65,9 +62,10 @@ function beamRadius({ request, objectDistanceMm }: ExportModel): number {
  */
 function fieldLine(model: ExportModel): string {
   const angleDeg = writtenFieldsDeg(model).at(-1)!;
-  if (model.objectDistanceMm === null) return `ANG ${num(angleDeg)}`;
+  const { objectDistanceMm } = model.position;
+  if (objectDistanceMm === null) return `ANG ${num(angleDeg)}`;
   // eslint-disable-next-line no-restricted-syntax -- height of an object point, not a field launch
-  return `OBH ${num(model.objectDistanceMm * Math.tan((angleDeg * Math.PI) / 180))}`;
+  return `OBH ${num(objectDistanceMm * Math.tan((angleDeg * Math.PI) / 180))}`;
 }
 
 function lensSurface(surface: ExportSurface, glass: string | null): string[] {

@@ -1,12 +1,14 @@
 /** Public prescription-export seam; implementations live in the focused engine subdirectories. */
 export { buildExportModel } from "./export/exportModel.js";
-export { exportPrescription } from "./export/exportPrescription.js";
+export { exportPositions } from "./export/exportPositions.js";
+export { exportPrescription, exportPrescriptionTable, exportProblems } from "./export/exportPrescription.js";
 export type {
+  ExportedFile,
   ExportFormat,
   ExportModel,
   ExportNote,
+  ExportPosition,
   ExportProblem,
-  ExportRequest,
   ExportResult,
   ExportSurface,
 } from "./export/exportTypes.js";

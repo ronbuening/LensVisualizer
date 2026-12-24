@@ -145,19 +145,15 @@ export function fileText(lines: readonly string[]): string {
 const LICENSE_LINE = "CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/";
 
 /**
- * The header of an exported file, one paragraph per entry: where the numbers come from, that they are not the maker's,
- * the terms of use, the position written, and what each note means for this file.
+ * Where the numbers come from, that they are not the maker's, and the terms of use: the same for every file of a lens.
  *
  * @param model - neutral lens model
- * @param notes - notes that apply to the format being written
  * @returns English paragraphs, not yet reduced to ASCII or wrapped
  */
-export function headerLines(model: ExportModel, notes: readonly ExportNote[]): string[] {
-  const { state } = model.request;
-  const { source, attachedTeleconverter: converter, aberrationControl } = state.lens;
+export function sourceLines({ state }: ExportModel): string[] {
+  const { source, attachedTeleconverter: converter } = state.lens;
   const citation = lensDisplaySubtitle(source);
   const issuer = sourceDocumentKind(source.source) === "maker-document" ? `${source.source.issuer}: ` : "";
-  const page = `${SITE_URL}${canonicalPagePath(`/lens/${converter?.hostKey ?? source.key}`)}`;
   return [
     ...(citation ? [`Source: ${issuer}${citation}`] : []),
     ...(converter
@@ -169,30 +165,52 @@ export function headerLines(model: ExportModel, notes: readonly ExportNote[]): s
       : []),
     "A model of the published design, not the maker's production data.",
     LICENSE_LINE,
-    `Credit: Surface & Stop, ${page}`,
-    `Position: focal length ${rounded(model.focalLengthMm, 3)} mm, f/${formatFNumber(model.request.fNumber)}, ${
-      model.objectDistanceMm === null
+    `Credit: Surface & Stop, ${SITE_URL}${canonicalPagePath(`/lens/${converter?.hostKey ?? source.key}`)}`,
+  ];
+}
+
+/**
+ * How the file states its glass.
+ *
+ * @param model - neutral lens model
+ * @returns one paragraph; none where elements state different lines
+ */
+export function glassLines({ primaryLine }: ExportModel): string[] {
+  return primaryLine
+    ? [`Glass is given by index, stated for the ${primaryLine} line, which is the primary wavelength.`]
+    : [];
+}
+
+/** That a lens file leaves its movements out. */
+export const MOVEMENT_TEXT = "Shift and tilt are not written: the lens is centered.";
+
+/**
+ * The header of a lens file, one paragraph per entry: its source and terms, the position written, and what each note
+ * means for this file.
+ *
+ * @param model - neutral lens model
+ * @returns English paragraphs, not yet reduced to ASCII or wrapped
+ */
+export function headerLines(model: ExportModel): string[] {
+  const { fNumber, objectDistanceMm } = model.position;
+  return [
+    ...sourceLines(model),
+    `Published position: focal length ${rounded(model.focalLengthMm, 3)} mm, f/${formatFNumber(fNumber)}, ${
+      objectDistanceMm === null
         ? "object at infinity"
-        : `object ${rounded(model.objectDistanceMm, 3)} mm before the first surface`
+        : `object ${rounded(objectDistanceMm, 3)} mm before the first surface`
     }`,
-    ...(aberrationControl && state.aberrationT !== 0
-      ? [`${aberrationControl.label} control at ${rounded(state.aberrationT, 3)}`]
-      : []),
-    ...(model.primaryLine
-      ? [`Glass is given by index, stated for the ${model.primaryLine} line, which is the primary wavelength.`]
-      : []),
-    ...notes.map((note) => noteText(note, model)),
+    ...glassLines(model),
+    ...model.notes.map((note) => noteText(note, model)),
   ];
 }
 
 function noteText(note: ExportNote, model: ExportModel): string {
   switch (note) {
     case "movement-not-written":
-      return "Shift and tilt are not written: the lens is centered.";
+      return MOVEMENT_TEXT;
     case "estimated-object-distance":
-      return model.objectDistanceMm === null
-        ? "The focus slider gives no usable object distance here, so the object is written at infinity."
-        : "The object distance is the focus slider's, not one the source states.";
+      return "The object distance is the focus slider's, not one the source states.";
     case "field-capped-at-89":
       return `The half field is ${rounded(model.halfFieldDeg, 2)} degrees; the fields written stop at ${MAX_WRITTEN_FIELD_DEG}.`;
     case "air-aperture-not-written":

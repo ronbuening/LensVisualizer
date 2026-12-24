@@ -2,12 +2,12 @@
 
 Run by scripts/audit-prescription-export.mjs, which writes the files; by hand:
 
-    python audit-prescription-export.py <folder> [--shard=i/n] [--formats=zmx,seq,len,csv] [lens-key ...]
+    python audit-prescription-export.py <folder> [--shard=i/n] [lens-key ...]
 
 Checked against optiland a9e544a2. Two readers are extended here, and only here, because optiland lacks them:
 CODE V private catalogues (PRV ... END) and Zemax extended aspheres (XASPHERE, XOSPHERE). For those two the check rests
 on this repository's reading of the vendors' manuals.
-Prints one JSON object: per format the files read, failures, and the largest differences.
+Prints one JSON object: per kind of position and format the files read, failures, and the largest differences.
 """
 
 import csv
@@ -145,7 +145,7 @@ def compare(optic, tables, ref, kind):
                 worst["index"] = max(worst["index"], abs(tables[i][nm] - medium["indices"][line]))
     worst["position_mm"] = max(worst["position_mm"], abs(float(optic.surfaces[-1].geometry.cs.z) - z))
     # The object, and the first-order numbers optiland derives from the file: a floating stop, EPD or EBR gives a pupil.
-    distance = ref["objectDistanceMm"]
+    distance = ref["position"]["objectDistanceMm"]
     if bool(optic.object_surface.is_infinite) != (distance is None):
         raise ValueError("one object is at infinity and the other is not")
     if distance is not None:
@@ -170,39 +170,69 @@ def compare(optic, tables, ref, kind):
     return worst
 
 
+def cell(text):
+    return float(text) if text else None
+
+
 def compare_csv(path, ref):
-    """Reads the table as a spreadsheet would and compares every cell with the exported surface."""
+    """Reads both tables as a spreadsheet would and compares every number with the exported positions."""
     raw = path.read_bytes()
     if not raw.startswith(b"\xef\xbb\xbf"):
         raise ValueError("no byte-order mark")
-    rows = list(csv.reader(raw.decode("utf-8-sig").splitlines()))
-    first = next(i for i, row in enumerate(rows) if not row[0].startswith("#"))
-    heading, table = rows[first], rows[first + 1 :]
-    want = ref["surfaces"]
-    if len(table) != len(want):
-        raise ValueError(f"{len(table)} surfaces read, {len(want)} written")
+    rows = [row for row in csv.reader(raw.decode("utf-8-sig").splitlines()) if not row or not row[0].startswith("#")]
+    gap = rows.index([])
+    positions = [dict(zip(rows[0], row, strict=True)) for row in rows[1:gap]]
+    heading = rows[gap + 1]
+    table = [dict(zip(heading, row, strict=True)) for row in rows[gap + 2 :]]
+    models = ref["table"]
+    surfaces = models[0]["surfaces"]
+    if (len(positions), len(table)) != (len(models), len(surfaces)):
+        raise ValueError(f"{len(positions)} positions and {len(table)} surfaces read")
+    if len(set(heading)) != len(heading):
+        raise ValueError("two columns have one heading")
     worst = dict.fromkeys(CSV_LIMITS, 0.0)
-    for cells, row in zip(table, want, strict=True):
-        got = dict(zip(heading, cells, strict=True))
-        terms = {f"A{term['power']}": term["coefficient"] for term in row["terms"]}
-        if set(terms) - set(heading):
-            raise ValueError(f"no column for {sorted(set(terms) - set(heading))}")
-        numbers = {
-            "radius_mm": math.inf if row["radius"] is None else row["radius"],
-            "thickness_mm": row["thickness"],
-            **({"clear_semi_diameter_mm": row["semiDiameter"]} if row["clips"] else {}),
-            **({"K": row["conic"]} if row["conic"] else {}),
-            **terms,
-        }
-        for column, value in numbers.items():
-            if float(got[column]) != value:
-                worst["value"] = max(worst["value"], abs(float(got[column]) - value))
-        empty = {"K", *(h for h in heading if re.fullmatch(r"A\d+", h))} - set(numbers)
-        if any(got.get(column) for column in empty) or (got["clear_semi_diameter_mm"] and not row["clips"]):
-            raise ValueError(f"a value the surface does not have at {row['label']}")
+
+    def check(name, got, want):
+        """`want` is None where the cell must be empty."""
+        value = cell(got)
+        if (value is None) != (want is None):
+            raise ValueError(f"{name} reads {got!r}, not {want}")
+        if value is not None and value != want:
+            worst["value"] = max(worst["value"], abs(value - want))
+
+    for i, row in enumerate(surfaces):
+        got = table[i]
+        radii = {model["surfaces"][i]["semiDiameter"] for model in models}
+        fixed = len(radii) == 1
         if got["surface"] != row["label"] or (got["stop"] == "yes") != row["isStop"]:
             raise ValueError(f"label or stop differs at {row['label']}")
+        check("radius_mm", got["radius_mm"], math.inf if row["radius"] is None else row["radius"])
+        check("clear_semi_diameter_mm", got["clear_semi_diameter_mm"], row["semiDiameter"] if row["clips"] and fixed else None)
+        terms = {f"A{term['power']}": term["coefficient"] for term in row["terms"]}
+        if set(terms) - set(heading) or (row["conic"] and "K" not in heading):
+            raise ValueError(f"no column for a term of {row['label']}")
+        for column in (h for h in heading if h == "K" or re.fullmatch(r"A\d+", h)):
+            check(column, got[column], (row["conic"] or None) if column == "K" else terms.get(column))
         worst["index"] = max(worst["index"], abs(float(got["n_primary"]) - row["statedIndex"]))
+        for model in models:
+            name = model["position"]["name"]
+            check(f"thickness at {name}", got[f"thickness_mm_{name}"], model["surfaces"][i]["thickness"])
+        if not fixed and not row["isStop"]:
+            for model, line in zip(models, positions, strict=True):
+                check(row["label"], line[f"{row['label']}_semi_diameter_mm"], model["surfaces"][i]["semiDiameter"])
+    for model, line in zip(models, positions, strict=True):
+        position = model["position"]
+        distance = position["objectDistanceMm"]
+        if line["position"] != position["name"]:
+            raise ValueError(f"{line['position']} is not {position['name']}")
+        origin = "" if distance is None else "source" if position["distanceCertified"] else "focus slider"
+        if line["object_distance_from"] != origin:
+            raise ValueError(f"object distance origin differs at {position['name']}")
+        check("object_distance_mm", line["object_distance_mm"], math.inf if distance is None else distance)
+        check("focal_length_mm", line["focal_length_mm"], model["focalLengthMm"])
+        check("f_number", line["f_number"], position["fNumber"])
+        check("stop_semi_diameter_mm", line["stop_semi_diameter_mm"], model["stopSemiDiameterMm"])
+        check("half_field_deg", line["half_field_deg"], model["halfFieldDeg"])
     return worst
 
 
@@ -213,26 +243,41 @@ def main():
     shard, shards = (int(v) for v in options.get("shard", "0/1").split("/"))
     refs = sorted(p for p in folder.glob("*.ref.json") if not keys or p.name.removesuffix(".ref.json") in keys)
     report = {}
-    for kind in options.get("formats", "zmx,seq,len,csv").split(","):
-        limits = CSV_LIMITS if kind == "csv" else LIMITS
-        entry = report[kind] = {"files": 0, "withoutRays": 0, "worst": dict.fromkeys(limits, 0.0), "failed": {}}
-        for path in refs[shard::shards]:
-            ref = json.loads(path.read_text())
-            source = folder / f"{ref['key']}.{kind}"
-            if not source.exists():
-                continue
-            entry["files"] += 1
-            entry["withoutRays"] += kind != "csv" and not ref["rays"]
-            try:
-                worst = compare_csv(source, ref) if kind == "csv" else compare(*READERS[kind](source), ref, kind)
-            except Exception as error:  # noqa: BLE001 - every failure is a row of the report
-                entry["failed"][ref["key"]] = f"{type(error).__name__}: {error}"[:200]
-                continue
-            over = {k: v for k, v in worst.items() if not v <= limits[k]}
-            if over:
-                entry["failed"][ref["key"]] = over
-            else:
-                entry["worst"] = {k: max(v, entry["worst"][k]) for k, v in worst.items()}
+
+    def record(group, kind, name, limits, perform):
+        entry = report.setdefault(group, {}).setdefault(
+            kind, {"files": 0, "withoutRays": 0, "worst": dict.fromkeys(limits, 0.0), "failed": {}}
+        )
+        entry["files"] += 1
+        try:
+            worst = perform()
+        except Exception as error:  # noqa: BLE001 - every failure is a row of the report
+            entry["failed"][name] = f"{type(error).__name__}: {error}"[:200]
+            return entry
+        over = {k: v for k, v in worst.items() if not v <= limits[k]}
+        if over:
+            entry["failed"][name] = over
+        else:
+            entry["worst"] = {k: max(v, entry["worst"][k]) for k, v in worst.items()}
+        return entry
+
+    for path in refs[shard::shards]:
+        ref = json.loads(path.read_text())
+        table = folder / f"{ref['key']}.csv"
+        record("all", "csv", table.name, CSV_LIMITS, lambda: compare_csv(table, ref))  # noqa: B023
+        for position in ref["positions"]:
+            group = "infinity" if position["position"]["objectDistanceMm"] is None else "close focus"
+            for name in position["files"]:
+                kind = name.rsplit(".", 1)[1]
+                source = folder / name
+                entry = record(
+                    group,
+                    kind,
+                    name,
+                    LIMITS,
+                    lambda: compare(*READERS[kind](source), position, kind),  # noqa: B023
+                )
+                entry["withoutRays"] += not position["rays"]
     print(json.dumps(report))
 
 
