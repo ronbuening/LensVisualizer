@@ -15,7 +15,6 @@ on `main`. Delete this file with the plan.
 | Path under `agent_docs/prescription-export/` | Use |
 | --- | --- |
 | `samples/` | Output for a prime, for a zoom at close focus and for a lens with odd-order aspheres |
-| `mockups/` | Desktop dialog and phone sheet |
 
 ### Running the check
 
@@ -47,38 +46,16 @@ failure and 2 means optiland is missing, so the audit did not run.
 
 ## Prompts
 
-Start each with one of these. E3, E4 and E5 can run at the same time once E2 has merged; E2 adds the zip writer that E3
-reuses.
-
-### E2: link, dialog and phone sheet
-
-```text
-Implement stage E2 of PRESCRIPTION_EXPORT_PLAN.md. The writers are in src/optics/export/.
-
-Read first: the plan's "Where It Goes In The Interface" and E2 sections, both files in
-agent_docs/prescription-export/mockups/, agent_docs/architecture/viewer-and-diagram.md,
-agent_docs/architecture/ui-components.md, agent_docs/architecture/localization.md and agent_docs/changelog.md.
-
-Add the export link to DiagramHeader's title row and the dialog, as a bottom sheet below 900 px. Follow the mockups for
-layout and the app's own theme tokens for color. Offer only the positions exportPositions(lens) lists: preselect the
-published position nearest the one on screen (nearestPublishedStation), and offer the others and "All N published
-positions", which downloads one zip. Write the zip with a small stored-only writer in src/utils/storedZip.ts, with no new
-dependency. A lens with one position shows it as plain text, and the CSV has no position choice. Add strings in
-English, German, Japanese and Korean and record them.
-
-Done when: the standard checks and npm run build pass, and you have checked in a browser at 1440, 820, 390 and 360 px and
-in all four themes every point under E2's Verification. Attach screenshots of the desktop dialog, the phone sheet and a
-mirror lens's refused formats to the pull request.
-```
+Start each with one of these. They can run at the same time.
 
 ### E3: exact glass for Zemax
 
 ```text
-Implement stage E3 of PRESCRIPTION_EXPORT_PLAN.md. E2 has merged.
+Implement stage E3 of PRESCRIPTION_EXPORT_PLAN.md.
 
 Fit each exported glass to AGF formula 1 (Schott: n² = a0 + a1·λ² + a2·λ⁻² + a3·λ⁻⁴ + a4·λ⁻⁶ + a5·λ⁻⁸, λ in micrometres)
 over 435.8 to 656.3 nm. Fit in a scaled variable by QR: the raw normal equations are badly conditioned. Write the .agf,
-name it in GCAT, and offer a zip with the .zmx, the .agf and a short text file. optiland reads .agf folders through the
+name it in GCAT, and offer a zip (src/utils/storedZip.ts) with the .zmx, the .agf and a short text file. optiland reads .agf folders through the
 agf_dirs argument of load_zemax_file.
 
 Done when: the standard checks pass, and the audit reads each pair with every written index within 1e-6 and rays at F
@@ -88,10 +65,10 @@ and C within 1e-4 mm.
 ### E4: one file for every position
 
 ```text
-Implement stage E4 of PRESCRIPTION_EXPORT_PLAN.md for <Zemax, CODE V or OSLO>. E2 has merged.
+Implement stage E4 of PRESCRIPTION_EXPORT_PLAN.md for <Zemax, CODE V or OSLO>.
 
 First show the evidence: a genuine file saved by that program with two configurations. Quote its configuration rows, say
-what each value means, and add them to agent_docs/prescription-export-formats.md. If there is no such file, stop and report
+what each value means, and add them to agent_docs/architecture/prescription-export.md. If there is no such file, stop and report
 that. Then add a single-file choice beside "All N published positions" for this format: the same positions, from
 exportPositions(lens), as configurations.
 
@@ -102,10 +79,10 @@ the separate file for that position.
 ### E5: systems the first release refuses
 
 ```text
-Implement the row "<system>" of stage E5 in PRESCRIPTION_EXPORT_PLAN.md. E2 has merged.
+Implement the row "<system>" of stage E5 in PRESCRIPTION_EXPORT_PLAN.md.
 
 First show the evidence the row asks for: quote the manual page or genuine file that fixes the syntax, sign and units, and
-add it to agent_docs/prescription-export-formats.md. If you cannot find it, stop and report that. Then extend the writers,
+add it to agent_docs/architecture/prescription-export.md. If you cannot find it, stop and report that. Then extend the writers,
 the refusal codes and the audit for this system only.
 
 Done when: the standard checks pass, the audit traces every lens of this system within 1e-6 mm, and no other lens's file
