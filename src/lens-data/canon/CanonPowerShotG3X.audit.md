@@ -44,3 +44,11 @@ off-axis cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes 
 
 The field solve fell back to a modeled angle for one point. The achieved height was 7.406 mm.
 The loss comparison excludes that field.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2016148731A.pdf`, Numerical Example 6, PDF pages 20-21.
+- The source tabulates all three infinity states. The focal lengths match (9.06 / 24.18 / 213.4 mm).
+- The zoom gaps after S5, the stop, S23, S30 and S33 match the print at every station.
+- The gap after S11 is the printed spacing plus a constant 0.100 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
