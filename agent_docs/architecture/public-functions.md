@@ -41,7 +41,7 @@ is `prescription/teleconverterCompatibility.ts`; `mount/` is outside this bounda
 | `chromatic.ts` | Channel metadata, spectral lines, dispersion compilation/resolution/quality and chromatic ray tracing |
 | `glassCatalog.ts` | Glass entries, catalog resolution, tolerances and index evaluation |
 | `publishedStations.ts` | Published station grids, coordinates, labels and availability |
-| `prescriptionExport.ts` | The positions a lens can be exported at (`exportPositions`: its published stations, never one between them), one position as a Zemax, CODE V or OSLO file (`exportPrescription`), every position as one CSV (`exportPrescriptionTable`), and why a format cannot hold a lens (`exportProblems`); `buildExportModel` gives the format-neutral rows to `npm run audit:prescription-export` |
+| `prescriptionExport.ts` | The positions a lens can be exported at (`exportPositions`: its published stations, never one between them), one position as a Zemax, CODE V or OSLO file (`exportPrescription`), every position as one CSV (`exportPrescriptionTable`), the glass catalog for Zemax files (`exportGlassCatalog`), and why a format cannot hold a lens (`exportProblems`); `buildExportModel` gives the format-neutral rows to `npm run audit:prescription-export` |
 | `validation.ts` | Named `validateLensData`, `validateCanonicalLens`, `validateTeleconverterData`, the rim-cut beam rule (`validateRimCutBeams`, `rimCutBeamReach`) and its dense probe (`rimCutDenseProbe`) and schema helpers |
 | `geometry.ts` | Positional sag functions, numerical geometry constants, shared vector helpers and a surface's clear radius under a rim cut (`clearSemiDiameter`) |
 | `types.ts` | Engine types and preparation errors |

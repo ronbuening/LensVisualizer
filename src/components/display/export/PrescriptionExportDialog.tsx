@@ -5,7 +5,7 @@
  * the lens stay in the list, disabled, with the reason.
  */
 
-import { useId, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { Fragment, useId, useState, type CSSProperties, type KeyboardEvent } from "react";
 import OverlayModal from "../../layout/OverlayModal.js";
 import { ENGLISH_CONTENT_LANG } from "../../../i18n/pageLocale.js";
 import { msg, splitMsg } from "../../../i18n/viewerMsg.js";
@@ -56,6 +56,8 @@ export default function PrescriptionExportDialog({
     setAllPositions,
     choice,
     setChoice,
+    glassCatalog,
+    setGlassCatalog,
     problems,
     files,
     download,
@@ -215,27 +217,58 @@ export default function PrescriptionExportDialog({
               const { name, extension, description, unchecked } = EXPORT_FORMATS[option];
               const refusal = exportProblemText(problems[option]);
               return (
-                <label key={option} style={row(choice === option, refusal !== null)}>
-                  <input
-                    type="radio"
-                    name={`${group}-format`}
-                    checked={choice === option}
-                    disabled={refusal !== null}
-                    onChange={() => {
-                      setChoice(option);
-                      setMessage(null);
-                    }}
-                    style={radio}
-                  />
-                  <span style={{ minWidth: 0 }}>
-                    <span style={{ opacity: refusal ? 0.55 : 1 }}>
-                      <span>{name}</span> <span style={{ color: t.muted }}>{extension}</span>
+                <Fragment key={option}>
+                  <label style={row(choice === option, refusal !== null)}>
+                    <input
+                      type="radio"
+                      name={`${group}-format`}
+                      checked={choice === option}
+                      disabled={refusal !== null}
+                      onChange={() => {
+                        setChoice(option);
+                        setMessage(null);
+                      }}
+                      style={radio}
+                    />
+                    <span style={{ minWidth: 0 }}>
+                      <span style={{ opacity: refusal ? 0.55 : 1 }}>
+                        <span>{name}</span> <span style={{ color: t.muted }}>{extension}</span>
+                      </span>
+                      <span style={{ ...small, display: "block" }}>
+                        {refusal ?? [description, unchecked].filter(Boolean).join(" · ")}
+                      </span>
                     </span>
-                    <span style={{ ...small, display: "block" }}>
-                      {refusal ?? [description, unchecked].filter(Boolean).join(" · ")}
-                    </span>
-                  </span>
-                </label>
+                  </label>
+                  {option === "zemax" && !refusal ? (
+                    <label
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 10,
+                        minHeight: isWide ? undefined : 44,
+                        margin: "0 0 8px 24px",
+                        color: t.value,
+                        cursor: "pointer",
+                        fontSize: 12.5,
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={glassCatalog}
+                        onChange={(event) => {
+                          setGlassCatalog(event.target.checked);
+                          if (event.target.checked) setChoice("zemax");
+                          setMessage(null);
+                        }}
+                        style={radio}
+                      />
+                      <span style={{ minWidth: 0 }}>
+                        <span>{msg("viewer.export.glassCatalog")}</span>
+                        <span style={{ ...small, display: "block" }}>{msg("viewer.export.glassCatalogHelp")}</span>
+                      </span>
+                    </label>
+                  ) : null}
+                </Fragment>
               );
             })}
           </fieldset>

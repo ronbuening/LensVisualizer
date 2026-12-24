@@ -163,6 +163,9 @@ export const viewer = {
   "viewer.export.positionHelp": "出典に記載のある位置のみです。いずれも絞り開放です。",
   "viewer.export.format": "ファイル形式",
   "viewer.export.forZemax": "OpticStudioと、そのファイルを読み込めるソフト用",
+  "viewer.export.glassCatalog": "正確な硝材データ付き（.agf）",
+  "viewer.export.glassCatalogHelp":
+    "先にOpticStudioへコピーする硝材カタログを含むZIPです。ない場合、d線以外の屈折率はOpticStudioの近似になります。",
   "viewer.export.forProgram": "{program}用",
   "viewer.export.forSpreadsheet": "表計算ソフト用。記載のある全位置を1つの表にまとめます",
   "viewer.export.table": "表",

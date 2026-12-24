@@ -35,7 +35,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * IMAGE PLANE: the final spacing is the printed d18 = 23.7 mm against a paraxial back focus of 23.722 mm. The patent
  * says the image forms in the plane of best setting; real rays at pupil zones 0.5–0.85 cross the axis
- * 23.685–23.699 mm behind the last surface.
+ * 23.685–23.699 mm behind the last surface. The printed plane is kept as a best-focus plane (LENS_DATA_SPEC
+ * Image-Plane Consistency): paraxial offset +0.022 mm (20.7 depths); real-ray axial best focus -0.013 mm, inside the
+ * ±0.05 mm of the printed decimal.
  *
  * FOCUS: infinity only. The patent prints no close-focus spacing or moving group; closeFocusM is a far placeholder,
  * not a minimum focus distance. The maker's 0.7 m is catalog.closeFocusM.marketing.

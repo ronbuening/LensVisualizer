@@ -32,6 +32,9 @@ export interface PrescriptionExport {
   setAllPositions: (all: boolean) => void;
   choice: ExportChoice;
   setChoice: (choice: ExportChoice) => void;
+  /** Whether Zemax files come with a glass catalog, which the reader has to install. Kept while another format is chosen. */
+  glassCatalog: boolean;
+  setGlassCatalog: (wanted: boolean) => void;
   /** Why each format is refused; empty where it is not. */
   problems: Readonly<Record<ExportChoice, readonly ExportProblem[]>>;
   /** The files of the current choice; more than one leaves as a zip. */
@@ -46,12 +49,15 @@ export function downloadExtension(files: readonly ExportedFile[]): string {
   return files.length > 1 ? ".zip" : (/\.[a-z]+$/.exec(files[0]?.fileName ?? "")?.[0] ?? "");
 }
 
-/** Pack written files for download: one as it is, several as a zip named after what they share. */
-export function packDownload(files: readonly ExportedFile[], positions: readonly ExportPosition[]): ExportDownload {
+/**
+ * Pack written files for download: one as it is, several as a zip.
+ *
+ * @param files - files in archive order
+ * @param archiveName - name of the zip without its extension; unused for a single file
+ */
+export function packDownload(files: readonly ExportedFile[], archiveName: string): ExportDownload {
   const [first] = files;
   if (files.length > 1) {
-    const extension = downloadExtension([first]);
-    const lens = first.fileName.slice(0, -`-${positions[0].name}${extension}`.length);
     return {
       blob: new Blob(
         [
@@ -64,7 +70,7 @@ export function packDownload(files: readonly ExportedFile[], positions: readonly
           type: "application/zip",
         },
       ),
-      fileName: `${lens}-${extension.slice(1)}.zip`,
+      fileName: `${archiveName}.zip`,
     };
   }
   /* A text type would let some phones rename a .zmx to .txt. */
@@ -83,6 +89,7 @@ export default function usePrescriptionExport(L: RuntimeLens, zoomT: number, foc
   const [pickedIndex, setPositionIndex] = useState<number | null>(null);
   const [allPositions, setAllPositions] = useState(false);
   const [pickedChoice, setChoice] = useState<ExportChoice | null>(null);
+  const [glassCatalog, setGlassCatalog] = useState(false);
 
   useEffect(() => {
     let open = true;
@@ -121,20 +128,32 @@ export default function usePrescriptionExport(L: RuntimeLens, zoomT: number, foc
   const positionIndex = pickedIndex ?? offer?.nearestIndex ?? 0;
   const choice = pickedChoice ?? offer?.firstChoice ?? "zemax";
 
-  const files = useMemo<readonly ExportedFile[] | null>(() => {
-    if (!writers || !offer) return [];
+  const written = useMemo<{ files: readonly ExportedFile[]; archiveName: string } | null>(() => {
+    if (!writers || !offer) return { files: [], archiveName: "" };
     try {
-      if (choice === "csv") return [writers.exportPrescriptionTable(L)];
+      if (choice === "csv") return { files: [writers.exportPrescriptionTable(L)], archiveName: "" };
       const wanted = allPositions ? offer.positions : offer.positions.slice(positionIndex, positionIndex + 1);
-      const results = wanted.map((position) => writers.exportPrescription(L, position, choice));
-      return results.every((result) => result.ok) && results.length ? results : null;
+      const withCatalog = choice === "zemax" && glassCatalog;
+      const lensFiles = wanted.flatMap((position) => {
+        const result = writers.exportPrescription(L, position, choice, { glassCatalog: withCatalog });
+        return result.ok ? [result] : [];
+      });
+      if (!lensFiles.length || lensFiles.length < wanted.length) return null;
+      const extension = downloadExtension(lensFiles.slice(0, 1));
+      const name = lensFiles[0].fileName.slice(0, -extension.length);
+      const stem = allPositions ? name.slice(0, -`-${wanted[0].name}`.length) : name;
+      return {
+        files: withCatalog ? [...lensFiles, ...writers.exportGlassCatalog(L)] : lensFiles,
+        archiveName: `${stem}-${extension.slice(1)}${withCatalog ? "-with-glass" : ""}`,
+      };
     } catch {
       return null;
     }
-  }, [writers, offer, L, choice, allPositions, positionIndex]);
+  }, [writers, offer, L, choice, glassCatalog, allPositions, positionIndex]);
+  const files = written?.files ?? [];
 
   return {
-    status: loadFailed || files === null ? "failed" : offer ? "ready" : "loading",
+    status: loadFailed || written === null ? "failed" : offer ? "ready" : "loading",
     positions: offer?.positions ?? [],
     positionIndex,
     setPositionIndex,
@@ -142,8 +161,10 @@ export default function usePrescriptionExport(L: RuntimeLens, zoomT: number, foc
     setAllPositions,
     choice,
     setChoice,
+    glassCatalog,
+    setGlassCatalog,
     problems: offer?.problems ?? NO_PROBLEMS,
-    files: files ?? [],
-    download: () => (files?.length && offer ? packDownload(files, offer.positions) : null),
+    files,
+    download: () => (written?.files.length ? packDownload(written.files, written.archiveName) : null),
   };
 }

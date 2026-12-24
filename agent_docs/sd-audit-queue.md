@@ -125,27 +125,41 @@ there; check them against the patent figure.
 
 ## Section E — MTF image-plane census
 
-These lenses place their image plane away from their own prescription's paraxial focus at infinity, by more than
+These lens stations place their image plane away from their own prescription's paraxial focus at infinity, by more than
 `MTF_IMAGE_PLANE_DEPTHS` (10) diffraction depths of focus (2λN² at the d line and the open f-number). At the authored
 plane their MTF collapses; the MTF tab's default best axial focus (and its "Design plane (auto)" option) refocuses
 them and says why. Where diagnosed, the
 source's printed back focus contradicts its prescription; undiagnosed rows may be transcription errors. Folding a listed plate to its air-equivalent, or
 modeling it in `rearPlates`, leaves paraxial defocus unchanged, so plates alone rarely explain these offsets.
-Regenerate (about three minutes):
+Regenerate (seconds; every zoom station, hidden configuration members and lenses the MTF cannot trace are included,
+and `--min-depths=N` lowers the threshold):
 
 ```bash
 node --import ./scripts/ts-js-specifier-hook-register.mjs scripts/audit-mtf.mjs --focus
 ```
 
-Work each row with [lens-patent-audit.md](lens-patent-audit.md) and the source PDF. Correct transcription errors,
-and model plates the source lists in `rearPlates`. Where the source itself is inconsistent, follow the source-errata
-standard in [lens-patent-audit.md](lens-patent-audit.md#source-errata) (an unresolved contradiction is queued in
-Section G), then delete the row here. Offset is paraxial focus minus the authored plane (positive: the plane sits in front of focus).
+Work each row under [Image-Plane Consistency](../src/lens-data/LENS_DATA_SPEC.md#image-plane-consistency): correct
+transcription errors and model artefacts, re-solve rounded or inconsistent rows back focus first, and keep a deliberate
+best-focus plane (the kept lenses are listed in [decisions.md](decisions.md)). A source contradiction is judged by the
+source-errata standard in [lens-patent-audit.md](lens-patent-audit.md#source-errata); an unresolved one is queued in
+Section G. Delete the row here when it is done. Offset is paraxial focus minus the authored plane (positive: the plane
+sits in front of focus).
 
 | Lens                                    | File                                          | Offset (mm) | Depths | Cause                                                                                        | Status                                                                        |
 | --------------------------------------- | --------------------------------------------- | ----------- | ------ | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| NIKON R-UW AF ZOOM-NIKKOR 20-35mm f/2.8 | `nikon/NikonRUWAFZoomNikkor2035mmf28.data.ts` | +0.220      | 24     | Water interface is already traced; several existing source emendations remain unverified     | partial (rear plate migrated; source reconstruction unresolved)               |
-| HASSELBLAD XCD 45mm f/3.5               | `hasselblad/HasselbladXCD3545.data.ts`        | +0.171      | 12     | Data note: source infinity BF 26.88 mm kept although the raw prescription computes otherwise | blocked (patent missing: WO2017221949A1; only Japanese republication present) |
+| NIKON R-UW AF ZOOM-NIKKOR 20-35mm f/2.8 | `nikon/NikonRUWAFZoomNikkor2035mmf28.data.ts` | +0.220 / +0.138 | 22.5 / 14.1     | Water interface is already traced; several existing source emendations remain unverified     | partial (rear plate migrated; source reconstruction unresolved)               |
+| NIKON AI ZOOM-NIKKOR 35-105mm f/3.5-4.5 S | `nikon/NikonAIZoomNikkor35105mmf3545.data.ts` | +0.942 / +1.330 / +1.677 | 66 / 71 / 71 | Table 7's d9 = 1.0 against 3.5 in Tables 4–6 leaves EFL 3.4 % long and the plane off at every station; with 3.5 the remainder is sibling-sized. Decide d9 (Sections F and G), then re-solve BF per station (52.607839 / 65.652104 / 78.807634 with d9 = 3.5) | blocked (d9 ruling) |
+| VILTROX AF 35mm f/1.2 LAB | `viltrox/ViltroxAF35mmf12LAB.data.ts` | −0.045 | 27 | Rounded source rows; real-ray best focus (−0.028 mm) is also outside 10 depths, so the plane is not a kept one | todo (re-solve the gap ahead of GL; the near row's distance origin is open in Section G) |
+
+Follow-ups the image-plane pass left open:
+
+| Lens | Open item |
+| --- | --- |
+| [Nikon AF-S 28-300mm](../src/lens-data/nikon/NikonNikkorAFS28300mmf3556G.audit.md) | Measure the S26–S35A rims against Fig. 4 at the corrected d25 before changing any of them. |
+| [Canon PowerShot G1 X II](../src/lens-data/canon/CanonPowerShotG1XII125625mmf239.audit.md) | The B1 rims (S2/S3) clip the middle station's corner; check them against the patent figure before widening. |
+| [Viltrox AF 35mm f/1.8](../src/lens-data/viltrox/ViltroxAF35mmf18FE.audit.md) | The S9 rim trims the axial beam to f/1.81; a rim pass could clear it. The infinity row moves L31 (f 34.80 against 34.5); solving S19 instead keeps f but puts the 0.3 m row at 0.44 m. A family print of the focus table would settle it. |
+| [Nikon R-UW AF 13mm](../src/lens-data/nikon/NikonRUWAFNikkor13mmf28.audit.md) | The full underwater field needs an object-space medium in the projection launch (`src/optics/projection.ts`). |
+| [Vivitar Series 1 70-210mm f/2.8-4](../src/lens-data/vivitar/VivitarSeries170210mmf284.audit.md) | The wide D2 correction has no `corrected` erratum, and the analysis's 1.6 m wide-end close focus has no source. |
 
 ## Section F — traced field coverage below 90%
 
@@ -271,6 +285,9 @@ standard in [lens-patent-audit.md](lens-patent-audit.md#source-errata).
 | Files with comment-only source corrections                                                          | Lens files whose headers describe an erratum or misprint in the source but carry no `sourceErrata` entry, from before the field existed (`grep -rli "erratum\|misprint" src/lens-data --include="*.data.ts"`). The MTF tab discloses nothing for them.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Record each as a `corrected` or `unresolved` entry under the standard, then delete this row.                                                                                                                                                                                                                                                                                              |
 | [Pentax-M 50mm f/1.7](../src/lens-data/pentax/PentaxM50mmf17.audit.md) | US 3,817,603, Table 1: r4 corrected from printed 94.93 to 94.39 (DE 2224723 A1 text). F12 still traces to 62.056 against printed 62.12 (−0.10%), which the German text repeats; normalized EFL is 99.971 against nominal 100. | Keep the corrected r4 and the printed remainder. View a page image of the DE 2224723 table, then add `family-publication` to the erratum. Do not fit a second value to F12. |
 | [Pentax-F 135mm f/2.8 [IF]](../src/lens-data/pentax/PentaxF135mmf28IF.audit.md) | US 4,793,698, Example 1: element 18 prints νd 27.5 in the table and claim 7, while nd 1.76182 is SF14 at 26.5 and Figs. 2/3 fit 26.5; Example 4 prints 26.5 for that element. `corrected` errata take no `vd` field. | Printed `vd` stays and the S-TIH14 label carries the dispersion. If `vd` joins the erratum fields, record it as `corrected` with `sibling-example` and `aberration-figure`. |
+| [Tamron SP 90mm f/2.8 Di MACRO VC (F004)](../src/lens-data/tamron/TamronSP90mmf28Di.audit.md) | US 9,063,253 B2 prints R4 = −90.2962 in the prescription and −92.2729 in Table 1; only the second gives the stated f1 and ratio. Group 4 (surfaces 17–19) traces to 81.24 mm against the stated 81.567. Recorded as `unresolved`; the prescription's values and the re-solved image plane are kept. | Find the wrong value in surfaces 17–19 (a family print), then correct both together. |
+| [Pentax-M 120mm f/2.8](../src/lens-data/pentax/PentaxM120mmf28.audit.md) | US 4,134,645 Example 1: r8 = 53.39 instead of the printed 53.93 reproduces F, back focus, F1.2.3.4, the Petzval sum and Fig. 2, but the claims and every family print carry 53.93. The re-solved image plane is kept. | A maintainer ruling on correcting a value the claims repeat. |
+| [Viltrox AF 50mm f/1.8](../src/lens-data/viltrox/ViltroxAF50mmf18FE.audit.md) | CN 211955966 U: L41's printed 1.51 / 81.4 gives F4/F = 2.50 against the stated 2.68, and 1.50 gives 2.65, but 1.50 takes f from 49.07 to 49.87 against the stated 49. The printed value is kept. | A family print or a second kind of evidence for the index. |
 | [Kodak 100mm f/6.8 (US 1,880,393 Design)](../src/lens-data/kodak/KodakUS1880393.audit.md) | US 1,880,393 prints its sole example twice: S1 = 1.98 in the specification table (p. 2) and 1.89 on the drawing sheet (p. 1). 1.98 gives the stated f = 100.00 at the printed G′ indices (1.89 gives 100.46), but neither reproduces the printed front-component focal length −529.72 (−545.90 and −520.07 at G′; D-line values are further off). Recorded as `unresolved`; the file keeps 1.98. | Keep 1.98. Correct only if a second kind of source evidence isolates one value; the two printings conflict, so `source-reprint` cannot. |
 | [Samyang AF 85mm f/1.4 EF / F](../src/lens-data/samyang/SamyangAF85mmf14EF.audit.md) | KR 10-2213072 B1 Example 2 gives the focal length as 84.499585 mm in Table 6 and 84.548355 mm in Table 10 (prose 84.54 mm); the prescription computes 84.548651 mm. D5 is printed after Image (−0.005027 / −0.133249 mm), and the near object distance plus track gives 926.33 mm against the 0.9 m heading. Recorded as `unresolved`; printed values kept. | Check whether Table 6 belongs to another example or state; identify what D5 measures before moving the image plane. |
 | [SongRaw AF 85mm f/1.2 MS](../src/lens-data/songraw/SongRawAF85mmf12MS.audit.md) | CN 119667909 A Example 1 prints S29→IMG 20.300 mm, 0.4867 mm beyond the calculated paraxial focus 19.8133 mm (the model sits at calculated focus); the printed 34.309 mm pupil radius gives f/1.233 against the stated f/1.25; Table 1 S10 568.322 mm differs from the prose 568.332 mm. Two-decimal indices limit back-focus accuracy. Recorded as `unresolved`. | Read the granted or utility-model family print (CN 223827884 U) for the final gap and S10; account for the unspecified FIT plate before any correction. |

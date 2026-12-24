@@ -138,8 +138,8 @@ other's curves: the d curve is the one that starts at zero.
 
 ## Focus Mechanism
 
-Inner focus: GR2 (G6–G7) moves 6.785 mm toward the object, while GR1, the stop and GR3 stay fixed relative to the
-image plane (¶0006, ¶0030). Yongnuo drives it with a DSM stepping motor. Table 2 prints three states:
+Inner focus: GR2 (G6–G7) moves 6.927 mm toward the object (6.785 mm as printed), while GR1, the stop and GR3 stay
+fixed relative to the image plane (¶0006, ¶0030). Yongnuo drives it with a DSM stepping motor. Table 2 prints three states:
 
 | State | Object distance | f (Table 2) | D10 | D15 |
 | --- | --- | --- | --- | --- |
@@ -147,14 +147,16 @@ image plane (¶0006, ¶0030). Yongnuo drives it with a DSM stepping motor. Table
 | X20 (about 1:20) | 1127.602 | 56.400 | 9.460 | 5.728 |
 | MOD (minimum) | 505.000 | 54.687 | 5.903 | 9.285 |
 
-The sum D10 + D15 stays 15.188 mm. The patent does not say where the object distances are measured from; the model
+The table gives the printed gaps. The model re-solves X20 to 9.389 / 5.799 mm and MOD to 5.761 / 9.427 mm, so that
+each row is in paraxial focus at its printed object distance. The sum D10 + D15 stays 15.188 mm. The patent does not say where the object distances are measured from; the model
 reads them from the first surface, which puts the MOD state 600 mm from the image, at about 0.11×, as Yongnuo
 specifies. Intermediate positions interpolate the gaps linearly.
 
 The focal length falls about 5.8% from infinity to the minimum distance; the patent describes the design as
-suppressing focus breathing for video use (¶0023). With the rounded indices, the paraxial focus lies 0.033 mm
-behind the printed image plane at infinity, 0.097 mm at X20 and 0.170 mm at MOD. The model keeps the printed plane
-rather than refocusing it.
+suppressing focus breathing for video use (¶0023). With the rounded table, the paraxial focus lies 0.033 mm
+behind the printed image plane at infinity, 0.097 mm at X20 and 0.170 mm at MOD, although Fig. 2 plots it on the
+plane. The model re-solves the G10-to-plate gap from 11.5 to 11.533 mm and then the two GR2 gaps; the printed 1 mm
+between the plate and the image is kept.
 
 ## Conditional Expressions
 

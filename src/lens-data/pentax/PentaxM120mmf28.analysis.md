@@ -17,7 +17,7 @@ This page models Example 1 as a patent design probably close to that lens, not a
 1. The example's five single lenses in five air-spaced components match the retail construction of five elements in five groups, all spherical.
 2. At the 1.2 scale the example is a 120 mm f/2.8, and its printed half-field of 10.2° reaches 21.6 mm of image height, the corner of the 35 mm frame; Pentax gives the angle of view as 21°.
 3. The patent's three examples fit the three M-series telephotos introduced in 1977, each of five elements in five groups: Example 1 (f/2.8, ±10.2°) the 120mm f/2.8, Example 2 (f/3.5, ±9.0°) the 135mm f/3.5 and Example 3 (f/3.5, ±8.2°) the 150mm f/3.5. Example 1 is the only f/2.8 design of the three.
-4. The front vertex lies 106.78 mm ahead of the image plane. The retail length of 63 mm, which excludes the mount, plus the 45.46 mm K-mount flange distance puts the front of the barrel about 108.5 mm from the film.
+4. The front vertex lies 106.40 mm ahead of the image plane. The retail length of 63 mm, which excludes the mount, plus the 45.46 mm K-mount flange distance puts the front of the barrel about 108.5 mm from the film.
 5. The August 1976 priority date falls shortly before the lens's introduction, and the PhotonsToPhotos Optical Bench Hub lists Example 1 as this lens.
 
 No Pentax construction diagram could be found to compare with Fig. 1; the LX manual gives only a specification table, so the attribution remains probable rather than confirmed. The printed example also carries an unresolved inconsistency in its first-order values, described under Image Plane and Source Erratum.
@@ -26,7 +26,7 @@ No Pentax construction diagram could be found to compare with Fig. 1; the LX man
 
 Five spherical singlets form a compact telephoto: a positive front group of L1 (positive meniscus), L2 (biconcave) and L3 (positive meniscus), all closely spaced, then a long air space d6 of 34.608 mm (28.84 at F = 100) and a rear pair of L4 (positive meniscus) and L5 (negative meniscus, concave to the object), 5.832 mm apart. The power sequence is P-N-P, then P-N. There are no cemented surfaces, aspheric surfaces or cover plates.
 
-The front group has a composite focal length of 93.57 mm (77.97 at F = 100), and the first four lenses together 63.05 mm (52.54 at F = 100, against the printed 52.73; see the erratum). The rear negative L5 spreads the converging beam, which places the rear principal plane well ahead of the lens: the lens is 64.152 mm from S1 to S10, and the image plane lies 106.776 mm behind S1, 0.89 times the focal length. The patent measures compactness by this "telescopic ratio" of total length plus back focus to focal length. It presents Example 1 as a wide-angle telephoto that keeps the ratio, while Examples 2 and 3 shorten the lens further (81.08 and 79.34 at F = 100 against 88.98) at a slight sacrifice in field (col. 1).
+The front group has a composite focal length of 93.57 mm (77.97 at F = 100), and the first four lenses together 63.05 mm (52.54 at F = 100, against the printed 52.73; see the erratum). The rear negative L5 spreads the converging beam, which places the rear principal plane well ahead of the lens: the lens is 64.152 mm from S1 to S10, and the image plane lies 106.401 mm behind S1, 0.89 times the focal length. The patent measures compactness by this "telescopic ratio" of total length plus back focus to focal length. It presents Example 1 as a wide-angle telephoto that keeps the ratio, while Examples 2 and 3 shorten the lens further (81.08 and 79.34 at F = 100 against 88.98) at a slight sacrifice in field (col. 1).
 
 The patent's seven conditions set the layout, and Example 1 meets all of them:
 
@@ -95,7 +95,7 @@ The patent names no focusing group or movement and prints the infinity state onl
 
 The printed Example 1 does not reproduce its own first-order values. Traced as printed, it gives f = 99.23, a back focus of 35.21 and F1.2.3.4 = 52.54 at F = 100, against the stated 100, 35.52 and 52.73; F1.2.3, which does not involve L4, reproduces at 77.97. Examples 2 and 3 of the same patent reproduce their stated values to rounding. Among single-digit and transposed-digit changes to the table, one candidate stands out: r8 = 53.39 instead of the printed 53.93 gives f = 99.98, a back focus of 35.51 and F1.2.3.4 = 52.73, all three to rounding. The claim, the British and German counterparts and the Japanese original, JP S53-27421 A, all print 53.93, so no second source supports the change; the model keeps the printed radius, and the data file records the discrepancy as an unresolved erratum. The printed Petzval sum of 0.170 is also nearer the 53.39 reading (0.170 by the usual surface sum) than the printed table (0.179), but that sum does not reproduce the Petzval values of Examples 2 and 3 either, so it carries little weight.
 
-As a result the model's focal length is 119.08 mm rather than 120 mm, and its paraxial back focus is 42.249 mm. The final gap keeps the printed back focus of 42.624 mm (35.52 at F = 100), so the image plane lies 0.375 mm behind paraxial focus and is not refocused. Fig. 2 shows undercorrected zonal spherical aberration peaking near −0.09 at F = 100 around 0.7 of the aperture; the model traces −0.080 there and −0.054 at full aperture (−0.096 and −0.065 mm at 120 mm). The sharpest axial focus therefore lies further still in front of the printed plane, and image quality evaluated at the printed plane includes this defocus.
+As a result the model's focal length is 119.08 mm rather than 120 mm, and its paraxial back focus is 42.249 mm. The printed back focus, 42.624 mm (35.52 at F = 100), would put the image plane 0.375 mm behind paraxial focus, although Fig. 2 plots the d-line paraxial focus on the image plane. The model therefore re-solves the final gap to 42.249 mm and leaves every radius and glass as printed. Fig. 2 shows undercorrected zonal spherical aberration peaking near −0.09 at F = 100 around 0.7 of the aperture; the model traces −0.080 there and −0.054 at full aperture (−0.096 and −0.065 mm at 120 mm). The sharpest axial focus therefore lies about 0.08 mm in front of the modeled plane.
 
 ## Aperture Stop and Clear Apertures
 
@@ -115,14 +115,14 @@ Both heights are Fig. 1 read at the scale of its S1 to S10 vertex span; the figu
 | Quantity | Patent, F = 100 | Patent × 1.2 | Model |
 |---|---|---|---|
 | Focal length | 100 | 120.0 | 119.081 |
-| Back focus | 35.52 | 42.624 | 42.249 paraxial |
+| Back focus | 35.52 | 42.624 | 42.249 (re-solved) |
 | S1 to S10 | 53.46 | 64.152 | 64.152 |
 | F1.2.3 | 77.97 | 93.56 | 93.57 |
 | F1.2.3.4 | 52.73 | 63.28 | 63.05 |
 
 - The prescription is the patent's, not a confirmed factory one, and it keeps the printed r8 under the unresolved erratum above.
 - Stop position and all semi-diameters are inferred; the stop position rests on the astigmatism curves of Fig. 2.
-- The image plane is the printed back focus, 0.375 mm behind paraxial focus.
+- The back focus is re-solved for paraxial focus, 0.375 mm shorter than printed.
 - The model is static at infinity and says nothing about performance at 1.2 m.
 - The patent gives indices and Abbe numbers only, so behavior away from the d-line rests on the catalog equivalents. On axis, the model's g-line focus agrees with Fig. 2 to within about 0.005 at F = 100 (+0.156 paraxial against about +0.16 plotted).
 

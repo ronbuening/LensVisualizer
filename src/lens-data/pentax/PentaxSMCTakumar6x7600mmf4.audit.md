@@ -95,3 +95,22 @@ Colour: there is nothing to compare with. Figs. 2 and 3 plot only spherical aber
 Glass: Table 1 and the claim's table give only nd and νd for L3, with no name, extra line or partial dispersion. L3 and L4 alone print νd to two decimals, which suggests a different source from the other four. L3 has no row in the Hoya, Ohara or Sumita catalog files; K7 and NSL7 are the nearest, at Δnd −0.0016 and Δνd +0.7. Its model PgF of 0.5433 is the normal-line estimate.
 
 On the page after the edits: bracket and inspector both read C1, and the focus note shows the new text. Half-field 8.87°, F/4.00, EFL 599.97 mm and stop radius 54.54 mm are unchanged. The validator passes, the image-circle and field-coverage checks are clean, and there is no `CLIPS-AXIAL` or `BLOCKS-CHIEF`. The first pass's `Open:` lines on the vertical scale, the maker drawing and the stop-plane ray all stay open.
+
+## 2026-12-24 — Image-plane consistency (re-solve)
+
+Back focus only: the patent prints no near spacings. Source: US 3,502,393, Table 1, col. 1 l. 34 and col. 2 l. 43 (L is
+the distance from the first face to the focal plane) and Fig. 2a.
+
+| Field | Before | After | Justification |
+| --- | --- | --- | --- |
+| S11 d (back focus) | 174.0 mm (from the printed L = 74.2 × 6) | 173.796683 mm | Paraxial infinity focus |
+
+- Residual: −0.203317 mm (10.8 depths at f/4) → 0. EFL unchanged at 599.972869 mm. First vertex to image 445.2 → 444.996683 mm,
+  which is L = 74.166 and still prints as 74.2.
+- Evidence: Fig. 2a starts its spherical-aberration curve at zero on the axis, so the patent evaluates at paraxial focus.
+  Real-ray best focus lay +0.288 mm (15.3 depths) from the old plane, so that plane was not a best-focus plane.
+- With the lens's reversed spherical aberration the best-focus search is spectrum-dependent: from the new plane it reads
+  +0.491 mm at the d line and −0.144 mm with photopic weighting.
+- Aperture, image-circle, field-coverage and surface-probe audits are unchanged.
+
+Follow-ups: none.
