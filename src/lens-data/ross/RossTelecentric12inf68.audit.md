@@ -6,7 +6,7 @@
 
 The inventor is recorded as William F. Bielicke, the form used on this site for his later US patents. This patent prints the name without the initial.
 
-Product data come from Ross's advertisement "Telecentric (Patent) Lenses" in _The British Journal Almanac_, pp. 46–47. The year of that volume is not shown on the two pages.
+Product data come from [Ross's advertisement "Telecentric (Patent) Lenses" in _The British Journal Almanac_](https://www.pacificrimcamera.com/rl/02488/02488.pdf), pp. 46–47 (PDF pp. 12–13). The year of that volume is not shown on the two pages.
 
 ## Transcription Check
 

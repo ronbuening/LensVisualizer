@@ -132,6 +132,6 @@ The computed focal length of 304.33 mm is 0.2% below the printed 305 mm. At G′
 ## Sources
 
 1. William F. Bielicke, [US 1,073,950 A](https://patents.google.com/patent/US1073950A/en), _Photographic Lens_, assigned to Ross Limited; filed July 1, 1912, patented September 23, 1913.
-2. Ross, "Telecentric (Patent) Lenses", advertisement in _The British Journal Almanac_, pp. 46–47: focal lengths, plate sizes, flange diameters, overall lengths, back cell to screen distances and settings.
+2. [Ross, "Telecentric (Patent) Lenses", advertisement in _The British Journal Almanac_, pp. 46–47 (Pacific Rim Camera, PDF pp. 12–13)](https://www.pacificrimcamera.com/rl/02488/02488.pdf): focal lengths, plate sizes, flange diameters, overall lengths, back cell to screen distances and settings.
 3. Camera-wiki, [Telecentric](https://camera-wiki.org/wiki/Telecentric): designer, dates and construction, citing Ross catalogues of 1912, 1914 and about 1922.
 4. Science Museum Group, [Ross Telecentric lens](https://collection.sciencemuseumgroup.org.uk/objects/co8204593/ross-telecentric-lens), object 1990-5036/1261: an 11-inch f/5.4 example.
