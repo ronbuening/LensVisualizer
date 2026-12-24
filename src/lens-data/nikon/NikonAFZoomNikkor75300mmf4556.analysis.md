@@ -18,30 +18,30 @@ Example 1 is a strong match for the AF Zoom-Nikkor 75–300 mm f/4.5–5.6, intr
 4. **Element arrangement.** The assembly drawing shows a single front element followed by a cemented pair, another cemented pair at the front of the second group, and five separate elements behind the iris. Nikon's exploded parts drawing agrees and shows the positive member in front in both pairs. Examples 1 and 2 have both pairs in that order, while Examples 4 and 5 put the negative member first. [Nikon parts sheet JAA73801-R.3266.B](http://allphotolenses.com/public/files/pdfs/2469fc4fe973bea29f3edfcc0b24a1f2.PDF)
 5. **Purpose.** The patent describes a zoom of 3 to 4 times range for autofocus single-lens reflex cameras. It limits the movement of the exit pupil because a large shift disturbs the camera's distance measurement.
 
-Example 2 has nearly the same front group as Example 1. It uses different glass in L21, L32 and four of the five elements of G4, with slightly different curvatures. Its wide-end back focus is 1.00 mm shorter than the figure on Nikon's drawing. The front element in that drawing is roughly 53 mm across, in rough agreement with Fig. 1 of the patent. The other surfaces were not measured from Nikon's drawing.
+Example 2 has nearly the same front group as Example 1. It uses different glass in L21, L32 and four of the five elements of G4, with slightly different curvatures. Its wide-end back focus is 1.00 mm shorter than the figure on Nikon's drawing. The front element in that drawing is roughly 53 mm across. The model's clear diameter is 53.0 mm, and Fig. 1 of the patent draws the glass edge at about 55.7 mm. The other surfaces were not measured from Nikon's drawing.
 
 ## Optical Architecture
 
 The lens is an all-spherical, four-group telephoto zoom with positive, negative, positive and positive power. The fourth group is itself split into a positive front part and a negative rear part, 43.75 mm apart. The rear part shortens the lens. At 293 mm the distance from the front vertex to the film is 238.5 mm, about 0.81 of the focal length.
 
-| Group | Elements | Focal length (mm) | Function                                               |
-| ----- | -------- | ----------------: | ------------------------------------------------------ |
-| G1    | L11–L13  |           +133.30 | Focuses, and moves forward with G4 during zooming      |
-| G2    | L21–L23  |            −37.00 | Changes the focal length as it moves toward the film   |
-| G3    | L31–L32  |            +95.60 | Holds the image position and adds to the zoom effect   |
-| G4F   | L41–L43  |           +108.35 | Positive front part of G4, directly behind the iris    |
-| G4R   | L44–L45  |           −249.55 | Negative rear part of G4                               |
-| G4    | L41–L45  |           +127.80 | Forms the image and adds to the zoom effect            |
+| Group | Elements | Focal length (mm) | Function                                             |
+| ----- | -------- | ----------------: | ---------------------------------------------------- |
+| G1    | L11–L13  |           +133.30 | Focuses, and moves forward with G4 during zooming    |
+| G2    | L21–L23  |            −37.00 | Changes the focal length as it moves toward the film |
+| G3    | L31–L32  |            +95.60 | Holds the image position and adds to the zoom effect |
+| G4F   | L41–L43  |           +108.35 | Positive front part of G4, directly behind the iris  |
+| G4R   | L44–L45  |           −249.55 | Negative rear part of G4                             |
+| G4    | L41–L45  |           +127.80 | Forms the image and adds to the zoom effect          |
 
 All four groups move during zooming. G1 and G4 travel together in a straight line toward the subject. G2 moves toward the film and G3 toward the subject, both along curved paths. The patent notes that linking G1 and G4 simplifies the barrel and that the lens is shortest at the wide end.
 
-| Printed value (mm)       |    Wide |  Middle |    Tele |
-| ------------------------ | ------: | ------: | ------: |
-| Focal length             |    76.5 |   150.0 |   293.0 |
-| $d_5$, G1 to G2          |  2.6994 | 28.4463 | 50.0405 |
-| $d_{10}$, G2 to G3       | 42.5235 | 23.8976 |  1.2197 |
-| $d_{14}$, G3 to G4       | 11.1507 |  4.0298 |  5.1135 |
-| Back focus               | 48.4141 | 67.2218 | 78.4218 |
+| Printed value (mm) |    Wide |  Middle |    Tele |
+| ------------------ | ------: | ------: | ------: |
+| Focal length       |    76.5 |   150.0 |   293.0 |
+| $d_5$, G1 to G2    |  2.6994 | 28.4463 | 50.0405 |
+| $d_{10}$, G2 to G3 | 42.5235 | 23.8976 |  1.2197 |
+| $d_{14}$, G3 to G4 | 11.1507 |  4.0298 |  5.1135 |
+| Back focus         | 48.4141 | 67.2218 | 78.4218 |
 
 From wide to tele, G1 and G4 move 30.0 mm forward, G3 moves 24.0 mm forward and G2 moves 17.3 mm back. The iris lies between G3 and G4 and travels with G4. Table 7 places the exit pupil 95.76 mm in front of the film at the wide end and 125.77 mm at the tele end.
 
@@ -123,18 +123,18 @@ L45 gives G4 its telephoto effect. The strongly curved front face, with a radius
 
 Table 1 gives the refractive index and Abbe number at the 587.6 nm d line. Twelve of the thirteen pairs agree with a catalog glass within 0.00001 in index and 0.05 in Abbe number. L21 has no exact match. These names supply dispersion curves and do not identify Nikon's suppliers. [Patent, pp. 6–7](https://patents.google.com/patent/JPS6478210A/en)
 
-| Elements           | Catalog glass    |   $n_d$ | $\nu_d$ | Role                                     |
-| ------------------ | ---------------- | ------: | ------: | ---------------------------------------- |
-| L11, L12, L31, L41 | J-BK7A (Hikari)  | 1.51680 |    64.1 | Main positive crown                      |
-| L13                | S-TIH6 (Ohara)   | 1.80518 |    25.4 | Flint in the front pair                  |
-| L21                | SF6 (Schott), close   | 1.80458 |    25.5 | Flint in the second pair            |
-| L22                | J-SK16 (Hikari)  | 1.62041 |    60.3 | Negative dense crown                     |
-| L23                | J-LAK8 (Hikari)  | 1.71300 |    54.0 | Negative lanthanum crown                 |
-| L32                | J-LAF7 (Hikari)  | 1.74950 |    35.2 | Negative lanthanum flint                 |
-| L42                | SF4 (Schott)     | 1.75520 |    27.6 | Negative flint behind the iris           |
-| L43                | KF3 (Sumita)     | 1.51454 |    54.6 | Positive crown flint                     |
-| L44                | SF56A (Schott)   | 1.78470 |    26.1 | Positive flint for lateral colour        |
-| L45                | J-LAK10 (Hikari) | 1.72000 |    50.3 | Negative lanthanum crown at the rear     |
+| Elements           | Catalog glass       |   $n_d$ | $\nu_d$ | Role                                 |
+| ------------------ | ------------------- | ------: | ------: | ------------------------------------ |
+| L11, L12, L31, L41 | J-BK7A (Hikari)     | 1.51680 |    64.1 | Main positive crown                  |
+| L13                | S-TIH6 (Ohara)      | 1.80518 |    25.4 | Flint in the front pair              |
+| L21                | SF6 (Schott), close | 1.80458 |    25.5 | Flint in the second pair             |
+| L22                | J-SK16 (Hikari)     | 1.62041 |    60.3 | Negative dense crown                 |
+| L23                | J-LAK8 (Hikari)     | 1.71300 |    54.0 | Negative lanthanum crown             |
+| L32                | J-LAF7 (Hikari)     | 1.74950 |    35.2 | Negative lanthanum flint             |
+| L42                | SF4 (Schott)        | 1.75520 |    27.6 | Negative flint behind the iris       |
+| L43                | KF3 (Sumita)        | 1.51454 |    54.6 | Positive crown flint                 |
+| L44                | SF56A (Schott)      | 1.78470 |    26.1 | Positive flint for lateral colour    |
+| L45                | J-LAK10 (Hikari)    | 1.72000 |    50.3 | Negative lanthanum crown at the rear |
 
 The nearest catalog glasses to L21 are of the SF6 type. Schott's SF6, with an index 0.0006 higher and an Abbe number 0.07 lower than printed, follows the patent's colour plots best. It is an approximation, not an identified glass. The model keeps the printed index and Abbe number and takes only the shape of the dispersion curve from SF6. The g-line focus (435.8 nm) then lies 0.06 mm behind the d-line focus at the wide end and 0.44 mm behind it at the tele end. Fig. 2 plots about 0.05 and 0.47 mm.
 
@@ -156,27 +156,27 @@ The sources differ on the closest reproduction ratio. The scan of Nikon's repair
 
 The patent states thirteen conditions, nine of them in the claims. All concern G4, and condition (12) also relates its power to that of G2. Condition (13) sets the shape of L43, with $r_o$ and $r_i$ its front and rear radii. Table 8 lists the values for Example 1, and all thirteen are satisfied. [Patent, pp. 1–5 and 9](https://patents.google.com/patent/JPS6478210A/en)
 
-| Condition | Expression                    | Required range | Example 1 |
-| --------- | ----------------------------- | -------------- | --------: |
-| (1)       | $f_{41}/f_{43}$               | 0.1–0.6        |    0.5554 |
-| (2)       | $f_{41}/f_{4F}$               | 0.5–1.0        |    0.8792 |
-| (3)       | $\lvert f_{42}/f_{4F}\rvert$  | 0.8–2.5        |    1.3034 |
-| (4)       | $\nu_{41}-\nu_{42}$           | 30–45          |      36.5 |
-| (5)       | $n_{42}-n_{41}$               | 0.2–0.35       |    0.2384 |
-| (6)       | $(n_{41}+n_{43})/2$           | 1.5–1.6        |    1.5157 |
-| (7)       | $f_{45}/f_{4R}$               | 0.3–0.4        |    0.3671 |
-| (8)       | $n_{44}-n_{45}$               | −0.03 to 0.1   |    0.0647 |
-| (9)       | $\nu_{45}-\nu_{44}$           | 20–35          |      24.2 |
-| (10)      | $f_{4F}/f_4$                  | 0.7–0.9        |    0.8478 |
-| (11)      | $\lvert f_{4R}/f_4\rvert$     | 1.6–2.5        |    1.9527 |
-| (12)      | $\lvert f_2/f_4\rvert$        | 0.26–0.3       |    0.2895 |
-| (13)      | $(r_i+r_o)/(r_i-r_o)$         | 2.0–7.0        |     2.368 |
+| Condition | Expression                   | Required range | Example 1 |
+| --------- | ---------------------------- | -------------- | --------: |
+| (1)       | $f_{41}/f_{43}$              | 0.1–0.6        |    0.5554 |
+| (2)       | $f_{41}/f_{4F}$              | 0.5–1.0        |    0.8792 |
+| (3)       | $\lvert f_{42}/f_{4F}\rvert$ | 0.8–2.5        |    1.3034 |
+| (4)       | $\nu_{41}-\nu_{42}$          | 30–45          |      36.5 |
+| (5)       | $n_{42}-n_{41}$              | 0.2–0.35       |    0.2384 |
+| (6)       | $(n_{41}+n_{43})/2$          | 1.5–1.6        |    1.5157 |
+| (7)       | $f_{45}/f_{4R}$              | 0.3–0.4        |    0.3671 |
+| (8)       | $n_{44}-n_{45}$              | −0.03 to 0.1   |    0.0647 |
+| (9)       | $\nu_{45}-\nu_{44}$          | 20–35          |      24.2 |
+| (10)      | $f_{4F}/f_4$                 | 0.7–0.9        |    0.8478 |
+| (11)      | $\lvert f_{4R}/f_4\rvert$    | 1.6–2.5        |    1.9527 |
+| (12)      | $\lvert f_2/f_4\rvert$       | 0.26–0.3       |    0.2895 |
+| (13)      | $(r_i+r_o)/(r_i-r_o)$        | 2.0–7.0        |     2.368 |
 
 ## Model Scope
 
 - **Zoom positions.** The settings at 76.5, 150 and 293 mm use the printed spacings and back focus. The 28 settings between them are calculated. G1 and G4 follow the straight line described in the patent, G2 follows a smooth curve through its printed positions, and G3 is placed to keep the image on the film. The gap between G3 and G4 falls to about 2.3 mm near 208 mm before opening again. The depth of that minimum is calculated.
 - **Iris.** The iris is 1.5 mm in front of L41. Fig. 1 draws it there, and that position gives the exit pupil distances printed in Table 7. Its radius is calculated from the f-number.
-- **Clear apertures.** The patent prints none, so they are measured from Fig. 1. The edge of L11 then cuts the lower side of the tele beam where the plots in Fig. 2 end. The upper side passes more light than those plots show.
+- **Clear apertures.** The patent prints none. They follow Fig. 1 and lie 0.7 to 1.3 mm inside the drawn glass edges, because the beams plotted in Fig. 2 end close to there. The edge of L11 cuts the lower side of the tele beam where the plot ends. The upper side passes more light than the plot shows. The rear curve of L22 ends in a flat, as drawn.
 - **Corner illumination.** At an image height of 21.6 mm, the model passes about 69% of the beam at 76.5 mm, 81% at 150 mm and 66% at 293 mm with the iris fully open.
 - **Close focus.** At 293 mm and 1.5 m the front group passes about 81% of the axial beam that the open iris would accept.
 

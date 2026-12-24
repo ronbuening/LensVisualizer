@@ -16,8 +16,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * The iris is 1.5 mm in front of S15. Fig. 1 draws it there, and the position gives the exit pupil distances of
  * 95.76 and 125.77 mm in the patent's Table 7.
- * Clear radii are measured from Fig. 1, and some are trimmed by up to 0.3 mm. With them, S1 cuts the lower side of the
- * tele beam where the lateral-aberration plots in Fig. 2 end. The upper side passes more light than those plots show.
+ * Clear radii follow Fig. 1 and lie 0.7 to 1.3 mm inside the drawn glass edges. The figure draws heights about 5% smaller
+ * than lengths along the axis. With these radii the beams at 21.6 mm image height end within 0.04 of the pupil radius of
+ * the lateral-aberration plots in Fig. 2, except on the upper side at the tele end, which passes more light than plotted.
+ * The rear curve of L22 (S8) ends at 14.5 mm in a drawn flat that runs out to the edge.
  */
 
 const LENS_DATA = {
@@ -44,7 +46,6 @@ const LENS_DATA = {
     example: { label: "Example 1", id: "1" },
     authors: ["Yoshinari Hamanishi"],
     assignees: ["Nikon Corporation"],
-    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -229,7 +230,7 @@ const LENS_DATA = {
     { label: "5", R: 401.126, sd: 25.6 },
     { label: "6", R: -642.13, sd: 16, medium: 4, d: 4.2 },
     { label: "7", R: -43.693, sd: 15.7, medium: 5, d: 1.6 },
-    { label: "8", R: 55.691, sd: 15.6, d: 4.6 },
+    { label: "8", R: 55.691, sd: 14.5, rimExtensionSd: 15.7, d: 4.6 },
     { label: "9", R: -42.839, sd: 13.8, medium: 6, d: 1.6 },
     { label: "10", R: 475.048, sd: 13.8 },
     { label: "11", R: 61.03, sd: 14.3, medium: 7, d: 6.6 },
@@ -245,7 +246,7 @@ const LENS_DATA = {
     { label: "20", R: 130.441, sd: 14.3, d: 43.75 },
     { label: "21", R: 182.039, sd: 14.1, medium: 12, d: 3 },
     { label: "22", R: -384.361, sd: 14.1, d: 8.5 },
-    { label: "23", R: -31.106, sd: 14.5, medium: 13, d: 2.2 },
+    { label: "23", R: -31.106, sd: 14.6, medium: 13, d: 2.2 },
     { label: "24", R: -60.608, sd: 14.6 },
   ],
   zoom: {
