@@ -180,6 +180,19 @@ describe("DiagramHeader", () => {
     expect(screen.getByRole("button", { name: "COLOR" })).toBeTruthy();
   });
 
+  it("shows an export link only where it can open something", () => {
+    renderHeader();
+    expect(screen.queryByRole("button", { name: "export ↓" })).toBeNull();
+    cleanup();
+    const onOpenExport = vi.fn();
+    for (const layout of [{}, { compact: true }, { isWide: false }]) {
+      renderHeader({ ...layout, onOpenExport });
+      fireEvent.click(screen.getByRole("button", { name: "export ↓" }));
+      cleanup();
+    }
+    expect(onOpenExport).toHaveBeenCalledTimes(3);
+  });
+
   it("displays structured patent attribution instead of the legacy subtitle", () => {
     const baseLens = lens();
     const structuredLens = {

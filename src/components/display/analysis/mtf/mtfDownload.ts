@@ -1,4 +1,4 @@
-/** Browser-only adapters capture an MTF figure and download local Blobs; no network is used. */
+/** Browser-only adapters that capture an MTF figure as SVG markup and as a PNG. */
 import type { MtfChartSnapshot, MtfSvgExport } from "./mtfExportImage.js";
 
 /**
@@ -20,28 +20,6 @@ export function snapshotMtfChart(figure: HTMLElement): MtfChartSnapshot {
       icon: item.querySelector("svg")?.innerHTML,
     })),
   };
-}
-
-/**
- * Download a local Blob through a temporary anchor, retaining its URL through browser dispatch.
- * @param blob - CSV, SVG or PNG contents
- * @param filename - suggested descriptive download name
- * @returns nothing
- */
-export function downloadMtfBlob(blob: Blob, filename: string): void {
-  const objectUrls = URL;
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  try {
-    anchor.href = url;
-    anchor.download = filename;
-    document.body.append(anchor);
-    anchor.click();
-  } finally {
-    anchor.remove();
-    // Downloads may consume their object URL after the click handler returns.
-    setTimeout(() => objectUrls.revokeObjectURL(url), 1000);
-  }
 }
 
 /**
