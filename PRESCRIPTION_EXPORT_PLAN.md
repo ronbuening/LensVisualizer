@@ -1,11 +1,11 @@
 # Prescription Export Plan
 
-Let a reader download a lens prescription from its page and open it in optical design software. The writers exist; the
-interface does not.
+Let a reader download a lens prescription from its page and open it in optical design software. The first release is
+built; what is left makes the files exact at every color, joins a zoom's positions, and covers the refused systems.
 
-- Format rules and the field-by-field translation: `agent_docs/prescription-export-formats.md`
+- How the export works, format rules and the field-by-field translation: `agent_docs/architecture/prescription-export.md`
 - Prompts, environment and gates for running the stages in cloud sessions: `agent_docs/prescription-export-handoff.md`
-- Sample files and mockups: `agent_docs/prescription-export/`
+- Sample files: `agent_docs/prescription-export/samples/`
 
 Delete a stage here when it merges. When the last one closes, move the lasting rules to `agent_docs/decisions.md` and
 delete this file, the handoff and the materials folder.
@@ -19,7 +19,8 @@ delete this file, the handoff and the materials folder.
 - **The Lens Builder** exports `.data.ts` and JSON. Neither opens in another program.
 - **The writers** are in `src/optics/export/`, behind `src/optics/prescriptionExport.ts`: `exportPositions(lens)` lists
   what can be exported, `exportPrescription(lens, position, format)` gives a named file with note codes or the reason
-  codes for a refusal, and `exportPrescriptionTable(lens)` gives the CSV. Nothing in the interface calls them yet.
+  codes for a refusal, and `exportPrescriptionTable(lens)` gives the CSV.
+- **The export link** in the lens title row opens the dialog: one published position, or all of them as a zip.
 - **The audit**, `npm run audit:prescription-export`, writes every published position of every catalog lens and traces the
   files in optiland.
 
@@ -65,74 +66,13 @@ surface, and `samyang-af-35mm-f2p8-fe`, whose elements state indices at the e li
 6. **Writers are pure functions** in `src/optics/export/` behind a new barrel, `src/optics/prescriptionExport.ts`. File
    text is English on every page; the interface translates reason codes.
 7. **No Python in CI.** CI pins file text on small synthetic lenses. The optiland round trip is an on-demand audit.
-8. **No new dependency.** The zip in E2 is a small stored-only writer.
+8. **No new dependency.** The zip is a small stored-only writer, `src/utils/storedZip.ts`.
 9. **Exported files are CC BY-NC 4.0**, with credit to Surface & Stop and the lens page, and every file header says so.
    The terms cover the file; no claim is made to the values a patent prints.
 
-## Where It Goes In The Interface
-
-One `export ↓` link in the lens title row of `DiagramHeader`, after `flickr ↗`. It is the only per-lens row present on
-desktop, on phones and in both comparison panes, and it wraps. `LensDiagramPanel`, its parent, already holds the lens
-and the resolved slider positions.
-
-- **Desktop:** the link opens a dialog in `OverlayModal`, 480 px wide. Mockup `mockups/01-desktop-dialog.svg`.
-- **Phone (below 900 px):** the link has a taller tap area, and the same content opens as a bottom sheet with full-width
-  rows and 44 px buttons. Mockup `mockups/02-phone-sheet.svg`.
-- **Comparison:** one link per pane, exporting that pane's lens. The mounted teleconverter is part of the lens.
-- **Dialog content:** position, format, a source line, Copy text and Download. A refused format stays visible and
-  disabled with its reason.
-- **Position:** one published position, chosen from a list and set to the one nearest the screen
-  (`nearestPublishedStation`), or "All N published positions" as one zip. A lens with one position shows it as plain text.
-  The CSV holds every position, so it has no position choice.
-- **Simulated sensor glass:** the dialog exports the source lens and says in one line that the simulated glass is not in
-  the file.
-
-Places considered and rejected:
-
-| Place | Why not |
-| --- | --- |
-| Top bar | Knows only the lens key, not the slider positions, and belongs to the page rather than one lens |
-| Phone button row under the diagram | The full English row leaves 2 px at 360 px |
-| Analysis drawer | Export is not an analysis, and the drawer is closed by default |
-| Page footer | Far from the lens, and shared by both comparison panes |
-
 ## Stages
 
-Each stage is one pull request. E2 makes the first release. E3 to E5 are independent of each other.
-
-### E2. Export link, dialog and phone sheet
-
-First release.
-
-- **Files to touch:** new `src/components/display/export/` (`PrescriptionExportDialog.tsx`,
-  `usePrescriptionExport.ts`, `exportText.ts`); modified `DiagramHeader.tsx`, `LensDiagramPanel.tsx`,
-  `LensDiagramLoadedState.tsx`; `src/i18n/messages/en/viewer.ts` and the German, Japanese and Korean files; one shared
-  `src/utils/downloadBlob.ts` taken from `downloadMtfBlob`, used by MTF and the Lens Builder too; new
-  `src/utils/storedZip.ts`; new `agent_docs/architecture/prescription-export.md`, replacing the format doc; a changelog
-  entry.
-- **Reference to mimic:** `LensDetailOverlays` in `LensDiagramLoadedState.tsx` for hosting the dialog;
-  `src/components/relationshipMap/UniversalDetailSheet.tsx` for the sheet's styles.
-- **Steps:**
-  1. Add the link, gated by a prop as `showPhotoSearch` is, and off in the Lens Builder.
-  2. Build the dialog, then the sheet variant on `useModalDialog`.
-  3. Load the writers with `import()` when the dialog opens, through `loadChunkWithReload`.
-  4. List the positions with `exportPositions(lens)` and preselect the nearest one to the screen. Write "All N published
-     positions" as a zip with a stored-only writer: no compression, one entry per file under the name the export gives it.
-  5. Add strings in all four languages and record them with `npm run i18n:record -- de`, `ja` and `ko`.
-- **Gotchas:** pass the export functions the source lens, `buildLens(resolveCameraSystem(lensKey, teleconverterKey,
-  null).lens)`, never the lens on screen: with simulated sensor glass that one throws. Pass `DiagramHeader` a stable
-  `onOpenExport`, never slider values: it is memoized and would re-render on every drag. Read `focusT` and `zoomT` from
-  `useLensComputation` when the dialog opens, only to preselect a position; the iris and the aberration-control ring on
-  screen do not reach the file. The nearest published position can differ from the one on screen, so the dialog names
-  it. `useModalDialog` handles Escape without `preventDefault`, so an open analysis drawer would close with the dialog.
-- **Verification:** the standard chain and `npm run build`. In the browser at 1440, 820, 390 and 360 px and in all four
-  themes: the link is visible, no header control overlaps, each format downloads a non-empty file with the right
-  extension, Escape closes only the dialog, and focus returns to the link. A mirror lens shows its three lens formats
-  disabled with a reason. In comparison, each pane exports its own lens. The zip of a zoom opens with the system's own
-  unzip tool, holds one file per published position, and each equals the file downloaded alone. With simulated sensor
-  glass on, the files equal those exported with it off, and the dialog says that the glass is left out.
-- **Out of scope:** Lens Builder export, analytics, shareable export links.
-- **Rollback:** revert the pull request; the writers can stay.
+Each stage is one pull request, and they are independent of each other.
 
 ### E3. Exact glass for Zemax
 
@@ -141,7 +81,7 @@ three numbers. A companion `.agf` catalog fixes that. A six-term fit to our inde
 656 nm over all 3,187 distinct glasses in the catalog.
 
 - **Files to touch:** new `src/optics/export/agf.ts`; modified `zemax.ts`, the dialog and the audit. The zip writer is
-  E2's `src/utils/storedZip.ts`.
+  `src/utils/storedZip.ts`.
 - **Steps:** fit each glass; write `NM`, `CD` and `LD` records; name the catalog in `GCAT`; offer `.zmx` alone or a zip
   of `.zmx`, `.agf` and a short text file saying where OpticStudio keeps glass catalogs.
 - **Verification:** optiland reads the pair through `agf_dirs`; indices match ours within 1e-6 at every written line, and
@@ -151,7 +91,7 @@ three numbers. A companion `.agf` catalog fixes that. A six-term fit to our inde
 ### E4. One file for every position
 
 A zoom's published positions as configurations of a single lens file (`MNUM`/`THIC` in Zemax, `ZOO` in CODE V, `CFG` in
-OSLO), beside E2's zip of separate files. This is better for the user, but no genuine sample of those rows was found, so
+OSLO), beside the zip of separate files. This is better for the user, but no genuine sample of those rows was found, so
 each format waits for one saved by its own program.
 
 - **Files to touch:** the format's writer, the dialog and the audit.
@@ -175,5 +115,5 @@ Each row is its own pull request and starts only with its evidence in hand.
 1. **Who can open files in the real programs?** One prime, one zoom and one odd-order asphere lens in OpticStudio and
    CODE V would settle most of what is unproven. OSLO EDU is free but Windows-only and limited to 10 surfaces; 140 of
    our lenses fit.
-2. **Label formats as untested until someone has opened them?** The plan ships all three without a label only if
-   question 1 is answered first; otherwise CODE V and OSLO carry "not yet checked in CODE V" and "in OSLO".
+2. **When does the "not yet checked" text go?** The dialog says it of OpticStudio, CODE V and OSLO. Each goes when
+   someone has opened a file in that program.

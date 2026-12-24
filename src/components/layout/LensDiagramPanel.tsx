@@ -29,6 +29,7 @@ import useHeaderHeight from "../hooks/useHeaderHeight.js";
 import useFlashOverlay from "../hooks/useFlashOverlay.js";
 import useSideLayoutDetection from "../hooks/useSideLayoutDetection.js";
 import DiagramHeader from "../controls/DiagramHeader.js";
+import PrescriptionExportDialog from "../display/export/PrescriptionExportDialog.js";
 import PanelErrorBoundary from "../errors/PanelErrorBoundary.js";
 import { useLensCtx, useLensDispatch, usePanelCtx, useSliderCtx } from "../../utils/state/LensContext.js";
 import useMediaQuery from "../../utils/useMediaQuery.js";
@@ -47,7 +48,9 @@ import type { RuntimeLens } from "../../types/optics.js";
 import { foldedHitOrderLabelsForDisplay } from "../../optics/diagramGeometry.js";
 import { isHeavyLensForRayWork } from "../../optics/optics.js";
 import { normalizePanelId, selectedElementKeyForPanel } from "../../types/state.js";
-import { lensSystemKey } from "../../utils/catalog/teleconverterCatalog.js";
+import { lensSystemKey, resolveLensSystemData } from "../../utils/catalog/teleconverterCatalog.js";
+import { simulatedStackIdentity } from "../../utils/catalog/sensorStackCatalog.js";
+import { buildLens } from "../../optics/buildLens.js";
 import { msg } from "../../i18n/viewerMsg.js";
 
 interface LensDiagramPanelProps {
@@ -83,6 +86,8 @@ interface LensDiagramPanelProps {
   onAnalysisFeed?: (feed: PaneAnalysisFeed | null) => void;
   /** Passed to DiagramHeader; false hides the Flickr search link. */
   showPhotoSearch?: boolean;
+  /** False hides the prescription export link. */
+  showExport?: boolean;
   /** Element highlighted from outside the diagram (the lens builder's hovered card); it wins over hover and selection. */
   highlightElementId?: number | null;
   /** Constant id error reports use in place of the lens key, for a private draft (the lens builder). */
@@ -155,6 +160,7 @@ function DiagramPanelContent({
   sharedAnalysisControls = false,
   onAnalysisFeed,
   showPhotoSearch,
+  showExport = true,
   highlightElementId = null,
   telemetryId,
 }: DiagramPanelContentProps) {
@@ -247,8 +253,14 @@ function DiagramPanelContent({
   const selectedElementPanelId = normalizePanelId(panelId);
   const sel = panels[selectedElementKeyForPanel(selectedElementPanelId)];
 
+  /* ── Prescription export: the header gets a stable opener, never slider values ── */
+  const [exportOpen, setExportOpen] = useState(false);
+  const openExport = useCallback(() => setExportOpen(true), []);
+  const closeExport = useCallback(() => setExportOpen(false), []);
+
   useEffect(() => {
     setHov(null);
+    setExportOpen(false);
   }, [systemKey]);
 
   /* ── Lens computation (build, layout, transforms, shapes, aperture) ── */
@@ -304,6 +316,12 @@ function DiagramPanelContent({
     imageSection: lens.comparing ? "long" : imageSection,
     skipDiagramGeometry: suspended,
   });
+  /* A reader may have put a camera's sensor glass behind the lens. A file must hold what the source publishes. */
+  const exportLens = useMemo(
+    () =>
+      exportOpen && L && simulatedStackIdentity(L) ? buildLens(resolveLensSystemData(lensKey, teleconverterKey)) : L,
+    [exportOpen, L, lensKey, teleconverterKey],
+  );
   const analysisClient = useMemo(
     () =>
       L && typeof Worker !== "undefined"
@@ -730,9 +748,21 @@ function DiagramPanelContent({
                 minHeaderHeight={minHeaderHeight}
                 comparisonDetails={comparisonDetails}
                 showPhotoSearch={showPhotoSearch}
+                onOpenExport={showExport ? openExport : undefined}
               />
             ) : null
           }
+        />
+      ) : null}
+      {exportOpen && exportLens && !suspended ? (
+        <PrescriptionExportDialog
+          L={exportLens}
+          sensorGlassLeftOut={exportLens !== L}
+          theme={t}
+          isWide={isWide}
+          zoomT={zoomT}
+          focusT={focusT}
+          onClose={closeExport}
         />
       ) : null}
     </PanelErrorBoundary>

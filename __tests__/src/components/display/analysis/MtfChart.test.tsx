@@ -34,11 +34,8 @@ import {
 import { mtfSweepPointStatus } from "../../../../../src/components/display/analysis/mtf/mtfPresentation.js";
 import { mtfCsv } from "../../../../../src/components/display/analysis/mtf/mtfCsv.js";
 import { buildMtfSvg } from "../../../../../src/components/display/analysis/mtf/mtfExportImage.js";
-import {
-  downloadMtfBlob,
-  mtfPngBlob,
-  snapshotMtfChart,
-} from "../../../../../src/components/display/analysis/mtf/mtfDownload.js";
+import { mtfPngBlob, snapshotMtfChart } from "../../../../../src/components/display/analysis/mtf/mtfDownload.js";
+import { downloadBlob } from "../../../../../src/utils/downloadBlob.js";
 
 const syntheticResult = syntheticMtfResult;
 
@@ -898,7 +895,7 @@ describe("MTF export builders", () => {
       expect(this.isConnected).toBe(true);
       expect(this.download).toBe("control-frequency-2026-11-13.csv");
     });
-    downloadMtfBlob(new Blob(["data"], { type: "text/csv" }), "control-frequency-2026-11-13.csv");
+    downloadBlob(new Blob(["data"], { type: "text/csv" }), "control-frequency-2026-11-13.csv");
     expect(click).toHaveBeenCalledOnce();
     expect(document.querySelector("a[download]")).toBeNull();
     expect(revokeObjectURL).not.toHaveBeenCalled();

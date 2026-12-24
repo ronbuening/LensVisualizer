@@ -32,6 +32,7 @@ Tags: `[policy]` how we work · `[recipe]` steps for one change type · `[archit
 - [architecture] [`architecture/state-and-utilities.md`](architecture/state-and-utilities.md) — reducer state, preferences, URL sync, themes, utilities
 - [architecture] [`architecture/localization.md`](architecture/localization.md) — interface messages, translations, plural and worker rules, adding a language
 - [architecture] [`architecture/comparison.md`](architecture/comparison.md) — comparison mode, shared sliders, compare URLs
+- [architecture] [`architecture/prescription-export.md`](architecture/prescription-export.md) — the export link and dialog, the syntax of each file format, the field-by-field translation and how sure each rule is
 - [architecture] [`architecture/testing.md`](architecture/testing.md) — test layout, regression anchors, optics architecture guards, and the per-lens test retention policy
 
 ## Recipes
@@ -61,9 +62,8 @@ Tags: `[policy]` how we work · `[recipe]` steps for one change type · `[archit
 - [queue] [`../GENERATED_REPORTS_PLAN.md`](../GENERATED_REPORTS_PLAN.md) — open follow-ups to the post-merge report refresh: first-run checks, open-PR migration, MTF runtime, remaining conflict hotspots
 - [queue] [`../SLIDER_RESPONSIVENESS_PLAN.md`](../SLIDER_RESPONSIVENESS_PLAN.md) — slider-drag responsiveness: current measurements, targets still missed and open items
 - [queue] [`../COMPARISON_ANALYSIS_PLAN.md`](../COMPARISON_ANALYSIS_PLAN.md) — comparison-mode analysis workspace: remaining items and open questions, with mockups of the intended end state in `agent_docs/mockups/comparison-analysis/`
-- [queue] [`../PRESCRIPTION_EXPORT_PLAN.md`](../PRESCRIPTION_EXPORT_PLAN.md) — downloading a prescription for Zemax, CODE V, OSLO or a spreadsheet: formats, placement, stages and open questions
-- [queue] [`prescription-export-formats.md`](prescription-export-formats.md) — syntax of each export format, the field-by-field translation and how sure each rule is
-- [queue] [`prescription-export-handoff.md`](prescription-export-handoff.md) — cloud-session setup, prompts and gates for the export stages, with samples and mockups in `agent_docs/prescription-export/`
+- [queue] [`../PRESCRIPTION_EXPORT_PLAN.md`](../PRESCRIPTION_EXPORT_PLAN.md) — prescription export: decisions, the stages still open after the first release, and open questions
+- [queue] [`prescription-export-handoff.md`](prescription-export-handoff.md) — cloud-session setup, prompts and gates for the export stages, with sample files in `agent_docs/prescription-export/samples/`
 - [queue] [`sd-audit-queue.md`](sd-audit-queue.md) — semi-diameter floor failures, shape deviations, source blockers, MTF field and image-plane censuses, traced field-coverage shortfalls, prescription errors found in passing, stops still opened to the marketed f-number, stations whose stated axial beam does not pass, mirror-lens obstruction and source mismatches, the in-progress diagram sweep
 - [queue] [`lens-mount-format-backfill.md`](lens-mount-format-backfill.md) — mount/format metadata coverage and review queue
 - [queue] [`sensor-stack-review-queue.md`](sensor-stack-review-queue.md) — plates and lenses whose relation to camera sensor glass is unresolved or unreviewed, and mounts without a default
