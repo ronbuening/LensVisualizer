@@ -8,7 +8,7 @@ Complete files: `agent_docs/prescription-export/samples/`. Code: `src/optics/exp
 ## Rules For Every Lens Format
 
 - **Positions.** Only those `exportPositions(L)` lists: the zoom and focus stations the source publishes, wide open and
-  with the aberration-control ring at neutral.
+  with the aberration-control ring at neutral. `L` is the source lens; one with simulated sensor glass throws.
 - **File names.** `<key>-<focal length>mm-<distance>m.<extension>` on a zoom, `<key>-<distance>m.<extension>` on a prime,
   with `inf` for infinity: `nikkor-z-24-70-f28-24.8mm-inf.zmx`, `nikkor-z50f12-0.63m.seq`. The focal length is the
   station's and the distance the viewer's label, object to image, each to two decimals or more if two would be equal. A

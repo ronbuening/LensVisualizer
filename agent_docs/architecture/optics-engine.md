@@ -854,7 +854,8 @@ workers and every analysis see one physical system and none of them knows about 
 correction to an analysis. The descriptor `sensorStackSimulation` travels beside the prescription in
 `IngestedPrescription`, reaches `RuntimeLens.sensorStackSimulation` for labels and notes, and crosses to workers with
 `canonicalLensFromRuntime()`. The simulated prescription has its own key (`<lens>-s-<profile>[-rf]`) and a name that
-says "(simulated: …)", so caches, comparison columns and exports cannot take it for the source.
+says "(simulated: …)", so caches, comparison columns and exports cannot take it for the source. The prescription export
+(`exportPositions()`) throws for a simulated lens: its files cite the source, so they are written from the source lens.
 
 **Placement.** The change is anchored at the last surface that stays: the last lens surface, a converter's, or a rear
 plate that is no sensor glass. Everything ahead keeps its vertices, clear apertures and stop.

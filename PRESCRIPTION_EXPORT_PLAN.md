@@ -50,6 +50,8 @@ surface, and `samyang-af-35mm-f2p8-fe`, whose elements state indices at the e li
    patent's must hold the patent's numbers. Each position is wide open with the aberration-control ring at neutral. Its
    numbers come from the prepared state, which our tracer uses, so it can be checked ray by ray. A published row without
    a certified object distance is exported with the focus slider's distance and a note, because its gaps are published.
+   For the same reason a lens shown with simulated sensor glass exports as its source lens, without the simulated glass;
+   the export functions throw for the simulated one.
 2. **Glass is written by index; the catalog name is a comment.** We trace the source's printed index. A catalog name
    would make the other program use its own index, which can differ enough to defocus the lens, and many of our names
    are stated equivalents, not the maker's glass.
@@ -79,6 +81,8 @@ and the resolved slider positions.
 - **Position:** one published position, chosen from a list and set to the one nearest the screen
   (`nearestPublishedStation`), or "All N published positions" as one zip. A lens with one position shows it as plain text.
   The CSV holds every position, so it has no position choice.
+- **Simulated sensor glass:** the dialog exports the source lens and says in one line that the simulated glass is not in
+  the file.
 
 Places considered and rejected:
 
@@ -112,16 +116,18 @@ First release.
   4. List the positions with `exportPositions(lens)` and preselect the nearest one to the screen. Write "All N published
      positions" as a zip with a stored-only writer: no compression, one entry per file under the name the export gives it.
   5. Add strings in all four languages and record them with `npm run i18n:record -- de`, `ja` and `ko`.
-- **Gotchas:** pass `DiagramHeader` a stable `onOpenExport`, never slider values: it is memoized and would re-render on
-  every drag. Read `focusT` and `zoomT` from `useLensComputation` when the dialog opens, only to preselect a position; the
-  iris and the aberration-control ring on screen do not reach the file. The nearest published position can differ from the
-  one on screen, so the dialog names it. `useModalDialog` handles Escape without `preventDefault`, so an open analysis
-  drawer would close with the dialog.
+- **Gotchas:** pass the export functions the source lens, `buildLens(resolveCameraSystem(lensKey, teleconverterKey,
+  null).lens)`, never the lens on screen: with simulated sensor glass that one throws. Pass `DiagramHeader` a stable
+  `onOpenExport`, never slider values: it is memoized and would re-render on every drag. Read `focusT` and `zoomT` from
+  `useLensComputation` when the dialog opens, only to preselect a position; the iris and the aberration-control ring on
+  screen do not reach the file. The nearest published position can differ from the one on screen, so the dialog names
+  it. `useModalDialog` handles Escape without `preventDefault`, so an open analysis drawer would close with the dialog.
 - **Verification:** the standard chain and `npm run build`. In the browser at 1440, 820, 390 and 360 px and in all four
   themes: the link is visible, no header control overlaps, each format downloads a non-empty file with the right
   extension, Escape closes only the dialog, and focus returns to the link. A mirror lens shows its three lens formats
   disabled with a reason. In comparison, each pane exports its own lens. The zip of a zoom opens with the system's own
-  unzip tool, holds one file per published position, and each equals the file downloaded alone.
+  unzip tool, holds one file per published position, and each equals the file downloaded alone. With simulated sensor
+  glass on, the files equal those exported with it off, and the dialog says that the glass is left out.
 - **Out of scope:** Lens Builder export, analytics, shareable export links.
 - **Rollback:** revert the pull request; the writers can stay.
 

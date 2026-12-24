@@ -63,7 +63,8 @@ Add the export link to DiagramHeader's title row and the dialog, as a bottom she
 layout and the app's own theme tokens for color. Offer only the positions exportPositions(lens) lists: preselect the
 published position nearest the one on screen (nearestPublishedStation), and offer the others and "All N published
 positions", which downloads one zip. Write the zip with a small stored-only writer in src/utils/storedZip.ts, with no new
-dependency. A lens with one position shows it as plain text, and the CSV has no position choice. Add strings in
+dependency. A lens with one position shows it as plain text, and the CSV has no position choice. When the reader has
+simulated sensor glass on, export the source lens and say in one line that the glass is not in the file. Add strings in
 English, German, Japanese and Korean and record them.
 
 Done when: the standard checks and npm run build pass, and you have checked in a browser at 1440, 820, 390 and 360 px and

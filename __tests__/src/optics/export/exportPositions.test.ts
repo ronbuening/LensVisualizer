@@ -1,8 +1,14 @@
 /** Only positions the source publishes can be exported, each with its own name and object distance. */
 import { describe, expect, it } from "vitest";
 import { publishedFocusStations, publishedZoomStations } from "../../../../src/optics/publishedStations.js";
-import { exportPositions, exportPrescription } from "../../../../src/optics/prescriptionExport.js";
+import {
+  exportPositions,
+  exportPrescription,
+  exportPrescriptionTable,
+} from "../../../../src/optics/prescriptionExport.js";
+import { simulateSensorStack } from "../../../../src/optics/sensorStack.js";
 import type { LensDataV2Input } from "../../../../src/types/lensDataV2.js";
+import { buildLens } from "../../../../src/optics/buildLens.js";
 import { focusingFile, runtimeLens, singletFile, zoomFile } from "./exportFixtures.js";
 
 const names = (file: LensDataV2Input) => exportPositions(runtimeLens(file)).map(({ name }) => name);
@@ -59,6 +65,33 @@ describe("export positions", () => {
     const position = exportPositions(runtimeLens(focusingFile()))[1];
     expect(position.distanceCertified).toBe(false);
     expect(position.objectDistanceMm).toBeCloseTo(position.distanceM! * 1000 - 60, 9);
+  });
+
+  // The reader's choice of camera glass changes the rear plates and the last gap, and a file would cite the patent for
+  // them. The interface passes the source lens instead.
+  it("refuse a lens with simulated sensor glass and leave its source lens as it was", () => {
+    const source = singletFile({ sensorStack: { source: "air", note: "Synthetic: no plate listed." } });
+    const simulated = simulateSensorStack(source, {
+      profileId: "test",
+      mountId: null,
+      imagePlane: "fixed",
+      profile: {
+        name: "Test camera",
+        kind: "measured",
+        layers: [{ role: "sensorStack", thicknessMm: 2, nd: 1.5168, vd: 64.2, gapAfterMm: 1 }],
+        sources: ["Synthetic"],
+      },
+    });
+    if (!simulated.ok) throw new Error(simulated.reason);
+    const lens = buildLens(simulated.lens);
+    expect(lens.sensorStackSimulation).toBeDefined();
+    for (const attempt of [
+      () => exportPositions(lens),
+      () => exportPrescription(lens, { zoomIndex: 0, focusIndex: 0 }, "zemax"),
+      () => exportPrescriptionTable(lens),
+    ])
+      expect(attempt).toThrow(/simulated sensor glass/);
+    expect(names(source)).toEqual(["inf"]);
   });
 
   // Validation gives every published focus row some travel, but not a real object. Moving such a row's object to

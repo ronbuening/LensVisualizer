@@ -2,7 +2,8 @@
  * Export positions — the zoom and focus stations a lens can be exported at, each with its object distance and a name.
  *
  * The stations are the ones the viewer's patent-positions mode steps through (`state/publishedStations.ts`). Positions
- * between them are left out: their gaps are this site's interpolation, not the source's numbers.
+ * between them are left out: their gaps are this site's interpolation, not the source's numbers. For the same reason a
+ * lens with another camera's sensor glass simulated behind it has none; its source lens is the one to export.
  */
 
 import type { RuntimeLens } from "../../types/optics.js";
@@ -28,10 +29,13 @@ const MAX_NAME_DECIMALS = 8;
  * A published station in focus for no real object ahead of the lens is left out rather than given a distance nobody
  * stated. No catalog lens has one; `npm run audit:prescription-export` lists any that appear.
  *
- * @param L - runtime lens
+ * @param L - runtime lens as its source lists it, with a mounted teleconverter as part of it
  * @returns published positions with unique names
+ * @throws Error for a lens with simulated sensor glass, whose rear plates and last gap no source publishes
  */
 export function exportPositions(L: RuntimeLens): readonly ExportPosition[] {
+  if (L.sensorStackSimulation)
+    throw new Error(`${L.source.key} carries simulated sensor glass; export the source lens instead`);
   const zooms = publishedZoomStations(L);
   const focalNames = uniqueNumbers(zooms.map(({ focalLengthMm }) => focalLengthMm));
   return zooms.flatMap((zoom, i) => {
