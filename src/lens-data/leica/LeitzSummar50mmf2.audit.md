@@ -186,3 +186,20 @@ Open:
   flint, then chamfer down to the concave rim at about 9.0 mm. The renderer joins L3's and L4's rims with one straight
   edge, so their outer edges show as a single slant, about 1.4 mm inside the drawn outline at mid-edge. No allowed
   field draws a chamfer, and a vertical land at R5 or R6 would draw glass the figure leaves out.
+
+## 2026-12-24 — Image-plane consistency (re-solve)
+
+Back focus only: the patent prints no near row. Source: GB 423,468 A, page 2, example table and the two
+intersection-distance tables.
+
+| Field | Before | After | Justification |
+| --- | --- | --- | --- |
+| S10 d (back focus) | 34.15 mm (printed 68.3 × 0.5) | 34.098727 mm | Paraxial infinity focus at sodium D |
+
+- Residual: −0.051273 mm (10.9 depths at f/2) → 0. EFL unchanged at 49.974672 mm. S1 to image 64.275 → 64.223727 mm.
+- Evidence: the patent prints 68.3 mm for a ray close to the axis (1:∞), so it is meant as the paraxial value; the rounded
+  table gives 68.197 mm. The patent names no other image plane, and real-ray best focus lay −0.143 mm from the
+  printed one (−0.091 mm, 19.4 depths, from the new one).
+- Aperture, image-circle, field-coverage and surface-probe audits are unchanged.
+
+Follow-ups: none.

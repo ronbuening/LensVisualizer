@@ -9,13 +9,13 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Scale: the patent is normalized to F = 100. Every printed R and d and the printed back focus are multiplied by
  * exactly 1.2 for f = 120 mm (computed EFL 119.081 mm, see the erratum). All surfaces are spherical, so no
  * coefficient transform applies.
- * Printed: R, d, n, Abbe number, f/2.8, half-field 10.2°, back focus 35.52 (42.624 mm here), F1.2.3 = 77.97,
+ * Printed: R, d, n, Abbe number, f/2.8, half-field 10.2°, back focus 35.52 (42.624 mm at 120), F1.2.3 = 77.97,
  * F1.2.3.4 = 52.73 and a Petzval sum of 0.170. The model reproduces F1.2.3 (77.975 at F = 100) but not F1.2.3.4.
  * Source erratum (unresolved): the printed table traces to f = 99.23, back focus 35.21 and F1.2.3.4 = 52.54 at
  * F = 100, against the stated 100, 35.52 and 52.73. Reading r8 as 53.39 instead of the printed 53.93 reproduces all
  * three, but the claims and the Japanese original JP S53-27421 A also print 53.93, so the printed value is kept.
- * Image plane: the final gap keeps the printed back focus, 42.624 mm. The paraxial back focus is 42.249 mm, so the
- * printed plane lies 0.375 mm behind paraxial focus; it is not refocused.
+ * Image plane re-solved for paraxial focus (LENS_DATA_SPEC Image-Plane Consistency): S10 d 42.624 -> 42.249315 mm
+ * (offset -0.374685 -> 0). Fig. 2 plots its d-line paraxial focus on the image plane.
  * Stop: the patent neither prints nor draws one. It sits in the long air space d6, 20.608 mm behind S6 (17.17 at
  * F = 100), which splits d6 into 20.608 + 14.000 mm. There a Coddington trace reproduces the astigmatism curves of
  * Fig. 2 (ΔS −0.214, ΔM −0.152 at 10.2° against the plotted −0.198 and −0.146 at F = 100); with the stop 5 mm behind
@@ -207,13 +207,13 @@ const LENS_DATA = {
     {
       "label": "10",
       "R": -67.236,
-      "d": 42.624,
+      "d": 42.249315, // printed 35.52 x 1.2 = 42.624; re-solved for paraxial focus
       "sd": 11.5
     }
   ],
   "focus": {
     "closeFocusM": 1000000000000000.0,
-    "description": "The patent names no focusing group or motion and prints the infinity state only, with its back focus of 35.52 at F = 100 (42.624 mm here), so the lens is modeled at infinity with no focus movement. Pentax's retail minimum focus of 1.2 m is not modeled."
+    "description": "The patent names no focusing group or motion and prints the infinity state only, with its back focus of 35.52 at F = 100 (42.624 mm here, re-solved to 42.249315 mm for paraxial focus), so the lens is modeled at infinity with no focus movement. Pentax's retail minimum focus of 1.2 m is not modeled."
   },
   "aperture": {
     "nominalFNumber": 2.8,

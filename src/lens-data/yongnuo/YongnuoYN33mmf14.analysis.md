@@ -173,7 +173,7 @@ drawing is too small to show which positions it colours, so no element is tagged
 ## Focus Mechanism
 
 Inner focus. GR1, the iris and GR3 stay fixed relative to the image plane. The two-element focus group GR2 (G8–G9)
-moves 6.598 mm toward the object between infinity and the minimum distance MOD (¶0006, ¶0055). The stop-to-G8
+moves 6.752 mm toward the object between infinity and the minimum distance MOD (6.598 mm as printed; ¶0006, ¶0055). The stop-to-G8
 gap (d14) and the G9-to-G10 gap (d18) exchange length, with a constant sum of 13.410 mm. The 1.820 mm air space
 inside the group does not change. Yongnuo drives the group with a stepping motor (DSM).
 
@@ -183,8 +183,11 @@ inside the group does not change. Yongnuo drives the group with a stepping motor
 | X20 | 623.757 | 8.396 | 5.014 | 31.760 |
 | MOD | 305.000 | 5.312 | 8.098 | 31.080 |
 
-The object distances are measured from the first surface. The image plane stays 95.000 mm behind the first vertex
-in every state, so MOD is 400 mm from object to image, matching Yongnuo's 0.4 m minimum focus. The paraxial
+The table gives the printed gaps. The model re-solves X20 to 8.324 / 5.086 mm and MOD to 5.158 / 8.252 mm, so that
+each row is in paraxial focus at its printed object distance (see Model Scope and Limitations).
+
+The object distances are measured from the first surface. The image plane stays 95.06 mm behind the first vertex
+in every state (95.00 mm as printed), so MOD is 400 mm from object to image, matching Yongnuo's 0.4 m minimum focus. The paraxial
 magnification is 1:20.0 at X20, which gives the state its name, and 0.099× at MOD; Yongnuo specifies 0.1×. The
 focal length shortens from 32.62 to 31.08 mm at MOD. The patent reports that the angle of view changes very little
 over the focus range, which suits video use (¶0022). Only these three states are printed; positions in between
@@ -207,8 +210,8 @@ make the barrel wider relative to the sensor (¶0035).
 
 ## Model Scope and Limitations
 
-The model reproduces Table 2 to within 0.1%: 32.637, 31.785 and 31.110 mm against the printed 32.620, 31.760 and
-31.080 mm, a difference consistent with the three-decimal indices. The total track is 95.000 mm.
+The model reproduces Table 2 to within 0.06%: 32.637, 31.768 and 31.078 mm against the printed 32.620, 31.760 and
+31.080 mm, a difference consistent with the three-decimal indices. The total track is 95.062 mm (95.000 mm printed).
 
 The patent prints no clear apertures and no stop diameter. The iris radius, 9.604 mm, follows from the Fig. 2 pupil;
 Fig. 1's stop opening, about 9.7 mm, agrees. Fig. 1 is drawn to scale, and most semi-diameters are read from it within
@@ -224,11 +227,11 @@ The field runs to the printed 2ω = 48.74°. The real chief ray reaches the APS-
 about 4% barrel distortion, as Fig. 3 plots. Because the model keeps the printed three-decimal indices, its
 tangential field at the corner is about 44 µm short of Fig. 3's (see Glass Identification and Selection).
 
-The printed 1 mm gap between the cover plate and the image is kept. The paraxial focus lies 0.062 mm behind that
-plane at infinity, 0.096 mm at X20 and 0.141 mm at MOD. The patent's plane is probably a best-focus setting for the
-f/1.46 aperture, but it is not stated. These offsets can lower predicted contrast slightly. The focus readout keeps
-the image plane at the infinity paraxial focus, so it reports the MOD state as about 42 cm rather than the printed
-400 mm.
+As printed, the paraxial focus lies 0.062 mm behind the image plane at infinity, 0.096 mm at X20 and 0.141 mm at MOD.
+Fig. 2 plots the d-line paraxial focus within 0.003 mm of that plane, so the offsets come from the rounded table, not
+from a chosen focus setting; five-decimal catalog indices alone halve the infinity offset. The model re-solves the
+G11-to-plate gap to 12.562 mm and then the two GR2 gaps at each printed object distance. The printed 1 mm gap between
+the cover plate and the image is kept.
 
 ## Sources
 
