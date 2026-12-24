@@ -19,3 +19,12 @@ Patent: JP2020020948A,Numerical Example1 / Figure1. Earlier reviews are consolid
 - Reopened exact `patents/JP2020020948A.pdf` (SHA-256 `fa0fb4c6cf07286c8e0123962452458fdd34a66b442185f5a2cf33788084e8be`): Example1 pp.24–26 all25 nd/vd pairs and focus/zoom states; d-line definitions¶0113p.23; Figure1p.48 native/600dpi. All source pairs/references retained. All25 qualified coefficient curves retained; no catalog-only C/F/g or partial override exists. Individual APD remains inferred.
 - Figure1 independently shows L5's exposed rear annulus. Add only S8 rimExtensionSd26.6mm at unchanged clear22.3mm,keeping its whole cemented compound connected. S16land15.9 trial is rejected:4.389mm intrusion exceeds3.985mm allowed by the unchanged0.95 policy; no waiver. Other short concave steps lack enough native pixels for robust numeric cuts; no inferred cut added. No opaque interface land or hidden clipping.
 - Canonical/full inferred-cut checks pass;9 actual SVG states inspected,finite paths,zero hidden trim. Image-circle0undersized;all native zoom corner chiefs clear;native axial f4.48/5.55/6.50 stays iris-limited. Matched16-point stop-lattice samples over focus/zoom0/.5/1 and5 common field fractions retain8,088,lost0,gained0 (not flux). All R/d/media/aspheres(none)/stop/controls/tolerances invariant. Source finite-state and display-fan qualifications remain.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2020020948A.pdf`, Numerical Example 1, PDF pages 25-26.
+- The source tabulates all three infinity states. The focal lengths match (62.03 / 183.64 / 577.73 mm).
+- The zoom gaps after S5, S10, S19, S32, S38 and S45 match the print at every station.
+- The same tables print finite states at 13 m and 2.6 m for every station, and the file's keyframes 1 and 2 match
+  them. They are not listed in `publishedFocus`; that is left as it was and reported.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

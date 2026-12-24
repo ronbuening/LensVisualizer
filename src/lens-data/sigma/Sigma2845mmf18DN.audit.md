@@ -26,3 +26,10 @@ Patent: CN 120386081 A, Numerical Example 1 / FIG. 1
   trace keeps the printed nd; only the dispersion curve changes.
 - On axis at infinity no line moves by more than 0.005 mm at either end of the zoom (0.01 % of the focal length), so
   it was not compared with the patent's figures.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/CN_120386081_A.pdf`, Numerical Example 1, PDF pages 18-19.
+- The source tabulates all three infinity states. The focal lengths match (28.84 / 35.06 / 43.66 mm).
+- The zoom gaps after S8, S10, S12, S21, S25 and S28 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

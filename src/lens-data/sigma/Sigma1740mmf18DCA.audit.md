@@ -52,3 +52,10 @@ Seventeen glass labels and five roles now qualify source-unknown supplier/chemis
 Three published stations remain separate from illustrative intervals. Maximum interval defocus −0.435124765 mm at zoom .78125; source-station residuals +.000825/+.001106/+.001728mm remain. Wide centered APS-C field 91.9516% (13.034133/14.175mm) is limited by frontcaps S1A/S2/S3; mid/tele 100%. Source-angle chief reach is not full-pupil clearance.49-point collimated angular-field bundles pass 49/46/6 wide,49/48/22 mid,49/40/22 tele at axial/0.6/full modeled field. No caps/cams/iris/source values are tuned to clear these limits.
 
 Actual SVGs produce 1,105 finite closed connected paths across 65 zooms,0 hidden trim. Surface/image-circle/aperture gates pass; field gate retains wide 91.9516% explicitly. No inferred cuts. No new source-review count; source fidelity/runtime sampling/production correlation remain separate.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/CN_121454749_A.pdf`, Numerical Example 1, PDF page 16.
+- The source tabulates all three infinity states. The focal lengths match (17.5503 / 26.0649 / 38.701 mm).
+- The zoom gaps after S7, S10, S13, S17, S24A, S26 and S29 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

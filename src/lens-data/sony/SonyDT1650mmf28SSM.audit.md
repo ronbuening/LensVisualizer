@@ -44,3 +44,10 @@ The validator accepts the new values, all three stations reach 100% of the corne
 image-circle floor reports nothing undersized. The new 6A rim departure is +0.602884 mm; the G4 resin layer's edge
 thins to 0.421 mm at 12.8 mm, still above G16's 0.395 mm, so the analysis's quoted minimum edge thickness, largest rim
 angle (S8) and tightest cross-gap margin (S27A–S28) are unchanged.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20120307129A1.pdf`, Numerical Value Embodiment 1, PDF page 17.
+- The source tabulates all three infinity states. The focal lengths match (16.48 / 28.28 / 48.5 mm).
+- The zoom gaps after S5, S15, S22 and S32 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.
