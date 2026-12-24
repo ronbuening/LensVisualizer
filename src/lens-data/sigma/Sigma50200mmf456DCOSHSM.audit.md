@@ -91,6 +91,7 @@ Sigma's specifications supply the mounts, 14/10 construction, 1.1 m minimum focu
 - The height that the f/5.72 axial beam needs at S8 is 8.59 mm, not 8.53 mm. The clear radius of 8.75 mm is unchanged.
 - Sale dates for the Nikon, Sony, Pentax and Sigma mounts were added, along with a 2009 review and the 2010 specification table on the stabilizer question.
 - The calculated color curves were compared with Figs. 2–4 at all three zoom positions.
+- The f-number list starts at the printed f/4.12 in place of the marketed f/4. The file no longer names one origin for every clear radius, because those of S8/S9 and S22/S23 stop just short of contact.
 
 ## Remaining Questions
 

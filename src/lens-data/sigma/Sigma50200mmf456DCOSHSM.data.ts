@@ -55,7 +55,6 @@ const LENS_DATA = {
     patentYear: 2014,
     authors: ["Yukihiro Yamamoto", "Shizuka Yoshino"],
     assignees: ["Sigma Corporation"],
-    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -422,7 +421,7 @@ const LENS_DATA = {
       ],
     },
   },
-  aperture: { fStops: [4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 8 },
+  aperture: { fStops: [4.12, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 8 },
   groups: [
     { text: "G1a", fromSurface: "1", toSurface: "2" },
     { text: "G1b (focus)", fromSurface: "3", toSurface: "5" },
