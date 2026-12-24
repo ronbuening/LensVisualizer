@@ -70,7 +70,7 @@ L3 supplies nearly all of G1's positive power. Its rear face, S5, is flat in the
 
 nd = 1.71736, νd = 29.50. Glass equivalent E-FD1L (Hoya). f = +263.12 mm.
 
-L4 is convex toward the subject and stands 22.69 mm ahead of the next element. It converges the beam so that the stabilizing elements behind it can be small and light (¶0039–0041). Fujita gave the same reason for the extra group and added that it reduces lateral color at the long end. [Digital Camera Watch interview](https://dc.watch.impress.co.jp/docs/news/interview_dcm/702149.html)
+L4 is convex toward the subject and stands 22.69 mm ahead of the next element. It converges the beam so that the stabilizing elements behind it can be small and light (¶0039–0041). Fujita said that the extra group keeps the diameter of the stabilizing unit down and also reduces lateral color at the long end. [Digital Camera Watch interview](https://dc.watch.impress.co.jp/docs/news/interview_dcm/702149.html)
 
 ### L5–L6 — Cemented Doublet
 
@@ -192,11 +192,11 @@ G2b shifts at right angles to the axis while G2a stays centered (¶0058). Using 
 
 Example 2 satisfies the patent's four conditions (¶0016–0018). The printed values are in the table at ¶0129, and the model reproduces all four to the last printed digit. Conditions (1)–(3) are evaluated at the long end. [Patent, p. 27](https://patents.google.com/patent/JP2016080825A/en)
 
-| No. | Printed condition                           | Printed Example 2 value | Purpose                                                          |
-| --- | ------------------------------------------- | ----------------------: | ---------------------------------------------------------------- |
-| (1) | $F_3 < 0.25$                                |                  0.1627 | Limits the coma caused by a decentered G3                        |
-| (2) | $F_4 < 0.25$                                |                  0.0629 | Limits the coma caused by a decentered G4                        |
-| (3) | $\sqrt{F_3^2 + F_4^2}/2 < 0.15$             |                  0.0872 | Limits the combined effect when both groups are decentered       |
+| No. | Printed condition                            | Printed Example 2 value | Purpose                                                          |
+| --- | -------------------------------------------- | ----------------------: | ---------------------------------------------------------------- |
+| (1) | $F_3 < 0.25$                                 |                  0.1627 | Limits the coma caused by a decentered G3                        |
+| (2) | $F_4 < 0.25$                                 |                  0.0629 | Limits the coma caused by a decentered G4                        |
+| (3) | $\sqrt{F_3^2 + F_4^2}/2 < 0.15$              |                  0.0872 | Limits the combined effect when both groups are decentered       |
 | (4) | $0.70 < \lvert LT_{2a}/f_{2a} \rvert < 0.85$ |                  0.7809 | Balances short length and small beam against sensitivity to tilt |
 
 $F_3$ and $F_4$ measure how much the height of the paraxial marginal ray changes between the front and rear surfaces of G3 and G4. They are the front-to-rear height ratio less one, taken as a positive number. $LT_{2a}$ is the distance from the front surface of G2a to its rear focal point, and $f_{2a}$ is its focal length. The example also meets the narrowest ranges the patent prefers: below 0.20 for (1) and (2), below 0.13 for (3) and between 0.72 and 0.82 for (4) (¶0038, ¶0042).
