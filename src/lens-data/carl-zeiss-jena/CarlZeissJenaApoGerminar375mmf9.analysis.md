@@ -138,10 +138,11 @@ place, and the version with the air space became the basis of the production len
 1200 mm, the 375 mm among them, were calculated in 1956 and 1957.
 
 Production was small. Kröger writes that these lenses were made only for a short time and in a few dozen copies, and
-that the thickness tolerances of the elements called for a separate calculation for each lens. Cavina counts 67
-six-element examples of the 375 mm f/9. The series was recalculated in 1962 with new radii and thicknesses. Kröger
-dates the later four-element version, and the replacement of the 375 mm by a 360 mm lens, to 1970, while Cröll and
-Cavina date the four-element design to 1962.
+that the thickness tolerances of the elements called for a separate calculation for each lens. Cröll speaks of a few
+hundred of each six-element type, and Cavina counts 67 six-element examples of the 375 mm f/9. The one Cavina shows was
+made in late 1961, weighs 1,986 g and has an M72 × 1 mounting thread. The series was recalculated in 1962 with new
+radii and thicknesses. Kröger dates the later four-element version, and the replacement of the 375 mm by a 360 mm
+lens, to 1970, while Cröll and Cavina date the four-element design to 1962.
 
 ## Sources
 
@@ -153,7 +154,7 @@ Cavina date the four-element design to 1962.
   [_Apo-Planar, Apo-Tessar und Apo-Germinar_](https://www.zeissikonveb.de/start/objektive/sonstige_objektive/apo-germinar.html):
   development history, glasses and the factory section of the 9/375.
 - Arne Cröll, [study of the Carl Zeiss Jena large-format lenses](https://www.arnecroell.com/czj.pdf), pp. 15–16:
-  1:1 optimization, coverage and image circle.
+  1:1 optimization, coverage, image circle and production numbers.
 - Marco Cavina,
   [_Special and Interesting Lenses Produced by Carl Zeiss Jena and Carl Zeiss Oberkochen_](https://www.marcocavina.com/articoli_fotografici/Zeiss_cute_DFR_DDR_lenses/00_pag_English.htm),
-  2012, updated 2015: photographs, scales, aperture range and production count of the 375 mm lens.
+  2012, updated 2015: photographs, scales, aperture range, weight, thread and production count of the 375 mm lens.

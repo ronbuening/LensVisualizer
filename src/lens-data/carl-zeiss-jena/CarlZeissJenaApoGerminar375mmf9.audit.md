@@ -49,11 +49,15 @@ back focus. The calculated back focus at infinity is 348.28 mm at the 375 mm sca
 - **Image circle.** 621 mm, calculated for 1:1 and f/22 in Cröll's table 6a. Cavina gives a diagonal of 620 mm.
 - **Smallest aperture.** f/256 according to Cavina. His photograph shows the engraved steps from 16 to 128.
   [Cavina, _Special and Interesting Lenses_](https://www.marcocavina.com/articoli_fotografici/Zeiss_cute_DFR_DDR_lenses/00_pag_English.htm)
-- **Lens mount.** The barrel has a 72 mm screw thread. The large-format lens board entry stands for that use.
+- **Lens mount.** The barrel has an M72 × 1 screw thread according to Cavina. The large-format lens board entry stands
+  for that use.
 
 At the edge of the 621 mm circle the model passes 53 % of the beam at f/9, 75 % at f/11 and all of it from f/16.
 Halfway to the edge it passes 82 % at f/9. Kröger reports vignetting gone from f/22, which suggests that the two outer
-openings of the real lens were nearer 21 mm than 22 mm.
+openings of the real lens were nearer 21 mm than 22 mm. Cavina's photograph of the rear points the same way: the opening
+in front of the last lens is 0.58 times as wide as the M72 thread, or about 21 mm in radius. The rims stay at the drawn
+glass edge, because a photograph taken at an angle is a rough measure and 21 mm would lower the light at the edge of the
+circle from 53 % to 45 % at f/9.
 
 ## Product Identification
 
@@ -77,6 +81,14 @@ surfaces 5 and 8 straight as well.
 - The clear radii of surfaces 2, 3 and 4 and their mirror images were 22, 19.5 and 19.5 mm. They now follow the
   factory section at 20, 23.4 and 18.4 mm. Surfaces 5 and 6 changed from 24.5 mm each to 25 and 22.6 mm.
 - The smallest aperture was f/64. It is now f/256.
+
+2026-12-25 rim, glass and data review:
+
+- All edge heights and vertices were measured again on the factory section. They agree with the stored values within the
+  reading error, and no clear radius changed.
+- The glass catalogs were searched again for the three glasses. The nearest entries differ by 0.0013 in nd (L1, L6), 4.4
+  in νd (L2, L5) and 0.0007 in nd (L3, L4, today's N-BK10), so no name was assigned.
+- The weight, the thread and the date of the lens shown by Cavina were added, with Cröll's estimate of the production.
 
 ## Remaining Questions
 
