@@ -34,3 +34,12 @@ export function recordRecentLenses(previous: readonly string[], keys: readonly s
   }
   return next;
 }
+
+/** Forget the history on this device. */
+export function clearRecentLenses(): void {
+  try {
+    localStorage.removeItem(RECENT_LENSES_KEY);
+  } catch {
+    /* nothing was stored */
+  }
+}
