@@ -17,19 +17,25 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * planes in air and surface 35 is the image; the spacings beside 30 and 34 are added together (1.140 + 7.600 = 8.740 mm
  * and 0.860 + 1.000 = 1.860 mm).
  *
- * Aperture: the patent prints no f-number. Zeiss calls the lens a Distagon 1.5, and the axial beam drawn in Fig. 6 meets
- * the iris at 12.96 mm against 12.93 mm for f/1.5, so the iris is sized for f/1.5. The T-number in the name is a
- * transmission rating.
+ * Aperture: the patent prints no f-number. A DigiPrime table of the period lists the lens as "Distagon 1.5". The axial
+ * beam drawn in Fig. 6 meets the iris about 13.1 mm from the axis; f/1.5 needs 12.93 mm to first order and 13.37 mm
+ * for an exactly traced ray. The iris is sized to first order for f/1.5. The T-number in the name is a transmission
+ * rating.
  *
- * Focus: the patent names the focus group and a range from 0.5 m to infinity, and prints the infinity spacings only. The
- * two near positions are calculated: the group moves 1.631 mm toward the image, and the image stays within 0.015 mm of
- * the printed plane over the whole range.
+ * Focus: the patent names the focus group and a range from 0.5 m to infinity, and prints the infinity spacings only.
+ * The two near positions are calculated: the group moves 1.631 mm toward the image, and the image stays within 0.015 mm
+ * of the printed plane over the whole range.
  *
- * Clear semi-diameters: measured on Fig. 6 to about 0.15 mm. Surface 5 ends in a flat land out to the edge of the
- * element, as drawn.
+ * Clear semi-diameters: measured on Fig. 6 to about 0.15 mm. The curves of surfaces 5 and 19 end in flat lands out to
+ * the edge of the element, as drawn. The figure also flattens the outer part of surface 6 (from about 11.7 mm) and of
+ * surface 9 (from about 10 mm). Lands there would take up to 11 and 6 percentage points of light from the outer field,
+ * so both curves run to the edge. The clear radii therefore do not all follow the figure, and no single origin is
+ * recorded for them.
  *
- * Glass: the printed indices lie 0.00002 to 0.0001 above those of the named catalog glasses. The names are catalog
- * matches; the patent names no glass and no supplier, only the 1.49702 glass as a fluor crown.
+ * Glass: every printed index equals the catalog curve of the named glass at 587.0 nm to within 0.000005, and every
+ * printed Abbe number its catalog value to within 0.01. The d-line indices of the catalogs are 0.00002 to 0.0001 lower.
+ * The printed values are kept and treated as d-line data. The names are matches by data; the patent names no glass and
+ * no supplier, only the 1.49702 glass as a fluor crown.
  */
 const LENS_DATA = {
   schema: 2,
@@ -41,8 +47,14 @@ const LENS_DATA = {
   catalog: {
     lensMounts: ["b4"],
     imageFormat: "2-3-inch-type",
-    imageCircleMm: 11,
-    specs: ["15 ELEMENTS / 12 GROUPS", "ALL SPHERICAL", "DESIGN f = 13.98 mm", "GEOMETRIC f/1.5", "43.4° FIELD"],
+    specs: [
+      "15 ELEMENTS / 12 GROUPS",
+      "ALL SPHERICAL",
+      "6 ANOMALOUS-DISPERSION ELEMENTS",
+      "DESIGN f = 13.98 mm",
+      "GEOMETRIC f/1.5",
+      "43.4° FIELD",
+    ],
     elementCount: 15,
     groupCount: 12,
     focalLengthMm: { marketing: 14, design: 13.98 },
@@ -55,7 +67,6 @@ const LENS_DATA = {
     patentYear: 2003,
     authors: ["Bertram Achtner", "Jürgen Noffke", "Dietmar Gängler", "Elke Schmidt", "Bo Möller"],
     assignees: ["Carl-Zeiss-Stiftung"],
-    sdSource: "figure-measured",
   },
   elements: [
     {
@@ -81,7 +92,7 @@ const LENS_DATA = {
       glass: "S-FPL51 (OHARA)",
       focalLengthMm: -49.99,
       apd: "patent",
-      apdNote: "The patent calls its glass of index 1.49702 a fluor crown with an abnormal dispersion (paragraph 0065).",
+      apdNote: "The patent calls its glass of index 1.49702 a fluor crown with abnormal dispersion (paragraph 0065).",
       role: "Negative meniscus that spreads the beam; its steep rear face reduces the angle of the oblique rays to the axis.",
     },
     {
@@ -95,7 +106,7 @@ const LENS_DATA = {
       glass: "S-FPL51 (OHARA)",
       focalLengthMm: -25.95,
       apd: "patent",
-      apdNote: "The patent calls its glass of index 1.49702 a fluor crown with an abnormal dispersion (paragraph 0065).",
+      apdNote: "The patent calls its glass of index 1.49702 a fluor crown with abnormal dispersion (paragraph 0065).",
       cemented: "C1",
       role: "Fluor crown negative half of the front cemented pair.",
     },
@@ -196,7 +207,7 @@ const LENS_DATA = {
       glass: "S-FPL51 (OHARA)",
       focalLengthMm: 47.83,
       apd: "patent",
-      apdNote: "The patent calls its glass of index 1.49702 a fluor crown with an abnormal dispersion (paragraph 0065).",
+      apdNote: "The patent calls its glass of index 1.49702 a fluor crown with abnormal dispersion (paragraph 0065).",
       cemented: "C2",
       role: "Fluor crown positive half of the first cemented pair behind the iris.",
     },
@@ -224,7 +235,7 @@ const LENS_DATA = {
       glass: "S-FPL51 (OHARA)",
       focalLengthMm: 43.57,
       apd: "patent",
-      apdNote: "The patent calls its glass of index 1.49702 a fluor crown with an abnormal dispersion (paragraph 0065).",
+      apdNote: "The patent calls its glass of index 1.49702 a fluor crown with abnormal dispersion (paragraph 0065).",
       cemented: "C3",
       role: "Fluor crown positive half of the second cemented pair behind the iris.",
     },
@@ -239,7 +250,7 @@ const LENS_DATA = {
       glass: "S-FPL51 (OHARA)",
       focalLengthMm: 78.11,
       apd: "patent",
-      apdNote: "The patent calls its glass of index 1.49702 a fluor crown with an abnormal dispersion (paragraph 0065).",
+      apdNote: "The patent calls its glass of index 1.49702 a fluor crown with abnormal dispersion (paragraph 0065).",
       role: "First of the two single positive elements that converge the beam into the camera.",
     },
     {
@@ -253,7 +264,7 @@ const LENS_DATA = {
       glass: "S-FPL51 (OHARA)",
       focalLengthMm: 72.57,
       apd: "patent",
-      apdNote: "The patent calls its glass of index 1.49702 a fluor crown with an abnormal dispersion (paragraph 0065).",
+      apdNote: "The patent calls its glass of index 1.49702 a fluor crown with abnormal dispersion (paragraph 0065).",
       role: "Last element; brings the chief rays nearly parallel to the axis before the camera's prism.",
     },
   ],
@@ -261,7 +272,7 @@ const LENS_DATA = {
     { label: "2", R: 247.6, d: 6.24, sd: 29.65, medium: 1 },
     { label: "3", R: -247.6, d: 13.35, sd: 29.65 },
     { label: "4", R: 205.35, d: 2.7, sd: 18.45, medium: 2 },
-    { label: "5", R: 22.067, d: 12.2, sd: 13.85, rimExtensionSd: 18.45 },
+    { label: "5", R: 22.067, d: 12.2, sd: 14, rimExtensionSd: 18.45 },
     { label: "6", R: -64.938, d: 4.1, sd: 14.05, medium: 3 },
     { label: "7", R: 16.43, d: 10.25, sd: 14.05, medium: 4 },
     { label: "8", R: -66.355, d: 2.82, sd: 12.8 },
@@ -275,7 +286,7 @@ const LENS_DATA = {
     { label: "16", R: -64.938, sd: 13.25 },
     { label: "STO", R: "flat", d: 11.22 },
     { label: "18", R: 32.313, d: 3.5, sd: 15.35, medium: 9 },
-    { label: "19", R: 38.681, d: 4.45, sd: 15.35 },
+    { label: "19", R: 38.681, d: 4.45, sd: 14.05, rimExtensionSd: 15.35 },
     { label: "20", R: -330.18, d: 2, sd: 15.1, medium: 10 },
     { label: "21", R: 36.517, d: 7.34, sd: 15.1, medium: 11 },
     { label: "22", R: -63.551, d: 0.94, sd: 15.1 },
