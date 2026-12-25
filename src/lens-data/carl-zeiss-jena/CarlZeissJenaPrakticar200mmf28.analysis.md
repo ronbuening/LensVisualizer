@@ -25,7 +25,7 @@ calculations, each with a section drawing, a list of glasses and a glass length:
 2. The six indices of Table 1 belong to the six glasses named for 002.25: SK16, SF9, FK3, F8, LLF7 and FK5.
 3. Marco Kröger's history names DD 149 427 as the basis of the lens and states that only calculation 002.25 was produced.
 
-Production began with a pre-series of 30 lenses in the summer of 1980. According to Kröger, who cites Hartmut Thiele, 500
+Production began with a pre-series of 30 lenses in the summer of 1980. According to Kröger, who cites Thiele, 500
 more were assembled in two lots from 17 November 1980. A last lot of 100 from February 1982 seems to have followed, and
 another 460 cannot be verified.
 [Prakticar 2,8/200 history](https://zeissikonveb.de/start/objektive/wechselobjektive-1980er/carl_zeiss_jena/prakticar-2-8-200.html).

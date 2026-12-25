@@ -43,7 +43,7 @@ transmission at full aperture is 96 % at 1.0°, 80 % at 3.1° and 43 % at the co
 - **Iris radius.** 13.71 mm, from f/2.8.
 - **Rims.** The glass edges on the factory section of 002.25 are 35.45 mm at L1, 32.5 mm at L2, 30.4 mm at L3, 14.0 mm at
   L4, 14.25 mm at L5 and 12.5 mm at L6. S3 and S4 end at 31.75 mm, S6 at 28.95 mm and S10 at 11.65 mm, where the drawn
-  facets begin, and lands run from there to the edge. The facet of S10 costs up to 2.5 points of light, at about 4° off
+  facets begin, and lands run from there to the edge. The facet of S10 costs up to 2.6 points of light, at 3° to 4° off
   the axis. The other three cost none. Real clear radii about 0.7 mm smaller would lower the corner light from 43 % to
   about 37 %.
 - **Scale of the section.** The heights use the scale of the vertices along the axis. The drawn arcs fit the printed radii
@@ -86,7 +86,7 @@ groups. [Forum thread](https://www.systemkamera-forum.de/topic/117208-carl-zeiss
 2026-12-25 rim, glass and data review:
 
 - S3, S4 and S10 end where their drawn facets begin, like S6, and lands run to the glass edge. The light falls by at most
-  2.5 points.
+  2.6 points.
 - L4 uses the leaded PBM8 curve in place of the lead-free E-F8, because it follows Fig. 5 slightly better.
 - The production figures follow the archive page. It gives 30, 500 and 100 lenses and 460 that cannot be verified, not a
   total of a few hundred.
