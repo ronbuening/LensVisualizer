@@ -2,23 +2,24 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
  * Petri 40mm f/2.8, matching the fixed lens of the Petri Color 35E.
- * Petri's optical data sheet headed "F No 2.8, f = 40 mm", an undated sheet kept by a former Petri engineer and published on
- * the petri @ wiki archive. Dimensions are in millimetres at the sheet's own scale. This is the sheet's version for focusing
- * with the front element (前玉回転), with d2 = 2.34 mm. All other spacings, radii, glasses and diameters are those of the
- * Petri Color 35 lens.
- * The sheet prints glass names, not indices. The nd and νd values are Ohara catalogue values for LaK14, SF7, LLF2 and LaK09.
- * The sheet prints the fourth radius as 13.46 mm. The file uses 13.49 mm, a corrected misprint. With 13.46 mm the table gives a
- * focal length of 40.222 mm, a back focus of 31.855 mm and a front focus of 34.006 mm, each about 0.10 mm longer than the printed
- * 40.119, 31.754 and 33.901 mm. With 13.49 mm all three agree to 0.0004 mm, and so do the three printed for the sheet's other
- * version of the lens.
- * Rims: the faces are drawn to the printed glass diameters, as on the sheet's section. The two faces beside the iris stop at
- * Ø11.66 and Ø12.16, measured on that section, where edge bevels begin. Rays at the air-facing surfaces are limited to the
- * printed effective diameters (有効径). The cemented face opens to the glass edge (Ø13.25), because a glass-to-glass face
- * cannot stop light.
- * The iris position is inferred. A small red mark on the sheet shows the gap between surfaces 4 and 5. The iris stands in the middle
- * of that 3.21 mm gap, just behind the rear edge of element 2.
- * The sheet gives the infinity setting only. The travel of the front element is calculated for sharp focus on the film plane at
- * 1.9 m and 1 m.
+ * Petri's optical data sheet headed "F No 2.8, f = 40 mm", an undated sheet kept by a former Petri engineer and
+ * published on the petri @ wiki archive. Dimensions are in millimeters at the sheet's own scale. This is the sheet's
+ * version for focusing with the front element (前玉回転), with d2 = 2.34 mm. All other spacings, radii, glasses and
+ * diameters are those of the Petri Color 35 lens.
+ * The sheet prints glass names, not indices. The nd and νd values are Ohara catalog values for LaK14, SF7, LLF2 and
+ * LaK09. SF7 and LLF2 take their dispersion from Ohara's discontinued leaded glasses PBM27 and PBL2.
+ * The sheet prints the fourth radius as 13.46 mm. The file uses 13.49 mm, a corrected misprint. With 13.46 mm the table
+ * gives a focal length of 40.222 mm, a back focus of 31.855 mm and a front focus of 34.006 mm, each about 0.10 mm
+ * longer than the printed 40.119, 31.754 and 33.901 mm. With 13.49 mm all three agree to 0.0004 mm, and so do the three
+ * printed for the sheet's other version of the lens.
+ * Rims: the faces are drawn to the printed glass diameters, as on the sheet's section. The two faces beside the iris
+ * stop at Ø11.66 and Ø12.16, measured on that section, where edge bevels begin. Rays at the air-facing surfaces are
+ * limited to the printed effective diameters (有効径). The cemented face opens to the glass edge (Ø13.25), because a
+ * glass-to-glass face cannot stop light.
+ * The iris position is inferred. A small red mark on the sheet shows the gap between surfaces 4 and 5. The iris stands
+ * in the middle of that 3.21 mm gap, just behind the rear edge of element 2.
+ * The sheet gives the infinity setting only. The travel of the front element is calculated for sharp focus on the film
+ * plane at 1.9 m and 1 m.
  */
 const LENS_DATA = {
   schema: 2,
@@ -75,7 +76,7 @@ const LENS_DATA = {
       nd: 1.6398,
       vd: 34.5,
       focalLengthMm: -15.32,
-      glass: "SF7 (catalog row S-TIM27, Ohara)",
+      glass: "SF7 (catalog row PBM27, Ohara)",
       role: "The only strong negative element. It balances the color and field curvature of the positive elements.",
     },
     {
@@ -86,7 +87,7 @@ const LENS_DATA = {
       nd: 1.54072,
       vd: 47.2,
       focalLengthMm: -42.19,
-      glass: "LLF2 (catalog row S-TIL2, Ohara)",
+      glass: "LLF2 (catalog row PBL2, Ohara)",
       role: "Weak light flint at the front of the rear doublet.",
       cemented: "C1",
     },

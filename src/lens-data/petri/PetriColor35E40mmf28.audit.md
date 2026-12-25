@@ -37,8 +37,11 @@ The sheet has one section for both versions. The surface positions measured on i
 
 ## Values Not Printed in the Factory Sheet
 
-- **Indices and Abbe numbers.** The sheet has glass names only. The nd and νd values are those of Ohara's catalogue for
+- **Indices and Abbe numbers.** The sheet has glass names only. The nd and νd values are those of Ohara's catalog for
   LaK14, SF7, LLF2 and LaK09. LaK09 is 1.7340. With LaK9 (1.691) the focal length would be 45.4 mm.
+  SF7 and LLF2 follow the dispersion curves of Ohara's discontinued glasses PBM27 and PBL2, made before lead was
+  removed from these types. With them the violet g line (435.8 nm) focuses 0.055 mm in front of the d line near the
+  axis. With today's S-TIM27 and S-TIL2 it would be 0.044 mm. The sheet has no color curve to compare.
 - **Iris position.** A small red mark shows the row boundary between surfaces 4 and 5. The iris is set at the middle of that gap,
   1.605 mm from each surface. The rear edge of element 2 reaches 1.32 mm into the gap. The oblique beams passed by the
   clear diameters are centered 0.9 to 1.2 mm behind surface 4, so the iris belongs as far forward as the glass allows.
@@ -82,6 +85,16 @@ focusing and the resulting focal length and back focus differ.
 - The Abbe numbers of LaK14 and SF7 are Ohara's 55.5 and 34.5.
 - The issuer is given as Petri Camera Co., Inc.
 
+2026-12-25 rim, glass and data review:
+
+- SF7 and LLF2 take the dispersion of Ohara's leaded glasses PBM27 and PBL2 in place of the lead-free S-TIM27 and
+  S-TIL2. The indices and Abbe numbers are unchanged.
+- The analysis credited the rear face of element 2 with most of the correction of spherical aberration. The front face
+  does more.
+- The analysis no longer says that the cemented face helps to flatten the field. Its contributions to field curvature and
+  astigmatism have the opposite sign.
+- The two-blade shutter named by a cited camera page is added to the text.
+
 ## Remaining Questions
 
 - A second printing of this table would test the corrected fourth radius.
@@ -90,4 +103,6 @@ focusing and the resulting focal length and back focus differ.
   ([cameracollector.net](https://cameracollector.net/petri-color-35-e/)).
 - The smallest stop of f/22 comes from published camera data
   ([Aperture Preview](https://www.aperturepreview.com/petri-color-35-e)). The manual does not state it.
-- The exact iris position and the shape of the iris are not documented in the sources cited here.
+- The exact iris position is not documented in the sources cited here.
+- [cameracollector.net](https://cameracollector.net/petri-color-35-e/) lists the shutter as the aperture, “Two blades
+  scissor type”. No Petri document found so far describes the blades, so the data give no blade count.

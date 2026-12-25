@@ -49,24 +49,29 @@ L1 has a focal length little more than half that of the whole lens. A small move
 long way, which makes front-element focusing practical.
 
 L2 separates the two positive groups. Its rear face, with a radius of 13.49 mm, is the most strongly curved surface of
-the lens and does most of the correction of spherical aberration. In the model the ray at the edge of the f/2.9 beam
-crosses the axis 0.32 mm behind the paraxial focus, more than twice as far as in the Color 35 version. The ray at 0.7 of
-the pupil radius crosses 0.11 mm in front of it. The narrower second spacing accounts for the change.
+the lens. Both faces correct spherical aberration, the front face nearly twice as much as the rear in third-order terms.
+In the model the ray at the edge of the f/2.9 beam crosses the axis 0.32 mm behind the paraxial focus, more than twice
+as far as in the Color 35 version. The ray at 0.7 of the pupil radius crosses 0.11 mm in front of it. The narrower
+second spacing accounts for the change.
 
 L3 and L4 are cemented along a surface of 20.43 mm radius. The index rises by 0.19 across it, and the difference in Abbe
-number is small. The surface therefore adds converging power and helps to flatten the field more than it corrects color.
+number is small. The surface therefore adds converging power and leaves the correction of color to L2.
 The model shows −1.4% distortion in the corner of the frame.
 
 ## Glass Identification and Selection
 
-The factory sheet names the glasses without indices. The values below come from Ohara's catalogue.
+The factory sheet names the glasses without indices. The values below come from Ohara's catalog.
 
 | Element | Sheet name | Ohara glass |      nd |   νd |
 | ------- | ---------- | ----------- | ------: | ---: |
 | L1      | LaK14      | S-LAL14     | 1.69680 | 55.5 |
-| L2      | SF7        | S-TIM27     | 1.63980 | 34.5 |
-| L3      | LLF2       | S-TIL2      | 1.54072 | 47.2 |
+| L2      | SF7        | PBM27       | 1.63980 | 34.5 |
+| L3      | LLF2       | PBL2        | 1.54072 | 47.2 |
 | L4      | LaK09      | S-LAL59     | 1.73400 | 51.5 |
+
+For SF7 and LLF2 the model uses Ohara's discontinued leaded glasses, because flint glasses contained lead when this lens
+was made. Today's lead-free versions, S-TIM27 and S-TIL2, have the same index and Abbe number but refract violet light
+slightly more.
 
 LaK09 is a different glass from LaK9, whose index is 1.691. With LaK9 the focal length would be about 45.4 mm, so only the
 higher index suits the sheet. The sheet has no figure that tests the Abbe numbers.
@@ -90,9 +95,12 @@ falls from 40.1 to 39.7 mm on the way, and the magnification at 1 m is 0.043.
 
 ## Stop, Field and Clear Apertures
 
-The 35E sets both aperture and shutter speed automatically. Published camera data give the range as f/2.8 to f/22.
-[Exposure system, manual p. 2](https://www.cameramanuals.org/petri_pdf/petri_color_35e.pdf#page=4) ·
-[aperture range](https://www.aperturepreview.com/petri-color-35-e).
+The 35E sets both aperture and shutter speed automatically. Published camera data give the range as f/2.8 to f/22, and
+one collector's page says that the shutter also serves as the aperture and has two scissor-type blades. The real opening
+is then probably not round, while the model draws a round iris. The lens takes 40.5 mm screw-in filters.
+[Exposure system and filter, manual p. 2](https://www.cameramanuals.org/petri_pdf/petri_color_35e.pdf#page=4) ·
+[aperture range](https://www.aperturepreview.com/petri-color-35-e) ·
+[blades](https://cameracollector.net/petri-color-35-e/).
 
 The heading of the factory sheet gives F No 2.8, and the last line below this version gives F No 2.9. The clear diameters
 of the four surfaces from L2 to the cemented face equal the width of an f/2.9 beam to within 0.04 mm. The model uses f/2.9.
@@ -116,3 +124,4 @@ full-aperture beam reaches the corner.
 - Petri, [_Petri Color 35E_ manual](https://www.cameramanuals.org/petri_pdf/petri_color_35e.pdf#page=4), specification
   (p. 2), angle of view (p. 13) and focusing (p. 19).
 - [Petri Color 35 E](https://www.aperturepreview.com/petri-color-35-e), Aperture Preview, aperture range.
+- [Petri Color 35 E](https://cameracollector.net/petri-color-35-e/), cameracollector.net, shutter blades.
