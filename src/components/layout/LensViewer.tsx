@@ -69,6 +69,7 @@ import { ComparisonSliderContext } from "../../comparison/ComparisonContent.js";
 import { PaneASliderContext, PaneBSliderContext, useComparisonPaneSliders } from "../../comparison/ComparisonLayout.js";
 import type { DesktopView, MobileView } from "../../types/state.js";
 import useOverlays from "../hooks/useOverlays.js";
+import useRecentLenses from "../hooks/useRecentLenses.js";
 import ViewerChrome from "./lensViewer/ViewerChrome.js";
 import ViewerContent from "./lensViewer/ViewerContent.js";
 import ViewerOverlays from "./lensViewer/ViewerOverlays.js";
@@ -235,6 +236,9 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
 
   /* ── Persist preferences to localStorage ── */
   usePreferences(state);
+
+  /* ── Recently opened lenses, for the pickers and the homepage ── */
+  const recentLensKeys = useRecentLenses(comparing ? [lensKeyA, lensKeyB] : [lensKeyA]);
 
   /* ── URL synchronization (lens selection, slider deep links, zoom init) ── */
   const { updateURLWithSliders } = useURLSync(
@@ -459,6 +463,7 @@ export default function LensVisualization({ initialLensKey, initialLensKeyB }: L
                 onOpenAberrationsPrimer={openAberrationsPrimer}
                 catalogKeys={viewerCatalogKeys}
                 catalogNames={catalogNames}
+                recentLensKeys={recentLensKeys}
                 configurationOptions={configurationOptions}
                 activeConfigurationKey={diagramLensKey}
                 onConfigurationChange={switchOpticalConfiguration}

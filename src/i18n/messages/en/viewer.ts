@@ -40,6 +40,11 @@ export const viewer = {
   "viewer.lens": "LENS",
   "viewer.lensA": "LENS A",
   "viewer.lensB": "LENS B",
+  /* The lens picker's filter box, its empty result, and the toggle that lists the lenses opened lately. The toggle
+     has little room. */
+  "viewer.lensFilter": "Filter lenses",
+  "viewer.lensFilterNone": "No lens matches.",
+  "viewer.recentLenses": "RECENT",
   "viewer.swapLenses": "Swap lenses",
   "viewer.compare": "COMPARE",
   "viewer.exitCompare": "EXIT COMPARE",

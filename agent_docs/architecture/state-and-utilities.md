@@ -38,6 +38,8 @@ State modules live under `src/utils/state/`.
   against the loaded lens(es) through `zoomConversion.ts`.
 - `parseComparisonParams.ts` parses legacy comparison query URLs and is kept for backward compatibility.
 - `preferences.ts` / `usePreferences.ts` load and persist localStorage preferences behind runtime fallback guards.
+- `recentLenses.ts` keeps the lens keys opened lately on the device, newest first. The viewer records them through
+  `useRecentLenses`; the lens pickers and the homepage read them.
 
 `rayDensity` is a local preference, not a shareable URL parameter. Keep its runtime guard in `src/types/state.ts`,
 load/save handling in `preferences.ts` / `usePreferences.ts`, and reducer field guard in sync when adding density modes.
