@@ -82,4 +82,4 @@ Sources for the product data: Zeiss data sheet of 09/10 (construction, close foc
 - Paragraph 0063 says the focusing group has two composite lenses. Table 6 and Fig. 9 also include the single lens between them, and the printed focal length of −162.152 mm requires it. The model follows the table.
 - Paragraph 0016 asks for an exit pupil less than 500 mm from the image. Paragraph 0046 and claims 5, 13 and 21 say more than 500 mm, and the design has 873 mm. Paragraph 0016 appears to be a slip.
 - No readable source was found for a filter thread or for Zeiss's magnification at 0.5 m. They are left out.
-- The blade count rests on one web page without a source of its own.
+- The blade count comes from a web page on the 5 mm that names no source; a review of the whole series also gives nine ([ProVideo Coalition](https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/)).

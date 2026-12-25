@@ -244,7 +244,7 @@ const LENS_DATA = {
       vd: 37.3,
       indexReference: "d",
       focalLengthMm: -56.73,
-      glass: "NBFD10 (Hoya; near match for Schott N-LASF40)",
+      glass: "NBFD10 (HOYA; near match for Schott N-LASF40)",
       role: "Thick plano-concave lens directly behind the iris; it spreads the beam before the positive lenses that follow.",
     },
     {
