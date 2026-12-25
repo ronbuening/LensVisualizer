@@ -24,6 +24,11 @@ export interface LensSummary {
   maker?: string | null;
   specs?: string[];
   focalLengthMarketing?: number | [number, number];
+  /**
+   * The prescription's own focal length at infinity, carried only for a lens with no marketed one (a patent design
+   * that never reached production, a historical reconstruction). The traced focal length is held close to it.
+   */
+  focalLengthDesign?: number | [number, number];
   apertureMarketing?: number;
   apertureDesign?: number;
   nominalFno?: number | number[];

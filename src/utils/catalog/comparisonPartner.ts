@@ -2,7 +2,8 @@
  * Comparison partner — the lens pane B opens with when a reader enters comparison without having chosen one.
  *
  * The nearest catalog lens of the same image format and kind (prime or zoom), by focal length, then maximum aperture,
- * then patent year. It reads the lens summaries only, so it costs no prescription fetch.
+ * then patent year. The focal length is the marketed one, or the prescription's design focal length for a lens that
+ * was never marketed. It reads the lens summaries only, so it costs no prescription fetch.
  */
 
 import { LENS_SUMMARIES } from "./lensSummaries.js";
@@ -17,7 +18,7 @@ const APERTURE_WEIGHT = 0.5;
 const YEAR_WEIGHT = 0.001;
 
 interface PartnerTraits {
-  /** Geometric mean of the marketed focal range, mm. */
+  /** Geometric mean of the focal range, mm. */
   focal: number;
   /** Long end over short end; 1 for a prime. */
   zoomRatio: number;
@@ -28,9 +29,9 @@ interface PartnerTraits {
 }
 
 function traitsOf(summary: LensSummary | undefined): PartnerTraits | null {
-  const marketed = summary?.focalLengthMarketing;
-  if (!summary || marketed === undefined) return null;
-  const [short, long] = typeof marketed === "number" ? [marketed, marketed] : marketed;
+  const focalLength = summary?.focalLengthMarketing ?? summary?.focalLengthDesign;
+  if (!summary || focalLength === undefined) return null;
+  const [short, long] = typeof focalLength === "number" ? [focalLength, focalLength] : focalLength;
   if (!(short > 0) || !(long > 0)) return null;
   const nominal = Array.isArray(summary.nominalFno) ? summary.nominalFno[0] : summary.nominalFno;
   return {
@@ -55,7 +56,7 @@ function distance(a: PartnerTraits, b: PartnerTraits): number {
 
 /**
  * The closest lens among `candidateKeys`, or null when there is no other lens to offer.
- * A lens without a marketed focal length gets its neighbor in catalog order, which is usually its maker's next lens.
+ * A lens with no focal length on file gets its neighbor in catalog order, which is usually its maker's next lens.
  * Another configuration of the same lens (a built-in extender in or out) is never suggested.
  */
 export function suggestComparisonPartner(

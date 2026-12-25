@@ -50,7 +50,9 @@ a pane switch or entering comparison waits in `useAfterLensLoad` (`routing-and-c
 that has to load it first. A mounted converter or simulated camera is compared against its own bare lens. Otherwise,
 until the reader or the URL has named a lens for pane B (`LensSlice.lensBChosen`), it is the lens
 `suggestComparisonPartner` (`src/utils/catalog/comparisonPartner.ts`) picks from the lens summaries: same image
-format and kind, then nearest focal length, aperture and patent year.
+format and kind, then nearest focal length, aperture and patent year. The focal length is the marketed one; a lens
+with none (a patent design, a historical reconstruction) is matched by `focalLengthDesign`, which the summaries carry
+for those lenses alone.
 
 ## Shared Slider Flow
 

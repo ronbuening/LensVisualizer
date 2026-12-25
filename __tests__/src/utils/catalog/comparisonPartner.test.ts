@@ -17,6 +17,7 @@ const SUMMARIES: Record<string, LensSummary> = Object.fromEntries(
     summary("g-28-75", { focalLengthMarketing: [28, 75], apertureMarketing: 2.8 }),
     summary("h-35", { focalLengthMarketing: 35, apertureMarketing: 2.8 }),
     summary("n-50-f18-2019", { focalLengthMarketing: 50, apertureMarketing: 1.8, patentYear: 2019 }),
+    summary("p-design-52", { focalLengthDesign: 52, apertureDesign: 1.8, patentYear: 2018 }),
     summary("u-undated", {}),
     summary("v-ext-out", {
       focalLengthMarketing: [200, 400],
@@ -43,6 +44,14 @@ describe("suggestComparisonPartner", () => {
     expect(suggest("f-24-70")).toBe("g-28-75");
     /* Another position of the same built-in extender is the same lens. */
     expect(suggest("v-ext-out")).not.toBe("w-ext-in");
+  });
+
+  it("matches a lens that was never marketed by its prescription's design focal length", () => {
+    /* A 52 mm f/1.8 patent design sits among the 50 mm f/1.8 lenses, nearest the one of its own year; without the
+       design value it would get its catalog neighbor. */
+    expect(suggest("p-design-52")).toBe("n-50-f18-2019");
+    const { focalLengthDesign: _design, ...unlisted } = SUMMARIES["p-design-52"];
+    expect(suggestComparisonPartner("p-design-52", KEYS, { ...SUMMARIES, "p-design-52": unlisted })).toBe("u-undated");
   });
 
   it("falls back to the catalog neighbor without a focal length, and to null without another lens", () => {
