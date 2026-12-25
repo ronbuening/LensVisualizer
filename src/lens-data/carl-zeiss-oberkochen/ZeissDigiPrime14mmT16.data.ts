@@ -42,7 +42,7 @@ const LENS_DATA = {
     lensMounts: ["b4"],
     imageFormat: "2-3-inch-type",
     imageCircleMm: 11,
-    specs: ["15 ELEMENTS / 12 GROUPS", "ALL SPHERICAL", "DESIGN f = 13.98 mm", "F/1.5", "INTERNAL FOCUS"],
+    specs: ["15 ELEMENTS / 12 GROUPS", "ALL SPHERICAL", "DESIGN f = 13.98 mm", "GEOMETRIC f/1.5", "43.4° FIELD"],
     elementCount: 15,
     groupCount: 12,
     focalLengthMm: { marketing: 14, design: 13.98 },
