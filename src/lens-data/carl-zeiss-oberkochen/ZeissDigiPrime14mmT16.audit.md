@@ -1,45 +1,94 @@
-# DigiPrime Distagon14mm T1.6 — inferred-family E3 axial reference
+# CARL ZEISS DIGIPRIME 14mm T1.6 — Audit Log
 
-Provisional source-associated **d-line, signed infinity pose**, native2/3-inch image radius5.5mm. No separate numbered PtP E3 attribution or independent individual14mm OEM contour; association is inferred through the original six-variant family, exact primary catalog counts/focal lengths and telecentric behavior. This is not manufacture-exact, a measured camera prescription, real RGB prism, calibrated T1.6/green-channel performance or a finite-focus model. One canonical JSON/TS pair only.
+## Source
 
-## Source and independent identity evidence
+- US 2003/0189767 A1, "Objective and Family of Objectives", application 10/406,210, filed 4 April 2003, published 9 October 2003. Priority DE 102 15 434.1 of 8 April 2002. Granted as US 7,016,120 B2 on 21 March 2006.
+- Example 3: Table 3 (pages 3 and 4), Fig. 6 (sheet 4), group focal lengths in Table 7 (page 5). The table is in millimetres at the scale of the lens; no scale factor is used.
+- Inventors: Bertram Achtner, Jürgen Noffke, Dietmar Gängler, Elke Schmidt, Bo Möller. The US front page prints the names without umlauts; the spelling here follows Google Patents.
+- The front page names no assignee. Google Patents records an assignment by all five inventors to Carl-Zeiss-Stiftung on 9 June 2003, four months before publication.
 
-Reused verified family packet1QPsz2_dUlnftc6p8SsjDdlDL366T95hq, not refetched:1,604,022bytes SHA25670c6a1ceae3ba79978f44b9131cfd1ec91754ee745dc79b63c35f3de097bc973. Complete local original receipt, CRC and all8payload hashes reverified before extraction. All9originalpacket members retained unchanged in flatSOURCE_ custody. Original printedp3/PDF9 Table3 beginning and printedp4/PDF10 continuation actually rendered/read. The continuation explicitly confirms focusS11–16, S17iris, remaining lens rows and full signed slab/air path. Every33runtime row was independently checked against literalR/d/Nd arrays. SourceHTML is replay input secondary to originalpixels, never the controlling prescription.
+## Transcription Check
 
-Official ZEISS09/10catalog independently lists14mmT1.6,15elements/12groups,.5mnear and43.4degree diagonal. Period reproduced manufacturer table names geometricDistagon1.5,15/12 and a generic infinity GNchannel56lp/mm threshold>90%. Six original source focal lengths and all powered counts align with the original5/7/10/14/20/40family. Source exitpupil magnitude883.436mm agrees broadly with the patent>500mm and original designer near-telecentric family principle. DesignerFig33 identifies40mm, not an independent14mm cutaway. Original sourceFig6 supports topology/rough rim estimates only; no exact individual OEM geometry, separate numerical assignment, lens melt, later revision or camera prism identity is claimed. The15/12E3 is distinct from15/11E2 and14/12E1.
+- Surfaces 1 to 35 were compared with the page images: every radius, spacing, index and Abbe number agrees. All surfaces are spherical or flat. Surface 17 is the printed stop, surfaces 11 to 16 the printed focus group.
+- Flat planes 1, 30 and 34 have air on both sides, carry no glass and are not stops. Their spacings are added to the neighboring air: 1.140 + 7.600 = 8.740 mm ahead of the prism and 0.860 + 1.000 = 1.860 mm behind it. Surface 35 is the image.
+- Surfaces 31 to 33 are the camera's prism, held as two rear plates in contact (33 mm, 1.60863 / 46.44, and 13.2 mm, 1.51682 / 64.17).
+- Paragraph 0016 asks for an exit pupil "less than 500 mm" from the image. Paragraph 0046 and claims 5, 13 and 21 say more than 500 mm, which the example meets. Paragraph 0016 is taken as a slip; it does not affect the prescription.
 
-## Signed prescription and camera-equivalent path
+## First-Order Check
 
-ComputedEFL13.983169351mm versus signed13.98. Original imageplaneZ218.880mm retained, paraxial focus residual+8.267691095micron. No powered radius, index, Abbe value, spacing or image-plane change, no scale to14mm or nominal aperture force. All spherical, no asphere invented. Fifteen powered elements/twelve components, common powered interfacesS7/S21/S24; two extra unpowered camera media are not counted in retail15/12. Seventeen modeled glass bodies must not be labeled17powered elements.
+| Quantity                                | Patent               | Model                 |
+| --------------------------------------- | -------------------- | --------------------- |
+| Focal length                            | 13.98                | 13.983 mm             |
+| Front group, surfaces 2 to 10           | −22.176              | −22.176 mm            |
+| Focus group, surfaces 11 to 16          | 78.679               | 78.679 mm             |
+| Rear group, surfaces 18 to 29           | 38.442               | 38.441 mm             |
+| Last plate to image                     | 1.860                | 1.860 mm, focus 1.868 |
+| First vertex to image                   | 218.880 (sum)        | 218.880 mm            |
+| Iris to image                           | 109.700 (sum)        | 109.700 mm            |
+| Exit pupil to image                     | more than 500        | 883 mm                |
+| Television distortion                   | below 1 %            | 0.1 %                 |
+| Change of image angle, infinity to 0.5 m | below 2 %           | 0.9 %                 |
 
-Exact sourceS31=33mm Nd1.60863 V46.44 followed directly byS32=13.2mm Nd1.51682 V64.17. S29air1.140,S30air7.600,S33air.860,S34air1.000 remain separate reference intervals; sourceS1zero reference omitted and sourceS35the image, no extra powered faces. Lastpoweredvertex→image56.800mm. Sum n*t of two glass media73.106814mm; totalrear optical path includingair83.706814mm. Original designer Fig33 for40mm says glass-block opticalpath>82mm and physicalseparation>55mm; this only broadly corroborates the family context. Adding air doesnot make its pureglass path equal; exact prism/camera identity is unproved.
+- The printed image plane is kept. The paraxial focus lies 0.008 mm behind it.
+- Surface geometry is free of edge and overlap errors. The rims pass the f/1.5 axial beam. The chief ray to 5.5 mm is clear at infinity and at both near positions, and the declared field of 21.7° reaches 5.50 mm, 100 % of the image corner.
+- Light passed by the rims, as a share of the full beam: 97 % at 13.5°, 94 % at 16.2°, 90 % at 18.9° and 67 % at 21.7°.
 
-Literal camera-side media are indexed sequential surfaces with separately named camera roles. `sensorStack.source=unresolved,profile=null` prevents generic stack replacement while retaining the literal slabs. This is a single axial reference, not actual reflected/refracted threeway RGB routes, coatings, sensorassembly, channel-specificdispersion or camera compatibility. No added glass or compensating refocus.
+## Values Not Printed in the Patent
 
-## Iris, unsigned rims and physical validation
+- **Aperture.** No f-number is printed. A DigiPrime table of the period lists the 14 mm as "Distagon 1.5" with T1.6. The axial beam in Fig. 6 meets the iris at 12.96 mm; first-order sizing for f/1.5 gives 12.93 mm. An exact axial ray through the edge of this iris enters at f/1.55, because of pupil aberration.
+- **Near positions.** The patent names the group and the range from 0.5 m to infinity (paragraph 0054). The positions are calculated from the printed prescription with the printed image plane held:
 
-Signed S17iris station109.180mm; physical radius12.931619674mm inferred from OEM family paraxialgeometricf1.5. Independent admitted entrance radius4.519673525mm, mainiris limited, gives realaxialf1.546922502; native workingcone f1.546559090. Neither is photometricT1.6. All198sampled axial paths pass open. No aperture enlargement or tuning to a targetMTF.
+| Slider | Object to image | D10   | D16    | Travel | Magnification |
+| ------ | --------------- | ----- | ------ | ------ | ------------- |
+| 0      | infinity        | 2.877 | 14.523 | 0      | 0             |
+| 0.55   | 909 mm          | 3.634 | 13.766 | 0.757  | 0.019×        |
+| 1      | 500 mm          | 4.508 | 12.892 | 1.631  | 0.041×        |
 
-All clearcaps are conservative schematic estimates constrained by exact signed profiles, not factory effective apertures. Initial unqualified estimates S7cap14.5 and sharedS8/S9cap16 physically failed:negativeS7–8edge thickness−.057mm and2.94mm air intrusion in2.82mmgap. Independent spherical calculations give contactradius14.472562mm forS7–8, and S8–9 default90%radius15.013087mm/contact15.719265mm. Final estimates S7=14.0mm,S8/S9=14.5mm remain within ordinary positive-clear extents; other caps unchanged. The initial invalid estimate is archived as diagnostic history, never a separate qualifiedmodel. No signed powered geometry, material, aperture station/radius, imageplane or field change. OriginalFig6 is rough internal drawing evidence; no individualfactory aperture certification or fittedOEMcontour.
+- The paraxial image stays between 0.014 mm ahead of the image plane and 0.008 mm behind it over the whole range. The two near rows are not marked as published, and no object distance is certified.
+- **Clear radii.** Measured on Fig. 6 as the mean of the upper and lower rim, to about 0.15 mm:
 
-Ordinary90%gap guard and normal rimthreshold retained, no override or runtime trimming. Native maxTrim0. Independent whole-solid10009radiusgrid:zero invalidbodies/overlap, noncontactair≥.200000mm, sampledminimumshared-radiusglass.113030824mm, maxrim58.440797degrees. The thin estimated L6edge is explicit and not evidence of a factory blank or manufacturing clearance. Camera referenceglasscaps30mm are broad estimates and clip no testedray.
+| Surfaces | Radius, mm | Surfaces | Radius, mm |
+| -------- | ---------- | -------- | ---------- |
+| 2, 3     | 29.65      | 15, 16   | 13.25      |
+| 4        | 18.45      | 18, 19   | 15.35      |
+| 5        | 13.85      | 20 to 22 | 15.1       |
+| 6, 7     | 14.05      | 23, 24   | 15.35      |
+| 8        | 12.8       | 25       | 15.75      |
+| 9 to 12  | 11.3       | 26, 27   | 16.2       |
+| 13, 14   | 10.6       | 28, 29   | 16.0       |
 
-## Ray and MTF receipts
+- Surface 5: the figure ends the curve at 13.85 mm and continues it as a flat face to 18.45 mm. The file holds this as a rim extension.
+- The vertices of Table 3 lie 0.15 mm RMS from the drawn ones over 25 vertices; the largest difference is 0.27 mm at surface 8.
+- **Field.** 43.4° is Zeiss's diagonal angle. The 11 mm image diagonal is that of the 2/3-inch format; the model reaches 5.5 mm at 21.65°.
+- **Glass names.** The patent names none. All nine glasses of the lens and the second prism block match catalog rows within 0.0001 in nd and 0.01 in νd. The printed indices equal the catalog glasses at 587.0 nm to five decimals. Suppliers are not identified by this. The first prism block (1.60863 / 46.44) has no matching row and keeps its printed values; EBU Tech 3294 names BaF52 for the prism of such cameras.
+- **Abnormal dispersion.** Paragraph 0065 calls the glass of index 1.49702 a fluor crown with an abnormal dispersion. This covers L2, L3, L11, L13, L14 and L15.
 
-Six actualimageheights0/1.65/2.75/3.85/5.5mm plus cataloghalfangle21.7degrees mapping5.513971mm, atf1.5/2.8/8:18cases, all18chiefs pass.3457acceptednative paths independently replay with0mismatches,maxposition7.82e−14mm/direction4.39e−15. All107rejections independently firsthitdeclaredcaps; no nativefailed/unaimed, unexplainedflux or negativephysicalsteps. Nativecorner161/198stop-gridsamples passopen, catalog43.4degedge150/198; stoppedfields198/198. These are stop-grid samples, not illuminationpercentages, EV orTstop. No fieldcrop or claim of zero productionvignetting.
+## Product Identification
 
-All15d-line diffractionMTFfieldcases converge on the normal.01criterion atgrid32; maxdelta.0091074, zero failed/unaimed/unresolvedin-beam paths. Source/designfocus appliedshift0. At40lp/mm open centerS/T.95051/.95051, nativeedge.63858/.78406. These actual edge values remain disclosed; no exact green/RGB diffraction-limit claim. Reference587.5618nm,circulariris. Missingpartialdispersion makes photopic unsupported; no glassidentity/dispersion fabricated.
+Strength: strong by specification. The patent describes a series of six lenses with these focal lengths, and Zeiss's own data (element and group counts, field angles, apertures) agree with the example for each. No Zeiss document names the patent.
 
-The generic manufacturer56lp/mm infinity GNchannel>90%column has unspecified field, instrument and focus convention, not an individual14mmmeasuredcurve. Retained-plane d-line center56lp/mm.929886, edgeS/T.488467/.653311. Separate explicitly labeled best-axis diagnostic+0.469137micron givescenter.930737, edge.500298/.647649; **not applied** to canonical data or qualification. Qualitative centralagreement is not calibrated OEMG-channelparity, and edgeperformance is not hidden. Source+8.268micronparaxialresidual retained despite the current ordinary image-plane flagfalse. No numeric originalaberration/MTFplots in thispatent to digitize; no substitute target optimization.
+- Zeiss data sheet "DigiPrime & DigiZoom Lenses", 09/10 (https://imagecraftproductions.com/wp-content/uploads/Carl_Zeiss_DigiPrime_and_DigiZoom.pdf): 14 mm, T1.6, 15 elements in 12 groups, 0.5 m, diagonal 43.4°, 164 mm long, 95 mm front diameter, 1330 g. No other focal length has 15/12.
+- Field angles, Zeiss against the traced example: diagonal 43.4 / 43.3°; 4:3 35.4 / 35.3° and 26.8 / 26.8°; 16:9 38.4 / 38.2° and 22.0 / 21.9°.
+- First set of six announced on 27 August 2002 (https://www.tvtechnology.com/news/band-pro-presents-digiprime-lenses), four and a half months after the priority date.
+- "Distagon 1.5": DigiPrime table reproduced on page 50 of https://julie-allain.com/wp-content/uploads/2016/09/expose_optique.pdf.
+- Length. EBU Tech 3294 gives 48 mm from the lens flange to the image in air for these cameras; the 46.2 mm of glass add 17.0 mm. If Zeiss's 164 mm run from the flange to the front rim, the first vertex lies about 10 mm behind that rim, which is plausible.
+- Nine iris blades: https://www.provideocoalition.com/zeiss-digiprime-lenses-are-these-lenses-right-for-you/, stated for the DigiPrimes as a set. Smallest aperture T16: https://www.cinelenswiki.com/lens:zeissdigiprime_14mm_t1.6.
+- No Zeiss section drawing of the 14 mm was found. Among the six lenses only the 40 mm has one.
 
-## Current engineering, Builder and custody
+## Corrections, 2026-12-24
 
-Main561a11ba1bf19f7b26c4897728860b3e9689c58a and all27openPRheads refreshed unchanged sinceE2. Its verified sourcecheckout/runtime is reused readonly;1388native modules/479complete changedPRpaths and available286ZIPs/76371members screened, exactradiussequence noE3match. Sharedpatent hits are distinct20/40mm models or genericmanifest/sourcefamilytext, not priorE3. Dynamic32files/nested compressed assets and allremotehistory are not exhaustive. No universal prior-delivery absence claim; parent retains final custody/counting authority. Fresh exactlivesearchesempty.
+- Clear radii: the earlier file had estimated values. They are replaced by readings from Fig. 6, with the flat land of surface 5.
+- Focus: the earlier file stopped at infinity. The calculated travel to 0.5 m is added.
+- Camera prism: the earlier file listed the two glass blocks and the flat air planes among the surfaces of the lens. The blocks are now rear plates that are traced but not drawn, and the air planes are merged into the spacings beside them.
+- Glass: catalog names replace a remark that the supplier is unknown.
+- Identity: name and key follow the product name, the assignee is Carl-Zeiss-Stiftung, and the inventors' names have their umlauts.
+- Product data added: B4 mount, 2/3-inch format, closest focus, iris blades. The smallest stop is f/16 in place of f/22, after the T16 of the listing above.
+- Image plane, radii, spacings, indices and Abbe numbers are unchanged.
 
-StrictTS/exactJSON-TSparity pass; sixcurrentproject suites355testspass. ActualDesktop1440 andCompact390 Builder imports, apertureoperation, unsupportedfocusdisabled, exactexport and persistentreload are required and retained. Literal airreferenceplanes/sharedcamera-media interface require **AdvancedJSON**, graphicaloptical-train editing is unsupported. Valid diagram/trace/export scope only; no sourceplanescollapsed to hide the restriction. Task-localminimalFontconfig/cache avoids the rootfilesystemfont-service issue documented inE2; no systemsettingchange.
+## Remaining Questions
 
-Currentcanonicalregistry1388 and the same verified private routebootstrap used. Officialfullmetadata generator lacksGitpublicationhistory and refusesdate-diversity; no guardmodified. Borrowed052dbd9a route/bootstrap metadata is solelyforprivate actualBuilder. No newpubliccatalogmodule, fullreleasebuild/deploy or teleconvertervalidation. Reusedruntimeproofdiscloses this.
-
-Onlyinfinity. Source.5m/focusgroupS11–16 gives no signed numeric finitegaps, so no finitecam,focusinterpolation or retailMFDsimulation. No actualRGBprism/sensorresponse/photopic/Tstop/exactproduction parity. Parent ownsintegration/delivery; no publicchanges,userdelivery or furthercandidate in this task.
-
-Primarysources: https://patentimages.storage.googleapis.com/96/09/af/5629171fc2e2d5/US20030189767A1.pdf ; https://imagecraftproductions.com/wp-content/uploads/Carl_Zeiss_DigiPrime_and_DigiZoom.pdf ; https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-about-the-irradiance-and-apertures-of-camera-lenses.pdf . Exactoriginalsourcebytes/hashesaccompanycheckpoint.
+- A Zeiss section drawing of the 14 mm would confirm or refute the match beyond the published figures.
+- The measured travel or the magnification of the lens at 0.5 m would test the calculated near positions.
+- The nine blades are stated for the set, not for the 14 mm by itself.
+- No filter thread was found in the sources read.
+- The patent does not say whether the second glass block stands for filters, as EBU Tech 3294 suggests.
