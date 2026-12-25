@@ -37,7 +37,7 @@ The sheet's own section is drawn at about life size. The surface positions measu
 ## Values Not Printed in the Factory Sheet
 
 - **Indices and Abbe numbers.** The sheet has glass names only. The nd and νd values of SK5, SF18 and SF3 are those of
-  Sumita's catalogue and are printed in the patent. The three first-order values confirm the indices.
+  Sumita's catalog and are printed in the patent. The three first-order values confirm the indices.
 - **Dispersion curves.** SK5 uses Sumita's curve. SF18 and SF3 use two discontinued leaded glasses, Ohara's PBH18 and
   Hoya's FD3, whose Abbe numbers differ by 0.06 and 0.05. Fig. 4 of the patent plots the g line. At twelve heights from
   the axis to f/2.9 the distance between its g and d curves agrees with these glasses to 0.020 mm RMS, and with today's

@@ -3,8 +3,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * Petri C.C. Auto 135mm f/2.8, telephoto lens with automatic diaphragm for Petri single-lens reflex cameras.
  * Petri's optical data sheet headed "F No 2.8, f = 135 mm", undated, kept by a former Petri engineer.
- * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimetres.
- * The sheet gives glass names without indices. The nd and νd values are those of Sumita's catalogue. They give a focal
+ * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimeters.
+ * The sheet gives glass names without indices. The nd and νd values are those of Sumita's catalog. They give a focal
  * length of 134.1033 mm, a back focus of 70.0826 mm and a front focus of 140.6889 mm, against the printed 134.103,
  * 70.083 and 140.689 mm.
  * SF18 and SF3 take their dispersion curves from discontinued leaded glasses, PBH18 (Ohara) and FD3 (Hoya). In the

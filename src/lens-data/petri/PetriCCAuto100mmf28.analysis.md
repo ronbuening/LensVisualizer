@@ -51,7 +51,7 @@ The patent gives these reasons for the curvatures. It also credits the strong re
 
 ## Glass Identification and Selection
 
-The sheet names the glasses without giving indices. The values used here are those of Sumita's glass catalogue. The
+The sheet names the glasses without giving indices. The values used here are those of Sumita's glass catalog. The
 patent prints the same five index and Abbe number pairs for Example 2. The printed focal length, back focus and front
 focus confirm the indices to 0.001 mm. A change of 0.00001 in one index is enough to miss them.
 

@@ -32,7 +32,7 @@ The sheet's own section is drawn at about life size. The surface positions measu
 ## Values Not Printed in the Factory Sheet
 
 - **Indices and Abbe numbers.** The sheet has glass names only. The nd and νd values of SK5, SF18 and SF3 are those of
-  Sumita's catalogue. JP S46-6144 B prints the same values for the similar 100 mm lens. The three first-order values
+  Sumita's catalog. JP S46-6144 B prints the same values for the similar 100 mm lens. The three first-order values
   confirm the indices.
 - **Dispersion curves.** SK5 uses Sumita's curve. SF18 and SF3 use two discontinued leaded glasses, Ohara's PBH18 and
   Hoya's FD3, whose Abbe numbers differ by 0.06 and 0.05. No color curves are published for this lens. JP S46-6144 B plots

@@ -3,7 +3,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * Petri C.C. Auto 300mm f/5, telephoto for Petri's 35 mm single-lens reflex cameras.
  * Petri's optical data sheet headed "F No 5.0, f = 300 mm", an undated sheet kept by a former Petri engineer and
- * published on the petri @ wiki archive. Dimensions are in millimetres at the sheet's own scale.
+ * published on the petri @ wiki archive. Dimensions are in millimeters at the sheet's own scale.
  * The sheet prints glass names, not indices. The nd and νd values are Ohara catalog values for BK7, F1, SK5 and F5.
  * They reproduce the printed focal length (300.00), back focus (117.116) and front focus (453.548) within 0.002 mm.
  * The dispersion curves of the flints F1 and F5 are those of two leaded glasses, Sumita F1 and Schott F5, because

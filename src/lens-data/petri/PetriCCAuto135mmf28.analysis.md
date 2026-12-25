@@ -49,7 +49,7 @@ These roles follow the explanation in Petri's patent for the type, JP S46-6144 B
 
 ## Glass Identification and Selection
 
-The sheet names the glasses without giving indices. The values used here are those of Sumita's glass catalogue, which
+The sheet names the glasses without giving indices. The values used here are those of Sumita's glass catalog, which
 Petri's patent also prints for the similar 100 mm lens. The printed focal length, back focus and front focus confirm the
 indices to 0.001 mm.
 

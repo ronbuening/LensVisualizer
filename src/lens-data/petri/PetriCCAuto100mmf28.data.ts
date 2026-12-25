@@ -3,8 +3,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * Petri C.C. Auto 100mm f/2.8, short telephoto lens for Petri single-lens reflex cameras.
  * Petri's optical data sheet headed "F No 2.8, f = 100 mm", undated, kept by a former Petri engineer.
- * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimetres.
- * The sheet gives glass names without indices. The nd and νd values are those of Sumita's catalogue. JP S46-6144 B
+ * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimeters.
+ * The sheet gives glass names without indices. The nd and νd values are those of Sumita's catalog. JP S46-6144 B
  * prints the same ones for Example 2, this design at a focal length of 1. They give a focal length of 99.9527 mm,
  * a back focus of 52.1755 mm and a front focus of 105.5820 mm, against the printed 99.953, 52.176 and 105.582 mm.
  * SF18 and SF3 take their dispersion curves from discontinued leaded glasses, PBH18 (Ohara) and FD3 (Hoya). These
