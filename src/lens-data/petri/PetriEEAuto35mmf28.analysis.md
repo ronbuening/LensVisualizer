@@ -77,13 +77,18 @@ index of every glass.
 | L1      | BK7               | S-BSL7    | 1.51633 | 64.1 |
 | L2      | LaF3              | S-LAM3    | 1.71700 | 47.9 |
 | L3      | SF5               | PBM25     | 1.67270 | 32.1 |
-| L4      | LF6               | S-TIL26   | 1.56732 | 42.8 |
+| L4      | LF6               | PBL26     | 1.56732 | 42.8 |
 | L5      | LaK8              | S-LAL8    | 1.71300 | 53.9 |
 | L6      | SK18              | S-BSM18   | 1.63854 | 55.4 |
 
 BK7 shows how closely the sheet can be checked. The Japanese index 1.51633 gives the printed back focus. The
 better-known 1.5168 gives 37.392 mm, which is 0.017 mm too long. The Abbe numbers cannot be checked in this way,
 because the sheet prints no color data. The sheet does not say who supplied the glass.
+
+The dispersion curves are those of the Ohara rows in the table. SF5 and LF6 are flints, and flints of that time
+contained lead. Their curves are therefore those of the leaded PBM25 and PBL26, which Ohara no longer makes. The later
+lead-free S-TIM25 and S-TIL26 have the same index and Abbe number but a slightly different curve in the violet. They
+would move the focus of the violet g line by 0.018 mm.
 
 L2 and L5 are high-index lanthanum glasses. They keep the positive surfaces flatter than ordinary crowns would.
 

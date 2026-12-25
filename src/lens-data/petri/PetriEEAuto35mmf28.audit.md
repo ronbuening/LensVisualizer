@@ -35,6 +35,9 @@ The model reaches the 24 × 36 mm corner (21.63 mm) at 31.3°. Of the beam that 
 
 - **Glass constants:** nd and νd are Ohara's catalog values for the printed names, rounded to five and one decimals.
   The printed focal length, back focus and front focus confirm the indices. They do not test the Abbe numbers.
+- **Dispersion:** the curves are those of the Ohara rows named in the data file. SF5 and LF6 use the discontinued leaded
+  PBM25 and PBL26, because flints of that time contained lead. In the model the g-line focus lies 0.052 mm ahead of the
+  d-line focus. With the lead-free S-TIM25 and S-TIL26 it would lie 0.033 mm ahead.
 - **Iris position:** 3.1 mm behind surface 4 and 2.04 mm ahead of surface 5, inferred from the section redrawn from
   this sheet on [Marco Kröger's site](https://zeissikonveb.de/start/objektive/sonstige_objektive/retrofokus.html),
   section 2.18. The iris radius at f/2.8 is 6.81 mm, from the f-number.
@@ -66,6 +69,10 @@ book](https://www.cameramanuals.org/petri_pdf/petri_fte.pdf)).
 - Glass constants now follow Ohara's catalog. The indices are unchanged, and two Abbe numbers move by 0.1.
 - Calculated focusing to 0.6 m was added. The first version stayed at infinity.
 - The cemented face now opens to the glass edge.
+- 2026-12-25 rim, glass and data review:
+  - LF6 takes the dispersion of Ohara's leaded PBL26 instead of the lead-free S-TIL26. nd and νd are unchanged, and the
+    g-line focus moves by 0.001 mm.
+  - All printed clear and glass diameters were read again. No diameter changed.
 
 ## Remaining Questions
 

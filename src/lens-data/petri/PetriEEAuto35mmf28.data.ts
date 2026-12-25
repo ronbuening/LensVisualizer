@@ -8,6 +8,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalog. They give a focal length
  * of 36.0184 mm, a back focus of 37.3751 mm and a front focus of 4.1793 mm, against the printed 36.018, 37.375 and
  * 4.179 mm. BK7 takes the Japanese index 1.51633. The usual 1.5168 misses the printed back focus.
+ * Flints of that time contained lead, so SF5 and LF6 use the dispersion curves of Ohara's discontinued leaded glasses
+ * PBM25 and PBL26.
  * The iris position is inferred. The sheet does not mark it. A section of this lens redrawn from the sheet on Marco
  * Kröger's site puts it 3.1 mm behind surface 4.
  * The sheet draws every curve out to the glass edge, so each semi-diameter is half the printed glass diameter, and the
@@ -81,7 +83,7 @@ const LENS_DATA = {
       nd: 1.56732,
       vd: 42.8,
       focalLengthMm: -42.09,
-      glass: "LF6 (catalog row S-TIL26, Ohara)",
+      glass: "LF6 (catalog row PBL26, Ohara)",
       role: "Thin light-flint front member of the cemented pair.",
       cemented: "C1",
     },
