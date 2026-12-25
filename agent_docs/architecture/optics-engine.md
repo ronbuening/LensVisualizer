@@ -1681,8 +1681,9 @@ phiD(λ)  = -2 · C2 · scale(λ)                      [equivalent paraxial powe
   spherical or aspheric profile and is not added to `asph`.
 - `interactParaxialSurface()` in `math/paraxial.ts` adds `diffractiveParaxialPower()` to the refractive surface power,
   so every `buildLens()` first-order quantity (EFL/BFD, pupils, zoom construction, focus recalculation) includes the
-  phase term. `diffractivePetzvalContribution()` adds the thin-surface term `phiD / (nBefore · nAfter)` to the Petzval
-  sum.
+  phase term.
+- The Petzval sum is purely refractive. A phase surface is a thin lens in the limit n → ∞, so its term `phiD / n` is
+  zero. `petzvalSum` and `foldedPetzvalSumForState()` count only refraction and reflection at the surface profiles.
 - Exact tracing applies `diffractiveRefractedDirection()`: generalized Snell adds `kick` along the tangent-plane
   projection of the global radial unit vector to the incident tangential momentum, then takes the positive transmitted
   normal component. That projection is the derivative of authored `h` on the curved interface and is not

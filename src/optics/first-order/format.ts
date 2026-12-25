@@ -150,6 +150,31 @@ export function formatDist(t: number, L: RuntimeLens, zoomT = 0, aberrationT = 0
   return d === null ? "\u2014" : formatDistanceM(d);
 }
 
+/** Petzval sums smaller than this (mm⁻¹) are shown as a flat field: a sum of 0 and an infinite radius. */
+const PETZVAL_FLAT_THRESHOLD = 1e-6;
+const SUPERSCRIPT_DIGITS = "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079";
+
+/**
+ * Format a signed Petzval sum to three significant figures.
+ *
+ * Catalog sums run from about 2e-6 to 6e-2 mm⁻¹, so a fixed number of decimals would show the flattest fields as zero.
+ *
+ * @param P - Petzval sum in reciprocal millimeters
+ * @returns display string such as "+0.00529 mm⁻¹", in powers of ten below 0.001 ("−1.04×10⁻⁵ mm⁻¹")
+ */
+export function formatPetzvalSum(P: number): string {
+  const unit = "mm\u207b\u00b9";
+  const magnitude = Math.abs(P);
+  if (magnitude < PETZVAL_FLAT_THRESHOLD) return `0 ${unit}`;
+  const sign = P < 0 ? "\u2212" : "+";
+  const decimals = magnitude.toPrecision(3);
+  // Compare the rounded value, so that 0.0009996 reads 0.00100 and not 1.00×10⁻³.
+  if (Number(decimals) >= 1e-3) return `${sign}${decimals} ${unit}`;
+  const [mantissa, exponent] = magnitude.toExponential(2).split("e-");
+  const power = [...exponent].map((digit) => SUPERSCRIPT_DIGITS[Number(digit)]).join("");
+  return `${sign}${mantissa}\u00d710\u207b${power} ${unit}`;
+}
+
 /**
  * Format Petzval curvature as a signed radius.
  *
@@ -159,7 +184,7 @@ export function formatDist(t: number, L: RuntimeLens, zoomT = 0, aberrationT = 0
  */
 export function formatPetzvalRadius(P: number, subscript = true): string {
   const label = subscript ? "R\u209a\u209c\u2093" : "R";
-  if (Math.abs(P) < 1e-6) return `${label} = \u221e`;
+  if (Math.abs(P) < PETZVAL_FLAT_THRESHOLD) return `${label} = \u221e`;
   const R = 1 / P;
   const absR = Math.abs(R);
   const formatted = absR < 10 ? absR.toFixed(1) : Math.round(absR).toString();

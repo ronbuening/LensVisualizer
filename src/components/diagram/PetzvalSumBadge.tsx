@@ -8,7 +8,7 @@
 import { memo } from "react";
 import type { RuntimeLens } from "../../types/optics.js";
 import type { Theme } from "../../types/theme.js";
-import { formatPetzvalRadius } from "../../optics/optics.js";
+import { formatPetzvalRadius, formatPetzvalSum } from "../../optics/optics.js";
 import { msg } from "../../i18n/viewerMsg.js";
 
 interface PetzvalSumBadgeProps {
@@ -21,13 +21,12 @@ const PetzvalSumBadge = memo(function PetzvalSumBadge({ L, t, onClick }: Petzval
   // Folded Petzval is defined by the current imaging path, which this badge does not receive.
   if (L.isFoldedOptics) return null;
   const P = L.petzvalSum;
-  const sign = P >= 0 ? "+" : "\u2212";
-  const pStr = `${sign}${Math.abs(P).toFixed(4)} mm\u207b\u00b9`;
+  const pStr = formatPetzvalSum(P);
   const rStr = formatPetzvalRadius(P, false);
 
   const x = 8;
   const y = 8;
-  const w = 94;
+  const w = 104;
   const h = 52;
 
   return (
