@@ -41,7 +41,7 @@ This is a five-group telephoto with the power order positive, negative, positive
 
 | Group | Elements | Focal length | Task                                                               |
 | ----- | -------- | -----------: | ------------------------------------------------------------------ |
-| G1    | L1–L7    |    +127.6 mm | Fixed. Converges the beam and carries most of the color correction |
+| G1    | L1–L7    |    +127.5 mm | Fixed. Converges the beam and carries most of the color correction |
 | G2    | L8–L9    |     −47.3 mm | Moves for focus                                                    |
 | G3    | L10      |     +58.0 mm | Fixed. Converges the beam onto G4                                  |
 | G4    | L11–L13  |     −18.3 mm | Moves sideways for stabilization                                   |
@@ -49,7 +49,7 @@ This is a five-group telephoto with the power order positive, negative, positive
 
 The patent divides G1 into three sub-units. SU1 is the front singlet L1. A 46 mm air space follows, and the beam narrows across it to about three quarters of its entrance height. SU2 is the pair of cemented doublets L2–L3 and L4–L5. It has almost no net power of its own and corrects the spherical aberration and color of L1. SU3 is the doublet L6–L7, which converges the beam again and works on the remaining secondary spectrum. (Columns 3–7.)
 
-The patent keeps SU1 to one or two single lenses to save weight and cost, and the interview gives the same reason for the single front element. A singlet keeps the front of the lens light, where a cemented group would add weight. [Digital Camera Watch, interview](https://dc.watch.impress.co.jp/docs/news/interview_dcm/744033.html)
+The patent keeps SU1 to one or two single lenses to save weight and cost, and the interview gives weight and balance as the reasons for the single front element. A singlet keeps the front of the lens light, where a cemented group would add weight. [Digital Camera Watch, interview](https://dc.watch.impress.co.jp/docs/news/interview_dcm/744033.html)
 
 The iris stands between G1 and G2. The patent prefers this place because the iris can stay fixed, its mechanism is simple and the lens stays slim. By the time the beam reaches G2 it has narrowed to 27% of its entrance height. That ratio is the patent's condition 17, and it is the reason the focusing and stabilizing groups can be small.
 
