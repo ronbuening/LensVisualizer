@@ -55,7 +55,7 @@ export interface CardinalElements {
   frontVertexZ: number;
   /** Rear vertex of the traced system (matrix reference; includes synthetic rear plates). */
   rearVertexZ: number;
-  /** BFD reference before any terminal air stops or synthetic rear plates. */
+  /** Last lens vertex, the BFD reference: before any terminal aperture stop, flare stop or synthetic rear plate. */
   rearLensVertexZ: number;
   imagePlaneZ: number;
   objectIndex: number;
@@ -78,9 +78,9 @@ export function computeCardinalElementsFromState(state: PreparedOpticalState): C
   if (state.z.length < state.surfaces.length) return null;
 
   const matrix = computeSystemMatrix(state);
-  // A terminal flare stop extends the matrix by an air transfer. BFD still starts at the lens.
+  // A terminal aperture or flare stop extends the matrix by an air transfer. BFD still starts at the last lens vertex.
   let rear = state.lens.lastLensSurfaceIndex ?? state.surfaces.length - 1;
-  while (rear > 0 && rear !== state.lens.stop.surfaceIndex) {
+  while (rear > 0) {
     const row = state.surfaces[rear];
     if (row.profile.kind !== "flat" || row.diffractive || row.nd !== 1 || state.surfaces[rear - 1].nd !== 1) break;
     rear--;
