@@ -1,37 +1,103 @@
-# Pentax-A★85mm f/1.4 — E1 provisional infinity qualification
+# PENTAX SMC A\* 85mm f/1.4 — Audit Log
 
-QUALIFIED_PROVISIONAL_SOURCE_ASSOCIATED_INFINITY_ONLY. This promotes the existing US4508434A E1 diagnostic after a genuinely new original source-curve review. It is not a new discovery or proof of exact production glass, factory clear apertures, or measured retail MTF. No public repository change or user delivery. RF20–50 HOLD is unchanged. Prior HOLD archive16QLFQQurgs56eAo5EPlHQR7zgWEuIGjF remains byte-identical, SHA3f65374d6dd630b2c84cfb589cfab986535ce5c51b180ddaf9853b1c88299db6.
+## Source
 
-## New source evidence and exact custody
+[US 4,508,434 A](https://patents.google.com/patent/US4508434A/en), _Bright Medium-Range Telephoto Lens_, Example 1, by Ryota Ogawa for Asahi Kogaku Kogyo Kabushiki Kaisha. Application 531,570 was filed on 13 September 1983 and the patent was granted on 2 April 1985. A certificate of correction of 1 October 1985 adds the Japanese priority, application 57-159280 of 13 September 1982. The prescription is in column 4 and again in claim 3, column 6. Figs. 1 and 3 are sections at infinity and at 0.1×, and Figs. 2 and 4 plot the aberrations there.
 
-Distinct new compact addendum1srE9jzx6Csou3AWjbHgstsQMhu8RgReg was actually received normally once:141296bytes,8members/7payload hashes, SHA f6dfbc692e394729045bbef9a22358388c269d793cf82734c8676733e6f0a191. CRC and all seven hashes pass. Original Fig1/2 page raster, curve crop and production MTF GIF were inspected locally. This is not a retry or alternate transfer of the earlier failed large packet. The full original patent PDF, signed table page and exact period OEM brochure remain separately verified parent custody; their complete binary receipt is not newly claimed here. Previous web-read original Example1/Claim3 table and literal numerical transcription are reused explicitly.
+The Japanese family members are [JP S59-48723 A](https://patents.google.com/patent/JPS5948723A/ja), published on 21 March 1984, and [JP S61-28974 B2](https://patents.google.com/patent/JPS6128974B2/ja), published on 3 July 1986.
 
-Original Fig2 identifies solid DS, dashed DM, source d-line and14.3degree field. All four approximately sampled SA, DS, DM and distortion values agree with the frozen model within the addendum's approximate10µm/.03percentage-point scan/convention uncertainty. Fresh current-engine maxima: SA6.892µm, field focus9.369µm, distortion0.01264percentage point. The supplied independent analytic sphere/vector-Snell code was inspected and reproduced with only its output path changed; results are numerically identical. A separate current-engine chief-centered differential trace agrees with that independent calculation within3.49e−9mm. No index, iris, powered row, rim, field, source plane or normalization was optimized to improve the comparison. Exact plot pupil/field normalization is not specified; these are affirmative approximate source checks, not manufacturing tolerances.
+No scale is applied. The model uses the printed values in millimeters.
 
-## Unchanged canonical optics and supported scope
+## Transcription Check
 
-Signed13surfaces,7elements/6groups, all R/d/Nd/Vd, d-line basis, source BF39.89mm and native full-frame field retained. EFL84.9083271093mm and calculated BF39.8880699866mm; retained signed-plane defocus−1.930µm. No scaling to nominal85 or generic plate. Source-associated designation rests on numbered assignment, matching maker7/6/field/FREE architecture and independent Ogawa/E1 attribution; no authenticated dimensioned retail section is claimed.
+All 13 radii with their signs, 12 spacings, seven indices, seven Abbe numbers, the focal length, the field angle and the back focus agree with the printed table. Column 4 and claim 3 agree with each other. The patent prints the index of L3 to four decimals, 1.7552. The iris divides the printed 21.42 mm between surfaces 6 and 7 into 13.00 and 8.42 mm.
 
-Unsigned iris remains at the previously frozen midpoint10.71mm afterS6 in21.42mm gap, inferred paraxial SD16.850268mm for sourcef1.4. Physically checked estimated rims remain exactly unchanged, including shared S4/S5 SD24.0829mm. They are not asserted factory apertures. Normal90% gap-sag guard; no override or runtime trimming. baseline-identity.json proves exact optical/control/material identity. Only name, subtitle and catalog.specs disclosures changed. The canonical files remain visible:false for private staging.
+The machine-read text of the Japanese publication shows the same radii and spacings where it is legible, including r₄ = 75.87 and d₃ = 10.15.
 
-Infinity only. Retail0.85m and FREE motion are contextual metadata; no finite conjugates, source-certified travel, macro or inferred finite cam enabled. The old beta−.1 calculation remains a separately labeled diagnostic, not an integration focus station.
+Column 4 and claim 2 print the narrower range of condition (7) with a stray factor f, as 0.38f to 0.52f. It does not affect the table.
 
-## Validation and reuse
+## First-Order Check
 
-Fresh main check remains0ab9746ae40495f8444ec32028ed769bf9b005f6, matching the independently blob-verified isolated runtime.29fresh open-PR complete filename lists screen negative for this lens/patent. Prior full name/patent/literal-radius screen of1388main files plus24695archived data files/204ZIPs is reused because this is an explicit reopening of that same signed diagnostic; no new exhaustive history claim or repeated archive sweep. No accepted prior delivery found in available custody. One product slot at most; this is a candidate promotion, not an extra alias slot.
+| Quantity                            | Patent |  Model |
+| ----------------------------------- | -----: | -----: |
+| Focal length                        | 84.91 mm | 84.908 mm |
+| Full aperture                       | f/1.4 | f/1.400 |
+| Back focus, paraxial                | 39.89 mm | 39.888 mm |
+| Back focus used                     | 39.89 mm | 39.890 mm |
+| Half-field, 24 × 36 mm corner       | 14.3° | 14.3° |
+| f/f₁,₂                              | 1.010 | 1.010 |
+| f/f₁,₄                              | 1.798 | 1.798 |
+| Condition (6)                       | −0.532 | −0.532 |
+| f/f₁,₆                              | 0.443 | 0.443 |
+| f/f₁,₉                              | 0.544 | 0.544 |
+| f/f₁,₁₁                             | 0.906 | 0.906 |
+| Distortion near the field edge      | about +0.18% (Fig. 2) | +0.19% |
 
-Fresh strict TS and canonical TS/JSON object parity pass. Fresh six-file current scoped regression355/355 pass in72.92s; no full-suite claim. Actual current desktop1440 and compact390 Builder import, aperture control, exact JSON export/reload pass2/2. Infinity focus stays disabled.
+The surface geometry has no edge-thickness or overlap errors. The model's aperture is within 3% of f/1.4, and no glass edge limits the axial beam. The corner chief ray clears every surface and reaches 21.65 mm. Wide open at infinity the lens passes 80% of the pupil area at 7.1° and 44% at 14.3°.
 
-Fresh independent geometry: one supported optical state,1001radial adjacent checks and10004radius whole-solid/rim checks; no overlap/invalid body, minimum air0.15mm/glass0.431974mm, no hidden trim. The previously generated native/source-corner ray launches are reused under the exact optical/control fingerprint and independently re-traced now:2222accepted,0mismatches, maximum position error1.79e−13mm. All154native rejected paths independently meet a first physical cap; no unexplained rejection. All12tested chiefs pass, including native21.6333mm corner and14.3degree source field. Pupil sample counts are not measured illumination or EV.
+The calculated spherical aberration follows the d-line curve of Fig. 2 within 0.004 mm RMS.
 
-Fresh signed-plane reference MTF five fields converge under ordinary256grid settings. Prior unchanged-optics focus/aperture/sensitivity/estimated-photopic receipts are retained and explicitly reused. Signed f1.4 center10/20/40lp/mm reference MTF0.74448/0.24866/0.00756 remains. Diagnostic best-axial−63.167µm gives0.97864/0.94009/0.83122. Abbe-estimated photopic design0.73759/0.24150/0.01795 and diagnostic best-axial−65.805µm0.95762/0.87765/0.68751 are estimates, not exact measured glass dispersion. No best-focus shift is authored into the model.
+## Values Not Printed in the Patent
 
-The newly received production specimen chart shows approximately0.87/0.73/0.48atf1.4 center10/20/40lp/mm, with substantial field/aperture dependence. Focus, spectrum, instrument and line conventions are not established. It is not matched by the signed plane, and the diagnostic best plane is also not declared a reproduction. The original source-curve agreement now independently supports the literal source model; the unknown-convention specimen chart is retained separately rather than used as a tuning or exact-identity target.
+- **Iris.** The patent states that it lies between L3 and L4, gives no distance and draws none. The position was found by comparing the calculated astigmatism with the plots. At 13.0 mm behind surface 6 the sagittal and meridional curves differ from Fig. 2 by 0.004 and 0.010 mm RMS, and from Fig. 4 by 0.006 and 0.007 mm. The middle of the space, 10.71 mm, fits Fig. 2 equally well but misses the meridional curve of Fig. 4 by 0.027 mm. The position is uncertain by about 1.5 mm either way. The radius, 16.49 mm, is calculated for f/1.4.
+- **Clear radii.** These are the lens edges drawn in Figs. 1 and 3, to about 0.1 mm. They are not stated clear apertures of the production lens.
 
-## Qualification limits
+| Surface    | Model | Patent figure          | Published section | Needed by the f/1.4 axial beam |
+| ---------- | ----: | ---------------------- | ----------------: | -----------------------------: |
+| 1          |  30.7 | 30.8 (Fig. 1)          |              30.8 |                          30.32 |
+| 2          |  30.2 | 30.2 (Fig. 1)          |                 — |                          29.75 |
+| 3          |  26.3 | 26.3 (Fig. 1)          |              26.3 |                          25.97 |
+| 4          |  23.4 | 23.35 (Fig. 1)         |              26.3 |                          23.36 |
+| 5          | 23.25 | 23.25 (Fig. 1)         |              23.9 |                          23.01 |
+| 6          |  18.2 | 18.2 (Fig. 1)          |              17.9 |                          17.61 |
+| 7          |  16.7 | 16.7 (Fig. 1)          |              16.8 |                          16.29 |
+| 8, 9       |  18.1 | 18.1 (Fig. 1)          |              18.1 |                   17.41, 17.77 |
+| 10, 11     |  17.3 | 17.3 (Fig. 1)          |              17.1 |                   16.64, 16.30 |
+| 12, 13     |  18.6 | 18.7 (Fig. 3), 17.4 (Fig. 1) |        19.1 |                   15.86, 15.36 |
 
-Provisional source-associated patent representative, signed infinity plane, inferred midpoint iris/rims, anonymous source glass. No exact retail performance/illumination/MTF identity, finite simulation, supplier/melt identity or complete original packet receipt claim. These limitations remain prominent in the canonical model. The source-curve blocker is cleared; full production parity is neither required by the accepted provisional workflow nor asserted.
+All values are in millimeters. Figs. 1 and 3 draw L7 at different heights. Fig. 3 is used because it is closer to the published section. The figures show straight cylindrical edges with bevels on L2, L3 and L4. The model joins the ends of the two faces with a straight line, which changes no light.
 
-## Reproduction
+- **Focus.** The patent says that L1 to L6 move together and that L7 is left out, and it prints no near spacing. The six near rows are calculated with L7 and the film plane fixed: 3.551, 5.651, 7.799, 9.992, 12.227 and 14.496 mm between L6 and L7, for 4.25, 2.24, 1.55, 1.20, 0.99 and 0.85 m. The image shifts by at most 0.018 mm between and at these positions. The travel to 0.85 m is 13.10 mm, and the magnification there is 0.127×. At 0.1× the calculated space is 11.75 mm, and Fig. 3 measures 11.63 mm. None of these rows is marked as published.
+- **Glass.** The labels are catalog equivalents. Every index agrees with the printed one within 0.00001 and every Abbe number within 0.08. For L3, SF4 follows the g-line curve of Fig. 2 within 0.008 mm RMS, against 0.017 mm for E-FD4 (Hoya) and 0.024 mm for S-TIH4 (Ohara). The C-line curve agrees within 0.004 mm with all three. The Hoya glasses TAC8 and TAF1 in place of S-LAL18 and S-LAH66 change the g-line result by about 0.001 mm.
 
-Restore flat archive members using REPLAY_LAYOUT.json; link repo to the exact pinned public runtime. Current scripts: benchmark.mjs, source-check.mjs, field_reference_replay.py, geometry-states.mjs, geometry.py, solid-geometry.py, independent.py, parity.mjs and browser.mjs. Prior signed raw launch data are included once; prior receipt files are labeled prior and immutable. The new packet contains the actual received original source rasters and GIF with all seven raw source hashes.
+## Product Identification
+
+Example 1 is a probable match for the smc PENTAX-A\* 85mm f/1.4. The page shows the patent example, not the exact production prescription. The patent names no product, and no Pentax document with the lens's construction or section was found.
+
+[AllPhotoLenses](https://allphotolenses.com/lenses/item/c_4347.html) publishes a section of the lens without a credit. Its lens edges are shaped differently from those in the patent figures, and it shows a groove around L4 that they lack. The table compares it with the three examples. Surfaces 4 and 5 are left out of the middle columns.
+
+| Example | Eleven surfaces, RMS | Worst   | All thirteen surfaces, RMS |
+| ------- | -------------------: | ------: | -------------------------: |
+| 1       |              0.12 mm | 0.22 mm |                    0.31 mm |
+| 2       |              0.58 mm | 0.88 mm |                    0.55 mm |
+| 3       |              0.13 mm | 0.27 mm |                    0.32 mm |
+
+Positions on the section can be read to about 0.1 mm, so it does not separate Example 1 from Example 3. The curve of surface 8 is drawn at a radius near 212 mm, closer to the 220 mm of Example 3 than to the 273.8 mm of Example 1. Over all the curves, Example 1 fits slightly better.
+
+The section draws surface 4 about 1.1 mm and surface 5 about 0.5 mm further forward than Example 1. That makes L2 about 9.0 mm thick instead of 10.15, the following air space 3.6 mm instead of 2.93, and L3 6.4 mm instead of 5.93. The radius of surface 4 agrees, 76.2 mm drawn against 75.87 printed. No example prints these spacings. They are not a misprint in the table: the drawn spacings would give f = 85.48 mm and a back focus of 40.54 mm, against 84.91 and 39.89 printed.
+
+The first vertex stands 63.8 mm in front of the K-mount flange, taken at 45.46 mm from the film. The lens is listed as 66 mm long. The collector's list [Known Pentax Lens Designs and Designers](https://douglasviewfinder.blogspot.com/p/known-pentax-lens-designs-and-designers.html) places this patent and its Japanese counterpart under the lens and names no example.
+
+The 0.85 m closest focus, the f/22 smallest aperture, nine blades, the 67 mm filter and the dates 1984 to 1989 come from AllPhotoLenses and [Cinelens Wiki](https://cinelenswiki.com/lens:pen-asmc85mmf1.4?do=index). Neither cites a source. AllPhotoLenses prints the closest focus as "85" in a column headed in meters, an evident slip for centimeters. Pentax's own [_SMC Pentax-A Lenses_](https://www.cameramanuals.org/lenses/pentax_smc_a_lenses.pdf) booklet, p. 33, does not list the lens.
+
+## Corrections, 2026-12-24
+
+- **Iris.** It stood at the middle of the space between L3 and L4, 10.71 mm behind surface 6. It is now 13.0 mm behind it, the position that fits Figs. 2 and 4 together.
+- **Clear radii.** They were estimates, from 32 mm at L1 to 23 mm at L6 and L7. The rear elements were drawn up to 5.7 mm too high. All now follow the patent figures.
+- **Focus.** The model held infinity only. Calculated positions to 0.85 m were added.
+- **Image plane.** Unchanged at the printed 39.89 mm. Paraxial focus lies 0.002 mm in front of it.
+- **Image circle and field.** A 43.27 mm image circle, the frame diagonal, and a fixed 28.6° field were removed. No source publishes an image circle, and the frame sets the field.
+- **Glass.** The elements had no glass names. Each now has a catalog equivalent.
+- **Element data.** Shapes, focal lengths, roles, the cemented pair and the moving and fixed groups were added.
+- **Name.** The lens carries its product name and a matching key.
+
+No radius, spacing, index or Abbe number was changed.
+
+## Remaining Questions
+
+- A Pentax section drawing or specification sheet would settle whether the thinner L2 is real and would decide between Examples 1 and 3.
+- The iris position is inferred, and no source consulted marks it.
+- How the production lens focuses is not documented in the sources consulted. The model follows the patent.
+- Cinelens Wiki gives 0.11× at the closest focus. An 85 mm lens at 0.85 m gives about 0.127×, so one of its two figures is wrong.
+- In Fig. 4 the spherical aberration near the edge of the aperture is about 0.12 mm, and the model gives 0.22 mm at the same fraction of its own aperture. The patent does not say how the aperture scale is defined at 0.1×.
+- The production glass types and their suppliers are not known.

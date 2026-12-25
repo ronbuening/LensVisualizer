@@ -1,35 +1,45 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * smc PENTAX-A* 85mm f/1.4, from US 4,508,434 A (Ryota Ogawa, Asahi Kogaku Kogyo), Example 1, repeated in claim 3.
+ * US 4,508,434 A, Example 1 (column 4, repeated in claim 3), by Ryota Ogawa of Asahi Kogaku Kogyo. Every radius,
+ * spacing, index and Abbe number is the printed value in millimeters. No scale is applied. The patent prints
+ * f = 84.91, f/1.4, a half-field of 14.3° and a back focus of 39.89, and the model keeps that back focus. The computed
+ * values are 84.908 and 39.888.
  *
- * Printed: R, d, n and v for 13 surfaces; f = 84.91, fB = 39.89, F/1.4, 14.3 degrees. The model gives 84.908 and
- * 39.888. fB is used as printed.
+ * Product: a probable match for the smc PENTAX-A* 85mm f/1.4. The page shows the patent example, not the exact
+ * production prescription. A published section of the lens agrees with Example 1 at 0.12 mm RMS on eleven of thirteen
+ * surfaces, but draws the rear face of L2 1.1 mm and the front face of L3 0.5 mm further forward than printed. No
+ * example prints that spacing, and the printed focal length and condition values confirm the table. Example 3 fits the
+ * same section about as well (0.13 mm).
  *
- * Stop: the patent names an aperture between L3 and L4 but gives no distance and draws none. STO is 13.0 mm behind
- * r6, where the traced astigmatism fits Figs. 2 and 4 together to 0.01 mm; the fit allows about +/-1.5 mm.
+ * Iris (inferred): the patent puts it between L3 and L4 without giving or drawing its place. The model has it 13.0 mm
+ * behind surface 6, inside the printed 21.42 mm space, where the traced astigmatism fits Figs. 2 and 4 together to
+ * about 0.01 mm. The fit allows about 1.5 mm either way. Its radius is calculated for f/1.4.
  *
- * sd: measured on Fig. 1 (18.97 px/mm at 600 dpi) at the drawn edges, L7 from Fig. 3. Not factory apertures. The
- * f/1.4 axial beam passes them all, with 0.04 mm to spare at r4.
+ * Clear radii: the lens edges drawn in Fig. 1, and in Fig. 3 for L7, to about 0.1 mm. They are not printed. The f/1.4
+ * axial beam clears them all, with 0.04 mm to spare at surface 4.
  *
- * Focus: the patent says L1-L6 move together and L7 is left out of focusing, and prints no near spacing. The D11 rows
- * are calculated with L7 and the image plane fixed. At 0.1x they give 11.75 mm; Fig. 3 is drawn with 11.63 mm.
+ * Focus (calculated): the patent moves L1 to L6 together, leaves L7 out, and prints the infinity spacing only. The six
+ * near rows, down to 0.85 m, are calculated with L7 and the film plane fixed. At 0.1x they give a space of 11.75 mm
+ * between L6 and L7, and Fig. 3, drawn for that magnification, measures 11.63 mm.
  */
 const LENS_DATA = {
   schema: 2,
-  key: "pentax-a-star-85mm-f14",
+  key: "pentax-smc-a-star-85mm-f14",
   maker: "Pentax",
   name: "PENTAX SMC A* 85mm f/1.4",
-  subtitle: "US 4,508,434 A Example 1 — Asahi Kogaku / Ryota Ogawa",
+  subtitle: "US 4,508,434 A, Example 1 — Asahi Kogaku / Ogawa",
+  visible: true,
 
   catalog: {
     lensMounts: ["pentax-k"],
     imageFormat: "135-full-frame",
-    specs: ["7 elements / 6 groups", "f = 84.91 mm", "F/1.4", "2ω = 28.6°", "all-spherical", "fixed rear element focus"],
+    specs: ["7 ELEMENTS / 6 GROUPS", "DESIGN f = 84.91 mm", "ALL SPHERICAL", "FIXED REAR ELEMENT"],
     elementCount: 7,
     groupCount: 6,
     focalLengthMm: { marketing: 85, design: 84.91 },
     fNumber: { marketing: 1.4, design: 1.4 },
+    closeFocusM: { marketing: 0.85 },
   },
 
   source: {
@@ -49,8 +59,10 @@ const LENS_DATA = {
       type: "Positive Meniscus",
       nd: 1.72916,
       vd: 54.7,
+      indexReference: "d",
       focalLengthMm: 84.03,
-      glass: "S-LAL18 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "S-LAL18 (OHARA coordinate equivalent; supplier unconfirmed)",
+      role: "Front positive element, with all of its converging power on the front face. Its focal length is close to that of the whole lens.",
     },
     {
       id: 2,
@@ -59,8 +71,10 @@ const LENS_DATA = {
       type: "Positive Meniscus",
       nd: 1.72916,
       vd: 54.7,
+      indexReference: "d",
       focalLengthMm: 106.93,
-      glass: "S-LAL18 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "S-LAL18 (OHARA coordinate equivalent; supplier unconfirmed)",
+      role: "Second positive element, which shares the converging power with L1 and narrows the beam ahead of L3.",
     },
     {
       id: 3,
@@ -69,8 +83,10 @@ const LENS_DATA = {
       type: "Negative Meniscus",
       nd: 1.7552,
       vd: 27.5,
-      focalLengthMm: -38.20,
-      glass: "SF4 (catalog-compatible spectral proxy; production supplier unresolved)",
+      indexReference: "d",
+      focalLengthMm: -38.2,
+      glass: "SF4 (SCHOTT coordinate equivalent; supplier unconfirmed)",
+      role: "Dense-flint negative element that corrects the color of the front group. Its strongly curved rear face looks onto the iris space.",
     },
     {
       id: 4,
@@ -79,9 +95,11 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.59551,
       vd: 39.2,
+      indexReference: "d",
       focalLengthMm: -47.01,
-      glass: "S-TIM8 (Ohara)",
-      cemented: "D1",
+      glass: "S-TIM8 (OHARA coordinate equivalent; supplier unconfirmed)",
+      cemented: "C1",
+      role: "Negative front member of the cemented pair behind the iris, with its stronger power on the face toward the iris.",
     },
     {
       id: 5,
@@ -90,9 +108,11 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.7725,
       vd: 49.6,
+      indexReference: "d",
       focalLengthMm: 44.77,
-      glass: "S-LAH66 (OHARA catalog equivalent; production supplier unspecified)",
-      cemented: "D1",
+      glass: "S-LAH66 (OHARA coordinate equivalent; supplier unconfirmed)",
+      cemented: "C1",
+      role: "High-index positive rear member of the cemented pair. Its rear face holds spherical aberration in balance.",
     },
     {
       id: 6,
@@ -101,8 +121,10 @@ const LENS_DATA = {
       type: "Positive Meniscus",
       nd: 1.7725,
       vd: 49.6,
+      indexReference: "d",
       focalLengthMm: 123.25,
-      glass: "S-LAH66 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "S-LAH66 (OHARA coordinate equivalent; supplier unconfirmed)",
+      role: "Last element of the moving group, and the strongest converging component behind the iris.",
     },
     {
       id: 7,
@@ -111,8 +133,10 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.72916,
       vd: 54.7,
+      indexReference: "d",
       focalLengthMm: 423.83,
-      glass: "S-LAL18 (OHARA catalog equivalent; production supplier unspecified)",
+      glass: "S-LAL18 (OHARA coordinate equivalent; supplier unconfirmed)",
+      role: "Weak positive element that stays fixed while the rest of the lens moves for focusing.",
     },
   ],
 
@@ -133,21 +157,22 @@ const LENS_DATA = {
     { label: "13", R: -334.41, d: 39.89, sd: 18.6 },
   ],
 
-  gaps: { "11": { label: "D11", values: [[1.4, 3.551, 5.651, 7.799, 9.992, 12.227, 14.496]] } },
+  gaps: { "11": { label: "L6 to L7", values: [[1.4, 3.551, 5.651, 7.799, 9.992, 12.227, 14.496]] } },
 
   focus: {
     closeFocusM: 0.85,
     keyframes: [0, 0.2, 0.38, 0.55, 0.71, 0.86, 1],
-    description: "The first six elements move forward together while the rear element stays fixed. Near positions are calculated; the patent prints none.",
+    description:
+      "The first six elements and the iris move toward the subject together, while L7 stays fixed. The patent gives the spacing for infinity only. The positions down to 0.85 m, 13.1 mm of travel, are calculated.",
   },
 
   aperture: { nominalFNumber: 1.4, fStops: [1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 9 },
 
   groups: [
-    { text: "Moving group (L1-L6)", fromSurface: "1", toSurface: "11" },
-    { text: "Fixed rear (L7)", fromSurface: "12", toSurface: "13" },
+    { text: "L1–L6 (focusing)", fromSurface: "1", toSurface: "11" },
+    { text: "L7 (fixed)", fromSurface: "12", toSurface: "13" },
   ],
-  doublets: [{ text: "D1", fromSurface: "7", toSurface: "9" }],
+  doublets: [{ text: "C1", fromSurface: "7", toSurface: "9" }],
 
   layout: { scFill: 0.65, yScFill: 0.6 },
 } satisfies LensDataV2Input;
