@@ -33,8 +33,8 @@ diameters on the drawing agree with the printed ones within 2%.
   removed from these types. With them the violet g line (435.8 nm) focuses 0.030 mm in front of the d line near the
   axis. With today's S-TIM27 and S-NSL36 it would be 0.021 mm. The sheet has no color curve to compare.
 - **Iris position.** A small red mark shows the row boundary between surfaces 4 and 5. The iris is set at the middle of that gap,
-  1.4 mm from each surface. The rear edge of element 2 reaches 1.17 mm into the gap. The oblique beams passed by the
-  clear diameters are centered 0.4 to 0.7 mm behind surface 4, so the iris belongs as far forward as the glass allows.
+  1.4 mm from each surface. The rear edge of element 2 reaches 1.17 mm into the gap. Beyond 20° off the axis, the oblique
+  beams passed by the clear diameters are centered 0.4 to 0.7 mm behind surface 4, so the iris belongs as far forward as the glass allows.
 - **Working aperture.** The heading gives F No 2.8 and the last line F No 2.9. The clear diameters of surfaces 3 and 4 equal
   the width of the axial beam at f/2.9 to within 0.01 mm. The design aperture is f/2.9, and the iris radius of 4.74 mm
   follows from it.

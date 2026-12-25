@@ -326,7 +326,7 @@ export const IMAGE_FORMATS = [
     sortOrder: 250,
   },
   {
-    // Nominal frame 26.5 × 26.5 mm, the size printed on Petri's optical data sheet for a 34 mm f/2.8 lens.
+    // Reference frame 26.5 × 26.5 mm, the size printed on Petri's optical data sheet for a 34 mm f/2.8 lens.
     id: "126",
     label: "126",
     widthMm: 26.5,

@@ -104,7 +104,7 @@ export const IMAGE_FORMAT_DETAILS: Record<ImageFormatId, ImageFormatDetails> = {
     coverageNotes: "Square 26.5 x 26.5 mm frame with a 37.5 mm diagonal",
     summary: "The square drop-in cartridge format that Kodak introduced with the Instamatic in 1963.",
     description:
-      "A 126 cartridge holds 35 mm wide film with a paper backing and a single registration hole for each picture. It drops into the camera without threading or rewinding, which made the format popular in simple snapshot cameras. The nominal picture is 28 x 28 mm. Cameras and printers use a little less, and this catalog's reference frame is 26.5 x 26.5 mm.\n\nMost 126 cameras had simple fixed-focus lenses. A few makers offered better ones, among them four-element lenses of about 34 to 38 mm, a normal focal length for the 37.5 mm diagonal. The cartridge sets the film position, so the flatness of the film depends on the plastic shell and limits how much a fast lens can gain.",
+      "A 126 cartridge holds 35 mm wide film with a paper backing and a single registration hole for each picture. It drops into the camera without threading or rewinding, which made the format popular in simple snapshot cameras. The picture on the film is 28 x 28 mm. Prints and slide mounts usually mask it to about 26.5 x 26.5 mm, which is this catalog's reference frame.\n\nMost 126 cameras had simple fixed-focus lenses. A few makers offered better ones, among them four-element lenses of about 34 to 38 mm, a normal focal length for the 37.5 mm diagonal. The cartridge sets the film position, so the flatness of the film depends on the plastic shell and limits how much a fast lens can gain.",
   },
   "1-2.55-inch-type": {
     commonUses: "Smartphone main cameras, including the Samsung Galaxy S9",
