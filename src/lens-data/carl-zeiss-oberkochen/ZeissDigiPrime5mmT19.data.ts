@@ -207,7 +207,7 @@ const LENS_DATA = {
       vd: 39.63,
       indexReference: "d",
       focalLengthMm: 23.12,
-      glass: "S-NBH5 (OHARA)",
+      glass: "KZFSN5 (Schott)",
       role: "Positive lens at the front of the fixed rear group.",
     },
     {
@@ -245,7 +245,7 @@ const LENS_DATA = {
       vd: 37.3,
       indexReference: "d",
       focalLengthMm: -56.73,
-      glass: "NBFD10 (HOYA; near match for Schott N-LASF40)",
+      glass: "N-LASF40 (Schott)",
       role: "Thick plano-concave lens directly behind the iris; it spreads the beam before the positive lenses that follow.",
     },
     {
@@ -378,6 +378,7 @@ const LENS_DATA = {
       thicknessMm: 33,
       nd: 1.60863,
       vd: 46.44,
+      glass: "BAF52 (Schott)",
       gapAfterMm: 0,
       source: "US 2003/0189767 A1, Example 6, Table 6, surfaces 36 and 37",
       identity: {

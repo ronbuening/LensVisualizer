@@ -76,7 +76,7 @@ const LENS_DATA = {
       nd: 1.83411,
       vd: 37.3,
       focalLengthMm: -32.69,
-      glass: "NBFD10 (HOYA; near match for Schott N-LASF40)",
+      glass: "N-LASF40 (Schott)",
       role: "Supplies the negative power of the front group, most of it at the strongly curved rear face.",
     },
     {
@@ -87,7 +87,7 @@ const LENS_DATA = {
       nd: 1.83507,
       vd: 43.13,
       focalLengthMm: 56.48,
-      glass: "TAFD5 (HOYA; near match for Schott N-LASF41)",
+      glass: "N-LASF41 (Schott)",
       role: "Positive element that, with L1, offsets L2 and leaves the front group nearly without power.",
     },
     {
@@ -155,7 +155,7 @@ const LENS_DATA = {
       nd: 1.83507,
       vd: 43.13,
       focalLengthMm: -16.35,
-      glass: "TAFD5 (HOYA; near match for Schott N-LASF41)",
+      glass: "N-LASF41 (Schott)",
       role: "Strongest element of the lens; negative half of the cemented pair just ahead of the iris.",
       cemented: "C2",
     },
@@ -179,7 +179,7 @@ const LENS_DATA = {
       nd: 1.83507,
       vd: 43.13,
       focalLengthMm: -27.1,
-      glass: "TAFD5 (HOYA; near match for Schott N-LASF41)",
+      glass: "N-LASF41 (Schott)",
       role: "Negative front half of the first cemented pair behind the iris.",
       cemented: "C3",
     },
@@ -305,6 +305,7 @@ const LENS_DATA = {
       thicknessMm: 33,
       nd: 1.60863,
       vd: 46.44,
+      glass: "BAF52 (Schott)",
       gapAfterMm: 0,
       source: "US 2003/0189767 A1, Example 4, Table 4, surfaces 34 and 35",
       identity: {
