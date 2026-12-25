@@ -98,7 +98,7 @@ The patent prints d-line indices and Abbe numbers and names no glass or maker. T
 | L4         | 1.59551 / 39.2  | E-F8 (HOYA)        | 1.59551 / 39.22 | Flint of the cemented pair   |
 | L5, L6     | 1.77250 / 49.6  | TAF1 (HOYA)        | 1.77250 / 49.63 | High-index lanthanum glasses |
 
-Several makers offer glasses with these coordinates, and the supplier of the production glass is unconfirmed. For L3 the choice matters, because the candidates bend blue light differently. With SF4 the calculated g-line curve follows Fig. 2 within 0.006 mm RMS over the outer half of the aperture. With E-FD4 (HOYA) the difference is 0.020 mm, and with S-TIH4 (OHARA) it is 0.027 mm. For the other three glasses the makers' versions differ by 0.003 mm or less.
+Several makers offer glasses with these coordinates, and the supplier of the production glass is unconfirmed. For L3 the choice matters, because the candidates bend blue light differently. With SF4 the calculated g-line curve follows Fig. 2 within 0.006 mm RMS over the outer half of the aperture. With E-FD4 (HOYA) the difference is 0.020 mm, and with S-TIH4 (OHARA) it is 0.027 mm. For the other three glasses the makers' versions differ by 0.005 mm or less.
 
 None of the four is a low-dispersion glass, and the patent makes no claim for one. In Fig. 2 the g line reaches about 0.30 mm behind the paraxial d-line focus at the edge of the f/1.4 aperture, and the model gives the same value. The lens is an ordinary achromat.
 

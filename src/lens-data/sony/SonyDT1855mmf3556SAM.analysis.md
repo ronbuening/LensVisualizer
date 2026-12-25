@@ -114,7 +114,7 @@ The rear lens, convex to the image. It supplies positive power behind the negati
 
 The numbers in the patent are those of HOYA's catalog. HOYA's current formulas give all six printed glass indices to 0.000001. Table 16 also prints the difference in Abbe number of the doublet: 44.2633 in this example, and 33.0961 in the fourth and fifth, which pair a 1.487489/70.4 glass with the same negative lens. FCD1 and NBFD10 give 44.2633, and FC5 and NBFD10 give 33.0961. The nearest OHARA glasses give 44.385 and 33.076. This identifies the glass data behind the patent, not the supplier of the glass in the finished lens.
 
-The plastic is not identified. No catalog material used here has its exact index and Abbe number. L2 and L7 keep the printed index and borrow the dispersion of E48R, a ZEON optical plastic with nearly the same values (1.5312/56.0). With it the calculated g-line curves follow Figs. 2–4 within 0.006 mm RMS. From the Abbe number alone the difference is 0.014 mm. E48R therefore stands in for the real plastic, which may be another one.
+The plastic is not identified. No catalog material used here has its exact index and Abbe number. L2 and L7 keep the printed index and borrow the dispersion of E48R, a ZEON optical plastic with nearly the same values (1.5312/56.0). With it the calculated g-line curves follow Figs. 2, 3 and 4 within 0.012, 0.005 and 0.006 mm RMS. From the Abbe number alone the differences are 0.013, 0.008 and 0.016 mm. E48R therefore stands in for the real plastic, which may be another one.
 
 ## Focus Mechanism
 
