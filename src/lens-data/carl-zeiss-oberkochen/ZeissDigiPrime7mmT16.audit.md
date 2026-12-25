@@ -104,7 +104,7 @@ No Zeiss section of the 7 mm was found. The only one known in the series shows t
 
 The d-line differences are not errors of the match. The printed indices are the catalog curves evaluated at 587.0 nm instead of 587.56 nm: at 587.0 nm all fourteen glasses agree with the printed index within 0.000006, and thirteen of them have the printed Abbe number to 0.01. This identifies the glasses by their numbers. It is not a statement of the patent, which names no glass, and it does not settle the maker where several catalogs hold the same glass (SF1, SF2, F5, N-LASF44, S-NPH1).
 
-The exception is L7, 1.51115 / 60.41. Its values are those of Schott K7 (1.51112 / 60.41). No dispersion curve of that glass is available here, so L7 uses Sumita K7 (60.50 in the catalog, 60.44 from its curve).
+The exception is L7, 1.51115 / 60.41. Its values are those of Schott K7 (1.51112 / 60.41). The site's glass data has no curve of that glass, so L7 uses Sumita K7 (60.50 in the catalog, 60.44 from its curve).
 
 2026-12-24 rim, glass and data review:
 

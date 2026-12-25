@@ -29,7 +29,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * Glass: the patent prints no glass names. Its indices are the catalog curves at 587.0 nm, not at the d line
  * (587.56 nm), and its Abbe numbers match eleven of the twelve glasses to 0.01. The twelfth is L7: 1.51115 / 60.41 is
- * Schott K7. No curve of it is available here, and Sumita K7 (60.50) stands in.
+ * Schott K7. The model has no curve of it, and Sumita K7 (60.50) stands in.
  *
  * Product: the patent describes a series of six lenses with the focal lengths of the first six DigiPrimes, and
  * Zeiss's own element and group counts, field angles and apertures agree with the example for each. No Zeiss document
