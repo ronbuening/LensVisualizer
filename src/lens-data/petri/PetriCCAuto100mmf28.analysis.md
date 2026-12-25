@@ -9,7 +9,7 @@
 **Use:** Interchangeable lens for Petri 35 mm single-lens reflex cameras, 24 × 36 mm.
 
 The numbers come from an undated sheet kept by a former Petri engineer and published on the petri @ wiki archive. It
-prints radii, spacings, clear diameters, glass diameters and glass names beside a 1:1 section of the lens, and then a
+prints radii, spacings, clear diameters, glass diameters and glass names below a section of the lens drawn at about life size, and then a
 focal length of 99.953 mm, a back focus of 52.176 mm and a front focus of 105.582 mm.
 
 Petri's instruction book for the FT camera lists a 100 mm f/2.8 with automatic diaphragm, five elements, a 24°25′
@@ -60,7 +60,7 @@ focus confirm the indices to 0.001 mm. A change of 0.00001 in one index is enoug
 | L4         | SF18               | 1.72151 | 29.3 | S-TIH18, Ohara (νd 29.23)   |
 | L5         | SF3                | 1.74000 | 28.2 | S-TIH3, Ohara (νd 28.30)    |
 
-All positive power at the front is in one barium crown with a high Abbe number. Both elements behind it are dense
+All positive power at the front is in one dense crown with a high Abbe number. Both elements behind it are dense
 flints. The negative L4 corrects the color of the front elements, and L5 returns a little of that correction.
 
 ## Relation to JP S46-6144 B
@@ -102,7 +102,7 @@ the edge of its hollow rear face.
 The clear diameters printed on the sheet follow an axial beam of f/2.9 from the first surface to the rear of L4. The
 model uses f/2.9, one tenth of a stop less than the f/2.8 marked on the lens. The curves continue beyond the clear
 openings to the glass edge, as the sheet draws them. At f/2.9 about 52% of the axial beam reaches the corner of the 24
-× 36 mm frame, 12.1° off-axis. Distortion there is about +1.2%, close to the patent's curve.
+× 36 mm frame, 12.1° off-axis. Distortion there is about +1.1%, close to the patent's curve.
 
 ## Sources
 

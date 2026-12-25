@@ -14,7 +14,7 @@ as Example 2 at a focal length of 1. It is used as context and for the iris posi
 ## Transcription Check
 
 Ten radii, nine spacings, ten clear diameters, five glass diameters and five glass names agree with the sheet.
-Every radius and spacing of patent Example 2 equals the sheet's value divided by 100 and rounded. The two radii that
+Every radius and spacing of patent Example 2 equals the sheet's value divided by 100 and rounded or cut off. The two radii that
 the first-order values fix least, 369.45 mm at S7 and 3953.5 mm at S10, appear there as 3.694 and 39.5.
 
 ## First-Order Check
@@ -31,7 +31,7 @@ the first-order values fix least, 369.45 mm at S7 and 3953.5 mm at S10, appear t
 The patent and the FT instruction book give a full field of 24°25′. The model reaches the corner of the 24 × 36 mm
 frame at 12.1°, a full field of 24.2°.
 
-The sheet's own section is drawn at 1:1. The surface positions measured on it agree with the table within 0.23 mm RMS,
+The sheet's own section is drawn at about life size. The surface positions measured on it agree with the table within 0.23 mm RMS,
 0.35 mm at worst.
 
 ## Values Not Printed in the Factory Sheet

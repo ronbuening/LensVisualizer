@@ -92,7 +92,7 @@ The accessory guide gives a smallest opening of f/22 and a field of 8°15′. It
 The sheet does not mark the iris. The rear doublet is the narrowest place in the lens, and its three printed effective
 diameters are all 23.3 mm. The model therefore puts the iris 3 mm ahead of that doublet, just clear of the edge of its
 hollow front face. A position just behind the doublet would be equally possible and would change the light at the corner
-of the picture by less than one percentage point.
+of the picture by less than two percentage points.
 
 Rays at the air-facing surfaces are limited to the printed effective diameters. On the axis these pass a beam of about
 f/5.1, slightly less than the nominal f/5. At the corner of the 24 × 36 mm frame, 4.1° off the axis, about 52% of the full

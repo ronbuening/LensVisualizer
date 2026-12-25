@@ -11,7 +11,7 @@ Camera Co., Inc., the English name engraved on the ring of this lens.
 ## Transcription Check
 
 Ten surfaces, the last one flat, nine spacings, ten clear diameters, five glass diameters and five glass names agree
-with the sheet. The first digit of the front element's glass diameter is faint. The sheet's 1:1 section shows that it
+with the sheet. The first digit of the front element's glass diameter is faint. The sheet's section shows that it
 is 48.0 mm. No other reading of a single digit in the radii and spacings comes within 0.003 mm of the three printed
 first-order values.
 
@@ -26,7 +26,7 @@ first-order values.
 | Last surface to film                |     70.083 mm |   70.083 mm |
 | Working aperture at infinity        |         f/2.8 |       f/2.9 |
 
-The sheet's own section is drawn at 1:1. The surface positions measured on it agree with the table within 0.18 mm RMS,
+The sheet's own section is drawn at about life size. The surface positions measured on it agree with the table within 0.18 mm RMS,
 0.28 mm at worst.
 
 ## Values Not Printed in the Factory Sheet
@@ -49,7 +49,7 @@ The sheet's own section is drawn at 1:1. The surface positions measured on it ag
 
 ## Product Identification
 
-That Petri sold a 135 mm f/2.8 with automatic diaphragm is well supported. The lens is in a Petri [price
+That Petri sold a 135 mm f/2.8 with automatic diaphragm is well supported. The lens is in Petri's 1971 [price
 list](https://www.pacificrimcamera.com/rl/02972/02972.pdf), p. 2, and in the design department's
 [schedule](https://img.atwiki.jp/petri/attach/296/1633/img172.jpg) of 21 December 1967 as “135A F=2.8 (New)”. The
 petri @ wiki archive shows No. 711687, engraved “C.C Auto petri 1:2.8 f=135mm” ([lens

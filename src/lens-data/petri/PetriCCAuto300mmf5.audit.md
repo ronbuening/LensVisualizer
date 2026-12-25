@@ -41,7 +41,7 @@ The surfaces clear one another and keep positive edge thickness. The field cover
 - **Indices and Abbe numbers.** Catalogue values: BK7 (Ohara S-BSL7), F1 (S-TIM1), SK5 (S-BAL35) and F5 (S-TIM5).
 - **Iris position.** Inferred, 3 mm ahead of S6. The hollow front face of the rear doublet reaches 2.03 mm ahead of its
   center at the glass edge, so an iris 1 mm ahead would touch it. A position 2 mm behind S8 was also calculated. It gives
-  51.8% at the frame corner against 52.4%.
+  about 51% at the frame corner against 52%.
 - **Iris size.** Derived from the design aperture. The paraxial radius at f/5 is 12.20 mm.
 - **Focus settings.** Seven calculated settings from infinity to 5.5 m for movement of the whole lens. The image stays within
   0.02 mm of the film at and between them. The calculated magnification at 5.5 m is −0.063.
@@ -80,6 +80,7 @@ The guide lists the 300 mm f/5.5 separately, with a preset diaphragm, four eleme
 
 - The sheet does not show the iris, and no section drawing with the iris position has been found.
 - No cited source describes the focusing movement or gives the number of diaphragm blades.
-- The date of the calculation and the year of introduction are not established. The 1971 price list is the only dated document
-  cited here.
+- The date of the calculation and the year of introduction are not established. The 1971 price list names
+  the lens. The design department's [schedule](https://img.atwiki.jp/petri/attach/296/1633/img172.jpg) of 21 December 1967
+  lists “300A F=5” with production planned for the following June, which is a plan and not a date of introduction.
 - The sheet gives no melt data, so the actual dispersion of the glasses is unknown.

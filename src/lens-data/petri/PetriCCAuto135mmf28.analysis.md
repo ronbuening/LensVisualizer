@@ -9,10 +9,10 @@
 **Use:** Interchangeable lens for Petri 35 mm single-lens reflex cameras, 24 × 36 mm.
 
 The numbers come from an undated sheet kept by a former Petri engineer and published on the petri @ wiki archive. It
-prints radii, spacings, clear diameters, glass diameters and glass names beside a 1:1 section of the lens, and then a
+prints radii, spacings, clear diameters, glass diameters and glass names below a section of the lens drawn at about life size, and then a
 focal length of 134.103 mm, a back focus of 70.083 mm and a front focus of 140.689 mm.
 
-Petri certainly sold a 135 mm f/2.8 with automatic diaphragm. A Petri price list in dollars, for the FT-EE and FT II
+Petri certainly sold a 135 mm f/2.8 with automatic diaphragm. Petri's 1971 price list in dollars, for the FT-EE and FT II
 cameras, offers the “135mm f/2.8 Auto Lens w/case & Hood” at $99.95. [Petri price list, p.
 2](https://www.pacificrimcamera.com/rl/02972/02972.pdf). A development schedule of Petri's design department, dated 21
 December 1967, enters the lens as “135A F=2.8 (New)” with its design finished on 20 October.
@@ -29,7 +29,7 @@ front with a combined focal length of 52.03 mm. A dense flint negative follows, 
 mm behind it. The distance from the first surface to the film is 127.17 mm, or 0.948 of the focal length.
 
 The layout is that of Petri's 100 mm f/2.8, printed beside it on the same sheet, at a third greater size. It is not an
-exact enlargement. The front face of the negative element is weaker than an enlargement would make it, and the last
+exact enlargement. The front face of the negative element is more strongly curved than an enlargement would make it, and the last
 surface is flat.
 
 ## Element-by-Element Analysis
@@ -58,7 +58,7 @@ indices to 0.001 mm.
 | L4         | SF18               | 1.72151 | 29.3 | S-TIH18, Ohara (νd 29.23) |
 | L5         | SF3                | 1.74000 | 28.2 | S-TIH3, Ohara (νd 28.30)  |
 
-The three front elements share one barium crown with a high Abbe number, and both elements behind them are dense flints.
+The three front elements share one dense crown with a high Abbe number, and both elements behind them are dense flints.
 The negative L4 corrects the color of the front elements.
 
 ## Relation to JP S46-6144 B
@@ -96,6 +96,6 @@ openings to the glass edge, as the sheet draws them. At f/2.9 about 56% of the a
 - Petri Camera Co., Inc., optical data sheet, F No 2.8, f = 135 mm, undated
   ([petri @ wiki archive](https://w.atwiki.jp/petri/pages/308.html), [sheet](https://img.atwiki.jp/petri/attach/308/1701/img210.jpg)).
 - Petri Camera Co., Inc., [JP S46-6144 B](https://img.atwiki.jp/petri/attach/13/10/JPB_1971006144.pdf), Kunio Shimada, published 16 February 1971.
-- Petri, [price list](https://www.pacificrimcamera.com/rl/02972/02972.pdf), p. 2.
+- Petri, [price list, 1971](https://www.pacificrimcamera.com/rl/02972/02972.pdf), p. 2.
 - Petri design department, [development schedule](https://img.atwiki.jp/petri/attach/296/1633/img172.jpg), 21 December 1967.
 - petri @ wiki, [photograph of the lens](https://img.atwiki.jp/petri/attach/289/1465/DSC06319.jpg).
