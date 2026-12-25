@@ -37,27 +37,27 @@ The surfaces clear one another and keep positive edge thickness. The rims admit 
 
 - **Iris position.** The patent names the 16.15-unit space behind L4 as the iris space without dividing it. The US drawing shows the iris 0.5 to 0.6 mm behind surface 7 at the model's scale. The model uses 0.56 + 3.316 mm, which keeps the printed total of 3.876 mm.
 - **Iris radius.** 5.02 mm, from f/4.
-- **Clear radii.** Measured on the US drawing, the only one of the three that shows the iris. The Swiss drawing is about 3% smaller in height. Reading uncertainty is about 0.1 mm, and about 0.4 mm at surface 2, where the curve runs into a bevel.
+- **Clear radii.** Measured on the US drawing, the only one of the three that shows the iris. The curves of known radius show that this drawing is about 2% too tall for its length, the Swiss one about 1.5% too low and the German one true to scale. With that allowed for, the three agree to about 1.5%. The US readings are kept, because the center of the corner beam already crosses surface 1 at 29.2 mm. Reading uncertainty is about 0.1 mm, and about 0.4 mm at surface 2, where the curve runs into a bevel.
 
-| Surface | Drawing, US (mm) | Drawing, Swiss (mm) | Model (mm) |
-| ------- | ---------------: | ------------------: | ---------: |
-| 1       |             29.6 |                28.8 |       29.6 |
-| 2       |      24.7 – 25.5 |                24.2 |       25.0 |
-| 3, 4    |             21.1 |                20.6 |       21.1 |
-| 5       |             17.1 |                16.4 |       17.1 |
-| 6, 7    |              5.3 |                 5.0 |        5.3 |
-| 8, 9    |              4.7 |                 4.6 |        4.7 |
-| 10      |                — |                 4.0 |       3.98 |
-| 11      |              4.2 |                 4.1 |        4.1 |
-| 12      |              4.2 |                 4.1 |        5.0 |
-| 13, 14  |              6.3 |                 6.1 |        6.8 |
+| Surface | Drawing, US (mm) | Drawing, German (mm) | Drawing, Swiss (mm) | Model (mm) |
+| ------- | ---------------: | -------------------: | ------------------: | ---------: |
+| 1       |             29.6 |                 29.3 |                28.8 |       29.6 |
+| 2       |      24.7 – 25.5 |                 24.7 |                24.2 |       25.0 |
+| 3, 4    |             21.1 |                 20.9 |                20.6 |       21.1 |
+| 5       |             17.1 |                 16.7 |                16.4 |       17.1 |
+| 6, 7    |              5.3 |                  5.1 |                 5.0 |        5.3 |
+| 8, 9    |              4.7 |                  4.7 |                 4.6 |        4.7 |
+| 10      |                — |                  4.0 |                 4.0 |       3.98 |
+| 11      |              4.2 |                  4.2 |                 4.1 |        4.1 |
+| 12      |              4.2 |                  4.2 |                 4.1 |        5.0 |
+| 13, 14  |              6.3 |                  6.3 |                 6.1 |        6.8 |
 
-- **Surfaces 12 to 14** are wider than drawn. At surface 12 the f/4 axial beam needs 4.34 mm. The radius is set to 5.0 mm because the colored section named under Product Identification draws this element at about 6 mm, almost as large as the last lens. With 4.35 mm the corner light would fall from 11% to 6%. The center of the corner beam needs 4.79 mm at surface 13 and 6.25 mm at surface 14.
+- **Surfaces 12 to 14** are wider than drawn. At surface 12 the f/4 axial beam needs 4.34 mm. The radius is set to 5.0 mm because the colored section named under Product Identification draws this element at about 6 mm, almost as large as the last lens. With 4.35 mm the corner light would fall from 11% to 6%. The center of the corner beam needs 4.79 mm at surface 13 and 6.25 mm at surface 14. At the drawn height of 6.3 mm, the last lens would lower the light from 51% to 43% at 39° and from 11% to 3% in the corner. Its two rims are kept equal because the drawings cut its edge square.
 - **Surfaces 10 and 11** almost touch at the rim, as in all three drawings. The two curves use 94% of their air space at a height of 3.98 mm, so `checks.gapSagFrac` is 0.94.
 - **Element focal lengths** are calculated for each element in air.
 - **Focus.** The patent gives the infinity setting only. `focus.closeFocusM` is 10¹⁵ m, which stands for infinity.
 
-At f/4 the rims pass 87% of the axial beam at 14.0°, 72% at 28.0°, 60% at 36.4° and 11% at the 42.0° corner.
+At f/4 the rims pass 87% of the full beam at 14.0°, 72% at 28.0°, 60% at 36.4° and 11% at the 42.0° corner.
 
 ## Product Identification
 
@@ -77,6 +77,14 @@ The link to the production Westrogon 24mm f/4 is probable. The maker, the design
 - Element types, roles, focal lengths, cemented pairs, the patent's groups I and II, the Exakta and M42 mounts and eight iris blades were added.
 - SF15 (Sumita), K10 (Schott) and K-SK18 (Sumita) were assigned to L2, L3 and L8. The catalog values differ from the printed ones by +0.00005, −0.00003 and +0.00004 in nd and by no more than 0.1 in νd.
 - The design focal length is the patent's value at scale, 24 mm. The marketed minimum distance is 0.5 m.
+
+2026-12-25 rim, glass and data review:
+
+- All edge heights were measured again on the three drawings. No clear radius changed. The German readings were added to the table.
+- The glass text now says why the leaded SF15 is used for L2. No glass name changed.
+- The light figures were described as shares of the axial beam. They are shares of the full beam at each field angle. The numbers are unchanged.
+- The measured weight of 436 g was added from the M42 review.
+- The account of the zeissikonveb.de trace now gives its iris position, 0.5 mm ahead of surface 8, and its limit of just over 30°.
 
 ## Remaining Questions
 

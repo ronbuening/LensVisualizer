@@ -5,12 +5,12 @@
 **Patent:** [DE 1,063,826 B](https://patents.google.com/patent/DE1063826B/en) (Auslegeschrift)\
 **Filed:** November 10, 1956\
 **Published:** August 20, 1959\
-**Inventors:** Rudolf Solisch\
+**Inventor:** Rudolf Solisch\
 **Applicant:** Isco Optische Werke GmbH, Göttingen\
 **Title:** Unsymmetrisches photographisches oder kinematographisches Objektiv großer Bildwinkelleistung (asymmetrical photographic or cinematographic lens with a large field of view)\
 **Example details:** the only Zahlenbeispiel, columns 1–2, with one drawing; 1:4, f′ = 100.0, s′ = 152.3, field above 80°. All lengths are scaled by ×0.24 to 24 mm.
 
-The patent describes one lens: eight elements in six groups, a relative aperture of 1:4, a field of more than 80° and a back focus longer than the focal length, intended for reflex cameras. The Westrogon 24mm f/4 that ISCO sold for the Exakta from 1958 has the same outline. A [collector's page on ISCO lenses](https://photobutmore.de/exakta/isco/) lists 8 elements, an 82° field, f/4–22, a 0.5 m minimum distance and an 82 mm filter thread. A [Japanese review of the M42 version](https://spiral-m42.blogspot.com/2013/08/isco-gottingen-westrogon-24mm-f4-m42.html) gives 8 elements in 6 groups, names Solisch as the designer and cites this patent. The [history of retrofocus lenses at zeissikonveb.de](https://zeissikonveb.de/start/objektive/sonstige_objektive/retrofokus.html) calls the patent the direct basis of the Westrogon.
+The patent describes one lens: eight elements in six groups, a relative aperture of 1:4, a field of more than 80° and a back focus longer than the focal length, intended for reflex cameras. The Westrogon 24mm f/4 that ISCO sold for the Exakta from 1958 has the same outline. A [collector's page on ISCO lenses](https://photobutmore.de/exakta/isco/) lists 8 elements, an 82° field, f/4–22, a 0.5 m minimum distance and an 82 mm filter thread. A [Japanese review of the M42 version](https://spiral-m42.blogspot.com/2013/08/isco-gottingen-westrogon-24mm-f4-m42.html) gives 8 elements in 6 groups, eight iris blades and a measured weight of 436 g, names Solisch as the designer and cites this patent. The [history of retrofocus lenses at zeissikonveb.de](https://zeissikonveb.de/start/objektive/sonstige_objektive/retrofokus.html) calls the patent the direct basis of the Westrogon.
 
 The match is probable, not confirmed:
 
@@ -69,18 +69,20 @@ The thick last element provides much of the rear group's positive power and brin
 
 ## Glass Identification
 
-The patent prints nd and νd for "the yellow line of the spectrum" and names no glasses. Three pairs match current catalog rows to within 0.0001 in nd and 0.1 in νd. The other five are left unmatched, and their dispersion is estimated from the printed Abbe number.
+The patent prints nd and νd for "the yellow line of the spectrum" and names no glasses. Three pairs match catalog rows to within 0.0001 in nd and 0.1 in νd. The other five are left unmatched, and their dispersion is estimated from the printed Abbe number.
 
 | Element | nd     | νd   | Catalog match   | Note                                                       |
 | ------- | ------ | ---- | --------------- | ---------------------------------------------------------- |
 | L1      | 1.4989 | 65.2 | none            | low-index crown; BSC3 (Hoya) is 0.0006 lower in nd         |
-| L2      | 1.6989 | 30.1 | SF15 (Sumita)   | dense flint                                                |
+| L2      | 1.6989 | 30.1 | SF15 (Sumita)   | leaded dense flint                                         |
 | L3      | 1.5014 | 56.5 | K10 (Schott)    | crown                                                      |
 | L4      | 1.7387 | 28.2 | none            | dense flint near the SF3 position, 0.0013 lower in nd      |
 | L5      | 1.4707 | 67.2 | none            | low-index crown; H-QK1 (CDGM) is 0.3 lower in νd           |
 | L6      | 1.8069 | 25.5 | none            | dense flint near SF6, 0.0017 higher in nd                  |
 | L7      | 1.7603 | 26.5 | none            | dense flint near SF14, 0.0015 lower in nd                  |
 | L8      | 1.6385 | 55.5 | K-SK18 (Sumita) | dense crown                                                |
+
+SF15 is the older, leaded form of this flint and is used because the patent dates from 1956. Today's lead-free glasses with the same index and Abbe number spread blue light more: their partial dispersion θgF is 0.603, against 0.599 for the leaded glass.
 
 The catalog names supply dispersion curves only. They do not identify the glassmaker or the melts used in production.
 
@@ -109,14 +111,14 @@ The patent text calls the space behind L4 the "Blendenraum" and gives its length
 
 The clear radii are also measured on that drawing. The three rear surfaces from the back of L7 onward are opened slightly beyond it, by 0.8 mm at L7 and 0.5 mm at L8, because the drawn rims stop almost all of the beam to the frame corner. The production lens has eight iris blades and stops from f/4 to f/22.
 
-The corner of the 24 × 36 mm frame lies 42.0° from the axis in the model, 84° in full, against the marketed 82°. The traced distortion stays within 2% (barrel) and returns to zero at the corner. At f/4 the rims pass 87% of the axial beam at 14°, 72% at 28°, 60% at 36° and 11% in the extreme corner. The review of the M42 lens describes only slight fall-off at full aperture, so the production rims were probably larger than those in the patent drawing.
+The corner of the 24 × 36 mm frame lies 42.0° from the axis in the model, 84° in full, against the marketed 82°. The traced distortion stays within 2% (barrel) and returns to zero at the corner. At f/4 the rims pass 87% of the full beam at 14°, 72% at 28°, 60% at 36° and 11% in the extreme corner. The review of the M42 lens describes only slight fall-off at full aperture, so the production rims were probably larger than those in the patent drawing.
 
-The zeissikonveb.de author traced the same table at a slightly larger scale, about 24.8 mm. That account finds the curvature of field acceptable up to about 30° from the axis and a marked loss of sharpness toward the edges beyond it.
+The zeissikonveb.de author traced the same table at a slightly larger scale, about 24.8 mm, with the iris 0.5 mm ahead of L5. That account finds the curvature of field acceptable up to just over 30° from the axis and no sharp image beyond it. It adds that the field grows flatter as the iris moves from L4 toward L5. The model keeps the iris close behind L4, where the US drawing shows it.
 
 ## Sources
 
 - [DE 1,063,826 B](https://patents.google.com/patent/DE1063826B/en), Rudolf Solisch, Isco Optische Werke GmbH, published 1959: prescription, conditions and drawing.
 - [US 2,878,724 A](https://patents.google.com/patent/US2878724A/en), 1959: the same table, with the iris drawn.
 - [ISCO lenses for the Exakta, photobutmore.de](https://photobutmore.de/exakta/isco/): first offered in 1958, 8 elements, 82°, 0.5 m, f/4–22, 82 mm filter, color section.
-- [ISCO-Göttingen Westrogon 24mm f/4 (M42), spiral-m42](https://spiral-m42.blogspot.com/2013/08/isco-gottingen-westrogon-24mm-f4-m42.html): 8 elements in 6 groups, 0.5 m, eight blades, Exakta and M42 versions, section traced from a 1960 flyer. This page dates the lens to 1959.
+- [ISCO-Göttingen Westrogon 24mm f/4 (M42), spiral-m42](https://spiral-m42.blogspot.com/2013/08/isco-gottingen-westrogon-24mm-f4-m42.html): 8 elements in 6 groups, 0.5 m, eight blades, 436 g, Exakta and M42 versions, section traced from a 1960 flyer. This page dates the lens to 1959.
 - [Retrofocus lenses, zeissikonveb.de](https://zeissikonveb.de/start/objektive/sonstige_objektive/retrofokus.html): history of the design and a trace of the patent table.
