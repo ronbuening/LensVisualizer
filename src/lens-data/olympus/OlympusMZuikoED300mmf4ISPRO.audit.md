@@ -1,23 +1,78 @@
-# Olympus M.Zuiko Digital ED300mm f/4 IS PRO — E4 provisional representative
+# OLYMPUS M.ZUIKO DIGITAL ED 300mm f/4 IS PRO — Audit Log
 
-Qualified in the limited scope of the signed infinity and1.4m endpoints. One canonical JSON/TS pair, one product slot, no user delivery or public change. The original17/10 design is associated with production through the numbered PtP E4 assignment, primary OEM topology/material positions and comparative registration, not an assertion of identical factory manufacturing data.
+## Source
 
-Original34-page US10107992B2 facsimile personally received in the verified parent packet. Source pages with printed columns26–27 inspected, including all30 numerical rows, d12/d15 infinity/1.4m values and source291.00mm/f4.08/IH10.82/BF32.89. Standard spherical surfaces only; no invented aspheres or supplier glass. Original inventors YasujiOgata, AkikoNaito, KentoHara. Packet2,456,308bytes/SHA496909885ce5d700a2939b8a67c68e9f72991a8b9e5aaa63826f4029d652539c,16members/15hashes/CRC verified. Raw source payloads included flat and unchanged. Source audit links to interview/launch are parent provenance; no failed public download retried or new raw interview receipt claimed.
+US 10,107,992 B2, _Telephoto Lens and Image Pickup Apparatus Using the Same_, Olympus Corporation. Inventors: Yasuji Ogata, Akiko Naito and Kento Hara. Filed on 1 September 2015 (application 14/842,247), published as US 2016/0109690 A1 on 21 April 2016 and granted on 23 October 2018. Priority: JP 2014-212600 of 17 October 2014, and JP 2015-023900, 2015-023901, 2015-023902 and 2015-023993 of 10 February 2015. [Patent](https://patents.google.com/patent/US10107992B2/en)
 
-Source discrimination: E1/E3/E4 have17powered glass/10air-separated groups. E2/E5 have18/11 andE6 19/11, incompatible with OEM count. Using only first/last powered vertices for global scale,20approximate axes held out give E4.69036px RMS(max1.2), E3 1.39336, E1 1.774. Ninety shared off-axis RGB local-edge samples give E4 1.56674px, E3 1.89962, E1 2.26318. These are bounded local detections±3px around independently observed axes, not blind metrology;1–2px artwork/JPEG uncertainty remains. Three SuperED positions and rearHR/EHR positions agree. E4 is preferred, not uniquely established exact factory glass/radii. All comparison code, observations and original OEM image included.
+Example 4 fills the end of column 26 and most of column 27. Column 22 describes the example, Fig. 2B shows its section, Figs. 5E–5H plot its aberrations and columns 29–30 give its condition values.
 
-Literal optics: computedEFL291.0041749mm vs signed291.00, powered air-equivalentBF32.890978 vs32.89. Explicit signed4mm n1.51633/V64.14 plateS29–30 included once, separate from17powered elements. Literal postplate.8mm retained; best paraxial gap.8030302 gives+3.030µm residual. Source in-air total242.64mm versus physicalfront-film244.00mm reflects plate convention, not another sensor stack. No scaling to retail300mm or refocus.
+The maker's specifications, its section drawing and two Digital Camera Watch articles supply the product facts. [Specifications](https://jp.omsystem.com/product/lens/single/pro/300_4ispro/spec.html) · [Features and section drawing](https://jp.omsystem.com/product/lens/single/pro/300_4ispro/feature.html) · [Announcement, 6 January 2016](https://dc.watch.impress.co.jp/docs/news/737678.html) · [Interview, 19 February 2016](https://dc.watch.impress.co.jp/docs/news/interview_dcm/744033.html)
 
-Source d12 increases20.300→37.137 and d15 decreases23.990→7.153, translating onlyS13–15 focusing triplet+16.837mm imageward. Stop/rear/plate fixed. Signed near1.4m is from image plane: independent conjugate1400.071755mm andbeta−.23744117, consistent with OEM1.4m/.24×. Canonical conjugate keeps literal1400mm image-plane distance, not a tuned plane. NearEFL234.721963mm. Two focus rows are signed; intermediate linear mechanical travel is explicitly inferred, not a retail focus cam.257paraxial positions monotonic in true conjugate. At focus.5, derived object-to-image2472.0967mm andEFL267.39057; old-main label interpolation may differ. Only signed finite row is source-certified. Native MTF correctly unavailable at intermediate focus rather than falsely certifying inferred distances.
+## Transcription Check
 
-Iris: sourceS12 position exact, unsigned radius derived15.2231255mm from infinityf4.08 and held fixed through focus. Native workingN4.08→4.6171; independently measured image sineN4.1599→4.6766. No claim source prescribes finite f-number or a factory moving iris. Clear rims estimated from illustration, then bounded by actual signed sagittae.201focus states×1001radialpoints: positive minair.3000mm, minglass.0100329mm; maxslope39.70deg. Default90%guard, zero runtime trim, no crop/overlap/override. BoundariesR10/11 at21.9893mm andR20/21 at9.7928mm inferred and logged.
+All 152 printed values were read from the page images: radii, spacings, indices, Abbe numbers, the two variable spacings at both distances and the plate. The model agrees with every one. All surfaces are spherical, and nothing is scaled.
 
-Native optics:90cases over9focus positions×5native-format fields×2apertures,17725accepted rays,89clips,6native noBracket. Independent sphere/plane vectorSnell matches every accepted path(maxposition1.75e-13mm); all95rejections independently reach a first clear cap, including6noBracket outside front rim.165/165dense chiefs pass. No unsupported aiming failures hidden. The complete pupil lattice is a passage diagnostic, not photographic illumination. Native M43corner10.82mm retained.
+## First-Order Check
 
-Source optical replay: originalFig5E–H is infinity only. Four independent d-line SA samples, compared relative to the model’s own paraxial plane solely to match graph reference, yield.0003296mmRMS against digitized solid-curve pixels; stroke uncertainty~.0009–.0017mm. Literal image gap remains unchanged. Edge distortion−.32935% matchesFig5G; small opposite-sign local sagittal/meridional shifts agree qualitatively after accounting for+3.030µm baseline. No source finite aberration curve or g/C spectral reproduction invented.
+| Quantity                            |             Patent |       Model |
+| ----------------------------------- | -----------------: | ----------: |
+| Focal length                        |          291.00 mm |  291.004 mm |
+| Aperture                            |             f/4.08 |      f/4.08 |
+| Full field                          |              4.27° |      4.273° |
+| Image height                        |           10.82 mm |    10.82 mm |
+| Back focus, plate as air            |           32.89 mm |   32.888 mm |
+| Length, plate as air                |          242.64 mm |  242.638 mm |
+| Spherical aberration, full aperture | 0.016 mm (Fig. 5E) |    0.016 mm |
+| Distortion at 10.82 mm              |   −0.33% (Fig. 5G) |      −0.33% |
+| Object to image, near state         |              1.4 m | 1,400.07 mm |
 
-Reference-wavelength MTF: all20fields at signed infinity/near endpoints, nominalf4.08 andf8,20/60lp/mm converge(up to64grid). Infinity20/60center.9355/.8072 andedgeS.9361/.8060/M.9254/.7693. Original OEM legend isS20/M20/S60/M60; source dispersion incompleteness prevents an exact photopic comparison. Near wide-open center.6587/.0960, edgeS.7239/.2456/M.7840/.5093. Independently replayed sampled onaxisD80 increases.00150→.02702mm. Independent finite axial rays corroborate that behavior: at1.4m, pupil fractions.25/.5/.75/1 show LSA−.02039/−.07953/−.13376/−.12857mm at the unchanged image plane. This weaker near performance is retained, not optimized away or claimed to be measured retail behavior. A source-associated comparative finite model can be optically faithful without proving the factory near MTF.
+The group focal lengths divided by the focal length agree with the printed condition values: 0.438, −0.163, 0.199, −0.063 and 0.105 for G1 to G5. The axial ray heights of conditions 17 and 18 also agree, at 0.271 and 0.749.
 
-Strict TS, exact canonical JSON/TS identity, source numeric parity and both actual Desktop1440/Compact390 Builder imports/focus endpoints/intermediate/aperture/export/reload pass. Completed serial scoped regression on identicalmain66ab2ce tree passes16files1023tests; receipt reused, no engine code changed. A redundant fresh broad run reported one catalog-wide check failure after55.4s and was interrupted after a prolonged run; it is preserved as incomplete, never claimed as a pass. The same exact catalog check passed in isolation with180s time allowance(1pass/92skipped,153.29s total). No test/code/optical value was changed to obtain that pass. Initial pre-author-metadata QA remains separately identified; final QA matches current canonical bytes. No engine edits or PR1102 focus-label code used.
+## Values Not Printed in the Patent
 
-Duplicate reconciliation:1388currentmain files,23all-open-PR filename/patch inventories including188files inPR957,203availablehistorical archives/24693nativefiles; exact and uniformly scaled forward/reverse nonflat radius fingerprints show no exact match. Room exactpatent query returns zero. Similar historical300f4.5 and75–300 are distinct. Live maker browse retained with crawl freshness. This is bounded available custody, not proof about every inaccessible generic archive. Parent independently verifies private checkpoint before counting or assembling any delivery. All user packages remain held.
+- **Clear radii.** The patent gives none. They were read from Fig. 2B at the scale of its surface vertices, averaging the upper and lower halves, to about 0.15 mm. Each cemented joint carries the smaller member's radius. The figure draws S20 and S21 meeting at their rims, near 10.3 mm.
+- **Air-gap limit at S20–S21.** The clear radii there are 10.2 mm, where the two faces fill 98.0% of the 3.96 mm air gap. The usual limit of 90% would stop both at 9.79 mm and cut the drawn faces short. The limit is therefore set to 0.98 (`gapSagFrac`), and 10.20 mm is the largest radius it admits. The light in the picture is the same with either radius.
+- **Iris.** The position is printed (surface 12). The 15.22 mm radius follows from f/4.08. Fig. 2B draws the tips of the iris at about 15.05 mm.
+- **Image plane.** The printed 0.80 mm behind the plate is kept. The calculated focus lies 0.803 mm behind it, within the rounding of the table.
+- **Focus positions.** The infinity and 1.4 m spacings are printed. The 15 positions between them are calculated for a fixed image plane, with d12 + d15 held at 44.290 mm. The image stays within 0.002 mm of the plane at the calculated positions and within 0.020 mm between them. They are not marked as published. The near state carries the printed 1.4 m as its object distance. The patent does not define where that distance starts, and only the image plane agrees with the printed spacings.
+- **Rear plate.** Surfaces 29–30 (4.00 mm, nd 1.51633, νd 64.14) are assigned to the camera. Column 20 describes a parallel plate that forms a low-pass filter and the cover glass of a sensor, but it does not name these surfaces, so the assignment is inferred.
+- **Glass names.** The patent gives none. Every pair matches one catalog row within 0.00001 in index and 0.02 in Abbe number: S-FSL5, S-LAL59, S-FPL53, S-LAH53, S-TIL1, S-NPH1, S-LAL8, S-LAL14, S-NBH51, S-TIM8 and S-BSL7 (Ohara), and E-FDS1 and PCD4 (Hoya). E-FDS1 also has the printed θgF of 0.639. The C-line and g-line foci calculated with these glasses follow the two broken curves of Fig. 5E within about 0.002 mm at the axis and at full aperture. The text does not name the lines of those curves.
+- **Anomalous dispersion.** L3 and L4 are marked from the patent, which asks for glass with anomalous dispersion in both positions (columns 11 and 14) and lists their νd of 94.93 as meeting conditions 15, 16 and 19. L10 has the same glass values and Olympus's Super ED mark, but the patent does not call it anomalous, so its mark is inferred.
+- **Image circle.** 21.64 mm is twice the printed image height of 10.82 mm.
+
+The surfaces clear one another. The full f/4.08 axial beam passes every clear radius, the format corner is reached at every focus position checked, and the corner receives 85.5% of the light at the center at f/4.08 and infinity, before the natural falloff.
+
+## Product Identification
+
+The link to the production lens is strong. Of the six examples, Examples 1, 3 and 4 have the maker's 17 elements in 10 groups. Fitting 27 surface vertices to Olympus's section with one scale and one offset gives these errors:
+
+| Example |     RMS |   Worst |
+| ------- | ------: | ------: |
+| 4       | 0.15 mm | 0.29 mm |
+| 3       | 0.43 mm | 1.10 mm |
+| 1       | 1.03 mm | 2.10 mm |
+
+One reading of a vertex is uncertain by 0.1–0.2 mm. At the scale of Example 4 the barrel in the drawing measures about 280 mm to the mount and 92 mm across, against the maker's 280 mm and 92.5 mm, so the example is not enlarged to 300 mm. The three Super ED marks fall on L3, L4 and L10, the only elements at νd 94.93. The three HR marks fall on L11, L15 and L17, the only elements at nd 1.92286. The maker's 1.4 m and 0.24× agree with the printed near state, which gives 0.237×. Kento Hara, a named inventor, appears to be the 原 健人 who answers on the optics in the launch interview.
+
+The match is not proof of factory data. Two differences remain:
+
+- The maker marks L12 as E-HR. Example 4 prints nd 1.618 there.
+- Several faces are drawn with another curve. In millimetres, drawn against printed: S8 273 / 220.1, S21 46 / 35.6, S22 58 / 47.7, S20 26 / 23.0, S25 64 / 79.5. The largest effect on the depth of a face at its rim is 0.33 mm, at S25.
+
+The maker's section draws larger glass blanks than Fig. 2B: 13.9 against 11.4 mm at L10, 15.3 against 13.5 mm at L16 and 17.0 against 14.0 mm at the rear of L17. The clear radii follow the patent figure.
+
+## Corrections, 2026-12-24
+
+- The earlier file gave estimated clear radii. They are replaced by the readings from Fig. 2B.
+- The 4 mm plate was drawn as part of the lens. It is now a camera-side plate that is traced but not drawn.
+- Focus had only the two printed states, joined by a straight line. That put the image as much as 4.6 mm off its plane at the marked distances. The 15 calculated positions remove the error.
+- The second group is a cemented pair, L8–L9. An earlier note called it a triplet.
+- The key, subtitle and element descriptions are in the site's usual form. The aperture range, blade count, circular opening, image circle and closest focus are recorded from the sources above.
+
+The printed prescription is unchanged. It has no misprint that affects the model. In the condition table, condition 20 is printed as 0.483. The definition in column 14 gives 56.52 / 107.29 = 0.527, and the printed figure divides by the length of the first group instead. Both lie inside the limits.
+
+## Remaining Questions
+
+- The glass of L12 in the production lens is unknown, because the maker's E-HR mark does not fit the printed index.
+- The patent gives no shift distance for the stabilizing group, so its movement is described but not modelled.
+- The planned Japanese on-sale date of 26 February 2016 comes from a press article published a week earlier. No maker page with the date was found.

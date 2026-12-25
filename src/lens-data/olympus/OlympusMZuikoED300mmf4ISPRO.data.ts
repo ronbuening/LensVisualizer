@@ -1,48 +1,41 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * OLYMPUS M.ZUIKO DIGITAL ED 300mm f/4 IS PRO — US 10,107,992 B2, Example 4.
- * 17 elements / 10 groups, all spherical, in patent millimetres at scale 1.
- * Every radius, spacing, nd and νd is the printed value (columns 26-27).
- * PRODUCT MATCH: Example 4 fits the maker's section drawing with 0.15 mm RMS
- * over 27 vertices (Example 3: 0.43 mm, Example 1: 1.03 mm). Examples 2, 5
- * and 6 have 18 or 19 elements. The printed focal length is 291.00 mm.
- * IMAGE PLANE: the printed 0.80 mm gap behind the plate is kept. The paraxial
- * focus lies 0.803 mm behind it, inside the rounding of the table.
- * REAR PLATE: surfaces 29-30 are the camera's filter and cover glass. They
- * are traced through rearPlates and not drawn.
- * FOCUS: infinity and 1.4 m are printed. The rows between them are calculated
- * for a fixed image plane; only L8-L9 moves, always toward the image.
- * SEMI-DIAMETERS: the patent prints none. Rims are read from Fig. 2B (300
- * dpi, 6.03 px/mm, equal scales along and across the axis). The maker's own
- * section draws larger blanks behind the iris. Each cemented joint carries
- * the smaller member's rim. S20 and S21 stop at 10.2 mm, where the figure
- * brings the two faces together at the rim.
- * STOP: S12 as printed; its radius follows from f/4.08. Fig. 2B draws the
- * iris tips at about 15.1 mm, against 15.22 mm derived.
+ * Olympus M.Zuiko Digital ED 300mm f/4 IS PRO — US 10,107,992 B2, Example 4 (columns 26–27, Figs. 2B and 5E–5H).
+ * Every radius, spacing, index and Abbe number is the printed value in millimetres. Nothing is scaled: the patent's
+ * focal length is 291.00 mm at f/4.08, and 300 mm is the marketed figure. All surfaces are spherical.
+ * Of the patent's six examples, Example 4 fits Olympus's section drawing best: 0.15 mm RMS over 27 surface vertices
+ * (Example 3: 0.43 mm, Example 1: 1.03 mm; Examples 2, 5 and 6 have 18 or 19 elements).
+ * Two differences remain. Olympus marks L12 as its E-HR element, where the example prints nd 1.618, and draws some
+ * faces with a weaker curve, such as the rear of L5.
+ * Focus: the patent prints the infinity and 1.4 m spacings. The 15 positions between them are calculated so that the
+ * image stays on the fixed plane. Only the second group, the cemented pair L8–L9, moves.
+ * Image plane: the printed 0.80 mm behind the plate. The calculated focus lies 0.803 mm behind it.
+ * Rear plate: surfaces 29–30, a 4 mm plate the patent leaves unnamed, are taken as the camera's filter and cover glass.
+ * Clear radii: the patent prints none. They are read from Fig. 2B to about 0.15 mm, and each cemented joint takes the
+ * smaller member's radius. The figure brings S20 and S21 together at their rims, near 10.3 mm. They end at 10.2 mm here,
+ * where the two faces fill 98% of the 3.96 mm air gap.
+ * Iris: at surface 12 as printed. Its 15.22 mm radius is calculated from f/4.08; Fig. 2B draws about 15.05 mm.
+ * The fourth group (L11–L13) moves sideways for stabilization. The patent prints no shift, and none is modelled.
  */
 const LENS_DATA = {
   schema: 2,
-  key: "olympus-mzuiko-digital-ed-300mm-f4-is-pro",
+  key: "olympus-mzuiko-300mm-f4-is-pro",
   maker: "Olympus",
   name: "OLYMPUS M.ZUIKO DIGITAL ED 300mm f/4 IS PRO",
-  subtitle: "US 10,107,992 B2, Example 4 — probable production match",
+  subtitle: "US 10,107,992 B2, Example 4 — Olympus / Ogata, Naito & Hara",
+  visible: true,
 
   catalog: {
     lensMounts: ["micro-four-thirds"],
     imageFormat: "four-thirds",
-    specs: [
-      "17 ELEMENTS / 10 GROUPS",
-      "DESIGN f = 291.00 mm",
-      "DESIGN F/4.08",
-      "2ω = 4.27° (PATENT)",
-      "3 SUPER ED ELEMENTS",
-      "MINIMUM FOCUS 1.4 m",
-    ],
+    imageCircleMm: 21.64,
+    specs: ["17 ELEMENTS / 10 GROUPS", "DESIGN f = 291.00 mm", "DESIGN F/4.08", "ALL SPHERICAL", "3 SUPER ED ELEMENTS"],
     elementCount: 17,
     groupCount: 10,
     focalLengthMm: { marketing: 300, design: 291 },
     fNumber: { marketing: 4, design: 4.08 },
+    closeFocusM: { marketing: 1.4 },
   },
 
   source: {
@@ -51,37 +44,248 @@ const LENS_DATA = {
     patentYear: 2018,
     authors: ["Yasuji Ogata", "Akiko Naito", "Kento Hara"],
     assignees: ["Olympus Corporation"],
+    sdSource: "figure-measured",
   },
 
   elements: [
-    { id: 1, name: "L1", label: "G1 L1", type: "Positive Meniscus", nd: 1.48749, vd: 70.23, indexReference: "d", focalLengthMm: 223.0, glass: "S-FSL5 (OHARA)", role: "Large front singlet that collects the light well ahead of the other elements." },
-    { id: 2, name: "L2", label: "G1 L2", type: "Negative Meniscus", nd: 1.734, vd: 51.47, indexReference: "d", focalLengthMm: -123.8, glass: "S-LAL59 (OHARA)", cemented: "D1", role: "Negative half of the first cemented pair." },
-    { id: 3, name: "L3", label: "G1 L3", type: "Positive Meniscus", nd: 1.43875, vd: 94.93, indexReference: "d", focalLengthMm: 129.6, glass: "S-FPL53 (OHARA)", cemented: "D1", role: "Very low dispersion positive; the maker marks it as a Super ED element." },
-    { id: 4, name: "L4", label: "G1 L4", type: "Biconvex Positive", nd: 1.43875, vd: 94.93, indexReference: "d", focalLengthMm: 97.5, glass: "S-FPL53 (OHARA)", cemented: "D2", role: "Very low dispersion positive; the maker marks it as a Super ED element." },
-    { id: 5, name: "L5", label: "G1 L5", type: "Biconcave Negative", nd: 1.8061, vd: 40.92, indexReference: "d", focalLengthMm: -99.5, glass: "S-LAH53 (OHARA)", cemented: "D2", role: "Negative half of the second cemented pair." },
-    { id: 6, name: "L6", label: "G1 L6", type: "Negative Meniscus", nd: 1.734, vd: 51.47, indexReference: "d", focalLengthMm: -111.2, glass: "S-LAL59 (OHARA)", cemented: "D3", role: "Negative half of the cemented pair ahead of the iris." },
-    { id: 7, name: "L7", label: "G1 L7", type: "Biconvex Positive", nd: 1.54814, vd: 45.79, indexReference: "d", focalLengthMm: 67.3, glass: "S-TIL1 (OHARA)", cemented: "D3", role: "Positive half of the cemented pair ahead of the iris." },
-    { id: 8, name: "L8", label: "G2 L8", type: "Biconvex Positive", nd: 1.8081, vd: 22.76, indexReference: "d", focalLengthMm: 107.8, glass: "S-NPH1 (OHARA)", cemented: "D4", role: "Positive half of the focusing pair." },
-    { id: 9, name: "L9", label: "G2 L9", type: "Biconcave Negative", nd: 1.713, vd: 53.87, indexReference: "d", focalLengthMm: -32.7, glass: "S-LAL8 (OHARA)", cemented: "D4", role: "Negative half of the focusing pair." },
-    { id: 10, name: "L10", label: "G3 L10", type: "Biconvex Positive", nd: 1.43875, vd: 94.93, indexReference: "d", focalLengthMm: 58.0, glass: "S-FPL53 (OHARA)", role: "Fixed positive behind the focusing pair; the maker marks it as a Super ED element." },
-    { id: 11, name: "L11", label: "G4 L11", type: "Biconvex Positive", nd: 1.92286, vd: 20.88, indexReference: "d", focalLengthMm: 51.6, glass: "E-FDS1 (HOYA)", cemented: "D5", role: "Positive half of the cemented pair in the image-stabilizing unit." },
-    { id: 12, name: "L12", label: "G4 L12", type: "Biconcave Negative", nd: 1.618, vd: 63.4, indexReference: "d", focalLengthMm: -26.5, glass: "PCD4 (HOYA)", cemented: "D5", role: "Negative half of the cemented pair in the image-stabilizing unit." },
-    { id: 13, name: "L13", label: "G4 L13", type: "Biconcave Negative", nd: 1.6968, vd: 55.53, indexReference: "d", focalLengthMm: -29.1, glass: "S-LAL14 (OHARA)", role: "Single negative of the image-stabilizing unit." },
-    { id: 14, name: "L14", label: "G5 L14", type: "Biconvex Positive", nd: 1.74951, vd: 35.33, indexReference: "d", focalLengthMm: 23.0, glass: "S-NBH51 (OHARA)", cemented: "D6", role: "Positive half of the first rear pair." },
-    { id: 15, name: "L15", label: "G5 L15", type: "Negative Meniscus", nd: 1.92286, vd: 20.88, indexReference: "d", focalLengthMm: -36.7, glass: "E-FDS1 (HOYA)", cemented: "D6", role: "Negative half of the first rear pair." },
-    { id: 16, name: "L16", label: "G5 L16", type: "Biconvex Positive", nd: 1.59551, vd: 39.24, indexReference: "d", focalLengthMm: 32.2, glass: "S-TIM8 (OHARA)", cemented: "D7", role: "Positive half of the last rear pair." },
-    { id: 17, name: "L17", label: "G5 L17", type: "Negative Meniscus", nd: 1.92286, vd: 20.88, indexReference: "d", focalLengthMm: -75.6, glass: "E-FDS1 (HOYA)", cemented: "D7", role: "Negative half of the last rear pair." },
+    {
+      id: 1,
+      name: "L1",
+      label: "Element 1",
+      type: "Positive Meniscus",
+      nd: 1.48749,
+      vd: 70.23,
+      indexReference: "d",
+      focalLengthMm: 222.99,
+      glass: "S-FSL5 (OHARA)",
+      role: "Large front singlet. It narrows the beam over the 46 mm air space behind it, so every later element can be smaller.",
+    },
+    {
+      id: 2,
+      name: "L2",
+      label: "Element 2",
+      type: "Negative Meniscus",
+      nd: 1.734,
+      vd: 51.47,
+      indexReference: "d",
+      focalLengthMm: -123.84,
+      glass: "S-LAL59 (OHARA)",
+      cemented: "C1",
+      role: "Negative front half of the first cemented pair. It corrects spherical aberration and color left by L1.",
+    },
+    {
+      id: 3,
+      name: "L3",
+      label: "Element 3",
+      type: "Positive Meniscus",
+      nd: 1.43875,
+      vd: 94.93,
+      indexReference: "d",
+      focalLengthMm: 129.59,
+      glass: "S-FPL53 (OHARA)",
+      apd: "patent",
+      apdNote:
+        "The patent asks for low-dispersion glass with anomalous dispersion in this position (conditions 15A and 19). Olympus marks the element Super ED.",
+      cemented: "C1",
+      role: "Very-low-dispersion positive half of the first cemented pair.",
+    },
+    {
+      id: 4,
+      name: "L4",
+      label: "Element 4",
+      type: "Biconvex Positive",
+      nd: 1.43875,
+      vd: 94.93,
+      indexReference: "d",
+      focalLengthMm: 97.51,
+      glass: "S-FPL53 (OHARA)",
+      apd: "patent",
+      apdNote:
+        "The patent asks for low-dispersion glass with anomalous dispersion in this position (conditions 16A and 19). Olympus marks the element Super ED.",
+      cemented: "C2",
+      role: "Very-low-dispersion positive half of the second cemented pair and the strongest positive element ahead of L7.",
+    },
+    {
+      id: 5,
+      name: "L5",
+      label: "Element 5",
+      type: "Biconcave Negative",
+      nd: 1.8061,
+      vd: 40.92,
+      indexReference: "d",
+      focalLengthMm: -99.49,
+      glass: "S-LAH53 (OHARA)",
+      cemented: "C2",
+      role: "High-index negative half of the second cemented pair. It balances the color and spherical aberration of L4.",
+    },
+    {
+      id: 6,
+      name: "L6",
+      label: "Element 6",
+      type: "Negative Meniscus",
+      nd: 1.734,
+      vd: 51.47,
+      indexReference: "d",
+      focalLengthMm: -111.24,
+      glass: "S-LAL59 (OHARA)",
+      cemented: "C3",
+      role: "Negative front half of the cemented pair ahead of the iris.",
+    },
+    {
+      id: 7,
+      name: "L7",
+      label: "Element 7",
+      type: "Biconvex Positive",
+      nd: 1.54814,
+      vd: 45.79,
+      indexReference: "d",
+      focalLengthMm: 67.26,
+      glass: "S-TIL1 (OHARA)",
+      cemented: "C3",
+      role: "Positive half of the pair ahead of the iris. Its higher dispersion helps correct the secondary spectrum that the first two pairs leave.",
+    },
+    {
+      id: 8,
+      name: "L8",
+      label: "Element 8",
+      type: "Biconvex Positive",
+      nd: 1.8081,
+      vd: 22.76,
+      indexReference: "d",
+      focalLengthMm: 107.81,
+      glass: "S-NPH1 (OHARA)",
+      cemented: "C4",
+      role: "Positive half of the focusing pair. Its high dispersion corrects the color of L9.",
+    },
+    {
+      id: 9,
+      name: "L9",
+      label: "Element 9",
+      type: "Biconcave Negative",
+      nd: 1.713,
+      vd: 53.87,
+      indexReference: "d",
+      focalLengthMm: -32.75,
+      glass: "S-LAL8 (OHARA)",
+      cemented: "C4",
+      role: "Thin negative half of the focusing pair. It supplies the power that shifts focus.",
+    },
+    {
+      id: 10,
+      name: "L10",
+      label: "Element 10",
+      type: "Biconvex Positive",
+      nd: 1.43875,
+      vd: 94.93,
+      indexReference: "d",
+      focalLengthMm: 57.99,
+      glass: "S-FPL53 (OHARA)",
+      apd: "inferred",
+      apdNote:
+        "Olympus marks this element Super ED. The patent prints the same index and Abbe number as for L3 and L4 but does not call this glass anomalous.",
+      role: "The whole third group: a fixed positive singlet that converges the beam onto the small stabilizing group.",
+    },
+    {
+      id: 11,
+      name: "L11",
+      label: "Element 11",
+      type: "Biconvex Positive",
+      nd: 1.92286,
+      vd: 20.88,
+      indexReference: "d",
+      focalLengthMm: 51.61,
+      glass: "E-FDS1 (HOYA)",
+      cemented: "C5",
+      role: "High-dispersion positive half of the cemented pair in the stabilizing group. Olympus marks it HR.",
+    },
+    {
+      id: 12,
+      name: "L12",
+      label: "Element 12",
+      type: "Biconcave Negative",
+      nd: 1.618,
+      vd: 63.4,
+      indexReference: "d",
+      focalLengthMm: -26.46,
+      glass: "PCD4 (HOYA)",
+      cemented: "C5",
+      role: "Negative half of the cemented pair in the stabilizing group. Olympus marks this position E-HR, which the printed index of 1.618 does not explain.",
+    },
+    {
+      id: 13,
+      name: "L13",
+      label: "Element 13",
+      type: "Biconcave Negative",
+      nd: 1.6968,
+      vd: 55.53,
+      indexReference: "d",
+      focalLengthMm: -29.12,
+      glass: "S-LAL14 (OHARA)",
+      role: "Negative singlet that shares the power of the stabilizing group with L12.",
+    },
+    {
+      id: 14,
+      name: "L14",
+      label: "Element 14",
+      type: "Biconvex Positive",
+      nd: 1.74951,
+      vd: 35.33,
+      indexReference: "d",
+      focalLengthMm: 23.01,
+      glass: "S-NBH51 (OHARA)",
+      cemented: "C6",
+      role: "Strongest positive element of the lens. It leads the first cemented pair of the rear group.",
+    },
+    {
+      id: 15,
+      name: "L15",
+      label: "Element 15",
+      type: "Negative Meniscus",
+      nd: 1.92286,
+      vd: 20.88,
+      indexReference: "d",
+      focalLengthMm: -36.69,
+      glass: "E-FDS1 (HOYA)",
+      cemented: "C6",
+      role: "Very-high-dispersion negative that corrects lateral color toward the blue. Olympus marks it HR.",
+    },
+    {
+      id: 16,
+      name: "L16",
+      label: "Element 16",
+      type: "Biconvex Positive",
+      nd: 1.59551,
+      vd: 39.24,
+      indexReference: "d",
+      focalLengthMm: 32.23,
+      glass: "S-TIM8 (OHARA)",
+      cemented: "C7",
+      role: "Positive half of the last cemented pair. It shares the rear group's power with L14.",
+    },
+    {
+      id: 17,
+      name: "L17",
+      label: "Element 17",
+      type: "Negative Meniscus",
+      nd: 1.92286,
+      vd: 20.88,
+      indexReference: "d",
+      focalLengthMm: -75.58,
+      glass: "E-FDS1 (HOYA)",
+      cemented: "C7",
+      role: "Second very-high-dispersion negative of the rear group and the last element of the lens. Olympus marks it HR.",
+    },
   ],
 
   surfaces: [
     { label: "1", R: 84.042, d: 10.54, sd: 36.6, medium: 1 },
     { label: "2", R: 355.169, d: 45.98, sd: 36.6 },
     { label: "3", R: 117.315, d: 3.2, sd: 27.5, medium: 2 },
-    { label: "4", R: 50.625, d: 9.17, sd: 26.0, medium: 3 },
-    { label: "5", R: 436.317, d: 1.0, sd: 26.0 },
+    { label: "4", R: 50.625, d: 9.17, sd: 26, medium: 3 },
+    { label: "5", R: 436.317, d: 1, sd: 26 },
     { label: "6", R: 62.921, d: 10.37, sd: 24.8, medium: 4 },
-    { label: "7", R: -126.963, d: 3.06, sd: 24.0, medium: 5 },
-    { label: "8", R: 220.101, d: 23.97, sd: 24.0 },
+    { label: "7", R: -126.963, d: 3.06, sd: 24, medium: 5 },
+    { label: "8", R: 220.101, d: 23.97, sd: 24 },
     { label: "9", R: 77.092, d: 2.61, sd: 18.8, medium: 6 },
     { label: "10", R: 39.084, d: 7.18, sd: 17.9, medium: 7 },
     { label: "11", R: -608.54, d: 3.53, sd: 17.9 },
@@ -98,39 +302,62 @@ const LENS_DATA = {
     { label: "22", R: 47.71, d: 3.28, sd: 10.4 },
     { label: "23", R: 55.325, d: 8.11, sd: 12.2, medium: 14 },
     { label: "24", R: -23.482, d: 1.8, sd: 12.2, medium: 15 },
-    { label: "25", R: -79.458, d: 0.3, sd: 13.0 },
+    { label: "25", R: -79.458, d: 0.3, sd: 13 },
     { label: "26", R: 55.293, d: 8.49, sd: 13.5, medium: 16 },
     { label: "27", R: -27.707, d: 2.3, sd: 13.5, medium: 17 },
-    { label: "28", R: -47.799, d: 29.45, sd: 14.0 },
+    { label: "28", R: -47.799, d: 29.45, sd: 14 },
   ],
 
   focus: {
     closeFocusM: 1.4,
-    keyframes: [0, 0.07, 0.14, 0.21, 0.275, 0.34, 0.405, 0.465, 0.53, 0.59, 0.65, 0.715, 0.775, 0.835, 0.89, 0.95, 1.0],
+    keyframes: [0, 0.07, 0.14, 0.21, 0.275, 0.34, 0.405, 0.465, 0.53, 0.59, 0.65, 0.715, 0.775, 0.835, 0.89, 0.95, 1],
     description:
-      "Internal focus. The cemented pair L8–L9 moves 16.8 mm toward the image from infinity to 1.4 m. The patent prints those two positions. The positions between them are calculated for a fixed image plane.",
+      "Internal focus. The second group, the cemented pair L8–L9, moves 16.84 mm toward the image from infinity to 1.4 m, and everything else stays fixed. The patent prints the spacings at those two distances. The 15 positions between them are calculated so that the image stays on the fixed image plane.",
     conjugates: [
       {
         zoomStation: 0,
         keyframe: 16,
         objectDistanceMm: 1400,
         distanceReference: "image-plane",
-        source: "US 10,107,992 B2, Example 4, Unit separation table, 1.4 m column (d12 37.137, d15 7.153). The prescription focuses at 1400.07 mm from the image.",
+        source:
+          "US 10,107,992 B2, Example 4, Unit separation table (column 27), 1.4 m column: d12 37.137, d15 7.153. The patent does not say where the 1.4 m is measured from. The printed spacings focus at 1400.07 mm from the image plane, which identifies the reference.",
       },
     ],
     published: [16],
   },
 
   gaps: {
-    STO: { label: "d12", values: [[20.3, 21.218, 22.167, 23.149, 24.091, 25.064, 26.07, 27.028, 28.102, 29.126, 30.184, 31.371, 32.506, 33.681, 34.795, 36.053, 37.137]] },
-    "15": { label: "d15", values: [[23.99, 23.072, 22.123, 21.141, 20.199, 19.226, 18.22, 17.262, 16.188, 15.164, 14.106, 12.919, 11.784, 10.609, 9.495, 8.237, 7.153]] },
+    STO: {
+      label: "d12",
+      values: [
+        [
+          20.3, 21.218, 22.167, 23.149, 24.091, 25.064, 26.07, 27.028, 28.102, 29.126, 30.184, 31.371, 32.506, 33.681,
+          34.795, 36.053, 37.137,
+        ],
+      ],
+    },
+    "15": {
+      label: "d15",
+      values: [
+        [
+          23.99, 23.072, 22.123, 21.141, 20.199, 19.226, 18.22, 17.262, 16.188, 15.164, 14.106, 12.919, 11.784, 10.609,
+          9.495, 8.237, 7.153,
+        ],
+      ],
+    },
   },
 
-  aperture: { nominalFNumber: 4.08, fStops: [4.08, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 9 },
+  aperture: {
+    nominalFNumber: 4.08,
+    fStops: [4.08, 5.6, 8, 11, 16, 22],
+    maxFNumber: 22,
+    blades: 9,
+    bladeRoundedness: 1,
+  },
 
   rearPlates: [
     {
-      label: "r29–r30",
+      label: "P",
       thicknessMm: 4,
       nd: 1.51633,
       vd: 64.14,
@@ -143,7 +370,7 @@ const LENS_DATA = {
         owner: "camera",
         basis: "inferred",
         evidence:
-          "The patent says a parallel plate that forms a low-pass filter and the cover glass of an electronic image sensor may stand between the last lens unit and the image plane. It does not name surfaces 29–30, which stand 0.8 mm ahead of the image.",
+          "The patent says that a parallel plate forming a low-pass filter and the cover glass of an electronic image sensor may stand between the last lens unit and the image plane (column 20). It does not name surfaces 29–30, which stand 0.8 mm ahead of the image.",
       },
     },
   ],
@@ -157,20 +384,17 @@ const LENS_DATA = {
     { text: "G5", fromSurface: "23", toSurface: "28" },
   ],
   doublets: [
-    { text: "D1", fromSurface: "3", toSurface: "5" },
-    { text: "D2", fromSurface: "6", toSurface: "8" },
-    { text: "D3", fromSurface: "9", toSurface: "11" },
-    { text: "D4", fromSurface: "13", toSurface: "15" },
-    { text: "D5", fromSurface: "18", toSurface: "20" },
-    { text: "D6", fromSurface: "23", toSurface: "25" },
-    { text: "D7", fromSurface: "26", toSurface: "28" },
+    { text: "C1", fromSurface: "3", toSurface: "5" },
+    { text: "C2", fromSurface: "6", toSurface: "8" },
+    { text: "C3", fromSurface: "9", toSurface: "11" },
+    { text: "C4", fromSurface: "13", toSurface: "15" },
+    { text: "C5", fromSurface: "18", toSurface: "20" },
+    { text: "C6", fromSurface: "23", toSurface: "25" },
+    { text: "C7", fromSurface: "26", toSurface: "28" },
   ],
 
   layout: { scFill: 0.67, yScFill: 0.4 },
-
-  // Fig. 2B brings S20 and S21 together at the rim. At the 10.2 mm rims the
-  // two sags fill 0.980 of the 3.96 mm gap.
-  checks: { gapSagFrac: 0.981 },
+  checks: { gapSagFrac: 0.98 },
 } satisfies LensDataV2Input;
 
 export default LENS_DATA;
