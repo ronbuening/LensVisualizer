@@ -4,7 +4,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Petri EE Auto 35mm f/2.8, the short 35 mm wide angle for the Petri FT EE.
  * Petri's optical data sheet for three wide angles, middle table headed "F No 2.8, f = 35 mm", undated, kept by a
  * former Petri engineer. Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in
- * millimetres.
+ * millimeters.
  * The sheet gives glass names without indices. The nd and νd values come from Ohara's catalog. They give a focal length
  * of 36.0184 mm, a back focus of 37.3751 mm and a front focus of 4.1793 mm, against the printed 36.018, 37.375 and
  * 4.179 mm. BK7 takes the Japanese index 1.51633. The usual 1.5168 misses the printed back focus.

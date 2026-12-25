@@ -14,7 +14,7 @@ publication of 27 August 1980, which was not seen. `source.assignees` is empty b
 
 All 17 radii, 16 thicknesses and air spaces, nine $n_e$ and nine $\nu_e$ values of Table 2 were compared with the page
 images. No differences were found after the uniform scaling. The patent prints the table for f = 1, and every length
-is multiplied by 20.91. The factor is the focal length in millimetres printed on the ray diagram of the production
+is multiplied by 20.91. The factor is the focal length in millimeters printed on the ray diagram of the production
 lens.
 
 The indices are e-line values. All nine pairs lie within 0.0005 in index and 0.4 in Abbe number of an e-line catalog

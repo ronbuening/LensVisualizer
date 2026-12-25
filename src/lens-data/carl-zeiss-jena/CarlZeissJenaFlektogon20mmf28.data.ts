@@ -12,10 +12,10 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Iris: the patent places it in the air space l4 without a distance. It stands at the middle of that space here,
  * close to where the factory section marks it. Its radius follows from f/2.8.
  *
- * Rims: the patent prints none. They are read from the factory's mechanical section of the production lens. `sd` is
- * the edge of the glass, and `clearSd` the opening left by the seat or retaining ring in front of or behind that face.
- * Faces 4, 6 and 13 end before the glass edge, and a flat land continues to it. Face 4 is held 0.16 mm inside its
- * drawn end.
+ * Rims: the patent prints none. `clearSd` is the opening left by the seat or retaining ring at that face, read from the
+ * factory's mechanical section of the production lens. `sd` is the edge of the glass, the mean of that section, the ray
+ * diagram and the V461 section. Faces 4, 6 and 13 end before the glass edge, and a flat land continues to it. Face 4 is
+ * held 0.16 mm inside its end on the ray diagram and the V461 section.
  *
  * Focus: the patent prints the infinity setting only. The near positions are calculated for the whole lens moving
  * forward, down to the maker's 0.20 m.
