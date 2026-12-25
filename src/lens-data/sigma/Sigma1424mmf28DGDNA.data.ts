@@ -479,9 +479,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 14.5, label: "14.50 mm native" },
-      { focalLengthMm: 17.97 },
-      { focalLengthMm: 23.15, label: "23.15 mm native" },
+      { focalLengthMm: 14.5, published: true, label: "14.50 mm native" },
+      { focalLengthMm: 17.97, published: true },
+      { focalLengthMm: 23.15, published: true, label: "23.15 mm native" },
     ],
   },
 
@@ -533,6 +533,8 @@ const LENS_DATA = {
     blades: 11,
     bladeRoundedness: 1,
   },
+
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
 
   groups: [
     { text: "G1", fromSurface: "1A", toSurface: "10" },

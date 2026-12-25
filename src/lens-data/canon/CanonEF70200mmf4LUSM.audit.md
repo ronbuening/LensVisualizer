@@ -235,3 +235,10 @@ No per-lens test file was added. Coordinator-owned full validation and batch del
 - Exact source reinspection: **JP 2000-284174 A, Numerical Example 1**. ¶0056 p. 5 explicitly defines Ni/νi at d; all 16 material pairs appear on p. 6; Fig. 1 is on p. 8. The original definition, selected table and corresponding figure were read in fresh 200 dpi renders; the scanned 70–200 original and embedded figure rasters retain approximately 200 ppi native detail, and render magnification adds no evidence.
 - Removed only the 16 repeated positive d-line citations from the uncertainty-only `indexReferenceNote` field. Their provenance is preserved in the data header and analysis. Every `indexReference: "d"` remains. The previous annotations incorrectly selected `n (source)` / `ν (source)` inspector labels despite the explicit d definition.
 - No actual uncertain-reference or rounding note was removed. Source pairs, genuine partials/line indices, APD, curve identities, R/d/sd, rim fields and all controls remain identical. Four compiled channel indices and sampled state geometry are checked against the frozen baseline; compatible-curve counts are unchanged. Existing source/clearance/production limitations remain; no new historical supplier, melt or chemistry is identified.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP_2000284174_A-2.pdf`, Numerical Example 1, PDF page 6.
+- The source tabulates all three infinity states. The focal lengths match (71.92 / 118.29 / 194.57 mm).
+- The zoom gaps after S8, S15 and S18 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

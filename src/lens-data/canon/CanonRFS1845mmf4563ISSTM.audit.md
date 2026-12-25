@@ -61,3 +61,10 @@ The completed whole-lens shape review remains reused with its actual 2026-10-30 
 | L7 / R14 | 1.53110 / 55.9 | E48R (added) | +0.000060165 | +0.100000 |
 
 Private proof confirms canonical deep equality after excluding only glass labels and the positive bibliographic notes. All retained dispersion channels are exactly equal; source G/nd is exactly equal for every medium. New curve channels and the corrected inspector-label semantics are recorded separately from geometry. Focused formatting/diff checks are run on the nine owned files; full repository gates and reports are coordinator-owned.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2021086024A.pdf`, Numerical Example 2, PDF pages 13-14.
+- The source tabulates all three infinity states. The focal lengths match (18.53 / 30 / 43.65 mm).
+- The zoom gaps after S6, S11, S13 and S15A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -13,6 +13,7 @@ import {
 } from "../../../../../src/components/display/analysis/mtf/mtfOverlay.js";
 import { syntheticMtfResult } from "./mtfFixtures.js";
 import type { MtfSweepSample, MtfResult } from "../../../../../src/types/mtf.js";
+import type { SensorStackSimulation } from "../../../../../src/types/sensorStack.js";
 import { mockTheme } from "../../../../testUtils.js";
 import type { RuntimeLens } from "../../../../../src/types/optics.js";
 import { DEFAULT_MTF_PREFERENCES } from "../../../../../src/utils/state/mtfPreferences.js";
@@ -33,11 +34,8 @@ import {
 import { mtfSweepPointStatus } from "../../../../../src/components/display/analysis/mtf/mtfPresentation.js";
 import { mtfCsv } from "../../../../../src/components/display/analysis/mtf/mtfCsv.js";
 import { buildMtfSvg } from "../../../../../src/components/display/analysis/mtf/mtfExportImage.js";
-import {
-  downloadMtfBlob,
-  mtfPngBlob,
-  snapshotMtfChart,
-} from "../../../../../src/components/display/analysis/mtf/mtfDownload.js";
+import { mtfPngBlob, snapshotMtfChart } from "../../../../../src/components/display/analysis/mtf/mtfDownload.js";
+import { downloadBlob } from "../../../../../src/utils/downloadBlob.js";
 
 const syntheticResult = syntheticMtfResult;
 
@@ -347,6 +345,32 @@ describe("MTF export builders", () => {
     };
     expect(contextFor(syntheticResult(), { lens: sameAperture }).aperture).toBe(
       "selected f/5.6; design wide-open f/4.1",
+    );
+  });
+
+  it("names simulated camera glass, which the source it cites does not list", () => {
+    expect(contextFor(syntheticResult())).not.toHaveProperty("sensor_glass");
+    const sensorStackSimulation: SensorStackSimulation = {
+      profileId: "synthetic-body-v1",
+      profile: {
+        name: "Synthetic body",
+        kind: "measured",
+        layers: [{ role: "coverGlass", thicknessMm: 1.5, nd: 1.5168, vd: 64.2, gapAfterMm: 1 }],
+        sources: ["Synthetic"],
+      },
+      mountId: null,
+      sourceName: "Control & Lens",
+      sourceState: "air",
+      imagePlane: "fixed",
+      sourceGlassMm: 0,
+      glassMm: 1.5,
+      frontGapMm: 10,
+      focusShiftMm: 0.51,
+      imagePlaneShiftMm: 0,
+      droppedConjugates: false,
+    };
+    expect(contextFor(syntheticResult(), { lens: { ...lens, sensorStackSimulation } }).sensor_glass).toBe(
+      "simulated, Synthetic body (synthetic-body-v1, measured); 1.5 mm in 1 layer(s); image plane kept, paraxial focus 0.51 mm from it",
     );
   });
 
@@ -871,7 +895,7 @@ describe("MTF export builders", () => {
       expect(this.isConnected).toBe(true);
       expect(this.download).toBe("control-frequency-2026-11-13.csv");
     });
-    downloadMtfBlob(new Blob(["data"], { type: "text/csv" }), "control-frequency-2026-11-13.csv");
+    downloadBlob(new Blob(["data"], { type: "text/csv" }), "control-frequency-2026-11-13.csv");
     expect(click).toHaveBeenCalledOnce();
     expect(document.querySelector("a[download]")).toBeNull();
     expect(revokeObjectURL).not.toHaveBeenCalled();

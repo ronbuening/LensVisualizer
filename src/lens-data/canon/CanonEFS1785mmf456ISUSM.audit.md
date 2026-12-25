@@ -92,3 +92,11 @@ Selected current close geometries, with Gaussian conjugates and their exact aime
 |            1 |                  0 |                  0.350000000 |           0.350000 | 193 / 193 / 124                   | clear / clear / clear |
 
 The largest sampled relative difference between a positive Gaussian object-to-image conjugate and its distance label is 3776.298921% at zoom 0.875, focus 0.1, aberration control 0: Gaussian 135.670462250 m versus label 3.500000000 m. This is a first-order conjugate/control distinction, not a new production-distance measurement. Nominal infinity controls remain in their separate collimated checks; their small rounding residual is not converted into a finite-source claim.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20060023317A1.pdf`, Numerical Embodiment 1, PDF page 17.
+- The source tabulates all three infinity states. The focal lengths match (17.55 / 35 / 82.48 mm).
+- The zoom gaps after S5, S13, the stop, S20 and S25 match the print at every station.
+- The gap after S30 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

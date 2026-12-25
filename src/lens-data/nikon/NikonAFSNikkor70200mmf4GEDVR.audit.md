@@ -51,3 +51,10 @@ trial passes all sampled interior cells at the design fields. No separate usable
 10.7–11.4 mm for all ten rays. The catalog rims there are 11.3 mm. At S25, 0.5 mm ahead of S26,
 the same rays cross at 10.5–11.3 mm. The curves cannot separate FS from the rim behind it, and an FS near 11 mm would
 pass almost the same light as the present model. S25 stays omitted.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20170315337A1.pdf`, Example 1, PDF page 35.
+- The source tabulates all three infinity states. The focal lengths match (71.4 / 135 / 194 mm).
+- The zoom gaps after S7, S15 and S18 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

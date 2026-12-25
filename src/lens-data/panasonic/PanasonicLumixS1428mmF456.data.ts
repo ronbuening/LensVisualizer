@@ -412,9 +412,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 14.5582, nominalFNumber: 4.13947, label: "Wide" },
-      { focalLengthMm: 19.8039, nominalFNumber: 4.78588 },
-      { focalLengthMm: 26.9273, nominalFNumber: 5.6802, label: "Tele" },
+      { focalLengthMm: 14.5582, nominalFNumber: 4.13947, published: true, label: "Wide" },
+      { focalLengthMm: 19.8039, nominalFNumber: 4.78588, published: true },
+      { focalLengthMm: 26.9273, nominalFNumber: 5.6802, published: true, label: "Tele" },
     ],
   },
 
@@ -473,8 +473,16 @@ const LENS_DATA = {
       gapAfterMm: 1.02728,
       source:
         "US 2024/0192475 A1, Example 1, Table 1 surfaces 30–32 and Table 3A; the printed back-focus differences between zoom stations are carried in d29.",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent describes the plate ahead of the image plane as a low-pass filter, cover glass or similar camera glass.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "8" },

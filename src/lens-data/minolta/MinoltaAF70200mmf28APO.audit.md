@@ -62,3 +62,11 @@ Patent: JP 2004-109559 A, Example 1
   and Sumita coefficient catalogs contain no exact `493836` row, so their explicit Minolta AD/ED labels
   remain unresolved rather than being forced to FCD1 or S-FPL51.
 - Synchronized the L8 analysis text and table. No prescription geometry, APD status, or semi-diameter changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2004109559A.pdf`, Example 1, PDF pages 15-16.
+- The source tabulates all three infinity states. The focal lengths match (71.8 / 105 / 195 mm).
+- The zoom gaps after S9, S18 and S23 match the print at every station.
+- The gap after S35 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

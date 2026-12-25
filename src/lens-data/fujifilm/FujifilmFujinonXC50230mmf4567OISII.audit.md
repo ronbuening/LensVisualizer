@@ -497,3 +497,10 @@ would allow about 7.6 mm on surface 8 and was not in scope. The modeled rear rim
 drawn corner for the same reason. On the page the STO label overlaps the `A` marker of surface 12A, 1.0 mm behind
 the stop, and the L12 label sits on the lower rim of G1; both come from the label layout, not from this file. The
 480-ray and 544-ray samples of the earlier stages were not repeated at the new rims.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US10095009B2.pdf`, Example 6, PDF page 26.
+- The source tabulates all three infinity states. The focal lengths match (51.53 / 107.31 / 223.44 mm).
+- The zoom gaps after S5, S10, S17, S19 and S22 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

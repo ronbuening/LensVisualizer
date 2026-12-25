@@ -394,9 +394,9 @@ const LENS_DATA = {
 
   zoom: {
     stations: [
-      { focalLengthMm: 16.49, nominalFNumber: 2.88, label: "Wide" },
-      { focalLengthMm: 31.51, nominalFNumber: 3.75 },
-      { focalLengthMm: 48.57, nominalFNumber: 4.94, label: "Tele" },
+      { focalLengthMm: 16.49, nominalFNumber: 2.88, published: true, label: "Wide" },
+      { focalLengthMm: 31.51, nominalFNumber: 3.75, published: true },
+      { focalLengthMm: 48.57, nominalFNumber: 4.94, published: true, label: "Tele" },
     ],
     // Inferred iris schedule from the published infinity f-numbers; no source diameters.
   },
@@ -435,6 +435,11 @@ const LENS_DATA = {
   },
 
   aperture: { fStops: [2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 9 },
+
+  sensorStack: {
+    source: "airEquivalent",
+    note: "The source lists plates behind the lens; the last gap holds them as air (t/n).",
+  },
 
   groups: [
     { text: "G1 −", fromSurface: "1", toSurface: "6" },

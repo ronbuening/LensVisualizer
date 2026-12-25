@@ -288,6 +288,7 @@ describe("V2 view", () => {
       "projection",
       "perspectiveControl",
       "rearPlates",
+      "sensorStack",
       "groups",
       "doublets",
       "layout",
@@ -392,6 +393,7 @@ describe("V2 view", () => {
       "gapAfterMm",
       "sd",
       "source",
+      "identity",
     ]);
     expect(keys(zoom.layout)).toEqual(["svgW", "svgH", "scFill", "yScFill", "maxAspectRatio", "lensShiftFrac"]);
     expect(keys(zoom.rays)).toEqual(["rayFractions", "rayLeadFrac", "offAxisFieldFrac", "offAxisFractions"]);

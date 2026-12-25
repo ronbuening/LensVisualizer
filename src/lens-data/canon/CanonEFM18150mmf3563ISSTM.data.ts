@@ -1513,6 +1513,8 @@ const LENS_DATA = {
     maxFNumber: 40,
     blades: 7,
   },
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
+
   groups: [
     {
       text: "B1",

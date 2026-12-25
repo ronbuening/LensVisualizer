@@ -323,9 +323,9 @@ const LENS_DATA = {
      * Exact modeled/patent f-numbers control pupil and stop geometry at each published zoom state.
      */
     stations: [
-      { focalLengthMm: 24.72, nominalFNumber: 4.11, label: "Wide" },
-      { focalLengthMm: 66.67, nominalFNumber: 6.18 },
-      { focalLengthMm: 101.85, nominalFNumber: 7.31, label: "Tele" },
+      { focalLengthMm: 24.72, nominalFNumber: 4.11, published: true, label: "Wide" },
+      { focalLengthMm: 66.67, nominalFNumber: 6.18, published: true },
+      { focalLengthMm: 101.85, nominalFNumber: 7.31, published: true, label: "Tele" },
     ],
   },
 
@@ -403,8 +403,16 @@ const LENS_DATA = {
       glass: "S-BSL7 — qualified coordinate-compatible spectral proxy; supplier and composition unresolved",
       gapAfterMm: 1.12,
       source: "US 2021/0003831 A1, Numerical Example 1 surfaces 26–27",
+      identity: {
+        role: "sensorStack",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent calls the block an optical block corresponding to a filter, a faceplate, a low-pass filter or an infrared-cut filter.",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   groups: [
     { text: "B1 (+)", fromSurface: "1", toSurface: "2" },

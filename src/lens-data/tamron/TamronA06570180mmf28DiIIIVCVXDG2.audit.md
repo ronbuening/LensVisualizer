@@ -504,3 +504,11 @@ Every source medium nd/νd pair was checked directly and retained, with d-line c
 Coverage: 20/21 modeled media, representing 20 physical lens elements. L20r is an additional explicitly sourced bonded resin layer and remains unresolved; no supplier, resin chemistry or cure process is guessed. Rear plate(s) checked separately: 1.51680/64.2. Catalog-compatible spectra are qualified proxies, not production supplier/melt identifications. No catalog tolerance is relaxed.
 
 Verification: focused surface/inferred-beam and image-circle audits, aperture census after added cuts, actual native SVG outlines and render diagnostics over nine zoom/focus states; current-label glass resolver/coordinate compatibility and the shared dispersion/partial-dispersion consistency suites. Full repository gates are recorded by the coordinator at commit time.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2025033505A.pdf`, Numerical Example 1, PDF pages 20-21.
+- The source tabulates all three infinity states. The focal lengths match (72.0664 / 120.0114 / 174.6514 mm).
+- The zoom gaps after S5, S15, S29A and S32 match the print at every station.
+- The close row that each conjugate declares is tabulated in the same table and matches at all three stations.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

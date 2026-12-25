@@ -93,3 +93,10 @@ Added an `unresolved` `source.errata` entry, a header disclosure, and a Section 
 `focus.closeFocusM` 0.29 → 0.29 m, with per-station `closeFocusM` 2.009 / 0.29 m. The close-focus distance now records where the authored close row focuses — its paraxial in-focus object-to-image distance — so the close-focus label and `closeFocusM` agree within 2 %. The old value was up to 592.9 % from that row. No gap, keyframe, published flag or other optical value changed.
 
 - Why the old value differed: wide-end unit focus reaches about 2 m and the tele macro 0.29 m; per-station values record both.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JPA 1976063635-000000.pdf`, Sole example, PDF page 3.
+- The source tabulates both infinity states. The focal lengths match (70 / 205 mm).
+- The zoom gaps after S5, S10 and S13 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

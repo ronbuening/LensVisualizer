@@ -98,3 +98,10 @@ Left open.
   meets, which Fig. 1 does not draw, and the rule gives no ground for choosing between them. A ruling is needed
   before either is applied.
 - The 99 % field coverage at 195 mm is an off-axis clip at the front rim (surface 1), outside the on-axis rule.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JPA 1989039542-000000.pdf`, Example 1, PDF pages 4-5.
+- The source tabulates all three infinity states. The focal lengths match (82 / 140 / 195 mm).
+- The zoom gaps after S7, S14 and S19 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

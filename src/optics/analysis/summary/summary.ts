@@ -64,6 +64,8 @@ export interface OpticalSummaryMetrics {
   rearPlateCount: number;
   /** Summed physical thickness of modeled rear plates in mm (0 when none). */
   rearPlateThicknessMm: number;
+  /** The plates are a simulated camera stack, not the source's. */
+  simulatedSensorStack: boolean;
   opticalPath: "sequential" | "folded";
   cardinalEFLMm: number | null;
   bfdMm: number | null;
@@ -158,6 +160,7 @@ export function computeOpticalSummary(request: AnalysisRequest): OpticalSummaryM
     surfaceCount: L.S.filter((surface) => !surface.synthetic).length,
     rearPlateCount: L.source.rearPlates?.length ?? 0,
     rearPlateThicknessMm: (L.source.rearPlates ?? []).reduce((sum, plate) => sum + plate.thicknessMm, 0),
+    simulatedSensorStack: L.sensorStackSimulation !== undefined,
     opticalPath: folded ? "folded" : "sequential",
     cardinalEFLMm,
     bfdMm: finiteOrNull(cardinals?.distances.bfd.valueMm),

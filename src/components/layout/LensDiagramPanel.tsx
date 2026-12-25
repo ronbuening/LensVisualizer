@@ -29,6 +29,7 @@ import useHeaderHeight from "../hooks/useHeaderHeight.js";
 import useFlashOverlay from "../hooks/useFlashOverlay.js";
 import useSideLayoutDetection from "../hooks/useSideLayoutDetection.js";
 import DiagramHeader from "../controls/DiagramHeader.js";
+import PrescriptionExportDialog from "../display/export/PrescriptionExportDialog.js";
 import PanelErrorBoundary from "../errors/PanelErrorBoundary.js";
 import { useLensCtx, useLensDispatch, usePanelCtx, useSliderCtx } from "../../utils/state/LensContext.js";
 import useMediaQuery from "../../utils/useMediaQuery.js";
@@ -47,13 +48,17 @@ import type { RuntimeLens } from "../../types/optics.js";
 import { foldedHitOrderLabelsForDisplay } from "../../optics/diagramGeometry.js";
 import { isHeavyLensForRayWork } from "../../optics/optics.js";
 import { normalizePanelId, selectedElementKeyForPanel } from "../../types/state.js";
-import { lensSystemKey } from "../../utils/catalog/teleconverterCatalog.js";
+import { lensSystemKey, resolveLensSystemData } from "../../utils/catalog/teleconverterCatalog.js";
+import { simulatedStackIdentity } from "../../utils/catalog/sensorStackCatalog.js";
+import { buildLens } from "../../optics/buildLens.js";
 import { msg } from "../../i18n/viewerMsg.js";
 
 interface LensDiagramPanelProps {
   lensKey: string;
   /** Converter mounted on this panel's lens; ignored when a prebuilt `runtimeLens` is supplied. */
   teleconverterKey?: string | null;
+  /** Sensor-stack selection for this panel; with a prebuilt `runtimeLens` it only identifies the system. */
+  sensorStack?: string | null;
   runtimeLens?: RuntimeLens;
   focusT?: number;
   zoomT?: number;
@@ -81,6 +86,8 @@ interface LensDiagramPanelProps {
   onAnalysisFeed?: (feed: PaneAnalysisFeed | null) => void;
   /** Passed to DiagramHeader; false hides the Flickr search link. */
   showPhotoSearch?: boolean;
+  /** False hides the prescription export link. */
+  showExport?: boolean;
   /** Element highlighted from outside the diagram (the lens builder's hovered card); it wins over hover and selection. */
   highlightElementId?: number | null;
   /** Constant id error reports use in place of the lens key, for a private draft (the lens builder). */
@@ -97,14 +104,15 @@ function LensDiagramPanel(props: LensDiagramPanelProps) {
   const {
     lensKey,
     teleconverterKey = null,
+    sensorStack = null,
     sideLayoutEnabled = false,
     showSliders = true,
     showControls = true,
   } = props;
   const { state } = useLensCtx();
   /* Every lens-keyed reset below (overlays, header height, hover, error boundary) must also fire when a converter
-     is mounted or removed, so they key on the lens-plus-converter system rather than the lens alone. */
-  const systemKey = lensSystemKey(lensKey, teleconverterKey);
+     is mounted or removed or the camera behind the lens changes, so they key on the system rather than the lens. */
+  const systemKey = lensSystemKey(lensKey, teleconverterKey, sensorStack);
   /* Observe layout independently of slider commits. The callback ref also reports replacements after a panel error. */
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   const useSideLayout = useSideLayoutDetection({
@@ -128,6 +136,7 @@ function DiagramPanelContent({
   useSideLayout,
   lensKey,
   teleconverterKey = null,
+  sensorStack = null,
   runtimeLens,
   focusT: focusTProp,
   zoomT: zoomTProp,
@@ -151,6 +160,7 @@ function DiagramPanelContent({
   sharedAnalysisControls = false,
   onAnalysisFeed,
   showPhotoSearch,
+  showExport = true,
   highlightElementId = null,
   telemetryId,
 }: DiagramPanelContentProps) {
@@ -243,8 +253,14 @@ function DiagramPanelContent({
   const selectedElementPanelId = normalizePanelId(panelId);
   const sel = panels[selectedElementKeyForPanel(selectedElementPanelId)];
 
+  /* ── Prescription export: the header gets a stable opener, never slider values ── */
+  const [exportOpen, setExportOpen] = useState(false);
+  const openExport = useCallback(() => setExportOpen(true), []);
+  const closeExport = useCallback(() => setExportOpen(false), []);
+
   useEffect(() => {
     setHov(null);
+    setExportOpen(false);
   }, [systemKey]);
 
   /* ── Lens computation (build, layout, transforms, shapes, aperture) ── */
@@ -284,6 +300,7 @@ function DiagramPanelContent({
   } = useLensComputation({
     lensKey,
     teleconverterKey,
+    sensorStack,
     runtimeLens,
     focusT: requestedFocusT,
     zoomT: requestedZoomT,
@@ -299,6 +316,12 @@ function DiagramPanelContent({
     imageSection: lens.comparing ? "long" : imageSection,
     skipDiagramGeometry: suspended,
   });
+  /* A reader may have put a camera's sensor glass behind the lens. A file must hold what the source publishes. */
+  const exportLens = useMemo(
+    () =>
+      exportOpen && L && simulatedStackIdentity(L) ? buildLens(resolveLensSystemData(lensKey, teleconverterKey)) : L,
+    [exportOpen, L, lensKey, teleconverterKey],
+  );
   const analysisClient = useMemo(
     () =>
       L && typeof Worker !== "undefined"
@@ -725,9 +748,21 @@ function DiagramPanelContent({
                 minHeaderHeight={minHeaderHeight}
                 comparisonDetails={comparisonDetails}
                 showPhotoSearch={showPhotoSearch}
+                onOpenExport={showExport ? openExport : undefined}
               />
             ) : null
           }
+        />
+      ) : null}
+      {exportOpen && exportLens && !suspended ? (
+        <PrescriptionExportDialog
+          L={exportLens}
+          sensorGlassLeftOut={exportLens !== L}
+          theme={t}
+          isWide={isWide}
+          zoomT={zoomT}
+          focusT={focusT}
+          onClose={closeExport}
         />
       ) : null}
     </PanelErrorBoundary>

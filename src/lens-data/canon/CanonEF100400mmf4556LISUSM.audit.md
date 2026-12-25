@@ -131,3 +131,11 @@ propagation. A separate opaque boundary is unverified.
 Wide-open exact traces at -2 mm from vertex after S6 give peak sampled axial / all-field radii of 14.05 /
 14.43 mm. Illustrative circular limits of 14.47 / 15.17 mm reject at most 0.0% / 0.0% of otherwise passing
 off-axis cells on a 24 × 24 pupil grid. The trial radii are sensitivity probes only.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP_2000047107_A.pdf`, Numerical Example 2, PDF page 7.
+- The source tabulates all three infinity states. The focal lengths match (102.68 / 161.53 / 389.19 mm).
+- The zoom gaps after S12, the stop, S21, S29 and S33 match the print at every station.
+- The gap after S6 is the printed spacing plus a constant 2.000 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

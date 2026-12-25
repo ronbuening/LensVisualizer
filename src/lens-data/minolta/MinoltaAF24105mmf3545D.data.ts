@@ -425,17 +425,17 @@ const LENS_DATA = {
       {
         focalLengthMm: 24.71,
         nominalFNumber: 3.6,
-        label: "Wide",
+        published: true, label: "Wide",
       },
       {
         focalLengthMm: 50.0,
         nominalFNumber: 4.1,
-        label: "Mid",
+        published: true, label: "Mid",
       },
       {
         focalLengthMm: 102.5,
         nominalFNumber: 4.6,
-        label: "Tele",
+        published: true, label: "Tele",
       },
     ],
   },

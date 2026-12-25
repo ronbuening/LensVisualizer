@@ -281,7 +281,7 @@ const LENS_DATA = {
   ],
 
   zoom: {
-    stations: [{ focalLengthMm: 24.72, closeFocusM: 0.421 }, { focalLengthMm: 47, closeFocusM: 0.406 }, { focalLengthMm: 67.9, closeFocusM: 0.4 }],
+    stations: [{ focalLengthMm: 24.72, closeFocusM: 0.421, published: true }, { focalLengthMm: 47, closeFocusM: 0.406, published: true }, { focalLengthMm: 67.9, closeFocusM: 0.4, published: true }],
     apertureModel: "from-nominal-fno",
   },
 
@@ -337,6 +337,8 @@ const LENS_DATA = {
   },
 
   aperture: { nominalFNumber: 4.1, fStops: [4.1, 5.6, 8, 11, 16, 22], maxFNumber: 22, blades: 7 },
+
+  sensorStack: { source: "air", note: "The source table lists no cover glass or filter behind the last lens surface." },
 
   groups: [
     { text: "G1", fromSurface: "1", toSurface: "3" },

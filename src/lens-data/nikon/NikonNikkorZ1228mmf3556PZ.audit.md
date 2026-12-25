@@ -191,3 +191,10 @@ analysis already discloses the absent νd column. No glass-data correction was r
 
 Verification: `assertCatalogConsistent()` and fresh per-element `resolveCompatibleGlass` / compatibility checks pass.
 The existing dispersion and glass-resolution-parity suites pass (2 files, 93 tests).
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US-20260056396-A1.pdf`, Example 1, PDF page 29.
+- The source tabulates all three infinity states. The focal lengths match (12.36 / 18 / 27.16 mm).
+- The zoom gaps after S8, S20 and S22 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

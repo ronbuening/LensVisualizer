@@ -38,3 +38,10 @@ The validator accepts the new values, the image-circle floor reports nothing und
 reaches the 10.82 mm corner at all three stations (59.0° / 48.7° / 38.2°) with every rim clear. Surface 9 (L5 front,
 10.2 mm) passes the wide corner chief ray at 9.97 mm and is unchanged, as are surfaces 9–20 and 27–29A. The analysis
 file quotes no departure for 6A, the only changed asphere; its semi-diameter paragraph now names the raised surfaces.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20100194930A1.pdf`, Numerical Example 1, PDF page 29.
+- The source tabulates all three infinity states. The focal lengths match (7.2006 / 9.9053 / 13.6229 mm).
+- The zoom gaps after S10, the stop, S24, S26 and S29A match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

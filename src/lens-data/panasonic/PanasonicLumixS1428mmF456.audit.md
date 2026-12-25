@@ -209,3 +209,12 @@ terminal distance. No separate field aperture is documented.
 The baseline passes 110–392 of 448 wide-open pupil cells at the sampled format corner. Splitting a retained
 air path with an unlimited same-index plane adds zero clipping and zero optical path. Reopen only with
 evidence of an opaque edge.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20240192475A1.pdf`, Numerical Example 1, PDF page 25.
+- The source tabulates all three infinity states. The focal lengths match (14.5582 / 19.8039 / 26.9273 mm).
+- The zoom gaps after S8, S21 and S25 match the print at every station.
+- The gap after S29 is the printed d29 (13.4000 / 19.9157 / 30.3717 mm) with the change in the printed BF (0.02728 /
+  0.03369 / -0.06036 mm) folded in.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

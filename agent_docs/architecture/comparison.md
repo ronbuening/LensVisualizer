@@ -95,12 +95,19 @@ the visible catalog plus those group members; unrelated hidden debug/reference f
 configurations such as TC OUT versus TC IN directly comparable without an ambiguous pane-specific `cfg` query.
 
 Each pane can also carry a detachable teleconverter (`teleconverterKeyA` / `teleconverterKeyB`, URL `a_tc` / `b_tc`).
-`useComparisonMode` builds each pane through `resolveLensSystemData()`, and `ComparisonLayout` reads the converter back
+`useComparisonMode` builds each pane through `resolveCameraSystem()`, and `ComparisonLayout` reads the converter back
 from the built lens so pane identity follows the built system. Both panes may hold the same lens: pressing COMPARE
 with a converter mounted opens lens + converter against the bare lens. Changing a pane's lens clears that pane's
-converter, and a swap carries each converter with its lens. A compare-route lens switch replaces the path and drops
-the query, so `LensViewer` reschedules the URL writer after it; otherwise the other pane's `a_tc` / `b_tc` would be
-missing from the address bar until some unrelated view state changed.
+converter, and a swap carries each converter with its lens.
+
+Each pane also has its own camera glass (`sensorStackA` / `sensorStackB`, URL `a_ss` / `b_ss`), so one lens can be
+compared on two mounts. It follows the same rules: a lens change clears it and a swap carries it. COMPARE with a
+simulated camera opens the simulation against the lens's own source prescription; with a converter mounted too, both
+panes keep the camera, so the converter is the only difference.
+
+A compare-route lens switch or swap replaces the path and query. The panes' converters and cameras travel in that
+navigation, because the debounced URL writer can run before the router applies it and its query would then be lost;
+`LensViewer` also reschedules the writer for the rest of the view state.
 
 ## Analysis Workspace
 

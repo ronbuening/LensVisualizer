@@ -436,3 +436,12 @@ The live page after the edits: labels L1–L20 sit in two rows without overlap a
 L4 at the long end. With surface 7 at 24 mm the rear rim point lies 7.65 mm behind its vertex. At 194 mm the gap to G3 is 8.10 mm and L5's front corner (18.7 mm) lies 6.15 mm behind that vertex, so the L4 bowl reaches 1.5 mm past the plane of L5's corner, outside L5's rim. The surfaces do not touch (1.69 mm axial clearance at 18.7 mm height), and the wrap appears from about 166 mm upward. The drawn blank, with its flat annulus 4.9 mm behind the vertex, would clear L5 by 1.3 mm. This follows from the owner's 24 mm rim and is left as it is; a rear face at or below 21.7 mm would not wrap.
 
 The bevelled corners of L9, L17, L19 and L20 remain, for the reasons given above. The two aspheric marks on L15 print side by side as "AA". The gap label d5 and the cemented-pair label D5 now differ in case only, as in the patent's own gap notation.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2025043459A.pdf`, Numerical Example 1, PDF pages 18-19.
+- The source tabulates all three infinity states. The focal lengths match (72.1 / 118 / 194 mm).
+- The zoom gaps after S5, S7, S10, S12, S26A, S30 and S32 match the print at every station.
+- The gap after S36 is the fixed 29.3510 mm with the 0.0003 mm change in the printed BF folded in.
+- The close row that each conjugate declares is tabulated in the same table and matches at all three stations.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

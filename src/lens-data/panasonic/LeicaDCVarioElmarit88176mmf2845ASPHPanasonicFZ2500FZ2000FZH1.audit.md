@@ -164,3 +164,11 @@ With the rims as stored, the wide curve keeps relative illumination at every fie
 The data header states the direct conic convention, the retained 25A rim and the unresolved RI limitation; the analysis needed no change.
 
 Coordinator follow-up: retain the lens as unresolved for wide-end Rimmer localization; review the high-incidence 14A branch, and the off-axis engine/plot comparison. The source gives no physical clear apertures that isolate an additional correction. No source.errata entry is added because no printed optical value has been shown wrong; the unresolved quantities are modeled aperture and trace interpretation. Existing cement/plate normalization and source-summary caveats remain. Full repository gates and integration remain with the coordinator.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US20180081156A1.pdf`, Numerical Example 1, PDF page 20.
+- The source tabulates all three infinity states. The focal lengths match (9.1401 / 39.1047 / 168.6806 mm).
+- The zoom gaps after S6, S12, the stop, S25A and S29 match the print at every station.
+- The gap after S33 is the file's calculated image distance, not a transcribed row.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

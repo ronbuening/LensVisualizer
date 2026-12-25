@@ -2,12 +2,13 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * US 4,396,255 A, Embodiment 1; a probable match to the Zuiko Auto-S 40mm f/2.
  * Embodiments 1 and 2 both fit the maker's section; neither is established as the factory prescription.
- * All printed lengths are scaled ×40 from f = 1 to 40 mm. Radii, thicknesses, glass pairs and BF are printed;
+ * All printed lengths are scaled ×40 from f = 1 to 40 mm. Radii, thicknesses and glass pairs are printed;
  * helium-d is the assumed spectral reference. All surfaces are spherical, with no cemented interfaces.
  * The stop is inferred at the midpoint of the central gap, z = 14.18 mm; its radius is derived for f/2.
  * Semi-diameters are estimated from Fig. 1 after ×40 scaling, and ray-floor checked.
  * Bevels are excluded from optical caps; the near-touching L4/L5 retain their engine f/2 floors and 0.95 gap budget.
- * The printed-BF image coordinate is 65.48 mm; the paraxial image coordinate is 65.412061 mm.
+ * Image plane re-solved for paraxial focus (LENS_DATA_SPEC Image-Plane Consistency): S12 d 36.72 -> 36.652061 mm
+ * (offset -0.067939 -> 0), track 65.48 -> 65.412061 mm. Fig. 3 plots its d-line paraxial focus on the image plane.
  * Infinity focus only; 1e15 m is a placeholder, not the production lens's 0.3 m close-focus distance.
  */
 const LENS_DATA = {
@@ -224,7 +225,7 @@ const LENS_DATA = {
     {
       "label": "12",
       "R": -33.04,
-      "d": 36.72,
+      "d": 36.652061, // printed 0.918 x 40 = 36.72; re-solved for paraxial focus
       "sd": 13.5
     }
   ],

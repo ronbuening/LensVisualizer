@@ -66,3 +66,11 @@ layer's rim thickness falls from 0.206 mm at 10.6 mm to 0.075 mm at 13.5 mm, and
 ## 2026-11-17 — Aperture slider limit
 
 - `aperture.maxFNumber`: unset (default 16) → 22. `fStops` lists f/22, which the slider cut off at the default 16. No optical value changed.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US7301711.pdf`, Numerical Example 6, PDF page 22.
+- The source tabulates all three infinity states. The focal lengths match (16.48 / 28 / 48.5 mm).
+- The zoom gaps after S5, S21 and S28A match the print at every station.
+- The gap after S15 is the printed spacing less a constant 2.400 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

@@ -137,3 +137,11 @@ The f-numbers do not move, because surface 20 was already outside the stated ray
 - Final full guard: reach 21.32303044 mm at zoom/focus 0/0.05 and field 25.227942°; required margin 0.06422100 mm, actual clearance 0.08396842 mm, no untraced states/errors. A coupled full T1 height of 23.1 mm is rejected: S7→S8 land/cap intrusion 9.432 mm exceeds 8.640 mm allowed across the unchanged 9.600 mm gap. T1 keeps its former caps; no arbitrary partial land or tolerance relaxation is used. L15's continuous S25/S26 caps rise 15.5→18.2 mm, consistent with the taller final element in Figure 3. Other faces have no additional resolved usable end lands; prior G1 and other caps remain.
 - All fifteen source d-line pairs retain compatible coefficient coverage. J-FKH1 is explicitly a loose proxy at 1.49782/82.57 versus 1.50032/81.9; J-PKH1 is 1.51860/69.89 versus 1.52000/70.1. J-LASFH2 νd 46.78 versus 46.6 and S-NSL3 58.9021 versus 59.0 are not source rounding. Actual resolved curves are unchanged. L2's inherited inferred APD badge is now explicitly qualified by the correlated production ED position; the patent supplies no numeric partial-dispersion/extra-line anchors, and none are invented. Supplier, composition and melt identities remain unestablished.
 - Focused surface/full-cut guard, image-circle, aperture (all three f/4.5 stations) and field checks pass. Nine actual SVG zoom/focus states were viewed: connected compound outlines, no automatic trim. Catalog consistency passes. The older 12.6 mm square-rim L12 correction remains intact.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US_4189213_A.pdf`, Example 3, PDF page 11.
+- The source tabulates all three infinity states. The focal lengths match (50 / 122.458 / 295.2 mm).
+- The zoom gaps after S5 and S11 match the print at every station.
+- The gap after S18 is the printed spacing less a constant 2.000 mm.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

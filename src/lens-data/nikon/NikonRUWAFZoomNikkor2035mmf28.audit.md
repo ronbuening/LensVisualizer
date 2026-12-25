@@ -36,3 +36,10 @@ The runtime WTR plane establishes water before S1 even though launch starts in a
 **Cause/action:** partial source reconstruction, plus rear-plate representation migration. No further numerical emendation is justified. Offset **+0.219790 → +0.219790 mm**; row retained as partial pending source-backed resolution of the inferred radii. Existing powered prescription retained explicitly as uncertain; do not tune it to focus.
 
 Validation: focused runtime/paraxial check; full corpus gates at the ten-lens checkpoint.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/US5490012.pdf`, Embodiment 1, PDF page 9.
+- The source tabulates all three infinity states. The focal lengths match (20.6007 / 26.5009 / 34.0012 mm).
+- The zoom gaps after S2, S8 and S18 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

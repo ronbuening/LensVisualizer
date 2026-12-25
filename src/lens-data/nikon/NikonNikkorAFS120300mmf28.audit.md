@@ -177,3 +177,10 @@ beam and are retained.
 - All 25 media retain compatible coefficient coverage and the same selected curves. CaF₂ and ED/APD-family identities remain coordinate/production-correlation inferences; labels no longer assert composition from the index pair. L25's actual source anomalous-dispersion claim/flag is preserved, while its J-SFH5 supplier/niobium identity is not promoted to a patent fact. Other glasses have no invented spectral anchors or partial-dispersion override.
 - Source conventions: d 587.6, C 656.3, F 486.1, g 435.8 nm. Actual L21/L25 θgF = 0.583/0.629 have three-decimal uncertainty ±0.0005. Under engine baseline 0.6438−0.001682ν, central deviations are −0.00241778/+0.02676222; retained rounded dPgF −0.0024/+0.027 recover the source ratios within that precision. Source condition (5) uses its different 0.6558−0.001982ν line, yielding −0.00400478 (printed −0.004); condition (8) gives 0.7070836 (printed 0.71). They are not substituted for the engine baseline. L21/L25 ν values and conversions are unchanged.
 - Focused surface, image-circle, all three stated f/2.91 apertures and field checks pass; catalog consistency passes. Nine actual SVG focus/zoom views show connected compounds and no automatic rim trimming. Source focus is qualitative; existing calculated 2 m endpoint and inferred VR/SR positions retain their qualifications.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2020177057A.pdf`, Example 1, PDF pages 13 and 15.
+- The source tabulates all three infinity states. The focal lengths match (123.6 / 200 / 291 mm).
+- The zoom gaps after S5, S15, S23 and S28 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

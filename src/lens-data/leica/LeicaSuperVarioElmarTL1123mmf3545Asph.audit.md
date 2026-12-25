@@ -92,3 +92,10 @@ least 21.07/14.93/14.66/12.51 mm, which the patent does not support.
 The validator accepts the new value and the image-circle floor still reports nothing undersized. The wide analysis field
 now runs to 53.0° (13.34 mm, 94% of the corner), stopped by the 4A rim; the middle and tele stations still reach 100%.
 The data header and the analysis paragraph on the wide-end real field were updated to match.
+
+## 2026-12-24 — Published zoom stations
+
+- Source read: `patents/JP2016133764A.pdf`, Example 6, PDF page 24.
+- The source tabulates all three infinity states. The focal lengths match (11.3 / 16.822 / 22.347 mm).
+- The zoom gaps after S8, S21A, S25 and S29 match the print at every station.
+- `published: true` is now written on every station; the file gave no answer before. No optical value changed.

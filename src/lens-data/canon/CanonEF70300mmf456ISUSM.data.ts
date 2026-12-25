@@ -298,10 +298,10 @@ const LENS_DATA = {
   zoom: {
     /* (moved from zoomPositions) ── Zoom and focus ── */
     stations: [
-      { focalLengthMm: 72.4, nominalFNumber: 4.1, label: "72.4 mm" },
+      { focalLengthMm: 72.4, nominalFNumber: 4.1, published: true, label: "72.4 mm" },
       // Middle f-number is inferred from the canonical fixed-iris rule, not printed.
-      { focalLengthMm: 134.99, nominalFNumber: 4.811798004 },
-      { focalLengthMm: 290.0, nominalFNumber: 5.9, label: "290 mm" },
+      { focalLengthMm: 134.99, nominalFNumber: 4.811798004, published: true },
+      { focalLengthMm: 290.0, nominalFNumber: 5.9, published: true, label: "290 mm" },
     ],
     apertureModel: "fixed-iris",
     step: 0.004,

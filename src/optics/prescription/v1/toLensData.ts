@@ -105,6 +105,7 @@ export const V1_PRINT_ORDER = {
     "elements",
     "surfaces",
     "rearPlates",
+    "sensorStack",
     "asph",
     "var",
     "varLabels",
@@ -320,6 +321,7 @@ function rearPlateView(plate: CanonicalRearPlate, index: number, view: ViewConte
   out.gapAfterMm = plate.gapAfterMm;
   put(out, "sd", plate.sd);
   put(out, "source", plate.source);
+  put(out, "identity", plate.identity);
   return out as unknown as RearPlateData;
 }
 
@@ -544,6 +546,7 @@ function buildLensView(
   put(out, "perspectiveControl", lens.perspectiveControl);
   put(out, "projection", lens.projection);
   put(out, "opticalPath", lens.opticalPath);
+  put(out, "sensorStack", lens.sensorStack);
   put(out, "imageSurface", lens.imageSurface);
   put(out, "aberrationControl", aberrationControlView(lens, view));
 

@@ -337,8 +337,16 @@ const LENS_DATA = {
       glass: "N-BK7",
       gapAfterMm: 1.0,
       source: "CN 216772097 U, Example 1 surfaces 28–29",
+      identity: {
+        role: "coverGlass",
+        owner: "camera",
+        basis: "stated",
+        evidence:
+          "The patent disposes a protective glass CG between the optical system and the image plane, as necessary (¶0095).",
+      },
     },
   ],
+  sensorStack: { source: "assembly", plates: 1 },
 
   /* ── Group and doublet annotations ── */
   groups: [

@@ -52,6 +52,13 @@ modeled group movement is available. Without modeled focus travel, the disabled 
 Shift/tilt sliders expose independent zero-reset actions through the shared
 `SliderResetButton`, which comparison mode's shared sliders reuse.
 
+`SensorStackControl` in `TopBar` chooses the camera glass behind a pane's lens (`optics-engine.md`, Sensor Stack
+Simulation). It is offered for a lens whose source lists rear plates or that has been reviewed. The button always names
+what is on screen: `SENSOR: SOURCE`, the simulated thickness, a request to choose, or a warning when a choice cannot be
+honoured. The panel shows thickness, layers, the basis of the numbers, assumptions, sources and the focus shift, and
+returns to the source in one click. Waiting for a mount or for a glass is not an error and is not shown as one. Profile
+names, evidence and sources are English data and carry `lang`.
+
 Patent-positions mode is the SLIDERS / PATENT POSITIONS group drawn by `PositionModeToggle` in `BreadcrumbBar`, ahead
 of the search link and theme toggles. Below the wide breakpoint it collapses to one PATENT on/off button so the
 breadcrumb trail keeps its room. It changes how the page's zoom and
