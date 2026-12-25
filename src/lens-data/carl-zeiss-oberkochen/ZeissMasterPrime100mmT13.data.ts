@@ -1,0 +1,218 @@
+import type { LensDataV2Input } from "../../types/lensDataV2.js";
+
+/**
+ * ╔══════════════════════════════════════════════════════════════════════╗
+ * ║ LENS DATA — ARRI/ZEISS Sonnar Master Prime 100mm T1.3 — E4           ║
+ * ║ representative                                                       ║
+ * ╠══════════════════════════════════════════════════════════════════════╣
+ * ║ Exported from Build your own lens. Verify data and provenance.       ║
+ * ╚══════════════════════════════════════════════════════════════════════╝
+ */
+
+const LENS_DATA = {
+  schema: 2,
+  key: "zeiss-master-prime100-t13-us20070236805-e4",
+  maker: "Carl Zeiss (Oberkochen)",
+  name: "ARRI/ZEISS Sonnar Master Prime 100mm T1.3 — E4 representative",
+  subtitle: "Provisional source-associated infinity model; geometric f/1.2, estimated clear rims; no transmission or finite-focus simulation",
+  visible: false,
+
+  catalog: {
+    lensMounts: ["arri-pl"],
+    imageFormat: "super-35-cinema",
+    imageCircleMm: 31.14,
+    specs: [
+      "US20070236805A1 E4 signed BF40.123mm and literal d-line Nd/Vd retained, computed99.794936mm; no nominal100mm forcing.",
+      "Geometric f/1.2 is independently identified by ZEISS designer evidence; T1.3 is a transmission rating, not f/1.3. No transmission model.",
+      "Twelve elements/ten components, S12 even asphere through A14, cemented contacts S16/S21, S14 physical main iris, no source plate.",
+      "OEM Fig31 in V.Blahnik2014 matches signed infinity axial geometry and entrance-pupil registration; representative association, not exact melt/manufacturing identity.",
+      "Clear rims estimated from native designer drawing, exact factory clear apertures not signed; main iris radius inferred from geometric f/1.2.",
+      "Finite beta/EFL values are signed without numerical group gaps. Inferred near travel fails independent pupil-ratio comparison and is excluded.",
+      "Native ANSI Super35 diameter31.14mm; no full-frame coverage or corrected-field claim.",
+      "Nd/Vd only. No invented supplier glass, partial dispersion or broadband/OEM MTF parity.",
+    ],
+    elementCount: 12,
+    groupCount: 10,
+    focalLengthMm: { marketing: 100, design: 99.797 },
+    fNumber: { design: 1.2 },
+  },
+
+  source: {
+    patentNumber: "US 20070236805 A1",
+    example: { label: "Example 4", id: "4" },
+    patentYear: 2007,
+    authors: ["Juergen Klein", "Juergen Noffke", "Dietmar Gaengler"],
+    assignees: ["Carl Zeiss AG"],
+    sdSource: "heuristic",
+  },
+
+  elements: [
+    {
+      id: 1,
+      name: "L1",
+      label: "L1",
+      type: "Spherical lens",
+      nd: 1.54075,
+      vd: 47.23,
+      indexReference: "d",
+      glass: "Signed anonymous source Nd/Vd; no supplier, partial dispersion or production melt identity claimed.",
+    },
+    {
+      id: 2,
+      name: "L2",
+      label: "L2",
+      type: "Spherical lens",
+      nd: 1.61803,
+      vd: 63.33,
+      indexReference: "d",
+      glass: "Signed anonymous source Nd/Vd; no supplier, partial dispersion or production melt identity claimed.",
+    },
+    {
+      id: 3,
+      name: "L3",
+      label: "L3",
+      type: "Spherical lens",
+      nd: 1.43876,
+      vd: 94.99,
+      indexReference: "d",
+      glass: "Signed anonymous source Nd/Vd; no supplier, partial dispersion or production melt identity claimed.",
+    },
+    {
+      id: 4,
+      name: "L4",
+      label: "L4",
+      type: "Spherical lens",
+      nd: 1.80527,
+      vd: 25.42,
+      indexReference: "d",
+      glass: "Signed anonymous source Nd/Vd; no supplier, partial dispersion or production melt identity claimed.",
+    },
+    {
+      id: 5,
+      name: "L5",
+      label: "L5",
+      type: "Spherical lens",
+      nd: 1.75704,
+      vd: 47.82,
+      indexReference: "d",
+      glass: "Signed anonymous source Nd/Vd; no supplier, partial dispersion or production melt identity claimed.",
+    },
+    {
+      id: 6,
+      name: "L6",
+      label: "L6",
+      type: "Aspheric lens",
+      nd: 1.61344,
+      vd: 44.29,
+      indexReference: "d",
+      glass: "Signed anonymous source Nd/Vd; no supplier, partial dispersion or production melt identity claimed.",
+    },
+    {
+      id: 7,
+      name: "L7",
+      label: "L7",
+      type: "Spherical lens",
+      nd: 1.61344,
+      vd: 44.29,
+      indexReference: "d",
+      glass: "Signed anonymous source Nd/Vd; no supplier, partial dispersion or production melt identity claimed.",
+    },
+    {
+      id: 8,
+      name: "L8",
+      label: "L8",
+      type: "Spherical lens",
+      nd: 1.69104,
+      vd: 54.82,
+      indexReference: "d",
+      glass: "Signed anonymous source Nd/Vd; no supplier, partial dispersion or production melt identity claimed.",
+    },
+    {
+      id: 9,
+      name: "L9",
+      label: "L9",
+      type: "Spherical lens",
+      nd: 1.69104,
+      vd: 54.82,
+      indexReference: "d",
+      glass: "Signed anonymous source Nd/Vd; no supplier, partial dispersion or production melt identity claimed.",
+    },
+    {
+      id: 10,
+      name: "L10",
+      label: "L10",
+      type: "Spherical lens",
+      nd: 1.60303,
+      vd: 65.44,
+      indexReference: "d",
+      glass: "Signed anonymous source Nd/Vd; no supplier, partial dispersion or production melt identity claimed.",
+    },
+    {
+      id: 11,
+      name: "L11",
+      label: "L11",
+      type: "Spherical lens",
+      nd: 1.65416,
+      vd: 39.63,
+      indexReference: "d",
+      glass: "Signed anonymous source Nd/Vd; no supplier, partial dispersion or production melt identity claimed.",
+    },
+    {
+      id: 12,
+      name: "L12",
+      label: "L12",
+      type: "Spherical lens",
+      nd: 1.49702,
+      vd: 81.54,
+      indexReference: "d",
+      glass: "Signed anonymous source Nd/Vd; no supplier, partial dispersion or production melt identity claimed.",
+    },
+  ],
+  surfaces: [
+    { label: "2", R: -1883.6, d: 4.7, sd: 45, medium: 1 },
+    { label: "3", R: 101.45, d: 3.14, sd: 44 },
+    { label: "4", R: 127.72, d: 15.68, sd: 44, medium: 2 },
+    { label: "5", R: -281.84, d: 0.2, sd: 44 },
+    { label: "6", R: 66.355, d: 14.78, sd: 42, medium: 3 },
+    { label: "7", R: 202.42, d: 0.1, sd: 41.5 },
+    { label: "8", R: 113.83, d: 4.85, sd: 39, medium: 4 },
+    { label: "9", R: 89.125, d: 14.959, sd: 38 },
+    { label: "10", R: 52.33, d: 14.19, sd: 33.5, medium: 5 },
+    { label: "11", R: 381.29, d: 7.54, sd: 33 },
+    {
+      label: "12",
+      R: -230.02127,
+      d: 2.8,
+      sd: 27.5,
+      medium: 6,
+      asphere: { K: 0, A4: 8.669e-7, A6: 9.23e-11, A8: 2.783e-14, A10: -9.209e-16, A12: 1.576e-18, A14: -8.587e-22 },
+    },
+    { label: "13", R: 29.64, d: 16.343, sd: 23 },
+    { label: "STO", R: "flat", d: 18.938 },
+    { label: "15", R: -27.582, d: 2.97, sd: 24, medium: 7 },
+    { label: "16", R: 285.92, d: 12.52, sd: 25.5, medium: 8 },
+    { label: "17", R: -41.867, d: 0.55, sd: 25.5 },
+    { label: "18", R: 188.36, d: 8.18, sd: 25.5, medium: 9 },
+    { label: "19", R: -76.076, d: 0.1, sd: 25.5 },
+    { label: "20", R: 110.6, d: 10.69, sd: 24, medium: 10 },
+    { label: "21", R: -46.305, d: 2.8, sd: 24, medium: 11 },
+    { label: "22", R: 153.99, d: 1, sd: 23 },
+    { label: "23", R: 73.918, d: 4.22, sd: 22, medium: 12 },
+    { label: "24", R: 158.49, d: 40.123, sd: 21 },
+  ],
+
+  focus: {
+    closeFocusM: 1,
+    description: "Infinity only. Retail1m and signed finite beta/EFL are contextual; no numerical source finite gap schedule. Inferred near diagnostic not enabled.",
+  },
+
+  aperture: { nominalFNumber: 1.2, fStops: [1.2, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+
+  projection: { kind: "rectilinear", fullFieldDeg: 17.79, maxTraceFieldDeg: 8.895 },
+
+  sensorStack: { source: "air", note: "No plate signed or added; no generic sensor stack or compensating plane shift." },
+
+  layout: { scFill: 0.7, yScFill: 0.5 },
+} satisfies LensDataV2Input;
+
+export default LENS_DATA;
