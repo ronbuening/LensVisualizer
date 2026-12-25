@@ -88,7 +88,7 @@ The smc PENTAX-D FA Macro 50mm f/2.8 is a different lens. Its larger section dra
 | Example 2 (mm) | 125.5 | 34.6 | 3.72 | 171.4 | −90.0 |
 | D FA section (mm) | about 216 | 34.9 | 2.97 | about 131 | about −83 |
 
-The spacings of the D FA section differ from the FA section by 0.29 mm RMS, most of all in the rear pair, where the difference is 0.5 mm. Ricoh describes the D FA optics as newly designed. [D FA product page](https://www.ricoh-imaging.co.jp/english/products/lens/k/macro/smcpentax-dfa-macro-50/) · [D FA section drawing](https://www.ricoh-imaging.co.jp/japan/products/lens/img/img-smcpentax-dfa-macro-50_02.gif)
+The spacings of the D FA section differ from the FA section by 0.29 mm RMS, most of all in the rear pair, where the difference is 0.5 mm. Ricoh describes the D FA optics as newly designed. [D FA product page, in Japanese](https://www.ricoh-imaging.co.jp/japan/products/lens/k/macro/smcpentax-dfa-macro-50/) · [D FA section drawing](https://www.ricoh-imaging.co.jp/japan/products/lens/img/img-smcpentax-dfa-macro-50_02.gif)
 
 ## Corrections, 2026-12-25
 

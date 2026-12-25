@@ -53,7 +53,6 @@ const LENS_DATA = {
     patentYear: 2022,
     authors: ["Hiroaki Tanaka"],
     assignees: ["Konica Minolta, Inc."],
-    sdSource: "figure-measured",
   },
 
   elements: [

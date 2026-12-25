@@ -54,7 +54,7 @@ Focal lengths are for each element alone in air. The patent prints the ratios of
 
 nd = 1.69350, νd = 53.2. Glass: S-LAL13 (OHARA catalog equivalent). f = −77.16 mm.
 
-The front lens is convex to the object, with a deep rear face (r2 = 25.41 mm). It turns the wide-angle beams toward the axis and carries the smaller share of the front group's negative power. Olympus's drawing ends the rear face in a flat ring, which the model keeps.
+The front lens is convex to the object, with a deep rear face (r2 = 25.41 mm). It bends the steep wide-angle beams closer to the direction of the axis and carries the smaller share of the front group's negative power. Olympus's drawing ends the rear face in a flat ring, which the model keeps.
 
 ### L2 — Negative Meniscus
 
@@ -98,6 +98,28 @@ nd = 1.51633, νd = 64.2. Glass: S-BSL7 (OHARA catalog equivalent). Plane-parall
 
 The block is 11.5 mm thick and stays 39.0 mm from the film. Olympus built the splitter into the lens and not into the camera, so it is drawn here as part of the lens. The model follows the light that goes straight through to the film. The branch to the autofocus sensor is not modeled.
 
+## Glass Selection
+
+The patent gives an index and an Abbe number for each glass and no names. All eight pairs match a catalog glass on the d line. The named glasses are equivalents, and the original suppliers are unknown.
+
+| Glass | nd | νd | Elements | Role |
+| --- | ---: | ---: | --- | --- |
+| S-LAL13 (OHARA) | 1.69350 | 53.2 | L1 | High-index negative crown |
+| S-LAL9 (OHARA) | 1.69100 | 54.8 | L2, L4 | High-index crown in both groups |
+| S-LAM7 (OHARA) | 1.74950 | 35.3 | L3 | Color correction of the front group |
+| S-LAL7 (OHARA) | 1.65160 | 58.7 | L5 | Positive crown of the rear group |
+| PBH6 (OHARA) | 1.80518 | 25.4 | L6 | Dense flint of the rear group |
+| F3 (SUMITA) | 1.61293 | 37.0 | L7 | Rear positive flint |
+| S-BSL7 (OHARA) | 1.51633 | 64.2 | P | Beam splitter |
+
+L6 and L7 take discontinued lead flints, because the flints of the early 1980s contained lead. The lead-free glasses of today have the same index and Abbe number but bend blue light a little more. Figure 3 confirms the choice for L6. The blue g-line focus then lies within 0.03 mm of the plotted curve on the axis at all three settings.
+
+## Focus Mechanism
+
+Only infinity focus is modeled. The patent prints no close-up spacings and does not say which group focuses. Olympus gives a minimum distance of 0.75 m, and the OM eSIF page describes a rotating helicoid that can be turned by hand or by the built-in motor. Moving the front group alone by about 6 mm would reach 0.75 m at every zoom setting, which is the usual method in this type of zoom, but no source confirms it here.
+
+The autofocus unit sits under the barrel and runs on three AAA batteries. The lens focuses by itself at the press of a button on its side. On the OM-30 (OM-F) the shutter release can also start it. [OM eSIF](https://esif.world-traveller.org/om-sif/lensgroup/35-70mmf4af.htm) · [Olympus OM-F manual, pp. 25–28](https://www.cameramanuals.org/olympus_pdf/olympus_om_f.pdf)
+
 ## Correcting a Zoom for a Glass Block
 
 A thick flat block behind a lens adds no power and does not change the Petzval sum. The patent explains that it does add field curvature of a higher order, in the overcorrected direction, so the outer field no longer balances against the Petzval surface. It also adds other aberrations of its own.
@@ -124,28 +146,6 @@ The example satisfies all ten conditions of the patent. Here fM is the focal len
 | (10) d2/fW | 0.25 to 0.4 | 0.299 |
 
 Conditions (3) to (5) divide the power within the front group: weaker elements are easier to correct, stronger ones make the lens shorter. Condition (6) limits high-order astigmatism at wide angles.
-
-## Glass Selection
-
-The patent gives an index and an Abbe number for each glass and no names. All eight pairs match a catalog glass on the d line. The named glasses are equivalents, and the original suppliers are unknown.
-
-| Glass | nd | νd | Elements | Role |
-| --- | ---: | ---: | --- | --- |
-| S-LAL13 (OHARA) | 1.69350 | 53.2 | L1 | High-index negative crown |
-| S-LAL9 (OHARA) | 1.69100 | 54.8 | L2, L4 | High-index crown in both groups |
-| S-LAM7 (OHARA) | 1.74950 | 35.3 | L3 | Color correction of the front group |
-| S-LAL7 (OHARA) | 1.65160 | 58.7 | L5 | Positive crown of the rear group |
-| PBH6 (OHARA) | 1.80518 | 25.4 | L6 | Dense flint of the rear group |
-| F3 (SUMITA) | 1.61293 | 37.0 | L7 | Rear positive flint |
-| S-BSL7 (OHARA) | 1.51633 | 64.2 | P | Beam splitter |
-
-L6 and L7 take discontinued lead flints, because the flints of the early 1980s contained lead. The lead-free glasses of today have the same index and Abbe number but bend blue light a little more. Figure 3 confirms the choice for L6. The blue g-line focus then lies within 0.03 mm of the plotted curve on the axis at all three settings.
-
-## Focus Mechanism
-
-Only infinity focus is modeled. The patent prints no close-up spacings and does not say which group focuses. Olympus gives a minimum distance of 0.75 m, and the OM eSIF page describes a rotating helicoid that can be turned by hand or by the built-in motor. Moving the front group alone by about 6 mm would reach 0.75 m at every zoom setting, which is the usual method in this type of zoom, but no source confirms it here.
-
-The autofocus unit sits under the barrel and runs on three AAA batteries. The lens focuses by itself at the press of a button on its side. On the OM-30 (OM-F) the shutter release can also start it. [OM eSIF](https://esif.world-traveller.org/om-sif/lensgroup/35-70mmf4af.htm) · [Olympus OM-F manual, pp. 25–28](https://www.cameramanuals.org/olympus_pdf/olympus_om_f.pdf)
 
 ## Model Scope and Limitations
 

@@ -14,7 +14,7 @@ The patent describes one lens: eight elements in six groups, a relative aperture
 
 The match is probable, not confirmed:
 
-1. Maker, designer, date, focal length after scaling, aperture, field and the 8/6 layout all agree.
+1. Maker, designer, date, aperture, field and the 8/6 layout all agree.
 2. An uncredited color section on the collector's page shows the same layout and element shapes. Its front three elements agree with the example to 0.3 mm, but its long central air space is drawn 2 to 5 mm longer, so it cannot confirm the dimensions.
 3. The section in the Japanese review is traced from a 1960 flyer. It has the same layout and is schematic: its element thicknesses and rear curves differ clearly from the table.
 4. No factory prescription is known from the sources used here.
