@@ -121,6 +121,13 @@ export const MOUNT_DETAILS: Record<LensMountId, MountDetails> = {
     description:
       "VEB Kamera- und Kinowerke Dresden showed the Pentina at the 1960 Spring Fair; the cameras probably reached buyers only during 1961, and production ended in 1965. It is a 35 mm single-lens reflex whose Prestor 00 Reflex leaf shutter sits in the body ahead of the mirror, so each interchangeable lens fits in front of the shutter and carries its own diaphragm. Versions include the Pentina FM and the meterless Pentina E.\n\nThe lens fitting is the plug-in bayonet first developed for the Praktina: the lens goes on without being turned in, and collector sources call it a breech-lock bayonet. A plunger from the body sets the aperture by how far it enters the lens, so the lenses have no aperture ring. Their rear groups reach into the shutter opening, which held the Cardinar's rear mount to about 22 mm across. The system stayed at four lenses: the Meyer-Optik Lydith 3.5/30 and Domigor 4/135 and the Carl Zeiss Jena Tessar 2.8/50 and Cardinar 2.8/85, the last made for no other camera. The sources give no flange distance or throat diameter.",
   },
+  "petri-breech-lock": {
+    era: "Petri 35 mm SLRs from about 1960 to 1977",
+    formatNotes: "35 mm film SLR",
+    summary: "Petri's own SLR fitting, in which a ring clamps the lens to the body.",
+    description:
+      "Petri's first SLR, the Penta of 1959, took M42 screw lenses. The Penta V that followed introduced the company's own breech-lock fitting: the lens is set against the body and a ring on the camera is turned to clamp it, so the lens itself does not rotate. The V6, the FT and the FTE kept the fitting, and Petri returned to the M42 screw with the FTX of 1974.\n\nThe C.C. Auto lenses for these cameras stop down automatically. The later EE lenses let the automatic-exposure bodies set the aperture.",
+  },
   "praktica-b": {
     era: "Praktica B 35 mm SLR system",
     formatNotes: "35 mm film",
