@@ -17,7 +17,7 @@ and tighten the thickness tolerance of the cemented pair to 0.03 mm (9 August 19
 
 All thirteen radii, twelve thicknesses and spaces, seven ne / νe pairs and thirteen free diameters were read from the sheet.
 The file agrees with them, apart from the clear radius of the cemented face S8, which is explained below. The thicknesses add up to the printed 48.55 mm. The curvature symbols make S7, S9, S10, S11 and S13
-negative.
+negative. The image circle is the printed Ø43.30 mm.
 
 The second radius needs care: its first decimal is a "1" with a long upstroke, 115.195. The value 115.795 gives element 1 a
 focal length of 72.36 mm and the lens a back focus of 37.862 mm, against the printed 72.51 and 37.93 mm. With 115.195 every
@@ -44,8 +44,9 @@ The sheet also prints f′m 52.00 mm and s′m 37.85 mm. Kröger explains s′m 
 spherical aberration, so it is not used as the paraxial image distance.
 
 Image height reaches the 21.63 mm corner of the 24 × 36 mm frame at 22.9°, half of the printed 46° field. Distortion there is
-−1.73%; Kröger gives −1.72%. Wide-open transmission is 92.7% on the axis, 67.0% at 11.5° and 26.8% at the corner. Kröger
-calculates about 26% at the corner.
+−1.73%; Kröger gives −1.72%. At full aperture the site's light falloff curve gives 67.0% at 11.5° and 26.8% at the corner,
+where Kröger calculates about 26%. On the axis the curve reads 92.7%, because its outermost sample rays lie 0.03 mm outside
+the opening that the rims leave. By area the loss on the axis is about 0.3%.
 
 ## Values Not Printed in the Factory Sheet
 
@@ -59,7 +60,8 @@ calculates about 26% at the corner.
 - **Lands.** The outer lands follow the printed lens diameters 44.5, 35, 29, 30.5, 30.3, 31.8 and 31.2 mm. At S6 and S7 they end
   where the printed facets, 24.5 mm at 60° and 23.5 mm at 45°, cross the plane of the clear edge, at radii of 13.34 and
   12.15 mm. The diagram joins the rims of each element with a straight edge, so the facets of elements 3 and 4 appear as
-  tapers. Lands add no light.
+  tapers. The sheet's 1:1 section draws the curves on to the edge of the glass; the model ends each curve at the clear radius
+  and draws the rest flat. Lands add no light.
 - **Focus.** The whole lens moves, because the section drawing numbers the front and rear lens cells as one part. The back
   focus grows from 37.93 to 46.9044 mm at 0.4 m from the film, where the magnification is −0.172. All six near settings are
   calculated. Between them the image stays within 0.019 mm of the film plane.
@@ -81,9 +83,17 @@ Catalog values are at the e line, given as catalog minus sheet.
 | L5, L6  | LaK75        | LAC13 (Hoya)    | +0.00011 | −0.17 |
 
 LAKL12 and LAC13 supply only the change of index with wavelength. From the e-line focus the paraxial focus moves by +0.062 mm
-at C′, +0.005 mm at F′ and +0.073 mm at g. The chart in DD 214 946 A1 draws the g line about +0.06 mm at this focal length.
-With dispersion estimated from the sheet's two values for these three elements, g would be at +0.060 mm. The chart does not
-separate the two choices.
+at C′, +0.005 mm at F′ and +0.073 mm at g. The chart in DD 214 946 A1 draws the g line at +0.063 mm for this focal length.
+
+- **Lead glass.** The lead-free J-SF10 and S-TIH1 in place of SF10 and SF1 would move g to +0.088 mm, farther from the chart.
+- **LaK elements.** With dispersion estimated from the sheet's two values for these three elements, g would be at +0.060 mm.
+  That is nearer the chart, but the two results differ by only 0.013 mm, little more than the width of the drawn line.
+- **Partial dispersion.** Kröger gives ΔPgF′ as −0.0022 for LaK74n and −0.0029 for LaK75n and does not name the normal line.
+  LAKL12 and LAC13 depart from the normal line used here by −0.005 and −0.007, in line with the small excess at g.
+- **Infrared.** The sheet prints ΔS′A′ = +0.15 without a definition. Read as the focus shift at the A′ line (768 nm), it
+  compares with +0.17 mm in the model.
+- **F′ and C′.** Kröger puts F′ about 0.03 mm ahead of the green focus and C′ about 0.02 mm behind it. The model agrees on the
+  distance between the two, 0.057 mm, but has both behind the green focus.
 
 ## Product Identification
 
@@ -112,9 +122,20 @@ space is printed as 0.033, which gives a focal length of 1.022 instead of 1; 0.0
 - Whole-lens focus to 0.4 m, the outer lands, the cemented pair, the element focal lengths and the f/16 aperture limit were
   added.
 
+2026-12-25 rim, glass and data review:
+
+- All clear and lens diameters were read again from the sheet and stand. The clear radii are now declared as values from the
+  source table.
+- The axial light figure of 92.7% is now explained. It had stood beside the statement that the rims take only a hair off the
+  beam.
+- Element 1 supplies 84% of the positive power ahead of the iris, not nearly all of it. Element 6 is the strongest separate
+  positive element behind the iris, but element 5 in the cemented pair is stronger.
+- The comparison with lead-free glass, the partial dispersions given by Kröger and the infrared focus shift were added.
+
 ## Remaining Questions
 
 - No document of the maker was found for the close distance or for how the lens focuses.
 - The dispersion of LaK74 and LaK75, and of the alternative melts LaK74n, LaK75n and BaF10n, is not available as a curve.
+  For LaK74n and LaK75n only the two partial dispersions above are known.
 - The start of production is open. Thiele's list has the new calculation from April 1984, while Kröger concludes from surviving
   lenses that it was already used in the batch of late 1982.

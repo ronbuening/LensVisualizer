@@ -46,21 +46,21 @@ for each element in air at the e line.
 
 | Element | Form               | Focal length | Optical role                                                              |
 | ------- | ------------------ | -----------: | ------------------------------------------------------------------------- |
-| L1      | Positive meniscus  |    +72.51 mm | Strong front collector with nearly all the positive power of the front.   |
+| L1      | Positive meniscus  |    +72.51 mm | Strong front collector with most of the positive power of the front.      |
 | L2      | Positive meniscus  |   +389.39 mm | Nearly powerless meniscus that bends the converging beam gradually.       |
 | L3      | Negative meniscus  |    −62.95 mm | Dense flint; its deep rear face diverges the beam into the central space. |
 | L4      | Biconcave negative |    −21.19 mm | Strongest element; its deep front face mirrors the rear face of L3.       |
 | L5      | Biconvex positive  |    +34.71 mm | Thick crown partner of L4, with nearly all its power in the rear face.    |
-| L6      | Positive meniscus  |    +54.82 mm | Main converging element of the rear half.                                 |
+| L6      | Positive meniscus  |    +54.82 mm | Strongest separate positive element behind the iris.                      |
 | L7      | Biconvex positive  |   +100.45 mm | Weak rear collector that shares the last convergence with L6.             |
 
 The cemented pair C1 (L4 and L5) has a focal length of −86.96 mm, also as printed. The two deep concave faces on either side
 of the iris, at S6 and S7, supply the negative power that flattens the field. The cemented face has a radius of 3418 mm and
-is flat for practical purposes. It adds almost no power, so its work is colour correction.
+is flat for practical purposes. It adds almost no power, so its work is color correction.
 
 ## Glass Identification and Selection
 
-The sheet lists catalogue values at the green mercury e line (546.1 nm), and the model keeps them as ne and νe. The second
+The sheet lists catalog values at the green mercury e line (546.1 nm), and the model keeps them as ne and νe. The second
 version uses no glass above ne 1.735, where the patent example used for the first version goes up to 1.776.
 
 | Element | Jena glass   |      ne |    νe | Dispersion in the model                     |
@@ -72,10 +72,13 @@ version uses no glass above ne 1.735, where the patent example used for the firs
 | L5, L6  | LaK75        | 1.69649 | 53.29 | Hoya LAC13 curve (1.69660 / 53.12)          |
 | L7      | BaF10        | 1.67341 | 46.89 | Hoya BAF10 catalog curve (1.67340 / 46.90)  |
 
-BaF10, SF10 and SF1 match catalog glasses of the same name. For LaK74 and LaK75 the model keeps the sheet's index and takes
-only the change of index with wavelength from the closest available glass, so the colour of those three elements is an
-approximation. With these curves the blue g-line focus on the axis lies 0.07 mm behind the e-line focus. The aberration chart
-in the designers' patent draws it about 0.06 mm behind at this focal length.
+BaF10, SF10 and SF1 match catalog glasses of the same name. SF10 and SF1 are lead glasses, as Jena's were. Today's lead-free
+versions have the same index and Abbe number but spread violet light more, so the model uses the older leaded ones. For LaK74
+and LaK75 the model keeps the sheet's index and takes only the change of index with wavelength from the closest available
+glass, so the color of those three elements is an approximation.
+
+With these curves the violet g-line focus on the axis lies 0.07 mm behind the e-line focus. The aberration chart in the
+designers' patent draws it about 0.06 mm behind at this focal length. Lead-free SF10 and SF1 would put it 0.09 mm behind.
 
 Ink notes on the sheet allow three newer melts as alternatives: LaK74n, LaK75n and BaF10n. That matters for the lens's
 reputation as thorium-free. According to Kröger, LaK75 is the later name of the older SSK10, which contains a little thorium,
@@ -103,7 +106,7 @@ between infinity and 0.4 m are also calculated.
 The sheet prints two distances from the last lens to the film. The model uses the paraxial one, 37.93 mm, and calculates
 37.933 mm. The other, 37.85 mm, is the averaged setting the designers chose for the finished lens. The reason is spherical
 aberration: rays through the middle zones of the aperture come to focus 0.12 mm closer to the lens than the paraxial rays,
-and rays at the edge focus 0.06 mm farther away. The averaged setting favours the middle zones, so sharpness on the axis
+and rays at the edge focus 0.06 mm farther away. The averaged setting favors the middle zones, so sharpness on the axis
 rises quickly on closing the aperture by one stop.
 [Kröger on the two settings](https://zeissikonveb.de/start/objektive/normalobjektive/prakticar-1-4.html).
 
@@ -112,7 +115,7 @@ printed. Its printed opening at full aperture is 23.01 mm, and a real ray at the
 reaches exactly that height. The aperture ring in Kröger's photograph of the lens ends at f/16, although the sheet's list of
 iris openings continues to f/22.
 
-The clear openings are the sheet's own. From the rear face of L2 to L6 they are less than a tenth of a millimetre wider than
+The clear openings are the sheet's own. From the rear face of L2 to L6 they are less than a tenth of a millimeter wider than
 the axial beam, and they strongly limit the light toward the corners. At full aperture about 27% of the beam reaches the corner of the 24 × 36 mm
 frame, which agrees with Kröger's own calculation of roughly 26%. Barrel distortion in the corner is 1.7%.
 

@@ -3,16 +3,16 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * Carl Zeiss Jena Prakticar 50mm f/1.4, second production version, for the Praktica B bayonet.
  * VEB Carl Zeiss Jena factory optical data sheet, Sach-Nr. 55 04 41:007.25, Variante 23, calculated 1 June 1982.
- * Dimensions are in millimetres at the sheet's original scale. Radius signs follow its curvature symbols.
- * Indices and Abbe numbers are the sheet's catalogue values at the e line (ne / νe).
- * BaF10, SF10 and SF1 use catalogue curves that match the sheet. LaK74 (SK22) and LaK75 keep the sheet's ne and borrow
- * the wavelength dependence of LAKL12 and LAC13.
+ * Dimensions are in millimeters at the sheet's original scale. Radius signs follow its curvature symbols.
+ * Indices and Abbe numbers are the sheet's catalog values at the e line (ne / νe).
+ * BaF10, SF10 and SF1 use catalog curves that match the sheet; SF10 and SF1 are lead glasses, as Jena's were.
+ * LaK74 (SK22) and LaK75 keep the sheet's ne and borrow the wavelength dependence of LAKL12 and LAC13.
  * The iris is at the printed 9.44 + 7.03 mm. Its radius is derived from the design f-number, 1.45.
  * Clear semi-diameters at the air-facing surfaces are half the printed free diameters. The cemented interface opens to
  * the Ø30.3 edge of element 5, because a glass-to-glass face cannot stop light.
  * The outer lands follow the printed lens diameters. At S6 and S7 they end on the printed facets, Ø24.5 at 60° and
  * Ø23.5 at 45°.
- * The image gap at infinity is the printed paraxial back focus of 37.93 mm.
+ * The image gap at infinity is the printed paraxial back focus of 37.93 mm. The image circle is the printed Ø43.30 mm.
  * The sheet gives the infinity setting only. The focus rows move the whole lens to 0.4 m and are calculated.
  */
 const LENS_DATA = {
@@ -37,6 +37,7 @@ const LENS_DATA = {
 
   source: {
     issuer: "VEB Carl Zeiss Jena",
+    sdSource: "source-table",
   },
 
   elements: [
@@ -50,7 +51,7 @@ const LENS_DATA = {
       indexReference: "e",
       focalLengthMm: 72.51,
       glass: "LaK74 (SK22, Jena; spectral proxy LAKL12, Schott; sheet ne 1.68101 / νe 54.74)",
-      role: "Strong front collector; supplies nearly all the positive power ahead of the iris.",
+      role: "Strong front collector; supplies most of the positive power ahead of the iris.",
     },
     {
       id: 2,
@@ -112,7 +113,7 @@ const LENS_DATA = {
       indexReference: "e",
       focalLengthMm: 54.82,
       glass: "LaK75 (Jena; spectral proxy LAC13, Hoya; sheet ne 1.69649 / νe 53.29)",
-      role: "Main converging element of the rear half, shaped concave to the iris.",
+      role: "Strongest separate positive element behind the iris, shaped concave to it.",
     },
     {
       id: 7,
