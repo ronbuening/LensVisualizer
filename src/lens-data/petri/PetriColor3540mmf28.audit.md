@@ -44,7 +44,7 @@ surface). The drawing cannot separate 13.46 from 13.49 mm.
 
 - **Indices and Abbe numbers.** The sheet has glass names only. The nd and νd values are those of Ohara's catalogue for
   LaK14, SF7, LLF2 and LaK09. LaK09 is 1.7340. With LaK9 (1.691) the focal length would be 45.3 mm.
-- **Iris position.** A red dot marks the row boundary between surfaces 4 and 5. The iris is set at the middle of that gap,
+- **Iris position.** A small red mark shows the row boundary between surfaces 4 and 5. The iris is set at the middle of that gap,
   1.605 mm from each surface. The rear edge of element 2 reaches 1.33 mm into the gap. The oblique beams passed by the
   clear diameters are centered 0.7 to 1.0 mm behind surface 4, so the iris belongs as far forward as the glass allows.
 - **Working aperture.** The heading gives F No 2.8 and the last line F No 2.9. The clear diameters pass an axial beam of

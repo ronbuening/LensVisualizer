@@ -102,7 +102,7 @@ The aperture scale of the Color 35 runs from f/2.8 to f/22. The heading of the f
 line below the table gives F No 2.9. The model uses f/2.9, which the printed clear diameters pass without loss.
 [Aperture range](https://www.photoethnography.com/ClassicCameras/PetriColor35.html).
 
-The section drawing shows no iris. A red dot in the margin of the table marks the gap between L2 and L3, the usual place
+The section drawing shows no iris. A small red mark at the left edge of the table shows the gap between L2 and L3, the usual place
 for the iris of a Tessar-type lens. The model puts it in the middle of that 3.21 mm gap, just behind the rear edge of L2.
 
 The sheet gives a clear diameter for every surface and a larger glass diameter for every element. The model stops light

@@ -12,7 +12,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Ø11.66 and Ø12.16, measured on that section, where edge bevels begin. Rays at the air-facing surfaces are limited to the
  * printed effective diameters (有効径). The cemented face opens to the glass edge (Ø13.25), because a glass-to-glass face
  * cannot stop light.
- * The iris position is inferred. A red dot on the sheet marks the gap between surfaces 4 and 5. The iris stands in the middle
+ * The iris position is inferred. A small red mark on the sheet shows the gap between surfaces 4 and 5. The iris stands in the middle
  * of that 3.21 mm gap, just behind the rear edge of element 2.
  * The sheet gives the infinity setting only. The travel of the whole lens is calculated for sharp focus on that film plane
  * at 1.9 m and 1 m.
