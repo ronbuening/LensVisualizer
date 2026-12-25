@@ -3,7 +3,7 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * Petri C.C. Auto 200mm f/4, telephoto for Petri's 35 mm single-lens reflex cameras.
  * Petri's optical data sheet headed "F No 4, f = 200 mm", an undated sheet kept by a former Petri engineer and published
- * on the petri @ wiki archive. Dimensions are in millimetres at the sheet's own scale.
+ * on the petri @ wiki archive. Dimensions are in millimeters at the sheet's own scale.
  * The sheet prints glass names, not indices. The nd and νd values are Ohara catalog values for BK7, BaSF1 and K3.
  * They reproduce the printed focal length (195.083), back focus (50.791) and front focus (320.026) within 0.001 mm.
  * BaSF1 uses the dispersion curve of Ohara's discontinued BAM21, because flints of the period contained lead.

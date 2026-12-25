@@ -32,7 +32,7 @@ within 0.10 mm RMS, 0.15 mm at worst.
 ## Values Not Printed in the Factory Sheet
 
 - **Indices and Abbe numbers.** The sheet has glass names only. The nd and νd values of SK16, F1 and SK4 are those of
-  Ohara's catalogue. The three first-order values confirm the indices.
+  Ohara's catalog. The three first-order values confirm the indices.
 - **Dispersion curves.** SK16 and SK4 use the curves of Ohara's S-BSM16 and BSM4. F1 uses the curve of Sumita's F1, a leaded
   glass like the flints of the period, whose Abbe number differs by 0.05. It places the paraxial g focus 0.08 mm ahead of
   the d focus, where the lead-free S-TIM1 gives 0.06 mm. No color curves are published for this lens.

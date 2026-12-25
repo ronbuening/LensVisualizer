@@ -3,8 +3,8 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
 /**
  * Petri C.C. Auto 135mm f/3.8, triplet long-focus lens for Petri single-lens reflex cameras.
  * Petri's optical data sheet headed "F No 3.8, f = 135 mm", undated, kept by a former Petri engineer.
- * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimetres.
- * The sheet gives glass names without indices. The nd and νd values are those of Ohara's catalogue. They give a focal
+ * Radii, spacings, clear diameters, glass diameters and glass names are the sheet's own, in millimeters.
+ * The sheet gives glass names without indices. The nd and νd values are those of Ohara's catalog. They give a focal
  * length of 134.6874 mm, a back focus of 109.1371 mm and a front focus of 98.4206 mm, against the printed 134.687,
  * 109.137 and 98.420 mm.
  * F1 takes its dispersion curve from a leaded glass, Sumita's F1, because the flints of the period contained lead.

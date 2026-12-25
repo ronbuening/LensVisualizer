@@ -47,7 +47,7 @@ focus.
 
 ## Glass Identification and Selection
 
-The sheet names the glasses without giving indices. The values used here are those of Ohara's glass catalogue. The
+The sheet names the glasses without giving indices. The values used here are those of Ohara's glass catalog. The
 printed focal length, back focus and front focus confirm the indices to 0.001 mm. They do not test the Abbe numbers.
 
 | Element | Glass on the sheet |      nd |   νd | Dispersion curve          |
@@ -60,7 +60,7 @@ The three indices are almost equal. The correction of color rests on the differe
 the two crowns.
 
 Flint glasses of the 1960s contained lead. Their lead-free successors have the same index and Abbe number but refract
-violet light slightly more strongly. L2 therefore uses the dispersion curve of a leaded F1, from Sumita's catalogue. No
+violet light slightly more strongly. L2 therefore uses the dispersion curve of a leaded F1, from Sumita's catalog. No
 color curves are published for this lens.
 
 ## Focus Mechanism
@@ -75,7 +75,7 @@ there is 0.06. These near settings are calculated and are not Petri's figures.
 Neither the sheet nor Petri's lens tables show the iris. The only account of it found is a former Petri engineer's
 recollection, reported on the [petri @ wiki archive](https://w.atwiki.jp/petri/pages/174.html), which places the iris
 behind the third element. The model follows it. The distance of 1 mm behind the last surface is an assumption, and
-moving the iris a few millimetres farther back would change little.
+moving the iris a few millimeters farther back would change little.
 
 The same account mentions a flat protective glass near the mount. The model leaves it out, because the sheet does not
 contain it and Petri counts three elements.
