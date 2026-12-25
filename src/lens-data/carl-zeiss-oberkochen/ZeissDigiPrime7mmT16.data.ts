@@ -1,38 +1,51 @@
 import type { LensDataV2Input } from "../../types/lensDataV2.js";
 
 /**
- * ZEISS DigiPrime 7mm T1.6: US 2003/0189767 A1, Example 5 (Table 5, Fig. 8).
- * 18 elements in 14 groups, all spherical, for 2/3-inch three-chip HD cameras with a color-splitting prism.
+ * Carl Zeiss DigiPrime 7mm T1.6: US 2003/0189767 A1, Example 5 (Table 5, Fig. 8), printed in millimetres and used unscaled.
+ * 18 elements in 14 groups, all spherical, for three-sensor cameras of the 2/3-inch format.
  *
- * Table 5 is copied at scale 1. Its flat air-to-air reference surfaces (1, 10, 18, 19, 26, 39 and 43) carry no glass
- * and no stop, so their distances are added to the neighboring air: 4.092 + 0 + 7 = 11.092 mm behind surface 17,
- * 1.14 + 7.6 = 8.74 mm behind surface 38 and 0.86 + 1 = 1.86 mm behind the prism.
- * The 33 mm and 13.2 mm plates (surfaces 40 to 42) stand for the camera's prism and are kept in rearPlates.
+ * Every radius, thickness, index and Abbe number is as printed. Surface numbers are the patent's. Its flat surfaces 1, 10,
+ * 18, 19, 26, 39 and 43 have air on both sides and are neither glass nor stops, so their distances are added to the
+ * adjacent air: 4.092 + 0 + 7 = 11.092 mm behind surface 17, 1.14 + 7.6 = 8.74 mm behind surface 38 and
+ * 0.86 + 1 = 1.86 mm ahead of the image.
  *
- * Image plane: as printed, 1.86 mm behind the prism. The paraxial d-line focus lies 0.015 mm farther back.
- * Aperture: the patent prints no f-number. f/1.5 is the geometric aperture Zeiss marks on the lens (Distagon 1.5);
- * T1.6 is the transmission rating. The axial beam drawn in Fig. 8 agrees with f/1.5.
- * Focus: the patent prints infinity only and names the focus group (surfaces 10 to 17). Its travel to Zeiss's 0.5 m
- * limit is calculated with the front, the rear group and the image plane fixed: 1.08 mm toward the object.
- * Semi-diameters: measured on Fig. 8 (5.995 px/mm, rotated 0.86 degrees on the page); about 0.2 mm uncertainty.
- * Vertical lands drawn on surfaces 5, 7, 12 and 17 are rim extensions.
+ * Camera glass: surfaces 40 to 42 are the camera's beam splitter prism, listed as straight blocks of 33 mm and 13.2 mm in
+ * contact. They are rear plates here: traced, not drawn, and not counted as elements.
+ * Image plane: as printed, 1.86 mm behind the prism. The paraxial d-line focus lies 0.015 mm farther back; the f/1.5
+ * marginal ray crosses the axis on the printed plane.
+ *
+ * Aperture: the patent prints no f-number. f/1.5 is the geometric aperture in an early DigiPrime data table ("Distagon
+ * 1.5"), and the axial beam drawn in Fig. 8 agrees with it. T1.6 is a transmission rating. The iris (surface 25) is as
+ * printed; its radius is calculated for f/1.5.
+ *
+ * Focus: the patent names surfaces 10 to 17 as the focus group and 0.5 m as the close limit, and prints spacings for
+ * infinity only. The two near rows are calculated so that the paraxial focus lies on the printed image plane: the group
+ * moves toward the object by 0.627 mm at 0.833 m and by 1.183 mm at 0.5 m.
+ *
+ * Clear radii are measured on Fig. 8, to about 0.2 mm. The figure ends the curves of surfaces 5, 7, 12 and 17 short of the
+ * element's edge and continues them as flat lands (about 0.3 mm). Surface 17 is the least certain: 9.4 to 10.4 mm.
+ *
+ * Product: the patent describes a series of six lenses with the focal lengths of the first six DigiPrimes, and Zeiss's own
+ * element and group counts, field angles and apertures agree with the example for each. No Zeiss document names the patent.
  */
-
 const LENS_DATA = {
   schema: 2,
-  key: "zeiss-digiprime-7-t16",
+  key: "carl-zeiss-digiprime-7mm-t16",
   maker: "Carl Zeiss Oberkochen",
   name: "CARL ZEISS DIGIPRIME 7mm T1.6",
-  subtitle: "US 2003/0189767 A1 EXAMPLE 5 — ZEISS / ACHTNER, NOFFKE, GÄNGLER, SCHMIDT, MÖLLER",
+  subtitle: "US 2003/0189767 A1, Example 5 — Carl Zeiss / Achtner, Noffke, Gängler, Schmidt, Möller",
+  visible: true,
 
   catalog: {
     lensMounts: ["b4"],
     imageFormat: "2-3-inch-type",
-    specs: ["18 ELEMENTS / 14 GROUPS", "f ≈ 7.05 mm", "F/1.5 (T1.6)", "2ω ≈ 76.6°", "ALL SPHERICAL"],
+    imageCircleMm: 11,
+    specs: ["18 ELEMENTS / 14 GROUPS", "ALL SPHERICAL", "DESIGN f = 7.05 mm", "GEOMETRIC f/1.5", "76.6° FIELD"],
     elementCount: 18,
     groupCount: 14,
     focalLengthMm: { marketing: 7, design: 7.05 },
-    fNumber: { design: 1.5 },
+    fNumber: { marketing: 1.5, design: 1.5 },
+    closeFocusM: { marketing: 0.5 },
   },
 
   source: {
@@ -52,10 +65,10 @@ const LENS_DATA = {
       type: "Positive Meniscus",
       nd: 1.72007,
       vd: 50.62,
-      focalLengthMm: 299.2,
-      glass: "K-LaK10 (Sumita; close catalog match, supplier not stated)",
+      focalLengthMm: 299.24,
+      glass: "Unmatched (nd 1.72007 / νd 50.62; the nearest catalog rows, LAC10 and K-LaK10, are about 0.3 off in νd)",
       apd: false,
-      role: "Front element of the fixed front group; weak positive",
+      role: "Large, weak positive front element of the fixed front group.",
     },
     {
       id: 2,
@@ -64,11 +77,11 @@ const LENS_DATA = {
       type: "Negative Meniscus",
       nd: 1.49702,
       vd: 81.54,
-      focalLengthMm: -70.4,
-      glass: "S-FPL51 (OHARA; catalog match, supplier not stated)",
+      focalLengthMm: -70.41,
+      glass: "S-FPL51 (OHARA)",
       apd: "patent",
-      apdNote: "The patent identifies the 1.49702 glass as a fluor crown with abnormal dispersion (paragraph 0065).",
-      role: "Strong negative meniscus of the front group",
+      apdNote: "The patent calls its 1.49702 glass a fluor crown with abnormal dispersion (paragraph 0065).",
+      role: "Low-dispersion negative meniscus that starts to turn the wide field toward the axis.",
     },
     {
       id: 3,
@@ -77,10 +90,10 @@ const LENS_DATA = {
       type: "Negative Meniscus",
       nd: 1.80819,
       vd: 22.76,
-      focalLengthMm: -37.2,
-      glass: "S-NPH1 (OHARA; catalog match, supplier not stated)",
+      focalLengthMm: -37.21,
+      glass: "S-NPH1 (OHARA)",
       apd: false,
-      role: "Negative meniscus of the front group",
+      role: "Second negative meniscus of the front group, in dense flint.",
     },
     {
       id: 4,
@@ -89,10 +102,10 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.71743,
       vd: 29.51,
-      focalLengthMm: 41.3,
-      glass: "SF1 (Schott; catalog match, supplier not stated)",
+      focalLengthMm: 41.31,
+      glass: "SF1 (Schott)",
       apd: false,
-      role: "Positive element that closes the front group",
+      role: "Positive flint element that closes the front group.",
     },
     {
       id: 5,
@@ -101,11 +114,11 @@ const LENS_DATA = {
       type: "Negative Meniscus",
       nd: 1.49702,
       vd: 81.54,
-      focalLengthMm: -41.8,
-      glass: "S-FPL51 (OHARA; catalog match, supplier not stated)",
+      focalLengthMm: -41.78,
+      glass: "S-FPL51 (OHARA)",
       apd: "patent",
-      apdNote: "The patent identifies the 1.49702 glass as a fluor crown with abnormal dispersion (paragraph 0065).",
-      role: "First negative element of the focus group",
+      apdNote: "The patent calls its 1.49702 glass a fluor crown with abnormal dispersion (paragraph 0065).",
+      role: "Low-dispersion negative meniscus at the front of the focus group.",
     },
     {
       id: 6,
@@ -114,12 +127,12 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.49702,
       vd: 81.54,
-      focalLengthMm: -36.1,
-      glass: "S-FPL51 (OHARA; catalog match, supplier not stated)",
+      focalLengthMm: -36.07,
+      glass: "S-FPL51 (OHARA)",
       apd: "patent",
-      apdNote: "The patent identifies the 1.49702 glass as a fluor crown with abnormal dispersion (paragraph 0065).",
-      role: "Negative half of the focus group's cemented pair",
-      cemented: "D1",
+      apdNote: "The patent calls its 1.49702 glass a fluor crown with abnormal dispersion (paragraph 0065).",
+      role: "Low-dispersion negative half of the focus group's cemented pair.",
+      cemented: "C1",
     },
     {
       id: 7,
@@ -128,11 +141,11 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.51115,
       vd: 60.41,
-      focalLengthMm: 23.2,
-      glass: "K7 (Sumita; close catalog match, supplier not stated)",
+      focalLengthMm: 23.19,
+      glass: "K7 (Sumita)",
       apd: false,
-      role: "Positive half of the focus group's cemented pair",
-      cemented: "D1",
+      role: "Thick positive half of the focus group's cemented pair.",
+      cemented: "C1",
     },
     {
       id: 8,
@@ -141,11 +154,11 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.49702,
       vd: 81.54,
-      focalLengthMm: -35.3,
-      glass: "S-FPL51 (OHARA; catalog match, supplier not stated)",
+      focalLengthMm: -35.34,
+      glass: "S-FPL51 (OHARA)",
       apd: "patent",
-      apdNote: "The patent identifies the 1.49702 glass as a fluor crown with abnormal dispersion (paragraph 0065).",
-      role: "Negative element that closes the focus group",
+      apdNote: "The patent calls its 1.49702 glass a fluor crown with abnormal dispersion (paragraph 0065).",
+      role: "Low-dispersion negative element that closes the focus group.",
     },
     {
       id: 9,
@@ -154,10 +167,10 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.64774,
       vd: 33.85,
-      focalLengthMm: 43.1,
-      glass: "SF2 (Schott; catalog match, supplier not stated)",
+      focalLengthMm: 43.12,
+      glass: "SF2 (Schott)",
       apd: false,
-      role: "Fixed positive element ahead of the iris",
+      role: "Fixed positive element between the focus group and the iris.",
     },
     {
       id: 10,
@@ -166,11 +179,11 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.80425,
       vd: 46.5,
-      focalLengthMm: -14.7,
-      glass: "N-LASF44 (Schott; catalog match, supplier not stated)",
+      focalLengthMm: -14.75,
+      glass: "N-LASF44 (Schott)",
       apd: false,
-      role: "Negative half of the cemented pair ahead of the iris",
-      cemented: "D2",
+      role: "High-index negative half of the cemented pair ahead of the iris.",
+      cemented: "C2",
     },
     {
       id: 11,
@@ -179,11 +192,11 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.60347,
       vd: 38.03,
-      focalLengthMm: 25.3,
-      glass: "F5 (Schott; catalog match, supplier not stated)",
+      focalLengthMm: 25.28,
+      glass: "F5 (Schott)",
       apd: false,
-      role: "Positive half of the cemented pair ahead of the iris",
-      cemented: "D2",
+      role: "Positive flint half of the cemented pair ahead of the iris.",
+      cemented: "C2",
     },
     {
       id: 12,
@@ -193,10 +206,10 @@ const LENS_DATA = {
       nd: 1.83507,
       vd: 43.13,
       focalLengthMm: -27.1,
-      glass: "TAFD5 (Hoya; close catalog match, supplier not stated)",
+      glass: "TAFD5 (HOYA)",
       apd: false,
-      role: "Negative half of the first cemented pair behind the iris",
-      cemented: "D3",
+      role: "High-index negative half of the first cemented pair behind the iris.",
+      cemented: "C3",
     },
     {
       id: 13,
@@ -205,11 +218,11 @@ const LENS_DATA = {
       type: "Positive Meniscus",
       nd: 1.75528,
       vd: 27.58,
-      focalLengthMm: 38.3,
-      glass: "SF4 (Schott; catalog match, supplier not stated)",
+      focalLengthMm: 38.35,
+      glass: "SF4 (Schott)",
       apd: false,
-      role: "Positive half of the first cemented pair behind the iris",
-      cemented: "D3",
+      role: "Thick positive flint half of the first cemented pair behind the iris.",
+      cemented: "C3",
     },
     {
       id: 14,
@@ -218,10 +231,10 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.48751,
       vd: 70.4,
-      focalLengthMm: 43.2,
-      glass: "N-FK5 (Schott; catalog match, supplier not stated)",
+      focalLengthMm: 43.19,
+      glass: "N-FK5 (Schott)",
       apd: false,
-      role: "Positive element of the rear group",
+      role: "Positive crown element between the two rear cemented pairs.",
     },
     {
       id: 15,
@@ -230,11 +243,11 @@ const LENS_DATA = {
       type: "Biconcave Negative",
       nd: 1.80106,
       vd: 34.97,
-      focalLengthMm: -31.7,
-      glass: "S-LAM66 (OHARA; catalog match, supplier not stated)",
+      focalLengthMm: -31.69,
+      glass: "S-LAM66 (OHARA)",
       apd: false,
-      role: "Negative half of the second cemented pair behind the iris",
-      cemented: "D4",
+      role: "Negative half of the second cemented pair behind the iris.",
+      cemented: "C4",
     },
     {
       id: 16,
@@ -243,12 +256,12 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.49702,
       vd: 81.54,
-      focalLengthMm: 43.6,
-      glass: "S-FPL51 (OHARA; catalog match, supplier not stated)",
+      focalLengthMm: 43.57,
+      glass: "S-FPL51 (OHARA)",
       apd: "patent",
-      apdNote: "The patent identifies the 1.49702 glass as a fluor crown with abnormal dispersion (paragraph 0065).",
-      role: "Positive half of the second cemented pair behind the iris",
-      cemented: "D4",
+      apdNote: "The patent calls its 1.49702 glass a fluor crown with abnormal dispersion (paragraph 0065).",
+      role: "Low-dispersion positive half of the second cemented pair behind the iris.",
+      cemented: "C4",
     },
     {
       id: 17,
@@ -257,11 +270,11 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.49702,
       vd: 81.54,
-      focalLengthMm: 78.1,
-      glass: "S-FPL51 (OHARA; catalog match, supplier not stated)",
+      focalLengthMm: 78.11,
+      glass: "S-FPL51 (OHARA)",
       apd: "patent",
-      apdNote: "The patent identifies the 1.49702 glass as a fluor crown with abnormal dispersion (paragraph 0065).",
-      role: "First of the two single positive elements at the image end",
+      apdNote: "The patent calls its 1.49702 glass a fluor crown with abnormal dispersion (paragraph 0065).",
+      role: "First of the two single positive elements at the image end, in low-dispersion glass.",
     },
     {
       id: 18,
@@ -270,11 +283,11 @@ const LENS_DATA = {
       type: "Biconvex Positive",
       nd: 1.49702,
       vd: 81.54,
-      focalLengthMm: 72.6,
-      glass: "S-FPL51 (OHARA; catalog match, supplier not stated)",
+      focalLengthMm: 72.57,
+      glass: "S-FPL51 (OHARA)",
       apd: "patent",
-      apdNote: "The patent identifies the 1.49702 glass as a fluor crown with abnormal dispersion (paragraph 0065).",
-      role: "Last of the two single positive elements at the image end",
+      apdNote: "The patent calls its 1.49702 glass a fluor crown with abnormal dispersion (paragraph 0065).",
+      role: "Last element: the second single positive lens at the image end, in low-dispersion glass.",
     },
   ],
 
@@ -316,17 +329,19 @@ const LENS_DATA = {
 
   focus: {
     closeFocusM: 0.5,
-    keyframes: [0, 1],
+    keyframes: [0, 0.6, 1],
     description:
-      "Internal focus: the group of four elements behind the front group (surfaces 11 to 17) moves toward the object. The patent prints the infinity setting only; the travel to Zeiss's 0.5 m close limit is calculated.",
+      "Internal focus: elements 5 to 8 move together toward the object while the front group, the iris, the rear group and the image plane stay fixed. The patent names this group and a 0.5 m close limit but prints spacings for infinity only; the 1.18 mm travel to 0.5 m is calculated.",
   },
 
   gaps: {
-    "9": { label: "D9", values: [[2.408, 1.3271]] },
-    "17": { label: "D17", values: [[11.092, 12.1729]] },
+    "9": { label: "D9", values: [[2.408, 1.7812, 1.2246]] },
+    "17": { label: "D17", values: [[11.092, 11.7188, 12.2754]] },
   },
 
-  aperture: { nominalFNumber: 1.5, fStops: [1.5, 2, 2.8, 4, 5.6, 8, 11, 16], maxFNumber: 16 },
+  aperture: { nominalFNumber: 1.5, fStops: [1.5, 2, 2.8, 4, 5.6, 8, 11, 16], maxFNumber: 16, blades: 9 },
+
+  projection: { kind: "rectilinear", fullFieldDeg: 76.6, maxTraceFieldDeg: 38.3 },
 
   rearPlates: [
     {
@@ -341,7 +356,7 @@ const LENS_DATA = {
         owner: "camera",
         basis: "stated",
         evidence:
-          "The patent's reference numeral 5 marks these plates as the prism arrangement of the HDTV camera, which separates the image into color channels.",
+          "The patent's reference numeral 5 is the prism arrangement of the HDTV camera, a beam splitter that separates the image into color channels (paragraphs 0030 and 0050). Table 5 lists it as two flat glass blocks in contact; this is the first.",
       },
     },
     {
@@ -357,13 +372,13 @@ const LENS_DATA = {
         owner: "camera",
         basis: "stated",
         evidence:
-          "The patent's reference numeral 5 marks these plates as the prism arrangement of the HDTV camera, which separates the image into color channels.",
+          "The patent's reference numeral 5 is the prism arrangement of the HDTV camera, a beam splitter that separates the image into color channels (paragraphs 0030 and 0050). Table 5 lists it as two flat glass blocks in contact; this is the second.",
       },
     },
   ],
   sensorStack: {
     source: "unresolved",
-    note: "The plates stand for the color-splitting prism of a three-chip camera. The patent does not describe the glass on the chips themselves.",
+    note: "The two plates stand for the color-separation prism of a three-sensor camera. The patent lists no separate cover glass or filter on the sensors.",
   },
 
   groups: [
@@ -372,10 +387,10 @@ const LENS_DATA = {
     { text: "REAR", fromSurface: "20", toSurface: "38" },
   ],
   doublets: [
-    { text: "D1", fromSurface: "13", toSurface: "15" },
-    { text: "D2", fromSurface: "22", toSurface: "24" },
-    { text: "D3", fromSurface: "27", toSurface: "29" },
-    { text: "D4", fromSurface: "32", toSurface: "34" },
+    { text: "C1", fromSurface: "13", toSurface: "15" },
+    { text: "C2", fromSurface: "22", toSurface: "24" },
+    { text: "C3", fromSurface: "27", toSurface: "29" },
+    { text: "C4", fromSurface: "32", toSurface: "34" },
   ],
 
   layout: { scFill: 0.7, yScFill: 0.5 },
