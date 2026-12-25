@@ -19,7 +19,8 @@ length, aperture and number of elements, so the identification is strong.
 
 The guide also lists a 135 mm f/3.5 with four elements. That is a separate lens with its own table on the same sheet. A
 second version of the f/3.8 was made for the automatic exposure of the FT EE camera. The sheet does not say whether
-that version shares this design. Petri's 1971 price list offers the two at $79.95 and $89.95.
+that version shares this design. Petri's 1971 price list offers the f/3.8 at $79.95
+and the EE version at $89.95.
 [Petri price list, p. 2](https://www.pacificrimcamera.com/rl/02972/02972.pdf).
 
 ## Optical Architecture
@@ -82,8 +83,8 @@ contain it and Petri counts three elements.
 
 The clear diameters printed on the sheet follow an axial beam of f/3.9 at all six surfaces. The model uses f/3.9, less
 than a tenth of a stop below the f/3.8 marked on the lens. The curves continue beyond the clear openings to the glass
-edge, as the sheet draws them. At f/3.9 about 61% of the full beam at that angle reaches the corner of the
-24 × 36 mm frame, 9.1° off-axis. Distortion there is about +0.3%.
+edge, as the sheet draws them. The corner of the 24 × 36 mm frame lies 9.1° off-axis. At f/3.9 about
+61% of the full beam at that angle reaches it. Distortion there is about +0.3%.
 
 ## Sources
 

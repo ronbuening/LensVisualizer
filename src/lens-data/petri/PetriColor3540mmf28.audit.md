@@ -70,7 +70,8 @@ A report of the _Asahi Camera_ test of November 1968 gives 40.0 mm, f/2.84 and �
 40.0 mm, f/2.9 and −1.0%. At 90% of the picture diagonal the test gives an aperture efficiency (開口効率) of 43%, and the
 model passes about 40% of the full beam. The figures are a comparison only.
 
-“C.C.” follows the captions on that website and the [photoethnography page](https://www.photoethnography.com/ClassicCameras/PetriColor35.html),
+“C.C.” follows the captions on the
+[page with the test report](https://www.usedcameracameracamera.com/camera/petri-color-35/) and the [photoethnography page](https://www.photoethnography.com/ClassicCameras/PetriColor35.html),
 whose author notes that their own example lacks the mark.
 
 ## Corrections, 2026-12-25
