@@ -139,7 +139,7 @@ The patent prints index and Abbe number and names no glass or supplier. It says 
 
 Every printed index is slightly higher than the catalog value, by 0.00002 to 0.00008, because the table was not calculated at the d line (587.56 nm). At 587.0 nm the catalog curves give the printed indices to within 0.000005, and the Abbe numbers agree to within 0.01. That holds for sixteen of the seventeen elements and for both prism blocks, and it points to these glasses by name.
 
-L4 is the exception. K-GFK70 (Sumita) is the nearest glass whose dispersion curve the model has, 0.12 away in Abbe number. Schott's N-PSK58 fits better by its glass code, 569712, which stands for an index near 1.569 and an Abbe number near 71.2. Its dispersion curve was not available.
+L4 is the exception. K-GFK70 (Sumita) is the nearest glass whose dispersion curve the model has, 0.12 away in the Abbe number its curve gives (71.34; the catalog lists 71.30). Schott's N-PSK58 fits better by its glass code, 569712, which stands for an index near 1.569 and an Abbe number near 71.2. Its dispersion curve was not available.
 
 The names are matches by data. The patent does not state which glasses Zeiss used, and another supplier may offer a glass with the same values. In the model they supply the dispersion between the printed lines.
 
@@ -205,7 +205,7 @@ No source consulted gives a filter size.
 
 - US 2003/0189767 A1, "Objective and Family of Objectives", October 9, 2003: ¶0010 to ¶0065, Tables 4, 5 and 7, Figs. 3 and 7. [Google Patents](https://patents.google.com/patent/US20030189767A1/en). Granted as [US 7,016,120 B2](https://patents.google.com/patent/US7016120B2/en) on March 21, 2006; that page lists the assignment to Carl-Zeiss-Stiftung.
 - Carl Zeiss AG, ["DigiPrime & DigiZoom Lenses"](https://imagecraftproductions.com/wp-content/uploads/Carl_Zeiss_DigiPrime_and_DigiZoom.pdf), data sheet 09/10, p. 2.
-- DigiPrime data table and barrel photographs, reproduced on page 50 of the student report ["Expose Optique"](https://julie-allain.com/wp-content/uploads/2016/09/expose_optique.pdf), PDF dated March 2006. The table gives the "Distagon 1.5" designation.
+- DigiPrime data table and barrel photographs, reproduced on page 50 of Clément Melot's student report ["L'optique"](https://julie-allain.com/wp-content/uploads/2016/09/expose_optique.pdf), PDF dated March 2006. The table gives the "Distagon 1.5" designation.
 - H. H. Nasse, Carl Zeiss AG, ["Distagon, Biogon and Hologon"](https://lenspire.zeiss.com/photo/app/uploads/2018/02/en_CLB41_Nasse_LensNames_Distagon.pdf), December 2011, p. 5: the color-splitting prism of the 2/3-inch format and the name "DigiPrime Distagon 1.5/70mm".
 - EBU Tech 3294, ["Offsets in back focal distances for television cameras with CCD sensors"](https://tech.ebu.ch/docs/tech/tech3294.pdf), July 2002, section 2.2.
 - TV Technology, ["Band Pro presents DigiPrime lenses"](https://www.tvtechnology.com/news/band-pro-presents-digiprime-lenses), August 27, 2002.

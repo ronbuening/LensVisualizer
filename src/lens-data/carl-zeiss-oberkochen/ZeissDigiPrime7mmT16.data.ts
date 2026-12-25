@@ -4,6 +4,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  * Carl Zeiss DigiPrime 7mm T1.6: US 2003/0189767 A1, Example 5 (Table 5, Fig. 8), printed in millimeters and used
  * unscaled. 18 elements in 14 groups, all spherical, for three-sensor cameras of the 2/3-inch format.
  *
+ * Assignee: the front page names none. An assignment of this application to Carl-Zeiss-Stiftung was recorded on
+ * 9 June 2003, before publication.
+ *
  * Every radius, thickness, index and Abbe number is as printed. Surface numbers are the patent's. Its flat surfaces
  * 1, 10, 18, 19, 26, 39 and 43 have air on both sides and are neither glass nor stops, so their distances are added
  * to the adjacent air: 4.092 + 0 + 7 = 11.092 mm behind surface 17, 1.14 + 7.6 = 8.74 mm behind surface 38 and

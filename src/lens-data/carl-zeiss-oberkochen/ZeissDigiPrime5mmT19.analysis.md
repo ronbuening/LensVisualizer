@@ -74,7 +74,7 @@ C3 opens the focusing group with a focal length of +44.82 mm. L7 is the stronges
 
 nd = 1.88306, νd = 40.76. Glass: S-LAH58 (OHARA) equivalent. f = −15.68 mm.
 
-L8 cancels most of the positive power on either side of it. The paragraph on this group (¶0063) mentions only the two cemented lenses, but Table 6 and the brace in Fig. 9 include L8.
+L8 is slightly stronger than the two positive pairs around it together, which leaves the group weakly negative. The paragraph on this group (¶0063) mentions only the two cemented lenses, but Table 6 and the brace in Fig. 9 include L8.
 
 ### L9 and L10 — Cemented Pair C4
 

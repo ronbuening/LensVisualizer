@@ -30,8 +30,9 @@ import type { LensDataV2Input } from "../../types/lensDataV2.js";
  *
  * GLASS: the printed indices are not the d-line values of the catalogs but the catalog curves at 587.0 nm. For sixteen
  * of the seventeen elements and both prism blocks the named glass agrees to within 0.000005 there and to within 0.01 in
- * Abbe number. The exception is L4: K-GFK70 is 0.00001 and 0.12 away. The printed values are kept and treated as d-line
- * data. The names are matches by data; the patent names no glass, only the 1.49702 glass as a fluor crown.
+ * Abbe number. The exception is L4: K-GFK70 is 0.00001 and, by its curve, 0.12 away. The printed values are kept and
+ * treated as d-line data. The names are matches by data; the patent names no glass, only the 1.49702 glass as a fluor
+ * crown.
  */
 const LENS_DATA = {
   schema: 2,

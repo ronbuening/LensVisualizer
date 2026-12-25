@@ -2,7 +2,7 @@
 
 ## Source
 
-US 2003/0189767 A1, _Objective and Family of Objectives_ (Bertram Achtner, Jürgen Noffke, Dietmar Gängler, Elke Schmidt, Bo Möller), filed 4 April 2003 as application 10/406,210, published 9 October 2003, with priority from DE 102 15 434.1 of 8 April 2002. Example 5 is Table 5, continued on the next page, with the section in Fig. 8, the group focal lengths in Table 7 and the description in ¶0057–¶0059. The application was granted as US 7,016,120 B2 on 21 March 2006.
+US 2003/0189767 A1, _Objective and Family of Objectives_ (Bertram Achtner, Jürgen Noffke, Dietmar Gängler, Elke Schmidt, Bo Möller), filed 4 April 2003 as application 10/406,210, published 9 October 2003, with priority from DE 102 15 434.1 of 8 April 2002. Example 5 is Table 5, continued on the next page, with the section in Fig. 8, the group focal lengths in Table 7 and the description in ¶0057–¶0058. The application was granted as US 7,016,120 B2 on 21 March 2006.
 
 The front page names no assignee. The US record of the same application shows an assignment from the five inventors to Carl-Zeiss-Stiftung, executed between 27 April and 16 May 2003 and recorded on 9 June 2003 (reel 014145, frame 0659), before the publication. [Patent record](https://patents.google.com/patent/US7016120B2/en)
 

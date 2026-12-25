@@ -10,7 +10,7 @@
 **Inventors:** Bertram Achtner, Jürgen Noffke, Dietmar Gängler, Elke Schmidt, Bo Möller\
 **Assignee:** Carl-Zeiss-Stiftung\
 **Title:** Objective and Family of Objectives\
-**Example details:** Table 5, lens section in Fig. 8, group focal lengths in Table 7 and ¶0057–¶0059.
+**Example details:** Table 5, lens section in Fig. 8, group focal lengths in Table 7 and ¶0057–¶0058.
 
 The DigiPrimes are prime lenses for cameras with three 2/3-inch sensors behind a color-separation prism. The first six focal lengths were 5, 7, 10, 14, 20 and 40 mm, and their first deliveries were announced for the IBC 2002 show. [TV Technology, 27 August 2002](https://www.tvtechnology.com/news/band-pro-presents-digiprime-lenses)
 
