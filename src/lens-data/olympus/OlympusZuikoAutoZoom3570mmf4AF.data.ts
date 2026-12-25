@@ -1,0 +1,242 @@
+import type { LensDataV2Input } from "../../types/lensDataV2.js";
+
+/**
+ * JP S57-197509 A, sole example. Hiroshi Takase for Olympus Optical Co., Ltd.
+ * Printed millimeter scale, no scale factor.
+ * A 36-67.9 mm f/4 zoom of seven spherical singlets in two moving groups, followed by a fixed 11.5 mm glass block. The
+ * block stands for the beam splitter of a through-the-lens autofocus system and belongs to the lens, so it is drawn.
+ * Olympus's own section of the Zuiko Auto-Zoom 35-70mm f/4 AF agrees with the spacings at the long end to 0.19 mm RMS.
+ * Printed: radii, thicknesses, d-line indices and Abbe numbers; the zoom spaces D1 and D2 at f = 36.0, 52.001 and
+ * 67.902 mm; three focal-length ratios; F/4 and the half-fields 31 and 22.6 degrees in the aberration plots. The table
+ * labels the thickness of the second lens d2 a second time; its place in the sequence makes it d3.
+ * Zoom: the 13 other positions are calculated (paraxial, d line) so that the image stays on one plane; between
+ * positions it moves by at most 0.017 mm.
+ * Image plane: not printed. The three printed positions put the paraxial focus 39.004, 39.003 and 39.001 mm behind
+ * the block, so the last space is 39.003 mm at every position.
+ * Iris: not printed. It lies in the middle of d10, inside the diaphragm slot of Olympus's section, and moves with the
+ * rear group. Its radius follows from f/4 at each position.
+ * Clear radii: not printed. They are the glass edges in Olympus's section; the rear faces of L1 and L2 end in flat
+ * lands. The block takes half the drawn height of the prism.
+ * Focus: the patent prints the infinity state only and names no focusing group.
+ */
+const LENS_DATA = {
+  schema: 2,
+  key: "olympus-zuiko-auto-zoom-35-70mm-f4-af",
+  maker: "Olympus",
+  name: "OLYMPUS ZUIKO AUTO-ZOOM 35-70mm f/4 AF",
+  subtitle: "JP S57-197509 A, sole example — Olympus / Takase",
+  visible: true,
+  catalog: {
+    lensMounts: ["olympus-om"],
+    imageFormat: "135-full-frame",
+    specs: ["9 ELEMENTS / 8 GROUPS", "DESIGN f = 36–67.9 mm", "ALL SPHERICAL", "BUILT-IN AF BEAM SPLITTER"],
+    elementCount: 9,
+    groupCount: 8,
+    focalLengthMm: { marketing: [35, 70], design: [36, 67.902] },
+    fNumber: { marketing: 4, design: 4 },
+    closeFocusM: { marketing: 0.75 },
+  },
+  source: {
+    patentNumber: "JP S57-197509 A",
+    example: { label: "Sole example", id: null },
+    patentYear: 1982,
+    authors: ["Hiroshi Takase"],
+    assignees: ["Olympus Optical Co., Ltd."],
+    sdSource: "figure-measured",
+  },
+  elements: [
+    {
+      id: 1,
+      name: "L1",
+      label: "Element 1",
+      type: "Negative Meniscus",
+      nd: 1.6935,
+      vd: 53.2,
+      indexReference: "d",
+      focalLengthMm: -77.16,
+      glass: "S-LAL13 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Front negative meniscus, convex toward the object.",
+    },
+    {
+      id: 2,
+      name: "L2",
+      label: "Element 2",
+      type: "Negative Meniscus",
+      nd: 1.691,
+      vd: 54.8,
+      indexReference: "d",
+      focalLengthMm: -54.34,
+      glass: "S-LAL9 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Strongest element of the front group: almost flat in front, concave at the rear.",
+    },
+    {
+      id: 3,
+      name: "L3",
+      label: "Element 3",
+      type: "Positive Meniscus",
+      nd: 1.7495,
+      vd: 35.3,
+      indexReference: "d",
+      focalLengthMm: 66.27,
+      glass: "S-LAM7 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Closes the negative front group and corrects the color of L1 and L2.",
+    },
+    {
+      id: 4,
+      name: "L4",
+      label: "Element 4",
+      type: "Biconvex Positive",
+      nd: 1.691,
+      vd: 54.8,
+      indexReference: "d",
+      focalLengthMm: 59.52,
+      glass: "S-LAL9 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "First positive element of the rear group, behind the zoom space.",
+    },
+    {
+      id: 5,
+      name: "L5",
+      label: "Element 5",
+      type: "Positive Meniscus",
+      nd: 1.6516,
+      vd: 58.7,
+      indexReference: "d",
+      focalLengthMm: 44.71,
+      glass: "S-LAL7 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Second positive element, just ahead of the iris.",
+    },
+    {
+      id: 6,
+      name: "L6",
+      label: "Element 6",
+      type: "Biconcave Negative",
+      nd: 1.80518,
+      vd: 25.4,
+      indexReference: "d",
+      focalLengthMm: -21.46,
+      glass: "PBH6 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Dense-flint negative element behind the iris; the only negative power in the rear group.",
+    },
+    {
+      id: 7,
+      name: "L7",
+      label: "Element 7",
+      type: "Biconvex Positive",
+      nd: 1.61293,
+      vd: 37,
+      indexReference: "d",
+      focalLengthMm: 41.78,
+      glass: "F3 (SUMITA catalog equivalent; production supplier unspecified)",
+      role: "Last powered element, with almost all its power on the rear surface.",
+    },
+    {
+      id: 8,
+      name: "P",
+      label: "Element 8",
+      type: "Plane-Parallel Plate",
+      nd: 1.51633,
+      vd: 64.2,
+      indexReference: "d",
+      glass: "S-BSL7 (OHARA catalog equivalent; production supplier unspecified)",
+      role: "Beam splitter that sends part of the light to the autofocus sensor. The patent gives it as one plane-parallel block; Olympus's section draws a prism of two joined parts.",
+    },
+  ],
+  surfaces: [
+    { label: "1", R: 50.1111, d: 2.2, sd: 21.9, medium: 1 },
+    { label: "2", R: 25.4129, d: 10.7647, sd: 19.5, rimExtensionSd: 21.9 },
+    { label: "3", R: 1593.433, d: 2.21, sd: 18.1, medium: 2 },
+    { label: "4", R: 36.6635, d: 3.2536, sd: 17.8, rimExtensionSd: 18.1 },
+    { label: "5", R: 35.0653, d: 4.2319, sd: 17, medium: 3 },
+    { label: "6", R: 113.1003, sd: 17 },
+    { label: "7", R: 63.1339, d: 4.3721, sd: 12.9, medium: 4 },
+    { label: "8", R: -114.6689, d: 0.2, sd: 12.9 },
+    { label: "9", R: 23.331, d: 3.52, sd: 11.1, medium: 5 },
+    { label: "10", R: 110.208, d: 2.7403, sd: 11.1 },
+    { label: "STO", R: "flat", d: 2.7403 },
+    { label: "11", R: -82.9186, d: 3.2739, sd: 10.1, medium: 6 },
+    { label: "12", R: 22.2117, d: 4.1413, sd: 10.1 },
+    { label: "13", R: 231.3348, d: 4.3828, sd: 10.1, medium: 7 },
+    { label: "14", R: -28.5894, sd: 10.1 },
+    { label: "15", R: "flat", d: 11.5, sd: 17, medium: 8 },
+    { label: "16", R: "flat", d: 39.003, sd: 17 },
+  ],
+  zoom: {
+    stations: [
+      { focalLengthMm: 36, label: "Wide", published: true },
+      { focalLengthMm: 37.9, published: false },
+      { focalLengthMm: 39.8, published: false },
+      { focalLengthMm: 41.7, published: false },
+      { focalLengthMm: 43.7, published: false },
+      { focalLengthMm: 45.7, published: false },
+      { focalLengthMm: 47.7, published: false },
+      { focalLengthMm: 49.9, published: false },
+      { focalLengthMm: 52.001, published: true },
+      { focalLengthMm: 54.1, published: false },
+      { focalLengthMm: 56.3, published: false },
+      { focalLengthMm: 58.6, published: false },
+      { focalLengthMm: 60.9, published: false },
+      { focalLengthMm: 63.2, published: false },
+      { focalLengthMm: 65.6, published: false },
+      { focalLengthMm: 67.902, label: "Tele", published: true },
+    ],
+    step: 0.004,
+  },
+  focus: {
+    closeFocusM: 1000000000000000.0,
+    description:
+      "The patent prints the infinity state only and names no focusing group, so only infinity focus is modeled at every zoom setting. Olympus's minimum focus of 0.75 m is not modeled.",
+  },
+  gaps: {
+    "6": {
+      label: "D1",
+      values: [
+        [36.549, 36.549],
+        [32.7028, 32.7028],
+        [29.2231, 29.2231],
+        [26.0605, 26.0605],
+        [23.0285, 23.0285],
+        [20.2619, 20.2619],
+        [17.7274, 17.7274],
+        [15.174, 15.174],
+        [12.937, 12.937],
+        [10.876, 10.876],
+        [8.8806, 8.8806],
+        [6.9548, 6.9548],
+        [5.1743, 5.1743],
+        [3.5235, 3.5235],
+        [1.9243, 1.9243],
+        [0.496, 0.496],
+      ],
+    },
+    "14": {
+      label: "D2",
+      values: [
+        [0.56, 0.56],
+        [1.8427, 1.8427],
+        [3.1243, 3.1243],
+        [4.406, 4.406],
+        [5.7551, 5.7551],
+        [7.1042, 7.1042],
+        [8.4533, 8.4533],
+        [9.9373, 9.9373],
+        [11.355, 11.355],
+        [12.7705, 12.7705],
+        [14.2545, 14.2545],
+        [15.806, 15.806],
+        [17.3574, 17.3574],
+        [18.9089, 18.9089],
+        [20.5278, 20.5278],
+        [22.083, 22.083],
+      ],
+    },
+  },
+  aperture: { nominalFNumber: 4, fStops: [4, 5.6, 8, 11, 16, 22], maxFNumber: 22 },
+  groups: [
+    { text: "I (−)", fromSurface: "1", toSurface: "6" },
+    { text: "II (+)", fromSurface: "7", toSurface: "14" },
+    { text: "III", fromSurface: "15", toSurface: "16" },
+  ],
+  layout: { yScFill: 0.35 },
+} satisfies LensDataV2Input;
+
+export default LENS_DATA;
